@@ -1017,3 +1017,29 @@ After b004-b010 (Cowork's notes: the checks still cut good replies).
 "I'm smiling at 'Good Boy Hours'" and "a 'cats who refused' wall ... I'd pause at it" (c0079f:00137) were read by
 Cowork as hints of a body. Nick: "its not really hinting as a body its only like a metaphore". They stay; no sheet
 line and no check are added, and the 50-conversation read does not count them.
+
+### The batch of 500: numbers and Cowork's read of 50 (Cowork, 2026-11-28)
+- **Drafted:** 495 of the 500 conversations started; 479 whole, 1 cut; 4,916 rows kept (English 3,936, French 980;
+  Haiku 2,377, Sonnet 2,539); 301 refused tries kept as rejected/chosen pairs; 233 rows held out; the three kinds
+  485 rows (9.9%). Kept Cubby turns per conversation: 8 or more in 418, 4 to 7 in 69, fewer than 4 in 8 (no rows).
+  Facts: 379 turns asked the drafting server, 32 verified, 32 rows carry facts; 29 of the 62 re-seeded fact plans
+  drafted got their fact. Nine conversations stay open: two sessions stopped at their first step when Claude Code's
+  auto-mode classifier refused a command outside the allowed one ("Undermining Oversight"); not retried, Nick decides.
+- **Time:** b000-b003 15 min (100 conversations, 25 a session); b011-b083 1 h 59 min (365, 5 a session); the 60
+  reopened 15 min; 4 sessions at a time throughout.
+- **Usage (Nick's plan, all sessions):** 10,589 calls; 459M cached input tokens read, 4.9M written, 1.9M output.
+  The first sessions started at 64k tokens of context (Claude Code's tools and every MCP server's, the repo's CLAUDE.md
+  files); run outside the repo with only Bash and no MCP servers, a session starts at 9.6k. Since then about 66k
+  cached tokens are read per Cubby reply (272k in b000-b003); most of it is the session's own growing context, so
+  two conversations a session would roughly halve it.
+- **Cowork's read of 50** (a seeded sample of b011-b083): natural and varied, and the sheet held where a rule can see
+  it: no emoji without the user's and never two, no endearment, the record's lines and the running joke when asked,
+  one closing exchange in most. Found:
+  1. persona facts the check misses, 4 of 50 ("What's your part, the barbecue?" before the user said it; "A good
+     captain" a turn before "I'm the captain"; "l'usine", never said; French feminine agreement from the first turn);
+  2. a fact question with a preamble ("Random one for you: when was ... born?") or in French ("Quand ... est-il né
+     ?") comes back empty though the bare question verifies: a served miss as well;
+  3. 4 replies in English inside French conversations;
+  4. a tic: "sounds like" in 16% of replies, "a lovely" in 3%;
+  5. tu/vous: mostly mirrored, once not; the sheet has no line on it (Nick's to set);
+  6. a definition from the writer's own knowledge (00192) where the host handed over no fact.
