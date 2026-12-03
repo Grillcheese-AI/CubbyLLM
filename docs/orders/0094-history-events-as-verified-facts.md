@@ -1,5 +1,5 @@
 # 0094 - The history events as verified facts: the copies merged, the dates corrected
-status: open (Code B)
+status: in progress (Code B, 2026-12-03)
 written: 2026-12-03 by Cowork · approved: 2026-12-03 by Nick ("we could correct those discrepancies then add it as facts might only be date related") · hypothesis: H-F2 (temporal worlds)
 
 ## Why
