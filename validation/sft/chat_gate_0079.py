@@ -20,7 +20,12 @@ merge, where a reply drafted before them that fails one is held out, its convers
 - **a repeated phrase** (`repeated`): a stock phrase of `STOCK` at most once a conversation ("sounds like" was in 16% of
   replies, 427 of them a second or later time in the same conversation).
 A third, a definition with no facts (00192), was retired the same day: Nick's rule ("when a fact must be right")
-makes it a point of view, not a defect.
+makes it a point of view, not a defect. After the second API test (test40, the same day):
+- **a scale spoken** (`scale_spoken`, in `LATE`): "Joy is at zero for me right now" says the mood's scale, not a
+  feeling ("I'm calm" at joy 0 is backed: the pilot's `_FEEL`);
+- **a checked fact disowned** (`disowns`, run by `chat_conv_0079.check` and at the merge with the Facts lines earlier
+  turns were given): "I have nothing in front of me that backs up that author, so please don't lean on it" a turn
+  after the record's author was said (00530). Only a Facts line saying the record holds otherwise lets Cubby give way.
 
 Check d runs with Nick's rule of 2026-12-03 (`CB_FACT_KINDS`, `cubbyllm.speech.fact_kinds`): strict on a turn that
 needs a fact (`needs_fact`: the router's fact route, or a question asking for one), a claim said as unchecked, a guess,
@@ -133,7 +138,38 @@ def unseen_past(reply: str) -> str | None:
     return f"speaks of a past it cannot see: '{m.group(0)}'" if m else None
 
 
-LATE = ("language", "repeated phrase")
+LATE = ("language", "repeated phrase", "a scale spoken")
+_SCALE = re.compile(r"\b(?:joy|trust|fear|surprise|sadness|disgust|anger|anticipation|joie|confiance|peur|tristesse|"
+                    r"dégoût|colère)\s+(?:is |'s |’s |est |sits |stays |reste )?(?:at |à )?(?:zero|zéro|[+-]?\d+)\b", re.I)
+_DISOWN = re.compile(r"\b(?:(?:nothing|anything)\b[^.!?]{0,40}\bbacks?\b|don['’]t lean on|I (?:may|might) (?:be|have been) "
+                     r"wrong|I was wrong|scratch that|take (?:it|that) back|can['’]?t (?:confirm|vouch for|stand by)|"
+                     r"forget what I said|not (?:so )?sure (?:about )?(?:that|it|this)\b|me suis tromp[ée]|"
+                     r"ne peux pas (?:le |la )?confirmer|oublie ce que j['’]ai dit|n['’]ai rien qui (?:le |la )?confirme)",
+                     re.I)
+_BACKREF = re.compile(r"\b(?:that|this|the) (?:author|date|name|answer|fact|one|year|writer|creator|founder|record)\b|"
+                      r"\bwhat I (?:said|told you)\b|\bce que (?:je t['’]ai dit|j['’]ai dit)\b", re.I)
+
+
+def scale_spoken(reply: str) -> str | None:
+    m = _SCALE.search(reply or "")
+    return f"a scale spoken: '{m.group(0)}' (say the feeling in words, never its scale)" if m else None
+
+
+_SMALL = frozenset("the and for les des une aux von van der del della".split())   # a title's small words name nothing
+
+
+def disowns(reply: str, kept: list[str]) -> str | None:
+    """A sentence that takes back a fact an earlier turn's Facts lines gave: a retreat ("nothing backs that up",
+    "I may be wrong") naming the fact's subject or pointing back at it ("that author", "what I said")."""
+    if not kept:
+        return None
+    from cubbyllm.reasoning.ask_commands import _names
+    names = {w.lower() for f in kept for n in _names(str(f)) for w in n.split() if len(w) >= 3} - _SMALL
+    for s in re.split(r"(?<=[.!?;])\s+", reply or ""):
+        m = _DISOWN.search(s)
+        if m and (_BACKREF.search(s) or names & {w.lower() for w in re.findall(r"[\w'’-]+", s)}):
+            return f"d: disowns a checked fact: '{m.group(0)}' (the record holds it: stand by it)"
+    return None
 _EN = frozenset("the and is are you your it that this to of with for what how was were have has don't can't it's "
                 "i'm i'd you're there would could".split())
 _FR = frozenset("le la les et est tu ton ta tes vous votre je j' c'est de du des un une pour avec que qui pas ça sur "
@@ -172,7 +208,8 @@ def late(reply: str, lang: str, cubby_before: tuple, facts: list | None = None) 
     """The checks of 2026-12-03 (`LATE`), in order: (why, the checks run). `facts` is no longer read (the definition
     check is retired) and stays for the callers."""
     ran: list[str] = []
-    for name, why in (("language", lambda: language(reply, lang)), ("repeated phrase", lambda: repeated(reply, cubby_before))):
+    for name, why in (("language", lambda: language(reply, lang)), ("repeated phrase", lambda: repeated(reply, cubby_before)),
+                      ("a scale spoken", lambda: scale_spoken(reply))):
         ran.append(name)
         got = why()
         if got:

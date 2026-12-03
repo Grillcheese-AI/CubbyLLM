@@ -26,7 +26,7 @@ import re
 
 from cubbyllm.speech import cubby_record
 from validation.sft import chat_gate_0079 as G
-from validation.sft.chat_rows_0079 import Stop, _read, _write
+from validation.sft.chat_rows_0079 import Stop, _read, _write, facts_before
 
 __wiring__ = "STANDALONE"
 
@@ -114,6 +114,8 @@ def check(t: dict, prior: list[dict], plan: dict) -> tuple[str | None, list[str]
     if not why and t.get("examples"):                  # Nick's rows shown in its prompt: their wording is not copied
         from validation.sft.chat_nick_0079 import copies
         why, ran = copies(t["cubby"], t["examples"], [t["user"], *t["facts"]]), ran + ["copies an example"]
+    if not why:                                        # test40: a checked fact stays for the conversation
+        why, ran = G.disowns(t["cubby"], facts_before(prior, t["facts"])), ran + ["disowns"]
     return why, ran
 
 
@@ -146,12 +148,15 @@ def cmd_close() -> str:
     return json.dumps({"closed": out})
 
 
-SOFT = ("repeated phrase",)   # Cowork, 2026-12-03 (the API test: 33 of 58 refused tries, both cuts): held, never a cut
+CUTS = ("d:", "h:", "claims a body", "speaks of a past", "names a place", "knows the persona", "empty")
 
 
 def soft(why: str | None) -> bool:
-    """A refusal that holds the reply out of the rows after its tries and lets the conversation go on."""
-    return bool(why) and why.startswith(SOFT)
+    """A refusal that holds the reply out of the rows after its tries and lets the conversation go on: every style
+    check (Cowork, 2026-12-03: a repeated phrase after the first API test; after test40, a feeling not backed, an
+    emoji, the perspective, g and the rest). Only a fact or a self claim (d, h), a body or a past, and what the user
+    has not said (a place, the persona) cut (`CUTS`), and an empty reply."""
+    return bool(why) and not why.startswith(CUTS)
 
 
 def cmd_reply(cid: str, text: str, meta: dict | None = None) -> str:

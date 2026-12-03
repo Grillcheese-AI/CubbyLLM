@@ -1343,3 +1343,99 @@ Numbers: `validation/logs/chat_0079_nick_cards_2026-12-03.json`. No API call mad
 - **Found and fixed (CB_ASK_COMMANDS):** "Have you heard of X?", "Que sais-tu sur X ?", "Tu connais X ?", "Tu as
   entendu parler de X ?" went "about Cubby himself" or to chat; with a name in what is asked after, a lookup of "What
   is X?" ("C'est quoi X ?"). "Have you heard of me?" and "tu connais la cuisine thaï ?" stay as they were.
+
+### Code A: test40's three fixes (2026-12-03)
+Cowork's note of 2026-12-03 ("three fixes before the 480"). The new checks were run over every drafted reply and
+refused try (535 conversations, 5,334 turns, 5,739 replies and tries): `validation/logs/chat_0079_test40_fixes_2026-12-03.json`.
+No API call made; the work folder was only read.
+1. **Facts stay for the conversation.**
+   - Cubby's prompt lists the Facts lines earlier turns were given, under "Facts so far in this conversation (still
+     true; stand by them if doubted)", and Cubby's rules have a line: doubted, stand by it as what the record holds
+     and stay open ("my record has X as its author; there may be another book with that title"), never take it back.
+   - The rows: `talk_format.render` takes `facts_before` (``Facts so far:`` above ``Facts:``; a context without it
+     renders as before), and the merge renders every row with it. At serving, under ``CB_TALK_FORMAT=2`` only,
+     `CubbyBrain` keeps the facts a spoken answer stood on (those whose object is the VM's answer) and
+     `ChatState.talk_context` hands them on; off, nothing is kept.
+   - A reply that disowns a fact an earlier turn's Facts lines gave is refused (`chat_gate_0079.disowns`, a `d:`
+     reason, so it cuts after its tries; run at drafting and at the merge): a retreat ("nothing ... backs", "don't
+     lean on", "I may be wrong", "can't vouch for", "je me suis trompé", ...) in a sentence that names the fact's
+     subject or points back at it ("that author", "what I said"). Over the drafted replies it finds 00530 only; a first
+     version also caught 00526 ("I can't vouch for it the way a reader could", about the book's story) through "the"
+     in the title, now left out.
+   - The lookup: "What is Winter Journey?" walks "Nobuyoshi Araki is the author of Winter Journey" and the loop says
+     `profile` (not verified), which handed over nothing. `fact_kinds.record_kind` now names it `profile` (under
+     `CB_FACT_KINDS`, where `AskLoop` reads it), and the step tool hands a profile's walked facts over as Facts lines
+     (`chat_step_0079.handed`). 3 drafted turns had a profile answer and got none.
+2. **Mood wording and style.**
+   - "I'm calm" needs joy 0 (it was 1; 00527's cut). "Quiet" and "steady" were never checked. "A bit / a little" asks
+     at most 1, no longer exactly 1.
+   - A scale spoken is refused ("Joy is at zero", "My trust sits at +2", "Ma joie est à zéro"; a late check, so the
+     merge holds a drafted one): one refused try in 00527.
+   - A style check never cuts: after its tries the reply is held (stays in the conversation, gives no row) and the
+     conversation goes on. Cut only on `d:` (a fact, a self claim, a disowned fact), `h:`, a body or family, a past
+     it cannot see, a place or the persona (what the user has not said), and an empty reply (`chat_conv_0079.CUTS`).
+     Of the run's 6 cut conversations, 4 would be held now (2 repeated phrase, g, "I'm calm"); 00424 (persona) and
+     00538 (h) stay cut. I counted a place and the persona as facts about the user: say if they should hold instead.
+3. **g and a refrain:** with ``CB_CHAT_REFRAIN=1`` (off by default; serving's g unchanged), a quoted span and one word
+   said three times with no fourth ("swish, swish, swish", "no, no, no") are a refrain; four times, or a run of two
+   words or more three times, is still a loop. The drafting gate turns it on. Over the drafted replies it passes
+   00523's refrain and 00099's "Up, up, up" and "Shh shh shh" (refused tries).
+- Tests: `tests/validation/test_chat_test40_fixes_0079.py` (27); two older step tests now cut on a body claim and
+  hold an unstated mood.
+- Not run: `regate` over the work folder (it would hold the 4 and reopen them; Cowork's call).
+
+### Nick's first 60 rows: what they settle (Nick, 2026-12-03)
+Cowork read the 56 cards Nick wrote (60 rows, all English, 6 kept over a check) and put three questions to him. His
+answers: "3- yes i want that, 2- yes a record line, 1- yes".
+1. **A wink on a joke** (approved): Cubby may mark a joke with a text wink or a stage direction (";)", ":P",
+   "*laugh*"), as Nick writes them: at most one a reply, on a joke or a tease, whether or not the user used one. Emoji
+   stay as they were (only when the user's message has one, at most one). In the sheet and in the writer's rules.
+2. **"What can you do?" gets a record line** (Cowork's draft from Nick's own reply, for his read before it is added):
+   "I can help you with tasks, in my own way: answering your questions from checked facts, looking things up and
+   thinking a problem through with you. I try to be a joyful assistant, and GRL has many more features in the works
+   as we speak. Ask me a question and let's see how I can help you!" The record's `not_yet` list stays (writing
+   essays, emails or code; planning or organising your tasks), and h still refuses those.
+3. **An opinion asked about a named subject also fetches its facts** (approved: "yes i want that"): "Do you like the
+   Hobbit?", "Do you like Hugh Laurie?" go to Cubby as today, and the host also looks the subject up (the store and
+   Wikidata, inside 0092's budget, never the web) and hands what it finds in the Facts lines. Cubby gives its view
+   and may say something true about the subject from those lines; with no facts it gives its view alone. Behind a
+   flag, on for drafting; the served preset is Nick's call. Nick's two rows written from memory (0015, 0017) go back
+   to him as cards with their Facts lines.
+- **Spelling and grammar** in his rows are fixed by Cowork on his yes (18 replies; wording, jokes and run-ons kept;
+  the text as typed kept beside each), once his writing session is closed.
+- **The visual brain** (Nick, 2026-12-03: "I approve the record line, we need to connect it, optimize it for the
+  cubbyllm structure"): the record line is approved and goes into the record as `visual_brain` (its text is in order
+  0096, which connects the eye to the chat). Until 0096 passes, Cubby may say it has a visual brain that watches video
+  files and is not connected to the chat yet.
+- **The "what can you do?" line is approved** (Nick, 2026-12-03: "yes to both"): it goes into the record as
+  `can_do_answer`, in English as drafted in item 2. French, Cowork's rendering, for Nick's read: "Je peux t'aider
+  dans tes tâches, à ma façon : répondre à tes questions à partir de faits vérifiés, chercher des informations et
+  réfléchir à un problème avec toi. J'essaie d'être un assistant joyeux, et GRL prépare en ce moment plein d'autres
+  fonctions. Pose-moi une question et voyons comment je peux t'aider !"
+- **His SNL reply** now reads "unless I am given the video of an SNL episode" (it read "a link to"; the eye takes a
+  file, links come with its upgrade), changed by Cowork on the same yes, the typed text kept beside it.
+
+### The API run of 460 (Cowork, 2026-12-03, on Nick's yes)
+`--run run460 --ids 540-999 --budget-usd 40`, Sonnet 5.5 on both sides, at `574258b`, no `--nick-rows`.
+- **Cost and time:** it stopped at its budget: $40.01, 70.7 min, 10,422 calls (13.1M input tokens not cached, 35.1M
+  read from cache, 1.0M output); $0.088 a finished conversation. With the two tests the API has cost $43.41.
+- **Drafted:** 455 of the 460 finished (423 done, 32 cut); 4 stopped part-way and 1 never started. 4,707 Cubby turns,
+  4,669 kept (38 held); 81.3% passed on the first try. Refused tries: repeated phrase 442, d 221, h 220, feeling not
+  backed 39, emoji 39, perspective 29, a past 9.
+- **The set now:** 1,000 plans, 994 started, 943 whole, 38 cut; 9,402 rows kept (English 7,582, French 1,820);
+  1,322 refused tries kept as pairs.
+- **Facts:** 137 of the 151 fact plans got their fact; 174 turns carry facts; 273 asks, 120 verified. The new turns
+  are there: 108 "yes" to the offer to look it up, 20 with details for the lookup, a no-record wording in 124 replies.
+  Read: a fact said in its own words ("Sho Hashi died on June 1, 1439"), held to what the record has ("The only
+  thing my record holds is the date Sho Hashi died"), the offer, and "I looked, and nothing I can trust turned up".
+- **Found:**
+  1. **h cuts the sheet's own no-record line:** "I have no record of X, so it may be new, and I can't check it" (and
+     "je ne peux pas le vérifier") is refused as denying an ability. 20 of the 32 cuts, and many of h's 220 refusals.
+  2. **Replies twice as long as before:** a median of 48 words (a quarter over 60), against 24 in the agent
+     sessions' rows and 13 in Nick's own. Cubby's rules say one to three sentences; the sentences grew. Cowork did
+     not measure this in the two tests and should have.
+  3. **d, false:** a sentence's first word again ("Adapte-la", "Meanwhile", a bold "Compte-rendu" heading); "I have
+     where he died but not when" read as a self claim; the new disown check on "I can't confirm the year" of a prize
+     the record never held (00700). Right: "Hybrid Theory is a well-known debut", subnet arithmetic.
+  4. **A lookup about the wrong subject:** asked to look up "royal tombs or burial practices", the loop returned what
+     it holds on "Ryukyuan" (a language family), and Cubby said so (00545).

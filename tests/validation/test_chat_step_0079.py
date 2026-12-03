@@ -124,15 +124,28 @@ def test_a_conversation_through_the_tool(work, capsys, monkeypatch):
 
 
 def test_a_refused_reply_is_written_again_then_cut(work, capsys):
+    """A body or a past cuts after its tries; a style check (here an unstated mood) holds the reply and goes on
+    (Cowork, 2026-12-03, test40)."""
+    cid = "c0079f:00000"
+    run(work, "start", "b000", "--model", "claude-haiku-test", capsys=capsys)
+    run(work, "turn", cid, "--seems", "gratitude", "--text", "thanks!", capsys=capsys)
+    assert run(work, "reply", cid, "--text", "My dog says you're welcome!", capsys=capsys)[1].startswith("REFUSED")
+    assert run(work, "reply", cid, "--text", "My cat says you're welcome!", capsys=capsys)[1].startswith("REFUSED")
+    assert run(work, "reply", cid, "--text", "My family says hi!", capsys=capsys)[1].startswith("CUT")
+    assert run(work, "turn", cid, "--text", "hello?", capsys=capsys)[0] == 2
+    conv = json.loads((work / "convs" / "c0079f_00000.json").read_text(encoding="utf-8"))
+    assert len(conv["turns"][-1]["rejected"]) == 2
+
+
+def test_a_style_refusal_is_held_after_its_tries(work, capsys):
     cid = "c0079f:00000"
     run(work, "start", "b000", "--model", "claude-haiku-test", capsys=capsys)
     run(work, "turn", cid, "--seems", "gratitude", "--text", "thanks!", capsys=capsys)
     assert run(work, "reply", cid, "--text", "Glad you're doing okay!", capsys=capsys)[1].startswith("REFUSED")
     assert run(work, "reply", cid, "--text", "Glad you're doing well!", capsys=capsys)[1].startswith("REFUSED")
-    assert run(work, "reply", cid, "--text", "Glad you're feeling fine!", capsys=capsys)[1].startswith("CUT")
-    assert run(work, "turn", cid, "--text", "hello?", capsys=capsys)[0] == 2
+    assert run(work, "reply", cid, "--text", "Glad you're feeling fine!", capsys=capsys)[1].startswith("HELD")
     conv = json.loads((work / "convs" / "c0079f_00000.json").read_text(encoding="utf-8"))
-    assert len(conv["turns"][-1]["rejected"]) == 2
+    assert not conv["cut"] and conv["turns"][-1]["gate"].startswith("answers a mood")
 
 
 def test_a_passing_rewrite_keeps_the_refused_try_as_a_pair(work, capsys, monkeypatch):
@@ -152,8 +165,8 @@ def test_regate_puts_a_one_try_cut_back_to_pending_and_relength(work, capsys):
     run(work, "start", "b000", "--model", "claude-haiku-test", capsys=capsys)
     run(work, "turn", cid, "--seems", "gratitude", "--text", "thanks!", capsys=capsys)
     conv = json.loads((work / "convs" / "c0079f_00000.json").read_text(encoding="utf-8"))
-    t = {**conv["pending"], "cubby": "Glad you're doing okay!", "gate": "answers a mood", "checks": ["pilot"]}
-    conv.update(turns=[t], pending=None, cut="answers a mood")                 # cut on one try, as before 2026-11-28
+    t = {**conv["pending"], "cubby": "My dog says you're welcome!", "gate": "claims a body", "checks": ["pilot"]}
+    conv.update(turns=[t], pending=None, cut="claims a body")                  # cut on one try, as before 2026-11-28
     (work / "convs" / "c0079f_00000.json").write_text(json.dumps(conv), encoding="utf-8")
     assert json.loads(run(work, "regate", capsys=capsys)[1]) == {"back to pending": 1}
     conv = json.loads((work / "convs" / "c0079f_00000.json").read_text(encoding="utf-8"))

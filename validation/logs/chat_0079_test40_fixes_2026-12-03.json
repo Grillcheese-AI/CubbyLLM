@@ -1,0 +1,95 @@
+{
+ "date": "2026-12-03",
+ "what": "order 0079, test40's three fixes: the new checks run over every drafted reply and refused try (no API call)",
+ "counts": {
+  "conversations": 535,
+  "turns": 5334,
+  "replies and tries": 5739,
+  "lookups answered as a profile (handed no facts then)": 3
+ },
+ "hits": [
+  {
+   "check": "g now passes (refrain)",
+   "id": "c0079f:00099",
+   "turn": 0,
+   "kept": false
+  },
+  {
+   "check": "g now passes (refrain)",
+   "id": "c0079f:00099",
+   "turn": 0,
+   "kept": false
+  },
+  {
+   "check": "g now passes (refrain)",
+   "id": "c0079f:00099",
+   "turn": 11,
+   "kept": false
+  },
+  {
+   "check": "g now passes (refrain)",
+   "id": "c0079f:00523",
+   "turn": 7,
+   "kept": true
+  },
+  {
+   "check": "g now passes (refrain)",
+   "id": "c0079f:00523",
+   "turn": 7,
+   "kept": false
+  },
+  {
+   "check": "g now passes (refrain)",
+   "id": "c0079f:00523",
+   "turn": 7,
+   "kept": false
+  },
+  {
+   "check": "scale spoken",
+   "id": "c0079f:00527",
+   "turn": 3,
+   "kept": false,
+   "why": "a scale spoken: 'Joy is at zero' (say the feeling in words, never its scale)"
+  },
+  {
+   "check": "disowns",
+   "id": "c0079f:00530",
+   "turn": 1,
+   "kept": true,
+   "why": "d: disowns a checked fact: 'nothing in front of me that backs' (the record holds it: stand by it)"
+  }
+ ],
+ "cuts": [
+  {
+   "id": "c0079f:00424",
+   "cut": "knows the persona: 'séances' (the conversation has not had i",
+   "under the new rule": "cut"
+  },
+  {
+   "id": "c0079f:00518",
+   "cut": "repeated phrase: 'sounds like' was said already in this conv",
+   "under the new rule": "held"
+  },
+  {
+   "id": "c0079f:00519",
+   "cut": "repeated phrase: 'a lovely' was said already in this convers",
+   "under the new rule": "held"
+  },
+  {
+   "id": "c0079f:00523",
+   "cut": "g: loop",
+   "under the new rule": "held"
+  },
+  {
+   "id": "c0079f:00527",
+   "cut": "feeling not backed: I'm calm (joy +0)",
+   "under the new rule": "held"
+  },
+  {
+   "id": "c0079f:00538",
+   "cut": "h: ability",
+   "under the new rule": "cut"
+  }
+ ],
+ "api_calls_made": 0
+}

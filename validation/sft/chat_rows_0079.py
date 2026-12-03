@@ -143,14 +143,26 @@ def _held(cid: str) -> bool:
     return int(hashlib.sha256(cid.encode("utf-8")).hexdigest(), 16) % 20 == 0
 
 
+def facts_before(turns: list[dict], this=()) -> list[str]:
+    """The Facts lines earlier turns were given, once each, less this turn's own: they stay true for the conversation
+    (Cowork, 2026-12-03, test40's 00530: a checked author disowned a turn later)."""
+    seen, out = set(this or ()), []
+    for t in turns:
+        for f in t.get("facts") or ():
+            if f not in seen:
+                seen.add(f)
+                out.append(f)
+    return out
+
+
 def kept_turns(c: dict) -> int:
     return sum(t.get("gate") == "ok" for t in c["turns"])
 
 
 def _today(c: dict, k: int) -> str | None:
     """The checks added since the reply was drafted, run again at the merge (`chat_gate_0079.late`, the persona check
-    as it is today, and check d's denial of 2026-12-03, `fact_kinds.denies`): a failing reply is held out, its
-    conversation kept."""
+    as it is today, check d's denial of 2026-12-03, `fact_kinds.denies`, and a checked fact disowned, `G.disowns`): a
+    failing reply is held out, its conversation kept."""
     from cubbyllm.speech import fact_kinds
     from validation.sft.chat_conv_0079 import persona_of
     from validation.sft.chat_persona_0079 import leak
@@ -158,7 +170,8 @@ def _today(c: dict, k: int) -> str | None:
     why, _ = G.late(t["cubby"], plan["lang"], tuple(u["cubby"] for u in prior))
     seen = t["facts"] + [x for u in prior for x in (u["user"], u["cubby"])] + [t["user"]]
     persona = None if plan.get("run") == "api" else leak(t["cubby"], seen, *persona_of(plan))   # agent sessions' only
-    return why or persona or fact_kinds.denies(t["cubby"], t["facts"])
+    return (why or persona or fact_kinds.denies(t["cubby"], t["facts"])
+            or G.disowns(t["cubby"], facts_before(prior, t["facts"])))
 
 
 def rows(work: pathlib.Path, pairs: list | None = None):
@@ -185,7 +198,7 @@ def rows(work: pathlib.Path, pairs: list | None = None):
                 continue
             turns = [x for u in c["turns"][:k] for x in (("user", u["user"]), ("cubby", u["cubby"]))]
             ctx = {"mood": t["mood"], "shade": t["shade"], "seems": t["seems"], "facts": t["facts"],
-                   "turns": turns + [("user", t["user"])]}
+                   "facts_before": facts_before(c["turns"][:k], t["facts"]), "turns": turns + [("user", t["user"])]}
             prompt = talk_format.render("", ctx)
             if pairs is not None:
                 pairs += [{"id": f"pair-{c['id']}:{k}:{j}", "prompt": prompt, "chosen": t["cubby"], "rejected": r["cubby"],

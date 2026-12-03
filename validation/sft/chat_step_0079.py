@@ -74,13 +74,12 @@ def kept_after(c: dict) -> dict | None:
 
 def resolve(text: str, host: str | None, kept: dict | None = None) -> dict:
     """The host's own resolver for the turn: does it need facts (the brain's router, with what it kept of the last
-    reply), and the served ask loop's walked facts when it does (verified, no namesake left to ask about). A refusal
-    hands over none, as at serving; since 2026-12-03 it says which (`fact_kinds.record_kind`), and a record that holds
-    otherwise hands over its facts under the line `fact_kinds.OTHERWISE` (Nick: only such a record lets Cubby
-    disagree)."""
+    reply), and the served ask loop's walked facts when it does (verified or a profile, no namesake left to ask
+    about; `handed`). A refusal hands over none, as at serving; since 2026-12-03 it says which
+    (`fact_kinds.record_kind`), and a record that holds otherwise hands over its facts under the line
+    `fact_kinds.OTHERWISE` (Nick: only such a record lets Cubby disagree)."""
     from cubbyllm.brain_route import BrainRoute
     from cubbyllm.reasoning import ask_commands
-    from cubbyllm.speech import fact_kinds
     with G.env(CB_ASK_SELF="1", CB_ASK_COMMANDS="1", CB_FACT_KINDS="1"):  # routed as serving will with the rows' flags
         need, why = BrainRoute().needs_facts(text, kept)
         asked = ask_commands.answer_to(kept, text) or ask_commands.restate(text)   # "do you know who X is" -> "Who is X?"
@@ -96,15 +95,24 @@ def resolve(text: str, host: str | None, kept: dict | None = None) -> dict:
     rec = json.loads(urllib.request.urlopen(req, timeout=600).read().decode("utf-8"))
     if rec.get("verified") and "trace" not in rec:
         raise Stop("the host answered with the user's view (no walked facts): set CUBBY_AUDIT_TOKEN for the tool")
-    ok = bool(rec.get("verified")) and not rec.get("clarify")
-    kind = fact_kinds.record_kind(rec)
-    refused = rec.get("refused") if isinstance(rec.get("refused"), dict) else {}
-    facts = list(rec.get("trace") or []) if ok else []
-    if kind == "otherwise":
-        facts = [f"{fact_kinds.OTHERWISE}: {refused.get('why') or rec.get('reason')}"] + list(rec.get("trace") or [])
+    facts, kind = handed(rec)
     return {"route": why, "needs_facts": True, "facts": facts,
             "ask": {"id": rec.get("id"), "asked": asked, "verified": bool(rec.get("verified")), "reason": rec.get("reason"),
                     "clarify": bool(rec.get("clarify")), "record": kind}}
+
+
+def handed(rec: dict) -> tuple[list[str], str]:
+    """(the Facts lines the turn gets, the record's kind) from the ask loop's record: a verified answer's walked
+    facts, a profile's (test40, 2026-12-03: "What is Winter Journey?" walked its author and handed over none), a record
+    that holds it otherwise under `fact_kinds.OTHERWISE`; none for a namesake to ask about, two values or no record."""
+    from cubbyllm.speech import fact_kinds
+    kind = "clarify" if rec.get("clarify") else fact_kinds.record_kind(rec)
+    if kind in ("verified", "profile"):
+        return list(rec.get("trace") or []), kind
+    if kind == "otherwise":
+        refused = rec.get("refused") if isinstance(rec.get("refused"), dict) else {}
+        return [f"{fact_kinds.OTHERWISE}: {refused.get('why') or rec.get('reason')}"] + list(rec.get("trace") or []), kind
+    return [], kind
 
 
 def cmd_start(bid: str, model: str, session: str | None) -> str:

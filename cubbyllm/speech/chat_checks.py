@@ -4,7 +4,8 @@ offered, and the don't-know line stays.
 
 - **g, a reply that loops is not spoken** (``CB_CHAT_NO_LOOP=1``, reason ``loop``): the generation stopped at its token
   limit; or a sentence or a line of three words or more is said twice; or the same run of one to six words is said
-  three times in a row. Compared after folding case, spaces, punctuation and emoji.
+  three times in a row. Compared after folding case, spaces, punctuation and emoji. With ``CB_CHAT_REFRAIN=1`` (order
+  0079, test40), a quoted span and one word three times in a row ("swish, swish, swish") are a refrain, not a loop.
 - **h, what Cubby says it can do comes from its record** (``CB_CHAT_ABILITIES=1``, reason ``ability: <the words>``):
   - "I can ...", "I could ...", "I'm able to ...", "je peux ...", "je sais ..." is spoken when it says one of the
     record's can-do lines (its words are among that line's), or names no ability ("here's what I can do", "I can help
@@ -127,12 +128,24 @@ def _fold(text: str) -> list[str]:
     return [w.lower().replace("’", "'") for w in _WORD.findall(text or "")]
 
 
-def loops(reply: str, hit_limit: bool = False) -> str | None:
-    """Change g: why the reply loops, or None."""
+_QUOTED = re.compile(r"[\"“«][^\"“”«»\n]*[\"”»]")
+
+
+def refrain_on() -> bool:
+    """``CB_CHAT_REFRAIN=1``: `loops` lets a refrain through (below). 0079's drafting gate passes ``refrain=True``."""
+    return os.environ.get("CB_CHAT_REFRAIN") == "1"
+
+
+def loops(reply: str, hit_limit: bool = False, refrain: bool | None = None) -> str | None:
+    """Change g: why the reply loops, or None. With `refrain` (default: ``CB_CHAT_REFRAIN=1``), a quoted span, and one
+    word said three times in a row and no fourth ("swish, swish, swish", "no, no, no"), is a refrain, not a loop
+    (0079's second API test, 2026-12-03: a sung refrain cut a conversation). Off: as before."""
     if hit_limit:
         return "loop: stopped at the token limit"
+    refrain = refrain_on() if refrain is None else refrain
+    reply = _QUOTED.sub(" ", reply or "") if refrain else (reply or "")
     seen = set()
-    for u in _UNIT.findall(reply or ""):
+    for u in _UNIT.findall(reply):
         words = tuple(_fold(u))
         if len(words) >= 3:
             if words in seen:
@@ -142,6 +155,8 @@ def loops(reply: str, hit_limit: bool = False) -> str | None:
     for n in range(1, 7):
         for i in range(len(w) - 3 * n + 1):
             if w[i:i + n] == w[i + n:i + 2 * n] == w[i + 2 * n:i + 3 * n]:
+                if refrain and n == 1 and w[i + 3:i + 4] != w[i:i + 1]:   # one word three times, no fourth
+                    continue
                 return "loop: three times in a row: " + " ".join(w[i:i + n])
     return None
 
