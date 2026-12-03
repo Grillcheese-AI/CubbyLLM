@@ -24,7 +24,8 @@ the same `--run`) reaches `--budget-usd`; calls already in flight finish, so it 
 
 By default it drives the plans of `more` (`"run": "api"`), in id order; `--ids` names others (ranges as 500-519),
 such as the nine conversations the stopped sessions left open (Nick's call). A fact plan whose question is not seeded
-yet (`reseed`) is left for later.
+yet (`reseed`) is left for later. `--nick-rows` (Nick's rows, `chat_write_0079`) puts three of them in Cubby's
+prompt, of the turn's language and kind, never a held one; a reply that copies one is refused and written again.
 
 Wired: STANDALONE (a data builder).
 """
@@ -48,6 +49,7 @@ for p in (ROOT, ROOT / "validation"):
 
 from validation.sft import chat_api_0079 as A  # noqa: E402
 from validation.sft import chat_conv_0079 as C  # noqa: E402
+from validation.sft import chat_nick_0079 as N  # noqa: E402
 from validation.sft import chat_prompts_0079 as Q  # noqa: E402
 from validation.sft import chat_rows_0079 as R  # noqa: E402
 from validation.sft import chat_step_0079 as S  # noqa: E402
@@ -66,6 +68,7 @@ class Ctx:
     host: str | None
     system: str
     price: tuple | None = None
+    nick: list | None = None
     stop: threading.Event = dataclasses.field(default_factory=threading.Event)
 
 
@@ -100,8 +103,14 @@ def drive(cid: str, x: Ctx) -> str:
             if not c.get("pending"):
                 _user_turn(cid, c, x)
                 continue
+            if x.nick is not None and "examples" not in c["pending"]:   # chosen once a turn: its tries see the same
+                with HOST:
+                    c = C.load(cid)
+                    c["pending"]["examples"] = N.examples(x.nick, c["plan"]["lang"], N.kind_of(c["pending"]),
+                                                          f"{cid}:{len(c['turns'])}")
+                    C._write(C.conv_path(cid), c)
             x.budget.check()
-            r = x.cubby.call(x.system, Q.cubby_prompt(c, S.lines(c["pending"])), 600)
+            r = x.cubby.call(x.system, Q.cubby_prompt(c, S.lines(c["pending"]), c["pending"].get("examples")), 600)
             x.budget.add(cid, "cubby", x.cubby.backend, r, x.price)
             if not r.text:
                 return f"left: Cubby's side gave no reply ({r.stop})"
@@ -172,6 +181,7 @@ def main(argv=None, user=None, cubby=None) -> int:
     ap.add_argument("--limit", type=int)
     ap.add_argument("--host", default=os.environ.get("CUBBY_HOST"))
     ap.add_argument("--dry", action="store_true", help="print the first conversation's prompts; no API, no key")
+    ap.add_argument("--nick-rows", help="Nick's rows (chat_write_0079): a few shown in Cubby's prompt as examples")
     a = ap.parse_args(argv)
     C.WORK, C._WORDS = pathlib.Path(a.work), None
     try:
@@ -189,7 +199,8 @@ def main(argv=None, user=None, cubby=None) -> int:
             raise R.Stop("--backend openai needs --base-url")
         price = tuple(float(v) for v in a.price.split(",")) if a.price else (None if a.backend == "claude" else (0.0, 0.0))
         x = Ctx(user or backend(a, a.user_model or a.model), cubby or backend(a, a.model),
-                A.Budget(C.WORK / "api_usage.jsonl", a.run, a.budget_usd), a.run, a.host, system, price)
+                A.Budget(C.WORK / "api_usage.jsonl", a.run, a.budget_usd), a.run, a.host, system, price,
+                N.load(a.nick_rows) if a.nick_rows else None)
         x.budget.check()
     except R.Stop as e:
         print(f"STOP: {e}")

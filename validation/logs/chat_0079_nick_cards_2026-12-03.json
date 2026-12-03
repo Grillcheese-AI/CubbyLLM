@@ -1,0 +1,17 @@
+{
+ "order": "0079",
+ "what": "Nick's writing mode (chat_write_0079.py): the deck of cards he writes Cubby's replies to, built by chat_cards_0079 with the drafting server (web off) reading each card's Facts lines; counts only, no text",
+ "deck": {"cards": 96, "held_as_the_yardstick": 16, "english": 72, "french": 24, "with_facts": 16},
+ "by_kind_lang_cards_held": {
+  "about Cubby (en)": [14, 1], "an opinion asked for (en)": [6, 1], "a feeling (en)": [14, 2],
+  "thanks or praise (en)": [8, 1], "a fact handed over (en)": [10, 1], "no record (en)": [6, 2],
+  "a lookup that found nothing (en)": [4, 1], "a belief or a tradition (en)": [5, 2], "a fact in passing (en)": [5, 0],
+  "about Cubby (fr)": [6, 2], "a feeling (fr)": [4, 0], "thanks or praise (fr)": [4, 2],
+  "a fact handed over (fr)": [6, 1], "no record (fr)": [2, 0], "a lookup that found nothing (fr)": [2, 0]
+ },
+ "by_source": {"Topical-Chat (train split)": 30, "rule-written (talk_voice_inputs)": 26, "the record's questions (verified by the drafting server)": 23, "GoEmotions (train split)": 14, "rule-written, the running joke": 3},
+ "never_drawn": ["Topical-Chat's held splits", "the board's turns of 2026-11-27 (the perspective set's openers)", "E6's items: no card names an entity of ground_sft.jsonl's held split (756 names)", "the gen-3 held split's names", "no persona"],
+ "router_miss_found_and_fixed": "under CB_ASK_COMMANDS: 'Have you heard of X?', 'Que sais-tu sur X ?', 'Tu connais X ?', 'Tu as entendu parler de X ?' went 'about Cubby himself' or to chat; now a lookup of 'What is X?' ('C'est quoi X ?') when X holds a name",
+ "server_asks": "about 100 a build, about 2 s each; three builds (the first two moved aside to the work folder's _discard/ for their GoEmotions picks)",
+ "api_calls_made": 0
+}

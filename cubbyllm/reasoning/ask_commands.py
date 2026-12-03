@@ -19,6 +19,11 @@ it up and see what I can find?"; the router keeps the offer's subject (`pending`
 longest name) and a yes ("yes", "sure", "oui", "vas-y") goes to the lookup with it (`answer_to`). After an offered
 lookup that found nothing, Cubby may ask for more details; a name in the user's answer is looked up again.
 
+Asking after a named thing (Nick's writing cards, 2026-12-03), under the same flag: "Have you heard of X?", "Que
+sais-tu sur X ?", "Tu connais X ?", "Tu as entendu parler de X ?" went "about Cubby himself" or to chat; when what is
+asked after holds a name (a capital), the loop is asked "What is X?" ("C'est quoi X ?"). "Have you heard of me?",
+"tu connais la cuisine thaï ?" stay as they were.
+
 Wired: WIRED (`brain_route.BrainRoute.needs_facts` and `route`, `brain.CubbyBrain.turn`, `AskLoop.ask`).
 """
 from __future__ import annotations
@@ -37,6 +42,12 @@ _EMBED = re.compile(r"^\W*(?:hey|so|ok|okay|and|say|dis|alors)?[\s,]*(?:do you k
                     r"do you happen to know|tu sais|sais[- ]tu|savez[- ]vous|est[- ]ce que tu sais)\s+(?P<q>(?:who|what|when|"
                     r"where|which|how many|how much|how old|qui|quand|o[ùu]|quel\w*|combien)\b(?!,)[^?]*)", re.I)
 _ABOUT = re.compile(r"^\W*(?:hey|so)?[\s,]*what do you know about\s+(?P<s>[^?]+)", re.I)
+# asking after a named thing: "have you heard of X", "que sais-tu sur X", "tu connais X ?" went "about Cubby himself"
+# or to chat (Nick's cards, 2026-12-03); a lookup when what is asked after holds a name
+_HEARD = re.compile(r"^\W*(?:hey|so|ok|dis|alors)?[\s,]*(?:(?:have|did) you (?:ever )?hear(?:d)? (?:of|about)|"
+                    r"(?:do you )?know anything about|(?P<fr>(?:est[- ]ce que )?tu connais|connais[- ]tu|"
+                    r"que sais[- ]tu (?:sur|de)|qu['’]est[- ]ce que tu (?:sais|as) sur|tu (?:sais|as) quoi sur|"
+                    r"tu as (?:d[ée]j[àa] )?entendu parler d(?:e|u|es|['’])))\s*(?P<s>[^?]+)", re.I)
 _TAIL_VERB = re.compile(r"^(?P<wh>\w+(?:\s+(?:many|much|old)\s+\w+)?)\s+(?P<rest>.+?)\s+(?P<v>is|was|are|were|est|était)"
                         r"(?:\s+(?P<tail>\w+(?:\s+\w+)?))?$", re.I)   # "when X was born" -> "When was X born?"
 
@@ -47,6 +58,10 @@ def _embedded(text: str) -> str | None:
     m = _ABOUT.match(text or "")
     if m and not _NOT.match(m.group("s").strip()):
         return f"What is {m.group('s').strip().rstrip('.!')}?"
+    m = _HEARD.match(text or "")
+    s = m.group("s").strip().rstrip(" .!…") if m else ""
+    if s and not _NOT.match(s) and re.search(r"[A-ZÀ-Ý]", s):
+        return f"C'est quoi {s} ?" if m.group("fr") else f"What is {s}?"
     m = _EMBED.match(text or "")
     if not m:
         return None

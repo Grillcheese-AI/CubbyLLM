@@ -1312,3 +1312,34 @@ it with `CB_FACT_KINDS=1` (web off).
   2. **"I'm calm" refused as a joy claim** (00527, joy +0), which cut a 13-turn conversation at turn 3; one try also
      said "Joy is at zero for me right now" (the scale spoken; refused for another reason).
   3. **g refused a sung refrain** ("Swish, swish, swish", the wipers on the bus) and cut 00523 at turn 7 of 8.
+
+### Code A: Nick's writing mode (2026-12-03)
+Numbers: `validation/logs/chat_0079_nick_cards_2026-12-03.json`. No API call made.
+- **The session** (`validation/sft/chat_write_0079.py write`): one card at a time, its language, the turns before it,
+  the user's message and the Mood, Shade, They seem and Facts lines (with the reason when a lookup found none). Nick
+  types the reply; the drafting run's checks run on it (the gate with the late checks, and check d's denial). A
+  refusal shows its reason: he writes it again or keeps it with `/keep` (`kept over a check`, listed by `report`).
+  `/skip`, `/edit <message>`, `/seems <label>`, `/quit`; after a reply, Enter for the next card or the user's next
+  message to go a turn further (read again by the router and the server). Saved after every reply; resumes.
+- **The cards** (`chat_cards_0079.py`, `cards --host`): 96, a quarter in French, by kind: about Cubby 20, a feeling 18,
+  a fact handed over 16, thanks or praise 12, no record 8, a lookup that found nothing 6, an opinion asked for 6, a
+  belief or a tradition 5, a fact in passing 5. The user's messages: Topical-Chat's human lines (train split),
+  GoEmotions comments (train split, a first-person feeling, not a reply to a post), the rule-written lines of
+  `talk_voice_inputs` (greetings, thanks, praise, the running joke, in both languages) and the record's own
+  questions (`RECORD_Q`, and the wiki world's templated questions kept when the drafting server verifies them). A
+  lookup card carries the sheet's offer line as Cubby's turn before the user's yes. Never drawn: Topical-Chat's held
+  splits, the board's turns of 2026-11-27, any file given with `--never` (the perspective set, when written), a name of
+  E6's items (`ground_sft.jsonl`'s held split) or of the gen-3 held split; no persona. One card in five is held (the
+  SHA-256 of its id): 16.
+- **The rows** (`chat_nick_0079.py`): `nick_rows.jsonl` in the work folder (the data root's `chat_0079_nick/`, off
+  the repo), the serving format, `writer: nick`, no model id; `split: held` for a held card's replies.
+- **The merge:** `chat_step_0079.py merge --nick-rows <file> --nick-weight 3` adds his train rows, each 3 times (`copy`,
+  `weight` on the row); never the held ones; the manifest counts them.
+- **The examples:** `chat_driver_0079.py --nick-rows <file>` puts three of his rows in Cubby's prompt, of the turn's
+  language and kind of card first, rotating by conversation and turn, never a held one or one kept over a check; a
+  reply sharing a run of 6 words with an example shown is refused and written again (a run the sheet, Cubby's rules,
+  the user's message or the Facts lines hold, or one holding the user's name, is free). Without the option, the
+  prompt is as before.
+- **Found and fixed (CB_ASK_COMMANDS):** "Have you heard of X?", "Que sais-tu sur X ?", "Tu connais X ?", "Tu as
+  entendu parler de X ?" went "about Cubby himself" or to chat; with a name in what is asked after, a lookup of "What
+  is X?" ("C'est quoi X ?"). "Have you heard of me?" and "tu connais la cuisine thaï ?" stay as they were.

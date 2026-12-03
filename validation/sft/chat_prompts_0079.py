@@ -13,6 +13,8 @@ said barbecue, "la semaine à l'usine", French feminine agreement from the first
   fact is needed; views, guesses and frames said as such; no record is not "wrong"; the offer to look it up, then the
   details, never a link: the step tool reads no pages), and one conversation in four (`new_turn`) has the person bring
   up something Cubby may have no record of, so the rows hold the offer, the yes and the lookup's outcome.
+- **Nick's rows as examples** (2026-12-03): with the driver's `--nick-rows`, a few of the replies Nick wrote
+  (`chat_nick_0079.examples`) follow the turn's lines; a reply that copies one is refused (`chat_conv_0079.check`).
 
 Wired: STANDALONE (`chat_driver_0079.py`).
 """
@@ -121,8 +123,9 @@ def user_prompt(c: dict) -> str:
                       "Write the person's next message, in the four lines."])
 
 
-def cubby_prompt(c: dict, lines: list[str]) -> str:
-    """The conversation, the user's turn waiting, the host's lines for it, and the refused tries with their reasons."""
+def cubby_prompt(c: dict, lines: list[str], shown: list[dict] | None = None) -> str:
+    """The conversation, the user's turn waiting, the host's lines for it, Nick's rows shown as examples (`shown`,
+    the driver's `--nick-rows`; none, the prompt as before), and the refused tries with their reasons."""
     from validation.sft.chat_gate_0079 import used
     pend = c["pending"]
     said = used(tuple(t["cubby"] for t in c["turns"]))
@@ -130,6 +133,9 @@ def cubby_prompt(c: dict, lines: list[str]) -> str:
            "For this turn:", *lines]
     if said:
         out.append("Already said in this conversation, not to be used again: " + ", ".join(f'"{s}"' for s in said))
+    if shown:
+        from validation.sft.chat_nick_0079 import show
+        out += show(shown)
     for r in pend.get("rejected") or []:
         out += ["", f"Your earlier reply to this message was refused by the host's checks: \"{r['cubby']}\"",
                 f"The reason: {r['why']}. Write the reply again, avoiding that."]
