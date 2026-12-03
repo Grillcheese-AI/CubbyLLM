@@ -86,3 +86,10 @@ def test_the_change_list_names_every_merged_decided_or_flagged_event():
             "why": []}
     rr, chr_ = B.record(2, rome, None, set())
     assert rr["tradition"] and "tradition" in B.changed(chr_)
+
+
+def test_a_start_outside_its_own_items_dates_is_counted_a_stated_range_is_not():
+    m = {"whole": True, "starts": [{"year": -27, "span": 0}]}
+    rec = {"wikidata": "Q1", "start": 27, "range": None}
+    assert B.contradicted(rec, m) and not B.contradicted(dict(rec, start=-27), m)
+    assert not B.contradicted(dict(rec, range=[-27, 27]), m) and not B.contradicted(rec, dict(m, whole=False))

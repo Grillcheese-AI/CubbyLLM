@@ -16,5 +16,6 @@
  "test_names": 128,
  "wikidata_calls": 0,
  "wikidata_failed": 0,
- "date": "2026-12-03"
+ "date": "2026-12-03",
+ "contradicted_by_its_item": []
 }

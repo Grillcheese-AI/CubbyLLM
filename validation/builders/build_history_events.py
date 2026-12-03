@@ -116,6 +116,14 @@ def record(i: int, c: dict, m: dict | None, gen3: set[str]) -> tuple[dict, dict]
     return rec, change
 
 
+def contradicted(rec: dict, m: dict | None) -> bool:
+    """The acceptance's check: a start year outside every date of the event's own matched item (beyond the item's
+    precision), and not kept as a stated range."""
+    if not rec["wikidata"] or not m or not m["whole"] or rec["start"] is None or rec["range"]:
+        return False
+    return not any(d["year"] - d["span"] <= rec["start"] <= d["year"] + d["span"] for d in m["starts"])
+
+
 def changed(ch: dict) -> list[str]:
     """Why an event is on the change list (empty: not on it)."""
     out = []
@@ -197,7 +205,8 @@ def main() -> None:
               "wikidata_matched": sum(bool(r["wikidata"]) for r in recs), "wikidata_rejected": len(rejected),
               "changed": len(changes), "start_decided": dict(how), "approx": sum(r["approx"] for r in recs),
               "tradition": sum(r["tradition"] for r in recs), "test_names": sum(bool(r["test"]) for r in recs),
-              "wikidata_calls": wd.calls, "wikidata_failed": wd.failed, "date": _dt.date.today().isoformat()}
+              "wikidata_calls": wd.calls, "wikidata_failed": wd.failed, "date": _dt.date.today().isoformat(),
+              "contradicted_by_its_item": [r["id"] for r, m in zip(recs, found) if contradicted(r, m)]}
     out = ROOT / "validation" / "logs" / f"build_history_events_{counts['date']}.json"
     out.write_text(json.dumps(counts, indent=1) + "\n", encoding="utf-8")
     print(json.dumps(counts, indent=1), "\n->", out.name, flush=True)
