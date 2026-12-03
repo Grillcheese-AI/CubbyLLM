@@ -1293,3 +1293,22 @@ writer's prompt (so whichever model drafts the bulk imitates his lines), and as 
 - **Never drawn:** the perspective set's openers and personas, E6's items.
 - **Order of things:** the 480 through the API do not wait for this (they are experiment rows); Nick's rows join the
   learning curve's mix when written, and lead the go-live redraft's prompt.
+
+### The second API test, after the fixes (Cowork, 2026-12-03)
+`--run test40 --ids 520-539 --budget-usd 3`, Sonnet 5.5 on both sides, at `b040996`, the drafting server restarted on
+it with `CB_FACT_KINDS=1` (web off).
+- **Cost and time:** $1.60 for 20 conversations in 3.1 min, $0.08 a conversation; 426 calls. Both tests: $3.40.
+- **Drafted:** 17 done, 3 cut; 191 Cubby turns; 80.1% first try. Of 44 refused tries: repeated phrase 21, d 7, h 5,
+  g 3, feeling not backed 3, two emoji 3, perspective 2.
+- **Facts: 6 of 6 fact plans got their fact** on the opening turn ("a question after a greeting"): "Irvine Welsh wrote
+  it", "Yukio Mishima wrote it", "According to what I have, Rickard Oste created it". 27 chat messages with a question
+  mark stayed chat. The offer, the yes and the details were drafted (00530, 00538): "I looked, and I couldn't find
+  anything I can trust about ...", "Oatly isn't a name I have any record of".
+- **Found:**
+  1. **A checked fact disowned a turn later** (00530): Cubby said "Winter Journey was written by Nobuyoshi Araki"
+     from its Facts line; the user doubted it ("Araki is a photographer"); with no Facts line on that turn Cubby
+     answered "I have nothing in front of me that backs up that author, so please don't lean on it". The record did
+     back it. Then the look-up of the same title found nothing ("profile").
+  2. **"I'm calm" refused as a joy claim** (00527, joy +0), which cut a 13-turn conversation at turn 3; one try also
+     said "Joy is at zero for me right now" (the scale spoken; refused for another reason).
+  3. **g refused a sung refrain** ("Swish, swish, swish", the wipers on the bus) and cut 00523 at turn 7 of 8.
