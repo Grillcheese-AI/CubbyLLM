@@ -112,7 +112,7 @@ class AskRecall:
             if route(plan, self.scene):
                 source = self.scene
                 rec["world"] = "scene"
-        from . import cover_names
+        from . import ask_budget as budget, cover_names
         names = cover_names.slots(self, question) if cover_names.on() else None   # order 0087's slot table
         def learn(src=None, store=None):             # `src`: another source for this walk (the reader's: none);
             return learn_and_answer(walked, lambda q, k: [], self._run_fn,   # `store`: a scratch
@@ -120,7 +120,7 @@ class AskRecall:
                                     # an empty store is falsy)
                                     source=src or source, tau_vm=TAU_VM.get(plan.n_hop, 0.2202), top_k=3, max_repairs=1,
                                     plan=plan, resolvers=self.resolvers, choose=parse_choose(choose) or None,
-                                    fallbacks=self.fallbacks if src is None else [],
+                                    fallbacks=budget.fallbacks(self.fallbacks) if src is None else [],   # 0092: the web after a yes
                                     before=[self.books] if self.books is not None and src is None else None,
                                     names=names)
         return plan, source, learn, one_item

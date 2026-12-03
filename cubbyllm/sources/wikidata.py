@@ -29,6 +29,7 @@ from .wikidata_resolve import WikiResolve
 from .wikidata_namesakes import WikiNamesakes  # noqa: E402 -- order 0043: a shared name decided by the relation
 from .wikidata_units import quantity_text  # noqa: E402 -- order 0047: a quantity with its unit
 from . import wikidata_parallel as par  # noqa: E402 -- order 0092 (CB_WD_PARALLEL): no pause, calls in flight together
+from ..reasoning.ask_budget import over as _over_budget  # noqa: E402 -- order 0092 (CB_ASK_BUDGET): past it, a miss
 from ..reasoning.heldout import on as heldout_on  # noqa: E402
 
 __wiring__ = "WIRED"
@@ -92,7 +93,7 @@ class WikidataSource(WikiResolve, WikiNamesakes):
                 return json.loads(path.read_text(encoding="utf-8"))
             except ValueError:                             # a write a stopped process left torn (2026-11-05): moved
                 path.replace(path.with_suffix(".torn"))    # aside, and fetched again like a miss
-        if self.offline:
+        if self.offline or _over_budget():                 # past an ask's budget (0092): a miss, as offline
             return None
         if self.fetch is None:
             raise RuntimeError("an online WikidataSource needs fetch= (cubby_serve.sources.http.wikidata()): "

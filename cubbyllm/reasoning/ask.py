@@ -168,15 +168,17 @@ class AskLoop(AskDated, AskProfile, AskRelation, AskMemory, AskRecall):
         """One question through the loop; the record it returns (and keeps) carries the run's thought
         graph (`cubbyllm.reasoning.graph`), built from the events the ask emitted."""
         from cubbyllm.reasoning.graph import Collector
-        from . import ask_commands, stage_times          # order 0079, item 7 (CB_ASK_COMMANDS=1): "look up X" asks of X
+        from . import ask_budget, ask_commands, stage_times   # order 0079, item 7 (CB_ASK_COMMANDS=1): "look up X" asks of X
         said, question = question, (ask_commands.restate(question) if ask_commands.on() else question)
-        with Collector() as col, stage_times.clock(self) as times:    # order 0092 (CB_STAGE_TIMES=1); off: None
+        with Collector() as col, stage_times.clock(self) as times, ask_budget.clock() as budget:   # 0092; off: None
             self._graph = (col, " ".join(question.split()))
             rec = None
             try:
                 rec = self._ask(question, item=item, asker=asker, choose=choose)
                 if times is not None:
                     rec["times"] = stage_times.rounded(times)
+                if budget is not None:                   # order 0092 step 8 (CB_ASK_BUDGET): the deadline, the web held
+                    rec["budget"] = dict(budget, s=ask_budget.budget_s())
                 if question != said:
                     rec["asked_as"] = said
                 return rec
