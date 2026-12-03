@@ -105,3 +105,17 @@ def test_a_passage_scores_the_gap_s_sentence_its_other_gaps_as_keyed():
     assert I.passage_circle(text.replace("left/ had left", "ran/ had run"), 1, {1: "had run", 2: "came"}) == [
         "Dear Al, I had run home when he came in.", "Dear Al, I ran home when he came in."]   # irregular forms
     assert I.circle("We left during half time/ the break.", "the break") == "extent unclear"   # never guessed
+
+
+def test_the_book_is_held_out_by_name_and_by_its_bytes_renamed(tmp_path):
+    import hashlib
+    import held_out as H
+    f = tmp_path / "renamed.txt"
+    f.write_bytes(b"made-up bytes")
+    assert H.held_out(str(tmp_path / "Destination B2 copy.txt"), by_bytes=False) == "b2-book"
+    assert H.held_out(str(f)) is None
+    H.HELD_OUT["b2-book"]["sha256"].append(hashlib.sha256(b"made-up bytes").hexdigest())
+    try:
+        assert H.held_out(str(f)) == "b2-book" and H.scan([str(tmp_path / "*.txt")]) == [(str(f), "b2-book")]
+    finally:
+        H.HELD_OUT["b2-book"]["sha256"].pop()

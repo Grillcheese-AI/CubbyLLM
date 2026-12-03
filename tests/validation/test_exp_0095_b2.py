@@ -1,0 +1,57 @@
+"""Order 0095's read: the scoring (no generation; the keyed sentence strictly highest) and the report's numbers."""
+import json
+import sys
+from pathlib import Path
+
+import numpy as np
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "validation"))
+
+import exp_0095_b2 as E  # noqa: E402
+import exp_0095_stats as S  # noqa: E402
+
+
+def test_a_sentence_s_score_is_its_tokens_log_probs_after_the_separator_summed():
+    vocab = {}
+    encode = lambda s: [vocab.setdefault(w, len(vocab) + 2) for w in s.split()]   # noqa: E731
+    seen = []
+    encode("a b c")                           # the ids fixed before score() reads the sentences in its own order
+
+    def logprobs(x, y):                       # log p = -token id / 10, so a sentence's sum is known
+        seen.append(x.copy())
+        return -y.astype(np.float64) / 10
+
+    got = E.score(logprobs, encode, ["a b", "a b c", "a b", "c"], sep=1, batch=8)
+    a, b, c = vocab["a"], vocab["b"], vocab["c"]                           # 2, 3, 4
+    assert got["a b"] == (-(a + b) / 10, 2) and got["a b c"] == (-(a + b + c) / 10, 3)
+    assert all(row[0] == 1 for x in seen for row in x)                     # every sentence read after "</s>"
+    assert E.judge({"sentences": ["a b", "a b c"]}, got) == {"right": True, "right_mean": True, "margin": 0.4}
+    assert E.judge({"sentences": ["c", "a b"]}, got) == {"right": True, "right_mean": False, "margin": 0.1}
+    assert E.judge({"sentences": ["a b c", "a b"]}, got)["right"] is False
+    assert E.judge({"sentences": ["a b", "a b"]}, got)["right"] is False   # a tie is not right
+
+
+def test_the_report_flags_weak_areas_and_draws_the_regression_line(tmp_path, monkeypatch):
+    items = tmp_path / "items.jsonl"
+    items.write_text("", encoding="utf-8")
+
+    def rows(arm, n_right_four):
+        out = [{"head": {"arm": arm}}]
+        for i in range(10):
+            out.append({"id": f"Unit 1/A/{i}", "section": "Unit 1", "area": "Grammar: tenses", "kind": "four",
+                        "chance": 0.25, "right": i < n_right_four, "right_mean": True, "margin": 1})
+            out.append({"id": f"Unit 2/A/{i}", "section": "Unit 2", "area": "Vocabulary: travel", "kind": "circle",
+                        "chance": 0.5, "right": True, "right_mean": True, "margin": 1})
+        (tmp_path / f"results_{arm}.jsonl").write_text("\n".join(json.dumps(r) for r in out), encoding="utf-8")
+
+    rows("base", 5)
+    rows("talk", 4)
+    monkeypatch.setattr(E, "LOGS", tmp_path)
+    rep = S.report(str(items), out=str(tmp_path / "rep.json"))
+    base = rep["sets"]["b2"]["base"]
+    assert base["overall"]["n"] == 20 and base["overall"]["acc"] == 0.75 and base["overall"]["chance"] == 0.375
+    lo, hi = base["overall"]["ci95"]
+    assert lo < 0.75 < hi
+    assert [w["area"] for w in base["weak"]] == ["Grammar: tenses"]           # 50% < 60% on four options
+    line = rep["sets"]["b2"]["regression_line"]
+    assert line["floor"] == round(0.75 - (hi - lo) / 2, 4) and line["talk"] == 0.7 and line["talk_holds"]
