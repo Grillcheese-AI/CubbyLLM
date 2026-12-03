@@ -1043,3 +1043,35 @@ line and no check are added, and the 50-conversation read does not count them.
   4. a tic: "sounds like" in 16% of replies, "a lovely" in 3%;
   5. tu/vous: mostly mirrored, once not; the sheet has no line on it (Nick's to set);
   6. a definition from the writer's own knowledge (00192) where the host handed over no fact.
+
+### 1,000 conversations, the next 500 through the Claude API, and a learning curve (Nick, 2026-12-03)
+Nick: "do we absolutely need the 20k records or we can create like 500 more with sonnet and use 1k ?", then "what if
+we use the claude api? we have 100$ in credits there", and "yes" to the plan below. The 20,000 was the pilot's
+estimate, not a measurement: a learning curve decides how many conversations the go-live set needs.
+1. **Code A fixes the six findings** of Cowork's read (the section above): the persona check's misses, a fact
+   question behind a preamble or in French, the reply's language held to the conversation's, the "sounds like" tic,
+   tu/vous (Nick's rule, pending), definitions the host did not hand over.
+2. **A driver replaces the agent sessions** (Code A, `validation/sft/chat_driver_0079.py`): the step tool in
+   process; two prompts a turn. The user's side gets the persona, the plan and the conversation, and writes the
+   message with its GoEmotions label and strength. Cubby's side gets the sheet, the conversation's language, the
+   conversation and the Mood, Shade, They seem and Facts lines, never the persona. A refused reply is written again
+   with the refusal's reason, up to twice, as now. Conversations run in parallel, back off on rate limits and resume
+   from what is saved. Two backends: the Claude API (the sheet cached) now, and an OpenAI-compatible server (vLLM)
+   for the open-model redraft. The key comes from the environment and is never logged or written. The driver stops
+   at a budget given on its command line, counted from the API's usage fields and the price table. Every row records
+   the backend, the model id and the side it wrote.
+3. **A 20-conversation test** on Sonnet 5.5 (both sides): cost a conversation, the first-try pass rate, Cowork's
+   read. Cowork's estimate is about $0.05 a conversation ($20-40 for 500); Cowork reports the measured cost to Nick
+   before the rest.
+4. **480 more** (new plans from personas not yet drawn, the test's personas never; one plan in three asks a fact,
+   seeded with a question the drafting server verifies with the web off; 8 to 14 Cubby turns; the same checks).
+   Nick sets a spend limit on the key's workspace; the driver's budget stays under it.
+5. **The learning curve:** the talk seat trained on a quarter, a half and all of the about 10,000 rows, the 0079 test
+   read each time (the perspective set, which Cowork writes before the first read; E6; Nick's blind comparison). Flat
+   between a half and all: 1,000 conversations are enough. Still climbing: more, sized by the curve.
+6. **The go-live redraft** through the same driver with an open-weight model whose license lets its output train
+   another model (Apache 2.0 or MIT, checked on the model card), served by vLLM on Colab or a Runpod pod; a pilot of
+   50 conversations for each of two or three candidates first. Rows written by Claude, through Claude Code or the
+   API, never go into an adapter that ships.
+- Still Nick's: tu/vous (Cowork's proposal: Cubby mirrors the user, "tu" until the user shows one), and the nine
+  conversations left open when two sessions were stopped (finish them through the driver, or leave them).
