@@ -119,7 +119,8 @@ Added to the acceptance:
   `tests/sources/test_wikidata_parallel.py` (5), `tests/serve/test_warm_boot.py` (4),
   `tests/reasoning/test_ask_budget.py` (3), `tests/serve/test_board_yes_ask.py` (1), `tests/test_world_cache.py` (4),
   `tests/validation/test_exp_0092_serving.py` (2), `test_exp_0092_addendum.py` (3). Each flag off: the record and
-  the answers as before. The whole suite: SUITE.
+  the answers as before. The whole suite: 2,312 passed, 47 skipped, 1 failed after merging master (`eb22713`):
+  `test_chat_driver_0079` needs the `anthropic` module, not installed in this venv; not this order's.
 - **Measured:** each acceptance line below: steps 1-4 met; the addendum's lookups and boot met; **the chat gate
   missed** (4.65 s at the median against 1.5 s), with where its time goes.
 - **Step 1, the stage times (2026-12-03, before any change):** `CB_STAGE_TIMES=1` puts `times` on each ask record

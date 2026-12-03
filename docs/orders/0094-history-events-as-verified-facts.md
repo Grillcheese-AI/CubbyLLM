@@ -78,7 +78,8 @@ on year-only dates, template filler ("These events had lasting historical impact
   verified answer and its wording), `tests/validation/test_history_events.py` (7: the start decided, near titles,
   clusters, tradition, the record, the change list, the acceptance's check),
   `tests/validation/test_exp_0094_events_read.py` (3); `tests/reasoning/test_uncertified.py` steadied (it compared a
-  second-resolution `ts`/`id`). The whole suite: SUITE.
+  second-resolution `ts`/`id`). The whole suite: 2,312 passed, 47 skipped, 1 failed after merging master (`eb22713`):
+  `test_chat_driver_0079` needs the `anthropic` module, not installed in this venv; not this order's.
 - **Measured, the build** (offline from its own Wikidata cache;
   [log](../../validation/logs/build_history_events_2026-12-03.json)):
   3,934 rows -> **789 events** (258 merged from copies); 198 matched to a Wikidata item (30 matches rejected); 287
