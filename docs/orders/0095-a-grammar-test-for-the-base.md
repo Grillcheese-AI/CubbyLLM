@@ -1,5 +1,5 @@
 # 0095 - A B2 grammar and vocabulary test for the base and the talk seat, scored with no generation
-status: open (Code B, after 0094; the read needs the GPU for a few minutes)
+status: in progress (Code B, 2026-12-03; the parser while the card is busy; the read waits for the card)
 written: 2026-12-03 by Cowork · approved: 2026-12-03 by Nick ("yes") · hypothesis: H-E5 (the 450M base), H-E6 (the talk seat)
 
 ## Why
