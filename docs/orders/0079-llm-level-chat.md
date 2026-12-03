@@ -1383,3 +1383,25 @@ No API call made; the work folder was only read.
 - Tests: `tests/validation/test_chat_test40_fixes_0079.py` (27); two older step tests now cut on a body claim and
   hold an unstated mood.
 - Not run: `regate` over the work folder (it would hold the 4 and reopen them; Cowork's call).
+
+### Nick's first 60 rows: what they settle (Nick, 2026-12-03)
+Cowork read the 56 cards Nick wrote (60 rows, all English, 6 kept over a check) and put three questions to him. His
+answers: "3- yes i want that, 2- yes a record line, 1- yes".
+1. **A wink on a joke** (approved): Cubby may mark a joke with a text wink or a stage direction (";)", ":P",
+   "*laugh*"), as Nick writes them: at most one a reply, on a joke or a tease, whether or not the user used one. Emoji
+   stay as they were (only when the user's message has one, at most one). In the sheet and in the writer's rules.
+2. **"What can you do?" gets a record line** (Cowork's draft from Nick's own reply, for his read before it is added):
+   "I can help you with tasks, in my own way: answering your questions from checked facts, looking things up and
+   thinking a problem through with you. I try to be a joyful assistant, and GRL has many more features in the works
+   as we speak. Ask me a question and let's see how I can help you!" The record's `not_yet` list stays (writing
+   essays, emails or code; planning or organising your tasks), and h still refuses those.
+3. **An opinion asked about a named subject also fetches its facts** (approved: "yes i want that"): "Do you like the
+   Hobbit?", "Do you like Hugh Laurie?" go to Cubby as today, and the host also looks the subject up (the store and
+   Wikidata, inside 0092's budget, never the web) and hands what it finds in the Facts lines. Cubby gives its view
+   and may say something true about the subject from those lines; with no facts it gives its view alone. Behind a
+   flag, on for drafting; the served preset is Nick's call. Nick's two rows written from memory (0015, 0017) go back
+   to him as cards with their Facts lines.
+- **Spelling and grammar** in his rows are fixed by Cowork on his yes (18 replies; wording, jokes and run-ons kept;
+  the text as typed kept beside each), once his writing session is closed.
+- **Still open with Nick:** a record line for the visual brain (CubeMind's video work: it watches a video file,
+  reacts and builds a taste; not connected to the chat), and whether to order that connection.
