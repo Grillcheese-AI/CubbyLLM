@@ -78,9 +78,22 @@ nothing, Cubby may ask for a link the user trusts).
 - **The answer:** said as the page's, attributed to the user's link ("the page you sent says ..."), not as a checked
   fact and not as "reports say" (one source); nothing written to the store. A page that does not load, or says nothing
   about the subject, is said so plainly.
+- **No poisoning** (Nick: "the url should be filtered to ensure no poisoning"):
+  - **never learned:** a claim from a user's link never reaches the store, the sleep cycle's input
+    (`ask_history.jsonl`: the record is marked "user link" and the sleep cycle skips it) or any training row;
+  - **the link filtered:** a bare IP address, a URL shortener, a local denylist (git-ignored, Nick's to fill) and a
+    type that is not text or HTML refused; the size cap before reading;
+  - **only what a reader sees:** scripts, styles, comments, hidden elements and meta text dropped before the read, so
+    text planted for a machine is not read;
+  - **the record first:** where the page contradicts Cubby's record, the record wins and Cubby says both ("the page
+    says X; my record says Y");
+  - **audited:** the record keeps the URL, the fetched page's hash and the claims read from it.
 - **Tests:** a local and a private address refused (and a public name that resolves to one); a redirect to a local
-  address refused; an instruction planted in a page not followed; the reply attributes every claim to the page.
-- **Gate:** 0 fetches to a local or private address in the tests and the read; 0 claims from the page spoken as fact.
+  address refused; an instruction planted in a page not followed; hidden text not read; a page contradicting the
+  store answered with the record; no user-link claim in the store, the sleep queue or a row after the tests; the
+  reply attributes every claim to the page.
+- **Gate:** 0 fetches to a local or private address in the tests and the read; 0 claims from the page spoken as fact;
+  0 user-link claims learned.
 
 ## Report
 <!-- Claude Code fills this in, then sets status: review -->
