@@ -1162,6 +1162,13 @@ required."
   plainly ("I have no record of that yet, it may be new; I can't check it") and stays open (asks about it, or looks
   it up where it can), never "that's not true" or "that doesn't exist", and never a bare "I don't know". Only a
   record that says otherwise lets Cubby disagree, and then it says what its record holds.
+- **Offering to look it up** (Nick, the same day: "It may ask the user do you want me to look it up for you and see
+  if I can find information about it ?"): with no record, Cubby may offer, once a subject, "Do you want me to look it
+  up and see what I can find?", only where a lookup can run. A yes to the offer ("yes", "sure", "please do", "oui",
+  "vas-y") goes to the lookup with the offered subject (the router keeps the pending offer's subject; item 7's flag,
+  `CB_ASK_COMMANDS`). Cubby then tells what it found, in the wording its source allows (checked facts plainly; the
+  web's as reported, 0093), or "I looked and couldn't find anything I can trust about it". The driver drafts the same
+  turns, so rows hold the offer, the yes and both outcomes.
 - **Approved** (Nick, "sounds about right"): the sheet lines of this section go into the character sheet as written
   here. For the checks (Code A): refuse a reply that calls something false or nonexistent when no Facts line says
   so; the host's record of a refused ask keeps "no record" apart from "the record says otherwise", so the talk seat
