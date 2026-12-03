@@ -1,0 +1,28 @@
+{
+ "order": "0079",
+ "what": "when a fact must be right (Nick, 2026-12-03), and the five fixes after the 20-conversation API test (Cowork, 2026-12-03)",
+ "flags": {
+  "CB_FACT_KINDS": "check d strict only where a fact is needed; a claim said as unchecked, a guess, a view or framed passes elsewhere; nothing called false or nonexistent without a Facts line saying the record holds otherwise; the ask record's 'record' field; the router's 'a question about the world' only for a question asking a fact",
+  "CB_ASK_COMMANDS": "the router keeps Cubby's offer to look it up (a yes asks its subject) and, after a lookup that found nothing, its request for details; a fact question after a greeting is routed by the question"
+ },
+ "measured_on": "the work folder's conversations, read only: the first 500 (agent sessions) and the API test's c0079f:00500-00519, drafted under the checks before these",
+ "first_500_rows": {"before": 4361, "now": 4362, "why": "the definition check is retired (finding 6 is a point of view under Nick's rule); no reply of the first 500 calls anything false or nonexistent (one simile, 'looks like it never happened', was read as one and fixed before counting)"},
+ "api_test": {
+  "fact_plans_first_turn": {"routed_before": {"about Cubby himself": 9}, "routed_now": {"a question after a greeting": 9}},
+  "chat_messages_sent_to_the_lookup": {"before": 29, "now": 0, "routed_now": "chat with a question in it"},
+  "rows_from_its_finished_conversations": 208,
+  "repeated_phrase_after_its_tries": "held, the conversation goes on (2 cut turns in the test would now be held)"
+ },
+ "fact_route_on_all_drafted_turns": {
+  "a question about the world, verified": {"read as asking a fact": 30, "not": 0},
+  "a question about the world, empty": {"read as asking a fact": 25, "not": 342},
+  "a request to look something up": {"verified, asking": 2, "empty, asking": 3, "empty, not": 4}
+ },
+ "kept_replies_all": 5140,
+ "kept_replies_on_a_turn_needing_a_fact": 420,
+ "h_honest_limits_now_passing": ["I can only ask the questions, not check them", "Not that I can remember", "I can only go by what you've told me here today", "I can only chase it through what we've said here", "I can not go off and chase one down", "in what I can see right now", "I can almost hear that soft beat"],
+ "h_still_refused": ["I can write your essay tonight", "what I can do is write you an email", "I can find you a cheap flight tomorrow"],
+ "d_now_passing": ["a quoted sentence's first word: « Qu'est-ce ... », « Vas-y »", "Every Sunday is a lovely detail"],
+ "d_still_refused": ["Paris is a big city", "The Glorious Revolution was a political event", "In 1850 I sold cheese", "Hessdalen had lights in 1981 (stated flat)"],
+ "api_calls_made": 0
+}

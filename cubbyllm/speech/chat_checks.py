@@ -26,7 +26,7 @@ __wiring__ = "WIRED"
 
 _WORD = re.compile(r"[a-zà-ÿœæ0-9]+(?:['’][a-zà-ÿ]+)?", re.I)
 _UNIT = re.compile(r"[^.!?\n]+")
-_CAN = re.compile(r"(?:\bI (?:can|could)(?!['’]t|not)\b|\bI(?:'m|’m| am) able to\b|\bje (?:peux|sais)\b)(?P<rest>[^.!?:\n]*)", re.I)   # a colon ends it (a list follows)
+_CAN = re.compile(r"(?:\bI (?:can|could)(?!['’]t|\s*not\b)\b|\bI(?:'m|’m| am) able to\b|\bje (?:peux|sais)\b)(?P<rest>[^.!?:\n]*)", re.I)   # a colon ends it (a list follows)
 _CANT = re.compile(r"(?:\bI (?:can['’]t|cannot|can not|could ?n['’]?t)\b|\bI(?:'m|’m| am) not able to\b|"
                    r"\bI (?:don['’]t|do not) have\b|\bje ne (?:peux|sais) pas\b|\bje n['’]ai pas\b)(?P<rest>[^.!?:\n]*)", re.I)
 _OFFER = re.compile(r"^\s*(?:(?:help|assist)(?:\s+(?:you|vous|toi))?(?:\s+(?:with|avec)\s+(?:that|this|it|anything|ça|"
@@ -59,7 +59,9 @@ _NOT_KNOWING = re.compile(
     r"(?:say|tell\s+(?:you|for\s+sure|what|whether|if|which|how|much)|speak\s+to|confirm|be\s+sure|answer\s+that|"
     r"check\s+that|know\s+for\s+sure)\b|"
     r"(?:grand[- ]chose|beaucoup|tout|si\b|ce\s+qu|quoi|d['’]info|d['’]informations|de\s+détails|de\s+faits|ça\b|"
-    r"de\s+mains|de\s+corps|(?:te\s+)?dire|confirmer|savoir))", re.I)
+    r"de\s+mains|de\s+corps|(?:te\s+)?dire|confirmer|savoir|"
+    # "je ne peux pas t'en parler / t'en dire plus / vous indiquer un endroit précis" (0079's first batch, 2026-11-28)
+    r"(?:t['’]en|vous\s+en|en)\s+(?:parler|dire)|(?:(?:te|vous|t['’])\s*)?(?:indiquer|préciser|recommander)))", re.I)
 # order 0079 (Cowork, 2026-11-21; the pilot's next 50 conversations): h still refused true lines. What a model has not
 # got ("I don't have friends the way you do", "I don't have a car", "je n'ai pas de famille", "I don't have one to root
 # for"), what it cannot do without a body ("I can't watch anything myself", "I can't judge their music from here") and
@@ -87,6 +89,9 @@ _MODEL_LACKS = re.compile(
 # "anyone to tell", "a book in mind", "a solution on hand", "de coin précis à te proposer"). Saying what Cubby has not
 # got is refused only when it denies what the record says Cubby has: its languages, its mood, access to its facts.
 _HAS = frozenset("lang engl fren angl fran mood hume acce".split())   # stems: language, English, French, mood, access
+_SHEET_CAN = frozenset("joke pun puns blag".split())   # what the sheet has Cubby do: jokes and puns (blagues)
+# a base model's stock refusal is never Cubby's limit: "I can't make that request", "I can't help with that request"
+_STOCK = re.compile(r"^\s*(?:help|assist|make|do|comply|fulfil+|process|provide)\s+(?:you\s+)?(?:with\s+)?(?:that|this|your|such)\s+(?:request|content)", re.I)
 # "I can't give you a real take on it", "I can't explain its meaning", "I can't really pick one": not knowing
 _CANT_SAY = re.compile(r"^\s*(?:(?:really|quite|honestly)\s+)?(?:pick|choose|explain|recommend|be\s+(?:a|an)\s+\w+|"
                        r"give\s+(?:you\s+)?(?:a|an|any|much\s+of\s+an?)\s+(?:\w+\s+)?(?:take|answer|opinion|view|verdict|rule|"
@@ -96,10 +101,17 @@ _FR_PAST = re.compile(r"^\s*(?:encore\s+|jamais\s+|vraiment\s+|bien\s+)?(?!plus\
                       re.I)
 _RELATIVE = re.compile(r"(?:\b(?:anything|nothing|much|more|whatever|all|any)\b[^.!?,;:\n]{0,40}|"   # "nothing on it I can share"
                        r"\b(?:glad|happy|pleased|nice)\s+|\bce\s+que\s+|"                    # "glad I could help", "ce que je sais"
+                       # "in what I can see right now", "not that I can remember" (0079's API test, 2026-12-03)
+                       r"\bwhat\s+|\bnot\s+that\s+|"
                        r"\b(?:a|an|the|one|some|every)\s+(?:\w+\s+){0,2}?\w+\s+)$", re.I)        # "a plan I can get behind"
-_CAN_HEAR = re.compile(r"^\s*(?:(?:only|still|just)\s+)?(?:hear|picture|imagine|guess|enjoy|sense|relate|feel\s+how|"
+# what Cubby does with only the conversation (0079's API test, 2026-12-03): "I can only go by what you've told me", "I
+# can only ask the questions, not check them", "I can only chase it through what we've said", "I can almost hear it"
+_CAN_HEAR = re.compile(r"^\s*(?:(?:only|still|just|almost|nearly|really)\s+)?(?:hear|picture|imagine|guess|enjoy|sense|"
+                       r"relate|feel\s+how|go\s+(?:by|on|off)\b|work\s+(?:with|from|off)\b|chase\s+\w+\s+through\b|"
+                       r"speak\s+for\s+what\b|ask\b|"
                        r"tell\s+you\s+what\s+I\s+have|"                    # "I can only tell you what I have": the record
-                       r"see\s+(?:why|how|that|what|it|clearly)|get\s+behind|tell\s+(?:how|that|it['’]s|you['’]re))\b", re.I)
+                       r"see\s+(?:why|how|that|what|it|clearly)|get\s+behind|tell\s+(?:how|that|it['’]s|you['’]re)|"
+                       r"say\s+(?:I|that|je))\b", re.I)   # "I could say I toured the 1700s, but that's just a joke"
 _KNOW_THAT = re.compile(r"^\s*(?:que|qu['’])", re.I)        # "je sais que X": knowing a fact, not an ability
 
 
@@ -175,10 +187,13 @@ def abilities(reply: str) -> list[str]:
         said = m.group(0).lower().replace("’", "'")
         past = said.startswith("je n'ai") and _FR_PAST.match(rest)
         bare = {_stem(re.sub(r"^(?:qu|[dljnsmtc])'", "", w)) for w in _fold(rest)}   # "d'humeur" is "humeur"
-        lacks = said.startswith(("i don't have", "i do not have", "je n'ai")) and not bare & _HAS
-        if not c or past or lacks or _IDIOM.match(rest) or _SURE.match(rest) or _NOT_KNOWING.match(rest) \
-                or _MODEL_LACKS.match(rest) or _CANT_SAY.match(rest) or set(head) & _CHECKED \
-                or any(c <= line for line in cant):
+        # order 0079 (Cowork, 2026-11-28, the batch's b005-b010): saying what Cubby cannot do is the sheet's own line
+        # ("I can't stream anything, I only talk in text", "I can't join you on the trail", "I can't look after
+        # anyone"). A "can't" or "don't have" is refused only when it denies what the record says Cubby has or can
+        # do: its languages, its mood, its facts, a can-do line ("I can't tell jokes").
+        denies = bool(bare & (_HAS | _SHEET_CAN)) or any(c and c <= line for line in can) or bool(_STOCK.match(rest))
+        if not c or not denies or past or _IDIOM.match(rest) or _SURE.match(rest) or _NOT_KNOWING.match(rest) \
+                or _CANT_SAY.match(rest) or set(head) & _CHECKED or any(c <= line for line in cant):
             continue                                              # "je ne sais pas" alone; the record says so
         bad.append(f"ability: {m.group(0).strip()[:60]}")
     return bad

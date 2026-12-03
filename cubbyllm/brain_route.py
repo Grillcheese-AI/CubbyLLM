@@ -57,12 +57,40 @@ class BrainRoute:
     _HOWTO = re.compile(r"^\W*(how|what)('s| is| are)? (the best way to\b|(do|does|can|could|should|would|might) (i|we|you|one|someone|it)\b)|"
                         r"^\W*how to\b|^\W*comment (est[- ]ce qu'on|est[- ]ce que je|on|je|peut[- ]on|faire pour|puis[- ]je|fait[- ]on)\b", re.I)
 
-    def needs_facts(self, text: str) -> tuple[bool, str]:
+    # everyday casual questions and first-person small talk that should never be ambushed into the fact VM:
+    # checked after parse_question() so real fact-grammar questions still go to reasoning
+    _CASUAL_Q = re.compile(
+        r"\b(what(?:'s| is) (?:up|new|happening|going on)|how(?:'s| is) (?:your day|life|everything|your week|things)|"
+        r"how (?:have you been|did your day go|was your day)|(?:are )?you (?:there|busy|okay|ok|alright|ready|awake)\b|"
+        r"(?:wanna|want to|can we|let'?s) (?:chat|talk|hang out)|you know what i mean|"
+        r"quoi de neuf|tu fais quoi|tu vas bien|[çc]a va(?: bien)?|on jase|on parle|bonne journ[ée]e|"
+        r"t'en penses quoi)\b|"
+        r"^\s*(?:right|isn't it|don't you think|you think|really|seriously|non|hein|vrai)\s*\?\s*$", re.I)
+
+    _PERSONAL_STMT = re.compile(
+        r"^\s*(?:i(?:'m|’m| am| was| have|'ve|’ve| had| just| feel| felt| love| hate| miss| went| got| tried| watched|"
+        r" played| made| ate| drank| slept| worked| had a)\b|my\s+\w+|"
+        r"je\s+(?:suis|vais|me sens|pense|trouve|viens|travaille|regarde|joue)\b|"
+        r"j['’](?:ai|aime|adore|en ai|suis)\b|m(?:on|a|es)\s+\w+)", re.I)
+
+    def needs_facts(self, text: str, kept: dict | None = None) -> tuple[bool, str]:
         """Does answering need facts about the world? Facts: a question the
         fact grammar parses, or a wh-question that is not about Cubby himself
         or a matter of taste. No facts: identity turns, feelings, opinions,
-        creative asks, small talk."""
+        creative asks, casual chat, small talk. `kept` (else `self.lookup_offer`): the
+        offer to look it up the last reply made, or its request for details."""
         from cubbyllm.reasoning import parse_question
+        from .reasoning import ask_commands, ask_self    # order 0079, items 6 and 7 (CB_ASK_SELF, CB_ASK_COMMANDS)
+        kept = kept if kept is not None else getattr(self, "lookup_offer", None)
+        if ask_commands.on() and ask_commands.answer_to(kept, text):   # a yes to the offer, or the details asked for
+            return True, ask_commands.LOOKUP_ROUTES[0 if kept["kind"] == "offer" else 1]
+        if ask_commands.on() and ask_commands.is_command(text):   # "look up X", "do you know who X is": a lookup
+            return True, "a request to look something up"
+        q = ask_commands.question_after(text) if ask_commands.on() else None
+        if q and q != text and self.needs_facts(q, kept)[0]:   # "hi cubby! quick question, when was X born?" went "about
+            return True, "a question after a greeting"         # Cubby himself" (9 of 9 fact plans, 0079's API test)
+        if ask_self.on() and ask_self.about_you(text):   # "where have you traveled?": Cubby's own, never the world's
+            return False, "about Cubby himself"
         if is_identity_question(text):
             return False, "about Cubby himself"
         if self._HOWTO.search(text):                     # "how can we implement svd?": procedural, no fact to ground -> talk
@@ -71,10 +99,17 @@ class BrainRoute:
             return True, "the fact grammar parses it"
         if self._CAPABILITY.search(text):                # "do you know how to write code?" (live misroute 2026-09-03): about Cubby, not the world
             return False, "about Cubby himself"
+        if self._CASUAL_Q.search(text):
+            return False, "casual chat"
         if self._NO_FACTS.search(text) and not (self._WH_FACT.search(text) and not self._ASK_TO_PRODUCE.search(text)):
             return False, "a feeling, opinion or creative ask"
         if self._QUESTION.search(text):
+            from .speech import fact_kinds               # 0079 (CB_FACT_KINDS): only a question asking for a fact;
+            if fact_kinds.on() and not fact_kinds.asks_fact(text):   # 29 chat messages with a "?" went to the lookup
+                return False, "chat with a question in it"           # in the API test, all empty
             return True, "a question about the world"
+        if self._PERSONAL_STMT.search(text):
+            return False, "casual chat"
         return False, "small talk"
 
     def route(self, text: str) -> dict:
@@ -102,20 +137,23 @@ class BrainRoute:
         question = bool(self._QUESTION.search(text)) or is_identity_question(text) or bool(self._NO_FACTS.search(text))
         if best_c is not None and (best_m >= 1.0 or (best_m >= 0.5 and not question)):
             return {"cortex": best_c, "score": best_m, "needs_facts": False}
-        world, score = route_world(self.worlds, text, self.oracle)
-        tau_eff = self.chat.chem.modulate_threshold(self.route_tau)
+        from .reasoning import ask_commands              # a yes to the offer to look it up asks the offer's question
         facts, why = self.needs_facts(text)
+        asked = ask_commands.answer_to(getattr(self, "lookup_offer", None), text) if why in ask_commands.LOOKUP_ROUTES else None
+        q, extra = asked or text, ({"ask": asked} if asked else {})
+        world, score = route_world(self.worlds, q, self.oracle)
+        tau_eff = self.chat.chem.modulate_threshold(self.route_tau)
         if facts:
-            hit = self.lookup_world(text)                # an exact hop-0 hit in a world's triple index beats any similarity (exp_m4, 2026-09-04)
+            hit = self.lookup_world(q)                   # an exact hop-0 hit in a world's triple index beats any similarity (exp_m4, 2026-09-04)
             if hit is not None:
                 return {"cortex": "reasoning", "world": hit, "score": 1.0, "tau_eff": round(tau_eff, 3),
-                        "needs_facts": True, "why": "lookup"}
+                        "needs_facts": True, "why": "lookup", **extra}
         # confident retrieval engages reasoning only for residual small talk: a definite no-facts read (about Cubby,
         # a feeling, a creative ask) stands whatever the store resembles ('do you know how to write code?' hit an
         # 'audio album ... write you a song' fact at 0.377 > tau 0.319 and was answered 'audio album', 2026-09-03)
         if facts or (score >= tau_eff and why == "small talk"):
             return {"cortex": "reasoning", "world": world, "score": score, "tau_eff": round(tau_eff, 3),
-                    "needs_facts": True, "why": why if facts else "retrieval"}
+                    "needs_facts": True, "why": why if facts else "retrieval", **extra}
         return {"cortex": "talk", "score": score, "tau_eff": round(tau_eff, 3), "needs_facts": False, "why": why}
 
     def lookup_world(self, text: str) -> str | None:

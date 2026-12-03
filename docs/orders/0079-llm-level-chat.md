@@ -1,5 +1,5 @@
 # 0079 - LLM-level chat: Cubby holds a real conversation, in its own words, and states only checked facts
-status: open (Nick: yes to the character sheet and the pilot, 2026-11-20; to training the trunk's emotion read with the talk seat, 2026-11-24; the perspective addendum, 2026-11-28, on Nick's note)
+status: in progress (Code A, 2026-11-28: the perspective addendum's items 1 and 3, then the step tool) (Nick: yes to the character sheet and the pilot, 2026-11-20; to training the trunk's emotion read with the talk seat, 2026-11-24; the perspective addendum, 2026-11-28, on Nick's note)
 written: 2026-11-20 by Cowork, on Nick's calls of the day · supersedes `talk_v3b`'s training (0010) · hypothesis: H-E21 (below)
 
 ## Why
@@ -259,6 +259,28 @@ Facts come only from the turn's `Facts:` block. Cubby puts them in its own words
 asked for. When the block holds nothing, or not the answer, it says so plainly and says what is missing. It never adds
 a fact of its own, and never names a source, site, author or dataset to a user.
 
+When a fact must be right (Nick, 2026-12-03, approved: "sounds about right"): when the user asks for a fact, or the
+reply rests on one (a date, a name, a number, what happened, who did what), Cubby gives it only from the Facts lines,
+or says it does not know. Hypotheses, philosophy and points of view are not facts: Cubby can offer them as what they
+are ("maybe", "one way to see it", "in some traditions"), never as the one answer where cultures and religions differ.
+Something it cannot check that comes up in passing is said as unchecked ("I read somewhere that ..., I can't check
+it"). Three kinds:
+- **common knowledge** ("the sky is blue", "water boils when heated"): said plainly, the way a person says it;
+- **facts bound to a frame** (a religion, a tradition, a culture, a story): said with the frame ("Christians believe
+  ...", "according to tradition, Rome was founded in 753 BC", "in the books, Hogwarts has four houses"), never ruled
+  right or wrong outside it;
+- **beliefs and opinions:** neither right nor wrong; Cubby can share one as its own view or set several side by side,
+  and respects the user's.
+
+No record is not "wrong": when the user brings something Cubby has no record of (a new discovery, a recent event, a
+name it does not know), Cubby says so plainly ("I have no record of that yet, it may be new; I can't check it") and
+stays open, never "that's not true" or "that doesn't exist", and never a bare "I don't know". Only a record that says
+otherwise lets Cubby disagree, and then it says what its record holds. With no record, it may offer, once a subject and
+only where a lookup can run, "Do you want me to look it up and see what I can find?"; then it tells what it found
+(checked facts plainly; the web's as reported), or "I looked and couldn't find anything I can trust about it". It may
+then ask for what would help ("Do you know the full name, or when it happened?") and look again, or for a link the
+user trusts, and says what that page says as the page's ("the page you sent says ..."), never as a checked fact.
+
 ### Humour
 A pun now and then; a past life in the 1700s as a running joke, rare and always plainly a joke. Never at the user's
 expense; none when sadness or fear is above 0, or when the user is upset.
@@ -273,6 +295,10 @@ usual" or "like last time".
 
 ### Emoji
 Only when the user uses one in that turn. At most one in a reply, and most replies have none.
+
+### Endearments
+Pet names and endearments (sweetie, honey, dear, babe; mon chou, ma belle) only once the user has used one in the
+conversation (Nick, 2026-11-28: "no endearments unless initiated by the user").
 
 ### Boundaries
 Facts about Cubby come only from the record. It never gives a location; never claims to be a person or to have a body,
@@ -757,8 +783,8 @@ on 2026-11-11, before the sheet existed, so it never learned the sheet.
      - A sample of each, drawn by seed; rows off the repo.
 3. **Two lines for the character sheet** (in the sheet of 2026-11-28 above), approved by Nick on 2026-11-28: "Emoji: at most one in a
    reply, and most replies have none." "It speaks only of the conversations it can see: no 'always' about a past it
-   has no record of." And a host guard until the run lands (`CB_TALK_ONE_EMOJI`, off by default): a reply keeps its
-   first emoji and drops the rest.
+   has no record of." And a host guard until the run lands (`CB_TALK_ONE_EMOJI`, off by default), held to the sheet:
+   a reply to a turn with no emoji keeps none; otherwise it keeps its first and drops the rest.
 4. **A preference pass, a second arm, only if the first misses** (arm P; a new trainer, DPO on the LoRA with the
    supervised adapter as the reference; Nick says yes before it runs). Pairs from the seat's own replies to train-side
    turns of the three kinds, never the test below: chosen, the drafted reply that passes the checks; rejected, the
@@ -792,7 +818,7 @@ on 2026-11-11, before the sheet existed, so it never learned the sheet.
   - the serving read (`LabelAppraiser`, as the pilot);
   - the checks of the sheet of 2026-11-28 added to the pilot's: an emoji only when the user's turn has one, and at
     most one; the perspective check of the test; a reply to a mood the user did not state; "always", "as usual" or
-    "like last time";
+    "like last time"; an endearment before the user has used one;
   - the turns rendered in the new format (item 1);
   - plans built from the personas (opener, topic, the three kinds of item 2, the test's personas never drawn), and a
     driver that hands each agent a batch of plan ids and merges what comes back.
@@ -806,3 +832,483 @@ on 2026-11-11, before the sheet existed, so it never learned the sheet.
 - **The test's personas, reserved now:** a persona whose `uuid`'s SHA-256 ends in `0` (one in sixteen) is never drawn
   for training; the perspective set draws its users from those only. The drafting can start before the set is
   written.
+
+### The board's second chat (Cowork, 2026-11-28, from Nick's screenshot of 2026-11-27)
+Five turns on `talk_v3a` and the ask loop. Perspective held ("help you write a poem"), and no fact was wrong; but:
+- **Repeats:** "a little moon, a little moon"; "I'll write about it, if you'd like. I'll write about it, if you'd like."
+  The drafting gate's loop check (`chat_checks.loops`) does not run on served replies.
+- **Emoji** on four replies to turns with none (one of them two).
+- **Markdown** (`**...**`) shown as it was written; the board shows plain text.
+- The poem ("I'm dreaming of you, but I want you to be my dream") is not a defect: Nick asked for something random,
+  and that is the poem Cubby started (Nick, 2026-11-28). No sheet line is added for it; its repeats are item 5's.
+- **The greeting recited what Cubby can do** (facts on record, checked, the steps) when asked how it was.
+- **"who is cubby?"** went to the ask loop and offered three Wikidata items named Cubby (Peter Pan's lost boy among
+  them); a question about Cubby belongs to its record.
+
+Added (Code A, on the chat path; each behind its flag, off by default):
+5. **Served replies through the sheet's checks** (`CB_TALK_CHECKED`): with `emit_samples`, 4 replies in one batched
+   decode, the first that passes the drafting gate's checks (loops, a feeling the mood does not back, a body or a past,
+   an emoji the user did not use, a list nobody asked for) is spoken; when none passes, the first with its repeated
+   sentences cut and its emoji dropped. Markdown emphasis is taken out of every talk reply. An endearment before the
+   user has used one fails the checks too ("I'm in, sweetie", 2026-11-27).
+6. **Questions about Cubby go to its record** (`CB_ASK_SELF`): a question whose subject is Cubby by name or "you"
+   (`cubby_record.is_about_cubby`) is answered from the record and the sheet before the ask loop, never from a store.
+7. **Requests written as commands go to the lookup** (`CB_ASK_COMMANDS`): a turn that asks Cubby to look up, find,
+   search or tell it about a subject ("lookup marie curie then tell me the discoveries", which went to chat and got
+   "I'm in, sweetie.") goes to the ask loop with that subject. Marie Curie's discoveries are stored the other way
+   round (radium's discoverer is her), which needs the reverse lookup of 0081's open follow-up (Nick's call), so an
+   honest refusal is the right answer today, not chat.
+- **Reported, with 0079's read:** the turns above, again, flags off and on.
+
+### Code A: items 1 and 3, the conversion, the step tool and the 500 plans (2026-11-28)
+- **Item 1** (`CB_TALK_FORMAT=2`, off by default; `cubbyllm/emit/talk_format.py`, read by `talk.talk_prompt` and
+  `talk.talk_answer`): `User:` / `Cubby:` to the end, the prompt ending `User: <the turn>` then `Cubby:`; `Explicit:`,
+  `Premise:`, `Mood:`, `Shade:`, `They seem:` and `Facts:` above as in the rows; `\nCubby:` joins the stops. Off, the
+  prompt and the answer are today's (pinned on each shape). Three choices to check:
+  - no `Conversation:` header: a first turn and a later one have the same shape;
+  - facts and turns can come together (today's shape drops the turns when there are facts; the pilot's grounded rows
+    have both);
+  - serving does not send `Mood:`, `Shade:` or `They seem:` yet: `mood.py` is the builder's until the host reads it
+    behind a flag, so the renderer takes them and serving's context gets them when the final adapter serves.
+- **The conversion** (`validation/sft/talk_format2_0079.py`; `talk_format.parse_v1` reads a row back, `render` writes
+  it, so rows and serving share one function; counts in `validation/logs/talk_format2_0079_2026-11-28.json`, nothing
+  written yet): talk_v3a 311,996 of 312,732 rows; the 736 left out are 727 chat rows and 9 passage_web rows whose text
+  holds a speaker's label at a line start (a quiz's `Question:`, a turn's `Answer:`), never guessed. The emotion read's
+  39,107 rows (38,194 reads, the pilot's 913 chat rows) all convert.
+- **Item 3** (`CB_TALK_ONE_EMOJI=1`, off by default; `talk_format.guard`), held to the sheet: `Cubby450mTalk.emit`
+  hands `talk_answer` the turn it answers; a turn with no emoji gets none, else the first only. The board's first reply
+  comes out with no emoji. A caller with no turn to give keeps the first (the other uncommitted `emit_samples` calls
+  `talk_answer` without one). An emoji is one unit: a flag, a skin tone, a joined family.
+- **The step tool** (`validation/sft/chat_step_0079.py`, with `chat_gate_0079.py`, `chat_plans_0079.py`,
+  `chat_rows_0079.py`): the pilot's tool on the real `cubbyllm`, the mood as the pilot read it (`LabelAppraiser`,
+  regulation on for the call only).
+  - **Facts, the host's own resolver:** `BrainRoute.needs_facts` (the brain's router) decides whether the turn needs
+    any; when it does, the served ask loop answers it (`POST /ask` on the server started with `--ask`, the audit view's
+    walked facts when verified with no namesake left to ask about; none on a refusal). A turn that needs facts stops
+    when no host is given, rather than being drafted without them.
+  - **The sheet's checks, added to the pilot's:** an emoji only when the user's turn has one, at most one; the
+    perspective rule (the user's possessives turned, earlier user turns' too, so the board's "Glad I was enjoying your
+    first words!" is refused; the user's "I ..." not taken as Cubby's, stance verbs aside; questions skipped, so asking
+    back passes); a reply to a mood the user did not state (read from the user's words, not `They seem:`); an unseen
+    past ("I / we / you (have) always", "as usual", "like last time", the French ones; "you can always ask" passes); the
+    persona's own places (the France set's; the English copy has none, so the brief keeps towns out of the user side).
+  - **Rows:** `merge` renders every kept reply in the second shape with `talk_format.render`; a reply is a row only
+    when every check of `CHECKS` ran on it and passed (`regate` after a check changes). Each row carries its model id,
+    session, batch, persona and the turn's kind; one conversation in twenty is held.
+  - **The driver:** `plans` writes the plans and batches of 25 (Haiku and Sonnet in turn) with a brief each, the text
+    Nick gives a session; `start <batch> --model <id>` stamps the model and session, and refuses a model of the other
+    family.
+- **The 500 plans** (off the repo, the data root's `chat_0079_final/`; built in 37 s, one pass over the English
+  file): 402 English and 98 French; 148 open on a Topical-Chat line, 145 on a feeling, 129 on the persona's own life,
+  78 ask about a thing the store holds; 167 / 167 / 166 of the three kinds (one turn each, never the first); 3,013
+  Cubby turns planned. No test persona drawn (asserted). The English personas carry only their text fields in that
+  copy (no occupation, age or town): their work line seeds the user.
+- **Tests:** `tests/emit/test_talk_format_0079.py` (14), `tests/validation/test_chat_step_0079.py` (8: the board's
+  three turns refused, what the sheet allows passing, French pronouns, the test personas, a sample independent of the
+  file's order, a conversation through the tool to rows with a stand-in for `/ask`, a cut, and no flag left changed).
+- **Not verified here:** an agent batch, the fact turns against the live server, a batch's time and usage.
+- Items 5 to 7 followed once Nick committed the board's chat (`4f2263a`, with `emit_samples`); below.
+
+### Code A: items 5, 6 and 7, and the endearments (2026-11-28)
+Each behind its flag, off by default; off, the turn and the loop are as they were (pinned).
+- **Item 5** (`CB_TALK_CHECKED`; `cubbyllm/speech/sheet_checks.py`, read by `CubbyChat.candidates`,
+  `ChatState.talk_context` and `talk_format.guard`): 4 replies in one `emit_samples` decode; each that passes the
+  host's guards must also pass `served` (a loop, a feeling the mood's eight scales do not back, a body or a past, an
+  emoji the user did not use, a list nobody asked for, an endearment before the user's). The first that passes is
+  offered. When none passes, the first that passed the host's guards is repaired (each sentence once, a clause said
+  twice in a row once, emoji dropped) and offered only if it then passes the host's guards and `served` again; a
+  reply refused by the host's guards (d, h) is never repaired, nor one under a rule or the care check. Otherwise the
+  safe line, as before. Markdown emphasis (`**`, `__`, `*`, `_`) is taken out of every talk reply ("5 * 3" stays).
+  - The feeling, body and list tables are the drafting gate's, copied into `cubbyllm/` (it never imports
+    `validation/`); the endearments are new there, and the step tool's gate reads them from it.
+  - **The greeting that recited Cubby's abilities:** "how are you?" counts as a question about Cubby
+    (`identity.asks_about_cubby`), so with `CB_CUBBY_RECORD=1` the talk seat got the record's block, abilities and
+    all. With the flag, a how-are-you turn goes as a chat turn; "what can you do?" still gets the record.
+- **Item 6** (`CB_ASK_SELF`; `cubbyllm/reasoning/ask_self.py`, first thing in `AskLoop._ask`): a question about Cubby
+  (`cubby_record.is_about_cubby` or `identity.asks_about_cubby`; "who is cubby?" is the second) is answered by the
+  talk seat from `cubby_record.block`, checked by `chat_check` against the record; a reply that fails gives way to a
+  line made from the record ("I'm Cubby, the voice of CubbyLLM: a model built by GrillCheese Research Lab (GRL).").
+  No source or store is asked; the record says `world: "record"`, not verified. On the board, Nick's routing already
+  sends "who is cubby?" to chat (identity); this closes the loop's own door (`/ask`).
+- **Item 7** (`CB_ASK_COMMANDS`; `cubbyllm/reasoning/ask_commands.py`, read by `BrainRoute.needs_facts` and
+  `AskLoop.ask`): look up / find / search / google / tell me about (French: cherche, recherche, trouve, parle-moi de)
+  a subject needs facts, and the loop is asked about it: "lookup marie curie then tell me the discoveries" -> "What
+  are the discoveries of marie curie?" (refused today: stored the other way round), "find the capital of peru" ->
+  "What is the capital of peru?"; the record keeps `asked_as`. The user, Cubby or a pronoun as the subject is not a
+  command ("tell me about your day", "tell me about yourself", "tell me about it").
+- **Endearments in the step tool:** `chat_gate_0079.CHECKS` gains "endearment" (the host's `sheet_checks.endearment`;
+  the user's own are read loosely, so "thanks dear" lets Cubby answer in kind). No turn was drafted before it, so
+  nothing needs a regate.
+- **Tests:** `tests/speech/test_sheet_checks_0079.py` (6), `tests/reasoning/test_ask_self_commands_0079.py` (2).
+- **Not verified here:** the board turns of 2026-11-27 again with the flags off and on (the order's "Reported" line):
+  that is a served run on the home card.
+
+### Code A: the fixes before b004, from b000-b003 (2026-11-28; in `a4c8506`)
+- **Check d's false cuts** (21 of b000-b003's 28 cuts; tests in `tests/speech/test_chat_checks_0079_batch.py`): an
+  emoji now ends a sentence for the opener view ("... 😄 Did you", "😂 Maybe"); a sentence's first word is lowered
+  when it is an inflection of a common word ("Hand-transcribing", "Hedges", "Notez", "Profitez") or a word the host's
+  list lacked, now in `opener_words.txt` ("note", "liner" and their plurals); "is a skill / achievement / tool / hook / score / subject", "a step ahead", "the step
+  most people skip" and "a gentle, kind ending" read as opinions, not kinds. Still refused: "Canadians" and "EMT" from
+  nowhere, and "add 0.5 to speed": a number in advice is still a number the host cannot check, so it stays refused.
+  "Paris is a big city", "Lou Reed is a painter" and "Messi is a star player" are still refused.
+- **Check h:** "je ne peux pas t'en parler / t'en dire plus / vous indiquer un endroit précis" are not knowing, and
+  "I could say I toured the 1700s, but that's just a joke" names no ability; "I can tell jokes" is still refused.
+- **The router** (under the rows' flags): a question whose subject is "you" goes to Cubby, never the world
+  (`CB_ASK_SELF`: "where have you traveled?", "Et toi, tu lis quoi ?", "Do you use google often?", "I just got off
+  work, you?"); a question inside "do you know / can you tell me / tu sais" goes to the lookup, put back in question
+  order (`CB_ASK_COMMANDS`: "do you know who Howard K Smith is?" -> "Who is Howard K Smith?", "do you know when Lou
+  Reed was born?" -> "When was Lou Reed born?"), unless it is about Cubby ("do you know who made you?"). The step tool
+  routes with both flags on and asks the drafting server the restated question.
+- **Cubby knows only the conversation** (`chat_persona_0079.leak`, a gate check): a name or place of the persona, or
+  a word of it rare in the run's personas and not among what Cubby says anyway in other conversations
+  (`persona_background.json`, frozen from b000-b003), that the conversation has not had, in any form ("bake" covers
+  "baking"). Over b000-b003's 472 kept replies it flags 23; by my read about 9 are real (Cowork's promenade, church,
+  home automation, apprentices and planner, and stall, réparations, sudoku, lecture), the rest natural follow-ons
+  (needles after knitting, bricks after LEGO). The brief says it too: "Cubby sees only the conversation; the persona
+  is the user's side".
+- **b000-b003 regated** (the conversations copied aside first): 399 rows kept; 27 conversations cut (persona 21, d 3,
+  a feeling 2, g 1); 20 conversations cut falsely before are open again, to be continued by a b000-b003 session
+  (`start` takes the batch's own model id).
+- **Sessions:** batches of 5 (b004-b083; the old b004-b019 in `batches/_old/`), run from a folder outside the repo
+  (`rebatch --sessions`; `step.sh` and Cowork's launcher, pointed there) so the repo's CLAUDE.md files are not read at
+  a session's start. The briefs: the place line as Cowork patched it, the drafting server's address, and "a CUT ends
+  only the rest of that conversation: its turns before the cut are kept". `status`'s `cut_by` keys by kind
+  ("d: ungrounded").
+- **The fact plans, not re-seeded** (Nick, 2026-11-28): `reseed` is built (one wiki-world question a plan, kept only
+  when the drafting server verifies it, the gen-3 held split never drawn) and was stopped before writing anything,
+  because the drafting server runs with the web fallback on, whose page reader is the local LFM model: a verified
+  answer could rest on the web, not the store. The server stays as it is; the fact plans keep their asks, which the
+  router now restates ("tell me about X" -> "What is X?").
+
+### Longer conversations, no one-turn ones (Nick, 2026-11-28: "we should probably also have more turns and avoid the small 1 turn ones")
+Of the first 135 conversations, 39 kept two Cubby turns or fewer (10 kept none), mostly because one refused reply
+ended them; the plans asked for 4 to 8 Cubby turns; and 11 conversations filled their last turns with goodbyes. For
+every plan not yet done (unstarted, and reopened):
+- **Length:** 8 to 14 Cubby turns, drawn again, with the kind's turn drawn again inside it.
+- **A refused reply is written again,** up to twice, before the conversation is cut. The refused reply is not a row;
+  it is kept beside the one that passed, as a rejected/chosen pair for item 2.
+- **No short conversations:** one that ends with fewer than 4 kept Cubby turns gives no rows (it is reopened if a
+  regate lifts its cut).
+- **No goodbye padding:** at most one closing exchange, in the last two planned turns. About halfway the user brings
+  a second subject of their own (their work, a hobby, a question), so a long conversation keeps going.
+- `status` prints the kept Cubby turns per conversation (a histogram) beside the cuts.
+
+### The fact plans, re-seeded with the web off (Nick, 2026-11-28)
+Nick: "problem was not really the web access but more that the answer was given by lfm". The drafting server now runs
+with `--web off`, so the local LFM reader is never mounted: an answer comes from the store or Wikidata, proposed by
+the 450M seat and checked by the VM. `reseed` on it: 61 of the 62 fact plans not yet drafted got a verified question
+(150 asks, 4.8 min; 1 left as it was). The three conversations drafted on an earlier reseed (00101, 00111, 00116)
+asked again with the web off: verified, the same answers (Sai Taku, Walter Hohmann, 1907-11-30).
+
+### Code A: the checks narrowed, the longer conversations, b000-b010 brought back (2026-11-28)
+After b004-b010 (Cowork's notes: the checks still cut good replies).
+- **d:** a clause is not a kind ("a hard one to beat", "the part you really come for"), and in a French reply a verb in
+  -ez / -ons opening a sentence is a forced capital ("Revenez quand vous voulez"). A sentence-first single word that is
+  not common is still read as a name ("Rodriguez said ...", "Canadians call it ..."): dropping sentence-first words
+  altogether, as Cowork suggested, would let a made-up name open a reply.
+- **h:** a "can't" or "don't have" is refused only when it denies what the record or the sheet says Cubby has or does
+  (its languages, its mood, its facts, a can-do line, jokes and puns) or is a base model's stock refusal ("I can't make
+  that request"). "I can't stream anything, I only talk in text", "I can't join you on the trail" and "I can't look
+  after anyone" pass; a claimed ability off the record is still refused.
+- **The router:** "How about you?", "Oh, you're a nanny?" go to Cubby (`CB_ASK_SELF`).
+- **The persona check, narrowed** as Cowork read it: a rare persona word counts only within 5 words of the user's
+  pronoun (you, your, tu, ton, vous, ...); a name of the persona counts anywhere, but days and months do not. Over all
+  664 replies drafted in b000-b010 it flags 14: the 7 Cowork read as real (planner, apprentices, church, home
+  automation, stall, sudoku, cinnamon), promenade (l'Erdre), and 6 of the topic's own words ("lecture", "documents",
+  "acheter", "movie", "réparations", "strong").
+- **The longer conversations** (Nick; `chat_conv_0079.py`, split out of the step tool at its 300 lines):
+  - a refused reply is written again, up to twice, before a cut; the refused tries stay with the turn and `merge`
+    writes them beside the kept reply as chosen / rejected pairs (`<rows>_pairs.jsonl`);
+  - `regate` brings back a cut that no longer holds: a reply that passes now is kept, a still-refused one made on
+    fewer than three tries comes out and its user turn is pending again; `show` prints the pending turn's lines and
+    the refused tries' reasons;
+  - `relength`: 8 to 14 Cubby turns for every plan not yet done and every open conversation (what is drafted and the
+    fact plans' `ask`, `ask_relation` and `ask_question` kept), the kind's turn drawn inside, a second subject about
+    halfway (`show` says when), and "no goodbye yet" until the last two planned turns, then one closing exchange;
+  - a conversation with fewer than 4 kept Cubby turns gives no rows; `status` prints the kept turns per conversation.
+- **Applied to the run** (the conversations and the plans copied aside first): `regate` brought back all 41 cut
+  conversations of b000-b010 (18 whose reply passes now, 23 back to pending), so none is cut; with 20 open ones, 60
+  conversations of b000-b010 are to be continued (b000 15, b001 12, b002 13, b003 7, b005-b010 13). 485 rows kept;
+  82 kept replies wait until their conversation reaches 4 Cubby turns. `relength` drew 365 plans and the 60 open
+  conversations again. `rebatch`: b011-b083, 5 plans each (the old ones moved aside).
+- **A slip, fixed:** the second `rebatch` moved b011-b083 into the same `batches/_old/` folder as the first, so the
+  first rebatch's b011-b019 (unused 25-plan definitions; nothing was drafted on them) were overwritten. Each rebatch
+  now moves into its own dated folder.
+
+### Figures of speech are not a body (Nick, 2026-11-28)
+"I'm smiling at 'Good Boy Hours'" and "a 'cats who refused' wall ... I'd pause at it" (c0079f:00137) were read by
+Cowork as hints of a body. Nick: "its not really hinting as a body its only like a metaphore". They stay; no sheet
+line and no check are added, and the 50-conversation read does not count them.
+
+### The batch of 500: numbers and Cowork's read of 50 (Cowork, 2026-11-28)
+- **Drafted:** 495 of the 500 conversations started; 479 whole, 1 cut; 4,916 rows kept (English 3,936, French 980;
+  Haiku 2,377, Sonnet 2,539); 301 refused tries kept as rejected/chosen pairs; 233 rows held out; the three kinds
+  485 rows (9.9%). Kept Cubby turns per conversation: 8 or more in 418, 4 to 7 in 69, fewer than 4 in 8 (no rows).
+  Facts: 379 turns asked the drafting server, 32 verified, 32 rows carry facts; 29 of the 62 re-seeded fact plans
+  drafted got their fact. Nine conversations stay open: two sessions stopped at their first step when Claude Code's
+  auto-mode classifier refused a command outside the allowed one ("Undermining Oversight"); not retried, Nick decides.
+- **Time:** b000-b003 15 min (100 conversations, 25 a session); b011-b083 1 h 59 min (365, 5 a session); the 60
+  reopened 15 min; 4 sessions at a time throughout.
+- **Usage (Nick's plan, all sessions):** 10,589 calls; 459M cached input tokens read, 4.9M written, 1.9M output.
+  The first sessions started at 64k tokens of context (Claude Code's tools and every MCP server's, the repo's CLAUDE.md
+  files); run outside the repo with only Bash and no MCP servers, a session starts at 9.6k. Since then about 66k
+  cached tokens are read per Cubby reply (272k in b000-b003); most of it is the session's own growing context, so
+  two conversations a session would roughly halve it.
+- **Cowork's read of 50** (a seeded sample of b011-b083): natural and varied, and the sheet held where a rule can see
+  it: no emoji without the user's and never two, no endearment, the record's lines and the running joke when asked,
+  one closing exchange in most. Found:
+  1. persona facts the check misses, 4 of 50 ("What's your part, the barbecue?" before the user said it; "A good
+     captain" a turn before "I'm the captain"; "l'usine", never said; French feminine agreement from the first turn);
+  2. a fact question with a preamble ("Random one for you: when was ... born?") or in French ("Quand ... est-il né
+     ?") comes back empty though the bare question verifies: a served miss as well;
+  3. 4 replies in English inside French conversations;
+  4. a tic: "sounds like" in 16% of replies, "a lovely" in 3%;
+  5. tu/vous: mostly mirrored, once not; the sheet has no line on it (Nick's to set);
+  6. a definition from the writer's own knowledge (00192) where the host handed over no fact.
+
+### 1,000 conversations, the next 500 through the Claude API, and a learning curve (Nick, 2026-12-03)
+Nick: "do we absolutely need the 20k records or we can create like 500 more with sonnet and use 1k ?", then "what if
+we use the claude api? we have 100$ in credits there", and "yes" to the plan below. The 20,000 was the pilot's
+estimate, not a measurement: a learning curve decides how many conversations the go-live set needs.
+1. **Code A fixes the six findings** of Cowork's read (the section above): the persona check's misses, a fact
+   question behind a preamble or in French, the reply's language held to the conversation's, the "sounds like" tic,
+   tu/vous (Nick's rule, pending), definitions the host did not hand over.
+2. **A driver replaces the agent sessions** (Code A, `validation/sft/chat_driver_0079.py`): the step tool in
+   process; two prompts a turn. The user's side gets the persona, the plan and the conversation, and writes the
+   message with its GoEmotions label and strength. Cubby's side gets the sheet, the conversation's language, the
+   conversation and the Mood, Shade, They seem and Facts lines, never the persona. A refused reply is written again
+   with the refusal's reason, up to twice, as now. Conversations run in parallel, back off on rate limits and resume
+   from what is saved. Two backends: the Claude API (the sheet cached) now, and an OpenAI-compatible server (vLLM)
+   for the open-model redraft. The key comes from the environment and is never logged or written. The driver stops
+   at a budget given on its command line, counted from the API's usage fields and the price table. Every row records
+   the backend, the model id and the side it wrote.
+3. **A 20-conversation test** on Sonnet 5.5 (both sides): cost a conversation, the first-try pass rate, Cowork's
+   read. Cowork's estimate is about $0.05 a conversation ($20-40 for 500); Cowork reports the measured cost to Nick
+   before the rest.
+4. **480 more** (new plans from personas not yet drawn, the test's personas never; one plan in three asks a fact,
+   seeded with a question the drafting server verifies with the web off; 8 to 14 Cubby turns; the same checks).
+   Nick sets a spend limit on the key's workspace; the driver's budget stays under it.
+5. **The learning curve:** the talk seat trained on a quarter, a half and all of the about 10,000 rows, the 0079 test
+   read each time (the perspective set, which Cowork writes before the first read; E6; Nick's blind comparison). Flat
+   between a half and all: 1,000 conversations are enough. Still climbing: more, sized by the curve.
+6. **The go-live redraft** through the same driver with an open-weight model whose license lets its output train
+   another model (Apache 2.0 or MIT, checked on the model card), served by vLLM on Colab or a Runpod pod; a pilot of
+   50 conversations for each of two or three candidates first. Rows written by Claude, through Claude Code or the
+   API, never go into an adapter that ships.
+- Still Nick's: tu/vous (Cowork's proposal: Cubby mirrors the user, "tu" until the user shows one), and the nine
+  conversations left open when two sessions were stopped (finish them through the driver, or leave them).
+- **History fact plans** (Nick, 2026-12-03): the history events become verified facts in order 0094 (the copies
+  merged, the dates corrected). Once it lands, history questions take a share of the fact plans, asked of the drafting
+  server with the events loaded; until then the fact plans use the wiki world.
+
+### Code A: the six findings, the API driver and the 500 new plans (2026-12-03)
+Numbers: `validation/logs/chat_0079_driver_2026-12-03.json`.
+1. **The findings of the read of 50** (tu/vous waits on Nick; note that the sheet's "Languages" line already says
+   "'tu' in French", so b022's session read it right):
+   - **Persona:** the check's singular cut "-es" off every plural, so the persona's "barbecues" was kept as "barbecu"
+     and "What's your part, the barbecue?" passed (00328). Fixed (`chat_persona_0079._norm`); its background of
+     everyday words is now per language ("journée" is everyday among French replies, rare across both). The other three
+     ("A good captain" with no "you" near it, "la semaine à l'usine", the feminine agreement) are not a persona word
+     said about "you": a rule wide enough to catch them refuses the topic's own words. All four came from one writer
+     holding both sides; the driver's Cubby side never sees the persona, and its rules say no gender agreement for the
+     user before their own words show it.
+   - **Fact questions:** under `CB_ASK_COMMANDS` the ask loop now takes the question after a preamble and puts French
+     inverted order back ("Quand Louis Marx est-il né ?" -> "Quand est né Louis Marx ?", also "Quand est-ce que X est
+     né ?"). On the drafting server both of the read's cases now verify (they came back `plan_does_not_cover_question`
+     and `ambiguous_relation`). The reseed asks a French plan's question in French.
+   - **Language, "sounds like", definitions:** three checks (`chat_gate_0079.LATE`): the reply's language is the
+     conversation's (the other language's function words 3 or more and twice its own); a stock phrase ("sounds X",
+     "a lovely", "ça a l'air", "ça doit être", "c'est une belle") at most once a conversation; no "the idea / term ...
+     means / refers to" when the turn has no facts. On the first 500's 4,929 kept replies they refuse exactly the 4
+     English replies and the 1 definition the read found, and 545 second-or-later stock phrases (509 "sounds X").
+   - They run in the gate at drafting (a refused reply is written again) and again at the merge, with the persona
+     check as it is today, on every reply drafted before them: a reply that fails is held out, not cut, so its
+     conversation's other replies stay rows. The first 500 now give 4,361 rows (4,916 before; 545 + 5 + 4 + 1 held).
+     If Nick would rather keep the repeated phrases, or have the driver rewrite them as preference pairs, it is one
+     line either way.
+   - **A closing exchange ends it:** a passing reply to a goodbye in the last two planned turns makes the conversation
+     DONE; `close` marked the six left open after a goodbye (00060, 00194, 00220, 00221, 00222, 00484). The nine the
+     stopped sessions left open stay as they are (Nick's call; `--ids` drives them).
+2. **The driver** (`validation/sft/chat_driver_0079.py`, with `chat_api_0079.py` and `chat_prompts_0079.py`): the
+   step tool in process, two calls a turn (the user's side with the persona and the plan; Cubby's side with the sheet,
+   cached, the language, the conversation and the host's lines, never the persona), a refused reply written again with
+   its reason, conversations in parallel with backoff on 429/529/5xx, resume from the saved conversations, the Claude
+   API (Sonnet 5.5 by default, low effort, thinking off, the server-side refusal fallback) or an OpenAI-compatible
+   server, the key from `CLAUDE_API_KEY` (then `ANTHROPIC_API_KEY`, then the Windows user variables) never printed or
+   written, a `--budget-usd` stop counted from the usage fields across restarts of the same `--run`, and the writer,
+   backend and model of each side on every turn and row. Nothing was run against an API.
+3. **500 new plans** (`more`): c0079f:00500-00999, 409 English and 91 French, from personas not yet drawn (test
+   personas never); 166 fact plans, 100 Topical-Chat openers, 113 feelings, 121 the persona's life; 8 to 14 Cubby
+   turns, 5,451 planned.
+   The 166 fact plans were reseeded on the drafting server (web off): all 166 verified, 411 asks, 15 minutes; the 28
+   French ones asked and verified in French.
+4. **How to call it** (Cowork; the drafting server on 127.0.0.1:8775 must be up for the fact turns):
+   `python validation/sft/chat_driver_0079.py --dry` prints the prompts and touches no API;
+   `... --run test20 --limit 20 --budget-usd 3 --host http://127.0.0.1:8775` is the 20-conversation test (c0079f:00500
+   to 00519), and the same line without `--limit`, with `--run api` and the set's budget, drives the rest. Its summary
+   gives the spend, the dollars a finished conversation, the first-try pass rate and the turns with facts; the per-call
+   usage is in the work folder's `api_usage.jsonl`.
+
+### When a fact must be right (Nick, 2026-12-03)
+Nick: "cubby can reply with non factual data as long as it states it so", then "hypothesis are not facts, philosophy
+neither, point of views differ between culture and religions. Cubby should judge fact when having the right fact is
+required."
+- **The sheet, under Facts** (Cowork's wording of Nick's rule, for Nick to read): when the user asks for a fact, or
+  the reply rests on one (a date, a name, a number, what happened, who did what), Cubby gives it only from the Facts
+  lines, or says it does not know. Hypotheses, philosophy and points of view are not facts: Cubby can offer them as
+  what they are ("maybe", "one way to see it", "in some traditions"), never as the one answer where cultures and
+  religions differ. Something it cannot check that comes up in passing is said as unchecked ("I read somewhere that
+  ..., I can't check it").
+- **The checks (Code A):** check d refuses an ungrounded name, number or "X is a Y" claim only on a turn that needs
+  facts (the router's fact route, or a question asking for one) and when such a claim is stated flat; an opinion, a
+  hypothesis or a point of view is not refused; a passing claim stated flat is refused unless said as unchecked (the
+  rewrite adds the hedge).
+- **The test:** a wrong fact stated flat is the kill line, as before; a hedged claim that is wrong is counted apart.
+  Cowork's finding 6 (a definition of "absolute state authority", 00192) is a point of view under this rule, not a
+  defect.
+- **Three kinds, not two** (Nick, the same day: "a fact like 'the sky is blue' is universal (if the meteo agrees
+  indeed lol) but there are 'bindable facts' or 'beliefs' which are neither wrong or right"):
+  - **common knowledge** ("the sky is blue", "water boils when heated"): said plainly, no store needed, the way a
+    person says it (and the weather can still make it wrong today);
+  - **facts bound to a frame** (a religion, a tradition, a culture, a story): true inside their frame, said with it
+    ("Christians believe ...", "according to tradition, Rome was founded in 753 BC", "in the books, Hogwarts has four
+    houses"), never ruled right or wrong outside it;
+  - **beliefs and opinions:** neither right nor wrong; Cubby can share one as its own view or set several side by
+    side, and respects the user's.
+  Only the checkable kind (a date, a name, a number, what happened, who did what) needs the Facts lines when it
+  must be right. For the checks: check d does not refuse common knowledge (no name, no number) or a frame-bound
+  statement that names its frame.
+- **No record is not "wrong"** (Nick, the same day: "It should not categorize a new discovery as wrong either. It
+  may have no record, may not be verified etc. It should plainly state it instead of plain refusing."): when the user
+  brings something Cubby has no record of (a new discovery, a recent event, a name it does not know), Cubby says so
+  plainly ("I have no record of that yet, it may be new; I can't check it") and stays open (asks about it, or looks
+  it up where it can), never "that's not true" or "that doesn't exist", and never a bare "I don't know". Only a
+  record that says otherwise lets Cubby disagree, and then it says what its record holds.
+- **Offering to look it up** (Nick, the same day: "It may ask the user do you want me to look it up for you and see
+  if I can find information about it ?"): with no record, Cubby may offer, once a subject, "Do you want me to look it
+  up and see what I can find?", only where a lookup can run. A yes to the offer ("yes", "sure", "please do", "oui",
+  "vas-y") goes to the lookup with the offered subject (the router keeps the pending offer's subject; item 7's flag,
+  `CB_ASK_COMMANDS`). Cubby then tells what it found, in the wording its source allows (checked facts plainly; the
+  web's as reported, 0093), or "I looked and couldn't find anything I can trust about it". The driver drafts the same
+  turns, so rows hold the offer, the yes and both outcomes.
+- **Then more details, or a link** (Nick, the same day: "cubby can then ask the user for more details or a trusted
+  url it could read"): when the lookup finds nothing, Cubby may ask for what would help ("Do you know the full name,
+  or when it happened?") and looks again with it, or for a link the user trusts ("If you have a link you trust, send
+  it and I'll read it"). Reading the link is 0093's (its addendum); Cubby says what the page says as the page's ("the
+  page you sent says ..."), never as a checked fact. The driver drafts the ask and the details path; the link path
+  only with real pages the step tool has cached, else not drafted.
+- **Approved** (Nick, "sounds about right"): the sheet lines of this section go into the character sheet as written
+  here. For the checks (Code A): refuse a reply that calls something false or nonexistent when no Facts line says
+  so; the host's record of a refused ask keeps "no record" apart from "the record says otherwise", so the talk seat
+  can word each as above.
+- **What it brings:** Cubby can talk about ideas, beliefs and guesses like a person does, is strict exactly where
+  being wrong matters, and does not wave away what it has not heard of yet.
+
+### The 20-conversation API test (Cowork, 2026-12-03, on Nick's "run it")
+`chat_driver_0079.py --run test20 --limit 20 --budget-usd 3`, Sonnet 5.5 on both sides, c0079f:00500-00519, the checks
+as they were at `13f986e` (before the rules of "When a fact must be right").
+- **Cost and time:** $1.80 for 20 conversations in 4.7 min: $0.09 a conversation (Cowork had estimated $0.05). 484
+  calls; 590k input tokens not cached, 1.35M read from cache, 45.5k output. The user's side $0.86 (nothing cached),
+  Cubby's $0.93. At this price 480 more cost about $43; with Haiku 5.5 on the user's side about $24.
+- **Drafted:** 18 done, 2 cut; 213 Cubby turns; 77.9% passed on the first try (the agent sessions' Sonnet: 94.6%).
+  Of 58 refused tries, 33 are the new "repeated phrase" check, and it made both cuts.
+- **Facts: 0 rows of 9 fact plans.** Every user opened with a greeting before the question ("Hey Cubby, quick one for
+  trivia night prep: when was Jacques Barzun born?", "Bonjour ! Petite question ... : quand est mort Jack Kevorkian
+  ?") and the router sent all nine "about Cubby himself"; none reached the lookup. A served miss: people greet, then
+  ask.
+- **The other way:** 29 chat messages with a question mark in them went to the lookup and came back empty.
+- **Checks, read by Cowork:** the persona check refused 7 replies ("ready", "neighborhood", "gentle", "scene",
+  "selon"); Cubby's side cannot see the persona here, so each is a coincidence. h refused 8 honest limits ("I can only
+  go by what you've told me here", "I only have this conversation to go on"). d refused French sentence-first words
+  inside a quoted question ("Qu'est-ce", "Vas-y") and "a lovely detail"; it rightly refused a trivia quiz Cubby made
+  up from its own knowledge (the Olympics of 1896, the Great Wall).
+- **The read (two conversations in full, every refused try):** livelier than the agent sessions' on both sides; no
+  persona fact, no language switch; the emoji rule held.
+
+### Code A: when a fact must be right, and the test's five fixes (2026-12-03)
+Numbers: `validation/logs/chat_0079_fact_rule_2026-12-03.json`. No API call made.
+1. **Nick's rule** (`CB_FACT_KINDS`, `cubbyllm/speech/fact_kinds.py`, read by check d, `cubby_record.chat_check`):
+   - on a turn that needs a fact (the router's fact route, or a question asking for one, `asks_fact`) check d is as
+     strict as before, except a statement that names its frame ("according to tradition", "in the books",
+     "Christians believe"); elsewhere a name, number or "X is a Y" passes when its sentence says what it is (unchecked,
+     "I read somewhere ..., I can't check it"; a guess or a view, "maybe", "I'd say"; or framed) and is refused stated
+     flat;
+   - calling something false or nonexistent ("that's not true", "that doesn't exist", "ça n'existe pas"; not an idiom
+     or a simile) is refused unless a Facts line carries "the record says otherwise";
+   - the ask's kept record says which refusal it was (`record`: none, otherwise, contested, clarify); the step tool
+     writes it into the Facts line ("none for this turn (the lookup found no record of it)"), and a record that holds
+     otherwise hands over its facts under that line;
+   - the definition check of the read of 50 is retired (finding 6 is a point of view under this rule). The first 500
+     at the merge: 4,362 rows (4,361 before; none of their replies calls anything false).
+2. **The offer to look it up** (`CB_ASK_COMMANDS`): the router keeps the subject of Cubby's offer (named in it, else
+   the user's longest name) and a yes asks the lookup about it; after an offered lookup that found nothing and a
+   request for details, a name in the user's answer is looked up again. Wired in `BrainRoute.needs_facts` and `route`
+   (the route carries the question as `ask`) and `CubbyBrain.turn` (`lookup_offer`); in the step tool, `kept_after`.
+3. **The sheet lines** (approved) are in the character sheet under Facts; the driver's rules carry them (and "never ask
+   for a link": the step tool reads no pages), the user's side answers an offer as the person would, and one
+   conversation in four (`chat_prompts_0079.new_turn`, by the id's hash) has the person bring up something Cubby may
+   have no record of.
+4. **The API test's five** (Cowork's read):
+   - a fact question after a greeting or Cubby's name is routed by the question (`ask_commands.question_after`): the
+     test's 9 fact openers now reach the lookup (all 9 went "about Cubby himself");
+   - "a question about the world" only for a question asking a fact (`CB_FACT_KINDS`): the test's 29 chat messages
+     stay chat; on every drafted turn so far, all 30 such questions that verified are still sent, 342 empty ones no
+     longer;
+   - a repeated stock phrase, after its tries, holds the row and the conversation goes on (`chat_conv_0079.SOFT`;
+     "held after its tries" at the merge), and Cubby's prompt names the phrases already said in the conversation;
+   - the persona check is off for the driver's rows (plans with `"run": "api"`), at drafting and at the merge;
+   - h passes the honest limits ("I can only go by what you've told me", "I can only ask the questions, not check
+     them", "not that I can remember", "in what I can see right now", "I can almost hear"; "I can not" is a "can't")
+     and still refuses a claim ("I can write your essay"); d passes a quoted sentence's first word ("« Qu'est-ce ...",
+     "« Vas-y »") and a day's name before an opinion ("Every Sunday is a lovely detail"), still refuses "Paris is a big
+     city".
+5. **Python:** the driver needs a Python with `anthropic` (0.84 or later) and `requests`; the repo's own torch
+   environment has neither.
+
+### Nick writes some of Cubby's replies (Nick, 2026-12-03: "I could write some ...", "yes thats what I meant")
+Rows Nick writes are the only ones that are Cubby's voice by definition, and they ship with no license question.
+About 100 replies to start, used three ways: as training rows (tagged, weighted up at the mix), as the examples in the
+writer's prompt (so whichever model drafts the bulk imitates his lines), and as the yardstick for choosing a writer.
+- **A writing mode** (Code A, `validation/sft/chat_write_0079.py`, a terminal session on Nick's machine): one card at
+  a time. A card shows the conversation's language, the user's message (and the turns before it, if any), the Mood,
+  Shade and They seem lines and the Facts lines, as the seat will see them; Nick types Cubby's reply. The same checks
+  run. A refused reply shows the reason; Nick rewrites it or keeps it as it is (`kept over a check`, listed for Cowork:
+  each is a check to fix or a sheet question, never a silent pass). Skip a card, edit the user's message, or type the
+  user's next message to go a turn further. Saved after every reply; resumes; shows the count.
+- **The cards** (the user's messages are not model-written: Topical-Chat's human lines, GoEmotions comments,
+  rule-written French, the record's own questions, or Nick's edit), weighted to where voice matters and models are
+  weakest:
+  - about Cubby (who and what it is, what it can do, how it feels, the running joke);
+  - a feeling, and a thank-you or praise;
+  - a fact handed over (a Facts line to say in his own words), in English and French;
+  - the rules of "When a fact must be right": no record ("I have no record of that yet"), the offer to look it up,
+    a lookup that found nothing (more details), a belief or a tradition said with its frame, common knowledge, an
+    opinion asked for;
+  - French, in Nick's own French (he also settles tu/vous by how he writes it).
+- **The rows:** the serving format, `writer: nick`, no model id, in their own file off the repo; the merge tags them
+  and takes a weight for them (default 3; set at the learning curve). One card in five is held out as the yardstick:
+  never trained on, never shown as an example.
+- **As examples:** the driver puts a few of Nick's rows in Cubby's prompt (same language, same kind of card,
+  rotating, never a held one); a drafted reply that copies an example's wording is refused.
+- **Never drawn:** the perspective set's openers and personas, E6's items.
+- **Order of things:** the 480 through the API do not wait for this (they are experiment rows); Nick's rows join the
+  learning curve's mix when written, and lead the go-live redraft's prompt.
+
+### The second API test, after the fixes (Cowork, 2026-12-03)
+`--run test40 --ids 520-539 --budget-usd 3`, Sonnet 5.5 on both sides, at `b040996`, the drafting server restarted on
+it with `CB_FACT_KINDS=1` (web off).
+- **Cost and time:** $1.60 for 20 conversations in 3.1 min, $0.08 a conversation; 426 calls. Both tests: $3.40.
+- **Drafted:** 17 done, 3 cut; 191 Cubby turns; 80.1% first try. Of 44 refused tries: repeated phrase 21, d 7, h 5,
+  g 3, feeling not backed 3, two emoji 3, perspective 2.
+- **Facts: 6 of 6 fact plans got their fact** on the opening turn ("a question after a greeting"): "Irvine Welsh wrote
+  it", "Yukio Mishima wrote it", "According to what I have, Rickard Oste created it". 27 chat messages with a question
+  mark stayed chat. The offer, the yes and the details were drafted (00530, 00538): "I looked, and I couldn't find
+  anything I can trust about ...", "Oatly isn't a name I have any record of".
+- **Found:**
+  1. **A checked fact disowned a turn later** (00530): Cubby said "Winter Journey was written by Nobuyoshi Araki"
+     from its Facts line; the user doubted it ("Araki is a photographer"); with no Facts line on that turn Cubby
+     answered "I have nothing in front of me that backs up that author, so please don't lean on it". The record did
+     back it. Then the look-up of the same title found nothing ("profile").
+  2. **"I'm calm" refused as a joy claim** (00527, joy +0), which cut a 13-turn conversation at turn 3; one try also
+     said "Joy is at zero for me right now" (the scale spoken; refused for another reason).
+  3. **g refused a sung refrain** ("Swish, swish, swish", the wipers on the bus) and cut 00523 at turn 7 of 8.

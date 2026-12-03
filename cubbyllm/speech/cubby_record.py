@@ -66,7 +66,8 @@ EVALUATIVE = frozenset("idea question one thing point deal choice start plan way
                        "favorite favourite treat mood vibe call move bummer pity joy win catch story combo trip mystery "
                        "puzzle tough fun pain challenge step sign mix bit lot kind sort type suspect guess bet hit gem "
                        "keeper pick fit match look sound mess blast nightmare dream lifesaver hero champ legend star "
-                       "natural pro reset routine habit".split())
+                       "natural pro reset routine habit skill achievement tool hook score subject compliment "
+                       "ending feat craft art".split())   # 0079's first batch (2026-11-28): "a skill of its own"
 
 
 # an opinion is not a category either (order 0079, Cowork, 2026-11-21): "a great hook", "a strange pair", "a real
@@ -75,7 +76,8 @@ EVALUATIVE = frozenset("idea question one thing point deal choice start plan way
 OPINION = frozenset("great good nice lovely real strange odd weird honest perfect fun funny solid classic sweet cute "
                     "brilliant terrible awful bad tough wild smart clever cool amazing wonderful fantastic excellent "
                     "beautiful fair true proper total genuine rare welcome lucky happy sad pretty mild such very useful "
-                    "serious big kind bold right small strong cozy cosy simple".split())
+                    "serious big kind bold right small strong cozy cosy simple decent gentle usual other main "
+                    "common fine careful".split())
 SUPERLATIVE = frozenset("best worst greatest coolest funniest sweetest nicest hardest easiest weirdest strangest cutest "
                         "loveliest cosiest coziest happiest saddest toughest smartest finest".split())
 
@@ -83,12 +85,14 @@ SUPERLATIVE = frozenset("best worst greatest coolest funniest sweetest nicest ha
 EVERYDAY_CAPS = frozenset("TV OK DIY ASAP FYI LOL BTW DJ BD Monday Tuesday Wednesday Thursday Friday Saturday Sunday "
                           "Mondays Tuesdays Wednesdays Thursdays Fridays Saturdays Sundays".split())   # not names
 # heads that are idioms or times, never a kind ("a rite of passage", "the heart of it", "a small price", "tonight")
-IDIOM_HEADS = frozenset("rite heart price memory commitment clue threat tonight today tomorrow yesterday now".split())
+IDIOM_HEADS = frozenset("rite heart price memory commitment clue threat tonight today tomorrow yesterday now "
+                        "ahead".split())   # "a step ahead of me"
 
 
-def _opinions(text: str) -> set[str]:
+def _opinions(text: str, everyday: bool = False) -> set[str]:
     """The head of every 'X is a <adjective of opinion> <noun>' or 'X is the best', which says what Cubby thinks, and
-    of every 'is a ...' asked, not said ("What was the piece?", "Is the pasta a family recipe?")."""
+    of every 'is a ...' asked, not said ("What was the piece?", "Is the pasta a family recipe?"). `everyday`
+    (``CB_FACT_KINDS``): a day's name is no name ("Every Sunday is a lovely detail", 0079's API test, 2026-12-03)."""
     from cubbyllm.reasoning.ask_words import _CATEGORY
     out = set()
     for m in _CATEGORY.finditer(text or ""):
@@ -98,9 +102,15 @@ def _opinions(text: str) -> set[str]:
         # an adjective of opinion makes it an opinion only when no name is its subject ("a big commitment", but
         # "Paris is a big city" and "the Glorious Revolution was a political event" still need a fact)
         start = max(text.rfind(".", 0, m.start()), text.rfind("!", 0, m.start()), text.rfind("?", 0, m.start())) + 1
-        named = any(w[:1].isupper() for w in text[start:m.start()].split())   # the opener view kept only names
-        if asked or set(words) & SUPERLATIVE or words[0] in ("most", "least") or words[-1] in IDIOM_HEADS \
-                or (set(words[:-1]) & OPINION and not named):
+        named = any(w[:1].isupper() and not (everyday and w.strip(".,;:!?") in EVERYDAY_CAPS)
+                    for w in text[start:m.start()].split())   # the opener view kept only names
+        # an evaluative head with a clause after it ("the step most people skip", "a skill you can practice"), and
+        # an opinion cut at a comma ("a gentle, kind ending"), are opinions too (0079's first batch, 2026-11-28)
+        # a clause, not a kind: "a hard one to beat", "the part you really come for" (0079's batch, 2026-11-28)
+        clause = any(w in ("to", "you", "we", "i", "they", "people", "everyone", "most") for w in words[1:])
+        if clause or asked or set(words) & SUPERLATIVE or words[0] in ("most", "least") or words[-1] in IDIOM_HEADS \
+                or (set(words[:-1]) & OPINION and not named) or (len(words) > 1 and words[0] in EVALUATIVE and not named) \
+                or (words[-1] in OPINION and not named):
             out.add(words[-1].strip("-"))
     return out
 
@@ -174,11 +184,16 @@ def self_claims(reply: str) -> list[str]:
     return bad
 
 
-def chat_check(reply: str, user_text: str, context: list[str] | None = None) -> tuple[bool, str]:
+def chat_check(reply: str, user_text: str, context: list[str] | None = None,
+               needs_fact: bool | None = None) -> tuple[bool, str]:
     """(ok, why) for a chat reply: what Cubby says it is, then every name and number against the record, the
-    user's turn and the last exchange (`context`)."""
+    user's turn and the last exchange (`context`). With ``CB_FACT_KINDS=1`` (`fact_kinds`, order 0079, Nick
+    2026-12-03): strict on a turn that needs a fact (`needs_fact`, else read from the user's turn), a claim said as
+    unchecked, a guess, a view or inside its frame passes elsewhere, and calling something false or nonexistent needs
+    a context line saying the record holds otherwise."""
     from cubbyllm.reasoning.ask_words import grounded_prose
     from cubbyllm.reasoning.opener_view import opener_view
+    from . import fact_kinds
     bad = self_claims(reply)
     if bad:
         return False, "self: " + "; ".join(bad[:3])
@@ -186,8 +201,14 @@ def chat_check(reply: str, user_text: str, context: list[str] | None = None) -> 
     ok, names = grounded_prose(view, lines() + [user_text or ""] + list(context or ()), load()["name"])
     # an evaluative "is a ..." in chat ("a vet visit is a good idea", "that's a great question") is not a category
     # claim about a thing; the head nouns below are refused nowhere else (order 0079, Cowork, 2026-11-20)
-    opinions = _opinions(view)
+    opinions = _opinions(view, fact_kinds.on())
     names = [n for n in names if not (n.islower() and (n in EVALUATIVE or n in opinions)) and n not in EVERYDAY_CAPS]
+    if fact_kinds.on():
+        need = fact_kinds.asks_fact(user_text) if needs_fact is None else needs_fact
+        names = [n for n in names if not (fact_kinds.excused(n, reply, need) or fact_kinds.quoted_opener(n, reply))]
+        if not names:
+            denied = fact_kinds.denies(reply, list(context or ()))
+            return (False, denied) if denied else (True, "ok")
     return (True, "ok") if not names else (False, "ungrounded: " + ", ".join(names[:4]))
 
 

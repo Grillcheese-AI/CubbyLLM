@@ -207,8 +207,8 @@ def mentions(text: str, idx: dict) -> list[str]:
     return found
 
 
-def gate(reply: str, user_text: str, context: list[str], sc: dict, asked_about_cubby: bool) -> str | None:
-    """Why the host would not speak it, or None."""
+def gate(reply: str, user_text: str, context: list[str], sc: dict, asked_about_cubby: bool, needs_fact=None) -> str | None:
+    """Why the host would not speak it, or None. `needs_fact` reaches check d (`CB_FACT_KINDS`, 0079, 2026-12-03)."""
     if not reply.strip():
         return "empty"
     if chat_checks.loops(reply):
@@ -217,7 +217,7 @@ def gate(reply: str, user_text: str, context: list[str], sc: dict, asked_about_c
         return "h: ability"
     if cubby_record.self_claims(reply):
         return "d: self claim"
-    ok, why = cubby_record.chat_check(reply, user_text, context)
+    ok, why = cubby_record.chat_check(reply, user_text, context, needs_fact)
     if not ok:
         return "d: " + why[:60]
     for m in FEEL.finditer(reply):
