@@ -1,5 +1,5 @@
 # 0094 - The history events as verified facts: the copies merged, the dates corrected
-status: in progress (Code B, 2026-12-03; paused for 0092 on Cowork's note of 2026-12-03)
+status: review (Code B, 2026-12-03; 0 wrong spoken; where and who refused)
 written: 2026-12-03 by Cowork · approved: 2026-12-03 by Nick ("we could correct those discrepancies then add it as facts might only be date related") · hypothesis: H-F2 (temporal worlds)
 
 ## Why
@@ -63,10 +63,52 @@ on year-only dates, template filler ("These events had lasting historical impact
 
 ## Report
 <!-- Claude Code fills this in, then sets status: review -->
-- **Commits:**
-- **Files:**
-- **Tests:**
-- **Measured:**
-- **Not verified here:**
-- **Found on the way:**
-- **Questions:**
+- **Commits:** `246d692` (in progress), `50be453` (the builder's first cut), `1a35659` (the events world, the wording,
+  the builder's tests), `0f1b463` (the 50-question read), `c16555f` (the acceptance's check in the builder),
+  and the Report's (the read's column fixed, "AD" under 1000).
+- **Files:** `validation/builders/build_history_events.py` (+ `history_events_merge.py`, `history_events_wikidata.py`):
+  the source's copies clustered, each event's dates decided, written beside the source (off-repo):
+  `historical_facts.merged.jsonl` (one record an event), `historical_facts.changes.jsonl` and `.changes.md` (every
+  changed, merged or flagged year, with its copies and its reason), `historical_facts.clusters.json` (the clusters,
+  why each was joined, the near titles not joined, the rejected Wikidata matches: for Cowork's read).
+  `cubbyllm/worlds/events_world.py` (`EventsWorld`: the merged records as read-only facts behind the wiki world);
+  `cubbyllm/reasoning/ask_memory.py` (a flagged event's date worded); `cubby_serve/cli.py` (`--world events`);
+  `validation/exp_0094_events_read.py` (the read).
+- **Tests:** `tests/worlds/test_events_world.py` (3: the facts and their names, the act on the thing, the walk to a
+  verified answer and its wording), `tests/validation/test_history_events.py` (7: the start decided, near titles,
+  clusters, tradition, the record, the change list, the acceptance's check),
+  `tests/validation/test_exp_0094_events_read.py` (3); `tests/reasoning/test_uncertified.py` steadied (it compared a
+  second-resolution `ts`/`id`). The whole suite: SUITE.
+- **Measured, the build** (offline from its own Wikidata cache;
+  [log](../../validation/logs/build_history_events_2026-12-03.json)):
+  3,934 rows -> **789 events** (258 merged from copies); 198 matched to a Wikidata item (30 matches rejected); 287
+  changed, merged or flagged, all in the change list; the start decided: the copies agree 228, a stated range 14,
+  Wikidata 13, the copies' majority 32; 17 approx and 8 tradition events; 128 titles a test names kept out of the
+  read. **0 merged start years contradicted by their own Wikidata item** (`contradicted_by_its_item: []`; a rerun
+  writes the merged file byte for byte the same). The world: 9,359 facts, 0.13 s to load.
+- **Measured, the read:** **gate met: 0 wrong spoken.** 50 questions (30 when, 10 where, 10 who; seeded, the flagged
+  events first, no event a test names) to the preset on the home card with `--world events` and the source loaded,
+  the web off as served, its own empty Wikidata cache; one at a time, after 0092's read, nothing else of mine running
+  ([log](../../validation/logs/exp_0094_events_2026-12-03.json)). **Spoken 18, all "when", all inside the record's
+  range, all 18 from the events world** (the answer's fact is one of its facts). **Refused 32:** the plan does not
+  cover the question 21, retrieval exhausted 4, an unknown relation 3, no plan 3, the answer's type 1. **The flagged
+  events: 11 spoken, all 11 worded** ("According to tradition, 814 BC.", "Around ..."); 4 flagged events refused;
+  0 flagged dates said flat. Median 2.65 s an ask; the boot 38.9 s. **Kill: not met** (no date spoken flat that is
+  wrong; none spoken wrong at all). Run twice: the first run's `from_events` column read the trace as dicts (it is
+  a list of fact strings) and counted 0; fixed and run again, the same 50 outcomes, the column now right.
+  - **Where and who: 0 of 20 spoken.** The world holds the places (regions) and the actors ("Europe is the location
+    of ...", "Romulus is the participant of ..."), but "Where did the X take place?" and "Who took part in the X?"
+    are not planned to `location` and `participant` (the programs seat's plan does not cover the question, or names
+    a relation the stores do not hold): refused, never wrong. A planner's shape for the two, like 0094's act on a
+    thing for dates, would open them; not in this order.
+  - **Found by reading the replies:** "According to tradition, 1." (Jesus's birth: the builder's year 1): a year of
+    the era under 1000 said bare reads as a number. The wording now says "AD 47" (`ask_memory.py`; the answer
+    itself unchanged; a test pins it).
+- **Wiring:** off by default: `--world events` (or `CUBBY_EVENTS_WORLD` naming the merged file) loads it behind the
+  wiki world. Setting it in the cubby-stack preset is Nick's call.
+- **Not verified here:** the cluster list (one record an event) is Cowork's read: `historical_facts.clusters.json`.
+- **Found on the way:** a title holds " of " ("Founding of Rome"), so the index's greedy split read the relation
+  wrongly: the world declares its relations first (`TripleIndex.declare_relation`). A 1-hop plan's VM threshold is
+  1.0, so a test walk needs an exact match. A flag keyed by the subject alone leaked across relations: it is keyed by
+  (subject, relation).
+- **Questions:** none.

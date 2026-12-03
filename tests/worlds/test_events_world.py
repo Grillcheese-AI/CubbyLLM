@@ -27,6 +27,8 @@ RECS = [
      "tradition": False, "region": ["Middle East"], "actors": ["Sumerians"]},
     {"id": "ev_3", "title": "Battle of Hastings", "aliases": [], "start": 1066, "end": 1066, "approx": False,
      "tradition": False, "region": ["Europe"], "actors": ["William the Conqueror", "Harold Godwinson"]},
+    {"id": "ev_4", "title": "Founding of Londinium", "aliases": [], "start": 47, "end": None, "approx": False,
+     "tradition": True, "region": ["Europe"], "actors": []},
 ]
 
 
@@ -47,7 +49,8 @@ class Emitter:
     PLANS = {"What is the inception of Rome?": ("rome", "inception"),
              "What is the time of discovery or invention of cuneiform?": ("cuneiform", "time of discovery or invention"),
              "What is the point in time of the Battle of Hastings?": ("battle of hastings", "point in time"),
-             "What is the end time of the Invention of Cuneiform?": ("invention of cuneiform", "end time")}
+             "What is the end time of the Invention of Cuneiform?": ("invention of cuneiform", "end time"),
+             "What is the inception of Londinium?": ("londinium", "inception")}
 
     def emit(self, prompt, max_new_tokens=300, **kw):
         seed, rel = self.PLANS.get(prompt, (None, None))
@@ -78,6 +81,8 @@ def test_a_flagged_date_is_worded_as_the_record_has_it_a_plain_one_flat():
     assert hast["verified"] and hast["answer"] == "1066" and hast.get("tier") != "event"
     end = lp.ask("What is the end time of the Invention of Cuneiform?")    # an approx event's end: its own year, said flat
     assert end["verified"] and end["answer"] == "3000 BC"
+    lon = lp.ask("What is the inception of Londinium?")                 # a year under 1000 said with its era
+    assert lon["verified"] and lon["answer"] == "47" and lon["reply"] == "According to tradition, AD 47."
 
 
 def test_without_the_world_nothing_is_said_about_the_events():

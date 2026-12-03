@@ -88,6 +88,11 @@ def judge(kind: str, r: dict, said: str) -> str:
     return "correct" if any(v.lower() in low or low in v.lower() for v in vals or [] if v) else "WRONG"
 
 
+def trace_facts(rec: dict) -> list[str]:
+    """The facts an answer rests on: the record's trace is a list of fact strings (a profile's, a dict's "fact")."""
+    return [s if isinstance(s, str) else s.get("fact") for s in rec.get("trace") or [] if s]
+
+
 def run(a) -> None:
     from exp_0092_serving import boot
     from cubbyllm.worlds.events_world import default_path
@@ -104,7 +109,7 @@ def run(a) -> None:
             rec = brain.ask_loop.ask(q["q"])
             r = recs[q["id"]]
             said = (rec.get("reply") or rec.get("answer")) if rec.get("verified") and rec.get("answer") else None
-            facts = [s.get("fact") for s in rec.get("trace") or [] if isinstance(s, dict)]
+            facts = trace_facts(rec)
             row = {**q, "s": round(time.perf_counter() - t, 2), "verified": bool(rec.get("verified")),
                    "answer": rec.get("answer"), "reply": rec.get("reply"), "tier": rec.get("tier"),
                    "reason": rec.get("reason"), "flag": "tradition" if r.get("tradition") else "approx" if r.get("approx") else None,

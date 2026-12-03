@@ -35,3 +35,9 @@ def test_the_judge_reads_the_record():
     assert R.judge("when", RECS[0], "753") == "WRONG"                     # AD 753: the sign is the claim
     assert R.judge("when", RECS[1], "Around 3300 BC.") == "correct"        # inside the record's range
     assert R.judge("where", RECS[2], "europe") == "correct" and R.judge("who", RECS[2], "Nobody") == "WRONG"
+
+
+def test_the_facts_an_answer_rests_on_are_read_off_the_trace_as_strings():
+    rec = {"trace": ["Rome is the start time of Founding of Rome", {"fact": "x is the y of z"}, None]}
+    assert R.trace_facts(rec) == ["Rome is the start time of Founding of Rome", "x is the y of z"]
+    assert R.trace_facts({}) == []

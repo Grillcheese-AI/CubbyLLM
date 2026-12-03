@@ -177,8 +177,9 @@ class AskMemory:
         elif h is not None and h.triple is not None and hasattr(self.world, "held_by"):   # order 0094: an event's date
             w = self.world.held_by(h.fact)               # flagged approx or tradition, said as the record has it
             word = w.wording(h.triple) if hasattr(w, "wording") else None
-            if word:
-                rec.update(tier="event", reply=word.format(rec["answer"]))
+            if word:                                     # a year of the era under 1000 said "AD 1", not a bare "1"
+                a = str(rec["answer"])
+                rec.update(tier="event", reply=word.format(f"AD {a}" if a.isdigit() and int(a) < 1000 else a))
 
     def _dates(self, lr, rec: dict) -> None:
         h = lr.result.trace[-1] if lr.result.trace else None

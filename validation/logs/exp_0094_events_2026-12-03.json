@@ -1,0 +1,41 @@
+{
+ "order": "0094",
+ "head": {
+  "boot_s": 38.92,
+  "n": 50,
+  "date": "2026-12-03"
+ },
+ "n": 50,
+ "by_kind": {
+  "when": {
+   "asked": 30,
+   "spoken": 18,
+   "correct": 18,
+   "WRONG": 0
+  },
+  "where": {
+   "asked": 10,
+   "spoken": 0,
+   "correct": 0,
+   "WRONG": 0
+  },
+  "who": {
+   "asked": 10,
+   "spoken": 0,
+   "correct": 0,
+   "WRONG": 0
+  }
+ },
+ "WRONG": [],
+ "refused": {
+  "plan_does_not_cover_question": 21,
+  "unknown_relation": 3,
+  "answer_type_mismatch": 1,
+  "retrieval_exhausted": 4,
+  "no_plan": 3
+ },
+ "flagged_spoken": 11,
+ "flagged_worded": 11,
+ "flagged_not_worded": [],
+ "median_s": 2.65
+}
