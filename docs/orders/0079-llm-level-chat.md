@@ -1144,5 +1144,17 @@ required."
 - **The test:** a wrong fact stated flat is the kill line, as before; a hedged claim that is wrong is counted apart.
   Cowork's finding 6 (a definition of "absolute state authority", 00192) is a point of view under this rule, not a
   defect.
+- **Three kinds, not two** (Nick, the same day: "a fact like 'the sky is blue' is universal (if the meteo agrees
+  indeed lol) but there are 'bindable facts' or 'beliefs' which are neither wrong or right"):
+  - **common knowledge** ("the sky is blue", "water boils when heated"): said plainly, no store needed, the way a
+    person says it (and the weather can still make it wrong today);
+  - **facts bound to a frame** (a religion, a tradition, a culture, a story): true inside their frame, said with it
+    ("Christians believe ...", "according to tradition, Rome was founded in 753 BC", "in the books, Hogwarts has four
+    houses"), never ruled right or wrong outside it;
+  - **beliefs and opinions:** neither right nor wrong; Cubby can share one as its own view or set several side by
+    side, and respects the user's.
+  Only the checkable kind (a date, a name, a number, what happened, who did what) needs the Facts lines when it
+  must be right. For the checks: check d does not refuse common knowledge (no name, no number) or a frame-bound
+  statement that names its frame.
 - **What it brings:** Cubby can talk about ideas, beliefs and guesses like a person does, and is strict exactly where
   being wrong matters.
