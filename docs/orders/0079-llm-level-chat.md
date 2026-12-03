@@ -1078,3 +1078,21 @@ estimate, not a measurement: a learning curve decides how many conversations the
 - **History fact plans** (Nick, 2026-12-03): the history events become verified facts in order 0094 (the copies
   merged, the dates corrected). Once it lands, history questions take a share of the fact plans, asked of the drafting
   server with the events loaded; until then the fact plans use the wiki world.
+
+### The writer for the set: Mistral Nemo through OpenRouter (Nick, 2026-12-03)
+Nick: "maybe use a cheap model but good at role play" (https://openrouter.ai/mistralai/mistral-nemo), "I meant to
+complete the chat conversations set, it is allowed to distil it". This replaces steps 3 and 4 above (the Sonnet test
+and the 480 through the Claude API):
+- **The writer:** Mistral Nemo, both sides, through the driver's OpenAI-compatible backend pointed at OpenRouter. Its
+  license allows its output to train another model (Nick); Code A writes the license as the model card states it in
+  this order, and every row records the backend, the model id and the side it wrote.
+- **A pilot first:** 50 conversations from the existing plans, through the same checks. Read against the Claude
+  batch: the first-try pass rate (Sonnet 94.6%, Haiku 92.8%), rewrites, "sounds like", French, and Cowork's read of
+  20. Cowork reports the cost a conversation (from the usage OpenRouter returns) and the numbers to Nick before the
+  rest.
+- **The set:** an adapter that ships may hold no Claude row, so Nemo drafts the whole set: the 500 plans already
+  drafted by Claude (re-run as new conversations; the Claude ones stay as the reference) and the 500 new ones, then
+  the learning curve on Nemo's rows alone. The Claude rows serve as the comparison, never as training for the shipped
+  adapter.
+- **The key:** `OPENROUTER_API_KEY` in Nick's environment, read by the driver, never logged or written.
+- The Claude API backend stays in the driver (a reference test if Nick wants one); the $100 is not needed for the set.
