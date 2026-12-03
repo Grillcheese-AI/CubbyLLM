@@ -80,11 +80,6 @@ def run_pair(a) -> None:
     own wiki world, the same question to both, which goes first alternating question by question."""
     from cubbyllm.local_paths import data_dir
     from cubbyllm.ops.grilly_seats import device_name
-    from cubbyllm.reasoning.ask import AskLoop
-    from cubbyllm.sources.wikidata import WikidataSource
-    from cubbyllm.worlds.wikikg import wiki_world
-    from cubby_serve.cli import news_source
-    from cubby_serve.sources.http import wikidata as wd_fetch
     from exp_0083_repeat import gen3_rows
     stamp = time.strftime("%Y%m%d_%H%M%S")
     caches = {s: LOGS / f"_0092_cache_{s}_{stamp}" for s in ("off", "on")}
@@ -95,11 +90,7 @@ def run_pair(a) -> None:
     random.Random(a.seed).shuffle(order)
     brain, boot_s, args = boot(a, caches["off"])
     off = brain.ask_loop
-    on = AskLoop(brain.emitter, world=wiki_world(), source=WikidataSource(cache_dir=caches["on"], offline=False,
-                 use_choices=True, fetch=wd_fetch()), lexicon=True, max_new=args.ask_max_new, news=news_source(args),
-                 history_path=None, web=off.web, skills=args.skills or None, books=args.books,
-                 tense=False if args.no_tense else None, loci=args.loci)
-    loops = {"off": off, "on": on}
+    loops = {"off": off, "on": second_loop(brain, args, caches["on"])}
     counted = {s: Counted(lp.source.fetch) for s, lp in loops.items()}   # read from here: a wrapper around the
     for s, lp in loops.items():                          # fetch (the stage times') copies its attributes once
         lp.source.fetch = counted[s]
@@ -126,6 +117,20 @@ def run_pair(a) -> None:
         tail = {s: {"calls": c.calls, "raised": c.raised} for s, c in counted.items()}
         f.write(json.dumps({"tail": tail}) + "\n")
     print(json.dumps(tail), "->", rows_file("pair"), flush=True)
+
+
+def second_loop(brain, args, cache: pathlib.Path):
+    """Another ask loop on the booted brain's seats, as the boot builds its own: its own wiki world, its own Wikidata
+    source over ``cache`` (empty), the same web, no history."""
+    from cubbyllm.reasoning.ask import AskLoop
+    from cubbyllm.sources.wikidata import WikidataSource
+    from cubbyllm.worlds.wikikg import wiki_world
+    from cubby_serve.cli import news_source
+    from cubby_serve.sources.http import wikidata as wd_fetch
+    return AskLoop(brain.emitter, world=wiki_world(), source=WikidataSource(cache_dir=cache, offline=False,
+                   use_choices=True, fetch=wd_fetch()), lexicon=True, max_new=args.ask_max_new, news=news_source(args),
+                   history_path=None, web=brain.ask_loop.web, skills=args.skills or None, books=args.books,
+                   tense=False if args.no_tense else None, loci=args.loci)
 
 
 def run_arm(a) -> None:

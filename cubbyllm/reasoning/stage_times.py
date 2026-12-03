@@ -200,7 +200,8 @@ def _decodes(emitter) -> None:
                 out = _gen(role, rows, *a, streamer=first, **k)
                 return out
             finally:
-                add(f"decode:{role}", time.perf_counter() - t, tokens=sum(len(r) for r in out or []), rows=len(rows))
+                add(f"decode:{role}", time.perf_counter() - t, tokens=sum(len(r) for r in out or []), rows=len(rows),
+                    steps=max((len(r) for r in out or []), default=0))   # a batch's rows all run every step
                 if first.first is not None:
                     add(f"first token:{role}", first.first)
         generate.__stage__ = "decode"

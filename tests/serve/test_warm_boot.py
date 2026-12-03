@@ -58,3 +58,4 @@ def test_the_boots_steps_are_logged_only_with_the_stage_times(monkeypatch):
     warm.warm_boot(brain, log=lines.append, marks=marks)
     got = [m for m in lines if m.startswith("boot steps")]
     assert got and "the build 2.0 s, the ask loop 1.0 s, the rest" in got[0] and "the warm-up" in got[0]
+    assert brain.boot_steps["the build"] == 2.0 and set(brain.boot_steps) >= {"the rest", "the warm-up", "in all"}

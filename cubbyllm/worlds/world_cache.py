@@ -1,11 +1,11 @@
 """world_cache -- a built world kept on disk and read back while its sources are unchanged (order 0092, addendum step
-9; ``CB_WORLD_CACHE=1``, off by default).
+9; ``CB_WORLD_CACHE=1``, or a folder; off by default).
 
 Step 9's read: the wiki world's build is 13.6 s of the boot (hygiene 1.5 s, the facts 1.8 s, the store and its
 triple index 10 s); the built store reads back from a pickle in 1.4 s. The key is every source file's path, size and
 modification time and the content of the code that builds it (the world's own modules), so a new export or a changed
-rule builds afresh; the file is written whole (a temporary file renamed into place) beside the data, which is never
-committed. A file that does not read back is moved aside and the world built as before. Off: nothing read or written.
+rule builds afresh; the file is written whole (a temporary file renamed into place) beside the data (``1``) or in the
+folder the flag names (a run that must not write beside shared data), never committed. A file that does not read back is moved aside and the world built as before. Off: nothing read or written.
 
 Wired: WIRED (``cubbyllm.worlds.wikikg.wiki_world``).
 """
@@ -22,7 +22,16 @@ __wiring__ = Wiring.WIRED
 
 
 def on() -> bool:
-    return os.environ.get("CB_WORLD_CACHE") == "1"
+    return os.environ.get("CB_WORLD_CACHE", "") not in ("", "0")
+
+
+def folder(beside: str) -> str:
+    """Where the kept file goes: ``beside`` (the data's folder) for ``1``, else the folder the flag names."""
+    v = os.environ.get("CB_WORLD_CACHE", "")
+    if v == "1":
+        return beside
+    os.makedirs(v, exist_ok=True)
+    return v
 
 
 def key(sources: list[str], code: list[str], extra: str = "") -> str:

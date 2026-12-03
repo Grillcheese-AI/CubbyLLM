@@ -51,3 +51,12 @@ def test_a_file_that_does_not_read_back_is_moved_aside(monkeypatch, tmp_path):
     again = wikikg.wiki_world(str(src))
     assert again.texts == built.texts and list(tmp_path.glob("_world_wiki_*.bad"))
     assert world_cache.on()
+
+
+def test_a_named_folder_keeps_it_there_not_beside_the_data(monkeypatch, tmp_path):
+    src = tmp_path / "data" / "t.parquet"; src.parent.mkdir(); write(src, ROWS)
+    monkeypatch.setenv("CB_WORLD_CACHE", str(tmp_path / "kept"))
+    wikikg.wiki_world(str(src)); wikikg.wiki_world(str(src))
+    assert len(list((tmp_path / "kept").glob("_world_wiki_*.pkl"))) == 1 and not list(src.parent.glob("_world_*"))
+    monkeypatch.setenv("CB_WORLD_CACHE", "0")
+    assert not world_cache.on()

@@ -93,7 +93,7 @@ def wiki_world(path: str | None = None, triples=None, inverse: bool = True, name
             from . import base, wikikg_relations
             from ..reasoning import index, planner
             code = [__file__, wikikg_relations.__file__, base.__file__, index.__file__, planner.__file__]
-            return world_cache.cached(os.path.dirname(path), name, [path], code, extra=f"inverse={inverse}",
+            return world_cache.cached(world_cache.folder(os.path.dirname(path)), name, [path], code, extra=f"inverse={inverse}",
                                       build=lambda: wiki_world(triples=load_triples(path), inverse=inverse, name=name))
         triples = load_triples(path)
     triples, counts = hygiene(triples)
