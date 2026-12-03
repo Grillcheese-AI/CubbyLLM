@@ -11,8 +11,10 @@ Questions, asked once each, in a seeded order:
   (drawn by seed; each checked against the searches its cache holds before the draw is fixed);
 - gen3: 30 rows of the gen-3 held split (seed 7, r17's rows).
 
-``--arm base`` (step 1: today's code, every 0092 flag off) is the before; ``--arm off`` / ``--arm on`` (the flags)
-come with steps 2 and 3. Rows: ``validation/logs/_exp_0092_<arm>.rows.jsonl`` (the question, its outcome, ``wall_s``,
+``--arm base`` (step 1: today's code, every 0092 flag off) is the before. ``--arm pair`` (step 4): one boot with the
+warm-up (``CB_WARM_BOOT=1``), two loops -- ``CB_WD_PARALLEL`` off and on -- each with its own empty cache and its own
+wiki world, every question to both, which one first alternating question by question (network drift falls on both);
+each source's fetch counts its calls and the ones that raised (``tail``). ``--arm off`` / ``on``: one loop a boot. Rows: ``validation/logs/_exp_0092_<arm>.rows.jsonl`` (the question, its outcome, ``wall_s``,
 ``times``); the head: the boot's seconds, the web, the card. ``--report`` -> ``validation/logs/exp_0092_serving_<date>.json``:
 per arm the ask's time (the bench's own clock, ``s``; and the record's ``wall_s``, which stops before the namesake
 pick and the checks) median and p90, the first ask, each stage's median and share, the calls per question, the
@@ -32,60 +34,21 @@ import json
 import os
 import pathlib
 import random
-import re
 import sys
 import time
 
+__wiring__ = "STANDALONE"
 ROOT = pathlib.Path(__file__).resolve().parents[1]
 sys.path[:0] = [str(ROOT), str(ROOT / "validation")]
 LOGS = ROOT / "validation" / "logs"
 PRESET_ENV = {"CB_OPENER_VIEW": "1", "CB_TALK_LINES": "1", "CB_CUBBY_RECORD": "1", "CB_CHAT_NO_LOOP": "1",
               "CB_CHAT_ABILITIES": "1"}                  # cubby-stack's built-in "cubby" preset (stack.py)
 FLAGS = ("CB_WD_PARALLEL", "CB_WARM_BOOT")
-WHO = {"BORN_ON", "BORN_IN", "DIED_ON", "DIED_IN", "OCCUPATION", "SPOUSE_OF", "EDUCATED_AT", "POSITION_HELD",
-       "FIELD_OF_WORK", "WORKS_FOR", "CHILD_OF", "PARENT_OF"}
-WHERE = {"LOCATED_IN", "LOCATION_OF"}
-SMALL = {"of", "the", "and", "in", "on", "at", "for", "de", "la", "du", "von", "van"}
+from exp_0092_rows import Counted, fresh_rows, searched  # noqa: E402 -- the questions; the fetch's count
 
 
 def rows_file(arm: str) -> pathlib.Path:
     return LOGS / f"_exp_0092_{arm}.rows.jsonl"
-
-
-def searched(cache: pathlib.Path) -> set[str]:
-    """Every text the brain's Wikidata cache holds a search for (folded)."""
-    out = set()
-    for f in cache.glob("*.json") if cache.exists() else []:
-        try:
-            s = (json.loads(f.read_text(encoding="utf-8")).get("searchinfo") or {}).get("search")
-        except (ValueError, OSError, AttributeError):
-            continue
-        if s:
-            out.add(" ".join(s.lower().split()))
-    return out
-
-
-def fresh_rows(n: int, seed: int, seen: set[str]) -> list[dict]:
-    """n questions about wiki-world names never searched (at most four words, no digits, three relations or more): who
-    for a person, where for a place, what otherwise."""
-    from cubbyllm.worlds import wikikg as wk
-    rels: dict[str, set] = collections.defaultdict(set)
-    for s, r, _o in wk.load_triples():
-        rels[s].add(r)
-    names = sorted(rels)
-    random.Random(seed).shuffle(names)
-    out = []
-    for s in names:
-        w = wk.decamel(s).split()
-        name = " ".join([w[0]] + [x.lower() if x.lower() in SMALL else x for x in w[1:]]) if w else ""
-        if (len(name) < 4 or len(w) > 4 or len(rels[s]) < 3 or re.search(r"\d", name)
-                or not re.match(r"^[A-Z][\w .'-]+$", name) or name.lower() in seen):
-            continue                                     # a named thing the world knows well, not a phrase
-        kind = "Who" if rels[s] & WHO else "Where" if rels[s] & WHERE else "What"
-        out.append({"q": f"{kind} is {name}?", "gold": None, "wording": kind.lower(), "name": name})
-        if len(out) == n:
-            break
-    return out
 
 
 def boot(a, cache: pathlib.Path):
@@ -94,6 +57,8 @@ def boot(a, cache: pathlib.Path):
     os.environ.update(PRESET_ENV, CB_STAGE_TIMES="1")
     if a.arm == "on":
         os.environ.update({k: "1" for k in FLAGS})
+    if a.arm == "pair":                                  # the warm-up is a boot's: on for the one boot both loops share
+        os.environ["CB_WARM_BOOT"] = "1"
     from cubbyllm.sources.wikidata import WikidataSource
     d = WikidataSource.__init__.__defaults__              # the source's cache folder: this run's own, empty
     WikidataSource.__init__.__defaults__ = (str(cache),) + d[1:]
@@ -105,8 +70,61 @@ def boot(a, cache: pathlib.Path):
     argv += ["--web", a.web] if a.web else []
     sap = cli.parser()
     t = time.perf_counter()
-    brain = cli.boot(sap.parse_args(argv), sap)
-    return brain, time.perf_counter() - t
+    args = sap.parse_args(argv)
+    brain = cli.boot(args, sap)
+    return brain, time.perf_counter() - t, args
+
+
+def run_pair(a) -> None:
+    """Order 0092 step 4: one boot (warmed), two loops -- flags off and on -- each with its own empty cache and its
+    own wiki world, the same question to both, which goes first alternating question by question."""
+    from cubbyllm.local_paths import data_dir
+    from cubbyllm.ops.grilly_seats import device_name
+    from cubbyllm.reasoning.ask import AskLoop
+    from cubbyllm.sources.wikidata import WikidataSource
+    from cubbyllm.worlds.wikikg import wiki_world
+    from cubby_serve.cli import news_source
+    from cubby_serve.sources.http import wikidata as wd_fetch
+    from exp_0083_repeat import gen3_rows
+    stamp = time.strftime("%Y%m%d_%H%M%S")
+    caches = {s: LOGS / f"_0092_cache_{s}_{stamp}" for s in ("off", "on")}
+    for c in caches.values():
+        c.mkdir(parents=True)
+    seen = searched(pathlib.Path(data_dir("wikidata_cache")))
+    order = [("fresh", r) for r in fresh_rows(a.fresh, a.seed, seen)] + [("gen3", r) for r in gen3_rows(a.gen3, a.seed)]
+    random.Random(a.seed).shuffle(order)
+    brain, boot_s, args = boot(a, caches["off"])
+    off = brain.ask_loop
+    on = AskLoop(brain.emitter, world=wiki_world(), source=WikidataSource(cache_dir=caches["on"], offline=False,
+                 use_choices=True, fetch=wd_fetch()), lexicon=True, max_new=args.ask_max_new, news=news_source(args),
+                 history_path=None, web=off.web, skills=args.skills or None, books=args.books,
+                 tense=False if args.no_tense else None, loci=args.loci)
+    loops = {"off": off, "on": on}
+    for lp in loops.values():
+        lp.source.fetch = Counted(lp.source.fetch)
+    head = {"arm": "pair", "boot_s": round(boot_s, 2), "warm": getattr(brain, "warm", None), "card": device_name(),
+            "web": "off" if off.web is None else off.web.backend.name, "fresh_drawn_against": len(seen),
+            "date": datetime.date.today().isoformat()}
+    print(json.dumps(head), flush=True)
+    with rows_file("pair").open("w", encoding="utf-8") as f:
+        f.write(json.dumps({"head": head}) + "\n")
+        for i, (kind, r) in enumerate(order):
+            for j, s in enumerate(("on", "off") if i % 2 == 0 else ("off", "on")):
+                if s == "on":
+                    os.environ["CB_WD_PARALLEL"] = "1"
+                else:
+                    os.environ.pop("CB_WD_PARALLEL", None)
+                t = time.perf_counter()
+                rec = loops[s].ask(r["q"])
+                row = {"i": i, "kind": kind, "setting": s, "q": r["q"], "gold": r["gold"], "verified": bool(rec.get("verified")),
+                       "answer": rec.get("answer"), "reason": rec.get("reason"), "wall_s": rec.get("wall_s"),
+                       "s": round(time.perf_counter() - t, 3), "times": rec.get("times"), "first": i == 0 and j == 0,
+                       "match": None}
+                f.write(json.dumps(row, ensure_ascii=False) + "\n"); f.flush()
+                print(f"{i:2d} {s:3s} {kind:5s} {row['s']:6.2f}s {row['verified']!s:5s} {r['q'][:50]}", flush=True)
+        tail = {s: {"calls": lp.source.fetch.calls, "raised": lp.source.fetch.raised} for s, lp in loops.items()}
+        f.write(json.dumps({"tail": tail}) + "\n")
+    print(json.dumps(tail), "->", rows_file("pair"), flush=True)
 
 
 def run_arm(a) -> None:
@@ -121,7 +139,7 @@ def run_arm(a) -> None:
     seen = searched(pathlib.Path(data_dir("wikidata_cache")))
     fresh = fresh_rows(a.fresh, a.seed, seen)
     gen3 = gen3_rows(a.gen3, a.seed)
-    brain, boot_s = boot(a, cache)
+    brain, boot_s, _args = boot(a, cache)
     loop = brain.ask_loop
     web = getattr(loop, "web", None)
     head = {"arm": a.arm, "flags": {k: os.environ.get(k) for k in FLAGS}, "boot_s": round(boot_s, 2),
@@ -178,16 +196,36 @@ def summary(rows: list[dict]) -> dict:
             "stages": per}
 
 
+def differ(rows: list[dict]) -> list[dict]:
+    """The questions whose outcome is not the same off and on: the verified answer, or the refusal's reason."""
+    by = collections.defaultdict(dict)
+    for r in rows:
+        by[r["i"]][r["setting"]] = r
+    out = lambda r: (r["verified"], r["answer"], (r["reason"] or "").split(":")[0])
+    return [{"i": i, "q": d["off"]["q"], "off": out(d["off"]), "on": out(d["on"])}
+            for i, d in sorted(by.items()) if "off" in d and "on" in d and out(d["off"]) != out(d["on"])]
+
+
 def report(out: str | None) -> None:
     rep = {"order": "0092", "arms": {}}
     for arm in ("base", "off", "on"):
         if not rows_file(arm).exists():
             continue
         lines = [json.loads(l) for l in rows_file(arm).open(encoding="utf-8")]
-        head, rows = lines[0]["head"], lines[1:]
+        head, rows = lines[0]["head"], [l for l in lines[1:] if "head" not in l and "tail" not in l]
         rep["arms"][arm] = {"head": head, "first_ask_s": next((r["s"] for r in rows if r["first"]), None),
                             "all": summary(rows), "fresh": summary([r for r in rows if r["kind"] == "fresh"]),
                             "gen3": summary([r for r in rows if r["kind"] == "gen3"])}
+    if rows_file("pair").exists():
+        lines = [json.loads(l) for l in rows_file("pair").open(encoding="utf-8")]
+        rows = [l for l in lines if "i" in l]
+        rep["pair"] = {"head": lines[0]["head"], "wikidata": next((l["tail"] for l in lines if "tail" in l), None),
+                       "differ": differ(rows)}
+        for s in ("off", "on"):
+            rs = [r for r in rows if r["setting"] == s]
+            rep["pair"][s] = {"first_ask_s": next((r["s"] for r in rs if r["i"] == 0), None), "all": summary(rs),
+                              "fresh": summary([r for r in rs if r["kind"] == "fresh"]),
+                              "gen3": summary([r for r in rs if r["kind"] == "gen3"])}
     path = pathlib.Path(out or LOGS / f"exp_0092_serving_{datetime.date.today().isoformat()}.json")
     path.write_text(json.dumps(rep, indent=1, ensure_ascii=False) + "\n", encoding="utf-8")
     print("->", path)
@@ -195,7 +233,7 @@ def report(out: str | None) -> None:
 
 def main() -> None:
     ap = argparse.ArgumentParser()
-    ap.add_argument("--arm", choices=["base", "off", "on"])
+    ap.add_argument("--arm", choices=["base", "off", "on", "pair"])
     ap.add_argument("--report", action="store_true")
     ap.add_argument("--web", default=None, help="off: no web; unset: as the preset serves (auto)")
     ap.add_argument("--fresh", type=int, default=30)
@@ -207,7 +245,7 @@ def main() -> None:
         return report(a.out)
     if not a.arm:
         ap.error("--arm or --report")
-    run_arm(a)
+    run_pair(a) if a.arm == "pair" else run_arm(a)
 
 
 if __name__ == "__main__":

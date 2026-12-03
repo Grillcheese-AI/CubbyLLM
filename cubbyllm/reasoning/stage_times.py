@@ -10,9 +10,11 @@ Stages (a stage holds the ones run inside it):
   ``paraphrase``: the talk adapter's sentence (``kept`` when the guard kept it);
 - ``walk``: the walk with learning -- the source's fetches and the VM's runs inside; ``vm``: each CubeLang run;
 - ``wikidata``: the source's transport (``fetched``: calls that went out; the rest came from the cache);
-  ``wikidata net``: the network inside it; the difference is the pause after each call and the cache's disk;
+  ``wikidata net``: the network inside it; the difference is the pause after each call and the cache's disk. With
+  ``CB_WD_PARALLEL=1`` the calls sent together count as one stretch (``together``: how many), network and all;
 - ``web``: the web behind Wikidata; ``web reader``: the local model reading a page;
-- ``namesakes``: which item a shared name is, after the walk; ``checks``: the tense, "as of" and hedge checks.
+- ``namesakes``: which item a shared name is, after the walk; ``checks``: the tense, "as of" and hedge checks;
+- ``talk text``: the talk seat's prompt and answer text around its decode; ``gc``: the collector's passes (``full``).
 ``total``: the whole ask on this clock (the record's ``wall_s`` is taken before the namesake pick and the checks, so
 it leaves them out); ``unaccounted``: the total less its top stages (emit, profile, walk, namesakes, checks), each counted once:
 a top stage run inside another (the re-walk the "as of" check asks for) is timed under its name, not summed again.
@@ -117,6 +119,19 @@ def _wikidata_class() -> None:
                 add("wikidata", time.perf_counter() - t, fetched=self.calls - before)
     _get.__stage__ = "wikidata"
     WikidataSource._get = _get
+    from ..sources import wikidata_parallel as par       # CB_WD_PARALLEL: calls in flight on other threads, timed here
+    ga = par.get_all                                     # as one stretch of the ask (the workers carry no clock)
+
+    def get_all(src, params):
+        if _cur() is None or not par.on() or len(params) < 2:
+            return ga(src, params)
+        before, t = src.calls, time.perf_counter()
+        try:
+            return ga(src, params)
+        finally:
+            add("wikidata", time.perf_counter() - t, fetched=src.calls - before, together=len(params))
+    get_all.__stage__ = "wikidata"
+    par.get_all = get_all
 
 
 def mount(loop) -> None:
@@ -147,7 +162,29 @@ def mount(loop) -> None:
         web.facts = timed("web", web.facts)
         if getattr(web, "reader", None) is not None and hasattr(web.reader, "read"):
             web.reader.read = timed("web reader", web.reader.read)
+    from ..emit import talk                              # the talk seat's text work around its decode: step 1 found
+    talk.talk_prompt = timed("talk text", talk.talk_prompt)   # 10.7 s outside the decode at its first use
+    talk.talk_answer = timed("talk text", talk.talk_answer)
     _wikidata_class()
+    _gc()
+
+
+def _gc() -> None:
+    """The garbage collector's passes inside an ask, as the stage ``gc`` (``full``: the generation-2 ones)."""
+    import gc
+    if any(getattr(cb, "__stage__", None) for cb in gc.callbacks):
+        return
+    started = {}
+
+    def cb(phase, info):
+        if _cur() is None:
+            return
+        if phase == "start":
+            started[threading.get_ident()] = time.perf_counter()
+        elif threading.get_ident() in started:
+            add("gc", time.perf_counter() - started.pop(threading.get_ident()), full=int(info.get("generation") == 2))
+    cb.__stage__ = "gc"
+    gc.callbacks.append(cb)
 
 
 @contextlib.contextmanager

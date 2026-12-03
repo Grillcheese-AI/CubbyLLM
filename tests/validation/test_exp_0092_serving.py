@@ -34,3 +34,19 @@ def test_the_report_reads_the_stages_and_the_first_ask(tmp_path, monkeypatch):
     assert a["stages"]["profile"]["share"] == round(11.0 / 17.0, 3)
     assert a["stages"]["decode:programs"]["tokens_per_ask"] == 7.5
     assert rep["fresh"]["n"] == 2 and rep["gen3"]["n"] == 2
+
+
+def test_the_pair_report_lists_the_questions_whose_outcome_differs(tmp_path, monkeypatch):
+    monkeypatch.setattr(X, "rows_file", lambda a: tmp_path / f"_exp_0092_{a}.rows.jsonl")
+    rows = []
+    for i, (a_off, a_on) in enumerate([("x", "x"), ("y", None)]):
+        for s, ans in (("off", a_off), ("on", a_on)):
+            r = row(i, "fresh", 1.0 + i, {"wikidata": {"s": 0.5, "n": 2, "fetched": 2}}, answer=ans)
+            r["setting"] = s
+            rows.append(r)
+    lines = [{"head": {"arm": "pair"}}] + rows + [{"tail": {"off": {"calls": 4, "raised": []}, "on": {"calls": 4, "raised": ["429"]}}}]
+    X.rows_file("pair").write_text("".join(json.dumps(l) + "\n" for l in lines), encoding="utf-8")
+    X.report(str(tmp_path / "rep.json"))
+    rep = json.loads((tmp_path / "rep.json").read_text(encoding="utf-8"))["pair"]
+    assert [d["i"] for d in rep["differ"]] == [1] and rep["wikidata"]["on"]["raised"] == ["429"]
+    assert rep["on"]["first_ask_s"] == 1.0 and rep["off"]["all"]["n"] == 2

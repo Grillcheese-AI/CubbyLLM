@@ -287,4 +287,6 @@ def boot(args, ap: argparse.ArgumentParser):
         gen = f"generation {h.generation}" if h.generation is not None else "stores built in memory (no generation manifest)"
         print(f"harness: serving, {gen}; every turn a frame, a budget and a ledger row "
               f"(POST /turn replies carry turn_id, ledger, status, spoken)", flush=True)
+    from cubby_serve.warm import warm_boot             # order 0092 (CB_WARM_BOOT=1): each seat's emit once; off: nothing
+    brain.warm = warm_boot(brain, log=lambda m: print(m, flush=True))
     return brain

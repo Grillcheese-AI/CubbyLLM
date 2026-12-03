@@ -28,6 +28,7 @@ from .wikidata_aliases import (CACHE, PROPERTY_TABLE, PropertyAliases, _META, _i
 from .wikidata_resolve import WikiResolve
 from .wikidata_namesakes import WikiNamesakes  # noqa: E402 -- order 0043: a shared name decided by the relation
 from .wikidata_units import quantity_text  # noqa: E402 -- order 0047: a quantity with its unit
+from . import wikidata_parallel as par  # noqa: E402 -- order 0092 (CB_WD_PARALLEL): no pause, calls in flight together
 from ..reasoning.heldout import on as heldout_on  # noqa: E402
 
 __wiring__ = "WIRED"
@@ -97,7 +98,8 @@ class WikidataSource(WikiResolve, WikiNamesakes):
             raise RuntimeError("an online WikidataSource needs fetch= (cubby_serve.sources.http.wikidata()): "
                                "cubbyllm/ opens no socket")
         url = f"{API}?{urllib.parse.urlencode(params)}"
-        self.calls += 1
+        with par.CALLS:                                    # its workers count too (order 0092)
+            self.calls += 1
         data = None
         for attempt in range(2):                           # one retry (2026-10-24, live: a label call failed once,
             try:                                           #   and "where was stephen g. breyer born?" lost its fact)
@@ -112,7 +114,7 @@ class WikidataSource(WikiResolve, WikiNamesakes):
             tmp = path.with_suffix(".part")
             tmp.write_text(json.dumps(data), encoding="utf-8")
             tmp.replace(path)
-        time.sleep(self.sleep_s)
+        time.sleep(par.pause(self.sleep_s))                # off: the pause as before; CB_WD_PARALLEL: none
         return data
 
     def _labels_for(self, ids: list[str]) -> dict[str, str]:
@@ -121,10 +123,9 @@ class WikidataSource(WikiResolve, WikiNamesakes):
         # language there, and editors delete the redundant English label (2026-10-24, live: the euro, Juneau --
         # Germany's currency came back as the Deutsche Mark alone, Alaska's capital not at all). The English call is
         # unchanged, so today's cache keys hold and an offline run reads what it read before.
-        for lang in ("en", "mul"):
-            for i in range(0, len(need), 50):
-                chunk = need[i:i + 50]
-                data = self._get({"action": "wbgetentities", "ids": "|".join(chunk), "props": "labels", "languages": lang})
+        for lang in ("en", "mul"):                         # the chunks one after another, or in flight together (0092)
+            for data in par.get_all(self, [{"action": "wbgetentities", "ids": "|".join(need[i:i + 50]), "props": "labels",
+                                            "languages": lang} for i in range(0, len(need), 50)]):
                 for qid, ent in ((data or {}).get("entities") or {}).items():
                     lab = ((ent.get("labels") or {}).get(lang) or {}).get("value")
                     if lab:
