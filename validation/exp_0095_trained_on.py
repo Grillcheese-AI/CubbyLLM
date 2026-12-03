@@ -56,10 +56,15 @@ def scan(shard: str, probes: list[list[int]], chunk: int = 1 << 27) -> list[int]
     k = max(len(p) for p in probes)
     for lo in range(0, len(arr), chunk):
         seg = np.asarray(arr[lo:min(len(arr), lo + chunk + k)])
-        for i, p in enumerate(probes):
-            for j in np.flatnonzero(seg[:chunk] == p[0]):
-                if j + len(p) <= len(seg) and np.array_equal(seg[j:j + len(p)], p):
-                    hits[i] += 1
+        head = seg[:chunk]
+        for i, p in enumerate(probes):                 # the run's rarest token first, then the rest by offset
+            at = min(range(len(p)), key=lambda t: int(np.count_nonzero(head[:1 << 20] == p[t])))
+            idx = np.flatnonzero(seg == p[at]) - at      # starts in this chunk; the overlap reads its tail
+            idx = idx[(idx >= 0) & (idx < len(head)) & (idx + len(p) <= len(seg))]
+            for t, tok in enumerate(p):
+                if t != at and len(idx):
+                    idx = idx[seg[idx + t] == tok]
+            hits[i] += len(idx)
     return hits
 
 

@@ -55,3 +55,15 @@ def test_the_report_flags_weak_areas_and_draws_the_regression_line(tmp_path, mon
     assert [w["area"] for w in base["weak"]] == ["Grammar: tenses"]           # 50% < 60% on four options
     line = rep["sets"]["b2"]["regression_line"]
     assert line["floor"] == round(0.75 - (hi - lo) / 2, 4) and line["talk"] == 0.7 and line["talk_holds"]
+
+
+def test_the_trained_on_search_counts_exact_token_runs_across_chunks(tmp_path):
+    import exp_0095_trained_on as T
+    rng = np.random.default_rng(0)
+    arr = rng.integers(10, 50, 5000).astype(np.uint32)
+    run = [7, 8, 9, 7]
+    for at in (100, 1022, 3000):                      # one straddles a chunk's end (chunk 1024)
+        arr[at:at + 4] = run
+    path = tmp_path / "s.u32"
+    arr.tofile(path)
+    assert T.scan(str(path), [run, [7, 8, 9, 6], [11]], chunk=1024) == [3, 0, int(np.count_nonzero(arr == 11))]

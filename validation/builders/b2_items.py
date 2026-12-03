@@ -130,12 +130,12 @@ def _alt(side: list[str], key: list[str], forward: bool) -> int | None:
 
 def _split(text: str) -> list[str]:
     """Words with the sentence's punctuation as tokens of its own ("earning?" -> "earning", "?"); "/" stays on."""
-    text = re.sub(r"(?<=[^\s/])([,.?!;:]+)(?=\s|/|$)", r" \1", text)
+    text = re.sub(r"(?<=[^\s/])([,.?!;:]+['\"]?)(?=\s|/|$)", r" \1", text)     # "clearer,'" -> "clearer ,'"
     return text.split()
 
 
 def _join(toks: list[str]) -> str:
-    return re.sub(r" ([,.?!;:]+)", r"\1", " ".join(toks))
+    return re.sub(r" ([,.?!;:]+['\"]?)(?=\s|$)", r"\1", " ".join(toks))
 
 
 def circle(text: str, answer: str) -> list[list[str]] | str:
