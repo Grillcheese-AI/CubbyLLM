@@ -174,6 +174,11 @@ class AskMemory:
             rec.update(tier="at_one_point", reply=hedged(undated[1].rstrip(".")) if lr.attributed else undated[1])
         elif lr.attributed:                               # one witness only: said hedged, the source never named
             rec.update(tier="attributed", reply=hedged(rec["answer"]))
+        elif h is not None and h.triple is not None and hasattr(self.world, "held_by"):   # order 0094: an event's date
+            w = self.world.held_by(h.fact)               # flagged approx or tradition, said as the record has it
+            word = w.wording(h.triple) if hasattr(w, "wording") else None
+            if word:
+                rec.update(tier="event", reply=word.format(rec["answer"]))
 
     def _dates(self, lr, rec: dict) -> None:
         h = lr.result.trace[-1] if lr.result.trace else None

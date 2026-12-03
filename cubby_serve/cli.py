@@ -122,9 +122,9 @@ def parser() -> argparse.ArgumentParser:
     ap.add_argument("--books", default=os.environ.get("CUBBY_BOOKS_INDEX") or None,
                     help="the books' index (standin/books.py; default CUBBY_BOOKS_INDEX): asked before the source, "
                          "a fact one author states spoken hedged until a second source states it")
-    ap.add_argument("--world", action="append", default=[], choices=["hdc"],
-                    help="a read-only world behind the wiki world for the ask loop: 'hdc' = the hdc set's Wikidata5M facts "
-                         "(standin/data/hdc_world.py; CUBBY_HDC_WORLD), a changing value said 'as of' its snapshot")
+    ap.add_argument("--world", action="append", default=[], choices=["hdc", "events"],
+                    help="a read-only world behind the wiki world: 'hdc' = Wikidata5M (CUBBY_HDC_WORLD), said 'as of' its "
+                         "snapshot; 'events' = the merged history events (order 0094; CUBBY_EVENTS_WORLD)")
     ap.add_argument("--loci", default=os.environ.get("CUBBY_LOCI_CKPT") or None,
                     help="the 450M checkpoint whose loci path reads a fact before the lookup (order 0007; CUBBY_LOCI_CKPT)")
     ap.add_argument("--tense", action="store_true",
@@ -195,6 +195,9 @@ def boot(args, ap: argparse.ArgumentParser):
         if "hdc" in args.world:                          # the hdc world (order 0014)
             from cubbyllm.worlds.hdc_store import HdcWorld
             others.append(HdcWorld())
+        if "events" in args.world:                       # the merged history events (order 0094)
+            from cubbyllm.worlds.events_world import EventsWorld
+            others.append(EventsWorld())
         if others:
             from cubbyllm.worlds.hdc_store import Stores
             world = Stores(world, *others)
