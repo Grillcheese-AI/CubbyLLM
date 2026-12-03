@@ -1407,4 +1407,10 @@ answers: "3- yes i want that, 2- yes a record line, 1- yes".
   cubbyllm structure"): the record line is approved and goes into the record as `visual_brain` (its text is in order
   0096, which connects the eye to the chat). Until 0096 passes, Cubby may say it has a visual brain that watches video
   files and is not connected to the chat yet.
-- **Still open with Nick:** his read of the "what can you do?" record line above.
+- **The "what can you do?" line is approved** (Nick, 2026-12-03: "yes to both"): it goes into the record as
+  `can_do_answer`, in English as drafted in item 2. French, Cowork's rendering, for Nick's read: "Je peux t'aider
+  dans tes tâches, à ma façon : répondre à tes questions à partir de faits vérifiés, chercher des informations et
+  réfléchir à un problème avec toi. J'essaie d'être un assistant joyeux, et GRL prépare en ce moment plein d'autres
+  fonctions. Pose-moi une question et voyons comment je peux t'aider !"
+- **His SNL reply** now reads "unless I am given the video of an SNL episode" (it read "a link to"; the eye takes a
+  file, links come with its upgrade), changed by Cowork on the same yes, the typed text kept beside it.
