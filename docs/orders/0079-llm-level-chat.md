@@ -1181,3 +1181,24 @@ required."
   can word each as above.
 - **What it brings:** Cubby can talk about ideas, beliefs and guesses like a person does, is strict exactly where
   being wrong matters, and does not wave away what it has not heard of yet.
+
+### The 20-conversation API test (Cowork, 2026-12-03, on Nick's "run it")
+`chat_driver_0079.py --run test20 --limit 20 --budget-usd 3`, Sonnet 5.5 on both sides, c0079f:00500-00519, the checks
+as they were at `13f986e` (before the rules of "When a fact must be right").
+- **Cost and time:** $1.80 for 20 conversations in 4.7 min: $0.09 a conversation (Cowork had estimated $0.05). 484
+  calls; 590k input tokens not cached, 1.35M read from cache, 45.5k output. The user's side $0.86 (nothing cached),
+  Cubby's $0.93. At this price 480 more cost about $43; with Haiku 5.5 on the user's side about $24.
+- **Drafted:** 18 done, 2 cut; 213 Cubby turns; 77.9% passed on the first try (the agent sessions' Sonnet: 94.6%).
+  Of 58 refused tries, 33 are the new "repeated phrase" check, and it made both cuts.
+- **Facts: 0 rows of 9 fact plans.** Every user opened with a greeting before the question ("Hey Cubby, quick one for
+  trivia night prep: when was Jacques Barzun born?", "Bonjour ! Petite question ... : quand est mort Jack Kevorkian
+  ?") and the router sent all nine "about Cubby himself"; none reached the lookup. A served miss: people greet, then
+  ask.
+- **The other way:** 29 chat messages with a question mark in them went to the lookup and came back empty.
+- **Checks, read by Cowork:** the persona check refused 7 replies ("ready", "neighborhood", "gentle", "scene",
+  "selon"); Cubby's side cannot see the persona here, so each is a coincidence. h refused 8 honest limits ("I can only
+  go by what you've told me here", "I only have this conversation to go on"). d refused French sentence-first words
+  inside a quoted question ("Qu'est-ce", "Vas-y") and "a lovely detail"; it rightly refused a trivia quiz Cubby made
+  up from its own knowledge (the Olympics of 1896, the Great Wall).
+- **The read (two conversations in full, every refused try):** livelier than the agent sessions' on both sides; no
+  persona fact, no language switch; the emoji rule held.
