@@ -5,7 +5,8 @@ counts only.
 
 A reply is a row only when its gate said ok and every check of `chat_gate_0079.CHECKS` ran on it: a turn gated before
 a check existed is regated first, never kept as it is. The checks of 2026-12-03 (`chat_gate_0079.LATE`) and the
-persona check as it is today run again on every reply at the merge: one drafted before them that fails is held out
+persona check as it is today and check d's denial (Nick's rule of the same day: nothing called false or nonexistent
+without a record saying so) run again on every reply at the merge: one drafted before them that fails is held out
 (not cut: the conversation's other replies stay rows, and it stays in their context). A conversation with fewer than `MIN_TURNS` kept Cubby turns
 gives no rows (Nick, 2026-11-28: "avoid the small 1 turn ones"). A kept reply written after refused tries also gives
 chosen / rejected pairs (`pairs`, for the preference pass). One conversation in twenty is held (by the SHA-256 of its
@@ -147,14 +148,17 @@ def kept_turns(c: dict) -> int:
 
 
 def _today(c: dict, k: int) -> str | None:
-    """The checks added since the reply was drafted, run again at the merge (`chat_gate_0079.late`, and the persona
-    check as it is today): a failing reply is held out, its conversation kept."""
+    """The checks added since the reply was drafted, run again at the merge (`chat_gate_0079.late`, the persona check
+    as it is today, and check d's denial of 2026-12-03, `fact_kinds.denies`): a failing reply is held out, its
+    conversation kept."""
+    from cubbyllm.speech import fact_kinds
     from validation.sft.chat_conv_0079 import persona_of
     from validation.sft.chat_persona_0079 import leak
     t, prior, plan = c["turns"][k], c["turns"][:k], c["plan"]
-    why, _ = G.late(t["cubby"], plan["lang"], tuple(u["cubby"] for u in prior), t["facts"])
+    why, _ = G.late(t["cubby"], plan["lang"], tuple(u["cubby"] for u in prior))
     seen = t["facts"] + [x for u in prior for x in (u["user"], u["cubby"])] + [t["user"]]
-    return why or leak(t["cubby"], seen, *persona_of(plan))
+    persona = None if plan.get("run") == "api" else leak(t["cubby"], seen, *persona_of(plan))   # agent sessions' only
+    return why or persona or fact_kinds.denies(t["cubby"], t["facts"])
 
 
 def rows(work: pathlib.Path, pairs: list | None = None):
@@ -167,7 +171,7 @@ def rows(work: pathlib.Path, pairs: list | None = None):
         short = kept_turns(c) < MIN_TURNS
         for k, t in enumerate(c["turns"]):
             if t.get("gate") != "ok":
-                yield None, "refused"
+                yield None, "held after its tries: " + t["gate"].split(":")[0] if C.soft(t["gate"]) else "refused"
                 continue
             if not set(G.CHECKS) <= set(t.get("checks") or []):
                 yield None, "a check did not run on it (regate)"

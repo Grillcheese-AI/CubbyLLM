@@ -61,16 +61,30 @@ def mood_after(users: list[str], labels: list[str]) -> dict:
         return mood.scales(body.chem)
 
 
-def resolve(text: str, host: str | None) -> dict:
-    """The host's own resolver for the turn: does it need facts (the brain's router), and the served ask loop's walked
-    facts when it does (verified, no namesake left to ask about). A refusal hands over none, as at serving."""
+def kept_after(c: dict) -> dict | None:
+    """What the router keeps from the last exchange (Nick, 2026-12-03): Cubby's offer to look it up, or its request for
+    details after an offered lookup that found nothing (`ask_commands.pending`)."""
+    from cubbyllm.reasoning import ask_commands
+    if not c["turns"]:
+        return None
+    t = c["turns"][-1]
+    return ask_commands.pending(t["cubby"], t["user"], t.get("route") in ask_commands.LOOKUP_ROUTES and not t["facts"])
+
+
+def resolve(text: str, host: str | None, kept: dict | None = None) -> dict:
+    """The host's own resolver for the turn: does it need facts (the brain's router, with what it kept of the last
+    reply), and the served ask loop's walked facts when it does (verified, no namesake left to ask about). A refusal
+    hands over none, as at serving; since 2026-12-03 it says which (`fact_kinds.record_kind`), and a record that holds
+    otherwise hands over its facts under the line `fact_kinds.OTHERWISE` (Nick: only such a record lets Cubby
+    disagree)."""
     from cubbyllm.brain_route import BrainRoute
     from cubbyllm.reasoning import ask_commands
-    with G.env(CB_ASK_SELF="1", CB_ASK_COMMANDS="1"):  # routed as serving will route with the rows' flags (Cowork)
-        need, why = BrainRoute().needs_facts(text)
-        asked = ask_commands.restate(text)               # "do you know who X is" -> "Who is X?"
+    from cubbyllm.speech import fact_kinds
+    with G.env(CB_ASK_SELF="1", CB_ASK_COMMANDS="1", CB_FACT_KINDS="1"):  # routed as serving will with the rows' flags
+        need, why = BrainRoute().needs_facts(text, kept)
+        asked = ask_commands.answer_to(kept, text) or ask_commands.restate(text)   # "do you know who X is" -> "Who is X?"
     if not need:
-        return {"route": why, "facts": [], "ask": None}
+        return {"route": why, "needs_facts": False, "facts": [], "ask": None}
     if not host:
         raise Stop("this turn needs the host's facts: start the server with --ask and give --host (or CUBBY_HOST)")
     import urllib.request
@@ -82,9 +96,14 @@ def resolve(text: str, host: str | None) -> dict:
     if rec.get("verified") and "trace" not in rec:
         raise Stop("the host answered with the user's view (no walked facts): set CUBBY_AUDIT_TOKEN for the tool")
     ok = bool(rec.get("verified")) and not rec.get("clarify")
-    return {"route": why, "facts": list(rec.get("trace") or []) if ok else [],
+    kind = fact_kinds.record_kind(rec)
+    refused = rec.get("refused") if isinstance(rec.get("refused"), dict) else {}
+    facts = list(rec.get("trace") or []) if ok else []
+    if kind == "otherwise":
+        facts = [f"{fact_kinds.OTHERWISE}: {refused.get('why') or rec.get('reason')}"] + list(rec.get("trace") or [])
+    return {"route": why, "needs_facts": True, "facts": facts,
             "ask": {"id": rec.get("id"), "asked": asked, "verified": bool(rec.get("verified")), "reason": rec.get("reason"),
-                    "clarify": bool(rec.get("clarify"))}}
+                    "clarify": bool(rec.get("clarify")), "record": kind}}
 
 
 def cmd_start(bid: str, model: str, session: str | None) -> str:
@@ -117,9 +136,7 @@ def cmd_show(cid: str) -> str:
         out += [f"  User: {t['user']}\n  Cubby: {t['cubby']}" for t in c["turns"]]
     if c.get("pending") and not (c["cut"] or c["done"]):
         pend = c["pending"]
-        out += [f"  User: {pend['user']}", "this user turn waits for Cubby's reply (send it with: reply):",
-                mood.line(pend["mood"]), "Shade: " + (", ".join(pend["shade"]) or "none"), "They seem: " + pend["seems"],
-                "Facts:" + ("" if pend["facts"] else " none for this turn")] + [f"- {f}" for f in pend["facts"]]
+        out += [f"  User: {pend['user']}", "this user turn waits for Cubby's reply (send it with: reply):", *lines(pend)]
         out += [f"  (a refused try: {r['why']})" for r in pend.get("rejected") or []]
         return "\n".join(out)
     elif not c["turns"]:
@@ -153,19 +170,26 @@ def pend(cid: str, seems: str, strength: str, text: str, host: str | None, meta:
     if not text:
         raise Stop("the user's message is empty")
     sc = mood_after([t["user"] for t in c["turns"]] + [text], [t["seems"] for t in c["turns"]] + [seems])
-    got = resolve(text, host)
+    got = resolve(text, host, kept_after(c))
     kind = c["plan"]["kind"] if len(c["turns"]) == c["plan"]["kind_turn"] else None
     c["pending"] = {"user": text, "seems": seems, "strength": strength, "mood": sc, "named": mood.named(sc),
                     "shade": mood.shade(sc), "facts": got["facts"], "route": got["route"], "ask": got["ask"],
+                    "needs_facts": got["needs_facts"],
                     "kind": kind, **meta, "at": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime())}
     _write(conv_path(cid), c)
     return c["pending"]
 
 
+NONE = {"none": " (the lookup found no record of it)", "contested": " (the record holds two answers on it)",
+        "clarify": " (the record has more than one by that name)"}
+
+
 def lines(pending: dict) -> list[str]:
-    """The Mood, Shade, They seem and Facts lines of a pending turn, as the drafting writer reads them."""
+    """The Mood, Shade, They seem and Facts lines of a pending turn, as the drafting writer reads them; with no facts
+    after a lookup, why (2026-12-03: no record, two answers, or a namesake, which Cubby words differently)."""
+    why = NONE.get((pending.get("ask") or {}).get("record") or "", "")
     return [mood.line(pending["mood"]), "Shade: " + (", ".join(pending["shade"]) or "none"), "They seem: " + pending["seems"],
-            "Facts:" + ("" if pending["facts"] else " none for this turn")] + [f"- {f}" for f in pending["facts"]]
+            "Facts:" + ("" if pending["facts"] else " none for this turn" + why)] + [f"- {f}" for f in pending["facts"]]
 
 
 def cmd_turn(cid: str, seems: str, strength: str, text: str, host: str | None) -> str:

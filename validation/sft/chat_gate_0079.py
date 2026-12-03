@@ -18,9 +18,14 @@ merge, where a reply drafted before them that fails one is held out, its convers
 - **language** (`language`): the reply is in the conversation's language ("Checking twice before you speak is a careful
   habit" in a French conversation, 4 of 50);
 - **a repeated phrase** (`repeated`): a stock phrase of `STOCK` at most once a conversation ("sounds like" was in 16% of
-  replies, 427 of them a second or later time in the same conversation);
-- **a definition** (`definition`): "the idea usually means ...", "the term refers to ..." when the turn has no facts
-  (the writer's own knowledge, 00192): how-to advice is by design, a definition is a fact the host did not hand over.
+  replies, 427 of them a second or later time in the same conversation).
+A third, a definition with no facts (00192), was retired the same day: Nick's rule ("when a fact must be right")
+makes it a point of view, not a defect.
+
+Check d runs with Nick's rule of 2026-12-03 (`CB_FACT_KINDS`, `cubbyllm.speech.fact_kinds`): strict on a turn that
+needs a fact (`needs_fact`: the router's fact route, or a question asking for one), a claim said as unchecked, a guess,
+a view or in its frame passes elsewhere, and calling something false or nonexistent needs a Facts line saying the
+record holds otherwise.
 
 `gate` returns (why, the checks it ran); a row is kept only when every one of `CHECKS` ran and passed.
 
@@ -128,7 +133,7 @@ def unseen_past(reply: str) -> str | None:
     return f"speaks of a past it cannot see: '{m.group(0)}'" if m else None
 
 
-LATE = ("language", "repeated phrase", "definition")
+LATE = ("language", "repeated phrase")
 _EN = frozenset("the and is are you your it that this to of with for what how was were have has don't can't it's "
                 "i'm i'd you're there would could".split())
 _FR = frozenset("le la les et est tu ton ta tes vous votre je j' c'est de du des un une pour avec que qui pas ça sur "
@@ -137,12 +142,6 @@ STOCK = {"sounds like": r"\bsounds (?:like|lovely|great|fun|good|nice|wonderful|
                         r"tough|hard|rough|cozy|special|smart|sensible|fair|right)\b", "a lovely": r"\ba lovely\b",
          "ça a l'air": r"\b[çc]a a l['’]air\b|\bon dirait\b|\b[çc]a sonne\b", "ça doit": r"\b[çc]a doit (?:être|etre)\b",
          "c'est une belle": r"\bc['’]est (?:une belle|un beau|un bel)\b"}
-_DEFINES = re.compile(
-    r"\b(?:the|this|that)\s+(?:idea|term|word|phrase|concept|expression|notion|label|name)\b[^.!?]{0,40}?\b(?:usually |"
-    r"generally |basically |simply |often )?(?:means|refers to|describes|is defined as|stands for|is used for)\b"
-    r"|\b(?:is|was) (?:a|the) (?:term|word|name) for\b|\bis defined as\b|\brefers to\b"
-    r"|\b(?:le terme|le mot|l['’]expression|l['’]id[ée]e|la notion|le concept)\b[^.!?]{0,40}?\b(?:d[ée]signe|signifie|"
-    r"veut dire|renvoie [àa])\b|\bse d[ée]finit comme\b", re.I)
 
 
 def language(reply: str, lang: str) -> str | None:
@@ -164,16 +163,16 @@ def repeated(reply: str, cubby_before: tuple = ()) -> str | None:
     return None
 
 
-def definition(reply: str, facts: list) -> str | None:
-    m = None if facts else _DEFINES.search(reply)
-    return f"definition: '{m.group(0)}' explains a term with no facts handed over" if m else None
+def used(cubby_before: tuple) -> list[str]:
+    """The stock phrases Cubby has said in the conversation (named in its prompt, Cowork 2026-12-03)."""
+    return [name for name, rx in STOCK.items() if any(re.search(rx, t or "", re.I) for t in cubby_before)]
 
 
-def late(reply: str, lang: str, cubby_before: tuple, facts: list) -> tuple[str | None, list[str]]:
-    """The checks of 2026-12-03 (`LATE`), in order: (why, the checks run)."""
+def late(reply: str, lang: str, cubby_before: tuple, facts: list | None = None) -> tuple[str | None, list[str]]:
+    """The checks of 2026-12-03 (`LATE`), in order: (why, the checks run). `facts` is no longer read (the definition
+    check is retired) and stays for the callers."""
     ran: list[str] = []
-    for name, why in (("language", lambda: language(reply, lang)), ("repeated phrase", lambda: repeated(reply, cubby_before)),
-                      ("definition", lambda: definition(reply, facts))):
+    for name, why in (("language", lambda: language(reply, lang)), ("repeated phrase", lambda: repeated(reply, cubby_before))):
         ran.append(name)
         got = why()
         if got:
@@ -183,11 +182,11 @@ def late(reply: str, lang: str, cubby_before: tuple, facts: list) -> tuple[str |
 
 def gate(reply: str, user_text: str, context: list[str], sc: dict, about_cubby: bool, lang: str = "en",
          places: tuple = (), earlier: tuple = (), persona: tuple | None = None, cubby_before: tuple = (),
-         facts: list | None = None) -> tuple[str | None, list[str]]:
+         facts: list | None = None, needs_fact: bool | None = None) -> tuple[str | None, list[str]]:
     """(why the host would not keep the reply, or None; the checks run, in `CHECKS` then `LATE` order)."""
     ran: list[str] = []
-    with env(CB_CHAT_ABILITIES="1"):                      # change h on, as the pilot ran it
-        why = pilot.gate(reply, user_text, context, sc, about_cubby)
+    with env(CB_CHAT_ABILITIES="1", CB_FACT_KINDS="1"):  # change h on, as the pilot ran it; check d with Nick's rule
+        why = pilot.gate(reply, user_text, context, sc, about_cubby, needs_fact)
     ran.append("pilot")
     if why:
         return why, ran

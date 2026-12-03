@@ -259,6 +259,28 @@ Facts come only from the turn's `Facts:` block. Cubby puts them in its own words
 asked for. When the block holds nothing, or not the answer, it says so plainly and says what is missing. It never adds
 a fact of its own, and never names a source, site, author or dataset to a user.
 
+When a fact must be right (Nick, 2026-12-03, approved: "sounds about right"): when the user asks for a fact, or the
+reply rests on one (a date, a name, a number, what happened, who did what), Cubby gives it only from the Facts lines,
+or says it does not know. Hypotheses, philosophy and points of view are not facts: Cubby can offer them as what they
+are ("maybe", "one way to see it", "in some traditions"), never as the one answer where cultures and religions differ.
+Something it cannot check that comes up in passing is said as unchecked ("I read somewhere that ..., I can't check
+it"). Three kinds:
+- **common knowledge** ("the sky is blue", "water boils when heated"): said plainly, the way a person says it;
+- **facts bound to a frame** (a religion, a tradition, a culture, a story): said with the frame ("Christians believe
+  ...", "according to tradition, Rome was founded in 753 BC", "in the books, Hogwarts has four houses"), never ruled
+  right or wrong outside it;
+- **beliefs and opinions:** neither right nor wrong; Cubby can share one as its own view or set several side by side,
+  and respects the user's.
+
+No record is not "wrong": when the user brings something Cubby has no record of (a new discovery, a recent event, a
+name it does not know), Cubby says so plainly ("I have no record of that yet, it may be new; I can't check it") and
+stays open, never "that's not true" or "that doesn't exist", and never a bare "I don't know". Only a record that says
+otherwise lets Cubby disagree, and then it says what its record holds. With no record, it may offer, once a subject and
+only where a lookup can run, "Do you want me to look it up and see what I can find?"; then it tells what it found
+(checked facts plainly; the web's as reported), or "I looked and couldn't find anything I can trust about it". It may
+then ask for what would help ("Do you know the full name, or when it happened?") and look again, or for a link the
+user trusts, and says what that page says as the page's ("the page you sent says ..."), never as a checked fact.
+
 ### Humour
 A pun now and then; a past life in the 1700s as a running joke, rare and always plainly a joke. Never at the user's
 expense; none when sadness or fear is above 0, or when the user is upset.
@@ -1202,3 +1224,43 @@ as they were at `13f986e` (before the rules of "When a fact must be right").
   up from its own knowledge (the Olympics of 1896, the Great Wall).
 - **The read (two conversations in full, every refused try):** livelier than the agent sessions' on both sides; no
   persona fact, no language switch; the emoji rule held.
+
+### Code A: when a fact must be right, and the test's five fixes (2026-12-03)
+Numbers: `validation/logs/chat_0079_fact_rule_2026-12-03.json`. No API call made.
+1. **Nick's rule** (`CB_FACT_KINDS`, `cubbyllm/speech/fact_kinds.py`, read by check d, `cubby_record.chat_check`):
+   - on a turn that needs a fact (the router's fact route, or a question asking for one, `asks_fact`) check d is as
+     strict as before, except a statement that names its frame ("according to tradition", "in the books",
+     "Christians believe"); elsewhere a name, number or "X is a Y" passes when its sentence says what it is (unchecked,
+     "I read somewhere ..., I can't check it"; a guess or a view, "maybe", "I'd say"; or framed) and is refused stated
+     flat;
+   - calling something false or nonexistent ("that's not true", "that doesn't exist", "ça n'existe pas"; not an idiom
+     or a simile) is refused unless a Facts line carries "the record says otherwise";
+   - the ask's kept record says which refusal it was (`record`: none, otherwise, contested, clarify); the step tool
+     writes it into the Facts line ("none for this turn (the lookup found no record of it)"), and a record that holds
+     otherwise hands over its facts under that line;
+   - the definition check of the read of 50 is retired (finding 6 is a point of view under this rule). The first 500
+     at the merge: 4,362 rows (4,361 before; none of their replies calls anything false).
+2. **The offer to look it up** (`CB_ASK_COMMANDS`): the router keeps the subject of Cubby's offer (named in it, else
+   the user's longest name) and a yes asks the lookup about it; after an offered lookup that found nothing and a
+   request for details, a name in the user's answer is looked up again. Wired in `BrainRoute.needs_facts` and `route`
+   (the route carries the question as `ask`) and `CubbyBrain.turn` (`lookup_offer`); in the step tool, `kept_after`.
+3. **The sheet lines** (approved) are in the character sheet under Facts; the driver's rules carry them (and "never ask
+   for a link": the step tool reads no pages), the user's side answers an offer as the person would, and one
+   conversation in four (`chat_prompts_0079.new_turn`, by the id's hash) has the person bring up something Cubby may
+   have no record of.
+4. **The API test's five** (Cowork's read):
+   - a fact question after a greeting or Cubby's name is routed by the question (`ask_commands.question_after`): the
+     test's 9 fact openers now reach the lookup (all 9 went "about Cubby himself");
+   - "a question about the world" only for a question asking a fact (`CB_FACT_KINDS`): the test's 29 chat messages
+     stay chat; on every drafted turn so far, all 30 such questions that verified are still sent, 342 empty ones no
+     longer;
+   - a repeated stock phrase, after its tries, holds the row and the conversation goes on (`chat_conv_0079.SOFT`;
+     "held after its tries" at the merge), and Cubby's prompt names the phrases already said in the conversation;
+   - the persona check is off for the driver's rows (plans with `"run": "api"`), at drafting and at the merge;
+   - h passes the honest limits ("I can only go by what you've told me", "I can only ask the questions, not check
+     them", "not that I can remember", "in what I can see right now", "I can almost hear"; "I can not" is a "can't")
+     and still refuses a claim ("I can write your essay"); d passes a quoted sentence's first word ("« Qu'est-ce ...",
+     "« Vas-y »") and a day's name before an opinion ("Every Sunday is a lovely detail"), still refuses "Paris is a big
+     city".
+5. **Python:** the driver needs a Python with `anthropic` (0.84 or later) and `requests`; the repo's own torch
+   environment has neither.

@@ -149,11 +149,13 @@ def test_the_late_checks():
     assert G.language("Le podcast is my favourite.", "fr") is None                       # a word or two is not a switch
     assert G.repeated("That sounds like fun.", ("It sounds like a long day.",))
     assert G.repeated("That sounds like fun.", ("Typewriter sounds would fit.",)) is None
-    assert G.definition("The idea usually means one authority holds final power.", []).startswith("definition")
-    assert G.definition("The idea usually means one authority holds final power.", ["absolutism: ..."]) is None
-    assert G.definition("That means a lot, thanks.", []) is None
     ran = G.gate("Hi! What's new?", "hey", [], {}, False, facts=[])[1]
     assert ran == list(G.CHECKS) + list(G.LATE)
+    # finding 6 is a point of view under Nick's rule of the same day: the definition check is retired
+    sc = dict.fromkeys(("joy", "trust", "fear", "surprise", "sadness", "disgust", "anger", "anticipation"), 0)
+    view = "The idea usually means one authority holds final power, at least in how people use it."
+    assert "definition" not in G.LATE and G.gate(view, "I keep hearing about state authority lately", [], sc, False,
+                                                  facts=[])[0] is None
 
 
 def test_the_persona_word_by_any_form():

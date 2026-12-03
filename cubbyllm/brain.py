@@ -173,7 +173,7 @@ class CubbyBrain(BrainRoute):
             rec = self.chat.mediate(user_text, offered, rejected=[], feedback=feedback)
             rec.update({"kind": "learn", "learn": learn})
         elif cortex == "reasoning":
-            task = self.reason.task_answer(user_text, self.worlds[route["world"]], trace=self.trace,
+            task = self.reason.task_answer(route.get("ask") or user_text, self.worlds[route["world"]], trace=self.trace,
                                            allow_flat=(route.get("score", 0.0) >= route.get("tau_eff", 1.0)))
             offered = ([task["vm_answer"], dont_know] if task["speak_ok"] else [dont_know])
             rec = self.chat.mediate(user_text, offered, rejected=[], feedback=feedback)
@@ -185,6 +185,10 @@ class CubbyBrain(BrainRoute):
             rec.update({"kind": f"plugin:{cortex}", "plugin": res.get("meta")})
 
         rec["route"] = route
+        from .reasoning import ask_commands              # order 0079 (CB_ASK_COMMANDS=1): the router keeps the reply's
+        if ask_commands.on():                            # offer to look it up, or its request for details after one
+            self.lookup_offer = ask_commands.pending(rec.get("reply") or "", user_text,
+                                             looked_none="ask" in route and not (rec.get("task") or {}).get("speak_ok"))
         # the brain's own "I don't know" marker, on every cortex: the harness counts a turn as SPOKEN unless this is
         # set (preflight 2026-09-29 counted the dont-know line as speech and refused to serve on 5 correct refusals)
         rec["dont_know"] = bool(rec.get("reply") == dont_know or rec.get("spoke_safe"))

@@ -14,7 +14,12 @@ under the same flag: a question behind a preamble ("Random one for you: when was
 "Quand est né Louis Marx ?", "Quand est-ce que X est né ?" too, `_fr_order`). Both came back empty though the bare
 question verifies.
 
-Wired: WIRED (`brain_route.BrainRoute.needs_facts`, `AskLoop.ask`).
+The offer to look it up (Nick, 2026-12-03), under the same flag: with no record, Cubby may ask "Do you want me to look
+it up and see what I can find?"; the router keeps the offer's subject (`pending`: named in the offer, else the user's
+longest name) and a yes ("yes", "sure", "oui", "vas-y") goes to the lookup with it (`answer_to`). After an offered
+lookup that found nothing, Cubby may ask for more details; a name in the user's answer is looked up again.
+
+Wired: WIRED (`brain_route.BrainRoute.needs_facts` and `route`, `brain.CubbyBrain.turn`, `AskLoop.ask`).
 """
 from __future__ import annotations
 
@@ -99,6 +104,13 @@ def _question(text: str) -> str | None:
     return q[:1].upper() + q[1:]
 
 
+def question_after(text: str) -> str | None:
+    """The question after a greeting or a preamble, put in the order the loop reads ("Bonjour ! Petite question :
+    quand est mort Jack Kevorkian ?"), or None; the router routes by it (0079's API test, 2026-12-03)."""
+    q = _question(text)
+    return _fr_order(q) if q else None
+
+
 def _fr_order(q: str) -> str:
     """French inverted order put back as the loop reads it: "Quand X est-il né ?" -> "Quand est né X ?"."""
     m = _FR_INV.match(q) or _FR_ESTCE.match(q)
@@ -106,6 +118,64 @@ def _fr_order(q: str) -> str:
         return q
     wh = m.group("wh")
     return f"{wh[:1].upper() + wh[1:]} {m.group('v')} {m.group('rest').strip()} {m.group('s').strip()} ?".replace("  ", " ")
+
+
+_OFFER = re.compile(r"\b(?:do you want|would you like|want|shall|should) (?:me to |i )?(?:look (?:it |that |this |them |him |"
+                    r"her )?up|look into|search(?: for)?|check|find out about)(?P<s>[^?.!]*)\?|\b(?:tu veux|veux[- ]tu|tu "
+                    r"voudrais|voudrais[- ]tu|voulez[- ]vous|vous voulez) que je (?:cherche|regarde|v[ée]rifie|fasse une "
+                    r"recherche(?: sur)?|me renseigne(?: sur)?)(?P<f>[^?.!]*)\?", re.I)
+_TAIL = re.compile(r"(?:^|\s+)(?:and|to|for you|so|et|pour|afin)\b.*$|^\s*(?:up|for|about|on|into|des infos sur|des informations sur|"
+                   r"ce que je trouve sur|sur|ça|ca|cela)\s+", re.I)
+_SPAN = re.compile(r"(?:[A-ZÀ-Ý][\w'’.-]*)(?:\s+(?:of|the|de|du|des|la|le|von|van|da|di)?\s*[A-ZÀ-Ý][\w'’.-]*)*")
+_YES = re.compile(r"^\W*(?:(?:oh|ah|well|hmm|euh|bah|alors)\W+)?(?:yes|yeah|yep|yup|yea|sure|ok(?:ay)?|please|go (?:ahead|for it)|do it|why not|absolutely|of course|"
+                  r"definitely|that would be|sounds good|oui|ouais|vas[- ]y|allez[- ]y|volontiers|d['’]accord|bien s[ûu]r|"
+                  r"carr[ée]ment|je veux bien|avec plaisir|pourquoi pas)\b", re.I)
+_NO = re.compile(r"^\W*(?:no|nah|nope|not now|no need|non|pas besoin|pas la peine|laisse tomber)\b", re.I)
+_DETAILS = re.compile(r"\b(?:do you (?:know|have|remember) (?:the|its|his|her|their|any|more|when|where|who)|(?:any|a few|some) "
+                      r"more details|the full name|when (?:it|that|this) happened|tu (?:connais|sais|as) (?:le nom complet|"
+                      r"quand|o[ùu]|plus de d[ée]tails|d['’]autres d[ée]tails)|plus de d[ée]tails|le nom complet)\b", re.I)
+LOOKUP_ROUTES = ("a yes to the offer to look it up", "details for the lookup")
+
+
+def _names(text: str) -> list[str]:
+    """Capitalised spans not opening a sentence (or of two words or more): names the user brought, longest first."""
+    out = []
+    for sent in re.split(r"(?<=[.!?;:])\s+|\n", text or ""):
+        for m in _SPAN.finditer(sent):
+            span = m.group(0).strip(" .")
+            if (m.start() > 0 and sent[:m.start()].strip()) or len(span.split()) > 1:
+                if span not in ("I", "OK", "Cubby") and not re.fullmatch(r"I['’]\w+", span):
+                    out.append(span)
+    return sorted(out, key=lambda s: -len(s))
+
+
+def _ask_about(subject: str, lang: str) -> str:
+    return restate(f"cherche {subject}" if lang == "fr" else f"look up {subject}")
+
+
+def pending(reply: str, user_text: str, looked_none: bool = False) -> dict | None:
+    """What the router keeps after Cubby's reply (Nick, 2026-12-03): an offer to look something up, with its subject
+    (named in the offer, else the user's longest name), or, after an offered lookup that found nothing, a request for
+    more details. None otherwise."""
+    m = _OFFER.search(reply or "")
+    if m:
+        lang = "fr" if m.group("f") is not None else "en"
+        named = _TAIL.sub("", _TAIL.sub("", (m.group("s") or m.group("f") or "").strip())).strip(" ,")
+        subject = named if named and not _NOT.match(named) else next(iter(_names(user_text)), None)
+        return {"kind": "offer", "ask": _ask_about(subject, lang)} if subject else None
+    if looked_none and _DETAILS.search(reply or ""):
+        return {"kind": "details", "lang": "fr" if re.search(r"\b(?:tu|le nom|d[ée]tails)\b", reply, re.I) else "en"}
+    return None
+
+
+def answer_to(kept: dict | None, text: str) -> str | None:
+    """The question the lookup is asked now: the offer's, on a yes; the details' name, after a request for them."""
+    if not kept:
+        return None
+    if kept["kind"] == "offer":
+        return kept["ask"] if _YES.match(text or "") and not _NO.match(text or "") else None
+    names = _names(text) if not _NO.match(text or "") else []
+    return _ask_about(names[0], kept.get("lang", "en")) if names else None
 
 
 def restate(text: str) -> str:

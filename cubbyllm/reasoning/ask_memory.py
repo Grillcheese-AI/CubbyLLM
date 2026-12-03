@@ -31,6 +31,9 @@ class AskMemory:
         now, so a reload splits it the same way) and WHEN the source said it was true. Inside an ask,
         the record gets its thought graph first, so the history keeps how the answer came about."""
         from ..speech.audience import mouth, record_hash
+        from ..speech import fact_kinds                  # order 0079 (CB_FACT_KINDS=1): no record kept apart from a
+        if fact_kinds.on():                              # record that holds otherwise, for the talk seat's wording
+            rec["record"] = fact_kinds.record_kind(rec)
         mouth(rec, self.guard)                           # the last check before it is spoken (order 0016)
         g = getattr(self, "_graph", None)
         if g is not None and "graph" not in rec:

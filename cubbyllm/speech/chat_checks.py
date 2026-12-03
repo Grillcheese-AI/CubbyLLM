@@ -26,7 +26,7 @@ __wiring__ = "WIRED"
 
 _WORD = re.compile(r"[a-zà-ÿœæ0-9]+(?:['’][a-zà-ÿ]+)?", re.I)
 _UNIT = re.compile(r"[^.!?\n]+")
-_CAN = re.compile(r"(?:\bI (?:can|could)(?!['’]t|not)\b|\bI(?:'m|’m| am) able to\b|\bje (?:peux|sais)\b)(?P<rest>[^.!?:\n]*)", re.I)   # a colon ends it (a list follows)
+_CAN = re.compile(r"(?:\bI (?:can|could)(?!['’]t|\s*not\b)\b|\bI(?:'m|’m| am) able to\b|\bje (?:peux|sais)\b)(?P<rest>[^.!?:\n]*)", re.I)   # a colon ends it (a list follows)
 _CANT = re.compile(r"(?:\bI (?:can['’]t|cannot|can not|could ?n['’]?t)\b|\bI(?:'m|’m| am) not able to\b|"
                    r"\bI (?:don['’]t|do not) have\b|\bje ne (?:peux|sais) pas\b|\bje n['’]ai pas\b)(?P<rest>[^.!?:\n]*)", re.I)
 _OFFER = re.compile(r"^\s*(?:(?:help|assist)(?:\s+(?:you|vous|toi))?(?:\s+(?:with|avec)\s+(?:that|this|it|anything|ça|"
@@ -101,8 +101,14 @@ _FR_PAST = re.compile(r"^\s*(?:encore\s+|jamais\s+|vraiment\s+|bien\s+)?(?!plus\
                       re.I)
 _RELATIVE = re.compile(r"(?:\b(?:anything|nothing|much|more|whatever|all|any)\b[^.!?,;:\n]{0,40}|"   # "nothing on it I can share"
                        r"\b(?:glad|happy|pleased|nice)\s+|\bce\s+que\s+|"                    # "glad I could help", "ce que je sais"
+                       # "in what I can see right now", "not that I can remember" (0079's API test, 2026-12-03)
+                       r"\bwhat\s+|\bnot\s+that\s+|"
                        r"\b(?:a|an|the|one|some|every)\s+(?:\w+\s+){0,2}?\w+\s+)$", re.I)        # "a plan I can get behind"
-_CAN_HEAR = re.compile(r"^\s*(?:(?:only|still|just)\s+)?(?:hear|picture|imagine|guess|enjoy|sense|relate|feel\s+how|"
+# what Cubby does with only the conversation (0079's API test, 2026-12-03): "I can only go by what you've told me", "I
+# can only ask the questions, not check them", "I can only chase it through what we've said", "I can almost hear it"
+_CAN_HEAR = re.compile(r"^\s*(?:(?:only|still|just|almost|nearly|really)\s+)?(?:hear|picture|imagine|guess|enjoy|sense|"
+                       r"relate|feel\s+how|go\s+(?:by|on|off)\b|work\s+(?:with|from|off)\b|chase\s+\w+\s+through\b|"
+                       r"speak\s+for\s+what\b|ask\b|"
                        r"tell\s+you\s+what\s+I\s+have|"                    # "I can only tell you what I have": the record
                        r"see\s+(?:why|how|that|what|it|clearly)|get\s+behind|tell\s+(?:how|that|it['’]s|you['’]re)|"
                        r"say\s+(?:I|that|je))\b", re.I)   # "I could say I toured the 1700s, but that's just a joke"

@@ -90,11 +90,26 @@ def persona_of(plan: dict) -> tuple:
     return plan["persona"], df, by_lang.get(plan["lang"], {})
 
 
+FACT_ROUTES = ("a request to look something up", "the fact grammar parses it", "a question about the world",
+               "a yes to the offer to look it up", "details for the lookup", "a question after a greeting")
+
+
+def needs_fact(t: dict) -> bool:
+    """The turn needs a fact (Nick, 2026-12-03): the router's fact route (recorded since that day; from the route's
+    reason before it), or a question asking for one (`fact_kinds.asks_fact`)."""
+    from cubbyllm.speech import fact_kinds
+    routed = t["needs_facts"] if "needs_facts" in t else t.get("route") in FACT_ROUTES
+    return bool(routed) or fact_kinds.asks_fact(t["user"])
+
+
 def check(t: dict, prior: list[dict], plan: dict) -> tuple[str | None, list[str]]:
+    """The gate on a reply. The persona check runs on the agent sessions' rows only: the driver's Cubby side never
+    sees the persona, so a persona word there is a coincidence (Cowork, 2026-12-03: 7 of 7 in the API test)."""
     context = t["facts"] + [x for u in prior for x in (u["user"], u["cubby"])]
     return G.gate(t["cubby"], t["user"], context, t["mood"], about_cubby(t["user"]), plan["lang"],
                   tuple(plan["persona"].get("places") or ()), tuple(u["user"] for u in prior),
-                  persona_of(plan), tuple(u["cubby"] for u in prior), t["facts"])
+                  None if plan.get("run") == "api" else persona_of(plan), tuple(u["cubby"] for u in prior), t["facts"],
+                  needs_fact(t))
 
 
 def _try(why: str, reply: str, ran: list[str]) -> dict:
@@ -126,6 +141,14 @@ def cmd_close() -> str:
     return json.dumps({"closed": out})
 
 
+SOFT = ("repeated phrase",)   # Cowork, 2026-12-03 (the API test: 33 of 58 refused tries, both cuts): held, never a cut
+
+
+def soft(why: str | None) -> bool:
+    """A refusal that holds the reply out of the rows after its tries and lets the conversation go on."""
+    return bool(why) and why.startswith(SOFT)
+
+
 def cmd_reply(cid: str, text: str, meta: dict | None = None) -> str:
     c = load(cid)
     if c["cut"] or c["done"] or not c["pending"]:
@@ -138,18 +161,22 @@ def cmd_reply(cid: str, text: str, meta: dict | None = None) -> str:
         _write(conv_path(cid), c)
         return (f"REFUSED: {why}. Write Cubby's reply to the same user turn again, avoiding that "
                 f"(try {len(tries) + 2} of {MAX_TRIES}), and send it with: reply")
-    closing = not why and closes(c, t)
+    held = soft(why)
+    closing = (not why or held) and closes(c, t)
     c["turns"].append({**t, "gate": why or "ok", "checks": ran, "rejected": tries})
     c["pending"] = None
-    if why:
+    if why and not held:
         c["cut"] = why
     elif len(c["turns"]) >= c["plan"]["length"] or closing:
         c["done"] = True
     _write(conv_path(cid), c)
-    if why:
+    if why and not held:
         return f"CUT: {why} ({MAX_TRIES} tries). The turns before it are kept; go to the next conversation."
     if c["done"]:
         return "DONE: this conversation is complete. Go to the next one."
+    if held:
+        return (f"HELD: {why} ({MAX_TRIES} tries); the reply stays in the conversation and gives no row. Write the "
+                f"user's next message (turn).")
     return f"OK ({len(c['turns'])} of {c['plan']['length']} Cubby turns). Write the user's next message (turn)."
 
 
@@ -164,9 +191,9 @@ def cmd_regate() -> str:
         for k, t in enumerate(c["turns"]):
             why, ran = check(t, c["turns"][:k], c["plan"])
             t.update(gate=why or "ok", checks=ran)
-            if not why:
-                continue
             tries = list(t.get("rejected") or [])
+            if not why or soft(why):
+                continue                                 # passing, or held (a repeated phrase): the conversation goes on
             c["turns"], c["done"] = c["turns"][:k], False
             if len(tries) + 1 < MAX_TRIES:               # the cut no longer holds: the reply comes out, the turn waits
                 pend = {x: v for x, v in t.items() if x not in ("cubby", "gate", "checks", "rejected")}
