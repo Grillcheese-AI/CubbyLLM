@@ -104,12 +104,17 @@ def needs_fact(t: dict) -> bool:
 
 def check(t: dict, prior: list[dict], plan: dict) -> tuple[str | None, list[str]]:
     """The gate on a reply. The persona check runs on the agent sessions' rows only: the driver's Cubby side never
-    sees the persona, so a persona word there is a coincidence (Cowork, 2026-12-03: 7 of 7 in the API test)."""
+    sees the persona, so a persona word there is a coincidence (Cowork, 2026-12-03: 7 of 7 in the API test). A turn
+    whose prompt showed Nick's rows (`examples`) is refused when it copies one (`chat_nick_0079.copies`)."""
     context = t["facts"] + [x for u in prior for x in (u["user"], u["cubby"])]
-    return G.gate(t["cubby"], t["user"], context, t["mood"], about_cubby(t["user"]), plan["lang"],
-                  tuple(plan["persona"].get("places") or ()), tuple(u["user"] for u in prior),
-                  None if plan.get("run") == "api" else persona_of(plan), tuple(u["cubby"] for u in prior), t["facts"],
-                  needs_fact(t))
+    why, ran = G.gate(t["cubby"], t["user"], context, t["mood"], about_cubby(t["user"]), plan["lang"],
+                      tuple(plan["persona"].get("places") or ()), tuple(u["user"] for u in prior),
+                      None if plan.get("run") == "api" else persona_of(plan), tuple(u["cubby"] for u in prior),
+                      t["facts"], needs_fact(t))
+    if not why and t.get("examples"):                  # Nick's rows shown in its prompt: their wording is not copied
+        from validation.sft.chat_nick_0079 import copies
+        why, ran = copies(t["cubby"], t["examples"], [t["user"], *t["facts"]]), ran + ["copies an example"]
+    return why, ran
 
 
 def _try(why: str, reply: str, ran: list[str]) -> dict:

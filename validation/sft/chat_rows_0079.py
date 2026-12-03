@@ -237,9 +237,13 @@ def tally(work: pathlib.Path) -> dict:
             "batches": {b: {"turns": times[b], "first": first[b], "last": last[b]} for b in sorted(times)}}
 
 
-def merge(work: pathlib.Path, out: str, manifest: str) -> str:
+def merge(work: pathlib.Path, out: str, manifest: str, nick: str | None = None, weight: int = 3) -> str:
+    """The rows and pairs; with `nick`, Nick's train rows too, each `weight` times (`chat_nick_0079.for_merge`)."""
+    from validation.sft.chat_nick_0079 import for_merge
     pairs: list = []
     kept_rows = [r for r, _ in rows(work, pairs) if r is not None]
+    mine = for_merge(nick, weight) if nick else []
+    kept_rows += mine
     path = pathlib.Path(out) if out else work / "chat_0079_final_rows.jsonl"
     for p, items in ((path, kept_rows), (path.with_name(path.stem + "_pairs.jsonl"), pairs)):
         with open(p, "w", encoding="utf-8") as f:
@@ -252,7 +256,8 @@ def merge(work: pathlib.Path, out: str, manifest: str) -> str:
          "personas": "nvidia/Nemotron-Personas-USA and nvidia/Nemotron-Personas-France, CC BY 4.0; test personas "
                      "(uuid SHA-256 ending in 0) never drawn",
          "not_for_shipping": "Claude's output: never in an adapter that ships (redrafted before Cubby goes live)",
-         "checks": list(G.CHECKS) + list(G.LATE), **tally(work)}
+         "checks": list(G.CHECKS) + list(G.LATE), **tally(work),
+         "nick_rows": {"rows": len(mine) // max(1, weight), "weight": weight, "lines": len(mine)} if nick else None}
     if manifest:
         pathlib.Path(manifest).write_text(json.dumps(m, indent=1, ensure_ascii=False) + "\n", encoding="utf-8")
     return json.dumps({k: m[k] for k in ("rows_kept", "conversations_started", "cut_by")}, ensure_ascii=False)

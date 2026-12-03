@@ -12,6 +12,7 @@ router says whether the turn needs facts, and the served ask loop answers it), a
     python validation/sft/chat_step_0079.py turn <id> --seems <GoEmotions label> [--strength s] [--text T]  (or stdin)
     python validation/sft/chat_step_0079.py reply <id> [--text T]                                         (or stdin)
     python validation/sft/chat_step_0079.py status | regate | close | merge [--out rows.jsonl] [--manifest log.json]
+                                             [--nick-rows nick_rows.jsonl --nick-weight 3]
     python validation/sft/chat_step_0079.py more --n 500 --personas-en F --personas-fr F --topical F  (then reseed)
 
 The API driver (`chat_driver_0079.py`, 2026-12-03) runs the same steps in process (`pend`, `chat_conv_0079.cmd_reply`).
@@ -223,6 +224,8 @@ def main(argv=None) -> int:
     ap.add_argument("--session")
     ap.add_argument("--out", default="")
     ap.add_argument("--manifest", default="")
+    ap.add_argument("--nick-rows", help="merge: Nick's rows (chat_write_0079), tagged and weighted")
+    ap.add_argument("--nick-weight", type=int, default=3)
     from validation.sft import chat_batches_0079 as B
     from validation.sft import chat_rows_0079 as R
     R.plan_args(ap)
@@ -237,7 +240,7 @@ def main(argv=None) -> int:
                "brief": lambda: R.brief(WORK, a.id, a.host), "start": lambda: cmd_start(a.id, a.model or "", a.session),
                "show": lambda: cmd_show(a.id), "turn": lambda: cmd_turn(a.id, a.seems, a.strength, text, a.host),
                "reply": lambda: cmd_reply(a.id, text), "status": cmd_status, "regate": cmd_regate,
-               "merge": lambda: R.merge(WORK, a.out, a.manifest),
+               "merge": lambda: R.merge(WORK, a.out, a.manifest, a.nick_rows, a.nick_weight),
                "reseed": lambda: B.cmd_reseed(WORK, a.host, a.max_asks, a.seed, a.gen3 or str(data_dir("gen3_free_text.jsonl"))),
                "rebatch": lambda: B.cmd_rebatch(WORK, a.batch_size, a.sessions, a.host),
                "relength": lambda: C.cmd_relength(a.seed), "close": C.cmd_close,

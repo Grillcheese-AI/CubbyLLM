@@ -1,5 +1,5 @@
 # 0092 - A first answer in seconds: the Wikidata lookups batched and in parallel, the seats warmed at boot, and each step's time on the record
-status: open (Code B, after 0087, before CubeLang P7 and P8)
+status: open (Code B, first: Nick, 2026-12-03, "we also need to speed up serving the model locally"; it does not wait on 0087's read)
 written: 2026-11-27 by Cowork · approved: 2026-11-27 by Nick ("yes") · hypothesis: none (serving speed)
 
 ## Why
@@ -69,6 +69,36 @@ Measured by Cowork the same day (a throwaway cache and the source's own transpor
   used it).
 - When the talk seat paraphrases a profile (0079's ground): reported here, changed there.
 - Batches above 1; route 5 and memory (both killed in 0083).
+
+## Addendum: the chat path, the slow tail and the start (Nick, 2026-12-03)
+Nick: "we also need to speed up serving the model locally". Measured by Cowork that day, from what is already
+recorded and nine lookups on the drafting server (history off, web off):
+- **Lookups the store answers:** 0.01 s ("Who wrote Hamilton?"). **Lookups that go to Wikidata:** 2.8 to 4.3 s
+  (Lima 4.3, Warsaw 3.1, Accra 2.8).
+- **The served brain's own 57 asks:** median 3.9 s, p75 11.4 s, p90 22.6 s, the longest 33.7 s; 23 under 3 s, 15 over
+  10 s. No stage times on any record yet (step 1).
+- **The 450M's decode:** 22 ms a token at batch 1 on the home card (0071, 2026-11-12), about 45 tokens a second: a
+  30-word reply is about a second a sample.
+- **Chat sent to the lookup:** in 0079's API test, 29 of 213 chat messages went to the loop first; `CB_FACT_KINDS`
+  stops that, and the served preset does not set it.
+Added to the build, each behind this order's flags and measured before and after:
+5. **Stage times on chat turns too:** route, mood, prompt build, the first token, the tokens, the checks, the total;
+   on the turn's record, as step 1 does for asks.
+6. **The checked samples as one batch:** 0079's item 5 draws up to four talk samples; decode them as one batch of
+   four, not one after another, and report the step time at batch 4 against batch 1.
+7. **Where a decode step's 22 ms go** (a profile, no change here): the layers, the 128,000-wide output projection,
+   the read-back of the scores, the sampling. What it shows goes to grilly2 as its own order.
+8. **The slow tail is opt-in:** the first answer uses the store and Wikidata inside a budget (6 s); the web and its
+   page reader run only after the user's yes to 0079's offer ("Do you want me to look it up?") or on 0093's news
+   route. Until then Cubby says what it has, or that it has no record yet.
+9. **The start:** the boot's time by step (the wiki world's index is 15 to 17 s of it) on the boot log; the built
+   index kept on disk and reused when the source files have not changed.
+Added to the acceptance:
+- **Chat:** 30 chat turns from 0079's held conversations: the full reply at most 1.5 s at the median and 3 s at p90,
+  the same reply chosen as with the samples drawn one by one (same seeds).
+- **Lookups:** with step 8, the 60 questions' p90 at most 6 s, and no web call without a yes.
+- **Boot:** reported, with and without the kept index; the brain answers the same 60 questions the same way.
+- Setting `CB_FACT_KINDS`, `CB_ASK_SELF` and `CB_ASK_COMMANDS` in the served preset stays Nick's call (0079).
 
 ## Report
 <!-- Claude Code fills this in, then sets status: review -->
