@@ -51,7 +51,7 @@ def rows_file(arm: str) -> pathlib.Path:
     return LOGS / f"_exp_0092_{arm}.rows.jsonl"
 
 
-def boot(a, cache: pathlib.Path):
+def boot(a, cache: pathlib.Path, extra: tuple = ()):
     for k in FLAGS:
         os.environ.pop(k, None)
     os.environ.update(PRESET_ENV, CB_STAGE_TIMES="1")
@@ -67,7 +67,7 @@ def boot(a, cache: pathlib.Path):
     models = expand("$CUBBY_MODELS")
     argv = ["--cubby450m", f"{models}/base450m_cont/grilly", "--emitter-adapter", f"{models}/emitter/cubby450m_v12e_w_step_cont",
             "--talk-adapter", f"{models}/base450m_cont/talk_v3a", "--ask", "--history", "", "--chat-store", "", "--no-board"]
-    argv += ["--web", a.web] if a.web else []
+    argv += (["--web", a.web] if a.web else []) + list(extra)   # extra: another read's arguments (0094: --world events)
     sap = cli.parser()
     t = time.perf_counter()
     args = sap.parse_args(argv)
