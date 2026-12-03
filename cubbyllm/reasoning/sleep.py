@@ -142,8 +142,8 @@ def load_day(path: str | pathlib.Path) -> list[DayRecord]:
         # an asker's feedback is its own line (AskLoop.feedback), folded into the record it names; the last word wins
         said = {r["feedback_for"]: r for r in rows if "feedback_for" in r}
         for r in rows:
-            if "feedback_for" in r:
-                continue
+            if "feedback_for" in r or r.get("user_link") or r.get("kind") == "web_report":
+                continue                                  # order 0093: the web's reports and a user's link teach nothing
             fb = said.get(r.get("id"))
             if fb:
                 r = dict(r, feedback=fb.get("verdict") or r.get("feedback"), gold=fb.get("relation") or r.get("gold"),

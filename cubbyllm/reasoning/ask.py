@@ -168,13 +168,14 @@ class AskLoop(AskDated, AskProfile, AskRelation, AskMemory, AskRecall):
         """One question through the loop; the record it returns (and keeps) carries the run's thought
         graph (`cubbyllm.reasoning.graph`), built from the events the ask emitted."""
         from cubbyllm.reasoning.graph import Collector
-        from . import ask_budget, ask_commands, stage_times   # order 0079, item 7 (CB_ASK_COMMANDS=1): "look up X" asks of X
+        from . import ask_budget, ask_commands, stage_times, web_report_answer   # 0079 item 7: "look up X" asks of X
         said, question = question, (ask_commands.restate(question) if ask_commands.on() else question)
         with Collector() as col, stage_times.clock(self) as times, ask_budget.clock() as budget:   # 0092; off: None
             self._graph = (col, " ".join(question.split()))
             rec = None
             try:
                 rec = self._ask(question, item=item, asker=asker, choose=choose)
+                rec = web_report_answer.after(self, question, rec) or rec   # 0093 (CB_WEB_REPORT=1): "tell me about", refused
                 if times is not None:
                     rec["times"] = stage_times.rounded(times)
                 if budget is not None:                   # order 0092 step 8 (CB_ASK_BUDGET): the deadline, the web held
@@ -197,11 +198,12 @@ class AskLoop(AskDated, AskProfile, AskRelation, AskMemory, AskRecall):
                      "learned": [], "entities": [], "aliased": [], "snapped": None, "trace": [], "wall_s": 0.0}
         with self._lock:
             self.calls["asked"] += 1
-            from . import ask_self                       # order 0079, item 6 (CB_ASK_SELF=1): about Cubby, its record
-            if ask_self.on() and ask_self.about(question):
-                rec = ask_self.answer(self, question, t0)
-                self._keep(rec)
-                return rec
+            from . import ask_self, web_report_answer    # 0079 item 6 (CB_ASK_SELF=1): about Cubby; 0093 (CB_WEB_REPORT=1)
+            got = ask_self.answer(self, question, t0) if ask_self.on() and ask_self.about(question) else \
+                web_report_answer.before(self, question, t0)
+            if got is not None:
+                self._keep(got)
+                return got
             sa = self_ask(question)                      # about the LOOP, not about the world
             if sa:
                 rec = self.introspect(question, sa[0], sa[1], t0, how="the question's shape (about you)")
