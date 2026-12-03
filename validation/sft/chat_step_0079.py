@@ -11,7 +11,10 @@ router says whether the turn needs facts, and the served ask loop answers it), a
     python validation/sft/chat_step_0079.py show <id>
     python validation/sft/chat_step_0079.py turn <id> --seems <GoEmotions label> [--strength s] [--text T]  (or stdin)
     python validation/sft/chat_step_0079.py reply <id> [--text T]                                         (or stdin)
-    python validation/sft/chat_step_0079.py status | regate | merge [--out rows.jsonl] [--manifest log.json]
+    python validation/sft/chat_step_0079.py status | regate | close | merge [--out rows.jsonl] [--manifest log.json]
+    python validation/sft/chat_step_0079.py more --n 500 --personas-en F --personas-fr F --topical F  (then reseed)
+
+The API driver (`chat_driver_0079.py`, 2026-12-03) runs the same steps in process (`pend`, `chat_conv_0079.cmd_reply`).
 
 The work folder (`--work`, default the data root's ``chat_0079_final/``) holds the plans, the batches, one file a
 conversation and the rows: all off the repo. Facts need the server with ``--ask`` (``--host`` or ``CUBBY_HOST``) and
@@ -138,10 +141,10 @@ def cmd_show(cid: str) -> str:
     return "\n".join(out)
 
 
-def cmd_turn(cid: str, seems: str, strength: str, text: str, host: str | None) -> str:
-    c, b = load(cid), batch_of(cid)
-    if not b.get("model"):
-        raise Stop(f"start the batch first: start {b['batch']} --model <your exact model id>")
+def pend(cid: str, seems: str, strength: str, text: str, host: str | None, meta: dict) -> dict:
+    """The user's turn on the conversation, waiting for Cubby's reply: its mood, the facts the host hands over, and
+    `meta` (who wrote it: the batch's agent, or the driver's backends). Returns the pending turn."""
+    c = load(cid)
     if c["cut"] or c["done"]:
         raise Stop(f"this conversation is finished ({c['cut'] or 'done'}); go to the next one")
     if c["pending"]:
@@ -154,12 +157,23 @@ def cmd_turn(cid: str, seems: str, strength: str, text: str, host: str | None) -
     kind = c["plan"]["kind"] if len(c["turns"]) == c["plan"]["kind_turn"] else None
     c["pending"] = {"user": text, "seems": seems, "strength": strength, "mood": sc, "named": mood.named(sc),
                     "shade": mood.shade(sc), "facts": got["facts"], "route": got["route"], "ask": got["ask"],
-                    "kind": kind, "model": b["model"], "session": b["session"], "batch": b["batch"],
-                    "at": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime())}
+                    "kind": kind, **meta, "at": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime())}
     _write(conv_path(cid), c)
-    lines = [mood.line(sc), "Shade: " + (", ".join(c["pending"]["shade"]) or "none"), "They seem: " + seems,
-             "Facts:" + ("" if got["facts"] else " none for this turn")] + [f"- {f}" for f in got["facts"]]
-    return "\n".join(lines + ["Now write Cubby's reply and send it with: reply"])
+    return c["pending"]
+
+
+def lines(pending: dict) -> list[str]:
+    """The Mood, Shade, They seem and Facts lines of a pending turn, as the drafting writer reads them."""
+    return [mood.line(pending["mood"]), "Shade: " + (", ".join(pending["shade"]) or "none"), "They seem: " + pending["seems"],
+            "Facts:" + ("" if pending["facts"] else " none for this turn")] + [f"- {f}" for f in pending["facts"]]
+
+
+def cmd_turn(cid: str, seems: str, strength: str, text: str, host: str | None) -> str:
+    b = batch_of(cid)
+    if not b.get("model"):
+        raise Stop(f"start the batch first: start {b['batch']} --model <your exact model id>")
+    got = pend(cid, seems, strength, text, host, {"model": b["model"], "session": b["session"], "batch": b["batch"]})
+    return "\n".join(lines(got) + ["Now write Cubby's reply and send it with: reply"])
 
 
 def cmd_status() -> str:
@@ -174,7 +188,7 @@ def main(argv=None) -> int:
             s.reconfigure(encoding="utf-8", errors="replace")
     ap = argparse.ArgumentParser(description=__doc__.split("\n\n")[0])
     ap.add_argument("cmd", choices=["plans", "sheet", "brief", "start", "show", "turn", "reply", "status", "regate",
-                                    "merge", "reseed", "rebatch", "relength"])
+                                    "merge", "reseed", "rebatch", "relength", "close", "more"])
     ap.add_argument("id", nargs="?")
     ap.add_argument("--work", default=os.environ.get("CUBBY_CHAT_0079") or str(data_dir("chat_0079_final")))
     ap.add_argument("--host", default=os.environ.get("CUBBY_HOST"))
@@ -202,7 +216,8 @@ def main(argv=None) -> int:
                "merge": lambda: R.merge(WORK, a.out, a.manifest),
                "reseed": lambda: B.cmd_reseed(WORK, a.host, a.max_asks, a.seed, a.gen3 or str(data_dir("gen3_free_text.jsonl"))),
                "rebatch": lambda: B.cmd_rebatch(WORK, a.batch_size, a.sessions, a.host),
-               "relength": lambda: C.cmd_relength(a.seed)}[a.cmd]()
+               "relength": lambda: C.cmd_relength(a.seed), "close": C.cmd_close,
+               "more": lambda: P.cmd_more(WORK, a)}[a.cmd]()
     except Stop as e:
         print(f"STOP: {e}")
         return 2

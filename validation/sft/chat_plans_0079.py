@@ -144,6 +144,66 @@ def build(n: int, seed: int, en: list[dict], fr: list[dict], openers: list[str],
     return out
 
 
+def build_more(n: int, seed: int, start: int, en: list[dict], fr: list[dict], openers: list[str],
+               fr_share: float = 0.2) -> list[dict]:
+    """`n` plans from id `start` on, for the API driver (Nick, 2026-12-03): 8 to 14 Cubby turns, one plan in three asks
+    a fact (its question comes from `reseed`; until then the driver leaves it), the rest a Topical-Chat opener
+    (English), a feeling or the persona's life. Each persona once."""
+    from validation.sft.chat_conv_0079 import _draw
+    rng = random.Random(f"0079:more:{seed}:{start}")
+    en, fr, opens = list(en), list(fr), list(openers)
+    rng.shuffle(opens)
+    facts = set(rng.sample(range(n), n // 3))
+    out = []
+    for i in range(n):
+        lang = "fr" if fr and rng.random() < fr_share else "en"
+        plan = {"id": f"c0079f:{start + i:05d}", "lang": lang, "persona": seed_of((fr if lang == "fr" else en).pop(0), rng),
+                "kind": KINDS[i % 3], "kind_turn": 0, "run": "api"}
+        plan.update(_draw(rng, 0, plan))
+        u = rng.random()
+        if i in facts:
+            plan.update(source="asks about a fact", ask=None)
+        elif lang == "en" and u < 0.35 and opens:
+            plan.update(source="topical-chat", opener=opens.pop())
+        elif u < 0.65:
+            plan.update(source="feeling", feeling=rng.choice(FEELINGS), situation=rng.choice(SITUATIONS))
+        else:
+            plan.update(source="persona life")
+        out.append(plan)
+    return out
+
+
+def cmd_more(work, a) -> str:
+    """`more`: `--n` new plans after the last id, from personas not yet drawn (test personas never), appended to
+    plans.json (the old one moved aside first). The fact plans then need `reseed` on the drafting server."""
+    import pathlib
+    import shutil
+    import time
+    from validation.sft.chat_rows_0079 import Stop, _read, _write
+    plans = _read(pathlib.Path(work) / "plans.json")
+    if not plans:
+        raise Stop("no plans.json in the work folder")
+    if not (a.personas_en and a.personas_fr and a.topical):
+        raise Stop("more needs --personas-en, --personas-fr and --topical")
+    used = {p["persona"]["uuid"] for p in plans}
+    en = [p for p in personas_en(a.personas_en, a.n + len(used), a.seed) if p["uuid"] not in used]
+    fr = [p for p in personas_fr(a.personas_fr, a.n + len(used), a.seed) if p["uuid"] not in used]
+    said = {p.get("opener") for p in plans}
+    users = [json.loads(ln) for ln in open(a.topical, encoding="utf-8")]
+    openers = [r.get("ask") or r["text"] for r in users if r["split"] == "train" and r["standalone"]
+               and not r.get("sensitive") and r["kind"] in ("hello", "about_you", "question", "know_ask")
+               and 3 <= r["words"] <= 25 and (r.get("ask") or r["text"]) not in said]
+    start = 1 + max(int(p["id"].split(":")[1]) for p in plans)
+    new = build_more(a.n, a.seed, start, en, fr, openers, a.fr_share)
+    assert not any(is_test(p["persona"]["uuid"]) or p["persona"]["uuid"] in used for p in new)
+    shutil.copy(pathlib.Path(work) / "plans.json", pathlib.Path(work) / f"plans_before_more_{time.strftime('%Y%m%d_%H%M%S')}.json")
+    _write(pathlib.Path(work) / "plans.json", plans + new)
+    c = __import__("collections").Counter
+    return json.dumps({"new_plans": len(new), "first": new[0]["id"], "last": new[-1]["id"],
+                       "by_lang": dict(c(p["lang"] for p in new)), "by_source": dict(c(p["source"] for p in new)),
+                       "cubby_turns_planned": sum(p["length"] for p in new)}, indent=1)
+
+
 def batches(plans: list[dict], size: int) -> list[dict]:
     """The agents' batches: `size` plan ids each, Haiku and Sonnet in turn (Nick: mixed)."""
     return [{"batch": f"b{k:03d}", "writer": ("claude-haiku", "claude-sonnet")[k % 2],

@@ -4,7 +4,9 @@ every kept reply as a talk row in the second shape (`talk_format.render`, as ser
 counts only.
 
 A reply is a row only when its gate said ok and every check of `chat_gate_0079.CHECKS` ran on it: a turn gated before
-a check existed is regated first, never kept as it is. A conversation with fewer than `MIN_TURNS` kept Cubby turns
+a check existed is regated first, never kept as it is. The checks of 2026-12-03 (`chat_gate_0079.LATE`) and the
+persona check as it is today run again on every reply at the merge: one drafted before them that fails is held out
+(not cut: the conversation's other replies stay rows, and it stays in their context). A conversation with fewer than `MIN_TURNS` kept Cubby turns
 gives no rows (Nick, 2026-11-28: "avoid the small 1 turn ones"). A kept reply written after refused tries also gives
 chosen / rejected pairs (`pairs`, for the preference pass). One conversation in twenty is held (by the SHA-256 of its
 id), for the trainer's held loss.
@@ -127,6 +129,8 @@ so plainly. Never its own location or the user's town (a place in the Facts line
 a body, at most one emoji and only when the user's turn has one; it
 turns the user's pronouns ("your X" is Cubby's "my X"; the user's "I"/"my" is "you"/"your"), and it never says how
 the user is unless they said it. One to three sentences unless asked for more; not every reply ends with a question.
+Always in the conversation's language. A stock phrase ("sounds like", "a lovely", "ça a l'air") once a conversation
+at most; never what a term means unless the Facts lines say it.
 
 A CUT ends only the rest of that conversation: its turns before the cut are kept.
 {f"The drafting server for the fact turns: {host}." + chr(10) if host else ""}
@@ -142,9 +146,22 @@ def kept_turns(c: dict) -> int:
     return sum(t.get("gate") == "ok" for t in c["turns"])
 
 
+def _today(c: dict, k: int) -> str | None:
+    """The checks added since the reply was drafted, run again at the merge (`chat_gate_0079.late`, and the persona
+    check as it is today): a failing reply is held out, its conversation kept."""
+    from validation.sft.chat_conv_0079 import persona_of
+    from validation.sft.chat_persona_0079 import leak
+    t, prior, plan = c["turns"][k], c["turns"][:k], c["plan"]
+    why, _ = G.late(t["cubby"], plan["lang"], tuple(u["cubby"] for u in prior), t["facts"])
+    seen = t["facts"] + [x for u in prior for x in (u["user"], u["cubby"])] + [t["user"]]
+    return why or leak(t["cubby"], seen, *persona_of(plan))
+
+
 def rows(work: pathlib.Path, pairs: list | None = None):
     """(row, why not) for every drafted reply: the row when it is kept, else the reason. `pairs` collects the
     chosen / rejected pairs of the kept replies written after refused tries."""
+    from validation.sft import chat_conv_0079 as C
+    C.WORK, C._WORDS = work, None
     for f in sorted((work / "convs").glob("*.json")):
         c = json.loads(f.read_text(encoding="utf-8"))
         short = kept_turns(c) < MIN_TURNS
@@ -152,11 +169,15 @@ def rows(work: pathlib.Path, pairs: list | None = None):
             if t.get("gate") != "ok":
                 yield None, "refused"
                 continue
-            if list(t.get("checks") or []) != list(G.CHECKS):
+            if not set(G.CHECKS) <= set(t.get("checks") or []):
                 yield None, "a check did not run on it (regate)"
                 continue
             if short:
                 yield None, f"its conversation keeps fewer than {MIN_TURNS} Cubby turns"
+                continue
+            late = _today(c, k)
+            if late:
+                yield None, "held at the merge: " + late.split(":")[0]
                 continue
             turns = [x for u in c["turns"][:k] for x in (("user", u["user"]), ("cubby", u["cubby"]))]
             ctx = {"mood": t["mood"], "shade": t["shade"], "seems": t["seems"], "facts": t["facts"],
@@ -167,7 +188,9 @@ def rows(work: pathlib.Path, pairs: list | None = None):
                            "why": r["why"], "model": t["model"]} for j, r in enumerate(t.get("rejected") or [])]
             yield {"id": f"chat-{c['id']}:{k}", "family": "chat", "split": "held" if _held(c["id"]) else "train",
                    "prompt": prompt, "answer": t["cubby"], "format": 2,
-                   "source": "chat_0079_final", "lang": c["plan"]["lang"], "writer": "local Claude Code agent",
+                   "source": "chat_0079_final", "lang": c["plan"]["lang"],
+                   "writer": t.get("writer") or "local Claude Code agent", "backend": t.get("backend") or "claude-code",
+                   "side": "cubby", "user_side": t.get("user_side") or {"backend": "claude-code", "model": t["model"]},
                    "model": t["model"], "session": t["session"], "batch": t["batch"], "kind": t.get("kind"),
                    "persona": c["plan"]["persona"]["uuid"], "facts_route": t["route"]}, None
 
@@ -219,12 +242,13 @@ def merge(work: pathlib.Path, out: str, manifest: str) -> str:
             for r in items:
                 f.write(json.dumps(r, ensure_ascii=False) + "\n")
     m = {"what": "order 0079's final run: conversations drafted by local Claude Code agents (Haiku and Sonnet) through "
-                 "chat_step_0079, users from Nemotron personas (CC BY 4.0), moods from the hormone model, facts from "
+                 "chat_step_0079, and through the Claude API by chat_driver_0079 (each row's writer, backend and model), "
+                 "users from Nemotron personas (CC BY 4.0), moods from the hormone model, facts from "
                  "the host's resolver, every reply through chat_gate_0079; rows in the second talk shape",
          "personas": "nvidia/Nemotron-Personas-USA and nvidia/Nemotron-Personas-France, CC BY 4.0; test personas "
                      "(uuid SHA-256 ending in 0) never drawn",
          "not_for_shipping": "Claude's output: never in an adapter that ships (redrafted before Cubby goes live)",
-         "checks": list(G.CHECKS), **tally(work)}
+         "checks": list(G.CHECKS) + list(G.LATE), **tally(work)}
     if manifest:
         pathlib.Path(manifest).write_text(json.dumps(m, indent=1, ensure_ascii=False) + "\n", encoding="utf-8")
     return json.dumps({k: m[k] for k in ("rows_kept", "conversations_started", "cut_by")}, ensure_ascii=False)

@@ -74,6 +74,14 @@ def test_a_command_is_a_lookup(flags):
     assert ask_commands.restate("Tu sais qui a fondé Ikea ?") == "Qui a fondé Ikea ?"
     assert BrainRoute().needs_facts("do you know who made you?")[0] is False
     assert BrainRoute().needs_facts("you know what, I love jazz")[0] is False
+    # a question behind a preamble, and French in inverted order (Cowork's read of 50, 2026-11-28)
+    assert ask_commands.restate("Random one for you: when was Mirza Fatali Akhundov born?") == \
+        "When was Mirza Fatali Akhundov born?"
+    assert ask_commands.restate("Quand Louis Marx est-il né ?") == "Quand est né Louis Marx ?"
+    assert ask_commands.restate("Quand est-ce que Victor Hugo est mort ?") == "Quand est mort Victor Hugo ?"
+    assert ask_commands.restate("Quick question, who wrote Dune?") == "Who wrote Dune?"
+    assert ask_commands.restate("I love that, what is your name?") == "I love that, what is your name?"
+    assert ask_commands.restate("Okay. What do I do now?") == "Okay. What do I do now?"
     rec = make_loop({}, DictSource({})).ask(CMD)
     assert rec["question"] == "What are the discoveries of marie curie?" and rec["asked_as"] == CMD
     assert not rec["verified"]                                            # stored the other way round: refused today

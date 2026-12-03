@@ -1,0 +1,90 @@
+{
+ "what": "order 0079, 2026-12-03: the six findings of Cowork's read of 50, the API driver, the 500 new plans (no API call made)",
+ "merge_time_checks_on_the_first_500": {
+  "kept_replies_checked": 4929,
+  "rows_before": 4916,
+  "rows_now": 4361,
+  "not_kept": {
+   "held at the merge: repeated phrase": 545,
+   "its conversation keeps fewer than 4 Cubby turns": 13,
+   "held at the merge: knows the persona": 5,
+   "held at the merge: language": 4,
+   "held at the merge: definition": 1,
+   "refused": 1
+  },
+  "repeated_phrase_by_family_before_narrowing_to_once": "545 held, 509 of them 'sounds X'",
+  "language_hits": [
+   "00154",
+   "00282",
+   "00282",
+   "00370"
+  ],
+  "definition_hits": [
+   "00192"
+  ],
+  "persona_hits_after_the_singular_fix_and_per_language_background": [
+   "00041 prépares",
+   "00144 soudure",
+   "00154 images",
+   "00328 barbecue",
+   "00410 panne",
+   "00440 research"
+  ],
+  "persona_hits_with_the_forms_match_and_one_background_for_both_languages": 23
+ },
+ "served_loop_on_the_drafting_server_web_off": {
+  "Random one for you: when was Mirza Fatali Akhundov born?": "verified (restated: When was Mirza Fatali Akhundov born?); was plan_does_not_cover_question",
+  "Quand Louis Marx est-il né ?": "verified (restated: Quand est né Louis Marx ?); was ambiguous_relation"
+ },
+ "closed_after_a_goodbye": [
+  "00060",
+  "00194",
+  "00220",
+  "00221",
+  "00222",
+  "00484"
+ ],
+ "new_plans": {
+  "ids": "c0079f:00500-c0079f:00999",
+  "n": 500,
+  "by_lang": {
+   "en": 409,
+   "fr": 91
+  },
+  "by_source": {
+   "feeling": 113,
+   "asks about a fact": 166,
+   "persona life": 121,
+   "topical-chat": 100
+  },
+  "cubby_turns_planned": 5451,
+  "lengths": {
+   "8": 74,
+   "9": 77,
+   "10": 80,
+   "11": 70,
+   "12": 65,
+   "13": 60,
+   "14": 74
+  },
+  "test_personas": 0,
+  "personas_also_in_the_first_500": 0
+ },
+ "reseed": {
+  "fact_plans": 166,
+  "reseeded": 166,
+  "asks": 411,
+  "minutes": 15.4,
+  "french_plans_asked_in_french": 28,
+  "french_fact_plans": 28,
+  "by_relation": {
+   "AUTHORED_BY": 30,
+   "BORN_ON": 31,
+   "DIED_ON": 27,
+   "DIED_IN": 6,
+   "CREATED_BY": 42,
+   "BORN_IN": 29,
+   "OCCUPATION": 1
+  }
+ }
+}

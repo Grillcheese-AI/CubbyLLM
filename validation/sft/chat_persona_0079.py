@@ -7,8 +7,11 @@ persona the conversation has not had yet:
 - a rare word of it said about the user (within `NEAR` words of "you", "your", "tu", "ton", "vous", ...: Cowork's read of
   the first regate, 2026-11-28: the real ones were "your planning work", "a friend from church" after "Could you",
   "Do you mentor apprentices", "your stall"; the false ones were the topic's own words, "needles", "bricks"): at least 5 letters, not a function word, in under `RARE` of the run's personas, and in under
-  `GENERIC` of the replies Cubby wrote in other conversations of the first batch (`background`, frozen in the run's
-  folder): "work", "movie" or "morning" never count; "automation", "apprentices", "Erdre" do.
+  `GENERIC` of the replies Cubby wrote in the conversations' language (`background`, frozen in the run's folder; by
+  language since 2026-12-03, when the first 500 were all drafted, so "journée" counts among French replies): "work",
+  "movie" or "morning" never count; "automation", "apprentices", "Erdre" do.
+- Singulars by `_norm` (fixed 2026-12-03: "barbecues" had been cut to "barbecu", so "What's your part, the barbecue?"
+  passed, Cowork's read of 50).
 A word counts as had when it or a form of it (`forms`) is in the user's turns, Cubby's earlier turns or the facts.
 
 Wired: STANDALONE (`chat_gate_0079.gate`; `chat_step_0079` hands it the persona and the run's word counts).
@@ -35,15 +38,21 @@ FUNCTION = frozenset("about above after again against their there these those wh
                      "being where when what with from into over under other others every through because before "
                      "still while among between always often never really their theirs yourself people thing things though "
                      "although maybe perhaps quite rather "
-                     "dans avec pour leurs cette comme aussi entre depuis avant après toujours souvent".split())
+                     "dans avec pour leurs cette comme aussi entre depuis avant après toujours souvent "
+                     "autre autres même mêmes chaque toute toutes quelque quelques encore".split())
 
 
 def _norm(w: str) -> str:
+    """The word's singular: "stories" -> story, "churches" -> church, "barbecues" -> barbecue, "journées" -> journée
+    (until 2026-12-03 any "-es" was cut, so "barbecues" was kept as "barbecu" and the reply's "barbecue" missed it)."""
     w = w.lower().replace("’", "'")
     w = re.sub(r"^(?:l|d|qu|j|n|s|t|m|c)'", "", w)
-    for suf in ("ies", "es", "s"):
-        if w.endswith(suf) and len(w) - len(suf) >= 4:
-            return w[:-len(suf)] + ("y" if suf == "ies" else "")
+    if w.endswith("ies") and len(w) >= 7:
+        return w[:-3] + "y"
+    if w.endswith(("ches", "shes", "sses", "xes", "zes")) and len(w) >= 6:
+        return w[:-2]
+    if w.endswith("s") and not w.endswith("ss") and len(w) >= 5:
+        return w[:-1]
     return w
 
 

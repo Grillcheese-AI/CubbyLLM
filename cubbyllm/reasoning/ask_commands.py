@@ -8,6 +8,12 @@ capital of peru?". Marie Curie's discoveries are stored the other way round (rad
 refuses that one today, which is the honest answer until 0081's reverse lookup (Nick's call). A subject that is the
 user or Cubby ("tell me about your day", "tell me about yourself") or a pronoun ("tell me about it") is not a command.
 
+Two wordings the loop could not read, from the final run's fact turns (Cowork's read of 50, 2026-11-28), restated
+under the same flag: a question behind a preamble ("Random one for you: when was Mirza Fatali Akhundov born?" ->
+"When was Mirza Fatali Akhundov born?", `_question`), and French in inverted order ("Quand Louis Marx est-il né ?" ->
+"Quand est né Louis Marx ?", "Quand est-ce que X est né ?" too, `_fr_order`). Both came back empty though the bare
+question verifies.
+
 Wired: WIRED (`brain_route.BrainRoute.needs_facts`, `AskLoop.ask`).
 """
 from __future__ import annotations
@@ -76,11 +82,41 @@ def is_command(text: str) -> bool:
     return _parts(text) is not None or _embedded(text) is not None
 
 
+_WH = r"(?:who|what|when|where|which|how many|how much|how old|qui|quand|o[ùu]|quel(?:le)?s?|combien)"
+_LEAD = re.compile(rf"(?:[:;.!?,]|\s[-–—])\s+(?P<q>{_WH}\b[^?.!:;]*\?)", re.I)
+_FR_INV = re.compile(r"^(?P<wh>quand|o[ùu]|comment|qui)\s+(?P<s>.+?)\s+(?P<v>est|était|a|avait|sont|ont)-(?:t-)?"
+                     r"(?:il|elle|ils|elles)\s+(?P<rest>[^?]*?)\s*\?\s*$", re.I)
+_FR_ESTCE = re.compile(r"^(?P<wh>quand|o[ùu]|comment)\s+est-ce\s+qu(?:e\s+|['’])(?P<s>.+?)\s+(?P<v>est|était|a|avait)\s+"
+                       r"(?P<rest>[^?]+?)\s*\?\s*$", re.I)
+
+
+def _question(text: str) -> str | None:
+    """The question after a preamble ("Random one for you: when was X born?"), unless it is about Cubby or the user."""
+    m = _LEAD.search(text or "")
+    if not m or re.search(r"\b(?:you|your|yourself|i|my|me|toi|tu|vous|te|je|moi|mon|ma)\b", m.group("q"), re.I):
+        return None
+    q = " ".join(m.group("q").split())
+    return q[:1].upper() + q[1:]
+
+
+def _fr_order(q: str) -> str:
+    """French inverted order put back as the loop reads it: "Quand X est-il né ?" -> "Quand est né X ?"."""
+    m = _FR_INV.match(q) or _FR_ESTCE.match(q)
+    if not m:
+        return q
+    wh = m.group("wh")
+    return f"{wh[:1].upper() + wh[1:]} {m.group('v')} {m.group('rest').strip()} {m.group('s').strip()} ?".replace("  ", " ")
+
+
 def restate(text: str) -> str:
     """The question the loop is asked for a command, or the text as it is."""
     got = _parts(text)
     if got is None:
-        return _embedded(text) or text
+        q = _embedded(text) or _question(text)
+        if q:
+            return _fr_order(q)
+        bare = (text or "").strip()
+        return _fr_order(bare) if _fr_order(bare) != bare else text
     subject, what = got
     fr = bool(re.match(r"^\W*(?:recherche|cherche|trouve|parle)", text.strip(), re.I))
     if what:

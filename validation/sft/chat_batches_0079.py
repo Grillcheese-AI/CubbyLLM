@@ -2,7 +2,8 @@
 - **`reseed`: fact plans the loop answers.** b000-b003's 78 "asks about a fact" plans asked "tell me about / do you
   know X", and 0 rows carried facts. Each not-yet-drafted fact plan gets one question on the wiki world, a name and
   one relation ("When was X born?", "Who founded X?"), kept only when the drafting server's ask loop verifies it
-  (`POST /ask`); the user asks it in their own words. No name of the gen-3 held split (a test) is drawn.
+  (`POST /ask`); the user asks it in their own words. No name of the gen-3 held split (a test) is drawn. A French
+  plan's question is asked, and verified, in French (`TEMPLATES_FR`, 2026-12-03).
 - **`rebatch`: smaller sessions, outside the repo.** The plans not yet started go into batches of `--size` (5); the
   old batches holding only unstarted plans move to `batches/_old/<time>/`. The sessions' folder (`--sessions`, outside the
   repo, so its CLAUDE.md files are not read at a session's start) gets `step.sh` and `launch_sessions.ps1`.
@@ -30,6 +31,11 @@ TEMPLATES = {"BORN_ON": "When was {s} born?", "BORN_IN": "Where was {s} born?", 
              "CREATED_BY": "Who created {s}?", "FOUNDED_BY": "Who founded {s}?", "SPOUSE_OF": "Who was {s} married to?",
              "EDUCATED_AT": "Where did {s} study?", "WORKS_FOR": "Who did {s} work for?",
              "FIELD_OF_WORK": "What field did {s} work in?", "PERFORMED_BY": "Who performed {s}?", "LED_BY": "Who led {s}?"}
+# a French plan's question in French (2026-12-03: the user asks in French, and "Quand Louis Marx est-il né ?" came back
+# empty though "When was Louis Marx born?" had verified): only the relations with a French form here
+TEMPLATES_FR = {"BORN_ON": "Quand est né {s} ?", "BORN_IN": "Où est né {s} ?", "DIED_ON": "Quand est mort {s} ?",
+                "DIED_IN": "Où est mort {s} ?", "AUTHORED_BY": "Qui a écrit {s} ?", "CREATED_BY": "Qui a créé {s} ?",
+                "FOUNDED_BY": "Qui a fondé {s} ?"}
 _SEED = re.compile(r'bind frame, SEED, "([^"]+)"')
 
 
@@ -82,6 +88,10 @@ def cmd_reseed(work: pathlib.Path, host: str | None, max_asks: int, seed: int, g
     for p in todo:
         while asked < max_asks:
             n, r, q = next(pool)
+            if p["lang"] == "fr":
+                if r not in TEMPLATES_FR:
+                    continue
+                q = TEMPLATES_FR[r].format(s=n)
             asked += 1
             rec = ask(host, q)
             if rec.get("verified") and rec.get("trace") is not None and not rec.get("clarify"):

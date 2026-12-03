@@ -117,7 +117,7 @@ def test_a_conversation_through_the_tool(work, capsys, monkeypatch):
     assert rows[1]["prompt"].endswith("Cubby: Welcome home! That sounds like a long one.\nUser: who was Lou Reed?\nCubby:")
     assert rows[1]["prompt"].startswith("Mood: ") and "\nFacts:\n- Lou Reed" in rows[1]["prompt"]
     conv = json.loads((work / "convs" / "c0079f_00000.json").read_text(encoding="utf-8"))
-    conv["turns"][0]["checks"] = conv["turns"][0]["checks"][:-1]                                 # a check that did not run
+    conv["turns"][0]["checks"].remove("places")                                                  # a check that did not run
     (work / "convs" / "c0079f_00000.json").write_text(json.dumps(conv), encoding="utf-8")
     run(work, "merge", capsys=capsys)
     assert len((work / "chat_0079_final_rows.jsonl").read_text(encoding="utf-8").splitlines()) == 1

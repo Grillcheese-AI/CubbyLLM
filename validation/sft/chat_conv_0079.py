@@ -10,6 +10,9 @@ Nick, 2026-11-28 ("more turns and avoid the small 1 turn ones"), the end of orde
   refused one comes out, into the turn's `rejected`, and the user's turn is pending again, for the next session.
 - **`relength`** draws 8 to 14 Cubby turns for every plan not yet done, and for the open conversations, keeping what
   is drafted and the fact plans' asks; the kind's turn and a second subject about halfway are drawn inside it.
+- **A closing exchange ends it** (Cowork, 2026-11-28: 00194, 00220, 00221, 00222 stayed open after a goodbye inside
+  the "may close now" window): a passing reply to a user's goodbye (`closing`, or `_BYE`) in the last two planned
+  turns makes the conversation DONE; `close` does it for the conversations already left that way.
 
 Wired: STANDALONE (`chat_step_0079.py reply | regate | relength`).
 """
@@ -67,45 +70,80 @@ def about_cubby(text: str) -> bool:
 
 
 def persona_words() -> tuple:
-    """The run's persona word counts, and what Cubby says anyway (frozen from the drafted replies on first use)."""
+    """The run's persona word counts, and what Cubby says anyway in each language (frozen from the drafted replies on
+    first use; by language since 2026-12-03, so a French everyday word, "journée", counts among French replies)."""
     global _WORDS
     if _WORDS is None:
         from validation.sft import chat_persona_0079 as L
-        f = _p("persona_background.json")
+        f = _p("persona_background_lang.json")
         if not f.exists():
-            _write(f, L.background([t["cubby"] for g in sorted(_p("convs").glob("*.json")) for t in _read(g)["turns"]]))
+            convs = [_read(g) for g in sorted(_p("convs").glob("*.json"))]
+            _write(f, {lang: L.background([t["cubby"] for c in convs if c["plan"]["lang"] == lang for t in c["turns"]])
+                       for lang in ("en", "fr")})
         _WORDS = (L.counts([p["persona"] for p in plans().values()]), _read(f))
     return _WORDS
+
+
+def persona_of(plan: dict) -> tuple:
+    """What the persona check needs for a conversation: its persona, the run's counts, its language's background."""
+    df, by_lang = persona_words()
+    return plan["persona"], df, by_lang.get(plan["lang"], {})
 
 
 def check(t: dict, prior: list[dict], plan: dict) -> tuple[str | None, list[str]]:
     context = t["facts"] + [x for u in prior for x in (u["user"], u["cubby"])]
     return G.gate(t["cubby"], t["user"], context, t["mood"], about_cubby(t["user"]), plan["lang"],
                   tuple(plan["persona"].get("places") or ()), tuple(u["user"] for u in prior),
-                  (plan["persona"], *persona_words()))
+                  persona_of(plan), tuple(u["cubby"] for u in prior), t["facts"])
 
 
 def _try(why: str, reply: str, ran: list[str]) -> dict:
     return {"cubby": reply, "why": why, "checks": ran}
 
 
-def cmd_reply(cid: str, text: str) -> str:
+_BYE = re.compile(r"\b(?:bye|goodbye|good night|goodnight|see you|see ya|talk (?:to you )?(?:later|soon)|gotta go|take care|"
+                  r"au revoir|à plus|a plus|à bientôt|a bientot|bonne (?:soirée|nuit|journée)|salut[ !.]*$|ciao|tchao)\b",
+                  re.I)
+
+
+def closes(c: dict, t: dict) -> bool:
+    """A goodbye in the last two planned turns, answered: the conversation is DONE."""
+    return len(c["turns"]) >= c["plan"]["length"] - 2 and bool(t.get("closing") or _BYE.search(t.get("user") or ""))
+
+
+def cmd_close() -> str:
+    """The open conversations whose last exchange is a passing goodbye after at least 8 Cubby turns (the plans'
+    floor; the sessions wrote some a turn or two before the window): marked DONE."""
+    out = []
+    for f in sorted(_p("convs").glob("*.json")):
+        c = _read(f)
+        if c["done"] or c["cut"] or c.get("pending") or not c["turns"]:
+            continue
+        if len(c["turns"]) >= 8 and _BYE.search(c["turns"][-1]["user"]) and c["turns"][-1].get("gate") == "ok":
+            c["done"] = True
+            _write(f, c)
+            out.append(c["id"])
+    return json.dumps({"closed": out})
+
+
+def cmd_reply(cid: str, text: str, meta: dict | None = None) -> str:
     c = load(cid)
     if c["cut"] or c["done"] or not c["pending"]:
         raise Stop("no user turn is waiting for a reply" if not c["pending"] else f"finished ({c['cut']})")
     tries = list(c["pending"].get("rejected") or [])
-    t = {**{k: v for k, v in c["pending"].items() if k != "rejected"}, "cubby": text.strip()}
+    t = {**{k: v for k, v in c["pending"].items() if k != "rejected"}, **(meta or {}), "cubby": text.strip()}
     why, ran = check(t, c["turns"], c["plan"])
     if why and len(tries) + 1 < MAX_TRIES:
         c["pending"]["rejected"] = tries + [_try(why, t["cubby"], ran)]
         _write(conv_path(cid), c)
         return (f"REFUSED: {why}. Write Cubby's reply to the same user turn again, avoiding that "
                 f"(try {len(tries) + 2} of {MAX_TRIES}), and send it with: reply")
+    closing = not why and closes(c, t)
     c["turns"].append({**t, "gate": why or "ok", "checks": ran, "rejected": tries})
     c["pending"] = None
     if why:
         c["cut"] = why
-    elif len(c["turns"]) >= c["plan"]["length"]:
+    elif len(c["turns"]) >= c["plan"]["length"] or closing:
         c["done"] = True
     _write(conv_path(cid), c)
     if why:

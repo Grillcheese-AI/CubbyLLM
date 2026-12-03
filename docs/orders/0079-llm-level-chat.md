@@ -1078,3 +1078,51 @@ estimate, not a measurement: a learning curve decides how many conversations the
 - **History fact plans** (Nick, 2026-12-03): the history events become verified facts in order 0094 (the copies
   merged, the dates corrected). Once it lands, history questions take a share of the fact plans, asked of the drafting
   server with the events loaded; until then the fact plans use the wiki world.
+
+### Code A: the six findings, the API driver and the 500 new plans (2026-12-03)
+Numbers: `validation/logs/chat_0079_driver_2026-12-03.json`.
+1. **The findings of the read of 50** (tu/vous waits on Nick; note that the sheet's "Languages" line already says
+   "'tu' in French", so b022's session read it right):
+   - **Persona:** the check's singular cut "-es" off every plural, so the persona's "barbecues" was kept as "barbecu"
+     and "What's your part, the barbecue?" passed (00328). Fixed (`chat_persona_0079._norm`); its background of
+     everyday words is now per language ("journée" is everyday among French replies, rare across both). The other three
+     ("A good captain" with no "you" near it, "la semaine à l'usine", the feminine agreement) are not a persona word
+     said about "you": a rule wide enough to catch them refuses the topic's own words. All four came from one writer
+     holding both sides; the driver's Cubby side never sees the persona, and its rules say no gender agreement for the
+     user before their own words show it.
+   - **Fact questions:** under `CB_ASK_COMMANDS` the ask loop now takes the question after a preamble and puts French
+     inverted order back ("Quand Louis Marx est-il né ?" -> "Quand est né Louis Marx ?", also "Quand est-ce que X est
+     né ?"). On the drafting server both of the read's cases now verify (they came back `plan_does_not_cover_question`
+     and `ambiguous_relation`). The reseed asks a French plan's question in French.
+   - **Language, "sounds like", definitions:** three checks (`chat_gate_0079.LATE`): the reply's language is the
+     conversation's (the other language's function words 3 or more and twice its own); a stock phrase ("sounds X",
+     "a lovely", "ça a l'air", "ça doit être", "c'est une belle") at most once a conversation; no "the idea / term ...
+     means / refers to" when the turn has no facts. On the first 500's 4,929 kept replies they refuse exactly the 4
+     English replies and the 1 definition the read found, and 545 second-or-later stock phrases (509 "sounds X").
+   - They run in the gate at drafting (a refused reply is written again) and again at the merge, with the persona
+     check as it is today, on every reply drafted before them: a reply that fails is held out, not cut, so its
+     conversation's other replies stay rows. The first 500 now give 4,361 rows (4,916 before; 545 + 5 + 4 + 1 held).
+     If Nick would rather keep the repeated phrases, or have the driver rewrite them as preference pairs, it is one
+     line either way.
+   - **A closing exchange ends it:** a passing reply to a goodbye in the last two planned turns makes the conversation
+     DONE; `close` marked the six left open after a goodbye (00060, 00194, 00220, 00221, 00222, 00484). The nine the
+     stopped sessions left open stay as they are (Nick's call; `--ids` drives them).
+2. **The driver** (`validation/sft/chat_driver_0079.py`, with `chat_api_0079.py` and `chat_prompts_0079.py`): the
+   step tool in process, two calls a turn (the user's side with the persona and the plan; Cubby's side with the sheet,
+   cached, the language, the conversation and the host's lines, never the persona), a refused reply written again with
+   its reason, conversations in parallel with backoff on 429/529/5xx, resume from the saved conversations, the Claude
+   API (Sonnet 5.5 by default, low effort, thinking off, the server-side refusal fallback) or an OpenAI-compatible
+   server, the key from `CLAUDE_API_KEY` (then `ANTHROPIC_API_KEY`, then the Windows user variables) never printed or
+   written, a `--budget-usd` stop counted from the usage fields across restarts of the same `--run`, and the writer,
+   backend and model of each side on every turn and row. Nothing was run against an API.
+3. **500 new plans** (`more`): c0079f:00500-00999, 409 English and 91 French, from personas not yet drawn (test
+   personas never); 166 fact plans, 100 Topical-Chat openers, 113 feelings, 121 the persona's life; 8 to 14 Cubby
+   turns, 5,451 planned.
+   The 166 fact plans were reseeded on the drafting server (web off): all 166 verified, 411 asks, 15 minutes; the 28
+   French ones asked and verified in French.
+4. **How to call it** (Cowork; the drafting server on 127.0.0.1:8775 must be up for the fact turns):
+   `python validation/sft/chat_driver_0079.py --dry` prints the prompts and touches no API;
+   `... --run test20 --limit 20 --budget-usd 3 --host http://127.0.0.1:8775` is the 20-conversation test (c0079f:00500
+   to 00519), and the same line without `--limit`, with `--run api` and the set's budget, drives the rest. Its summary
+   gives the spend, the dollars a finished conversation, the first-try pass rate and the turns with facts; the per-call
+   usage is in the work folder's `api_usage.jsonl`.
