@@ -1414,3 +1414,28 @@ answers: "3- yes i want that, 2- yes a record line, 1- yes".
   fonctions. Pose-moi une question et voyons comment je peux t'aider !"
 - **His SNL reply** now reads "unless I am given the video of an SNL episode" (it read "a link to"; the eye takes a
   file, links come with its upgrade), changed by Cowork on the same yes, the typed text kept beside it.
+
+### The API run of 460 (Cowork, 2026-12-03, on Nick's yes)
+`--run run460 --ids 540-999 --budget-usd 40`, Sonnet 5.5 on both sides, at `574258b`, no `--nick-rows`.
+- **Cost and time:** it stopped at its budget: $40.01, 70.7 min, 10,422 calls (13.1M input tokens not cached, 35.1M
+  read from cache, 1.0M output); $0.088 a finished conversation. With the two tests the API has cost $43.41.
+- **Drafted:** 455 of the 460 finished (423 done, 32 cut); 4 stopped part-way and 1 never started. 4,707 Cubby turns,
+  4,669 kept (38 held); 81.3% passed on the first try. Refused tries: repeated phrase 442, d 221, h 220, feeling not
+  backed 39, emoji 39, perspective 29, a past 9.
+- **The set now:** 1,000 plans, 994 started, 943 whole, 38 cut; 9,402 rows kept (English 7,582, French 1,820);
+  1,322 refused tries kept as pairs.
+- **Facts:** 137 of the 151 fact plans got their fact; 174 turns carry facts; 273 asks, 120 verified. The new turns
+  are there: 108 "yes" to the offer to look it up, 20 with details for the lookup, a no-record wording in 124 replies.
+  Read: a fact said in its own words ("Sho Hashi died on June 1, 1439"), held to what the record has ("The only
+  thing my record holds is the date Sho Hashi died"), the offer, and "I looked, and nothing I can trust turned up".
+- **Found:**
+  1. **h cuts the sheet's own no-record line:** "I have no record of X, so it may be new, and I can't check it" (and
+     "je ne peux pas le vérifier") is refused as denying an ability. 20 of the 32 cuts, and many of h's 220 refusals.
+  2. **Replies twice as long as before:** a median of 48 words (a quarter over 60), against 24 in the agent
+     sessions' rows and 13 in Nick's own. Cubby's rules say one to three sentences; the sentences grew. Cowork did
+     not measure this in the two tests and should have.
+  3. **d, false:** a sentence's first word again ("Adapte-la", "Meanwhile", a bold "Compte-rendu" heading); "I have
+     where he died but not when" read as a self claim; the new disown check on "I can't confirm the year" of a prize
+     the record never held (00700). Right: "Hybrid Theory is a well-known debut", subnet arithmetic.
+  4. **A lookup about the wrong subject:** asked to look up "royal tombs or burial practices", the loop returned what
+     it holds on "Ryukyuan" (a language family), and Cubby said so (00545).
