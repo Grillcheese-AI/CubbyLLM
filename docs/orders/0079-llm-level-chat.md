@@ -1403,5 +1403,8 @@ answers: "3- yes i want that, 2- yes a record line, 1- yes".
    to him as cards with their Facts lines.
 - **Spelling and grammar** in his rows are fixed by Cowork on his yes (18 replies; wording, jokes and run-ons kept;
   the text as typed kept beside each), once his writing session is closed.
-- **Still open with Nick:** a record line for the visual brain (CubeMind's video work: it watches a video file,
-  reacts and builds a taste; not connected to the chat), and whether to order that connection.
+- **The visual brain** (Nick, 2026-12-03: "I approve the record line, we need to connect it, optimize it for the
+  cubbyllm structure"): the record line is approved and goes into the record as `visual_brain` (its text is in order
+  0096, which connects the eye to the chat). Until 0096 passes, Cubby may say it has a visual brain that watches video
+  files and is not connected to the chat yet.
+- **Still open with Nick:** his read of the "what can you do?" record line above.
