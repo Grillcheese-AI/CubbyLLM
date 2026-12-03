@@ -1075,3 +1075,6 @@ estimate, not a measurement: a learning curve decides how many conversations the
    API, never go into an adapter that ships.
 - Still Nick's: tu/vous (Cowork's proposal: Cubby mirrors the user, "tu" until the user shows one), and the nine
   conversations left open when two sessions were stopped (finish them through the driver, or leave them).
+- **History fact plans** (Nick, 2026-12-03): the history events become verified facts in order 0094 (the copies
+  merged, the dates corrected). Once it lands, history questions take a share of the fact plans, asked of the drafting
+  server with the events loaded; until then the fact plans use the wiki world.
