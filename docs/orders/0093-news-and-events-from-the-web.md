@@ -156,7 +156,7 @@ nothing, Cubby may ask for a link the user trusts).
   local, private and shortened links refused with nothing learned, the board's turn and the flag off, a page that
   does not load, the user's view), `tests/validation/test_exp_0093_read.py` (1). The whole suite: 2,380 passed,
   47 skipped, 1 failed: `test_chat_driver_0079` needs the `anthropic` module, not installed in this venv; not this
-  order's. Master's one new commit (`40173c8`, a doc) merged in after.
+  order's. Master (`40173c8`) was already merged in (`eb22713`): nothing new to bring in.
 - **Measured:** **not yet: the read waits for Cowork's 100 questions** (50 news with the facts checked that day, 50
   evergreen). The script is ready: `validation/exp_0093_read.py --run --questions <jsonl>` boots the preset as
   0092's read does (`--web auto`, no history, no chat store, its own empty Wikidata cache), asks each news question
