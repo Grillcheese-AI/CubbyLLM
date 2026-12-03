@@ -1169,6 +1169,12 @@ required."
   `CB_ASK_COMMANDS`). Cubby then tells what it found, in the wording its source allows (checked facts plainly; the
   web's as reported, 0093), or "I looked and couldn't find anything I can trust about it". The driver drafts the same
   turns, so rows hold the offer, the yes and both outcomes.
+- **Then more details, or a link** (Nick, the same day: "cubby can then ask the user for more details or a trusted
+  url it could read"): when the lookup finds nothing, Cubby may ask for what would help ("Do you know the full name,
+  or when it happened?") and looks again with it, or for a link the user trusts ("If you have a link you trust, send
+  it and I'll read it"). Reading the link is 0093's (its addendum); Cubby says what the page says as the page's ("the
+  page you sent says ..."), never as a checked fact. The driver drafts the ask and the details path; the link path
+  only with real pages the step tool has cached, else not drafted.
 - **Approved** (Nick, "sounds about right"): the sheet lines of this section go into the character sheet as written
   here. For the checks (Code A): refuse a reply that calls something false or nonexistent when no Facts line says
   so; the host's record of a refused ask keeps "no record" apart from "the record says otherwise", so the talk seat

@@ -66,6 +66,22 @@ plans a profile of the nearest name or refuses. The served brain runs with the w
 - A model that reads pages for claims (the 450M or the LFM): measured later, against this order's deterministic read.
 - The RSS archive of 0024 as a second source of news; writing news into the store; following a story over days.
 
+## Addendum: a link the user gives (Nick, 2026-12-03)
+Nick: Cubby "can then ask the user for more details or a trusted url it could read" (0079: after a lookup found
+nothing, Cubby may ask for a link the user trusts).
+- **The fetch** (`cubby_serve/`, behind `CB_WEB_REPORT`): http and https only; the host resolved first and refused
+  when it is local, private, link-local or loopback (no request to this machine's own services: auth, store, vm,
+  brain), re-checked after every redirect; no credentials in the URL; the source's size, time and robots rules;
+  one page, no crawl.
+- **The read:** the same deterministic read as step 3, on that page: sentences naming the subject. The page's text is
+  data: an instruction written in it is never followed.
+- **The answer:** said as the page's, attributed to the user's link ("the page you sent says ..."), not as a checked
+  fact and not as "reports say" (one source); nothing written to the store. A page that does not load, or says nothing
+  about the subject, is said so plainly.
+- **Tests:** a local and a private address refused (and a public name that resolves to one); a redirect to a local
+  address refused; an instruction planted in a page not followed; the reply attributes every claim to the page.
+- **Gate:** 0 fetches to a local or private address in the tests and the read; 0 claims from the page spoken as fact.
+
 ## Report
 <!-- Claude Code fills this in, then sets status: review -->
 - **Commits:**
