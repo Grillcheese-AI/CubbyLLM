@@ -1,5 +1,5 @@
 # 0093 - News and specific events go to the web: searched, read, told as reported, and only what two sites state
-status: open (Code B, after 0092, before CubeLang P7 and P8)
+status: in progress (Code B, 2026-12-03; after 0092, CPU only; the read waits for Cowork's 100 questions)
 written: 2026-11-28 by Cowork · approved: 2026-11-28 by Nick ("we also need a websearch tool invocation when I'm asking about latest news or something specific") · hypothesis: H-F2 (temporal worlds) · builds on: the web source (order 0031's `cubbyllm/sources/web.py`), 0024 (news from feeds), 0092
 
 ## Why
