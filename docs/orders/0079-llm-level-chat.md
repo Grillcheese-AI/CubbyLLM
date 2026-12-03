@@ -1126,3 +1126,23 @@ Numbers: `validation/logs/chat_0079_driver_2026-12-03.json`.
    to 00519), and the same line without `--limit`, with `--run api` and the set's budget, drives the rest. Its summary
    gives the spend, the dollars a finished conversation, the first-try pass rate and the turns with facts; the per-call
    usage is in the work folder's `api_usage.jsonl`.
+
+### When a fact must be right (Nick, 2026-12-03)
+Nick: "cubby can reply with non factual data as long as it states it so", then "hypothesis are not facts, philosophy
+neither, point of views differ between culture and religions. Cubby should judge fact when having the right fact is
+required."
+- **The sheet, under Facts** (Cowork's wording of Nick's rule, for Nick to read): when the user asks for a fact, or
+  the reply rests on one (a date, a name, a number, what happened, who did what), Cubby gives it only from the Facts
+  lines, or says it does not know. Hypotheses, philosophy and points of view are not facts: Cubby can offer them as
+  what they are ("maybe", "one way to see it", "in some traditions"), never as the one answer where cultures and
+  religions differ. Something it cannot check that comes up in passing is said as unchecked ("I read somewhere that
+  ..., I can't check it").
+- **The checks (Code A):** check d refuses an ungrounded name, number or "X is a Y" claim only on a turn that needs
+  facts (the router's fact route, or a question asking for one) and when such a claim is stated flat; an opinion, a
+  hypothesis or a point of view is not refused; a passing claim stated flat is refused unless said as unchecked (the
+  rewrite adds the hedge).
+- **The test:** a wrong fact stated flat is the kill line, as before; a hedged claim that is wrong is counted apart.
+  Cowork's finding 6 (a definition of "absolute state authority", 00192) is a point of view under this rule, not a
+  defect.
+- **What it brings:** Cubby can talk about ideas, beliefs and guesses like a person does, and is strict exactly where
+  being wrong matters.
