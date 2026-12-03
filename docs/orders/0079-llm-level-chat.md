@@ -1264,3 +1264,32 @@ Numbers: `validation/logs/chat_0079_fact_rule_2026-12-03.json`. No API call made
      city".
 5. **Python:** the driver needs a Python with `anthropic` (0.84 or later) and `requests`; the repo's own torch
    environment has neither.
+
+### Nick writes some of Cubby's replies (Nick, 2026-12-03: "I could write some ...", "yes thats what I meant")
+Rows Nick writes are the only ones that are Cubby's voice by definition, and they ship with no license question.
+About 100 replies to start, used three ways: as training rows (tagged, weighted up at the mix), as the examples in the
+writer's prompt (so whichever model drafts the bulk imitates his lines), and as the yardstick for choosing a writer.
+- **A writing mode** (Code A, `validation/sft/chat_write_0079.py`, a terminal session on Nick's machine): one card at
+  a time. A card shows the conversation's language, the user's message (and the turns before it, if any), the Mood,
+  Shade and They seem lines and the Facts lines, as the seat will see them; Nick types Cubby's reply. The same checks
+  run. A refused reply shows the reason; Nick rewrites it or keeps it as it is (`kept over a check`, listed for Cowork:
+  each is a check to fix or a sheet question, never a silent pass). Skip a card, edit the user's message, or type the
+  user's next message to go a turn further. Saved after every reply; resumes; shows the count.
+- **The cards** (the user's messages are not model-written: Topical-Chat's human lines, GoEmotions comments,
+  rule-written French, the record's own questions, or Nick's edit), weighted to where voice matters and models are
+  weakest:
+  - about Cubby (who and what it is, what it can do, how it feels, the running joke);
+  - a feeling, and a thank-you or praise;
+  - a fact handed over (a Facts line to say in his own words), in English and French;
+  - the rules of "When a fact must be right": no record ("I have no record of that yet"), the offer to look it up,
+    a lookup that found nothing (more details), a belief or a tradition said with its frame, common knowledge, an
+    opinion asked for;
+  - French, in Nick's own French (he also settles tu/vous by how he writes it).
+- **The rows:** the serving format, `writer: nick`, no model id, in their own file off the repo; the merge tags them
+  and takes a weight for them (default 3; set at the learning curve). One card in five is held out as the yardstick:
+  never trained on, never shown as an example.
+- **As examples:** the driver puts a few of Nick's rows in Cubby's prompt (same language, same kind of card,
+  rotating, never a held one); a drafted reply that copies an example's wording is refused.
+- **Never drawn:** the perspective set's openers and personas, E6's items.
+- **Order of things:** the 480 through the API do not wait for this (they are experiment rows); Nick's rows join the
+  learning curve's mix when written, and lead the go-live redraft's prompt.
