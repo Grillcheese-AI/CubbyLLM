@@ -23,9 +23,12 @@ def on() -> bool:
     return os.environ.get("CB_WARM_BOOT") == "1"
 
 
-def warm_boot(brain, log=print) -> dict | None:
-    """Each seat's emit once ({seat: seconds}); None when off or the brain has no seats to warm."""
+def warm_boot(brain, log=print, marks=None) -> dict | None:
+    """Each seat's emit once ({seat: seconds}); None when off. ``marks`` ([(step, perf_counter)], the boot's): with
+    ``CB_STAGE_TIMES=1`` the boot's time by step goes to the log, the warm-up last (step 9)."""
+    rest = time.perf_counter()                           # the boot's last step ends where the warm-up starts
     if not on():
+        steps(marks, rest, None, log)
         return None
     seats = getattr(brain.emitter, "adapters", None) or {"programs": brain.emitter}
     took = {}
@@ -41,4 +44,18 @@ def warm_boot(brain, log=print) -> dict | None:
             continue
         took[role] = round(time.perf_counter() - t, 2)
     log("warm boot: " + ", ".join(f"{r} {s} s" for r, s in took.items()) + " (the first question pays none of it)")
+    steps(marks, rest, took, log)
     return took
+
+
+def steps(marks, rest: float, took, log) -> None:
+    """The boot's time by step on its log (``CB_STAGE_TIMES=1``): the build (the model's files, the worlds, the slot
+    index; the wiki world's own seconds are on its line above), the ask loop, the rest, the warm-up."""
+    if not marks or os.environ.get("CB_STAGE_TIMES") != "1":
+        return
+    now = time.perf_counter()
+    marks = list(marks) + [("the rest", rest)]
+    parts = [f"{name} {b - a:.1f} s" for (_n, a), (name, b) in zip(marks, marks[1:])]
+    warm = sum((took or {}).values())
+    log("boot steps: " + ", ".join(parts) + (f", the warm-up {warm:.1f} s" if took else "")
+        + f"; {now - marks[0][1]:.1f} s in all")

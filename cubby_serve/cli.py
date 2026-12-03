@@ -171,10 +171,13 @@ def boot(args, ap: argparse.ArgumentParser):
         ap.error("give --gguf (the stand-in) or --cubby450m <export> --emitter-adapter <dir> [--talk-adapter <dir>]")
     if args.head_route:                                  # the seats read it at their first decode (seats_450m.route_index)
         os.environ["CB_HEAD_ROUTE_INDEX"] = args.head_route
+    import time as _time                                 # order 0092: the boot's steps, logged with CB_STAGE_TIMES=1
+    marks = [("start", _time.perf_counter())]
     brain = build_serve(args.gguf, args.table, args.n_store, None, args.route_tau, args.n_gpu_layers,
                         talk_gguf=args.talk_gguf, wiki=args.wiki, cubby450m=args.cubby450m,
                         emitter_adapter=args.emitter_adapter, talk_adapter=args.talk_adapter, tokenizer=args.tokenizer,
                         talk_export=args.talk_export)
+    marks.append(("the build", _time.perf_counter()))
     brain.chat.n_candidates = max(1, int(args.chat_candidates))
     brain.chat.history_turns = max(0, int(args.chat_history))
     brain.chat.casual_fallback = bool(args.casual_chat)
@@ -220,6 +223,7 @@ def boot(args, ap: argparse.ArgumentParser):
         if args.history:
             print(f"  every record appended to {args.history} (the sleep cycle's input)", flush=True)
         print(f"  POST /ask {{\"text\": ...}} -> the loop's record; watch it at http://{args.host}:{args.port}/panel", flush=True)
+        marks.append(("the ask loop", _time.perf_counter()))
     brain.board = bool(args.board)
     from cubby_serve.auth_gate import from_args as auth_from_args
     brain.auth = auth_from_args(args)                   # None unless --auth-issuer: the dashboards behind cubby-auth
@@ -288,5 +292,5 @@ def boot(args, ap: argparse.ArgumentParser):
         print(f"harness: serving, {gen}; every turn a frame, a budget and a ledger row "
               f"(POST /turn replies carry turn_id, ledger, status, spoken)", flush=True)
     from cubby_serve.warm import warm_boot             # order 0092 (CB_WARM_BOOT=1): each seat's emit once; off: nothing
-    brain.warm = warm_boot(brain, log=lambda m: print(m, flush=True))
+    brain.warm = warm_boot(brain, log=lambda m: print(m, flush=True), marks=marks)
     return brain

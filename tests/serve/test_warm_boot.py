@@ -43,3 +43,18 @@ def test_a_seat_that_cannot_warm_is_logged_and_the_others_warm(monkeypatch):
     took = warm.warm_boot(SimpleNamespace(emitter=ContextualEmitter({"programs": Seat(), "talk": Seat(fail=True)})),
                           log=lines.append)
     assert took == {"programs": took["programs"]} and any("did not warm" in m for m in lines)
+
+
+def test_the_boots_steps_are_logged_only_with_the_stage_times(monkeypatch):
+    import time
+    monkeypatch.setenv("CB_WARM_BOOT", "1")
+    t0 = time.perf_counter()
+    marks = [("start", t0), ("the build", t0 + 2.0), ("the ask loop", t0 + 3.0)]
+    brain, lines = SimpleNamespace(emitter=ContextualEmitter({"programs": Seat()})), []
+    monkeypatch.delenv("CB_STAGE_TIMES", raising=False)
+    warm.warm_boot(brain, log=lines.append, marks=marks)
+    assert not any(m.startswith("boot steps") for m in lines)
+    monkeypatch.setenv("CB_STAGE_TIMES", "1")
+    warm.warm_boot(brain, log=lines.append, marks=marks)
+    got = [m for m in lines if m.startswith("boot steps")]
+    assert got and "the build 2.0 s, the ask loop 1.0 s, the rest" in got[0] and "the warm-up" in got[0]
