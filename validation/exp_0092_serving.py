@@ -100,8 +100,9 @@ def run_pair(a) -> None:
                  history_path=None, web=off.web, skills=args.skills or None, books=args.books,
                  tense=False if args.no_tense else None, loci=args.loci)
     loops = {"off": off, "on": on}
-    for lp in loops.values():
-        lp.source.fetch = Counted(lp.source.fetch)
+    counted = {s: Counted(lp.source.fetch) for s, lp in loops.items()}   # read from here: a wrapper around the
+    for s, lp in loops.items():                          # fetch (the stage times') copies its attributes once
+        lp.source.fetch = counted[s]
     head = {"arm": "pair", "boot_s": round(boot_s, 2), "warm": getattr(brain, "warm", None), "card": device_name(),
             "web": "off" if off.web is None else off.web.backend.name, "fresh_drawn_against": len(seen),
             "date": datetime.date.today().isoformat()}
@@ -122,7 +123,7 @@ def run_pair(a) -> None:
                        "match": None}
                 f.write(json.dumps(row, ensure_ascii=False) + "\n"); f.flush()
                 print(f"{i:2d} {s:3s} {kind:5s} {row['s']:6.2f}s {row['verified']!s:5s} {r['q'][:50]}", flush=True)
-        tail = {s: {"calls": lp.source.fetch.calls, "raised": lp.source.fetch.raised} for s, lp in loops.items()}
+        tail = {s: {"calls": c.calls, "raised": c.raised} for s, c in counted.items()}
         f.write(json.dumps({"tail": tail}) + "\n")
     print(json.dumps(tail), "->", rows_file("pair"), flush=True)
 

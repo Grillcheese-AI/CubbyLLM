@@ -124,3 +124,31 @@ Added to the acceptance:
   - Seen, not 0092's: a bare "what is X?" profile picks an item that is not X's main sense ("Sluice": a human;
     "Manu Chao": a song; "Lily of the Valley": a video game). The one WRONG by the match rule is Leo Slezak's death
     place: "Rottach-Egern" against gold "Egern am Tegernsee" (Egern is part of Rottach-Egern): the gold's grain.
+- **Steps 2-4, the read (2026-12-03):** `CB_WD_PARALLEL` (`cubbyllm/sources/wikidata_parallel.py`) and `CB_WARM_BOOT`
+  (`cubby_serve/warm.py`). One boot of the preset with the warm-up, two loops (flags off / on), each with its own
+  empty cache and its own wiki world; the 60 questions to both, which goes first alternating question by question
+  ([log](../../validation/logs/exp_0092_serving_2026-12-03.json), `pair`):
+
+  | flags | all: median / p90 | fresh 30: median / p90 (`wall_s`) | first ask | Wikidata | calls an ask |
+  |---|---|---|---|---|---|
+  | off | 2.56 / 5.19 s | 3.05 / 5.19 s | 4.50 s | 103.1 s (64%) | 4.18 |
+  | on | **1.47 / 3.14 s** | **1.91 / 3.15 s** | **2.06 s** | 41.3 s (41%) | 3.55 |
+
+  - **Gate: met.** Fresh median 1.91 s (at most 3), p90 3.15 s (at most 5); the first ask 2.06 s, 0.15 s above the
+    fresh median (at most 2 s above); **the same outcome on all 60** (the same verified answer or the same refusal
+    reason).
+  - **Kill: not met.** No outcome differs. **0 failed calls** in either setting: each call that went out left its
+    cache file (on: 213 calls = 267 files less the 54 one-item files the batched claims were filed as). A call that
+    failed once and passed on its retry could not be counted this run: the read's fetch counter was read through
+    the stage times' wrapper, which had copied its count at 0 (fixed in the script for the next read).
+  - **Where the second saved went:** the pause after each call (51.0 s -> 5.3 s of cache and disk work; 0.025 s a
+    call) and the label chunks in flight together; the claims of an ask's candidates in one call (251 -> 213 calls).
+    The seats' decode is unchanged (41.1 s programs, 32 ms a token with the prefill; 16 s talk) and is now the
+    largest part: 57% of the time with the flags on.
+  - **The paraphrase:** 17 drawn, 16 kept, in both; 10% of the time off, 16% on (the same 16 s of a shorter total).
+  - **The warm-up: 8.5 s at boot** (programs 8.27 s, talk 0.22 s); the boot 39.2 s with it (30.5 s without, step 1).
+    **Step 1's 10.7 s was the model's load, not the talk seat:** `Cubby450mTrunk` loads its weights at the first
+    use of either seat (`_load()` behind `tokenizer` and `use`), and in step 1 the talk seat's `trunk.tokenizer` came
+    first, outside the decode's timer. The warm-up moves the load to the boot, whichever seat comes first.
+  - Not in this read: the web (off as served: no search key); flags off with no warm-up in the same run (step 1 is
+    that number: the first ask 4.8 s, the first seat use 11.2 s).

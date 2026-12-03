@@ -357,5 +357,824 @@
     }
    }
   }
+ },
+ "pair": {
+  "head": {
+   "arm": "pair",
+   "boot_s": 39.2,
+   "warm": {
+    "programs": 8.27,
+    "talk": 0.22
+   },
+   "card": "AMD Radeon RX 6750 XT",
+   "web": "off",
+   "fresh_drawn_against": 34656,
+   "date": "2026-12-03"
+  },
+  "wikidata": {
+   "off": {
+    "calls": 0,
+    "raised": []
+   },
+   "on": {
+    "calls": 0,
+    "raised": []
+   }
+  },
+  "differ": [],
+  "off": {
+   "first_ask_s": 4.497,
+   "all": {
+    "n": 60,
+    "median_s": 2.563,
+    "p75_s": 3.524,
+    "p90_s": 5.191,
+    "max_s": 12.237,
+    "wall_s_median": 2.563,
+    "wall_s_p90": 5.133,
+    "total_s": 161.81,
+    "wikidata_out": 251,
+    "wikidata_pause_disk_s": 51.03,
+    "wikidata_pause_disk_per_call_s": 0.203,
+    "ms_per_token": {
+     "programs": 32.0,
+     "talk": 34.5
+    },
+    "verified": 11,
+    "correct": 0,
+    "WRONG": 0,
+    "refused": {
+     "entity_unresolved": 5,
+     "retrieval_exhausted": 7,
+     "ambiguous_relation": 1,
+     "plan_does_not_cover_question": 13,
+     "ambiguous_entity": 2,
+     "profile_empty": 1,
+     "ambiguous_hop": 2,
+     "class_mismatch": 1
+    },
+    "stages": {
+     "checks": {
+      "median_s": 0.0,
+      "p90_s": 0.0,
+      "share": 0.051,
+      "asks_with": 35,
+      "n_per_ask": 0.58
+     },
+     "decode:programs": {
+      "median_s": 0.0,
+      "p90_s": 2.717,
+      "share": 0.254,
+      "asks_with": 15,
+      "tokens_per_ask": 21.38,
+      "n_per_ask": 0.25
+     },
+     "decode:talk": {
+      "median_s": 0.0,
+      "p90_s": 1.058,
+      "share": 0.099,
+      "asks_with": 17,
+      "tokens_per_ask": 7.72,
+      "n_per_ask": 0.3
+     },
+     "emit": {
+      "median_s": 0.0,
+      "p90_s": 2.717,
+      "share": 0.254,
+      "asks_with": 15,
+      "n_per_ask": 0.25
+     },
+     "emit talk": {
+      "median_s": 0.0,
+      "p90_s": 1.058,
+      "share": 0.099,
+      "asks_with": 17,
+      "n_per_ask": 0.3
+     },
+     "gc": {
+      "median_s": 0.0,
+      "p90_s": 0.001,
+      "share": 0.0,
+      "asks_with": 33,
+      "n_per_ask": 1.4
+     },
+     "namesakes": {
+      "median_s": 0.0,
+      "p90_s": 0.0,
+      "share": 0.0,
+      "asks_with": 35,
+      "n_per_ask": 1.17
+     },
+     "paraphrase": {
+      "median_s": 0.0,
+      "p90_s": 1.058,
+      "share": 0.099,
+      "asks_with": 17,
+      "kept_per_ask": 0.27,
+      "n_per_ask": 0.28
+     },
+     "profile": {
+      "median_s": 0.0,
+      "p90_s": 4.279,
+      "share": 0.435,
+      "asks_with": 25,
+      "n_per_ask": 0.42
+     },
+     "talk text": {
+      "median_s": 0.0,
+      "p90_s": 0.0,
+      "share": 0.0,
+      "asks_with": 17,
+      "n_per_ask": 0.6
+     },
+     "total": {
+      "median_s": 2.563,
+      "p90_s": 5.191,
+      "share": 1.0,
+      "asks_with": 60
+     },
+     "unaccounted": {
+      "median_s": 0.0,
+      "p90_s": 0.001,
+      "share": 0.0,
+      "asks_with": 60
+     },
+     "vm": {
+      "median_s": 0.001,
+      "p90_s": 0.003,
+      "share": 0.0,
+      "asks_with": 31,
+      "n_per_ask": 1.55
+     },
+     "walk": {
+      "median_s": 0.008,
+      "p90_s": 2.805,
+      "share": 0.26,
+      "asks_with": 35,
+      "n_per_ask": 0.58
+     },
+     "wikidata": {
+      "median_s": 1.425,
+      "p90_s": 4.486,
+      "share": 0.637,
+      "asks_with": 34,
+      "fetched_per_ask": 4.18,
+      "n_per_ask": 4.52
+     },
+     "wikidata net": {
+      "median_s": 0.649,
+      "p90_s": 2.367,
+      "share": 0.322,
+      "asks_with": 34,
+      "n_per_ask": 4.18
+     }
+    }
+   },
+   "fresh": {
+    "n": 30,
+    "median_s": 3.05,
+    "p75_s": 4.267,
+    "p90_s": 5.191,
+    "max_s": 6.992,
+    "wall_s_median": 3.049,
+    "wall_s_p90": 5.191,
+    "total_s": 87.2,
+    "wikidata_out": 139,
+    "wikidata_pause_disk_s": 28.24,
+    "wikidata_pause_disk_per_call_s": 0.203,
+    "ms_per_token": {
+     "programs": 31.9,
+     "talk": 34.5
+    },
+    "verified": 0,
+    "correct": 0,
+    "WRONG": 0,
+    "refused": {
+     "entity_unresolved": 5,
+     "ambiguous_entity": 2,
+     "plan_does_not_cover_question": 5,
+     "profile_empty": 1
+    },
+    "stages": {
+     "checks": {
+      "median_s": 0.0,
+      "p90_s": 0.0,
+      "share": 0.0,
+      "asks_with": 5,
+      "n_per_ask": 0.17
+     },
+     "decode:programs": {
+      "median_s": 0.0,
+      "p90_s": 2.994,
+      "share": 0.19,
+      "asks_with": 5,
+      "tokens_per_ask": 17.3,
+      "n_per_ask": 0.17
+     },
+     "decode:talk": {
+      "median_s": 0.452,
+      "p90_s": 1.394,
+      "share": 0.183,
+      "asks_with": 17,
+      "tokens_per_ask": 15.43,
+      "n_per_ask": 0.6
+     },
+     "emit": {
+      "median_s": 0.0,
+      "p90_s": 2.994,
+      "share": 0.19,
+      "asks_with": 5,
+      "n_per_ask": 0.17
+     },
+     "emit talk": {
+      "median_s": 0.452,
+      "p90_s": 1.394,
+      "share": 0.183,
+      "asks_with": 17,
+      "n_per_ask": 0.6
+     },
+     "gc": {
+      "median_s": 0.0,
+      "p90_s": 0.0,
+      "share": 0.0,
+      "asks_with": 16,
+      "n_per_ask": 0.7
+     },
+     "namesakes": {
+      "median_s": 0.0,
+      "p90_s": 0.0,
+      "share": 0.0,
+      "asks_with": 5,
+      "n_per_ask": 0.33
+     },
+     "paraphrase": {
+      "median_s": 0.452,
+      "p90_s": 1.395,
+      "share": 0.183,
+      "asks_with": 17,
+      "kept_per_ask": 0.53,
+      "n_per_ask": 0.57
+     },
+     "profile": {
+      "median_s": 2.094,
+      "p90_s": 5.133,
+      "share": 0.806,
+      "asks_with": 25,
+      "n_per_ask": 0.83
+     },
+     "talk text": {
+      "median_s": 0.0,
+      "p90_s": 0.0,
+      "share": 0.0,
+      "asks_with": 17,
+      "n_per_ask": 1.2
+     },
+     "total": {
+      "median_s": 3.05,
+      "p90_s": 5.191,
+      "share": 1.0,
+      "asks_with": 30
+     },
+     "unaccounted": {
+      "median_s": 0.0,
+      "p90_s": 0.001,
+      "share": 0.0,
+      "asks_with": 30
+     },
+     "vm": {
+      "median_s": 0.001,
+      "p90_s": 0.003,
+      "share": 0.0,
+      "asks_with": 17,
+      "n_per_ask": 1.97
+     },
+     "walk": {
+      "median_s": 0.0,
+      "p90_s": 0.055,
+      "share": 0.004,
+      "asks_with": 5,
+      "n_per_ask": 0.17
+     },
+     "wikidata": {
+      "median_s": 1.462,
+      "p90_s": 4.495,
+      "share": 0.617,
+      "asks_with": 20,
+      "fetched_per_ask": 4.63,
+      "n_per_ask": 4.97
+     },
+     "wikidata net": {
+      "median_s": 0.728,
+      "p90_s": 2.058,
+      "share": 0.293,
+      "asks_with": 20,
+      "n_per_ask": 4.63
+     }
+    }
+   },
+   "gen3": {
+    "n": 30,
+    "median_s": 2.36,
+    "p75_s": 2.757,
+    "p90_s": 5.348,
+    "max_s": 12.237,
+    "wall_s_median": 2.359,
+    "wall_s_p90": 4.532,
+    "total_s": 74.6,
+    "wikidata_out": 112,
+    "wikidata_pause_disk_s": 22.79,
+    "wikidata_pause_disk_per_call_s": 0.203,
+    "ms_per_token": {
+     "programs": 32.1,
+     "talk": 0.0
+    },
+    "verified": 11,
+    "correct": 0,
+    "WRONG": 0,
+    "refused": {
+     "retrieval_exhausted": 7,
+     "ambiguous_relation": 1,
+     "plan_does_not_cover_question": 8,
+     "ambiguous_hop": 2,
+     "class_mismatch": 1
+    },
+    "stages": {
+     "checks": {
+      "median_s": 0.0,
+      "p90_s": 0.0,
+      "share": 0.111,
+      "asks_with": 30,
+      "n_per_ask": 1.0
+     },
+     "decode:programs": {
+      "median_s": 0.0,
+      "p90_s": 2.53,
+      "share": 0.329,
+      "asks_with": 10,
+      "tokens_per_ask": 25.47,
+      "n_per_ask": 0.33
+     },
+     "emit": {
+      "median_s": 0.0,
+      "p90_s": 2.53,
+      "share": 0.329,
+      "asks_with": 10,
+      "n_per_ask": 0.33
+     },
+     "gc": {
+      "median_s": 0.0,
+      "p90_s": 0.001,
+      "share": 0.0,
+      "asks_with": 17,
+      "n_per_ask": 2.1
+     },
+     "namesakes": {
+      "median_s": 0.0,
+      "p90_s": 0.0,
+      "share": 0.0,
+      "asks_with": 30,
+      "n_per_ask": 2.0
+     },
+     "total": {
+      "median_s": 2.36,
+      "p90_s": 5.348,
+      "share": 1.0,
+      "asks_with": 30
+     },
+     "unaccounted": {
+      "median_s": 0.0,
+      "p90_s": 0.001,
+      "share": 0.0,
+      "asks_with": 30
+     },
+     "vm": {
+      "median_s": 0.0,
+      "p90_s": 0.001,
+      "share": 0.0,
+      "asks_with": 14,
+      "n_per_ask": 1.13
+     },
+     "walk": {
+      "median_s": 0.064,
+      "p90_s": 4.501,
+      "share": 0.56,
+      "asks_with": 30,
+      "n_per_ask": 1.0
+     },
+     "wikidata": {
+      "median_s": 0.0,
+      "p90_s": 4.486,
+      "share": 0.661,
+      "asks_with": 14,
+      "fetched_per_ask": 3.73,
+      "n_per_ask": 4.07
+     },
+     "wikidata net": {
+      "median_s": 0.0,
+      "p90_s": 2.857,
+      "share": 0.356,
+      "asks_with": 14,
+      "n_per_ask": 3.73
+     }
+    }
+   }
+  },
+  "on": {
+   "first_ask_s": 2.055,
+   "all": {
+    "n": 60,
+    "median_s": 1.473,
+    "p75_s": 2.408,
+    "p90_s": 3.136,
+    "max_s": 5.548,
+    "wall_s_median": 1.472,
+    "wall_s_p90": 3.055,
+    "total_s": 100.32,
+    "wikidata_out": 213,
+    "wikidata_pause_disk_s": 5.27,
+    "wikidata_pause_disk_per_call_s": 0.025,
+    "ms_per_token": {
+     "programs": 32.0,
+     "talk": 34.7
+    },
+    "verified": 11,
+    "correct": 0,
+    "WRONG": 0,
+    "refused": {
+     "entity_unresolved": 5,
+     "retrieval_exhausted": 7,
+     "ambiguous_relation": 1,
+     "plan_does_not_cover_question": 13,
+     "ambiguous_entity": 2,
+     "profile_empty": 1,
+     "ambiguous_hop": 2,
+     "class_mismatch": 1
+    },
+    "stages": {
+     "checks": {
+      "median_s": 0.0,
+      "p90_s": 0.0,
+      "share": 0.039,
+      "asks_with": 35,
+      "n_per_ask": 0.58
+     },
+     "decode:programs": {
+      "median_s": 0.0,
+      "p90_s": 2.692,
+      "share": 0.409,
+      "asks_with": 15,
+      "tokens_per_ask": 21.38,
+      "n_per_ask": 0.25
+     },
+     "decode:talk": {
+      "median_s": 0.0,
+      "p90_s": 1.035,
+      "share": 0.16,
+      "asks_with": 17,
+      "tokens_per_ask": 7.72,
+      "n_per_ask": 0.3
+     },
+     "emit": {
+      "median_s": 0.0,
+      "p90_s": 2.692,
+      "share": 0.41,
+      "asks_with": 15,
+      "n_per_ask": 0.25
+     },
+     "emit talk": {
+      "median_s": 0.0,
+      "p90_s": 1.035,
+      "share": 0.16,
+      "asks_with": 17,
+      "n_per_ask": 0.3
+     },
+     "gc": {
+      "median_s": 0.0,
+      "p90_s": 0.001,
+      "share": 0.0,
+      "asks_with": 37,
+      "n_per_ask": 1.78
+     },
+     "namesakes": {
+      "median_s": 0.0,
+      "p90_s": 0.0,
+      "share": 0.0,
+      "asks_with": 35,
+      "n_per_ask": 1.17
+     },
+     "paraphrase": {
+      "median_s": 0.0,
+      "p90_s": 1.035,
+      "share": 0.16,
+      "asks_with": 17,
+      "kept_per_ask": 0.27,
+      "n_per_ask": 0.28
+     },
+     "profile": {
+      "median_s": 0.0,
+      "p90_s": 2.191,
+      "share": 0.39,
+      "asks_with": 25,
+      "n_per_ask": 0.42
+     },
+     "talk text": {
+      "median_s": 0.0,
+      "p90_s": 0.0,
+      "share": 0.0,
+      "asks_with": 17,
+      "n_per_ask": 0.6
+     },
+     "total": {
+      "median_s": 1.473,
+      "p90_s": 3.136,
+      "share": 1.0,
+      "asks_with": 60
+     },
+     "unaccounted": {
+      "median_s": 0.0,
+      "p90_s": 0.001,
+      "share": 0.0,
+      "asks_with": 60
+     },
+     "vm": {
+      "median_s": 0.001,
+      "p90_s": 0.003,
+      "share": 0.001,
+      "asks_with": 31,
+      "n_per_ask": 1.55
+     },
+     "walk": {
+      "median_s": 0.008,
+      "p90_s": 1.323,
+      "share": 0.161,
+      "asks_with": 35,
+      "n_per_ask": 0.58
+     },
+     "wikidata": {
+      "median_s": 0.456,
+      "p90_s": 1.738,
+      "share": 0.412,
+      "asks_with": 34,
+      "fetched_per_ask": 3.55,
+      "n_per_ask": 4.53
+     },
+     "wikidata net": {
+      "median_s": 0.421,
+      "p90_s": 1.713,
+      "share": 0.359,
+      "asks_with": 34,
+      "n_per_ask": 3.18
+     }
+    }
+   },
+   "fresh": {
+    "n": 30,
+    "median_s": 1.908,
+    "p75_s": 2.688,
+    "p90_s": 3.153,
+    "max_s": 5.198,
+    "wall_s_median": 1.908,
+    "wall_s_p90": 3.153,
+    "total_s": 55.97,
+    "wikidata_out": 115,
+    "wikidata_pause_disk_s": 0.69,
+    "wikidata_pause_disk_per_call_s": 0.006,
+    "ms_per_token": {
+     "programs": 31.8,
+     "talk": 34.7
+    },
+    "verified": 0,
+    "correct": 0,
+    "WRONG": 0,
+    "refused": {
+     "entity_unresolved": 5,
+     "ambiguous_entity": 2,
+     "plan_does_not_cover_question": 5,
+     "profile_empty": 1
+    },
+    "stages": {
+     "checks": {
+      "median_s": 0.0,
+      "p90_s": 0.0,
+      "share": 0.0,
+      "asks_with": 5,
+      "n_per_ask": 0.17
+     },
+     "decode:programs": {
+      "median_s": 0.0,
+      "p90_s": 2.996,
+      "share": 0.295,
+      "asks_with": 5,
+      "tokens_per_ask": 17.3,
+      "n_per_ask": 0.17
+     },
+     "decode:talk": {
+      "median_s": 0.531,
+      "p90_s": 1.448,
+      "share": 0.287,
+      "asks_with": 17,
+      "tokens_per_ask": 15.43,
+      "n_per_ask": 0.6
+     },
+     "emit": {
+      "median_s": 0.0,
+      "p90_s": 2.997,
+      "share": 0.295,
+      "asks_with": 5,
+      "n_per_ask": 0.17
+     },
+     "emit talk": {
+      "median_s": 0.531,
+      "p90_s": 1.449,
+      "share": 0.287,
+      "asks_with": 17,
+      "n_per_ask": 0.6
+     },
+     "gc": {
+      "median_s": 0.0,
+      "p90_s": 0.0,
+      "share": 0.0,
+      "asks_with": 18,
+      "n_per_ask": 1.2
+     },
+     "namesakes": {
+      "median_s": 0.0,
+      "p90_s": 0.0,
+      "share": 0.0,
+      "asks_with": 5,
+      "n_per_ask": 0.33
+     },
+     "paraphrase": {
+      "median_s": 0.531,
+      "p90_s": 1.449,
+      "share": 0.287,
+      "asks_with": 17,
+      "kept_per_ask": 0.53,
+      "n_per_ask": 0.57
+     },
+     "profile": {
+      "median_s": 1.237,
+      "p90_s": 2.686,
+      "share": 0.699,
+      "asks_with": 25,
+      "n_per_ask": 0.83
+     },
+     "talk text": {
+      "median_s": 0.0,
+      "p90_s": 0.0,
+      "share": 0.0,
+      "asks_with": 17,
+      "n_per_ask": 1.2
+     },
+     "total": {
+      "median_s": 1.908,
+      "p90_s": 3.153,
+      "share": 1.0,
+      "asks_with": 30
+     },
+     "unaccounted": {
+      "median_s": 0.001,
+      "p90_s": 0.001,
+      "share": 0.0,
+      "asks_with": 30
+     },
+     "vm": {
+      "median_s": 0.001,
+      "p90_s": 0.004,
+      "share": 0.001,
+      "asks_with": 17,
+      "n_per_ask": 1.97
+     },
+     "walk": {
+      "median_s": 0.0,
+      "p90_s": 0.056,
+      "share": 0.006,
+      "asks_with": 5,
+      "n_per_ask": 0.17
+     },
+     "wikidata": {
+      "median_s": 0.625,
+      "p90_s": 2.034,
+      "share": 0.399,
+      "asks_with": 20,
+      "fetched_per_ask": 3.83,
+      "n_per_ask": 5.23
+     },
+     "wikidata net": {
+      "median_s": 0.592,
+      "p90_s": 1.999,
+      "share": 0.386,
+      "asks_with": 20,
+      "n_per_ask": 3.77
+     }
+    }
+   },
+   "gen3": {
+    "n": 30,
+    "median_s": 1.324,
+    "p75_s": 2.333,
+    "p90_s": 3.054,
+    "max_s": 5.548,
+    "wall_s_median": 1.324,
+    "wall_s_p90": 2.825,
+    "total_s": 44.35,
+    "wikidata_out": 98,
+    "wikidata_pause_disk_s": 4.57,
+    "wikidata_pause_disk_per_call_s": 0.047,
+    "ms_per_token": {
+     "programs": 32.2,
+     "talk": 0.0
+    },
+    "verified": 11,
+    "correct": 0,
+    "WRONG": 0,
+    "refused": {
+     "retrieval_exhausted": 7,
+     "ambiguous_relation": 1,
+     "plan_does_not_cover_question": 8,
+     "ambiguous_hop": 2,
+     "class_mismatch": 1
+    },
+    "stages": {
+     "checks": {
+      "median_s": 0.0,
+      "p90_s": 0.0,
+      "share": 0.089,
+      "asks_with": 30,
+      "n_per_ask": 1.0
+     },
+     "decode:programs": {
+      "median_s": 0.0,
+      "p90_s": 2.571,
+      "share": 0.554,
+      "asks_with": 10,
+      "tokens_per_ask": 25.47,
+      "n_per_ask": 0.33
+     },
+     "emit": {
+      "median_s": 0.0,
+      "p90_s": 2.571,
+      "share": 0.554,
+      "asks_with": 10,
+      "n_per_ask": 0.33
+     },
+     "gc": {
+      "median_s": 0.0,
+      "p90_s": 0.001,
+      "share": 0.0,
+      "asks_with": 19,
+      "n_per_ask": 2.37
+     },
+     "namesakes": {
+      "median_s": 0.0,
+      "p90_s": 0.0,
+      "share": 0.0,
+      "asks_with": 30,
+      "n_per_ask": 2.0
+     },
+     "total": {
+      "median_s": 1.324,
+      "p90_s": 3.054,
+      "share": 1.0,
+      "asks_with": 30
+     },
+     "unaccounted": {
+      "median_s": 0.0,
+      "p90_s": 0.001,
+      "share": 0.0,
+      "asks_with": 30
+     },
+     "vm": {
+      "median_s": 0.0,
+      "p90_s": 0.002,
+      "share": 0.0,
+      "asks_with": 14,
+      "n_per_ask": 1.13
+     },
+     "walk": {
+      "median_s": 0.06,
+      "p90_s": 1.616,
+      "share": 0.357,
+      "asks_with": 30,
+      "n_per_ask": 1.0
+     },
+     "wikidata": {
+      "median_s": 0.0,
+      "p90_s": 1.547,
+      "share": 0.428,
+      "asks_with": 14,
+      "fetched_per_ask": 3.27,
+      "n_per_ask": 3.83
+     },
+     "wikidata net": {
+      "median_s": 0.0,
+      "p90_s": 1.291,
+      "share": 0.325,
+      "asks_with": 14,
+      "n_per_ask": 2.6
+     }
+    }
+   }
+  }
  }
 }
