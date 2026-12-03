@@ -147,6 +147,14 @@ class CubbyBrain(BrainRoute):
 
     def turn(self, user_text: str, feedback: str | None = None, route: dict | None = None,
              sensed: bool = False) -> dict:
+        from .reasoning import stage_times               # order 0092 (CB_STAGE_TIMES=1): the turn's stages on its
+        with stage_times.clock(self, chat=True) as times:    # record; off: None, nothing wrapped
+            rec = self._turn(user_text, feedback, route, sensed)
+            if times is not None:
+                rec["times"] = stage_times.rounded(times)
+        return rec
+
+    def _turn(self, user_text: str, feedback: str | None, route: dict | None, sensed: bool) -> dict:
         if not sensed:
             self.sense(user_text)
         lang = guess_lang(user_text)

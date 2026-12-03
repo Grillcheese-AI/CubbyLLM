@@ -14,7 +14,9 @@ Stages (a stage holds the ones run inside it):
   ``CB_WD_PARALLEL=1`` the calls sent together count as one stretch (``together``: how many), network and all;
 - ``web``: the web behind Wikidata; ``web reader``: the local model reading a page;
 - ``namesakes``: which item a shared name is, after the walk; ``checks``: the tense, "as of" and hedge checks;
-- ``talk text``: the talk seat's prompt and answer text around its decode; ``gc``: the collector's passes (``full``).
+- ``talk text``: the talk seat's prompt and answer text around its decode; ``gc``: the collector's passes (``full``);
+  ``first token:<role>``: a decode's prompt read and first step (grilly2's streamer, passed only while a clock runs).
+A chat turn (``CubbyBrain.turn``, ``clock(brain, chat=True)``): see ``mount_chat``.
 ``total``: the whole ask on this clock (the record's ``wall_s`` is taken before the namesake pick and the checks, so
 it leaves them out); ``unaccounted``: the total less its top stages (emit, profile, walk, namesakes, checks), each counted once:
 a top stage run inside another (the re-walk the "as of" check asks for) is timed under its name, not summed again.
@@ -35,7 +37,7 @@ from ..core.protocols import Wiring
 
 __wiring__ = Wiring.WIRED
 
-TOP = ("emit", "profile", "walk", "namesakes", "checks")
+TOP = ("emit", "profile", "walk", "namesakes", "checks", "mood", "route", "candidates", "mediate")
 _local = threading.local()
 
 
@@ -139,9 +141,7 @@ def mount(loop) -> None:
     if getattr(loop, "_stage_times", False):
         return
     loop._stage_times = True
-    for trunk in _trunks(loop.emitter):
-        trunk.generate = timed(lambda a, k: f"decode:{a[0] if a else k.get('role')}", trunk.generate,
-                               lambda out, a, k: {"tokens": sum(len(r) for r in out or [])})
+    _decodes(loop.emitter)
     loop.emitter.emit = timed(lambda a, k: "emit talk" if (k.get("context") or {}) and isinstance(k.get("context"), dict)
                               and k["context"].get("role") == "talk" else "emit", loop.emitter.emit)
     loop.profile = timed("profile", loop.profile)
@@ -169,6 +169,68 @@ def mount(loop) -> None:
     _gc()
 
 
+class _First:
+    """grilly2's streamer, reading only when the first new token comes: the prompt is its first ``put``."""
+
+    def __init__(self) -> None:
+        self.t0, self.puts, self.first = time.perf_counter(), 0, None
+
+    def put(self, _ids) -> None:
+        self.puts += 1
+        if self.puts == 2:
+            self.first = time.perf_counter() - self.t0
+
+    def end(self) -> None:
+        pass
+
+
+def _decodes(emitter) -> None:
+    """Each trunk's decodes: ``decode:<role>`` (``tokens``, ``rows``) and ``first token:<role>`` (the prompt read and
+    the first step, through grilly2's streamer, handed in only while a clock runs)."""
+    for trunk in _trunks(emitter):
+        gen = trunk.generate
+        if getattr(gen, "__stage__", None):
+            continue
+
+        def generate(role, rows, *a, _gen=gen, **k):
+            if _cur() is None or "streamer" in k:
+                return _gen(role, rows, *a, **k)
+            first, t, out = _First(), time.perf_counter(), None
+            try:
+                out = _gen(role, rows, *a, streamer=first, **k)
+                return out
+            finally:
+                add(f"decode:{role}", time.perf_counter() - t, tokens=sum(len(r) for r in out or []), rows=len(rows))
+                if first.first is not None:
+                    add(f"first token:{role}", first.first)
+        generate.__stage__ = "decode"
+        trunk.generate = generate
+
+
+def mount_chat(brain) -> None:
+    """A chat turn's parts (``CubbyBrain.turn``): ``mood`` (the appraisal and the hormones), ``route``, ``candidates``
+    (the prompt, the draws and their guards), ``mediate`` (the VM's say and the choice); inside them ``prompt`` (the
+    system, the history, the talk context), ``talk text``, ``decode:talk`` and ``first token:talk``, ``guards``."""
+    if getattr(brain, "_stage_times_chat", False):
+        return
+    brain._stage_times_chat = True
+    chat = brain.chat
+    brain.sense = timed("mood", brain.sense)
+    brain.route = timed("route", brain.route)
+    chat.candidates = timed("candidates", chat.candidates)
+    chat.mediate = timed("mediate", chat.mediate)
+    chat._guard = timed("guards", chat._guard)
+    chat.with_history = timed("prompt", chat.with_history)
+    chat.talk_context = timed("prompt", chat.talk_context)
+    from ..speech import chat as chat_mod
+    chat_mod.identity_system = timed("prompt", chat_mod.identity_system)
+    from ..emit import talk
+    talk.talk_prompt = timed("talk text", talk.talk_prompt)
+    talk.talk_answer = timed("talk text", talk.talk_answer)
+    _decodes(getattr(chat, "emitter", None))
+    _gc()
+
+
 def _gc() -> None:
     """The garbage collector's passes inside an ask, as the stage ``gc`` (``full``: the generation-2 ones)."""
     import gc
@@ -188,14 +250,15 @@ def _gc() -> None:
 
 
 @contextlib.contextmanager
-def clock(loop):
+def clock(loop, chat: bool = False):
     """One ask's clock on this thread: yields the times dict to fill (None when the flag is off: nothing wrapped).
-    `loop` None: the clock alone, nothing mounted (a bench timing its own parts)."""
+    `loop` None: the clock alone, nothing mounted (a bench timing its own parts); `chat`: `loop` is a brain, and its
+    chat turn is what is timed."""
     if not on():
         yield None
         return
     if loop is not None:
-        mount(loop)
+        mount_chat(loop) if chat else mount(loop)
     old = _cur(), getattr(_local, "in_top", False)
     _local.times, _local.in_top = {"_t0": time.perf_counter()}, False
     try:
