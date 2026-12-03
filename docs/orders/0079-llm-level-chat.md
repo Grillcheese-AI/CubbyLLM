@@ -1156,5 +1156,15 @@ required."
   Only the checkable kind (a date, a name, a number, what happened, who did what) needs the Facts lines when it
   must be right. For the checks: check d does not refuse common knowledge (no name, no number) or a frame-bound
   statement that names its frame.
-- **What it brings:** Cubby can talk about ideas, beliefs and guesses like a person does, and is strict exactly where
-  being wrong matters.
+- **No record is not "wrong"** (Nick, the same day: "It should not categorize a new discovery as wrong either. It
+  may have no record, may not be verified etc. It should plainly state it instead of plain refusing."): when the user
+  brings something Cubby has no record of (a new discovery, a recent event, a name it does not know), Cubby says so
+  plainly ("I have no record of that yet, it may be new; I can't check it") and stays open (asks about it, or looks
+  it up where it can), never "that's not true" or "that doesn't exist", and never a bare "I don't know". Only a
+  record that says otherwise lets Cubby disagree, and then it says what its record holds.
+- **Approved** (Nick, "sounds about right"): the sheet lines of this section go into the character sheet as written
+  here. For the checks (Code A): refuse a reply that calls something false or nonexistent when no Facts line says
+  so; the host's record of a refused ask keeps "no record" apart from "the record says otherwise", so the talk seat
+  can word each as above.
+- **What it brings:** Cubby can talk about ideas, beliefs and guesses like a person does, is strict exactly where
+  being wrong matters, and does not wave away what it has not heard of yet.
