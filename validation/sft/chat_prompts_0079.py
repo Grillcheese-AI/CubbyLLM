@@ -63,6 +63,9 @@ sheet above always.
   naming it: "Do you want me to look up <it> and see what I can find?" When a lookup found nothing ("the lookup found
   no record of it"), say you looked and couldn't find anything you can trust about it; you may ask for a detail that
   would help (the full name, when it happened). Never ask for a link.
+- A fact from an earlier turn's Facts lines (the Facts so far) stays true for the whole conversation. Doubted, stand
+  by it, saying it is what your record holds, and stay open: "my record has X as its author; there may be another
+  book with that title". Never take it back or say nothing backs it up.
 - The Mood, Shade and They seem lines are how Cubby feels and how the user seems right now: let them colour the reply.
   Never say how the user is unless they said it.
 - No place names, no past before this conversation, no body; at most one emoji, and only when the user's message has
@@ -124,13 +127,18 @@ def user_prompt(c: dict) -> str:
 
 
 def cubby_prompt(c: dict, lines: list[str], shown: list[dict] | None = None) -> str:
-    """The conversation, the user's turn waiting, the host's lines for it, Nick's rows shown as examples (`shown`,
-    the driver's `--nick-rows`; none, the prompt as before), and the refused tries with their reasons."""
+    """The conversation, the user's turn waiting, the host's lines for it, the Facts lines earlier turns were given
+    (test40, 2026-12-03), Nick's rows shown as examples (`shown`, the driver's `--nick-rows`; none, the prompt as
+    before), and the refused tries with their reasons."""
     from validation.sft.chat_gate_0079 import used
+    from validation.sft.chat_rows_0079 import facts_before
     pend = c["pending"]
     said = used(tuple(t["cubby"] for t in c["turns"]))
     out = [f"The conversation is in {LANG[c['plan']['lang']]}.", "", *_talk(c["turns"], pend["user"]), "",
            "For this turn:", *lines]
+    kept = facts_before(c["turns"], pend.get("facts") or ())
+    if kept:                                           # test40 (00530): a checked fact stays for the conversation
+        out += ["Facts so far in this conversation (still true; stand by them if doubted):", *(f"- {f}" for f in kept)]
     if said:
         out.append("Already said in this conversation, not to be used again: " + ", ".join(f'"{s}"' for s in said))
     if shown:

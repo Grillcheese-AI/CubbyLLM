@@ -164,7 +164,12 @@ class ChatState:
                 u1, a1 = str(prev.get("user") or "").strip(), str(prev.get("reply") or "").strip()
                 if u1 and a1:
                     turns += [("user", u1), ("assistant", a1)]
-        return {"turns": turns + [("user", user_text)]}
+        out = {"turns": turns + [("user", user_text)]}
+        from ..emit import talk_format                   # 0079 (test40): under the second shape, the facts earlier turns
+        kept = getattr(self, "facts_kept", None)         # spoke stay for the conversation (`CubbyBrain.turn` keeps them)
+        if talk_format.on() and kept:
+            out["facts_before"] = list(kept)
+        return out
 
     def with_history(self, user_text: str) -> str:
         """The prompt for this turn: the previous spoken exchange(s) inline (v9 multi-turn shape), or the bare

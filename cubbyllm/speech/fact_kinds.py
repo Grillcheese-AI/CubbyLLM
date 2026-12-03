@@ -166,13 +166,16 @@ _OTHERWISE_REASONS = frozenset({"time_mismatch"})      # the record holds the fa
 
 
 def record_kind(rec: dict) -> str:
-    """'verified', 'clarify' (more than one by that name), 'contested' (the record holds two values),
-    'otherwise' (the record holds it otherwise: another time) or 'none' (no record of what was asked)."""
+    """'verified', 'clarify' (more than one by that name), 'profile' (what the record holds about the subject: "What
+    is Winter Journey?" walks its author; test40, 2026-12-03, where it was read as none), 'contested' (the record
+    holds two values), 'otherwise' (the record holds it otherwise: another time) or 'none' (no record of it)."""
     if rec.get("verified"):
         return "verified"
     if rec.get("clarify"):
         return "clarify"
     reason = str(rec.get("reason") or "")
+    if reason == "profile" and rec.get("profile") and rec.get("trace"):
+        return "profile"
     if reason == "contested":
         return "contested"
     return "otherwise" if reason in _OTHERWISE_REASONS else "none"

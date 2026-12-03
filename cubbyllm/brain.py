@@ -178,6 +178,7 @@ class CubbyBrain(BrainRoute):
             offered = ([task["vm_answer"], dont_know] if task["speak_ok"] else [dont_know])
             rec = self.chat.mediate(user_text, offered, rejected=[], feedback=feedback)
             rec.update({"kind": "task", "task": task})
+            self._keep_facts(task, rec)
         else:                                            # a mounted plugin cortex
             res = self.cortices[cortex].handle(user_text) or {}
             raw = [c for c in res.get("offered", []) if c and voice_ok(c, self.facts)]
@@ -208,6 +209,20 @@ class CubbyBrain(BrainRoute):
             except Exception as e:                       # a plugin must not kill the turn
                 rec.setdefault("plugin_errors", []).append(f"{getattr(obs, 'name', obs)}: {e}")
         return rec
+
+    def _keep_facts(self, task: dict, rec: dict) -> None:
+        """Under the talk seat's second shape (``CB_TALK_FORMAT=2``, order 0079, test40's 00530), the facts a spoken
+        answer stood on stay for the conversation: the talk context renders them as ``Facts so far``, so a turn that
+        doubts one still sees it. Off: nothing is kept."""
+        from .emit import talk_format
+        if not (talk_format.on() and task.get("speak_ok")) or rec.get("reply") != task.get("vm_answer"):
+            return
+        from .reasoning.planner import normalize, parse_fact
+        kept = self.chat.__dict__.setdefault("facts_kept", [])
+        for f in task.get("facts") or ():
+            t = parse_fact(f)
+            if t is not None and normalize(t.obj) == normalize(task["vm_answer"]) and f not in kept:
+                kept.append(f)
 
     # back-compat for the selftest and tests
     def task_answer(self, question: str) -> dict:

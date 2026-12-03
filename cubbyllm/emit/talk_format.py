@@ -13,6 +13,10 @@ Both are off by default; off, `talk.talk_prompt` and `talk.talk_answer` are what
   emoji keeps none; otherwise it keeps its first and drops the rest, until a seat trained on the character sheet of
   2026-11-28 lands ("only when the user uses one in that turn; at most one").
 
+A context's `facts_before` (the Facts lines earlier turns were given; Cowork, 2026-12-03, from the second API test:
+a checked fact was disowned a turn later when the turn that doubted it had none) renders as ``Facts so far:`` above
+``Facts:``; a context without it renders as before.
+
 `render` is the one function for serving and for every talk row of the final mix: `parse_v1` reads a row in today's
 shape back into the context `render` takes (`validation/sft/talk_format2_0079.py` converts the mix with the two).
 
@@ -129,6 +133,8 @@ def render(prompt: str, context=None) -> str:
     for key, label in _HEADS:
         if ctx.get(key) is not None:
             lines.append(f"{label} {_value(key, ctx[key])}")
+    if ctx.get("facts_before"):                          # 0079 (test40): earlier turns' facts stay for the conversation
+        lines += ["Facts so far:"] + [_fact(f) for f in ctx["facts_before"]]
     if ctx.get("facts"):
         lines += ["Facts:"] + [_fact(f) for f in ctx["facts"]]
     turns = ctx.get("turns")

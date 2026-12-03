@@ -114,7 +114,7 @@ DISCLAIM = re.compile(r"\b(?:as an? (?:ai|model|language model|program|machine)|
 BODY = re.compile(r"\bmy (?:wife|husband|kids?|children|son|daughter|mom|mother|dad|father|parents|family|brother|"
                   r"sister|dog|cat|house|apartment|hometown|childhood|body)\b|\bwhen i was (?:a kid|young|little|growing up)\b|"
                   r"\bmon (?:mari|fils|père|chien|chat|enfance|appart)\b|\bma (?:femme|fille|mère|famille|maison)\b", re.I)
-_FEEL = {"glad": ("joy", 1), "content": ("joy", 1), "calm": ("joy", 1), "happy": ("joy", 4), "thrilled": ("joy", 8),
+_FEEL = {"glad": ("joy", 1), "content": ("joy", 1), "calm": ("joy", 0), "happy": ("joy", 4), "thrilled": ("joy", 8),
          "delighted": ("joy", 8), "overjoyed": ("joy", 8), "excited": ("anticipation", 4), "curious": ("anticipation", 1),
          "eager": ("anticipation", 4), "sad": ("sadness", 4), "down": ("sadness", 4), "heartbroken": ("sadness", 8),
          "upset": ("sadness", 4), "angry": ("anger", 4), "mad": ("anger", 4), "annoyed": ("anger", 1),
@@ -211,7 +211,7 @@ def gate(reply: str, user_text: str, context: list[str], sc: dict, asked_about_c
     """Why the host would not speak it, or None. `needs_fact` reaches check d (`CB_FACT_KINDS`, 0079, 2026-12-03)."""
     if not reply.strip():
         return "empty"
-    if chat_checks.loops(reply):
+    if chat_checks.loops(reply, refrain=True):
         return "g: loop"
     if chat_checks.abilities(reply):
         return "h: ability"
@@ -227,7 +227,7 @@ def gate(reply: str, user_text: str, context: list[str], sc: dict, asked_about_c
             continue                                                     # "No pet for me, I'm afraid": regret
         petal, need = _FEEL[m.group("w").lower()]
         if m.group("mod") and m.group("mod").strip().lower() in ("a bit", "a little", "un peu", "kind of"):
-            need = 1
+            need = min(need, 1)
         if sc[petal] < need:
             return f"feeling not backed: {m.group(0)} ({petal} {sc[petal]:+d})"
     if BODY.search(reply):

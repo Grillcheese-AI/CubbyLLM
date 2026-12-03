@@ -1343,3 +1343,43 @@ Numbers: `validation/logs/chat_0079_nick_cards_2026-12-03.json`. No API call mad
 - **Found and fixed (CB_ASK_COMMANDS):** "Have you heard of X?", "Que sais-tu sur X ?", "Tu connais X ?", "Tu as
   entendu parler de X ?" went "about Cubby himself" or to chat; with a name in what is asked after, a lookup of "What
   is X?" ("C'est quoi X ?"). "Have you heard of me?" and "tu connais la cuisine thaï ?" stay as they were.
+
+### Code A: test40's three fixes (2026-12-03)
+Cowork's note of 2026-12-03 ("three fixes before the 480"). The new checks were run over every drafted reply and
+refused try (535 conversations, 5,334 turns, 5,739 replies and tries): `validation/logs/chat_0079_test40_fixes_2026-12-03.json`.
+No API call made; the work folder was only read.
+1. **Facts stay for the conversation.**
+   - Cubby's prompt lists the Facts lines earlier turns were given, under "Facts so far in this conversation (still
+     true; stand by them if doubted)", and Cubby's rules have a line: doubted, stand by it as what the record holds
+     and stay open ("my record has X as its author; there may be another book with that title"), never take it back.
+   - The rows: `talk_format.render` takes `facts_before` (``Facts so far:`` above ``Facts:``; a context without it
+     renders as before), and the merge renders every row with it. At serving, under ``CB_TALK_FORMAT=2`` only,
+     `CubbyBrain` keeps the facts a spoken answer stood on (those whose object is the VM's answer) and
+     `ChatState.talk_context` hands them on; off, nothing is kept.
+   - A reply that disowns a fact an earlier turn's Facts lines gave is refused (`chat_gate_0079.disowns`, a `d:`
+     reason, so it cuts after its tries; run at drafting and at the merge): a retreat ("nothing ... backs", "don't
+     lean on", "I may be wrong", "can't vouch for", "je me suis trompé", ...) in a sentence that names the fact's
+     subject or points back at it ("that author", "what I said"). Over the drafted replies it finds 00530 only; a first
+     version also caught 00526 ("I can't vouch for it the way a reader could", about the book's story) through "the"
+     in the title, now left out.
+   - The lookup: "What is Winter Journey?" walks "Nobuyoshi Araki is the author of Winter Journey" and the loop says
+     `profile` (not verified), which handed over nothing. `fact_kinds.record_kind` now names it `profile` (under
+     `CB_FACT_KINDS`, where `AskLoop` reads it), and the step tool hands a profile's walked facts over as Facts lines
+     (`chat_step_0079.handed`). 3 drafted turns had a profile answer and got none.
+2. **Mood wording and style.**
+   - "I'm calm" needs joy 0 (it was 1; 00527's cut). "Quiet" and "steady" were never checked. "A bit / a little" asks
+     at most 1, no longer exactly 1.
+   - A scale spoken is refused ("Joy is at zero", "My trust sits at +2", "Ma joie est à zéro"; a late check, so the
+     merge holds a drafted one): one refused try in 00527.
+   - A style check never cuts: after its tries the reply is held (stays in the conversation, gives no row) and the
+     conversation goes on. Cut only on `d:` (a fact, a self claim, a disowned fact), `h:`, a body or family, a past
+     it cannot see, a place or the persona (what the user has not said), and an empty reply (`chat_conv_0079.CUTS`).
+     Of the run's 6 cut conversations, 4 would be held now (2 repeated phrase, g, "I'm calm"); 00424 (persona) and
+     00538 (h) stay cut. I counted a place and the persona as facts about the user: say if they should hold instead.
+3. **g and a refrain:** with ``CB_CHAT_REFRAIN=1`` (off by default; serving's g unchanged), a quoted span and one word
+   said three times with no fourth ("swish, swish, swish", "no, no, no") are a refrain; four times, or a run of two
+   words or more three times, is still a loop. The drafting gate turns it on. Over the drafted replies it passes
+   00523's refrain and 00099's "Up, up, up" and "Shh shh shh" (refused tries).
+- Tests: `tests/validation/test_chat_test40_fixes_0079.py` (27); two older step tests now cut on a body claim and
+  hold an unstated mood.
+- Not run: `regate` over the work folder (it would hold the 4 and reopen them; Cowork's call).
