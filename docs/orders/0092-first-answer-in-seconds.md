@@ -1,5 +1,5 @@
 # 0092 - A first answer in seconds: the Wikidata lookups batched and in parallel, the seats warmed at boot, and each step's time on the record
-status: open (Code B, first: Nick, 2026-12-03, "we also need to speed up serving the model locally"; it does not wait on 0087's read)
+status: in progress (Code B, 2026-12-03; first: Nick, 2026-12-03, "we also need to speed up serving the model locally"; it does not wait on 0087's read)
 written: 2026-11-27 by Cowork · approved: 2026-11-27 by Nick ("yes") · hypothesis: none (serving speed)
 
 ## Why
