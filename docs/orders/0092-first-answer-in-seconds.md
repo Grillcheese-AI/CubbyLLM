@@ -106,3 +106,21 @@ Added to the acceptance:
 - **Files:**
 - **Tests:**
 - **Measured:** <against each acceptance line>
+- **Step 1, the stage times (2026-12-03, before any change):** `CB_STAGE_TIMES=1` puts `times` on each ask record
+  (`cubbyllm/reasoning/stage_times.py`; off: nothing wrapped, no `times`). One boot of the preset on the home card
+  (30.5 s; the web off as served: auto, no search key), its own empty Wikidata cache, the served brain up and idle
+  beside it; 60 asks (30 fresh, 30 gen-3), once each ([log](../../validation/logs/exp_0092_serving_2026-12-03.json)):
+  - **Time:** median 2.6 s, p90 5.3 s, longest 12.4 s; the fresh 30: median 3.2 s, p90 5.7 s; the first ask 4.8 s
+    (12 Wikidata calls, no decode). Below Cowork's served numbers (3.9 / 22.6 s): one question at a time, no web.
+  - **Wikidata is 59% of all time** (103 of 174 s): the network 51.5 s, and **the 0.2 s pause after each call
+    51.2 s** (0.204 s a call, 251 calls out, 4.2 an ask, one after another). Step 2 targets both.
+  - **The programs seat:** 15 decodes, 85 tokens each, 33 ms a token with the prefill: 24% of the time. **The talk
+    seat:** 18 paraphrases, 26 tokens each, 36 ms a token: 10%; but **its first use cost 10.7 s outside the decode**
+    (Clara Bow, the third ask: 11.2 s in the talk seat, 0.56 s of it decoding). Step 3's warm-up is for that.
+  - The walk without a fetch, the VM (1 ms), the namesake pick and the slot work: under 1% together.
+  - **Found: the record's `wall_s` is taken before the namesake pick and the checks**, so it leaves them out. Milton
+    Friedman: `wall_s` 4.1 s, the ask 12.4 s (the "as of" check re-walked the source for 8.3 s). The times now carry
+    `total` (the whole ask) and the read reports both; `wall_s` itself is unchanged (the gate names it).
+  - Seen, not 0092's: a bare "what is X?" profile picks an item that is not X's main sense ("Sluice": a human;
+    "Manu Chao": a song; "Lily of the Valley": a video game). The one WRONG by the match rule is Leo Slezak's death
+    place: "Rottach-Egern" against gold "Egern am Tegernsee" (Egern is part of Rottach-Egern): the gold's grain.

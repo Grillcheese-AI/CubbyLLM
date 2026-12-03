@@ -1,0 +1,178 @@
+"""stage_times -- where an ask's time goes, on its record (order 0092, step 1; ``CB_STAGE_TIMES=1``). Off, nothing is
+wrapped and the record is unchanged; on, the loop's own parts are wrapped once, on its first ask, and each ask
+record gets ``times``: per stage, the seconds (``s``), the calls (``n``) and the stage's own counts. Nothing that
+decides an answer reads them.
+
+Stages (a stage holds the ones run inside it):
+- ``emit``: the programs seat with the host's slot work around it (``emit talk``: the talk seat's, inside a profile);
+  ``decode:<role>`` the trunk's decodes per seat (``tokens``): ``decode:programs``, ``decode:talk``;
+- ``profile``: the host's profile shape ("who is X?"), its lookups and the talk paraphrase inside it;
+  ``paraphrase``: the talk adapter's sentence (``kept`` when the guard kept it);
+- ``walk``: the walk with learning -- the source's fetches and the VM's runs inside; ``vm``: each CubeLang run;
+- ``wikidata``: the source's transport (``fetched``: calls that went out; the rest came from the cache);
+  ``wikidata net``: the network inside it; the difference is the pause after each call and the cache's disk;
+- ``web``: the web behind Wikidata; ``web reader``: the local model reading a page;
+- ``namesakes``: which item a shared name is, after the walk; ``checks``: the tense, "as of" and hedge checks.
+``total``: the whole ask on this clock (the record's ``wall_s`` is taken before the namesake pick and the checks, so
+it leaves them out); ``unaccounted``: the total less its top stages (emit, profile, walk, namesakes, checks), each counted once:
+a top stage run inside another (the re-walk the "as of" check asks for) is timed under its name, not summed again.
+
+Per thread: an ask on another thread neither reads nor writes this one's clock.
+
+Wired: WIRED (``ask.AskLoop.ask``; ``validation/exp_0092_serving.py`` reads the records).
+"""
+from __future__ import annotations
+
+import contextlib
+import functools
+import os
+import threading
+import time
+
+from ..core.protocols import Wiring
+
+__wiring__ = Wiring.WIRED
+
+TOP = ("emit", "profile", "walk", "namesakes", "checks")
+_local = threading.local()
+
+
+def on() -> bool:
+    return os.environ.get("CB_STAGE_TIMES") == "1"
+
+
+def _cur() -> dict | None:
+    return getattr(_local, "times", None)
+
+
+def add(stage: str, seconds: float, **counts) -> None:
+    t = _cur()
+    if t is None:
+        return
+    s = t.setdefault(stage, {"s": 0.0, "n": 0})
+    s["s"] += seconds
+    s["n"] += 1
+    for k, v in counts.items():
+        s[k] = s.get(k, 0) + v
+
+
+def timed(stage, fn, counts=None):
+    """`fn` wrapped: each call's seconds go to `stage` (a name, or ``(args, kwargs) -> name``); ``counts(result,
+    args, kwargs) -> {name: n}`` adds the stage's own counts. Outside an ask's clock the call is untouched."""
+    if getattr(fn, "__stage__", None):
+        return fn
+
+    @functools.wraps(fn)
+    def wrap(*a, **k):
+        if _cur() is None:
+            return fn(*a, **k)
+        name = stage(a, k) if callable(stage) else stage
+        outer = name in TOP and not getattr(_local, "in_top", False)   # a top stage inside another (the re-walk the
+        if outer:                                                      # checks run) is timed, not summed twice
+            _local.in_top = True
+        t, out = time.perf_counter(), None
+        try:
+            out = fn(*a, **k)
+            return out
+        finally:
+            dt = time.perf_counter() - t
+            add(name, dt, **(counts(out, a, k) if counts else {}))
+            if outer:
+                _local.in_top = False
+                _cur()["_top"] = _cur().get("_top", 0.0) + dt
+    wrap.__stage__ = stage
+    return wrap
+
+
+def _trunks(emitter) -> list:
+    """The trunks a loop's emitter decodes on (a split emitter's seats share one)."""
+    out, todo, seen = [], [emitter], set()
+    while todo:
+        x = todo.pop()
+        if x is None or id(x) in seen:
+            continue
+        seen.add(id(x))
+        if hasattr(x, "generate") and hasattr(x, "adapter_dirs"):
+            out.append(x)
+            continue
+        todo += list((getattr(x, "adapters", None) or {}).values()) + [getattr(x, "inner", None), getattr(x, "trunk", None)]
+    return out
+
+
+def _wikidata_class() -> None:
+    from ..sources.wikidata import WikidataSource
+    if getattr(WikidataSource._get, "__stage__", None):
+        return
+    get = WikidataSource._get
+
+    def _get(self, params):
+        if _cur() is not None and self.fetch is not None and not getattr(self.fetch, "__stage__", None):
+            self.fetch = timed("wikidata net", self.fetch)
+        before = self.calls
+        t = time.perf_counter()
+        try:
+            return get(self, params)
+        finally:
+            if _cur() is not None:
+                add("wikidata", time.perf_counter() - t, fetched=self.calls - before)
+    _get.__stage__ = "wikidata"
+    WikidataSource._get = _get
+
+
+def mount(loop) -> None:
+    """Wrap the loop's parts once (instance attributes; the Wikidata source's transport for its class)."""
+    if getattr(loop, "_stage_times", False):
+        return
+    loop._stage_times = True
+    for trunk in _trunks(loop.emitter):
+        trunk.generate = timed(lambda a, k: f"decode:{a[0] if a else k.get('role')}", trunk.generate,
+                               lambda out, a, k: {"tokens": sum(len(r) for r in out or [])})
+    loop.emitter.emit = timed(lambda a, k: "emit talk" if (k.get("context") or {}) and isinstance(k.get("context"), dict)
+                              and k["context"].get("role") == "talk" else "emit", loop.emitter.emit)
+    loop.profile = timed("profile", loop.profile)
+    loop.paraphrase = timed("paraphrase", loop.paraphrase, lambda out, a, k: {"kept": int(bool(out))})
+    loop._run_fn = timed("vm", loop._run_fn)
+    loop._checked = timed("checks", loop._checked)
+    setup = loop._walk_setup
+
+    def _walk_setup(*a, **k):
+        plan, source, learn, one_item = setup(*a, **k)
+        return plan, source, timed("walk", learn), one_item
+    loop._walk_setup = _walk_setup
+    from . import ask as ask_mod                         # the namesakes' two steps are the ask module's functions
+    ask_mod.after_walk = timed("namesakes", ask_mod.after_walk)
+    ask_mod.also = timed("namesakes", ask_mod.also)
+    web = getattr(loop, "web", None)
+    if web is not None:
+        web.facts = timed("web", web.facts)
+        if getattr(web, "reader", None) is not None and hasattr(web.reader, "read"):
+            web.reader.read = timed("web reader", web.reader.read)
+    _wikidata_class()
+
+
+@contextlib.contextmanager
+def clock(loop):
+    """One ask's clock on this thread: yields the times dict to fill (None when the flag is off: nothing wrapped).
+    `loop` None: the clock alone, nothing mounted (a bench timing its own parts)."""
+    if not on():
+        yield None
+        return
+    if loop is not None:
+        mount(loop)
+    old = _cur(), getattr(_local, "in_top", False)
+    _local.times, _local.in_top = {"_t0": time.perf_counter()}, False
+    try:
+        yield _local.times
+    finally:
+        _local.times, _local.in_top = old
+
+
+def rounded(times: dict) -> dict:
+    """The record's ``times``: seconds to the millisecond; ``total``, the ask as this clock saw it (the record's
+    ``wall_s`` stops before the namesake pick and the checks); ``unaccounted``, the total less the top stages."""
+    total = time.perf_counter() - times["_t0"]
+    out = {k: {kk: round(vv, 3) if isinstance(vv, float) else vv for kk, vv in v.items()}
+           for k, v in sorted(times.items()) if not k.startswith("_")}
+    out["total"] = {"s": round(total, 3)}
+    out["unaccounted"] = {"s": round(total - times.get("_top", 0.0), 3)}
+    return out
