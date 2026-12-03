@@ -82,7 +82,7 @@ def test_two_sites_are_said_as_reported_as_of_the_day_and_nothing_is_learned(tmp
     assert rec["kind"] == "web_report" and rec["tier"] == "reported" and rec["reply"].startswith("As of ")
     assert "reports say SpaceX has asked the FCC" in rec["reply"] and rec["web_report"]["how"] == "talk seat"
     wr = rec["web_report"]
-    assert wr["calls"] == {"search": 1, "page": 2} and wr["kept_n"] == 1 and "told about" in rec["route"]["why"]
+    assert wr["calls"] == {"search": 1, "page": 2} and wr["kept_n"] == 1 and "told about" in rec["web_route"]["why"]
     assert web.backend.asked == [("million satellites elon musk launch", False)]
     assert rec["learned"] == [] and len(world.index._seen) == before
 
@@ -111,7 +111,7 @@ def test_one_sites_claim_is_never_spoken(tmp_path):
 def test_an_evergreen_question_and_the_flag_off_keep_todays_path(tmp_path, monkeypatch):
     lp, web, _ = loop(tmp_path, TWO)
     rec = lp.ask("What is the capital of France?")
-    assert rec.get("kind") != "web_report" and "route" not in rec and web.backend.asked == []
+    assert rec.get("kind") != "web_report" and "web_route" not in rec and web.backend.asked == []
     monkeypatch.setenv("CB_WEB_REPORT", "0")
     lp, web, _ = loop(tmp_path, TWO)
     rec = lp.ask(Q)
@@ -126,3 +126,13 @@ def test_a_recency_cue_asks_for_recent_results_and_the_sleep_cycle_skips_the_rec
     assert rec["web_report"]["how"] == "own words"                     # no seat reply: Cubby's frame
     rows = [json.loads(x) for x in hist.read_text(encoding="utf-8").splitlines() if x.strip()]
     assert rows and all(r.get("kind") == "web_report" for r in rows) and load_day(hist) == []
+
+
+def test_the_users_view_carries_no_page_no_site_and_the_seat_is_told_the_day(tmp_path):
+    from cubbyllm.speech.audience import for_user
+    lp, _, _ = loop(tmp_path, TWO, talk="SpaceX has asked the FCC to put up to 1,000,000 satellites in orbit.")
+    rec = lp.ask(Q)
+    user = json.dumps(for_user(rec))
+    assert "example-news" not in user and "spacefacts" not in user and "permission to launch" not in user
+    assert "web_report" not in for_user(rec) and "web_route" not in for_user(rec) and rec["web_report"]["pages"]
+    assert lp.emitter.contexts[-1]["facts"][-1].startswith("These are reports read on ")

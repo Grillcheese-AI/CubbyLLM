@@ -17,7 +17,7 @@ The rules, each a refusal with its reason (``Refused.reason``), checked before a
   never read past it.
 One page, no crawl. ``cubbyllm/`` gets the page's bytes through the fetch the server hands it.
 
-Wired: WIRED (``cubby_serve/post.py`` fetches a link the user gives, when ``CB_WEB_REPORT=1``).
+Wired: WIRED (``cubby_serve/link_turn.py``, from the board's turn in ``post.py``, fetches a link the user gives, flag on).
 """
 from __future__ import annotations
 

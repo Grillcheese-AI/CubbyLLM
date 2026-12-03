@@ -105,7 +105,10 @@ def _board_turn(h, brain, text: str, req: dict) -> dict:
         brain.sense(text)
     route = brain.route(text)
     loop = getattr(brain, "ask_loop", None)
-    if route.get("cortex") == "reasoning" and loop is not None:
+    from cubby_serve import link_turn
+    if loop is not None and link_turn.wants(text):        # order 0093 (CB_WEB_REPORT=1): a link the user gives
+        rec = dict(link_turn.turn(loop, text), route=route)
+    elif route.get("cortex") == "reasoning" and loop is not None:
         if getattr(brain, "plugins", None) is not None:
             from cubby_serve.plugins import on_question
             on_question(brain, text)

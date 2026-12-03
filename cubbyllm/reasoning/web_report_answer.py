@@ -1,7 +1,7 @@
 """cubbyllm/reasoning/web_report_answer.py -- order 0093's answer (``CB_WEB_REPORT=1``): what the web reports, as of
 the day of the read, from the claims two independent sites state; and, when none is kept, that it could not confirm.
 
-- ``before(loop, question, t0)``: the route before the plan (``web_route.route``); ``after(loop, question, rec, t0)``:
+- ``before(loop, question, t0)``: the route before the plan (``web_route.route``); ``after(loop, question, rec)``:
   after a "tell me about" whose plan was refused with no relation the stores hold. Either returns the report's record,
   or None (today's path). Both need the web on (``loop.web``); off, today's path.
 - **The answer:** the kept claims' sentences to the talk seat as its facts block; its reply framed "As of <day>,
@@ -110,7 +110,7 @@ def say(loop, question: str, read: dict, today: datetime.date, lang: str) -> tup
         return (s["none"] if read["hits"] else s["nothing"]), {"how": "not confirmed"}
     subject = " ".join(read["subject"]["names"] or read["subject"]["words"])
     outlets = set(read.get("outlets") or ())
-    lines = [c["sentence"] for c in kept]
+    lines = [c["sentence"] for c in kept] + [f"These are reports read on {d}."]     # the date read (the frame says it)
     why = "no talk seat"
     try:
         from ..emit.base import clean_reply
@@ -143,7 +143,7 @@ def record(loop, question: str, how: dict, t0: float, today: datetime.date | Non
     got["kept_n"], got["held_n"] = len(got["kept"]), len(got["held"])
     return {"question": question, "answer": reply, "reply": reply, "verified": False, "kind": "web_report",
             "tier": "reported" if got["kept"] else None, "reason": None if got["kept"] else "not_confirmed",
-            "route": dict(how, path="web_report"), "web_report": dict(got, as_of=today.isoformat(), **made),
+            "web_route": dict(how, path="web_report"), "web_report": dict(got, as_of=today.isoformat(), **made),
             "plan": None, "seed": None, "learned": [], "entities": [], "aliased": [], "snapped": None, "trace": [],
             "wall_s": round(time.perf_counter() - t0, 3)}
 
