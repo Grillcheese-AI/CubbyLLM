@@ -135,19 +135,20 @@ def ranked_processor(choose, widths=(32, 512)):
 
 
 def generate(model, rows: list, max_new_tokens: int, eos: int, temperature: float = 0.0, top_k: int = 40,
-             seed: "int | None" = None, g=None, logits_processor=None, prefix_allowed_tokens_fn=None) -> list:
+             seed: "int | None" = None, g=None, logits_processor=None, prefix_allowed_tokens_fn=None, streamer=None) -> list:
     """Rows of token ids -> each row with its continuation (as lists), greedy; sampled at ``temperature`` > 0, seeded
     by ``seed``. Stops a row at ``eos``. ``g``: the grilly module (``grilly()`` when None).
 
     ``logits_processor`` / ``prefix_allowed_tokens_fn`` (order 0071): grilly2's hook, transformers' names, handed to
     ``model.generate`` only when given (processors ``(input_ids, scores) -> scores`` on device tensors, run after the
     repetition penalty and before sampling; ``grilly.infer.logits_process`` has the common ones). Both None: the call
-    is the one before the hook, word for word."""
+    is the one before the hook, word for word. ``streamer`` (order 0092, the stage times only): grilly2's, reads the
+    tokens as they come (``put`` / ``end``); None: not passed."""
     g = g or grilly()
     if seed is not None and temperature > 0:
         g.manual_seed(int(seed))
     hook = {k: v for k, v in (("logits_processor", logits_processor),
-                              ("prefix_allowed_tokens_fn", prefix_allowed_tokens_fn)) if v is not None}
+                              ("prefix_allowed_tokens_fn", prefix_allowed_tokens_fn), ("streamer", streamer)) if v is not None}
     with g.no_grad():
         if temperature > 0:
             out = model.generate(g.tensor(rows), max_new_tokens=max_new_tokens, eos_token_id=eos,
@@ -178,6 +179,36 @@ def allowed_processor(allowed, start: int, g=None):
         mask.scatter_(1, g.tensor([list(ids)], dtype=g.int64), value=0.0)
         return scores + mask
     return process
+
+
+def early_stop_processor(start: int, eos: int, passes, need: int = 2, g=None):
+    """Order 0092, addendum 2 (``CB_TALK_EARLY``): a batch's processor that calls ``passes(row ids after start, the end
+    cut)`` once for each row as it ends, and once ``need`` rows have passed makes ``eos`` every row's next token, so the
+    decode ends a step later. ``.ended``: the rows that ended on their own, in order; ``.forced``: the rest were cut."""
+    import math
+    g = g or grilly()
+
+    class _Stop:
+        def __init__(self) -> None:
+            self.ended, self.passed, self.forced = [], [], False
+
+        def __call__(self, input_ids, scores):
+            if not self.forced:
+                last = input_ids[:, -1].tolist()
+                for r, tok in enumerate(last):
+                    if tok == eos and r not in self.ended:
+                        self.ended.append(r)
+                        new = input_ids[r].tolist()[start:]
+                        if passes(new[:new.index(eos)]):
+                            self.passed.append(r)
+                self.forced = len(self.passed) >= need
+            if not self.forced:
+                return scores
+            rows, vocab = scores.shape
+            mask = g.full((rows, vocab), -math.inf)
+            mask.scatter_(1, g.tensor([[eos]] * rows, dtype=g.int64), value=0.0)
+            return scores + mask
+    return _Stop()
 
 
 def device_name(g=None) -> str:

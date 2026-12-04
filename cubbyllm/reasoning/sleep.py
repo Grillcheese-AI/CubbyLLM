@@ -52,6 +52,8 @@ ROUTES: dict[str, tuple[str, str]] = {
     "no_plan": ("emitter_curriculum", "the emitter produced no plan for this shape"),
     "emit_error": ("emitter_curriculum", "the emitter failed outright"),
     "unparseable": ("emitter_curriculum", "the emitter's program did not parse"),
+    "seed_is_relation": ("emitter_curriculum", "the plan's seed is a word of the relation it walks, not a name (order 0087)"),
+    "name_left_over": ("emitter_curriculum", "a name the question holds is neither the plan's seed nor bound (order 0087)"),
     "unknown_relation": ("relation_wordings", "no held relation answers to the plan's wording"),
     "ambiguous_relation": ("clarify", "several held relations fit the wording"),
     "ambiguous_hop": ("clarify", "a multi-valued hop: the question needs a qualifier or a choice"),
@@ -85,6 +87,9 @@ ROUTES: dict[str, tuple[str, str]] = {
 # reasons that come WITH a spoken answer: a profile or an introspection answered line by line, each line
 # recovered by the VM. Not refusals.
 ANSWERED = {"profile", "self"}
+# refusals the cycle leaves in no queue, by decision: "who are you?" is Cubby's own question (0079's item 6 answers it
+# from the record), not one to turn into a clarifying question (order 0087; Cowork, 2026-11-28)
+UNQUEUED = {"seed_is_pronoun"}
 QUEUES = sorted({q for q, _ in ROUTES.values()} | {"unrouted", "defects"})
 SPOKEN_OK = ("correct", "near")                 # audit matches that are not defects ("near" = a coarser answer)
 
@@ -137,8 +142,8 @@ def load_day(path: str | pathlib.Path) -> list[DayRecord]:
         # an asker's feedback is its own line (AskLoop.feedback), folded into the record it names; the last word wins
         said = {r["feedback_for"]: r for r in rows if "feedback_for" in r}
         for r in rows:
-            if "feedback_for" in r:
-                continue
+            if "feedback_for" in r or r.get("user_link") or r.get("kind") == "web_report":
+                continue                                  # order 0093: the web's reports and a user's link teach nothing
             fb = said.get(r.get("id"))
             if fb:
                 r = dict(r, feedback=fb.get("verdict") or r.get("feedback"), gold=fb.get("relation") or r.get("gold"),
@@ -298,7 +303,7 @@ def route(r: DayRecord) -> list[tuple[str, str]]:
     """(queue, key) for one refused or defective record; a record may feed several keys (one per unknown
     wording)."""
     rk = _reason_key(r.reason)
-    if answered(r) or not rk:
+    if answered(r) or not rk or rk in UNQUEUED:
         return []
     queue = ROUTES.get(rk, ("unrouted", ""))[0]
     shape = question_shape(r.question)

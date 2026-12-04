@@ -1,0 +1,21 @@
+{
+ "rows": 3934,
+ "events": 787,
+ "merged": 256,
+ "wikidata_matched": 197,
+ "wikidata_rejected": 30,
+ "changed": 285,
+ "start_decided": {
+  "agree": 227,
+  "range": 14,
+  "wikidata": 13,
+  "majority": 31
+ },
+ "approx": 17,
+ "tradition": 8,
+ "test_names": 128,
+ "wikidata_calls": 0,
+ "wikidata_failed": 0,
+ "date": "2026-12-04",
+ "contradicted_by_its_item": []
+}

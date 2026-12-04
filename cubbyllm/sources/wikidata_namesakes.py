@@ -145,7 +145,8 @@ class WikiNamesakes:
         if not pids:
             return None
         place = bool(set(pids) & set(PLACE))
-        claims = {h["id"]: self._claims(h["id"]) for h in cands}
+        from . import wikidata_parallel as par
+        claims = par.claims_of(self, [h["id"] for h in cands])   # one call for them all (CB_WD_PARALLEL; order 0092)
         kinds = {q: _ids(c, INSTANCE) for q, c in claims.items()}
         names = self._labels_for([k for ks in kinds.values() for k in ks])
         words = {q: {w for k in ks for w in normalize(names.get(k, "")).split()} for q, ks in kinds.items()}

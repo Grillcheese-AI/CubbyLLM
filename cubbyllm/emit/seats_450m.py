@@ -229,7 +229,7 @@ class Cubby450mTrunk:
         otherwise (off, sampled, batch, processor). A count only: nothing reads it to decode."""
         n = sum(len(o) - len(p) for o, p in zip(out, rows))
         why = ("off" if self.route is None else "sampled" if temperature > 0 else "batch" if len(rows) != 1
-               else "processor" if hook else None)
+               else "processor" if set(hook) - {"streamer"} else None)
         self.steps[f"{role}|full head: {why}" if why else f"{role}|route 5"] += n
 
 

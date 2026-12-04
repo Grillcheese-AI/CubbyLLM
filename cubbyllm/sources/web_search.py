@@ -99,9 +99,11 @@ class BraveBackend:
         if at > now:
             self._sleep(at - now)
 
-    def search(self, q: str, n: int = 20) -> list[Hit] | None:
+    def search(self, q: str, n: int = 20, recent: bool = False) -> list[Hit] | None:
+        """``recent`` (order 0093's recency cue): results of the past month only; off, the request is as before."""
         self._wait()
-        url = f"{self.URL}?{urllib.parse.urlencode({'q': q, 'count': min(int(n), 20), 'extra_snippets': 'true'})}"
+        params = {'q': q, 'count': min(int(n), 20), 'extra_snippets': 'true', **({'freshness': 'pm'} if recent else {})}
+        url = f"{self.URL}?{urllib.parse.urlencode(params)}"
         got = self.http(url, {"Accept": "application/json", "X-Subscription-Token": self.key})
         if got is None:
             return None
@@ -125,9 +127,9 @@ class SearxngBackend:
             raise ValueError("no SearXNG instance: pass its URL or set CUBBY_SEARXNG_URL")
         self.http = http
 
-    def search(self, q: str, n: int = 8) -> list[Hit] | None:
-        got = self.http(f"{self.base}/search?{urllib.parse.urlencode({'q': q, 'format': 'json'})}",
-                        {"Accept": "application/json"})
+    def search(self, q: str, n: int = 8, recent: bool = False) -> list[Hit] | None:
+        params = {'q': q, 'format': 'json', **({'time_range': 'month'} if recent else {})}   # 0093: the past month
+        got = self.http(f"{self.base}/search?{urllib.parse.urlencode(params)}", {"Accept": "application/json"})
         if got is None:
             return None
         try:

@@ -1,0 +1,35 @@
+{
+ "order": "0095",
+ "k_tokens": 12,
+ "date": "2026-12-03",
+ "probe_sha256": "9ab79462799649824f06eaa3cf5e803eca2363283646ef88cba23bbee2bfa0f1",
+ "control_sha256": "2246eac76358242c3b33c8e744d8a6e5dd8228731acdb3580ffd7f46655f58d7",
+ "shards": {
+  "books.u32": {
+   "probe": {
+    "lines": 20,
+    "lines_found": 0,
+    "occurrences": 0
+   },
+   "control": {
+    "lines": 20,
+    "lines_found": 19,
+    "occurrences": 20
+   },
+   "s": 27.5
+  },
+  "kbtxt.u32": {
+   "probe": {
+    "lines": 20,
+    "lines_found": 0,
+    "occurrences": 0
+   },
+   "control": {
+    "lines": 20,
+    "lines_found": 0,
+    "occurrences": 0
+   },
+   "s": 9.7
+  }
+ }
+}

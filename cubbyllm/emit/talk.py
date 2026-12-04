@@ -115,16 +115,22 @@ class Cubby450mTalk:
 
     def emit_samples(self, prompt: str, n: int, max_new_tokens: int = 160, system: str | None = None,
                      prefix: str = "", temperature: float = 0.7, seed: int | None = None,
-                     context: "str | dict | None" = None) -> list[str]:
-        """Draw `n` talk replies in ONE batched decode pass on the 450M trunk."""
+                     context: "str | dict | None" = None, until=None) -> list[str]:
+        """Draw `n` talk replies in ONE batched decode pass on the 450M trunk. ``until`` (0092 addendum 2, CB_TALK_EARLY):
+        ``(reply) -> passes``; the batch ends once two ended rows pass, and only rows that ended on their own return."""
         steer = (context or {}).get("steer") if isinstance(context, dict) else None
         prefix = prefix or ((steer or {}).get("prefix") or "")
         text = talk_prompt(prompt, context) + ((" " + prefix) if prefix else "")
         ids = self.trunk.tokenizer.encode(text).ids[-self.max_ctx:]
-        rows = self.trunk.generate(self.role, [ids] * max(1, int(n)), max_new_tokens,
-                                   temperature=temperature, seed=seed)
-        out_list, hits = [], []
         user_turn = talk_format.user_turn(prompt, context)
+        from ..ops import grilly_seats as ops
+        stop = None if until is None else ops.early_stop_processor(len(ids), self.trunk.eos, lambda new: until(
+            (prefix + " " if prefix else "") + talk_answer(self.trunk.tokenizer.decode(new), user_turn)))
+        rows = self.trunk.generate(self.role, [ids] * max(1, int(n)), max_new_tokens, temperature=temperature,
+                                   seed=seed, **({} if stop is None else {"logits_processor": [stop]}))
+        if stop is not None and stop.forced:                 # the others were cut, not ended: not candidates
+            rows = [rows[r] for r in sorted(stop.ended)]
+        out_list, hits = [], []
         for out in rows:
             if self.trunk.eos in out:
                 out = out[:out.index(self.trunk.eos)]
@@ -277,13 +283,13 @@ class ContextualEmitter:
 
     def emit_samples(self, prompt: str, n: int, max_new_tokens: int = 160, system: str | None = None,
                      prefix: str = "", temperature: float = 0.7, seed: int | None = None,
-                     context: "str | dict | None" = None) -> list[str]:
+                     context: "str | dict | None" = None, **until) -> list[str]:
         role = self.resolve(context)
         self.calls[role] += 1
         adapter = self.adapters[role]
-        if hasattr(adapter, "emit_samples"):
+        if hasattr(adapter, "emit_samples"):                 # `until`: 0092 addendum 2 (CB_TALK_EARLY), passed on only when given
             out = adapter.emit_samples(prompt, n, max_new_tokens=max_new_tokens, system=system, prefix=prefix,
-                                       temperature=temperature, seed=seed, context=context)
+                                       temperature=temperature, seed=seed, context=context, **until)
             self.last = getattr(adapter, "last", None) or {}
             return out
         return [adapter.emit(prompt, max_new_tokens=max_new_tokens, system=system, prefix=prefix,

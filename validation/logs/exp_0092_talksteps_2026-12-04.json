@@ -1,0 +1,119 @@
+{
+ "order": "0092",
+ "addendum": 2,
+ "read": "steps",
+ "date": "2026-12-04",
+ "boot_s": 29.0,
+ "prompt_tokens": {
+  "warm": 19,
+  "served": 27
+ },
+ "warm": {
+  "batch 1": {
+   "step_ms_median": 32.65,
+   "prefill_s_median": 0.058,
+   "steps": [
+    12,
+    6,
+    12,
+    12,
+    32,
+    13,
+    10
+   ]
+  },
+  "batch 2": {
+   "step_ms_median": 33.38,
+   "prefill_s_median": 0.067,
+   "steps": [
+    37,
+    10,
+    12,
+    12,
+    32,
+    21,
+    10
+   ]
+  },
+  "batch 3": {
+   "step_ms_median": 45.69,
+   "prefill_s_median": 0.076,
+   "steps": [
+    37,
+    11,
+    12,
+    12,
+    32,
+    21,
+    10
+   ]
+  },
+  "batch 4": {
+   "step_ms_median": 45.85,
+   "prefill_s_median": 0.081,
+   "steps": [
+    37,
+    13,
+    12,
+    15,
+    32,
+    21,
+    10
+   ]
+  }
+ },
+ "served": {
+  "batch 1": {
+   "step_ms_median": 32.39,
+   "prefill_s_median": 0.058,
+   "steps": [
+    64,
+    60,
+    37,
+    64,
+    33,
+    64,
+    64
+   ]
+  },
+  "batch 2": {
+   "step_ms_median": 33.68,
+   "prefill_s_median": 0.072,
+   "steps": [
+    64,
+    64,
+    38,
+    64,
+    64,
+    64,
+    64
+   ]
+  },
+  "batch 3": {
+   "step_ms_median": 45.5,
+   "prefill_s_median": 0.085,
+   "steps": [
+    64,
+    64,
+    64,
+    64,
+    64,
+    64,
+    64
+   ]
+  },
+  "batch 4": {
+   "step_ms_median": 45.11,
+   "prefill_s_median": 0.092,
+   "steps": [
+    64,
+    64,
+    64,
+    64,
+    64,
+    64,
+    64
+   ]
+  }
+ }
+}

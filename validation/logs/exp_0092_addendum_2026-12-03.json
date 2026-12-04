@@ -1,0 +1,531 @@
+{
+ "order": "0092",
+ "addendum": true,
+ "boot": [
+  {
+   "keep": false,
+   "kept_before": null,
+   "boot_s": 40.6,
+   "steps": {
+    "the build": 23.87,
+    "the ask loop": 6.45,
+    "the rest": 0.0,
+    "the warm-up": 10.2,
+    "in all": 40.52
+   },
+   "warm": {
+    "programs": 9.97,
+    "talk": 0.23
+   },
+   "date": "2026-12-03"
+  },
+  {
+   "keep": true,
+   "kept_before": [],
+   "boot_s": 41.21,
+   "steps": {
+    "the build": 26.03,
+    "the ask loop": 7.07,
+    "the rest": 0.0,
+    "the warm-up": 8.03,
+    "in all": 41.13
+   },
+   "warm": {
+    "programs": 7.81,
+    "talk": 0.22
+   },
+   "date": "2026-12-03"
+  },
+  {
+   "keep": true,
+   "kept_before": [
+    "_world_wiki_b5ee21529e94335b4036.pkl"
+   ],
+   "boot_s": 26.52,
+   "steps": {
+    "the build": 11.41,
+    "the ask loop": 6.72,
+    "the rest": 0.0,
+    "the warm-up": 8.32,
+    "in all": 26.44
+   },
+   "warm": {
+    "programs": 8.1,
+    "talk": 0.22
+   },
+   "date": "2026-12-03"
+  }
+ ],
+ "budget": {
+  "head": {
+   "arm": "budget",
+   "boot_s": 26.56,
+   "steps": {
+    "the build": 11.66,
+    "the ask loop": 6.73,
+    "the rest": 0.0,
+    "the warm-up": 8.1,
+    "in all": 26.49
+   },
+   "web": "off",
+   "date": "2026-12-03"
+  },
+  "tail": {
+   "kept": {
+    "calls": 213,
+    "raised": [],
+    "web": 0
+   },
+   "budget": {
+    "calls": 213,
+    "raised": [],
+    "web": 0
+   }
+  },
+  "differ (kept vs budget)": [],
+  "kept differs from step 4": [],
+  "deadline passed": [],
+  "web held": 0,
+  "kept": {
+   "n": 60,
+   "median_s": 1.561,
+   "p75_s": 2.423,
+   "p90_s": 3.158,
+   "max_s": 5.258,
+   "wall_s_median": 1.464,
+   "wall_s_p90": 3.107,
+   "total_s": 101.38,
+   "wikidata_out": 213,
+   "wikidata_pause_disk_s": 5.53,
+   "wikidata_pause_disk_per_call_s": 0.026,
+   "ms_per_token": {
+    "programs": 32.1,
+    "talk": 34.3
+   },
+   "verified": 11,
+   "correct": 0,
+   "WRONG": 0,
+   "refused": {
+    "entity_unresolved": 5,
+    "retrieval_exhausted": 7,
+    "ambiguous_relation": 1,
+    "plan_does_not_cover_question": 13,
+    "ambiguous_entity": 2,
+    "profile_empty": 1,
+    "ambiguous_hop": 2,
+    "class_mismatch": 1
+   },
+   "stages": {
+    "checks": {
+     "median_s": 0.0,
+     "p90_s": 0.0,
+     "share": 0.038,
+     "asks_with": 35,
+     "n_per_ask": 0.58
+    },
+    "decode:programs": {
+     "median_s": 0.0,
+     "p90_s": 2.778,
+     "share": 0.407,
+     "asks_with": 15,
+     "tokens_per_ask": 21.38,
+     "n_per_ask": 0.25
+    },
+    "decode:talk": {
+     "median_s": 0.0,
+     "p90_s": 1.043,
+     "share": 0.157,
+     "asks_with": 17,
+     "tokens_per_ask": 7.72,
+     "n_per_ask": 0.3
+    },
+    "emit": {
+     "median_s": 0.0,
+     "p90_s": 2.778,
+     "share": 0.407,
+     "asks_with": 15,
+     "n_per_ask": 0.25
+    },
+    "emit talk": {
+     "median_s": 0.0,
+     "p90_s": 1.043,
+     "share": 0.157,
+     "asks_with": 17,
+     "n_per_ask": 0.3
+    },
+    "first token:programs": {
+     "median_s": 0.0,
+     "p90_s": 0.065,
+     "share": 0.009,
+     "asks_with": 15,
+     "n_per_ask": 0.25
+    },
+    "first token:talk": {
+     "median_s": 0.0,
+     "p90_s": 0.109,
+     "share": 0.016,
+     "asks_with": 17,
+     "n_per_ask": 0.3
+    },
+    "gc": {
+     "median_s": 0.0,
+     "p90_s": 0.001,
+     "share": 0.0,
+     "asks_with": 37,
+     "n_per_ask": 1.72
+    },
+    "namesakes": {
+     "median_s": 0.0,
+     "p90_s": 0.0,
+     "share": 0.0,
+     "asks_with": 35,
+     "n_per_ask": 1.17
+    },
+    "paraphrase": {
+     "median_s": 0.0,
+     "p90_s": 1.044,
+     "share": 0.157,
+     "asks_with": 17,
+     "kept_per_ask": 0.27,
+     "n_per_ask": 0.28
+    },
+    "profile": {
+     "median_s": 0.0,
+     "p90_s": 2.389,
+     "share": 0.386,
+     "asks_with": 25,
+     "n_per_ask": 0.42
+    },
+    "talk text": {
+     "median_s": 0.0,
+     "p90_s": 0.0,
+     "share": 0.0,
+     "asks_with": 17,
+     "n_per_ask": 0.6
+    },
+    "total": {
+     "median_s": 1.561,
+     "p90_s": 3.158,
+     "share": 1.0,
+     "asks_with": 60
+    },
+    "unaccounted": {
+     "median_s": 0.001,
+     "p90_s": 0.001,
+     "share": 0.0,
+     "asks_with": 60
+    },
+    "vm": {
+     "median_s": 0.001,
+     "p90_s": 0.003,
+     "share": 0.001,
+     "asks_with": 31,
+     "n_per_ask": 1.55
+    },
+    "walk": {
+     "median_s": 0.008,
+     "p90_s": 1.422,
+     "share": 0.168,
+     "asks_with": 35,
+     "n_per_ask": 0.58
+    },
+    "wikidata": {
+     "median_s": 0.432,
+     "p90_s": 1.634,
+     "share": 0.418,
+     "asks_with": 34,
+     "fetched_per_ask": 3.55,
+     "n_per_ask": 4.53
+    },
+    "wikidata net": {
+     "median_s": 0.409,
+     "p90_s": 1.606,
+     "share": 0.364,
+     "asks_with": 34,
+     "n_per_ask": 3.18
+    }
+   }
+  },
+  "budget": {
+   "n": 60,
+   "median_s": 1.53,
+   "p75_s": 2.405,
+   "p90_s": 3.139,
+   "max_s": 5.319,
+   "wall_s_median": 1.528,
+   "wall_s_p90": 3.081,
+   "total_s": 101.88,
+   "wikidata_out": 213,
+   "wikidata_pause_disk_s": 5.38,
+   "wikidata_pause_disk_per_call_s": 0.025,
+   "ms_per_token": {
+    "programs": 32.4,
+    "talk": 34.6
+   },
+   "verified": 11,
+   "correct": 0,
+   "WRONG": 0,
+   "refused": {
+    "entity_unresolved": 5,
+    "retrieval_exhausted": 7,
+    "ambiguous_relation": 1,
+    "plan_does_not_cover_question": 13,
+    "ambiguous_entity": 2,
+    "profile_empty": 1,
+    "ambiguous_hop": 2,
+    "class_mismatch": 1
+   },
+   "stages": {
+    "checks": {
+     "median_s": 0.0,
+     "p90_s": 0.0,
+     "share": 0.038,
+     "asks_with": 35,
+     "n_per_ask": 0.58
+    },
+    "decode:programs": {
+     "median_s": 0.0,
+     "p90_s": 2.816,
+     "share": 0.408,
+     "asks_with": 15,
+     "tokens_per_ask": 21.38,
+     "n_per_ask": 0.25
+    },
+    "decode:talk": {
+     "median_s": 0.0,
+     "p90_s": 1.024,
+     "share": 0.157,
+     "asks_with": 17,
+     "tokens_per_ask": 7.72,
+     "n_per_ask": 0.3
+    },
+    "emit": {
+     "median_s": 0.0,
+     "p90_s": 2.817,
+     "share": 0.408,
+     "asks_with": 15,
+     "n_per_ask": 0.25
+    },
+    "emit talk": {
+     "median_s": 0.0,
+     "p90_s": 1.024,
+     "share": 0.157,
+     "asks_with": 17,
+     "n_per_ask": 0.3
+    },
+    "first token:programs": {
+     "median_s": 0.0,
+     "p90_s": 0.06,
+     "share": 0.01,
+     "asks_with": 15,
+     "n_per_ask": 0.25
+    },
+    "first token:talk": {
+     "median_s": 0.0,
+     "p90_s": 0.105,
+     "share": 0.017,
+     "asks_with": 17,
+     "n_per_ask": 0.3
+    },
+    "gc": {
+     "median_s": 0.0,
+     "p90_s": 0.001,
+     "share": 0.0,
+     "asks_with": 37,
+     "n_per_ask": 1.8
+    },
+    "namesakes": {
+     "median_s": 0.0,
+     "p90_s": 0.0,
+     "share": 0.0,
+     "asks_with": 35,
+     "n_per_ask": 1.17
+    },
+    "paraphrase": {
+     "median_s": 0.0,
+     "p90_s": 1.024,
+     "share": 0.157,
+     "asks_with": 17,
+     "kept_per_ask": 0.27,
+     "n_per_ask": 0.28
+    },
+    "profile": {
+     "median_s": 0.0,
+     "p90_s": 2.299,
+     "share": 0.387,
+     "asks_with": 25,
+     "n_per_ask": 0.42
+    },
+    "talk text": {
+     "median_s": 0.0,
+     "p90_s": 0.0,
+     "share": 0.0,
+     "asks_with": 17,
+     "n_per_ask": 0.6
+    },
+    "total": {
+     "median_s": 1.53,
+     "p90_s": 3.139,
+     "share": 1.0,
+     "asks_with": 60
+    },
+    "unaccounted": {
+     "median_s": 0.001,
+     "p90_s": 0.001,
+     "share": 0.0,
+     "asks_with": 60
+    },
+    "vm": {
+     "median_s": 0.001,
+     "p90_s": 0.003,
+     "share": 0.001,
+     "asks_with": 31,
+     "n_per_ask": 1.55
+    },
+    "walk": {
+     "median_s": 0.008,
+     "p90_s": 1.426,
+     "share": 0.166,
+     "asks_with": 35,
+     "n_per_ask": 0.58
+    },
+    "wikidata": {
+     "median_s": 0.438,
+     "p90_s": 1.704,
+     "share": 0.416,
+     "asks_with": 34,
+     "fetched_per_ask": 3.55,
+     "n_per_ask": 4.53
+    },
+    "wikidata net": {
+     "median_s": 0.413,
+     "p90_s": 1.628,
+     "share": 0.363,
+     "asks_with": 34,
+     "n_per_ask": 3.18
+    }
+   }
+  }
+ },
+ "chat": {
+  "head": {
+   "arm": "chat",
+   "boot_s": 26.89,
+   "convs": 10,
+   "date": "2026-12-03"
+  },
+  "tail": {
+   "same rows": {
+    "greedy: each batch row = the row alone": true,
+    "sampled: the same seed, the same four rows": true,
+    "sampled: the four rows differ from each other": true
+   },
+   "batch": {
+    "batch 1": {
+     "step_ms_median": 30.47,
+     "prefill_s_median": 0.055,
+     "steps": [
+      12,
+      6,
+      12,
+      12,
+      32
+     ]
+    },
+    "batch 4": {
+     "step_ms_median": 43.3,
+     "prefill_s_median": 0.076,
+     "steps": [
+      37,
+      13,
+      12,
+      15,
+      32
+     ]
+    },
+    "batch 4 over batch 1": 1.42,
+    "four samples of the median length (s)": {
+     "one batch": 0.73,
+     "four decodes": 2.05
+    }
+   },
+   "profile": {
+    "steps": 47,
+    "step_ms": 30.74,
+    "parts_ms": {
+     "embedding": 0.023,
+     "context read": 0.116,
+     "attention layers": 6.496,
+     "MinGRU layers": 14.924,
+     "adapter": 0.16,
+     "output projection (128k)": 0.006,
+     "sampling": 0.01,
+     "read-back": 8.816
+    },
+    "calls_per_step": {
+     "embedding": 1.0,
+     "context read": 1.0,
+     "attention layers": 11.0,
+     "MinGRU layers": 21.0,
+     "adapter": 1.0,
+     "output projection (128k)": 1.0,
+     "sampling": 1.0,
+     "read-back": 1.0
+    },
+    "parts_sum_ms": 30.55,
+    "python and the rest ms": 0.19,
+    "prefill_ms": {
+     "embedding": 0.02,
+     "context read": 0.1,
+     "adapter": 0.15,
+     "output projection (128k)": 0.01,
+     "sampling": 0.01,
+     "read-back": 7.88
+    }
+   }
+  },
+  "served": {
+   "turns": 30,
+   "talk": 13,
+   "to the loop": 17,
+   "talk_median_s": 4.65,
+   "talk_p90_s": 8.276,
+   "loop_median_s": 2.705,
+   "first_token_median_s": 0.103,
+   "decode_ms_per_step": 44.7,
+   "rows_per_decode": 3.0,
+   "stages_median_s": {
+    "candidates": 4.65,
+    "decode:talk": 4.646,
+    "first token:talk": 0.103,
+    "guards": 0.003,
+    "prompt": 0,
+    "talk text": 0,
+    "total": 4.65,
+    "unaccounted": 0
+   }
+  },
+  "checked": {
+   "turns": 30,
+   "talk": 13,
+   "to the loop": 17,
+   "talk_median_s": 4.7,
+   "talk_p90_s": 8.741,
+   "loop_median_s": 2.743,
+   "first_token_median_s": 0.089,
+   "decode_ms_per_step": 44.4,
+   "rows_per_decode": 4.0,
+   "stages_median_s": {
+    "candidates": 4.7,
+    "decode:talk": 4.692,
+    "first token:talk": 0.089,
+    "gc": 0,
+    "guards": 0.005,
+    "prompt": 0,
+    "talk text": 0,
+    "total": 4.7,
+    "unaccounted": 0
+   }
+  }
+ }
+}

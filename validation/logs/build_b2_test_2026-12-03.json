@@ -1,0 +1,53 @@
+{
+ "sections": 44,
+ "exercises": 339,
+ "items": 3063,
+ "items_with_a_key": 2365,
+ "key_answers": 3165,
+ "scoreable": {
+  "circle": 243,
+  "box": 49,
+  "four": 514
+ },
+ "scoreable_total": 806,
+ "by_options": {
+  "2": 236,
+  "10": 10,
+  "4": 515,
+  "3": 6,
+  "7": 12,
+  "12": 11,
+  "9": 8,
+  "8": 8
+ },
+ "dropped": {
+  "gap lost": 3,
+  "no options": 2,
+  "extent unclear": 47,
+  "key not at the slash": 4,
+  "both options keyed right": 10,
+  "key not in the box": 1,
+  "several gaps": 3,
+  "slashes and key differ": 2,
+  "no key": 5
+ },
+ "not_scored_by_task": {
+  "Complete": 884,
+  "Write": 550,
+  "Match": 149,
+  "Use": 141,
+  "Each": 95,
+  "Rewrite": 81,
+  "Circle": 63,
+  "Find": 56,
+  "If": 54,
+  "Water": 30,
+  "Read": 30,
+  "Tick": 18,
+  "Form": 12,
+  "For": 9,
+  "Cross": 9
+ },
+ "source_sha256": "cfd72ae911ec32bc4c2c433337e7e3f8cec1b14286f814e49f4aa2f75312e945",
+ "date": "2026-12-03"
+}

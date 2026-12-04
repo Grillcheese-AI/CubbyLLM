@@ -1,5 +1,5 @@
 # 0092 - A first answer in seconds: the Wikidata lookups batched and in parallel, the seats warmed at boot, and each step's time on the record
-status: open (Code B, first: Nick, 2026-12-03, "we also need to speed up serving the model locally"; it does not wait on 0087's read)
+status: review (Code B, 2026-12-04; addendum 2 read and the step by rows: 2 drafts cost what 1 does, 3 what 4 do)
 written: 2026-11-27 by Cowork · approved: 2026-11-27 by Nick ("yes") · hypothesis: none (serving speed)
 
 ## Why
@@ -150,7 +150,174 @@ kill is not hit.
 
 ## Report
 <!-- Claude Code fills this in, then sets status: review -->
-- **Commits:**
-- **Files:**
-- **Tests:**
-- **Measured:** <against each acceptance line>
+- **Commits:** `4041bbd` (in progress), `39f15bd` (step 1), `74ff363` (steps 2-3), `560f48d` (step 4's read),
+  `3d7eb37` (step 5), `e36d4a3` (step 8), `fb48973` (step 9), `bbfa1a8` (the addendum's read), and the Report's.
+- **Files:** the flags, each off by default and read where it acts: `CB_STAGE_TIMES`
+  (`cubbyllm/reasoning/stage_times.py`: each ask's and each chat turn's stage times on its record),
+  `CB_WD_PARALLEL` (`cubbyllm/sources/wikidata_parallel.py`, with `wikidata.py`, `wikidata_resolve.py`,
+  `wikidata_namesakes.py`: the claims of an ask's candidates in one call, the label chunks in flight together, at
+  most 4, no pause between calls), `CB_WARM_BOOT` (`cubby_serve/warm.py`: both seats loaded and run once at boot),
+  `CB_ASK_BUDGET` (`cubbyllm/reasoning/ask_budget.py`: a 6 s deadline on the first answer, the web held until a yes;
+  `cubby_serve/post.py` asks the offered question on the yes), `CB_WORLD_CACHE` (`cubbyllm/worlds/world_cache.py`:
+  the wiki world's index kept on disk, reused while its source files are unchanged); `cubbyllm/brain.py` (the
+  boot's steps), `cubbyllm/emit/seats_450m.py` and `cubbyllm/ops/grilly_seats.py` (a decode's first token and
+  steps on its record). The reads: `validation/exp_0092_serving.py`, `exp_0092_rows.py`, `exp_0092_addendum.py`,
+  `exp_0092_profile.py`.
+- **Tests:** 30 new: `tests/reasoning/test_stage_times.py` (5), `test_stage_times_chat.py` (3),
+  `tests/sources/test_wikidata_parallel.py` (5), `tests/serve/test_warm_boot.py` (4),
+  `tests/reasoning/test_ask_budget.py` (3), `tests/serve/test_board_yes_ask.py` (1), `tests/test_world_cache.py` (4),
+  `tests/validation/test_exp_0092_serving.py` (2), `test_exp_0092_addendum.py` (3). Each flag off: the record and
+  the answers as before. The whole suite: 2,312 passed, 47 skipped, 1 failed after merging master (`eb22713`):
+  `test_chat_driver_0079` needs the `anthropic` module, not installed in this venv; not this order's.
+- **Measured:** each acceptance line below: steps 1-4 met; the addendum's lookups and boot met; **the chat gate
+  missed** (4.65 s at the median against 1.5 s), with where its time goes.
+- **Step 1, the stage times (2026-12-03, before any change):** `CB_STAGE_TIMES=1` puts `times` on each ask record
+  (`cubbyllm/reasoning/stage_times.py`; off: nothing wrapped, no `times`). One boot of the preset on the home card
+  (30.5 s; the web off as served: auto, no search key), its own empty Wikidata cache, the served brain up and idle
+  beside it; 60 asks (30 fresh, 30 gen-3), once each ([log](../../validation/logs/exp_0092_serving_2026-12-03.json)):
+  - **Time:** median 2.6 s, p90 5.3 s, longest 12.4 s; the fresh 30: median 3.2 s, p90 5.7 s; the first ask 4.8 s
+    (12 Wikidata calls, no decode). Below Cowork's served numbers (3.9 / 22.6 s): one question at a time, no web.
+  - **Wikidata is 59% of all time** (103 of 174 s): the network 51.5 s, and **the 0.2 s pause after each call
+    51.2 s** (0.204 s a call, 251 calls out, 4.2 an ask, one after another). Step 2 targets both.
+  - **The programs seat:** 15 decodes, 85 tokens each, 33 ms a token with the prefill: 24% of the time. **The talk
+    seat:** 18 paraphrases, 26 tokens each, 36 ms a token: 10%; but **its first use cost 10.7 s outside the decode**
+    (Clara Bow, the third ask: 11.2 s in the talk seat, 0.56 s of it decoding). Step 3's warm-up is for that.
+  - The walk without a fetch, the VM (1 ms), the namesake pick and the slot work: under 1% together.
+  - **Found: the record's `wall_s` is taken before the namesake pick and the checks**, so it leaves them out. Milton
+    Friedman: `wall_s` 4.1 s, the ask 12.4 s (the "as of" check re-walked the source for 8.3 s). The times now carry
+    `total` (the whole ask) and the read reports both; `wall_s` itself is unchanged (the gate names it).
+  - Seen, not 0092's: a bare "what is X?" profile picks an item that is not X's main sense ("Sluice": a human;
+    "Manu Chao": a song; "Lily of the Valley": a video game). The one WRONG by the match rule is Leo Slezak's death
+    place: "Rottach-Egern" against gold "Egern am Tegernsee" (Egern is part of Rottach-Egern): the gold's grain.
+- **Steps 2-4, the read (2026-12-03):** `CB_WD_PARALLEL` (`cubbyllm/sources/wikidata_parallel.py`) and `CB_WARM_BOOT`
+  (`cubby_serve/warm.py`). One boot of the preset with the warm-up, two loops (flags off / on), each with its own
+  empty cache and its own wiki world; the 60 questions to both, which goes first alternating question by question
+  ([log](../../validation/logs/exp_0092_serving_2026-12-03.json), `pair`):
+
+  | flags | all: median / p90 | fresh 30: median / p90 (`wall_s`) | first ask | Wikidata | calls an ask |
+  |---|---|---|---|---|---|
+  | off | 2.56 / 5.19 s | 3.05 / 5.19 s | 4.50 s | 103.1 s (64%) | 4.18 |
+  | on | **1.47 / 3.14 s** | **1.91 / 3.15 s** | **2.06 s** | 41.3 s (41%) | 3.55 |
+
+  - **Gate: met.** Fresh median 1.91 s (at most 3), p90 3.15 s (at most 5); the first ask 2.06 s, 0.15 s above the
+    fresh median (at most 2 s above); **the same outcome on all 60** (the same verified answer or the same refusal
+    reason).
+  - **Kill: not met.** No outcome differs. **0 failed calls** in either setting: each call that went out left its
+    cache file (on: 213 calls = 267 files less the 54 one-item files the batched claims were filed as). A call that
+    failed once and passed on its retry could not be counted this run: the read's fetch counter was read through
+    the stage times' wrapper, which had copied its count at 0 (fixed in the script for the next read).
+  - **Where the second saved went:** the pause after each call (51.0 s -> 5.3 s of cache and disk work; 0.025 s a
+    call) and the label chunks in flight together; the claims of an ask's candidates in one call (251 -> 213 calls).
+    The seats' decode is unchanged (41.1 s programs, 32 ms a token with the prefill; 16 s talk) and is now the
+    largest part: 57% of the time with the flags on.
+  - **The paraphrase:** 17 drawn, 16 kept, in both; 10% of the time off, 16% on (the same 16 s of a shorter total).
+  - **The warm-up: 8.5 s at boot** (programs 8.27 s, talk 0.22 s); the boot 39.2 s with it (30.5 s without, step 1).
+    **Step 1's 10.7 s was the model's load, not the talk seat:** `Cubby450mTrunk` loads its weights at the first
+    use of either seat (`_load()` behind `tokenizer` and `use`), and in step 1 the talk seat's `trunk.tokenizer` came
+    first, outside the decode's timer. The warm-up moves the load to the boot, whichever seat comes first.
+  - Not in this read: the web (off as served: no search key); flags off with no warm-up in the same run (step 1 is
+    that number: the first ask 4.8 s, the first seat use 11.2 s).
+- **The addendum's read (2026-12-03, 15:15-15:26, after run460; nothing else of mine running):** `exp_0092_addendum.py`
+  on the preset on the home card, the served brain up and idle beside it, the web off as served, each arm its own
+  empty Wikidata cache ([log](../../validation/logs/exp_0092_addendum_2026-12-03.json)).
+  - **Boot (step 9), reported:** without the kept index **40.6 s** (the build 23.9, the ask loop 6.5, the warm-up
+    10.2); the boot that builds and keeps it 41.2 s; **with the kept index 26.5 s** (the build 11.4 s: the wiki
+    world's index read back instead of built). **The same 60 answers:** the budget arm's boot read the kept index,
+    and its 60 outcomes are step 4's (`kept differs from step 4: []`).
+  - **Lookups (step 8), gate met:** the 60 questions, budget off and on, alternating: **p90 3.14 s** with the budget
+    (at most 6), median 1.53 s, longest 5.3 s; 0 asks past the 6 s deadline, so the budget changed no outcome
+    (`differ: []`); 11 verified, **0 wrong**, the rest refused. **No web call without a yes: 0 web calls**, but the
+    web was off as served (no search key), so the read cannot show the hold; the tests do
+    (`tests/reasoning/test_ask_budget.py`, `tests/serve/test_board_yes_ask.py`).
+  - **Chat (step 5), gate missed:** 10 held conversations of 3 turns (30 turns, 13 to the talk seat, 17 to the
+    loop), each with the preset's draws (3, `n_candidates`) and with 0079's item 5 (4, `CB_TALK_CHECKED`):
+
+    | | talk: median / p90 | the loop: median | first token | a decode step | steps a reply | the chosen reply |
+    |---|---|---|---|---|---|---|
+    | preset (3 rows) | **4.65 / 8.28 s** | 2.71 s | 0.10 s | 44.7 ms | 102 (median) | 46 tokens |
+    | item 5 (4 rows) | **4.70 / 8.74 s** | 2.74 s | 0.09 s | 44.4 ms | 106 | 40 tokens |
+
+    Against at most 1.5 s at the median and 3 s at p90. **Where it goes:** the decode is 99% of a talk turn (the
+    prompt, the guards and the checks together 0.03 s). A batch runs until its longest row ends (the cap is 200
+    tokens; 3 of 26 turns reached it), so a turn decodes **2 to 3 times the chosen reply's tokens**, and at 3 or 4
+    rows a step costs 45 ms, not 30. The chosen reply alone at batch 1 would take 1.46 s at the median and 3.5 s at
+    p90 (preset), 1.28 / 2.3 s (item 5): the median gate is in reach only if the batch stops with its chosen row,
+    and the p90 needs a faster step as well. Neither is in this order's build (step 7: "no change here"); both are
+    questions below.
+  - **Step 6, the checked samples as one batch:** already so (found at step 5: `emit_samples` hands the four rows to
+    one `trunk.generate`). Measured: **a step 30.5 ms at batch 1, 43.3 ms at batch 4 (1.42x)**; four samples of the
+    median length 0.73 s as one batch against 2.05 s as four decodes. **The same reply chosen:** greedy, each row of
+    a batch of four is the row decoded alone (true); sampled, the same seed gives the same four rows (true), and the
+    four differ from each other (true). "The same seeds as one by one" cannot hold as worded: a batch draws its four
+    rows from one random stream, four decodes from four, so a sampled row of the batch is not the row drawn alone
+    with the same seed; the greedy check is what shows the batch changes no number.
+  - **Step 7, a decode step's 30.7 ms at batch 1** (47 steps, each part wrapped on the live model): **the MinGRU
+    layers 14.9 ms** (21 calls, 0.71 ms each), **the read-back of the drawn id 8.8 ms**, the attention layers 6.5 ms
+    (11 calls), the adapter 0.16 ms, the context read 0.12 ms, the 128k output projection and the sampling 0.01 ms
+    each, Python 0.19 ms; the parts sum to the step (30.55 of 30.74 ms). A 128k-wide projection does not run in
+    0.01 ms: it and the sampling are queued when their calls return, and their work lands on the read-back, which
+    waits for it. For grilly2, as its own order: what the 8.8 ms of the read-back holds (the projection, the
+    sampling, the copy), and whether the MinGRU layer's 0.7 ms a call at batch 1 is dispatch or arithmetic.
+- **Addendum 2, steps 10 and 11** (`580cffa`; the read 2026-12-04,
+  [log](../../validation/logs/exp_0092_talkcap_2026-12-04.json)). **The gate is missed. The kill is not hit.**
+  - **Built.** `CB_TALK_CAP` (`cubbyllm/speech/talk_cap.py`) caps the drafts at 64 tokens, 160 when the turn asks
+    for an explanation (0079's test). A draft at its cap is cut back to its last full sentence, or dropped. With
+    none left, one more batch at the larger cap.
+  - `CB_TALK_EARLY` puts a logits processor on the talk seat's batch (`grilly_seats.early_stop_processor`). It reads
+    each row as it ends, through the chat's guards and checks. Once two have passed, `</s>` becomes every row's next
+    token, and the rows it cut are dropped.
+  - The draw moved from `chat.py` to `chat_draws.py` unchanged; off, the calls are the same. Tests:
+    `tests/speech/test_talk_cap.py` (6), `tests/validation/test_exp_0092_talkcap.py` (2).
+  - **The read.** The 10 held conversations (30 turns, 13 of them to the talk seat, the rest to the loop), on one
+    boot of the preset on the home card, with nothing else running. Four settings, the order rotating, each
+    conversation started afresh with the same draw seeds.
+
+    | setting | talk median / p90 | steps (median) | words (median) | pass all checks | too long | mid-sentence |
+    |---|---|---|---|---|---|---|
+    | today (`CB_TALK_CHECKED`, 4 drafts, cap 200) | 3.42 / 6.88 s | 74 | 46 | 7 of 13 | 6 | 0 |
+    | step 10 | 2.86 / 3.02 s | 64 | 31 | 9 | 4 | 0 |
+    | steps 10 and 11 | **2.87 / 3.01 s** | 64 | 31 | **9** | 4 | **0** |
+    | one draft, step 10 (reference) | 2.86 / 6.08 s | 64 | 31 | 2 | 6 | 5 |
+
+  - **Against the gate.** Median 2.87 s (gate 1.5 s) and p90 3.01 s (gate 3 s): **missed**. Passes: 9 against
+    today's 7, so not fewer. No reply ends mid-sentence. **Kill:** not hit.
+  - **Why.** The talk seat's decode is 45 ms a step for a batch of 4, and the first token is 0.09 s. At the cap's 64
+    steps that is 2.9 s. The early stop fired on 2 of 13 turns (25 and 43 steps): two of four sampled drafts rarely
+    end before 64 tokens. A 1.5 s median needs the batch over by about 32 steps, about 25 words at this tokenizer.
+    That is under the sheet's 30.
+  - **Other numbers.** Tokens a word: 1.30, so 30 words is 39 tokens (fits in 64) and 90 words is 117 tokens (fits in
+    160). The larger cap was drawn on 0 turns. The explanation turn took 160 steps and 7.2 s. Step 10 changed the
+    chosen reply on 6 of 13 turns (shorter replies, 4 too long against today's 6).
+  - The reference arm's "mid-sentence" 5 are replies with no end mark, and its sheet fails come from
+    `CB_TALK_CHECKED` being off there.
+- **Not verified here:** the web's hold with the web on (no search key on this machine: the tests show it); the
+  served preset with these flags on (setting them is Nick's call); the served brain's own asks under load.
+- **The step by rows (Cowork's read after the review; [log](../../validation/logs/exp_0092_talksteps_2026-12-04.json)):**
+  the talk seat alone on the card (`exp_0092_talkcap.py --steps`), 64 new tokens, 7 runs a size, the same prompt; the
+  served prompt is the talk seat's last after one conversation at the `cap` setting (27 tokens), the warm prompt 19.
+
+  | rows | 1 | 2 | 3 | 4 |
+  |---|---|---|---|---|
+  | step, served prompt (ms, median) | 32.4 | 33.7 | 45.5 | 45.1 |
+  | step, warm prompt | 32.7 | 33.4 | 45.7 | 45.9 |
+  | prefill, served (s) | 0.058 | 0.072 | 0.085 | 0.092 |
+
+  - **The cost is a step between 2 and 3 rows**, not a slope: two drafts cost what one does (+4%), three what four do.
+    64 steps of 2 drafts are about 2.2 s, of 4 drafts 2.9 s. The draft count is a second lever, worth 0.7 s at the
+    cap; it does not reach 1.5 s alone (that is about 44 steps at 2 rows).
+  - **Why the read's "one" arm showed 45 ms and 3 rows:** it was not one draft. With `CB_TALK_CHECKED` off the chat
+    draws `n_candidates` (3 on the server's boot, `--chat-candidates`), so that arm decoded 3 rows: my arm's name was
+    wrong, not the step. Its 2 of 13 passes are 3 drafts' choice without the sheet's checks, not one draft's.
+  - **Not read here:** the passes with 2 drafts through the sheet's checks (0079's `DRAWS` is 4). A talkcap arm at
+    2 drafts would say what the 0.7 s costs in passes.
+- **Questions:**
+  1. **The chat gate:** stop a batch when its chosen row can be known? The checks pick among the rows that pass, so
+     "the first row that ends and passes" would change which reply is chosen (shorter ones win); a lower cap (200 to
+     80 tokens) would cut the long rows (3 of 26 reached 200). Either is a change to 0079's choice, so it is Cowork's
+     and Nick's, not this order's. With it, the median is about 1.3 to 1.5 s at today's step; the p90 needs the
+     grilly2 order of step 7 as well.
+  2. **Step 7's grilly2 order:** the read-back's 8.8 ms and the MinGRU layer's 0.7 ms a call, above.
+  3. **Addendum 2's gate:** at 45 ms a step, the cap and the early stop reach 2.9 s, not 1.5 s. A 1.5 s median
+     needs about 30 ms a step at 64 steps, or a cap near 32 tokens (25 words, under the sheet's 30). The decode step
+     is question 2's grilly2 order. Keep `CB_TALK_CAP` (shorter, more passing replies) for the preset? That is
+     Nick's call. `CB_TALK_EARLY` adds nothing at this length.

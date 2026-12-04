@@ -88,6 +88,13 @@ def wiki_world(path: str | None = None, triples=None, inverse: bool = True, name
         if path is None:
             ensure_data()
             path = TRIPLETS
+        from . import world_cache                        # order 0092 (CB_WORLD_CACHE=1): the built store kept on disk
+        if world_cache.on():
+            from . import base, wikikg_relations
+            from ..reasoning import index, planner
+            code = [__file__, wikikg_relations.__file__, base.__file__, index.__file__, planner.__file__]
+            return world_cache.cached(world_cache.folder(os.path.dirname(path)), name, [path], code, extra=f"inverse={inverse}",
+                                      build=lambda: wiki_world(triples=load_triples(path), inverse=inverse, name=name))
         triples = load_triples(path)
     triples, counts = hygiene(triples)
     store = FactStore(facts_from_triples(triples, inverse=inverse), name=name)

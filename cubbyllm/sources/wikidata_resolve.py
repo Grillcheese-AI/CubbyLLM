@@ -8,10 +8,14 @@ from __future__ import annotations
 
 import json
 import os
+import threading
 import time
 import unicodedata
 from cubbyllm.reasoning.planner import Triple, normalize as _normalize   # noqa: E402
 from .wikidata_aliases import _META
+from . import wikidata_parallel as par
+
+_FILES = threading.Lock()                                 # the links and choices files, written whole (order 0092)
 
 __wiring__ = "WIRED"
 
@@ -57,7 +61,8 @@ class WikiResolve:
         p = self._choices_path()
         if p is not None:
             try:
-                p.write_text(json.dumps(self.choices, ensure_ascii=False), encoding="utf-8")
+                with _FILES:
+                    p.write_text(json.dumps(self.choices, ensure_ascii=False), encoding="utf-8")
             except OSError:
                 pass
 
@@ -114,7 +119,8 @@ class WikiResolve:
         p = self._links_path()
         if p is not None and self._links_dirty:
             try:
-                p.write_text(json.dumps(self.links, ensure_ascii=False), encoding="utf-8")
+                with _FILES:
+                    p.write_text(json.dumps(self.links, ensure_ascii=False), encoding="utf-8")
                 self._links_dirty = False
             except OSError:
                 pass
@@ -241,7 +247,7 @@ class WikiResolve:
             # `country`; the city alone carries `located in the administrative territorial entity`,
             # which the where-ask asks for first). Lexicographic, not a score: the evidence is the
             # question's own relation set, so a famous item never wins for being famous.
-            claims = {h["id"]: self._claims(h["id"]) for h in cands}
+            claims = par.claims_of(self, [h["id"] for h in cands])   # one call for them all (CB_WD_PARALLEL)
             # ...but only among candidates that are DIFFERENT KINDS of thing. Two items of one kind are
             # separated by this only through an accident of which is more completely described, and that
             # is the James Young incident again (2026-09-12: two men of one name, a wrong birth year

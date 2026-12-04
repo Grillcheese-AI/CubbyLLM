@@ -190,22 +190,17 @@ class CubbyChat(ChatState):
         ctx = {"role": "talk", "state": dict(self.state), **self.talk_context(user_text, lang),
                **(tr.context() if tr else {})}
         temp = getattr(self, "temperature", 0.7)
-        if draws > 1 and hasattr(self.emitter, "emit_samples") and not (tr and ctx.get("steer")):
-            self._turns = getattr(self, "_turns", 0) + 1
-            raws = self.emitter.emit_samples(prompt, draws, max_new_tokens=self.max_new_tokens,
-                                             system=system, temperature=temp, seed=self._turns, context=ctx)
-            last = getattr(self.emitter, "last", None) or {}
-            hits = list(last.get("hits") or [bool(last.get("hit_limit"))] * len(raws))
-            pairs = list(zip(raws, hits))
-        else:
-            pairs = []
-            for _ in range(draws):
-                self._turns = getattr(self, "_turns", 0) + 1
-                raw = self.emitter.emit(prompt, context=ctx, max_new_tokens=self.max_new_tokens,
-                                        system=system, temperature=temp, seed=self._turns)
-                last = getattr(self.emitter, "last", None) or {}
-                pairs.append((raw, bool(last.get("hit_limit"))))
         from ..emit.base import clean_reply
+        from . import chat_draws, talk_cap               # 0092 addendum 2 (CB_TALK_CAP, CB_TALK_EARLY): off, as before
+
+        def passes(raw):                                 # step 11: a draft that ended, through the guards and checks
+            r = clean_reply(raw)
+            why = self._guard(r, user_text, False) if r else "empty"
+            why = why or (tr.why_not(r, steered=False) if tr is not None else None)
+            why = why or (care.vet(r, care_lvl, line)[1] if care_lvl else None)
+            return (why or (sheet_checks.served(r, user_text, earlier, scales) if checked else None)) is None
+        pairs = chat_draws.draw(self, prompt, draws, system, ctx, temp, bool(tr and ctx.get("steer")), user_text,
+                                passes if talk_cap.early() else None)
         last = getattr(self.emitter, "last", None) or {}
         for raw, hit_limit in pairs:
             reply = clean_reply(raw)                     # closed think block out, stray tags out, complete tool calls kept

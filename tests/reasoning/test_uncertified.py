@@ -38,7 +38,7 @@ def test_off_the_record_is_unchanged_and_on_it_carries_the_answer(monkeypatch):
     on = make_loop(PLANS, DictSource(SRC)).ask(Q)
     assert "uncertified" not in off
     assert on["verified"] and on["uncertified"] == on["answer"]
-    drop = {"uncertified", "wall_s", "graph", "hash", "learned"}       # the hash covers the record; learned is timed
+    drop = {"uncertified", "wall_s", "graph", "hash", "learned", "ts", "id"}   # the hash covers the record; learned, ts and id are timed
     assert {k: v for k, v in on.items() if k not in drop} == {k: v for k, v in off.items() if k not in drop}
     assert [l["fact"] for l in on["learned"]] == [l["fact"] for l in off["learned"]]
 

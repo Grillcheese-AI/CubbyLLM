@@ -1,5 +1,5 @@
 # 0099 — A faster decode step in grilly2: where a token's 31 ms go, then the part that is not arithmetic
-status: open (Code B; before 0097's stage 1)
+status: in progress (Code B, 2026-12-04; Part A, the profile, first)
 written: 2026-12-04 by Cowork (Nick: "yes" to writing it) · approved: 2026-12-04 by Nick ("speed work") · hypothesis: none (an engineering order)
 
 ## Why

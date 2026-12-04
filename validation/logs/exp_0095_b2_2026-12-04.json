@@ -1,0 +1,2721 @@
+{
+ "order": "0095",
+ "date": "2026-12-04",
+ "sets": {
+  "b2": {
+   "base": {
+    "head": {
+     "set": "b2",
+     "arm": "base",
+     "device": "AMD Radeon RX 6750 XT",
+     "load_s": 6.4,
+     "score_s": 33.1,
+     "sentences": 2968,
+     "date": "2026-12-04"
+    },
+    "overall": {
+     "n": 806,
+     "acc": 0.871,
+     "acc_per_token": 0.8511,
+     "chance": 0.3155,
+     "ci95": [
+      0.8474,
+      0.8933
+     ]
+    },
+    "by_kind": {
+     "four": {
+      "n": 514,
+      "acc": 0.8716,
+      "acc_per_token": 0.8463,
+      "chance": 0.25
+     },
+     "circle": {
+      "n": 243,
+      "acc": 0.8889,
+      "acc_per_token": 0.8848,
+      "chance": 0.4949
+     },
+     "box": {
+      "n": 49,
+      "acc": 0.7755,
+      "acc_per_token": 0.7347,
+      "chance": 0.1127
+     }
+    },
+    "by_options": {
+     "2": {
+      "n": 236,
+      "acc": 0.8898,
+      "acc_per_token": 0.8856,
+      "chance": 0.5
+     },
+     "3": {
+      "n": 6,
+      "acc": 0.8333,
+      "acc_per_token": 0.8333,
+      "chance": 0.3333
+     },
+     "4": {
+      "n": 515,
+      "acc": 0.8718,
+      "acc_per_token": 0.8466,
+      "chance": 0.25
+     },
+     "7": {
+      "n": 12,
+      "acc": 0.9167,
+      "acc_per_token": 0.9167,
+      "chance": 0.1429
+     },
+     "8": {
+      "n": 8,
+      "acc": 0.75,
+      "acc_per_token": 0.625,
+      "chance": 0.125
+     },
+     "9": {
+      "n": 8,
+      "acc": 0.75,
+      "acc_per_token": 0.75,
+      "chance": 0.1111
+     },
+     "10": {
+      "n": 10,
+      "acc": 0.8,
+      "acc_per_token": 0.8,
+      "chance": 0.1
+     },
+     "12": {
+      "n": 11,
+      "acc": 0.6364,
+      "acc_per_token": 0.5455,
+      "chance": 0.0833
+     }
+    },
+    "by_unit": {
+     "Grammar: Present time: present simple, present": {
+      "all": {
+       "n": 30,
+       "acc": 0.8,
+       "acc_per_token": 0.8667,
+       "chance": 0.2917
+      },
+      "four": {
+       "n": 9,
+       "acc": 0.6667,
+       "acc_per_token": 0.8889,
+       "chance": 0.25
+      },
+      "circle": {
+       "n": 11,
+       "acc": 0.9091,
+       "acc_per_token": 0.9091,
+       "chance": 0.5
+      },
+      "box": {
+       "n": 10,
+       "acc": 0.8,
+       "acc_per_token": 0.8,
+       "chance": 0.1
+      }
+     },
+     "Vocabulary: Travel and transport": {
+      "all": {
+       "n": 27,
+       "acc": 0.963,
+       "acc_per_token": 0.9259,
+       "chance": 0.3148
+      },
+      "four": {
+       "n": 20,
+       "acc": 0.95,
+       "acc_per_token": 0.9,
+       "chance": 0.25
+      },
+      "circle": {
+       "n": 7,
+       "acc": 1.0,
+       "acc_per_token": 1.0,
+       "chance": 0.5
+      }
+     },
+     "Review": {
+      "all": {
+       "n": 169,
+       "acc": 0.8876,
+       "acc_per_token": 0.858,
+       "chance": 0.2475
+      },
+      "four": {
+       "n": 165,
+       "acc": 0.8848,
+       "acc_per_token": 0.8545,
+       "chance": 0.25
+      },
+      "box": {
+       "n": 4,
+       "acc": 1.0,
+       "acc_per_token": 1.0,
+       "chance": 0.1429
+      }
+     },
+     "Grammar: Past time: past simple, past continuous,": {
+      "all": {
+       "n": 32,
+       "acc": 0.9062,
+       "acc_per_token": 0.875,
+       "chance": 0.4375
+      },
+      "four": {
+       "n": 8,
+       "acc": 0.625,
+       "acc_per_token": 0.75,
+       "chance": 0.25
+      },
+      "circle": {
+       "n": 24,
+       "acc": 1.0,
+       "acc_per_token": 0.9167,
+       "chance": 0.5
+      }
+     },
+     "Vocabulary: Hobbies, sport and games": {
+      "all": {
+       "n": 22,
+       "acc": 0.9091,
+       "acc_per_token": 0.9091,
+       "chance": 0.3409
+      },
+      "four": {
+       "n": 14,
+       "acc": 0.9286,
+       "acc_per_token": 0.9286,
+       "chance": 0.25
+      },
+      "circle": {
+       "n": 8,
+       "acc": 0.875,
+       "acc_per_token": 0.875,
+       "chance": 0.5
+      }
+     },
+     "Grammar: Future time/ present tenses in time": {
+      "all": {
+       "n": 4,
+       "acc": 0.5,
+       "acc_per_token": 0.25,
+       "chance": 0.5
+      },
+      "circle": {
+       "n": 4,
+       "acc": 0.5,
+       "acc_per_token": 0.25,
+       "chance": 0.5
+      }
+     },
+     "Vocabulary: Science and technology": {
+      "all": {
+       "n": 28,
+       "acc": 0.8929,
+       "acc_per_token": 0.8929,
+       "chance": 0.3036
+      },
+      "four": {
+       "n": 22,
+       "acc": 0.9091,
+       "acc_per_token": 0.9091,
+       "chance": 0.25
+      },
+      "circle": {
+       "n": 6,
+       "acc": 0.8333,
+       "acc_per_token": 0.8333,
+       "chance": 0.5
+      }
+     },
+     "Grammar: Articles/ countable and uncountable nouns/": {
+      "all": {
+       "n": 32,
+       "acc": 1.0,
+       "acc_per_token": 0.9375,
+       "chance": 0.3281
+      },
+      "four": {
+       "n": 22,
+       "acc": 1.0,
+       "acc_per_token": 0.9091,
+       "chance": 0.25
+      },
+      "circle": {
+       "n": 10,
+       "acc": 1.0,
+       "acc_per_token": 1.0,
+       "chance": 0.5
+      }
+     },
+     "Vocabulary: The media": {
+      "all": {
+       "n": 16,
+       "acc": 0.75,
+       "acc_per_token": 0.75,
+       "chance": 0.3333
+      },
+      "four": {
+       "n": 10,
+       "acc": 0.7,
+       "acc_per_token": 0.7,
+       "chance": 0.25
+      },
+      "circle": {
+       "n": 6,
+       "acc": 0.8333,
+       "acc_per_token": 0.8333,
+       "chance": 0.4722
+      }
+     },
+     "Grammar: Conditionals: zero, first, second, third,": {
+      "all": {
+       "n": 14,
+       "acc": 0.7857,
+       "acc_per_token": 0.7857,
+       "chance": 0.3214
+      },
+      "four": {
+       "n": 10,
+       "acc": 1.0,
+       "acc_per_token": 1.0,
+       "chance": 0.25
+      },
+      "circle": {
+       "n": 4,
+       "acc": 0.25,
+       "acc_per_token": 0.25,
+       "chance": 0.5
+      }
+     },
+     "Vocabulary: People and society": {
+      "all": {
+       "n": 34,
+       "acc": 0.8824,
+       "acc_per_token": 0.8529,
+       "chance": 0.2836
+      },
+      "four": {
+       "n": 18,
+       "acc": 0.8889,
+       "acc_per_token": 0.8333,
+       "chance": 0.25
+      },
+      "circle": {
+       "n": 8,
+       "acc": 0.875,
+       "acc_per_token": 0.875,
+       "chance": 0.5
+      },
+      "box": {
+       "n": 8,
+       "acc": 0.875,
+       "acc_per_token": 0.875,
+       "chance": 0.1429
+      }
+     },
+     "Grammar: Comparatives and superlatives/ so, such,": {
+      "all": {
+       "n": 29,
+       "acc": 0.8621,
+       "acc_per_token": 0.931,
+       "chance": 0.4138
+      },
+      "four": {
+       "n": 10,
+       "acc": 0.8,
+       "acc_per_token": 0.8,
+       "chance": 0.25
+      },
+      "circle": {
+       "n": 19,
+       "acc": 0.8947,
+       "acc_per_token": 1.0,
+       "chance": 0.5
+      }
+     },
+     "Vocabulary: The law and crime": {
+      "all": {
+       "n": 7,
+       "acc": 1.0,
+       "acc_per_token": 1.0,
+       "chance": 0.5
+      },
+      "circle": {
+       "n": 7,
+       "acc": 1.0,
+       "acc_per_token": 1.0,
+       "chance": 0.5
+      }
+     },
+     "Grammar: Modals: ability, permission, advice,": {
+      "all": {
+       "n": 34,
+       "acc": 0.7353,
+       "acc_per_token": 0.6765,
+       "chance": 0.2034
+      },
+      "four": {
+       "n": 22,
+       "acc": 0.8182,
+       "acc_per_token": 0.7727,
+       "chance": 0.25
+      },
+      "circle": {
+       "n": 1,
+       "acc": 0.0,
+       "acc_per_token": 0.0,
+       "chance": 0.5
+      },
+      "box": {
+       "n": 11,
+       "acc": 0.6364,
+       "acc_per_token": 0.5455,
+       "chance": 0.0833
+      }
+     },
+     "Vocabulary: Health and fitness": {
+      "all": {
+       "n": 21,
+       "acc": 0.9048,
+       "acc_per_token": 0.9048,
+       "chance": 0.3571
+      },
+      "four": {
+       "n": 12,
+       "acc": 0.8333,
+       "acc_per_token": 0.8333,
+       "chance": 0.25
+      },
+      "circle": {
+       "n": 9,
+       "acc": 1.0,
+       "acc_per_token": 1.0,
+       "chance": 0.5
+      }
+     },
+     "Progress Test": {
+      "all": {
+       "n": 68,
+       "acc": 0.8676,
+       "acc_per_token": 0.8382,
+       "chance": 0.25
+      },
+      "four": {
+       "n": 68,
+       "acc": 0.8676,
+       "acc_per_token": 0.8382,
+       "chance": 0.25
+      }
+     },
+     "Grammar: The passive/ the causative/ direct and": {
+      "all": {
+       "n": 10,
+       "acc": 0.8,
+       "acc_per_token": 0.6,
+       "chance": 0.275
+      },
+      "four": {
+       "n": 9,
+       "acc": 0.7778,
+       "acc_per_token": 0.5556,
+       "chance": 0.25
+      },
+      "circle": {
+       "n": 1,
+       "acc": 1.0,
+       "acc_per_token": 1.0,
+       "chance": 0.5
+      }
+     },
+     "Vocabulary: Food and drink": {
+      "all": {
+       "n": 13,
+       "acc": 0.6923,
+       "acc_per_token": 0.7692,
+       "chance": 0.4551
+      },
+      "circle": {
+       "n": 13,
+       "acc": 0.6923,
+       "acc_per_token": 0.7692,
+       "chance": 0.4551
+      }
+     },
+     "Grammar: -ing form or infinitive/ prefer, would": {
+      "all": {
+       "n": 19,
+       "acc": 0.9474,
+       "acc_per_token": 0.7895,
+       "chance": 0.3684
+      },
+      "four": {
+       "n": 10,
+       "acc": 1.0,
+       "acc_per_token": 0.9,
+       "chance": 0.25
+      },
+      "circle": {
+       "n": 9,
+       "acc": 0.8889,
+       "acc_per_token": 0.6667,
+       "chance": 0.5
+      }
+     },
+     "Vocabulary: Education and learning": {
+      "all": {
+       "n": 24,
+       "acc": 0.9167,
+       "acc_per_token": 0.9167,
+       "chance": 0.3542
+      },
+      "four": {
+       "n": 14,
+       "acc": 0.8571,
+       "acc_per_token": 0.8571,
+       "chance": 0.25
+      },
+      "circle": {
+       "n": 10,
+       "acc": 1.0,
+       "acc_per_token": 1.0,
+       "chance": 0.5
+      }
+     },
+     "Grammar: Questions/ question tags/ indirect": {
+      "all": {
+       "n": 29,
+       "acc": 0.7931,
+       "acc_per_token": 0.7931,
+       "chance": 0.2893
+      },
+      "four": {
+       "n": 12,
+       "acc": 0.9167,
+       "acc_per_token": 0.8333,
+       "chance": 0.25
+      },
+      "circle": {
+       "n": 9,
+       "acc": 0.6667,
+       "acc_per_token": 0.7778,
+       "chance": 0.5
+      },
+      "box": {
+       "n": 8,
+       "acc": 0.75,
+       "acc_per_token": 0.75,
+       "chance": 0.1111
+      }
+     },
+     "Vocabulary: Weather and the environment": {
+      "all": {
+       "n": 22,
+       "acc": 1.0,
+       "acc_per_token": 1.0,
+       "chance": 0.5
+      },
+      "circle": {
+       "n": 22,
+       "acc": 1.0,
+       "acc_per_token": 1.0,
+       "chance": 0.5
+      }
+     },
+     "Vocabulary: Money and shopping": {
+      "all": {
+       "n": 9,
+       "acc": 1.0,
+       "acc_per_token": 1.0,
+       "chance": 0.5
+      },
+      "circle": {
+       "n": 9,
+       "acc": 1.0,
+       "acc_per_token": 1.0,
+       "chance": 0.5
+      }
+     },
+     "Grammar: Relative clauses/ participles": {
+      "all": {
+       "n": 29,
+       "acc": 0.931,
+       "acc_per_token": 0.931,
+       "chance": 0.431
+      },
+      "four": {
+       "n": 8,
+       "acc": 1.0,
+       "acc_per_token": 1.0,
+       "chance": 0.25
+      },
+      "circle": {
+       "n": 21,
+       "acc": 0.9048,
+       "acc_per_token": 0.9048,
+       "chance": 0.5
+      }
+     },
+     "Vocabulary: Entertainment": {
+      "all": {
+       "n": 19,
+       "acc": 0.7895,
+       "acc_per_token": 0.7895,
+       "chance": 0.3421
+      },
+      "four": {
+       "n": 12,
+       "acc": 0.75,
+       "acc_per_token": 0.75,
+       "chance": 0.25
+      },
+      "circle": {
+       "n": 7,
+       "acc": 0.8571,
+       "acc_per_token": 0.8571,
+       "chance": 0.5
+      }
+     },
+     "Grammar: Unreal past, wishes/ contrast": {
+      "all": {
+       "n": 10,
+       "acc": 0.6,
+       "acc_per_token": 0.6,
+       "chance": 0.25
+      },
+      "four": {
+       "n": 10,
+       "acc": 0.6,
+       "acc_per_token": 0.6,
+       "chance": 0.25
+      }
+     },
+     "Vocabulary: Fashion and design": {
+      "all": {
+       "n": 21,
+       "acc": 0.8571,
+       "acc_per_token": 0.8571,
+       "chance": 0.3452
+      },
+      "four": {
+       "n": 13,
+       "acc": 0.8462,
+       "acc_per_token": 0.8462,
+       "chance": 0.25
+      },
+      "circle": {
+       "n": 8,
+       "acc": 0.875,
+       "acc_per_token": 0.875,
+       "chance": 0.5
+      }
+     },
+     "Grammar: Inversions/ possessives": {
+      "all": {
+       "n": 18,
+       "acc": 0.8333,
+       "acc_per_token": 0.7778,
+       "chance": 0.1944
+      },
+      "four": {
+       "n": 10,
+       "acc": 0.9,
+       "acc_per_token": 0.9,
+       "chance": 0.25
+      },
+      "box": {
+       "n": 8,
+       "acc": 0.75,
+       "acc_per_token": 0.625,
+       "chance": 0.125
+      }
+     },
+     "Vocabulary: Work and business": {
+      "all": {
+       "n": 16,
+       "acc": 0.875,
+       "acc_per_token": 0.875,
+       "chance": 0.375
+      },
+      "four": {
+       "n": 6,
+       "acc": 1.0,
+       "acc_per_token": 1.0,
+       "chance": 0.25
+      },
+      "circle": {
+       "n": 10,
+       "acc": 0.8,
+       "acc_per_token": 0.8,
+       "chance": 0.45
+      }
+     }
+    },
+    "weak": [
+     {
+      "area": "Grammar: Modals: ability, permission, advice,",
+      "options": 2,
+      "n": 1,
+      "acc": 0.0,
+      "acc_per_token": 0.0,
+      "chance": 0.5
+     },
+     {
+      "area": "Grammar: Conditionals: zero, first, second, third,",
+      "options": 2,
+      "n": 4,
+      "acc": 0.25,
+      "acc_per_token": 0.25,
+      "chance": 0.5
+     },
+     {
+      "area": "Grammar: Future time/ present tenses in time",
+      "options": 2,
+      "n": 4,
+      "acc": 0.5,
+      "acc_per_token": 0.25,
+      "chance": 0.5
+     },
+     {
+      "area": "Grammar: Questions/ question tags/ indirect",
+      "options": 2,
+      "n": 9,
+      "acc": 0.6667,
+      "acc_per_token": 0.7778,
+      "chance": 0.5
+     },
+     {
+      "area": "Vocabulary: Food and drink",
+      "options": 2,
+      "n": 10,
+      "acc": 0.7,
+      "acc_per_token": 0.8,
+      "chance": 0.5
+     },
+     {
+      "area": "Vocabulary: Work and business",
+      "options": 2,
+      "n": 7,
+      "acc": 0.7143,
+      "acc_per_token": 0.7143,
+      "chance": 0.5
+     }
+    ]
+   },
+   "talk": {
+    "head": {
+     "set": "b2",
+     "arm": "talk",
+     "device": "AMD Radeon RX 6750 XT",
+     "load_s": 6.4,
+     "score_s": 37.3,
+     "sentences": 2968,
+     "date": "2026-12-04"
+    },
+    "overall": {
+     "n": 806,
+     "acc": 0.866,
+     "acc_per_token": 0.8573,
+     "chance": 0.3155,
+     "ci95": [
+      0.8424,
+      0.8883
+     ]
+    },
+    "by_kind": {
+     "four": {
+      "n": 514,
+      "acc": 0.8774,
+      "acc_per_token": 0.8638,
+      "chance": 0.25
+     },
+     "circle": {
+      "n": 243,
+      "acc": 0.8765,
+      "acc_per_token": 0.8807,
+      "chance": 0.4949
+     },
+     "box": {
+      "n": 49,
+      "acc": 0.6939,
+      "acc_per_token": 0.6735,
+      "chance": 0.1127
+     }
+    },
+    "by_options": {
+     "2": {
+      "n": 236,
+      "acc": 0.8771,
+      "acc_per_token": 0.8814,
+      "chance": 0.5
+     },
+     "3": {
+      "n": 6,
+      "acc": 0.8333,
+      "acc_per_token": 0.8333,
+      "chance": 0.3333
+     },
+     "4": {
+      "n": 515,
+      "acc": 0.8777,
+      "acc_per_token": 0.8641,
+      "chance": 0.25
+     },
+     "7": {
+      "n": 12,
+      "acc": 0.6667,
+      "acc_per_token": 0.6667,
+      "chance": 0.1429
+     },
+     "8": {
+      "n": 8,
+      "acc": 0.75,
+      "acc_per_token": 0.75,
+      "chance": 0.125
+     },
+     "9": {
+      "n": 8,
+      "acc": 0.75,
+      "acc_per_token": 0.75,
+      "chance": 0.1111
+     },
+     "10": {
+      "n": 10,
+      "acc": 0.8,
+      "acc_per_token": 0.8,
+      "chance": 0.1
+     },
+     "12": {
+      "n": 11,
+      "acc": 0.5455,
+      "acc_per_token": 0.4545,
+      "chance": 0.0833
+     }
+    },
+    "by_unit": {
+     "Grammar: Present time: present simple, present": {
+      "all": {
+       "n": 30,
+       "acc": 0.8333,
+       "acc_per_token": 0.8333,
+       "chance": 0.2917
+      },
+      "four": {
+       "n": 9,
+       "acc": 0.8889,
+       "acc_per_token": 0.8889,
+       "chance": 0.25
+      },
+      "circle": {
+       "n": 11,
+       "acc": 0.8182,
+       "acc_per_token": 0.8182,
+       "chance": 0.5
+      },
+      "box": {
+       "n": 10,
+       "acc": 0.8,
+       "acc_per_token": 0.8,
+       "chance": 0.1
+      }
+     },
+     "Vocabulary: Travel and transport": {
+      "all": {
+       "n": 27,
+       "acc": 0.963,
+       "acc_per_token": 0.9259,
+       "chance": 0.3148
+      },
+      "four": {
+       "n": 20,
+       "acc": 0.95,
+       "acc_per_token": 0.9,
+       "chance": 0.25
+      },
+      "circle": {
+       "n": 7,
+       "acc": 1.0,
+       "acc_per_token": 1.0,
+       "chance": 0.5
+      }
+     },
+     "Review": {
+      "all": {
+       "n": 169,
+       "acc": 0.8817,
+       "acc_per_token": 0.858,
+       "chance": 0.2475
+      },
+      "four": {
+       "n": 165,
+       "acc": 0.8788,
+       "acc_per_token": 0.8545,
+       "chance": 0.25
+      },
+      "box": {
+       "n": 4,
+       "acc": 1.0,
+       "acc_per_token": 1.0,
+       "chance": 0.1429
+      }
+     },
+     "Grammar: Past time: past simple, past continuous,": {
+      "all": {
+       "n": 32,
+       "acc": 0.8438,
+       "acc_per_token": 0.8125,
+       "chance": 0.4375
+      },
+      "four": {
+       "n": 8,
+       "acc": 0.5,
+       "acc_per_token": 0.75,
+       "chance": 0.25
+      },
+      "circle": {
+       "n": 24,
+       "acc": 0.9583,
+       "acc_per_token": 0.8333,
+       "chance": 0.5
+      }
+     },
+     "Vocabulary: Hobbies, sport and games": {
+      "all": {
+       "n": 22,
+       "acc": 0.9091,
+       "acc_per_token": 0.9091,
+       "chance": 0.3409
+      },
+      "four": {
+       "n": 14,
+       "acc": 0.9286,
+       "acc_per_token": 0.9286,
+       "chance": 0.25
+      },
+      "circle": {
+       "n": 8,
+       "acc": 0.875,
+       "acc_per_token": 0.875,
+       "chance": 0.5
+      }
+     },
+     "Grammar: Future time/ present tenses in time": {
+      "all": {
+       "n": 4,
+       "acc": 0.5,
+       "acc_per_token": 0.25,
+       "chance": 0.5
+      },
+      "circle": {
+       "n": 4,
+       "acc": 0.5,
+       "acc_per_token": 0.25,
+       "chance": 0.5
+      }
+     },
+     "Vocabulary: Science and technology": {
+      "all": {
+       "n": 28,
+       "acc": 0.8214,
+       "acc_per_token": 0.8214,
+       "chance": 0.3036
+      },
+      "four": {
+       "n": 22,
+       "acc": 0.8182,
+       "acc_per_token": 0.8182,
+       "chance": 0.25
+      },
+      "circle": {
+       "n": 6,
+       "acc": 0.8333,
+       "acc_per_token": 0.8333,
+       "chance": 0.5
+      }
+     },
+     "Grammar: Articles/ countable and uncountable nouns/": {
+      "all": {
+       "n": 32,
+       "acc": 1.0,
+       "acc_per_token": 0.9375,
+       "chance": 0.3281
+      },
+      "four": {
+       "n": 22,
+       "acc": 1.0,
+       "acc_per_token": 0.9091,
+       "chance": 0.25
+      },
+      "circle": {
+       "n": 10,
+       "acc": 1.0,
+       "acc_per_token": 1.0,
+       "chance": 0.5
+      }
+     },
+     "Vocabulary: The media": {
+      "all": {
+       "n": 16,
+       "acc": 0.75,
+       "acc_per_token": 0.75,
+       "chance": 0.3333
+      },
+      "four": {
+       "n": 10,
+       "acc": 0.7,
+       "acc_per_token": 0.7,
+       "chance": 0.25
+      },
+      "circle": {
+       "n": 6,
+       "acc": 0.8333,
+       "acc_per_token": 0.8333,
+       "chance": 0.4722
+      }
+     },
+     "Grammar: Conditionals: zero, first, second, third,": {
+      "all": {
+       "n": 14,
+       "acc": 0.7143,
+       "acc_per_token": 0.7143,
+       "chance": 0.3214
+      },
+      "four": {
+       "n": 10,
+       "acc": 0.9,
+       "acc_per_token": 0.9,
+       "chance": 0.25
+      },
+      "circle": {
+       "n": 4,
+       "acc": 0.25,
+       "acc_per_token": 0.25,
+       "chance": 0.5
+      }
+     },
+     "Vocabulary: People and society": {
+      "all": {
+       "n": 34,
+       "acc": 0.8529,
+       "acc_per_token": 0.8235,
+       "chance": 0.2836
+      },
+      "four": {
+       "n": 18,
+       "acc": 0.9444,
+       "acc_per_token": 0.8889,
+       "chance": 0.25
+      },
+      "circle": {
+       "n": 8,
+       "acc": 1.0,
+       "acc_per_token": 1.0,
+       "chance": 0.5
+      },
+      "box": {
+       "n": 8,
+       "acc": 0.5,
+       "acc_per_token": 0.5,
+       "chance": 0.1429
+      }
+     },
+     "Grammar: Comparatives and superlatives/ so, such,": {
+      "all": {
+       "n": 29,
+       "acc": 0.8276,
+       "acc_per_token": 0.8966,
+       "chance": 0.4138
+      },
+      "four": {
+       "n": 10,
+       "acc": 0.8,
+       "acc_per_token": 0.8,
+       "chance": 0.25
+      },
+      "circle": {
+       "n": 19,
+       "acc": 0.8421,
+       "acc_per_token": 0.9474,
+       "chance": 0.5
+      }
+     },
+     "Vocabulary: The law and crime": {
+      "all": {
+       "n": 7,
+       "acc": 1.0,
+       "acc_per_token": 1.0,
+       "chance": 0.5
+      },
+      "circle": {
+       "n": 7,
+       "acc": 1.0,
+       "acc_per_token": 1.0,
+       "chance": 0.5
+      }
+     },
+     "Grammar: Modals: ability, permission, advice,": {
+      "all": {
+       "n": 34,
+       "acc": 0.7059,
+       "acc_per_token": 0.7059,
+       "chance": 0.2034
+      },
+      "four": {
+       "n": 22,
+       "acc": 0.8182,
+       "acc_per_token": 0.8636,
+       "chance": 0.25
+      },
+      "circle": {
+       "n": 1,
+       "acc": 0.0,
+       "acc_per_token": 0.0,
+       "chance": 0.5
+      },
+      "box": {
+       "n": 11,
+       "acc": 0.5455,
+       "acc_per_token": 0.4545,
+       "chance": 0.0833
+      }
+     },
+     "Vocabulary: Health and fitness": {
+      "all": {
+       "n": 21,
+       "acc": 0.9524,
+       "acc_per_token": 0.9524,
+       "chance": 0.3571
+      },
+      "four": {
+       "n": 12,
+       "acc": 0.9167,
+       "acc_per_token": 0.9167,
+       "chance": 0.25
+      },
+      "circle": {
+       "n": 9,
+       "acc": 1.0,
+       "acc_per_token": 1.0,
+       "chance": 0.5
+      }
+     },
+     "Progress Test": {
+      "all": {
+       "n": 68,
+       "acc": 0.8824,
+       "acc_per_token": 0.8676,
+       "chance": 0.25
+      },
+      "four": {
+       "n": 68,
+       "acc": 0.8824,
+       "acc_per_token": 0.8676,
+       "chance": 0.25
+      }
+     },
+     "Grammar: The passive/ the causative/ direct and": {
+      "all": {
+       "n": 10,
+       "acc": 0.9,
+       "acc_per_token": 0.8,
+       "chance": 0.275
+      },
+      "four": {
+       "n": 9,
+       "acc": 0.8889,
+       "acc_per_token": 0.7778,
+       "chance": 0.25
+      },
+      "circle": {
+       "n": 1,
+       "acc": 1.0,
+       "acc_per_token": 1.0,
+       "chance": 0.5
+      }
+     },
+     "Vocabulary: Food and drink": {
+      "all": {
+       "n": 13,
+       "acc": 0.6923,
+       "acc_per_token": 0.7692,
+       "chance": 0.4551
+      },
+      "circle": {
+       "n": 13,
+       "acc": 0.6923,
+       "acc_per_token": 0.7692,
+       "chance": 0.4551
+      }
+     },
+     "Grammar: -ing form or infinitive/ prefer, would": {
+      "all": {
+       "n": 19,
+       "acc": 0.9474,
+       "acc_per_token": 0.8421,
+       "chance": 0.3684
+      },
+      "four": {
+       "n": 10,
+       "acc": 1.0,
+       "acc_per_token": 0.9,
+       "chance": 0.25
+      },
+      "circle": {
+       "n": 9,
+       "acc": 0.8889,
+       "acc_per_token": 0.7778,
+       "chance": 0.5
+      }
+     },
+     "Vocabulary: Education and learning": {
+      "all": {
+       "n": 24,
+       "acc": 0.9583,
+       "acc_per_token": 0.9583,
+       "chance": 0.3542
+      },
+      "four": {
+       "n": 14,
+       "acc": 0.9286,
+       "acc_per_token": 0.9286,
+       "chance": 0.25
+      },
+      "circle": {
+       "n": 10,
+       "acc": 1.0,
+       "acc_per_token": 1.0,
+       "chance": 0.5
+      }
+     },
+     "Grammar: Questions/ question tags/ indirect": {
+      "all": {
+       "n": 29,
+       "acc": 0.7931,
+       "acc_per_token": 0.8621,
+       "chance": 0.2893
+      },
+      "four": {
+       "n": 12,
+       "acc": 1.0,
+       "acc_per_token": 0.9167,
+       "chance": 0.25
+      },
+      "circle": {
+       "n": 9,
+       "acc": 0.5556,
+       "acc_per_token": 0.8889,
+       "chance": 0.5
+      },
+      "box": {
+       "n": 8,
+       "acc": 0.75,
+       "acc_per_token": 0.75,
+       "chance": 0.1111
+      }
+     },
+     "Vocabulary: Weather and the environment": {
+      "all": {
+       "n": 22,
+       "acc": 1.0,
+       "acc_per_token": 1.0,
+       "chance": 0.5
+      },
+      "circle": {
+       "n": 22,
+       "acc": 1.0,
+       "acc_per_token": 1.0,
+       "chance": 0.5
+      }
+     },
+     "Vocabulary: Money and shopping": {
+      "all": {
+       "n": 9,
+       "acc": 1.0,
+       "acc_per_token": 1.0,
+       "chance": 0.5
+      },
+      "circle": {
+       "n": 9,
+       "acc": 1.0,
+       "acc_per_token": 1.0,
+       "chance": 0.5
+      }
+     },
+     "Grammar: Relative clauses/ participles": {
+      "all": {
+       "n": 29,
+       "acc": 0.8621,
+       "acc_per_token": 0.8621,
+       "chance": 0.431
+      },
+      "four": {
+       "n": 8,
+       "acc": 0.875,
+       "acc_per_token": 0.875,
+       "chance": 0.25
+      },
+      "circle": {
+       "n": 21,
+       "acc": 0.8571,
+       "acc_per_token": 0.8571,
+       "chance": 0.5
+      }
+     },
+     "Vocabulary: Entertainment": {
+      "all": {
+       "n": 19,
+       "acc": 0.7895,
+       "acc_per_token": 0.7895,
+       "chance": 0.3421
+      },
+      "four": {
+       "n": 12,
+       "acc": 0.75,
+       "acc_per_token": 0.75,
+       "chance": 0.25
+      },
+      "circle": {
+       "n": 7,
+       "acc": 0.8571,
+       "acc_per_token": 0.8571,
+       "chance": 0.5
+      }
+     },
+     "Grammar: Unreal past, wishes/ contrast": {
+      "all": {
+       "n": 10,
+       "acc": 0.8,
+       "acc_per_token": 0.9,
+       "chance": 0.25
+      },
+      "four": {
+       "n": 10,
+       "acc": 0.8,
+       "acc_per_token": 0.9,
+       "chance": 0.25
+      }
+     },
+     "Vocabulary: Fashion and design": {
+      "all": {
+       "n": 21,
+       "acc": 0.8095,
+       "acc_per_token": 0.8095,
+       "chance": 0.3452
+      },
+      "four": {
+       "n": 13,
+       "acc": 0.7692,
+       "acc_per_token": 0.7692,
+       "chance": 0.25
+      },
+      "circle": {
+       "n": 8,
+       "acc": 0.875,
+       "acc_per_token": 0.875,
+       "chance": 0.5
+      }
+     },
+     "Grammar: Inversions/ possessives": {
+      "all": {
+       "n": 18,
+       "acc": 0.8333,
+       "acc_per_token": 0.8889,
+       "chance": 0.1944
+      },
+      "four": {
+       "n": 10,
+       "acc": 0.9,
+       "acc_per_token": 1.0,
+       "chance": 0.25
+      },
+      "box": {
+       "n": 8,
+       "acc": 0.75,
+       "acc_per_token": 0.75,
+       "chance": 0.125
+      }
+     },
+     "Vocabulary: Work and business": {
+      "all": {
+       "n": 16,
+       "acc": 0.9375,
+       "acc_per_token": 0.9375,
+       "chance": 0.375
+      },
+      "four": {
+       "n": 6,
+       "acc": 1.0,
+       "acc_per_token": 1.0,
+       "chance": 0.25
+      },
+      "circle": {
+       "n": 10,
+       "acc": 0.9,
+       "acc_per_token": 0.9,
+       "chance": 0.45
+      }
+     }
+    },
+    "weak": [
+     {
+      "area": "Grammar: Modals: ability, permission, advice,",
+      "options": 2,
+      "n": 1,
+      "acc": 0.0,
+      "acc_per_token": 0.0,
+      "chance": 0.5
+     },
+     {
+      "area": "Grammar: Conditionals: zero, first, second, third,",
+      "options": 2,
+      "n": 4,
+      "acc": 0.25,
+      "acc_per_token": 0.25,
+      "chance": 0.5
+     },
+     {
+      "area": "Grammar: Past time: past simple, past continuous,",
+      "options": 4,
+      "n": 8,
+      "acc": 0.5,
+      "acc_per_token": 0.75,
+      "chance": 0.25
+     },
+     {
+      "area": "Grammar: Future time/ present tenses in time",
+      "options": 2,
+      "n": 4,
+      "acc": 0.5,
+      "acc_per_token": 0.25,
+      "chance": 0.5
+     },
+     {
+      "area": "Grammar: Questions/ question tags/ indirect",
+      "options": 2,
+      "n": 9,
+      "acc": 0.5556,
+      "acc_per_token": 0.8889,
+      "chance": 0.5
+     },
+     {
+      "area": "Vocabulary: Food and drink",
+      "options": 2,
+      "n": 10,
+      "acc": 0.7,
+      "acc_per_token": 0.8,
+      "chance": 0.5
+     }
+    ]
+   },
+   "lfm": {
+    "head": {
+     "set": "b2",
+     "arm": "lfm",
+     "device": "cpu (torch)",
+     "load_s": 15.2,
+     "score_s": 4034.3,
+     "sentences": 2968,
+     "date": "2026-12-04"
+    },
+    "overall": {
+     "n": 806,
+     "acc": 0.8462,
+     "acc_per_token": 0.8127,
+     "chance": 0.3155,
+     "ci95": [
+      0.8213,
+      0.871
+     ]
+    },
+    "by_kind": {
+     "four": {
+      "n": 514,
+      "acc": 0.8366,
+      "acc_per_token": 0.8093,
+      "chance": 0.25
+     },
+     "circle": {
+      "n": 243,
+      "acc": 0.893,
+      "acc_per_token": 0.8477,
+      "chance": 0.4949
+     },
+     "box": {
+      "n": 49,
+      "acc": 0.7143,
+      "acc_per_token": 0.6735,
+      "chance": 0.1127
+     }
+    },
+    "by_options": {
+     "2": {
+      "n": 236,
+      "acc": 0.8941,
+      "acc_per_token": 0.8475,
+      "chance": 0.5
+     },
+     "3": {
+      "n": 6,
+      "acc": 0.8333,
+      "acc_per_token": 0.8333,
+      "chance": 0.3333
+     },
+     "4": {
+      "n": 515,
+      "acc": 0.8369,
+      "acc_per_token": 0.8097,
+      "chance": 0.25
+     },
+     "7": {
+      "n": 12,
+      "acc": 0.6667,
+      "acc_per_token": 0.6667,
+      "chance": 0.1429
+     },
+     "8": {
+      "n": 8,
+      "acc": 0.875,
+      "acc_per_token": 0.875,
+      "chance": 0.125
+     },
+     "9": {
+      "n": 8,
+      "acc": 0.625,
+      "acc_per_token": 0.625,
+      "chance": 0.1111
+     },
+     "10": {
+      "n": 10,
+      "acc": 0.8,
+      "acc_per_token": 0.8,
+      "chance": 0.1
+     },
+     "12": {
+      "n": 11,
+      "acc": 0.6364,
+      "acc_per_token": 0.4545,
+      "chance": 0.0833
+     }
+    },
+    "by_unit": {
+     "Grammar: Present time: present simple, present": {
+      "all": {
+       "n": 30,
+       "acc": 0.6,
+       "acc_per_token": 0.6,
+       "chance": 0.2917
+      },
+      "four": {
+       "n": 9,
+       "acc": 0.5556,
+       "acc_per_token": 0.6667,
+       "chance": 0.25
+      },
+      "circle": {
+       "n": 11,
+       "acc": 0.4545,
+       "acc_per_token": 0.3636,
+       "chance": 0.5
+      },
+      "box": {
+       "n": 10,
+       "acc": 0.8,
+       "acc_per_token": 0.8,
+       "chance": 0.1
+      }
+     },
+     "Vocabulary: Travel and transport": {
+      "all": {
+       "n": 27,
+       "acc": 1.0,
+       "acc_per_token": 1.0,
+       "chance": 0.3148
+      },
+      "four": {
+       "n": 20,
+       "acc": 1.0,
+       "acc_per_token": 1.0,
+       "chance": 0.25
+      },
+      "circle": {
+       "n": 7,
+       "acc": 1.0,
+       "acc_per_token": 1.0,
+       "chance": 0.5
+      }
+     },
+     "Review": {
+      "all": {
+       "n": 169,
+       "acc": 0.858,
+       "acc_per_token": 0.8402,
+       "chance": 0.2475
+      },
+      "four": {
+       "n": 165,
+       "acc": 0.8606,
+       "acc_per_token": 0.8424,
+       "chance": 0.25
+      },
+      "box": {
+       "n": 4,
+       "acc": 0.75,
+       "acc_per_token": 0.75,
+       "chance": 0.1429
+      }
+     },
+     "Grammar: Past time: past simple, past continuous,": {
+      "all": {
+       "n": 32,
+       "acc": 0.8438,
+       "acc_per_token": 0.6875,
+       "chance": 0.4375
+      },
+      "four": {
+       "n": 8,
+       "acc": 0.625,
+       "acc_per_token": 0.625,
+       "chance": 0.25
+      },
+      "circle": {
+       "n": 24,
+       "acc": 0.9167,
+       "acc_per_token": 0.7083,
+       "chance": 0.5
+      }
+     },
+     "Vocabulary: Hobbies, sport and games": {
+      "all": {
+       "n": 22,
+       "acc": 0.8636,
+       "acc_per_token": 0.8182,
+       "chance": 0.3409
+      },
+      "four": {
+       "n": 14,
+       "acc": 0.7857,
+       "acc_per_token": 0.7857,
+       "chance": 0.25
+      },
+      "circle": {
+       "n": 8,
+       "acc": 1.0,
+       "acc_per_token": 0.875,
+       "chance": 0.5
+      }
+     },
+     "Grammar: Future time/ present tenses in time": {
+      "all": {
+       "n": 4,
+       "acc": 0.5,
+       "acc_per_token": 0.75,
+       "chance": 0.5
+      },
+      "circle": {
+       "n": 4,
+       "acc": 0.5,
+       "acc_per_token": 0.75,
+       "chance": 0.5
+      }
+     },
+     "Vocabulary: Science and technology": {
+      "all": {
+       "n": 28,
+       "acc": 0.8214,
+       "acc_per_token": 0.8214,
+       "chance": 0.3036
+      },
+      "four": {
+       "n": 22,
+       "acc": 0.7727,
+       "acc_per_token": 0.7727,
+       "chance": 0.25
+      },
+      "circle": {
+       "n": 6,
+       "acc": 1.0,
+       "acc_per_token": 1.0,
+       "chance": 0.5
+      }
+     },
+     "Grammar: Articles/ countable and uncountable nouns/": {
+      "all": {
+       "n": 32,
+       "acc": 0.9062,
+       "acc_per_token": 0.8125,
+       "chance": 0.3281
+      },
+      "four": {
+       "n": 22,
+       "acc": 0.8636,
+       "acc_per_token": 0.7273,
+       "chance": 0.25
+      },
+      "circle": {
+       "n": 10,
+       "acc": 1.0,
+       "acc_per_token": 1.0,
+       "chance": 0.5
+      }
+     },
+     "Vocabulary: The media": {
+      "all": {
+       "n": 16,
+       "acc": 0.9375,
+       "acc_per_token": 0.9375,
+       "chance": 0.3333
+      },
+      "four": {
+       "n": 10,
+       "acc": 0.9,
+       "acc_per_token": 0.9,
+       "chance": 0.25
+      },
+      "circle": {
+       "n": 6,
+       "acc": 1.0,
+       "acc_per_token": 1.0,
+       "chance": 0.4722
+      }
+     },
+     "Grammar: Conditionals: zero, first, second, third,": {
+      "all": {
+       "n": 14,
+       "acc": 0.6429,
+       "acc_per_token": 0.7143,
+       "chance": 0.3214
+      },
+      "four": {
+       "n": 10,
+       "acc": 0.7,
+       "acc_per_token": 0.8,
+       "chance": 0.25
+      },
+      "circle": {
+       "n": 4,
+       "acc": 0.5,
+       "acc_per_token": 0.5,
+       "chance": 0.5
+      }
+     },
+     "Vocabulary: People and society": {
+      "all": {
+       "n": 34,
+       "acc": 0.8529,
+       "acc_per_token": 0.8824,
+       "chance": 0.2836
+      },
+      "four": {
+       "n": 18,
+       "acc": 0.8889,
+       "acc_per_token": 0.9444,
+       "chance": 0.25
+      },
+      "circle": {
+       "n": 8,
+       "acc": 1.0,
+       "acc_per_token": 1.0,
+       "chance": 0.5
+      },
+      "box": {
+       "n": 8,
+       "acc": 0.625,
+       "acc_per_token": 0.625,
+       "chance": 0.1429
+      }
+     },
+     "Grammar: Comparatives and superlatives/ so, such,": {
+      "all": {
+       "n": 29,
+       "acc": 0.931,
+       "acc_per_token": 0.931,
+       "chance": 0.4138
+      },
+      "four": {
+       "n": 10,
+       "acc": 0.9,
+       "acc_per_token": 0.9,
+       "chance": 0.25
+      },
+      "circle": {
+       "n": 19,
+       "acc": 0.9474,
+       "acc_per_token": 0.9474,
+       "chance": 0.5
+      }
+     },
+     "Vocabulary: The law and crime": {
+      "all": {
+       "n": 7,
+       "acc": 1.0,
+       "acc_per_token": 1.0,
+       "chance": 0.5
+      },
+      "circle": {
+       "n": 7,
+       "acc": 1.0,
+       "acc_per_token": 1.0,
+       "chance": 0.5
+      }
+     },
+     "Grammar: Modals: ability, permission, advice,": {
+      "all": {
+       "n": 34,
+       "acc": 0.7059,
+       "acc_per_token": 0.6765,
+       "chance": 0.2034
+      },
+      "four": {
+       "n": 22,
+       "acc": 0.7727,
+       "acc_per_token": 0.8182,
+       "chance": 0.25
+      },
+      "circle": {
+       "n": 1,
+       "acc": 0.0,
+       "acc_per_token": 0.0,
+       "chance": 0.5
+      },
+      "box": {
+       "n": 11,
+       "acc": 0.6364,
+       "acc_per_token": 0.4545,
+       "chance": 0.0833
+      }
+     },
+     "Vocabulary: Health and fitness": {
+      "all": {
+       "n": 21,
+       "acc": 0.8095,
+       "acc_per_token": 0.8095,
+       "chance": 0.3571
+      },
+      "four": {
+       "n": 12,
+       "acc": 0.6667,
+       "acc_per_token": 0.6667,
+       "chance": 0.25
+      },
+      "circle": {
+       "n": 9,
+       "acc": 1.0,
+       "acc_per_token": 1.0,
+       "chance": 0.5
+      }
+     },
+     "Progress Test": {
+      "all": {
+       "n": 68,
+       "acc": 0.8676,
+       "acc_per_token": 0.7794,
+       "chance": 0.25
+      },
+      "four": {
+       "n": 68,
+       "acc": 0.8676,
+       "acc_per_token": 0.7794,
+       "chance": 0.25
+      }
+     },
+     "Grammar: The passive/ the causative/ direct and": {
+      "all": {
+       "n": 10,
+       "acc": 0.9,
+       "acc_per_token": 0.7,
+       "chance": 0.275
+      },
+      "four": {
+       "n": 9,
+       "acc": 0.8889,
+       "acc_per_token": 0.6667,
+       "chance": 0.25
+      },
+      "circle": {
+       "n": 1,
+       "acc": 1.0,
+       "acc_per_token": 1.0,
+       "chance": 0.5
+      }
+     },
+     "Vocabulary: Food and drink": {
+      "all": {
+       "n": 13,
+       "acc": 0.7692,
+       "acc_per_token": 0.7692,
+       "chance": 0.4551
+      },
+      "circle": {
+       "n": 13,
+       "acc": 0.7692,
+       "acc_per_token": 0.7692,
+       "chance": 0.4551
+      }
+     },
+     "Grammar: -ing form or infinitive/ prefer, would": {
+      "all": {
+       "n": 19,
+       "acc": 0.9474,
+       "acc_per_token": 0.6842,
+       "chance": 0.3684
+      },
+      "four": {
+       "n": 10,
+       "acc": 1.0,
+       "acc_per_token": 0.7,
+       "chance": 0.25
+      },
+      "circle": {
+       "n": 9,
+       "acc": 0.8889,
+       "acc_per_token": 0.6667,
+       "chance": 0.5
+      }
+     },
+     "Vocabulary: Education and learning": {
+      "all": {
+       "n": 24,
+       "acc": 0.9167,
+       "acc_per_token": 0.9167,
+       "chance": 0.3542
+      },
+      "four": {
+       "n": 14,
+       "acc": 0.9286,
+       "acc_per_token": 0.9286,
+       "chance": 0.25
+      },
+      "circle": {
+       "n": 10,
+       "acc": 0.9,
+       "acc_per_token": 0.9,
+       "chance": 0.5
+      }
+     },
+     "Grammar: Questions/ question tags/ indirect": {
+      "all": {
+       "n": 29,
+       "acc": 0.6207,
+       "acc_per_token": 0.5862,
+       "chance": 0.2893
+      },
+      "four": {
+       "n": 12,
+       "acc": 0.5,
+       "acc_per_token": 0.5,
+       "chance": 0.25
+      },
+      "circle": {
+       "n": 9,
+       "acc": 0.7778,
+       "acc_per_token": 0.6667,
+       "chance": 0.5
+      },
+      "box": {
+       "n": 8,
+       "acc": 0.625,
+       "acc_per_token": 0.625,
+       "chance": 0.1111
+      }
+     },
+     "Vocabulary: Weather and the environment": {
+      "all": {
+       "n": 22,
+       "acc": 1.0,
+       "acc_per_token": 1.0,
+       "chance": 0.5
+      },
+      "circle": {
+       "n": 22,
+       "acc": 1.0,
+       "acc_per_token": 1.0,
+       "chance": 0.5
+      }
+     },
+     "Vocabulary: Money and shopping": {
+      "all": {
+       "n": 9,
+       "acc": 1.0,
+       "acc_per_token": 1.0,
+       "chance": 0.5
+      },
+      "circle": {
+       "n": 9,
+       "acc": 1.0,
+       "acc_per_token": 1.0,
+       "chance": 0.5
+      }
+     },
+     "Grammar: Relative clauses/ participles": {
+      "all": {
+       "n": 29,
+       "acc": 0.931,
+       "acc_per_token": 0.931,
+       "chance": 0.431
+      },
+      "four": {
+       "n": 8,
+       "acc": 1.0,
+       "acc_per_token": 1.0,
+       "chance": 0.25
+      },
+      "circle": {
+       "n": 21,
+       "acc": 0.9048,
+       "acc_per_token": 0.9048,
+       "chance": 0.5
+      }
+     },
+     "Vocabulary: Entertainment": {
+      "all": {
+       "n": 19,
+       "acc": 0.8421,
+       "acc_per_token": 0.7895,
+       "chance": 0.3421
+      },
+      "four": {
+       "n": 12,
+       "acc": 0.75,
+       "acc_per_token": 0.6667,
+       "chance": 0.25
+      },
+      "circle": {
+       "n": 7,
+       "acc": 1.0,
+       "acc_per_token": 1.0,
+       "chance": 0.5
+      }
+     },
+     "Grammar: Unreal past, wishes/ contrast": {
+      "all": {
+       "n": 10,
+       "acc": 0.7,
+       "acc_per_token": 0.6,
+       "chance": 0.25
+      },
+      "four": {
+       "n": 10,
+       "acc": 0.7,
+       "acc_per_token": 0.6,
+       "chance": 0.25
+      }
+     },
+     "Vocabulary: Fashion and design": {
+      "all": {
+       "n": 21,
+       "acc": 0.8571,
+       "acc_per_token": 0.7619,
+       "chance": 0.3452
+      },
+      "four": {
+       "n": 13,
+       "acc": 0.8462,
+       "acc_per_token": 0.8462,
+       "chance": 0.25
+      },
+      "circle": {
+       "n": 8,
+       "acc": 0.875,
+       "acc_per_token": 0.625,
+       "chance": 0.5
+      }
+     },
+     "Grammar: Inversions/ possessives": {
+      "all": {
+       "n": 18,
+       "acc": 0.8333,
+       "acc_per_token": 0.8889,
+       "chance": 0.1944
+      },
+      "four": {
+       "n": 10,
+       "acc": 0.8,
+       "acc_per_token": 0.9,
+       "chance": 0.25
+      },
+      "box": {
+       "n": 8,
+       "acc": 0.875,
+       "acc_per_token": 0.875,
+       "chance": 0.125
+      }
+     },
+     "Vocabulary: Work and business": {
+      "all": {
+       "n": 16,
+       "acc": 0.875,
+       "acc_per_token": 0.875,
+       "chance": 0.375
+      },
+      "four": {
+       "n": 6,
+       "acc": 1.0,
+       "acc_per_token": 1.0,
+       "chance": 0.25
+      },
+      "circle": {
+       "n": 10,
+       "acc": 0.8,
+       "acc_per_token": 0.8,
+       "chance": 0.45
+      }
+     }
+    },
+    "weak": [
+     {
+      "area": "Grammar: Modals: ability, permission, advice,",
+      "options": 2,
+      "n": 1,
+      "acc": 0.0,
+      "acc_per_token": 0.0,
+      "chance": 0.5
+     },
+     {
+      "area": "Grammar: Present time: present simple, present",
+      "options": 2,
+      "n": 11,
+      "acc": 0.4545,
+      "acc_per_token": 0.3636,
+      "chance": 0.5
+     },
+     {
+      "area": "Grammar: Future time/ present tenses in time",
+      "options": 2,
+      "n": 4,
+      "acc": 0.5,
+      "acc_per_token": 0.75,
+      "chance": 0.5
+     },
+     {
+      "area": "Grammar: Conditionals: zero, first, second, third,",
+      "options": 2,
+      "n": 4,
+      "acc": 0.5,
+      "acc_per_token": 0.5,
+      "chance": 0.5
+     },
+     {
+      "area": "Grammar: Questions/ question tags/ indirect",
+      "options": 4,
+      "n": 12,
+      "acc": 0.5,
+      "acc_per_token": 0.5,
+      "chance": 0.25
+     },
+     {
+      "area": "Grammar: Present time: present simple, present",
+      "options": 4,
+      "n": 9,
+      "acc": 0.5556,
+      "acc_per_token": 0.6667,
+      "chance": 0.25
+     },
+     {
+      "area": "Vocabulary: Work and business",
+      "options": 2,
+      "n": 7,
+      "acc": 0.7143,
+      "acc_per_token": 0.7143,
+      "chance": 0.5
+     }
+    ]
+   },
+   "regression_line": {
+    "base": 0.871,
+    "half_width": 0.0229,
+    "floor": 0.848,
+    "talk": 0.866,
+    "talk_holds": true
+   }
+  },
+  "blimp": {
+   "base": {
+    "head": {
+     "set": "blimp",
+     "arm": "base",
+     "device": "AMD Radeon RX 6750 XT",
+     "load_s": 46.6,
+     "score_s": 1106.1,
+     "sentences": 133958,
+     "date": "2026-12-04",
+     "parts": 7
+    },
+    "overall": {
+     "n": 67000,
+     "acc": 0.8028,
+     "acc_per_token": 0.7864,
+     "chance": 0.5,
+     "ci95": [
+      0.7999,
+      0.8058
+     ]
+    },
+    "by_field": {
+     "morphology": {
+      "n": 18000,
+      "acc": 0.9166,
+      "acc_per_token": 0.9045,
+      "chance": 0.5
+     },
+     "semantics": {
+      "n": 9000,
+      "acc": 0.7541,
+      "acc_per_token": 0.735,
+      "chance": 0.5
+     },
+     "syntax": {
+      "n": 26000,
+      "acc": 0.7641,
+      "acc_per_token": 0.7387,
+      "chance": 0.5
+     },
+     "syntax/semantics": {
+      "n": 1000,
+      "acc": 0.935,
+      "acc_per_token": 0.926,
+      "chance": 0.5
+     },
+     "syntax_semantics": {
+      "n": 13000,
+      "acc": 0.7462,
+      "acc_per_token": 0.743,
+      "chance": 0.5
+     }
+    },
+    "by_phenomenon": {
+     "adjunct_island": 0.853,
+     "anaphor_gender_agreement": 0.969,
+     "anaphor_number_agreement": 0.993,
+     "animate_subject_passive": 0.784,
+     "animate_subject_trans": 0.853,
+     "causative": 0.73,
+     "complex_NP_island": 0.609,
+     "coordinate_structure_constraint_complex_left_branch": 0.666,
+     "coordinate_structure_constraint_object_extraction": 0.836,
+     "determiner_noun_agreement_1": 0.986,
+     "determiner_noun_agreement_2": 0.977,
+     "determiner_noun_agreement_irregular_1": 0.94,
+     "determiner_noun_agreement_irregular_2": 0.959,
+     "determiner_noun_agreement_with_adj_2": 0.933,
+     "determiner_noun_agreement_with_adj_irregular_1": 0.891,
+     "determiner_noun_agreement_with_adj_irregular_2": 0.923,
+     "determiner_noun_agreement_with_adjective_1": 0.953,
+     "distractor_agreement_relational_noun": 0.841,
+     "distractor_agreement_relative_clause": 0.727,
+     "drop_argument": 0.824,
+     "ellipsis_n_bar_1": 0.866,
+     "ellipsis_n_bar_2": 0.842,
+     "existential_there_object_raising": 0.854,
+     "existential_there_quantifiers_1": 0.996,
+     "existential_there_quantifiers_2": 0.361,
+     "existential_there_subject_raising": 0.886,
+     "expletive_it_object_raising": 0.771,
+     "inchoative": 0.691,
+     "intransitive": 0.857,
+     "irregular_past_participle_adjectives": 0.885,
+     "irregular_past_participle_verbs": 0.862,
+     "irregular_plural_subject_verb_agreement_1": 0.904,
+     "irregular_plural_subject_verb_agreement_2": 0.915,
+     "left_branch_island_echo_question": 0.525,
+     "left_branch_island_simple_question": 0.755,
+     "matrix_question_npi_licensor_present": 0.728,
+     "npi_present_1": 0.618,
+     "npi_present_2": 0.649,
+     "only_npi_licensor_present": 0.974,
+     "only_npi_scope": 0.739,
+     "passive_1": 0.869,
+     "passive_2": 0.882,
+     "principle_A_c_command": 0.591,
+     "principle_A_case_1": 1.0,
+     "principle_A_case_2": 0.935,
+     "principle_A_domain_1": 0.978,
+     "principle_A_domain_2": 0.74,
+     "principle_A_domain_3": 0.557,
+     "principle_A_reconstruction": 0.234,
+     "regular_plural_subject_verb_agreement_1": 0.932,
+     "regular_plural_subject_verb_agreement_2": 0.909,
+     "sentential_negation_npi_licensor_present": 0.975,
+     "sentential_negation_npi_scope": 0.795,
+     "sentential_subject_island": 0.246,
+     "superlative_quantifiers_1": 0.739,
+     "superlative_quantifiers_2": 0.747,
+     "tough_vs_raising_1": 0.657,
+     "tough_vs_raising_2": 0.898,
+     "transitive": 0.87,
+     "wh_island": 0.809,
+     "wh_questions_object_gap": 0.818,
+     "wh_questions_subject_gap": 0.94,
+     "wh_questions_subject_gap_long_distance": 0.883,
+     "wh_vs_that_no_gap": 0.983,
+     "wh_vs_that_no_gap_long_distance": 0.969,
+     "wh_vs_that_with_gap": 0.562,
+     "wh_vs_that_with_gap_long_distance": 0.344
+    },
+    "lowest": [
+     {
+      "phenomenon": "principle_A_reconstruction",
+      "n": 1000,
+      "acc": 0.234,
+      "acc_per_token": 0.234,
+      "chance": 0.5
+     },
+     {
+      "phenomenon": "sentential_subject_island",
+      "n": 1000,
+      "acc": 0.246,
+      "acc_per_token": 0.246,
+      "chance": 0.5
+     },
+     {
+      "phenomenon": "wh_vs_that_with_gap_long_distance",
+      "n": 1000,
+      "acc": 0.344,
+      "acc_per_token": 0.344,
+      "chance": 0.5
+     },
+     {
+      "phenomenon": "existential_there_quantifiers_2",
+      "n": 1000,
+      "acc": 0.361,
+      "acc_per_token": 0.361,
+      "chance": 0.5
+     },
+     {
+      "phenomenon": "left_branch_island_echo_question",
+      "n": 1000,
+      "acc": 0.525,
+      "acc_per_token": 0.637,
+      "chance": 0.5
+     },
+     {
+      "phenomenon": "principle_A_domain_3",
+      "n": 1000,
+      "acc": 0.557,
+      "acc_per_token": 0.579,
+      "chance": 0.5
+     },
+     {
+      "phenomenon": "wh_vs_that_with_gap",
+      "n": 1000,
+      "acc": 0.562,
+      "acc_per_token": 0.562,
+      "chance": 0.5
+     },
+     {
+      "phenomenon": "principle_A_c_command",
+      "n": 1000,
+      "acc": 0.591,
+      "acc_per_token": 0.591,
+      "chance": 0.5
+     }
+    ]
+   },
+   "talk": {
+    "head": {
+     "set": "blimp",
+     "arm": "talk",
+     "device": "AMD Radeon RX 6750 XT",
+     "load_s": 45.4,
+     "score_s": 1134.3,
+     "sentences": 133958,
+     "date": "2026-12-04",
+     "parts": 7
+    },
+    "overall": {
+     "n": 67000,
+     "acc": 0.8028,
+     "acc_per_token": 0.7895,
+     "chance": 0.5,
+     "ci95": [
+      0.7999,
+      0.8057
+     ]
+    },
+    "by_field": {
+     "morphology": {
+      "n": 18000,
+      "acc": 0.9199,
+      "acc_per_token": 0.9104,
+      "chance": 0.5
+     },
+     "semantics": {
+      "n": 9000,
+      "acc": 0.7594,
+      "acc_per_token": 0.7402,
+      "chance": 0.5
+     },
+     "syntax": {
+      "n": 26000,
+      "acc": 0.7575,
+      "acc_per_token": 0.7376,
+      "chance": 0.5
+     },
+     "syntax/semantics": {
+      "n": 1000,
+      "acc": 0.917,
+      "acc_per_token": 0.913,
+      "chance": 0.5
+     },
+     "syntax_semantics": {
+      "n": 13000,
+      "acc": 0.7524,
+      "acc_per_token": 0.7505,
+      "chance": 0.5
+     }
+    },
+    "by_phenomenon": {
+     "adjunct_island": 0.838,
+     "anaphor_gender_agreement": 0.983,
+     "anaphor_number_agreement": 0.993,
+     "animate_subject_passive": 0.743,
+     "animate_subject_trans": 0.864,
+     "causative": 0.725,
+     "complex_NP_island": 0.567,
+     "coordinate_structure_constraint_complex_left_branch": 0.668,
+     "coordinate_structure_constraint_object_extraction": 0.829,
+     "determiner_noun_agreement_1": 0.985,
+     "determiner_noun_agreement_2": 0.976,
+     "determiner_noun_agreement_irregular_1": 0.949,
+     "determiner_noun_agreement_irregular_2": 0.943,
+     "determiner_noun_agreement_with_adj_2": 0.937,
+     "determiner_noun_agreement_with_adj_irregular_1": 0.893,
+     "determiner_noun_agreement_with_adj_irregular_2": 0.912,
+     "determiner_noun_agreement_with_adjective_1": 0.951,
+     "distractor_agreement_relational_noun": 0.85,
+     "distractor_agreement_relative_clause": 0.76,
+     "drop_argument": 0.815,
+     "ellipsis_n_bar_1": 0.837,
+     "ellipsis_n_bar_2": 0.793,
+     "existential_there_object_raising": 0.861,
+     "existential_there_quantifiers_1": 0.996,
+     "existential_there_quantifiers_2": 0.508,
+     "existential_there_subject_raising": 0.877,
+     "expletive_it_object_raising": 0.767,
+     "inchoative": 0.674,
+     "intransitive": 0.867,
+     "irregular_past_participle_adjectives": 0.915,
+     "irregular_past_participle_verbs": 0.882,
+     "irregular_plural_subject_verb_agreement_1": 0.897,
+     "irregular_plural_subject_verb_agreement_2": 0.912,
+     "left_branch_island_echo_question": 0.582,
+     "left_branch_island_simple_question": 0.764,
+     "matrix_question_npi_licensor_present": 0.683,
+     "npi_present_1": 0.608,
+     "npi_present_2": 0.65,
+     "only_npi_licensor_present": 0.992,
+     "only_npi_scope": 0.769,
+     "passive_1": 0.858,
+     "passive_2": 0.872,
+     "principle_A_c_command": 0.577,
+     "principle_A_case_1": 1.0,
+     "principle_A_case_2": 0.917,
+     "principle_A_domain_1": 0.973,
+     "principle_A_domain_2": 0.696,
+     "principle_A_domain_3": 0.554,
+     "principle_A_reconstruction": 0.355,
+     "regular_plural_subject_verb_agreement_1": 0.937,
+     "regular_plural_subject_verb_agreement_2": 0.884,
+     "sentential_negation_npi_licensor_present": 0.981,
+     "sentential_negation_npi_scope": 0.8,
+     "sentential_subject_island": 0.279,
+     "superlative_quantifiers_1": 0.736,
+     "superlative_quantifiers_2": 0.681,
+     "tough_vs_raising_1": 0.694,
+     "tough_vs_raising_2": 0.858,
+     "transitive": 0.828,
+     "wh_island": 0.784,
+     "wh_questions_object_gap": 0.776,
+     "wh_questions_subject_gap": 0.907,
+     "wh_questions_subject_gap_long_distance": 0.859,
+     "wh_vs_that_no_gap": 0.97,
+     "wh_vs_that_no_gap_long_distance": 0.941,
+     "wh_vs_that_with_gap": 0.65,
+     "wh_vs_that_with_gap_long_distance": 0.405
+    },
+    "lowest": [
+     {
+      "phenomenon": "sentential_subject_island",
+      "n": 1000,
+      "acc": 0.279,
+      "acc_per_token": 0.279,
+      "chance": 0.5
+     },
+     {
+      "phenomenon": "principle_A_reconstruction",
+      "n": 1000,
+      "acc": 0.355,
+      "acc_per_token": 0.355,
+      "chance": 0.5
+     },
+     {
+      "phenomenon": "wh_vs_that_with_gap_long_distance",
+      "n": 1000,
+      "acc": 0.405,
+      "acc_per_token": 0.405,
+      "chance": 0.5
+     },
+     {
+      "phenomenon": "existential_there_quantifiers_2",
+      "n": 1000,
+      "acc": 0.508,
+      "acc_per_token": 0.508,
+      "chance": 0.5
+     },
+     {
+      "phenomenon": "principle_A_domain_3",
+      "n": 1000,
+      "acc": 0.554,
+      "acc_per_token": 0.588,
+      "chance": 0.5
+     },
+     {
+      "phenomenon": "complex_NP_island",
+      "n": 1000,
+      "acc": 0.567,
+      "acc_per_token": 0.567,
+      "chance": 0.5
+     },
+     {
+      "phenomenon": "principle_A_c_command",
+      "n": 1000,
+      "acc": 0.577,
+      "acc_per_token": 0.577,
+      "chance": 0.5
+     },
+     {
+      "phenomenon": "left_branch_island_echo_question",
+      "n": 1000,
+      "acc": 0.582,
+      "acc_per_token": 0.683,
+      "chance": 0.5
+     }
+    ]
+   },
+   "lfm": {
+    "head": {
+     "set": "blimp",
+     "arm": "lfm",
+     "device": "cpu (torch)",
+     "load_s": 12.8,
+     "score_s": 2358.8,
+     "sentences": 2680,
+     "date": "2026-12-04"
+    },
+    "overall": {
+     "n": 1340,
+     "acc": 0.744,
+     "acc_per_token": 0.7179,
+     "chance": 0.5,
+     "ci95": [
+      0.7201,
+      0.7679
+     ]
+    },
+    "by_field": {
+     "morphology": {
+      "n": 360,
+      "acc": 0.8111,
+      "acc_per_token": 0.7889,
+      "chance": 0.5
+     },
+     "semantics": {
+      "n": 180,
+      "acc": 0.7111,
+      "acc_per_token": 0.7333,
+      "chance": 0.5
+     },
+     "syntax": {
+      "n": 520,
+      "acc": 0.7365,
+      "acc_per_token": 0.6942,
+      "chance": 0.5
+     },
+     "syntax/semantics": {
+      "n": 20,
+      "acc": 0.9,
+      "acc_per_token": 0.9,
+      "chance": 0.5
+     },
+     "syntax_semantics": {
+      "n": 260,
+      "acc": 0.6769,
+      "acc_per_token": 0.6423,
+      "chance": 0.5
+     }
+    },
+    "by_phenomenon": {
+     "adjunct_island": 0.65,
+     "anaphor_gender_agreement": 0.75,
+     "anaphor_number_agreement": 0.9,
+     "animate_subject_passive": 0.85,
+     "animate_subject_trans": 0.55,
+     "causative": 0.8,
+     "complex_NP_island": 0.45,
+     "coordinate_structure_constraint_complex_left_branch": 0.9,
+     "coordinate_structure_constraint_object_extraction": 0.85,
+     "determiner_noun_agreement_1": 0.95,
+     "determiner_noun_agreement_2": 1.0,
+     "determiner_noun_agreement_irregular_1": 1.0,
+     "determiner_noun_agreement_irregular_2": 0.9,
+     "determiner_noun_agreement_with_adj_2": 1.0,
+     "determiner_noun_agreement_with_adj_irregular_1": 1.0,
+     "determiner_noun_agreement_with_adj_irregular_2": 0.8,
+     "determiner_noun_agreement_with_adjective_1": 0.9,
+     "distractor_agreement_relational_noun": 0.5,
+     "distractor_agreement_relative_clause": 0.35,
+     "drop_argument": 0.7,
+     "ellipsis_n_bar_1": 0.55,
+     "ellipsis_n_bar_2": 0.8,
+     "existential_there_object_raising": 0.6,
+     "existential_there_quantifiers_1": 1.0,
+     "existential_there_quantifiers_2": 1.0,
+     "existential_there_subject_raising": 0.7,
+     "expletive_it_object_raising": 0.7,
+     "inchoative": 0.85,
+     "intransitive": 0.95,
+     "irregular_past_participle_adjectives": 0.65,
+     "irregular_past_participle_verbs": 0.65,
+     "irregular_plural_subject_verb_agreement_1": 0.75,
+     "irregular_plural_subject_verb_agreement_2": 0.8,
+     "left_branch_island_echo_question": 0.6,
+     "left_branch_island_simple_question": 0.85,
+     "matrix_question_npi_licensor_present": 0.45,
+     "npi_present_1": 0.35,
+     "npi_present_2": 0.6,
+     "only_npi_licensor_present": 0.65,
+     "only_npi_scope": 0.8,
+     "passive_1": 0.7,
+     "passive_2": 0.9,
+     "principle_A_c_command": 0.6,
+     "principle_A_case_1": 1.0,
+     "principle_A_case_2": 0.9,
+     "principle_A_domain_1": 1.0,
+     "principle_A_domain_2": 0.55,
+     "principle_A_domain_3": 0.25,
+     "principle_A_reconstruction": 0.45,
+     "regular_plural_subject_verb_agreement_1": 0.75,
+     "regular_plural_subject_verb_agreement_2": 0.95,
+     "sentential_negation_npi_licensor_present": 1.0,
+     "sentential_negation_npi_scope": 0.4,
+     "sentential_subject_island": 0.5,
+     "superlative_quantifiers_1": 0.85,
+     "superlative_quantifiers_2": 0.5,
+     "tough_vs_raising_1": 0.9,
+     "tough_vs_raising_2": 0.85,
+     "transitive": 0.8,
+     "wh_island": 0.6,
+     "wh_questions_object_gap": 0.6,
+     "wh_questions_subject_gap": 1.0,
+     "wh_questions_subject_gap_long_distance": 0.9,
+     "wh_vs_that_no_gap": 0.9,
+     "wh_vs_that_no_gap_long_distance": 0.9,
+     "wh_vs_that_with_gap": 0.5,
+     "wh_vs_that_with_gap_long_distance": 0.5
+    },
+    "lowest": [
+     {
+      "phenomenon": "principle_A_domain_3",
+      "n": 20,
+      "acc": 0.25,
+      "acc_per_token": 0.2,
+      "chance": 0.5
+     },
+     {
+      "phenomenon": "distractor_agreement_relative_clause",
+      "n": 20,
+      "acc": 0.35,
+      "acc_per_token": 0.4,
+      "chance": 0.5
+     },
+     {
+      "phenomenon": "npi_present_1",
+      "n": 20,
+      "acc": 0.35,
+      "acc_per_token": 0.35,
+      "chance": 0.5
+     },
+     {
+      "phenomenon": "sentential_negation_npi_scope",
+      "n": 20,
+      "acc": 0.4,
+      "acc_per_token": 0.4,
+      "chance": 0.5
+     },
+     {
+      "phenomenon": "complex_NP_island",
+      "n": 20,
+      "acc": 0.45,
+      "acc_per_token": 0.45,
+      "chance": 0.5
+     },
+     {
+      "phenomenon": "matrix_question_npi_licensor_present",
+      "n": 20,
+      "acc": 0.45,
+      "acc_per_token": 0.65,
+      "chance": 0.5
+     },
+     {
+      "phenomenon": "principle_A_reconstruction",
+      "n": 20,
+      "acc": 0.45,
+      "acc_per_token": 0.45,
+      "chance": 0.5
+     },
+     {
+      "phenomenon": "distractor_agreement_relational_noun",
+      "n": 20,
+      "acc": 0.5,
+      "acc_per_token": 0.5,
+      "chance": 0.5
+     }
+    ]
+   },
+   "same_sample": {
+    "base": {
+     "n": 1340,
+     "acc": 0.8037,
+     "acc_per_token": 0.7858,
+     "chance": 0.5,
+     "ci95": [
+      0.7828,
+      0.8239
+     ]
+    },
+    "talk": {
+     "n": 1340,
+     "acc": 0.797,
+     "acc_per_token": 0.7836,
+     "chance": 0.5,
+     "ci95": [
+      0.7754,
+      0.8172
+     ]
+    },
+    "lfm": {
+     "n": 1340,
+     "acc": 0.744,
+     "acc_per_token": 0.7179,
+     "chance": 0.5,
+     "ci95": [
+      0.7201,
+      0.7679
+     ]
+    }
+   },
+   "regression_line": {
+    "base": 0.8028,
+    "half_width": 0.0029,
+    "floor": 0.7998,
+    "talk": 0.8028,
+    "talk_holds": true
+   }
+  }
+ }
+}

@@ -230,3 +230,6 @@ _discard/
 
 # browser-test screenshots and page snapshots (tool output)
 .playwright-mcp/
+
+# order 0093: the link denylist (Nick's, local)
+cubby_serve/*.local.txt

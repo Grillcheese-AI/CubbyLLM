@@ -122,9 +122,9 @@ def parser() -> argparse.ArgumentParser:
     ap.add_argument("--books", default=os.environ.get("CUBBY_BOOKS_INDEX") or None,
                     help="the books' index (standin/books.py; default CUBBY_BOOKS_INDEX): asked before the source, "
                          "a fact one author states spoken hedged until a second source states it")
-    ap.add_argument("--world", action="append", default=[], choices=["hdc"],
-                    help="a read-only world behind the wiki world for the ask loop: 'hdc' = the hdc set's Wikidata5M facts "
-                         "(standin/data/hdc_world.py; CUBBY_HDC_WORLD), a changing value said 'as of' its snapshot")
+    ap.add_argument("--world", action="append", default=[], choices=["hdc", "events"],
+                    help="a read-only world behind the wiki world: 'hdc' = Wikidata5M (CUBBY_HDC_WORLD), said 'as of' its "
+                         "snapshot; 'events' = the merged history events (order 0094; CUBBY_EVENTS_WORLD)")
     ap.add_argument("--loci", default=os.environ.get("CUBBY_LOCI_CKPT") or None,
                     help="the 450M checkpoint whose loci path reads a fact before the lookup (order 0007; CUBBY_LOCI_CKPT)")
     ap.add_argument("--tense", action="store_true",
@@ -171,10 +171,13 @@ def boot(args, ap: argparse.ArgumentParser):
         ap.error("give --gguf (the stand-in) or --cubby450m <export> --emitter-adapter <dir> [--talk-adapter <dir>]")
     if args.head_route:                                  # the seats read it at their first decode (seats_450m.route_index)
         os.environ["CB_HEAD_ROUTE_INDEX"] = args.head_route
+    import time as _time                                 # order 0092: the boot's steps, logged with CB_STAGE_TIMES=1
+    marks = [("start", _time.perf_counter())]
     brain = build_serve(args.gguf, args.table, args.n_store, None, args.route_tau, args.n_gpu_layers,
                         talk_gguf=args.talk_gguf, wiki=args.wiki, cubby450m=args.cubby450m,
                         emitter_adapter=args.emitter_adapter, talk_adapter=args.talk_adapter, tokenizer=args.tokenizer,
                         talk_export=args.talk_export)
+    marks.append(("the build", _time.perf_counter()))
     brain.chat.n_candidates = max(1, int(args.chat_candidates))
     brain.chat.history_turns = max(0, int(args.chat_history))
     brain.chat.casual_fallback = bool(args.casual_chat)
@@ -192,6 +195,9 @@ def boot(args, ap: argparse.ArgumentParser):
         if "hdc" in args.world:                          # the hdc world (order 0014)
             from cubbyllm.worlds.hdc_store import HdcWorld
             others.append(HdcWorld())
+        if "events" in args.world:                       # the merged history events (order 0094)
+            from cubbyllm.worlds.events_world import EventsWorld
+            others.append(EventsWorld())
         if others:
             from cubbyllm.worlds.hdc_store import Stores
             world = Stores(world, *others)
@@ -220,6 +226,7 @@ def boot(args, ap: argparse.ArgumentParser):
         if args.history:
             print(f"  every record appended to {args.history} (the sleep cycle's input)", flush=True)
         print(f"  POST /ask {{\"text\": ...}} -> the loop's record; watch it at http://{args.host}:{args.port}/panel", flush=True)
+        marks.append(("the ask loop", _time.perf_counter()))
     brain.board = bool(args.board)
     from cubby_serve.auth_gate import from_args as auth_from_args
     brain.auth = auth_from_args(args)                   # None unless --auth-issuer: the dashboards behind cubby-auth
@@ -287,4 +294,6 @@ def boot(args, ap: argparse.ArgumentParser):
         gen = f"generation {h.generation}" if h.generation is not None else "stores built in memory (no generation manifest)"
         print(f"harness: serving, {gen}; every turn a frame, a budget and a ledger row "
               f"(POST /turn replies carry turn_id, ledger, status, spoken)", flush=True)
+    from cubby_serve.warm import warm_boot             # order 0092 (CB_WARM_BOOT=1): each seat's emit once; off: nothing
+    brain.warm = warm_boot(brain, log=lambda m: print(m, flush=True), marks=marks)
     return brain
