@@ -20,6 +20,13 @@ def regulated_on() -> bool:
     return os.environ.get("CB_MOOD_REGULATION") == "1"
 
 
+def mood_lines_on() -> bool:
+    """Order 0079's learning curve: under ``CB_TALK_FORMAT=2``, the talk context carries the mood lines the drafted rows
+    were made with (`ChatState.mood_lines`). Off by default; off, the context is what it was."""
+    import os
+    return os.environ.get("CB_TALK_MOOD") == "1"
+
+
 # 0079's second round (Nick: "one more", then "Balanced"): a calm, unthreatening exchange counts as slightly safe with
 # nothing warm in it (SAFETY_BASE), and safety quiets attention's push on noradrenaline (FOCUS_SAFE). Measured on about
 # 2,900 Topical-Chat conversations against 0 and 0 (the first round): mild anger 94% -> 52% of turns, strong anger 1%
@@ -175,7 +182,19 @@ class ChatState:
         watch = getattr(self, "watch_lines", None)       # 0096 (CB_EYE=1): the video watched (`cubby_serve.watch`)
         if talk_format.on() and watch:
             out["watch"] = list(watch)
+        if talk_format.on() and mood_lines_on():
+            out.update(self.mood_lines())
         return out
+
+    def mood_lines(self) -> dict:
+        """0079's learning curve (``CB_TALK_MOOD=1``, under ``CB_TALK_FORMAT=2``): the ``Mood:``, ``Shade:`` and
+        ``They seem:`` lines the drafted rows carry, as serving makes them: the hormones' eight scales now, their
+        shade, and the trunk's read of the user's emotion this turn (`ModelAppraiser`, through `nudge`), ``neutral``
+        when there is no read or it names no GoEmotions label."""
+        from ..affect import mood
+        sc = mood.scales(self.chem)
+        label = str((getattr(self, "signals", None) or {}).get("emotion_label") or "").strip().lower()
+        return {"mood": sc, "shade": mood.shade(sc), "seems": label if label in mood.LABEL_PETAL else "neutral"}
 
     def with_history(self, user_text: str) -> str:
         """The prompt for this turn: the previous spoken exchange(s) inline (v9 multi-turn shape), or the bare

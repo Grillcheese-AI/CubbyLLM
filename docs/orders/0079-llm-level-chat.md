@@ -1660,6 +1660,71 @@ chosen. Cowork writes the 40 (user turns fixed in advance) before any arm's repl
 his to say; Cowork's proposal is one blind read, H against A on the 40, and the comparison against the open model
 once, on the adapter that goes forward.
 
+### Code A: the learning curve built (2026-12-04), before Nick runs anything
+Built: `validation/sft/curve_0079.py` (the arm files), `notebooks/_build_talk_curve_0079.py` (the notebook),
+`validation/curve_board_0079.py` (the board's turns), and the serving flag `CB_TALK_MOOD` below. Counts:
+`validation/logs/curve_0079_2026-12-04.json`. Tests: `tests/validation/test_curve_0079.py`,
+`tests/speech/test_talk_mood_0079.py`. Nothing trained; the card was not used.
+
+**The merge on the live folder** (`merge --max-words 35 --nick-rows ... --nick-weight 3`, at `268d90c` and after):
+9,588 drafted rows kept, 5,422 of 35 words or fewer; with Nick's 52 rows x3, 5,578 lines. The same as Cowork's dry run.
+
+**The draw against Cowork's:** the same, conversation for conversation in count:
+
+| arm | conversations | drafted rows (en / fr) | shown | lines |
+|---|---|---|---|---|
+| Q | 226 (184 / 42) | 1,351 (1,072 / 279) | x4 | 5,404 |
+| H | 452 (368 / 84) | 2,566 (2,022 / 544) | x2 | 5,132 |
+| A | 906 (737 / 169) | 5,183 (4,097 / 1,086) | x1 | 5,183 |
+
+The arms nest (Q in H in A), floor of a quarter and a half for each language; no conversation mixes languages or splits.
+
+**The same in every arm** (no number changed): Nick's 156 lines; the emotion read's 38,134 train rows (the pilot's
+913 chat rows out); 40,000 of talk_v3a's rows, each family at its share of its 253,580 converted train rows (largest
+remainder, seed 79). The replay's families: chat 3,368, hist_cause 2,524, hist_effect 2,524, hist_absent 2,366,
+voice_fact 2,208, passage 1,893, passage_web 1,892, fact_absent 1,733, fact_bind 1,262, fact_relation 1,262, bind 1,146,
+voice_social 1,102, profile 1,099, voice_list 1,000, relation 991, passage_absent 946, story_gated 855, story_open 855,
+passage_web_absent 789, quote 789, counter 764, hist_order 631, hist_fact 631, hist_when 631, fact_chain 631,
+fact_counter 631, voice_correct 505, event_relation 500, voice_hello 474, hist_part 473, voice_unconfirmed 394,
+event_bind 373, absent 338, hist_who 316, hist_downstream 316, hist_where 316, quote_absent 316, hist_chain 303,
+event_absent 261, voice_identity 225, event_profile 188, voice_identity_facts 116, event_counter 57, chat_gated 6.
+talk_v3a trained at `--max-len 1024` and kept all 254,231 of its rows, so every converted row may be drawn; 736 of its
+rows cannot be read back into the second shape (727 chat) and are not.
+- **Two additions, not changes:** the held rows (the same in every file) are the 46 held conversations (239 rows), the
+  emotion read's 60 and 8 of talk_v3a's held rows a family (345), 644 in all, every one read (`--eval-n 1000`), so the
+  held loss by family covers the replay too. The drafted rows are family `chat_0079` (Nick's `chat_0079_nick`), told
+  apart from talk_v3a's own `chat`.
+- **The recipe as the notebook runs it:** `--init-adapter talk_v3a --by-family --epochs 1 --batch 16 --lr 2e-4
+  --warmup 50 --max-len 2048 --seed 0` (A2: `--seed 1`; with the adapter given, the seed changes the order of the
+  batches only), `--eval-every 500`, and `--micro-tokens 16384` (a batch in chunks; the same mean loss).
+
+**A row over the limit:** the trainer drops it (`talk_data.encode_records`: prompt + answer + </s> over `--max-len` is
+skipped, never cut). At 2,048: one row, `c0079f:00741` turn 13 (2,178 tokens), in H and A, so H trains 5,130 drafted
+lines and A 5,182; Q has none. At the trainer's default 320 it would have dropped 3,069 of the 5,422 drafted rows.
+
+**The files Nick uploads** to `cubbyllm/talk/curve_0079/` on Drive (from the data root's `chat_0079_curve/`):
+`curve_Q.jsonl` 60.4 MB, `curve_H.jsonl` 60.0 MB, `curve_A.jsonl` 60.2 MB, and their three `.manifest.json` (4 KB
+each; the notebook checks each file's size against its manifest). Already on Drive and read as they are: the base
+`base450m_cont_final.pt`, the tokenizer, `talk/talk_v3a/`, `talk/emotion_0079/emotion_read_0079_held.jsonl`.
+
+**The time one arm takes:** about 25 minutes on the card talk_v3a trained on (its log: 8,090 tokens a second at batch
+16; an arm is 10.9 million tokens and about 5,220 steps), so about 1 h 45 for the four, plus the reads (the emotion read
+on 6,069 texts and three board turns; never timed on Colab). Cowork's 10 to 20 was low. The notebook prints each arm's.
+Resumable by arm only: the trainer does not resume inside a run, so a disconnect costs the arm in progress.
+
+**Serving and the three lines:** serving did not send `Mood:`, `Shade:` or `They seem:` (the drafter made them). Now,
+under `CB_TALK_FORMAT=2` with `CB_TALK_MOOD=1` (off by default; off, the context is unchanged), `ChatState.talk_context`
+adds them as serving has them: the hormones' eight scales now, their shade, and the seat's own read of the user's
+emotion this turn (`ModelAppraiser`'s label; `neutral` when there is none or it is not a GoEmotions label). One more
+difference from the rows: a row carries every earlier turn of its conversation (up to 14), serving only
+`--chat-history` (4 by default). The reads at home set it to the conversation's length; the board helper does.
+
+**The perspective set at home:** no reader exists yet. It is the next piece, for when the adapters are back: each
+adapter on grilly2, greedy, the guards off, under the rows' flags; for each of the 300 items, its earlier turns answered
+first, then the item; `chat_gate_0079.perspective` for the rule's verdict (the 299 it reads), the stated-mood check for
+the unstated-mood line (all 300), the emoji count; the replies of Cowork's 50 written out with the verdicts. Its time on
+the card is not measured; I will time it on the first adapter and say so in the inbox before each read.
+
 ### Nick's blind comparison on the curve, and its 40 conversations (Cowork, 2026-12-04, on Nick's "yes")
 Nick's "yes" to Cowork's proposal in the learning curve's section. It amends step 5 for the blind comparison only
 (E6 and the perspective set are still read on every arm):
