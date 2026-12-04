@@ -1404,6 +1404,18 @@ and it has no symbolic operation, so the plan starts with a checker, then the pa
 disguise, then symbolic steps. Stages, lines and kills in order 0086. **Kill:** stage 0's checker calls any near-miss
 pair equal (it is not a checker), or stage 2 lands under stage 1 + 5 points on dev. Status: **PROPOSED**.
 
+**H-E24 - (added 2026-12-04, order 0100) The backbone needs little text: after the same number of tokens read, Cubby's
+base is at least level with a standard transformer of its size on English grammar by scoring and on bits a byte of new
+text.** Source: Nick, 2026-12-04 ("so we beat all other small model like pythia on token efficiency"), and the benchmark
+plan he brought the same day. Where it stands: the base (576M parameters) read 7.57B tokens in two runs and scores 80.28%
+on BLiMP (order 0095); Pythia-410M read 299.9B and keeps a checkpoint every 2.1B tokens, so its curve can be read at the
+base's 7.57B; nothing has been scored at equal tokens yet. The reference curve, the sets (BLiMP, QFrBLiMP, bits a byte in
+both languages), the models printed beside it (SmolLM2-360M, Qwen2.5-0.5B, CroissantLLM, LFM2.5-2.6B) and the
+contamination scan are in order 0100. Not claimed: knowledge or reasoning in the weights (the system's rows are 0078's).
+**Gate:** at least level with Pythia-410M at step 4,000 (8.39B tokens) on BLiMP and on bits a byte. **Kill:** below
+Pythia-410M at step 3,000 (6.29B tokens) on both, the intervals apart: no token-efficiency claim for the backbone, and
+what the papers claim rests on the system alone. Status: **PROPOSED (2026-12-04); the first rows are 0095's addendum.**
+
 **H-M1 - (added 2026-10-04) An n-gram memory in host RAM, addressed by bound qFHRR word codes.** Qwen4's preview
 (Qwen3.8-Flash-Next) carries a 51B-parameter bigram/trigram embedding table read at layer 2 by direct address, so it
 lives in host RAM and is prefetched; MiMo-V3's HySparse2 shows the related trick of an indexer choosing what sparse
