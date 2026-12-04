@@ -1,5 +1,5 @@
 # 0097 — The SNN input: every input makes neurons fire first, and the router reads the spikes
-status: in progress (Code B, 2026-12-04; stage 1)
+status: open (Code B, after 0099: the speed work first, Nick 2026-12-04)
 written: 2026-12-04 by Cowork · approved: 2026-12-04 by Nick ("gates seem alright") · hypothesis: H-S13
 
 ## Why
