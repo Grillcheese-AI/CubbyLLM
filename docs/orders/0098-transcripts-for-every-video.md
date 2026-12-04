@@ -1,5 +1,5 @@
 # 0098 — A timed transcript for every video: the file's captions when it has them, a local speech model when not
-status: in progress (Code A, 2026-12-04)
+status: review (Code A, 2026-12-04)
 written: 2026-12-04 by Cowork · approved: 2026-12-04 by Nick ("yes" to the two engines' downloads) · hypothesis: none of its own (it feeds stage 2 of 0097, H-S13)
 
 ## Why
@@ -82,10 +82,56 @@ In `cubbyllm/ear/`, with the engine in its own process behind a bridge, as the e
 
 ## Report
 <!-- Claude Code fills this in, then sets status: review -->
-- **Commits:**
-- **Files:**
-- **Tests:**
-- **Measured:** <against each acceptance line>
+- **Commits:** `dfc6968` (in progress); this order's commit.
+- **Files:** `cubbyllm/ear/` (`captions.py`: a caption file beside the video, a subtitle track inside it, its sound
+  and length; `transcribe.py`: the chain, the record, its store and `python -m cubbyllm.ear.transcribe <folder>`;
+  `join.py`: each cue on the eye's scenes). `cubbyllm/bridges/ear_client.py` (the engines, each in its own process:
+  the sound as 16 kHz mono WAV through `ffmpeg`, then Parakeet over pieces of at most 24 s cut at pauses, or Whisper
+  on the whole file); `cubbyllm/bridges/ear_runner.py` (Parakeet under the ear's own Python). `validation/
+  ear_pilot_0098.py` (the pilot's read). Off the repo (local config `CUBBY_EAR_ENGINES`, `CUBBY_EAR_PYTHON`,
+  `CUBBY_EAR_STORE`): the two engines, a venv with `onnx-asr` 0.12.0 and `onnxruntime` 1.32.0 (CPU), `whisper.cpp`
+  v1.9.6 built from its source with MSVC and the Vulkan SDK (no release binary exists for it), the store.
+- **The engines:** Parakeet TDT 0.6B v3 in its ONNX export for `onnx-asr` (`istupakov/parakeet-tdt-0.6b-v3-onnx`,
+  made with NeMo's `export`; NVIDIA publishes no ONNX), full precision, on CPU (DirectML not tried); CC BY 4.0, credit
+  in each record (`engine.credit`). Whisper large-v3-turbo through `whisper.cpp` with Vulkan, its DTW token times for
+  this model; MIT. **Wired after the pilot: Parakeet** (the default engine everywhere; Whisper stays callable).
+- **Tests:** `tests/ear/test_ear_0098.py` (7: SRT and WebVTT read; captions beside the file win; an engine's unsure
+  words marked, not dropped; a failed engine gives no record; no sound, no words, also on a silent file `ffmpeg`
+  makes; a folder done once; every cue on exactly one scene of a hand-made watch record, the words between its cuts;
+  tokens into words). With `tests/eye`, the local-path and package rules: 54 passed.
+- **Measured** (`validation/logs/ear_pilot_0098_bear2_2026-12-04.json`; CubeMind's `bear2.mp4`, one hour, its 554
+  captions, 8,243 words; 6 threads, nothing else of mine running; Whisper on the card):
+
+  | | Parakeet (CPU) | Whisper (Vulkan) |
+  |---|---|---|
+  | caption words agreed | **98.7%** | 98.6% |
+  | median offset of a cue's first word | **0.06 s** (engine 0.05 s early) | 0.44 s (0.40 s early) |
+  | the hour | 4 min 23 s | 4 min 47 s |
+  | peak memory (the engine's process, RAM) | 2.9 GB | 0.8 GB (+ the card's, not read) |
+  | words marked unsure | 2 | 173 |
+
+  - **Gate:** both pass (at least 90%, at most 0.5 s, at most 15 minutes). **Choice:** within 1 point, the faster:
+    Parakeet. **Kill:** not met.
+  - **Where they disagree most:** Parakeet drops short phrases the captions have ("on the mountain side", "at the
+    river"). Whisper rewrites a few ("agile elk move cautiously to avoid danger" became "in the stream") and once
+    repeats itself ("the gray bear goes on the stream in the stream").
+  - **Silence and music:** the two silent clips give no words ("no sound"). On `emotion_relief.mp4` (sound, no
+    speech) Parakeet wrote nothing; **Whisper wrote "Thank you."**. On the music video (40 cues) both agree with 87.8%
+    of the lyrics' words. Parakeet wrote nothing outside the captions' cues; **Whisper wrote 32 words outside
+    them**, a loop ("you killed me and don't think about the people", three times). Whisper is marked: it writes
+    sentences into stretches with no speech.
+  - **The manifest** (`validation/logs/ear_manifest_0098_2026-12-04.jsonl`): `bear.mp4` and `fastpaced.mp4` no sound;
+    `bear2.mp4` (8,241 words) and `music_video_explosions.mp4` (196) from the file's captions; `emotion_relief.mp4`
+    through Parakeet, 0 words in 6.8 s.
 - **Not verified here:**
+  - **French:** no clip yet (Nick names one), so not claimed. Parakeet v3 and Whisper are both multilingual.
+  - **The join on the documentary itself:** tested on a hand-made record only. The eye's record of `bear2.mp4` would
+    need its frame cap raised (an hour at every 3rd frame is 36,000 frames, past the 6,000 cap).
+  - The card's memory under Whisper, and Parakeet on DirectML.
 - **Found on the way:**
+  - **The documentary's captions look machine-made** (98.7% agreement with an engine, phrasing like "remake in the
+    vast"), so the pilot measures agreement with another transcriber, not with a person.
+  - **`F:` is full:** the trained-models junction points there, so the engines are on `D:` (4.1 GB).
 - **Questions:**
+  1. Keep Whisper, or remove it now that Parakeet is chosen? It is better at nothing measured here, and it writes
+     into silence.
