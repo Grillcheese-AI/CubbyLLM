@@ -438,3 +438,6 @@ ear's current is the layers of a small sound-recognition network (low: how it so
 al., arXiv 2306.11629 (the layered features are decoded from the auditory cortex far better than the Mel-spectrogram),
 with 0098's timed words beside it. To test, not assumed: the layers against the Mel-spectrogram as current, each
 against a control with no neurons, on naming held sounds.
+An arm of that stage (2026-12-04): the neurons on a 2D sheet with neighbours tuned alike (Al-Tahan et al., arXiv
+2509.24039: accuracy kept, fewer components, closer to the ECoG components), against the same neurons with no map.
+Stage 1 reports the record's component count (80% of the variance) beside its routing.

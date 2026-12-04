@@ -71,6 +71,9 @@ All of it behind `CB_SNN_INPUT` (off by default). Off: every route and every rep
 - **Reported:** the share of neurons firing; spikes a turn against the turn's length; the share of turns the
   fallback decided; W against T; each against its dense control; and the routes that change at three hormone states
   (neutral, high cortisol, high dopamine).
+- **Reported too (Nick, 2026-12-04):** how compact the record is: the number of components (ICA over the held turns'
+  spike counts) needed for 80% of the variance, for W, T and their dense controls. Fewer at the same routing accuracy
+  is a cleaner record (the measure of Al-Tahan, Deb, Feather and Murty, arXiv 2509.24039). Not a gate.
 - **Kill:** the better spiking arm is right on 12 or more turns fewer than L, or sends twice L's chat turns to the
   lookup: the flag stays off and the Report says where it failed.
 - **Not a kill, and said plainly:** a dense control that does as well as its spiking arm. Stage 2 does not start
@@ -122,6 +125,17 @@ line read by him) and 0098 has an engine.
 - **The read, its lines set when the stage opens:** the layered features against the Mel-spectrogram as the ear's
   current, each against a control with no neurons, on naming held sounds from a set whose licence allows evaluation;
   the new eye's bursts against 0096's cuts; on the one-hour documentary, each scene with its words and its sounds.
+- **A map for the neurons, an arm to test** (Nick, 2026-12-04; Al-Tahan, Deb, Feather and Murty, arXiv 2509.24039,
+  2026): the neurons laid out on a 2D sheet with neighbours tuned alike. In that paper an audio network trained with
+  such a rule (the sheet pulled toward its own blurred copy) kept its accuracy within about a point, needed 20
+  components where the plain one needed 26, and matched the components recorded from human auditory cortex (speech,
+  music, song) better. Its page shows no trained weights and no licence (checked 2026-12-04): the method is what is
+  taken. Two forms, each against the same neurons with no map:
+  - a smooth random projection in place of the plain random one (no training);
+  - the ear's network trained or fine-tuned with the rule.
+  Read: naming and routing within a point of the unmapped arm; the component count; and whether kinds of sound
+  (speech, music) fire in patches of the sheet. What it would be for: the spike record as a picture on the panel, a
+  route read from which patch fired, and a "this is music" patch that holds back the speech engine's words.
 - **Not in stage 2:** sound rebuilt from spikes (the paper's transformer, codebook and vocoder); words recognised
   from spikes (0098's engine gives the words); faces.
 
