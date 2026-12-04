@@ -91,6 +91,40 @@ All of it behind `CB_SNN_INPUT` (off by default). Off: every route and every rep
 - **A keep gate for long inputs** (a page, a pasted text, the eye's record: what fires is what goes on): a note in the
   possibilities file until Nick makes it an order.
 
+## Stage 2, designed: the eye and the ear on one timeline (Nick, 2026-12-04; not open yet)
+Nick: "for the eye wiring we should redo it with the ears too as both are link together", and "yes" to writing the
+ear's design here. Nothing below is built in stage 1. It opens on Nick's word, once stage 1's read is in (its control
+line read by him) and 0098 has an engine.
+
+- **One timeline,** in seconds from the video's start, and three streams into the same neurons:
+  - **the eye:** each frame's features as current. The neurons fire on change, so a cut is a burst. 0096's watch
+    record (the cuts, the reaction) is the reference the new eye is checked against.
+  - **the ear, as sound:** the layers of a small sound-recognition network as current: a low layer for how it sounds,
+    a high layer for what it is.
+  - **the ear, as words:** 0098's timed words, through stage 1's text encoder, each at its time.
+- **Why layers and not the raw spectrogram** (Park, Tsukamoto, Tanaka and Kamitani, arXiv 2306.11629, 2023; five
+  listeners in an fMRI scanner): the layered features of a sound-recognition network are what the auditory cortex's
+  activity predicts best (over 80% identification for every listener; the Mel-spectrogram barely above chance).
+  In its reconstructions the low-level features came out best from the primary cortex, the higher ones from the
+  areas around it. Stage 2 tests the layers against the spectrogram in Cubby: it does not assume the result.
+- **A candidate network** (to check again when the stage opens; say size and licence before fetching, Nick's yes):
+  EfficientAT's `mn10_as` (4.88M parameters, AudioSet mAP 47.1, MIT; its smallest, `mn04_as`, has 0.98M at 43.2). The
+  paper's own was VGGish-ish.
+- **Sound with no words:** what the network names at each moment (speech, an animal, music, a place's noise) is a
+  label on the timeline, kept with its score and marked as the network's guess, never a fact. It covers the stretches
+  where nobody speaks.
+- **Bound by scene:** between two cuts, the frames' spikes, the sound's spikes and the words' spikes sit side by side
+  in the afferent record with their times: "what was said and heard while this was on screen". Learning on that
+  record is stage 3.
+- **Attention is a gain on a sense's current,** set from the turn (asked about the music, the ear's high layer counts
+  for more). In the paper, a listener attending to one of two overlapping sounds pulled the reconstruction toward
+  it. Reported in the stage's read, not gated.
+- **The read, its lines set when the stage opens:** the layered features against the Mel-spectrogram as the ear's
+  current, each against a control with no neurons, on naming held sounds from a set whose licence allows evaluation;
+  the new eye's bursts against 0096's cuts; on the one-hour documentary, each scene with its words and its sounds.
+- **Not in stage 2:** sound rebuilt from spikes (the paper's transformer, codebook and vocoder); words recognised
+  from spikes (0098's engine gives the words); faces.
+
 ## Report
 <!-- Claude Code fills this in, then sets status: review -->
 - **Commits:**

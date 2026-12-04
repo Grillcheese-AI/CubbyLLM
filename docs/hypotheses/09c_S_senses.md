@@ -432,3 +432,9 @@ mark on every token in one pass, MIT, 2026) for the rule that a gate's output mu
 control of each. Kill: the better spiking arm right on 12 or more turns fewer than today's router, or twice its chat
 turns sent to the lookup. A dense control that does as well is reported, not a kill. Status: **proposed
 (2026-12-04); order 0097.**
+
+*Stage 2 of H-S13, designed (2026-12-04; order 0097's stage 2, not open):* the eye and the ear on one timeline. The
+ear's current is the layers of a small sound-recognition network (low: how it sounds; high: what it is), after Park et
+al., arXiv 2306.11629 (the layered features are decoded from the auditory cortex far better than the Mel-spectrogram),
+with 0098's timed words beside it. To test, not assumed: the layers against the Mel-spectrogram as current, each
+against a control with no neurons, on naming held sounds.
