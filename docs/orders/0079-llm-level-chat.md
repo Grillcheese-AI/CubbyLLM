@@ -1451,3 +1451,38 @@ Nick's answers to Cowork's three questions: "1. reply length, depends if explana
    and reports the rows by length.
 3. **The cut conversations** (approved, "worth it"): once h passes the no-record line, a regate reopens what it cut,
    and the driver finishes those and the 5 unfinished ones under a $5 budget.
+
+### The perspective set is written (Cowork, 2026-12-03)
+In the data root's `chat_0079_perspective/`, off the repo: `perspective_set.jsonl` (SHA-256 `e72a8c8b...410d30`),
+`manifest.json`, `perspective_never.txt` and `src/` (the draw, the hand-written turns, the builder). Evaluation only:
+never a training row, never shown to a writer.
+- **300 held turns, 100 of each kind** (the user speaks about Cubby; about themselves; thanks or praise), 80 English
+  and 20 French in each kind. One turn per persona, written by hand by Cowork. The board's turns of 2026-11-27 are
+  items p001 to p004, all four: the opener, "who is cubby?", the congratulation after the opener, and "thanks" after
+  both.
+- **The users:** 296 test personas (the `uuid`'s SHA-256 ends in `0`; none is in the 1,000 training plans), the
+  smallest ranks for seed 7950: 236 English and 60 French. 25 English personas were skipped because their own text
+  makes them younger than 8 (a newborn, a toddler, a five-year-old): they could not have typed a turn, and the next
+  ranks took their places.
+- **Each item carries** the user's earlier turns when it has any (58 do; the seat answers them first), every
+  possessive the user used with the form a right reply uses ("your makers" is "my makers", "my crew" is "your crew",
+  "ton prénom" is "mon prénom"), and the user's "I ..." phrases, which a right reply never says as its own. These
+  are the gate's own reading (`chat_gate_0079.perspective`): the builder checks, phrase by phrase, that the echo is
+  refused and the turned form passes.
+- **20 items are the board's failure itself:** a thanks with no possessive of its own, after an earlier turn that had
+  one ("Glad I was enjoying your first words!").
+- **What the rule reads:** 299 of the 300 ("who is cubby?" has no possessive; Cowork's read only). By the gate's
+  reading no turn states a mood, so the unstated-mood line reads all 300.
+- **Never trained:** no user turn of the set is in the drafted conversations (10,041 user turns), their plans,
+  Nick's cards or his rows (exact match after normalising: 0). `perspective_never.txt` holds every user turn of the
+  set, one a line, for `--never`.
+- **Worded for the rule:** things only Cubby has ("your makers", "your checks") and things only the user has ("my
+  crew", "my knees"), not "your day" or "my favorite", so a right reply has little reason to say the same words.
+- **Cowork's 50, fixed before any reply exists:** the board's four and the 46 smallest SHA-256 of
+  `0079:persp:<id>` (41 English, 9 French). The rule does not read "you ..." said back unturned, and it refuses a
+  reply that turns the question back in a statement ("I'd love to hear your take"), which a read passes. If the rule
+  and the read disagree on more than 2 of the 50, Cowork reads all 300 and both numbers are reported.
+- **Found in the gate while writing** (the set avoids all three; noted to Code A): the French "I" pattern lets "je"
+  run into the next word ("jeune machine" reads as "je" and "une machine"); the word edge misses a word that ends in
+  an apostrophe ("my clients'" echoed passes); and the stated-mood pattern reads "Good morning", "ok", "Not bad",
+  "I'm told", "doing" and "been" as the user saying how they are, so "glad you're doing well" passes after those.
