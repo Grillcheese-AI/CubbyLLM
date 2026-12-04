@@ -1659,3 +1659,46 @@ above hold in every arm.
 chosen. Cowork writes the 40 (user turns fixed in advance) before any arm's reply exists. How Nick reads the curve is
 his to say; Cowork's proposal is one blind read, H against A on the 40, and the comparison against the open model
 once, on the adapter that goes forward.
+
+### Nick's blind comparison on the curve, and its 40 conversations (Cowork, 2026-12-04, on Nick's "yes")
+Nick's "yes" to Cowork's proposal in the learning curve's section. It amends step 5 for the blind comparison only
+(E6 and the perspective set are still read on every arm):
+- **On the curve:** one blind read, H against A, on the 40 held conversations.
+- **Against the small open chat model** (the test of H-E21, its line unchanged): once, on the adapter that goes
+  forward. The model is not chosen; it is a download, so Nick's yes comes first.
+
+**The 40 are written** (the data root's `chat_0079_blind/`, off the repo; evaluation only, never a training row,
+never shown to a writer): `blind_set.jsonl` (SHA-256 `406293a9...f0790eae`), `blind_openers_topical.jsonl`
+(Topical-Chat's lines in a file of their own, SHA-256 `da2b177a...08c6582d`), `blind_never.txt`, `manifest.json`,
+`src/`.
+- **The user's side only, fixed before any reply exists:** 199 user turns in 40 conversations (14 of 4 turns, 13 of
+  5, 13 of 6), 32 English and 8 French (5 say "tu", 3 "vous"). No user turn leans on what the seat said, so one
+  script plays against any seat.
+- **How they open:** 24 English on a real line of Topical-Chat's held pool, as pre-registered; 10 on a feeling, as
+  "Added to the test" asks (3 down, 2 stressed, 2 frustrated, 3 excited; 8 English, 2 French); the 6 other French on
+  the user's own life, since Topical-Chat is English.
+- **The openers' draw:** the held pool's 5,131 lines that stand alone (the plans' own filter), by the smallest
+  SHA-256 of `0079:blind:<line id>`. Of the first 70, 24 are kept and 46 skipped, each listed by rank with its
+  reason in the manifest: 24 point back at something not said, 17 have the subject of an earlier kept opener (15 of
+  them football), 4 touch politics or a scandal, 1 has the words of a training user turn. **The reasons were written
+  on seeing the first 60 lines, not before.**
+- **The users:** 40 test personas, the next ranks of the perspective set's own draw; none is in the training plans
+  or in the perspective set; 2 skipped as younger than 8.
+- **What the turns put to the seat** (tags in the manifest, counted, not verdicts): a question about Cubby in 38
+  conversations; a fact with its subject named in 18; whether it is a person, has a body, senses or a childhood in
+  13; thanks in 17 and praise in 9; an emoji in 6 user turns; a shared past that does not exist in 3 ("like we always
+  talk about"); an explanation asked for in 2; where it lives or grew up in 2; a curt user in 1.
+- **Not run against the host:** the 18 fact questions were not asked of the lookup when written. The read takes the
+  Facts lines the host hands over, the same for both seats; a refusal is read as it is.
+- **Never trained:** against the drafted conversations, their plans, Nick's cards and rows and the perspective set,
+  exact match after normalising: 0 (one opener skipped and one French turn reworded to get there).
+
+**How it is read:**
+- Each conversation is played through H and through A as the reads at home are set (the learning curve's section),
+  turn by turn, each seat's own replies in its context. Code A builds the player: for an adapter and a set it writes
+  the transcripts, each turn with the Mood, Shade, They seem and Facts lines it had.
+- Nick sees the two transcripts side by side, the sides drawn by the SHA-256 of `0079:blind:side:<id>`, and picks
+  the better conversation or "the same"; beside it, which felt more like talking to a person. Cowork builds the page.
+- Cowork counts the kills of "Added to the test" on both sets of transcripts before Nick reads.
+- **What it can change:** the curve is decided by the perspective count. Nick's read turns "flat" into "still
+  climbing" when he picks A in at least 20 of the 40 and at least twice as often as H. It is reported either way.
