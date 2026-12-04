@@ -25,6 +25,7 @@ import pathlib
 import re
 
 from cubbyllm.emit import talk_format
+from cubbyllm.reasoning.fact_words import say_all
 
 __wiring__ = "STANDALONE"
 
@@ -35,7 +36,7 @@ SHOWN = 3
 def turn_row(c: dict, k: int) -> dict:
     t, prior = c["turns"][k], c["turns"][:k]
     turns = [x for u in prior for x in (("user", u["user"]), ("cubby", u["cubby"]))] + [("user", t["user"])]
-    prompt = talk_format.render("", {"mood": t["mood"], "shade": t["shade"], "seems": t["seems"], "facts": t["facts"],
+    prompt = talk_format.render("", {"mood": t["mood"], "shade": t["shade"], "seems": t["seems"], "facts": say_all(t["facts"], "1"),
                                      "turns": turns})
     return {"id": f"nick-{c['id']}:{k}", "family": "chat", "split": "held" if c["held"] else "train", "prompt": prompt,
             "answer": t["cubby"], "format": 2, "source": "chat_0079_nick", "lang": c["lang"], "writer": "nick",

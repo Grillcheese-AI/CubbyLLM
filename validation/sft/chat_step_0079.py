@@ -42,6 +42,7 @@ for p in (ROOT, ROOT / "validation"):
         sys.path.insert(0, str(p))
 
 from cubbyllm.affect import mood  # noqa: E402
+from cubbyllm.reasoning.fact_words import say_all  # noqa: E402
 from validation.sft import chat_gate_0079 as G  # noqa: E402
 from validation.sft import chat_plans_0079 as P  # noqa: E402
 from validation.sft import chat_conv_0079 as C  # noqa: E402
@@ -92,14 +93,14 @@ def resolve(text: str, host: str | None, kept: dict | None = None) -> dict:
             return {"route": why, "needs_facts": False, "facts": [], "ask": None}
         q = ask_opinion.question(subj, ask_opinion.lang_of(text))
         rec = _ask(host, q)                            # Nick, 2026-12-03: "Do you like the Hobbit?" gets its facts
-        return {"route": OPINION, "needs_facts": False, "facts": ask_opinion.facts(rec),
+        return {"route": OPINION, "needs_facts": False, "facts": say_all(ask_opinion.facts(rec), "1"),
                 "ask": {"id": rec.get("id"), "asked": q, "verified": bool(rec.get("verified")),
                         "reason": rec.get("reason"), "clarify": bool(rec.get("clarify")), "record": handed(rec)[1]}}
     if not host:
         raise Stop("this turn needs the host's facts: start the server with --ask and give --host (or CUBBY_HOST)")
     rec = _ask(host, asked)
     facts, kind = handed(rec)
-    return {"route": why, "needs_facts": True, "facts": facts,
+    return {"route": why, "needs_facts": True, "facts": say_all(facts, "1"),
             "ask": {"id": rec.get("id"), "asked": asked, "verified": bool(rec.get("verified")), "reason": rec.get("reason"),
                     "clarify": bool(rec.get("clarify")), "record": kind}}
 

@@ -72,7 +72,8 @@ def facts(rec: dict) -> list[str]:
     namesake (`fact_kinds.record_kind`)."""
     from ..speech import fact_kinds
     kind = "clarify" if rec.get("clarify") else fact_kinds.record_kind(rec)
-    return list(rec.get("trace") or []) if kind in ("verified", "profile") else []
+    from .fact_words import say_all                     # CB_FACT_WORDING=1: "X is an instance of Y", not "of of"
+    return say_all(rec.get("trace") or []) if kind in ("verified", "profile") else []
 
 
 __all__ = ["facts", "lang_of", "on", "question", "subject"]

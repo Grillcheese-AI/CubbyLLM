@@ -23,6 +23,7 @@ import os
 import pathlib
 import sys
 
+from cubbyllm.reasoning.fact_words import say_all     # Facts lines in plain words ("instance of of")
 from cubbyllm.emit import talk_format
 from validation.sft import chat_gate_0079 as G
 from validation.sft import chat_plans_0079 as P
@@ -199,8 +200,8 @@ def rows(work: pathlib.Path, pairs: list | None = None):
                 yield None, "held at the merge: " + late.split(":")[0]
                 continue
             turns = [x for u in c["turns"][:k] for x in (("user", u["user"]), ("cubby", u["cubby"]))]
-            ctx = {"mood": t["mood"], "shade": t["shade"], "seems": t["seems"], "facts": t["facts"],
-                   "facts_before": facts_before(c["turns"][:k], t["facts"]), "turns": turns + [("user", t["user"])]}
+            ctx = {"mood": t["mood"], "shade": t["shade"], "seems": t["seems"], "facts": say_all(t["facts"], "1"),
+                   "facts_before": say_all(facts_before(c["turns"][:k], t["facts"]), "1"), "turns": turns + [("user", t["user"])]}
             prompt = talk_format.render("", ctx)
             if pairs is not None:
                 pairs += [{"id": f"pair-{c['id']}:{k}:{j}", "prompt": prompt, "chosen": t["cubby"], "rejected": r["cubby"],
