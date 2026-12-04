@@ -1,5 +1,5 @@
 # 0092 - A first answer in seconds: the Wikidata lookups batched and in parallel, the seats warmed at boot, and each step's time on the record
-status: in progress (Code B, 2026-12-04; addendum 2 built, its read after 0095's card run)
+status: review (Code B, 2026-12-04; addendum 2 read: its gate missed, the decode step is the limit: the Report's question 3)
 written: 2026-11-27 by Cowork · approved: 2026-11-27 by Nick ("yes") · hypothesis: none (serving speed)
 
 ## Why
@@ -239,6 +239,38 @@ and how many pass the guards and 0079's checks, the length check among them.
     0.01 ms: it and the sampling are queued when their calls return, and their work lands on the read-back, which
     waits for it. For grilly2, as its own order: what the 8.8 ms of the read-back holds (the projection, the
     sampling, the copy), and whether the MinGRU layer's 0.7 ms a call at batch 1 is dispatch or arithmetic.
+- **Addendum 2, steps 10 and 11** (`580cffa`; the read 2026-12-04,
+  [log](../../validation/logs/exp_0092_talkcap_2026-12-04.json)). **The gate is missed. The kill is not hit.**
+  - **Built.** `CB_TALK_CAP` (`cubbyllm/speech/talk_cap.py`) caps the drafts at 64 tokens, 160 when the turn asks
+    for an explanation (0079's test). A draft at its cap is cut back to its last full sentence, or dropped. With
+    none left, one more batch at the larger cap.
+  - `CB_TALK_EARLY` puts a logits processor on the talk seat's batch (`grilly_seats.early_stop_processor`). It reads
+    each row as it ends, through the chat's guards and checks. Once two have passed, `</s>` becomes every row's next
+    token, and the rows it cut are dropped.
+  - The draw moved from `chat.py` to `chat_draws.py` unchanged; off, the calls are the same. Tests:
+    `tests/speech/test_talk_cap.py` (6), `tests/validation/test_exp_0092_talkcap.py` (2).
+  - **The read.** The 10 held conversations (30 turns, 13 of them to the talk seat, the rest to the loop), on one
+    boot of the preset on the home card, with nothing else running. Four settings, the order rotating, each
+    conversation started afresh with the same draw seeds.
+
+    | setting | talk median / p90 | steps (median) | words (median) | pass all checks | too long | mid-sentence |
+    |---|---|---|---|---|---|---|
+    | today (`CB_TALK_CHECKED`, 4 drafts, cap 200) | 3.42 / 6.88 s | 74 | 46 | 7 of 13 | 6 | 0 |
+    | step 10 | 2.86 / 3.02 s | 64 | 31 | 9 | 4 | 0 |
+    | steps 10 and 11 | **2.87 / 3.01 s** | 64 | 31 | **9** | 4 | **0** |
+    | one draft, step 10 (reference) | 2.86 / 6.08 s | 64 | 31 | 2 | 6 | 5 |
+
+  - **Against the gate.** Median 2.87 s (gate 1.5 s) and p90 3.01 s (gate 3 s): **missed**. Passes: 9 against
+    today's 7, so not fewer. No reply ends mid-sentence. **Kill:** not hit.
+  - **Why.** The talk seat's decode is 45 ms a step for a batch of 4, and the first token is 0.09 s. At the cap's 64
+    steps that is 2.9 s. The early stop fired on 2 of 13 turns (25 and 43 steps): two of four sampled drafts rarely
+    end before 64 tokens. A 1.5 s median needs the batch over by about 32 steps, about 25 words at this tokenizer.
+    That is under the sheet's 30.
+  - **Other numbers.** Tokens a word: 1.30, so 30 words is 39 tokens (fits in 64) and 90 words is 117 tokens (fits in
+    160). The larger cap was drawn on 0 turns. The explanation turn took 160 steps and 7.2 s. Step 10 changed the
+    chosen reply on 6 of 13 turns (shorter replies, 4 too long against today's 6).
+  - The reference arm's "mid-sentence" 5 are replies with no end mark, and its sheet fails come from
+    `CB_TALK_CHECKED` being off there.
 - **Not verified here:** the web's hold with the web on (no search key on this machine: the tests show it); the
   served preset with these flags on (setting them is Nick's call); the served brain's own asks under load.
 - **Questions:**
@@ -248,3 +280,7 @@ and how many pass the guards and 0079's checks, the length check among them.
      and Nick's, not this order's. With it, the median is about 1.3 to 1.5 s at today's step; the p90 needs the
      grilly2 order of step 7 as well.
   2. **Step 7's grilly2 order:** the read-back's 8.8 ms and the MinGRU layer's 0.7 ms a call, above.
+  3. **Addendum 2's gate:** at 45 ms a step, the cap and the early stop reach 2.9 s, not 1.5 s. A 1.5 s median
+     needs about 30 ms a step at 64 steps, or a cap near 32 tokens (25 words, under the sheet's 30). The decode step
+     is question 2's grilly2 order. Keep `CB_TALK_CAP` (shorter, more passing replies) for the preset? That is
+     Nick's call. `CB_TALK_EARLY` adds nothing at this length.
