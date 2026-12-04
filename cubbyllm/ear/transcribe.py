@@ -11,7 +11,7 @@ it. A transcript is what the video says: never a fact of the store, never a trai
 Store (off the repo, ``CUBBY_EAR_STORE``): ``records/<key>.json`` and ``manifest.jsonl`` (file, length, source of the
 words, engine, seconds taken, word count).
 
-Wired: WIRED (the batch command; `cubbyllm.ear.join` reads its records).
+Wired: STANDALONE (the batch command; `cubbyllm.ear.join` reads its records; nothing serves it).
 """
 from __future__ import annotations
 
@@ -24,7 +24,7 @@ from .. import local_paths
 from ..bridges import ear_client
 from . import captions as C
 
-__wiring__ = "WIRED"
+__wiring__ = "STANDALONE"
 
 VERSION = 1
 VIDEO = {".mp4", ".mkv", ".webm", ".mov", ".avi", ".m4v"}

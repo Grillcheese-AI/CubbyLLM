@@ -7,7 +7,7 @@ engine, Whisper large-v3-turbo, was removed after it (Nick, 2026-12-04: it wrote
   ``CUBBY_EAR_PYTHON``   the Python with `onnx-asr` (default: ``venv`` beside the engines' folder).
 A missing engine: {"ok": False, "error": "not connected"}; a failed run: "could not listen: ...". Never made-up words.
 
-Wired: WIRED (`cubbyllm.ear.transcribe`).
+Wired: STANDALONE (`cubbyllm.ear.transcribe`, a batch command; nothing serves it).
 """
 from __future__ import annotations
 
@@ -20,7 +20,7 @@ from pathlib import Path
 
 from .. import local_paths
 
-__wiring__ = "WIRED"
+__wiring__ = "STANDALONE"
 
 RUNNER = Path(__file__).with_name("ear_runner.py")
 ENGINES = {

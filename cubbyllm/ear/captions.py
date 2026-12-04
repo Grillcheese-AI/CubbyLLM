@@ -2,7 +2,7 @@
 track inside it (`ffprobe` finds it, `ffmpeg` writes it out as WebVTT). Cues come back as
 ``{"start": s, "end": s, "text": ...}``, markup and blank cues dropped, in time order.
 
-Wired: WIRED (`cubbyllm.ear.transcribe`).
+Wired: STANDALONE (read by `cubbyllm.ear.transcribe`, itself a batch command; nothing serves it).
 """
 from __future__ import annotations
 
@@ -11,7 +11,7 @@ import re
 import subprocess
 from pathlib import Path
 
-__wiring__ = "WIRED"
+__wiring__ = "STANDALONE"
 
 _TIME = re.compile(r"(?:(\d+):)?(\d{1,2}):(\d{2})[.,](\d{1,3})")
 _TAG = re.compile(r"<[^>]+>|\{\\[^}]*\}")

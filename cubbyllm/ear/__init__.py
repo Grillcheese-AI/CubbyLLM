@@ -2,6 +2,6 @@
 chain, the record, its store, a folder at once), `join` (each cue on the eye's scenes). The engines run in processes
 of their own behind `cubbyllm.bridges.ear_client`. Nothing here is on the serving path.
 
-Wired: WIRED (the batch command `python -m cubbyllm.ear.transcribe`).
+Wired: STANDALONE (the batch command `python -m cubbyllm.ear.transcribe`; no production module imports it).
 """
-__wiring__ = "WIRED"
+__wiring__ = "STANDALONE"

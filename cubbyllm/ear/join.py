@@ -2,13 +2,13 @@
 (`cubbyllm.eye.record`) it starts in, cut to cut, so the record answers "what was said while this was on screen". A
 cue starting before the first scene goes to the first; one starting at or after the last scene's end, to the last.
 
-Wired: WIRED (`validation/ear_pilot_0098.py`; stage 2 of 0097 reads it).
+Wired: STANDALONE (`validation/ear_pilot_0098.py`; stage 2 of 0097 reads it; nothing serves it).
 """
 from __future__ import annotations
 
 from bisect import bisect_right
 
-__wiring__ = "WIRED"
+__wiring__ = "STANDALONE"
 
 
 def scene_of(start: float, scenes: list[dict]) -> int:

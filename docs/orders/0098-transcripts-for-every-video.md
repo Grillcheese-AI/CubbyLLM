@@ -134,7 +134,7 @@ In `cubbyllm/ear/`, with the engine in its own process behind a bridge, as the e
 - **Found on the way:**
   - **The documentary's captions look machine-made** (98.7% agreement with an engine, phrasing like "remake in the
     vast"), so the pilot measures agreement with another transcriber, not with a person.
-  - **`F:` is full:** the trained-models junction points there, so the engines are on `D:` (4.1 GB).
+  - **The trained-models disk is full**, so the engines live on another data disk (4.1 GB), under `$CUBBY_EAR_ENGINES`.
 - **Questions:** none open (Whisper: removed, Nick).
 
 ## Review (Cowork, 2026-12-04): the pilot's gate is met; three things before it closes
