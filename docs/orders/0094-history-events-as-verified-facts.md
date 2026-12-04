@@ -1,5 +1,5 @@
 # 0094 - The history events as verified facts: the copies merged, the dates corrected
-status: review (Code B, 2026-12-03; 0 wrong spoken; where and who refused)
+status: review (Code B, 2026-12-04; 0 wrong spoken; Cowork's splits and joins in; no spoken event changed)
 written: 2026-12-03 by Cowork · approved: 2026-12-03 by Nick ("we could correct those discrepancies then add it as facts might only be date related") · hypothesis: H-F2 (temporal worlds)
 
 ## Why
@@ -112,4 +112,27 @@ on year-only dates, template filler ("These events had lasting historical impact
   wrongly: the world declares its relations first (`TripleIndex.declare_relation`). A 1-hop plan's VM threshold is
   1.0, so a test walk needs an exact match. A flag keyed by the subject alone leaked across relations: it is keyed by
   (subject, relation).
+- **Cowork's read of the cluster list (2026-12-04), applied**
+  ([log](../../validation/logs/build_history_events_2026-12-04.json)):
+  - **Splits.** "completes", "succeeds" and "intensifies" are phase words, stemmed as the rule reads a title
+    ("completes" becomes "complete"). With them the rule splits "Haitian Revolution Completes" (1804, read at its
+    end), "Cuban Revolution Succeeds" (1959) and "Vietnam War Intensifies (US Involvement)". The reader's split list
+    gains two pairs: "Rise of Islam" / "... and the Islamic Golden Age" (610 against 610–1258), and "Invention of
+    Photography" / "Invention of the Daguerreotype (Photography)" (1826 against 1839: the years differ).
+  - **A join by Wikidata item could undo a split.** The Haitian and Cuban titles share the revolution's item.
+    `join_by_item` now keeps the reader's split pairs apart. It does not check phase words: doing so also split
+    "The Holocaust (Peak Years)" and "Fall of Saigon (End of Vietnam War)" from their events, which is not asked.
+  - **Joins**, each where the source's copies' years agree: Athenian democracy (-508), the Roman Republic (-509),
+    the Web's public release (1991), Galileo's discoveries and observations (1609–1610), and the Qin unification
+    (-221 to -206).
+  - **Apartheid.** End, Abolition and Dismantling are joined: every copy says 1990–1994. The record reads "End of
+    ...", so its start is the copies' end, 1994, as before.
+  - **One more split, found on the way.** Once the Golden Age left it, "Rise of Islam" (610) joined "Life of
+    Muhammad and Rise of Islam" (570) and took 570. That pair is split. It now joins "... and Prophet Muhammad's
+    Ministry" (610–632).
+  - **Counts:** 789 → **787 events**, 256 merged, 197 matched to a Wikidata item, 285 changed. Still 0 merged
+    starts contradicted by their own item. A rerun writes the merged file byte for byte the same.
+  - **No card read:** none of the 18 events spoken in the read is among the changed records.
+  - **Not changed:** "Vietnam War (US Involvement)" keeps the alias "Vietnam War", which is also the 1955–1975
+    record's title (the alias is the title with its brackets dropped). This predates the read.
 - **Questions:** none.

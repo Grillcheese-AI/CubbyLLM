@@ -36,8 +36,21 @@ __wiring__ = "STANDALONE"
 
 # the reader's decisions over the rule (normalized titles; Code B's read of the cluster list, 2026-12-03)
 SPLIT = [("Founding of Alexandria", "Founding of the Library of Alexandria"),
-         ("Mongol Invasions", "Mongol Invasion of Europe"), ("Mongol Invasions Begin", "Mongol Invasion of Europe")]
-JOIN = [("Invention of Cuneiform", "Invention of Cuneiform Writing")]     # clusters joined after the rule
+         ("Mongol Invasions", "Mongol Invasion of Europe"), ("Mongol Invasions Begin", "Mongol Invasion of Europe"),
+         # Cowork's read (2026-12-04): a later phase or a wider span joined with the event's start
+         ("Rise of Islam", "Rise of Islam and the Islamic Golden Age"),
+         ("Rise of Islam and Prophet Muhammad's Ministry", "Rise of Islam and the Islamic Golden Age"),
+         ("Invention of Photography", "Invention of the Daguerreotype (Photography)"),       # 1826 against 1839
+         ("Rise of Islam", "Life of Muhammad and Rise of Islam")]                            # 610 against 570
+JOIN = [("Invention of Cuneiform", "Invention of Cuneiform Writing"),     # clusters joined after the rule
+        # Cowork's read (2026-12-04), each only where the copies' years agree (the source's, checked)
+        ("Founding of Athenian Democracy", "Athenian Democracy Established"),                      # -508
+        ("Founding of the Roman Republic", "Roman Republic Established"),                          # -509
+        ("World Wide Web Public Release", "World Wide Web Released to Public"),                    # 1991
+        ("Galileo's Astronomical Discoveries", "Galileo's Astronomical Observations"),             # 1609-1610
+        ("Qin Dynasty Unification of China", "Unification of China by Qin Shi Huang"),             # -221
+        ("End of Apartheid in South Africa", "Abolition of Apartheid in South Africa"),            # 1990-1994
+        ("End of Apartheid in South Africa", "Dismantling of Apartheid in South Africa")]          # 1990-1994
 END_FIRST = ("end of", "fall of", "completion of", "collapse of", "dissolution of", "death of")   # "The Black Death"
 END_LAST = {"ends", "ended", "completed", "completes", "completion", "falls", "collapses", "dies"}   # is not an end
 
@@ -172,7 +185,7 @@ def main() -> None:
         fetch = wikidata()
     wd = W.Wikidata(fetch, src.with_name("_wikidata_cache_0094.json"))
     found = W.lookup(wd, [c["titles"] for c in cs])
-    cs, found = M.join_by_item(cs, found)
+    cs, found = M.join_by_item(cs, found, SPLIT)
     n_before = len(cs)
     cs = joined(cs, JOIN)
     if len(cs) != n_before:                               # a reader's join: its Wikidata match looked up again

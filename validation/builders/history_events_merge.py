@@ -35,7 +35,8 @@ PHASE = {"end", "ends", "ended", "fall", "falls", "collapse", "death", "dies", "
          "dissolution", "defeat", "surrender", "first", "second", "third", "fourth", "fifth", "last", "final",
          "partition", "reunification", "restoration", "decline", "sack", "siege", "treaty", "crowned", "coronation",
          "birth", "born", "crucifixion", "independence", "declaration", "peak", "completion", "completed",
-         "i", "ii", "iii", "dutch", "british", "english", "french", "spanish", "portuguese"}
+         "i", "ii", "iii", "dutch", "british", "english", "french", "spanish", "portuguese",
+         "complete", "succeed", "intensify"}             # a later phase joined with its start (Cowork, 2026-12-04)
 STEM = {"foundation": "found", "founding": "found", "founded": "found", "founds": "found", "invention": "invent",
         "invented": "invent", "invents": "invent", "established": "establish", "establishment": "establish",
         "construction": "construct", "constructed": "construct", "built": "construct", "building": "construct",
@@ -43,7 +44,8 @@ STEM = {"foundation": "found", "founding": "found", "founded": "found", "founds"
         "unification": "unify", "unifies": "unify", "unites": "unify", "conquest": "conquer", "conquests": "conquer", "conquered": "conquer",
         "discovery": "discover", "discovered": "discover", "discovers": "discover", "voyages": "voyage",
         "pandemic": "plague", "crusades": "crusade", "wars": "war", "revolutions": "revolution",
-        "emergence": "rise", "rises": "rise", "development": "develop", "developed": "develop"}
+        "emergence": "rise", "rises": "rise", "development": "develop", "developed": "develop",
+        "completes": "complete", "succeeds": "succeed", "intensifies": "intensify", "intensified": "intensify"}
 DISPUTED = {"exodus": "the Exodus's historicity is disputed", "trojan war": "the Trojan War's historicity is disputed",
             "xia dynasty": "the Xia dynasty's historicity is disputed"}
 _TRAD = re.compile(r"according to (?:tradition|legend)|traditionally (?:dated|founded|held|said|believed|given)|"
@@ -150,17 +152,24 @@ def near_misses(cs: list[dict], limit: int = 400) -> list[dict]:
     return out[:limit]
 
 
-def join_by_item(cs: list[dict], found: list[dict | None]) -> tuple[list[dict], list[dict | None]]:
+def join_by_item(cs: list[dict], found: list[dict | None], split=()) -> tuple[list[dict], list[dict | None]]:
     """Clusters that match one Wikidata item (the event's own, by its label) become one, when their start years are
     within the tolerance: the Great Wall's Qin and Ming phases share an item and stay two. `found`: each cluster's
-    Wikidata match (None, or {"qid", "whole", ...}); only a match of the whole title joins."""
+    Wikidata match (None, or {"qid", "whole", ...}); only a match of the whole title joins; never a pair the reader
+    split (Cowork, 2026-12-04: "Haitian Revolution Completes" shares the revolution's item)."""
+    apart = {frozenset((norm_title(a), norm_title(b))) for a, b in split}
     first: dict[str, list[int]] = {}
     keep, keep_items = [], []
+
+    def may(c, k) -> bool:
+        return not any(frozenset((norm_title(a), norm_title(b))) in apart
+                                                     for a in c["titles"] for b in k["titles"])
     for c, m in zip(cs, found):
         q = m["qid"] if m and m.get("whole") else None
         ys = [r["year_start"] for r in c["rows"]]
         into = next((i for i in first.get(q, []) if min(abs(x - y) for x in ys for y in
-                     (r["year_start"] for r in keep[i]["rows"])) <= tolerance(min(ys))), None) if q else None
+                     (r["year_start"] for r in keep[i]["rows"])) <= tolerance(min(ys)) and may(c, keep[i])),
+                    None) if q else None
         if into is not None:
             k = keep[into]
             k["rows"] += c["rows"]; k["titles"] += c["titles"]

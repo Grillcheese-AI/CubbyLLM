@@ -55,6 +55,21 @@ def test_near_titles_join_a_phase_word_or_far_years_keep_two():
     assert len(apart) == 2
 
 
+def test_a_later_phase_keeps_two_and_an_items_join_respects_the_readers_split():
+    # Cowork's read (2026-12-04): "completes", "succeeds", "intensifies" name a later phase (stemmed as the rule reads)
+    for later in ("Haitian Revolution Completes", "Cuban Revolution Succeeds", "Vietnam War Intensifies"):
+        start = later.rsplit(" ", 1)[0]
+        assert M.near([row(1, start, 1791)], [row(2, later, 1791)]) == (False, "phase word " +
+                                                                         sorted(M.core(later) - M.core(start))[0])
+    a = {"rows": [row(1, "Haitian Revolution", 1791)], "titles": ["Haitian Revolution"], "why": []}
+    b = {"rows": [row(2, "Haitian Revolution Completes", 1791)], "titles": ["Haitian Revolution Completes"], "why": []}
+    item = {"qid": "Q1", "whole": True}
+    assert len(M.join_by_item([dict(a), dict(b)], [item, item])[0]) == 1      # the item alone joins them
+    kept, _ = M.join_by_item([dict(a), dict(b)], [item, item], split=[("Haitian Revolution",
+                                                                          "Haitian Revolution Completes")])
+    assert len(kept) == 2
+
+
 def test_tradition_and_disputed_events_are_flagged():
     assert M.tradition(["Rome was founded, according to tradition, by Romulus."], ["Founding of Rome"])
     assert "disputed" in M.tradition([""], ["The Exodus"])
