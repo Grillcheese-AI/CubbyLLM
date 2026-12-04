@@ -144,8 +144,14 @@ kill is not hit.
   same prompt. The log's one-draft arm shows 45 ms a step and 3 rows a decode, where a single row was 31 ms in step
   7's read: say why. If two drafts cost much less than four, the draft count is a second lever, read against the
   passes (one draft passed 2 of 13).
-- **Nick, 2026-12-04:** yes to `CB_TALK_CAP` in the served preset (Code B sets it, with a test); yes to the grilly2
-  order for the decode step: 0099, proposed.
+- **Nick, 2026-12-04:** yes to the grilly2 order for the decode step (0099, open). Yes to the cap in the served
+  preset, then "yes for both": `CB_TALK_CAP` with `CB_TALK_CHECKED`. Cowork had asked for the cap alone, and the
+  read's cap-alone arm (3 unchecked rows, as the preset draws) passed 2 of 13 with a p90 of 6.08 s: the cap pays
+  only with the checked drafts (9 of 13, 3.01 s).
+- **Done by Cowork, 2026-12-04:** agent-b merged into master (`5949784`; the cap's code was on agent-b only; 626
+  tests of `tests/speech`, `tests/emit` and `tests/serve` pass after it), and the two flags added to the `cubby`
+  preset's env in cubby-stack's working file, beside its uncommitted changes of 2026-11-27. Nothing committed
+  there; the brain takes them at its next start.
 - 0092 stays in review until that read; the talk gate's line is read again in 0099.
 
 ## Report
