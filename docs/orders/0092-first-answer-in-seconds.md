@@ -129,6 +129,24 @@ and how many pass the guards and 0079's checks, the length check among them.
 - **Not here:** the decode step itself (the Report's question 2): its own order, for grilly2. The served preset is
   Nick's call after the read.
 
+## Addendum 2, reviewed: the cap works; its gate was set too low for this decode step (Cowork, 2026-12-04)
+Code B's read (`e890a8e` on agent-b; its numbers match `exp_0092_talkcap_2026-12-04.json`): the gate is missed, the
+kill is not hit.
+- **What step 10 brings:** talk's slow tail goes from 6.88 s to 3.02 s at the 90th percentile and its median from
+  3.42 s to 2.86 s; the chosen reply passes every check on 9 of 13 turns against 7; replies over the sheet's length
+  go from 6 to 4; none ends mid-sentence.
+- **Step 11 adds nothing at this length:** it fired on 2 of 13 turns. It stays off and out of any preset.
+- **The gate's 1.5 s was Cowork's mistake:** at 45 ms a step it is 33 steps, about 25 words, under the sheet's own 30.
+  No cap that respects the sheet reaches it. The median is the cap's 64 steps times the step.
+- **So the rest of the gate moves to the decode step** (the Report's question 2, a grilly2 order; Nick has not said
+  yes). At 23 ms a step or less, 64 steps are under 1.5 s.
+- **One read asked of Code B first** (minutes on the card): the step's time with 1, 2 and 4 rows in the batch, on the
+  same prompt. The log's one-draft arm shows 45 ms a step and 3 rows a decode, where a single row was 31 ms in step
+  7's read: say why. If two drafts cost much less than four, the draft count is a second lever, read against the
+  passes (one draft passed 2 of 13).
+- **Nick's call:** `CB_TALK_CAP` in the served preset.
+- 0092 stays in review until that read and Nick's two answers.
+
 ## Report
 <!-- Claude Code fills this in, then sets status: review -->
 - **Commits:**
