@@ -14,6 +14,7 @@ words, 90 for an explanation) and whether it ends mid-sentence (``talk_cap.cut_b
 
   <grilly2's python> validation/exp_0092_talkcap.py --run
   <grilly2's python> validation/exp_0092_talkcap.py --report
+  <grilly2's python> validation/exp_0092_talkcap.py --steps   (the step at 1 to 4 rows: Cowork's read after the Report)
 
 Rows: ``validation/logs/_exp_0092_talkcap.rows.jsonl`` (the turns' text, untracked). ``--report`` ->
 ``validation/logs/exp_0092_talkcap_<date>.json``: numbers only.
@@ -88,6 +89,33 @@ def run(a) -> None:
         os.environ.pop(k, None)
 
 
+def steps(a) -> dict:
+    """Cowork's read after addendum 2: the decode step with 1, 2, 3 and 4 rows on the same prompt, for the warm prompt
+    and for a served one (the talk seat's last prompt after one conversation at the ``cap`` setting: a longer read)."""
+    from cubby_serve import post, warm
+    from cubbyllm.emit.talk import talk_prompt
+    import exp_0092_profile as prof
+    brain, boot_s, _ = _boot(a, _cache("talksteps"))
+    _set("cap")
+    for text in conversations(1, a.seed)[0]:
+        post._board_turn(None, brain, text, {})
+    talk = brain.emitter.adapters["talk"]
+    trunk = talk.trunk
+    prompts = {"warm": trunk.tokenizer.encode(talk_prompt(warm.TALK_PROMPT, dict(warm.TALK_CONTEXT))).ids,
+               "served": trunk.tokenizer.encode(talk.last["prompt"]).ids[-talk.max_ctx:]}
+    rep = {"order": "0092", "addendum": 2, "read": "steps", "date": datetime.date.today().isoformat(),
+           "boot_s": round(boot_s, 2), "prompt_tokens": {k: len(v) for k, v in prompts.items()}}
+    for k, ids in prompts.items():
+        rep[k] = prof.batch_steps(trunk, ids, n_new=64, reps=7, sizes=(1, 2, 3, 4))
+        print(k, json.dumps(rep[k]), flush=True)
+    for k in FLAGS:
+        os.environ.pop(k, None)
+    path = LOGS / f"exp_0092_talksteps_{rep['date']}.json"
+    path.write_text(json.dumps(rep, indent=1) + "\n", encoding="utf-8")
+    print("->", path)
+    return rep
+
+
 def _passes(r: dict) -> bool:
     ch = r["checks"]
     return ch["sheet"] is None and ch["too_long"] is None and not ch["mid_sentence"]
@@ -132,8 +160,11 @@ def main() -> None:
     ap.add_argument("--convs", type=int, default=10)
     ap.add_argument("--seed", type=int, default=7)
     ap.add_argument("--out", default=None)
+    ap.add_argument("--steps", action="store_true")
     a = ap.parse_args()
-    if a.report:
+    if a.steps:
+        steps(a)
+    elif a.report:
         report(a.out)
     elif a.run:
         run(a)

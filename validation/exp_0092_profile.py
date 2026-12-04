@@ -38,9 +38,9 @@ def _cut(row: list, eos: int) -> list:
     return row[:row.index(eos) + 1] if eos in row else row
 
 
-def batch_steps(trunk, ids: list, n_new: int = 64, reps: int = 5) -> dict:
+def batch_steps(trunk, ids: list, n_new: int = 64, reps: int = 5, sizes: tuple = (1, 4)) -> dict:
     out = {}
-    for b in (1, 4):
+    for b in sizes:
         runs = []
         for r in range(reps):
             st = Steps()
@@ -51,6 +51,8 @@ def batch_steps(trunk, ids: list, n_new: int = 64, reps: int = 5) -> dict:
         out[f"batch {b}"] = {"step_ms_median": round(statistics.median(x["step_ms"] for x in runs), 2),
                              "prefill_s_median": round(statistics.median(x["prefill_s"] for x in runs), 3),
                              "steps": [x["steps"] for x in runs]}
+    if sizes != (1, 4):                                  # addendum 2's read: the step at each batch size alone
+        return out
     one, four = out["batch 1"], out["batch 4"]
     out["batch 4 over batch 1"] = round(four["step_ms_median"] / one["step_ms_median"], 2) if one["step_ms_median"] else 0.0
     n = statistics.median(four["steps"])                 # four samples of n tokens: one batch, or four decodes of one

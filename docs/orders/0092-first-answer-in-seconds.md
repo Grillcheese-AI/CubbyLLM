@@ -1,5 +1,5 @@
 # 0092 - A first answer in seconds: the Wikidata lookups batched and in parallel, the seats warmed at boot, and each step's time on the record
-status: review (Code B, 2026-12-04; addendum 2 read: its gate missed, the decode step is the limit: the Report's question 3)
+status: review (Code B, 2026-12-04; addendum 2 read and the step by rows: 2 drafts cost what 1 does, 3 what 4 do)
 written: 2026-11-27 by Cowork · approved: 2026-11-27 by Nick ("yes") · hypothesis: none (serving speed)
 
 ## Why
@@ -292,6 +292,24 @@ kill is not hit.
     `CB_TALK_CHECKED` being off there.
 - **Not verified here:** the web's hold with the web on (no search key on this machine: the tests show it); the
   served preset with these flags on (setting them is Nick's call); the served brain's own asks under load.
+- **The step by rows (Cowork's read after the review; [log](../../validation/logs/exp_0092_talksteps_2026-12-04.json)):**
+  the talk seat alone on the card (`exp_0092_talkcap.py --steps`), 64 new tokens, 7 runs a size, the same prompt; the
+  served prompt is the talk seat's last after one conversation at the `cap` setting (27 tokens), the warm prompt 19.
+
+  | rows | 1 | 2 | 3 | 4 |
+  |---|---|---|---|---|
+  | step, served prompt (ms, median) | 32.4 | 33.7 | 45.5 | 45.1 |
+  | step, warm prompt | 32.7 | 33.4 | 45.7 | 45.9 |
+  | prefill, served (s) | 0.058 | 0.072 | 0.085 | 0.092 |
+
+  - **The cost is a step between 2 and 3 rows**, not a slope: two drafts cost what one does (+4%), three what four do.
+    64 steps of 2 drafts are about 2.2 s, of 4 drafts 2.9 s. The draft count is a second lever, worth 0.7 s at the
+    cap; it does not reach 1.5 s alone (that is about 44 steps at 2 rows).
+  - **Why the read's "one" arm showed 45 ms and 3 rows:** it was not one draft. With `CB_TALK_CHECKED` off the chat
+    draws `n_candidates` (3 on the server's boot, `--chat-candidates`), so that arm decoded 3 rows: my arm's name was
+    wrong, not the step. Its 2 of 13 passes are 3 drafts' choice without the sheet's checks, not one draft's.
+  - **Not read here:** the passes with 2 drafts through the sheet's checks (0079's `DRAWS` is 4). A talkcap arm at
+    2 drafts would say what the 0.7 s costs in passes.
 - **Questions:**
   1. **The chat gate:** stop a batch when its chosen row can be known? The checks pick among the rows that pass, so
      "the first row that ends and passes" would change which reply is chosen (shorter ones win); a lower cap (200 to
