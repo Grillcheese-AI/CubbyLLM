@@ -1,6 +1,6 @@
 # 0100 — How little text the backbone needs: public tests in two languages, against a standard model at equal tokens
-status: proposed
-written: 2026-12-04 by Cowork (Nick: "yes" to writing it) · approved: — · hypothesis: H-E24
+status: open (Code A, after 0095's addendum)
+written: 2026-12-04 by Cowork (Nick: "yes" to writing it) · approved: 2026-12-04 by Nick ("yes and all 5") · hypothesis: H-E24
 
 ## Why
 Nick, 2026-12-04: "so we beat all other small model like pythia on token efficiency", then a benchmark plan (four
@@ -94,6 +94,10 @@ revision). 0095's addendum is this order's first slice and is not repeated.
 ## Constraints
 - **Downloads:** only the models and sets Nick names. Sizes, licences and revisions are written before each fetch. A
   licence that allows evaluation only (XNLI's) is respected as such; nothing here trains anything.
+  **Approved by Nick on 2026-12-04 ("all 5"), and nothing beyond them:** (1) Pythia-410M at steps 1,000, 2,000,
+  3,000, 8,000, 16,000, 32,000 and 64,000; (2) Qwen2.5-0.5B's base model; (3) CroissantLLM's base model; (4)
+  QFrBLiMP, and MultiBLiMP's French pairs if their licence allows; (5) XNLI's English and French test sets. The
+  Wikipedia articles of the bits-a-byte set are fetched from Wikipedia itself, their titles and revision ids kept.
 - **Every number traces to a log** in `validation/logs/`; nothing is rounded beyond its log; a published number is
   printed with its source and checked against it.
 - **The machine is shared:** the card and the CPU are Code B's while it is timing 0099. A baseline that would take
