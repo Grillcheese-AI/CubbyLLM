@@ -1,0 +1,1299 @@
+{
+ "order": "0099",
+ "part": "A",
+ "date": "2026-12-04",
+ "prompt_tokens": 19,
+ "new": 64,
+ "grilly": "python",
+ "rows": {
+  "1": {
+   "timed": {
+    "step_ms_median": 31.99,
+    "prefill_s_median": 0.0571
+   },
+   "profiled": {
+    "gpu_timestamps": true,
+    "untimed": 0,
+    "events": 121112,
+    "steps": 64,
+    "prefill": {
+     "dispatches": 0,
+     "record_ms": 0.0071,
+     "gpu_ms": 0.0071,
+     "submits": 1,
+     "submit_ms": 0.0347,
+     "wait_ms": 0.1272,
+     "download_ms": 0.0578,
+     "span_ms": 0.2678,
+     "host_rest_ms": 0.0481,
+     "loop|dispatches": 0,
+     "loop|record_ms": 0.0071,
+     "loop|gpu_ms": 0.0071
+    },
+    "step": {
+     "dispatches": 1810.0,
+     "record_ms": 2.7839,
+     "gpu_ms": 19.9921,
+     "submits": 2.0,
+     "submit_ms": 0.0755,
+     "wait_ms": 20.5487,
+     "download_ms": 0.1502,
+     "span_ms": 41.026,
+     "host_rest_ms": 20.3295,
+     "CubbyAdapter|dispatches": 18.0,
+     "CubbyAdapter|record_ms": 0.0242,
+     "CubbyAdapter|gpu_ms": 0.0787,
+     "CubbyAttention|dispatches": 583.0,
+     "CubbyAttention|record_ms": 0.8542,
+     "CubbyAttention|gpu_ms": 3.8931,
+     "CubbyLayer|dispatches": 128.0,
+     "CubbyLayer|record_ms": 0.2277,
+     "CubbyLayer|gpu_ms": 0.5064,
+     "CubbyMLP|dispatches": 576.0,
+     "CubbyMLP|record_ms": 0.8723,
+     "CubbyMLP|gpu_ms": 8.9573,
+     "CubbyRouter|dispatches": 9.0,
+     "CubbyRouter|record_ms": 0.0141,
+     "CubbyRouter|gpu_ms": 0.0357,
+     "MinGRU|dispatches": 483.0,
+     "MinGRU|record_ms": 0.7077,
+     "MinGRU|gpu_ms": 4.6675,
+     "embed|dispatches": 2.0,
+     "embed|record_ms": 0.0041,
+     "embed|gpu_ms": 0.0061,
+     "lm_head|dispatches": 1.0,
+     "lm_head|record_ms": 0.0014,
+     "lm_head|gpu_ms": 1.332,
+     "loop|dispatches": 10.0,
+     "loop|record_ms": 0.0278,
+     "loop|gpu_ms": 0.5004
+    },
+    "shaders": {
+     "CubbyMLP|g2-gemv": {
+      "dispatches_a_step": 283.5,
+      "gpu_ms_a_step": 8.1253,
+      "record_ms_a_step": 0.5368
+     },
+     "MinGRU|g2-gemv": {
+      "dispatches_a_step": 186.05,
+      "gpu_ms_a_step": 3.7791,
+      "record_ms_a_step": 0.3637
+     },
+     "CubbyAttention|g2-gemv": {
+      "dispatches_a_step": 64.97,
+      "gpu_ms_a_step": 1.8431,
+      "record_ms_a_step": 0.1181
+     },
+     "lm_head|g2-gemv": {
+      "dispatches_a_step": 1.0,
+      "gpu_ms_a_step": 1.3331,
+      "record_ms_a_step": 0.0017
+     },
+     "CubbyAttention|g2-bmm": {
+      "dispatches_a_step": 22.0,
+      "gpu_ms_a_step": 0.5353,
+      "record_ms_a_step": 0.0397
+     },
+     "CubbyAttention|g2-copy": {
+      "dispatches_a_step": 187.34,
+      "gpu_ms_a_step": 0.5177,
+      "record_ms_a_step": 0.2355
+     },
+     "loop|g2-sample": {
+      "dispatches_a_step": 2.0,
+      "gpu_ms_a_step": 0.4628,
+      "record_ms_a_step": 0.0044
+     },
+     "CubbyMLP|g2-binary": {
+      "dispatches_a_step": 160.0,
+      "gpu_ms_a_step": 0.4288,
+      "record_ms_a_step": 0.2395
+     },
+     "MinGRU|g2-unary": {
+      "dispatches_a_step": 171.61,
+      "gpu_ms_a_step": 0.3837,
+      "record_ms_a_step": 0.2276
+     },
+     "CubbyAttention|g2-binary": {
+      "dispatches_a_step": 131.83,
+      "gpu_ms_a_step": 0.3737,
+      "record_ms_a_step": 0.2004
+     },
+     "CubbyMLP|g2-linear": {
+      "dispatches_a_step": 4.5,
+      "gpu_ms_a_step": 0.3395,
+      "record_ms_a_step": 0.0086
+     },
+     "CubbyLayer|g2-rms-norm": {
+      "dispatches_a_step": 64.0,
+      "gpu_ms_a_step": 0.3356,
+      "record_ms_a_step": 0.1339
+     },
+     "MinGRU|g2-binary": {
+      "dispatches_a_step": 126.98,
+      "gpu_ms_a_step": 0.3298,
+      "record_ms_a_step": 0.1945
+     },
+     "CubbyMLP|g2-unary": {
+      "dispatches_a_step": 128.0,
+      "gpu_ms_a_step": 0.2828,
+      "record_ms_a_step": 0.168
+     },
+     "CubbyLayer|g2-binary": {
+      "dispatches_a_step": 64.0,
+      "gpu_ms_a_step": 0.1717,
+      "record_ms_a_step": 0.102
+     },
+     "CubbyAttention|g2-unary": {
+      "dispatches_a_step": 66.0,
+      "gpu_ms_a_step": 0.1504,
+      "record_ms_a_step": 0.0856
+     },
+     "MinGRU|g2-linear": {
+      "dispatches_a_step": 2.95,
+      "gpu_ms_a_step": 0.1288,
+      "record_ms_a_step": 0.0062
+     },
+     "CubbyAttention|g2-reduce-rows": {
+      "dispatches_a_step": 33.0,
+      "gpu_ms_a_step": 0.121,
+      "record_ms_a_step": 0.044
+     },
+     "CubbyAttention|g2-scatter": {
+      "dispatches_a_step": 22.0,
+      "gpu_ms_a_step": 0.0757,
+      "record_ms_a_step": 0.0387
+     },
+     "CubbyAttention|g2-where": {
+      "dispatches_a_step": 22.17,
+      "gpu_ms_a_step": 0.0707,
+      "record_ms_a_step": 0.044
+     },
+     "CubbyAttention|g2-linear": {
+      "dispatches_a_step": 1.03,
+      "gpu_ms_a_step": 0.0683,
+      "record_ms_a_step": 0.0023
+     },
+     "CubbyAttention|g2-index-fault": {
+      "dispatches_a_step": 22.0,
+      "gpu_ms_a_step": 0.0491,
+      "record_ms_a_step": 0.0365
+     },
+     "CubbyAttention|g2-cast": {
+      "dispatches_a_step": 11.52,
+      "gpu_ms_a_step": 0.0284,
+      "record_ms_a_step": 0.016
+     },
+     "CubbyAdapter|g2-gemv": {
+      "dispatches_a_step": 3.94,
+      "gpu_ms_a_step": 0.0272,
+      "record_ms_a_step": 0.0065
+     },
+     "CubbyAdapter|g2-copy": {
+      "dispatches_a_step": 5.0,
+      "gpu_ms_a_step": 0.0184,
+      "record_ms_a_step": 0.0061
+     },
+     "CubbyRouter|g2-gemv": {
+      "dispatches_a_step": 1.97,
+      "gpu_ms_a_step": 0.0135,
+      "record_ms_a_step": 0.0044
+     },
+     "loop|g2-binary": {
+      "dispatches_a_step": 2.98,
+      "gpu_ms_a_step": 0.0115,
+      "record_ms_a_step": 0.0063
+     },
+     "MinGRU|g2-scan": {
+      "dispatches_a_step": 0.98,
+      "gpu_ms_a_step": 0.0086,
+      "record_ms_a_step": 0.0015
+     },
+     "loop|g2-copy": {
+      "dispatches_a_step": 2.97,
+      "gpu_ms_a_step": 0.0085,
+      "record_ms_a_step": 0.0117
+     },
+     "CubbyAdapter|g2-binary": {
+      "dispatches_a_step": 3.0,
+      "gpu_ms_a_step": 0.008,
+      "record_ms_a_step": 0.0052
+     },
+     "CubbyRouter|g2-reduce-rows": {
+      "dispatches_a_step": 2.0,
+      "gpu_ms_a_step": 0.0076,
+      "record_ms_a_step": 0.0032
+     },
+     "CubbyAdapter|g2-unary": {
+      "dispatches_a_step": 3.0,
+      "gpu_ms_a_step": 0.0073,
+      "record_ms_a_step": 0.0034
+     },
+     "CubbyAdapter|g2-bmm": {
+      "dispatches_a_step": 1.0,
+      "gpu_ms_a_step": 0.0072,
+      "record_ms_a_step": 0.0017
+     },
+     "CubbyAdapter|g2-layer-norm": {
+      "dispatches_a_step": 1.0,
+      "gpu_ms_a_step": 0.0054,
+      "record_ms_a_step": 0.0022
+     },
+     "CubbyRouter|g2-unary": {
+      "dispatches_a_step": 2.0,
+      "gpu_ms_a_step": 0.0053,
+      "record_ms_a_step": 0.0033
+     },
+     "CubbyRouter|g2-binary": {
+      "dispatches_a_step": 2.0,
+      "gpu_ms_a_step": 0.005,
+      "record_ms_a_step": 0.0026
+     },
+     "CubbyAdapter|g2-reduce": {
+      "dispatches_a_step": 1.0,
+      "gpu_ms_a_step": 0.0049,
+      "record_ms_a_step": 0.0014
+     },
+     "CubbyRouter|g2-bmm": {
+      "dispatches_a_step": 1.0,
+      "gpu_ms_a_step": 0.0041,
+      "record_ms_a_step": 0.0019
+     },
+     "embed|g2-index": {
+      "dispatches_a_step": 1.0,
+      "gpu_ms_a_step": 0.0038,
+      "record_ms_a_step": 0.0022
+     },
+     "loop|g2-scatter": {
+      "dispatches_a_step": 1.02,
+      "gpu_ms_a_step": 0.0035,
+      "record_ms_a_step": 0.0019
+     }
+    },
+    "regions_host_ms": {
+     "embed": {
+      "calls": 64,
+      "ms": 1.168
+     },
+     "CubbyRouter": {
+      "calls": 64,
+      "ms": 4.269
+     },
+     "CubbyAttention": {
+      "calls": 704,
+      "ms": 367.153
+     },
+     "CubbyMLP": {
+      "calls": 2048,
+      "ms": 285.435
+     },
+     "CubbyLayer": {
+      "calls": 2048,
+      "ms": 1833.375
+     },
+     "MinGRU": {
+      "calls": 1344,
+      "ms": 1085.175
+     },
+     "CubbyAdapter": {
+      "calls": 64,
+      "ms": 11.495
+     },
+     "lm_head": {
+      "calls": 64,
+      "ms": 0.41
+     },
+     "loop": {
+      "calls": 1,
+      "ms": 2705.194
+     }
+    }
+   }
+  },
+  "2": {
+   "timed": {
+    "step_ms_median": 32.79,
+    "prefill_s_median": 0.0666
+   },
+   "profiled": {
+    "gpu_timestamps": true,
+    "untimed": 0,
+    "events": 121112,
+    "steps": 64,
+    "prefill": {
+     "dispatches": 0,
+     "record_ms": 0.0017,
+     "gpu_ms": 0.0059,
+     "submits": 1,
+     "submit_ms": 0.0212,
+     "wait_ms": 0.1115,
+     "download_ms": 0.0601,
+     "span_ms": 0.2595,
+     "host_rest_ms": 0.0667,
+     "loop|dispatches": 0,
+     "loop|record_ms": 0.0017,
+     "loop|gpu_ms": 0.0059
+    },
+    "step": {
+     "dispatches": 1810.0,
+     "record_ms": 2.6723,
+     "gpu_ms": 21.3504,
+     "submits": 2.0,
+     "submit_ms": 0.0741,
+     "wait_ms": 21.9207,
+     "download_ms": 0.1437,
+     "span_ms": 41.9747,
+     "host_rest_ms": 19.8382,
+     "CubbyAdapter|dispatches": 18.0,
+     "CubbyAdapter|record_ms": 0.0234,
+     "CubbyAdapter|gpu_ms": 0.0823,
+     "CubbyAttention|dispatches": 583.0,
+     "CubbyAttention|record_ms": 0.8358,
+     "CubbyAttention|gpu_ms": 4.2746,
+     "CubbyLayer|dispatches": 128.0,
+     "CubbyLayer|record_ms": 0.2157,
+     "CubbyLayer|gpu_ms": 0.4984,
+     "CubbyMLP|dispatches": 576.0,
+     "CubbyMLP|record_ms": 0.8559,
+     "CubbyMLP|gpu_ms": 9.5574,
+     "CubbyRouter|dispatches": 9.0,
+     "CubbyRouter|record_ms": 0.0133,
+     "CubbyRouter|gpu_ms": 0.0383,
+     "MinGRU|dispatches": 483.0,
+     "MinGRU|record_ms": 0.6945,
+     "MinGRU|gpu_ms": 4.7759,
+     "embed|dispatches": 2.0,
+     "embed|record_ms": 0.0037,
+     "embed|gpu_ms": 0.006,
+     "lm_head|dispatches": 1.0,
+     "lm_head|record_ms": 0.0013,
+     "lm_head|gpu_ms": 1.6318,
+     "loop|dispatches": 10.0,
+     "loop|record_ms": 0.0266,
+     "loop|gpu_ms": 0.493
+    },
+    "shaders": {
+     "CubbyMLP|g2-gemv": {
+      "dispatches_a_step": 283.5,
+      "gpu_ms_a_step": 8.7028,
+      "record_ms_a_step": 0.5179
+     },
+     "MinGRU|g2-gemv": {
+      "dispatches_a_step": 186.05,
+      "gpu_ms_a_step": 3.9017,
+      "record_ms_a_step": 0.3478
+     },
+     "CubbyAttention|g2-gemv": {
+      "dispatches_a_step": 64.97,
+      "gpu_ms_a_step": 1.9318,
+      "record_ms_a_step": 0.1097
+     },
+     "lm_head|g2-gemv": {
+      "dispatches_a_step": 1.0,
+      "gpu_ms_a_step": 1.6322,
+      "record_ms_a_step": 0.0016
+     },
+     "CubbyAttention|g2-bmm": {
+      "dispatches_a_step": 22.0,
+      "gpu_ms_a_step": 0.8099,
+      "record_ms_a_step": 0.0393
+     },
+     "CubbyAttention|g2-copy": {
+      "dispatches_a_step": 187.34,
+      "gpu_ms_a_step": 0.5143,
+      "record_ms_a_step": 0.2246
+     },
+     "loop|g2-sample": {
+      "dispatches_a_step": 2.0,
+      "gpu_ms_a_step": 0.4506,
+      "record_ms_a_step": 0.0048
+     },
+     "CubbyMLP|g2-binary": {
+      "dispatches_a_step": 160.0,
+      "gpu_ms_a_step": 0.4359,
+      "record_ms_a_step": 0.2318
+     },
+     "CubbyMLP|g2-linear": {
+      "dispatches_a_step": 4.5,
+      "gpu_ms_a_step": 0.4166,
+      "record_ms_a_step": 0.0069
+     },
+     "MinGRU|g2-unary": {
+      "dispatches_a_step": 171.61,
+      "gpu_ms_a_step": 0.3804,
+      "record_ms_a_step": 0.2102
+     },
+     "CubbyAttention|g2-binary": {
+      "dispatches_a_step": 131.83,
+      "gpu_ms_a_step": 0.374,
+      "record_ms_a_step": 0.2003
+     },
+     "MinGRU|g2-binary": {
+      "dispatches_a_step": 126.98,
+      "gpu_ms_a_step": 0.3293,
+      "record_ms_a_step": 0.1814
+     },
+     "CubbyLayer|g2-rms-norm": {
+      "dispatches_a_step": 64.0,
+      "gpu_ms_a_step": 0.328,
+      "record_ms_a_step": 0.1291
+     },
+     "CubbyMLP|g2-unary": {
+      "dispatches_a_step": 128.0,
+      "gpu_ms_a_step": 0.2825,
+      "record_ms_a_step": 0.1631
+     },
+     "CubbyLayer|g2-binary": {
+      "dispatches_a_step": 64.0,
+      "gpu_ms_a_step": 0.1721,
+      "record_ms_a_step": 0.0944
+     },
+     "MinGRU|g2-linear": {
+      "dispatches_a_step": 2.95,
+      "gpu_ms_a_step": 0.1714,
+      "record_ms_a_step": 0.005
+     },
+     "CubbyAttention|g2-unary": {
+      "dispatches_a_step": 66.0,
+      "gpu_ms_a_step": 0.1514,
+      "record_ms_a_step": 0.085
+     },
+     "CubbyAttention|g2-reduce-rows": {
+      "dispatches_a_step": 33.0,
+      "gpu_ms_a_step": 0.1201,
+      "record_ms_a_step": 0.0425
+     },
+     "CubbyAttention|g2-linear": {
+      "dispatches_a_step": 1.03,
+      "gpu_ms_a_step": 0.084,
+      "record_ms_a_step": 0.0018
+     },
+     "CubbyAttention|g2-scatter": {
+      "dispatches_a_step": 22.0,
+      "gpu_ms_a_step": 0.0752,
+      "record_ms_a_step": 0.0356
+     },
+     "CubbyAttention|g2-where": {
+      "dispatches_a_step": 22.17,
+      "gpu_ms_a_step": 0.0712,
+      "record_ms_a_step": 0.0399
+     },
+     "CubbyAttention|g2-index-fault": {
+      "dispatches_a_step": 22.0,
+      "gpu_ms_a_step": 0.0492,
+      "record_ms_a_step": 0.0332
+     },
+     "CubbyAdapter|g2-gemv": {
+      "dispatches_a_step": 3.94,
+      "gpu_ms_a_step": 0.0306,
+      "record_ms_a_step": 0.0064
+     },
+     "CubbyAttention|g2-cast": {
+      "dispatches_a_step": 11.52,
+      "gpu_ms_a_step": 0.0282,
+      "record_ms_a_step": 0.0153
+     },
+     "CubbyAdapter|g2-copy": {
+      "dispatches_a_step": 5.0,
+      "gpu_ms_a_step": 0.018,
+      "record_ms_a_step": 0.0055
+     },
+     "CubbyRouter|g2-gemv": {
+      "dispatches_a_step": 1.97,
+      "gpu_ms_a_step": 0.016,
+      "record_ms_a_step": 0.0036
+     },
+     "loop|g2-binary": {
+      "dispatches_a_step": 2.98,
+      "gpu_ms_a_step": 0.0142,
+      "record_ms_a_step": 0.0055
+     },
+     "MinGRU|g2-scan": {
+      "dispatches_a_step": 0.98,
+      "gpu_ms_a_step": 0.0086,
+      "record_ms_a_step": 0.0013
+     },
+     "loop|g2-copy": {
+      "dispatches_a_step": 2.97,
+      "gpu_ms_a_step": 0.0086,
+      "record_ms_a_step": 0.0105
+     },
+     "CubbyAdapter|g2-binary": {
+      "dispatches_a_step": 3.0,
+      "gpu_ms_a_step": 0.008,
+      "record_ms_a_step": 0.0049
+     },
+     "CubbyAdapter|g2-bmm": {
+      "dispatches_a_step": 1.0,
+      "gpu_ms_a_step": 0.008,
+      "record_ms_a_step": 0.0022
+     },
+     "CubbyRouter|g2-reduce-rows": {
+      "dispatches_a_step": 2.0,
+      "gpu_ms_a_step": 0.0078,
+      "record_ms_a_step": 0.003
+     },
+     "CubbyAdapter|g2-unary": {
+      "dispatches_a_step": 3.0,
+      "gpu_ms_a_step": 0.0072,
+      "record_ms_a_step": 0.0045
+     },
+     "CubbyAdapter|g2-layer-norm": {
+      "dispatches_a_step": 1.0,
+      "gpu_ms_a_step": 0.0054,
+      "record_ms_a_step": 0.0021
+     },
+     "CubbyRouter|g2-unary": {
+      "dispatches_a_step": 2.0,
+      "gpu_ms_a_step": 0.0053,
+      "record_ms_a_step": 0.0031
+     },
+     "CubbyRouter|g2-binary": {
+      "dispatches_a_step": 2.0,
+      "gpu_ms_a_step": 0.005,
+      "record_ms_a_step": 0.0026
+     },
+     "CubbyAdapter|g2-reduce": {
+      "dispatches_a_step": 1.0,
+      "gpu_ms_a_step": 0.0049,
+      "record_ms_a_step": 0.0015
+     },
+     "CubbyRouter|g2-bmm": {
+      "dispatches_a_step": 1.0,
+      "gpu_ms_a_step": 0.0042,
+      "record_ms_a_step": 0.0016
+     },
+     "embed|g2-index": {
+      "dispatches_a_step": 1.0,
+      "gpu_ms_a_step": 0.0037,
+      "record_ms_a_step": 0.002
+     },
+     "loop|g2-scatter": {
+      "dispatches_a_step": 1.02,
+      "gpu_ms_a_step": 0.0035,
+      "record_ms_a_step": 0.0016
+     }
+    },
+    "regions_host_ms": {
+     "embed": {
+      "calls": 64,
+      "ms": 1.093
+     },
+     "CubbyRouter": {
+      "calls": 64,
+      "ms": 3.919
+     },
+     "CubbyAttention": {
+      "calls": 704,
+      "ms": 354.977
+     },
+     "CubbyMLP": {
+      "calls": 2048,
+      "ms": 280.229
+     },
+     "CubbyLayer": {
+      "calls": 2048,
+      "ms": 1833.607
+     },
+     "MinGRU": {
+      "calls": 1344,
+      "ms": 1107.25
+     },
+     "CubbyAdapter": {
+      "calls": 64,
+      "ms": 11.128
+     },
+     "lm_head": {
+      "calls": 64,
+      "ms": 0.443
+     },
+     "loop": {
+      "calls": 1,
+      "ms": 2755.29
+     }
+    }
+   }
+  },
+  "3": {
+   "timed": {
+    "step_ms_median": 44.29,
+    "prefill_s_median": 0.0735
+   },
+   "profiled": {
+    "gpu_timestamps": true,
+    "untimed": 0,
+    "events": 121112,
+    "steps": 64,
+    "prefill": {
+     "dispatches": 0,
+     "record_ms": 0.0035,
+     "gpu_ms": 0.0065,
+     "submits": 1,
+     "submit_ms": 0.0217,
+     "wait_ms": 0.1224,
+     "download_ms": 0.0699,
+     "span_ms": 0.2599,
+     "host_rest_ms": 0.0459,
+     "loop|dispatches": 0,
+     "loop|record_ms": 0.0035,
+     "loop|gpu_ms": 0.0065
+    },
+    "step": {
+     "dispatches": 1810.0,
+     "record_ms": 2.6121,
+     "gpu_ms": 33.7202,
+     "submits": 2.0,
+     "submit_ms": 0.0725,
+     "wait_ms": 34.2686,
+     "download_ms": 0.151,
+     "span_ms": 54.3526,
+     "host_rest_ms": 19.8303,
+     "CubbyAdapter|dispatches": 18.0,
+     "CubbyAdapter|record_ms": 0.0231,
+     "CubbyAdapter|gpu_ms": 0.1242,
+     "CubbyAttention|dispatches": 583.0,
+     "CubbyAttention|record_ms": 0.8154,
+     "CubbyAttention|gpu_ms": 6.464,
+     "CubbyLayer|dispatches": 128.0,
+     "CubbyLayer|record_ms": 0.2118,
+     "CubbyLayer|gpu_ms": 0.5031,
+     "CubbyMLP|dispatches": 576.0,
+     "CubbyMLP|record_ms": 0.805,
+     "CubbyMLP|gpu_ms": 16.1409,
+     "CubbyRouter|dispatches": 9.0,
+     "CubbyRouter|record_ms": 0.0134,
+     "CubbyRouter|gpu_ms": 0.0663,
+     "MinGRU|dispatches": 483.0,
+     "MinGRU|record_ms": 0.6744,
+     "MinGRU|gpu_ms": 6.9726,
+     "embed|dispatches": 2.0,
+     "embed|record_ms": 0.004,
+     "embed|gpu_ms": 0.0061,
+     "lm_head|dispatches": 1.0,
+     "lm_head|record_ms": 0.0014,
+     "lm_head|gpu_ms": 2.9452,
+     "loop|dispatches": 10.0,
+     "loop|record_ms": 0.0274,
+     "loop|gpu_ms": 0.4858
+    },
+    "shaders": {
+     "CubbyMLP|g2-linear": {
+      "dispatches_a_step": 288.0,
+      "gpu_ms_a_step": 15.6441,
+      "record_ms_a_step": 0.4903
+     },
+     "MinGRU|g2-linear": {
+      "dispatches_a_step": 189.0,
+      "gpu_ms_a_step": 6.2483,
+      "record_ms_a_step": 0.3506
+     },
+     "CubbyAttention|g2-linear": {
+      "dispatches_a_step": 66.0,
+      "gpu_ms_a_step": 3.9711,
+      "record_ms_a_step": 0.1072
+     },
+     "lm_head|g2-linear": {
+      "dispatches_a_step": 1.0,
+      "gpu_ms_a_step": 2.9463,
+      "record_ms_a_step": 0.0018
+     },
+     "CubbyAttention|g2-bmm": {
+      "dispatches_a_step": 22.0,
+      "gpu_ms_a_step": 1.0323,
+      "record_ms_a_step": 0.041
+     },
+     "CubbyAttention|g2-copy": {
+      "dispatches_a_step": 187.34,
+      "gpu_ms_a_step": 0.5151,
+      "record_ms_a_step": 0.2326
+     },
+     "CubbyMLP|g2-binary": {
+      "dispatches_a_step": 160.0,
+      "gpu_ms_a_step": 0.4405,
+      "record_ms_a_step": 0.2349
+     },
+     "loop|g2-sample": {
+      "dispatches_a_step": 2.0,
+      "gpu_ms_a_step": 0.4403,
+      "record_ms_a_step": 0.0043
+     },
+     "MinGRU|g2-unary": {
+      "dispatches_a_step": 171.61,
+      "gpu_ms_a_step": 0.3828,
+      "record_ms_a_step": 0.2066
+     },
+     "CubbyAttention|g2-binary": {
+      "dispatches_a_step": 131.83,
+      "gpu_ms_a_step": 0.3768,
+      "record_ms_a_step": 0.1931
+     },
+     "MinGRU|g2-binary": {
+      "dispatches_a_step": 126.98,
+      "gpu_ms_a_step": 0.3323,
+      "record_ms_a_step": 0.1904
+     },
+     "CubbyLayer|g2-rms-norm": {
+      "dispatches_a_step": 64.0,
+      "gpu_ms_a_step": 0.3306,
+      "record_ms_a_step": 0.121
+     },
+     "CubbyMLP|g2-unary": {
+      "dispatches_a_step": 128.0,
+      "gpu_ms_a_step": 0.284,
+      "record_ms_a_step": 0.1483
+     },
+     "CubbyLayer|g2-binary": {
+      "dispatches_a_step": 64.0,
+      "gpu_ms_a_step": 0.1747,
+      "record_ms_a_step": 0.0954
+     },
+     "CubbyAttention|g2-unary": {
+      "dispatches_a_step": 66.0,
+      "gpu_ms_a_step": 0.1468,
+      "record_ms_a_step": 0.0784
+     },
+     "CubbyAttention|g2-reduce-rows": {
+      "dispatches_a_step": 33.0,
+      "gpu_ms_a_step": 0.1159,
+      "record_ms_a_step": 0.0431
+     },
+     "CubbyAttention|g2-scatter": {
+      "dispatches_a_step": 22.0,
+      "gpu_ms_a_step": 0.0735,
+      "record_ms_a_step": 0.0327
+     },
+     "CubbyAdapter|g2-linear": {
+      "dispatches_a_step": 4.0,
+      "gpu_ms_a_step": 0.0716,
+      "record_ms_a_step": 0.0065
+     },
+     "CubbyAttention|g2-where": {
+      "dispatches_a_step": 22.17,
+      "gpu_ms_a_step": 0.0709,
+      "record_ms_a_step": 0.0391
+     },
+     "CubbyAttention|g2-index-fault": {
+      "dispatches_a_step": 22.0,
+      "gpu_ms_a_step": 0.0489,
+      "record_ms_a_step": 0.0326
+     },
+     "CubbyRouter|g2-linear": {
+      "dispatches_a_step": 2.0,
+      "gpu_ms_a_step": 0.0441,
+      "record_ms_a_step": 0.0046
+     },
+     "CubbyAttention|g2-cast": {
+      "dispatches_a_step": 11.52,
+      "gpu_ms_a_step": 0.0284,
+      "record_ms_a_step": 0.0167
+     },
+     "CubbyAdapter|g2-copy": {
+      "dispatches_a_step": 5.0,
+      "gpu_ms_a_step": 0.0179,
+      "record_ms_a_step": 0.0059
+     },
+     "loop|g2-binary": {
+      "dispatches_a_step": 2.98,
+      "gpu_ms_a_step": 0.0168,
+      "record_ms_a_step": 0.0064
+     },
+     "CubbyAdapter|g2-bmm": {
+      "dispatches_a_step": 1.0,
+      "gpu_ms_a_step": 0.0093,
+      "record_ms_a_step": 0.0014
+     },
+     "loop|g2-copy": {
+      "dispatches_a_step": 2.97,
+      "gpu_ms_a_step": 0.0087,
+      "record_ms_a_step": 0.0112
+     },
+     "MinGRU|g2-scan": {
+      "dispatches_a_step": 0.98,
+      "gpu_ms_a_step": 0.0083,
+      "record_ms_a_step": 0.0014
+     },
+     "CubbyAdapter|g2-binary": {
+      "dispatches_a_step": 3.0,
+      "gpu_ms_a_step": 0.0082,
+      "record_ms_a_step": 0.0044
+     },
+     "CubbyRouter|g2-reduce-rows": {
+      "dispatches_a_step": 2.0,
+      "gpu_ms_a_step": 0.0077,
+      "record_ms_a_step": 0.0028
+     },
+     "CubbyAdapter|g2-unary": {
+      "dispatches_a_step": 3.0,
+      "gpu_ms_a_step": 0.0071,
+      "record_ms_a_step": 0.0034
+     },
+     "CubbyRouter|g2-unary": {
+      "dispatches_a_step": 2.0,
+      "gpu_ms_a_step": 0.0054,
+      "record_ms_a_step": 0.003
+     },
+     "CubbyAdapter|g2-layer-norm": {
+      "dispatches_a_step": 1.0,
+      "gpu_ms_a_step": 0.0054,
+      "record_ms_a_step": 0.0028
+     },
+     "CubbyRouter|g2-binary": {
+      "dispatches_a_step": 2.0,
+      "gpu_ms_a_step": 0.0053,
+      "record_ms_a_step": 0.0031
+     },
+     "CubbyAdapter|g2-reduce": {
+      "dispatches_a_step": 1.0,
+      "gpu_ms_a_step": 0.0051,
+      "record_ms_a_step": 0.0018
+     },
+     "CubbyRouter|g2-bmm": {
+      "dispatches_a_step": 1.0,
+      "gpu_ms_a_step": 0.0041,
+      "record_ms_a_step": 0.0018
+     },
+     "embed|g2-index": {
+      "dispatches_a_step": 1.0,
+      "gpu_ms_a_step": 0.0038,
+      "record_ms_a_step": 0.0021
+     },
+     "loop|g2-scatter": {
+      "dispatches_a_step": 1.02,
+      "gpu_ms_a_step": 0.0035,
+      "record_ms_a_step": 0.0018
+     },
+     "embed|g2-index-fault": {
+      "dispatches_a_step": 1.0,
+      "gpu_ms_a_step": 0.0023,
+      "record_ms_a_step": 0.0028
+     },
+     "loop|g2-index-fault": {
+      "dispatches_a_step": 1.02,
+      "gpu_ms_a_step": 0.0022,
+      "record_ms_a_step": 0.0017
+     },
+     "CubbyAttention|g2-binary-int": {
+      "dispatches_a_step": 0.69,
+      "gpu_ms_a_step": 0.002,
+      "record_ms_a_step": 0.001
+     }
+    },
+    "regions_host_ms": {
+     "embed": {
+      "calls": 64,
+      "ms": 1.442
+     },
+     "CubbyRouter": {
+      "calls": 64,
+      "ms": 4.372
+     },
+     "CubbyAttention": {
+      "calls": 704,
+      "ms": 353.311
+     },
+     "CubbyMLP": {
+      "calls": 2048,
+      "ms": 276.781
+     },
+     "CubbyLayer": {
+      "calls": 2048,
+      "ms": 2208.173
+     },
+     "MinGRU": {
+      "calls": 1344,
+      "ms": 1487.607
+     },
+     "CubbyAdapter": {
+      "calls": 64,
+      "ms": 10.945
+     },
+     "lm_head": {
+      "calls": 64,
+      "ms": 0.418
+     },
+     "loop": {
+      "calls": 1,
+      "ms": 3539.388
+     }
+    }
+   }
+  },
+  "4": {
+   "timed": {
+    "step_ms_median": 44.88,
+    "prefill_s_median": 0.0802
+   },
+   "profiled": {
+    "gpu_timestamps": true,
+    "untimed": 0,
+    "events": 121112,
+    "steps": 64,
+    "prefill": {
+     "dispatches": 0,
+     "record_ms": 0.0018,
+     "gpu_ms": 0.0065,
+     "submits": 1,
+     "submit_ms": 0.0144,
+     "wait_ms": 0.1004,
+     "download_ms": 0.0593,
+     "span_ms": 0.2127,
+     "host_rest_ms": 0.0386,
+     "loop|dispatches": 0,
+     "loop|record_ms": 0.0018,
+     "loop|gpu_ms": 0.0065
+    },
+    "step": {
+     "dispatches": 1810.0,
+     "record_ms": 2.5509,
+     "gpu_ms": 34.0399,
+     "submits": 2.0,
+     "submit_ms": 0.0703,
+     "wait_ms": 34.5905,
+     "download_ms": 0.1433,
+     "span_ms": 54.3306,
+     "host_rest_ms": 19.5213,
+     "CubbyAdapter|dispatches": 18.0,
+     "CubbyAdapter|record_ms": 0.0229,
+     "CubbyAdapter|gpu_ms": 0.1252,
+     "CubbyAttention|dispatches": 583.0,
+     "CubbyAttention|record_ms": 0.8018,
+     "CubbyAttention|gpu_ms": 6.6929,
+     "CubbyLayer|dispatches": 128.0,
+     "CubbyLayer|record_ms": 0.2056,
+     "CubbyLayer|gpu_ms": 0.5009,
+     "CubbyMLP|dispatches": 576.0,
+     "CubbyMLP|record_ms": 0.7881,
+     "CubbyMLP|gpu_ms": 16.2223,
+     "CubbyRouter|dispatches": 9.0,
+     "CubbyRouter|record_ms": 0.0129,
+     "CubbyRouter|gpu_ms": 0.0666,
+     "MinGRU|dispatches": 483.0,
+     "MinGRU|record_ms": 0.6678,
+     "MinGRU|gpu_ms": 6.9822,
+     "embed|dispatches": 2.0,
+     "embed|record_ms": 0.0035,
+     "embed|gpu_ms": 0.0061,
+     "lm_head|dispatches": 1.0,
+     "lm_head|record_ms": 0.0013,
+     "lm_head|gpu_ms": 2.9513,
+     "loop|dispatches": 10.0,
+     "loop|record_ms": 0.0238,
+     "loop|gpu_ms": 0.4901
+    },
+    "shaders": {
+     "CubbyMLP|g2-linear": {
+      "dispatches_a_step": 288.0,
+      "gpu_ms_a_step": 15.7575,
+      "record_ms_a_step": 0.5015
+     },
+     "MinGRU|g2-linear": {
+      "dispatches_a_step": 189.0,
+      "gpu_ms_a_step": 6.2555,
+      "record_ms_a_step": 0.3432
+     },
+     "CubbyAttention|g2-linear": {
+      "dispatches_a_step": 66.0,
+      "gpu_ms_a_step": 4.0242,
+      "record_ms_a_step": 0.1053
+     },
+     "lm_head|g2-linear": {
+      "dispatches_a_step": 1.0,
+      "gpu_ms_a_step": 2.9527,
+      "record_ms_a_step": 0.0017
+     },
+     "CubbyAttention|g2-bmm": {
+      "dispatches_a_step": 22.0,
+      "gpu_ms_a_step": 1.2089,
+      "record_ms_a_step": 0.0406
+     },
+     "CubbyAttention|g2-copy": {
+      "dispatches_a_step": 187.34,
+      "gpu_ms_a_step": 0.5179,
+      "record_ms_a_step": 0.225
+     },
+     "CubbyMLP|g2-binary": {
+      "dispatches_a_step": 160.0,
+      "gpu_ms_a_step": 0.4465,
+      "record_ms_a_step": 0.2262
+     },
+     "loop|g2-sample": {
+      "dispatches_a_step": 2.0,
+      "gpu_ms_a_step": 0.4442,
+      "record_ms_a_step": 0.0051
+     },
+     "MinGRU|g2-unary": {
+      "dispatches_a_step": 171.61,
+      "gpu_ms_a_step": 0.385,
+      "record_ms_a_step": 0.2026
+     },
+     "CubbyAttention|g2-binary": {
+      "dispatches_a_step": 131.83,
+      "gpu_ms_a_step": 0.3804,
+      "record_ms_a_step": 0.1919
+     },
+     "MinGRU|g2-binary": {
+      "dispatches_a_step": 126.98,
+      "gpu_ms_a_step": 0.336,
+      "record_ms_a_step": 0.1873
+     },
+     "CubbyLayer|g2-rms-norm": {
+      "dispatches_a_step": 64.0,
+      "gpu_ms_a_step": 0.3286,
+      "record_ms_a_step": 0.1192
+     },
+     "CubbyMLP|g2-unary": {
+      "dispatches_a_step": 128.0,
+      "gpu_ms_a_step": 0.2863,
+      "record_ms_a_step": 0.1415
+     },
+     "CubbyLayer|g2-binary": {
+      "dispatches_a_step": 64.0,
+      "gpu_ms_a_step": 0.1753,
+      "record_ms_a_step": 0.0934
+     },
+     "CubbyAttention|g2-unary": {
+      "dispatches_a_step": 66.0,
+      "gpu_ms_a_step": 0.1495,
+      "record_ms_a_step": 0.0748
+     },
+     "CubbyAttention|g2-reduce-rows": {
+      "dispatches_a_step": 33.0,
+      "gpu_ms_a_step": 0.1158,
+      "record_ms_a_step": 0.0438
+     },
+     "CubbyAttention|g2-scatter": {
+      "dispatches_a_step": 22.0,
+      "gpu_ms_a_step": 0.0736,
+      "record_ms_a_step": 0.0329
+     },
+     "CubbyAdapter|g2-linear": {
+      "dispatches_a_step": 4.0,
+      "gpu_ms_a_step": 0.0714,
+      "record_ms_a_step": 0.0061
+     },
+     "CubbyAttention|g2-where": {
+      "dispatches_a_step": 22.17,
+      "gpu_ms_a_step": 0.071,
+      "record_ms_a_step": 0.0478
+     },
+     "CubbyAttention|g2-index-fault": {
+      "dispatches_a_step": 22.0,
+      "gpu_ms_a_step": 0.0492,
+      "record_ms_a_step": 0.0298
+     },
+     "CubbyRouter|g2-linear": {
+      "dispatches_a_step": 2.0,
+      "gpu_ms_a_step": 0.0442,
+      "record_ms_a_step": 0.0039
+     },
+     "CubbyAttention|g2-cast": {
+      "dispatches_a_step": 11.52,
+      "gpu_ms_a_step": 0.0283,
+      "record_ms_a_step": 0.0157
+     },
+     "loop|g2-binary": {
+      "dispatches_a_step": 2.98,
+      "gpu_ms_a_step": 0.0196,
+      "record_ms_a_step": 0.0057
+     },
+     "CubbyAdapter|g2-copy": {
+      "dispatches_a_step": 5.0,
+      "gpu_ms_a_step": 0.0174,
+      "record_ms_a_step": 0.0059
+     },
+     "CubbyAdapter|g2-bmm": {
+      "dispatches_a_step": 1.0,
+      "gpu_ms_a_step": 0.0112,
+      "record_ms_a_step": 0.0016
+     },
+     "loop|g2-copy": {
+      "dispatches_a_step": 2.97,
+      "gpu_ms_a_step": 0.0085,
+      "record_ms_a_step": 0.0087
+     },
+     "MinGRU|g2-scan": {
+      "dispatches_a_step": 0.98,
+      "gpu_ms_a_step": 0.0084,
+      "record_ms_a_step": 0.0011
+     },
+     "CubbyAdapter|g2-binary": {
+      "dispatches_a_step": 3.0,
+      "gpu_ms_a_step": 0.0083,
+      "record_ms_a_step": 0.0045
+     },
+     "CubbyRouter|g2-reduce-rows": {
+      "dispatches_a_step": 2.0,
+      "gpu_ms_a_step": 0.0076,
+      "record_ms_a_step": 0.0029
+     },
+     "CubbyAdapter|g2-unary": {
+      "dispatches_a_step": 3.0,
+      "gpu_ms_a_step": 0.007,
+      "record_ms_a_step": 0.0034
+     },
+     "CubbyRouter|g2-unary": {
+      "dispatches_a_step": 2.0,
+      "gpu_ms_a_step": 0.0057,
+      "record_ms_a_step": 0.0029
+     },
+     "CubbyAdapter|g2-layer-norm": {
+      "dispatches_a_step": 1.0,
+      "gpu_ms_a_step": 0.0054,
+      "record_ms_a_step": 0.0022
+     },
+     "CubbyRouter|g2-binary": {
+      "dispatches_a_step": 2.0,
+      "gpu_ms_a_step": 0.0051,
+      "record_ms_a_step": 0.0026
+     },
+     "CubbyAdapter|g2-reduce": {
+      "dispatches_a_step": 1.0,
+      "gpu_ms_a_step": 0.005,
+      "record_ms_a_step": 0.0014
+     },
+     "CubbyRouter|g2-bmm": {
+      "dispatches_a_step": 1.0,
+      "gpu_ms_a_step": 0.0041,
+      "record_ms_a_step": 0.0016
+     },
+     "embed|g2-index": {
+      "dispatches_a_step": 1.0,
+      "gpu_ms_a_step": 0.0037,
+      "record_ms_a_step": 0.002
+     },
+     "loop|g2-scatter": {
+      "dispatches_a_step": 1.02,
+      "gpu_ms_a_step": 0.0035,
+      "record_ms_a_step": 0.0017
+     },
+     "embed|g2-index-fault": {
+      "dispatches_a_step": 1.0,
+      "gpu_ms_a_step": 0.0027,
+      "record_ms_a_step": 0.0021
+     },
+     "loop|g2-index-fault": {
+      "dispatches_a_step": 1.02,
+      "gpu_ms_a_step": 0.0023,
+      "record_ms_a_step": 0.0017
+     },
+     "CubbyAttention|g2-binary-int": {
+      "dispatches_a_step": 0.69,
+      "gpu_ms_a_step": 0.002,
+      "record_ms_a_step": 0.0011
+     }
+    },
+    "regions_host_ms": {
+     "embed": {
+      "calls": 64,
+      "ms": 1.098
+     },
+     "CubbyRouter": {
+      "calls": 64,
+      "ms": 4.032
+     },
+     "CubbyAttention": {
+      "calls": 704,
+      "ms": 351.022
+     },
+     "CubbyMLP": {
+      "calls": 2048,
+      "ms": 276.243
+     },
+     "CubbyLayer": {
+      "calls": 2048,
+      "ms": 2204.401
+     },
+     "MinGRU": {
+      "calls": 1344,
+      "ms": 1489.022
+     },
+     "CubbyAdapter": {
+      "calls": 64,
+      "ms": 10.995
+     },
+     "lm_head": {
+      "calls": 64,
+      "ms": 0.412
+     },
+     "loop": {
+      "calls": 1,
+      "ms": 3549.943
+     }
+    }
+   }
+  }
+ },
+ "greedy_one_row": {
+  "full head": {
+   "step_ms_median": 38.76,
+   "prefill_s_median": 0.0664
+  },
+  "shortlist head": "no route index for this export"
+ },
+ "bare_base": {
+  "timed": {
+   "step_ms_median": 22.24,
+   "prefill_s_median": 0.0427
+  },
+  "profiled": {
+   "dispatches": 1086.0,
+   "record_ms": 1.5883,
+   "gpu_ms": 15.3058,
+   "submits": 2.0,
+   "submit_ms": 0.0573,
+   "wait_ms": 15.6943,
+   "download_ms": 0.1195,
+   "span_ms": 28.3796,
+   "host_rest_ms": 12.4515,
+   "CubbyAdapter|dispatches": 18.0,
+   "CubbyAdapter|record_ms": 0.0231,
+   "CubbyAdapter|gpu_ms": 0.0782,
+   "CubbyAttention|dispatches": 495.0,
+   "CubbyAttention|record_ms": 0.6949,
+   "CubbyAttention|gpu_ms": 3.3092,
+   "CubbyLayer|dispatches": 128.0,
+   "CubbyLayer|record_ms": 0.2102,
+   "CubbyLayer|gpu_ms": 0.5172,
+   "CubbyMLP|dispatches": 192.0,
+   "CubbyMLP|record_ms": 0.2683,
+   "CubbyMLP|gpu_ms": 6.2217,
+   "CubbyRouter|dispatches": 9.0,
+   "CubbyRouter|record_ms": 0.012,
+   "CubbyRouter|gpu_ms": 0.0357,
+   "MinGRU|dispatches": 231.0,
+   "MinGRU|record_ms": 0.3249,
+   "MinGRU|gpu_ms": 3.2947,
+   "embed|dispatches": 2.0,
+   "embed|record_ms": 0.0034,
+   "embed|gpu_ms": 0.006,
+   "lm_head|dispatches": 1.0,
+   "lm_head|record_ms": 0.0019,
+   "lm_head|gpu_ms": 1.3311,
+   "loop|dispatches": 10.0,
+   "loop|record_ms": 0.0209,
+   "loop|gpu_ms": 0.5181
+  },
+  "timed_32_prompt": {
+   "step_ms_median": 22.27,
+   "prefill_s_median": 0.0432
+  },
+  "talk_timed_32_prompt": {
+   "step_ms_median": 32.02,
+   "prefill_s_median": 0.0574
+  }
+ },
+ "bare_run_greedy_one_row": {
+  "full head": {
+   "step_ms_median": 30.9,
+   "prefill_s_median": 0.0568
+  },
+  "shortlist head": "no route index for this export"
+ },
+ "grilly2": "agent-b/0099-step-profile 4d1c883 (the profiler; timestamps TOP_OF_PIPE -> BOTTOM_OF_PIPE)",
+ "card": "RX 6750 XT, Vulkan; Code A ran nothing announced on it; the profiler adds host time (span vs timed), so times are from the timed arms and splits from the profiled ones",
+ "notes": [
+  "greedy_one_row full head 38.76 ms in the main run against 30.90 in the bare run's same arm and 30.72 in a smoke run: an outlier, the card likely shared for that arm; 30.9 is the reading",
+  "the profiled 'prefill' entry is the preamble before the prompt's pass (a 152-byte upload and read-back), not the prefill; the prefill is the timed arms' prefill_s",
+  "bare_base: the base export with no adapter wrapped (0071's setup); timed_32_prompt: the prompt cut to 32 tokens as 0071's"
+ ]
+}
