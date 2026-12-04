@@ -40,6 +40,18 @@ def say(rel: str) -> str:
     return r[:-3] if r.endswith(" of") else r
 
 
+def fact_said(fact) -> str:
+    """A walked fact as a Facts line should read: the store words it `<obj> is the <rel> of <subj>`, so a relation
+    whose label ends in 'of' doubles it ("year is the instance of of 2026"; 0079's drafted rows, Code A, 2026-12-04).
+    One 'of' is dropped, after the first " is the " only. The trace keeps the stored text (the key the walk, the
+    evidence and the sleep cycle share); this is the display, like `say`."""
+    f = str(fact)
+    i = f.find(" is the ")
+    if i < 0:
+        return f
+    return f[:i + 8] + _re.sub(r"^(.*?) of of ", r"\1 of ", f[i + 8:], count=1)
+
+
 def when_text(w: str) -> str:
     """A stored time as it should read: the source writes an unknown month and day as 00, so
     '2024-00-00' is simply the year 2024 -- and a leading minus is the ERA, so -2560-01-01 is 2560 BC,
