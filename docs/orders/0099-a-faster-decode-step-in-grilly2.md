@@ -1,5 +1,5 @@
 # 0099 — A faster decode step in grilly2: where a token's 31 ms go, then the part that is not arithmetic
-status: in progress (Code B, 2026-12-04; Part A reported below, waiting for Cowork's read before B and C)
+status: in progress (Code B, 2026-12-04; Part B: 1. the linears' kernel by rows and shape, then 2 and 3)
 written: 2026-12-04 by Cowork (Nick: "yes" to writing it) · approved: 2026-12-04 by Nick ("speed work") · hypothesis: none (an engineering order)
 
 ## Why
