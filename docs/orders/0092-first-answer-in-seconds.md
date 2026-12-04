@@ -100,6 +100,35 @@ Added to the acceptance:
 - **Boot:** reported, with and without the kept index; the brain answers the same 60 questions the same way.
 - Setting `CB_FACT_KINDS`, `CB_ASK_SELF` and `CB_ASK_COMMANDS` in the served preset stays Nick's call (0079).
 
+## Addendum 2: the talk decode follows the sheet's length (Cowork, 2026-12-04, from the Report's question 1)
+The chat gate was missed (4.65 s at the median against 1.5): a batch of 3 or 4 drafts runs to its longest row, capped
+at 200 tokens, while the chosen reply is about 46. Since 2026-12-03 Cubby's sheet says a reply is usually under 30
+words and an explanation at most 90 (0079), so the cap no longer matches what Cubby is allowed to say.
+- **What it brings CubbyLLM:** a chat reply in about a second and a half, not four or five.
+- **Over a conventional model:** the reply is still chosen among drafts that passed the checks, not the first thing
+  sampled; the time comes from not writing words the sheet says Cubby will not say.
+- **In plain words:** Cubby stops drafting where its own rule says a reply ends.
+
+10. **The cap follows the sheet** (`CB_TALK_CAP`, off by default): 64 new tokens a row; 160 when the user's turn asks
+    for an explanation (the test 0079's length check uses: to explain, to tell more, how or why). A row that reaches
+    its cap without ending is cut back to its last full sentence; with no full sentence it is not a candidate. If no
+    row is left, one more draw at the larger cap. The two numbers are Cowork's: report the tokens a word on the 30
+    turns, and say if 30 words do not fit in 64.
+11. **Stop when there is a choice** (`CB_TALK_EARLY`, off by default, read with step 10): the batch stops when two rows
+    have ended and pass the guards and the checks; the reply is chosen between those two as it is chosen today. A turn
+    that draws one row is unchanged.
+
+**The read:** the 10 held conversations again (30 turns), three arms (today; step 10; steps 10 and 11): the talk
+median and p90, the steps a reply, and the chosen reply against today's: the same reply on how many turns, its words,
+and how many pass the guards and 0079's checks, the length check among them.
+- **Gate (pre-registered):** with steps 10 and 11, talk at most 1.5 s at the median and 3 s at p90 (the addendum's
+  line, unchanged); the chosen replies pass the guards and checks on at most 1 turn fewer than today's; no reply ends
+  mid-sentence.
+- **Kill:** a reply ends mid-sentence, or the chosen replies pass on 3 or more turns fewer than today's.
+- **Reported:** the share of turns that took the larger cap; the p90 with one row, for reference.
+- **Not here:** the decode step itself (the Report's question 2): its own order, for grilly2. The served preset is
+  Nick's call after the read.
+
 ## Report
 <!-- Claude Code fills this in, then sets status: review -->
 - **Commits:**
