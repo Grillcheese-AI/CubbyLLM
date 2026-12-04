@@ -97,8 +97,8 @@ wiring we should redo it with the ears too as both are link together". So this o
   record's cuts are the timeline 0098 assigns the words to.
 - **Not done:** the 30 replies' read, and a seat that reads `Watch:` lines. They belong to stage 2 of 0097 (eye and
   ear together through the SNN input).
-- **The Report's questions:** 1 (pushing CubeMind's commit) is Nick's; 2 and 3 (the board's wording, the served
-  shape) wait for stage 2.
+- **The Report's questions:** 1: CubeMind's `1bd3d06` was pushed on Nick's yes (2026-12-04; it is on that repo's
+  main). 2 and 3 (the board's wording, the served shape) wait for stage 2.
 
 ## Report
 <!-- Claude Code fills this in, then sets status: review -->

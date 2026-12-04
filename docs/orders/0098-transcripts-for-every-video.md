@@ -1,6 +1,6 @@
 # 0098 — A timed transcript for every video: the file's captions when it has them, a local speech model when not
-status: proposed
-written: 2026-12-04 by Cowork · approved: — (asked for by Nick, 2026-12-04; the downloads wait for his yes) · hypothesis: none of its own (it feeds stage 2 of 0097, H-S13)
+status: open (Code A)
+written: 2026-12-04 by Cowork · approved: 2026-12-04 by Nick ("yes" to the two engines' downloads) · hypothesis: none of its own (it feeds stage 2 of 0097, H-S13)
 
 ## Why
 Nick, 2026-12-04: "for the eye wiring we should redo it with the ears too as both are link together we were using
@@ -37,8 +37,9 @@ In `cubbyllm/ear/`, with the engine in its own process behind a bridge, as the e
    - no sound: no words, and the record says so.
 2. **Two engines in the pilot, one wired after it:** Parakeet TDT 0.6B v3 (a published ONNX export on CPU or
    DirectML if there is one, else its own runtime on CPU: say which) and
-   Whisper large-v3-turbo (`whisper.cpp` built with Vulkan, else `faster-whisper` on CPU). Before fetching anything:
-   say each download's size, its licence and where it comes from, and wait for Nick's yes. Weights and binaries stay
+   Whisper large-v3-turbo (`whisper.cpp` built with Vulkan, else `faster-whisper` on CPU). Nick said yes to these
+   two downloads on 2026-12-04: before each fetch, write its size, its licence and where it comes from in the inbox,
+   then fetch. Anything beyond the two waits for his word. Weights and binaries stay
    off the repo. A binary comes from its project's own releases or is built from its source, never from a third
    party's archive.
 3. **The transcript record,** beside the watch record of 0096: each word or cue with its start, its end, its text,
@@ -56,7 +57,8 @@ In `cubbyllm/ear/`, with the engine in its own process behind a bridge, as the e
   - **Choice:** the engine that agrees more; within 1 point, the faster one.
   - **Gate:** at least 90% of words agreed, a median offset of at most 0.5 s, the hour done in at most 15 minutes.
   - **Kill:** under 80% agreed or a median offset over 2 s on both engines: none is wired, and the Report says why.
-- **French:** the same read on one French clip with captions that Nick names. Until he does, French is not claimed.
+- **French:** the same read on one French clip with captions that Nick names (he will: "ok", 2026-12-04). Until he
+  does, French is not claimed.
 - **Silence and music:** the two silent clips give no words (a test). On the music video, report what each engine
   wrote during music with no speech; an engine that writes sentences into silence is marked in the Report.
 - **The join:** on the documentary, every cue lands in exactly one scene, and a scene's words are those between its
