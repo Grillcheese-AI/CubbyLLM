@@ -3,7 +3,7 @@ punctuation): the share of caption words the engine agrees with (a longest-match
 first word (engine's start minus the cue's start, where that word is matched), the time taken and the engine
 process's peak memory; and where the two disagree most (the longest caption runs an engine missed).
 
-    python -m validation.ear_pilot_0098 <video> --engines parakeet whisper --lang en --out <log.json>
+    python -m validation.ear_pilot_0098 <video> --engines parakeet --lang en --out <log.json>
     python -m validation.ear_pilot_0098 <video> --music ...   # also: the engine's words outside every caption cue
 
 Wired: STANDALONE -- a measurement script.
@@ -99,7 +99,7 @@ def outside(cues: list[dict], words: list[dict], pad: float = 0.5) -> list[dict]
 def main() -> None:
     ap = argparse.ArgumentParser()
     ap.add_argument("video")
-    ap.add_argument("--engines", nargs="+", default=["parakeet", "whisper"])
+    ap.add_argument("--engines", nargs="+", default=["parakeet"])
     ap.add_argument("--lang", default="en")
     ap.add_argument("--music", action="store_true")
     ap.add_argument("--out", required=True)

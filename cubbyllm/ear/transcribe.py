@@ -6,7 +6,7 @@ caption's cue, or one word from an engine) with its start, end, text, language a
 unsure of marked `unsure` (never dropped); the engine with its licence and settings; the file's SHA-256. No clock in
 it. A transcript is what the video says: never a fact of the store, never a training row without Nick's word.
 
-    python -m cubbyllm.ear.transcribe <folder> [--engine parakeet|whisper]   # every video, skipping what is done
+    python -m cubbyllm.ear.transcribe <folder> [--engine parakeet]   # every video, skipping what is done
 
 Store (off the repo, ``CUBBY_EAR_STORE``): ``records/<key>.json`` and ``manifest.jsonl`` (file, length, source of the
 words, engine, seconds taken, word count).
@@ -29,7 +29,7 @@ __wiring__ = "WIRED"
 VERSION = 1
 VIDEO = {".mp4", ".mkv", ".webm", ".mov", ".avi", ".m4v"}
 CAPTIONS, TRACK, SILENT = "the file's captions", "a subtitle track in the file", "no sound"
-UNSURE = {"parakeet": ("logprob", -1.0), "whisper": ("p", 0.4)}   # below: marked unsure
+UNSURE = {"parakeet": ("logprob", -1.0)}   # below: marked unsure
 
 
 def sha256(path) -> str:

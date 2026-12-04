@@ -1,12 +1,9 @@
-"""ear_client -- the speech engines of order 0098, each in a process of its own: a video's sound as 16 kHz mono WAV
-(`ffmpeg`), then words with their times from
-  "parakeet": Parakeet TDT 0.6B v3 (NVIDIA, CC BY 4.0), its ONNX export through `onnx-asr` on CPU (`ear_runner.py`
-              under the ear's Python), over chunks cut at pauses (`chunks`);
-  "whisper":  Whisper large-v3-turbo (OpenAI, MIT) through `whisper.cpp` (MIT), built here with Vulkan, on the whole
-              file (it windows the sound itself); token times aligned by its DTW for this model.
-No network. Where they are comes from the local config, never the repo:
-  ``CUBBY_EAR_ENGINES``  the folder holding ``parakeet-tdt-0.6b-v3-onnx/``, ``whisper/ggml-large-v3-turbo.bin`` and
-                         ``whisper.cpp-src/build/bin/Release/whisper-cli.exe``;
+"""ear_client -- the speech engine of order 0098, in a process of its own: a video's sound as 16 kHz mono WAV
+(`ffmpeg`), then words with their times from Parakeet TDT 0.6B v3 (NVIDIA, CC BY 4.0), its ONNX export through
+`onnx-asr` on CPU (`ear_runner.py` under the ear's Python), over chunks cut at pauses (`chunks`). The pilot's second
+engine, Whisper large-v3-turbo, was removed after it (Nick, 2026-12-04: it wrote into stretches with no speech);
+`5e7d6b3` keeps it reproducible. No network. Where they are comes from the local config, never the repo:
+  ``CUBBY_EAR_ENGINES``  the folder holding ``parakeet-tdt-0.6b-v3-onnx/``;
   ``CUBBY_EAR_PYTHON``   the Python with `onnx-asr` (default: ``venv`` beside the engines' folder).
 A missing engine: {"ok": False, "error": "not connected"}; a failed run: "could not listen: ...". Never made-up words.
 
@@ -29,8 +26,6 @@ RUNNER = Path(__file__).with_name("ear_runner.py")
 ENGINES = {
     "parakeet": {"name": "Parakeet TDT 0.6B v3 (ONNX, onnx-asr, CPU)", "licence": "CC BY 4.0",
                  "credit": "NVIDIA, nvidia/parakeet-tdt-0.6b-v3; ONNX export istupakov/parakeet-tdt-0.6b-v3-onnx"},
-    "whisper": {"name": "Whisper large-v3-turbo (whisper.cpp, Vulkan)", "licence": "MIT",
-                "credit": "OpenAI Whisper; ggml-org/whisper.cpp"},
 }
 CHUNK_S = 24.0
 
@@ -44,14 +39,10 @@ def _paths(engine: str) -> dict | None:
     h = home()
     if h is None:
         return None
-    if engine == "parakeet":
-        py = Path(local_paths.value("CUBBY_EAR_PYTHON") or h.parent / "venv" / "Scripts" / "python.exe")
-        model = h / "parakeet-tdt-0.6b-v3-onnx"
-        return {"python": py, "model": model} if py.is_file() and (model / "vocab.txt").is_file() else None
-    cli = next((p for p in (h / "whisper.cpp-src" / "build" / "bin" / "Release" / "whisper-cli.exe",
-                            h / "whisper.cpp-src" / "build" / "bin" / "whisper-cli") if p.is_file()), None)
-    model = h / "whisper" / "ggml-large-v3-turbo.bin"
-    return {"cli": cli, "model": model} if cli and model.is_file() else None
+    py = Path(local_paths.value("CUBBY_EAR_PYTHON") or h.parent / "venv" / "Scripts" / "python.exe")
+    model = h / "parakeet-tdt-0.6b-v3-onnx"
+    ok = engine in ENGINES and py.is_file() and (model / "vocab.txt").is_file()
+    return {"python": py, "model": model} if ok else None
 
 
 def wav(video, out: Path, ffmpeg: str = "ffmpeg") -> bool:
@@ -88,38 +79,6 @@ def _parakeet(p: dict, audio: Path, total: float, tmp: Path, threads: int, timeo
     return json.loads(out.read_text(encoding="utf-8"))
 
 
-def _whisper(p: dict, audio: Path, lang: str, tmp: Path, threads: int, timeout: float) -> dict:
-    stem = tmp / "whisper"
-    r = subprocess.run([str(p["cli"]), "-m", str(p["model"]), "-f", str(audio), "-l", lang, "-t", str(threads),
-                        "-ojf", "-of", str(stem), "-np", "--dtw", "large.v3.turbo"],
-                       capture_output=True, text=True, encoding="utf-8", errors="replace", timeout=timeout)
-    f = stem.with_suffix(".json")
-    if not f.is_file():
-        return {"ok": False, "error": "could not listen: " + ((r.stderr or "").strip().splitlines() or ["?"])[-1][:200]}
-    data = json.loads(f.read_text(encoding="utf-8", errors="replace"))
-    words: list[dict] = []
-    for seg in data.get("transcription") or []:
-        for tok in seg.get("tokens") or []:
-            text = tok.get("text") or ""
-            if not text or text.startswith("[_") or text.startswith("<|"):
-                continue
-            t0 = (tok.get("t_dtw") if (tok.get("t_dtw") or -1) >= 0 else (tok.get("offsets") or {}).get("from", 0) / 10)
-            t = round(float(t0) / 100, 3)                # centiseconds
-            t1 = round(float((tok.get("offsets") or {}).get("to", 0)) / 1000, 3)
-            if not words or text.startswith(" "):
-                if words:
-                    words[-1]["end"] = max(words[-1]["start"], t)
-                words.append({"start": t, "end": max(t, t1), "text": text.strip(), "ps": [tok.get("p", 1.0)]})
-            else:
-                words[-1]["text"] += text
-                words[-1]["ps"].append(tok.get("p", 1.0))
-    for w in words:
-        ps = w.pop("ps")
-        w["p"] = round(min(ps), 4)
-    return {"ok": True, "words": [w for w in words if w["text"]],
-            "language": (data.get("result") or {}).get("language")}
-
-
 def listen(video, engine: str, *, lang: str = "auto", threads: int = 6, timeout: float = 3600.0) -> dict:
     """-> {"ok": True, "words": [{"start", "end", "text", ...}], "engine": ENGINES[engine], "settings": ...} or
     {"ok": False, "error": ...}."""
@@ -133,10 +92,9 @@ def listen(video, engine: str, *, lang: str = "auto", threads: int = 6, timeout:
             return {"ok": False, "error": "could not listen: no sound decoded"}
         total = (audio.stat().st_size - 44) / 32000.0
         try:
-            got = (_parakeet(p, audio, total, tmp, threads, timeout) if engine == "parakeet"
-                   else _whisper(p, audio, lang, tmp, threads, timeout))
+            got = _parakeet(p, audio, total, tmp, threads, timeout)
         except subprocess.TimeoutExpired:
             return {"ok": False, "error": f"could not listen: over the time limit ({timeout:.0f} s)"}
     got.update(engine=dict(ENGINES[engine], key=engine), settings={"lang": lang, "threads": threads,
-                                                                  "chunk_s": CHUNK_S if engine == "parakeet" else None})
+                                                                  "chunk_s": CHUNK_S})
     return got

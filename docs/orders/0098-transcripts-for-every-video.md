@@ -94,7 +94,10 @@ In `cubbyllm/ear/`, with the engine in its own process behind a bridge, as the e
 - **The engines:** Parakeet TDT 0.6B v3 in its ONNX export for `onnx-asr` (`istupakov/parakeet-tdt-0.6b-v3-onnx`,
   made with NeMo's `export`; NVIDIA publishes no ONNX), full precision, on CPU (DirectML not tried); CC BY 4.0, credit
   in each record (`engine.credit`). Whisper large-v3-turbo through `whisper.cpp` with Vulkan, its DTW token times for
-  this model; MIT. **Wired after the pilot: Parakeet** (the default engine everywhere; Whisper stays callable).
+  this model; MIT. **Wired after the pilot: Parakeet**, the only engine. **Whisper removed** (Nick, 2026-12-04, after
+  the pilot): its code left `ear_client` (`5e7d6b3` keeps the pilot reproducible); its model and build moved aside
+  to `_discard/` beside the engines. **The export's file approved by Nick** (2026-12-04): the third-party ONNX export
+  of NVIDIA's model (`istupakov/parakeet-tdt-0.6b-v3-onnx`, made with NeMo's own `export`), as fetched.
 - **Tests:** `tests/ear/test_ear_0098.py` (7: SRT and WebVTT read; captions beside the file win; an engine's unsure
   words marked, not dropped; a failed engine gives no record; no sound, no words, also on a silent file `ffmpeg`
   makes; a folder done once; every cue on exactly one scene of a hand-made watch record, the words between its cuts;
@@ -132,6 +135,4 @@ In `cubbyllm/ear/`, with the engine in its own process behind a bridge, as the e
   - **The documentary's captions look machine-made** (98.7% agreement with an engine, phrasing like "remake in the
     vast"), so the pilot measures agreement with another transcriber, not with a person.
   - **`F:` is full:** the trained-models junction points there, so the engines are on `D:` (4.1 GB).
-- **Questions:**
-  1. Keep Whisper, or remove it now that Parakeet is chosen? It is better at nothing measured here, and it writes
-     into silence.
+- **Questions:** none open (Whisper: removed, Nick).
