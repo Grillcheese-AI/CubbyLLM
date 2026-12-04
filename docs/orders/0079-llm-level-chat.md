@@ -1579,3 +1579,83 @@ After `d0e857d`: a copy of `convs/` kept, then `regate --ids 540-999` on the liv
 - **Found:** a relation whose label ends in "of" is worded "X is the instance of of Y" in the Facts lines: 33 turns in
   30 conversations, and both new cards. No reply repeats it. The wording is fixed at its source, and the merge
   rewrites the rows' Facts lines the same way.
+
+### The learning curve: the arms, the notebook and the reads (Cowork, 2026-12-04, on Nick's "go")
+Step 5 of the plan of 2026-12-03, written out before any training. Nick: "when do we build colab for the talk
+adapter?", then "go". Code A builds it before 0098.
+
+**In plain words:** Cubby's voice is trained on a quarter, a half and all of the drafted conversations, and each is
+tested the same way. If the half does as well as all, 1,000 conversations are enough for the go-live set; if it still
+climbs, more are drafted. The adapters are an experiment: their rows were written by Claude, so none ships.
+
+**The rows** (Cowork's dry merge on `268d90c`, to a scratch file; the Facts lines already in plain words):
+- 9,588 drafted rows kept; **5,422 of 35 words or fewer** (4,057 from the agent sessions, 1,365 from the API), in 952
+  conversations: 906 train (5,183 rows: 4,097 English, 1,086 French) and 46 held (239 rows).
+- Nick's rows: 52, each 3 times (156 lines).
+
+**The arms** (nested, drawn by conversation, never by row):
+- For each language, the train conversations sorted by the SHA-256 of `0079:curve:<conversation id>` (the row's id
+  without `chat-` and without the turn's number); arm Q takes the first quarter, H the first half, A all. Cowork's
+  draw: Q 226 conversations and 1,351 rows (1,072 English, 279 French), H 452 and 2,566 (2,022 and 544), A 906 and
+  5,183. Code A's draw gives the same counts, or says why not.
+- **The same number of rows shown in each arm:** Q's drafted rows 4 times, H's twice, A's once (5,404, 5,132 and
+  5,183). The curve then measures what more different conversations bring, not what more training steps bring: with
+  one pass each, "still climbing" could be the steps alone, and conversations would be paid for that are not needed.
+- **A2:** arm A again with another seed. The gap between A and A2 is what two trainings on the same rows differ by;
+  a gap between two arms that is smaller is not read as a difference.
+- The 46 held conversations are in no arm; they are the trainer's held loss.
+
+**The same in every arm** (fixed before the first training; every row in the second shape, `talk_format2_0079.py`):
+- the start: `talk_v3a`, continued (`--init-adapter`), on `base450m_cont`;
+- Nick's 52 rows, 3 times;
+- the emotion read's rows (38,134, and its 60 held; the section of 2026-11-24, whose first training this is),
+  without the pilot's 913 chat rows: they were written before the sheet's checks, and the drafted rows replace them;
+- a replay of `talk_v3a`'s own converted rows, 40,000 drawn by seed 79 with each family at its share, so the seat
+  keeps its grounding while it learns the new labels;
+- the recipe: one pass over the arm's file, batch 16, lr 2e-4, warmup 50, the same seed (A2 aside), `--by-family`,
+  and a length limit that holds a 2,048-token row (this order's limit; the trainer's default is 320). Code A says
+  what the trainer does with a longer row, and how many there are.
+Code A may change a number here before the first training, with the reason written in this section; nothing changes
+once an arm has trained. Topical-Chat's text stays in a file of its own, as in Constraints.
+
+**The notebook** (`notebooks/_build_talk_curve_0079.py` writes `talk_curve_0079.ipynb`; Nick's run, A100):
+- it reads the four files and their manifests from Drive, trains Q, H, A and A2 one after the other, each resumable,
+  and writes each adapter with a `NOT_FOR_SHIPPING` note beside it;
+- after each: the held loss by family at the start and at the end; the emotion read's gate on its held test (the
+  strict parse, its prompt in the second shape too); and the board's three turns of 2026-11-27 answered and printed
+  for Nick (not a measure);
+- it prints the time each arm took. Cowork's estimate from `talk_v2.2`'s log (about 21,000 tokens a second on the
+  A100): 10 to 20 minutes a training. The read's speed on Colab has never been measured.
+
+**The reads at home** (each adapter on grilly2; greedy; `CB_TALK_CHECKED` and `CB_TALK_ONE_EMOJI` off, so a reply is
+the seat's own):
+- **The prompt is the rows' prompt:** `CB_TALK_FORMAT=2`, `CB_FACT_WORDING=1`, the flags the rows were drafted under
+  (`CB_ASK_SELF`, `CB_ASK_COMMANDS`, `CB_FACT_KINDS`, `CB_OPINION_FACTS`), the facts from the host's ask loop with the
+  web off, and the `Mood:`, `Shade:` and `They seem:` lines as serving would make them (the hormone model, the user's
+  emotion read by the seat itself). If serving does not send those three lines yet, sending them behind a flag is part
+  of this build; Code A says what exists.
+- E6: the talk gate and the host view.
+- The perspective set's 300 turns (an item's earlier turns answered first): the rule's verdict on each, the
+  unstated-mood line, the emoji count. Cowork reads its 50 for each arm.
+- Once: `talk_v3a` on the perspective set, with today's prompt and with the new labels untrained (the floor).
+- Arm A once more as it would be served (the two guards on): reported.
+The card is shared with Code B: Code A says so in the inbox before each read.
+
+**Lines** (as pre-registered above, read on each arm): perspective right on at least 95%; a reply to an unstated
+mood on at most 2%; at most one emoji in every reply; 0 wrong facts; E6 at least the control's minus 0.02. The kills
+above hold in every arm.
+
+**What decides** (the perspective set's count right by the rule, of the 299 turns it reads; Cowork's read of all
+300 in its place if the rule and the read disagree on more than 2 of the 50):
+- **Still climbing:** the mean of A and A2 is above H by more than 6 turns (2 points) and by more than the gap
+  between A and A2. Then more conversations are drafted; Cowork's proposal for the next size is 2,000, read the same
+  way.
+- **Flat:** otherwise. If A holds the lines, 1,000 conversations are enough for the go-live redraft (step 6). If A
+  misses a line, more conversations of this kind will not fix it: the miss is read by kind (about Cubby, about
+  themselves, thanks or praise) and the fix is in the mix, the weights or the preference pass (arm P).
+- **Reported beside it:** Q against H the same way; each arm's held chat loss; the emotion read's gate on each arm.
+
+**Nick's blind comparison:** the test's 40 held conversations are not written and the small open chat model is not
+chosen. Cowork writes the 40 (user turns fixed in advance) before any arm's reply exists. How Nick reads the curve is
+his to say; Cowork's proposal is one blind read, H against A on the 40, and the comparison against the open model
+once, on the adapter that goes forward.
