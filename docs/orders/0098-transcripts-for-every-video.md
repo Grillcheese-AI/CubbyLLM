@@ -1,5 +1,5 @@
 # 0098 — A timed transcript for every video: the file's captions when it has them, a local speech model when not
-status: open (Code A)
+status: in progress (Code A, 2026-12-04)
 written: 2026-12-04 by Cowork · approved: 2026-12-04 by Nick ("yes" to the two engines' downloads) · hypothesis: none of its own (it feeds stage 2 of 0097, H-S13)
 
 ## Why
