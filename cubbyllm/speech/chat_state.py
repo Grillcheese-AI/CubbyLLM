@@ -172,6 +172,9 @@ class ChatState:
         opinion = getattr(self, "turn_facts", None)      # 0079 (CB_OPINION_FACTS=1): an opinion's subject, looked up
         if talk_format.on() and opinion:                 # (`CubbyBrain._opinion_facts`), as this turn's Facts lines
             out["facts"] = list(opinion)
+        watch = getattr(self, "watch_lines", None)       # 0096 (CB_EYE=1): the video watched (`cubby_serve.watch`)
+        if talk_format.on() and watch:
+            out["watch"] = list(watch)
         return out
 
     def with_history(self, user_text: str) -> str:

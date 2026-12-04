@@ -1,0 +1,153 @@
+{
+ "order": "0096",
+ "date": "2026-12-04",
+ "cubemind": "1bd3d06b944c",
+ "machine": "Intel64 Family 6 Model 151 Stepping 5, GenuineIntel",
+ "threads": 6,
+ "gpu": "none (grilly kept out)",
+ "settings": {
+  "subsample": 0,
+  "max_frames": 0,
+  "cap_frames": 6000,
+  "seed": 42
+ },
+ "clips": [
+  {
+   "secs": 21,
+   "cuts": 4,
+   "found": 4,
+   "hit": 4
+  },
+  {
+   "secs": 11,
+   "cuts": 2,
+   "found": 2,
+   "hit": 2
+  },
+  {
+   "secs": 20,
+   "cuts": 4,
+   "found": 4,
+   "hit": 4
+  },
+  {
+   "secs": 37,
+   "cuts": 6,
+   "found": 6,
+   "hit": 6
+  },
+  {
+   "secs": 38,
+   "cuts": 9,
+   "found": 9,
+   "hit": 9
+  },
+  {
+   "secs": 40,
+   "cuts": 7,
+   "found": 7,
+   "hit": 7
+  },
+  {
+   "secs": 23,
+   "cuts": 4,
+   "found": 4,
+   "hit": 4
+  },
+  {
+   "secs": 28,
+   "cuts": 4,
+   "found": 4,
+   "hit": 4
+  },
+  {
+   "secs": 16,
+   "cuts": 2,
+   "found": 2,
+   "hit": 2
+  },
+  {
+   "secs": 20,
+   "cuts": 5,
+   "found": 5,
+   "hit": 5
+  },
+  {
+   "secs": 25,
+   "cuts": 7,
+   "found": 7,
+   "hit": 7
+  },
+  {
+   "secs": 11,
+   "cuts": 2,
+   "found": 2,
+   "hit": 2
+  },
+  {
+   "secs": 18,
+   "cuts": 5,
+   "found": 5,
+   "hit": 5
+  },
+  {
+   "secs": 39,
+   "cuts": 8,
+   "found": 8,
+   "hit": 8
+  },
+  {
+   "secs": 30,
+   "cuts": 6,
+   "found": 6,
+   "hit": 6
+  },
+  {
+   "secs": 11,
+   "cuts": 2,
+   "found": 2,
+   "hit": 2
+  },
+  {
+   "secs": 19,
+   "cuts": 2,
+   "found": 2,
+   "hit": 2
+  },
+  {
+   "secs": 10,
+   "cuts": 1,
+   "found": 1,
+   "hit": 1
+  },
+  {
+   "secs": 12,
+   "cuts": 2,
+   "found": 2,
+   "hit": 2
+  },
+  {
+   "secs": 36,
+   "cuts": 8,
+   "found": 8,
+   "hit": 8
+  }
+ ],
+ "recall": 1.0,
+ "precision": 1.0,
+ "cuts_true": 90,
+ "cuts_found": 90,
+ "hits": 90,
+ "still_clip_scenes": 1,
+ "same_twice": true,
+ "long_720p": {
+  "ok": true,
+  "duration_s": 300.0,
+  "covered_s": 300.0,
+  "frames_read": 1800,
+  "wall_s": 45.25,
+  "frames_read_per_s": 39.8,
+  "scenes": 30,
+  "cuts_true": 29
+ }
+}

@@ -15,7 +15,8 @@ Both are off by default; off, `talk.talk_prompt` and `talk.talk_answer` are what
 
 A context's `facts_before` (the Facts lines earlier turns were given; Cowork, 2026-12-03, from the second API test:
 a checked fact was disowned a turn later when the turn that doubted it had none) renders as ``Facts so far:`` above
-``Facts:``; a context without it renders as before.
+``Facts:``; a context without it renders as before. A context's `watch` (order 0096, ``CB_EYE=1``: the lines of a video
+Cubby watched, `cubbyllm.eye.lines`) renders as ``Watch:`` below ``Facts:``; without it, as before.
 
 `render` is the one function for serving and for every talk row of the final mix: `parse_v1` reads a row in today's
 shape back into the context `render` takes (`validation/sft/talk_format2_0079.py` converts the mix with the two).
@@ -137,6 +138,8 @@ def render(prompt: str, context=None) -> str:
         lines += ["Facts so far:"] + [_fact(f) for f in ctx["facts_before"]]
     if ctx.get("facts"):
         lines += ["Facts:"] + [_fact(f) for f in ctx["facts"]]
+    if ctx.get("watch"):                                 # 0096 (CB_EYE=1): a watched video's record, beside the facts
+        lines += ["Watch:"] + [f"- {str(w).strip()}" for w in ctx["watch"]]
     turns = ctx.get("turns")
     if turns:
         *before, (_, last) = turns

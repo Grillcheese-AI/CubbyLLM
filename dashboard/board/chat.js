@@ -25,8 +25,23 @@ function said(rec) {
   return rec.verified ? '' : "I don't know that one yet.";
 }
 
+// order 0096 (CB_EYE=1): "watch <file>" answers at once; the board asks /watch/<id> until the watch ends, then adds
+// the result as Cubby's next turn (the Watch: lines in the side panel)
+async function follow(job) {
+  for (let i = 0; i < 300; i++) {
+    await new Promise((ok) => setTimeout(ok, 2000));
+    const r = await get('/watch/' + encodeURIComponent(job.id));
+    if (!r.ok || r.body.status === 'watching') continue;
+    const done = r.body.status === 'done';
+    turns.push({ q: '', rec: { kind: 'watch', reply: done ? "I've watched it." : 'I could not watch that file.', watched: r.body } });
+    if (root && !root.hidden) render();
+    return;
+  }
+}
+
 function tags(rec) {
   const t = [];
+  if (rec.kind === 'watch') return [el('span', { class: 'tg ok' }, 'watch')];
   if (rec.kind === 'chat' || rec.kind === 'help' || rec.kind === 'learn') {
     t.push(el('span', { class: 'tg ok' }, rec.kind));
     if (rec.emotion) t.push(el('span', { class: 'tg' }, rec.emotion));
@@ -41,6 +56,13 @@ function tags(rec) {
 
 async function journeyPanel() {
   if (!sel) return el('section', { class: 'panel glass' }, el('div', { class: 'small' }, 'Say hi or ask a question, then pick a reply to see how it was made.'));
+  if (sel.kind === 'watch') {
+    const w = sel.watched || sel.watch || {};
+    return el('section', { class: 'panel glass', 'aria-label': 'The watch' },
+      el('div', { class: 'ptitle' }, w.status === 'done' ? 'What Cubby holds from the watch' : 'The watch'),
+      w.lines ? el('div', {}, w.lines.map((x) => el('div', { class: 'sd' }, x)))
+        : el('div', { class: 'small' }, w.error || (w.status === 'watching' ? 'Watching…' : 'No watch.')));
+  }
   if (!sel.id) {
     const bits = [];
     if (sel.kind) bits.push(`Mode: ${sel.kind}`);
@@ -89,11 +111,12 @@ async function render() {
     const r = await post('/turn', { text, use_ask: true });
     const rec = r.ok ? r.body : { error: r.body.error || 'error' };
     turns.push({ q: text, rec });
+    if (rec.kind === 'watch' && rec.watch && rec.watch.status === 'watching') follow(rec.watch);
     sel = rec.error ? sel : rec;
     render();
   };
   const msgs = el('div', { class: 'msgs', 'aria-live': 'polite' }, turns.map((t) => [
-    el('div', { class: 'me' }, t.q),
+    t.q ? el('div', { class: 'me' }, t.q) : null,
     el('button', { class: 'cubby' + (sel === t.rec ? ' sel' : ''), 'aria-pressed': String(sel === t.rec),
       onclick: () => { if (!t.rec.error) { sel = t.rec; render(); } } },
       el('span', {}, said(t.rec)), el('span', { class: 'tags' }, t.rec.error ? [] : tags(t.rec)))]));

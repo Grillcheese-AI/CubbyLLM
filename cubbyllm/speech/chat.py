@@ -124,8 +124,13 @@ class CubbyChat(ChatState):
             span = max(1, int(getattr(self, "history_turns", 1) or 1))
             ctx_lines = [str(x) for prev in self.history[-span:] for x in (prev.get("user") or "", prev.get("reply") or "") if x]
             ctx_lines += [str(f) for f in getattr(self, "turn_facts", None) or ()]   # 0079: an opinion's looked-up facts
+            ctx_lines += [str(f) for f in getattr(self, "watch_lines", None) or ()]  # 0096: a watched video's lines
             ok, why = chat_check(reply, user_text, ctx_lines)
             if not ok:
+                return why
+        if getattr(self, "watch", None):                            # 0096 (CB_EYE=1): nothing the eye cannot see
+            from ..eye.guard import check as eye_check
+            if why := eye_check(reply, self.watch):
                 return why
         from .chat_checks import check as loop_and_abilities         # 0010 changes g (CB_CHAT_NO_LOOP=1) and h
         return loop_and_abilities(reply, hit_limit)                   # (CB_CHAT_ABILITIES=1), each off by default
