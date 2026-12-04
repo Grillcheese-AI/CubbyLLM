@@ -1,5 +1,5 @@
 # 0099 — A faster decode step in grilly2: where a token's 31 ms go, then the part that is not arithmetic
-status: in progress (Code B, 2026-12-04; Part A, the profile, first)
+status: in progress (Code B, 2026-12-04; Part A reported below, waiting for Cowork's read before B and C)
 written: 2026-12-04 by Cowork (Nick: "yes" to writing it) · approved: 2026-12-04 by Nick ("speed work") · hypothesis: none (an engineering order)
 
 ## Why
@@ -88,10 +88,73 @@ then together. The candidates are questions for the profile, not instructions:
 
 ## Report
 <!-- Claude Code fills this in, then sets status: review -->
-- **Commits:**
-- **Files:**
-- **Tests:**
-- **Measured:** <against each acceptance line>
-- **Not verified here:**
-- **Found on the way:**
-- **Questions:**
+### Part A: the profile (2026-12-04, Code B; B and C wait for Cowork's read)
+Log: `validation/logs/exp_0099_profile_2026-12-04.json` (`validation/exp_0099_profile.py`). The talk seat alone
+(`base450m_cont` + `talk_v3a`), the warm prompt, sampled as served, `</s>` suppressed, 64 new tokens. Times are the
+timed arms (5 decodes each, no profiler); splits are from one profiled decode each (the profiler adds host time: a
+profiled step spans about 9 ms more). The home card, with nothing else announced on it.
+
+**The profiler** (grilly2 `agent-b/0099-step-profile`, `5e98530` and `4d1c883`, not pushed): `grilly.profiler`
+(`profile`, `record_function`, `record_modules`), from per-command Vulkan timestamps in the shim. The card gives
+timestamps. **A first version timed wrong:** the opening timestamp at `BOTTOM_OF_PIPE` was held by the driver until
+the command had run, so a gemv reading 8 MB was timed at 1.8 us against a 31 us wait. At `TOP_OF_PIPE` the timed
+share is 98-99% of the wait, and a test pins it.
+
+**A step, per row count** (ms; "card" is the timed card time; "host" is the timed step minus the wait):
+
+| rows | step | card | wait | host | dispatches | submits | read-back |
+|---|---|---|---|---|---|---|---|
+| 1 | 32.0 | 20.0 | 20.6 | 11.4 | 1,810 | 2 | 0.15 |
+| 2 | 32.8 | 21.4 | 21.9 | 10.9 | 1,810 | 2 | 0.14 |
+| 3 | 44.3 | 33.7 | 34.3 | 10.0 | 1,810 | 2 | 0.15 |
+| 4 | 44.9 | 34.0 | 34.6 | 10.3 | 1,810 | 2 | 0.14 |
+| bare base, 1 | 22.2 | 15.3 | 15.7 | 6.5 | 1,086 | 2 | 0.12 |
+
+**The step is the host and the card one after the other.** The card is busy through the wait (its gaps total 0.5
+ms). The host records the step's 1,810 commands while the card idles: a submit waits for its batch before
+recording goes on (2 submits a step, at the 1,024-launch cap and at the read-back). So step = host (about 11 ms,
+about 6 us a dispatch) + card (20 ms at 1 row).
+
+1. **A MinGRU call and an attention call:** a MinGRU call is 23 dispatches (483 a step over 21 calls), 0.22 ms of the
+   card's work. An attention call is 53 dispatches (583 over 11), 0.35 ms of the card's. The rest of 0092's 0.71 ms
+   and 0.59 ms is the host recording (about 0.14 ms and 0.3 ms), plus whichever batch's wait happened to land inside
+   the call.
+2. **The read-back's 8.8 ms** is the wait for the step's second batch: the layers after the 1,024th launch, the
+   128,000-wide head (1.33 ms of card at 1 row), and the sampling (0.46 ms). The copy itself is 0.15 ms. There is one
+   read-back a step, of the drawn ids and a flag; nothing to gain there.
+3. **1 row to 4, by part (card ms):** MinGRU 4.7 to 7.0, attention 3.9 to 6.7, MLP 9.0 to 16.2, head 1.33 to 2.95.
+   Host and everything else are unchanged. All the growth is the linears: 15.1 ms to 28.8 ms.
+4. **0071's 22 ms was the base without an adapter.** That setup measures 22.24 ms here (22.27 on a 32-token prompt),
+   matching 0071's 22.35. Nothing in grilly2 got slower. The talk adapter's LoRA adds 724 dispatches a step: the A
+   and B gemvs and the add, on every projection. MLP goes 192 to 576, MinGRU 231 to 483, attention 495 to 583. That
+   is +4.7 ms of card and +4.9 ms of host, so 32.0 ms against 22.2.
+5. **Between 2 and 3 rows the linears change kernel.** Up to 2 rows grilly2 uses `g2-gemv` (`GEMV_MAX_ROWS = 2`,
+   `crates/grilly-torch/src/kernels.rs`); from 3 rows it uses the tiled `g2-linear`, which is about twice as slow at
+   these shapes. Alone on the card: (2048, 1024) 35 us to 63 us; the head 1.63 ms to 2.90 ms. The constant's own
+   table says gemv still wins at 4 rows for wide outputs ((4096,1024): 1.21x). It was set for "decode is M=1
+   everywhere", which batched drafts no longer are.
+
+**What the profile names for Part B** (estimates, for Cowork's read):
+- **gemv up to 4 rows** (or a shape condition): at 4 rows the linears would cost about what they cost at 2 (about
+  +1.4 ms over 1 row instead of +13.7). That puts the step at about 33 ms at 4 rows. It is one constant and its test.
+- **The host's recording off the card's path:** submit the 1,024-launch batch without waiting (the card runs it
+  while the host records the rest), or record a step once and replay it (the shapes do not change). This takes up to
+  about 11 ms out of a step.
+- **Fewer dispatches for the adapter:** A and B fused into the base gemv, or one batched gemv for every projection's
+  A. The adapter's +724 dispatches cost about 9.6 ms. Merging the adapter into the weights would change the numbers
+  (another rounding), so it stays out of scope unless Nick says otherwise.
+- **Not named:** the read-back.
+- **Against the gate:** all three together would put batch 4 near 20 ms (card about 16 + host hidden), under the
+  23 ms gate. gemv alone gives about 33 ms, under the 36 ms kill line but not the gate.
+
+- **Commits:** grilly2-b `5e98530` (the shim's profiler), `4d1c883` (`grilly.profiler`, `docs/profile.md`, tests);
+  CubbyLLM: this Report, `validation/exp_0099_profile.py` and its log.
+- **Tests:** grilly2's Python suite 1,203 passed, 13 skipped (the profiler's 7 among them); grilly-core's Rust tests
+  pass. Nothing changed in CubbyLLM's code.
+- **Not verified here:** a profile on another driver (the `TOP_OF_PIPE` fix is read on this card only); the shortlist
+  head (route 5) arm: `base450m_cont/grilly` has no route index. One greedy arm of the main run read 38.8 ms against
+  30.9 and 30.7 in the other runs; it is in the log as an outlier, likely a shared card.
+- **Found on the way:** the profiler's first timing bug, above. The 2-draft arm waits for 0099's last read, as
+  ordered.
+- **Questions:** which of the three Part B candidates to build. Whether the LoRA fusion is in scope: it changes no
+  number in principle, but the summation order would change.
