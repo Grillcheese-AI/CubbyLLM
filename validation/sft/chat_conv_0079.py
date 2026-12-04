@@ -105,7 +105,9 @@ def needs_fact(t: dict) -> bool:
 def check(t: dict, prior: list[dict], plan: dict) -> tuple[str | None, list[str]]:
     """The gate on a reply. The persona check runs on the agent sessions' rows only: the driver's Cubby side never
     sees the persona, so a persona word there is a coincidence (Cowork, 2026-12-03: 7 of 7 in the API test). A turn
-    whose prompt showed Nick's rows (`examples`) is refused when it copies one (`chat_nick_0079.copies`)."""
+    whose prompt showed Nick's rows (`examples`) is refused when it copies one (`chat_nick_0079.copies`). After the API
+    run of 460: an offer to look it up whose subject the router cannot keep, and, with the driver's `--words` and
+    `--ceiling` (the turn's `budget`, `ceiling`), a reply over them (`chat_held_0079.too_long`); both held, never cut."""
     context = t["facts"] + [x for u in prior for x in (u["user"], u["cubby"])]
     why, ran = G.gate(t["cubby"], t["user"], context, t["mood"], about_cubby(t["user"]), plan["lang"],
                       tuple(plan["persona"].get("places") or ()), tuple(u["user"] for u in prior),
@@ -116,6 +118,9 @@ def check(t: dict, prior: list[dict], plan: dict) -> tuple[str | None, list[str]
         why, ran = copies(t["cubby"], t["examples"], [t["user"], *t["facts"]]), ran + ["copies an example"]
     if not why:                                        # test40: a checked fact stays for the conversation
         why, ran = G.disowns(t["cubby"], facts_before(prior, t["facts"])), ran + ["disowns"]
+    if not why:                                        # run460: an offer names its subject; the driver's word budget
+        why = G.offer_unnamed(t["cubby"], t["user"]) or G.too_long(t["cubby"], t["user"], t.get("budget"), t.get("ceiling"))
+        ran = ran + ["offer named", "length"]
     return why, ran
 
 
@@ -190,10 +195,24 @@ def cmd_reply(cid: str, text: str, meta: dict | None = None) -> str:
     return f"OK ({len(c['turns'])} of {c['plan']['length']} Cubby turns). Write the user's next message (turn)."
 
 
-def cmd_regate() -> str:
+def id_range(ids: str) -> set[str]:
+    """"540-999,1003" -> the conversation ids (the driver's `--ids` form)."""
+    out = set()
+    for part in ids.split(","):
+        lo, _, hi = part.strip().partition("-")
+        num = lambda s: int(s.split(":")[-1])  # noqa: E731
+        out |= {f"c0079f:{k:05d}" for k in range(num(lo), num(hi or lo) + 1)}
+    return out
+
+
+def cmd_regate(ids: set[str] | None = None) -> str:
+    """Every conversation (or those of `ids`: after the run of 460, `--ids 540-999` leaves the first 500's persona
+    failures as they are) through today's checks: a cut that no longer holds reopens the conversation."""
     counts = collections.Counter()
     for f in sorted(_p("convs").glob("*.json")):
         c = _read(f)
+        if ids is not None and c["id"] not in ids:
+            continue
         if c.get("pending"):                             # a session is on it: left as it is
             counts["left: a turn pending"] += 1
             continue
@@ -213,9 +232,10 @@ def cmd_regate() -> str:
                 c["turns"].append(t)
                 c["cut"], state = why, "cut"
             break
-        else:
-            was = c.get("cut")
-            c["cut"], c["done"] = None, len(c["turns"]) >= c["plan"]["length"]
+        else:                                            # every turn passes: a finished one stays finished (a goodbye
+            was = c.get("cut")                           # before the planned length; 92 of run460's reopened before)
+            c["cut"], c["done"] = None, bool(c.get("done") or len(c["turns"]) >= c["plan"]["length"]
+                                             or (c["turns"] and closes(c, c["turns"][-1])))
             state = "reopened" if was else ("done" if c["done"] else "open")
         counts[state] += 1
         _write(f, c)

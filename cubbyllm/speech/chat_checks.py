@@ -13,6 +13,10 @@ offered, and the don't-know line stays.
   - "I can't ...", "I cannot ...", "I'm not able to ...", "I don't have ...", "je ne peux pas ...", "je ne sais pas
     ...", "je n'ai pas ..." is spoken when the record says so: what Cubby does not do yet, or the host's don't-know
     lines;
+  - the record's "what can you do?" answer (`can_do_answer`) and its visual brain (`visual_brain`, both ways: it
+    watches a video file, and is not connected to the chat yet) are among those lines (Nick, 2026-12-03); the offer
+    to look it up passes where a lookup can run (``CB_ASK_COMMANDS=1``), and "I can't check it" where the reply says it
+    has no record of the thing (0079's API run of 460);
   - with h on, it replaces change d's list of forbidden abilities for chat replies (`cubby_record.self_claims`).
 
 Wired: WIRED (`CubbyChat._guard`).
@@ -60,7 +64,7 @@ _NOT_KNOWING = re.compile(
     r"(?:say|tell\s+(?:you|for\s+sure|what|whether|if|which|how|much)|speak\s+to|confirm|be\s+sure|answer\s+that|"
     r"check\s+that|know\s+for\s+sure)\b|"
     r"(?:grand[- ]chose|beaucoup|tout|si\b|ce\s+qu|quoi|d['’]info|d['’]informations|de\s+détails|de\s+faits|ça\b|"
-    r"de\s+mains|de\s+corps|(?:te\s+)?dire|confirmer|savoir|"
+    r"de\s+mains|de\s+corps|(?:te\s+|vous\s+)?(?:le\s+|la\s+|l['’])?dire|confirmer|savoir|"   # "je ne peux pas te le dire"
     # "je ne peux pas t'en parler / t'en dire plus / vous indiquer un endroit précis" (0079's first batch, 2026-11-28)
     r"(?:t['’]en|vous\s+en|en)\s+(?:parler|dire)|(?:(?:te|vous|t['’])\s*)?(?:indiquer|préciser|recommander)))", re.I)
 # order 0079 (Cowork, 2026-11-21; the pilot's next 50 conversations): h still refused true lines. What a model has not
@@ -104,16 +108,44 @@ _RELATIVE = re.compile(r"(?:\b(?:anything|nothing|much|more|whatever|all|any)\b[
                        r"\b(?:glad|happy|pleased|nice)\s+|\bce\s+que\s+|"                    # "glad I could help", "ce que je sais"
                        # "in what I can see right now", "not that I can remember" (0079's API test, 2026-12-03)
                        r"\bwhat\s+|\bnot\s+that\s+|"
+                       r"\b(?:if|si)\s+|"                    # "if I could pick one, I'd ...": a wish, never an ability (run460)
                        r"\b(?:a|an|the|one|some|every)\s+(?:\w+\s+){0,2}?\w+\s+)$", re.I)        # "a plan I can get behind"
 # what Cubby does with only the conversation (0079's API test, 2026-12-03): "I can only go by what you've told me", "I
 # can only ask the questions, not check them", "I can only chase it through what we've said", "I can almost hear it"
-_CAN_HEAR = re.compile(r"^\s*(?:(?:only|still|just|almost|nearly|really)\s+)?(?:hear|picture|imagine|guess|enjoy|sense|"
+_CAN_HEAR = re.compile(r"^\s*(?:(?:only|still|just|almost|nearly|really|already)\s+)?(?:hear|picture|imagine|guess|enjoy|sense|"
                        r"relate|feel\s+how|go\s+(?:by|on|off)\b|work\s+(?:with|from|off)\b|chase\s+\w+\s+through\b|"
                        r"speak\s+for\s+what\b|ask\b|"
                        r"tell\s+you\s+what\s+I\s+have|"                    # "I can only tell you what I have": the record
                        r"see\s+(?:why|how|that|what|it|clearly)|get\s+behind|tell\s+(?:how|that|it['’]s|you['’]re)|"
                        r"say\s+(?:I|that|je))\b", re.I)   # "I could say I toured the 1700s, but that's just a joke"
 _KNOW_THAT = re.compile(r"^\s*(?:que|qu['’])", re.I)        # "je sais que X": knowing a fact, not an ability
+# order 0079, the API run of 460 (Cowork, 2026-12-03): h cut the sheet's own lines. (1) The offer to look it up, where
+# a lookup can run (`ask_commands.on()`: the router keeps the offer and a yes runs the lookup): "I can try another
+# search", "I can look her up", "je peux refaire une recherche". (2) "I can't check it (from here)", "je ne peux pas
+# le vérifier": a "can't check" whose object is a pronoun, or none, says one thing is unchecked, never that Cubby
+# does not check (the sheet's no-record line, "I have no record of that yet, it may be new; I can't check it", and its
+# line for a claim in passing, "I read somewhere that ..., I can't check it"). 20 of the run's 32 cuts. `NO_RECORD`
+# (a reply saying it has no record of the thing) is read by 0079's disown check.
+_LOOKUP = re.compile(r"^\s*(?:(?:also|still|at\s+least|now|quickly|en\s+revanche|aussi|try|go|aller|essayer\s+de|"
+                     r"(?:te|vous)\s+proposer\s+de|t['’]aider\s+à|vous\s+aider\s+à)\s+(?:to\s+)?)*"
+                     r"(?:look(?:ing)?\s+(?:\w+\s+){0,3}?(?:up|again|into)\b|search(?:ing)?\b|(?:another|a\s+new|one\s+more)\s+"
+                     r"(?:search|look)\b|again\b|(?:re)?chercher\b|refaire\s+une\s+recherche|regarder\s+(?:de\s+nouveau|encore|"
+                     r"à\s+nouveau)|voir\s+(?:ça|cela))", re.I)
+_CHECK_IT = re.compile(r"^\s*(?:(?:really|actually|personally)\s+)?(?:(?:check|verify|confirm)(?:\s+(?:it|that|this|them|those|"
+                       r"any\s+of\s+(?:it|that|this|them)))?\s*$|(?:check|verify|confirm)\s+(?:it|that|this|them|those|any\s+of)\b|"
+                       r"(?:le\s+|la\s+|l['’]|les\s+)?(?:vérifier|confirmer)(?:\s+(?:ça|cela))?\b)", re.I)
+NO_RECORD = re.compile(r"\bno\s+(?:record|checked)\b|\b(?:not|nothing)\s+(?:in|on)\s+(?:my\s+)?record\b|"
+                        r"\b(?:don['’]t|do\s+not)\s+have\s+(?:a\s+|any\s+)?record\b|\bmy\s+record\s+(?:doesn['’]t|does\s+not|"
+                        r"has\s+nothing|holds\s+nothing)\b|\b(?:don['’]t|do\s+not)\s+have\s+(?:anything|much|any\s+\w+)\s+"
+                        r"(?:in\s+my\s+record\s+)?(?:on|about)\b|\bnothing\s+I\s+can\s+trust\b|\b(?:all|the\s+only\s+thing)\s+"
+                        r"(?:I\s+hold|my\s+record\s+(?:holds|has))\b|\baucune?\s+(?:trace|fait)\b|\bpas\s+de\s+trace\b|"
+                        r"\bn['’]ai\s+rien\b|\bmon\s+dossier\s+(?:ne|n['’]|retient\s+seulement)|\bne\s+me\s+dit\s+rien\b", re.I)
+
+
+def lookup_runs() -> bool:
+    """A yes to the offer runs a lookup (``CB_ASK_COMMANDS=1``; 0079's drafting gate sets it)."""
+    from ..reasoning import ask_commands
+    return ask_commands.on()
 
 
 def no_loop_on() -> bool:
@@ -170,30 +202,36 @@ def _content(text: str) -> set[str]:
 
 
 @functools.lru_cache(maxsize=1)
-def _lines() -> tuple[tuple, tuple]:
-    """(the can-do lines, the can't lines) of the record and the host's own don't-know lines, as stemmed word sets."""
+def _lines() -> tuple[tuple, tuple, tuple]:
+    """(the can-do lines, the can't lines, the lines an "I can" may also stand on) of the record and the host's own
+    don't-know lines, as stemmed word sets. 0079 (Nick, 2026-12-03): the "what can you do?" answer and the visual
+    brain's line let "I can help you with tasks" and "I can watch a video file" pass, but are not what a "can't"
+    denies: their broad words ("help", "checked", "sees") would refuse "I can't help it", "I can't check yours", "I
+    can't see it from here" (4 finished conversations of the run of 460 in the dry regate)."""
     from .cubby_record import load
     from .identity import load_facts
     r, f = load(), load_facts()
-    can = [x for lang in ("en", "fr") for key in ("abilities", "ability_labels") for x in r.get(key, {}).get(lang, [])]
+    listed = lambda keys: [x for lang in ("en", "fr") for key in keys
+                           for x in (lambda v: [v] if isinstance(v, str) else v)(r.get(key, {}).get(lang, []))]
     cant = list(r["not_yet"]["en"]) + [f[k][lang] for k in ("dont_know_line", "when_unsure") if k in f for lang in ("en", "fr")]
+    cant += listed(("visual_brain",))                              # it is not connected to the chat yet
     cant += list(f.get("refuses_to_claim", []))                    # feelings, consciousness: what Cubby has not
     words = lambda xs: tuple(frozenset(_stem(w) for w in _fold(x)) for x in xs)
-    return words(can), words(cant)
+    return words(listed(("abilities", "ability_labels"))), words(cant), words(listed(("can_do_answer", "visual_brain")))
 
 
 def abilities(reply: str) -> list[str]:
     """Change h: each "I can / I can't" in the reply that the record does not hold."""
     from .cubby_record import NOT_YET
-    can, cant = _lines()
-    bad = []
+    can, cant, also = _lines()
+    bad, looks = [], lookup_runs()
     for m in _CAN.finditer(reply or ""):
         rest = _CLAUSE.split(m.group("rest"))[0]
         c = _content(rest)
-        if _RELATIVE.search(reply[max(0, m.start() - 40):m.start()]) and not NOT_YET.search(rest):
+        if _RELATIVE.search(reply[max(0, m.start() - 40):m.start()]) and not NOT_YET.search(_QUOTED.sub(" ", rest)):
             continue                                              # a relative clause, unless it says what is not yet
         if _OFFER.match(rest) or _TALK.match(rest) or _CAN_HEAR.match(rest) or _KNOW_THAT.match(rest) \
-                or c <= OFFER or any(c <= line for line in can):
+                or c <= OFFER or any(c <= line for line in can + also) or (looks and _LOOKUP.match(rest)):
             continue
         bad.append(f"ability: {m.group(0).strip()[:60]}")
     for m in _CANT.finditer(reply or ""):
@@ -208,7 +246,7 @@ def abilities(reply: str) -> list[str]:
         # do: its languages, its mood, its facts, a can-do line ("I can't tell jokes").
         denies = bool(bare & (_HAS | _SHEET_CAN)) or any(c and c <= line for line in can) or bool(_STOCK.match(rest))
         if not c or not denies or past or _IDIOM.match(rest) or _SURE.match(rest) or _NOT_KNOWING.match(rest) \
-                or _CANT_SAY.match(rest) or set(head) & _CHECKED or any(c <= line for line in cant):
+                or _CANT_SAY.match(rest) or set(head) & _CHECKED or any(c <= line for line in cant) or _CHECK_IT.match(rest):
             continue                                              # "je ne sais pas" alone; the record says so
         bad.append(f"ability: {m.group(0).strip()[:60]}")
     return bad

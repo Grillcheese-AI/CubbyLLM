@@ -123,6 +123,7 @@ class CubbyChat(ChatState):
         if record_on():                                             # says it is, and every name and number, against
             span = max(1, int(getattr(self, "history_turns", 1) or 1))
             ctx_lines = [str(x) for prev in self.history[-span:] for x in (prev.get("user") or "", prev.get("reply") or "") if x]
+            ctx_lines += [str(f) for f in getattr(self, "turn_facts", None) or ()]   # 0079: an opinion's looked-up facts
             ok, why = chat_check(reply, user_text, ctx_lines)
             if not ok:
                 return why

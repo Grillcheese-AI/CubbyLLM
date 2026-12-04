@@ -15,6 +15,8 @@ said barbecue, "la semaine à l'usine", French feminine agreement from the first
   up something Cubby may have no record of, so the rows hold the offer, the yes and the lookup's outcome.
 - **Nick's rows as examples** (2026-12-03): with the driver's `--nick-rows`, a few of the replies Nick wrote
   (`chat_nick_0079.examples`) follow the turn's lines; a reply that copies one is refused (`chat_conv_0079.check`).
+- **After the API run of 460** (2026-12-03): a wink on a joke (Nick's yes); with the driver's `--words` (30 by
+  default), the length rule is Nick's: usually under 30 words, an explanation at most 90 (`cubby_system`).
 
 Wired: STANDALONE (`chat_driver_0079.py`).
 """
@@ -72,6 +74,8 @@ sheet above always.
   one.
 - Turn the pronouns: the user's "your X" is your "my X"; their "I" and "my" are your "you" and "your".
 - One to three sentences unless asked for more; not every reply ends with a question.
+- A joke or a tease may carry one text wink or stage direction (";)", ":P", "*laugh*"), at most one a reply, whether
+  or not the user used one; emoji stay as above.
 - Always in the conversation's language.
 - Vary how replies begin: a stock phrase ("sounds like", "a lovely", "ça a l'air", "ça doit être", "c'est une belle")
   at most once in a whole conversation.
@@ -92,8 +96,14 @@ def new_turn(p: dict) -> int | None:
     return free[(h // 4) % len(free)] if free and h % 4 == 0 else None
 
 
-def cubby_system(sheet: str) -> str:
-    return sheet.strip() + "\n\n" + CUBBY_RULES
+def cubby_system(sheet: str, words: int | None = None, ceiling: int | None = None) -> str:
+    """The sheet and the rules; with `words` (the driver's `--words`, Nick's 30) the length rule carries the limits the
+    step tool holds a reply to (`chat_held_0079.too_long`): under `words`, an explanation at most `ceiling`."""
+    rules = CUBBY_RULES if not words else CUBBY_RULES.replace(
+        "One to three sentences unless asked for more",
+        f"Usually under {words} words; longer only when the user asks for an explanation (to explain, to tell more, how "
+        f"or why){f', and then at most {ceiling} words' if ceiling else ''}")
+    return sheet.strip() + "\n\n" + rules
 
 
 def _talk(turns: list[dict], last_user: str | None = None) -> list[str]:

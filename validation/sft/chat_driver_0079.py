@@ -26,6 +26,9 @@ By default it drives the plans of `more` (`"run": "api"`), in id order; `--ids` 
 such as the nine conversations the stopped sessions left open (Nick's call). A fact plan whose question is not seeded
 yet (`reseed`) is left for later. `--nick-rows` (Nick's rows, `chat_write_0079`) puts three of them in Cubby's
 prompt, of the turn's language and kind, never a held one; a reply that copies one is refused and written again.
+Length (Nick, after the run of 460's median of 48 words): Cubby's rules say usually under `--words` (30), longer only
+for an explanation, at most `--ceiling` (90); a longer reply is written again (`chat_held_0079.too_long`); `--words 0`
+lifts it.
 
 Wired: STANDALONE (a data builder).
 """
@@ -69,6 +72,8 @@ class Ctx:
     system: str
     price: tuple | None = None
     nick: list | None = None
+    words: int | None = None
+    ceiling: int | None = None
     stop: threading.Event = dataclasses.field(default_factory=threading.Event)
 
 
@@ -115,7 +120,8 @@ def drive(cid: str, x: Ctx) -> str:
             if not r.text:
                 return f"left: Cubby's side gave no reply ({r.stop})"
             with HOST:
-                C.cmd_reply(cid, Q.clean(r.text), {"model": r.model})
+                C.cmd_reply(cid, Q.clean(r.text), {"model": r.model,
+                                                   **({"budget": x.words, "ceiling": x.ceiling} if x.words else {})})
         return "left: the run stopped"
     except A.OverBudget as e:
         x.stop.set()
@@ -127,11 +133,7 @@ def drive(cid: str, x: Ctx) -> str:
 def select(plans: list[dict], ids: str | None, limit: int | None) -> tuple[list[str], int]:
     """The ids to drive and how many fact plans wait for their question."""
     if ids:
-        want = set()
-        for part in ids.split(","):
-            lo, _, hi = part.strip().partition("-")
-            num = lambda s: int(s.split(":")[-1])  # noqa: E731
-            want |= {f"c0079f:{k:05d}" for k in range(num(lo), num(hi or lo) + 1)}
+        want = C.id_range(ids)
         chosen = [p for p in plans if p["id"] in want]
     else:
         chosen = [p for p in plans if p.get("run") == "api"]
@@ -182,11 +184,14 @@ def main(argv=None, user=None, cubby=None) -> int:
     ap.add_argument("--host", default=os.environ.get("CUBBY_HOST"))
     ap.add_argument("--dry", action="store_true", help="print the first conversation's prompts; no API, no key")
     ap.add_argument("--nick-rows", help="Nick's rows (chat_write_0079): a few shown in Cubby's prompt as examples")
+    ap.add_argument("--words", type=int, default=30, help="a reply's words, usually (Nick); a longer one is written "
+                                                          "again unless the user asks for an explanation; 0: no limit")
+    ap.add_argument("--ceiling", type=int, default=90, help="an explanation's words at most")
     a = ap.parse_args(argv)
     C.WORK, C._WORDS = pathlib.Path(a.work), None
     try:
         ids, waiting = select(R._read(C.WORK / "plans.json", []), a.ids, a.limit)
-        system = Q.cubby_system(R.sheet(S.ORDER))
+        system = Q.cubby_system(R.sheet(S.ORDER), a.words or None, a.ceiling)
         if a.dry:
             c = C.load(ids[0]) if ids else None
             print(f"ids: {len(ids)}; fact plans waiting for reseed: {waiting}\n\n=== Cubby's system prompt "
@@ -200,7 +205,7 @@ def main(argv=None, user=None, cubby=None) -> int:
         price = tuple(float(v) for v in a.price.split(",")) if a.price else (None if a.backend == "claude" else (0.0, 0.0))
         x = Ctx(user or backend(a, a.user_model or a.model), cubby or backend(a, a.model),
                 A.Budget(C.WORK / "api_usage.jsonl", a.run, a.budget_usd), a.run, a.host, system, price,
-                N.load(a.nick_rows) if a.nick_rows else None)
+                N.load(a.nick_rows) if a.nick_rows else None, a.words or None, a.ceiling)
         x.budget.check()
     except R.Stop as e:
         print(f"STOP: {e}")
