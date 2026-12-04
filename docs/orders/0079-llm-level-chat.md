@@ -1767,3 +1767,25 @@ never shown to a writer): `blind_set.jsonl` (SHA-256 `406293a9...f0790eae`), `bl
 - Cowork counts the kills of "Added to the test" on both sets of transcripts before Nick reads.
 - **What it can change:** the curve is decided by the perspective count. Nick's read turns "flat" into "still
   climbing" when he picks A in at least 20 of the 40 and at least twice as often as H. It is reported either way.
+
+### The curve's replay leaves out talk_v3a's chat and story rows (Cowork's review of `8ad1d35`, 2026-12-04)
+Code A's build is as the section asks: the merge on the live folder, the draw (the same counts as Cowork's), the shared
+rows, the held rows, the notebook, and `CB_TALK_MOOD` for the three lines. One change, to Cowork's own line ("a replay
+of `talk_v3a`'s own converted rows ... each family at its share"), made before any arm has trained:
+- **Left out of the replay: `chat` (3,368 rows) and `story_open` (855).** Read in `curve_A.jsonl`:
+  - `chat` is another chat set's assistant turns, now under the label `Cubby:`: cover letters, rewrites, role-play.
+    Its answers are 39 words at the median and 147 at the 90th percentile, with an emoji in 10.3% and more than one in
+    3.8%. In every arm that is 3,368 rows teaching `Cubby:` the long assistant answer the sheet rules out, beside
+    5,183 drafted rows. The pilot's 913 chat rows were left out for the same reason.
+  - `story_open` is story continuations under `Explicit: allowed`, over 100 words each: not grounding, and nothing
+    this test reads.
+- **Kept as drawn** (no redraw): every other family, so the replay is 35,777 rows. `story_gated` and `chat_gated`
+  stay (the gate's own line). The held rows stay as they are, `chat` and `story_open` among them, so the held loss
+  still shows how far the seat moves from them.
+- **Seen and kept:** the `voice_*` families are `talk_v3a`'s rule-written voice (a hello answered "Greetings, curious
+  friend", lists with markdown up to 133 words). They carry the record's own answers, so they stay; Code A reports
+  how many of their answers are over the sheet's 90 words.
+- **Code A:** rebuild the three files, their manifests and the notebook's text, and report the rows, the tokens and
+  the time an arm now takes. The files of `8ad1d35` are not uploaded.
+- **Not decided here:** whether `talk_v3a`'s chat and story rows go into a mix that ships. That is Nick's call, with
+  the two families' sources checked first.
