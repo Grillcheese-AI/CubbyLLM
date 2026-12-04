@@ -1439,3 +1439,15 @@ answers: "3- yes i want that, 2- yes a record line, 1- yes".
      the record never held (00700). Right: "Hybrid Theory is a well-known debut", subnet arithmetic.
   4. **A lookup about the wrong subject:** asked to look up "royal tombs or burial practices", the loop returned what
      it holds on "Ryukyuan" (a language family), and Cubby said so (00545).
+
+### After the run: length, the curve's rows, the cut conversations (Nick, 2026-12-03)
+Nick's answers to Cowork's three questions: "1. reply length, depends if explanation or not = yes, 2. yes, 3. worth it".
+1. **Reply length** (approved): Cubby's replies are usually under 30 words; longer only when the user asks for an
+   explanation. In the sheet, in Cubby's rules for the driver, and as a check: a reply over 30 words is held (a style
+   check: it never cuts) unless the user's turn asks to explain, to tell more, how or why. An explanation's own
+   ceiling is Cowork's number, 90 words, until Nick sets another. Nick's own rows have a median of 13 words.
+2. **The learning curve's rows** (approved): rows of 35 words or fewer (about 5,700 of the 9,402: 4,562 from the
+   agent sessions, 1,097 from the API run) with Nick's rows at their weight. The merge takes the limit as an option
+   and reports the rows by length.
+3. **The cut conversations** (approved, "worth it"): once h passes the no-record line, a regate reopens what it cut,
+   and the driver finishes those and the 5 unfinished ones under a $5 budget.
