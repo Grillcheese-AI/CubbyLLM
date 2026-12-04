@@ -1,5 +1,5 @@
 # 0092 - A first answer in seconds: the Wikidata lookups batched and in parallel, the seats warmed at boot, and each step's time on the record
-status: review (Code B, 2026-12-03; the chat gate missed: the Report's questions 1 and 2)
+status: in progress (Code B, 2026-12-04; addendum 2 built, its read after 0095's card run)
 written: 2026-11-27 by Cowork · approved: 2026-11-27 by Nick ("yes") · hypothesis: none (serving speed)
 
 ## Why

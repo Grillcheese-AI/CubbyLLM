@@ -181,6 +181,36 @@ def allowed_processor(allowed, start: int, g=None):
     return process
 
 
+def early_stop_processor(start: int, eos: int, passes, need: int = 2, g=None):
+    """Order 0092, addendum 2 (``CB_TALK_EARLY``): a batch's processor that calls ``passes(row ids after start, the end
+    cut)`` once for each row as it ends, and once ``need`` rows have passed makes ``eos`` every row's next token, so the
+    decode ends a step later. ``.ended``: the rows that ended on their own, in order; ``.forced``: the rest were cut."""
+    import math
+    g = g or grilly()
+
+    class _Stop:
+        def __init__(self) -> None:
+            self.ended, self.passed, self.forced = [], [], False
+
+        def __call__(self, input_ids, scores):
+            if not self.forced:
+                last = input_ids[:, -1].tolist()
+                for r, tok in enumerate(last):
+                    if tok == eos and r not in self.ended:
+                        self.ended.append(r)
+                        new = input_ids[r].tolist()[start:]
+                        if passes(new[:new.index(eos)]):
+                            self.passed.append(r)
+                self.forced = len(self.passed) >= need
+            if not self.forced:
+                return scores
+            rows, vocab = scores.shape
+            mask = g.full((rows, vocab), -math.inf)
+            mask.scatter_(1, g.tensor([[eos]] * rows, dtype=g.int64), value=0.0)
+            return scores + mask
+    return _Stop()
+
+
 def device_name(g=None) -> str:
     """The card grilly2 decodes on (Cowork, 2026-11-24: every log names its card), or "unknown"."""
     try:
