@@ -136,3 +136,24 @@ In `cubbyllm/ear/`, with the engine in its own process behind a bridge, as the e
     vast"), so the pilot measures agreement with another transcriber, not with a person.
   - **`F:` is full:** the trained-models junction points there, so the engines are on `D:` (4.1 GB).
 - **Questions:** none open (Whisper: removed, Nick).
+
+## Review (Cowork, 2026-12-04): the pilot's gate is met; three things before it closes
+- **Checked against the log** (`ear_pilot_0098_bear2_2026-12-04.json`): Parakeet agrees with 98.68% of the captions'
+  8,243 words, a median offset of 0.056 s, the hour in 262.7 s; Whisper 98.58%, 0.44 s, 286.5 s. Both meet the gate;
+  within 1 point the faster is chosen: Parakeet. Whisper is out on Nick's word, and Nick approved the export's file
+  as fetched.
+- **Checked in the code:** nothing in `cubbyllm/ear/` or the two bridge files opens a connection; every file is under
+  300 lines; no Whisper code is left in the client.
+- **What the 98.7% is:** agreement with captions that look machine-made (the Report's own finding). It says two
+  transcribers agree, not that the words are right. An accuracy number needs captions a person made: Nick's French
+  clip should be one, and an English one of five minutes is enough whenever Nick has it. Not a gate.
+- **Before it closes:**
+  1. **The join on the documentary itself.** Acceptance asks for it there; it ran on a hand-made record only. Run the
+     eye on `bear2.mp4` with its frame cap raised for that run (an argument of the runner; the default stays), then
+     report the scenes, the cues, that every cue lands in exactly one scene, and the time taken.
+  2. **French:** the same read on the clip Nick names.
+  3. **Two small things:** the Report names two drive letters (say it without them); and `cubbyllm/ear/` is marked
+     `WIRED` while nothing serves it: say what imports it on a served path, or mark it `STANDALONE` until stage 2.
+- **For stage 2 of 0097:** word times 0.06 s from the cue's start are close enough to bind words to scenes. The loss
+  to watch is Parakeet dropping short phrases ("on the mountain side").
+- Status stays `review`. Code A does 1 and 3 after the learning curve's notebook is in Nick's hands.
