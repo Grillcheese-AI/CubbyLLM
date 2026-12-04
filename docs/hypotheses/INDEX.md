@@ -104,3 +104,4 @@ using them (held-out discipline included) are section 0 of `CUBBYLLM_HYPOTHESES.
 | H-S10 | Critical thinking in two modes: a postmortem after a surprise (locate the wrong channel, blame the feature th… | OPEN — G6 second-encounter passes and G7 harm passes (−78%)… | [09c_S_senses.md](09c_S_senses.md) |
 | H-S11 | The advisor loop: given a goal G, past trials P and a history of choices H, the whole brain (H-S8 to H-S10) l… | OPEN — benchmark built and baselines measured; Cubby's arm… | [09c_S_senses.md](09c_S_senses.md) |
 | H-S12 | Space at the input, provably: a place is a unit vector in a Hilbert space (fractional power encoding, `S(p) =… | OPEN — built and pinned (the encoding, the curve, the scene… | [09c_S_senses.md](09c_S_senses.md) |
+| H-S13 | One spiking input for every sense: every input is turned into current and fires the same neurons first, and a re… | proposed (2026-12-04); order 0097. | [09c_S_senses.md](09c_S_senses.md) |
