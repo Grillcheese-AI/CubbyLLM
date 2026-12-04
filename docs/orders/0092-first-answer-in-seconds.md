@@ -144,8 +144,9 @@ kill is not hit.
   same prompt. The log's one-draft arm shows 45 ms a step and 3 rows a decode, where a single row was 31 ms in step
   7's read: say why. If two drafts cost much less than four, the draft count is a second lever, read against the
   passes (one draft passed 2 of 13).
-- **Nick's call:** `CB_TALK_CAP` in the served preset.
-- 0092 stays in review until that read and Nick's two answers.
+- **Nick, 2026-12-04:** yes to `CB_TALK_CAP` in the served preset (Code B sets it, with a test); yes to the grilly2
+  order for the decode step: 0099, proposed.
+- 0092 stays in review until that read; the talk gate's line is read again in 0099.
 
 ## Report
 <!-- Claude Code fills this in, then sets status: review -->
