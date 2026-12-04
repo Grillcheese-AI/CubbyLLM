@@ -1561,3 +1561,21 @@ Cowork's notes after the run and Nick's three answers. Counts: `validation/logs/
 - Tests: `tests/validation/test_chat_run460_fixes_0079.py`; `tests/reasoning/test_ask_offer_0079.py` now pins the
   new fallback. The fact strings of the instance and subclass relations read "the instance of of X" (29 conversations):
   the store's wording, left as it is.
+
+### The reopen run (Cowork, 2026-12-04, on Nick's "worth it")
+After `d0e857d`: a copy of `convs/` kept, then `regate --ids 540-999` on the live folder (28 of the 32 cuts reopened,
+4 stay cut on d), the drafting server (the web off), and the driver on those 28 and 995 to 999:
+`--run reopen --budget-usd 5`, Sonnet 5.5 on both sides, the length defaults (30 words, 90 for an explanation).
+- **Cost and time:** $2.41, 3.9 min, 540 calls. The API has cost $45.82 in all.
+- **Drafted:** 31 of the 33 finished; 2 were cut again (00788, 00993). 180 Cubby turns written, **48 on the first
+  try (26.7%; run460: 81.3%)**: the length rule refused 134 first drafts ("too long"), and each was written again
+  shorter; then repeated phrase 21, d 9, two emoji 5. The replies: 26 words at the median, 32 of 180 over 30 (an
+  explanation asked for, or held).
+- **The set now:** 1,000 plans, 995 started, 974 whole, 12 cut, 5 with a turn waiting; 9,588 rows kept (English
+  7,716, French 1,872); 1,525 refused tries kept as pairs.
+- **Nick's deck:** cards 0097 and 0098 are 0015 and 0017 asked again ("Do you like the hobbit?", "Do you like Hugh
+  Laurie?"), each with 9 Facts lines; 98 cards.
+- **The perspective set** was rebuilt on the fixed gate: no item changed (the same SHA-256).
+- **Found:** a relation whose label ends in "of" is worded "X is the instance of of Y" in the Facts lines: 33 turns in
+  30 conversations, and both new cards. No reply repeats it. The wording is fixed at its source, and the merge
+  rewrites the rows' Facts lines the same way.
