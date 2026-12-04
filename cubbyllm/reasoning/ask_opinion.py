@@ -69,11 +69,11 @@ def question(subj: str, lang: str = "en") -> str:
 
 def facts(rec: dict) -> list[str]:
     """What the lookup walked: a verified answer's or a profile's facts; nothing for no record, two values or a
-    namesake (`fact_kinds.record_kind`); worded as lines (`ask_words.fact_said`: one "of" where the store doubles it)."""
+    namesake (`fact_kinds.record_kind`)."""
     from ..speech import fact_kinds
-    from .ask_words import fact_said
     kind = "clarify" if rec.get("clarify") else fact_kinds.record_kind(rec)
-    return [fact_said(f) for f in rec.get("trace") or []] if kind in ("verified", "profile") else []
+    from .fact_words import say_all                     # CB_FACT_WORDING=1: "X is an instance of Y", not "of of"
+    return say_all(rec.get("trace") or []) if kind in ("verified", "profile") else []
 
 
 __all__ = ["facts", "lang_of", "on", "question", "subject"]
