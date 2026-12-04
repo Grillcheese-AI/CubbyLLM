@@ -60,7 +60,8 @@ def _embedded(text: str) -> str | None:
         return f"What is {m.group('s').strip().rstrip('.!')}?"
     m = _HEARD.match(text or "")
     s = m.group("s").strip().rstrip(" .!…") if m else ""
-    if s and not _NOT.match(s) and re.search(r"[A-ZÀ-Ý]", s):
+    # "know anything about how the Ryukyuan kings were buried": a question about a matter, not a named thing (run460)
+    if s and not _NOT.match(s) and re.search(r"[A-ZÀ-Ý]", s) and not _HOW.match(s):
         return f"C'est quoi {s} ?" if m.group("fr") else f"What is {s}?"
     m = _EMBED.match(text or "")
     if not m:
@@ -75,6 +76,11 @@ def _embedded(text: str) -> str | None:
 
 _NOT = re.compile(r"^(?:you|your|yours|yourself|me|my|myself|us|our|it|this|that|them|him|her|toi|moi|ton|ta|tes|"
                   r"nous|ça|cela)\b", re.I)
+_HOW = re.compile(r"(?:how|why|whether|if|what|who|when|where|which|comment|pourquoi|si|quand|qui|o[ùu])\b", re.I)
+_ASKS = re.compile(r"\b(?:do you (?:happen to )?know|can you tell me|could you tell me|tu sais|sais[- ]tu|savez[- ]vous)\b", re.I)
+# what a reply says it has no record of: "I have no record of Mirum", "Shiftwell doesn't ring a bell"
+_LACKS = re.compile(r"\b(?:record of|never heard of|(?:anything|nothing)(?: else| more)? (?:on|about)|doesn['’]t ring a bell|"
+                    r"ne me dit rien|aucune trace d|jamais entendu parler d|rien (?:sur|à propos d))", re.I)
 _THEN = re.compile(r"\s*,?\s*\b(?:and then|then|and|puis|et puis|ensuite|et)\s+(?=(?:tell|give|show|list|what|dis|donne)\b)",
                    re.I)
 _ASKED = re.compile(r"^(?:tell me|give me|show me|list|what (?:are|is|were|was)|dis[- ]moi|donne[- ]moi)\s+(?:about\s+)?"
@@ -168,16 +174,59 @@ def _ask_about(subject: str, lang: str) -> str:
     return restate(f"cherche {subject}" if lang == "fr" else f"look up {subject}")
 
 
+_EMO = "[\U0001F300-\U0001FAFF\u2600-\u27BF]"
+_GLUE = frozenset("and or but by of in on at to for with from is was are were the a an de du des la le les et ou à en "
+                  "par est".split())
+
+
+def _asked(user_text: str) -> str | None:
+    """The question the user asked, in the order the loop reads ("I don't know, but do you know who invented the dial
+    phone?" -> "Who invented the dial phone?"), or None; not one about "he" or "it" (the loop cannot read those)."""
+    k = _ASKS.search(user_text or "")
+    q = (_embedded(user_text[k.start():]) if k else None) or _embedded(user_text) or _question(user_text)
+    return _fr_order(q) if q and not re.search(r"\b(?:he|she|it|they|him|her|them|il|elle|ils|elles)\b", q, re.I) else None
+
+
+def _lacked(reply: str, user_text: str) -> str | None:
+    """The name the reply says it has no record of: the first within six words after "no record of", "anything on"
+    ("I don't have anything on Setthathirath ... in front of Danny"), else the user's longest in that sentence
+    ("Shiftwell doesn't ring a bell"). An emoji ends a sentence too."""
+    said = [(s, m) for s in re.split(r"(?<=[.!?;])\s+|\s*" + _EMO + r"\s*", reply or "") for m in [_LACKS.search(s)] if m]
+    for s, m in said:
+        tail = s[m.end():]
+        near = [n.group(0).strip(" .") for n in _SPAN.finditer(tail) if len(tail[:n.start()].split()) <= 6]
+        near = [n for n in near if n not in ("I", "Cubby") and not re.fullmatch(r"I['’]\w+", n)]
+        if near:
+            return near[0]
+    return next((n for n in _names(user_text) if any(n in s for s, _ in said)), None)
+
+
+def _named_back(reply: str, user_text: str) -> str | None:
+    """The user's longest name that the reply names too, unless the user wrote it before a noun ("the Ryukyuan kings":
+    it qualifies the subject, it is not the subject)."""
+    for n in _names(user_text):
+        after = re.search(re.escape(n) + r"\s+([a-zà-ÿ][\w'’-]*)", user_text)
+        if n in (reply or "") and not (after and after.group(1).lower() not in _GLUE):
+            return n
+    return None
+
+
 def pending(reply: str, user_text: str, looked_none: bool = False) -> dict | None:
-    """What the router keeps after Cubby's reply (Nick, 2026-12-03): an offer to look something up, with its subject
-    (named in the offer, else the user's longest name), or, after an offered lookup that found nothing, a request for
-    more details. None otherwise."""
+    """What the router keeps after Cubby's reply (Nick, 2026-12-03): an offer to look something up, with its subject,
+    or, after an offered lookup that found nothing, a request for more details. None otherwise. The subject is the one
+    named in the offer; an offer that names nothing ("look it up") is of what the user brought: a name of theirs the
+    reply says it has no record of, else one the reply names too, else the user's question; else nothing (the API run
+    of 460: 00545's "how the Ryukyuan kings were buried" looked up "Ryukyuan", a language family; 00603 "Salut Cubby").
+    The drafting gate refuses an offer that keeps nothing (`chat_gate_0079.offer_unnamed`)."""
     m = _OFFER.search(reply or "")
     if m:
         lang = "fr" if m.group("f") is not None else "en"
         named = _TAIL.sub("", _TAIL.sub("", (m.group("s") or m.group("f") or "").strip())).strip(" ,")
-        subject = named if named and not _NOT.match(named) else next(iter(_names(user_text)), None)
-        return {"kind": "offer", "ask": _ask_about(subject, lang)} if subject else None
+        if named and not _NOT.match(named):
+            return {"kind": "offer", "ask": _ask_about(named, lang)}
+        subject = _lacked(reply, user_text) or _named_back(reply, user_text)
+        q = None if subject else _asked(user_text)
+        return {"kind": "offer", "ask": _ask_about(subject, lang) if subject else q} if subject or q else None
     if looked_none and _DETAILS.search(reply or ""):
         return {"kind": "details", "lang": "fr" if re.search(r"\b(?:tu|le nom|d[ée]tails)\b", reply, re.I) else "en"}
     return None

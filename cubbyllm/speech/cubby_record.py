@@ -77,7 +77,7 @@ OPINION = frozenset("great good nice lovely real strange odd weird honest perfec
                     "brilliant terrible awful bad tough wild smart clever cool amazing wonderful fantastic excellent "
                     "beautiful fair true proper total genuine rare welcome lucky happy sad pretty mild such very useful "
                     "serious big kind bold right small strong cozy cosy simple decent gentle usual other main "
-                    "common fine careful".split())
+                    "common fine careful neat".split())
 SUPERLATIVE = frozenset("best worst greatest coolest funniest sweetest nicest hardest easiest weirdest strangest cutest "
                         "loveliest cosiest coziest happiest saddest toughest smartest finest".split())
 
@@ -157,10 +157,18 @@ def lines() -> list[str]:
     return out
 
 
+_QUOTED = re.compile(r"[\"“«][^\"“”«»\n]*[\"”»]")
+
+
 def self_claims(reply: str) -> list[str]:
-    """What the reply says Cubby is, against the record: each statement that contradicts it."""
+    """What the reply says Cubby is, against the record: each statement that contradicts it. With ``CB_FACT_KINDS``
+    (0079's API run of 460, 2026-12-03), a quoted title is no statement: "\"I Am a Cat\" is a perfect pick"."""
+    from . import fact_kinds
     name, bad = load()["name"], []
+    quoted = [q.span() for q in _QUOTED.finditer(reply or "")] if fact_kinds.on() else []
     for m in _SELF.finditer(reply or ""):
+        if any(a < m.start() < b for a, b in quoted):
+            continue
         h = _HEAD.match(reply[m.end():])
         if not h:
             continue
@@ -205,7 +213,9 @@ def chat_check(reply: str, user_text: str, context: list[str] | None = None,
     names = [n for n in names if not (n.islower() and (n in EVALUATIVE or n in opinions)) and n not in EVERYDAY_CAPS]
     if fact_kinds.on():
         need = fact_kinds.asks_fact(user_text) if needs_fact is None else needs_fact
-        names = [n for n in names if not (fact_kinds.excused(n, reply, need) or fact_kinds.quoted_opener(n, reply))]
+        hay = " ".join(lines() + [user_text or ""] + list(context or ())).lower()   # run460 (00968): "Kentucky Wonders"
+        names = [n for n in names if not (fact_kinds.excused(n, reply, need) or fact_kinds.quoted_opener(n, reply)
+                                          or (n[:1].isupper() and n.lower().endswith("s") and n.lower()[:-1] in hay))]
         if not names:
             denied = fact_kinds.denies(reply, list(context or ()))
             return (False, denied) if denied else (True, "ok")

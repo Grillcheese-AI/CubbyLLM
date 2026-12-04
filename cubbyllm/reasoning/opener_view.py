@@ -29,7 +29,8 @@ INTERJECTIONS = frozenset("hmm ooh aha oups hello hey bonjour coucou j'espère j
     | frozenset("oh ah aw aww awww wow whoa yay ugh ha haha hehe oof phew yikes gosh omg alright okay um uh "
                 "ouf bof super génial bravo merci désolé ravi oh là".split()) \
     | frozenset("congratulations félicitations côté carrément ouah hi sacré sacrée chouette dingue why ouch aïe ouille "
-                "gush relire chanter hocher".split())
+                "gush relire chanter hocher".split()) \
+    | frozenset("meanwhile anyhow nevertheless furthermore moreover therefore".split())   # 0079, run460: "Meanwhile, ..."
 # 0010 / 0079 (Cowork, 2026-11-20 and 21):
 # "Yes! I can show you my steps", Nick's approved "Nope! I'm Cubby" and "Oh no, that sounds worrying" were refused
 # as names: an interjection opening a sentence is a forced capital, never a name
@@ -38,7 +39,10 @@ _TOKEN = re.compile(r"[A-Za-zÀ-ÿ][\w'’\-]*|\d[\d.,:/\-]*")        # ask._TOK
 _ENUM = re.compile(r"(?m)^\s*(?:\d{1,2}[.)]|[-*•])\s+")
 # an emoji ends a sentence too ("... a fun class 😄 Did you keep up?"; 0079's batch, 2026-11-28)
 _EMO = "[\U0001F300-\U0001FAFF\u2600-\u27BF\u2B00-\u2BFF][\uFE0F\U0001F3FB-\U0001F3FF]?"
-_OPENER = re.compile(r"(?:^\s*(?:" + _EMO + r"\s*)*|(?:[.!?:…]|" + _EMO + r")\s+|\n\s*)([A-Za-zÀ-ÿ][\w'’\-]*)")
+# a sentence also ends before a closing quote ("... commandes. » Adapte-la"), and a line may open with markdown
+# ("**Compte-rendu du ...**", "*L'essentiel :*"): 0079's API run of 460, 2026-12-03
+_OPENER = re.compile(r"(?:^\s*(?:" + _EMO + r"\s*|[*_#>]+\s*)*|(?:[.!?:…](?:\s*[\"”»’)\]])?|" + _EMO + r")\s+(?:[*_]+)?|"
+                     r"\n\s*(?:[*_#>]+\s*)*)([A-Za-zÀ-ÿ][\w'’\-]*)")
 _PRONOUN_I = {"i", "i'm", "i’m", "i'd", "i’d", "i'll", "i’ll", "i've", "i’ve"}
 # a French verb joined to its pronoun (an imperative or an inversion): "Installe-toi", "Dis-moi", "Allez-y", "Peut-on".
 # Opening a sentence it is a forced capital, never a name (Cowork, 2026-11-11: "Bonjour ! Installe-toi, ..." was refused)

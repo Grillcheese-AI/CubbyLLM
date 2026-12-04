@@ -32,6 +32,10 @@ def handle_get(h, brain) -> None:
         h._raw(*((200, *got) if got else (404, b"not found", "text/plain")))
         return
     who = h._who()
+    if route.startswith("/watch/"):                # order 0096 (CB_EYE=1): a watch's state, owner only
+        from cubby_serve import watch
+        h._send(*watch.get(h, brain, route[len("/watch/"):]))
+        return
     if h.path.startswith("/board"):                # the control board (order 0027): off = 404
         from cubby_serve.board.api import handle
         got = handle(brain, h.path, who, ring_times) if getattr(brain, "board", False) else (404, {"error": "unknown path"})

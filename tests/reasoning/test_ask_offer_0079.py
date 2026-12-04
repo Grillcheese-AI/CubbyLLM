@@ -13,8 +13,11 @@ OFFER = "I have no record of that yet, it may be new. Do you want me to look up 
 
 def test_the_offer_keeps_its_subject():
     assert A.pending(OFFER, USER) == {"kind": "offer", "ask": "What is the Hessdalen lights?"}
-    # "look it up": the user's longest name
-    assert A.pending("Do you want me to look it up and see what I can find?", USER)["ask"] == "What is Hessdalen?"
+    # "look it up" (the run of 460, 00545): what the reply says it has no record of, or names; not the user's longest
+    # name when the reply names nothing (the drafting gate refuses such an offer: `chat_held_0079.offer_unnamed`)
+    assert A.pending("I have no record of Hessdalen. Do you want me to look it up and see what I can find?",
+                     USER)["ask"] == "What is Hessdalen?"
+    assert A.pending("Do you want me to look it up and see what I can find?", USER) is None
     assert A.pending("Tu veux que je cherche des infos sur le festival Brumevent ?", "j'ai vu le festival Brumevent")["ask"] \
         == "C'est quoi le festival Brumevent ?"
     assert A.pending("That sounds lovely. What did you like most?", USER) is None

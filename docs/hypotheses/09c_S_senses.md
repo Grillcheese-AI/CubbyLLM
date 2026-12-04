@@ -419,3 +419,25 @@ the villages' share, otherwise as 5c (410 steps, the copy alone; 0 of 326 trunk 
 **0.9341** exact (132 wrong; 5c 0.9271, 146; run 5 before C 0.9456, 109). The space form reads things 0.845, names
 0.825, "nothing" 0.908 (5c: 0.845, 0.817, 0.910), and run 5's own villages are unchanged at 0.9526. Below the 0.94 that
 was set to keep it, so 5c stands: doubling the far facts' share recovers about a third of the cost, not all of it.
+
+**H-S13 — One spiking input for every sense: when every input is turned into current and fires the same neurons first,
+a readout of the spikes routes a turn at least as well as the hand-written router, the hormones act on the route
+through the neurons' threshold and time constant, and the spike record is what the later senses (the eye, frames) and
+the later learning (H-A16) plug into.** Source: Nick, 2026-12-04 ("EVERYTHING should go through the SNN Input first
+and make neurons fire"); grillcheese-alpha (1,000 LIF neurons driven by each prompt's embedding, read only by the
+display and the learner); cubemind's perception layer (fires on change, hormones as threshold and leak, spikes to
+block codes); the brain's own slot (`brain.py`, `BrainRoute.route`); order 0053's GIF neuron; Chopper (a keep or drop
+mark on every token in one pass, MIT, 2026) for the rule that a gate's output must be what goes on. Validate: order
+0097's read on 400 held turns: today's router, the spikes from the word code and from the trunk's state, and a dense
+control of each. Kill: the better spiking arm right on 12 or more turns fewer than today's router, or twice its chat
+turns sent to the lookup. A dense control that does as well is reported, not a kill. Status: **proposed
+(2026-12-04); order 0097.**
+
+*Stage 2 of H-S13, designed (2026-12-04; order 0097's stage 2, not open):* the eye and the ear on one timeline. The
+ear's current is the layers of a small sound-recognition network (low: how it sounds; high: what it is), after Park et
+al., arXiv 2306.11629 (the layered features are decoded from the auditory cortex far better than the Mel-spectrogram),
+with 0098's timed words beside it. To test, not assumed: the layers against the Mel-spectrogram as current, each
+against a control with no neurons, on naming held sounds.
+An arm of that stage (2026-12-04): the neurons on a 2D sheet with neighbours tuned alike (Al-Tahan et al., arXiv
+2509.24039: accuracy kept, fewer components, closer to the ECoG components), against the same neurons with no map.
+Stage 1 reports the record's component count (80% of the variance) beside its routing.

@@ -1,0 +1,127 @@
+"""eye_runner -- run in CubeMind's own Python, never imported by CubbyLLM (order 0096): CubeMind's scene analyzer
+(`cubemind.perception.scene.SceneAnalyzer`, as its `scripts/video_critique.py` builds it) on one local video file, its
+result written as JSON to the path given. `eye_client` starts it in a process of its own with a time limit.
+
+What it changes around the analyzer, none of it inside CubeMind:
+- the same file and settings give the same result: the analyzer draws unseeded noise into its spiking encoder's input
+  each frame (`np.random.default_rng()` in `SceneAnalyzer.analyze_video`, CubeMind commit 1bd3d06's
+  `cubemind/perception/scene.py`, line 238); here an unseeded `default_rng()` gets the seed `--seed` and a counter;
+- no GPU: grilly is kept from loading, so the analyzer's optional GPU paths fall back to numpy (the home card is shared);
+- no face: the analyzer's face module is archived in CubeMind (its optional import finds nothing) and `face` is set to
+  None here as well;
+- its progress prints go to stderr; stdout stays empty.
+
+The taste: `--taste <prefix>` loads CubeMind's taste files (`<prefix>_taste.npz` ...) when they exist, and `--save`
+writes them back after the watch (`SceneAnalyzer.save`). Without `--save` a watch leaves the taste as it found it.
+
+Wired: STANDALONE -- a subprocess script for `cubbyllm.bridges.eye_client`.
+"""
+from __future__ import annotations
+
+import argparse
+import contextlib
+import json
+import os
+import sys
+
+__wiring__ = "STANDALONE"
+
+
+def _seed_numpy(seed: int) -> None:
+    import numpy as np
+    orig, count = np.random.default_rng, [0]
+
+    def default_rng(s=None):
+        if s is None:
+            count[0] += 1
+            s = np.random.SeedSequence([seed, count[0]])
+        return orig(s)
+    np.random.default_rng = default_rng
+
+
+def auto_subsample(height: int, fps: float) -> int:
+    """A frame read every N, by size: CubeMind's per-frame grey conversion costs ~21 ms at 720p on the home machine
+    (order 0096's bench), so taller frames are read further apart. At 30 fps: every 3rd up to 480 lines (0.1 s apart),
+    5th up to 720 (0.17 s), 8th up to 1080 (0.27 s), 12th above; twice as far apart at 60 fps."""
+    base = 3 if height <= 480 else 5 if height <= 720 else 8 if height <= 1080 else 12
+    return base * max(1, round((fps or 30.0) / 30.0))
+
+
+def _fingerprint(segments, d_vsa: int) -> str:
+    """The watch's scenes bundled into one binary vector (a bit set where most scenes set it), for the nearest watch."""
+    import numpy as np
+    if not segments:
+        return ""
+    bits = np.stack([np.unpackbits(np.asarray(s.scene_vector, dtype=np.uint32).view(np.uint8)) for s in segments])
+    major = (bits.sum(0) * 2 > len(segments)).astype(np.uint8)
+    return np.packbits(major).tobytes().hex()[: d_vsa // 4]
+
+
+def watch(path: str, subsample: int, max_frames: int, seed: int, taste: str | None, save: bool,
+          cap_frames: int = 6000) -> dict:
+    sys.modules["grilly"] = None                         # no GPU: CubeMind's optional grilly import fails, numpy runs
+    _seed_numpy(seed)
+    import cv2
+    from cubemind.perception.scene import SceneAnalyzer
+    cap = cv2.VideoCapture(path)
+    fps = float(cap.get(cv2.CAP_PROP_FPS) or 0.0) if cap.isOpened() else 0.0
+    width, height = (int(cap.get(cv2.CAP_PROP_FRAME_WIDTH)), int(cap.get(cv2.CAP_PROP_FRAME_HEIGHT))) if fps else (0, 0)
+    total = int(cap.get(cv2.CAP_PROP_FRAME_COUNT) or 0) if fps else 0
+    cap.release()
+    if not fps:
+        return {"ok": False, "error": "could not decode"}
+    if subsample <= 0:                                   # by the frame's height: the analyzer's grey conversion is the cost
+        subsample = auto_subsample(height, fps)
+    if max_frames <= 0:                                  # the whole file, up to `cap_frames` (a frame read every `subsample`)
+        max_frames = max(1, min(cap_frames, -(-total // subsample)))
+    an = SceneAnalyzer(feature_dim=104, snn_neurons=256, d_vsa=2048, seed=seed)
+    an.face = None
+    if taste and os.path.exists(f"{taste}_taste.npz"):
+        an.load(taste)
+    prior = int(an.taste.total_scenes)
+    with contextlib.redirect_stdout(sys.stderr):
+        res = an.analyze_video(path, subsample=subsample, max_frames=max_frames)
+    segs = res.get("segments") or []
+    if not segs:
+        return {"ok": False, "error": "no frames"}
+    if save and taste:
+        an.save(taste)
+    rate = fps or 30.0
+    return {
+        "ok": True, "fps": round(fps, 3), "width": width, "height": height,
+        "duration_s": round(float(res["duration_s"]), 3), "frames_read": int(res["frames_processed"]),
+        "subsample": subsample, "max_frames": max_frames, "seed": seed,
+        "covered_s": round(min(float(res["duration_s"]), int(res["frames_processed"]) * subsample / rate), 3),
+        "segments": [{"start_s": round(s.start_frame / rate, 3), "end_s": round(s.end_frame / rate, 3),
+                      "reason": s.change_reason, "change": round(float(s.change_magnitude), 4),
+                      "valence": round(float(s.valence), 4), "arousal": round(float(s.arousal), 4),
+                      "emotion": s.dominant_emotion, "taste": round(float(s.taste_score), 4)} for s in segs],
+        "taste_score": round(float(res["taste_score"]), 4),
+        "neurochemistry": {k: round(float(v), 4) for k, v in sorted(res["neurochemistry"].items())
+                           if isinstance(v, (int, float))},
+        "taste_scenes_before": prior, "fingerprint": _fingerprint(segs, 2048),
+    }
+
+
+def main(argv=None) -> int:
+    ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
+    ap.add_argument("video")
+    ap.add_argument("out")
+    ap.add_argument("--subsample", type=int, default=0, help="0: by the frame's height (auto_subsample)")
+    ap.add_argument("--max-frames", type=int, default=0, help="0: the whole file, up to --cap-frames")
+    ap.add_argument("--cap-frames", type=int, default=6000)
+    ap.add_argument("--seed", type=int, default=42)
+    ap.add_argument("--taste", default=None)
+    ap.add_argument("--save", action="store_true")
+    a = ap.parse_args(argv)
+    try:
+        out = watch(a.video, a.subsample, a.max_frames, a.seed, a.taste, a.save, a.cap_frames)
+    except Exception as e:                               # the client says "could not watch", never a made-up record
+        out = {"ok": False, "error": f"{type(e).__name__}: {e}"[:300]}
+    with open(a.out, "w", encoding="utf-8") as fh:
+        json.dump(out, fh, sort_keys=True)
+    return 0 if out.get("ok") else 2
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

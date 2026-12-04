@@ -26,6 +26,7 @@ import sys
 from cubbyllm.emit import talk_format
 from validation.sft import chat_gate_0079 as G
 from validation.sft import chat_plans_0079 as P
+from validation.sft.chat_held_0079 import lengths, words  # noqa: F401  (the merge's length report)
 
 __wiring__ = "STANDALONE"
 
@@ -161,8 +162,9 @@ def kept_turns(c: dict) -> int:
 
 def _today(c: dict, k: int) -> str | None:
     """The checks added since the reply was drafted, run again at the merge (`chat_gate_0079.late`, the persona check
-    as it is today, check d's denial of 2026-12-03, `fact_kinds.denies`, and a checked fact disowned, `G.disowns`): a
-    failing reply is held out, its conversation kept."""
+    as it is today, check d's denial of 2026-12-03, `fact_kinds.denies`, a checked fact disowned, `G.disowns`, and an
+    offer whose subject the router cannot keep, `G.offer_unnamed`): a failing reply is held out, its conversation
+    kept."""
     from cubbyllm.speech import fact_kinds
     from validation.sft.chat_conv_0079 import persona_of
     from validation.sft.chat_persona_0079 import leak
@@ -171,7 +173,7 @@ def _today(c: dict, k: int) -> str | None:
     seen = t["facts"] + [x for u in prior for x in (u["user"], u["cubby"])] + [t["user"]]
     persona = None if plan.get("run") == "api" else leak(t["cubby"], seen, *persona_of(plan))   # agent sessions' only
     return (why or persona or fact_kinds.denies(t["cubby"], t["facts"])
-            or G.disowns(t["cubby"], facts_before(prior, t["facts"])))
+            or G.disowns(t["cubby"], facts_before(prior, t["facts"])) or G.offer_unnamed(t["cubby"], t["user"]))
 
 
 def rows(work: pathlib.Path, pairs: list | None = None):
@@ -250,13 +252,19 @@ def tally(work: pathlib.Path) -> dict:
             "batches": {b: {"turns": times[b], "first": first[b], "last": last[b]} for b in sorted(times)}}
 
 
-def merge(work: pathlib.Path, out: str, manifest: str, nick: str | None = None, weight: int = 3) -> str:
-    """The rows and pairs; with `nick`, Nick's train rows too, each `weight` times (`chat_nick_0079.for_merge`)."""
+def merge(work: pathlib.Path, out: str, manifest: str, nick: str | None = None, weight: int = 3,
+          max_words: int | None = None) -> str:
+    """The rows and pairs; with `nick`, Nick's train rows too, each `weight` times (`chat_nick_0079.for_merge`). With
+    `max_words` (Nick, 2026-12-03: the learning curve's rows, 35), only drafted rows of that many words or fewer; Nick's
+    rows all, at their weight. The length report is of every kept row, before the limit."""
     from validation.sft.chat_nick_0079 import for_merge
     pairs: list = []
     kept_rows = [r for r, _ in rows(work, pairs) if r is not None]
     mine = for_merge(nick, weight) if nick else []
-    kept_rows += mine
+    by_length = lengths(kept_rows + mine)
+    within = [r for r in kept_rows if not max_words or words(r["answer"]) <= max_words]
+    limit = {"max_words": max_words, "drafted_rows": len(kept_rows), "drafted_within": len(within)} if max_words else None
+    kept_rows = within + mine
     path = pathlib.Path(out) if out else work / "chat_0079_final_rows.jsonl"
     for p, items in ((path, kept_rows), (path.with_name(path.stem + "_pairs.jsonl"), pairs)):
         with open(p, "w", encoding="utf-8") as f:
@@ -269,8 +277,10 @@ def merge(work: pathlib.Path, out: str, manifest: str, nick: str | None = None, 
          "personas": "nvidia/Nemotron-Personas-USA and nvidia/Nemotron-Personas-France, CC BY 4.0; test personas "
                      "(uuid SHA-256 ending in 0) never drawn",
          "not_for_shipping": "Claude's output: never in an adapter that ships (redrafted before Cubby goes live)",
-         "checks": list(G.CHECKS) + list(G.LATE), **tally(work),
+         "checks": list(G.CHECKS) + list(G.LATE), **tally(work), "rows_by_length": by_length, "word_limit": limit,
+         "rows_written": len(kept_rows),
          "nick_rows": {"rows": len(mine) // max(1, weight), "weight": weight, "lines": len(mine)} if nick else None}
     if manifest:
         pathlib.Path(manifest).write_text(json.dumps(m, indent=1, ensure_ascii=False) + "\n", encoding="utf-8")
-    return json.dumps({k: m[k] for k in ("rows_kept", "conversations_started", "cut_by")}, ensure_ascii=False)
+    return json.dumps({k: m[k] for k in ("rows_kept", "conversations_started", "cut_by", "rows_by_length", "word_limit",
+                                         "rows_written")}, ensure_ascii=False)

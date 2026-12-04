@@ -164,7 +164,9 @@ class CubbyBrain(BrainRoute):
         cortex = route["cortex"]
 
         if cortex == "talk":                             # no facts at stake: the model speaks, hormones only
+            self._opinion_facts(user_text)               # 0079 (CB_OPINION_FACTS=1): "do you like the Hobbit?"
             rec = self.chat.turn(user_text, feedback, mediate=self.mediate_chat)
+            self.chat.turn_facts = None
             rec["kind"] = "chat"
         elif cortex == "help":
             line = self.help_line("fr" if re.search(r"\b(aide|que sais)", user_text, re.I) else lang)
@@ -217,6 +219,26 @@ class CubbyBrain(BrainRoute):
             except Exception as e:                       # a plugin must not kill the turn
                 rec.setdefault("plugin_errors", []).append(f"{getattr(obs, 'name', obs)}: {e}")
         return rec
+
+    def _opinion_facts(self, user_text: str) -> None:
+        """Order 0079 (``CB_OPINION_FACTS=1``, with ``CB_TALK_FORMAT=2``, whose prompt has Facts lines; Nick,
+        2026-12-03): an opinion asked about a named subject also asks the brain's ask loop about the subject, never the
+        web (its fallbacks are set aside for the call), and the talk turn gets what it walked as its Facts lines
+        (`ask_opinion`; `ChatState.talk_context`, `CubbyChat._guard`). Off, or no loop: none, as before."""
+        from .emit import talk_format
+        from .reasoning import ask_opinion
+        self.chat.turn_facts = None
+        loop = getattr(self, "ask_loop", None)
+        subj = ask_opinion.subject(user_text) if ask_opinion.on() and talk_format.on() and loop is not None else None
+        if not subj:
+            return
+        saved, loop.fallbacks = getattr(loop, "fallbacks", []), []
+        try:
+            got = loop.ask(ask_opinion.question(subj, ask_opinion.lang_of(user_text)))
+        finally:
+            loop.fallbacks = saved
+        self.chat.turn_facts = ask_opinion.facts(got) or None
+        self.trace("opinion facts", subject=subj, facts=len(self.chat.turn_facts or []))
 
     def _keep_facts(self, task: dict, rec: dict) -> None:
         """Under the talk seat's second shape (``CB_TALK_FORMAT=2``, order 0079, test40's 00530), the facts a spoken

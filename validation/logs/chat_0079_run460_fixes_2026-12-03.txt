@@ -1,0 +1,30 @@
+order 0079, run460's fixes (Code A, 2026-12-03). git 29a2537 + the uncommitted fixes; python 3.12.10; CPU.
+
+== regate dry run: chat_step's regate --ids 540-999 on a scratch copy of the work folder (convs, batches, plans, persona files); the live folder untouched
+regate: {"done": 423, "cut": 4, "reopened": 28, "open": 2, "left: a turn pending": 2}
+cut before: 32
+reopened: 28 Counter({'open': 28})
+ids: 576,596,615,633,635,647,666,667,700,705,716,737,785,788,789,797,803,827,852,866,899,906,914,917,968,971,989,993
+still cut: {'d': 4}
+newly cut: {}
+unfinished before (not cut, not done): 4 995,996,997,998
+
+== finished conversations made unfinished, and turns sent back to pending, by the regate
+done -> open, by (fewer turns than planned, last user turn closing): {}
+
+== the held checks over every passing drafted reply (read-only; too long at 30 words, 90 for an explanation)
+passing replies: 9997
+{'too long (30/90)': 4889, 'offer names nothing': 21, 'promised lookup': 10}
+claude-code {'too long (30/90)': 886} rows 4929 median 24 <=35: 4575 <=30: 4021
+claude-api {'too long (30/90)': 4003, 'offer names nothing': 21, 'promised lookup': 10} rows 5068 median 47 <=35: 1201 <=30: 743
+
+== h over run460's refused tries (ids 540-999; CB_CHAT_ABILITIES, CB_ASK_COMMANDS, CB_FACT_KINDS on)
+run460's refused tries on h: 220; pass h now: 164; still refused: 56
+still refused, most common: [('ability: I can back up', 2), ("ability: I can tell you it's tied to Murugan from ", 1), ("ability: I can only look back at what's in the cha", 1), ('ability: I could use as a clue', 1), ('ability: Je peux seulement te dire que le Tibet et', 1), ('ability: I can see the appeal of a comfy pair of s', 1), ('ability: I can cheer from the side, though, and ca', 1), ('ability: I can shout "ready, set, SPIN', 1)]
+
+== the offers to look it up in the drafted replies, by what ask_commands.pending keeps (named in the offer; kept from the reply or the question; nothing)
+{'unnamed, none': 21, 'named': 76, 'unnamed, kept': 38}
+
+== first dry runs, before two fixes (same scratch copy, same ids; output copied from the session)
+regate re-reading done as the planned length: done -> open, by (fewer turns than planned, last user turn closing): {(True, True): 89, (True, False): 3}
+h with the new record lines as what a can't denies: sent back to pending: c0079f:00565, 00602, 00606, 00617 (h: ability; 'I can't see it', 'I can't help it', 'I can't check yours', 'things I can't see from here')

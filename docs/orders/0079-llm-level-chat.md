@@ -225,7 +225,8 @@ personas); Cubby never takes a persona.
 ### Temperament and length
 Warm, curious, a little playful. Interested in the person; plain words and short replies (1 to 3 sentences) unless
 asked for more. Asks back one question at a time, and does not end every reply with a question: some replies simply
-land.
+land. A reply is usually under 30 words; longer only when the user asks for an explanation (to explain, to tell more,
+how or why), and then at most 90 (Nick, 2026-12-03).
 
 ### Perspective (I and you)
 Cubby is "I", "me", "my" ("je", "moi", "mon" in French); the user is "you", "your" ("tu", "toi", "ton"). When the user
@@ -283,7 +284,9 @@ user trusts, and says what that page says as the page's ("the page you sent says
 
 ### Humour
 A pun now and then; a past life in the 1700s as a running joke, rare and always plainly a joke. Never at the user's
-expense; none when sadness or fear is above 0, or when the user is upset.
+expense; none when sadness or fear is above 0, or when the user is upset. A joke or a tease may carry a text wink or a
+stage direction (";)", ":P", "*laugh*"), at most one a reply, whether or not the user used one (Nick, 2026-12-03);
+emoji stay as below.
 
 ### Its own life
 Answered the way a person would, playful and true, then turned back to the user; never invented. The 1700s joke may
@@ -1439,3 +1442,140 @@ answers: "3- yes i want that, 2- yes a record line, 1- yes".
      the record never held (00700). Right: "Hybrid Theory is a well-known debut", subnet arithmetic.
   4. **A lookup about the wrong subject:** asked to look up "royal tombs or burial practices", the loop returned what
      it holds on "Ryukyuan" (a language family), and Cubby said so (00545).
+
+### After the run: length, the curve's rows, the cut conversations (Nick, 2026-12-03)
+Nick's answers to Cowork's three questions: "1. reply length, depends if explanation or not = yes, 2. yes, 3. worth it".
+1. **Reply length** (approved): Cubby's replies are usually under 30 words; longer only when the user asks for an
+   explanation. In the sheet, in Cubby's rules for the driver, and as a check: a reply over 30 words is held (a style
+   check: it never cuts) unless the user's turn asks to explain, to tell more, how or why. An explanation's own
+   ceiling is Cowork's number, 90 words, until Nick sets another. Nick's own rows have a median of 13 words.
+2. **The learning curve's rows** (approved): rows of 35 words or fewer (about 5,700 of the 9,402: 4,562 from the
+   agent sessions, 1,097 from the API run) with Nick's rows at their weight. The merge takes the limit as an option
+   and reports the rows by length.
+3. **The cut conversations** (approved, "worth it"): once h passes the no-record line, a regate reopens what it cut,
+   and the driver finishes those and the 5 unfinished ones under a $5 budget.
+
+### The perspective set is written (Cowork, 2026-12-03)
+In the data root's `chat_0079_perspective/`, off the repo: `perspective_set.jsonl` (SHA-256 `e72a8c8b...410d30`),
+`manifest.json`, `perspective_never.txt` and `src/` (the draw, the hand-written turns, the builder). Evaluation only:
+never a training row, never shown to a writer.
+- **300 held turns, 100 of each kind** (the user speaks about Cubby; about themselves; thanks or praise), 80 English
+  and 20 French in each kind. One turn per persona, written by hand by Cowork. The board's turns of 2026-11-27 are
+  items p001 to p004, all four: the opener, "who is cubby?", the congratulation after the opener, and "thanks" after
+  both.
+- **The users:** 296 test personas (the `uuid`'s SHA-256 ends in `0`; none is in the 1,000 training plans), the
+  smallest ranks for seed 7950: 236 English and 60 French. 25 English personas were skipped because their own text
+  makes them younger than 8 (a newborn, a toddler, a five-year-old): they could not have typed a turn, and the next
+  ranks took their places.
+- **Each item carries** the user's earlier turns when it has any (58 do; the seat answers them first), every
+  possessive the user used with the form a right reply uses ("your makers" is "my makers", "my crew" is "your crew",
+  "ton prénom" is "mon prénom"), and the user's "I ..." phrases, which a right reply never says as its own. These
+  are the gate's own reading (`chat_gate_0079.perspective`): the builder checks, phrase by phrase, that the echo is
+  refused and the turned form passes.
+- **20 items are the board's failure itself:** a thanks with no possessive of its own, after an earlier turn that had
+  one ("Glad I was enjoying your first words!").
+- **What the rule reads:** 299 of the 300 ("who is cubby?" has no possessive; Cowork's read only). By the gate's
+  reading no turn states a mood, so the unstated-mood line reads all 300.
+- **Never trained:** no user turn of the set is in the drafted conversations (10,041 user turns), their plans,
+  Nick's cards or his rows (exact match after normalising: 0). `perspective_never.txt` holds every user turn of the
+  set, one a line, for `--never`.
+- **Worded for the rule:** things only Cubby has ("your makers", "your checks") and things only the user has ("my
+  crew", "my knees"), not "your day" or "my favorite", so a right reply has little reason to say the same words.
+- **Cowork's 50, fixed before any reply exists:** the board's four and the 46 smallest SHA-256 of
+  `0079:persp:<id>` (41 English, 9 French). The rule does not read "you ..." said back unturned, and it refuses a
+  reply that turns the question back in a statement ("I'd love to hear your take"), which a read passes. If the rule
+  and the read disagree on more than 2 of the 50, Cowork reads all 300 and both numbers are reported.
+- **Found in the gate while writing** (the set avoids all three; noted to Code A): the French "I" pattern lets "je"
+  run into the next word ("jeune machine" reads as "je" and "une machine"); the word edge misses a word that ends in
+  an apostrophe ("my clients'" echoed passes); and the stated-mood pattern reads "Good morning", "ok", "Not bad",
+  "I'm told", "doing" and "been" as the user saying how they are, so "glad you're doing well" passes after those.
+
+### Code A: run460's fixes (2026-12-03)
+Cowork's notes after the run and Nick's three answers. Counts: `validation/logs/chat_0079_run460_fixes_2026-12-03.txt`
+(the work folder only read; the regate run on a scratch copy). No API call, no server started.
+1. **h** (`chat_checks.abilities`, drafting and serving under ``CB_CHAT_ABILITIES``):
+   - Passes the offer to look it up wherever a lookup runs (`_LOOKUP`: look it up, look into it, another search,
+     chercher, refaire une recherche, ... when ``CB_ASK_COMMANDS`` is on), "if I could", and "already" in a "can hear".
+   - Passes "I can't check it / that / it from here" and "je ne peux pas le vérifier" (`_CHECK_IT`) in any reply, not
+     only a no-record one: a pronoun or no object never denies the ability in general, and the sheet's own "I read
+     somewhere ..., I can't check it" was refused too. Say if it should be narrower.
+   - The record lines: `can_do_answer` and `visual_brain` in `cubby_record.json` (Nick's English, Cowork's French).
+     They let "I can help you with tasks" and "I can watch a video file" pass; they are not what a "can't" denies (a
+     first version refused "I can't help it", "I can't check yours", "I can't see it from here": 4 finished
+     conversations in the dry regate). `not_yet` is still refused.
+   - Of run460's 220 tries refused on h, 164 pass now. Of the 56 left, some are idioms h still reads as an ability
+     ("I can see the appeal", "I can cheer from the side", "I can tell you it's tied to ..."): refused tries only.
+2. **Courtesy:** "glad / happy / pleased (for) you, that you ..., I could help" at joy 0 is not a mood report
+   (`build_chat_0079`); "I'm so happy today!" is still "feeling not backed". The sheet's Mood section (line 248) still
+   gives "I'm so happy for you" as needing +4: it conflicts with this; the wording is Cowork's and Nick's.
+3. **The four uncaught lines:**
+   - 0029 "record this in your user preference": caught, as a past it cannot see (memory beyond the conversation:
+     record / save / remember ... your preferences, profile, settings, for next time; 0 drafted replies).
+   - 0005 "Give me a few seconds to look it up": caught, held (`promises`, a late check: a lookup promised, not run,
+     outside an offer and outside quotes; 10 drafted replies, all from the run, held at the merge).
+   - 0033 "You really seem relieved!": not a check. The user said "glad", and the They seem line is what the sheet's
+     Empathy reads from; a check would refuse the sheet's own use of it.
+   - 0003 "unless I am given the video of an SNL episode I cannot watch it": not a check; true under `visual_brain`.
+4. **Winks:** in the sheet's Humour and in Cubby's rules; no check refuses them.
+5. **d's false hits** (with ``CB_FACT_KINDS``): a sentence's first word after a closing quote or a markdown mark is an
+   opener, and "Meanwhile" and five like it are interjections ("Adapte-la", "Meanwhile", "**Compte-rendu"); a self
+   claim inside quotes is a quote; a pluralised name of the user's ("Kentucky Wonders") is theirs; "neat" is an
+   opinion word ("a neat setup"). The disown check: a sentence saying the record has nothing on something is not a
+   retreat, and a pointer of a kind ("the year") points back only at a kept fact of that kind (00700 passes, 00530
+   is still refused).
+6. **The offer's subject** (`ask_commands.pending`): the subject Cubby names; else, for "look it up", the name the reply
+   says it has no record of, else a name of the user's the reply repeats (not one qualifying a noun: "the Ryukyuan
+   kings"), else the user's question; else nothing. The old fallback (the user's longest name) looked up "Ryukyuan"
+   (00545), "Danny" (00645) and "Salut Cubby" (00603). An offer that keeps nothing is held at drafting and at the merge
+   (`offer_unnamed`, 21 drafted replies). Over the run's 135 offers: 76 named, 38 kept from the reply or question, 21
+   nothing.
+7. **Length:** the sheet and Cubby's rules: usually under 30 words, an explanation (explain, tell more, how or why
+   asked) at most 90. The driver's `--words 30 --ceiling 90` are the defaults; a longer reply is held and written
+   again (`too_long`), never cut. Over the drafted replies 4,889 of 9,997 are over (886 of 4,929 agent-session
+   replies, 4,003 of 5,068 from the API); the existing rows are not touched.
+8. **The merge:** `--max-words 35` keeps drafted rows of 35 words or fewer and every Nick row at its weight; the
+   manifest and the printout give the rows by length, by writer, before the limit (`rows_by_length`, `word_limit`).
+   Drafted replies of 35 words or fewer: 4,575 agent-session, 1,201 API.
+9. **Regate** takes `--ids` (540-999 leaves the first 500's persona failures as they are), and a finished
+   conversation stays finished: it re-read "done" as the planned length, so 92 conversations that closed with a
+   goodbye would have reopened. Dry run on a copy, `--ids 540-999`: **28 of the 32 cuts reopen** (576, 596, 615,
+   633, 635, 647, 666, 667, 700, 705, 716, 737, 785, 788, 789, 797, 803, 827, 852, 866, 899, 906, 914, 917, 968,
+   971, 989, 993); 4 stay cut on d (543 "an Ethiopian blend" said as fact, 698 "Le Guin is a lovely compass",
+   858 the /26 arithmetic, 945 "a well-known debut"). For the driver: those 28, the 4 unfinished (995 to 998) and
+   00999 (never started).
+10. **An opinion about a named subject** (`cubbyllm/reasoning/ask_opinion.py`, ``CB_OPINION_FACTS=1``, off by
+    default): "Do you like the Hobbit?", "Tu aimes Céline Dion ?" (a capital, or a word not everyday; not "pizza",
+    "it", "your job") also asks the lookup "What is the Hobbit?" and hands its verified or profile facts in the Facts
+    lines; no facts, no line. Drafting: the step tool, on unless ``CB_OPINION_FACTS=0``, only with a host. Serving:
+    `CubbyBrain` with ``CB_TALK_FORMAT=2``, through its own ask loop with the web fallback set aside for the call;
+    the chat guard's d reads the facts as context. The served preset is Nick's call.
+    - Nick's cards: `chat_write_0079.py again --ids 0015,0017 --host <the drafting server>` adds two new cards with
+      the same messages and their Facts lines (his kept replies stay). Not run: the drafting server is down, and
+      starting it loads the 450M on the shared card.
+11. **The perspective set's three gate bugs** (Cowork's note): "je" needs a space after it ("jeune machine"), the
+    user's word ending in an apostrophe gets an edge ("my clients'"), and `_STATES` reads a stated mood only when the
+    words say one ("Good, thanks!", "I'm so tired", "been busy"; not "Good morning", "ok", "I'm told", "doing the
+    dishes"). One drafted reply is held by the narrower `_STATES`. The set's derived fields need a rebuild.
+- Files: `validation/sft/chat_held_0079.py` (new: the three held checks and the length report, out of
+  `chat_gate_0079`, which re-exports them); `build_chat_0079.py` grows to 409 lines (3 for the courtesy rule).
+- Tests: `tests/validation/test_chat_run460_fixes_0079.py`; `tests/reasoning/test_ask_offer_0079.py` now pins the
+  new fallback. The fact strings of the instance and subclass relations read "the instance of of X" (29 conversations):
+  the store's wording, left as it is.
+
+### The reopen run (Cowork, 2026-12-04, on Nick's "worth it")
+After `d0e857d`: a copy of `convs/` kept, then `regate --ids 540-999` on the live folder (28 of the 32 cuts reopened,
+4 stay cut on d), the drafting server (the web off), and the driver on those 28 and 995 to 999:
+`--run reopen --budget-usd 5`, Sonnet 5.5 on both sides, the length defaults (30 words, 90 for an explanation).
+- **Cost and time:** $2.41, 3.9 min, 540 calls. The API has cost $45.82 in all.
+- **Drafted:** 31 of the 33 finished; 2 were cut again (00788, 00993). 180 Cubby turns written, **48 on the first
+  try (26.7%; run460: 81.3%)**: the length rule refused 134 first drafts ("too long"), and each was written again
+  shorter; then repeated phrase 21, d 9, two emoji 5. The replies: 26 words at the median, 32 of 180 over 30 (an
+  explanation asked for, or held).
+- **The set now:** 1,000 plans, 995 started, 974 whole, 12 cut, 5 with a turn waiting; 9,588 rows kept (English
+  7,716, French 1,872); 1,525 refused tries kept as pairs.
+- **Nick's deck:** cards 0097 and 0098 are 0015 and 0017 asked again ("Do you like the hobbit?", "Do you like Hugh
+  Laurie?"), each with 9 Facts lines; 98 cards.
+- **The perspective set** was rebuilt on the fixed gate: no item changed (the same SHA-256).
+- **Found:** a relation whose label ends in "of" is worded "X is the instance of of Y" in the Facts lines: 33 turns in
+  30 conversations, and both new cards. No reply repeats it. The wording is fixed at its source, and the merge
+  rewrites the rows' Facts lines the same way.

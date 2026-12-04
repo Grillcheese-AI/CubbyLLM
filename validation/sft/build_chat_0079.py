@@ -126,6 +126,7 @@ _FEEL = {"glad": ("joy", 1), "content": ("joy", 1), "calm": ("joy", 0), "happy":
 FEEL = re.compile(r"\b(?:i(?:'m| am| feel| felt)|je (?:suis|me sens))\s+(?P<mod>so |really |a bit |a little |very |kind of |"
                   r"pretty |quite |tellement |vraiment |un peu |très )?(?P<w>" + "|".join(sorted(_FEEL, key=len, reverse=True))
                   + r")\b", re.I)
+_COURTESY = re.compile(r"\s+(?:that\s+|for\s+|pour\s+|que\s+|qu['’])?(?:you|toi|vous|tu|on|I\s+(?:could|can)\s+help)\b", re.I)
 
 
 class Body(ChatState):
@@ -226,6 +227,8 @@ def gate(reply: str, user_text: str, context: list[str], sc: dict, asked_about_c
         if m.group("w").lower() == "afraid" and re.match(r"\s*(?:[.,!?]|$|not\b|so\b|I\b|we\b|it\b|there\b)", reply[m.end():]):
             continue                                                     # "No pet for me, I'm afraid": regret
         petal, need = _FEEL[m.group("w").lower()]
+        if petal == "joy" and re.match(_COURTESY, reply[m.end():]):   # "I'm very glad you are!": a courtesy (run460)
+            continue
         if m.group("mod") and m.group("mod").strip().lower() in ("a bit", "a little", "un peu", "kind of"):
             need = min(need, 1)
         if sc[petal] < need:

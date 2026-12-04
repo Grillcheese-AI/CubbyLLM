@@ -1,5 +1,5 @@
 """serve_post -- every POST route of the stand-in server (split out of serve_api.py, order 0030): the board's
-plugin actions, /ask/feedback, /turn, /ask, /pac/say; with CB_API_ROLES=1, /turn's roles and sessions and /rules/
+plugin actions, /ask/feedback, /turn, /ask, /pac/say, /watch (order 0096, CB_EYE=1); with CB_API_ROLES=1, /turn's roles and sessions and /rules/
 (`cubby_serve/rule_api.py`, order 0067). `handle_post(h, brain)` runs on the request handler `h`.
 
 Wired: WIRED (cubby_serve.api's handler).
@@ -44,6 +44,15 @@ def handle_post(h, brain) -> None:
         except Exception as e:
             h._send(500, {"error": str(e)[:300]})
         return
+    if h.path == "/watch":                    # order 0096 (CB_EYE=1): a video file from the owner, watched beside the chat
+        from cubby_serve import watch
+        n = int(h.headers.get("Content-Length", 0) or 0)
+        try:
+            body = json.loads(h.rfile.read(n) or b"{}") if n else {}
+        except ValueError:
+            body = {}
+        h._send(*watch.post(h, brain, body if isinstance(body, dict) else {}))
+        return
     from cubby_serve import rule_api
     roles = rule_api.on() and (h.path == "/turn" or h.path.startswith("/rules/"))   # order 0067 (CB_API_ROLES=1)
     if h.path not in ("/turn", "/ask", "/pac/say") and not roles:
@@ -87,6 +96,11 @@ def handle_post(h, brain) -> None:
                 from cubby_serve.plugins import on_question
                 on_question(brain, text, rec)
             h._send(200, _json_safe(rec if h._who() == "audit" else for_user(rec)))   # sources stay internal
+            return
+        from cubby_serve import watch                  # order 0096 (CB_EYE=1): "watch <file>" starts a watch
+        said = watch.chat_turn(h, brain, text) if h.path == "/turn" else None
+        if said is not None:
+            h._send(200, _json_safe(said))
             return
         if req.get("use_ask") and hasattr(brain, "route"):   # unified board chat: casual -> CubbyChat, facts -> AskLoop
             rec = _board_turn(h, brain, text, req)

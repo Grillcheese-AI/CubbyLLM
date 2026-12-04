@@ -12,6 +12,7 @@ or the user's next message, typed, takes the card a turn further. Saved after ev
     python validation/sft/chat_write_0079.py cards [--host http://127.0.0.1:8775] [--scale 1] [--never FILE ...]
     python validation/sft/chat_write_0079.py write [--host http://127.0.0.1:8775]
     python validation/sft/chat_write_0079.py status | report
+    python validation/sft/chat_write_0079.py again --ids 0015,0017 --host http://127.0.0.1:8775   (new cards, with facts)
 
 In a card: type the reply, or `/skip`, `/edit <the user's message>`, `/seems <GoEmotions label>`, `/keep` (after a
 refusal), `/help`, `/quit`. The cards and rows stay in the work folder (`--work`, default the data root's
@@ -80,6 +81,27 @@ def card_text(c: dict, n: int, total: int, deck: list[dict]) -> str:
                                               + (" (the sheet's line)" if t.get("cubby_from") else ""))]
     return "\n".join([head, *talk, f"User: {c['pending']['user']}", *S.lines(c["pending"]),
                       f"({k['replies']} written, {k['kept_over_a_check']} kept over a check, {k['skipped']} skipped)"])
+
+
+def again(deck: list[dict], ids: str, host: str | None) -> list[str]:
+    """Cards asked again as new cards (Cowork, 2026-12-03: Nick's 0015 and 0017, opinions he answered with facts from
+    memory, go back to him with the Facts lines the opinion lookup now hands over, `ask_opinion`): the card's first
+    message, its label, kind and held flag (the same message is never in both splits), a new id; his kept replies stay
+    as they are. Once each: a card already asked again is skipped."""
+    if not host:
+        raise Stop("again needs the drafting server (--host): the new cards carry its Facts lines")
+    n, made = max(int(c["id"].split(":")[-1]) for c in deck), []
+    for want in (x.strip().zfill(4) for x in ids.split(",") if x.strip()):
+        src = next((c for c in deck if c["id"].endswith(":" + want)), None)
+        if src is None or not src["turns"] or any(c.get("again_of") == src["id"] for c in deck):
+            continue
+        first, n = src["turns"][0], n + 1
+        c = {"id": f"n0079:{n:04d}", "lang": src["lang"], "kind": src["kind"], "source": src["source"],
+             "held": src["held"], "turns": [], "pending": None, "done": False, "skipped": False, "again_of": src["id"]}
+        c["pending"] = K.pending(c, first["user"], first.get("seems", "neutral"), S.resolve(first["user"], host))
+        deck.append(c)
+        made.append(f"{c['id']} (again of {src['id']}: {len(c['pending']['facts'])} facts)")
+    return made
 
 
 def reread(c: dict, text: str, seems: str, host: str | None) -> None:
@@ -180,7 +202,8 @@ def main(argv=None, ask=input, say=print) -> int:
     if hasattr(sys.stdout, "reconfigure"):
         sys.stdout.reconfigure(encoding="utf-8", errors="replace")
     ap = argparse.ArgumentParser(description=__doc__.split("\n\n")[0])
-    ap.add_argument("cmd", choices=["cards", "write", "status", "report"])
+    ap.add_argument("cmd", choices=["cards", "write", "status", "report", "again"])
+    ap.add_argument("--ids", help="again: the cards to ask again as new cards (as 0015,0017)")
     ap.add_argument("--work", default=os.environ.get("CUBBY_CHAT_0079_NICK") or str(data_dir("chat_0079_nick")))
     ap.add_argument("--host", default=os.environ.get("CUBBY_HOST"))
     ap.add_argument("--scale", type=float, default=1.0, help="cards: each kind's quota times this")
@@ -199,6 +222,10 @@ def main(argv=None, ask=input, say=print) -> int:
             out = K.build(work / "cards.json", a, K.never_from(a.never, a.ground, a.gen3), say)
         elif a.cmd == "write":
             out = Session(work, a.host, ask, say).run()
+        elif a.cmd == "again":
+            s = Session(work, a.host, ask, say)
+            out = {"new cards": again(s.deck, a.ids or "", a.host)}
+            s.save()
         else:
             deck = _read(work / "cards.json", [])
             out = {**K.tally(deck), **counts(deck)}

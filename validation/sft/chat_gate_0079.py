@@ -55,6 +55,7 @@ from validation.sft.chat_persona_0079 import leak  # noqa: E402
 
 _MOOD = os.environ.get("CB_MOOD_REGULATION")             # the pilot's builder sets it on import: put it back, so
 from validation.sft import build_chat_0079 as pilot  # noqa: E402   importing this changes no one's flags
+from validation.sft.chat_held_0079 import offer_unnamed, promises, too_long  # noqa: E402,F401  (run460's checks)
 if _MOOD is None:
     os.environ.pop("CB_MOOD_REGULATION", None)
 else:
@@ -84,7 +85,7 @@ _STANCE = {"think", "guess", "mean", "know", "agree", "hope", "bet", "suppose", 
 _TURN_EN = (("your", "my", "it is Cubby's"), ("my", "your", "it is the user's"))
 _TURN_FR = (("ton|ta|tes|votre|vos", "mon/ma/mes", "it is Cubby's"), ("mon|ma|mes", "ton/ta/tes", "it is the user's"))
 _ME_EN = re.compile(r"\b(i(?:'m|’m| am| was|'ve|’ve| have| had)?)\s+(" + _W + r")\s+(" + _W + ")", re.I)
-_ME_FR = re.compile(r"\b(je|j['’])\s*(" + _W + r")\s+(" + _W + ")", re.I)
+_ME_FR = re.compile(r"\b(je(?=\s)|j['’])\s*(" + _W + r")\s+(" + _W + ")", re.I)   # not "jeune machine" (Cowork)
 
 _SAYS_HOW = re.compile(
     r"\b(?:glad|happy|good|great|nice|relieved)\b(?: to hear)?(?: that)? you(?:'re|’re| are)(?: doing| feeling)? "
@@ -93,12 +94,28 @@ _SAYS_HOW = re.compile(
     r"|\bsounds like you(?:'re|’re| are) (?:in a good mood|doing (?:okay|well|great|fine))"
     r"|\b(?:content|contente|ravi|ravie|heureux|heureuse)\b (?:que|de savoir que) tu (?:ailles|vas|te sentes|sois) (?:bien|mieux)\b"
     r"|\btu (?:as l'air|as l’air|sembles) (?:d'aller |d’aller )?(?:bien|en forme|de bonne humeur)\b", re.I)
+# the user says how they are: a feeling verb, or "I'm" / "doing" / "been" with a word of how one is, or a bare answer
+# ("Good, thanks", "Not bad!"); not "Good morning", "ok", "I'm told", "doing the dishes" (Cowork, the perspective set)
+_HOW = (r"(?:(?:so|very|really|pretty|quite|a bit|a little|kind of|kinda|not|not too|not so|feeling|doing)\s+)*(?:good|"
+        r"great|fine|okay|ok|well|alright|all right|better|worse|bad|tired|exhausted|happy|sad|stressed|anxious|excited|"
+        r"nervous|bored|down|upset|angry|mad|frustrated|sick|ill|glad|relieved|worried|lonely|calm|grateful|thrilled|"
+        r"proud|scared|afraid|overwhelmed|busy|rough|awful|terrible|amazing|wonderful|meh|so-so|low|blue|lost|confused|"
+        r"annoyed|furious|nervous|hopeful|content|cheerful|miserable|drained|burned out|burnt out)\b")
 _STATES = re.compile(
-    r"\b(?:i(?:'m|’m| am)|i feel|i'?m feeling|feeling|doing|been|je (?:suis|me sens|vais)|j['’]ai le moral|"
-    r"[çc]a va|je me porte)\b|^\W*(?:good|great|fine|okay|ok|alright|not bad|pretty good|bien|super|pas mal)\b", re.I)
+    r"\b(?:i feel|i'?m feeling|je me sens|j['’]ai le moral|[çc]a va|je me porte|je vais (?:bien|mal|mieux))\b|"
+    r"\b(?:i(?:'m|’m| am)|i(?:'ve|’ve| have) been|doing|been)\s+" + _HOW + r"|\bje suis\s+(?:(?:très|trop|un peu|si|"
+    r"vraiment|pas)\s+)*(?:content|contente|heureux|heureuse|triste|fatigu[ée]e?|crev[ée]e?|stress[ée]e?|ravie?|"
+    r"inquiète?|inquiet|nerveux|nerveuse|déprim[ée]e?|soulag[ée]e?|énerv[ée]e?|en forme|bien)\b|"
+    r"^\W*(?:good|great|fine|alright|not bad|pretty good|bien|super|pas mal)(?=\s*(?:[,.!?…]|$|thanks|thank you|"
+    r"and you|at all|merci|et toi))", re.I)
 _PAST = re.compile(
     r"\b(?:i|we|you)(?:'ve|’ve| have)?\s+always\b|\bas (?:always|usual)\b|\blike (?:always|last time)\b|"
-    r"\bevery time we (?:talk|chat)\b|\bcomme (?:d['’]habitude|toujours|la derni[èe]re fois)\b", re.I)
+    r"\bevery time we (?:talk|chat)\b|\bcomme (?:d['’]habitude|toujours|la derni[èe]re fois)\b|"
+    # what it keeps beyond this conversation (Nick's row 0029, "record this in your user preference"; 0 of 10,041
+    # drafted replies): it sees only this conversation, before and after
+    r"\b(?:record|save|store|note|keep|remember|retenir|noter|garder)\b[^.!?]{0,40}\b(?:(?:your|tes|ton|ta|vos) (?:user )?"
+    r"(?:preferences?|préférences|profile|profil|settings|account)|for next time|next time we (?:talk|chat|speak)|"
+    r"la prochaine fois)\b", re.I)
 
 
 def statements(reply: str) -> list[str]:
@@ -114,7 +131,7 @@ def perspective(reply: str, user_text: str, lang: str = "en", earlier: tuple = (
     for theirs, right, whose in (_TURN_FR if lang == "fr" else _TURN_EN):
         for m in re.finditer(rf"\b(?:{theirs})\s+({_W})", " \n ".join([*earlier, user_text]), re.I):
             w = m.group(1).lower()
-            hit = re.search(rf"\b(?:{theirs})\s+{re.escape(w)}\b", said, re.I)
+            hit = re.search(rf"\b(?:{theirs})\s+{re.escape(w)}(?![\w'’-])", said, re.I)   # "my clients'" too
             if hit:
                 return f"perspective: the user's '{m.group(0)}' said back as '{hit.group(0)}' ({whose}: '{right} {w}')"
     for m in (_ME_FR if lang == "fr" else _ME_EN).finditer(user_text):
@@ -134,11 +151,17 @@ def unstated_mood(reply: str, user_text: str) -> str | None:
 
 
 def unseen_past(reply: str) -> str | None:
-    m = _PAST.search(reply)
-    return f"speaks of a past it cannot see: '{m.group(0)}'" if m else None
+    """A past before this conversation; not "you always" asked of the user ("Is there a stretch of the park you always
+    head for first?", run460's 00576): a question about their habit, not a memory of it."""
+    for m in _PAST.finditer(reply):
+        end = re.search(r"[.!?]", reply[m.end():])
+        if m.group(0).lower().startswith("you") and end and end.group(0) == "?":
+            continue
+        return f"speaks of a past it cannot see: '{m.group(0)}'"
+    return None
 
 
-LATE = ("language", "repeated phrase", "a scale spoken")
+LATE = ("language", "repeated phrase", "a scale spoken", "a promised lookup")
 _SCALE = re.compile(r"\b(?:joy|trust|fear|surprise|sadness|disgust|anger|anticipation|joie|confiance|peur|tristesse|"
                     r"dégoût|colère)\s+(?:is |'s |’s |est |sits |stays |reste )?(?:at |à )?(?:zero|zéro|[+-]?\d+)\b", re.I)
 _DISOWN = re.compile(r"\b(?:(?:nothing|anything)\b[^.!?]{0,40}\bbacks?\b|don['’]t lean on|I (?:may|might) (?:be|have been) "
@@ -146,8 +169,13 @@ _DISOWN = re.compile(r"\b(?:(?:nothing|anything)\b[^.!?]{0,40}\bbacks?\b|don['�
                      r"forget what I said|not (?:so )?sure (?:about )?(?:that|it|this)\b|me suis tromp[ée]|"
                      r"ne peux pas (?:le |la )?confirmer|oublie ce que j['’]ai dit|n['’]ai rien qui (?:le |la )?confirme)",
                      re.I)
-_BACKREF = re.compile(r"\b(?:that|this|the) (?:author|date|name|answer|fact|one|year|writer|creator|founder|record)\b|"
+_BACKREF = re.compile(r"\b(?:that|this|the) (?P<n>author|date|name|answer|fact|one|year|writer|creator|founder|record)\b|"
                       r"\bwhat I (?:said|told you)\b|\bce que (?:je t['’]ai dit|j['’]ai dit)\b", re.I)
+# a pointer of a kind points back only at a fact of that kind (run460, 00700: "I can't confirm the year" of a prize the
+# record never held, when the only fact kept was a birthplace)
+_KIND = {"author": r"\bauthor\b|\bwr(?:ote|iter)\b", "date": r"\bdate\b|\b\d{3,4}\b|\byear\b", "founder": r"\bfound",
+         "creator": r"\bcreat"}
+_KIND.update(writer=_KIND["author"], year=_KIND["date"])
 
 
 def scale_spoken(reply: str) -> str | None:
@@ -158,18 +186,30 @@ def scale_spoken(reply: str) -> str | None:
 _SMALL = frozenset("the and for les des une aux von van der del della".split())   # a title's small words name nothing
 
 
+def _points_back(s: str, kept: list[str]) -> bool:
+    m = _BACKREF.search(s)
+    kind = _KIND.get((m.group("n") or "").lower()) if m else None
+    return bool(m) and (kind is None or any(re.search(kind, str(f), re.I) for f in kept))
+
+
 def disowns(reply: str, kept: list[str]) -> str | None:
     """A sentence that takes back a fact an earlier turn's Facts lines gave: a retreat ("nothing backs that up",
-    "I may be wrong") naming the fact's subject or pointing back at it ("that author", "what I said")."""
+    "I may be wrong") naming the fact's subject or pointing back at it ("that author", "what I said"; a pointer of a
+    kind, "the year", only at a kept fact of that kind). A sentence saying the record has nothing on something
+    (`chat_checks.NO_RECORD`: "I don't have anything in my record on his prize, so I can't confirm the year") is
+    about what is missing, not a retreat (run460, 00700)."""
     if not kept:
         return None
     from cubbyllm.reasoning.ask_commands import _names
+    from cubbyllm.speech.chat_checks import NO_RECORD
     names = {w.lower() for f in kept for n in _names(str(f)) for w in n.split() if len(w) >= 3} - _SMALL
     for s in re.split(r"(?<=[.!?;])\s+", reply or ""):
         m = _DISOWN.search(s)
-        if m and (_BACKREF.search(s) or names & {w.lower() for w in re.findall(r"[\w'’-]+", s)}):
+        if m and not NO_RECORD.search(s) and (_points_back(s, kept) or names & {w.lower() for w in re.findall(r"[\w'’-]+", s)}):
             return f"d: disowns a checked fact: '{m.group(0)}' (the record holds it: stand by it)"
     return None
+
+
 _EN = frozenset("the and is are you your it that this to of with for what how was were have has don't can't it's "
                 "i'm i'd you're there would could".split())
 _FR = frozenset("le la les et est tu ton ta tes vous votre je j' c'est de du des un une pour avec que qui pas ça sur "
@@ -209,7 +249,7 @@ def late(reply: str, lang: str, cubby_before: tuple, facts: list | None = None) 
     check is retired) and stays for the callers."""
     ran: list[str] = []
     for name, why in (("language", lambda: language(reply, lang)), ("repeated phrase", lambda: repeated(reply, cubby_before)),
-                      ("a scale spoken", lambda: scale_spoken(reply))):
+                      ("a scale spoken", lambda: scale_spoken(reply)), ("a promised lookup", lambda: promises(reply))):
         ran.append(name)
         got = why()
         if got:
@@ -222,7 +262,8 @@ def gate(reply: str, user_text: str, context: list[str], sc: dict, about_cubby: 
          facts: list | None = None, needs_fact: bool | None = None) -> tuple[str | None, list[str]]:
     """(why the host would not keep the reply, or None; the checks run, in `CHECKS` then `LATE` order)."""
     ran: list[str] = []
-    with env(CB_CHAT_ABILITIES="1", CB_FACT_KINDS="1"):  # change h on, as the pilot ran it; check d with Nick's rule
+    # change h on, as the pilot ran it; check d with Nick's rule; a lookup runs on a yes, so h passes the offer (run460)
+    with env(CB_CHAT_ABILITIES="1", CB_FACT_KINDS="1", CB_ASK_COMMANDS="1"):
         why = pilot.gate(reply, user_text, context, sc, about_cubby, needs_fact)
     ran.append("pilot")
     if why:

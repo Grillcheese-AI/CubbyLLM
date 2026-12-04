@@ -11,11 +11,14 @@ router says whether the turn needs facts, and the served ask loop answers it), a
     python validation/sft/chat_step_0079.py show <id>
     python validation/sft/chat_step_0079.py turn <id> --seems <GoEmotions label> [--strength s] [--text T]  (or stdin)
     python validation/sft/chat_step_0079.py reply <id> [--text T]                                         (or stdin)
-    python validation/sft/chat_step_0079.py status | regate | close | merge [--out rows.jsonl] [--manifest log.json]
+    python validation/sft/chat_step_0079.py status | regate [--ids 540-999] | close
+    python validation/sft/chat_step_0079.py merge [--out rows.jsonl] [--manifest log.json] [--max-words 35]
                                              [--nick-rows nick_rows.jsonl --nick-weight 3]
     python validation/sft/chat_step_0079.py more --n 500 --personas-en F --personas-fr F --topical F  (then reseed)
 
 The API driver (`chat_driver_0079.py`, 2026-12-03) runs the same steps in process (`pend`, `chat_conv_0079.cmd_reply`).
+An opinion asked about a named subject ("Do you like the Hobbit?") also gets the subject's facts from the host when
+there is one (`ask_opinion`; Nick, 2026-12-03; ``CB_OPINION_FACTS=0`` turns it off here).
 
 The work folder (`--work`, default the data root's ``chat_0079_final/``) holds the plans, the batches, one file a
 conversation and the rows: all off the repo. Facts need the server with ``--ask`` (``--host`` or ``CUBBY_HOST``) and
@@ -79,14 +82,33 @@ def resolve(text: str, host: str | None, kept: dict | None = None) -> dict:
     (`fact_kinds.record_kind`), and a record that holds otherwise hands over its facts under the line
     `fact_kinds.OTHERWISE` (Nick: only such a record lets Cubby disagree)."""
     from cubbyllm.brain_route import BrainRoute
-    from cubbyllm.reasoning import ask_commands
+    from cubbyllm.reasoning import ask_commands, ask_opinion
     with G.env(CB_ASK_SELF="1", CB_ASK_COMMANDS="1", CB_FACT_KINDS="1"):  # routed as serving will with the rows' flags
         need, why = BrainRoute().needs_facts(text, kept)
         asked = ask_commands.answer_to(kept, text) or ask_commands.restate(text)   # "do you know who X is" -> "Who is X?"
     if not need:
-        return {"route": why, "needs_facts": False, "facts": [], "ask": None}
+        subj = ask_opinion.subject(text) if os.environ.get("CB_OPINION_FACTS", "1") == "1" else None
+        if not (subj and host):                        # an opinion's facts are a bonus: no host, the view alone
+            return {"route": why, "needs_facts": False, "facts": [], "ask": None}
+        q = ask_opinion.question(subj, ask_opinion.lang_of(text))
+        rec = _ask(host, q)                            # Nick, 2026-12-03: "Do you like the Hobbit?" gets its facts
+        return {"route": OPINION, "needs_facts": False, "facts": ask_opinion.facts(rec),
+                "ask": {"id": rec.get("id"), "asked": q, "verified": bool(rec.get("verified")),
+                        "reason": rec.get("reason"), "clarify": bool(rec.get("clarify")), "record": handed(rec)[1]}}
     if not host:
         raise Stop("this turn needs the host's facts: start the server with --ask and give --host (or CUBBY_HOST)")
+    rec = _ask(host, asked)
+    facts, kind = handed(rec)
+    return {"route": why, "needs_facts": True, "facts": facts,
+            "ask": {"id": rec.get("id"), "asked": asked, "verified": bool(rec.get("verified")), "reason": rec.get("reason"),
+                    "clarify": bool(rec.get("clarify")), "record": kind}}
+
+
+OPINION = "an opinion about a named subject"
+
+
+def _ask(host: str, asked: str) -> dict:
+    """The served ask loop's record for a question (the audit token from the environment or its file; never printed)."""
     import urllib.request
     from cubbyllm.speech.audience import configured_token
     tok = configured_token()
@@ -95,10 +117,7 @@ def resolve(text: str, host: str | None, kept: dict | None = None) -> dict:
     rec = json.loads(urllib.request.urlopen(req, timeout=600).read().decode("utf-8"))
     if rec.get("verified") and "trace" not in rec:
         raise Stop("the host answered with the user's view (no walked facts): set CUBBY_AUDIT_TOKEN for the tool")
-    facts, kind = handed(rec)
-    return {"route": why, "needs_facts": True, "facts": facts,
-            "ask": {"id": rec.get("id"), "asked": asked, "verified": bool(rec.get("verified")), "reason": rec.get("reason"),
-                    "clarify": bool(rec.get("clarify")), "record": kind}}
+    return rec
 
 
 def handed(rec: dict) -> tuple[list[str], str]:
@@ -195,8 +214,9 @@ NONE = {"none": " (the lookup found no record of it)", "contested": " (the recor
 
 def lines(pending: dict) -> list[str]:
     """The Mood, Shade, They seem and Facts lines of a pending turn, as the drafting writer reads them; with no facts
-    after a lookup, why (2026-12-03: no record, two answers, or a namesake, which Cubby words differently)."""
-    why = NONE.get((pending.get("ask") or {}).get("record") or "", "")
+    after a lookup, why (2026-12-03: no record, two answers, or a namesake, which Cubby words differently); not after an
+    opinion's lookup, whose facts are a bonus (serving shows no Facts line then)."""
+    why = NONE.get((pending.get("ask") or {}).get("record") or "", "") if pending.get("route") != OPINION else ""
     return [mood.line(pending["mood"]), "Shade: " + (", ".join(pending["shade"]) or "none"), "They seem: " + pending["seems"],
             "Facts:" + ("" if pending["facts"] else " none for this turn" + why)] + [f"- {f}" for f in pending["facts"]]
 
@@ -234,6 +254,8 @@ def main(argv=None) -> int:
     ap.add_argument("--manifest", default="")
     ap.add_argument("--nick-rows", help="merge: Nick's rows (chat_write_0079), tagged and weighted")
     ap.add_argument("--nick-weight", type=int, default=3)
+    ap.add_argument("--max-words", type=int, help="merge: drafted rows of this many words or fewer (the curve's: 35)")
+    ap.add_argument("--ids", help="regate: only these conversations (as 540-999; the driver's form)")
     from validation.sft import chat_batches_0079 as B
     from validation.sft import chat_rows_0079 as R
     R.plan_args(ap)
@@ -247,8 +269,9 @@ def main(argv=None) -> int:
         out = {"plans": lambda: R.cmd_plans(WORK, a), "sheet": lambda: R.sheet(ORDER),
                "brief": lambda: R.brief(WORK, a.id, a.host), "start": lambda: cmd_start(a.id, a.model or "", a.session),
                "show": lambda: cmd_show(a.id), "turn": lambda: cmd_turn(a.id, a.seems, a.strength, text, a.host),
-               "reply": lambda: cmd_reply(a.id, text), "status": cmd_status, "regate": cmd_regate,
-               "merge": lambda: R.merge(WORK, a.out, a.manifest, a.nick_rows, a.nick_weight),
+               "reply": lambda: cmd_reply(a.id, text), "status": cmd_status,
+               "regate": lambda: cmd_regate(C.id_range(a.ids) if a.ids else None),
+               "merge": lambda: R.merge(WORK, a.out, a.manifest, a.nick_rows, a.nick_weight, a.max_words),
                "reseed": lambda: B.cmd_reseed(WORK, a.host, a.max_asks, a.seed, a.gen3 or str(data_dir("gen3_free_text.jsonl"))),
                "rebatch": lambda: B.cmd_rebatch(WORK, a.batch_size, a.sessions, a.host),
                "relength": lambda: C.cmd_relength(a.seed), "close": C.cmd_close,
