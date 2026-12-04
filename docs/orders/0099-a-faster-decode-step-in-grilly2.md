@@ -86,6 +86,29 @@ then together. The candidates are questions for the profile, not instructions:
 - Training speed.
 - The lookups' own time: 0092.
 
+## Part A, read: the three changes stand, in this order (Cowork, 2026-12-04)
+Code B's profile (`6864fb8`, the Report's Part A): a step is the host's recording and then the card's work, one after
+the other. At 1 row, 32.0 ms is 11.4 of host and 20.6 of waiting on the card; at 4 rows, 44.9 is 10.3 and 34.6. Each
+of the order's five questions has its answer there.
+- **1. The linears' kernel up to 4 rows: first.** From 3 rows grilly2 leaves `g2-gemv` for the tiled kernel, about
+  twice as slow at these shapes: that is the whole jump between 2 and 3 rows (+12 ms of card). An option that picks
+  the kernel by rows and shape, its default today's 2 rows, with the table that justifies it. Estimate: about 33 ms
+  at 4 rows. Measured alone first: on its own it takes a capped reply's four drafts from 2.9 s to about 2.1 s.
+- **2. The host's recording off the card's path: second.** The card idles while the host records 1,810 commands
+  (about 11 ms), and the host waits while the card works. Either way the profile names (a submit that does not
+  wait, or a step recorded once and replayed): take the simpler one that hides the host's time, and say why.
+- **3. The adapter's dispatches: third, as a fused low-rank path.** The talk LoRA adds 724 dispatches a step (+4.7
+  ms of card, +4.9 ms of host). In scope: the base product and the low-rank product in one kernel or one batched
+  dispatch, a generic grilly2 option for any LoRA layer. The summation order may change; the order's token test
+  decides (the same greedy tokens on the fixed set; more than 1 differing step in 1,000 and it stays off).
+  **Out of scope: merging the adapter into the weights.** Two seats share one base in the card's memory, and a
+  merged copy a seat (about 2.3 GB each) is a serving design of its own: a note for Nick.
+- **Not built:** anything on the read-back (0.15 ms).
+- **Each alone, then together,** as Acceptance asks. The gate stays 23 ms at 4 rows and the kill 36 ms; Code B's
+  estimate with all three is about 20 ms.
+- **0071's 22 ms is answered:** it was the base without an adapter, 22.2 ms today. Nothing in grilly2 got slower.
+- **For grilly2's `docs/profile.md`:** the `TOP_OF_PIPE` finding is read on this card and driver only; say so.
+
 ## Report
 <!-- Claude Code fills this in, then sets status: review -->
 ### Part A: the profile (2026-12-04, Code B; B and C wait for Cowork's read)
