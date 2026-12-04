@@ -82,6 +82,19 @@ def read(path: pathlib.Path) -> tuple[dict, list[dict]] | None:
     return lines[0]["head"], lines[1:]
 
 
+def same_sample(which: str, items: str | None) -> dict:
+    """lfm scored a seeded sample on the CPU (BLiMP whole would take ~31 h): every arm on lfm's ids alone."""
+    from exp_0095_b2 import rows_path
+    ids = {r["id"] for r in read(rows_path(which, items, "lfm"))[1]}
+    out = {}
+    for arm in ("base", "talk", "lfm"):
+        got = read(rows_path(which, items, arm))
+        if got:
+            rs = [r for r in got[1] if r["id"] in ids]
+            out[arm] = dict(summary(rs), ci95=boot([r["right"] for r in rs]))
+    return out
+
+
 def report(items: str | None, out: str | None = None) -> dict:
     from exp_0095_b2 import rows_path
     rep = {"order": "0095", "date": datetime.date.today().isoformat(), "sets": {}}
@@ -97,6 +110,8 @@ def report(items: str | None, out: str | None = None) -> dict:
             part.update(book_parts(rows) if which == "b2" else blimp_parts(rows))
             rep["sets"].setdefault(which, {})[arm] = part
     for which, arms in rep["sets"].items():
+        if "lfm" in arms and any(a in arms and arms[a]["overall"]["n"] > arms["lfm"]["overall"]["n"] for a in ("base", "talk")):
+            arms["same_sample"] = same_sample(which, items)
         if "base" in arms and "talk" in arms:
             b, t = arms["base"]["overall"], arms["talk"]["overall"]
             half = (b["ci95"][1] - b["ci95"][0]) / 2

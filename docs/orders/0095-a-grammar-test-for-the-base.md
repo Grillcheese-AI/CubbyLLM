@@ -1,5 +1,5 @@
 # 0095 - A B2 grammar and vocabulary test for the base and the talk seat, scored with no generation
-status: in progress (Code B, 2026-12-03; the parser while the card is busy; the read waits for the card)
+status: review (Code B, 2026-12-04; the read done: base 87.1% on the book, 80.3% on BLiMP; the regression line set)
 written: 2026-12-03 by Cowork · approved: 2026-12-03 by Nick ("yes") · hypothesis: H-E5 (the 450M base), H-E6 (the talk seat)
 
 ## Why
@@ -70,10 +70,87 @@ Today the seats' English is judged by reading samples. This gives a number per g
 
 ## Report
 <!-- Claude Code fills this in, then sets status: review -->
-- **Commits:**
-- **Files:**
-- **Tests:**
-- **Measured:**
-- **Not verified here:**
-- **Found on the way:**
-- **Questions:**
+- **Commits:** `5d93429` (in progress), `4c3d069` (the parser and its items), `1c15989` (the scorer, its numbers,
+  BLiMP's fetch, the held-out list, the trained-on search), `048d62a` (step 5's result; a closing quote kept), and
+  this one (the read, the same-sample line, this Report).
+- **Files:** `validation/builders/b2_book.py` (the book's exercises and key, line by line), `b2_items.py` (the three
+  scoreable kinds; the other option's extent by rule), `build_b2_test.py` (the items and the hand sample beside the
+  source, off-repo, in `_b2_test/`; the counts in the log), `fetch_blimp.py`, `held_out.py`;
+  `validation/exp_0095_b2.py` (the read: arms base, talk, lfm), `exp_0095_stats.py` (its numbers; every arm also on
+  lfm's ids when lfm scored a sample), `exp_0095_trained_on.py` (step 5).
+- **Tests:** `tests/validation/test_b2_test.py` (5, on a made-up book: the join and a review's numbering, the items
+  built and dropped, the extent rule and its refusals, a passage, the held-out list by name and by bytes);
+  `tests/validation/test_exp_0095_b2.py` (3: a sentence's score and the strict-max rule with ties wrong, the report's
+  flags, regression line and same-sample line, the token-run search across a chunk's end). The whole suite: 2,431 passed,
+  51 skipped, 1 failed (`test_chat_driver_0079`: no `anthropic` module on this machine; not this order's).
+- **The parser's counts** ([log](../../validation/logs/build_b2_test_2026-12-03.json); the book's SHA-256 there):
+  44 sections (28 units, 14 reviews, 2 progress tests); 339 exercises (the key's 339); 3,063 numbered items and
+  passage gaps, 2,365 joined to the key. **Scoreable: 806**: four options 514, circle the correct word 243 (one item a
+  slash or a chain: 236 with 2 options, 6 with 3, 1 with 4), word box 49 (a box of 7 to 12). **Dropped: 81**, never
+  guessed: the other option's extent unclear by rule 47 (a bare key against "auxiliary + verb form", a two-word
+  phrase against one word: "is leaving / leaves", "would / used to"), both options keyed right 10, a gap the
+  conversion lost 3 (the order's "Ian a shower" among them), several gaps 3, no options 2, the key not at the slash 4,
+  slashes and key differ 2, the key not in the box 1, no key 5. **Not scored** (rewrites, matching, open gaps, a box
+  word's form to change, error hunts): by task, in the log. Against Cowork's estimate (about 490 / 360 / 100): the
+  four-option count is met; "circle" is lower because 63 circle exercises are error hunts (the extra or the incorrect
+  word); "box" is lower because 16 of the 24 box exercises ask for a box word's form changed, and the order scores
+  the box as the set.
+- **The hand sample:** 30 items (seeded), `_b2_test/hand_sample.md`. Read by me first, four faults fixed before it
+  went to Cowork (a passage title joined in, a box word not capitalized at a sentence's start, "no word" taken
+  literally, no split after a closing quote; a fifth, a dropped option taking the sentence's `,'` with it). **Cowork's
+  count: 30 of 30** (each sentence found in the book, each key looked up on its own): the kill line (under 28) is not
+  hit.
+- **Task lines with stray words** (Cowork's note 2): 6 of the 339 exercises' task lines took words from the page
+  (a word list printed beside the task, or a passage's first words): Units 4 B, 8 B, 14 B and 18 B (circle), 7 H
+  (four options), 26 H (not scored). None is a box exercise, and none can become one: a line joins the task only
+  while the exercise has no box and no body yet, and the box is read from its own "•" lines. The items' sentences
+  come from the items, so the stray words reach no scored sentence. (A count by eye of the task lines that do not
+  end as a sentence: 27; the other 21 are the instruction itself wrapping onto its second line.)
+- **Step 5, trained on?** The manifests: the book entered the corpus pipeline (manifest key 5998, moved to the
+  books' language domain), and both its copies were quarantined on 2026-07-30 as failed extractions, before the
+  re-tokenization the pinned cache comes from; a third copy in kbtxt was dropped as a duplicate. The tokens: 20 runs
+  of 12 tokens from the book, searched exactly in the pinned cache's books and kbtxt shards: **0 of 20 in both**; a
+  control book of the same folder: 19 of 20 in books ([log](../../validation/logs/exp_0095_trained_on_2026-12-03.json)).
+  The 450M's base caches are subsets of these shards. And the book prints its sentences with gaps and the answers
+  apart, so a filled sentence was never in it either way.
+- **Step 6, kept a test:** `validation/builders/held_out.py` lists the book by name ("Destination B2", "_b2_test")
+  and by its two copies' SHA-256; `--sources` scans a corpus's globs: the pretraining sources' 55 globs hold neither
+  copy. The pipeline outside the repo excludes by keeping files out of its globs, and the book's copies are out.
+- **BLiMP:** 67 files, 4.0 MB, 67,000 pairs (CC BY 4.0), fetched into the datasets folder (`_files.json` keeps the
+  hashes).
+- **Measured, the read once** ([log](../../validation/logs/exp_0095_b2_2026-12-04.json); summed log-probability of
+  each option's sentence, the keyed one right only if strictly above every other; per-token score beside it). Base
+  and talk on grilly2 (the card, alone: the book 33 s and 37 s, BLiMP about 1,100 s an arm in 7 parts); lfm
+  (LiquidAI's LFM2.5-2.6B base, the reference row) on the CPU, 6 threads.
+
+  | | the book: all (n 806, chance 31.6%) | four (514, 25%) | circle (243, 49.5%) | box (49, 11.3%) | BLiMP (67,000 pairs, 50%) | BLiMP, lfm's 1,340 |
+  |---|---|---|---|---|---|---|
+  | base | **87.1%** [84.7, 89.3] | 87.2% | 88.9% | 77.6% | **80.3%** [80.0, 80.6] | 80.4% [78.3, 82.4] |
+  | talk | **86.6%** [84.2, 88.8] | 87.7% | 87.7% | 69.4% | **80.3%** [80.0, 80.6] | 79.7% [77.5, 81.7] |
+  | lfm | **84.6%** [82.1, 87.1] | 83.7% | 89.3% | 71.4% | — | 74.4% [72.0, 76.8] |
+
+  - **The regression line:** the book, base 87.1% with a half-width of 2.3 points: an adapter's floor is **84.8%**;
+    talk's 86.6% holds. BLiMP: base 80.28%, half-width 0.29: floor **79.98%**; talk's 80.28% holds.
+  - **lfm on BLiMP is a sample:** all of BLiMP on the CPU would take about 31 h, so lfm scored 20 pairs a phenomenon
+    (seeded, 1,340 pairs, 2,359 s); the last column reads every arm on those ids. Its score below the 450M's is the
+    measurement, not a scoring fault: on 40 pairs of its two weakest phenomena, one sentence at a time and in batches
+    of 16 give the same scores (within 0.0002) and the same 12 right.
+  - **By BLiMP field (base / talk):** morphology 91.7 / 92.0%, syntax 76.4 / 75.8%, semantics 75.4 / 75.9%,
+    syntax_semantics 74.6 / 75.2%. The lowest phenomena, both arms, are below chance: principle_A_reconstruction
+    (base 23.4%, talk 35.5%), sentential_subject_island (24.6 / 27.9%), wh_vs_that_with_gap_long_distance
+    (34.4 / 40.5%), existential_there_quantifiers_2 (36.1 / 50.8%).
+  - **The box kind** (Cowork's note 1) is reported apart and kept out of the weak-area flags: the book's rule is one
+    word a gap over the whole exercise, so another box word can be English in a single gap ("What / Which
+    responsibility is it..."), and a sentence scored alone cannot see the rule. Its score is a floor.
+  - **Weak areas (a measurement, not a pass):** base: modals on two options (n 1, 0%), conditionals on two options
+    (n 4, 25%), future time on two options (n 4, 50%), questions on two options (n 9, 67%), Vocabulary: Food and
+    drink (n 10, 70%), Vocabulary: Work and business (n 7, 71%). Talk adds past time on four options (n 8, 50%) and
+    drops Work and business. Every flag rests on 1 to 10 items: listed for the next trunk or data order, not a
+    finding on its own. **The key is British usage** (Cowork's note 3: "make of car", "practise"): a distractor can
+    be good English elsewhere ("brand of car"), which weighs on the two vocabulary flags.
+- **Not verified here:** lfm's BLiMP beyond the sample; whether the per-token score (beside each number) or the sum
+  is the better primary for the box kind.
+- **Found on the way:** the base and the talk seat score the same on BLiMP to the pair count's last digit
+  (53,787 of 67,000 each), yet they disagree on 5,408 pairs; on the book talk loses 8 points on the box kind (n 49) and gains half a
+  point on four options.
+- **Questions:** none.

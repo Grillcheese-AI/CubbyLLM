@@ -55,6 +55,14 @@ def test_the_report_flags_weak_areas_and_draws_the_regression_line(tmp_path, mon
     assert [w["area"] for w in base["weak"]] == ["Grammar: tenses"]           # 50% < 60% on four options
     line = rep["sets"]["b2"]["regression_line"]
     assert line["floor"] == round(0.75 - (hi - lo) / 2, 4) and line["talk"] == 0.7 and line["talk_holds"]
+    assert "same_sample" not in rep["sets"]["b2"]
+    # lfm scored a sample (Unit 1 only): every arm is also read on lfm's ids alone
+    lfm = [{"head": {"arm": "lfm"}}] + [{"id": f"Unit 1/A/{i}", "section": "Unit 1", "area": "Grammar: tenses",
+                                         "kind": "four", "chance": 0.25, "right": True, "right_mean": True,
+                                         "margin": 1} for i in range(10)]
+    (tmp_path / "results_lfm.jsonl").write_text("\n".join(json.dumps(r) for r in lfm), encoding="utf-8")
+    same = S.report(str(items), out=str(tmp_path / "rep.json"))["sets"]["b2"]["same_sample"]
+    assert {a: (v["n"], v["acc"]) for a, v in same.items()} == {"base": (10, 0.5), "talk": (10, 0.4), "lfm": (10, 1.0)}
 
 
 def test_the_trained_on_search_counts_exact_token_runs_across_chunks(tmp_path):
