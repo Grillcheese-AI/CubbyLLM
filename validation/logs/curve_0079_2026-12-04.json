@@ -13,11 +13,11 @@
     "en": 1072,
     "fr": 279
    },
-   "train_rows": 83694,
+   "train_rows": 79471,
    "held_rows": 644,
-   "train_tokens": 10913243,
+   "train_tokens": 9716048,
    "file": "curve_Q.jsonl",
-   "bytes": 60449968
+   "bytes": 54411751
   },
   "H": {
    "conversations": 452,
@@ -28,11 +28,11 @@
     "en": 2022,
     "fr": 544
    },
-   "train_rows": 83422,
+   "train_rows": 79199,
    "held_rows": 644,
-   "train_tokens": 10829985,
+   "train_tokens": 9632790,
    "file": "curve_H.jsonl",
-   "bytes": 60015970
+   "bytes": 53977753
   },
   "A": {
    "conversations": 906,
@@ -43,17 +43,17 @@
     "en": 4097,
     "fr": 1086
    },
-   "train_rows": 83473,
+   "train_rows": 79250,
    "held_rows": 644,
-   "train_tokens": 10859503,
+   "train_tokens": 9662308,
    "file": "curve_A.jsonl",
-   "bytes": 60169426
+   "bytes": 54131209
   }
  },
  "shared": {
   "nick_lines": 156,
   "emotion_train": 38134,
-  "replay": 40000,
+  "replay": 35777,
   "replay_info": {
    "by_family": {
     "event_relation": 500,
@@ -67,11 +67,9 @@
     "profile": 1099,
     "passage_web": 1892,
     "story_gated": 855,
-    "chat": 3368,
     "hist_effect": 2524,
     "hist_absent": 2366,
     "fact_bind": 1262,
-    "story_open": 855,
     "fact_relation": 1262,
     "hist_fact": 631,
     "event_absent": 261,
@@ -100,6 +98,10 @@
     "voice_identity": 225,
     "voice_unconfirmed": 394,
     "voice_identity_facts": 116
+   },
+   "left_out_after_draw": {
+    "chat": 3368,
+    "story_open": 855
    },
    "held_by_family": {
     "absent": 8,
@@ -165,14 +167,14 @@
   "320": {
    "chat_0079": 3069,
    "passage_web": 1454,
-   "chat": 928,
-   "story_open": 836,
    "passage_web_absent": 391,
    "passage": 312,
    "story_gated": 67,
    "passage_absent": 10,
+   "story_open": 8,
    "hist_cause": 5,
    "hist_effect": 3,
+   "chat": 3,
    "hist_downstream": 1,
    "hist_part": 1,
    "chat_gated": 1

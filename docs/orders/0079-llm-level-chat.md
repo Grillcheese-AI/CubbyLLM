@@ -1789,3 +1789,32 @@ of `talk_v3a`'s own converted rows ... each family at its share"), made before a
   the time an arm now takes. The files of `8ad1d35` are not uploaded.
 - **Not decided here:** whether `talk_v3a`'s chat and story rows go into a mix that ships. That is Nick's call, with
   the two families' sources checked first.
+
+### Code A: the curve's files rebuilt without talk_v3a's chat and story rows (2026-12-04)
+After Cowork's review of `8ad1d35`. `curve_0079.replay` draws the 40,000 as before (seed 79, the same shares), then
+leaves out `chat` (3,368) and `story_open` (855): 35,777 replay rows. Checked on the files: each new file is the old
+one with exactly those 4,223 train rows removed, every other row byte for byte the same and in the same order; the
+644 held rows are unchanged (`chat` and `story_open` among them). The old files are in `_discard/8ad1d35/` beside them,
+and on Drive in `talk/curve_0079/_discard/8ad1d35/`.
+
+| arm | drafted lines | train rows | train tokens | file |
+|---|---|---|---|---|
+| Q | 5,404 | 79,471 | 9.72 M | 54.4 MB |
+| H | 5,132 | 79,199 | 9.63 M | 54.0 MB |
+| A | 5,183 | 79,250 | 9.66 M | 54.1 MB |
+
+The rows over 2,048 tokens are as before (one, in H and A). **The time one arm takes:** about 22 minutes at
+talk_v3a's 8,090 tokens a second (about 4,950 steps at batch 16, 20 minutes of training plus the held loss every 500
+steps), so about 1 h 30 for the four, plus the reads. Log: `validation/logs/curve_0079_2026-12-04.json` (rewritten).
+
+**The `voice_*` answers over 90 words:** 168 of the replay's 6,024 `voice_*` train rows (161 `voice_hello`, 7
+`voice_identity`); in all of talk_v3a, 1,013 of 38,196 (968 `voice_hello`, 43 `voice_identity`, 2
+`voice_identity_facts`).
+
+**`voice_social` answered in French under an English prompt:** counted by a word test (French and English function
+words and accents, the user's lines against the answer), so approximate. In the replay, 30 of 1,148 train rows have an
+English user line and a French answer, and 13 more a line that is in neither language ("re", "ciao", "bravo", "yo");
+32 more have a French answer under a short line the test cannot place (most are English: "howdy", "thx", "cheers").
+In all of talk_v3a's `voice_social`: 158 train and 8 held rows clearly against the rule. The pattern is the greeting
+and the goodbye: "Hello" answered "Salut toi !", "bye" answered "À bientôt !". The reverse (a French line answered in
+English) is 10 train rows. Nothing is changed for it here: the rows stay as drawn unless Cowork says otherwise.

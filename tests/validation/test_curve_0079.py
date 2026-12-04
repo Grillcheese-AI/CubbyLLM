@@ -33,6 +33,18 @@ def test_replay_quotas_keep_shares():
     assert sum(odd.values()) == 2 and odd == {"a": 1, "b": 1, "c": 0}
 
 
+def test_replay_leaves_out_after_the_draw(monkeypatch, tmp_path):
+    rows = [{"id": f"{f}-{i}", "family": f, "split": s, "prompt": "p", "answer": "a"}
+            for f, k in (("chat", 30), ("story_open", 10), ("relation", 60)) for i in range(k) for s in ("train", "held")]
+    path = tmp_path / "v3a.jsonl"
+    path.write_text("".join(__import__("json").dumps(r) + "\n" for r in rows), encoding="utf-8")
+    monkeypatch.setattr(C, "convert", lambda r: dict(r))
+    full, held, _ = C.replay(path, n=20, left_out=())
+    got, held2, info = C.replay(path, n=20)
+    assert got == [r for r in full if r["family"] == "relation"] and len(got) == 12     # the rest exactly as drawn
+    assert info["left_out_after_draw"] == {"chat": 6, "story_open": 2} and held2 == held  # held rows unchanged
+
+
 class Fake:
     def __init__(self):
         self.prompts = []

@@ -9,8 +9,8 @@ notebook and the reads", Cowork, 2026-12-04, on Nick's "go").
   ``0079:curve:<conversation id>`` (the row's id without ``chat-`` and the turn's number); Q the first quarter, H the
   first half, A all (floor). Q's drafted rows 4 times, H's twice, A's once (``copy`` 0..n-1).
 - **The same in every arm:** Nick's rows as the merge wrote them (3 times); the emotion read's rows without the
-  pilot's chat rows; 40,000 of talk_v3a's own rows by seed 79, each family at its share of the train rows (largest
-  remainder), all in the second shape (`talk_format2_0079.convert`; a row it cannot read back is left out, counted).
+  pilot's chat rows; 40,000 of talk_v3a's own rows drawn by seed 79, each family at its share of the train rows
+  (largest remainder), then its `chat` and `story_open` rows left out (Cowork's review), all in the second shape (`talk_format2_0079.convert`; a row it cannot read back is left out, counted).
 - **The held rows**, the same in every file: the 46 held conversations, the emotion read's held rows, and 8 of
   talk_v3a's held rows per family (seed 79), for the held loss by family. Drafted rows are family ``chat_0079`` and
   Nick's ``chat_0079_nick``, so they are told apart from talk_v3a's own ``chat``.
@@ -42,6 +42,9 @@ __wiring__ = "STANDALONE"
 
 ARMS = (("Q", 4, 4), ("H", 2, 2), ("A", 1, 1))      # (arm, share denominator, times shown)
 REPLAY, SEED, HELD_PER_FAMILY = 40_000, 79, 8
+# Cowork's review of 8ad1d35: talk_v3a's `chat` (another set's long assistant answers under `Cubby:`) and
+# `story_open` (story continuations, not grounding) leave the replay after the draw; no redraw, held rows unchanged.
+LEFT_OUT = ("chat", "story_open")
 LIMITS = (320, 2048)
 
 
@@ -77,8 +80,9 @@ def quotas(counts: dict[str, int], n: int) -> dict[str, int]:
     return got
 
 
-def replay(path, n: int = REPLAY, seed: int = SEED, held_per: int = HELD_PER_FAMILY):
-    """talk_v3a's rows in the second shape: n train rows at the families' shares, `held_per` held rows a family.
+def replay(path, n: int = REPLAY, seed: int = SEED, held_per: int = HELD_PER_FAMILY, left_out=LEFT_OUT):
+    """talk_v3a's rows in the second shape: n train rows drawn at the families' shares, `left_out` families then
+    dropped (the rest stays as drawn), `held_per` held rows a family (every family, the left-out ones too).
     talk_v3a's training kept all 254,231 of its train rows (--max-len 1024), so every converted one may be drawn."""
     train, held, left = collections.defaultdict(list), collections.defaultdict(list), collections.Counter()
     for r in read(path):
@@ -89,11 +93,14 @@ def replay(path, n: int = REPLAY, seed: int = SEED, held_per: int = HELD_PER_FAM
         (train if r["split"] == "train" else held)[r["family"]].append(c)
     q = quotas({f: len(v) for f, v in train.items()}, n)
     rng = random.Random(seed)
-    got = [dict(r, source_mix="talk_v3a replay") for f in sorted(q) for r in rng.sample(train[f], q[f])]
+    drawn = [dict(r, source_mix="talk_v3a replay") for f in sorted(q) for r in rng.sample(train[f], q[f])]
+    got = [r for r in drawn if r["family"] not in left_out]     # drawn first, so the rest is as it was drawn
     hrng = random.Random(seed + 1)
     hold = [dict(r, source_mix="talk_v3a replay") for f in sorted(held)
             for r in hrng.sample(held[f], min(held_per, len(held[f])))]
-    return got, hold, {"by_family": q, "held_by_family": {f: min(held_per, len(v)) for f, v in sorted(held.items())},
+    return got, hold, {"by_family": {f: k for f, k in q.items() if f not in left_out},
+                       "left_out_after_draw": {f: q.get(f, 0) for f in left_out},
+                       "held_by_family": {f: min(held_per, len(v)) for f, v in sorted(held.items())},
                        "left_out_unreadable": dict(left), "train_converted": sum(map(len, train.values()))}
 
 

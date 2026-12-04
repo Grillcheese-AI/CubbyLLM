@@ -34,10 +34,11 @@ conversations are enough for the go-live set; if it still climbs, more are draft
 **What this trains.** talk_v3a continued (`--init-adapter`), one pass each, batch 16, lr 2e-4, warmup 50, length
 limit 2,048 tokens, on `talk/curve_0079/curve_{Q,H,A}.jsonl` (`validation/sft/curve_0079.py`): the arm's drafted
 rows (Q 226 conversations x4, H 452 x2, A 906 x1) plus the same in every arm: Nick's rows x3, the emotion read's
-38,134 rows, 40,000 of talk_v3a's own rows; all in the second shape. A2 is A with seed 1.
+38,134 rows, talk_v3a's own rows (40,000 drawn, its `chat` and `story_open` then left out: 35,777); all in the
+second shape. A2 is A with seed 1.
 
 **Resumable by arm:** a finished arm has `DONE` and is skipped. The trainer does not resume inside an arm: after a
-disconnect, the arm in progress starts again (about 25 minutes).
+disconnect, the arm in progress starts again (about 22 minutes).
 
 **Not for shipping:** Claude wrote the drafted rows; every adapter here gets a `NOT_FOR_SHIPPING` note.
 """),
