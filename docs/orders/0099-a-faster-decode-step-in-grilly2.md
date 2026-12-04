@@ -1,11 +1,12 @@
 # 0099 — A faster decode step in grilly2: where a token's 31 ms go, then the part that is not arithmetic
-status: proposed
-written: 2026-12-04 by Cowork (Nick: "yes" to writing it) · approved: — · hypothesis: none (an engineering order)
+status: open (Code B; before 0097's stage 1)
+written: 2026-12-04 by Cowork (Nick: "yes" to writing it) · approved: 2026-12-04 by Nick ("speed work") · hypothesis: none (an engineering order)
 
 ## Why
 0092 measured the 450M's decode on the home card, with a seat's adapter (its Report, on agent-b until merged):
-- **A step takes 30.7 ms at batch 1 and about 45 ms at 3 or 4 rows.** 0071 read 22 ms a token at batch 1 on the same
-  card on 2026-11-12; nobody has said what changed.
+- **A step by rows** (Code B's read of 2026-12-04, `exp_0092_talksteps_2026-12-04.json`): 32.4 ms with 1 row, 33.7
+  with 2, 45.5 with 3, 45.1 with 4. A second row is nearly free and the cost jumps between 2 and 3. 0071 read 22 ms
+  a token at batch 1 on the same card on 2026-11-12; nobody has said what changed.
 - **Step 7's profile** (47 steps, each part wrapped on the live model): the MinGRU layers 14.9 ms (21 calls, 0.71 ms
   each), the read-back of the drawn id 8.8 ms, the attention layers 6.5 ms (11 calls), everything else under 0.5 ms.
   The 128,000-wide projection and the sampling return in 0.01 ms each: their work is queued and lands on the
@@ -34,7 +35,8 @@ batch 4, with the talk adapter, it answers:
    card's work;
 2. what the read-back's 8.8 ms holds: the projection, the sampling, the copy, the wait;
 3. what the step gains from batch 1 to batch 4 (30.7 to 45 ms), part by part;
-4. what changed since 0071's 22 ms a token.
+4. what changed since 0071's 22 ms a token;
+5. what happens between 2 and 3 rows, where the step jumps from 33.7 to 45.5 ms.
 The profile is reported before any change. Cowork reads it; the candidates below are then kept, dropped or replaced
 by what it shows.
 
@@ -62,7 +64,8 @@ then together. The candidates are questions for the profile, not instructions:
     saved). The options stay off and the Report says what bounds the step; the way to 1.5 s is then fewer drafts or a
     shorter cap, which is Nick's call.
   - **Between the two:** reported; an option that keeps the tokens may be turned on.
-- **0092's talk gate, read again** with `CB_TALK_CAP` and `CB_FAST_DECODE` on the same 10 held conversations.
+- **0092's talk gate, read again** with `CB_TALK_CAP` and `CB_FAST_DECODE` on the same 10 held conversations, with 4
+  drafts and with 2 (the passes through the sheet's checks beside the time: 2 drafts are a lever of their own).
   **Line:** at most 1.5 s at the median and 3 s at the 90th percentile.
 - **Memory and the suites:** the card's memory in use does not grow over 500 decodes; grilly2's suite and CubbyLLM's
   seat tests pass.
