@@ -1,5 +1,5 @@
 # 0096 - Cubby's eye: CubeMind's visual brain wired to the chat, in CubbyLLM's structure
-status: open (Code A, after 0079's open items)
+status: in progress (Code A, 2026-12-04)
 written: 2026-12-03 by Cowork · approved: 2026-12-03 by Nick ("we need to connect it, optimize it for the cubbyllm structure"; then "we will upgrade the visual brain later right now it will only be the wiring") · hypothesis: none yet (wiring; the claim is in Acceptance)
 
 ## Why
