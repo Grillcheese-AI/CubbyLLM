@@ -9,8 +9,12 @@ generated and no model judges.
 Arms: ``base`` (the export alone, ``base450m_cont``) and ``talk`` (the export with the served talk adapter, its
 LoRA pair copied in as the seats do); ``lfm``, the reference row: LiquidAI's LFM2.5-2.6B base (an open model, from
 the local Hugging Face cache only, never fetched here) on the CPU with torch, read the same way after its own
-start-of-text token.
+start-of-text token; ``hf`` (0095's addendum), any Hugging Face causal model by repository and revision, read as
+lfm is (``--repo --revision --label``; from the local cache only, so the fetch is a separate, approved step), its
+rows under its label, and its commit, weights' SHA-256 and parameter count in the rows' head.
 
+  <grilly2's python> validation/exp_0095_b2.py --run --set blimp --arm hf --repo EleutherAI/pythia-410m
+      --revision <commit> --label pythia410m_step4000 [--first 2000 | --per-phenomenon 200]
   <grilly2's python> validation/exp_0095_b2.py --run --set b2 --items <_b2_test/items.jsonl> --arm base
   <grilly2's python> validation/exp_0095_b2.py --run --set blimp --arm talk
   <python> validation/exp_0095_b2.py --report --items <_b2_test/items.jsonl>
@@ -106,37 +110,85 @@ def load(arm: str):
 
 def load_lfm(threads: int = 6):
     """LFM2.5-2.6B (the base, not a fine-tune) from the local cache, on the CPU; the same logprobs contract."""
+    return load_hf("LiquidAI/LFM2.5-2.6B", None, threads)[:4]
+
+
+def load_hf(name: str, revision: str | None, threads: int = 6):
+    """Any causal model from the local Hugging Face cache, on the CPU in fp32, read after its start-of-text token;
+    -> (logprobs, encode, start id, device, meta: commit, weights' SHA-256, parameters)."""
+    import hashlib
     import torch
+    from huggingface_hub import snapshot_download
     from transformers import AutoModelForCausalLM, AutoTokenizer
     torch.set_num_threads(threads)
-    name = "LiquidAI/LFM2.5-2.6B"
-    tk = AutoTokenizer.from_pretrained(name, local_files_only=True)
-    model = AutoModelForCausalLM.from_pretrained(name, local_files_only=True, dtype=torch.float32).eval()
+    kw = dict(local_files_only=True, revision=revision)
+    tk = AutoTokenizer.from_pretrained(name, **kw)
+    model = AutoModelForCausalLM.from_pretrained(name, dtype=torch.float32, **kw).eval()
+    snap = pathlib.Path(snapshot_download(name, **kw))
+    sha = {}
+    for f in sorted(snap.glob("*.safetensors")):
+        h = hashlib.sha256()
+        with open(f, "rb") as fh:
+            for block in iter(lambda: fh.read(1 << 24), b""):
+                h.update(block)
+        sha[f.name] = h.hexdigest()
+    start = tk.bos_token_id if tk.bos_token_id is not None else tk.eos_token_id
+    assert start is not None, f"{name}: no start-of-text token"
+    meta = {"repo": name, "revision": revision, "commit": snap.name, "sha256": sha,
+            "parameters": sum(p.numel() for p in model.parameters()), "start_token": start}
 
     def logprobs(x, y):
         with torch.no_grad():
             lp = torch.log_softmax(model(torch.from_numpy(x)).logits.float(), -1)
             return lp.gather(-1, torch.from_numpy(y).unsqueeze(-1))[..., 0].double().numpy()
-    return logprobs, (lambda s: tk.encode(s, add_special_tokens=False)), tk.bos_token_id, "cpu (torch)"
+    return logprobs, (lambda s: tk.encode(s, add_special_tokens=False)), start, "cpu (torch)", meta
+
+
+def sample(items: list[dict], per: int, seed: int = 95) -> list[dict]:
+    """`per` items a BLiMP phenomenon (area), seeded; the items' order kept."""
+    import random
+    by = {}
+    for it in items:
+        by.setdefault(it["area"], []).append(it["id"])
+    rng = random.Random(seed)
+    keep = {i for a in sorted(by) for i in rng.sample(by[a], min(per, len(by[a])))}
+    return [it for it in items if it["id"] in keep]
 
 
 def run(a) -> None:
     items = items_of(a.set, a.items)
+    if a.per_phenomenon:
+        items = sample(items, a.per_phenomenon)
     t = time.perf_counter()
-    logprobs, encode, sep, dev = load_lfm() if a.arm == "lfm" else load(a.arm)
+    meta, arm = {}, a.arm
+    if a.arm == "hf":
+        logprobs, encode, sep, dev, meta = load_hf(a.repo, a.revision)
+        arm = a.label
+    else:
+        logprobs, encode, sep, dev = load_lfm() if a.arm == "lfm" else load(a.arm)
     load_s = time.perf_counter() - t
+    sents = [s for it in items for s in it["sentences"]]
+    if a.first:                                          # a timing only: no rows written
+        t = time.perf_counter()
+        score(logprobs, encode, sents[:a.first], sep, a.batch)
+        took = time.perf_counter() - t
+        n = len(set(sents))
+        print(f"{arm}: {a.first} sentences in {took:.0f}s; all {n} would take {took / a.first * n / 3600:.1f} h",
+              flush=True)
+        return
     t = time.perf_counter()
-    scores = score(logprobs, encode, [s for it in items for s in it["sentences"]], sep, a.batch)
+    scores = score(logprobs, encode, sents, sep, a.batch)
     took = time.perf_counter() - t
-    path = rows_path(a.set, a.items, a.arm)
+    path = rows_path(a.set, a.items, arm)
     with path.open("w", encoding="utf-8") as f:
-        f.write(json.dumps({"head": {"set": a.set, "arm": a.arm, "device": dev, "load_s": round(load_s, 1),
+        f.write(json.dumps({"head": {"set": a.set, "arm": arm, "device": dev, "load_s": round(load_s, 1),
                                      "score_s": round(took, 1), "sentences": len(scores),
+                                     "per_phenomenon": a.per_phenomenon, "model": meta,
                                      "date": time.strftime("%Y-%m-%d")}}) + "\n")
         for it in items:
             f.write(json.dumps({k: it.get(k) for k in ("id", "section", "area", "field", "kind", "chance", "passage")}
                                | judge(it, scores)) + "\n")
-    print(f"{a.set}/{a.arm}: {len(items)} items, {len(scores)} sentences, {took:.0f}s -> {path}", flush=True)
+    print(f"{a.set}/{arm}: {len(items)} items, {len(scores)} sentences, {took:.0f}s -> {path}", flush=True)
 
 
 def main() -> None:
@@ -145,7 +197,12 @@ def main() -> None:
     ap.add_argument("--report", action="store_true")
     ap.add_argument("--set", choices=["b2", "blimp"], default="b2")
     ap.add_argument("--items", default=None, help="the book's items.jsonl (b2); BLiMP's default is the datasets'")
-    ap.add_argument("--arm", choices=["base", "talk", "lfm"], default="base")
+    ap.add_argument("--arm", choices=["base", "talk", "lfm", "hf"], default="base")
+    ap.add_argument("--repo", help="hf: the Hugging Face repository")
+    ap.add_argument("--revision", help="hf: the commit (as fetched)")
+    ap.add_argument("--label", help="hf: the rows' name, e.g. pythia410m_step4000")
+    ap.add_argument("--first", type=int, default=0, help="time the first N sentences only; write nothing")
+    ap.add_argument("--per-phenomenon", type=int, default=0, help="BLiMP: N pairs a phenomenon (seed 95)")
     ap.add_argument("--batch", type=int, default=16)
     a = ap.parse_args()
     if a.report:
@@ -153,6 +210,8 @@ def main() -> None:
         return report(a.items)
     if not a.run:
         ap.error("--run or --report")
+    if a.arm == "hf" and not (a.repo and a.revision and a.label):
+        ap.error("--arm hf needs --repo, --revision and --label")
     run(a)
 
 
