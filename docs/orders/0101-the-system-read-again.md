@@ -1,6 +1,6 @@
 # 0101 — The system read again on a fixed sample: where the questions are lost, and what the refusals cost
-status: proposed
-written: 2026-12-04 by Cowork (Nick: "yes" to writing it) · approved: — · hypothesis: none of its own (the system paper: H-E14, H-E15, H-E16)
+status: open (Code A, after 0100)
+written: 2026-12-04 by Cowork (Nick: "yes" to writing it) · approved: 2026-12-04 by Nick ("after 0100") · hypothesis: none of its own (the system paper: H-E14, H-E15, H-E16)
 
 ## Why
 Nick brought an outside text on 2026-12-04 that calls the store "the biggest infrastructure blocker", now removed,
