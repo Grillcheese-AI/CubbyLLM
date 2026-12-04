@@ -1,5 +1,5 @@
 # 0095 - A B2 grammar and vocabulary test for the base and the talk seat, scored with no generation
-status: review (Code B, 2026-12-04; the read done: base 87.1% on the book, 80.3% on BLiMP; the regression line set)
+status: review (the read reviewed by Cowork, 2026-12-04; open for the addendum's reference rows: Code A)
 written: 2026-12-03 by Cowork · approved: 2026-12-03 by Nick ("yes") · hypothesis: H-E5 (the 450M base), H-E6 (the talk seat)
 
 ## Why
@@ -154,3 +154,60 @@ Today the seats' English is judged by reading samples. This gives a number per g
   (53,787 of 67,000 each), yet they disagree on 5,408 pairs; on the book talk loses 8 points on the box kind (n 49) and gains half a
   point on four options.
 - **Questions:** none.
+
+## Review (Cowork, 2026-12-04): the read stands
+- **Checked against the log** (`exp_0095_b2_2026-12-04.json`): the book, base 87.1% [84.7, 89.3], talk 86.6%, lfm
+  84.6%; BLiMP, base and talk 80.28% [80.0, 80.6] on all 67,000 pairs; on lfm's 1,340 pairs, base 80.4%, talk
+  79.7%, lfm 74.4%. The floors: 84.8% on the book, 79.98% on BLiMP.
+- **The three notes of the hand sample are answered** (the box kind apart, the six task lines, the key's British
+  usage). The weak areas rest on 1 to 10 items each: a list for the next data order, not findings.
+- **For 0079:** the learning curve's adapters are read against the two floors when they come home: the book on each
+  (under a minute), BLiMP on arm A (about 19 minutes on the card).
+- The order closes with the addendum's rows.
+
+## Addendum: reference rows at equal tokens, Pythia-410M and SmolLM2-360M (Nick, 2026-12-04: "yes"; Code A)
+**Why.** Nick: "so we beat all other small model like pythia on token efficiency". Not shown yet. The base has read
+7.57B tokens (2.77B, then 4.80B: H-E5's two runs) and scores 80.28% on BLiMP. Pythia's models read 299.9B tokens and
+SmolLM2-360M 4T (their model cards), and neither has been scored with this scorer. Pythia keeps a checkpoint every
+1,000 steps of 2,097,152 tokens, so it can be read after as much text as the base has seen.
+- **What it brings:** a claim about how little text Cubby needs that rests on one test, one scorer and the same
+  number of tokens read.
+- **Over a conventional model:** small open models are trained on 40 to 500 times more text; this says what that
+  text buys on grammar and usage, and what it does not.
+- **In plain words:** Pythia sits the same exam after as much reading as Cubby, and again after 40 times more.
+
+**The rows.** Nick approved these three downloads and no other. Each comes from its project's own Hugging Face
+repository; its size, licence and revision go in the inbox before the fetch.
+1. `EleutherAI/pythia-410m` at step 4,000 (8.39B tokens read, the first checkpoint above the base's 7.57B; the
+   revision's name as the repository gives it). Apache 2.0.
+2. `EleutherAI/pythia-410m` at step 143,000, its last (299.9B tokens).
+3. `HuggingFaceTB/SmolLM2-360M`, the base model, not Instruct (4T tokens). Apache 2.0.
+
+**The scorer is this order's own, unchanged:** the summed log-probability of each sentence, the model's start
+token first as lfm's arm has it; the keyed or acceptable sentence is right only if strictly above every other; the
+per-token score beside it. One new arm reads any Hugging Face causal model by repository and revision (lfm's path,
+made general), on the CPU with torch.
+
+**What is read.** The book: all 806 items. BLiMP: all 67,000 pairs if a model takes under 6 hours on the CPU (timed
+on its first 2,000 sentences); else 200 pairs a phenomenon (13,400, seeded as lfm's sample was), with base and talk
+read on the same ids from their stored rows.
+
+**Reported for each row:** the repository, the revision, the files' hashes; total parameters (the base's 576M
+beside them); tokens read; both scores with their intervals; BLiMP by field.
+
+**What may be said (pre-registered; BLiMP overall and the book, each with its interval; "level" is overlapping
+intervals):**
+- **Against Pythia at step 4,000:** the base above or level: "after the same amount of text, Cubby's grammar is at
+  least Pythia-410M's". The base below: Cubby is not more token-efficient than Pythia on this test, and the Report
+  says so as plainly.
+- **Against Pythia's last step and SmolLM2:** the base level or above: "the same score on 40 (530) times less
+  text". Below: the gap, in points, is what the extra text buys here.
+- **Not claimed from these rows:** anything beyond grammar and usage (knowledge, reasoning, chat).
+
+**Printed with the table, always:** BLiMP is learned from little text (the BabyLM models, trained on 100M words,
+report about 85%; they are masked models scored another way); the models' parameters differ; a summed
+log-probability is compared inside one model only, never across models.
+
+**Constraints.** Evaluation only. The models stay in the Hugging Face cache, off the repo; nothing is trained on
+them or on what they write. The card is not used. The CPU is shared with 0099's timings: a read runs while Code B is
+not timing, and both inboxes say when it starts and ends.
