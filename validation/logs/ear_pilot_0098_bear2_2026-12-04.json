@@ -1,0 +1,118 @@
+{
+ "order": "0098",
+ "date": "2026-12-04",
+ "video": "bear2.mp4",
+ "lang": "en",
+ "threads": 6,
+ "duration_s": 3635.76,
+ "engines": {
+  "parakeet": {
+   "engine": {
+    "name": "Parakeet TDT 0.6B v3 (ONNX, onnx-asr, CPU)",
+    "licence": "CC BY 4.0",
+    "credit": "NVIDIA, nvidia/parakeet-tdt-0.6b-v3; ONNX export istupakov/parakeet-tdt-0.6b-v3-onnx",
+    "key": "parakeet"
+   },
+   "seconds": 262.7,
+   "peak_mb": 2946,
+   "settings": {
+    "engine": "parakeet",
+    "lang": "en",
+    "use_captions": false,
+    "threads": 6,
+    "chunk_s": 24.0
+   },
+   "unsure_words": 2,
+   "caption_words": 8243,
+   "engine_words": 8245,
+   "agreed": 0.9868,
+   "cues_timed": 537,
+   "cues": 554,
+   "offset_median_abs_s": 0.056,
+   "offset_median_s": -0.05,
+   "disagree_most": [
+    {
+     "at_s": 1015.2,
+     "captions": "on the mountain side",
+     "engine": "",
+     "words": 4
+    },
+    {
+     "at_s": 3196.48,
+     "captions": "remake in the vast",
+     "engine": "remain",
+     "words": 4
+    },
+    {
+     "at_s": 3087.6,
+     "captions": "at the river",
+     "engine": "",
+     "words": 3
+    },
+    {
+     "at_s": 3129.44,
+     "captions": "this is unbelievable",
+     "engine": "",
+     "words": 3
+    }
+   ]
+  },
+  "whisper": {
+   "engine": {
+    "name": "Whisper large-v3-turbo (whisper.cpp, Vulkan)",
+    "licence": "MIT",
+    "credit": "OpenAI Whisper; ggml-org/whisper.cpp",
+    "key": "whisper"
+   },
+   "seconds": 286.5,
+   "peak_mb": 826,
+   "settings": {
+    "engine": "whisper",
+    "lang": "en",
+    "use_captions": false,
+    "threads": 6,
+    "chunk_s": null
+   },
+   "unsure_words": 173,
+   "caption_words": 8243,
+   "engine_words": 8410,
+   "agreed": 0.9858,
+   "cues_timed": 545,
+   "cues": 554,
+   "offset_median_abs_s": 0.44,
+   "offset_median_s": -0.4,
+   "disagree_most": [
+    {
+     "at_s": 491.76,
+     "captions": "agile elk move cautiously to avoid danger",
+     "engine": "in the stream",
+     "words": 7
+    },
+    {
+     "at_s": 875.36,
+     "captions": "wandered down the slope its",
+     "engine": "is a mountain lion's",
+     "words": 5
+    },
+    {
+     "at_s": 491.76,
+     "captions": "vast forest plains massive",
+     "engine": "stream the gray bear appears the gray bear goes on the stream in the stream",
+     "words": 4
+    },
+    {
+     "at_s": 1859.28,
+     "captions": "continuing to fight back",
+     "engine": "they are one of the best survivors is one of the best survivors in the wild the black bear with its agility and remarkable intelligence is one of the best survi",
+     "words": 4
+    },
+    {
+     "at_s": 2482.72,
+     "captions": "kill for themselves deep",
+     "engine": "bear",
+     "words": 4
+    }
+   ]
+  }
+ }
+}

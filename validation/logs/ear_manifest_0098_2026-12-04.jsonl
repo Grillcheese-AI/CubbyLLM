@@ -1,0 +1,5 @@
+{"file": "bear.mp4", "length_s": 25.4, "source": "no sound", "engine": null, "seconds": 0.2, "words": 0, "key": "f87a59911f070e00f88f8796_parakeet_en"}
+{"file": "bear2.mp4", "length_s": 3640.123, "source": "the file's captions", "engine": null, "seconds": 0.2, "words": 8241, "key": "d1dee7700c5ff8e1ef6e52d3_parakeet_en"}
+{"file": "emotion_relief.mp4", "length_s": 26.303, "source": "Parakeet TDT 0.6B v3 (ONNX, onnx-asr, CPU)", "engine": "Parakeet TDT 0.6B v3 (ONNX, onnx-asr, CPU)", "seconds": 6.4, "words": 0, "key": "47e7d45a1a6d06678306c1eb_parakeet_en"}
+{"file": "fastpaced.mp4", "length_s": 30.0, "source": "no sound", "engine": null, "seconds": 0.2, "words": 0, "key": "c0cc0bdbb129fd92ed97de09_parakeet_en"}
+{"file": "music_video_explosions.mp4", "length_s": 150.535, "source": "the file's captions", "engine": null, "seconds": 0.1, "words": 196, "key": "86b8aa5383c40650428465f8_parakeet_en"}
