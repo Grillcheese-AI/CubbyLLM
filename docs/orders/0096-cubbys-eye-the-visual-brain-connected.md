@@ -90,6 +90,16 @@ its perception is rewritten here.
 - Sound, speech, objects and text on screen; the live camera of CubeMind's demos.
 - Learning concepts from narrated video into the store.
 
+## Addendum: the eye is redone with the ear (Nick, 2026-12-04)
+Nick, on the component map: "EVERYTHING should go through the SNN Input first and make neurons fire", then "for the eye
+wiring we should redo it with the ears too as both are link together". So this order stops where it is built:
+- **Kept, behind `CB_EYE`, off:** the bridge, the watch record, the reaction, the guard, `POST /watch`. The watch
+  record's cuts are the timeline 0098 assigns the words to.
+- **Not done:** the 30 replies' read, and a seat that reads `Watch:` lines. They belong to stage 2 of 0097 (eye and
+  ear together through the SNN input).
+- **The Report's questions:** 1 (pushing CubeMind's commit) is Nick's; 2 and 3 (the board's wording, the served
+  shape) wait for stage 2.
+
 ## Report
 <!-- Claude Code fills this in, then sets status: review -->
 - **Commits:** `fdaad0b` (in progress); this order's commit (below). In the CubeMind checkout, `1bd3d06` (local, not

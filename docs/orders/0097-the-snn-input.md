@@ -1,6 +1,6 @@
 # 0097 — The SNN input: every input makes neurons fire first, and the router reads the spikes
-status: proposed
-written: 2026-12-04 by Cowork · approved: — (asked for by Nick, 2026-12-04; the gates wait for his read) · hypothesis: H-S13
+status: open (Code B, after 0092's addendum 2)
+written: 2026-12-04 by Cowork · approved: 2026-12-04 by Nick ("gates seem alright") · hypothesis: H-S13
 
 ## Why
 Nick, 2026-12-04, on the component map: "EVERYTHING should go through the SNN Input first and make neurons fire", and
@@ -83,8 +83,10 @@ All of it behind `CB_SNN_INPUT` (off by default). Off: every route and every rep
 - No claim about energy: nothing here measures watts.
 
 ## Out of scope
-- **Stage 2:** the eye and the sensory cortex redesigned as encoders to current (0096's wiring is the stopgap until
-  then); the reflexes and the hormones' appraisal read from the spikes.
+- **Stage 2:** the eye and the ear together (Nick, 2026-12-04: "we should redo it with the ears too as both are link
+  together"): a video's frames, its sound and its words on one timeline, each an encoder to current; then the
+  sensory cortex. 0096's wiring stays as built and off, and is not extended; 0098 gives the words their times. The
+  reflexes and the hormones' appraisal read from the spikes.
 - **Stage 3:** learning on the spikes: 0053's three-factor rule on the router's readout, the VM's verdict as reward.
 - **A keep gate for long inputs** (a page, a pasted text, the eye's record: what fires is what goes on): a note in the
   possibilities file until Nick makes it an order.
