@@ -1,6 +1,6 @@
 # 0101 — The system read again on a fixed sample: where the questions are lost, and what the refusals cost
 status: open (Code A, after 0100)
-written: 2026-12-04 by Cowork (Nick: "yes" to writing it) · approved: 2026-12-04 by Nick ("after 0100") · hypothesis: none of its own (the system paper: H-E14, H-E15, H-E16)
+written: 2026-12-04 by Cowork (Nick: "yes" to writing it) · approved: 2026-12-04 by Nick ("after 0100") · amended: 2026-12-04 (step 7, the ceiling; Nick: "yes") · hypothesis: none of its own (the system paper: H-E14, H-E15, H-E16)
 
 ## Why
 Nick brought an outside text on 2026-12-04 that calls the store "the biggest infrastructure blocker", now removed,
@@ -28,8 +28,9 @@ Arm C of 0054 only, with its harness (`validation/system_eval/`); the CPU at hom
 1. **A fixed sample, kept for every later read:** 400 questions a set from SimpleQA, NQ open and WebQuestions, by the
    smallest SHA-256 of `0101:<set>:<question id>`. Their verdicts of 2026-11-10 are on record, so then and now are
    compared question by question.
-2. **Two languages, a set with gold Wikidata ids:** Mintaka, 400 English questions and the same 400 in French. If it
-   is not on the machine from 0055's audit, it is a download: Nick's yes, its size and licence first.
+2. **Two languages, a set with gold Wikidata ids:** Mintaka, 400 questions of its dev split by the same rule
+   (`0101:mintaka:<question id>`), each in English and in its own French. The test split is left alone, as in 0055's
+   audit. No download: its files are on the machine since 0046 (2026-10-27; CC BY 4.0; off the repo).
 3. **The system as served today:** master; the store on (`CB_WD_STORE=1`, `CB_WD_KINDS=1`, `CB_ANSWER_CLASS=1`);
    every flag whose order passed its gate since 2026-11-12, listed from the flag registry with its order; live
    Wikidata through the cache; the web off. One more arm with exactly the flags of 2026-11-10, for the regression
@@ -47,6 +48,38 @@ Arm C of 0054 only, with its harness (`validation/system_eval/`); the CPU at hom
    - **the curve:** the advantage against the refusal rate, with today's point for each set and the rates that 10
      times and 100 times need.
 6. **The yardstick:** 0082, 0084 and 0087 each read their arm on these ids and report how the funnel moved.
+7. **The ceiling, on the CPU, with no model** (added 2026-12-04; Nick: "yes"). Mintaka gives the Wikidata id of
+   every item a question names, and of the gold when the gold is an item (1,229 of the dev split's 2,000; the rest
+   are numbers, dates and yes or no). So the store can be asked what it would reach if every plan were right.
+   - **The code is 0055's audit** (`validation/fact_store/audit.py`), read from the store in place of the live API.
+     0055 amended its step 0 to read "from the dump" and reported it "not run yet". Here it runs on Mintaka's dev
+     split: the 400 of step 2, and the whole 2,000 apart. The store only: no live Wikidata, no network.
+   - **Per question, the first class that holds** (the audit's five, and one more):
+     - `not_a_value`: the gold is yes or no, and no statement holds it;
+     - `on_item`: a statement of a named item holds the gold, at any rank; a gold held only by a qualifier is
+       flagged;
+     - `on_item_rev`: the gold is an item, and one of its statements has a named item as its value;
+     - `two_hops` (new): one item stands between a named item and the gold, forward then forward, or back then
+       forward through the reverse index. The audit left two hops out, at about three minutes a question on the
+       Query Service. A path through a value both point at (the same country, the same class) joins almost any two
+       items: it is counted apart and never in the ceiling;
+     - `elsewhere`: the gold is an item of the store, not reached;
+     - `not_found`: a date, number or text gold that no statement of a named item holds.
+   - **Every reached verdict names its statements** (item, property, value, rank), so it can be read by hand.
+   - **By Mintaka's nine complexity types;** and where a question names two items, whether the gold is linked to
+     both.
+   - **The names, in both languages:** whether each named item is found by its name in the English question and in
+     the French one, through the store's name index (0055's "name recall, EN and FR", also not run on the full
+     store).
+   - **What a plan can express today:** one hop, a hop read backwards, a qualifier, two hops, a count, a
+     comparison; each stated from the code, with the file that holds it. The classes are then summed twice: all
+     that the store reaches, and the part a plan can express.
+   - **Crossed with the funnel of step 4, on the 400:** for each class, how many questions were spoken and where
+     the others stopped. A question the store reaches in one hop and Cubby did not answer is the proposer's loss or
+     the gate's; `two_hops` and `elsewhere` are the plan's shapes; `not_found` is the store's, and text is the lever
+     there.
+   - If the back-then-forward search takes more than an hour on the 2,000, it runs on the 400 only, and the report
+     says so.
 
 ## Acceptance (pre-registered)
 - **The regression check first:** the arm with the flags of 2026-11-10 gives the verdicts of that day on these ids.
@@ -57,8 +90,13 @@ Arm C of 0054 only, with its harness (`validation/system_eval/`); the CPU at hom
   said so; the counts are small and the interval is printed.
 - **Reported, no gate:** the funnel a set; the answered share; the two advantages; the refusal rates 10 times and
   100 times need; French beside English on Mintaka's same questions.
+- **The ceiling (step 7):** printed as an upper bound wherever it appears ("if every plan were right"), never as a
+  system result. By class and by complexity type, with intervals; no gate. Cowork reads 40 verdicts by hand before
+  the table is quoted, 20 reached and 20 not; a reached verdict whose statement does not state the gold stops the
+  table until its cause is fixed.
 - **What may be said afterwards:** "N times cheaper on the questions it answers" only with the answered share in
-  the same sentence; "blended" only as computed here. Nothing above what the table shows.
+  the same sentence; "blended" only as computed here; "the store reaches N%" only with "if every plan were right"
+  beside it. Nothing above what the table shows.
 
 ## Constraints
 - No model API is called. Frontier numbers are published ones, each opened and checked (the citation rule).
@@ -71,6 +109,11 @@ Arm C of 0054 only, with its harness (`validation/system_eval/`); the CPU at hom
 - Making the proposer better: 0082, 0084, 0087.
 - The full 11,000-question rerun: after one of those lands, on Nick's word.
 - A full Wikidata in HDT: not needed (Nick, 2026-12-04; the two tiers hold the dump's items and statements).
+- 0054's C-oracle arm (a gold query turned by rule into a plan and run through the VM, on the sets that carry gold
+  queries): the tighter bound, written into 0054 on 2026-11-11, with no result yet. It stays there; step 7 asks
+  only what the store reaches.
+- SimpleQA's and MKQA's parts of 0055's audit: they stay with 0055.
+- Making the gate read spans: 0102 (proposed).
 
 ## Report
 <!-- Claude Code fills this in, then sets status: review -->
