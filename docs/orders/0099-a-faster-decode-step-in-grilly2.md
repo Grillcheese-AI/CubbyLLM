@@ -1,5 +1,5 @@
 # 0099 — A faster decode step in grilly2: where a token's 31 ms go, then the part that is not arithmetic
-status: review (Code B, 2026-12-04; Parts B and C built and read; the gate is between the gate and the kill line)
+status: done (Cowork, 2026-12-04: between the gate and the kill line, as registered; the grilly2 branch, the flag in the served preset and 2 drafts are Nick's calls)
 written: 2026-12-04 by Cowork (Nick: "yes" to writing it) · approved: 2026-12-04 by Nick ("speed work") · hypothesis: none (an engineering order)
 
 ## Why
@@ -283,3 +283,26 @@ All on grilly2's branch `agent-b/0099-step-profile` (grilly2-b), each off by def
   - Whether to serve 2 drafts.
   - The grilly2 branch, for review.
 
+
+## Review (Cowork, 2026-12-04): between the gate and the kill line, and the order closes
+- **Checked against the logs.** The speed (`exp_0099_options`, the median of 20 decodes, 64 new tokens): a step at 1
+  row 31.10 ms off, 18.38 ms with all three; at 4 rows 45.12 and 28.64 ms; each option alone as the Report's table.
+  The tokens (`exp_0099_tokens`): 18,070 greedy steps, 0 differing (talk 857 at 1 row and 3,428 at 4; programs 2,757
+  and 11,028). Memory (`exp_0099_memory`): 2,821.3 MB from the 10th decode to the 500th. 0092's gate
+  (`exp_0099_gate`): as the Report's table. The flag's code in `grilly_seats.py` is off unless asked, and puts the
+  three switches back when `generate` raises.
+- **The verdict, as registered:** the gate (23 ms a step at 4 rows) is not met, the kill line (36 ms) is cleared.
+  Between the two, "an option that keeps the tokens may be turned on": all three keep them.
+- **What it gives where a person talks to Cubby:** the same four drafts in 1.91 s in place of 2.99 s at the median
+  (p90 2.03 s, under the 3 s line); the first token 97 to 86 ms; a turn sent to the loop 2.79 to 1.63 s. The 1.5 s
+  median is missed by 0.41 s with four drafts.
+- **Two drafts** meet both lines (1.33 s, p90 1.42 s), and 6 of 13 talk turns pass every check in place of 9 (too long
+  4 to 7). Order 0104 measures what the drafts are worth in chat (the share of failed turns with a good draft among
+  the four, and eight against four). Cowork's advice: keep four until 0104 reads.
+- **Not settled here:** why a 4-row gemv runs 2 to 3 times slower inside the step than alone, which is most of the
+  way left to 23 ms; another card or driver; the programs seat's time a token apart from the loop's turns.
+- **For Nick, in this order:** (1) review grilly2's branch `agent-b/0099-step-profile` and merge it (its `main` is
+  untouched; the flag refuses a grilly without the options); (2) then `CB_FAST_DECODE=1` in the served preset,
+  Cowork's advice yes (the same tokens, about a second less a talk turn); (3) two drafts, after 0104.
+- **Found on the way, not this order's:** the one failing test, `tests/validation/test_chat_driver_0079.py`, imports
+  0079's drafting client, which needs the `anthropic` package; it should skip where the package is missing.
