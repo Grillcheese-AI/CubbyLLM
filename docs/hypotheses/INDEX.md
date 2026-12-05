@@ -66,6 +66,7 @@ using them (held-out discipline included) are section 0 of `CUBBYLLM_HYPOTHESES.
 | H-E22 | Care in a hard moment is a host guarantee, not a hope: | — | [07_E_hardware_economics_and_the_seats.md](07_E_hardware_economics_and_the_seats.md) |
 | H-E23 | Competition mathematics through a symbolic world: with every value computed and every answer compared by a wo… | PROPOSED. | [07_E_hardware_economics_and_the_seats.md](07_E_hardware_economics_and_the_seats.md) |
 | H-E24 | The backbone needs little text: after the same number of tokens read, Cubby's base is at least level with a st… | PROPOSED (2026-12-04); order 0100, open. | [07_E_hardware_economics_and_the_seats.md](07_E_hardware_economics_and_the_seats.md) |
+| H-E25 | Task experts upcycled from the base beat low-rank LoRA seats: a full FFN expert per role, copied from the… | PROPOSED (2026-12-05); its order follows 0105's step 3. | [07_E_hardware_economics_and_the_seats.md](07_E_hardware_economics_and_the_seats.md) |
 | H-F1 | CubbyLLM's layout should mirror cubemind's intended structure, not its actual sprawl. | — | [08_F_structural.md](08_F_structural.md) |
 | H-F2 | first step (2026-08-05). | this is a probable-but-unconfirmed scope item, not yet a va… | [04_B_vsa_binding_head.md](04_B_vsa_binding_head.md) |
 | H-G1 | Real tokenizer-scaling history should ground the H-C6 vocab-size decision, not replace it. | VERIFIED (real files, real stats, independently sampled thi… | [09_G_training_data.md](09_G_training_data.md) |

@@ -78,6 +78,17 @@ means a new base (0100 asks how much text that base needs).
 - Norm-free attention layers, other gate forms (a gate added on top of the residual, a gate per head): only if this
   one passes and a reason is written.
 
+## The corpus, named before any run (Cowork, 2026-12-05, after Code B found H-D4's cache gone)
+- **What is on Drive:** H-D4's `token_cache` folder (2026-07-30, at the top of My Drive, beside `cubbyllm/`) still
+  exists, but it holds only the sources' `.sig` files, a `parts/` folder with nothing found in it, and one small shard (`pretrain_ext.u32`,
+  3.6 MB); the large shards and `ab_mingru.pt` / `ab_hybrid.pt` are gone (Cowork's search of Drive, trashed included).
+- **The six runs read `cubbyllm/token_cache_base`** (2026-09-23, the base's own cache, the same 128k byte-level BPE).
+  The arms are matched against each other, so the A/B holds on it; H-D4's own numbers stop being a reference, and the
+  `off` arm is the reference instead. Its manifest hash is printed by every run and is the same in all six.
+- **H-D4's settings, as Code B read them from `notebooks/_build.py` at `b0c30e2a`:** d 512, L 8, 8 heads, attention
+  every third layer, window 512, batch 32, sequence 1,024, 30,000 steps (0.98B tokens), lr 3e-4, warmup 2,000,
+  gradient checkpointing on.
+
 ## Report
 <!-- Claude Code fills this in, then sets status: review -->
 - **Commits:**

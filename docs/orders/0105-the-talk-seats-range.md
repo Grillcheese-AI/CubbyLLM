@@ -166,6 +166,9 @@ human talk widens the seat. Two changes, both made before any mix trains; HelpSt
   - into V2h's human part, tagged by source. HelpSteer3's edits are all kept; Dolly fills the human part up to its cap
     (64,832 answer words) by the SHA-256 of `0105:dolly:<the instruction>`;
   - the attribution and the share-alike terms go in its manifest.
+- **One count added to the prompt dump (Nick, 2026-12-05; reported, not gated):** for each shape, how many of the
+  dumped prompts are over 512 tokens by the base's tokenizer, and the longest. It is the trigger H-K8's note of
+  2026-12-05 names for a read past the window.
 - **Not taken:** `Sachinkelenjaguri/autotrain-data-llm-finetune` is Stanford Alpaca's 52,002 rows with no card and no
   licence; the source (`tatsu-lab/alpaca`) is CC BY-NC 4.0 and its answers were written by OpenAI's text-davinci-003.
 
