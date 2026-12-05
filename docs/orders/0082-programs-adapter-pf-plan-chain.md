@@ -1,5 +1,5 @@
 # 0082 - The programs adapter learns the second writer's wordings: H-E18's plan and chain records in S0's mix
-status: review (Code A, 2026-12-05; every read in: between the kill and the gate, 0 wrong spoken; serving P32 is Nick's call)
+status: done (Cowork, 2026-12-05: between the kill and the gate, as registered; Nick keeps S0 serving)
 written: 2026-11-24 by Cowork, after an outside review of the hypothesis file · approved: 2026-11-24 by Nick ("yes") · hypothesis: H-E18 (program first, words second), H-E15
 
 ## Why
@@ -264,3 +264,20 @@ outcomes. Fixed now, before P32 is read:
 - **Not verified here:** the live eight have no gold file; their five answers (Margaret Trudeau, United States, Jim
   Haslam, Warsaw, Oak Park) are the store's verified values and are right by common knowledge, not checked against a
   second source. The gen-3 split is checked by the script against its gold values.
+
+## Review (Cowork, 2026-12-05)
+**Checked at the source.** The gen-3 split's logs (`exp_0081_r17_s7_0082_{S0,P32}_2026-12-05.json`) give 198 and 181
+verified of 600, every one correct, as the report says. The unseen-writer and 236 numbers are the report's, read once
+per arm as the order required.
+
+**The verdict, as registered:** plan 0.477 and chain 0.976 are under the gate's bars (0.55, 0.99); plan +20.7 and the
+236's +5.5 are clear of the kill. Between the two. **Nick, 2026-12-05: "s0".** S0 keeps serving; the program-first plan
+and chain records stay out of the served mix.
+
+**Found in the logs, for the next try:** P32 does not answer more questions in other words; it answers other words.
+By wording on the gen-3 split, P32 gains "Where was {S} born?" (0 to 24), "In which city was {S} born?" (2 to 22) and
+"In what year was {S} born?" (24 to 36), and loses "What is the place of birth of {S}?" (34 to 0), "What is the birth
+date of {S}?" (13 to 1), "On what day, month, and year was {S} born?" (17 to 3) and "When was {S} born?" (10 to 0).
+The gate's "nothing forgotten" line read the v12e_w val families, which held; the forgetting shows only on served
+wordings. A next try keeps S0's wordings in view: the gen-3 split's per-wording counts as a guard beside the val
+families, read before any served call.
