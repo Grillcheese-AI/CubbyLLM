@@ -1882,3 +1882,7 @@ case passes and is listed.
   fix; (b) both blind sets played again as served (four drafts, the preset's checks, fixed seeds, 0104's served mode)
   and the kills and Nick's picks read on those, as a new read, said so. Cowork's advice: (b), since it is what a
   person talking to Cubby gets, and it costs about 20 minutes of decoding for the two arms (199 turns each at about 3 s a turn, 0092's timing).
+- **Nick, 2026-12-05: (b), "Replay as served".** Both blind sets, H and A, are played again with 0104's served mode
+  (temperature 0.7, four drafts, `CB_TALK_CHECKED=1` and `CB_TALK_CAP=1` as the preset has them, fixed seeds, the
+  conversation going on with the reply spoken), before Nick's page is built. The kills of "Added to the test" and
+  Nick's picks are read on those transcripts; the greedy ones stay as recorded above and are not shown to Nick.
