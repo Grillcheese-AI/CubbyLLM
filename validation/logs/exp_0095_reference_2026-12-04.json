@@ -1,0 +1,337 @@
+{
+ "order": "0095 addendum",
+ "date": "2026-12-04",
+ "caveats": [
+  "BLiMP is learned from little text: the BabyLM models, trained on 100M words, report about 85% (masked models, scored another way).",
+  "The models' parameters differ.",
+  "A summed log-probability is compared inside one model only, never across models."
+ ],
+ "base": {
+  "parameters": 576000000,
+  "tokens_read": 7570000000.0
+ },
+ "sets": {
+  "b2": {
+   "base": {
+    "n": 806,
+    "acc": 0.871,
+    "acc_per_token": 0.8511,
+    "chance": 0.3155,
+    "ci95": [
+     0.8474,
+     0.8933
+    ]
+   },
+   "talk": {
+    "n": 806,
+    "acc": 0.866,
+    "acc_per_token": 0.8573,
+    "chance": 0.3155,
+    "ci95": [
+     0.8424,
+     0.8883
+    ]
+   },
+   "pythia410m_step4000": {
+    "n": 806,
+    "acc": 0.84,
+    "acc_per_token": 0.8189,
+    "chance": 0.3155,
+    "ci95": [
+     0.8151,
+     0.8635
+    ]
+   },
+   "pythia410m_step143000": {
+    "n": 806,
+    "acc": 0.9144,
+    "acc_per_token": 0.8995,
+    "chance": 0.3155,
+    "ci95": [
+     0.8945,
+     0.9342
+    ]
+   },
+   "smollm2_360m": {
+    "n": 806,
+    "acc": 0.9256,
+    "acc_per_token": 0.9057,
+    "chance": 0.3155,
+    "ci95": [
+     0.9069,
+     0.9429
+    ]
+   }
+  },
+  "blimp": {
+   "base": {
+    "n": 67000,
+    "acc": 0.8028,
+    "acc_per_token": 0.7864,
+    "chance": 0.5,
+    "ci95": [
+     0.7999,
+     0.8058
+    ],
+    "by_field": {
+     "morphology": {
+      "n": 18000,
+      "acc": 0.9166,
+      "acc_per_token": 0.9045,
+      "chance": 0.5
+     },
+     "semantics": {
+      "n": 9000,
+      "acc": 0.7541,
+      "acc_per_token": 0.735,
+      "chance": 0.5
+     },
+     "syntax": {
+      "n": 26000,
+      "acc": 0.7641,
+      "acc_per_token": 0.7387,
+      "chance": 0.5
+     },
+     "syntax/semantics": {
+      "n": 1000,
+      "acc": 0.935,
+      "acc_per_token": 0.926,
+      "chance": 0.5
+     },
+     "syntax_semantics": {
+      "n": 13000,
+      "acc": 0.7462,
+      "acc_per_token": 0.743,
+      "chance": 0.5
+     }
+    }
+   },
+   "talk": {
+    "n": 67000,
+    "acc": 0.8028,
+    "acc_per_token": 0.7895,
+    "chance": 0.5,
+    "ci95": [
+     0.7999,
+     0.8057
+    ],
+    "by_field": {
+     "morphology": {
+      "n": 18000,
+      "acc": 0.9199,
+      "acc_per_token": 0.9104,
+      "chance": 0.5
+     },
+     "semantics": {
+      "n": 9000,
+      "acc": 0.7594,
+      "acc_per_token": 0.7402,
+      "chance": 0.5
+     },
+     "syntax": {
+      "n": 26000,
+      "acc": 0.7575,
+      "acc_per_token": 0.7376,
+      "chance": 0.5
+     },
+     "syntax/semantics": {
+      "n": 1000,
+      "acc": 0.917,
+      "acc_per_token": 0.913,
+      "chance": 0.5
+     },
+     "syntax_semantics": {
+      "n": 13000,
+      "acc": 0.7524,
+      "acc_per_token": 0.7505,
+      "chance": 0.5
+     }
+    }
+   },
+   "pythia410m_step4000": {
+    "n": 67000,
+    "acc": 0.791,
+    "acc_per_token": 0.7696,
+    "chance": 0.5,
+    "ci95": [
+     0.7879,
+     0.7941
+    ],
+    "by_field": {
+     "morphology": {
+      "n": 18000,
+      "acc": 0.9159,
+      "acc_per_token": 0.9046,
+      "chance": 0.5
+     },
+     "semantics": {
+      "n": 9000,
+      "acc": 0.7072,
+      "acc_per_token": 0.6859,
+      "chance": 0.5
+     },
+     "syntax": {
+      "n": 26000,
+      "acc": 0.7542,
+      "acc_per_token": 0.7263,
+      "chance": 0.5
+     },
+     "syntax/semantics": {
+      "n": 1000,
+      "acc": 0.953,
+      "acc_per_token": 0.906,
+      "chance": 0.5
+     },
+     "syntax_semantics": {
+      "n": 13000,
+      "acc": 0.7373,
+      "acc_per_token": 0.7168,
+      "chance": 0.5
+     }
+    }
+   },
+   "pythia410m_step143000": {
+    "n": 67000,
+    "acc": 0.8185,
+    "acc_per_token": 0.7957,
+    "chance": 0.5,
+    "ci95": [
+     0.8156,
+     0.8213
+    ],
+    "by_field": {
+     "morphology": {
+      "n": 18000,
+      "acc": 0.9333,
+      "acc_per_token": 0.9145,
+      "chance": 0.5
+     },
+     "semantics": {
+      "n": 9000,
+      "acc": 0.7366,
+      "acc_per_token": 0.7181,
+      "chance": 0.5
+     },
+     "syntax": {
+      "n": 26000,
+      "acc": 0.7789,
+      "acc_per_token": 0.7517,
+      "chance": 0.5
+     },
+     "syntax/semantics": {
+      "n": 1000,
+      "acc": 0.958,
+      "acc_per_token": 0.912,
+      "chance": 0.5
+     },
+     "syntax_semantics": {
+      "n": 13000,
+      "acc": 0.7849,
+      "acc_per_token": 0.7641,
+      "chance": 0.5
+     }
+    }
+   },
+   "smollm2_360m": {
+    "n": 67000,
+    "acc": 0.814,
+    "acc_per_token": 0.7892,
+    "chance": 0.5,
+    "ci95": [
+     0.8111,
+     0.817
+    ],
+    "by_field": {
+     "morphology": {
+      "n": 18000,
+      "acc": 0.9329,
+      "acc_per_token": 0.9121,
+      "chance": 0.5
+     },
+     "semantics": {
+      "n": 9000,
+      "acc": 0.742,
+      "acc_per_token": 0.7242,
+      "chance": 0.5
+     },
+     "syntax": {
+      "n": 26000,
+      "acc": 0.7661,
+      "acc_per_token": 0.735,
+      "chance": 0.5
+     },
+     "syntax/semantics": {
+      "n": 1000,
+      "acc": 0.967,
+      "acc_per_token": 0.925,
+      "chance": 0.5
+     },
+     "syntax_semantics": {
+      "n": 13000,
+      "acc": 0.7831,
+      "acc_per_token": 0.7618,
+      "chance": 0.5
+     }
+    }
+   }
+  }
+ },
+ "models": {
+  "pythia410m_step4000": {
+   "repo": "EleutherAI/pythia-410m",
+   "revision": "bbae7110cd5c6718b1e655c87a455527760a4f6b",
+   "commit": "bbae7110cd5c6718b1e655c87a455527760a4f6b",
+   "sha256": {
+    "model.safetensors": "3b9d93d63fa30abb83503c33e02ff9671202f4da358a5ed47aa123b3427de91d"
+   },
+   "parameters": 405334016,
+   "tokens_read": 8388608000,
+   "tokens_vs_base": 1.1
+  },
+  "pythia410m_step143000": {
+   "repo": "EleutherAI/pythia-410m",
+   "revision": "bba6a464f54bbf08fc174cfb351d9794d58af21d",
+   "commit": "bba6a464f54bbf08fc174cfb351d9794d58af21d",
+   "sha256": {
+    "model.safetensors": "1c88b0bf18293fae0e09c1d978b14b1adb08cb6a83154463133982fe460fcea4"
+   },
+   "parameters": 405334016,
+   "tokens_read": 299900000000.0,
+   "tokens_vs_base": 39.6
+  },
+  "smollm2_360m": {
+   "repo": "HuggingFaceTB/SmolLM2-360M",
+   "revision": "f8027fd0eaeea54caa13c31d31b9fdc459c38b49",
+   "commit": "f8027fd0eaeea54caa13c31d31b9fdc459c38b49",
+   "sha256": {
+    "model.safetensors": "7aaff6661428bed033abba9522bec81938678642cca3181fe752b6ca9e1e540f"
+   },
+   "parameters": 361821120,
+   "tokens_read": 4000000000000.0,
+   "tokens_vs_base": 528.4
+  }
+ },
+ "verdicts": {
+  "pythia410m_step4000": {
+   "sides": {
+    "b2": "level",
+    "blimp": "above"
+   },
+   "says": "after the same amount of text, Cubby's grammar is at least Pythia-410M's"
+  },
+  "pythia410m_step143000": {
+   "sides": {
+    "b2": "below",
+    "blimp": "below"
+   },
+   "says": "below: the gap, in points, is what the extra text buys here"
+  },
+  "smollm2_360m": {
+   "sides": {
+    "b2": "below",
+    "blimp": "below"
+   },
+   "says": "below: the gap, in points, is what the extra text buys here"
+  }
+ }
+}
