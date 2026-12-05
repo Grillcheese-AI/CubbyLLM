@@ -1,0 +1,27 @@
+{
+ "order": "0105",
+ "step": "2.1",
+ "date": "2026-12-05",
+ "pool": "pool_curve_A_s0",
+ "adapter": "talk_curve_A",
+ "shapes": {
+  "rows": {
+   "prompts": 150,
+   "no_draw": 0,
+   "over_512": 0,
+   "over_2048": 0,
+   "longest": 227,
+   "mean": 119.7,
+   "diverged": 0
+  },
+  "rows_bare": {
+   "prompts": 150,
+   "no_draw": 0,
+   "over_512": 0,
+   "over_2048": 0,
+   "longest": 202,
+   "mean": 81.3,
+   "diverged": 0
+  }
+ }
+}

@@ -39,7 +39,7 @@ __wiring__ = "STANDALONE"
 
 PRESET = {"CB_OPENER_VIEW": "1", "CB_TALK_LINES": "1", "CB_CUBBY_RECORD": "1", "CB_CHAT_NO_LOOP": "1",
           "CB_CHAT_ABILITIES": "1", "CB_TALK_CHECKED": "1", "CB_TALK_CAP": "1"}
-SETS = {**P.SETS, "dev": "chat_0079_dev/dev_set.jsonl"}
+SETS = {**P.SETS, "dev": "chat_0079_dev/dev_set.jsonl", "short": "chat_0106_short/short_set.jsonl"}  # 0106: held
 
 
 def flags(prompt: str) -> dict:
@@ -51,7 +51,7 @@ def flags(prompt: str) -> dict:
 
 
 def conversations(which: str, path: pathlib.Path) -> list[dict]:
-    if which != "dev":
+    if which not in ("dev", "short"):
         return P.conversations(which, path)
     rows = [json.loads(l) for l in open(path, encoding="utf-8")]
     return [{"id": r["id"], "lang": r["lang"], "users": [t["text"] for t in sorted(r["turns"], key=lambda t: t["n"])],
@@ -147,7 +147,7 @@ def play(emitter, conv: dict, resolve, seed: int = 0) -> dict:
 
 def main(argv=None) -> int:
     ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
-    ap.add_argument("--set", choices=sorted(SETS), required=True)
+    ap.add_argument("--set", choices=sorted(SETS), default="dev")
     ap.add_argument("--adapter", required=True)
     ap.add_argument("--out", required=True, help="the pools (off the repo); a run resumes on it")
     ap.add_argument("--seed", type=int, default=0, help="0: the first pool; 1: the second pool of other seeds")
@@ -156,10 +156,17 @@ def main(argv=None) -> int:
     ap.add_argument("--host", default="")
     ap.add_argument("--ask-cache", default="")
     ap.add_argument("--first", type=int, default=0)
+    ap.add_argument("--dump-contexts", action="store_true",
+                    help="order 0105 step 2.1: replay --pool without drafting, write each turn's exact prompt")
+    ap.add_argument("--pool", default="", help="with --dump-contexts: the pool to replay")
+    ap.add_argument("--log", default="", help="with --dump-contexts: the counts (no text)")
     a = ap.parse_args(argv)
     os.environ.update(flags(a.prompt))
     for k in (P.TODAY_OFF if a.prompt == "today" else ()):
         os.environ.pop(k, None)
+    if a.dump_contexts:
+        from validation.sft import dump_0105
+        return dump_0105.run(a, P.seat(a.adapter))
     from cubbyllm.local_paths import data_dir
     convs = conversations(a.set, pathlib.Path(a.items or data_dir(SETS[a.set])))[: a.first or None]
     out = pathlib.Path(a.out)
@@ -173,6 +180,7 @@ def main(argv=None) -> int:
             continue
         rec = play(emitter, conv, lambda text, kept: S.resolve(text, host, kept), a.seed)
         rec.update(adapter=os.path.basename(os.path.normpath(a.adapter)), set=a.set, prompt=a.prompt, mode="served",
+                   pick=os.environ.get("CB_TALK_PICK") == "1", denial=os.environ.get("CB_TALK_DENIAL") == "1",
                    date=datetime.date.today().isoformat())
         with open(out, "a", encoding="utf-8") as f:
             f.write(json.dumps(rec, ensure_ascii=False) + "\n")

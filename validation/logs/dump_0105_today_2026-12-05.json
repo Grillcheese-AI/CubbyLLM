@@ -1,0 +1,18 @@
+{
+ "order": "0105",
+ "step": "2.1",
+ "date": "2026-12-05",
+ "pool": "pool_v3a_s0",
+ "adapter": "talk_v3a",
+ "shapes": {
+  "today": {
+   "prompts": 150,
+   "no_draw": 0,
+   "over_512": 0,
+   "over_2048": 0,
+   "longest": 229,
+   "mean": 87.0,
+   "diverged": 0
+  }
+ }
+}

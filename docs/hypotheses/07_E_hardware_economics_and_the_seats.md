@@ -970,6 +970,11 @@ the number-slot changes do to unknown slots. **Taken up 2026-11-24 (order 0082, 
 the step was never done (the lineage went v12e, Gate A, the write-back adapter, none with a program-first record), so
 the 1,079 plan and 1,101 chain records go into the served adapter's own recipe, arithmetic held out, read on the
 unseen-writer eval against the held-out rule's bar (section 0).
+**Read (order 0082, done 2026-12-05):** arm P32 (S0's recipe plus the plan and chain records) on the unseen-writer
+eval: plan 0.477 against S0's 0.270 (+20.7), chain 0.976 against 0.908, 0 copied and 0 unknown slots; the 236's loop
++5.5; the gen-3 split 181 verified against S0's 198, 0 wrong on both, the answered wordings moved rather than grew (the
+order's review). Between the kill and the gate; Nick keeps S0 serving. The records help the new writer's wordings and
+cost the old ones at this recipe.
 
 **H-E19 — (added 2026-09-30) Arithmetic is a world and a school: with every number placed by the host (the question's,
 in digits or words, and the world's conversion facts), 50× more verified plans (TinyGSM through the VM), and a

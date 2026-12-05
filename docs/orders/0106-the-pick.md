@@ -1,5 +1,5 @@
 # 0106 — The pick: a chooser that asks whether a draft answers the turn, the denial lookup served, and a short-input set
-status: approved
+status: in progress (Code A, 2026-12-05)
 written: 2026-12-05 by Cowork, from 0104's review (Nick, 2026-12-05: "yes" to a short-input test set from CLINC150 coming with the work on the pick) · approved: 2026-12-05 by Nick ("Yes, Code A after 0082") · taker: Code A, after 0082's reads (Cowork builds part B) · hypothesis: none of its own (0104's finding)
 
 ## Why
@@ -117,6 +117,38 @@ In the data root's `chat_0106_short/`, off the repo: `short_set.jsonl` (SHA-256 
 - **Nothing held and nothing trained:** against the perspective, blind and routing sets, the development turns,
   Nick's rows and cards, and the user side of every row of talk_v3a and of the curve's three files, exact match after
   normalising: 0.
+
+## The chosen scorer (Code A, 2026-12-05, fixed before any held pool is drawn; nothing in it changes after)
+`cubbyllm/speech/answering.py`, behind `CB_TALK_PICK=1`: `saying.rank` adds `WEIGHT x answers(draft, user turn)` to
+each draft's score after the body's weighing (the safe line gets none; a tie keeps the body's order).
+- **`WEIGHT = 0.75`**, not bent by the body's state.
+- **`answers` in [0, 1], the largest that applies:**
+  - a thanks or a praise (`THANKS`, `PRAISE`): 1 when the draft accepts it (`ACCEPTS`);
+  - a turn about Cubby (`identity.asks_about_cubby`, or a question to "you"/"tu"/"vous", with or without a "?"):
+    1 when the draft holds a word of the record (its name, GrillCheese, GRL, CubbyLLM, its languages in English and
+    French, what it is), else 0.5 when it speaks of itself in the first person;
+  - anything told or asked: the share of the turn's content words (4 letters or more, a stop list out, the first six
+    letters compared) the draft takes up, full at 2, counted only when the draft speaks to the user ("you", "tu", ...);
+  - **0 whatever else holds** when the draft says back a run of 5 or more of the user's words, or takes the user's
+    thing or deed as Cubby's own (the user's "my X" said as "my X", the user's "I did" as "I did", the user's "your X"
+    given back as "your X").
+- **Inputs:** the user's turn, the record and the draft's text; no model call, no log-probabilities.
+- **On 0104's pools** (in-sample, the histories as drawn; `validation/pick_0106.py`, `validation/logs/pick_0106_2026-12-05.json`,
+  with `CB_CUBBY_RECORD=1` as the preset has it). Scorer 0 gives back 0104's spoken good exactly (47, 89, 79, 70):
+
+  | pool | today | the term at 0.75 | safe line | spoken W | spoken R |
+  |---|---|---|---|---|---|
+  | talk_v3a | 47 | **52** (+5) | 3 / 3 | 20 / 17 | 5 / 5 |
+  | A | 89 | **96** (+7) | 0 / 0 | 16 / 16 | 7 / 6 |
+  | A2 | 79 | **84** (+5) | 1 / 1 | 19 / 19 | 9 / 9 |
+  | A, second seeds | 70 | **79** (+9) | 4 / 4 | 19 / 18 | 12 / 10 |
+
+  Every guard holds on all four. Below 0.75 (0.4, 0.5) A2 speaks one W reply more than today; 0.75 and 1.0 hold it.
+  The first term tried (take-up without the zeroes) gained 3 to 9 and spoke 1 to 5 more W replies: the zeroes are
+  what keep W at today's count.
+- **What this says before the held read:** in-sample the term recovers 5 to 9 turns, under the gate's 12. The
+  short-input set is mostly thanks, greetings and questions about Cubby, where the term acts most; whether it reaches
+  12 there is what the held pools measure.
 
 ## Report
 <!-- Claude Code fills this in, then sets status: review -->
