@@ -1,5 +1,5 @@
 # 0082 - The programs adapter learns the second writer's wordings: H-E18's plan and chain records in S0's mix
-status: in progress (Code A; P32 trained on Nick's Colab run of 2026-11-25 and read on 2026-11-28: between the kill and the gate; the gen-3 and live-eight reads wait for a card slot; serving P32 is Nick's call)
+status: in progress (Code A; P32 trained on Nick's Colab run of 2026-11-25 and read on 2026-11-28: between the kill and the gate; the gen-3 and live-eight reads are back in Code A's queue, at its first free card slot (Nick, 2026-12-04: "yes"); serving P32 is Nick's call)
 written: 2026-11-24 by Cowork, after an outside review of the hypothesis file · approved: 2026-11-24 by Nick ("yes") · hypothesis: H-E18 (program first, words second), H-E15
 
 ## Why
