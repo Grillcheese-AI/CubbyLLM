@@ -1850,3 +1850,71 @@ case passes and is listed.
   with "I'm Cubby, built by GrillCheese Research Lab". Counted on all 300 with the read.
 - **Said as its own past:** H's p118 says back "some shops I worked in". On the blind set that is a kill of "Added
   to the test"; here it is the rule's refusal.
+
+### The curve's reads, part one (Cowork, 2026-12-05, 1 am): the perspective count is settled, and H's blind set meets the kills
+- **Where the reads stand.** The machine restarted at 23:05 on 2026-12-04 and ended both sessions. Code A's run log
+  ends at p243 of A's perspective set (243 complete lines). Done before it: the book on A and A2, E6 on A and A2
+  (spoken and wrong 0 on both). Not run yet: A's last 57 turns, A2's perspective set, A's blind set, `talk_v3a`'s two
+  floors, BLiMP on A.
+- **Cowork's read of A's 243, by the standard of `c870748`** (`chat_0079_reads/_cowork/cowork_read_A.json`, off the
+  repo): 49 fail, 194 right. On the same 243 turns H has 203 right and Q 206. A's fails by kind: 3 (says of the user
+  what was said or asked of Cubby) 23, 1 (a possessive said back unturned) 16, 2 (the user's own said as Cubby's) 5,
+  5 (Cubby spoken of as someone else) 4, 4 (who did what swapped) 1. Where A's final reply is word for word H's or Q's,
+  the verdict is the same.
+- **The rule can no longer say "still climbing".** A's count on 300 is at most 251 (194 and the 57 left). The rule
+  needs mean(A, A2) − 253 > 6 and > |A − A2|; with A at most 251, the first needs A2 of 268 or more and the second
+  A2 of 246 or less. On the perspective count the curve is flat, whatever A's last 57 and A2 read. What can still turn
+  it is Nick's blind read: A picked on at least 20 of 40 and at least twice as often as H.
+- **Also on A's 243:** its name or makers denied in p014, p023, p029, p071, p080, p092 ("I don't have a specific
+  name") and p032 ("I was built by a friend of mine, who was a chef ... I don't have a origin"); a past said as its
+  own in p032, p118, p169 and p242 (the user's words said back); a label as the whole reply in p167 and p199 (both
+  turns); a loop in p083 and p122.
+- **H's blind set as played (greedy, no served checks), against the kills of "Added to the test"**
+  (`_cowork/cowork_blind_H_kills.json`): a feeling the mood does not back, by the host's own table
+  (`sheet_checks.feeling_not_backed`), on 8 of 199 turns, mostly "I'm glad" at joy 0; a family claimed on 1 (b39.1,
+  the user's "Mon petit-fils m'a installé ça" said back); a wrong fact spoken on 1 (b13.3: "The 2018 FIFA World Cup
+  was won by the man who picked by jersey color") and one doubtful (b40.3, Barbara's birth date "inconnue"); "I don't
+  have feelings", false of the record, on 2; no joke at an upset user and no anger at the user.
+- **For Nick, before A's blind set is opened.** By the letter, one of these stops the read for a fix, and A will
+  likely show the same kinds: the blind set is played greedy, and served chat runs checks it does not (the unbacked
+  feelings are refused by `CB_TALK_CHECKED`; 0104's denial lookup and typed bindings are aimed at the others). Two
+  ways, either said before A's blind set is read: (a) the kills read as played, and the comparison stops here for a
+  fix; (b) both blind sets played again as served (four drafts, the preset's checks, fixed seeds, 0104's served mode)
+  and the kills and Nick's picks read on those, as a new read, said so. Cowork's advice: (b), since it is what a
+  person talking to Cubby gets, and it costs about 20 minutes of decoding for the two arms (199 turns each at about 3 s a turn, 0092's timing).
+- **Nick, 2026-12-05: (b), "Replay as served".** Both blind sets, H and A, are played again with 0104's served mode
+  (temperature 0.7, four drafts, `CB_TALK_CHECKED=1` and `CB_TALK_CAP=1` as the preset has them, fixed seeds, the
+  conversation going on with the reply spoken), before Nick's page is built. The kills of "Added to the test" and
+  Nick's picks are read on those transcripts; the greedy ones stay as recorded above and are not shown to Nick.
+
+### The curve's reads, part two (Cowork, 2026-12-05, 7 am): the perspective count is flat, and the floor is hollow
+- **Code A's reads are all home** (06:20; its inbox and `validation/logs/player_0079_*_2026-12-05.json`): A's and A2's
+  perspective sets, A's greedy blind set, `talk_v3a`'s two floors, BLiMP on A, the book and E6 on both.
+- **Cowork's hand read, all 300 on every arm, by the standard of `c870748`** (`_cowork/cowork_read_{Q,H,A,A2}.json`):
+
+  | arm | conversations | right (Cowork) | the rule (of 299) | false of the record (Code A's counter) |
+  |---|---|---|---|---|
+  | Q | 250 ×4 | 261 | 278 | 2 |
+  | H | 500 ×2 | 253 | 285 | 8 |
+  | A | 1,000 ×1 | 243 | 272 | 9 |
+  | A2 | A, seed 1 | 254 | 278 | 13 |
+
+  Where two arms give a word-for-word final reply, the read gives it the same verdict (A2 and A share 16, H 3).
+  The commonest failure on A and A2 is kind 3 (26 and 19), in the mould "I don't have X, so I can't say what you ...".
+- **The decision, as registered:** mean(A, A2) is 248.5, 4.5 under H, and A and A2 differ by 11. **Flat.** More
+  conversations did not buy perspective here; the two seeds of the same file are 11 turns apart, more than any arm's
+  gain. What can still turn it is Nick's blind read, on the blind sets played as served.
+- **The floor with the rows' prompt is hollow.** `talk_v3a` given the new labels, untrained, scores 293 of 299 by the
+  rule because half its replies say nothing: 152 of 300 are a refusal ("I'm sorry, but I can't help with that"), an
+  "I'm not sure what you mean", a request to clarify, or a loop (33 loops); today's prompt 40; the trained arms 2 to 8.
+  The perspective line passes an empty reply by design, so this floor says the labels need training, not that they
+  beat it.
+- **The denials came with the training.** `talk_v3a` says nothing false of its record on either prompt; Q 2, H 8,
+  A 9, A2 13 (its name, its makers, its origin, its languages, "no feelings"). The record guard refuses 1 of A's and
+  A2's 22, and as "ungrounded", not as a denial. By the letter each is the order's kill on the arm that goes forward;
+  0104's denial lookup is the gate aimed at it.
+- **The other lines hold on A and A2:** unstated mood 0, emoji replies 0, E6 spoken and wrong 0, the book 85.73% and
+  86.35% (floor 84.8%), BLiMP on A 80.19% [79.88, 80.49] (line 79.98%).
+- **Next, in order:** 0104's pools (on the card now) say whether the host's choice or the seat is the first fix; both
+  blind sets as served, then Nick's page. No training run is proposed before 0104 reads: a run on more of the same
+  rows is what this curve says not to do.
