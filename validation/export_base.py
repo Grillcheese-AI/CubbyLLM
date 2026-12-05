@@ -29,10 +29,12 @@ trunk alone, exactly as without a link: grilly2's loader refuses a tensor it doe
 link never enters its file, and an export without a link is unchanged.
 
 A base on the highway block (``meta["highway"]``, orders 0107 and 0108) exports each gated MinGRU layer's one
-(d, 4d) projection as ``mixer.highway.{weight,bias}`` (rows: gate, value, retention, the highway gate o), with no
+(d, 4d) projection as ``mixer.highway.{weight,bias}`` (rows: gate, value, retention, the highway gate o; with
+``out_gate`` silu (d, 5d): gate, value, retention, s, o), its conv (``conv`` 4) as ``mixer.conv.weight`` (d, 4, the
+current token's tap last), with no
 ``mixer_norm`` (the gate replaces it); under ``both`` the SwiGLU's own gate is ``ffn.highway_gate.{weight,bias}``,
 with no ``ffn_norm``. ``config.json`` gains ``highway`` and ``ffn_hidden_mingru`` (the trimmed SwiGLU width on those
-layers). grilly2 does not read these yet (its gate kernel is a later order): its loader refuses the unknown names
+layers), and ``conv`` / ``out_gate`` when set. grilly2 does not read these yet (its gate kernel is a later order): its loader refuses the unknown names
 rather than misreading them. Without ``highway`` the export is unchanged.
 """
 from __future__ import annotations
@@ -66,6 +68,8 @@ def named_tensors(model) -> dict:
             out[pre + "mixer.o_proj.weight"] = mix.o.weight
         elif hasattr(mix, "proj"):                                       # the highway mixer (orders 0107, 0108)
             out[pre + "mixer.highway.weight"], out[pre + "mixer.highway.bias"] = mix.proj.weight, mix.proj.bias
+            if getattr(mix, "k", 0):
+                out[pre + "mixer.conv.weight"] = mix.conv
         else:
             for mine, theirs in (("gate", mix.proj_g), ("value", mix.proj_v), ("decay", mix.proj_d)):
                 out[pre + f"mixer.{mine}.weight"] = theirs.weight
@@ -133,6 +137,11 @@ def grilly_config(meta: dict, model) -> dict:
         i = next(j for j in range(len(bb.mix)) if not bb.is_attn[j])
         f = bb.ffn[i].ffn if hasattr(bb.ffn[i], "gate") else bb.ffn[i]
         mem.update(highway=bb.highway, ffn_hidden_mingru=f.g.out_features)
+        mix = bb.mix[i]
+        if mix.k:
+            mem["conv"] = mix.k
+        if mix.out_gate != "off":
+            mem["out_gate"] = mix.out_gate
     return {
         "model_type": "cubby",
         "vocab_size": meta["vocab"], "vocab_real": meta["vocab_real"],

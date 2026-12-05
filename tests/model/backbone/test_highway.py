@@ -86,7 +86,7 @@ def test_the_scan_reads_the_same_tensors_as_without_the_gate(monkeypatch):
     (xs0, a0), (xs1, a1) = seen
     assert torch.equal(xs0, xs1) and torch.equal(a0, a1)
     with torch.no_grad():                            # and the gate mixes that scan's output with the input
-        o = torch.sigmoid(new.parts(x)[3])
+        o = torch.sigmoid(new.parts(x)[-1])
         assert torch.allclose(new(x), o * (y_old - x), atol=1e-6)
 
 
@@ -95,7 +95,7 @@ def test_the_gate_starts_mostly_closed():
     assert torch.all(mix.proj.bias[3 * D:] == hw.GATE_BIAS) and torch.all(mix.proj.bias[2 * D:3 * D] == 1.0)
     assert torch.all(hw.HighwayFFN(D, 64).gate.bias == hw.GATE_BIAS)
     with torch.no_grad():
-        o = torch.sigmoid(mix.parts(torch.zeros(1, D))[3])
+        o = torch.sigmoid(mix.parts(torch.zeros(1, D))[-1])
     assert torch.allclose(o, torch.full_like(o, 0.2689), atol=1e-4)
 
 

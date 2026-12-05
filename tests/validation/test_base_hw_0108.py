@@ -1,8 +1,9 @@
 """Order 0108: the base on the highway block, in ``validation/train_base.py``.
 
-Pinned: ``CB_HIGHWAY=off`` leaves today's meta exactly (the key absent) and builds the same weights at the same seed;
-``mixer`` keeps today's shape within 1% of its parameters; the fixed-steps schedule gives, at every step today's two
-runs logged, the learning rate they logged; a ten-step run with ``highway=mixer`` trains, logs its comparison with a
+Pinned: the three flags off (``CB_HIGHWAY``, ``CB_CONV``, ``CB_OUT_GATE``) leave today's meta exactly (the keys absent)
+and build the same weights at the same seed; the order's block (both, conv 4, silu) keeps today's shape within 1% of its
+parameters; the fixed-steps schedule gives, at every step today's two runs logged, the learning rate they logged; a
+ten-step run on the order's block trains, logs its comparison with a
 reference at each evaluation, ends with a final checkpoint that ``load_base`` reloads into the highway model, tensor for tensor, and
 ``export_base`` writes with its gate tensors; the stop rule stops a run, and a stopped run does not resume.
 """
@@ -35,12 +36,17 @@ def _tb():
     return train_base
 
 
-def test_off_leaves_todays_meta_and_mixer_adds_one_key(monkeypatch):
+BLOCK = {"highway": "both", "conv": 4, "out_gate": "silu"}                 # the order's runs
+
+
+def test_off_leaves_todays_meta_and_the_block_adds_its_keys(monkeypatch):
     tb = _tb()
-    monkeypatch.setattr(tb, "HIGHWAY", "off")
+    assert (tb.HIGHWAY, tb.CONV, tb.OUT_GATE) == ("off", 0, "off")
     assert tb.arch_meta(127996, 128000) == TODAY
-    monkeypatch.setattr(tb, "HIGHWAY", "mixer")
-    assert tb.arch_meta(127996, 128000) == dict(TODAY, highway="mixer")
+    monkeypatch.setattr(tb, "HIGHWAY", "both")
+    monkeypatch.setattr(tb, "CONV", 4)
+    monkeypatch.setattr(tb, "OUT_GATE", "silu")
+    assert tb.arch_meta(127996, 128000) == dict(TODAY, **BLOCK)
 
 
 def test_off_builds_the_same_weights_at_the_same_seed():
@@ -51,15 +57,16 @@ def test_off_builds_the_same_weights_at_the_same_seed():
     assert len(pa) == len(pb) and all(torch.equal(x, y) for x, y in zip(pa, pb))
 
 
-def test_mixer_keeps_todays_size_within_one_percent():
+@pytest.mark.parametrize("block", [{"highway": "mixer"}, BLOCK])
+def test_the_block_keeps_todays_size_within_one_percent(block):
     tb = _tb()
     n = {}
-    for hw in ("off", "mixer"):
+    for name, meta in (("off", TODAY), ("on", dict(TODAY, **block))):
         with torch.device("meta"):
-            m = tb.build_model(dict(TODAY, **({} if hw == "off" else {"highway": hw})), torch.device("meta"))
-        n[hw] = sum(p.numel() for p in tb.params_of(m))
+            m = tb.build_model(meta, torch.device("meta"))
+        n[name] = sum(p.numel() for p in tb.params_of(m))
     assert abs(n["off"] / 576.2e6 - 1) < 1e-3                       # the log's "params 576.2M"
-    assert abs(n["mixer"] / n["off"] - 1) < 0.01
+    assert abs(n["on"] / n["off"] - 1) < 0.01
 
 
 @pytest.mark.parametrize("name,steps,peak", [("base450m_metrics.jsonl", 21103, 6e-4),
@@ -95,7 +102,7 @@ def _run(tmp, cache, **extra):
                CB_WARMUP="3", CB_LOG="1", CB_VAL_TOKENS="200", CB_WALL_H="10000", CB_STABLE_END="0",
                CB_DECAY_FRAC="0.2", CB_SEED="0", CB_LR="1e-3", CB_COMPILE="0", CB_EVAL_WINDOWS="2",
                CB_CORPUS=str(cache), CB_LOCAL_DIR=str(tmp / "local"), CB_DRIVE_DIR=str(tmp / "drive"),
-               CB_HIGHWAY="mixer", CUBBY_SPM="", OMP_NUM_THREADS="2", MKL_NUM_THREADS="2", **extra)
+               CB_HIGHWAY="both", CB_CONV="4", CB_OUT_GATE="silu", CUBBY_SPM="", OMP_NUM_THREADS="2", MKL_NUM_THREADS="2", **extra)
     os.makedirs(tmp / "drive", exist_ok=True)
     return subprocess.run([sys.executable, os.path.join(VALIDATION, "train_base.py")], cwd=ROOT, env=env,
                           capture_output=True, text=True, timeout=600)
@@ -113,7 +120,7 @@ def test_a_ten_step_highway_run_compares_saves_reloads_and_exports(tmp_path):
     from cubbyllm.model.backbone import highway
     r = _run(tmp_path, _corpus(tmp_path), CB_NAME="hw", CB_COMPARE=str(_reference(tmp_path, 9.0)))
     assert r.returncode == 0, r.stdout[-3000:] + r.stderr[-3000:]
-    assert "scan: the torch log-domain scan" in r.stdout and "highway mixer" in r.stdout
+    assert "scan: the torch log-domain scan" in r.stdout and "highway both conv 4 out_gate silu" in r.stdout
     assert "cache manifest " in r.stdout and "[ref] step 4  today's mix 9.0000" in r.stdout
     recs = [json.loads(x) for x in open(tmp_path / "drive" / "hw_metrics.jsonl", encoding="utf-8")]
     sched = {"warmup": 3, "steps": 10, "decay_start": 8}
@@ -124,17 +131,21 @@ def test_a_ten_step_highway_run_compares_saves_reloads_and_exports(tmp_path):
     assert sorted(comp) == [4, 8, 10] and comp[10]["ref_step"] == 8
     final = tmp_path / "drive" / "hw_final.pt"
     ck = torch.load(final, map_location="cpu", weights_only=False)
-    assert ck["meta"]["highway"] == "mixer" and ck["step"] == 10
+    assert {k: ck["meta"][k] for k in BLOCK} == BLOCK and ck["step"] == 10
     a = tb.load_base(str(final))                                      # rebuilt from the meta: the highway layers
     pa = tb.params_of(a)
     assert len(pa) == len(ck["params"]) and all(torch.equal(p, q) for p, q in zip(pa, ck["params"]))
     assert type(a.backbone.mix[1]).__name__ == "HighwayMixer"
     named, cfg = export_base.named_tensors(a), export_base.grilly_config(ck["meta"], a)
-    assert cfg["highway"] == "mixer" and cfg["ffn_hidden_mingru"] == highway.ffn_hidden(16, "mixer")
+    assert {k: cfg[k] for k in BLOCK} == BLOCK and cfg["ffn_hidden_mingru"] == highway.ffn_hidden(16, "both", 2, "silu")
     gated = [i for i in range(5) if not a.backbone.is_attn[i]]
     for i in gated:
-        assert torch.equal(named[f"model.layers.{i}.mixer.highway.weight"], a.backbone.mix[i].proj.weight)
-        assert f"model.layers.{i}.mixer_norm.weight" not in named and f"model.layers.{i}.ffn_norm.weight" in named
+        pre = f"model.layers.{i}."
+        assert torch.equal(named[pre + "mixer.highway.weight"], a.backbone.mix[i].proj.weight)
+        assert named[pre + "mixer.highway.weight"].shape == (5 * 16, 16)
+        assert torch.equal(named[pre + "mixer.conv.weight"], a.backbone.mix[i].conv)
+        assert torch.equal(named[pre + "ffn.highway_gate.weight"], a.backbone.ffn[i].gate.weight)
+        assert pre + "mixer_norm.weight" not in named and pre + "ffn_norm.weight" not in named
     assert "model.layers.0.mixer_norm.weight" in named and "model.layers.0.mixer.qkv.weight" in named
 
 

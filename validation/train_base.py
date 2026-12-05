@@ -166,6 +166,10 @@ FFN_MULT = _env("CB_FFN_MULT", 2)            # SwiGLU width / D; 2 = every base 
 # order 0108 (H-D6): "mixer" / "both" put highway gates in place of the MinGRU layers' norms (backbone/highway.py, with
 # SwiGLU's trim on those layers); "off" = every base so far, and the meta is unchanged.
 HIGHWAY = _env("CB_HIGHWAY", "off", str)
+# order 0108 (H-D7), on a gated mixer only: a causal depthwise conv of width CB_CONV (0 | 4) on the value path, and an
+# output gate CB_OUT_GATE (off | silu): m = h * SiLU(W_s x). Absent from the meta at their defaults.
+CONV = _env("CB_CONV", 0)
+OUT_GATE = _env("CB_OUT_GATE", "off", str)
 # order 0108: a finished run's metrics to print beside this one's at every evaluation (validation/base_compare.py),
 # and the stop rule: at the first evaluation at or after CB_STOP_AT, more than CB_STOP_MARGIN above it stops the run.
 COMPARE = _env("CB_COMPARE", "", str)
@@ -422,6 +426,10 @@ def arch_meta(vocab_real: int, vocab: int) -> dict:
         meta["ffn_mult"] = FFN_MULT
     if HIGHWAY != "off":              # absent off, for the same reason
         meta["highway"] = HIGHWAY
+    if CONV:
+        meta["conv"] = CONV
+    if OUT_GATE != "off":
+        meta["out_gate"] = OUT_GATE
     if MEM_EVERY:                     # absent at 0, for the same reason
         meta["mem_topk"], meta["mem_key"] = MEM_TOPK, MEM_KEY
     if SPATIAL:                       # absent at 0, for the same reason
@@ -1003,7 +1011,8 @@ def train(dev):
     from base_compare import cache_manifest
     print(f"cache manifest {cache_manifest(CORPUS)[:16]} ({CORPUS})", flush=True)
     print(f"scan: {'the fused Triton kernel' if _mg.TRITON else 'the torch log-domain scan'} (CB_MINGRU_TRITON)"
-          f" | highway {meta.get('highway', 'off')}", flush=True)
+          f" | highway {meta.get('highway', 'off')} conv {meta.get('conv', 0)} out_gate {meta.get('out_gate', 'off')}",
+          flush=True)
     ref = None
     if COMPARE:
         from base_compare import Reference

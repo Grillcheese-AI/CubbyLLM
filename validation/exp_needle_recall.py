@@ -109,7 +109,8 @@ def build(meta, dev):
                                   mem_every=int(meta.get("mem_every", 0)),
                                   mem_topk=int(meta.get("mem_topk", 8)),
                                   mem_key=int(meta.get("mem_key", 64)),
-                                  highway=str(meta.get("highway", "off")))
+                                  highway=str(meta.get("highway", "off")), conv=int(meta.get("conv", 0)),
+                                  out_gate=str(meta.get("out_gate", "off")))
     else:
         backbone = MinGRUBackbone(d, L, highway=str(meta.get("highway", "off")))
     torch.manual_seed(0)

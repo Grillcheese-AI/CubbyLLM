@@ -36,6 +36,8 @@ def build_model(meta: dict, dev, seed: int = 0, grad_checkpoint: bool = False) -
                                 mem_every=int(meta.get("mem_every", 0) or 0),
                                 mem_topk=int(meta.get("mem_topk", 8)), mem_key=int(meta.get("mem_key", 64)),
                                 highway=str(meta.get("highway", "off")),   # order 0107; absent = off
+                                conv=int(meta.get("conv", 0)),              # order 0108; absent = none
+                                out_gate=str(meta.get("out_gate", "off")),
                                 grad_checkpoint=grad_checkpoint),
         memory=MemoryLayer(BasisHyperGenerator(ctx_dim=meta["ctx"], d_model=d,
                                                n_layers=n_layers, n_basis=meta["gen_basis"],
