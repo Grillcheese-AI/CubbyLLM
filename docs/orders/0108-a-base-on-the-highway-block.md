@@ -1,5 +1,5 @@
 # 0108 — A new base on the highway block, at the current base's tokens and recipe
-status: approved
+status: in progress (Code B, 2026-12-05)
 written: 2026-12-05 by Cowork (Nick: "I think we should retrain on the new arch first to test it", then "Train a full new base now") · approved: 2026-12-05 by Nick · taker: Code B (Cowork's proposal: the code and the notebooks are CPU work, and Code B built the block; Cowork runs the notebooks) · hypothesis: H-D6 at full scale
 
 ## Why
