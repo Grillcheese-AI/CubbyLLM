@@ -13,6 +13,7 @@ from __future__ import annotations
 
 import json
 import os
+from contextlib import contextmanager
 
 from ..core.protocols import Wiring
 
@@ -134,6 +135,34 @@ def ranked_processor(choose, widths=(32, 512)):
     return _Ranked()
 
 
+def fast_decode() -> bool:
+    """``CB_FAST_DECODE`` (order 0099, off by default): decode with grilly2's three decode options (its
+    ``docs/decode.md``): ``linear``'s kernel by rows and shape, the one-token step captured once and replayed
+    (``graph_steps``; not for a model with memory layers, nor on the shortlist's greedy one-row path, which has its own
+    loop), and each LoRA layer in two launches (``fused_lora``). Bit-identical logits for the replay; the kernel and
+    the fused path round as the unfused layers do under the shape rule, and order 0099's token test pins the tokens.
+    Off (unset or ``0``): the call is the one before, word for word."""
+    return os.environ.get("CB_FAST_DECODE", "0") not in ("", "0")
+
+
+@contextmanager
+def _fast_options(model, g):
+    """The options of ``fast_decode`` set around one ``generate`` and put back after (they are grilly-wide switches);
+    yields the extra ``model.generate`` kwargs. A grilly without them is refused: the flag asks for them."""
+    from grilly import _C
+    from grilly.infer import lora
+    if not hasattr(_C, "gemv_by_shape") or not hasattr(lora, "fused_lora"):
+        raise RuntimeError("CB_FAST_DECODE needs grilly2 with gemv_by_shape and fused_lora (CubbyLLM order 0099)")
+    memory = getattr(getattr(model, "config", None), "memory_layers", None)
+    extra = {"graph_steps": True} if getattr(model, "supports_graph_steps", False) and not memory else {}
+    shape, fused = _C.gemv_by_shape(True), lora.fused_lora(True)
+    try:
+        yield extra
+    finally:
+        _C.gemv_by_shape(shape)
+        lora.fused_lora(fused)
+
+
 def generate(model, rows: list, max_new_tokens: int, eos: int, temperature: float = 0.0, top_k: int = 40,
              seed: "int | None" = None, g=None, logits_processor=None, prefix_allowed_tokens_fn=None, streamer=None) -> list:
     """Rows of token ids -> each row with its continuation (as lists), greedy; sampled at ``temperature`` > 0, seeded
@@ -149,6 +178,13 @@ def generate(model, rows: list, max_new_tokens: int, eos: int, temperature: floa
         g.manual_seed(int(seed))
     hook = {k: v for k, v in (("logits_processor", logits_processor),
                               ("prefix_allowed_tokens_fn", prefix_allowed_tokens_fn), ("streamer", streamer)) if v is not None}
+    if fast_decode():
+        with _fast_options(model, g) as extra:
+            return _generate(model, rows, max_new_tokens, eos, temperature, top_k, g, {**hook, **extra})
+    return _generate(model, rows, max_new_tokens, eos, temperature, top_k, g, hook)
+
+
+def _generate(model, rows, max_new_tokens, eos, temperature, top_k, g, hook) -> list:
     with g.no_grad():
         if temperature > 0:
             out = model.generate(g.tensor(rows), max_new_tokens=max_new_tokens, eos_token_id=eos,
