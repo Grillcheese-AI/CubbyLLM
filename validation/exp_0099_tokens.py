@@ -3,7 +3,10 @@ seats over a fixed set.
 
 The fixed set is the prompts the seats are given on 0092's 10 held conversations (``exp_0092_addendum.conversations``,
 seed 7: 30 user turns), through the server's board turn with 0092's ``cap`` setting (``CB_TALK_CHECKED`` and
-``CB_TALK_CAP``): every talk decode's prompt, and the first ``--programs`` (30) prompts of the programs seat. Each seat
+``CB_TALK_CAP``): every talk decode's prompt, and the first ``--programs`` (30) prompts of the programs seat. The
+conversations give 17 distinct programs prompts; the rest are taken by asking 0083's gen-3 held questions
+(``exp_0083_repeat.gen3_rows``, seed 7, in that order) on the same boot, fresh, until the programs prompts reach
+``--programs`` (Cowork, 2026-12-04: the order's 30 stand). Each record keeps the set it came from. Each seat
 call is caught before it runs (the served call then runs as it would, flag off). Its prompt is decoded greedily
 with the flag off and on, under the call's adapter, for the call's ``max_new_tokens``, at 1 row and at 4 rows of
 the same prompt. At 1 row the route-5 shortlist picks the tokens when the trunk has a route, and the replay is not
@@ -128,7 +131,7 @@ def main() -> None:
             n_prog = sum(1 for d in done if d["seat"] == "programs")
             if key not in seen and (seat == "talk" or (seat == "programs" and n_prog < a.programs)):
                 seen.add(key)
-                rec = {"seat": seat, **compare(_t, role, list(rows[0]), max_new_tokens)}
+                rec = {"seat": seat, "set": source[0], **compare(_t, role, list(rows[0]), max_new_tokens)}
                 done.append(rec)
                 with rows_path.open("a", encoding="utf-8") as f:
                     f.write(json.dumps(rec) + "\n")
@@ -136,12 +139,24 @@ def main() -> None:
                 print(f"{seat:8s} {len(done):3d} new {max_new_tokens:3d} diff {d}", flush=True)
             return _plain(role, rows, max_new_tokens, *args, **kw)
         trunk.generate = caught
+    source = ["0092 held conversations"]
     for c, turns in enumerate(convs):
         brain.chat.history, brain.lookup_offer, brain.chat._turns = [], None, 1000 * c
         for text in turns:
             brain.chat.last_draws = None
             post._board_turn(None, brain, text, {})
-    summary = {"order": "0099", "date": datetime.date.today().isoformat(), "convs": len(convs), "by": {}}
+    from exp_0083_repeat import gen3_rows
+    source[0], asked = "0083 gen-3 held questions", 0
+    for row in gen3_rows(600, a.seed):
+        if sum(1 for d in done if d["seat"] == "programs") >= a.programs:
+            break
+        brain.chat.history, brain.lookup_offer, brain.chat.last_draws = [], None, None
+        post._board_turn(None, brain, row["q"], {})
+        asked += 1
+    summary = {"order": "0099", "date": datetime.date.today().isoformat(), "convs": len(convs), "gen3_asked": asked,
+               "prompts_by_set": {f"{d['seat']}|{d['set']}": sum(1 for e in done if (e["seat"], e["set"]) ==
+                                                                  (d["seat"], d["set"])) for d in done},
+               "by": {}}
     for seat in ("talk", "programs"):
         for rows in (1, 4):
             recs = [d["rows"][rows] for d in done if d["seat"] == seat]
