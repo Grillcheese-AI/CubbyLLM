@@ -219,7 +219,8 @@ is H-K2's surprise gate, and the design's gradual swap (a parallel branch with i
 out) is how to add it to `base450m_cont` without a new base. Snapshots of the state (a document pre-read into a
 sub-MB matrix) are context, never facts: lossy by construction, while Cubby's facts come from the checked store. **The
 trigger:** 0105's prompt dump counts the served chat prompts over 512 tokens; when long conversations cross the window,
-this line has the reason H-E20 asked for.
+this line has the reason H-E20 asked for. **First read (0105's dump, Code A `607d8c0`, 2026-12-05):** 0 of 450 served
+chat prompts over 512 tokens (the longest 229, today's shape; means 81 to 120): no reason yet.
 
 **H-K9 — Jumps in time with a composition law: a learned flow map Φ_k on the trunk's state that gives the state k steps
 ahead in one application, trained with the semigroup consistency Φ_j ∘ Φ_k = Φ_{j+k}, so prospection's keyframes cost a
