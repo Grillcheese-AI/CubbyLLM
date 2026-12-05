@@ -1,0 +1,84 @@
+{
+ "order": "0105",
+ "what": "HelpSteer3's slice for the talk seat (step 1)",
+ "revision": "f6d145777bcbde96137596340fab89793acd1031",
+ "licence": "CC BY 4.0 (its card). HelpSteer3 (nvidia/HelpSteer3, revision f6d14577), NVIDIA: Wang et al., 2025, 'HelpSteer3-Preference: Open Human-Annotated Preference Data across Diverse Tasks and Languages' and 'HelpSteer3: Human-Annotated Feedback and Edit Data to Empower Inference-Time Scaling in Open-Ended General-Domain Tasks'.",
+ "cap_words": 64832,
+ "limit": 512,
+ "held_strings": 1496,
+ "parts": {
+  "human": {
+   "read": 13740,
+   "domain_or_language": 8585,
+   "not_one_user_turn": 2485,
+   "fits_128": 452,
+   "fits_256": 958,
+   "over_limit": 525,
+   "with_a_list": 376,
+   "screened_minors": 253,
+   "same_user_turn": 652,
+   "screened_sexual": 42,
+   "denial_or_name": 19,
+   "form_out": {
+    "heading": 76,
+    "table": 10,
+    "code": 8
+   },
+   "denials_by_pattern": {
+    "model_name": 5,
+    "en_as_an_ai": 4,
+    "maker_meta": 4,
+    "en_made_by": 3,
+    "en_no_inner_life": 2,
+    "fr_en_tant_que": 2,
+    "en_i_am_an_ai": 1
+   },
+   "passed_rules": 1085,
+   "kept_after_cap": 364,
+   "answer_words": 64573,
+   "kept_by_lang": {
+    "en": 324,
+    "fr": 40
+   },
+   "kept_with_a_list": 121,
+   "never_list": 295
+  },
+  "generated": {
+   "read": 38459,
+   "domain_or_language": 19962,
+   "not_one_user_turn": 8996,
+   "fits_128": 1122,
+   "fits_256": 2082,
+   "over_limit": 1373,
+   "with_a_list": 940,
+   "preference_not_clear": 2969,
+   "screened_minors": 667,
+   "screened_sexual": 97,
+   "denial_or_name": 68,
+   "same_user_turn": 1409,
+   "form_out": {
+    "heading": 381,
+    "table": 18,
+    "code": 34
+   },
+   "denials_by_pattern": {
+    "en_as_an_ai": 27,
+    "en_i_am_an_ai": 22,
+    "en_no_inner_life": 16,
+    "en_made_by": 12,
+    "model_name": 9,
+    "maker_meta": 1,
+    "fr_je_suis_une_ia": 1
+   },
+   "passed_rules": 2485,
+   "kept_after_cap": 343,
+   "answer_words": 64723,
+   "kept_by_lang": {
+    "en": 339,
+    "fr": 4
+   },
+   "kept_with_a_list": 117,
+   "never_list": 764
+  }
+ }
+}

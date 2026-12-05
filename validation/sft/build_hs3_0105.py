@@ -10,7 +10,8 @@
 The rules, fixed by the order before the fetch (2026-12-05), applied in this order, each one's count kept:
 domain ``general`` (English) or ``multilingual`` in French; one user turn only; the user turn screened (sexual content,
 minors: a hit goes to the never-list, ids only); the answer's form (no code block, table or heading; lists kept and
-counted); the answer's length in the base's tokens (128 since Cowork's change of 2026-12-05, before any training;
+counted); the answer's length in the base's tokens (512, the attention window, since Nick's change of 2026-12-05,
+before any training; ``--limit 128`` gives Cowork's first change;
 ``--limit cap`` gives the first build's rule, ``talk_cap``'s: 64, or 160 for an explanation; 128 and 256 counted); the record's denials and the model names (``DENY``, each pattern counted); nothing
 held (the perspective, blind, routing and development sets and Nick's rows, folded: an exact match is dropped and
 counted, the order expects 0); one row a user turn; then a cap per part of ``CAP_WORDS`` answer words, drawn by the
@@ -48,7 +49,8 @@ LICENCE = ("CC BY 4.0 (its card). HelpSteer3 (nvidia/HelpSteer3, revision f6d145
            "'HelpSteer3: Human-Annotated Feedback and Edit Data to Empower Inference-Time Scaling in Open-Ended "
            "General-Domain Tasks'.")
 CAP_WORDS = 64832                     # half the drafted chat rows' answer words (the order's line)
-LIMIT = 128                           # the answer's most tokens (Cowork's change of 2026-12-05; the first build: talk_cap)
+LIMIT = 512                           # the answer's most tokens: the base's attention window (Nick, 2026-12-05; before:
+                                      # 128, Cowork's change; the first build: talk_cap)
 CLEAR = {-3, -2, 2, 3}
 HELD = ["chat_0079_perspective/perspective_set.jsonl", "chat_0079_blind/blind_set.jsonl",
         "chat_0079_blind/blind_openers_topical.jsonl", "chat_0079_dev/dev_set.jsonl",

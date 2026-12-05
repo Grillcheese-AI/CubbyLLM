@@ -5,8 +5,8 @@
 
 The rules, fixed by the order before the fetch: the rows with an empty ``context`` only (no passage to read), every
 category that remains, counted by category; then HelpSteer3's slice rules as they now stand (``build_hs3_0105.passes``:
-the screen, the form, 128 tokens, the denials and names, nothing held), one row an instruction, the talk shape. The
-human part is HelpSteer3's edits (``hs3_human_0105.jsonl``, the 128-token build, every row kept) and then Dolly's
+the screen, the form, the length limit (``hs.LIMIT``), the denials and names, nothing held), one row an instruction, the talk shape. The
+human part is HelpSteer3's edits (``hs3_human_0105.jsonl``, built at the same limit, every row kept) and then Dolly's
 rows in the order of the SHA-256 of ``0105:dolly:<the instruction>``, until the part's cap (``CAP_WORDS``) would be
 passed. Writes ``dolly_human_0105.jsonl`` and ``human_part_0105.jsonl`` (both off the repo, each row tagged by its
 source); the manifest holds counts, the licence and the share-alike terms only.
@@ -96,14 +96,16 @@ def main(argv=None) -> int:
     ap = argparse.ArgumentParser(description=__doc__.split("\n\n")[0])
     ap.add_argument("--src", default=expand("$CUBBY_DATASETS/hf_0105/databricks-dolly-15k"))
     ap.add_argument("--slice", default=expand("$CUBBY_DATASETS/hf_0105/slice"))
-    ap.add_argument("--manifest", default=str(ROOT / "validation" / "logs" /
-                                              f"build_dolly_0105_{datetime.date.today().isoformat()}.json"))
+    ap.add_argument("--limit", type=int, default=hs.LIMIT)
+    ap.add_argument("--manifest", default="")
     a = ap.parse_args(argv)
+    a.manifest = a.manifest or str(ROOT / "validation" / "logs" /
+                                   f"build_dolly_0105_{a.limit}_{datetime.date.today().isoformat()}.json")
     t = Tokenizer.from_file(expand("$CUBBY_MODELS/base450m_cont/grilly/tokenizer.json"))
     tok = lambda s: t.encode(s, add_special_tokens=False).ids                     # noqa: E731
     held = hs.held_folds([data_dir(h) for h in hs.HELD])
     rows = (json.loads(x) for x in open(pathlib.Path(a.src) / "databricks-dolly-15k.jsonl", encoding="utf-8"))
-    dolly, never, stats = candidates(rows, tok, held)
+    dolly, never, stats = candidates(rows, tok, held, a.limit)
     sl = pathlib.Path(a.slice)
     hs3 = [json.loads(x) for x in open(sl / "hs3_human_0105.jsonl", encoding="utf-8") if x.strip()]
     drawn = fill(hs3, dolly)
@@ -114,7 +116,7 @@ def main(argv=None) -> int:
     (sl / "dolly_human_0105.never.txt").write_text("\n".join(never) + "\n", encoding="utf-8")
     words = lambda rs: sum(len(r["answer"].split()) for r in rs)                  # noqa: E731
     man = {"order": "0105", "what": "Dolly-15k into the human part (the change before any training)",
-           "revision": REVISION, "licence": LICENCE, "limit": hs.LIMIT, "cap_words": hs.CAP_WORDS,
+           "revision": REVISION, "licence": LICENCE, "limit": a.limit, "cap_words": hs.CAP_WORDS,
            "dolly": {**stats, "drawn": len(drawn), "drawn_words": words(drawn),
                      "drawn_by_category": dict(collections.Counter(r["category"] for r in drawn).most_common()),
                      "drawn_with_a_list": sum(r["list"] for r in drawn)},
