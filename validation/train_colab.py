@@ -89,6 +89,9 @@ BACKBONE = os.environ.get("CB_BACKBONE", "hybrid")
 ATTN_EVERY = _env("CB_ATTN_EVERY", 3)        # attention on layers 0, 3, 6, ...
 ATTN_WINDOW = _env("CB_WINDOW", 512)         # sliding-window size (bounded KV)
 ATTN_HEADS = _env("CB_HEADS", 8)             # attention heads (must divide CB_D)
+# CB_HIGHWAY (order 0107, H-D6): 'off' (default) = today's norms; 'mixer' = a highway gate in place of the
+# MinGRU layers' mixer norm + residual; 'both' = SwiGLU's too. Written into the meta so the needle rebuilds it.
+HIGHWAY = os.environ.get("CB_HIGHWAY", "off")
 # CB_MEM_EVERY: episodic memory (rung 0.0.5, H-D5) — reads the BEYOND-window
 # causal past via a differentiable top-K lookup (HDC/SimHash as the O(1) index).
 # 0 (default) = off; HybridBackbone constructs no MemoryRead modules at all, so
@@ -149,8 +152,8 @@ def _make_backbone():
     if BACKBONE == "hybrid":
         return HybridBackbone(D, N_LAYERS, attn_every=ATTN_EVERY, window=ATTN_WINDOW,
                               heads=ATTN_HEADS, grad_checkpoint=GRAD_CKPT,
-                              mem_every=MEM_EVERY, mem_topk=MEM_TOPK, mem_key=MEM_KEY)
-    return MinGRUBackbone(D, N_LAYERS, grad_checkpoint=GRAD_CKPT)
+                              mem_every=MEM_EVERY, mem_topk=MEM_TOPK, mem_key=MEM_KEY, highway=HIGHWAY)
+    return MinGRUBackbone(D, N_LAYERS, grad_checkpoint=GRAD_CKPT, highway=HIGHWAY)
 
 
 def build(vocab, dev):
@@ -492,6 +495,8 @@ def main():
             "backbone": BACKBONE, "attn_every": ATTN_EVERY,
             "window": ATTN_WINDOW, "heads": ATTN_HEADS,
             "mem_every": MEM_EVERY, "mem_topk": MEM_TOPK, "mem_key": MEM_KEY}
+    if HIGHWAY != "off":                       # absent when off, so older checkpoints still resume
+        meta["highway"] = HIGHWAY
     start_step = 0
     if CKPT and os.path.exists(CKPT):
         start_step = load_ckpt(CKPT, model, loop.opt, dev, meta)

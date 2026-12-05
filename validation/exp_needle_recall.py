@@ -107,9 +107,10 @@ def build(meta, dev):
                                   heads=int(meta.get("heads", 8)),
                                   mem_every=int(meta.get("mem_every", 0)),
                                   mem_topk=int(meta.get("mem_topk", 8)),
-                                  mem_key=int(meta.get("mem_key", 64)))
+                                  mem_key=int(meta.get("mem_key", 64)),
+                                  highway=str(meta.get("highway", "off")))
     else:
-        backbone = MinGRUBackbone(d, L)
+        backbone = MinGRUBackbone(d, L, highway=str(meta.get("highway", "off")))
     torch.manual_seed(0)
     m = CubbyModel(
         config=CubbyConfig(d_model=d, n_layers=L, ctx_dim=CTX_DIM, vocab_core=V),

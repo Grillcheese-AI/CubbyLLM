@@ -157,13 +157,19 @@ class MinGRUBackbone(nn.Module):
     """
 
     def __init__(self, d_model: int, n_layers: int = 2,
-                 grad_checkpoint: bool = False):
+                 grad_checkpoint: bool = False, highway: str = "off"):
         super().__init__()
         self.d_model = int(d_model)
-        self.n1 = nn.ModuleList([_RMSNorm(d_model) for _ in range(n_layers)])
-        self.mix = nn.ModuleList([_MinGRUMixer(d_model) for _ in range(n_layers)])
-        self.n2 = nn.ModuleList([_RMSNorm(d_model) for _ in range(n_layers)])
-        self.ffn = nn.ModuleList([_SwiGLU(d_model) for _ in range(n_layers)])
+        from . import highway as _hw          # order 0107: "off" (the default) builds today's layers, in today's order
+        self.highway = _hw.check(highway)
+        if self.highway == "off":
+            self.n1 = nn.ModuleList([_RMSNorm(d_model) for _ in range(n_layers)])
+            self.mix = nn.ModuleList([_MinGRUMixer(d_model) for _ in range(n_layers)])
+            self.n2 = nn.ModuleList([_RMSNorm(d_model) for _ in range(n_layers)])
+            self.ffn = nn.ModuleList([_SwiGLU(d_model) for _ in range(n_layers)])
+        else:
+            parts = [_hw.layer(d_model, self.highway) for _ in range(n_layers)]
+            self.n1, self.mix, self.n2, self.ffn = (nn.ModuleList(p) for p in zip(*parts))
         # grad_checkpoint: recompute each layer in backward instead of storing its
         # activations — the big activation-memory saver at 2B/deep (32 layers), so a
         # much larger batch fits. ~30% more compute; the batch win dominates.

@@ -1,0 +1,99 @@
+{
+ "order": "0107",
+ "date": "2026-12-05",
+ "shape": {
+  "d": 512,
+  "L": 8,
+  "attn_every": 3,
+  "window": 512,
+  "heads": 8,
+  "batch": 1
+ },
+ "tokens": 1000,
+ "warmup": 100,
+ "threads": 6,
+ "torch": "2.4.1+cpu",
+ "cpu": "Intel64 Family 6 Model 151 Stepping 5, GenuineIntel",
+ "note": "CPU, random weights; the other session's load was not checked, so read the arms against each other, not as absolute times",
+ "arms": {
+  "off": {
+   "median_ms": 5.1488,
+   "p90_ms": 5.7008,
+   "minigru_layer_ops": 37,
+   "ops_by_name": {
+    "mul": 7,
+    "t": 6,
+    "add": 5,
+    "addmm": 3,
+    "mm": 3,
+    "pow": 2,
+    "mean": 2,
+    "rsqrt": 2,
+    "sigmoid": 2,
+    "select": 1,
+    "tanh": 1,
+    "mul_": 1,
+    "add_": 1,
+    "silu": 1
+   },
+   "norm_reductions": 4,
+   "params": 19676672,
+   "ffn_hidden_on_mingru_layers": 1024,
+   "params_vs_off": 0.0,
+   "median_vs_off": 0.0
+  },
+  "mixer": {
+   "median_ms": 5.1114,
+   "p90_ms": 5.9565,
+   "minigru_layer_ops": 31,
+   "ops_by_name": {
+    "mul": 6,
+    "t": 4,
+    "add": 4,
+    "sigmoid": 3,
+    "mm": 3,
+    "select": 1,
+    "addmm": 1,
+    "split": 1,
+    "mul_": 1,
+    "tanh": 1,
+    "add_": 1,
+    "sub": 1,
+    "pow": 1,
+    "mean": 1,
+    "rsqrt": 1,
+    "silu": 1
+   },
+   "norm_reductions": 2,
+   "params": 19674112,
+   "ffn_hidden_on_mingru_layers": 853,
+   "params_vs_off": -0.00013,
+   "median_vs_off": -0.0073
+  },
+  "both": {
+   "median_ms": 4.9599,
+   "p90_ms": 5.4552,
+   "minigru_layer_ops": 30,
+   "ops_by_name": {
+    "t": 5,
+    "mul": 5,
+    "sigmoid": 4,
+    "add": 3,
+    "mm": 3,
+    "addmm": 2,
+    "sub": 2,
+    "select": 1,
+    "split": 1,
+    "mul_": 1,
+    "tanh": 1,
+    "add_": 1,
+    "silu": 1
+   },
+   "norm_reductions": 0,
+   "params": 19679232,
+   "ffn_hidden_on_mingru_layers": 683,
+   "params_vs_off": 0.00013,
+   "median_vs_off": -0.0367
+  }
+ }
+}
