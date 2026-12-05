@@ -92,6 +92,13 @@ ATTN_HEADS = _env("CB_HEADS", 8)             # attention heads (must divide CB_D
 # CB_HIGHWAY (order 0107, H-D6): 'off' (default) = today's norms; 'mixer' = a highway gate in place of the
 # MinGRU layers' mixer norm + residual; 'both' = SwiGLU's too. Written into the meta so the needle rebuilds it.
 HIGHWAY = os.environ.get("CB_HIGHWAY", "off")
+# CB_HELD (order 0107; validation/train_held.py): 1 = hold each shard's tail out of training (as train_base does),
+# score held bpc every CB_HELD_EVERY steps and at the end (<ckpt>.held.json), log every step's loss and gradient
+# norm (<ckpt>.steps.tsv). 0 (default) = unchanged.
+HELD = bool(_env("CB_HELD", 0))
+HELD_EVERY = _env("CB_HELD_EVERY", 1000)
+# CB_SEED (order 0107): the init and the data stream's seed. 0 (default) = the seed every run so far used.
+SEED = _env("CB_SEED", 0)
 # CB_MEM_EVERY: episodic memory (rung 0.0.5, H-D5) — reads the BEYOND-window
 # causal past via a differentiable top-K lookup (HDC/SimHash as the O(1) index).
 # 0 (default) = off; HybridBackbone constructs no MemoryRead modules at all, so
@@ -157,7 +164,7 @@ def _make_backbone():
 
 
 def build(vocab, dev):
-    torch.manual_seed(0)
+    torch.manual_seed(SEED)
     cfg = CubbyConfig(d_model=D, n_layers=N_LAYERS, ctx_dim=CTX, vocab_core=vocab)
     model = CubbyModel(
         config=cfg,
@@ -460,9 +467,13 @@ def main():
         else:                                    # infer sources from the shards present
             srcs = [{"name": os.path.splitext(os.path.basename(p))[0], "weight": 1.0}
                     for p in sorted(glob.glob(os.path.join(corpus, "*.u32")))]
-        pipe = WeightedCorpusPipeline(srcs, SPM, corpus, seed=0, cache_only=True).prepare()
+        pipe = WeightedCorpusPipeline(srcs, SPM, corpus, seed=SEED, cache_only=True).prepare()
         cpt = 4.8                                # ~128k-BPE avg chars/tok (raw text absent in cache mode)
         print(f"corpus cache: {corpus}\n  mix {pipe.source_token_counts()}")
+        if HELD:
+            import train_held
+            tails = pipe.hold_out(train_held.tail_lengths(corpus, pipe.source_token_counts()))
+            print(f"  held out (tails, tokens): {{{', '.join(f'{k}: {len(v):,}' for k, v in tails.items())}}}")
     else:                                        # tinystories smoke corpus
         text = "\n".join(json.load(open(STORIES, encoding="utf-8"))[:STORIES_N])
         data = np.array(encode(text), dtype=np.int64)
@@ -497,6 +508,8 @@ def main():
             "mem_every": MEM_EVERY, "mem_topk": MEM_TOPK, "mem_key": MEM_KEY}
     if HIGHWAY != "off":                       # absent when off, so older checkpoints still resume
         meta["highway"] = HIGHWAY
+    if SEED:
+        meta["seed"] = SEED
     start_step = 0
     if CKPT and os.path.exists(CKPT):
         start_step = load_ckpt(CKPT, model, loop.opt, dev, meta)
@@ -514,8 +527,26 @@ def main():
         torch.cuda.synchronize(); torch.cuda.reset_peak_memory_stats()
     t0 = last_t = time.perf_counter(); toks = 0; recent = []; last_step = start_step
     first_loss = None
+    held = []                                    # a resumed run keeps the evals it already wrote
+    if HELD and corpus:
+        steplog = train_held.StepLog(CKPT + ".steps.tsv")
+        if os.path.exists(CKPT + ".held.json") and start_step:
+            held = [e for e in json.load(open(CKPT + ".held.json", encoding="utf-8"))["evals"] if e["step"] <= start_step]
+        held_weights = {s_["name"]: float(s_.get("weight", 1.0)) for s_ in srcs}   # the training mix
+
+        def held_eval(step):
+            r = train_held.evaluate(model, tails, held_weights, SEQ, dev, vocab, cpt, autocast=_autocast)
+            held.append({"step": step, **r})
+            json.dump({"meta": meta, "manifest": pipe.manifest_hash(), "evals": held},
+                      open(CKPT + ".held.json", "w", encoding="utf-8"), indent=1)
+            print(f"  step {step:>5}  HELD ce {r['ce']:.4f}  bpc {r['bpc']:.4f}", flush=True)
     for s in range(start_step + 1, STEPS + 1):
         loss = loop.step(); toks += BATCH * SEQ; recent.append(loss)
+        if HELD and corpus:
+            g = getattr(loop, "last_grad_norm", None)
+            steplog.write(s, loss, None if g is None else float(g))
+            if HELD_EVERY and s % HELD_EVERY == 0 and s < STEPS:
+                held_eval(s)
         # A NaN/inf here poisons every later step, so a run can burn credits
         # producing garbage that only shows up at the next eval. Catch it the
         # step it happens, name the last checkpoint, and stop.
@@ -593,6 +624,8 @@ def main():
     if CKPT:                                          # final save (covers non-multiples)
         save_ckpt(CKPT, model, loop.opt, STEPS, meta)
         print(f"final checkpoint -> {CKPT}")
+    if HELD and corpus:
+        held_eval(STEPS)
     if dev.type == "cuda":
         torch.cuda.synchronize()
         print(f"\npeak VRAM: {torch.cuda.max_memory_allocated()/1e9:.2f} GB")

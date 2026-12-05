@@ -1,5 +1,5 @@
 # 0107 — Highway gates in place of the norms: a matched A/B on Colab at H-D4's shape
-status: in progress (Code B, 2026-12-05; the notebook waits: H-D4's token cache is not on Drive)
+status: in progress (Code B, 2026-12-05; the notebook is ready for Cowork's run on token_cache_base)
 written: 2026-12-05 by Cowork (Nick shared the claim with "maybe to test", then "yes for colab") · approved: 2026-12-05 by Nick ("yes for colab") · taker: Code B (Cowork's proposal: the code, the tests and the notebook are CPU work; Cowork runs the notebook in Nick's browser) · hypothesis: H-D6 (new)
 
 ## Why

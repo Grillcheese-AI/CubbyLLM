@@ -152,7 +152,8 @@ class TrainLoop:
                     dist.all_reduce(p.grad, op=dist.ReduceOp.SUM)
                     p.grad /= ws
         if self.grad_clip and self.grad_clip > 0:                # kill explosion spikes (after reduce)
-            torch.nn.utils.clip_grad_norm_(self.model.parameters(), self.grad_clip)
+            # the norm before the clip, kept for a step log (order 0107); the update is unchanged
+            self.last_grad_norm = torch.nn.utils.clip_grad_norm_(self.model.parameters(), self.grad_clip)
         self.opt.step()
         return float(loss.detach())
 

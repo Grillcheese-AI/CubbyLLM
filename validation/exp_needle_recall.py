@@ -67,6 +67,7 @@ SOURCES = os.environ.get("CB_SOURCES", "")
 SPM = os.environ.get("CUBBY_SPM", "")
 CTX_DIM = int(os.environ.get("CB_CTX_DIM", "32"))
 LENGTHS = [int(x) for x in os.environ.get("CB_LENGTHS", "256,1024,4096").split(",")]
+OUT = os.environ.get("CB_OUT", "")          # order 0107: also write the three tables as JSON here (unset: print only)
 DEPTHS = [float(x) for x in os.environ.get("CB_DEPTHS", "0.0,0.25,0.5,0.75,1.0").split(",")]
 TRIALS = int(os.environ.get("CB_TRIALS", "12"))
 N_DISTRACT = int(os.environ.get("CB_DISTRACT", "7"))
@@ -281,7 +282,10 @@ def main():
     batches = {ln: pipe.batches(1, ln) for ln in LENGTHS}   # one generator per length
     beat("baselines done — first table below (each cell = TRIALS prefills)")
 
+    tables = {}
+
     def run(tag, shuffled=False):
+        tables[tag] = table = {}
         print(f"  --- {tag} ---", flush=True)
         print("   length |" + "".join(f"  d={int(dd*100):>3}% " for dd in DEPTHS), flush=True)
         print("  --------+" + "-" * (9 * len(DEPTHS)), flush=True)
@@ -315,6 +319,7 @@ def main():
                     hits += int(win == 0)
                 row.append(hits / TRIALS)
                 print(f"      [len {ln} depth {dep:.2f}] {row[-1]:.1%}", flush=True)
+            table[str(ln)] = dict(zip((str(dd) for dd in DEPTHS), row))
             print(f"  {ln:>7} |" + "".join(f"  {v:>5.1%} " for v in row)
                   + f"   ({time.perf_counter()-t_row:.0f}s)", flush=True)
         # THE CHECK THAT WOULD HAVE CAUGHT THE ORIGINAL BUG. A probe whose winner
@@ -322,6 +327,7 @@ def main():
         # — and a constant winner yields exactly 1/n_candidates by construction,
         # which is indistinguishable from chance if you only look at the number.
         top, n = max(winners.items(), key=lambda kv: kv[1]), sum(winners.values())
+        table["_argmax"] = {"distinct": len(winners), "top_share": round(top[1] / n, 4)}
         print(f"  argmax spread: {len(winners)} distinct winners over {n} trials; "
               f"most frequent {top[0]!r} took {top[1]}/{n} ({top[1]/n:.0%})"
               + ("   <<< CONSTANT ARGMAX — probe is not reading context"
@@ -340,6 +346,10 @@ def main():
             p.copy_(q)
     run("CONTROL: untrained model (this is what chance looks like here)")
 
+    if OUT:
+        json.dump({"ckpt": os.path.basename(CKPT), "meta": meta, "trials": TRIALS, "distractors": N_DISTRACT,
+                   "tables": tables}, open(OUT, "w", encoding="utf-8"), indent=1)
+        print(f"  tables -> {OUT}")
     print(f"  Read the TRAINED table against the two controls, not against 100%.")
     print(f"  Chance is {1/(N_DISTRACT+1):.1%}. If trained ~= controls at depth, the")
     print("  fixed state is not retaining retrievable detail and the long-document")

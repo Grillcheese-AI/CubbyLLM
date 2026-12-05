@@ -340,6 +340,18 @@ class WeightedCorpusPipeline:
                 ys.append(chunk[1:])
             yield torch.from_numpy(np.stack(xs)), torch.from_numpy(np.stack(ys))
 
+    def hold_out(self, tails: dict) -> dict:
+        """Trim each source's last ``tails[name]`` tokens off what ``batches`` draws; return those tails, held out
+        (order 0107's ``CB_HELD``; never called, nothing changes)."""
+        if self._arrays is None:
+            self.prepare()
+        out = {}
+        for name, n in tails.items():
+            arr = self._arrays.get(name)
+            if arr is not None and 0 < int(n) < len(arr):
+                out[name], self._arrays[name] = arr[len(arr) - int(n):], arr[:len(arr) - int(n)]
+        return out
+
     def source_token_counts(self) -> dict:
         """Tokens cached per source (after ``prepare``) — for mix inspection."""
         if self._arrays is None:
