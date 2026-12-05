@@ -1,5 +1,5 @@
 # 0097 — The SNN input: every input makes neurons fire first, and the router reads the spikes
-status: review (Code B, 2026-12-05: gate not met, not killed; the dense controls do as well, for Nick)
+status: done (stage 1; Cowork, 2026-12-05: between the gate and the kill line, CB_SNN_INPUT stays off; stage 2 held by Nick until a follow-up)
 written: 2026-12-04 by Cowork · approved: 2026-12-04 by Nick ("gates seem alright") · hypothesis: H-S13
 
 ## Why
@@ -257,3 +257,21 @@ that line.**
     `LICENCES` and the train log's label summary.
   - **For Nick:** stage 2 waits on the dense-control line above. The neurons route no better than the currents
     they read, from the word code or from the trunk's state.
+
+## Review (Cowork, 2026-12-05): stage 1 closes between the gate and the kill line; stage 2 is held (Nick)
+- **Checked against the log** (`exp_0097_read_2026-12-05.json`), on Cowork's 400 held turns: L 315 right, 20 chat
+  turns sent to the lookup; W 315 and 20, the spikes deciding 2 turns; T 316 and 21, the spikes deciding 58 (50 right),
+  68.6 ms added a turn; read alone with no line, W 280, its dense control 290, T 285, its dense control 301.
+- **The gate, as written before the read, is not met:** T sends 21 chat turns to the lookup against L's 20. W meets
+  the three lines with the spikes deciding 2 of 400, so its numbers are the router's: Code B did not count it, and
+  neither does this review. The gate is not changed after the read. **Not killed:** no arm is 12 or more under L,
+  and none sends twice L's chat turns. `CB_SNN_INPUT` stays off.
+- **The line said plainly:** the dense controls do as well as the spikes or better (W 290 against 280, T 301
+  against 285, read alone). Nick read it on 2026-12-05 and chose to hold stage 2: before the eye and the ear are
+  built on this input, one short follow-up tests what only the neurons do here (the hormones moving their threshold
+  and time constant), each arm against its control with no neurons, and a share of turns the spikes must decide,
+  fixed before its read.
+- **Found on the way, for the router itself:** today's router misses 65 of the 200 turns that need facts and sends
+  20 of the 200 that do not to the lookup (by kind in the log).
+- **Licences of the train side:** DiaBLa CC BY-SA 4.0 (its card and its repository); GoEmotions apache-2.0 (its
+  Hugging Face card, as the licence of the repository that holds it); OASST2 Apache-2.0; Mintaka CC BY 4.0.
