@@ -1,6 +1,6 @@
 # 0104 — Where a chat reply fails: the seat, the gate or the chooser (a replay of the served drafts)
-status: proposed
-written: 2026-12-04 by Cowork (Nick: "yes" to writing it) · approved: — · hypothesis: none of its own (0079's test, H-E21) · from: the two CubbyConsul boards of 2026-12-04 (`docs/research/2026-12-04-chat-fit-panel.md`), which both put this step first
+status: open (Code A, right after the curve's reads of 0079 and ahead of 0082's two reads)
+written: 2026-12-04 by Cowork (Nick: "yes" to writing it) · approved: 2026-12-04 by Nick ("yes": Code A, after the curve's reads, ahead of 0082's) · hypothesis: none of its own (0079's test, H-E21) · from: the two CubbyConsul boards of 2026-12-04 (`docs/research/2026-12-04-chat-fit-panel.md`), which both put this step first
 
 ## Why
 Every chat number of 2026-12-04 was read greedy: one reply a turn, the most likely one. Served, Cubby draws four
