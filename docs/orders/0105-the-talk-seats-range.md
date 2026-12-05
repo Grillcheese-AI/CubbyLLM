@@ -1,5 +1,5 @@
 # 0105 — The talk seat's range: where its stock phrases come from (measured on Colab), and three mixes that might widen it
-status: approved
+status: in progress (Code B, 2026-12-05)
 written: 2026-12-05 by Cowork (Nick: "could it be that we somehow kill the model creativity", then "shouldn't we test that on colab", the three datasets, "also human prefered but we can still use generated if they help", and "yes" to this order with the downloads in step 1) · approved: 2026-12-05 by Nick ("yes") · taker: Code B (Cowork's proposal: Code B is free and the work is CPU and Colab); Code A takes the two steps on the card · hypothesis: none of its own (0079's H-E21, 0104's finding)
 
 ## Why
