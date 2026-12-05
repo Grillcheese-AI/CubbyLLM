@@ -1,0 +1,118 @@
+{
+ "order": "0097",
+ "date": "2026-12-05",
+ "arms": {
+  "L": {
+   "turns": 400,
+   "right": 315,
+   "chat_to_lookup": 20,
+   "facts_missed": 65,
+   "route_ms_median": 10.43,
+   "changed_by_state": {
+    "cortisol": 6,
+    "dopamine": 3
+   },
+   "right_by_lang": {
+    "en": [
+     251,
+     320
+    ],
+    "fr": [
+     64,
+     80
+    ]
+   }
+  },
+  "w": {
+   "turns": 400,
+   "right": 293,
+   "chat_to_lookup": 18,
+   "facts_missed": 89,
+   "route_ms_median": 19.3,
+   "added_ms_median": 8.04,
+   "fire_ms_median": 7.42,
+   "decided": {
+    "spikes": 267,
+    "fallback": 133,
+    "reflex": 0
+   },
+   "fallback_share": 0.3325,
+   "share_firing_median": 0.0221,
+   "spikes_per_piece_median": 883.08,
+   "spikes_vs_length_r": 0.975,
+   "changed_by_state": {
+    "cortisol": 10,
+    "dopamine": 2
+   },
+   "right_by_lang": {
+    "en": [
+     240,
+     320
+    ],
+    "fr": [
+     53,
+     80
+    ]
+   }
+  },
+  "w_dense": {
+   "turns": 400,
+   "right": 315,
+   "chat_to_lookup": 20,
+   "facts_missed": 65,
+   "route_ms_median": 14.87,
+   "added_ms_median": 3.92,
+   "fire_ms_median": 3.55,
+   "decided": {
+    "spikes": 0,
+    "fallback": 400,
+    "reflex": 0
+   },
+   "fallback_share": 1.0,
+   "changed_by_state": {
+    "cortisol": 6,
+    "dopamine": 3
+   },
+   "right_by_lang": {
+    "en": [
+     251,
+     320
+    ],
+    "fr": [
+     64,
+     80
+    ]
+   }
+  }
+ },
+ "components_80": {
+  "w": 116,
+  "w_dense": 134
+ },
+ "gate": {
+  "right>=L-4": false,
+  "chat_to_lookup<=L": true,
+  "w_added_ms<=30": true
+ },
+ "kill": {
+  "right<=L-12": true,
+  "chat_to_lookup>=2L": false
+ },
+ "readout_alone_no_line": {
+  "w": {
+   "right_no_line": 269,
+   "chat_to_lookup_no_line": 25,
+   "fr_right_no_line": 43,
+   "above_line": 267,
+   "right_above_line": 198
+  },
+  "w_dense": {
+   "right_no_line": 263,
+   "chat_to_lookup_no_line": 26,
+   "fr_right_no_line": 46,
+   "above_line": 0,
+   "right_above_line": 0
+  }
+ },
+ "note": "T and t_dense not yet read (the card). w_dense's line (drawn at 98% agreement on the train-side dev split) decides none of the 400, so its arm is today's router; readout_alone_no_line compares the two readouts as they are."
+}
