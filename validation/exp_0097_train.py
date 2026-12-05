@@ -48,10 +48,11 @@ CAPS = {"topical-chat": 4000, "webquestions": 1000, "nq": 1000, "gen3-rule": 100
         "oasst2-fr": 1500, "diabla-fr": 1500, "mintaka-fr": 1000}
 LICENCES = {"topical-chat": "CDLA-Sharing-1.0 (Amazon's Topical-Chat)", "webquestions": "CC BY 4.0",
             "nq": "CC BY-SA 3.0", "gen3-rule": "CubbyLLM's own rule-written questions over Wikidata (CC0 facts)",
-            "goemotions": "recorded twice on this machine and they disagree: CC BY 4.0 (order 0019), Apache-2.0 "
-                          "(emotion_read_0079.manifest.json)",
+            "goemotions": "Apache-2.0 (its Hugging Face card: the licence of the GitHub repository that holds the "
+                          "data; read by Cowork 2026-12-05; 0019's CC BY 4.0 has no source)",
             "oasst2-fr": "Apache-2.0 (order 0010)", "mintaka-fr": "CC BY 4.0 (its LICENCE.txt)",
-            "diabla-fr": "not recorded on this machine (no card or README beside the file)"}
+            "diabla-fr": "CC BY-SA 4.0 (its Hugging Face card and its GitHub repository; read by Cowork "
+                         "2026-12-05; nothing here redistributes its text)"}
 
 
 def sources(seed: int) -> list[dict]:

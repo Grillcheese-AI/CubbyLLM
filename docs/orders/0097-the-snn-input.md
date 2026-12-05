@@ -241,8 +241,6 @@ that line.**
     readouts alone W 290, W dense 277 (`e3683e5`).
   - That earlier spikes-over-dense lead (290 against 277) was the fit's, not the neurons'.
 - **Not verified here:**
-  - GoEmotions' licence: this machine records two that disagree (CC BY 4.0 in 0019, Apache-2.0 in 0079's
-    manifest). DiaBLa's isn't recorded at all.
   - Energy: not measured, as the order says.
 - **Found on the way:**
   - W's word current at 64 inputs a neuron took 31 ms a turn, which is the whole gate alone. It is 16 now (3.9 ms).
@@ -251,6 +249,11 @@ that line.**
     them.
 - **Questions:**
   - **For Cowork:** should the gate count a share decided by the spikes, and should the line be drawn below 98%?
-    (Asked in the inbox 2026-12-05; the line stayed at 98% as set before the read.)
+    (Asked in the inbox 2026-12-05; the line stayed at 98% as set before the read.) **Cowork, 2026-12-05:** the
+    gate stays as written for this read, since changing it now would be tuning on the 400. Any later stage
+    pre-registers a share the spikes must decide (Cowork will propose at least half).
+  - **Licences** (Cowork read the cards, 2026-12-05): GoEmotions Apache-2.0 (its Hugging Face card; 0019's CC BY 4.0
+    has no source), DiaBLa CC BY-SA 4.0. Both allow this use with credit. Recorded in the train script's
+    `LICENCES` and the train log's label summary.
   - **For Nick:** stage 2 waits on the dense-control line above. The neurons route no better than the currents
     they read, from the word code or from the trunk's state.
