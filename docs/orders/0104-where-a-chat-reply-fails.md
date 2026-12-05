@@ -94,6 +94,26 @@ A draft is good when all of these hold; a doubtful case passes and is listed.
   from the curve's verdict in 0079.
 - More training, a larger base: only on a gap this replay leaves.
 
+## The development turns are written (Cowork, 2026-12-04, before any pool exists)
+In the data root's `chat_0079_dev/`, off the repo: `dev_set.jsonl` (SHA-256 `39edb7821fc1df8d...dfeb36022`),
+`dev_never.txt` (every turn, one a line, for the drafting's `--never`), `manifest.json` and `src/` (the turns as
+written, and the builder).
+- **150 user turns in 40 conversations** (30 of four turns, 10 of three): 32 English and 8 French (5 say "tu", 3
+  "vous"); 120 English turns and 30 French. The user's side only, and no turn leans on what the seat said, so one
+  script plays against any seat.
+- **By kind** (a turn can have several): about the user 44; about Cubby 49 (its mood 17, its name 9, its makers 8,
+  its limits and languages 8, what it is 7); a thanks 33; praise 21; three words or fewer 24; the same kind as the
+  turn before 43; a hard feeling on the user's side 17, good news 6. No question of fact about the world.
+- **First turns:** 21 about the user, 15 about Cubby, 3 praise, 1 thanks.
+- **Nothing held and nothing trained:** against the perspective set, the blind set and its openers, the drafted
+  conversations and their plans, Nick's cards and rows, and every chat row of the curve's arm A (all splits), exact
+  match after normalising: 0. One French turn was reworded to get there ("super, merci" is a training turn).
+- **Fields:** `id` d01 to d40, `lang`, `address`, `user_turns`, `turns` [{`n`, `text`, `tags`}]. The tags `short`
+  and `same_kind_again` are derived by the builder; the others are Cowork's.
+- **A count corrected on the way:** "a bare thanks: 0 rows" (Cowork to Nick, the same evening) was the drafted
+  conversations under one pattern. Arm A's file holds one such drafted turn ("Thanks again" with an emoji), and
+  Nick's own rows hold "thx", "cheers" and "appreciate it", each three times.
+
 ## Report
 <!-- Claude Code fills this in, then sets status: review -->
 - **Commits:**
