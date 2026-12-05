@@ -89,6 +89,20 @@ means a new base (0100 asks how much text that base needs).
   every third layer, window 512, batch 32, sequence 1,024, 30,000 steps (0.98B tokens), lr 3e-4, warmup 2,000,
   gradient checkpointing on.
 
+## Two additions before any run (Nick, 2026-12-05: "yes")
+From a design Nick shared the same day (a two-level chunked log-space scan for MinGRU). The fused kernel
+(`mingru_triton.py`) already scans in chunks carried across chunk edges, in float32 and not in log space, so what is
+left is the torch fallback and the runs' setting.
+- **The kernel in every run:** all six runs set `CB_MINGRU_TRITON=1`, the same in every arm; the highway gate stays
+  outside the kernel, which takes the mixer's three projections as today. If the kernel does not build on the
+  session's GPU, all six run on the torch path and the report says so.
+- **The fallback's precision at length** (`tests/model/backbone/`, CPU): `_log_domain_scan` against the exact
+  recurrence in float64 at 1,024, 2,048, 4,096 and 16,384 tokens, with random gates over the mixer's range and with
+  the gates `base450m_cont`'s own layers give on a passage of English text. Reported: the largest absolute and relative
+  error of h by length. **Line, fixed here:** if the relative error at 4,096 tokens is above 1e-3, the fallback scans
+  in chunks of 64 carried across chunk edges (the same recurrence, the trained weights unchanged), with a test that pins
+  it to the exact recurrence; below the line, nothing changes and the numbers are kept.
+
 ## Report
 <!-- Claude Code fills this in, then sets status: review -->
 - **Commits:**
