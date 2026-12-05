@@ -104,8 +104,8 @@ left is the torch fallback and the runs' setting.
   it to the exact recurrence; below the line, nothing changes and the numbers are kept.
 
 ## Held behind 0108 (Cowork, 2026-12-05)
-Nick chose to test the gate on a full base first (0108: today's base's shape, tokens and recipe, `highway=mixer` the
-only change). The six runs here wait for Colab time behind it; the block, its tests, the precision check and the
+Nick chose to test a new block on a full base first (0108: today's base's shape, tokens and recipe; on the MinGRU
+layers the highway gates on both sub-blocks, a width-4 causal conv and a SiLU output gate). The six runs here wait for Colab time behind it; the block, its tests, the precision check and the
 notebook are done and shared with 0108. What 0107 would still add: `both`, and the gap between two seeds.
 
 ## Report

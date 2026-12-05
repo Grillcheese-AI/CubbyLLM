@@ -173,5 +173,16 @@ of the token cache), today's block against the gate on the mixer and on both sub
 **Holds** if an arm's held bpc is within the seed gap of today's on both seeds, with the needle at 256 and 512 within
 5 points and no divergence; **falsified** if it is worse by more than the seed gap on both seeds or a run diverges.
 Not for `base450m_cont`, which was trained with the norms. **At full scale (2026-12-05, Nick):** order 0108 trains a base of today's
-shape, tokens and recipe with `highway=mixer` the only change; held-out mix against `base450m_cont`'s 2.3615 after
+shape, tokens and recipe with a new MinGRU block (Nick, the same day: the gate on both sub-blocks, with H-D7's
+conv and SiLU output gate); held-out mix against `base450m_cont`'s 2.3615 after
 run 1 and 2.2265 after run 2, within 0.03 as good, 0.03 below as better, a stop rule at about 1B tokens.
+
+**H-D7 — Added 2026-12-05. A causal depthwise conv of width 4 on the MinGRU mixer's value path and a SiLU output gate
+on its result, with H-D6's highway gates in place of the norms, make a block that trains a base at least as well as
+today's at equal tokens, at a decode state still fixed in size.** Status: **OPEN** (order 0108). Source: Nick,
+2026-12-05 ("I want conv and the gate in"), from a scan design he shared the same day; the conv is what Mamba and
+Griffin carry for sharp local patterns, the SiLU gate is the output gating of gated linear recurrences. The conv starts
+as the identity, so a new layer starts as today's; it adds three past values a layer to the decode state. **Test:**
+0108, a full base of today's shape, tokens and recipe with the block on its 21 MinGRU layers; the stop rule at about 1B
+tokens and the bars against `base450m_cont` (2.3615 after run 1, 2.2265 after run 2, 0.03 either way). Three changes
+at once: the result is the block's; 0107's small runs can split them afterwards.
