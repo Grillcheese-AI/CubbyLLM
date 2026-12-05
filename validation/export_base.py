@@ -27,6 +27,13 @@ read's norm, query, gate and output, and the copy's gate, tau and beta), read by
 ``cubbyllm.model.spatial_decode.SpatialDecode``. ``config.json`` and ``model.safetensors`` hold the
 trunk alone, exactly as without a link: grilly2's loader refuses a tensor it does not know, so the
 link never enters its file, and an export without a link is unchanged.
+
+A base on the highway block (``meta["highway"]``, orders 0107 and 0108) exports each gated MinGRU layer's one
+(d, 4d) projection as ``mixer.highway.{weight,bias}`` (rows: gate, value, retention, the highway gate o), with no
+``mixer_norm`` (the gate replaces it); under ``both`` the SwiGLU's own gate is ``ffn.highway_gate.{weight,bias}``,
+with no ``ffn_norm``. ``config.json`` gains ``highway`` and ``ffn_hidden_mingru`` (the trimmed SwiGLU width on those
+layers). grilly2 does not read these yet (its gate kernel is a later order): its loader refuses the unknown names
+rather than misreading them. Without ``highway`` the export is unchanged.
 """
 from __future__ import annotations
 
@@ -51,11 +58,14 @@ def named_tensors(model) -> dict:
     out["model.embed_tokens.weight"] = model.embedding.core.weight
     for i in range(len(bb.mix)):
         pre = f"model.layers.{i}."
-        out[pre + "mixer_norm.weight"] = bb.n1[i].w
+        if hasattr(bb.n1[i], "w"):                                       # a highway layer has no pre-norm
+            out[pre + "mixer_norm.weight"] = bb.n1[i].w
         mix = bb.mix[i]
         if bb.is_attn[i]:
             out[pre + "mixer.qkv.weight"] = mix.qkv.weight
             out[pre + "mixer.o_proj.weight"] = mix.o.weight
+        elif hasattr(mix, "proj"):                                       # the highway mixer (orders 0107, 0108)
+            out[pre + "mixer.highway.weight"], out[pre + "mixer.highway.bias"] = mix.proj.weight, mix.proj.bias
         else:
             for mine, theirs in (("gate", mix.proj_g), ("value", mix.proj_v), ("decay", mix.proj_d)):
                 out[pre + f"mixer.{mine}.weight"] = theirs.weight
@@ -64,10 +74,15 @@ def named_tensors(model) -> dict:
             out[pre + "memory_norm.weight"] = bb.mem_n[i].w
             for p in "qkvo":
                 out[pre + f"memory.{p}.weight"] = getattr(bb.mem[i], p).weight
-        out[pre + "ffn_norm.weight"] = bb.n2[i].w
-        out[pre + "ffn.gate_proj.weight"] = bb.ffn[i].g.weight
-        out[pre + "ffn.up_proj.weight"] = bb.ffn[i].u.weight
-        out[pre + "ffn.down_proj.weight"] = bb.ffn[i].o.weight
+        ffn = bb.ffn[i]
+        if hasattr(bb.n2[i], "w"):
+            out[pre + "ffn_norm.weight"] = bb.n2[i].w
+        if hasattr(ffn, "gate"):                                         # highway "both": the SwiGLU's own gate
+            out[pre + "ffn.highway_gate.weight"], out[pre + "ffn.highway_gate.bias"] = ffn.gate.weight, ffn.gate.bias
+            ffn = ffn.ffn
+        out[pre + "ffn.gate_proj.weight"] = ffn.g.weight
+        out[pre + "ffn.up_proj.weight"] = ffn.u.weight
+        out[pre + "ffn.down_proj.weight"] = ffn.o.weight
     r = "model.router."
     out[r + "proj.weight"], out[r + "proj.bias"] = router.router[0].weight, router.router[0].bias
     out[r + "out.weight"], out[r + "out.bias"] = router.router[2].weight, router.router[2].bias
@@ -114,6 +129,10 @@ def grilly_config(meta: dict, model) -> dict:
     mem = {"mem_every": int(getattr(bb, "mem_every", 0) or 0)}
     if mem["mem_every"]:
         mem.update(mem_topk=bb.mem_topk, mem_key=bb.mem_key, mem_capacity=bb.mem_capacity)
+    if getattr(bb, "highway", "off") != "off":                          # absent off: today's config unchanged
+        i = next(j for j in range(len(bb.mix)) if not bb.is_attn[j])
+        f = bb.ffn[i].ffn if hasattr(bb.ffn[i], "gate") else bb.ffn[i]
+        mem.update(highway=bb.highway, ffn_hidden_mingru=f.g.out_features)
     return {
         "model_type": "cubby",
         "vocab_size": meta["vocab"], "vocab_real": meta["vocab_real"],

@@ -163,6 +163,14 @@ RESUME_FROM = _env("CB_RESUME_FROM", "", str)  # a specific checkpoint (else the
 # slots rather than starting over.
 INIT_FROM = _env("CB_INIT_FROM", "", str)
 FFN_MULT = _env("CB_FFN_MULT", 2)            # SwiGLU width / D; 2 = every base so far
+# order 0108 (H-D6): "mixer" / "both" put highway gates in place of the MinGRU layers' norms (backbone/highway.py, with
+# SwiGLU's trim on those layers); "off" = every base so far, and the meta is unchanged.
+HIGHWAY = _env("CB_HIGHWAY", "off", str)
+# order 0108: a finished run's metrics to print beside this one's at every evaluation (validation/base_compare.py),
+# and the stop rule: at the first evaluation at or after CB_STOP_AT, more than CB_STOP_MARGIN above it stops the run.
+COMPARE = _env("CB_COMPARE", "", str)
+STOP_AT = _env("CB_STOP_AT", 0)
+STOP_MARGIN = _env("CB_STOP_MARGIN", 0.05, float)
 STABLE_END = bool(_env("CB_STABLE_END", 1))  # also keep the pre-decay state (+7 GB on Drive)
 # ── bench / probe ──────────────────────────────────────────────────────────
 BENCH_MICRO = _env("CB_BENCH_MICRO", "8,16,24,32", str)
@@ -412,6 +420,8 @@ def arch_meta(vocab_real: int, vocab: int) -> dict:
             "causal_ctx": True}
     if FFN_MULT != 2:                 # absent at 2, so every earlier checkpoint's meta still matches
         meta["ffn_mult"] = FFN_MULT
+    if HIGHWAY != "off":              # absent off, for the same reason
+        meta["highway"] = HIGHWAY
     if MEM_EVERY:                     # absent at 0, for the same reason
         meta["mem_topk"], meta["mem_key"] = MEM_TOPK, MEM_KEY
     if SPATIAL:                       # absent at 0, for the same reason
@@ -989,6 +999,21 @@ def train(dev):
                             (sched["steps"] - sched["decay_start"]) * tps_step)
         print(est)
 
+    from cubbyllm.model.backbone import mingru as _mg
+    from base_compare import cache_manifest
+    print(f"cache manifest {cache_manifest(CORPUS)[:16]} ({CORPUS})", flush=True)
+    print(f"scan: {'the fused Triton kernel' if _mg.TRITON else 'the torch log-domain scan'} (CB_MINGRU_TRITON)"
+          f" | highway {meta.get('highway', 'off')}", flush=True)
+    ref = None
+    if COMPARE:
+        from base_compare import Reference
+        ref = Reference(COMPARE, STOP_AT, STOP_MARGIN, start=start)
+        stopped = os.path.join(DRIVE_DIR or LOCAL_DIR, f"{NAME}_stopped.json")
+        if os.path.exists(stopped):                  # the stop rule fired in an earlier session: never resume past it
+            raise SystemExit(f"the stop rule stopped this run ({stopped}); it does not resume")
+        print(f"compared with {COMPARE} ({len(ref.steps)} evaluations)"
+              + (f"; stop rule at step {STOP_AT}: more than +{STOP_MARGIN} stops" if STOP_AT else ""), flush=True)
+    stop_rule = None
     loss_fn, tok_loss_fn = make_fns(model, vp, dev)
     metrics_path = os.path.join(DRIVE_DIR or LOCAL_DIR, f"{NAME}_metrics.jsonl")
     mlog = open(metrics_path, "a", encoding="utf-8")
@@ -1070,6 +1095,16 @@ def train(dev):
                 print(f"  [val] step {step}  mix {ev['_mix']:.4f}  copy {ev['_copy']:.3f}"
                       f"  | {per}", flush=True)
                 log({"step": step, "val": ev})
+                if ref is not None:
+                    c = ref.compare(step, ev)
+                    print(ref.line(step, c), flush=True)
+                    log({"step": step, "compare": c})
+                    stop_rule = ref.stop(step, c)
+                    if stop_rule:
+                        print(f"  {stop_rule}", flush=True)
+                        log({"event": "stop_rule", "step": step, **c})
+                        _write_json(stopped, {"step": step, "reason": stop_rule, **c})
+                        break
                 if PROBE_SHARDS:
                     pr = fact_probe(model, dev)
                     import recall_split                 # fact_probe imported it (and undid its CB_NO_FLEX default)
