@@ -14,7 +14,7 @@ OUT = HERE / "highway_0107.ipynb"
 BASE = {"CB_BACKBONE": "hybrid", "CB_D": "512", "CB_L": "8", "CB_HEADS": "8", "CB_ATTN_EVERY": "3",
         "CB_WINDOW": "512", "CB_B": "32", "CB_S": "1024", "CB_STEPS": "30000", "CB_LR": "3e-4",
         "CB_WARMUP": "2000", "CB_EVAL": "20", "CB_GRAD_CKPT": "1", "CB_HEALTH": "0", "CB_GEN": "0",
-        "CB_CKPT_EVERY": "1000", "CB_HELD": "1", "CB_HELD_EVERY": "2500"}
+        "CB_CKPT_EVERY": "1000", "CB_HELD": "1", "CB_HELD_EVERY": "2500", "CB_MINGRU_TRITON": "1"}
 ARMS = ["off", "mixer", "both"]
 SEEDS = [0, 1]
 
@@ -49,9 +49,13 @@ also logs every step's loss and gradient norm.
 **Then** the needle probe on each checkpoint at 256, 512 and 1,024 tokens, with its shuffled and untrained controls.
 The summary cell reads everything back; Code B applies the gate at home.
 
+**The scan:** every run uses the fused Triton scan (`CB_MINGRU_TRITON=1`, Nick's addition); the gate stays outside
+the kernel. Cell 3 checks the kernel on this card against the torch path, through the gated mixer too. If it fails,
+all six runs use the torch path, and each run's `.done` file says which scan it used.
+
 **Resumable by run:** a finished run has its `.done` file and is skipped; a run in progress resumes from its last
-checkpoint (every 1,000 steps). **Cowork:** after cell 4 (the first run), say in the inbox how long it took before
-starting cell 5.
+checkpoint (every 1,000 steps). **Cowork:** after cell 5 (the first run), say in the inbox how long it took before
+starting cell 6.
 """),
     code(r"""
 # --- 1. setup: clone, deps, Drive ---
@@ -90,7 +94,37 @@ def stream(cmd, env, log):
     assert p.returncode == 0, f'exit {p.returncode}'
 """),
     code(r"""
-# --- 3. the six runs ---
+# --- 3. the kernel on this card: the fused scan against the torch path, today's mixer and the gated one ---
+import torch
+sys.path.insert(0, REPO)
+from cubbyllm.model.backbone import mingru, highway
+from cubbyllm.model.backbone.mingru_triton import AVAILABLE
+KERNEL = False
+try:
+    assert AVAILABLE, 'triton is not installed'
+    torch.manual_seed(0)
+    for mix in (mingru._MinGRUMixer(512), highway.HighwayMixer(512)):
+        mix = mix.cuda()
+        x = torch.randn(2, 1024, 512, device='cuda', requires_grad=True)
+        outs = []
+        for on in (True, False):
+            mingru.TRITON = on
+            x.grad = None; mix.zero_grad()
+            y = mix(x); y.float().square().mean().backward()
+            outs.append((y.detach().float(), x.grad.clone()))
+        (y1, g1), (y0, g0) = outs
+        assert torch.allclose(y1, y0, atol=1e-3, rtol=1e-3), (y1 - y0).abs().max()
+        assert torch.allclose(g1, g0, atol=1e-4, rtol=1e-2), (g1 - g0).abs().max()
+        print(type(mix).__name__, 'kernel = torch path: out', float((y1 - y0).abs().max()), 'grad', float((g1 - g0).abs().max()))
+    KERNEL = True
+except Exception as e:
+    print('THE KERNEL DOES NOT RUN HERE; all six runs use the torch path:', repr(e))
+mingru.TRITON = False
+SCAN = 'triton' if KERNEL else 'torch'
+print('scan for all six runs:', SCAN)
+"""),
+    code(r"""
+# --- 4. the six runs ---
 BASE = __BASE__
 ARMS, SEEDS = __ARMS__, __SEEDS__
 RUN_ORDER = [(a, s) for s in SEEDS for a in ARMS]          # off_s0 first: the reference, and the time Cowork reports
@@ -100,26 +134,28 @@ def train(arm, seed):
     ckpt = f'{RUNS}/{name}.pt'
     if os.path.exists(f'{ckpt}.done'):
         print(name, 'done:', open(f'{ckpt}.done').read()); return
-    env = dict(BASE, CB_HIGHWAY=arm, CB_SEED=str(seed), CB_CKPT=ckpt, CB_CORPUS=CACHE, CUBBY_SPM=TOKENIZER)
+    env = dict(BASE, CB_HIGHWAY=arm, CB_SEED=str(seed), CB_CKPT=ckpt, CB_CORPUS=CACHE, CUBBY_SPM=TOKENIZER,
+               CB_MINGRU_TRITON='1' if KERNEL else '0')
     t0 = time.time()
     stream([sys.executable, '-u', 'validation/train_colab.py'], env, f'{RUNS}/{name}.log')
     held = json.load(open(f'{ckpt}.held.json'))
     done = {'minutes': round((time.time() - t0) / 60, 1), 'manifest': held['manifest'],
-            'held_bpc': held['evals'][-1]['bpc'], 'held_ce': held['evals'][-1]['ce'], 'done': time.strftime('%F %T')}
+            'held_bpc': held['evals'][-1]['bpc'], 'held_ce': held['evals'][-1]['ce'], 'scan': SCAN,
+            'done': time.strftime('%F %T')}
     open(f'{ckpt}.done', 'w').write(json.dumps(done))
     print(f'== {name}: {done}')
 """),
     code(r"""
-# --- 4. the first run alone: off, seed 0 (Cowork: report its time in the inbox before cell 5) ---
+# --- 5. the first run alone: off, seed 0 (Cowork: report its time in the inbox before cell 6) ---
 train('off', 0)
 """),
     code(r"""
-# --- 5. the other five ---
+# --- 6. the other five ---
 for arm, seed in RUN_ORDER[1:]:
     train(arm, seed)
 """),
     code(r"""
-# --- 6. the needle probe on each checkpoint: 256, 512, 1,024 tokens, with the shuffled and untrained controls ---
+# --- 7. the needle probe on each checkpoint: 256, 512, 1,024 tokens, with the shuffled and untrained controls ---
 for arm, seed in RUN_ORDER:
     name = f'{arm}_s{seed}'
     out = f'{RUNS}/needle_{name}.json'
@@ -130,7 +166,7 @@ for arm, seed in RUN_ORDER:
     stream([sys.executable, '-u', 'validation/exp_needle_recall.py'], env, f'{RUNS}/needle_{name}.log')
 """),
     code(r"""
-# --- 7. the summary: held bpc, spikes and divergence, needle at 256 / 512, time; the gate is applied at home ---
+# --- 8. the summary: held bpc, spikes and divergence, needle at 256 / 512, time; the gate is applied at home ---
 sys.path.insert(0, f'{REPO}/validation')
 import train_held
 rows = {}
