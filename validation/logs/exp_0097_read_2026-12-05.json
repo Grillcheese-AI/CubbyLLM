@@ -7,7 +7,7 @@
    "right": 315,
    "chat_to_lookup": 20,
    "facts_missed": 65,
-   "route_ms_median": 10.86,
+   "route_ms_median": 9.84,
    "changed_by_state": {
     "cortisol": 6,
     "dopamine": 3
@@ -28,15 +28,15 @@
    "right": 315,
    "chat_to_lookup": 20,
    "facts_missed": 65,
-   "route_ms_median": 17.56,
-   "added_ms_median": 6.38,
-   "fire_ms_median": 6.58,
+   "route_ms_median": 17.45,
+   "added_ms_median": 7.18,
+   "fire_ms_median": 6.47,
    "decided": {
-    "spikes": 4,
-    "fallback": 396,
+    "spikes": 2,
+    "fallback": 398,
     "reflex": 0
    },
-   "fallback_share": 0.99,
+   "fallback_share": 0.995,
    "share_firing_median": 0.0222,
    "spikes_per_piece_median": 890.01,
    "spikes_vs_length_r": 0.975,
@@ -55,20 +55,52 @@
     ]
    }
   },
-  "w_dense": {
+  "t": {
    "turns": 400,
-   "right": 314,
+   "right": 316,
    "chat_to_lookup": 21,
-   "facts_missed": 65,
-   "route_ms_median": 13.31,
-   "added_ms_median": 2.61,
-   "fire_ms_median": 3.08,
+   "facts_missed": 63,
+   "route_ms_median": 76.84,
+   "added_ms_median": 68.62,
+   "fire_ms_median": 67.84,
    "decided": {
-    "spikes": 3,
-    "fallback": 397,
+    "spikes": 58,
+    "fallback": 342,
     "reflex": 0
    },
-   "fallback_share": 0.9925,
+   "fallback_share": 0.855,
+   "share_firing_median": 0.0224,
+   "spikes_per_piece_median": 688.15,
+   "spikes_vs_length_r": 0.907,
+   "changed_by_state": {
+    "cortisol": 7,
+    "dopamine": 5
+   },
+   "right_by_lang": {
+    "en": [
+     252,
+     320
+    ],
+    "fr": [
+     64,
+     80
+    ]
+   }
+  },
+  "w_dense": {
+   "turns": 400,
+   "right": 315,
+   "chat_to_lookup": 20,
+   "facts_missed": 65,
+   "route_ms_median": 13.04,
+   "added_ms_median": 3.17,
+   "fire_ms_median": 2.97,
+   "decided": {
+    "spikes": 2,
+    "fallback": 398,
+    "reflex": 0
+   },
+   "fallback_share": 0.995,
    "changed_by_state": {
     "cortisol": 6,
     "dopamine": 3
@@ -79,7 +111,36 @@
      320
     ],
     "fr": [
-     63,
+     64,
+     80
+    ]
+   }
+  },
+  "t_dense": {
+   "turns": 400,
+   "right": 314,
+   "chat_to_lookup": 21,
+   "facts_missed": 65,
+   "route_ms_median": 71.75,
+   "added_ms_median": 64.29,
+   "fire_ms_median": 63.89,
+   "decided": {
+    "spikes": 29,
+    "fallback": 371,
+    "reflex": 0
+   },
+   "fallback_share": 0.9275,
+   "changed_by_state": {
+    "cortisol": 6,
+    "dopamine": 3
+   },
+   "right_by_lang": {
+    "en": [
+     250,
+     320
+    ],
+    "fr": [
+     64,
      80
     ]
    }
@@ -87,11 +148,13 @@
  },
  "components_80": {
   "w": 116,
-  "w_dense": 134
+  "t": 48,
+  "w_dense": 134,
+  "t_dense": 8
  },
  "gate": {
   "right>=L-4": true,
-  "chat_to_lookup<=L": true,
+  "chat_to_lookup<=L": false,
   "w_added_ms<=30": true
  },
  "kill": {
@@ -100,17 +163,33 @@
  },
  "readout_alone_no_line": {
   "w": {
-   "right_no_line": 290,
-   "chat_to_lookup_no_line": 33,
-   "fr_right_no_line": 61,
-   "above_line": 4
+   "right_no_line": 280,
+   "chat_to_lookup_no_line": 32,
+   "fr_right_no_line": 58,
+   "above_line": 2,
+   "right_above_line": 2
   },
   "w_dense": {
-   "right_no_line": 277,
-   "chat_to_lookup_no_line": 31,
+   "right_no_line": 290,
+   "chat_to_lookup_no_line": 29,
+   "fr_right_no_line": 57,
+   "above_line": 2,
+   "right_above_line": 2
+  },
+  "t": {
+   "right_no_line": 285,
+   "chat_to_lookup_no_line": 35,
+   "fr_right_no_line": 56,
+   "above_line": 58,
+   "right_above_line": 50
+  },
+  "t_dense": {
+   "right_no_line": 301,
+   "chat_to_lookup_no_line": 35,
    "fr_right_no_line": 60,
-   "above_line": 3
+   "above_line": 29,
+   "right_above_line": 28
   }
  },
- "note": "Train side 12,437 turns (GoEmotions and three French sources added, Cowork 2026-12-05). T and t_dense not yet read (the card). The first read, on the 7,000-turn readout: W 293 right, readouts alone spikes 269, dense 263 (commit 2d1a56b)."
+ "note": "Train side 12,437 turns; every readout fit by the accelerated fit (step from the features' scale, 2026-12-05). Earlier reads: on 7,000 turns W 293 (2d1a56b); on 12,437 with the fixed step W = L, readouts alone spikes 290, dense 277 (e3683e5)."
 }

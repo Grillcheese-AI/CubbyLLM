@@ -7,18 +7,18 @@
   "neurons": 8192,
   "offset": -1.3831,
   "calibrated_share": 0.02,
-  "dev_agree_all": 0.8939,
-  "train_agree": 0.9888,
+  "dev_agree_all": 0.9011,
+  "train_agree": 0.9957,
   "line": {
-   "line": 21.39935874938965,
+   "line": 16.503137588500977,
    "agree": 0.98,
-   "decided": 9,
+   "decided": 6,
    "of": 2488,
    "agree_reached": 1.0,
-   "all_agree": 0.8938906752411575
+   "all_agree": 0.9011254019292605
   },
-  "current_ms_per_turn": 4.05,
-  "neurons_ms_per_turn": 5.87,
+  "current_ms_per_turn": 3.85,
+  "neurons_ms_per_turn": 5.55,
   "spikes_per_piece_median": 833.066650390625,
   "file": "readout_w.npz",
   "never_list": 400,
@@ -32,18 +32,18 @@
   "neurons": 8192,
   "offset": 0.0,
   "calibrated_share": 1.0,
-  "dev_agree_all": 0.8079,
-  "train_agree": 0.8741,
+  "dev_agree_all": 0.8573,
+  "train_agree": 0.9773,
   "line": {
-   "line": 51.123321533203125,
+   "line": 15.056848526000977,
    "agree": 0.98,
-   "decided": 10,
+   "decided": 7,
    "of": 2488,
    "agree_reached": 1.0,
-   "all_agree": 0.8078778135048231
+   "all_agree": 0.8573151125401929
   },
-  "current_ms_per_turn": 4.04,
-  "neurons_ms_per_turn": 0.09,
+  "current_ms_per_turn": 3.79,
+  "neurons_ms_per_turn": 0.06,
   "spikes_per_piece_median": null,
   "file": "readout_w_dense.npz",
   "never_list": 400,
@@ -114,5 +114,60 @@
    "diabla-fr": 1,
    "mintaka-fr": 0
   }
+ },
+ "states": {
+  "chunks_made": 6,
+  "chunks_left": 0,
+  "hidden_ms_per_turn_median": 43.94
+ },
+ "fit_t": {
+  "turns": 12437,
+  "fit": 9949,
+  "dev": 2488,
+  "neurons": 8192,
+  "offset": -1.6182,
+  "calibrated_share": 0.02,
+  "dev_agree_all": 0.8979,
+  "train_agree": 0.9958,
+  "line": {
+   "line": 8.052821159362793,
+   "agree": 0.98,
+   "decided": 256,
+   "of": 2488,
+   "agree_reached": 0.98046875,
+   "all_agree": 0.8979099678456591
+  },
+  "current_ms_per_turn": 2.97,
+  "neurons_ms_per_turn": 7.52,
+  "spikes_per_piece_median": 628.9942016601562,
+  "file": "readout_t.npz",
+  "never_list": 400,
+  "train_turns_in_it": 0,
+  "left_out_of_the_pools": {}
+ },
+ "fit_t_dense": {
+  "turns": 12437,
+  "fit": 9949,
+  "dev": 2488,
+  "neurons": 8192,
+  "offset": 0.0,
+  "calibrated_share": 1.0,
+  "dev_agree_all": 0.8959,
+  "train_agree": 0.902,
+  "line": {
+   "line": 4.85543966293335,
+   "agree": 0.98,
+   "decided": 207,
+   "of": 2488,
+   "agree_reached": 0.9806763285024155,
+   "all_agree": 0.8959003215434084
+  },
+  "current_ms_per_turn": 2.55,
+  "neurons_ms_per_turn": 0.11,
+  "spikes_per_piece_median": null,
+  "file": "readout_t_dense.npz",
+  "never_list": 400,
+  "train_turns_in_it": 0,
+  "left_out_of_the_pools": {}
  }
 }

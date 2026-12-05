@@ -18,7 +18,9 @@ the served brain reads it (``$CUBBY_MODELS/snn_input/readout_<arm>[_dense].npz``
 the card.
 
   <python> validation/exp_0097_train.py --label
-  <python> validation/exp_0097_train.py --fit w [--dense]      (T: grilly2's python, the card)
+  <python> validation/exp_0097_train.py --fit w [--dense]
+  <grilly2's python> validation/exp_0097_train.py --states [--chunks 4]   (the card; again until none is left)
+  <python> validation/exp_0097_train.py --fit t [--dense]
 
 Rows: ``validation/logs/_exp_0097_train.rows.jsonl`` (untracked: the turns' text). Summary:
 ``validation/logs/exp_0097_train_<date>.json`` (numbers only).
@@ -134,19 +136,77 @@ def label(a) -> dict:
                       "not_taken": {"goemotions_multi_train": "GoEmotions machine-translated into French"}, **checked}}
 
 
-def senses(arm: str, n: int):
-    """The sense for an arm, built as the served brain builds it (``snn.inlet.build``) with no readout file."""
+STATES = LOGS / "_exp_0097_states"
+CHUNK = 500
+
+
+def _trunk():
+    """The served talk seat's trunk: the base and the talk adapter the preset loads."""
+    from cubbyllm.emit.seats_450m import Cubby450mTrunk
+    from cubbyllm.local_paths import expand
+    m = expand("$CUBBY_MODELS")
+    return Cubby450mTrunk(f"{m}/base450m_cont/grilly", f"{m}/base450m_cont/grilly/tokenizer.json",
+                          {"talk": f"{m}/base450m_cont/talk_v3a"})
+
+
+def _ids(tok, text: str, keep: int = 256) -> list:
+    return tok.encode(text or "").ids[-keep:]                 # TextT's rule: the last 256 tokens
+
+
+def states(a) -> dict:
+    """``--states``: the talk state at every token of each labelled turn, ``CHUNK`` turns a file (the card's work,
+    in short runs: ``--chunks`` files a call, resumable); then ``--fit t`` reads them on the CPU."""
+    import numpy as np
+    rows = [json.loads(x) for x in ROWS.open(encoding="utf-8")]
+    trunk, made, ms = _trunk(), 0, []
+    STATES.mkdir(exist_ok=True)
+    for c in range(0, len(rows), CHUNK):
+        f = STATES / f"chunk_{c // CHUNK:03d}.npz"
+        if f.exists():
+            continue
+        if made >= a.chunks:
+            break
+        out = {}
+        for j, r in enumerate(rows[c:c + CHUNK]):
+            ids = _ids(trunk.tokenizer, r["text"])
+            t0 = time.perf_counter()
+            out[f"h{j}"] = np.asarray(trunk.hidden("talk", ids), np.float32) if ids else np.zeros((0, 1), np.float32)
+            ms.append(1000 * (time.perf_counter() - t0))
+        np.savez(f, **out)
+        made += 1
+        print(f.name, flush=True)
+    left = sum(not (STATES / f"chunk_{c // CHUNK:03d}.npz").exists() for c in range(0, len(rows), CHUNK))
+    return {"states": {"chunks_made": made, "chunks_left": left,
+                       "hidden_ms_per_turn_median": round(float(np.median(ms)), 2) if ms else None}}
+
+
+class _Stored:
+    """The trunk as ``TextT`` reads it, from the stored states (CPU): the tokenizer, and ``hidden`` by the ids."""
+
+    def __init__(self, rows: list[dict]) -> None:
+        import numpy as np
+        from tokenizers import Tokenizer
+        from cubbyllm.local_paths import expand
+        self.tokenizer = Tokenizer.from_file(expand("$CUBBY_MODELS") + "/base450m_cont/grilly/tokenizer.json")
+        self.H = {}
+        for c in range(0, len(rows), CHUNK):
+            z = np.load(STATES / f"chunk_{c // CHUNK:03d}.npz")
+            for j, r in enumerate(rows[c:c + CHUNK]):
+                self.H[tuple(_ids(self.tokenizer, r["text"]))] = z[f"h{j}"]
+
+    def hidden(self, role: str, ids: list):
+        return self.H[tuple(ids)]
+
+
+def senses(arm: str, n: int, rows: list[dict]):
+    """The sense for an arm, built as the served brain builds it (``snn.inlet.build``) with no readout file; T from
+    the stored states."""
     from cubbyllm.snn import afferent as A
     if arm == "w":
         from cubbyllm.worlds.fact_pool import V4_TABLE
         from cubbyllm.worlds.fast_words import FastWordEncoder
         return A.TextW(FastWordEncoder.from_npz(str(V4_TABLE)), neurons=n, seed=97)
-    from cubbyllm.emit.seats_450m import Cubby450mTrunk
-    from cubbyllm.local_paths import expand
-    m = expand("$CUBBY_MODELS")
-    trunk = Cubby450mTrunk(f"{m}/base450m_cont/grilly", f"{m}/base450m_cont/grilly/tokenizer.json",
-                           {"talk": f"{m}/base450m_cont/talk_v3a"})
-    return A.TextT(trunk, role="talk", neurons=n, seed=0)
+    return A.TextT(_Stored(rows), role="talk", neurons=n, seed=0)
 
 
 def fit(a) -> dict:
@@ -157,17 +217,20 @@ def fit(a) -> dict:
     from cubbyllm.snn.readout import Readout
     rows = [json.loads(x) for x in ROWS.open(encoding="utf-8")]
     checked = never_check(rows)
-    sense = senses(a.fit, a.neurons)
-    t0 = time.perf_counter()
-    cur = [sense.current(r["text"]).rows for r in rows]
-    cur_ms = 1000 * (time.perf_counter() - t0) / len(rows)
+    sense = senses(a.fit, a.neurons, rows)
     nrn = A.Neurons(Settings(neurons=a.neurons), dense=a.dense)
     rng = random.Random(a.seed)
     calib = rng.sample(range(len(rows)), min(a.calib, len(rows)))
-    share = nrn.calibrate([cur[i] for i in calib])
-    t0 = time.perf_counter()
-    X = np.stack([A.features(nrn.run(c)) for c in cur])
-    run_ms = 1000 * (time.perf_counter() - t0) / len(rows)
+    share = nrn.calibrate([sense.current(rows[i]["text"]).rows for i in calib])
+    X, cur_ms, run_ms = [], 0.0, 0.0                      # one turn at a time: T's currents would not fit in memory
+    for r in rows:
+        t0 = time.perf_counter()
+        c = sense.current(r["text"]).rows
+        t1 = time.perf_counter()
+        X.append(A.features(nrn.run(c)))
+        cur_ms, run_ms = cur_ms + (t1 - t0), run_ms + (time.perf_counter() - t1)
+    X = np.stack(X)
+    cur_ms, run_ms = 1000 * cur_ms / len(rows), 1000 * run_ms / len(rows)
     y = np.array([r["facts"] for r in rows], np.float32)
     idx = list(range(len(rows)))
     rng.shuffle(idx)
@@ -181,7 +244,7 @@ def fit(a) -> dict:
     os.makedirs(os.path.dirname(path), exist_ok=True)
     r.save(path, sense=a.fit, offset=nrn.offset, dense=a.dense, seed=97 if a.fit == "w" else 0, neurons=a.neurons,
            role="talk")
-    acts = [nrn.run(cur[i]) for i in calib[:500]] if not a.dense else []
+    acts = [nrn.run(sense.current(rows[i]["text"]).rows) for i in calib[:500]] if not a.dense else []
     return {f"fit_{name}": {"turns": len(rows), "fit": int(cut), "dev": int(len(dev)), "neurons": a.neurons,
                             "offset": round(nrn.offset, 4), "calibrated_share": round(share, 4),
                             "dev_agree_all": round(float(((z > 0) == (y[dev] > 0)).mean()), 4),
@@ -196,6 +259,8 @@ def main() -> None:
     ap = argparse.ArgumentParser()
     ap.add_argument("--label", action="store_true")
     ap.add_argument("--fit", choices=("w", "t"))
+    ap.add_argument("--states", action="store_true")
+    ap.add_argument("--chunks", type=int, default=4)
     ap.add_argument("--dense", action="store_true")
     ap.add_argument("--neurons", type=int, default=8192)
     ap.add_argument("--calib", type=int, default=1000)
@@ -203,9 +268,9 @@ def main() -> None:
     ap.add_argument("--seed", type=int, default=97)
     ap.add_argument("--out", default=None)
     a = ap.parse_args()
-    if not (a.label or a.fit):
-        ap.error("--label or --fit")
-    rep = label(a) if a.label else fit(a)
+    if not (a.label or a.fit or a.states):
+        ap.error("--label, --states or --fit")
+    rep = label(a) if a.label else states(a) if a.states else fit(a)
     path = LOGS / f"exp_0097_train_{datetime.date.today().isoformat()}.json"
     old = json.loads(path.read_text(encoding="utf-8")) if path.exists() else {"order": "0097"}
     old.update(rep)

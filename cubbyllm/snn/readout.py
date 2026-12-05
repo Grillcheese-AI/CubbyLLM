@@ -39,21 +39,34 @@ class Readout:
         return (z > 0 if abs(z) >= self.line else None), z
 
     @classmethod
-    def fit(cls, X: np.ndarray, y: np.ndarray, l2: float = 1e-2, steps: int = 400, lr: float = 0.5,
+    def fit(cls, X: np.ndarray, y: np.ndarray, l2: float = 1e-2, steps: int = 400,
             meta: dict | None = None) -> "Readout":
-        """Full-batch gradient descent on the mean log loss plus ``l2``; classes weighted to balance."""
+        """Full-batch accelerated gradient descent (Nesterov) on the class-balanced mean log loss plus ``l2``. The step
+        is 1 / the loss's smoothness bound (a quarter of the largest class weight times the features' top eigenvalue,
+        by power iteration, plus ``l2``), so features as correlated as a projected trunk state converge as sparse
+        spikes do; a fixed step of 0.5 left the T arm's dense control at chance (2026-12-05)."""
         X, y = np.asarray(X, np.float32), np.asarray(y, np.float32)
         mu, sd = X.mean(0), X.std(0) + 1e-3
         Z = (X - mu) / sd
         pos = max(1.0, float(y.sum()))
         neg = max(1.0, float(len(y) - y.sum()))
         cw = np.where(y > 0, len(y) / (2 * pos), len(y) / (2 * neg)).astype(np.float32)
+        v = np.random.default_rng(0).standard_normal(Z.shape[1]).astype(np.float32)
+        for _ in range(30):
+            v = Z.T @ (Z @ v) / len(y)
+            top = float(np.linalg.norm(v))
+            v /= top
+        lr = 1.0 / (0.25 * float(cw.max()) * (top + 1.0) + l2)      # +1: the bias's direction
         w, b = np.zeros(X.shape[1], np.float32), 0.0
-        for _ in range(steps):
-            g = (_sig(Z @ w + b) - y) * cw
-            w -= lr * ((Z.T @ g) / len(y) + l2 * w)
-            b -= lr * float(g.mean())
-        return cls(w, b, mu, sd, 0.0, meta)
+        w0, b0 = w.copy(), b
+        for k in range(steps):
+            m = k / (k + 3.0)
+            wy, by = w + m * (w - w0), b + m * (b - b0)
+            g = (_sig(Z @ wy + by) - y) * cw
+            w0, b0 = w, b
+            w = wy - np.float32(lr) * ((Z.T @ g) / len(y) + l2 * wy)
+            b = by - lr * float(g.mean())
+        return cls(w.astype(np.float32), b, mu, sd, 0.0, meta)
 
     def set_line(self, X: np.ndarray, y: np.ndarray, agree: float = 0.98) -> dict:
         """The smallest margin at which the turns at or above it agree with the teacher on ``agree`` of them
