@@ -172,4 +172,6 @@ projection. **Test:** 0107, at H-D4's shape (d=512, L=8, attention every third l
 of the token cache), today's block against the gate on the mixer and on both sub-blocks, parameters matched, two seeds.
 **Holds** if an arm's held bpc is within the seed gap of today's on both seeds, with the needle at 256 and 512 within
 5 points and no divergence; **falsified** if it is worse by more than the seed gap on both seeds or a run diverges.
-Not for `base450m_cont`, which was trained with the norms.
+Not for `base450m_cont`, which was trained with the norms. **At full scale (2026-12-05, Nick):** order 0108 trains a base of today's
+shape, tokens and recipe with `highway=mixer` the only change; held-out mix against `base450m_cont`'s 2.3615 after
+run 1 and 2.2265 after run 2, within 0.03 as good, 0.03 below as better, a stop rule at about 1B tokens.
