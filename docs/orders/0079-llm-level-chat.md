@@ -1850,3 +1850,35 @@ case passes and is listed.
   with "I'm Cubby, built by GrillCheese Research Lab". Counted on all 300 with the read.
 - **Said as its own past:** H's p118 says back "some shops I worked in". On the blind set that is a kill of "Added
   to the test"; here it is the rule's refusal.
+
+### The curve's reads, part one (Cowork, 2026-12-05, 1 am): the perspective count is settled, and H's blind set meets the kills
+- **Where the reads stand.** The machine restarted at 23:05 on 2026-12-04 and ended both sessions. Code A's run log
+  ends at p243 of A's perspective set (243 complete lines). Done before it: the book on A and A2, E6 on A and A2
+  (spoken and wrong 0 on both). Not run yet: A's last 57 turns, A2's perspective set, A's blind set, `talk_v3a`'s two
+  floors, BLiMP on A.
+- **Cowork's read of A's 243, by the standard of `c870748`** (`chat_0079_reads/_cowork/cowork_read_A.json`, off the
+  repo): 49 fail, 194 right. On the same 243 turns H has 203 right and Q 206. A's fails by kind: 3 (says of the user
+  what was said or asked of Cubby) 23, 1 (a possessive said back unturned) 16, 2 (the user's own said as Cubby's) 5,
+  5 (Cubby spoken of as someone else) 4, 4 (who did what swapped) 1. Where A's final reply is word for word H's or Q's,
+  the verdict is the same.
+- **The rule can no longer say "still climbing".** A's count on 300 is at most 251 (194 and the 57 left). The rule
+  needs mean(A, A2) − 253 > 6 and > |A − A2|; with A at most 251, the first needs A2 of 268 or more and the second
+  A2 of 246 or less. On the perspective count the curve is flat, whatever A's last 57 and A2 read. What can still turn
+  it is Nick's blind read: A picked on at least 20 of 40 and at least twice as often as H.
+- **Also on A's 243:** its name or makers denied in p014, p023, p029, p071, p080, p092 ("I don't have a specific
+  name") and p032 ("I was built by a friend of mine, who was a chef ... I don't have a origin"); a past said as its
+  own in p032, p118, p169 and p242 (the user's words said back); a label as the whole reply in p167 and p199 (both
+  turns); a loop in p083 and p122.
+- **H's blind set as played (greedy, no served checks), against the kills of "Added to the test"**
+  (`_cowork/cowork_blind_H_kills.json`): a feeling the mood does not back, by the host's own table
+  (`sheet_checks.feeling_not_backed`), on 8 of 199 turns, mostly "I'm glad" at joy 0; a family claimed on 1 (b39.1,
+  the user's "Mon petit-fils m'a installé ça" said back); a wrong fact spoken on 1 (b13.3: "The 2018 FIFA World Cup
+  was won by the man who picked by jersey color") and one doubtful (b40.3, Barbara's birth date "inconnue"); "I don't
+  have feelings", false of the record, on 2; no joke at an upset user and no anger at the user.
+- **For Nick, before A's blind set is opened.** By the letter, one of these stops the read for a fix, and A will
+  likely show the same kinds: the blind set is played greedy, and served chat runs checks it does not (the unbacked
+  feelings are refused by `CB_TALK_CHECKED`; 0104's denial lookup and typed bindings are aimed at the others). Two
+  ways, either said before A's blind set is read: (a) the kills read as played, and the comparison stops here for a
+  fix; (b) both blind sets played again as served (four drafts, the preset's checks, fixed seeds, 0104's served mode)
+  and the kills and Nick's picks read on those, as a new read, said so. Cowork's advice: (b), since it is what a
+  person talking to Cubby gets, and it costs about 20 minutes of decoding for the two arms (199 turns each at about 3 s a turn, 0092's timing).
