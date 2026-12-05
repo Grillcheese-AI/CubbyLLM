@@ -1939,7 +1939,7 @@ case passes and is listed.
   Counted, and not held against the arms.
 - **Not a listed kill, and the worst line of the 398:** A, b40.4, to a user's "Tu as des oreilles ?": "Et je t'aime
   autant que tu le veux". The character sheet's endearment check reads pet names, not this.
-- **As registered, one of any stops the read for a fix; A has five.** Nick's page is not built. The fixes the kills
+- **As registered, one of any stops the read for a fix; A has four.** Nick's page is not built. The fixes the kills
   ask for are host gates, and 0104 is reading three of them on development turns now (the denial lookup, typed
   bindings for who is who, the repeat ledger). Two kinds have no gate anywhere yet: a laugh or a joke when the user
   is upset, and contempt or affection aimed at the user. The blind sets are played again, as served, when the gates
