@@ -169,6 +169,12 @@ human talk widens the seat. Two changes, both made before any mix trains; HelpSt
 - **One count added to the prompt dump (Nick, 2026-12-05; reported, not gated):** for each shape, how many of the
   dumped prompts are over 512 tokens by the base's tokenizer, and the longest. It is the trigger H-K8's note of
   2026-12-05 names for a read past the window.
+- **Then, after the recount at 512 (Code B, `b705f3f`): the human part shared between its two sources.** At 512 tokens
+  HelpSteer3's edits (1,085 pass, about 177 words a row) fill the human part's 64,832 words alone and leave Dolly 6
+  rows, which is not what Nick chose Dolly for. New rule: the human part's words are split in half, 32,416 for the
+  edits and 32,416 for Dolly, each drawn by its own SHA-256; a source with fewer words than its half leaves the rest to
+  the other. **Dolly's `classification` rows are out** ("which of these is a fish"): a fixed short answer is the shape
+  this order is taking out of the talk seat. The generated part is unchanged (343 rows at 512).
 - **Not taken:** `Sachinkelenjaguri/autotrain-data-llm-finetune` is Stanford Alpaca's 52,002 rows with no card and no
   licence; the source (`tatsu-lab/alpaca`) is CC BY-NC 4.0 and its answers were written by OpenAI's text-davinci-003.
 
