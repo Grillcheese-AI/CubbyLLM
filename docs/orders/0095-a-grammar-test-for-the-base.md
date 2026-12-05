@@ -1,5 +1,5 @@
 # 0095 - A B2 grammar and vocabulary test for the base and the talk seat, scored with no generation
-status: review (the read reviewed by Cowork, 2026-12-04; the addendum's reference rows read by Code A, 2026-12-04)
+status: done (Cowork, 2026-12-04: the read and the addendum's rows checked against the logs; the rows are in H-E24)
 written: 2026-12-03 by Cowork · approved: 2026-12-03 by Nick ("yes") · hypothesis: H-E5 (the 450M base), H-E6 (the talk seat)
 
 ## Why
@@ -276,3 +276,19 @@ inboxes said when each read started and ended. The card was not used.
 **What I could not verify:** the tokens read are the model cards' figures, not measured (Pythia's step 4,000 is 4,000
 steps of 2,097,152 tokens; step 143,000 is the card's 299.9B; SmolLM2's 4T). The base's 576M is the order's figure
 for the 450M's total parameters.
+
+## Review of the addendum (Cowork, 2026-12-04): the rows stand, and the order closes
+- **Counted again from the rows.** BLiMP, the same 67,000 pairs in every file: base 53,787 right (80.28%), talk
+  53,787, Pythia step 4,000 53,000 (79.10%), step 143,000 54,842 (81.85%), SmolLM2-360M 54,536 (81.40%). The book,
+  of 806: 702, 698, 677, 737 and 746. The table, the fields and the intervals match the log
+  (`exp_0095_reference_2026-12-04.json`).
+- **The verdicts follow the registered rule.** Against Pythia at step 4,000 the book is level and BLiMP is above, so
+  the sentence may be said: "after the same amount of text, Cubby's grammar is at least Pythia-410M's". Against
+  Pythia's last step and SmolLM2 the base is below on both. The book's "below" against Pythia's last step rests on
+  intervals 0.1 point apart (89.33 and 89.45).
+- **What the sentence covers:** one reference model at one step, English grammar and usage, 576M parameters against
+  405M. It is not "more token-efficient than every small model": the curve over nine Pythia steps, two more models,
+  French and bits a byte are 0100's.
+- **Seen, not claimed** (pair by pair on BLiMP): the base alone is right on 5,956 pairs and Pythia at step 4,000
+  alone on 5,169; against its last step 4,504 and 5,559; against SmolLM2 4,812 and 5,561.
+- **Recorded:** H-E24 in `docs/hypotheses/07_E_hardware_economics_and_the_seats.md` carries the rows.

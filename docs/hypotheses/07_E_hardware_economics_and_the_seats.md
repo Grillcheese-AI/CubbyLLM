@@ -1409,12 +1409,16 @@ base is at least level with a standard transformer of its size on English gramma
 text.** Source: Nick, 2026-12-04 ("so we beat all other small model like pythia on token efficiency"), and the benchmark
 plan he brought the same day. Where it stands: the base (576M parameters) read 7.57B tokens in two runs and scores 80.28%
 on BLiMP (order 0095); Pythia-410M read 299.9B and keeps a checkpoint every 2.1B tokens, so its curve can be read at the
-base's 7.57B; nothing has been scored at equal tokens yet. The reference curve, the sets (BLiMP, QFrBLiMP, bits a byte in
+base's 7.57B. First rows at equal tokens (0095's addendum, 2026-12-04; one scorer, all 67,000 pairs): the base 80.28%
+[79.99, 80.58] against Pythia-410M at step 4,000 79.10% [78.79, 79.41], above; on the B2 book 87.1% against 84.0%,
+level. Against Pythia's last step (299.9B tokens, 81.85%) and SmolLM2-360M (4T tokens, 81.40%) the base is below, by
+1.6 and 1.1 points. The reference curve, the sets (BLiMP, QFrBLiMP, bits a byte in
 both languages), the models printed beside it (SmolLM2-360M, Qwen2.5-0.5B, CroissantLLM, LFM2.5-2.6B) and the
 contamination scan are in order 0100. Not claimed: knowledge or reasoning in the weights (the system's rows are 0078's).
 **Gate:** at least level with Pythia-410M at step 4,000 (8.39B tokens) on BLiMP and on bits a byte. **Kill:** below
 Pythia-410M at step 3,000 (6.29B tokens) on both, the intervals apart: no token-efficiency claim for the backbone, and
-what the papers claim rests on the system alone. Status: **PROPOSED (2026-12-04); the first rows are 0095's addendum.**
+what the papers claim rests on the system alone. Status: **OPEN (order 0100 in progress, 2026-12-04). The gate's
+BLiMP half is met on 0095's addendum; bits a byte, the step-3,000 kill and the curve are 0100's to read.**
 
 **H-M1 - (added 2026-10-04) An n-gram memory in host RAM, addressed by bound qFHRR word codes.** Qwen4's preview
 (Qwen3.8-Flash-Next) carries a 51B-parameter bigram/trigram embedding table read at layer 2 by direct address, so it
