@@ -167,6 +167,12 @@ Code A has measured it on the card.
   another tone (2,808 rows under "You're an AI assistant for text re-writing"), with no card and no licence; the task
   and its prompts are those of `HuggingFaceTB/smoltalk`'s `smol-rewrite` (Apache 2.0, synthetic). Not small talk and
   not the talk seat's shape; if a tone step is ordered later, it comes from the source.
+- **`fathyshalab/clinic-small_talk`** (Nick's link, 2026-12-05, "for short inputs"): 1,150 short user turns
+  (805 train, 345 test), each with an intent label and no answer; no card and no licence. It looks like the
+  small-talk domain of CLINC150 (`clinc/clinc_oos`, CC BY 3.0, the turns written by crowd workers), and would come
+  from there. Human-written short turns fit a test set for short inputs and the readout's train side (0097's rule);
+  they are not in this order's mixes, because their answers would have to be written, and 0104 found that thanks,
+  praise and short turns fail mostly at the pick, with a good draft there.
 - The final rows' redraft, the base, more drafts per turn.
 
 ## Report
