@@ -1,0 +1,145 @@
+{
+ "order": "0105",
+ "what": "the formatting sets' counts (step 1); nothing trains",
+ "limit": 2048,
+ "sets": {
+  "Nemotron-RL-Instruction-Following-Free-Form-Formatting-v1": {
+   "revision": "cc50bed77acc58bd710499402c8903c873db3577",
+   "licence": "CC BY 4.0 (its card: 'Governing terms: this dataset is licensed under CC BY 4.0'), NVIDIA, nvidia/Nemotron-RL-Instruction-Following-Free-Form-Formatting-v1",
+   "subsets": {
+    "ds2_freeform_train": {
+     "rows": 9037,
+     "rows_with_an_answer": 0,
+     "rows_with_earlier_assistant_turns": 0,
+     "licence_field": {
+      "CC BY 4.0": 9037
+     },
+     "kinds": {
+      "regex:bullet_asterisk": 382,
+      "regex:bullet_double_dash": 372,
+      "regex:web_mixed_paragraphs_bullets": 370,
+      "regex:mixed_kv_delimiter": 368,
+      "regex:kv_quoted": 361,
+      "regex:mixed_heading_bullet": 348,
+      "regex:bullet_arrow": 336,
+      "regex:kv_colon": 336,
+      "regex:bullet_dash": 336,
+      "regex:table_markdown": 336,
+      "regex:web_numbered_steps": 335,
+      "regex:web_compact_sections": 335,
+      "regex:kv_equals": 333,
+      "regex:web_direct_headers": 331,
+      "regex:numbered_roman": 330,
+      "regex:mixed_numbered_heading": 322,
+      "regex:kv_arrow": 320,
+      "regex:mixed_inline_numbered_heading": 313,
+      "regex:mixed_bullet_bold": 313,
+      "regex:numbered_letter": 297,
+      "regex:numbered_dot": 289,
+      "regex:heading_bold": 201,
+      "regex:numbered_paren": 199,
+      "regex:heading_hash": 187,
+      "regex:numbered_bracket": 180
+     },
+     "kinds_total": 36,
+     "tokens": {
+      "median": 801,
+      "p95": 2790,
+      "max": 9843,
+      "over_2048": 1607,
+      "share_over_2048": 0.1778
+     }
+    }
+   }
+  },
+  "Nemotron-RL-Instruction-Following-Structured-Outputs-v2": {
+   "revision": "b0187e1802944a6dd01560f74d124ce9c19fe0e8",
+   "licence": "CC BY 4.0 (its card: 'Governing terms: this dataset is licensed under CC BY 4.0'), NVIDIA, nvidia/Nemotron-RL-Instruction-Following-Structured-Outputs-v2",
+   "subsets": {
+    "direct_generation": {
+     "rows": 28145,
+     "rows_with_an_answer": 0,
+     "rows_with_earlier_assistant_turns": 0,
+     "licence_field": {
+      "(no field)": 28145
+     },
+     "kinds": {
+      "xml:None": 9382,
+      "json:None": 9382,
+      "yaml:None": 9381
+     },
+     "kinds_total": 3,
+     "tokens": {
+      "median": 1290,
+      "p95": 2478,
+      "max": 6060,
+      "over_2048": 3853,
+      "share_over_2048": 0.1369
+     }
+    },
+    "diversified_tasks": {
+     "rows": 25768,
+     "rows_with_an_answer": 0,
+     "rows_with_earlier_assistant_turns": 10539,
+     "licence_field": {
+      "(no field)": 25768
+     },
+     "kinds": {
+      "json:None": 2952,
+      "xml:None": 1977,
+      "yaml:None": 1933,
+      "json:multistep_unrelated": 1804,
+      "xml:multistep_unrelated": 1790,
+      "csv:multistep_unrelated": 1748,
+      "yaml:multistep_unrelated": 1731,
+      "toml:multistep_unrelated": 1710,
+      "csv:None": 1025,
+      "toml:None": 896,
+      "json:error_correction": 605,
+      "json:direct": 413,
+      "yaml:error_correction": 396,
+      "toml:multistep_related": 394,
+      "yaml:multistep_related": 391,
+      "json:schema_only": 378,
+      "csv:multistep_related": 376,
+      "csv:translation": 374,
+      "xml:direct": 368,
+      "yaml:direct": 363,
+      "yaml:schema_only": 363,
+      "toml:translation": 355,
+      "xml:translation": 352,
+      "yaml:translation": 348,
+      "xml:schema_only": 346
+     },
+     "kinds_total": 33,
+     "tokens": {
+      "median": 2006,
+      "p95": 11404,
+      "max": 25740,
+      "over_2048": 12720,
+      "share_over_2048": 0.4936
+     }
+    },
+    "tool_calling_extraction": {
+     "rows": 8783,
+     "rows_with_an_answer": 0,
+     "rows_with_earlier_assistant_turns": 0,
+     "licence_field": {
+      "(no field)": 8783
+     },
+     "kinds": {
+      "json:direct_tool_call": 8783
+     },
+     "kinds_total": 1,
+     "tokens": {
+      "median": 8175,
+      "p95": 11953,
+      "max": 20047,
+      "over_2048": 8619,
+      "share_over_2048": 0.9813
+     }
+    }
+   }
+  }
+ }
+}
