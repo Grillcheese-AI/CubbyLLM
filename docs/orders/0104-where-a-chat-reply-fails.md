@@ -1,5 +1,5 @@
 # 0104 — Where a chat reply fails: the seat, the gate or the chooser (a replay of the served drafts)
-status: open (Code A, right after the curve's reads of 0079 and ahead of 0082's two reads)
+status: in progress (Code A, 2026-12-05; the served mode built, the pools wait for the card after the curve's reads)
 written: 2026-12-04 by Cowork (Nick: "yes" to writing it) · approved: 2026-12-04 by Nick ("yes": Code A, after the curve's reads, ahead of 0082's) · hypothesis: none of its own (0079's test, H-E21) · from: the two CubbyConsul boards of 2026-12-04 (`docs/research/2026-12-04-chat-fit-panel.md`), which both put this step first
 
 ## Why
