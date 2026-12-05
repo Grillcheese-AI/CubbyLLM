@@ -1,0 +1,38 @@
+{
+ "order": "0099",
+ "date": "2026-12-04",
+ "convs": 10,
+ "by": {
+  "talk|1": {
+   "prompts": 13,
+   "steps": 857,
+   "differing": 0,
+   "per_1000": 0.0,
+   "diffs": []
+  },
+  "talk|4": {
+   "prompts": 13,
+   "steps": 3428,
+   "differing": 0,
+   "per_1000": 0.0,
+   "diffs": []
+  },
+  "programs|1": {
+   "prompts": 17,
+   "steps": 1771,
+   "differing": 0,
+   "per_1000": 0.0,
+   "diffs": []
+  },
+  "programs|4": {
+   "prompts": 17,
+   "steps": 7084,
+   "differing": 0,
+   "per_1000": 0.0,
+   "diffs": []
+  }
+ },
+ "steps": 13140,
+ "differing": 0,
+ "passes": true
+}
