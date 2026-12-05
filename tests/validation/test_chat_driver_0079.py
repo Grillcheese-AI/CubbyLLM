@@ -88,6 +88,7 @@ def test_the_budget_stops_the_run_and_the_run_resumes(work, capsys):
 
 
 def test_the_claude_request_caches_the_sheet_and_keeps_the_key(monkeypatch):
+    pytest.importorskip("anthropic")                      # not in every venv (Code B's has none)
     sent = {}
 
     class Msg:
