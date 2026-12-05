@@ -68,6 +68,14 @@ def test_the_drafters_cut_is_the_served_one():
     assert D.seed_for("d01:1") == D.seed_for("d01:1") != D.seed_for("d01:2")
 
 
+def test_the_drafters_flags_do_not_leak(monkeypatch):
+    for k in D.env_for("rows"):
+        monkeypatch.delenv(k, raising=False)
+    monkeypatch.setenv("CB_TALK_FORMAT", "7")
+    D.finish("Fine, thanks.", False, "hi", "rows")
+    assert os.environ["CB_TALK_FORMAT"] == "7" and "CB_TALK_LINES" not in os.environ
+
+
 def test_a_drafts_file_and_a_pool_read_back(tmp_path):
     f = tmp_path / "base_rows.jsonl"
     f.write_text(json.dumps({"version": "base", "shape": "rows", "id": "d1:1", "seems": "calm",

@@ -50,13 +50,22 @@ def env_for(shape: str) -> dict:
 def finish(raw: str, hit: bool, user: str, shape: str) -> dict:
     """One draft as the chat keeps it: ``text`` (after ``talk_answer``), ``cut`` (after the cap's cut back and
     ``clean_reply``; None when a capped draft holds no full sentence)."""
-    os.environ.update(env_for(shape))
     from cubbyllm.emit.base import clean_reply
     from cubbyllm.emit.talk import talk_answer
     from cubbyllm.speech import talk_cap
-    text = talk_answer(raw, user)
-    kept = talk_cap.cut_back(text) if hit else text
-    return {"text": text, "cut": clean_reply(kept) if kept is not None else None}
+    flags = env_for(shape)
+    before = {k: os.environ.get(k) for k in flags}
+    os.environ.update(flags)                     # read at call time; put back after, so nothing leaks out
+    try:
+        text = talk_answer(raw, user)
+        kept = talk_cap.cut_back(text) if hit else text
+        return {"text": text, "cut": clean_reply(kept) if kept is not None else None}
+    finally:
+        for k, v in before.items():
+            if v is None:
+                os.environ.pop(k, None)
+            else:
+                os.environ[k] = v
 
 
 def load(ckpt: str, adapter: str, device: str):
