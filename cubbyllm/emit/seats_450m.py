@@ -223,6 +223,13 @@ class Cubby450mTrunk:
             self._count(role, rows, out, temperature, hook)
             return [r[len(p):] for r, p in zip(out, rows)]
 
+    def hidden(self, role: str, ids: list):
+        """Order 0097: the role's adapter output at every token of ``ids`` (tokens, hidden), a pass of its own."""
+        with self._lock:
+            self.use(role)
+            from ..ops import grilly_seats as ops
+            return ops.hidden(self._model, ids, self._grilly)
+
     def _count(self, role: str, rows: list, out: list, temperature: float, hook: dict) -> None:
         """Order 0083: the decode's steps in ``self.steps``, under ``<role>|route 5`` when grilly2 picks its tokens with
         route 5 (a route attached, greedy, one row, no processor: grilly2's own rule) and ``<role>|full head: <why>``

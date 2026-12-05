@@ -13,7 +13,7 @@ Unlike cubemind's class, this one takes the currents directly (the projection is
 fixed random up-projection), so ``run`` is the loop above alone; ``project`` is cubemind's Xavier-initialised linear,
 kept so the recorded fixture (``tests/fixtures/gif_cubemind_spikes.json``) checks the whole neuron.
 
-Wired: STANDALONE (order 0053's learner, ``cubbyllm/selfimprove/fastlearn.py``).
+Wired: WIRED (order 0053's learner, ``cubbyllm/selfimprove/fastlearn.py``; order 0097's SNN input, ``cubbyllm/snn/afferent.py``).
 """
 from __future__ import annotations
 
@@ -21,7 +21,7 @@ import math
 
 import numpy as np
 
-__wiring__ = "STANDALONE"
+__wiring__ = "WIRED"
 
 
 class GIF:

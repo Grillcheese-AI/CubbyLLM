@@ -118,7 +118,16 @@ class BrainRoute:
         don't-know line, never improvised); no facts -> talk (the model,
         hormones only). Confident retrieval also engages reasoning. The
         interface (text + state in, cortex out) is the slot the spikeybrain
-        SNN port fills later — this lexical implementation makes no SNN claim."""
+        SNN port fills: under ``CB_SNN_INPUT`` (order 0097, ``cubbyllm/snn/inlet.py``) the input fires the neurons
+        first, the record goes on the route as ``afferent``, and the spikes' readout decides facts or talk (today's
+        rule below the readout's line). Off: as before."""
+        from .snn import inlet
+        if not inlet.on():
+            return self._route(text, None)
+        s = inlet.sense(self, text)
+        return {**self._route(text, s), "afferent": s.record}
+
+    def _route(self, text: str, s) -> dict:
         fact = MemoryCortex.detect(text)
         if fact is not None:
             return {"cortex": "memory", "fact": fact, "score": 1.0, "needs_facts": True}
@@ -138,7 +147,11 @@ class BrainRoute:
         if best_c is not None and (best_m >= 1.0 or (best_m >= 0.5 and not question)):
             return {"cortex": best_c, "score": best_m, "needs_facts": False}
         from .reasoning import ask_commands              # a yes to the offer to look it up asks the offer's question
-        facts, why = self.needs_facts(text)
+        if s is None:
+            facts, why, spiked = (*self.needs_facts(text), False)
+        else:
+            from .snn import inlet
+            facts, why, spiked = inlet.thalamus(self, text, s)
         asked = ask_commands.answer_to(getattr(self, "lookup_offer", None), text) if why in ask_commands.LOOKUP_ROUTES else None
         q, extra = asked or text, ({"ask": asked} if asked else {})
         world, score = route_world(self.worlds, q, self.oracle)
@@ -151,7 +164,7 @@ class BrainRoute:
         # confident retrieval engages reasoning only for residual small talk: a definite no-facts read (about Cubby,
         # a feeling, a creative ask) stands whatever the store resembles ('do you know how to write code?' hit an
         # 'audio album ... write you a song' fact at 0.377 > tau 0.319 and was answered 'audio album', 2026-09-03)
-        if facts or (score >= tau_eff and why == "small talk"):
+        if facts or (not spiked and score >= tau_eff and why == "small talk"):   # the spikes decide both (0097)
             return {"cortex": "reasoning", "world": world, "score": score, "tau_eff": round(tau_eff, 3),
                     "needs_facts": True, "why": why if facts else "retrieval", **extra}
         return {"cortex": "talk", "score": score, "tau_eff": round(tau_eff, 3), "needs_facts": False, "why": why}
