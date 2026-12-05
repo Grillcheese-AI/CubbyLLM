@@ -1506,3 +1506,25 @@ different-fact trade-off (the bucket read needed 26 tables x 16 probes for 64.8%
 0.15 or 31.3% / 0.3% at 0.10). Hashing (Qwen4, Engram) is what a 51B-row table needs; ~1M rows do not. Same caveats: the
 35 hand pairs, and the AR pick needs the fresh list. Potion+AR (re-run after a host-memory failure): 30.3% (14.3) / 0
 (0) / 0 -- the specialisation lifts potion's paraphrase recall by a third with no entity leak at either cutoff.
+
+**H-E25 - (added 2026-12-05; its order follows 0105's step 3) Task experts upcycled from the base beat low-rank LoRA
+seats: a full FFN expert per role, copied from the base and trained with the rest frozen, speaks better chat than a
+LoRA seat on the same rows, and decodes at about the bare base's speed.** Source: Nick, 2026-12-05 ("Task-routed
+experts (Sparse Upcycling into 4 FFN/LoRA seats)": one dense base upcycled into four experts the host switches: chat
+and voice, programs and plans, perception and the emotion read, grounded paraphrase and extraction). Where it stands:
+Cubby is already one base with a seat per role, swapped by the host (`seats_450m`); the seats are LoRA (rank 16 by the
+trainer's default). The four roles map to the talk seat, the program emitter (H-E15), 0105's read seat E and the
+extraction seat 0105 leaves for later, so what is new is the seat's form. Two reasons to test it: the curve was flat
+(0079: Q 261, H 253, A 243, A2 254 of 300 on the perspective set), which a low rank could be the ceiling of; and the
+talk LoRA adds 724 dispatches a decode step, about 9.6 ms of a 32.0 ms step where the bare base takes 22.2 ms (0099),
+which an expert with its weights in place does not have. Its costs: each expert holds its own copy of the FFN in the
+card's memory (0099 kept merging out of scope because two seats share one base there), and a turn routed to the wrong
+expert is answered by it (0097: the router sent 65 of 200 fact turns to talk). Separate seats were not the cause of
+0105's narrowing: the emotion rows were in the talk seat's own mix, and 0105's V1 and E test that split as LoRA seats.
+**Test** (an order after 0105's step 3, on the mix it chooses; Colab): the talk seat three ways on the same rows,
+rank-16 LoRA, a high-rank LoRA, and an upcycled FFN expert (the base's FFNs copied and trained, the trunk frozen);
+0105's range counts, a served read of 0104's development turns by 0104's standard, and the decode time and memory on
+grilly2. **Gate (proposed, fixed in the order):** the expert speaks a good reply on more turns than the rank-16 seat
+by more than the gap between two seeds, and its decode step is within 10% of the bare base's with every seat resident
+on the 12 GB card. **Kill (proposed):** no better than the rank-16 seat on spoken good replies, or it does not fit on
+the card beside the other seats. Status: PROPOSED.
