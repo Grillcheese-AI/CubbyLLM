@@ -145,6 +145,26 @@ Code A has measured it on the card.
   on planted drafts; the notebooks' builders write notebooks that parse; `CB_READ_SEAT` off leaves the context and the
   read unchanged.
 
+## Changes before any training (Cowork, 2026-12-05, after step 1's counts; new rules, said so)
+Step 1 found the slice small: 146 human rows (5,079 answer words) and 334 generated (10,133), about an eighth of
+each part's cap, because most answers are longer than `talk_cap`'s 64 tokens. A part that small cannot test whether
+human talk widens the seat. Two changes, both made before any mix trains; HelpSteer3's other rules stay as written.
+- **The answer limit is 128 tokens for both parts** (step 1: 452 human and 1,122 generated rows under 128). A draft
+  that runs past the served cap is cut back to its last full sentence (`talk_cap`), so a new guard goes with it: a mix
+  whose finished drafts on the development turns are more than 5 points below A's (the mean of A and A2) does not go
+  on, whatever its range.
+- **A fourth download, `databricks/databricks-dolly-15k`** (Nick, 2026-12-05: Dolly-15k in place of an Alpaca copy he
+  linked): `databricks-dolly-15k.jsonl`, 13.1 MB, CC BY-SA 3.0, the answers written by Databricks employees. Its size,
+  licence and revision go in the inbox before the fetch. Its rules, fixed here before the fetch:
+  - rows with an empty `context` only (no passage to read), every category that remains, counted by category;
+  - the slice's rules as they now stand: 128 tokens, the form, the denials and names, the screen, nothing held, the
+    talk shape;
+  - into V2h's human part, tagged by source. HelpSteer3's edits are all kept; Dolly fills the human part up to its cap
+    (64,832 answer words) by the SHA-256 of `0105:dolly:<the instruction>`;
+  - the attribution and the share-alike terms go in its manifest.
+- **Not taken:** `Sachinkelenjaguri/autotrain-data-llm-finetune` is Stanford Alpaca's 52,002 rows with no card and no
+  licence; the source (`tatsu-lab/alpaca`) is CC BY-NC 4.0 and its answers were written by OpenAI's text-davinci-003.
+
 ## Constraints
 - Rules in `CLAUDE.md` hold (< 300 lines a file, `__wiring__`, tests pin the claim).
 - **Nothing served changes and no flag turns on.** No adapter here ships: the drafted chat rows were written by
@@ -167,6 +187,12 @@ Code A has measured it on the card.
   another tone (2,808 rows under "You're an AI assistant for text re-writing"), with no card and no licence; the task
   and its prompts are those of `HuggingFaceTB/smoltalk`'s `smol-rewrite` (Apache 2.0, synthetic). Not small talk and
   not the talk seat's shape; if a tone step is ordered later, it comes from the source.
+- **`fathyshalab/clinic-small_talk`** (Nick's link, 2026-12-05, "for short inputs"): 1,150 short user turns
+  (805 train, 345 test), each with an intent label and no answer; no card and no licence. It looks like the
+  small-talk domain of CLINC150 (`clinc/clinc_oos`, CC BY 3.0, the turns written by crowd workers), and would come
+  from there. Human-written short turns fit a test set for short inputs and the readout's train side (0097's rule);
+  they are not in this order's mixes, because their answers would have to be written, and 0104 found that thanks,
+  praise and short turns fail mostly at the pick, with a good draft there.
 - The final rows' redraft, the base, more drafts per turn.
 
 ## Report

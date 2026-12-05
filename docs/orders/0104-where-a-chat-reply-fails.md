@@ -1,5 +1,5 @@
 # 0104 — Where a chat reply fails: the seat, the gate or the chooser (a replay of the served drafts)
-status: review (Code A, 2026-12-05)
+status: done (Cowork, 2026-12-05: the host's choice first, as registered; the repeat ledger (with 0103) and the denial lookup go to serving, typed bindings do not; the chooser and a short-input set in 0106, proposed)
 written: 2026-12-04 by Cowork (Nick: "yes" to writing it) · approved: 2026-12-04 by Nick ("yes": Code A, after the curve's reads, ahead of 0082's) · hypothesis: none of its own (0079's test, H-E21) · from: the two CubbyConsul boards of 2026-12-04 (`docs/research/2026-12-04-chat-fit-panel.md`), which both put this step first
 
 ## Why
@@ -171,3 +171,33 @@ written, and the builder).
 - **Questions:** Which gates to order for serving: by the line, the repeat ledger (with 0103) and the denial lookup
   (for the curve's arms; on talk_v3a the denials are few, 24 R drafts, and the lookup catches 5). And for the chooser,
   which is the first fix by the line: what the chooser should score, an order of its own.
+
+## Review (Cowork, 2026-12-05)
+**Checked at the source.** The sort's counts are the same as my own `sort_0104.py` on all four pools. I recomputed each
+gate's cells from `gate_verdicts_0104.json` against my read, and every cell of the table above is the same.
+
+**The verdict, as registered:** G is at least 50% on A (55.7%), on A2 (50.7%) and on A's second seeds (53.8%), so
+the host's choice is the first fix. Every interval reaches below 50%, so it reads as "the choice first, the seat close
+behind", as the report says. On talk_v3a, served today, G is 38.8%, between the lines: there it is both, the gates
+first.
+
+**What goes forward:**
+- **The repeat ledger: to serving, with 0103.** It passes on every pool, with the report's caution: it is the read's
+  own rule, so its 100% says the rule is applied the same way, not that the rule is right.
+- **The denial lookup: to serving, behind a flag of its own** (0106, part A). It refuses 72.9%, 67.9% and 54.7% of
+  the R drafts on the curve's pools and at most 1.0% of the good ones. On talk_v3a it refuses 5 of 24 and does not pass
+  the line, so turning it on for the seat served today is Nick's call, and the line says it would do little there.
+- **Typed bindings: not ordered** (16% to 41% of the W drafts). Who is who stays the seat's to fix; why the gate misses
+  is not read yet, and it stays a note.
+- **The chooser: an order of its own** (0106, proposed with this review). Today's `saying.rank` gives every draft that
+  is not the safe line the same value and orders them by claim surface, novelty, effort and social reach: nothing in it
+  asks whether a draft answers the turn. Thanks, praise and short turns fail mostly there (A2: 7 of 8, 10 of 11, 6 of
+  7). Nick (2026-12-05): a short-input test set from CLINC150's small-talk turns comes with it.
+- **More drafts: no** (+2.7 points with eight). **Fewer: no either.** From my read, a good draft among two (the mean
+  over the six pairs of the four) on 108.7 turns of A against 123 with four, 99.8 against 115 on A2, 67.0 against 87
+  on talk_v3a, 96.8 against 113 on A's second seeds: two drafts lose 9.5 to 13.3 points of the ceiling. Nick's call on
+  2 drafts (0099) waited on this: my advice is to keep four, with `CB_FAST_DECODE` for the time.
+
+**For the seat, not the host:** "about Cubby" is the worst kind on every curve pool and mostly the seat (19, 29 and 25
+of its 33, 37 and 35 failed turns), and French turns are spoken good less often on every pool (A: 13 of 30). Both go
+to the talk seat's next rows; 0105 measures the seat's range first.
