@@ -1,6 +1,6 @@
 # 0106 — The pick: a chooser that asks whether a draft answers the turn, the denial lookup served, and a short-input set
-status: proposed
-written: 2026-12-05 by Cowork, from 0104's review (Nick, 2026-12-05: "yes" to a short-input test set from CLINC150 coming with the work on the pick) · approved: — · taker: Nick's call (Cowork's advice: Code A, after 0082's reads; it built 0104's player and gates) · hypothesis: none of its own (0104's finding)
+status: approved
+written: 2026-12-05 by Cowork, from 0104's review (Nick, 2026-12-05: "yes" to a short-input test set from CLINC150 coming with the work on the pick) · approved: 2026-12-05 by Nick ("Yes, Code A after 0082") · taker: Code A, after 0082's reads (Cowork builds part B) · hypothesis: none of its own (0104's finding)
 
 ## Why
 0104 measured where a served chat reply fails. On A, A2 and A's second seeds, at least half of the failed turns had a
