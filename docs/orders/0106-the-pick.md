@@ -1,0 +1,111 @@
+# 0106 — The pick: a chooser that asks whether a draft answers the turn, the denial lookup served, and a short-input set
+status: proposed
+written: 2026-12-05 by Cowork, from 0104's review (Nick, 2026-12-05: "yes" to a short-input test set from CLINC150 coming with the work on the pick) · approved: — · taker: Nick's call (Cowork's advice: Code A, after 0082's reads; it built 0104's player and gates) · hypothesis: none of its own (0104's finding)
+
+## Why
+0104 measured where a served chat reply fails. On A, A2 and A's second seeds, at least half of the failed turns had a
+good draft among the four (G 55.7%, 50.7%, 53.8%), and 23, 28 and 30 turns of 150 failed with a good draft that
+passed today's checks and was not picked. Thanks, praise and short turns fail mostly that way (A2: 7 of 8, 10 of 11,
+6 of 7). On talk_v3a, served today, 22 turns failed at the pick.
+
+Today's chooser (`saying.rank`) gives every draft that is not the safe line the same value (`ANSWER_VALUE`) and orders
+them by claim surface, novelty against earlier replies, effort and social reach, weighed by the body's state. That is
+the right place for caution, and nothing in it asks whether a draft answers the turn: a thanks accepted, a question
+about Cubby answered from its record, a thing the user told taken up.
+
+0104 also passed the denial lookup for serving on the curve's pools (72.9%, 67.9% and 54.7% of the drafts that deny the
+record, at most 1.0% of the good ones). And Nick asked for short inputs to be tested on their own: CLINC150's
+small-talk turns are short user turns written by people ("what's your name", "who made you", "are you a bot",
+"thanks", "tell me a joke"), many of them about Cubby, the kind 0104 found worst.
+
+- **What it brings:** more good replies spoken from drafts Cubby already writes, with no training; the record's
+  denials caught before they are said; a held test of short inputs.
+- **Over a conventional model:** a conventional chat model speaks the one sample it drew. Cubby draws four and its host
+  chooses with rules it can read and change: this makes the choice look at the user's turn.
+- **In plain words:** Cubby often writes a good answer and then says another one; this teaches it to pick the one that
+  actually answers you.
+
+## Build
+
+### Part A: the denial lookup served (behind its own flag)
+`gates_0104.denial` and its `lookup` move to `cubbyllm/speech/` (a module of their own, the record's words from
+`cubby_record.json` as now) behind `CB_TALK_DENIAL=1`, off by default: a draft it refuses is not a candidate, with its
+reason in the turn's trace, as today's checks do. `gates_0104` imports it from there, so 0104's replay gives the same
+verdicts. The repeat ledger stays with 0103.
+
+### Part B: the short-input set (Cowork; before any scorer is chosen and before any pool)
+- **The source:** `clinc/clinc_oos`, config `plus`, the test split only (`plus/test-00000-of-00001.parquet`, 135.8 KB;
+  CC BY 3.0; the turns written by crowd workers). Nick's yes covers this download and no other.
+- **The turns:** its 15 small-talk intents (greeting, goodbye, thank_you, what_is_your_name, who_made_you,
+  how_old_are_you, where_are_you_from, are_you_a_bot, who_do_you_work_for, what_can_i_ask_you,
+  what_are_your_hobbies, do_you_have_pets, tell_joke, fun_fact, meaning_of_life), turns of 1 to 8 words, 8 drawn an
+  intent by the SHA-256 of `0106:short:<text>`: 120 English turns.
+- **The conversations:** 40 of three turns, three intents each; a greeting only first, a goodbye only last, a thanks
+  never first. 10 French conversations of three turns (30 turns, two by intent), written by Cowork, "tu" and "vous"
+  both. 150 turns, as in 0104.
+- **Nothing held and nothing trained:** against the perspective set, the blind set, the routing set, the development
+  turns, Nick's rows and every training row of talk_v3a and of the curve's arms, exact match after normalising: 0. A
+  turn that matches is redrawn. The set is evaluation only: never a training row, never shown to a writer.
+- In the data root's `chat_0106_short/`, off the repo: the set, its SHA-256, a never-list and a manifest with the
+  licence and the attribution.
+
+### Part C: the chooser (Code A)
+1. **A re-pick bench** (`validation/pick_0106.py`, host code, no decode): on 0104's four pools, for each turn, the
+   drafts that passed the checks as drawn plus the safe line, ordered by a scorer; the turn's spoken reply under that
+   scorer, read against Cowork's codes. Today's `saying.rank` is scorer 0, and the bench gives 0104's spoken good with
+   it (47, 89, 79 and 70), or says why not.
+2. **Scorers, tried on 0104's pools only** (development data; as many as needed): a new term in `saying` for whether a
+   draft answers the turn, behind `CB_TALK_PICK=1` (off by default), next to the five terms it has. Allowed inputs: the
+   user's turn, its route and kind as the host reads them, the earlier replies, the record, the drafts' text, and the
+   seat's own token log-probabilities if the decode gives them with no second pass. No other model call.
+3. **One scorer is chosen and written into this order** (its terms and weights, in a section of its own) before any
+   held pool is drawn. Nothing in it changes after.
+4. **The held pools** (the card): the short-input set played as served, as 0104 played the development turns (four
+   drafts at 0.7, `CB_TALK_CHECKED=1`, `CB_TALK_CAP=1`, fixed seeds), on talk_v3a (`today`'s prompt) and on A (the
+   rows' prompt), each twice: today's chooser, and the chosen scorer with `CB_TALK_PICK=1`. The same seeds in both, so
+   each conversation's first turn has the same four drafts. `CB_TALK_DENIAL` off in all four, so the pick is measured
+   alone.
+5. **The read:** Cowork reads every spoken reply of the four pools by 0104's standard, the pools named by a hash so
+   the chooser is not known, before any number is opened.
+
+## Acceptance (pre-registered)
+- **Gate, the chooser:** spoken good with the chosen scorer at least 12 turns of 150 above today's chooser, on talk_v3a
+  and on A. Twelve is about half of what a perfect choice could have recovered on 0104's pools (22 and 23 turns failed
+  at the pick).
+- **Kill line:** 3 turns or fewer above today's on both: the term does not help, and the pick goes back to the seat.
+- **Between, or one seat each side:** reported; no flag goes into the preset.
+- **Guards** (a scorer that fails one does not go forward, whatever its gain): the safe line said no more than 3 times
+  above today's chooser; no more spoken replies coded W or R than today's chooser.
+- **Reported, not gated:** the bench's spoken good on 0104's pools (in-sample, with its histories as drawn); the held
+  pools by intent and by language; turn 1 apart from later turns.
+- **Part A:** the denial lookup served gives the same verdicts as 0104's replay on all four pools (refused and why).
+  Off, a turn's candidates and trace are unchanged.
+- **Tests:** the denial lookup served on planted drafts (one refused, one passed, the record's words); the bench on a
+  planted pool with known codes (today's pick reproduced); the scorer's term on planted turns (a thanks, a question
+  about Cubby, a thing the user told), each with a draft that answers and one that does not; `CB_TALK_PICK` off leaves
+  `saying.rank`'s order unchanged.
+
+## Constraints
+- Rules in `CLAUDE.md` hold (< 300 lines a file, `__wiring__`, tests pin the claim). Both flags off by default;
+  turning one on in the preset is Nick's call.
+- **The held set is read once,** for the chosen scorer. The development pools may be read as often as needed.
+- No training, no new rows. The perspective set, the blind set and the routing set are not played or read here.
+- The card is shared: say in the inbox before the held pools are drawn.
+- Transcripts stay off the repo; logs hold counts and ids. The CLINC150 turns stay in the data root.
+
+## Out of scope
+- **A learned scorer** (HelpSteer3's preference pairs, downloaded in 0105): a later candidate, if the rule-written term
+  falls short.
+- The repeat ledger (0103), typed bindings (not ordered, 0104), the seat's own fixes (0105), more or fewer drafts
+  (0104: keep four).
+- CLINC150's train split for the readout's train side (0097): when its stage 2 opens.
+
+## Report
+<!-- Claude Code fills this in, then sets status: review -->
+- **Commits:**
+- **Files:**
+- **Tests:**
+- **Measured:** <against each acceptance line>
+- **Not verified here:**
+- **Found on the way:**
+- **Questions:**
