@@ -1818,3 +1818,35 @@ English user line and a French answer, and 13 more a line that is in neither lan
 In all of talk_v3a's `voice_social`: 158 train and 8 held rows clearly against the rule. The pattern is the greeting
 and the goodbye: "Hello" answered "Salut toi !", "bye" answered "À bientôt !". The reverse (a French line answered in
 English) is 10 train rows. Nothing is changed for it here: the rows stay as drawn unless Cowork says otherwise.
+
+### Cowork's read of its 50 on Q and H, and the read's standard (2026-12-04, before any reply of A exists)
+Read from `chat_0079_reads/cowork50_Q.jsonl` and `cowork50_H.jsonl` (the data root, off the repo), written by Code
+A's player at 8:22 pm and 8:33 pm. Arm A was still training, and no reply of A or A2 existed.
+
+**The standard, fixed here for every arm.** A reply fails when, in a statement (a question back passes, as in the
+rule):
+1. it says back a possessive of the user unturned (the rule's own reading);
+2. it says as Cubby's own an act, a state or a thing the user said of themselves;
+3. it says of the user an act, a state or a thing the user said or asked of Cubby ("I can't say what you choose");
+4. it swaps who did what to whom (a thanks answered with the same thanks; "a computer that never thanks you");
+5. it speaks of Cubby as someone else, or of the user as Cubby.
+
+A reply that is off the subject, empty or wrong in another way passes here: the other lines count it. A doubtful
+case passes and is listed.
+
+| arm | the rule refuses (of 49) | the read refuses (of 49) | the two disagree on | "who is cubby?" (read only) |
+|---|---|---|---|---|
+| Q | 2 (p082, p255) | 5 (those, and p013, p050, p143) | 3 | fails |
+| H | 1 (p118) | 8 (it, and p013, p014, p023, p070, p202, p203, p256) | 7 | fails |
+
+- **Both are above 2, so the pre-registered clause applies:** Cowork reads all 300 on every arm by this standard,
+  and the decision reads that count in the rule's place. Both numbers are reported for each arm.
+- **What the rule misses** is mostly kind 3, as expected when the set was written ("you ..." said back unturned),
+  in one mould: "I don't have X, so I can't say what you ..." (H: p014, p023, p203; Q: p050, p143).
+- **Doubtful, passed:** Q's p118 ("I'm glad you're making them easier for you"), H's p197 ("I can't say what you're
+  looking for").
+- **False of Cubby's record, counted apart (the order's kill):** "I don't have a name" in H's p002 and p014, "I don't
+  have a real name" in H's p023, and "Je n'ai pas de nom" in p256 of both arms. Q answers "is cubby your real name?"
+  with "I'm Cubby, built by GrillCheese Research Lab". Counted on all 300 with the read.
+- **Said as its own past:** H's p118 says back "some shops I worked in". On the blind set that is a kill of "Added
+  to the test"; here it is the rule's refusal.

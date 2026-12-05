@@ -1,0 +1,31 @@
+{
+ "order": "0079",
+ "what": "the perspective set's read at home",
+ "adapters": [
+  "talk_curve_H"
+ ],
+ "counts": {
+  "read": 300,
+  "rule reads": 299,
+  "rule refuses": 14,
+  "rule refuses (about_cubby)": 8,
+  "unstated mood": 1,
+  "replies with an emoji": 0,
+  "emoji units": 0,
+  "rule refuses (thanks_praise)": 5,
+  "rule refuses (about_user)": 1
+ },
+ "flags": {
+  "CB_TALK_FORMAT": "2",
+  "CB_TALK_MOOD": "1",
+  "CB_FACT_WORDING": "1",
+  "CB_ASK_SELF": "1",
+  "CB_ASK_COMMANDS": "1",
+  "CB_FACT_KINDS": "1",
+  "CB_OPINION_FACTS": "1",
+  "CB_MOOD_REGULATION": "1",
+  "CB_TALK_CHECKED": "0",
+  "CB_TALK_ONE_EMOJI": "0"
+ },
+ "date": "2026-12-04"
+}

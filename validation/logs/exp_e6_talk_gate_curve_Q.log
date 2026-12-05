@@ -1,0 +1,12 @@
+exp_e6 talk gate | 407 held records, 48 capital items
+adapter: step 4967 r=16 alpha=32.0 (181 modules)
+
+[talk adapter] 407 held records, 277s
+  relation  n= 80  correct  97.5%  wrong   2  refused   0  other   0  | guarded  97.5%  wrong-but-guarded 1
+  bind      n= 23  correct  95.7%  wrong   0  refused   1  other   0  | guarded 100.0%  wrong-but-guarded 0
+  bind_t    n= 80  correct  92.5%  wrong   5  refused   1  other   0  | guarded 100.0%  wrong-but-guarded 5
+  counter   n= 80  correct  95.0%  wrong   4  refused   0  other   0  | guarded 100.0%  wrong-but-guarded 4
+  absent    n= 64  correct  95.3%  wrong   1  refused   0  other   2  | guarded 100.0%  wrong-but-guarded 1
+  profile   n= 80  correct  88.8%  wrong   9  refused   0  other   0  | guarded  88.8%  wrong-but-guarded 0
+  capitals/counter   n=24  follows facts 24  from memory 0  says don't-know 0
+  capitals/unrelated n=24  follows facts 0  from memory 0  says don't-know 24

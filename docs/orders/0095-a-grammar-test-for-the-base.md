@@ -1,5 +1,5 @@
 # 0095 - A B2 grammar and vocabulary test for the base and the talk seat, scored with no generation
-status: review (the read reviewed by Cowork, 2026-12-04; open for the addendum's reference rows: Code A)
+status: review (the read reviewed by Cowork, 2026-12-04; the addendum's reference rows read by Code A, 2026-12-04)
 written: 2026-12-03 by Cowork · approved: 2026-12-03 by Nick ("yes") · hypothesis: H-E5 (the 450M base), H-E6 (the talk seat)
 
 ## Why
@@ -211,3 +211,68 @@ log-probability is compared inside one model only, never across models.
 **Constraints.** Evaluation only. The models stay in the Hugging Face cache, off the repo; nothing is trained on
 them or on what they write. The card is not used. The CPU is shared with 0099's timings: a read runs while Code B is
 not timing, and both inboxes say when it starts and ends.
+
+### Report, the addendum (Code A, 2026-12-04)
+**Commits:** `a737d27` (the `hf` arm of `validation/exp_0095_b2.py`; `validation/exp_0095_reference.py`, the table and
+the verdicts; `tests/validation/test_exp_0095_hf.py`, 2 tests), this one (the table's log). Log:
+`validation/logs/exp_0095_reference_2026-12-04.json`. BLiMP's per-pair rows stay untracked in `validation/logs/`
+(`_exp_0095_blimp_<label>.rows.jsonl`), the book's beside its items, off the repo.
+
+**What was read:** all 806 items of the book and all 67,000 BLiMP pairs for each model. Timed first on 2,000 sentences
+(Pythia step 4,000: 46 s, so 0.8 h for BLiMP, under the 6 h line); measured: 54, 54 and 58 min for BLiMP, about 2 min
+for the book. CPU only, 6 threads, torch fp32, the models from the local cache by commit (`HF_HUB_OFFLINE=1`); the
+inboxes said when each read started and ended. The card was not used.
+
+**The rows:**
+
+| row | repository @ revision (commit) | model.safetensors SHA-256 | parameters | tokens read | x the base |
+|---|---|---|---|---|---|
+| base (`base450m_cont`) | ours | (0095's read) | 576M | 7.57B | 1 |
+| Pythia, step 4,000 | `EleutherAI/pythia-410m` @ `step4000` (`bbae7110cd5c6718b1e655c87a455527760a4f6b`) | `3b9d93d63fa30abb83503c33e02ff9671202f4da358a5ed47aa123b3427de91d` | 405.3M | 8.39B | 1.1 |
+| Pythia, step 143,000 | `EleutherAI/pythia-410m` @ `step143000` (`bba6a464f54bbf08fc174cfb351d9794d58af21d`) | `1c88b0bf18293fae0e09c1d978b14b1adb08cb6a83154463133982fe460fcea4` | 405.3M | 299.9B | 39.6 |
+| SmolLM2-360M (base) | `HuggingFaceTB/SmolLM2-360M` @ `f8027fd0eaeea54caa13c31d31b9fdc459c38b49` | `7aaff6661428bed033abba9522bec81938678642cca3181fe752b6ca9e1e540f` | 361.8M | 4T | 528 |
+
+**Scores** (primary: the summed log-probability; 95% bootstrap interval; per token beside it):
+
+| row | the book (806) | per token | BLiMP (67,000) | per token |
+|---|---|---|---|---|
+| base | **87.10%** [84.74, 89.33] | 85.11% | **80.28%** [79.99, 80.58] | 78.64% |
+| talk (talk_v3a) | 86.60% [84.24, 88.83] | 85.73% | 80.28% [79.99, 80.57] | 78.95% |
+| Pythia, step 4,000 | 84.00% [81.51, 86.35] | 81.89% | 79.10% [78.79, 79.41] | 76.96% |
+| Pythia, step 143,000 | 91.44% [89.45, 93.42] | 89.95% | 81.85% [81.56, 82.13] | 79.57% |
+| SmolLM2-360M | 92.56% [90.69, 94.29] | 90.57% | 81.40% [81.11, 81.70] | 78.92% |
+
+**BLiMP by field** (BLiMP's own field labels, both spellings kept; pairs in brackets):
+
+| field | base | talk | Pythia 4,000 | Pythia 143,000 | SmolLM2 |
+|---|---|---|---|---|---|
+| morphology (18,000) | 91.7 | 92.0 | 91.6 | 93.3 | 93.3 |
+| syntax (26,000) | 76.4 | 75.8 | 75.4 | 77.9 | 76.6 |
+| semantics (9,000) | 75.4 | 75.9 | 70.7 | 73.7 | 74.2 |
+| syntax_semantics (13,000) | 74.6 | 75.2 | 73.7 | 78.5 | 78.3 |
+| syntax/semantics (1,000) | 93.5 | 91.7 | 95.3 | 95.8 | 96.7 |
+
+**The verdicts, as pre-registered** ("level" is overlapping intervals):
+- **Pythia at step 4,000** (1.1 times the base's text): the book **level** (87.1 [84.7, 89.3] against 84.0 [81.5,
+  86.4]), BLiMP **above** (80.28 [79.99, 80.58] against 79.10 [78.79, 79.41]). So: **"after the same amount of text,
+  Cubby's grammar is at least Pythia-410M's."** The book's 3.1 points do not separate on 806 items; BLiMP's 1.2 do.
+- **Pythia at step 143,000** (40 times the text): **below** on both. The gap is what the extra text buys here: 4.3
+  points on the book, 1.6 on BLiMP.
+- **SmolLM2-360M** (528 times the text): **below** on both: 5.5 points on the book, 1.1 on BLiMP.
+- **Not claimed from these rows:** anything beyond grammar and usage (knowledge, reasoning, chat).
+
+**Printed with the table, always:**
+- BLiMP is learned from little text: the BabyLM models, trained on 100M words, report about 85% (masked models,
+  scored another way).
+- The models' parameters differ: the base's 576M against 405M and 362M.
+- A summed log-probability is compared inside one model only, never across models.
+
+**Seen, not claimed:**
+- On BLiMP the base beats the early Pythia most on semantics (+4.7 points); morphology is level for all at 91.6 to 93.3.
+  The later models gain most on syntax_semantics (+3.7 to +3.9 over the base).
+- Per token, BLiMP's gaps shrink: base 78.64%, SmolLM2 78.92%, Pythia's last step 79.57% (under 1 point). The
+  primary score is the sum, as registered; the per-token one is beside it, not a verdict (no interval computed).
+
+**What I could not verify:** the tokens read are the model cards' figures, not measured (Pythia's step 4,000 is 4,000
+steps of 2,097,152 tokens; step 143,000 is the card's 299.9B; SmolLM2's 4T). The base's 576M is the order's figure
+for the 450M's total parameters.
