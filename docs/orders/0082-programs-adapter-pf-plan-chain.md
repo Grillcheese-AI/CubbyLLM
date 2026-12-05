@@ -1,5 +1,5 @@
 # 0082 - The programs adapter learns the second writer's wordings: H-E18's plan and chain records in S0's mix
-status: in progress (Code A; P32 trained on Nick's Colab run of 2026-11-25 and read on 2026-11-28: between the kill and the gate; the gen-3 and live-eight reads are back in Code A's queue, after 0104's pools (Nick, 2026-12-04: "yes", twice); serving P32 is Nick's call)
+status: review (Code A, 2026-12-05; every read in: between the kill and the gate, 0 wrong spoken; serving P32 is Nick's call)
 written: 2026-11-24 by Cowork, after an outside review of the hypothesis file · approved: 2026-11-24 by Nick ("yes") · hypothesis: H-E18 (program first, words second), H-E15
 
 ## Why
@@ -225,3 +225,42 @@ outcomes. Fixed now, before P32 is read:
 - **The unseen-writer eval has been read twice for arm P:** once on P8 (Cowork's VM read and the text-exact lines,
   P8's plan 0.561 against S0's 0.249, both seen before Nick chose to train again), and once on P32, this gate read.
   P32's text-exact lines (plan 0.460, chain 0.844, from its generation log) were seen before this VM read.
+
+### Code A: the gen-3 split and the live eight, P32 against S0 (2026-12-05); every read of the order is in
+- **How:** both arms read again on master today (`37ef409`), one after the other, on the home card (AMD Radeon RX 6750
+  XT), greedy, `CB_EMIT_TRIE` off (`--arms off`), the same base export (`base450m_cont/grilly`). S0 is
+  `cubby450m_v12e_w_step_cont`, P32 `cubby450m_0082_p32`. Logs: `validation/logs/exp_0081_r17_s7_0082_{S0,P32}_2026-12-05.{json,log}`
+  and `exp_0082_live_{S0,P32}_2026-12-05.json`.
+- **The gen-3 held split** (seed 7, 600 questions, the real VM):
+
+  | arm | planned | verified = correct | **WRONG** | coverage | retrieval exh. | ambiguous | unknown rel. | no plan |
+  |---|---|---|---|---|---|---|---|---|
+  | S0 | 594 | **198** | **0** | 265 | 91 | 39 | 1 | 6 |
+  | P32 | 599 | **181** | **0** | 314 | 73 | 25 | 6 | 1 |
+
+  P32 answers 17 fewer (−2.8 points; S0's 198 is the number 0081 read on 2026-11-24 for the same adapter, arm off).
+  The refusals move: 49 more "the plan does not cover the question", 18 fewer exhausted retrievals, 14 fewer
+  ambiguous relations.
+- **The live eight** (each run in its own loop, `--ask --web off`, the Wikidata source on, `known` 2,793 relations):
+
+  | question | S0, table on | P32, table on | S0, table off | P32, table off |
+  |---|---|---|---|---|
+  | mother of Justin Trudeau | Margaret Trudeau | Margaret Trudeau | Margaret Trudeau | refused (`parent`, `E2`) |
+  | country of Oak Park | United States | United States | United States | United States |
+  | father of Bill Haslam | Jim Haslam | Jim Haslam | Jim Haslam | refused (`father`, `power`, `E2`) |
+  | who is marie curie? | the profile | the profile | the profile | the profile |
+  | Marie Curie born | Warsaw | Warsaw | refused (`birth`) | refused (`birth place`: retrieval exhausted) |
+  | Hemingway born | Oak Park | Oak Park | refused (`birth`) | **Oak Park** |
+  | capital of citizenship | refused | refused | refused | refused |
+  | prime minister of Canada | refused | refused | refused | refused |
+
+  With today's everyday table the two arms answer the same five. With the table off (H-E15's condition) S0 answers
+  three and P32 two: P32 writes `birth place` and gains Hemingway, and loses the two parent questions to longer plans.
+- **The gate's last line, wrong answers: 0 spoken on the gen-3 split and the live eight, on both arms: met.**
+- **Where 0082 stands, all reads in:** the unseen-writer plan 0.477 and chain 0.976 are under the gate's bars, so
+  the gate is not met; plan +20.7 and the 236's +5.5 are clear of the kill. Between the two, as registered: serving
+  P32 is Nick's call. What weighs against it beside the unseen-writer gain: 17 fewer verified on the gen-3 split
+  (all of them refusals, none wrong) and, table off, one live question fewer.
+- **Not verified here:** the live eight have no gold file; their five answers (Margaret Trudeau, United States, Jim
+  Haslam, Warsaw, Oak Park) are the store's verified values and are right by common knowledge, not checked against a
+  second source. The gen-3 split is checked by the script against its gold values.
