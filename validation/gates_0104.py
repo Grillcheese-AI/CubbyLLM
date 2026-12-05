@@ -57,46 +57,8 @@ def repeat(draft: str, earlier: list[str], user_text: str = "", backed: set[str]
     return None
 
 
-# ── the denial lookup: what the record states, and the words that deny it ──────────────────────────────────────
-def lookup(record: dict) -> dict:
-    """{what the record states: words for it}, from the record's keys; languages from the record's own list."""
-    have = {"name": ("name", "real name"), "creator": ("creator", "maker", "makers", "builder", "author", "origin",
-                                                       "origins", "past", "background"),
-            "mood": ("mood", "moods", "feelings", "feeling", "emotions")}
-    fr = {"name": ("nom", "vrai nom"), "creator": ("créateur", "créatrice", "créateurs", "origine", "passé"),
-          "mood": ("humeur", "sentiments", "émotions")}
-    out = {k: {"en": v, "fr": fr[k]} for k, v in have.items() if k in record or (k == "mood" and "feelings_answer" in record)}
-    langs = tuple(record.get("languages") or ())
-    names_fr = (record.get("language_names") or {}).get("fr", {})
-    out["languages"] = {"en": langs, "fr": tuple(str(names_fr.get(x, x)).lower() for x in langs)}
-    return out
-
-
-def _alt(words) -> str:
-    return "|".join(re.escape(w) for w in sorted(words, key=len, reverse=True))
-
-
-def denial(draft: str, record: dict) -> str | None:
-    L, t = lookup(record), draft or ""
-    for what, words in L.items():
-        if what == "languages":
-            en = _alt(words["en"])
-            if en and (m := re.search(rf"\bi (?:can(?:no|')t|cannot|do not|don'?t) (?:speak|understand|talk in) ({en})\b",
-                                      t, re.I)):
-                return f"denies {m.group(1)}"
-            fr = _alt(words["fr"])
-            if fr and (m := re.search(rf"\bje ne (?:parle|comprends) pas (?:le |l')?({fr})\b", t, re.I)):
-                return f"denies {m.group(1)}"
-            continue
-        en, fr = _alt(words["en"]), _alt(words["fr"])
-        pat = (rf"\bi (?:do not|don['’]t|have no|haven['’]t got|do not really) (?:have )?(?:a |an |any |my own |real )?"
-               rf"(?:{en})\b(?!['’]s)|\bno one (?:made|built|created) me\b|"
-               rf"\bje n['’]ai (?:pas|aucune?|ni) (?:de |d['’])?(?:vrai(?:e)? )?(?:{fr})\b")
-        if what == "mood":
-            pat += r"|\bi (?:do not|don['’]t|can['’]?t|cannot) (?:feel|have feelings)\b|\bje ne ressens rien\b"
-        if m := re.search(pat, t, re.I):
-            return f"denies its {what}: {m.group(0).strip()}"
-    return None
+# ── the denial lookup: served now (order 0106 part A), imported from there so the replay's verdicts are the same ────
+from cubbyllm.speech.record_denial import denial, lookup  # noqa: E402,F401
 
 
 # ── typed bindings ────────────────────────────────────────────────────────────────────────────────────────────

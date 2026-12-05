@@ -17,6 +17,8 @@ these; served replies never met it. With the flag on:
 The feeling, body and list tables are the drafting gate's (`validation/sft/build_chat_0079.py`), copied here because
 `cubbyllm/` never imports `validation/`; the endearments are new and the drafting gate reads them from here.
 
+With ``CB_TALK_DENIAL=1`` (order 0106) `served` also refuses a draft that denies the record (`record_denial`).
+
 Wired: WIRED (`chat.CubbyChat.candidates`, `chat_state.ChatState.talk_context`; `talk_format.guard`).
 """
 from __future__ import annotations
@@ -106,7 +108,8 @@ def served(reply: str, user_text: str, earlier: list[str], scales: dict, hit_lim
         return "an emoji the user did not use"
     if LIST.search(reply) and not ASKS_LIST.search(user_text):
         return "a list nobody asked for"
-    return endearment(reply, [*earlier, user_text])
+    from .record_denial import served as denies      # order 0106 part A (CB_TALK_DENIAL=1): None when off
+    return endearment(reply, [*earlier, user_text]) or denies(reply)
 
 
 def cut_repeats(text: str) -> str:
