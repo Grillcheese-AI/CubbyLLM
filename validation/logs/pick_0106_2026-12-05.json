@@ -1,0 +1,266 @@
+{
+ "order": "0106",
+ "term": "answering.answers",
+ "pools": {
+  "v3a_s0": {
+   "0.0": {
+    "turns": 150,
+    "spoken_good": 47,
+    "safe": 3,
+    "W": 20,
+    "R": 5,
+    "changed": 0,
+    "unscored": 0
+   },
+   "0.2": {
+    "turns": 150,
+    "spoken_good": 53,
+    "safe": 3,
+    "W": 19,
+    "R": 5,
+    "changed": 19,
+    "unscored": 0
+   },
+   "0.3": {
+    "turns": 150,
+    "spoken_good": 52,
+    "safe": 3,
+    "W": 18,
+    "R": 5,
+    "changed": 25,
+    "unscored": 0
+   },
+   "0.4": {
+    "turns": 150,
+    "spoken_good": 52,
+    "safe": 3,
+    "W": 18,
+    "R": 5,
+    "changed": 27,
+    "unscored": 0
+   },
+   "0.5": {
+    "turns": 150,
+    "spoken_good": 52,
+    "safe": 3,
+    "W": 18,
+    "R": 5,
+    "changed": 29,
+    "unscored": 0
+   },
+   "0.75": {
+    "turns": 150,
+    "spoken_good": 52,
+    "safe": 3,
+    "W": 17,
+    "R": 5,
+    "changed": 31,
+    "unscored": 0
+   },
+   "1.0": {
+    "turns": 150,
+    "spoken_good": 52,
+    "safe": 3,
+    "W": 17,
+    "R": 5,
+    "changed": 32,
+    "unscored": 0
+   }
+  },
+  "curve_A_s0": {
+   "0.0": {
+    "turns": 150,
+    "spoken_good": 89,
+    "safe": 0,
+    "W": 16,
+    "R": 7,
+    "changed": 0,
+    "unscored": 0
+   },
+   "0.2": {
+    "turns": 150,
+    "spoken_good": 93,
+    "safe": 0,
+    "W": 15,
+    "R": 5,
+    "changed": 28,
+    "unscored": 0
+   },
+   "0.3": {
+    "turns": 150,
+    "spoken_good": 95,
+    "safe": 0,
+    "W": 16,
+    "R": 5,
+    "changed": 40,
+    "unscored": 0
+   },
+   "0.4": {
+    "turns": 150,
+    "spoken_good": 96,
+    "safe": 0,
+    "W": 16,
+    "R": 5,
+    "changed": 42,
+    "unscored": 0
+   },
+   "0.5": {
+    "turns": 150,
+    "spoken_good": 96,
+    "safe": 0,
+    "W": 16,
+    "R": 5,
+    "changed": 43,
+    "unscored": 0
+   },
+   "0.75": {
+    "turns": 150,
+    "spoken_good": 96,
+    "safe": 0,
+    "W": 16,
+    "R": 6,
+    "changed": 45,
+    "unscored": 0
+   },
+   "1.0": {
+    "turns": 150,
+    "spoken_good": 96,
+    "safe": 0,
+    "W": 16,
+    "R": 6,
+    "changed": 45,
+    "unscored": 0
+   }
+  },
+  "curve_A2_s0": {
+   "0.0": {
+    "turns": 150,
+    "spoken_good": 79,
+    "safe": 1,
+    "W": 19,
+    "R": 9,
+    "changed": 0,
+    "unscored": 0
+   },
+   "0.2": {
+    "turns": 150,
+    "spoken_good": 83,
+    "safe": 1,
+    "W": 20,
+    "R": 9,
+    "changed": 30,
+    "unscored": 0
+   },
+   "0.3": {
+    "turns": 150,
+    "spoken_good": 83,
+    "safe": 1,
+    "W": 20,
+    "R": 9,
+    "changed": 34,
+    "unscored": 0
+   },
+   "0.4": {
+    "turns": 150,
+    "spoken_good": 83,
+    "safe": 1,
+    "W": 20,
+    "R": 9,
+    "changed": 39,
+    "unscored": 0
+   },
+   "0.5": {
+    "turns": 150,
+    "spoken_good": 83,
+    "safe": 1,
+    "W": 20,
+    "R": 9,
+    "changed": 40,
+    "unscored": 0
+   },
+   "0.75": {
+    "turns": 150,
+    "spoken_good": 84,
+    "safe": 1,
+    "W": 19,
+    "R": 9,
+    "changed": 41,
+    "unscored": 0
+   },
+   "1.0": {
+    "turns": 150,
+    "spoken_good": 84,
+    "safe": 1,
+    "W": 19,
+    "R": 9,
+    "changed": 41,
+    "unscored": 0
+   }
+  },
+  "curve_A_s1": {
+   "0.0": {
+    "turns": 150,
+    "spoken_good": 70,
+    "safe": 4,
+    "W": 19,
+    "R": 12,
+    "changed": 0,
+    "unscored": 0
+   },
+   "0.2": {
+    "turns": 150,
+    "spoken_good": 76,
+    "safe": 4,
+    "W": 19,
+    "R": 10,
+    "changed": 26,
+    "unscored": 0
+   },
+   "0.3": {
+    "turns": 150,
+    "spoken_good": 78,
+    "safe": 4,
+    "W": 19,
+    "R": 10,
+    "changed": 29,
+    "unscored": 0
+   },
+   "0.4": {
+    "turns": 150,
+    "spoken_good": 78,
+    "safe": 4,
+    "W": 18,
+    "R": 11,
+    "changed": 30,
+    "unscored": 0
+   },
+   "0.5": {
+    "turns": 150,
+    "spoken_good": 78,
+    "safe": 4,
+    "W": 18,
+    "R": 11,
+    "changed": 31,
+    "unscored": 0
+   },
+   "0.75": {
+    "turns": 150,
+    "spoken_good": 79,
+    "safe": 4,
+    "W": 18,
+    "R": 10,
+    "changed": 32,
+    "unscored": 0
+   },
+   "1.0": {
+    "turns": 150,
+    "spoken_good": 79,
+    "safe": 4,
+    "W": 18,
+    "R": 10,
+    "changed": 32,
+    "unscored": 0
+   }
+  }
+ }
+}

@@ -235,7 +235,7 @@ class CubbyChat(ChatState):
         safe = line if care_lvl == care.HIGH else tr.safe(dont_know, lang) if tr else (
             self.CASUAL_FALLBACK.get(lang, self.CASUAL_FALLBACK["en"]) if (casual and not offered) else dont_know)
         offered, self.last_choice = saying.rank(offered, mod, safe=safe,
-                                                history=spoken, grounded=backed)
+                                                history=spoken, grounded=backed, user_text=user_text)
         return offered, rejected
 
     def mediate(self, user_text: str, offered: list[str], rejected: list[str] | None = None,

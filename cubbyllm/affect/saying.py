@@ -220,7 +220,7 @@ def score(text: str, *, safe: bool = False, history=(), grounded: set[str] | Non
 
 
 def rank(candidates, mod: dict, *, safe: str | None = None, history=(),
-         grounded: set[str] | None = None):
+         grounded: set[str] | None = None, user_text: str | None = None):
     """-> (ordered_texts, detail). The whole thing, for a caller holding a list
     of survivors and a body.
 
@@ -251,6 +251,11 @@ def rank(candidates, mod: dict, *, safe: str | None = None, history=(),
     opts = [score(t, safe=(safe is not None and t == safe), history=history,
                   grounded=grounded, key=f"c{i}") for i, t in enumerate(texts)]
     ranked = choosing.weigh(opts, mod)
+    from ..speech import answering                   # order 0106 (CB_TALK_PICK=1): does it answer the turn; off, as before
+    if user_text is not None and answering.on():
+        text_of = {o.key: t for o, t in zip(opts, texts)}
+        ranked = sorted(((o, s if o.meta.get("safe") else s + answering.WEIGHT * answering.answers(text_of[o.key], user_text))
+                         for o, s in ranked), key=lambda x: -x[1])         # stable: a tie keeps the body's order
     by_key = {o.key: t for o, t in zip(opts, texts)}
     ordered = [by_key[o.key] for o, _ in ranked]
     detail = dict(choosing.explain(mod))
