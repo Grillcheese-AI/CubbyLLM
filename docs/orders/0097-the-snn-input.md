@@ -1,5 +1,5 @@
 # 0097 — The SNN input: every input makes neurons fire first, and the router reads the spikes
-status: in progress (Code B, 2026-12-04; after 0099, now in review)
+status: review (Code B, 2026-12-05: gate not met, not killed; the dense controls do as well, for Nick)
 written: 2026-12-04 by Cowork · approved: 2026-12-04 by Nick ("gates seem alright") · hypothesis: H-S13
 
 ## Why
@@ -140,11 +140,117 @@ line read by him) and 0098 has an engine.
   from spikes (0098's engine gives the words); faces.
 
 ## Report
-<!-- Claude Code fills this in, then sets status: review -->
-- **Commits:**
+<!-- Code B, 2026-12-05 -->
+**In one line:** neither spiking arm meets the gate, and neither reaches the kill line. T is right on 316 of the 400
+against the router's 315, but sends 21 chat turns to the lookup against its 20. W ties the router only because the
+router decides 398 of its 400 turns. Read alone, the dense controls do as well as their spiking arms or better
+(W 280 against 290; T 285 against 301): the neurons add nothing to routing here. **Stage 2 waits for Nick to read
+that line.**
+
+- **Commits** (agent-b):
+  - `deb358d` the status;
+  - `3a13c10` the build and W's first fit;
+  - `2d1a56b` the read's CPU arms on the 7,000-turn readout;
+  - `e3683e5` the train side at 12,437 turns;
+  - `1b6a278` the converging fit, T, and the full read.
 - **Files:**
-- **Tests:**
-- **Measured:** <against each acceptance line>
+  - `cubbyllm/snn/` (new):
+    - `afferent.py`: the senses (W, T), 0053's GIF neurons, the hormones on them, and the record;
+    - `readout.py`: the readout and its line;
+    - `inlet.py`: what the brain calls, and the reflexes.
+  - `cubbyllm/brain_route.py`: `route` fires first under the flag; `_route(text, None)` is the code as it was.
+  - `cubby_serve/post.py`: `/ask` fires the neurons and carries the record.
+  - `cubbyllm/emit/seats_450m.py` and `cubbyllm/ops/grilly_seats.py`: `hidden`, the head's input at every token,
+    for T.
+  - `selfimprove/gif.py` and `selfimprove/fastlearn.py`: wiring labels only.
+  - `validation/exp_0097_train.py` and `validation/exp_0097_read.py`.
+  - `tests/snn/test_snn_input_0097.py`.
+- **The flag:** `CB_SNN_INPUT` takes `1` or `w` for W, `t` for T; it is off by default. `CB_SNN_READOUT` names the
+  readout file; by default it is `$CUBBY_MODELS/snn_input/readout_<arm>.npz`, written by the train script.
+- **Tests:** `tests/snn` has 8 tests.
+  - Off, `route` builds nothing and returns today's route.
+  - At the resting body the neurons are exactly the unmodulated ones, and cortisol raises the threshold.
+  - The calibration reaches 2%.
+  - The record holds none of the input's words.
+  - The readout round-trips through its file.
+  - On, the spikes decide above the line and the router below it; "remember that ..." stays a reflex.
+  - `hidden` gives exactly what the head reads (card).
+  - The guards, the package rules, 0079's route tests and the board's chat tests pass: 49 passed, 1 skipped
+    (the card test, run on the card: passed).
+- **The train side** (`exp_0097_train_2026-12-04.json`, `_2026-12-05.json`):
+  - 12,437 turns; today's router (served preset plus `CB_FACT_KINDS=1`) sends 3,770 of them to facts.
+  - Sources:
+    - Topical-Chat's train lines 4,000;
+    - GoEmotions' train split 1,500;
+    - DiaBLa's French speakers 1,496;
+    - OASST2's French prompts 1,441;
+    - Mintaka's French train questions 1,000;
+    - NQ, WebQuestions and gen-3 train 1,000 each.
+  - Each pool is cleared of the held set's never-list before the draw: 4 lines (NQ 2, GoEmotions 1, DiaBLa 1).
+    0 drawn turns are in the list (asserted).
+  - The readouts are fit on 80% of the turns; each one's line is drawn on the other 20% at 98% agreement.
+- **Measured** (`exp_0097_read_2026-12-05.json`, 400 held turns; L is today's router):
+
+  | arm | right | chat turns to the lookup | decided by the spikes | ms added a turn (median) |
+  |---|---|---|---|---|
+  | L | 315 | 20 | — | — |
+  | W | 315 | 20 | 2 | 7.2 |
+  | T | **316** | **21** | 58 (50 right) | 68.6 |
+  | W, dense | 315 | 20 | 2 | 3.2 |
+  | T, dense | 314 | 21 | 29 | 64.3 |
+
+  - **Gate:**
+    - right on at least L − 4: **yes** (T 316).
+    - no more chat turns to the lookup than L: **no** (T 21 against L's 20).
+    - W adds at most 30 ms: yes (7.2). T adds 68.6 ms, against 0092's chat line.
+    - Flag off: 0092's 60 asks route as on master, every field equal; the score agrees to its last bit, as one
+      run does with the next (`exp_0097_offcheck_2026-12-05.json`). 0079's route tests pass.
+    - **The gate is not met.**
+  - **Kill:** right on 12 or more fewer than L: no. Twice L's chat turns: no. **Not killed.**
+  - **The readouts alone** (no line, no fallback):
+
+    | | W | W dense | T | T dense |
+    |---|---|---|---|---|
+    | right | 280 | **290** | 285 | **301** |
+    | French right, of 80 | 58 | 57 | 56 | 60 |
+    | chat turns to the lookup | 32 | 29 | 35 | 35 |
+
+    Every readout is 14 to 35 under L. **The dense controls do as well as or better than their spiking arms.**
+    The order says this is not a kill and must be said plainly. The spiking arms' numbers in the gate table are
+    almost all the fallback's (99.5% of W's turns and 85.5% of T's).
+  - **Reported:**
+    - Neurons firing: 2.2% (the calibration's 2%, held on held turns).
+    - Spikes against the turn's length: W r = 0.975, T 0.907; spikes a piece, median: W 890, T 688.
+    - The fallback decided 99.5% of W's turns and 85.5% of T's.
+    - Routes changed at high cortisol / high dopamine: L 6 / 3; W 6 / 4; T 7 / 5.
+    - Components for 80% of the variance of the held turns' spike counts: W 116, W dense 134, T 48, T dense 8.
+      ICA spans the same subspace as the top principal components, so the count is read from the singular
+      values. T's spikes spread its state over six times the components of its dense control, at no gain in
+      routing.
+    - Time: W's current 3.9 ms and its neurons 5.6 ms a turn. T's trunk pass is 43.9 ms a turn on the card (the
+      read's median, with its neurons, 68 ms). **Nothing of T's pass is reused by the seat's prefill:** it reads the
+      user's text alone, and the seat reads the prompt with its system lines and history, a different prefix
+      through a recurrent state.
+    - The neurons run in numpy on the CPU. grilly2's LIF step was not tried on a recorded fixture, so the card does
+      not run them.
+- **The readout's fit, changed during the read:** the first fit (gradient descent, fixed step 0.5) left T's dense
+  control at chance (59.7% on its own training turns). The features of a projected trunk state are too correlated
+  for that step. `Readout.fit` is now Nesterov with the step from the features' top eigenvalue, and all four
+  readouts were refit with it.
+  - The earlier reads stay in the commits: 7,000 turns, W 293 right (`2d1a56b`); 12,437 turns with the fixed step,
+    readouts alone W 290, W dense 277 (`e3683e5`).
+  - That earlier spikes-over-dense lead (290 against 277) was the fit's, not the neurons'.
 - **Not verified here:**
+  - GoEmotions' licence: this machine records two that disagree (CC BY 4.0 in 0019, Apache-2.0 in 0079's
+    manifest). DiaBLa's isn't recorded at all.
+  - Energy: not measured, as the order says.
 - **Found on the way:**
+  - W's word current at 64 inputs a neuron took 31 ms a turn, which is the whole gate alone. It is 16 now (3.9 ms).
+  - Cowork's never-list caught 4 pool lines that its own overlap check had not covered (NQ, GoEmotions).
+  - The order's gate can be met by a readout that decides nothing: its lines compare the routes, not who decided
+    them.
 - **Questions:**
+  - **For Cowork:** should the gate count a share decided by the spikes, and should the line be drawn below 98%?
+    (Asked in the inbox 2026-12-05; the line stayed at 98% as set before the read.)
+  - **For Nick:** stage 2 waits on the dense-control line above. The neurons route no better than the currents
+    they read, from the word code or from the trunk's state.
