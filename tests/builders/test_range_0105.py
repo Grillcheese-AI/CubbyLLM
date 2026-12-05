@@ -99,3 +99,14 @@ def test_the_notebook_builder_writes_a_notebook_that_parses():
             lines = [(l[:len(l) - len(l.lstrip())] + "pass") if l.lstrip().startswith("!") else l
                      for l in "".join(c["source"]).split("\n")]               # a shell line: Colab's, not Python
             compile("\n".join(lines), "cell", "exec")
+
+
+def test_code_as_context_rows_are_read_as_they_are():
+    rows = {"id": "d01", "n": 2, "lang": "en", "shape": "rows", "diverged": False,
+            "text": "Mood: joy 0\nShade: none\nThey seem: curiosity\nUser: hi\nCubby: hello\nUser: and you?\nCubby:"}
+    t = D.turn_of(rows)
+    assert (t["id"], t["user"], t["seems"], t["prompt"]) == ("d01:2", "and you?", "curiosity", rows["text"])
+    today = {"id": "d01", "n": 1, "shape": "today", "text": "Question: what now?\nAnswer:"}
+    assert D.turn_of(today)["user"] == "what now?" and D.turn_of(today)["seems"] is None
+    mine = {"id": "x:1", "shape": "rows", "prompt": "p", "user": "u", "seems": None}
+    assert D.turn_of(mine) is mine

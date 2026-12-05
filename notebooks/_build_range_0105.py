@@ -38,7 +38,7 @@ turn). Nothing trains; nothing is measured here.
 
 **Resumable by run:** a finished run has its `.done` file and is skipped; a run in progress resumes at its next turn.
 
-**Upload first** (Code B's list in the inbox): the three context files to `cubbyllm/talk/range_0105/`.
+**Upload first** (Code B's list in the inbox): Code A's three files `chat_0104_pools/contexts_0105_{today,rows,rows_bare}.jsonl`, as they are, to `cubbyllm/talk/range_0105/`.
 """),
     code(r"""
 # --- setup: clone, deps, Drive ---
@@ -64,12 +64,12 @@ VERSIONS = [('base', 'none'), ('talk_v3a', f'{DRIVE}/talk/talk_v3a'),
             ('talk_curve_Q', f'{CURVE}/talk_curve_Q'), ('talk_curve_H', f'{CURVE}/talk_curve_H'),
             ('talk_curve_A', f'{CURVE}/talk_curve_A'), ('talk_curve_A2', f'{CURVE}/talk_curve_A2')]
 SHAPES = ['rows', 'rows_bare', 'today']
-need = [CKPT, TOKENIZER] + [f'{RANGE}/contexts_{s}.jsonl' for s in SHAPES]
+need = [CKPT, TOKENIZER] + [f'{RANGE}/contexts_0105_{s}.jsonl' for s in SHAPES]
 need += [f'{d}/talk_lora.safetensors' for _, d in VERSIONS if d != 'none']
 for p in need:
     assert os.path.exists(p), p
 for s in SHAPES:
-    rows = [json.loads(l) for l in open(f'{RANGE}/contexts_{s}.jsonl')]
+    rows = [json.loads(l) for l in open(f'{RANGE}/contexts_0105_{s}.jsonl')]
     assert len(rows) == 150 and {r['shape'] for r in rows} == {s}, (s, len(rows))
     print(s, len(rows), 'turns')
 os.makedirs(DRAFTS, exist_ok=True)
@@ -95,7 +95,7 @@ for name, adapter in VERSIONS:
             continue
         t0 = time.time()
         stream([sys.executable, '-u', 'validation/range_draft_0105.py', '--ckpt', CKPT, '--tokenizer', TOKENIZER,
-                '--adapter', adapter, '--contexts', f'{RANGE}/contexts_{shape}.jsonl', '--out', out],
+                '--adapter', adapter, '--contexts', f'{RANGE}/contexts_0105_{shape}.jsonl', '--out', out],
                f'{DRAFTS}/draw.log')
         n = sum(1 for _ in open(out))
         assert n == 150, (run, n)

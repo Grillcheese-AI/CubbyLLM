@@ -7,7 +7,11 @@ torch (Colab), drawn as the served chat draws them. It writes the drafts and not
 The contexts are frozen at home (0104's player, ``--dump-contexts``, Code A): one JSON a line, ``id`` (the turn,
 ``<conversation>:<n>``), ``shape`` (``today``, ``rows`` or ``rows_bare``: ``rows`` without its ``Mood:``, ``Shade:`` and
 ``They seem:`` lines), ``prompt`` (the exact text the seat reads), ``user`` (the user's turn, for the cap) and ``seems``
-(the ``They seem:`` word, or null). Each version drafts on the same prompts.
+(the ``They seem:`` word, or null). Each version drafts on the same prompts. **Code A's files**
+(``contexts_0105_<shape>.jsonl``: ``id``, ``n``, ``lang``, ``text``, ``diverged``, ``shape``) are read as they are
+(``turn_of``): the id is ``<id>:<n>``, the prompt is ``text``, the user's turn is the text after the prompt's last
+``User:`` (``Question:`` in ``today``) (checked at home against the development set: the same on every row), and ``seems`` is its ``They seem:``
+line's word (none in ``rows_bare``).
 
 As served (``chat_draws`` under 0104's preset): temperature 0.7, top-k 40 (``grilly_seats.generate``'s), four drafts in
 one batch, the cap ``talk_cap.cap_for(user)``; each draft cut by ``talk_answer`` (``CB_TALK_LINES=1``, and the
@@ -36,10 +40,25 @@ for p in (ROOT, ROOT / "validation"):
 __wiring__ = "STANDALONE"
 MAX_CTX = 2048                       # Cubby450mTalk's
 SHAPES = ("today", "rows", "rows_bare")
+LABELS = {"today": ("Question: ", "Answer:"), "rows": ("User: ", "Cubby:"), "rows_bare": ("User: ", "Cubby:")}
 
 
 def seed_for(turn_id: str) -> int:
     return int(hashlib.sha256(f"0105:{turn_id}".encode("utf-8")).hexdigest()[:8], 16)
+
+
+def turn_of(row: dict) -> dict:
+    """A context row in this script's fields, from Code A's (``id, n, text, shape``) or already in them."""
+    if "prompt" in row:
+        return row
+    text = row["text"]
+    ask, say = LABELS[row["shape"]]
+    assert text.rstrip().endswith(say) and ask in text, (row["id"], row["shape"])
+    user = text[text.rfind(ask) + len(ask):].rstrip()
+    user = user[:-len(say)].rstrip()
+    seems = [ln.split(":", 1)[1].strip() for ln in text.splitlines() if ln.startswith("They seem:")]
+    return {"id": f"{row['id']}:{row['n']}", "shape": row["shape"], "prompt": text, "user": user,
+            "seems": seems[-1] if seems else None}
 
 
 def env_for(shape: str) -> dict:
@@ -98,7 +117,7 @@ def main(argv=None) -> int:
     version = "base" if a.adapter.lower() == "none" else os.path.basename(os.path.normpath(a.adapter))
     out = pathlib.Path(a.out)
     have = {json.loads(l)["id"] for l in open(out, encoding="utf-8")} if out.exists() else set()
-    turns = [json.loads(l) for l in open(a.contexts, encoding="utf-8") if l.strip()]
+    turns = [turn_of(json.loads(l)) for l in open(a.contexts, encoding="utf-8") if l.strip()]
     t0, n = time.perf_counter(), 0
     with open(out, "a", encoding="utf-8") as f:
         for t in turns:

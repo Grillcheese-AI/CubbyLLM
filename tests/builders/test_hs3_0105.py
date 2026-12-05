@@ -139,10 +139,23 @@ def test_dolly_takes_the_rows_with_no_context_and_the_slice_rules():
     assert kept[0]["family"] == "dolly_human" and kept[0]["licence"] == "CC BY-SA 3.0"
 
 
-def test_dolly_fills_the_human_part_to_its_cap_by_its_draw():
+def test_the_human_part_is_split_in_half_and_a_short_source_leaves_the_rest():
     from validation.sft import build_dolly_0105 as dl
-    hs3 = [{"user": "a", "answer": "one two three"}]
-    dolly = [{"user": f"q{i}", "answer": "one two three four"} for i in range(10)]
-    got = dl.fill(hs3, dolly, cap=15)
-    assert got == sorted(dolly, key=lambda r: dl.draw_key(r["user"]))[:3]           # 3 + 3 x 4 = 15
-    assert dl.fill(hs3, dolly, cap=1000) == sorted(dolly, key=lambda r: dl.draw_key(r["user"]))
+    from validation.sft import build_hs3_0105 as hs
+    edits = [{"user": f"e{i}", "answer": "one two three"} for i in range(10)]          # 30 words
+    dolly = [{"user": f"q{i}", "answer": "one two three four"} for i in range(10)]     # 40 words
+    e, d = dl.fill(edits, dolly, cap=24)                                               # 12 words each
+    assert e == sorted(edits, key=lambda r: hs.draw_key("human", r["user"]))[:4]
+    assert d == sorted(dolly, key=lambda r: dl.draw_key(r["user"]))[:3]
+    e, d = dl.fill(edits[:2], dolly, cap=24)                                           # 6 words: Dolly gets 18
+    assert len(e) == 2 and len(d) == 4
+    e, d = dl.fill(edits, dolly[:1], cap=24)                                           # 4 words: the edits get 20
+    assert len(d) == 1 and len(e) == 6
+
+
+def test_dollys_classification_rows_are_out():
+    from validation.sft import build_dolly_0105 as dl
+    rows = [_dolly("which of these is a fish: cod or cat", GOOD, category="classification"),
+            _dolly("what makes paris lovely", GOOD)]
+    kept, _, stats = dl.candidates(rows, lambda s: s.split(), set())
+    assert [r["category"] for r in kept] == ["open_qa"] and stats["category_out"] == 1

@@ -1,0 +1,74 @@
+{
+ "order": "0105",
+ "what": "Dolly-15k into the human part (the change before any training)",
+ "revision": "bdd27f4d94b9c1f951818a7da7fd7aeea5dbff1a",
+ "licence": "CC BY-SA 3.0 (its card: 'This dataset was developed at Databricks (https://www.databricks.com) and its use is subject to the CC BY-SA 3.0 license'), databricks/databricks-dolly-15k, revision bdd27f4d. Share-alike: a copy or an adaptation of these rows that is shared carries the same licence; the card names Wikipedia among the sources of some categories' material, under CC BY-SA 3.0.",
+ "limit": 512,
+ "cap_words": 64832,
+ "rule": "half the words each, edits and Dolly; a short source leaves the rest; classification out",
+ "dolly": {
+  "read": 15011,
+  "has_a_context": 4467,
+  "category_out": 2136,
+  "fits_128": 6498,
+  "fits_256": 7693,
+  "with_a_list": 860,
+  "screened_minors": 199,
+  "over_limit": 106,
+  "same_instruction": 182,
+  "denial_or_name": 33,
+  "screened_sexual": 7,
+  "empty_context_by_category": {
+   "open_qa": 3742,
+   "general_qa": 2191,
+   "classification": 2136,
+   "brainstorming": 1766,
+   "creative_writing": 709
+  },
+  "form_out": {
+   "heading": 2,
+   "code": 2
+  },
+  "denials_by_pattern": {
+   "model_name": 17,
+   "en_as_an_ai": 9,
+   "maker_meta": 5,
+   "en_made_by": 4,
+   "en_no_inner_life": 1,
+   "en_i_am_an_ai": 1
+  },
+  "passed_rules": 7877,
+  "passed_by_category": {
+   "open_qa": 3605,
+   "general_qa": 1977,
+   "brainstorming": 1684,
+   "creative_writing": 611
+  },
+  "never_list": 206,
+  "drawn": 492,
+  "drawn_words": 32313,
+  "drawn_by_category": {
+   "open_qa": 224,
+   "general_qa": 137,
+   "brainstorming": 96,
+   "creative_writing": 35
+  },
+  "drawn_with_a_list": 43
+ },
+ "human_part": {
+  "rows": 686,
+  "answer_words": 64721,
+  "helpsteer3_edits": 194,
+  "helpsteer3_words": 32408,
+  "helpsteer3_edits_by_lang": {
+   "en": 172,
+   "fr": 22
+  },
+  "dolly": 492,
+  "dolly_words": 32313,
+  "mean_words_a_row": {
+   "edits": 167.1,
+   "dolly": 65.7
+  }
+ }
+}

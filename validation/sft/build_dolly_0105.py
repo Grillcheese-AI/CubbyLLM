@@ -6,9 +6,11 @@
 The rules, fixed by the order before the fetch: the rows with an empty ``context`` only (no passage to read), every
 category that remains, counted by category; then HelpSteer3's slice rules as they now stand (``build_hs3_0105.passes``:
 the screen, the form, the length limit (``hs.LIMIT``), the denials and names, nothing held), one row an instruction, the talk shape. The
-human part is HelpSteer3's edits (``hs3_human_0105.jsonl``, built at the same limit, every row kept) and then Dolly's
-rows in the order of the SHA-256 of ``0105:dolly:<the instruction>``, until the part's cap (``CAP_WORDS``) would be
-passed. Writes ``dolly_human_0105.jsonl`` and ``human_part_0105.jsonl`` (both off the repo, each row tagged by its
+human part's words (``CAP_WORDS``) are split in half (Cowork's rule after the recount at 512 tokens, 2026-12-05):
+HelpSteer3's edits (``hs3_human_0105.jsonl``, built at the same limit) in the order of their own draw
+(``hs.draw_key``) and Dolly's rows in the order of the SHA-256 of ``0105:dolly:<the instruction>``, each until its half
+would be passed; a source whose rows hold fewer words than its half leaves the rest to the other. Dolly's
+``classification`` rows are out (a fixed short answer is the shape the order takes out of the talk seat). Writes ``dolly_human_0105.jsonl`` and ``human_part_0105.jsonl`` (both off the repo, each row tagged by its
 source); the manifest holds counts, the licence and the share-alike terms only.
 
 Wired: STANDALONE (a data builder).
@@ -38,6 +40,9 @@ LICENCE = ("CC BY-SA 3.0 (its card: 'This dataset was developed at Databricks (h
            "among the sources of some categories' material, under CC BY-SA 3.0.")
 
 
+OUT_CATEGORIES = {"classification"}
+
+
 def draw_key(instruction: str) -> str:
     return hashlib.sha256(f"0105:dolly:{instruction}".encode("utf-8")).hexdigest()
 
@@ -52,6 +57,9 @@ def candidates(rows, tok, held: set[str], limit: int = hs.LIMIT) -> tuple[list[d
             continue
         cat = r.get("category") or "?"
         by_cat[cat] += 1
+        if cat in OUT_CATEGORIES:
+            n["category_out"] += 1
+            continue
         user, answer, rid = (r.get("instruction") or "").strip(), (r.get("response") or "").strip(), f"dolly:{i}"
         if not (user and answer):
             n["empty"] += 1
@@ -77,17 +85,28 @@ def candidates(rows, tok, held: set[str], limit: int = hs.LIMIT) -> tuple[list[d
     return kept, never, stats
 
 
-def fill(hs3_rows: list[dict], dolly: list[dict], cap: int = hs.CAP_WORDS) -> list[dict]:
-    """Dolly's rows by ``draw_key`` while the human part (HelpSteer3's edits, all kept) stays within ``cap`` words."""
-    words = sum(len(r["answer"].split()) for r in hs3_rows)
-    out = []
+def words(rows) -> int:
+    return sum(len(r["answer"].split()) for r in rows)
+
+
+def fill(hs3_rows: list[dict], dolly: list[dict], cap: int = hs.CAP_WORDS) -> tuple[list[dict], list[dict]]:
+    """The human part: (HelpSteer3's edits, Dolly's rows), each drawn by its own key up to half of ``cap`` words; a
+    source with fewer words than its half leaves the rest to the other."""
+    half = cap // 2
+    e_budget = d_budget = half
+    if words(hs3_rows) < half:
+        d_budget = cap - words(hs3_rows)
+    elif words(dolly) < half:
+        e_budget = cap - words(dolly)
+    edits = hs.capped(hs3_rows, "human", e_budget)
+    out, w = [], 0
     for r in sorted(dolly, key=lambda r: draw_key(r["user"])):
-        w = len(r["answer"].split())
-        if words + w > cap:
+        n = len(r["answer"].split())
+        if w + n > d_budget:
             break
         out.append(r)
-        words += w
-    return out
+        w += n
+    return edits, out
 
 
 def main(argv=None) -> int:
@@ -100,7 +119,7 @@ def main(argv=None) -> int:
     ap.add_argument("--manifest", default="")
     a = ap.parse_args(argv)
     a.manifest = a.manifest or str(ROOT / "validation" / "logs" /
-                                   f"build_dolly_0105_{a.limit}_{datetime.date.today().isoformat()}.json")
+                                   f"build_dolly_0105_{a.limit}_half_{datetime.date.today().isoformat()}.json")
     t = Tokenizer.from_file(expand("$CUBBY_MODELS/base450m_cont/grilly/tokenizer.json"))
     tok = lambda s: t.encode(s, add_special_tokens=False).ids                     # noqa: E731
     held = hs.held_folds([data_dir(h) for h in hs.HELD])
@@ -108,20 +127,24 @@ def main(argv=None) -> int:
     dolly, never, stats = candidates(rows, tok, held, a.limit)
     sl = pathlib.Path(a.slice)
     hs3 = [json.loads(x) for x in open(sl / "hs3_human_0105.jsonl", encoding="utf-8") if x.strip()]
-    drawn = fill(hs3, dolly)
-    for name, part in (("dolly_human_0105.jsonl", drawn), ("human_part_0105.jsonl", hs3 + drawn)):
+    edits, drawn = fill(hs3, dolly)
+    for name, part in (("dolly_human_0105.jsonl", drawn), ("human_part_0105.jsonl", edits + drawn)):
         with open(sl / name, "w", encoding="utf-8") as fh:
             for r in part:
                 fh.write(json.dumps(r, ensure_ascii=False) + "\n")
     (sl / "dolly_human_0105.never.txt").write_text("\n".join(never) + "\n", encoding="utf-8")
-    words = lambda rs: sum(len(r["answer"].split()) for r in rs)                  # noqa: E731
     man = {"order": "0105", "what": "Dolly-15k into the human part (the change before any training)",
            "revision": REVISION, "licence": LICENCE, "limit": a.limit, "cap_words": hs.CAP_WORDS,
+           "rule": "half the words each, edits and Dolly; a short source leaves the rest; classification out",
            "dolly": {**stats, "drawn": len(drawn), "drawn_words": words(drawn),
                      "drawn_by_category": dict(collections.Counter(r["category"] for r in drawn).most_common()),
                      "drawn_with_a_list": sum(r["list"] for r in drawn)},
-           "human_part": {"rows": len(hs3) + len(drawn), "answer_words": words(hs3) + words(drawn),
-                          "helpsteer3_edits": len(hs3), "helpsteer3_words": words(hs3), "dolly": len(drawn)}}
+           "human_part": {"rows": len(edits) + len(drawn), "answer_words": words(edits) + words(drawn),
+                          "helpsteer3_edits": len(edits), "helpsteer3_words": words(edits),
+                          "helpsteer3_edits_by_lang": dict(collections.Counter(r["lang"] for r in edits)),
+                          "dolly": len(drawn), "dolly_words": words(drawn),
+                          "mean_words_a_row": {"edits": round(words(edits) / max(1, len(edits)), 1),
+                                               "dolly": round(words(drawn) / max(1, len(drawn)), 1)}}}
     pathlib.Path(a.manifest).write_text(json.dumps(man, indent=1) + "\n", encoding="utf-8")
     print(json.dumps({k: v for k, v in man.items() if k != "licence"}, indent=1), "->", a.manifest)
     return 0
