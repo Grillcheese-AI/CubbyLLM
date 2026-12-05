@@ -1,5 +1,5 @@
 # 0106 — The pick: a chooser that asks whether a draft answers the turn, the denial lookup served, and a short-input set
-status: approved
+status: in progress (Code A, 2026-12-05)
 written: 2026-12-05 by Cowork, from 0104's review (Nick, 2026-12-05: "yes" to a short-input test set from CLINC150 coming with the work on the pick) · approved: 2026-12-05 by Nick ("Yes, Code A after 0082") · taker: Code A, after 0082's reads (Cowork builds part B) · hypothesis: none of its own (0104's finding)
 
 ## Why
