@@ -160,3 +160,16 @@ cutting softmax cost is not obviously still a clean independent 2x on top), and 
 together in a single working pipeline anywhere in the source material. **Validate only by building an integrated
 small-scale prototype and measuring the composed number directly.** Treat 1,900–2,250x as a theoretical ceiling under
 best-case independence assumptions, never as a planning number.
+
+**H-D6 — Added 2026-12-05. A highway gate on a MinGRU layer's output can take the place of its pre-norm and residual
+at no loss, and it keeps the parallel scan and the fixed-size decode state.** Status: **OPEN** (order 0107). Source: a
+claim Nick shared on 2026-12-05, not checked against its own source: a highway connection widens MinGRU's input
+projection by one hidden-width block, its gate is on the output only so the prefix scan is untouched, and it "did as
+well or better than RMSNorm". In this trunk the gate is a fourth d×d projection beside the mixer's three:
+o = σ(W_o·x + b_o), y = o ⊙ mixer(x) + (1 − o) ⊙ x. **Why it matters here:** 0099 found much of a token's 31 ms on
+grilly2 is not arithmetic, and a norm is a reduction of its own in every layer, while the gate rides in the wide
+projection. **Test:** 0107, at H-D4's shape (d=512, L=8, attention every third layer, window 512, about 0.98B tokens
+of the token cache), today's block against the gate on the mixer and on both sub-blocks, parameters matched, two seeds.
+**Holds** if an arm's held bpc is within the seed gap of today's on both seeds, with the needle at 256 and 512 within
+5 points and no divergence; **falsified** if it is worse by more than the seed gap on both seeds or a run diverges.
+Not for `base450m_cont`, which was trained with the norms.
