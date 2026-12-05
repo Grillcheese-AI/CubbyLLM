@@ -194,6 +194,15 @@ def _generate(model, rows, max_new_tokens, eos, temperature, top_k, g, hook) -> 
     return out.tolist()
 
 
+
+def hidden(model, ids: list, g=None):
+    """Order 0097 (the SNN input's T sense): what the head reads at every token of ``ids`` (one row), (tokens, hidden)
+    float32 numpy: grilly2's ``CubbyForCausalLM.hidden``, a fresh pass, no state kept."""
+    g = g or grilly()
+    with g.no_grad():
+        return model.hidden(g.tensor([list(ids)])).numpy()[0]
+
+
 def allowed_processor(allowed, start: int, g=None):
     """Order 0081: a logits processor for ONE row that keeps only the ids ``allowed(row ids after ``start``)``
     returns, and leaves the scores as they are when it returns None (outside a constrained literal: no mask is built,

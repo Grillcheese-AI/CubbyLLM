@@ -17,7 +17,7 @@ an answer, the VM's verdict decides (a three-factor rule; order 0053, H-A16). Nu
             class is growth without limit)
 With every weight zero the scores are the trunk's own, and the greedy choice is the base's, bit for bit.
 
-Wired: STANDALONE (order 0053's harness; the brain's SNN slot is a later order's).
+Wired: WIRED (order 0097's SNN input takes its ``Encoder`` projection and ``Settings``; the learner itself is order 0053's harness).
 """
 from __future__ import annotations
 
@@ -29,7 +29,7 @@ import numpy as np
 
 from .gif import GIF
 
-__wiring__ = "STANDALONE"
+__wiring__ = "WIRED"
 
 OUTCOME = {"right": "certified", "wrong": "wrong", "refused": "refused", "caught": "refused"}
 

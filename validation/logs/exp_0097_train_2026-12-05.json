@@ -1,0 +1,174 @@
+{
+ "order": "0097",
+ "fit_w": {
+  "turns": 12437,
+  "fit": 9949,
+  "dev": 2488,
+  "neurons": 8192,
+  "offset": -1.3831,
+  "calibrated_share": 0.02,
+  "dev_agree_all": 0.9011,
+  "train_agree": 0.9957,
+  "line": {
+   "line": 16.503137588500977,
+   "agree": 0.98,
+   "decided": 6,
+   "of": 2488,
+   "agree_reached": 1.0,
+   "all_agree": 0.9011254019292605
+  },
+  "current_ms_per_turn": 3.85,
+  "neurons_ms_per_turn": 5.55,
+  "spikes_per_piece_median": 833.066650390625,
+  "file": "readout_w.npz",
+  "never_list": 400,
+  "train_turns_in_it": 0,
+  "left_out_of_the_pools": {}
+ },
+ "fit_w_dense": {
+  "turns": 12437,
+  "fit": 9949,
+  "dev": 2488,
+  "neurons": 8192,
+  "offset": 0.0,
+  "calibrated_share": 1.0,
+  "dev_agree_all": 0.8573,
+  "train_agree": 0.9773,
+  "line": {
+   "line": 15.056848526000977,
+   "agree": 0.98,
+   "decided": 7,
+   "of": 2488,
+   "agree_reached": 1.0,
+   "all_agree": 0.8573151125401929
+  },
+  "current_ms_per_turn": 3.79,
+  "neurons_ms_per_turn": 0.06,
+  "spikes_per_piece_median": null,
+  "file": "readout_w_dense.npz",
+  "never_list": 400,
+  "train_turns_in_it": 0,
+  "left_out_of_the_pools": {}
+ },
+ "label": {
+  "turns": 12437,
+  "facts": 3770,
+  "by_source": {
+   "topical-chat": {
+    "turns": 4000,
+    "facts": 272
+   },
+   "webquestions": {
+    "turns": 1000,
+    "facts": 641
+   },
+   "nq": {
+    "turns": 1000,
+    "facts": 773
+   },
+   "gen3-rule": {
+    "turns": 1000,
+    "facts": 700
+   },
+   "goemotions": {
+    "turns": 1500,
+    "facts": 295
+   },
+   "oasst2-fr": {
+    "turns": 1441,
+    "facts": 226
+   },
+   "diabla-fr": {
+    "turns": 1496,
+    "facts": 193
+   },
+   "mintaka-fr": {
+    "turns": 1000,
+    "facts": 670
+   }
+  },
+  "boot_s": 31.7,
+  "teacher": "BrainRoute.route needs_facts, served preset + CB_FACT_KINDS=1",
+  "licences": {
+   "topical-chat": "CDLA-Sharing-1.0 (Amazon's Topical-Chat)",
+   "webquestions": "CC BY 4.0",
+   "nq": "CC BY-SA 3.0",
+   "gen3-rule": "CubbyLLM's own rule-written questions over Wikidata (CC0 facts)",
+   "goemotions": "Apache-2.0 (its Hugging Face card: the licence of the GitHub repository that holds the data; read by Cowork 2026-12-05; 0019's CC BY 4.0 has no source)",
+   "oasst2-fr": "Apache-2.0 (order 0010)",
+   "mintaka-fr": "CC BY 4.0 (its LICENCE.txt)",
+   "diabla-fr": "CC BY-SA 4.0 (its Hugging Face card and its GitHub repository; read by Cowork 2026-12-05; nothing here redistributes its text)"
+  },
+  "not_taken": {
+   "goemotions_multi_train": "GoEmotions machine-translated into French"
+  },
+  "never_list": 400,
+  "train_turns_in_it": 0,
+  "left_out_of_the_pools": {
+   "topical-chat": 0,
+   "webquestions": 0,
+   "nq": 2,
+   "gen3-rule": 0,
+   "goemotions": 1,
+   "oasst2-fr": 0,
+   "diabla-fr": 1,
+   "mintaka-fr": 0
+  },
+  "licences_note": "GoEmotions and DiaBLa read from their cards by Cowork, 2026-12-05 (the label run wrote them as unsettled)."
+ },
+ "states": {
+  "chunks_made": 6,
+  "chunks_left": 0,
+  "hidden_ms_per_turn_median": 43.94
+ },
+ "fit_t": {
+  "turns": 12437,
+  "fit": 9949,
+  "dev": 2488,
+  "neurons": 8192,
+  "offset": -1.6182,
+  "calibrated_share": 0.02,
+  "dev_agree_all": 0.8979,
+  "train_agree": 0.9958,
+  "line": {
+   "line": 8.052821159362793,
+   "agree": 0.98,
+   "decided": 256,
+   "of": 2488,
+   "agree_reached": 0.98046875,
+   "all_agree": 0.8979099678456591
+  },
+  "current_ms_per_turn": 2.97,
+  "neurons_ms_per_turn": 7.52,
+  "spikes_per_piece_median": 628.9942016601562,
+  "file": "readout_t.npz",
+  "never_list": 400,
+  "train_turns_in_it": 0,
+  "left_out_of_the_pools": {}
+ },
+ "fit_t_dense": {
+  "turns": 12437,
+  "fit": 9949,
+  "dev": 2488,
+  "neurons": 8192,
+  "offset": 0.0,
+  "calibrated_share": 1.0,
+  "dev_agree_all": 0.8959,
+  "train_agree": 0.902,
+  "line": {
+   "line": 4.85543966293335,
+   "agree": 0.98,
+   "decided": 207,
+   "of": 2488,
+   "agree_reached": 0.9806763285024155,
+   "all_agree": 0.8959003215434084
+  },
+  "current_ms_per_turn": 2.55,
+  "neurons_ms_per_turn": 0.11,
+  "spikes_per_piece_median": null,
+  "file": "readout_t_dense.npz",
+  "never_list": 400,
+  "train_turns_in_it": 0,
+  "left_out_of_the_pools": {}
+ }
+}

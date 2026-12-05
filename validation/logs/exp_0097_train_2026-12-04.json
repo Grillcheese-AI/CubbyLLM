@@ -1,0 +1,74 @@
+{
+ "order": "0097",
+ "label": {
+  "turns": 7000,
+  "facts": 2382,
+  "by_source": {
+   "topical-chat": {
+    "turns": 4000,
+    "facts": 272
+   },
+   "webquestions": {
+    "turns": 1000,
+    "facts": 641
+   },
+   "nq": {
+    "turns": 1000,
+    "facts": 769
+   },
+   "gen3-rule": {
+    "turns": 1000,
+    "facts": 700
+   }
+  },
+  "boot_s": 31.2,
+  "teacher": "BrainRoute.route needs_facts, served preset + CB_FACT_KINDS=1",
+  "left_out": {
+   "goemotions": "not on this machine; the order forbids a download"
+  }
+ },
+ "fit_w": {
+  "turns": 7000,
+  "fit": 5600,
+  "dev": 1400,
+  "neurons": 8192,
+  "offset": -1.2925,
+  "calibrated_share": 0.02,
+  "dev_agree_all": 0.9371,
+  "train_agree": 1.0,
+  "line": {
+   "line": 3.491703510284424,
+   "agree": 0.98,
+   "decided": 1077,
+   "of": 1400,
+   "agree_reached": 0.9805013927576601,
+   "all_agree": 0.9371428571428572
+  },
+  "current_ms_per_turn": 30.89,
+  "neurons_ms_per_turn": 6.02,
+  "spikes_per_piece_median": 687.8499755859375,
+  "file": "readout_w.npz"
+ },
+ "fit_w_dense": {
+  "turns": 7000,
+  "fit": 5600,
+  "dev": 1400,
+  "neurons": 8192,
+  "offset": 0.0,
+  "calibrated_share": 1.0,
+  "dev_agree_all": 0.9043,
+  "train_agree": 0.9411,
+  "line": {
+   "line": 27.235309600830078,
+   "agree": 0.98,
+   "decided": 626,
+   "of": 1400,
+   "agree_reached": 0.9808306709265175,
+   "all_agree": 0.9042857142857142
+  },
+  "current_ms_per_turn": 34.25,
+  "neurons_ms_per_turn": 0.16,
+  "spikes_per_piece_median": null,
+  "file": "readout_w_dense.npz"
+ }
+}

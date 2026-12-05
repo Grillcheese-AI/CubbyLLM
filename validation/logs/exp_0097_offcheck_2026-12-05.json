@@ -1,0 +1,9 @@
+{
+ "order": "0097",
+ "what": "0092's 60 asks (_exp_0092_pair.rows.jsonl) routed with CB_SNN_INPUT off: this checkout (3a13c10) against master's tree exported (0facf63)",
+ "asks": 60,
+ "routes_equal_except_score": true,
+ "max_score_diff_vs_master": 1.1102230246251565e-16,
+ "max_score_diff_same_code_two_runs": 1.1102230246251565e-16,
+ "reading": "every field equal; the retrieval score differs in its last bit, as the same code does from one run to the next"
+}
