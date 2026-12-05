@@ -205,6 +205,22 @@ a 0.16-cos read; then rows stay, chunks go). Status: **OPEN — gates 1–2 run
 (`validation/logs/exp_k8_holo_2026-10-20.json`); gate 3 is the next build (a `CubbyMemory` sibling, < 300 lines, off by
 default).**
 
+**H-K8, a note (2026-12-05, Nick's yes): the delta-rule write as the candidate read past the window.** Nick brought a
+design the same day: CA3/CA1 "hippocampal" layers in place of the attention slots, a fixed multi-head fast-weight
+matrix written by a gated delta rule (read what the matrix predicts for the key, write only the difference), sparse
+normalised keys before the write (dentate gyrus), and a comparator whose mismatch score throttles the write and gates
+the readout (CA1). Read against this file: (1) Cubby's attention is windowed at 512 tokens, so its KV cache is already
+fixed in size (H-D4), on the order of 20 MB at 16-bit for the base's attention layers; replacing attention would not
+buy memory, and it would give up exact recall inside the window (98-100%, H-D4) for a read bounded by the matrix's
+size. (2) What it would buy is a read past the window, which H-E20 parked on 2026-11-24: a read past 512 tokens changed
+nothing on 100% of program emissions and 93% of talk prompts. (3) If this line revives, the delta rule is the write to
+try before the plain superposition gates 1-2 measured (it erases interference instead of summing it), the comparator
+is H-K2's surprise gate, and the design's gradual swap (a parallel branch with its gate at zero, the old branch annealed
+out) is how to add it to `base450m_cont` without a new base. Snapshots of the state (a document pre-read into a
+sub-MB matrix) are context, never facts: lossy by construction, while Cubby's facts come from the checked store. **The
+trigger:** 0105's prompt dump counts the served chat prompts over 512 tokens; when long conversations cross the window,
+this line has the reason H-E20 asked for.
+
 **H-K9 — Jumps in time with a composition law: a learned flow map Φ_k on the trunk's state that gives the state k steps
 ahead in one application, trained with the semigroup consistency Φ_j ∘ Φ_k = Φ_{j+k}, so prospection's keyframes cost a
 read, not a rollout.** Source: `google-research/swirl-dynamics` (flow-map matching, MeanFlow: one-step jumps over a time
