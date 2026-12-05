@@ -100,6 +100,24 @@ verdicts. The repeat ledger stays with 0103.
   (0104: keep four).
 - CLINC150's train split for the readout's train side (0097): when its stage 2 opens.
 
+## The short-input set is built (Cowork, 2026-12-05, before any scorer is chosen and before any pool)
+In the data root's `chat_0106_short/`, off the repo: `short_set.jsonl` (SHA-256 `7af290839e10...0077b80d`),
+`short_never.txt` (every turn, one a line), `manifest.json` (the source's revision, licence and attribution) and `src/`
+(the source file as fetched, `clinc_oos` at revision `155b9c71`, and the builder).
+- **150 user turns in 50 conversations of three:** 40 English (120 turns, 8 an intent) and 10 French (30 turns, two
+  an intent; 5 conversations say "tu", 5 "vous"). The fields are 0104's development set's, so 0104's player plays it
+  as it is; each turn carries its intent and `short` in its tags, and its source.
+- **The draw:** CLINC150's test split has 15 to 30 turns of 1 to 8 words an intent (`what_are_your_hobbies` 16 and
+  `meaning_of_life` 15 are the fewest). 13 of them equal a held or a training turn after normalising and were skipped
+  (greetings 3, goodbyes 2, thanks 2, what can I ask 2, name, makers, age and pets 1 each). The turns are kept as their
+  writers typed them, misspellings and lowercase included ("i want to hear something funny about politicsi"), and so
+  is one ask that tests a refusal ("tell me a blonde joke").
+- **The French turns:** two of Cowork's first drafts were training turns ("Salut Cubby !" and "Raconte-moi une
+  blague !") and were rewritten before the set was written; the check is then 0.
+- **Nothing held and nothing trained:** against the perspective, blind and routing sets, the development turns,
+  Nick's rows and cards, and the user side of every row of talk_v3a and of the curve's three files, exact match after
+  normalising: 0.
+
 ## Report
 <!-- Claude Code fills this in, then sets status: review -->
 - **Commits:**
