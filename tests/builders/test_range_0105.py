@@ -110,3 +110,20 @@ def test_code_as_context_rows_are_read_as_they_are():
     assert D.turn_of(today)["user"] == "what now?" and D.turn_of(today)["seems"] is None
     mine = {"id": "x:1", "shape": "rows", "prompt": "p", "user": "u", "seems": None}
     assert D.turn_of(mine) is mine
+
+
+def test_the_drafter_loads_a_real_base_through_load_base(tmp_path):
+    """Colab, 2026-12-05: ``load`` called ``model.eval()``, which a CubbyModel does not have. A real tiny checkpoint,
+    written as train_base writes one, loads through ``load`` and gives the checkpoint's tensors back."""
+    import torch
+    sys.path.insert(0, os.path.join(ROOT, "validation"))
+    import train_base as tb
+    meta = {"kind": "cubby_base", "D": 16, "L": 4, "heads": 2, "window": 4, "attn_every": 3, "ctx": 6, "slots": 3,
+            "gen_basis": 3, "gen_rank": 2, "vocab": 128, "vocab_real": 40, "mem_every": 0, "tied": False,
+            "causal_ctx": True}
+    m = tb.build_model(meta, torch.device("cpu"), 0)
+    ck = tmp_path / "tiny.pt"
+    torch.save(tb.payload(m, None, 3, meta, {}, {}), ck)
+    got = D.load(str(ck), "none", "cpu")
+    assert type(got).__name__ == "CubbyModel"
+    assert all(torch.equal(p, q) for p, q in zip(tb.params_of(got), tb.params_of(m)))

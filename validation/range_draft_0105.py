@@ -93,7 +93,8 @@ def load(ckpt: str, adapter: str, device: str):
     model = load_base(ckpt, device)
     if adapter.lower() != "none":
         load_adapter(model, adapter, "talk_lora")
-    model.eval()
+    # no eval(): a CubbyModel is not an nn.Module, and nothing in cubbyllm/ or the talk adapter acts differently in
+    # training (no dropout, no batch norm, no self.training branch); the drafting runs under no_grad (dev_read_torch)
     return model
 
 
