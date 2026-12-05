@@ -1,5 +1,5 @@
 # 0100 — How little text the backbone needs: public tests in two languages, against a standard model at equal tokens
-status: open (Code A, after 0095's addendum)
+status: in progress (Code A, 2026-12-04; the fetches on Nick's "all good")
 written: 2026-12-04 by Cowork (Nick: "yes" to writing it) · approved: 2026-12-04 by Nick ("yes and all 5") · hypothesis: H-E24
 
 ## Why
