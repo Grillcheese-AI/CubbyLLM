@@ -5,9 +5,13 @@
 rule-written, never a Claude-written turn, each its train split only:
 - Topical-Chat's user lines, pool ``rows`` (``talk_lines/user_lines_topical_chat.jsonl``; 0079's held pool is not read);
 - WebQuestions' train questions and Natural Questions' train questions (``$CUBBY_DATASETS/webquestions``);
-- the gen-3 record's rule-written questions, split ``train`` (``gen3_free_text.jsonl``, task ``plan``; the first line).
-GoEmotions' train comments, which the order names, are not on this machine (the order forbids a download): left out
-and reported. ``--fit <arm>``: for W or T (``--dense``: its control with no neurons), the currents of every labelled
+- the gen-3 record's rule-written questions, split ``train`` (``gen3_free_text.jsonl``, task ``plan``; the first line);
+- GoEmotions' train comments (``hf/goemotions_train.parquet`` beside the data root; people's Reddit comments);
+- French, written by people (Cowork, 2026-12-05): OASST2's train prompts with ``lang == "fr"`` and ``role ==
+  "prompter"`` (never a reply); DiaBLa's French speakers' own turns (``original_text``, never the machine translation);
+  Mintaka's train questions in French (people's translations; its dev and test are other reads').
+Not taken: GoEmotions machine-translated into French (neither people's nor a rule's). ``LICENCES`` holds each
+source's licence as recorded on this machine. ``--fit <arm>``: for W or T (``--dense``: its control with no neurons), the currents of every labelled
 turn; the offset calibrated on ``--calib`` turns so 2% of the (piece, neuron) pairs fire; the readout fit on 80%
 (seeded) and its line drawn on the other 20% (``--agree`` of the turns above it agree with the teacher); saved where
 the served brain reads it (``$CUBBY_MODELS/snn_input/readout_<arm>[_dense].npz``). T reads the 450M's talk state on
@@ -37,7 +41,15 @@ ROOT = pathlib.Path(__file__).resolve().parents[1]
 sys.path[:0] = [str(ROOT), str(ROOT / "validation")]
 LOGS = ROOT / "validation" / "logs"
 ROWS = LOGS / "_exp_0097_train.rows.jsonl"
-CAPS = {"topical-chat": 4000, "webquestions": 1000, "nq": 1000, "gen3-rule": 1000}
+DROPPED: dict[str, int] = {}
+CAPS = {"topical-chat": 4000, "webquestions": 1000, "nq": 1000, "gen3-rule": 1000, "goemotions": 1500,
+        "oasst2-fr": 1500, "diabla-fr": 1500, "mintaka-fr": 1000}
+LICENCES = {"topical-chat": "CDLA-Sharing-1.0 (Amazon's Topical-Chat)", "webquestions": "CC BY 4.0",
+            "nq": "CC BY-SA 3.0", "gen3-rule": "CubbyLLM's own rule-written questions over Wikidata (CC0 facts)",
+            "goemotions": "recorded twice on this machine and they disagree: CC BY 4.0 (order 0019), Apache-2.0 "
+                          "(emotion_read_0079.manifest.json)",
+            "oasst2-fr": "Apache-2.0 (order 0010)", "mintaka-fr": "CC BY 4.0 (its LICENCE.txt)",
+            "diabla-fr": "not recorded on this machine (no card or README beside the file)"}
 
 
 def sources(seed: int) -> list[dict]:
@@ -53,9 +65,22 @@ def sources(seed: int) -> list[dict]:
     out["nq"] = [r["question"] for r in pq.read_table(wq / "nq_train.parquet").to_pylist()]
     g3 = [json.loads(x) for x in open(data_dir("gen3_free_text.jsonl"), encoding="utf-8")]
     out["gen3-rule"] = [r["prompt"].split("\n", 1)[0] for r in g3 if r["task"] == "plan" and r["split"] == "train"]
-    rows, seen = [], set()
+    hf = pathlib.Path(data_dir()).parent / "hf"
+    out["goemotions"] = pq.read_table(hf / "goemotions_train.parquet", columns=["text"]).column("text").to_pylist()
+    oa = pq.read_table(hf / "oasst2_train.parquet", columns=["text", "role", "lang"]).to_pylist()
+    out["oasst2-fr"] = [r["text"] for r in oa if r["lang"] == "fr" and r["role"] == "prompter"]
+    dia = json.load(open(hf / "diabla" / "all-dialogues.json", encoding="utf-8"))
+    out["diabla-fr"] = [u["original_text"] for d in dia.values() for u in d["utterances"].values()
+                        if u.get("language") == "french"]
+    from retrieval_sets.common import raw_dir
+    mk = json.load(open(pathlib.Path(raw_dir("mintaka")) / "mintaka_train.json", encoding="utf-8"))
+    out["mintaka-fr"] = [r["translations"]["fr"] for r in mk if r.get("translations", {}).get("fr")]
+    rows, seen, never = [], set(), _never()
+    DROPPED.clear()
     for src in CAPS:
         pool = sorted(set(t.strip() for t in out[src] if t and t.strip()))
+        DROPPED[src] = sum(_norm(t) in never for t in pool)       # a held turn's twin never trains (Cowork, 12-05)
+        pool = [t for t in pool if _norm(t) not in never]
         for t in rng.sample(pool, min(CAPS[src], len(pool))):
             if t not in seen:
                 seen.add(t)
@@ -70,13 +95,18 @@ def _norm(text: str) -> str:
     return " ".join(re.sub(r"[^\w\s']|_", " ", text.lower().replace("’", "'")).split())
 
 
-def never_check(rows: list[dict]) -> dict:
-    """No train turn, folded, is in the held set's never-list (``routing_0097_held/routing_never.txt``); asserted."""
+def _never() -> set:
     from cubbyllm.local_paths import data_dir
-    never = {x.strip() for x in open(data_dir("routing_0097_held") / "routing_never.txt", encoding="utf-8") if x.strip()}
+    return {x.strip() for x in open(data_dir("routing_0097_held") / "routing_never.txt", encoding="utf-8") if x.strip()}
+
+
+def never_check(rows: list[dict]) -> dict:
+    """No train turn, folded, is in the held set's never-list (``routing_0097_held/routing_never.txt``); asserted.
+    ``sources`` leaves such lines out of each pool first; ``DROPPED`` counts them by source."""
+    never = _never()
     hit = sum(_norm(r["text"]) in never for r in rows)
     assert hit == 0, f"{hit} train turns are in the held routing set's never-list"
-    return {"never_list": len(never), "train_turns_in_it": hit}
+    return {"never_list": len(never), "train_turns_in_it": hit, "left_out_of_the_pools": dict(DROPPED)}
 
 
 def label(a) -> dict:
@@ -100,7 +130,8 @@ def label(a) -> dict:
           for s in CAPS}
     return {"label": {"turns": len(rows), "facts": sum(r["facts"] for r in rows), "by_source": by,
                       "boot_s": round(boot_s, 1), "teacher": "BrainRoute.route needs_facts, served preset + CB_FACT_KINDS=1",
-                      "left_out": {"goemotions": "not on this machine; the order forbids a download"}, **checked}}
+                      "licences": LICENCES,
+                      "not_taken": {"goemotions_multi_train": "GoEmotions machine-translated into French"}, **checked}}
 
 
 def senses(arm: str, n: int):

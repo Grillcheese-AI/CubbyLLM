@@ -1,51 +1,118 @@
 {
  "order": "0097",
  "fit_w": {
-  "turns": 7000,
-  "fit": 5600,
-  "dev": 1400,
+  "turns": 12437,
+  "fit": 9949,
+  "dev": 2488,
   "neurons": 8192,
-  "offset": -1.3863,
+  "offset": -1.3831,
   "calibrated_share": 0.02,
-  "dev_agree_all": 0.935,
-  "train_agree": 1.0,
+  "dev_agree_all": 0.8939,
+  "train_agree": 0.9888,
   "line": {
-   "line": 3.672731637954712,
+   "line": 21.39935874938965,
    "agree": 0.98,
-   "decided": 1033,
-   "of": 1400,
-   "agree_reached": 0.9806389157792836,
-   "all_agree": 0.935
+   "decided": 9,
+   "of": 2488,
+   "agree_reached": 1.0,
+   "all_agree": 0.8938906752411575
   },
   "current_ms_per_turn": 4.05,
-  "neurons_ms_per_turn": 5.73,
-  "spikes_per_piece_median": 831.11767578125,
+  "neurons_ms_per_turn": 5.87,
+  "spikes_per_piece_median": 833.066650390625,
   "file": "readout_w.npz",
   "never_list": 400,
-  "train_turns_in_it": 0
+  "train_turns_in_it": 0,
+  "left_out_of_the_pools": {}
  },
  "fit_w_dense": {
-  "turns": 7000,
-  "fit": 5600,
-  "dev": 1400,
+  "turns": 12437,
+  "fit": 9949,
+  "dev": 2488,
   "neurons": 8192,
   "offset": 0.0,
   "calibrated_share": 1.0,
-  "dev_agree_all": 0.8721,
-  "train_agree": 0.9357,
+  "dev_agree_all": 0.8079,
+  "train_agree": 0.8741,
   "line": {
-   "line": 69.81331634521484,
+   "line": 51.123321533203125,
    "agree": 0.98,
-   "decided": 1,
-   "of": 1400,
+   "decided": 10,
+   "of": 2488,
    "agree_reached": 1.0,
-   "all_agree": 0.8721428571428571
+   "all_agree": 0.8078778135048231
   },
-  "current_ms_per_turn": 3.91,
-  "neurons_ms_per_turn": 0.08,
+  "current_ms_per_turn": 4.04,
+  "neurons_ms_per_turn": 0.09,
   "spikes_per_piece_median": null,
   "file": "readout_w_dense.npz",
   "never_list": 400,
-  "train_turns_in_it": 0
+  "train_turns_in_it": 0,
+  "left_out_of_the_pools": {}
+ },
+ "label": {
+  "turns": 12437,
+  "facts": 3770,
+  "by_source": {
+   "topical-chat": {
+    "turns": 4000,
+    "facts": 272
+   },
+   "webquestions": {
+    "turns": 1000,
+    "facts": 641
+   },
+   "nq": {
+    "turns": 1000,
+    "facts": 773
+   },
+   "gen3-rule": {
+    "turns": 1000,
+    "facts": 700
+   },
+   "goemotions": {
+    "turns": 1500,
+    "facts": 295
+   },
+   "oasst2-fr": {
+    "turns": 1441,
+    "facts": 226
+   },
+   "diabla-fr": {
+    "turns": 1496,
+    "facts": 193
+   },
+   "mintaka-fr": {
+    "turns": 1000,
+    "facts": 670
+   }
+  },
+  "boot_s": 31.7,
+  "teacher": "BrainRoute.route needs_facts, served preset + CB_FACT_KINDS=1",
+  "licences": {
+   "topical-chat": "CDLA-Sharing-1.0 (Amazon's Topical-Chat)",
+   "webquestions": "CC BY 4.0",
+   "nq": "CC BY-SA 3.0",
+   "gen3-rule": "CubbyLLM's own rule-written questions over Wikidata (CC0 facts)",
+   "goemotions": "recorded twice on this machine and they disagree: CC BY 4.0 (order 0019), Apache-2.0 (emotion_read_0079.manifest.json)",
+   "oasst2-fr": "Apache-2.0 (order 0010)",
+   "mintaka-fr": "CC BY 4.0 (its LICENCE.txt)",
+   "diabla-fr": "not recorded on this machine (no card or README beside the file)"
+  },
+  "not_taken": {
+   "goemotions_multi_train": "GoEmotions machine-translated into French"
+  },
+  "never_list": 400,
+  "train_turns_in_it": 0,
+  "left_out_of_the_pools": {
+   "topical-chat": 0,
+   "webquestions": 0,
+   "nq": 2,
+   "gen3-rule": 0,
+   "goemotions": 1,
+   "oasst2-fr": 0,
+   "diabla-fr": 1,
+   "mintaka-fr": 0
+  }
  }
 }
