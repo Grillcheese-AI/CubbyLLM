@@ -39,7 +39,7 @@ __wiring__ = "STANDALONE"
 
 PRESET = {"CB_OPENER_VIEW": "1", "CB_TALK_LINES": "1", "CB_CUBBY_RECORD": "1", "CB_CHAT_NO_LOOP": "1",
           "CB_CHAT_ABILITIES": "1", "CB_TALK_CHECKED": "1", "CB_TALK_CAP": "1"}
-SETS = {**P.SETS, "dev": "chat_0079_dev/dev_set.jsonl"}
+SETS = {**P.SETS, "dev": "chat_0079_dev/dev_set.jsonl", "short": "chat_0106_short/short_set.jsonl"}  # 0106: held
 
 
 def flags(prompt: str) -> dict:
@@ -51,7 +51,7 @@ def flags(prompt: str) -> dict:
 
 
 def conversations(which: str, path: pathlib.Path) -> list[dict]:
-    if which != "dev":
+    if which not in ("dev", "short"):
         return P.conversations(which, path)
     rows = [json.loads(l) for l in open(path, encoding="utf-8")]
     return [{"id": r["id"], "lang": r["lang"], "users": [t["text"] for t in sorted(r["turns"], key=lambda t: t["n"])],
@@ -180,6 +180,7 @@ def main(argv=None) -> int:
             continue
         rec = play(emitter, conv, lambda text, kept: S.resolve(text, host, kept), a.seed)
         rec.update(adapter=os.path.basename(os.path.normpath(a.adapter)), set=a.set, prompt=a.prompt, mode="served",
+                   pick=os.environ.get("CB_TALK_PICK") == "1", denial=os.environ.get("CB_TALK_DENIAL") == "1",
                    date=datetime.date.today().isoformat())
         with open(out, "a", encoding="utf-8") as f:
             f.write(json.dumps(rec, ensure_ascii=False) + "\n")
