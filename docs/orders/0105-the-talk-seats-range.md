@@ -175,6 +175,9 @@ human talk widens the seat. Two changes, both made before any mix trains; HelpSt
   edits and 32,416 for Dolly, each drawn by its own SHA-256; a source with fewer words than its half leaves the rest to
   the other. **Dolly's `classification` rows are out** ("which of these is a fish"): a fixed short answer is the shape
   this order is taking out of the talk seat. The generated part is unchanged (343 rows at 512).
+- **Step 3 waits for 0108 (Nick, 2026-12-05: a new base on the highway block first).** The seats will live on
+  whichever base 0108 leaves, so the mixes train after its result, on that base. Step 2's measurement goes on: where
+  the range is lost applies to any base.
 - **Not taken:** `Sachinkelenjaguri/autotrain-data-llm-finetune` is Stanford Alpaca's 52,002 rows with no card and no
   licence; the source (`tatsu-lab/alpaca`) is CC BY-NC 4.0 and its answers were written by OpenAI's text-davinci-003.
 

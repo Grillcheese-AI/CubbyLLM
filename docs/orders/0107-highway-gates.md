@@ -103,6 +103,11 @@ left is the torch fallback and the runs' setting.
   in chunks of 64 carried across chunk edges (the same recurrence, the trained weights unchanged), with a test that pins
   it to the exact recurrence; below the line, nothing changes and the numbers are kept.
 
+## Held behind 0108 (Cowork, 2026-12-05)
+Nick chose to test the gate on a full base first (0108: today's base's shape, tokens and recipe, `highway=mixer` the
+only change). The six runs here wait for Colab time behind it; the block, its tests, the precision check and the
+notebook are done and shared with 0108. What 0107 would still add: `both`, and the gap between two seeds.
+
 ## Report
 <!-- Claude Code fills this in, then sets status: review -->
 - **Commits:**
