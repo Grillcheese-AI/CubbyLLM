@@ -153,11 +153,15 @@ human talk widens the seat. Two changes, both made before any mix trains; HelpSt
   that runs past the served cap is cut back to its last full sentence (`talk_cap`), so a new guard goes with it: a mix
   whose finished drafts on the development turns are more than 5 points below A's (the mean of A and A2) does not go
   on, whatever its range.
+- **Then, the same day (Nick: "answer length limit should be at least window size"): 512 tokens**, the base's
+  attention window (in-window recall is 100% within 512 tokens, H-E's needle read of 2026-10-18), for both parts and
+  for Dolly, in place of 128. Code B recounts the slice at 512 before any mix trains; the guard on finished drafts
+  stays, and `talk_cap`'s served cap is not changed here (Nick's call if a longer seat wins).
 - **A fourth download, `databricks/databricks-dolly-15k`** (Nick, 2026-12-05: Dolly-15k in place of an Alpaca copy he
   linked): `databricks-dolly-15k.jsonl`, 13.1 MB, CC BY-SA 3.0, the answers written by Databricks employees. Its size,
   licence and revision go in the inbox before the fetch. Its rules, fixed here before the fetch:
   - rows with an empty `context` only (no passage to read), every category that remains, counted by category;
-  - the slice's rules as they now stand: 128 tokens, the form, the denials and names, the screen, nothing held, the
+  - the slice's rules as they now stand: 512 tokens, the form, the denials and names, the screen, nothing held, the
     talk shape;
   - into V2h's human part, tagged by source. HelpSteer3's edits are all kept; Dolly fills the human part up to its cap
     (64,832 answer words) by the SHA-256 of `0105:dolly:<the instruction>`;
