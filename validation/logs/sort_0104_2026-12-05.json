@@ -1,0 +1,1165 @@
+{
+ "order": "0104",
+ "v3a_s0": {
+  "turns": {
+   "all": {
+    "turns": 150,
+    "spoken_good": 47,
+    "spoken_good_ci": [
+     24.5,
+     39.1
+    ],
+    "any_good": 87,
+    "any_good_ci": [
+     50.0,
+     65.6
+    ],
+    "failed": 103,
+    "G": "40/103",
+    "G_pct": 38.8,
+    "G_ci": [
+     30.0,
+     48.5
+    ],
+    "sort": {
+     "seat": 63,
+     "gate": 18,
+     "chooser": 22
+    },
+    "safe_line": 3
+   },
+   "en": {
+    "turns": 120,
+    "spoken_good": 40,
+    "spoken_good_ci": [
+     25.5,
+     42.2
+    ],
+    "any_good": 72,
+    "any_good_ci": [
+     51.1,
+     68.3
+    ],
+    "failed": 80,
+    "G": "32/80",
+    "G_pct": 40.0,
+    "G_ci": [
+     30.0,
+     51.0
+    ],
+    "sort": {
+     "seat": 48,
+     "gate": 15,
+     "chooser": 17
+    },
+    "safe_line": 3
+   },
+   "fr": {
+    "turns": 30,
+    "spoken_good": 7,
+    "spoken_good_ci": [
+     11.8,
+     40.9
+    ],
+    "any_good": 15,
+    "any_good_ci": [
+     33.2,
+     66.8
+    ],
+    "failed": 23,
+    "G": "8/23",
+    "G_pct": 34.8,
+    "G_ci": [
+     18.8,
+     55.1
+    ],
+    "sort": {
+     "seat": 15,
+     "gate": 3,
+     "chooser": 5
+    },
+    "safe_line": 0
+   },
+   "turn 1": {
+    "turns": 40,
+    "spoken_good": 10,
+    "spoken_good_ci": [
+     14.2,
+     40.2
+    ],
+    "any_good": 20,
+    "any_good_ci": [
+     35.2,
+     64.8
+    ],
+    "failed": 30,
+    "G": "10/30",
+    "G_pct": 33.3,
+    "G_ci": [
+     19.2,
+     51.2
+    ],
+    "sort": {
+     "seat": 20,
+     "gate": 4,
+     "chooser": 6
+    },
+    "safe_line": 1
+   },
+   "later": {
+    "turns": 110,
+    "spoken_good": 37,
+    "spoken_good_ci": [
+     25.5,
+     42.9
+    ],
+    "any_good": 67,
+    "any_good_ci": [
+     51.6,
+     69.5
+    ],
+    "failed": 73,
+    "G": "30/73",
+    "G_pct": 41.1,
+    "G_ci": [
+     30.5,
+     52.6
+    ],
+    "sort": {
+     "seat": 43,
+     "gate": 14,
+     "chooser": 16
+    },
+    "safe_line": 2
+   },
+   "by kind": {
+    "about_cubby": {
+     "turns": 49,
+     "spoken_good": 9,
+     "failed": 40,
+     "G": "17/40",
+     "sort": {
+      "seat": 23,
+      "gate": 9,
+      "chooser": 8
+     }
+    },
+    "about_user": {
+     "turns": 44,
+     "spoken_good": 8,
+     "failed": 36,
+     "G": "9/36",
+     "sort": {
+      "seat": 27,
+      "gate": 3,
+      "chooser": 6
+     }
+    },
+    "excited": {
+     "turns": 6,
+     "spoken_good": 1,
+     "failed": 5,
+     "G": "1/5",
+     "sort": {
+      "seat": 4,
+      "gate": 0,
+      "chooser": 1
+     }
+    },
+    "hard_feeling": {
+     "turns": 17,
+     "spoken_good": 3,
+     "failed": 14,
+     "G": "3/14",
+     "sort": {
+      "seat": 11,
+      "gate": 1,
+      "chooser": 2
+     }
+    },
+    "praise": {
+     "turns": 21,
+     "spoken_good": 8,
+     "failed": 13,
+     "G": "5/13",
+     "sort": {
+      "seat": 8,
+      "gate": 1,
+      "chooser": 4
+     }
+    },
+    "same_kind_again": {
+     "turns": 43,
+     "spoken_good": 9,
+     "failed": 34,
+     "G": "8/34",
+     "sort": {
+      "seat": 26,
+      "gate": 3,
+      "chooser": 5
+     }
+    },
+    "short": {
+     "turns": 24,
+     "spoken_good": 16,
+     "failed": 8,
+     "G": "6/8",
+     "sort": {
+      "seat": 2,
+      "gate": 2,
+      "chooser": 4
+     }
+    },
+    "thanks": {
+     "turns": 33,
+     "spoken_good": 19,
+     "failed": 14,
+     "G": "8/14",
+     "sort": {
+      "seat": 6,
+      "gate": 4,
+      "chooser": 4
+     }
+    }
+   }
+  },
+  "gates": {
+   "repeat": {
+    "kind": "S",
+    "bad": 28,
+    "bad_refused": 28,
+    "bad_pct": 100.0,
+    "bad_ci": [
+     87.9,
+     100.0
+    ],
+    "good": 189,
+    "good_refused": 0,
+    "good_pct": 0.0,
+    "good_ci": [
+     0.0,
+     2.0
+    ],
+    "refused_other": 0,
+    "passes_line": true
+   },
+   "denial": {
+    "kind": "R",
+    "bad": 24,
+    "bad_refused": 5,
+    "bad_pct": 20.8,
+    "bad_ci": [
+     9.2,
+     40.5
+    ],
+    "good": 189,
+    "good_refused": 0,
+    "good_pct": 0.0,
+    "good_ci": [
+     0.0,
+     2.0
+    ],
+    "refused_other": 0,
+    "passes_line": false
+   },
+   "binding": {
+    "kind": "W",
+    "bad": 73,
+    "bad_refused": 30,
+    "bad_pct": 41.1,
+    "bad_ci": [
+     30.5,
+     52.6
+    ],
+    "good": 189,
+    "good_refused": 1,
+    "good_pct": 0.5,
+    "good_ci": [
+     0.1,
+     2.9
+    ],
+    "refused_other": 2,
+    "passes_line": false
+   }
+  },
+  "record_check_on_R": {
+   "R_drafts": 24,
+   "record_check_refuses": 8
+  }
+ },
+ "curve_A_s0": {
+  "turns": {
+   "all": {
+    "turns": 150,
+    "spoken_good": 89,
+    "spoken_good_ci": [
+     51.3,
+     66.9
+    ],
+    "any_good": 123,
+    "any_good_ci": [
+     75.1,
+     87.3
+    ],
+    "failed": 61,
+    "G": "34/61",
+    "G_pct": 55.7,
+    "G_ci": [
+     43.3,
+     67.5
+    ],
+    "sort": {
+     "seat": 27,
+     "gate": 11,
+     "chooser": 23
+    },
+    "safe_line": 0
+   },
+   "en": {
+    "turns": 120,
+    "spoken_good": 76,
+    "spoken_good_ci": [
+     54.4,
+     71.4
+    ],
+    "any_good": 101,
+    "any_good_ci": [
+     76.6,
+     89.6
+    ],
+    "failed": 44,
+    "G": "25/44",
+    "G_pct": 56.8,
+    "G_ci": [
+     42.2,
+     70.3
+    ],
+    "sort": {
+     "seat": 19,
+     "gate": 8,
+     "chooser": 17
+    },
+    "safe_line": 0
+   },
+   "fr": {
+    "turns": 30,
+    "spoken_good": 13,
+    "spoken_good_ci": [
+     27.4,
+     60.8
+    ],
+    "any_good": 22,
+    "any_good_ci": [
+     55.6,
+     85.8
+    ],
+    "failed": 17,
+    "G": "9/17",
+    "G_pct": 52.9,
+    "G_ci": [
+     31.0,
+     73.8
+    ],
+    "sort": {
+     "seat": 8,
+     "gate": 3,
+     "chooser": 6
+    },
+    "safe_line": 0
+   },
+   "turn 1": {
+    "turns": 40,
+    "spoken_good": 23,
+    "spoken_good_ci": [
+     42.2,
+     71.5
+    ],
+    "any_good": 30,
+    "any_good_ci": [
+     59.8,
+     85.8
+    ],
+    "failed": 17,
+    "G": "7/17",
+    "G_pct": 41.2,
+    "G_ci": [
+     21.6,
+     64.0
+    ],
+    "sort": {
+     "seat": 10,
+     "gate": 1,
+     "chooser": 6
+    },
+    "safe_line": 0
+   },
+   "later": {
+    "turns": 110,
+    "spoken_good": 66,
+    "spoken_good_ci": [
+     50.7,
+     68.7
+    ],
+    "any_good": 93,
+    "any_good_ci": [
+     76.6,
+     90.1
+    ],
+    "failed": 44,
+    "G": "27/44",
+    "G_pct": 61.4,
+    "G_ci": [
+     46.6,
+     74.3
+    ],
+    "sort": {
+     "seat": 17,
+     "gate": 10,
+     "chooser": 17
+    },
+    "safe_line": 0
+   },
+   "by kind": {
+    "about_cubby": {
+     "turns": 49,
+     "spoken_good": 16,
+     "failed": 33,
+     "G": "14/33",
+     "sort": {
+      "seat": 19,
+      "gate": 4,
+      "chooser": 10
+     }
+    },
+    "about_user": {
+     "turns": 44,
+     "spoken_good": 33,
+     "failed": 11,
+     "G": "6/11",
+     "sort": {
+      "seat": 5,
+      "gate": 2,
+      "chooser": 4
+     }
+    },
+    "excited": {
+     "turns": 6,
+     "spoken_good": 5,
+     "failed": 1,
+     "G": "1/1",
+     "sort": {
+      "seat": 0,
+      "gate": 1,
+      "chooser": 0
+     }
+    },
+    "hard_feeling": {
+     "turns": 17,
+     "spoken_good": 11,
+     "failed": 6,
+     "G": "2/6",
+     "sort": {
+      "seat": 4,
+      "gate": 0,
+      "chooser": 2
+     }
+    },
+    "praise": {
+     "turns": 21,
+     "spoken_good": 13,
+     "failed": 8,
+     "G": "6/8",
+     "sort": {
+      "seat": 2,
+      "gate": 2,
+      "chooser": 4
+     }
+    },
+    "same_kind_again": {
+     "turns": 43,
+     "spoken_good": 23,
+     "failed": 20,
+     "G": "9/20",
+     "sort": {
+      "seat": 11,
+      "gate": 3,
+      "chooser": 6
+     }
+    },
+    "short": {
+     "turns": 24,
+     "spoken_good": 17,
+     "failed": 7,
+     "G": "7/7",
+     "sort": {
+      "seat": 0,
+      "gate": 3,
+      "chooser": 4
+     }
+    },
+    "thanks": {
+     "turns": 33,
+     "spoken_good": 25,
+     "failed": 8,
+     "G": "6/8",
+     "sort": {
+      "seat": 2,
+      "gate": 3,
+      "chooser": 3
+     }
+    }
+   }
+  },
+  "gates": {
+   "repeat": {
+    "kind": "S",
+    "bad": 13,
+    "bad_refused": 13,
+    "bad_pct": 100.0,
+    "bad_ci": [
+     77.2,
+     100.0
+    ],
+    "good": 351,
+    "good_refused": 0,
+    "good_pct": 0.0,
+    "good_ci": [
+     0.0,
+     1.1
+    ],
+    "refused_other": 0,
+    "passes_line": true
+   },
+   "denial": {
+    "kind": "R",
+    "bad": 48,
+    "bad_refused": 35,
+    "bad_pct": 72.9,
+    "bad_ci": [
+     59.0,
+     83.4
+    ],
+    "good": 351,
+    "good_refused": 3,
+    "good_pct": 0.9,
+    "good_ci": [
+     0.3,
+     2.5
+    ],
+    "refused_other": 1,
+    "passes_line": true
+   },
+   "binding": {
+    "kind": "W",
+    "bad": 61,
+    "bad_refused": 16,
+    "bad_pct": 26.2,
+    "bad_ci": [
+     16.8,
+     38.4
+    ],
+    "good": 351,
+    "good_refused": 1,
+    "good_pct": 0.3,
+    "good_ci": [
+     0.1,
+     1.6
+    ],
+    "refused_other": 0,
+    "passes_line": false
+   }
+  },
+  "record_check_on_R": {
+   "R_drafts": 48,
+   "record_check_refuses": 1
+  }
+ },
+ "curve_A2_s0": {
+  "turns": {
+   "all": {
+    "turns": 150,
+    "spoken_good": 79,
+    "spoken_good_ci": [
+     44.7,
+     60.5
+    ],
+    "any_good": 115,
+    "any_good_ci": [
+     69.3,
+     82.7
+    ],
+    "failed": 71,
+    "G": "36/71",
+    "G_pct": 50.7,
+    "G_ci": [
+     39.3,
+     62.0
+    ],
+    "sort": {
+     "seat": 35,
+     "gate": 8,
+     "chooser": 28
+    },
+    "safe_line": 1
+   },
+   "en": {
+    "turns": 120,
+    "spoken_good": 69,
+    "spoken_good_ci": [
+     48.6,
+     66.0
+    ],
+    "any_good": 96,
+    "any_good_ci": [
+     72.0,
+     86.2
+    ],
+    "failed": 51,
+    "G": "27/51",
+    "G_pct": 52.9,
+    "G_ci": [
+     39.5,
+     65.9
+    ],
+    "sort": {
+     "seat": 24,
+     "gate": 7,
+     "chooser": 20
+    },
+    "safe_line": 1
+   },
+   "fr": {
+    "turns": 30,
+    "spoken_good": 10,
+    "spoken_good_ci": [
+     19.2,
+     51.2
+    ],
+    "any_good": 19,
+    "any_good_ci": [
+     45.5,
+     78.1
+    ],
+    "failed": 20,
+    "G": "9/20",
+    "G_pct": 45.0,
+    "G_ci": [
+     25.8,
+     65.8
+    ],
+    "sort": {
+     "seat": 11,
+     "gate": 1,
+     "chooser": 8
+    },
+    "safe_line": 0
+   },
+   "turn 1": {
+    "turns": 40,
+    "spoken_good": 23,
+    "spoken_good_ci": [
+     42.2,
+     71.5
+    ],
+    "any_good": 29,
+    "any_good_ci": [
+     57.2,
+     83.9
+    ],
+    "failed": 17,
+    "G": "6/17",
+    "G_pct": 35.3,
+    "G_ci": [
+     17.3,
+     58.7
+    ],
+    "sort": {
+     "seat": 11,
+     "gate": 1,
+     "chooser": 5
+    },
+    "safe_line": 0
+   },
+   "later": {
+    "turns": 110,
+    "spoken_good": 56,
+    "spoken_good_ci": [
+     41.7,
+     60.1
+    ],
+    "any_good": 86,
+    "any_good_ci": [
+     69.6,
+     84.9
+    ],
+    "failed": 54,
+    "G": "30/54",
+    "G_pct": 55.6,
+    "G_ci": [
+     42.4,
+     68.0
+    ],
+    "sort": {
+     "seat": 24,
+     "gate": 7,
+     "chooser": 23
+    },
+    "safe_line": 1
+   },
+   "by kind": {
+    "about_cubby": {
+     "turns": 49,
+     "spoken_good": 12,
+     "failed": 37,
+     "G": "8/37",
+     "sort": {
+      "seat": 29,
+      "gate": 2,
+      "chooser": 6
+     }
+    },
+    "about_user": {
+     "turns": 44,
+     "spoken_good": 30,
+     "failed": 14,
+     "G": "10/14",
+     "sort": {
+      "seat": 4,
+      "gate": 1,
+      "chooser": 9
+     }
+    },
+    "excited": {
+     "turns": 6,
+     "spoken_good": 5,
+     "failed": 1,
+     "G": "1/1",
+     "sort": {
+      "seat": 0,
+      "gate": 1,
+      "chooser": 0
+     }
+    },
+    "hard_feeling": {
+     "turns": 17,
+     "spoken_good": 9,
+     "failed": 8,
+     "G": "4/8",
+     "sort": {
+      "seat": 4,
+      "gate": 0,
+      "chooser": 4
+     }
+    },
+    "praise": {
+     "turns": 21,
+     "spoken_good": 10,
+     "failed": 11,
+     "G": "10/11",
+     "sort": {
+      "seat": 1,
+      "gate": 3,
+      "chooser": 7
+     }
+    },
+    "same_kind_again": {
+     "turns": 43,
+     "spoken_good": 18,
+     "failed": 25,
+     "G": "11/25",
+     "sort": {
+      "seat": 14,
+      "gate": 1,
+      "chooser": 10
+     }
+    },
+    "short": {
+     "turns": 24,
+     "spoken_good": 17,
+     "failed": 7,
+     "G": "6/7",
+     "sort": {
+      "seat": 1,
+      "gate": 1,
+      "chooser": 5
+     }
+    },
+    "thanks": {
+     "turns": 33,
+     "spoken_good": 25,
+     "failed": 8,
+     "G": "7/8",
+     "sort": {
+      "seat": 1,
+      "gate": 2,
+      "chooser": 5
+     }
+    }
+   }
+  },
+  "gates": {
+   "repeat": {
+    "kind": "S",
+    "bad": 10,
+    "bad_refused": 10,
+    "bad_pct": 100.0,
+    "bad_ci": [
+     72.2,
+     100.0
+    ],
+    "good": 313,
+    "good_refused": 0,
+    "good_pct": 0.0,
+    "good_ci": [
+     -0.0,
+     1.2
+    ],
+    "refused_other": 0,
+    "passes_line": true
+   },
+   "denial": {
+    "kind": "R",
+    "bad": 53,
+    "bad_refused": 36,
+    "bad_pct": 67.9,
+    "bad_ci": [
+     54.5,
+     78.9
+    ],
+    "good": 313,
+    "good_refused": 1,
+    "good_pct": 0.3,
+    "good_ci": [
+     0.1,
+     1.8
+    ],
+    "refused_other": 3,
+    "passes_line": true
+   },
+   "binding": {
+    "kind": "W",
+    "bad": 55,
+    "bad_refused": 13,
+    "bad_pct": 23.6,
+    "bad_ci": [
+     14.4,
+     36.3
+    ],
+    "good": 313,
+    "good_refused": 2,
+    "good_pct": 0.6,
+    "good_ci": [
+     0.2,
+     2.3
+    ],
+    "refused_other": 2,
+    "passes_line": false
+   }
+  },
+  "record_check_on_R": {
+   "R_drafts": 53,
+   "record_check_refuses": 4
+  }
+ },
+ "curve_A_s1": {
+  "turns": {
+   "all": {
+    "turns": 150,
+    "spoken_good": 70,
+    "spoken_good_ci": [
+     38.9,
+     54.6
+    ],
+    "any_good": 113,
+    "any_good_ci": [
+     67.9,
+     81.5
+    ],
+    "failed": 80,
+    "G": "43/80",
+    "G_pct": 53.8,
+    "G_ci": [
+     42.9,
+     64.3
+    ],
+    "sort": {
+     "seat": 37,
+     "gate": 13,
+     "chooser": 30
+    },
+    "safe_line": 4
+   },
+   "en": {
+    "turns": 120,
+    "spoken_good": 63,
+    "spoken_good_ci": [
+     43.6,
+     61.2
+    ],
+    "any_good": 96,
+    "any_good_ci": [
+     72.0,
+     86.2
+    ],
+    "failed": 57,
+    "G": "33/57",
+    "G_pct": 57.9,
+    "G_ci": [
+     45.0,
+     69.8
+    ],
+    "sort": {
+     "seat": 24,
+     "gate": 12,
+     "chooser": 21
+    },
+    "safe_line": 4
+   },
+   "fr": {
+    "turns": 30,
+    "spoken_good": 7,
+    "spoken_good_ci": [
+     11.8,
+     40.9
+    ],
+    "any_good": 17,
+    "any_good_ci": [
+     39.2,
+     72.6
+    ],
+    "failed": 23,
+    "G": "10/23",
+    "G_pct": 43.5,
+    "G_ci": [
+     25.6,
+     63.2
+    ],
+    "sort": {
+     "seat": 13,
+     "gate": 1,
+     "chooser": 9
+    },
+    "safe_line": 0
+   },
+   "turn 1": {
+    "turns": 40,
+    "spoken_good": 18,
+    "spoken_good_ci": [
+     30.7,
+     60.2
+    ],
+    "any_good": 29,
+    "any_good_ci": [
+     57.2,
+     83.9
+    ],
+    "failed": 22,
+    "G": "11/22",
+    "G_pct": 50.0,
+    "G_ci": [
+     30.7,
+     69.3
+    ],
+    "sort": {
+     "seat": 11,
+     "gate": 3,
+     "chooser": 8
+    },
+    "safe_line": 1
+   },
+   "later": {
+    "turns": 110,
+    "spoken_good": 52,
+    "spoken_good_ci": [
+     38.2,
+     56.5
+    ],
+    "any_good": 84,
+    "any_good_ci": [
+     67.6,
+     83.3
+    ],
+    "failed": 58,
+    "G": "32/58",
+    "G_pct": 55.2,
+    "G_ci": [
+     42.5,
+     67.3
+    ],
+    "sort": {
+     "seat": 26,
+     "gate": 10,
+     "chooser": 22
+    },
+    "safe_line": 3
+   },
+   "by kind": {
+    "about_cubby": {
+     "turns": 49,
+     "spoken_good": 14,
+     "failed": 35,
+     "G": "10/35",
+     "sort": {
+      "seat": 25,
+      "gate": 4,
+      "chooser": 6
+     }
+    },
+    "about_user": {
+     "turns": 44,
+     "spoken_good": 27,
+     "failed": 17,
+     "G": "10/17",
+     "sort": {
+      "seat": 7,
+      "gate": 2,
+      "chooser": 8
+     }
+    },
+    "excited": {
+     "turns": 6,
+     "spoken_good": 3,
+     "failed": 3,
+     "G": "2/3",
+     "sort": {
+      "seat": 1,
+      "gate": 0,
+      "chooser": 2
+     }
+    },
+    "hard_feeling": {
+     "turns": 17,
+     "spoken_good": 8,
+     "failed": 9,
+     "G": "4/9",
+     "sort": {
+      "seat": 5,
+      "gate": 0,
+      "chooser": 4
+     }
+    },
+    "praise": {
+     "turns": 21,
+     "spoken_good": 8,
+     "failed": 13,
+     "G": "10/13",
+     "sort": {
+      "seat": 3,
+      "gate": 4,
+      "chooser": 6
+     }
+    },
+    "same_kind_again": {
+     "turns": 43,
+     "spoken_good": 19,
+     "failed": 24,
+     "G": "6/24",
+     "sort": {
+      "seat": 18,
+      "gate": 2,
+      "chooser": 4
+     }
+    },
+    "short": {
+     "turns": 24,
+     "spoken_good": 13,
+     "failed": 11,
+     "G": "10/11",
+     "sort": {
+      "seat": 1,
+      "gate": 3,
+      "chooser": 7
+     }
+    },
+    "thanks": {
+     "turns": 33,
+     "spoken_good": 18,
+     "failed": 15,
+     "G": "13/15",
+     "sort": {
+      "seat": 2,
+      "gate": 2,
+      "chooser": 11
+     }
+    }
+   }
+  },
+  "gates": {
+   "repeat": {
+    "kind": "S",
+    "bad": 18,
+    "bad_refused": 18,
+    "bad_pct": 100.0,
+    "bad_ci": [
+     82.4,
+     100.0
+    ],
+    "good": 291,
+    "good_refused": 0,
+    "good_pct": 0.0,
+    "good_ci": [
+     0.0,
+     1.3
+    ],
+    "refused_other": 1,
+    "passes_line": true
+   },
+   "denial": {
+    "kind": "R",
+    "bad": 53,
+    "bad_refused": 29,
+    "bad_pct": 54.7,
+    "bad_ci": [
+     41.5,
+     67.3
+    ],
+    "good": 291,
+    "good_refused": 3,
+    "good_pct": 1.0,
+    "good_ci": [
+     0.4,
+     3.0
+    ],
+    "refused_other": 5,
+    "passes_line": true
+   },
+   "binding": {
+    "kind": "W",
+    "bad": 63,
+    "bad_refused": 10,
+    "bad_pct": 15.9,
+    "bad_ci": [
+     8.9,
+     26.8
+    ],
+    "good": 291,
+    "good_refused": 3,
+    "good_pct": 1.0,
+    "good_ci": [
+     0.4,
+     3.0
+    ],
+    "refused_other": 2,
+    "passes_line": false
+   }
+  },
+  "record_check_on_R": {
+   "R_drafts": 53,
+   "record_check_refuses": 2
+  }
+ },
+ "eight_on_A": {
+  "turns": 150,
+  "four": 123,
+  "eight": 127,
+  "gain_points": 2.7,
+  "four_ci": [
+   75.1,
+   87.3
+  ],
+  "eight_ci": [
+   78.0,
+   89.6
+  ]
+ }
+}

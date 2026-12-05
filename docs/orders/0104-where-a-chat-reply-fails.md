@@ -1,5 +1,5 @@
 # 0104 — Where a chat reply fails: the seat, the gate or the chooser (a replay of the served drafts)
-status: in progress (Code A, 2026-12-05; the served mode built, the pools wait for the card after the curve's reads)
+status: review (Code A, 2026-12-05)
 written: 2026-12-04 by Cowork (Nick: "yes" to writing it) · approved: 2026-12-04 by Nick ("yes": Code A, after the curve's reads, ahead of 0082's) · hypothesis: none of its own (0079's test, H-E21) · from: the two CubbyConsul boards of 2026-12-04 (`docs/research/2026-12-04-chat-fit-panel.md`), which both put this step first
 
 ## Why
@@ -115,11 +115,59 @@ written, and the builder).
   Nick's own rows hold "thx", "cheers" and "appreciate it", each three times.
 
 ## Report
-<!-- Claude Code fills this in, then sets status: review -->
-- **Commits:**
-- **Files:**
-- **Tests:**
-- **Measured:** <against each acceptance line>
+- **Commits:** `45a8c58` (the player's served mode), `959f813` (the three gates), and this one (the sort, the report).
+- **Files:** `validation/sft/served_0104.py` (the pools), `validation/gates_0104.py` (the repeat ledger, the denial
+  lookup, typed bindings), `validation/sort_0104.py` (the sort, the ceilings, each gate against the read); the log
+  `validation/logs/sort_0104_2026-12-05.json` (counts only). Off the repo, in the data root's `chat_0104_pools/`: the
+  four pools, `gate_verdicts_0104.json`, Cowork's read in `_cowork/`.
+- **Tests:** `tests/validation/test_served_0104.py` (the pool writer on a fixed fake seat: four given drafts, their
+  verdicts, the pick, the seeds), `test_gates_0104.py` (each gate on planted drafts, refused and passed; the replay),
+  `test_sort_0104.py` (the sort on planted pools, one turn of each class; eight against four; a gate scored on its
+  kind and on the good drafts). All pass.
+- **Measured** (150 turns a pool, 40 conversations, 120 English and 30 French; Wilson 95% intervals; the counts agree
+  with Cowork's own `sort_0104.py` on every pool):
+
+  | Pool | Spoken good | A good draft among four | Failed turns: seat / gate / chooser | **G** | Safe line |
+  |---|---|---|---|---|---|
+  | talk_v3a (today's prompt) | 47 (31.3%) [24.5, 39.1] | 87 | 63 / 18 / 22 | 40/103 = **38.8%** [30.0, 48.5] | 3 |
+  | A | 89 (59.3%) [51.3, 66.9] | 123 | 27 / 11 / 23 | 34/61 = **55.7%** [43.3, 67.5] | 0 |
+  | A2 | 79 (52.7%) [44.7, 60.5] | 115 | 35 / 8 / 28 | 36/71 = **50.7%** [39.3, 62.0] | 1 |
+  | A, second seeds | 70 (46.7%) [38.9, 54.6] | 113 | 37 / 13 / 30 | 43/80 = **53.8%** [42.9, 64.3] | 4 |
+
+  - **The line on G: at least 50% on A and on A2** (and on A's second seeds), so as registered **the host's choice is
+    the first fix**. All three intervals reach below 50% (lowest 39.3%), so "between" is not ruled out: read with care.
+    talk_v3a, served today, has G 38.8%, between the lines.
+  - **English and French apart** (G): A 56.8% / 52.9%, A2 52.9% / 45.0%, A s1 57.9% / 43.5%, talk_v3a 40.0% / 34.8%.
+    French turns are spoken good less often on every pool (A 13 of 30, A2 10, A s1 7, talk_v3a 7).
+  - **Turn 1 against later turns** (G): A 41.2% / 61.4%, A2 35.3% / 55.6%, A s1 50.0% / 55.2%: the first turn fails
+    more often for want of any good draft.
+  - **By kind of turn** (the log has every kind): on every curve pool **about Cubby** is the worst kind (spoken good
+    16, 12, 14 of 49) and mostly the seat (19, 29, 25 of its 33, 37, 35 failed turns). **Thanks, praise and short
+    turns** fail mostly with a good draft there (A2: thanks 7 of 8, praise 10 of 11, short 6 of 7): the chooser.
+  - **Eight against four, on A:** a good draft on 127 turns with eight, 123 with four: **+2.7 points**, under the
+    10-point line, so no case for more drafts.
+  - **Each gate against the read** (refused share of the bad drafts of its kind; of the G drafts):
+
+    | Gate | talk_v3a | A | A2 | A s1 | Line (≥50%, ≤5%) |
+    |---|---|---|---|---|---|
+    | repeat ledger (S) | 28/28; 0/189 | 13/13; 0/351 | 10/10; 0/313 | 18/18; 0/291 | **passed** on all four |
+    | denial lookup (R) | 5/24; 0/189 | 35/48 (72.9%); 3/351 | 36/53 (67.9%); 1/313 | 29/53 (54.7%); 3/291 | **passed** on the curve's arms, not on talk_v3a |
+    | typed bindings (W) | 30/73; 1/189 | 16/61; 1/351 | 13/55; 2/313 | 10/63; 3/291 | **not passed** (16-41%) |
+
+    Today's record check (`CB_CUBBY_RECORD=1`) on the same R drafts refuses 8 of 24 (talk_v3a), 1 of 48 (A), 4 of 53
+    (A2), 2 of 53 (A s1): the denial lookup catches what it misses.
 - **Not verified here:**
-- **Found on the way:**
-- **Questions:**
+  - The repeat ledger and the read's S apply the same written rule, so its 100% measures that the rule is applied
+    the same way, not that the rule is right; S drafts are few (10-28 a pool).
+  - Eight drafts are the s0 and s1 pools on the same turn id; after turn 1 the two conversations go on from different
+    spoken replies, so turns 2-4 are not eight draws on one history.
+  - The sort's "gate" class takes today's checks' verdicts as drawn; a turn with a G draft refused is "gate" even
+    when another G draft passed (the order's "first class that holds").
+  - Typed bindings miss most W drafts. The gate reads only "my"/"your"/"I'm a" bound to the user's own words; I have
+    not read which W drafts it misses or why (the drafts are in the pools, the codes in Cowork's read).
+  - No new behaviour is served; nothing here was run on the brain's route.
+- **Found on the way:** 0103 is not built; its rule is written in `gates_0104.repeat` to 0103's text and can move to
+  `sheet_checks` with 0103. The blind sets were also played as served for 0079 (Cowork's read: A three kills, H four).
+- **Questions:** Which gates to order for serving: by the line, the repeat ledger (with 0103) and the denial lookup
+  (for the curve's arms; on talk_v3a the denials are few, 24 R drafts, and the lookup catches 5). And for the chooser,
+  which is the first fix by the line: what the chooser should score, an order of its own.
