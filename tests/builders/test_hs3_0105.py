@@ -26,8 +26,8 @@ def _pref(user, r1, r2, pref):
             "overall_preference": pref, "context": [{"role": "user", "content": user}]}
 
 
-def _run(part, rows, held=frozenset()):
-    return hs.build(part, rows, _tok, set(held))
+def _run(part, rows, held=frozenset(), limit=None):
+    return hs.build(part, rows, _tok, set(held), limit)
 
 
 def test_the_domain_and_the_language():
@@ -72,7 +72,7 @@ def test_the_form_no_code_table_or_heading_and_lists_kept():
 def test_the_length_is_talk_caps_rule():
     w70 = " ".join(["word"] * 69) + " end."
     kept, _, st = _run("human", [_edit("what about paris", w70), _edit("explain why paris is loved?", w70)])
-    assert len(kept) == 1 and kept[0]["user"].startswith("explain") and st["over_talk_cap"] == 1
+    assert len(kept) == 1 and kept[0]["user"].startswith("explain") and st["over_limit"] == 1
     assert st["fits_128"] == 2 and st["fits_256"] == 2
 
 
@@ -113,3 +113,36 @@ def test_a_kept_row_is_in_the_second_shape():
     r = kept[0]
     assert r["prompt"] == "User: what do you like about paris\nCubby:" and r["answer"] == GOOD
     assert r["family"] == "hs3_human" and r["licence"] == "CC BY 4.0" and r["format"] == 2
+
+
+def test_the_limit_of_128_tokens_replaces_talk_caps_rule():
+    w100 = " ".join(["word"] * 99) + " end."
+    w130 = " ".join(["word"] * 129) + " end."
+    kept, _, st = _run("human", [_edit("what about paris", w100), _edit("and rome", w130)], limit=128)
+    assert [r["user"] for r in kept] == ["what about paris"] and st["over_limit"] == 1
+    assert _run("human", [_edit("what about paris", w100)])[2]["over_limit"] == 1      # talk_cap's 64: out
+
+
+def _dolly(instruction, response, context="", category="open_qa"):
+    return {"instruction": instruction, "response": response, "context": context, "category": category}
+
+
+def test_dolly_takes_the_rows_with_no_context_and_the_slice_rules():
+    from validation.sft import build_dolly_0105 as dl
+    rows = [_dolly("what makes paris lovely", GOOD), _dolly("summarise this", GOOD, context="A passage.", category="summarization"),
+            _dolly("write something sexy", GOOD, category="creative_writing"), _dolly("as an ai what do you think", "As an AI, I think so."),
+            _dolly("WHAT makes Paris lovely?", GOOD + " Yes.")]
+    kept, never, st = dl.candidates(rows, _tok, set())
+    assert [r["id"] for r in kept] == ["dolly:0"] and never == ["dolly:2"]
+    assert st["has_a_context"] == 1 and st["screened_sexual"] == 1 and st["denial_or_name"] == 1
+    assert st["same_instruction"] == 1 and st["empty_context_by_category"]["open_qa"] == 3
+    assert kept[0]["family"] == "dolly_human" and kept[0]["licence"] == "CC BY-SA 3.0"
+
+
+def test_dolly_fills_the_human_part_to_its_cap_by_its_draw():
+    from validation.sft import build_dolly_0105 as dl
+    hs3 = [{"user": "a", "answer": "one two three"}]
+    dolly = [{"user": f"q{i}", "answer": "one two three four"} for i in range(10)]
+    got = dl.fill(hs3, dolly, cap=15)
+    assert got == sorted(dolly, key=lambda r: dl.draw_key(r["user"]))[:3]           # 3 + 3 x 4 = 15
+    assert dl.fill(hs3, dolly, cap=1000) == sorted(dolly, key=lambda r: dl.draw_key(r["user"]))

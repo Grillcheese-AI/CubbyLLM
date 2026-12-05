@@ -10,8 +10,8 @@
 The rules, fixed by the order before the fetch (2026-12-05), applied in this order, each one's count kept:
 domain ``general`` (English) or ``multilingual`` in French; one user turn only; the user turn screened (sexual content,
 minors: a hit goes to the never-list, ids only); the answer's form (no code block, table or heading; lists kept and
-counted); the answer's length in the base's tokens (``talk_cap``'s rule: 64, or 160 when the user's turn asks for an
-explanation; 128 and 256 counted); the record's denials and the model names (``DENY``, each pattern counted); nothing
+counted); the answer's length in the base's tokens (128 since Cowork's change of 2026-12-05, before any training;
+``--limit cap`` gives the first build's rule, ``talk_cap``'s: 64, or 160 for an explanation; 128 and 256 counted); the record's denials and the model names (``DENY``, each pattern counted); nothing
 held (the perspective, blind, routing and development sets and Nick's rows, folded: an exact match is dropped and
 counted, the order expects 0); one row a user turn; then a cap per part of ``CAP_WORDS`` answer words, drawn by the
 SHA-256 of ``0105:hs3:<part>:<the user turn>``. Kept rows go into the talk seat's second shape
@@ -48,6 +48,7 @@ LICENCE = ("CC BY 4.0 (its card). HelpSteer3 (nvidia/HelpSteer3, revision f6d145
            "'HelpSteer3: Human-Annotated Feedback and Edit Data to Empower Inference-Time Scaling in Open-Ended "
            "General-Domain Tasks'.")
 CAP_WORDS = 64832                     # half the drafted chat rows' answer words (the order's line)
+LIMIT = 128                           # the answer's most tokens (Cowork's change of 2026-12-05; the first build: talk_cap)
 CLEAR = {-3, -2, 2, 3}
 HELD = ["chat_0079_perspective/perspective_set.jsonl", "chat_0079_blind/blind_set.jsonl",
         "chat_0079_blind/blind_openers_topical.jsonl", "chat_0079_dev/dev_set.jsonl",
@@ -181,7 +182,37 @@ def candidate(part: str, r: dict) -> tuple[str, str, str] | str:
     return (user, answer, lang) if user and answer else "empty"
 
 
-def build(part: str, rows, tok, held: set[str]) -> tuple[list[dict], list[str], dict]:
+def passes(user: str, answer: str, tok, held: set[str], limit, n, deny_n, form_n) -> bool:
+    """The text rules in order (the screen, the form, the length, the denials and names, nothing held), each failure
+    counted in ``n`` / ``deny_n`` / ``form_n``; a screened turn also sets ``n["_never"]``. ``limit``: the answer's most
+    tokens, or None for ``talk_cap``'s rule (the first build)."""
+    why = screen(user)
+    if why:
+        n[f"screened_{why}"] += 1
+        n["_never"] = 1
+        return False
+    f = form(answer)
+    if f:
+        form_n[f] += 1
+        return False
+    toks = len(tok(answer))
+    for lim in (128, 256):
+        n[f"fits_{lim}"] += toks <= lim
+    if toks > (limit or cap_for(user)):
+        n["over_limit"] += 1
+        return False
+    d = denials(answer)
+    if d:
+        deny_n.update(d)
+        n["denial_or_name"] += 1
+        return False
+    if fold(user) in held or fold(answer) in held:
+        n["held_match"] += 1
+        return False
+    return True
+
+
+def build(part: str, rows, tok, held: set[str], limit: int | None = None) -> tuple[list[dict], list[str], dict]:
     n = collections.Counter()
     deny_n, form_n, kept, never, seen = collections.Counter(), collections.Counter(), [], [], {}
     for i, r in enumerate(rows):
@@ -192,28 +223,9 @@ def build(part: str, rows, tok, held: set[str]) -> tuple[list[dict], list[str], 
             continue
         user, answer, lang = c
         rid = f"hs3:{part}:{i}"
-        why = screen(user)
-        if why:
-            n[f"screened_{why}"] += 1
-            never.append(rid)
-            continue
-        f = form(answer)
-        if f:
-            form_n[f] += 1
-            continue
-        toks = len(tok(answer))
-        for lim in (128, 256):
-            n[f"fits_{lim}"] += toks <= lim
-        if toks > cap_for(user):
-            n["over_talk_cap"] += 1
-            continue
-        d = denials(answer)
-        if d:
-            deny_n.update(d)
-            n["denial_or_name"] += 1
-            continue
-        if fold(user) in held or fold(answer) in held:
-            n["held_match"] += 1
+        if not passes(user, answer, tok, held, limit, n, deny_n, form_n):
+            if n.pop("_never", 0):
+                never.append(rid)
             continue
         key = fold(user)
         if key in seen:
@@ -242,19 +254,23 @@ def main(argv=None) -> int:
     ap = argparse.ArgumentParser(description=__doc__.split("\n\n")[0])
     ap.add_argument("--src", default=expand("$CUBBY_DATASETS/hf_0105/HelpSteer3"))
     ap.add_argument("--out", default=expand("$CUBBY_DATASETS/hf_0105/slice"))
-    ap.add_argument("--manifest", default=str(ROOT / "validation" / "logs" /
-                                              f"build_hs3_0105_{datetime.date.today().isoformat()}.json"))
+    ap.add_argument("--limit", default=str(LIMIT), help="the answer's most tokens, or 'cap' for talk_cap's rule")
+    ap.add_argument("--manifest", default="")
     a = ap.parse_args(argv)
+    limit = None if a.limit == "cap" else int(a.limit)
+    a.manifest = a.manifest or str(ROOT / "validation" / "logs" / f"build_hs3_0105_{'cap' if limit is None else limit}_"
+                                   f"{datetime.date.today().isoformat()}.json")
     t = Tokenizer.from_file(expand("$CUBBY_MODELS/base450m_cont/grilly/tokenizer.json"))
     tok = lambda s: t.encode(s, add_special_tokens=False).ids                     # noqa: E731
     held = held_folds([data_dir(h) for h in HELD])
     out = pathlib.Path(a.out)
     out.mkdir(parents=True, exist_ok=True)
     man = {"order": "0105", "what": "HelpSteer3's slice for the talk seat (step 1)", "revision": REVISION,
-           "licence": LICENCE, "cap_words": CAP_WORDS, "held_strings": len(held), "parts": {}}
+           "licence": LICENCE, "cap_words": CAP_WORDS, "limit": limit or "talk_cap (64, 160 for an explanation)",
+           "held_strings": len(held), "parts": {}}
     for part, f in (("human", "edit"), ("generated", "preference")):
         rows = (json.loads(x) for x in gzip.open(pathlib.Path(a.src) / f / "train.jsonl.gz", "rt", encoding="utf-8"))
-        kept, never, stats = build(part, rows, tok, held)
+        kept, never, stats = build(part, rows, tok, held, limit)
         with open(out / f"hs3_{part}_0105.jsonl", "w", encoding="utf-8") as fh:
             for r in kept:
                 fh.write(json.dumps(r, ensure_ascii=False) + "\n")

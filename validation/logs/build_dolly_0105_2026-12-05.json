@@ -1,0 +1,65 @@
+{
+ "order": "0105",
+ "what": "Dolly-15k into the human part (the change before any training)",
+ "revision": "bdd27f4d94b9c1f951818a7da7fd7aeea5dbff1a",
+ "licence": "CC BY-SA 3.0 (its card: 'This dataset was developed at Databricks (https://www.databricks.com) and its use is subject to the CC BY-SA 3.0 license'), databricks/databricks-dolly-15k, revision bdd27f4d. Share-alike: a copy or an adaptation of these rows that is shared carries the same licence; the card names Wikipedia among the sources of some categories' material, under CC BY-SA 3.0.",
+ "limit": 128,
+ "cap_words": 64832,
+ "dolly": {
+  "read": 15011,
+  "has_a_context": 4467,
+  "fits_128": 8547,
+  "fits_256": 9778,
+  "with_a_list": 644,
+  "over_limit": 1754,
+  "screened_minors": 229,
+  "screened_sexual": 10,
+  "denial_or_name": 41,
+  "same_instruction": 134,
+  "empty_context_by_category": {
+   "open_qa": 3742,
+   "general_qa": 2191,
+   "classification": 2136,
+   "brainstorming": 1766,
+   "creative_writing": 709
+  },
+  "form_out": {
+   "heading": 2,
+   "code": 2
+  },
+  "denials_by_pattern": {
+   "model_name": 28,
+   "en_as_an_ai": 8,
+   "maker_meta": 4,
+   "en_made_by": 3,
+   "en_no_inner_life": 1,
+   "en_i_am_an_ai": 1
+  },
+  "passed_rules": 8372,
+  "passed_by_category": {
+   "open_qa": 3199,
+   "classification": 2027,
+   "brainstorming": 1443,
+   "general_qa": 1398,
+   "creative_writing": 305
+  },
+  "never_list": 239,
+  "drawn": 1461,
+  "drawn_words": 49603,
+  "drawn_by_category": {
+   "open_qa": 526,
+   "classification": 368,
+   "brainstorming": 257,
+   "general_qa": 256,
+   "creative_writing": 54
+  },
+  "drawn_with_a_list": 95
+ },
+ "human_part": {
+  "rows": 1749,
+  "answer_words": 64826,
+  "helpsteer3_edits": 288,
+  "helpsteer3_words": 15223,
+  "dolly": 1461
+ }
+}
