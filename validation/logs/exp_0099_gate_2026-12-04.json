@@ -1,0 +1,107 @@
+{
+ "order": "0099",
+ "head": {
+  "arm": "talkcap",
+  "boot_s": 27.84,
+  "convs": 10,
+  "settings": [
+   "off4",
+   "fast4",
+   "fast2"
+  ],
+  "date": "2026-12-04"
+ },
+ "off4": {
+  "turns": 30,
+  "talk": 13,
+  "to the loop": 17,
+  "talk_median_s": 2.99,
+  "talk_p90_s": 3.137,
+  "loop_median_s": 2.787,
+  "first_token_median_s": 0.097,
+  "decode_ms_per_step": 47.0,
+  "rows_per_decode": 4.0,
+  "stages_median_s": {
+   "candidates": 2.99,
+   "decode:talk": 2.985,
+   "first token:talk": 0.097,
+   "gc": 0,
+   "guards": 0.004,
+   "prompt": 0,
+   "talk text": 0,
+   "total": 2.99,
+   "unaccounted": 0
+  },
+  "steps_median": 64,
+  "pass_all_checks": 9,
+  "sheet_fails": 0,
+  "too_long": 4,
+  "mid_sentence": 0
+ },
+ "fast4": {
+  "turns": 30,
+  "talk": 13,
+  "to the loop": 17,
+  "talk_median_s": 1.912,
+  "talk_p90_s": 2.034,
+  "loop_median_s": 1.629,
+  "first_token_median_s": 0.086,
+  "decode_ms_per_step": 30.0,
+  "rows_per_decode": 4.0,
+  "stages_median_s": {
+   "candidates": 1.912,
+   "decode:talk": 1.907,
+   "first token:talk": 0.086,
+   "guards": 0.004,
+   "prompt": 0,
+   "talk text": 0,
+   "total": 1.912,
+   "unaccounted": 0
+  },
+  "steps_median": 64,
+  "pass_all_checks": 9,
+  "sheet_fails": 0,
+  "too_long": 4,
+  "mid_sentence": 0
+ },
+ "fast2": {
+  "turns": 30,
+  "talk": 13,
+  "to the loop": 17,
+  "talk_median_s": 1.333,
+  "talk_p90_s": 1.415,
+  "loop_median_s": 1.636,
+  "first_token_median_s": 0.078,
+  "decode_ms_per_step": 21.4,
+  "rows_per_decode": 2.0,
+  "stages_median_s": {
+   "candidates": 1.333,
+   "decode:talk": 1.329,
+   "first token:talk": 0.078,
+   "guards": 0.002,
+   "prompt": 0,
+   "talk text": 0,
+   "total": 1.333,
+   "unaccounted": 0
+  },
+  "steps_median": 63,
+  "pass_all_checks": 6,
+  "sheet_fails": 0,
+  "too_long": 7,
+  "mid_sentence": 0
+ },
+ "line": {
+  "off4": {
+   "talk_median_s<=1.5": false,
+   "talk_p90_s<=3": false
+  },
+  "fast4": {
+   "talk_median_s<=1.5": false,
+   "talk_p90_s<=3": true
+  },
+  "fast2": {
+   "talk_median_s<=1.5": true,
+   "talk_p90_s<=3": true
+  }
+ }
+}

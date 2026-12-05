@@ -1,0 +1,44 @@
+{
+ "order": "0099",
+ "date": "2026-12-04",
+ "convs": 10,
+ "gen3_asked": 33,
+ "prompts_by_set": {
+  "talk|0092 held conversations": 13,
+  "programs|0092 held conversations": 17,
+  "programs|0083 gen-3 held questions": 13
+ },
+ "by": {
+  "talk|1": {
+   "prompts": 13,
+   "steps": 857,
+   "differing": 0,
+   "per_1000": 0.0,
+   "diffs": []
+  },
+  "talk|4": {
+   "prompts": 13,
+   "steps": 3428,
+   "differing": 0,
+   "per_1000": 0.0,
+   "diffs": []
+  },
+  "programs|1": {
+   "prompts": 30,
+   "steps": 2757,
+   "differing": 0,
+   "per_1000": 0.0,
+   "diffs": []
+  },
+  "programs|4": {
+   "prompts": 30,
+   "steps": 11028,
+   "differing": 0,
+   "per_1000": 0.0,
+   "diffs": []
+  }
+ },
+ "steps": 18070,
+ "differing": 0,
+ "passes": true
+}

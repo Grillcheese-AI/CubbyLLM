@@ -1,5 +1,5 @@
 # 0099 — A faster decode step in grilly2: where a token's 31 ms go, then the part that is not arithmetic
-status: in progress (Code B, 2026-12-04; Part A reported below, waiting for Cowork's read before B and C)
+status: review (Code B, 2026-12-04; Parts B and C built and read; the gate is between the gate and the kill line)
 written: 2026-12-04 by Cowork (Nick: "yes" to writing it) · approved: 2026-12-04 by Nick ("speed work") · hypothesis: none (an engineering order)
 
 ## Why
@@ -181,3 +181,105 @@ about 6 us a dispatch) + card (20 ms at 1 row).
   ordered.
 - **Questions:** which of the three Part B candidates to build. Whether the LoRA fusion is in scope: it changes no
   number in principle, but the summation order would change.
+
+### Parts B and C: the three options and `CB_FAST_DECODE` (2026-12-04, Code B)
+
+All on grilly2's branch `agent-b/0099-step-profile` (grilly2-b), each off by default, generic, documented in its
+`docs/decode.md`; CubbyLLM's `CB_FAST_DECODE` turns the three on.
+
+1. **The linears' kernel by rows and shape** (`95e97b0`, `grilly._C.gemv_by_shape`). The rule follows the step,
+   not a benchmark. In isolation gemv beats the tiled kernel at 4 rows on every shape of the model, even with the
+   weights out of the card's cache. Inside the step the same launches ran 2-3x slower and lost, and gemv up to 4
+   rows everywhere made the step slower (34.9 to 38.4 ms of card time). The cause is not known.
+   - The rule: never gemv below 512 inputs (a LoRA's B); up to 8 rows below 512 outputs (a LoRA's A); up to 4 rows
+     from 65,536 outputs (the head); 2 rows otherwise.
+   - My estimate of 33 ms at 4 rows for this option alone was wrong: it gives 40.1 (below).
+2. **The host's recording off the card's path: replay** (`ce96d22`, `generate(..., graph_steps=True)`). The
+   one-token step is recorded on its second call and replayed after. **Why replay, the simpler of the two:** it
+   already existed in grilly2 (`grilly.graphed`) and is bit-exact, and it cuts the host's own cost (about 2 us a
+   command against 6). A submit that does not wait would need several batches in flight in the shim, each with its
+   own pools, staging and deferred releases.
+   - For it, the Cubby step keeps its position on the card as well (the ring slot, the rotary row and the context
+     mean come from it), so no host value is frozen into the recording: the logits are bit-identical step by step.
+   - Refused: memory layers (their aging is decided on the host) and padded batches. The shortlist's greedy one-row
+     path has its own loop and does not replay.
+3. **The adapter's dispatches, fused** (`cdc8cf3`, `grilly.infer.lora.fused_lora`; the op `linear_lora`). The
+   base product and the low-rank term are one launch: the kernel `linear` would take, with B's dot, the scale and
+   the add in its epilogue. With A, a LoRA layer is 2 launches instead of 5.
+   - **The summation order:** the epilogue rounds as the unfused layer does (B's dot serially from zero, then the
+     scale, then the add, with no fused multiply-add). So it is bit-identical to the unfused layer under option
+     1's rule, and within a dot product's error otherwise. The token test decides, below.
+   - Merging the adapter into the weights stays out (a note for Nick, as ordered).
+4. **Found and fixed on the way:** the replay held the card's memory (grilly2-b `3f3dbdc`). `grilly.graphed`'s
+   wrapper counted on its own attributes, so its closure named itself. Every finished decode's wrapper, its
+   recordings and its cache lived until Python's cycle collector ran: 3.6 to 6.7 GB over 500 decodes. It is now a
+   callable object; the tests check that it is freed with the collector off.
+5. **Part C** (`e569892`): `CB_FAST_DECODE=1` sets the three around each `grilly_seats.generate` and puts them back
+   after, also when it raises (they are grilly-wide switches). A grilly without them is refused by name. Off: the
+   call is the one before, word for word. Not in the served preset: Nick's call.
+
+**The acceptance, read:**
+
+- **Unchanged when off:** every option is a branch taken only when asked; the off path's code is unchanged.
+  grilly2's suite (its generate tests at batch 1, padded batch 4, greedy and seeded) passes: 1,253 passed, 13
+  skipped. CubbyLLM's off test pins the call word for word (`tests/ops/test_grilly_seats_fast.py`).
+- **The same tokens when on:** 18,070 greedy steps compared, **0 differing**, at 1 and 4 rows, flag off against on
+  (`validation/logs/exp_0099_tokens_2026-12-04.json`).
+  - Talk: the 13 talk prompts of 0092's 10 held conversations.
+  - Programs: 30 prompts. The conversations give 17 distinct ones; the other 13 are the first distinct programs
+    prompts from asking 0083's gen-3 held questions (`exp_0083_repeat.gen3_rows`, seed 7, in that order) on the
+    same boot. That took 33 questions.
+  - grilly2's test models: bit-identical logits and tokens (`test_cubby_graph.py`, `test_lora_fused.py`).
+  - The memory fix came after this run. It changes when objects are freed, not one number.
+- **The speed** (the talk adapter, 64 new tokens, the median of 20 decodes alternating arm by arm, Code A paused, the
+  card alone; `validation/logs/exp_0099_options_2026-12-04.json`), a step in ms:
+
+  | | off | kernel (1) | replay (2) | fused (3) | all (`CB_FAST_DECODE`) |
+  |---|---|---|---|---|---|
+  | 1 row | 31.1 | 29.7 | 21.2 | 25.2 | **18.4** |
+  | 4 rows | 45.1 | 40.1 | 35.1 | 40.4 | **28.6** |
+
+  - **Gate (23 ms at 4 rows): not met. Kill line (36 ms): cleared.** Between the two: the options keep the tokens
+    and may be turned on.
+  - What bounds the step now: the card's own time at 4 rows (about 30 ms profiled with option 1, before 3), which
+    replay does not shorten. The rest of the way is the linears at 4 rows inside the step (option 1's unknown) or
+    fewer rows.
+- **0092's talk gate again** (`CB_TALK_CHECKED`, `CB_TALK_CAP`; the same 10 held conversations, 13 talk turns;
+  `validation/logs/exp_0099_gate_2026-12-04.json`; 2 drafts set in the script, the served code unchanged):
+
+  | | talk median | talk p90 | first token | step | pass all checks |
+  |---|---|---|---|---|---|
+  | 4 drafts, off | 2.99 s | 3.14 s | 97 ms | 47.0 ms | 9 of 13 |
+  | 4 drafts, `CB_FAST_DECODE` | 1.91 s | 2.03 s | 86 ms | 30.0 ms | 9 of 13 |
+  | 2 drafts, `CB_FAST_DECODE` | **1.33 s** | **1.42 s** | 78 ms | 21.4 ms | 6 of 13 (too long 4 to 7) |
+
+  - **Line (1.5 s median, 3 s p90):** 4 drafts with the flag meet the p90 and not the median; 2 drafts meet both,
+    at 3 fewer passes through the checks. Which is Nick's call, as the order says.
+  - **The programs seat:** the turns that went to the loop (17) took 2.79 s at the median off and 1.63 s on. Its
+    time a token on its own was not measured apart from this.
+- **Memory:** flat at 2,821 MB over 500 decodes with the flag on, the same as off
+  (`validation/logs/exp_0099_memory_2026-12-04.json`, after `3f3dbdc`).
+- **The suites:** grilly2: 1,253 passed, 13 skipped. CubbyLLM: 2,450 passed, 52 skipped, 1 failed that is not this
+  order (`test_chat_driver_0079` needs the `anthropic` package, which this venv does not have).
+
+- **Commits:**
+  - grilly2-b: `95e97b0`, `6897132`, `ce96d22`, `cdc8cf3`, `3f3dbdc` (branch `agent-b/0099-step-profile`).
+  - CubbyLLM: `e569892` (Part C and the scripts), `bb514ab` and `ab916fb` (the token test), `15db538` (memory, the
+    gate script), `459e6e9` (the timing and the gate).
+- **Files:**
+  - grilly2: `crates/grilly-torch/src/{kernels,lora,lib}.rs`, `crates/grilly-core/shaders/g2-{gemv,linear}-lora.glsl`,
+    `crates/grilly-py/src/{lib,ops}.rs`, `python/grilly/{_graph.py,infer/generation.py,infer/lora.py,infer/models/cubby.py}`,
+    `docs/decode.md`, and their tests.
+  - CubbyLLM: `cubbyllm/ops/grilly_seats.py`, `tests/ops/test_grilly_seats_fast.py`,
+    `validation/exp_0099_{options,tokens,memory,gate}.py`.
+- **Not verified here:**
+  - Another card or driver.
+  - The shortlist's one-row path with a route index (`base450m_cont/grilly` has none).
+  - Why a 4-row gemv runs 2-3x slower inside the step than alone.
+  - The gate's rows file names its arm `talkcap` (0092's loop writes it); the rows are this order's.
+- **For Nick:**
+  - Whether `CB_FAST_DECODE` goes in the served preset. It needs grilly2's branch merged first: the shared grilly2
+    checkout has none of the options, and the flag refuses it by name.
+  - Whether to serve 2 drafts.
+  - The grilly2 branch, for review.
+
