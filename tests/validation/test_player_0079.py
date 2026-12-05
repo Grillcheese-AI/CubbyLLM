@@ -67,3 +67,15 @@ def test_perspective_read_counts():
     assert n["read"] == 2 and n["not played"] == 1 and n["rule refuses"] == 1 and n["rule refuses (about_cubby)"] == 1
     assert n["replies with an emoji"] == 1
     assert [c["id"] for c in cowork] == ["p1"] and cowork[0]["perspective"]
+
+
+def test_today_prompt_has_no_new_lines(monkeypatch):
+    for k, v in P.FLAGS.items():
+        monkeypatch.setenv(k, v)
+    for k in P.TODAY_OFF:
+        monkeypatch.delenv(k, raising=False)
+    f = Fake()
+    got = P.play(f, {"id": "x2", "lang": "en", "users": ["hi", "thanks"]}, lambda t, k: {"route": "chat", "facts": []},
+                 today=True)
+    assert [x["reply"] for x in got["turns"]] == ["reply 1", "reply 2"] and got["turns"][0]["head"] == ""
+    assert not any("Mood:" in p or "They seem:" in p for p in f.prompts) and "reply 1" in f.prompts[1]

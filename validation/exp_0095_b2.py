@@ -83,8 +83,9 @@ def judge(item: dict, scores: dict) -> dict:
             "margin": round(tot[0] - max(tot[1:]), 3)}
 
 
-def load(arm: str):
-    """The 450M on grilly2 (the export the preset serves), with the talk adapter's pair copied in for ``talk``."""
+def load(arm: str, adapter: str | None = None):
+    """The 450M on grilly2 (the export the preset serves), with the talk adapter's pair copied in for ``talk``
+    (the served talk_v3a, or ``adapter``: another talk adapter's dir, e.g. a curve arm's)."""
     from safetensors.numpy import load_file
     from tokenizers import Tokenizer
     from cubbyllm.local_paths import expand
@@ -94,7 +95,7 @@ def load(arm: str):
     g = ops.grilly()
     from grilly.nn import functional as GF
     if arm == "talk":
-        d = pathlib.Path(expand("$CUBBY_MODELS/base450m_cont/talk_v3a"))
+        d = pathlib.Path(adapter or expand("$CUBBY_MODELS/base450m_cont/talk_v3a"))
         meta = json.loads((d / "talk_lora.json").read_text(encoding="utf-8"))
         wrapped = ops.wrap_lora(model, meta["rank"], meta["alpha"], meta["targets"])
         t = load_file(str(d / "talk_lora.safetensors"))
@@ -165,7 +166,8 @@ def run(a) -> None:
         logprobs, encode, sep, dev, meta = load_hf(a.repo, a.revision)
         arm = a.label
     else:
-        logprobs, encode, sep, dev = load_lfm() if a.arm == "lfm" else load(a.arm)
+        logprobs, encode, sep, dev = load_lfm() if a.arm == "lfm" else load(a.arm, a.adapter)
+        arm = a.label or arm
     load_s = time.perf_counter() - t
     sents = [s for it in items for s in it["sentences"]]
     if a.first:                                          # a timing only: no rows written
@@ -200,7 +202,8 @@ def main() -> None:
     ap.add_argument("--arm", choices=["base", "talk", "lfm", "hf"], default="base")
     ap.add_argument("--repo", help="hf: the Hugging Face repository")
     ap.add_argument("--revision", help="hf: the commit (as fetched)")
-    ap.add_argument("--label", help="hf: the rows' name, e.g. pythia410m_step4000")
+    ap.add_argument("--label", help="hf: the rows' name, e.g. pythia410m_step4000; talk with --adapter: its name")
+    ap.add_argument("--adapter", help="talk: another talk adapter's dir (default the served talk_v3a)")
     ap.add_argument("--first", type=int, default=0, help="time the first N sentences only; write nothing")
     ap.add_argument("--per-phenomenon", type=int, default=0, help="BLiMP: N pairs a phenomenon (seed 95)")
     ap.add_argument("--batch", type=int, default=16)
@@ -212,6 +215,8 @@ def main() -> None:
         ap.error("--run or --report")
     if a.arm == "hf" and not (a.repo and a.revision and a.label):
         ap.error("--arm hf needs --repo, --revision and --label")
+    if a.adapter and not (a.arm == "talk" and a.label):
+        ap.error("--adapter goes with --arm talk and a --label")
     run(a)
 
 

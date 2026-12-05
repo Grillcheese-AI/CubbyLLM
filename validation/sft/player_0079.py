@@ -79,9 +79,10 @@ def cached_ask(cache: pathlib.Path | None):
     return S
 
 
-def play(emitter, conv: dict, resolve, max_new_tokens: int = 120) -> dict:
+def play(emitter, conv: dict, resolve, max_new_tokens: int = 120, today: bool = False) -> dict:
     """One conversation through the seat: -> {id, lang, turns: [{user, mood, shade, seems, facts, facts_before,
-    route, head, reply}]} (`head`: the context lines above the conversation, as the seat saw them)."""
+    route, head, reply}]} (`head`: the context lines above the conversation, as the seat saw them). ``today``: the
+    context the host makes today (`ChatState.talk_context`, the curve's talk flags off): talk_v3a's floor."""
     from cubbyllm.affect.perception import ModelAppraiser
     from cubbyllm.emit import talk_format
     from cubbyllm.reasoning import ask_commands
@@ -105,8 +106,10 @@ def play(emitter, conv: dict, resolve, max_new_tokens: int = 120) -> dict:
         before = say_all(facts_before(done, got["facts"]), "1")
         ctx = {"mood": m["mood"], "shade": m["shade"], "seems": m["seems"], "facts": say_all(got["facts"], "1"),
                "facts_before": before, "turns": turns + [("user", text)]}
+        if today:                                        # the floor: the prompt served today, no new lines
+            ctx = c.talk_context(text, conv["lang"])
         reply = emitter.emit("", max_new_tokens=max_new_tokens, context=ctx)
-        head = talk_format.render("", ctx).split("User: ", 1)[0].strip()
+        head = ("" if today else talk_format.render("", ctx).split("User: ", 1)[0].strip())
         done.append({"user": text, "mood": m["mood"], "shade": m["shade"], "seems": m["seems"], "facts": got["facts"],
                      "facts_before": before, "route": got["route"], "head": head, "reply": reply})
         c.history.append({"user": text, "reply": reply})
@@ -122,8 +125,13 @@ def seat(adapter: str):
     return Cubby450mTalk(Cubby450mTrunk(export, os.path.join(export, "tokenizer.json"), {"talk": adapter}))
 
 
+TODAY_OFF = ("CB_TALK_FORMAT", "CB_TALK_MOOD", "CB_OPINION_FACTS")    # --prompt today: the talk shape served now
+
+
 def cmd_play(a) -> int:
     os.environ.update(FLAGS)
+    for k in (TODAY_OFF if a.prompt == "today" else ()):
+        os.environ.pop(k, None)
     from cubbyllm.local_paths import data_dir
     items = pathlib.Path(a.items or data_dir(SETS[a.set]))
     convs = conversations(a.set, items)[: a.first or None]
@@ -137,8 +145,9 @@ def cmd_play(a) -> int:
     for conv in convs:
         if conv["id"] in have:
             continue
-        rec = play(emitter, conv, lambda text, kept: S.resolve(text, host, kept))
-        rec.update(adapter=os.path.basename(os.path.normpath(a.adapter)), set=a.set, date=datetime.date.today().isoformat())
+        rec = play(emitter, conv, lambda text, kept: S.resolve(text, host, kept), today=a.prompt == "today")
+        rec.update(adapter=os.path.basename(os.path.normpath(a.adapter)), set=a.set, prompt=a.prompt,
+                   date=datetime.date.today().isoformat())
         with open(out, "a", encoding="utf-8") as f:
             f.write(json.dumps(rec, ensure_ascii=False) + "\n")
         n += 1
@@ -206,6 +215,8 @@ def main(argv=None) -> int:
     p.add_argument("--host", default="", help="the server with --ask (default CUBBY_HOST); the audit token as usual")
     p.add_argument("--ask-cache", default="")
     p.add_argument("--first", type=int, default=0, help="the first N conversations only (a timing)")
+    p.add_argument("--prompt", choices=["rows", "today"], default="rows",
+                   help="rows: the curve's prompt (default); today: the one served now (talk_v3a's floor)")
     r = sub.add_parser("read")
     r.add_argument("--transcripts", required=True)
     r.add_argument("--items", default="")
