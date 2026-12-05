@@ -147,7 +147,7 @@ def play(emitter, conv: dict, resolve, seed: int = 0) -> dict:
 
 def main(argv=None) -> int:
     ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
-    ap.add_argument("--set", choices=sorted(SETS), required=True)
+    ap.add_argument("--set", choices=sorted(SETS), default="dev")
     ap.add_argument("--adapter", required=True)
     ap.add_argument("--out", required=True, help="the pools (off the repo); a run resumes on it")
     ap.add_argument("--seed", type=int, default=0, help="0: the first pool; 1: the second pool of other seeds")
@@ -156,10 +156,17 @@ def main(argv=None) -> int:
     ap.add_argument("--host", default="")
     ap.add_argument("--ask-cache", default="")
     ap.add_argument("--first", type=int, default=0)
+    ap.add_argument("--dump-contexts", action="store_true",
+                    help="order 0105 step 2.1: replay --pool without drafting, write each turn's exact prompt")
+    ap.add_argument("--pool", default="", help="with --dump-contexts: the pool to replay")
+    ap.add_argument("--log", default="", help="with --dump-contexts: the counts (no text)")
     a = ap.parse_args(argv)
     os.environ.update(flags(a.prompt))
     for k in (P.TODAY_OFF if a.prompt == "today" else ()):
         os.environ.pop(k, None)
+    if a.dump_contexts:
+        from validation.sft import dump_0105
+        return dump_0105.run(a, P.seat(a.adapter))
     from cubbyllm.local_paths import data_dir
     convs = conversations(a.set, pathlib.Path(a.items or data_dir(SETS[a.set])))[: a.first or None]
     out = pathlib.Path(a.out)
