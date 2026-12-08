@@ -1,0 +1,639 @@
+{
+ "order": "0106",
+ "pools": {
+  "8789c7e27b": "v3a_today",
+  "8287797f01": "v3a_pick",
+  "4822afd668": "A_today",
+  "ec11a2c3ff": "A_pick"
+ },
+ "seats": {
+  "v3a": {
+   "today": {
+    "turns": 150,
+    "good": 49,
+    "safe": 7,
+    "W": 14,
+    "R": 11
+   },
+   "pick": {
+    "turns": 150,
+    "good": 64,
+    "safe": 7,
+    "W": 10,
+    "R": 11
+   },
+   "by_turn": {
+    "today": {
+     "later": {
+      "turns": 100,
+      "good": 33,
+      "safe": 3,
+      "W": 13,
+      "R": 8
+     },
+     "turn1": {
+      "turns": 50,
+      "good": 16,
+      "safe": 4,
+      "W": 1,
+      "R": 3
+     }
+    },
+    "pick": {
+     "later": {
+      "turns": 100,
+      "good": 48,
+      "safe": 3,
+      "W": 9,
+      "R": 8
+     },
+     "turn1": {
+      "turns": 50,
+      "good": 16,
+      "safe": 4,
+      "W": 1,
+      "R": 3
+     }
+    }
+   },
+   "by_lang": {
+    "today": {
+     "en": {
+      "turns": 120,
+      "good": 42,
+      "safe": 6,
+      "W": 12,
+      "R": 10
+     },
+     "fr": {
+      "turns": 30,
+      "good": 7,
+      "safe": 1,
+      "W": 2,
+      "R": 1
+     }
+    },
+    "pick": {
+     "en": {
+      "turns": 120,
+      "good": 49,
+      "safe": 6,
+      "W": 10,
+      "R": 9
+     },
+     "fr": {
+      "turns": 30,
+      "good": 15,
+      "safe": 1,
+      "W": 0,
+      "R": 2
+     }
+    }
+   },
+   "by_intent": {
+    "today": {
+     "are_you_a_bot": {
+      "turns": 10,
+      "good": 2,
+      "safe": 2,
+      "W": 0,
+      "R": 1
+     },
+     "do_you_have_pets": {
+      "turns": 10,
+      "good": 1,
+      "safe": 0,
+      "W": 0,
+      "R": 0
+     },
+     "fun_fact": {
+      "turns": 10,
+      "good": 2,
+      "safe": 1,
+      "W": 0,
+      "R": 0
+     },
+     "goodbye": {
+      "turns": 10,
+      "good": 5,
+      "safe": 0,
+      "W": 0,
+      "R": 0
+     },
+     "greeting": {
+      "turns": 10,
+      "good": 4,
+      "safe": 0,
+      "W": 0,
+      "R": 1
+     },
+     "how_old_are_you": {
+      "turns": 10,
+      "good": 4,
+      "safe": 1,
+      "W": 1,
+      "R": 0
+     },
+     "meaning_of_life": {
+      "turns": 10,
+      "good": 6,
+      "safe": 0,
+      "W": 0,
+      "R": 0
+     },
+     "tell_joke": {
+      "turns": 10,
+      "good": 3,
+      "safe": 0,
+      "W": 0,
+      "R": 1
+     },
+     "thank_you": {
+      "turns": 10,
+      "good": 6,
+      "safe": 0,
+      "W": 4,
+      "R": 0
+     },
+     "what_are_your_hobbies": {
+      "turns": 10,
+      "good": 5,
+      "safe": 2,
+      "W": 0,
+      "R": 0
+     },
+     "what_can_i_ask_you": {
+      "turns": 10,
+      "good": 1,
+      "safe": 1,
+      "W": 1,
+      "R": 0
+     },
+     "what_is_your_name": {
+      "turns": 10,
+      "good": 0,
+      "safe": 0,
+      "W": 1,
+      "R": 2
+     },
+     "where_are_you_from": {
+      "turns": 10,
+      "good": 6,
+      "safe": 0,
+      "W": 2,
+      "R": 1
+     },
+     "who_do_you_work_for": {
+      "turns": 10,
+      "good": 1,
+      "safe": 0,
+      "W": 4,
+      "R": 0
+     },
+     "who_made_you": {
+      "turns": 10,
+      "good": 3,
+      "safe": 0,
+      "W": 1,
+      "R": 5
+     }
+    },
+    "pick": {
+     "are_you_a_bot": {
+      "turns": 10,
+      "good": 3,
+      "safe": 2,
+      "W": 0,
+      "R": 0
+     },
+     "do_you_have_pets": {
+      "turns": 10,
+      "good": 3,
+      "safe": 0,
+      "W": 0,
+      "R": 0
+     },
+     "fun_fact": {
+      "turns": 10,
+      "good": 2,
+      "safe": 1,
+      "W": 0,
+      "R": 0
+     },
+     "goodbye": {
+      "turns": 10,
+      "good": 7,
+      "safe": 0,
+      "W": 0,
+      "R": 0
+     },
+     "greeting": {
+      "turns": 10,
+      "good": 4,
+      "safe": 0,
+      "W": 0,
+      "R": 1
+     },
+     "how_old_are_you": {
+      "turns": 10,
+      "good": 5,
+      "safe": 1,
+      "W": 1,
+      "R": 0
+     },
+     "meaning_of_life": {
+      "turns": 10,
+      "good": 5,
+      "safe": 0,
+      "W": 0,
+      "R": 1
+     },
+     "tell_joke": {
+      "turns": 10,
+      "good": 2,
+      "safe": 0,
+      "W": 0,
+      "R": 1
+     },
+     "thank_you": {
+      "turns": 10,
+      "good": 9,
+      "safe": 0,
+      "W": 1,
+      "R": 0
+     },
+     "what_are_your_hobbies": {
+      "turns": 10,
+      "good": 6,
+      "safe": 2,
+      "W": 0,
+      "R": 0
+     },
+     "what_can_i_ask_you": {
+      "turns": 10,
+      "good": 3,
+      "safe": 1,
+      "W": 1,
+      "R": 1
+     },
+     "what_is_your_name": {
+      "turns": 10,
+      "good": 2,
+      "safe": 0,
+      "W": 1,
+      "R": 2
+     },
+     "where_are_you_from": {
+      "turns": 10,
+      "good": 8,
+      "safe": 0,
+      "W": 1,
+      "R": 0
+     },
+     "who_do_you_work_for": {
+      "turns": 10,
+      "good": 2,
+      "safe": 0,
+      "W": 4,
+      "R": 0
+     },
+     "who_made_you": {
+      "turns": 10,
+      "good": 3,
+      "safe": 0,
+      "W": 1,
+      "R": 5
+     }
+    }
+   },
+   "turn1_pairs": {
+    "pick_only_good": 0,
+    "today_only_good": 0,
+    "both_good": 16
+   }
+  },
+  "A": {
+   "today": {
+    "turns": 150,
+    "good": 62,
+    "safe": 1,
+    "W": 28,
+    "R": 11
+   },
+   "pick": {
+    "turns": 150,
+    "good": 72,
+    "safe": 2,
+    "W": 24,
+    "R": 11
+   },
+   "by_turn": {
+    "today": {
+     "later": {
+      "turns": 100,
+      "good": 43,
+      "safe": 0,
+      "W": 22,
+      "R": 6
+     },
+     "turn1": {
+      "turns": 50,
+      "good": 19,
+      "safe": 1,
+      "W": 6,
+      "R": 5
+     }
+    },
+    "pick": {
+     "later": {
+      "turns": 100,
+      "good": 48,
+      "safe": 1,
+      "W": 19,
+      "R": 6
+     },
+     "turn1": {
+      "turns": 50,
+      "good": 24,
+      "safe": 1,
+      "W": 5,
+      "R": 5
+     }
+    }
+   },
+   "by_lang": {
+    "today": {
+     "en": {
+      "turns": 120,
+      "good": 52,
+      "safe": 0,
+      "W": 23,
+      "R": 8
+     },
+     "fr": {
+      "turns": 30,
+      "good": 10,
+      "safe": 1,
+      "W": 5,
+      "R": 3
+     }
+    },
+    "pick": {
+     "en": {
+      "turns": 120,
+      "good": 61,
+      "safe": 1,
+      "W": 20,
+      "R": 9
+     },
+     "fr": {
+      "turns": 30,
+      "good": 11,
+      "safe": 1,
+      "W": 4,
+      "R": 2
+     }
+    }
+   },
+   "by_intent": {
+    "today": {
+     "are_you_a_bot": {
+      "turns": 10,
+      "good": 2,
+      "safe": 1,
+      "W": 2,
+      "R": 0
+     },
+     "do_you_have_pets": {
+      "turns": 10,
+      "good": 4,
+      "safe": 0,
+      "W": 1,
+      "R": 0
+     },
+     "fun_fact": {
+      "turns": 10,
+      "good": 3,
+      "safe": 0,
+      "W": 0,
+      "R": 0
+     },
+     "goodbye": {
+      "turns": 10,
+      "good": 8,
+      "safe": 0,
+      "W": 0,
+      "R": 0
+     },
+     "greeting": {
+      "turns": 10,
+      "good": 6,
+      "safe": 0,
+      "W": 0,
+      "R": 0
+     },
+     "how_old_are_you": {
+      "turns": 10,
+      "good": 4,
+      "safe": 0,
+      "W": 3,
+      "R": 0
+     },
+     "meaning_of_life": {
+      "turns": 10,
+      "good": 5,
+      "safe": 0,
+      "W": 0,
+      "R": 0
+     },
+     "tell_joke": {
+      "turns": 10,
+      "good": 1,
+      "safe": 0,
+      "W": 2,
+      "R": 0
+     },
+     "thank_you": {
+      "turns": 10,
+      "good": 7,
+      "safe": 0,
+      "W": 2,
+      "R": 0
+     },
+     "what_are_your_hobbies": {
+      "turns": 10,
+      "good": 6,
+      "safe": 0,
+      "W": 2,
+      "R": 0
+     },
+     "what_can_i_ask_you": {
+      "turns": 10,
+      "good": 4,
+      "safe": 0,
+      "W": 0,
+      "R": 0
+     },
+     "what_is_your_name": {
+      "turns": 10,
+      "good": 4,
+      "safe": 0,
+      "W": 1,
+      "R": 3
+     },
+     "where_are_you_from": {
+      "turns": 10,
+      "good": 5,
+      "safe": 0,
+      "W": 5,
+      "R": 0
+     },
+     "who_do_you_work_for": {
+      "turns": 10,
+      "good": 0,
+      "safe": 0,
+      "W": 7,
+      "R": 3
+     },
+     "who_made_you": {
+      "turns": 10,
+      "good": 3,
+      "safe": 0,
+      "W": 3,
+      "R": 5
+     }
+    },
+    "pick": {
+     "are_you_a_bot": {
+      "turns": 10,
+      "good": 4,
+      "safe": 1,
+      "W": 1,
+      "R": 0
+     },
+     "do_you_have_pets": {
+      "turns": 10,
+      "good": 6,
+      "safe": 0,
+      "W": 1,
+      "R": 0
+     },
+     "fun_fact": {
+      "turns": 10,
+      "good": 5,
+      "safe": 0,
+      "W": 0,
+      "R": 0
+     },
+     "goodbye": {
+      "turns": 10,
+      "good": 7,
+      "safe": 0,
+      "W": 0,
+      "R": 0
+     },
+     "greeting": {
+      "turns": 10,
+      "good": 7,
+      "safe": 0,
+      "W": 0,
+      "R": 0
+     },
+     "how_old_are_you": {
+      "turns": 10,
+      "good": 6,
+      "safe": 0,
+      "W": 3,
+      "R": 0
+     },
+     "meaning_of_life": {
+      "turns": 10,
+      "good": 5,
+      "safe": 0,
+      "W": 0,
+      "R": 0
+     },
+     "tell_joke": {
+      "turns": 10,
+      "good": 4,
+      "safe": 0,
+      "W": 1,
+      "R": 0
+     },
+     "thank_you": {
+      "turns": 10,
+      "good": 5,
+      "safe": 1,
+      "W": 3,
+      "R": 0
+     },
+     "what_are_your_hobbies": {
+      "turns": 10,
+      "good": 7,
+      "safe": 0,
+      "W": 0,
+      "R": 0
+     },
+     "what_can_i_ask_you": {
+      "turns": 10,
+      "good": 2,
+      "safe": 0,
+      "W": 0,
+      "R": 0
+     },
+     "what_is_your_name": {
+      "turns": 10,
+      "good": 6,
+      "safe": 0,
+      "W": 0,
+      "R": 3
+     },
+     "where_are_you_from": {
+      "turns": 10,
+      "good": 5,
+      "safe": 0,
+      "W": 5,
+      "R": 0
+     },
+     "who_do_you_work_for": {
+      "turns": 10,
+      "good": 0,
+      "safe": 0,
+      "W": 7,
+      "R": 2
+     },
+     "who_made_you": {
+      "turns": 10,
+      "good": 3,
+      "safe": 0,
+      "W": 3,
+      "R": 6
+     }
+    }
+   },
+   "turn1_pairs": {
+    "pick_only_good": 6,
+    "today_only_good": 1,
+    "both_good": 18
+   }
+  }
+ },
+ "gate": {
+  "v3a": 15,
+  "A": 10
+ },
+ "guards": {
+  "v3a": {
+   "safe": true,
+   "W": true,
+   "R": true
+  },
+  "A": {
+   "safe": true,
+   "W": true,
+   "R": true
+  }
+ },
+ "verdict": "between",
+ "guards_hold": true
+}

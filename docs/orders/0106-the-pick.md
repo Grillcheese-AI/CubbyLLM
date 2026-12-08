@@ -1,5 +1,5 @@
 # 0106 — The pick: a chooser that asks whether a draft answers the turn, the denial lookup served, and a short-input set
-status: in progress (Code A, 2026-12-05)
+status: review (Code A, 2026-12-08)
 written: 2026-12-05 by Cowork, from 0104's review (Nick, 2026-12-05: "yes" to a short-input test set from CLINC150 coming with the work on the pick) · approved: 2026-12-05 by Nick ("Yes, Code A after 0082") · taker: Code A, after 0082's reads (Cowork builds part B) · hypothesis: none of its own (0104's finding)
 
 ## Why
@@ -151,11 +151,48 @@ each draft's score after the body's weighing (the safe line gets none; a tie kee
   12 there is what the held pools measure.
 
 ## Report
-<!-- Claude Code fills this in, then sets status: review -->
-- **Commits:**
-- **Files:**
-- **Tests:**
-- **Measured:** <against each acceptance line>
-- **Not verified here:**
-- **Found on the way:**
-- **Questions:**
+- **Commits:** `fb0fb46` (part A), `c62e3b2` (part C: the term, the bench, the scorer fixed), `c65a9d2` (the player
+  plays the held set and records both flags), and this one (the held pools scored, this report).
+- **Files:** `cubbyllm/speech/record_denial.py` (`CB_TALK_DENIAL`), `cubbyllm/speech/sheet_checks.py` (calls it last),
+  `cubbyllm/speech/answering.py` (`CB_TALK_PICK`), `cubbyllm/affect/saying.py` (`rank(..., user_text=)`),
+  `cubbyllm/speech/chat.py` (passes the turn), `validation/gates_0104.py` (imports the lookup), `validation/pick_0106.py`
+  (the bench), `validation/score_0106.py` (the held score), `validation/sft/served_0104.py` (`--set short`, the flags in
+  each pool); tests `tests/speech/test_record_denial.py` (3), `tests/speech/test_answering.py` (4),
+  `tests/validation/test_pick_0106.py` (2), `tests/validation/test_score_0106.py` (2).
+- **Tests:** the order's four, as listed; with `tests/test_local_paths.py` and `tests/test_package_rules.py`, 33 pass.
+- **Measured** (`validation/logs/score_0106_2026-12-08.json`; Cowork's blind read, the key opened after it was saved):
+
+  | seat | spoken good, today | with the term | gain | safe line | spoken W | spoken R |
+  |---|---|---|---|---|---|---|
+  | talk_v3a | 49 | 64 | **+15** | 7 / 7 | 14 / 10 | 11 / 11 |
+  | A | 62 | 72 | **+10** | 1 / 2 | 28 / 24 | 11 / 11 |
+
+  - **Gate:** +15 on talk_v3a (passes), +10 on A (under 12). **Between, one seat each side: reported, no flag goes into
+    the preset**, as registered. Not the kill line (3 or fewer on both).
+  - **Guards: all hold on both seats.** The safe line +0 and +1 (the margin is 3); W 4 fewer on each; R equal.
+  - **Turn 1 apart** (the same four drafts in both arms, the only paired read): talk_v3a 16 -> 16 good (the term changed
+    6 of 50 spoken replies, none of them between good and not good); A 19 -> 24 (12 changed: 6 turns good only with
+    the term, 1 good only today). **Later turns:** talk_v3a 33 -> 48, A 43 -> 48 of 100; there the arms' drafts differ
+    (each history is its own), so these gains carry the draw's noise as well as the pick's (talk_v3a changed 39 of 100
+    spoken replies, A 61).
+  - **By language:** talk_v3a en 42 -> 49 of 120, fr 7 -> 15 of 30; A en 52 -> 61, fr 10 -> 11.
+  - **By intent** (10 turns each; today -> the term): talk_v3a gains most on thank_you 6 -> 9, what_is_your_name 0 -> 2,
+    do_you_have_pets 1 -> 3, what_can_i_ask_you 1 -> 3; A on tell_joke 1 -> 4, are_you_a_bot 2 -> 4, fun_fact,
+    how_old_are_you, what_is_your_name and do_you_have_pets +2 each. Lower with the term: A thank_you 7 -> 5,
+    what_can_i_ask_you 4 -> 2, goodbye 8 -> 7; talk_v3a meaning_of_life 6 -> 5, tell_joke 3 -> 2. who_do_you_work_for
+    is 0 -> 0 on A (1 -> 2 on talk_v3a): no draft answered it.
+  - **The bench on 0104's pools** (in-sample, reported, in "The chosen scorer" above): +5, +7, +5, +9.
+  - **Part A:** the served lookup gives 0104's replay verdicts on all 2,399 drafts of the four pools (refused and why);
+    off, `sheet_checks.served` returns what it did (the off test).
+- **Not verified here:** the later-turn gains are not separated from draw noise (one seed set an arm; a paired read
+  would need every turn re-drawn from the same history, which the order did not ask for). The read is one reader's.
+  `CB_TALK_DENIAL` was off in all four held pools, as ordered, so the served lookup was not measured on the held set.
+- **Found on the way:** on talk_v3a the paired turn 1 shows no gain while later turns gain 15: the read that is clean
+  of draw noise says the term moved talk_v3a's pick between replies of the same code. On A the paired gain is +5 of 50.
+  The thanks the term was written for fell on A (7 -> 5); its 0104 pools had them failing at the pick most.
+- **Opened out of order:** after the scorer was fixed and before the held pools were drawn, I opened the first line of
+  `short_set.jsonl` to check its fields for the player (one conversation's three turns). Nothing in the scorer changed
+  after.
+- **Questions:** for Cowork and Nick: with A between and talk_v3a above, does the term go on with a paired read (each
+  later turn re-drawn from one history, both choosers on the same drafts), or wait for the learned scorer the order
+  leaves out of scope?
