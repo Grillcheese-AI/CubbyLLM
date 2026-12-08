@@ -162,7 +162,8 @@ small-scale prototype and measuring the composed number directly.** Treat 1,900�
 best-case independence assumptions, never as a planning number.
 
 **H-D6 — Added 2026-12-05. A highway gate on a MinGRU layer's output can take the place of its pre-norm and residual
-at no loss, and it keeps the parallel scan and the fixed-size decode state.** Status: **OPEN** (order 0107). Source: a
+at no loss, and it keeps the parallel scan and the fixed-size decode state.** Status: **FALSIFIED at the base's shape**
+(0108 arm 1, 2026-12-08); OPEN at 0107's small shape. Source: a
 claim Nick shared on 2026-12-05, not checked against its own source: a highway connection widens MinGRU's input
 projection by one hidden-width block, its gate is on the output only so the prefix scan is untouched, and it "did as
 well or better than RMSNorm". In this trunk the gate is a fourth d×d projection beside the mixer's three:
@@ -177,7 +178,9 @@ shape, tokens and recipe with a new MinGRU block (Nick, the same day: the gate o
 conv and SiLU output gate); held-out mix against `base450m_cont`'s 2.3615 after
 run 1 and 2.2265 after run 2, within 0.03 as good, 0.03 below as better, a stop rule at about 1B tokens. **Run 1 (2026-12-08):**
 with H-D7's parts, `both` went to NaN at step 50 at today's recipe (see H-D7). The gate on the mixer alone, at the base's
-shape, is 0108's short arm 1.
+shape, is 0108's short arm 1. **Arm 1 (2026-12-08):** at today's recipe and the base's shape, gradient norms of
+532.66 to 2,409.03 between steps 200 and 240 in warmup, stopped by hand after step 250: **FALSIFIED at the base's
+shape.** 0107's small runs, held, would only say whether it holds at 8 layers.
 
 **H-D7 — Added 2026-12-05. A causal depthwise conv of width 4 on the MinGRU mixer's value path and a SiLU output gate
 on its result, with H-D6's highway gates in place of the norms, make a block that trains a base at least as well as
@@ -196,3 +199,14 @@ step clipped, and the held-out mix at step 11,000 was 1.3754 above today's base 
 that no norm is left in a MinGRU layer. **Next:** 0108's three short arms at the base's shape (2,000 steps each): the
 conv and the gate behind the mixer's highway gate with SwiGLU's norm kept (arm 2), and with today's norms kept and
 no highway gate (arm 3).
+**Arms (2026-12-08):** arm 2 blew up at step 120 (loss 39,868,870,656); arm 3, with today's norms kept, passed both lines
+at step 2,000 (see H-D8).
+
+**H-D8 — Added 2026-12-08. A causal depthwise conv of width 4 on the MinGRU mixer's value path and a SiLU output gate
+on its result, inside today's pre-norms and residuals, train a base at least as well as today's block at equal tokens,
+at a decode state still fixed in size.** Status: **OPEN** (order 0108, the full run). Source: H-D7's failure and 0108's
+arm 3 (Nick, 2026-12-08). **So far:** at step 2,000 of run 1's recipe at the base's shape, the held-out mix is 3.1247
+against today's 3.1196 (+0.0052), `copy` 3.937 against 4.676, the median gradient norm from step 300 0.3887, at 39.7k
+tokens a second against 47.1k for the highway mixer on the same A100. **Test:** 0108's full runs with this block, on
+the order's acceptance lines (2.3615 + 0.03 after run 1, 2.2265 within 0.03 after run 2, `copy` at most 1.255, the
+stop rule at step 8,000). The CPU decode cost of the conv and the gate with the norms kept is measured there.

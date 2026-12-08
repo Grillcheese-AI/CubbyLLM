@@ -1,5 +1,5 @@
 # 0108 — A new base on a new MinGRU block (highway gates, a causal conv, a SiLU output gate), at the current base's tokens and recipe
-status: in progress (Code B, 2026-12-05; run 1 failed, recorded 2026-12-08; three short arms added the same day, Nick: "yes")
+status: in progress (Code B, 2026-12-05; run 1 failed; the three short arms ran 2026-12-08: arm 3 passes)
 written: 2026-12-05 by Cowork (Nick: "I think we should retrain on the new arch first to test it", then "Train a full new base now", then "I want conv and the gate in": the highway gate on both sub-blocks and the SiLU output gate) · approved: 2026-12-05 by Nick · taker: Code B (Cowork's proposal: the code and the notebooks are CPU work, and Code B built the block; Cowork runs the notebooks) · hypothesis: H-D6 and H-D7 at full scale
 
 ## Why
@@ -147,6 +147,27 @@ shows only across 21 MinGRU layers. So the parts are tested at the base's own sh
      `CB_NAME=hw_arm<k>` and its own Drive folder (`runs/hw_arm<k>`), so nothing resumes from `base_hw`'s slots; a
      last cell that reads the halted files against the lines. `base_hw_pretrain` stays for the full run.
 - 0107's six small runs stay held: they can still split the parts cheaply, but they cannot answer the depth question.
+
+## The three arms (Cowork, 2026-12-08: Colab, A100, one session; Nick stopped arms 1 and 2 by hand)
+- **Arm 1** (`CB_HIGHWAY=mixer`), 47.1k tokens a second: gradient norm 45.10 at step 120, 532.66 at 200, 2,409.03 at
+  230 and 1,119.91 at 240, with the loss up to 8.216 at step 230 (today's base: 5.789, gradient norm 1.13). Stopped by
+  hand after step 250, before the learning rate's peak; no halted record, so it fails the stable line.
+- **Arm 2** (`CB_HIGHWAY=mixer CB_CONV=4 CB_OUT_GATE=silu`), 39.3k tokens a second: at step 120 the loss was
+  39,868,870,656 and the gradient norm 1.0e16 (finite, so the run did not stop itself). Stopped by hand; fails the
+  stable line.
+- **Arm 3** (`CB_HIGHWAY=off CB_CONV=4 CB_OUT_GATE=silu`), 39.7k tokens a second, halted at step 2,000 after 1.91 h:
+  - **Stable: PASS.** The median logged gradient norm from step 300 to 2,000 is 0.3887 (line 1.0), with no spike.
+  - **Learning: PASS.** The held-out mix is 3.1247 against today's 3.1196 (+0.0052; line 3.1696). `copy` is 3.937
+    against today's 4.676 (-0.738). On the way: -0.1272 at step 250, +0.0447 at step 500.
+  - **Cost:** 15.6% fewer tokens a second than arm 1's block on the same card (39.7k against 47.1k). The CPU decode of
+    this block is not measured yet.
+- **Verdict, by the order's lines:** arm 3 is the only arm that passes both, so it goes on to the full base.
+- **Read:** the two arms that take the norm away from the MinGRU mixer blew up in warmup; the conv and the SiLU gate
+  inside today's norms and residuals train as well as today's block to step 2,000, with a lower `copy`.
+- **Proposed (Cowork, Nick's call):** the full run 1 continues arm 3 from its step-2,000 slot at d 1,024. Arm 3 ran
+  with run 1's recipe and schedule (`CB_STEPS=21103`, the same seed and draw), so going on from step 2,000 is the run
+  the order asks for, with today's base as an exact reference, and saves 1.9 h. It adds 0108's stop rule (step 8,000,
+  +0.05) and drops the halt. At 1,280 the run starts over and today's base stops being an exact reference.
 
 ## Report
 <!-- Claude Code fills this in, then sets status: review -->
