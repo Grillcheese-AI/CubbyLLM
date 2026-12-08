@@ -57,7 +57,8 @@ def test_off_builds_the_same_weights_at_the_same_seed():
     assert len(pa) == len(pb) and all(torch.equal(x, y) for x, y in zip(pa, pb))
 
 
-@pytest.mark.parametrize("block", [{"highway": "mixer"}, BLOCK])
+@pytest.mark.parametrize("block", [{"highway": "mixer"}, BLOCK, {"highway": "mixer", "conv": 4, "out_gate": "silu"},
+                                   {"highway": "off", "conv": 4, "out_gate": "silu"}])     # the run, the three arms
 def test_the_block_keeps_todays_size_within_one_percent(block):
     tb = _tb()
     n = {}
@@ -102,7 +103,8 @@ def _run(tmp, cache, **extra):
                CB_WARMUP="3", CB_LOG="1", CB_VAL_TOKENS="200", CB_WALL_H="10000", CB_STABLE_END="0",
                CB_DECAY_FRAC="0.2", CB_SEED="0", CB_LR="1e-3", CB_COMPILE="0", CB_EVAL_WINDOWS="2",
                CB_CORPUS=str(cache), CB_LOCAL_DIR=str(tmp / "local"), CB_DRIVE_DIR=str(tmp / "drive"),
-               CB_HIGHWAY="both", CB_CONV="4", CB_OUT_GATE="silu", CUBBY_SPM="", OMP_NUM_THREADS="2", MKL_NUM_THREADS="2", **extra)
+               CB_HIGHWAY="both", CB_CONV="4", CB_OUT_GATE="silu", CUBBY_SPM="", OMP_NUM_THREADS="2", MKL_NUM_THREADS="2")
+    env.update(extra)                                                 # an arm's flags replace the block's
     os.makedirs(tmp / "drive", exist_ok=True)
     return subprocess.run([sys.executable, os.path.join(VALIDATION, "train_base.py")], cwd=ROOT, env=env,
                           capture_output=True, text=True, timeout=600)
@@ -173,3 +175,59 @@ def test_the_reference_reads_the_last_session_and_checks_once():
     assert late.stop(8250, late.compare(8250, {"_mix": m + 1})) is None            # resumed past it: checked already
     fresh = Reference(os.path.join(LOGS, "base450m_metrics.jsonl"), stop_at=8000, margin=0.05)
     assert "stop rule" in fresh.stop(8000, fresh.compare(8000, {"_mix": m + 0.06}))
+
+
+ARM3 = {"conv": 4, "out_gate": "silu"}                                   # with CB_HIGHWAY off: the order's arm 3
+
+
+def test_arm3_adds_its_two_keys_and_no_highway_key(monkeypatch):
+    tb = _tb()
+    monkeypatch.setattr(tb, "CONV", 4)
+    monkeypatch.setattr(tb, "OUT_GATE", "silu")
+    assert tb.arch_meta(127996, 128000) == dict(TODAY, **ARM3)
+
+
+def test_an_arm_halts_at_its_step_saves_a_slot_and_a_rerun_does_nothing(tmp_path):
+    tb = _tb()
+    import export_base
+    cache, ref = _corpus(tmp_path), _reference(tmp_path, 9.0)
+    arm = dict(CB_NAME="arm3", CB_HIGHWAY="off", CB_HALT_AT="6", CB_HALT_GN_FROM="2", CB_COMPARE=str(ref))
+    r = _run(tmp_path, cache, **arm)
+    assert r.returncode == 0, r.stdout[-3000:] + r.stderr[-3000:]
+    assert "highway off conv 4 out_gate silu" in r.stdout and "halt at step 6" in r.stdout
+    drive = tmp_path / "drive"
+    h = json.load(open(drive / "arm3_halted.json"))
+    recs = [json.loads(x) for x in open(drive / "arm3_metrics.jsonl", encoding="utf-8")]
+    gn = [x["gnorm"] for x in recs if "gnorm" in x and 2 <= x["step"] <= 6]
+    assert h["step"] == 6 and h["gnorm_n"] == 5 and h["gnorm_median"] == pytest.approx(float(np.median(gn)))
+    assert h["mix"] == [x for x in recs if "val" in x][-1]["val"]["_mix"] and h["finite"]
+    assert h["compare"]["ref_step"] == 4 and h["compare"]["ref_mix"] == 9.0
+    assert max(x["step"] for x in recs if "loss" in x) == 6 and not (drive / "arm3_final.pt").exists()
+    slots = sorted(drive.glob("arm3_slot*.pt"))
+    ck = torch.load(slots[0], map_location="cpu", weights_only=False)
+    assert ck["step"] == 6 and ck["sched"]["steps"] == 10                   # the schedule is CB_STEPS's
+    assert {k: ck["meta"][k] for k in ARM3} == ARM3 and "highway" not in ck["meta"]
+    a = tb.load_base(str(slots[0]))
+    mix = a.backbone.mix[1]
+    assert type(mix).__name__ == "HighwayMixer" and not mix.gated
+    named, cfg = export_base.named_tensors(a), export_base.grilly_config(ck["meta"], a)
+    assert cfg["highway"] == "off" and {k: cfg[k] for k in ARM3} == ARM3
+    assert named["model.layers.1.mixer.highway.weight"].shape == (4 * 16, 16)
+    assert "model.layers.1.mixer_norm.weight" in named and "model.layers.1.ffn_norm.weight" in named
+    before = (drive / "arm3_metrics.jsonl").read_bytes()
+    again = _run(tmp_path, cache, **arm)
+    assert again.returncode == 0 and "nothing to do" in again.stdout
+    assert (drive / "arm3_metrics.jsonl").read_bytes() == before
+
+
+def test_the_arms_verdict_follows_the_orders_lines():
+    from base_compare import MIX_LINE, arm_verdict
+
+    def rec(mix, gn, step=2000):
+        return {"step": step, "mix": mix, "copy": 4.6, "gnorm_median": gn, "finite": True,
+                "compare": {"mix_diff": mix - 3.1196}}
+    lines, v = arm_verdict({1: rec(3.10, 0.5), 2: rec(3.05, 0.6), 3: None})
+    assert "arm 2 goes on" in v and "no halted record" in lines[2]
+    assert "Nick chooses" in arm_verdict({1: rec(3.06, 0.5), 2: rec(3.05, 0.6), 3: rec(3.2, 0.4)})[1]
+    assert "arm 1 goes on" in arm_verdict({1: rec(3.06, 0.5), 2: rec(3.0, 1.2), 3: rec(MIX_LINE + 1e-4, 0.4)})[1]
+    assert "no arm passes" in arm_verdict({1: rec(3.0, 0.5, step=1500), 2: None, 3: rec(3.0, None)})[1]

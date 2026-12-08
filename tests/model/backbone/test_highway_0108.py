@@ -2,7 +2,7 @@
 the highway mixer. Pinned: with both on, ``step()`` token by token reproduces ``forward()``, the conv's carried values
 included, and the decode state does not grow with the context; the conv at its initial weights gives the same output
 as no conv; the output gate is ``h * SiLU(W_s x)`` on the scan's output; without them the mixer is 0107's exactly; a
-conv or an output gate without a highway gate is refused."""
+conv width other than 4 is refused (without a highway gate both are arm 3's: ``test_highway_arm3_0108.py``)."""
 import pytest
 import torch
 import torch.nn.functional as F
@@ -104,13 +104,13 @@ def test_without_them_the_mixer_is_0107s():
     assert all(torch.equal(p, q) for p, q in zip(a.parameters(), b.parameters()))
 
 
-def test_a_conv_or_an_output_gate_without_a_highway_gate_is_refused():
-    with pytest.raises(ValueError):
-        HybridBackbone(D, L, conv=4)
-    with pytest.raises(ValueError):
-        HybridBackbone(D, L, out_gate="silu")
+def test_another_conv_width_or_output_gate_is_refused():
     with pytest.raises(ValueError):
         HybridBackbone(D, L, highway="both", conv=3)
+    with pytest.raises(ValueError):
+        HybridBackbone(D, L, conv=2)
+    with pytest.raises(ValueError):
+        HybridBackbone(D, L, out_gate="gelu")
 
 
 def test_a_new_layer_has_one_zero_at_most_and_every_gate_learns_on_step_one():

@@ -1,7 +1,8 @@
-"""Generate base_hw_pretrain.ipynb and base_hw_continue.ipynb: order 0108, a new base on the new MinGRU block
+"""Generate base_hw_pretrain.ipynb, base_hw_continue.ipynb and base_hw_arms.ipynb: order 0108, a new base on the new MinGRU block
 (``CB_HIGHWAY=both CB_CONV=4 CB_OUT_GATE=silu``), trained as base450m and base450m_cont were: the same caches, draws,
 held-out tails, steps and schedule, every value read from their logs. Thin notebooks; the logic is
-validation/train_base.py (CB_STEPS, CB_COMPARE, CB_STOP_AT). Re-run after editing:
+validation/train_base.py (CB_STEPS, CB_COMPARE, CB_STOP_AT, CB_HALT_AT). The arms notebook runs one of the three
+2,000-step arms at the base's shape (the order's "Three short arms"). Re-run after editing:
     python notebooks/_build_base_hw.py
 """
 import json
@@ -17,11 +18,14 @@ SHAPE = dict(CB_D="1024", CB_L="32", CB_HEADS="4", CB_WINDOW="512", CB_ATTN_EVER
              CB_HIGHWAY="both", CB_CONV="4", CB_OUT_GATE="silu",
              # today's runs (2026-09-23 and -29) predate the fused kernel (2026-10-20): the torch log-domain scan
              CB_MINGRU_TRITON="0")
+# the order's three short arms: the flags in place of SHAPE's three highway keys
+ARMS = {1: dict(CB_HIGHWAY="mixer"), 2: dict(CB_HIGHWAY="mixer", CB_CONV="4", CB_OUT_GATE="silu"),
+        3: dict(CB_HIGHWAY="off", CB_CONV="4", CB_OUT_GATE="silu")}
+RUN1 = dict(CB_LR="6e-4", CB_STEPS="21103", CB_SEED="0", CB_TOKENS_PER_STEP="131072", CB_STABLE_END="0")
 RUNS = {
     "pretrain": dict(
         out="base_hw_pretrain.ipynb", name="base_hw", cache="token_cache_base", ref="base450m_metrics.jsonl",
-        env=dict(CB_NAME="base_hw", CB_LR="6e-4", CB_STEPS="21103", CB_SEED="0", CB_TOKENS_PER_STEP="131072",
-                 CB_STABLE_END="0", CB_STOP_AT="8000", CB_STOP_MARGIN="0.05"),
+        env=dict(CB_NAME="base_hw", **RUN1, CB_STOP_AT="8000", CB_STOP_MARGIN="0.05"),
         today="run 1: A100 80 GB, micro 32 x accum 4 = 131,072 tokens a step, lr 6e-4 (warmup 300), seed 0, "
               "21,103 steps (sized by hours to this), decay from 16,882, flex attention; held-out mix 2.3615, copy "
               "1.203"),
@@ -33,6 +37,9 @@ RUNS = {
               "but the run that finished was restarted at 196,608: 24,414 steps x 196,608 = 4.80B), lr 3e-4 re-warmed "
               "over 300 steps, seed 2, decay from 19,531, reference attention (CB_NO_FLEX=1 on that card); "
               "held-out mix 2.2265, copy 1.155"),
+    "arms": dict(
+        out="base_hw_arms.ipynb", name="hw_arm{ARM}", cache="token_cache_base", ref="base450m_metrics.jsonl",
+        env=dict(RUN1, CB_HALT_AT="2000"), today="run 1's recipe"),
 }
 
 
@@ -50,7 +57,7 @@ def code(text):
 
 
 def cells(kind, r):
-    cont = kind == "continue"
+    cont, arms = kind == "continue", kind == "arms"
     env = dict(SHAPE, **r["env"])
     head = md(f"""
 # Order 0108, {'run 2: the continuation' if cont else 'run 1: pretraining'} of the base on the new block
@@ -73,6 +80,26 @@ speed in the inbox before going on.
 """ if not cont else """
 Starts from run 1's final weights (`base_hw_final.pt`), only if run 1 passed its line (held-out mix at most 2.3915).
 """))
+    if arms:
+        for k in ("CB_HIGHWAY", "CB_CONV", "CB_OUT_GATE"):
+            env.pop(k)
+        head = md("""
+# Order 0108: three 2,000-step arms at the base's shape
+
+Run 1 as ordered (the highway gate on both sub-blocks, the conv and the SiLU gate) went to NaN at step 50. These arms
+test the parts at the base's own shape (d 1,024, 32 layers, 21 of them MinGRU), with run 1's recipe: 131,072 tokens a
+step, lr 6e-4, warmup 300, seed 0, the same cache and draw, the schedule of 21,103 steps, **halted at step 2,000**
+(262M tokens, today's base still at its full rate). `[ref]` prints today's base at every evaluation.
+- **Arm 1:** `CB_HIGHWAY=mixer` (SwiGLU keeps its norm and residual).
+- **Arm 2:** `CB_HIGHWAY=mixer CB_CONV=4 CB_OUT_GATE=silu`.
+- **Arm 3:** `CB_HIGHWAY=off CB_CONV=4 CB_OUT_GATE=silu` (today's norms and residuals; the conv and the gate inside the
+  mixer).
+
+**Lines (the order's):** stable: no NaN to step 2,000 and the median logged gradient norm from step 300 at most 1.0;
+learning: the held-out mix at step 2,000 at most 3.1696 (today's 3.1196 + 0.05). The lowest mix among the arms passing
+both goes on; within 0.02, Nick chooses. **Set `ARM` in cell 2 and run cells 1-5; cell 6 reads every arm.** Each arm
+has its own Drive folder (`runs/hw_arm<k>`); a halted arm's rerun does nothing.
+""")
     setup = code(r"""
 # --- 1. setup: clone, deps, Drive ---
 import os, sys, time, subprocess, signal, json, glob
@@ -87,9 +114,15 @@ REPO = '/content/CubbyLLM'
 !cd /content/CubbyLLM && git log --oneline -1
 import torch; print('torch', torch.__version__)
 assert 'CB_OUT_GATE' in open(f'{REPO}/validation/train_base.py').read(), 'master has no 0108 block: merge agent-b first'
+""" + ("""assert 'CB_HALT_AT' in open(f'{REPO}/validation/train_base.py').read(), 'master has no CB_HALT_AT: merge agent-b first'
+""" if arms else ""))
+    picker = code("""
+# --- 2. the arm: 1, 2 or 3 (arm 1 first) ---
+ARM = 1
+assert ARM in (1, 2, 3), ARM
 """)
     paths = code(f"""
-# --- 2. paths; the cache staged to the local disk; its manifest hash ---
+# --- {3 if arms else 2}. paths; the cache staged to the local disk; its manifest hash ---
 SESSION_H = 24                                          # Colab Pro+; 12 on Pro
 DRIVE     = '/content/drive/MyDrive/cubbyllm'
 CACHE_DRV = f'{{DRIVE}}/{r['cache']}'
@@ -121,10 +154,13 @@ assert same('_holdout.json') and same('_sizes.json'), 'held-out tails or mix siz
 print('held-out tails and mix sizes: token_cache_base\\'s, as base450m_cont had')
 """ if cont else ""))
     config = code(f"""
-# --- 3. config (every value from today's runs' logs), the card's checks, and a runner that tees the log ---
+# --- {4 if arms else 3}. config (every value from today's runs' logs), the card's checks, and a runner that tees the log ---
 BASE = {json.dumps(env, indent=1)}
 BASE.update(CUBBY_SPM=TOKENIZER, CB_CORPUS=CACHE, CB_DRIVE_DIR=RUN_DIR, CB_COMPARE=REF)
-""" + ("""INIT = f'{DRIVE}/runs/base_hw/base_hw_final.pt'
+""" + (f"""ARMS = {json.dumps(ARMS)}
+BASE.update(ARMS[str(ARM)], CB_NAME=f'hw_arm{{ARM}}')
+print('arm', ARM, ARMS[str(ARM)])
+""" if arms else "") + ("""INIT = f'{DRIVE}/runs/base_hw/base_hw_final.pt'
 rows = [json.loads(l) for l in open(f'{DRIVE}/runs/base_hw/base_hw_metrics.jsonl')]
 last = [x for x in rows if 'val' in x][-1]
 assert last['step'] == 21103 and last['val']['_mix'] <= 2.3615 + 0.03, \\
@@ -160,8 +196,10 @@ def run(env_extra, log_name):
                 p.terminate()
 """)
     run_cell = code(f"""
-# --- 4. the run: rerun in every session ---
-if os.path.exists(f'{{RUN_DIR}}/{r['name']}_stopped.json'):
+# --- {5 if arms else 4}. the run: rerun in every session ---
+""" + (f"""if os.path.exists(f'{{RUN_DIR}}/{r['name']}_halted.json'):
+    print('this arm is halted at step 2,000:', open(f'{{RUN_DIR}}/{r['name']}_halted.json').read())
+el""" if arms else "") + f"""if os.path.exists(f'{{RUN_DIR}}/{r['name']}_stopped.json'):
     print('THE STOP RULE STOPPED THIS RUN:', open(f'{{RUN_DIR}}/{r['name']}_stopped.json').read())
 else:
     check_shards()
@@ -195,6 +233,23 @@ if step == {r['env']['CB_STEPS']}:
 {chr(10).join('    ' + ln for ln in verdict.split(chr(10)))}
     json.dump({{'step': step, 'final': v, 'today': t, 'verdict': verdict}}, open(f'{{RUN_DIR}}/readout.json', 'w'), indent=1)
 """)
+    if arms:
+        return [head, setup, picker, paths, config, run_cell, code(r"""
+# --- 6. the three arms against the order's lines (reads every arm's record; the verdict counts once all three ran) ---
+from base_compare import arm_verdict
+recs = {}
+for k in (1, 2, 3):
+    d = f'{DRIVE}/runs/hw_arm{k}'
+    h, m = f'{d}/hw_arm{k}_halted.json', f'{d}/hw_arm{k}_metrics.jsonl'
+    recs[k] = json.load(open(h)) if os.path.exists(h) else None
+    if recs[k] is None and os.path.exists(m):
+        last = [x for x in (json.loads(l) for l in open(m) if l.strip()) if 'loss' in x]
+        if last:
+            print(f"arm {k}: no halted record; its last logged step {last[-1]['step']}, loss {last[-1]['loss']}")
+lines, verdict = arm_verdict(recs)
+print('\n'.join(lines)); print(verdict)
+json.dump({'arms': recs, 'lines': lines, 'verdict': verdict}, open(f'{DRIVE}/runs/hw_arms_readout.json', 'w'), indent=1)
+""")]
     out = [head, setup, paths, config, run_cell, readout]
     if cont:
         out.append(code(r"""

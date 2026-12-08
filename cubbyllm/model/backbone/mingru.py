@@ -161,8 +161,8 @@ class MinGRUBackbone(nn.Module):
         super().__init__()
         self.d_model = int(d_model)
         from . import highway as _hw          # order 0107: "off" (the default) builds today's layers, in today's order
-        self.highway = _hw.check(highway, conv, out_gate)     # order 0108: conv / out_gate on a gated mixer only
-        if self.highway == "off":
+        self.highway = _hw.check(highway, conv, out_gate)     # order 0108: conv / out_gate, gated or not
+        if _hw.today(highway, conv, out_gate):
             self.n1 = nn.ModuleList([_RMSNorm(d_model) for _ in range(n_layers)])
             self.mix = nn.ModuleList([_MinGRUMixer(d_model) for _ in range(n_layers)])
             self.n2 = nn.ModuleList([_RMSNorm(d_model) for _ in range(n_layers)])

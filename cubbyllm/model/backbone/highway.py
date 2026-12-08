@@ -24,7 +24,7 @@ three as today. Each block has the same initial distribution as four separate (d
 parameters: the gate adds d^2 + d and drops a norm's d, so ``mixer`` trims d/3 and ``both`` 2d/3 (rounded); the
 output gate's d^2 trims another d/3.
 
-**Order 0108's two additions** (H-D7), on a gated mixer only (``highway`` off refuses them):
+**Order 0108's two additions** (H-D7), on the MinGRU mixer:
 - ``conv=4``: a causal depthwise conv of width 4 on the value path, before the ``tanh`` (``v' = conv4(W_v x)``). Its
   weight (d, 4) starts as the identity, the current token's tap (the last) at 1 and the others 0, so a new layer
   starts as without it. ``step()`` carries the three past values: the state becomes one (B, 4, d) buffer, row 0 the
@@ -32,6 +32,11 @@ output gate's d^2 trims another d/3.
 - ``out_gate="silu"``: ``m = h * SiLU(W_s x)`` before the highway mix. The projection becomes (d, 5d): g, v,
   retention, s, o, in that order (without it, 0107's (d, 4d) exactly).
 The fused kernel takes g, v' and the retention as today.
+
+**With ``highway`` off** (0108's arm 3): either addition gives today's layer, both norms and residuals, with an
+ungated mixer (``gated=False``) in place of ``_MinGRUMixer``: one (d, 3d) projection (g, v, retention; (d, 4d) with
+s), no highway gate, the output ``m`` itself. SwiGLU keeps the output gate's d/3 trim. With the conv at its identity
+and no output gate it is today's mixer exactly (the same three linears, stacked).
 
 Wired: WIRED (``HybridBackbone`` and ``MinGRUBackbone`` build their MinGRU layers through ``layer``; ``"off"`` by
 default, so nothing served changes).
@@ -56,9 +61,12 @@ def check(mode: str, conv: int = 0, out_gate: str = "off") -> str:
         raise ValueError(f"highway must be one of {MODES}, not {mode!r}")
     if int(conv) not in CONVS or out_gate not in OUT_GATES:
         raise ValueError(f"conv must be one of {CONVS} and out_gate one of {OUT_GATES}, not {conv!r}, {out_gate!r}")
-    if mode == "off" and (int(conv) or out_gate != "off"):
-        raise ValueError("conv and out_gate are parts of the highway mixer: set highway to mixer or both")
     return mode
+
+
+def today(mode: str, conv: int = 0, out_gate: str = "off") -> bool:
+    """True when the MinGRU layers are today's exactly (nothing of 0107 / 0108 is on)."""
+    return check(mode, conv, out_gate) == "off" and not int(conv) and out_gate == "off"
 
 
 def ffn_hidden(d: int, mode: str, mult: int = 2, out_gate: str = "off") -> int:
@@ -81,26 +89,30 @@ class SwiGLU(nn.Module):
 
 
 class HighwayMixer(nn.Module):
-    """The MinGRU mixer with a highway gate; returns ``o * (mixer(x) - x)`` (its norm is the identity)."""
+    """The MinGRU mixer with a highway gate; returns ``o * (mixer(x) - x)`` (its norm is the identity).
+    ``gated=False`` (highway off, 0108's arm 3): no gate row, and it returns ``mixer(x)`` for today's residual."""
 
-    def __init__(self, d: int, conv: int = 0, out_gate: str = "off"):
+    def __init__(self, d: int, conv: int = 0, out_gate: str = "off", gated: bool = True):
         super().__init__()
         check("mixer", conv, out_gate)
-        self.d, self.k, self.out_gate = int(d), int(conv), out_gate
-        n = 5 if out_gate == "silu" else 4
+        self.d, self.k, self.out_gate, self.gated = int(d), int(conv), out_gate, bool(gated)
+        n = 3 + (out_gate == "silu") + self.gated
         self.proj = nn.Linear(d, n * d)
         with torch.no_grad():
             self.proj.bias[2 * d:3 * d].fill_(1.0)     # the retention: ~0.73 at init, as today's proj_d
-            self.proj.bias[(n - 1) * d:].fill_(GATE_BIAS)    # the gate: passes mostly the input at init
+            if self.gated:
+                self.proj.bias[(n - 1) * d:].fill_(GATE_BIAS)    # the gate: passes mostly the input at init
         if self.k:
             w = torch.zeros(d, self.k)
             w[:, -1] = 1.0                             # the identity: the current token's tap
             self.conv = nn.Parameter(w)
 
     def parts(self, x):
-        """(g, v, retention, s or None, gate) pre-activations; g, v (before the conv) and the retention feed the scan."""
-        p = self.proj(x).split(self.d, dim=-1)
-        return (*p[:3], p[3], p[4]) if self.out_gate == "silu" else (*p[:3], None, p[3])
+        """(g, v, retention, s or None, gate or None) pre-activations; g, v (before the conv) and the retention feed
+        the scan."""
+        p = list(self.proj(x).split(self.d, dim=-1))
+        s = p.pop(3) if self.out_gate == "silu" else None
+        return (*p[:3], s, p[3] if self.gated else None)
 
     def _conv(self, v):
         """(B, S, d) -> the causal depthwise conv, the current token on the last tap."""
@@ -109,7 +121,7 @@ class HighwayMixer(nn.Module):
 
     def _out(self, h, s, o, x):
         m = h if s is None else h * F.silu(s)
-        return torch.sigmoid(o) * (m - x)
+        return m if o is None else torch.sigmoid(o) * (m - x)
 
     def forward(self, x):
         g, v, r, s, o = self.parts(x)
@@ -156,15 +168,18 @@ class HighwayFFN(nn.Module):
 
 
 def layer(d: int, mode: str, mult: int = 2, conv: int = 0, out_gate: str = "off") -> tuple:
-    """A MinGRU layer's (n1, mixer, n2, ffn) for ``mode``; ``"off"`` gives today's modules exactly."""
-    if check(mode, conv, out_gate) == "off":
+    """A MinGRU layer's (n1, mixer, n2, ffn) for ``mode``; ``"off"`` without the additions gives today's modules
+    exactly, with them today's norms and residuals around an ungated mixer (0108's arm 3)."""
+    if today(mode, conv, out_gate):
         return _m._RMSNorm(d), _m._MinGRUMixer(d), _m._RMSNorm(d), _m._SwiGLU(d, mult)
     h = ffn_hidden(d, mode, mult, out_gate)
+    if mode == "off":
+        return _m._RMSNorm(d), HighwayMixer(d, conv, out_gate, gated=False), _m._RMSNorm(d), SwiGLU(d, h)
     mix = HighwayMixer(d, conv, out_gate)
     if mode == "mixer":
         return nn.Identity(), mix, _m._RMSNorm(d), SwiGLU(d, h)
     return nn.Identity(), mix, nn.Identity(), HighwayFFN(d, h)
 
 
-__all__ = ["HighwayFFN", "HighwayMixer", "MODES", "SwiGLU", "ffn_hidden", "layer"]
+__all__ = ["HighwayFFN", "HighwayMixer", "MODES", "SwiGLU", "ffn_hidden", "layer", "today"]
 __wiring__ = Wiring.WIRED
