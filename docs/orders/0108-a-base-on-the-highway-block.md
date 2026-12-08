@@ -1,5 +1,5 @@
 # 0108 — A new base on a new MinGRU block (highway gates, a causal conv, a SiLU output gate), at the current base's tokens and recipe
-status: in progress (Code B, 2026-12-05)
+status: in progress (Code B, 2026-12-05; run 1 failed, recorded 2026-12-08; three short arms added the same day, Nick: "yes")
 written: 2026-12-05 by Cowork (Nick: "I think we should retrain on the new arch first to test it", then "Train a full new base now", then "I want conv and the gate in": the highway gate on both sub-blocks and the SiLU output gate) · approved: 2026-12-05 by Nick · taker: Code B (Cowork's proposal: the code and the notebooks are CPU work, and Code B built the block; Cowork runs the notebooks) · hypothesis: H-D6 and H-D7 at full scale
 
 ## Why
@@ -89,6 +89,64 @@ block may be somewhat slower a step. The stop rule below can end it after about 
 - 0105's step 3 trainings: held until this order says which base the seats live on. 0105's step 2 measurement goes on.
 - Upcycled experts (H-E25), grilly2's kernels for the conv and the gates, the expand and inner norm of the pasted
   design.
+
+## Run 1 as it went (Cowork, 2026-12-08, from `runs/base_hw/train.log` and its metrics on Drive)
+- **As ordered** (2026-12-05 19:41: d 1,024, 131,072 tokens a step, lr 6e-4): the loss went to NaN at step 50. The
+  gradient norm was 65.18 at step 30.
+- **lr 6e-5, still d 1,024** (19:44): it ran to step 310 with the gradient norm about 2, then was restarted by hand at
+  another width.
+- **d 1,280 from 19:57** (Nick: "I made it a bit larger with 1280 instead of 1024"): out of memory at a sequence of
+  1,596, other batch shapes, seven starts lost to uncorrectable ECC errors on the card (20:11 to 20:19), then micro 32
+  x accum 3 = 98,304 tokens a step. The stop rule was moved to step 18,000 (+0.15, later +0.05).
+- **lr 8e-5:** NaN at step 320. **lr 1e-5** (21:02): NaN at step 11,670. **Resumed from step 10,413 at 8e-6**
+  (2026-12-07 11:46): NaN at step 11,000.
+- **Gradient norm at lr 1e-5:** a median of 4.73 to 5.62 in every 1,000-step window from step 1,000 to 11,660, above
+  the clip (1.0) at every logged step. Today's base: medians 0.456 (steps 300 to 1,000) and 0.386 (1,000 to 2,000),
+  never above 1.05 after step 300 (logged every 10 steps).
+- **Held-out at the same step, not the same tokens** (98,304 against 131,072 a step): at step 2,000, mix 5.2871
+  against today's 3.1196 (+2.1676), `copy` 12.552 against 4.676; at step 11,000, mix 4.0069 against 2.6314 (+1.3754),
+  `copy` 12.026 against 1.561.
+- **Read:** the block as ordered does not train at today's recipe, and the order allowed no tuning. The later runs
+  changed the width, the batch, the learning rate and the stop rule, so they do not answer the order either. The likely
+  cause: no norm is left in a MinGRU layer, so nothing bounds the activations across 21 of them. The design Nick shared
+  on 2026-12-05 kept an RMSNorm before every mixer and a norm before the SiLU gate. Run 1 is not resumed; its slots
+  stay on Drive.
+
+## Three short arms at the base's shape (Nick, 2026-12-08: "yes")
+Nick's point: 0107's small model (8 layers, about 6 of them MinGRU) can pass where a failure that grows layer by layer
+shows only across 21 MinGRU layers. So the parts are tested at the base's own shape, short.
+- **Shape and recipe:** run 1's as ordered: d 1,024, L 32, 131,072 tokens a step, lr 6e-4, warmup 300, seed 0, the same
+  cache and draw. `CB_STEPS=21103`, so the schedule is today's, with a halt at step 2,000 (262,144,000 tokens), where
+  today's base was still at its full rate. `[ref]` reads today's base at every evaluation, as now.
+- **Not rerun:** today's block (its curve is `base450m_metrics.jsonl`), and `both` with the conv and the SiLU gate (run
+  1's first start, NaN at step 50).
+- **Arm 1:** `CB_HIGHWAY=mixer`; SwiGLU keeps its norm and residual.
+- **Arm 2:** `CB_HIGHWAY=mixer CB_CONV=4 CB_OUT_GATE=silu`.
+- **Arm 3:** `CB_HIGHWAY=off CB_CONV=4 CB_OUT_GATE=silu`: today's layer with both norms and residuals, the conv on the
+  mixer's value path and the SiLU output gate inside the mixer. No norm before the gate (the pasted design's inner
+  norm stays out of scope).
+- **Lines, fixed here:**
+  - **Stable:** no NaN to step 2,000, and the median logged gradient norm from step 300 to 2,000 at most 1.0 (the clip;
+    today's 0.456 and 0.386).
+  - **Learning:** the held-out mix at step 2,000 at most 3.1696 (today's 3.1196 + 0.05, the stop rule's margin).
+    `copy` is reported (today's 4.676).
+  - **Then:** the full base takes the arm with the lowest mix at step 2,000 among those that pass both lines; within
+    0.02 of each other, Nick chooses. If none passes, no new base is trained on these parts and the order reports. The
+    full run's width (1,024 as today, or 1,280) is Nick's call; at 1,280 today's base is no longer an exact reference,
+    and the report says so.
+- **Cost:** about 1.1 h of training an arm at run 1's first speed (65.5k tokens a second on that card), plus staging
+  and evaluations.
+- **Build (Code B, agent-b):**
+  1. `highway.check` accepts `off` with the conv and the SiLU gate (arm 3), with the SwiGLU trim for the gate as now.
+     Tests: with the conv at its initial weights and the gate off, today's layer exactly; `step()` token by token
+     reproduces `forward()`; the parameters within 1% of 576M; the flags in the meta export and reload.
+  2. `train_base.py`: `CB_HALT_AT=N` saves a slot at step N after its evaluation, writes `<name>_halted.json` (the
+     step's held-out mix and sources, `copy`, the `[ref]` values and the median gradient norm from step 300) and exits.
+     A rerun that finds that file does nothing. The schedule still comes from `CB_STEPS`.
+  3. A notebook from the same builder (`base_hw_arms.ipynb`): an arm picker (`ARM = 1, 2 or 3`) that sets the flags,
+     `CB_NAME=hw_arm<k>` and its own Drive folder (`runs/hw_arm<k>`), so nothing resumes from `base_hw`'s slots; a
+     last cell that reads the halted files against the lines. `base_hw_pretrain` stays for the full run.
+- 0107's six small runs stay held: they can still split the parts cheaply, but they cannot answer the depth question.
 
 ## Report
 <!-- Claude Code fills this in, then sets status: review -->

@@ -175,14 +175,24 @@ of the token cache), today's block against the gate on the mixer and on both sub
 Not for `base450m_cont`, which was trained with the norms. **At full scale (2026-12-05, Nick):** order 0108 trains a base of today's
 shape, tokens and recipe with a new MinGRU block (Nick, the same day: the gate on both sub-blocks, with H-D7's
 conv and SiLU output gate); held-out mix against `base450m_cont`'s 2.3615 after
-run 1 and 2.2265 after run 2, within 0.03 as good, 0.03 below as better, a stop rule at about 1B tokens.
+run 1 and 2.2265 after run 2, within 0.03 as good, 0.03 below as better, a stop rule at about 1B tokens. **Run 1 (2026-12-08):**
+with H-D7's parts, `both` went to NaN at step 50 at today's recipe (see H-D7). The gate on the mixer alone, at the base's
+shape, is 0108's short arm 1.
 
 **H-D7 — Added 2026-12-05. A causal depthwise conv of width 4 on the MinGRU mixer's value path and a SiLU output gate
 on its result, with H-D6's highway gates in place of the norms, make a block that trains a base at least as well as
-today's at equal tokens, at a decode state still fixed in size.** Status: **OPEN** (order 0108). Source: Nick,
+today's at equal tokens, at a decode state still fixed in size.** Status: **FALSIFIED as stated** (2026-12-08, order
+0108 run 1). Source: Nick,
 2026-12-05 ("I want conv and the gate in"), from a scan design he shared the same day; the conv is what Mamba and
 Griffin carry for sharp local patterns, the SiLU gate is the output gating of gated linear recurrences. The conv starts
 as the identity, so a new layer starts as today's; it adds three past values a layer to the decode state. **Test:**
 0108, a full base of today's shape, tokens and recipe with the block on its 21 MinGRU layers; the stop rule at about 1B
 tokens and the bars against `base450m_cont` (2.3615 after run 1, 2.2265 after run 2, 0.03 either way). Three changes
 at once: the result is the block's; 0107's small runs can split them afterwards.
+**Result (2026-12-08):** at today's recipe (d 1,024, 131,072 tokens a step, lr 6e-4) the loss went to NaN at step 50,
+and the order allowed no tuning. Off-spec runs at d 1,280 and 98,304 tokens a step went to NaN at step 320 (lr 8e-5)
+and step 11,670 (lr 1e-5); at lr 1e-5 the gradient norm's median was 4.73 to 5.62 in every 1,000-step window, every
+step clipped, and the held-out mix at step 11,000 was 1.3754 above today's base at the same step. The likely cause is
+that no norm is left in a MinGRU layer. **Next:** 0108's three short arms at the base's shape (2,000 steps each): the
+conv and the gate behind the mixer's highway gate with SwiGLU's norm kept (arm 2), and with today's norms kept and
+no highway gate (arm 3).
