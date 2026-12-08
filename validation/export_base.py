@@ -34,7 +34,9 @@ A base on the highway block (``meta["highway"]``, orders 0107 and 0108) exports 
 current token's tap last), with no
 ``mixer_norm`` (the gate replaces it); under ``both`` the SwiGLU's own gate is ``ffn.highway_gate.{weight,bias}``,
 with no ``ffn_norm``. ``config.json`` gains ``highway`` and ``ffn_hidden_mingru`` (the trimmed SwiGLU width on those
-layers), and ``conv`` / ``out_gate`` when set. grilly2 does not read these yet (its gate kernel is a later order): its loader refuses the unknown names
+layers), and ``conv`` / ``out_gate`` when set. With ``highway`` off and the conv or the output gate (0108's arm 3)
+the layer keeps both norms (``mixer_norm``, ``ffn_norm``) and its projection has no o rows (g, v, retention[, s]);
+``config.json`` then says ``highway`` off with ``conv`` / ``out_gate``. grilly2 does not read these yet (its gate kernel is a later order): its loader refuses the unknown names
 rather than misreading them. Without ``highway`` the export is unchanged.
 """
 from __future__ import annotations
@@ -133,8 +135,8 @@ def grilly_config(meta: dict, model) -> dict:
     mem = {"mem_every": int(getattr(bb, "mem_every", 0) or 0)}
     if mem["mem_every"]:
         mem.update(mem_topk=bb.mem_topk, mem_key=bb.mem_key, mem_capacity=bb.mem_capacity)
-    if getattr(bb, "highway", "off") != "off":                          # absent off: today's config unchanged
-        i = next(j for j in range(len(bb.mix)) if not bb.is_attn[j])
+    i = next((j for j in range(len(bb.mix)) if not bb.is_attn[j]), None)
+    if i is not None and hasattr(bb.mix[i], "proj"):                    # today's mixer: today's config unchanged
         f = bb.ffn[i].ffn if hasattr(bb.ffn[i], "gate") else bb.ffn[i]
         mem.update(highway=bb.highway, ffn_hidden_mingru=f.g.out_features)
         mix = bb.mix[i]

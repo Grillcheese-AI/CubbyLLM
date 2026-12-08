@@ -305,8 +305,8 @@ class HybridBackbone(nn.Module):
         self.is_attn = [i % self.attn_every == 0 for i in range(n_layers)]
         # highway (order 0107, H-D6; highway.py): "off" (the default) builds today's layers in today's order;
         # "mixer" / "both" put highway gates in place of the MinGRU layers' norms. Attention layers never change.
-        self.highway = _hw.check(highway, conv, out_gate)     # order 0108: conv / out_gate on a gated mixer only
-        if self.highway == "off":
+        self.highway = _hw.check(highway, conv, out_gate)     # order 0108: conv / out_gate, gated or not
+        if _hw.today(highway, conv, out_gate):       # 0108 arm 3: off with conv / out_gate builds below
             self.n1 = nn.ModuleList([_RMSNorm(d_model) for _ in range(n_layers)])
             self.mix = nn.ModuleList([
                 _WindowedAttnMixer(d_model, heads, window) if a else _MinGRUMixer(d_model)

@@ -10,6 +10,9 @@ steps replace the earlier ones; a session that started over (a step-1 record) dr
 if this run's mix is more than ``m`` above the reference's, the run saves and stops (``stop`` returns the reason).
 Off (unset), nothing is read and nothing changes.
 
+``halt_record`` and ``arm_verdict`` serve 0108's three short arms (``CB_HALT_AT``): the record a halted run writes
+(``<name>_halted.json``) and the order's lines read against the three records.
+
 Wired: STANDALONE (``validation/train_base.py`` imports it under ``CB_COMPARE``).
 """
 from __future__ import annotations
@@ -17,7 +20,9 @@ from __future__ import annotations
 import bisect
 import hashlib
 import json
+import math
 import os
+import statistics
 
 __wiring__ = "STANDALONE"
 
@@ -87,3 +92,55 @@ class Reference:
             return (f"stop rule: at step {step} the held-out mix is {c['mix_diff']:+.4f} against today's "
                     f"(line +{self.margin}); saving and stopping")
         return None
+
+
+# order 0108's lines for the short arms, fixed in the order: the median logged gradient norm from step 300 at most the
+# clip, the held-out mix at step 2,000 at most today's 3.1196 + 0.05; within 0.02 of each other, Nick chooses
+GN_LINE, MIX_LINE, TIE = 1.0, 3.1696, 0.02
+
+
+def halt_record(metrics_path: str, step: int, ev: dict, c: dict | None = None, gn_from: int = 300) -> dict:
+    """What a halted run writes: the step's evaluation, the [ref] comparison and the median of the gradient norms
+    logged from ``gn_from`` to ``step`` (this run's metrics file; a resumed session's repeats replace, a start over
+    from step 1 drops what came before)."""
+    gn = {}
+    for line in open(metrics_path, encoding="utf-8"):
+        r = json.loads(line) if line.strip() else {}
+        if r.get("step") == 1 and "loss" in r:
+            gn.clear()
+        if "gnorm" in r and gn_from <= int(r["step"]) <= step:
+            gn[int(r["step"])] = float(r["gnorm"])
+    vals = list(gn.values())
+    finite = all(math.isfinite(x) for x in vals) and math.isfinite(float(ev["_mix"]))
+    return {"step": int(step), "mix": float(ev["_mix"]), "copy": ev.get("_copy"), "val": ev, "compare": c,
+            "gnorm_median": statistics.median(vals) if vals else None, "gnorm_n": len(vals), "gnorm_from": gn_from,
+            "finite": finite}
+
+
+def arm_verdict(arms: dict, at: int = 2000) -> tuple:
+    """``arms``: {arm: its halted record, or None when there is none (a NaN stops a run without one)}.
+    -> (one line an arm, the verdict line). The order's lines: stable and learning; the lowest mix among the arms
+    passing both goes on, within ``TIE`` Nick chooses, none passing means no new base on these parts."""
+    lines, passed = [], {}
+    for k in sorted(arms):
+        r = arms[k]
+        if r is None:
+            lines.append(f"arm {k}: no halted record (NaN or not run): FAILS stable")
+            continue
+        gm = r.get("gnorm_median")
+        stable = r["step"] == at and r.get("finite", True) and gm is not None and gm <= GN_LINE
+        learning = r["mix"] <= MIX_LINE
+        ref = r.get("compare") or {}
+        vs = "" if ref.get("mix_diff") is None else f" ({ref['mix_diff']:+.4f} against today's)"
+        cp = "" if r.get("copy") is None else f"  copy {r['copy']:.3f}"
+        lines.append(f"arm {k}: step {r['step']}  mix {r['mix']:.4f}{vs}{cp}  median gnorm {gm}"
+                     f"  stable {'PASS' if stable else 'FAIL'}  learning {'PASS' if learning else 'FAIL'}")
+        if stable and learning:
+            passed[k] = r["mix"]
+    if not passed:
+        return lines, "no arm passes both lines: no new base is trained on these parts; the order reports"
+    best = min(passed, key=passed.get)
+    near = sorted(k for k in passed if passed[k] - passed[best] <= TIE)
+    if len(near) > 1:
+        return lines, f"arms {near} pass and are within {TIE} of each other: Nick chooses"
+    return lines, f"arm {best} goes on to the full base (the lowest mix of the arms passing both lines)"

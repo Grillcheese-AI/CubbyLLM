@@ -166,7 +166,7 @@ FFN_MULT = _env("CB_FFN_MULT", 2)            # SwiGLU width / D; 2 = every base 
 # order 0108 (H-D6): "mixer" / "both" put highway gates in place of the MinGRU layers' norms (backbone/highway.py, with
 # SwiGLU's trim on those layers); "off" = every base so far, and the meta is unchanged.
 HIGHWAY = _env("CB_HIGHWAY", "off", str)
-# order 0108 (H-D7), on a gated mixer only: a causal depthwise conv of width CB_CONV (0 | 4) on the value path, and an
+# order 0108 (H-D7), on the MinGRU mixer (gated, or with CB_HIGHWAY=off inside today's norms: arm 3): a causal depthwise conv of width CB_CONV (0 | 4) on the value path, and an
 # output gate CB_OUT_GATE (off | silu): m = h * SiLU(W_s x). Absent from the meta at their defaults.
 CONV = _env("CB_CONV", 0)
 OUT_GATE = _env("CB_OUT_GATE", "off", str)
@@ -175,6 +175,11 @@ OUT_GATE = _env("CB_OUT_GATE", "off", str)
 COMPARE = _env("CB_COMPARE", "", str)
 STOP_AT = _env("CB_STOP_AT", 0)
 STOP_MARGIN = _env("CB_STOP_MARGIN", 0.05, float)
+# order 0108's short arms: CB_HALT_AT=N evaluates at step N, saves a slot, writes <name>_halted.json (the step's
+# held-out mix and sources, copy, the [ref] values, the median logged gradient norm from CB_HALT_GN_FROM) and exits.
+# The schedule still comes from CB_STEPS. A rerun that finds the file does nothing. 0 (the default): never.
+HALT_AT = _env("CB_HALT_AT", 0)
+HALT_GN_FROM = _env("CB_HALT_GN_FROM", 300)
 STABLE_END = bool(_env("CB_STABLE_END", 1))  # also keep the pre-decay state (+7 GB on Drive)
 # ── bench / probe ──────────────────────────────────────────────────────────
 BENCH_MICRO = _env("CB_BENCH_MICRO", "8,16,24,32", str)
@@ -938,6 +943,10 @@ def lrprobe(dev):
 
 
 def train(dev):
+    halted = os.path.join(DRIVE_DIR or LOCAL_DIR, f"{NAME}_halted.json")
+    if HALT_AT and os.path.exists(halted):           # the arm is done: a rerun changes nothing
+        print(f"halted at step {HALT_AT} in an earlier session ({halted}); nothing to do", flush=True)
+        return
     enc, dec, v, vp = vocab_sizes()
     meta = arch_meta(v, vp)
     corpus = Corpus(CORPUS, SEQ, VAL_TOKENS, SEED)
@@ -1022,7 +1031,7 @@ def train(dev):
             raise SystemExit(f"the stop rule stopped this run ({stopped}); it does not resume")
         print(f"compared with {COMPARE} ({len(ref.steps)} evaluations)"
               + (f"; stop rule at step {STOP_AT}: more than +{STOP_MARGIN} stops" if STOP_AT else ""), flush=True)
-    stop_rule = None
+    stop_rule, halt = None, None
     loss_fn, tok_loss_fn = make_fns(model, vp, dev)
     metrics_path = os.path.join(DRIVE_DIR or LOCAL_DIR, f"{NAME}_metrics.jsonl")
     mlog = open(metrics_path, "a", encoding="utf-8")
@@ -1098,7 +1107,7 @@ def train(dev):
                 log({"step": step, "loss": tot, "lr": lr, "gnorm": gn, "tok_s": tps,
                      "tokens": tokens_seen, "hours": hours_before + el, "phase": phase})
                 win_t, win_steps = now, 0
-            if step % EVAL_EVERY == 0 or step == sched["steps"]:
+            if step % EVAL_EVERY == 0 or step == sched["steps"] or step == HALT_AT:
                 ev = evaluate(corpus, tok_loss_fn, dev, corpus.probs["stable"])
                 per = "  ".join(f"{k}:{v:.2f}" for k, v in ev.items() if not k.startswith("_"))
                 print(f"  [val] step {step}  mix {ev['_mix']:.4f}  copy {ev['_copy']:.3f}"
@@ -1114,6 +1123,13 @@ def train(dev):
                         log({"event": "stop_rule", "step": step, **c})
                         _write_json(stopped, {"step": step, "reason": stop_rule, **c})
                         break
+                if step == HALT_AT:
+                    from base_compare import halt_record
+                    halt = halt_record(metrics_path, step, ev, c if ref is not None else None, HALT_GN_FROM)
+                    print(f"  halt at step {step}: mix {ev['_mix']:.4f}  median gnorm from {HALT_GN_FROM}"
+                          f" {halt['gnorm_median']}", flush=True)
+                    log({"event": "halt", "step": step})
+                    break
                 if PROBE_SHARDS:
                     pr = fact_probe(model, dev)
                     import recall_split                 # fact_probe imported it (and undid its CB_NO_FLEX default)
@@ -1156,6 +1172,9 @@ def train(dev):
         print(f"finished: {step:,} steps, {tokens_seen/1e9:.2f}B tokens -> {NAME}_final.pt")
     ck.wait()
     mlog.close()
+    if halt is not None:                             # after the slot is saved: the file means the slot exists
+        _write_json(halted, halt)
+        print(f"halted: {halted}", flush=True)
 
 
 def main():
