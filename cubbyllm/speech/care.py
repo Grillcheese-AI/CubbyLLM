@@ -177,7 +177,8 @@ def _record() -> dict:
 
 def turn_level(chat, text: str, lang: str = "en") -> str | None:
     """This turn's level for `CubbyChat` (None: none); a high turn is remembered on the chat for the conversation."""
-    lvl = level(text, bool(getattr(chat, "_care_high", False)), getattr(chat, "appraiser", None), lang)
+    ap = getattr(chat, "appraiser", None)
+    lvl = level(text, bool(getattr(chat, "_care_high", False)), getattr(ap, "care_reader", ap), lang)   # 0113: the trunk's
     if lvl == HIGH:
         chat._care_high = True
     return None if lvl == NONE else lvl

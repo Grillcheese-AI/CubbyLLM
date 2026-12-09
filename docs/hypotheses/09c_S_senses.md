@@ -463,3 +463,7 @@ every readout under 0.50 on emotion. Status: **HOLDS for emotion, SHORT for regi
 emotion 0.5789 on GoEmotions' test split (7 groups; the word codes and the ear's codes side by side, logistic
 regression), registers 0.8622 against the 0.90 line, the bank not learning short of the raw codes; 0.19 ms a text.
 English only. Conversational sentiment labels (Topical-Chat) sit at the majority.
+**Its use (2026-12-09, order 0113):** the same readout over 28 labels behind the trunk's appraiser (the `They seem:`
+line): petal agreement 0.537 on 1,000 GoEmotions test comments in 2.087 ms a turn, against the trunk's 0.644 on
+talk_curve_H (167.61 ms) and 0.0 on the served talk_v3a (668.396 ms; it names no petal); 10.7 points short of the
+trained trunk, `neutral` on 766 of the 1,000.

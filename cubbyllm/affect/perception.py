@@ -1,7 +1,7 @@
 """perception — the trunk as the appraisal stage (emotion) and the content guardian.
 
 Wired: WIRED behind flags (stand-in serve path: `CubbyChat(appraiser=…)`,
-`serve_api --model-appraisal`); nothing in cubbyllm/ imports this.
+`serve_api --model-appraisal`); `affect/tone_read.py` (order 0113) puts a fast read behind its interface.
 
 v5 taught the emitter two recognition tasks the host used to fake
 lexically: message -> "emotion — Plutchik petal" (GoEmotions EN/FR) and
