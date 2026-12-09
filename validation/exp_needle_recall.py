@@ -157,9 +157,9 @@ def _clone_bb(s):
 def _clone(state):
     """Snapshot decode state — cheap next to a prefix. Handles pure-MinGRU
     (all-tensor), hybrid (tuple KV-cache), and episodic-memory (dict-with-store)
-    backbone states uniformly by deep-cloning the whole ``bb`` state."""
-    return {"bb": _clone_bb(state["bb"]),
-            "ctx_sum": state["ctx_sum"].clone(), "ctx_n": state["ctx_n"]}
+    backbone states uniformly by deep-cloning every key: ``ctx_n`` is a device tensor ``step`` adds to in place
+    (shared, every branch bumped it), and a spatial link adds ``scene`` and its rings (0109, 2026-12-09)."""
+    return {k: _clone_bb(v) for k, v in state.items()}
 
 
 @torch.no_grad()
@@ -243,15 +243,14 @@ def main():
     beat(f"start | device {dev}")
     if not CKPT or not os.path.exists(CKPT):
         raise SystemExit("set CB_CKPT")
-    ck = torch.load(CKPT, map_location="cpu")
+    ck = torch.load(CKPT, map_location="cpu", weights_only=False)
     beat(f"checkpoint loaded ({os.path.getsize(CKPT)/1e6:.0f} MB)")
     meta = dict(ck["meta"])            # keep for the untrained-control rebuild below
-    model, d, L, V, kind = build(meta, dev)
+    from probe_model import fresh_model, is_base, load_model   # a train_base checkpoint, or the old flat one
+    d, L, V = int(meta["D"]), int(meta["L"]), int(meta["vocab"])
+    kind = "basis" if is_base(meta) else meta.get("gen", "flat")
+    model = load_model(ck, dev)
     beat(f"model built (d={d} L={L} gen={kind})")
-    trained = [p.detach().clone() for p in ck["params"]]
-    with torch.no_grad():
-        for p, s in zip(model.parameters(), trained):
-            p.copy_(s.to(p.device))
     del ck
     beat("weights loaded")
 
@@ -342,7 +341,7 @@ def main():
         torch.manual_seed(0)
         # SAME meta (incl. backbone) — a partial dict silently built a MinGRU
         # against a hybrid model and the params mismatched (1536 qkv vs 512).
-        fresh, *_ = build(meta, dev)
+        fresh = fresh_model(meta, dev)
         for p, q in zip(model.parameters(), fresh.parameters()):
             p.copy_(q)
     run("CONTROL: untrained model (this is what chance looks like here)")

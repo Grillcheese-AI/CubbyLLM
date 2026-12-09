@@ -53,17 +53,14 @@ def summary(rows: list[dict]) -> dict:
 def main() -> int:
     import torch
     import torch.nn.functional as F
-    from exp_needle_recall import build, prefix_state, _clone
+    from exp_needle_recall import prefix_state, _clone
+    from probe_model import load_model
     from cubbyllm.training.data import _load_tokenizer
     dev = torch.device("cuda" if torch.cuda.is_available() else "cpu")
     amp = dev.type == "cuda"
-    ck = torch.load(os.environ["CB_CKPT"], map_location="cpu")
-    model, *_ = build(dict(ck["meta"]), dev)
-    with torch.no_grad():
-        for p, s in zip(model.parameters(), ck["params"]):
-            p.copy_(s.to(p.device))
+    ck = torch.load(os.environ["CB_CKPT"], map_location="cpu", weights_only=False)
+    model = load_model(ck, dev)                     # a cubby_base checkpoint (build_model + router), 2026-12-09
     del ck
-    model.eval()
     encode, _decode, _eos, _ = _load_tokenizer(os.environ["CUBBY_SPM"])
     probe = [json.loads(l) for l in open(os.environ["CB_PROBE"], encoding="utf-8")]
 
