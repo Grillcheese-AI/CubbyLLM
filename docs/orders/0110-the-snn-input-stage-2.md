@@ -1,5 +1,5 @@
 # 0110 — The SNN input, stage 2: what Cubby sees and hears on one timeline into the same neurons, then what fired into the trunk
-status: approved (Code B; step 2 opens on Nick's word after step 1's read)
+status: in progress (Code B, 2026-12-09: step 1; step 2 opens on Nick's word after step 1's read)
 written: 2026-12-08 by Cowork · approved: 2026-12-08 by Nick ("yes") · taker: Code B (built 0097's stage 1) · hypothesis: H-S13 · follows: 0097 (stage 1), 0096 (the eye's record), 0098 (timed words)
 
 ## Why
