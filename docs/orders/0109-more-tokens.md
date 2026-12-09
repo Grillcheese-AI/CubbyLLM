@@ -1,6 +1,6 @@
 # 0109 — More tokens: the 450M and the grown model on a fresh slice of the pinned cache, at equal hours
-status: proposed (Cowork, 2026-12-08; waiting on Nick's yes)
-written: 2026-12-08 by Cowork (Nick: "wouldnt just training the current model more with more tokens pay more ?", "or we can add tokens to the grow model", "we have 40B tokens in here to train with", and the grown model's checkpoints on Drive) · taker: Code A (the slice and the notebook, at home); Cowork runs the arms on Colab · hypotheses: H-E20 (unparked if approved), and the 450M's own data question
+status: approved (Code A: the slice, the entity lines and the notebook; then Cowork runs arm A, then arm B)
+written: 2026-12-08 by Cowork (Nick: "wouldnt just training the current model more with more tokens pay more ?", "or we can add tokens to the grow model", "we have 40B tokens in here to train with", and the grown model's checkpoints on Drive; then "can we add the era the entities live in (world id) ?") · approved: 2026-12-08 by Nick ("yes") · taker: Code A (the slice and the notebook, at home); Cowork runs the arms on Colab · hypotheses: H-E20 (unparked if approved), and the 450M's own data question
 
 ## Why
 0108's arm 3 (the conv and the SiLU gate inside today's norms) tracks today's base within about 0.015 of held-out mix
@@ -25,6 +25,16 @@ annealed checkpoint went into climbing out of the re-warm. So both arms here sta
 - **In plain words:** feed today's model more of the text it has never seen, and see whether the bigger grown model
   gets more out of the same hours.
 
+**Entity lines (Nick, 2026-12-08: "could we just add entities from wikidata so it recognize them?", then the era as a
+world id).** Not facts to memorize (they stay in the checked store, order 0055) but a two-language who's-who: one short
+line an entity with what it is, its other names, the reality world it lives in and its years.
+- **What it brings:** Cubby recognizes more names in questions and in its facts block, knows what kind of thing each
+  is and when it lived, tells namesakes centuries apart, and its era labels match the store's world ids.
+- **Over a conventional model:** big models pick up names and dates unevenly from web text and mix up eras; Cubby
+  learns each entity's kind and place in time from the same Wikidata its store answers from, in the store's worlds.
+- **In plain words:** Cubby studies a who's-who in English and French, with when each one lived, while the facts
+  themselves stay in its encyclopedia.
+
 ## Build (Code A)
 1. **The slice** (at home, numpy only): `validation/make_base_cache.py --src <pinned cache> --dst <drive>/cubbyllm/token_cache_c3
    --exclude-frac 0.2 --exclude-dir <token_cache_cont>`, so no block either earlier run read is taken; the held-out tails
@@ -37,7 +47,21 @@ annealed checkpoint went into climbing out of the re-warm. So both arms here sta
    S = 1024, `CB_HOURS` = the arm's hours (the arms run at different speeds, so they are compared at their ends, not
    step by step). The grown arm with `CB_GRAD_CKPT=1` and the largest micro that fits (the memory reads stay in; S = 1024 keeps them cheap; they are
    not gated). A last cell reads both arms against the lines below.
-3. **Tests:** both stable_end checkpoints load and give their logged held-out mix on a small batch; the slice's blocks
+3. **The entity lines** (at home, from 0055's hot store, the 2025-12-29 dump; Wikidata is CC0):
+   - **Which entities:** those with an English or French Wikipedia page (a sitelink); the count is reported.
+   - **The line,** per language where the entity has a label: `label — description · aka alias, alias · reality:<Era> ·
+     <years>`. Era by `cubbyllm.worlds.books.era_of_year`, so the labels are the store's (Prehistory, AncientClassical,
+     MiddleAges, EarlyModern, Modern). Years from the entity's own truthy dates: people birth and death (P569, P570);
+     organizations, places and works inception and end (P571, P576) or publication (P577); events point in time
+     (P585) or start and end (P580, P582); BC written as BC. A span that ends in a later era carries both world ids,
+     the earlier first. No date: no era and no years, never a guess. Aliases at most five, the store's order.
+   - **The shard:** the lines shuffled by entity and tokenized with the base's tokenizer as `entities` in the slice,
+     at 3% of the mix in the stable phase and the decay, both arms alike (at most 2 epochs in arm A's hours; if it would
+     be more, report and lower the share). Its held-out tail is whole entities that never appear in training (both
+     languages), so the held-out read is on unseen names.
+   - **The 13 sources' held-out mix keeps today's weights**, read without `entities`, so every number stays comparable
+     to 2.2265; `entities` is read apart.
+4. **Tests:** both stable_end checkpoints load and give their logged held-out mix on a small batch; the slice's blocks
    overlap neither earlier subset (`_subset.json`); the notebook builds; a tiny two-arm smoke with `CB_HOURS` tiny.
 
 ## The runs (Cowork, Colab A100, one arm at a time)
@@ -53,6 +77,9 @@ annealed checkpoint went into climbing out of the re-warm. So both arms here sta
   and the seats are retrained or re-checked in orders of their own.
 - **Growth (H-E20 gate 1):** arm B's final held-out mix at most arm A's + 0.02 = growth pays at these hours; more than
   0.05 above = growth stays killed (H-E20's kill line); between = report, no decision.
+- **Entity lines (reported, not gated):** the `entities` held-out loss at each arm's start and end; and an era probe on
+  1,000 held-out entities with a date: given the line up to `reality:`, the era the model scores highest, against
+  the true era, beside the share of the most common era (the floor to beat).
 - **Reported, not gated:** the 13 sources, the loss curves side by side, tokens a second, the needle at 1,024 and 2,048
   for arm B (its reads, at S = 1024 training).
 
@@ -66,6 +93,8 @@ annealed checkpoint went into climbing out of the re-warm. So both arms here sta
 ## Out of scope
 - 0045's rented card (this order uses its tools on Colab instead), tokenizing more of the raw folders, the memory
   read's own gate (H-E20 gate 2), the seats on a new base.
+- A facts-block shard (Wikidata statements as the host's facts block with questions): Nick chose the entity lines.
+- **Order of the runs:** arm A first; arm B starts after arm A's readout.
 
 ## Report
 <!-- Claude Code fills this in, then sets status: review -->

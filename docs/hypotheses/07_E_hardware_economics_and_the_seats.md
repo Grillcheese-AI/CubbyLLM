@@ -1384,7 +1384,10 @@ arm ended 0.089 above the continuation's own final (2.315 against 2.227), its re
 against 16.8% shuffled, as H-K2 records), and a read past the window changes nothing on 100% of program emissions and
 93% of talk prompts today (the probes above). Order 0045 keeps the control arm. The grown arm comes back only with a new
 reason: prompts that reach past the window (long conversations, 0079) or H-K2's surprise-gated store. Status: **PARKED**
-(the control arm continues under 0045).
+(the control arm continues under 0045). **Unparked (2026-12-08, Nick's yes to order 0109):** a new reason, fresh data: about
+60% of the pinned cache (17.74B tokens) has never been trained on. 0109's arm B continues `grow_mem_grown_stable_end`
+against the 450M (arm A) at equal hours (20 A100-hours each), S = 1024, on the same fresh slice; gate 1 as above
+(+0.02 pays, more than +0.05 stays killed). Status: **OPEN (order 0109, arm B after arm A).**
 
 **H-E21 - (added 2026-11-20, order 0079) Chat in Cubby's own words, with checked facts:** a talk seat trained on natural
 multi-turn conversations in Cubby's character, whose facts come from a block the host hands over, is judged as good as
