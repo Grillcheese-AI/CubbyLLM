@@ -1,0 +1,123 @@
+{
+ "order": "0108",
+ "date": "2026-12-08",
+ "blocks": {
+  "base450m": {},
+  "base_hw": {
+   "highway": "both",
+   "conv": 4,
+   "out_gate": "silu"
+  },
+  "hw_arm3": {
+   "conv": 4,
+   "out_gate": "silu"
+  }
+ },
+ "shape": {
+  "d": 1024,
+  "L": 32,
+  "attn_every": 3,
+  "window": 512,
+  "heads": 4,
+  "batch": 1
+ },
+ "tokens": 600,
+ "warmup": 600,
+ "threads": 6,
+ "torch": "2.4.1+cpu",
+ "cpu": "Intel64 Family 6 Model 151 Stepping 5, GenuineIntel",
+ "note": "CPU, random weights, the trunk alone; read the arms against each other",
+ "arms": {
+  "base450m": {
+   "median_ms": 64.11,
+   "p90_ms": 70.088,
+   "mingru_layer_ops": 37,
+   "ops_by_name": {
+    "mul": 7,
+    "t": 6,
+    "add": 5,
+    "addmm": 3,
+    "mm": 3,
+    "pow": 2,
+    "mean": 2,
+    "rsqrt": 2,
+    "sigmoid": 2,
+    "select": 1,
+    "tanh": 1,
+    "mul_": 1,
+    "add_": 1,
+    "silu": 1
+   },
+   "norm_reductions": 4,
+   "state_numbers": 11561505,
+   "mingru_state_numbers": 1024,
+   "trunk_params": 313654272,
+   "median_vs_today": 0.0,
+   "params_vs_today": 0.0
+  },
+  "base_hw": {
+   "median_ms": 65.776,
+   "p90_ms": 72.479,
+   "mingru_layer_ops": 50,
+   "ops_by_name": {
+    "slice": 8,
+    "mul": 8,
+    "t": 6,
+    "add": 4,
+    "sigmoid": 4,
+    "select": 3,
+    "mm": 3,
+    "addmm": 2,
+    "silu": 2,
+    "sub": 2,
+    "split": 1,
+    "sum": 1,
+    "unsqueeze": 1,
+    "cat": 1,
+    "copy_": 1,
+    "mul_": 1,
+    "tanh": 1,
+    "add_": 1
+   },
+   "norm_reductions": 0,
+   "state_numbers": 11626017,
+   "mingru_state_numbers": 4096,
+   "trunk_params": 313761792,
+   "median_vs_today": 0.026,
+   "params_vs_today": 0.00034
+  },
+  "hw_arm3": {
+   "median_ms": 66.014,
+   "p90_ms": 71.465,
+   "mingru_layer_ops": 54,
+   "ops_by_name": {
+    "mul": 10,
+    "slice": 8,
+    "add": 6,
+    "t": 5,
+    "select": 3,
+    "mm": 3,
+    "pow": 2,
+    "mean": 2,
+    "rsqrt": 2,
+    "sigmoid": 2,
+    "silu": 2,
+    "addmm": 1,
+    "split": 1,
+    "sum": 1,
+    "unsqueeze": 1,
+    "cat": 1,
+    "copy_": 1,
+    "mul_": 1,
+    "tanh": 1,
+    "add_": 1
+   },
+   "norm_reductions": 4,
+   "state_numbers": 11626017,
+   "mingru_state_numbers": 4096,
+   "trunk_params": 313783296,
+   "median_vs_today": 0.0297,
+   "params_vs_today": 0.00041
+  }
+ }
+}

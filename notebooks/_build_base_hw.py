@@ -236,6 +236,8 @@ if step == {r['env']['CB_STEPS']}:
     if arms:
         return [head, setup, picker, paths, config, run_cell, code(r"""
 # --- 6. the three arms against the order's lines (reads every arm's record; the verdict counts once all three ran) ---
+import importlib, base_compare
+importlib.reload(base_compare)                          # a session that imported it before a pull reads the new one
 from base_compare import arm_verdict
 recs = {}
 for k in (1, 2, 3):
