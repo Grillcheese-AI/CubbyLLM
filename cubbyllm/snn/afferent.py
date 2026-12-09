@@ -113,15 +113,21 @@ class Neurons:
         tau = self.s.gif_tau * chem.modulate_tau(1.0) / rest.modulate_tau(1.0)
         return th, tau
 
-    def run(self, currents: np.ndarray, chem=None) -> np.ndarray:
-        """(pieces, neurons) currents -> (pieces, neurons) activity: each piece's spike count over its T steps."""
+    def run(self, currents: np.ndarray, chem=None, chunk: int = 1024) -> np.ndarray:
+        """(pieces, neurons) currents -> (pieces, neurons) activity: each piece's spike count over its T steps. One
+        timeline, run `chunk` pieces at a time with the neurons' state carried over (the same numbers as one pass;
+        an hour of frames would not fit in memory at once)."""
         c = np.asarray(currents, np.float32) + np.float32(self.offset)
         if self.dense or not len(c):
             return c
         th, tau = self.modulation(chem)
-        steps = np.repeat(c, self.s.T, axis=0)[None]     # (1, pieces * T, neurons): step s from row s // T
-        spikes, _ = GIF(L=self.s.L, tau=tau, threshold=th, alpha=self.s.alpha).run(steps)
-        return spikes[0].reshape(len(c), self.s.T, -1).sum(1)
+        gif, state, out = GIF(L=self.s.L, tau=tau, threshold=th, alpha=self.s.alpha), None, []
+        for a in range(0, len(c), chunk):
+            part = c[a:a + chunk]
+            steps = np.repeat(part, self.s.T, axis=0)[None]   # (1, pieces * T, neurons): step s from row s // T
+            spikes, state = gif.run(steps, state)
+            out.append(spikes[0].reshape(len(part), self.s.T, -1).sum(1))
+        return np.concatenate(out)
 
     def share(self, turns: list[np.ndarray]) -> float:
         """The share of (piece, neuron) pairs that fire over the turns' currents."""
