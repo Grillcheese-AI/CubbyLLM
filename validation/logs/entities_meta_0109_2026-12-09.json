@@ -1,0 +1,14 @@
+{
+ "order": "0109",
+ "entities": 26950407,
+ "with_a_line": 26949940,
+ "lines_en": 26061009,
+ "lines_fr": 11049852,
+ "dated": 9027606,
+ "tokens": 1229972192,
+ "held_out_tokens": 4831293,
+ "held_out_entities": 105689,
+ "probe": 1000,
+ "held_out_rule": "SHA-256 of 0109:entity:<Q-id> starts 00",
+ "eos": 127936
+}

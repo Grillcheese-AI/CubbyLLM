@@ -178,6 +178,7 @@ def main(argv=None) -> int:
     with open(out / "entities.u32.tmp", "wb") as w:
         for b in order:
             rows = sorted((json.loads(l) for l in open(tmp / f"{b}.jsonl", encoding="utf-8")), key=lambda r: r["h"])
+            rows = [r for i, r in enumerate(rows) if i == 0 or r["h"] != rows[i - 1]["h"]]   # a resumed pass: an entity once
             for i in range(0, len(rows), a.batch):
                 chunk = rows[i:i + a.batch]
                 ids = []

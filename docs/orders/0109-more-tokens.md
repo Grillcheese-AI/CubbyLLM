@@ -107,6 +107,12 @@ line an entity with what it is, its other names, the reality world it lives in a
   its facts (occupation, citizenship, places, country, author, ...), named by label, after the era (the probe's prefix
   is unchanged). `wdstore sitelinked <dir> <out> all`; `validation/builders/entity_facts_0109.py`. The share is set
   once the shard's size is known (at most ~1.5 passes).
+- **Built (2026-12-09):** the store pass stopped at chunk ~671 of 843 (Nick: stop and build; `--from-chunk` resumes it):
+  26.95M entities, 9.03M dated, 26.06M English lines and 11.05M French, 1.230B tokens, 4.83M held out (105,689
+  entities), `validation/logs/entities_meta_0109_2026-12-09.json`. At 30% of 4.92B the run reads it 1.2 times; the
+  share stays. The era probe's 1,000 held-out entities are 91.8% Modern (58 EarlyModern, 16 MiddleAges, 8
+  AncientClassical), so the majority floor is 91.8%: the probe as pre-registered can barely show anything. A probe
+  drawn evenly across the eras is Cowork's call.
 
 ## Report
 <!-- Claude Code fills this in, then sets status: review -->
