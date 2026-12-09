@@ -2,6 +2,10 @@
 -> the watch record, kept in the store. A file Cubby has already watched with these settings and this CubeMind gives
 back the record it made then, so a second watch neither re-counts the taste nor changes the record.
 
+With ``CB_SNN_TIMELINE=1`` (order 0110) the bridge also returns each read frame's signal, and the record gains
+``"snn"``: the frames through 0097's neurons, bound by scene (`cubbyllm.snn.timeline`). The settings then carry
+``"frames": True``, so that record is kept under its own key; off, the record and its key are unchanged.
+
 The owner's folders: ``CUBBY_EYE_ALLOW`` (`;`-separated, from the local config); a path outside them is refused.
 
 Wired: WIRED (`cubby_serve.watch`).
@@ -49,6 +53,9 @@ def watch(path, *, keep: R.Store | None = None, run=eye_client.run, commit=eye_c
     if not allowed(path):
         return {"ok": False, "error": "not in the folders I may watch"}
     settings = dict(settings or R.SETTINGS)
+    from ..snn import timeline
+    if timeline.on():
+        settings["frames"] = True
     digest, version = R.sha256(path), commit()
     key = keep.key(digest, settings, version)
     held = keep.get(key)
@@ -58,6 +65,8 @@ def watch(path, *, keep: R.Store | None = None, run=eye_client.run, commit=eye_c
     if not got.get("ok"):
         return {"ok": False, "error": got.get("error") or "could not watch"}
     rec = R.build(digest, got, settings, version, keep.nearest(got.get("fingerprint", ""), digest))
+    if settings.get("frames"):
+        rec = timeline.attach(rec, got.get("frames") or [])
     text = keep.add(key, rec, today or _dt.date.today().isoformat())
     return {"ok": True, "record": rec, "text": text, "cached": False}
 
