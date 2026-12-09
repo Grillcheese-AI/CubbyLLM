@@ -49,6 +49,18 @@ Read the same day:
    - **Against the dense control** (the same currents, no neurons): the same two reads, reported side by side.
    - **Reported:** the share of neurons firing, the cost per minute, the hormones' effect at three states.
    - **Kill:** bursts find under 70% of the cuts. Then the eye's current is wrong, and step 2 does not open.
+6. **Changed before the held read** (Cowork, 2026-12-09, on Code B's findings in the inbox; the lines keep their
+   numbers):
+   - **The cuts to find are true cuts** on held synthetic clips at six paces (`tests/eye/make_clip.py` with its drift,
+     seeds never used to set anything). Once there is motion, 0096's detector flags far more than the true cuts (1 true
+     cut gave 95, 4 gave 63, 7 gave 50), so its cuts are no ground truth. On the real clips, the bursts against 0096's
+     cuts are reported beside the line, not as it.
+   - **A burst** is the firing share over 3 times its running median, the median floored at the rest share (0097's
+     2%), so a burst is at least 6% of the neurons. The eye's gain is 10, as calibrated; nothing is set on held clips.
+   - **The clips:** CubeMind's four short clips and the hour as they are on the machine (counts only, nothing of them
+     in the repo), beside the six synthetic paces; no download.
+   - **The neurons run on the CPU:** grilly2's LIF step (one binary spike a step, a fixed threshold) cannot match
+     0053's GIF (up to 16 a step, an adaptive threshold). A GIF step on the card is Nick's call, as an order of its own.
 
 ## Step 2: what fired, into the trunk (`CB_SNN_INJECT`, off by default; opens on Nick's word after step 1)
 - **The projector:** 8,192 → r → 1,024 (r = 64 unless the report says why not), its output layer at zero, so at step
