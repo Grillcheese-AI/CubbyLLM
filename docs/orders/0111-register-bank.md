@@ -1,5 +1,5 @@
 # 0111 — A register bank that teaches itself tone: competitive Hebbian assemblies over word and sentence codes, against plain controls
-status: in progress (Cowork, coding at Nick's request, 2026-12-08; branch `cowork/0111`)
+status: review (Cowork, 2026-12-09: the read hits the kill line; H-S14 falsified as designed; the code on the local branch `cowork/0111`, not pushed)
 written: 2026-12-08 by Cowork · approved: 2026-12-08 by Nick ("now I wanted to add tone detection ... I think it sounds like a good idea", a design he got from Gemini; then "you can code it too while A and B are busy") · taker: Cowork (CLAUDE.md gives library code to Claude Code; Nick asked Cowork to build this one while both sessions are busy) · hypothesis: H-S14 (added with this order)
 
 ## Why
@@ -70,11 +70,66 @@ Read the same day (Cowork, with Nick):
 - Fiction genres by work (war, romance): the worlds' fiction metadata has no genre field yet.
 
 ## Report
-<!-- filled in by the taker, then status: review -->
-- **Commits:**
+<!-- Cowork, 2026-12-09 -->
+**In one line:** the learning rule makes the bank worse than the same bank not learning, on every input, and it
+forgets what it learned first (32.5, 29.5 and 67.0 points): the kill line. H-S14 is falsified as designed.
+
+- **Commits:** `52b61f5` on the local branch `cowork/0111` (from master `e9eab59`); not pushed (Nick's word first).
 - **Files:**
-- **Tests:**
-- **Measured:** <against each line>
-- **Not verified here:**
+  - `cubbyllm/snn/register_bank.py`: the reference, numpy (the bank, its spiking form, online k-means, the fixed form).
+  - `cubbyllm/ops/grilly_register.py` (Nick: "snn shouldn't be cpu based ... we should use grilly2 modules and
+    shaders", "grilly2 should be torch 1:1"): the same arithmetic in torch's API only, on grilly2 (`import grilly`)
+    or torch (`lib=torch`); grilly2's fused LIF step for the spiking form.
+  - `validation/exp_0111_register.py`, `validation/register_data_0111.py`: the read (numbers only).
+  - `tests/snn/test_register_bank_0111.py`, `tests/ops/test_grilly_register_0111.py`.
+  - Logs: `exp_0111_register_2026-12-09_grilly_we.json` (inputs W and E), `_grilly_wi.json` (W keeping its IDF weight).
+- **Tests:** 23 pass with `python3` (grilly2 and torch), the 0097 SNN tests and the guards included: the card matches
+  the reference while learning (1e-4), the spiking form differs on at most 0.2% of the spike counts, and the same file
+  run on torch gives what grilly2 gives. With `.venv-dml` (grilly v1) the card test skips.
+- **Measured** (the card, an RX 6750 XT; 9 registers x 100 stream / 50 fit / 50 test documents of 200 tokens or 10
+  lines; tone: Ekman's 7 groups x 150 fit / 100 test single-label comments; chance 11% and 14%):
+
+  | input | arm | registers | tone | first four, old readout after the rest (drop) |
+  |---|---|---|---|---|
+  | W (word codes, unit-normed) | raw | 0.7844 | 0.3671 | - |
+  | | bank_fixed | 0.7267 | 0.3171 | - |
+  | | bank | 0.5711 | 0.2071 | 0.89 -> 0.565 (0.325) |
+  | | spiking | 0.6200 | 0.2000 | 0.92 -> 0.365 (0.555) |
+  | | kmeans | 0.5444 | 0.2157 | 0.795 -> 0.695 (0.100) |
+  | E (the ear's sentence codes) | raw | 0.7600 | 0.3343 | - |
+  | | bank_fixed | 0.6644 | 0.2114 | - |
+  | | bank | 0.4956 | 0.1786 | 0.80 -> 0.505 (0.295) |
+  | | spiking | 0.4933 | 0.1814 | 0.735 -> 0.38 (0.355) |
+  | | kmeans | 0.5156 | 0.1643 | 0.665 -> 0.46 (0.205) |
+  | Wi (W with its IDF weight) | raw | 0.8089 | 0.4886 | - |
+  | | bank_fixed | 0.7844 | 0.3757 | - |
+  | | bank | 0.5644 | 0.2114 | 0.92 -> 0.25 (0.670) |
+  | | spiking | 0.5378 | 0.1543 | 0.92 -> 0.25 (0.670) |
+  | | kmeans | 0.6889 | 0.2729 | 0.94 -> 0.615 (0.325) |
+
+  - **Learning matters:** no. `bank` is 15.6 (W), 16.9 (E) and 22.0 (Wi) points under `bank_fixed`.
+  - **Nothing lost:** no. `bank` is 21.3, 26.4 and 24.5 points under `raw`.
+  - **It keeps what it learned:** no; **kill:** yes (drops of 32.5, 29.5 and 67.0 points; the line is 20).
+  - **Healthy units:** yes (every unit wins; the top unit 3.3%, 4.5%, 3.5% of the steps).
+  - **The spikes' line:** held on W (+4.9) and E (-0.2), not on Wi (-2.7).
+  - **Cost:** the card learns a stream of 121,759 words in 16.6 s (the CPU took 38.8 s for a fifth of it).
 - **Found on the way:**
-- **Questions:**
+  - **What survives:** the bank not learning (a sparse random projection with k winners) keeps 93% (W) and 97% (Wi)
+    of the raw codes' register accuracy in 1,024 numbers instead of 10,240. The registers are in the codes; the
+    learning rule is what loses them.
+  - **A slower rule does not save it** (exploratory, not a line): at a learning rate of 0.002, W's `bank` reads
+    0.5267 (lower than at 0.02).
+  - **The design's homeostasis rate (0.05) is too slow:** on a stream with one strong shared direction, 0.2 left 66% of
+    64 units silent and one unit winning 31% of the steps; the module uses 1.0.
+  - **Unit-norming each word drops the served encoder's IDF weight** (0097's W does this too); keeping it (Wi) helps
+    the raw codes and the fixed bank, not the learning one.
+  - **The spiking form saturates:** at T = 4 most winners fire on every step, so it picks the bank's winners (ties go
+    by drive) and learns with binary activity.
+  - **Tone from a bag of codes is weak** (raw at best 0.4886 over 7 groups): a labelled readout (as the `ear`
+    learns valence) is the route for tone, not unsupervised assemblies.
+  - **grilly2 has no `Tensor.std`** (torch has): the card code writes it out; a gap for torch 1:1.
+  - **The machine's `python3`** (the Store Python 3.12) now imports grilly2 (a `.pth` to grilly2's `python/`, as
+    grilly2's own venv does; building from source needs the LunarG Vulkan SDK); grilly v1 was uninstalled from it
+    (Nick: "install it"); cubemind and elephant still import there.
+- **Questions:** whether to push `cowork/0111` (the card bank and the tests stand on their own), and whether tone goes
+  on as a labelled readout over the raw codes (a small order) or stops here.

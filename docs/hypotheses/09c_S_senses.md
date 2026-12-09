@@ -450,4 +450,7 @@ dimensions, better than the same bank not learning, and keeps the registers it l
 Source: Nick, 2026-12-08 (a design he got from Gemini, "I think it sounds like a good idea"). Validate: order 0111's
 read on held documents from the pinned cache's held-out tails and people's lines, against the bank not learning,
 online k-means and the raw codes, with a spiking form beside it. Kill: the first registers drop more than 20 points
-after the others are learned. Status: **proposed (2026-12-08); order 0111.**
+after the others are learned. Status: **FALSIFIED as designed (2026-12-09, order 0111):** the learning bank reads
+registers 15.6 to 22.0 points under the same bank not learning, and forgets the first four registers by 29.5 to 67.0
+points (the kill line is 20). What survives: the bank not learning keeps 93-97% of the raw codes' accuracy in 1,024
+numbers. Tone from a bag of codes is weak at best (0.4886 over 7 groups).
