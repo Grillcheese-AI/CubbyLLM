@@ -144,6 +144,8 @@ SOURCES = _env("CB_SOURCES", "", str)        # corpus_sources.json (names + pinn
 MIX = _env("CB_MIX", "base", str)            # base | pinned
 MIX_JSON = _env("CB_MIX_JSON", "", str)      # {"name": mult} overrides for the stable phase
 DECAY_JSON = _env("CB_DECAY_JSON", "", str)  # {"name": mult} overrides for the decay phase
+SHARE_JSON = _env("CB_SHARE_JSON", "", str)  # {"name": share} fixed shares of the draw, read apart (validation/mix_shares.py)
+EVAL_START = _env("CB_EVAL_START", 0)         # 1: evaluate once before the first step of a fresh run (order 0109)
 VAL_TOKENS = _env("CB_VAL_TOKENS", 2_000_000)  # held-out tail per shard (<= 5% of it)
 TOKENIZER = _env("CUBBY_SPM", "", str)
 # ── cadence / io ───────────────────────────────────────────────────────────
@@ -243,6 +245,14 @@ class Tokens:
         return self.ids.shape
 
 
+def _shares():
+    here = os.path.dirname(os.path.abspath(__file__))
+    if here not in sys.path:
+        sys.path.insert(0, here)
+    import mix_shares
+    return mix_shares
+
+
 class Corpus:
     """Memmapped ``<source>.u32`` shards; the tail of each is validation. A shard with a
     ``<source>.pos.i16`` beside it carries a place per token (the spatial shard); windows
@@ -305,6 +315,8 @@ class Corpus:
                 "stable": self._norm({n: size[n] * stable.get(n, 1.0) for n in self.names}),
                 "decay": self._norm({n: size[n] * decay.get(n, 1.0) for n in self.names}),
             }
+        self.shares = _shares().parse(SHARE_JSON)               # order 0109; empty: the probs as before
+        self.probs = {k: _shares().apply(v, self.names, self.shares) for k, v in self.probs.items()}
 
     def _norm(self, w: dict) -> np.ndarray:
         v = np.array([max(float(w[n]), 0.0) for n in self.names], dtype=np.float64)
@@ -782,7 +794,7 @@ def evaluate(corpus, tok_loss_fn, dev, probs) -> dict:
         x, y = corpus.val_batch(n, EVAL_WINDOWS)
         out[n] = float(tok_loss_fn(x.to(dev), y.to(dev)).mean())
         mix += probs[i] * out[n]
-    out["_mix"] = mix
+    out["_mix"] = mix if not getattr(corpus, "shares", None) else _shares().mix(out, corpus.names, probs, corpus.shares)
     # in-context copy: a random half-sequence, then the same again. Loss on the
     # repeat falls toward 0 once an induction/copy circuit exists.
     g = torch.Generator().manual_seed(1234)
@@ -1042,6 +1054,10 @@ def train(dev):
     if TRAIN_ONLY:
         log({"event": "train_only", "part": TRAIN_ONLY, "trainable": n_train, "peak_lr": peak})
 
+    if EVAL_START and start == 0:                   # order 0109 (CB_EVAL_START=1): the start's held-out losses, logged
+        ev = evaluate(corpus, tok_loss_fn, dev, corpus.probs["stable"])
+        print(f"  [val] step 0  mix {ev['_mix']:.4f}  copy {ev['_copy']:.3f}", flush=True)
+        log({"step": 0, "val": ev})
     t_start = time.perf_counter()
     last_ckpt = t_start
     stable_saved = start >= sched["decay_start"]

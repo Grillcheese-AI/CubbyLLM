@@ -29,6 +29,9 @@ again: they have no unseen blocks.
 
   python validation/make_base_cache.py --src <token_cache> --dst <drive>/cubbyllm/token_cache_cont \
       --frac 0.2 --exclude-frac 0.2
+
+``--dry`` writes nothing: it prints each shard's blocks, the epoch table and the total GB, with the free space where
+``--dst`` would go (order 0109: report before writing; ``--frac`` is chosen from this table).
 """
 from __future__ import annotations
 
@@ -80,8 +83,10 @@ def main():
                     help="an earlier subset of the same --src, by its --frac; take no block it took")
     ap.add_argument("--exclude-dir", action="append", default=[],
                     help="an earlier subset's directory (its _subset.json); take no block it took")
+    ap.add_argument("--dry", action="store_true", help="write nothing; print the table, the GB and the free space")
     a = ap.parse_args()
-    os.makedirs(a.dst, exist_ok=True)
+    if not a.dry:
+        os.makedirs(a.dst, exist_ok=True)
     prev = []
     for d in a.exclude_dir:
         with open(os.path.join(d, "_subset.json"), encoding="utf-8") as f:
@@ -116,7 +121,9 @@ def main():
             blk = BLOCK
         record[name] = {"starts": starts, "block": blk}
         want = len(starts) * blk + hold
-        if os.path.exists(out) and os.path.getsize(out) == 4 * want:
+        if a.dry:
+            print(f"  {name:16s} {n:>14,} -> {want:>14,} tokens{note}", flush=True)
+        elif os.path.exists(out) and os.path.getsize(out) == 4 * want:
             print(f"  {name:16s} already built ({want:,} tokens)")
         else:
             with open(out + ".tmp", "wb") as f:
@@ -127,6 +134,12 @@ def main():
             print(f"  {name:16s} {n:>14,} -> {want:>14,} tokens{note}", flush=True)
         hold_map[name] = hold
         sizes[name] = (n, want - hold)
+    if not a.dry:
+        write_meta(a, hold_map, sizes, record)
+    report(a, hold_map, sizes)
+
+
+def write_meta(a, hold_map: dict, sizes: dict, record: dict) -> None:
     with open(os.path.join(a.dst, "_holdout.json"), "w", encoding="utf-8") as f:
         json.dump(hold_map, f, indent=1)
     # the mix must follow the ORIGINAL shard sizes: a subset that keeps small
@@ -138,6 +151,8 @@ def main():
         json.dump({"frac": a.frac, "exclude_frac": a.exclude_frac, "exclude_dir": a.exclude_dir,
                    "shards": record}, f)
 
+
+def report(a, hold_map: dict, sizes: dict) -> None:
     sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
     try:
         from train_base import DECAY, QUALITY, DECAY_FRAC
@@ -156,7 +171,13 @@ def main():
         ep = (st * ps[k] + dc * pd[k]) / kept
         print(f"{k:16s} {kept:>14,}  {ep:6.2f}{'  <-- raise --frac' if ep > 4 else ''}")
     gb = sum(4 * (kept + hold_map[k]) for k, (n, kept) in sizes.items()) / 1e9
-    print(f"\ntotal {gb:.1f} GB in {a.dst}")
+    print(f"\ntotal {gb:.1f} GB in {a.dst}" + ("  (dry: nothing written)" if a.dry else ""))
+    probe = a.dst
+    while probe and not os.path.exists(probe):
+        probe = os.path.dirname(probe.rstrip("/\\")) if os.path.dirname(probe.rstrip("/\\")) != probe else ""
+    if probe:
+        import shutil
+        print(f"free where it goes: {shutil.disk_usage(probe).free / 1e9:.1f} GB")
 
 
 if __name__ == "__main__":

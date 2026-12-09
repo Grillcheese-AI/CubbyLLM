@@ -1,0 +1,32 @@
+  arxiv                12,253,094 ->     12,253,094 tokens  (whole again: no unseen blocks)
+  books               970,395,234 ->    360,612,992 tokens  (342 fresh blocks of 551 unseen)
+  fineweb_edu       1,938,323,258 ->    719,225,984 tokens  (684 fresh blocks of 1,106 unseen)
+  kbtxt               339,332,444 ->    127,829,120 tokens  (120 fresh blocks of 191 unseen)
+  nemotron_code     1,271,326,808 ->    471,762,048 tokens  (448 fresh blocks of 483 unseen)
+  nemotron_legal      724,676,124 ->    270,435,456 tokens  (256 fresh blocks of 410 unseen)
+  nemotron_qa       1,636,686,250 ->    607,028,352 tokens  (577 fresh blocks of 932 unseen)
+  pretrain_ext            890,721 ->        890,721 tokens  (whole again: no unseen blocks)
+  unified           6,426,274,403 ->  2,379,121,792 tokens  (2,267 fresh blocks of 3,674 unseen)
+  verified_facts      824,772,286 ->    307,135,616 tokens  (291 fresh blocks of 467 unseen)
+  wiki_full         3,044,756,203 ->  1,128,170,624 tokens  (1,074 fresh blocks of 1,739 unseen)
+  wikibooks           429,523,143 ->    160,334,976 tokens  (151 fresh blocks of 242 unseen)
+  wikipedia           125,395,015 ->    125,395,015 tokens  (whole again: no unseen blocks)
+
+shard              subset train  epochs of the subset in a 3.4B run
+arxiv                11,640,440    0.18
+books               358,612,992    0.74
+fineweb_edu         717,225,984    1.01
+kbtxt               125,829,120    0.73
+nemotron_code       469,762,048    0.54
+nemotron_legal      268,435,456    0.21
+nemotron_qa         605,028,352    0.54
+pretrain_ext            846,185    0.18
+unified           2,377,121,792    0.46
+verified_facts      305,135,616    0.21
+wiki_full         1,126,170,624    0.33
+wikibooks           158,334,976    0.74
+wikipedia           123,395,015    0.17
+
+total 26.7 GB in $CUBBY_DRIVE/cubbyllm/token_cache_c3
+free where it goes: 15.3 GB
+exit 0

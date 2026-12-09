@@ -1,0 +1,28 @@
+arxiv            whole (small shard, as before)
+books              342 blocks, overlapping an earlier subset: 0; held-out tail length same as token_cache_cont: True
+fineweb_edu        684 blocks, overlapping an earlier subset: 0; held-out tail length same as token_cache_cont: True
+kbtxt              120 blocks, overlapping an earlier subset: 0; held-out tail length same as token_cache_cont: True
+nemotron_code      448 blocks, overlapping an earlier subset: 0; held-out tail length same as token_cache_cont: True
+nemotron_legal     256 blocks, overlapping an earlier subset: 0; held-out tail length same as token_cache_cont: True
+nemotron_qa        577 blocks, overlapping an earlier subset: 0; held-out tail length same as token_cache_cont: True
+pretrain_ext     whole (small shard, as before)
+unified           2267 blocks, overlapping an earlier subset: 0; held-out tail length same as token_cache_cont: True
+verified_facts     291 blocks, overlapping an earlier subset: 0; held-out tail length same as token_cache_cont: True
+wiki_full         1074 blocks, overlapping an earlier subset: 0; held-out tail length same as token_cache_cont: True
+wikibooks          151 blocks, overlapping an earlier subset: 0; held-out tail length same as token_cache_cont: True
+wikipedia        whole (small shard, as before)
+TOTAL overlapping blocks: 0
+arxiv            tail   612,654 tokens byte for byte as token_cache_cont: True
+books            tail 2,000,000 tokens byte for byte as token_cache_cont: True
+fineweb_edu      tail 2,000,000 tokens byte for byte as token_cache_cont: True
+kbtxt            tail 2,000,000 tokens byte for byte as token_cache_cont: True
+nemotron_code    tail 2,000,000 tokens byte for byte as token_cache_cont: True
+nemotron_legal   tail 2,000,000 tokens byte for byte as token_cache_cont: True
+nemotron_qa      tail 2,000,000 tokens byte for byte as token_cache_cont: True
+pretrain_ext     tail    44,536 tokens byte for byte as token_cache_cont: True
+unified          tail 2,000,000 tokens byte for byte as token_cache_cont: True
+verified_facts   tail 2,000,000 tokens byte for byte as token_cache_cont: True
+wiki_full        tail 2,000,000 tokens byte for byte as token_cache_cont: True
+wikibooks        tail 2,000,000 tokens byte for byte as token_cache_cont: True
+wikipedia        tail 2,000,000 tokens byte for byte as token_cache_cont: True
+13/13 tails identical
