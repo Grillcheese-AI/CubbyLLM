@@ -454,3 +454,9 @@ after the others are learned. Status: **FALSIFIED as designed (2026-12-09, order
 registers 15.6 to 22.0 points under the same bank not learning, and forgets the first four registers by 29.5 to 67.0
 points (the kill line is 20). What survives: the bank not learning keeps 93-97% of the raw codes' accuracy in 1,024
 numbers. Tone from a bag of codes is weak at best (0.4886 over 7 groups).
+
+**H-S15 - (added 2026-12-09, order 0112) Tone, read by a trained readout:** a small readout trained on labelled
+examples over Cubby's own codes (the word codes with their IDF weight, the `ear`'s codes, or 0111's bank not learning)
+reads emotional tone (GoEmotions' Ekman groups) at 0.55 or better and registers at 0.90 or better on held examples, in
+about a millisecond on the card. Source: Nick, 2026-12-08 ("I wanted to add tone detection") and 0111's read. Kill:
+every readout under 0.50 on emotion. Status: **proposed (2026-12-09); order 0112.**

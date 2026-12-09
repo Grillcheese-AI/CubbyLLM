@@ -1,5 +1,5 @@
 # 0111 — A register bank that teaches itself tone: competitive Hebbian assemblies over word and sentence codes, against plain controls
-status: review (Cowork, 2026-12-09: the read hits the kill line; H-S14 falsified as designed; the code on the local branch `cowork/0111`, not pushed)
+status: review (Cowork, 2026-12-09: the read hits the kill line; H-S14 falsified as designed; the code pushed on `cowork/0111` and merged into master, `816ad46`, Nick: "yes")
 written: 2026-12-08 by Cowork · approved: 2026-12-08 by Nick ("now I wanted to add tone detection ... I think it sounds like a good idea", a design he got from Gemini; then "you can code it too while A and B are busy") · taker: Cowork (CLAUDE.md gives library code to Claude Code; Nick asked Cowork to build this one while both sessions are busy) · hypothesis: H-S14 (added with this order)
 
 ## Why
@@ -74,7 +74,7 @@ Read the same day (Cowork, with Nick):
 **In one line:** the learning rule makes the bank worse than the same bank not learning, on every input, and it
 forgets what it learned first (32.5, 29.5 and 67.0 points): the kill line. H-S14 is falsified as designed.
 
-- **Commits:** `52b61f5` on the local branch `cowork/0111` (from master `e9eab59`); not pushed (Nick's word first).
+- **Commits:** `52b61f5` on `cowork/0111` (from master `e9eab59`), pushed and merged into master (`816ad46`) on Nick's yes.
 - **Files:**
   - `cubbyllm/snn/register_bank.py`: the reference, numpy (the bank, its spiking form, online k-means, the fixed form).
   - `cubbyllm/ops/grilly_register.py` (Nick: "snn shouldn't be cpu based ... we should use grilly2 modules and
