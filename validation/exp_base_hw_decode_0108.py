@@ -33,7 +33,8 @@ from exp_highway_decode_0107 import count_ops, layer_step  # noqa: E402
 
 __wiring__ = "STANDALONE"
 D, L, EVERY, WINDOW, HEADS = 1024, 32, 3, 512, 4
-ARMS = {"base450m": {}, "base_hw": {"highway": "both", "conv": 4, "out_gate": "silu"}}
+ARMS = {"base450m": {}, "base_hw": {"highway": "both", "conv": 4, "out_gate": "silu"},
+        "hw_arm3": {"conv": 4, "out_gate": "silu"}}            # the arms read: arm 3, today's norms (2026-12-08)
 
 
 def _size(st) -> int:
