@@ -1,5 +1,5 @@
 # 0112 — Tone, read by a trained readout: emotional tone and register from Cubby's own codes, on the card
-status: review (Cowork, 2026-12-09: emotion's line met, registers' and the compact line missed; the code on the local branch `cowork/0112`, not pushed)
+status: review (Cowork, 2026-12-09: emotion's line met, registers' and the compact line missed; the code pushed on `cowork/0112` and merged, `36bf7cd`; the next step is order 0113)
 written: 2026-12-09 by Cowork · approved: 2026-12-09 by Nick ("yes" to a small order for tone as a labelled readout, after 0111's read) · taker: Cowork (Nick asked Cowork to code 0111 while Code A and Code B are busy; this extends its code) · hypothesis: H-S15 (added with this order)
 
 ## Why
@@ -65,7 +65,7 @@ Cubby already has, on the card.
 line was 0.55), in 0.19 ms a text on the card; registers reach 0.8622 (the line was 0.90) and the bank not learning
 falls short of the raw codes, so two lines are missed and none is killed.
 
-- **Commits:** `4291ac5` on the local branch `cowork/0112` (from master `dcafa5b`); not pushed (Nick's word first).
+- **Commits:** `4291ac5` on `cowork/0112` (from master `dcafa5b`), pushed and merged into master (`36bf7cd`) on Nick's yes.
 - **Files:** `cubbyllm/ops/grilly_readout.py` (the three readouts, torch 1:1, on grilly2 by default);
   `validation/exp_0112_tone.py`, `validation/tone_data_0112.py`; `tests/ops/test_grilly_readout_0112.py`; the log
   `validation/logs/exp_0112_tone_2026-12-09.json` (numbers only).
