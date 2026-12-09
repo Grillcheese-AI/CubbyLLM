@@ -15,6 +15,11 @@ optimizer state (`runs/grow_mem_grown/grow_mem_grown_stable_end.pt`, and the fin
 parked on 2026-11-24 because that round never paid back the growth's transient; fresh data and the throughput fixes
 (recompute, a larger micro) are the reasons to ask again, against the 450M at equal hours, as H-E20's gate 1 asks.
 
+The grow pilot (`runs/grow_pilot`, 2026-09-26, one hour an arm; logs and metrics only, no checkpoints) settled the
+shape and the start: width x2 was furthest behind on every source and is out; depth x2 + FFN x2 with zero exits kept
+`copy` (1.455 against the control's 1.460, the plain copy 1.805) and is the only grown shape; and an hour from an
+annealed checkpoint went into climbing out of the re-warm. So both arms here start from their pre-decay stable_end.
+
 - **What it brings:** a better base by the cheapest route we have (more of our own data), and a fair answer on growth.
 - **Over a conventional model:** none here; this is the plain scaling question, answered on our own trunk.
 - **In plain words:** feed today's model more of the text it has never seen, and see whether the bigger grown model
@@ -39,8 +44,8 @@ parked on 2026-11-24 because that round never paid back the growth's transient; 
 - **Arm A, the 450M:** `base450m_cont_stable_end.pt`, 20 A100-hours.
 - **Arm B, the grown model:** `grow_mem_grown_stable_end.pt`, 20 A100-hours. Its speed in the first 30 minutes is
   reported in the inbox before the rest of its hours run.
-- Equal hours, not equal tokens: the grown model costs about 2.4x the compute per token (computed from the parameter
-  counts, 1,364M against 576M), so it will see fewer tokens; that is the question.
+- Equal hours, not equal tokens: the pilot measured the same grown shape at 16,922 tokens a second against the 450M's
+  48,318 on an RTX PRO 6000 (2.9x slower), so in 20 hours it sees about a third of arm A's tokens; that is the question.
 
 ## Acceptance (pre-registered)
 - **Arm A against today's served base:** final held-out mix at least 0.03 below 2.2265 = better; within 0.03 = as good.
