@@ -14,6 +14,13 @@ What it changes around the analyzer, none of it inside CubeMind:
 The taste: `--taste <prefix>` loads CubeMind's taste files (`<prefix>_taste.npz` ...) when they exist, and `--save`
 writes them back after the watch (`SceneAnalyzer.save`). Without `--save` a watch leaves the taste as it found it.
 
+`--frames` (order 0110, the SNN timeline): the result also carries `frames`, one entry a read frame: its time (`t`,
+the frame's index times the frame step over the rate, as CubeMind times its segments), its `change` (the mean absolute
+difference of its features from the last frame's, the analyzer's own `frame_delta`, 0 on the first), the analyzer's
+spiking encoder's `spike_rate` on it, and the `valence` and `arousal` its neurochemistry held after it (the analyzer's
+per-frame snapshot). All of it is computed by the analyzer as it runs; here it is only read, by wrapping its feature
+extractor and its encoder's step and reading the snapshot list it keeps. Without `--frames` the result is unchanged.
+
 Wired: STANDALONE -- a subprocess script for `cubbyllm.bridges.eye_client`.
 """
 from __future__ import annotations
@@ -57,8 +64,41 @@ def _fingerprint(segments, d_vsa: int) -> str:
     return np.packbits(major).tobytes().hex()[: d_vsa // 4]
 
 
+def _tap(an) -> tuple[list, list]:
+    """Wrap the analyzer's feature extractor and its encoder's step so each frame's features and spike rate are kept;
+    what they return is passed on unchanged."""
+    import numpy as np
+    feats, rates = [], []
+    extract, step = an._extract_frame_features, an.snn.step
+
+    def extract_kept(frame):
+        out = extract(frame)
+        feats.append(np.array(out[0], dtype=np.float32, copy=True))
+        return out
+
+    def step_kept(x):
+        s = step(x)
+        rates.append(float(np.mean(s)))
+        return s
+    an._extract_frame_features, an.snn.step = extract_kept, step_kept
+    return feats, rates
+
+
+def frames(feats: list, rates: list, chem: list, subsample: int, rate: float) -> list[dict]:
+    """One entry a read frame: t, change (the analyzer's frame_delta), spike_rate, valence, arousal."""
+    import numpy as np
+    out = []
+    for k, f in enumerate(feats):
+        change = float(np.mean(np.abs(f - feats[k - 1]))) if k else 0.0
+        nc = chem[k] if k < len(chem) else {}
+        out.append({"t": round(k * subsample / rate, 4), "change": round(change, 6),
+                    "spike_rate": round(rates[k], 6) if k < len(rates) else 0.0,
+                    "valence": round(float(nc.get("valence", 0.0)), 6), "arousal": round(float(nc.get("arousal", 0.0)), 6)})
+    return out
+
+
 def watch(path: str, subsample: int, max_frames: int, seed: int, taste: str | None, save: bool,
-          cap_frames: int = 6000) -> dict:
+          cap_frames: int = 6000, keep_frames: bool = False) -> dict:
     sys.modules["grilly"] = None                         # no GPU: CubeMind's optional grilly import fails, numpy runs
     _seed_numpy(seed)
     import cv2
@@ -79,6 +119,7 @@ def watch(path: str, subsample: int, max_frames: int, seed: int, taste: str | No
     if taste and os.path.exists(f"{taste}_taste.npz"):
         an.load(taste)
     prior = int(an.taste.total_scenes)
+    tapped = _tap(an) if keep_frames else None
     with contextlib.redirect_stdout(sys.stderr):
         res = an.analyze_video(path, subsample=subsample, max_frames=max_frames)
     segs = res.get("segments") or []
@@ -87,7 +128,8 @@ def watch(path: str, subsample: int, max_frames: int, seed: int, taste: str | No
     if save and taste:
         an.save(taste)
     rate = fps or 30.0
-    return {
+    extra = {"frames": frames(*tapped, getattr(an, "_frame_neurochemistry", []), subsample, rate)} if tapped else {}
+    return {**extra,
         "ok": True, "fps": round(fps, 3), "width": width, "height": height,
         "duration_s": round(float(res["duration_s"]), 3), "frames_read": int(res["frames_processed"]),
         "subsample": subsample, "max_frames": max_frames, "seed": seed,
@@ -113,9 +155,10 @@ def main(argv=None) -> int:
     ap.add_argument("--seed", type=int, default=42)
     ap.add_argument("--taste", default=None)
     ap.add_argument("--save", action="store_true")
+    ap.add_argument("--frames", action="store_true", help="also return each read frame's signal (order 0110)")
     a = ap.parse_args(argv)
     try:
-        out = watch(a.video, a.subsample, a.max_frames, a.seed, a.taste, a.save, a.cap_frames)
+        out = watch(a.video, a.subsample, a.max_frames, a.seed, a.taste, a.save, a.cap_frames, a.frames)
     except Exception as e:                               # the client says "could not watch", never a made-up record
         out = {"ok": False, "error": f"{type(e).__name__}: {e}"[:300]}
     with open(a.out, "w", encoding="utf-8") as fh:

@@ -61,9 +61,11 @@ def commit() -> str | None:
 
 
 def run(path: str, *, subsample: int = 0, max_frames: int = 0, cap_frames: int = 6000, seed: int = 42,
-        taste: str | None = None, save: bool = False, timeout: float = TIMEOUT_S, threads: int = 6) -> dict:
+        taste: str | None = None, save: bool = False, timeout: float = TIMEOUT_S, threads: int = 6,
+        frames: bool = False) -> dict:
     """CubeMind's analyzer on `path` -> its result (`eye_runner.watch`'s dict, `ok` True) or `ok` False with the
-    error. `taste` is a file prefix for CubeMind's taste; `save` writes it back after the watch."""
+    error. `taste` is a file prefix for CubeMind's taste; `save` writes it back after the watch. `frames` (order 0110)
+    also returns each read frame's signal."""
     home, py = checkout(), python()
     if home is None or py is None:
         return {"ok": False, "error": NOT_CONNECTED}
@@ -77,6 +79,8 @@ def run(path: str, *, subsample: int = 0, max_frames: int = 0, cap_frames: int =
            "--cap-frames", str(cap_frames), "--seed", str(seed)]
     if taste:
         cmd += ["--taste", str(taste)] + (["--save"] if save else [])
+    if frames:
+        cmd.append("--frames")
     try:
         proc = subprocess.run(cmd, cwd=str(home), env=env, capture_output=True, text=True, timeout=timeout)
         try:

@@ -85,7 +85,7 @@ forgets what it learned first (32.5, 29.5 and 67.0 points): the kill line. H-S14
   - Logs: `exp_0111_register_2026-12-09_grilly_we.json` (inputs W and E), `_grilly_wi.json` (W keeping its IDF weight).
 - **Tests:** 23 pass with `python3` (grilly2 and torch), the 0097 SNN tests and the guards included: the card matches
   the reference while learning (1e-4), the spiking form differs on at most 0.2% of the spike counts, and the same file
-  run on torch gives what grilly2 gives. With `.venv-dml` (grilly v1) the card test skips.
+  run on torch gives what grilly2 gives. With `<venv>` (grilly v1) the card test skips.
 - **Measured** (the card, an RX 6750 XT; 9 registers x 100 stream / 50 fit / 50 test documents of 200 tokens or 10
   lines; tone: Ekman's 7 groups x 150 fit / 100 test single-label comments; chance 11% and 14%):
 
