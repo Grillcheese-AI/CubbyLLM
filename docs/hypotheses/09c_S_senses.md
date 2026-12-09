@@ -459,4 +459,7 @@ numbers. Tone from a bag of codes is weak at best (0.4886 over 7 groups).
 examples over Cubby's own codes (the word codes with their IDF weight, the `ear`'s codes, or 0111's bank not learning)
 reads emotional tone (GoEmotions' Ekman groups) at 0.55 or better and registers at 0.90 or better on held examples, in
 about a millisecond on the card. Source: Nick, 2026-12-08 ("I wanted to add tone detection") and 0111's read. Kill:
-every readout under 0.50 on emotion. Status: **proposed (2026-12-09); order 0112.**
+every readout under 0.50 on emotion. Status: **HOLDS for emotion, SHORT for registers (2026-12-09, order 0112):**
+emotion 0.5789 on GoEmotions' test split (7 groups; the word codes and the ear's codes side by side, logistic
+regression), registers 0.8622 against the 0.90 line, the bank not learning short of the raw codes; 0.19 ms a text.
+English only. Conversational sentiment labels (Topical-Chat) sit at the majority.

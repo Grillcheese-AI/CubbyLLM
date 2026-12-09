@@ -1,5 +1,5 @@
 # 0112 — Tone, read by a trained readout: emotional tone and register from Cubby's own codes, on the card
-status: approved (Cowork builds, as 0111's follow-up; the build starts on Nick's word)
+status: review (Cowork, 2026-12-09: emotion's line met, registers' and the compact line missed; the code on the local branch `cowork/0112`, not pushed)
 written: 2026-12-09 by Cowork · approved: 2026-12-09 by Nick ("yes" to a small order for tone as a labelled readout, after 0111's read) · taker: Cowork (Nick asked Cowork to code 0111 while Code A and Code B are busy; this extends its code) · hypothesis: H-S15 (added with this order)
 
 ## Why
@@ -60,11 +60,55 @@ Cubby already has, on the card.
 - Sarcasm and formality (each needs a labelled set and a download), and the talk line (its own step).
 
 ## Report
-<!-- filled in by the taker, then status: review -->
-- **Commits:**
-- **Files:**
-- **Tests:**
-- **Measured:** <against each line>
-- **Not verified here:**
+<!-- Cowork, 2026-12-09 -->
+**In one line:** a trained readout reads emotion at 0.5789 on GoEmotions' own test split (7 groups, chance 0.1429; the
+line was 0.55), in 0.19 ms a text on the card; registers reach 0.8622 (the line was 0.90) and the bank not learning
+falls short of the raw codes, so two lines are missed and none is killed.
+
+- **Commits:** `4291ac5` on the local branch `cowork/0112` (from master `dcafa5b`); not pushed (Nick's word first).
+- **Files:** `cubbyllm/ops/grilly_readout.py` (the three readouts, torch 1:1, on grilly2 by default);
+  `validation/exp_0112_tone.py`, `validation/tone_data_0112.py`; `tests/ops/test_grilly_readout_0112.py`; the log
+  `validation/logs/exp_0112_tone_2026-12-09.json` (numbers only).
+- **Tests:** 32 pass with `python3` (grilly2 and torch): the readouts read separable classes, the mean readout is
+  numpy's, logistic regression keeps its checkpoints, and the same file on torch gives grilly2's scores; with 0111's
+  and 0097's tests and the guards.
+- **Measured** (accuracy on held texts; logistic regression's rate and length chosen on a fifth of the fit rows):
+
+  | task (test texts, floor) | input | mean | ear's rule | logreg |
+  |---|---|---|---|---|
+  | emotion: Ekman's 7, balanced (532; 0.1429) | wi | 0.5376 | 0.5376 | 0.5620 |
+  | | e | 0.3910 | 0.4060 | 0.4887 |
+  | | wie | 0.5451 | 0.5526 | **0.5789** |
+  | | bank | 0.4286 | 0.4286 | 0.4492 |
+  | Topical-Chat, 4 frequent labels, balanced (1,200; 0.25) | wi | 0.4167 | 0.4142 | 0.4333 |
+  | | e | 0.4075 | 0.4150 | **0.4542** |
+  | | wie | 0.4033 | 0.4167 | 0.4483 |
+  | | bank | 0.3992 | 0.4083 | 0.4200 |
+  | Topical-Chat, 8 labels as they come (5,000; majority 0.5896) | wie | 0.4030 | 0.6056 | 0.6210 |
+  | registers, 0111's nine (450; 0.1111) | wi | 0.8200 | 0.7400 | **0.8622** |
+  | | e | 0.7467 | 0.7311 | 0.8267 |
+  | | wie | 0.8111 | 0.7733 | 0.6178 |
+  | | bank | 0.7956 | 0.7044 | 0.8311 |
+
+  - **Emotion:** met (0.5789 >= 0.55). By group (wie, logreg): anger 0.4737, disgust 0.6579, fear 0.8289, joy 0.5921,
+    sadness 0.4737, surprise 0.5263, neutral 0.5000.
+  - **Registers:** missed (0.8622 < 0.90).
+  - **Compact:** missed: the bank not learning is 11.3 points under the raw codes on emotion (0.4492 against 0.5620,
+    each with its best readout on wi) and 3.1 on registers (0.8311 against 0.8622).
+  - **Cost:** met: the readout at most 0.19 ms a text; the codes themselves 0.87 ms (wi), 3.90 ms (e) and 1.76 ms
+    (the bank) a text.
+  - **Kill:** no.
 - **Found on the way:**
-- **Questions:**
+  - **Conversational sentiment is not readable from these codes:** with all 8 labels as they come, every readout sits
+    near the majority (0.6210 against 0.5896) with a macro recall of 0.1704 (chance 0.125): it reads 0.961 of the
+    "curious" lines right and few of the others (neutral 0.1176, happy 0.2040, surprised 0.0809, the four rare labels 0). The writers' labels are about their own turn's mood,
+    often not in its words; balanced on the four frequent labels it reads 0.4542 (chance 0.25).
+  - **The ear's rule (one pass, no epochs) matches or slightly beats the nearest mean on emotion** and trails logistic
+    regression by 2.1 to 12.7 points; on registers it is 1.6 to 9.1 points under the mean.
+  - **One selection did not carry to the full fit:** for wie on registers the rate chosen on the fifth (64; 0.8815
+    there) read 0.6178 after the refit on all the rows; the line is read on the other inputs' best regardless.
+  - **Words carry more of the emotion than the ear's features:** the word codes alone (0.5620) beat the ear's codes
+    (0.4887); together they add 1.7 points.
+  - A run of 0111's exploratory read shared the card during this one; the times above are an upper bound.
+- **Questions:** whether a `Tone:` line goes to the talk seat (the order's next step, on Nick's word) on emotion's
+  0.5789 in English only, stated as a reading with its confidence; and whether to push `cowork/0112`.
