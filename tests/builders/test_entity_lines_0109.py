@@ -46,3 +46,18 @@ def test_a_span_across_eras_carries_both_and_the_next_group_serves():
     assert E.line(event, "en") == "Battle · reality:MiddleAges · 1066"
     aka = {"names": [["en", 0, "A"]] + [["en", 1, f"a{i}"] for i in range(7)]}
     assert E.line(aka, "en") == "A · aka a0, a1, a2, a3, a4"
+
+
+def test_facts_named_by_label_after_the_era():
+    import entity_facts_0109 as F
+    E.LABELS.clear()
+    E.LABELS.update({"Q169470": ("physicist", "physicien", None), "Q183": ("Germany", "Allemagne", None),
+                     "Q5": ("human", "être humain", None)})
+    ent = {"id": "Q937", "names": [["en", 0, "Albert Einstein"], ["fr", 0, "Albert Einstein"]],
+           "times": [[569, "1879-03-14T00:00:00Z", 11, None], [570, "1955-04-18T00:00:00Z", 11, None]],
+           "facts": [[31, "Q5"], [106, "Q169470"], [27, "Q183"], [27, "Q999"]]}
+    en, fr = E.line(ent, "en"), E.line(ent, "fr")
+    assert en.endswith("reality:Modern · 1879–1955 · occupation: physicist; citizenship: Germany")
+    assert fr.endswith("occupation: physicien; nationalité: Allemagne")
+    assert "human" not in en
+    E.LABELS.clear()

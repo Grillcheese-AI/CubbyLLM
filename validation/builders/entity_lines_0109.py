@@ -4,7 +4,7 @@ Input: `wdstore sitelinked` (one JSON line an entity with an English or French W
 names, its kinds, its truthy dated statements with each value's precision and calendar). Per language where the
 entity has a label (the language's own, else its `mul` label), one line:
 
-    label — description · aka alias, alias · reality:<Era> · <years>
+    label — description · aka alias, alias · reality:<Era> · <years> · <facts>
 
 - **description:** the language's own; none, left out. **aka:** the language's aliases then the `mul` ones, the
   store's order, the label and repeats dropped, at most five.
@@ -14,6 +14,8 @@ entity has a label (the language's own, else its `mul` label), one line:
   The store keeps the dump's numbering (XSD 1.1, year 0 = 1 BC), so a literal year y <= 0 is year 1 - y BC.
 - **era** by `cubbyllm.worlds.books.era_of_year` (the store's world ids); a span that ends in a later era carries both,
   the earlier first. No year: no era and no years, never a guess.
+- **facts** (Nick, 0109: more coverage): the item-valued statements, named by label (`entity_facts_0109`).
+- Input may be `wdstore sitelinked ... all`: entities without a page too (labelled, described, not a bulk kind).
 
 The shard: each entity one document (its EN line, then its FR line, then `</s>`), in the order of SHA-256 of
 `0109:entity:<Q-id>` (a shuffle that every run repeats); the held-out tail is every entity whose hash starts `00`
@@ -38,6 +40,11 @@ ROOT = pathlib.Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT))
 
 from cubbyllm.worlds.books import era_of_year  # noqa: E402
+
+sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
+import entity_facts_0109 as F  # noqa: E402
+
+LABELS: dict = {}          # Q-id -> (en, fr, mul) labels of the ids the facts name; main() fills it
 
 __wiring__ = "STANDALONE"
 
@@ -115,6 +122,9 @@ def line(ent: dict, lang: str) -> str | None:
     w = when(ent.get("times") or [])
     if w:
         parts.append(w)
+    fx = F.say_facts(ent.get("facts") or [], LABELS, lang)
+    if fx:
+        parts.append(fx)
     return " · ".join(p.replace("\n", " ") for p in parts)
 
 
@@ -139,6 +149,8 @@ def main(argv=None) -> int:
     from cubbyllm.local_paths import expand
     tk = Tokenizer.from_file(a.tokenizer or expand(r"$CUBBY_MODELS\base450m\grilly\tokenizer.json"))
     eos = tk.token_to_id("</s>")
+    LABELS.update(F.labels(a.src, F.wanted(a.src)))
+    print(f"  {len(LABELS):,} labels for the facts", flush=True)
     out = pathlib.Path(a.out)
     out.mkdir(parents=True, exist_ok=True)
     tmp = out / "_buckets"

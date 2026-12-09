@@ -96,6 +96,18 @@ line an entity with what it is, its other names, the reality world it lives in a
 - A facts-block shard (Wikidata statements as the host's facts block with questions): Nick chose the entity lines.
 - **Order of the runs:** arm A first; arm B starts after arm A's readout.
 
+## Changed by Nick (2026-12-08, in Code A's session)
+
+- **Chinchilla, arm A only.** The 450M goes to 20 tokens a parameter: 576.2M x 20 = 11.52B, 6.60B seen (run 1 2.77B,
+  the continuation to its stable_end 3.83B), so 4.92B here, `CB_STEPS=25025` of 196,608 (not 20 hours). Arm B dropped
+  (1.33B parameters would need ~19.5B more), so H-E20's gate is not read in this order.
+- **More Wikidata, not more passes.** The 13 sources stay at one pass at most (62% of the draw); `entities` takes 30%:
+  every entity with an EN/FR label and description (with a Wikipedia page, or without one unless a bulk kind:
+  scholarly articles, genes, proteins, compounds, stars and galaxies, taxa, Wikimedia pages), and each line also says
+  its facts (occupation, citizenship, places, country, author, ...), named by label, after the era (the probe's prefix
+  is unchanged). `wdstore sitelinked <dir> <out> all`; `validation/builders/entity_facts_0109.py`. The share is set
+  once the shard's size is known (at most ~1.5 passes).
+
 ## Report
 <!-- Claude Code fills this in, then sets status: review -->
 - **Commits:**

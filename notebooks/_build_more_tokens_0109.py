@@ -1,7 +1,10 @@
-"""Generate more_tokens_0109.ipynb: order 0109, the 450M (arm A) and the grown model (arm B) on a fresh slice of the
-pinned cache (`token_cache_c3`), 20 A100-hours each, arm A first. Thin notebook; the logic is validation/train_base.py.
-The slice carries the 13 sources (blocks neither earlier run read, held-out tails byte for byte the same) and four
-shards at fixed shares, each read apart (`CB_SHARE_JSON`): entities 3%, math 5%, chat 3%, convs 0.04%. Re-run after
+"""Generate more_tokens_0109.ipynb: order 0109, the 450M (arm A) to Chinchilla (Nick, 2026-12-08: 20 tokens a
+parameter; arm B dropped): 576.2M parameters x 20 = 11.52B tokens, of which 6.60B are seen (run 1 2.77B, the
+continuation to its stable_end 3.83B), so 4.92B here: 25,025 steps of 196,608. On a fresh slice of the pinned cache
+(`token_cache_c3`). Thin notebook; the logic is validation/train_base.py. The slice carries the 13 sources (blocks
+neither earlier run read, held-out tails byte for byte the same) at 62% of the draw (at most one pass of any shard
+over 1M tokens) and four shards at fixed shares, each read apart (`CB_SHARE_JSON`): entities 30% (Wikidata, wider
+coverage: Nick), math 5%, chat 3%, convs 0.04%. Re-run after
 editing:
     python notebooks/_build_more_tokens_0109.py
 """
@@ -11,14 +14,14 @@ import pathlib
 HERE = pathlib.Path(__file__).parent
 OUT = HERE / "more_tokens_0109.ipynb"
 
-SHARES = {"entities": 0.03, "math": 0.05, "chat": 0.03, "convs": 0.0004}
+SEEN, PARAMS, TOKENS_PER_STEP = 2_770_000_000 + 3_833_856_000, 576_200_000, 196_608
+STEPS = round((20 * PARAMS - SEEN) / TOKENS_PER_STEP)          # 25,025
+SHARES = {"entities": 0.30, "math": 0.05, "chat": 0.03, "convs": 0.0004}
 COMMON = dict(CB_D="1024", CB_HEADS="4", CB_WINDOW="512", CB_ATTN_EVERY="3", CB_S="1024",
               CB_TOKENS_PER_STEP="196608", CB_LR="3e-4", CB_BETA2="0.95", CB_WD="0.1", CB_CLIP="1.0",
-              CB_WARMUP="100", CB_DECAY_FRAC="0.2", CB_HOURS="20", CB_SEED="9", CB_EVAL="250", CB_GEN="500",
+              CB_WARMUP="100", CB_DECAY_FRAC="0.2", CB_STEPS=str(STEPS), CB_HOURS="60", CB_SEED="9", CB_EVAL="250", CB_GEN="500",
               CB_CKPT_MIN="45", CB_STABLE_END="1", CB_EVAL_START="1", CB_SHARE_JSON=json.dumps(SHARES))
-ARMS = {"A": dict(CB_L="32", CB_NAME="more_A", init="runs/base450m_cont/base450m_cont_stable_end.pt"),
-        "B": dict(CB_L="64", CB_FFN_MULT="4", CB_MEM_EVERY="4", CB_FUSED_CE="1", CB_GRAD_CKPT="1", CB_NAME="more_B",
-                  init="runs/grow_mem_grown/grow_mem_grown_stable_end.pt")}
+ARMS = {"A": dict(CB_L="32", CB_NAME="more_A", init="runs/base450m_cont/base450m_cont_stable_end.pt")}
 
 
 def _src(text):
@@ -36,22 +39,21 @@ def code(text):
 
 CELLS = [
     md("""
-# Order 0109: more tokens, the 450M (arm A) and the grown model (arm B), 20 A100-hours each
+# Order 0109: more tokens, the 450M to Chinchilla (20 tokens a parameter)
 
-**Arm A** continues `base450m_cont_stable_end` (the 450M before its decay); **arm B** continues
-`grow_mem_grown_stable_end` (depth x2 + FFN x2, a memory read every 4th of 64 layers, 1.36B). Both on `token_cache_c3`:
-the pinned cache's 13 sources from blocks neither earlier run read (6.68B tokens, at most 1 epoch of any shard over 1M
-tokens in arm A's hours), their held-out tails byte for byte the same as both earlier caches, so the held-out mix is
-comparable to today's 2.2265. Four shards at fixed shares, each read apart: `entities` 3% (the who's-who from Wikidata,
-held-out entities never trained), `math` 5% (Nemotron-CC-Math 4plus), `chat` 3% (Nemotron instruction following),
-`convs` 0.04% (0079's chats).
+**The 450M** (576.2M parameters) continues `base450m_cont_stable_end` (before its decay) for {STEPS:,} steps of
+196,608 tokens = {B:.2f}B, bringing it to 20 tokens a parameter (Nick, 2026-12-08; the grown
+arm dropped: it would need ~19.5B). On `token_cache_c3`: the pinned cache's 13 sources from blocks neither earlier run
+read, their held-out tails byte for byte the same as both earlier caches, so the held-out mix is comparable to today's
+2.2265. Shares of the draw, each read apart: `entities` {E:.0%} (Wikidata: every labelled, described
+entity, its dates, era and facts; held-out entities never trained), `math` 5%, `chat` 3%, `convs` 0.04%; the 13
+sources 62%.
 
-Today's base recipe: lr 3e-4 (warmup 100), the decay the last 20% of the arm's hours, beta2 0.95, weight decay 0.1,
-clip 1.0, S = 1,024, 196,608 tokens a step, `CB_HOURS=20` (equal hours, not equal tokens). Step 0 is evaluated before
-training (`CB_EVAL_START=1`): the start's `entities` loss. **Arm A first; arm B after arm A's readout.** Arm B: report
-its speed in the first 30 minutes in the inbox before the rest of its hours run. **Set `ARM` in cell 2, run cells
-1-6 (cell 5 only for arm B), rerun cell 6 in every session; cell 7 reads both arms.**
-"""),
+Today's recipe: lr 3e-4 (warmup 100), the decay the last 20% of the steps, beta2 0.95, weight decay 0.1, clip 1.0,
+S = 1,024, `CB_STEPS` fixed (the step count, not the hours). Step 0 is evaluated before training (`CB_EVAL_START=1`).
+~22 h at the G4's 64k tok/s, ~30 h at an A100's 46k: 2-3 sessions. **Run cells 1-4; rerun cell 4 in every session; cell 5 reads the
+run, cell 6 the needle and the era probe on the final.**
+""".format(STEPS=STEPS, B=STEPS * TOKENS_PER_STEP / 1e9, E=SHARES['entities'])),
     code(r"""
 # --- 1. setup: clone, deps, Drive ---
 import os, sys, time, subprocess, signal, json, glob, re
@@ -67,13 +69,8 @@ REPO = '/content/CubbyLLM'
 import torch; print('torch', torch.__version__)
 assert 'CB_SHARE_JSON' in open(f'{REPO}/validation/train_base.py').read(), 'master has no 0109 flags'
 """),
-    code("""
-# --- 2. the arm: 'A' (the 450M, first) or 'B' (the grown model, after arm A's readout) ---
-ARM = 'A'
-assert ARM in ('A', 'B'), ARM
-"""),
     code(r"""
-# --- 3. paths; the slice staged to the local disk ---
+# --- 2. paths; the slice staged to the local disk ---
 SESSION_H = 24                                          # Colab Pro+; 12 on Pro
 DRIVE     = '/content/drive/MyDrive/cubbyllm'
 CACHE_DRV = f'{DRIVE}/token_cache_c3'
@@ -92,9 +89,10 @@ if not os.path.exists(TOKENIZER):
 print(len(names), 'shards on local disk, all at full size')
 """),
     code(f"""
-# --- 4. config, the card, and a runner that tees the log to Drive ---
+# --- 3. config, the card, and a runner that tees the log to Drive ---
 COMMON = {json.dumps(COMMON, indent=1)}
 ARMS = {json.dumps(ARMS, indent=1)}
+ARM = 'A'
 arm = dict(ARMS[ARM]); INIT = f"{{DRIVE}}/{{arm.pop('init')}}"
 RUN_DIR = f"{{DRIVE}}/runs/{{arm['CB_NAME']}}"
 os.makedirs(RUN_DIR, exist_ok=True)
@@ -102,11 +100,8 @@ assert os.path.exists(INIT), INIT
 BASE = dict(COMMON, **arm, CUBBY_SPM=TOKENIZER, CB_CORPUS=CACHE, CB_DRIVE_DIR=RUN_DIR, CB_INIT_FROM=INIT)
 props = torch.cuda.get_device_properties(0)
 gb = props.total_memory / 2**30
-if ARM == 'A':
-    assert gb >= 70, f'{{props.name}}: {{gb:.0f}} GB, micro 32 needs 70'
-    BASE['CB_MICRO'] = '32'
-else:
-    BASE['CB_MICRO'] = '8'                                # cell 5 measures the largest that fits
+assert gb >= 70, f'{{props.name}}: {{gb:.0f}} GB, micro 32 needs 70'
+BASE['CB_MICRO'] = '32'
 smem = getattr(props, 'shared_memory_per_block_optin', 0) or (
     160 * 1024 if (props.major, props.minor) in ((8, 0), (9, 0), (10, 0)) else 0)
 if smem < 114688:
@@ -133,40 +128,31 @@ def run(env_extra, log_name):
                 p.terminate()
 """),
     code(r"""
-# --- 5. arm B only, first session: the largest micro that fits, measured (with recompute and the memory reads) ---
-BENCH = f'{RUN_DIR}/bench.json'
-if ARM == 'B' and os.path.exists(BENCH):
-    BASE['CB_MICRO'] = str(json.load(open(BENCH))['micro']); print('reusing', BENCH, BASE['CB_MICRO'])
-elif ARM == 'B' and not glob.glob(f'{RUN_DIR}/*_slot*.pt'):
-    env = dict(os.environ, **BASE, CB_MODE='bench', CB_BENCH_MICRO='8,16,24,32')
-    out = subprocess.run([sys.executable, '-u', 'validation/train_base.py'], cwd=REPO, env=env,
-                         capture_output=True, text=True).stdout
-    print(out[-3000:])
-    rows = [dict(micro=int(m[1]), tps=float(m[2].replace(',', '')), peak=float(m[3])) for m in
-            re.finditer(r'micro\s+(\d+):.*?([\d,]+) tok/s.*?peak\s+([\d.]+) GB', out)]
-    fits = [r for r in rows if r['peak'] < 0.92 * gb]
-    best = max(fits, key=lambda r: r['micro'])
-    json.dump(best, open(BENCH, 'w')); BASE['CB_MICRO'] = str(best['micro'])
-    print('arm B runs micro', best['micro'], f"({best['tps']:,.0f} tok/s, {best['peak']} GB)")
-"""),
-    code(r"""
-# --- 6. the run: rerun in every session (it resumes from the newest Drive slot) ---
+# --- 4. the run: rerun in every session (it resumes from the newest Drive slot) ---
 left_h = SESSION_H - 0.4 - (time.time() - SESSION_T0) / 3600
 print(f'{left_h:.1f} h left in this session: hard stop after {left_h - 0.3:.1f} h')
 run(dict(CB_WALL_H=f'{left_h - 0.3:.2f}'), 'train.log')
 """),
     code(r"""
-# --- 7. the readout: both arms against the order's lines (any time; the lines count at each arm's end) ---
+# --- 5. the readout against the order's lines (any time; the lines count at the end) ---
 TODAY_MIX, LINE_A, COPY_MAX = 2.2265, 0.03, 1.255
 def vals(name):
     p = f'{DRIVE}/runs/{name}/{name}_metrics.jsonl'
     return [r for r in (json.loads(l) for l in open(p) if l.strip()) if 'val' in r] if os.path.exists(p) else []
 ends = {}
-for a, name in (('A', 'more_A'), ('B', 'more_B')):
+SRC = {'A': ('base450m_cont', 19531)}     # each start: its run and stable_end step
+for a, name in (('A', 'more_A'),):
     v = vals(name)
     if not v:
         print(a, 'not started'); continue
     first, last = v[0], v[-1]
+    run_name, s_end = SRC[a]                              # the start check: step 0 on the same tails as the log
+    logged = [r for r in vals(run_name) if r['step'] <= s_end][-1]
+    shared = [k for k in first['val'] if not k.startswith('_') and k in logged['val']
+              and k not in ('entities', 'math', 'chat', 'convs')]
+    worst = max(abs(first['val'][k] - logged['val'][k]) for k in shared)
+    print(f"arm {a} start check: step 0 against {run_name}'s log at step {logged['step']:,}, {len(shared)} sources, "
+          f"largest difference {worst:.4f} -> {'LOADS RIGHT' if worst <= 0.02 else 'CHECK THE LOAD'}")
     ends[a] = last['val']['_mix']
     print(f"arm {a}: step {last['step']:,}  mix {last['val']['_mix']:.4f} (start {first['val']['_mix']:.4f})  "
           f"copy {last['val']['_copy']:.3f}")
@@ -178,13 +164,10 @@ if 'A' in ends:
     m = ends['A']
     print('arm A against today:', 'BETTER' if m <= TODAY_MIX - LINE_A else 'AS GOOD' if abs(m - TODAY_MIX) <= LINE_A else 'WORSE',
           f'({m - TODAY_MIX:+.4f}); copy at most {COPY_MAX}: the needle and the era probe in cell 8')
-if 'A' in ends and 'B' in ends:
-    d = ends['B'] - ends['A']
-    print('growth (H-E20 gate 1):', 'PAYS' if d <= 0.02 else 'KILLED' if d > 0.05 else 'between: report, no decision', f'({d:+.4f})')
 """),
     code(r"""
-# --- 8. each final: the needle (A at 512 / 1,024; B at 1,024 / 2,048) and the era probe on 1,000 held-out entities ---
-for a, name, lengths in (('A', 'more_A', '512,1024'), ('B', 'more_B', '1024,2048')):
+# --- 6. the final: the needle at 512 / 1,024 and the era probe on 1,000 held-out entities ---
+for a, name, lengths in (('A', 'more_A', '512,1024'),):
     final = f'{DRIVE}/runs/{name}/{name}_final.pt'
     if not os.path.exists(final):
         print(a, 'has no final yet'); continue
