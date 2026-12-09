@@ -441,3 +441,13 @@ against a control with no neurons, on naming held sounds.
 An arm of that stage (2026-12-04): the neurons on a 2D sheet with neighbours tuned alike (Al-Tahan et al., arXiv
 2509.24039: accuracy kept, fewer components, closer to the ECoG components), against the same neurons with no map.
 Stage 1 reports the record's component count (80% of the variance) beside its routing.
+
+**H-S14 - (added 2026-12-08, order 0111) A register bank that teaches itself tone:** a bank of 1,024 units over
+Cubby's word codes (or the `ear`'s sentence codes), where the k most driven units win each input, their synapses grow by
+Oja's rule and each unit's threshold drifts toward a fair share of wins, forms assemblies that separate registers
+(science, law, code, encyclopedia, chat, social comments, ...) as well as the input codes themselves do, in far fewer
+dimensions, better than the same bank not learning, and keeps the registers it learned first when new ones come.
+Source: Nick, 2026-12-08 (a design he got from Gemini, "I think it sounds like a good idea"). Validate: order 0111's
+read on held documents from the pinned cache's held-out tails and people's lines, against the bank not learning,
+online k-means and the raw codes, with a spiking form beside it. Kill: the first registers drop more than 20 points
+after the others are learned. Status: **proposed (2026-12-08); order 0111.**
