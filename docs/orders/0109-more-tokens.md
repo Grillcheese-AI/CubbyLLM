@@ -1,5 +1,5 @@
 # 0109 — More tokens: the 450M and the grown model on a fresh slice of the pinned cache, at equal hours
-status: approved (Code A: the slice, the entity lines and the notebook; then Cowork runs arm A, then arm B)
+status: in progress (Code A, 2026-12-08: the slice, the entity lines and the notebook; then Cowork runs arm A, then arm B)
 written: 2026-12-08 by Cowork (Nick: "wouldnt just training the current model more with more tokens pay more ?", "or we can add tokens to the grow model", "we have 40B tokens in here to train with", and the grown model's checkpoints on Drive; then "can we add the era the entities live in (world id) ?") · approved: 2026-12-08 by Nick ("yes") · taker: Code A (the slice and the notebook, at home); Cowork runs the arms on Colab · hypotheses: H-E20 (unparked if approved), and the 450M's own data question
 
 ## Why
