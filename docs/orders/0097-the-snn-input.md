@@ -1,5 +1,5 @@
 # 0097 — The SNN input: every input makes neurons fire first, and the router reads the spikes
-status: done (stage 1; Cowork, 2026-12-05: between the gate and the kill line, CB_SNN_INPUT stays off; stage 2 held by Nick until a follow-up)
+status: done (stage 1; Cowork, 2026-12-05: between the gate and the kill line, CB_SNN_INPUT stays off; stage 2 held by Nick until a follow-up; opened 2026-12-08 as order 0110)
 written: 2026-12-04 by Cowork · approved: 2026-12-04 by Nick ("gates seem alright") · hypothesis: H-S13
 
 ## Why
