@@ -1,0 +1,195 @@
+{
+ "order": "0111",
+ "date": "2026-12-09",
+ "quick": false,
+ "seed": 0,
+ "backend": "grilly",
+ "lr": 0.02,
+ "threads": 4,
+ "registers": {
+  "arxiv": {
+   "stream": 100,
+   "fit": 50,
+   "test": 50
+  },
+  "books": {
+   "stream": 100,
+   "fit": 50,
+   "test": 50
+  },
+  "fineweb_edu": {
+   "stream": 100,
+   "fit": 50,
+   "test": 50
+  },
+  "nemotron_code": {
+   "stream": 100,
+   "fit": 50,
+   "test": 50
+  },
+  "nemotron_legal": {
+   "stream": 100,
+   "fit": 50,
+   "test": 50
+  },
+  "nemotron_qa": {
+   "stream": 100,
+   "fit": 50,
+   "test": 50
+  },
+  "wiki_full": {
+   "stream": 100,
+   "fit": 50,
+   "test": 50
+  },
+  "topical_chat": {
+   "stream": 100,
+   "fit": 50,
+   "test": 50
+  },
+  "goemotions": {
+   "stream": 100,
+   "fit": 50,
+   "test": 50
+  }
+ },
+ "tone": {
+  "anger": [
+   150,
+   100
+  ],
+  "disgust": [
+   150,
+   100
+  ],
+  "fear": [
+   150,
+   100
+  ],
+  "joy": [
+   150,
+   100
+  ],
+  "sadness": [
+   150,
+   100
+  ],
+  "surprise": [
+   150,
+   100
+  ],
+  "neutral": [
+   150,
+   100
+  ]
+ },
+ "inputs": {
+  "wi": {
+   "raw": {
+    "read_ms_a_step": 0.082,
+    "registers": 0.8089,
+    "tone": 0.4886,
+    "dims": 10240
+   },
+   "bank_fixed": {
+    "stream_s": 12.0,
+    "health": {
+     "units_used": 1.0,
+     "top_unit_share": 0.13717261147019932,
+     "steps": 121759
+    },
+    "read_ms_a_step": 0.134,
+    "registers": 0.7844,
+    "tone": 0.3757,
+    "dims": 1024
+   },
+   "bank": {
+    "stream_s": 15.4,
+    "health": {
+     "units_used": 1.0,
+     "top_unit_share": 0.034822887835806796,
+     "steps": 121759
+    },
+    "read_ms_a_step": 0.118,
+    "registers": 0.5644,
+    "tone": 0.2114,
+    "dims": 1024
+   },
+   "spiking": {
+    "spike_share": 0.059983575692556086,
+    "gain": 0.09629007898920168,
+    "stream_s": 25.7,
+    "health": {
+     "units_used": 1.0,
+     "top_unit_share": 0.03258896672935881,
+     "steps": 121759
+    },
+    "read_ms_a_step": 0.211,
+    "registers": 0.5378,
+    "tone": 0.1543,
+    "dims": 1024
+   },
+   "kmeans": {
+    "stream_s": 14.2,
+    "health": {
+     "units_used": 1.0,
+     "top_unit_share": 0.07577263282385696,
+     "steps": 121759
+    },
+    "read_ms_a_step": 0.123,
+    "registers": 0.6889,
+    "tone": 0.2729,
+    "dims": 1024
+   },
+   "retention": {
+    "bank": {
+     "first": [
+      "arxiv",
+      "nemotron_code",
+      "nemotron_legal",
+      "topical_chat"
+     ],
+     "before": 0.92,
+     "after_old_readout": 0.25,
+     "after_refit": 0.785,
+     "drop": 0.67,
+     "cosine_to_before": 0.0105
+    },
+    "spiking": {
+     "first": [
+      "arxiv",
+      "nemotron_code",
+      "nemotron_legal",
+      "topical_chat"
+     ],
+     "before": 0.92,
+     "after_old_readout": 0.25,
+     "after_refit": 0.815,
+     "drop": 0.67,
+     "cosine_to_before": 0.1197
+    },
+    "kmeans": {
+     "first": [
+      "arxiv",
+      "nemotron_code",
+      "nemotron_legal",
+      "topical_chat"
+     ],
+     "before": 0.94,
+     "after_old_readout": 0.615,
+     "after_refit": 0.935,
+     "drop": 0.325,
+     "cosine_to_before": 0.6662
+    }
+   },
+   "lines": {
+    "learning_matters": false,
+    "nothing_lost": false,
+    "keeps": false,
+    "kill_forgets": true,
+    "healthy": true,
+    "spikes_hold": false
+   }
+  }
+ }
+}
