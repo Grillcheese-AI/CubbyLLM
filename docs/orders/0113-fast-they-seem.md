@@ -1,5 +1,5 @@
 # 0113 — A fast "They seem:" read: 0112's readout in place of the trunk's generated emotion read
-status: review (Cowork, 2026-12-10, on Nick's "ok lets open the other tasks too": question 1 run, the refit with neutral capped; on 1,000 other comments it reads 0.567 of petals against talk_curve_H's 0.597, 3.0 points under where the first fit was 10.6 under; built on `cowork/0113`, not pushed; the flag stays off)
+status: done (Cowork, 2026-12-10: merged to master on Nick's "yes"; the refit reads 0.567 of petals against talk_curve_H's 0.597 on 1,000 other comments; CB_TONE_READ stays off; turning it on while talk_v3a is served stays Nick's call)
 written: 2026-12-09 by Cowork · approved: 2026-12-09 by Nick ("yes" after 0112's read: a tone line for the talk seat) · taker: Cowork (as 0111 and 0112) · hypothesis: H-S15 (its use)
 
 ## Why

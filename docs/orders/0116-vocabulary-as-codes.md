@@ -1,5 +1,5 @@
 # 0116 — The vocabulary as product-quantized codes: the trained base's embedding and head, compressed, no training
-status: review (Cowork, 2026-12-10: the kill line is hit, at M = 32 the held-out mix is 15.5218 against the dense 2.2263; codes learned without training wreck the base; built on `cowork/0116`, not pushed)
+status: done (Cowork, 2026-12-10: the kill line hit, both matrices at M = 32 read 15.5218 against the dense 2.2263; merged on Nick's "yes and lets not compress": no fine-tune of the centroids, the vocabulary stays dense)
 written: 2026-12-10 by Cowork · approved: 2026-12-10 by Nick ("yes", after the review of the archive's `embedding/gnsc/gnsc_experimental.py`) · hypothesis: H-C (the vocabulary's cost; with 0050 and 0068's shortlist)
 
 ## Why
