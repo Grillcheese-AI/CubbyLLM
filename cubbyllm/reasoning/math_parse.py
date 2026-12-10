@@ -183,6 +183,17 @@ def parse(text: str) -> Problem | None:
         return None
 
 
+def expression(text: str):
+    """One expression (a proposal the worker wrote, e.g. "x**2 - x - 2", "-sqrt(2)", "17/12") as a tree, or None."""
+    try:
+        toks = tokens(text)
+        p = _Parser(toks)
+        e = p.expr()
+        return e if p.i == len(toks) else None
+    except NotMath:
+        return None
+
+
 def _parse(text: str) -> Problem:
     body = _TRAIL.sub("", text.strip())
     kind = "evaluate"
