@@ -1,5 +1,5 @@
 # 0115 — Plans in the base: TinyGSM through the VM, in the emitter's own step rows, in the continuation's mix
-status: in progress (Code A, 2026-12-10; Nick, 2026-12-09: "ok lets open the other tasks too"; after 0114; Nick, 2026-12-10, "yes" to the share (plans 5% from math) and to TinyGSM's parts 1 and 2 if item 4's measure asks for them; Nick, 2026-12-10, "a" to the corrected share: `plans` takes `math`'s whole 5%, see item 3); taker: Code A
+status: review (Code A, 2026-12-10: the data, the shares and the read are ready; the continuation and its read are Nick's units); taker: Code A
 written: 2026-12-10 by Cowork · approved: 2026-12-10 by Nick ("yes"; then "our emitter was already doing that I think") · hypothesis: H-E19 (its "data scale", which it left for the owner to reopen), H-E18
 
 ## Why
@@ -65,11 +65,50 @@ loop), the same seat, the same VM, the same speak rule.
   new base; the school (gate B); the tokenizer.
 
 ## Report
-<!-- Claude Code fills this in, then sets status: review -->
-- **Commits:**
-- **Files:**
-- **Tests:**
-- **Measured:** <against each acceptance line>
-- **Not verified here:**
+- **Commits:** `8c5a79e` (the builder, part 0's shard), `73a948a` (the bare-base arm of the read), `07f338d` (the shares,
+  the shard in the cache), this one.
+- **Files:** `validation/builders/plans_0115.py`; `validation/dev_read_torch.py` (`TorchStepEmitter` with no adapter);
+  `notebooks/_build_more_tokens_0109.py` (+ the notebook); `tests/builders/test_plans_0115.py` (4),
+  `tests/validation/test_dev_read_bare_0115.py` (2), `tests/validation/test_notebook_0109.py` (the new shares).
+  Log: `validation/logs/plans_0115_2026-12-10.json`. Data off the repo: `$CUBBY_DATASETS/shards_0115/part0`, and Drive's
+  `token_cache_c3/plans.u32` (byte-identical; `_sizes.json` and `_holdout.json` updated, their copies before in
+  `cubbyllm/_discard/`).
+- **How a document is made:** 0078's kept TinyGSM programs (`tinygsm_0078_nop6`, all 17 parts converted on
+  2026-11-19, every program run whole in the VM) -> `emitter_data.slot_record` -> `step_loop.recut`, as S1's set was
+  built (`build_s1`), so the prompt is S1's training prompt (no world constants, as S1's rows). One document per step
+  row: the question with its slots, the `So far:` lines, `Program:` and the block (or the stop), then `</s>`. Each step's
+  block is filled from its slots, wrapped as the loop wraps it and run in one `CubelangSession`; the plan is kept only
+  when every step's VM value prints as the row's (`canon`).
+- **Measured** (the shard's lines):
+  - **`So far:` values:** 938,562 steps run in the VM; **0 disagreements kept**. 14,168 plans of 340,881 dropped
+    (4.2%): 11,316 where a value written back rounded to 10 places (`canon`, as the loop writes it) drifts a later
+    step (`24.0000000012` against 24), 2,852 where a negative value written back cannot be a literal of the step
+    dialect on the served VM (the loop refuses those too).
+  - **Eval overlap:** 0 plans share a 10-word run with an eval question (v12e val 614, the program-first file 815,
+    GSM8K test 1,319, GSM8K dev 329; dropped at conversion by 0078 and checked again here).
+  - **Held out:** whole plans by hash (`0109:plans:<plan id>` starts `00`): 4,917 rows, 620,841 tokens, after the
+    training documents; `add_shards_0109` gives the trainer exactly that tail.
+  - **Tokens and passes:** 326,713 plans, 1,221,128 step rows, 154,033,970 training tokens (473 a plan): **1.13
+    passes** at 174M (5% of 3.47B). Under the order's 2 passes, so the shard is part 0 alone; parts 1-2 were not used
+    (all 17 parts are already local from 0078: nothing was downloaded).
+  - **The share** (Nick, "a"): `plans` 5%, `math` 0 (named at 0 so it is not drawn as a source; its held-out still
+    read), the 13 sources 62%, `entities`, `chat`, `convs` unchanged.
+- **The read, after the continuation** (Colab, CUDA; not run here):
+  - S1 on the new base: `python validation/exp_0078_dev_read.py --arm s1 --ckpt <new base> --adapter <S1>
+    --tokenizer <tok> --data <dev> --k 8` on 80:200, then `--score` at m 7. Gate: at least 32 right, 0 wrong.
+  - The base alone: the same with `--adapter ""` (`torch:base`), top-1 on 80:200 against S0's 0.158 and S1's 0.467;
+    H-E19's kill under 0.10.
+  - Reported: the 209 split; `--arm novm` on both bases; the continuation's lines (the mix against 2.2265, copy, the
+    shards, `plans`' own held-out); 0109's 100 drills.
+- **Not verified here:** the continuation and every read above (GPU, Nick's units); the trainer drawing `plans` at 5%
+  on Colab (the share and size checks pass locally in the notebook's test, not on the cache there).
 - **Found on the way:**
-- **Questions:**
+  - The order's "math 15%" was the notebook's 5% (Cowork corrected it; Nick picked "a").
+  - **The served VM is not cubelang main** (`CUBELANG_EXE` names the `cubelang-cowork` build of 2026-11-13, branch
+    `cowork/wd-store`, 10 commits behind main): it lacks P6's unary minus, `//`, `%`, `&&`, `||`, `!`, and main's fix
+    for decimals in comparisons (the old build truncates: `0.678 <= 0.5` holds). The 2,852 negative-value drops come
+    from it. Not changed here; a question below.
+  - The loop's write-back rounds to 10 places (`slots.canon`), so a chained step can drift (11,316 plans): exact
+    write-back (integer numerator and denominator) would keep them.
+- **Questions:** point `CUBELANG_EXE` at a build of cubelang main (P6, the decimal compare fix)? It changes the served
+  VM, so it is Nick's call.
