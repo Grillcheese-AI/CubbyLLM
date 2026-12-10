@@ -1,5 +1,5 @@
 # 0118 — Talk modes: direct (only the answer asked for) and chatty (the answer in Cubby's words)
-status: in progress (Code A, 2026-12-10; Nick: "yes"); taker: Code A, after 0115, unless Nick names Code B
+status: blocked (Code A, 2026-12-10: two of the order's premises do not hold on today's code; see Report, questions for Cowork and Nick); taker: Code A
 written: 2026-12-10 by Cowork · approved: 2026-12-10 by Nick ("talk modes: 1- direct: do not paraphrase only give the answer requested 2- chatty: paraphrase the answer", then "yes" to writing it as an order) · hypothesis: none (an engineering order)
 
 ## Why
@@ -46,10 +46,21 @@ talk_v3a, 0113's read).
 
 ## Report
 <!-- the taker fills this in, then sets status: review -->
-- **Commits:**
-- **Files:**
-- **Tests:**
-- **Measured:** <against each acceptance line>
-- **Not verified here:**
-- **Found on the way:**
+- **Stopped before building (2026-12-10):** two premises do not hold on today's code.
+  1. **Chatty's paraphrase is never what the board says.** On a fact turn the board's `/turn` returns the ask loop's
+     record and the page speaks `rec.reply || rec.answer` (`dashboard/board/chat.js` `said`); `rec.prose`, the talk
+     seat's paraphrase (`ask_profile.paraphrase`, also from `ask_dated`), goes only to the event stream and the record.
+     The chain walk (`ask.py`) and the brain's path (`brain.py`, `ReasoningCortex.task_answer`) never paraphrase: they
+     already say the bare VM value. So today's served fact answer is already "direct" in what it says; what the talk
+     seat costs (about 0.67 s, up to two decodes) is spent on profile and dated turns for a `prose` nothing here shows
+     (another repo, cubbyverse, may read it: not checked).
+  2. **0104's development turns hold no question of fact** (0104's Build 1; `served_0104.py`'s docstring), and 0104 is
+     scored by Cowork's hand codes, not right / wrong / refused: the acceptance line has no fact turns to compare.
 - **Questions:**
+  - What should chatty be? (a) today, byte for byte (the board keeps saying `answer`; direct only skips the unused
+    paraphrase, which is the speed-up); or (b) the board speaks `prose` when the guard kept it (a visible change, so
+    "unset = today" would mean direct's behaviour on the board).
+  - Which fact set for the line (right / wrong / refused and the fact-turn time in each mode)? E.g. 0054's or the
+    worlds bench's questions through `/turn` with `use_ask`.
+  - Note for the switch phrases: `speech/talk_cap.MORE` already matches "explain" / "explique" (it raises the reply
+    cap to 160); chatty's phrases would share them.
