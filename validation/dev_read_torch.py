@@ -256,7 +256,9 @@ def greedy_rows(model, ids: list[list[int]], eos: int, max_new: int, dev, batch:
 
 class TorchStepEmitter:
     """`--ckpt`: the torch base and the emitter adapter. `emit` is greedy (`sample_programs`, as the school's gate);
-    `emit_rows` samples one continuation per prompt, all prompts in as few batches as their lengths allow."""
+    `emit_rows` samples one continuation per prompt, all prompts in as few batches as their lengths allow.
+    An empty `adapter` reads the base alone through the same loop (order 0115: did plans in the base teach it the
+    loop?); the name is then `torch:base`."""
 
     def __init__(self, ckpt: str, adapter: str, tokenizer: str):
         import torch
@@ -267,8 +269,9 @@ class TorchStepEmitter:
         self.tk = Tokenizer.from_file(tokenizer)
         self.eos = self.tk.token_to_id("</s>")
         self.model = load_base(ckpt, str(self.dev))
-        load_adapter(self.model, adapter, "emitter_lora")      # load_base already placed it on dev
-        self.name = f"torch:{os.path.basename(os.path.normpath(adapter))}"
+        if adapter:
+            load_adapter(self.model, adapter, "emitter_lora")  # load_base already placed it on dev
+        self.name = f"torch:{os.path.basename(os.path.normpath(adapter))}" if adapter else "torch:base"
         graphs = self.dev.type == "cuda" and os.environ.get("CB_DEV_READ_GRAPHS", "1") != "0"
         self.stepper = GraphStep(self.model, self.dev) if graphs else Eager(self.model)
         self.decode_kind = "rows-graphs" if graphs else "rows"
