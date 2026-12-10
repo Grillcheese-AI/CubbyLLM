@@ -1,5 +1,5 @@
 # 0118 — Talk modes: direct (only the answer asked for) and chatty (the answer in Cubby's words)
-status: approved (Nick: "yes"); taker: Code A, after 0115, unless Nick names Code B
+status: in progress (Code A, 2026-12-10; Nick: "yes"); taker: Code A, after 0115, unless Nick names Code B
 written: 2026-12-10 by Cowork · approved: 2026-12-10 by Nick ("talk modes: 1- direct: do not paraphrase only give the answer requested 2- chatty: paraphrase the answer", then "yes" to writing it as an order) · hypothesis: none (an engineering order)
 
 ## Why
