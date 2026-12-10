@@ -2,6 +2,13 @@
 
     python3 validation/exp_0113_they_seem.py fit [--quick]
     python3 validation/exp_0113_they_seem.py read [--n 1000] [--adapters talk_v3a:1,talk_curve_H:2] [--quick]
+    python3 validation/exp_0113_they_seem.py fit --capped        (the Report's question 1)
+    python3 validation/exp_0113_they_seem.py read --draw 2 [--reader DIR] [--adapters talk_curve_H:2] --tag NAME
+
+``fit --capped``: neutral's rows cut to a share of the fit (none, a quarter, or a ninth as talk_curve_H's emotion rows
+were in 0079), with the learning rate and length (up to 3,000 steps), all chosen on a held fifth of train, its comments
+of one label and of several, by petal agreement scored as the read scores it; then refit on every single-label comment
+with that cap, into ``$CUBBY_MODELS/tone_0113_capped/``. ``read --draw 2``: 1,000 test comments none of draw 1's.
 
 ``fit``: GoEmotions' train split, its single-label comments, the 28 labels as they come (not balanced: the read's prior
 is the comments'), coded by ``tone_read.Codes``; the logistic regression's learning rate and length chosen on a fifth
@@ -38,12 +45,84 @@ def _today() -> str:
     return datetime.date.today().isoformat()
 
 
+CAPS = {"none": None, "quarter": 0.25, "ninth": 1 / 9}   # neutral's share of the fit rows; a ninth is H's (0079)
+STEPS_CAPPED = (100, 300, 1000, 3000)                    # 0113's first fit ended on 1,000, the grid's end
+
+
+def _capped(ix, y, neutral: int, share, seed: int):
+    """``ix`` with neutral's rows cut to ``share`` of the rows kept (seeded); ``share`` None keeps all."""
+    import numpy as np
+    if share is None:
+        return np.asarray(ix)
+    neu, rest = [i for i in ix if y[i] == neutral], [i for i in ix if y[i] != neutral]
+    k = min(len(neu), int(round(share / (1 - share) * len(rest))))
+    return np.sort(np.array(rest + random.Random(seed).sample(neu, k)))
+
+
+def choose_capped(X, y, held_X, held_gold, names, seed: int) -> dict:
+    """The cap, learning rate and length with the best petal agreement on the held fifth of train, its comments of
+    one label and of several alike (scored as the read scores: the petal of any gold label), the fit on the rest."""
+    from exp_0112_tone import GRID_LR
+    from cubbyllm.ops.grilly_readout import Readout
+    neutral, rows = names.index("neutral"), []
+    for cap, share in CAPS.items():
+        ix = _capped(range(len(y)), y, neutral, share, seed)
+        for lr in GRID_LR:
+            r = Readout("logreg", len(names), lr=lr, steps=max(STEPS_CAPPED)).fit(X[ix], y[ix], checkpoints=STEPS_CAPPED)
+            for s in STEPS_CAPPED:
+                p = r.use(s).predict(held_X)
+                sc = score([(names[j], _petal(names[j])) for j in p], held_gold)
+                rows.append({"cap": cap, "lr": lr, "steps": s, "petal": sc["petal"], "label": sc["label"]})
+        print(cap, max((x for x in rows if x["cap"] == cap), key=lambda x: (x["petal"], x["label"])), flush=True)
+    best = max(rows, key=lambda x: (x["petal"], x["label"]))
+    return {"best": best, "grid": rows}
+
+
+def _petal(label: str):
+    from cubbyllm.affect.mood import LABEL_PETAL
+    return LABEL_PETAL[label]
+
+
+def fit_capped(a) -> dict:
+    """Question 1 of 0113's Report: neutral capped as H's rows were, the cap and length chosen on the held fifth."""
+    import numpy as np
+    from tone_data_0112 import _ge
+    from cubbyllm.affect.tone_read import Codes, model_dir, save
+    from cubbyllm.ops.grilly_readout import Readout
+    rows, names = _ge("train")
+    perm = np.random.default_rng(a.seed).permutation(len(rows))
+    held = [rows[i] for i in perm[:len(rows) // 5]]
+    one = [rows[i] for i in perm[len(rows) // 5:] if len(rows[i]["labels"]) == 1]
+    allone = [r for r in rows if len(r["labels"]) == 1]
+    if a.quick:                                         # a smoke run: small slices, its own folder
+        held, one, allone = held[:600], one[:3000], allone[:3000]
+    codes, t0 = Codes(), time.perf_counter()
+    X, y = codes.rows([r["text"] for r in one]), np.array([r["labels"][0] for r in one])
+    hX, hg = codes.rows([r["text"] for r in held]), [[names[j] for j in r["labels"]] for r in held]
+    print(f"coded {len(y)} + {len(held)} comments in {time.perf_counter() - t0:.0f}s", flush=True)
+    ch = choose_capped(X, y, hX, hg, names, a.seed)
+    b_ = ch["best"]
+    XA, yA = codes.rows([r["text"] for r in allone]), np.array([r["labels"][0] for r in allone])
+    ix = _capped(range(len(yA)), yA, names.index("neutral"), CAPS[b_["cap"]], a.seed)
+    t0 = time.perf_counter()
+    W, b = Readout("logreg", len(names), lr=b_["lr"], steps=b_["steps"]).fit(XA[ix], yA[ix]).weights()
+    fitted = {"split": "train", "single_label": True, "n_fit": int(len(ix)), "cap": b_["cap"], "lr": b_["lr"],
+              "steps": b_["steps"], "held_petal": b_["petal"], "held_label": b_["label"], "held_n": len(held),
+              "seed": a.seed, "date": _today(), "fit_seconds": round(time.perf_counter() - t0, 1),
+              "counts": np.bincount(yA[ix], minlength=len(names)).tolist()}
+    save(model_dir() + "_capped" + ("_quick" if a.quick else ""), W, b, names, codes.version(), **fitted)
+    print(f"reader -> tone_0113_capped: {b_}", flush=True)
+    return {**fitted, "grid": ch["grid"]}
+
+
 def fit(a) -> dict:
     import numpy as np
     from exp_0112_tone import choose_logreg
     from tone_data_0112 import _ge
     from cubbyllm.affect.tone_read import Codes, model_dir, save
     from cubbyllm.ops.grilly_readout import Readout
+    if a.capped:
+        return fit_capped(a)
     rows, names = _ge("train")
     one = [r for r in rows if len(r["labels"]) == 1]
     if a.quick:
@@ -99,10 +178,14 @@ def read(a) -> dict:
     from cubbyllm.affect.mood import LABEL_PETAL
     from cubbyllm.affect.tone_read import Codes, FastAppraiser, model_dir
     rows, names = _ge("test")
-    pick = sorted(random.Random(113).sample(range(len(rows)), a.n))
+    pick = sorted(random.Random(113).sample(range(len(rows)), a.n if a.draw == 1 else 1000))
+    if a.draw == 2:                                     # 1,000 others: none of the first read's comments
+        first = set(pick)
+        pick = sorted(random.Random(1132).sample([i for i in range(len(rows)) if i not in first], a.n))
     texts, gold = [rows[i]["text"] for i in pick], [[names[j] for j in rows[i]["labels"]] for i in pick]
     path = a.reader or model_dir() + ("_quick" if a.quick else "")
-    res = {"order": "0113", "date": _today(), "n": a.n, "seed": 113, "ids": [rows[i]["id"] for i in pick],
+    res = {"order": "0113", "date": _today(), "n": a.n, "seed": 113 if a.draw == 1 else 1132, "draw": a.draw,
+           "reader": os.path.basename(path), "ids": [rows[i]["id"] for i in pick],
            "gold_first_petal_counts": {}, "reads": {}, "times_ms": {}, "per_comment": {}}
     for G in gold:
         p = LABEL_PETAL[G[0]]
@@ -177,11 +260,14 @@ def main() -> None:
     ap.add_argument("--reader", default=None)
     ap.add_argument("--seed", type=int, default=0)
     ap.add_argument("--quick", action="store_true")
+    ap.add_argument("--capped", action="store_true", help="fit: neutral capped, the cap chosen on the held fifth")
+    ap.add_argument("--draw", type=int, default=1, choices=(1, 2), help="read: 2 = 1,000 comments none of draw 1's")
+    ap.add_argument("--tag", default="", help="a suffix for the log's name")
     a = ap.parse_args()
     if a.quick and a.step == "read":
         a.n = min(a.n, 40)
     res = fit(a) if a.step == "fit" else read(a)
-    tag = "_quick" if a.quick else ""
+    tag = ("_quick" if a.quick else "") + ("_capped" if a.capped else "") + (f"_{a.tag}" if a.tag else "")
     if a.step == "read":
         res["lines"] = lines(res, a.served)
         print(json.dumps(res["lines"], indent=1))

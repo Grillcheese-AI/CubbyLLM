@@ -1,5 +1,5 @@
 # 0113 — A fast "They seem:" read: 0112's readout in place of the trunk's generated emotion read
-status: review (Cowork, 2026-12-09: built on `cowork/0113`, not pushed; the time line met; the petal line met against the served talk_v3a, which names no petal, and missed by 10.7 points against talk_curve_H, the arm trained on the emotion read)
+status: review (Cowork, 2026-12-10, on Nick's "ok lets open the other tasks too": question 1 run, the refit with neutral capped; on 1,000 other comments it reads 0.567 of petals against talk_curve_H's 0.597, 3.0 points under where the first fit was 10.6 under; built on `cowork/0113`, not pushed; the flag stays off)
 written: 2026-12-09 by Cowork · approved: 2026-12-09 by Nick ("yes" after 0112's read: a tone line for the talk seat) · taker: Cowork (as 0111 and 0112) · hypothesis: H-S15 (its use)
 
 ## Why
@@ -114,6 +114,41 @@ Cowork, 2026-12-09 (built as 0111 and 0112 were, on Nick's word).
   with the flag on; French (the trunk's, unchanged).
 - **Found on the way:** the ear's code by weight group is the same code at about twice the speed; it could go into
   `affect/ear.py` itself (a Code session's file, not changed here).
+### Question 1, run (Cowork, 2026-12-10, on Nick's "ok lets open the other tasks too")
+- **The refit** (`exp_0113_they_seem.py fit --capped`; log `exp_0113_fit_2026-12-10_capped.json`): neutral's rows cut to
+  a share of the fit, the share chosen with the learning rate and length on a held fifth of train (8,682 comments, of
+  one label and of several, scored as the read scores them), the fit on the rest:
+
+  | neutral's share | best lr | best length | petal, held fifth | label |
+  |---|---:|---:|---:|---:|
+  | as they come (none) | 4.0 | 3,000 | 0.5493 | 0.531 |
+  | a quarter | 4.0 | 3,000 | 0.5802 | 0.5574 |
+  | **a ninth (H's rows in 0079)** | **16.0** | **3,000** | **0.597** | 0.5572 |
+
+  Kept: a ninth, refit on every single-label comment with it (26,421), 114.2 s on the card, in
+  `$CUBBY_MODELS/tone_0113_capped/`. The length is again the grid's end (3,000).
+- **The read on 1,000 other comments** (`read --draw 2`: seed 1132, none of the first read's 1,000; logs
+  `exp_0113_read_2026-12-10_draw2_capped.json` and `_draw2_first.json`; gold first petal: calm 311, trust 220, joy 105,
+  anger 95, anticipation 75, surprise 71, sadness 58, disgust 45, fear 20):
+
+  | read | petal | label | says `neutral` | ms a turn, mean |
+  |---|---:|---:|---:|---:|
+  | fast, the capped refit | 0.567 | 0.53 | 369 | 2.629 (card 3.075) |
+  | fast, the first fit | 0.491 | 0.478 | 783 | 2.617 (card 3.059) |
+  | trunk, talk_curve_H | 0.597 | 0.543 | 207 | 190.704 |
+  | no reader | 0.338 | | | |
+
+  - **Against H: not met, 3.0 points under** (the line is within 2). The first fit is 10.6 under on these comments, as
+    it was 10.7 under on the first 1,000.
+  - **By the gold petal** (capped / first / H): joy 0.7143 / 0.419 / 0.7429, trust 0.7773 / 0.5045 / 0.8545, fear
+    0.65 / 0.1 / 0.85, calm 0.6367 / 0.9486 / 0.4469, anger 0.3474 / 0.1158 / 0.5053, anticipation 0.36 / 0.16 /
+    0.5333, disgust 0.3556 / 0.0444 / 0.4667, sadness 0.3276 / 0.1724 / 0.6724, surprise 0.2113 / 0.0563 / 0.3803.
+    The cap closes most of the gap on joy, trust and fear; sadness, anger and anticipation stay well under H.
+  - The capped read and H agree on the petal of 0.612 of the comments; numpy and the card give the same label on all.
+- **So:** where talk_curve_H is the seat, it still reads better, and the flag stays off by the order's rule. Where
+  talk_v3a is served (it names no petal), the capped reader reads 0.567 against the floor's 0.338 at about 2.6 ms a turn;
+  turning the flag on there is question 2, Nick's call. A longer fit is the obvious next try (both fits ended on the
+  grid's last length), on the held fifth only.
 - **Questions:** (1) a refit with neutral capped as H's rows were (the cap and the length chosen on the held fifth of
   train), read on 1,000 other comments of the test split, before any flag? (2) with talk_v3a served, the flag on as it
   stands (a read where there is none, and about 0.67 s a turn back under `--model-appraisal`)? Both are Nick's calls.
