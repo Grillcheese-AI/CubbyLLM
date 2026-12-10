@@ -73,8 +73,13 @@ class Encoder:
         if self.dense:
             act = c
         else:
-            spikes, _ = self.gif.run(np.repeat(c[:, None], self.s.T, axis=1))
-            act = spikes.sum(1)
+            from ..ops.grilly_gif import card            # CB_GIF_CARD=1: the card's GIF, the same bits (order 0114)
+            if (G := card()) is not None:
+                g = self.gif
+                act = G(L=g.L, tau=g.tau, threshold=g.threshold, alpha=g.alpha).run_held(c, self.s.T, batch=True)[0]
+            else:
+                spikes, _ = self.gif.run(np.repeat(c[:, None], self.s.T, axis=1))
+                act = spikes.sum(1)
         return act[0] if one else act
 
     def calibrate(self, H: np.ndarray, iters: int = 30) -> float:
