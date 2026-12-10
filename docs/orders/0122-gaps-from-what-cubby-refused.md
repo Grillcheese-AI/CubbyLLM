@@ -1,5 +1,5 @@
 # 0122 â€” Gaps found in what Cubby refused: refused turns grouped by their words, a second source of gaps for 0049
-status: in progress (Cowork, 2026-12-10, on Nick's "yes"; the read amended before it runs, see the amendment under Acceptance); taker: Cowork, on `cowork/0122`
+status: review (Cowork, 2026-12-10: the kill line is hit on both counts; merging and H-A17's verdict wait for Nick); taker: Cowork, on `cowork/0122`
 written: 2026-12-10 by Cowork Â· approved: 2026-12-10 by Nick ("yes", after the review of AURA Hilbert's Layer Matrix, which grouped its low-confidence residuals into "concepts") Â· hypothesis: H-A17 (new, `docs/hypotheses/03_A_memory_and_forgetting.md`); for H-A15 (0049)
 
 ## Why
@@ -75,11 +75,60 @@ and each group that keeps coming back becomes a candidate for 0049's probe, whic
   addendum and 0076); wiring it onto the serve path stays in 0064.
 
 ## Report
-<!-- the taker fills this in, then sets status: review -->
-- **Commits:**
+- **Commits:** `1f802ac`, `fffd693` and this one, on `cowork/0122` (local, not pushed).
 - **Files:**
-- **Tests:**
-- **Measured:** <against each acceptance line>
-- **Not verified here:**
+  - `cubbyllm/selfimprove/groups.py` (new, STANDALONE): `Rule`, `Grouper` (`add`, `groups`, `candidates`, and
+    `failures`, which returns the ledger's shape so 0049's `GapFinder` takes a Grouper) and `describe`.
+  - `validation/exp_0122_gap_groups.py` (the read).
+  - `validation/system_eval/bench.py` and `run_c.py` (the `mintaka0122` bench).
+  - `tests/test_selfimprove_groups_0122.py`.
+  - The log `validation/logs/exp_0122_2026-12-10.json` (numbers only).
+  - The groups' descriptions are off the repo, at `<data>/selfimprove/groups_0122_2026-12-10.json`.
+- **Tests:** 6 new (join and separate, codes apart, margin, lapse, the hand-off to `GapFinder`, describe). With
+  the self-improvement, guards, package and local-paths suites: 42 passed.
+- **Measured** (this machine; the planted run on grilly2; the read on the CPU, 6 threads):
+  - **The planted turns:** 1,200 questions (400 of each type) went through arm C in 4,246.8 s, and **all 1,200
+    were refused**: `no_plan` 832, `relation_missing` 197, `name_unresolved` 149, `fact_missing` 15,
+    `not_certified` 3, `walk_failed` 3, `other:profile` 1.
+  - **The background:** 0054's arm C refused 10,492 turns, not the 10,510 the amendment says (that count was mine
+    and wrong): SimpleQA 4,320, NQ 3,598, WebQ 1,974, AA 600.
+  - **Encoding:** 0.191 ms a turn.
+  - **Dev grid** (16 settings): the best mean share was 0.1077, at threshold 0.30, margin 0, window 5,000
+    (comparative 0, superlative 0.169, count 0.154), so that setting was chosen. No setting put more than 18% of any
+    type in one group at purity 0.8.
+  - **Gate** (207 comparative, 211 superlative and 205 count refused turns, among 5,283 background ones): 28 groups,
+    with 1,544 turns lapsed.
+    - **Comparative: not found.** No group reaches purity 0.8 for it.
+    - **Superlative: not found.** Its best group holds 35 of 211 (16.6%), in a group of 42 at purity 0.83.
+    - **Count: not found.** No group reaches purity 0.8. Its largest group holds 75 of 205 (37%), at purity 0.56.
+  - **Noise control:** the shuffled background formed 11 groups, against 14 real groups with no planted majority.
+    That is at least half, so this is the kill's second count.
+  - **Line: not met. Kill: hit, on both counts.** Grouping refused turns by the served word table's codes doesn't
+    find the planted types.
+  - **Reported:**
+    - The planted refusals fall under 7 refusal codes (above). The log's `signature_keys: 1` holds by construction
+      (the script signs an empty string, not the turn), so 0049's side-by-side view was **not measured**.
+    - Each group's description is off the repo. In words: the gate's groups are topics (dates, schools and
+      colleges, songs, awards and prizes, TV episodes, film roles, a region of Colombia, languages, currencies, the
+      Olympics), and one is a form ("how many", 133 turns).
+    - The probe was not run (the amendment).
+- **Not verified here:** the probe's outcome on any group (0049's next stream run); any encoder other than the served
+  word table.
 - **Found on the way:**
+  - **The background asks the same forms.** By a rough word check, 302 of the gate's 5,283 background turns ask "how
+    many" or "number of", and 762 carry a superlative word (-est, most, least, first, last). The purity line counts
+    them as noise. A look after the read (descriptive, not a re-score): in the "how many" group, 53 of its 57
+    background turns are count questions too, so 128 of its 133 turns have the count form. Even counted that way,
+    count's best group holds 37% of the type and superlative's 17%, under the 70% line, so the outcome stands.
+  - **Comparatives carry no common marker:** only 79 of the 207 hold "-er than", "more", "less" or "fewer".
+  - **Why the codes follow topic:** they are IDF-weighted, so the words that mark a question's form ("how many",
+    "-est", "more") weigh little against names and topic words. A possibility (a note, not an order) is to group on
+    the question's form instead: its wh-word and function words, with names and content words masked.
+  - **The grouper forms groups of 20 or more from shuffled words** at these thresholds, so a group existing is not
+    evidence by itself. Its description has to be read.
+  - **The grid's time grows with the threshold** (7 s to 160 s on dev's ~5,800 turns), because more groups are
+    compared per turn.
 - **Questions:**
+  - Merge `cowork/0122` into master? It adds the grouper (STANDALONE, nothing served changes) and the `mintaka0122`
+    bench.
+  - H-A17's verdict: FALSIFIED for the served word table's codes, recorded on merge.
