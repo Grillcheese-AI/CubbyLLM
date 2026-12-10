@@ -695,3 +695,10 @@ A passes. **Kill:** the held right rate up less than 5 points on both keys; dopa
 STDP; wd/en losing more than 1 point after a wd/fr day (H-A1's failure); or wrong verdicts on the held set above the
 base's. A dense learner matching the spiking one kills the spiking part only: the rule survives, without spikes. Status:
 **proposed** (2026-11-05).
+
+**H-A17 - (added 2026-12-10, order 0122) Refused turns grouped by their words find gaps the skill signature cannot
+express: on 0049's stream, Mintaka's comparative, superlative and count questions (refused before any program
+exists) each land in one group holding at least 70% of them at a purity of at least 0.8, with no more false groups
+than planted ones; 0049's probe still decides whether a group is a gap.** Source: Nick, 2026-12-10 ("yes", after
+the review of AURA Hilbert's Layer Matrix, whose residuals were grouped into "concepts" with no task measure). For
+H-A15. **Kill:** a planted type not found, or false groups outnumbering planted ones. Status: **PROPOSED**.
