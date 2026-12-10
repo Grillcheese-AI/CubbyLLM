@@ -1,5 +1,5 @@
 # 0115 — Plans in the base: TinyGSM through the VM, in the emitter's own step rows, in the continuation's mix
-status: in progress (Code A, 2026-12-10; Nick, 2026-12-09: "ok lets open the other tasks too"; after 0114; Nick, 2026-12-10, "yes" to the share (plans 5% from math) and to TinyGSM's parts 1 and 2 if item 4's measure asks for them); taker: Code A
+status: in progress (Code A, 2026-12-10; Nick, 2026-12-09: "ok lets open the other tasks too"; after 0114; Nick, 2026-12-10, "yes" to the share (plans 5% from math) and to TinyGSM's parts 1 and 2 if item 4's measure asks for them; Nick, 2026-12-10, "a" to the corrected share: `plans` takes `math`'s whole 5%, see item 3); taker: Code A
 written: 2026-12-10 by Cowork · approved: 2026-12-10 by Nick ("yes"; then "our emitter was already doing that I think") · hypothesis: H-E19 (its "data scale", which it left for the owner to reopen), H-E18
 
 ## Why
@@ -34,6 +34,9 @@ loop), the same seat, the same VM, the same speak rule.
    held-out 236, GSM8K test).
 2. The shard `plans` into `token_cache_c3` (`validation/add_shards_0109.py`), read apart like the others.
 3. **The share:** `plans` 5%, taken from `math` (15% -> 10%), so the 13 sources keep their 57% of Nick's last shares.
+   **Corrected (Cowork, 2026-12-10, after Code A's note):** the continuation's notebook has `math` at 5%, not 15%, and
+   the 13 sources at 62%. Nick picked option (a): `plans` 5% and `math` 0 (`plans` replaces `math`'s rows), so
+   the 13 sources keep their 62%, and `entities`, `chat` and `convs` are unchanged.
    Nick's call: yes (2026-12-10); the lines below do not depend on it.
 4. **Data:** TinyGSM's part 0 is local (696,830 rows -> 341,150 kept); its step rows' tokens are measured, not
    assumed. If 174M tokens is more than about 2 passes over part 0, parts 1 and 2 (about 211 MB each) bring it to about
