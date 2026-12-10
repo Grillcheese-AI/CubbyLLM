@@ -1552,3 +1552,10 @@ autonomy to be able to decide where to route the request"). The harness's rule b
 route, the registry decides whether it runs; grants, `NEVER_LIVE` and `NO_EXTERNAL` unchanged. **Line:** right at
 least the thalamus's + 5 points end to end, spoken wrong not above it, at most 300 ms added (median). **Kill:** more
 spoken wrong, or no more right. Status: **PROPOSED**.
+
+**H-E28 - (added 2026-12-10, order 0121) A word problem stated as constraints (one a sentence, over the host's slots),
+solved by Z3 and checked by the VM, beats the step loop: the 450M only translates sentences into relations, and the
+solver, not the model, finds the order H-E19 found it picks poorly.** Source: Nick, 2026-12-10 (his Z3 bat-and-ball
+example, then "yes" to the order). Rows converted by rule from TinyGSM's programs, each solved and VM-checked.
+**Gate:** at least 37 right and 0 wrong on 0078's 80:200 (S1: 32 and 0). **Kill:** fewer than 32 right, or any
+wrong. Status: **PROPOSED**.
