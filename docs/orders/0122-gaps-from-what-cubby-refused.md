@@ -1,5 +1,5 @@
 # 0122 â€” Gaps found in what Cubby refused: refused turns grouped by their words, a second source of gaps for 0049
-status: review (Cowork, 2026-12-10: the kill line is hit on both counts; merging and H-A17's verdict wait for Nick); taker: Cowork, on `cowork/0122`
+status: review (Cowork, 2026-12-10: the kill line is hit (no type found); merging and H-A17's verdict wait for Nick); taker: Cowork, on `cowork/0122`
 written: 2026-12-10 by Cowork Â· approved: 2026-12-10 by Nick ("yes", after the review of AURA Hilbert's Layer Matrix, which grouped its low-confidence residuals into "concepts") Â· hypothesis: H-A17 (new, `docs/hypotheses/03_A_memory_and_forgetting.md`); for H-A15 (0049)
 
 ## Why
@@ -102,9 +102,13 @@ and each group that keeps coming back becomes a candidate for 0049's probe, whic
     - **Superlative: not found.** Its best group holds 35 of 211 (16.6%), in a group of 42 at purity 0.83.
     - **Count: not found.** No group reaches purity 0.8. Its largest group holds 75 of 205 (37%), at purity 0.56.
   - **Noise control:** the shuffled background formed 11 groups, against 14 real groups with no planted majority.
-    That is at least half, so this is the kill's second count.
-  - **Line: not met. Kill: hit, on both counts.** Grouping refused turns by the served word table's codes doesn't
-    find the planted types.
+    That is at least half, so by the script's count this is the kill's second count. **Corrected after the board's
+    review (2026-12-10):** the amendment says "as many groups as the real one", and the script (committed before
+    the read) counted only the groups that are all background or have no majority (14). Against all 28 gate groups,
+    or the 25 with a background majority, 11 is under half, so this second count depends on the denominator and is
+    not claimed.
+  - **Line: not met. Kill: hit,** on the first count alone (no type found), whatever the control's denominator.
+    Grouping refused turns by the served word table's codes doesn't find the planted types.
   - **Reported:**
     - The planted refusals fall under 7 refusal codes (above). The log's `signature_keys: 1` holds by construction
       (the script signs an empty string, not the turn), so 0049's side-by-side view was **not measured**.
@@ -126,6 +130,10 @@ and each group that keeps coming back becomes a candidate for 0049's probe, whic
     the question's form instead: its wh-word and function words, with names and content words masked.
   - **The grouper forms groups of 20 or more from shuffled words** at these thresholds, so a group existing is not
     evidence by itself. Its description has to be read.
+  - **0049's signature can't key a refusal with no program** (checked after the board's review):
+    `selfimprove/signature.py` reads the reference program, or else the attempt. A `no_plan` refusal on real traffic
+    has neither, so every one of them gets the same key. That is 832 of the 1,200 planted refusals. T1's stream had
+    reference programs, so this doesn't explain T1's empty night.
   - **The grid's time grows with the threshold** (7 s to 160 s on dev's ~5,800 turns), because more groups are
     compared per turn.
 - **Questions:**
