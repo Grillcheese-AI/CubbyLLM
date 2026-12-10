@@ -1,5 +1,5 @@
 # 0118 — Talk modes: direct (only the answer asked for) and chatty (the answer in Cubby's words)
-status: blocked (Code A, 2026-12-10: two of the order's premises do not hold on today's code; see Report, questions for Cowork and Nick); taker: Code A
+status: open (amended by Cowork, 2026-12-10, after Code A's stop: chatty says the kept paraphrase, unset is today, a new fact set; see Amended); taker: Code A, after 0119
 written: 2026-12-10 by Cowork · approved: 2026-12-10 by Nick ("talk modes: 1- direct: do not paraphrase only give the answer requested 2- chatty: paraphrase the answer", then "yes" to writing it as an order) · hypothesis: none (an engineering order)
 
 ## Why
@@ -43,6 +43,40 @@ talk_v3a, 0113's read).
 ## Out of scope
 - A "show the work" mode (the certificate's steps rendered for the reader): order 0119 renders them.
 - Choosing the route (order 0120).
+
+## Amended (Cowork, 2026-12-10, after Code A's stop)
+Code A's two findings hold (`dashboard/board/chat.js` speaks `reply || answer`; 0104 has no fact turns). What
+replaces the premises:
+- **Chatty is Nick's word: "paraphrase the answer".** In chatty, a fact turn whose paraphrase `grounded_prose` kept is
+  said as that paraphrase, and the plain answer is said otherwise. The host decides what is said (it puts the kept
+  paraphrase in `rec.reply`, or the equivalent), so the page does not choose. Walk and brain answers have no
+  paraphrase and are said as today.
+- **Direct** is as Build 3 and 4: the plain answer, the talk seat not called on a fact turn (the unused paraphrase is
+  not computed), and a no-facts reply cut to one sentence.
+- **Unset is today, byte for byte** (the board says `answer`; the paraphrase is still computed for the event stream).
+  This replaces Build 1's "unset is today's chatty". Which mode is the default stays Nick's call; until he picks, it
+  is unset.
+- **Switch phrases:** "explain" and "explique" already raise the reply cap (`speech/talk_cap.MORE`); they also set
+  chatty, one phrase doing both, and a test pins both.
+- **Acceptance, replacing the line above** (both sets drawn or written before any run, seed 118):
+  - **Set A, the walks (never paraphrased):** 200 of 0054's questions, 50 per bench, through `/turn` with
+    `use_ask` in each of the three modes. Right, wrong and refused (0054's grader and golds) are the same in every
+    mode, turn by turn.
+  - **Set B, the paraphrased turns:** 200 questions written by rule from the store the server serves: 150 profile
+    asks (who / what / where is X, entities with two facts or more) and 50 dated asks (the forms `ask_dated`
+    answers). The questions are run in each mode. Three things are checked on every turn:
+    - the certified part of every record (verified, the kept lines, `answer`, the refusal reason) is the same across
+      the three modes;
+    - direct calls the talk seat on none, counted from the event stream;
+    - chatty says the paraphrase exactly where the guard kept it, and the answer elsewhere.
+  - **Line (speed):** on set B's answered turns, direct's mean turn time is under chatty's by at least the talk seat's
+    mean paraphrase time on the same turns.
+  - **Kill:** any certified difference between modes, or a direct fact turn that calls the talk seat.
+  - **Reported:**
+    - mean and p95 turn time per mode on both sets;
+    - the share of chatty paraphrases the guard refused;
+    - on 0104's development turns (chat), unset byte-identical to today, and direct's replies one sentence.
+  - Logs hold counts and times only; the replies stay off the repo.
 
 ## Report
 <!-- the taker fills this in, then sets status: review -->

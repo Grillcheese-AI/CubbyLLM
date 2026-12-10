@@ -1,5 +1,5 @@
 # 0114 — 0053's GIF neuron on the card (grilly2): one kernel a timeline
-status: review (Code A, 2026-12-10)
+status: done (Cowork's review, 2026-12-10: every line met, the numbers match the logs; merging grilly2's `gif` and turning `CB_GIF_CARD` on where Cubby is served are Nick's calls)
 written: 2026-12-09 by Cowork · approved: 2026-12-09 by Nick ("grilly2 now", after Code B's finding in 0110) · hypothesis: none (an engineering order)
 
 ## Why
