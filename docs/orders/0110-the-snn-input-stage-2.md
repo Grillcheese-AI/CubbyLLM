@@ -1,5 +1,5 @@
 # 0110 — The SNN input, stage 2: what Cubby sees and hears on one timeline into the same neurons, then what fired into the trunk
-status: blocked (step 1 checked by Cowork, 2026-12-10: the held read passes, 96/97 found, 14/119 away; step 2 waits for Nick's word); taker: Code B
+status: approved (step 2 opened by Nick, 2026-12-09: "yes"; step 1 checked by Cowork: the held read passes, 96/97 found, 14/119 away); taker: Code B
 written: 2026-12-08 by Cowork · approved: 2026-12-08 by Nick ("yes") · taker: Code B (built 0097's stage 1) · hypothesis: H-S13 · follows: 0097 (stage 1), 0096 (the eye's record), 0098 (timed words)
 
 ## Why
@@ -62,7 +62,12 @@ Read the same day:
    - **The neurons run on the CPU:** grilly2's LIF step (one binary spike a step, a fixed threshold) cannot match
      0053's GIF (up to 16 a step, an adaptive threshold). A GIF step on the card is Nick's call, as an order of its own.
 
-## Step 2: what fired, into the trunk (`CB_SNN_INJECT`, off by default; opens on Nick's word after step 1)
+## Step 2: what fired, into the trunk (`CB_SNN_INJECT`, off by default; opened by Nick, 2026-12-09)
+- **Before anything is read** (Cowork, on step 1's findings (c) and (d)): the words get an offset of their own,
+  calibrated on the calibration seeds to the same rest share (2%) as each file's frames, so one sense does not fill
+  the shared neurons (on the hour the words fire at 8.4% against the frames' 1.5%); step 1's line is read again with
+  it and must still pass. The record stays off the repo; the report says what a day of it weighs, and keeps fewer
+  than 16 neurons a row only if the read does not change.
 - **The projector:** 8,192 → r → 1,024 (r = 64 unless the report says why not), its output layer at zero, so at step
   0 the seat's output is today's bit for bit. k prefix vectors a scene (k = 4 unless said), in time order, before the
   talk turn; the trunk and the talk adapter frozen; only the projector trains.
