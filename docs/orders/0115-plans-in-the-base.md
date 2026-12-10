@@ -1,90 +1,65 @@
-# 0115 — Plans in the base: TinyGSM through the VM, as tagged traces, in the continuation's mix
-status: approved (Nick: "yes" to the plans shard for 0109's continuation; the tags are his); taker: Code A
-written: 2026-12-10 by Cowork · approved: 2026-12-10 by Nick ("yes"; "we should probably add tags like <route></route> and <vm_reply>") · hypothesis: H-E19 (its "data scale", which it left for the owner to reopen)
+# 0115 — Plans in the base: TinyGSM through the VM, in the emitter's own step rows, in the continuation's mix
+status: approved (Nick: "yes" to the plans shard for 0109's continuation; revised on his note that the emitter already routes to the VM); taker: Code A
+written: 2026-12-10 by Cowork · approved: 2026-12-10 by Nick ("yes"; then "our emitter was already doing that I think") · hypothesis: H-E19 (its "data scale", which it left for the owner to reopen), H-E18
 
 ## Why
-0109's step 9,071 still cannot add (Cowork's read on the card: two- and three-digit addition 0 of 50, the same as
-today's base). The tokenizer makes most numbers one token (`882`, `1582`; `1223` is `1` + `223`), so the trunk never
-sees digits to carry; that is not worth fixing in the weights, because in CubbyLLM the VM computes and the trunk plans.
-H-E19 measured the planning: 100K TinyGSM plans in an adapter gave 5.5% on the program-first held-out (Gate A's kill);
-the write-back format (the host runs each step in the VM and writes its value back) gave **22.9%** after 35 minutes
-of adapter training (per-step 22% -> 55%). H-E19 left two things for the owner to reopen: a larger pupil, and **data
-scale** (100K was 0.8% of TinyGSM). The base's continuation (`more_A_stable_end.pt`, 17,665 steps to 25,025) is that
-scale: at 5% of its 3.47B tokens, about 174M tokens of plans, in the base itself rather than an adapter.
+0109's step 9,071 still cannot add in its weights (two- and three-digit addition 0 of 50, as today's base): the
+tokenizer makes most numbers one token, so the trunk never sees digits to carry. In CubbyLLM that is the VM's job,
+and the emitter seat already does it: the host places every number as a slot, the emitter writes one step's program,
+the VM runs it and the host writes the value back as an `$S` slot (`step_loop`, H-E19), k tries vote and the answer is
+spoken only at m of k (0078). With S1's adapter on today's base that is **32 right, 0 wrong, 88 refused** on 0078's
+80:200 dev split (top-1 0.467).
 
-Nick's tags make the protocol part of the text: the trunk learns that a computation is routed to the VM, that the VM
-answers, and that it reads the answer instead of making one.
-- **What it brings:** the base learns, from millions of checked examples, to hand arithmetic to the VM step by step
-  and to read back what the VM computed, so no seat needs a special adapter for it.
-- **Over a conventional model:** a language model does arithmetic in its weights and is confidently wrong; here every
-  number after the question is the VM's, and the trace shows which step went wrong.
-- **In plain words:** Cubby learns to say "let me calculate that" and to use a calculator that cannot lie about its
-  result, instead of guessing sums.
-
-## The format (one plan a document)
-The step loop's own content (`cubbyllm/reasoning/step_loop.py`: the question with the host's slots, one block a step,
-the value written back as an `$S` slot), framed by the tags:
-
-    Question: You split [N1: 308] dollars between [N2: 2] savings jars, then save [N3: 6] times as much. ...
-    <route>vm</route>
-    <plan>
-    create s1 : quantity;   # step 1: $N1 / $N2
-    assign s1 = $N1;
-    div s1, $N2;
-    </plan>
-    <vm_reply>[S1: 154 = N1 / N2]</vm_reply>
-    <plan>
-    ...
-    </plan>
-    <vm_reply>[S2: 924 = S1 * N3]</vm_reply>
-    <plan>return $S2;</plan>
-    <vm_reply>[answer: 924]</vm_reply>
-    Answer: 924
-
-- **The reply is the host's, always.** At serve the host stops the trunk at `<vm_reply>`, runs the block, writes the
-  reply and closes the tag; whatever the trunk would have written there is never read or shown.
-- **No `<cheezml>` in the text** (Cowork's call on Nick's alternative): a CheezML record is a receipt the host writes from
-  what ran (0064's rule), so a trunk trained on receipts would learn to write receipts. The record stays beside the turn
-  as `records/cheez_arith.py` writes it today; the trace's replies are what the record certifies.
+What the emitter lacks is planning: H-E19 found the 450M picks later steps poorly even with the state written back
+(per step 0.55), and that 100K plans in an adapter did not change it. H-E19 left **data scale** to the owner (100K
+was 0.8% of TinyGSM). The base's continuation (`more_A_stable_end.pt`, 17,665 steps to 25,025) is that scale: at 5% of
+its 3.47B tokens, about 174M tokens of plans in the emitter's own format, so the base under the seat has seen the
+seat's task millions of times. Nothing new is served: no new tags or protocol (Nick's tags were already the emitter's
+loop), the same seat, the same VM, the same speak rule.
+- **What it brings:** the base under the emitter has practised turning word problems into VM steps at scale, so the
+  seat can plan better without a bigger model.
+- **Over a conventional model:** the model never computes a number; it only proposes steps the VM runs and checks, and
+  the plans it learns from are VM-verified, never a teacher model's sums.
+- **In plain words:** Cubby gets much more practice at setting up the calculation, while the calculator still does
+  the arithmetic.
 
 ## Build
 1. `validation/builders/plans_0115.py`: `validation/sft/import_tinygsm.py`'s kept records (its five filters, MIT
-   licence) -> slot form (`emitter_data.slot_record`) -> steps (`step_loop.recut`) -> one tagged document each, written
-   through `shard_0109.write` (whole plans in the held-out tail by hash, `</s>` between documents). **Every reply is a
-   value the real VM computed:** each plan is run in a persistent VM session and a plan whose values disagree with the
-   evaluator's is dropped and counted. The eval questions stay out by import_tinygsm's 10-word rule, with GSM8K's test
-   added to its list (v12e val, the program-first held-out 236, GSM8K test).
+   licence) -> slot form (`emitter_data.slot_record`) -> step rows (`step_loop.recut`): **each document one step row as
+   the emitter is prompted at serve** (the question with its slots, the `So far:` lines, `Program:` and the block, or
+   the stop), written through `shard_0109.write` (whole plans in the held-out tail by hash, `</s>` between documents).
+   **Every value in a `So far:` line is one the real VM computed:** each plan runs in a persistent VM session, and a plan
+   the VM does not agree with is dropped and counted. The eval questions stay out by import_tinygsm's 10-word rule,
+   with GSM8K's dev and test added to its list (v12e val's 329, which 0078's dev splits come from, the program-first
+   held-out 236, GSM8K test).
 2. The shard `plans` into `token_cache_c3` (`validation/add_shards_0109.py`), read apart like the others.
 3. **The share:** `plans` 5%, taken from `math` (15% -> 10%), so the 13 sources keep their 57% of Nick's last shares.
-   Nick's call; the order's lines do not depend on it.
-4. **The host side:** `CB_VM_TAGS=1` (off by default) gives `step_loop` a second shape: the trace above in one stream,
-   generation stopped at `<vm_reply>`, the VM's value written, the stream resumed; a refusal as in H-E15 (a copied
-   literal, an unknown slot, a step the VM cannot run). Off: the loop as today, byte for byte (a test pins it).
-5. **Data:** TinyGSM's part 0 is local (696,830 rows -> 341,150 kept, about 78M tokens in this format at an estimated
-   230 tokens a plan; to be measured). 174M tokens is about 2.2 passes over it; parts 1 and 2 (about 211 MB each) bring it
-   to about one pass. **The download waits for Nick's yes**; without it the shard is part 0 and its passes are
-   reported.
+   Nick's call; the lines below do not depend on it.
+4. **Data:** TinyGSM's part 0 is local (696,830 rows -> 341,150 kept); its step rows' tokens are measured, not
+   assumed. If 174M tokens is more than about 2 passes over part 0, parts 1 and 2 (about 211 MB each) bring it to about
+   one: **the download waits for Nick's yes**; without it the shard is part 0 and its passes are reported.
 
-## Acceptance (pre-registered)
-- **The shard:** every reply equals the VM's value (0 disagreements kept); no eval question shares a 10-word run with
-  a plan; the held-out plans are whole and never trained; tokens and passes reported.
-- **The read** (after the continuation; the bare base, no adapter, greedy, through `CB_VM_TAGS=1` with the real VM, on
-  H-E19's program-first held-out, 236 questions): **gate: correct at least 0.229** (the write-back adapter's, trained
-  for exactly this); **kill: under 0.10**. Reported beside it: v12e val (329), the per-step value teacher-forced (the
-  adapter's 0.549), the stop rate, refusals, and by plan length.
-- **Routes only where they belong:** on 200 held chat prompts with no arithmetic (`exp_if_follow`'s held chats),
-  `<route>` opened at most 2% of the time.
-- **Reported, not gated:** the continuation's own lines (0109's: the 13 sources' mix against 2.2265, copy, the
-  shards); the 100 arithmetic drills of 0109's read, asked plainly and through the loop.
+## Acceptance (pre-registered; after the continuation, on the card, the real VM, 0078's dev read)
+- **The shard:** every `So far:` value equals the VM's (0 disagreements kept); no eval question shares a 10-word run
+  with a plan; the held-out plans whole and never trained; tokens and passes reported.
+- **The seat on the new base:** S1's adapter as it is (trained on today's base, so a transfer, as talk_v3a's was in
+  0109's read) through `exp_0078_dev_read.py`, k 8, m 7, on 80:200: **gate: at least 32 right and no more than 0
+  wrong** (S1 on today's base); **kill: fewer right or any more wrong** (then the seat stays on today's base, and a
+  retrain of S1 on the new base is the next question, not this order's).
+- **The base alone:** the continued base with no adapter through the same loop (top-1 on 80:200), against S0's 0.158
+  and S1's 0.467: reported, with H-E19's kill line kept (under 0.10: plans in the base taught the loop nothing).
+- **Reported, not gated:** the 209 split; `--arm novm` (4-shot, no VM) on both bases; the continuation's own lines
+  (0109's: the 13 sources' mix against 2.2265, copy, the shards); 0109's 100 arithmetic drills.
 
 ## Constraints
-- Rules in `CLAUDE.md` hold. The `<vm_reply>` content is never the trunk's at serve; no CheezML text in any shard.
+- Rules in `CLAUDE.md` hold. The serve path is unchanged; the speak rule stays frozen as 0078 set it.
 - `unified`'s Wikidata statement ids (0109's Report) are a separate cleaning step; this order does not depend on it.
 - The continuation itself (about 20 A100-hours, 260 units at the last rate) is Nick's call; this order prepares its
-  data and the read.
+  data and its read.
 
 ## Out of scope
-- The speak gate (H-E19's cross-check with the stand-in), the school (gate B), seats on the new base, the tokenizer.
+- New tags or a new routing protocol; CheezML in any shard (its records stay the host's receipts); retraining S1 on the
+  new base; the school (gate B); the tokenizer.
 
 ## Report
 <!-- Claude Code fills this in, then sets status: review -->
