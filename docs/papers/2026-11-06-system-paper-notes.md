@@ -273,3 +273,28 @@ The original options, kept for reference:
   abstain outcome).
 - **What sets Cubby apart, as measured so far:** public benchmarks with the wrong and refusal counts and their
   intervals, a certificate per answer, and no model on the answer path.
+
+## From the lab's archive of papers (2026-12-10), for v2
+Read from the archive's `external/knowledge` folder after Nick's "update papers"; every number below is the paper's own.
+- **Drafted into the papers already** (Nick edits): OOWM in this paper's Section 2 (reference 27); VQ-SAD in Semantic
+  Block Codes, Section 8 (reference 29).
+- **Cite only once the matching CubbyLLM result exists:**
+  - **Code2LoRA** (Hotsko, Li, Deng and Nie, arXiv 2606.06492): a hypernetwork turns a code repository into a LoRA
+    adapter; 63.8% cross-repo and 66.2% in-repo exact match, matching the per-repository LoRA; the evolving variant
+    60.3% cross-repo, +5.2 points over one shared LoRA. For adapters made on demand (order 0049).
+  - **Fisher-MoE** ("Less is MoE", He et al., arXiv 2606.05538), **LoopMoE** (Chen et al., arXiv 2606.04438) and
+    **Near-Free Parallelism** (He et al., arXiv 2605.30851): for experts in the base (H-D9, order 0117), if its step 3
+    passes; Near-Free Parallelism is the reason a speed on the card is measured, not assumed.
+  - **HDC decoding of SNN outputs** (Kinavuidi et al., arXiv 2511.08558): estimated energy reductions of 1.24 to 3.67
+    times on DvsGesture and 1.38 to 2.27 times on SL-Animals-DVS, and 100% of the samples of an unseen class identified
+    on DvsGesture. For the spiking input (orders 0110 and 0114), with a result there.
+  - **SVAF** (Xu, arXiv 2604.03955): typed fields fused with VSA; 78.7% three-class accuracy on samples from 273
+    narrative scenarios. For the tone read (orders 0112 and 0113).
+- **Not to cite for us:** Dual Triangle Attention (Hallee and Gleghorn, arXiv 2604.18603) is a bidirectional masked
+  model, and the archive's GNSC code that took its name was plain causal attention; Bratrix (Feng et al., arXiv
+  2511.04078) is brain-signal alignment, which no claim of ours touches.
+- **Our own March papers:** cite HMM-VSA for the learnable rules only, not for its Section 3.8.6, the Theory of Mind
+  hypernetwork: the archive's code builds it but never trained the network that makes the belief, and the archive's
+  own benchmark table lists it as "needs real eval". The archive's other March drafts (the formal proofs, the CubeMind
+  draft, the benchmark comparison, three long reports) are cited only if they are on Zenodo; check the record pages.
+

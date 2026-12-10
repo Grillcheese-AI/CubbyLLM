@@ -1,5 +1,6 @@
 ---
 # v1 published on Zenodo, 2026-11-06: doi:10.5281/zenodo.24020073 (CC BY 4.0). Upload v2 as "New version" on that record.
+# v2 draft, 2026-12-10: Related Work adds OOWM [27] (Cowork's draft in Nick's voice, for his edit).
 title: "From probabilistic Chain-of-Thoughts to Certified Execution"
 subtitle: "A language model that proposes programs, and a virtual machine that decides what may be said"
 author: "Nicolas Cloutier, GrillCheese Research Lab (Lévis, Québec)"
@@ -67,6 +68,11 @@ Program-aided language models [6] and Program of Thoughts [7] let a model write 
 the model proposes and an exact engine computes. However, they reason over premises given in the question, while
 CubbyLLM answers from a fact store and refuses when the store cannot support an answer, and their interpreter returns a
 value where our VM returns a verdict required before speaking.
+
+OOWM [27] goes further than a textual chain of thought for embodied planning, as the model writes its world model in
+UML, a class diagram for the state and an activity diagram for the plan, and it is trained with SFT and GRPO on the
+outcome of the final plan. Note that the structure there is a better format for the model's own reasoning, while in
+CubbyLLM the program goes to a VM that decides whether the answer may be said.
 
 On Wikidata, GRASP won the WikiKGQA 2026 challenge, and GRISP lets a small model write a query skeleton whose entities
 are then filled in by search [10]. The challenge's dataset, QAWiki, is a community resource of hand-crafted question
@@ -366,3 +372,4 @@ training. Finally, mutation tests will plant small faults in the VM and the rule
 24. Kwiatkowski, T. et al. Natural Questions: A Benchmark for Question Answering Research. TACL 2019.
 25. Berant, J. et al. Semantic Parsing on Freebase from Question-Answer Pairs. EMNLP 2013.
 26. Artificial Analysis. AA-Omniscience, public split. Hugging Face: ArtificialAnalysis/AA-Omniscience-Public.
+27. Chen, H., Lin, L. and Wang, G. OOWM: Structuring Embodied Reasoning and Planning via Object-Oriented Programmatic World Modeling. ICMR 2026. arXiv:2604.09580.

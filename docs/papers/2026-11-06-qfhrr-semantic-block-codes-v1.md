@@ -3,6 +3,7 @@ title: "Semantic Block Codes"
 subtitle: "Distilling a Sentence Encoder into a qFHRR Word Table for Microsecond Retrieval and Routing"
 author: "Nicolas Cloutier, GrillCheese Research Lab (Lévis, Québec)"
 date: "Preprint v1, November 2026. Working paper of August 2026, with results added through October 2026."
+# v2 draft, 2026-12-10: Related work adds VQ-SAD [29] (Cowork's draft in Nick's voice, for his edit).
 ---
 
 # Abstract
@@ -372,7 +373,10 @@ Plate's HRR [3], Smolensky and Legendre's tensor-product binding with learned fi
 Pointer Architecture, in production in Spaun [17]. Random Indexing, where random index vectors accumulate semantics
 from co-occurrence, is the literal ancestor of our headline [18], and BEAGLE [7] belongs to the same line. Thomas,
 Dasgupta and Rosing show that the property that matters is incoherence, not randomness as such [19]. Semantic hashing
-established that learned discrete codes carry semantics [20].
+established that learned discrete codes carry semantics [20]. VQ-SAD [29] makes the opposite choice to ours in
+molecule generation, since Morgan fingerprints are hashes that collide, so it uses the codebooks of a trained VQ-VAE
+as its vocabulary of atoms and bonds; we keep a hash only for unseen words, where identity is all a word gets, and
+the store we ship has no fitted codebook because of the leakage reported in Section 6.
 
 On distillation, model2vec and potion distill sentence encoders into static token tables [8], and our first three
 steps follow their recipe; Sparse Distillation is the existence proof for the whole approach, with n-gram-table
@@ -462,3 +466,4 @@ Scripts and logs are kept in GRL's research repository; `grilly` is open source 
 26. Kanerva, P. Sparse Distributed Memory. MIT Press, 1988.
 27. Ramsauer, H. et al. Hopfield Networks is All You Need. ICLR 2021.
 28. Frady, E. P., Kent, S. J., Olshausen, B. A. and Sommer, F. T. Resonator Networks. Neural Computation 32(12), 2020.
+29. Noravesh, F., Haffari, R., Soon, L. and Pal, A. VQ-SAD: Vector Quantized Structure Aware Diffusion for Molecule Generation. arXiv:2605.00354, 2026.
