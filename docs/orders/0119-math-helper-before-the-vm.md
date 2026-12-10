@@ -1,5 +1,5 @@
 # 0119 — Math helpers before the VM: SymPy and Z3 propose, the VM checks, the steps shown in LaTeX
-status: approved (Nick: "yes"); taker: Code A, after 0118 (it built 0085's certificates and 0078's step loop), unless Nick names Code B
+status: in progress (Code A, 2026-12-10; Nick: "yes"); taker: Code A, after 0118 (it built 0085's certificates and 0078's step loop), unless Nick names Code B
 written: 2026-12-10 by Cowork · approved: 2026-12-10 by Nick ("lets add some tools per example for basic maths we can use sympy before sending to the vm", then the latexexpr link and a Z3 example) · hypothesis: H-E26 (new, `docs/hypotheses/07_E_hardware_economics_and_the_seats.md`)
 
 ## Why
