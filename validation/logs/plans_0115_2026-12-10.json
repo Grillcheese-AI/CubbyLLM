@@ -1,0 +1,154 @@
+{
+ "order": "0115",
+ "shard": "plans",
+ "rows": 0,
+ "left_out": 0,
+ "train_docs": 1216211,
+ "train_tokens": 154033970,
+ "held_out_tokens": 620841,
+ "held_out_docs": 4917,
+ "cap": 4611686018427387904,
+ "held_out_rule": "SHA-256 of 0109:plans:<plan id> starts 00 (whole plans)",
+ "parts": [
+  0
+ ],
+ "counts": {
+  "plans": 326713,
+  "plans_read": 340881,
+  "step_rows": 1221128,
+  "steps=1": 82864,
+  "steps=10": 697,
+  "steps=2": 88404,
+  "steps=3": 74817,
+  "steps=4": 34947,
+  "steps=5": 23479,
+  "steps=6": 10361,
+  "steps=7": 6728,
+  "steps=8": 2867,
+  "steps=9": 1549,
+  "vm_disagrees": 14168,
+  "vm_disagrees: another value": 11316,
+  "vm_disagrees: did not run": 2852,
+  "vm_runs": 938562
+ },
+ "vm_disagreements_first": [
+  {
+   "id": "tinygsm-83384320000053#2",
+   "row": "-0.12",
+   "vm": null
+  },
+  {
+   "id": "tinygsm-83384320000054#2",
+   "row": "24",
+   "vm": "24.0000000012"
+  },
+  {
+   "id": "tinygsm-83384320000068#2",
+   "row": "-55",
+   "vm": null
+  },
+  {
+   "id": "tinygsm-83384320000125#1",
+   "row": "40",
+   "vm": "40.000000002"
+  },
+  {
+   "id": "tinygsm-83384320000130#2",
+   "row": "26.6666666667",
+   "vm": "26.6666666666"
+  },
+  {
+   "id": "tinygsm-83384320000145#1",
+   "row": "1.5",
+   "vm": "1.5000000012"
+  },
+  {
+   "id": "tinygsm-83384320000165#2",
+   "row": "15",
+   "vm": "15.0000000003"
+  },
+  {
+   "id": "tinygsm-83384320000171#1",
+   "row": "80",
+   "vm": "79.9999999992"
+  },
+  {
+   "id": "tinygsm-83384320000269#3",
+   "row": "24",
+   "vm": "23.9999999976"
+  },
+  {
+   "id": "tinygsm-83384320000307#1",
+   "row": "5",
+   "vm": "5.000000001"
+  },
+  {
+   "id": "tinygsm-83384320000324#2",
+   "row": "56",
+   "vm": null
+  },
+  {
+   "id": "tinygsm-83384320000405#2",
+   "row": "8.3333333333",
+   "vm": "8.3333333332"
+  },
+  {
+   "id": "tinygsm-83384320000570#3",
+   "row": "-35",
+   "vm": null
+  },
+  {
+   "id": "tinygsm-83384320000582#1",
+   "row": "28",
+   "vm": "28.0000000014"
+  },
+  {
+   "id": "tinygsm-83384320000690#2",
+   "row": "-3",
+   "vm": null
+  },
+  {
+   "id": "tinygsm-83384320000712#6",
+   "row": "-2.5",
+   "vm": null
+  },
+  {
+   "id": "tinygsm-83384320000725#2",
+   "row": "115",
+   "vm": "115.0000000005"
+  },
+  {
+   "id": "tinygsm-83384320000752#3",
+   "row": "150",
+   "vm": "150.000000012"
+  },
+  {
+   "id": "tinygsm-83384320000791#5",
+   "row": "-1.75",
+   "vm": null
+  },
+  {
+   "id": "tinygsm-83384320000794#1",
+   "row": "8",
+   "vm": "8.0000000004"
+  }
+ ],
+ "eval_questions": {
+  "v12e val": 614,
+  "program-first 236": 815,
+  "gsm8k test": 1319,
+  "gsm8k dev": 329
+ },
+ "vm": {
+  "path": "cubelang-cowork/target/release/cubelang.exe",
+  "modified": "2026-11-13 16:06",
+  "sha256": "a2dfaa016536ccbeb2f2c29b2c095b0ef3a5d9480065440089e04e90b244e42f",
+  "commit": "426db4a",
+  "older_than_sources": false
+ },
+ "share_tokens": 174000000,
+ "passes_at_share": 1.13,
+ "tokens_per_plan": 473.4,
+ "wall_s": 431.4,
+ "license": "MIT (TinyGSM, arXiv 2312.09241)"
+}
