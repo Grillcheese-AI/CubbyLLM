@@ -56,7 +56,9 @@ class MathTurn:
         """The checked answer, a refusal with its reason, or None when the text holds no mathematics."""
         prob = parse(text)
         if prob is None:
-            return None
+            from .math_logic import parse_system
+            system = parse_system(text)
+            return None if system is None else self._logic(text, system)
         t0 = time.perf_counter()
         prop = self.helper.propose(text)
         t1 = time.perf_counter()
@@ -69,6 +71,34 @@ class MathTurn:
                 rec.update(how(prob, prop))
             except C.Uncheckable as e:
                 rec.update(ok=False, refused=str(e))
+        rec["check_ms"] = round((time.perf_counter() - t1) * 1000, 2)
+        return rec
+
+    def _logic(self, text: str, system) -> dict:
+        """paneer.logic: Z3's model checked in the VM ("the" solution only when the VM shows it unique), or a refusal
+        naming the conflicting constraints (the VM cannot check "no solution")."""
+        from .math_logic import check_model, unique
+        t0 = time.perf_counter()
+        prop = self.helper.propose(text)
+        t1 = time.perf_counter()
+        rec = {"kind": "logic", "helper_ms": round((t1 - t0) * 1000, 2)}
+        names = {n: said for n, _, _, _, said in system.constraints}
+        try:
+            if not prop.get("ok"):
+                rec.update(ok=False, refused=f"the helper: {prop.get('why')}")
+            elif not prop["sat"]:
+                rec.update(ok=False, refused="no solution: these constraints conflict: " +
+                           "; ".join(names.get(c, c) for c in prop["core"]), conflict=prop["core"])
+            else:
+                ok, how = check_model(self.vm, system, prop["model"])
+                if not ok:
+                    rec.update(ok=False, refused=f"the VM did not confirm Z3's model: {how}")
+                else:
+                    one, why = unique(self.vm, system)
+                    said = ", ".join(f"{v} = {prop['model'][v]}" for v in system.variables)
+                    rec.update(ok=True, answer=said, unique=one, how=f"{how}; {why if one else 'a solution: ' + why}")
+        except C.Uncheckable as e:
+            rec.update(ok=False, refused=str(e))
         rec["check_ms"] = round((time.perf_counter() - t1) * 1000, 2)
         return rec
 

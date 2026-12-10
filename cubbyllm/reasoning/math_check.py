@@ -133,8 +133,13 @@ def _run(vm, p: _Program, out: str) -> int | None:
         return None
 
 
+WANTS = {"zero": lambda v: v == 0, "nonzero": lambda v: v != 0, "pos": lambda v: v > 0, "neg": lambda v: v < 0,
+         "nonneg": lambda v: v >= 0, "nonpos": lambda v: v <= 0}
+
+
 def _checks(vm, build) -> tuple[bool, str]:
-    """Run `build(p) -> [(register, "zero" | "nonzero")]` and every pending root check; each a VM run."""
+    """Run `build(p) -> [(register, want)]` and every pending root check, each a VM run; `want` is one of `WANTS`,
+    read off the integer the VM returned."""
     p = _Program()
     p.pending = []
     wants = build(p) + p.pending
@@ -142,7 +147,7 @@ def _checks(vm, build) -> tuple[bool, str]:
         got = _run(vm, p, reg)
         if got is None:
             return False, "the VM did not run the check"
-        if (want == "zero") != (got == 0):
+        if not WANTS[want](got):
             return False, f"the VM's check gave {got}, wanted {want}"
     return True, f"{len(wants)} VM checks"
 

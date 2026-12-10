@@ -7,7 +7,9 @@ that refuses opening a file for writing, sockets, subprocesses and `exec`/`compi
 touches no file and no network while it computes; the helper caps its wall time and memory from outside.
 
 Kinds: evaluate (a number), solve (one variable, a polynomial of degree 1 to 4: its roots with multiplicity, and the
-degree), expand, factor, simplify (one or two variables). Anything else: `{"ok": false, "why": ...}`.
+degree), expand, factor, simplify (one or two variables), and `paneer.logic`'s systems (`math_logic`: Z3's model or
+its unsat core). Anything else: `{"ok": false, "why": ...}`. The sandbox refuses loading a new library
+(`ctypes.dlopen`) but not ctypes calls, which Z3 makes into the library it loaded while warming.
 
 Wired: STANDALONE (spawned by `math_helper`).
 """
@@ -20,7 +22,7 @@ __wiring__ = "STANDALONE"
 
 MAX_DEGREE = 4
 _BLOCKED = ("socket.", "subprocess.", "os.system", "os.exec", "os.spawn", "os.posix_spawn", "os.startfile",
-            "ctypes.", "winreg.", "urllib.", "http.", "ftplib.", "smtplib.", "shutil.")
+            "ctypes.dlopen", "winreg.", "urllib.", "http.", "ftplib.", "smtplib.", "shutil.")
 
 
 def _audit(event: str, args) -> None:
@@ -39,6 +41,14 @@ def answer(text: str) -> dict:
     from cubbyllm.reasoning.math_parse import parse
     p = parse(text)
     if p is None:
+        from cubbyllm.reasoning.math_logic import parse_system, solve_system
+        sys_ = parse_system(text)
+        if sys_ is not None:
+            try:
+                import z3  # noqa: F401
+            except ImportError:
+                return {"ok": False, "why": "no Z3 here (z3-solver)"}
+            return solve_system(sys_)
         return {"ok": False, "why": "not mathematics the grammar reads"}
     s = S.sstr
     if p.kind == "evaluate":
@@ -66,7 +76,7 @@ def answer(text: str) -> dict:
 def warm() -> None:
     """SymPy imports parts of itself lazily: run each kind once before the sandbox closes."""
     for t in ("1/3 + 1/4", "solve x^2 - 1 = 0", "solve x^4 - 2 = 0", "expand (x+1)^2", "factor x^2 - 1",
-              "simplify (x^2 - 1)/(x - 1)", "√2 + 1"):
+              "simplify (x^2 - 1)/(x - 1)", "√2 + 1", "x + y = 3, x - y = 1", "x + y = 3, x + y = 4"):
         answer(t)
 
 

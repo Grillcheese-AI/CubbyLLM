@@ -34,8 +34,8 @@ COMMANDS = {
 _LEAD = re.compile(r"^\s*(?:(?:what\s+is|what's|how\s+much\s+is|compute|calculate|evaluate|combien\s+font|combien\s+fait|"
                    r"calcule|calculez|que\s+vaut|quel\s+est)\s+)?", re.I)
 _TRAIL = re.compile(r"[\s?!.]*$")
-_TOKEN = re.compile(r"\s*(?:(?P<num>\d+(?:[.,]\d+)?)|(?P<op>\*\*|[-+*/^()%=√×÷−·])|(?P<word>[A-Za-zÀ-ÿ]+))")
-WORDS = {"of": "of", "de": "of", "du": "of", "des": "of", "sqrt": "sqrt", "racine": "sqrt"}
+_TOKEN = re.compile(r"\s*(?:(?P<num>\d+(?:[.,]\d+)?)|(?P<op>\*\*|<=|>=|!=|[-+*/^()%=√×÷−·<>≤≥≠;,])|(?P<word>[A-Za-zÀ-ÿ]+))")
+WORDS = {"of": "of", "de": "of", "du": "of", "des": "of", "sqrt": "sqrt", "racine": "sqrt", "and": "and", "et": "and"}
 MAX_TOKENS = 200
 
 

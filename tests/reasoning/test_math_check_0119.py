@@ -88,3 +88,34 @@ def test_the_work_is_the_tree_as_written_and_the_vms_value(turn):
 def test_plain_forms(text, want):
     assert plain(expression(text)) == want
     assert latex(expression("17/12")) == r"\frac{17}{12}"
+
+
+# ---- paneer.logic (Z3) ------------------------------------------------------------------------------------------
+def test_a_unique_system_is_the_solution_checked_in_the_vm(turn):
+    pytest.importorskip("z3")
+    r = turn.answer("solve 2x + 3y = 12, x - y = 1")
+    assert r["ok"] and r["answer"] == "x = 3, y = 2" and r["unique"] is True
+    r = turn.answer("w + x + y + z = 10, w - x = 1, y - z = 1, w + z = 5")      # singular: a solution, not the
+    assert r["ok"] and r["unique"] is False
+
+
+def test_no_solution_is_a_refusal_naming_the_conflict(turn):
+    pytest.importorskip("z3")
+    r = turn.answer("x + y = 3, x + y = 4")
+    assert r["ok"] is False and r["conflict"] == ["c1", "c2"] and "x + y = 3; x + y = 4" in r["refused"]
+
+
+def test_a_wrong_model_is_never_said(vm):
+    from cubbyllm.reasoning.math_logic import check_model, parse_system, unique
+    s = parse_system("2x + 3y = 12, x - y = 1")
+    assert check_model(vm, s, {"x": "3", "y": "2"})[0] is True
+    assert check_model(vm, s, {"x": "2", "y": "3"})[0] is False
+    assert unique(vm, s)[0] is True
+    assert check_model(vm, parse_system("x > 2, x < 4"), {"x": "4"})[0] is False
+
+
+@pytest.mark.parametrize("text", ["__import__('z3')", "x + y = 3, eval('1')", "x = 1; import os", "x == 1, y = 2",
+                                  "lambda x: x = 1, y = 2"])
+def test_code_shaped_systems_never_parse(text):
+    from cubbyllm.reasoning.math_logic import parse_system
+    assert parse_system(text) is None
