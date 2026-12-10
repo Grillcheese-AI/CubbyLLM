@@ -47,45 +47,102 @@ def session_vm(session):
     return vm
 
 
+_DOOR = None          # the harness's (cubby_serve.harness_doors.install_math_door): `door(text) -> rec | None`
+_LOCAL = None         # outside a harness: one MathTurn over its own VM session, made on first use
+
+
+def answer(text: str) -> dict | None:
+    """The host's call (`CubbyBrain`, behind `on()`): through the harness's door when one is installed (the proposal
+    is the `paneer.math` tool's, the checks the `vm.math` tool's), else a local MathTurn."""
+    global _LOCAL
+    if _DOOR is not None:
+        got = _DOOR(text)
+        if got is not NotImplemented:
+            return got
+    if parse(text) is None and _system(text) is None:
+        return None
+    if _LOCAL is None:
+        import atexit
+        from ..bridges import cubelang_client as cc
+        session = cc.CubelangSession()
+        _LOCAL = MathTurn(session_vm(session))
+        atexit.register(lambda: (_LOCAL.helper.close(), session.close()))
+    return _LOCAL.answer(text)
+
+
+def line(rec: dict) -> str | None:
+    """What Cubby says for a checked answer (None for a refusal): the work's one line for a value or a form, the roots
+    or the model for an equation or a system."""
+    if not rec or not rec.get("ok"):
+        return None
+    if rec["kind"] == "solve":
+        return rec["answer"] if rec.get("all") else f"{rec['answer']} (there may be other roots)"
+    if rec["kind"] == "logic":
+        return rec["answer"] if rec.get("unique") else f"{rec['answer']} (one solution of several)"
+    from .math_render import work
+    return work(rec["steps"])[0]
+
+
+def _system(text: str):
+    from .math_logic import parse_system
+    return parse_system(text)
+
+
 class MathTurn:
-    def __init__(self, vm, helper=None):
-        from .math_helper import MathHelper
-        self.vm, self.helper = vm, helper or MathHelper()
+    """`propose(text) -> proposal` is the helper's (default: a resident `MathHelper`); under the harness it is the
+    `paneer.math` tool, so the proposal is quarantined there and only `certify`'s VM checks make it an answer."""
+
+    def __init__(self, vm, helper=None, propose=None):
+        self.vm, self._helper, self.propose = vm, helper, propose or (lambda text: self.helper.propose(text))
+
+    @property
+    def helper(self):
+        if self._helper is None:
+            from .math_helper import MathHelper
+            self._helper = MathHelper()
+        return self._helper
 
     def answer(self, text: str) -> dict | None:
         """The checked answer, a refusal with its reason, or None when the text holds no mathematics."""
+        if parse(text) is None and _system(text) is None:
+            return None
+        t0 = time.perf_counter()
+        prop = self.propose(text)
+        helper_ms = round((time.perf_counter() - t0) * 1000, 2)
+        return {**self.certify(text, prop), "helper_ms": helper_ms}
+
+    def certify(self, text: str, prop: dict) -> dict:
+        """The VM's checks of a proposal for `text`: the answer it confirmed, or a refusal naming why."""
+        t1 = time.perf_counter()
         prob = parse(text)
         if prob is None:
-            from .math_logic import parse_system
-            system = parse_system(text)
-            return None if system is None else self._logic(text, system)
-        t0 = time.perf_counter()
-        prop = self.helper.propose(text)
-        t1 = time.perf_counter()
-        rec = {"kind": prob.kind, "helper_ms": round((t1 - t0) * 1000, 2)}
-        if not prop.get("ok"):
-            rec.update(ok=False, refused=f"the helper: {prop.get('why')}")
+            rec = self._logic(_system(text), prop)
         else:
-            try:
-                how = {"evaluate": self._evaluate, "solve": self._solve}.get(prob.kind, self._form)
-                rec.update(how(prob, prop))
-            except C.Uncheckable as e:
-                rec.update(ok=False, refused=str(e))
+            rec = {"kind": prob.kind}
+            if not prop.get("ok"):
+                rec.update(ok=False, refused=f"the helper: {prop.get('why')}")
+            else:
+                try:
+                    how = {"evaluate": self._evaluate, "solve": self._solve}.get(prob.kind, self._form)
+                    rec.update(how(prob, prop))
+                except C.Uncheckable as e:
+                    rec.update(ok=False, refused=str(e))
+                except (KeyError, TypeError, ValueError) as e:     # a proposal not of the kind asked: never said
+                    rec.update(ok=False, refused=f"the helper's proposal does not fit: {type(e).__name__}")
         rec["check_ms"] = round((time.perf_counter() - t1) * 1000, 2)
         return rec
 
-    def _logic(self, text: str, system) -> dict:
+    def _logic(self, system, prop: dict) -> dict:
         """paneer.logic: Z3's model checked in the VM ("the" solution only when the VM shows it unique), or a refusal
         naming the conflicting constraints (the VM cannot check "no solution")."""
         from .math_logic import check_model, unique
-        t0 = time.perf_counter()
-        prop = self.helper.propose(text)
-        t1 = time.perf_counter()
-        rec = {"kind": "logic", "helper_ms": round((t1 - t0) * 1000, 2)}
+        rec = {"kind": "logic"}
         names = {n: said for n, _, _, _, said in system.constraints}
         try:
             if not prop.get("ok"):
                 rec.update(ok=False, refused=f"the helper: {prop.get('why')}")
+            elif prop.get("kind") != "logic":
+                rec.update(ok=False, refused="the helper did not read a system")
             elif not prop["sat"]:
                 rec.update(ok=False, refused="no solution: these constraints conflict: " +
                            "; ".join(names.get(c, c) for c in prop["core"]), conflict=prop["core"])
@@ -99,7 +156,6 @@ class MathTurn:
                     rec.update(ok=True, answer=said, unique=one, how=f"{how}; {why if one else 'a solution: ' + why}")
         except C.Uncheckable as e:
             rec.update(ok=False, refused=str(e))
-        rec["check_ms"] = round((time.perf_counter() - t1) * 1000, 2)
         return rec
 
     def _evaluate(self, prob, prop) -> dict:

@@ -162,8 +162,15 @@ class CubbyBrain(BrainRoute):
         route = route or self.route(user_text)           # the harness senses and routes once, outside the frame, then hands the route in
         self.trace("route", **route)
         cortex = route["cortex"]
+        from .reasoning import math_turn                 # order 0119 (CB_MATH_HELPER=1): explicit mathematics, found by
+        maths = math_turn.answer(user_text) if math_turn.on() else None    # the grammar, goes to the helper, then the VM
 
-        if cortex == "talk":                             # no facts at stake: the model speaks, hormones only
+        if maths is not None:
+            said = math_turn.line(maths)
+            rec = self.chat.mediate(user_text, [said, dont_know] if said else [dont_know], rejected=[], feedback=feedback)
+            rec.update({"kind": "math", "math": maths,
+                        "task": {"speak_ok": said is not None, "vm_answer": said, "verdict": maths.get("how")}})
+        elif cortex == "talk":                             # no facts at stake: the model speaks, hormones only
             self._opinion_facts(user_text)               # 0079 (CB_OPINION_FACTS=1): "do you like the Hobbit?"
             rec = self.chat.turn(user_text, feedback, mediate=self.mediate_chat)
             self.chat.turn_facts = None

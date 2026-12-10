@@ -453,7 +453,7 @@ def test_hormones_narrow_a_grant_never_widen_it(tmp_path, monkeypatch):
     stressed = h.frame_for("task", "q", "t2", hormones={"cortisol": 0.95})
     assert "fetch" in calm.allowed and "fetch" not in stressed.allowed and stressed.allowed < calm.allowed
     h.config["hormones"]["narrow"].append({"axis": "dopamine", "above": 0.9, "drop": ["nothing_here"]})
-    assert h.frame_for("chat", "c", "t3", hormones={"dopamine": 1.0}).allowed == GRANTS["chat"]
+    assert h.frame_for("chat", "c", "t3", hormones={"dopamine": 1.0}).allowed == GRANTS["chat"] - {"calc"}   # calc only under CB_MATH_HELPER=1
     rep = h.hormone_gate([{"cortisol": 1.0, "dopamine": 0.0}, {"cortisol": 0.0, "dopamine": 1.0}])
     assert rep["same_spoken_values"] and rep["never_wider"] and rep["n_extremes"] == 2
     assert h.brain.state == {"cortisol": 0.2, "dopamine": 0.5}, "the gate restores the state it found"

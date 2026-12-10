@@ -119,3 +119,30 @@ def test_a_wrong_model_is_never_said(vm):
 def test_code_shaped_systems_never_parse(text):
     from cubbyllm.reasoning.math_logic import parse_system
     assert parse_system(text) is None
+
+
+# ---- the host: CubbyBrain, behind CB_MATH_HELPER=1 ----------------------------------------------------------------
+class _Talk:
+    name = "fake"
+
+    def emit(self, prompt, max_new_tokens=160, system=None, **kw):
+        return "Nice to hear from you."
+
+    def emit_samples(self, prompt, n, max_new_tokens=160, system=None, **kw):
+        return ["Nice to hear from you."] * n
+
+
+def test_the_brain_says_only_what_the_vm_checked(vm, monkeypatch):
+    from cubbyllm.brain import CubbyBrain
+    from cubbyllm.reasoning import math_turn
+    brain = CubbyBrain(_Talk(), lambda q, k=3: [(0.0, "berlin is the capital of germany")],
+                       ["berlin is the capital of germany"], route_tau=0.9)
+    monkeypatch.delenv("CB_MATH_HELPER", raising=False)
+    assert brain.turn("what is 3/4 + 2/3")["kind"] != "math"                    # off: as before
+    monkeypatch.setenv("CB_MATH_HELPER", "1")
+    rec = brain.turn("what is 3/4 + 2/3")
+    assert rec["kind"] == "math" and rec["reply"] == "3/4 + 2/3 = 17/12" and not rec["dont_know"]
+    rec = brain.turn("solve x^2 = 2")                                               # irrational: refused
+    assert rec["kind"] == "math" and rec["dont_know"] and rec["math"]["refused"] == "an irrational root"
+    assert brain.turn("hello, how are you?")["kind"] != "math"
+    assert math_turn._DOOR is None

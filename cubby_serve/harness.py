@@ -45,7 +45,7 @@ from typing import Any, Callable
 
 # split out in order 0031 (tools/split_module.py); re-exported so importers do not change
 from .harness_rules import (BRANCH_ONLY, BRANCH_PREFIX, Budget, DEFAULT_BUDGET, EFFECTS, Exhausted,  # noqa: F401
-                            Fact, GRANTS, NEVER_LIVE, NO_EXTERNAL, POSTCONDITIONS, REQUIRED_DEFECTS, Refused,
+                            FLAGGED, Fact, GRANTS, NEVER_LIVE, NO_EXTERNAL, POSTCONDITIONS, REQUIRED_DEFECTS, Refused,
                             STATUSES, TaskFrame, Tool, _jsonable, _sign, file_sha, sha, sign_config)
 from .harness_tools import Generations, Preflight, ToolRegistry  # noqa: F401
 from .harness_night import HarnessNight
@@ -203,6 +203,7 @@ class Harness(HarnessNight):
             base.add(f"plugin:{plugin}")
         if kind != "night":
             base -= NEVER_LIVE
+        base -= {perm for perm, flag in FLAGGED.items() if os.environ.get(flag, "") != "1"}
         h = dict(hormones if hormones is not None else self.hormones())
         allowed = set(base)
         for rule in (self.config.get("hormones") or {}).get("narrow", []):

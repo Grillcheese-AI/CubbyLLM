@@ -22,14 +22,19 @@ EFFECTS = ("read", "propose", "write", "external")
 
 # what each turn kind may do; a tool whose `needs` is not a subset of the kind's grant is refused before it runs
 GRANTS = {
-    "fact":   {"read_history", "read_wiki", "read_store", "vm"},
-    "task":   {"read_history", "read_wiki", "read_store", "vm", "fetch"},
-    "chat":   {"vm"},                                   # no facts at stake: no store, no fetch; `vm` is the ASK -- the speech
-    "help":   {"vm"},                                   # exit runs the certified think/act program on the VM (chat.mediate)
+    "fact":   {"read_history", "read_wiki", "read_store", "vm", "calc"},
+    "task":   {"read_history", "read_wiki", "read_store", "vm", "fetch", "calc"},
+    "chat":   {"vm", "calc"},                           # no facts at stake: no store, no fetch; `vm` is the ASK -- the speech
+    "help":   {"vm", "calc"},                           # exit runs the certified think/act program on the VM (chat.mediate)
     "learn":  {"read_store", "vm", "write_store"},      # the memory cortex: a gated write
     "plugin": {"read_store", "vm"},                     # plus plugin:<name>, added per mounted plugin
     "night":  {"read_history", "read_wiki", "read_store", "vm", "write_store", "fetch", "forge", "promote", "teacher"},
 }
+
+
+# `calc` (order 0119): the sandboxed maths helper, `paneer.math`; a frame holds it only under CB_MATH_HELPER=1
+# (`Harness.frame_for` drops it otherwise, so with the flag off every frame's grant is what it was)
+FLAGGED = {"calc": "CB_MATH_HELPER"}
 
 
 NEVER_LIVE = {"forge", "promote", "teacher"}            # never granted in a live turn, whatever the kind
