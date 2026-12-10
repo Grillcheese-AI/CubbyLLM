@@ -1,5 +1,5 @@
 # 0115 — Plans in the base: TinyGSM through the VM, in the emitter's own step rows, in the continuation's mix
-status: approved (Nick: "yes" to the plans shard for 0109's continuation; revised on his note that the emitter already routes to the VM); taker: Code A
+status: open (Nick, 2026-12-09: "ok lets open the other tasks too"; after 0114; the share and TinyGSM's parts 1 and 2 still wait for his explicit yes, as items 3 and 4 say); taker: Code A
 written: 2026-12-10 by Cowork · approved: 2026-12-10 by Nick ("yes"; then "our emitter was already doing that I think") · hypothesis: H-E19 (its "data scale", which it left for the owner to reopen), H-E18
 
 ## Why

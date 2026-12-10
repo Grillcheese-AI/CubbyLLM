@@ -1,5 +1,5 @@
 # 0116 — The vocabulary as product-quantized codes: the trained base's embedding and head, compressed, no training
-status: approved (Nick: "yes"); taker: Cowork (as 0111 to 0113), unless Nick names a Code session
+status: in progress (Cowork, 2026-12-09, on Nick's "ok lets open the other tasks too"; approved earlier: "yes"); taker: Cowork, on `cowork/0116`
 written: 2026-12-10 by Cowork · approved: 2026-12-10 by Nick ("yes", after the review of the archive's `embedding/gnsc/gnsc_experimental.py`) · hypothesis: H-C (the vocabulary's cost; with 0050 and 0068's shortlist)
 
 ## Why
