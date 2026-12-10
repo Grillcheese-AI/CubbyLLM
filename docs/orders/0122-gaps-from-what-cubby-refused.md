@@ -1,6 +1,6 @@
-# 0122 — Gaps found in what Cubby refused: refused turns grouped by their words, a second source of gaps for 0049
-status: approved (Nick: "yes"); taker: Cowork (as 0113 and 0116), unless Nick names a Code session
-written: 2026-12-10 by Cowork · approved: 2026-12-10 by Nick ("yes", after the review of AURA Hilbert's Layer Matrix, which grouped its low-confidence residuals into "concepts") · hypothesis: H-A17 (new, `docs/hypotheses/03_A_memory_and_forgetting.md`); for H-A15 (0049)
+# 0122 â€” Gaps found in what Cubby refused: refused turns grouped by their words, a second source of gaps for 0049
+status: in progress (Cowork, 2026-12-10, on Nick's "yes"; the read amended before it runs, see the amendment under Acceptance); taker: Cowork, on `cowork/0122`
+written: 2026-12-10 by Cowork Â· approved: 2026-12-10 by Nick ("yes", after the review of AURA Hilbert's Layer Matrix, which grouped its low-confidence residuals into "concepts") Â· hypothesis: H-A17 (new, `docs/hypotheses/03_A_memory_and_forgetting.md`); for H-A15 (0049)
 
 ## Why
 0049's gap finder keys a failure by the **skill signature** of the program the trunk wrote (`selfimprove/signature.py`:
@@ -42,6 +42,25 @@ and each group that keeps coming back becomes a candidate for 0049's probe, whic
 - **Kill:** a planted type not found, or false groups outnumbering planted ones.
 - **Reported:** how many signature keys the same refusals fall into (0049's view, side by side); the encoding's time a
   turn; each group's description.
+
+### Amended before the read (Cowork, 2026-12-10, building it; no planted turn grouped yet)
+- **The stream.** 0049's stream holds none of the planted types: it took Mintaka's 960 questions with one forward
+  link, and comparative, superlative and count questions have none. So the planted turns are 400 of each type from
+  Mintaka train in English (seed 122), run through 0054's arm C at home (`run_c.py --seat grilly2`, the programs seat
+  0054 froze: `cubby450m_v12e_w_step_cont`, hash `ebc0c041f4dab4a2`; online, the VM certifying), and only those it
+  refuses are grouped. The background is real: every turn 0054's arm C refused on SimpleQA, NQ, WebQ and AA (10,510).
+- **Dev and gate.** Every turn is dev or gate by its id's hash (half each). The threshold (0.20, 0.25, 0.30, 0.35),
+  the margin (0, 0.02) and the window (2,000, 5,000) are chosen on dev by the mean over the three types of the share of
+  each type's refused turns in its best group, with that group's purity at least 0.8; ties to the higher threshold.
+  The gate's read runs once. An exploratory grouping of the background alone (no planted turn, no label) showed that
+  0.4 and above form almost no group, which set this grid.
+- **What a false group is.** With real refusals as background, groups with no planted cause are expected: they are
+  what Cubby really keeps refusing ("month day year", "who sings the theme song", "Colombia municipality founded"), so
+  they are described and counted, not called false. The noise control is the background with its words shuffled
+  across turns (each turn keeps its length): groups formed there are false. **Kill (amended):** a planted type not
+  found by the line above, or the shuffled background forming at least half as many groups as the real one.
+- **The probe.** The hand-off to 0049's `GapFinder` is built and tested, not run here: its probe trains an adapter
+  (Colab), so each group's probe outcome waits for 0049's next stream run.
 
 ## Constraints
 - Rules in `CLAUDE.md` hold. Grouping proposes; 0049's probe decides; nothing trains or serves on a group directly.

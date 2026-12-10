@@ -179,7 +179,7 @@ def main(argv=None) -> None:
     from system_eval.bench import BENCHES, load
     from system_eval.seats import Gather, Recorder, Replay, SeatFailure
     ap = argparse.ArgumentParser()
-    ap.add_argument("--bench", required=True, choices=[b for b in BENCHES if b != "clutrr"] + ["opposites"])
+    ap.add_argument("--bench", required=True, choices=[b for b in BENCHES if b != "clutrr"] + ["opposites", "mintaka0122"])
     ap.add_argument("--seat", required=True, choices=("record", "replay", "gather", "grilly2"))
     ap.add_argument("--export", default=os.environ.get("CUBBY_450M_EXPORT"), help="grilly2: the base export")
     ap.add_argument("--adapter", default=os.environ.get("CUBBY_450M_EMITTER"), help="grilly2: the programs adapter")
