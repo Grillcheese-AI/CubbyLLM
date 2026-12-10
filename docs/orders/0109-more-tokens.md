@@ -1,5 +1,5 @@
 # 0109 — More tokens: the 450M and the grown model on a fresh slice of the pinned cache, at equal hours
-status: in progress (Code A, 2026-12-08: the slice, the entity lines and the notebook; then Cowork runs arm A, then arm B)
+status: review (Code A, 2026-12-09)
 written: 2026-12-08 by Cowork (Nick: "wouldnt just training the current model more with more tokens pay more ?", "or we can add tokens to the grow model", "we have 40B tokens in here to train with", and the grown model's checkpoints on Drive; then "can we add the era the entities live in (world id) ?") · approved: 2026-12-08 by Nick ("yes") · taker: Code A (the slice and the notebook, at home); Cowork runs the arms on Colab · hypotheses: H-E20 (unparked if approved), and the 450M's own data question
 
 ## Why
@@ -115,11 +115,46 @@ line an entity with what it is, its other names, the reality world it lives in a
   drawn evenly across the eras is Cowork's call.
 
 ## Report
-<!-- Claude Code fills this in, then sets status: review -->
-- **Commits:**
-- **Files:**
-- **Tests:**
-- **Measured:** <against each acceptance line>
-- **Not verified here:**
+- **Commits:** `3c781fc` (the slice, `CB_SHARE_JSON`, `CB_EVAL_START`, the math/chat/convs shards, the entity-line
+  builder, the era probe, the notebook); `4fe6c1e` (Nick's changes: Chinchilla on arm A, arm B dropped, wider
+  Wikidata with facts); `966c952` (the entities shard); `e9058ac` (the probes load a train_base checkpoint; the
+  `_clone` fix). cubelang-cowork, branch `cowork/wd-store` (pushed): `d07ebd2`, `7e3ee63`, `244b731`, `426db4a`
+  (`wdstore sitelinked`: `all`, facts, `--from-chunk`, a wider resume window).
+- **Files:** `validation/make_base_cache.py` (`--dry`, `--exclude-dir`), `validation/mix_shares.py`,
+  `validation/train_base.py` (`CB_SHARE_JSON`, `CB_EVAL_START`, both off by default), `validation/add_shards_0109.py`,
+  `validation/builders/{shard_0109,entity_lines_0109,entity_facts_0109}.py`, `validation/era_probe_0109.py`,
+  `validation/probe_model.py`, `validation/exp_needle_recall.py` (loader, `_clone`),
+  `notebooks/{_build_more_tokens_0109.py,more_tokens_0109.ipynb}`; logs `make_base_cache_c3_2026-12-08.log`,
+  `slice_c3_overlap_2026-12-08.txt`, `add_shards_0109_2026-12-08.txt`, `add_shards_0109_entities_2026-12-09.txt`,
+  `entities_meta_0109_2026-12-09.json`.
+- **Tests:** 7 files (`tests/builders/test_{entity_lines,shard}_0109.py`, `tests/validation/test_{add_shards_0109,
+  era_probe_0109,mix_shares,notebook_0109,probe_model_0109}.py`), 39 passed with the path and package rules. Off,
+  `train_base` is unchanged (the share and eval-at-start flags read nothing when unset).
+- **Measured (Cowork's run, Colab A100, from the inbox; numbers for Cowork to record with their logs):**
+  - The data: `token_cache_c3` is 6.68B tokens of the 13 sources at `--frac 0.37`, 0 blocks overlapping either earlier
+    cache, 13/13 held-out tails identical; `entities` 1.230B tokens (26.95M entities, 9.03M dated; 4.83M held out).
+  - The run: shortened to Nick's Colab units, `CB_STEPS=9201` (stable to 7,360, `more_A_stable_end.pt` kept), stopped
+    by `CB_WALL_H=3.8` at step 9,071 (130 short, lr at most 1.1e-5): no `more_A_final.pt`; `more_A_slotb.pt` is the
+    result, 1.78B tokens of the planned 4.92B.
+  - **Arm A against 2.2265:** mix **2.2489** at step 9,000 (+0.0224): **as good, not better**. copy 0.981 (line 1.255:
+    met). Start check loads right (largest difference 0.0150). 12 of the 13 sources sit 0.021-0.065 above today's
+    final; `unified` 1.0189 against 1.0409.
+  - **Entity lines:** held-out loss 3.9749 at step 0 -> 1.1997. Shards: math 1.6922 -> 1.3956, chat 3.2922 -> 2.1162,
+    convs 3.5237 -> 2.7393. **Era probe** (step 9,071): 977 of 1,000 against a floor of 918; earlier eras 63 of 82
+    (AncientClassical 8/8, EarlyModern 43/58, MiddleAges 12/16), Modern 914 of 918; today's base: 0 of 82.
+  - Growth (arm B): not run (Nick dropped it, 2026-12-08). Needle: not run (no final).
+- **Not verified here:** every GPU number above (Cowork's); the needle on the result; the run past step 9,071 (the
+  remaining 15,954 steps resume from `more_A_stable_end.pt` with `CB_DECAY_START=20020`, `CB_STEPS=25025`).
 - **Found on the way:**
-- **Questions:**
+  - **Wikidata statement ids in `unified`** (Cowork): 7,536 `Q...$hex` ids in 4M sampled tokens, the shape of openbmb's
+    `factnet_factsense_enfr` lines; no other shard has them. Worth a cleaning step before the next tokenization; the
+    earlier caches' `unified` likely carries them (not checked).
+  - The era probe as drawn is 91.8% Modern, so its floor is high; an era-balanced probe would say more (Cowork's call).
+  - A few chemical kinds pass the BULK filter ("type of chemical entity"); small, left in.
+  - `cubbyllm/worlds/wd_store_values.say_time`: year `-0099` is 100 BC in Wikidata, said as 99 BC (off by one on
+    every BC year); not changed here (nothing served changes in this order).
+  - The probes built the flat model and could not load a train_base checkpoint, and `_clone` shared `ctx_n`
+    between branches (fixed in `e9058ac`).
+  - The Wikidata store pass stopped at chunk ~671 of 843 (Nick: stop and build); `--from-chunk 671` finishes it.
+- **Questions:** whether to resume the remaining 15,954 steps when units allow, and whether the `unified` ids get a
+  cleaning order first (they are in the data the resume would read).
