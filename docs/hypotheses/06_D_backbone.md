@@ -210,3 +210,15 @@ against today's 3.1196 (+0.0052), `copy` 3.937 against 4.676, the median gradien
 tokens a second against 47.1k for the highway mixer on the same A100. **Test:** 0108's full runs with this block, on
 the order's acceptance lines (2.3615 + 0.03 after run 1, 2.2265 within 0.03 after run 2, `copy` at most 1.255, the
 stop rule at step 8,000). The CPU decode cost of the conv and the gate with the norms kept is measured there.
+
+**H-D9 — Added 2026-12-10. Experts upcycled into the base's FFNs on the layers where the domains' Fisher
+importance differs most (a shared core of each layer's 1,024 most important dimensions, four routed copies of the
+other 1,024, a learned top-1 router started from clusters of the layer's inputs) train a better base than the dense
+FFNs at the same compute a token.** Status: **OPEN** (order 0117). Source: Nick, 2026-12-10 ("450M parameters is good
+for an expert trunk, not a generalized one"; "a jukebox that fetch only the needed adapter"; "the base model wrapped
+with some kind of moe network (sparse)"); the archive's `trunk_torch` MoE and `experiments/composed_ffn`; Fisher-MoE
+(He et al., arXiv 2606.05538). **Test:** 0117's step 2 (a frozen-trunk read on the 8 chosen layers, against their
+dense FFNs trained the same way, two seeds) and step 3 (the full continuation from `more_A_stable_end.pt` on arm A's
+schedule, read at step 9,071). **Kill:** step 2, no better than the dense FFNs by more than the gap between two seeds;
+step 3, a held-out mix above arm A's 2.2489 at step 9,071. Beside H-E25, which picks one expert a turn on the host;
+this one picks per token (arm R) or per span of 16 tokens (arm P) inside the trunk.
