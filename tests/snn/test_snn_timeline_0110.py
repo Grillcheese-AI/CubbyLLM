@@ -161,3 +161,9 @@ def test_the_read_counts_cuts_found_and_bursts_away():
     rate = np.array([5.0 if f["change"] else 0.0 for f in fr])
     ev = X.stillness(fr, rate, np.array([f["t"] for f in fr]))
     assert ev["ratio"] == 0.0 and ev["busy"] > 0
+
+
+def test_a_long_timeline_runs_in_chunks_with_the_same_spikes():
+    rows = TL.Eye(N).current(_frames(n=50)).rows
+    nrn = Neurons(Settings(neurons=N), offset=0.4)
+    assert np.array_equal(nrn.run(rows, chunk=7), nrn.run(rows, chunk=1000))

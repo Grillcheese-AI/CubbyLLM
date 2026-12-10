@@ -1,5 +1,5 @@
 # 0110 — The SNN input, stage 2: what Cubby sees and hears on one timeline into the same neurons, then what fired into the trunk
-status: in progress (Code B, 2026-12-09: step 1; step 2 opens on Nick's word after step 1's read)
+status: review (Code B, 2026-12-09: step 1 built and read; step 2 opens on Nick's word)
 written: 2026-12-08 by Cowork · approved: 2026-12-08 by Nick ("yes") · taker: Code B (built 0097's stage 1) · hypothesis: H-S13 · follows: 0097 (stage 1), 0096 (the eye's record), 0098 (timed words)
 
 ## Why
@@ -91,11 +91,84 @@ Read the same day:
 - The circadian cells (proposed to Nick separately).
 
 ## Report
-<!-- Claude Code fills this in, then sets status: review -->
+Step 1 (Code B, 2026-12-09). Log: `validation/logs/snn_timeline_0110_2026-12-09.json`.
+
 - **Commits:**
+  - `190c392`: the build, behind `CB_SNN_TIMELINE`.
+  - `00dbe5d`: 0111's order had a venv name in it, which `test_local_paths` failed on after the merge.
+  - The `[0110] step 1 read` commit: the neurons run in chunks, the held read, this Report.
 - **Files:**
-- **Tests:**
-- **Measured:** <against each acceptance line>
+  - `cubbyllm/bridges/eye_runner.py`, `eye_client.py`: `--frames` / `frames=True`.
+  - `cubbyllm/snn/timeline.py` (new, 166 lines).
+  - `cubbyllm/eye/watch.py`: the flag; with it on, the record is kept under its own key.
+  - `cubbyllm/snn/afferent.py`: `Neurons.run(chunk=1024)` carries the GIF's state from chunk to chunk. Same spikes
+    as one pass; the hour in one pass would need about 9.5 GB.
+  - `validation/exp_0110_read.py` (new).
+  - `tests/eye/make_clip.py`: `drift`, blocks that bounce. Without it the old clips are byte-identical.
+  - `tests/snn/test_snn_timeline_0110.py` (new, 10 tests).
+- **Tests:** 10 new.
+  - What they pin:
+    - The eye's current is byte-identical for the same frames and fixed by its seed.
+    - Each word sits at its place in its cue.
+    - One timeline, ordered by time, a frame first at a tie; the membrane carries across the senses.
+    - The record is bound by scene and holds no text.
+    - The dense control is the current itself.
+    - Off: no frames are asked for and the record is byte-identical. On: the record carries `snn` and comes back
+      from the cache.
+    - The read's counts; the chunked run gives the same spikes as one pass.
+  - The snn, eye, guard, package and local-path tests pass (CPU).
+- **What each value is** (step 1.1):
+  - The bridge returns each read frame's `t` (index times frame step over the rate, as CubeMind times its segments).
+  - `change`: the analyzer's own `frame_delta`, the mean absolute difference of its features from the last frame.
+  - `spike_rate`: its encoder's mean spike on the frame.
+  - `valence` and `arousal`: its per-frame neurochemistry snapshot.
+  - All are read by wrapping the analyzer's feature extractor and encoder step; CubeMind is unchanged.
+  - The eye's current is (change x 10, valence, arousal) through a seeded random projection onto the 8,192 neurons.
+  - The offset is calibrated on each file's own frames, to 0097's 2%, as the served watch does.
+- **The neurons:** numpy on the CPU (item 6). 0114 takes the card.
+- **Measured** (held clips: fresh seeds 2001-2006, 60 s each at 3, 8, 15, 25, 40 and 60 cuts a minute, never used to
+  set anything; gain 10 and the floor were fixed on calibration seeds 1000-1007 first):
+
+| | cuts found | bursts away | line (>= 90%, <= 20%) | kill (< 70%) |
+|---|---|---|---|---|
+| neurons, floored rule (item 6) | **96/97 = 99.0%** | **14/119 = 11.8%** | **pass** | no |
+| neurons, the literal rule | 97/97 = 100% | 71/228 = 31.1% | fail (away) | no |
+| dense control, same currents | 55/97 = 56.7% | 0/55 = 0% | fail | yes |
+
+  - **Against 0096's cuts, reported beside (item 6):** neurons with the floor 40.2% found, 0.2% away; dense 9.3%.
+    - 0096's detector flags 2,533 cuts in the hour (one every 1.4 s) and 45-106 on each 60-s held clip where 3-27
+      are true.
+    - On `music_video_explosions` the neurons find 108 of its 129, with 2 bursts away.
+    - On `bear`, `fastpaced` and `emotion_relief` there are no bursts. Their flagged cuts are `change:static` or
+      sit inside steady motion.
+  - **Event-driven** (stillest 20% of 1-s stretches against the busiest 20%; line at most 0.25):
+    - Neurons: 8 of 11 files pass, with a median of 0.12.
+    - The three that fail: `held0` (3 cuts a minute) 0.36, `bear` 0.59, `emotion_relief` 0.39. Those have the
+      least change, so "busiest" is barely busier there.
+    - Dense: 0 of 11 pass (0.65-0.86).
+  - **Share firing:** 2.0% on every file, by calibration.
+  - **Cost:**
+    - About 330 ms a minute of video for the eye alone: 8,192 neurons, T 8, about 600 frames a minute, CPU,
+      6 threads. The hour (36,364 frames) took 19.9 s.
+    - With the ear's 7,981 words on the hour: 25.3 s, 418 ms a minute.
+    - Measured while Code A ran nothing timed.
+  - **Hormones**, spikes against rest:
+    - Stressed (cortisol 0.9): 0.69-0.86.
+    - Alert (noradrenaline 0.9, dopamine 0.8): 1.19-1.30.
+    - Threshold and tau: 1.12 and 7.5 stressed; 0.79 and 8.8 alert.
 - **Not verified here:**
+  - The ear is not in the line. The read scores the eye's bursts; the words ride on the same timeline.
+  - On the hour, 1,619 of 2,534 scenes carry words, but nothing scores what the words do to the bursts.
+  - No GPU numbers (0114's to take).
+  - No real clip has true cuts.
 - **Found on the way:**
+  - (a) 0096's cut detector over-flags once there is motion; item 6 came from this.
+  - (b) The literal burst rule fires on any spike over a median of 0. The floor fixes that.
+  - (c) Word rows fire at 8.4% against the frames' 1.5% on the hour. The offset is calibrated on frames only, and a
+    word's W current is louder than a frame's. Step 2 may want a per-sense offset.
+  - (d) The record for the hour is 7 MB: 44k rows, each with its top 16 neurons. Step 2 may want fewer.
+  - (e) The eye's 6,000-frame cap stops at about 5 minutes at a 3-frame step. The read raised it (`cap_frames`).
+    The served watch keeps 6,000.
 - **Questions:**
+  - Does step 2 open? The line passed on true cuts; the event-driven line holds on 8 of 11 files.
+  - Is a per-sense offset for the words wanted before step 2?
