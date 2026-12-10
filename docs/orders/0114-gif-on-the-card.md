@@ -1,5 +1,5 @@
 # 0114 — 0053's GIF neuron on the card (grilly2): one kernel a timeline
-status: in progress (Code A, 2026-12-10)
+status: review (Code A, 2026-12-10)
 written: 2026-12-09 by Cowork · approved: 2026-12-09 by Nick ("grilly2 now", after Code B's finding in 0110) · hypothesis: none (an engineering order)
 
 ## Why
@@ -81,11 +81,40 @@ floats) never exists.
   `gif-neuron`; merging the grilly2 branch (Nick's call); 0110's step 2.
 
 ## Report
-<!-- Claude Code fills this in, then sets status: review -->
-- **Commits:**
-- **Files:**
-- **Tests:**
-- **Measured:** <against each acceptance line>
-- **Not verified here:**
+- **Commits:** grilly2 `d777593` on branch `gif` (from `public-cleanup`; local, in the worktree `grilly2-gif`, so the
+  checkout `python3` imports is unchanged; not pushed, not merged: Nick's call). CubbyLLM `3c8e09b` and this one.
+- **Files:** grilly2: `crates/grilly-core/shaders/g2-snn-gif.glsl`, `crates/grilly-snn/src/gif.rs` (+ `lib.rs`),
+  `crates/grilly-py/src/snn.rs` (`snn_gif_run`), `python/grilly/snn/gif.py` (`GIFNode`; exported, `reset_net` clears
+  it), `crates/grilly-core/shaders/g2-common.glsl` (`div_ieee`), `docs/kernels.md`, tests below. CubbyLLM:
+  `cubbyllm/ops/grilly_gif.py` (`CardGIF`, `card()`), `snn/afferent.py` and `selfimprove/fastlearn.py` behind
+  `CB_GIF_CARD=1`, `validation/bench_gif_card_0114.py`, `validation/bench_gif_small_0114.py`.
+- **Tests:** grilly2 `crates/grilly-snn/tests/gif.rs` (3: every step and held pieces against a float32 recurrence,
+  `==` on counts, v and theta, across launches; refusals), `tests/python/test_snn_gif.py` (7: kernel = composed =
+  numpy; composed on grilly = on torch; `/` against torch; step modes, reset; a gradient refused),
+  `test_float_precision.py` (div and reciprocal now asserted bit-exact). Full suites on `gif`: cargo 41 binaries,
+  0 failed; pytest 1,203 passed, 13 skipped; fmt, clippy `-D warnings` clean. CubbyLLM `tests/ops/test_grilly_gif_0114.py`
+  (4: off = numpy; a grilly without GIFNode says so once; cubemind's fixture on the card; the held timeline and the
+  encoder bit-exact), the snn/fastlearn tests unchanged (55 passed).
+- **Measured** (RX 6750 XT; CPU arm 6 threads, the other sessions idle; `validation/logs/bench_gif_card_0114_*`):
+  - **Equality:** cubemind's fixture spike for spike. 0110's size (4,096 pieces x 8 steps x 8,192 neurons, 59% of
+    counts at L or more): **100% of counts equal**, v and theta identical (line: 99.99%, none off by more than 1).
+    Kernel = composed path bit-exact; composed on torch = on grilly2.
+  - **Speed (the gate, 5x): met.** `bear2` with its 7,981 words (44,345 rows), offset calibrated (24 runs) then run:
+    CPU 497.0 s, card 53.8 s, **9.2x**; the same offset and activity. (A synthetic hour of 36,364 rows: 8.6x.)
+  - **Where the card's time goes:** the kernel is 0.05-0.12 s for the hour; each run copies its 1.2-1.45 GB of
+    currents up and the counts back (about 1 s each way). Calibration re-copies the same rows 24 times; keeping them
+    on the card (the offset added there) would take most of what is left. Not done here.
+  - **Reported:** 0110's held read with the flag on (`snn_timeline_0110_card_0114_2026-12-10.json`) is identical to
+    Code B's CPU read (pooled, event, calibration, every file), at about 28 ms a minute of video against 330. A 0053
+    day: calibration over 500 states 25.5 s -> 2.7 s, a request 1.5 -> 1.35 ms; a 0097 turn of 20 words 8.1 ->
+    1.25 ms; outputs equal. The first call (pipeline build, device open): 0.11-0.16 s.
+- **Not verified here:** CI's lavapipe runner (its skips by name may need the new tests); grilly2 on NVIDIA/Colab.
 - **Found on the way:**
-- **Questions:**
+  - **grilly2's elementwise `/` was not torch's**, and the order's "composed on torch = on grilly2" needs it: native
+    division is a reciprocal times the numerator, 2 ulp off, and wrong at the ends (3e38/3e38 gave 0, inf/3e38 NaN,
+    0/1e-40 NaN). `div_ieee` (operands scaled to [1, 2), `div_rn`, rescaled; IEEE's zeros, infinities and NaNs;
+    subnormals flushed as the card flushes them) replaces it in `BIN_DIV` and `UN_RDIV_S`: 0 of 56,730 normal
+    quotients now differ from torch. This changes every `/` in grilly2 (the full suite passes); `div_rn` alone left
+    38 one ulp off (its residual subnormal on tiny numerators). Divides inside other kernels are unchanged.
+  - The worktree build needs `VMA_INCLUDE_DIR` pointed at the main checkout's submodule (the worktree has none).
+- **Questions:** merging `gif` into grilly2 (the divide change is in it too, and could go alone first).

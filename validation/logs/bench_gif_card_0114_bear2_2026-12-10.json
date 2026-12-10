@@ -1,0 +1,27 @@
+{
+ "order": "0114",
+ "threads": "6",
+ "card": true,
+ "first_call_s": 0.113,
+ "timeline": {
+  "rows": 44345,
+  "source": "bear2.json + 7981 words"
+ },
+ "cpu": {
+  "calibrate_s": 472.462,
+  "run_s": 24.549,
+  "total_s": 497.011,
+  "offset": -0.6119215488433838,
+  "share": 0.02
+ },
+ "card_arm": {
+  "calibrate_s": 51.353,
+  "run_s": 2.454,
+  "total_s": 53.808,
+  "offset": -0.6119215488433838,
+  "share": 0.02
+ },
+ "speedup": 9.24,
+ "same_offset": true,
+ "activity_equal": true
+}

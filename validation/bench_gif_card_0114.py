@@ -5,9 +5,11 @@
 2. **The speed gate:** a timeline through ``afferent.Neurons`` as 0110's watch runs it: the offset calibrated on the
    file's own rows (24 bisection runs), then the run; numpy (the thread count is the caller's: set OMP_NUM_THREADS
    and friends to 6) against the card, the activity compared. The rows are an eye bridge result's frames
-   (``--frames``, json with ``frames``) through ``timeline.Eye``, or ``--synthetic N`` rows of the same shape.
+   (``--frames``, json with ``frames``) through ``timeline.Eye``, or ``--synthetic N`` rows of the same shape. With
+   ``--words`` (an ear store record), its cues through ``timeline.Ear`` (``TextW``, the V4 table) are merged in by
+   time, as 0110's watch does; the offset is calibrated on the frames alone (0110 step 1's setup, Code B's 25.3 s).
 
-    python3 validation/bench_gif_card_0114.py [--frames bear2.json | --synthetic 36364] --out validation/logs/x.json
+    python3 validation/bench_gif_card_0114.py [--frames bear2.json [--words rec.json] | --synthetic 36364] --out x.json
 
 Run with a grilly that has ``GIFNode`` (the card arm is skipped otherwise, and says so).
 """
@@ -51,11 +53,12 @@ def equality(pieces: int = 4096, n: int = 8192, T: int = 8, seed: int = 114) -> 
             "cpu_s": round(cpu_s, 2), "card_s": round(card_s, 3)}
 
 
-def timed(rows: np.ndarray, card: bool) -> tuple[np.ndarray, dict]:
+def timed(rows: np.ndarray, card: bool, cal: np.ndarray | None = None) -> tuple[np.ndarray, dict]:
+    """Calibrate on ``cal`` (default: the rows), then run the rows."""
     os.environ["CB_GIF_CARD"] = "1" if card else "0"
     nrn = Neurons(Settings())
     t0 = time.perf_counter()
-    share = nrn.calibrate([rows])
+    share = nrn.calibrate([rows if cal is None else cal])
     t1 = time.perf_counter()
     act = nrn.run(rows)
     t2 = time.perf_counter()
@@ -66,6 +69,7 @@ def timed(rows: np.ndarray, card: bool) -> tuple[np.ndarray, dict]:
 def main(argv=None) -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--frames", help="an eye bridge result (json with 'frames')")
+    ap.add_argument("--words", help="an ear store record (cues) to merge in, with --frames")
     ap.add_argument("--synthetic", type=int, default=0, help="this many synthetic rows instead")
     ap.add_argument("--skip-equality", action="store_true")
     ap.add_argument("--out")
@@ -80,17 +84,27 @@ def main(argv=None) -> int:
     if rep["card"] and not a.skip_equality:
         rep["equality"] = equality()
         print(json.dumps(rep["equality"]), flush=True)
+    cal = None
     if a.frames:
         frames = json.load(open(a.frames, encoding="utf-8"))["frames"]
-        rows, src = TL.Eye(Settings().neurons, TL.GAIN).current(frames).rows, os.path.basename(a.frames)
+        eye = TL.Eye(Settings().neurons, TL.GAIN).current(frames)
+        rows, src = eye.rows, os.path.basename(a.frames)
+        if a.words:
+            from cubbyllm.worlds.fact_pool import V4_TABLE
+            from cubbyllm.worlds.fast_words import FastWordEncoder
+            cues = json.load(open(a.words, encoding="utf-8")).get("cues") or []
+            ear = TL.Ear(FastWordEncoder.from_npz(str(V4_TABLE)), Settings().neurons).current(cues)
+            merged, senses = TL.merge(eye, ear)
+            cal, rows = eye.rows, merged.rows
+            src += f" + {sum(s == 'ear' for s in senses)} words"
     else:
         rng = np.random.default_rng(110)
         rows, src = rng.normal(0.0, 1.0, (a.synthetic, Settings().neurons)).astype(np.float32), f"synthetic {a.synthetic}"
     rep["timeline"] = {"rows": int(len(rows)), "source": src}
-    cpu, rep["cpu"] = timed(rows, card=False)
+    cpu, rep["cpu"] = timed(rows, card=False, cal=cal)
     print("cpu", rep["cpu"], flush=True)
     if rep["card"]:
-        got, rep["card_arm"] = timed(rows, card=True)
+        got, rep["card_arm"] = timed(rows, card=True, cal=cal)
         rep["speedup"] = round(rep["cpu"]["total_s"] / rep["card_arm"]["total_s"], 2)
         rep["same_offset"] = rep["card_arm"]["offset"] == rep["cpu"]["offset"]
         rep["activity_equal"] = bool(np.array_equal(got, cpu))
