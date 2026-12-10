@@ -1,6 +1,6 @@
-# 0119 — A math helper before the VM: SymPy proposes, the VM checks, the steps shown in LaTeX
+# 0119 — Math helpers before the VM: SymPy and Z3 propose, the VM checks, the steps shown in LaTeX
 status: approved (Nick: "yes"); taker: Code A, after 0118 (it built 0085's certificates and 0078's step loop), unless Nick names Code B
-written: 2026-12-10 by Cowork · approved: 2026-12-10 by Nick ("lets add some tools per example for basic maths we can use sympy before sending to the vm", then the latexexpr link) · hypothesis: H-E26 (new, `docs/hypotheses/07_E_hardware_economics_and_the_seats.md`)
+written: 2026-12-10 by Cowork · approved: 2026-12-10 by Nick ("lets add some tools per example for basic maths we can use sympy before sending to the vm", then the latexexpr link and a Z3 example) · hypothesis: H-E26 (new, `docs/hypotheses/07_E_hardware_economics_and_the_seats.md`)
 
 ## Why
 Cubby's arithmetic is the step loop's: the emitter writes one operation, the VM runs it. A question that already holds
@@ -40,26 +40,38 @@ result is a proposal and never a verdict: the VM checks it, and what the VM cann
    LGPL and documents float values with examples in Python 2 syntax: use it only if it installs and runs under
    `python3` and passes values through unchanged; otherwise write a small renderer of the same form. Shown in the
    audit view and on request ("show the work"), and in chatty mode (0118) when asked.
-6. **Where it is called:** the host sends a turn's explicit mathematics (found by the parser, not by the model) to the
+6. **A second helper, Z3** (Nick, 2026-12-10, his bat-and-ball example; `z3-solver`, MIT, a 16.9 MB wheel for
+   Windows, not yet installed): systems of integer and boolean constraints, `paneer.logic`, sandboxed as the first.
+   Its terms are built from step 2's tree or read by Z3's own SMT-LIB parser (`parse_smt2_string`); never Python's
+   `eval`, which the example uses and which `{"__builtins__": None}` does not make safe. The VM checks a model by
+   substituting its values into every constraint; it is called **the** solution only when the VM shows it is unique (a
+   square linear system with a non-zero determinant, computed by the VM), else "a solution". "No solution" (Z3's
+   unsat core) is not something the VM can check, so it is said as a refusal that names the conflicting constraints,
+   never as a certified answer.
+7. **Where it is called:** the host sends a turn's explicit mathematics (found by the parser, not by the model) to the
    helper, then the VM. Word problems stay with the step loop (0115); the emitter writing an equation for the helper
    to solve is a later order. Behind `CB_MATH_HELPER=1`, off by default.
 
 ## Acceptance (pre-registered)
 - **The set:** rule-generated questions (seeded, held; English and French templates), 500 of each kind: integer and
   decimal arithmetic (2 to 5 numbers), fractions, percents, one linear equation, a quadratic with integer roots,
-  expanding a product of two binomials. No model writes them.
-- **Line:** on arithmetic, fractions, percents and linear equations, right on at least 99% of each; on every kind, 0
-  spoken wrong. Refusals reported per kind with their reason.
+  expanding a product of two binomials; for Z3, square linear systems of 2 to 4 integer unknowns with a unique solution,
+  and the same with one constraint flipped so none exists. No model writes them.
+- **Line:** on arithmetic, fractions, percents, linear equations and the solvable systems, right on at least 99% of
+  each; on every kind, 0 spoken wrong; every unsolvable system refused with its conflicting constraints named. Refusals
+  reported per kind with their reason.
 - **Kill:** any wrong answer the VM certified, or any input the parser ran as code.
 - **Reported:** the helper's and the VM check's times (median, p95); the bare base on the arithmetic kinds with a
   3-shot prefix, for comparison (it scored 12 of 100 on 0109's mixed read).
 
 ## Constraints
 - Rules in `CLAUDE.md` hold. The helper proposes; only the VM certifies. No `eval`, `exec` or `sympify` on any text.
-- SymPy (BSD) is already installed under `python3`; latexexpr is installed only if step 5's check passes.
+- SymPy (BSD) is already installed under `python3`; `z3-solver` (MIT) is installed under `python3` for step 6;
+  latexexpr is installed only if step 5's check passes.
 
 ## Out of scope
-- Word problems written as equations by the emitter; MATH (order 0086); a MoWM `algebra` world (0086's stage 0).
+- Word problems written as equations or constraints by the emitter (the bat and the ball as two constraints); MATH
+  (order 0086); a MoWM `algebra` world (0086's stage 0).
 
 ## Report
 <!-- the taker fills this in, then sets status: review -->

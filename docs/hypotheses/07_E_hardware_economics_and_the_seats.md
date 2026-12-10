@@ -1541,7 +1541,7 @@ the card beside the other seats. Status: PROPOSED.
 SymPy on the host (sandboxed, fed a parsed tree, never text) computes, the VM checks each answer (recomputed,
 substituted, or equal at 16 exact rational points), and Cubby is right on at least 99% of arithmetic, fractions,
 percents and linear equations with 0 spoken wrong.** Source: Nick, 2026-12-10 ("we can use sympy before sending to
-the vm", and latexexpr for showing the steps). It meets the three reasons SymPy inside the VM was set aside in 0086
+the vm", latexexpr for showing the steps, and Z3 for constraint systems, a model checked by substitution). It meets the three reasons SymPy inside the VM was set aside in 0086
 (Python in the VM, `sympify` on text, `simplify` as a verdict). **Kill:** a wrong answer the VM certified, or an input
 the parser ran as code. Status: **PROPOSED**.
 
