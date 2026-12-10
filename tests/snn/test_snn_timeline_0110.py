@@ -167,3 +167,16 @@ def test_a_long_timeline_runs_in_chunks_with_the_same_spikes():
     rows = TL.Eye(N).current(_frames(n=50)).rows
     nrn = Neurons(Settings(neurons=N), offset=0.4)
     assert np.array_equal(nrn.run(rows, chunk=7), nrn.run(rows, chunk=1000))
+
+
+def test_the_words_are_scaled_to_the_rest_share_on_the_shared_membrane():
+    fr = _frames()
+    nrn, eye = Neurons(Settings(neurons=N)), TL.Eye(N)
+    TL.calibrated(fr, eye, nrn)
+    seen = eye.current(fr)
+    ear = TL.Ear(_enc(), N).current([{"start": 0.5, "end": 3.5, "text": " ".join(WORDS * 3)}])
+    g = TL.ear_scale(seen, ear, nrn)
+    cur, senses = TL.merge(seen, ear._replace(rows=ear.rows * np.float32(g)))
+    words = np.array([s == "ear" for s in senses])
+    assert 0.0 < g < 4.0 and abs(float((nrn.run(cur.rows)[words] > 0).mean()) - Settings().rest) < 0.01
+    assert TL.ear_scale(seen, ear, Neurons(Settings(neurons=N), dense=True)) == 1.0

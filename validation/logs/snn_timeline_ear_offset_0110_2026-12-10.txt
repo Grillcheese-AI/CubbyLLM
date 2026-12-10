@@ -1,0 +1,1 @@
+offsets eye -0.6119 ear -1.2623 share eye rows 0.013 word rows 0.0351 run s 32.3
