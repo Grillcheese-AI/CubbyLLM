@@ -1,5 +1,5 @@
 # 0117 — Experts in the base's FFNs: upcycled where the domains differ, a shared core chosen by Fisher importance, a learned causal router
-status: approved (Nick: "yes"); taker: Code B after 0110 (it built 0108's block options in `train_base`), unless Nick names Code A; the Colab runs (steps 2 and 3) wait for Nick's word on units
+status: in progress (Code B, 2026-12-10: step 1 built, gap work while 0110 step 2 waits; its run waits for memory); taker: Code B
 written: 2026-12-10 by Cowork · approved: 2026-12-10 by Nick ("yes and update papers", to "Should I write the MoE order now, with the Fisher read first, then composed_ffn's router lessons and the archive's balancing?") · hypothesis: H-D9 (new, `docs/hypotheses/06_D_backbone.md`); beside H-E25 (task experts as host-switched seats)
 
 ## Why
