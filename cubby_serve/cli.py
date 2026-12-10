@@ -262,6 +262,12 @@ def boot(args, ap: argparse.ArgumentParser):
         from cubbyllm.affect.perception import ModelAppraiser
         brain.chat.appraiser = ModelAppraiser(brain.emitter, brain.facts)   # asks with context="talk"
         print("model appraisal ON: the trunk reads the emotion of every turn (sense events carry the label)")
+    if os.environ.get("CB_TONE_READ") == "1":           # order 0113: the fast read of English turns; French and care keep the trunk's
+        from cubbyllm.affect.tone_read import install
+        enc = getattr(brain.worlds.get("facts"), "enc", None)
+        fast = install(brain.chat, enc=enc if hasattr(enc, "_idf") else None, backend="card" if args.cubby450m else "numpy")
+        print(f"tone read ON (CB_TONE_READ=1): English turns read by the fast reader on {fast.backend}; "
+              + ("French turns and care by the trunk" if fast.fallback else "no trunk read behind it (French turns unread)"))
     if args.pacman:
         from pacman import PROGRAMS_PATH, CubbyGhost, LivePac
         from cubby_serve.ledger import Ledger
