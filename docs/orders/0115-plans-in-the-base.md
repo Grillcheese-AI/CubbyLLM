@@ -1,5 +1,5 @@
 # 0115 — Plans in the base: TinyGSM through the VM, in the emitter's own step rows, in the continuation's mix
-status: open (Nick, 2026-12-09: "ok lets open the other tasks too"; after 0114; Nick, 2026-12-10, "yes" to the share (plans 5% from math) and to TinyGSM's parts 1 and 2 if item 4's measure asks for them); taker: Code A
+status: in progress (Code A, 2026-12-10; Nick, 2026-12-09: "ok lets open the other tasks too"; after 0114; Nick, 2026-12-10, "yes" to the share (plans 5% from math) and to TinyGSM's parts 1 and 2 if item 4's measure asks for them); taker: Code A
 written: 2026-12-10 by Cowork · approved: 2026-12-10 by Nick ("yes"; then "our emitter was already doing that I think") · hypothesis: H-E19 (its "data scale", which it left for the owner to reopen), H-E18
 
 ## Why
