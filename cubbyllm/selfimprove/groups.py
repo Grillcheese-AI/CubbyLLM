@@ -108,6 +108,11 @@ class Grouper:
         """The keys 0049's ``GapFinder`` probes: the groups of ``min_size`` or more."""
         return [g["key"] for g in self.groups()]
 
+    def failures(self) -> dict:
+        """``{key: turns}`` for the groups of ``min_size`` or more: the ledger's shape, so ``GapFinder.candidates`` and
+        ``GapFinder.night`` take a ``Grouper`` as they take 0049's ledger (the hand-off)."""
+        return {g["key"]: len(g["members"]) for g in self.groups()}
+
 
 def describe(members, texts: dict, words, all_df: Counter, n_all: int, top: int = 8) -> list[str]:
     """A group's most distinctive words: how often each occurs in the group's turns, weighted by its inverse document

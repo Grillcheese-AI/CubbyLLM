@@ -59,6 +59,9 @@ and each group that keeps coming back becomes a candidate for 0049's probe, whic
   they are described and counted, not called false. The noise control is the background with its words shuffled
   across turns (each turn keeps its length): groups formed there are false. **Kill (amended):** a planted type not
   found by the line above, or the shuffled background forming at least half as many groups as the real one.
+- **Across refusal codes, not within each.** The preflight's 20 planted turns were refused under three codes (12
+  `no_plan`, 5 `name_unresolved`, 3 `relation_missing`), so grouping within a code would cap a type below 70% by
+  construction. Turns are grouped across codes; each group's codes go into its description.
 - **The probe.** The hand-off to 0049's `GapFinder` is built and tested, not run here: its probe trains an adapter
   (Colab), so each group's probe outcome waits for 0049's next stream run.
 
