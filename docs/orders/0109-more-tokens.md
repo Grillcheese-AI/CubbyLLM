@@ -149,6 +149,12 @@ line an entity with what it is, its other names, the reality world it lives in a
   - **Wikidata statement ids in `unified`** (Cowork): 7,536 `Q...$hex` ids in 4M sampled tokens, the shape of openbmb's
     `factnet_factsense_enfr` lines; no other shard has them. Worth a cleaning step before the next tokenization; the
     earlier caches' `unified` likely carries them (not checked).
+    **Cleaned in `token_cache_c3` (Nick: "clean the ids", 2026-12-09):** `validation/strip_statement_ids.py` took
+    2,031,952 ids out of `unified`'s training part at the token level (54,595,031 tokens, 2.3%; 2,379,121,792 ->
+    2,324,526,761), the blank line after each kept; the held-out tail is byte-identical and held no id, so held-out
+    numbers stay comparable. 10 malformed ids are left (truncated in the source). The old file is in the Drive's
+    `cubbyllm/_discard/`; log `strip_statement_ids_c3_unified_2026-12-09.json`. The source jsonl and the earlier
+    caches are unchanged.
   - The era probe as drawn is 91.8% Modern, so its floor is high; an era-balanced probe would say more (Cowork's call).
   - A few chemical kinds pass the BULK filter ("type of chemical entity"); small, left in.
   - `cubbyllm/worlds/wd_store_values.say_time`: year `-0099` is 100 BC in Wikidata, said as 99 BC (off by one on

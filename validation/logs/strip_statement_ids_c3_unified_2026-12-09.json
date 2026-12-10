@@ -1,0 +1,10 @@
+{
+ "src_tokens": 2379121792,
+ "dst_tokens": 2324526761,
+ "ids": 2031952,
+ "tokens_removed": 54595031,
+ "hold": 2000000,
+ "tail_identical": true,
+ "loose_left_in_train": 10,
+ "seconds": 639
+}
