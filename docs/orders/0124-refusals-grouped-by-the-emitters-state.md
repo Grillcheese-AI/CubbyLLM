@@ -1,5 +1,5 @@
 # 0124 — Refusals grouped by what the emitter's state says they ask: 0122 again, on the state 0123 measured
-status: review (Cowork, 2026-12-10: killed by the line, count found, superlative and comparative split into pure groups; merging waits for Nick); taker: Cowork, on `cowork/0124`
+status: done (2026-12-10: killed by the one-group line; merged on Nick's "yes", H-A19 falsified; next: 0126); taker: Cowork
 written: 2026-12-10 by Cowork · approved: 2026-12-10 by Nick ("continue", to 0123's question: merge, record H-A18,
 write the regrouping as 0124) · hypothesis: H-A19 (new, `docs/hypotheses/03_A_memory_and_forgetting.md`); after H-A17, H-A18
 

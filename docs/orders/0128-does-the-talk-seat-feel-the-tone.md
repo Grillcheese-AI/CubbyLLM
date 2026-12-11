@@ -1,5 +1,5 @@
 # 0128 — Does the talk seat already feel the user's tone? A probe of its state on GoEmotions
-status: review (Cowork, 2026-12-10: killed, 0.503 of petals against the 0.597 line; merging waits for Nick); taker: Cowork, on `cowork/0128`
+status: done (2026-12-10: killed, 0.503 of petals against 0.597; merged on Nick's "yes", H-S16 falsified); taker: Cowork
 written: 2026-12-10 by Cowork · approved: 2026-12-10 by Nick · hypothesis: H-S16 (new, `docs/hypotheses/09c_S_senses.md`); after H-S15 (0113)
 
 ## Why

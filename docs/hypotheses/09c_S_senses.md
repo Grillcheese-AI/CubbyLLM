@@ -471,4 +471,5 @@ trained trunk, `neutral` on 766 of the 1,000.
 **H-S16 - (added 2026-12-10, order 0128) The talk seat's state carries the user's tone: a linear probe over it
 reads GoEmotions petals at talk_curve_H's level (0.597 on 0113's draw 2) or better, with no generated read.**
 Source: Nick, 2026-12-10 ("we forgot the model internal state for emotions / mood", then "Both"). After H-S15.
-**Kill:** under 0.597; the word-code readout (0.567, 2.6 ms) stays the cheap read. Status: **PROPOSED**.
+**Kill:** under 0.597; the word-code readout (0.567, 2.6 ms) stays the cheap read. Status: **FALSIFIED** (2026-12-10, order 0128, merged on Nick's "yes"). On draw 2 the probe agreed
+on 0.503 of petals and 0.439 of labels, with mean pooling and C 0.01, under the word-code readout's 0.567.

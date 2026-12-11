@@ -722,10 +722,15 @@ find the planted forms. On 0122's set, with the background's own count, superlat
 removed, comparative, superlative and count each land in one group holding at least 70% of their refused gate turns,
 at a purity of at least 0.8.** Source: Nick, 2026-12-10 ("continue", after 0123). For H-A15, after H-A17 and
 H-A18. **Kill:** a planted type not found, or the background with each dimension permuted across turns forming at
-least half as many groups as the real background. Status: **PROPOSED**.
+least half as many groups as the real background. Status: **FALSIFIED** (2026-12-10, order 0124,
+merged on Nick's "yes"). On the gate, the standardised state found count: 82.0% in one group, at purity 1.0.
+Superlative (32.2%, purity 0.89) and comparative (27.5%, purity 0.93) split into several pure groups. The permuted
+control formed 0 groups, against 47.
 
 **H-A20 - (added 2026-12-10, order 0126) Refusals with no program, keyed by supervised form probes on the programs
 seat's state (Mintaka's nine types, trained without 0122's planted questions), put each planted form in its own
 key: comparative, superlative and count each hold at least 70% of their refused gate turns in their key, at a
 purity of at least 0.8 (0124's filtered set).** Source: Nick, 2026-12-10 ("Both", after 0124 was killed). For
-H-A15, after H-A19. **Kill:** any of the three under the line. Status: **PROPOSED**.
+H-A15, after H-A19. **Kill:** any of the three under the line. Status: **FALSIFIED** (2026-12-10, order 0126, merged on Nick's "yes"). On the gate, comparative
+reached 89.4% (purity 0.974) and superlative 79.6% (purity 0.994). Count reached only 31.2%, at purity 1.0: its
+own 1% threshold held it back, while its probe was the best one for 182 of its 205 turns.

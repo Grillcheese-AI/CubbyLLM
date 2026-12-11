@@ -1,5 +1,5 @@
 # 0126 — Refusals keyed by their form: supervised form probes as 0049's key for refusals with no program
-status: review (Cowork, 2026-12-10: killed by count, held back by its own 1% threshold; comparative and superlative found; merging waits for Nick); taker: Cowork, on `cowork/0126`
+status: done (2026-12-10: killed by count, held back by its 1% threshold; merged on Nick's "yes", H-A20 falsified); taker: Cowork
 written: 2026-12-10 by Cowork · approved: 2026-12-10 by Nick ("Both") · hypothesis: H-A20 (new, `docs/hypotheses/03_A_memory_and_forgetting.md`); after H-A17, H-A18, H-A19
 
 ## Why
