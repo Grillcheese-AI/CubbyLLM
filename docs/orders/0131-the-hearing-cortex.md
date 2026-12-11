@@ -49,6 +49,12 @@ These are models after the biology, named as such. Some of the notes' finer clai
 5. **Arm 2:** EfficientAT `mn10_as`'s low and high layers as currents into the same A1 sheet, in place of the
    brainstem. It is 4.88M parameters, MIT; the download is approved by "Both arms". Say its size and licence as
    fetched.
+5b. **Arm 3 (added 2026-12-10, Nick: "yes"):** Spiking-LEAF (Song et al., ICASSP 2024, arXiv 2309.09469), a
+   learnable auditory front end for spiking networks, feeding the same A1 sheet.
+   - Its filterbank is trained by us, on the readout's task (each phone's manner), from a licensed speech set chosen
+     when the step opens. Its size and licence are said before any download, which needs Nick's yes.
+   - The authors' code is used only if its licence allows; otherwise it is built from the paper.
+   - The pangram readings stay test-only, never trained on.
 6. **The test material** (Cowork; off the repo, in the ear store's `pangram_0131/`):
    - Nick's readings (at least 3);
    - readings in several ElevenLabs voices;
@@ -80,12 +86,18 @@ These are models after the biology, named as such. Some of the notes' finer clai
   STG's spike counts, holding out one speaker at a time, with at least 50% right (chance is about a sixth).
 - **Kill:** any line above missed.
 - **Reported:**
-  - the same decoding on the raw filterbank and on arm 2;
+  - the same decoding on the raw filterbank, on arm 2 and on arm 3;
   - how well the choppers follow the formants;
   - PV+ latencies at onsets and offsets;
   - SST+ suppression with babble noise at 0 dB;
   - the /d/ against /b/ order across frequencies (Nick's note);
   - the card time.
+
+**Later, when Cubby listens live** (a live microphone; a step of its own, on Nick's word): a wake gate built from
+the octopus cells' onsets and the STG's phrase-onset burst decides when the 450M wakes.
+- **Kill:** it misses more than 2% of real triggers.
+- **Reported:** false wakes per hour against a simple energy-based voice-activity detector on the same audio, and
+  the card time.
 
 **Step 2 (H-S19):**
 - **Suppression:** with the prediction on, the STG's response to "Cubby's" reading is at most half its response to
