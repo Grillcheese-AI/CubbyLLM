@@ -84,7 +84,10 @@ def test_the_scan_reads_the_same_tensors_as_without_the_gate(monkeypatch):
         y_old = old(x)
         new(x)
     (xs0, a0), (xs1, a1) = seen
-    assert torch.equal(xs0, xs1) and torch.equal(a0, a1)
+    # one wide matmul against three narrow ones: equal up to BLAS's summation order (2.4e-7 at 4 threads, 0 at 1);
+    # a gate entering the recurrence would move them by far more than a few ulps
+    torch.testing.assert_close(xs0, xs1, rtol=0, atol=1e-6)
+    torch.testing.assert_close(a0, a1, rtol=0, atol=1e-6)
     with torch.no_grad():                            # and the gate mixes that scan's output with the input
         o = torch.sigmoid(new.parts(x)[-1])
         assert torch.allclose(new(x), o * (y_old - x), atol=1e-6)

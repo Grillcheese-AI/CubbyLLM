@@ -1,0 +1,54 @@
+{
+ "order": "0121",
+ "date": "2026-12-11",
+ "parts": [
+  0
+ ],
+ "counts": {
+  "every number a slot": 323918,
+  "kept": 340857,
+  "read": 340881,
+  "split=train": 339545,
+  "split=val": 1312,
+  "the VM's answer differs from the program's: a float's rounding in its gold": 24,
+  "unique: defined in order": 340857,
+  "unknowns=1": 82864,
+  "unknowns=10": 805,
+  "unknowns=2": 92151,
+  "unknowns=3": 77769,
+  "unknowns=4": 37683,
+  "unknowns=5": 25321,
+  "unknowns=6": 11654,
+  "unknowns=7": 7498,
+  "unknowns=8": 3283,
+  "unknowns=9": 1829,
+  "with a written constant": 16939
+ },
+ "dropped_first_ids": {
+  "the VM's answer differs from the program's: a float's rounding in its gold": [
+   "tinygsm-83384320004829",
+   "tinygsm-83384320005979",
+   "tinygsm-83384320019197",
+   "tinygsm-83384320036823",
+   "tinygsm-83384320062826"
+  ]
+ },
+ "eval_questions": {
+  "v12e val": 614,
+  "program-first 236": 815,
+  "gsm8k test": 1319,
+  "gsm8k dev": 329
+ },
+ "vm": {
+  "path": "cubelang-cowork/target/release/cubelang.exe",
+  "modified": "2026-11-13 16:06",
+  "sha256": "a2dfaa016536ccbeb2f2c29b2c095b0ef3a5d9480065440089e04e90b244e42f",
+  "commit": "426db4a",
+  "older_than_sources": false
+ },
+ "out_sha256": "f5bf268b17f4b7e37c604f513ae02a53c7ce7d5c91b7313c484fe65651981e1e",
+ "workers": 5,
+ "wall_s": 523.6,
+ "license": "MIT (TinyGSM, arXiv 2312.09241)",
+ "z3": "5.5.0"
+}

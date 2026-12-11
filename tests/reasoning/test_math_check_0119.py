@@ -91,8 +91,16 @@ def test_plain_forms(text, want):
 
 
 # ---- paneer.logic (Z3) ------------------------------------------------------------------------------------------
+def _z3():
+    """A skip when z3 is absent or its libz3 will not load (Z3Exception, which `importorskip` does not catch)."""
+    try:
+        import z3  # noqa: F401
+    except Exception as e:                                       # noqa: BLE001
+        pytest.skip(f"z3 does not load here: {e}")
+
+
 def test_a_unique_system_is_the_solution_checked_in_the_vm(turn):
-    pytest.importorskip("z3")
+    _z3()
     r = turn.answer("solve 2x + 3y = 12, x - y = 1")
     assert r["ok"] and r["answer"] == "x = 3, y = 2" and r["unique"] is True
     r = turn.answer("w + x + y + z = 10, w - x = 1, y - z = 1, w + z = 5")      # singular: a solution, not the
@@ -100,7 +108,7 @@ def test_a_unique_system_is_the_solution_checked_in_the_vm(turn):
 
 
 def test_no_solution_is_a_refusal_naming_the_conflict(turn):
-    pytest.importorskip("z3")
+    _z3()
     r = turn.answer("x + y = 3, x + y = 4")
     assert r["ok"] is False and r["conflict"] == ["c1", "c2"] and "x + y = 3; x + y = 4" in r["refused"]
 
