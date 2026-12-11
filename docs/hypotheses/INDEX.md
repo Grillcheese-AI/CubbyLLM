@@ -124,3 +124,5 @@ using them (held-out discipline included) are section 0 of `CUBBYLLM_HYPOTHESES.
 | H-S15 | Tone, read by a trained readout over Cubby's own codes: emotion at 0.55 or better, registers at 0.90 or bett… | HOLDS for emotion (0.5789), SHORT for registers (0.8622 against 0.90); order 0112. Its use (0113): petal 0.537 against the trained trunk's 0.644, in 2.1 ms | [09c_S_senses.md](09c_S_senses.md) |
 | H-S16 | The talk seat's state carries the user's tone: a linear probe reads GoEmotions petals at talk_curve_H's… | FALSIFIED (0128: 0.503 against 0.597) | [09c_S_senses.md](09c_S_senses.md) |
 | H-S17 | An activity-dependent brake on release keeps the eye's neurons in band without per-clip calibration (1… | PROPOSED (order 0130, step 3) | [09c_S_senses.md](09c_S_senses.md) |
+| H-S18 | A cochlea, the cochlear nucleus's cell types and a cortex sheet turn speech into spikes with the pat… | PROPOSED (order 0131, step 1) | [09c_S_senses.md](09c_S_senses.md) |
+| H-S19 | A corollary discharge suppresses Cubby's hearing of its own voice and flags its mistakes (half the r… | PROPOSED (order 0131, step 2) | [09c_S_senses.md](09c_S_senses.md) |
