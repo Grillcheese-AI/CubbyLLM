@@ -66,10 +66,75 @@ direct one (`b48aff8` on its `rife` branch), and torchvision's ResNet-18 ImageNe
 
 ## Report
 <!-- Claude Code fills this in, then sets status: review -->
-- **Commits:**
+Code A, 2026-12-11: the CPU side, built and tested. The card runs wait for Nick's go; the status stays `in progress`.
+
+- **Commits:** the `[0125] CPU side` commit (this Report). Full suite: 2772 passed, 58 skipped (CPU, 344 s).
 - **Files:**
-- **Tests:**
-- **Measured:** <against each acceptance line>
-- **Not verified here:**
+  - `cubbyllm/ops/grilly_vision.py` (new, 173 lines). ResNet-18's forward pass is written once, against a torch-like
+    namespace, so the same code runs on torch and on grilly2.
+    - Each BatchNorm is folded into its conv as the weights load.
+    - The max pool is composed from nine strided slices and an elementwise maximum. It follows a ReLU, so zero
+      padding is the same as -inf padding. No grilly2 branch is needed.
+    - The input is BGR to RGB, channel first, in one host copy. It is resized to 224 x 224 by the backend's
+      `interpolate`, then normalized on the backend.
+    - Frames go through the network in batches of 32. They are uploaded 64 MB at a time (5 frames of 720p), so a
+      batch never sits whole on the card.
+    - `available()` reads grilly2's files instead of importing it: importing any grilly opens the card.
+  - `cubbyllm/eye/features.py` (new, 187 lines): the flag, the seam, and the pre-pass.
+  - `cubbyllm/bridges/eye_runner.py`: `--features <.npy>` replaces the analyzer's extractor with the file's rows,
+    in the order it reads its frames, and sets `feature_dim` to the file's width. A count that differs is an error.
+  - `cubbyllm/bridges/eye_client.py`: `run(features=...)` runs the pre-pass first and hands its file to the runner.
+    The result's `encoder` says what the pre-pass cost.
+  - `cubbyllm/eye/watch.py`: with the flag on, the settings carry `"features": "resnet18/<backend>"`, so the
+    record has its own key. CubeMind's taste is kept in its own files (`..._resnet18`), because CubeMind saves its
+    spiking encoder's weights with the taste, shaped by the feature size.
+  - `LICENCES` (new): the weights file, its size and sha256, torchvision's BSD 3-Clause as recorded on this machine
+    (the package's LICENSE and METADATA), and the ImageNet note.
+  - `validation/eye_features_0125.py` (new): the `equality` and `speed` steps, for grilly2's Python.
+- **The seam, and why:** the frames are encoded in a process of their own: CubbyLLM's code under this process's
+  Python (`sys.executable`; when served, grilly2's). CubeMind's runner stays under CubeMind's Python, with grilly kept
+  out, and reads the features from a .npy.
+  - Not the runner under grilly2's Python: CubeMind's optional `grilly.nn.snn_neurons` import would find grilly2's
+    LIF and move the analyzer's spiking encoder onto the card, changing its numbers.
+  - Not a thread of the server: the 450M seat runs on grilly2 from the chat's thread, and a watch must not share the
+    card's queue with a turn.
+  - The process ends with its watch, and so does its memory on the card.
+  - The cost: the file is decoded twice (the pre-pass reports its read time apart).
+- **Tests:** 19 new, in `tests/ops/test_grilly_vision_0125.py` and `tests/eye/test_eye_features_0125.py`.
+  - What they pin:
+    - The network against torchvision's `resnet18`: random weights with random BatchNorm statistics (< 1e-4), and
+      the ImageNet weights where the file is (< 1e-3, the order's line).
+    - The composed max pool equals torch's (odd, even and small sizes).
+    - The input equals the textbook transform, in RGB order.
+    - Batches and upload chunks change nothing.
+    - `available()` never imports grilly.
+    - The pre-pass reads the analyzer's frames (its grab / retrieve rule) and plans as the runner does.
+    - Off: the watch's settings and taste, and the runner's command, are as before.
+    - On: the watch has its own key and taste; the features reach the runner and are deleted after; a failed
+      pre-pass is "could not watch".
+    - With CubeMind's own analyzer: 20 rows of 512 are read, 0110's `change` is computed from them, and 19 or 25
+      rows are an error.
+  - grilly2 against torch is a test too; it runs only where this Python has grilly2, so it was skipped here.
+  - Run with the flag off, the old and new runners gave byte-identical output on a 20 s clip with 4 cuts: plain
+    (1,679 bytes) and with `--frames` (20,487 bytes).
+- **Measured** (CPU only so far):
+  - **Equality, torch:** 16 frames spread over `bear2` (640 x 360, 109,094 frames): at most 2.3e-6 relative L2
+    against torchvision (mean 1.3e-6). 12 ms a frame on CPU torch, 6 threads; the process peaked at 522 MB on the
+    host. A dry run, not logged; the 64-frame run goes with the card arm.
+  - **Not yet:** grilly2's arm, the speed gate, the card memory, the first call on the card. These wait for the card:
+    about 3 minutes, commands below.
+- **Not verified here:** anything on the card.
 - **Found on the way:**
-- **Questions:**
+  - grilly2's checkout is on `grilly-live`, not `rife`: HEAD `707320b`, and its `_C.pyd` was built at 00:23 today,
+    after `b48aff8`. Someone is working in it; I have not touched it. At 00:31 its `grilly-live` app was holding about
+    1 GB of the card.
+  - Importing grilly v1 (in this repo's venv) opens the card, even just to learn it is not grilly2. Hence the
+    file-based `available()`.
+  - On CPU torch alone, 0096's clip would be about 1,800 frames x 12 ms, or about 22 s of encoding. So the 60 s gate
+    may not need the card at all; the card run will say.
+  - 0110's held clips (their cut times and drift) are not in the repo. I've asked Code B, so both arms can run on the
+    same clips.
+- **Commands for the card** (grilly2's Python, from the root; note both inboxes first):
+  `validation/eye_features_0125.py equality --out validation/logs/eye_features_0125_equality_<date>.json`, then
+  `... speed --out validation/logs/eye_features_0125_speed_<date>.json`.
+- **Questions:** none yet.

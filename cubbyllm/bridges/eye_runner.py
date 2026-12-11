@@ -21,7 +21,13 @@ spiking encoder's `spike_rate` on it, and the `valence` and `arousal` its neuroc
 per-frame snapshot). All of it is computed by the analyzer as it runs; here it is only read, by wrapping its feature
 extractor and its encoder's step and reading the snapshot list it keeps. Without `--frames` the result is unchanged.
 
-Wired: STANDALONE -- a subprocess script for `cubbyllm.bridges.eye_client`.
+`--features <.npy>` (order 0125, `cubbyllm.eye.features`): each read frame's features come from the file, in the order
+the analyzer reads its frames, in place of its extractor (the grid statistics), and its ``feature_dim`` is the file's
+width (512 for ResNet-18). A count that differs from the frames read is an error, never a record. Without it the
+analyzer is built and run as before.
+
+Wired: STANDALONE -- a subprocess script for `cubbyllm.bridges.eye_client` (`auto_subsample` is also read by
+`cubbyllm.eye.features`, so both pick the same frames).
 """
 from __future__ import annotations
 
@@ -84,6 +90,20 @@ def _tap(an) -> tuple[list, list]:
     return feats, rates
 
 
+def _fed(an, feats) -> list:
+    """The analyzer's extractor replaced by `feats`' rows, one a read frame; -> [rows handed out]."""
+    import numpy as np
+    k = [0]
+
+    def extract(frame):
+        if k[0] >= len(feats):
+            raise RuntimeError(f"features for {len(feats)} frames, more read")
+        k[0] += 1
+        return np.asarray(feats[k[0] - 1], dtype=np.float32), None
+    an._extract_frame_features = extract
+    return k
+
+
 def frames(feats: list, rates: list, chem: list, subsample: int, rate: float) -> list[dict]:
     """One entry a read frame: t, change (the analyzer's frame_delta), spike_rate, valence, arousal."""
     import numpy as np
@@ -98,7 +118,7 @@ def frames(feats: list, rates: list, chem: list, subsample: int, rate: float) ->
 
 
 def watch(path: str, subsample: int, max_frames: int, seed: int, taste: str | None, save: bool,
-          cap_frames: int = 6000, keep_frames: bool = False) -> dict:
+          cap_frames: int = 6000, keep_frames: bool = False, features: str | None = None) -> dict:
     sys.modules["grilly"] = None                         # no GPU: CubeMind's optional grilly import fails, numpy runs
     _seed_numpy(seed)
     import cv2
@@ -114,14 +134,19 @@ def watch(path: str, subsample: int, max_frames: int, seed: int, taste: str | No
         subsample = auto_subsample(height, fps)
     if max_frames <= 0:                                  # the whole file, up to `cap_frames` (a frame read every `subsample`)
         max_frames = max(1, min(cap_frames, -(-total // subsample)))
-    an = SceneAnalyzer(feature_dim=104, snn_neurons=256, d_vsa=2048, seed=seed)
+    import numpy as np
+    feats = np.load(features) if features else None
+    an = SceneAnalyzer(feature_dim=104 if feats is None else int(feats.shape[1]), snn_neurons=256, d_vsa=2048, seed=seed)
     an.face = None
     if taste and os.path.exists(f"{taste}_taste.npz"):
         an.load(taste)
     prior = int(an.taste.total_scenes)
+    fed = _fed(an, feats) if feats is not None else None
     tapped = _tap(an) if keep_frames else None
     with contextlib.redirect_stdout(sys.stderr):
         res = an.analyze_video(path, subsample=subsample, max_frames=max_frames)
+    if fed is not None and fed[0] != len(feats):
+        return {"ok": False, "error": f"features for {len(feats)} frames, {fed[0]} read"}
     segs = res.get("segments") or []
     if not segs:
         return {"ok": False, "error": "no frames"}
@@ -156,9 +181,10 @@ def main(argv=None) -> int:
     ap.add_argument("--taste", default=None)
     ap.add_argument("--save", action="store_true")
     ap.add_argument("--frames", action="store_true", help="also return each read frame's signal (order 0110)")
+    ap.add_argument("--features", default=None, help="a .npy of each read frame's features (order 0125)")
     a = ap.parse_args(argv)
     try:
-        out = watch(a.video, a.subsample, a.max_frames, a.seed, a.taste, a.save, a.cap_frames, a.frames)
+        out = watch(a.video, a.subsample, a.max_frames, a.seed, a.taste, a.save, a.cap_frames, a.frames, a.features)
     except Exception as e:                               # the client says "could not watch", never a made-up record
         out = {"ok": False, "error": f"{type(e).__name__}: {e}"[:300]}
     with open(a.out, "w", encoding="utf-8") as fh:

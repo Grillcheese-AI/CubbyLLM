@@ -6,6 +6,9 @@ With ``CB_SNN_TIMELINE=1`` (order 0110) the bridge also returns each read frame'
 ``"snn"``: the frames through 0097's neurons, bound by scene (`cubbyllm.snn.timeline`). The settings then carry
 ``"frames": True``, so that record is kept under its own key; off, the record and its key are unchanged.
 
+With ``CB_EYE_FEATURES=resnet18`` (order 0125) the frames go through ResNet-18 first (`cubbyllm.eye.features`); the
+settings carry ``"features"`` (the encoder and where it ran), and CubeMind's taste is kept in its own files.
+
 The owner's folders: ``CUBBY_EYE_ALLOW`` (`;`-separated, from the local config); a path outside them is refused.
 
 Wired: WIRED (`cubby_serve.watch`).
@@ -56,12 +59,15 @@ def watch(path, *, keep: R.Store | None = None, run=eye_client.run, commit=eye_c
     from ..snn import timeline
     if timeline.on():
         settings["frames"] = True
+    from . import features as eye_features
+    if eye_features.on():                                # order 0125: the frames through ResNet-18, its own key
+        settings["features"] = eye_features.tag()
     digest, version = R.sha256(path), commit()
     key = keep.key(digest, settings, version)
     held = keep.get(key)
     if held is not None:
         return {"ok": True, "record": json.loads(held), "text": held, "cached": True}
-    got = run(str(path), taste=keep.taste, save=True, **settings)
+    got = run(str(path), taste=eye_features.taste(keep.taste, settings), save=True, **settings)
     if not got.get("ok"):
         return {"ok": False, "error": got.get("error") or "could not watch"}
     rec = R.build(digest, got, settings, version, keep.nearest(got.get("fingerprint", ""), digest))

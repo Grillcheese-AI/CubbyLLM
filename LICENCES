@@ -1,0 +1,13 @@
+Third-party weights and data that CubbyLLM's code loads (never committed here; each read from the machine it runs on)
+====================================================================================================================
+
+ResNet-18, torchvision's ImageNet weights (order 0125: Cubby's eye's encoder, behind CB_EYE_FEATURES=resnet18)
+- File: resnet18-f37072fd.pth, in the torch hub cache (torch.hub.get_dir()/checkpoints), 46,830,571 bytes,
+  sha256 f37072fd47e89c5e827621c5baffa7500819f7896bbacec160b1a16c560e07ec. Already on the machine; not downloaded
+  by CubbyLLM, and not copied into this repository.
+- From: torchvision's model zoo (https://github.com/pytorch/vision), the weights its resnet18 names as
+  ResNet18_Weights.IMAGENET1K_V1.
+- Licence, as recorded on this machine: torchvision's, BSD 3-Clause ("Copyright (c) Soumith Chintala 2016, All rights
+  reserved"; the torchvision 0.19.1 package's LICENSE file, its METADATA "License: BSD").
+- Note: the weights were trained on ImageNet, whose own terms of access are for research. Whether a public release may
+  ship or serve them is the owner's call; until then the flag stays off where Cubby is served.
