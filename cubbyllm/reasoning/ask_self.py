@@ -64,11 +64,15 @@ def answer(loop, question: str, t0: float) -> dict:
     facts = cr.block(lang)
     lines = [f"{e} — {r}: {v}" for e, r, v in facts]
     reply, why = None, None
+    from ..speech import talk_mode                       # order 0118: in direct, the record's line, no seat call
     try:
-        reply = clean_reply(loop.emitter.emit(question, max_new_tokens=160,
-                                              context={"role": "talk", "facts": facts, "question": question}))
-        ok, why = cr.chat_check(reply, question, lines) if reply else (False, "empty")
-        reply = reply if ok else None
+        if not talk_mode.paraphrase_wanted():
+            why = "direct"
+        else:
+            reply = clean_reply(loop.emitter.emit(question, max_new_tokens=160,
+                                                  context={"role": "talk", "facts": facts, "question": question}))
+            ok, why = cr.chat_check(reply, question, lines) if reply else (False, "empty")
+            reply = reply if ok else None
     except Exception as e:                               # noqa: BLE001 -- the seat failed: the record's own line
         why = f"emit_error: {str(e)[:120]}"
     spoken = reply or record_line(lang)

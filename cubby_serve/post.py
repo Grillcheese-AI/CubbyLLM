@@ -17,6 +17,8 @@ def handle_post(h, brain) -> None:
     if h.path.split("?", 1)[0] == "/board/chat/clear" and getattr(brain, "board", False):
         store = getattr(brain, "board_chat", None)
         retired = store.clear(getattr(brain, "chat", None)) if store is not None else None
+        from cubby_serve import talk_turn               # order 0118 (CB_TALK_MODE): a new conversation, the default mode
+        talk_turn.reset(getattr(brain, "chat", None))
         h._send(200, {"cleared": True, "archived": retired})
         return
     if h.path.startswith("/board/plugins/") and getattr(brain, "board", False):   # order 0028: approve / pin
@@ -59,12 +61,13 @@ def handle_post(h, brain) -> None:
         h._send(404, {"error": "unknown path"})
         return
     from cubbyllm.speech.audience import for_user
+    from cubby_serve import talk_turn                    # order 0118 (CB_TALK_MODE): unset, each turn as before
     try:
         n = int(h.headers.get("Content-Length", 0))
         req = json.loads(h.rfile.read(n) or b"{}")
         if roles:                                 # roles, sessions and system prompts; the turn itself unchanged
             run_turn = ((lambda t: _board_turn(h, brain, t, req)) if (req.get("use_ask") and hasattr(brain, "route"))
-                        else (lambda t: _turn(h, brain, t, req)))
+                        else (lambda t: talk_turn.run(brain, t, lambda u: _turn(h, brain, u, req))))
             code, out = (rule_api.turn(h, brain, req, run_turn) if h.path == "/turn"
                          else rule_api.rules_post(h, brain, h.path.split("?", 1)[0], req))
             h._send(code, _json_safe(out if code != 200 or h._who() == "audit" or "reply" not in out else for_user(out)))
@@ -110,7 +113,7 @@ def handle_post(h, brain) -> None:
             rec = _board_turn(h, brain, text, req)
             h._send(200, _json_safe(rec if h._who() == "audit" else for_user(rec)))
             return
-        rec = _turn(h, brain, text, req)
+        rec = talk_turn.run(brain, text, lambda t: _turn(h, brain, t, req))
         h._send(200, _json_safe(rec if h._who() == "audit" else for_user(rec)))
     except Exception as e:
         h._send(500, {"error": str(e)[:300]})
@@ -118,7 +121,20 @@ def handle_post(h, brain) -> None:
 
 def _board_turn(h, brain, text: str, req: dict) -> dict:
     """Unified Control Board chat turn: sense + thalamus route; factual questions go to AskLoop (full journey/audit)
-    when mounted, and casual chat / help / memory / plugins go through CubbyBrain.turn()."""
+    when mounted, and casual chat / help / memory / plugins go through CubbyBrain.turn(). In the conversation's talk
+    mode (order 0118, ``CB_TALK_MODE``); the turn kept in the board's chat."""
+    from cubby_serve import talk_turn
+    rec = talk_turn.run(brain, text, lambda t: _board_rec(h, brain, t, req))
+    store = getattr(brain, "board_chat", None)
+    if store is not None:
+        try:
+            store.append(text, rec)
+        except Exception as e:
+            print(f"  board_chat: not saved: {type(e).__name__}: {e}", flush=True)
+    return rec
+
+
+def _board_rec(h, brain, text: str, req: dict) -> dict:
     if hasattr(brain, "sense"):
         brain.sense(text)
     route = brain.route(text)
@@ -143,12 +159,6 @@ def _board_turn(h, brain, text: str, req: dict) -> dict:
         rec["emotion"] = getattr(getattr(brain, "chat", None), "emotion", None)
     else:
         rec = _turn(h, brain, text, req, route=route, sensed=hasattr(brain, "sense"))
-    store = getattr(brain, "board_chat", None)
-    if store is not None:
-        try:
-            store.append(text, rec)
-        except Exception as e:
-            print(f"  board_chat: not saved: {type(e).__name__}: {e}", flush=True)
     return rec
 
 
