@@ -113,10 +113,16 @@ class Neurons:
         tau = self.s.gif_tau * chem.modulate_tau(1.0) / rest.modulate_tau(1.0)
         return th, tau
 
-    def run(self, currents: np.ndarray, chem=None, chunk: int = 1024) -> np.ndarray:
+    def run(self, currents: np.ndarray, chem=None, chunk: int = 1024, groups=None, balance: bool | None = None) -> np.ndarray:
         """(pieces, neurons) currents -> (pieces, neurons) activity: each piece's spike count over its T steps. One
         timeline, run `chunk` pieces at a time with the neurons' state carried over (the same numbers as one pass;
-        an hour of frames would not fit in memory at once)."""
+        an hour of frames would not fit in memory at once). With ``CB_SNN_HOMEOSTASIS=1`` or ``CB_UNIT_SURVIVAL=1``
+        (order 0130, step 3; ``balance=False`` forces them off, as calibration does) the pieces run one at a time under
+        `homeostasis`: each population's brake (``groups``: a population a row, default one) and each unit's
+        survival, their state kept on this ``Neurons`` across runs."""
+        from . import homeostasis as H
+        if (H.on() if balance is None else balance) and not self.dense and len(currents):
+            return self._balanced(np.asarray(currents, np.float32), chem, groups)
         c = np.asarray(currents, np.float32) + np.float32(self.offset)
         if self.dense or not len(c):
             return c
@@ -132,9 +138,27 @@ class Neurons:
             out.append(spikes[0].reshape(len(part), self.s.T, -1).sum(1))
         return np.concatenate(out)
 
+    def _balanced(self, c: np.ndarray, chem, groups) -> np.ndarray:
+        from . import homeostasis as H
+        from ..ops.grilly_gif import card
+        if getattr(self, "homeo", None) is None:
+            self.homeo = H.Homeostasis(c.shape[1], self.s.L, self.s.T, self.s.rest)
+        th, tau = self.modulation(chem)
+        G = card()
+        if G is not None:                                # beside 0114's kernel: its state carried block to block
+            g = G(L=self.s.L, tau=tau, threshold=th, alpha=self.s.alpha)
+            def step(blk, state):
+                return g.run_held(blk, self.s.T, state)
+        else:
+            gif = GIF(L=self.s.L, tau=tau, threshold=th, alpha=self.s.alpha)
+            def step(blk, state):
+                spikes, state = gif.run(np.repeat(blk, self.s.T, axis=0)[None], state)
+                return spikes[0].reshape(len(blk), self.s.T, -1).sum(1), state
+        return self.homeo.run(step, c, self.offset, groups)
+
     def share(self, turns: list[np.ndarray]) -> float:
-        """The share of (piece, neuron) pairs that fire over the turns' currents."""
-        fired = sum(float((self.run(t) > 0).sum()) for t in turns if len(t))
+        """The share of (piece, neuron) pairs that fire over the turns' currents (with no brake: what the offset does)."""
+        fired = sum(float((self.run(t, balance=False) > 0).sum()) for t in turns if len(t))
         return fired / max(1, sum(t.size for t in turns if len(t)))
 
     def calibrate(self, turns: list[np.ndarray], iters: int = 24, lo: float = -20.0, hi: float = 20.0) -> float:

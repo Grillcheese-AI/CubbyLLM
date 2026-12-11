@@ -221,6 +221,9 @@ class CubbyBrain(BrainRoute):
         from .affect import outcomes                    # order 0127 (CB_MOOD_OUTCOMES=1): the verdict moves the hormones
         if outcomes.on():
             outcomes.after_turn(self, user_text, rec)
+        from .snn import homeostasis as balance          # order 0130 step 3 (CB_UNIT_SURVIVAL=1): a certified turn
+        if balance.survival_on():                        # feeds the text neurons that fired on it
+            balance.after_turn(self, rec)
         self.trace("speak", turn_kind=rec["kind"], reply=rec["reply"],
                    offered=len(rec.get("offered", [])), register=rec.get("register"))
         for obs in self._observers:
