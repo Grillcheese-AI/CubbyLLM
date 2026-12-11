@@ -712,4 +712,14 @@ The served word table's codes group refusals by topic. Next: H-A18.
 questions, a linear probe of the 450M emitter's state, fit on six categories, separates comparative, superlative and
 count each from Mintaka's eight other types on two held-out categories at an AUROC of at least 0.85.** Source: Nick,
 2026-12-10 ("yes", after CubbyConsul's board reviewed 0122). For H-A15, after H-A17. **Kill:** any of the three
-under 0.85; the read is void if shuffled labels reach 0.60. Status: **PROPOSED**.
+under 0.85; the read is void if shuffled labels reach 0.60. Status: **SUPPORTED** (2026-12-10, order 0123, merged on
+Nick's "continue"). On the gate (books, politics), comparative scored 0.994, superlative 0.989 and count 0.9821;
+shuffled labels scored 0.48 to 0.52. This is a supervised probe: the word codes reach 0.9895, 0.9662 and 0.9789
+with labels too, so separability is shown, not grouping. Next: H-A19.
+
+**H-A19 - (added 2026-12-10, order 0124) Refused turns grouped by the programs seat's centred state, with no labels,
+find the planted forms. On 0122's set, with the background's own count, superlative and comparative wordings
+removed, comparative, superlative and count each land in one group holding at least 70% of their refused gate turns,
+at a purity of at least 0.8.** Source: Nick, 2026-12-10 ("continue", after 0123). For H-A15, after H-A17 and
+H-A18. **Kill:** a planted type not found, or the background with each dimension permuted across turns forming at
+least half as many groups as the real background. Status: **PROPOSED**.

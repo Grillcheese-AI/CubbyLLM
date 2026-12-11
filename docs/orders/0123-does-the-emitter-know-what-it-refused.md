@@ -1,5 +1,5 @@
 # 0123 — Does the emitter know what kind of question it refused? A probe of the programs seat's state
-status: review (Cowork, 2026-12-10 ET: the line is met, not void; the word codes come close behind; merging waits for Nick); taker: Cowork, on `cowork/0123`
+status: done (2026-12-10: line met, not void; merged on Nick's "continue", H-A18 supported; next: order 0124); taker: Cowork
 written: 2026-12-10 by Cowork · approved: 2026-12-10 by Nick ("yes", after CubbyConsul's board reviewed 0122; he
 offered a T4, and the local card was measured as enough) · hypothesis: H-A18 (new, `docs/hypotheses/03_A_memory_and_forgetting.md`); after H-A17 (falsified)
 
