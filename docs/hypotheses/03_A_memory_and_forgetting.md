@@ -723,3 +723,9 @@ removed, comparative, superlative and count each land in one group holding at le
 at a purity of at least 0.8.** Source: Nick, 2026-12-10 ("continue", after 0123). For H-A15, after H-A17 and
 H-A18. **Kill:** a planted type not found, or the background with each dimension permuted across turns forming at
 least half as many groups as the real background. Status: **PROPOSED**.
+
+**H-A20 - (added 2026-12-10, order 0126) Refusals with no program, keyed by supervised form probes on the programs
+seat's state (Mintaka's nine types, trained without 0122's planted questions), put each planted form in its own
+key: comparative, superlative and count each hold at least 70% of their refused gate turns in their key, at a
+purity of at least 0.8 (0124's filtered set).** Source: Nick, 2026-12-10 ("Both", after 0124 was killed). For
+H-A15, after H-A19. **Kill:** any of the three under the line. Status: **PROPOSED**.

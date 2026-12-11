@@ -467,3 +467,8 @@ English only. Conversational sentiment labels (Topical-Chat) sit at the majority
 line): petal agreement 0.537 on 1,000 GoEmotions test comments in 2.087 ms a turn, against the trunk's 0.644 on
 talk_curve_H (167.61 ms) and 0.0 on the served talk_v3a (668.396 ms; it names no petal); 10.7 points short of the
 trained trunk, `neutral` on 766 of the 1,000.
+
+**H-S16 - (added 2026-12-10, order 0128) The talk seat's state carries the user's tone: a linear probe over it
+reads GoEmotions petals at talk_curve_H's level (0.597 on 0113's draw 2) or better, with no generated read.**
+Source: Nick, 2026-12-10 ("we forgot the model internal state for emotions / mood", then "Both"). After H-S15.
+**Kill:** under 0.597; the word-code readout (0.567, 2.6 ms) stays the cheap read. Status: **PROPOSED**.
