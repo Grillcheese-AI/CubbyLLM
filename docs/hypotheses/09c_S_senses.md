@@ -479,3 +479,16 @@ ELFN) keeps the eye's neurons in band without per-clip calibration. On 0110's he
 on another clip and frozen, the brake keeps each clip's rest share within 1% to 4%, and 0110's cut read still meets
 its line.** Source: Nick, 2026-12-10 ("we need to implement this": synaptic balancing). **Kill:** a clip outside
 1% to 4%, or the cut read under its line. Status: **PROPOSED**.
+
+**H-S18 - (added 2026-12-10, order 0131 step 1) A cochlea, the cochlear nucleus's cell types (bushy, octopus, chopper)
+and a tonotopic cortex sheet with PV+ and SST+ interneurons turn speech into spikes with the pathway's signatures,
+on Nick's phonetic pangram. Octopus cells mark at least 80% of the acoustic onsets within 10 ms. Nerve fibres under
+2 kHz phase-lock to the voice (vector strength at least 0.3), and those over 4 kHz don't (at most 0.1). The STG
+bursts at both phrase onsets. A phone's manner is read across speakers at 50% or better.** Source: Nick, 2026-12-10
+(the test sentence and his notes on the auditory pathway). **Kill:** any of these missed. Status: **PROPOSED**.
+
+**H-S19 - (added 2026-12-10, order 0131 step 2) A corollary discharge suppresses Cubby's hearing of its own voice and
+flags its mistakes. With the prediction of the intended text on, the STG's response is at most half what it is to
+the same audio heard as someone else's. A changed word or a 200-cent pitch shift raises it to at least 1.5 times the
+suppressed level at that word only.** Source: Nick, 2026-12-10 (his note on hearing against speaking). **Kill:**
+suppression or mismatch missed. Status: **PROPOSED**.
