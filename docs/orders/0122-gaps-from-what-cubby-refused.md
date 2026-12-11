@@ -1,5 +1,5 @@
 # 0122 â€” Gaps found in what Cubby refused: refused turns grouped by their words, a second source of gaps for 0049
-status: done (2026-12-11: killed, no planted type found; merged on Nick's "yes", H-A17 falsified; next: order 0123); taker: Cowork
+status: done (2026-12-10: killed, no planted type found; merged on Nick's "yes", H-A17 falsified; next: order 0123); taker: Cowork
 written: 2026-12-10 by Cowork Â· approved: 2026-12-10 by Nick ("yes", after the review of AURA Hilbert's Layer Matrix, which grouped its low-confidence residuals into "concepts") Â· hypothesis: H-A17 (new, `docs/hypotheses/03_A_memory_and_forgetting.md`); for H-A15 (0049)
 
 ## Why

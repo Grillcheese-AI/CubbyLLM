@@ -1,0 +1,106 @@
+{
+ "order": "0123",
+ "date": "2026-12-10",
+ "seed": 123,
+ "gate_categories": [
+  "books",
+  "politics"
+ ],
+ "n": {
+  "mintaka": 14000,
+  "dev": 10500,
+  "gate": 3500,
+  "background": 10492
+ },
+ "dev": {
+  "state_mean": {
+   "0.01": 0.9876,
+   "0.1": 0.9831,
+   "1.0": 0.9773,
+   "10.0": 0.9747
+  },
+  "state_last": {
+   "0.01": 0.9866,
+   "0.1": 0.9826,
+   "1.0": 0.9756,
+   "10.0": 0.9718
+  },
+  "words": {
+   "0.01": 0.9766,
+   "0.1": 0.9654,
+   "1.0": 0.9393,
+   "10.0": 0.9234
+  }
+ },
+ "chosen": {
+  "state": "state_mean",
+  "C": 0.01,
+  "words_C": 0.01
+ },
+ "gate": {
+  "state": {
+   "comparative": {
+    "auroc": 0.994,
+    "recall_at_10pct_fp": 0.9857,
+    "positives": 350
+   },
+   "superlative": {
+    "auroc": 0.989,
+    "recall_at_10pct_fp": 0.9857,
+    "positives": 350
+   },
+   "count": {
+    "auroc": 0.9821,
+    "recall_at_10pct_fp": 0.9914,
+    "positives": 350
+   }
+  },
+  "words": {
+   "comparative": {
+    "auroc": 0.9895,
+    "recall_at_10pct_fp": 0.9886,
+    "positives": 350
+   },
+   "superlative": {
+    "auroc": 0.9662,
+    "recall_at_10pct_fp": 0.9314,
+    "positives": 350
+   },
+   "count": {
+    "auroc": 0.9789,
+    "recall_at_10pct_fp": 0.9857,
+    "positives": 350
+   }
+  },
+  "shuffled": {
+   "comparative": {
+    "auroc": 0.4967,
+    "recall_at_10pct_fp": 0.0743,
+    "positives": 350
+   },
+   "superlative": {
+    "auroc": 0.5188,
+    "recall_at_10pct_fp": 0.0743,
+    "positives": 350
+   },
+   "count": {
+    "auroc": 0.4839,
+    "recall_at_10pct_fp": 0.0857,
+    "positives": 350
+   }
+  }
+ },
+ "lines": {
+  "met": true,
+  "kill": false,
+  "void": false
+ },
+ "transfer_count": {
+  "background": 10492,
+  "flagged": 2076,
+  "rule": 544,
+  "both": 502,
+  "share_of_rule_flagged": 0.9228,
+  "share_of_flagged_with_rule": 0.2418
+ }
+}
