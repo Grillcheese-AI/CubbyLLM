@@ -17,7 +17,8 @@ class NeuroUpdate:
     # ── core ODE update (one perception frame) ──────────────────────────────
     def update(self, novelty: float = 0.0, threat: float = 0.0, focus: float = 0.0,
                valence: float = 0.0, social: float = 0.0,
-               pain: float = 0.0, surge: float = 0.0, reward: float = 0.0, safety: float = 0.0) -> None:
+               pain: float = 0.0, surge: float = 0.0, reward: float = 0.0, safety: float = 0.0,
+               curiosity: float = 0.0) -> None:
         """One perception frame.
 
         The three newer signals are deliberately not shades of the old ones:
@@ -34,6 +35,12 @@ class NeuroUpdate:
         # the ache outlasts the blow: whichever is worse, this hit or what is
         # left of the last one
         self.pain = _clip(max(_clip(pain, 0, 1), self.pain * (1 - self.PAIN_DECAY)), 0, 1)
+        # CURIOSITY (order 0127; Nick, 2026-12-11: "a surprise should not be anger but excitement", "surprise should
+        # push the model dopamine and make it want to fulfill the curiosity"): a want that lingers as pain does and
+        # drives dopamine (seeking) with a little alertness, until a reward fulfils it. Novelty could not carry it:
+        # it lifts noradrenaline as much as dopamine, and on a low-serotonin state that is Lövheim's anger. Only the
+        # outcome frame passes it; every other caller passes 0, and 0 adds nothing.
+        self.curiosity = _clip(max(_clip(curiosity, 0, 1), self.curiosity * (1 - self.CURIOSITY_DECAY)), 0, 1)
         joy = max(0.0, valence)
         neg = max(0.0, -valence) + self.pain             # hurting IS feeling bad, whatever else is going on
 
@@ -42,7 +49,7 @@ class NeuroUpdate:
         s_5ht, s_da, s_ne = (p * self.pain + c * self.craving
                              for p, c in zip(self.PAIN_INFLUENCE, self.CRAVING_INFLUENCE))
         drive_NE = ((novelty * 0.5 + threat * 0.4 + focus * 0.4
-                     + surge * 0.7 + s_ne) * self._ne_sensitivity)
+                     + surge * 0.7 + s_ne + self.curiosity * self.CURIOSITY_NE) * self._ne_sensitivity)
         # Both receptor terms ride the whole drive: the fast refractory one and
         # the slow tolerance. That is the mechanism — the world hands him the
         # same ghost every time and he feels less of it each time.
@@ -77,14 +84,15 @@ class NeuroUpdate:
         # call sites happened to notice: without it every frightening thing
         # that is not a catch reads as anger, because NE_boosts_DA carries
         # dopamine UP on pure threat.
-        drive_DA = ((novelty * 0.5 + joy * 0.4 + reward * 0.9)
+        drive_DA = ((novelty * 0.5 + joy * 0.4 + reward * 0.9 + self.curiosity * self.CURIOSITY_DA)
                     * self._da_sensitivity * self._da_tolerance
                     + s_da - threat * 0.45)
         # SAFETY is serotonin's own input (order 0079, Nick's yes of 2026-11-20): a warm, unthreatening exchange is
         # contentment, and nothing else here could raise serotonin in a friendly conversation, so ordinary small talk
         # (novelty lifting DA and NE, NE pulling 5-HT down) sat on Lövheim's anger corner. Only the chat passes it,
         # behind its flag; every other caller passes 0 and is unchanged.
-        drive_5HT = 0.25 * joy - 0.2 * threat - 0.1 * neg + s_5ht + 0.3 * _clip(safety, 0, 1)
+        drive_5HT = (0.25 * joy - 0.2 * threat - 0.1 * neg + s_5ht + 0.3 * _clip(safety, 0, 1)
+                     + self.curiosity * self.CURIOSITY_5HT)
         # No ambient affiliation term. The `+0.05` this port inherited kept
         # oxytocin sitting well above resting with no social input at all,
         # which is defensible for a chat agent and plainly wrong for an agent
@@ -165,6 +173,7 @@ class NeuroUpdate:
                                      self._da_tolerance - self.TOLERANCE_RATE * reward)
             self._since_reward = 0
             self.rewards_taken += 1
+            self.curiosity *= max(0.0, 1.0 - reward)            # a want met is a want gone
         else:
             self._since_reward += 1
             if self._since_reward > self.ABSTINENCE_AFTER:

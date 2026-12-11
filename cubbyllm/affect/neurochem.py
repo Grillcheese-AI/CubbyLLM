@@ -97,6 +97,7 @@ class Neurochemistry(NeuroBody, NeuroSignals, NeuroUpdate):
         self._da_tolerance = 1.0                         # 1.0 = a naive receptor; falls with repeated big rewards
         self._since_reward = 999                         # frames since the last one, for abstinence
         self.pain = 0.0                                  # the ache that outlasts the event
+        self.curiosity = 0.0                             # the want a surprise leaves, until met (order 0127)
         self.rewards_taken = 0                           # how many big hits, ever
 
     DA_MIN_TOLERANCE = 0.45      # receptors downregulate; they do not vanish
@@ -104,6 +105,11 @@ class Neurochemistry(NeuroBody, NeuroSignals, NeuroUpdate):
     RECOVERY_RATE = 0.004        # per frame of abstinence, once it has lasted
     ABSTINENCE_AFTER = 40        # frames before the receptors start coming back
     PAIN_DECAY = 0.12            # per frame; a bad catch is felt for a while
+    CURIOSITY_DECAY = 0.05       # per frame; a question it expected to answer stays with it (order 0127)
+    CURIOSITY_DA = 0.8           # seeking: dopamine's push
+    CURIOSITY_NE = 0.15          # with a little alertness, far less than novelty's
+    CURIOSITY_5HT = 0.6          # and serotonin: Lövheim's interest/excitement is all three high; without it, a
+                                 # dopamine push on a low-serotonin state is his anger corner
 
 
     # ── interoception: the state from the inside, with no name on it ────────

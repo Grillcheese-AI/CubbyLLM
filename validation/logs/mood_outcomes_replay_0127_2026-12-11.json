@@ -9,9 +9,9 @@
  "invariants_broken": {
   "no_pain": 0,
   "valence": 0,
-  "weight": 6,
+  "weight": 16,
   "weight_wrong_below_refused": 0,
-  "weight_refused_at_most_certified": 6
+  "weight_refused_at_most_certified": 16
  },
  "kill": false,
  "scales": {
@@ -85,75 +85,79 @@
   },
   "on": {
    "joy": {
-    "mean": -2.588,
-    "sd": 1.151
+    "mean": -2.259,
+    "sd": 1.296
    },
    "trust": {
-    "mean": -0.877,
-    "sd": 0.557
+    "mean": -0.658,
+    "sd": 0.71
    },
    "fear": {
-    "mean": 0.007,
-    "sd": 0.154
+    "mean": 0.005,
+    "sd": 0.142
    },
    "surprise": {
-    "mean": -2.387,
-    "sd": 1.049
+    "mean": -2.208,
+    "sd": 1.037
    },
    "sadness": {
-    "mean": 0.218,
-    "sd": 0.566
+    "mean": 0.063,
+    "sd": 0.664
    },
    "disgust": {
-    "mean": -3.232,
-    "sd": 1.288
+    "mean": -3.052,
+    "sd": 1.269
    },
    "anger": {
-    "mean": 2.528,
-    "sd": 0.925
+    "mean": 2.403,
+    "sd": 0.976
    },
    "anticipation": {
-    "mean": -1.732,
-    "sd": 0.878
+    "mean": -1.356,
+    "sd": 1.212
    }
   }
  },
- "dominant_differs_on_from_off": 0.7386,
- "dominant_differs_on_from_idle": 0.0672,
+ "dominant_differs_on_from_off": 0.7748,
+ "dominant_differs_on_from_idle": 0.0917,
  "dominant_changes_turn_to_turn": {
   "off": 0.0401,
   "idle": 0.1584,
-  "on": 0.1773
+  "on": 0.1725
  },
- "lovheim_differs_on_from_off": 0.1264,
+ "lovheim_differs_on_from_off": 0.1847,
  "names_on": [
   [
    "annoyance",
-   7940
+   7710
   ],
   [
    "calm",
-   1366
+   1583
   ],
   [
    "anger",
-   914
+   740
+  ],
+  [
+   "interest",
+   226
   ],
   [
    "pensiveness",
-   315
-  ],
-  [
-   "sadness",
-   25
-  ],
-  [
-   "apprehension",
-   6
+   194
   ],
   [
    "acceptance",
-   2
+   59
+  ],
+  [
+   "anticipation",
+   28
+  ],
+  [
+   "sadness",
+   23
   ]
  ],
  "names_off": [
@@ -391,5 +395,113 @@
  "striatum": {
   "values": 803,
   "tonic": 0.0
+ },
+ "surprised_refusals": {
+  "all": {
+   "n": 405,
+   "mean_surprise": 0.1022,
+   "on_minus_idle": {
+    "joy": 0.906,
+    "trust": 0.511,
+    "fear": -0.012,
+    "surprise": 0.23,
+    "sadness": -0.516,
+    "disgust": 0.081,
+    "anger": -0.03,
+    "anticipation": 1.138,
+    "DA": 0.066,
+    "HT": 0.045,
+    "NE": 0.018
+   },
+   "names_on": [
+    [
+     "annoyance",
+     286
+    ],
+    [
+     "calm",
+     50
+    ],
+    [
+     "anger",
+     38
+    ],
+    [
+     "interest",
+     18
+    ],
+    [
+     "acceptance",
+     4
+    ]
+   ],
+   "names_idle": [
+    [
+     "annoyance",
+     336
+    ],
+    [
+     "calm",
+     59
+    ],
+    [
+     "pensiveness",
+     9
+    ],
+    [
+     "anger",
+     1
+    ]
+   ]
+  },
+  "surprise_0.3_up": {
+   "n": 45,
+   "mean_surprise": 0.4375,
+   "on_minus_idle": {
+    "joy": 1.911,
+    "trust": 0.644,
+    "fear": 0.0,
+    "surprise": 0.244,
+    "sadness": -1.222,
+    "disgust": -0.022,
+    "anger": 0.044,
+    "anticipation": 2.444,
+    "DA": 0.16,
+    "HT": 0.096,
+    "NE": 0.046
+   },
+   "names_on": [
+    [
+     "annoyance",
+     24
+    ],
+    [
+     "anger",
+     12
+    ],
+    [
+     "interest",
+     7
+    ],
+    [
+     "anticipation",
+     2
+    ]
+   ],
+   "names_idle": [
+    [
+     "annoyance",
+     42
+    ],
+    [
+     "pensiveness",
+     2
+    ],
+    [
+     "calm",
+     1
+    ]
+   ]
+  }
  }
 }

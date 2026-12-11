@@ -2,13 +2,19 @@
 
 Until now the hormones moved only with the user's words (`ChatState.nudge`). With the flag on, after each turn's verdict
 the host sends the chemistry one OUTCOME FRAME, built from the striatum's prediction error for that turn (delta = the
-reward minus what it expected, `reasoning/striatum.py`'s reward rule: certified +1, refused 0, wrong -5). The frame
-uses only inputs `Neurochemistry.update` already has; no new hormone:
-- **certified:** ``reward`` = max(0, delta). A surprise success is the bigger hit, and tolerance builds as the ODE
-  builds it.
+reward minus what it expected, `reasoning/striatum.py`'s reward rule: certified +1, refused 0, wrong -5). No new
+hormone:
+- **certified:** ``reward`` = max(0, delta). A surprise success is the bigger hit, tolerance builds as the ODE builds
+  it, and the reward meets the curiosity a surprise left.
 - **refused:** never pain and never threat (the striatum's rule: a "don't know" costs nothing). A negative delta (it
-  expected to certify) enters as ``novelty``: the surprise. Otherwise the frame is empty and time passes.
+  expected to certify) enters as ``curiosity`` = |delta|: Nick, 2026-12-11, "a surprise should not be anger but
+  excitement", "surprise should push the model dopamine and make it want to fulfill the curiosity". Curiosity is the
+  ODE's one new input (`NeuroUpdate.update`): it lingers, drives dopamine with serotonin and a little noradrenaline
+  (Lövheim's interest/excitement corner), and a reward meets it. The order's first frame, ``novelty``, read as anger
+  (novelty lifts noradrenaline as much as dopamine). Otherwise the frame is empty and time passes.
 - **wrong** (an audited answer): ``pain`` 1.0, the full blow; the ODE makes it linger.
+The want is also met in behaviour: `GapFinder` probes first the signatures whose refusals surprised most, and the
+striatum's lowered expectation makes the answer, once learned, the bigger hit.
 Every outcome runs the same number of frames (`FRAMES`, as a message's appraisal does), so outcomes from the same state
 compare like for like.
 
@@ -41,7 +47,7 @@ def frame(outcome: str, delta: float) -> dict:
     if outcome == "certified":
         return {"reward": max(0.0, float(delta))}
     if outcome == "refused":
-        return {"novelty": min(1.0, -float(delta))} if delta < 0 else {}
+        return {"curiosity": min(1.0, -float(delta))} if delta < 0 else {}
     if outcome == "wrong":
         return {"pain": 1.0}
     raise ValueError(f"outcome {outcome!r}: one of {OUTCOMES}")
@@ -60,7 +66,7 @@ def feel(chem, outcome: str, delta: float, frames: int = FRAMES) -> dict:
     for _ in range(frames):
         chem.update(**f)
     return {"outcome": outcome, "delta": round(float(delta), 4), "surprise": surprise(outcome, delta),
-            "scales": mood.scales(chem)}
+            "curiosity": round(float(chem.curiosity), 4), "scales": mood.scales(chem)}
 
 
 def verdict(rec: dict) -> str | None:

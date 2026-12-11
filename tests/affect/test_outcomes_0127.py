@@ -35,7 +35,7 @@ def test_the_frames():
     for d in (-1.0, -0.3, 0.0, 0.4, 5.0):
         f = O.frame("refused", d)
         assert "pain" not in f and "threat" not in f
-        assert f == ({"novelty": min(1.0, -d)} if d < 0 else {})
+        assert f == ({"curiosity": min(1.0, -d)} if d < 0 else {})
         assert O.frame("certified", d) == {"reward": max(0.0, d)}
         assert O.frame("wrong", d) == {"pain": 1.0}
     assert O.surprise("refused", -0.7) == 0.7 and O.surprise("refused", 0.2) == 0.0 and O.surprise("certified", -1) == 0
@@ -55,10 +55,33 @@ def test_the_invariants_from_the_same_state(v):
         assert after["wrong"].valence < after["refused"].valence <= after["certified"].valence
 
 
+def test_a_surprise_is_excitement_not_anger_and_a_reward_meets_it():
+    """Nick, 2026-12-11: "a surprise should not be anger but excitement"; "surprise should push the model dopamine and
+    make it want to fulfill the curiosity"."""
+    pain_free = [c for c in _states(200, seed=3) if c.pain < 0.3]     # after a wrong answer, pain pins serotonin at its
+    assert len(pain_free) > 20                                       # floor, and a dopamine push reads as anger there
+    for c in pain_free:
+        s, idle = copy.deepcopy(c), copy.deepcopy(c)
+        O.feel(s, "refused", -0.8)
+        O.feel(idle, "refused", 0.0)                                         # the same frames, no surprise
+        a, b = mood.scales(s), mood.scales(idle)
+        assert s.dopamine > idle.dopamine and s.serotonin > idle.serotonin and s.curiosity > 0
+        assert a["anticipation"] >= b["anticipation"] and a["anger"] <= b["anger"]
+    c = Neurochemistry()
+    O.feel(c, "refused", -0.8)
+    left = c.curiosity
+    for _ in range(4):
+        c.update()
+    assert 0 < c.curiosity < left                                            # the want lingers, fading
+    O.feel(c, "certified", 1.0)
+    assert c.curiosity == 0.0                                                # a full reward meets it
+
+
 def test_the_record_carries_the_scales():
     c = Neurochemistry()
     out = O.feel(c, "refused", -0.8)
     assert out["outcome"] == "refused" and out["surprise"] == 0.8 and set(out["scales"]) == set(mood.ORDER)
+    assert out["curiosity"] > 0
     assert all(-10 <= s <= 10 for s in out["scales"].values())
 
 

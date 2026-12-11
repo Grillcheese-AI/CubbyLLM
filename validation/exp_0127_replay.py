@@ -1,7 +1,9 @@
 """Order 0127's replay: 0054's arm-C records in their order (SimpleQA, NQ, WebQuestions, AA-Omniscience; CLUTRR's C
 does not read the worlds and is not a turn of the ask), through the chemistry as a turn senses them, with the outcome
 frames off and on (``cubbyllm/affect/outcomes.py``), and a control (``idle``): the
-same frames with no outcome in them, so what the outcomes do is read apart from the time their frames take.
+same frames with no outcome in them, so what the outcomes do is read apart from the time their frames take. On the
+surprised refusals, the change from the control (hormones, scales, names) is read apart, as Nick asked that a surprise
+be excitement and push dopamine (2026-12-11).
 
 Each record is one turn: the question is sensed as served (``ChatState.nudge``: the appraisal, the afferent transfer,
 the ODE), then, on, the turn's outcome frame from the host's striatum (a fresh ``Striatum``, its served defaults):
@@ -98,6 +100,17 @@ def stats(rows: list[dict]) -> dict:
             for p in mood.ORDER}
 
 
+def surprise_read(xs: list) -> dict:
+    """On surprised refusals: the mean change on - idle (hormones as levels, the eight scales) and the names."""
+    if not xs:
+        return {"n": 0}
+    keys = list(xs[0][1])
+    return {"n": len(xs), "mean_surprise": round(statistics.fmean(x[0] for x in xs), 4),
+            "on_minus_idle": {k: round(statistics.fmean(x[1][k] for x in xs), 3) for k in keys},
+            "names_on": collections.Counter(x[2] for x in xs).most_common(5),
+            "names_idle": collections.Counter(x[3] for x in xs).most_common(5)}
+
+
 def top(c: collections.Counter, n: int = 10) -> list:
     return [[k, round(v, 3)] for k, v in sorted(c.items(), key=lambda kv: (-kv[1], kv[0]))[:n]]
 
@@ -113,6 +126,7 @@ def main(argv=None) -> dict:
     off, on, idle, st = Host(), Host(), Host(), Striatum()
     led_sig, led_shape = Ledger(window=10 ** 6), Ledger(window=10 ** 6)
     rows, broken, counts = [], collections.Counter(), collections.Counter()
+    surprised = []                                     # (surprise, on - idle) on each surprised refusal
     for b in BENCHES:
         for line in open(pathlib.Path(a.runs) / f"c_{b}.jsonl", encoding="utf-8"):
             r = json.loads(line)
@@ -130,6 +144,11 @@ def main(argv=None) -> dict:
             for _ in range(O.FRAMES):                                         # the control: the frames' time, no outcome
                 idle.chem.update()
             sc_idle = mood.scales(idle.chem)
+            if got["surprise"] > 0:
+                d = {p: got["scales"][p] - sc_idle[p] for p in mood.ORDER}
+                d.update(DA=on.chem.dopamine - idle.chem.dopamine, HT=on.chem.serotonin - idle.chem.serotonin,
+                         NE=on.chem.noradrenaline - idle.chem.noradrenaline)
+                surprised.append((got["surprise"], d, first(got["scales"]), first(sc_idle)))
             counts[o] += 1
             verdict = "refused" if o == "refused" else "right"
             for led, k in ((led_sig, key_of(r)), (led_shape, question_shape(q))):
@@ -164,7 +183,9 @@ def main(argv=None) -> dict:
                                   "overlap": len({k for k, _ in top(sal_sig)} & {k for k, _ in top(ref_sig)})},
                     "shape": {"salience": top(sal_shape), "refusals": top(ref_shape),
                               "overlap": len({k for k, _ in top(sal_shape)} & {k for k, _ in top(ref_shape)})}},
-           "striatum": {"values": len(st.expected), "tonic": round(st.tonic, 4)}}
+           "striatum": {"values": len(st.expected), "tonic": round(st.tonic, 4)},
+           "surprised_refusals": {name: surprise_read([x for x in surprised if x[0] >= lo])
+                                  for name, lo in (("all", 0.0), ("surprise_0.3_up", 0.3))}}
     if a.out:
         pathlib.Path(a.out).write_text(json.dumps(rep, indent=1), encoding="utf-8")
     print(json.dumps({k: rep[k] for k in ("turns", "outcomes", "invariants_broken", "kill",

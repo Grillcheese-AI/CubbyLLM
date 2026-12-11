@@ -1,0 +1,515 @@
+{
+ "order": "0127",
+ "turns": 10568,
+ "outcomes": {
+  "refused": 10492,
+  "certified": 71,
+  "wrong": 5
+ },
+ "invariants_broken": {
+  "no_pain": 0,
+  "valence": 0,
+  "weight": 15,
+  "weight_wrong_below_refused": 0,
+  "weight_refused_at_most_certified": 15
+ },
+ "kill": false,
+ "scales": {
+  "off": {
+   "joy": {
+    "mean": -1.88,
+    "sd": 1.509
+   },
+   "trust": {
+    "mean": -0.314,
+    "sd": 1.057
+   },
+   "fear": {
+    "mean": -0.041,
+    "sd": 0.198
+   },
+   "surprise": {
+    "mean": -1.27,
+    "sd": 0.979
+   },
+   "sadness": {
+    "mean": -0.124,
+    "sd": 0.463
+   },
+   "disgust": {
+    "mean": -2.725,
+    "sd": 1.536
+   },
+   "anger": {
+    "mean": 2.296,
+    "sd": 1.609
+   },
+   "anticipation": {
+    "mean": -0.206,
+    "sd": 1.144
+   }
+  },
+  "idle": {
+   "joy": {
+    "mean": -0.602,
+    "sd": 0.615
+   },
+   "trust": {
+    "mean": -0.13,
+    "sd": 0.592
+   },
+   "fear": {
+    "mean": 0.0,
+    "sd": 0.0
+   },
+   "surprise": {
+    "mean": -0.583,
+    "sd": 0.497
+   },
+   "sadness": {
+    "mean": -0.004,
+    "sd": 0.311
+   },
+   "disgust": {
+    "mean": -1.117,
+    "sd": 0.796
+   },
+   "anger": {
+    "mean": 1.018,
+    "sd": 0.81
+   },
+   "anticipation": {
+    "mean": 0.113,
+    "sd": 0.444
+   }
+  },
+  "on": {
+   "joy": {
+    "mean": -0.51,
+    "sd": 0.795
+   },
+   "trust": {
+    "mean": 0.045,
+    "sd": 0.829
+   },
+   "fear": {
+    "mean": -0.008,
+    "sd": 0.118
+   },
+   "surprise": {
+    "mean": -0.618,
+    "sd": 0.603
+   },
+   "sadness": {
+    "mean": -0.186,
+    "sd": 0.747
+   },
+   "disgust": {
+    "mean": -1.212,
+    "sd": 0.875
+   },
+   "anger": {
+    "mean": 0.964,
+    "sd": 0.87
+   },
+   "anticipation": {
+    "mean": 0.298,
+    "sd": 0.834
+   }
+  }
+ },
+ "dominant_differs_on_from_off": 0.6649,
+ "dominant_differs_on_from_idle": 0.137,
+ "dominant_changes_turn_to_turn": {
+  "off": 0.1783,
+  "idle": 0.1295,
+  "on": 0.1463
+ },
+ "lovheim_differs_on_from_off": 0.4639,
+ "names_on": [
+  [
+   "calm",
+   5819
+  ],
+  [
+   "annoyance",
+   3701
+  ],
+  [
+   "interest",
+   448
+  ],
+  [
+   "acceptance",
+   323
+  ],
+  [
+   "pensiveness",
+   98
+  ],
+  [
+   "serenity",
+   91
+  ],
+  [
+   "anticipation",
+   43
+  ],
+  [
+   "sadness",
+   18
+  ]
+ ],
+ "names_off": [
+  [
+   "annoyance",
+   4069
+  ],
+  [
+   "anger",
+   2909
+  ],
+  [
+   "calm",
+   2516
+  ],
+  [
+   "acceptance",
+   607
+  ],
+  [
+   "interest",
+   390
+  ],
+  [
+   "pensiveness",
+   27
+  ],
+  [
+   "serenity",
+   19
+  ],
+  [
+   "trust",
+   16
+  ]
+ ],
+ "names_idle": [
+  [
+   "calm",
+   6486
+  ],
+  [
+   "annoyance",
+   3919
+  ],
+  [
+   "pensiveness",
+   69
+  ],
+  [
+   "acceptance",
+   48
+  ],
+  [
+   "serenity",
+   45
+  ],
+  [
+   "joy",
+   1
+  ]
+ ],
+ "keys": {
+  "signature": {
+   "salience": [
+    [
+     "wd|located in time zone|en|h1|a0|-|fwd",
+     5.093
+    ],
+    [
+     "wd|place of death|en|h1|a0|-|fwd",
+     4.602
+    ],
+    [
+     "wd|official language|en|h1|a0|-|fwd",
+     3.688
+    ],
+    [
+     "wd|basic form of government|en|h1|a0|-|fwd",
+     2.288
+    ],
+    [
+     "wd|start time|en|h1|a0|-|fwd",
+     2.252
+    ],
+    [
+     "wd|author|en|h1|a0|-|fwd",
+     2.158
+    ],
+    [
+     "wd|place of birth|en|h1|a0|-|fwd",
+     1.913
+    ],
+    [
+     "wd|end time|en|h1|a0|-|fwd",
+     1.907
+    ],
+    [
+     "wd|currency|en|h1|a0|-|fwd",
+     1.446
+    ],
+    [
+     "wd|founded by|en|h1|a0|-|fwd",
+     1.111
+    ]
+   ],
+   "refusals": [
+    [
+     "wd||en|h0|a0|-|fwd",
+     4032
+    ],
+    [
+     "wd|author|en|h1|a0|-|fwd",
+     82
+    ],
+    [
+     "wd|language|en|h1|a0|-|fwd",
+     29
+    ],
+    [
+     "wd|year|en|h1|a0|-|fwd",
+     27
+    ],
+    [
+     "wd|last,last|en|h2|a0|-|fwd",
+     23
+    ],
+    [
+     "wd|born|en|h1|a0|-|fwd",
+     22
+    ],
+    [
+     "wd|city|en|h1|a0|-|fwd",
+     18
+    ],
+    [
+     "wd|founded by|en|h1|a0|-|fwd",
+     17
+    ],
+    [
+     "wd|discoverer or inventor|en|h1|a0|-|fwd",
+     16
+    ],
+    [
+     "wd|official language|en|h1|a0|-|fwd",
+     15
+    ]
+   ],
+   "overlap": 3
+  },
+  "shape": {
+   "salience": [
+    [
+     "any|what|flat",
+     16.656
+    ],
+    [
+     "any|what|inversion",
+     6.473
+    ],
+    [
+     "place|where|flat",
+     6.355
+    ],
+    [
+     "date|when|flat",
+     5.462
+    ],
+    [
+     "name|who|flat",
+     3.967
+    ],
+    [
+     "place|in|flat",
+     0.965
+    ],
+    [
+     "name|who|chain",
+     0.79
+    ],
+    [
+     "any|what|possessive",
+     0.36
+    ],
+    [
+     "place|what|inversion",
+     0.36
+    ]
+   ],
+   "refusals": [
+    [
+     "name|who|flat",
+     1746
+    ],
+    [
+     "any|what|flat",
+     1296
+    ],
+    [
+     "date|when|flat",
+     702
+    ],
+    [
+     "place|where|flat",
+     679
+    ],
+    [
+     "any|what|chain",
+     670
+    ],
+    [
+     "date|in|flat",
+     427
+    ],
+    [
+     "any|what|inversion",
+     393
+    ],
+    [
+     "number|how|flat",
+     295
+    ],
+    [
+     "name|who|chain",
+     254
+    ],
+    [
+     "any|in|flat",
+     249
+    ]
+   ],
+   "overlap": 6
+  }
+ },
+ "striatum": {
+  "values": 803,
+  "tonic": 0.0
+ },
+ "surprised_refusals": {
+  "all": {
+   "n": 405,
+   "mean_surprise": 0.1022,
+   "on_minus_idle": {
+    "joy": 0.467,
+    "trust": 0.516,
+    "fear": -0.007,
+    "surprise": 0.032,
+    "sadness": -0.654,
+    "disgust": -0.22,
+    "anger": -0.193,
+    "anticipation": 0.802,
+    "DA": 0.071,
+    "HT": 0.047,
+    "NE": 0.015
+   },
+   "names_on": [
+    [
+     "calm",
+     180
+    ],
+    [
+     "annoyance",
+     110
+    ],
+    [
+     "interest",
+     87
+    ],
+    [
+     "acceptance",
+     15
+    ],
+    [
+     "serenity",
+     5
+    ]
+   ],
+   "names_idle": [
+    [
+     "calm",
+     255
+    ],
+    [
+     "annoyance",
+     138
+    ],
+    [
+     "pensiveness",
+     6
+    ],
+    [
+     "serenity",
+     5
+    ],
+    [
+     "acceptance",
+     1
+    ]
+   ]
+  },
+  "surprise_0.3_up": {
+   "n": 45,
+   "mean_surprise": 0.4375,
+   "on_minus_idle": {
+    "joy": 0.933,
+    "trust": 0.667,
+    "fear": -0.044,
+    "surprise": -0.244,
+    "sadness": -1.667,
+    "disgust": -0.711,
+    "anger": -0.356,
+    "anticipation": 1.978,
+    "DA": 0.164,
+    "HT": 0.096,
+    "NE": 0.043
+   },
+   "names_on": [
+    [
+     "interest",
+     28
+    ],
+    [
+     "annoyance",
+     14
+    ],
+    [
+     "anticipation",
+     2
+    ],
+    [
+     "calm",
+     1
+    ]
+   ],
+   "names_idle": [
+    [
+     "calm",
+     22
+    ],
+    [
+     "annoyance",
+     19
+    ],
+    [
+     "pensiveness",
+     3
+    ],
+    [
+     "acceptance",
+     1
+    ]
+   ]
+  }
+ }
+}
