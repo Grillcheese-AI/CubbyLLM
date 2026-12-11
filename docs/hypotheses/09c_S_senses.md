@@ -473,3 +473,9 @@ reads GoEmotions petals at talk_curve_H's level (0.597 on 0113's draw 2) or bett
 Source: Nick, 2026-12-10 ("we forgot the model internal state for emotions / mood", then "Both"). After H-S15.
 **Kill:** under 0.597; the word-code readout (0.567, 2.6 ms) stays the cheap read. Status: **FALSIFIED** (2026-12-10, order 0128, merged on Nick's "yes"). On draw 2 the probe agreed
 on 0.503 of petals and 0.439 of labels, with mean pooling and C 0.01, under the word-code readout's 0.567.
+
+**H-S17 - (added 2026-12-10, order 0130 step 3) An activity-dependent brake on release (after group III mGluR with
+ELFN) keeps the eye's neurons in band without per-clip calibration. On 0110's held clips, with the offset calibrated
+on another clip and frozen, the brake keeps each clip's rest share within 1% to 4%, and 0110's cut read still meets
+its line.** Source: Nick, 2026-12-10 ("we need to implement this": synaptic balancing). **Kill:** a clip outside
+1% to 4%, or the cut read under its line. Status: **PROPOSED**.
