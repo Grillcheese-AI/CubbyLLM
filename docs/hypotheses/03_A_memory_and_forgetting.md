@@ -741,3 +741,10 @@ get an extra check at least 80% of the time under threat and at most 20% without
 get it at most 5% of the time; after 20 certified answers in that form, it falls under 20%.** Source: Nick,
 2026-12-10 ("we need to implement this": danger maps that favour speed over precision, after Rozeske and Brandon,
 2026). **Kill:** any of the four. Status: **PROPOSED**.
+
+**H-A22 - (added 2026-12-10, order 0132 step 2) Practice in downtime turns refusals into answers. In naps with no
+turn budget, Cubby re-asks itself what it refused, tries again with every proposer and tool, and looks up missing
+facts from trusted sources; the VM marks every try. On a replay of 0054's day, at least 10% of the practised
+refusals are right by gold the next day, with no answer wrong that was refused before.** Source: Nick, 2026-12-10
+("cubby should have an internal dialogue and learn in its downtimes"). For H-A15. **Kill:** under 10%, or any new
+wrong answer. Status: **PROPOSED**.
