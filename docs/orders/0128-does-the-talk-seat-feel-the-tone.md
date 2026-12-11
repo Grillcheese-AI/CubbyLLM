@@ -1,5 +1,5 @@
 # 0128 — Does the talk seat already feel the user's tone? A probe of its state on GoEmotions
-status: approved (Nick: "Both", 2026-12-10, after "we forgot the model internal state for emotions / mood"); taker: Cowork, on `cowork/0128`, the card in short runs, after 0126
+status: review (Cowork, 2026-12-10: killed, 0.503 of petals against the 0.597 line; merging waits for Nick); taker: Cowork, on `cowork/0128`
 written: 2026-12-10 by Cowork · approved: 2026-12-10 by Nick · hypothesis: H-S16 (new, `docs/hypotheses/09c_S_senses.md`); after H-S15 (0113)
 
 ## Why
@@ -42,11 +42,45 @@ showed that the 450M's state carries a question's form, readable by a linear pro
   `CB_TONE_READ`.
 
 ## Report
-<!-- the taker fills this in, then sets status: review -->
-- **Commits:**
+- **Commits:** `6a63b57` (the script and its test, before any state was read) and this one, on `cowork/0128` (local,
+  not pushed).
 - **Files:**
-- **Tests:**
-- **Measured:** <against each acceptance line>
+  - `validation/exp_0128_tone_probe.py` (STANDALONE) and `tests/test_exp_0128_tone_probe.py`;
+  - the logs `validation/logs/exp_0128_states_2026-12-10.json` and `exp_0128_read_2026-12-10.json` (numbers only);
+  - the states, off the repo: `<data>/probe_0128/`, 66 chunks.
+- **Tests:** 1 new. It pins the rows as 0113's: 26,421 to fit, 8,682 held, 1,000 in draw 2, draw 2 first.
+- **Measured** (the card for the states, the CPU at 6 threads for the read):
+  - **The rows:** 32,612 comments in all (draw 2, the held fifth, the choice's fit of 21,082 and the refit's 26,421).
+  - **Chosen on the held fifth:** mean pooling, C 0.01, with petal 0.5346 and label 0.4727 on the held fifth.
+    - The last token did worse: 0.4944 at the same C.
+    - Larger C did worse at either pooling: 0.4886 and 0.4557 for the mean.
+  - **Draw 2: petal 0.503, label 0.439.** It names a petal on every comment, and says "neutral" on 196 of the 1,000.
+  - **Line (0.597): not met. Kill: hit.** H-S16 is falsified.
+
+    | Reader | Petal | Label | Time a comment |
+    |---|---|---|---|
+    | the talk seat's state, probed | 0.503 | 0.439 | about 52 ms (the state on the card) plus 0.0073 ms (the probe) |
+    | the word-code readout, capped (0113) | 0.567 | 0.53 | 2.629 ms |
+    | talk_curve_H (0113) | 0.597 | 0.543 | 190.704 ms |
+    | no reader (the floor) | 0.338 | | |
+
+  - **By gold petal:**
+    - trust 0.7545, fear 0.75 (20 comments) and joy 0.6381;
+    - calm 0.3601 (311 comments) and surprise 0.2676 (71).
+  - **Time:** the state's median a comment was 50.96 to 52.76 ms across the logged runs.
 - **Not verified here:**
+  - C below 0.01 (the grid's edge, where it chose);
+  - the programs seat's state;
+  - a probe with a hidden layer.
 - **Found on the way:**
-- **Questions:**
+  - **What the talk seat holds about tone, a straight line doesn't read better than the word codes do.** The probe is
+    6.4 points under the word-code readout and 9.4 under H. H is the same base writing the read with an adapter
+    trained for it, so the tone may be in the model, but not as a direction a linear probe finds.
+  - **It chose at the grid's edge** (the smallest C), so a stronger regularisation was not tried. On the held fifth,
+    agreement fell as C grew, so a smaller C might do a little better; it was not tried, and nothing is claimed.
+  - **It says "neutral" too rarely:** 196 times, against the 311 comments whose gold is calm, where it is right
+    0.3601 of the time.
+  - **One run of the loop stopped without writing its log line,** here as in 0123, after about 25 minutes each time
+    (the processes ended; the cause wasn't found). The missing chunks were taken by hand, and the read checks that
+    every comment's id is in order.
+- **Questions:** merge `cowork/0128` and record H-S16 as falsified? Tone stays with the word-code readout (or H).
