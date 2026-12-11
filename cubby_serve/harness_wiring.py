@@ -50,6 +50,8 @@ def wire(brain, harness, max_ops: int | None = None, max_queries: int | None = N
     harness.brain = RoutedBrain(brain)
     declare_doors(harness, max_ops, max_queries)
     install_vm_door(harness)
+    from .harness_math import install_math_door      # order 0119 (CB_MATH_HELPER=1); off: nothing declared
+    install_math_door(harness)
     brain._harness_wired = harness
     return harness
 

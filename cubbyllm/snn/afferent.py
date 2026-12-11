@@ -121,6 +121,9 @@ class Neurons:
         if self.dense or not len(c):
             return c
         th, tau = self.modulation(chem)
+        from ..ops.grilly_gif import card                # CB_GIF_CARD=1: the card's GIF, the same bits (order 0114)
+        if (G := card()) is not None:
+            return G(L=self.s.L, tau=tau, threshold=th, alpha=self.s.alpha).run_held(c, self.s.T)[0]
         gif, state, out = GIF(L=self.s.L, tau=tau, threshold=th, alpha=self.s.alpha), None, []
         for a in range(0, len(c), chunk):
             part = c[a:a + chunk]

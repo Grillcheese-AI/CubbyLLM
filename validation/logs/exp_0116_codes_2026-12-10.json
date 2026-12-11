@@ -1,0 +1,72 @@
+{
+ "order": "0116",
+ "date": "2026-12-10",
+ "iters": 20,
+ "seed": 116,
+ "matrices": {
+  "emb": {
+   "shape": [
+    128000,
+    1024
+   ],
+   "arms": {
+    "M8": {
+     "rel_error": 0.9229,
+     "seconds": 360.4,
+     "params": 4194304,
+     "bytes": 18825216,
+     "dense_bytes": 524288000,
+     "ratio": 27.85
+    },
+    "M16": {
+     "rel_error": 0.8659,
+     "seconds": 609.2,
+     "params": 4194304,
+     "bytes": 20873216,
+     "dense_bytes": 524288000,
+     "ratio": 25.12
+    },
+    "M32": {
+     "rel_error": 0.7659,
+     "seconds": 1037.5,
+     "params": 4194304,
+     "bytes": 24969216,
+     "dense_bytes": 524288000,
+     "ratio": 21.0
+    }
+   }
+  },
+  "head": {
+   "shape": [
+    128000,
+    1024
+   ],
+   "arms": {
+    "M8": {
+     "rel_error": 0.6682,
+     "seconds": 268.1,
+     "params": 4194304,
+     "bytes": 18825216,
+     "dense_bytes": 524288000,
+     "ratio": 27.85
+    },
+    "M16": {
+     "rel_error": 0.6309,
+     "seconds": 475.0,
+     "params": 4194304,
+     "bytes": 20873216,
+     "dense_bytes": 524288000,
+     "ratio": 25.12
+    },
+    "M32": {
+     "rel_error": 0.5604,
+     "seconds": 909.4,
+     "params": 4194304,
+     "bytes": 24969216,
+     "dense_bytes": 524288000,
+     "ratio": 21.0
+    }
+   }
+  }
+ }
+}

@@ -5,6 +5,7 @@
 With ``CB_TALK_CAP=1`` (``talk_cap``): the cap follows the sheet (64 tokens, 160 for an explanation); a draft that
 reached it is cut back to its last full sentence, or dropped; with none left, one more draw at the larger cap. With
 ``CB_TALK_EARLY=1`` too: ``passes`` goes to the seat, which ends the batch once two drafts that ended pass it.
+In order 0118's direct mode (``talk_mode``): every draft at most 32 tokens, cut to its first sentence.
 
 Wired: WIRED (``cubbyllm/speech/chat.py``).
 """
@@ -48,6 +49,10 @@ def cut(pairs: list) -> list:
 def draw(chat, prompt: str, draws: int, system, ctx: dict, temp: float, steered: bool, user_text: str,
          passes=None) -> list:
     """[(draft, reached its cap)]; ``chat.last_draws`` notes the cap and whether the larger one was drawn."""
+    from . import talk_mode                              # order 0118, direct: one sentence, at most 32 tokens decoded
+    if talk_mode.now() == talk_mode.DIRECT:
+        chat.last_draws = {"cap": talk_mode.CAP, "larger": None, "mode": talk_mode.DIRECT}
+        return talk_mode.one_sentence(_draw(chat, prompt, draws, system, ctx, temp, steered, talk_mode.CAP, {}))
     if not talk_cap.on():
         return _draw(chat, prompt, draws, system, ctx, temp, steered, chat.max_new_tokens, {})
     cap = talk_cap.cap_for(user_text)

@@ -23,12 +23,12 @@ from cubbyllm.speech.rule_book import RuleBook
 
 __wiring__ = "WIRED"
 
-CONVERSATION = ("history", "_seen_vocab", "last_choice", "last_rejection")
+CONVERSATION = ("history", "_seen_vocab", "last_choice", "last_rejection", "talk_mode")   # talk_mode: order 0118
 MOOD = ("chem", "afferent", "state", "signals")
 
 
 def fresh() -> dict:
-    return {"history": [], "_seen_vocab": set(), "last_choice": {}, "last_rejection": None}
+    return {"history": [], "_seen_vocab": set(), "last_choice": {}, "last_rejection": None, "talk_mode": None}
 
 
 class Session:

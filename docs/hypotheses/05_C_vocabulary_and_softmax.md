@@ -156,3 +156,12 @@ at F=3 needs 100/slot (over capacity) and F≥4 is hopeless; single-token factor
 D≥121k (F=4). Chained F=2 hops (H-B4) remain the escape hatch if factored identities are ever wanted. The real
 large-vocab pressure is the flat codebook's memory + O(V·D) compute — i.e., H-C3's problem, not binding-algebra
 capacity. `validation/exp_c7_capacity.py`.
+
+**H-C8 — Added and closed 2026-12-10. The trained base's embedding and head can be kept as product-quantized
+codes (k-means per slice, K 4,096, M 8 to 32), with no training, within 0.03 of its held-out mix.** Status:
+**FALSIFIED** (order 0116; the kill line hit). Both matrices at M = 32 read 15.5218 against the dense 2.2263 (the
+A100's 2.2265 reproduced at home); the embedding alone 10.8762, the head alone 6.6004; the rows' error is 0.77 of
+the embedding's norm and 0.56 of the head's at M = 32. The head as codes is 1.45 to 1.55 times faster on the card
+at batch 1 and slower at batch 32 (the gather dominates). Nick, 2026-12-10: "lets not compress": no fine-tune
+of the centroids; the vocabulary stays dense. The archive's hashed codes (GNSC) were not tried: their hash
+collides (`id % 4096`).

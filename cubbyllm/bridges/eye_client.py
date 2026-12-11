@@ -62,15 +62,25 @@ def commit() -> str | None:
 
 def run(path: str, *, subsample: int = 0, max_frames: int = 0, cap_frames: int = 6000, seed: int = 42,
         taste: str | None = None, save: bool = False, timeout: float = TIMEOUT_S, threads: int = 6,
-        frames: bool = False) -> dict:
+        frames: bool = False, features: str | None = None) -> dict:
     """CubeMind's analyzer on `path` -> its result (`eye_runner.watch`'s dict, `ok` True) or `ok` False with the
     error. `taste` is a file prefix for CubeMind's taste; `save` writes it back after the watch. `frames` (order 0110)
-    also returns each read frame's signal."""
+    also returns each read frame's signal. `features` (order 0125, `cubbyllm.eye.features.tag()`): the read frames
+    are encoded first, in a process of their own, and the analyzer reads their features (the result's ``encoder``
+    says what that cost); None: as before."""
     home, py = checkout(), python()
     if home is None or py is None:
         return {"ok": False, "error": NOT_CONNECTED}
     if not Path(path).is_file():
         return {"ok": False, "error": "could not watch: no such file"}
+    fed = None
+    if features:
+        from ..eye import features as eye_features
+        fed = eye_features.run(str(path), subsample=subsample, max_frames=max_frames, cap_frames=cap_frames,
+                               timeout=timeout, threads=threads)
+        if not fed.get("ok"):
+            return {"ok": False, "error": f"could not watch: {fed.get('error') or 'features'}"}
+        subsample, max_frames = fed["subsample"], fed["max_frames"]
     env = dict(os.environ, PYTHONPATH=str(home), OMP_NUM_THREADS=str(threads), OPENBLAS_NUM_THREADS=str(threads),
                MKL_NUM_THREADS=str(threads), PYTHONIOENCODING="utf-8")
     fd, out = tempfile.mkstemp(suffix=".json", prefix="eye_")
@@ -81,6 +91,8 @@ def run(path: str, *, subsample: int = 0, max_frames: int = 0, cap_frames: int =
         cmd += ["--taste", str(taste)] + (["--save"] if save else [])
     if frames:
         cmd.append("--frames")
+    if fed:
+        cmd += ["--features", fed["features"]]
     try:
         proc = subprocess.run(cmd, cwd=str(home), env=env, capture_output=True, text=True, timeout=timeout)
         try:
@@ -92,16 +104,19 @@ def run(path: str, *, subsample: int = 0, max_frames: int = 0, cap_frames: int =
             return {"ok": False, "error": f"could not watch: {tail[0][:200]}"}
         if not got.get("ok"):
             got["error"] = f"could not watch: {got.get('error') or 'unknown'}"
+        elif fed:
+            got["encoder"] = {k: v for k, v in fed.items() if k not in ("ok", "features")}
         return got
     except subprocess.TimeoutExpired:
         return {"ok": False, "error": f"could not watch: over the time limit ({timeout:.0f} s)"}
     except OSError as e:
         return {"ok": False, "error": f"could not watch: {e}"[:200]}
     finally:
-        try:
-            os.unlink(out)
-        except OSError:
-            pass
+        for tmp in [out] + ([fed["features"]] if fed else []):
+            try:
+                os.unlink(tmp)
+            except OSError:
+                pass
 
 
 if __name__ == "__main__":                                # python -m cubbyllm.bridges.eye_client <video>: one raw run

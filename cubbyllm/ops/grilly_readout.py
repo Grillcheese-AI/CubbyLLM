@@ -11,13 +11,14 @@ so the same code runs on grilly2 (``import grilly``, the default) or on torch (`
 - ``logreg``: multinomial logistic regression, full-batch gradient descent with weight decay; ``fit`` keeps the
   weights at each step listed in ``checkpoints`` so one run can be read at several lengths.
 
-Wired: STANDALONE (order 0112's read, ``validation/exp_0112_tone.py``). Only ``cubbyllm/ops/`` imports grilly.
+Wired: WIRED behind ``CB_TONE_READ=1`` (order 0113: ``affect/tone_read.py`` scores with ``from_weights``); order
+0112's read (``validation/exp_0112_tone.py``) fits with it. Only ``cubbyllm/ops/`` imports grilly.
 """
 from __future__ import annotations
 
 import numpy as np
 
-__wiring__ = "STANDALONE"
+__wiring__ = "WIRED"
 METHODS = ("mean", "ear", "logreg")
 
 
@@ -79,6 +80,17 @@ class Readout:
             if s in checkpoints:
                 self.kept[s] = (W, b)
         self.W, self.b = self.kept.get(self.steps, (W, b)) if self.steps in checkpoints else (W, b)
+
+    @classmethod
+    def from_weights(cls, W: np.ndarray, b: np.ndarray, lib=None) -> "Readout":
+        """A fitted readout's weights (``W`` classes x features, ``b``) on the card, to score with (order 0113)."""
+        r = cls("logreg", len(b), lib=lib)
+        r.W, r.b = r._x(W), r._x(b)
+        return r
+
+    def weights(self) -> tuple:
+        """``(W, b)`` as numpy arrays, to keep."""
+        return np.asarray(self.W.numpy(), np.float32), np.asarray(self.b.numpy(), np.float32)
 
     def use(self, step: int) -> "Readout":
         """logreg: read with the weights kept at ``step``."""

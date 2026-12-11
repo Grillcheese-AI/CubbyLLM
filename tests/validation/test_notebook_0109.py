@@ -17,4 +17,4 @@ def test_the_notebook_builds():
         ast.parse(re.sub(r"(?m)^(\s*)!.*$", r"\1pass", s))
     text = "\n".join(src)
     assert "base450m_cont_stable_end.pt" in text
-    assert '\\"entities\\": 0.3' in text and '\\"math\\": 0.05' in text and '"CB_STEPS": "25025"' in text and "grow_mem" not in text
+    assert '\\"entities\\": 0.3' in text and '\\"math\\": 0.0,' in text and '\\"plans\\": 0.05' in text and '"CB_STEPS": "25025"' in text and "grow_mem" not in text

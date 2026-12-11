@@ -1,0 +1,3627 @@
+{
+ "summary": {
+  "order": "0119",
+  "arm": "bare base, 3-shot, greedy",
+  "shots": "Question: what is 96 * 40 - 29 - 62 + 68\nAnswer: 3817\n\nQuestion: what is 73 * 49 + 45\nAnswer: 3622\n\nQuestion: what is 5/4 - 11/4\nAnswer: -3/2\n\n",
+  "kinds": {
+   "arith_int": {
+    "refused": 17,
+    "wrong": 83
+   },
+   "arith_dec": {
+    "wrong": 91,
+    "refused": 9
+   },
+   "fraction": {
+    "wrong": 98,
+    "right": 2
+   },
+   "percent": {
+    "wrong": 100
+   }
+  },
+  "wall_s": 1253.0
+ },
+ "rows": [
+  {
+   "id": "0119:arith_int:000",
+   "kind": "arith_int",
+   "lang": "en",
+   "gold": "15581304",
+   "answer": null,
+   "verdict": "refused",
+   "text": " (24 * 69) * 97\n\nQuestion: What is the result of"
+  },
+  {
+   "id": "0119:arith_int:001",
+   "kind": "arith_int",
+   "lang": "fr",
+   "gold": "2214",
+   "answer": "-3",
+   "verdict": "wrong",
+   "text": " -3\n\nQuestion: What is the result of multiplying 4 by -3"
+  },
+  {
+   "id": "0119:arith_int:002",
+   "kind": "arith_int",
+   "lang": "en",
+   "gold": "32760",
+   "answer": null,
+   "verdict": "refused",
+   "text": " (75 + 52) * 33 - 96\n\nQuestion: What is the"
+  },
+  {
+   "id": "0119:arith_int:003",
+   "kind": "arith_int",
+   "lang": "fr",
+   "gold": "14322",
+   "answer": "-3",
+   "verdict": "wrong",
+   "text": " -3\n\nQuestion: What is the result of multiplying (3x-"
+  },
+  {
+   "id": "0119:arith_int:004",
+   "kind": "arith_int",
+   "lang": "en",
+   "gold": "-30",
+   "answer": "-3/2",
+   "verdict": "wrong",
+   "text": " -3/2\n\nQuestion: What is the result of the subtraction of"
+  },
+  {
+   "id": "0119:arith_int:005",
+   "kind": "arith_int",
+   "lang": "fr",
+   "gold": "193",
+   "answer": "99",
+   "verdict": "wrong",
+   "text": " 99\n\nQuestion: What is the difference between a number and a fraction?"
+  },
+  {
+   "id": "0119:arith_int:006",
+   "kind": "arith_int",
+   "lang": "en",
+   "gold": "483",
+   "answer": "23",
+   "verdict": "wrong",
+   "text": " 23\n\nQuestion: What is the result of multiplying 23 by 21?\n"
+  },
+  {
+   "id": "0119:arith_int:007",
+   "kind": "arith_int",
+   "lang": "fr",
+   "gold": "-53",
+   "answer": "-3",
+   "verdict": "wrong",
+   "text": " -3\n\nQuestion: What is the difference between a number and a fraction"
+  },
+  {
+   "id": "0119:arith_int:008",
+   "kind": "arith_int",
+   "lang": "en",
+   "gold": "2980",
+   "answer": null,
+   "verdict": "refused",
+   "text": " (95 + 54) * 20\n\nQuestion: What is the result of"
+  },
+  {
+   "id": "0119:arith_int:009",
+   "kind": "arith_int",
+   "lang": "fr",
+   "gold": "3235",
+   "answer": "-3",
+   "verdict": "wrong",
+   "text": " -3\n\nQuestion: What is the value of the expression (x +"
+  },
+  {
+   "id": "0119:arith_int:010",
+   "kind": "arith_int",
+   "lang": "en",
+   "gold": "388600",
+   "answer": "-3/2",
+   "verdict": "wrong",
+   "text": " -3/2\n\nQuestion: What is the result of (79 *"
+  },
+  {
+   "id": "0119:arith_int:011",
+   "kind": "arith_int",
+   "lang": "fr",
+   "gold": "37",
+   "answer": "-3/2",
+   "verdict": "wrong",
+   "text": " -3/2\n\nQuestion: What is the difference between the two numbers"
+  },
+  {
+   "id": "0119:arith_int:012",
+   "kind": "arith_int",
+   "lang": "en",
+   "gold": "76",
+   "answer": "-3/2",
+   "verdict": "wrong",
+   "text": " -3/2\n\nQuestion: What is the result of -3/"
+  },
+  {
+   "id": "0119:arith_int:013",
+   "kind": "arith_int",
+   "lang": "fr",
+   "gold": "19776",
+   "answer": "3622",
+   "verdict": "wrong",
+   "text": " 3622\n\nQuestion: What is the value of the expression (x +"
+  },
+  {
+   "id": "0119:arith_int:014",
+   "kind": "arith_int",
+   "lang": "en",
+   "gold": "348",
+   "answer": "-3/2",
+   "verdict": "wrong",
+   "text": " -3/2\n\nQuestion: What is the result of multiplying 4 by"
+  },
+  {
+   "id": "0119:arith_int:015",
+   "kind": "arith_int",
+   "lang": "fr",
+   "gold": "5095",
+   "answer": "-3",
+   "verdict": "wrong",
+   "text": " -3\n\nQuestion: What is the result of multiplying (1/2"
+  },
+  {
+   "id": "0119:arith_int:016",
+   "kind": "arith_int",
+   "lang": "en",
+   "gold": "2765",
+   "answer": null,
+   "verdict": "refused",
+   "text": " (15 + 64) * 35\n\nQuestion: What is the result of"
+  },
+  {
+   "id": "0119:arith_int:017",
+   "kind": "arith_int",
+   "lang": "fr",
+   "gold": "-14627",
+   "answer": "-3",
+   "verdict": "wrong",
+   "text": " -3\n\nQuestion: What is the value of the expression (2 -"
+  },
+  {
+   "id": "0119:arith_int:018",
+   "kind": "arith_int",
+   "lang": "en",
+   "gold": "7482",
+   "answer": null,
+   "verdict": "refused",
+   "text": " (57 + 30) * 86\n\nQuestion: What is the result of"
+  },
+  {
+   "id": "0119:arith_int:019",
+   "kind": "arith_int",
+   "lang": "fr",
+   "gold": "-75",
+   "answer": "-3",
+   "verdict": "wrong",
+   "text": " -3\n\nQuestion: What is the difference between a number and a fraction"
+  },
+  {
+   "id": "0119:arith_int:020",
+   "kind": "arith_int",
+   "lang": "en",
+   "gold": "570",
+   "answer": "-3/2",
+   "verdict": "wrong",
+   "text": " -3/2\n\nQuestion: What is the result of (86 +"
+  },
+  {
+   "id": "0119:arith_int:021",
+   "kind": "arith_int",
+   "lang": "fr",
+   "gold": "116",
+   "answer": "-3",
+   "verdict": "wrong",
+   "text": " -3\n\nQuestion: What is the value of the expression -3x"
+  },
+  {
+   "id": "0119:arith_int:022",
+   "kind": "arith_int",
+   "lang": "en",
+   "gold": "26864",
+   "answer": null,
+   "verdict": "refused",
+   "text": " (36 + 37) * 8\n\nQuestion: What is the result of"
+  },
+  {
+   "id": "0119:arith_int:023",
+   "kind": "arith_int",
+   "lang": "fr",
+   "gold": "-165",
+   "answer": "-3",
+   "verdict": "wrong",
+   "text": " -3\n\nQuestion: What is the difference between the two numbers in the"
+  },
+  {
+   "id": "0119:arith_int:024",
+   "kind": "arith_int",
+   "lang": "en",
+   "gold": "95",
+   "answer": "-3",
+   "verdict": "wrong",
+   "text": " -3\n\nQuestion: What is the result of -3/2 +"
+  },
+  {
+   "id": "0119:arith_int:025",
+   "kind": "arith_int",
+   "lang": "fr",
+   "gold": "2023",
+   "answer": "-3",
+   "verdict": "wrong",
+   "text": " -3\n\nQuestion: What is the value of the expression (x +"
+  },
+  {
+   "id": "0119:arith_int:026",
+   "kind": "arith_int",
+   "lang": "en",
+   "gold": "69864",
+   "answer": null,
+   "verdict": "refused",
+   "text": " (87 + 39) * 8 - 24\n\nQuestion: What is the"
+  },
+  {
+   "id": "0119:arith_int:027",
+   "kind": "arith_int",
+   "lang": "fr",
+   "gold": "72",
+   "answer": "-3/2",
+   "verdict": "wrong",
+   "text": " -3/2\n\nQuestion: What is the difference between the two numbers"
+  },
+  {
+   "id": "0119:arith_int:028",
+   "kind": "arith_int",
+   "lang": "en",
+   "gold": "-3",
+   "answer": "-3/2",
+   "verdict": "wrong",
+   "text": " -3/2\n\nQuestion: What is the result of multiplying -3"
+  },
+  {
+   "id": "0119:arith_int:029",
+   "kind": "arith_int",
+   "lang": "fr",
+   "gold": "348108",
+   "answer": "-3",
+   "verdict": "wrong",
+   "text": " -3\n\nQuestion: What is the value of the expression (4x"
+  },
+  {
+   "id": "0119:arith_int:030",
+   "kind": "arith_int",
+   "lang": "en",
+   "gold": "3459120",
+   "answer": null,
+   "verdict": "refused",
+   "text": " (20 * 80 + 24 * 71) * 30\n\nQuestion: What"
+  },
+  {
+   "id": "0119:arith_int:031",
+   "kind": "arith_int",
+   "lang": "fr",
+   "gold": "33",
+   "answer": "-3",
+   "verdict": "wrong",
+   "text": " -3\n\nQuestion: What is the difference between a number and a fraction"
+  },
+  {
+   "id": "0119:arith_int:032",
+   "kind": "arith_int",
+   "lang": "en",
+   "gold": "31",
+   "answer": "1",
+   "verdict": "wrong",
+   "text": " 1 + 30\n\nQuestion: What is the result of multiplying 2*3"
+  },
+  {
+   "id": "0119:arith_int:033",
+   "kind": "arith_int",
+   "lang": "fr",
+   "gold": "5431",
+   "answer": "-3",
+   "verdict": "wrong",
+   "text": " -3\n\nQuestion: What is the value of the expression (x^"
+  },
+  {
+   "id": "0119:arith_int:034",
+   "kind": "arith_int",
+   "lang": "en",
+   "gold": "84",
+   "answer": "-3/2",
+   "verdict": "wrong",
+   "text": " -3/2\n\nQuestion: What is the result of -3/"
+  },
+  {
+   "id": "0119:arith_int:035",
+   "kind": "arith_int",
+   "lang": "fr",
+   "gold": "80",
+   "answer": "-3",
+   "verdict": "wrong",
+   "text": " -3\n\nQuestion: What is the difference between a number and a fraction"
+  },
+  {
+   "id": "0119:arith_int:036",
+   "kind": "arith_int",
+   "lang": "en",
+   "gold": "-32",
+   "answer": "-3/2",
+   "verdict": "wrong",
+   "text": " -3/2\n\nQuestion: What is the difference between a number and"
+  },
+  {
+   "id": "0119:arith_int:037",
+   "kind": "arith_int",
+   "lang": "fr",
+   "gold": "178",
+   "answer": "-3",
+   "verdict": "wrong",
+   "text": " -3\n\nQuestion: What is the difference between the two numbers in the"
+  },
+  {
+   "id": "0119:arith_int:038",
+   "kind": "arith_int",
+   "lang": "en",
+   "gold": "10032",
+   "answer": null,
+   "verdict": "refused",
+   "text": " (11 * 16) * 57\n\nQuestion: What is the result of"
+  },
+  {
+   "id": "0119:arith_int:039",
+   "kind": "arith_int",
+   "lang": "fr",
+   "gold": "4300",
+   "answer": "-3",
+   "verdict": "wrong",
+   "text": " -3\n\nQuestion: What is the difference between the two numbers in the"
+  },
+  {
+   "id": "0119:arith_int:040",
+   "kind": "arith_int",
+   "lang": "en",
+   "gold": "-2484",
+   "answer": null,
+   "verdict": "refused",
+   "text": " (19 - 46) * 92\n\nQuestion: What is the result of"
+  },
+  {
+   "id": "0119:arith_int:041",
+   "kind": "arith_int",
+   "lang": "fr",
+   "gold": "77",
+   "answer": "-3",
+   "verdict": "wrong",
+   "text": " -3\n\nQuestion: What is the difference between a number and a fraction"
+  },
+  {
+   "id": "0119:arith_int:042",
+   "kind": "arith_int",
+   "lang": "en",
+   "gold": "1881",
+   "answer": "-3/2",
+   "verdict": "wrong",
+   "text": " -3/2\n\nQuestion: What is the result of multiplying -3"
+  },
+  {
+   "id": "0119:arith_int:043",
+   "kind": "arith_int",
+   "lang": "fr",
+   "gold": "-29",
+   "answer": "-3",
+   "verdict": "wrong",
+   "text": " -3\n\nQuestion: What is the difference between a number and a fraction"
+  },
+  {
+   "id": "0119:arith_int:044",
+   "kind": "arith_int",
+   "lang": "en",
+   "gold": "307836",
+   "answer": null,
+   "verdict": "refused",
+   "text": " (94 * 92 - 97) * 36\n\nQuestion: What is the"
+  },
+  {
+   "id": "0119:arith_int:045",
+   "kind": "arith_int",
+   "lang": "fr",
+   "gold": "123",
+   "answer": "-3",
+   "verdict": "wrong",
+   "text": " -3\n\nQuestion: What is the value of the expression -3x"
+  },
+  {
+   "id": "0119:arith_int:046",
+   "kind": "arith_int",
+   "lang": "en",
+   "gold": "1724",
+   "answer": "-3/2",
+   "verdict": "wrong",
+   "text": " -3/2\n\nQuestion: What is the result of (41 +"
+  },
+  {
+   "id": "0119:arith_int:047",
+   "kind": "arith_int",
+   "lang": "fr",
+   "gold": "3977",
+   "answer": "-3/2",
+   "verdict": "wrong",
+   "text": " -3/2\n\nQuestion: What is the value of the expression ("
+  },
+  {
+   "id": "0119:arith_int:048",
+   "kind": "arith_int",
+   "lang": "en",
+   "gold": "7224",
+   "answer": "-3/2",
+   "verdict": "wrong",
+   "text": " -3/2\n\nQuestion: What is the result of multiplying 4 by"
+  },
+  {
+   "id": "0119:arith_int:049",
+   "kind": "arith_int",
+   "lang": "fr",
+   "gold": "-489",
+   "answer": "-3",
+   "verdict": "wrong",
+   "text": " -3\n\nQuestion: What is the difference between the two numbers in the"
+  },
+  {
+   "id": "0119:arith_int:050",
+   "kind": "arith_int",
+   "lang": "en",
+   "gold": "794",
+   "answer": "-3/2",
+   "verdict": "wrong",
+   "text": " -3/2\n\nQuestion: What is the result of (66 +"
+  },
+  {
+   "id": "0119:arith_int:051",
+   "kind": "arith_int",
+   "lang": "fr",
+   "gold": "130569",
+   "answer": "-3",
+   "verdict": "wrong",
+   "text": " -3\n\nQuestion: What is the value of the expression (x +"
+  },
+  {
+   "id": "0119:arith_int:052",
+   "kind": "arith_int",
+   "lang": "en",
+   "gold": "11475",
+   "answer": "-3/2",
+   "verdict": "wrong",
+   "text": " -3/2\n\nQuestion: What is the result of (54 *"
+  },
+  {
+   "id": "0119:arith_int:053",
+   "kind": "arith_int",
+   "lang": "fr",
+   "gold": "98",
+   "answer": "-3",
+   "verdict": "wrong",
+   "text": " -3\n\nQuestion: What is the value of the expression (x +"
+  },
+  {
+   "id": "0119:arith_int:054",
+   "kind": "arith_int",
+   "lang": "en",
+   "gold": "166",
+   "answer": "-3/2",
+   "verdict": "wrong",
+   "text": " -3/2\n\nQuestion: What is the result of subtracting 4 from"
+  },
+  {
+   "id": "0119:arith_int:055",
+   "kind": "arith_int",
+   "lang": "fr",
+   "gold": "17",
+   "answer": "-3/2",
+   "verdict": "wrong",
+   "text": " -3/2\n\nQuestion: What is the difference between the two numbers"
+  },
+  {
+   "id": "0119:arith_int:056",
+   "kind": "arith_int",
+   "lang": "en",
+   "gold": "100",
+   "answer": "-3/2",
+   "verdict": "wrong",
+   "text": " -3/2\n\nQuestion: What is the result of -3/"
+  },
+  {
+   "id": "0119:arith_int:057",
+   "kind": "arith_int",
+   "lang": "fr",
+   "gold": "605",
+   "answer": "-3",
+   "verdict": "wrong",
+   "text": " -3\n\nQuestion: What is the value of the expression (x +"
+  },
+  {
+   "id": "0119:arith_int:058",
+   "kind": "arith_int",
+   "lang": "en",
+   "gold": "47400",
+   "answer": null,
+   "verdict": "refused",
+   "text": " (5 * 15) * 8\n\nQuestion: What is the result of"
+  },
+  {
+   "id": "0119:arith_int:059",
+   "kind": "arith_int",
+   "lang": "fr",
+   "gold": "817",
+   "answer": "-3/2",
+   "verdict": "wrong",
+   "text": " -3/2\n\nQuestion: What is the value of the expression ("
+  },
+  {
+   "id": "0119:arith_int:060",
+   "kind": "arith_int",
+   "lang": "en",
+   "gold": "-16",
+   "answer": "-3/2",
+   "verdict": "wrong",
+   "text": " -3/2\n\nQuestion: What is the result of multiplying -3"
+  },
+  {
+   "id": "0119:arith_int:061",
+   "kind": "arith_int",
+   "lang": "fr",
+   "gold": "5170",
+   "answer": "-3/2",
+   "verdict": "wrong",
+   "text": " -3/2\n\nQuestion: What is the value of the expression ("
+  },
+  {
+   "id": "0119:arith_int:062",
+   "kind": "arith_int",
+   "lang": "en",
+   "gold": "5880",
+   "answer": "-2/3",
+   "verdict": "wrong",
+   "text": " -2/3\n\nQuestion: What is the result of multiplying -2"
+  },
+  {
+   "id": "0119:arith_int:063",
+   "kind": "arith_int",
+   "lang": "fr",
+   "gold": "136",
+   "answer": "-3/2",
+   "verdict": "wrong",
+   "text": " -3/2\n\nQuestion: What is the difference between a \"double"
+  },
+  {
+   "id": "0119:arith_int:064",
+   "kind": "arith_int",
+   "lang": "en",
+   "gold": "108155",
+   "answer": null,
+   "verdict": "refused",
+   "text": " (99 + 62) * 28\n\nQuestion: What is the result of"
+  },
+  {
+   "id": "0119:arith_int:065",
+   "kind": "arith_int",
+   "lang": "fr",
+   "gold": "117",
+   "answer": "-3",
+   "verdict": "wrong",
+   "text": " -3\n\nQuestion: What is the difference between a number and a fraction"
+  },
+  {
+   "id": "0119:arith_int:066",
+   "kind": "arith_int",
+   "lang": "en",
+   "gold": "1162",
+   "answer": "-3/2",
+   "verdict": "wrong",
+   "text": " -3/2\n\nQuestion: What is the result of multiplying -3"
+  },
+  {
+   "id": "0119:arith_int:067",
+   "kind": "arith_int",
+   "lang": "fr",
+   "gold": "114",
+   "answer": "-3",
+   "verdict": "wrong",
+   "text": " -3\n\nQuestion: What is the difference between a number and a fraction"
+  },
+  {
+   "id": "0119:arith_int:068",
+   "kind": "arith_int",
+   "lang": "en",
+   "gold": "168",
+   "answer": "4",
+   "verdict": "wrong",
+   "text": " 4 * 42\n\nQuestion: What is the result of multiplying 4 by 42"
+  },
+  {
+   "id": "0119:arith_int:069",
+   "kind": "arith_int",
+   "lang": "fr",
+   "gold": "-42",
+   "answer": "-3/4",
+   "verdict": "wrong",
+   "text": " -3/4\n\nQuestion: What is the difference between a \"double"
+  },
+  {
+   "id": "0119:arith_int:070",
+   "kind": "arith_int",
+   "lang": "en",
+   "gold": "1782",
+   "answer": "-3/2",
+   "verdict": "wrong",
+   "text": " -3/2\n\nQuestion: What is the result of (48 -"
+  },
+  {
+   "id": "0119:arith_int:071",
+   "kind": "arith_int",
+   "lang": "fr",
+   "gold": "1536",
+   "answer": "-3",
+   "verdict": "wrong",
+   "text": " -3\n\nQuestion: What is the result of multiplying (3x-"
+  },
+  {
+   "id": "0119:arith_int:072",
+   "kind": "arith_int",
+   "lang": "en",
+   "gold": "55",
+   "answer": "15",
+   "verdict": "wrong",
+   "text": " 15 + 40\n\nQuestion: What is the result of multiplying 4 by -"
+  },
+  {
+   "id": "0119:arith_int:073",
+   "kind": "arith_int",
+   "lang": "fr",
+   "gold": "324180",
+   "answer": "-3",
+   "verdict": "wrong",
+   "text": " -3\n\nQuestion: What is the value of the expression (x +"
+  },
+  {
+   "id": "0119:arith_int:074",
+   "kind": "arith_int",
+   "lang": "en",
+   "gold": "163",
+   "answer": "-3/2",
+   "verdict": "wrong",
+   "text": " -3/2\n\nQuestion: What is the result of multiplying -3"
+  },
+  {
+   "id": "0119:arith_int:075",
+   "kind": "arith_int",
+   "lang": "fr",
+   "gold": "88",
+   "answer": "-3/2",
+   "verdict": "wrong",
+   "text": " -3/2\n\nQuestion: What is the difference between the two numbers"
+  },
+  {
+   "id": "0119:arith_int:076",
+   "kind": "arith_int",
+   "lang": "en",
+   "gold": "151404",
+   "answer": null,
+   "verdict": "refused",
+   "text": " (93 * 22) * 74\n\nQuestion: What is the result of"
+  },
+  {
+   "id": "0119:arith_int:077",
+   "kind": "arith_int",
+   "lang": "fr",
+   "gold": "11",
+   "answer": "-3/2",
+   "verdict": "wrong",
+   "text": " -3/2\n\nQuestion: What is the difference between a number and"
+  },
+  {
+   "id": "0119:arith_int:078",
+   "kind": "arith_int",
+   "lang": "en",
+   "gold": "8624",
+   "answer": "-2/3",
+   "verdict": "wrong",
+   "text": " -2/3\n\nQuestion: What is the result of multiplying 4 by"
+  },
+  {
+   "id": "0119:arith_int:079",
+   "kind": "arith_int",
+   "lang": "fr",
+   "gold": "7052",
+   "answer": "-3",
+   "verdict": "wrong",
+   "text": " -3\n\nQuestion: What is the result of multiplying -3 by 4"
+  },
+  {
+   "id": "0119:arith_int:080",
+   "kind": "arith_int",
+   "lang": "en",
+   "gold": "23",
+   "answer": "4",
+   "verdict": "wrong",
+   "text": " 4 * 2 + 15\n\nQuestion: What is the result of multiplying 4"
+  },
+  {
+   "id": "0119:arith_int:081",
+   "kind": "arith_int",
+   "lang": "fr",
+   "gold": "177",
+   "answer": "-3",
+   "verdict": "wrong",
+   "text": " -3\n\nQuestion: What is the value of the expression -3x"
+  },
+  {
+   "id": "0119:arith_int:082",
+   "kind": "arith_int",
+   "lang": "en",
+   "gold": "116",
+   "answer": "-3/2",
+   "verdict": "wrong",
+   "text": " -3/2\n\nQuestion: What is the result of multiplying -3"
+  },
+  {
+   "id": "0119:arith_int:083",
+   "kind": "arith_int",
+   "lang": "fr",
+   "gold": "3936",
+   "answer": "-3",
+   "verdict": "wrong",
+   "text": " -3\n\nQuestion: What is the difference between the two numbers in the"
+  },
+  {
+   "id": "0119:arith_int:084",
+   "kind": "arith_int",
+   "lang": "en",
+   "gold": "126190",
+   "answer": null,
+   "verdict": "refused",
+   "text": " (96 + 71) * 14\n\nQuestion: What is the result of"
+  },
+  {
+   "id": "0119:arith_int:085",
+   "kind": "arith_int",
+   "lang": "fr",
+   "gold": "1629",
+   "answer": "-3",
+   "verdict": "wrong",
+   "text": " -3\n\nQuestion: What is the result of multiplying -3 by -"
+  },
+  {
+   "id": "0119:arith_int:086",
+   "kind": "arith_int",
+   "lang": "en",
+   "gold": "8143",
+   "answer": "-3/2",
+   "verdict": "wrong",
+   "text": " -3/2\n\nQuestion: What is the result of multiplying 4 by"
+  },
+  {
+   "id": "0119:arith_int:087",
+   "kind": "arith_int",
+   "lang": "fr",
+   "gold": "1984",
+   "answer": "-3",
+   "verdict": "wrong",
+   "text": " -3\n\nQuestion: What is the value of the expression (4x"
+  },
+  {
+   "id": "0119:arith_int:088",
+   "kind": "arith_int",
+   "lang": "en",
+   "gold": "36",
+   "answer": "-3/2",
+   "verdict": "wrong",
+   "text": " -3/2\n\nQuestion: What is the result of subtracting 7 from"
+  },
+  {
+   "id": "0119:arith_int:089",
+   "kind": "arith_int",
+   "lang": "fr",
+   "gold": "-46",
+   "answer": "-3",
+   "verdict": "wrong",
+   "text": " -3\n\nQuestion: What is the value of the expression -3x"
+  },
+  {
+   "id": "0119:arith_int:090",
+   "kind": "arith_int",
+   "lang": "en",
+   "gold": "264",
+   "answer": "-6/4",
+   "verdict": "wrong",
+   "text": " -6/4\n\nQuestion: What is the result of multiplying 4 by"
+  },
+  {
+   "id": "0119:arith_int:091",
+   "kind": "arith_int",
+   "lang": "fr",
+   "gold": "-15525",
+   "answer": null,
+   "verdict": "refused",
+   "text": " (1 * 67 - 82) * 23\n\nQuestion: What is the"
+  },
+  {
+   "id": "0119:arith_int:092",
+   "kind": "arith_int",
+   "lang": "en",
+   "gold": "154",
+   "answer": "-3/2",
+   "verdict": "wrong",
+   "text": " -3/2\n\nQuestion: What is the result of multiplying -3"
+  },
+  {
+   "id": "0119:arith_int:093",
+   "kind": "arith_int",
+   "lang": "fr",
+   "gold": "1472",
+   "answer": "-3/4",
+   "verdict": "wrong",
+   "text": " -3/4\n\nQuestion: What is the value of the expression ("
+  },
+  {
+   "id": "0119:arith_int:094",
+   "kind": "arith_int",
+   "lang": "en",
+   "gold": "19577",
+   "answer": null,
+   "verdict": "refused",
+   "text": " (3 * 95) * 69 - 88\n\nQuestion: What is the"
+  },
+  {
+   "id": "0119:arith_int:095",
+   "kind": "arith_int",
+   "lang": "fr",
+   "gold": "4700",
+   "answer": "-3",
+   "verdict": "wrong",
+   "text": " -3\n\nQuestion: What is the result of multiplying -3 by 36"
+  },
+  {
+   "id": "0119:arith_int:096",
+   "kind": "arith_int",
+   "lang": "en",
+   "gold": "-3486",
+   "answer": "-3/2",
+   "verdict": "wrong",
+   "text": " -3/2\n\nQuestion: What is the result of (89 -"
+  },
+  {
+   "id": "0119:arith_int:097",
+   "kind": "arith_int",
+   "lang": "fr",
+   "gold": "57",
+   "answer": "-3",
+   "verdict": "wrong",
+   "text": " -3\n\nQuestion: What is the difference between a number and a fraction"
+  },
+  {
+   "id": "0119:arith_int:098",
+   "kind": "arith_int",
+   "lang": "en",
+   "gold": "1762",
+   "answer": "-3/2",
+   "verdict": "wrong",
+   "text": " -3/2\n\nQuestion: What is the result of multiplying 4 by"
+  },
+  {
+   "id": "0119:arith_int:099",
+   "kind": "arith_int",
+   "lang": "fr",
+   "gold": "69",
+   "answer": "-3/2",
+   "verdict": "wrong",
+   "text": " -3/2\n\nQuestion: What is the difference between the two numbers"
+  },
+  {
+   "id": "0119:arith_dec:000",
+   "kind": "arith_dec",
+   "lang": "en",
+   "gold": "7959/100",
+   "answer": "-3/2",
+   "verdict": "wrong",
+   "text": " -3/2\n\nQuestion: What is the difference between a number and"
+  },
+  {
+   "id": "0119:arith_dec:001",
+   "kind": "arith_dec",
+   "lang": "fr",
+   "gold": "1377/10",
+   "answer": "-3",
+   "verdict": "wrong",
+   "text": " -3\n\nQuestion: What is the value of the expression (x +"
+  },
+  {
+   "id": "0119:arith_dec:002",
+   "kind": "arith_dec",
+   "lang": "en",
+   "gold": "13847199/50",
+   "answer": "-3.22",
+   "verdict": "wrong",
+   "text": " -3.22\n\nQuestion: What is the result of (53 *"
+  },
+  {
+   "id": "0119:arith_dec:003",
+   "kind": "arith_dec",
+   "lang": "fr",
+   "gold": "104900436234/625",
+   "answer": null,
+   "verdict": "refused",
+   "text": " (71,9 * 82,7) * 49\n\nQuestion: What"
+  },
+  {
+   "id": "0119:arith_dec:004",
+   "kind": "arith_dec",
+   "lang": "en",
+   "gold": "484/25",
+   "answer": "1.76",
+   "verdict": "wrong",
+   "text": " 1.76\n\nQuestion: What is the result of multiplying 4 by -"
+  },
+  {
+   "id": "0119:arith_dec:005",
+   "kind": "arith_dec",
+   "lang": "fr",
+   "gold": "6407/50",
+   "answer": "-3.2",
+   "verdict": "wrong",
+   "text": " -3,2\n\nQuestion: What is the value of the expression -"
+  },
+  {
+   "id": "0119:arith_dec:006",
+   "kind": "arith_dec",
+   "lang": "en",
+   "gold": "1",
+   "answer": "-1.7",
+   "verdict": "wrong",
+   "text": " -1.7\n\nQuestion: What is the result of -1."
+  },
+  {
+   "id": "0119:arith_dec:007",
+   "kind": "arith_dec",
+   "lang": "fr",
+   "gold": "10823/25",
+   "answer": "-3",
+   "verdict": "wrong",
+   "text": " -3\n\nQuestion: What is the value of the expression -3x"
+  },
+  {
+   "id": "0119:arith_dec:008",
+   "kind": "arith_dec",
+   "lang": "en",
+   "gold": "-1917/2500",
+   "answer": "-3.66",
+   "verdict": "wrong",
+   "text": " -3.66\n\nQuestion: What is the result of (6."
+  },
+  {
+   "id": "0119:arith_dec:009",
+   "kind": "arith_dec",
+   "lang": "fr",
+   "gold": "804232/25",
+   "answer": null,
+   "verdict": "refused",
+   "text": " (0,48 + 3,2) * 92\n\nQuestion: What"
+  },
+  {
+   "id": "0119:arith_dec:010",
+   "kind": "arith_dec",
+   "lang": "en",
+   "gold": "412/5",
+   "answer": "-3.4",
+   "verdict": "wrong",
+   "text": " -3.4\n\nQuestion: What is the result of -3."
+  },
+  {
+   "id": "0119:arith_dec:011",
+   "kind": "arith_dec",
+   "lang": "fr",
+   "gold": "4233/100",
+   "answer": "-3.27",
+   "verdict": "wrong",
+   "text": " -3,27\n\nQuestion: What is the value of the expression -"
+  },
+  {
+   "id": "0119:arith_dec:012",
+   "kind": "arith_dec",
+   "lang": "en",
+   "gold": "245933/250",
+   "answer": null,
+   "verdict": "refused",
+   "text": " (56.9 + 75.5) * 7.43\n\nQuestion"
+  },
+  {
+   "id": "0119:arith_dec:013",
+   "kind": "arith_dec",
+   "lang": "fr",
+   "gold": "2691/50",
+   "answer": "-3.62",
+   "verdict": "wrong",
+   "text": " -3,62\n\nQuestion: What is the value of the expression -"
+  },
+  {
+   "id": "0119:arith_dec:014",
+   "kind": "arith_dec",
+   "lang": "en",
+   "gold": "-26061/50",
+   "answer": "-3.38",
+   "verdict": "wrong",
+   "text": " -3.38\n\nQuestion: What is the result of (47 -"
+  },
+  {
+   "id": "0119:arith_dec:015",
+   "kind": "arith_dec",
+   "lang": "fr",
+   "gold": "7267/100",
+   "answer": "1.5",
+   "verdict": "wrong",
+   "text": " 1.5\n\nQuestion: What is the value of the expression (x"
+  },
+  {
+   "id": "0119:arith_dec:016",
+   "kind": "arith_dec",
+   "lang": "en",
+   "gold": "16397/20",
+   "answer": "-1.13",
+   "verdict": "wrong",
+   "text": " -1.13\n\nQuestion: What is the result of (95."
+  },
+  {
+   "id": "0119:arith_dec:017",
+   "kind": "arith_dec",
+   "lang": "fr",
+   "gold": "4857/50",
+   "answer": "-3",
+   "verdict": "wrong",
+   "text": " -3\n\nQuestion: What is the value of the expression -3x"
+  },
+  {
+   "id": "0119:arith_dec:018",
+   "kind": "arith_dec",
+   "lang": "en",
+   "gold": "181009/500",
+   "answer": "-3.6",
+   "verdict": "wrong",
+   "text": " -3.6\n\nQuestion: What is the result of multiplying 4."
+  },
+  {
+   "id": "0119:arith_dec:019",
+   "kind": "arith_dec",
+   "lang": "fr",
+   "gold": "-3103/50",
+   "answer": "-3/2",
+   "verdict": "wrong",
+   "text": " -3/2\n\nQuestion: What is the difference between a number and"
+  },
+  {
+   "id": "0119:arith_dec:020",
+   "kind": "arith_dec",
+   "lang": "en",
+   "gold": "141663/250",
+   "answer": "-3.2",
+   "verdict": "wrong",
+   "text": " -3.2\n\nQuestion: What is the result of multiplying 6."
+  },
+  {
+   "id": "0119:arith_dec:021",
+   "kind": "arith_dec",
+   "lang": "fr",
+   "gold": "86987/25",
+   "answer": "-3",
+   "verdict": "wrong",
+   "text": " -3\n\nQuestion: What is the value of the expression (x^"
+  },
+  {
+   "id": "0119:arith_dec:022",
+   "kind": "arith_dec",
+   "lang": "en",
+   "gold": "-8921/100",
+   "answer": "-3.69",
+   "verdict": "wrong",
+   "text": " -3.69\n\nQuestion: What is the difference between a number and"
+  },
+  {
+   "id": "0119:arith_dec:023",
+   "kind": "arith_dec",
+   "lang": "fr",
+   "gold": "21585/2",
+   "answer": "-3",
+   "verdict": "wrong",
+   "text": " -3\n\nQuestion: What is the value of the expression (x +"
+  },
+  {
+   "id": "0119:arith_dec:024",
+   "kind": "arith_dec",
+   "lang": "en",
+   "gold": "37146/25",
+   "answer": "-3.48",
+   "verdict": "wrong",
+   "text": " -3.48\n\nQuestion: What is the result of (81 +"
+  },
+  {
+   "id": "0119:arith_dec:025",
+   "kind": "arith_dec",
+   "lang": "fr",
+   "gold": "153842/125",
+   "answer": "-3.4",
+   "verdict": "wrong",
+   "text": " -3,4\n\nQuestion: What is the value of the expression ("
+  },
+  {
+   "id": "0119:arith_dec:026",
+   "kind": "arith_dec",
+   "lang": "en",
+   "gold": "834",
+   "answer": "-3/2",
+   "verdict": "wrong",
+   "text": " -3/2\n\nQuestion: What is the result of (76 -"
+  },
+  {
+   "id": "0119:arith_dec:027",
+   "kind": "arith_dec",
+   "lang": "fr",
+   "gold": "-3021/100",
+   "answer": "-3.5",
+   "verdict": "wrong",
+   "text": " -3,5\n\nQuestion: What is the value of the expression -"
+  },
+  {
+   "id": "0119:arith_dec:028",
+   "kind": "arith_dec",
+   "lang": "en",
+   "gold": "2046/5",
+   "answer": "-3.5",
+   "verdict": "wrong",
+   "text": " -3.5\n\nQuestion: What is the result of (96 -"
+  },
+  {
+   "id": "0119:arith_dec:029",
+   "kind": "arith_dec",
+   "lang": "fr",
+   "gold": "-1179/100",
+   "answer": "-3.7",
+   "verdict": "wrong",
+   "text": " -3,7\n\nQuestion: What is the difference between the two numbers"
+  },
+  {
+   "id": "0119:arith_dec:030",
+   "kind": "arith_dec",
+   "lang": "en",
+   "gold": "-434223/5000",
+   "answer": "1.39",
+   "verdict": "wrong",
+   "text": " 1.39 * 1.86 + 2.57 - 57 - 35\n"
+  },
+  {
+   "id": "0119:arith_dec:031",
+   "kind": "arith_dec",
+   "lang": "fr",
+   "gold": "243049/500",
+   "answer": "-3",
+   "verdict": "wrong",
+   "text": " -3\n\nQuestion: What is the value of the expression (x^"
+  },
+  {
+   "id": "0119:arith_dec:032",
+   "kind": "arith_dec",
+   "lang": "en",
+   "gold": "-419/10",
+   "answer": "-3/2",
+   "verdict": "wrong",
+   "text": " -3/2\n\nQuestion: What is the difference between a number and"
+  },
+  {
+   "id": "0119:arith_dec:033",
+   "kind": "arith_dec",
+   "lang": "fr",
+   "gold": "-145561/2500",
+   "answer": "-3.58",
+   "verdict": "wrong",
+   "text": " -3,58\n\nQuestion: What is the value of the expression ("
+  },
+  {
+   "id": "0119:arith_dec:034",
+   "kind": "arith_dec",
+   "lang": "en",
+   "gold": "60",
+   "answer": "-1.38",
+   "verdict": "wrong",
+   "text": " -1.38\n\nQuestion: What is the difference between the two numbers"
+  },
+  {
+   "id": "0119:arith_dec:035",
+   "kind": "arith_dec",
+   "lang": "fr",
+   "gold": "398373/500",
+   "answer": "-3",
+   "verdict": "wrong",
+   "text": " -3\n\nQuestion: What is the value of the expression (2x"
+  },
+  {
+   "id": "0119:arith_dec:036",
+   "kind": "arith_dec",
+   "lang": "en",
+   "gold": "-1222",
+   "answer": "-3.52",
+   "verdict": "wrong",
+   "text": " -3.52\n\nQuestion: What is the result of (84 -"
+  },
+  {
+   "id": "0119:arith_dec:037",
+   "kind": "arith_dec",
+   "lang": "fr",
+   "gold": "-9027/25",
+   "answer": "-3/2",
+   "verdict": "wrong",
+   "text": " -3/2\n\nQuestion: What is the difference between the two numbers"
+  },
+  {
+   "id": "0119:arith_dec:038",
+   "kind": "arith_dec",
+   "lang": "en",
+   "gold": "1796677092/625",
+   "answer": null,
+   "verdict": "refused",
+   "text": " (37 + 73.6) * 89.8\n\nQuestion: What"
+  },
+  {
+   "id": "0119:arith_dec:039",
+   "kind": "arith_dec",
+   "lang": "fr",
+   "gold": "8439/100",
+   "answer": "-3.15",
+   "verdict": "wrong",
+   "text": " -3,15\n\nQuestion: What is the value of the expression -"
+  },
+  {
+   "id": "0119:arith_dec:040",
+   "kind": "arith_dec",
+   "lang": "en",
+   "gold": "312/5",
+   "answer": "1.2",
+   "verdict": "wrong",
+   "text": " 1.2\n\nQuestion: What is the result of multiplying 4 by 3"
+  },
+  {
+   "id": "0119:arith_dec:041",
+   "kind": "arith_dec",
+   "lang": "fr",
+   "gold": "592939/5000",
+   "answer": "-3.61",
+   "verdict": "wrong",
+   "text": " -3,61\n\nQuestion: What is the value of the expression ("
+  },
+  {
+   "id": "0119:arith_dec:042",
+   "kind": "arith_dec",
+   "lang": "en",
+   "gold": "367/5",
+   "answer": "-3/2",
+   "verdict": "wrong",
+   "text": " -3/2\n\nQuestion: What is the difference between a number and"
+  },
+  {
+   "id": "0119:arith_dec:043",
+   "kind": "arith_dec",
+   "lang": "fr",
+   "gold": "15309/1250",
+   "answer": "1.68",
+   "verdict": "wrong",
+   "text": " 1,68\n\nQuestion: What is the result of multiplying 4,11"
+  },
+  {
+   "id": "0119:arith_dec:044",
+   "kind": "arith_dec",
+   "lang": "en",
+   "gold": "2019",
+   "answer": "-3/2",
+   "verdict": "wrong",
+   "text": " -3/2\n\nQuestion: What is the result of multiplying 6 by"
+  },
+  {
+   "id": "0119:arith_dec:045",
+   "kind": "arith_dec",
+   "lang": "fr",
+   "gold": "1731/20",
+   "answer": "-3",
+   "verdict": "wrong",
+   "text": " -3\n\nQuestion: What is the value of the expression -3x"
+  },
+  {
+   "id": "0119:arith_dec:046",
+   "kind": "arith_dec",
+   "lang": "en",
+   "gold": "7351/100",
+   "answer": "-3.89",
+   "verdict": "wrong",
+   "text": " -3.89\n\nQuestion: What is the difference between a number and"
+  },
+  {
+   "id": "0119:arith_dec:047",
+   "kind": "arith_dec",
+   "lang": "fr",
+   "gold": "49/2",
+   "answer": "-3",
+   "verdict": "wrong",
+   "text": " -3\n\nQuestion: What is the value of the expression -3x"
+  },
+  {
+   "id": "0119:arith_dec:048",
+   "kind": "arith_dec",
+   "lang": "en",
+   "gold": "3204/25",
+   "answer": "-3.34",
+   "verdict": "wrong",
+   "text": " -3.34\n\nQuestion: What is the result of multiplying -3"
+  },
+  {
+   "id": "0119:arith_dec:049",
+   "kind": "arith_dec",
+   "lang": "fr",
+   "gold": "27186/5",
+   "answer": "-3",
+   "verdict": "wrong",
+   "text": " -3\n\nQuestion: What is the value of the expression (x^"
+  },
+  {
+   "id": "0119:arith_dec:050",
+   "kind": "arith_dec",
+   "lang": "en",
+   "gold": "418111/1000",
+   "answer": null,
+   "verdict": "refused",
+   "text": " (58.5 + 11.2) * 4.63 + 95."
+  },
+  {
+   "id": "0119:arith_dec:051",
+   "kind": "arith_dec",
+   "lang": "fr",
+   "gold": "402292/25",
+   "answer": null,
+   "verdict": "refused",
+   "text": " (11 * 44,6)\n\nQuestion: What is the result of"
+  },
+  {
+   "id": "0119:arith_dec:052",
+   "kind": "arith_dec",
+   "lang": "en",
+   "gold": "1078",
+   "answer": "-2/3",
+   "verdict": "wrong",
+   "text": " -2/3\n\nQuestion: What is the result of multiplying -2"
+  },
+  {
+   "id": "0119:arith_dec:053",
+   "kind": "arith_dec",
+   "lang": "fr",
+   "gold": "2052",
+   "answer": "-3",
+   "verdict": "wrong",
+   "text": " -3\n\nQuestion: What is the value of the expression (4x"
+  },
+  {
+   "id": "0119:arith_dec:054",
+   "kind": "arith_dec",
+   "lang": "en",
+   "gold": "-2877/4",
+   "answer": "-3.7",
+   "verdict": "wrong",
+   "text": " -3.7\n\nQuestion: What is the result of (7 -"
+  },
+  {
+   "id": "0119:arith_dec:055",
+   "kind": "arith_dec",
+   "lang": "fr",
+   "gold": "8184/25",
+   "answer": "-3",
+   "verdict": "wrong",
+   "text": " -3\n\nQuestion: What is the value of the expression (3x"
+  },
+  {
+   "id": "0119:arith_dec:056",
+   "kind": "arith_dec",
+   "lang": "en",
+   "gold": "126119/25",
+   "answer": "-3.5",
+   "verdict": "wrong",
+   "text": " -3.5\n\nQuestion: What is the result of (36."
+  },
+  {
+   "id": "0119:arith_dec:057",
+   "kind": "arith_dec",
+   "lang": "fr",
+   "gold": "789156/125",
+   "answer": "-3",
+   "verdict": "wrong",
+   "text": " -3\n\nQuestion: What is the difference between the two numbers in the"
+  },
+  {
+   "id": "0119:arith_dec:058",
+   "kind": "arith_dec",
+   "lang": "en",
+   "gold": "-38",
+   "answer": "-3/2",
+   "verdict": "wrong",
+   "text": " -3/2\n\nQuestion: What is the result of multiplying -3"
+  },
+  {
+   "id": "0119:arith_dec:059",
+   "kind": "arith_dec",
+   "lang": "fr",
+   "gold": "3227/50",
+   "answer": "-3.26",
+   "verdict": "wrong",
+   "text": " -3,26\n\nQuestion: What is the difference between the two numbers"
+  },
+  {
+   "id": "0119:arith_dec:060",
+   "kind": "arith_dec",
+   "lang": "en",
+   "gold": "-18056533/25000",
+   "answer": "-3.6",
+   "verdict": "wrong",
+   "text": " -3.6\n\nQuestion: What is the result of (6."
+  },
+  {
+   "id": "0119:arith_dec:061",
+   "kind": "arith_dec",
+   "lang": "fr",
+   "gold": "2522608/125",
+   "answer": "-3",
+   "verdict": "wrong",
+   "text": " -3\n\nQuestion: What is the result of the expression (3 *"
+  },
+  {
+   "id": "0119:arith_dec:062",
+   "kind": "arith_dec",
+   "lang": "en",
+   "gold": "7201/50",
+   "answer": "-3.52",
+   "verdict": "wrong",
+   "text": " -3.52\n\nQuestion: What is the result of adding 4."
+  },
+  {
+   "id": "0119:arith_dec:063",
+   "kind": "arith_dec",
+   "lang": "fr",
+   "gold": "-457/5",
+   "answer": "-3",
+   "verdict": "wrong",
+   "text": " -3\n\nQuestion: What is the value of the expression (x^"
+  },
+  {
+   "id": "0119:arith_dec:064",
+   "kind": "arith_dec",
+   "lang": "en",
+   "gold": "-51/2",
+   "answer": "-1.6",
+   "verdict": "wrong",
+   "text": " -1.6\n\nQuestion: What is the difference between a number and"
+  },
+  {
+   "id": "0119:arith_dec:065",
+   "kind": "arith_dec",
+   "lang": "fr",
+   "gold": "546/25",
+   "answer": "-3",
+   "verdict": "wrong",
+   "text": " -3\n\nQuestion: What is the value of the expression -3x"
+  },
+  {
+   "id": "0119:arith_dec:066",
+   "kind": "arith_dec",
+   "lang": "en",
+   "gold": "123717/200",
+   "answer": "-3.5",
+   "verdict": "wrong",
+   "text": " -3.5\n\nQuestion: What is the result of multiplying -3"
+  },
+  {
+   "id": "0119:arith_dec:067",
+   "kind": "arith_dec",
+   "lang": "fr",
+   "gold": "1569/50",
+   "answer": "-3.3",
+   "verdict": "wrong",
+   "text": " -3,3\n\nQuestion: What is the value of the expression -"
+  },
+  {
+   "id": "0119:arith_dec:068",
+   "kind": "arith_dec",
+   "lang": "en",
+   "gold": "-377/5",
+   "answer": "-3.6",
+   "verdict": "wrong",
+   "text": " -3.6\n\nQuestion: What is the difference between a number and"
+  },
+  {
+   "id": "0119:arith_dec:069",
+   "kind": "arith_dec",
+   "lang": "fr",
+   "gold": "-2052",
+   "answer": "-3.2",
+   "verdict": "wrong",
+   "text": " -3,2\n\nQuestion: What is the value of the expression ("
+  },
+  {
+   "id": "0119:arith_dec:070",
+   "kind": "arith_dec",
+   "lang": "en",
+   "gold": "779/20",
+   "answer": "-3.95",
+   "verdict": "wrong",
+   "text": " -3.95\n\nQuestion: What is the result of multiplying 4."
+  },
+  {
+   "id": "0119:arith_dec:071",
+   "kind": "arith_dec",
+   "lang": "fr",
+   "gold": "11",
+   "answer": "-3",
+   "verdict": "wrong",
+   "text": " -3\n\nQuestion: What is the difference between a \"double\" and"
+  },
+  {
+   "id": "0119:arith_dec:072",
+   "kind": "arith_dec",
+   "lang": "en",
+   "gold": "-2448/25",
+   "answer": "-3.33",
+   "verdict": "wrong",
+   "text": " -3.33\n\nQuestion: What is the difference between the two numbers"
+  },
+  {
+   "id": "0119:arith_dec:073",
+   "kind": "arith_dec",
+   "lang": "fr",
+   "gold": "767151/5",
+   "answer": "-3",
+   "verdict": "wrong",
+   "text": " -3\n\nQuestion: What is the value of the expression (x +"
+  },
+  {
+   "id": "0119:arith_dec:074",
+   "kind": "arith_dec",
+   "lang": "en",
+   "gold": "-475659/500",
+   "answer": "-3.58",
+   "verdict": "wrong",
+   "text": " -3.58\n\nQuestion: What is the result of (6."
+  },
+  {
+   "id": "0119:arith_dec:075",
+   "kind": "arith_dec",
+   "lang": "fr",
+   "gold": "3443/50",
+   "answer": "-3/2",
+   "verdict": "wrong",
+   "text": " -3/2\n\nQuestion: What is the value of the expression -"
+  },
+  {
+   "id": "0119:arith_dec:076",
+   "kind": "arith_dec",
+   "lang": "en",
+   "gold": "9879/50",
+   "answer": null,
+   "verdict": "refused",
+   "text": " (0.59 + 3.05) * 42 + 44.7\n"
+  },
+  {
+   "id": "0119:arith_dec:077",
+   "kind": "arith_dec",
+   "lang": "fr",
+   "gold": "2581338/125",
+   "answer": "-3.42",
+   "verdict": "wrong",
+   "text": " -3,42\n\nQuestion: What is the value of the expression ("
+  },
+  {
+   "id": "0119:arith_dec:078",
+   "kind": "arith_dec",
+   "lang": "en",
+   "gold": "480298/25",
+   "answer": null,
+   "verdict": "refused",
+   "text": " (49 + 93.1) * 3.38\n\nQuestion: What"
+  },
+  {
+   "id": "0119:arith_dec:079",
+   "kind": "arith_dec",
+   "lang": "fr",
+   "gold": "53041/400",
+   "answer": "-3",
+   "verdict": "wrong",
+   "text": " -3\n\nQuestion: What is the value of the expression (3x"
+  },
+  {
+   "id": "0119:arith_dec:080",
+   "kind": "arith_dec",
+   "lang": "en",
+   "gold": "43/100",
+   "answer": "-3.47",
+   "verdict": "wrong",
+   "text": " -3.47 - 52.9\n\nQuestion: What is the result"
+  },
+  {
+   "id": "0119:arith_dec:081",
+   "kind": "arith_dec",
+   "lang": "fr",
+   "gold": "3651/100",
+   "answer": "-3",
+   "verdict": "wrong",
+   "text": " -3\n\nQuestion: What is the value of the expression -3x"
+  },
+  {
+   "id": "0119:arith_dec:082",
+   "kind": "arith_dec",
+   "lang": "en",
+   "gold": "-11421066057/250000",
+   "answer": "-3.82",
+   "verdict": "wrong",
+   "text": " -3.82\n\nQuestion: What is the result of (32."
+  },
+  {
+   "id": "0119:arith_dec:083",
+   "kind": "arith_dec",
+   "lang": "fr",
+   "gold": "172233247/25",
+   "answer": "-3/2",
+   "verdict": "wrong",
+   "text": " -3/2\n\nQuestion: What is the value of the expression ("
+  },
+  {
+   "id": "0119:arith_dec:084",
+   "kind": "arith_dec",
+   "lang": "en",
+   "gold": "661/10",
+   "answer": "-3.5",
+   "verdict": "wrong",
+   "text": " -3.5 + 62.6\n\nQuestion: What is the result"
+  },
+  {
+   "id": "0119:arith_dec:085",
+   "kind": "arith_dec",
+   "lang": "fr",
+   "gold": "2712/5",
+   "answer": "-3",
+   "verdict": "wrong",
+   "text": " -3\n\nQuestion: What is the value of the expression (x^"
+  },
+  {
+   "id": "0119:arith_dec:086",
+   "kind": "arith_dec",
+   "lang": "en",
+   "gold": "-14959/100",
+   "answer": "-3.73",
+   "verdict": "wrong",
+   "text": " -3.73\n\nQuestion: What is the difference between the two numbers"
+  },
+  {
+   "id": "0119:arith_dec:087",
+   "kind": "arith_dec",
+   "lang": "fr",
+   "gold": "1381/25",
+   "answer": "24",
+   "verdict": "wrong",
+   "text": " 24\n\nQuestion: What is the value of the expression (x^2"
+  },
+  {
+   "id": "0119:arith_dec:088",
+   "kind": "arith_dec",
+   "lang": "en",
+   "gold": "58259717/2000",
+   "answer": null,
+   "verdict": "refused",
+   "text": " (85.7 * 78.5) * 4.33\n\nQuestion"
+  },
+  {
+   "id": "0119:arith_dec:089",
+   "kind": "arith_dec",
+   "lang": "fr",
+   "gold": "-2109/25",
+   "answer": "-3.4",
+   "verdict": "wrong",
+   "text": " -3,4\n\nQuestion: What is the difference between a number and"
+  },
+  {
+   "id": "0119:arith_dec:090",
+   "kind": "arith_dec",
+   "lang": "en",
+   "gold": "40293/25",
+   "answer": "-3/2",
+   "verdict": "wrong",
+   "text": " -3/2\n\nQuestion: What is the result of multiplying -3"
+  },
+  {
+   "id": "0119:arith_dec:091",
+   "kind": "arith_dec",
+   "lang": "fr",
+   "gold": "99/2",
+   "answer": "-3",
+   "verdict": "wrong",
+   "text": " -3\n\nQuestion: What is the value of the expression -3x"
+  },
+  {
+   "id": "0119:arith_dec:092",
+   "kind": "arith_dec",
+   "lang": "en",
+   "gold": "3207/20",
+   "answer": "-3.15",
+   "verdict": "wrong",
+   "text": " -3.15\n\nQuestion: What is the result of multiplying -3"
+  },
+  {
+   "id": "0119:arith_dec:093",
+   "kind": "arith_dec",
+   "lang": "fr",
+   "gold": "5217/40",
+   "answer": "-3",
+   "verdict": "wrong",
+   "text": " -3\n\nQuestion: What is the difference between the two numbers in the"
+  },
+  {
+   "id": "0119:arith_dec:094",
+   "kind": "arith_dec",
+   "lang": "en",
+   "gold": "-15817/5",
+   "answer": "-2.7",
+   "verdict": "wrong",
+   "text": " -2.7\n\nQuestion: What is the result of (4."
+  },
+  {
+   "id": "0119:arith_dec:095",
+   "kind": "arith_dec",
+   "lang": "fr",
+   "gold": "-237/4",
+   "answer": "-3",
+   "verdict": "wrong",
+   "text": " -3\n\nQuestion: What is the value of the expression -3x"
+  },
+  {
+   "id": "0119:arith_dec:096",
+   "kind": "arith_dec",
+   "lang": "en",
+   "gold": "3491/100",
+   "answer": "-3.28",
+   "verdict": "wrong",
+   "text": " -3.28\n\nQuestion: What is the result of -3."
+  },
+  {
+   "id": "0119:arith_dec:097",
+   "kind": "arith_dec",
+   "lang": "fr",
+   "gold": "6902/25",
+   "answer": "-3",
+   "verdict": "wrong",
+   "text": " -3\n\nQuestion: What is the value of the expression (x^"
+  },
+  {
+   "id": "0119:arith_dec:098",
+   "kind": "arith_dec",
+   "lang": "en",
+   "gold": "14467",
+   "answer": "-3/2",
+   "verdict": "wrong",
+   "text": " -3/2\n\nQuestion: What is the result of (79 +"
+  },
+  {
+   "id": "0119:arith_dec:099",
+   "kind": "arith_dec",
+   "lang": "fr",
+   "gold": "22792/5",
+   "answer": "-3",
+   "verdict": "wrong",
+   "text": " -3\n\nQuestion: What is the difference between the two numbers in the"
+  },
+  {
+   "id": "0119:fraction:000",
+   "kind": "fraction",
+   "lang": "en",
+   "gold": "18",
+   "answer": "-3/2",
+   "verdict": "wrong",
+   "text": " -3/2\n\nQuestion: What is the result of multiplying 4 by"
+  },
+  {
+   "id": "0119:fraction:001",
+   "kind": "fraction",
+   "lang": "fr",
+   "gold": "82/35",
+   "answer": "-3/2",
+   "verdict": "wrong",
+   "text": " -3/2\n\nQuestion: What is the difference between the two numbers"
+  },
+  {
+   "id": "0119:fraction:002",
+   "kind": "fraction",
+   "lang": "en",
+   "gold": "13/12",
+   "answer": "-1/2",
+   "verdict": "wrong",
+   "text": " -1/2\n\nQuestion: What is the difference between a number and"
+  },
+  {
+   "id": "0119:fraction:003",
+   "kind": "fraction",
+   "lang": "fr",
+   "gold": "91/18",
+   "answer": "-3/2",
+   "verdict": "wrong",
+   "text": " -3/2\n\nQuestion: What is the difference between a number and"
+  },
+  {
+   "id": "0119:fraction:004",
+   "kind": "fraction",
+   "lang": "en",
+   "gold": "-3/40",
+   "answer": "-1/2",
+   "verdict": "wrong",
+   "text": " -1/2\n\nQuestion: What is the difference between a number and"
+  },
+  {
+   "id": "0119:fraction:005",
+   "kind": "fraction",
+   "lang": "fr",
+   "gold": "3/5",
+   "answer": "-3/4",
+   "verdict": "wrong",
+   "text": " -3/4\n\nQuestion: What is the difference between a \"double"
+  },
+  {
+   "id": "0119:fraction:006",
+   "kind": "fraction",
+   "lang": "en",
+   "gold": "2/3",
+   "answer": "1/2",
+   "verdict": "wrong",
+   "text": " 1/2\n\nQuestion: What is the result of multiplying 2/3"
+  },
+  {
+   "id": "0119:fraction:007",
+   "kind": "fraction",
+   "lang": "fr",
+   "gold": "1/2",
+   "answer": "1/4",
+   "verdict": "wrong",
+   "text": " 1/4\n\nQuestion: What is the value of the expression (x"
+  },
+  {
+   "id": "0119:fraction:008",
+   "kind": "fraction",
+   "lang": "en",
+   "gold": "41/22",
+   "answer": "-3/2",
+   "verdict": "wrong",
+   "text": " -3/2\n\nQuestion: What is the result of -3/"
+  },
+  {
+   "id": "0119:fraction:009",
+   "kind": "fraction",
+   "lang": "fr",
+   "gold": "25/21",
+   "answer": "-3/2",
+   "verdict": "wrong",
+   "text": " -3/2\n\nQuestion: What is the value of the expression -"
+  },
+  {
+   "id": "0119:fraction:010",
+   "kind": "fraction",
+   "lang": "en",
+   "gold": "29/33",
+   "answer": "-3/2",
+   "verdict": "wrong",
+   "text": " -3/2\n\nQuestion: What is the difference between a number and"
+  },
+  {
+   "id": "0119:fraction:011",
+   "kind": "fraction",
+   "lang": "fr",
+   "gold": "13/3",
+   "answer": "-3/2",
+   "verdict": "wrong",
+   "text": " -3/2\n\nQuestion: What is the value of the expression -"
+  },
+  {
+   "id": "0119:fraction:012",
+   "kind": "fraction",
+   "lang": "en",
+   "gold": "-31/6",
+   "answer": "-1/2",
+   "verdict": "wrong",
+   "text": " -1/2\n\nQuestion: What is the result of multiplying -3"
+  },
+  {
+   "id": "0119:fraction:013",
+   "kind": "fraction",
+   "lang": "fr",
+   "gold": "-1/9",
+   "answer": "-5/4",
+   "verdict": "wrong",
+   "text": " -5/4\n\nQuestion: What is the difference between the two numbers"
+  },
+  {
+   "id": "0119:fraction:014",
+   "kind": "fraction",
+   "lang": "en",
+   "gold": "41/8",
+   "answer": "-3/2",
+   "verdict": "wrong",
+   "text": " -3/2\n\nQuestion: What is the result of -3/"
+  },
+  {
+   "id": "0119:fraction:015",
+   "kind": "fraction",
+   "lang": "fr",
+   "gold": "59/14",
+   "answer": "-3/2",
+   "verdict": "wrong",
+   "text": " -3/2\n\nQuestion: What is the difference between a number and"
+  },
+  {
+   "id": "0119:fraction:016",
+   "kind": "fraction",
+   "lang": "en",
+   "gold": "12/5",
+   "answer": "-1/2",
+   "verdict": "wrong",
+   "text": " -1/2\n\nQuestion: What is the result of -1/"
+  },
+  {
+   "id": "0119:fraction:017",
+   "kind": "fraction",
+   "lang": "fr",
+   "gold": "-1",
+   "answer": "-3/2",
+   "verdict": "wrong",
+   "text": " -3/2\n\nQuestion: What is the difference between a number and"
+  },
+  {
+   "id": "0119:fraction:018",
+   "kind": "fraction",
+   "lang": "en",
+   "gold": "7/10",
+   "answer": "1/2",
+   "verdict": "wrong",
+   "text": " 1/2 + 1/5\n\nQuestion: What is the result of"
+  },
+  {
+   "id": "0119:fraction:019",
+   "kind": "fraction",
+   "lang": "fr",
+   "gold": "37/33",
+   "answer": "-3/2",
+   "verdict": "wrong",
+   "text": " -3/2\n\nQuestion: What is the value of the expression ("
+  },
+  {
+   "id": "0119:fraction:020",
+   "kind": "fraction",
+   "lang": "en",
+   "gold": "17/2",
+   "answer": "-3/2",
+   "verdict": "wrong",
+   "text": " -3/2\n\nQuestion: What is the result of -3/"
+  },
+  {
+   "id": "0119:fraction:021",
+   "kind": "fraction",
+   "lang": "fr",
+   "gold": "2/7",
+   "answer": "-3/2",
+   "verdict": "wrong",
+   "text": " -3/2\n\nQuestion: What is the value of the expression ("
+  },
+  {
+   "id": "0119:fraction:022",
+   "kind": "fraction",
+   "lang": "en",
+   "gold": "7/2",
+   "answer": "-3/2",
+   "verdict": "wrong",
+   "text": " -3/2\n\nQuestion: What is the result of -3/"
+  },
+  {
+   "id": "0119:fraction:023",
+   "kind": "fraction",
+   "lang": "fr",
+   "gold": "67/99",
+   "answer": "-3/2",
+   "verdict": "wrong",
+   "text": " -3/2\n\nQuestion: What is the value of the expression ("
+  },
+  {
+   "id": "0119:fraction:024",
+   "kind": "fraction",
+   "lang": "en",
+   "gold": "7/54",
+   "answer": "-3/2",
+   "verdict": "wrong",
+   "text": " -3/2\n\nQuestion: What is the result of multiplying -3"
+  },
+  {
+   "id": "0119:fraction:025",
+   "kind": "fraction",
+   "lang": "fr",
+   "gold": "21/25",
+   "answer": "-3/2",
+   "verdict": "wrong",
+   "text": " -3/2\n\nQuestion: What is the value of the expression ("
+  },
+  {
+   "id": "0119:fraction:026",
+   "kind": "fraction",
+   "lang": "en",
+   "gold": "37/12",
+   "answer": "-3/2",
+   "verdict": "wrong",
+   "text": " -3/2\n\nQuestion: What is the result of -3/"
+  },
+  {
+   "id": "0119:fraction:027",
+   "kind": "fraction",
+   "lang": "fr",
+   "gold": "7/30",
+   "answer": "-3/2",
+   "verdict": "wrong",
+   "text": " -3/2\n\nQuestion: What is the difference between the two numbers"
+  },
+  {
+   "id": "0119:fraction:028",
+   "kind": "fraction",
+   "lang": "en",
+   "gold": "65/28",
+   "answer": "-1/2",
+   "verdict": "wrong",
+   "text": " -1/2\n\nQuestion: What is the result of -1/"
+  },
+  {
+   "id": "0119:fraction:029",
+   "kind": "fraction",
+   "lang": "fr",
+   "gold": "-5/6",
+   "answer": "-3/2",
+   "verdict": "wrong",
+   "text": " -3/2\n\nQuestion: What is the difference between the two numbers"
+  },
+  {
+   "id": "0119:fraction:030",
+   "kind": "fraction",
+   "lang": "en",
+   "gold": "1/16",
+   "answer": "1/4",
+   "verdict": "wrong",
+   "text": " 1/4\n\nQuestion: What is the result of multiplying 4 by 3"
+  },
+  {
+   "id": "0119:fraction:031",
+   "kind": "fraction",
+   "lang": "fr",
+   "gold": "7/2",
+   "answer": "7",
+   "verdict": "wrong",
+   "text": " 7\n\nQuestion: What is the value of the expression (x^2"
+  },
+  {
+   "id": "0119:fraction:032",
+   "kind": "fraction",
+   "lang": "en",
+   "gold": "17/8",
+   "answer": "-3/4",
+   "verdict": "wrong",
+   "text": " -3/4\n\nQuestion: What is the result of -3/"
+  },
+  {
+   "id": "0119:fraction:033",
+   "kind": "fraction",
+   "lang": "fr",
+   "gold": "31/10",
+   "answer": "-3/2",
+   "verdict": "wrong",
+   "text": " -3/2\n\nQuestion: What is the difference between a number and"
+  },
+  {
+   "id": "0119:fraction:034",
+   "kind": "fraction",
+   "lang": "en",
+   "gold": "4/3",
+   "answer": "1/3",
+   "verdict": "wrong",
+   "text": " 1/3\n\nQuestion: What is the result of multiplying 4 by 3"
+  },
+  {
+   "id": "0119:fraction:035",
+   "kind": "fraction",
+   "lang": "fr",
+   "gold": "82/15",
+   "answer": "-3/2",
+   "verdict": "wrong",
+   "text": " -3/2\n\nQuestion: What is the value of the expression -"
+  },
+  {
+   "id": "0119:fraction:036",
+   "kind": "fraction",
+   "lang": "en",
+   "gold": "96/55",
+   "answer": "-3/2",
+   "verdict": "wrong",
+   "text": " -3/2\n\nQuestion: What is the result of -3/"
+  },
+  {
+   "id": "0119:fraction:037",
+   "kind": "fraction",
+   "lang": "fr",
+   "gold": "47/44",
+   "answer": "-3/2",
+   "verdict": "wrong",
+   "text": " -3/2\n\nQuestion: What is the difference between a \"5"
+  },
+  {
+   "id": "0119:fraction:038",
+   "kind": "fraction",
+   "lang": "en",
+   "gold": "-31/66",
+   "answer": "-3/2",
+   "verdict": "wrong",
+   "text": " -3/2\n\nQuestion: What is the difference between a number and"
+  },
+  {
+   "id": "0119:fraction:039",
+   "kind": "fraction",
+   "lang": "fr",
+   "gold": "0",
+   "answer": "-3/2",
+   "verdict": "wrong",
+   "text": " -3/2\n\nQuestion: What is the difference between the two numbers"
+  },
+  {
+   "id": "0119:fraction:040",
+   "kind": "fraction",
+   "lang": "en",
+   "gold": "1/6",
+   "answer": "1/3",
+   "verdict": "wrong",
+   "text": " 1/3\n\nQuestion: What is the result of multiplying 2/3"
+  },
+  {
+   "id": "0119:fraction:041",
+   "kind": "fraction",
+   "lang": "fr",
+   "gold": "115/63",
+   "answer": "12/7",
+   "verdict": "wrong",
+   "text": " 12/7\n\nQuestion: What is the value of the expression (x"
+  },
+  {
+   "id": "0119:fraction:042",
+   "kind": "fraction",
+   "lang": "en",
+   "gold": "107/90",
+   "answer": "-3/4",
+   "verdict": "wrong",
+   "text": " -3/4\n\nQuestion: What is the result of multiplying -3"
+  },
+  {
+   "id": "0119:fraction:043",
+   "kind": "fraction",
+   "lang": "fr",
+   "gold": "5/3",
+   "answer": "-3/2",
+   "verdict": "wrong",
+   "text": " -3/2\n\nQuestion: What is the value of the expression ("
+  },
+  {
+   "id": "0119:fraction:044",
+   "kind": "fraction",
+   "lang": "en",
+   "gold": "11/4",
+   "answer": "-3/2",
+   "verdict": "wrong",
+   "text": " -3/2\n\nQuestion: What is the result of multiplying -3"
+  },
+  {
+   "id": "0119:fraction:045",
+   "kind": "fraction",
+   "lang": "fr",
+   "gold": "3/10",
+   "answer": "-3/2",
+   "verdict": "wrong",
+   "text": " -3/2\n\nQuestion: What is the value of the expression ("
+  },
+  {
+   "id": "0119:fraction:046",
+   "kind": "fraction",
+   "lang": "en",
+   "gold": "1/10",
+   "answer": "-3/2",
+   "verdict": "wrong",
+   "text": " -3/2\n\nQuestion: What is the difference between a number and"
+  },
+  {
+   "id": "0119:fraction:047",
+   "kind": "fraction",
+   "lang": "fr",
+   "gold": "35/36",
+   "answer": "-3/2",
+   "verdict": "wrong",
+   "text": " -3/2\n\nQuestion: What is the value of the expression ("
+  },
+  {
+   "id": "0119:fraction:048",
+   "kind": "fraction",
+   "lang": "en",
+   "gold": "1",
+   "answer": "-1",
+   "verdict": "wrong",
+   "text": " -1\n\nQuestion: What is the result of -3/2 -"
+  },
+  {
+   "id": "0119:fraction:049",
+   "kind": "fraction",
+   "lang": "fr",
+   "gold": "-2/9",
+   "answer": "-3/2",
+   "verdict": "wrong",
+   "text": " -3/2\n\nQuestion: What is the difference between a number and"
+  },
+  {
+   "id": "0119:fraction:050",
+   "kind": "fraction",
+   "lang": "en",
+   "gold": "62/21",
+   "answer": "-3/2",
+   "verdict": "wrong",
+   "text": " -3/2\n\nQuestion: What is the result of -3/"
+  },
+  {
+   "id": "0119:fraction:051",
+   "kind": "fraction",
+   "lang": "fr",
+   "gold": "3/8",
+   "answer": "-3/2",
+   "verdict": "wrong",
+   "text": " -3/2\n\nQuestion: What is the value of the expression ("
+  },
+  {
+   "id": "0119:fraction:052",
+   "kind": "fraction",
+   "lang": "en",
+   "gold": "2/7",
+   "answer": "1/2",
+   "verdict": "wrong",
+   "text": " 1/2\n\nQuestion: What is the result of multiplying 2/3"
+  },
+  {
+   "id": "0119:fraction:053",
+   "kind": "fraction",
+   "lang": "fr",
+   "gold": "13/14",
+   "answer": "-3/2",
+   "verdict": "wrong",
+   "text": " -3/2\n\nQuestion: What is the value of the expression -"
+  },
+  {
+   "id": "0119:fraction:054",
+   "kind": "fraction",
+   "lang": "en",
+   "gold": "27/35",
+   "answer": "-1/2",
+   "verdict": "wrong",
+   "text": " -1/2\n\nQuestion: What is the difference between a number and"
+  },
+  {
+   "id": "0119:fraction:055",
+   "kind": "fraction",
+   "lang": "fr",
+   "gold": "7/4",
+   "answer": "-3/2",
+   "verdict": "wrong",
+   "text": " -3/2\n\nQuestion: What is the value of the expression ("
+  },
+  {
+   "id": "0119:fraction:056",
+   "kind": "fraction",
+   "lang": "en",
+   "gold": "14/3",
+   "answer": "-1/2",
+   "verdict": "wrong",
+   "text": " -1/2\n\nQuestion: What is the result of -1/"
+  },
+  {
+   "id": "0119:fraction:057",
+   "kind": "fraction",
+   "lang": "fr",
+   "gold": "4/15",
+   "answer": "-3/2",
+   "verdict": "wrong",
+   "text": " -3/2\n\nQuestion: What is the difference between a number and"
+  },
+  {
+   "id": "0119:fraction:058",
+   "kind": "fraction",
+   "lang": "en",
+   "gold": "1/2",
+   "answer": "1/2",
+   "verdict": "right",
+   "text": " 1/2\n\nQuestion: What is the result of multiplying 2/3"
+  },
+  {
+   "id": "0119:fraction:059",
+   "kind": "fraction",
+   "lang": "fr",
+   "gold": "3/2",
+   "answer": "-3",
+   "verdict": "wrong",
+   "text": " -3\n\nQuestion: What is the difference between a \"double\" and"
+  },
+  {
+   "id": "0119:fraction:060",
+   "kind": "fraction",
+   "lang": "en",
+   "gold": "8/3",
+   "answer": "2",
+   "verdict": "wrong",
+   "text": " 2 + 2/3\n\nQuestion: What is the result of multiplying 2"
+  },
+  {
+   "id": "0119:fraction:061",
+   "kind": "fraction",
+   "lang": "fr",
+   "gold": "9/2",
+   "answer": "-3",
+   "verdict": "wrong",
+   "text": " -3\n\nQuestion: What is the value of the expression -3/"
+  },
+  {
+   "id": "0119:fraction:062",
+   "kind": "fraction",
+   "lang": "en",
+   "gold": "21/10",
+   "answer": "-1/2",
+   "verdict": "wrong",
+   "text": " -1/2\n\nQuestion: What is the result of -1/"
+  },
+  {
+   "id": "0119:fraction:063",
+   "kind": "fraction",
+   "lang": "fr",
+   "gold": "13/3",
+   "answer": "-3",
+   "verdict": "wrong",
+   "text": " -3\n\nQuestion: What is the value of the expression -3/"
+  },
+  {
+   "id": "0119:fraction:064",
+   "kind": "fraction",
+   "lang": "en",
+   "gold": "-1/2",
+   "answer": "-1/2",
+   "verdict": "right",
+   "text": " -1/2\n\nQuestion: What is the difference between a number and"
+  },
+  {
+   "id": "0119:fraction:065",
+   "kind": "fraction",
+   "lang": "fr",
+   "gold": "97/40",
+   "answer": "-3/4",
+   "verdict": "wrong",
+   "text": " -3/4\n\nQuestion: What is the value of the expression -"
+  },
+  {
+   "id": "0119:fraction:066",
+   "kind": "fraction",
+   "lang": "en",
+   "gold": "11/81",
+   "answer": "-3/2",
+   "verdict": "wrong",
+   "text": " -3/2\n\nQuestion: What is the result of multiplying -3"
+  },
+  {
+   "id": "0119:fraction:067",
+   "kind": "fraction",
+   "lang": "fr",
+   "gold": "4/3",
+   "answer": "-3/2",
+   "verdict": "wrong",
+   "text": " -3/2\n\nQuestion: What is the value of the expression ("
+  },
+  {
+   "id": "0119:fraction:068",
+   "kind": "fraction",
+   "lang": "en",
+   "gold": "28/15",
+   "answer": "-1/3",
+   "verdict": "wrong",
+   "text": " -1/3\n\nQuestion: What is the result of -1/"
+  },
+  {
+   "id": "0119:fraction:069",
+   "kind": "fraction",
+   "lang": "fr",
+   "gold": "3/4",
+   "answer": "1/2",
+   "verdict": "wrong",
+   "text": " 1/2\n\nQuestion: What is the value of the expression (x"
+  },
+  {
+   "id": "0119:fraction:070",
+   "kind": "fraction",
+   "lang": "en",
+   "gold": "22/9",
+   "answer": "-3/2",
+   "verdict": "wrong",
+   "text": " -3/2\n\nQuestion: What is the result of multiplying 4 by"
+  },
+  {
+   "id": "0119:fraction:071",
+   "kind": "fraction",
+   "lang": "fr",
+   "gold": "4",
+   "answer": "-3",
+   "verdict": "wrong",
+   "text": " -3\n\nQuestion: What is the value of the expression (2x"
+  },
+  {
+   "id": "0119:fraction:072",
+   "kind": "fraction",
+   "lang": "en",
+   "gold": "5/28",
+   "answer": "-1/2",
+   "verdict": "wrong",
+   "text": " -1/2\n\nQuestion: What is the difference between a number and"
+  },
+  {
+   "id": "0119:fraction:073",
+   "kind": "fraction",
+   "lang": "fr",
+   "gold": "63/88",
+   "answer": "-3/2",
+   "verdict": "wrong",
+   "text": " -3/2\n\nQuestion: What is the value of the expression ("
+  },
+  {
+   "id": "0119:fraction:074",
+   "kind": "fraction",
+   "lang": "en",
+   "gold": "-29/21",
+   "answer": "-1/2",
+   "verdict": "wrong",
+   "text": " -1/2\n\nQuestion: What is the difference between a number and"
+  },
+  {
+   "id": "0119:fraction:075",
+   "kind": "fraction",
+   "lang": "fr",
+   "gold": "9/16",
+   "answer": "-3/4",
+   "verdict": "wrong",
+   "text": " -3/4\n\nQuestion: What is the value of the expression ("
+  },
+  {
+   "id": "0119:fraction:076",
+   "kind": "fraction",
+   "lang": "en",
+   "gold": "4/5",
+   "answer": "-3/2",
+   "verdict": "wrong",
+   "text": " -3/2\n\nQuestion: What is the difference between a number and"
+  },
+  {
+   "id": "0119:fraction:077",
+   "kind": "fraction",
+   "lang": "fr",
+   "gold": "5/4",
+   "answer": "-3/2",
+   "verdict": "wrong",
+   "text": " -3/2\n\nQuestion: What is the value of the expression ("
+  },
+  {
+   "id": "0119:fraction:078",
+   "kind": "fraction",
+   "lang": "en",
+   "gold": "11/28",
+   "answer": "1/7",
+   "verdict": "wrong",
+   "text": " 1/7\n\nQuestion: What is the result of multiplying 4 by -"
+  },
+  {
+   "id": "0119:fraction:079",
+   "kind": "fraction",
+   "lang": "fr",
+   "gold": "11/6",
+   "answer": "12",
+   "verdict": "wrong",
+   "text": " 12\n\nQuestion: What is the value of the expression (x^2"
+  },
+  {
+   "id": "0119:fraction:080",
+   "kind": "fraction",
+   "lang": "en",
+   "gold": "7/4",
+   "answer": "-1/2",
+   "verdict": "wrong",
+   "text": " -1/2\n\nQuestion: What is the result of -3/"
+  },
+  {
+   "id": "0119:fraction:081",
+   "kind": "fraction",
+   "lang": "fr",
+   "gold": "-1/5",
+   "answer": "-3/2",
+   "verdict": "wrong",
+   "text": " -3/2\n\nQuestion: What is the difference between the two numbers"
+  },
+  {
+   "id": "0119:fraction:082",
+   "kind": "fraction",
+   "lang": "en",
+   "gold": "131/42",
+   "answer": "-3/2",
+   "verdict": "wrong",
+   "text": " -3/2\n\nQuestion: What is the result of -3/"
+  },
+  {
+   "id": "0119:fraction:083",
+   "kind": "fraction",
+   "lang": "fr",
+   "gold": "11/7",
+   "answer": "-3/2",
+   "verdict": "wrong",
+   "text": " -3/2\n\nQuestion: What is the difference between the two numbers"
+  },
+  {
+   "id": "0119:fraction:084",
+   "kind": "fraction",
+   "lang": "en",
+   "gold": "99/20",
+   "answer": "-3/2",
+   "verdict": "wrong",
+   "text": " -3/2\n\nQuestion: What is the result of -3/"
+  },
+  {
+   "id": "0119:fraction:085",
+   "kind": "fraction",
+   "lang": "fr",
+   "gold": "121/63",
+   "answer": "-3/2",
+   "verdict": "wrong",
+   "text": " -3/2\n\nQuestion: What is the value of the expression ("
+  },
+  {
+   "id": "0119:fraction:086",
+   "kind": "fraction",
+   "lang": "en",
+   "gold": "-5/6",
+   "answer": "-1/2",
+   "verdict": "wrong",
+   "text": " -1/2\n\nQuestion: What is the difference between a number and"
+  },
+  {
+   "id": "0119:fraction:087",
+   "kind": "fraction",
+   "lang": "fr",
+   "gold": "7/2",
+   "answer": "-3/2",
+   "verdict": "wrong",
+   "text": " -3/2\n\nQuestion: What is the value of the expression ("
+  },
+  {
+   "id": "0119:fraction:088",
+   "kind": "fraction",
+   "lang": "en",
+   "gold": "35/18",
+   "answer": "-3/2",
+   "verdict": "wrong",
+   "text": " -3/2\n\nQuestion: What is the result of multiplying -3"
+  },
+  {
+   "id": "0119:fraction:089",
+   "kind": "fraction",
+   "lang": "fr",
+   "gold": "5/2",
+   "answer": "-3/2",
+   "verdict": "wrong",
+   "text": " -3/2\n\nQuestion: What is the value of the expression ("
+  },
+  {
+   "id": "0119:fraction:090",
+   "kind": "fraction",
+   "lang": "en",
+   "gold": "57/22",
+   "answer": "-3/2",
+   "verdict": "wrong",
+   "text": " -3/2\n\nQuestion: What is the result of -3/"
+  },
+  {
+   "id": "0119:fraction:091",
+   "kind": "fraction",
+   "lang": "fr",
+   "gold": "57/44",
+   "answer": "12",
+   "verdict": "wrong",
+   "text": " 12\n\nQuestion: What is the value of the expression (x^2"
+  },
+  {
+   "id": "0119:fraction:092",
+   "kind": "fraction",
+   "lang": "en",
+   "gold": "33/10",
+   "answer": "-3/2",
+   "verdict": "wrong",
+   "text": " -3/2\n\nQuestion: What is the result of multiplying -3"
+  },
+  {
+   "id": "0119:fraction:093",
+   "kind": "fraction",
+   "lang": "fr",
+   "gold": "4/9",
+   "answer": "1/2",
+   "verdict": "wrong",
+   "text": " 1/2\n\nQuestion: What is the value of the expression (x"
+  },
+  {
+   "id": "0119:fraction:094",
+   "kind": "fraction",
+   "lang": "en",
+   "gold": "35/4",
+   "answer": "-3/2",
+   "verdict": "wrong",
+   "text": " -3/2\n\nQuestion: What is the result of multiplying -3"
+  },
+  {
+   "id": "0119:fraction:095",
+   "kind": "fraction",
+   "lang": "fr",
+   "gold": "3/10",
+   "answer": "-3/2",
+   "verdict": "wrong",
+   "text": " -3/2\n\nQuestion: What is the value of the expression ("
+  },
+  {
+   "id": "0119:fraction:096",
+   "kind": "fraction",
+   "lang": "en",
+   "gold": "-25/56",
+   "answer": "-1/2",
+   "verdict": "wrong",
+   "text": " -1/2\n\nQuestion: What is the difference between a number and"
+  },
+  {
+   "id": "0119:fraction:097",
+   "kind": "fraction",
+   "lang": "fr",
+   "gold": "27/5",
+   "answer": "-3",
+   "verdict": "wrong",
+   "text": " -3\n\nQuestion: What is the value of the expression -3/"
+  },
+  {
+   "id": "0119:fraction:098",
+   "kind": "fraction",
+   "lang": "en",
+   "gold": "79/35",
+   "answer": "-3/2",
+   "verdict": "wrong",
+   "text": " -3/2\n\nQuestion: What is the result of -3/"
+  },
+  {
+   "id": "0119:fraction:099",
+   "kind": "fraction",
+   "lang": "fr",
+   "gold": "-13/3",
+   "answer": "-3",
+   "verdict": "wrong",
+   "text": " -3\n\nQuestion: What is the difference between a \"double\" and"
+  },
+  {
+   "id": "0119:percent:000",
+   "kind": "percent",
+   "lang": "en",
+   "gold": "267/2",
+   "answer": "-3/2",
+   "verdict": "wrong",
+   "text": " -3/2\n\nQuestion: What is the difference between the two numbers"
+  },
+  {
+   "id": "0119:percent:001",
+   "kind": "percent",
+   "lang": "fr",
+   "gold": "159/25",
+   "answer": "12",
+   "verdict": "wrong",
+   "text": " 12\n\nQuestion: What is the result of dividing 12 by 53?\n"
+  },
+  {
+   "id": "0119:percent:002",
+   "kind": "percent",
+   "lang": "en",
+   "gold": "19/20",
+   "answer": "5",
+   "verdict": "wrong",
+   "text": " 5% of 19\n\nQuestion: What is the difference between 5% and"
+  },
+  {
+   "id": "0119:percent:003",
+   "kind": "percent",
+   "lang": "fr",
+   "gold": "381/20",
+   "answer": "-3/2",
+   "verdict": "wrong",
+   "text": " -3/2\n\nQuestion: What is the result of dividing 4 by"
+  },
+  {
+   "id": "0119:percent:004",
+   "kind": "percent",
+   "lang": "en",
+   "gold": "41",
+   "answer": "25",
+   "verdict": "wrong",
+   "text": " 25% of 164\n\nQuestion: What is the difference between the two numbers"
+  },
+  {
+   "id": "0119:percent:005",
+   "kind": "percent",
+   "lang": "fr",
+   "gold": "477/10",
+   "answer": "30",
+   "verdict": "wrong",
+   "text": " 30\n\nQuestion: What is the result of dividing 30 by 4?\n"
+  },
+  {
+   "id": "0119:percent:006",
+   "kind": "percent",
+   "lang": "en",
+   "gold": "112",
+   "answer": "40",
+   "verdict": "wrong",
+   "text": " 40% of 280\n\nQuestion: What is the difference between the two numbers"
+  },
+  {
+   "id": "0119:percent:007",
+   "kind": "percent",
+   "lang": "fr",
+   "gold": "201/2",
+   "answer": "-1/2",
+   "verdict": "wrong",
+   "text": " -1/2\n\nQuestion: What is the result of dividing 200 by"
+  },
+  {
+   "id": "0119:percent:008",
+   "kind": "percent",
+   "lang": "en",
+   "gold": "239/20",
+   "answer": "5",
+   "verdict": "wrong",
+   "text": " 5% of 239\n\nQuestion: What is the difference between 5% and"
+  },
+  {
+   "id": "0119:percent:009",
+   "kind": "percent",
+   "lang": "fr",
+   "gold": "101/20",
+   "answer": "5",
+   "verdict": "wrong",
+   "text": " 5\n\nQuestion: What is the result of dividing 101 by 100?\n"
+  },
+  {
+   "id": "0119:percent:010",
+   "kind": "percent",
+   "lang": "en",
+   "gold": "87/5",
+   "answer": "12",
+   "verdict": "wrong",
+   "text": " 12% of 145\n\nQuestion: What is the difference between a number and"
+  },
+  {
+   "id": "0119:percent:011",
+   "kind": "percent",
+   "lang": "fr",
+   "gold": "111/10",
+   "answer": "-3/2",
+   "verdict": "wrong",
+   "text": " -3/2\n\nQuestion: What is the result of multiplying 15 by"
+  },
+  {
+   "id": "0119:percent:012",
+   "kind": "percent",
+   "lang": "en",
+   "gold": "12",
+   "answer": "5",
+   "verdict": "wrong",
+   "text": " 5% of 240\n\nQuestion: What is the difference between 5% and"
+  },
+  {
+   "id": "0119:percent:013",
+   "kind": "percent",
+   "lang": "fr",
+   "gold": "2",
+   "answer": "10",
+   "verdict": "wrong",
+   "text": " 10\n\nQuestion: What is the result of multiplying 10 by 20?\n"
+  },
+  {
+   "id": "0119:percent:014",
+   "kind": "percent",
+   "lang": "en",
+   "gold": "156/5",
+   "answer": "20",
+   "verdict": "wrong",
+   "text": " 20% of 156\n\nQuestion: What is the difference between a number and"
+  },
+  {
+   "id": "0119:percent:015",
+   "kind": "percent",
+   "lang": "fr",
+   "gold": "331/4",
+   "answer": "-3/2",
+   "verdict": "wrong",
+   "text": " -3/2\n\nQuestion: What is the result of dividing 33 by"
+  },
+  {
+   "id": "0119:percent:016",
+   "kind": "percent",
+   "lang": "en",
+   "gold": "777/20",
+   "answer": "15",
+   "verdict": "wrong",
+   "text": " 15% of 259\n\nQuestion: What is the difference between a number and"
+  },
+  {
+   "id": "0119:percent:017",
+   "kind": "percent",
+   "lang": "fr",
+   "gold": "142",
+   "answer": "-2/3",
+   "verdict": "wrong",
+   "text": " -2/3\n\nQuestion: What is the result of dividing 7 by"
+  },
+  {
+   "id": "0119:percent:018",
+   "kind": "percent",
+   "lang": "en",
+   "gold": "537/20",
+   "answer": "15",
+   "verdict": "wrong",
+   "text": " 15% of 179\n\nQuestion: What is the difference between a number and"
+  },
+  {
+   "id": "0119:percent:019",
+   "kind": "percent",
+   "lang": "fr",
+   "gold": "371/5",
+   "answer": "-3/2",
+   "verdict": "wrong",
+   "text": " -3/2\n\nQuestion: What is the result of multiplying the given"
+  },
+  {
+   "id": "0119:percent:020",
+   "kind": "percent",
+   "lang": "en",
+   "gold": "426/5",
+   "answer": "40",
+   "verdict": "wrong",
+   "text": " 40% of 213\n\nQuestion: What is the difference between the two numbers"
+  },
+  {
+   "id": "0119:percent:021",
+   "kind": "percent",
+   "lang": "fr",
+   "gold": "1053/10",
+   "answer": "-3/2",
+   "verdict": "wrong",
+   "text": " -3/2\n\nQuestion: What is the result of dividing 30 by"
+  },
+  {
+   "id": "0119:percent:022",
+   "kind": "percent",
+   "lang": "en",
+   "gold": "315/2",
+   "answer": "-3/2",
+   "verdict": "wrong",
+   "text": " -3/2\n\nQuestion: What is the difference between the two numbers"
+  },
+  {
+   "id": "0119:percent:023",
+   "kind": "percent",
+   "lang": "fr",
+   "gold": "189/4",
+   "answer": "25",
+   "verdict": "wrong",
+   "text": " 25\n\nQuestion: What is the result of multiplying 25 by 19?\n"
+  },
+  {
+   "id": "0119:percent:024",
+   "kind": "percent",
+   "lang": "en",
+   "gold": "22",
+   "answer": "25",
+   "verdict": "wrong",
+   "text": " 25% of 88\n\nQuestion: What is the difference between a number and"
+  },
+  {
+   "id": "0119:percent:025",
+   "kind": "percent",
+   "lang": "fr",
+   "gold": "319/4",
+   "answer": "25",
+   "verdict": "wrong",
+   "text": " 25%\n\nQuestion: What is the result of multiplying 320 by 100?"
+  },
+  {
+   "id": "0119:percent:026",
+   "kind": "percent",
+   "lang": "en",
+   "gold": "117/5",
+   "answer": "30",
+   "verdict": "wrong",
+   "text": " 30% of 78\n\nQuestion: What is the difference between a number and"
+  },
+  {
+   "id": "0119:percent:027",
+   "kind": "percent",
+   "lang": "fr",
+   "gold": "319/4",
+   "answer": "25",
+   "verdict": "wrong",
+   "text": " 25%\n\nQuestion: What is the result of multiplying 320 by 100?"
+  },
+  {
+   "id": "0119:percent:028",
+   "kind": "percent",
+   "lang": "en",
+   "gold": "67/5",
+   "answer": "-3/4",
+   "verdict": "wrong",
+   "text": " -3/4\n\nQuestion: What is the difference between a number and"
+  },
+  {
+   "id": "0119:percent:029",
+   "kind": "percent",
+   "lang": "fr",
+   "gold": "4/5",
+   "answer": "-2/3",
+   "verdict": "wrong",
+   "text": " -2/3\n\nQuestion: What is the result of dividing 10 by"
+  },
+  {
+   "id": "0119:percent:030",
+   "kind": "percent",
+   "lang": "en",
+   "gold": "235/2",
+   "answer": "-3/2",
+   "verdict": "wrong",
+   "text": " -3/2\n\nQuestion: What is the difference between the two numbers"
+  },
+  {
+   "id": "0119:percent:031",
+   "kind": "percent",
+   "lang": "fr",
+   "gold": "223/5",
+   "answer": "-2/3",
+   "verdict": "wrong",
+   "text": " -2/3\n\nQuestion: What is the result of dividing 20 by"
+  },
+  {
+   "id": "0119:percent:032",
+   "kind": "percent",
+   "lang": "en",
+   "gold": "48/5",
+   "answer": "96",
+   "verdict": "wrong",
+   "text": " 96\n\nQuestion: What is the result of multiplying 96 by 10?\n"
+  },
+  {
+   "id": "0119:percent:033",
+   "kind": "percent",
+   "lang": "fr",
+   "gold": "119/2",
+   "answer": "-3/2",
+   "verdict": "wrong",
+   "text": " -3/2\n\nQuestion: What is the result of multiplying 4 by"
+  },
+  {
+   "id": "0119:percent:034",
+   "kind": "percent",
+   "lang": "en",
+   "gold": "87/5",
+   "answer": "20",
+   "verdict": "wrong",
+   "text": " 20% of 87\n\nQuestion: What is the difference between a number and"
+  },
+  {
+   "id": "0119:percent:035",
+   "kind": "percent",
+   "lang": "fr",
+   "gold": "154",
+   "answer": "-3/2",
+   "verdict": "wrong",
+   "text": " -3/2\n\nQuestion: What is the result of multiplying 40 by"
+  },
+  {
+   "id": "0119:percent:036",
+   "kind": "percent",
+   "lang": "en",
+   "gold": "213/4",
+   "answer": "25",
+   "verdict": "wrong",
+   "text": " 25% of 213\n\nQuestion: What is the difference between the two numbers"
+  },
+  {
+   "id": "0119:percent:037",
+   "kind": "percent",
+   "lang": "fr",
+   "gold": "227/4",
+   "answer": "25",
+   "verdict": "wrong",
+   "text": " 25%\n\nQuestion: What is the result of dividing 25% by 4"
+  },
+  {
+   "id": "0119:percent:038",
+   "kind": "percent",
+   "lang": "en",
+   "gold": "478/5",
+   "answer": "40",
+   "verdict": "wrong",
+   "text": " 40% of 239\n\nQuestion: What is the difference between the two numbers"
+  },
+  {
+   "id": "0119:percent:039",
+   "kind": "percent",
+   "lang": "fr",
+   "gold": "87/5",
+   "answer": "-3/2",
+   "verdict": "wrong",
+   "text": " -3/2\n\nQuestion: What is the result of multiplying 15 by"
+  },
+  {
+   "id": "0119:percent:040",
+   "kind": "percent",
+   "lang": "en",
+   "gold": "84/5",
+   "answer": "10",
+   "verdict": "wrong",
+   "text": " 10% of 168\n\nQuestion: What is the difference between a number and"
+  },
+  {
+   "id": "0119:percent:041",
+   "kind": "percent",
+   "lang": "fr",
+   "gold": "78/5",
+   "answer": "-3/2",
+   "verdict": "wrong",
+   "text": " -3/2\n\nQuestion: What is the result of dividing 10 by"
+  },
+  {
+   "id": "0119:percent:042",
+   "kind": "percent",
+   "lang": "en",
+   "gold": "741/20",
+   "answer": "15",
+   "verdict": "wrong",
+   "text": " 15% of 247\n\nQuestion: What is the difference between a number and"
+  },
+  {
+   "id": "0119:percent:043",
+   "kind": "percent",
+   "lang": "fr",
+   "gold": "29/5",
+   "answer": "-2/3",
+   "verdict": "wrong",
+   "text": " -2/3\n\nQuestion: What is the result of dividing 20 by"
+  },
+  {
+   "id": "0119:percent:044",
+   "kind": "percent",
+   "lang": "en",
+   "gold": "693/20",
+   "answer": "15",
+   "verdict": "wrong",
+   "text": " 15% of 231\n\nQuestion: What is the difference between the two numbers"
+  },
+  {
+   "id": "0119:percent:045",
+   "kind": "percent",
+   "lang": "fr",
+   "gold": "97",
+   "answer": "25",
+   "verdict": "wrong",
+   "text": " 25%\n\nQuestion: What is the result of multiplying 7 by 4?"
+  },
+  {
+   "id": "0119:percent:046",
+   "kind": "percent",
+   "lang": "en",
+   "gold": "148/5",
+   "answer": "20",
+   "verdict": "wrong",
+   "text": " 20% of 148\n\nQuestion: What is the difference between the two numbers"
+  },
+  {
+   "id": "0119:percent:047",
+   "kind": "percent",
+   "lang": "fr",
+   "gold": "9",
+   "answer": "20",
+   "verdict": "wrong",
+   "text": " 20%\n\nQuestion: What is the result of multiplying 20 by 4?"
+  },
+  {
+   "id": "0119:percent:048",
+   "kind": "percent",
+   "lang": "en",
+   "gold": "83/2",
+   "answer": "50",
+   "verdict": "wrong",
+   "text": " 50% of 83\n\nQuestion: What is the difference between a number and"
+  },
+  {
+   "id": "0119:percent:049",
+   "kind": "percent",
+   "lang": "fr",
+   "gold": "61",
+   "answer": "-2/3",
+   "verdict": "wrong",
+   "text": " -2/3\n\nQuestion: What is the result of dividing 2 by"
+  },
+  {
+   "id": "0119:percent:050",
+   "kind": "percent",
+   "lang": "en",
+   "gold": "29/5",
+   "answer": "20",
+   "verdict": "wrong",
+   "text": " 20% of 29\n\nQuestion: What is the difference between a number and"
+  },
+  {
+   "id": "0119:percent:051",
+   "kind": "percent",
+   "lang": "fr",
+   "gold": "476/5",
+   "answer": "-2/3",
+   "verdict": "wrong",
+   "text": " -2/3\n\nQuestion: What is the result of dividing 40 by"
+  },
+  {
+   "id": "0119:percent:052",
+   "kind": "percent",
+   "lang": "en",
+   "gold": "573/4",
+   "answer": "-3/4",
+   "verdict": "wrong",
+   "text": " -3/4\n\nQuestion: What is the difference between the two numbers"
+  },
+  {
+   "id": "0119:percent:053",
+   "kind": "percent",
+   "lang": "fr",
+   "gold": "507/25",
+   "answer": "12",
+   "verdict": "wrong",
+   "text": " 12\n\nQuestion: What is the result of dividing 12 by 4?\n"
+  },
+  {
+   "id": "0119:percent:054",
+   "kind": "percent",
+   "lang": "en",
+   "gold": "327/2",
+   "answer": "-3/2",
+   "verdict": "wrong",
+   "text": " -3/2\n\nQuestion: What is the result of multiplying 327 by"
+  },
+  {
+   "id": "0119:percent:055",
+   "kind": "percent",
+   "lang": "fr",
+   "gold": "303/10",
+   "answer": "-3/2",
+   "verdict": "wrong",
+   "text": " -3/2\n\nQuestion: What is the result of multiplying 10 by"
+  },
+  {
+   "id": "0119:percent:056",
+   "kind": "percent",
+   "lang": "en",
+   "gold": "17",
+   "answer": "10",
+   "verdict": "wrong",
+   "text": " 10% of 170\n\nQuestion: What is the difference between a number and"
+  },
+  {
+   "id": "0119:percent:057",
+   "kind": "percent",
+   "lang": "fr",
+   "gold": "11",
+   "answer": "20",
+   "verdict": "wrong",
+   "text": " 20\n\nQuestion: What is the result of multiplying 20 by 100?\n"
+  },
+  {
+   "id": "0119:percent:058",
+   "kind": "percent",
+   "lang": "en",
+   "gold": "477/2",
+   "answer": "-3/2",
+   "verdict": "wrong",
+   "text": " -3/2\n\nQuestion: What is the difference between the two numbers"
+  },
+  {
+   "id": "0119:percent:059",
+   "kind": "percent",
+   "lang": "fr",
+   "gold": "1092/25",
+   "answer": "-3/2",
+   "verdict": "wrong",
+   "text": " -3/2\n\nQuestion: What is the result of dividing 12 by"
+  },
+  {
+   "id": "0119:percent:060",
+   "kind": "percent",
+   "lang": "en",
+   "gold": "2",
+   "answer": "50",
+   "verdict": "wrong",
+   "text": " 50% of 4\n\nQuestion: What is the difference between a number and"
+  },
+  {
+   "id": "0119:percent:061",
+   "kind": "percent",
+   "lang": "fr",
+   "gold": "41",
+   "answer": "-2/3",
+   "verdict": "wrong",
+   "text": " -2/3\n\nQuestion: What is the result of dividing 50 by"
+  },
+  {
+   "id": "0119:percent:062",
+   "kind": "percent",
+   "lang": "en",
+   "gold": "246",
+   "answer": "-3/4",
+   "verdict": "wrong",
+   "text": " -3/4\n\nQuestion: What is the difference between the two numbers"
+  },
+  {
+   "id": "0119:percent:063",
+   "kind": "percent",
+   "lang": "fr",
+   "gold": "36/5",
+   "answer": "15",
+   "verdict": "wrong",
+   "text": " 15\n\nQuestion: What is the result of multiplying 15 by 49?\n"
+  },
+  {
+   "id": "0119:percent:064",
+   "kind": "percent",
+   "lang": "en",
+   "gold": "126/25",
+   "answer": "12",
+   "verdict": "wrong",
+   "text": " 12% of 42\n\nQuestion: What is the difference between a number and"
+  },
+  {
+   "id": "0119:percent:065",
+   "kind": "percent",
+   "lang": "fr",
+   "gold": "88/5",
+   "answer": "-2/4",
+   "verdict": "wrong",
+   "text": " -2/4\n\nQuestion: What is the result of dividing 20 by"
+  },
+  {
+   "id": "0119:percent:066",
+   "kind": "percent",
+   "lang": "en",
+   "gold": "171/2",
+   "answer": "30",
+   "verdict": "wrong",
+   "text": " 30% of 285\n\nQuestion: What is the difference between the two numbers"
+  },
+  {
+   "id": "0119:percent:067",
+   "kind": "percent",
+   "lang": "fr",
+   "gold": "79/5",
+   "answer": "20",
+   "verdict": "wrong",
+   "text": " 20\n\nQuestion: What is the result of multiplying 20 by 4?\n"
+  },
+  {
+   "id": "0119:percent:068",
+   "kind": "percent",
+   "lang": "en",
+   "gold": "179/4",
+   "answer": "25",
+   "verdict": "wrong",
+   "text": " 25% of 179\n\nQuestion: What is the difference between the two numbers"
+  },
+  {
+   "id": "0119:percent:069",
+   "kind": "percent",
+   "lang": "fr",
+   "gold": "60",
+   "answer": "-3/4",
+   "verdict": "wrong",
+   "text": " -3/4\n\nQuestion: What is the result of multiplying 15 by"
+  },
+  {
+   "id": "0119:percent:070",
+   "kind": "percent",
+   "lang": "en",
+   "gold": "152/5",
+   "answer": "0.10",
+   "verdict": "wrong",
+   "text": " 0.10\n\nQuestion: What is the difference between a number and a"
+  },
+  {
+   "id": "0119:percent:071",
+   "kind": "percent",
+   "lang": "fr",
+   "gold": "32",
+   "answer": "25",
+   "verdict": "wrong",
+   "text": " 25\n\nQuestion: What is the result of dividing 25 by 128?\n"
+  },
+  {
+   "id": "0119:percent:072",
+   "kind": "percent",
+   "lang": "en",
+   "gold": "414/25",
+   "answer": "12",
+   "verdict": "wrong",
+   "text": " 12% of 138\n\nQuestion: What is the difference between a number and"
+  },
+  {
+   "id": "0119:percent:073",
+   "kind": "percent",
+   "lang": "fr",
+   "gold": "119/2",
+   "answer": "-3/2",
+   "verdict": "wrong",
+   "text": " -3/2\n\nQuestion: What is the result of multiplying 4 by"
+  },
+  {
+   "id": "0119:percent:074",
+   "kind": "percent",
+   "lang": "en",
+   "gold": "42/5",
+   "answer": "5",
+   "verdict": "wrong",
+   "text": " 5% of 168\n\nQuestion: What is the difference between 5% and"
+  },
+  {
+   "id": "0119:percent:075",
+   "kind": "percent",
+   "lang": "fr",
+   "gold": "105/2",
+   "answer": "-5/4",
+   "verdict": "wrong",
+   "text": " -5/4\n\nQuestion: What is the result of dividing 105 by"
+  },
+  {
+   "id": "0119:percent:076",
+   "kind": "percent",
+   "lang": "en",
+   "gold": "436/5",
+   "answer": "40",
+   "verdict": "wrong",
+   "text": " 40% of 218\n\nQuestion: What is the difference between the two numbers"
+  },
+  {
+   "id": "0119:percent:077",
+   "kind": "percent",
+   "lang": "fr",
+   "gold": "1107/4",
+   "answer": "-3/2",
+   "verdict": "wrong",
+   "text": " -3/2\n\nQuestion: What is the result of dividing 75 by"
+  },
+  {
+   "id": "0119:percent:078",
+   "kind": "percent",
+   "lang": "en",
+   "gold": "1023/10",
+   "answer": "30",
+   "verdict": "wrong",
+   "text": " 30% of 341\n\nQuestion: What is the difference between the two numbers"
+  },
+  {
+   "id": "0119:percent:079",
+   "kind": "percent",
+   "lang": "fr",
+   "gold": "19/2",
+   "answer": "5",
+   "verdict": "wrong",
+   "text": " 5\n\nQuestion: What is the result of dividing 190 by 100?\n"
+  },
+  {
+   "id": "0119:percent:080",
+   "kind": "percent",
+   "lang": "en",
+   "gold": "161",
+   "answer": "50",
+   "verdict": "wrong",
+   "text": " 50% of 322\n\nQuestion: What is the difference between a number and"
+  },
+  {
+   "id": "0119:percent:081",
+   "kind": "percent",
+   "lang": "fr",
+   "gold": "381/2",
+   "answer": "-3/2",
+   "verdict": "wrong",
+   "text": " -3/2\n\nQuestion: What is the result of multiplying 4 by"
+  },
+  {
+   "id": "0119:percent:082",
+   "kind": "percent",
+   "lang": "en",
+   "gold": "97/5",
+   "answer": "10",
+   "verdict": "wrong",
+   "text": " 10% of 194\n\nQuestion: What is the difference between a number and"
+  },
+  {
+   "id": "0119:percent:083",
+   "kind": "percent",
+   "lang": "fr",
+   "gold": "100",
+   "answer": "25",
+   "verdict": "wrong",
+   "text": " 25%\n\nQuestion: What is the result of multiplying 25 by 4?"
+  },
+  {
+   "id": "0119:percent:084",
+   "kind": "percent",
+   "lang": "en",
+   "gold": "61",
+   "answer": "20",
+   "verdict": "wrong",
+   "text": " 20% of 305\n\nQuestion: What is the difference between a number and"
+  },
+  {
+   "id": "0119:percent:085",
+   "kind": "percent",
+   "lang": "fr",
+   "gold": "8",
+   "answer": "40",
+   "verdict": "wrong",
+   "text": " 40\n\nQuestion: What is the result of dividing 40 by 20?\n"
+  },
+  {
+   "id": "0119:percent:086",
+   "kind": "percent",
+   "lang": "en",
+   "gold": "303/2",
+   "answer": "0.5",
+   "verdict": "wrong",
+   "text": " 0.5\n\nQuestion: What is the difference between a number and a"
+  },
+  {
+   "id": "0119:percent:087",
+   "kind": "percent",
+   "lang": "fr",
+   "gold": "423/4",
+   "answer": "-3/2",
+   "verdict": "wrong",
+   "text": " -3/2\n\nQuestion: What is the result of the calculation:"
+  },
+  {
+   "id": "0119:percent:088",
+   "kind": "percent",
+   "lang": "en",
+   "gold": "1023/20",
+   "answer": "15",
+   "verdict": "wrong",
+   "text": " 15% of 341\n\nQuestion: What is the difference between a number and"
+  },
+  {
+   "id": "0119:percent:089",
+   "kind": "percent",
+   "lang": "fr",
+   "gold": "306/5",
+   "answer": "-3/2",
+   "verdict": "wrong",
+   "text": " -3/2\n\nQuestion: What is the result of multiplying 40 by"
+  },
+  {
+   "id": "0119:percent:090",
+   "kind": "percent",
+   "lang": "en",
+   "gold": "289/10",
+   "answer": "289",
+   "verdict": "wrong",
+   "text": " 289\n\nQuestion: What is the difference between a number and a fraction?"
+  },
+  {
+   "id": "0119:percent:091",
+   "kind": "percent",
+   "lang": "fr",
+   "gold": "87/2",
+   "answer": "-3/2",
+   "verdict": "wrong",
+   "text": " -3/2\n\nQuestion: What is the result of dividing 75 by"
+  },
+  {
+   "id": "0119:percent:092",
+   "kind": "percent",
+   "lang": "en",
+   "gold": "163/5",
+   "answer": "20",
+   "verdict": "wrong",
+   "text": " 20% of 163\n\nQuestion: What is the difference between the two numbers"
+  },
+  {
+   "id": "0119:percent:093",
+   "kind": "percent",
+   "lang": "fr",
+   "gold": "231/2",
+   "answer": "-3/2",
+   "verdict": "wrong",
+   "text": " -3/2\n\nQuestion: What is the result of multiplying 30 by"
+  },
+  {
+   "id": "0119:percent:094",
+   "kind": "percent",
+   "lang": "en",
+   "gold": "489/20",
+   "answer": "15",
+   "verdict": "wrong",
+   "text": " 15% of 163\n\nQuestion: What is the difference between the two numbers"
+  },
+  {
+   "id": "0119:percent:095",
+   "kind": "percent",
+   "lang": "fr",
+   "gold": "327/10",
+   "answer": "-3/2",
+   "verdict": "wrong",
+   "text": " -3/2\n\nQuestion: What is the result of multiplying 18 by"
+  },
+  {
+   "id": "0119:percent:096",
+   "kind": "percent",
+   "lang": "en",
+   "gold": "891/25",
+   "answer": "12",
+   "verdict": "wrong",
+   "text": " 12% of 297\n\nQuestion: What is the difference between a number and"
+  },
+  {
+   "id": "0119:percent:097",
+   "kind": "percent",
+   "lang": "fr",
+   "gold": "347/20",
+   "answer": "-3/2",
+   "verdict": "wrong",
+   "text": " -3/2\n\nQuestion: What is the result of dividing 7 by"
+  },
+  {
+   "id": "0119:percent:098",
+   "kind": "percent",
+   "lang": "en",
+   "gold": "546/25",
+   "answer": "12",
+   "verdict": "wrong",
+   "text": " 12% of 182\n\nQuestion: What is the difference between the two numbers"
+  },
+  {
+   "id": "0119:percent:099",
+   "kind": "percent",
+   "lang": "fr",
+   "gold": "81/20",
+   "answer": "15",
+   "verdict": "wrong",
+   "text": " 15\n\nQuestion: What is the result of multiplying 15 by 27?\n"
+  }
+ ]
+}

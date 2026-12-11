@@ -1,0 +1,117 @@
+{
+ "order": "0126",
+ "date": "2026-12-10",
+ "gate_categories": [
+  "books",
+  "politics"
+ ],
+ "types": [
+  "comparative",
+  "count",
+  "difference",
+  "generic",
+  "intersection",
+  "multihop",
+  "ordinal",
+  "superlative",
+  "yesno"
+ ],
+ "trained_on": 9611,
+ "calibrated_on": 3189,
+ "planted_left_out": 1200,
+ "thresholds": {
+  "comparative": -2.2055,
+  "count": 2.4281,
+  "difference": -0.7627,
+  "generic": 1.3023,
+  "intersection": -0.3797,
+  "multihop": 0.163,
+  "ordinal": 0.3231,
+  "superlative": 0.1134,
+  "yesno": 0.6272
+ },
+ "probe_ms_a_turn": 0.0265,
+ "gate_filtered": {
+  "comparative": {
+   "refused": 207,
+   "share": 0.8937,
+   "purity": 0.9737,
+   "key_size": 190,
+   "found": true
+  },
+  "superlative": {
+   "refused": 211,
+   "share": 0.7962,
+   "purity": 0.9941,
+   "key_size": 169,
+   "found": true
+  },
+  "count": {
+   "refused": 205,
+   "share": 0.3122,
+   "purity": 1.0,
+   "key_size": 64,
+   "found": false
+  }
+ },
+ "lines": {
+  "found": {
+   "comparative": true,
+   "superlative": true,
+   "count": false
+  },
+  "met": false,
+  "kill": true
+ },
+ "gate_unfiltered": {
+  "comparative": {
+   "refused": 207,
+   "share": 0.8937,
+   "purity": 0.9487,
+   "key_size": 195,
+   "found": true
+  },
+  "superlative": {
+   "refused": 211,
+   "share": 0.7962,
+   "purity": 0.9385,
+   "key_size": 179,
+   "found": true
+  },
+  "count": {
+   "refused": 205,
+   "share": 0.3122,
+   "purity": 0.8533,
+   "key_size": 75,
+   "found": false
+  },
+  "count_key_background": {
+   "turns": 11,
+   "with_count_words": 11
+  }
+ },
+ "background": {
+  "turns": 10492,
+  "keys": {
+   "form:none": 4946,
+   "form:generic": 3478,
+   "form:multihop": 1003,
+   "form:intersection": 755,
+   "form:ordinal": 118,
+   "form:difference": 115,
+   "form:comparative": 29,
+   "form:count": 17,
+   "form:yesno": 16,
+   "form:superlative": 15
+  },
+  "none_share": 0.4714,
+  "candidates_20": [
+   "form:comparative",
+   "form:difference",
+   "form:generic",
+   "form:intersection",
+   "form:multihop",
+   "form:ordinal"
+  ]
+ }
+}

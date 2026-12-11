@@ -1,0 +1,968 @@
+{
+ "order": "0110",
+ "step": 1,
+ "gain": 10.0,
+ "floor": 0.02,
+ "neurons": 8192,
+ "rule": [
+  3.0,
+  10,
+  0.5
+ ],
+ "per_file": true,
+ "calibrated": {
+  "files": [
+   "cal0"
+  ],
+  "offset": -0.306755,
+  "share": 0.02
+ },
+ "pooled": {
+  "cubemind": {
+   "snn": {
+    "files": 11,
+    "cuts": 3118,
+    "found": 1607,
+    "bursts": 1563,
+    "away": 76,
+    "found_share": 0.5154,
+    "away_share": 0.0486,
+    "line": false,
+    "kill": true
+   },
+   "snn_floored": {
+    "files": 11,
+    "cuts": 3118,
+    "found": 1253,
+    "bursts": 835,
+    "away": 2,
+    "found_share": 0.4019,
+    "away_share": 0.0024,
+    "line": false,
+    "kill": true
+   },
+   "dense": {
+    "files": 11,
+    "cuts": 3118,
+    "found": 290,
+    "bursts": 180,
+    "away": 0,
+    "found_share": 0.093,
+    "away_share": 0.0,
+    "line": false,
+    "kill": true
+   }
+  },
+  "true": {
+   "snn": {
+    "files": 6,
+    "cuts": 97,
+    "found": 97,
+    "bursts": 228,
+    "away": 71,
+    "found_share": 1.0,
+    "away_share": 0.3114,
+    "line": false,
+    "kill": false
+   },
+   "snn_floored": {
+    "files": 6,
+    "cuts": 97,
+    "found": 96,
+    "bursts": 119,
+    "away": 14,
+    "found_share": 0.9897,
+    "away_share": 0.1176,
+    "line": true,
+    "kill": false
+   },
+   "dense": {
+    "files": 6,
+    "cuts": 97,
+    "found": 55,
+    "bursts": 55,
+    "away": 0,
+    "found_share": 0.567,
+    "away_share": 0.0,
+    "line": false,
+    "kill": true
+   }
+  }
+ },
+ "event": {
+  "snn": [
+   0.3564,
+   0.2145,
+   0.1183,
+   0.1097,
+   0.1097,
+   0.0783,
+   0.5935,
+   0.1332,
+   0.3886,
+   0.1194,
+   0.1932
+  ],
+  "dense": [
+   0.8474,
+   0.7676,
+   0.6967,
+   0.6999,
+   0.6986,
+   0.6489,
+   0.8582,
+   0.7258,
+   0.8439,
+   0.684,
+   0.7474
+  ]
+ },
+ "files": {
+  "held0": {
+   "offset": -0.34511,
+   "frames": 600,
+   "minutes": 1.0,
+   "ms": 29.7,
+   "ms_a_minute": 29.7,
+   "share": 0.02,
+   "spikes": 138924,
+   "cubemind": {
+    "snn": {
+     "cuts": 79,
+     "found": 17,
+     "bursts": 7,
+     "away": 0
+    },
+    "snn_floored": {
+     "cuts": 79,
+     "found": 12,
+     "bursts": 4,
+     "away": 0
+    },
+    "dense": {
+     "cuts": 79,
+     "found": 7,
+     "bursts": 2,
+     "away": 0
+    }
+   },
+   "true": {
+    "snn": {
+     "cuts": 3,
+     "found": 3,
+     "bursts": 7,
+     "away": 4
+    },
+    "snn_floored": {
+     "cuts": 3,
+     "found": 3,
+     "bursts": 4,
+     "away": 1
+    },
+    "dense": {
+     "cuts": 3,
+     "found": 2,
+     "bursts": 2,
+     "away": 0
+    }
+   },
+   "event": {
+    "snn": {
+     "stretches": 60,
+     "still": 1461.667,
+     "busy": 4101.083,
+     "ratio": 0.3564
+    },
+    "dense": {
+     "stretches": 60,
+     "still": 6910.293,
+     "busy": 8154.424,
+     "ratio": 0.8474
+    }
+   },
+   "hormones": {
+    "rest": {
+     "spikes_vs_rest": 1.0,
+     "modulation": [
+      1.0,
+      10.0
+     ]
+    },
+    "stressed": {
+     "spikes_vs_rest": 0.6883,
+     "modulation": [
+      1.1224,
+      7.5326
+     ]
+    },
+    "alert": {
+     "spikes_vs_rest": 1.2816,
+     "modulation": [
+      0.7902,
+      8.8433
+     ]
+    }
+   }
+  },
+  "held1": {
+   "offset": -0.385877,
+   "frames": 600,
+   "minutes": 1.0,
+   "ms": 27.0,
+   "ms_a_minute": 27.0,
+   "share": 0.02,
+   "spikes": 161409,
+   "cubemind": {
+    "snn": {
+     "cuts": 106,
+     "found": 43,
+     "bursts": 29,
+     "away": 0
+    },
+    "snn_floored": {
+     "cuts": 106,
+     "found": 29,
+     "bursts": 14,
+     "away": 0
+    },
+    "dense": {
+     "cuts": 106,
+     "found": 3,
+     "bursts": 2,
+     "away": 0
+    }
+   },
+   "true": {
+    "snn": {
+     "cuts": 7,
+     "found": 7,
+     "bursts": 29,
+     "away": 18
+    },
+    "snn_floored": {
+     "cuts": 7,
+     "found": 7,
+     "bursts": 14,
+     "away": 6
+    },
+    "dense": {
+     "cuts": 7,
+     "found": 2,
+     "bursts": 2,
+     "away": 0
+    }
+   },
+   "event": {
+    "snn": {
+     "stretches": 60,
+     "still": 1215.167,
+     "busy": 5664.75,
+     "ratio": 0.2145
+    },
+    "dense": {
+     "stretches": 60,
+     "still": 7125.64,
+     "busy": 9283.157,
+     "ratio": 0.7676
+    }
+   },
+   "hormones": {
+    "rest": {
+     "spikes_vs_rest": 1.0,
+     "modulation": [
+      1.0,
+      10.0
+     ]
+    },
+    "stressed": {
+     "spikes_vs_rest": 0.7408,
+     "modulation": [
+      1.1224,
+      7.5326
+     ]
+    },
+    "alert": {
+     "spikes_vs_rest": 1.2762,
+     "modulation": [
+      0.7902,
+      8.8433
+     ]
+    }
+   }
+  },
+  "held2": {
+   "offset": -0.415293,
+   "frames": 600,
+   "minutes": 1.0,
+   "ms": 26.4,
+   "ms_a_minute": 26.4,
+   "share": 0.02,
+   "spikes": 203877,
+   "cubemind": {
+    "snn": {
+     "cuts": 83,
+     "found": 52,
+     "bursts": 32,
+     "away": 0
+    },
+    "snn_floored": {
+     "cuts": 83,
+     "found": 32,
+     "bursts": 15,
+     "away": 0
+    },
+    "dense": {
+     "cuts": 83,
+     "found": 21,
+     "bursts": 10,
+     "away": 0
+    }
+   },
+   "true": {
+    "snn": {
+     "cuts": 15,
+     "found": 15,
+     "bursts": 32,
+     "away": 10
+    },
+    "snn_floored": {
+     "cuts": 15,
+     "found": 14,
+     "bursts": 15,
+     "away": 1
+    },
+    "dense": {
+     "cuts": 15,
+     "found": 10,
+     "bursts": 10,
+     "away": 0
+    }
+   },
+   "event": {
+    "snn": {
+     "stretches": 60,
+     "still": 1106.917,
+     "busy": 9356.917,
+     "ratio": 0.1183
+    },
+    "dense": {
+     "stretches": 60,
+     "still": 7403.441,
+     "busy": 10626.035,
+     "ratio": 0.6967
+    }
+   },
+   "hormones": {
+    "rest": {
+     "spikes_vs_rest": 1.0,
+     "modulation": [
+      1.0,
+      10.0
+     ]
+    },
+    "stressed": {
+     "spikes_vs_rest": 0.8064,
+     "modulation": [
+      1.1224,
+      7.5326
+     ]
+    },
+    "alert": {
+     "spikes_vs_rest": 1.2817,
+     "modulation": [
+      0.7902,
+      8.8433
+     ]
+    }
+   }
+  },
+  "held3": {
+   "offset": -0.47372,
+   "frames": 600,
+   "minutes": 1.0,
+   "ms": 30.1,
+   "ms_a_minute": 30.1,
+   "share": 0.02,
+   "spikes": 217954,
+   "cubemind": {
+    "snn": {
+     "cuts": 47,
+     "found": 41,
+     "bursts": 65,
+     "away": 7
+    },
+    "snn_floored": {
+     "cuts": 47,
+     "found": 30,
+     "bursts": 26,
+     "away": 0
+    },
+    "dense": {
+     "cuts": 47,
+     "found": 14,
+     "bursts": 8,
+     "away": 0
+    }
+   },
+   "true": {
+    "snn": {
+     "cuts": 18,
+     "found": 18,
+     "bursts": 65,
+     "away": 27
+    },
+    "snn_floored": {
+     "cuts": 18,
+     "found": 18,
+     "bursts": 26,
+     "away": 3
+    },
+    "dense": {
+     "cuts": 18,
+     "found": 8,
+     "bursts": 8,
+     "away": 0
+    }
+   },
+   "event": {
+    "snn": {
+     "stretches": 60,
+     "still": 967.5,
+     "busy": 8821.167,
+     "ratio": 0.1097
+    },
+    "dense": {
+     "stretches": 60,
+     "still": 7910.863,
+     "busy": 11302.526,
+     "ratio": 0.6999
+    }
+   },
+   "hormones": {
+    "rest": {
+     "spikes_vs_rest": 1.0,
+     "modulation": [
+      1.0,
+      10.0
+     ]
+    },
+    "stressed": {
+     "spikes_vs_rest": 0.8234,
+     "modulation": [
+      1.1224,
+      7.5326
+     ]
+    },
+    "alert": {
+     "spikes_vs_rest": 1.2701,
+     "modulation": [
+      0.7902,
+      8.8433
+     ]
+    }
+   }
+  },
+  "held4": {
+   "offset": -0.404068,
+   "frames": 600,
+   "minutes": 1.0,
+   "ms": 29.2,
+   "ms_a_minute": 29.2,
+   "share": 0.02,
+   "spikes": 229795,
+   "cubemind": {
+    "snn": {
+     "cuts": 45,
+     "found": 37,
+     "bursts": 36,
+     "away": 0
+    },
+    "snn_floored": {
+     "cuts": 45,
+     "found": 36,
+     "bursts": 27,
+     "away": 0
+    },
+    "dense": {
+     "cuts": 45,
+     "found": 26,
+     "bursts": 18,
+     "away": 0
+    }
+   },
+   "true": {
+    "snn": {
+     "cuts": 27,
+     "found": 27,
+     "bursts": 36,
+     "away": 1
+    },
+    "snn_floored": {
+     "cuts": 27,
+     "found": 27,
+     "bursts": 27,
+     "away": 0
+    },
+    "dense": {
+     "cuts": 27,
+     "found": 18,
+     "bursts": 18,
+     "away": 0
+    }
+   },
+   "event": {
+    "snn": {
+     "stretches": 60,
+     "still": 942.833,
+     "busy": 8593.417,
+     "ratio": 0.1097
+    },
+    "dense": {
+     "stretches": 60,
+     "still": 7116.375,
+     "busy": 10186.121,
+     "ratio": 0.6986
+    }
+   },
+   "hormones": {
+    "rest": {
+     "spikes_vs_rest": 1.0,
+     "modulation": [
+      1.0,
+      10.0
+     ]
+    },
+    "stressed": {
+     "spikes_vs_rest": 0.8477,
+     "modulation": [
+      1.1224,
+      7.5326
+     ]
+    },
+    "alert": {
+     "spikes_vs_rest": 1.2992,
+     "modulation": [
+      0.7902,
+      8.8433
+     ]
+    }
+   }
+  },
+  "held5": {
+   "offset": -0.422765,
+   "frames": 600,
+   "minutes": 1.0,
+   "ms": 27.2,
+   "ms_a_minute": 27.2,
+   "share": 0.02,
+   "spikes": 223718,
+   "cubemind": {
+    "snn": {
+     "cuts": 67,
+     "found": 58,
+     "bursts": 59,
+     "away": 2
+    },
+    "snn_floored": {
+     "cuts": 67,
+     "found": 51,
+     "bursts": 33,
+     "away": 0
+    },
+    "dense": {
+     "cuts": 67,
+     "found": 30,
+     "bursts": 15,
+     "away": 0
+    }
+   },
+   "true": {
+    "snn": {
+     "cuts": 27,
+     "found": 27,
+     "bursts": 59,
+     "away": 11
+    },
+    "snn_floored": {
+     "cuts": 27,
+     "found": 27,
+     "bursts": 33,
+     "away": 3
+    },
+    "dense": {
+     "cuts": 27,
+     "found": 15,
+     "bursts": 15,
+     "away": 0
+    }
+   },
+   "event": {
+    "snn": {
+     "stretches": 60,
+     "still": 666.167,
+     "busy": 8512.0,
+     "ratio": 0.0783
+    },
+    "dense": {
+     "stretches": 60,
+     "still": 6914.28,
+     "busy": 10655.019,
+     "ratio": 0.6489
+    }
+   },
+   "hormones": {
+    "rest": {
+     "spikes_vs_rest": 1.0,
+     "modulation": [
+      1.0,
+      10.0
+     ]
+    },
+    "stressed": {
+     "spikes_vs_rest": 0.8348,
+     "modulation": [
+      1.1224,
+      7.5326
+     ]
+    },
+    "alert": {
+     "spikes_vs_rest": 1.2886,
+     "modulation": [
+      0.7902,
+      8.8433
+     ]
+    }
+   }
+  },
+  "bear": {
+   "offset": -0.61072,
+   "frames": 63,
+   "minutes": 0.42,
+   "ms": 2.0,
+   "ms_a_minute": 4.7,
+   "share": 0.02,
+   "spikes": 15784,
+   "cubemind": {
+    "snn": {
+     "cuts": 9,
+     "found": 0,
+     "bursts": 0,
+     "away": 0
+    },
+    "snn_floored": {
+     "cuts": 9,
+     "found": 0,
+     "bursts": 0,
+     "away": 0
+    },
+    "dense": {
+     "cuts": 9,
+     "found": 0,
+     "bursts": 0,
+     "away": 0
+    }
+   },
+   "event": {
+    "snn": {
+     "stretches": 25,
+     "still": 462.2,
+     "busy": 778.8,
+     "ratio": 0.5935
+    },
+    "dense": {
+     "stretches": 25,
+     "still": 2614.066,
+     "busy": 3046.049,
+     "ratio": 0.8582
+    }
+   },
+   "hormones": {
+    "rest": {
+     "spikes_vs_rest": 1.0,
+     "modulation": [
+      1.0,
+      10.0
+     ]
+    },
+    "stressed": {
+     "spikes_vs_rest": 0.7401,
+     "modulation": [
+      1.1224,
+      7.5326
+     ]
+    },
+    "alert": {
+     "spikes_vs_rest": 1.232,
+     "modulation": [
+      0.7902,
+      8.8433
+     ]
+    }
+   }
+  },
+  "fastpaced": {
+   "offset": -1.069776,
+   "frames": 112,
+   "minutes": 0.498,
+   "ms": 3.9,
+   "ms_a_minute": 7.9,
+   "share": 0.02,
+   "spikes": 40671,
+   "cubemind": {
+    "snn": {
+     "cuts": 15,
+     "found": 1,
+     "bursts": 6,
+     "away": 5
+    },
+    "snn_floored": {
+     "cuts": 15,
+     "found": 0,
+     "bursts": 0,
+     "away": 0
+    },
+    "dense": {
+     "cuts": 15,
+     "found": 0,
+     "bursts": 0,
+     "away": 0
+    }
+   },
+   "event": {
+    "snn": {
+     "stretches": 30,
+     "still": 363.667,
+     "busy": 2730.667,
+     "ratio": 0.1332
+    },
+    "dense": {
+     "stretches": 30,
+     "still": 5432.802,
+     "busy": 7485.756,
+     "ratio": 0.7258
+    }
+   },
+   "hormones": {
+    "rest": {
+     "spikes_vs_rest": 1.0,
+     "modulation": [
+      1.0,
+      10.0
+     ]
+    },
+    "stressed": {
+     "spikes_vs_rest": 0.8277,
+     "modulation": [
+      1.1224,
+      7.5326
+     ]
+    },
+    "alert": {
+     "spikes_vs_rest": 1.1935,
+     "modulation": [
+      0.7902,
+      8.8433
+     ]
+    }
+   }
+  },
+  "emotion_relief": {
+   "offset": -0.639392,
+   "frames": 65,
+   "minutes": 0.434,
+   "ms": 2.1,
+   "ms_a_minute": 4.8,
+   "share": 0.02,
+   "spikes": 17205,
+   "cubemind": {
+    "snn": {
+     "cuts": 5,
+     "found": 0,
+     "bursts": 0,
+     "away": 0
+    },
+    "snn_floored": {
+     "cuts": 5,
+     "found": 0,
+     "bursts": 0,
+     "away": 0
+    },
+    "dense": {
+     "cuts": 5,
+     "found": 0,
+     "bursts": 0,
+     "away": 0
+    }
+   },
+   "event": {
+    "snn": {
+     "stretches": 26,
+     "still": 487.4,
+     "busy": 1254.4,
+     "ratio": 0.3886
+    },
+    "dense": {
+     "stretches": 26,
+     "still": 2939.953,
+     "busy": 3483.68,
+     "ratio": 0.8439
+    }
+   },
+   "hormones": {
+    "rest": {
+     "spikes_vs_rest": 1.0,
+     "modulation": [
+      1.0,
+      10.0
+     ]
+    },
+    "stressed": {
+     "spikes_vs_rest": 0.7491,
+     "modulation": [
+      1.1224,
+      7.5326
+     ]
+    },
+    "alert": {
+     "spikes_vs_rest": 1.2364,
+     "modulation": [
+      0.7902,
+      8.8433
+     ]
+    }
+   }
+  },
+  "music_video_explosions": {
+   "offset": -0.672888,
+   "frames": 1505,
+   "minutes": 2.508,
+   "ms": 64.4,
+   "ms_a_minute": 25.7,
+   "share": 0.02,
+   "spikes": 606721,
+   "cubemind": {
+    "snn": {
+     "cuts": 129,
+     "found": 124,
+     "bursts": 151,
+     "away": 20
+    },
+    "snn_floored": {
+     "cuts": 129,
+     "found": 108,
+     "bursts": 83,
+     "away": 2
+    },
+    "dense": {
+     "cuts": 129,
+     "found": 21,
+     "bursts": 13,
+     "away": 0
+    }
+   },
+   "event": {
+    "snn": {
+     "stretches": 151,
+     "still": 1181.8,
+     "busy": 9898.634,
+     "ratio": 0.1194
+    },
+    "dense": {
+     "stretches": 151,
+     "still": 10432.765,
+     "busy": 15253.449,
+     "ratio": 0.684
+    }
+   },
+   "hormones": {
+    "rest": {
+     "spikes_vs_rest": 1.0,
+     "modulation": [
+      1.0,
+      10.0
+     ]
+    },
+    "stressed": {
+     "spikes_vs_rest": 0.859,
+     "modulation": [
+      1.1224,
+      7.5326
+     ]
+    },
+    "alert": {
+     "spikes_vs_rest": 1.2514,
+     "modulation": [
+      0.7902,
+      8.8433
+     ]
+    }
+   }
+  },
+  "bear2": {
+   "offset": -0.611922,
+   "frames": 36364,
+   "minutes": 60.667,
+   "ms": 1627.3,
+   "ms_a_minute": 26.8,
+   "share": 0.02,
+   "spikes": 11259747,
+   "cubemind": {
+    "snn": {
+     "cuts": 2533,
+     "found": 1234,
+     "bursts": 1178,
+     "away": 42
+    },
+    "snn_floored": {
+     "cuts": 2533,
+     "found": 955,
+     "bursts": 633,
+     "away": 0
+    },
+    "dense": {
+     "cuts": 2533,
+     "found": 168,
+     "bursts": 112,
+     "away": 0
+    }
+   },
+   "event": {
+    "snn": {
+     "stretches": 3640,
+     "still": 1375.216,
+     "busy": 7117.236,
+     "ratio": 0.1932
+    },
+    "dense": {
+     "stretches": 3640,
+     "still": 10067.282,
+     "busy": 13469.767,
+     "ratio": 0.7474
+    }
+   },
+   "hormones": {
+    "rest": {
+     "spikes_vs_rest": 1.0,
+     "modulation": [
+      1.0,
+      10.0
+     ]
+    },
+    "stressed": {
+     "spikes_vs_rest": 0.8007,
+     "modulation": [
+      1.1224,
+      7.5326
+     ]
+    },
+    "alert": {
+     "spikes_vs_rest": 1.2377,
+     "modulation": [
+      0.7902,
+      8.8433
+     ]
+    }
+   }
+  }
+ }
+}

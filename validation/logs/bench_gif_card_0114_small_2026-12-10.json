@@ -1,0 +1,15 @@
+{
+ "order": "0114",
+ "threads": "6",
+ "cpu": {
+  "day_calibrate_s": 25.511,
+  "day_request_ms": 1.495,
+  "turn_ms": 8.065
+ },
+ "card": {
+  "day_calibrate_s": 2.699,
+  "day_request_ms": 1.345,
+  "turn_ms": 1.246
+ },
+ "equal": true
+}

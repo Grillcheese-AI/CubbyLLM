@@ -1,0 +1,41 @@
+{
+ "order": "0114",
+ "threads": "6",
+ "card": true,
+ "first_call_s": 0.164,
+ "equality": {
+  "pieces": 4096,
+  "neurons": 8192,
+  "hold": 8,
+  "top_count": 122.0,
+  "reaches_L_share": 0.5934581458568573,
+  "equal_share": 1.0,
+  "max_diff": 0.0,
+  "pairs_differing": 0,
+  "v_rel": 0.0,
+  "theta_rel": 0.0,
+  "cpu_s": 3.29,
+  "card_s": 0.308
+ },
+ "timeline": {
+  "rows": 36364,
+  "source": "synthetic 36364"
+ },
+ "cpu": {
+  "calibrate_s": 605.53,
+  "run_s": 23.579,
+  "total_s": 629.109,
+  "offset": -1.1544859409332275,
+  "share": 0.02
+ },
+ "card_arm": {
+  "calibrate_s": 70.9,
+  "run_s": 2.306,
+  "total_s": 73.206,
+  "offset": -1.1544859409332275,
+  "share": 0.02
+ },
+ "speedup": 8.59,
+ "same_offset": true,
+ "activity_equal": true
+}

@@ -1,0 +1,49 @@
+{
+ "order": "0116",
+ "date": "2026-12-10",
+ "shape": [
+  128000,
+  1024
+ ],
+ "arms": {
+  "M8": {
+   "max_abs_diff_vs_rebuilt": 1e-06,
+   "batch1": {
+    "pq": 1.034,
+    "dense": 1.602,
+    "speedup": 1.55
+   },
+   "batch32": {
+    "pq": 31.996,
+    "dense": 19.591,
+    "speedup": 0.61
+   }
+  },
+  "M16": {
+   "max_abs_diff_vs_rebuilt": 1e-06,
+   "batch1": {
+    "pq": 1.097,
+    "dense": 1.616,
+    "speedup": 1.47
+   },
+   "batch32": {
+    "pq": 33.728,
+    "dense": 19.098,
+    "speedup": 0.57
+   }
+  },
+  "M32": {
+   "max_abs_diff_vs_rebuilt": 1e-06,
+   "batch1": {
+    "pq": 1.208,
+    "dense": 1.751,
+    "speedup": 1.45
+   },
+   "batch32": {
+    "pq": 36.827,
+    "dense": 19.298,
+    "speedup": 0.52
+   }
+  }
+ }
+}

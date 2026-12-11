@@ -122,6 +122,13 @@ def load(bench: str) -> list[dict]:
     if bench == "opposites":                             # 0054's addendum, built by opposites.py from Wikidata
         from system_eval.opposites import out_path
         return [json.loads(x) for x in open(out_path(), encoding="utf-8") if x.strip()]
+    if bench == "mintaka0122":                           # order 0122: Mintaka train's comparative, superlative and count
+        from retrieval_sets.common import raw_dir        # questions in English (CC BY 4.0), its own type labels
+        rs = json.load(open(os.path.join(raw_dir("mintaka"), "mintaka_train.json"), encoding="utf-8"))
+        return [{"id": f"mintaka:{r['id']}", "bench": bench, "question": r["question"],
+                 "golds": [str((r.get("answer") or {}).get("mention") or "")], "seen": False,
+                 "meta": {"type": r["complexityType"], "category": r["category"]}}
+                for r in rs if r["complexityType"] in ("comparative", "superlative", "count")]
     raise KeyError(bench)
 
 

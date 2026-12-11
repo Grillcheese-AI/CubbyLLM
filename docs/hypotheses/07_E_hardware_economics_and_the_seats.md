@@ -1536,3 +1536,26 @@ grilly2. **Gate (proposed, fixed in the order):** the expert speaks a good reply
 by more than the gap between two seeds, and its decode step is within 10% of the bare base's with every seat resident
 on the 12 GB card. **Kill (proposed):** no better than the rank-16 seat on spoken good replies, or it does not fit on
 the card beside the other seats. Status: PROPOSED.
+
+**H-E26 - (added 2026-12-10, order 0119) Explicit mathematics through a helper that proposes and the VM that checks:
+SymPy on the host (sandboxed, fed a parsed tree, never text) computes, the VM checks each answer (recomputed,
+substituted, or equal at 16 exact rational points), and Cubby is right on at least 99% of arithmetic, fractions,
+percents and linear equations with 0 spoken wrong.** Source: Nick, 2026-12-10 ("we can use sympy before sending to
+the vm", latexexpr for showing the steps, and Z3 for constraint systems, a model checked by substitution). It meets the three reasons SymPy inside the VM was set aside in 0086
+(Python in the VM, `sympify` on text, `simplify` as a verdict). **Kill:** a wrong answer the VM certified, or an input
+the parser ran as code. Status: **PROPOSED**.
+
+**H-E27 - (added 2026-12-10, order 0120) Routing proposed by the model, inside a closed menu the harness enforces and
+with up to 3 routes when one refuses, answers more turns right than the hand-written thalamus with no more spoken
+wrong.** Source: Nick, 2026-12-10 ("While the answer is confirmed by the vm, cubby needs a minimum of thinking
+autonomy to be able to decide where to route the request"). The harness's rule becomes: the model proposes the
+route, the registry decides whether it runs; grants, `NEVER_LIVE` and `NO_EXTERNAL` unchanged. **Line:** right at
+least the thalamus's + 5 points end to end, spoken wrong not above it, at most 300 ms added (median). **Kill:** more
+spoken wrong, or no more right. Status: **PROPOSED**.
+
+**H-E28 - (added 2026-12-10, order 0121) A word problem stated as constraints (one a sentence, over the host's slots),
+solved by Z3 and checked by the VM, beats the step loop: the 450M only translates sentences into relations, and the
+solver, not the model, finds the order H-E19 found it picks poorly.** Source: Nick, 2026-12-10 (his Z3 bat-and-ball
+example, then "yes" to the order). Rows converted by rule from TinyGSM's programs, each solved and VM-checked.
+**Gate:** at least 37 right and 0 wrong on 0078's 80:200 (S1: 32 and 0). **Kill:** fewer than 32 right, or any
+wrong. Status: **PROPOSED**.

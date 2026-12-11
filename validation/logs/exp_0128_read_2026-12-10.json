@@ -1,0 +1,110 @@
+{
+ "order": "0128",
+ "date": "2026-12-10",
+ "n_fit": 26421,
+ "n_choose": 21082,
+ "n_held": 8682,
+ "n_draw2": 1000,
+ "grid": [
+  {
+   "pool": "mean",
+   "C": 0.01,
+   "petal": 0.5346,
+   "label": 0.4727
+  },
+  {
+   "pool": "mean",
+   "C": 0.1,
+   "petal": 0.4886,
+   "label": 0.4232
+  },
+  {
+   "pool": "mean",
+   "C": 1.0,
+   "petal": 0.4557,
+   "label": 0.3864
+  },
+  {
+   "pool": "last",
+   "C": 0.01,
+   "petal": 0.4944,
+   "label": 0.429
+  },
+  {
+   "pool": "last",
+   "C": 0.1,
+   "petal": 0.4601,
+   "label": 0.3902
+  },
+  {
+   "pool": "last",
+   "C": 1.0,
+   "petal": 0.4315,
+   "label": 0.3543
+  }
+ ],
+ "chosen": {
+  "pool": "mean",
+  "C": 0.01
+ },
+ "draw2": {
+  "petal": 0.503,
+  "label": 0.439,
+  "named_a_petal": 1.0,
+  "label_in_goemotions": 1.0,
+  "by_petal": {
+   "joy": {
+    "n": 105,
+    "petal": 0.6381,
+    "label": 0.581
+   },
+   "trust": {
+    "n": 220,
+    "petal": 0.7545,
+    "label": 0.5909
+   },
+   "fear": {
+    "n": 20,
+    "petal": 0.75,
+    "label": 0.75
+   },
+   "surprise": {
+    "n": 71,
+    "petal": 0.2676,
+    "label": 0.2394
+   },
+   "sadness": {
+    "n": 58,
+    "petal": 0.5,
+    "label": 0.3448
+   },
+   "disgust": {
+    "n": 45,
+    "petal": 0.4,
+    "label": 0.3778
+   },
+   "anger": {
+    "n": 95,
+    "petal": 0.4211,
+    "label": 0.3368
+   },
+   "anticipation": {
+    "n": 75,
+    "petal": 0.4933,
+    "label": 0.4667
+   },
+   "calm": {
+    "n": 311,
+    "petal": 0.3601,
+    "label": 0.3601
+   }
+  }
+ },
+ "says_neutral": 196,
+ "probe_ms_a_comment": 0.0073,
+ "lines": {
+  "line": 0.597,
+  "met": false,
+  "kill": true
+ }
+}

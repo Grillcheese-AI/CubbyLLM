@@ -695,3 +695,42 @@ A passes. **Kill:** the held right rate up less than 5 points on both keys; dopa
 STDP; wd/en losing more than 1 point after a wd/fr day (H-A1's failure); or wrong verdicts on the held set above the
 base's. A dense learner matching the spiking one kills the spiking part only: the rule survives, without spikes. Status:
 **proposed** (2026-11-05).
+
+**H-A17 - (added 2026-12-10, order 0122) Refused turns grouped by their words find gaps the skill signature cannot
+express: on 0049's stream, Mintaka's comparative, superlative and count questions (refused before any program
+exists) each land in one group holding at least 70% of them at a purity of at least 0.8, with no more false groups
+than planted ones; 0049's probe still decides whether a group is a gap.** Source: Nick, 2026-12-10 ("yes", after
+the review of AURA Hilbert's Layer Matrix, whose residuals were grouped into "concepts" with no task measure). For
+H-A15. **Kill:** a planted type not found, or false groups outnumbering planted ones. Status: **FALSIFIED** (2026-12-10, order 0122, merged on Nick's "yes"). On the gate, no planted type was found:
+- superlative's best group held 16.6% of its refused turns, at purity 0.83;
+- count's largest group held 37%, at purity 0.56;
+- comparative had no group at purity 0.8;
+- the line was 70% at purity 0.8.
+The served word table's codes group refusals by topic. Next: H-A18.
+
+**H-A18 - (added 2026-12-10, order 0123) The programs seat's state carries a question's form: on Mintaka's train
+questions, a linear probe of the 450M emitter's state, fit on six categories, separates comparative, superlative and
+count each from Mintaka's eight other types on two held-out categories at an AUROC of at least 0.85.** Source: Nick,
+2026-12-10 ("yes", after CubbyConsul's board reviewed 0122). For H-A15, after H-A17. **Kill:** any of the three
+under 0.85; the read is void if shuffled labels reach 0.60. Status: **SUPPORTED** (2026-12-10, order 0123, merged on
+Nick's "continue"). On the gate (books, politics), comparative scored 0.994, superlative 0.989 and count 0.9821;
+shuffled labels scored 0.48 to 0.52. This is a supervised probe: the word codes reach 0.9895, 0.9662 and 0.9789
+with labels too, so separability is shown, not grouping. Next: H-A19.
+
+**H-A19 - (added 2026-12-10, order 0124) Refused turns grouped by the programs seat's centred state, with no labels,
+find the planted forms. On 0122's set, with the background's own count, superlative and comparative wordings
+removed, comparative, superlative and count each land in one group holding at least 70% of their refused gate turns,
+at a purity of at least 0.8.** Source: Nick, 2026-12-10 ("continue", after 0123). For H-A15, after H-A17 and
+H-A18. **Kill:** a planted type not found, or the background with each dimension permuted across turns forming at
+least half as many groups as the real background. Status: **FALSIFIED** (2026-12-10, order 0124,
+merged on Nick's "yes"). On the gate, the standardised state found count: 82.0% in one group, at purity 1.0.
+Superlative (32.2%, purity 0.89) and comparative (27.5%, purity 0.93) split into several pure groups. The permuted
+control formed 0 groups, against 47.
+
+**H-A20 - (added 2026-12-10, order 0126) Refusals with no program, keyed by supervised form probes on the programs
+seat's state (Mintaka's nine types, trained without 0122's planted questions), put each planted form in its own
+key: comparative, superlative and count each hold at least 70% of their refused gate turns in their key, at a
+purity of at least 0.8 (0124's filtered set).** Source: Nick, 2026-12-10 ("Both", after 0124 was killed). For
+H-A15, after H-A19. **Kill:** any of the three under the line. Status: **FALSIFIED** (2026-12-10, order 0126, merged on Nick's "yes"). On the gate, comparative
+reached 89.4% (purity 0.974) and superlative 79.6% (purity 0.994). Count reached only 31.2%, at purity 1.0: its
+own 1% threshold held it back, while its probe was the best one for 182 of its 205 turns.

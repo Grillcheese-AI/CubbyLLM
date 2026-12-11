@@ -225,6 +225,9 @@ class AskProfile:
         number in it occurs in the facts. No talk adapter mounted (a programs-only emitter): None, and
         the facts are the reply."""
         from cubbyllm.reasoning import events as ev
+        from ..speech import talk_mode                  # order 0118: in direct, the plain answer is said, so no
+        if not talk_mode.paraphrase_wanted():           # paraphrase is computed (unset or chatty: as before)
+            return None
         adapters = getattr(self.emitter, "adapters", None)
         if not isinstance(adapters, dict) or "talk" not in adapters or not getattr(self.emitter, "is_split", False):
             return None

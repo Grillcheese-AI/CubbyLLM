@@ -4,7 +4,8 @@ continuation to its stable_end 3.83B), so 4.92B here: 25,025 steps of 196,608. O
 (`token_cache_c3`). Thin notebook; the logic is validation/train_base.py. The slice carries the 13 sources (blocks
 neither earlier run read, held-out tails byte for byte the same) at 62% of the draw (at most one pass of any shard
 over 1M tokens) and four shards at fixed shares, each read apart (`CB_SHARE_JSON`): entities 30% (Wikidata, wider
-coverage: Nick), math 5%, chat 3%, convs 0.04%. Re-run after
+coverage: Nick), plans 5% (order 0115: TinyGSM's plans as the emitter's step rows; Nick took it from math,
+now 0, still read apart), chat 3%, convs 0.04%. Re-run after
 editing:
     python notebooks/_build_more_tokens_0109.py
 """
@@ -16,7 +17,7 @@ OUT = HERE / "more_tokens_0109.ipynb"
 
 SEEN, PARAMS, TOKENS_PER_STEP = 2_770_000_000 + 3_833_856_000, 576_200_000, 196_608
 STEPS = round((20 * PARAMS - SEEN) / TOKENS_PER_STEP)          # 25,025
-SHARES = {"entities": 0.30, "math": 0.05, "chat": 0.03, "convs": 0.0004}
+SHARES = {"entities": 0.30, "math": 0.0, "plans": 0.05, "chat": 0.03, "convs": 0.0004}   # 0115 (Nick: "a"): plans takes math's 5%
 COMMON = dict(CB_D="1024", CB_HEADS="4", CB_WINDOW="512", CB_ATTN_EVERY="3", CB_S="1024",
               CB_TOKENS_PER_STEP="196608", CB_LR="3e-4", CB_BETA2="0.95", CB_WD="0.1", CB_CLIP="1.0",
               CB_WARMUP="100", CB_DECAY_FRAC="0.2", CB_STEPS=str(STEPS), CB_HOURS="60", CB_SEED="9", CB_EVAL="250", CB_GEN="500",
@@ -46,7 +47,8 @@ CELLS = [
 arm dropped: it would need ~19.5B). On `token_cache_c3`: the pinned cache's 13 sources from blocks neither earlier run
 read, their held-out tails byte for byte the same as both earlier caches, so the held-out mix is comparable to today's
 2.2265. Shares of the draw, each read apart: `entities` {E:.0%} (Wikidata: every labelled, described
-entity, its dates, era and facts; held-out entities never trained), `math` 5%, `chat` 3%, `convs` 0.04%; the 13
+entity, its dates, era and facts; held-out entities never trained), `plans` 5% (0115: TinyGSM's plans in the
+emitter's step rows, every value the VM's; `math` 0, its held-out still read), `chat` 3%, `convs` 0.04%; the 13
 sources 62%.
 
 Today's recipe: lr 3e-4 (warmup 100), the decay the last 20% of the steps, beta2 0.95, weight decay 0.1, clip 1.0,
@@ -82,7 +84,7 @@ names = sorted(json.load(open(f'{CACHE_DRV}/_sizes.json')))
 bad = [n for n in names if not os.path.exists(f'{CACHE}/{n}.u32')
        or os.path.getsize(f'{CACHE}/{n}.u32') != os.path.getsize(f'{CACHE_DRV}/{n}.u32')]
 assert not bad, f'missing or short, rerun this cell: {bad}'
-assert {'entities', 'math', 'chat', 'convs'} <= set(names), names
+assert {'entities', 'math', 'plans', 'chat', 'convs'} <= set(names), names
 if not os.path.exists(TOKENIZER):
     os.makedirs(os.path.dirname(TOKENIZER), exist_ok=True)
     !cp "{DRIVE}/token_cache_base/tokenizer/grillcheese_bbpe128k.json" "{TOKENIZER}"
@@ -149,16 +151,16 @@ for a, name in (('A', 'more_A'),):
     run_name, s_end = SRC[a]                              # the start check: step 0 on the same tails as the log
     logged = [r for r in vals(run_name) if r['step'] <= s_end][-1]
     shared = [k for k in first['val'] if not k.startswith('_') and k in logged['val']
-              and k not in ('entities', 'math', 'chat', 'convs')]
+              and k not in ('entities', 'math', 'plans', 'chat', 'convs')]
     worst = max(abs(first['val'][k] - logged['val'][k]) for k in shared)
     print(f"arm {a} start check: step 0 against {run_name}'s log at step {logged['step']:,}, {len(shared)} sources, "
           f"largest difference {worst:.4f} -> {'LOADS RIGHT' if worst <= 0.02 else 'CHECK THE LOAD'}")
     ends[a] = last['val']['_mix']
     print(f"arm {a}: step {last['step']:,}  mix {last['val']['_mix']:.4f} (start {first['val']['_mix']:.4f})  "
           f"copy {last['val']['_copy']:.3f}")
-    for s in ('entities', 'math', 'chat', 'convs'):
+    for s in ('entities', 'math', 'plans', 'chat', 'convs'):
         print(f"   {s:9s} held-out {first['val'][s]:.4f} at step {first['step']} -> {last['val'][s]:.4f}")
-    for k in sorted(k for k in last['val'] if not k.startswith('_') and k not in ('entities', 'math', 'chat', 'convs')):
+    for k in sorted(k for k in last['val'] if not k.startswith('_') and k not in ('entities', 'math', 'plans', 'chat', 'convs')):
         print(f"   {k:16s} {last['val'][k]:.4f}")
 if 'A' in ends:
     m = ends['A']
