@@ -1,5 +1,5 @@
 # 0121 — Word problems as constraints: the emitter states the problem, Z3 solves it, the VM checks the solution
-status: approved (Nick: "yes"); taker: Code A, after 0119 (it builds the Z3 helper this order uses), unless Nick names Code B
+status: in progress (Code A, 2026-12-11; approved by Nick: "yes"); taker: Code A, after 0119 (it builds the Z3 helper this order uses), unless Nick names Code B
 written: 2026-12-10 by Cowork · approved: 2026-12-10 by Nick ("yes", to "Should I write the word-problems-as-constraints order?", after his Z3 bat-and-ball example) · hypothesis: H-E28 (new, `docs/hypotheses/07_E_hardware_economics_and_the_seats.md`)
 
 ## Why
