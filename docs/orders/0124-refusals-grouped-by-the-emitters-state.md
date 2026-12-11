@@ -1,5 +1,5 @@
 # 0124 — Refusals grouped by what the emitter's state says they ask: 0122 again, on the state 0123 measured
-status: in progress (Cowork, 2026-12-10, on Nick's "continue"); taker: Cowork, on `cowork/0124`, the CPU only
+status: review (Cowork, 2026-12-10: killed by the line, count found, superlative and comparative split into pure groups; merging waits for Nick); taker: Cowork, on `cowork/0124`
 written: 2026-12-10 by Cowork · approved: 2026-12-10 by Nick ("continue", to 0123's question: merge, record H-A18,
 write the regrouping as 0124) · hypothesis: H-A19 (new, `docs/hypotheses/03_A_memory_and_forgetting.md`); after H-A17, H-A18
 
@@ -67,11 +67,57 @@ of its refusals say "how many"), so even a perfect grouping of count questions c
   0049's T1 night.
 
 ## Report
-<!-- the taker fills this in, then sets status: review -->
-- **Commits:**
+- **Commits:** `169da49` (the script and tests, before any grouping on the state) and this one, on `cowork/0124`
+  (local, not pushed).
 - **Files:**
-- **Tests:**
-- **Measured:** <against each acceptance line>
-- **Not verified here:**
+  - `validation/exp_0124_state_groups.py` (STANDALONE) and `tests/test_exp_0124_state_groups.py`;
+  - the log `validation/logs/exp_0124_2026-12-10.json` (numbers only);
+  - the groups' codes and types, off the repo: `<data>/selfimprove/groups_0124_2026-12-10.json`.
+- **Tests:** 3 new, which pin the form rule, the noise control and the centring. With 0122's tests: 9 passed.
+- **Measured** (the CPU; no card time):
+  - **The form rule** removed 2,087 of the 10,492 background turns, leaving 8,405 beside the 1,200 planted ones.
+  - **Chosen on dev:** standardised states, threshold 0.3, margin 0, window 5,000. Standardising beat centring: the
+    best centred setting reached a mean share of 0.137 on dev, the best standardised one 0.275.
+  - **Gate, the state** (each type's best group: its share of the type's refused turns, its purity, its size):
+
+    | Type | Share | Purity | Size | Found |
+    |---|---|---|---|---|
+    | count | 82.0% | 1.0 | 168 | **yes** |
+    | superlative | 32.2% | 0.89 | 76 | no |
+    | comparative | 27.5% | 0.93 | 61 | no |
+
+    There were 52 groups, and none lapsed.
+  - **Noise control:** the permuted background formed 0 groups, against 47 real ones, so the control does not
+    fire.
+  - **Line: not met. Kill: hit** (superlative and comparative not found). H-A19 is falsified as stated.
+  - **Baseline, the word codes** (same filtered set; threshold 0.2, margin 0, window 5,000, chosen on dev):
+
+    | Type | Share | Purity | Size | Found |
+    |---|---|---|---|---|
+    | count | 79.5% | 0.95 | 172 | yes |
+    | superlative | 14.2% | 0.91 | 33 | no |
+    | comparative | 12.6% | 1.0 | 26 | no |
+
+  - **The unfiltered read** (0122's setting, on the state):
+    - count's best group holds 204 turns; 57 of them are background, and 56 of those say "how many" or "number of".
+      So count misses the line at purity 0.8 only because the background asks count questions too;
+    - superlative's best group holds 28.4% (purity 0.83), comparative's 29.0% (purity 0.94).
+- **Not verified here:** whether these groups are gaps (0049's probe; Colab), and grouping on the host's annotated
+  prompt.
 - **Found on the way:**
+  - **The groups are pure, but superlative and comparative are split.** On the gate:
+    - comparative has two groups made of almost nothing else, 57 of 61 and 40 of 40: 97 of its 207 refused turns
+      (47%);
+    - superlative has three groups it leads: 68 of 76, 46 of 74 and 43 of 75: 157 of 211 (74%), at purities from
+      0.57 to 0.89.
+    
+    A one-group line can't see this. A type that splits into several pure groups still gives 0049 several
+    candidates, one per sub-form. That isn't tested here, and isn't claimed.
+  - **Most of 0122's failure on count was the confound, not the codes:** with the same forms removed from the
+    background, the word codes find count as well (79.5% at purity 0.95). The state's advantage is on superlative
+    and comparative: 32% against 14%, and 28% against 13%.
+  - **The permuted control formed no groups at all,** where 0122's shuffled words formed 11. On the state, a group
+    existing does mean something.
 - **Questions:**
+  - Merge `cowork/0124`, and record H-A19 as falsified (the one-group line)?
+  - The order's kill points to supervised keys (Nick: "Both"): order 0126.
