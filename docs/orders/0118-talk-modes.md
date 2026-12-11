@@ -1,5 +1,5 @@
 # 0118 — Talk modes: direct (only the answer asked for) and chatty (the answer in Cubby's words)
-status: open (amended by Cowork, 2026-12-10, after Code A's stop: chatty says the kept paraphrase, unset is today, a new fact set; see Amended); taker: Code A, after 0119
+status: in progress (Code A, 2026-12-10; amended by Cowork after Code A's stop: chatty says the kept paraphrase, unset is today, a new fact set; see Amended); taker: Code A, after 0119
 written: 2026-12-10 by Cowork · approved: 2026-12-10 by Nick ("talk modes: 1- direct: do not paraphrase only give the answer requested 2- chatty: paraphrase the answer", then "yes" to writing it as an order) · hypothesis: none (an engineering order)
 
 ## Why
