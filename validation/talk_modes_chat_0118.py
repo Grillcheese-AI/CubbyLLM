@@ -35,26 +35,30 @@ def play(mode: str, rest: list[str]) -> int:
     return served_0104.main(rest)
 
 
-def _replies(path: str) -> dict:
+def _turns(path: str) -> dict:
     out = {}
     for line in open(path, encoding="utf-8"):
         if line.strip():
             r = json.loads(line)
             for i, t in enumerate(r["turns"]):
-                out[(r["id"], i)] = t.get("reply")
+                out[(r["id"], i)] = t
     return out
 
 
 def compare(today: str, unset: str, direct: str) -> dict:
     from cubbyllm.speech.talk_mode import first_sentence
-    a, b, d = _replies(today), _replies(unset), _replies(direct)
+    ta, tb, td = _turns(today), _turns(unset), _turns(direct)
+    a, b, d = ({k: t.get("reply") for k, t in x.items()} for x in (ta, tb, td))
     keys = sorted(set(a) & set(b))
     one = [k for k in d if isinstance(d[k], str) and (first_sentence(d[k]) or d[k].strip()) == d[k].strip()]
     return {"turns_today": len(a), "turns_unset": len(b), "compared": len(keys),
             "unset_byte_identical": sum(1 for k in keys if a[k] == b[k]),
             "direct_turns": len(d), "direct_one_sentence": len(one),
             "direct_words_mean": round(sum(len(str(v).split()) for v in d.values()) / max(1, len(d)), 2),
-            "unset_words_mean": round(sum(len(str(v).split()) for v in b.values()) / max(1, len(b)), 2)}
+            "unset_words_mean": round(sum(len(str(v).split()) for v in b.values()) / max(1, len(b)), 2),
+            "safe_line": {"today": sum(1 for t in ta.values() if t.get("spoke_safe")),
+                          "unset": sum(1 for t in tb.values() if t.get("spoke_safe")),
+                          "direct": sum(1 for t in td.values() if t.get("spoke_safe"))}}
 
 
 def main(argv=None) -> int:

@@ -1,0 +1,45 @@
+{
+ "order": "0118",
+ "what": "0104's development turns as served (validation/sft/served_0104.py), in three arms",
+ "date": "2026-12-11",
+ "set": {
+  "name": "0104 dev (chat_0079_dev)",
+  "conversations": 40,
+  "turns": 150
+ },
+ "seat": {
+  "adapter": "base450m_cont/talk_v3a",
+  "prompt": "today",
+  "seed": 0,
+  "drafts": 4,
+  "temperature": 0.7,
+  "flags": "cubby-stack's cubby preset (served_0104.PRESET)",
+  "card": "the home card, grilly2 (branch grilly-live; f9a04f0 at the start, 649aa7e at the end)"
+ },
+ "arms": {
+  "today": "served_0104.py from a checkout of ce3bf39 (before 0118's code)",
+  "unset": "22571b2+, CB_TALK_MODE unset",
+  "direct": "22571b2+, the turn's mode direct (talk_modes_chat_0118.py play --mode direct)"
+ },
+ "facts": "conversations 1 to 12 ran with no host (no turn needed facts); a turn in conversation 13 needs the host's facts, so 13 to 40 ran on a copy of 0104's ask cache (24 records, no server); the same in all three arms",
+ "turns_today": 150,
+ "turns_unset": 150,
+ "compared": 150,
+ "unset_byte_identical": 150,
+ "direct_turns": 150,
+ "direct_one_sentence": 150,
+ "direct_words_mean": 6.71,
+ "unset_words_mean": 18.76,
+ "safe_line": {
+  "today": 3,
+  "unset": 3,
+  "direct": 1
+ },
+ "time": {
+  "note": "chunk wall times over conversations 1-10 and 21-40 (110 turns); conversations 11-20 ran split across two runs",
+  "today_s_per_turn": 3.245,
+  "unset_s_per_turn": 3.255,
+  "direct_s_per_turn": 2.227
+ },
+ "replies": "kept off the repo"
+}

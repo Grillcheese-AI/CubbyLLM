@@ -1,0 +1,34 @@
+{
+ "order": "0118",
+ "date": "2026-12-10",
+ "seed": 118,
+ "draw": {
+  "set_a": {
+   "n": 200,
+   "sha": "258f7cdecaa81f26"
+  },
+  "set_b_profile": {
+   "n": 150,
+   "sha": "0423a08edf8d804f"
+  },
+  "candidates": {
+   "who": 7518,
+   "where": 6093,
+   "what": 42356
+  }
+ },
+ "prepare": {
+  "warm_s": 193.8,
+  "dated_facts": 110,
+  "years": 55,
+  "answerable": 55,
+  "drawn": 50,
+  "sha": "05353540908db923"
+ },
+ "notes": {
+  "set_a": "50 each of simpleqa, nq, webq, aa (0054's loaders); CLUTRR's stories are not a /turn",
+  "set_b_profile": "wiki world subjects with two facts or more: who (birth date, birthplace, occupation or spouse), where (a location), what (the rest), 50 each",
+  "set_b_dated": "the served store holds no date at boot (times: 0); drawn after the 150 profile asks fetched theirs (no seat, CPU), from the years dating 1 to 12 facts",
+  "measured": "not yet: sets A and B wait for Nick's go on the card (2026-12-10: chat turns only for now)"
+ }
+}
