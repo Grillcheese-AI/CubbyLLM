@@ -80,6 +80,26 @@ def parse_system(text: str) -> System | None:
     return out
 
 
+NO_Z3 = "no Z3 here (z3-solver)"
+DENIED: str | None = None   # the worker's verdict, taken before its sandbox closes (math_worker.main); else None
+
+
+def z3_missing() -> str | None:
+    """None when z3 loads; else the reason to refuse with. ImportError when z3-solver is absent, and any other error
+    when its libz3 will not load (``Z3Exception``: an antivirus or the OS denying the DLL, as Bitdefender did on
+    2026-12-11); z3's own print about it goes to stderr, never to the worker's answers."""
+    if DENIED:                                              # a retry inside the sandbox would only name the sandbox
+        return DENIED
+    import contextlib
+    import sys
+    try:
+        with contextlib.redirect_stdout(sys.stderr):
+            import z3  # noqa: F401
+    except Exception as e:                                  # noqa: BLE001 -- the refusal names it
+        return f"{NO_Z3}: {type(e).__name__}"
+    return None
+
+
 def _z3(e, env):
     """A SymPy tree as a Z3 integer term; a rational coefficient keeps the term rational (Z3's ToReal), checked by
     the VM afterwards either way."""

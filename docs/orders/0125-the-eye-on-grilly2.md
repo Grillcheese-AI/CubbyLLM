@@ -1,5 +1,5 @@
 # 0125 — Cubby's eye on grilly2: a learned visual encoder in place of the grid statistics
-status: blocked (Code A, 2026-12-11: the CPU side is in, `ea609d6`; the card runs, about 3 minutes, wait for Nick's go, and the held read waits for 0110's held clips from Code B; approved by Nick: "Both", 2026-12-10, after "conv2d is fixed in grilly2"); taker: Code A, after 0118 (its place against 0121 is Nick's call), unless Nick names Code B
+status: in progress (Code A, 2026-12-11: the CPU side is in, `ea609d6`; Nick's go for the card, 18:11 ("Yes, both", 0125 before 0118); 0110's held clips are ready (Code B, `$CUBBY_EYE_STORE/clips_0110/`, made by `validation/clips_0110.py` on agent-b at `ede0131`); approved by Nick: "Both", 2026-12-10, after "conv2d is fixed in grilly2"); taker: Code A, after 0118 (its place against 0121 is Nick's call), unless Nick names Code B
 written: 2026-12-10 by Cowork · approved: 2026-12-10 by Nick · hypothesis: none (an engineering order) · follows: 0096 (the eye), 0110 (the timeline), 0114 (the GIF on the card)
 
 ## Why

@@ -1,0 +1,19 @@
+{
+ "order": "0121",
+ "statable": {
+  "209": {
+   "problems": 209,
+   "stated": 209,
+   "stated, with a constant the question does not hold": 59
+  },
+  "80:200": {
+   "problems": 120,
+   "stated": 120,
+   "stated, with a constant the question does not hold": 26
+  },
+  "236": {
+   "problems": 236,
+   "stated": 236
+  }
+ }
+}
