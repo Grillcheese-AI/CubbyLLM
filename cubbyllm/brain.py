@@ -218,6 +218,9 @@ class CubbyBrain(BrainRoute):
         said, hits = guard.check(rec.get("reply"), {"answer": (rec.get("task") or {}).get("vm_answer"), "learned": []})
         if hits:                                         # cut where it only named a source; refused (I don't know) otherwise
             rec.update(guard=hits, reply=said if said is not None else dont_know, dont_know=said is None or rec["dont_know"])
+        from .affect import outcomes                    # order 0127 (CB_MOOD_OUTCOMES=1): the verdict moves the hormones
+        if outcomes.on():
+            outcomes.after_turn(self, user_text, rec)
         self.trace("speak", turn_kind=rec["kind"], reply=rec["reply"],
                    offered=len(rec.get("offered", [])), register=rec.get("register"))
         for obs in self._observers:

@@ -1,0 +1,395 @@
+{
+ "order": "0127",
+ "turns": 10568,
+ "outcomes": {
+  "refused": 10492,
+  "certified": 71,
+  "wrong": 5
+ },
+ "invariants_broken": {
+  "no_pain": 0,
+  "valence": 0,
+  "weight": 6,
+  "weight_wrong_below_refused": 0,
+  "weight_refused_at_most_certified": 6
+ },
+ "kill": false,
+ "scales": {
+  "off": {
+   "joy": {
+    "mean": -3.969,
+    "sd": 1.48
+   },
+   "trust": {
+    "mean": -1.332,
+    "sd": 0.897
+   },
+   "fear": {
+    "mean": -0.001,
+    "sd": 0.083
+   },
+   "surprise": {
+    "mean": -3.282,
+    "sd": 1.043
+   },
+   "sadness": {
+    "mean": 0.048,
+    "sd": 0.294
+   },
+   "disgust": {
+    "mean": -4.944,
+    "sd": 1.585
+   },
+   "anger": {
+    "mean": 3.926,
+    "sd": 1.155
+   },
+   "anticipation": {
+    "mean": -2.208,
+    "sd": 1.007
+   }
+  },
+  "idle": {
+   "joy": {
+    "mean": -2.487,
+    "sd": 1.073
+   },
+   "trust": {
+    "mean": -0.834,
+    "sd": 0.468
+   },
+   "fear": {
+    "mean": 0.011,
+    "sd": 0.106
+   },
+   "surprise": {
+    "mean": -2.255,
+    "sd": 0.973
+   },
+   "sadness": {
+    "mean": 0.218,
+    "sd": 0.443
+   },
+   "disgust": {
+    "mean": -3.071,
+    "sd": 1.206
+   },
+   "anger": {
+    "mean": 2.458,
+    "sd": 0.857
+   },
+   "anticipation": {
+    "mean": -1.657,
+    "sd": 0.808
+   }
+  },
+  "on": {
+   "joy": {
+    "mean": -2.588,
+    "sd": 1.151
+   },
+   "trust": {
+    "mean": -0.877,
+    "sd": 0.557
+   },
+   "fear": {
+    "mean": 0.007,
+    "sd": 0.154
+   },
+   "surprise": {
+    "mean": -2.387,
+    "sd": 1.049
+   },
+   "sadness": {
+    "mean": 0.218,
+    "sd": 0.566
+   },
+   "disgust": {
+    "mean": -3.232,
+    "sd": 1.288
+   },
+   "anger": {
+    "mean": 2.528,
+    "sd": 0.925
+   },
+   "anticipation": {
+    "mean": -1.732,
+    "sd": 0.878
+   }
+  }
+ },
+ "dominant_differs_on_from_off": 0.7386,
+ "dominant_differs_on_from_idle": 0.0672,
+ "dominant_changes_turn_to_turn": {
+  "off": 0.0401,
+  "idle": 0.1584,
+  "on": 0.1773
+ },
+ "lovheim_differs_on_from_off": 0.1264,
+ "names_on": [
+  [
+   "annoyance",
+   7940
+  ],
+  [
+   "calm",
+   1366
+  ],
+  [
+   "anger",
+   914
+  ],
+  [
+   "pensiveness",
+   315
+  ],
+  [
+   "sadness",
+   25
+  ],
+  [
+   "apprehension",
+   6
+  ],
+  [
+   "acceptance",
+   2
+  ]
+ ],
+ "names_off": [
+  [
+   "anger",
+   7102
+  ],
+  [
+   "annoyance",
+   3339
+  ],
+  [
+   "pensiveness",
+   52
+  ],
+  [
+   "calm",
+   30
+  ],
+  [
+   "acceptance",
+   16
+  ],
+  [
+   "sadness",
+   15
+  ],
+  [
+   "rage",
+   7
+  ],
+  [
+   "apprehension",
+   7
+  ]
+ ],
+ "names_idle": [
+  [
+   "annoyance",
+   8283
+  ],
+  [
+   "calm",
+   1501
+  ],
+  [
+   "anger",
+   555
+  ],
+  [
+   "pensiveness",
+   221
+  ],
+  [
+   "apprehension",
+   5
+  ],
+  [
+   "acceptance",
+   3
+  ]
+ ],
+ "keys": {
+  "signature": {
+   "salience": [
+    [
+     "wd|located in time zone|en|h1|a0|-|fwd",
+     5.093
+    ],
+    [
+     "wd|place of death|en|h1|a0|-|fwd",
+     4.602
+    ],
+    [
+     "wd|official language|en|h1|a0|-|fwd",
+     3.688
+    ],
+    [
+     "wd|basic form of government|en|h1|a0|-|fwd",
+     2.288
+    ],
+    [
+     "wd|start time|en|h1|a0|-|fwd",
+     2.252
+    ],
+    [
+     "wd|author|en|h1|a0|-|fwd",
+     2.158
+    ],
+    [
+     "wd|place of birth|en|h1|a0|-|fwd",
+     1.913
+    ],
+    [
+     "wd|end time|en|h1|a0|-|fwd",
+     1.907
+    ],
+    [
+     "wd|currency|en|h1|a0|-|fwd",
+     1.446
+    ],
+    [
+     "wd|founded by|en|h1|a0|-|fwd",
+     1.111
+    ]
+   ],
+   "refusals": [
+    [
+     "wd||en|h0|a0|-|fwd",
+     4032
+    ],
+    [
+     "wd|author|en|h1|a0|-|fwd",
+     82
+    ],
+    [
+     "wd|language|en|h1|a0|-|fwd",
+     29
+    ],
+    [
+     "wd|year|en|h1|a0|-|fwd",
+     27
+    ],
+    [
+     "wd|last,last|en|h2|a0|-|fwd",
+     23
+    ],
+    [
+     "wd|born|en|h1|a0|-|fwd",
+     22
+    ],
+    [
+     "wd|city|en|h1|a0|-|fwd",
+     18
+    ],
+    [
+     "wd|founded by|en|h1|a0|-|fwd",
+     17
+    ],
+    [
+     "wd|discoverer or inventor|en|h1|a0|-|fwd",
+     16
+    ],
+    [
+     "wd|official language|en|h1|a0|-|fwd",
+     15
+    ]
+   ],
+   "overlap": 3
+  },
+  "shape": {
+   "salience": [
+    [
+     "any|what|flat",
+     16.656
+    ],
+    [
+     "any|what|inversion",
+     6.473
+    ],
+    [
+     "place|where|flat",
+     6.355
+    ],
+    [
+     "date|when|flat",
+     5.462
+    ],
+    [
+     "name|who|flat",
+     3.967
+    ],
+    [
+     "place|in|flat",
+     0.965
+    ],
+    [
+     "name|who|chain",
+     0.79
+    ],
+    [
+     "any|what|possessive",
+     0.36
+    ],
+    [
+     "place|what|inversion",
+     0.36
+    ]
+   ],
+   "refusals": [
+    [
+     "name|who|flat",
+     1746
+    ],
+    [
+     "any|what|flat",
+     1296
+    ],
+    [
+     "date|when|flat",
+     702
+    ],
+    [
+     "place|where|flat",
+     679
+    ],
+    [
+     "any|what|chain",
+     670
+    ],
+    [
+     "date|in|flat",
+     427
+    ],
+    [
+     "any|what|inversion",
+     393
+    ],
+    [
+     "number|how|flat",
+     295
+    ],
+    [
+     "name|who|chain",
+     254
+    ],
+    [
+     "any|in|flat",
+     249
+    ]
+   ],
+   "overlap": 6
+  }
+ },
+ "striatum": {
+  "values": 803,
+  "tonic": 0.0
+ }
+}
