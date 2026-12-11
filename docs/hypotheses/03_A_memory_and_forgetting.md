@@ -734,3 +734,10 @@ purity of at least 0.8 (0124's filtered set).** Source: Nick, 2026-12-10 ("Both"
 H-A15, after H-A19. **Kill:** any of the three under the line. Status: **FALSIFIED** (2026-12-10, order 0126, merged on Nick's "yes"). On the gate, comparative
 reached 89.4% (purity 0.974) and superlative 79.6% (purity 0.994). Count reached only 31.2%, at purity 1.0: its
 own 1% threshold held it back, while its probe was the best one for 182 of its 205 turns.
+
+**H-A21 - (added 2026-12-10, order 0130 step 2) A danger map beside the hippocampus makes Cubby more careful where it
+was hurt, and only there. After an audited wrong answer in one form (0126's keys), the next questions of that form
+get an extra check at least 80% of the time under threat and at most 20% without threat; questions of other forms
+get it at most 5% of the time; after 20 certified answers in that form, it falls under 20%.** Source: Nick,
+2026-12-10 ("we need to implement this": danger maps that favour speed over precision, after Rozeske and Brandon,
+2026). **Kill:** any of the four. Status: **PROPOSED**.
