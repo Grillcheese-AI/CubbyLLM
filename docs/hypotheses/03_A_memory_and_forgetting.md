@@ -701,15 +701,15 @@ express: on 0049's stream, Mintaka's comparative, superlative and count question
 exists) each land in one group holding at least 70% of them at a purity of at least 0.8, with no more false groups
 than planted ones; 0049's probe still decides whether a group is a gap.** Source: Nick, 2026-12-10 ("yes", after
 the review of AURA Hilbert's Layer Matrix, whose residuals were grouped into "concepts" with no task measure). For
-H-A15. **Kill:** a planted type not found, or false groups outnumbering planted ones. Status: **FALSIFIED** (2026-12-11, order 0122, merged on Nick's "yes"). On the gate, no planted type was found:
+H-A15. **Kill:** a planted type not found, or false groups outnumbering planted ones. Status: **FALSIFIED** (2026-12-10, order 0122, merged on Nick's "yes"). On the gate, no planted type was found:
 - superlative's best group held 16.6% of its refused turns, at purity 0.83;
 - count's largest group held 37%, at purity 0.56;
 - comparative had no group at purity 0.8;
 - the line was 70% at purity 0.8.
 The served word table's codes group refusals by topic. Next: H-A18.
 
-**H-A18 - (added 2026-12-11, order 0123) The programs seat's state carries a question's form: on Mintaka's train
+**H-A18 - (added 2026-12-10, order 0123) The programs seat's state carries a question's form: on Mintaka's train
 questions, a linear probe of the 450M emitter's state, fit on six categories, separates comparative, superlative and
 count each from Mintaka's eight other types on two held-out categories at an AUROC of at least 0.85.** Source: Nick,
-2026-12-11 ("yes", after CubbyConsul's board reviewed 0122). For H-A15, after H-A17. **Kill:** any of the three
+2026-12-10 ("yes", after CubbyConsul's board reviewed 0122). For H-A15, after H-A17. **Kill:** any of the three
 under 0.85; the read is void if shuffled labels reach 0.60. Status: **PROPOSED**.

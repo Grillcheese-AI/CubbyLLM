@@ -1,6 +1,6 @@
 # 0123 — Does the emitter know what kind of question it refused? A probe of the programs seat's state
-status: in progress (Cowork, 2026-12-11, on Nick's "yes"); taker: Cowork, on `cowork/0123`, the card in short runs
-written: 2026-12-11 by Cowork · approved: 2026-12-11 by Nick ("yes", after CubbyConsul's board reviewed 0122; he
+status: review (Cowork, 2026-12-10 ET: the line is met, not void; the word codes come close behind; merging waits for Nick); taker: Cowork, on `cowork/0123`
+written: 2026-12-10 by Cowork · approved: 2026-12-10 by Nick ("yes", after CubbyConsul's board reviewed 0122; he
 offered a T4, and the local card was measured as enough) · hypothesis: H-A18 (new, `docs/hypotheses/03_A_memory_and_forgetting.md`); after H-A17 (falsified)
 
 ## Why
@@ -72,11 +72,69 @@ not forms), so the probe is read inside one source, across topics it never train
   ledger's refusal-code field (the board's step 4), and 0049's T1 night.
 
 ## Report
-<!-- the taker fills this in, then sets status: review -->
-- **Commits:**
+- **Commits:** `de164ad` (the script and tests, before any state was read) and this one, on `cowork/0123` (local,
+  not pushed).
 - **Files:**
-- **Tests:**
-- **Measured:** <against each acceptance line>
+  - `validation/exp_0123_state_probe.py` (STANDALONE);
+  - `tests/test_exp_0123_state_probe.py`;
+  - the logs `validation/logs/exp_0123_states_2026-12-10.json` and `exp_0123_read_2026-12-10.json` (numbers only);
+  - the states, off the repo: `<data>/probe_0123/`, 49 chunks.
+- **Tests:** 5 new, all pass:
+  - the AUROC against a brute count, ties included;
+  - the recall at a false-positive rate;
+  - the gate's two categories drawn by seed;
+  - the leak check's shuffle keeping each category's mix of types.
+- **Measured** (the card for the states, the CPU at 6 threads for the read):
+  - **The split:** the gate is books and politics (3,500 questions, 350 of each type); dev is the other six
+    categories (10,500).
+  - **Dev** (leave one category out, the mean AUROC of the three types):
+    - the state with mean pooling: 0.9876 at C 0.01, chosen;
+    - the state at the prompt's last token: 0.9866;
+    - the word codes: 0.9766, at C 0.01.
+  - **Gate, the programs seat's state** (AUROC, and the recall at 10% false positives):
+
+    | Type | AUROC | Recall at 10% false positives |
+    |---|---|---|
+    | comparative | 0.994 | 0.9857 |
+    | superlative | 0.989 | 0.9857 |
+    | count | 0.9821 | 0.9914 |
+
+    **Line: met** (each type at or above 0.85).
+  - **Leak check: not void.** Shuffled labels give 0.4967, 0.5188 and 0.4839 (the void line was 0.60).
+  - **The word codes, the same probe:**
+
+    | Type | AUROC | Recall at 10% false positives | State's lead in AUROC |
+    |---|---|---|---|
+    | comparative | 0.9895 | 0.9886 | 0.0045 |
+    | superlative | 0.9662 | 0.9314 | 0.0228 |
+    | count | 0.9789 | 0.9857 | 0.0032 |
+
+    The state leads on all three types, but only by a little.
+  - **Transfer** (the count probe at the gate's 10% threshold, on 0054's 10,492 refused turns):
+    - it flags 2,076;
+    - of the 544 that say "how many" or "number of", it flags 502 (92.3%);
+    - 24.2% of the flagged turns say one of those words.
+    
+    The other 1,574 flagged turns are unlabelled: they could be count questions worded otherwise, or the loose
+    threshold on a background where count is rare. Not measured.
+  - **Time:** the state's median a question was 51.55 to 73.93 ms across the logged runs, and the card was used for
+    about 25 minutes in all.
 - **Not verified here:**
+  - grouping on the state without labels (the next step);
+  - what the 1,574 flagged turns without the count words are;
+  - the state on the host's annotated prompt (the states were read on the bare frame).
 - **Found on the way:**
+  - **The information was never missing.** With labels to train on, the word codes separate the three forms almost
+    as well as the state does (0.966 to 0.990). So 0122's failure came from its grouping, not from the codes: with no
+    labels, the nearest-centroid rule followed names and topics.
+  - **The next grouping is the real test,** and it needs no card time: the states of all 14,000 Mintaka questions
+    (0122's 1,200 planted ones among them) and of the 10,492 background refusals are already stored.
+    - Hidden states share a large common direction, so the grouping should centre them (or standardise them on dev)
+      before using cosine.
+    - 0122's threshold grid was set for the word codes, so the state needs its own grid, chosen on dev.
+  - **One run of the loop ended without writing its log line** after chunk 47 (cause not found). Chunk 48 was rerun
+    by hand. The read checks that every question's id is in order, and the check passed.
 - **Questions:**
+  - Merge `cowork/0123`, and record H-A18 as supported (the supervised probe)?
+  - The order its line points to: regroup the refusals on the state, CPU only, with 0122's planted types and line,
+    and the word codes as the baseline.
