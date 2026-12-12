@@ -4,7 +4,7 @@ Replaces hand-maintained queue snapshots in CLAUDE.md and ad-hoc `grep -H "^stat
 Supports both the current line-2 `status: ...` format and optional YAML frontmatter
 (`status`, `assignee`, `depends_on`, `updated`).
 
-    python tools/queue.py [--for code-a|code-b|cowork|all] [--all] [--json]
+    python tools/queue.py [--for code-a|code-b|code-c|cowork|all] [--all] [--json]
 
 Wired: STANDALONE (maintenance / session-start CLI).
 """
@@ -35,6 +35,8 @@ def _norm_state(raw: str) -> str:
 
 def _infer_assignee(status_line: str) -> str:
     low = status_line.lower()
+    if re.search(r"\bcode[ -]c\b", low) or "agent-c" in low:      # a word, so "code changes" stays out
+        return "code-c"
     if "code b" in low or "code-b" in low or "agent-b" in low:
         return "code-b"
     if "cowork builds" in low or "cowork:" in low:
@@ -142,7 +144,7 @@ def _print_text(data: dict) -> None:
 
 def main(argv: list[str] | None = None) -> int:
     ap = argparse.ArgumentParser(description="Show live CubbyLLM work-order queue.")
-    ap.add_argument("--for", dest="worker", choices=("all", "code-a", "code-b", "cowork"), default="all")
+    ap.add_argument("--for", dest="worker", choices=("all", "code-a", "code-b", "code-c", "cowork"), default="all")
     ap.add_argument("--all", dest="include_done", action="store_true", help="Include done orders.")
     ap.add_argument("--json", dest="as_json", action="store_true", help="Emit JSON.")
     args = ap.parse_args(argv)
