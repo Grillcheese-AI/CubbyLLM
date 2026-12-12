@@ -14,6 +14,8 @@ __wiring__ = "WIRED"
 
 
 def handle_post(h, brain) -> None:
+    if h.path.startswith("/lab") and _lab(h, brain):                  # order 0133 (CB_LAB=1): the Lab, owner only
+        return
     if h.path.split("?", 1)[0] == "/board/chat/clear" and getattr(brain, "board", False):
         store = getattr(brain, "board_chat", None)
         retired = store.clear(getattr(brain, "chat", None)) if store is not None else None
@@ -117,6 +119,18 @@ def handle_post(h, brain) -> None:
         h._send(200, _json_safe(rec if h._who() == "audit" else for_user(rec)))
     except Exception as e:
         h._send(500, {"error": str(e)[:300]})
+
+
+def _lab(h, brain) -> bool:
+    from cubby_serve import lab
+    if not (lab.on() and lab.mine(h.path.split("?", 1)[0])):            # off: /lab is answered as before
+        return False
+    n = int(h.headers.get("Content-Length", 0) or 0)
+    try:
+        req = json.loads(h.rfile.read(n) or b"{}") if n else {}
+    except ValueError:
+        req = {}
+    return lab.handle_post(h, brain, h._who(), req if isinstance(req, dict) else {})
 
 
 def _board_turn(h, brain, text: str, req: dict) -> dict:

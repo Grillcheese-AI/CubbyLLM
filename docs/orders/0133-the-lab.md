@@ -1,5 +1,5 @@
 # 0133 — The Lab: a live test bench for Cubby (chat, settings, models, trace, body, senses)
-status: in progress (Cowork, 2026-12-10, on Nick's "Lets create an internal interface so I can test cubby easily", then "we should also be able to swap models easily in it"); taker: Cowork for step 1 on `cowork/0133`; each later sense or learning panel by the taker of the order it shows
+status: step 1 in review (Cowork, 2026-12-11, on `cowork/0133`; built in React on Nick's "use react seems like the best fit", added to cubby-stack and cubby-auth on "add the lab to the cubby-stack and auth"); steps 2 and 3: each sense or learning panel by the taker of the order it shows
 written: 2026-12-10 by Cowork · approved: 2026-12-10 by Nick · hypothesis: none (a tool)
 
 ## Why
@@ -82,11 +82,73 @@ the striatum's expectations.
 - Users other than the owner, a mobile layout beyond what the board's CSS gives, and editing training data.
 
 ## Report
-<!-- the taker fills this in, one block a step, then sets status: review -->
-- **Commits:**
+### Step 1 (Cowork, 2026-12-11)
+- **Commits:** on `cowork/0133` (not pushed). cubby-stack's part is `7a33d6a` on its own branch,
+  `cowork/0133-lab`, made from `cowork/tenants` in a worktree, so the uncommitted work in its checkout is left alone:
+  - `python cubby.py start brain --lab` for one start, or `"lab": true` under `brain` in `stack.json`, gives the
+    brain `CB_LAB=1`;
+  - its card links to `/lab`, and says when the page is not built;
+  - the board client's operator role (the owner) gets `lab:use`, added to an older `policy.json` on the next `up`;
+  - its smoke test: 44 checks held, two of them new.
 - **Files:**
-- **Tests:**
-- **Measured:** <against each acceptance line>
-- **Not verified here:**
+  - `cubby_serve/lab.py`: the routes. `GET /lab` and `/lab/assets/...` (the page), `/lab/api/state`, `/models`,
+    `/body`, `/live?since=N`; `POST /lab/api/turn`, `/swap`, `/ab`. One Lab turn at a time.
+  - `cubbyllm/emit/overrides.py`: the turn's settings in a context variable (`scope`, `current`, `clean`, with
+    limits: temperature 0 to 2, top-k 1 to 1000, new tokens 1 to 4096).
+  - `cubbyllm/emit/seats_450m.py`: four lines in `Cubby450mTrunk.generate` read them. Nothing set, nothing changes;
+    a cap never raises a seat's own.
+  - `cubbyllm/emit/seat_swap.py`: `find_trunks`, `describe`, `swap_role` (under the trunk's lock, the same layout and
+    base checks as a plugin's role, the old folder back when a check refuses), `scan_models`.
+  - `cubby_serve/get.py`, `post.py`: the hand-over, a few lines each, before any other route.
+  - `cubby_serve/auth_gate.py`: `/lab` guarded, with `lab:use`.
+  - `dashboard/lab/`: the page, React 18.3.1 + Vite 5.4.21 + TypeScript 5.6.3 (CubbyConsul's versions), the board's
+    tokens imported from `dashboard/brand/`. No other dependency. `dist/` and `node_modules/` are ignored: build
+    with `npm ci && npm run build` in `dashboard/lab`.
+  - `tests/serve/test_lab_0133.py` (17 tests) and `dashboard/lab/src/util.test.ts` (12).
+- **The page:**
+  - **Live:** the chat (each reply with its verdict, time, talk mode and settings; an A/B switch sends one message
+    to two settings, B optionally on another adapter, side by side). Then the settings, per seat; the trace (the
+    record's facts, where the time went when `CB_STAGE_TIMES=1`, every event on a timeline you can open, the whole
+    record); and the body (the five hormones over the last 30 minutes, the Lövheim cube, the eight Plutchik scales).
+  - **Models:** each trunk's seats, each with the adapters of its kind to swap in, and the models' folder.
+  - **State:** seats and flags.
+  - **Senses** and **Learning:** a slot per later panel, naming its order.
+- **Tests:** 17 passed (`test_lab_0133.py`); `tests/serve` with the package and guard tests, 168 passed;
+  `dashboard/lab`, 12 passed, and the build typechecks. `tests/serve/test_harness_math_0119.py` does not collect
+  (`No module named 'tests.serve'`), on master too.
+- **Measured, against each acceptance line:**
+  - *Off:* without `CB_LAB=1`, `/lab`, `/lab/api/state` and `POST /lab/api/turn` answer exactly as an unknown path
+    (test). The generate hook leaves every argument as given outside a Lab turn (test).
+  - *Owner only:* every `/lab/api` route answers 403 to anyone but the audit audience (test). **Changed from the
+    order:** the page itself (`/lab` and its script and styles, no data) is served to anyone while the Lab is on,
+    because a browser fetches a page's script without the token. Behind cubby-auth all of `/lab` needs a sign-in
+    with `lab:use`.
+  - *Settings stay in the Lab:* a Lab turn at 0.9 and a turn on another thread at the same moment: 0.9 and nothing
+    (test). Over a running server, a Lab turn's record saw its settings, and they were gone after it (test).
+  - *Model swap:* a talk adapter swapped and back restores the seat and the trunk's name; an adapter with another
+    layout or base is refused and changes nothing (tests, on a trunk whose base is not loaded). **Not measured:**
+    the 20 greedy turns, byte for byte, before and after (needs the card).
+  - *The trace is complete:* a Lab turn returns the events of its own thread and their children. Another thread's
+    event, emitted during the turn, stays out (test). **Not measured** against `/loop/events` on a live server.
+  - *Cost:* **not measured** (needs a served Cubby).
+- **Rendered:** the built page, run against stubbed routes in Chromium at 1440 and 420 px wide. No horizontal
+  scroll, no console error but the stub's own 404 on `/auth/me`. Seen: a turn, its trace, an A/B pair with a swap,
+  and the Models tab.
+- **Not built in step 1:**
+  - the base swap (still a restart with another preset), so nothing yet refuses it while a turn runs;
+  - the card's lock (0132 has not landed);
+  - think mode, monologue and the stress budget's scale (0120, 0132, 0130 not landed);
+  - the list of runtime-safe flags (the State tab shows the flags read-only);
+  - the harness's ledger rows (the board's path has none; the whole record is shown).
+- **Not verified here:** a served Cubby with the 450M on the card. The card is shared with Code A and B, so I did
+  not load it.
 - **Found on the way:**
+  - In current Chromium, `scrollIntoView` returns a promise. An effect written `() => el.scrollIntoView()` handed
+    React a promise as its cleanup and blanked the page on the second turn. Fixed with a block body. The board's
+    plain JS has no effects, so it is not affected.
+  - A Lab turn is not kept in the board's chat. The order said "the board's own path": it runs `_board_rec`
+    (sense, route, ask loop or chat) in the talk mode, but not the store, so an experiment at another temperature
+    does not join the conversation on the board.
 - **Questions:**
+  - A Lab turn goes through the ask loop like a board turn, so it lands in the loop's history. Should the Lab's
+    turns be marked there, or kept out, so a run at temperature 1.5 never feeds learning?
