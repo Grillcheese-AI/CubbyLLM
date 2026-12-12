@@ -95,7 +95,7 @@ def _searches(frame) -> Searches:
 def controls(frame: Frame, a, link: Link, before: int) -> tuple[int, int]:
     """(windows with B, windows) among ``a``'s control windows, B reported before ``before``."""
     s = _searches(frame)
-    hits = [s.earliest(a, link, sh) < before for sh in control_shifts(link.lag)]
+    hits = [s.earliest(a, link, sh) < before for sh in control_shifts(link.lag) if frame.covered(a, sh)]
     return sum(hits), len(hits)
 
 
