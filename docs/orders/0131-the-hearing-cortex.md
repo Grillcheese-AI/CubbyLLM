@@ -1,5 +1,5 @@
 # 0131 — Cubby's hearing cortex: a cochlea, the brainstem's cells and a cortex sheet, tested on Nick's pangram; then hearing itself speak
-status: in progress (Code B, 2026-12-11) · approved (Nick, 2026-12-10: the test sentence; "Both arms" for the front end; "Both" for the audio; his two notes on the auditory pathway and on hearing against speaking); taker: Code B after 0130 step 3 (before 0129 unless Nick says otherwise); the audio by Cowork
+status: review, step 1 (Code B, 2026-12-11): kill reached on three lines, with the reasons and a proposal in the Report · approved (Nick, 2026-12-10: the test sentence; "Both arms" for the front end; "Both" for the audio; his two notes on the auditory pathway and on hearing against speaking); taker: Code B after 0130 step 3 (before 0129 unless Nick says otherwise); the audio by Cowork
 written: 2026-12-10 by Cowork · approved: 2026-12-10 by Nick · hypothesis: H-S18 (step 1), H-S19 (step 2), new · follows: 0097 (the ear as sound, planned), 0098 (timed words), 0110 and 0114 (the SNN on the card)
 
 ## Why
@@ -127,3 +127,103 @@ the octopus cells' onsets and the STG's phrase-onset burst decides when the 450M
 - **Not verified here:**
 - **Found on the way:**
 - **Questions:**
+
+### Step 1 (Code B, 2026-12-11): hearing. **Kill reached on three lines** (onsets, locking under 2 kHz as worded, decoding)
+- **Commits:** on `agent-b`, `[0131] step 1 ...` (this one).
+- **Files:**
+  - `cubbyllm/ear/cortex/` (new, STANDALONE): `cochlea.py`, `nucleus.py` and `sheet.py`.
+  - `validation/exp_0131_hearing.py` (the read), `exp_0131_measures.py` (its measures), `exp_0131_diagnose.py`
+    (after the read).
+  - `tests/ear/test_cortex_0131.py`: 6 tests.
+- **What was built:**
+  - **The cochlea:**
+    - 64 gammatone channels, ERB-spaced, 80 Hz to **7.5 kHz** (8 kHz is the Nyquist frequency at 16 kHz, where a
+      gammatone cannot sit).
+    - The input is scaled to a fixed level.
+    - The inner hair cell: half-wave, cube root, then a 1 kHz low-pass of second order. The order was set on pure
+      tones against the physiology's fall (0.55 at 500 Hz, 0.13 at 2 kHz, under 0.1 from 3 kHz).
+    - 6 fibres a channel (low, mid and high spontaneous rates). A fibre's mean rate saturates on the hair cell's level
+      while its moment-to-moment rate keeps the timing. A seeded draw with refractory periods turns rates into spikes.
+  - **The nucleus:**
+    - bushy cells: coincidence of two spikes within 0.5 ms;
+    - 3 octopus cells, each pooling the fibres of a wide span of channels and firing when the pooled rate jumps 1.5x,
+      with adaptation;
+    - choppers: a 5 ms integrator over each channel's spikes above spontaneous, less the sidebands.
+  - **A1:** 32 GIF neurons a channel (2,048).
+    - **SST+:** a 300 ms average subtracted.
+    - **PV+:** the drive's change, dividing it.
+    - Both are rate populations, not spiking neurons.
+  - **STG:** 1,024 GIF neurons over A1, through depressing synapses (recovery 400 ms).
+  - **Offsets:** both calibrated on silence to 2%.
+- **How the parameters were set:** on sounds made here (two synthetic vowels, a noise and a tone burst, silence, and
+  pure tones for the phase locking), before any reading went through them.
+  - That first pass also fixed the measures: 5 ms energy windows read each glottal pulse as an onset (now 20 ms),
+    the steady spans started before the sound, and a static rate curve lost the timing at saturation.
+  - Nothing was changed after the pangram read.
+- **Tests:** `tests/ear`, 13 passed (6 new). They pin:
+  - ERB spacing; the seed fixes the spikes; the spontaneous rates in silence;
+  - fibres lock to 500 Hz (VS >= 0.4) and not to 5 kHz (<= 0.1);
+  - octopus cells fire once at an onset and never in a steady vowel; choppers follow the level;
+  - the sheet rests in band and the STG bursts after a pause.
+- **Measured** (`validation/logs/hearing_0131_2026-12-11.json`): ElevenLabs' 14 readings (7 voices x 2 takes; the "cat"
+  ones wait for step 2), their word times from the manifest, each word's phones split evenly.
+
+  | line | result | |
+  |---|---|---|
+  | at rest: 1% to 4%, none saturated | A1 1.91%, STG 1.93%, none saturated | met |
+  | determinism (CPU here) | every spike equal, nerve to STG | met |
+  | **onsets: >= 80% with an octopus spike within 10 ms** | **176/410 = 42.9%** | **missed** |
+  | steady vowels: <= 10 octopus spikes a second | 0, 0 and 0.04 a second (25 s of steady vowel) | met |
+  | **under 2 kHz: VS against the pitch >= 0.3** | **median 0.0 (0 to 0.12 by reading)** | **missed** |
+  | over 4 kHz: VS against the pitch <= 0.1 | 0 to 0.018 | met |
+  | a burst at "That" and at "Look", every reading | 14 of 14 | met |
+  | **manner from the STG, one speaker held out: >= 50%** | **40.2%** (majority class 38.9%, chance 16.7%) | **missed** |
+
+  - **Reported:**
+    - the same decoding on A1: 46.5%; on the filterbank: 43.5%;
+    - fine-structure locking (against the harmonic nearest each channel's centre): 0.34 to 0.38 under 2 kHz in every
+      reading, at most 0.065 over 4 kHz;
+    - the STG bursts at 86% to 100% of the other words too: an onset response, not a phrase one;
+    - choppers against the spectrum: r 0.59 to 0.69 a voiced frame;
+    - the PV+ peak 27 to 37 ms after an onset;
+    - about 9 s a 9 s reading on this CPU (6 threads).
+- **Why, from the diagnostics** (`hearing_0131_diagnose_2026-12-11.json`, run after the read; no line is re-read
+  there):
+  - **Onsets:**
+    - Speech's onsets come about every 0.3 s (410 in 126 s). An octopus cell's adaptation (100 ms) blocks the next one:
+      3 of 50 hit when the last octopus spike was under 0.1 s before, and 15 of 69 at 0.1 to 0.2 s, against 84 of 168
+      at 0.2 to 0.5 s.
+    - And 229 of the 234 misses rose less than 1.5x in the pooled nerve rate (median 1.29). The nerve compresses, so
+      a 6 dB rise in the sound is a smaller rise in spikes.
+    - The cells were set on onsets from silence, 150 ms or more apart. Speech has smaller, denser ones.
+  - **Locking under 2 kHz:** the line measures against the pitch, but a fibre under 2 kHz locks to the harmonic near
+    its centre. One locked to the 4th harmonic fires at four phases of each pitch cycle, so its strength against the
+    pitch is near 0. Only channels near the pitch lock to it (0.40 at 170 Hz on the synthetic vowel). Nick's note says
+    the fibres "phase-lock to the voice below a few kHz", which is the fine structure, and that reads 0.34 to 0.38.
+    **The line's wording, not the cochlea, is what missed.**
+  - **Decoding:** the labels are the limit, not the neurons.
+    - Even the raw filterbank on the middle half of each phone reaches only 44.5% (majority 38.9%), and voicing 72.6%
+      (majority 70.8%). Voicing should be easy from the spectrum when the phones are in the right place.
+    - Splitting each word evenly into its phones misplaces them. The word times themselves sit near the acoustic onsets
+      (median distance 44 ms; the first onset 30 to 90 ms after the first word).
+- **Not verified here:**
+  - **The card:** determinism on the card and the card time, which need the GPU and a note to Code A.
+  - **Arm 2** (EfficientAT `mn10_as`): not fetched yet. With these labels its decoding would hit the same limit.
+  - **Arm 3** (Spiking-LEAF): needs a licensed speech set, its size and licence stated, and Nick's yes.
+  - SST+ with babble at 0 dB, and the /d/ against /b/ order: not measured yet.
+  - The cross-check of the word times against 0098's engine.
+- **Found on the way:**
+  - The order's 8 kHz top is the Nyquist frequency at 16 kHz; the top channel is at 7.5 kHz.
+  - A static rate-level curve on the instantaneous hair-cell output kills phase locking at saturation (vector
+    strength 0 at 1.6 kHz on a synthetic vowel). Real fibres keep their timing, so the level and the timing are now
+    separate.
+- **Proposal (for Cowork and Nick):**
+  - Count ElevenLabs' readings as spent: they are development material now.
+  - Then, before a second read:
+    - (1) amend the locking line to the fine structure (under 2 kHz >= 0.3, over 4 kHz <= 0.1, against the nearest
+      harmonic). The pitch can stay reported, or be read as envelope locking in the mid channels.
+    - (2) give the labels a phone-level alignment: ElevenLabs' character timestamps, if the API returns them, or a
+      forced aligner (a download: its size and licence first).
+    - (3) redesign the octopus cells for speech, on the ElevenLabs readings: a lower rise, and a shorter adaptation
+      that still holds the steady-vowel line.
+  - Then read Nick's own readings (none have landed yet) once, as the held set.
