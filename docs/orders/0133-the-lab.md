@@ -1,5 +1,5 @@
 # 0133 — The Lab: a live test bench for Cubby (chat, settings, models, trace, body, senses)
-status: step 1 in review (Cowork, 2026-12-11, on `cowork/0133`; built in React on Nick's "use react seems like the best fit", added to cubby-stack and cubby-auth on "add the lab to the cubby-stack and auth"); steps 2 and 3: each sense or learning panel by the taker of the order it shows
+status: step 1 done (Cowork, 2026-12-11; built in React on Nick's "use react seems like the best fit", added to cubby-stack and cubby-auth on "add the lab to the cubby-stack and auth", merged on "that lab board is perfect, yes merge"); steps 2 and 3 open: each sense or learning panel by the taker of the order it shows
 written: 2026-12-10 by Cowork · approved: 2026-12-10 by Nick · hypothesis: none (a tool)
 
 ## Why
