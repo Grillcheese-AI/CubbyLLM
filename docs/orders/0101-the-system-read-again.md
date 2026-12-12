@@ -143,6 +143,8 @@ where today's writes none.
      `base450m`'s export). If the entity base writes a parseable program for fewer than half as many of the 200 as
      today's base, the arm stops and is reported as "the pairing does not hold". The next step is then S0's adapter
      trained on the entity base (0048: an adapter trains in minutes on Colab), on Nick's yes, read on the same ids.
+     Colab's units are out until Tuesday 2026-12-15 (Nick, 2026-12-12: "try the swap first"), so that retrain
+     cannot start before then.
    - Otherwise the arm runs on every id of steps 1 and 2, English and French, and gives step 4's funnel.
 
 **Acceptance (added, pre-registered):**
