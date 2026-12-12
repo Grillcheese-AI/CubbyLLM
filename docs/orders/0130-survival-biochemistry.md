@@ -190,7 +190,7 @@ Nick sent the two pathways and their timings. Step 1 now builds both axes, on re
 Built and tested on CPU. The dynamics pins are met, and off is unchanged. **The line is not measured:** it needs the
 card (0118's set A twice, about 25 minutes), and the flags it runs under are a question (finding 1).
 
-- **Commits:** the `[0130] step 1` commit (this Report).
+- **Commits:** `a3c9ba5` (the build, the tests and this Report), and the full suite's count after it.
 - **Files:**
   - `cubbyllm/affect/stress_axis.py` (new, 212 lines): `StressAxes`, the SAM and HPA axes on real seconds, plus
     `tick`, `events` and `after_turn` for a chat's chemistry. Flag: `CB_HPA=1`.
@@ -246,7 +246,7 @@ card (0118's set A twice, about 25 minutes), and the flags it runs under are a q
       set to ask the emitter first, load 1 puts the hippocampus first, and over six asks the verdicts, answers and
       reasons are the same.
   - Run so far: 0130's 24, the affect, serve, speech, brain and ask tests (704 + 127), the package rules and the local
-    paths, all passing. The full suite waits until 0118's card run ends (it would load the CPU under its timings).
+    paths, all passing. The full suite, after 0118's card run ended: 2835 passed, 58 skipped.
 - **Measured** (`validation/logs/stress_trace_0130_2026-12-11.json`; 5 s steps, one stressor at full threat):
   - **Fast arm: met.**
     - Adrenaline peaks at 3.30-fold at 2.7 minutes and is back within 10% at 9.3 minutes (line: by 15).
