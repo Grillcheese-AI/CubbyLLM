@@ -1,6 +1,7 @@
 """Generate emitter_entity_0101.ipynb: order 0101's step 8 on Colab -- S0's programs adapter trained again, with S0's
-own recipe, on 0109's entity base (`more_A_slotb.pt`), and that base exported for grilly2. Only the base differs
-from S0. The read is 0101's, at home. Re-run after editing:
+own recipe, on 0109's entity base (`more_A_slotb.pt`). Only the base differs from S0. Nothing is written to Drive (the
+running account's storage is full): the adapter is trained on Colab's disk and downloaded at the end. The base is
+exported for grilly2 at home, and the read is 0101's, at home. Re-run after editing:
     python notebooks/_build_emitter_entity_0101.py
 """
 import json
@@ -33,16 +34,15 @@ rank 16 / alpha 32, up to 1,024 tokens, seed 0, on `base450m_cont_final.pt`. **T
 data and the same recipe on 0109's entity base** (`runs/more_A/more_A_slotb.pt`, step 9,071). Only the base differs.
 S0 took 34.6 min on an A100.
 
-**It also exports the entity base** for grilly2 (`validation/export_base.py`), so 0101's read at home can load it.
+**Nothing is written to Drive** (this account's storage is full). The notebook only reads `MyDrive/cubbyllm`; the
+adapter is trained on Colab's own disk and downloaded at the end as `cubby450m_s0_entity.zip` (a few MB to tens of MB).
+The base is exported for grilly2 at home, not here.
 
-**Running it from another Google account.** The notebook reads and writes `MyDrive/cubbyllm`. From the account that
-owns the files, share the `cubbyllm` folder with the other account as an editor; in the other account, open
-"Shared with me", right-click `cubbyllm`, "Organize", "Add shortcut", and put it in My Drive. Nothing else changes.
-
-**It resumes:** a finished step is skipped when its files exist. Disconnect when it prints `0101 step 8 done`.
+**If Colab disconnects, run it again from the top:** Colab's disk does not survive a disconnect. Keep the tab open
+until the download starts and it prints `0101 step 8 done`.
 """),
     code(r"""
-# --- setup: clone, deps, Drive ---
+# --- setup: clone, deps, Drive (read only) ---
 import os, sys, subprocess, time, json, math, hashlib
 if not os.path.exists('/content/CubbyLLM'):
     !git clone -q https://github.com/Grillcheese-AI/CubbyLLM.git /content/CubbyLLM
@@ -56,13 +56,12 @@ print('card:', CARD)
 """),
     code(r"""
 # --- paths and S0's recipe ---
-DRIVE     = '/content/drive/MyDrive/cubbyllm'
+DRIVE     = '/content/drive/MyDrive/cubbyllm'                          # read only
 BASE      = f'{DRIVE}/runs/more_A/more_A_slotb.pt'                    # 0109's entity base, step 9,071
 TOKENIZER = f'{DRIVE}/token_cache_base/tokenizer/grillcheese_bbpe128k.json'
 DATA      = f'{DRIVE}/emitter/emitter_sft_v12e_w_tg30_step.jsonl'       # S0's file
 FROM      = f'{DRIVE}/emitter/cubby450m_v12e_w_tg_cont'                 # the Gate A adapter, as S0 started from
-ADAPTER   = f'{DRIVE}/emitter/cubby450m_s0_entity'                      # the new adapter; S0 is left as it is
-EXPORT    = f'{DRIVE}/runs/more_A/grilly'                               # the entity base for grilly2
+ADAPTER   = '/content/out/cubby450m_s0_entity'                          # Colab's disk: nothing goes to Drive
 EPOCHS, BATCH, LR, RANK, ALPHA, SEED, MAX_LEN = 1, 32, 2e-4, 16, 32, 0, 1024
 S0_STEPS  = 4691
 import torch
@@ -70,11 +69,12 @@ MEM = torch.cuda.get_device_properties(0).total_memory
 MICRO = 0 if MEM >= 70e9 else (8192 if MEM >= 39e9 else 4096)          # the L4 needed chunks of 4,096 (0082)
 print('micro-batch tokens:', MICRO or 'off (the whole batch at once)')
 for p in (BASE, TOKENIZER, DATA, f'{FROM}/emitter_lora.safetensors'):
-    assert os.path.exists(p), f'missing: {p}  (is the cubbyllm shortcut in My Drive?)'
+    assert os.path.exists(p), f'missing: {p}  (is cubbyllm in this account\'s My Drive?)'
 ROWS = sum(int(r.get('repeat', 1) or 1) for r in map(json.loads, open(DATA, encoding='utf-8')) if r['split'] == 'train')
 STEPS = math.ceil(EPOCHS * ROWS / BATCH)
 print(ROWS, 'train rows ->', STEPS, 'steps (S0 ran', S0_STEPS, ')')
 assert STEPS == S0_STEPS, 'the data file is not the one S0 read: stop and tell Cowork'
+os.makedirs(ADAPTER, exist_ok=True)
 def stream(cmd, log):
     with open(log, 'a', encoding='utf-8', buffering=1) as f:
         f.write(f"\n=== {time.strftime('%F %T')} {CARD} {' '.join(cmd[2:])}\n")
@@ -91,23 +91,10 @@ def sha256(path):
     return h.hexdigest()
 """),
     code(r"""
-# --- the entity base exported for grilly2 (CPU, a few minutes) ---
-if os.path.exists(f'{EXPORT}/model.safetensors'):
-    print('exported already ->', EXPORT)
-else:
-    os.makedirs(EXPORT, exist_ok=True)
-    stream([sys.executable, '-u', 'validation/export_base.py', '--ckpt', BASE, '--out', EXPORT, '--tokenizer', TOKENIZER],
-           f'{EXPORT}/export.log')
-hashes = {'more_A_slotb.pt': sha256(BASE), 'grilly/model.safetensors': sha256(f'{EXPORT}/model.safetensors')}
-json.dump(hashes, open(f'{EXPORT}/sha256.json', 'w'), indent=1)
-print(hashes)
-"""),
-    code(r"""
-# --- the adapter: S0's start, data and recipe, on the entity base ---
+# --- the adapter: S0's start, data and recipe, on the entity base (about 35 min on an A100) ---
 if os.path.exists(f'{ADAPTER}/TRAINED'):
     print('trained already ->', ADAPTER)
 else:
-    os.makedirs(ADAPTER, exist_ok=True)
     stream([sys.executable, '-u', 'validation/train_emitter_torch.py', '--ckpt', BASE, '--tokenizer', TOKENIZER,
             '--data', DATA, '--out', ADAPTER, '--steps', str(STEPS), '--batch', str(BATCH), '--lr', str(LR),
             '--rank', str(RANK), '--alpha', str(ALPHA), '--max-len', str(MAX_LEN), '--seed', str(SEED),
@@ -115,7 +102,16 @@ else:
             '--gen-per-task', '16', '--gen-batch', '32'], f'{ADAPTER}/train.log')
     os.system(f'cp {REPO}/validation/logs/train_emitter_torch_0101_s0_entity.* {ADAPTER}/ 2>/dev/null')
     open(f'{ADAPTER}/TRAINED', 'w').write(f"{time.strftime('%F %T')} {CARD}")
-print('0101 step 8 done ->', ADAPTER, 'and', EXPORT)
+"""),
+    code(r"""
+# --- home: the base's hash beside the adapter, zipped and downloaded ---
+import shutil
+from google.colab import files
+json.dump({'more_A_slotb.pt': sha256(BASE)}, open(f'{ADAPTER}/base_sha256.json', 'w'), indent=1)
+zipped = shutil.make_archive('/content/out/cubby450m_s0_entity', 'zip', ADAPTER)
+print(sorted(os.listdir(ADAPTER)), round(os.path.getsize(zipped) / 1e6, 1), 'MB')
+files.download(zipped)
+print('0101 step 8 done ->', zipped)
 """),
 ]
 

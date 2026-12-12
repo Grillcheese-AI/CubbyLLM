@@ -146,7 +146,9 @@ where today's writes none.
      Colab's units are out until Tuesday 2026-12-15 (Nick, 2026-12-12: "try the swap first").
    - **The trained arm** (Nick, 2026-12-12: "a few credits left on another account for maybe 2-3 hours"): S0's
      start, data and recipe on the entity base, `cubby450m_s0_entity`, from `notebooks/emitter_entity_0101.ipynb`
-     (Nick runs it on an A100; it also exports the base for grilly2, with both hashes in `runs/more_A/grilly/sha256.json`).
+     (Nick runs it on an A100 from his second account, whose Drive is full: it writes nothing to Drive, and the adapter
+     comes home as `cubby450m_s0_entity.zip`, with the base's sha256 beside it). The base is exported at home, as the
+     first bullet says, from `more_A_slotb.pt` (6.9 GB on Drive, owned by the second account).
      Only the base differs from S0. It records its own base, so 0048's guard holds for it once
      `validation/adapter_base_hash.py` writes the pairing's hash after one program. It is read on the same ids as the
      swap, beside it, with the same funnel. The swap's preflight still runs; if the swap stops there, the trained arm
