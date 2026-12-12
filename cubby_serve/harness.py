@@ -28,7 +28,9 @@ this process. The harness's signs generation manifests, only after the owner-sig
 
 The model proposes and phrases. The harness never lets it decide what is true, whether a check passed, which
 tool runs, what is written, which world a fact lands in, whether content is allowed, which knowledge a program
-reads, how many jumps it may take, or whether to speak after a failed check.
+reads, how many jumps it may take, or whether to speak after a failed check. In think mode (order 0120,
+``CB_THINK=1``) the model also proposes the route, from a closed menu; the harness decides whether each route runs
+(the kind's grant, its budget), and the VM still certifies (`harness_think`).
 """
 from __future__ import annotations
 
@@ -194,8 +196,14 @@ class Harness(HarnessNight):
         chat = getattr(b, "chat", None)
         return dict(getattr(chat, "state", None) or {})
 
+    def budget(self) -> Budget:
+        """A turn's budget: the config's lines (0130: scaled by stress when ``CB_STRESS_BUDGET=1``)."""
+        from cubbyllm.affect import stress_budget as sb   # order 0130 (CB_STRESS_BUDGET=1): stress scales the exploratory
+        return Budget(**(sb.budget(dict(DEFAULT_BUDGET, **self.config.get("budget", {}))) if sb.on()
+                         else self.config.get("budget", {})))          # lines and wall, at most by half
+
     def frame_for(self, kind: str, goal: str, turn_id: str, plugin: str | None = None,
-                  hormones: dict | None = None) -> TaskFrame:
+                  hormones: dict | None = None, budget: Budget | None = None) -> TaskFrame:
         """The root frame of a turn: the kind's grant, NARROWED by the hormone rules in the config (a rule may
         drop a permission, never add one), the budget, the pinned generation, the postcondition."""
         base = set(GRANTS.get(kind, set()))
@@ -213,9 +221,7 @@ class Harness(HarnessNight):
             if ("above" in rule and float(v) > float(rule["above"])) or ("below" in rule and float(v) < float(rule["below"])):
                 allowed -= set(rule.get("drop", []))
         assert allowed <= base, "hormones may narrow a grant, never widen it"
-        from cubbyllm.affect import stress_budget as sb   # order 0130 (CB_STRESS_BUDGET=1): stress scales the exploratory
-        budget = sb.budget(dict(DEFAULT_BUDGET, **self.config.get("budget", {}))) if sb.on() else self.config.get("budget", {})
-        return TaskFrame(turn_id, kind, goal, allowed=allowed, budget=Budget(**budget),  # lines and wall, at most by half
+        return TaskFrame(turn_id, kind, goal, allowed=allowed, budget=budget or self.budget(),  # a turn's routes share one
                          generation=self.generation, hormones=h)
 
     def turn(self, user_text: str, feedback: str | None = None) -> dict:
@@ -225,27 +231,10 @@ class Harness(HarnessNight):
             self._n += 1
             turn_id = f"t{self._n:06d}"
         route = self.brain.route(user_text) if hasattr(self.brain, "route") else {"cortex": "talk"}
-        kind = {"talk": "chat", "reasoning": "task", "memory": "learn", "help": "help"}.get(route.get("cortex"), route.get("cortex"))
-        plugin = None if kind in GRANTS else route.get("cortex")
-        frame = self.frame_for("plugin" if plugin else kind, user_text, turn_id, plugin=plugin)
-        frame.route = route
-        self.on_event({"kind": "frame", "turn": turn_id, "frame": frame.frame_id, "turn_kind": frame.kind,
-                       "allowed": sorted(frame.allowed), "generation": frame.generation})
-        t0 = time.perf_counter()
-        _current.frame = frame
-        try:
-            try:
-                rec = self.brain.turn(user_text, feedback, frame=frame) if _takes_frame(self.brain.turn) \
-                    else self.brain.turn(user_text, feedback)
-                frame.status = frame.judge(rec)
-            except Exhausted as e:
-                rec = {"reply": None, "kind": "exhausted", "reason": str(e)}
-                frame.status = "exhausted"
-            except Refused as e:
-                rec = {"reply": None, "kind": "refused", "reason": e.reason}
-                frame.status = "refused"
-        finally:
-            _current.frame = None
+        from . import harness_think as think              # order 0120 (CB_THINK=1): the seat proposes up to 3 routes,
+        t0 = time.perf_counter()                          # each run under its kind's grant; off: the thalamus's, once
+        frame, rec, thought = think.run(self, user_text, feedback, turn_id, route) if think.on() \
+            else (*think.attempt(self, user_text, feedback, turn_id, route), None)
         frame.verdicts = list(rec.get("verdicts", [])) or ([rec["task"].get("verdict")] if isinstance(rec.get("task"), dict) and rec["task"].get("verdict") else [])
         reply = rec.get("reply") if frame.status in ("answered", "asked") or (frame.status == "refused" and rec.get("reply")) else None
         reply_hash = sha(reply or "")
@@ -253,6 +242,7 @@ class Harness(HarnessNight):
         row = {"turn": turn_id, "frame": frame.frame_id, "kind": frame.kind, "post": frame.post, "status": frame.status,
                "reply_sha256": reply_hash, "calls": list(frame.calls), "verdicts": frame.verdicts,
                "budget": frame.budget.as_dict(), "route": route, "wall_ms": round((time.perf_counter() - t0) * 1000),
+               **({"think": thought} if thought is not None else {}),
                # everything that bends a turn (change 3): replay needs all of it
                "generation": frame.generation, "hormones": frame.hormones,
                "context_delta": rec.get("context_delta"),
