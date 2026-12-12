@@ -7,6 +7,7 @@ The page (a React app, ``dashboard/lab/``, built into ``dashboard/lab/dist``) ta
     GET  /lab/api/models           base exports and adapters under $CUBBY_MODELS
     GET  /lab/api/body             the hormones now, the eight Plutchik scales, the last minutes as a series
     GET  /lab/api/live?since=N     the loop's events after N (the trace while a turn runs)
+    GET  /lab/api/learning         the card's lock, the naps, the inner dialogue, the stress axes (`lab_learning`)
     POST /lab/api/turn             {text, settings}: one turn by the board's path, the Lab's settings for it only;
                                    the whole record back, with every loop event it emitted
     POST /lab/api/swap             {trunk, role, adapter}: another adapter on a seat, no restart
@@ -87,6 +88,9 @@ def handle_get(h, brain, who: str) -> bool:
         _send(h, 200, body(brain))
     elif route == "/lab/api/live":
         _send(h, 200, live(h.path))
+    elif route == "/lab/api/learning":                 # orders 0130 and 0132 (step 3 of 0133)
+        from cubby_serve.lab_learning import learning
+        _send(h, 200, learning(brain))
     else:
         _send(h, 404, {"error": "unknown lab path"})
     return True
@@ -120,7 +124,8 @@ def state(brain) -> dict:
     from cubbyllm.emit.seat_swap import describe, find_trunks
     flags = {k: (v if len(v) <= 12 and "/" not in v and "\\" not in v else "(set)")
              for k, v in sorted(os.environ.items()) if k.startswith("CB_")}
-    return {"trunks": [describe(t) for t in find_trunks(brain)], "flags": flags,
+    from cubby_serve.lab_learning import card
+    return {"trunks": [describe(t) for t in find_trunks(brain)], "flags": flags, "card": card(),
             "uptime_s": round(time.time() - _T0), "built": (DIST / "index.html").is_file()}
 
 

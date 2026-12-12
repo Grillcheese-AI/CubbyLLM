@@ -1,5 +1,5 @@
 import type { LabState } from "../types";
-import { uptime } from "../util";
+import { clock, uptime } from "../util";
 
 export function StatePanel({ state }: { state: LabState | null }) {
   if (!state) return <main className="pages"><section className="panel"><p className="hint">Waiting for the server.</p></section></main>;
@@ -24,7 +24,10 @@ export function StatePanel({ state }: { state: LabState | null }) {
             </tbody>
           </table>
         </div>
-        <p className="hint">The card's lock (order 0132) shows here when the inner voice lands.</p>
+        <p className="hint">
+          The card's lock (order 0132):{" "}
+          {state.card ? <><strong>held by {state.card.holder}</strong> since {clock(state.card.since)}</> : "free"}.
+        </p>
       </section>
       <section className="panel">
         <div className="panel-head"><h2>Flags in effect</h2><span className="chip">{flags.length}</span></div>

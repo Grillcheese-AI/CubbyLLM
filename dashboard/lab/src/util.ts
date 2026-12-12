@@ -90,6 +90,11 @@ export function timeline(evs: LoopEvent[]): Row[] {
   });
 }
 
+/** A server time (seconds since the epoch) as the local clock, hh:mm:ss. */
+export function clock(t: number): string {
+  return new Date(t * 1000).toLocaleTimeString([], { hour: "2-digit", minute: "2-digit", second: "2-digit" });
+}
+
 export function uptime(s: number): string {
   const h = Math.floor(s / 3600), m = Math.floor((s % 3600) / 60);
   return h ? `${h} h ${m} min` : m ? `${m} min` : `${s} s`;

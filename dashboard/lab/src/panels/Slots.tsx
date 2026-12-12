@@ -13,10 +13,18 @@ const LEARNING = [
 ];
 
 export function Slots({ which }: { which: "senses" | "learning" }) {
-  const items = which === "senses" ? SENSES : LEARNING;
   return (
     <main className="pages slots">
-      {items.map((s) => (
+      <SlotCards items={which === "senses" ? SENSES : LEARNING} />
+    </main>
+  );
+}
+
+/** The slots still empty (a built panel leaves its slot out; ``skip``: its orders). */
+export function SlotCards({ items, skip = [] }: { items: typeof SENSES; skip?: string[] }) {
+  return (
+    <>
+      {items.filter((s) => !skip.includes(s.orders)).map((s) => (
         <section key={s.name} className="panel slot">
           <div className="panel-head">
             <h2>{s.name}</h2>
@@ -26,6 +34,8 @@ export function Slots({ which }: { which: "senses" | "learning" }) {
           <p className="hint">Not in the Lab yet: the taker of {s.orders.includes(",") ? "these orders" : "this order"} adds the panel.</p>
         </section>
       ))}
-    </main>
+    </>
   );
 }
+
+export { LEARNING };
