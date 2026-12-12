@@ -164,6 +164,9 @@ step 2's needs a flag the served preset leaves off (finding 1).
         there); `ask_budget.py` gains `unbounded`.
   - `validation/naps_line_0132.py` (step 1's line) and `validation/practice_line_0132.py` (step 2's line, H-A22).
     Both take the card's lock while they run, and so does 0130's line runner now.
+- **In the Lab** (0133 step 3, a later commit): the State tab shows the card's lock. The learning tab shows the naps
+  and the night, the inner dialogue (each practised question, its tries and the VM's marks) and 0130's stress axes
+  (`GET /lab/api/learning`, owner only, read-only).
 - **Tests:** 10 naps and lock, 7 practice, 3 for the server's mount, and the two lines' reads (2 + 4).
   - What they pin:
     - a held card is refused, and only its holder releases it; a dead holder's lock is taken over and set aside;

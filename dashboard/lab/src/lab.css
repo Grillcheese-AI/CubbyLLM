@@ -164,3 +164,9 @@ svg .dot { stroke: var(--cb-panel-solid); stroke-width: 2; }
 
 @media (prefers-reduced-motion: reduce) { * { scroll-behavior: auto !important; transition: none !important; } }
 @media (max-width: 520px) { .ab { grid-template-columns: 1fr; } .row > span:first-child { min-width: 0; } }
+/* the learning view (orders 0130, 0132) */
+.naps { list-style: none; margin: 0; padding: 0; font-size: 13px; }
+.naps li { padding: 3px 0; border-bottom: 1px solid var(--cb-line); color: var(--cb-ink-2); }
+.practised { border-top: 1px solid var(--cb-line); padding: 6px 0; }
+.practised summary { cursor: pointer; font-size: 13.5px; }
+.practised table { margin-top: 6px; }

@@ -9,6 +9,7 @@ import { Body } from "./panels/Body";
 import { ModelsPanel } from "./panels/Models";
 import { StatePanel } from "./panels/State";
 import { Slots } from "./panels/Slots";
+import { LearningPanel } from "./panels/Learning";
 
 type Tab = "live" | "models" | "state" | "senses" | "learning";
 const TABS: { id: Tab; label: string }[] = [
@@ -165,7 +166,7 @@ export function App() {
       {tab === "models" ? <ModelsPanel state={state} onChanged={refresh} busy={busy} /> : null}
       {tab === "state" ? <StatePanel state={state} /> : null}
       {tab === "senses" ? <Slots which="senses" /> : null}
-      {tab === "learning" ? <Slots which="learning" /> : null}
+      {tab === "learning" ? <LearningPanel /> : null}
     </div>
   );
 }
