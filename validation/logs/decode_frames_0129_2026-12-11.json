@@ -1,0 +1,247 @@
+{
+ "order": "0129",
+ "what": "frames",
+ "date": "2026-12-11",
+ "grilly": "grilly2-b",
+ "device": "AMD Radeon RX 6750 XT",
+ "machine": "Intel64 Family 6 Model 151 Stepping 5, GenuineIntel",
+ "note": "the other sessions ran nothing on the card meanwhile (card_lock)",
+ "rows": [
+  {
+   "clip": "long720_h264.mp4",
+   "probe": {
+    "codec_name": "h264",
+    "profile": "High",
+    "width": 1280,
+    "height": 720,
+    "pix_fmt": "yuv420p",
+    "bit_rate": "11603",
+    "nb_frames": "9000"
+   },
+   "frames": 9000,
+   "opencv_frames": 9000,
+   "count_equal": true,
+   "ours_vs_opencv": {
+    "frames_compared": 300,
+    "worst_mean": 1.102,
+    "mean_of_means": 1.028,
+    "worst_max": 3,
+    "frames_max_over_4": 0,
+    "within": false
+   },
+   "exact_vs_opencv": {
+    "frames_compared": 300,
+    "worst_mean": 1.102,
+    "mean_of_means": 1.028,
+    "worst_max": 3,
+    "frames_max_over_4": 0
+   },
+   "ours_vs_exact": {
+    "frames_compared": 300,
+    "worst_mean": 0.0,
+    "mean_of_means": 0.0,
+    "worst_max": 0,
+    "frames_max_over_4": 0
+   },
+   "planes_vs_ffmpeg": {
+    "frames": 120,
+    "luma_samples_off": 0,
+    "chroma_samples_off": 0
+   },
+   "took_s": 91.7
+  },
+  {
+   "clip": "c1080_h264.mp4",
+   "probe": {
+    "codec_name": "h264",
+    "profile": "High",
+    "width": 1920,
+    "height": 1080,
+    "pix_fmt": "yuv420p",
+    "bit_rate": "83115",
+    "nb_frames": "1800"
+   },
+   "frames": 1800,
+   "opencv_frames": 1800,
+   "count_equal": true,
+   "ours_vs_opencv": {
+    "frames_compared": 60,
+    "worst_mean": 1.482,
+    "mean_of_means": 1.056,
+    "worst_max": 3,
+    "frames_max_over_4": 0,
+    "within": false
+   },
+   "exact_vs_opencv": {
+    "frames_compared": 60,
+    "worst_mean": 1.482,
+    "mean_of_means": 1.056,
+    "worst_max": 3,
+    "frames_max_over_4": 0
+   },
+   "ours_vs_exact": {
+    "frames_compared": 60,
+    "worst_mean": 0.0,
+    "mean_of_means": 0.0,
+    "worst_max": 0,
+    "frames_max_over_4": 0
+   },
+   "planes_vs_ffmpeg": {
+    "frames": 120,
+    "luma_samples_off": 0,
+    "chroma_samples_off": 0
+   },
+   "took_s": 40.2
+  },
+  {
+   "clip": "bear.mp4",
+   "probe": {
+    "codec_name": "h264",
+    "profile": "High",
+    "width": 1080,
+    "height": 1920,
+    "pix_fmt": "yuv420p",
+    "color_range": "tv",
+    "color_space": "bt709",
+    "bit_rate": "5979052",
+    "nb_frames": "762"
+   },
+   "frames": 762,
+   "opencv_frames": 762,
+   "count_equal": true,
+   "ours_vs_opencv": {
+    "frames_compared": 26,
+    "worst_mean": 1.282,
+    "mean_of_means": 1.268,
+    "worst_max": 3,
+    "frames_max_over_4": 0,
+    "within": false
+   },
+   "exact_vs_opencv": {
+    "frames_compared": 26,
+    "worst_mean": 1.282,
+    "mean_of_means": 1.268,
+    "worst_max": 3,
+    "frames_max_over_4": 0
+   },
+   "ours_vs_exact": {
+    "frames_compared": 26,
+    "worst_mean": 0.0,
+    "mean_of_means": 0.0,
+    "worst_max": 1,
+    "frames_max_over_4": 0
+   },
+   "planes_vs_ffmpeg": {
+    "frames": 120,
+    "luma_samples_off": 0,
+    "chroma_samples_off": 0
+   },
+   "took_s": 19.1
+  },
+  {
+   "clip": "emotion_relief.mp4",
+   "probe": {
+    "codec_name": "h264",
+    "profile": "High",
+    "width": 4096,
+    "height": 1974,
+    "pix_fmt": "yuv420p",
+    "color_range": "tv",
+    "color_space": "bt709",
+    "bit_rate": "7919374",
+    "nb_frames": "788"
+   },
+   "frames": 788,
+   "opencv_frames": 788,
+   "count_equal": true,
+   "ours_vs_opencv": {
+    "frames_compared": 27,
+    "worst_mean": 1.221,
+    "mean_of_means": 1.189,
+    "worst_max": 3,
+    "frames_max_over_4": 0,
+    "within": false
+   },
+   "exact_vs_opencv": {
+    "frames_compared": 27,
+    "worst_mean": 1.221,
+    "mean_of_means": 1.189,
+    "worst_max": 3,
+    "frames_max_over_4": 0
+   },
+   "ours_vs_exact": {
+    "frames_compared": 27,
+    "worst_mean": 0.0,
+    "mean_of_means": 0.0,
+    "worst_max": 0,
+    "frames_max_over_4": 0
+   },
+   "planes_vs_ffmpeg": {
+    "frames": 120,
+    "luma_samples_off": 0,
+    "chroma_samples_off": 0
+   },
+   "took_s": 73.8
+  },
+  {
+   "clip": "music_video_explosions.mp4",
+   "probe": {
+    "codec_name": "h264",
+    "profile": "Main",
+    "width": 640,
+    "height": 360,
+    "pix_fmt": "yuv420p",
+    "color_range": "tv",
+    "color_space": "bt709",
+    "bit_rate": "335125",
+    "nb_frames": "4516"
+   },
+   "frames": 4516,
+   "opencv_frames": 4516,
+   "count_equal": true,
+   "ours_vs_opencv": {
+    "frames_compared": 151,
+    "worst_mean": 1.331,
+    "mean_of_means": 1.059,
+    "worst_max": 3,
+    "frames_max_over_4": 0,
+    "within": false
+   },
+   "exact_vs_opencv": {
+    "frames_compared": 151,
+    "worst_mean": 1.331,
+    "mean_of_means": 1.059,
+    "worst_max": 3,
+    "frames_max_over_4": 0
+   },
+   "ours_vs_exact": {
+    "frames_compared": 151,
+    "worst_mean": 0.0,
+    "mean_of_means": 0.0,
+    "worst_max": 1,
+    "frames_max_over_4": 0
+   },
+   "planes_vs_ffmpeg": {
+    "frames": 120,
+    "luma_samples_off": 0,
+    "chroma_samples_off": 0
+   },
+   "took_s": 21.2
+  },
+  {
+   "clip": "fastpaced.mp4",
+   "probe": {
+    "codec_name": "h264",
+    "profile": "High 4:2:2",
+    "width": 1920,
+    "height": 1080,
+    "pix_fmt": "yuvj422p",
+    "color_range": "pc",
+    "bit_rate": "9611088",
+    "nb_frames": "900"
+   },
+   "refused": "invalid argument: h264: profile_idc 122 is not Baseline (66), Main (77) or High (100)",
+   "took_s": 0.1
+  }
+ ]
+}

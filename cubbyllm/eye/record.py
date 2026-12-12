@@ -69,6 +69,7 @@ def build(digest: str, result: dict, settings: dict, commit: str | None, nearest
         "frames_read": result["frames_read"], "frame_step": result.get("subsample"), "scenes": sc, "cuts": max(0, len(sc) - 1),
         "valence": _mean(segs, "valence"), "arousal": _mean(segs, "arousal"), "taste": result["taste_score"],
         "fingerprint": result.get("fingerprint", ""), "nearest": list(nearest),
+        **({"decoder": result["decoder"]} if result.get("decoder") else {}),   # order 0129: absent unless asked for
     }
 
 

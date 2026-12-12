@@ -9,7 +9,9 @@ namespace, so the same code runs on torch (the 1:1 rule): ``Encoder(backend="gri
   same as -inf padding); four stages of two basic blocks (64, 128, 256, 512 channels; a 1x1 conv on the shortcut where
   the shape changes); a global average pool; the 512 numbers scaled to unit length.
 - The input (`prepare`): frames as OpenCV gives them (H x W x 3, uint8, BGR), turned RGB, scaled to [0, 1], resized to
-  224 x 224 (bilinear, the backend's ``interpolate``), then ImageNet's mean and spread. Frames go in batches.
+  224 x 224 (bilinear, the backend's ``interpolate``), then ImageNet's mean and spread. Frames go in batches. Frames
+  decoded on the card (order 0129, ``CB_EYE_DECODE=vulkan``) are already RGB in [0, 1]: `prepare_rgb`, then
+  `Encoder.encode_prepared`.
 
 Wired: WIRED (`cubbyllm/bridges/eye_features.py`, behind ``CB_EYE_FEATURES=resnet18``). Only ``ops/`` imports grilly.
 """
@@ -107,6 +109,16 @@ def prepare(lib, F, frames: list) -> object:
     return (x - mean) / std
 
 
+def prepare_rgb(lib, F, frames: list) -> object:
+    """Order 0129: frames already on the card ((3, H, W) float32 RGB in [0, 1], one size; `ops.grilly_video`) ->
+    (N, 3, 224, 224) normalized, as `prepare` makes them from OpenCV's (the resize is linear, so [0, 1] takes the mean
+    and spread as they are)."""
+    x = F.interpolate(lib.stack(list(frames)), size=(SIZE, SIZE), mode="bilinear", align_corners=False)
+    mean = _put(lib, np.asarray(MEAN, np.float32).reshape(1, 3, 1, 1))
+    std = _put(lib, np.asarray(STD, np.float32).reshape(1, 3, 1, 1))
+    return (x - mean) / std
+
+
 def _put(lib, a: np.ndarray):
     return lib.from_numpy(np.ascontiguousarray(a, dtype=np.float32))
 
@@ -146,6 +158,12 @@ class Encoder:
                 out.append(_host(forward(self.lib, self.F, self.W, x)))
         return np.concatenate(out) if out else np.zeros((0, DIM), np.float32)
 
+    def encode_prepared(self, xs: list) -> np.ndarray:
+        """Pieces from `prepare_rgb` (together at most ``batch`` frames) -> (N, 512)."""
+        with self._no_grad():
+            x = xs[0] if len(xs) == 1 else self.lib.cat(xs, dim=0)
+            return _host(forward(self.lib, self.F, self.W, x))
+
     def _no_grad(self):
         ng = getattr(self.lib, "no_grad", None)
         if ng is not None:
@@ -170,4 +188,5 @@ def available() -> bool:
     return False
 
 
-__all__ = ["DIM", "Encoder", "available", "fold", "forward", "load", "max_pool", "prepare", "weights_path"]
+__all__ = ["DIM", "Encoder", "available", "fold", "forward", "load", "max_pool", "prepare", "prepare_rgb",
+           "weights_path"]

@@ -26,6 +26,11 @@ the analyzer reads its frames, in place of its extractor (the grid statistics), 
 width (512 for ResNet-18). A count that differs from the frames read is an error, never a record. Without it the
 analyzer is built and run as before.
 
+`--timeline <json>` (order 0129, with `--features`; the frames decoded on the card by `cubbyllm.eye.features`): the
+file's ``fps``, ``frames``, ``width`` and ``height`` come from it, and the analyzer's OpenCV is swapped for a capture
+that steps through that many frames without decoding any (`_no_file`): the analyzer only hands each frame to its
+extractor, which the features replace, so it opens no file. Without it nothing changes.
+
 Wired: STANDALONE -- a subprocess script for `cubbyllm.bridges.eye_client` (`auto_subsample` is also read by
 `cubbyllm.eye.features`, so both pick the same frames).
 """
@@ -104,6 +109,41 @@ def _fed(an, feats) -> list:
     return k
 
 
+class _Timeline:
+    """The analyzer's OpenCV with a file's timeline and no pixels: ``frames`` frames at ``fps``, each retrieved as None."""
+    CAP_PROP_FPS, CAP_PROP_FRAME_COUNT = 5, 7
+
+    def __init__(self, t: dict) -> None:
+        self.t = t
+
+    def VideoCapture(self, _path):                       # noqa: N802 -- OpenCV's name
+        t, i = self.t, [0]
+
+        class Cap:
+            def isOpened(self):                          # noqa: N802
+                return True
+
+            def get(self, prop):
+                return {5: float(t["fps"]), 7: int(t["frames"])}.get(prop, 0)
+
+            def grab(self):
+                i[0] += 1
+                return i[0] <= int(t["frames"])
+
+            def retrieve(self):
+                return True, None
+
+            def release(self):
+                pass
+        return Cap()
+
+
+def _no_file(t: dict) -> None:
+    """CubeMind's scene module reads its frames through ``_CV2``: here, a timeline that decodes nothing."""
+    from cubemind.perception import scene
+    scene._CV2 = _Timeline(t)
+
+
 def frames(feats: list, rates: list, chem: list, subsample: int, rate: float) -> list[dict]:
     """One entry a read frame: t, change (the analyzer's frame_delta), spike_rate, valence, arousal."""
     import numpy as np
@@ -118,16 +158,24 @@ def frames(feats: list, rates: list, chem: list, subsample: int, rate: float) ->
 
 
 def watch(path: str, subsample: int, max_frames: int, seed: int, taste: str | None, save: bool,
-          cap_frames: int = 6000, keep_frames: bool = False, features: str | None = None) -> dict:
+          cap_frames: int = 6000, keep_frames: bool = False, features: str | None = None,
+          timeline: dict | None = None) -> dict:
     sys.modules["grilly"] = None                         # no GPU: CubeMind's optional grilly import fails, numpy runs
     _seed_numpy(seed)
-    import cv2
     from cubemind.perception.scene import SceneAnalyzer
-    cap = cv2.VideoCapture(path)
-    fps = float(cap.get(cv2.CAP_PROP_FPS) or 0.0) if cap.isOpened() else 0.0
-    width, height = (int(cap.get(cv2.CAP_PROP_FRAME_WIDTH)), int(cap.get(cv2.CAP_PROP_FRAME_HEIGHT))) if fps else (0, 0)
-    total = int(cap.get(cv2.CAP_PROP_FRAME_COUNT) or 0) if fps else 0
-    cap.release()
+    if timeline is not None:                             # order 0129: decoded on the card; the file is not opened here
+        if not features:
+            return {"ok": False, "error": "a timeline without features"}
+        fps, width, height = float(timeline["fps"]), int(timeline["width"]), int(timeline["height"])
+        total = int(timeline["frames"])
+        _no_file(timeline)
+    else:
+        import cv2
+        cap = cv2.VideoCapture(path)
+        fps = float(cap.get(cv2.CAP_PROP_FPS) or 0.0) if cap.isOpened() else 0.0
+        width, height = (int(cap.get(cv2.CAP_PROP_FRAME_WIDTH)), int(cap.get(cv2.CAP_PROP_FRAME_HEIGHT))) if fps else (0, 0)
+        total = int(cap.get(cv2.CAP_PROP_FRAME_COUNT) or 0) if fps else 0
+        cap.release()
     if not fps:
         return {"ok": False, "error": "could not decode"}
     if subsample <= 0:                                   # by the frame's height: the analyzer's grey conversion is the cost
@@ -182,9 +230,11 @@ def main(argv=None) -> int:
     ap.add_argument("--save", action="store_true")
     ap.add_argument("--frames", action="store_true", help="also return each read frame's signal (order 0110)")
     ap.add_argument("--features", default=None, help="a .npy of each read frame's features (order 0125)")
+    ap.add_argument("--timeline", default=None, help="the file's fps, frames, width, height as JSON (order 0129)")
     a = ap.parse_args(argv)
     try:
-        out = watch(a.video, a.subsample, a.max_frames, a.seed, a.taste, a.save, a.cap_frames, a.frames, a.features)
+        out = watch(a.video, a.subsample, a.max_frames, a.seed, a.taste, a.save, a.cap_frames, a.frames, a.features,
+                    json.loads(a.timeline) if a.timeline else None)
     except Exception as e:                               # the client says "could not watch", never a made-up record
         out = {"ok": False, "error": f"{type(e).__name__}: {e}"[:300]}
     with open(a.out, "w", encoding="utf-8") as fh:

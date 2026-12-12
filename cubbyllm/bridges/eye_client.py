@@ -62,24 +62,39 @@ def commit() -> str | None:
 
 def run(path: str, *, subsample: int = 0, max_frames: int = 0, cap_frames: int = 6000, seed: int = 42,
         taste: str | None = None, save: bool = False, timeout: float = TIMEOUT_S, threads: int = 6,
-        frames: bool = False, features: str | None = None) -> dict:
+        frames: bool = False, features: str | None = None, decode: str | None = None) -> dict:
     """CubeMind's analyzer on `path` -> its result (`eye_runner.watch`'s dict, `ok` True) or `ok` False with the
     error. `taste` is a file prefix for CubeMind's taste; `save` writes it back after the watch. `frames` (order 0110)
     also returns each read frame's signal. `features` (order 0125, `cubbyllm.eye.features.tag()`): the read frames
     are encoded first, in a process of their own, and the analyzer reads their features (the result's ``encoder``
-    says what that cost); None: as before."""
+    says what that cost); None: as before. `decode` (order 0129, "vulkan"): the frames are decoded on the card and
+    every feature computed there (the grid statistics, or the ResNet with `features`), and the runner gets them with
+    the file's timeline; a file the card's decoder refuses is read by OpenCV as before. The result's ``decoder`` says
+    which read it (and why not the card). None: as before."""
     home, py = checkout(), python()
     if home is None or py is None:
         return {"ok": False, "error": NOT_CONNECTED}
     if not Path(path).is_file():
         return {"ok": False, "error": "could not watch: no such file"}
-    fed = None
-    if features:
+    fed, decoder = None, None
+    if decode:
+        from ..eye import features as eye_features
+        fed = eye_features.run(str(path), subsample=subsample, max_frames=max_frames, cap_frames=cap_frames,
+                               timeout=timeout, threads=threads, decode=decode,
+                               kind=eye_features.KIND if features else "grid")
+        if fed.get("ok"):
+            decoder = {"name": decode}
+        elif "refused" in fed:                           # the card's decoder does not read it: OpenCV does, as before
+            decoder, fed = {"name": "opencv", "refused": fed["refused"]}, None
+        else:
+            return {"ok": False, "error": f"could not watch: {fed.get('error') or 'features'}"}
+    if features and fed is None:
         from ..eye import features as eye_features
         fed = eye_features.run(str(path), subsample=subsample, max_frames=max_frames, cap_frames=cap_frames,
                                timeout=timeout, threads=threads)
         if not fed.get("ok"):
             return {"ok": False, "error": f"could not watch: {fed.get('error') or 'features'}"}
+    if fed:
         subsample, max_frames = fed["subsample"], fed["max_frames"]
     env = dict(os.environ, PYTHONPATH=str(home), OMP_NUM_THREADS=str(threads), OPENBLAS_NUM_THREADS=str(threads),
                MKL_NUM_THREADS=str(threads), PYTHONIOENCODING="utf-8")
@@ -93,6 +108,8 @@ def run(path: str, *, subsample: int = 0, max_frames: int = 0, cap_frames: int =
         cmd.append("--frames")
     if fed:
         cmd += ["--features", fed["features"]]
+    if fed and fed.get("timeline"):
+        cmd += ["--timeline", json.dumps(fed["timeline"], sort_keys=True)]
     try:
         proc = subprocess.run(cmd, cwd=str(home), env=env, capture_output=True, text=True, timeout=timeout)
         try:
@@ -105,7 +122,9 @@ def run(path: str, *, subsample: int = 0, max_frames: int = 0, cap_frames: int =
         if not got.get("ok"):
             got["error"] = f"could not watch: {got.get('error') or 'unknown'}"
         elif fed:
-            got["encoder"] = {k: v for k, v in fed.items() if k not in ("ok", "features")}
+            got["encoder"] = {k: v for k, v in fed.items() if k not in ("ok", "features", "timeline")}
+        if decoder is not None and got.get("ok"):
+            got["decoder"] = decoder
         return got
     except subprocess.TimeoutExpired:
         return {"ok": False, "error": f"could not watch: over the time limit ({timeout:.0f} s)"}
