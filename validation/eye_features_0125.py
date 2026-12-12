@@ -8,9 +8,18 @@ so say so in both inboxes first. Each step writes its JSON; counts and times onl
               the process's peak host memory and the card memory the process holds (Windows' GPU counters).
     speed     0096's 5-minute 720p clip (its spec: 29 cuts, seed 7), watched through the bridge with the encoder in
               (the gate: at most 60 s) and without it (today's arm, measured beside it); cuts found within 0.5 s.
+    held      0110's held read with the encoder (reported, not gated): Code B's clips (`$CUBBY_EYE_STORE/clips_0110`,
+              seeds 2001-2006 held, 1000-1007 calibration) watched with frames at step 1's own settings (subsample,
+              max frames, seed from its dumps in `frames_0110`), the dumps kept in `frames_0125`; then
+              `exp_0110_read.py` on both arms as step 1 read it (per-file offsets, floor 0.02): cuts found and
+              bursts away against the true cuts. Step 1's gain (10) was fixed on the grid statistics' scale, so the
+              encoder arm's gain is also chosen on the calibration clips alone (the most cuts found with at most 20%
+              of bursts away, from 10, 30, 100, 300, 1000) and the held clips read once at it. `--no-watch` reads
+              the dumps already in `frames_0125` (no card).
 
     python validation/eye_features_0125.py equality --out validation/logs/eye_features_0125_equality_<date>.json
     python validation/eye_features_0125.py speed --out validation/logs/eye_features_0125_speed_<date>.json
+    python validation/eye_features_0125.py held --out validation/logs/eye_features_0125_held_<date>.json
 
 Wired: STANDALONE -- a measurement script.
 """
@@ -137,16 +146,69 @@ def speed(a) -> dict:
             "gate": {"line_s": 60.0, "met": bool(enc["ok"] and enc["wall_s"] <= 60.0)}}
 
 
+NAMES = [f"cal{i}" for i in range(8)] + [f"held{i}" for i in range(6)]
+
+
+def held(a) -> dict:
+    from cubbyllm.local_paths import value
+    import exp_0110_read as E
+    store = pathlib.Path(value("CUBBY_EYE_STORE"))
+    clips, before, after = store / "clips_0110", store / "frames_0110", store / "frames_0125"
+    after.mkdir(exist_ok=True)
+    old = pathlib.Path(a.out)                                        # --no-watch keeps the card run's timings
+    enc = json.loads(old.read_text(encoding="utf-8")).get("watched", {}) if a.no_watch and old.exists() else {}
+    for name in ([] if a.no_watch else NAMES):
+        ref = json.loads((before / f"{name}.json").read_text(encoding="utf-8"))
+        t0 = time.perf_counter()
+        res = eye_client.run(str(clips / f"{name}.mp4"), frames=True, subsample=ref["subsample"],
+                             max_frames=ref["max_frames"], seed=ref["seed"], features=FE.tag())
+        if not res.get("ok"):
+            raise SystemExit(f"{name}: {res.get('error')}")
+        res["true_cuts"] = json.loads((clips / f"{name}.cuts.json").read_text(encoding="utf-8"))
+        (after / f"{name}.json").write_text(json.dumps(res), encoding="utf-8")
+        enc[name] = {"wall_s": round(time.perf_counter() - t0, 2), "frames": len(res["frames"]),
+                     "same_frames": len(res["frames"]) == len(ref["frames"]), "encode_s": res["encoder"]["encode_s"]}
+    import contextlib
+    import io
+
+    def read(d, names, gain=10.0):
+        with contextlib.redirect_stdout(io.StringIO()):
+            return E.main(["--per-file", "--floor", "0.02", "--gain", str(gain),
+                           "--calibrate", *[str(d / f"{n}.json") for n in NAMES[:8]],
+                           "--read", *[str(d / f"{n}.json") for n in names]])
+
+    arms = {}
+    for arm, d in (("today", before), ("encoder", after)):
+        got = read(d, NAMES[8:])
+        arms[arm] = {"true": got["pooled"]["true"], "files": {k: v.get("true") for k, v in got["files"].items()}}
+    sweep = {}
+    for g in (10.0, 30.0, 100.0, 300.0, 1000.0):                 # the calibration clips only
+        v = read(after, NAMES[:8], g)["pooled"]["true"]["snn_floored"]
+        sweep[g] = {"found": f"{v['found']}/{v['cuts']}", "away": f"{v['away']}/{v['bursts']}", "line": bool(v["line"]),
+                    "_f": v["found"], "_ok": v["away"] <= 0.2 * max(1, v["bursts"]) and v["bursts"] > 0}
+    gain = max((g for g in sweep if sweep[g]["_ok"]), key=lambda g: sweep[g]["_f"], default=10.0)
+    refit = read(after, NAMES[8:], gain)["pooled"]["true"]
+    arms["encoder, gain refit on calibration"] = {"gain": gain, "true": refit}
+    sweep = {g: {k: v for k, v in r.items() if not k.startswith("_")} for g, r in sweep.items()}
+    t = {arm: arms[arm]["true"]["snn_floored"] for arm in arms}
+    return {"order": "0125", "step": "held", "date": time.strftime("%Y-%m-%d"), "features": FE.tag(),
+            "cubemind": eye_client.commit(), "read": "exp_0110_read --per-file --floor 0.02, true cuts of held0-5",
+            "watched": enc, "encoder gain on the calibration clips": sweep, "arms": arms,
+            "line (0110's, reported)": {arm: {"found": f"{v['found']}/{v['cuts']}", "away": f"{v['away']}/{v['bursts']}",
+                                              "pass": bool(v["line"])} for arm, v in t.items()}}
+
+
 def main(argv=None) -> dict:
     ap = argparse.ArgumentParser()
-    ap.add_argument("step", choices=("equality", "speed"))
+    ap.add_argument("step", choices=("equality", "speed", "held"))
     ap.add_argument("--video", default=None)
     ap.add_argument("--frames", type=int, default=64)
     ap.add_argument("--batch", type=int, default=32)
     ap.add_argument("--cpu-only", action="store_true", help="equality: no grilly2 arm (a dry run off the card)")
+    ap.add_argument("--no-watch", action="store_true", help="held: read the dumps already in frames_0125 (no card)")
     ap.add_argument("--out", required=True)
     a = ap.parse_args(argv)
-    out = equality(a) if a.step == "equality" else speed(a)
+    out = {"equality": equality, "speed": speed, "held": held}[a.step](a)
     pathlib.Path(a.out).write_text(json.dumps(out, indent=1) + "\n", encoding="utf-8")
     print(json.dumps(out, indent=1))
     return out

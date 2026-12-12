@@ -1,0 +1,42 @@
+{
+ "order": "0125",
+ "step": "equality",
+ "date": "2026-12-11",
+ "frames": 64,
+ "size": [
+  640,
+  360
+ ],
+ "file_frames": 109094,
+ "every": 1704,
+ "batch": 32,
+ "torch": {
+  "version": "2.10.0+cpu",
+  "load_s": 0.0,
+  "first_batch_s": 0.601,
+  "s_a_frame": 0.018,
+  "vs_torchvision": {
+   "max": 2.099207904393552e-06,
+   "mean": 1.2705829703918425e-06
+  }
+ },
+ "grilly": {
+  "load_s": 0.188,
+  "first_batch_s": 0.215,
+  "s_a_frame": 0.0049,
+  "vs_torchvision": {
+   "max": 1.8756511508399853e-06,
+   "mean": 9.847831279330421e-07
+  },
+  "vs_torch": {
+   "max": 2.382412958468194e-06,
+   "mean": 1.2118255199311534e-06
+  },
+  "card_mb_after_load": 166.3,
+  "card_mb_after_run": 1066.4
+ },
+ "line": {
+  "within_1e-3": true
+ },
+ "peak_host_mb": 1210.3
+}

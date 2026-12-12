@@ -1,5 +1,5 @@
 # 0125 — Cubby's eye on grilly2: a learned visual encoder in place of the grid statistics
-status: in progress (Code A, 2026-12-11: the CPU side is in, `ea609d6`; Nick's go for the card, 18:11 ("Yes, both", 0125 before 0118); 0110's held clips are ready (Code B, `$CUBBY_EYE_STORE/clips_0110/`, made by `validation/clips_0110.py` on agent-b at `ede0131`); approved by Nick: "Both", 2026-12-10, after "conv2d is fixed in grilly2"); taker: Code A, after 0118 (its place against 0121 is Nick's call), unless Nick names Code B
+status: review (Code A, 2026-12-11: the gate is met on the card, equality within 2.4e-6 and the 5-minute clip in 31.6 s against 60; 0110's held read with the encoder falls short, 80/97 found at a gain refit on calibration; approved by Nick: "Both", 2026-12-10, after "conv2d is fixed in grilly2"); taker: Code A, after 0118 (its place against 0121 is Nick's call), unless Nick names Code B
 written: 2026-12-10 by Cowork · approved: 2026-12-10 by Nick · hypothesis: none (an engineering order) · follows: 0096 (the eye), 0110 (the timeline), 0114 (the GIF on the card)
 
 ## Why
@@ -66,9 +66,11 @@ direct one (`b48aff8` on its `rife` branch), and torchvision's ResNet-18 ImageNe
 
 ## Report
 <!-- Claude Code fills this in, then sets status: review -->
-Code A, 2026-12-11: the CPU side, built and tested. The card runs wait for Nick's go; the status stays `in progress`.
+Code A, 2026-12-11: the CPU side (`ea609d6`), then the card runs on Nick's go (18:11). **Both gate lines are met.**
+0110's held read with the encoder, reported and not gated, falls short of 0110's line: see the findings.
 
-- **Commits:** the `[0125] CPU side` commit (this Report). Full suite: 2772 passed, 58 skipped (CPU, 344 s).
+- **Commits:** `ea609d6` (the CPU side; full suite 2772 passed, 58 skipped), and this Report's commit (the card runs,
+  the `held` step).
 - **Files:**
   - `cubbyllm/ops/grilly_vision.py` (new, 173 lines). ResNet-18's forward pass is written once, against a torch-like
     namespace, so the same code runs on torch and on grilly2.
@@ -90,7 +92,8 @@ Code A, 2026-12-11: the CPU side, built and tested. The card runs wait for Nick'
     spiking encoder's weights with the taste, shaped by the feature size.
   - `LICENCES` (new): the weights file, its size and sha256, torchvision's BSD 3-Clause as recorded on this machine
     (the package's LICENSE and METADATA), and the ImageNet note.
-  - `validation/eye_features_0125.py` (new): the `equality` and `speed` steps, for grilly2's Python.
+  - `validation/eye_features_0125.py` (new): the `equality`, `speed` and `held` steps, for grilly2's Python.
+    `held --no-watch` reads the dumps again without the card.
 - **The seam, and why:** the frames are encoded in a process of their own: CubbyLLM's code under this process's
   Python (`sys.executable`; when served, grilly2's). CubeMind's runner stays under CubeMind's Python, with grilly kept
   out, and reads the features from a .npy.
@@ -117,24 +120,50 @@ Code A, 2026-12-11: the CPU side, built and tested. The card runs wait for Nick'
   - grilly2 against torch is a test too; it runs only where this Python has grilly2, so it was skipped here.
   - Run with the flag off, the old and new runners gave byte-identical output on a 20 s clip with 4 cuts: plain
     (1,679 bytes) and with `--frames` (20,487 bytes).
-- **Measured** (CPU only so far):
-  - **Equality, torch:** 16 frames spread over `bear2` (640 x 360, 109,094 frames): at most 2.3e-6 relative L2
-    against torchvision (mean 1.3e-6). 12 ms a frame on CPU torch, 6 threads; the process peaked at 522 MB on the
-    host. A dry run, not logged; the 64-frame run goes with the card arm.
-  - **Not yet:** grilly2's arm, the speed gate, the card memory, the first call on the card. These wait for the card:
-    about 3 minutes, commands below.
-- **Not verified here:** anything on the card.
+- **Measured** (on the card, 18:17 to 18:24, from the repo's root under `python3`; grilly2 on `grilly-live` at
+  `9c0d01a`, its `_C.pyd` built 02:46; no other session's job was running when the runs began):
+  - **Equality: met** (`validation/logs/eye_features_0125_equality_2026-12-11.json`; 64 frames spread over `bear2`,
+    640 x 360). Line: within 1e-3 relative L2.
+    - CPU torch against torchvision: at most 2.1e-6 (mean 1.3e-6).
+    - grilly2 against torchvision: at most 1.9e-6 (mean 9.8e-7). grilly2 against its torch run: at most 2.4e-6
+      (mean 1.2e-6).
+    - Time a frame: 4.9 ms on the card, 18 ms on CPU torch. The first batch: 0.22 s on the card, 0.60 s on CPU.
+    - Memory: the card held 166 MB for the process after loading and 1,066 MB after the run. The host peaked at
+      1,210 MB.
+  - **Speed: met** (`..._speed_2026-12-11.json`; 0096's 5-minute 720p clip, 29 cuts). Line: at most 60 s.
+    - With the encoder: **31.6 s**. Of that, encoding 1,800 frames took 19.5 s, reading them 3.3 s and loading
+      1.8 s; the first call took 0.41 s; the encoder's process peaked at 756 MB.
+    - Today's arm, beside it: 46.3 s. Both found 29 of 29 cuts in 30 scenes.
+  - **0110's held read with the encoder** (reported; `..._held_2026-12-11.json`). Code B's 14 clips were watched
+    at step 1's own settings, and each frame count matches step 1's dumps. All 14 took 75 s of watching, 26.8 s of
+    it encoding. The read is step 1's: per-file offsets, floor 0.02, against the true cuts of held0-5.
+
+    | arm | cuts found | bursts away | 0110's line (>= 90%, <= 20%) |
+    |---|---|---|---|
+    | today (the grid statistics), reproduced | 96/97 | 14/119 | pass |
+    | the encoder, step 1's gain (10) | **0/97** | 0/0 | fail |
+    | the encoder, gain chosen on the calibration clips (100) | 80/97 = 82.5% | 6/90 = 6.7% | fail (found) |
+
+    The calibration clips alone chose the gain: 10 and 30 give no bursts, 100 gives 56/80 found and 7/65 away,
+    300 gives 65/80 and 21/94, and 1000 gives 64/80 and 22/96. No gain meets the line on them.
+- **Not verified here:** the order's 1:1 rule beyond these frames (only `bear2` and the synthetic clips were read).
 - **Found on the way:**
-  - grilly2's checkout is on `grilly-live`, not `rife`: HEAD `707320b`, and its `_C.pyd` was built at 00:23 today,
-    after `b48aff8`. Someone is working in it; I have not touched it. At 00:31 its `grilly-live` app was holding about
-    1 GB of the card.
-  - Importing grilly v1 (in this repo's venv) opens the card, even just to learn it is not grilly2. Hence the
-    file-based `available()`.
-  - On CPU torch alone, 0096's clip would be about 1,800 frames x 12 ms, or about 22 s of encoding. So the 60 s gate
-    may not need the card at all; the card run will say.
-  - 0110's held clips (their cut times and drift) are not in the repo. I've asked Code B, so both arms can run on the
-    same clips.
-- **Commands for the card** (grilly2's Python, from the root; note both inboxes first):
-  `validation/eye_features_0125.py equality --out validation/logs/eye_features_0125_equality_<date>.json`, then
-  `... speed --out validation/logs/eye_features_0125_speed_<date>.json`.
-- **Questions:** none yet.
+  - **The encoder's `change` does not carry the timeline's cuts as the grid statistics do.** On held3, the
+    encoder's change has a median of 0.0056 and reaches at most 0.0154 at a cut, about 2.7 times its median. The
+    grid statistics have a median of 0.0127 and reach 0.17 at a cut, about 13 times. 0110's gain and floor were set
+    on the grid's scale. Refit on the calibration clips, the encoder arm still finds only 80 of 97 cuts. CubeMind's
+    own scene cuts are unaffected (29 of 29 on the speed clip).
+    - So, with the flag on, the timeline's cut read gets worse, and the flag stays off for the timeline.
+    - Two ways on, for Cowork: keep the grid statistics' `change` for the timeline while the features feed CubeMind
+      (both are then computed; their cost together is not measured), or give the timeline a change measure suited to an
+      embedding, such as the cosine distance normalized by its running median. Either is a new order.
+  - grilly2's last conv commit (`91153f6`, 02:52, a small tile of the 3x3 kernel) is six minutes newer than its
+    `_C.pyd`. I measured what is built and have not rebuilt it: someone is working in that tree.
+  - `import grilly` resolves to grilly2 from the repo's root. From a folder holding the grilly v1 checkout, the
+    working directory shadows it (Python puts `''` first).
+  - At step 1's gain the encoder arm gives no bursts at all. A careless read would call that "no false bursts",
+    when it means no signal.
+- **Commands** (grilly2's Python, from the root; note both inboxes first):
+  `python validation/eye_features_0125.py equality|speed|held --out validation/logs/eye_features_0125_<step>_<date>.json`.
+- **Questions:**
+  - For Cowork: which of the two ways on for the timeline (finding 1), or neither until 0129's decode lands?
