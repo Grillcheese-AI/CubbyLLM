@@ -1,0 +1,18 @@
+{
+ "store_before": 0,
+ "archive_added": 4592,
+ "store_after": 4592,
+ "worlds": {
+  "reality:news-events:2025": 31,
+  "reality:news-events:2026": 4561
+ },
+ "precision": {
+  "city": 3209,
+  "country": 1172,
+  "region": 136,
+  "unknown": 75
+ },
+ "by_feed": {
+  "gdelt": 4592
+ }
+}

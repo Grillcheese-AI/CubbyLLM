@@ -169,6 +169,9 @@ class Archive:
                     from .gdelt import Gdelt, hdc_known
                     g = Gdelt(self.root / "gdelt", self.fetch, hdc_known(os.environ.get("CUBBY_HDC_WORLD")))
                     rows.append(g.poll(tuple(cfg.get("streams", ["en"]))))
+                    if os.environ.get("CB_CASCADE") == "1":   # order 0134: the rows into the events' store
+                        from ...cascades.hooks import archive_poll
+                        rows.append(archive_poll(self.root / "gdelt"))
                     if g.known is not None:                   # the change marks of the last two days (news_trigger)
                         from .trigger import scan
                         start = (dt.date.today() - dt.timedelta(days=2)).isoformat()

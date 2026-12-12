@@ -3,8 +3,12 @@
 - ``km(a, b)``: the great-circle distance between two known places (haversine, a 6,371 km sphere).
 - ``GDELT_PRECISION``: GDELT's geo type as a precision (1 a country, 2 a U.S. state and 5 a world region are
   ``region`` or ``country``, 3 a U.S. city and 4 a world city are ``city``); GDELT has no ``point``.
-- ``precision_of_name(name)``: GDELT's full name read by its parts, for 0024's rows that kept the name but not the type:
-  "Country" -> country, "Region, Country" -> region, "City, Region, Country" -> city; an empty name -> unknown.
+- ``precision_of_name(name, region, country)``: GDELT's full name read by its fields, for 0024's rows that kept the
+  name but not the type: "Country" -> country, "Region, Country" -> region, "City, Region, Country" (or a feature
+  with empty fields, "Atlantic Ocean, ,") -> city; a region code equal to the country code -> country; an empty name
+  -> unknown. Measured on five raw 15-minute files (2026-10-22/23, 15,881 geolocations): 2.75% differ from GDELT's
+  geo type, nearly all a region written in three fields ("Oyo State, Oyo, Nigeria" is type 5), which the name alone
+  cannot tell from a city ("Tehran, Tehran, Iran" is type 4).
 - ``Gazetteer``: the places the store already holds, by name. A page's place resolves only when exactly one place
   carries that name (a country named beside it can settle a tie); two or none, and it stays unknown, never guessed.
   Country names come from the same rows (GDELT's country-level places: its FIPS code and its name), so a seed rule's
@@ -50,9 +54,13 @@ def parts(name: str) -> list[str]:
     return [p.strip() for p in (name or "").split(",") if p.strip()]
 
 
-def precision_of_name(name: str) -> str:
-    n = len(parts(name))
-    return "unknown" if n == 0 else "country" if n == 1 else "region" if n == 2 else "city"
+def precision_of_name(name: str, region: str = "", country: str = "") -> str:
+    if not (name or "").strip(" ,"):
+        return "unknown"
+    if region and country and region == country:
+        return "country"
+    n = len(name.split(","))
+    return "country" if n == 1 else "region" if n == 2 else "city"
 
 
 def number(s) -> float | None:

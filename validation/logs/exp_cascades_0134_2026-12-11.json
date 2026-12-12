@@ -1,0 +1,25 @@
+{
+ "store": {
+  "events": 4592,
+  "worlds": {
+   "reality:news-events:2025": 31,
+   "reality:news-events:2026": 4561
+  }
+ },
+ "cutoff": "2024-01-01",
+ "span": [
+  "2024-01",
+  "2025-12"
+ ],
+ "frame_happenings": 0,
+ "learned": 0,
+ "seed_rules": 0,
+ "pooled_learned": {
+  "verdict": "void (no learned link)"
+ },
+ "acting": [],
+ "monthly_firings": {},
+ "links": [],
+ "wall_s": 0.0,
+ "verdict": "void (no learned link)"
+}

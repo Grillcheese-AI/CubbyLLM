@@ -5,8 +5,9 @@ Two inputs, one record:
   geo type as the precision (``places.GDELT_PRECISION``), its coordinates and its feature id: the action's place is the
   event's ``place``, each actor's is in ``places``.
 - ``from_archive(rec)``: a row of 0024's archive (``cubbyllm/sources/news/gdelt.py``), which kept the place's name and
-  the action's coordinates but not the geo type: the precision is read from the name's parts
-  (``places.precision_of_name``); an actor's place has no coordinates there, so it is kept by name only, as unknown.
+  the action's coordinates but not the geo type: the precision is read from the name's fields
+  (``places.precision_of_name``; ``provenance["precision_from"] = "name"``), or from ``geo_type`` when a row has it.
+  An actor's place has no coordinates there, so it is not kept.
 
 **When:** GDELT's ``Day`` (SQLDATE) is the day the event happened, by GDELT's reading of the article: precision
 ``day``, time zone ``unknown`` (GDELT does not state one for it). **Reported:** ``DATEADDED``, the 15-minute stamp of
@@ -96,8 +97,8 @@ def from_raw(row: list[str], file: str = "") -> Event | None:
                  places={r: geos[r] for r in ("a1", "a2") if geos[r].known})
 
 
-def _archive_place(name: str, cc: str, adm1: str, lat, lon) -> Place:
-    prec = precision_of_name(name)
+def _archive_place(name: str, cc: str, adm1: str, lat, lon, geo_type: str = "") -> Place:
+    prec = GDELT_PRECISION.get(geo_type, "unknown") if geo_type else precision_of_name(name, adm1, cc)
     la, lo = number(lat), number(lon)
     if prec == "unknown" or la is None or lo is None:
         return UNKNOWN_PLACE
@@ -123,9 +124,10 @@ def from_archive(rec: dict) -> Event | None:
     actors = tuple(a for a in (_actor(rec.get(f"{r}_code", ""), rec.get(f"{r}_name", ""), rec.get(f"{r}_country", ""),
                                       _group(rec.get(f"{r}_code", ""), rec.get(f"{r}_country", "")))
                                for r in ("a1", "a2")) if a)
-    place = _archive_place(rec.get("geo", ""), rec.get("geo_cc", ""), rec.get("adm1", ""), rec.get("lat"), rec.get("lon"))
+    place = _archive_place(rec.get("geo", ""), rec.get("geo_cc", ""), rec.get("adm1", ""), rec.get("lat"), rec.get("lon"),
+                           rec.get("geo_type", ""))
     url = rec.get("source_url", "")
     return Event(id=f"gdelt:{rec.get('id')}", kind=kind, when=when, reported=rep, place=place, actors=actors,
                  sources=(host(url),) if host(url) else (), n_sources=int(number(rec.get("n_sources")) or 0),
                  provenance={"feed": "gdelt", "via": "0024-archive", "file": rec.get("file", ""), "row": rec.get("id"),
-                             "url": url})
+                             "url": url, "precision_from": "geo type" if rec.get("geo_type") else "name"})

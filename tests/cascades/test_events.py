@@ -80,6 +80,10 @@ def test_archive_rows_read_precision_from_the_name():
     assert not from_archive({**rec, "geo": "", "lat": "", "lon": ""}).place.known
     assert [precision_of_name(n) for n in ("", "Canada", "Ontario, Canada", "Toronto, Ontario, Canada")] == \
         ["unknown", "country", "region", "city"]
+    assert precision_of_name("Atlantic Ocean, ,") == "city"                 # a feature with empty fields (type 4)
+    assert precision_of_name("Korea, South", "KS", "KS") == "country"       # a country's region code is its own
+    assert from_archive({**rec, "geo_type": "5"}).place.precision == "region"
+    assert from_archive(rec).provenance["precision_from"] == "name"
 
 
 def test_ucdp_precisions_and_report_after_release():

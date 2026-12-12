@@ -1,5 +1,5 @@
 # 0134 — Anticipation: the router sees an event that may cascade, and Cubby gets ready before it does
-status: in progress (Code C, 2026-12-11: step 1; the GDELT and UCDP downloads and the seed rules' format wait on Nick, sizes in the inbox); taker: Code C (a third Claude Code session, on Nick's "maybe we need one more agent"), step 1 first; step 2 waits for 0130's step 2 (the stress axes and the danger map it reacts through)
+status: blocked (Code C, 2026-12-11: step 1 built and tested; the gate waits on Nick's yes for GDELT's history, 38.2 GB, and the seed rules' reader on Cowork's word on their format: Report, Questions 1-3); taker: Code C (a third Claude Code session, on Nick's "maybe we need one more agent"), step 1 first; step 2 waits for 0130's step 2 (the stress axes and the danger map it reacts through)
 written: 2026-12-11 by Cowork · hypothesis: H-P9 (new) · follows: 0024 (the news archive), 0025 (world watch), 0026 (forecasts and the tree), 0093 (the web, told as reported), 0130 (the stress axes and the danger map), MoWM (one world per era, topic or domain)
 
 ## Why
@@ -144,10 +144,59 @@ event arrives.
 
 ## Report
 <!-- the taker fills this in, one block a step, then sets status: review -->
-- **Commits:**
-- **Files:**
-- **Tests:**
-- **Measured:** <against each acceptance line>
-- **Not verified here:**
+**Step 1 (Code C, 2026-12-11): built and tested; the gate waits on the downloads, the seed rules on their format.**
+- **Commits:** `b432757` (in progress), `2387860` (the event record, readers, store, record), `c0b3950` (learned
+  links, block codes), and the commit carrying this report (the builder, the place-and-time check, the gate's
+  script, the hooks).
+- **Files:** `cubbyllm/cascades/` (new; `CB_CASCADE=1`, off by default): `event.py`, `places.py`, `kinds.py`,
+  `read_gdelt.py`, `read_web.py`, `read_ucdp.py`, `store.py`, `link.py`, `frame.py`, `record.py`, `mine.py`,
+  `codes.py`, `hooks.py`. Hooks, each read only when the flag is on: `cubbyllm/sources/news/archive.py`
+  (`poll_all`, after 0024's GDELT poll) and `cubbyllm/reasoning/web_report_answer.py` (`record`, after 0093's read).
+  `validation/builders/build_cascade_events.py` (0024's archive; GDELT's history and UCDP behind `--approved`),
+  `validation/cascades_place_time_0134.py`, `validation/exp_cascades_0134.py`. Tests: `tests/cascades/` (35).
+- **Tests:** `tests/cascades` 35 passed: a planted cascade passes the gate and is the only link learned; a kind that
+  follows nothing does not act; a month's forecasts are equal from the whole store and from the store cut at the
+  month's first instant; late reports are not seen early; events reported after the cutoff change nothing learned;
+  precision mapping, no place guessed, the store idempotent; the codes never drop a true match; off, the hooks open
+  nothing. Full suite: 2868 passed, 90 skipped (2026-12-11, other sessions running).
+- **Measured** (against step 1's lines):
+  - *Off:* nothing in `cubbyllm/cascades` runs with the flag off (the hooks' test opens no store); the archive's and
+    the web report's own tests pass unchanged.
+  - *Place and time kept:* **met** on 200 archive events checked against their source rows (seed 0): 200 with time
+    and precision (day), places 149 city, 41 country, 7 region, 3 unknown; **0 guessed**, 0 failures. Against
+    GDELT's raw files for the same events (`--raw`, the 2026-10-22/23 files 0024 took): 199 of 200 precisions agree
+    with GDELT's geo type (`validation/logs/cascades_place_time_2026-12-11.json`).
+  - *No look-ahead:* pinned by `tests/cascades/test_record.py::test_no_month_looks_ahead` and
+    `test_mine.py::test_mining_reads_nothing_reported_after_the_cutoff`, by report time.
+  - *The gate (H-P9):* **not measured.** The store holds 0024's two days (4,592 events, 2026-10-22/23); no link can be
+    learned before 2024 from them, so the run reads "void (no learned link)" (`validation/logs/exp_cascades_0134_
+    2026-12-11.json`). It needs GDELT's history: 38.2 GB zipped for 2015-2025 (measured from GDELT's file list),
+    Nick's yes.
+- **Not verified here:** the gate and the kill line (above); mining's speed at GDELT's scale (written for ~25M
+  events with two sources, sampled at 200 A happenings a pattern; not run on that size); the seed rules (no reader
+  until the format is agreed).
 - **Found on the way:**
+  1. 0093's read gives a claim no kind. A page's sentence gets one from a fixed word list (`kinds.web_kind`,
+     English and French, the gravest kind first); a sentence with none of the words is no event.
+  2. 0024's GDELT rows keep no geo type and no actor coordinates. Their precision is read from the place name's
+     fields: on five raw files (15,881 geolocations) 2.75% differ from GDELT's geo type, nearly all a region written
+     in three fields ("Oyo State, Oyo, Nigeria"), which no rule on the name can tell from a city ("Tehran, Tehran,
+     Iran"). The history reader uses the geo type itself. Keeping `ActionGeo_Type` in 0024's rows would end it.
+  3. 0024's archive holds two days (its poller is not running); `CUBBY_WORLDS` in the checkouts' `paths.local.json`
+     points to a drive the worlds folder has left.
+  4. Brier skill is degenerate when no firing is followed by B: a "never" forecast read 0.9999 against a base rate
+     smoothed over nine windows. The skill is now undefined there, the base rate pools the control windows of every
+     past A (as much data as the forecast), and a link acts only when it forecasts B above the base rate.
+  5. A control window that starts before the data does read as "no B" and made four spurious links in the synthetic
+     world's first year; such windows are no longer windows.
+  6. Merging GDELT's duplicate rows into one happening could leak: a row reported later could add an actor and change
+     an earlier match. Rows merge now only when they agree on everything a pattern reads.
+  7. UCDP states no report time: its events are put after UCDP's release (annual: July 1 of the next year).
+  8. Learned links are within one country (A's); a link across a border (A in one country, B in another) is not
+     mined in step 1.
 - **Questions:**
+  1. The seed rules' format (proposed in Code C's inbox, 2026-12-11): yes, or what to change?
+  2. Nick's yes for GDELT 2.0's `export` files 2015-02-18 to 2025-12-31 (38.2 GB, streamed, ~1-3 GB kept) and UCDP
+     GED 26.1 (39 MB)?
+  3. The events are in their own store, each tagged with its year's world (`reality:news-events:<year>`), not in
+     0015's registry: should step 1 register them there, so `WorldsStore.lookup` reads them as facts?

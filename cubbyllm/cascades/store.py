@@ -7,7 +7,7 @@ already kept is kept as it was) and nothing is deleted.
 
 **No look-ahead lives here:** every read takes ``reported_before`` (an aware UTC time) and returns only events reported
 before it. ``record`` asks for a month's data with the month's first instant, so what a month sees is what was known
-before it began.
+before it began. ``places`` lists every known place the events name, for ``gazetteer()``.
 
 Wired: STANDALONE (the builders and the archive's poll write; ``mine`` and ``record`` read).
 """
@@ -31,6 +31,8 @@ CREATE TABLE IF NOT EXISTS events(
 CREATE INDEX IF NOT EXISTS events_reported ON events(reported);
 CREATE INDEX IF NOT EXISTS events_day ON events(day);
 CREATE INDEX IF NOT EXISTS events_root ON events(scheme, root, day);
+CREATE TABLE IF NOT EXISTS places(name TEXT, precision TEXT, lat REAL, lon REAL, country TEXT, region TEXT,
+  city TEXT, feature TEXT, PRIMARY KEY(name, precision, feature, lat, lon));
 """
 
 
@@ -57,13 +59,17 @@ class EventStore:
     def add(self, events: Iterable[Event]) -> int:
         """Keep the events not kept yet; the count added."""
         before = self.count()
-        rows = []
+        rows, events_kept = [], []
         for e in events:
+            events_kept.append(e)
             rows.append((e.id, e.world, e.kind.scheme, e.kind.code, e.kind.base, e.kind.root, e.when.day(),
                          e.when.precision, ts(e.reported_at()), e.place.lat, e.place.lon, e.place.precision,
                          e.place.country, e.place.region, e.n_sources, e.provenance.get("feed", ""),
                          actors_text(e), "|".join(e.sources), json.dumps(e.to_dict(), ensure_ascii=False)))
         self.db.executemany("INSERT OR IGNORE INTO events VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)", rows)
+        self.db.executemany("INSERT OR IGNORE INTO places VALUES (?,?,?,?,?,?,?,?)",
+                            [(p.name, p.precision, p.lat, p.lon, p.country, p.region, p.city, p.feature)
+                             for e in events_kept for p in (e.place, *e.places.values()) if p.known and p.name])
         self.db.commit()
         return self.count() - before
 
@@ -92,6 +98,15 @@ class EventStore:
              "FROM events WHERE reported < ? AND day IS NOT NULL "
              "AND lat IS NOT NULL AND n_sources >= ? ORDER BY day, id")
         return self.db.execute(q, (ts(reported_before), min_sources)).fetchall()
+
+    def gazetteer(self):
+        """The places the store's events name (``places.Gazetteer``): what a page's place is resolved against."""
+        from .event import Place
+        from .places import Gazetteer
+        g = Gazetteer()
+        for row in self.db.execute("SELECT precision, lat, lon, country, region, city, name, feature FROM places"):
+            g.add(Place(*row))
+        return g
 
     def worlds(self) -> dict[str, int]:
         return dict(self.db.execute("SELECT world, COUNT(*) FROM events GROUP BY world ORDER BY world").fetchall())
