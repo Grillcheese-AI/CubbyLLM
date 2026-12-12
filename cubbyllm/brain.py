@@ -203,6 +203,8 @@ class CubbyBrain(BrainRoute):
             rec.update({"kind": f"plugin:{cortex}", "plugin": res.get("meta")})
 
         rec["route"] = route
+        from .affect import stress_axis                  # order 0130 (CB_HPA=1): a program the VM caught, or a turn out of
+        stress_axis.after_turn(getattr(getattr(self, "chat", None), "chem", None), rec)   # its wall time, raises the axes
         from .reasoning import ask_commands              # order 0079 (CB_ASK_COMMANDS=1): the router keeps the reply's
         if ask_commands.on():                            # offer to look it up, or its request for details after one
             self.lookup_offer = ask_commands.pending(rec.get("reply") or "", user_text,

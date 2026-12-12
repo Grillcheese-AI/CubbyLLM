@@ -114,7 +114,12 @@ class NeuroUpdate:
         # cortisol: slow EMA of arousal (the HPA cascade, minutes timescale)
         instantaneous_stress = _clip(new["NE"] * 0.5 + threat * 0.3 + neg * 0.2
                                      + self.pain * 0.4, 0, 1)
-        new["C"] = self.cortisol + 0.015 * (instantaneous_stress - self.cortisol)
+        axis = getattr(self, "axis", None)               # order 0130 (CB_HPA=1, `affect/stress_axis.py`): the frame's
+        if axis is None:                                 # threat, surge and pain drive the SAM and HPA axes on real
+            new["C"] = self.cortisol + 0.015 * (instantaneous_stress - self.cortisol)   # time, and cortisol is the
+        else:                                            # HPA axis's; without an axis (off), as before
+            axis.feel(threat=threat, surge=surge, pain=pain)
+            new["C"] = axis.cortisol_01((self._QUIESCENT or self._resting)["C"])
 
         # receptor-saturated couplings
         c_sat = _sigmoid(new["C"], 0.4, 8)

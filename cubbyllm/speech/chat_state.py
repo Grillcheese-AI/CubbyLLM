@@ -130,6 +130,11 @@ class ChatState:
                                         + max(self.signals.get("social", 0.0), CONCERN_SAFE * tr["social"]))
                                        * (1.0 - threat))
             focus_scale = 1.0 - FOCUS_SAFE * extra["safety"]    # attention in a safe exchange is calm attention
+        from ..affect import stress_axis, stress_budget          # order 0130: CB_HPA=1, the stress axes on real time
+        if stress_axis.on():                                     # (the gap since the last message integrated first);
+            stress_axis.tick(self.chem)                          # CB_STRESS_BUDGET=1, the budget reads this chemistry
+        if stress_budget.on():
+            stress_budget.watch(self.chem)
         self.chem.step_message({
             "novelty": novelty,
             "threat": self.signals.get("threat", 0.0),          # the task's danger, never the user's mood

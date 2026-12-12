@@ -27,12 +27,16 @@ _local = threading.local()
 
 
 def budget_s() -> float | None:
-    """The budget in seconds; None when off (unset, empty or not a positive number)."""
+    """The budget in seconds; None when off (unset, empty or not a positive number). Under order 0130's stress budget
+    (``CB_STRESS_BUDGET=1``), scaled down by the load, at most by half."""
     try:
         v = float(os.environ.get("CB_ASK_BUDGET") or 0)
     except ValueError:
         return None
-    return v if v > 0 else None
+    if v <= 0:
+        return None
+    from ..affect import stress_budget
+    return stress_budget.seconds(v) if stress_budget.on() else v
 
 
 @contextlib.contextmanager

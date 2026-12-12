@@ -1,5 +1,5 @@
 # 0130 — Survival biochemistry: a stress axis, danger maps, and neurons that keep their balance
-status: approved (Nick, 2026-12-10: "we need to implement this", with his notes on threat, reward and homeostasis); three steps, each read before the next opens on its taker's side; taker: steps 1 and 2 Code A (after 0121), step 3 Code B (after 0127, before 0129), unless Nick moves them
+status: approved (Nick, 2026-12-10: "we need to implement this", with his notes on threat, reward and homeostasis); three steps, each read before the next opens on its taker's side; taker: steps 1 and 2 Code A (after 0121), step 3 Code B (after 0127, before 0129), unless Nick moves them; step 1: blocked (Code A, 2026-12-11: built and tested, the dynamics pins met and off unchanged; the line, 0118's set A at loads 0 and 1, waits for the card (Nick's go, about 25 minutes) and Cowork's word on its flags, Report finding 1)
 written: 2026-12-10 by Cowork · approved: 2026-12-10 by Nick · hypothesis: step 1 none (an engineering step); step 2 H-A21, step 3 H-S17 (new) · follows: 0127 (the VM's outcomes move the hormones), 0110 and 0114 (the SNN), 0097 (the chemistry modulates the neurons)
 
 ## Why
@@ -185,3 +185,124 @@ Nick sent the two pathways and their timings. Step 1 now builds both axes, on re
 - **Not verified here:**
 - **Found on the way:**
 - **Questions:**
+
+### Step 1 (Code A, 2026-12-11): the two stress axes and the stress budget
+Built and tested on CPU. The dynamics pins are met, and off is unchanged. **The line is not measured:** it needs the
+card (0118's set A twice, about 25 minutes), and the flags it runs under are a question (finding 1).
+
+- **Commits:** the `[0130] step 1` commit (this Report).
+- **Files:**
+  - `cubbyllm/affect/stress_axis.py` (new, 212 lines): `StressAxes`, the SAM and HPA axes on real seconds, plus
+    `tick`, `events` and `after_turn` for a chat's chemistry. Flag: `CB_HPA=1`.
+    - The appraisal is one drive `T`: a new threat raises it to the larger value, so a message's two frames count once.
+      It fades over 2 minutes.
+    - SAM: adrenaline (half-life 2.5 minutes) and plasma noradrenaline (1 minute), 80:20 from the medulla. The ODE's
+      own noradrenaline stays the brain's (the locus coeruleus); adrenaline does not cross into the brain.
+    - The parasympathetic brake adds clearance to the SAM arm once `T` falls under 0.2.
+    - HPA: CRH, then ACTH, then cortisol, with time constants of 2, 10 and 25 minutes. Cortisol divides the CRH and
+      ACTH inputs by `1 + 2 x excess` (the glucocorticoid feedback).
+    - Allostatic load builds while cortisol is over 2-fold, at a stated rate. It raises cortisol's baseline, weakens
+      the feedback, and fades over a day.
+    - Levels are fold changes over each hormone's own baseline. Cortisol reaches the ODE through a saturating curve,
+      from its quiescent level toward the ODE's 0.80 clamp.
+    - Integration: exact exponential sub-steps of at most 5 s, each fed the mean of its upstream stage over the step.
+      One long gap and 7,200 one-second calls agree within 0.2%. A gap past 4 hours with nothing moving jumps in
+      closed form.
+  - `cubbyllm/affect/stress_budget.py` (new, 113 lines): `arms`, `budget`, `seconds`, `direct`, `fast_first`.
+    Flag: `CB_STRESS_BUDGET=1`. `CB_STRESS_LOAD=<0..1>` forces both arms, for the line.
+    - The SAM arm (from 0.5 up) makes talk lean direct, unless the user switched to chatty, and puts the cheaper
+      proposer first.
+    - The HPA arm scales the harness's `tool_calls` and `vm_runs`.
+    - The larger arm scales the harness's `wall_s` and the ask's deadline (0092's `CB_ASK_BUDGET`, when set).
+    - Each line is cut by at most half and kept at least 1.
+    - Without the axes, the arms read the ODE's cortisol and noradrenaline above their quiescent levels.
+  - Hooks, each a no-op off:
+    - `neurochem_update.py`: with an axis attached, the frame's threat, surge and pain feed it, and cortisol is the
+      HPA axis's. Without one, the old line runs.
+    - `speech/chat_state.py`: `nudge` ticks the axes (the gap since the last message) and names the chemistry for the
+      budget.
+    - `brain.py` (`_turn`), `cubby_serve/post.py` (the board's ask, and after a harness turn): `after_turn` feels a
+      program the VM caught and a turn that ran out of its wall time.
+    - `speech/talk_mode.py` (`lean`; `of` uses it) and `cubby_serve/talk_turn.py`: stressed, a turn talks direct,
+      including when `CB_TALK_MODE` is unset.
+    - `cubby_serve/harness.py` (`frame_for`), `reasoning/ask_budget.py` (`budget_s`), `reasoning/ask_recall.py`
+      (`_recall`'s order).
+  - `validation/stress_trace_0130.py` (new): the pins, and the traces on 0104's development turns.
+  - `validation/stress_line_0130.py` (new): the line's `run` (on the card, 0118's machinery) and `read`.
+- **Tests:** 24 new, in `tests/affect/test_stress_axis_0130.py` (10), `tests/affect/test_stress_budget_0130.py` (11)
+  and `tests/validation/test_stress_line_0130.py` (3).
+  - What they pin:
+    - every dynamics line below;
+    - a frame felt twice counts once, and one long gap equals many short calls;
+    - a day away settles and the load fades;
+    - off, nothing is attached and every part returns its input;
+    - on, the chat integrates the gap in idle frames (capped at 2 hours);
+    - cortisol is unmoved by a threat on the same frame, about 0.2 higher 18 minutes later, and back after 150 minutes;
+    - pain, surge and threat through the ODE drive the axes;
+    - a caught program and a timeout are felt once per record;
+    - the budget halves at most and keeps lines at 1 or more; the harness's frame takes it;
+    - stressed talk leans direct unless the user chose chatty;
+    - **a forced load never changes what the ask loop certifies or refuses.** With memory mounted and the striatum
+      set to ask the emitter first, load 1 puts the hippocampus first, and over six asks the verdicts, answers and
+      reasons are the same.
+  - Run so far: 0130's 24, the affect, serve, speech, brain and ask tests (704 + 127), the package rules and the local
+    paths, all passing. The full suite waits until 0118's card run ends (it would load the CPU under its timings).
+- **Measured** (`validation/logs/stress_trace_0130_2026-12-11.json`; 5 s steps, one stressor at full threat):
+  - **Fast arm: met.**
+    - Adrenaline peaks at 3.30-fold at 2.7 minutes and is back within 10% at 9.3 minutes (line: by 15).
+    - Noradrenaline peaks at 1.93-fold at 1.7 minutes.
+  - **ACTH: met.** 1.49-fold at 60 s; peaks at 2.91-fold at 4.6 minutes, before cortisol.
+  - **Cortisol: met.** Peaks at 3.26-fold at 18.0 minutes. It is 1.21-fold at 90 minutes (falling) and 1.07-fold at
+    120 (within 10%).
+  - **Habituation: met.** Over ten stressors 5 minutes apart, the tenth ACTH peak is 0.48 of the first (line: at most
+    0.8).
+  - **Brake: met.** Adrenaline is back at 9.3 minutes with the brake, against 16.8 without it; noradrenaline at 6.4,
+    against 8.3.
+  - **Off: unchanged.** Over 0104's 150 development turns through `ChatState.nudge`, the off arm's cortisol and
+    noradrenaline hash the same as the same script at HEAD before 0130 (`383cca3b...`). The ODE's 300-message random
+    trajectory also hashes the same at HEAD and here. This is the chemistry, not the served replies, which need the
+    card.
+  - **Traces on 0104's turns** (reported; 30 s apart, no timestamps in the set): 6 of 150 turns carry an appraised
+    threat. On:
+    - adrenaline at most 1.78-fold, ACTH at most 1.37-fold, cortisol at most 1.03-fold: in a 2-minute conversation the
+      cascade has not had time to rise;
+    - the SAM arm at most 0.44, so no turn leans direct;
+    - the ODE's cortisol has a mean of 0.062 on, against 0.070 off. Off, it follows noradrenaline turn by turn.
+  - **Not measured: the line and the kill** (set A at loads 0 and 1), nor time under load or the budget each part used.
+    Commands:
+    - `validation/stress_line_0130.py run --chunk 25 [--env ...]` (grilly2's Python, the card), then
+    - `... read --out validation/logs/stress_line_0130_<date>.json`.
+- **Not verified here:** anything on the card; the served replies with the flags on; think mode's budget (0120 is not
+  built).
+- **Found on the way:**
+  1. **Under the served preset, the budget has almost nothing to cut on set A.**
+     - The harness is mounted only with `--harness`. 0092's ask deadline needs `CB_ASK_BUDGET`, and the striatum
+       orders proposers only with `CB_ASK_MEMORY=1`. The preset sets none of them.
+     - Set A's walks are never paraphrased, so leaning direct saves no paraphrase on them.
+     - So at load 1 against 0, set A's turns would differ by noise, and "the mean turn time under load is lower" would
+       pass or fail on that noise.
+     - The run takes `--env`. Cowork's call: run it under the preset as is (a null line, honestly reported), or with
+       `CB_ASK_BUDGET=6` (0092's 6 s) and `CB_ASK_MEMORY=1`, so the levers exist.
+  2. **A program the VM caught raises the axes (the order's list).** That never punishes the refusal: the striatum's
+     reward is untouched, and 0127's outcomes are their own. But the HPA arm then trims exploratory calls on the next
+     turns, while step 2's danger map adds a check near the same mistake. The two pull in opposite directions by
+     design (speed under stress, care near a known hurt), and step 2 should read them together. "Caught" means: the
+     task path's VM error or an ungrounded or disagreeing VM answer; the ask loop's plan refused as `contradiction`,
+     `class_mismatch`, `impossible`, `time_mismatch` or `not_what_was_asked`. A plain "no plan" or "no fact" is not
+     a catch.
+  3. **Cortisol clears faster here than in plasma.** Its half-life is about 17 minutes, against 60 to 90. With one
+     first-order stage, the timings Nick sent (a peak at 15 to 30 minutes, back by 90 to 120) cannot be met with the
+     textbook half-life. ACTH's 10-minute time constant is close to plasma ACTH's.
+  4. **The fast hormones step on real time too** (`CB_HPA=1`): one idle ODE frame per 30 s of gap, capped at 2 hours.
+     Tolerance's recovery (per frame of abstinence) stops counting at the cap: a stated cut.
+  5. **A turn's lean reads the stress before that turn's own message moves the chemistry** (the mode is chosen before
+     the turn runs). With the SAM arm peaking 2 to 3 minutes after a threat, the message itself would barely move it.
+  6. **0127 (on `agent-b`) and this step both edit `neurochem_update.py`,** in different places (its curiosity input;
+     here, the cortisol line), so they should merge cleanly. This file's line 2 and the Report's insertion point
+     will conflict trivially with step 3's.
+  7. **0118's card run was in flight while I edited files it imports.** These were the off paths of `talk_mode`,
+     `talk_turn`, `ask_budget`, `ask_recall`, `chat_state`, `brain`, `post` and `harness`, with 0130's flags unset. Each
+     module was checked to import before the next chunk started, and no chunk failed.
+- **Questions:**
+  1. For Cowork: which flags should the line run under (finding 1)?
+  2. For Nick: the card for the line, about 25 minutes (200 questions, a warm turn and two loads each), after 0118.

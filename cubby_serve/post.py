@@ -157,6 +157,8 @@ def _board_rec(h, brain, text: str, req: dict) -> dict:
         rec.setdefault("kind", "ask")
         rec["route"] = route
         rec["emotion"] = getattr(getattr(brain, "chat", None), "emotion", None)
+        from cubbyllm.affect import stress_axis           # order 0130 (CB_HPA=1): a caught program or a timeout raises
+        stress_axis.after_turn(getattr(getattr(brain, "chat", None), "chem", None), rec)   # the axes
     else:
         rec = _turn(h, brain, text, req, route=route, sensed=hasattr(brain, "sense"))
     return rec
@@ -171,6 +173,8 @@ def _turn(h, brain, text: str, req: dict, route: dict | None = None, sensed: boo
         woke = on_question(brain, text)
     if harness is not None:
         rec = harness.turn(text, feedback=req.get("feedback"))
+        from cubbyllm.affect import stress_axis       # order 0130 (CB_HPA=1): the harness's wall time ran out: a timeout
+        stress_axis.after_turn(getattr(getattr(brain, "chat", None), "chem", None), rec)
     elif route is not None or sensed:
         rec = brain.turn(text, feedback=req.get("feedback"), route=route, sensed=sensed)
     else:
