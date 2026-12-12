@@ -6,6 +6,7 @@ On, every dashboard path needs a cubby-auth sign-in (a person's session, or a pr
 
     /board...  /panel  /brain  /map  /loop/...  /events...  /audit/...     board:read
     POST /board/...                                                        board:write (approve, pin)
+    /lab...  (the Lab, order 0133; it also needs the audit audience)        lab:use
 
 and the audience comes from the account, not from the shared audit token: `audit` when it holds `board:audit`,
 unless the page asks as the public (`X-Cubby-Audience: user`, the board's Public switch); `user` otherwise. The
@@ -17,7 +18,7 @@ cubby-auth's policy gets a client for this server, for example (`cubby-auth chec
     "board": {"name": "Cubby board", "redirect_uris": ["http://127.0.0.1:8765/auth/callback"],
               "allowed_types": ["owner", "admin", "service"],
               "roles": {"viewer": ["board:read"], "auditor": ["board:read", "board:audit"],
-                        "operator": ["board:read", "board:audit", "board:write"]},
+                        "operator": ["board:read", "board:audit", "board:write", "lab:use"]},
               "default_roles": {"owner": ["operator"], "admin": ["auditor"]}}
 
 Wired: WIRED (`cubby_serve/api.py`'s handler; `cubby_serve/cli.py` builds it from `--auth-issuer`).
@@ -31,8 +32,8 @@ from cubby_serve.auth_parts import CubbyAuthError, Reply
 
 __wiring__ = "WIRED"
 
-GUARDED = ("/board", "/panel", "/brain", "/map", "/loop", "/events", "/audit")   # as the routes match: by prefix
-RULES = [("POST", "/board/", ("board:write",))]          # the first match wins; no match: board:read
+GUARDED = ("/board", "/panel", "/brain", "/map", "/loop", "/events", "/audit", "/lab")   # by prefix, as the routes
+RULES = [("POST", "/board/", ("board:write",)), ("*", "/lab", ("lab:use",))]   # the first match wins; else board:read
 READ, AUDIT = "board:read", "board:audit"
 
 
