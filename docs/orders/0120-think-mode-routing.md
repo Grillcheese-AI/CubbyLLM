@@ -1,5 +1,5 @@
 # 0120 — Think mode: Cubby proposes where a request goes, the harness decides whether it runs, the VM still certifies
-status: approved (Nick: "yes"); taker: Code B, after 0110's step 2 (its place against 0117 is Nick's call), unless Nick names Code A
+status: in progress (Code B, 2026-12-11; after 0129, as queued in the inbox; 0110's hour and 0117's Fisher read wait for Nick's word) · approved (Nick: "yes"); taker: Code B, after 0110's step 2 (its place against 0117 is Nick's call), unless Nick names Code A
 written: 2026-12-10 by Cowork · approved: 2026-12-10 by Nick ("While the answer is confirmed by the vm, cubby needs a minimum of thinking autonomy to be able to decide where to route the request", then "yes" to writing it as an order) · hypothesis: H-E27 (new, `docs/hypotheses/07_E_hardware_economics_and_the_seats.md`)
 
 ## Why
