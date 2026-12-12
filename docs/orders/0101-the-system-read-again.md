@@ -143,19 +143,26 @@ where today's writes none.
      `base450m`'s export). If the entity base writes a parseable program for fewer than half as many of the 200 as
      today's base, the arm stops and is reported as "the pairing does not hold". The next step is then S0's adapter
      trained on the entity base (0048: an adapter trains in minutes on Colab), on Nick's yes, read on the same ids.
-     Colab's units are out until Tuesday 2026-12-15 (Nick, 2026-12-12: "try the swap first"), so that retrain
-     cannot start before then.
+     Colab's units are out until Tuesday 2026-12-15 (Nick, 2026-12-12: "try the swap first").
+   - **The trained arm** (Nick, 2026-12-12: "a few credits left on another account for maybe 2-3 hours"): S0's
+     start, data and recipe on the entity base, `cubby450m_s0_entity`, from `notebooks/emitter_entity_0101.ipynb`
+     (Nick runs it on an A100; it also exports the base for grilly2, with both hashes in `runs/more_A/grilly/sha256.json`).
+     Only the base differs from S0. It records its own base, so 0048's guard holds for it once
+     `validation/adapter_base_hash.py` writes the pairing's hash after one program. It is read on the same ids as the
+     swap, beside it, with the same funnel. The swap's preflight still runs; if the swap stops there, the trained arm
+     is read alone.
    - Otherwise the arm runs on every id of steps 1 and 2, English and French, and gives step 4's funnel.
 
 **Acceptance (added, pre-registered):**
 - **Reported, no gate:** per set, the arm's funnel beside the served arm's; the ids that move from no plan to a plan,
   and back, counted and listed; spoken, right by the normalizer and read wrong, with intervals; seconds a question.
-- **How it is read:** a first look, not a verdict on the base. The adapter was trained on another base, so a loss
-  shows that the pairing does not hold, not that the base is worse. If more ids move from no plan to a plan than back
+- **How it is read:** the trained arm is the read of the base; the swap only shows whether today's adapter carries
+  over. A loss in the swap shows that the pairing does not hold, not that the base is worse. The trained arm still
+  differs from S0 in one way besides the base: its start (the Gate A adapter) was trained on today's base. If more ids move from no plan to a plan than back
   on at least two of the four sets (SimpleQA, NQ, WebQuestions, Mintaka in English) and no wrong answer is added,
-  the next step is the adapter trained on the entity base.
+  the next step is an order to serve the entity base, with its own gate.
 - **Wrong:** any wrong spoken answer of the arm is read by cause, as 0054's eight were.
-- **Nothing served changes, and nothing is trained in this order.**
+- **Nothing served changes.** The one training is the trained arm's adapter, on Colab, on Nick's run.
 
 ## Report
 <!-- Claude Code fills this in, then sets status: review -->
