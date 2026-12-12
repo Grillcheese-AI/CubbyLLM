@@ -213,7 +213,9 @@ class Harness(HarnessNight):
             if ("above" in rule and float(v) > float(rule["above"])) or ("below" in rule and float(v) < float(rule["below"])):
                 allowed -= set(rule.get("drop", []))
         assert allowed <= base, "hormones may narrow a grant, never widen it"
-        return TaskFrame(turn_id, kind, goal, allowed=allowed, budget=Budget(**self.config.get("budget", {})),
+        from cubbyllm.affect import stress_budget as sb   # order 0130 (CB_STRESS_BUDGET=1): stress scales the exploratory
+        budget = sb.budget(dict(DEFAULT_BUDGET, **self.config.get("budget", {}))) if sb.on() else self.config.get("budget", {})
+        return TaskFrame(turn_id, kind, goal, allowed=allowed, budget=Budget(**budget),  # lines and wall, at most by half
                          generation=self.generation, hormones=h)
 
     def turn(self, user_text: str, feedback: str | None = None) -> dict:

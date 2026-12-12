@@ -14,6 +14,10 @@ __wiring__ = "WIRED"
 
 
 def handle_post(h, brain) -> None:
+    from cubby_serve.naps_mount import touch                          # order 0132: a request stops a nap (none: nothing)
+    touch(brain)
+    if h.path.startswith("/lab") and _lab(h, brain):                  # order 0133 (CB_LAB=1): the Lab, owner only
+        return
     if h.path.split("?", 1)[0] == "/board/chat/clear" and getattr(brain, "board", False):
         store = getattr(brain, "board_chat", None)
         retired = store.clear(getattr(brain, "chat", None)) if store is not None else None
@@ -119,6 +123,18 @@ def handle_post(h, brain) -> None:
         h._send(500, {"error": str(e)[:300]})
 
 
+def _lab(h, brain) -> bool:
+    from cubby_serve import lab
+    if not (lab.on() and lab.mine(h.path.split("?", 1)[0])):            # off: /lab is answered as before
+        return False
+    n = int(h.headers.get("Content-Length", 0) or 0)
+    try:
+        req = json.loads(h.rfile.read(n) or b"{}") if n else {}
+    except ValueError:
+        req = {}
+    return lab.handle_post(h, brain, h._who(), req if isinstance(req, dict) else {})
+
+
 def _board_turn(h, brain, text: str, req: dict) -> dict:
     """Unified Control Board chat turn: sense + thalamus route; factual questions go to AskLoop (full journey/audit)
     when mounted, and casual chat / help / memory / plugins go through CubbyBrain.turn(). In the conversation's talk
@@ -157,6 +173,8 @@ def _board_rec(h, brain, text: str, req: dict) -> dict:
         rec.setdefault("kind", "ask")
         rec["route"] = route
         rec["emotion"] = getattr(getattr(brain, "chat", None), "emotion", None)
+        from cubbyllm.affect import stress_axis           # order 0130 (CB_HPA=1): a caught program or a timeout raises
+        stress_axis.after_turn(getattr(getattr(brain, "chat", None), "chem", None), rec)   # the axes
     else:
         rec = _turn(h, brain, text, req, route=route, sensed=hasattr(brain, "sense"))
     return rec
@@ -171,6 +189,8 @@ def _turn(h, brain, text: str, req: dict, route: dict | None = None, sensed: boo
         woke = on_question(brain, text)
     if harness is not None:
         rec = harness.turn(text, feedback=req.get("feedback"))
+        from cubbyllm.affect import stress_axis       # order 0130 (CB_HPA=1): the harness's wall time ran out: a timeout
+        stress_axis.after_turn(getattr(getattr(brain, "chat", None), "chem", None), rec)
     elif route is not None or sensed:
         rec = brain.turn(text, feedback=req.get("feedback"), route=route, sensed=sensed)
     else:

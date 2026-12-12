@@ -1,5 +1,5 @@
 # 0118 — Talk modes: direct (only the answer asked for) and chatty (the answer in Cubby's words)
-status: blocked (Code A, 2026-12-11: sets A and B wait for Nick's go on about 70 minutes of the card; the chat turns, the code and the tests are in, see Report; amended by Cowork after Code A's stop: chatty says the kept paraphrase, unset is today, a new fact set; see Amended); taker: Code A, after 0119
+status: review (Code A, 2026-12-11: sets A and B run on the card on Nick's go; no kill on either; the speed line missed by 0.3 ms against the mean paraphrase time and met against the seat's decode time, see Report; amended by Cowork after Code A's stop: chatty says the kept paraphrase, unset is today, a new fact set; see Amended); taker: Code A, after 0119
 written: 2026-12-10 by Cowork · approved: 2026-12-10 by Nick ("talk modes: 1- direct: do not paraphrase only give the answer requested 2- chatty: paraphrase the answer", then "yes" to writing it as an order) · hypothesis: none (an engineering order)
 
 ## Why
@@ -168,3 +168,53 @@ replaces the premises:
   - The confirmation lines are mine: Cubby's character lines are Nick's call.
 - **Not verified here:** the board page itself was not opened. It already speaks `reply || answer`, and the tests
   check what the host puts in `reply`.
+
+### Sets A and B on the card (Code A, 2026-12-11; Nick's go through Cowork: "Yes, both")
+The kill is not reached on either set. The speed line misses by 0.3 ms against the mean paraphrase time, the
+boundary this Report named before the run, and is met against the talk seat's mean decode time.
+(`validation/logs/talk_modes_0118_2026-12-11.json`)
+
+- **Commits:** the `[0118] sets A and B` commit (this block and its log).
+- **The run:** the served brain (cubby-stack's `cubby` preset, `--web off`), one process per chunk of 25 questions.
+  Each question ran a warm turn (not kept), then the three modes. Set B ran 19:06 to 19:20, set A 19:20 to 20:13,
+  with the card free of anything else (the other sessions were told in their inboxes).
+- **Set A, the walks** (200 of 0054's questions, 50 per bench, seed 118):
+  - **The kill: not reached.** The certified part is the same across the three modes in 200 of 200 turns, and the
+    verdict in 200 of 200: 1 right and 199 refused in each mode, 0 unmatched.
+  - 195 turns were fact turns, and direct called the talk seat on none of them. 5 were chat turns.
+  - **Time a turn** (mean / p95):
+
+    | | mean | p95 |
+    |---|---|---|
+    | unset | 3.310 s | 10.24 s |
+    | direct | 3.287 s | 10.12 s |
+    | chatty | 3.292 s | 10.19 s |
+    | the warm turn | 3.679 s | 10.29 s |
+- **Set B, the paraphrased turns** (150 profile asks and 50 dated asks):
+  - **The kill: not reached.**
+    - The certified part is the same across the three modes in 200 of 200 turns.
+    - 199 of them were fact turns, and direct called the talk seat on none.
+    - Chatty said the paraphrase exactly where the guard kept it, and the answer elsewhere, in 199 of 199. Unset said
+      the answer in 199 of 199.
+  - **The guard refused 9.5% of chatty's paraphrases.** Chatty tried the seat on 169 answered fact turns, and the
+    guard refused 16 of those paraphrases.
+  - **Time a turn:** mean / p95 0.761 / 2.63 s unset, 0.023 / 0.023 s direct, 0.762 / 2.70 s chatty.
+  - **The line, on the 169 answered fact turns:** chatty minus direct is 0.8662 s on the mean and 0.688 s on the
+    median.
+    - **Against the talk seat's mean paraphrase time (0.8665 s, the amended wording): missed by 0.3 ms.**
+    - **Against the seat's mean decode time (0.755 s, the original wording): met.**
+    - On these turns the paraphrase is the only work direct skips. So the gap measures the paraphrase itself, and the
+      amended line holds only if noise falls on its side. Direct's turns take 16 ms.
+- **Not verified here:** the board page itself. The speech of a real browser session in each mode is not tested.
+- **Found on the way:**
+  - **Code changed mid-run.** While set A ran, I edited files its chunks import, for order 0130: the off paths of
+    `talk_mode`, `talk_turn`, `ask_budget`, `ask_recall`, `chat_state`, `brain`, `post` and `harness`, with 0130's
+    flags unset.
+    - Each module was checked to import before the next chunk started, and no chunk failed.
+    - Off, the chemistry and 0104's development turns hash the same as before 0130's edits (0130's Report).
+    - Each chunk is a new process, so the later chunks ran the edited files, all on their off path.
+  - **Set A is almost all refusals.** 199 of 200 of 0054's questions are refused in every mode, as in 0054's arm C. So
+    set A pins that the modes don't change the walks, but says little about answered walks. Set B covers the
+    answered turns.
+- **Questions:** for Cowork, which wording of the speed line to read (the amended one is missed by 0.3 ms, the
+  original met); and Nick's call on the default mode, which stays unset.

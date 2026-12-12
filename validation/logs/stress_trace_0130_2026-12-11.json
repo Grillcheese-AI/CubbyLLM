@@ -1,0 +1,113 @@
+{
+ "order": "0130",
+ "step": 1,
+ "what": "hormones on 0104's development turns",
+ "date": "2026-12-11",
+ "pins": {
+  "adrenaline": {
+   "peak_fold": 3.304,
+   "peak_min": 2.7,
+   "back_within_10pct_min": 9.3,
+   "no_brake_back_within_10pct_min": 16.8
+  },
+  "noradrenaline": {
+   "peak_fold": 1.929,
+   "peak_min": 1.7,
+   "back_within_10pct_min": 6.4,
+   "no_brake_back_within_10pct_min": 8.3
+  },
+  "acth": {
+   "peak_fold": 2.905,
+   "peak_min": 4.6,
+   "back_within_10pct_min": 36.1,
+   "fold_at_60s": 1.49
+  },
+  "cortisol": {
+   "peak_fold": 3.257,
+   "peak_min": 18.0,
+   "back_within_10pct_min": 109.8,
+   "fold_at_60min": 1.685,
+   "fold_at_90min": 1.214,
+   "fold_at_120min": 1.067
+  },
+  "ten_stressors_5min_apart": {
+   "acth_peaks_fold": [
+    2.905,
+    2.893,
+    2.551,
+    2.1,
+    1.78,
+    1.576,
+    1.456,
+    1.394,
+    1.385,
+    1.4
+   ],
+   "tenth_over_first": 0.482
+  }
+ },
+ "conversations": 40,
+ "gap_s": 30.0,
+ "off": {
+  "turns": 150,
+  "appraised_threat": 6,
+  "sha256_C_NE": "383cca3b8cf3ecd9386125b1f8df1926ffd2caa53c778257df96f11a0349fa82",
+  "C": {
+   "mean": 0.0699,
+   "max": 0.0836,
+   "min": 0.0631
+  },
+  "NE": {
+   "mean": 0.3956,
+   "max": 0.5592,
+   "min": 0.2538
+  }
+ },
+ "on": {
+  "turns": 150,
+  "appraised_threat": 6,
+  "sha256_C_NE": "4aafce3c63e6e7be46547d5e604b3e27253307b084948007f2f5829157dcd0d7",
+  "C": {
+   "mean": 0.062,
+   "max": 0.0767,
+   "min": 0.0615
+  },
+  "NE": {
+   "mean": 0.3625,
+   "max": 0.5191,
+   "min": 0.2538
+  },
+  "adrenaline": {
+   "mean": 1.044,
+   "max": 1.7779,
+   "min": 1.0
+  },
+  "noradrenaline": {
+   "mean": 1.0225,
+   "max": 1.3557,
+   "min": 1.0
+  },
+  "acth": {
+   "mean": 1.0147,
+   "max": 1.3673,
+   "min": 1.0
+  },
+  "cortisol": {
+   "mean": 1.0009,
+   "max": 1.0316,
+   "min": 1.0
+  },
+  "sam": {
+   "mean": 0.0303,
+   "max": 0.4375,
+   "min": 0.0
+  },
+  "hpa": {
+   "mean": 0.0009,
+   "max": 0.0306,
+   "min": 0.0
+  },
+  "turns_at_lean": 0
+ },
+ "off_unchanged": true
+}

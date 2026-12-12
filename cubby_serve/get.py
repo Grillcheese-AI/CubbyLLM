@@ -32,6 +32,10 @@ def handle_get(h, brain) -> None:
         h._raw(*((200, *got) if got else (404, b"not found", "text/plain")))
         return
     who = h._who()
+    if route.startswith("/lab"):                   # order 0133 (CB_LAB=1): the Lab, owner only; off: as before
+        from cubby_serve import lab
+        if lab.handle_get(h, brain, who):
+            return
     if route.startswith("/watch/"):                # order 0096 (CB_EYE=1): a watch's state, owner only
         from cubby_serve import watch
         h._send(*watch.get(h, brain, route[len("/watch/"):]))

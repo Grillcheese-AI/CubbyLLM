@@ -69,11 +69,21 @@ def on() -> bool:
 
 
 def of(chat) -> str | None:
-    """This conversation's mode: the user's last switch, else the default; None when the flag is unset."""
+    """This conversation's mode: the user's last switch, else the default; None when the flag is unset. A stressed
+    Cubby leans direct (``lean``)."""
     if not on():
         return None
     got = getattr(chat, "talk_mode", None)
-    return got if got in MODES else default()
+    return lean(chat) or (got if got in MODES else default())
+
+
+def lean(chat) -> str | None:
+    """Order 0130 (``CB_STRESS_BUDGET=1``): DIRECT while the SAM arm is at its lean, unless the user switched this
+    conversation to chatty; None otherwise (and off). Read before the turn's own message moves the chemistry."""
+    from ..affect import stress_budget
+    if not stress_budget.on() or getattr(chat, "talk_mode", None) == CHATTY:
+        return None
+    return DIRECT if stress_budget.direct(getattr(chat, "chem", None)) else None
 
 
 def switch(text: str) -> Switch | None:

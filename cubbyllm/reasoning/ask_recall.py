@@ -134,6 +134,8 @@ class AskRecall:
         t = time.perf_counter()
         with _LOCK:
             order = self.striatum.order(question, list(PROPOSERS), costs=COST_S)
+            from ..affect import stress_budget            # order 0130 (CB_STRESS_BUDGET=1): stressed, the fast one first
+            order = stress_budget.fast_first(order, COST_S) if stress_budget.on() else order
             cands = self.hippocampus.propose(asked, k=K) if order[0] == "hippocampus" else []
         mem = rec["memory"] = _CALL.memory = {"order": order, "tried": []}
         if order[0] != "hippocampus":

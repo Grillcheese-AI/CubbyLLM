@@ -20,7 +20,11 @@ __wiring__ = "WIRED"
 def run(brain, text: str, turn) -> dict:
     """``turn(text) -> rec``, in this conversation's mode."""
     if not talk_mode.on():
-        return turn(text)
+        lean = talk_mode.lean(getattr(brain, "chat", None))   # order 0130 (CB_STRESS_BUDGET=1): stressed, direct
+        if lean is None:
+            return turn(text)
+        with talk_mode.during(lean):
+            return said(turn(text), lean)
     chat = getattr(brain, "chat", None)
     hit = talk_mode.switch(text)
     if hit is not None and chat is not None:

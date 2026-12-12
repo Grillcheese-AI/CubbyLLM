@@ -1,0 +1,53 @@
+{
+ "order": "0125",
+ "step": "speed",
+ "date": "2026-12-11",
+ "features": "resnet18/grilly",
+ "machine": "Intel64 Family 6 Model 151 Stepping 5, GenuineIntel",
+ "threads": 6,
+ "cubemind": "1bd3d06b944c",
+ "clip": {
+  "secs": 300,
+  "seed": 7,
+  "w": 1280,
+  "h": 720,
+  "cuts": 29
+ },
+ "arms": {
+  "encoder": {
+   "ok": true,
+   "error": null,
+   "wall_s": 31.61,
+   "frames_read": 1800,
+   "covered_s": 300.0,
+   "scenes": 30,
+   "cuts_found": 29,
+   "encoder": {
+    "backend": "grilly",
+    "dim": 512,
+    "encode_s": 19.51,
+    "first_s": 0.409,
+    "load_s": 1.783,
+    "max_frames": 1800,
+    "n": 1800,
+    "peak_mb": 755.9,
+    "read_s": 3.308,
+    "subsample": 5
+   }
+  },
+  "today": {
+   "ok": true,
+   "error": null,
+   "wall_s": 46.31,
+   "frames_read": 1800,
+   "covered_s": 300.0,
+   "scenes": 30,
+   "cuts_found": 29,
+   "encoder": null
+  }
+ },
+ "gate": {
+  "line_s": 60.0,
+  "met": true
+ }
+}

@@ -108,6 +108,7 @@ using them (held-out discipline included) are section 0 of `CUBBYLLM_HYPOTHESES.
 | H-P6 | A multi-horizon (successor-feature) prediction head on the trunk is free at matched tokens and makes the medi… | ~~SPECULATIVE / UNRUN~~ RUN 2026-08-26 on an A100-80G (`not… | [09b_P_prospection.md](09b_P_prospection.md) |
 | H-P7 | Chrono init on the recurrent gates survives training on the hybrid and gives the recurrence a usable memory b… | RAN 2026-08-26 (Colab A100, two matched arms, d=512/L=8/win… | [09b_P_prospection.md](09b_P_prospection.md) |
 | H-P8 | A fork stays told apart only as long as the hybrid trunk can carry the substitution: inside the attention win… | proposed (2026-10-31). | [09b_P_prospection.md](09b_P_prospection.md) |
+| H-P9 | Anticipation from cascade links: links between dated news events, learned with no external model, keep their skill on… | PROPOSED (order 0134, step 1) | [09b_P_prospection.md](09b_P_prospection.md) |
 | H-S1 | Salience is physical: a retina built from cubemind's bio-vision channels plus a centre–surround contrast chan… | OPEN — partly killed (colour/contrast weighting). | [09c_S_senses.md](09c_S_senses.md) |
 | H-S2 | Depth plus proprio-driven path integration rebuilds the map the sighted agent gets for free, well enough to p… | OPEN — the bottleneck located | [09c_S_senses.md](09c_S_senses.md) |
 | H-S3 | A label-free kind codebook over fixated patches (spike→VSA block codes, prototype recall in the cortex's own… | OPEN — separation passes; look-alike transfer of feel fails… | [09c_S_senses.md](09c_S_senses.md) |

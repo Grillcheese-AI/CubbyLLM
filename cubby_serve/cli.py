@@ -227,6 +227,8 @@ def boot(args, ap: argparse.ArgumentParser):
             print(f"  every record appended to {args.history} (the sleep cycle's input)", flush=True)
         print(f"  POST /ask {{\"text\": ...}} -> the loop's record; watch it at http://{args.host}:{args.port}/panel", flush=True)
         marks.append(("the ask loop", _time.perf_counter()))
+    from cubby_serve.naps_mount import mount as mount_naps   # order 0132 (CB_NAPS=1): naps and the night; off: nothing
+    mount_naps(brain, args, log=lambda m: print(m, flush=True))
     brain.board = bool(args.board)
     from cubby_serve.auth_gate import from_args as auth_from_args
     brain.auth = auth_from_args(args)                   # None unless --auth-issuer: the dashboards behind cubby-auth

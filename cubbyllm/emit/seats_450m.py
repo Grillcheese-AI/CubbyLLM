@@ -211,6 +211,10 @@ class Cubby450mTrunk:
         """`rows` of token ids -> the generated ids per row (the prompt cut off), under the role's adapter. ``hook``:
         ``logits_processor`` / ``prefix_allowed_tokens_fn`` for grilly2's logits hook (order 0071), passed on only
         when given. ``allowed`` (order 0081, one row): ``(ids written so far) -> the ids allowed next | None``."""
+        from .overrides import current                     # order 0133: the Lab's settings for this turn, if any
+        ov = current(role)
+        temperature, top_k = ov.get("temperature", temperature), ov.get("top_k", top_k)
+        max_new_tokens = min(max_new_tokens, ov.get("max_new_tokens", max_new_tokens))
         with self._lock:
             self.use(role)
             from ..ops import grilly_seats as ops

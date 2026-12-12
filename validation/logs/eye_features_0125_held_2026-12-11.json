@@ -1,0 +1,496 @@
+{
+ "order": "0125",
+ "step": "held",
+ "date": "2026-12-11",
+ "features": "resnet18/grilly",
+ "cubemind": "1bd3d06b944c",
+ "read": "exp_0110_read --per-file --floor 0.02, true cuts of held0-5",
+ "watched": {
+  "cal0": {
+   "wall_s": 5.74,
+   "frames": 400,
+   "same_frames": true,
+   "encode_s": 1.74
+  },
+  "cal1": {
+   "wall_s": 5.2,
+   "frames": 400,
+   "same_frames": true,
+   "encode_s": 1.739
+  },
+  "cal2": {
+   "wall_s": 5.03,
+   "frames": 400,
+   "same_frames": true,
+   "encode_s": 1.588
+  },
+  "cal3": {
+   "wall_s": 4.74,
+   "frames": 400,
+   "same_frames": true,
+   "encode_s": 1.527
+  },
+  "cal4": {
+   "wall_s": 4.52,
+   "frames": 400,
+   "same_frames": true,
+   "encode_s": 1.508
+  },
+  "cal5": {
+   "wall_s": 4.69,
+   "frames": 400,
+   "same_frames": true,
+   "encode_s": 1.586
+  },
+  "cal6": {
+   "wall_s": 4.71,
+   "frames": 400,
+   "same_frames": true,
+   "encode_s": 1.528
+  },
+  "cal7": {
+   "wall_s": 4.59,
+   "frames": 400,
+   "same_frames": true,
+   "encode_s": 1.514
+  },
+  "held0": {
+   "wall_s": 5.98,
+   "frames": 600,
+   "same_frames": true,
+   "encode_s": 2.43
+  },
+  "held1": {
+   "wall_s": 5.98,
+   "frames": 600,
+   "same_frames": true,
+   "encode_s": 2.351
+  },
+  "held2": {
+   "wall_s": 6.18,
+   "frames": 600,
+   "same_frames": true,
+   "encode_s": 2.36
+  },
+  "held3": {
+   "wall_s": 6.09,
+   "frames": 600,
+   "same_frames": true,
+   "encode_s": 2.368
+  },
+  "held4": {
+   "wall_s": 5.91,
+   "frames": 600,
+   "same_frames": true,
+   "encode_s": 2.349
+  },
+  "held5": {
+   "wall_s": 5.67,
+   "frames": 600,
+   "same_frames": true,
+   "encode_s": 2.242
+  }
+ },
+ "encoder gain on the calibration clips": {
+  "10.0": {
+   "found": "0/80",
+   "away": "0/0",
+   "line": false
+  },
+  "30.0": {
+   "found": "0/80",
+   "away": "0/0",
+   "line": false
+  },
+  "100.0": {
+   "found": "56/80",
+   "away": "7/65",
+   "line": false
+  },
+  "300.0": {
+   "found": "65/80",
+   "away": "21/94",
+   "line": false
+  },
+  "1000.0": {
+   "found": "64/80",
+   "away": "22/96",
+   "line": false
+  }
+ },
+ "arms": {
+  "today": {
+   "true": {
+    "snn": {
+     "files": 6,
+     "cuts": 97,
+     "found": 97,
+     "bursts": 228,
+     "away": 71,
+     "found_share": 1.0,
+     "away_share": 0.3114,
+     "line": false,
+     "kill": false
+    },
+    "snn_floored": {
+     "files": 6,
+     "cuts": 97,
+     "found": 96,
+     "bursts": 119,
+     "away": 14,
+     "found_share": 0.9897,
+     "away_share": 0.1176,
+     "line": true,
+     "kill": false
+    },
+    "dense": {
+     "files": 6,
+     "cuts": 97,
+     "found": 55,
+     "bursts": 55,
+     "away": 0,
+     "found_share": 0.567,
+     "away_share": 0.0,
+     "line": false,
+     "kill": true
+    }
+   },
+   "files": {
+    "held0": {
+     "snn": {
+      "cuts": 3,
+      "found": 3,
+      "bursts": 7,
+      "away": 4
+     },
+     "snn_floored": {
+      "cuts": 3,
+      "found": 3,
+      "bursts": 4,
+      "away": 1
+     },
+     "dense": {
+      "cuts": 3,
+      "found": 2,
+      "bursts": 2,
+      "away": 0
+     }
+    },
+    "held1": {
+     "snn": {
+      "cuts": 7,
+      "found": 7,
+      "bursts": 29,
+      "away": 18
+     },
+     "snn_floored": {
+      "cuts": 7,
+      "found": 7,
+      "bursts": 14,
+      "away": 6
+     },
+     "dense": {
+      "cuts": 7,
+      "found": 2,
+      "bursts": 2,
+      "away": 0
+     }
+    },
+    "held2": {
+     "snn": {
+      "cuts": 15,
+      "found": 15,
+      "bursts": 32,
+      "away": 10
+     },
+     "snn_floored": {
+      "cuts": 15,
+      "found": 14,
+      "bursts": 15,
+      "away": 1
+     },
+     "dense": {
+      "cuts": 15,
+      "found": 10,
+      "bursts": 10,
+      "away": 0
+     }
+    },
+    "held3": {
+     "snn": {
+      "cuts": 18,
+      "found": 18,
+      "bursts": 65,
+      "away": 27
+     },
+     "snn_floored": {
+      "cuts": 18,
+      "found": 18,
+      "bursts": 26,
+      "away": 3
+     },
+     "dense": {
+      "cuts": 18,
+      "found": 8,
+      "bursts": 8,
+      "away": 0
+     }
+    },
+    "held4": {
+     "snn": {
+      "cuts": 27,
+      "found": 27,
+      "bursts": 36,
+      "away": 1
+     },
+     "snn_floored": {
+      "cuts": 27,
+      "found": 27,
+      "bursts": 27,
+      "away": 0
+     },
+     "dense": {
+      "cuts": 27,
+      "found": 18,
+      "bursts": 18,
+      "away": 0
+     }
+    },
+    "held5": {
+     "snn": {
+      "cuts": 27,
+      "found": 27,
+      "bursts": 59,
+      "away": 11
+     },
+     "snn_floored": {
+      "cuts": 27,
+      "found": 27,
+      "bursts": 33,
+      "away": 3
+     },
+     "dense": {
+      "cuts": 27,
+      "found": 15,
+      "bursts": 15,
+      "away": 0
+     }
+    }
+   }
+  },
+  "encoder": {
+   "true": {
+    "snn": {
+     "files": 6,
+     "cuts": 97,
+     "found": 0,
+     "bursts": 0,
+     "away": 0,
+     "found_share": 0.0,
+     "away_share": null,
+     "line": false,
+     "kill": true
+    },
+    "snn_floored": {
+     "files": 6,
+     "cuts": 97,
+     "found": 0,
+     "bursts": 0,
+     "away": 0,
+     "found_share": 0.0,
+     "away_share": null,
+     "line": false,
+     "kill": true
+    },
+    "dense": {
+     "files": 6,
+     "cuts": 97,
+     "found": 0,
+     "bursts": 0,
+     "away": 0,
+     "found_share": 0.0,
+     "away_share": null,
+     "line": false,
+     "kill": true
+    }
+   },
+   "files": {
+    "held0": {
+     "snn": {
+      "cuts": 3,
+      "found": 0,
+      "bursts": 0,
+      "away": 0
+     },
+     "snn_floored": {
+      "cuts": 3,
+      "found": 0,
+      "bursts": 0,
+      "away": 0
+     },
+     "dense": {
+      "cuts": 3,
+      "found": 0,
+      "bursts": 0,
+      "away": 0
+     }
+    },
+    "held1": {
+     "snn": {
+      "cuts": 7,
+      "found": 0,
+      "bursts": 0,
+      "away": 0
+     },
+     "snn_floored": {
+      "cuts": 7,
+      "found": 0,
+      "bursts": 0,
+      "away": 0
+     },
+     "dense": {
+      "cuts": 7,
+      "found": 0,
+      "bursts": 0,
+      "away": 0
+     }
+    },
+    "held2": {
+     "snn": {
+      "cuts": 15,
+      "found": 0,
+      "bursts": 0,
+      "away": 0
+     },
+     "snn_floored": {
+      "cuts": 15,
+      "found": 0,
+      "bursts": 0,
+      "away": 0
+     },
+     "dense": {
+      "cuts": 15,
+      "found": 0,
+      "bursts": 0,
+      "away": 0
+     }
+    },
+    "held3": {
+     "snn": {
+      "cuts": 18,
+      "found": 0,
+      "bursts": 0,
+      "away": 0
+     },
+     "snn_floored": {
+      "cuts": 18,
+      "found": 0,
+      "bursts": 0,
+      "away": 0
+     },
+     "dense": {
+      "cuts": 18,
+      "found": 0,
+      "bursts": 0,
+      "away": 0
+     }
+    },
+    "held4": {
+     "snn": {
+      "cuts": 27,
+      "found": 0,
+      "bursts": 0,
+      "away": 0
+     },
+     "snn_floored": {
+      "cuts": 27,
+      "found": 0,
+      "bursts": 0,
+      "away": 0
+     },
+     "dense": {
+      "cuts": 27,
+      "found": 0,
+      "bursts": 0,
+      "away": 0
+     }
+    },
+    "held5": {
+     "snn": {
+      "cuts": 27,
+      "found": 0,
+      "bursts": 0,
+      "away": 0
+     },
+     "snn_floored": {
+      "cuts": 27,
+      "found": 0,
+      "bursts": 0,
+      "away": 0
+     },
+     "dense": {
+      "cuts": 27,
+      "found": 0,
+      "bursts": 0,
+      "away": 0
+     }
+    }
+   }
+  },
+  "encoder, gain refit on calibration": {
+   "gain": 100.0,
+   "true": {
+    "snn": {
+     "files": 6,
+     "cuts": 97,
+     "found": 87,
+     "bursts": 143,
+     "away": 37,
+     "found_share": 0.8969,
+     "away_share": 0.2587,
+     "line": false,
+     "kill": false
+    },
+    "snn_floored": {
+     "files": 6,
+     "cuts": 97,
+     "found": 80,
+     "bursts": 90,
+     "away": 6,
+     "found_share": 0.8247,
+     "away_share": 0.0667,
+     "line": false,
+     "kill": false
+    },
+    "dense": {
+     "files": 6,
+     "cuts": 97,
+     "found": 2,
+     "bursts": 2,
+     "away": 0,
+     "found_share": 0.0206,
+     "away_share": 0.0,
+     "line": false,
+     "kill": true
+    }
+   }
+  }
+ },
+ "line (0110's, reported)": {
+  "today": {
+   "found": "96/97",
+   "away": "14/119",
+   "pass": true
+  },
+  "encoder": {
+   "found": "0/97",
+   "away": "0/0",
+   "pass": false
+  },
+  "encoder, gain refit on calibration": {
+   "found": "80/97",
+   "away": "6/90",
+   "pass": false
+  }
+ }
+}
