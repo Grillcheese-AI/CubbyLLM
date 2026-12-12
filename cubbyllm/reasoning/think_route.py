@@ -14,8 +14,9 @@ never a fact the VM did not certify.
 
 The menu (the order's): ``facts`` (the store, then the VM), ``math`` (0119's helper, then the VM), ``plans`` (the step
 loop), ``web`` (0093), ``memory`` (the memory cortex: a statement kept), ``record`` (what Cubby saw and heard),
-``talk``. Served today: ``facts``, ``memory``, ``talk``, and ``math`` only with 0119's ``CB_MATH_HELPER=1``; the
-others are rejected as not served (the Report of order 0120 says why).
+``talk``. Served today: ``facts``, ``plans`` (the step loop under 0078's vote, `plan_turn`), ``memory``, ``talk``, and
+``math`` only with 0119's ``CB_MATH_HELPER=1``; ``web`` and ``record`` are rejected as not served (the Report of order
+0120 says why).
 
 Off (the flag unset): nothing here runs; the harness routes by the thalamus alone.
 
@@ -63,7 +64,7 @@ def max_routes() -> int:
 def served() -> tuple[str, ...]:
     """The menu items with a backend in this process, in the menu's order."""
     from . import math_turn
-    have = {"facts", "memory", "talk"} | ({"math"} if math_turn.on() else set())
+    have = {"facts", "plans", "memory", "talk"} | ({"math"} if math_turn.on() else set())
     return tuple(i for i in MENU if i in have)
 
 
@@ -91,6 +92,8 @@ def program(items: list[str]) -> str:
 
 def thalamus_item(route: dict) -> str:
     """Today's route as a menu item (``help`` and a plugin's name are not menu items: they stay as they are)."""
+    if (route or {}).get("plan"):
+        return "plans"
     c = (route or {}).get("cortex", "talk")
     return THALAMUS.get(c, c)
 
@@ -125,6 +128,12 @@ def item_route(brain, item: str, text: str, base: dict) -> tuple[dict | None, st
         if math_turn.parse(text) is None and math_turn._system(text) is None:
             return None, "no mathematics in it"
         return {"cortex": "talk", "score": 1.0, "needs_facts": False, "why": "math", "proposed": item}, "proposed"
+    if item == "plans":
+        from . import plan_turn                         # the step loop under 0078's vote (brain.py runs it)
+        if not plan_turn.has_quantities(text):
+            return None, "no quantities to work with"
+        return {"cortex": "reasoning", "plan": True, "world": "facts", "score": 1.0, "needs_facts": True,
+                "why": "plans", "proposed": item}, "proposed"
     return None, "not served here"
 
 

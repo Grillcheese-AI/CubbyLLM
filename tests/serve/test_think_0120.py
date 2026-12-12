@@ -74,11 +74,11 @@ def test_the_route_is_read_in_order_once_at_most_three_and_off_menu_items_are_re
     assert TR.parse("no route here") == ([], [])
 
 
-def test_the_served_menu_is_facts_memory_talk_and_math_only_with_its_helper(monkeypatch):
+def test_the_served_menu_is_facts_plans_memory_talk_and_math_only_with_its_helper(monkeypatch):
     monkeypatch.delenv("CB_MATH_HELPER", raising=False)
-    assert TR.served() == ("facts", "memory", "talk")
+    assert TR.served() == ("facts", "plans", "memory", "talk")
     monkeypatch.setenv("CB_MATH_HELPER", "1")
-    assert TR.served() == ("facts", "math", "memory", "talk")
+    assert TR.served() == ("facts", "math", "plans", "memory", "talk")
 
 
 # ── off ─────────────────────────────────────────────────────────────────────

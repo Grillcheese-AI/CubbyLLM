@@ -67,7 +67,6 @@ def main(argv=None) -> dict:
     for p in model.parameters():
         p.requires_grad_(False)
     load_adapter(model, a.adapter, ADAPTER)
-    model.eval()
     rep = {"order": "0120", "date": time.strftime("%Y-%m-%d"), "device": str(dev), "adapter": os.path.basename(
         os.path.normpath(a.adapter)), "items": {}}
     for item in ITEMS:
@@ -75,7 +74,8 @@ def main(argv=None) -> dict:
         rows = [json.loads(x) for x in open(path, encoding="utf-8")]
         ids = [tk.encode(PROMPT_HEAD + r["text"] + PROMPT_TAIL).ids for r in rows]
         t0 = time.perf_counter()
-        out = D.greedy_rows(model, ids, eos, a.max_new, dev, a.batch, D.stepper_for(model, dev))
+        with torch.no_grad():
+            out = D.greedy_rows(model, ids, eos, a.max_new, dev, a.batch, D.stepper_for(model, dev))
         secs = time.perf_counter() - t0
         programs = [decode_program(tk, o, eos) for o in out]
         rep["items"][item] = {**score(item, programs), "ms_a_request_batched": round(1000 * secs / max(1, len(rows)), 1)}

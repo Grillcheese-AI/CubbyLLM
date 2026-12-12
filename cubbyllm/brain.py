@@ -189,6 +189,12 @@ class CubbyBrain(BrainRoute):
                        else [dont_know])
             rec = self.chat.mediate(user_text, offered, rejected=[], feedback=feedback)
             rec.update({"kind": "learn", "learn": learn})
+        elif cortex == "reasoning" and route.get("plan"):  # order 0120 (CB_THINK=1): `plans`, the step loop under
+            from .reasoning import plan_turn             # 0078's vote; only a proposed route carries "plan"
+            task = plan_turn.answer(self, user_text)
+            offered = ([task["vm_answer"], dont_know] if task["speak_ok"] else [dont_know])
+            rec = self.chat.mediate(user_text, offered, rejected=[], feedback=feedback)
+            rec.update({"kind": "task", "task": task})
         elif cortex == "reasoning":
             task = self.reason.task_answer(route.get("ask") or user_text, self.worlds[route["world"]], trace=self.trace,
                                            allow_flat=(route.get("score", 0.0) >= route.get("tau_eff", 1.0)))
