@@ -10,8 +10,8 @@ stale. Earlier versions: `docs/archive/CLAUDE_*.md`.
 | | Role | Does | Does not |
 |---|---|---|---|
 | **Nick** | owner | decides; approves work orders and compute spend; writes the papers' prose | — |
-| **Cowork** (Claude in the desktop app) | research and dispatch | literature and design; experiment plans with pre-registered gates; Colab runs in Nick's browser; reads results; records them in the hypotheses and `validation/logs/`; writes work orders; reviews reports; merges `agent-b` | write library code, kernels or notebook builders (it dispatches them) |
-| **Claude Code** (Code A and Code B, on Nick's machine) | coders | take work orders; implement, test, commit and push; fill in each order's report | start GPU/Colab runs; change a hypothesis's status; widen an order's scope on their own |
+| **Cowork** (Claude in the desktop app) | research and dispatch | literature and design; experiment plans with pre-registered gates; Colab runs in Nick's browser; reads results; records them in the hypotheses and `validation/logs/`; writes work orders; reviews reports; merges `agent-b` and `agent-c` | write library code, kernels or notebook builders (it dispatches them) |
+| **Claude Code** (Code A, Code B and Code C, on Nick's machine) | coders | take work orders; implement, test, commit and push; fill in each order's report | start GPU/Colab runs; change a hypothesis's status; widen an order's scope on their own |
 
 ### The work-order loop
 
@@ -28,20 +28,21 @@ and lifecycle are in `docs/orders/README.md`. In short:
 
 `blocked` is valid at any step, with the reason. If an order's argument turns out wrong while building it, **stop and
 say so in the report**: the reasoning is the deliverable, not the diff. The live queue: `python tools/queue.py`
-(`--for code-a`, `--for code-b`); `/start-order` and `/finish-order` (`.claude/commands/`) walk an order's two ends.
+(`--for code-a`, `--for code-b`, `--for code-c`); `/start-order` and `/finish-order` (`.claude/commands/`) walk an order's two ends.
 
-### Two Claude Code sessions (Nick, 2026-11-13)
+### Three Claude Code sessions (Nick, 2026-11-13; Code C 2026-12-11)
 
-- **Code A** works in this checkout on `master`. **Code B** works in a second checkout (a `git worktree`; its folder is
-  in `CLAUDE.local.md`) on the branch `agent-b`. Each takes only the orders whose status names it; an order that names
-  neither is Code A's. Neither edits the other's order files while they are in progress.
-- Code B commits on `agent-b`, never on `master`, and never moves `master` from its own checkout. It brings `master`
-  in with `git merge master`: no rebase, no force. When its order reaches `review`, it merges `master` in, runs the
-  tests and leaves a note; Cowork merges `agent-b` into `master` in this checkout, checks the order there, and pushes.
+- **Code A** works in this checkout on `master`. **Code B** and **Code C** work in their own checkouts (`git
+  worktree`s; their folders are in `CLAUDE.local.md`) on the branches `agent-b` and `agent-c`. Each takes only the
+  orders whose status names it; an order that names none of them is Code A's. No session edits another's order files
+  while they are in progress.
+- Code B and Code C commit on their own branch, never on `master`, and never move `master` from their checkout. Each
+  brings `master` in with `git merge master`: no rebase, no force. When its order reaches `review`, it merges `master`
+  in, runs the tests and leaves a note; Cowork merges the branch into `master`, checks the order there, and pushes.
 - Shared machine: at most six of the twelve CPU threads a session; the home card (the GPU) is shared, so say so in the
-  inbox before a long run. A timing line is measured while the other session runs nothing, and says so. Both use the
+  inbox before a long run. A timing line is measured while the other sessions run nothing, and says so. All use the
   same Python and data folders (`paths.local.json` is copied) and run scripts from their own checkout's root.
-- **The inboxes:** each checkout has its own `docs/inbox.local.md`; Cowork writes to both. Keep it under ~20 KB:
+- **The inboxes:** each checkout has its own `docs/inbox.local.md`; Cowork writes to each. Keep it under ~20 KB:
   move handled notes older than two weeks into `docs/inbox_archive_<from>_to_<to>.local.md` beside it.
 
 ## What CubbyLLM is
