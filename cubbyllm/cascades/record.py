@@ -1,0 +1,181 @@
+"""cubbyllm/cascades/record.py -- every link's record on months it never saw, with no look-ahead (order 0134, step 1;
+0026's honesty).
+
+For each month M of the held-out span (2024 and 2025), with ``T`` the month's first instant:
+
+- **The firings** are the happenings that match the link's A pattern and were *reported* in M.
+- **The base rate** is B's rate in A's place and season: the same search, from A's place, in control windows that end
+  before A's day (``control_shifts``: six weekly windows before A, and A's own window one, two and three years
+  earlier), B counted only when reported before T. It pools the control windows of every A happening the link's
+  forecast reads and the firing's own, so it rests on as much data as the forecast does (a base rate read from nine
+  windows alone is so coarse that a link forecasting "never" would beat it on calibration, not on foresight):
+  (k + 1/2) / (n + 1).
+- **The link's forecast** for a firing is its rate so far: among A happenings reported before T whose window closed
+  before M (A's day + L before M's first day), the share followed by B, B counted only when reported before T;
+  shrunk toward the base rate with ``ALPHA`` pseudo-firings (no history: the forecast is the base rate).
+- **The outcome** is whether B did follow within L and D (all data): a firing counts once its window has closed
+  inside the data (``last_day``).
+
+Everything a month's forecast reads was reported before T: ``forecast(frame, ...)`` gives the same numbers from the
+whole store as from the store cut at T (``tests/cascades/test_record.py`` pins it).
+
+The score is Brier skill against the base rate, ``1 - BS(link) / BS(base)``, with the counts. It is undefined when no
+firing was followed by B: both forecasts are then near zero and the ratio only measures which smoothing lands closer to
+it (a link forecasting "never" read 0.9999 on the tests' null kind). **A link acts** only with skill >= ``GATE_SKILL``
+(0.05) over >= ``GATE_FIRINGS`` (20) firings, its mean forecast above the mean base rate (a link says B follows A
+*more* often than B's base rate). A seed rule that fails is kept, with its record, and does not act. ``pooled`` adds the firings up per B kind and overall (H-P9's pass line and kill line).
+
+Wired: STANDALONE (``validation/exp_cascades_0134.py``).
+"""
+from __future__ import annotations
+
+import datetime as dt
+from dataclasses import dataclass
+
+import numpy as np
+
+from .event import day_of
+from .frame import NEVER, Frame
+from .link import Link
+
+__wiring__ = "STANDALONE"
+
+ALPHA = 5.0
+GATE_SKILL = 0.05
+GATE_FIRINGS = 20
+
+
+def control_shifts(lag: int) -> tuple[int, ...]:
+    weeks = -(-lag // 7)
+    return tuple(7 * (weeks + k) for k in range(1, 7)) + (365, 730, 1095)
+
+
+@dataclass(frozen=True)
+class Month:
+    label: str
+    t0: int          # first instant (unix seconds, UTC)
+    d0: int          # first day (days since 1970)
+    t1: int
+    d1: int
+
+
+def months(first: str = "2024-01", last: str = "2025-12") -> list[Month]:
+    y, m = map(int, first.split("-"))
+    ly, lm = map(int, last.split("-"))
+    out = []
+    while (y, m) <= (ly, lm):
+        a = dt.datetime(y, m, 1, tzinfo=dt.timezone.utc)
+        ny, nm = (y + 1, 1) if m == 12 else (y, m + 1)
+        b = dt.datetime(ny, nm, 1, tzinfo=dt.timezone.utc)
+        out.append(Month(f"{y:04d}-{m:02d}", int(a.timestamp()), day_of(a), int(b.timestamp()), day_of(b)))
+        y, m = ny, nm
+    return out
+
+
+class Searches:
+    """Each search's earliest qualifying report, computed once per (frame, link, happening, shift): "did B follow, as
+    known before T" is then ``earliest < T``, the same answer as searching only the events reported before T."""
+
+    def __init__(self, frame: Frame) -> None:
+        self.frame, self.memo = frame, {}
+
+    def earliest(self, a, link: Link, shift: int = 0) -> int:
+        key = (link.id, a.id, a.day, shift)
+        if key not in self.memo:
+            self.memo[key] = self.frame.outcome(a, link, shift)[0]
+        return self.memo[key]
+
+
+def _searches(frame) -> Searches:
+    if not hasattr(frame, "_searches"):
+        frame._searches = Searches(frame)
+    return frame._searches
+
+
+def controls(frame: Frame, a, link: Link, before: int) -> tuple[int, int]:
+    """(windows with B, windows) among ``a``'s control windows, B reported before ``before``."""
+    s = _searches(frame)
+    hits = [s.earliest(a, link, sh) < before for sh in control_shifts(link.lag)]
+    return sum(hits), len(hits)
+
+
+def history(frame: Frame, link: Link, t0: int, d0: int) -> tuple[int, int, int, int]:
+    """(followed, total, control windows with B, control windows) among A happenings reported before ``t0`` whose
+    window closed before day ``d0``; B counted only when reported before ``t0``."""
+    s = _searches(frame)
+    k = n = kc = nc = 0
+    for i in frame.of(link.a):
+        a = frame.h[i]
+        if a.reported < t0 and a.day + link.lag < d0:
+            n += 1
+            k += s.earliest(a, link) < t0
+            ck, cn = controls(frame, a, link, t0)
+            kc += ck; nc += cn
+    return k, n, kc, nc
+
+
+def forecast(frame: Frame, link: Link, a, month: Month, hist: tuple | None = None) -> tuple[float, float]:
+    """(the link's forecast, the base rate) for a firing ``a`` in ``month``, from what ``frame`` holds reported before
+    the month began."""
+    k, n, kc, nc = hist if hist is not None else history(frame, link, month.t0, month.d0)
+    ok, on = controls(frame, a, link, month.t0)
+    b = (kc + ok + 0.5) / (nc + on + 1.0)
+    return (k + ALPHA * b) / (n + ALPHA), b
+
+
+def score(frame: Frame, link: Link, span: list[Month], last_day: int) -> dict:
+    """The link's firings over the span: [(month, p, b, outcome)] and its record."""
+    fires = []
+    a_ix = frame.of(link.a)
+    for m in span:
+        firing = [frame.h[i] for i in a_ix if m.t0 <= frame.h[i].reported < m.t1 and frame.h[i].day + link.lag <= last_day]
+        if not firing:
+            continue
+        hist = history(frame, link, m.t0, m.d0)
+        for a in firing:
+            p, b = forecast(frame, link, a, m, hist)
+            o = _searches(frame).earliest(a, link) != NEVER
+            fires.append((m.label, p, b, int(o)))
+    return {"firings": fires, **summary(fires)}
+
+
+def summary(fires: list[tuple]) -> dict:
+    if not fires:
+        return {"n": 0, "hits": 0, "bs": None, "bs_base": None, "skill": None, "acts": False}
+    p = np.array([f[1] for f in fires]); b = np.array([f[2] for f in fires]); o = np.array([f[3] for f in fires])
+    bs, bs_b = float(np.mean((p - o) ** 2)), float(np.mean((b - o) ** 2))
+    skill = None if (bs_b == 0 or not o.any()) else 1.0 - bs / bs_b
+    acts = skill is not None and len(fires) >= GATE_FIRINGS and skill >= GATE_SKILL and p.mean() > b.mean()
+    return {"n": len(fires), "hits": int(o.sum()), "p_mean": float(p.mean()), "b_mean": float(b.mean()),
+            "bs": bs, "bs_base": bs_b, "skill": skill, "acts": bool(acts)}
+
+
+def b_kind(link: Link) -> str:
+    return "/".join(link.b.kinds)
+
+
+def pooled(links: list[Link], records: dict[str, dict]) -> dict:
+    """Firings added up per B kind and overall; H-P9's line reads the kinds with >= GATE_FIRINGS firings."""
+    by: dict[str, list] = {}
+    for l in links:
+        by.setdefault(b_kind(l), []).extend(records[l.id]["firings"])
+    kinds = {k: {kk: v for kk, v in summary(f).items() if kk != "acts"} for k, f in sorted(by.items())}
+    counted = [f for k, f in by.items() if len(f) >= GATE_FIRINGS]
+    every = [x for f in counted for x in f]
+    overall = {kk: v for kk, v in summary(every).items() if kk != "acts"}
+    passing = [k for k, s in kinds.items() if s["n"] >= GATE_FIRINGS and (s["skill"] or 0) >= GATE_SKILL]
+    return {"per_b_kind": kinds, "overall": overall, "b_kinds_counted": sorted(k for k, f in by.items()
+                                                                               if len(f) >= GATE_FIRINGS),
+            "b_kinds_passing": passing,
+            "verdict": verdict(overall)}
+
+
+def verdict(overall: dict) -> str:
+    s = overall.get("skill")
+    if not overall.get("n"):
+        return "void (no B kind with enough firings)"
+    if s is None:
+        return "void (no firing followed by B)"
+    if s is None or s <= 0:
+        return "kill (pooled Brier skill <= 0)"
+    return "pass" if s >= GATE_SKILL else "neither (0 < pooled skill < 0.05)"
