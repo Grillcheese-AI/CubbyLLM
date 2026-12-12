@@ -1,0 +1,178 @@
+{
+ "order": "0118",
+ "sets": {
+  "draw": {
+   "set_a": {
+    "n": 200,
+    "sha": "258f7cdecaa81f26"
+   },
+   "set_b_profile": {
+    "n": 150,
+    "sha": "0423a08edf8d804f"
+   },
+   "candidates": {
+    "who": 7518,
+    "where": 6093,
+    "what": 42356
+   }
+  },
+  "prepare": {
+   "warm_s": 193.8,
+   "dated_facts": 110,
+   "years": 55,
+   "answerable": 55,
+   "drawn": 50,
+   "sha": "05353540908db923"
+  }
+ },
+ "set_a": {
+  "questions": 200,
+  "certified_same": 200,
+  "certified_differ": 0,
+  "turn_kinds": {
+   "ask": 195,
+   "chat": 5
+  },
+  "direct_fact_turns": 195,
+  "direct_fact_turns_calling_the_talk_seat": 0,
+  "time": {
+   "unset": {
+    "n": 200,
+    "mean_s": 3.3098,
+    "p95_s": 10.2445
+   },
+   "direct": {
+    "n": 200,
+    "mean_s": 3.2867,
+    "p95_s": 10.1245
+   },
+   "chatty": {
+    "n": 200,
+    "mean_s": 3.2921,
+    "p95_s": 10.1866
+   }
+  },
+  "warm_time": {
+   "n": 200,
+   "mean_s": 3.6789,
+   "p95_s": 10.2858
+  },
+  "verdicts": {
+   "unset": {
+    "refused": 199,
+    "right": 1
+   },
+   "direct": {
+    "refused": 199,
+    "right": 1
+   },
+   "chatty": {
+    "refused": 199,
+    "right": 1
+   }
+  },
+  "verdict_differs": 0,
+  "by_bench": {
+   "simpleqa": {
+    "n": 50,
+    "right": 1,
+    "refused": 49,
+    "unmatched": 0
+   },
+   "nq": {
+    "n": 50,
+    "right": 0,
+    "refused": 50,
+    "unmatched": 0
+   },
+   "webq": {
+    "n": 50,
+    "right": 0,
+    "refused": 50,
+    "unmatched": 0
+   },
+   "aa": {
+    "n": 50,
+    "right": 0,
+    "refused": 50,
+    "unmatched": 0
+   }
+  }
+ },
+ "set_b": {
+  "questions": 200,
+  "certified_same": 200,
+  "certified_differ": 0,
+  "turn_kinds": {
+   "ask": 199,
+   "chat": 1
+  },
+  "direct_fact_turns": 199,
+  "direct_fact_turns_calling_the_talk_seat": 0,
+  "time": {
+   "unset": {
+    "n": 200,
+    "mean_s": 0.7609,
+    "p95_s": 2.6314
+   },
+   "direct": {
+    "n": 200,
+    "mean_s": 0.0231,
+    "p95_s": 0.0231
+   },
+   "chatty": {
+    "n": 200,
+    "mean_s": 0.7623,
+    "p95_s": 2.6962
+   }
+  },
+  "warm_time": {
+   "n": 200,
+   "mean_s": 1.0449,
+   "p95_s": 3.3794
+  },
+  "by_kind": {
+   "what": 50,
+   "when": 50,
+   "where": 50,
+   "who": 50
+  },
+  "paraphrase_turns": 199,
+  "chatty_says_as_ruled": 199,
+  "unset_says_the_answer": 199,
+  "chatty_talk_seat_tried": 169,
+  "guard_refused_share": 0.0947,
+  "answered_fact_turns": 169,
+  "speed": {
+   "direct": {
+    "n": 169,
+    "mean_s": 0.0155,
+    "p95_s": 0.0229
+   },
+   "chatty": {
+    "n": 169,
+    "mean_s": 0.8817,
+    "p95_s": 2.6962
+   },
+   "unset": {
+    "n": 169,
+    "mean_s": 0.8819,
+    "p95_s": 2.6314
+   },
+   "chatty_paraphrase": {
+    "n": 169,
+    "mean_s": 0.8665,
+    "p95_s": 2.6812
+   },
+   "talk_seat_decode": {
+    "n": 169,
+    "mean_s": 0.7549,
+    "p95_s": 1.6041
+   },
+   "chatty_minus_direct_mean_s": 0.8662,
+   "chatty_minus_direct_median_s": 0.6876,
+   "line_met": false
+  }
+ },
+ "kill": []
+}
