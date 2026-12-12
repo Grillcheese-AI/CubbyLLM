@@ -19,7 +19,11 @@ others are rejected as not served (the Report of order 0120 says why).
 
 Off (the flag unset): nothing here runs; the harness routes by the thalamus alone.
 
-Wired: WIRED (``cubby_serve/harness_think.py``; the rows builder and the read in ``validation/`` import it).
+The seat: ``CB_THINK_ADAPTER`` names the route LoRA, added to the 450M trunk as its ``route`` role (``cubby_serve/
+build.py``), handed to the harness as its proposer (``cubby_serve/harness_wiring.py``).
+
+Wired: WIRED (``cubby_serve/harness_think.py``, ``build.py``, ``harness_wiring.py``; the rows builder and the read in
+``validation/`` import it).
 """
 from __future__ import annotations
 
@@ -124,6 +128,19 @@ def item_route(brain, item: str, text: str, base: dict) -> tuple[dict | None, st
     return None, "not served here"
 
 
+def seat(trunk):
+    """The route seat on the 450M trunk: ``CB_THINK_ADAPTER`` (the route LoRA's folder) added as the trunk's
+    ``route`` role, behind the emitter's own prompt form (``Question:`` / ``Program:``). None when the flag is off
+    or no adapter is named; an adapter the trunk refuses (another base, another layout) raises with the reason."""
+    path = os.environ.get("CB_THINK_ADAPTER", "")
+    if not on() or not path:
+        return None
+    from ..emit.seats_450m import Cubby450mEmitter
+    if "route" not in trunk.adapter_dirs:
+        trunk.add_role("route", path)
+    return Cubby450mEmitter(trunk, role="route")
+
+
 class Proposer:
     """The emitter seat proposing a route: ``emitter.emit(text)`` (the route role) -> the program -> `parse`.
     Any object with ``emit(text, max_new_tokens=...)`` serves (the 450M's route LoRA in the server)."""
@@ -147,4 +164,4 @@ class Proposer:
 
 
 __all__ = ["MENU", "MAX_ROUTES", "CHECKED", "may_follow", "on", "max_routes", "served", "parse", "program", "thalamus_item", "item_route",
-           "Proposer"]
+           "seat", "Proposer"]

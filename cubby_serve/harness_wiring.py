@@ -141,6 +141,9 @@ def boot_serve(brain, config: dict | str | None = None, ledger=None, speaker=Non
                 on_event=on_event, owner_key=vault.subkey("harness-owner"), harness_key=vault.subkey("harness"),
                 speaker=speaker)
     wire(brain, h, max_ops=vm_cfg.get("max_ops"), max_queries=vm_cfg.get("max_queries"))
+    from cubbyllm.reasoning import think_route           # order 0120 (CB_THINK=1): the route seat proposes; none: thalamus
+    if think_route.on() and getattr(brain, "route_seat", None) is not None:
+        h.proposer = think_route.Proposer(brain.route_seat)
     h.boot()
     brain.harness = h
     return h

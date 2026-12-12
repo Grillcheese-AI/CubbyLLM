@@ -184,3 +184,37 @@ def test_a_seat_that_fails_proposes_nothing():
                                        ({"cortex": "memory"}, "memory"), ({"cortex": "help"}, "help")])
 def test_the_thalamus_route_as_a_menu_item(base, item):
     assert TR.thalamus_item(base) == item
+
+
+# ── the seat: wired only with the flag and an adapter; its read scores the first item ───────────────
+def test_the_route_seat_is_added_only_with_the_flag_and_an_adapter(monkeypatch, tmp_path):
+    dirs: dict = {}
+    trunk = types.SimpleNamespace(adapter_dirs=dirs, max_ctx=2048, generate=lambda *a, **k: [[]],
+                                  add_role=lambda role, path: dirs.__setitem__(role, path))
+    monkeypatch.delenv("CB_THINK", raising=False)
+    monkeypatch.setenv("CB_THINK_ADAPTER", str(tmp_path))
+    assert TR.seat(trunk) is None and dirs == {}
+    monkeypatch.setenv("CB_THINK", "1")
+    monkeypatch.delenv("CB_THINK_ADAPTER")
+    assert TR.seat(trunk) is None and dirs == {}
+    monkeypatch.setenv("CB_THINK_ADAPTER", str(tmp_path))
+    seat = TR.seat(trunk)
+    assert dirs == {"route": str(tmp_path)} and seat.role == "route"
+
+
+def test_the_seats_route_read_scores_the_first_item():
+    sys.path.insert(0, str(pathlib.Path(__file__).resolve().parents[2] / "validation"))
+    from route_read_torch_0120 import score
+    got = score("facts", [TR.program(["facts"]), TR.program(["talk", "facts"]), "no route",
+                          'bind frame, ROUTE1, "shell";'])
+    assert got == {"n": 4, "right": 1, "right_share": 0.25, "first_items": {"facts": 1, "talk": 1}, "no_route": 2,
+                   "off_menu": {"shell": 1}}
+
+
+def test_the_rows_carry_the_emitters_prompt_and_a_val_split_of_the_train_rows():
+    sys.path.insert(0, str(pathlib.Path(__file__).resolve().parents[2] / "validation" / "builders"))
+    from route_rows_0120 import LABELS, trainer_rows
+    train = [{"item": "plans", "source": "gsm8k", "text": f"q{i}", "program": TR.program(LABELS["plans"])} for i in range(128)]
+    rows = trainer_rows(train, seed=120)
+    assert sum(r["split"] == "val" for r in rows) == 2 and rows[0]["prompt"] == "Question:\nq0\nProgram:\n"
+    assert TR.parse(rows[0]["program"], menu=TR.MENU) == (["plans", "math"], [])
