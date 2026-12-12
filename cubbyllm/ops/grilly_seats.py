@@ -172,8 +172,11 @@ def generate(model, rows: list, max_new_tokens: int, eos: int, temperature: floa
     ``model.generate`` only when given (processors ``(input_ids, scores) -> scores`` on device tensors, run after the
     repetition penalty and before sampling; ``grilly.infer.logits_process`` has the common ones). Both None: the call
     is the one before the hook, word for word. ``streamer`` (order 0092, the stage times only): grilly2's, reads the
-    tokens as they come (``put`` / ``end``); None: not passed."""
+    tokens as they come (``put`` / ``end``); None: not passed. Inside ``decode_stop.stop_when`` (order 0132), a
+    stopping streamer wraps it."""
     g = g or grilly()
+    from .decode_stop import wrap
+    streamer = wrap(streamer)
     if seed is not None and temperature > 0:
         g.manual_seed(int(seed))
     hook = {k: v for k, v in (("logits_processor", logits_processor),

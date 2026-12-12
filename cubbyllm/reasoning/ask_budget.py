@@ -10,7 +10,8 @@ route when it lands). Off: no deadline, the web as before.
 Per thread: an ask's deadline is its own; the source's worker threads (``CB_WD_PARALLEL``) finish the calls they
 were handed.
 
-Wired: WIRED (``AskLoop.ask``, ``AskRecall._walk_setup``, ``WikidataSource._get``, ``cubby_serve.post``).
+Wired: WIRED (``AskLoop.ask``, ``AskRecall._walk_setup``, ``WikidataSource._get``, ``cubby_serve.post``;
+``unbounded``: ``reasoning/practice.py``, order 0132).
 """
 from __future__ import annotations
 
@@ -27,8 +28,10 @@ _local = threading.local()
 
 
 def budget_s() -> float | None:
-    """The budget in seconds; None when off (unset, empty or not a positive number). Under order 0130's stress budget
-    (``CB_STRESS_BUDGET=1``), scaled down by the load, at most by half."""
+    """The budget in seconds; None when off (unset, empty or not a positive number) or inside ``unbounded()``. Under
+    order 0130's stress budget (``CB_STRESS_BUDGET=1``), scaled down by the load, at most by half."""
+    if getattr(_local, "unbounded", False):
+        return None
     try:
         v = float(os.environ.get("CB_ASK_BUDGET") or 0)
     except ValueError:
@@ -61,6 +64,17 @@ def over() -> bool:
         return False
     _local.state["over"] = True
     return True
+
+
+@contextlib.contextmanager
+def unbounded():
+    """Order 0132: the asks inside run with no deadline on this thread (practice in a nap has no turn budget)."""
+    old = getattr(_local, "unbounded", False)
+    _local.unbounded = True
+    try:
+        yield
+    finally:
+        _local.unbounded = old
 
 
 @contextlib.contextmanager

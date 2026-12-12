@@ -108,7 +108,9 @@ def main(argv=None) -> None:
     ap.add_argument("--out", default=None)
     a = ap.parse_args(argv)
     if a.step == "run":
-        run(a.chunk, a.env)
+        from cubbyllm.card_lock import hold
+        with hold("exp_0130_line"):                     # the card's lock (order 0132): no nap starts meanwhile
+            run(a.chunk, a.env)
     else:
         read(a.out)
 

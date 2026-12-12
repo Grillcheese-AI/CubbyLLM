@@ -14,6 +14,8 @@ __wiring__ = "WIRED"
 
 
 def handle_post(h, brain) -> None:
+    from cubby_serve.naps_mount import touch                          # order 0132: a request stops a nap (none: nothing)
+    touch(brain)
     if h.path.startswith("/lab") and _lab(h, brain):                  # order 0133 (CB_LAB=1): the Lab, owner only
         return
     if h.path.split("?", 1)[0] == "/board/chat/clear" and getattr(brain, "board", False):

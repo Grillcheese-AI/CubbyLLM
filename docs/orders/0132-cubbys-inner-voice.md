@@ -1,5 +1,5 @@
 # 0132 — Cubby's inner voice: practice in its downtime, and thinking out loud in a turn
-status: approved (Nick, 2026-12-10: "cubby should have an internal dialogue and learn in its downtimes"; "Both" for the inner voice; "Memory, facts and skills, plus the card" for what it may learn); three steps; taker: steps 1 and 2 Code A after 0130's step 1, step 3 Code B after 0120, unless Nick moves them
+status: approved (Nick, 2026-12-10: "cubby should have an internal dialogue and learn in its downtimes"; "Both" for the inner voice; "Memory, facts and skills, plus the card" for what it may learn); three steps; taker: steps 1 and 2 Code A after 0130's step 1, step 3 Code B after 0120, unless Nick moves them; steps 1 and 2: blocked (Code A, 2026-12-11: built and tested; both lines need the card, step 2's with the hippocampus mounted, Report finding 1)
 written: 2026-12-10 by Cowork · approved: 2026-12-10 by Nick · hypothesis: H-A22 (new, step 2) · follows: 0049 (self-improvement), 0053 (the fast learner), 0120 (think mode), 0126 (form keys), 0127 (salience), sleep.py (the night)
 
 ## Why
@@ -104,3 +104,128 @@ and Cubby never talks to itself.
 - **Not verified here:**
 - **Found on the way:**
 - **Questions:**
+
+### Steps 1 and 2 (Code A, 2026-12-11): naps, the night, practice
+Both steps are built and tested on CPU, and off nothing changes. **Neither line is measured:** both need the card, and
+step 2's needs a flag the served preset leaves off (finding 1).
+
+- **Commits:** the `[0132] steps 1 and 2` commit (this Report), after the merge of 0133 into this checkout.
+- **Files:**
+  - `cubbyllm/card_lock.py` (new): the card's lock across processes. It is a file created exclusively at
+    `$CUBBY_CARD_LOCK`, else `$CUBBY_DATA/card.lock`, holding the holder's name, process id and start time.
+    - `take`, `release` (only by its own holder) and `held_by`.
+    - `hold(name)`, a block that raises, naming the holder, when the card is held.
+    - A lock whose process is gone is stale: it is set aside as `card.lock.stale` and taken. A released lock is
+      moved to `card.lock.released`. Nothing is deleted.
+    - Liveness is read with psutil, never `os.kill` (on Windows that ends the process). Without psutil, no lock is
+      judged stale.
+  - `cubbyllm/reasoning/naps.py` (new; `CB_NAPS=1`, `CB_NAP_IDLE` minutes, default 10, `CB_NIGHT_AT=HH:MM`): the
+    `Napper`.
+    - **A nap** starts after the idle time, when the card's lock is free, and takes the lock as `nap`. It runs its
+      work one step at a time.
+    - **A turn** calls `touch()`. The nap stops before its next step. A decode in flight on the nap's thread stops
+      at its next token: `ops.decode_stop.stop_when` wraps the decode's streamer, and grilly2 restores its modules
+      in its own `finally`. A turn that arrives between the idle check and the nap's start is caught by a counter,
+      not lost to the flag's reset.
+    - **The night** runs once a day at its hour, under the lock (holder `night`). While another job holds the card
+      it waits; after an hour it is skipped for that day, and the log names the holder. A turn does not stop the
+      night.
+    - A failed step ends the nap and never the server. Each nap and night leaves a line in `log`: start, end, steps
+      and how it ended.
+  - `cubbyllm/reasoning/practice.py` (new): the inner dialogue.
+    - `agenda`: the day's refused asks, each question once, none practised before. They are ranked by 0127's
+      `mood.surprise` when the record carries it (on `agent-b` today), then by how often their group recurs. The
+      group is the caller's key (0126's form keys when mounted), else the striatum's question shape.
+    - **The voices**, each a step, the first certified try ending the item:
+      - the loop as served, with no deadline (`ask_budget.unbounded`, new);
+      - up to 32 sampled plans from the programs seat in one batched decode, each walked and gated as the loop walks
+        its own;
+      - the same two voices again on each rewording (`reword_with`: the talk seat's, practice prompts only);
+      - 0119's math helper, only when it is on for turns (`CB_MATH_HELPER=1`): an answer a turn can't give
+        tomorrow is not practice.
+    - **The critic is the loop's gate**, `verified` on the record, and nothing else.
+    - Every try runs on a copy of the loop, sharing the world, the source, the hippocampus and the gate. The copy
+      writes no turn history, keeps its own counters, and speaks in direct mode (no paraphrase).
+    - **What is left:**
+      - a certified try's record goes to the practice log, which the night reads as a day file (episodes, trusted
+        facts and skill rules, as for any record), and to 0083's live write when it is on;
+      - a refused try goes to 0049's `MistakeMemory`;
+      - each item's tries, verdicts and times go to the inner-dialogue log.
+  - `cubby_serve/naps_mount.py` (new): with `CB_NAPS=1`, the server starts the napper behind the served ask loop.
+    - The work is practice over today's records in `--history`.
+    - The logs sit beside the history: `practice.jsonl` and `inner_dialogue.jsonl`.
+    - Rewordings come only with `CB_PRACTICE_REWORD=1`.
+    - The night is the harness's when it has a `night_fn`, else `sleep.py`'s cycle over the history and the practice
+      log, into the sleep folder beside `--learned`.
+    - Hooks:
+      - `cli.py` mounts it (two lines; the file was 305 lines and is now 307);
+      - `post.handle_post` touches it on every POST, the Lab's included;
+      - `ops/decode_stop.py` (new): `stop_when`, `Stopped` and the streamer `grilly_seats.generate` wraps (four lines
+        there); `ask_budget.py` gains `unbounded`.
+  - `validation/naps_line_0132.py` (step 1's line) and `validation/practice_line_0132.py` (step 2's line, H-A22).
+    Both take the card's lock while they run, and so does 0130's line runner now.
+- **Tests:** 10 naps and lock, 7 practice, 3 for the server's mount, and the two lines' reads (2 + 4).
+  - What they pin:
+    - a held card is refused, and only its holder releases it; a dead holder's lock is taken over and set aside;
+    - a nap waits for its idle time and runs under the lock, and never runs while another job holds the card;
+    - a turn stops the nap before its next step, and a decode in a nap at the token the turn arrives;
+    - outside a nap, the decode gets no streamer and runs to its end;
+    - a failed step releases the card;
+    - the night runs once a day at its hour, waits for the card, and is skipped after its wait;
+    - the agenda's ranking, and the voices' order;
+    - the first certified try ends the item;
+    - no deadline and direct mode inside a try, and the served loop's history and counters untouched;
+    - only the gate passes a try (an unverified answer is no pass);
+    - the math voice only with the helper on;
+    - an item stopped by a turn is taken up by the next nap;
+    - off, nothing is mounted and a touch is harmless; on, the server's napper practises today's records only, and
+      the night sleeps over the history.
+- **Measured:** nothing on the card.
+  - **Step 1, off:** byte-identical by construction (nothing is mounted, the touch reads an absent attribute, and
+    the decode's hook is unchanged), and pinned. The full suite: 2863 passed, 58 skipped.
+  - **Step 1, the card:** pinned (a nap never runs while another job holds the lock).
+  - **Step 1's line** (a turn's p95 rises at most 200 ms with a nap busy on the card), not run.
+    - `naps_line_0132.py run --chunk 25`, then `read`, about 60 minutes.
+    - Each of set A's questions: a warm turn, the turn with no nap, and the turn arriving 1 s into a nap of batched
+      32-row sampled decodes (the card's heaviest use; nothing learned).
+  - **Step 2's line** (H-A22), not run. `practice_line_0132.py pick`, `today`, `tomorrow`, then `read`.
+    - The sample: 100 dev and 100 gate refusals from 0054's arm C, by 0122's hash split.
+    - Today: each is asked as served, and the dev ones refused now are practised.
+    - Tomorrow: a fresh boot on the same memory folder asks them all again.
+    - About 2.5 hours of card. The whole dev half (about 5,200) is days.
+- **Not verified here:** anything on the card: the stop's real latency (a token of a 32-row batch), the practice's
+  yield, and the talk seat's rewordings (no seat is trained to reword questions; the prompt is plain).
+- **Found on the way:**
+  1. **Under the served preset, practice leaves almost nothing a turn reads the next day.**
+     - The preset mounts no hippocampus (`CB_ASK_MEMORY` unset), so a certified plan is not a plan candidate tomorrow.
+     - The night's replay writes episodes to the sleep folder, which nothing mounts unless the server runs with
+       `CB_ASK_MEMORY=1 --memory <that folder>`.
+     - 0083's live write keeps episodes in the running loop only and saves nothing. The line runner saves them
+       itself.
+     - What does carry over under the preset is the night's facts from trusted sources (`--learned` is loaded at
+       boot).
+     - So H-A22's line runs with `CB_ASK_MEMORY=1` and `CB_ASK_MEMORY_WRITE=1` on a fresh folder, and serving
+       naps usefully means mounting memory too: Nick's call.
+  2. **The fast learner (0053) is not updated.** Nothing in a served turn reads `FastLearner` (its encoder feeds 0097's
+     SNN input only), so an update in a nap would change nothing a turn does. It waits for a turn that reads it.
+  3. **0126's form keys** are not mounted in the server (the probes are fit offline). Practice takes any key
+     function, and groups by the striatum's question shape until 0126's keys are served. **0121's constraints** are
+     not in it (0121 waits on the A100).
+  4. **The mistake memory lives in the process.** 0049's `MistakeMemory` has no file, so its "never this" list
+     restarts at boot. The inner-dialogue log keeps every refused try with its reason, so it can be rebuilt.
+  5. **The lock binds only the jobs that take it.** The naps, the night and my card runners (0130's and 0132's) take
+     it. 0118's and 0125's runners, grilly2's own jobs and Code B's runs do not yet; a line each. Turns in the served
+     process do not take it: they touch the napper instead.
+  6. **No served lookup on the web in practice.** With no deadline, 0092's rule lets the web tiers run, but the
+     served preset runs `--web off`. Lookups are Wikidata through the host's fetch.
+  7. **A rewording that certifies answers the reworded question.** Its episode is keyed on that question. Tomorrow's
+     turn on the original still walks and gates any remembered plan, so the kill line holds, but a rewording can
+     only help through the hippocampus's similarity. Rewording is off by default (`CB_PRACTICE_REWORD`).
+  8. **Every POST stops a nap,** the Lab's and the board's alike; a GET does not. The 0118-based runners call the
+     board's turn directly, so they touch the napper themselves.
+- **Questions:**
+  1. For Nick: the card for step 1's line (about 60 minutes) and step 2's line (about 2.5 hours, `CB_ASK_MEMORY=1` and
+     its live write on a fresh folder). Turning naps on where Cubby is served, and whether to mount memory with them,
+     is his call too.
+  2. For Cowork: should the other card runners and grilly2's jobs take the lock (finding 5)? And what may Cubby say about
+     its practice (the order leaves it to Nick)? Today, nothing in a reply mentions it.
