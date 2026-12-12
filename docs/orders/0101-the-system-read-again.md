@@ -1,5 +1,5 @@
 # 0101 — The system read again on a fixed sample: where the questions are lost, and what the refusals cost
-status: open (Code A, next: moved ahead of 0100's steps 1 to 4 by Nick on 2026-12-12, "yes"; 0100 resumes after it)
+status: in progress (Code A, 2026-12-12; moved ahead of 0100's steps 1 to 4 by Nick on 2026-12-12, "yes"; 0100 resumes after it)
 written: 2026-12-04 by Cowork (Nick: "yes" to writing it) · approved: 2026-12-04 by Nick ("after 0100") · amended: 2026-12-04 (step 7, the ceiling; Nick: "yes"); 2026-12-12 (step 8, an arm on 0109's entity base; Nick: "Swap the base, no training") · hypothesis: none of its own (the system paper: H-E14, H-E15, H-E16)
 
 ## Why
