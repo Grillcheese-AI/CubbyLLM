@@ -1,5 +1,5 @@
 # 0129 — Cubby's eye decodes on the card: H.264 through Vulkan Video in grilly2, no OpenCV, frames straight to the neurons
-status: approved (Nick, 2026-12-10: "Vulkan decode directly", then "will also be easier to link the output to the neurons directly"); taker: Code B after 0127, in a grilly2 worktree of its own (`grilly2-b`), unless Nick names Code A
+status: in progress (Code B, 2026-12-11; grilly2 branch `vdecode` from `grilly-live` `9c0d01a`, worktree `grilly2-b`) · approved (Nick, 2026-12-10: "Vulkan decode directly", then "will also be easier to link the output to the neurons directly"); taker: Code B after 0127, in a grilly2 worktree of its own (`grilly2-b`), unless Nick names Code A
 written: 2026-12-10 by Cowork · approved: 2026-12-10 by Nick · hypothesis: none (an engineering order) · follows: 0096 (the eye), 0110 (the timeline), 0114 (the GIF on the card), 0125 (the ResNet)
 
 ## Why
