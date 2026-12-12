@@ -238,3 +238,11 @@ measurable on the real trunk. **Recorded, not queued:** LeHami's own remedy is a
 Hamiltonian, leapfrog) that never forgets and runs backward, so a choice point could be re-entered by running back
 instead of from a keyframe (H-P4). It is the wrong cell for language, which must forget. It earns an entry only if this
 test shows the episodic store cannot carry what long-horizon prospection needs. Status: **proposed** (2026-10-31).
+
+**H-P9 - (added 2026-12-11, order 0134) Anticipation from cascade links:** links of the form "an event like A is
+followed by an event like B within L days", learned from dated news events with no external model, keep their skill
+on months they never saw. Source: Nick, 2026-12-11 (the router, aware of Cubby's own state, reacts to an event linked
+to another that may cascade, for good or for bad; it learns the links from its inputs, the web among them); 0026's
+scoring. Validate: order 0134, step 1, links mined and scored on data before 2024, read on 2024 and 2025 with no
+look-ahead. Pass: pooled Brier skill against base rates of at least 0.05, per B kind with at least 20 firings. Kill:
+pooled Brier skill at or below 0; then no learned link acts. Status: **PROPOSED** (order 0134, step 1).
