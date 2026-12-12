@@ -41,7 +41,10 @@ class TalkingBrain(FakeBrain):
         self.chat = types.SimpleNamespace(history=[])
 
     def turn(self, text, feedback=None, frame=None):
-        rec = super().turn(text, feedback, frame)
+        if frame is not None and frame.kind == "learn" and "?" in text:    # a question is not a statement to keep
+            rec = {"reply": "That is not something to keep.", "dont_know": True, "kind": "learn", "learn": {}}
+        else:
+            rec = super().turn(text, feedback, frame)
         self.chat.history.append({"user": text, "reply": rec.get("reply"), "frame": getattr(frame, "frame_id", None)})
         return rec
 
@@ -89,19 +92,40 @@ def test_off_runs_the_thalamus_once_and_the_row_has_no_think(tmp_path, monkeypat
 
 
 # ── on ──────────────────────────────────────────────────────────────────────
+ROUTES = {"facts": {"cortex": "reasoning"}, "talk": {"cortex": "talk"}, "memory": {"cortex": "memory"}}
+
+
+def plain_routes(monkeypatch):
+    """Each item as the fake brain's route (the fake has no worlds to look up): the loop's mechanics alone."""
+    monkeypatch.setattr(TR, "item_route", lambda brain, item, text, base: (dict(ROUTES[item], proposed=item), "proposed"))
+
+
 def test_a_refused_route_hands_over_to_the_next_under_one_budget(tmp_path, monkeypatch):
     monkeypatch.setenv("CB_THINK", "1")
-    h, led = booted(tmp_path, monkeypatch, items=["facts", "talk"], brain=TalkingBrain)
+    plain_routes(monkeypatch)
+    h, led = booted(tmp_path, monkeypatch, items=["memory", "facts"], brain=TalkingBrain)
     h.brain.chat.history.clear()                                            # the boot's preflight turns
-    rec = h.turn("when was y?")
-    assert rec["status"] == "answered" and rec["reply"] == "Hi."
+    rec = h.turn("when was x?")
+    assert rec["status"] == "answered" and rec["reply"] == "It was 1683."
     think = row(led, rec)["think"]
-    assert [(a["item"], a["status"]) for a in think["attempts"]] == [("facts", "refused"), ("talk", "answered")]
+    assert [(a["item"], a["status"]) for a in think["attempts"]] == [("memory", "refused"), ("facts", "answered")]
     assert think["rescued"] and think["routes_run"] == 2 and think["thalamus"] == "facts"
     frames = [a["frame"] for a in think["attempts"]]
     assert frames[0].endswith("/0/0") and frames[1].endswith("/r2")
-    assert [x["reply"] for x in h.brain.chat.history] == ["Hi."]            # the refused exchange left the history
-    assert row(led, rec)["budget"]["spent"].get("reads") == 1                # the facts route's read, on the same budget
+    assert [x["reply"] for x in h.brain.chat.history] == ["It was 1683."]   # the refused exchange left the history
+    assert row(led, rec)["budget"]["spent"].get("reads") == 1                # the facts route's read, on the turn's budget
+
+
+def test_no_unchecked_answer_follows_a_refused_check(tmp_path, monkeypatch):
+    monkeypatch.setenv("CB_THINK", "1")
+    plain_routes(monkeypatch)
+    h, led = booted(tmp_path, monkeypatch, items=["facts", "talk", "memory"], brain=TalkingBrain)
+    rec = h.turn("when was y?")
+    think = row(led, rec)["think"]
+    assert rec["status"] == "refused" and rec["reply"] == "The facts don't say."
+    assert [(a["item"], a["status"]) for a in think["attempts"]] == [("facts", "refused"), ("talk", "skipped"),
+                                                                       ("memory", "skipped")]
+    assert TR.may_follow("facts", ["memory"]) and not TR.may_follow("talk", ["math"]) and TR.may_follow("talk", [])
 
 
 def test_a_proposal_never_widens_a_kinds_grant(tmp_path, monkeypatch):

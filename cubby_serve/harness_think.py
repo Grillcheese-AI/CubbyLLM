@@ -3,7 +3,9 @@ in think mode (order 0120, ``CB_THINK=1``), the routes the emitter seat proposed
 
 The model proposes the route; the harness decides whether it runs. Each proposed item is checked against the closed
 menu (`cubbyllm.reasoning.think_route`) and becomes a route the brain already takes, framed by that kind's own grant,
-so a proposal never widens what a kind may do. When an attempt ends refused, the next item runs: at most 3 routes,
+so a proposal never widens what a kind may do. When an attempt ends refused, the next item runs (after a refused
+check -- facts, math, plans, web, record -- only another check: talk or memory never answers where a check said no):
+at most 3 routes,
 all under ONE budget (the turn's tool calls, tokens and wall, the proposer's tokens charged to it first). A refused
 attempt's exchange is taken back out of the chat's history, so the next one starts from the same conversation.
 Every attempt is on the turn's ledger row (``think``). No valid item, or no proposer: the thalamus's route runs,
@@ -82,6 +84,10 @@ def run(h, user_text: str, feedback: str | None, turn_id: str, base: dict):
     frame = rec = None
     n0 = 0
     for item in items:
+        refused = [a["item"] for a in thought["attempts"] if a["status"] == "refused"]
+        if not TR.may_follow(item, refused):             # no unchecked answer where a check said no
+            thought["attempts"].append({"item": item, "status": "skipped", "why": "a check refused before it"})
+            continue
         route, why = TR.item_route(h.brain, item, user_text, base)
         if route is None:                                # refused before anything ran: the next item
             thought["attempts"].append({"item": item, "status": "refused", "why": why})

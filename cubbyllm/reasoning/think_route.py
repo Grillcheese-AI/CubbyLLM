@@ -33,6 +33,15 @@ MENU = ("facts", "math", "plans", "web", "memory", "record", "talk")
 MAX_ROUTES = 3
 ROUTE = re.compile(r'bind\s+frame\s*,\s*ROUTE(?P<k>[1-9])\s*,\s*"(?P<item>(?:[^"\\]|\\.)*)"\s*;', re.I)
 THALAMUS = {"reasoning": "facts", "talk": "talk", "memory": "memory"}     # today's cortex -> its menu item
+# the items whose answer a check certifies (the VM, the store, the report's tier). Once one of them refused, only
+# another of them may answer: talk (nothing verifies it) or memory after a refused check would put an unchecked
+# answer where the check said no -- a wrong route must cost a refusal, never a fact the VM did not certify.
+CHECKED = frozenset({"facts", "math", "plans", "web", "record"})
+
+
+def may_follow(item: str, refused: list[str]) -> bool:
+    """Whether ``item`` may run after the items in ``refused`` ended refused (see `CHECKED`)."""
+    return item in CHECKED or not any(r in CHECKED for r in refused)
 
 
 def on() -> bool:
@@ -137,5 +146,5 @@ class Proposer:
         return out
 
 
-__all__ = ["MENU", "MAX_ROUTES", "on", "max_routes", "served", "parse", "program", "thalamus_item", "item_route",
+__all__ = ["MENU", "MAX_ROUTES", "CHECKED", "may_follow", "on", "max_routes", "served", "parse", "program", "thalamus_item", "item_route",
            "Proposer"]
