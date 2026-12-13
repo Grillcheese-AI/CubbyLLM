@@ -91,6 +91,9 @@ button{font:inherit}
 .cubby{align-self:flex-start;max-width:78%;display:flex;flex-direction:column;gap:8px;background:rgba(24,38,50,.55);border:1px solid rgba(255,255,255,.1);padding:12px 16px;border-radius:18px 18px 18px 4px;font-size:15px;line-height:1.5;color:var(--ink);cursor:pointer;text-align:left}
 .cubby:hover{border-color:rgba(255,255,255,.28)}
 .cubby.sel{border-color:var(--cyan);box-shadow:0 0 0 1px rgba(142,216,232,.5)}
+.thought{align-self:flex-start;max-width:78%;font-size:13px;color:var(--ink3)}
+.thought summary{cursor:pointer;font-style:italic}
+.thought p{margin:6px 0 0;padding-left:10px;border-left:2px solid var(--line2);font-style:italic}
 .tags{display:flex;gap:6px;flex-wrap:wrap}
 .tg{font-size:11px;padding:3px 9px;border-radius:999px;background:rgba(255,255,255,.08);color:#C9D5DD}
 .tg.ok{background:rgba(142,216,232,.16);color:#BDEAF3}
