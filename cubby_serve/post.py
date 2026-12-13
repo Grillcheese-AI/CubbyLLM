@@ -162,10 +162,13 @@ def _board_rec(h, brain, text: str, req: dict) -> dict:
         if getattr(brain, "plugins", None) is not None:
             from cubby_serve.plugins import on_question
             on_question(brain, text)
-        from cubbyllm.reasoning import ask_budget         # a yes to 0079's offer asks the offer's question (it asked
-        with ask_budget.yes(bool(route.get("ask"))):     # "yes" itself before, 2026-12-03); the web may then run (0092)
-            rec = loop.ask(route.get("ask") or text, item=(str(req.get("item")) if req.get("item") else None),
-                           asker=(str(req.get("asker")) if req.get("asker") else None), choose=req.get("choose") or None)
+        from cubbyllm.reasoning import ask_budget, premise
+        # order 0135 (CB_PREMISE_CHECK=1): a premise the loop's world does not confirm is refused before the loop asks
+        held = premise.turn(brain, text, route, world=loop.world) if premise.on() else None
+        with ask_budget.yes(bool(route.get("ask"))):     # a yes to 0079's offer asks the offer's question (it asked
+            rec = held or loop.ask(route.get("ask") or text, item=(str(req.get("item")) if req.get("item") else None),
+                                   asker=(str(req.get("asker")) if req.get("asker") else None),   # "yes" itself before,
+                                   choose=req.get("choose") or None)             # 2026-12-03); the web may then run (0092)
         if getattr(brain, "plugins", None) is not None:
             from cubby_serve.plugins import on_question
             on_question(brain, text, rec)

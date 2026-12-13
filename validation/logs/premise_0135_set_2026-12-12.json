@@ -1,0 +1,20 @@
+{
+ "order": "0135",
+ "what": "the 60 premises, written from the stores by rule",
+ "n": 60,
+ "sha256": "29d3e267864437e1b4a540a62e4c3a463b4a99fe52f52d4a56e29d2719b5e781",
+ "by": {
+  "agree/en": 10,
+  "agree/fr": 10,
+  "not_held/en": 10,
+  "not_held/fr": 10,
+  "unheld/en": 10,
+  "unheld/fr": 10
+ },
+ "stores": {
+  "facts": 2914,
+  "wiki": 551661
+ },
+ "seed": 135,
+ "date": "2026-12-12"
+}

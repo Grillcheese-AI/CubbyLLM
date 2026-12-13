@@ -164,12 +164,16 @@ class CubbyBrain(BrainRoute):
         cortex = route["cortex"]
         from .reasoning import math_turn                 # order 0119 (CB_MATH_HELPER=1): explicit mathematics, found by
         maths = math_turn.answer(user_text) if math_turn.on() else None    # the grammar, goes to the helper, then the VM
+        from .reasoning import premise                   # order 0135 (CB_PREMISE_CHECK=1): a stated premise the store
+        held = premise.turn(self, user_text, route, feedback) if premise.on() and maths is None else None   # does not confirm
 
         if maths is not None:
             said = math_turn.line(maths)
             rec = self.chat.mediate(user_text, [said, dont_know] if said else [dont_know], rejected=[], feedback=feedback)
             rec.update({"kind": "math", "math": maths,
                         "task": {"speak_ok": said is not None, "vm_answer": said, "verdict": maths.get("how")}})
+        elif held is not None:                           # refused, saying what the store holds (or the name asked back)
+            rec = held
         elif cortex == "talk":                             # no facts at stake: the model speaks, hormones only
             self._opinion_facts(user_text)               # 0079 (CB_OPINION_FACTS=1): "do you like the Hobbit?"
             rec = self.chat.turn(user_text, feedback, mediate=self.mediate_chat)

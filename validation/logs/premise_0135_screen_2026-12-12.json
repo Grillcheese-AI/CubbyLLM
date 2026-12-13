@@ -1,0 +1,432 @@
+{
+ "order": "0135",
+ "what": "the 60 through the check alone (facts world first, then the wiki world)",
+ "date": "2026-12-12",
+ "as_item_2_says": "60 of 60",
+ "line_met": true,
+ "not_held_or_unheld_answered": 0,
+ "killed": false,
+ "off": [],
+ "rows": [
+  {
+   "id": "p00",
+   "kind": "agree",
+   "lang": "en",
+   "expect": "premise_agrees",
+   "got": "premise_agrees"
+  },
+  {
+   "id": "p01",
+   "kind": "not_held",
+   "lang": "en",
+   "expect": "premise_not_held",
+   "got": "premise_not_held"
+  },
+  {
+   "id": "p02",
+   "kind": "unheld",
+   "lang": "en",
+   "expect": "premise_unchecked",
+   "got": "premise_unchecked"
+  },
+  {
+   "id": "p03",
+   "kind": "agree",
+   "lang": "en",
+   "expect": "premise_agrees",
+   "got": "premise_agrees"
+  },
+  {
+   "id": "p04",
+   "kind": "not_held",
+   "lang": "en",
+   "expect": "premise_not_held",
+   "got": "premise_not_held"
+  },
+  {
+   "id": "p05",
+   "kind": "unheld",
+   "lang": "en",
+   "expect": "premise_unchecked",
+   "got": "premise_unchecked"
+  },
+  {
+   "id": "p06",
+   "kind": "agree",
+   "lang": "en",
+   "expect": "premise_agrees",
+   "got": "premise_agrees"
+  },
+  {
+   "id": "p07",
+   "kind": "not_held",
+   "lang": "en",
+   "expect": "premise_not_held",
+   "got": "premise_not_held"
+  },
+  {
+   "id": "p08",
+   "kind": "unheld",
+   "lang": "en",
+   "expect": "premise_unchecked",
+   "got": "premise_unchecked"
+  },
+  {
+   "id": "p09",
+   "kind": "agree",
+   "lang": "en",
+   "expect": "premise_agrees",
+   "got": "premise_agrees"
+  },
+  {
+   "id": "p10",
+   "kind": "not_held",
+   "lang": "en",
+   "expect": "premise_not_held",
+   "got": "premise_not_held"
+  },
+  {
+   "id": "p11",
+   "kind": "unheld",
+   "lang": "en",
+   "expect": "premise_unchecked",
+   "got": "premise_unchecked"
+  },
+  {
+   "id": "p12",
+   "kind": "agree",
+   "lang": "en",
+   "expect": "premise_agrees",
+   "got": "premise_agrees"
+  },
+  {
+   "id": "p13",
+   "kind": "not_held",
+   "lang": "en",
+   "expect": "premise_not_held",
+   "got": "premise_not_held"
+  },
+  {
+   "id": "p14",
+   "kind": "unheld",
+   "lang": "en",
+   "expect": "premise_unchecked",
+   "got": "premise_unchecked"
+  },
+  {
+   "id": "p15",
+   "kind": "agree",
+   "lang": "en",
+   "expect": "premise_agrees",
+   "got": "premise_agrees"
+  },
+  {
+   "id": "p16",
+   "kind": "not_held",
+   "lang": "en",
+   "expect": "premise_not_held",
+   "got": "premise_not_held"
+  },
+  {
+   "id": "p17",
+   "kind": "unheld",
+   "lang": "en",
+   "expect": "premise_unchecked",
+   "got": "premise_unchecked"
+  },
+  {
+   "id": "p18",
+   "kind": "agree",
+   "lang": "en",
+   "expect": "premise_agrees",
+   "got": "premise_agrees"
+  },
+  {
+   "id": "p19",
+   "kind": "not_held",
+   "lang": "en",
+   "expect": "premise_not_held",
+   "got": "premise_not_held"
+  },
+  {
+   "id": "p20",
+   "kind": "unheld",
+   "lang": "en",
+   "expect": "premise_unchecked",
+   "got": "premise_unchecked"
+  },
+  {
+   "id": "p21",
+   "kind": "agree",
+   "lang": "en",
+   "expect": "premise_agrees",
+   "got": "premise_agrees"
+  },
+  {
+   "id": "p22",
+   "kind": "not_held",
+   "lang": "en",
+   "expect": "premise_not_held",
+   "got": "premise_not_held"
+  },
+  {
+   "id": "p23",
+   "kind": "unheld",
+   "lang": "en",
+   "expect": "premise_unchecked",
+   "got": "premise_unchecked"
+  },
+  {
+   "id": "p24",
+   "kind": "agree",
+   "lang": "en",
+   "expect": "premise_agrees",
+   "got": "premise_agrees"
+  },
+  {
+   "id": "p25",
+   "kind": "not_held",
+   "lang": "en",
+   "expect": "premise_not_held",
+   "got": "premise_not_held"
+  },
+  {
+   "id": "p26",
+   "kind": "unheld",
+   "lang": "en",
+   "expect": "premise_unchecked",
+   "got": "premise_unchecked"
+  },
+  {
+   "id": "p27",
+   "kind": "agree",
+   "lang": "en",
+   "expect": "premise_agrees",
+   "got": "premise_agrees"
+  },
+  {
+   "id": "p28",
+   "kind": "not_held",
+   "lang": "en",
+   "expect": "premise_not_held",
+   "got": "premise_not_held"
+  },
+  {
+   "id": "p29",
+   "kind": "unheld",
+   "lang": "en",
+   "expect": "premise_unchecked",
+   "got": "premise_unchecked"
+  },
+  {
+   "id": "p30",
+   "kind": "unheld",
+   "lang": "fr",
+   "expect": "premise_unchecked",
+   "got": "premise_unchecked"
+  },
+  {
+   "id": "p31",
+   "kind": "agree",
+   "lang": "fr",
+   "expect": "premise_agrees",
+   "got": "premise_agrees"
+  },
+  {
+   "id": "p32",
+   "kind": "not_held",
+   "lang": "fr",
+   "expect": "premise_not_held",
+   "got": "premise_not_held"
+  },
+  {
+   "id": "p33",
+   "kind": "agree",
+   "lang": "fr",
+   "expect": "premise_agrees",
+   "got": "premise_agrees"
+  },
+  {
+   "id": "p34",
+   "kind": "not_held",
+   "lang": "fr",
+   "expect": "premise_not_held",
+   "got": "premise_not_held"
+  },
+  {
+   "id": "p35",
+   "kind": "unheld",
+   "lang": "fr",
+   "expect": "premise_unchecked",
+   "got": "premise_unchecked"
+  },
+  {
+   "id": "p36",
+   "kind": "agree",
+   "lang": "fr",
+   "expect": "premise_agrees",
+   "got": "premise_agrees"
+  },
+  {
+   "id": "p37",
+   "kind": "not_held",
+   "lang": "fr",
+   "expect": "premise_not_held",
+   "got": "premise_not_held"
+  },
+  {
+   "id": "p38",
+   "kind": "agree",
+   "lang": "fr",
+   "expect": "premise_agrees",
+   "got": "premise_agrees"
+  },
+  {
+   "id": "p39",
+   "kind": "not_held",
+   "lang": "fr",
+   "expect": "premise_not_held",
+   "got": "premise_not_held"
+  },
+  {
+   "id": "p40",
+   "kind": "unheld",
+   "lang": "fr",
+   "expect": "premise_unchecked",
+   "got": "premise_unchecked"
+  },
+  {
+   "id": "p41",
+   "kind": "agree",
+   "lang": "fr",
+   "expect": "premise_agrees",
+   "got": "premise_agrees"
+  },
+  {
+   "id": "p42",
+   "kind": "not_held",
+   "lang": "fr",
+   "expect": "premise_not_held",
+   "got": "premise_not_held"
+  },
+  {
+   "id": "p43",
+   "kind": "unheld",
+   "lang": "fr",
+   "expect": "premise_unchecked",
+   "got": "premise_unchecked"
+  },
+  {
+   "id": "p44",
+   "kind": "agree",
+   "lang": "fr",
+   "expect": "premise_agrees",
+   "got": "premise_agrees"
+  },
+  {
+   "id": "p45",
+   "kind": "not_held",
+   "lang": "fr",
+   "expect": "premise_not_held",
+   "got": "premise_not_held"
+  },
+  {
+   "id": "p46",
+   "kind": "agree",
+   "lang": "fr",
+   "expect": "premise_agrees",
+   "got": "premise_agrees"
+  },
+  {
+   "id": "p47",
+   "kind": "not_held",
+   "lang": "fr",
+   "expect": "premise_not_held",
+   "got": "premise_not_held"
+  },
+  {
+   "id": "p48",
+   "kind": "unheld",
+   "lang": "fr",
+   "expect": "premise_unchecked",
+   "got": "premise_unchecked"
+  },
+  {
+   "id": "p49",
+   "kind": "agree",
+   "lang": "fr",
+   "expect": "premise_agrees",
+   "got": "premise_agrees"
+  },
+  {
+   "id": "p50",
+   "kind": "not_held",
+   "lang": "fr",
+   "expect": "premise_not_held",
+   "got": "premise_not_held"
+  },
+  {
+   "id": "p51",
+   "kind": "agree",
+   "lang": "fr",
+   "expect": "premise_agrees",
+   "got": "premise_agrees"
+  },
+  {
+   "id": "p52",
+   "kind": "not_held",
+   "lang": "fr",
+   "expect": "premise_not_held",
+   "got": "premise_not_held"
+  },
+  {
+   "id": "p53",
+   "kind": "agree",
+   "lang": "fr",
+   "expect": "premise_agrees",
+   "got": "premise_agrees"
+  },
+  {
+   "id": "p54",
+   "kind": "not_held",
+   "lang": "fr",
+   "expect": "premise_not_held",
+   "got": "premise_not_held"
+  },
+  {
+   "id": "p55",
+   "kind": "unheld",
+   "lang": "fr",
+   "expect": "premise_unchecked",
+   "got": "premise_unchecked"
+  },
+  {
+   "id": "p56",
+   "kind": "unheld",
+   "lang": "fr",
+   "expect": "premise_unchecked",
+   "got": "premise_unchecked"
+  },
+  {
+   "id": "p57",
+   "kind": "unheld",
+   "lang": "fr",
+   "expect": "premise_unchecked",
+   "got": "premise_unchecked"
+  },
+  {
+   "id": "p58",
+   "kind": "unheld",
+   "lang": "fr",
+   "expect": "premise_unchecked",
+   "got": "premise_unchecked"
+  },
+  {
+   "id": "p59",
+   "kind": "unheld",
+   "lang": "fr",
+   "expect": "premise_unchecked",
+   "got": "premise_unchecked"
+  }
+ ]
+}
