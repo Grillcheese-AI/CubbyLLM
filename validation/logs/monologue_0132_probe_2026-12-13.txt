@@ -1,0 +1,17 @@
+# order 0132 step 3: the talk seat (450M, talk_v3a) asked for a thought in three framings, greedy, 64 tokens, on the local card, 2026-12-13
+# framing | question | the seat's text | (sentences, said 'not sure') | decode ms (the first includes warm-up)
+# v1: facts about 'you' (were asked / are taking / the check said), question 'What were you asked, which way are you taking, and what did the check say?'
+# v2: the same about 'Cubby'; v3: ready lines and a first-person instruction as the question
+# the smoke run (2 of set A, 2 of 0104's conversations, the committed framing: facts about 'this turn', 'What are you thinking?'): 9 of 10 thoughts 'The facts don't say.', 1 'I'm sorry, but my records don't settle that premise about this turn. **Check:** the check certified no answer.'
+v1 | What is the capital of France? | The check said Paris. | (1, 0) 10102ms
+v1 | Who wrote the novel Emma? | The check is being taken by the check certified no answer. | (1, 0) 639ms
+v1 | hi there, how are you? | The check said: no check ran. | (1, 0) 433ms
+v1 | Quelle est la capitale de la F | The check said Paris. | (1, 0) 291ms
+v2 | What is the capital of France? | What I can confirm for you is this: Cubby's checked the thing's then said: Paris. | (1, 0) 936ms
+v2 | Who wrote the novel Emma? | I can tell you this: Cubby's checked the answer: The check certified no answer. | (1, 0) 985ms
+v2 | hi there, how are you? | I can tell you this: Cubby's check took a chat. | (1, 0) 712ms
+v2 | Quelle est la capitale de la F | Cubby's checked answer: Paris. | (1, 0) 429ms
+v3 | What is the capital of France? | The facts don't say. | (1, 0) 346ms
+v3 | Who wrote the novel Emma? | The check said Emma was written by someone else. | (1, 0) 522ms
+v3 | hi there, how are you? | I'm doing well, thanks for asking! | (1, 0) 489ms
+v3 | Quelle est la capitale de la F | The check said: Paris. | (1, 0) 338ms
