@@ -103,6 +103,15 @@ def test_a_refusal_carries_its_coded_reason_and_the_checks_that_ran():
     assert outcomes == ["cheez:Satisfied"] * 3 + ["cheez:Violated"]
 
 
+@pytest.mark.parametrize("reason, code", [("premise_not_held", "cubby:Conflict"),
+                                          ("premise_unchecked", "cubby:FactMissing")])
+def test_a_refused_premise_carries_an_existing_code(reason, code):            # order 0135 (Cowork, 2026-12-12)
+    r = dict(copy.deepcopy(REC), spoken=False, reason=reason, answer=None)
+    g, why = W.write(r, RUN)
+    ref, = _node(g, "cubby:Refusal")
+    assert why is None and ref["cubby:refusalReason"] == code and "cubby:conflictKind" not in ref
+
+
 def test_the_records_conform_to_cheezml_at_the_pin():
     rdflib, pyshacl = pytest.importorskip("rdflib"), pytest.importorskip("pyshacl")
     src = ROOT / "vendor" / "cheezml" / "src"

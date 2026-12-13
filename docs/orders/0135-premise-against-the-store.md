@@ -1,5 +1,5 @@
 # 0135 — A premise the store does not confirm is refused, with what the store holds
-status: review (Code B, 2026-12-12)
+status: done (Cowork, 2026-12-12: accepted; the refusal codes added by Code B, as asked) · review (Code B, 2026-12-12)
 written: 2026-12-12 by Cowork, on Code B's finding in 0120 · approved: 2026-12-12 by Nick ("Refuse and say why") · hypothesis: none (a check)
 
 ## Why
@@ -114,3 +114,7 @@ checks a stated premise; the other two cases were refused only because nothing w
   - The refusal codes for the two reasons: e.g. `cubby:Conflict` for `premise_not_held` and `cubby:FactMissing` for
     `premise_unchecked`, or new ones.
   - Whether an agreeing premise should hand the turn only its question (Found 1).
+- **After review (Code B, 2026-12-12, Cowork's ask):** `premise_not_held` -> `cubby:Conflict` and `premise_unchecked` ->
+  `cubby:FactMissing` in `records/refusals.CODE` (existing codes); pinned by
+  `tests/records/test_cheez_writer.py::test_a_refused_premise_carries_an_existing_code` (records and premise tests 48
+  passed). Found 1 is order 0137.

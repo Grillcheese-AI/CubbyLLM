@@ -23,7 +23,8 @@ CODE = {"no_plan": "cubby:NoPlan", "plan_does_not_cover_question": "cubby:NoPlan
         "vm_verify_failed": "cubby:NotCertified", "contested": "cubby:Conflict",
         "no_path": "cubby:WalkFailed", "no_events_for_date": "cubby:FactMissing",            # Cowork, 2026-11-19
         "time_mismatch": "cubby:NotCertified", "class_mismatch": "cubby:NotCertified",
-        "entity_unresolved": "cubby:NameNotFound"}                                        # Nick's yes, 2026-11-19
+        "entity_unresolved": "cubby:NameNotFound",                                        # Nick's yes, 2026-11-19
+        "premise_not_held": "cubby:Conflict", "premise_unchecked": "cubby:FactMissing"}   # order 0135 (Cowork, 2026-12-12)
 REPLIES = ("profile", "self")      # not refusals: replies of their own kind, counted apart until 0064's turn record
 FAILED_CHECK = {"time_mismatch": ("tense", "time rule", "snapshot time"), "class_mismatch": ("answer class",)}
 CONFLICT = {"contested": "cubby:ValueConflict"}
