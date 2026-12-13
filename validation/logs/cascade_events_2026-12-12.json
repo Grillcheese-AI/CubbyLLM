@@ -1,0 +1,44 @@
+{
+ "store_before": 4592,
+ "approved": "Nick, 2026-12-12: Yes, both.",
+ "gdelt_history": [
+  {
+   "files": 376680,
+   "rows": 562673695,
+   "kept": 18734437,
+   "seconds": 14816,
+   "status": {
+    "0": 1,
+    "200": 373651,
+    "404": 7468
+   }
+  },
+  {
+   "files": 1,
+   "rows": 966,
+   "kept": 14,
+   "seconds": 0,
+   "status": {
+    "200": 373652,
+    "404": 7468
+   }
+  }
+ ],
+ "history_kept": 19101755,
+ "counts_rows": 11212139,
+ "store_after": 4592,
+ "store_bytes": 1623953408,
+ "worlds": {
+  "reality:news-events:2025": 31,
+  "reality:news-events:2026": 4561
+ },
+ "precision": {
+  "city": 3209,
+  "country": 1172,
+  "region": 136,
+  "unknown": 75
+ },
+ "by_feed": {
+  "gdelt": 4592
+ }
+}
