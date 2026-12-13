@@ -2,10 +2,13 @@
 
 - the cochlea: ERB-spaced centres; the same waveform and seed give the same spikes; silence gives the spontaneous rates;
   fibres phase-lock to a low tone and not to a high one;
-- the nucleus: octopus cells fire once at each onset and not in a steady vowel; choppers follow the level;
+- the nucleus: octopus cells fire once at each onset and not in a steady vowel, and catch dense onsets from a dip;
+  choppers follow the level;
 - the sheet: calibrated on silence, both layers rest within 1% to 4%, none saturated; the STG bursts after a pause.
 """
 from __future__ import annotations
+
+import pathlib
 
 import numpy as np
 import pytest
@@ -83,6 +86,23 @@ def test_octopus_cells_fire_once_at_an_onset_and_not_in_a_steady_vowel():
         ts = np.flatnonzero(cell) / FS
         assert np.any(np.abs(ts - 0.3) <= 0.010)                  # the onset, within 10 ms
         assert np.sum((ts > 0.38) & (ts < 0.9)) == 0              # nothing while the vowel holds
+
+
+def test_octopus_cells_catch_speechs_dense_onsets():
+    """Step 1's redo: syllables 0.28 s apart, each rising from a dip 12 dB down (not from silence). Every onset the
+    line's own finder marks gets an octopus spike within 10 ms (the cells set on onsets from silence caught 42.9% of
+    speech's), and a cell fires about once a transient."""
+    import sys
+    sys.path.insert(0, str(pathlib.Path(__file__).resolve().parents[2] / "validation"))
+    import exp_0131_measures as M
+    syl, dip = _vowel(0.2), 0.25 * _vowel(0.08, f0=110.0)
+    x = np.concatenate([_gap(0.2)] + [np.concatenate([dip, syl]) for _ in range(5)])
+    oc = Nu.nucleus(C.Cochlea()(x))["octopus"]
+    ts = np.concatenate([np.flatnonzero(cell) / FS for cell in oc])
+    onsets = M.onsets(x)
+    assert len(onsets) == 6                                        # from silence, then the five rises from a dip
+    assert all(np.any(np.abs(ts - o) <= 0.010) for o in onsets)
+    assert len(ts) <= 3 * 2 * len(onsets)                          # three cells, about once each a transient
 
 
 def test_choppers_follow_the_level():

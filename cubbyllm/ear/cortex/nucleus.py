@@ -4,18 +4,26 @@ All three run on the nerve's samples (16 kHz) and are deterministic given the ne
 - **Bushy cells** (one a channel; the endbulb): the channel's fibres' spikes into a fast membrane (0.5 ms, after the
   low-threshold potassium current), firing when about two spikes coincide (threshold 1.5 spikes), with a 0.7 ms
   refractory period. Primary-like and precisely timed: they keep the fibres' phase locking.
-- **Octopus cells** (``OCTOPUS`` of them, broadband): each pools the fibres of a wide span of channels (the whole, its
-  lower three quarters and its upper three quarters), so it needs synchrony across many channels. The pooled spikes give a fast rate (2 ms) and a
-  slow one (20 ms), both starting at the pool's spontaneous rate; the cell fires when the fast rate exceeds ``RISE``
-  times the slow one. After a spike its threshold rises by ``JUMP`` and relaxes over 100 ms, with a 5 ms refractory
-  period, so it fires once at a transient and not at each glottal pulse.
+- **Octopus cells** (``OCTOPUS`` of them, broadband): each pools every fibre of a wide span of channels (the whole,
+  its lower three quarters and its upper three quarters), so it needs synchrony across many channels. A rise detector
+  (step 1's redo, for speech's dense onsets): the pooled rate over ``FAST_MS`` (5 ms), starting at the pool's
+  spontaneous rate, against the same rate ``LAG_MS`` (15 ms) earlier plus a floor of ``FLOOR`` (10) spikes a second
+  a fibre. The cell fires when the ratio reaches ``RISE`` (1.12): the nerve compresses, so a 6 dB rise in the sound is
+  a small rise in spikes. After a spike its threshold rises by ``JUMP`` (2) and relaxes over ``ADAPT_MS`` (10 ms),
+  with a 5 ms refractory period: about one spike a transient, and the next syllable's onset, about 0.3 s on, finds it
+  ready.
+  - Step 1's cells (fast 2 ms against slow 20 ms, rise 1.5, a 100 ms adaptation) were set on onsets from silence and
+    caught 42.9% of speech's onsets (that read stands). This design was chosen on ElevenLabs' readings, development
+    material from 2026-12-12 (``validation/exp_0131_octopus_dev.py``): the most onsets with steady vowels at no more
+    than 5 spikes a second (half the line) and at most 1.25 spikes an onset. Pooling only the low- and
+    mid-spontaneous fibres caught fewer.
 - **Choppers (T-stellate, one a channel):** narrowband. The channel's spikes above its spontaneous mean, minus
   ``SIDE`` times the same over the channels 2 to 4 away on each side (the inhibitory sidebands that sharpen spectral
   peaks), into a leaky integrator (5 ms, floored at 0) that fires at 1 and resets, with a 1 ms refractory period:
   regular firing whose rate follows the level.
 
-The parameters were set on synthetic sounds (a vowel at 120 Hz and one at 200 Hz, a noise burst, a tone burst, silence)
-before any reading of the pangram was run through them (``validation/exp_0131_hearing.py --synthetic``).
+The bushy and chopper parameters were set on synthetic sounds (a vowel at 120 Hz and one at 200 Hz, a noise burst, a
+tone burst, silence) before any reading of the pangram was run through them; the octopus cells' as above.
 
 Wired: STANDALONE (``cubbyllm.ear.cortex``).
 """
@@ -27,7 +35,8 @@ from .cochlea import CLASSES, FIBRES, FS
 
 __wiring__ = "STANDALONE"
 
-RISE, JUMP, ADAPT_MS = 1.5, 1.0, 100.0
+RISE, JUMP, ADAPT_MS = 1.12, 2.0, 10.0
+FAST_MS, LAG_MS, FLOOR = 5.0, 15.0, 10.0
 SIDE = 0.5
 OCTOPUS = ((0.0, 1.0), (0.0, 0.75), (0.25, 1.0))    # the channel span each octopus cell pools (fractions)
 
@@ -72,13 +81,18 @@ def bushy(counts: np.ndarray, fs: int = FS, tau_ms: float = 0.5, threshold: floa
 
 
 def octopus(counts: np.ndarray, fs: int = FS, rise: float = RISE, jump: float = JUMP, adapt_ms: float = ADAPT_MS,
-            fast_ms: float = 2.0, slow_ms: float = 20.0, refractory_ms: float = 5.0, spans=OCTOPUS) -> np.ndarray:
+            fast_ms: float = FAST_MS, lag_ms: float = LAG_MS, floor: float = FLOOR, refractory_ms: float = 5.0,
+            spans=OCTOPUS) -> np.ndarray:
     """(channels, samples) -> (cells, samples) uint8 octopus spikes."""
     n = counts.shape[0]
     cut = [(int(a * n), max(int(a * n) + 1, int(b * n))) for a, b in spans]
-    pool = np.stack([counts[a:b].sum(0) for a, b in cut])
+    pool = np.stack([counts[a:b].sum(0) for a, b in cut]).astype(np.float64)
     rest = np.array([[(b - a) * spont_rate() / fs] for a, b in cut])
-    ratio = _smooth(pool, fast_ms, fs, rest) / np.maximum(_smooth(pool, slow_ms, fs, rest), 1e-6)
+    least = np.array([[(b - a) * sum(FIBRES) * floor / fs] for a, b in cut])
+    fast = _smooth(pool, fast_ms, fs, rest)
+    lag = int(lag_ms * fs / 1000.0)
+    before = np.concatenate([np.repeat(rest, lag, 1), fast[:, :-lag]], 1)
+    ratio = (fast / (before + least)).astype(np.float32)
     d = np.exp(-1000.0 / (adapt_ms * fs))
     ref = refractory_ms * fs / 1000.0
     extra = np.zeros(len(spans))
@@ -128,4 +142,4 @@ def nucleus(nerve: dict) -> dict:
     return {"counts": counts, "bushy": bushy(counts), "octopus": octopus(counts), "chopper": chopper(counts)}
 
 
-__all__ = ["OCTOPUS", "bushy", "chopper", "nucleus", "octopus", "per_channel", "sidebands", "spont_rate"]
+__all__ = ["ADAPT_MS", "FAST_MS", "FLOOR", "JUMP", "LAG_MS", "OCTOPUS", "RISE", "bushy", "chopper", "nucleus", "octopus", "per_channel", "sidebands", "spont_rate"]
