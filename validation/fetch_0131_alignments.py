@@ -71,11 +71,21 @@ def words_of(chars: list[str], start: list[float]) -> list[float]:
     return out
 
 
-def match(items: list[dict], reading: dict) -> tuple[dict | None, float]:
-    """The item whose words start closest to the reading's (median absolute difference, seconds)."""
+def said(it: dict) -> str:
+    """An item's text: its own, else its alignment's characters (a Flow's items list with no text)."""
+    al = (it.get("alignments") or {}).get("alignment") or {}
+    return " ".join((it.get("text") or "".join(al.get("characters") or [])).split())
+
+
+def match(items: list[dict], reading: dict, used: set) -> tuple[dict | None, float]:
+    """The unused item saying the reading's text whose words start closest to the reading's (median absolute
+    difference, seconds)."""
     want = [w["start"] for w in reading["words"]]
+    text = " ".join(reading["text"].split())
     best, gap = None, float("inf")
     for it in items:
+        if it["history_item_id"] in used or said(it) != text:
+            continue
         al = (it.get("alignments") or {}).get("alignment") or {}
         got = words_of(al.get("characters") or [], al.get("character_start_times_seconds") or [])
         if len(got) != len(want):
@@ -88,22 +98,22 @@ def match(items: list[dict], reading: dict) -> tuple[dict | None, float]:
 
 def elevenlabs(store: pathlib.Path, key: str) -> list[dict]:
     man = json.loads((store / "manifest_elevenlabs.json").read_text(encoding="utf-8"))
-    report, cache = [], {}
+    report, cache, used = [], {}, set()
     for r in man["readings"]:
         vid = r["voice_id"]
-        if vid not in cache:
+        if vid not in cache:                             # a Flow's items list with no text: each item's own detail decides
             q = urllib.parse.urlencode({"voice_id": vid, "page_size": 100})
-            listed = _call(key, f"/history?{q}").get("history", [])
-            cache[vid] = [_call(key, f"/history/{h['history_item_id']}") for h in listed if h.get("text") in
-                          {x["text"] for x in man["readings"] if x["voice_id"] == vid}]
-        it, gap = match(cache[vid], r)
+            cache[vid] = [_call(key, f"/history/{h['history_item_id']}") for h in _call(key, f"/history?{q}").get("history", [])]
+        it, gap = match(cache[vid], r, used)
         out = store / (r["file"] + ".chars.json")
         if it is None:
-            report.append({"file": r["file"], "found": False, "items_with_text": len(cache[vid])})
+            report.append({"file": r["file"], "found": False, "items_for_the_voice": len(cache[vid]),
+                           "saying_its_text": sum(said(i) == " ".join(r["text"].split()) for i in cache[vid])})
             continue
+        used.add(it["history_item_id"])
         al = it["alignments"]["alignment"]
         out.write_text(json.dumps({"source": "elevenlabs history alignment", "history_item_id": it["history_item_id"],
-                                   "text": it.get("text"), "characters": al["characters"],
+                                   "text": said(it), "characters": al["characters"],
                                    "start": al["character_start_times_seconds"],
                                    "end": al["character_end_times_seconds"],
                                    "word_start_gap_s": round(gap, 4)}, indent=0), encoding="utf-8")
