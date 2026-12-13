@@ -136,15 +136,20 @@ class ReasoningCortex:
             # Flat facts here would let the emitter ground something irrelevant.
             trace("no_walk", reason="retrieval below threshold; flat fallback disabled")
         prompt = question + "\nFacts:\n" + "\n".join(f"- {f}" for f in facts) if facts else question
-        gen = self.emitter.emit(prompt, context="programs", max_new_tokens=450, system=EMITTER_SYSTEM,
-                                prefix=PROGRAM_PREFIX)
+        from cubbyllm.reasoning.slots import SlotRefused
+        refused = None
+        try:
+            gen = self.emitter.emit(prompt, context="programs", max_new_tokens=450, system=EMITTER_SYSTEM,
+                                    prefix=PROGRAM_PREFIX)
+        except SlotRefused as e:                         # the slot check refused the program (an unknown slot or a copied
+            gen, refused = "", f"slot refused: {e}"      # literal): a refusal, as SlotEmitter says, never a crashed turn
         raw = gen
         cleaned = _clean(gen)
         program = shim_isolver(cleaned) if cleaned else ""
-        trace("emit", chars=len(program), ok=bool(program))
+        trace("emit", chars=len(program), ok=bool(program), **({"refused": refused} if refused else {}))
         from cubbyllm.bridges import cubelang_client as cc
         if not program:
-            vm_answer, vm_error = None, "no program emitted"
+            vm_answer, vm_error = None, refused or "no program emitted"
         else:
             try:
                 out = cc.run_program_proto(program, fn=answer_fn(program), exe=self.exe)
