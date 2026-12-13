@@ -1,5 +1,5 @@
 # 0134 — Anticipation: the router sees an event that may cascade, and Cubby gets ready before it does
-status: in progress (Code C, 2026-12-12: Nick's yes to both downloads, "Yes, both." (GDELT 2.0 export 2015-02-18 to 2025-12-31, streamed, about 1-3 GB kept; UCDP GED 26.1 with the 2026 candidates); the seed rules' format yes (Cowork), not 0015's registry); taker: Code C (a third Claude Code session, on Nick's "maybe we need one more agent"), step 1 first; step 2 waits for 0130's step 2 (the stress axes and the danger map it reacts through)
+status: review (Code C, 2026-12-13: step 1's gate measured on GDELT 2015-2025: KILL, pooled Brier skill -0.027; no learned link acts; step 2 runs on seed rules only, none written yet. Before: 2026-12-12, Nick's yes to both downloads, "Yes, both." (GDELT 2.0 export 2015-02-18 to 2025-12-31, streamed, about 1-3 GB kept; UCDP GED 26.1 with the 2026 candidates); the seed rules' format yes (Cowork), not 0015's registry); taker: Code C (a third Claude Code session, on Nick's "maybe we need one more agent"), step 1 first; step 2 waits for 0130's step 2 (the stress axes and the danger map it reacts through)
 written: 2026-12-11 by Cowork · hypothesis: H-P9 (new) · follows: 0024 (the news archive), 0025 (world watch), 0026 (forecasts and the tree), 0093 (the web, told as reported), 0130 (the stress axes and the danger map), MoWM (one world per era, topic or domain)
 
 ## Why
@@ -144,6 +144,72 @@ event arrives.
 
 ## Report
 <!-- the taker fills this in, one block a step, then sets status: review -->
+**Step 1, the gate (Code C, 2026-12-13): measured. KILL: pooled Brier skill -0.027; no learned link acts.**
+- **Commits:** `9399205` (in progress again on Nick's yes; the compact history), `b42220b` (the history's place
+  names), `743418d` (the seed rules' reader; the record's search cache fixed), `bb9face` (mining and the record at
+  GDELT's scale), `297fd55` (the record's caps), `7c7f818` (the gate's script for a run of hours), `ebf356b` (the
+  fetch's log; the kill line applied by the script; the burst check), and the commit carrying this report (the gate's
+  log, the burst check's log).
+- **Files:** new `cubbyllm/cascades/history.py` (GDELT's history as one compact row an event, 85-94 bytes, and the
+  daily counts of every row), `happening.py` (the merged happening and the merge rule), `seed_rules.py` (the reader,
+  format agreed 2026-12-12); `frame.py` rewritten columnar (numpy columns, three lazy indexes, the merge in SQL);
+  `store.py`, `mine.py`, `record.py` changed for the scale. `validation/builders/build_cascade_events.py` (resumable,
+  a pass a night), `validation/exp_cascades_0134.py` (`--learned`, `--log`, `--apply-verdict`; the kill line applied),
+  new `validation/cascades_burst_check_0134.py`. Tests: `tests/cascades/` (new `test_history.py`,
+  `test_seed_rules.py`, `test_frame.py`).
+- **The data** (Nick's yes, 2026-12-12, "Yes, both."): GDELT 2.0 `export`, 2015-02-18 to 2025-12-31, fetched
+  2026-12-12 19:43-23:55: 381,120 file stamps (373,652 read, 7,468 GDELT does not have, 0 failed), 571M rows read,
+  **19.1M events with 2+ sources kept, 1.62 GB** (`validation/logs/cascade_events_2026-12-12.json`). The rows' full
+  JSON records would have kept ~40 GB; a compact row keeps what mining and the record read, and names the file and
+  row for the rest. UCDP's server did not answer (three tries, 2026-12-12); UCDP is not in this run.
+- **Measured** (`validation/logs/exp_cascades_0134_2026-12-13.json`): learned on what was reported before 2024
+  (from 2015-02-18): **16,721 links** (2,596 A patterns in 221 countries; lag 7 d: 13,038, 30 d: 3,683). Read on
+  2024-2025 by report time: 2,553,983 firings, 1,484,450 scored (the caps below), B followed in 0.438 of them.
+  - **The gate (H-P9): not met. The kill line: met.** Pooled Brier skill **-0.0266** (BS 0.1925 against the base
+    rate's 0.1875): the links forecast B at 0.539 on average, the base rate 0.398. Per B kind (all 20 with 20+
+    firings): 17 below 0, 13 (threaten) +0.035, 18 (assault) +0.033, **20 (mass violence) +0.145**, the only one past
+    0.05. By the order's kill line no learned link acts: the script sets `acts` false for every learned link and
+    keeps what each would have done alone (`acts_alone`: 2,183 links pass alone).
+  - *Off, place and time, no look-ahead:* as in the 2026-12-11 block; the new tests pin the SQL merge equal to the
+    Python merge, and no look-ahead with the caps on (`test_frame.py`).
+- **Why it fails** (read on the training years only, after the verdict; nothing below was tuned on 2024-2025):
+  1. **The links are mostly news bursts** (`validation/logs/cascades_burst_check_0134_2026-12-13.json`): for each
+     link, B's rate after A against B's rate after *any* happening in the same country. Medians: after A 0.45, after
+     anything 0.385, base rate 0.25. For 70.5% of the links, "something was reported here" explains at least half
+     of the gap over the base rate; 2,481 (15%) keep a gap over "anything" by mining's own rules (gap >= 0.05,
+     z >= 3.5). The check reads the links again as mining did for 16,709 of 16,721 (to 4 decimals). Mining's base
+     rate (B in the weeks before A) does not hold bursts constant; the "any happening" rate does.
+  2. **GDELT's coverage halved over the decade.** Kept events a year by report time: 2.33-2.39M in 2015-2018,
+     2.01M in 2019, 1.59M in 2020, 1.02-1.39M in 2021-2025 (all rows: 59-73M, then 37-47M). A link forecasts its
+     rate over all its history; the base rate reads the weeks just before A, so it follows the thinner years and the
+     links do not: they over-forecast (0.539 against 0.438 seen).
+  3. **The links are where coverage is middling:** Gaza 345, Belarus 333, Tunisia 329, Niger 322, Burma 310 (FIPS
+     GZ, BO, TS, NG, BM); the United States 3, the United Kingdom 3, China 0. Where every kind is reported every
+     week, nothing beats the base rate, so the links come from countries whose coverage moves most.
+- **Decided on the way:** the record's caps, set 2026-12-12 before any held-out score was read, as a compute budget
+  (the whole run: 3.7 h on at most six threads): 500 A happenings a forecast's history and 50 firings a
+  month a link, picked by a hash of each happening's id (never by what comes later). `fired` counts every firing.
+- **Not verified here:** UCDP (down); the seed rules (none written yet: Nick's file; the reader is tested on the
+  agreed example); step 2 (opens with seed rules only, each on its own record, once there are some).
+- **Found on the way:**
+  1. The record's search cache was keyed by the link's id: two links sharing an id (a seed rule and a learned link,
+     or two seed rules) shared answers, and a null seed rule "acted". Now keyed by what a search reads (a test).
+  2. Merging a happening's reports kept the largest source count, which a later report could raise: a look-ahead.
+     The earliest report's count, id and place now win; hosts are the union.
+  3. My slip: a trial on the synthetic store wrote over the gate run's dated log (2026-12-13 03:40). The per-link
+     records were intact in `links.jsonl` (the pooled table rebuilds exactly from them); the scoring ran again
+     from the same learned links (deterministic) and wrote the log committed here. Trials now take `--log`.
+- **Questions:**
+  1. Is a step 1b worth pre-registering? Mining against "any happening in the same country" (the burst check's rate,
+     training years only) keeps 2,481 links; and the base rate could follow coverage. But 2024-2025 have been read
+     once: reading them again for a new filter is a second look. A fair read needs months no run has seen (GDELT
+     2026, not fetched: Nick's yes), or the kill stands and step 2 runs on seed rules only.
+  2. Mass violence (CAMEO 20) alone passes (+0.145 on 67k scored firings). The order pools all kinds and the pooled
+     read kills; a per-kind gate was not pre-registered, so it does not act here. Should one be, for a fresh read?
+  3. UCDP: retry today; if it still does not answer, step 1 closes without it (Cowork's note, 2026-12-12).
+- **Questions answered (from the 2026-12-11 block):** 1, the seed rules' format: yes (Cowork, 2026-12-12). 2, the
+  downloads: "Yes, both." (Nick, 2026-12-12). 3, 0015's registry: not in step 1.
+
 **Step 1 (Code C, 2026-12-11): built and tested; the gate waits on the downloads, the seed rules on their format.**
 - **Commits:** `b432757` (in progress), `2387860` (the event record, readers, store, record), `c0b3950` (learned
   links, block codes), and the commit carrying this report (the builder, the place-and-time check, the gate's
