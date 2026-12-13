@@ -88,6 +88,13 @@ These are models after the biology, named as such. Some of the notes' finer clai
   - **The redo's material:** ElevenLabs' readings are development material, used to set the redesign. Phones are
     placed by ElevenLabs' character timestamps (no forced aligner, nothing downloaded). Nick's own readings are the
     held set: read once, after everything is frozen.
+  - **Nick's readings' labels** (Nick, 2026-12-12, "ElevenLabs aligns mine"): ElevenLabs' forced alignment of his
+    audio to the pangram's text places the phones there (the "no forced aligner" above is for ElevenLabs' own
+    readings). Fetched and frozen before anything reads Nick's audio through the cochlea; checked only for covering
+    the sentence's 23 words, never against spikes (`validation/fetch_0131_alignments.py --nick`).
+  - **Phones in a word** are placed by their letters: a fixed map of the 23 words' spellings to the fixture's 72
+    phones (`LETTERS` in `validation/exp_0131_measures.py`, written before any decoding), each phone spanning its
+    letters' times.
 - **Phrase onset (STG):** a population burst at "That" and at "Look" (after the pause) in every reading.
 - **Decoding:** the manner of each phone (vowel, stop, fricative, affricate, nasal, approximant) is read from the
   STG's spike counts, holding out one speaker at a time, with at least 50% right (chance is about a sixth).

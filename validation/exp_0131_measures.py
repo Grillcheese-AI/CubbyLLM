@@ -151,6 +151,65 @@ def phones(words: list[dict], fixture: list[dict], manner: dict) -> list[dict]:
 
 VOICELESS = {"P", "T", "K", "F", "TH", "S", "SH", "HH", "CH"}
 
+# Step 1's redo: each of the pangram's phones (the fixture's, in order) as a span of its word's letters, trailing
+# punctuation dropped ("he's" keeps its apostrophe). Fixed by hand from the spelling before any decoding; a fractional
+# end splits a letter's time (x = K S).
+LETTERS = {
+    "That": [(0, 2), (2, 3), (3, 4)], "quick": [(0, 1), (1, 2), (2, 3), (3, 5)], "beige": [(0, 1), (1, 3), (3, 5)],
+    "fox": [(0, 1), (1, 2), (2, 2.5), (2.5, 3)], "jumped": [(0, 1), (1, 2), (2, 3), (3, 4), (4, 6)],
+    "in": [(0, 1), (1, 2)], "the": [(0, 2), (2, 3)], "air": [(0, 2), (2, 3)], "over": [(0, 1), (1, 2), (2, 4)],
+    "each": [(0, 2), (2, 4)], "thin": [(0, 2), (2, 3), (3, 4)], "dog": [(0, 1), (1, 2), (2, 3)],
+    "Look": [(0, 1), (1, 3), (3, 4)], "out": [(0, 2), (2, 3)], "I": [(0, 1)], "shout": [(0, 2), (2, 4), (4, 5)],
+    "for": [(0, 1), (1, 2), (2, 3)], "he's": [(0, 1), (1, 2), (2, 4)], "foiled": [(0, 1), (1, 3), (3, 4), (4, 6)],
+    "you": [(0, 1), (1, 3)], "again": [(0, 1), (1, 2), (2, 4), (4, 5)],
+    "creating": [(0, 1), (1, 2), (2, 3), (3, 4), (4, 5), (5, 6), (6, 8)], "chaos": [(0, 2), (2, 3), (3, 4), (4, 5)]}
+
+
+def word_chars(chars: list[str], start: list[float], end: list[float]) -> list[list[tuple[float, float]]]:
+    """An alignment's characters -> each word's letters' (start, end), trailing punctuation dropped."""
+    words, cur = [], []
+    for c, a, b in zip(chars, start, end):
+        if c.isspace():
+            if cur:
+                words.append(cur)
+            cur = []
+        else:
+            cur.append((c, float(a), float(b)))
+    if cur:
+        words.append(cur)
+    out = []
+    for w in words:
+        while w and w[-1][0] in ".,;:!?":
+            w = w[:-1]
+        out.append([(a, b) for _, a, b in w])
+    return out
+
+
+def _at(times: list[tuple[float, float]], x: float, edge: str) -> float:
+    i = int(x)
+    if x == i:
+        return times[i][0] if edge == "start" else times[i - 1][1]
+    a, b = times[i]
+    return a + (x - i) * (b - a)
+
+
+def phones_by_chars(alignment: dict, fixture: list[dict], manner: dict) -> list[dict]:
+    """ElevenLabs' character times (``<file>.chars.json``) and the fixture's phones -> each phone's span, placed by
+    its letters (``LETTERS``)."""
+    words = word_chars(alignment["characters"], alignment["start"], alignment["end"])
+    if len(words) != len(fixture):
+        raise ValueError(f"the alignment has {len(words)} words, the fixture {len(fixture)}")
+    out = []
+    for times, fx in zip(words, fixture):
+        spans = LETTERS[fx["word"]]
+        if len(spans) != len(fx["phones"]) or spans[-1][1] != len(times):
+            raise ValueError(f"the letters of {fx['word']!r} do not match the fixture or the alignment")
+        for (a, b), p in zip(spans, fx["phones"]):
+            base = "".join(ch for ch in p if not ch.isdigit())
+            out.append({"word": fx["word"], "phone": p, "manner": manner[base], "voiced": base not in VOICELESS,
+                        "start": _at(times, a, "start"), "end": _at(times, b, "end")})
+    return out
+
 
 def synthetic(fs: int = FS) -> tuple[np.ndarray, list[float], list[tuple[float, float]]]:
     """The sounds the nucleus's parameters were set on: silence, a vowel at 120 Hz, a noise burst, a 500 Hz tone, a
