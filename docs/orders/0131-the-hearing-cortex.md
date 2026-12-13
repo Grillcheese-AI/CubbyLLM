@@ -1,5 +1,5 @@
 # 0131 — Cubby's hearing cortex: a cochlea, the brainstem's cells and a cortex sheet, tested on Nick's pangram; then hearing itself speak
-status: in progress, step 1's redo (Code B, 2026-12-12; Nick: "Redo with the redesign"): the development read meets every line but the decoding; in progress again, the decoding protocol reworked on the development material (Nick, 2026-12-12); nothing frozen, Nick's readings not read · step 1 read (Code B, 2026-12-11): kill reached on three lines, the read stands · approved (Nick, 2026-12-10: the test sentence; "Both arms" for the front end; "Both" for the audio; his two notes on the auditory pathway and on hearing against speaking); taker: Code B after 0130 step 3 (before 0129 unless Nick says otherwise); the audio by Cowork
+status: blocked, step 1's redo (Code B, 2026-12-12; Nick: "Redo with the redesign"): the development read meets every line but the decoding; the decoding protocol reworked on the development material (Nick, 2026-12-12) and frozen: the manner reaches 50% through A1, the STG reads 44.8%; Nick's readings not read; waits for Nick's call (the STG, or the held read) · step 1 read (Code B, 2026-12-11): kill reached on three lines, the read stands · approved (Nick, 2026-12-10: the test sentence; "Both arms" for the front end; "Both" for the audio; his two notes on the auditory pathway and on hearing against speaking); taker: Code B after 0130 step 3 (before 0129 unless Nick says otherwise); the audio by Cowork
 written: 2026-12-10 by Cowork · approved: 2026-12-10 by Nick · hypothesis: H-S18 (step 1), H-S19 (step 2), new · follows: 0097 (the ear as sound, planned), 0098 (timed words), 0110 and 0114 (the SNN on the card)
 
 ## Why
@@ -285,3 +285,17 @@ On ElevenLabs' 14 readings (7 voices, development material). Nick's readings are
     tie). Each stage is then reported under it, beside step 1's protocol.
   - **The line is unchanged:** manner from the STG >= 50%. On the held read, it is fitted on the 7 ElevenLabs voices
     and tested on Nick's readings.
+- **The decoding protocol, reworked** (`exp_0131_decode_dev.py`;
+  [log](../../validation/logs/hearing_0131_decode_dev_2026-12-12.json); the grid and the pick as written above, before the run):
+  - **The pick:** one mean over the span, 50 ms of context on each side, the log duration, C = 0.01: **STG 44.8%**
+    (by voice 39.6% to 50.7%). The grid's 18 STG readings run from 29.0% to 44.8%. Context is what counts: every
+    protocol without it reads 29% to 34%, every one with it 38% to 45%. Three parts over one adds nothing.
+  - **Each stage under the pick** (under step 1's protocol): the filterbank 52.1% (45.1%), the nerve 55.4% (41.1%),
+    bushy 54.5% (38.7%), chopper 53.9% (39.4%), octopus 40.2% (38.5%), A1 50.2% (38.1%), STG 44.8% (28.9%); the
+    majority class 38.9%. Step 1's protocol here gives the STG 28.9%, the read's own 28.8%, so the two scripts agree.
+  - **What it says:** under the reworked protocol the manner reaches 50% through the nerve, the nucleus and A1. **The
+    STG is now where it is lost** (A1 50.2%, STG 44.8%). The decoding line is not met on the development material.
+  - **The pick is frozen** for the held read as written. The grid's best sits at its edge (C = 0.01, the smallest
+    tried). A smaller C was not tried: choosing it now would be a choice made after seeing the result.
+  - **Not done:** Nick's readings are still not read. What next is Nick's call: rework the STG on this development
+    material, or read the held set with the decoding line expected to miss.

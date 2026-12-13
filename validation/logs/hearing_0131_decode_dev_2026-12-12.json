@@ -1,0 +1,159 @@
+{
+ "order": "0131",
+ "step": "1, redo: the decoding protocol (development material)",
+ "phones": 1008,
+ "voices": [
+  "aanya_in_f",
+  "alice_uk_f",
+  "bella_us_f",
+  "charlie_au_m",
+  "george_uk_m",
+  "paul_fr_m",
+  "roger_us_m"
+ ],
+ "grid_on_stg": [
+  {
+   "parts": 1,
+   "context_ms": 0,
+   "C": 0.01,
+   "stg": 0.3343
+  },
+  {
+   "parts": 1,
+   "context_ms": 0,
+   "C": 0.1,
+   "stg": 0.2897
+  },
+  {
+   "parts": 1,
+   "context_ms": 0,
+   "C": 1.0,
+   "stg": 0.3046
+  },
+  {
+   "parts": 1,
+   "context_ms": 50,
+   "C": 0.01,
+   "stg": 0.4484
+  },
+  {
+   "parts": 1,
+   "context_ms": 50,
+   "C": 0.1,
+   "stg": 0.4206
+  },
+  {
+   "parts": 1,
+   "context_ms": 50,
+   "C": 1.0,
+   "stg": 0.4048
+  },
+  {
+   "parts": 1,
+   "context_ms": 100,
+   "C": 0.01,
+   "stg": 0.4286
+  },
+  {
+   "parts": 1,
+   "context_ms": 100,
+   "C": 0.1,
+   "stg": 0.3899
+  },
+  {
+   "parts": 1,
+   "context_ms": 100,
+   "C": 1.0,
+   "stg": 0.3839
+  },
+  {
+   "parts": 3,
+   "context_ms": 0,
+   "C": 0.01,
+   "stg": 0.3403
+  },
+  {
+   "parts": 3,
+   "context_ms": 0,
+   "C": 0.1,
+   "stg": 0.3294
+  },
+  {
+   "parts": 3,
+   "context_ms": 0,
+   "C": 1.0,
+   "stg": 0.3135
+  },
+  {
+   "parts": 3,
+   "context_ms": 50,
+   "C": 0.01,
+   "stg": 0.4464
+  },
+  {
+   "parts": 3,
+   "context_ms": 50,
+   "C": 0.1,
+   "stg": 0.4286
+  },
+  {
+   "parts": 3,
+   "context_ms": 50,
+   "C": 1.0,
+   "stg": 0.4117
+  },
+  {
+   "parts": 3,
+   "context_ms": 100,
+   "C": 0.01,
+   "stg": 0.4286
+  },
+  {
+   "parts": 3,
+   "context_ms": 100,
+   "C": 0.1,
+   "stg": 0.3948
+  },
+  {
+   "parts": 3,
+   "context_ms": 100,
+   "C": 1.0,
+   "stg": 0.3909
+  }
+ ],
+ "pick": {
+  "parts": 1,
+  "context_ms": 50,
+  "C": 0.01
+ },
+ "under_the_pick": {
+  "fb": 0.5208,
+  "nerve": 0.5536,
+  "bushy": 0.5446,
+  "chopper": 0.5387,
+  "octopus": 0.4018,
+  "a1": 0.502,
+  "stg": 0.4484
+ },
+ "stg_by_voice_under_the_pick": {
+  "aanya_in_f": 0.4375,
+  "alice_uk_f": 0.4653,
+  "bella_us_f": 0.4444,
+  "charlie_au_m": 0.4306,
+  "george_uk_m": 0.3958,
+  "paul_fr_m": 0.5069,
+  "roger_us_m": 0.4583
+ },
+ "under_step1_protocol": {
+  "fb": 0.4514,
+  "nerve": 0.4107,
+  "bushy": 0.3869,
+  "chopper": 0.3938,
+  "octopus": 0.3849,
+  "a1": 0.381,
+  "stg": 0.2887
+ },
+ "majority": 0.3889,
+ "chance": 0.1667,
+ "line_on_development": false
+}
