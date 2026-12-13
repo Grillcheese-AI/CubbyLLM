@@ -1,0 +1,517 @@
+{
+ "what": "order 0101's read (validation/system_eval/read_0101.py) of arm C on the fixed sample: then = 2026-11-10's flags, now = today's served flags; the whole store (its cold tier restored at 19:04; the first pass, without it, is kept off the repo and replaced here); reads: validation/logs/system_read_0101_reads_2026-12-12.jsonl",
+ "regression": {
+  "simpleqa": {
+   "n": 400,
+   "same": 399,
+   "differ": 1,
+   "rows": [
+    {
+     "id": "simpleqa:1682",
+     "question": "In which year did Albertina Sisulu retire from politics?",
+     "diff": {
+      "refusal": [
+       "relation_missing",
+       "fact_missing"
+      ]
+     },
+     "reason": [
+      "ambiguous_relation",
+      "retrieval_exhausted"
+     ],
+     "lead": "same prompt and plan"
+    }
+   ]
+  },
+  "nq": {
+   "n": 400,
+   "same": 399,
+   "differ": 1,
+   "rows": [
+    {
+     "id": "nq:1211",
+     "question": "where is beijing located on the world map",
+     "diff": {
+      "refusal": [
+       "no_plan",
+       "name_unresolved"
+      ]
+     },
+     "reason": [
+      "plan_does_not_cover_question",
+      "entity_unresolved"
+     ],
+     "lead": "prompt"
+    }
+   ]
+  },
+  "webq": {
+   "n": 400,
+   "same": 391,
+   "differ": 9,
+   "rows": [
+    {
+     "id": "webq:6",
+     "question": "where is jamarcus russell from?",
+     "diff": {
+      "refusal": [
+       "name_unresolved",
+       "relation_missing"
+      ]
+     },
+     "reason": [
+      "entity_unresolved",
+      "unknown_relation"
+     ],
+     "lead": "prompt"
+    },
+    {
+     "id": "webq:89",
+     "question": "what do you call the chinese writing system?",
+     "diff": {
+      "answer": [
+       "this loop — asked: 89; answered: 4; refused: 85; refusal: plan_does_not_cover_question (30), entity_unresolved (19), unknown_relation (14), no_plan (9), ambiguous_relation (9); fact held: 552443; fact dated: 171; call: asked (90), vm (77)",
+       "this loop — asked: 11; answered: 1; refused: 10; refusal: unknown_relation (4), plan_does_not_cover_question (3), ambiguous_relation (2), entity_unresolved (1); fact held: 551709; fact dated: 3; call: asked (12), vm (2)"
+      ]
+     },
+     "reason": [
+      "self",
+      "self"
+     ],
+     "lead": "same prompt and plan"
+    },
+    {
+     "id": "webq:578",
+     "question": "who was kobe bryant drafted by?",
+     "diff": {
+      "refusal": [
+       "name_unresolved",
+       "relation_missing"
+      ]
+     },
+     "reason": [
+      "entity_unresolved",
+      "ambiguous_relation"
+     ],
+     "lead": "prompt"
+    },
+    {
+     "id": "webq:709",
+     "question": "what did general robert e lee die from?",
+     "diff": {
+      "refusal": [
+       "no_plan",
+       "fact_missing"
+      ]
+     },
+     "reason": [
+      "plan_does_not_cover_question",
+      "retrieval_exhausted"
+     ],
+     "lead": "prompt"
+    },
+    {
+     "id": "webq:745",
+     "question": "what was augustus caesar famous for?",
+     "diff": {
+      "answer": [
+       null,
+       "augustus caesar — instance: encyclopedia article; author: Archimandrite Nicephorus; country of origin: Russian Empire"
+      ],
+      "refusal": [
+       "name_unresolved",
+       "other:profile"
+      ]
+     },
+     "reason": [
+      "entity_unresolved",
+      "profile"
+     ],
+     "lead": "same prompt and plan"
+    },
+    {
+     "id": "webq:829",
+     "question": "who was frida kahlo influenced by?",
+     "diff": {
+      "refusal": [
+       "name_unresolved",
+       "no_plan"
+      ]
+     },
+     "reason": [
+      "entity_unresolved",
+      "no_plan"
+     ],
+     "lead": "prompt"
+    },
+    {
+     "id": "webq:1393",
+     "question": "what is warren g harding most known for?",
+     "diff": {
+      "answer": [
+       null,
+       "warren g harding — occupation: politician"
+      ],
+      "refusal": [
+       "name_unresolved",
+       "other:profile"
+      ]
+     },
+     "reason": [
+      "entity_unresolved",
+      "profile"
+     ],
+     "lead": "same prompt and plan"
+    },
+    {
+     "id": "webq:1789",
+     "question": "what is john edwards indicted for?",
+     "diff": {
+      "refusal": [
+       "name_unresolved",
+       "no_plan"
+      ]
+     },
+     "reason": [
+      "entity_unresolved",
+      "plan_does_not_cover_question"
+     ],
+     "lead": "prompt"
+    },
+    {
+     "id": "webq:2004",
+     "question": "what the time zone in japan?",
+     "diff": {
+      "spoken": [
+       false,
+       true
+      ],
+      "verdict": [
+       "refused",
+       "right"
+      ],
+      "answer": [
+       null,
+       "Japan Standard Time"
+      ],
+      "refusal": [
+       "walk_failed",
+       null
+      ]
+     },
+     "reason": [
+      "ambiguous_hop",
+      null
+     ],
+     "lead": "same prompt and plan"
+    }
+   ]
+  }
+ },
+ "changed": {
+  "simpleqa": [],
+  "nq": [],
+  "webq": [
+   {
+    "id": "webq:1529",
+    "question": "where did emperor constantine die?",
+    "then": [
+     "unmatched",
+     "Aquileia",
+     null
+    ],
+    "now": [
+     "refused",
+     null,
+     "ambiguous_entity"
+    ],
+    "checks": null
+   }
+  ]
+ },
+ "funnel": {
+  "simpleqa": {
+   "steps": {
+    "no_plan": 349,
+    "host_refused": 35,
+    "walk_failed": 6,
+    "fact_missing": 10,
+    "namesake_asked": 0,
+    "other": 0,
+    "spoken": 0
+   },
+   "by_proposer": {
+    "fact_missing|450m": 5,
+    "fact_missing|everyday": 5,
+    "host_refused|450m": 35,
+    "no_plan|450m": 190,
+    "no_plan|None": 159,
+    "walk_failed|None": 6
+   },
+   "wall_s": {
+    "sum": 48.1,
+    "mean": 0.12,
+    "p50": 0.07,
+    "max": 7.01
+   }
+  },
+  "nq": {
+   "steps": {
+    "no_plan": 307,
+    "host_refused": 45,
+    "walk_failed": 27,
+    "fact_missing": 17,
+    "namesake_asked": 3,
+    "other": 0,
+    "spoken": 1
+   },
+   "by_proposer": {
+    "fact_missing|450m": 4,
+    "fact_missing|everyday": 13,
+    "host_refused|450m": 45,
+    "namesake_asked|None": 3,
+    "no_plan|450m": 179,
+    "no_plan|None": 128,
+    "spoken|everyday": 1,
+    "walk_failed|None": 27
+   },
+   "wall_s": {
+    "sum": 55.6,
+    "mean": 0.139,
+    "p50": 0.09,
+    "max": 7.33
+   }
+  },
+  "webq": {
+   "steps": {
+    "no_plan": 211,
+    "host_refused": 88,
+    "walk_failed": 45,
+    "fact_missing": 22,
+    "namesake_asked": 6,
+    "other": 10,
+    "spoken": 18
+   },
+   "by_proposer": {
+    "fact_missing|450m": 14,
+    "fact_missing|None": 1,
+    "fact_missing|everyday": 7,
+    "host_refused|450m": 88,
+    "namesake_asked|450m": 1,
+    "namesake_asked|None": 4,
+    "namesake_asked|everyday": 1,
+    "no_plan|450m": 189,
+    "no_plan|None": 22,
+    "other|None": 10,
+    "spoken|450m": 1,
+    "spoken|everyday": 17,
+    "walk_failed|450m": 1,
+    "walk_failed|None": 38,
+    "walk_failed|everyday": 6
+   },
+   "wall_s": {
+    "sum": 77.4,
+    "mean": 0.194,
+    "p50": 0.13,
+    "max": 7.59
+   }
+  },
+  "mintaka_en": {
+   "steps": {
+    "no_plan": 287,
+    "host_refused": 63,
+    "walk_failed": 35,
+    "fact_missing": 12,
+    "namesake_asked": 1,
+    "other": 1,
+    "spoken": 1
+   },
+   "by_proposer": {
+    "fact_missing|450m": 4,
+    "fact_missing|everyday": 8,
+    "host_refused|450m": 63,
+    "namesake_asked|None": 1,
+    "no_plan|450m": 224,
+    "no_plan|None": 63,
+    "other|None": 1,
+    "spoken|everyday": 1,
+    "walk_failed|None": 35
+   },
+   "wall_s": {
+    "sum": 66.9,
+    "mean": 0.167,
+    "p50": 0.14,
+    "max": 7.92
+   }
+  },
+  "mintaka_fr": {
+   "steps": {
+    "no_plan": 322,
+    "host_refused": 66,
+    "walk_failed": 1,
+    "fact_missing": 8,
+    "namesake_asked": 0,
+    "other": 0,
+    "spoken": 3
+   },
+   "by_proposer": {
+    "fact_missing|450m": 3,
+    "fact_missing|everyday": 5,
+    "host_refused|450m": 66,
+    "no_plan|450m": 149,
+    "no_plan|None": 173,
+    "spoken|450m": 2,
+    "spoken|everyday": 1,
+    "walk_failed|None": 1
+   },
+   "wall_s": {
+    "sum": 59.2,
+    "mean": 0.148,
+    "p50": 0.09,
+    "max": 7.89
+   }
+  }
+ },
+ "wrong_of_spoken": {
+  "then_simpleqa": {
+   "spoken": 0,
+   "wrong": 0,
+   "rate": 0.0,
+   "ci95": [
+    0.0,
+    0.0
+   ],
+   "line_1pct": "nothing spoken",
+   "to_read": []
+  },
+  "simpleqa": {
+   "spoken": 0,
+   "wrong": 0,
+   "rate": 0.0,
+   "ci95": [
+    0.0,
+    0.0
+   ],
+   "line_1pct": "nothing spoken",
+   "to_read": []
+  },
+  "then_nq": {
+   "spoken": 1,
+   "matched": 1,
+   "wrong": 0,
+   "rate": 0.0,
+   "ci95": [
+    0.0,
+    0.7935
+   ],
+   "line_1pct": "open: the interval passes 1%",
+   "to_read": []
+  },
+  "nq": {
+   "spoken": 1,
+   "matched": 1,
+   "wrong": 0,
+   "rate": 0.0,
+   "ci95": [
+    0.0,
+    0.7935
+   ],
+   "line_1pct": "open: the interval passes 1%",
+   "to_read": []
+  },
+  "then_webq": {
+   "spoken": 19,
+   "read_right": 3,
+   "matched": 15,
+   "read_wrong": 1,
+   "wrong": 1,
+   "rate": 0.0526,
+   "ci95": [
+    0.0094,
+    0.2464
+   ],
+   "line_1pct": "not met",
+   "to_read": []
+  },
+  "webq": {
+   "spoken": 18,
+   "read_right": 3,
+   "matched": 15,
+   "wrong": 0,
+   "rate": 0.0,
+   "ci95": [
+    0.0,
+    0.1759
+   ],
+   "line_1pct": "open: the interval passes 1%",
+   "to_read": []
+  },
+  "mintaka_en": {
+   "spoken": 1,
+   "matched": 1,
+   "wrong": 0,
+   "rate": 0.0,
+   "ci95": [
+    0.0,
+    0.7935
+   ],
+   "line_1pct": "open: the interval passes 1%",
+   "to_read": []
+  },
+  "mintaka_fr": {
+   "spoken": 3,
+   "matched": 3,
+   "wrong": 0,
+   "rate": 0.0,
+   "ci95": [
+    0.0,
+    0.5615
+   ],
+   "line_1pct": "open: the interval passes 1%",
+   "to_read": []
+  }
+ },
+ "languages": {
+  "both": 1,
+  "fr_only": 2,
+  "neither": 397,
+  "same_answer": 1,
+  "steps|fact_missing|fact_missing": 4,
+  "steps|fact_missing|no_plan": 7,
+  "steps|fact_missing|spoken": 1,
+  "steps|host_refused|host_refused": 18,
+  "steps|host_refused|no_plan": 45,
+  "steps|namesake_asked|host_refused": 1,
+  "steps|no_plan|fact_missing": 4,
+  "steps|no_plan|host_refused": 40,
+  "steps|no_plan|no_plan": 243,
+  "steps|other|no_plan": 1,
+  "steps|spoken|spoken": 1,
+  "steps|walk_failed|host_refused": 7,
+  "steps|walk_failed|no_plan": 26,
+  "steps|walk_failed|spoken": 1,
+  "steps|walk_failed|walk_failed": 1
+ },
+ "wrong_ids": {
+  "then_simpleqa": [],
+  "simpleqa": [],
+  "then_nq": [],
+  "nq": [],
+  "then_webq": [
+   "webq:1529"
+  ],
+  "webq": [],
+  "mintaka_en": [],
+  "mintaka_fr": []
+ },
+ "asked_back_ids": {
+  "then_simpleqa": [],
+  "simpleqa": [],
+  "then_nq": [],
+  "nq": [],
+  "then_webq": [],
+  "webq": [],
+  "mintaka_en": [],
+  "mintaka_fr": []
+ }
+}

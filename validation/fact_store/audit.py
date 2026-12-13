@@ -174,9 +174,9 @@ def names_found(ent: dict, question: str, lang: str) -> bool:
 
 def classify(wd, row: dict) -> dict:
     out = {"id": row["id"], "set": row["set"], "extra": row["extra"]}
-    if row["set"] == "mintaka" and (row["extra"].get("complexity") == "yesno" or
-                                    all(g["text"].lower() in ("true", "false", "yes", "no") and not g["qids"]
-                                        for g in row["golds"])):
+    if row["set"] == "mintaka" and (row["extra"].get("complexity") == "yesno" or       # no gold at all is not yes or no
+                                    row["golds"] and all(g["text"].lower() in ("true", "false", "yes", "no") and
+                                                         not g["qids"] for g in row["golds"])):
         return {**out, "class": "not_a_value"}
     golds = [dict(g) for g in row["golds"]]
     if row["asked"]:

@@ -7,6 +7,7 @@
   clutrr    CLUTRR ``gen_train23_test2to10``, test (1,146; CC BY-NC 4.0), each story's relations given as facts
                                                                    (H-A13's setting) ``$CUBBY_DATASETS/benchmarks``
   aa        AA-Omniscience's public split, v1 (600; Apache 2.0)    ``$CUBBY_DATASETS/benchmarks/aa_omniscience/``
+  mintaka_en, mintaka_fr   Mintaka's dev split (2,000; CC BY 4.0), in English or its own French (order 0101)
 
 A row: {id, bench, question, golds, seen, meta}. ``seen``: the question was read in development before this run --
 WebQuestions questions on 0038's scoreboard (``webq_na_eu.csv``, both splits) or among 0046's WebQSP rows (WebQSP's
@@ -129,7 +130,47 @@ def load(bench: str) -> list[dict]:
                  "golds": [str((r.get("answer") or {}).get("mention") or "")], "seen": False,
                  "meta": {"type": r["complexityType"], "category": r["category"]}}
                 for r in rs if r["complexityType"] in ("comparative", "superlative", "count")]
+    if bench in ("mintaka_en", "mintaka_fr"):           # order 0101: Mintaka dev (CC BY 4.0), in English or its French
+        return mintaka_dev(bench[-2:])
     raise KeyError(bench)
+
+
+YES_NO = {"en": ("yes", "no"), "fr": ("oui", "non")}
+
+
+def mintaka_golds(answer: dict, lang: str) -> list[str]:
+    """A Mintaka answer's golds in ``lang``: an item's label in that language and in English, and the mention; a
+    number, date or string as written; yes or no in the language (and True / False)."""
+    out = []
+    t, vals = answer.get("answerType"), answer.get("answer") or []
+    for v in vals:
+        if t == "entity" and isinstance(v, dict):
+            lab = v.get("label") or {}
+            out += [lab.get(lang), lab.get("en")]
+        elif t == "boolean":
+            out += [YES_NO[lang][0 if v else 1], str(v)]
+        else:
+            out.append(str(v))
+    if lang == "en" or t != "entity":
+        out.append(answer.get("mention"))
+    return list(dict.fromkeys(g for g in out if g))
+
+
+def mintaka_dev(lang: str) -> list[dict]:
+    """Mintaka's dev split (2,000), each question in ``lang`` (its own French from ``translations``); ``meta`` keeps
+    the gold's Wikidata ids, the named items' ids and Mintaka's complexity type (the ceiling, order 0101 step 7)."""
+    from retrieval_sets.common import raw_dir
+    rs = json.load(open(os.path.join(raw_dir("mintaka"), "mintaka_dev.json"), encoding="utf-8"))
+    rows = []
+    for r in rs:
+        a = r.get("answer") or {}
+        golds_q = [v.get("name") for v in a.get("answer") or [] if isinstance(v, dict) and str(v.get("name", "")).startswith("Q")]
+        named = [e["name"] for e in r.get("questionEntity") or [] if e.get("entityType") == "entity"]
+        q = r["question"] if lang == "en" else (r.get("translations") or {}).get("fr") or ""
+        rows.append({"id": f"mintaka:{r['id']}", "bench": f"mintaka_{lang}", "question": q, "golds": mintaka_golds(a, lang),
+                     "seen": False, "meta": {"type": r["complexityType"], "category": r["category"],
+                                             "answer_type": a.get("answerType"), "gold_ids": golds_q, "named": named}})
+    return rows
 
 
 def check(rows_by_bench: dict[str, list[dict]]) -> dict:
@@ -149,7 +190,8 @@ def export(path: str, benches=BENCHES) -> dict:
             "seen": {b: sum(r["seen"] for r in rs) for b, rs in rb.items()}}
 
 
-__all__ = ["BENCHES", "EXPECTED", "LICENCES", "check", "clutrr_items", "export", "load", "qkey", "seen_webq"]
+__all__ = ["BENCHES", "EXPECTED", "LICENCES", "check", "clutrr_items", "export", "load", "mintaka_dev", "mintaka_golds",
+           "qkey", "seen_webq"]
 
 
 if __name__ == "__main__":

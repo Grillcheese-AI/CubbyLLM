@@ -1,0 +1,884 @@
+{
+ "bound": "an upper bound: what the store reaches if every plan were right; never a system result",
+ "expressible_classes": [
+  "on_item",
+  "two_hops_ff"
+ ],
+ "the_400": {
+  "classes": {
+   "not_a_value": {
+    "n": 64,
+    "of": 400,
+    "share": 0.16,
+    "ci95": [
+     0.1273,
+     0.1991
+    ]
+   },
+   "on_item": {
+    "n": 112,
+    "of": 400,
+    "share": 0.28,
+    "ci95": [
+     0.2383,
+     0.3259
+    ]
+   },
+   "on_item_rev": {
+    "n": 59,
+    "of": 400,
+    "share": 0.1475,
+    "ci95": [
+     0.1161,
+     0.1856
+    ]
+   },
+   "two_hops": {
+    "n": 41,
+    "of": 400,
+    "share": 0.1025,
+    "ci95": [
+     0.0765,
+     0.1361
+    ]
+   },
+   "elsewhere": {
+    "n": 61,
+    "of": 400,
+    "share": 0.1525,
+    "ci95": [
+     0.1206,
+     0.191
+    ]
+   },
+   "not_found": {
+    "n": 63,
+    "of": 400,
+    "share": 0.1575,
+    "ci95": [
+     0.1251,
+     0.1964
+    ]
+   }
+  },
+  "reached": {
+   "n": 204,
+   "of": 400,
+   "share": 0.51,
+   "ci95": [
+    0.4611,
+    0.5587
+   ]
+  },
+  "expressible": {
+   "n": 131,
+   "of": 400,
+   "share": 0.3275,
+   "ci95": [
+    0.2833,
+    0.3749
+   ]
+  },
+  "gold_named": {
+   "n": 25,
+   "by_class": {
+    "on_item": 8,
+    "elsewhere": 17
+   }
+  },
+  "by_type": {
+   "comparative": {
+    "n": 42,
+    "not_a_value": 18,
+    "on_item": 8,
+    "on_item_rev": 0,
+    "two_hops": 0,
+    "elsewhere": 16,
+    "not_found": 0,
+    "reached": {
+     "n": 1,
+     "of": 42,
+     "share": 0.0238,
+     "ci95": [
+      0.0042,
+      0.1232
+     ]
+    },
+    "expressible": {
+     "n": 1,
+     "of": 42,
+     "share": 0.0238,
+     "ci95": [
+      0.0042,
+      0.1232
+     ]
+    },
+    "gold_named": 22
+   },
+   "count": {
+    "n": 40,
+    "not_a_value": 0,
+    "on_item": 3,
+    "on_item_rev": 0,
+    "two_hops": 0,
+    "elsewhere": 0,
+    "not_found": 37,
+    "reached": {
+     "n": 3,
+     "of": 40,
+     "share": 0.075,
+     "ci95": [
+      0.0258,
+      0.1986
+     ]
+    },
+    "expressible": {
+     "n": 3,
+     "of": 40,
+     "share": 0.075,
+     "ci95": [
+      0.0258,
+      0.1986
+     ]
+    },
+    "gold_named": 0
+   },
+   "difference": {
+    "n": 34,
+    "not_a_value": 0,
+    "on_item": 15,
+    "on_item_rev": 10,
+    "two_hops": 5,
+    "elsewhere": 4,
+    "not_found": 0,
+    "reached": {
+     "n": 30,
+     "of": 34,
+     "share": 0.8824,
+     "ci95": [
+      0.7338,
+      0.9533
+     ]
+    },
+    "expressible": {
+     "n": 17,
+     "of": 34,
+     "share": 0.5,
+     "ci95": [
+      0.3407,
+      0.6593
+     ]
+    },
+    "gold_named": 0
+   },
+   "generic": {
+    "n": 72,
+    "not_a_value": 0,
+    "on_item": 39,
+    "on_item_rev": 5,
+    "two_hops": 3,
+    "elsewhere": 11,
+    "not_found": 14,
+    "reached": {
+     "n": 46,
+     "of": 72,
+     "share": 0.6389,
+     "ci95": [
+      0.5235,
+      0.7402
+     ]
+    },
+    "expressible": {
+     "n": 41,
+     "of": 72,
+     "share": 0.5694,
+     "ci95": [
+      0.4544,
+      0.6774
+     ]
+    },
+    "gold_named": 1
+   },
+   "intersection": {
+    "n": 49,
+    "not_a_value": 0,
+    "on_item": 19,
+    "on_item_rev": 16,
+    "two_hops": 7,
+    "elsewhere": 7,
+    "not_found": 0,
+    "reached": {
+     "n": 42,
+     "of": 49,
+     "share": 0.8571,
+     "ci95": [
+      0.7333,
+      0.929
+     ]
+    },
+    "expressible": {
+     "n": 23,
+     "of": 49,
+     "share": 0.4694,
+     "ci95": [
+      0.337,
+      0.6062
+     ]
+    },
+    "gold_named": 1
+   },
+   "multihop": {
+    "n": 39,
+    "not_a_value": 0,
+    "on_item": 3,
+    "on_item_rev": 3,
+    "two_hops": 12,
+    "elsewhere": 9,
+    "not_found": 12,
+    "reached": {
+     "n": 18,
+     "of": 39,
+     "share": 0.4615,
+     "ci95": [
+      0.3157,
+      0.6143
+     ]
+    },
+    "expressible": {
+     "n": 12,
+     "of": 39,
+     "share": 0.3077,
+     "ci95": [
+      0.1857,
+      0.4642
+     ]
+    },
+    "gold_named": 0
+   },
+   "ordinal": {
+    "n": 34,
+    "not_a_value": 0,
+    "on_item": 11,
+    "on_item_rev": 10,
+    "two_hops": 10,
+    "elsewhere": 3,
+    "not_found": 0,
+    "reached": {
+     "n": 31,
+     "of": 34,
+     "share": 0.9118,
+     "ci95": [
+      0.7704,
+      0.9695
+     ]
+    },
+    "expressible": {
+     "n": 17,
+     "of": 34,
+     "share": 0.5,
+     "ci95": [
+      0.3407,
+      0.6593
+     ]
+    },
+    "gold_named": 0
+   },
+   "superlative": {
+    "n": 44,
+    "not_a_value": 0,
+    "on_item": 14,
+    "on_item_rev": 15,
+    "two_hops": 4,
+    "elsewhere": 11,
+    "not_found": 0,
+    "reached": {
+     "n": 33,
+     "of": 44,
+     "share": 0.75,
+     "ci95": [
+      0.6056,
+      0.8543
+     ]
+    },
+    "expressible": {
+     "n": 17,
+     "of": 44,
+     "share": 0.3864,
+     "ci95": [
+      0.2572,
+      0.5338
+     ]
+    },
+    "gold_named": 1
+   },
+   "yesno": {
+    "n": 46,
+    "not_a_value": 46,
+    "on_item": 0,
+    "on_item_rev": 0,
+    "two_hops": 0,
+    "elsewhere": 0,
+    "not_found": 0,
+    "reached": {
+     "n": 0,
+     "of": 46,
+     "share": 0.0,
+     "ci95": [
+      0.0,
+      0.0771
+     ]
+    },
+    "expressible": {
+     "n": 0,
+     "of": 46,
+     "share": 0.0,
+     "ci95": [
+      0.0,
+      0.0771
+     ]
+    },
+    "gold_named": 0
+   }
+  },
+  "paths": {
+   "two_hops_ff": 29,
+   "two_hops_bf": 12,
+   "number_only": 40,
+   "shared_value_only": 31,
+   "place_only": 2,
+   "on_item_one_value": 39,
+   "on_item_in_a_list": 65,
+   "search_cut": 69,
+   "qualifier_only": 2,
+   "unit_mismatch": 2,
+   "text_golds_dropped": 247,
+   "back_searched": true
+  },
+  "two_named": {
+   "reached": 56,
+   "linked_to_all": 9
+  },
+  "names": {
+   "index_en": {
+    "n": 430,
+    "of": 582,
+    "share": 0.7388,
+    "ci95": [
+     0.7017,
+     0.7729
+    ]
+   },
+   "index_fr": {
+    "n": 391,
+    "of": 582,
+    "share": 0.6718,
+    "ci95": [
+     0.6327,
+     0.7087
+    ]
+   },
+   "written_en": {
+    "n": 513,
+    "of": 582,
+    "share": 0.8814,
+    "ci95": [
+     0.8526,
+     0.9052
+    ]
+   },
+   "written_fr": {
+    "n": 455,
+    "of": 582,
+    "share": 0.7818,
+    "ci95": [
+     0.7464,
+     0.8134
+    ]
+   }
+  },
+  "names_all_in_question": {
+   "en": {
+    "n": 265,
+    "of": 397,
+    "share": 0.6675,
+    "ci95": [
+     0.6198,
+     0.712
+    ]
+   },
+   "fr": {
+    "n": 225,
+    "of": 397,
+    "share": 0.5668,
+    "ci95": [
+     0.5176,
+     0.6146
+    ]
+   }
+  },
+  "seconds": {
+   "mean": 1.26,
+   "two_hops_sum": 320.0
+  }
+ },
+ "the_2000": {
+  "classes": {
+   "not_a_value": {
+    "n": 285,
+    "of": 2000,
+    "share": 0.1425,
+    "ci95": [
+     0.1279,
+     0.1585
+    ]
+   },
+   "on_item": {
+    "n": 573,
+    "of": 2000,
+    "share": 0.2865,
+    "ci95": [
+     0.2671,
+     0.3067
+    ]
+   },
+   "on_item_rev": {
+    "n": 280,
+    "of": 2000,
+    "share": 0.14,
+    "ci95": [
+     0.1255,
+     0.1559
+    ]
+   },
+   "two_hops": {
+    "n": 215,
+    "of": 2000,
+    "share": 0.1075,
+    "ci95": [
+     0.0947,
+     0.1218
+    ]
+   },
+   "elsewhere": {
+    "n": 317,
+    "of": 2000,
+    "share": 0.1585,
+    "ci95": [
+     0.1432,
+     0.1752
+    ]
+   },
+   "not_found": {
+    "n": 330,
+    "of": 2000,
+    "share": 0.165,
+    "ci95": [
+     0.1494,
+     0.1819
+    ]
+   }
+  },
+  "reached": {
+   "n": 1029,
+   "of": 2000,
+   "share": 0.5145,
+   "ci95": [
+    0.4926,
+    0.5364
+   ]
+  },
+  "expressible": {
+   "n": 674,
+   "of": 2000,
+   "share": 0.337,
+   "ci95": [
+    0.3166,
+    0.358
+   ]
+  },
+  "gold_named": {
+   "n": 126,
+   "by_class": {
+    "on_item": 34,
+    "elsewhere": 87,
+    "on_item_rev": 5
+   }
+  },
+  "by_type": {
+   "comparative": {
+    "n": 200,
+    "not_a_value": 83,
+    "on_item": 35,
+    "on_item_rev": 4,
+    "two_hops": 0,
+    "elsewhere": 77,
+    "not_found": 1,
+    "reached": {
+     "n": 3,
+     "of": 200,
+     "share": 0.015,
+     "ci95": [
+      0.0051,
+      0.0432
+     ]
+    },
+    "expressible": {
+     "n": 3,
+     "of": 200,
+     "share": 0.015,
+     "ci95": [
+      0.0051,
+      0.0432
+     ]
+    },
+    "gold_named": 112
+   },
+   "count": {
+    "n": 200,
+    "not_a_value": 0,
+    "on_item": 16,
+    "on_item_rev": 0,
+    "two_hops": 5,
+    "elsewhere": 0,
+    "not_found": 179,
+    "reached": {
+     "n": 21,
+     "of": 200,
+     "share": 0.105,
+     "ci95": [
+      0.0697,
+      0.1552
+     ]
+    },
+    "expressible": {
+     "n": 19,
+     "of": 200,
+     "share": 0.095,
+     "ci95": [
+      0.0617,
+      0.1436
+     ]
+    },
+    "gold_named": 0
+   },
+   "difference": {
+    "n": 200,
+    "not_a_value": 0,
+    "on_item": 78,
+    "on_item_rev": 48,
+    "two_hops": 26,
+    "elsewhere": 27,
+    "not_found": 21,
+    "reached": {
+     "n": 151,
+     "of": 200,
+     "share": 0.755,
+     "ci95": [
+      0.691,
+      0.8094
+     ]
+    },
+    "expressible": {
+     "n": 93,
+     "of": 200,
+     "share": 0.465,
+     "ci95": [
+      0.3972,
+      0.5341
+     ]
+    },
+    "gold_named": 2
+   },
+   "generic": {
+    "n": 400,
+    "not_a_value": 1,
+    "on_item": 179,
+    "on_item_rev": 49,
+    "two_hops": 43,
+    "elsewhere": 71,
+    "not_found": 57,
+    "reached": {
+     "n": 269,
+     "of": 400,
+     "share": 0.6725,
+     "ci95": [
+      0.6251,
+      0.7167
+     ]
+    },
+    "expressible": {
+     "n": 203,
+     "of": 400,
+     "share": 0.5075,
+     "ci95": [
+      0.4587,
+      0.5562
+     ]
+    },
+    "gold_named": 8
+   },
+   "intersection": {
+    "n": 200,
+    "not_a_value": 0,
+    "on_item": 104,
+    "on_item_rev": 50,
+    "two_hops": 20,
+    "elsewhere": 23,
+    "not_found": 3,
+    "reached": {
+     "n": 174,
+     "of": 200,
+     "share": 0.87,
+     "ci95": [
+      0.8163,
+      0.9097
+     ]
+    },
+    "expressible": {
+     "n": 115,
+     "of": 200,
+     "share": 0.575,
+     "ci95": [
+      0.5057,
+      0.6415
+     ]
+    },
+    "gold_named": 2
+   },
+   "multihop": {
+    "n": 200,
+    "not_a_value": 0,
+    "on_item": 16,
+    "on_item_rev": 19,
+    "two_hops": 71,
+    "elsewhere": 28,
+    "not_found": 66,
+    "reached": {
+     "n": 106,
+     "of": 200,
+     "share": 0.53,
+     "ci95": [
+      0.4609,
+      0.598
+     ]
+    },
+    "expressible": {
+     "n": 72,
+     "of": 200,
+     "share": 0.36,
+     "ci95": [
+      0.2967,
+      0.4286
+     ]
+    },
+    "gold_named": 0
+   },
+   "ordinal": {
+    "n": 200,
+    "not_a_value": 1,
+    "on_item": 83,
+    "on_item_rev": 55,
+    "two_hops": 31,
+    "elsewhere": 28,
+    "not_found": 2,
+    "reached": {
+     "n": 169,
+     "of": 200,
+     "share": 0.845,
+     "ci95": [
+      0.7884,
+      0.8886
+     ]
+    },
+    "expressible": {
+     "n": 93,
+     "of": 200,
+     "share": 0.465,
+     "ci95": [
+      0.3972,
+      0.5341
+     ]
+    },
+    "gold_named": 1
+   },
+   "superlative": {
+    "n": 200,
+    "not_a_value": 0,
+    "on_item": 62,
+    "on_item_rev": 55,
+    "two_hops": 19,
+    "elsewhere": 63,
+    "not_found": 1,
+    "reached": {
+     "n": 136,
+     "of": 200,
+     "share": 0.68,
+     "ci95": [
+      0.6125,
+      0.7407
+     ]
+    },
+    "expressible": {
+     "n": 76,
+     "of": 200,
+     "share": 0.38,
+     "ci95": [
+      0.3156,
+      0.4489
+     ]
+    },
+    "gold_named": 1
+   },
+   "yesno": {
+    "n": 200,
+    "not_a_value": 200,
+    "on_item": 0,
+    "on_item_rev": 0,
+    "two_hops": 0,
+    "elsewhere": 0,
+    "not_found": 0,
+    "reached": {
+     "n": 0,
+     "of": 200,
+     "share": 0.0,
+     "ci95": [
+      0.0,
+      0.0188
+     ]
+    },
+    "expressible": {
+     "n": 0,
+     "of": 200,
+     "share": 0.0,
+     "ci95": [
+      0.0,
+      0.0188
+     ]
+    },
+    "gold_named": 0
+   }
+  },
+  "paths": {
+   "two_hops_ff": 160,
+   "two_hops_bf": 55,
+   "number_only": 167,
+   "shared_value_only": 170,
+   "place_only": 18,
+   "on_item_one_value": 181,
+   "on_item_in_a_list": 356,
+   "search_cut": 320,
+   "qualifier_only": 25,
+   "unit_mismatch": 7,
+   "text_golds_dropped": 1229,
+   "back_searched": true
+  },
+  "two_named": {
+   "reached": 322,
+   "linked_to_all": 56
+  },
+  "names": {
+   "index_en": {
+    "n": 2119,
+    "of": 2892,
+    "share": 0.7327,
+    "ci95": [
+     0.7163,
+     0.7485
+    ]
+   },
+   "index_fr": {
+    "n": 1917,
+    "of": 2892,
+    "share": 0.6629,
+    "ci95": [
+     0.6454,
+     0.6799
+    ]
+   },
+   "written_en": {
+    "n": 2544,
+    "of": 2892,
+    "share": 0.8797,
+    "ci95": [
+     0.8673,
+     0.891
+    ]
+   },
+   "written_fr": {
+    "n": 2276,
+    "of": 2892,
+    "share": 0.787,
+    "ci95": [
+     0.7717,
+     0.8015
+    ]
+   }
+  },
+  "names_all_in_question": {
+   "en": {
+    "n": 1304,
+    "of": 1989,
+    "share": 0.6556,
+    "ci95": [
+     0.6344,
+     0.6762
+    ]
+   },
+   "fr": {
+    "n": 1123,
+    "of": 1989,
+    "share": 0.5646,
+    "ci95": [
+     0.5427,
+     0.5862
+    ]
+   }
+  },
+  "seconds": {
+   "mean": 0.73,
+   "two_hops_sum": 662.8
+  }
+ },
+ "crossed_400": {
+  "two_hops": {
+   "host_refused": 6,
+   "no_plan": 29,
+   "walk_failed": 4,
+   "fact_missing": 2
+  },
+  "on_item": {
+   "no_plan": 64,
+   "host_refused": 16,
+   "walk_failed": 14,
+   "fact_missing": 7,
+   "other": 1,
+   "spoken": 1,
+   "namesake_asked": 1
+  },
+  "on_item_rev": {
+   "no_plan": 43,
+   "host_refused": 6,
+   "walk_failed": 10
+  },
+  "not_found": {
+   "no_plan": 45,
+   "host_refused": 15,
+   "walk_failed": 2,
+   "fact_missing": 1
+  },
+  "gold_named": {
+   "no_plan": 24,
+   "host_refused": 1
+  },
+  "elsewhere": {
+   "no_plan": 30,
+   "walk_failed": 5,
+   "host_refused": 7,
+   "fact_missing": 2
+  },
+  "not_a_value": {
+   "no_plan": 52,
+   "host_refused": 12
+  }
+ }
+}
