@@ -1,5 +1,5 @@
 # 0131 — Cubby's hearing cortex: a cochlea, the brainstem's cells and a cortex sheet, tested on Nick's pangram; then hearing itself speak
-status: blocked, step 1's redo (Code B, 2026-12-12; Nick: "Redo with the redesign"): the development read meets every line but the decoding; the decoding protocol reworked on the development material (Nick, 2026-12-12) and frozen: the manner reaches 50% through A1, the STG reads 44.8%; Nick's readings not read; waits for Nick's call (the STG, or the held read) · step 1 read (Code B, 2026-12-11): kill reached on three lines, the read stands · approved (Nick, 2026-12-10: the test sentence; "Both arms" for the front end; "Both" for the audio; his two notes on the auditory pathway and on hearing against speaking); taker: Code B after 0130 step 3 (before 0129 unless Nick says otherwise); the audio by Cowork
+status: in progress, step 1's redo (Code B, 2026-12-12; Nick: "Redo with the redesign"): the development read meets every line but the decoding; the decoding protocol reworked on the development material (Nick, 2026-12-12) and frozen: the manner reaches 50% through A1, the STG reads 44.8%; Nick's readings not read; the STG reworked on the development material (Nick, 2026-12-12: "rework the stg"), its grid and pick written before any run · step 1 read (Code B, 2026-12-11): kill reached on three lines, the read stands · approved (Nick, 2026-12-10: the test sentence; "Both arms" for the front end; "Both" for the audio; his two notes on the auditory pathway and on hearing against speaking); taker: Code B after 0130 step 3 (before 0129 unless Nick says otherwise); the audio by Cowork
 written: 2026-12-10 by Cowork · approved: 2026-12-10 by Nick · hypothesis: H-S18 (step 1), H-S19 (step 2), new · follows: 0097 (the ear as sound, planned), 0098 (timed words), 0110 and 0114 (the SNN on the card)
 
 ## Why
@@ -299,3 +299,19 @@ On ElevenLabs' 14 readings (7 voices, development material). Nick's readings are
     tried). A smaller C was not tried: choosing it now would be a choice made after seeing the result.
   - **Not done:** Nick's readings are still not read. What next is Nick's call: rework the STG on this development
     material, or read the held set with the decoding line expected to miss.
+- **Nick's call** (2026-12-12, "rework the stg"). Written before any run:
+  - **The design**, after the human STG's two zones: an onset zone that answers a phrase's start after silence, and
+    a sustained zone tuned to spectrotemporal features such as manner (Hamilton, Edwards & Chang 2018; Mesgarani et
+    al. 2014). The STG gets two populations:
+    - **onset:** a share of the layer keeps step 1's wiring (a random fan over all of A1, depressing synapses);
+    - **sustained:** the rest. Each neuron has a home channel. It reads `FAN` A1 neurons within `w` channels of it
+      (excitatory) and `FAN` from the next `2w` channels on each side (inhibitory, scaled by `s`). Its synapses do not
+      depress, and its current is low-passed over `tau` ms.
+    - Each population's offset is calibrated on silence to `REST`. A1 is unchanged, bit for bit.
+  - **The grid** (16): onset share 0.25 or 0.5; `w` 1 or 3; `s` 0 or 0.5; `tau` 5 or 20 ms.
+  - **The pick:** the best STG decoding under the frozen protocol (ElevenLabs' 7 voices, one held out at a time).
+    It is chosen among the settings that meet, on this material, the rest line (1% to 4%, none saturated) and the
+    phrase line ("That" and "Look" in every reading, as the read computes it). On a tie, the simpler: no surround,
+    then the shorter `tau`, then the narrower band, then the larger onset share.
+  - **Then:** the pick becomes the sheet's default; `onset=1.0` gives step 1's layer bit for bit. The full
+    development read runs again (`--redo`, its decoding under the frozen protocol), then Nick's readings once.
