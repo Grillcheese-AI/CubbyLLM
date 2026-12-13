@@ -53,8 +53,12 @@ def _call(key: str, path: str, data: bytes | None = None, ctype: str | None = No
     try:
         with urllib.request.urlopen(req, timeout=120) as r:
             return json.loads(r.read().decode("utf-8"))
-    except urllib.error.HTTPError as e:                     # the status only: nothing of the request is echoed
-        raise SystemExit(f"ElevenLabs answered {e.code} on {path.split('?')[0]}") from None
+    except urllib.error.HTTPError as e:                     # the status and the API's own detail: nothing of the request
+        try:
+            detail = json.loads(e.read().decode("utf-8", "replace")).get("detail")
+        except (ValueError, AttributeError):
+            detail = None
+        raise SystemExit(f"ElevenLabs answered {e.code} on {path.split('?')[0]}: {str(detail)[:300]}") from None
 
 
 def words_of(chars: list[str], start: list[float]) -> list[float]:
