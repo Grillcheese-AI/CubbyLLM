@@ -1,5 +1,5 @@
 # 0136 — Three silent faults: a failed label batch, a self-statement spoken, and the hedge on it
-status: open (Code A, next; 0100's long CPU runs may go on beside it)
+status: in progress (Code A; 0100's long CPU runs go on beside it)
 written: 2026-12-12 by Cowork, on Code A's findings in 0101 · approved: 2026-12-12 by Nick ("Yes, one order") · hypothesis: none (fixes)
 
 ## Why
