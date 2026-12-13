@@ -35,6 +35,7 @@ from typing import Protocol, runtime_checkable
 
 from ..core.protocols import Wiring
 from . import events as ev
+from . import store_guards as guards
 from .pipeline import CoTResult, answer
 from .plan_verify import _FRAME_AND_JOINT, KIND_OF_ASK, ask_type, split_tail
 from .planner import QuestionPlan, Triple, normalize, parse_fact, parse_question
@@ -684,6 +685,7 @@ def learn_and_answer(question: str, retrieve, run_fn, *, store, known, source: S
             # Its provenance is left as it was (the world behind still answers for it: a latent source
             # restating an attested fact must not put a hold on it).
             if p.status == "duplicate" and hasattr(store, "held_by") and store.held_by(fact) is not None:
+                guards.copied(store, fact)              # 0136 (CB_STORE_GUARDS=1): the copy still dated by its world
                 store.add(fact)
                 if hasattr(known, "add"):
                     known.add(fact)

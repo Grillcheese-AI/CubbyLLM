@@ -191,7 +191,7 @@ def boot(args, ap: argparse.ArgumentParser):
         others = []                                      # the stores: the wiki world, then the read-only worlds in order
         if os.environ.get("CB_WD_STORE") == "1":         # order 0055 step 3: the full Wikidata store, ahead of Wikidata5M
             from cubby_serve.wd_world import build as build_wd
-            others.append(build_wd(lambda m: print(m, flush=True)))
+            others.append(build_wd(lambda m: print(m, flush=True), strict=False))   # 0136: a missing cold tier logged
         if "hdc" in args.world:                          # the hdc world (order 0014)
             from cubbyllm.worlds.hdc_store import HdcWorld
             others.append(HdcWorld())
