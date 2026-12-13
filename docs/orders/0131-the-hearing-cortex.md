@@ -1,5 +1,5 @@
 # 0131 — Cubby's hearing cortex: a cochlea, the brainstem's cells and a cortex sheet, tested on Nick's pangram; then hearing itself speak
-status: review, step 1 (Code B, 2026-12-11): kill reached on three lines, with the reasons and a proposal in the Report · approved (Nick, 2026-12-10: the test sentence; "Both arms" for the front end; "Both" for the audio; his two notes on the auditory pathway and on hearing against speaking); taker: Code B after 0130 step 3 (before 0129 unless Nick says otherwise); the audio by Cowork
+status: in progress, step 1's redo (Code B, 2026-12-12; Nick: "Redo with the redesign") · step 1 read (Code B, 2026-12-11): kill reached on three lines, the read stands · approved (Nick, 2026-12-10: the test sentence; "Both arms" for the front end; "Both" for the audio; his two notes on the auditory pathway and on hearing against speaking); taker: Code B after 0130 step 3 (before 0129 unless Nick says otherwise); the audio by Cowork
 written: 2026-12-10 by Cowork · approved: 2026-12-10 by Nick · hypothesis: H-S18 (step 1), H-S19 (step 2), new · follows: 0097 (the ear as sound, planned), 0098 (timed words), 0110 and 0114 (the SNN on the card)
 
 ## Why
@@ -81,6 +81,13 @@ These are models after the biology, named as such. Some of the notes' finer clai
   or more), octopus cells fire at most 10 times a second.
 - **Phase locking (nerve):** in voiced frames, fibres under 2 kHz lock to the voice's pitch with a vector strength of
   at least 0.3, and fibres over 4 kHz at most 0.1.
+  - **Amended for step 1's redo only** (Nick, 2026-12-12, "Redo with the redesign"; written before the redo; step 1's
+    read stands as read): in voiced frames, fibres under 2 kHz lock to the harmonic of the pitch nearest their centre
+    with a vector strength of at least 0.3, and fibres over 4 kHz at most 0.1 against it. The locking to the pitch
+    itself is reported, not gated.
+  - **The redo's material:** ElevenLabs' readings are development material, used to set the redesign. Phones are
+    placed by ElevenLabs' character timestamps (no forced aligner, nothing downloaded). Nick's own readings are the
+    held set: read once, after everything is frozen.
 - **Phrase onset (STG):** a population burst at "That" and at "Look" (after the pause) in every reading.
 - **Decoding:** the manner of each phone (vowel, stop, fricative, affricate, nasal, approximant) is read from the
   STG's spike counts, holding out one speaker at a time, with at least 50% right (chance is about a sixth).
