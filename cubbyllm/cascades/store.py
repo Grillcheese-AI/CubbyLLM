@@ -112,6 +112,17 @@ class EventStore:
             g.add(Place(*row))
         return g
 
+    def actor_countries(self) -> dict[str, str]:
+        """Country actors' names, folded, to their CAMEO code (``RUSSIA`` -> ``RUS``), from the events kept whole: what
+        a seed rule's ``by: Russia`` reads (the history keeps no names)."""
+        from .places import fold
+        out: dict[str, str] = {}
+        for (rec,) in self.db.execute("SELECT record FROM events"):
+            for a in json.loads(rec).get("actors", ()):
+                if a.get("name") and a.get("code") and a["code"] == a.get("country"):
+                    out.setdefault(fold(a["name"]), a["code"])
+        return out
+
     def worlds(self) -> dict[str, int]:
         return dict(self.db.execute("SELECT world, COUNT(*) FROM events GROUP BY world ORDER BY world").fetchall())
 

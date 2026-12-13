@@ -41,7 +41,7 @@ def seed_links(path: str | None, store) -> list:
     if not path or not pathlib.Path(path).exists():
         return []
     from cubbyllm.cascades.seed_rules import read
-    return read(pathlib.Path(path).read_text(encoding="utf-8"), store.gazetteer())
+    return read(pathlib.Path(path).read_text(encoding="utf-8"), store.gazetteer(), store.actor_countries())
 
 
 def main() -> None:

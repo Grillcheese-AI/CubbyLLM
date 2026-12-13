@@ -73,14 +73,16 @@ def months(first: str = "2024-01", last: str = "2025-12") -> list[Month]:
 
 
 class Searches:
-    """Each search's earliest qualifying report, computed once per (frame, link, happening, shift): "did B follow, as
-    known before T" is then ``earliest < T``, the same answer as searching only the events reported before T."""
+    """Each search's earliest qualifying report, computed once per (frame, what the search reads, happening, shift):
+    "did B follow, as known before T" is then ``earliest < T``, the same answer as searching only the events reported
+    before T. The key is the link's B side (pattern, relation, lag, distance), not its id: two links of one id (a rule
+    edited and scored again) never share an answer, and links that differ only in A share theirs."""
 
     def __init__(self, frame: Frame) -> None:
         self.frame, self.memo = frame, {}
 
     def earliest(self, a, link: Link, shift: int = 0) -> int:
-        key = (link.id, a.id, a.day, shift)
+        key = (link.b, link.rel, link.lag, link.km, a.id, a.day, shift)
         if key not in self.memo:
             self.memo[key] = self.frame.outcome(a, link, shift)[0]
         return self.memo[key]
