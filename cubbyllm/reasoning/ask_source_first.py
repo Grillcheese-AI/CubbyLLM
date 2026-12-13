@@ -33,14 +33,15 @@ def source_wins(loop, question: str, lr, rec: dict, again, as_of: str) -> bool:
     in its turn; False, `rec` untouched but for `snapshot_stood`, when the source gave none."""
     from cubbyllm.worlds.aside import aside
     h = lr.result.trace[-1] if lr.result.trace else None
-    holder = (loop.world.held_by(h.fact) if h is not None and h.triple is not None and hasattr(loop.world, "held_by")
+    from .store_guards import holder as held      # 0136 (CB_STORE_GUARDS=1): a copied fact answers for its world
+    holder = (held(loop.world, h.fact) if h is not None and h.triple is not None and hasattr(loop.world, "held_by")
               else None)
     if not on() or again is None or holder is None or getattr(loop.world, "_aside", None) is None:
         return False
     with aside(loop.world, holder, h.triple.rel):
         lr2 = again()
     h2 = lr2.result.trace[-1] if lr2.result.verified and lr2.result.trace else None
-    if h2 is None or loop.world.held_by(h2.fact) is holder:
+    if h2 is None or held(loop.world, h2.fact) is holder:
         rec["snapshot_stood"] = {"as_of": as_of, "source": lr2.result.reason or "the snapshot's own value"}
         return False
     from .ask_claims import _learned

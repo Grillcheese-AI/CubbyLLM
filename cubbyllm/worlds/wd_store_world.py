@@ -46,6 +46,7 @@ import functools
 import re
 import threading
 
+from cubbyllm.reasoning import store_guards as guards
 from cubbyllm.reasoning.planner import normalize
 
 from . import wd_store_values as vals
@@ -127,12 +128,18 @@ class WdStoreWorld(Statements, Named, Refined, Crowded, HdcWorld):
     # ---- the store's answers, as rows (subj, rel, obj) ----
 
     def _labels(self, ids) -> dict:
-        ids, out = sorted(set(ids)), {}
+        ids, out, bad = sorted(set(ids)), {}, set()
         for lang in ("en", "mul"):
-            want = [i for i in ids if i not in out]
-            if want:
+            want = [i for i in ids if i not in out and i not in bad]
+            if want and guards.on():                     # 0136: a failed batch split, an id that still fails named
+                got, fail = guards.read_labels(self.ask, want, lang)
+                out.update(got)
+                bad |= set(fail)
+            elif want:
                 got = self.ask({"op": "labels", "ids": want, "lang": lang}) or {}
                 out.update({k: v for k, v in got.items() if isinstance(v, str)})
+        if bad:
+            guards.failed(self, bad)
         return out
 
     def _entity_rows(self, qid: str) -> tuple:
@@ -153,7 +160,8 @@ class WdStoreWorld(Statements, Named, Refined, Crowded, HdcWorld):
         self._p31[qid.upper()] = {s["value"]["entity"] for s in e.get("statements", []) if s.get("pid") == 31 and s.get("best")
                                   and s.get("rank") != 0 and isinstance(s.get("value"), dict) and "entity" in s["value"]}
         self._note_item(qid.upper(), e.get("statements", []))     # its links and pids (`wd_store_names`)
-        sts = [s for s in e.get("statements", []) if s.get("pid") in self._pid_label and vals.kept(s, s["pid"] in self._ts_pids)]
+        sts = [s for s in e.get("statements", []) if s.get("pid") in self._pid_label and vals.kept(s, s["pid"] in self._ts_pids)
+               and not guards.self_value(qid, s)]       # 0136 (CB_STORE_GUARDS=1): an item's value that is itself
         nodes = e.get("nodes", {})
         labels = self._labels(vals.entity_ids(sts) | vals.unit_ids(sts, nodes))
         rows = []

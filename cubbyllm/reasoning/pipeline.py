@@ -16,6 +16,7 @@ from .plan_verify import answer_type_mismatch, verify_plan
 from .planner import (QuestionPlan, Triple, accepts, normalize, parse_fact,
                       parse_question)
 from .programs import build_chain_program
+from .store_guards import self_statement   # 0136 (CB_STORE_GUARDS=1): a fact whose value is its subject is none
 
 __wiring__ = Wiring.WIRED
 
@@ -193,7 +194,7 @@ def _walk(plan: QuestionPlan, retrieve, tau_ret: float, top_k: int,
             query = f"{entity} {plan.relations[hop]}"
         found = None
         if lookup is not None:
-            cands = [(f, t) for f, t in lookup(plan, hop, entity) if f not in banned]
+            cands = [(f, t) for f, t in lookup(plan, hop, entity) if f not in banned and not self_statement(t)]
             if choose and hop in choose:
                 # the asker's choice among the branches an earlier turn offered (chosen, not
                 # invented): applied only when it names one of this hop's candidates
@@ -255,7 +256,7 @@ def _walk(plan: QuestionPlan, retrieve, tau_ret: float, top_k: int,
                 if score < tau_ret or fact in banned:
                     continue
                 t = parse_fact(fact)
-                if t is not None and accepts(plan, hop, entity, t):
+                if t is not None and accepts(plan, hop, entity, t) and not self_statement(t):   # (0136, flagged)
                     found = (score, fact, t, "search")
                     break
             if found is None:

@@ -9,6 +9,7 @@ from __future__ import annotations
 import pathlib
 import time
 from .ask_words import hedged, say, strip_as_of
+from .store_guards import holder   # 0136 (CB_STORE_GUARDS=1): a copied fact dated by its world; off: held_by
 
 __wiring__ = "WIRED"
 
@@ -183,7 +184,7 @@ class AskMemory:
 
     def _dates(self, lr, rec: dict) -> None:
         h = lr.result.trace[-1] if lr.result.trace else None
-        w = self.world.held_by(h.fact) if h is not None and hasattr(self.world, "held_by") else None
+        w = holder(self.world, h.fact) if h is not None and hasattr(self.world, "held_by") else None
         own = w.fact_year(h.triple) if hasattr(w, "fact_year") else None
         if own:
             rec["dates"] = {"value": own, "dump": getattr(w, "snapshot", None)}
@@ -194,7 +195,7 @@ class AskMemory:
         year asked; None otherwise -- the year asked IS the snapshot's, or the fact is not a snapshot's."""
         from cubbyllm.reasoning.planner import normalize
         h = lr.result.trace[-1] if lr.result.trace else None
-        w = self.world.held_by(h.fact) if h is not None and h.triple is not None and hasattr(self.world, "held_by") else None
+        w = holder(self.world, h.fact) if h is not None and h.triple is not None and hasattr(self.world, "held_by") else None
         if w is None or normalize(h.triple.rel) not in getattr(w, "time_sensitive", ()):
             return None
         from .question_forms import tense_of
@@ -240,9 +241,9 @@ class AskMemory:
             when = (getattr(self.world, "times", None) or {}).get(key) or {}
             if not self.time_rule or not changes(h.triple.rel) or dated(when):
                 return None
-            holder = self.world.held_by(h.fact) if hasattr(self.world, "held_by") else None
-            own = holder.fact_year(h.triple) if hasattr(holder, "fact_year") else None   # (CB_VALUE_DATE=1, 0066)
-            as_of = own or getattr(holder, "snapshot", None) or getattr(holder or self.world, "as_of", None)
+            held = holder(self.world, h.fact) if hasattr(self.world, "held_by") else None
+            own = held.fact_year(h.triple) if hasattr(held, "fact_year") else None   # (CB_VALUE_DATE=1, 0066)
+            as_of = own or getattr(held, "snapshot", None) or getattr(held or self.world, "as_of", None)
             if as_of:
                 return ("as_of", str(as_of)) if year is None or str(year) == str(as_of) else \
                        ("refuse", f"asked about {year}, the world holds it as of {as_of}")

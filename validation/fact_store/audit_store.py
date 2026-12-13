@@ -113,6 +113,9 @@ class StoreWd:
             from cubby_serve.board.store_client import StoreClient
             from cubbyllm.local_paths import value
             ask = StoreClient(value("CUBBY_WDSTORE_EXE"), value("CUBBY_WD_STORE")).ask
+            from cubby_serve.wd_world import cold_check  # 0136: a run on a store without its cold tier stops
+            if (cold := cold_check(value("CUBBY_WD_STORE"), ask)):
+                raise SystemExit(cold)
         self.ask = ask
         self.src = types.SimpleNamespace(calls=0)        # the audit prints its count of calls
         self.missing: set[str] = set()
