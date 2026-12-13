@@ -285,8 +285,25 @@ where today's writes none.
     - **On the 400:** the store reaches 204 (51.0%, [46.1, 55.9]). A plan can express 131 of them today (32.8%,
       [28.3, 37.5]): one hop and two hops forward.
     - **On the 2,000:** it reaches 1,029 (51.5%, [49.3, 53.6]), and a plan can express 674 (33.7%, [31.7, 35.8]).
+    - **Where the gold is the only candidate** (after Cowork's hand read; `ceiling_unique_0101_2026-12-12.json`,
+      `system_eval/ceiling_unique_0101.py`): "reached" means the gold is among the values the store links to a named
+      item, so the 51% stays an upper bound. Beside it, the reached verdicts where a plan along the gold's own links
+      answers the gold and nothing else: one value (the named item's property holds only the gold; read back, only
+      the gold points at it by that property; two hops, one middle item and only the gold after it), or the one item
+      the named items share (by the gold's own properties):
+      - **the 400:** 52 (13.0%, [10.1, 16.7]), 45 by one value and 7 by a shared item; by class, on_item 47 of 104,
+        on_item_rev 1 of 59, two_hops 4 of 41;
+      - **the 2,000:** 250 (12.5%, [11.1, 14.0]), 225 and 25; on_item 207 of 539, on_item_rev 10 of 275, two_hops
+        33 of 215.
+      - Against Cowork's hand read of the 20 reached: 18 agree. Two differ by the rule: the Carrington Event's
+        "instance of" holds two values (solar storm, geomagnetic storm), so it is not single here; LeBron James's
+        "drafted by" holds only the Cavaliers, so it is single here though the question asks for his 2018 team (the
+        rule asks whether a link singles the gold out, not whether it is the question's link). A first pass let a
+        two-hop chain's middle hold many items, and "the things on the Moon, their 'facet of'" singled out Apollo 17:
+        now each hop holds one value.
     - The questions whose gold the question itself names are kept apart, never counted as reached: 126 of the
-      2,000 and 25 of the 400 (comparisons such as "who has won more, A or B").
+      2,000 and 25 of the 400 (comparisons such as "who has won more, A or B"). 0ade0502 ("LeBron James or Kevin Durant?") is
+      one of them; its line in the to-read log says so (`kept_apart`).
     - By class, on the 400 and the 2,000:
 
       | Class | 400 | 2,000 |
@@ -296,10 +313,11 @@ where today's writes none.
       | `two_hops` | 41 | 215 (160 forward-forward, 55 back-forward) |
       | `elsewhere` | 61 | 317 |
       | `not_found` | 63 | 330 |
-      | `not_a_value` | 64 | 285 |
+      | `not_a_value` (yes/no: not measured) | 64 | 285 |
 
     - **By type, reached on the 2,000:** intersection 174/200, ordinal 169/200, difference 151/200, superlative
-      136/200, generic 269/400, multihop 106/200, count 21/200, comparative 3/200, yes/no 0/200. The intervals are in
+      136/200, generic 269/400, multihop 106/200, count 21/200, comparative 3/200; yes/no: not measured (200: a yes or
+      no is outside the ceiling by definition, though some are decided by one or two statements). The intervals are in
       the log.
     - **A question naming two items** (the 2,000): 322 of them are reached, and in 56 the gold is linked to both.
     - **The names, per named item** (2,000): found by name in the question 73.3% in English and 66.3% in French.

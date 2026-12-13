@@ -210,3 +210,50 @@ def test_a_namesake_list_read_asked_back_leaves_spoken():
     assert R.step(recs["webq:1529"]) == "namesake_asked" and R.step(recs["webq:2"]) == "spoken"
     w = R.wrong_of_spoken(recs, "webq", reads)
     assert (w["spoken"], w["wrong"], w["asked_back_likely_missing"], w["asked_back_ids"]) == (1, 0, 1, ["webq:1529"])
+
+
+# --- after Cowork's hand read: the reached verdicts whose gold is the only candidate (ceiling_unique_0101) ---------
+from system_eval import ceiling_unique_0101 as U  # noqa: E402
+
+
+def _ent(**claims):
+    return {"claims": {p: [{"rank": "normal", "mainsnak": {"datavalue": {"type": "wikibase-entityid", "value": {"id": q}}}}
+                           for q in qs] for p, qs in claims.items()}}
+
+
+class _Wd:
+    def __init__(self, ents, back):
+        self.ents, self.back = ents, back
+
+    def entities(self, qids):
+        return {q: self.ents[q] for q in qids if q in self.ents}
+
+    def pointing_at(self, q, limit):
+        hits = [{"subj": s, "pid": p, "rank": "normal"} for s, p in self.back.get(q, [])]
+        return hits, len(hits)
+
+
+GOLD = [{"qids": ["Q9"]}]
+
+
+def test_one_value_forward_back_and_two_hops():
+    wd = _Wd({"Q1": _ent(P54=["Q9"], P19=["Q9", "Q8"]), "Q5": _ent(P50=["Q2"]), "Q6": _ent(P50=["Q9", "Q7"]),
+              "Q2": _ent(P69=["Q9"])}, {"Q3": [("Q9", "P527")], "Q4": [("Q9", "P527"), ("Q7", "P527")]})
+    L = U.Links(wd, GOLD)
+    on = lambda st: {"class": "on_item", "statements": st}   # noqa: E731
+    assert U.one_value(on([{"item": "Q1", "pid": "P54", "where": "main"}]), L)
+    assert not U.one_value(on([{"item": "Q1", "pid": "P19", "where": "main"}]), L)          # one of two values
+    assert not U.one_value(on([{"item": "Q1", "pid": "P54", "where": "qualifier P580"}]), L)   # a qualifier: never
+    rev = lambda a: {"class": "on_item_rev", "hits": [{"item": "Q9", "pid": "P527", "asked": a}]}   # noqa: E731
+    assert U.one_value(rev("Q3"), L) and not U.one_value(rev("Q4"), L)   # Q4: two items point at it
+    ff = lambda a: {"class": "two_hops", "two_hops": {"paths": [{"kind": "ff", "first": {"item": a, "pid": "P50"},   # noqa: E731
+                                                                 "then": {"pid": "P69"}}]}}
+    assert U.one_value(ff("Q5"), L)                      # Q5 -> Q2 -> Q9, one value a hop
+    assert not U.one_value(ff("Q6"), L)                  # two middle items: never single
+
+
+def test_the_one_item_two_named_items_share():
+    wd = _Wd({"Q1": _ent(P161=["Q9", "Q7"]), "Q2": _ent(P161=["Q9", "Q8"]), "Q3": _ent(P161=["Q9", "Q7"])}, {})
+    assert U.shared({"named": ["Q1", "Q2"]}, U.Links(wd, GOLD))          # Q9 alone is linked to both
+    assert not U.shared({"named": ["Q1", "Q3"]}, U.Links(wd, GOLD))      # Q9 and Q7 both are
+    assert not U.shared({"named": ["Q1"]}, U.Links(wd, GOLD))            # one named item: never shared
