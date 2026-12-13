@@ -332,3 +332,29 @@ On ElevenLabs' 14 readings (7 voices, development material). Nick's readings are
   - **the grid** (6), on the first pass's best: onset 0.5, `w` 1, `s` 0.5, `tau` 20; delays none or up to 40 ms; `g` 0,
     0.5 or 1 (no delays and `g` 0 is the first pass's own setting, so it should give 51.6% again);
   - **the pick:** as the first pass's; the phrase line also read on each population alone, reported.
+- **Found: the phone ends were wrong** (Code B, 2026-12-12). In these Flow history items, ElevenLabs'
+  `character_end_times_seconds` hold each character's duration (start plus it is the next start, in all 16 files). I
+  read them as end times, so every character-timed phone spanned about 1 ms. **Void:** the decoding numbers of the
+  development read (28.8%), of the by-stage read, of the protocol grid (its pick, 3769ec2, is not frozen) and of the
+  STG's first pass (51.6%). **Stand:** the onset, locking, rest and phrase lines, which do not use phone ends.
+  - The fix: the fetch makes durations absolute and says so in each file (`ends_given_as`). The reader refuses an
+    end before its start. Both are tested. The 16 files were fetched again: phones now last 13 to 200 ms (median
+    60), and the word ends match the manifest's.
+  - The phrase line on each population ([log](../../validation/logs/hearing_0131_stg_phrase_2026-12-12.json); starts only, it stands):
+    on the layer "Look" 11 of 14 in all 16 settings; on the onset population alone 14 of 14 in all 16; the onset
+    population bursts at 94% of the other words, the layer at 40% to 56%.
+- **The round** (Nick, 2026-12-12, "One more cortex round", through Cowork: one bounded rework of the STG's readout,
+  its grid here before it runs, a C below the last grid's edge included, ElevenLabs' readings only, one voice held
+  out at a time; then freeze and Nick's readings once, pass or fail). Written before any of it runs:
+  1. **the protocol grid again**, on the fixed labels, exactly as written (8ea2082), to a new pick;
+  2. **the STG's first pass** (ea9f732, its 16 settings); then **the second pass** (4d754d2: delays none or up to
+     40 ms, `g` 0, 0.5 or 1) on the first pass's best. Every setting is decoded under the new protocol at three Cs:
+     the protocol's own, 0.003 and 0.001;
+  3. **the pick**, over every setting and C of both passes: the best decoding among those meeting the rest line and
+     the phrase line as the read computes it (on the layer). If none meets the phrase line, the pick is among those
+     meeting the rest line, and the held read reads the phrase line on the layer as before: a miss stays a miss,
+     unless Nick and Cowork say how it is read before the held read. On a tie, the simpler: the protocol's own C
+     before a smaller one, then the passes' own orders. The first pass's best (for the second pass's base) is chosen
+     by the same rule;
+  4. **freeze:** the sheet's defaults become the pick, and the protocol's C becomes the pick's; the full development
+     read again (`--redo`); then Nick's readings once.

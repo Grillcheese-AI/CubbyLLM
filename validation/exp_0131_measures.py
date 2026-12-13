@@ -174,6 +174,8 @@ def word_chars(chars: list[str], start: list[float], end: list[float]) -> list[l
                 words.append(cur)
             cur = []
         else:
+            if b < a:                                    # a duration read as an end (0131's first fetch) is refused
+                raise ValueError(f"character {c!r} ends at {b} before it starts at {a}")
             cur.append((c, float(a), float(b)))
     if cur:
         words.append(cur)

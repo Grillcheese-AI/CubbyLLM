@@ -96,6 +96,17 @@ def match(items: list[dict], reading: dict, used: set) -> tuple[dict | None, flo
     return best, gap
 
 
+def absolute_ends(start: list[float], end: list[float]) -> tuple[list[float], str]:
+    """The characters' ends as times. A Flow's history items give each character's duration in
+    ``character_end_times_seconds`` (start + it is the next start); those are made absolute. Anything else with an end
+    before its start is refused."""
+    if all(b >= a for a, b in zip(start, end)):
+        return list(end), "end times"
+    if all(abs(a + d - n) < 1e-3 for a, d, n in zip(start, end, start[1:])):
+        return [round(a + d, 6) for a, d in zip(start, end)], "durations, made absolute here"
+    raise SystemExit("the alignment's ends are neither end times nor durations")
+
+
 def elevenlabs(store: pathlib.Path, key: str) -> list[dict]:
     man = json.loads((store / "manifest_elevenlabs.json").read_text(encoding="utf-8"))
     report, cache, used = [], {}, set()
@@ -112,10 +123,10 @@ def elevenlabs(store: pathlib.Path, key: str) -> list[dict]:
             continue
         used.add(it["history_item_id"])
         al = it["alignments"]["alignment"]
+        end, given = absolute_ends(al["character_start_times_seconds"], al["character_end_times_seconds"])
         out.write_text(json.dumps({"source": "elevenlabs history alignment", "history_item_id": it["history_item_id"],
                                    "text": said(it), "characters": al["characters"],
-                                   "start": al["character_start_times_seconds"],
-                                   "end": al["character_end_times_seconds"],
+                                   "start": al["character_start_times_seconds"], "end": end, "ends_given_as": given,
                                    "word_start_gap_s": round(gap, 4)}, indent=0), encoding="utf-8")
         report.append({"file": r["file"], "found": True, "word_start_gap_s": round(gap, 4), "chars": len(al["characters"])})
     return report
@@ -134,6 +145,7 @@ def nick(store: pathlib.Path, key: str, text: str) -> list[dict]:
                 f"Content-Type: audio/wav\r\n\r\n").encode("utf-8") + f.read_bytes() + f"\r\n--{b}--\r\n".encode("utf-8")
         got = _call(key, "/forced-alignment", body, f"multipart/form-data; boundary={b}")
         chars = got.get("characters", [])
+        absolute_ends([c["start"] for c in chars], [c["end"] for c in chars])     # refuses a malformed one before it freezes
         words = [w for w in got.get("words", []) if w.get("text", "").strip()]
         out.write_text(json.dumps({"source": "elevenlabs forced alignment (Nick, 2026-12-12)", "text": text,
                                    "characters": [c["text"] for c in chars], "start": [c["start"] for c in chars],

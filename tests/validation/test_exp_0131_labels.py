@@ -63,3 +63,18 @@ def test_words_span_their_letters():
     assert len(ws) == 23 and ws[0] == {"text": "That", "start": 0.0, "end": 0.04}
     at = SENTENCE.index("dog") * 0.01
     assert (round(ws[11]["start"] - at, 6), round(ws[11]["end"] - at, 6)) == (0.0, 0.03)      # "dog." ends at its g
+
+
+def test_an_end_before_its_start_is_refused():
+    from exp_0131_measures import word_chars
+    with pytest.raises(ValueError):
+        word_chars(list("ab c"), [0.0, 0.1, 0.2, 0.3], [0.1, 0.05, 0.1, 0.1])     # durations, not ends
+
+
+def test_durations_are_made_absolute_and_anything_else_refused():
+    from fetch_0131_alignments import absolute_ends
+    start = [0.0, 0.15, 0.18, 0.21]
+    assert absolute_ends(start, [0.15, 0.03, 0.03, 0.05]) == ([0.15, 0.18, 0.21, 0.26], "durations, made absolute here")
+    assert absolute_ends(start, [0.15, 0.18, 0.21, 0.26])[1] == "end times"
+    with pytest.raises(SystemExit):
+        absolute_ends(start, [0.15, 0.01, 0.03, 0.05])
