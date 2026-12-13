@@ -1,5 +1,5 @@
 # 0135 — A premise the store does not confirm is refused, with what the store holds
-status: open (Code B, after 0131's redo; before 0120's read, which waits for it)
+status: in progress (Code B, 2026-12-12; 0131's redo waits for its key and Nick's readings; before 0120's read, which waits for it)
 written: 2026-12-12 by Cowork, on Code B's finding in 0120 · approved: 2026-12-12 by Nick ("Refuse and say why") · hypothesis: none (a check)
 
 ## Why
