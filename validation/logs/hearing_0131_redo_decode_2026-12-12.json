@@ -1,0 +1,29 @@
+{
+ "order": "0131",
+ "step": "1, redo (development diagnostics)",
+ "phones": 1008,
+ "dims": {
+  "fb": 64,
+  "nerve": 64,
+  "bushy": 64,
+  "chopper": 64,
+  "octopus": 3,
+  "a1": 2048,
+  "stg": 1024,
+  "a1_no_octopus": 2048,
+  "stg_no_octopus": 1024
+ },
+ "decoding": {
+  "fb": 0.4325,
+  "nerve": 0.4067,
+  "bushy": 0.3889,
+  "chopper": 0.3938,
+  "octopus": 0.3889,
+  "a1": 0.3859,
+  "stg": 0.2887,
+  "a1_no_octopus": 0.3641,
+  "stg_no_octopus": 0.2917,
+  "majority": 0.3889,
+  "chance": 0.1667
+ }
+}

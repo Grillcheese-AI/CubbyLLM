@@ -1,5 +1,5 @@
 # 0131 — Cubby's hearing cortex: a cochlea, the brainstem's cells and a cortex sheet, tested on Nick's pangram; then hearing itself speak
-status: blocked, step 1's redo (Code B, 2026-12-12; Nick: "Redo with the redesign"): the octopus cells and the labels are built; it waits for an ElevenLabs key in `validation/.env` (for the character times) and for Nick's readings (the held set) · step 1 read (Code B, 2026-12-11): kill reached on three lines, the read stands · approved (Nick, 2026-12-10: the test sentence; "Both arms" for the front end; "Both" for the audio; his two notes on the auditory pathway and on hearing against speaking); taker: Code B after 0130 step 3 (before 0129 unless Nick says otherwise); the audio by Cowork
+status: blocked, step 1's redo (Code B, 2026-12-12; Nick: "Redo with the redesign"): the development read meets every line but the decoding, which the spectrum itself does not reach under this protocol; nothing frozen, Nick's readings not read; waits for Cowork's call · step 1 read (Code B, 2026-12-11): kill reached on three lines, the read stands · approved (Nick, 2026-12-10: the test sentence; "Both arms" for the front end; "Both" for the audio; his two notes on the auditory pathway and on hearing against speaking); taker: Code B after 0130 step 3 (before 0129 unless Nick says otherwise); the audio by Cowork
 written: 2026-12-10 by Cowork · approved: 2026-12-10 by Nick · hypothesis: H-S18 (step 1), H-S19 (step 2), new · follows: 0097 (the ear as sound, planned), 0098 (timed words), 0110 and 0114 (the SNN on the card)
 
 ## Why
@@ -241,3 +241,36 @@ the octopus cells' onsets and the STG's phrase-onset burst decides when the 450M
     - (3) redesign the octopus cells for speech, on the ElevenLabs readings: a lower rise, and a shorter adaptation
       that still holds the steady-vowel line.
   - Then read Nick's own readings (none have landed yet) once, as the held set.
+
+### Step 1's redo (Code B, 2026-12-12): the development read. Every line met but the decoding; the redo's premise does not hold
+On ElevenLabs' 14 readings (7 voices, development material). Nick's readings are not read.
+- **Built:**
+  - the octopus cells, redesigned on these readings (`63fb785`;
+    [log](../../validation/logs/hearing_0131_octopus_dev_2026-12-12.json));
+  - the phones placed by ElevenLabs' character times through a letter map of the 23 words (`d44095c`);
+  - the 16 readings' alignments, fetched from their history items, each matched to its own take (`912a360`);
+  - `exp_0131_hearing.py --redo` (the new labels, the locking line as amended).
+- **The read** ([log](../../validation/logs/hearing_0131_redo_dev_2026-12-12.json)):
+  - at rest 1.9% and 1.95% (A1, STG), none saturated; deterministic;
+  - **onsets 87.3%** (358 of 410; step 1, 42.9%);
+  - steady vowels at most 2.8 a second a cell;
+  - **locking against the nearest harmonic:** 0.34 to 0.38 under 2 kHz and at most 0.065 over 4 kHz, every reading;
+  - a burst at "That" and "Look" in every reading;
+  - **decoding: STG 28.8%** (A1 38.1%, the filterbank 45.0%, the majority class 38.9%; step 1: 40.2%, 46.5%, 43.5%).
+- **Where the manner is lost** ([log](../../validation/logs/hearing_0131_redo_decode_2026-12-12.json); the same phones and the same
+  decoder at every stage): the filterbank 43.3%, the nerve 40.7%, bushy 38.9%, chopper 39.4%, octopus 38.9%, A1 38.6%,
+  STG 28.9%. With the octopus cells silenced at the sheet's input: A1 36.4%, STG 29.2%, so the redesign is not the cause.
+- **What it says:**
+  1. **The labels were not the limit.** Character-timed phones lift the spectrum's own reading by 1.5 points, to 45%.
+     Under this protocol (a phone's mean over its span, six classes, one speaker held out, about 1,000 phones) the
+     line of 50% is above what the spectrum carries. The nucleus is already at the majority class, and the sheet
+     falls below it: the STG's 1,024 binary neurons, fitted on about 860 training phones, read 10 points under
+     the majority class.
+  2. **The burst line does not discriminate:** the STG bursts within -50 to +150 ms of 90% to 100% of all words, so
+     "That" and "Look" pass by default (step 1 the same: 86% to 100%).
+- **Not done, and why:** nothing is frozen and Nick's readings are not read. The decoding line cannot be met by the
+  redesign as ordered, and reading the held set once would spend it on a known miss. What next is Cowork's call (the
+  inbox), e.g.:
+  - read the held set on the five lines that pass here, with the decoding reported, not lined;
+  - first change the decoding protocol (a phone's time course rather than its mean, its neighbours' context);
+  - change the STG's readout.

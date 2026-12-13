@@ -54,3 +54,12 @@ def test_trailing_punctuation_is_no_letter_and_a_mismatch_raises():
     assert len(words) == 23 and len(words[11]) == 3                            # "dog." keeps d, o, g
     with pytest.raises(ValueError):
         phones_by_chars(_alignment(), _fixture()[:-1], {"AA": "vowel"})
+
+
+def test_words_span_their_letters():
+    from exp_0131_measures import words_by_chars
+    fx = [{"word": w.rstrip(".,"), "phones": []} for w in SENTENCE.split()]
+    ws = words_by_chars(_alignment(), fx)
+    assert len(ws) == 23 and ws[0] == {"text": "That", "start": 0.0, "end": 0.04}
+    at = SENTENCE.index("dog") * 0.01
+    assert (round(ws[11]["start"] - at, 6), round(ws[11]["end"] - at, 6)) == (0.0, 0.03)      # "dog." ends at its g

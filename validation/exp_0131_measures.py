@@ -193,6 +193,14 @@ def _at(times: list[tuple[float, float]], x: float, edge: str) -> float:
     return a + (x - i) * (b - a)
 
 
+def words_by_chars(alignment: dict, fixture: list[dict]) -> list[dict]:
+    """ElevenLabs' character times -> each of the fixture's words as {"text", "start", "end"} (its letters' span)."""
+    words = word_chars(alignment["characters"], alignment["start"], alignment["end"])
+    if len(words) != len(fixture):
+        raise ValueError(f"the alignment has {len(words)} words, the fixture {len(fixture)}")
+    return [{"text": fx["word"], "start": t[0][0], "end": t[-1][1]} for t, fx in zip(words, fixture)]
+
+
 def phones_by_chars(alignment: dict, fixture: list[dict], manner: dict) -> list[dict]:
     """ElevenLabs' character times (``<file>.chars.json``) and the fixture's phones -> each phone's span, placed by
     its letters (``LETTERS``)."""

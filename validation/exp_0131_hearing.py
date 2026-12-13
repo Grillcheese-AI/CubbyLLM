@@ -150,12 +150,16 @@ def main() -> None:
     ap = argparse.ArgumentParser()
     ap.add_argument("--store", required=True)
     ap.add_argument("--out", required=True)
+    ap.add_argument("--redo", action="store_true", help="step 1's redo: words and phones by each reading's character "
+                    "times (<file>.chars.json, letter map), and the locking lines against the nearest harmonic (amended)")
     a = ap.parse_args()
     store = pathlib.Path(a.store)
     man = json.loads((store / "manifest_elevenlabs.json").read_text(encoding="utf-8"))
     fx = json.loads((store / "pangram_phones.json").read_text(encoding="utf-8"))
     reads = [r for r in man["readings"] if r.get("variant") == "original"]
-    log = {"order": "0131", "step": 1, "hypothesis": "H-S18", "readings": len(reads), "synthetic": synthetic_read()}
+    log = {"order": "0131", "step": "1, redo" if a.redo else 1, "hypothesis": "H-S18", "readings": len(reads),
+           "labels": "character times (letter map)" if a.redo else "word times, phones split evenly",
+           "locking_against": "the nearest harmonic" if a.redo else "the pitch", "synthetic": synthetic_read()}
     print("synthetic", log["synthetic"], flush=True)
     sheet = Sheet()
     log["rest"] = at_rest(sheet)
@@ -168,8 +172,12 @@ def main() -> None:
     F, y, spk, log["files"] = {"stg": [], "a1": [], "fb": []}, [], [], {}
     for rd in reads:
         x = M.decode(str(store / rd["file"]))
-        words = [w for w in rd["words"] if w.get("type", "word") == "word"]
-        ph = M.phones(words, fx["words"], fx["manner"])
+        if a.redo:
+            al = json.loads((store / (rd["file"] + ".chars.json")).read_text(encoding="utf-8"))
+            words, ph = M.words_by_chars(al, fx["words"]), M.phones_by_chars(al, fx["words"], fx["manner"])
+        else:
+            words = [w for w in rd["words"] if w.get("type", "word") == "word"]
+            ph = M.phones(words, fx["words"], fx["manner"])
         rep, feats = reading(x, words, ph, sheet)
         name = pathlib.Path(rd["file"]).stem
         log["files"][name] = rep
@@ -184,10 +192,11 @@ def main() -> None:
     on, hit = sum(f["onsets"] for f in fs), sum(f["onsets_hit"] for f in fs)
     st_s = sum(f["steady_s"] for f in fs)
     st_rate = [round(sum(f["steady_spikes"][k] for f in fs) / max(st_s, 1e-9), 2) for k in range(len(Nu.OCTOPUS))]
+    lock = "fine" if a.redo else "pitch"                 # the redo's amended line: against the nearest harmonic
     lines = {"rest": log["rest"]["line"], "deterministic": log["deterministic"],
              "onsets": hit / max(on, 1) >= 0.80, "steady": max(st_rate) <= 10.0,
-             "lock_under_2k": all(f["vs_pitch_under_2k"] >= 0.3 for f in fs),
-             "lock_over_4k": all(f["vs_pitch_over_4k"] <= 0.1 for f in fs),
+             "lock_under_2k": all(f[f"vs_{lock}_under_2k"] >= 0.3 for f in fs),
+             "lock_over_4k": all(f[f"vs_{lock}_over_4k"] <= 0.1 for f in fs),
              "phrase": all(f["burst_that"] and f["burst_look"] for f in fs),
              "decoding": log["decoding"]["stg"] >= 0.50}
     log["pooled"] = {"onsets": on, "onsets_hit": hit, "onsets_share": round(hit / max(on, 1), 4), "steady_s": round(st_s, 2),
