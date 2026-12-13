@@ -174,7 +174,7 @@ def gate_samples(seat) -> None:
     """`seat.emit_samples` (n rows in one decode: order 0120's `plans` vote) spends gen_tokens inside a turn, every
     row's; each row is capped to an equal share of what the frame has left. The seat's own `emit` is not wrapped
     (the slot wrapper's, which calls it, already is)."""
-    if getattr(seat, "_harness_samples_gated", False) or not hasattr(seat, "emit_samples"):
+    if seat is None or getattr(seat, "_harness_samples_gated", False) or not hasattr(seat, "emit_samples"):
         return
     orig = seat.emit_samples
 

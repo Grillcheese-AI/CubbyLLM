@@ -47,7 +47,8 @@ def wire(brain, harness, max_ops: int | None = None, max_queries: int | None = N
     brain.worlds = GatedWorlds(dict(brain.worlds), harness)
     if getattr(brain, "emitter", None) is not None:
         gate_emitter(brain.emitter)
-        gate_samples(getattr(brain.emitter, "inner", brain.emitter))   # order 0120's `plans` vote samples here
+        from cubbyllm.reasoning.plan_turn import programs_seat          # order 0120's `plans` vote samples here
+        gate_samples(programs_seat(brain.emitter))
     harness.brain = RoutedBrain(brain)
     declare_doors(harness, max_ops, max_queries)
     install_vm_door(harness)

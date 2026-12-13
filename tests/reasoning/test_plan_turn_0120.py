@@ -112,3 +112,14 @@ def test_the_harness_charges_every_sampled_row(monkeypatch):
     assert len(rows) == 4 and frame.budget.spent == 4 * 25    # each row capped to an equal share: 100 // 4
     with pytest.raises(RuntimeError):
         seat.emit_samples("p", 4)                              # nothing left: refused before the model runs
+
+
+def test_the_programs_seat_is_found_under_the_served_wrappers():
+    """The served emitter is ContextualEmitter({"programs": SlotEmitter(seat), "talk": ...}) (cubby_serve/build.py)."""
+    from cubbyllm.emit.talk import ContextualEmitter
+    from cubbyllm.reasoning.slots import SlotEmitter
+    seat = Seat()
+    seat.emit = lambda *a, **k: ""
+    served = ContextualEmitter({"programs": SlotEmitter(seat), "talk": types.SimpleNamespace(emit=lambda *a, **k: "")})
+    assert PT.programs_seat(served) is seat and PT.programs_seat(SlotEmitter(seat)) is seat
+    assert PT.programs_seat(types.SimpleNamespace(emit=lambda *a, **k: "")) is None

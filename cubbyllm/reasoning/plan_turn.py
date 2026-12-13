@@ -28,7 +28,7 @@ from .slots import Span, canon, extract, num_value
 from .step_loop import MAX_STEPS, PROMPT_HEAD, PROMPT_TAIL, derivation, parse_emission, render_step, wrap_step
 
 __wiring__ = "WIRED"
-__all__ = ["k_m", "has_quantities", "solve", "answer"]
+__all__ = ["k_m", "has_quantities", "solve", "programs_seat", "answer"]
 
 TEMPERATURE, TOP_K, MAX_NEW = 0.7, 40, 96
 
@@ -136,12 +136,26 @@ def solve(question: str, seat, k: int = 8, m: int = 8, vm=None, world=None, max_
             "settled_early": early}
 
 
+def programs_seat(emitter):
+    """The seat that samples programs: under the served ``ContextualEmitter`` (``adapters["programs"]``) and its
+    ``SlotEmitter`` (``inner``), unwrapped to the bottom first: the wrappers' own ``emit_samples`` route by role with
+    the talk seat's arguments. None when the bottom does not sample."""
+    for _ in range(4):
+        adapters = getattr(emitter, "adapters", None)
+        below = (adapters.get("programs") if isinstance(adapters, dict) and "programs" in adapters
+                 else getattr(emitter, "inner", None))
+        if below is None:
+            break
+        emitter = below
+    return emitter if emitter is not None and hasattr(emitter, "emit_samples") else None
+
+
 def answer(brain, question: str) -> dict:
     """The ``plans`` turn's task record (the shape ``task_answer`` returns, so the turn speaks it the same way)."""
     from .arith_world import ArithmeticWorld
     k, m = k_m()
-    seat = getattr(brain.emitter, "inner", brain.emitter)          # the programs seat under the slot wrapper
-    if not hasattr(seat, "emit_samples"):
+    seat = programs_seat(brain.emitter)
+    if seat is None:
         return {"speak_ok": False, "vm_answer": None, "verdict": "no seat samples here", "plan": None, "facts": []}
     got = solve(question, seat, k=k, m=m, world=ArithmeticWorld())
     said = canon(got["answer"]) if got["answer"] is not None else None
