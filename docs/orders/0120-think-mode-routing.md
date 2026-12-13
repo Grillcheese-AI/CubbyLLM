@@ -57,3 +57,24 @@ grants by kind, budgets); the VM still certifies every fact. A wrong route costs
 - **Not verified here:**
 - **Found on the way:**
 - **Questions:**
+
+### The read, arm T (Code B, 2026-12-12, on the local card; Cowork's go, 22:10)
+- **Only T could run:** P and P+R need the route seat's LoRA (`CB_THINK_ADAPTER`). Its Colab run waits for Nick's units
+  (Tuesday 2026-12-15); the read resumes by turn and arm, so those arms join the same rows.
+- **Setup:** behind the harness, `CB_PREMISE_CHECK=1` as 0135 built it; the mixed 300 hold **0 premise forms** (EN and
+  FR, by 0135's reader); boot 135 s; the conversation emptied before each turn.
+- **Found and fixed on the way (`aaa8fb0`):** turn 3 crashed the harness's turn and the read. The slot check's
+  `SlotRefused` (an emitted program with unknown slots), by design a refusal, was caught by nothing on the brain's
+  reasoning path. It is now a refused task (not spoken, the VM not run), pinned by a test. Turns 0 to 2 (talk, memory,
+  talk) ran before the fix and never reach that path; the rest ran with it.
+- **T** ([log](../../validation/logs/exp_0120_read_2026-12-12.json)): right 80, spoken wrong 7, refused 213 of 300; median 3.9 s a turn.
+  | item | right | wrong | refused |
+  |---|---|---|---|
+  | facts (100) | 5 | 1 | 94 |
+  | talk (100) | 25 | 0 | 75 |
+  | memory (50) | 50 | 0 | 0 |
+  | plans (50) | 0 | 6 | 44 |
+  - All 7 spoken wrong are misroutes: the thalamus sent the question to talk, and the model spoke on its own
+    (6 word problems, 1 fact). The 75 talk refusals are the reverse: talk lines sent to the reasoning path, which
+    found nothing.
+- **The line and the kill** wait for P+R.

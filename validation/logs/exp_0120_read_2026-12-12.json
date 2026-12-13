@@ -1,0 +1,57 @@
+{
+ "order": "0120",
+ "arms": {
+  "T": {
+   "all": {
+    "right": 80,
+    "wrong": 7,
+    "refused": 213,
+    "other": 0,
+    "n": 300,
+    "right_share": 0.2667,
+    "wrong_share": 0.0233
+   },
+   "items": {
+    "facts": {
+     "right": 5,
+     "wrong": 1,
+     "refused": 94,
+     "other": 0,
+     "n": 100,
+     "right_share": 0.05,
+     "wrong_share": 0.01
+    },
+    "memory": {
+     "right": 50,
+     "wrong": 0,
+     "refused": 0,
+     "other": 0,
+     "n": 50,
+     "right_share": 1.0,
+     "wrong_share": 0.0
+    },
+    "plans": {
+     "right": 0,
+     "wrong": 6,
+     "refused": 44,
+     "other": 0,
+     "n": 50,
+     "right_share": 0.0,
+     "wrong_share": 0.12
+    },
+    "talk": {
+     "right": 25,
+     "wrong": 0,
+     "refused": 75,
+     "other": 0,
+     "n": 100,
+     "right_share": 0.25,
+     "wrong_share": 0.0
+    }
+   },
+   "ms_median": 3873.5
+  }
+ },
+ "route_read": {},
+ "line": null
+}
