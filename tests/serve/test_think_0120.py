@@ -218,3 +218,16 @@ def test_the_rows_carry_the_emitters_prompt_and_a_val_split_of_the_train_rows():
     rows = trainer_rows(train, seed=120)
     assert sum(r["split"] == "val" for r in rows) == 2 and rows[0]["prompt"] == "Question:\nq0\nProgram:\n"
     assert TR.parse(rows[0]["program"], menu=TR.MENU) == (["plans", "math"], [])
+
+
+def test_an_adapter_folder_has_a_sha_of_its_files(tmp_path):
+    """The harness's 450M boot hashes its adapters, which are folders (order 0120 found it opening one as a file)."""
+    from cubby_serve.harness_rules import file_sha
+    (tmp_path / "a").mkdir()
+    (tmp_path / "a" / "emitter_lora.json").write_text("{}")
+    (tmp_path / "a" / "emitter_lora.safetensors").write_bytes(b"\x00" * 8)
+    first = file_sha(tmp_path / "a")
+    assert len(first) == 64 and first == file_sha(tmp_path / "a")
+    (tmp_path / "a" / "emitter_lora.json").write_text('{"rank": 16}')
+    assert file_sha(tmp_path / "a") != first
+    assert file_sha(tmp_path / "a" / "emitter_lora.json") != first          # a file is hashed as before

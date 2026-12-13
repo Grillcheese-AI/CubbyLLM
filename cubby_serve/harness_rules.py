@@ -80,6 +80,15 @@ def sha(obj: Any) -> str:
 
 
 def file_sha(path: str | os.PathLike, chunk: int = 1 << 20) -> str:
+    """A file's sha256; a folder's (a 450M LoRA adapter is a folder) over its files' relative names and sha256s,
+    in name order (order 0120 found the harness's 450M boot opening a folder as a file)."""
+    if os.path.isdir(path):
+        h = hashlib.sha256()
+        for root, _, names in sorted(os.walk(path)):
+            for n in sorted(names):
+                p = os.path.join(root, n)
+                h.update(f"{os.path.relpath(p, path).replace(os.sep, '/')}\0{file_sha(p, chunk)}\n".encode())
+        return h.hexdigest()
     h = hashlib.sha256()
     with open(path, "rb") as f:
         for b in iter(lambda: f.read(chunk), b""):
