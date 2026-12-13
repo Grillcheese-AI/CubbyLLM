@@ -1,6 +1,6 @@
 # 0101 — The system read again on a fixed sample: where the questions are lost, and what the refusals cost
-status: open (Code A, after 0100)
-written: 2026-12-04 by Cowork (Nick: "yes" to writing it) · approved: 2026-12-04 by Nick ("after 0100") · amended: 2026-12-04 (step 7, the ceiling; Nick: "yes") · hypothesis: none of its own (the system paper: H-E14, H-E15, H-E16)
+status: in progress (Code A, 2026-12-12; moved ahead of 0100's steps 1 to 4 by Nick on 2026-12-12, "yes"; 0100 resumes after it)
+written: 2026-12-04 by Cowork (Nick: "yes" to writing it) · approved: 2026-12-04 by Nick ("after 0100") · amended: 2026-12-04 (step 7, the ceiling; Nick: "yes"); 2026-12-12 (step 8, an arm on 0109's entity base; Nick: "Swap the base, no training") · hypothesis: none of its own (the system paper: H-E14, H-E15, H-E16)
 
 ## Why
 Nick brought an outside text on 2026-12-04 that calls the store "the biggest infrastructure blocker", now removed,
@@ -114,6 +114,57 @@ Arm C of 0054 only, with its harness (`validation/system_eval/`); the CPU at hom
   only what the store reaches.
 - SimpleQA's and MKQA's parts of 0055's audit: they stay with 0055.
 - Making the gate read spans: 0102 (proposed).
+
+## Cowork's addendum (2026-12-12): step 8, an arm on 0109's entity base (Nick: "Swap the base, no training")
+
+0054's "after" puts the loss in the proposer: with the store on, no plan for 3,759 of 4,326 SimpleQA questions. 0109's
+continuation of the 450M (`more_A_slotb.pt`, step 9,071, 1.78B tokens, 30% of the draw Wikidata entity lines with
+their facts) reads entities far better than today's base: held-out entity lines 3.97 -> 1.20, and the era of 63 of
+82 pre-modern entities, where today's base places 0. A base that knows what a question's names are may write a plan
+where today's writes none.
+
+- **What it brings:** a direct read of whether the entity training moves Cubby's largest loss, the questions that
+  never become a program.
+- **Over a conventional model:** knowing more entities does not let Cubby say more from memory. It only helps it
+  write the program; the VM still checks every fact against the store, so nothing the base holds is spoken.
+- **In plain words:** we check whether Cubby, after training on Wikidata's entity descriptions, understands more of
+  the questions it is asked.
+
+**Build (Code A), after step 3's served arm:**
+
+8. **The arm on the entity base.**
+   - Export `more_A_slotb.pt` with `validation/export_base.py` (it loads `train_base` checkpoints, router included);
+     its sha256 in the log. The checkpoint and the export stay off the repo.
+   - The trunk loads that export with the adapters and flags of step 3's served arm. 0048's guard is lifted for this
+     arm only, by an argument of 0101's bench, never by a serving flag or a variable serving reads. Every record of
+     the arm names both bases and both hashes. Serving and the guard are unchanged.
+   - **A preflight first, before any full run:** 50 ids a set from step 1 and 50 of Mintaka's English from step 2,
+     the same 200 on both bases. On another base the programs adapter has written no program before (0048: S0 on
+     `base450m`'s export). If the entity base writes a parseable program for fewer than half as many of the 200 as
+     today's base, the arm stops and is reported as "the pairing does not hold". The next step is then S0's adapter
+     trained on the entity base (0048: an adapter trains in minutes on Colab), on Nick's yes, read on the same ids.
+     Colab's units are out until Tuesday 2026-12-15 (Nick, 2026-12-12: "try the swap first").
+   - **The trained arm** (Nick, 2026-12-12: "a few credits left on another account for maybe 2-3 hours"): S0's
+     start, data and recipe on the entity base, `cubby450m_s0_entity`, from `notebooks/emitter_entity_0101.ipynb`
+     (Nick runs it on an A100 from his second account, whose Drive is full: it writes nothing to Drive, and the adapter
+     comes home as `cubby450m_s0_entity.zip`, with the base's sha256 beside it). The base is exported at home, as the
+     first bullet says, from `more_A_slotb.pt` (6.9 GB on Drive, owned by the second account).
+     Only the base differs from S0. It records its own base, so 0048's guard holds for it once
+     `validation/adapter_base_hash.py` writes the pairing's hash after one program. It is read on the same ids as the
+     swap, beside it, with the same funnel. The swap's preflight still runs; if the swap stops there, the trained arm
+     is read alone.
+   - Otherwise the arm runs on every id of steps 1 and 2, English and French, and gives step 4's funnel.
+
+**Acceptance (added, pre-registered):**
+- **Reported, no gate:** per set, the arm's funnel beside the served arm's; the ids that move from no plan to a plan,
+  and back, counted and listed; spoken, right by the normalizer and read wrong, with intervals; seconds a question.
+- **How it is read:** the trained arm is the read of the base; the swap only shows whether today's adapter carries
+  over. A loss in the swap shows that the pairing does not hold, not that the base is worse. The trained arm still
+  differs from S0 in one way besides the base: its start (the Gate A adapter) was trained on today's base. If more ids move from no plan to a plan than back
+  on at least two of the four sets (SimpleQA, NQ, WebQuestions, Mintaka in English) and no wrong answer is added,
+  the next step is an order to serve the entity base, with its own gate.
+- **Wrong:** any wrong spoken answer of the arm is read by cause, as 0054's eight were.
+- **Nothing served changes.** The one training is the trained arm's adapter, on Colab, on Nick's run.
 
 ## Report
 <!-- Claude Code fills this in, then sets status: review -->
