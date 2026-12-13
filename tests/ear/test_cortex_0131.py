@@ -5,6 +5,10 @@
 - the nucleus: octopus cells fire once at each onset and not in a steady vowel, and catch dense onsets from a dip;
   choppers follow the level;
 - the sheet: calibrated on silence, both layers rest within 1% to 4%, none saturated; the STG bursts after a pause.
+- the STG's populations (step 1's redo): A1 and step 1's onset wiring kept; the sustained neurons read a band and its
+  flanks, hold through a vowel and follow their band.
+- the delays partition the sustained synapses and move their answer later; the recurrent weights keep Dale's law; the
+  stepped population with no recurrent weight is the same neurons as the whole-timeline run.
 """
 from __future__ import annotations
 
@@ -123,7 +127,63 @@ def test_the_sheet_rests_in_band_and_the_stg_bursts_after_a_pause():
         assert (rest[k].mean(0) > 0.5).sum() == 0                # nothing saturates
     x = np.concatenate([_gap(0.4), _vowel(0.5), _gap(0.6), _vowel(0.5), _gap(0.2)])
     out = sh(Nu.nucleus(coch(x)))
-    share = out["stg"].mean(1)
+    share = out["stg"][:, :sh.n_on].mean(1)                       # the onset population
     for onset in (400, 1500):
         assert share[onset:onset + 60].mean() > 3 * share[onset - 100:onset].mean()
         assert share[onset:onset + 60].mean() > 2 * share[onset + 200:onset + 400].mean()   # a burst, not a level
+
+
+def test_the_stg_populations_keep_a1_and_step1s_onset_wiring():
+    full, half = Sheet(per=8, stg=256), Sheet(per=8, stg=256, onset=0.5, band=1, surround=0.5)
+    assert all(np.array_equal(full.W[k], half.W[k]) for k in ("tono", "octopus"))      # A1 unchanged
+    assert full.n_on == 256 and full.W["sus"].shape[0] == 0                             # onset=1.0: step 1's layer
+    assert half.n_on == 128 and (full.W["stg"][:128] != half.W["stg"]).nnz == 0         # the onset rows are step 1's
+
+
+def test_sustained_neurons_read_a_band_and_its_flanks():
+    sh = Sheet(per=8, stg=64, onset=0.5, band=2, surround=0.5)
+    W = sh.W["sus"].tocoo()
+    d = np.abs(sh.home[W.col] - sh.sus_home[W.row])
+    assert np.all(d[W.data > 0] <= 2) and np.all((d[W.data < 0] > 2) & (d[W.data < 0] <= 6))
+
+
+def test_the_sustained_population_holds_through_a_vowel_and_follows_its_band():
+    coch = C.Cochlea()
+    sh = Sheet(per=8, stg=256, onset=0.25, band=1, surround=0.5, tau_sus=20.0)
+    sh.calibrate(Nu.nucleus(coch(_gap(1.0))))
+    out = sh(Nu.nucleus(coch(np.concatenate([_gap(0.4), _vowel(0.6), _gap(0.2)]))))
+    sus = out["stg"][:, sh.n_on:]
+    early, late = sus[400:460].mean(), sus[800:1000].mean()
+    assert late > 2 * sus[100:400].mean() and late > 0.5 * early                        # it holds, it does not fade
+    t = np.arange(int(0.5 * FS)) / FS
+    hi = 0.05 * np.sin(2 * np.pi * 3000 * t)
+    got = sh(Nu.nucleus(coch(np.concatenate([_gap(0.3), hi]))))["stg"][300:, sh.n_on:].mean(0)
+    cf = coch(_gap(0.01))["cf"]
+    near = np.abs(cf[sh.sus_home] - 3000) < 600
+    assert got[near].mean() > 2 * got[cf[sh.sus_home] < 800].mean()                    # a 3 kHz tone, its band fires
+
+
+def test_the_delays_partition_the_synapses_and_answer_later():
+    flat, late = Sheet(per=8, stg=64, onset=0.5, band=1), Sheet(per=8, stg=64, onset=0.5, band=1, delays=40)
+    assert list(flat.W["by_lag"]) == [0] and set(late.W["by_lag"]) <= {0, 10, 20, 30, 40}
+    assert abs(sum(late.W["by_lag"].values()) - late.W["sus"]).sum() < 1e-6
+    a1 = np.zeros((400, flat.home.size), np.uint8)
+    a1[100] = 1                                                  # one spike in every A1 neuron
+    f, d = flat.stg_currents(a1)[:, flat.n_on:], late.stg_currents(a1)[:, late.n_on:]
+    assert d[100:110].sum() < 0.5 * f[100:110].sum()            # less at once
+    assert abs(d.sum() - f.sum()) < 0.1 * abs(f.sum())           # the same input, later
+
+
+def test_the_recurrence_keeps_dale_and_stepping_is_the_same_neurons():
+    from cubbyllm.ear.cortex.sheet import K_REC, _neurons
+    sh = Sheet(per=8, stg=128, onset=0.5, band=1, recur=1.0)
+    W = sh.W["rec"].tocsc()
+    assert W.diagonal().sum() == 0 and np.all(np.diff(sh.W["rec"].indptr) == K_REC)
+    signs = [np.unique(np.sign(W[:, j].data)) for j in range(W.shape[1]) if W[:, j].nnz]
+    assert all(len(v) == 1 for v in signs)                       # a source is excitatory or inhibitory, not both
+    assert 0.1 < np.mean([v[0] < 0 for v in signs]) < 0.3
+    cur = np.random.default_rng(0).normal(0.3, 0.5, (300, 64)).astype(np.float32)
+    from scipy.sparse import csr_matrix
+    sh.W["rec"] = csr_matrix((64, 64), dtype=np.float32)
+    assert np.array_equal(sh._stepped(cur), _neurons(cur))
+

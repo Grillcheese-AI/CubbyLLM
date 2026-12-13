@@ -20,6 +20,10 @@ In order:
    C = 0.1 fixed before any fit). Line: >= 50% right. The same on A1 and on the filterbank, reported; the majority
    class reported beside chance.
 
+With ``--redo`` (step 1's redo): the phones by the readings' character times, the locking lines against the nearest
+harmonic, the sheet's STG with its two populations, and the decoding under the frozen protocol
+(``exp_0131_decode_dev.FROZEN``). Without it, step 1's read as it ran (``Sheet(onset=1.0)``).
+
 Wired: STANDALONE (order 0131's read).
 """
 from __future__ import annotations
@@ -69,12 +73,14 @@ def at_rest(sheet: Sheet) -> dict:
     r = run(sil, sheet, seed=132)
     sat = {k: int((r[k].mean(0) > 0.5).sum()) for k in ("a1", "stg")}
     share = {k: round(float(r[k].mean()), 4) for k in ("a1", "stg")}
-    return {"calibrated": [round(g, 4) for g in got], "offsets": [round(sheet.a1_offset, 4), round(sheet.stg_offset, 4)],
+    return {"calibrated": [round(g, 4) for g in got],
+            "offsets": [round(sheet.a1_offset, 4), round(sheet.stg_offset, 4), round(sheet.sus_offset, 4)],
             "share": share, "saturated": sat, "nerve_rate": round(float(r["nerve"]["spikes"].mean() * FS), 2),
             "line": all(0.01 <= v <= 0.04 for v in share.values()) and not any(sat.values())}
 
 
-def reading(x: np.ndarray, words: list[dict], ph: list[dict], sheet: Sheet) -> tuple[dict, dict]:
+def reading(x: np.ndarray, words: list[dict], ph: list[dict], sheet: Sheet, protocol: dict | None = None
+            ) -> tuple[dict, dict]:
     t0 = time.perf_counter()
     r = run(x, sheet)
     secs = time.perf_counter() - t0
@@ -96,12 +102,18 @@ def reading(x: np.ndarray, words: list[dict], ph: list[dict], sheet: Sheet) -> t
     look = [i for i, w in enumerate(words) if w["text"].strip(",.").lower() == "look"][0]
     feats = {k: [] for k in ("stg", "a1", "fb")}
     bm2 = r["nerve"]["bm"].astype(np.float64) ** 2
-    for p in ph:
+    for p in ph if protocol is None else ():
         a, b = int(p["start"] * 1000), max(int(p["start"] * 1000) + 1, int(p["end"] * 1000))
         dur = (b - a) / 1000.0
         feats["stg"].append(r["stg"][a:b].sum(0) / dur)
         feats["a1"].append(r["a1"][a:b].sum(0) / dur)
         feats["fb"].append(10 * np.log10(bm2[:, a * 16:b * 16].mean(1) + 1e-12))
+    if protocol is not None:                             # the redo: the frozen protocol (exp_0131_decode_dev)
+        from exp_0131_decode_dev import features
+        T = r["stg"].shape[0]
+        fbm = bm2[:, :T * 16].reshape(bm2.shape[0], T, 16).mean(2)
+        feats = {"stg": features(r["stg"].T, ph, protocol, False), "a1": features(r["a1"].T, ph, protocol, False),
+                 "fb": features(fbm, ph, protocol, True)}
     ch = Nu.per_channel(nuc["chopper"], np.arange(nuc["chopper"].shape[0]), nuc["chopper"].shape[0])
     cors = []
     for t, f in zip(times, f0):
@@ -124,7 +136,16 @@ def reading(x: np.ndarray, words: list[dict], ph: list[dict], sheet: Sheet) -> t
            "stg_share": round(float(r["stg"].mean()), 4), "a1_share": round(float(r["a1"].mean()), 4),
            "chopper_spectrum_r": round(float(np.mean(cors)), 3) if cors else None,
            "pv_onset_latency_ms": round(float(np.median(lat)), 1) if lat else None}
-    return rep, {k: np.array(v, np.float32) for k, v in feats.items()}
+    return rep, {k: np.asarray(v, np.float32) for k, v in feats.items()}
+
+
+def decode_frozen(F: dict, y: np.ndarray, spk: np.ndarray) -> dict:
+    """The redo's decoding: the frozen protocol's features, its C, one speaker held out at a time."""
+    from exp_0131_decode_dev import FROZEN, loso
+    out = {k: loso(X, y, spk, FROZEN["C"])[0] for k, X in F.items()}
+    vals, cnt = np.unique(y, return_counts=True)
+    return {**out, "majority": round(float(cnt.max() / len(y)), 4), "chance": round(1.0 / len(vals), 4),
+            "protocol": FROZEN}
 
 
 def decode_manner(F: dict, y: np.ndarray, spk: np.ndarray) -> dict:
@@ -161,7 +182,10 @@ def main() -> None:
            "labels": "character times (letter map)" if a.redo else "word times, phones split evenly",
            "locking_against": "the nearest harmonic" if a.redo else "the pitch", "synthetic": synthetic_read()}
     print("synthetic", log["synthetic"], flush=True)
-    sheet = Sheet()
+    sheet = Sheet() if a.redo else Sheet(onset=1.0)       # step 1's read: its STG, the one population
+    frozen = None
+    if a.redo:
+        from exp_0131_decode_dev import FROZEN as frozen
     log["rest"] = at_rest(sheet)
     print("rest", log["rest"], flush=True)
     x0 = M.decode(str(store / reads[0]["file"]))
@@ -178,7 +202,7 @@ def main() -> None:
         else:
             words = [w for w in rd["words"] if w.get("type", "word") == "word"]
             ph = M.phones(words, fx["words"], fx["manner"])
-        rep, feats = reading(x, words, ph, sheet)
+        rep, feats = reading(x, words, ph, sheet, frozen)
         name = pathlib.Path(rd["file"]).stem
         log["files"][name] = rep
         print(name, {k: v for k, v in rep.items() if "by_channel" not in k}, flush=True)
@@ -187,7 +211,7 @@ def main() -> None:
         y += [p["manner"] for p in ph]
         spk += ["_".join(name.split("_")[1:-1])] * len(ph)
     F = {k: np.concatenate(v) for k, v in F.items()}
-    log["decoding"] = decode_manner(F, np.array(y), np.array(spk))
+    log["decoding"] = (decode_frozen if a.redo else decode_manner)(F, np.array(y), np.array(spk))
     fs = log["files"].values()
     on, hit = sum(f["onsets"] for f in fs), sum(f["onsets_hit"] for f in fs)
     st_s = sum(f["steady_s"] for f in fs)

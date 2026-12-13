@@ -9,12 +9,22 @@ sparse STG layer over it. Steps of 1 ms; the nucleus's spikes are binned to it.
 - **PV+ (fast):** one cell group a channel, driven by the drive's change in either direction (a 2 ms average against a
   10 ms one), so it fires at onsets, offsets and gaps. Its activity divides the excitatory drive (gain control):
   ``drive / (1 + PV_GAIN * pv)``.
-- **STG:** ``STG`` neurons, each reading ``FAN`` random A1 neurons through depressing synapses (each A1 neuron's
-  resource falls by ``U`` of itself at its spikes and recovers over ``RECOVER_MS``, 400 ms), so after a pause the
-  resources are full and the layer bursts at a phrase onset. The readouts (manner, voicing, phrase onset) are linear,
-  fitted by the caller.
-- **The offsets:** A1's and STG's are calibrated on silence so that ``REST`` (2%) of the (ms, neuron) pairs fire at
-  rest (0097's rule, here on silence, not on speech).
+- **STG:** ``STG`` neurons in two populations (step 1's redo; after the human STG's onset and sustained zones):
+  - **onset** (the first ``onset`` share): each reads ``FAN`` random A1 neurons through depressing synapses (each A1
+    neuron's resource falls by ``U`` of itself at its spikes and recovers over ``RECOVER_MS``, 400 ms), so after a
+    pause the resources are full and they burst at a phrase onset;
+  - **sustained** (the rest): each has a home channel and reads ``FAN`` A1 neurons within ``band`` channels of it
+    (excitatory) and ``FAN`` from the next ``2 band`` channels on each side (inhibitory, times ``surround``), through
+    synapses that do not depress, its current low-passed over ``tau_sus`` ms: a spectral-contrast detector.
+    With ``delays`` (ms, a multiple of 10), each of its synapses has a fixed axonal delay drawn from 0, 10, ...,
+    ``delays``: a spectrotemporal pattern over its band. With ``recur`` (> 0), the population is recurrent, as a
+    liquid state machine's: each neuron gets ``K_REC`` synapses from the others (a fifth of the neurons inhibitory,
+    four times as strong, so excitation and inhibition balance), the spikes of one ms entering the next through a
+    ``TAU_REC`` synapse; then it is stepped on the CPU (numpy GIF), whatever ``CB_GIF_CARD``.
+  - ``onset=1.0`` is step 1's layer, bit for bit. The readouts (manner, voicing, phrase onset) are linear, fitted by
+    the caller.
+- **The offsets:** A1's and each STG population's are calibrated on silence so that ``REST`` (2%) of the (ms,
+  neuron) pairs fire at rest (0097's rule, here on silence, not on speech).
 - **The neurons:** 0053's GIF (numpy) with one spike a step at most (``L=1``); with ``CB_GIF_CARD=1``, 0114's
   ``CardGIF`` on the card, the same bits.
 
@@ -35,6 +45,7 @@ MS = FS // 1000
 PER, STG, FAN, REST = 32, 1024, 64, 0.02
 SST, SST_MS, PV_GAIN = 0.8, 300.0, 2.0
 U, RECOVER_MS = 0.3, 400.0
+K_REC, TAU_REC = 16, 5.0
 
 
 def binned(spk: np.ndarray, step: int = MS) -> np.ndarray:
@@ -66,6 +77,13 @@ class Sheet:
     seed: int = 131
     a1_offset: float = 0.0
     stg_offset: float = 0.0
+    onset: float = 1.0
+    band: int = 1
+    surround: float = 0.0
+    tau_sus: float = 5.0
+    sus_offset: float = 0.0
+    delays: int = 0
+    recur: float = 0.0
     W: dict = field(default_factory=dict)
 
     def __post_init__(self) -> None:
@@ -81,6 +99,15 @@ class Sheet:
                   "stg": csr_matrix((w.reshape(-1), (np.repeat(np.arange(self.stg), self.fan), idx.reshape(-1))),
                                     shape=(self.stg, n), dtype=np.float32)}
         self.home = home
+        self.n_on = int(round(self.stg * self.onset))
+        self.W["stg"] = self.W["stg"][:self.n_on]                      # step 1's draws kept: A1's weights unchanged
+        self.W["sus"], self.sus_home = _banded(home, self.stg - self.n_on, self.fan, self.band, self.surround,
+                                               self.seed + 1)
+        m, rng = self.stg - self.n_on, np.random.default_rng(self.seed + 2)
+        sus = self.W["sus"].tocoo()
+        lag = rng.choice(np.arange(0, self.delays + 1, 10), sus.nnz) if self.delays else np.zeros(sus.nnz, int)
+        self.W["by_lag"] = {int(d): _keep(sus, lag == d) for d in np.unique(lag)}
+        self.W["rec"] = _recurrent(m, self.recur, self.seed + 3)
 
     def drive(self, nuc: dict) -> dict:
         """The nucleus's spikes -> the A1 drive by channel and its interneurons, per ms."""
@@ -98,7 +125,49 @@ class Sheet:
         return _lp(np.maximum(x, 0.0), 2.0).T
 
     def stg_currents(self, a1: np.ndarray) -> np.ndarray:
-        """(ms, A1) spikes -> (ms, STG) currents through depressing synapses."""
+        """(ms, A1) spikes -> (ms, STG) currents: the onset population's, then the sustained one's."""
+        on = self._onset_currents(a1)
+        if self.n_on == self.stg:
+            return on
+        x, T = a1.T.astype(np.float32), a1.shape[0]
+        ff = np.zeros((self.stg - self.n_on, T), np.float32)
+        for d, W in self.W["by_lag"].items():
+            ff[:, d:] += np.asarray(W @ x[:, :T - d], np.float32)
+        return np.concatenate([on, _lp(ff, self.tau_sus).T], axis=1)
+
+    def _offsets(self) -> np.ndarray:
+        return np.repeat(np.float32([self.stg_offset, self.sus_offset]), [self.n_on, self.stg - self.n_on])
+
+    def stg_layer(self, a1: np.ndarray) -> np.ndarray:
+        """(ms, A1) spikes -> (ms, STG) spikes (0 or 1)."""
+        y, k = self.stg_currents(a1), self.n_on
+        if not self.recur or k == self.stg:
+            return _neurons(y + self._offsets())
+        return np.concatenate([_neurons(y[:, :k] + np.float32(self.stg_offset)),
+                               self._stepped(y[:, k:] + np.float32(self.sus_offset))], axis=1)
+
+    def _stepped(self, cur: np.ndarray) -> np.ndarray:
+        """(ms, sustained) feedforward currents -> spikes, the recurrent input of one ms entering the next."""
+        from ...selfimprove.gif import GIF
+        g, W, decay = GIF(L=1, tau=10.0, threshold=1.0, alpha=0.01), self.W["rec"], np.float32(np.exp(-1.0 / TAU_REC))
+        out, state, r = np.empty_like(cur), None, np.zeros(cur.shape[1], np.float32)
+        for t in range(cur.shape[0]):
+            s, state = g.run((cur[t] + r)[None, None], state)
+            out[t] = s[0, 0]
+            r = decay * r + np.asarray(W @ out[t], np.float32)
+        return out
+
+    def calibrate_stg(self, a1: np.ndarray, iters: int = 20) -> float:
+        """Each population's offset on a silence's A1 spikes -> the layer's share reached."""
+        y, k = self.stg_currents(a1), self.n_on
+        self.stg_offset = _bisect(lambda o: float(_neurons(y[:, :k] + np.float32(o)).mean()), iters)
+        if k < self.stg:
+            run = self._stepped if self.recur else _neurons
+            self.sus_offset = _bisect(lambda o: float(run(y[:, k:] + np.float32(o)).mean()), iters)
+        return float(self.stg_layer(a1).mean())
+
+    def _onset_currents(self, a1: np.ndarray) -> np.ndarray:
+        """(ms, A1) spikes -> (ms, onset) currents through depressing synapses."""
         T, n = a1.shape
         res, rec = np.ones(n, np.float32), np.float32(1.0 / RECOVER_MS)
         eff = np.empty((T, n), np.float32)
@@ -110,7 +179,7 @@ class Sheet:
     def __call__(self, nuc: dict) -> dict:
         d = self.drive(nuc)
         a1 = _neurons(self.a1_currents(d) + np.float32(self.a1_offset))
-        stg = _neurons(self.stg_currents(a1) + np.float32(self.stg_offset))
+        stg = self.stg_layer(a1)
         return {"a1": a1.astype(np.uint8), "stg": stg.astype(np.uint8), "pv": d["pv"], "sst": d["sst"]}
 
     def calibrate(self, nuc: dict, iters: int = 20) -> tuple[float, float]:
@@ -119,9 +188,45 @@ class Sheet:
         x = self.a1_currents(d)
         self.a1_offset = _bisect(lambda o: float(_neurons(x + np.float32(o)).mean()), iters)
         a1 = _neurons(x + np.float32(self.a1_offset))
-        y = self.stg_currents(a1)
-        self.stg_offset = _bisect(lambda o: float(_neurons(y + np.float32(o)).mean()), iters)
-        return float(a1.mean()), float(_neurons(y + np.float32(self.stg_offset)).mean())
+        return float(a1.mean()), self.calibrate_stg(a1, iters)
+
+
+def _banded(home: np.ndarray, m: int, fan: int, band: int, surround: float, seed: int):
+    """``m`` sustained neurons -> their (m, A1) weights and home channels: ``fan`` excitatory within ``band`` channels
+    of the home, ``fan`` inhibitory (times ``surround``) from the next ``2 band`` on each side. Drawn the same whatever
+    ``surround``."""
+    from scipy.sparse import csr_matrix
+    rng = np.random.default_rng(seed)
+    rows, cols, vals = [], [], []
+    centres = rng.integers(0, int(home.max()) + 1, m)
+    for j, c in enumerate(centres):
+        d = np.abs(home - c)
+        for pool, sign in ((np.flatnonzero(d <= band), 1.0), (np.flatnonzero((d > band) & (d <= 3 * band)), -surround)):
+            pick = rng.choice(pool, fan, replace=len(pool) < fan)
+            rows.append(np.full(fan, j)), cols.append(pick)
+            vals.append(sign * rng.uniform(0.5, 1.5, fan) / np.sqrt(fan))
+    if not m:
+        return csr_matrix((0, len(home)), dtype=np.float32), centres
+    return csr_matrix((np.concatenate(vals), (np.concatenate(rows), np.concatenate(cols))), shape=(m, len(home)),
+                      dtype=np.float32), centres
+
+
+def _keep(W, mask: np.ndarray):
+    from scipy.sparse import csr_matrix
+    return csr_matrix((W.data[mask], (W.row[mask], W.col[mask])), shape=W.shape, dtype=np.float32)
+
+
+def _recurrent(m: int, g: float, seed: int):
+    """(m, m) recurrent weights: ``K_REC`` sources a neuron, none itself; a fifth of the sources inhibitory (Dale: a
+    source's sign is its own), four times as strong; times ``g``."""
+    from scipy.sparse import csr_matrix
+    if not g or m < 2:
+        return csr_matrix((m, m), dtype=np.float32)
+    rng = np.random.default_rng(seed)
+    sign = np.where(rng.random(m) < 0.2, -4.0, 1.0)
+    src = np.stack([rng.choice(np.delete(np.arange(m), i), K_REC, replace=False) for i in range(m)])
+    w = g * rng.uniform(0.5, 1.5, (m, K_REC)) / np.sqrt(K_REC) * sign[src]
+    return csr_matrix((w.reshape(-1), (np.repeat(np.arange(m), K_REC), src.reshape(-1))), shape=(m, m), dtype=np.float32)
 
 
 def _bisect(share, iters: int, lo: float = -5.0, hi: float = 5.0) -> float:

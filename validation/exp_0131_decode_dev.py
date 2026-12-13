@@ -36,6 +36,7 @@ MS = M.FS // 1000
 STAGES = ("fb", "nerve", "bushy", "chopper", "octopus", "a1", "stg")
 GRID = [{"parts": p, "context_ms": c, "C": C} for p, c, C in itertools.product((1, 3), (0, 50, 100), (0.01, 0.1, 1.0))]
 STEP1 = {"parts": 1, "context_ms": 0, "C": 0.1, "duration": False}
+FROZEN = {"parts": 1, "context_ms": 50, "C": 0.01}       # this script's pick, frozen (3769ec2) for the held read
 
 
 def _per_ms(a: np.ndarray, T: int, how: str = "sum") -> np.ndarray:
