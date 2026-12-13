@@ -157,6 +157,7 @@ event arrives.
   a pass a night), `validation/exp_cascades_0134.py` (`--learned`, `--log`, `--apply-verdict`; the kill line applied),
   new `validation/cascades_burst_check_0134.py`. Tests: `tests/cascades/` (new `test_history.py`,
   `test_seed_rules.py`, `test_frame.py`).
+- **Tests:** after `git merge master` (fe2a7c4): full suite 2937 passed, 90 skipped (2026-12-13, 7 min).
 - **The data** (Nick's yes, 2026-12-12, "Yes, both."): GDELT 2.0 `export`, 2015-02-18 to 2025-12-31, fetched
   2026-12-12 19:43-23:55: 381,120 file stamps (373,652 read, 7,468 GDELT does not have, 0 failed), 571M rows read,
   **19.1M events with 2+ sources kept, 1.62 GB** (`validation/logs/cascade_events_2026-12-12.json`). The rows' full
