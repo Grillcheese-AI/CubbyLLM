@@ -1,0 +1,79 @@
+{
+ "order": "0129",
+ "what": "the RGB line as restated by Nick on 2026-12-12, after the read, read on the frames already decoded (no new decode)",
+ "line": "each frame within a mean of 1.0 and a max of 4 levels of the exact BT.601 limited-range formula on the same planes (float64), and within a max of 4 of OpenCV's RGB (OpenCV's max kept)",
+ "date": "2026-12-12",
+ "rows": [
+  {
+   "clip": "long720_h264.mp4",
+   "from": "decode_frames_0129_2026-12-11.json",
+   "frames_compared": 300,
+   "vs_exact": {
+    "worst_mean": 0.0,
+    "worst_max": 0
+   },
+   "vs_opencv_max": 3,
+   "within": true
+  },
+  {
+   "clip": "c1080_h264.mp4",
+   "from": "decode_frames_0129_2026-12-11.json",
+   "frames_compared": 60,
+   "vs_exact": {
+    "worst_mean": 0.0,
+    "worst_max": 0
+   },
+   "vs_opencv_max": 3,
+   "within": true
+  },
+  {
+   "clip": "bear.mp4",
+   "from": "decode_frames_0129_2026-12-11.json",
+   "frames_compared": 26,
+   "vs_exact": {
+    "worst_mean": 0.0,
+    "worst_max": 1
+   },
+   "vs_opencv_max": 3,
+   "within": true
+  },
+  {
+   "clip": "emotion_relief.mp4",
+   "from": "decode_frames_0129_2026-12-11.json",
+   "frames_compared": 27,
+   "vs_exact": {
+    "worst_mean": 0.0,
+    "worst_max": 0
+   },
+   "vs_opencv_max": 3,
+   "within": true
+  },
+  {
+   "clip": "music_video_explosions.mp4",
+   "from": "decode_frames_0129_2026-12-11.json",
+   "frames_compared": 151,
+   "vs_exact": {
+    "worst_mean": 0.0,
+    "worst_max": 1
+   },
+   "vs_opencv_max": 3,
+   "within": true
+  },
+  {
+   "clip": "fastpaced.mp4",
+   "refused": "invalid argument: h264: profile_idc 122 is not Baseline (66), Main (77) or High (100)"
+  },
+  {
+   "clip": "bear2.mp4",
+   "from": "decode_frames_bear2_0129_2026-12-11.json",
+   "frames_compared": 364,
+   "vs_exact": {
+    "worst_mean": 0.0,
+    "worst_max": 1
+   },
+   "vs_opencv_max": 3,
+   "within": true
+  }
+ ],
+ "met": true
+}

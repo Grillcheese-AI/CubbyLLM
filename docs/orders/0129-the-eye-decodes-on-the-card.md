@@ -1,5 +1,5 @@
 # 0129 — Cubby's eye decodes on the card: H.264 through Vulkan Video in grilly2, no OpenCV, frames straight to the neurons
-status: review (Code B, 2026-12-11; the RGB mean line against OpenCV is missed by swscale's rounding, see Report; grilly2 branch `vdecode` from `grilly-live` `9c0d01a`, worktree `grilly2-b`) · approved (Nick, 2026-12-10: "Vulkan decode directly", then "will also be easier to link the output to the neurons directly"); taker: Code B after 0127, in a grilly2 worktree of its own (`grilly2-b`), unless Nick names Code A
+status: review (Code B, 2026-12-12: the RGB line restated by Nick and met, `vdecode` and the GIF kernel merged into grilly2's main `76311c4`; 2026-12-11: the RGB mean line against OpenCV missed by swscale's rounding, see Report; grilly2 branch `vdecode` from `grilly-live` `9c0d01a`, worktree `grilly2-b`) · approved (Nick, 2026-12-10: "Vulkan decode directly", then "will also be easier to link the output to the neurons directly"); taker: Code B after 0127, in a grilly2 worktree of its own (`grilly2-b`), unless Nick names Code A
 written: 2026-12-10 by Cowork · approved: 2026-12-10 by Nick · hypothesis: none (an engineering order) · follows: 0096 (the eye), 0110 (the timeline), 0114 (the GIF on the card), 0125 (the ResNet)
 
 ## Why
@@ -64,6 +64,10 @@ checkout that `python3` imports is left alone; merging is Nick's call):
     every frame is decoded, and the count equals OpenCV's;
   - each frame is within a mean of 1.0 and a maximum of 4 levels (of 255) of OpenCV's RGB. OpenCV is kept as a
     test-only reference, and the colour conversions differ slightly;
+    - **Amended by Nick on 2026-12-12, after the read** ("Restate, and merge"): each frame is within a mean of 1.0
+      and a maximum of 4 levels of the exact BT.601 limited-range formula on the same planes (float64), and within
+      a maximum of 4 of OpenCV's RGB (OpenCV's max kept). The line as first written stands as read: missed on the
+      mean.
   - where a raw-YUV reference exists, the luma is bit-exact (H.264 decoding is exactly specified).
 - **Speed (the gate):** 0096's 5-minute 720p clip is watched within 60 s with `CB_EYE_DECODE=vulkan` and the ResNet
   on (0096's budget).
@@ -231,3 +235,33 @@ checkout that `python3` imports is left alone; merging is Nick's call):
     none. Until you say, the flag stays off.
   - **Merging grilly2's `vdecode`, and joining it with `grilly-gif`,** so one grilly has both decode and GIF: your
     call, and the step that makes "on the card end to end" one process.
+
+### The restated line and the merges (Code B, 2026-12-12)
+- **The restated RGB line, read on the frames already decoded (no new decode): met on every H.264 clip**
+  ([validation/logs/decode_frames_restated_0129_2026-12-12.json](validation/logs/decode_frames_restated_0129_2026-12-12.json)).
+  - Ours against the exact formula: a worst mean of 0.000 on every clip, and a worst max of 1 (0 on three clips).
+  - Ours against OpenCV: a worst max of 3 on every clip.
+  - Frames compared: 0096's 720p clip 300, the 1080p clip 60, `bear` 26, `emotion_relief` 27,
+    `music_video_explosions` 151, `bear2` 364. `fastpaced` is refused (High 4:2:2), as before.
+  - So no kill line is crossed. `CB_EYE_DECODE` stays off by default (flag-gated); turning it on where Cubby is served
+    is Nick's call.
+- **The merges into grilly2's main (Nick's yes, 2026-12-12): main is now `76311c4`.**
+  - #12 merged `vdecode` (`35d2d22`) as `bf9a69b`.
+  - #13 merged the GIF kernel as `76311c4`. That is `gif`'s one commit (`d777593`) picked onto main as `136a0c1`, plus
+    `ee2c909` (a citation). I did not merge `gif` itself: it was cut from `public-cleanup`, grilly2's open #5 (it
+    removes grilly2's `CLAUDE.md`), and merging `gif` would have merged #5 as well. #5 stays Nick's call.
+  - The pick conflicted only where #5 moves `CLAUDE.md §9` to `docs/testing.md`, which main lacks. Main's citation is kept.
+  - **The suite on the merged tree, on the card, before merging** (main `65abff0` + both; the tree is the one now on main,
+    `git diff` empty):
+    - fmt and clippy `-D warnings` clean;
+    - `cargo test --workspace --release`: 157 passed, 0 failed, 6 ignored (49 binaries);
+    - `pytest tests/python`: 1,386 passed, 0 failed, 17 skipped.
+  - **CI on lavapipe failed the same two tests on both PRs as on main itself** (main's run after #10). Neither comes from these
+    branches, and both pass on the card:
+    - `fused_autograd.rs::every_unary_rule_matches_eager_bit_for_bit`: Clamp gives +0 against eager's -0, lavapipe's
+      min/max sign of zero;
+    - `test_transposed_matmul.py::test_the_gradients_are_the_ones_the_eager_route_gave`: last bits, accumulation order.
+    - Main has been red on lavapipe since #7 to #10. That is for whoever owns those PRs; it is said on #12 and #13.
+  - So one grilly now has the decoder and the GIF kernel, and "spikes in the same process as the decode" can be run.
+    It has not been run yet: the served stack imports grilly from grilly2's main checkout, which is on `docs` and is
+    not mine to move.
