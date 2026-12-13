@@ -315,3 +315,20 @@ On ElevenLabs' 14 readings (7 voices, development material). Nick's readings are
     then the shorter `tau`, then the narrower band, then the larger onset share.
   - **Then:** the pick becomes the sheet's default; `onset=1.0` gives step 1's layer bit for bit. The full
     development read runs again (`--redo`, its decoding under the frozen protocol), then Nick's readings once.
+- **The STG's first pass** (`exp_0131_stg_dev.py`; [log](../../validation/logs/hearing_0131_stg_dev_2026-12-12.json)):
+  - decoding from 47.5% to **51.6%** (onset 0.5, `w` 1, `s` 0.5, `tau` 20, and `w` 3 the same);
+  - the rest line met by all 16 (1.91% to 1.97%, none saturated);
+  - **the phrase line missed by all 16:** "That" 14 of 14, "Look" 11 of 14, on the layer as the read computes it.
+    So no setting is picked.
+- **Nick's direction** (2026-12-12, a note on spiking auditory networks): a convolutional layer for spectrotemporal
+  patterns, recurrence for a short-term memory (a liquid state machine) and axonal delays for coincidence. The ear has
+  the front end it names (gammatone, rate and phase-locked spikes, change detectors) and integrate-and-fire neurons.
+  The STG has neither delays nor recurrence. **The second pass**, written before it ran:
+  - **delays:** each sustained synapse gets a fixed axonal delay drawn from 0, 10, 20, 30 and 40 ms, so a neuron reads
+    a pattern over its band and 40 ms;
+  - **recurrence:** each sustained neuron gets 16 synapses from the others. A fifth of the neurons are inhibitory (a
+    neuron's sign is its own), four times as strong, so the two balance. One ms's spikes enter the next through a 5 ms
+    synapse, and the whole is scaled by `g`;
+  - **the grid** (6), on the first pass's best: onset 0.5, `w` 1, `s` 0.5, `tau` 20; delays none or up to 40 ms; `g` 0,
+    0.5 or 1 (no delays and `g` 0 is the first pass's own setting, so it should give 51.6% again);
+  - **the pick:** as the first pass's; the phrase line also read on each population alone, reported.
