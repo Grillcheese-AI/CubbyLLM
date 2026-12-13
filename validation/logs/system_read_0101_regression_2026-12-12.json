@@ -1,0 +1,48 @@
+{
+ "what": "order 0101: the regression's differences (arm with 2026-11-10's flags, today's code, the fixed sample) against 2026-11-10's records, each traced",
+ "method": "each differing id rerun on 2026-11-10's commit (82a1c31, a detached worktree, today's data folder and cache) with 2026-11-10's VM build (2026-09-29) and with today's (2026-11-13); then the code-side ones on 4f2263a2 and its parent with today's VM",
+ "code_4f2263a2": {
+  "ids": [
+   "webq:6",
+   "webq:578",
+   "webq:709",
+   "webq:745",
+   "webq:829",
+   "webq:1393",
+   "webq:1789"
+  ],
+  "commit": "4f2263a2 (2026-11-27) 'Unify board chat with routed, persistent turns' (no order, no flag): ask_forms / everyday read a trailing participle or preposition as the question's predicate",
+  "check": "its parent and 82a1c31 give 2026-11-10's records on all 7, it gives today's, with the same VM",
+  "effect": {
+   "webq:6": "a new prompt to the seat; unknown_relation",
+   "webq:578": "a new prompt; ambiguous_relation",
+   "webq:829": "a new prompt; no plan",
+   "webq:1789": "a new prompt; the plan does not cover the question",
+   "webq:709": "the everyday table ('cause of death'); the fact missing",
+   "webq:745": "a profile (not spoken)",
+   "webq:1393": "a profile (not spoken)"
+  }
+ },
+ "data_or_cache": {
+  "ids": [
+   "nq:1211",
+   "simpleqa:1682",
+   "webq:2004"
+  ],
+  "check": "82a1c31 with the 2026-09-29 VM gives today's records: neither code nor the VM; the data folder or the live source's cache",
+  "effect": {
+   "webq:2004": "refused (ambiguous_hop) -> spoken, right (Japan Standard Time)",
+   "nq:1211": "the seat -> entity_unresolved, before the seat",
+   "simpleqa:1682": "ambiguous_relation -> retrieval_exhausted"
+  }
+ },
+ "run_state": {
+  "ids": [
+   "webq:89"
+  ],
+  "effect": "a 'self' answer quoting the loop's own counters (not spoken); it changes with the run"
+ },
+ "untraced": [],
+ "rule": "more than 2% of a set's ids without a traced cause stops the read: 0 untraced in every set",
+ "whole_store": "rerun at 20:02 with the store's cold tier back (it was missing from the morning's remount to 19:04): the same 11 ids differ, the same way; the trace above (done on the thin store) stands, and the cold tier is not the cause of the three put down to the data or the cache"
+}

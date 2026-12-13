@@ -179,7 +179,7 @@ def main(argv=None) -> None:
     from system_eval.bench import BENCHES, load
     from system_eval.seats import Gather, Recorder, Replay, SeatFailure
     ap = argparse.ArgumentParser()
-    ap.add_argument("--bench", required=True, choices=[b for b in BENCHES if b != "clutrr"] + ["opposites", "mintaka0122"])
+    ap.add_argument("--bench", required=True, choices=[b for b in BENCHES if b != "clutrr"] + ["opposites", "mintaka0122", "mintaka_en", "mintaka_fr"])
     ap.add_argument("--seat", required=True, choices=("record", "replay", "gather", "grilly2"))
     ap.add_argument("--export", default=os.environ.get("CUBBY_450M_EXPORT"), help="grilly2: the base export")
     ap.add_argument("--adapter", default=os.environ.get("CUBBY_450M_EMITTER"), help="grilly2: the programs adapter")
@@ -189,7 +189,10 @@ def main(argv=None) -> None:
     ap.add_argument("--ids", default=None, help="a file of ids (one a line): only these (the C-VM check)")
     ap.add_argument("--offline", action="store_true", help="the Wikidata source from its cache only (a preflight)")
     ap.add_argument("--n", type=int, default=0, help="the first n questions (the preflight)")
+    ap.add_argument("--note", default=None, help="a JSON object added to every record and to the meta (0101 step 8: "
+                    "the arm's two bases and their hashes); unset, the records are unchanged")
     a = ap.parse_args(argv)
+    note = json.loads(a.note) if a.note else {}
     os.environ["CB_RECORD_UNCERTIFIED"] = "1"
     os.makedirs(a.out, exist_ok=True)
     rows = load(a.bench)
@@ -225,7 +228,7 @@ def main(argv=None) -> None:
     run_learned: set = set()
     with open(path, "a", encoding="utf-8") as f:
         for i, r in enumerate(todo):
-            f.write(json.dumps(one(loop, seat, timing, r, run_learned), ensure_ascii=False) + "\n")
+            f.write(json.dumps({**one(loop, seat, timing, r, run_learned), **note}, ensure_ascii=False) + "\n")
             f.flush()
             if a.seat in ("record", "gather") and (i + 1) % 25 == 0:
                 seat.save(os.path.join(a.out, "prompts.jsonl"))
@@ -233,7 +236,7 @@ def main(argv=None) -> None:
                 print(f"  {i + 1}/{len(todo)} ({time.perf_counter() - t0:.0f}s)", flush=True)
     if a.seat in ("record", "gather"):
         seat.save(os.path.join(a.out, "prompts.jsonl"))
-    json.dump({**meta, "bench": a.bench, "arm": arm, "rows": len(rows), "wall_s": round(time.perf_counter() - t0, 1)},
+    json.dump({**meta, **note, "bench": a.bench, "arm": arm, "rows": len(rows), "wall_s": round(time.perf_counter() - t0, 1)},
               open(os.path.join(a.out, f"{arm}_{a.bench}.meta.json"), "w"), indent=1)
 
 
