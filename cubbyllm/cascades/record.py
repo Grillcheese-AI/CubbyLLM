@@ -17,8 +17,9 @@ For each month M of the held-out span (2024 and 2025), with ``T`` the month's fi
   inside the data (``last_day``).
 
 GDELT's patterns are large (a kind in a big country fires thousands of times a month), so a month's forecast reads at
-most ~``HISTORY`` A happenings and at most ~``FIRINGS`` firings a month are scored, each kept by a hash of its own id
-(``thin``): which are kept never depends on anything reported after T.
+most ~``HISTORY`` (500) A happenings and at most ~``FIRINGS`` (50) firings a month are scored, each kept by a hash of
+its own id (``thin``): which are kept never depends on anything reported after T. (A compute budget, set 2026-12-12
+before any held-out score was read: ~1 s a link for 24 months.)
 
 Everything a month's forecast reads was reported before T: ``forecast(frame, ...)`` gives the same numbers from the
 whole store as from the store cut at T (``tests/cascades/test_record.py`` pins it).
@@ -47,8 +48,8 @@ __wiring__ = "STANDALONE"
 ALPHA = 5.0
 GATE_SKILL = 0.05
 GATE_FIRINGS = 20
-HISTORY = 2000          # A happenings a month's forecast reads at most (``thin``)
-FIRINGS = 200           # firings a month scored at most (``thin``); ``fired`` counts them all
+HISTORY = 500           # A happenings a month's forecast reads at most (``thin``)
+FIRINGS = 50            # firings a month scored at most (``thin``); ``fired`` counts them all
 
 
 def control_shifts(lag: int) -> tuple[int, ...]:
