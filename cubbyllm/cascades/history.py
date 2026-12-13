@@ -17,7 +17,8 @@ The world is the day's year (``reality:news-events:<year>``). What a row drops (
 source's URL) is in GDELT's file the report stamp names, at row ``gid``: the provenance.
 
 ``counts``: every event read, kept or not, adds one to (day, root, country), for base rates and GDELT's volume over the
-years (it grew and shrank: a rate reads against it).
+years (it grew and shrank: a rate reads against it). The countries and regions the kept events name (the action's
+and the actors') go to the store's ``places``, so a seed rule's ``in: Ukraine`` resolves by name.
 
 **No look-ahead:** ``rows`` takes the report time a read is bounded by, as the store's own reads do.
 
@@ -36,6 +37,7 @@ __wiring__ = "STANDALONE"
 
 MIN_SOURCES = 2
 PRECISIONS = ("unknown", "country", "region", "city", "point")
+NAMED = ("country", "region")       # the places whose names go to the store's ``places`` (a city's would be ~500k)
 SCHEMA = """
 CREATE TABLE IF NOT EXISTS history(gid INTEGER PRIMARY KEY, code TEXT, day INTEGER, reported INTEGER,
   lat INTEGER, lon INTEGER, prec INTEGER, country TEXT, region TEXT, n_sources INTEGER, actors TEXT, host TEXT);
@@ -72,9 +74,9 @@ def _count_key(row: list[str]) -> tuple | None:
 
 
 def take(db, raw_rows: Iterable[list[str]]) -> tuple[int, int]:
-    """One file's raw rows into ``history`` (2+ sources) and ``counts`` (all); (rows read, rows new in history).
-    Not committed here: the caller commits."""
-    counts, keep, n = Counter(), [], 0
+    """One file's raw rows into ``history`` (2+ sources), ``counts`` (all) and ``places`` (the countries and regions
+    the kept rows name); (rows read, rows new in history). Not committed here: the caller commits."""
+    counts, keep, places, n = Counter(), [], set(), 0
     for r in raw_rows:
         if len(r) < 61:
             continue
@@ -87,10 +89,13 @@ def take(db, raw_rows: Iterable[list[str]]) -> tuple[int, int]:
             e = from_raw(r)
             if e is not None:
                 keep.append(compact(e))
+                places.update((p.name, p.precision, p.lat, p.lon, p.country, p.region, p.city, p.feature)
+                              for p in (e.place, *e.places.values()) if p.precision in NAMED and p.name)
     before = db.total_changes
     db.executemany(INSERT, keep)
     added = db.total_changes - before
     db.executemany(UPSERT, [(*k, v) for k, v in counts.items()])
+    db.executemany("INSERT OR IGNORE INTO places VALUES (?,?,?,?,?,?,?,?)", places)
     return n, added
 
 

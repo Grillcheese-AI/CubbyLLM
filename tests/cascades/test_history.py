@@ -36,6 +36,9 @@ def test_only_two_sources_are_kept_and_every_event_is_counted(tmp_path):
     counts = dict(((r, c), k) for _, r, c, k in s.db.execute("SELECT * FROM counts"))
     assert counts == {("19", "UP"): 2, ("14", "UP"): 1}
     assert history.take(s.db, [row(2)]) == (1, 0)                   # kept once; counted again (the caller resumes)
+    assert s.gazetteer().country("Ukraine") is None                 # a city's name is not kept from the history
+    history.take(s.db, [row(6, geo_type="1", name="Ukraine", lat="49", lon="32")])
+    assert s.gazetteer().country("Ukraine") == "UP"
 
 
 def test_the_history_reads_nothing_reported_later_and_no_unknown_place(tmp_path):
