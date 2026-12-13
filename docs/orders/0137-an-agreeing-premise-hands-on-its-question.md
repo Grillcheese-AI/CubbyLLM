@@ -1,5 +1,5 @@
 # 0137 — A premise the store confirms hands the turn only its question
-status: open (Code B, after 0120's read; the code can be written while the read holds the card)
+status: in progress (Code B, 2026-12-12; the code while the card is held; the card read after 0120's) · open (Code B, after 0120's read; the code can be written while the read holds the card)
 written: 2026-12-12 by Cowork, on Code B's finding in 0135 · approved: 2026-12-12 by Nick ("Yes, a small order") · hypothesis: none (a hand-off)
 
 ## Why

@@ -166,6 +166,13 @@ class CubbyBrain(BrainRoute):
         maths = math_turn.answer(user_text) if math_turn.on() else None    # the grammar, goes to the helper, then the VM
         from .reasoning import premise                   # order 0135 (CB_PREMISE_CHECK=1): a stated premise the store
         held = premise.turn(self, user_text, route, feedback) if premise.on() and maths is None else None   # does not confirm
+        agreed = held if held is not None and held.get("handoff") else None     # order 0137 (CB_PREMISE_HANDOFF=1): it
+        if agreed is not None:                                                   # does: the turn reads only its question
+            held, user_text = None, agreed["question"]
+            route = self.route(user_text)
+            self.trace("route", **route)
+            cortex = route["cortex"]
+            maths = math_turn.answer(user_text) if math_turn.on() else None
 
         if maths is not None:
             said = math_turn.line(maths)
@@ -213,6 +220,8 @@ class CubbyBrain(BrainRoute):
             rec.update({"kind": f"plugin:{cortex}", "plugin": res.get("meta")})
 
         rec["route"] = route
+        if agreed is not None:
+            rec["premise"] = agreed["premise"]
         from .affect import stress_axis                  # order 0130 (CB_HPA=1): a program the VM caught, or a turn out of
         stress_axis.after_turn(getattr(getattr(self, "chat", None), "chem", None), rec)   # its wall time, raises the axes
         from .reasoning import ask_commands              # order 0079 (CB_ASK_COMMANDS=1): the router keeps the reply's

@@ -7,7 +7,8 @@ before anything answers:
 
 - S a name several items share (the world's ``namesakes``): asked back first, as the ask loop does today
   (``ambiguous_entity``, a choice each), before any check;
-- (S, R) held and X among its values: the premise agrees; the turn goes on as today;
+- (S, R) held and X among its values: the premise agrees; the turn goes on as today (with ``CB_PREMISE_HANDOFF=1``,
+  order 0137, it reads only its question: ``premise_handoff``);
 - (S, R) held and X not among them: refused, ``premise_not_held``, the reply naming both. It never says the premise
   is false: a many-valued fact may be incomplete in the store;
 - (S, R) held by none of the worlds, or not readable: refused, ``premise_unchecked``.
@@ -24,6 +25,7 @@ Wired: WIRED (``CubbyBrain._turn``, the harness's path; ``cubby_serve/post._boar
 """
 from __future__ import annotations
 
+import contextlib
 import functools
 import os
 import re
@@ -71,16 +73,18 @@ def fr_relations() -> dict[str, str | None]:
 
 
 def read(text: str, fr_table: dict | None = None) -> dict | None:
-    """The premise a question opens with: {"lang", "x", "subj", "rel", "rel_said", "tail"}, or None (no premise form).
-    ``tail`` is "<R> of <S>" in the store's wording, or None when the French relation is not read."""
+    """The premise a question opens with: {"lang", "x", "subj", "subj_said", "rel", "rel_said", "tail", "question"},
+    or None (no premise form). ``tail`` is "<R> of <S>" in the store's wording, or None when the French relation is
+    not read; ``question`` is what follows the premise."""
     m = _EN.match(text or "")
     if m:
         x, tail = m.group("x").strip(), m.group("tail").strip()
         if x.lower() in _PRONOUNS:
             return None
         cut = tail.lower().find(" of ")                  # the message's split; the lookup reads the whole tail
-        return {"lang": "en", "x": x, "rel": tail[:cut], "rel_said": tail[:cut], "subj": tail[cut + 4:].strip(),
-                "tail": tail}
+        s = tail[cut + 4:].strip()
+        return {"lang": "en", "x": x, "rel": tail[:cut], "rel_said": tail[:cut], "subj": s, "subj_said": s,
+                "tail": tail, "question": m.group("rest").strip()}
     m = _FR.match(text or "")
     if not m:
         return None
@@ -95,7 +99,8 @@ def read(text: str, fr_table: dict | None = None) -> dict | None:
     known = [(r, s, en) for r, s, en in read_as if en]
     r, s, en = max(known, key=lambda k: len(k[0])) if known else (read_as[0][0], read_as[0][1], None)
     s = _FR_ART.sub("", s)
-    return {"lang": "fr", "x": x, "rel": en or r, "rel_said": art + r, "subj": s, "tail": f"{en} of {s}" if en else None}
+    return {"lang": "fr", "x": x, "rel": en or r, "rel_said": art + r, "subj": s, "subj_said": s,
+            "tail": f"{en} of {s}" if en else None, "question": m.group("rest").strip()}
 
 
 def _lookup(world, tail: str | None) -> list:
@@ -119,19 +124,21 @@ def _split(tail: str, worlds) -> dict:
     return {}
 
 
-def screen(worlds, text: str, fr_table: dict | None = None) -> dict | None:
+def screen(worlds, text: str, fr_table: dict | None = None, pin=None) -> dict | None:
     """The premise's verdict against ``worlds`` (one world, or a list: the routed one first), or None when the text
-    states none (module doc)."""
+    states none (module doc). ``pin`` (order 0137, a namesake the asker chose): S -> a context pinning S to that item;
+    then S is not asked back and the lookups run pinned."""
     p = read(text, fr_table)
     if p is None:
         return None
     worlds = [w for w in (worlds if isinstance(worlds, (list, tuple)) else [worlds]) if w is not None]
     names = getattr(worlds[0], "namesakes", None) if worlds else None
     by = names(p["subj"]) if callable(names) and p["subj"] else {}
-    if by and len(by) > 1:
+    if by and len(by) > 1 and pin is None:
         from .ask_namesakes import choices
         return {**p, "code": "ambiguous_entity", "choices": choices(by), "of": len(by)}
-    hits = [h for w in worlds for h in _lookup(w, p["tail"])]   # every world's values, the routed world's first
+    with pin(p["subj"]) if pin is not None else contextlib.nullcontext():
+        hits = [h for w in worlds for h in _lookup(w, p["tail"])]   # every world's values, the routed world's first
     if not hits and p["lang"] == "en":
         p = {**p, **_split(p["tail"], worlds)}
     held: list[str] = []
@@ -172,18 +179,22 @@ def line(res: dict) -> str:
             f"I cannot check your premise about {res['subj']}'s {res['rel_said']}.")
 
 
-def turn(brain, text: str, route: dict | None, feedback: str | None = None, world=None) -> dict | None:
+def turn(brain, text: str, route: dict | None, feedback: str | None = None, world=None, pin=None) -> dict | None:
     """The turn's record when its premise does not agree (refused, or the name asked back), else None: the turn goes
-    on as today. ``world``: the world the turn reads (default: the brain's routed world), the brain's others after it."""
+    on as today. ``world``: the world the turn reads (default: the brain's routed world), the brain's others after it.
+    With ``CB_PREMISE_HANDOFF=1`` (order 0137) an agreeing premise returns the hand-off instead (``handoff`` set: the
+    caller reads only its question); ``pin`` as ``screen``'s, read only then."""
     held_by = getattr(brain, "worlds", None) or {}
     first = world if world is not None else held_by.get((route or {}).get("world") or "facts")
-    res = screen([first] + [w for w in held_by.values() if w is not first], text)
+    from . import premise_handoff
+    res = screen([first] + [w for w in held_by.values() if w is not first], text,
+                 pin=pin if premise_handoff.on() else None)
     if res is None:
         return None
     getattr(brain, "trace", lambda kind, **d: None)("premise", code=res["code"], subj=res["subj"], rel=res["rel"],
                                                     held=res.get("held"))
     if res["code"] == "premise_agrees":
-        return None
+        return premise_handoff.agreed(res, text) if premise_handoff.on() else None
     rec = brain.chat.mediate(text, [line(res)], rejected=[], feedback=feedback)
     rec.update({"kind": "refused", "reason": res["code"], "premise": res, "spoke_safe": True,
                 "task": {"speak_ok": False, "vm_answer": None, "verdict": res["code"]}})
