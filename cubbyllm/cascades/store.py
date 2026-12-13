@@ -38,6 +38,14 @@ CREATE TABLE IF NOT EXISTS places(name TEXT, precision TEXT, lat REAL, lon REAL,
 """
 
 
+ROWS = ("SELECT id, scheme, code, base, root, day, reported, lat, lon, country, region, n_sources, actors, hosts "
+        "FROM events WHERE reported < ? AND day IS NOT NULL AND lat IS NOT NULL AND n_sources >= ? UNION ALL "
+        + history.ROWS)
+HAPPENINGS = ("SELECT id, scheme, code, base, root, day, MIN(reported), lat, lon, country, region, n_sources, actors, "
+              "group_concat(DISTINCT hosts) FROM (" + ROWS + ") GROUP BY scheme, code, day, round(lat, 1), "
+              "round(lon, 1), country, region, actors ORDER BY 6, 1")
+
+
 def default_path() -> pathlib.Path:
     from cubbyllm.local_paths import data_dir, value
     root = value("CUBBY_CASCADES") or (str(pathlib.Path(value("CUBBY_WORLDS")) / "cascades") if value("CUBBY_WORLDS")
@@ -97,11 +105,20 @@ class EventStore:
     def rows(self, reported_before: dt.datetime, min_sources: int = 1) -> list[tuple]:
         """The columns ``frame`` needs, for every dated, placed event reported before the time: (id, scheme, code,
         base, root, day, reported, lat, lon, country, region, n_sources, actors, hosts)."""
-        q = ("SELECT id, scheme, code, base, root, day, reported, lat, lon, country, region, n_sources, actors, hosts "
-             "FROM events WHERE reported < ? AND day IS NOT NULL "
-             "AND lat IS NOT NULL AND n_sources >= ? UNION ALL " + history.ROWS + " ORDER BY 6, 1")
         t = ts(reported_before)
-        return self.db.execute(q, (t, min_sources, t, min_sources)).fetchall()
+        return self.db.execute(ROWS + " ORDER BY 6, 1", (t, min_sources, t, min_sources)).fetchall()
+
+    def happenings(self, reported_before: dt.datetime, min_sources: int = 1, chunk: int = 100_000):
+        """``rows`` merged into happenings in SQL, ``happening.collapse``'s rule (the earliest report's id, place and
+        source count: SQLite takes a bare column from the row ``MIN`` picked; hosts joined), in day order, a chunk at a
+        time: what ``frame.Frame.from_store`` builds a frame of GDELT's size from."""
+        t = ts(reported_before)
+        cur = self.db.execute(HAPPENINGS, (t, min_sources, t, min_sources))
+        while True:
+            got = cur.fetchmany(chunk)
+            if not got:
+                return
+            yield from got
 
     def gazetteer(self):
         """The places the store's events name (``places.Gazetteer``): what a page's place is resolved against."""

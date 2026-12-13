@@ -16,6 +16,10 @@ For each month M of the held-out span (2024 and 2025), with ``T`` the month's fi
 - **The outcome** is whether B did follow within L and D (all data): a firing counts once its window has closed
   inside the data (``last_day``).
 
+GDELT's patterns are large (a kind in a big country fires thousands of times a month), so a month's forecast reads at
+most ~``HISTORY`` A happenings and at most ~``FIRINGS`` firings a month are scored, each kept by a hash of its own id
+(``thin``): which are kept never depends on anything reported after T.
+
 Everything a month's forecast reads was reported before T: ``forecast(frame, ...)`` gives the same numbers from the
 whole store as from the store cut at T (``tests/cascades/test_record.py`` pins it).
 
@@ -43,6 +47,8 @@ __wiring__ = "STANDALONE"
 ALPHA = 5.0
 GATE_SKILL = 0.05
 GATE_FIRINGS = 20
+HISTORY = 2000          # A happenings a month's forecast reads at most (``thin``)
+FIRINGS = 200           # firings a month scored at most (``thin``); ``fired`` counts them all
 
 
 def control_shifts(lag: int) -> tuple[int, ...]:
@@ -101,18 +107,27 @@ def controls(frame: Frame, a, link: Link, before: int) -> tuple[int, int]:
     return sum(hits), len(hits)
 
 
-def history(frame: Frame, link: Link, t0: int, d0: int) -> tuple[int, int, int, int]:
+def thin(frame: Frame, ix: np.ndarray, cap: int) -> np.ndarray:
+    """At most about ``cap`` of ``ix``, each kept by a hash of its own id against ``cap / len(ix)``: which are kept
+    depends on each happening and on how many there are, nothing else (``len(ix)`` counts only what the caller's
+    selection admits: what was reported before T, for a forecast). A smaller share keeps a subset of a larger one."""
+    return ix if len(ix) <= cap else ix[frame.u[ix] < cap / len(ix)]
+
+
+def history(frame: Frame, link: Link, t0: int, d0: int, a_ix: np.ndarray | None = None) -> tuple[int, int, int, int]:
     """(followed, total, control windows with B, control windows) among A happenings reported before ``t0`` whose
-    window closed before day ``d0``; B counted only when reported before ``t0``."""
+    window closed before day ``d0`` (at most ~``HISTORY`` of them, ``thin``); B counted only when reported before
+    ``t0``."""
     s = _searches(frame)
+    a_ix = frame.of(link.a) if a_ix is None else a_ix
+    ix = a_ix[(frame.reported[a_ix] < t0) & (frame.day[a_ix].astype(np.int64) + link.lag < d0)]
     k = n = kc = nc = 0
-    for i in frame.of(link.a):
+    for i in thin(frame, ix, HISTORY):
         a = frame.h[i]
-        if a.reported < t0 and a.day + link.lag < d0:
-            n += 1
-            k += s.earliest(a, link) < t0
-            ck, cn = controls(frame, a, link, t0)
-            kc += ck; nc += cn
+        n += 1
+        k += s.earliest(a, link) < t0
+        ck, cn = controls(frame, a, link, t0)
+        kc += ck; nc += cn
     return k, n, kc, nc
 
 
@@ -126,19 +141,23 @@ def forecast(frame: Frame, link: Link, a, month: Month, hist: tuple | None = Non
 
 
 def score(frame: Frame, link: Link, span: list[Month], last_day: int) -> dict:
-    """The link's firings over the span: [(month, p, b, outcome)] and its record."""
-    fires = []
+    """The link's firings over the span: [(month, p, b, outcome)] (at most ~``FIRINGS`` a month, ``thin``), and its
+    record; ``fired`` counts every firing."""
+    fires, fired = [], 0
     a_ix = frame.of(link.a)
+    rep, end = frame.reported[a_ix], frame.day[a_ix].astype(np.int64) + link.lag
     for m in span:
-        firing = [frame.h[i] for i in a_ix if m.t0 <= frame.h[i].reported < m.t1 and frame.h[i].day + link.lag <= last_day]
-        if not firing:
+        ix = a_ix[(rep >= m.t0) & (rep < m.t1) & (end <= last_day)]
+        if not len(ix):
             continue
-        hist = history(frame, link, m.t0, m.d0)
-        for a in firing:
+        fired += len(ix)
+        hist = history(frame, link, m.t0, m.d0, a_ix)
+        for i in thin(frame, ix, FIRINGS):
+            a = frame.h[i]
             p, b = forecast(frame, link, a, m, hist)
             o = _searches(frame).earliest(a, link) != NEVER
             fires.append((m.label, p, b, int(o)))
-    return {"firings": fires, **summary(fires)}
+    return {"firings": fires, "fired": fired, **summary(fires)}
 
 
 def summary(fires: list[tuple]) -> dict:

@@ -53,22 +53,14 @@ def _sample(ix: np.ndarray, n: int) -> np.ndarray:
 class Miner:
     def __init__(self, frame: Frame, cutoff: dt.datetime) -> None:
         self.f, self.cut_day = frame, day_of(cutoff)
-        self.kinds = sorted({root_of(h) for h in frame.h})
-        self.kidx = {k: i for i, k in enumerate(self.kinds)}
-        self.root = np.array([self.kidx[root_of(h)] for h in frame.h], dtype=np.int64)
-        by: dict[str, list[int]] = {}
-        for h in frame.h:
-            if h.country:
-                by.setdefault(h.country, []).append(h.idx)
-        self.by_country = {c: np.array(ix, dtype=np.int64) for c, ix in by.items()}
+        self.kinds = frame.roots                                          # B kinds: the root kinds, by root id
+        self.root = frame.root_id
         self.shifts = tuple(sorted({s for L in LAGS for s in control_shifts(L)}))
 
     def search(self, a, shift: int) -> tuple[np.ndarray, np.ndarray]:
         """(min lag, the B at it) per (D, B kind) from ``a``'s place, ``shift`` days back; FAR / -1 when none."""
-        ix = self.by_country[a.country]
         start = a.day - shift
-        days = self.f.day[ix]
-        js = ix[np.searchsorted(days, start + 1, "left"):np.searchsorted(days, start + max(LAGS), "right")]
+        js = self.f.in_country(a.country, start + 1, start + max(LAGS))
         js = js[js != a.idx]
         minlag = np.full((len(KMS), len(self.kinds)), FAR, dtype=np.int64)
         arg = np.full((len(KMS), len(self.kinds)), -1, dtype=np.int64)
@@ -85,12 +77,19 @@ class Miner:
         return minlag, arg
 
     def patterns(self) -> dict[tuple[str, str], np.ndarray]:
-        closed = self.f.day + max(LAGS) < self.cut_day
-        groups: dict[tuple[str, str], list[int]] = {}
-        for h in self.f.h:
-            if closed[h.idx] and h.country and h.n_sources >= MIN_SOURCES:
-                groups.setdefault((root_of(h), h.country), []).append(h.idx)
-        return {g: np.array(ix, dtype=np.int64) for g, ix in groups.items() if len(ix) >= MIN_A}
+        f = self.f
+        ok = (f.day.astype(np.int64) + max(LAGS) < self.cut_day) & (f.n_sources >= MIN_SOURCES)
+        perm, _, seg = f.by_root_country
+        out = {}
+        for (r, c), (s, e) in sorted(seg.items()):
+            country = f.names["country"][c]
+            if not country or e - s < MIN_A:
+                continue
+            ix = perm[s:e]
+            ix = np.sort(ix[ok[ix]])
+            if len(ix) >= MIN_A:
+                out[(self.kinds[r], country)] = ix
+        return out
 
     def mine_pattern(self, ka: str, country: str, ix: np.ndarray) -> list[Link]:
         a_ix = _sample(ix, SAMPLE)
@@ -155,4 +154,4 @@ class Miner:
 
 def learn(store, cutoff: dt.datetime, first_day: int | None = None, log=None) -> list[Link]:
     """The links learned from what ``store`` holds reported before ``cutoff`` (nothing after it is read)."""
-    return Miner(Frame(store.rows(cutoff, MIN_SOURCES), first_day), cutoff).mine(log)
+    return Miner(Frame.from_store(store, cutoff, MIN_SOURCES, first_day), cutoff).mine(log)

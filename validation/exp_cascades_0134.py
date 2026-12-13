@@ -62,7 +62,7 @@ def main() -> None:
     span = record.months(*a.span)
     last = span[-1]
     horizon = dt.datetime.fromtimestamp(last.t1, UTC) + dt.timedelta(days=max(mine.LAGS) + 1)
-    frame = Frame(store.rows(horizon, a.min_sources), first)
+    frame = Frame.from_store(store, horizon, a.min_sources, first)
     last_day = min(last.d1 - 1, int(frame.day.max()) if len(frame) else last.d1 - 1)
     recs = {l.id: record.score(frame, l, span, last_day) for l in learned + seeds}
     for l in learned + seeds:
