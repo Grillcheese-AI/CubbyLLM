@@ -30,6 +30,9 @@ def main() -> int:
     a = ap.parse_args()
     store = value("CUBBY_WD_STORE")
     ask = StoreClient(value("CUBBY_WDSTORE_EXE"), store).ask
+    from cubby_serve.wd_world import cold_check          # 0136: a build on a store without its cold tier stops
+    if (cold := cold_check(store, ask)):
+        raise SystemExit(cold)
     classes = set()
     for line in open(os.path.join(a.raw, "subclass.tsv"), encoding="utf-8"):
         c, p = line.rstrip("\n").split("\t")

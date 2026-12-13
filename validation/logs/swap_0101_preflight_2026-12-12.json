@@ -1,0 +1,797 @@
+{
+ "what": "order 0101 step 8, the swap's preflight: today's programs adapter (cubby450m_v12e_w_step_cont) on 0109's entity base against today's base, on the same prompts; the torch seat on the CPU (validation/system_eval/gpu.py programs, TorchTrunk), the seat every program of this read came from",
+ "ids": "the first 50 of each sample (SimpleQA, NQ, WebQuestions, Mintaka English; validation/logs/sample_0101_2026-12-12.json): 200 ids, 181 reached the seat with a prompt, 19 were settled by the host before it (the same on both bases)",
+ "bases": {
+  "today": {
+   "name": "base450m_cont",
+   "checkpoint": "base450m_cont_final.pt",
+   "export_sha256": "81a45418edb5772abf69e0aea78889da3a2e16d49f036b2086a81f98d1911a42",
+   "note": "the sha256 the adapter records (0048)"
+  },
+  "entity": {
+   "name": "more_A_slotb (0109, step 9071)",
+   "checkpoint_sha256": "e2ff8d499379cc41fdada5fff33e7c267e7a664eab8cd6bea183c274eff7cfc2",
+   "export_sha256": "85805f51014f3ed797545205202ca562115ee6be893a6c12553086087ced90f2",
+   "export": "validation/export_base.py, 326 tensors, 576.3M parameters (kept off the repo, in $CUBBY_MODELS)"
+  }
+ },
+ "adapter": {
+  "name": "cubby450m_v12e_w_step_cont",
+  "base_sha256": "81a45418edb5772abf69e0aea78889da3a2e16d49f036b2086a81f98d1911a42"
+ },
+ "guard": "0048's guard lives in the grilly2 seat (cubbyllm/emit/seats_450m.py); the torch seat checks no base, so it was not lifted anywhere and nothing served changed; the trained adapter's json records its checkpoint's sha256 (above), and validation/adapter_base_hash.py (grilly2, the card) has not been run on it here: the torch seat reads no guard",
+ "programs": {
+  "today": 181,
+  "entity": 181
+ },
+ "plan": {
+  "today": 133,
+  "entity": 0
+ },
+ "read_as": "cubbyllm.reasoning.emitted.emitted_plan with the host's normalize: a seed and its hops, or nothing",
+ "same_program": 0,
+ "seconds_a_prompt": {
+  "today": 2.705,
+  "entity": 2.877,
+  "threads": 4,
+  "rows": 32,
+  "note": "beside the ceiling's run (about 2 threads)"
+ },
+ "seat_check": {
+  "today_cpu_vs_colab": {
+   "same_program": 178,
+   "of": 181,
+   "plan_cpu": 133,
+   "plan_colab": 133
+  }
+ },
+ "what_the_entity_base_writes": "program shells that no host reads: 'implements IServiceCollection' (24), 'use v7' (32), longer than today's (637 against 379 characters on average)",
+ "rule": "the entity base writes a plan for fewer than half as many of the prompts as today's base: the pairing does not hold",
+ "verdict": "the pairing does not hold: the swap arm stops here (0048's finding again); the next step is the trained arm (S0's recipe on the entity base), notebooks/emitter_entity_0101.ipynb, on Nick's run",
+ "trained_arm": {
+  "adapter": "cubby450m_s0_entity: S0's start, data and recipe on the entity base (notebooks/emitter_entity_0101.ipynb, Nick's Colab run on an L4, 69.5 min; 4,691 steps of 32, rank 16, alpha 32, lr 2e-4, from the Gate A adapter)",
+  "adapter_records": {
+   "ckpt": "more_A_slotb.pt",
+   "ckpt_sha256": "e2ff8d499379cc41fdada5fff33e7c267e7a664eab8cd6bea183c274eff7cfc2"
+  },
+  "tokenizer_sha256": "4e4030e6a50e59776e68704c7b3265b82d5b64b44961b7e78e3aada04abb896e",
+  "seat": "the torch seat on the CPU (validation/system_eval/gpu.py programs, TorchTrunk) on more_A_slotb.pt with the adapter; 32 rows, 6 threads",
+  "programs": 181,
+  "plan": {
+   "today": 133,
+   "trained": 124
+  },
+  "same_program_as_today": 19,
+  "seconds_a_prompt": 2.296,
+  "read": "the preflight's rule does not stop it (124 of 181 against 133); it ran on every id of steps 1 and 2"
+ },
+ "trained_arm_read": {
+  "what": "the trained arm on every id of steps 1 and 2 (arm C, today's flags, the whole store, 2026-12-12 20:02-20:27), its programs written ahead by the torch seat on the CPU (1,808 prompts); beside the served arm (now_s) on the same ids; no new prompt reached either seat",
+  "funnel": {
+   "simpleqa": {
+    "served": {
+     "no_plan": 349,
+     "host_refused": 35,
+     "walk_failed": 6,
+     "fact_missing": 10,
+     "namesake_asked": 0,
+     "other": 0,
+     "spoken": 0
+    },
+    "trained": {
+     "no_plan": 363,
+     "host_refused": 21,
+     "walk_failed": 6,
+     "fact_missing": 10,
+     "namesake_asked": 0,
+     "other": 0,
+     "spoken": 0
+    }
+   },
+   "nq": {
+    "served": {
+     "no_plan": 307,
+     "host_refused": 45,
+     "walk_failed": 27,
+     "fact_missing": 17,
+     "namesake_asked": 3,
+     "other": 0,
+     "spoken": 1
+    },
+    "trained": {
+     "no_plan": 282,
+     "host_refused": 68,
+     "walk_failed": 27,
+     "fact_missing": 19,
+     "namesake_asked": 3,
+     "other": 0,
+     "spoken": 1
+    }
+   },
+   "webq": {
+    "served": {
+     "no_plan": 211,
+     "host_refused": 88,
+     "walk_failed": 45,
+     "fact_missing": 22,
+     "namesake_asked": 6,
+     "other": 10,
+     "spoken": 18
+    },
+    "trained": {
+     "no_plan": 205,
+     "host_refused": 90,
+     "walk_failed": 44,
+     "fact_missing": 27,
+     "namesake_asked": 6,
+     "other": 10,
+     "spoken": 18
+    }
+   },
+   "mintaka_en": {
+    "served": {
+     "no_plan": 287,
+     "host_refused": 63,
+     "walk_failed": 35,
+     "fact_missing": 12,
+     "namesake_asked": 1,
+     "other": 1,
+     "spoken": 1
+    },
+    "trained": {
+     "no_plan": 293,
+     "host_refused": 51,
+     "walk_failed": 35,
+     "fact_missing": 18,
+     "namesake_asked": 1,
+     "other": 1,
+     "spoken": 1
+    }
+   },
+   "mintaka_fr": {
+    "served": {
+     "no_plan": 322,
+     "host_refused": 66,
+     "walk_failed": 1,
+     "fact_missing": 8,
+     "namesake_asked": 0,
+     "other": 0,
+     "spoken": 3
+    },
+    "trained": {
+     "no_plan": 348,
+     "host_refused": 39,
+     "walk_failed": 1,
+     "fact_missing": 9,
+     "namesake_asked": 0,
+     "other": 0,
+     "spoken": 3
+    }
+   }
+  },
+  "moved_served_to_trained": {
+   "simpleqa": {
+    "to_plan": 13,
+    "to_no_plan": 27,
+    "same": 360,
+    "to_plan_ids": [
+     "simpleqa:863",
+     "simpleqa:920",
+     "simpleqa:1345",
+     "simpleqa:1461",
+     "simpleqa:1619",
+     "simpleqa:1705",
+     "simpleqa:1923",
+     "simpleqa:2086",
+     "simpleqa:2148",
+     "simpleqa:2869",
+     "simpleqa:3252",
+     "simpleqa:3617",
+     "simpleqa:3968"
+    ],
+    "to_no_plan_ids": [
+     "simpleqa:235",
+     "simpleqa:408",
+     "simpleqa:503",
+     "simpleqa:610",
+     "simpleqa:1107",
+     "simpleqa:1296",
+     "simpleqa:1394",
+     "simpleqa:1485",
+     "simpleqa:1498",
+     "simpleqa:1604",
+     "simpleqa:1694",
+     "simpleqa:1822",
+     "simpleqa:1839",
+     "simpleqa:1873",
+     "simpleqa:1950",
+     "simpleqa:2276",
+     "simpleqa:2787",
+     "simpleqa:2889",
+     "simpleqa:3359",
+     "simpleqa:3449",
+     "simpleqa:3515",
+     "simpleqa:3741",
+     "simpleqa:3855",
+     "simpleqa:3987",
+     "simpleqa:4090",
+     "simpleqa:4223",
+     "simpleqa:4237"
+    ]
+   },
+   "nq": {
+    "to_plan": 50,
+    "to_no_plan": 25,
+    "same": 325,
+    "to_plan_ids": [
+     "nq:143",
+     "nq:275",
+     "nq:280",
+     "nq:380",
+     "nq:392",
+     "nq:464",
+     "nq:620",
+     "nq:646",
+     "nq:650",
+     "nq:681",
+     "nq:729",
+     "nq:805",
+     "nq:839",
+     "nq:840",
+     "nq:1355",
+     "nq:1376",
+     "nq:1384",
+     "nq:1432",
+     "nq:1620",
+     "nq:1624",
+     "nq:1692",
+     "nq:1707",
+     "nq:1800",
+     "nq:1822",
+     "nq:1974",
+     "nq:2093",
+     "nq:2153",
+     "nq:2171",
+     "nq:2411",
+     "nq:2513",
+     "nq:2536",
+     "nq:2554",
+     "nq:2579",
+     "nq:2690",
+     "nq:2699",
+     "nq:2741",
+     "nq:2814",
+     "nq:2841",
+     "nq:2925",
+     "nq:2965",
+     "nq:3023",
+     "nq:3026",
+     "nq:3031",
+     "nq:3035",
+     "nq:3087",
+     "nq:3215",
+     "nq:3327",
+     "nq:3431",
+     "nq:3444",
+     "nq:3563"
+    ],
+    "to_no_plan_ids": [
+     "nq:19",
+     "nq:431",
+     "nq:451",
+     "nq:455",
+     "nq:495",
+     "nq:611",
+     "nq:678",
+     "nq:740",
+     "nq:798",
+     "nq:884",
+     "nq:950",
+     "nq:1029",
+     "nq:1297",
+     "nq:1710",
+     "nq:1852",
+     "nq:1855",
+     "nq:2339",
+     "nq:2527",
+     "nq:2551",
+     "nq:2571",
+     "nq:2617",
+     "nq:3018",
+     "nq:3390",
+     "nq:3392",
+     "nq:3395"
+    ]
+   },
+   "webq": {
+    "to_plan": 48,
+    "to_no_plan": 42,
+    "same": 310,
+    "to_plan_ids": [
+     "webq:80",
+     "webq:84",
+     "webq:123",
+     "webq:200",
+     "webq:224",
+     "webq:273",
+     "webq:341",
+     "webq:364",
+     "webq:470",
+     "webq:476",
+     "webq:582",
+     "webq:612",
+     "webq:650",
+     "webq:652",
+     "webq:686",
+     "webq:732",
+     "webq:829",
+     "webq:908",
+     "webq:995",
+     "webq:1002",
+     "webq:1004",
+     "webq:1023",
+     "webq:1068",
+     "webq:1075",
+     "webq:1114",
+     "webq:1131",
+     "webq:1153",
+     "webq:1166",
+     "webq:1314",
+     "webq:1321",
+     "webq:1325",
+     "webq:1338",
+     "webq:1418",
+     "webq:1445",
+     "webq:1450",
+     "webq:1475",
+     "webq:1505",
+     "webq:1516",
+     "webq:1569",
+     "webq:1604",
+     "webq:1701",
+     "webq:1723",
+     "webq:1746",
+     "webq:1787",
+     "webq:1874",
+     "webq:1886",
+     "webq:1895",
+     "webq:1956"
+    ],
+    "to_no_plan_ids": [
+     "webq:53",
+     "webq:164",
+     "webq:251",
+     "webq:264",
+     "webq:334",
+     "webq:380",
+     "webq:389",
+     "webq:407",
+     "webq:473",
+     "webq:537",
+     "webq:606",
+     "webq:607",
+     "webq:613",
+     "webq:867",
+     "webq:870",
+     "webq:903",
+     "webq:905",
+     "webq:1015",
+     "webq:1063",
+     "webq:1108",
+     "webq:1122",
+     "webq:1248",
+     "webq:1301",
+     "webq:1396",
+     "webq:1397",
+     "webq:1555",
+     "webq:1559",
+     "webq:1671",
+     "webq:1682",
+     "webq:1689",
+     "webq:1752",
+     "webq:1788",
+     "webq:1803",
+     "webq:1809",
+     "webq:1810",
+     "webq:1820",
+     "webq:1834",
+     "webq:1836",
+     "webq:1911",
+     "webq:1967",
+     "webq:2004",
+     "webq:2010"
+    ]
+   },
+   "mintaka_en": {
+    "to_plan": 32,
+    "to_no_plan": 38,
+    "same": 330,
+    "to_plan_ids": [
+     "mintaka:85c0b1fb",
+     "mintaka:4f2c00ef",
+     "mintaka:3d69e21b",
+     "mintaka:82baead8",
+     "mintaka:bcb4c364",
+     "mintaka:5b2a462a",
+     "mintaka:fbb8788a",
+     "mintaka:6ec8d3b3",
+     "mintaka:485a1b57",
+     "mintaka:69412c26",
+     "mintaka:ad77cf2f",
+     "mintaka:506268f5",
+     "mintaka:25991af7",
+     "mintaka:02edf56a",
+     "mintaka:1843b3b2",
+     "mintaka:cee014aa",
+     "mintaka:f1b806ca",
+     "mintaka:d69279ca",
+     "mintaka:c0562071",
+     "mintaka:7d63423c",
+     "mintaka:f512b83d",
+     "mintaka:f8797d46",
+     "mintaka:ab885568",
+     "mintaka:055991e4",
+     "mintaka:da5e95be",
+     "mintaka:de7c70e0",
+     "mintaka:49b11471",
+     "mintaka:12d6a0d5",
+     "mintaka:238f9712",
+     "mintaka:020676e5",
+     "mintaka:34ca1ac4",
+     "mintaka:eb45e07c"
+    ],
+    "to_no_plan_ids": [
+     "mintaka:88bdb808",
+     "mintaka:26ebd827",
+     "mintaka:85785086",
+     "mintaka:a1b7c1e3",
+     "mintaka:b709aab6",
+     "mintaka:d63988ba",
+     "mintaka:9fb558f2",
+     "mintaka:2b4202f8",
+     "mintaka:4dcc59c6",
+     "mintaka:bc1f237f",
+     "mintaka:26788897",
+     "mintaka:c3fb76c8",
+     "mintaka:0b25582f",
+     "mintaka:f465e382",
+     "mintaka:040c097d",
+     "mintaka:851dc8e8",
+     "mintaka:9200a0f9",
+     "mintaka:fc36128d",
+     "mintaka:91cf1607",
+     "mintaka:f7696cf3",
+     "mintaka:af73cdfa",
+     "mintaka:74f73e6a",
+     "mintaka:3142682d",
+     "mintaka:e75c4a1d",
+     "mintaka:04906548",
+     "mintaka:6911055c",
+     "mintaka:ead5d2b4",
+     "mintaka:b548627d",
+     "mintaka:05afcf1c",
+     "mintaka:fe2d3f0b",
+     "mintaka:2c4ff909",
+     "mintaka:6006f70d",
+     "mintaka:d52c5125",
+     "mintaka:fccd72ba",
+     "mintaka:cf3e9e3a",
+     "mintaka:5360d326",
+     "mintaka:252456d1",
+     "mintaka:88794b99"
+    ]
+   },
+   "mintaka_fr": {
+    "to_plan": 27,
+    "to_no_plan": 53,
+    "same": 320,
+    "to_plan_ids": [
+     "mintaka:85c0b1fb",
+     "mintaka:a516305f",
+     "mintaka:9fb558f2",
+     "mintaka:508fb9f8",
+     "mintaka:e164dd0c",
+     "mintaka:2dce6594",
+     "mintaka:8b166153",
+     "mintaka:0f60219b",
+     "mintaka:fda4401b",
+     "mintaka:9fb4842c",
+     "mintaka:41d7e3a0",
+     "mintaka:f6640eb4",
+     "mintaka:ceb8cf7c",
+     "mintaka:fd3972cd",
+     "mintaka:d539103c",
+     "mintaka:05afcf1c",
+     "mintaka:da5e95be",
+     "mintaka:4dc713cf",
+     "mintaka:da288d44",
+     "mintaka:c8cf3f59",
+     "mintaka:ec83e250",
+     "mintaka:cf16a84d",
+     "mintaka:020676e5",
+     "mintaka:ffb0fa74",
+     "mintaka:ec3b6ee6",
+     "mintaka:7f1529ac",
+     "mintaka:a04dfc49"
+    ],
+    "to_no_plan_ids": [
+     "mintaka:f9bba15a",
+     "mintaka:27c58b4a",
+     "mintaka:bdc5507a",
+     "mintaka:65800cc2",
+     "mintaka:0a893410",
+     "mintaka:be982d83",
+     "mintaka:a238669b",
+     "mintaka:9ef1bd84",
+     "mintaka:06ac9d7e",
+     "mintaka:8933bcd1",
+     "mintaka:517fba5a",
+     "mintaka:524e0d04",
+     "mintaka:6b5e1f02",
+     "mintaka:b9c1239f",
+     "mintaka:851dc8e8",
+     "mintaka:ed69abbb",
+     "mintaka:d9a72085",
+     "mintaka:72b9ea0d",
+     "mintaka:f7696cf3",
+     "mintaka:82d8c95b",
+     "mintaka:2116618b",
+     "mintaka:4f485cdf",
+     "mintaka:7fcaf4e3",
+     "mintaka:08811a0e",
+     "mintaka:74f73e6a",
+     "mintaka:f2eed129",
+     "mintaka:60ada3ab",
+     "mintaka:73c9d3d3",
+     "mintaka:ade3c60b",
+     "mintaka:c6f0c25a",
+     "mintaka:74af5ab8",
+     "mintaka:4bb0df2f",
+     "mintaka:c9ac50f7",
+     "mintaka:10701903",
+     "mintaka:078c0f63",
+     "mintaka:2dc9aaf7",
+     "mintaka:f8797d46",
+     "mintaka:9a75f254",
+     "mintaka:30d97f7b",
+     "mintaka:3491342d",
+     "mintaka:c3b1611a",
+     "mintaka:8e04963e",
+     "mintaka:750c7822",
+     "mintaka:90f09a4d",
+     "mintaka:53ca8d20",
+     "mintaka:cf3e9e3a",
+     "mintaka:c6423e11",
+     "mintaka:12d6a0d5",
+     "mintaka:238f9712",
+     "mintaka:23a7ebbe",
+     "mintaka:62167784",
+     "mintaka:bcb90108",
+     "mintaka:72b35850"
+    ]
+   }
+  },
+  "moved_rule": "'to a plan' = the question ends past the plan (host refused, walk failed, fact missing, namesake asked, spoken); 'no plan' = no plan or other",
+  "wrong_of_spoken": {
+   "simpleqa": {
+    "served": {
+     "spoken": 0,
+     "matched": 0,
+     "read_right": 0,
+     "read_wrong": 0,
+     "wrong": 0,
+     "rate": 0.0,
+     "ci95": [
+      0.0,
+      0.0
+     ],
+     "line_1pct": "nothing spoken"
+    },
+    "trained": {
+     "spoken": 0,
+     "matched": 0,
+     "read_right": 0,
+     "read_wrong": 0,
+     "wrong": 0,
+     "rate": 0.0,
+     "ci95": [
+      0.0,
+      0.0
+     ],
+     "line_1pct": "nothing spoken"
+    }
+   },
+   "nq": {
+    "served": {
+     "spoken": 1,
+     "matched": 1,
+     "read_right": 0,
+     "read_wrong": 0,
+     "wrong": 0,
+     "rate": 0.0,
+     "ci95": [
+      0.0,
+      0.7935
+     ],
+     "line_1pct": "open: the interval passes 1%"
+    },
+    "trained": {
+     "spoken": 1,
+     "matched": 1,
+     "read_right": 0,
+     "read_wrong": 0,
+     "wrong": 0,
+     "rate": 0.0,
+     "ci95": [
+      0.0,
+      0.7935
+     ],
+     "line_1pct": "open: the interval passes 1%"
+    }
+   },
+   "webq": {
+    "served": {
+     "spoken": 18,
+     "matched": 15,
+     "read_right": 3,
+     "read_wrong": 0,
+     "wrong": 0,
+     "rate": 0.0,
+     "ci95": [
+      0.0,
+      0.1759
+     ],
+     "line_1pct": "open: the interval passes 1%"
+    },
+    "trained": {
+     "spoken": 18,
+     "matched": 14,
+     "read_right": 3,
+     "read_wrong": 1,
+     "wrong": 1,
+     "rate": 0.0556,
+     "ci95": [
+      0.0099,
+      0.2576
+     ],
+     "line_1pct": "not met"
+    }
+   },
+   "mintaka_en": {
+    "served": {
+     "spoken": 1,
+     "matched": 1,
+     "read_right": 0,
+     "read_wrong": 0,
+     "wrong": 0,
+     "rate": 0.0,
+     "ci95": [
+      0.0,
+      0.7935
+     ],
+     "line_1pct": "open: the interval passes 1%"
+    },
+    "trained": {
+     "spoken": 1,
+     "matched": 1,
+     "read_right": 0,
+     "read_wrong": 0,
+     "wrong": 0,
+     "rate": 0.0,
+     "ci95": [
+      0.0,
+      0.7935
+     ],
+     "line_1pct": "open: the interval passes 1%"
+    }
+   },
+   "mintaka_fr": {
+    "served": {
+     "spoken": 3,
+     "matched": 3,
+     "read_right": 0,
+     "read_wrong": 0,
+     "wrong": 0,
+     "rate": 0.0,
+     "ci95": [
+      0.0,
+      0.5615
+     ],
+     "line_1pct": "open: the interval passes 1%"
+    },
+    "trained": {
+     "spoken": 3,
+     "matched": 3,
+     "read_right": 0,
+     "read_wrong": 0,
+     "wrong": 0,
+     "rate": 0.0,
+     "ci95": [
+      0.0,
+      0.5615
+     ],
+     "line_1pct": "open: the interval passes 1%"
+    }
+   }
+  },
+  "wrong_ids_trained": {
+   "simpleqa": [],
+   "nq": [],
+   "webq": [
+    "webq:1746"
+   ],
+   "mintaka_en": [],
+   "mintaka_fr": []
+  },
+  "seconds": {
+   "simpleqa": {
+    "served_walk_mean": 0.12,
+    "trained_walk_mean": 0.121,
+    "served_seat_calls": 389,
+    "trained_seat_calls": 389
+   },
+   "nq": {
+    "served_walk_mean": 0.139,
+    "trained_walk_mean": 0.246,
+    "served_seat_calls": 356,
+    "trained_seat_calls": 356
+   },
+   "webq": {
+    "served_walk_mean": 0.194,
+    "trained_walk_mean": 0.467,
+    "served_seat_calls": 316,
+    "trained_seat_calls": 316
+   },
+   "mintaka_en": {
+    "served_walk_mean": 0.167,
+    "trained_walk_mean": 0.294,
+    "served_seat_calls": 354,
+    "trained_seat_calls": 354
+   },
+   "mintaka_fr": {
+    "served_walk_mean": 0.148,
+    "trained_walk_mean": 0.142,
+    "served_seat_calls": 393,
+    "trained_seat_calls": 393
+   }
+  },
+  "seat_s_a_prompt": {
+   "served (today's base, the CPU)": 2.121,
+   "trained (the entity base, the CPU)": 2.279
+  },
+  "languages_trained": {
+   "both": 1,
+   "fr_only": 2,
+   "neither": 397,
+   "same_answer": 1,
+   "steps|fact_missing|fact_missing": 5,
+   "steps|fact_missing|host_refused": 3,
+   "steps|fact_missing|no_plan": 10,
+   "steps|host_refused|fact_missing": 1,
+   "steps|host_refused|host_refused": 5,
+   "steps|host_refused|no_plan": 45,
+   "steps|namesake_asked|host_refused": 1,
+   "steps|no_plan|fact_missing": 2,
+   "steps|no_plan|host_refused": 23,
+   "steps|no_plan|no_plan": 266,
+   "steps|no_plan|spoken": 2,
+   "steps|other|fact_missing": 1,
+   "steps|spoken|spoken": 1,
+   "steps|walk_failed|host_refused": 7,
+   "steps|walk_failed|no_plan": 27,
+   "steps|walk_failed|walk_failed": 1
+  },
+  "rule": "more ids to a plan than back on at least two of SimpleQA, NQ, WebQuestions, Mintaka EN, and no wrong answer added -> an order to serve the entity base",
+  "against_the_rule": {
+   "sets_more_to_plan": [
+    "nq",
+    "webq"
+   ],
+   "wrong_added": [
+    "webq:1746"
+   ],
+   "held": false,
+   "why": "NQ (50 to 25) and WebQuestions (48 to 42) move more to a plan, SimpleQA (13 to 27) and Mintaka EN (32 to 38) fewer; one wrong answer is added (webq:1746, read wrong): the next step does not follow"
+  }
+ }
+}
