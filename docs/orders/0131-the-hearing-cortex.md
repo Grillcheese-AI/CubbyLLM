@@ -1,5 +1,5 @@
 # 0131 — Cubby's hearing cortex: a cochlea, the brainstem's cells and a cortex sheet, tested on Nick's pangram; then hearing itself speak
-status: blocked, step 1's redo (Code B, 2026-12-12; Nick: "Redo with the redesign"): the development read meets every line but the decoding, which the spectrum itself does not reach under this protocol; nothing frozen, Nick's readings not read; waits for Cowork's call · step 1 read (Code B, 2026-12-11): kill reached on three lines, the read stands · approved (Nick, 2026-12-10: the test sentence; "Both arms" for the front end; "Both" for the audio; his two notes on the auditory pathway and on hearing against speaking); taker: Code B after 0130 step 3 (before 0129 unless Nick says otherwise); the audio by Cowork
+status: in progress, step 1's redo (Code B, 2026-12-12; Nick: "Redo with the redesign"): the development read meets every line but the decoding; in progress again, the decoding protocol reworked on the development material (Nick, 2026-12-12); nothing frozen, Nick's readings not read · step 1 read (Code B, 2026-12-11): kill reached on three lines, the read stands · approved (Nick, 2026-12-10: the test sentence; "Both arms" for the front end; "Both" for the audio; his two notes on the auditory pathway and on hearing against speaking); taker: Code B after 0130 step 3 (before 0129 unless Nick says otherwise); the audio by Cowork
 written: 2026-12-10 by Cowork · approved: 2026-12-10 by Nick · hypothesis: H-S18 (step 1), H-S19 (step 2), new · follows: 0097 (the ear as sound, planned), 0098 (timed words), 0110 and 0114 (the SNN on the card)
 
 ## Why
@@ -274,3 +274,14 @@ On ElevenLabs' 14 readings (7 voices, development material). Nick's readings are
   - read the held set on the five lines that pass here, with the decoding reported, not lined;
   - first change the decoding protocol (a phone's time course rather than its mean, its neighbours' context);
   - change the STG's readout.
+
+- **Nick's call** (2026-12-12, "rework the decoding protocol on the ElevenLabs readings first"). The decoding protocol
+  is set on the development material, then frozen before Nick's readings are read once. It is written here before any
+  run:
+  - **features:** each phone's span cut into 1 or 3 equal parts (each part's mean), with or without its context (the
+    mean of the 50 or 100 ms before and after it), and the span's log duration always;
+  - **the decoder:** the same (standardized, logistic regression), its C one of 0.01, 0.1 and 1;
+  - **the pick:** the protocol with the best STG reading, one ElevenLabs voice held out at a time (the simpler on a
+    tie). Each stage is then reported under it, beside step 1's protocol.
+  - **The line is unchanged:** manner from the STG >= 50%. On the held read, it is fitted on the 7 ElevenLabs voices
+    and tested on Nick's readings.
