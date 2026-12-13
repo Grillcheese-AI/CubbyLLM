@@ -9,9 +9,11 @@
   else ``$CUBBY_WORLDS/news``). Every row is kept (0024 kept only what touches Canada or a name a world holds).
 - ``--gdelt-history``: GDELT 2.0's 15-minute ``export`` files over a span of days, fetched with the news poller's
   name (``cubby_serve.sources.news.get``), at most ``--threads`` (6) at a time, each read and dropped: events with
-  2+ sources go to the store; every event adds to ``gdelt_counts`` (day, CAMEO code, country, region), for base
-  rates. ``gdelt_taken`` lists the files taken, so a rerun resumes. **Nick's yes first** (38.2 GB for 2015-2025,
-  measured 2026-12-11): it refuses without ``--approved``.
+  2+ sources go to the store's ``history`` (one compact row an event, ``cubbyllm/cascades/history.py``); every event
+  adds to ``counts`` (day, root, country). ``gdelt_taken`` lists the files taken with their status, so a rerun
+  resumes; a file that failed (network: status 0; a bad zip: -1) is tried again by up to two more passes, then by a
+  rerun. Nick's yes was asked first (38.2 GB for 2015-2025, measured 2026-12-11; "Yes, both.", 2026-12-12): it
+  refuses without ``--approved``.
 - ``--ucdp``: a GED csv read with ``read_ucdp.from_ged`` (its report time after UCDP's release).
 
 Prints and writes ``validation/logs/cascade_events_<date>.json``: counts by feed, world and precision. No text.
@@ -28,23 +30,20 @@ import datetime as dt
 import json
 import pathlib
 import sys
+import time
 
 ROOT = pathlib.Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT))
 
-from cubbyllm.cascades.read_gdelt import from_archive, from_raw  # noqa: E402
+from cubbyllm.cascades import history  # noqa: E402
+from cubbyllm.cascades.read_gdelt import from_archive  # noqa: E402
 from cubbyllm.cascades.read_ucdp import from_ged  # noqa: E402
 from cubbyllm.cascades.store import EventStore  # noqa: E402
 
 __wiring__ = "STANDALONE"
 
 BASE = "https://data.gdeltproject.org/gdeltv2/"
-MIN_SOURCES = 2
-EXTRA = """
-CREATE TABLE IF NOT EXISTS gdelt_taken(stamp TEXT PRIMARY KEY, status INTEGER, rows INTEGER, kept INTEGER);
-CREATE TABLE IF NOT EXISTS gdelt_counts(day INTEGER, code TEXT, country TEXT, region TEXT, n INTEGER,
-  PRIMARY KEY(day, code, country, region));
-"""
+TAKEN = "CREATE TABLE IF NOT EXISTS gdelt_taken(stamp TEXT PRIMARY KEY, status INTEGER, rows INTEGER, kept INTEGER);"
 
 
 def archive_root(arg: str | None) -> pathlib.Path:
@@ -73,44 +72,46 @@ def stamps(first: dt.date, last: dt.date):
         t += dt.timedelta(minutes=15)
 
 
+def fetch(stamp: str) -> tuple[int, bytes]:
+    """One export file: (status, body); a network failure is status 0 (retried by the next pass or a rerun)."""
+    from cubby_serve.sources.news import get
+    try:
+        return get(f"{BASE}{stamp}.export.CSV.zip", 60)
+    except Exception:                                                   # noqa: BLE001 -- timeouts, resets, DNS
+        return 0, b""
+
+
 def take(store: EventStore, stamp: str, code: int, body: bytes) -> tuple[int, int]:
     from cubbyllm.sources.news.gdelt import rows
-    if code != 200:
-        store.db.execute("INSERT OR REPLACE INTO gdelt_taken VALUES (?,?,0,0)", (stamp, code))
-        return 0, 0
-    keep, counts, n = [], collections.Counter(), 0
-    for r in rows(body):
-        e = from_raw(r, stamp)
-        if e is None:
-            continue
-        n += 1
-        counts[(e.when.day(), e.kind.code, e.place.country, e.place.region)] += 1
-        if e.n_sources >= MIN_SOURCES:
-            keep.append(e)
-    kept = store.add(keep)
-    store.db.executemany("INSERT INTO gdelt_counts VALUES (?,?,?,?,?) ON CONFLICT(day, code, country, region) "
-                         "DO UPDATE SET n = n + excluded.n", [(*k, v) for k, v in counts.items()])
+    n = kept = 0
+    if code == 200:
+        try:
+            n, kept = history.take(store.db, rows(body))
+        except Exception:                                               # noqa: BLE001 -- a bad zip: retried later
+            code = -1
     store.db.execute("INSERT OR REPLACE INTO gdelt_taken VALUES (?,?,?,?)", (stamp, code, n, kept))
-    store.db.commit()
     return n, kept
 
 
-def history(store: EventStore, first: dt.date, last: dt.date, threads: int, log=print) -> dict:
-    from cubby_serve.sources.news import get
-    store.db.executescript(EXTRA)
+def gdelt_history(store: EventStore, first: dt.date, last: dt.date, threads: int, log=print) -> dict:
+    store.db.executescript(TAKEN)
     done = {s for (s,) in store.db.execute("SELECT stamp FROM gdelt_taken WHERE status IN (200, 404)")}
     todo = [s for s in stamps(first, last) if s not in done]
-    log(f"gdelt history: {len(todo)} files to take ({len(done)} taken before)")
+    log(f"gdelt history: {len(todo)} files to take ({len(done)} taken before)", flush=True)
     rows = kept = 0
+    t0, step = time.time(), 10 * threads
     with cf.ThreadPoolExecutor(max_workers=threads) as pool:
-        for c in range(0, len(todo), 10 * threads):              # a chunk at a time: fetched bodies never pile up
-            chunk = todo[c:c + 10 * threads]
-            for s, (code, body) in zip(chunk, pool.map(lambda s: get(f"{BASE}{s}.export.CSV.zip", 60), chunk)):
+        for c in range(0, len(todo), step):                     # a chunk at a time: fetched bodies never pile up
+            chunk = todo[c:c + step]
+            for s, (code, body) in zip(chunk, pool.map(fetch, chunk)):
                 n, kp = take(store, s, code, body)
                 rows += n; kept += kp
-            if (c // (10 * threads)) % 50 == 0:
-                log(f"  {chunk[-1]}: {c + len(chunk)}/{len(todo)} files, {rows} rows read, {kept} kept")
-    return {"files": len(todo), "rows": rows, "kept": kept}
+            store.db.commit()
+            if (c // step) % 50 == 0:
+                log(f"  {chunk[-1]}: {c + len(chunk)}/{len(todo)} files, {rows} rows read, {kept} kept, "
+                    f"{time.time() - t0:.0f} s", flush=True)
+    status = dict(store.db.execute("SELECT status, COUNT(*) FROM gdelt_taken GROUP BY 1").fetchall())
+    return {"files": len(todo), "rows": rows, "kept": kept, "seconds": round(time.time() - t0), "status": status}
 
 
 def main() -> None:
@@ -132,11 +133,22 @@ def main() -> None:
         if not a.approved:
             sys.exit("GDELT's history is Nick's yes (38.2 GB for 2015-2025): pass --approved \"<his words>\"")
         f, l = (dt.date.fromisoformat(x) for x in a.gdelt_history)
-        out["gdelt_history"] = history(store, f, l, min(a.threads, 6))
+        store.db.execute("PRAGMA journal_mode=WAL"); store.db.execute("PRAGMA synchronous=NORMAL")
+        out["approved"] = a.approved
+        passes = []
+        for _ in range(3):                                      # failed files again, while a pass still takes some
+            passes.append(gdelt_history(store, f, l, min(a.threads, 6)))
+            if passes[-1]["files"] == 0 or set(passes[-1]["status"]) <= {200, 404}:
+                break
+        out["gdelt_history"] = passes
+        out["history_kept"] = history.count(store.db)
+        out["counts_rows"] = store.db.execute("SELECT COUNT(*) FROM counts").fetchone()[0]
     if a.ucdp:
         with open(a.ucdp, encoding="utf-8", newline="") as fh:
             out["ucdp_added"] = store.add(e for e in (from_ged(r, a.release) for r in csv.DictReader(fh)) if e)
     out["store_after"] = store.count()
+    store.db.execute("PRAGMA wal_checkpoint(TRUNCATE)")
+    out["store_bytes"] = store.path.stat().st_size
     out["worlds"] = store.worlds()
     out["precision"] = dict(store.db.execute("SELECT precision_place, COUNT(*) FROM events GROUP BY 1").fetchall())
     out["by_feed"] = dict(store.db.execute("SELECT feed, COUNT(*) FROM events GROUP BY 1").fetchall())

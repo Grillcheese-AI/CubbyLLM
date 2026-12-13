@@ -7,7 +7,8 @@ already kept is kept as it was) and nothing is deleted.
 
 **No look-ahead lives here:** every read takes ``reported_before`` (an aware UTC time) and returns only events reported
 before it. ``record`` asks for a month's data with the month's first instant, so what a month sees is what was known
-before it began. ``places`` lists every known place the events name, for ``gazetteer()``.
+before it began. ``places`` lists every known place the events name, for ``gazetteer()``. GDELT's history from 2015
+is in the same file, one compact row an event (``history.py``); ``rows`` reads both.
 
 Wired: STANDALONE (the builders and the archive's poll write; ``mine`` and ``record`` read).
 """
@@ -19,6 +20,7 @@ import pathlib
 import sqlite3
 from collections.abc import Iterable, Iterator
 
+from . import history
 from .event import Event
 
 __wiring__ = "STANDALONE"
@@ -55,6 +57,7 @@ class EventStore:
         self.path.parent.mkdir(parents=True, exist_ok=True)
         self.db = sqlite3.connect(str(self.path))
         self.db.executescript(SCHEMA)
+        self.db.executescript(history.SCHEMA)
 
     def add(self, events: Iterable[Event]) -> int:
         """Keep the events not kept yet; the count added."""
@@ -96,8 +99,9 @@ class EventStore:
         base, root, day, reported, lat, lon, country, region, n_sources, actors, hosts)."""
         q = ("SELECT id, scheme, code, base, root, day, reported, lat, lon, country, region, n_sources, actors, hosts "
              "FROM events WHERE reported < ? AND day IS NOT NULL "
-             "AND lat IS NOT NULL AND n_sources >= ? ORDER BY day, id")
-        return self.db.execute(q, (ts(reported_before), min_sources)).fetchall()
+             "AND lat IS NOT NULL AND n_sources >= ? UNION ALL " + history.ROWS + " ORDER BY 6, 1")
+        t = ts(reported_before)
+        return self.db.execute(q, (t, min_sources, t, min_sources)).fetchall()
 
     def gazetteer(self):
         """The places the store's events name (``places.Gazetteer``): what a page's place is resolved against."""
