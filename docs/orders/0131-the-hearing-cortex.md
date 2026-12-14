@@ -397,4 +397,6 @@ On ElevenLabs' 14 readings (7 voices, development material). Nick's readings are
   - **Still true:** the onset cells burst at 90.5% to 100% of the other words too, so the phrase line passes but does
     not tell a phrase's start from a word's (as in step 1 and the first redo).
   - **Next:** Nick's readings, read once with everything as frozen here (fitted on the 7 ElevenLabs voices, tested on
-    his). They have not landed yet (Cowork has reminded him).
+    his). They have not landed yet (Cowork has reminded him). The line is not changed; the held read's Report gives
+    the onset cells' burst rate on the other words beside the phrase line, so its pass is read for what it is
+    (Cowork, 2026-12-14). The read logs it per reading (`burst_other_words`).
