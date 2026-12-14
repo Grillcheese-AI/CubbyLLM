@@ -1,5 +1,5 @@
 # 0134 — Anticipation: the router sees an event that may cascade, and Cubby gets ready before it does
-status: in progress (Code C, 2026-12-14: step 1 accepted as killed (Cowork, 2026-12-14; H-P9 falsified on 2024-2025); step 1b written on Nick's "Fresh test on 2026 news", its choices with Cowork and GDELT 2026's size with Nick; step 4 added on Nick's "yes" (2026-12-12). Before: 2026-12-13, step 1's gate measured: KILL, pooled Brier skill -0.027. Before: 2026-12-12, Nick's yes to both downloads, "Yes, both." (GDELT 2.0 export 2015-02-18 to 2025-12-31, streamed, about 1-3 GB kept; UCDP GED 26.1 with the 2026 candidates); the seed rules' format yes (Cowork), not 0015's registry); taker: Code C (a third Claude Code session, on Nick's "maybe we need one more agent"), step 1 first; step 2 waits for 0130's step 2 (the stress axes and the danger map it reacts through)
+status: in progress (Code C, 2026-12-14, 13:30: step 1b's three choices decided (Cowork, 13:12; the root gate tightened with a bootstrap interval); Nick's yes for GDELT 2026, "Yes, fetch it", fetched after this commit; step 4's question moved to 1b's read. Before: 2026-12-14, step 1 accepted as killed (Cowork, 2026-12-14; H-P9 falsified on 2024-2025); step 1b written on Nick's "Fresh test on 2026 news", its choices with Cowork and GDELT 2026's size with Nick; step 4 added on Nick's "yes" (2026-12-12). Before: 2026-12-13, step 1's gate measured: KILL, pooled Brier skill -0.027. Before: 2026-12-12, Nick's yes to both downloads, "Yes, both." (GDELT 2.0 export 2015-02-18 to 2025-12-31, streamed, about 1-3 GB kept; UCDP GED 26.1 with the 2026 candidates); the seed rules' format yes (Cowork), not 0015's registry); taker: Code C (a third Claude Code session, on Nick's "maybe we need one more agent"), step 1 first; step 2 waits for 0130's step 2 (the stress axes and the danger map it reacts through)
 written: 2026-12-11 by Cowork · hypothesis: H-P9 (new) · follows: 0024 (the news archive), 0025 (world watch), 0026 (forecasts and the tree), 0093 (the web, told as reported), 0130 (the stress axes and the danger map), MoWM (one world per era, topic or domain)
 
 ## Why
@@ -81,25 +81,30 @@ event arrives.
    - A seed rule that fails is kept and shown with its record, and does not act.
 
 **Step 1b: a fresh read on 2026** (Nick, 2026-12-14: "Fresh test on 2026 news", after step 1's kill; written
-into the order before any 2026 row is read; the choices marked *proposed* are Code C's, for Cowork to confirm before
-the read).
+into the order before any 2026 row is read; the choices Code C proposed were confirmed by Cowork on 2026-12-14,
+13:12, the third one tightened, before any 2026 row was fetched).
 
 4b. **The fixes,** each set before the read:
    - **The burst baseline.** A link must beat "any happening reported in the same country": B's rate after a
      happening of any kind there, A's kind ignored (`validation/cascades_burst_check_0134.py`), not only B's base
-     rate. Mining keeps a link only past it, by mining's own rules (gap >= 0.05, z >= 3.5). *Proposed:* the record
-     scores each firing against it too, a second base rate, and a link acts only with skill >= 0.05 against both.
+     rate. Mining keeps a link only past it, by mining's own rules (gap >= 0.05, z >= 3.5). *Decided (Cowork,
+     2026-12-14):* the record scores each firing against it too, a second base rate, and a link acts only with
+     skill >= 0.05 against both.
    - **The forecast follows coverage.** GDELT's coverage halved over the decade, and step 1's forecast and base rate
-     both read the whole history, where the full years weigh most. *Proposed:* both read only the A happenings of the
-     last 24 months before T (the same caps), so a thinner year lowers both; GDELT's counts by month (the history's
-     `counts` table) are reported beside each month's read.
+     both read the whole history, where the full years weigh most. *Decided (Cowork, 2026-12-14):* both read only
+     the A happenings of the last 24 months before T (the same caps), so a thinner year lowers both; GDELT's counts
+     by month (the history's `counts` table) are reported beside each month's read.
    - **One gate per B kind,** each with its own 20 firings, so nothing is chosen from 2024-2025's read (mass
-     violence's +0.145 there included). *Proposed:* the kind is B's CAMEO root (20 gates; mass violence is its own
-     root, where QuadClass would pool it with protest and assault); QuadClass is reported beside.
+     violence's +0.145 there included). *Decided (Cowork, 2026-12-14):* the kind is B's CAMEO root (20 gates);
+     QuadClass is reported beside. With 20 gates some pass by chance, so a root passes only when its skill is at
+     least 0.05 **and** the lower end of its 95% interval (a bootstrap over its firings, seed 0) is above 0. Mass
+     violence gets no special treatment.
 4c. **Learning** on everything reported before 2026: 2024 and 2025 may be learned from now, and are never scored again.
 4d. **One read on 2026,** January to the last full month, with step 1's no-look-ahead pin.
 4e. **The download:** GDELT 2.0's export for 2026, streamed and kept compact as step 1's history: January to
-   November, 32,063 files, 2.16 GB zipped (GDELT's file list, read 2026-12-14), about 0.1 GB kept. Nick's yes first.
+   November, 32,063 files, 2.16 GB zipped (GDELT's file list, read 2026-12-14), about 0.1 GB kept. Nick's yes:
+   "Yes, fetch it" (2026-12-14, after its size). Kept in a store of its own beside step 1's, so no 2026 row is in
+   the store 1b's code is built and tested on; the two are read together only by the read.
 
 **Step 2: the router reacts** (`CB_ANTICIPATE=1`).
 
@@ -184,8 +189,10 @@ The count never changes whether a link acts: the record decides that.
 **Step 1b** (written 2026-12-14, before any 2026 row is read):
 - **No look-ahead:** step 1's pin, on 2026.
 - **The gate, per B kind:** over January 2026 to the last full month, a kind whose links (learned before 2026) have
-  pooled Brier skill of at least 0.05, with at least 20 firings, passes: its links may act. *Proposed:* the skill is
-  read against both base rates (B's own and the burst baseline), and a kind passes only on both.
+  pooled Brier skill of at least 0.05, with at least 20 firings, passes: its links may act. *Decided (Cowork,
+  2026-12-14):* the kind is B's CAMEO root; the skill is read against both base rates (B's own and the burst
+  baseline), and a root passes only on both, each with the lower end of its 95% interval (a bootstrap over its
+  firings, seed 0) above 0.
 - **Kill, per B kind:** pooled skill at or below 0: none of that kind's learned links acts. If every kind is killed,
   step 2 runs with seed rules only, as after step 1.
 - **Reported, not lined:** the pooled skill over all kinds; per QuadClass; GDELT's counts by month over the read.
@@ -210,6 +217,10 @@ The count never changes whether a link acts: the record decides that.
   every party's claim keeps its claimant.
 - **Real pages:** 100 causes read from real pages (seed 0), listed with their sentences in the Report for Nick to
   read. No model scores them.
+- **Moved to step 1b's read** (Cowork, 2026-12-14, 13:12; written before 1b's read): the question below is asked
+  of 1b's links (learned before 2026) on 2026's read, with counts only from reports published before 2026. Where
+  the two items below say 2024 and 2025, and before 2024, read 2026, and before 2026; the words as first written
+  are kept.
 - **No look-ahead:** a test pins that a link scored on 2024 and 2025 gets its count only from reports published
   before 2024.
 - **Pages gone:** the share of pages still there, by year, in the Report.
@@ -227,7 +238,8 @@ The count never changes whether a link acts: the record decides that.
 - A forecast is not a fact: the VM certifies that A happened; B is a scenario with its record.
 - Places are public events' places. An event a user states keeps its place only in that user's sealed store, never
   in a shared world, and Cubby never discloses where a person is.
-- 2024 and 2025 are held out: never tuned on.
+- 2024 and 2025 are held out: never tuned on. From step 1b (2026-12-14) they may be learned from and are never
+  scored again; 2026 is held out: never tuned on, read once.
 - The cue list and the kinds' word list are fixed in code: no model reads, writes or scores a cause.
 - Turning a flag on where Cubby is served is Nick's call.
 
