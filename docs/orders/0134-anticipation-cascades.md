@@ -1,5 +1,5 @@
 # 0134 — Anticipation: the router sees an event that may cascade, and Cubby gets ready before it does
-status: review (Code C, 2026-12-13: step 1's gate measured on GDELT 2015-2025: KILL, pooled Brier skill -0.027; no learned link acts; step 2 runs on seed rules only, none written yet. Before: 2026-12-12, Nick's yes to both downloads, "Yes, both." (GDELT 2.0 export 2015-02-18 to 2025-12-31, streamed, about 1-3 GB kept; UCDP GED 26.1 with the 2026 candidates); the seed rules' format yes (Cowork), not 0015's registry); taker: Code C (a third Claude Code session, on Nick's "maybe we need one more agent"), step 1 first; step 2 waits for 0130's step 2 (the stress axes and the danger map it reacts through)
+status: in progress (Code C, 2026-12-14: step 1 accepted as killed (Cowork, 2026-12-14; H-P9 falsified on 2024-2025); step 1b written on Nick's "Fresh test on 2026 news", its choices with Cowork and GDELT 2026's size with Nick; step 4 added on Nick's "yes" (2026-12-12). Before: 2026-12-13, step 1's gate measured: KILL, pooled Brier skill -0.027. Before: 2026-12-12, Nick's yes to both downloads, "Yes, both." (GDELT 2.0 export 2015-02-18 to 2025-12-31, streamed, about 1-3 GB kept; UCDP GED 26.1 with the 2026 candidates); the seed rules' format yes (Cowork), not 0015's registry); taker: Code C (a third Claude Code session, on Nick's "maybe we need one more agent"), step 1 first; step 2 waits for 0130's step 2 (the stress axes and the danger map it reacts through)
 written: 2026-12-11 by Cowork · hypothesis: H-P9 (new) · follows: 0024 (the news archive), 0025 (world watch), 0026 (forecasts and the tree), 0093 (the web, told as reported), 0130 (the stress axes and the danger map), MoWM (one world per era, topic or domain)
 
 ## Why
@@ -80,6 +80,27 @@ event arrives.
    - A link acts only with Brier skill of at least 0.05 over at least 20 firings.
    - A seed rule that fails is kept and shown with its record, and does not act.
 
+**Step 1b: a fresh read on 2026** (Nick, 2026-12-14: "Fresh test on 2026 news", after step 1's kill; written
+into the order before any 2026 row is read; the choices marked *proposed* are Code C's, for Cowork to confirm before
+the read).
+
+4b. **The fixes,** each set before the read:
+   - **The burst baseline.** A link must beat "any happening reported in the same country": B's rate after a
+     happening of any kind there, A's kind ignored (`validation/cascades_burst_check_0134.py`), not only B's base
+     rate. Mining keeps a link only past it, by mining's own rules (gap >= 0.05, z >= 3.5). *Proposed:* the record
+     scores each firing against it too, a second base rate, and a link acts only with skill >= 0.05 against both.
+   - **The forecast follows coverage.** GDELT's coverage halved over the decade, and step 1's forecast and base rate
+     both read the whole history, where the full years weigh most. *Proposed:* both read only the A happenings of the
+     last 24 months before T (the same caps), so a thinner year lowers both; GDELT's counts by month (the history's
+     `counts` table) are reported beside each month's read.
+   - **One gate per B kind,** each with its own 20 firings, so nothing is chosen from 2024-2025's read (mass
+     violence's +0.145 there included). *Proposed:* the kind is B's CAMEO root (20 gates; mass violence is its own
+     root, where QuadClass would pool it with protest and assault); QuadClass is reported beside.
+4c. **Learning** on everything reported before 2026: 2024 and 2025 may be learned from now, and are never scored again.
+4d. **One read on 2026,** January to the last full month, with step 1's no-look-ahead pin.
+4e. **The download:** GDELT 2.0's export for 2026, streamed and kept compact as step 1's history: January to
+   November, 32,063 files, 2.16 GB zipped (GDELT's file list, read 2026-12-14), about 0.1 GB kept. Nick's yes first.
+
 **Step 2: the router reacts** (`CB_ANTICIPATE=1`).
 
 5. **Matching.** Each new event is matched against the links that act: an archive day, a page read in a turn, or an
@@ -105,6 +126,45 @@ event arrives.
 9. **A surprise starts a search.** An event B that no link foretold gets a postmortem (H-S10): the events that
    preceded it become candidate links, which must earn their record.
 
+**Step 4: causes as reporters state them** (`CB_CASCADE_CAUSES=1`, off by default; Nick, 2026-12-12: "yes", to
+adding a step that keeps the causes news reports give). It starts once step 1's links are mined on GDELT's history
+and the gate is read; it does not wait for step 2.
+
+- **What it brings:** when B tends to follow A, Cubby also reads what reporters said about B's past episodes: B
+  happened because of A, because of something else, or no cause given. A chain the reports explain is then told
+  apart from a coincidence of timing or a common cause.
+- **Over a conventional model:** an LLM states causes from what it absorbed in training, with no count and no
+  sources. Here a cause is only ever "N of M reports, these sites", and never becomes "A causes B".
+- **In plain words:** Cubby checks whether the news itself says one event led to the other, and tells you how
+  often it did.
+
+10. **The reader.** A sentence states a cause only through a fixed list of cue phrases, in English and French:
+    "in response to", "in retaliation for", "because of", "due to", "sparked by", "triggered by", "prompted by",
+    "led to", "resulted in", "caused"; « en réponse à », « en représailles à », « en raison de », « à cause de »,
+    « provoqué par », « déclenché par », « a entraîné », « a conduit à ». The cue says which side is the cause.
+    Each side gets its kind from `kinds.web_kind`; a side with no kind gives no cause.
+    - Words of time alone ("after", "following", « après », « à la suite de ») are not causes: they only restate
+      that B followed A, which the record already measures.
+    - A negated or denied cause ("not in response to", "denied that") is no cause.
+    - A cause a party claims ("the ministry said the arrests were in response to the riots") is kept with its
+      claimant, as that party's claim.
+    - No model reads the sentences.
+11. **What is read.** For each link that passes the gate: up to 20 of its B episodes (seed 0), and up to 2
+    reports of each, the pages GDELT's rows name (the URL is in GDELT's file the row's report stamp names), read
+    through 0093's reader and its two-site rule. A page that is gone is counted, never guessed. Before reading at
+    scale, the page count and the size go in the inbox; past 50,000 pages or 1 GB, Nick's yes first.
+12. **Each link gets a count,** told as reported: of the M reports read, N name A's kind as B's cause, K name
+    another cause, and the rest name none, with their sites and dates. The store never holds "A caused B" as a
+    fact; it holds that a site stated it.
+13. **Candidates from stated causes.** A cause stated by at least two independent sites becomes a candidate link,
+    stamped "reported", across a border too (A in one country, B in another), which step 1 does not mine. It is
+    scored like any link and acts only once its record passes the gate. A chain too rare for 20 firings is kept
+    latent, with its count.
+14. **Speaking.** A link with a count may add it to its scenario: "reporters named A as the cause in N of M
+    reports (these sites); K named something else". Never "A causes B" in Cubby's own voice.
+
+The count never changes whether a link acts: the record decides that.
+
 ## Acceptance (pre-registered; each step read before the next opens)
 **Step 1:**
 - **Off:** byte-identical.
@@ -116,6 +176,19 @@ event arrives.
   least 0.05 against base rates, per B kind with at least 20 firings.
 - **Kill:** pooled Brier skill at or below 0. Then no learned link acts, and step 2 runs with seed rules only, each
   on its own record.
+- **Reported (pre-registered 2026-12-12, before the read; Cowork), beside the gate, not lined:** pooled Brier skill
+  split by B's base rate in its window (below 0.5, and 0.5 or more), and by B's QuadClass (GDELT's four: verbal
+  cooperation, material cooperation, verbal conflict, material conflict, from the root code); the links and firings
+  in each part.
+
+**Step 1b** (written 2026-12-14, before any 2026 row is read):
+- **No look-ahead:** step 1's pin, on 2026.
+- **The gate, per B kind:** over January 2026 to the last full month, a kind whose links (learned before 2026) have
+  pooled Brier skill of at least 0.05, with at least 20 firings, passes: its links may act. *Proposed:* the skill is
+  read against both base rates (B's own and the burst baseline), and a kind passes only on both.
+- **Kill, per B kind:** pooled skill at or below 0: none of that kind's learned links acts. If every kind is killed,
+  step 2 runs with seed rules only, as after step 1.
+- **Reported, not lined:** the pooled skill over all kinds; per QuadClass; GDELT's counts by month over the read.
 
 **Step 2:**
 - **The body:** a fired harmful link moves the axes by its pinned amount and decays as 0130 pins. A beneficial one
@@ -129,6 +202,25 @@ event arrives.
 
 **Step 3:** a link that stops predicting stops acting within one scoring window (a test on a planted drift).
 
+**Step 4:**
+- **Off:** byte-identical.
+- **The reader:** on a pinned set of at least 80 sentences, English and French, written for the test (causes
+  both ways, time words alone, negations, denials, claims by a party): 0 sentences with time words alone,
+  negations or denials read as causes; at least 90% of the stated causes read with the right direction and kinds;
+  every party's claim keeps its claimant.
+- **Real pages:** 100 causes read from real pages (seed 0), listed with their sentences in the Report for Nick to
+  read. No model scores them.
+- **No look-ahead:** a test pins that a link scored on 2024 and 2025 gets its count only from reports published
+  before 2024.
+- **Pages gone:** the share of pages still there, by year, in the Report.
+- **The question (H-P9, its second part):** among the links that pass the gate on data before 2024, do those whose
+  reports name A as the cause (in at least 3 reports, from at least 2 independent sites) do better on 2024 and
+  2025 than the rest? Read as the difference in pooled Brier skill, with at least 20 links in each group. At least
+  0.02 higher: a later order may weigh links by their count. Otherwise the count is only ever said, as reported.
+  Also reported: the share of links whose reports name another cause more often than A.
+- **Speaking:** in step 2's replay, 0 replies that say a cascade as a cause in Cubby's own voice, and every count
+  said comes with its sites.
+
 ## Constraints
 - Rules in `CLAUDE.md` hold. No external model writes or scores a link.
 - GDELT's and UCDP's downloads are Nick's yes, with their size first.
@@ -136,6 +228,7 @@ event arrives.
 - Places are public events' places. An event a user states keeps its place only in that user's sealed store, never
   in a shared world, and Cubby never discloses where a person is.
 - 2024 and 2025 are held out: never tuned on.
+- The cue list and the kinds' word list are fixed in code: no model reads, writes or scores a cause.
 - Turning a flag on where Cubby is served is Nick's call.
 
 ## Out of scope
@@ -144,6 +237,32 @@ event arrives.
 
 ## Report
 <!-- the taker fills this in, one block a step, then sets status: review -->
+**Step 1, after the review (Code C, 2026-12-14): the splits; a correction; UCDP closed; 1b and 4 written.**
+- **The splits** (pre-registered by Cowork 2026-12-12 22:10, before the read; computed from the gate run's per-link
+  records, Brier scores pooled count-weighted as `record.pooled` does;
+  `validation/logs/exp_cascades_0134_splits_2026-12-14.json`). 218 links had no scored firing.
+  - *By B's base rate in its window* (the link's mean base rate over its scored firings): below 0.5, 14,009 links,
+    969,629 scored, skill **-0.055** (forecast 0.403, followed 0.282, base 0.256); 0.5 or more, 2,494 links, 514,821
+    scored, skill **+0.025** (0.794, 0.732, 0.664). By the base rate the link was learned with (fixed before the read):
+    -0.033 and -0.013. The rarer B is, the more the links over-forecast it: the pooled loss does not come from links
+    whose B happens anyway.
+  - *By B's QuadClass:* verbal cooperation -0.035 (3,361 links), material cooperation -0.028 (3,452), verbal conflict
+    -0.026 (4,601), material conflict -0.021 (5,089). No class passes; the loss is spread over all four.
+- **A correction to "Why it fails", cause 2** (2026-12-13 block): I wrote that the base rate "reads the weeks just
+  before A, so it follows the thinner years". It does not: `record.py`'s base rate pools the control windows of the
+  same history the forecast reads (six weeks before each A and A's window one to three years earlier, over all past
+  years), so neither the forecast nor the base rate follows coverage, and the full early years weigh most in both.
+  What the numbers do show: on 2024-2025 B followed 0.438, under the forecast (0.539) and over the base rate (0.398);
+  the link's higher forecast overshoots further. Whether coverage, the links' selection on their training gap, or
+  both make the overshoot is not measured; step 1b's coverage fix is written for both readings (both rates read the
+  last 24 months, proposed).
+- **UCDP:** closed without it (Cowork, 2026-12-14). Its server refused connections on 2026-12-12 (three tries) and at
+  2026-12-13 04:20, while Uppsala's main site and GDELT answered.
+- **Written into the order:** step 1b (Nick, 2026-12-14, "Fresh test on 2026 news"; its proposed choices for Cowork);
+  step 4 (Cowork's three blocks as given, on Nick's "yes" of 2026-12-12); the splits' line in step 1's Acceptance.
+- **GDELT 2026** (for step 1b; Nick's yes first): January to November, 32,063 export files, 2.16 GB zipped, about
+  0.1 GB kept (step 1 kept 4.2% of the zipped size); December to date 1,316 files, 85 MB.
+
 **Step 1, the gate (Code C, 2026-12-13): measured. KILL: pooled Brier skill -0.027; no learned link acts.**
 - **Commits:** `9399205` (in progress again on Nick's yes; the compact history), `b42220b` (the history's place
   names), `743418d` (the seed rules' reader; the record's search cache fixed), `bb9face` (mining and the record at
