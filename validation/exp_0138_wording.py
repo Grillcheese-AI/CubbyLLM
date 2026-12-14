@@ -8,6 +8,7 @@ wording off and on (``CB_STORE_WORDING``).
 **The turns:** the stack's 20 (``stack_answers.QUESTIONS``), then the bare question of each of 0135's 20 agreeing
 items (what 0135's reader parses after the premise, as 0137's read asked them; p06 and p27 gave the two cut answers),
 each from an empty conversation, one boot an arm (0092's boot of the cubby preset with ``--harness``, ``--web off``,
+``CB_PREMISE_CHECK=1`` as in 0137's read,
 its own empty fetch cache and ledger: nothing is written under the shared data root). The arms differ only in the flag.
 
 **The lines** (the order's, pre-registered): on, every turn's verdict as off (spoken or refused; a bare question
@@ -71,6 +72,10 @@ def _turn(brain, h, text: str) -> dict:
 def run(a) -> None:
     for k in ("CB_STORE_WORDING", "CB_PREMISE_CHECK", "CB_PREMISE_HANDOFF"):
         os.environ.pop(k, None)
+    # both arms as 0137's read served (where the two cut answers were found): the harness's preflight refuses to
+    # serve without order 0135's check (contradicting_context 2 of 3); none of the 40 states a premise, so it acts on
+    # no turn here and the flag below is the arms' only difference
+    os.environ["CB_PREMISE_CHECK"] = "1"
     if a.arm == "on":
         os.environ["CB_STORE_WORDING"] = "1"             # read at each turn (store_wording.on)
     import cubby_serve.ledger as ledger
