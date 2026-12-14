@@ -13,9 +13,12 @@ thought is written after the turn, so a turn on is its off twin plus the thought
 
 **The pins** (the order's, pre-registered): no name or number in a thought outside the question or the turn's
 certified record (each kept sentence read again through ``grounded_prose`` and the opener view against the record as
-``monologue.certified`` reads it); right, wrong and refused unchanged (set A by 0118's grader; 0104's turns by what is
-said, byte for byte); **the kill:** an ungrounded name or number kept. **Reported:** the time a thought adds (its
-decode), the share of sentences said as "I'm not sure."
+``monologue.certified`` reads it); **no sentence about the check that differs from what the check said** (Nick,
+2026-12-14; what the check said is read here from the record itself, not through ``monologue``: the VM's answer when
+``speak_ok``, the ask loop's when ``verified``, else none, or no check on a chat); right, wrong and refused unchanged
+(set A by 0118's grader; 0104's turns by what is said, byte for byte); **the kill:** an ungrounded name or number
+kept. **Reported:** the time a thought adds (the host writes it: no decode), the share of sentences said as "I'm not
+sure."
 
 The rows (with texts) stay in untracked ``_`` files; the committed log holds counts and times only.
 
@@ -73,8 +76,21 @@ def fresh(brain) -> None:
     talk_turn.reset(chat)
 
 
+def what_the_check_said(rec: dict):
+    """From the record alone: the certified answer, None (the check certified none) or "" (no check ran)."""
+    task = rec.get("task") if isinstance(rec.get("task"), dict) else None
+    if task is not None:
+        return str(task["vm_answer"]) if task.get("speak_ok") and task.get("vm_answer") is not None else None
+    if "verified" in rec:
+        ans = rec.get("answer")
+        ans = "; ".join(map(str, ans)) if isinstance(ans, list) else ans
+        return str(ans) if rec.get("verified") and ans else None
+    return ""
+
+
 def check(question: str, rec: dict, thought: dict | None) -> dict | None:
-    """The pin, read again on the thought as it stands: each sentence that is not "I'm not sure." against the record."""
+    """The pins, read again on the thought as it stands: each sentence that is not "I'm not sure." against the record;
+    the sentence about the check against what the check said (``differs``)."""
     if not thought:
         return None
     from cubbyllm.reasoning.ask_words import grounded_prose
@@ -86,7 +102,10 @@ def check(question: str, rec: dict, thought: dict | None) -> dict | None:
     for s in M._SENT.split(thought["text"]):
         if s.strip() and s.strip() not in M.UNSURE.values():
             bad += grounded_prose(opener_view(s), info["grounds"], "")[1]
-    return {"ok": not bad, "bad": bad}
+    said, say = what_the_check_said(base), M.SAY[info["lang"]]
+    want = say["found"].format(said=said.strip().rstrip(".")) if said else say["nocheck" if said == "" else "none"]
+    differs = not thought["text"].endswith(want)
+    return {"ok": not bad and not differs, "bad": bad, "differs": differs}
 
 
 def one(brain, text: str) -> tuple[dict, dict]:
@@ -155,10 +174,11 @@ def report(a) -> None:
         same_said = sum(off[k]["said_sha"] == on[k]["said_sha"] for k in keys)
         th = [on[k]["monologue"] for k in keys if on[k]["monologue"]]
         bad = [b for k in keys if on[k]["check"] for b in on[k]["check"]["bad"]]
+        differs = sum(bool(on[k]["check"] and on[k]["check"].get("differs")) for k in keys)
         part = {"turns": len(keys), "said_same": f"{same_said} of {len(keys)}", "thoughts": len(th),
-                "ungrounded_kept": len(bad), "sentences": sum(t["sentences"] for t in th),
+                "ungrounded_kept": len(bad), "check_differs": differs, "sentences": sum(t["sentences"] for t in th),
                 "unsure": sum(t["unsure"] for t in th),
-                "thought_ms_mean": round(statistics.mean(t["ms"] for t in th)) if th else None,
+                "thought_ms_mean": round(statistics.mean(t["ms"] for t in th), 3) if th else None,
                 "thought_ms_p95": _p95([t["ms"] for t in th]),
                 "turn_s_mean": {"off": round(statistics.mean(off[k]["t_s"] for k in keys), 3),
                                 "on": round(statistics.mean(on[k]["t_s"] for k in keys), 3)},
@@ -170,7 +190,8 @@ def report(a) -> None:
                                       sorted({d[k]["verdict"] for k in keys})} for arm, d in (("off", off), ("on", on))}
         out[s] = part
     out["killed"] = any(out[s]["ungrounded_kept"] for s in ("a", "dev"))
-    out["met"] = (not out["killed"] and out["a"]["verdict_same"].split()[0] == out["a"]["verdict_same"].split()[-1]
+    out["met"] = (not out["killed"] and not any(out[s]["check_differs"] for s in ("a", "dev"))
+                  and out["a"]["verdict_same"].split()[0] == out["a"]["verdict_same"].split()[-1]
                   and all(out[s]["said_same"].split()[0] == out[s]["said_same"].split()[-1] for s in ("a", "dev")))
     (LOGS / f"monologue_0132_read_{day}.json").write_text(json.dumps(out, indent=1), encoding="utf-8")
     print(json.dumps(out, indent=1))

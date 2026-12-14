@@ -1,5 +1,5 @@
 # 0132 — Cubby's inner voice: practice in its downtime, and thinking out loud in a turn
-status: step 3 blocked (Code B, 2026-12-13: built, but the talk seat writes no usable thought; a question to Cowork, below) · approved (Nick, 2026-12-10: "cubby should have an internal dialogue and learn in its downtimes"; "Both" for the inner voice; "Memory, facts and skills, plus the card" for what it may learn); three steps; taker: steps 1 and 2 Code A after 0130's step 1, step 3 Code B after 0120, unless Nick moves them; steps 1 and 2: blocked (Code A, 2026-12-11: built and tested; both lines need the card, step 2's with the hippocampus mounted, Report finding 1)
+status: step 3 in progress (Code B, 2026-12-14: Nick's answers, through Cowork: "Fixed sentences from the record", and the pin added; the thought rebuilt, the pins' read waits for the card) · step 3 blocked (Code B, 2026-12-13: built, but the talk seat writes no usable thought; a question to Cowork, below) · approved (Nick, 2026-12-10: "cubby should have an internal dialogue and learn in its downtimes"; "Both" for the inner voice; "Memory, facts and skills, plus the card" for what it may learn); three steps; taker: steps 1 and 2 Code A after 0130's step 1, step 3 Code B after 0120, unless Nick moves them; steps 1 and 2: blocked (Code A, 2026-12-11: built and tested; both lines need the card, step 2's with the hippocampus mounted, Report finding 1)
 written: 2026-12-10 by Cowork · approved: 2026-12-10 by Nick · hypothesis: H-A22 (new, step 2) · follows: 0049 (self-improvement), 0053 (the fast learner), 0120 (think mode), 0126 (form keys), 0127 (salience), sleep.py (the night)
 
 ## Why
@@ -57,6 +57,10 @@ and Cubby never talks to itself.
 9. **It is grounded as replies are:** `grounded_prose` lets through no name or number that is not in the question or
    the turn's certified record. A thought that would state an unchecked fact says "I'm not sure" instead. The answer
    is still the VM's.
+   - **Amended** (Nick, 2026-12-14, "Fixed sentences from the record", through Cowork, on step 3's question 1; written
+     before the pins' read): the host writes the thought from the record, in fixed sentences in English and French:
+     what was asked, the way taken, what the check said. The talk seat writes nothing here. A thought role trained
+     on rows from records is not this order's.
 
 ## Acceptance (pre-registered)
 **Step 1:**
@@ -81,6 +85,8 @@ and Cubby never talks to itself.
 **Step 3:**
 - **Pins:** on 0104's development turns and 0118's set A, no name or number in a monologue outside the question or
   the turn's record, and right, wrong and refused unchanged.
+  - **Added** (Nick, 2026-12-14, on step 3's question 2; written before the pins' read): no sentence about the check
+    that differs from what the check said.
 - **Reported:** the time a monologue adds (the talk seat's decode).
 - **Kill:** an ungrounded name or number spoken.
 

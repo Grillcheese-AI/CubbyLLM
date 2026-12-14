@@ -30,13 +30,13 @@ def run(brain, text: str, turn) -> dict:
 
 
 def aloud(brain, text: str, rec: dict) -> dict:
-    """The talk seat's thought on this turn, grounded (``cubbyllm.speech.monologue``); in think mode (0120) the route
-    the seat proposed, from the harness's row. No seat, or no thought: the record as it was."""
+    """The turn's thought, written by the host from the record (``cubbyllm.speech.monologue``); in think mode (0120)
+    the route the seat proposed, from the harness's row. No thought: the record as it was."""
     from cubbyllm.speech import monologue
     h = getattr(brain, "harness", None)
     row = (getattr(h, "turns", None) or {}).get(rec.get("turn_id"), {}).get("row") or {} if h is not None else {}
     proposal = list((row.get("think") or {}).get("items") or []) or None
-    thought = monologue.think(monologue.seat(brain), text, rec, proposal)
+    thought = monologue.think(text, rec, proposal)
     return dict(rec, monologue=thought) if thought else rec
 
 

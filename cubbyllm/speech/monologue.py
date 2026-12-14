@@ -1,14 +1,18 @@
 """cubbyllm/speech/monologue.py -- order 0132 step 3: Cubby thinks out loud in a turn (``CB_MONOLOGUE=1``, off by default).
 
-Once a turn's answer is settled, the talk seat writes a short thinking stream: what was asked, which way the turn went
-(the thalamus's route, or in think mode 0120's proposal), and what the check said (the VM's answer, that it certified
-none, or that no check ran). The board shows it before the answer, folded.
+Once a turn's answer is settled, the host writes a short thought **from the record, in fixed sentences** (Nick,
+2026-12-14, "Fixed sentences from the record"): what was asked, which way the turn went (the thalamus's route, or in
+think mode 0120's proposal), and what the check said (the answer it certified, that it certified none, or that no
+check ran). English or French, as the question. No decode: the talk seat writes nothing here (the order's probe,
+2026-12-13: it wrote no usable thought, and once an untrue one). The board shows it before the answer, folded.
 
-**It is grounded as replies are:** each sentence passes ``grounded_prose`` against the question and the turn's certified
-record (the VM's answer when it was spoken, the store's facts the turn offered, Cubby's own name), read through the
-opener view (a sentence's forced capital and the pronoun I are no names), or it is said as "I'm not sure." instead. **The answer is still the VM's:** the thought is written after the turn, greedily, outside the
-turn's budget, and nothing in the record is touched, so what is said, certified or refused is the same on and off.
-No talk seat (a programs-only emitter, the stand-in), or the seat fails: no thought, and the turn is as it was.
+**It is grounded as replies are:** each sentence still passes ``grounded_prose`` against the question and the turn's
+certified record (the certified answer, the store's facts the turn offered, Cubby's own name), read through the opener
+view (a sentence's forced capital and the pronoun I are no names), or it is said as "I'm not sure." instead. **What
+it says about the check is what the check said**, by construction: the one sentence about it is built from the
+certified answer alone, so a refused answer is never in the thought. **The answer is still the VM's:** the thought is
+written after the turn and nothing in the record is touched, so what is said, certified or refused is the same on and
+off.
 
 Wired: WIRED (``cubby_serve/talk_turn.py``: every ``/turn``).
 """
@@ -21,15 +25,25 @@ import time
 __wiring__ = "WIRED"
 
 FLAG = "CB_MONOLOGUE"
-MAX_TOKENS = 64
 SELF = "Cubby"
 UNSURE = {"en": "I'm not sure.", "fr": "Je ne suis pas sûr."}
-ROUTES = {"en": {"reasoning": "a fact check", "facts": "a fact check", "task": "a fact check", "ask": "a fact check",
-                 "math": "the math", "plans": "a plan", "talk": "a chat", "chat": "a chat", "memory": "my memory",
-                 "learn": "my memory", "help": "help"},
-          "fr": {"reasoning": "une vérification", "facts": "une vérification", "task": "une vérification",
-                 "ask": "une vérification", "math": "le calcul", "plans": "un plan", "talk": "une conversation",
-                 "chat": "une conversation", "memory": "ma mémoire", "learn": "ma mémoire", "help": "l'aide"}}
+_FACTS = {"en": "check the facts", "fr": "vérifier les faits"}
+_TALK = {"en": "just talk", "fr": "simplement discuter"}
+_MEMORY = {"en": "look in my memory", "fr": "chercher dans ma mémoire"}
+WAYS = {"en": {"reasoning": _FACTS["en"], "facts": _FACTS["en"], "task": _FACTS["en"], "ask": _FACTS["en"],
+               "math": "work it out", "plans": "make a plan", "web": "look it up on the web",
+               "record": "look in the record", "talk": _TALK["en"], "chat": _TALK["en"], "memory": _MEMORY["en"],
+               "learn": _MEMORY["en"], "help": "show what I can do"},
+        "fr": {"reasoning": _FACTS["fr"], "facts": _FACTS["fr"], "task": _FACTS["fr"], "ask": _FACTS["fr"],
+               "math": "faire le calcul", "plans": "faire un plan", "web": "chercher sur le web",
+               "record": "regarder dans le registre", "talk": _TALK["fr"], "chat": _TALK["fr"],
+               "memory": _MEMORY["fr"], "learn": _MEMORY["fr"], "help": "montrer ce que je sais faire"}}
+OTHER = {"en": "take care of it", "fr": "m'en occuper"}            # a plugin's cortex: no name of its own here
+SAY = {"en": {"asked": "You asked: {q}", "way": "I'll {way}.", "then": ", then ", "found": "What I found: {said}.",
+              "none": "I couldn't confirm an answer.", "nocheck": "There is nothing to check here."},
+       "fr": {"asked": "Tu demandes : {q}", "way": "Je vais {way}.", "then": ", puis ",
+              "found": "Ce que j'ai trouvé : {said}.", "none": "Je n'ai pas pu confirmer de réponse.",
+              "nocheck": "Il n'y a rien à vérifier ici."}}
 _SENT = re.compile(r"(?<=[.!?])\s+")
 
 
@@ -48,14 +62,16 @@ def _strs(v) -> list[str]:
 
 
 def certified(question: str, rec: dict, proposal: list | None = None) -> dict:
-    """What the thought may draw on: ``route`` (its words), ``said`` (what the check said), ``grounds`` (every string a
-    name or number in the thought must occur in: the question, the certified answer, the offered store facts, Cubby)."""
+    """What the thought may draw on: ``route`` (the way's words), ``said`` (the certified answer; ``""`` when no check
+    ran, None when the check certified none), ``grounds`` (every string a name or number in the thought must occur in:
+    the question, the certified answer, the offered store facts, Cubby)."""
     from .identity import guess_lang
     lang = "fr" if guess_lang(question) == "fr" else "en"
-    words = ROUTES[lang]
+    words = WAYS[lang]
     items = [i for i in (proposal or []) if i]
     route = (rec.get("route") or {}).get("cortex") if isinstance(rec.get("route"), dict) else None
-    way = ", ".join(words.get(i, str(i)) for i in items) if items else words.get(route or rec.get("kind") or "", "a chat")
+    keys = items or [route or rec.get("kind") or "chat"]
+    way = SAY[lang]["then"].join(dict.fromkeys(words.get(k, OTHER[lang]) for k in keys))
     grounds, said = [question, SELF], None
     task = rec.get("task") if isinstance(rec.get("task"), dict) else None
     if task is not None:                                 # the brain's reasoning or math path: the VM's own answer
@@ -69,20 +85,19 @@ def certified(question: str, rec: dict, proposal: list | None = None) -> dict:
         said = ""
     if said:
         grounds.append(said)
-    none = {"en": ("no check ran", "the check certified no answer"), "fr": ("aucune vérification", "aucune réponse vérifiée")}
-    told = said if said else none[lang][0 if said == "" else 1]
-    return {"lang": lang, "route": way, "said": told, "grounds": grounds, "answered": bool(said)}
+    return {"lang": lang, "route": way, "said": said, "grounds": grounds, "answered": bool(said)}
 
 
-def prompt(question: str, info: dict) -> tuple[str, dict]:
-    lines = [f"asked: {question}", f"way: {info['route']}", f"the check: {info['said']}"]
-    text = ("About this turn:\n" + "\n".join(f"- {l}" for l in lines) +
-            "\n\nThink out loud in one or two short sentences, in the first person: what was asked, which way you are "
-            "taking, and what the check said. Use ONLY these lines; every NAME and NUMBER must appear exactly as given.")
-    ctx = {"role": "talk", "facts": [("this turn", "asked", question), ("this turn", "way", info["route"]),
-                                     ("this turn", "the check", info["said"])],
-           "question": "What are you thinking?" if info["lang"] == "en" else "À quoi penses-tu ?"}
-    return text, ctx
+def written(question: str, info: dict) -> list[str]:
+    """The thought's fixed sentences: asked, the way, what the check said."""
+    say = SAY[info["lang"]]
+    q = " ".join((question or "").split())
+    q = q if q[-1:] in ".?!" else q + "."
+    if info["said"]:
+        check = say["found"].format(said=info["said"].strip().rstrip("."))
+    else:
+        check = say["nocheck"] if info["said"] == "" else say["none"]
+    return [say["asked"].format(q=q), say["way"].format(way=info["route"]), check]
 
 
 def ground(text: str, info: dict) -> tuple[str, int, int]:
@@ -101,31 +116,15 @@ def ground(text: str, info: dict) -> tuple[str, int, int]:
     return " ".join(out), len(sents), unsure
 
 
-def seat(brain):
-    """The talk seat, as the profile's paraphrase finds it: a split emitter with a ``talk`` role; else None."""
-    e = getattr(brain, "emitter", None)
-    adapters = getattr(e, "adapters", None)
-    return e if isinstance(adapters, dict) and "talk" in adapters and getattr(e, "is_split", False) else None
-
-
-def think(talk, question: str, rec: dict, proposal: list | None = None) -> dict | None:
-    """The turn's thought: ``{"text", "route", "sentences", "unsure", "ms"}``, or None (no seat, or it failed)."""
-    if talk is None:
+def think(question: str, rec: dict, proposal: list | None = None) -> dict | None:
+    """The turn's thought: ``{"text", "route", "said", "sentences", "unsure", "ms"}``, or None (an empty question)."""
+    if not (question or "").strip():
         return None
-    from cubbyllm.emit.base import clean_reply
-    from cubbyllm.reasoning.ask_forms import PARAPHRASE_SYSTEM
-    info = certified(question, rec, proposal)
-    text, ctx = prompt(question, info)
     t0 = time.perf_counter()
-    try:
-        raw = talk.emit(text, max_new_tokens=MAX_TOKENS, context=ctx, temperature=0.0, system=PARAPHRASE_SYSTEM)
-    except Exception:                                    # noqa: BLE001 -- no thought; the turn is as it was
-        return None
-    said, n, unsure = ground(clean_reply(raw), info)
-    if not said:
-        return None
-    return {"text": said, "route": info["route"], "sentences": n, "unsure": unsure,
-            "ms": round(1000 * (time.perf_counter() - t0))}
+    info = certified(question, rec, proposal)
+    said, n, unsure = ground(" ".join(written(question, info)), info)
+    return {"text": said, "route": info["route"], "said": info["said"], "sentences": n, "unsure": unsure,
+            "ms": round(1000 * (time.perf_counter() - t0), 3)}
 
 
-__all__ = ["FLAG", "MAX_TOKENS", "UNSURE", "certified", "ground", "on", "prompt", "seat", "think"]
+__all__ = ["FLAG", "SAY", "UNSURE", "WAYS", "certified", "ground", "on", "think", "written"]
