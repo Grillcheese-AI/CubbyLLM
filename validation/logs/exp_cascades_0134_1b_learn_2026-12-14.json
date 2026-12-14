@@ -1,0 +1,91 @@
+{
+ "cutoff": "2026-01-01",
+ "first_day": "2015-02-18",
+ "rows_after_cutoff": 4592,
+ "learned": 2951,
+ "rule": {
+  "min_gap": 0.05,
+  "z_min": 3.5,
+  "sample": 200,
+  "burst": true
+ },
+ "by_b_root": {
+  "cameo:01": 77,
+  "cameo:02": 114,
+  "cameo:03": 128,
+  "cameo:04": 74,
+  "cameo:05": 87,
+  "cameo:06": 125,
+  "cameo:07": 113,
+  "cameo:08": 185,
+  "cameo:09": 169,
+  "cameo:10": 193,
+  "cameo:11": 147,
+  "cameo:12": 165,
+  "cameo:13": 183,
+  "cameo:14": 226,
+  "cameo:15": 187,
+  "cameo:16": 215,
+  "cameo:17": 151,
+  "cameo:18": 200,
+  "cameo:19": 169,
+  "cameo:20": 43
+ },
+ "by_lag": {
+  "7": 2204,
+  "30": 747
+ },
+ "by_km": {
+  "100.0": 1940,
+  "500.0": 777,
+  "None": 234
+ },
+ "by_direction": {
+  "good": 1072,
+  "harm": 1879
+ },
+ "countries": 207,
+ "top_countries": [
+  [
+   "LO",
+   60
+  ],
+  [
+   "AJ",
+   56
+  ],
+  [
+   "PP",
+   55
+  ],
+  [
+   "BM",
+   54
+  ],
+  [
+   "NG",
+   52
+  ],
+  [
+   "UV",
+   51
+  ],
+  [
+   "DJ",
+   46
+  ],
+  [
+   "KZ",
+   45
+  ],
+  [
+   "MV",
+   45
+  ],
+  [
+   "NU",
+   40
+  ]
+ ],
+ "wall_s": 3023.8
+}
