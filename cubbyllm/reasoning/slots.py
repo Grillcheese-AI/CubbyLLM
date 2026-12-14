@@ -356,6 +356,16 @@ class SlotEmitter:
             raise SlotRefused(verdict.reason)
         return table.fill(raw)
 
+    def emit_samples(self, prompt: str, n: int, max_new_tokens: int = 96, **kw) -> list[str]:
+        """Order 0132: ``n`` sampled plans from the seat inside (one batched decode), each checked and filled as
+        ``emit`` does; a refused sample is left out. No trie (the batched decode takes none); ``last`` is untouched."""
+        sample = getattr(self.inner, "emit_samples", None)
+        if sample is None:
+            return []
+        table = extract(prompt, self.index, self.referents(prompt) if self.referents else None)
+        raws = sample(table.annotate(), n, max_new_tokens=max_new_tokens, **kw)
+        return [table.fill(r) for r in raws if table.check(r).ok]
+
 
 class SlotRefused(Exception):
     pass

@@ -161,3 +161,14 @@ def test_a_turn_stops_practice_between_tries_and_the_next_nap_takes_it_up(tmp_pa
     assert nap.poll() == "nap" and nap.log[-1]["ended"] == "done"
     assert [s["q"] for s in loop.seen] == ["Q1?", "Q1?", "Q2?"] and pr.done == {P.norm("Q1?"), P.norm("Q2?")}
     assert card_lock.held_by(tmp_path / "card.lock") is None
+
+
+def test_the_served_programs_seat_samples_through_its_slots():
+    """As served (``cubby_serve/build.py``), the programs seat is a `SlotEmitter` around the 450M's emitter: practice
+    reaches its samples through the slots, so a sample is annotated, checked and filled as one emit is."""
+    from cubbyllm.emit.talk import ContextualEmitter
+    from cubbyllm.reasoning.slots import SlotEmitter, SpanIndex
+    inner = Sampler(['bind frame, SEED, "$E1";', 'bind frame, SEED, "Paris";'])
+    served = ContextualEmitter({"programs": SlotEmitter(inner, SpanIndex(["Paris"]))})
+    got = P.seat(served, "programs").emit_samples("Where is Paris?", 2)
+    assert inner.asked == [("Where is [E1: Paris]?", 2)] and got == ['bind frame, SEED, "Paris";']

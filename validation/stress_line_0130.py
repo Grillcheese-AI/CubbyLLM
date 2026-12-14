@@ -76,6 +76,16 @@ def run(chunk: int, env: list[str]) -> None:
     print(f"set a: chunk of {len(todo)} in {time.perf_counter() - t0:.0f}s", flush=True)
 
 
+def paired(d: list[float], draws: int = 2000, seed: int = 130) -> dict:
+    """Load 1 minus load 0, turn by turn: the mean, its 95% bootstrap interval over questions, and how many are faster."""
+    import random
+    rng, n = random.Random(seed), len(d)
+    means = sorted(sum(d[rng.randrange(n)] for _ in range(n)) / n for _ in range(draws))
+    return {"mean_s": round(st.mean(d), 4), "median_s": round(st.median(d), 4),
+            "ci95_s": [round(means[int(0.025 * draws)], 4), round(means[int(0.975 * draws) - 1], 4)],
+            "faster_under_load": sum(x < 0 for x in d), "of": n}
+
+
 def read(out: str) -> dict:
     rows = [json.loads(x) for x in open(OUT / "turns_a.jsonl", encoding="utf-8") if x.strip()]
 
@@ -95,6 +105,7 @@ def read(out: str) -> dict:
     res["certified_differs"] = sum(r["loads"]["0"]["cert"] != r["loads"]["1"]["cert"] for r in rows)
     res["kill"] = res["verdict_differs"] > 0 or res["certified_differs"] > 0
     res["line"] = (not res["kill"]) and res["loads"]["1"]["mean_s"] < res["loads"]["0"]["mean_s"]
+    res["paired"] = paired([r["loads"]["1"]["t_s"] - r["loads"]["0"]["t_s"] for r in rows])   # beside the line: is it noise?
     pathlib.Path(out).write_text(json.dumps(res, indent=1), encoding="utf-8")
     print(json.dumps(res, indent=1))
     return res

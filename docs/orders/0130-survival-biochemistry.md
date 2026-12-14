@@ -1,5 +1,5 @@
 # 0130 — Survival biochemistry: a stress axis, danger maps, and neurons that keep their balance
-status: approved (Nick, 2026-12-10: "we need to implement this", with his notes on threat, reward and homeostasis); three steps, each read before the next opens on its taker's side; taker: steps 1 and 2 Code A (after 0121), step 3 Code B (after 0127, before 0129), unless Nick moves them; step 1: in progress (Code A, 2026-12-14: the line on the card on Nick's go, with `CB_ASK_BUDGET=6` and `CB_ASK_MEMORY=1`, his pick for Report finding 1)
+status: approved (Nick, 2026-12-10: "we need to implement this", with his notes on threat, reward and homeostasis); three steps, each read before the next opens on its taker's side; taker: steps 1 and 2 Code A (after 0121), step 3 Code B (after 0127, before 0129), unless Nick moves them; step 1: review (Code A, 2026-12-14: the line run on the card on Nick's go, with `CB_ASK_BUDGET=6` and `CB_ASK_MEMORY=1`; no kill, the line met by its point and inside the noise, see the Report)
 written: 2026-12-10 by Cowork · approved: 2026-12-10 by Nick · hypothesis: step 1 none (an engineering step); step 2 H-A21, step 3 H-S17 (new) · follows: 0127 (the VM's outcomes move the hormones), 0110 and 0114 (the SNN), 0097 (the chemistry modulates the neurons)
 
 ## Why
@@ -306,3 +306,34 @@ card (0118's set A twice, about 25 minutes), and the flags it runs under are a q
 - **Questions:**
   1. For Cowork: which flags should the line run under (finding 1)?
   2. For Nick: the card for the line, about 25 minutes (200 questions, a warm turn and two loads each), after 0118.
+
+### Step 1's line (Code A, 2026-12-14): run on the card
+Nick's go and his pick of flags (finding 1): `CB_ASK_BUDGET=6` and `CB_ASK_MEMORY=1` on both loads, beside the served
+preset with `--web off`. 0118's set A, 200 questions; each one a warm turn (not kept), then load 0 and load 1 back to back,
+their order alternating. 48 minutes of card (11:44 to 12:32; three turns a question, not the 25 minutes I had said).
+- **Commits:** this block, the read's paired interval and its test (the next `[0130]` commit).
+- **Measured** (`validation/logs/stress_line_0130_2026-12-14.json`):
+  - **Kill: not met.** 0 of 200 turns differ in verdict, and 0 in the certified part. Both loads: 1 right, 0 wrong,
+    199 refused (the same counts as 0118's set A as served, `talk_modes_0118_2026-12-11.json`).
+  - **Line: met by its point value, inside the noise.**
+    - Mean turn time: 3.772 s at load 0, 3.728 s at load 1.
+    - Turn by turn, load 1 minus load 0: mean -0.044 s, 95% interval [-0.101, +0.007] s (2,000 draws over
+      questions); faster in 110 of 200.
+    - p95 is higher under load: 11.210 s against 10.897 s.
+  - **Talk calls:** 0 at both loads. No turn on set A paraphrased, so leaning direct had nothing to cut.
+- **Found on the way:**
+  1. **Even with the levers, the budget has little to cut on set A.**
+     - The ask's deadline (0092) gates only Wikidata calls that would start after it, and the cache still answers.
+       The warm turn fetches, so both loads read the cache.
+     - The harness is not mounted under the preset (no `--harness`), so `tool_calls`, `vm_runs` and `wall_s` are
+       not used.
+     - What load 1 did change is the order of the proposers (`CB_ASK_MEMORY=1`) and the deadline's length (3 s
+       against 6 s). Neither moved a verdict.
+     - A line that shows the budget at work needs turns that spend it: cold Wikidata calls, or the harness's tool
+       turns. That is a new measurement, not this one.
+  2. **0132's practice never sampled as served** (found while starting 0132 step 1's line, fixed): the programs seat is
+     a `SlotEmitter` around the 450M's emitter, which had no `emit_samples`. Fixed in `slots.py`, with a test there
+     and one in `test_practice_0132.py` (0132's Report).
+- **Questions:** for Cowork, whether this null line closes step 1, or whether a line on cold calls or harness turns is
+  wanted before step 2 opens.
+
