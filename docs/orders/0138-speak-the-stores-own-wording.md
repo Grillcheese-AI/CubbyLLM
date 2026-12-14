@@ -1,5 +1,5 @@
 # 0138 — A grounded answer is spoken in the store's own wording
-status: open (Code B, after 0132 step 3's host thought; small)
+status: in progress (Code B, 2026-12-14; 0132 step 3's host thought built, its read waiting for the card) · open (Code B, after 0132 step 3's host thought; small)
 written: 2026-12-14 by Cowork, on Code B's finding in 0137 · approved: 2026-12-14 by Nick ("Yes, a small order") · hypothesis: none (a fix)
 
 ## Why
