@@ -31,7 +31,7 @@ def test_off_nothing_is_mounted_and_touch_is_harmless(monkeypatch):
 
 def test_on_it_practises_today_and_the_night_sleeps_over_the_history(tmp_path, monkeypatch):
     monkeypatch.setenv("CB_NAPS", "1")
-    monkeypatch.setenv("CB_CARD_LOCK", str(tmp_path / "card.lock"))
+    monkeypatch.setenv("CUBBY_CARD_LOCK", str(tmp_path / "card.lock"))
     monkeypatch.delenv("CB_NIGHT_AT", raising=False)
     from cubbyllm.reasoning import naps
     monkeypatch.setattr(naps.Napper, "start", lambda self: self)            # polled by hand here, not by its thread

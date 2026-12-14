@@ -105,6 +105,27 @@ def test_slot_emitter_annotates_checks_and_fills_and_refuses_a_copy():
         wrong.emit("What is the parent taxon of Iridomyrmex bigi?")      # only $E1 exists: unknown slot
 
 
+class FakeSampler(FakeInner):
+    def __init__(self, replies):
+        super().__init__(None)
+        self.replies = replies
+
+    def emit_samples(self, prompt, n, max_new_tokens=96, **kw):
+        self.seen.append((prompt, n))
+        return self.replies[:n]
+
+
+def test_slot_emitter_samples_are_annotated_checked_and_filled_and_a_copy_is_left_out():
+    """Order 0132: practice's sampled plans go through the slots as one emit does (the served programs seat is a
+    `SlotEmitter` around the 450M's emitter); a seat that cannot sample gives none."""
+    idx = SpanIndex(NAMES)
+    inner = FakeSampler([PROGRAM % "$E1", PROGRAM % "Iridomyrmex bigi", PROGRAM % "$E2", PROGRAM % "$E1"])
+    got = SlotEmitter(inner, idx).emit_samples("What is the parent taxon of Iridomyrmex bigi?", 4)
+    assert inner.seen == [("What is the parent taxon of [E1: Iridomyrmex bigi]?", 4)]
+    assert got == [PROGRAM % "Iridomyrmex bigi"] * 2                    # the copy and the unknown slot are left out
+    assert SlotEmitter(FakeInner(PROGRAM % "$E1"), idx).emit_samples("Iridomyrmex bigi?", 3) == []
+
+
 # -- numbers the question writes in words, and numbers matched by value (2026-09-30) -------------------------
 
 def test_number_words_are_slots_that_fill_with_their_value():

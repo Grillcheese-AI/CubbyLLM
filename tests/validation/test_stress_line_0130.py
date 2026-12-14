@@ -40,3 +40,10 @@ def test_any_differing_verdict_or_certified_part_is_the_kill(tmp_path, monkeypat
 def test_no_faster_under_load_misses_the_line_without_a_kill(tmp_path, monkeypatch):
     res = read(tmp_path, monkeypatch, [row(0, "right", "right", 1.0, 1.0)])
     assert not res["kill"] and not res["line"]
+
+
+def test_the_paired_difference_and_its_interval_sit_beside_the_line():
+    got = L.paired([-0.5, -0.5, -0.5, -0.5])
+    assert got == {"mean_s": -0.5, "median_s": -0.5, "ci95_s": [-0.5, -0.5], "faster_under_load": 4, "of": 4}
+    mixed = L.paired([-1.0, 1.0] * 50)
+    assert mixed["ci95_s"][0] < 0 < mixed["ci95_s"][1] and mixed["faster_under_load"] == 50
