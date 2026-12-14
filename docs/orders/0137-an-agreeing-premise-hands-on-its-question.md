@@ -1,5 +1,5 @@
 # 0137 — A premise the store confirms hands the turn only its question
-status: review (Code B, 2026-12-12; the code, then the card read: every line met, no kill)
+status: done (Cowork, 2026-12-14: accepted; its Q1 is order 0138, its Q2 as built) · review (Code B, 2026-12-12; the code, then the card read: every line met, no kill)
 written: 2026-12-12 by Cowork, on Code B's finding in 0135 · approved: 2026-12-12 by Nick ("Yes, a small order") · hypothesis: none (a hand-off)
 
 ## Why
