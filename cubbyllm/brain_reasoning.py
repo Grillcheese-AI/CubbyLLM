@@ -12,6 +12,7 @@ from cubbyllm.emit.format import answer_fn, shim_isolver, wrap_role_prompt  # no
 from cubbyllm.speech.identity import (EMITTER_SYSTEM, T, guess_lang, is_identity_question,  # noqa: E402
                                       load_facts, voice_ok)
 from cubbyllm.reasoning import answer as pipeline_answer  # noqa: E402
+from cubbyllm.reasoning import store_wording  # noqa: E402
 from cubbyllm.reasoning.planner import normalize, parse_fact, parse_question, relation_matches  # noqa: E402
 
 __wiring__ = "WIRED"
@@ -195,7 +196,16 @@ class ReasoningCortex:
                   and normalize(vm_answer) == normalize(walk["walk_answer"]))
         speak_ok = grounded and (agrees or not walk["walk_verified"])
         trace("gate", grounded=grounded, walk_agrees=agrees, speak_ok=speak_ok)
+        vm_string = None                                 # order 0138 (CB_STORE_WORDING=1): the grounding facts' own
+        if speak_ok and store_wording.on():              # wording, when it differs only in punctuation, case or spacing
+            held = [t for t in hits if (final_rel is None or relation_matches(final_rel, t.rel))
+                    and (plan is None or plan.n_hop != 1 or tail_matches(plan.tail, t))]
+            w = store_wording.wording(vm_answer, [t.obj for t in held])
+            if w is not None:
+                vm_string, vm_answer = vm_answer, w
+                trace("store_wording", answer=vm_answer, vm_string=vm_string)
         return {"kind": "task", "question": question, "facts": facts, "scores": scores,
                 "walk": walk, "program": program, "raw": raw, "vm_answer": vm_answer,
                 "vm_error": vm_error, "grounded": grounded, "walk_agrees": agrees,
-                "speak_ok": speak_ok, "wall_s": round(time.perf_counter() - t0, 3)}
+                "speak_ok": speak_ok, "wall_s": round(time.perf_counter() - t0, 3),
+                **({"vm_string": vm_string} if vm_string is not None else {})}
