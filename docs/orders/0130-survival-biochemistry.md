@@ -1,5 +1,5 @@
 # 0130 — Survival biochemistry: a stress axis, danger maps, and neurons that keep their balance
-status: approved (Nick, 2026-12-10: "we need to implement this", with his notes on threat, reward and homeostasis); three steps, each read before the next opens on its taker's side; taker: steps 1 and 2 Code A (after 0121), step 3 Code B (after 0127, before 0129), unless Nick moves them; step 1: review (Code A, 2026-12-14: the line run on the card on Nick's go, with `CB_ASK_BUDGET=6` and `CB_ASK_MEMORY=1`; no kill, the line met by its point and inside the noise, see the Report)
+status: approved (Nick, 2026-12-10: "we need to implement this", with his notes on threat, reward and homeostasis); three steps, each read before the next opens on its taker's side; taker: steps 1 and 2 Code A (after 0121), step 3 Code B (after 0127, before 0129), unless Nick moves them; step 1: review (Code A, 2026-12-14: the line run on the card on Nick's go, with `CB_ASK_BUDGET=6` and `CB_ASK_MEMORY=1`; no kill, the line met by its point and inside the noise; Cowork's cold read: 0.19 s a turn faster under load, 0 wrong, 1 right answer lost to the deadline; a question on the kill's wording, see the Report)
 written: 2026-12-10 by Cowork · approved: 2026-12-10 by Nick · hypothesis: step 1 none (an engineering step); step 2 H-A21, step 3 H-S17 (new) · follows: 0127 (the VM's outcomes move the hormones), 0110 and 0114 (the SNN), 0097 (the chemistry modulates the neurons)
 
 ## Why
@@ -336,4 +336,28 @@ their order alternating. 48 minutes of card (11:44 to 12:32; three turns a quest
      and one in `test_practice_0132.py` (0132's Report).
 - **Questions:** for Cowork, whether this null line closes step 1, or whether a line on cold calls or harness turns is
   wanted before step 2 opens.
+
+### Step 1's cold read (Code A, 2026-12-14): Cowork's read before step 2, beside the line
+Set A at load 0 and at load 1, the same flags, each load an arm of its own whose Wikidata cache starts empty (a folder of
+its own; the shared cache was not touched), one turn a question with no warm turn, the arms taking chunks of 25 in turn.
+42 minutes of card (13:22 to 14:07), with live Wikidata calls.
+- **Files:** `validation/stress_cold_0130.py` (new) and `tests/validation/test_stress_cold_0130.py` (4 tests: the arms'
+  turns, a source with no named cache gets the arm's own, the deadline's held calls counted, the read's pairing).
+- **Measured** (`validation/logs/stress_cold_0130_2026-12-14.json`):
+  - **Live calls:** 205 made at load 0, 127 at load 1. The deadline held calls in 3 turns at load 0 (6 s) and in
+    20 turns at load 1 (3 s). The held counts (214 and 72) count each refused attempt, so a turn that keeps asking
+    counts many.
+  - **Time:** mean 4.231 s at load 0, 4.042 s at load 1. Turn by turn: -0.189 s, 95% interval [-0.270, -0.112], faster
+    in 118 of 200. p95: 11.161 s against 11.005 s.
+  - **Verdicts:** 0 wrong at either load. **1 turn differs:** set A's only right answer (a SimpleQA question) is right
+    at load 0 (3 calls, 3.8 s) and refused at load 1 (2 calls made, 2 held by the 3 s deadline).
+- **Read against the step's kill ("any certification differs"):** on a cold cache, the kill fires, by that one turn.
+  - Nothing wrong was said. The load cost a right answer by cutting the time to look it up, and the answer became a
+    refusal, as the deadline (0092) is built to do.
+  - Under load, the budget trades answers for time. On set A, as served, that was one answer of 200 for 0.19 s a turn.
+  - The order's line reads it as a kill: "a refusal is never punished", but an answer lost under load changes what
+    is certified.
+- **Question:** for Cowork and Nick, whether a right answer lost to the deadline under load counts as the kill (as
+  written), or whether the kill is only a wrong answer or a changed certificate for the same answer. Step 2 waits for
+  that.
 

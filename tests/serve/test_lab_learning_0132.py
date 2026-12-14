@@ -16,7 +16,7 @@ from tests.serve.test_lab_0133 import OWNER, call, server  # noqa: E402,F401  (t
 
 
 def test_the_view_off_and_with_naps_and_the_axes(tmp_path, monkeypatch):
-    monkeypatch.setenv("CB_CARD_LOCK", str(tmp_path / "card.lock"))
+    monkeypatch.setenv("CUBBY_CARD_LOCK", str(tmp_path / "card.lock"))
     for f in ("CB_NAPS", "CB_HPA", "CB_STRESS_BUDGET"):
         monkeypatch.delenv(f, raising=False)
     brain = types.SimpleNamespace(chat=types.SimpleNamespace(chem=None))
@@ -38,7 +38,7 @@ def test_the_view_off_and_with_naps_and_the_axes(tmp_path, monkeypatch):
 
 def test_the_route_is_the_owners_and_the_state_tab_shows_the_lock(server, monkeypatch, tmp_path):  # noqa: F811
     monkeypatch.setenv("CB_LAB", "1")
-    monkeypatch.setenv("CB_CARD_LOCK", str(tmp_path / "card.lock"))
+    monkeypatch.setenv("CUBBY_CARD_LOCK", str(tmp_path / "card.lock"))
     assert call(server + "/lab/api/learning")[0] == 403
     code, body = call(server + "/lab/api/learning", OWNER)
     assert code == 200 and json.loads(body)["card"] is None

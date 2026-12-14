@@ -18,3 +18,13 @@ for d in [ROOT / "standin" / "tests", *sorted(p for p in (ROOT / "tests").iterdi
         sys.path.append(str(d))
 if str(ROOT / "tests" / "reasoning") not in sys.path:
     sys.path.append(str(ROOT / "tests" / "reasoning"))
+
+
+import pytest  # noqa: E402
+
+
+@pytest.fixture(autouse=True)
+def _card_lock_of_its_own(tmp_path_factory, monkeypatch):
+    """Order 0132: no test reads or takes the live card's lock (``cubbyllm.card_lock``), so the suites pass whichever
+    session holds the card. A test that sets ``CUBBY_CARD_LOCK`` itself keeps its own."""
+    monkeypatch.setenv("CUBBY_CARD_LOCK", str(tmp_path_factory.mktemp("card") / "card.lock"))
