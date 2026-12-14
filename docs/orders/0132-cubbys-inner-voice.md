@@ -1,5 +1,5 @@
 # 0132 — Cubby's inner voice: practice in its downtime, and thinking out loud in a turn
-status: step 3 in progress (Code B, 2026-12-14: Nick's answers, through Cowork: "Fixed sentences from the record", and the pin added; the thought rebuilt, the pins' read waits for the card) · step 3 blocked (Code B, 2026-12-13: built, but the talk seat writes no usable thought; a question to Cowork, below) · approved (Nick, 2026-12-10: "cubby should have an internal dialogue and learn in its downtimes"; "Both" for the inner voice; "Memory, facts and skills, plus the card" for what it may learn); three steps; taker: steps 1 and 2 Code A after 0130's step 1, step 3 Code B after 0120, unless Nick moves them; step 1: in progress (Code A, 2026-12-14: its line on the card after 0130's, on Nick's go); step 2: blocked (Code A, 2026-12-11: built and tested; its line, about 2.5 hours of card with the hippocampus mounted, waits for Nick's word, Report finding 1)
+status: step 3 review (Code B, 2026-12-14: the host's thought, on Nick's answers; every pin met on set A and 0104's turns, 0 ungrounded, 0 misstating the check, verdicts unchanged) · step 3 blocked (Code B, 2026-12-13: built, but the talk seat writes no usable thought; a question to Cowork, below) · approved (Nick, 2026-12-10: "cubby should have an internal dialogue and learn in its downtimes"; "Both" for the inner voice; "Memory, facts and skills, plus the card" for what it may learn); three steps; taker: steps 1 and 2 Code A after 0130's step 1, step 3 Code B after 0120, unless Nick moves them; step 1: in progress (Code A, 2026-12-14: its line on the card after 0130's, on Nick's go); step 2: blocked (Code A, 2026-12-11: built and tested; its line, about 2.5 hours of card with the hippocampus mounted, waits for Nick's word, Report finding 1)
 written: 2026-12-10 by Cowork · approved: 2026-12-10 by Nick · hypothesis: H-A22 (new, step 2) · follows: 0049 (self-improvement), 0053 (the fast learner), 0120 (think mode), 0126 (form keys), 0127 (salience), sleep.py (the night)
 
 ## Why
@@ -282,3 +282,29 @@ step 2's needs a flag the served preset leaves off (finding 1).
      (Default: (a) now, with (c) as its own order if the seat's words matter.)
   2. **The pin:** add "no sentence about the check that differs from what the check said"? Names and numbers alone
      pass the Emma line. (Default: yes, whichever writer.)
+
+### Step 3, rebuilt (Code B, 2026-12-14): the host's thought, on Nick's answers. Every pin met
+- **Nick's answers** (through Cowork, 2026-12-14; written into Build item 9 and the pins before the read): (a) "Fixed
+  sentences from the record", and the pin on what the check said, added.
+- **Commits:** `30c05d6` (the thought rebuilt, the read's new pin); this block's commit (the read's log).
+- **As built** (`CB_MONOLOGUE=1`, off by default): after the turn, the host writes three fixed sentences from the
+  record, in the question's language: what was asked ("You asked: ..."), the way taken ("I'll check the facts.", or
+  think mode's proposal in its order), and what the check said ("What I found: X." from the certified answer only;
+  "I couldn't confirm an answer."; "There is nothing to check here." on a chat). A plugin's cortex is not named. No
+  decode: the talk seat writes nothing. Each sentence still passes `grounded_prose` through the opener view.
+- **Tests:** `tests/speech/test_monologue_0132.py`, 9; the full suite 3049 passed, 59 skipped (Code A's 5
+  lock-reading tests deselected while the card was held).
+- **The pins' read** ([log](../../validation/logs/monologue_0132_read_2026-12-14.json); 0118's set A, sha
+  `258f7cdecaa81f26`, 200 questions, and 0104's 40 development conversations, 150 turns; one boot an arm on the card,
+  the flag the only difference):
+  - **no name or number outside the question or the record:** 0 kept (1,125 sentences, 0 said as "I'm not sure.");
+  - **no sentence about the check that differs from what the check said:** 0 of 350 (read from the record itself,
+    not through `monologue`);
+  - **right, wrong and refused unchanged:** set A's verdicts 200 of 200 the same (199 refused, 1 right, both arms),
+    its certified fields 200 of 200; what is said 350 of 350 the same, byte for byte;
+  - **the kill** (an ungrounded name or number spoken): not reached.
+  - **Reported:** a thought takes 0.19 ms on set A (p95 0.28) and 0.12 ms on the development turns; the turn itself
+    3.86 s off and 3.70 s on (set A), 3.79 and 3.77 s (development), so it adds nothing measurable. The thoughts:
+    set A 1 with an answer, 194 that the check confirmed none, 5 with no check; the development turns 62 and 88.
+  - Every turn got a thought (350 of 350). English and French both seen (29 French ways).
+- **Not verified here:** how the folded "Thinking" reads on the board (the page is unchanged since `4f289a8`).
