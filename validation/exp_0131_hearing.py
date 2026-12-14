@@ -96,9 +96,13 @@ def reading(x: np.ndarray, words: list[dict], ph: list[dict], sheet: Sheet, prot
     st_secs = sum(b - a for a, b in st)
     st_spikes = [int(sum(((ts >= a) & (ts < b)).sum() for a, b in st)) for ts in ots]
     T = r["stg"].shape[0] // 10
-    share = r["stg"][:T * 10].reshape(T, 10, -1).mean((1, 2))
-    bb = np.array(M.bursts(share, REST)) / 100.0
-    at = [bool(np.any((bb >= w["start"] - 0.05) & (bb <= w["start"] + 0.15))) for w in words]
+
+    def burst_at(stg):
+        bb = np.array(M.bursts(stg[:T * 10].reshape(T, 10, -1).mean((1, 2)), REST)) / 100.0
+        return [bool(np.any((bb >= w["start"] - 0.05) & (bb <= w["start"] + 0.15))) for w in words]
+    # the redo reads the phrase line on the onset population (Nick, 2026-12-14); the layer's is reported beside it
+    at = burst_at(r["stg"][:, :sheet.n_on] if protocol is not None else r["stg"])
+    at_layer = burst_at(r["stg"]) if protocol is not None else at
     look = [i for i, w in enumerate(words) if w["text"].strip(",.").lower() == "look"][0]
     feats = {k: [] for k in ("stg", "a1", "fb")}
     bm2 = r["nerve"]["bm"].astype(np.float64) ** 2
@@ -133,6 +137,7 @@ def reading(x: np.ndarray, words: list[dict], ph: list[dict], sheet: Sheet, prot
            "vs_fine_by_channel": [round(float(v), 3) for v in vs["fine"]],
            "onsets": len(on), "onsets_hit": int(hit), "steady_s": round(st_secs, 3), "steady_spikes": st_spikes,
            "burst_that": at[0], "burst_look": at[look], "burst_other_words": round(float(np.mean([v for i, v in enumerate(at) if i not in (0, look)])), 3),
+           "burst_layer_that_look": [at_layer[0], at_layer[look]],
            "stg_share": round(float(r["stg"].mean()), 4), "a1_share": round(float(r["a1"].mean()), 4),
            "chopper_spectrum_r": round(float(np.mean(cors)), 3) if cors else None,
            "pv_onset_latency_ms": round(float(np.median(lat)), 1) if lat else None}

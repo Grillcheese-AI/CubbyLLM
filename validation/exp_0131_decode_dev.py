@@ -36,7 +36,7 @@ MS = M.FS // 1000
 STAGES = ("fb", "nerve", "bushy", "chopper", "octopus", "a1", "stg")
 GRID = [{"parts": p, "context_ms": c, "C": C} for p, c, C in itertools.product((1, 3), (0, 50, 100), (0.01, 0.1, 1.0))]
 STEP1 = {"parts": 1, "context_ms": 0, "C": 0.1, "duration": False}
-FROZEN = {"parts": 1, "context_ms": 50, "C": 0.01}       # this script's pick, frozen (3769ec2) for the held read
+FROZEN = {"parts": 3, "context_ms": 50, "C": 0.1}        # the round's protocol pick, frozen 2026-12-14 for the held read
 
 
 def _per_ms(a: np.ndarray, T: int, how: str = "sum") -> np.ndarray:
@@ -107,7 +107,7 @@ def main() -> None:
     store = pathlib.Path(a.store)
     man = json.loads((store / "manifest_elevenlabs.json").read_text(encoding="utf-8"))
     fx = json.loads((store / "pangram_phones.json").read_text(encoding="utf-8"))
-    sheet = Sheet()
+    sheet = Sheet(onset=1.0)                             # as it ran: step 1's layer (the defaults then)
     at_rest(sheet)
     reads, y, spk = [], [], []
     for rd in (r for r in man["readings"] if r.get("variant") == "original"):

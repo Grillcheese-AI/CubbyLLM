@@ -1,5 +1,5 @@
 # 0131 — Cubby's hearing cortex: a cochlea, the brainstem's cells and a cortex sheet, tested on Nick's pangram; then hearing itself speak
-status: in progress, step 1's redo: the round restarted (Code B, 2026-12-14; Nick: "Restart; read on onset cells": the phrase line read on the onset population) · step 1's redo (Code B, 2026-12-12; Nick: "Redo with the redesign"): the development read meets every line but the decoding; the decoding protocol reworked on the development material (Nick, 2026-12-12) and frozen: the manner reaches 50% through A1, the STG reads 44.8%; Nick's readings not read; the STG reworked on the development material (Nick, 2026-12-12: "rework the stg"), its grid and pick written before any run · step 1 read (Code B, 2026-12-11): kill reached on three lines, the read stands · approved (Nick, 2026-12-10: the test sentence; "Both arms" for the front end; "Both" for the audio; his two notes on the auditory pathway and on hearing against speaking); taker: Code B after 0130 step 3 (before 0129 unless Nick says otherwise); the audio by Cowork
+status: in progress, step 1's redo: the round run and frozen (Code B, 2026-12-14): the STG's pick reads 59.7% on the development material, every line met there; the development read again next, then Nick's readings once · the round restarted (Code B, 2026-12-14; Nick: "Restart; read on onset cells": the phrase line read on the onset population) · step 1's redo (Code B, 2026-12-12; Nick: "Redo with the redesign"): the development read meets every line but the decoding; the decoding protocol reworked on the development material (Nick, 2026-12-12) and frozen: the manner reaches 50% through A1, the STG reads 44.8%; Nick's readings not read; the STG reworked on the development material (Nick, 2026-12-12: "rework the stg"), its grid and pick written before any run · step 1 read (Code B, 2026-12-11): kill reached on three lines, the read stands · approved (Nick, 2026-12-10: the test sentence; "Both arms" for the front end; "Both" for the audio; his two notes on the auditory pathway and on hearing against speaking); taker: Code B after 0130 step 3 (before 0129 unless Nick says otherwise); the audio by Cowork
 written: 2026-12-10 by Cowork · approved: 2026-12-10 by Nick · hypothesis: H-S18 (step 1), H-S19 (step 2), new · follows: 0097 (the ear as sound, planned), 0098 (timed words), 0110 and 0114 (the SNN on the card)
 
 ## Why
@@ -364,3 +364,26 @@ On ElevenLabs' 14 readings (7 voices, development material). Nick's readings are
        population, as the acceptance line now says. The layer's count is reported beside it;
   4. **freeze:** the sheet's defaults become the pick, and the protocol's C becomes the pick's; the full development
      read again (`--redo`); then Nick's readings once.
+- **The round, run** (Code B, 2026-12-14; after Nick's "Restart; read on onset cells", `4c32473`; ElevenLabs' 7
+  voices, 1,008 phones, one voice held out at a time; Nick's readings not read):
+  1. **The protocol grid** on the fixed labels ([log](../../validation/logs/hearing_0131_decode_dev_2026-12-14.json)): the
+     pick is **3 parts, 50 ms of context, C = 0.1**. Under it: the filterbank 53.8%, the nerve 61.6%, bushy 55.0%,
+     chopper 53.9%, octopus 45.2%, A1 53.7%, step 1's STG 48.8% (step 1's protocol: 50.1%, 53.9%, 48.6%, 51.8%, 38.3%,
+     47.6%, 42.1%); the majority class 38.9%.
+  2. **The STG's two passes** ([log](../../validation/logs/hearing_0131_stg_round_2026-12-14.json); 63 rows, each setting
+     at C 0.1, 0.003 and 0.001):
+     - the first pass's 16: 51.0% to 56.9%, every one meeting the rest line (1.91% to 1.97%) and the phrase line on
+       the onset cells ("That" and "Look" 14 of 14). Its best: onset 0.5, `w` 1, `s` 0.5, `tau` 5 ms (56.9% at
+       C = 0.003);
+     - the second pass on it: delays up to 40 ms without recurrence 57.6% to **59.7%**; recurrence costs (`g` 0.5:
+       48.6% to 51.9%; `g` 1: 46.1% to 48.2%) and its rest is out of band with `g` 1 (0.98% without delays, 8.43%
+       with), so 6 rows miss the rest line;
+     - on the layer, "Look" is 11 of 14 without recurrence and 0 of 14 with it; on the onset cells 14 of 14 in all 63.
+  3. **The pick:** onset 0.5, `w` 1, `s` 0.5, `tau` 5 ms, **delays up to 40 ms, no recurrence, C = 0.1: STG 59.7%**
+     (by voice 54.2% to 66.7%; the onset cells alone 47.3%, the sustained alone 54.9%). It meets the rest and phrase
+     lines; **the decoding line (>= 50%) is met on the development material.**
+  4. **Frozen** (this commit, before the development read again): the sheet's defaults are the pick
+     (`cubbyllm/ear/cortex/sheet.py`; `onset=1.0` is still step 1's layer, bit for bit), the decoding protocol is the
+     grid's pick (`exp_0131_decode_dev.FROZEN`), and the read (`exp_0131_hearing.py --redo`) reads the phrase line
+     on the onset cells, the layer's beside it. The earlier scripts name their sheet as they ran (`onset=1.0`; the
+     round's first pass without delays). Next: the development read again, then Nick's readings once, when they land.

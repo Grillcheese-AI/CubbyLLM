@@ -134,7 +134,7 @@ def test_the_sheet_rests_in_band_and_the_stg_bursts_after_a_pause():
 
 
 def test_the_stg_populations_keep_a1_and_step1s_onset_wiring():
-    full, half = Sheet(per=8, stg=256), Sheet(per=8, stg=256, onset=0.5, band=1, surround=0.5)
+    full, half = Sheet(per=8, stg=256, onset=1.0), Sheet(per=8, stg=256, onset=0.5, band=1, surround=0.5)
     assert all(np.array_equal(full.W[k], half.W[k]) for k in ("tono", "octopus"))      # A1 unchanged
     assert full.n_on == 256 and full.W["sus"].shape[0] == 0                             # onset=1.0: step 1's layer
     assert half.n_on == 128 and (full.W["stg"][:128] != half.W["stg"]).nnz == 0         # the onset rows are step 1's
@@ -164,7 +164,7 @@ def test_the_sustained_population_holds_through_a_vowel_and_follows_its_band():
 
 
 def test_the_delays_partition_the_synapses_and_answer_later():
-    flat, late = Sheet(per=8, stg=64, onset=0.5, band=1), Sheet(per=8, stg=64, onset=0.5, band=1, delays=40)
+    flat, late = Sheet(per=8, stg=64, onset=0.5, band=1, delays=0), Sheet(per=8, stg=64, onset=0.5, band=1, delays=40)
     assert list(flat.W["by_lag"]) == [0] and set(late.W["by_lag"]) <= {0, 10, 20, 30, 40}
     assert abs(sum(late.W["by_lag"].values()) - late.W["sus"]).sum() < 1e-6
     a1 = np.zeros((400, flat.home.size), np.uint8)
@@ -187,3 +187,9 @@ def test_the_recurrence_keeps_dale_and_stepping_is_the_same_neurons():
     sh.W["rec"] = csr_matrix((64, 64), dtype=np.float32)
     assert np.array_equal(sh._stepped(cur), _neurons(cur))
 
+
+
+def test_the_sheets_defaults_are_the_rounds_frozen_pick():
+    sh = Sheet(per=8, stg=64)
+    assert (sh.onset, sh.band, sh.surround, sh.tau_sus, sh.delays, sh.recur) == (0.5, 1, 0.5, 5.0, 40, 0.0)
+    assert sh.n_on == 32

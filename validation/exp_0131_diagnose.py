@@ -42,7 +42,7 @@ def main() -> None:
     man = json.loads((store / "manifest_elevenlabs.json").read_text(encoding="utf-8"))
     fx = json.loads((store / "pangram_phones.json").read_text(encoding="utf-8"))
     reads = [r for r in man["readings"] if r.get("variant") == "original"]
-    sheet = Sheet()
+    sheet = Sheet(onset=1.0)                             # as it ran: step 1's layer (the defaults then)
     at_rest(sheet)
     rows, align, first = [], [], []
     F = {"fb_mid": [], "a1_mid": []}

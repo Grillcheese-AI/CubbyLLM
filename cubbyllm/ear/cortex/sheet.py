@@ -23,6 +23,9 @@ sparse STG layer over it. Steps of 1 ms; the nucleus's spikes are binned to it.
     ``TAU_REC`` synapse; then it is stepped on the CPU (numpy GIF), whatever ``CB_GIF_CARD``.
   - ``onset=1.0`` is step 1's layer, bit for bit. The readouts (manner, voicing, phrase onset) are linear, fitted by
     the caller.
+  - **The defaults** are step 1's redo's round pick, frozen (2026-12-14, ``hearing_0131_stg_round_2026-12-14.json``):
+    an onset share of 0.5, a band of 1 channel with a surround of 0.5, ``tau_sus`` 5 ms, axonal delays up to 40 ms,
+    no recurrence.
 - **The offsets:** A1's and each STG population's are calibrated on silence so that ``REST`` (2%) of the (ms,
   neuron) pairs fire at rest (0097's rule, here on silence, not on speech).
 - **The neurons:** 0053's GIF (numpy) with one spike a step at most (``L=1``); with ``CB_GIF_CARD=1``, 0114's
@@ -77,12 +80,12 @@ class Sheet:
     seed: int = 131
     a1_offset: float = 0.0
     stg_offset: float = 0.0
-    onset: float = 1.0
+    onset: float = 0.5                                   # the round's pick, frozen (order 0131, 2026-12-14)
     band: int = 1
-    surround: float = 0.0
+    surround: float = 0.5
     tau_sus: float = 5.0
     sus_offset: float = 0.0
-    delays: int = 0
+    delays: int = 40
     recur: float = 0.0
     W: dict = field(default_factory=dict)
 

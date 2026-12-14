@@ -1,0 +1,2286 @@
+{
+ "order": "0131",
+ "step": "1, redo: the STG round (Nick's 'one more')",
+ "phones": 1008,
+ "protocol": {
+  "parts": 3,
+  "context_ms": 50,
+  "C": 0.1
+ },
+ "Cs": [
+  0.1,
+  0.003,
+  0.001
+ ],
+ "first_pass_best": {
+  "onset": 0.5,
+  "band": 1,
+  "surround": 0.5,
+  "tau_sus": 5.0,
+  "C": 0.003,
+  "stg": 0.5685,
+  "chosen_on": "the rest and phrase lines"
+ },
+ "pick": {
+  "onset": 0.5,
+  "band": 1,
+  "surround": 0.5,
+  "tau_sus": 5.0,
+  "delays": 40,
+  "recur": 0.0,
+  "C": 0.1
+ },
+ "pick_stg": 0.5972,
+ "pick_by_voice": {
+  "aanya_in_f": 0.5833,
+  "alice_uk_f": 0.5625,
+  "bella_us_f": 0.6528,
+  "charlie_au_m": 0.5972,
+  "george_uk_m": 0.5417,
+  "paul_fr_m": 0.6667,
+  "roger_us_m": 0.5764
+ },
+ "chosen_on": "the rest and phrase lines",
+ "pick_alone": {
+  "onset": 0.4732,
+  "sustained": 0.5486
+ },
+ "line_on_development": true,
+ "grid": [
+  {
+   "onset": 0.25,
+   "band": 1,
+   "surround": 0.0,
+   "tau_sus": 5.0,
+   "pass": 1,
+   "rest_share": 0.0195,
+   "saturated": 0,
+   "sus_share_speech": 0.3381,
+   "phrase_layer": [
+    14,
+    11
+   ],
+   "phrase_onset": [
+    14,
+    14
+   ],
+   "phrase_sustained": [
+    14,
+    11
+   ],
+   "rest_ok": true,
+   "phrase_ok": true,
+   "C": 0.1,
+   "stg": 0.5099,
+   "by_voice": {
+    "aanya_in_f": 0.5278,
+    "alice_uk_f": 0.5069,
+    "bella_us_f": 0.5833,
+    "charlie_au_m": 0.4722,
+    "george_uk_m": 0.4653,
+    "paul_fr_m": 0.5556,
+    "roger_us_m": 0.4583
+   }
+  },
+  {
+   "onset": 0.25,
+   "band": 1,
+   "surround": 0.0,
+   "tau_sus": 5.0,
+   "pass": 1,
+   "rest_share": 0.0195,
+   "saturated": 0,
+   "sus_share_speech": 0.3381,
+   "phrase_layer": [
+    14,
+    11
+   ],
+   "phrase_onset": [
+    14,
+    14
+   ],
+   "phrase_sustained": [
+    14,
+    11
+   ],
+   "rest_ok": true,
+   "phrase_ok": true,
+   "C": 0.003,
+   "stg": 0.5437,
+   "by_voice": {
+    "aanya_in_f": 0.5,
+    "alice_uk_f": 0.5556,
+    "bella_us_f": 0.6181,
+    "charlie_au_m": 0.5069,
+    "george_uk_m": 0.5069,
+    "paul_fr_m": 0.5833,
+    "roger_us_m": 0.5347
+   }
+  },
+  {
+   "onset": 0.25,
+   "band": 1,
+   "surround": 0.0,
+   "tau_sus": 5.0,
+   "pass": 1,
+   "rest_share": 0.0195,
+   "saturated": 0,
+   "sus_share_speech": 0.3381,
+   "phrase_layer": [
+    14,
+    11
+   ],
+   "phrase_onset": [
+    14,
+    14
+   ],
+   "phrase_sustained": [
+    14,
+    11
+   ],
+   "rest_ok": true,
+   "phrase_ok": true,
+   "C": 0.001,
+   "stg": 0.5565,
+   "by_voice": {
+    "aanya_in_f": 0.5417,
+    "alice_uk_f": 0.5417,
+    "bella_us_f": 0.6389,
+    "charlie_au_m": 0.5208,
+    "george_uk_m": 0.5069,
+    "paul_fr_m": 0.5972,
+    "roger_us_m": 0.5486
+   }
+  },
+  {
+   "onset": 0.25,
+   "band": 1,
+   "surround": 0.0,
+   "tau_sus": 20.0,
+   "pass": 1,
+   "rest_share": 0.0193,
+   "saturated": 0,
+   "sus_share_speech": 0.3802,
+   "phrase_layer": [
+    14,
+    11
+   ],
+   "phrase_onset": [
+    14,
+    14
+   ],
+   "phrase_sustained": [
+    14,
+    11
+   ],
+   "rest_ok": true,
+   "phrase_ok": true,
+   "C": 0.1,
+   "stg": 0.5456,
+   "by_voice": {
+    "aanya_in_f": 0.5556,
+    "alice_uk_f": 0.5486,
+    "bella_us_f": 0.6181,
+    "charlie_au_m": 0.5,
+    "george_uk_m": 0.4931,
+    "paul_fr_m": 0.6181,
+    "roger_us_m": 0.4861
+   }
+  },
+  {
+   "onset": 0.25,
+   "band": 1,
+   "surround": 0.0,
+   "tau_sus": 20.0,
+   "pass": 1,
+   "rest_share": 0.0193,
+   "saturated": 0,
+   "sus_share_speech": 0.3802,
+   "phrase_layer": [
+    14,
+    11
+   ],
+   "phrase_onset": [
+    14,
+    14
+   ],
+   "phrase_sustained": [
+    14,
+    11
+   ],
+   "rest_ok": true,
+   "phrase_ok": true,
+   "C": 0.003,
+   "stg": 0.5625,
+   "by_voice": {
+    "aanya_in_f": 0.5208,
+    "alice_uk_f": 0.5764,
+    "bella_us_f": 0.6597,
+    "charlie_au_m": 0.5278,
+    "george_uk_m": 0.5,
+    "paul_fr_m": 0.6319,
+    "roger_us_m": 0.5208
+   }
+  },
+  {
+   "onset": 0.25,
+   "band": 1,
+   "surround": 0.0,
+   "tau_sus": 20.0,
+   "pass": 1,
+   "rest_share": 0.0193,
+   "saturated": 0,
+   "sus_share_speech": 0.3802,
+   "phrase_layer": [
+    14,
+    11
+   ],
+   "phrase_onset": [
+    14,
+    14
+   ],
+   "phrase_sustained": [
+    14,
+    11
+   ],
+   "rest_ok": true,
+   "phrase_ok": true,
+   "C": 0.001,
+   "stg": 0.5625,
+   "by_voice": {
+    "aanya_in_f": 0.5278,
+    "alice_uk_f": 0.5694,
+    "bella_us_f": 0.6458,
+    "charlie_au_m": 0.5486,
+    "george_uk_m": 0.5,
+    "paul_fr_m": 0.6319,
+    "roger_us_m": 0.5139
+   }
+  },
+  {
+   "onset": 0.25,
+   "band": 1,
+   "surround": 0.5,
+   "tau_sus": 5.0,
+   "pass": 1,
+   "rest_share": 0.0195,
+   "saturated": 0,
+   "sus_share_speech": 0.1922,
+   "phrase_layer": [
+    14,
+    11
+   ],
+   "phrase_onset": [
+    14,
+    14
+   ],
+   "phrase_sustained": [
+    14,
+    11
+   ],
+   "rest_ok": true,
+   "phrase_ok": true,
+   "C": 0.1,
+   "stg": 0.5635,
+   "by_voice": {
+    "aanya_in_f": 0.6111,
+    "alice_uk_f": 0.5556,
+    "bella_us_f": 0.5764,
+    "charlie_au_m": 0.5,
+    "george_uk_m": 0.5972,
+    "paul_fr_m": 0.6389,
+    "roger_us_m": 0.4653
+   }
+  },
+  {
+   "onset": 0.25,
+   "band": 1,
+   "surround": 0.5,
+   "tau_sus": 5.0,
+   "pass": 1,
+   "rest_share": 0.0195,
+   "saturated": 0,
+   "sus_share_speech": 0.1922,
+   "phrase_layer": [
+    14,
+    11
+   ],
+   "phrase_onset": [
+    14,
+    14
+   ],
+   "phrase_sustained": [
+    14,
+    11
+   ],
+   "rest_ok": true,
+   "phrase_ok": true,
+   "C": 0.003,
+   "stg": 0.5635,
+   "by_voice": {
+    "aanya_in_f": 0.6042,
+    "alice_uk_f": 0.5556,
+    "bella_us_f": 0.5972,
+    "charlie_au_m": 0.5,
+    "george_uk_m": 0.5694,
+    "paul_fr_m": 0.6458,
+    "roger_us_m": 0.4722
+   }
+  },
+  {
+   "onset": 0.25,
+   "band": 1,
+   "surround": 0.5,
+   "tau_sus": 5.0,
+   "pass": 1,
+   "rest_share": 0.0195,
+   "saturated": 0,
+   "sus_share_speech": 0.1922,
+   "phrase_layer": [
+    14,
+    11
+   ],
+   "phrase_onset": [
+    14,
+    14
+   ],
+   "phrase_sustained": [
+    14,
+    11
+   ],
+   "rest_ok": true,
+   "phrase_ok": true,
+   "C": 0.001,
+   "stg": 0.5625,
+   "by_voice": {
+    "aanya_in_f": 0.5764,
+    "alice_uk_f": 0.5486,
+    "bella_us_f": 0.6111,
+    "charlie_au_m": 0.5208,
+    "george_uk_m": 0.5417,
+    "paul_fr_m": 0.6528,
+    "roger_us_m": 0.4861
+   }
+  },
+  {
+   "onset": 0.25,
+   "band": 1,
+   "surround": 0.5,
+   "tau_sus": 20.0,
+   "pass": 1,
+   "rest_share": 0.0196,
+   "saturated": 0,
+   "sus_share_speech": 0.2178,
+   "phrase_layer": [
+    14,
+    11
+   ],
+   "phrase_onset": [
+    14,
+    14
+   ],
+   "phrase_sustained": [
+    14,
+    11
+   ],
+   "rest_ok": true,
+   "phrase_ok": true,
+   "C": 0.1,
+   "stg": 0.5437,
+   "by_voice": {
+    "aanya_in_f": 0.5694,
+    "alice_uk_f": 0.5833,
+    "bella_us_f": 0.5903,
+    "charlie_au_m": 0.5139,
+    "george_uk_m": 0.5278,
+    "paul_fr_m": 0.5764,
+    "roger_us_m": 0.4444
+   }
+  },
+  {
+   "onset": 0.25,
+   "band": 1,
+   "surround": 0.5,
+   "tau_sus": 20.0,
+   "pass": 1,
+   "rest_share": 0.0196,
+   "saturated": 0,
+   "sus_share_speech": 0.2178,
+   "phrase_layer": [
+    14,
+    11
+   ],
+   "phrase_onset": [
+    14,
+    14
+   ],
+   "phrase_sustained": [
+    14,
+    11
+   ],
+   "rest_ok": true,
+   "phrase_ok": true,
+   "C": 0.003,
+   "stg": 0.5575,
+   "by_voice": {
+    "aanya_in_f": 0.5556,
+    "alice_uk_f": 0.5694,
+    "bella_us_f": 0.6042,
+    "charlie_au_m": 0.5208,
+    "george_uk_m": 0.5417,
+    "paul_fr_m": 0.6181,
+    "roger_us_m": 0.4931
+   }
+  },
+  {
+   "onset": 0.25,
+   "band": 1,
+   "surround": 0.5,
+   "tau_sus": 20.0,
+   "pass": 1,
+   "rest_share": 0.0196,
+   "saturated": 0,
+   "sus_share_speech": 0.2178,
+   "phrase_layer": [
+    14,
+    11
+   ],
+   "phrase_onset": [
+    14,
+    14
+   ],
+   "phrase_sustained": [
+    14,
+    11
+   ],
+   "rest_ok": true,
+   "phrase_ok": true,
+   "C": 0.001,
+   "stg": 0.5675,
+   "by_voice": {
+    "aanya_in_f": 0.5486,
+    "alice_uk_f": 0.5694,
+    "bella_us_f": 0.6319,
+    "charlie_au_m": 0.5278,
+    "george_uk_m": 0.5417,
+    "paul_fr_m": 0.6319,
+    "roger_us_m": 0.5208
+   }
+  },
+  {
+   "onset": 0.25,
+   "band": 3,
+   "surround": 0.0,
+   "tau_sus": 5.0,
+   "pass": 1,
+   "rest_share": 0.0194,
+   "saturated": 0,
+   "sus_share_speech": 0.3668,
+   "phrase_layer": [
+    14,
+    11
+   ],
+   "phrase_onset": [
+    14,
+    14
+   ],
+   "phrase_sustained": [
+    14,
+    11
+   ],
+   "rest_ok": true,
+   "phrase_ok": true,
+   "C": 0.1,
+   "stg": 0.5357,
+   "by_voice": {
+    "aanya_in_f": 0.5,
+    "alice_uk_f": 0.5069,
+    "bella_us_f": 0.625,
+    "charlie_au_m": 0.5139,
+    "george_uk_m": 0.5,
+    "paul_fr_m": 0.5764,
+    "roger_us_m": 0.5278
+   }
+  },
+  {
+   "onset": 0.25,
+   "band": 3,
+   "surround": 0.0,
+   "tau_sus": 5.0,
+   "pass": 1,
+   "rest_share": 0.0194,
+   "saturated": 0,
+   "sus_share_speech": 0.3668,
+   "phrase_layer": [
+    14,
+    11
+   ],
+   "phrase_onset": [
+    14,
+    14
+   ],
+   "phrase_sustained": [
+    14,
+    11
+   ],
+   "rest_ok": true,
+   "phrase_ok": true,
+   "C": 0.003,
+   "stg": 0.5456,
+   "by_voice": {
+    "aanya_in_f": 0.5139,
+    "alice_uk_f": 0.5069,
+    "bella_us_f": 0.6111,
+    "charlie_au_m": 0.5278,
+    "george_uk_m": 0.5278,
+    "paul_fr_m": 0.5972,
+    "roger_us_m": 0.5347
+   }
+  },
+  {
+   "onset": 0.25,
+   "band": 3,
+   "surround": 0.0,
+   "tau_sus": 5.0,
+   "pass": 1,
+   "rest_share": 0.0194,
+   "saturated": 0,
+   "sus_share_speech": 0.3668,
+   "phrase_layer": [
+    14,
+    11
+   ],
+   "phrase_onset": [
+    14,
+    14
+   ],
+   "phrase_sustained": [
+    14,
+    11
+   ],
+   "rest_ok": true,
+   "phrase_ok": true,
+   "C": 0.001,
+   "stg": 0.5298,
+   "by_voice": {
+    "aanya_in_f": 0.5139,
+    "alice_uk_f": 0.4931,
+    "bella_us_f": 0.6042,
+    "charlie_au_m": 0.5278,
+    "george_uk_m": 0.4931,
+    "paul_fr_m": 0.5625,
+    "roger_us_m": 0.5139
+   }
+  },
+  {
+   "onset": 0.25,
+   "band": 3,
+   "surround": 0.0,
+   "tau_sus": 20.0,
+   "pass": 1,
+   "rest_share": 0.0193,
+   "saturated": 0,
+   "sus_share_speech": 0.3961,
+   "phrase_layer": [
+    14,
+    11
+   ],
+   "phrase_onset": [
+    14,
+    14
+   ],
+   "phrase_sustained": [
+    14,
+    11
+   ],
+   "rest_ok": true,
+   "phrase_ok": true,
+   "C": 0.1,
+   "stg": 0.5367,
+   "by_voice": {
+    "aanya_in_f": 0.5,
+    "alice_uk_f": 0.5069,
+    "bella_us_f": 0.5764,
+    "charlie_au_m": 0.4931,
+    "george_uk_m": 0.5069,
+    "paul_fr_m": 0.6528,
+    "roger_us_m": 0.5208
+   }
+  },
+  {
+   "onset": 0.25,
+   "band": 3,
+   "surround": 0.0,
+   "tau_sus": 20.0,
+   "pass": 1,
+   "rest_share": 0.0193,
+   "saturated": 0,
+   "sus_share_speech": 0.3961,
+   "phrase_layer": [
+    14,
+    11
+   ],
+   "phrase_onset": [
+    14,
+    14
+   ],
+   "phrase_sustained": [
+    14,
+    11
+   ],
+   "rest_ok": true,
+   "phrase_ok": true,
+   "C": 0.003,
+   "stg": 0.5546,
+   "by_voice": {
+    "aanya_in_f": 0.5278,
+    "alice_uk_f": 0.5139,
+    "bella_us_f": 0.6389,
+    "charlie_au_m": 0.5417,
+    "george_uk_m": 0.5,
+    "paul_fr_m": 0.6319,
+    "roger_us_m": 0.5278
+   }
+  },
+  {
+   "onset": 0.25,
+   "band": 3,
+   "surround": 0.0,
+   "tau_sus": 20.0,
+   "pass": 1,
+   "rest_share": 0.0193,
+   "saturated": 0,
+   "sus_share_speech": 0.3961,
+   "phrase_layer": [
+    14,
+    11
+   ],
+   "phrase_onset": [
+    14,
+    14
+   ],
+   "phrase_sustained": [
+    14,
+    11
+   ],
+   "rest_ok": true,
+   "phrase_ok": true,
+   "C": 0.001,
+   "stg": 0.5466,
+   "by_voice": {
+    "aanya_in_f": 0.5278,
+    "alice_uk_f": 0.5278,
+    "bella_us_f": 0.6111,
+    "charlie_au_m": 0.5347,
+    "george_uk_m": 0.5,
+    "paul_fr_m": 0.6111,
+    "roger_us_m": 0.5139
+   }
+  },
+  {
+   "onset": 0.25,
+   "band": 3,
+   "surround": 0.5,
+   "tau_sus": 5.0,
+   "pass": 1,
+   "rest_share": 0.0193,
+   "saturated": 0,
+   "sus_share_speech": 0.2062,
+   "phrase_layer": [
+    14,
+    11
+   ],
+   "phrase_onset": [
+    14,
+    14
+   ],
+   "phrase_sustained": [
+    14,
+    11
+   ],
+   "rest_ok": true,
+   "phrase_ok": true,
+   "C": 0.1,
+   "stg": 0.5317,
+   "by_voice": {
+    "aanya_in_f": 0.5208,
+    "alice_uk_f": 0.4792,
+    "bella_us_f": 0.625,
+    "charlie_au_m": 0.5486,
+    "george_uk_m": 0.5,
+    "paul_fr_m": 0.5556,
+    "roger_us_m": 0.4931
+   }
+  },
+  {
+   "onset": 0.25,
+   "band": 3,
+   "surround": 0.5,
+   "tau_sus": 5.0,
+   "pass": 1,
+   "rest_share": 0.0193,
+   "saturated": 0,
+   "sus_share_speech": 0.2062,
+   "phrase_layer": [
+    14,
+    11
+   ],
+   "phrase_onset": [
+    14,
+    14
+   ],
+   "phrase_sustained": [
+    14,
+    11
+   ],
+   "rest_ok": true,
+   "phrase_ok": true,
+   "C": 0.003,
+   "stg": 0.5377,
+   "by_voice": {
+    "aanya_in_f": 0.5278,
+    "alice_uk_f": 0.5208,
+    "bella_us_f": 0.6042,
+    "charlie_au_m": 0.5069,
+    "george_uk_m": 0.4931,
+    "paul_fr_m": 0.5764,
+    "roger_us_m": 0.5347
+   }
+  },
+  {
+   "onset": 0.25,
+   "band": 3,
+   "surround": 0.5,
+   "tau_sus": 5.0,
+   "pass": 1,
+   "rest_share": 0.0193,
+   "saturated": 0,
+   "sus_share_speech": 0.2062,
+   "phrase_layer": [
+    14,
+    11
+   ],
+   "phrase_onset": [
+    14,
+    14
+   ],
+   "phrase_sustained": [
+    14,
+    11
+   ],
+   "rest_ok": true,
+   "phrase_ok": true,
+   "C": 0.001,
+   "stg": 0.5466,
+   "by_voice": {
+    "aanya_in_f": 0.5278,
+    "alice_uk_f": 0.5139,
+    "bella_us_f": 0.6042,
+    "charlie_au_m": 0.5208,
+    "george_uk_m": 0.5139,
+    "paul_fr_m": 0.6042,
+    "roger_us_m": 0.5417
+   }
+  },
+  {
+   "onset": 0.25,
+   "band": 3,
+   "surround": 0.5,
+   "tau_sus": 20.0,
+   "pass": 1,
+   "rest_share": 0.0191,
+   "saturated": 0,
+   "sus_share_speech": 0.2262,
+   "phrase_layer": [
+    14,
+    11
+   ],
+   "phrase_onset": [
+    14,
+    14
+   ],
+   "phrase_sustained": [
+    14,
+    11
+   ],
+   "rest_ok": true,
+   "phrase_ok": true,
+   "C": 0.1,
+   "stg": 0.5427,
+   "by_voice": {
+    "aanya_in_f": 0.5347,
+    "alice_uk_f": 0.5347,
+    "bella_us_f": 0.6528,
+    "charlie_au_m": 0.5,
+    "george_uk_m": 0.5208,
+    "paul_fr_m": 0.5556,
+    "roger_us_m": 0.5
+   }
+  },
+  {
+   "onset": 0.25,
+   "band": 3,
+   "surround": 0.5,
+   "tau_sus": 20.0,
+   "pass": 1,
+   "rest_share": 0.0191,
+   "saturated": 0,
+   "sus_share_speech": 0.2262,
+   "phrase_layer": [
+    14,
+    11
+   ],
+   "phrase_onset": [
+    14,
+    14
+   ],
+   "phrase_sustained": [
+    14,
+    11
+   ],
+   "rest_ok": true,
+   "phrase_ok": true,
+   "C": 0.003,
+   "stg": 0.5536,
+   "by_voice": {
+    "aanya_in_f": 0.5417,
+    "alice_uk_f": 0.5417,
+    "bella_us_f": 0.6528,
+    "charlie_au_m": 0.5486,
+    "george_uk_m": 0.5069,
+    "paul_fr_m": 0.5972,
+    "roger_us_m": 0.4861
+   }
+  },
+  {
+   "onset": 0.25,
+   "band": 3,
+   "surround": 0.5,
+   "tau_sus": 20.0,
+   "pass": 1,
+   "rest_share": 0.0191,
+   "saturated": 0,
+   "sus_share_speech": 0.2262,
+   "phrase_layer": [
+    14,
+    11
+   ],
+   "phrase_onset": [
+    14,
+    14
+   ],
+   "phrase_sustained": [
+    14,
+    11
+   ],
+   "rest_ok": true,
+   "phrase_ok": true,
+   "C": 0.001,
+   "stg": 0.5645,
+   "by_voice": {
+    "aanya_in_f": 0.5556,
+    "alice_uk_f": 0.5417,
+    "bella_us_f": 0.625,
+    "charlie_au_m": 0.5833,
+    "george_uk_m": 0.5,
+    "paul_fr_m": 0.6458,
+    "roger_us_m": 0.5
+   }
+  },
+  {
+   "onset": 0.5,
+   "band": 1,
+   "surround": 0.0,
+   "tau_sus": 5.0,
+   "pass": 1,
+   "rest_share": 0.0196,
+   "saturated": 0,
+   "sus_share_speech": 0.3382,
+   "phrase_layer": [
+    14,
+    11
+   ],
+   "phrase_onset": [
+    14,
+    14
+   ],
+   "phrase_sustained": [
+    14,
+    11
+   ],
+   "rest_ok": true,
+   "phrase_ok": true,
+   "C": 0.1,
+   "stg": 0.5347,
+   "by_voice": {
+    "aanya_in_f": 0.5139,
+    "alice_uk_f": 0.5486,
+    "bella_us_f": 0.6111,
+    "charlie_au_m": 0.5417,
+    "george_uk_m": 0.4722,
+    "paul_fr_m": 0.5556,
+    "roger_us_m": 0.5
+   }
+  },
+  {
+   "onset": 0.5,
+   "band": 1,
+   "surround": 0.0,
+   "tau_sus": 5.0,
+   "pass": 1,
+   "rest_share": 0.0196,
+   "saturated": 0,
+   "sus_share_speech": 0.3382,
+   "phrase_layer": [
+    14,
+    11
+   ],
+   "phrase_onset": [
+    14,
+    14
+   ],
+   "phrase_sustained": [
+    14,
+    11
+   ],
+   "rest_ok": true,
+   "phrase_ok": true,
+   "C": 0.003,
+   "stg": 0.5476,
+   "by_voice": {
+    "aanya_in_f": 0.5139,
+    "alice_uk_f": 0.5486,
+    "bella_us_f": 0.625,
+    "charlie_au_m": 0.5417,
+    "george_uk_m": 0.4861,
+    "paul_fr_m": 0.6181,
+    "roger_us_m": 0.5
+   }
+  },
+  {
+   "onset": 0.5,
+   "band": 1,
+   "surround": 0.0,
+   "tau_sus": 5.0,
+   "pass": 1,
+   "rest_share": 0.0196,
+   "saturated": 0,
+   "sus_share_speech": 0.3382,
+   "phrase_layer": [
+    14,
+    11
+   ],
+   "phrase_onset": [
+    14,
+    14
+   ],
+   "phrase_sustained": [
+    14,
+    11
+   ],
+   "rest_ok": true,
+   "phrase_ok": true,
+   "C": 0.001,
+   "stg": 0.5466,
+   "by_voice": {
+    "aanya_in_f": 0.5278,
+    "alice_uk_f": 0.5347,
+    "bella_us_f": 0.6111,
+    "charlie_au_m": 0.5347,
+    "george_uk_m": 0.4861,
+    "paul_fr_m": 0.6111,
+    "roger_us_m": 0.5208
+   }
+  },
+  {
+   "onset": 0.5,
+   "band": 1,
+   "surround": 0.0,
+   "tau_sus": 20.0,
+   "pass": 1,
+   "rest_share": 0.0195,
+   "saturated": 0,
+   "sus_share_speech": 0.3805,
+   "phrase_layer": [
+    14,
+    11
+   ],
+   "phrase_onset": [
+    14,
+    14
+   ],
+   "phrase_sustained": [
+    14,
+    11
+   ],
+   "rest_ok": true,
+   "phrase_ok": true,
+   "C": 0.1,
+   "stg": 0.5377,
+   "by_voice": {
+    "aanya_in_f": 0.5486,
+    "alice_uk_f": 0.5347,
+    "bella_us_f": 0.6389,
+    "charlie_au_m": 0.5139,
+    "george_uk_m": 0.4722,
+    "paul_fr_m": 0.5764,
+    "roger_us_m": 0.4792
+   }
+  },
+  {
+   "onset": 0.5,
+   "band": 1,
+   "surround": 0.0,
+   "tau_sus": 20.0,
+   "pass": 1,
+   "rest_share": 0.0195,
+   "saturated": 0,
+   "sus_share_speech": 0.3805,
+   "phrase_layer": [
+    14,
+    11
+   ],
+   "phrase_onset": [
+    14,
+    14
+   ],
+   "phrase_sustained": [
+    14,
+    11
+   ],
+   "rest_ok": true,
+   "phrase_ok": true,
+   "C": 0.003,
+   "stg": 0.5536,
+   "by_voice": {
+    "aanya_in_f": 0.5139,
+    "alice_uk_f": 0.5347,
+    "bella_us_f": 0.625,
+    "charlie_au_m": 0.5486,
+    "george_uk_m": 0.4861,
+    "paul_fr_m": 0.6458,
+    "roger_us_m": 0.5208
+   }
+  },
+  {
+   "onset": 0.5,
+   "band": 1,
+   "surround": 0.0,
+   "tau_sus": 20.0,
+   "pass": 1,
+   "rest_share": 0.0195,
+   "saturated": 0,
+   "sus_share_speech": 0.3805,
+   "phrase_layer": [
+    14,
+    11
+   ],
+   "phrase_onset": [
+    14,
+    14
+   ],
+   "phrase_sustained": [
+    14,
+    11
+   ],
+   "rest_ok": true,
+   "phrase_ok": true,
+   "C": 0.001,
+   "stg": 0.5595,
+   "by_voice": {
+    "aanya_in_f": 0.5278,
+    "alice_uk_f": 0.5278,
+    "bella_us_f": 0.6181,
+    "charlie_au_m": 0.5417,
+    "george_uk_m": 0.5208,
+    "paul_fr_m": 0.6458,
+    "roger_us_m": 0.5347
+   }
+  },
+  {
+   "onset": 0.5,
+   "band": 1,
+   "surround": 0.5,
+   "tau_sus": 5.0,
+   "pass": 1,
+   "rest_share": 0.0195,
+   "saturated": 0,
+   "sus_share_speech": 0.1928,
+   "phrase_layer": [
+    14,
+    11
+   ],
+   "phrase_onset": [
+    14,
+    14
+   ],
+   "phrase_sustained": [
+    14,
+    11
+   ],
+   "rest_ok": true,
+   "phrase_ok": true,
+   "C": 0.1,
+   "stg": 0.5536,
+   "by_voice": {
+    "aanya_in_f": 0.5694,
+    "alice_uk_f": 0.5486,
+    "bella_us_f": 0.5833,
+    "charlie_au_m": 0.5139,
+    "george_uk_m": 0.5486,
+    "paul_fr_m": 0.6181,
+    "roger_us_m": 0.4931
+   }
+  },
+  {
+   "onset": 0.5,
+   "band": 1,
+   "surround": 0.5,
+   "tau_sus": 5.0,
+   "pass": 1,
+   "rest_share": 0.0195,
+   "saturated": 0,
+   "sus_share_speech": 0.1928,
+   "phrase_layer": [
+    14,
+    11
+   ],
+   "phrase_onset": [
+    14,
+    14
+   ],
+   "phrase_sustained": [
+    14,
+    11
+   ],
+   "rest_ok": true,
+   "phrase_ok": true,
+   "C": 0.003,
+   "stg": 0.5685,
+   "by_voice": {
+    "aanya_in_f": 0.5903,
+    "alice_uk_f": 0.5486,
+    "bella_us_f": 0.6111,
+    "charlie_au_m": 0.5417,
+    "george_uk_m": 0.5625,
+    "paul_fr_m": 0.6389,
+    "roger_us_m": 0.4861
+   }
+  },
+  {
+   "onset": 0.5,
+   "band": 1,
+   "surround": 0.5,
+   "tau_sus": 5.0,
+   "pass": 1,
+   "rest_share": 0.0195,
+   "saturated": 0,
+   "sus_share_speech": 0.1928,
+   "phrase_layer": [
+    14,
+    11
+   ],
+   "phrase_onset": [
+    14,
+    14
+   ],
+   "phrase_sustained": [
+    14,
+    11
+   ],
+   "rest_ok": true,
+   "phrase_ok": true,
+   "C": 0.001,
+   "stg": 0.5655,
+   "by_voice": {
+    "aanya_in_f": 0.5764,
+    "alice_uk_f": 0.5486,
+    "bella_us_f": 0.625,
+    "charlie_au_m": 0.5417,
+    "george_uk_m": 0.5625,
+    "paul_fr_m": 0.6319,
+    "roger_us_m": 0.4722
+   }
+  },
+  {
+   "onset": 0.5,
+   "band": 1,
+   "surround": 0.5,
+   "tau_sus": 20.0,
+   "pass": 1,
+   "rest_share": 0.0197,
+   "saturated": 0,
+   "sus_share_speech": 0.2189,
+   "phrase_layer": [
+    14,
+    11
+   ],
+   "phrase_onset": [
+    14,
+    14
+   ],
+   "phrase_sustained": [
+    14,
+    11
+   ],
+   "rest_ok": true,
+   "phrase_ok": true,
+   "C": 0.1,
+   "stg": 0.5675,
+   "by_voice": {
+    "aanya_in_f": 0.5694,
+    "alice_uk_f": 0.5903,
+    "bella_us_f": 0.625,
+    "charlie_au_m": 0.4931,
+    "george_uk_m": 0.4931,
+    "paul_fr_m": 0.6736,
+    "roger_us_m": 0.5278
+   }
+  },
+  {
+   "onset": 0.5,
+   "band": 1,
+   "surround": 0.5,
+   "tau_sus": 20.0,
+   "pass": 1,
+   "rest_share": 0.0197,
+   "saturated": 0,
+   "sus_share_speech": 0.2189,
+   "phrase_layer": [
+    14,
+    11
+   ],
+   "phrase_onset": [
+    14,
+    14
+   ],
+   "phrase_sustained": [
+    14,
+    11
+   ],
+   "rest_ok": true,
+   "phrase_ok": true,
+   "C": 0.003,
+   "stg": 0.5675,
+   "by_voice": {
+    "aanya_in_f": 0.5486,
+    "alice_uk_f": 0.5764,
+    "bella_us_f": 0.625,
+    "charlie_au_m": 0.5278,
+    "george_uk_m": 0.5417,
+    "paul_fr_m": 0.6528,
+    "roger_us_m": 0.5
+   }
+  },
+  {
+   "onset": 0.5,
+   "band": 1,
+   "surround": 0.5,
+   "tau_sus": 20.0,
+   "pass": 1,
+   "rest_share": 0.0197,
+   "saturated": 0,
+   "sus_share_speech": 0.2189,
+   "phrase_layer": [
+    14,
+    11
+   ],
+   "phrase_onset": [
+    14,
+    14
+   ],
+   "phrase_sustained": [
+    14,
+    11
+   ],
+   "rest_ok": true,
+   "phrase_ok": true,
+   "C": 0.001,
+   "stg": 0.5625,
+   "by_voice": {
+    "aanya_in_f": 0.5556,
+    "alice_uk_f": 0.5556,
+    "bella_us_f": 0.6181,
+    "charlie_au_m": 0.5208,
+    "george_uk_m": 0.5556,
+    "paul_fr_m": 0.6389,
+    "roger_us_m": 0.4931
+   }
+  },
+  {
+   "onset": 0.5,
+   "band": 3,
+   "surround": 0.0,
+   "tau_sus": 5.0,
+   "pass": 1,
+   "rest_share": 0.0195,
+   "saturated": 0,
+   "sus_share_speech": 0.3661,
+   "phrase_layer": [
+    14,
+    11
+   ],
+   "phrase_onset": [
+    14,
+    14
+   ],
+   "phrase_sustained": [
+    14,
+    11
+   ],
+   "rest_ok": true,
+   "phrase_ok": true,
+   "C": 0.1,
+   "stg": 0.5387,
+   "by_voice": {
+    "aanya_in_f": 0.5,
+    "alice_uk_f": 0.5139,
+    "bella_us_f": 0.6042,
+    "charlie_au_m": 0.5417,
+    "george_uk_m": 0.4931,
+    "paul_fr_m": 0.5903,
+    "roger_us_m": 0.5278
+   }
+  },
+  {
+   "onset": 0.5,
+   "band": 3,
+   "surround": 0.0,
+   "tau_sus": 5.0,
+   "pass": 1,
+   "rest_share": 0.0195,
+   "saturated": 0,
+   "sus_share_speech": 0.3661,
+   "phrase_layer": [
+    14,
+    11
+   ],
+   "phrase_onset": [
+    14,
+    14
+   ],
+   "phrase_sustained": [
+    14,
+    11
+   ],
+   "rest_ok": true,
+   "phrase_ok": true,
+   "C": 0.003,
+   "stg": 0.5407,
+   "by_voice": {
+    "aanya_in_f": 0.5139,
+    "alice_uk_f": 0.5486,
+    "bella_us_f": 0.5972,
+    "charlie_au_m": 0.5208,
+    "george_uk_m": 0.4792,
+    "paul_fr_m": 0.5903,
+    "roger_us_m": 0.5347
+   }
+  },
+  {
+   "onset": 0.5,
+   "band": 3,
+   "surround": 0.0,
+   "tau_sus": 5.0,
+   "pass": 1,
+   "rest_share": 0.0195,
+   "saturated": 0,
+   "sus_share_speech": 0.3661,
+   "phrase_layer": [
+    14,
+    11
+   ],
+   "phrase_onset": [
+    14,
+    14
+   ],
+   "phrase_sustained": [
+    14,
+    11
+   ],
+   "rest_ok": true,
+   "phrase_ok": true,
+   "C": 0.001,
+   "stg": 0.5268,
+   "by_voice": {
+    "aanya_in_f": 0.5278,
+    "alice_uk_f": 0.4931,
+    "bella_us_f": 0.5972,
+    "charlie_au_m": 0.5139,
+    "george_uk_m": 0.4722,
+    "paul_fr_m": 0.5694,
+    "roger_us_m": 0.5139
+   }
+  },
+  {
+   "onset": 0.5,
+   "band": 3,
+   "surround": 0.0,
+   "tau_sus": 20.0,
+   "pass": 1,
+   "rest_share": 0.0195,
+   "saturated": 0,
+   "sus_share_speech": 0.3953,
+   "phrase_layer": [
+    14,
+    11
+   ],
+   "phrase_onset": [
+    14,
+    14
+   ],
+   "phrase_sustained": [
+    14,
+    11
+   ],
+   "rest_ok": true,
+   "phrase_ok": true,
+   "C": 0.1,
+   "stg": 0.5288,
+   "by_voice": {
+    "aanya_in_f": 0.5347,
+    "alice_uk_f": 0.5069,
+    "bella_us_f": 0.5694,
+    "charlie_au_m": 0.5417,
+    "george_uk_m": 0.4653,
+    "paul_fr_m": 0.5903,
+    "roger_us_m": 0.4931
+   }
+  },
+  {
+   "onset": 0.5,
+   "band": 3,
+   "surround": 0.0,
+   "tau_sus": 20.0,
+   "pass": 1,
+   "rest_share": 0.0195,
+   "saturated": 0,
+   "sus_share_speech": 0.3953,
+   "phrase_layer": [
+    14,
+    11
+   ],
+   "phrase_onset": [
+    14,
+    14
+   ],
+   "phrase_sustained": [
+    14,
+    11
+   ],
+   "rest_ok": true,
+   "phrase_ok": true,
+   "C": 0.003,
+   "stg": 0.5466,
+   "by_voice": {
+    "aanya_in_f": 0.5486,
+    "alice_uk_f": 0.5139,
+    "bella_us_f": 0.5486,
+    "charlie_au_m": 0.5764,
+    "george_uk_m": 0.4792,
+    "paul_fr_m": 0.6458,
+    "roger_us_m": 0.5139
+   }
+  },
+  {
+   "onset": 0.5,
+   "band": 3,
+   "surround": 0.0,
+   "tau_sus": 20.0,
+   "pass": 1,
+   "rest_share": 0.0195,
+   "saturated": 0,
+   "sus_share_speech": 0.3953,
+   "phrase_layer": [
+    14,
+    11
+   ],
+   "phrase_onset": [
+    14,
+    14
+   ],
+   "phrase_sustained": [
+    14,
+    11
+   ],
+   "rest_ok": true,
+   "phrase_ok": true,
+   "C": 0.001,
+   "stg": 0.5317,
+   "by_voice": {
+    "aanya_in_f": 0.5278,
+    "alice_uk_f": 0.5139,
+    "bella_us_f": 0.5417,
+    "charlie_au_m": 0.5417,
+    "george_uk_m": 0.5069,
+    "paul_fr_m": 0.5903,
+    "roger_us_m": 0.5
+   }
+  },
+  {
+   "onset": 0.5,
+   "band": 3,
+   "surround": 0.5,
+   "tau_sus": 5.0,
+   "pass": 1,
+   "rest_share": 0.0195,
+   "saturated": 0,
+   "sus_share_speech": 0.2061,
+   "phrase_layer": [
+    14,
+    11
+   ],
+   "phrase_onset": [
+    14,
+    14
+   ],
+   "phrase_sustained": [
+    14,
+    11
+   ],
+   "rest_ok": true,
+   "phrase_ok": true,
+   "C": 0.1,
+   "stg": 0.5407,
+   "by_voice": {
+    "aanya_in_f": 0.5347,
+    "alice_uk_f": 0.4861,
+    "bella_us_f": 0.6319,
+    "charlie_au_m": 0.5278,
+    "george_uk_m": 0.5,
+    "paul_fr_m": 0.5972,
+    "roger_us_m": 0.5069
+   }
+  },
+  {
+   "onset": 0.5,
+   "band": 3,
+   "surround": 0.5,
+   "tau_sus": 5.0,
+   "pass": 1,
+   "rest_share": 0.0195,
+   "saturated": 0,
+   "sus_share_speech": 0.2061,
+   "phrase_layer": [
+    14,
+    11
+   ],
+   "phrase_onset": [
+    14,
+    14
+   ],
+   "phrase_sustained": [
+    14,
+    11
+   ],
+   "rest_ok": true,
+   "phrase_ok": true,
+   "C": 0.003,
+   "stg": 0.5496,
+   "by_voice": {
+    "aanya_in_f": 0.5417,
+    "alice_uk_f": 0.5278,
+    "bella_us_f": 0.6111,
+    "charlie_au_m": 0.5347,
+    "george_uk_m": 0.5,
+    "paul_fr_m": 0.5903,
+    "roger_us_m": 0.5417
+   }
+  },
+  {
+   "onset": 0.5,
+   "band": 3,
+   "surround": 0.5,
+   "tau_sus": 5.0,
+   "pass": 1,
+   "rest_share": 0.0195,
+   "saturated": 0,
+   "sus_share_speech": 0.2061,
+   "phrase_layer": [
+    14,
+    11
+   ],
+   "phrase_onset": [
+    14,
+    14
+   ],
+   "phrase_sustained": [
+    14,
+    11
+   ],
+   "rest_ok": true,
+   "phrase_ok": true,
+   "C": 0.001,
+   "stg": 0.5536,
+   "by_voice": {
+    "aanya_in_f": 0.5486,
+    "alice_uk_f": 0.5347,
+    "bella_us_f": 0.5833,
+    "charlie_au_m": 0.5347,
+    "george_uk_m": 0.5208,
+    "paul_fr_m": 0.6042,
+    "roger_us_m": 0.5486
+   }
+  },
+  {
+   "onset": 0.5,
+   "band": 3,
+   "surround": 0.5,
+   "tau_sus": 20.0,
+   "pass": 1,
+   "rest_share": 0.0194,
+   "saturated": 0,
+   "sus_share_speech": 0.2258,
+   "phrase_layer": [
+    14,
+    11
+   ],
+   "phrase_onset": [
+    14,
+    14
+   ],
+   "phrase_sustained": [
+    14,
+    11
+   ],
+   "rest_ok": true,
+   "phrase_ok": true,
+   "C": 0.1,
+   "stg": 0.5466,
+   "by_voice": {
+    "aanya_in_f": 0.5556,
+    "alice_uk_f": 0.5486,
+    "bella_us_f": 0.6528,
+    "charlie_au_m": 0.5069,
+    "george_uk_m": 0.5069,
+    "paul_fr_m": 0.5903,
+    "roger_us_m": 0.4653
+   }
+  },
+  {
+   "onset": 0.5,
+   "band": 3,
+   "surround": 0.5,
+   "tau_sus": 20.0,
+   "pass": 1,
+   "rest_share": 0.0194,
+   "saturated": 0,
+   "sus_share_speech": 0.2258,
+   "phrase_layer": [
+    14,
+    11
+   ],
+   "phrase_onset": [
+    14,
+    14
+   ],
+   "phrase_sustained": [
+    14,
+    11
+   ],
+   "rest_ok": true,
+   "phrase_ok": true,
+   "C": 0.003,
+   "stg": 0.5516,
+   "by_voice": {
+    "aanya_in_f": 0.5694,
+    "alice_uk_f": 0.5625,
+    "bella_us_f": 0.6181,
+    "charlie_au_m": 0.5486,
+    "george_uk_m": 0.4792,
+    "paul_fr_m": 0.6111,
+    "roger_us_m": 0.4722
+   }
+  },
+  {
+   "onset": 0.5,
+   "band": 3,
+   "surround": 0.5,
+   "tau_sus": 20.0,
+   "pass": 1,
+   "rest_share": 0.0194,
+   "saturated": 0,
+   "sus_share_speech": 0.2258,
+   "phrase_layer": [
+    14,
+    11
+   ],
+   "phrase_onset": [
+    14,
+    14
+   ],
+   "phrase_sustained": [
+    14,
+    11
+   ],
+   "rest_ok": true,
+   "phrase_ok": true,
+   "C": 0.001,
+   "stg": 0.5595,
+   "by_voice": {
+    "aanya_in_f": 0.5556,
+    "alice_uk_f": 0.5486,
+    "bella_us_f": 0.6111,
+    "charlie_au_m": 0.5764,
+    "george_uk_m": 0.5069,
+    "paul_fr_m": 0.6111,
+    "roger_us_m": 0.5069
+   }
+  },
+  {
+   "onset": 0.5,
+   "band": 1,
+   "surround": 0.5,
+   "tau_sus": 5.0,
+   "delays": 0,
+   "recur": 0.5,
+   "pass": 2,
+   "rest_share": 0.0104,
+   "saturated": 0,
+   "sus_share_speech": 0.3932,
+   "phrase_layer": [
+    14,
+    0
+   ],
+   "phrase_onset": [
+    14,
+    14
+   ],
+   "phrase_sustained": [
+    14,
+    0
+   ],
+   "rest_ok": true,
+   "phrase_ok": true,
+   "C": 0.1,
+   "stg": 0.505,
+   "by_voice": {
+    "aanya_in_f": 0.4931,
+    "alice_uk_f": 0.4792,
+    "bella_us_f": 0.4514,
+    "charlie_au_m": 0.4514,
+    "george_uk_m": 0.5625,
+    "paul_fr_m": 0.5833,
+    "roger_us_m": 0.5139
+   }
+  },
+  {
+   "onset": 0.5,
+   "band": 1,
+   "surround": 0.5,
+   "tau_sus": 5.0,
+   "delays": 0,
+   "recur": 0.5,
+   "pass": 2,
+   "rest_share": 0.0104,
+   "saturated": 0,
+   "sus_share_speech": 0.3932,
+   "phrase_layer": [
+    14,
+    0
+   ],
+   "phrase_onset": [
+    14,
+    14
+   ],
+   "phrase_sustained": [
+    14,
+    0
+   ],
+   "rest_ok": true,
+   "phrase_ok": true,
+   "C": 0.003,
+   "stg": 0.5188,
+   "by_voice": {
+    "aanya_in_f": 0.5347,
+    "alice_uk_f": 0.4931,
+    "bella_us_f": 0.5069,
+    "charlie_au_m": 0.4722,
+    "george_uk_m": 0.5417,
+    "paul_fr_m": 0.5694,
+    "roger_us_m": 0.5139
+   }
+  },
+  {
+   "onset": 0.5,
+   "band": 1,
+   "surround": 0.5,
+   "tau_sus": 5.0,
+   "delays": 0,
+   "recur": 0.5,
+   "pass": 2,
+   "rest_share": 0.0104,
+   "saturated": 0,
+   "sus_share_speech": 0.3932,
+   "phrase_layer": [
+    14,
+    0
+   ],
+   "phrase_onset": [
+    14,
+    14
+   ],
+   "phrase_sustained": [
+    14,
+    0
+   ],
+   "rest_ok": true,
+   "phrase_ok": true,
+   "C": 0.001,
+   "stg": 0.5179,
+   "by_voice": {
+    "aanya_in_f": 0.5556,
+    "alice_uk_f": 0.5,
+    "bella_us_f": 0.4792,
+    "charlie_au_m": 0.4722,
+    "george_uk_m": 0.5347,
+    "paul_fr_m": 0.5694,
+    "roger_us_m": 0.5139
+   }
+  },
+  {
+   "onset": 0.5,
+   "band": 1,
+   "surround": 0.5,
+   "tau_sus": 5.0,
+   "delays": 0,
+   "recur": 1.0,
+   "pass": 2,
+   "rest_share": 0.0098,
+   "saturated": 0,
+   "sus_share_speech": 0.4524,
+   "phrase_layer": [
+    14,
+    0
+   ],
+   "phrase_onset": [
+    14,
+    14
+   ],
+   "phrase_sustained": [
+    14,
+    0
+   ],
+   "rest_ok": false,
+   "phrase_ok": true,
+   "C": 0.1,
+   "stg": 0.4752,
+   "by_voice": {
+    "aanya_in_f": 0.5069,
+    "alice_uk_f": 0.4722,
+    "bella_us_f": 0.5139,
+    "charlie_au_m": 0.4306,
+    "george_uk_m": 0.4931,
+    "paul_fr_m": 0.4583,
+    "roger_us_m": 0.4514
+   }
+  },
+  {
+   "onset": 0.5,
+   "band": 1,
+   "surround": 0.5,
+   "tau_sus": 5.0,
+   "delays": 0,
+   "recur": 1.0,
+   "pass": 2,
+   "rest_share": 0.0098,
+   "saturated": 0,
+   "sus_share_speech": 0.4524,
+   "phrase_layer": [
+    14,
+    0
+   ],
+   "phrase_onset": [
+    14,
+    14
+   ],
+   "phrase_sustained": [
+    14,
+    0
+   ],
+   "rest_ok": false,
+   "phrase_ok": true,
+   "C": 0.003,
+   "stg": 0.4812,
+   "by_voice": {
+    "aanya_in_f": 0.5139,
+    "alice_uk_f": 0.4583,
+    "bella_us_f": 0.5,
+    "charlie_au_m": 0.4444,
+    "george_uk_m": 0.5,
+    "paul_fr_m": 0.4861,
+    "roger_us_m": 0.4653
+   }
+  },
+  {
+   "onset": 0.5,
+   "band": 1,
+   "surround": 0.5,
+   "tau_sus": 5.0,
+   "delays": 0,
+   "recur": 1.0,
+   "pass": 2,
+   "rest_share": 0.0098,
+   "saturated": 0,
+   "sus_share_speech": 0.4524,
+   "phrase_layer": [
+    14,
+    0
+   ],
+   "phrase_onset": [
+    14,
+    14
+   ],
+   "phrase_sustained": [
+    14,
+    0
+   ],
+   "rest_ok": false,
+   "phrase_ok": true,
+   "C": 0.001,
+   "stg": 0.4722,
+   "by_voice": {
+    "aanya_in_f": 0.5417,
+    "alice_uk_f": 0.4514,
+    "bella_us_f": 0.4861,
+    "charlie_au_m": 0.4028,
+    "george_uk_m": 0.4931,
+    "paul_fr_m": 0.4792,
+    "roger_us_m": 0.4514
+   }
+  },
+  {
+   "onset": 0.5,
+   "band": 1,
+   "surround": 0.5,
+   "tau_sus": 5.0,
+   "delays": 40,
+   "recur": 0.0,
+   "pass": 2,
+   "rest_share": 0.0197,
+   "saturated": 0,
+   "sus_share_speech": 0.2186,
+   "phrase_layer": [
+    14,
+    11
+   ],
+   "phrase_onset": [
+    14,
+    14
+   ],
+   "phrase_sustained": [
+    14,
+    11
+   ],
+   "rest_ok": true,
+   "phrase_ok": true,
+   "C": 0.1,
+   "stg": 0.5972,
+   "by_voice": {
+    "aanya_in_f": 0.5833,
+    "alice_uk_f": 0.5625,
+    "bella_us_f": 0.6528,
+    "charlie_au_m": 0.5972,
+    "george_uk_m": 0.5417,
+    "paul_fr_m": 0.6667,
+    "roger_us_m": 0.5764
+   }
+  },
+  {
+   "onset": 0.5,
+   "band": 1,
+   "surround": 0.5,
+   "tau_sus": 5.0,
+   "delays": 40,
+   "recur": 0.0,
+   "pass": 2,
+   "rest_share": 0.0197,
+   "saturated": 0,
+   "sus_share_speech": 0.2186,
+   "phrase_layer": [
+    14,
+    11
+   ],
+   "phrase_onset": [
+    14,
+    14
+   ],
+   "phrase_sustained": [
+    14,
+    11
+   ],
+   "rest_ok": true,
+   "phrase_ok": true,
+   "C": 0.003,
+   "stg": 0.5883,
+   "by_voice": {
+    "aanya_in_f": 0.5903,
+    "alice_uk_f": 0.5625,
+    "bella_us_f": 0.6319,
+    "charlie_au_m": 0.6042,
+    "george_uk_m": 0.5764,
+    "paul_fr_m": 0.625,
+    "roger_us_m": 0.5278
+   }
+  },
+  {
+   "onset": 0.5,
+   "band": 1,
+   "surround": 0.5,
+   "tau_sus": 5.0,
+   "delays": 40,
+   "recur": 0.0,
+   "pass": 2,
+   "rest_share": 0.0197,
+   "saturated": 0,
+   "sus_share_speech": 0.2186,
+   "phrase_layer": [
+    14,
+    11
+   ],
+   "phrase_onset": [
+    14,
+    14
+   ],
+   "phrase_sustained": [
+    14,
+    11
+   ],
+   "rest_ok": true,
+   "phrase_ok": true,
+   "C": 0.001,
+   "stg": 0.5764,
+   "by_voice": {
+    "aanya_in_f": 0.5625,
+    "alice_uk_f": 0.5694,
+    "bella_us_f": 0.625,
+    "charlie_au_m": 0.5833,
+    "george_uk_m": 0.5486,
+    "paul_fr_m": 0.625,
+    "roger_us_m": 0.5208
+   }
+  },
+  {
+   "onset": 0.5,
+   "band": 1,
+   "surround": 0.5,
+   "tau_sus": 5.0,
+   "delays": 40,
+   "recur": 0.5,
+   "pass": 2,
+   "rest_share": 0.01,
+   "saturated": 0,
+   "sus_share_speech": 0.4193,
+   "phrase_layer": [
+    14,
+    0
+   ],
+   "phrase_onset": [
+    14,
+    14
+   ],
+   "phrase_sustained": [
+    14,
+    0
+   ],
+   "rest_ok": true,
+   "phrase_ok": true,
+   "C": 0.1,
+   "stg": 0.4861,
+   "by_voice": {
+    "aanya_in_f": 0.4583,
+    "alice_uk_f": 0.5,
+    "bella_us_f": 0.4861,
+    "charlie_au_m": 0.4931,
+    "george_uk_m": 0.4444,
+    "paul_fr_m": 0.5764,
+    "roger_us_m": 0.4444
+   }
+  },
+  {
+   "onset": 0.5,
+   "band": 1,
+   "surround": 0.5,
+   "tau_sus": 5.0,
+   "delays": 40,
+   "recur": 0.5,
+   "pass": 2,
+   "rest_share": 0.01,
+   "saturated": 0,
+   "sus_share_speech": 0.4193,
+   "phrase_layer": [
+    14,
+    0
+   ],
+   "phrase_onset": [
+    14,
+    14
+   ],
+   "phrase_sustained": [
+    14,
+    0
+   ],
+   "rest_ok": true,
+   "phrase_ok": true,
+   "C": 0.003,
+   "stg": 0.4931,
+   "by_voice": {
+    "aanya_in_f": 0.4514,
+    "alice_uk_f": 0.5278,
+    "bella_us_f": 0.5,
+    "charlie_au_m": 0.5,
+    "george_uk_m": 0.4583,
+    "paul_fr_m": 0.5694,
+    "roger_us_m": 0.4444
+   }
+  },
+  {
+   "onset": 0.5,
+   "band": 1,
+   "surround": 0.5,
+   "tau_sus": 5.0,
+   "delays": 40,
+   "recur": 0.5,
+   "pass": 2,
+   "rest_share": 0.01,
+   "saturated": 0,
+   "sus_share_speech": 0.4193,
+   "phrase_layer": [
+    14,
+    0
+   ],
+   "phrase_onset": [
+    14,
+    14
+   ],
+   "phrase_sustained": [
+    14,
+    0
+   ],
+   "rest_ok": true,
+   "phrase_ok": true,
+   "C": 0.001,
+   "stg": 0.501,
+   "by_voice": {
+    "aanya_in_f": 0.4722,
+    "alice_uk_f": 0.5417,
+    "bella_us_f": 0.5069,
+    "charlie_au_m": 0.4792,
+    "george_uk_m": 0.5,
+    "paul_fr_m": 0.5486,
+    "roger_us_m": 0.4583
+   }
+  },
+  {
+   "onset": 0.5,
+   "band": 1,
+   "surround": 0.5,
+   "tau_sus": 5.0,
+   "delays": 40,
+   "recur": 1.0,
+   "pass": 2,
+   "rest_share": 0.0843,
+   "saturated": 0,
+   "sus_share_speech": 0.4712,
+   "phrase_layer": [
+    14,
+    0
+   ],
+   "phrase_onset": [
+    14,
+    14
+   ],
+   "phrase_sustained": [
+    14,
+    0
+   ],
+   "rest_ok": false,
+   "phrase_ok": true,
+   "C": 0.1,
+   "stg": 0.4613,
+   "by_voice": {
+    "aanya_in_f": 0.4653,
+    "alice_uk_f": 0.4792,
+    "bella_us_f": 0.4653,
+    "charlie_au_m": 0.4167,
+    "george_uk_m": 0.4444,
+    "paul_fr_m": 0.5278,
+    "roger_us_m": 0.4306
+   }
+  },
+  {
+   "onset": 0.5,
+   "band": 1,
+   "surround": 0.5,
+   "tau_sus": 5.0,
+   "delays": 40,
+   "recur": 1.0,
+   "pass": 2,
+   "rest_share": 0.0843,
+   "saturated": 0,
+   "sus_share_speech": 0.4712,
+   "phrase_layer": [
+    14,
+    0
+   ],
+   "phrase_onset": [
+    14,
+    14
+   ],
+   "phrase_sustained": [
+    14,
+    0
+   ],
+   "rest_ok": false,
+   "phrase_ok": true,
+   "C": 0.003,
+   "stg": 0.4821,
+   "by_voice": {
+    "aanya_in_f": 0.4514,
+    "alice_uk_f": 0.4792,
+    "bella_us_f": 0.5069,
+    "charlie_au_m": 0.4375,
+    "george_uk_m": 0.4861,
+    "paul_fr_m": 0.5625,
+    "roger_us_m": 0.4514
+   }
+  },
+  {
+   "onset": 0.5,
+   "band": 1,
+   "surround": 0.5,
+   "tau_sus": 5.0,
+   "delays": 40,
+   "recur": 1.0,
+   "pass": 2,
+   "rest_share": 0.0843,
+   "saturated": 0,
+   "sus_share_speech": 0.4712,
+   "phrase_layer": [
+    14,
+    0
+   ],
+   "phrase_onset": [
+    14,
+    14
+   ],
+   "phrase_sustained": [
+    14,
+    0
+   ],
+   "rest_ok": false,
+   "phrase_ok": true,
+   "C": 0.001,
+   "stg": 0.4772,
+   "by_voice": {
+    "aanya_in_f": 0.4653,
+    "alice_uk_f": 0.4722,
+    "bella_us_f": 0.4792,
+    "charlie_au_m": 0.4444,
+    "george_uk_m": 0.4653,
+    "paul_fr_m": 0.5417,
+    "roger_us_m": 0.4722
+   }
+  }
+ ]
+}

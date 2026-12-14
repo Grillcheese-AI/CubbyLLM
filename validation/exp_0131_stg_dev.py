@@ -79,7 +79,7 @@ def bursts_at(stg: np.ndarray, words: list[dict]) -> list[bool]:
 def phrase_diag(reads: list, a1_cal: np.ndarray) -> dict:
     out = {"pause_before_look_ms": []}
     for g in GRID:
-        sh = Sheet(**g)
+        sh = Sheet(**{**AS_RAN, **g})
         sh.calibrate_stg(a1_cal)
         name = "onset {onset} band {band} surround {surround} tau {tau_sus}".format(**g)
         for part, cut in (("layer", slice(None)), ("onset", slice(0, sh.n_on)), ("sustained", slice(sh.n_on, None))):
@@ -108,7 +108,7 @@ def main() -> None:
     store = pathlib.Path(a.store)
     man = json.loads((store / "manifest_elevenlabs.json").read_text(encoding="utf-8"))
     fx = json.loads((store / "pangram_phones.json").read_text(encoding="utf-8"))
-    base = Sheet()
+    base = Sheet(onset=1.0)                              # A1 alone is used: the same whatever the STG
     sil = np.zeros(2 * M.FS)
     base.calibrate(Nu.nucleus(Cochlea()(sil)))
     a1_of = lambda nuc: _neurons(base.a1_currents(base.drive(nuc)) + np.float32(base.a1_offset)).astype(np.uint8)
@@ -134,8 +134,11 @@ def main() -> None:
     print(json.dumps({k: v for k, v in log.items() if k != "grid"}), flush=True)
 
 
+AS_RAN = {"delays": 0, "recur": 0.0}                    # the defaults when the round ran (the pick is the default now)
+
+
 def simulate(g: dict, reads: list, a1_cal, a1_rest):
-    sh = Sheet(**g)
+    sh = Sheet(**{**AS_RAN, **g})
     sh.calibrate_stg(a1_cal)
     rest = sh.stg_layer(a1_rest)
     return sh, rest, [sh.stg_layer(a1).astype(np.uint8) for a1, _, _ in reads]
