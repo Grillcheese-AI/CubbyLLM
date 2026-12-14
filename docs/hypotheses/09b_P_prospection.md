@@ -245,4 +245,4 @@ on months they never saw. Source: Nick, 2026-12-11 (the router, aware of Cubby's
 to another that may cascade, for good or for bad; it learns the links from its inputs, the web among them); 0026's
 scoring. Validate: order 0134, step 1, links mined and scored on data before 2024, read on 2024 and 2025 with no
 look-ahead. Pass: pooled Brier skill against base rates of at least 0.05, per B kind with at least 20 firings. Kill:
-pooled Brier skill at or below 0; then no learned link acts. Status: **PROPOSED** (order 0134, step 1).
+pooled Brier skill at or below 0; then no learned link acts. Status: **FALSIFIED on 2024-2025** (0134 step 1, 2026-12-13: kill hit, pooled Brier skill -0.0266 over 16,721 links and 1,484,450 scored firings; the links were mostly news bursts, and GDELT's coverage halved over the decade). Next (Nick, 2026-12-14, "Fresh test on 2026 news"): the fixes written first, then one read on 2026, which no run has seen.

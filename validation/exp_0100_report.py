@@ -5,7 +5,8 @@ Reads ``validation/logs/_exp_0100_<set>_<label>[_authors].rows.jsonl`` (``exp_01
 
 Judging (``exp_0100_stats``): a pair is right when the keyed sentence's summed log p is strictly the higher; XNLI
 by the highest sum (the harness's ``acc``); the book by the sum and by the sum over the option's bytes; QFrBLiMP's
-``authors`` rows by the mean per token; bits a byte = total -log2 p over total bytes. Intervals: 2,000 bootstrap
+``authors`` rows by the mean per token; bits a byte = total -log2 p over total bytes (beside it, a check and not the
+gate: over the pieces the contamination scan found nothing of). Intervals: 2,000 bootstrap
 draws (seed 100) over items (Wikipedia: over articles), percentile 95%. "Level" = overlapping intervals.
 
 H-E24, English, at equal tokens (the order's Acceptance): the gate, the base at least level with Pythia-410M step
@@ -57,13 +58,16 @@ def rows_of(set_name: str, label: str, authors: bool = False) -> tuple[dict, lis
 
 
 def score(set_name: str, label: str) -> dict | None:
-    from exp_0100_stats import accuracy, bits_a_byte
+    from exp_0100_stats import accuracy, bits_a_byte, overlap_ids
     got = rows_of(set_name, label)
     if got is None:
         return None
     head, rows = got
     if set_name.startswith("wiki_"):
         out = bits_a_byte(rows)
+        seen = overlap_ids(set_name)       # beside the pre-registered read: the pieces the scan found nothing of
+        if seen is not None:
+            out["no_overlap"] = bits_a_byte([r for r in rows if str(r["id"]) not in seen])
     elif set_name == "book":
         out = accuracy(rows, "sum") | {"by_bytes": accuracy(rows, "byte")}
     else:
@@ -100,6 +104,10 @@ def he24(table: dict) -> dict:
         out[m] = {"base": b["value"], "step3000": p3["value"], "step4000": p4["value"], "gate_met": gate,
                   "below_step3000_apart": below3, "first_step_at_least_base": first,
                   "factor": round(first * PYTHIA_STEP_TOKENS / BASE_TOKENS, 3) if first else None}
+        if "no_overlap" in b and "no_overlap" in p3 and "no_overlap" in p4:     # a check, not the gate
+            b2, p32, p42 = b["no_overlap"], p3["no_overlap"], p4["no_overlap"]
+            out[m]["no_overlap"] = {"base": b2["value"], "step3000": p32["value"], "step4000": p42["value"],
+                                    "gate_met": level(b2, p42) or better(b2, p42), "below_step3000_apart": better(p32, b2)}
     both = [out[m].get("gate_met") for m in out]
     kill = [out[m].get("below_step3000_apart") for m in out]
     out["read"] = ("gate met on both" if all(both) else "killed: below step 3,000 on both, intervals apart"

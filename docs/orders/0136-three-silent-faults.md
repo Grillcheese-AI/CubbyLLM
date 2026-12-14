@@ -1,5 +1,5 @@
 # 0136 — Three silent faults: a failed label batch, a self-statement spoken, and the hedge on it
-status: review (Code A)
+status: done (Cowork's review, 2026-12-14: 0 wrong added on 3,200; Constantine keeps 73 of 74 with a planted failure; a missing cold folder stops a run; the hedge's cause found and fixed)
 written: 2026-12-12 by Cowork, on Code A's findings in 0101 · approved: 2026-12-12 by Nick ("Yes, one order") · hypothesis: none (fixes)
 
 ## Why
