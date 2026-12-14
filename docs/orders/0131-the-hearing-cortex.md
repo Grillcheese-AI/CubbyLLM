@@ -1,5 +1,5 @@
 # 0131 — Cubby's hearing cortex: a cochlea, the brainstem's cells and a cortex sheet, tested on Nick's pangram; then hearing itself speak
-status: in progress, step 1's redo: the round run and frozen (Code B, 2026-12-14): the STG's pick reads 59.7% on the development material, every line met there; the development read again next, then Nick's readings once · the round restarted (Code B, 2026-12-14; Nick: "Restart; read on onset cells": the phrase line read on the onset population) · step 1's redo (Code B, 2026-12-12; Nick: "Redo with the redesign"): the development read meets every line but the decoding; the decoding protocol reworked on the development material (Nick, 2026-12-12) and frozen: the manner reaches 50% through A1, the STG reads 44.8%; Nick's readings not read; the STG reworked on the development material (Nick, 2026-12-12: "rework the stg"), its grid and pick written before any run · step 1 read (Code B, 2026-12-11): kill reached on three lines, the read stands · approved (Nick, 2026-12-10: the test sentence; "Both arms" for the front end; "Both" for the audio; his two notes on the auditory pathway and on hearing against speaking); taker: Code B after 0130 step 3 (before 0129 unless Nick says otherwise); the audio by Cowork
+status: in progress, step 1's redo: the round run and frozen (Code B, 2026-12-14): the STG's pick reads 59.7% on the development material; the development read again, frozen: every line met (STG 59.9%); Nick's readings next, once, when they land · the round restarted (Code B, 2026-12-14; Nick: "Restart; read on onset cells": the phrase line read on the onset population) · step 1's redo (Code B, 2026-12-12; Nick: "Redo with the redesign"): the development read meets every line but the decoding; the decoding protocol reworked on the development material (Nick, 2026-12-12) and frozen: the manner reaches 50% through A1, the STG reads 44.8%; Nick's readings not read; the STG reworked on the development material (Nick, 2026-12-12: "rework the stg"), its grid and pick written before any run · step 1 read (Code B, 2026-12-11): kill reached on three lines, the read stands · approved (Nick, 2026-12-10: the test sentence; "Both arms" for the front end; "Both" for the audio; his two notes on the auditory pathway and on hearing against speaking); taker: Code B after 0130 step 3 (before 0129 unless Nick says otherwise); the audio by Cowork
 written: 2026-12-10 by Cowork · approved: 2026-12-10 by Nick · hypothesis: H-S18 (step 1), H-S19 (step 2), new · follows: 0097 (the ear as sound, planned), 0098 (timed words), 0110 and 0114 (the SNN on the card)
 
 ## Why
@@ -387,3 +387,14 @@ On ElevenLabs' 14 readings (7 voices, development material). Nick's readings are
      grid's pick (`exp_0131_decode_dev.FROZEN`), and the read (`exp_0131_hearing.py --redo`) reads the phrase line
      on the onset cells, the layer's beside it. The earlier scripts name their sheet as they ran (`onset=1.0`; the
      round's first pass without delays). Next: the development read again, then Nick's readings once, when they land.
+- **The development read again, frozen** ([log](../../validation/logs/hearing_0131_redo_dev_2026-12-14.json); the 14
+  readings, CPU, 129 s of simulation): **every line met.**
+  - at rest 1.94% and 1.97% (A1, STG), none saturated; deterministic;
+  - onsets 87.3% (358 of 410); steady vowels at most 2.8 a second a cell;
+  - locking against the nearest harmonic 0.34 to 0.38 under 2 kHz, at most 0.065 over 4 kHz;
+  - the phrase line on the onset cells: "That" 14 of 14, "Look" 14 of 14 (the layer 14 and 11);
+  - **decoding: STG 59.9%** (A1 54.1%, the filterbank 53.7%; the majority class 38.9%).
+  - **Still true:** the onset cells burst at 90.5% to 100% of the other words too, so the phrase line passes but does
+    not tell a phrase's start from a word's (as in step 1 and the first redo).
+  - **Next:** Nick's readings, read once with everything as frozen here (fitted on the 7 ElevenLabs voices, tested on
+    his). They have not landed yet (Cowork has reminded him).
