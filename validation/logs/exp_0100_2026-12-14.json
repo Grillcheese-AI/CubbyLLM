@@ -1,0 +1,3652 @@
+{
+ "order": "0100",
+ "date": "2026-12-14",
+ "models": {
+  "base": {
+   "name": "Cubby base (base450m_cont)",
+   "tokens": 7570000000.0,
+   "fr_tokens": 580000000.0,
+   "params": 576000000,
+   "source": "H-E5 (tokens); 0100 step 0 (French 7.7%); 0095 (parameters)"
+  },
+  "pythia410m_step1000": {
+   "name": "Pythia-410M step 1,000",
+   "tokens": 2097152000,
+   "source": "the Pile; 2,097,152 tokens a step (the Pythia paper)"
+  },
+  "pythia410m_step2000": {
+   "name": "Pythia-410M step 2,000",
+   "tokens": 4194304000,
+   "source": "the Pile; 2,097,152 tokens a step (the Pythia paper)"
+  },
+  "pythia410m_step3000": {
+   "name": "Pythia-410M step 3,000",
+   "tokens": 6291456000,
+   "source": "the Pile; 2,097,152 tokens a step (the Pythia paper)"
+  },
+  "pythia410m_step4000": {
+   "name": "Pythia-410M step 4,000",
+   "tokens": 8388608000,
+   "source": "the Pile; 2,097,152 tokens a step (the Pythia paper)"
+  },
+  "pythia410m_step8000": {
+   "name": "Pythia-410M step 8,000",
+   "tokens": 16777216000,
+   "source": "the Pile; 2,097,152 tokens a step (the Pythia paper)"
+  },
+  "pythia410m_step16000": {
+   "name": "Pythia-410M step 16,000",
+   "tokens": 33554432000,
+   "source": "the Pile; 2,097,152 tokens a step (the Pythia paper)"
+  },
+  "pythia410m_step32000": {
+   "name": "Pythia-410M step 32,000",
+   "tokens": 67108864000,
+   "source": "the Pile; 2,097,152 tokens a step (the Pythia paper)"
+  },
+  "pythia410m_step64000": {
+   "name": "Pythia-410M step 64,000",
+   "tokens": 134217728000,
+   "source": "the Pile; 2,097,152 tokens a step (the Pythia paper)"
+  },
+  "pythia410m_step143000": {
+   "name": "Pythia-410M step 143,000",
+   "tokens": 299892736000,
+   "source": "the Pile; 2,097,152 tokens a step (the Pythia paper)"
+  },
+  "smollm2_360m": {
+   "name": "SmolLM2-360M",
+   "tokens": 4000000000000.0,
+   "source": "its card: 4T"
+  },
+  "qwen25_05b": {
+   "name": "Qwen2.5-0.5B",
+   "tokens": 18000000000000.0,
+   "source": "the Qwen2.5 report (arXiv 2412.15115): 18T; the card gives none"
+  }
+ },
+ "table": {
+  "base": {
+   "blimp": {
+    "n": 67000,
+    "value": 0.80279,
+    "ci95": [
+     0.79988,
+     0.80558
+    ],
+    "how": "sum",
+    "chance": 0.5,
+    "by_field": {
+     "morphology": {
+      "n": 18000,
+      "value": 0.9166
+     },
+     "semantics": {
+      "n": 9000,
+      "value": 0.7541
+     },
+     "syntax": {
+      "n": 26000,
+      "value": 0.7641
+     },
+     "syntax/semantics": {
+      "n": 1000,
+      "value": 0.935
+     },
+     "syntax_semantics": {
+      "n": 13000,
+      "value": 0.7462
+     }
+    },
+    "authors_way": {
+     "n": 67000,
+     "value": 0.78636,
+     "ci95": [
+      0.78321,
+      0.7893
+     ],
+     "how": "token",
+     "chance": 0.5,
+     "by_field": {
+      "morphology": {
+       "n": 18000,
+       "value": 0.9045
+      },
+      "semantics": {
+       "n": 9000,
+       "value": 0.735
+      },
+      "syntax": {
+       "n": 26000,
+       "value": 0.7387
+      },
+      "syntax/semantics": {
+       "n": 1000,
+       "value": 0.926
+      },
+      "syntax_semantics": {
+       "n": 13000,
+       "value": 0.743
+      }
+     }
+    },
+    "seconds": 1106.1,
+    "device": "AMD Radeon RX 6750 XT",
+    "parameters": null
+   },
+   "wiki_en": {
+    "n_articles": 500,
+    "n_pieces": 1111,
+    "bytes": 1560315,
+    "value": 0.98861,
+    "ci95": [
+     0.97036,
+     1.00788
+    ],
+    "no_overlap": {
+     "n_articles": 391,
+     "n_pieces": 881,
+     "bytes": 1252765,
+     "value": 1.00073,
+     "ci95": [
+      0.98049,
+      1.02336
+     ]
+    },
+    "seconds": 250.0,
+    "device": "AMD Radeon RX 6750 XT",
+    "parameters": null
+   },
+   "wiki_fr": {
+    "n_articles": 500,
+    "n_pieces": 1306,
+    "bytes": 1929069,
+    "value": 1.03589,
+    "ci95": [
+     1.01696,
+     1.05601
+    ],
+    "no_overlap": {
+     "n_articles": 346,
+     "n_pieces": 911,
+     "bytes": 1348251,
+     "value": 1.05349,
+     "ci95": [
+      1.02906,
+      1.07907
+     ]
+    },
+    "seconds": 361.4,
+    "device": "AMD Radeon RX 6750 XT",
+    "parameters": null
+   },
+   "qfrblimp": {
+    "n": 1761,
+    "value": 0.79841,
+    "ci95": [
+     0.7791,
+     0.81715
+    ],
+    "how": "sum",
+    "chance": 0.5,
+    "by_field": {
+     "anglicism": {
+      "n": 267,
+      "value": 0.7566
+     },
+     "morphology": {
+      "n": 716,
+      "value": 0.7723
+     },
+     "semantic": {
+      "n": 398,
+      "value": 0.8568
+     },
+     "syntax": {
+      "n": 380,
+      "value": 0.8158
+     }
+    },
+    "humans_mean": 0.85951,
+    "seconds": 146.6,
+    "device": "AMD Radeon RX 6750 XT",
+    "parameters": null
+   },
+   "multiblimp_fr": {
+    "n": 2548,
+    "value": 0.94741,
+    "ci95": [
+     0.93799,
+     0.95565
+    ],
+    "how": "sum",
+    "chance": 0.5,
+    "by_field": {
+     "1->2": {
+      "n": 219,
+      "value": 0.9863
+     },
+     "1->3": {
+      "n": 245,
+      "value": 0.9184
+     },
+     "2->1": {
+      "n": 152,
+      "value": 0.9276
+     },
+     "2->3": {
+      "n": 153,
+      "value": 0.8889
+     },
+     "3->1": {
+      "n": 400,
+      "value": 0.995
+     },
+     "3->2": {
+      "n": 400,
+      "value": 0.995
+     },
+     "FEM->MASC": {
+      "n": 1,
+      "value": 1.0
+     },
+     "MASC->FEM": {
+      "n": 129,
+      "value": 0.9845
+     },
+     "PL->SG": {
+      "n": 313,
+      "value": 0.8243
+     },
+     "SG->PL": {
+      "n": 536,
+      "value": 0.959
+     }
+    },
+    "seconds": 302.7,
+    "device": "AMD Radeon RX 6750 XT",
+    "parameters": null
+   },
+   "xnli_en": {
+    "n": 5010,
+    "value": 0.48543,
+    "ci95": [
+     0.47126,
+     0.49981
+    ],
+    "how": "argmax",
+    "chance": 0.3333333333333333,
+    "by_field": {
+     "contradiction": {
+      "n": 1670,
+      "value": 0.7269
+     },
+     "entailment": {
+      "n": 1670,
+      "value": 0.5617
+     },
+     "neutral": {
+      "n": 1670,
+      "value": 0.1677
+     }
+    },
+    "seconds": 359.4,
+    "device": "AMD Radeon RX 6750 XT",
+    "parameters": null
+   },
+   "xnli_fr": {
+    "n": 5010,
+    "value": 0.39621,
+    "ci95": [
+     0.38263,
+     0.40958
+    ],
+    "how": "argmax",
+    "chance": 0.3333333333333333,
+    "by_field": {
+     "contradiction": {
+      "n": 1670,
+      "value": 0.6922
+     },
+     "entailment": {
+      "n": 1670,
+      "value": 0.4707
+     },
+     "neutral": {
+      "n": 1670,
+      "value": 0.0257
+     }
+    },
+    "seconds": 442.8,
+    "device": "AMD Radeon RX 6750 XT",
+    "parameters": null
+   },
+   "book": {
+    "n": 806,
+    "value": 0.87097,
+    "ci95": [
+     0.84615,
+     0.8933
+    ],
+    "how": "sum",
+    "chance": 0.5,
+    "by_bytes": {
+     "n": 806,
+     "value": 0.85484,
+     "ci95": [
+      0.83002,
+      0.87841
+     ],
+     "how": "byte",
+     "chance": 0.5
+    },
+    "seconds": 31.7,
+    "device": "AMD Radeon RX 6750 XT",
+    "parameters": null
+   }
+  },
+  "pythia410m_step1000": {
+   "blimp": {
+    "n": 67000,
+    "value": 0.64458,
+    "ci95": [
+     0.64109,
+     0.64825
+    ],
+    "how": "sum",
+    "chance": 0.5,
+    "by_field": {
+     "morphology": {
+      "n": 18000,
+      "value": 0.7564
+     },
+     "semantics": {
+      "n": 9000,
+      "value": 0.5254
+     },
+     "syntax": {
+      "n": 26000,
+      "value": 0.6065
+     },
+     "syntax/semantics": {
+      "n": 1000,
+      "value": 0.788
+     },
+     "syntax_semantics": {
+      "n": 13000,
+      "value": 0.6373
+     }
+    },
+    "seconds": 3390.6,
+    "device": "cpu (torch)",
+    "parameters": 405334016
+   },
+   "wiki_en": {
+    "n_articles": 500,
+    "n_pieces": 1111,
+    "bytes": 1560315,
+    "value": 1.53622,
+    "ci95": [
+     1.50938,
+     1.56205
+    ],
+    "no_overlap": {
+     "n_articles": 391,
+     "n_pieces": 881,
+     "bytes": 1252765,
+     "value": 1.52901,
+     "ci95": [
+      1.50019,
+      1.55793
+     ]
+    },
+    "seconds": 923.0,
+    "device": "cpu (torch)",
+    "parameters": 405334016
+   },
+   "wiki_fr": {
+    "n_articles": 500,
+    "n_pieces": 1306,
+    "bytes": 1929069,
+    "value": 2.13168,
+    "ci95": [
+     2.11001,
+     2.1543
+    ],
+    "no_overlap": {
+     "n_articles": 346,
+     "n_pieces": 911,
+     "bytes": 1348251,
+     "value": 2.11147,
+     "ci95": [
+      2.08483,
+      2.13938
+     ]
+    },
+    "seconds": 1353.2,
+    "device": "cpu (torch)",
+    "parameters": 405334016
+   },
+   "qfrblimp": {
+    "n": 1761,
+    "value": 0.49801,
+    "ci95": [
+     0.47359,
+     0.52129
+    ],
+    "how": "sum",
+    "chance": 0.5,
+    "by_field": {
+     "anglicism": {
+      "n": 267,
+      "value": 0.5019
+     },
+     "morphology": {
+      "n": 716,
+      "value": 0.5084
+     },
+     "semantic": {
+      "n": 398,
+      "value": 0.4849
+     },
+     "syntax": {
+      "n": 380,
+      "value": 0.4895
+     }
+    },
+    "humans_mean": 0.85951,
+    "seconds": 207.5,
+    "device": "cpu (torch)",
+    "parameters": 405334016
+   },
+   "multiblimp_fr": {
+    "n": 2548,
+    "value": 0.69192,
+    "ci95": [
+     0.67347,
+     0.71036
+    ],
+    "how": "sum",
+    "chance": 0.5,
+    "by_field": {
+     "1->2": {
+      "n": 219,
+      "value": 0.8356
+     },
+     "1->3": {
+      "n": 245,
+      "value": 0.3837
+     },
+     "2->1": {
+      "n": 152,
+      "value": 0.4671
+     },
+     "2->3": {
+      "n": 153,
+      "value": 0.268
+     },
+     "3->1": {
+      "n": 400,
+      "value": 0.9225
+     },
+     "3->2": {
+      "n": 400,
+      "value": 0.925
+     },
+     "FEM->MASC": {
+      "n": 1,
+      "value": 1.0
+     },
+     "MASC->FEM": {
+      "n": 129,
+      "value": 0.7442
+     },
+     "PL->SG": {
+      "n": 313,
+      "value": 0.2843
+     },
+     "SG->PL": {
+      "n": 536,
+      "value": 0.8377
+     }
+    },
+    "seconds": 411.0,
+    "device": "cpu (torch)",
+    "parameters": 405334016
+   },
+   "xnli_en": {
+    "n": 5010,
+    "value": 0.34132,
+    "ci95": [
+     0.32834,
+     0.35509
+    ],
+    "how": "argmax",
+    "chance": 0.3333333333333333,
+    "by_field": {
+     "contradiction": {
+      "n": 1670,
+      "value": 0.3533
+     },
+     "entailment": {
+      "n": 1670,
+      "value": 0.4802
+     },
+     "neutral": {
+      "n": 1670,
+      "value": 0.1904
+     }
+    },
+    "seconds": 1351.4,
+    "device": "cpu (torch)",
+    "parameters": 405334016
+   },
+   "xnli_fr": {
+    "n": 5010,
+    "value": 0.34032,
+    "ci95": [
+     0.32754,
+     0.35329
+    ],
+    "how": "argmax",
+    "chance": 0.3333333333333333,
+    "by_field": {
+     "contradiction": {
+      "n": 1670,
+      "value": 0.8521
+     },
+     "entailment": {
+      "n": 1670,
+      "value": 0.118
+     },
+     "neutral": {
+      "n": 1670,
+      "value": 0.0509
+     }
+    },
+    "seconds": 2127.1,
+    "device": "cpu (torch)",
+    "parameters": 405334016
+   },
+   "book": {
+    "n": 806,
+    "value": 0.63151,
+    "ci95": [
+     0.59801,
+     0.66377
+    ],
+    "how": "sum",
+    "chance": 0.5,
+    "by_bytes": {
+     "n": 806,
+     "value": 0.59181,
+     "ci95": [
+      0.55704,
+      0.62655
+     ],
+     "how": "byte",
+     "chance": 0.5
+    },
+    "seconds": 123.8,
+    "device": "cpu (torch)",
+    "parameters": 405334016
+   }
+  },
+  "pythia410m_step2000": {
+   "blimp": {
+    "n": 67000,
+    "value": 0.74194,
+    "ci95": [
+     0.73875,
+     0.74516
+    ],
+    "how": "sum",
+    "chance": 0.5,
+    "by_field": {
+     "morphology": {
+      "n": 18000,
+      "value": 0.8997
+     },
+     "semantics": {
+      "n": 9000,
+      "value": 0.6584
+     },
+     "syntax": {
+      "n": 26000,
+      "value": 0.6844
+     },
+     "syntax/semantics": {
+      "n": 1000,
+      "value": 0.902
+     },
+     "syntax_semantics": {
+      "n": 13000,
+      "value": 0.684
+     }
+    },
+    "seconds": 3514.1,
+    "device": "cpu (torch)",
+    "parameters": 405334016
+   },
+   "wiki_en": {
+    "n_articles": 500,
+    "n_pieces": 1111,
+    "bytes": 1560315,
+    "value": 1.24459,
+    "ci95": [
+     1.22031,
+     1.2668
+    ],
+    "no_overlap": {
+     "n_articles": 391,
+     "n_pieces": 881,
+     "bytes": 1252765,
+     "value": 1.24571,
+     "ci95": [
+      1.22029,
+      1.27134
+     ]
+    },
+    "seconds": 811.5,
+    "device": "cpu (torch)",
+    "parameters": 405334016
+   },
+   "wiki_fr": {
+    "n_articles": 500,
+    "n_pieces": 1306,
+    "bytes": 1929069,
+    "value": 1.71031,
+    "ci95": [
+     1.69046,
+     1.73121
+    ],
+    "no_overlap": {
+     "n_articles": 346,
+     "n_pieces": 911,
+     "bytes": 1348251,
+     "value": 1.69483,
+     "ci95": [
+      1.67073,
+      1.72114
+     ]
+    },
+    "seconds": 1358.7,
+    "device": "cpu (torch)",
+    "parameters": 405334016
+   },
+   "qfrblimp": {
+    "n": 1761,
+    "value": 0.58887,
+    "ci95": [
+     0.56502,
+     0.61158
+    ],
+    "how": "sum",
+    "chance": 0.5,
+    "by_field": {
+     "anglicism": {
+      "n": 267,
+      "value": 0.5768
+     },
+     "morphology": {
+      "n": 716,
+      "value": 0.5894
+     },
+     "semantic": {
+      "n": 398,
+      "value": 0.6005
+     },
+     "syntax": {
+      "n": 380,
+      "value": 0.5842
+     }
+    },
+    "humans_mean": 0.85951,
+    "seconds": 207.8,
+    "device": "cpu (torch)",
+    "parameters": 405334016
+   },
+   "multiblimp_fr": {
+    "n": 2548,
+    "value": 0.80848,
+    "ci95": [
+     0.79317,
+     0.8234
+    ],
+    "how": "sum",
+    "chance": 0.5,
+    "by_field": {
+     "1->2": {
+      "n": 219,
+      "value": 0.8676
+     },
+     "1->3": {
+      "n": 245,
+      "value": 0.5143
+     },
+     "2->1": {
+      "n": 152,
+      "value": 0.7829
+     },
+     "2->3": {
+      "n": 153,
+      "value": 0.7778
+     },
+     "3->1": {
+      "n": 400,
+      "value": 0.9575
+     },
+     "3->2": {
+      "n": 400,
+      "value": 0.9525
+     },
+     "FEM->MASC": {
+      "n": 1,
+      "value": 0.0
+     },
+     "MASC->FEM": {
+      "n": 129,
+      "value": 0.876
+     },
+     "PL->SG": {
+      "n": 313,
+      "value": 0.4089
+     },
+     "SG->PL": {
+      "n": 536,
+      "value": 0.9347
+     }
+    },
+    "seconds": 412.7,
+    "device": "cpu (torch)",
+    "parameters": 405334016
+   },
+   "xnli_en": {
+    "n": 5010,
+    "value": 0.37445,
+    "ci95": [
+     0.36108,
+     0.38782
+    ],
+    "how": "argmax",
+    "chance": 0.3333333333333333,
+    "by_field": {
+     "contradiction": {
+      "n": 1670,
+      "value": 0.3024
+     },
+     "entailment": {
+      "n": 1670,
+      "value": 0.6263
+     },
+     "neutral": {
+      "n": 1670,
+      "value": 0.1946
+     }
+    },
+    "seconds": 1352.8,
+    "device": "cpu (torch)",
+    "parameters": 405334016
+   },
+   "xnli_fr": {
+    "n": 5010,
+    "value": 0.33832,
+    "ci95": [
+     0.32475,
+     0.3515
+    ],
+    "how": "argmax",
+    "chance": 0.3333333333333333,
+    "by_field": {
+     "contradiction": {
+      "n": 1670,
+      "value": 0.0707
+     },
+     "entailment": {
+      "n": 1670,
+      "value": 0.9443
+     },
+     "neutral": {
+      "n": 1670,
+      "value": 0.0
+     }
+    },
+    "seconds": 2132.5,
+    "device": "cpu (torch)",
+    "parameters": 405334016
+   },
+   "book": {
+    "n": 806,
+    "value": 0.78536,
+    "ci95": [
+     0.75682,
+     0.81393
+    ],
+    "how": "sum",
+    "chance": 0.5,
+    "by_bytes": {
+     "n": 806,
+     "value": 0.75806,
+     "ci95": [
+      0.72829,
+      0.78908
+     ],
+     "how": "byte",
+     "chance": 0.5
+    },
+    "seconds": 122.0,
+    "device": "cpu (torch)",
+    "parameters": 405334016
+   }
+  },
+  "pythia410m_step3000": {
+   "blimp": {
+    "n": 67000,
+    "value": 0.7756,
+    "ci95": [
+     0.77243,
+     0.77863
+    ],
+    "how": "sum",
+    "chance": 0.5,
+    "by_field": {
+     "morphology": {
+      "n": 18000,
+      "value": 0.9177
+     },
+     "semantics": {
+      "n": 9000,
+      "value": 0.6726
+     },
+     "syntax": {
+      "n": 26000,
+      "value": 0.7395
+     },
+     "syntax/semantics": {
+      "n": 1000,
+      "value": 0.955
+     },
+     "syntax_semantics": {
+      "n": 13000,
+      "value": 0.7086
+     }
+    },
+    "seconds": 3662.8,
+    "device": "cpu (torch)",
+    "parameters": 405334016
+   },
+   "wiki_en": {
+    "n_articles": 500,
+    "n_pieces": 1111,
+    "bytes": 1560315,
+    "value": 1.15789,
+    "ci95": [
+     1.13489,
+     1.17933
+    ],
+    "no_overlap": {
+     "n_articles": 391,
+     "n_pieces": 881,
+     "bytes": 1252765,
+     "value": 1.16161,
+     "ci95": [
+      1.13805,
+      1.18541
+     ]
+    },
+    "seconds": 838.0,
+    "device": "cpu (torch)",
+    "parameters": 405334016
+   },
+   "wiki_fr": {
+    "n_articles": 500,
+    "n_pieces": 1306,
+    "bytes": 1929069,
+    "value": 1.5809,
+    "ci95": [
+     1.56249,
+     1.60044
+    ],
+    "no_overlap": {
+     "n_articles": 346,
+     "n_pieces": 911,
+     "bytes": 1348251,
+     "value": 1.56824,
+     "ci95": [
+      1.54594,
+      1.59256
+     ]
+    },
+    "seconds": 1367.5,
+    "device": "cpu (torch)",
+    "parameters": 405334016
+   },
+   "qfrblimp": {
+    "n": 1761,
+    "value": 0.61613,
+    "ci95": [
+     0.59228,
+     0.63942
+    ],
+    "how": "sum",
+    "chance": 0.5,
+    "by_field": {
+     "anglicism": {
+      "n": 267,
+      "value": 0.6367
+     },
+     "morphology": {
+      "n": 716,
+      "value": 0.595
+     },
+     "semantic": {
+      "n": 398,
+      "value": 0.6382
+     },
+     "syntax": {
+      "n": 380,
+      "value": 0.6184
+     }
+    },
+    "humans_mean": 0.85951,
+    "seconds": 209.8,
+    "device": "cpu (torch)",
+    "parameters": 405334016
+   },
+   "multiblimp_fr": {
+    "n": 2548,
+    "value": 0.84458,
+    "ci95": [
+     0.83006,
+     0.85793
+    ],
+    "how": "sum",
+    "chance": 0.5,
+    "by_field": {
+     "1->2": {
+      "n": 219,
+      "value": 0.9315
+     },
+     "1->3": {
+      "n": 245,
+      "value": 0.649
+     },
+     "2->1": {
+      "n": 152,
+      "value": 0.7763
+     },
+     "2->3": {
+      "n": 153,
+      "value": 0.8235
+     },
+     "3->1": {
+      "n": 400,
+      "value": 0.97
+     },
+     "3->2": {
+      "n": 400,
+      "value": 0.955
+     },
+     "FEM->MASC": {
+      "n": 1,
+      "value": 1.0
+     },
+     "MASC->FEM": {
+      "n": 129,
+      "value": 0.907
+     },
+     "PL->SG": {
+      "n": 313,
+      "value": 0.5399
+     },
+     "SG->PL": {
+      "n": 536,
+      "value": 0.9104
+     }
+    },
+    "seconds": 416.9,
+    "device": "cpu (torch)",
+    "parameters": 405334016
+   },
+   "xnli_en": {
+    "n": 5010,
+    "value": 0.41297,
+    "ci95": [
+     0.3988,
+     0.42635
+    ],
+    "how": "argmax",
+    "chance": 0.3333333333333333,
+    "by_field": {
+     "contradiction": {
+      "n": 1670,
+      "value": 0.418
+     },
+     "entailment": {
+      "n": 1670,
+      "value": 0.576
+     },
+     "neutral": {
+      "n": 1670,
+      "value": 0.2449
+     }
+    },
+    "seconds": 1366.8,
+    "device": "cpu (torch)",
+    "parameters": 405334016
+   },
+   "xnli_fr": {
+    "n": 5010,
+    "value": 0.3481,
+    "ci95": [
+     0.33512,
+     0.36148
+    ],
+    "how": "argmax",
+    "chance": 0.3333333333333333,
+    "by_field": {
+     "contradiction": {
+      "n": 1670,
+      "value": 0.2491
+     },
+     "entailment": {
+      "n": 1670,
+      "value": 0.7731
+     },
+     "neutral": {
+      "n": 1670,
+      "value": 0.0222
+     }
+    },
+    "seconds": 2158.7,
+    "device": "cpu (torch)",
+    "parameters": 405334016
+   },
+   "book": {
+    "n": 806,
+    "value": 0.83747,
+    "ci95": [
+     0.81017,
+     0.86352
+    ],
+    "how": "sum",
+    "chance": 0.5,
+    "by_bytes": {
+     "n": 806,
+     "value": 0.80397,
+     "ci95": [
+      0.77543,
+      0.83251
+     ],
+     "how": "byte",
+     "chance": 0.5
+    },
+    "seconds": 124.3,
+    "device": "cpu (torch)",
+    "parameters": 405334016
+   }
+  },
+  "pythia410m_step4000": {
+   "blimp": {
+    "n": 67000,
+    "value": 0.79104,
+    "ci95": [
+     0.78816,
+     0.79402
+    ],
+    "how": "sum",
+    "chance": 0.5,
+    "by_field": {
+     "morphology": {
+      "n": 18000,
+      "value": 0.9159
+     },
+     "semantics": {
+      "n": 9000,
+      "value": 0.7072
+     },
+     "syntax": {
+      "n": 26000,
+      "value": 0.7542
+     },
+     "syntax/semantics": {
+      "n": 1000,
+      "value": 0.953
+     },
+     "syntax_semantics": {
+      "n": 13000,
+      "value": 0.7373
+     }
+    },
+    "authors_way": {
+     "n": 67000,
+     "value": 0.76958,
+     "ci95": [
+      0.76645,
+      0.77275
+     ],
+     "how": "token",
+     "chance": 0.5,
+     "by_field": {
+      "morphology": {
+       "n": 18000,
+       "value": 0.9046
+      },
+      "semantics": {
+       "n": 9000,
+       "value": 0.6859
+      },
+      "syntax": {
+       "n": 26000,
+       "value": 0.7263
+      },
+      "syntax/semantics": {
+       "n": 1000,
+       "value": 0.906
+      },
+      "syntax_semantics": {
+       "n": 13000,
+       "value": 0.7168
+      }
+     }
+    },
+    "seconds": 3237.1,
+    "device": "cpu (torch)",
+    "parameters": 405334016
+   },
+   "wiki_en": {
+    "n_articles": 500,
+    "n_pieces": 1111,
+    "bytes": 1560315,
+    "value": 1.11291,
+    "ci95": [
+     1.09093,
+     1.1331
+    ],
+    "no_overlap": {
+     "n_articles": 391,
+     "n_pieces": 881,
+     "bytes": 1252765,
+     "value": 1.1178,
+     "ci95": [
+      1.09582,
+      1.1401
+     ]
+    },
+    "seconds": 837.7,
+    "device": "cpu (torch)",
+    "parameters": 405334016
+   },
+   "wiki_fr": {
+    "n_articles": 500,
+    "n_pieces": 1306,
+    "bytes": 1929069,
+    "value": 1.51953,
+    "ci95": [
+     1.50157,
+     1.53878
+    ],
+    "no_overlap": {
+     "n_articles": 346,
+     "n_pieces": 911,
+     "bytes": 1348251,
+     "value": 1.50781,
+     "ci95": [
+      1.48619,
+      1.53167
+     ]
+    },
+    "seconds": 1375.3,
+    "device": "cpu (torch)",
+    "parameters": 405334016
+   },
+   "qfrblimp": {
+    "n": 1761,
+    "value": 0.67235,
+    "ci95": [
+     0.6485,
+     0.69506
+    ],
+    "how": "sum",
+    "chance": 0.5,
+    "by_field": {
+     "anglicism": {
+      "n": 267,
+      "value": 0.6367
+     },
+     "morphology": {
+      "n": 716,
+      "value": 0.6746
+     },
+     "semantic": {
+      "n": 398,
+      "value": 0.7111
+     },
+     "syntax": {
+      "n": 380,
+      "value": 0.6526
+     }
+    },
+    "humans_mean": 0.85951,
+    "seconds": 212.1,
+    "device": "cpu (torch)",
+    "parameters": 405334016
+   },
+   "multiblimp_fr": {
+    "n": 2548,
+    "value": 0.87206,
+    "ci95": [
+     0.85911,
+     0.88423
+    ],
+    "how": "sum",
+    "chance": 0.5,
+    "by_field": {
+     "1->2": {
+      "n": 219,
+      "value": 0.9589
+     },
+     "1->3": {
+      "n": 245,
+      "value": 0.7184
+     },
+     "2->1": {
+      "n": 152,
+      "value": 0.8421
+     },
+     "2->3": {
+      "n": 153,
+      "value": 0.8954
+     },
+     "3->1": {
+      "n": 400,
+      "value": 0.98
+     },
+     "3->2": {
+      "n": 400,
+      "value": 0.97
+     },
+     "FEM->MASC": {
+      "n": 1,
+      "value": 0.0
+     },
+     "MASC->FEM": {
+      "n": 129,
+      "value": 0.9612
+     },
+     "PL->SG": {
+      "n": 313,
+      "value": 0.6166
+     },
+     "SG->PL": {
+      "n": 536,
+      "value": 0.8843
+     }
+    },
+    "seconds": 416.5,
+    "device": "cpu (torch)",
+    "parameters": 405334016
+   },
+   "xnli_en": {
+    "n": 5010,
+    "value": 0.42375,
+    "ci95": [
+     0.40998,
+     0.43733
+    ],
+    "how": "argmax",
+    "chance": 0.3333333333333333,
+    "by_field": {
+     "contradiction": {
+      "n": 1670,
+      "value": 0.6305
+     },
+     "entailment": {
+      "n": 1670,
+      "value": 0.4479
+     },
+     "neutral": {
+      "n": 1670,
+      "value": 0.1928
+     }
+    },
+    "seconds": 1358.3,
+    "device": "cpu (torch)",
+    "parameters": 405334016
+   },
+   "xnli_fr": {
+    "n": 5010,
+    "value": 0.3495,
+    "ci95": [
+     0.33612,
+     0.36267
+    ],
+    "how": "argmax",
+    "chance": 0.3333333333333333,
+    "by_field": {
+     "contradiction": {
+      "n": 1670,
+      "value": 0.4491
+     },
+     "entailment": {
+      "n": 1670,
+      "value": 0.5832
+     },
+     "neutral": {
+      "n": 1670,
+      "value": 0.0162
+     }
+    },
+    "seconds": 2134.9,
+    "device": "cpu (torch)",
+    "parameters": 405334016
+   },
+   "book": {
+    "n": 806,
+    "value": 0.83995,
+    "ci95": [
+     0.81514,
+     0.866
+    ],
+    "how": "sum",
+    "chance": 0.5,
+    "by_bytes": {
+     "n": 806,
+     "value": 0.82258,
+     "ci95": [
+      0.79529,
+      0.84864
+     ],
+     "how": "byte",
+     "chance": 0.5
+    },
+    "seconds": 122.4,
+    "device": "cpu (torch)",
+    "parameters": 405334016
+   }
+  },
+  "pythia410m_step8000": {
+   "blimp": {
+    "n": 67000,
+    "value": 0.80955,
+    "ci95": [
+     0.8066,
+     0.81258
+    ],
+    "how": "sum",
+    "chance": 0.5,
+    "by_field": {
+     "morphology": {
+      "n": 18000,
+      "value": 0.9373
+     },
+     "semantics": {
+      "n": 9000,
+      "value": 0.7918
+     },
+     "syntax": {
+      "n": 26000,
+      "value": 0.7525
+     },
+     "syntax/semantics": {
+      "n": 1000,
+      "value": 0.93
+     },
+     "syntax_semantics": {
+      "n": 13000,
+      "value": 0.7499
+     }
+    },
+    "seconds": 3271.4,
+    "device": "cpu (torch)",
+    "parameters": 405334016
+   },
+   "wiki_en": {
+    "n_articles": 500,
+    "n_pieces": 1111,
+    "bytes": 1560315,
+    "value": 1.04145,
+    "ci95": [
+     1.02138,
+     1.06025
+    ],
+    "no_overlap": {
+     "n_articles": 391,
+     "n_pieces": 881,
+     "bytes": 1252765,
+     "value": 1.04917,
+     "ci95": [
+      1.02862,
+      1.06994
+     ]
+    },
+    "seconds": 820.0,
+    "device": "cpu (torch)",
+    "parameters": 405334016
+   },
+   "wiki_fr": {
+    "n_articles": 500,
+    "n_pieces": 1306,
+    "bytes": 1929069,
+    "value": 1.40072,
+    "ci95": [
+     1.38422,
+     1.4179
+    ],
+    "no_overlap": {
+     "n_articles": 346,
+     "n_pieces": 911,
+     "bytes": 1348251,
+     "value": 1.39248,
+     "ci95": [
+      1.37296,
+      1.41366
+     ]
+    },
+    "seconds": 1355.7,
+    "device": "cpu (torch)",
+    "parameters": 405334016
+   },
+   "qfrblimp": {
+    "n": 1761,
+    "value": 0.68711,
+    "ci95": [
+     0.66496,
+     0.70869
+    ],
+    "how": "sum",
+    "chance": 0.5,
+    "by_field": {
+     "anglicism": {
+      "n": 267,
+      "value": 0.6367
+     },
+     "morphology": {
+      "n": 716,
+      "value": 0.676
+     },
+     "semantic": {
+      "n": 398,
+      "value": 0.7312
+     },
+     "syntax": {
+      "n": 380,
+      "value": 0.6974
+     }
+    },
+    "humans_mean": 0.85951,
+    "seconds": 208.1,
+    "device": "cpu (torch)",
+    "parameters": 405334016
+   },
+   "multiblimp_fr": {
+    "n": 2548,
+    "value": 0.89717,
+    "ci95": [
+     0.88579,
+     0.90817
+    ],
+    "how": "sum",
+    "chance": 0.5,
+    "by_field": {
+     "1->2": {
+      "n": 219,
+      "value": 0.9269
+     },
+     "1->3": {
+      "n": 245,
+      "value": 0.8286
+     },
+     "2->1": {
+      "n": 152,
+      "value": 0.9342
+     },
+     "2->3": {
+      "n": 153,
+      "value": 0.9412
+     },
+     "3->1": {
+      "n": 400,
+      "value": 0.975
+     },
+     "3->2": {
+      "n": 400,
+      "value": 0.9675
+     },
+     "FEM->MASC": {
+      "n": 1,
+      "value": 1.0
+     },
+     "MASC->FEM": {
+      "n": 129,
+      "value": 0.907
+     },
+     "PL->SG": {
+      "n": 313,
+      "value": 0.6294
+     },
+     "SG->PL": {
+      "n": 536,
+      "value": 0.9366
+     }
+    },
+    "seconds": 413.2,
+    "device": "cpu (torch)",
+    "parameters": 405334016
+   },
+   "xnli_en": {
+    "n": 5010,
+    "value": 0.45489,
+    "ci95": [
+     0.44092,
+     0.46906
+    ],
+    "how": "argmax",
+    "chance": 0.3333333333333333,
+    "by_field": {
+     "contradiction": {
+      "n": 1670,
+      "value": 0.5407
+     },
+     "entailment": {
+      "n": 1670,
+      "value": 0.7353
+     },
+     "neutral": {
+      "n": 1670,
+      "value": 0.0886
+     }
+    },
+    "seconds": 1359.1,
+    "device": "cpu (torch)",
+    "parameters": 405334016
+   },
+   "xnli_fr": {
+    "n": 5010,
+    "value": 0.35529,
+    "ci95": [
+     0.34212,
+     0.36926
+    ],
+    "how": "argmax",
+    "chance": 0.3333333333333333,
+    "by_field": {
+     "contradiction": {
+      "n": 1670,
+      "value": 0.5006
+     },
+     "entailment": {
+      "n": 1670,
+      "value": 0.5611
+     },
+     "neutral": {
+      "n": 1670,
+      "value": 0.0042
+     }
+    },
+    "seconds": 2133.1,
+    "device": "cpu (torch)",
+    "parameters": 405334016
+   },
+   "book": {
+    "n": 806,
+    "value": 0.87717,
+    "ci95": [
+     0.8536,
+     0.90074
+    ],
+    "how": "sum",
+    "chance": 0.5,
+    "by_bytes": {
+     "n": 806,
+     "value": 0.86228,
+     "ci95": [
+      0.83747,
+      0.88586
+     ],
+     "how": "byte",
+     "chance": 0.5
+    },
+    "seconds": 121.8,
+    "device": "cpu (torch)",
+    "parameters": 405334016
+   }
+  },
+  "pythia410m_step16000": {
+   "blimp": {
+    "n": 67000,
+    "value": 0.82001,
+    "ci95": [
+     0.81706,
+     0.82285
+    ],
+    "how": "sum",
+    "chance": 0.5,
+    "by_field": {
+     "morphology": {
+      "n": 18000,
+      "value": 0.9353
+     },
+     "semantics": {
+      "n": 9000,
+      "value": 0.7736
+     },
+     "syntax": {
+      "n": 26000,
+      "value": 0.7688
+     },
+     "syntax/semantics": {
+      "n": 1000,
+      "value": 0.912
+     },
+     "syntax_semantics": {
+      "n": 13000,
+      "value": 0.7879
+     }
+    },
+    "seconds": 3404.3,
+    "device": "cpu (torch)",
+    "parameters": 405334016
+   },
+   "wiki_en": {
+    "n_articles": 500,
+    "n_pieces": 1111,
+    "bytes": 1560315,
+    "value": 0.99681,
+    "ci95": [
+     0.9773,
+     1.01458
+    ],
+    "no_overlap": {
+     "n_articles": 391,
+     "n_pieces": 881,
+     "bytes": 1252765,
+     "value": 1.00557,
+     "ci95": [
+      0.9857,
+      1.02575
+     ]
+    },
+    "seconds": 893.5,
+    "device": "cpu (torch)",
+    "parameters": 405334016
+   },
+   "wiki_fr": {
+    "n_articles": 500,
+    "n_pieces": 1306,
+    "bytes": 1929069,
+    "value": 1.31808,
+    "ci95": [
+     1.30192,
+     1.33478
+    ],
+    "no_overlap": {
+     "n_articles": 346,
+     "n_pieces": 911,
+     "bytes": 1348251,
+     "value": 1.31091,
+     "ci95": [
+      1.29192,
+      1.33166
+     ]
+    },
+    "seconds": 1357.5,
+    "device": "cpu (torch)",
+    "parameters": 405334016
+   },
+   "qfrblimp": {
+    "n": 1761,
+    "value": 0.70869,
+    "ci95": [
+     0.68825,
+     0.7297
+    ],
+    "how": "sum",
+    "chance": 0.5,
+    "by_field": {
+     "anglicism": {
+      "n": 267,
+      "value": 0.6704
+     },
+     "morphology": {
+      "n": 716,
+      "value": 0.6927
+     },
+     "semantic": {
+      "n": 398,
+      "value": 0.7362
+     },
+     "syntax": {
+      "n": 380,
+      "value": 0.7368
+     }
+    },
+    "humans_mean": 0.85951,
+    "seconds": 207.5,
+    "device": "cpu (torch)",
+    "parameters": 405334016
+   },
+   "multiblimp_fr": {
+    "n": 2548,
+    "value": 0.91248,
+    "ci95": [
+     0.9011,
+     0.92268
+    ],
+    "how": "sum",
+    "chance": 0.5,
+    "by_field": {
+     "1->2": {
+      "n": 219,
+      "value": 0.9543
+     },
+     "1->3": {
+      "n": 245,
+      "value": 0.8245
+     },
+     "2->1": {
+      "n": 152,
+      "value": 0.9408
+     },
+     "2->3": {
+      "n": 153,
+      "value": 0.9608
+     },
+     "3->1": {
+      "n": 400,
+      "value": 0.985
+     },
+     "3->2": {
+      "n": 400,
+      "value": 0.97
+     },
+     "FEM->MASC": {
+      "n": 1,
+      "value": 1.0
+     },
+     "MASC->FEM": {
+      "n": 129,
+      "value": 0.9535
+     },
+     "PL->SG": {
+      "n": 313,
+      "value": 0.7348
+     },
+     "SG->PL": {
+      "n": 536,
+      "value": 0.9104
+     }
+    },
+    "seconds": 414.8,
+    "device": "cpu (torch)",
+    "parameters": 405334016
+   },
+   "xnli_en": {
+    "n": 5010,
+    "value": 0.47285,
+    "ci95": [
+     0.45948,
+     0.48603
+    ],
+    "how": "argmax",
+    "chance": 0.3333333333333333,
+    "by_field": {
+     "contradiction": {
+      "n": 1670,
+      "value": 0.5719
+     },
+     "entailment": {
+      "n": 1670,
+      "value": 0.5874
+     },
+     "neutral": {
+      "n": 1670,
+      "value": 0.2593
+     }
+    },
+    "seconds": 1354.1,
+    "device": "cpu (torch)",
+    "parameters": 405334016
+   },
+   "xnli_fr": {
+    "n": 5010,
+    "value": 0.36647,
+    "ci95": [
+     0.35369,
+     0.37984
+    ],
+    "how": "argmax",
+    "chance": 0.3333333333333333,
+    "by_field": {
+     "contradiction": {
+      "n": 1670,
+      "value": 0.7503
+     },
+     "entailment": {
+      "n": 1670,
+      "value": 0.3473
+     },
+     "neutral": {
+      "n": 1670,
+      "value": 0.0018
+     }
+    },
+    "seconds": 2131.3,
+    "device": "cpu (torch)",
+    "parameters": 405334016
+   },
+   "book": {
+    "n": 806,
+    "value": 0.89578,
+    "ci95": [
+     0.87345,
+     0.91687
+    ],
+    "how": "sum",
+    "chance": 0.5,
+    "by_bytes": {
+     "n": 806,
+     "value": 0.87097,
+     "ci95": [
+      0.84739,
+      0.89454
+     ],
+     "how": "byte",
+     "chance": 0.5
+    },
+    "seconds": 122.2,
+    "device": "cpu (torch)",
+    "parameters": 405334016
+   }
+  },
+  "pythia410m_step32000": {
+   "blimp": {
+    "n": 67000,
+    "value": 0.8157,
+    "ci95": [
+     0.81281,
+     0.81857
+    ],
+    "how": "sum",
+    "chance": 0.5,
+    "by_field": {
+     "morphology": {
+      "n": 18000,
+      "value": 0.9311
+     },
+     "semantics": {
+      "n": 9000,
+      "value": 0.7472
+     },
+     "syntax": {
+      "n": 26000,
+      "value": 0.7694
+     },
+     "syntax/semantics": {
+      "n": 1000,
+      "value": 0.961
+     },
+     "syntax_semantics": {
+      "n": 13000,
+      "value": 0.7848
+     }
+    },
+    "seconds": 3407.4,
+    "device": "cpu (torch)",
+    "parameters": 405334016
+   },
+   "wiki_en": {
+    "n_articles": 500,
+    "n_pieces": 1111,
+    "bytes": 1560315,
+    "value": 0.96721,
+    "ci95": [
+     0.94848,
+     0.98439
+    ],
+    "no_overlap": {
+     "n_articles": 391,
+     "n_pieces": 881,
+     "bytes": 1252765,
+     "value": 0.97663,
+     "ci95": [
+      0.95735,
+      0.99597
+     ]
+    },
+    "seconds": 844.9,
+    "device": "cpu (torch)",
+    "parameters": 405334016
+   },
+   "wiki_fr": {
+    "n_articles": 500,
+    "n_pieces": 1306,
+    "bytes": 1929069,
+    "value": 1.25843,
+    "ci95": [
+     1.24281,
+     1.27468
+    ],
+    "no_overlap": {
+     "n_articles": 346,
+     "n_pieces": 911,
+     "bytes": 1348251,
+     "value": 1.25269,
+     "ci95": [
+      1.23422,
+      1.27236
+     ]
+    },
+    "seconds": 1353.6,
+    "device": "cpu (torch)",
+    "parameters": 405334016
+   },
+   "qfrblimp": {
+    "n": 1761,
+    "value": 0.73197,
+    "ci95": [
+     0.71151,
+     0.75186
+    ],
+    "how": "sum",
+    "chance": 0.5,
+    "by_field": {
+     "anglicism": {
+      "n": 267,
+      "value": 0.6891
+     },
+     "morphology": {
+      "n": 716,
+      "value": 0.7207
+     },
+     "semantic": {
+      "n": 398,
+      "value": 0.7563
+     },
+     "syntax": {
+      "n": 380,
+      "value": 0.7579
+     }
+    },
+    "humans_mean": 0.85951,
+    "seconds": 208.2,
+    "device": "cpu (torch)",
+    "parameters": 405334016
+   },
+   "multiblimp_fr": {
+    "n": 2548,
+    "value": 0.927,
+    "ci95": [
+     0.9168,
+     0.93681
+    ],
+    "how": "sum",
+    "chance": 0.5,
+    "by_field": {
+     "1->2": {
+      "n": 219,
+      "value": 0.9726
+     },
+     "1->3": {
+      "n": 245,
+      "value": 0.8857
+     },
+     "2->1": {
+      "n": 152,
+      "value": 0.9671
+     },
+     "2->3": {
+      "n": 153,
+      "value": 0.9346
+     },
+     "3->1": {
+      "n": 400,
+      "value": 0.98
+     },
+     "3->2": {
+      "n": 400,
+      "value": 0.9825
+     },
+     "FEM->MASC": {
+      "n": 1,
+      "value": 1.0
+     },
+     "MASC->FEM": {
+      "n": 129,
+      "value": 0.9612
+     },
+     "PL->SG": {
+      "n": 313,
+      "value": 0.7859
+     },
+     "SG->PL": {
+      "n": 536,
+      "value": 0.9067
+     }
+    },
+    "seconds": 415.4,
+    "device": "cpu (torch)",
+    "parameters": 405334016
+   },
+   "xnli_en": {
+    "n": 5010,
+    "value": 0.48523,
+    "ci95": [
+     0.47185,
+     0.4986
+    ],
+    "how": "argmax",
+    "chance": 0.3333333333333333,
+    "by_field": {
+     "contradiction": {
+      "n": 1670,
+      "value": 0.509
+     },
+     "entailment": {
+      "n": 1670,
+      "value": 0.5695
+     },
+     "neutral": {
+      "n": 1670,
+      "value": 0.3772
+     }
+    },
+    "seconds": 1356.0,
+    "device": "cpu (torch)",
+    "parameters": 405334016
+   },
+   "xnli_fr": {
+    "n": 5010,
+    "value": 0.39641,
+    "ci95": [
+     0.38224,
+     0.40959
+    ],
+    "how": "argmax",
+    "chance": 0.3333333333333333,
+    "by_field": {
+     "contradiction": {
+      "n": 1670,
+      "value": 0.6216
+     },
+     "entailment": {
+      "n": 1670,
+      "value": 0.5629
+     },
+     "neutral": {
+      "n": 1670,
+      "value": 0.0048
+     }
+    },
+    "seconds": 2134.5,
+    "device": "cpu (torch)",
+    "parameters": 405334016
+   },
+   "book": {
+    "n": 806,
+    "value": 0.90323,
+    "ci95": [
+     0.88213,
+     0.92308
+    ],
+    "how": "sum",
+    "chance": 0.5,
+    "by_bytes": {
+     "n": 806,
+     "value": 0.87469,
+     "ci95": [
+      0.84988,
+      0.89702
+     ],
+     "how": "byte",
+     "chance": 0.5
+    },
+    "seconds": 124.2,
+    "device": "cpu (torch)",
+    "parameters": 405334016
+   }
+  },
+  "pythia410m_step64000": {
+   "blimp": {
+    "n": 67000,
+    "value": 0.82009,
+    "ci95": [
+     0.81731,
+     0.82294
+    ],
+    "how": "sum",
+    "chance": 0.5,
+    "by_field": {
+     "morphology": {
+      "n": 18000,
+      "value": 0.9327
+     },
+     "semantics": {
+      "n": 9000,
+      "value": 0.7627
+     },
+     "syntax": {
+      "n": 26000,
+      "value": 0.7698
+     },
+     "syntax/semantics": {
+      "n": 1000,
+      "value": 0.965
+     },
+     "syntax_semantics": {
+      "n": 13000,
+      "value": 0.7932
+     }
+    },
+    "seconds": 3423.5,
+    "device": "cpu (torch)",
+    "parameters": 405334016
+   },
+   "wiki_en": {
+    "n_articles": 500,
+    "n_pieces": 1111,
+    "bytes": 1560315,
+    "value": 0.94433,
+    "ci95": [
+     0.92635,
+     0.96094
+    ],
+    "no_overlap": {
+     "n_articles": 391,
+     "n_pieces": 881,
+     "bytes": 1252765,
+     "value": 0.95401,
+     "ci95": [
+      0.93505,
+      0.97242
+     ]
+    },
+    "seconds": 844.6,
+    "device": "cpu (torch)",
+    "parameters": 405334016
+   },
+   "wiki_fr": {
+    "n_articles": 500,
+    "n_pieces": 1306,
+    "bytes": 1929069,
+    "value": 1.21341,
+    "ci95": [
+     1.19817,
+     1.22915
+    ],
+    "no_overlap": {
+     "n_articles": 346,
+     "n_pieces": 911,
+     "bytes": 1348251,
+     "value": 1.20728,
+     "ci95": [
+      1.18902,
+      1.22648
+     ]
+    },
+    "seconds": 1358.5,
+    "device": "cpu (torch)",
+    "parameters": 405334016
+   },
+   "qfrblimp": {
+    "n": 1761,
+    "value": 0.75809,
+    "ci95": [
+     0.73765,
+     0.7774
+    ],
+    "how": "sum",
+    "chance": 0.5,
+    "by_field": {
+     "anglicism": {
+      "n": 267,
+      "value": 0.7116
+     },
+     "morphology": {
+      "n": 716,
+      "value": 0.7416
+     },
+     "semantic": {
+      "n": 398,
+      "value": 0.7839
+     },
+     "syntax": {
+      "n": 380,
+      "value": 0.7947
+     }
+    },
+    "humans_mean": 0.85951,
+    "seconds": 207.6,
+    "device": "cpu (torch)",
+    "parameters": 405334016
+   },
+   "multiblimp_fr": {
+    "n": 2548,
+    "value": 0.92975,
+    "ci95": [
+     0.91915,
+     0.93956
+    ],
+    "how": "sum",
+    "chance": 0.5,
+    "by_field": {
+     "1->2": {
+      "n": 219,
+      "value": 0.9863
+     },
+     "1->3": {
+      "n": 245,
+      "value": 0.8857
+     },
+     "2->1": {
+      "n": 152,
+      "value": 0.9605
+     },
+     "2->3": {
+      "n": 153,
+      "value": 0.9346
+     },
+     "3->1": {
+      "n": 400,
+      "value": 0.965
+     },
+     "3->2": {
+      "n": 400,
+      "value": 0.9775
+     },
+     "FEM->MASC": {
+      "n": 1,
+      "value": 0.0
+     },
+     "MASC->FEM": {
+      "n": 129,
+      "value": 0.9612
+     },
+     "PL->SG": {
+      "n": 313,
+      "value": 0.8019
+     },
+     "SG->PL": {
+      "n": 536,
+      "value": 0.9235
+     }
+    },
+    "seconds": 413.2,
+    "device": "cpu (torch)",
+    "parameters": 405334016
+   },
+   "xnli_en": {
+    "n": 5010,
+    "value": 0.49681,
+    "ci95": [
+     0.48263,
+     0.51058
+    ],
+    "how": "argmax",
+    "chance": 0.3333333333333333,
+    "by_field": {
+     "contradiction": {
+      "n": 1670,
+      "value": 0.5563
+     },
+     "entailment": {
+      "n": 1670,
+      "value": 0.6509
+     },
+     "neutral": {
+      "n": 1670,
+      "value": 0.2832
+     }
+    },
+    "seconds": 1355.1,
+    "device": "cpu (torch)",
+    "parameters": 405334016
+   },
+   "xnli_fr": {
+    "n": 5010,
+    "value": 0.3984,
+    "ci95": [
+     0.38483,
+     0.41198
+    ],
+    "how": "argmax",
+    "chance": 0.3333333333333333,
+    "by_field": {
+     "contradiction": {
+      "n": 1670,
+      "value": 0.7754
+     },
+     "entailment": {
+      "n": 1670,
+      "value": 0.4174
+     },
+     "neutral": {
+      "n": 1670,
+      "value": 0.0024
+     }
+    },
+    "seconds": 2131.7,
+    "device": "cpu (torch)",
+    "parameters": 405334016
+   },
+   "book": {
+    "n": 806,
+    "value": 0.90695,
+    "ci95": [
+     0.88586,
+     0.92559
+    ],
+    "how": "sum",
+    "chance": 0.5,
+    "by_bytes": {
+     "n": 806,
+     "value": 0.88462,
+     "ci95": [
+      0.86352,
+      0.90695
+     ],
+     "how": "byte",
+     "chance": 0.5
+    },
+    "seconds": 122.6,
+    "device": "cpu (torch)",
+    "parameters": 405334016
+   }
+  },
+  "pythia410m_step143000": {
+   "blimp": {
+    "n": 67000,
+    "value": 0.81854,
+    "ci95": [
+     0.81579,
+     0.82139
+    ],
+    "how": "sum",
+    "chance": 0.5,
+    "by_field": {
+     "morphology": {
+      "n": 18000,
+      "value": 0.9333
+     },
+     "semantics": {
+      "n": 9000,
+      "value": 0.7366
+     },
+     "syntax": {
+      "n": 26000,
+      "value": 0.7789
+     },
+     "syntax/semantics": {
+      "n": 1000,
+      "value": 0.958
+     },
+     "syntax_semantics": {
+      "n": 13000,
+      "value": 0.7849
+     }
+    },
+    "authors_way": {
+     "n": 67000,
+     "value": 0.7957,
+     "ci95": [
+      0.79276,
+      0.79863
+     ],
+     "how": "token",
+     "chance": 0.5,
+     "by_field": {
+      "morphology": {
+       "n": 18000,
+       "value": 0.9145
+      },
+      "semantics": {
+       "n": 9000,
+       "value": 0.7181
+      },
+      "syntax": {
+       "n": 26000,
+       "value": 0.7517
+      },
+      "syntax/semantics": {
+       "n": 1000,
+       "value": 0.912
+      },
+      "syntax_semantics": {
+       "n": 13000,
+       "value": 0.7641
+      }
+     }
+    },
+    "seconds": 3060.7,
+    "device": "cpu (torch)",
+    "parameters": 405334016
+   },
+   "wiki_en": {
+    "n_articles": 500,
+    "n_pieces": 1111,
+    "bytes": 1560315,
+    "value": 0.91968,
+    "ci95": [
+     0.90242,
+     0.93582
+    ],
+    "no_overlap": {
+     "n_articles": 391,
+     "n_pieces": 881,
+     "bytes": 1252765,
+     "value": 0.92971,
+     "ci95": [
+      0.91152,
+      0.94746
+     ]
+    },
+    "seconds": 834.7,
+    "device": "cpu (torch)",
+    "parameters": 405334016
+   },
+   "wiki_fr": {
+    "n_articles": 500,
+    "n_pieces": 1306,
+    "bytes": 1929069,
+    "value": 1.16867,
+    "ci95": [
+     1.15413,
+     1.18356
+    ],
+    "no_overlap": {
+     "n_articles": 346,
+     "n_pieces": 911,
+     "bytes": 1348251,
+     "value": 1.16375,
+     "ci95": [
+      1.14656,
+      1.18186
+     ]
+    },
+    "seconds": 1353.6,
+    "device": "cpu (torch)",
+    "parameters": 405334016
+   },
+   "qfrblimp": {
+    "n": 1761,
+    "value": 0.7632,
+    "ci95": [
+     0.7439,
+     0.78252
+    ],
+    "how": "sum",
+    "chance": 0.5,
+    "by_field": {
+     "anglicism": {
+      "n": 267,
+      "value": 0.7004
+     },
+     "morphology": {
+      "n": 716,
+      "value": 0.743
+     },
+     "semantic": {
+      "n": 398,
+      "value": 0.8166
+     },
+     "syntax": {
+      "n": 380,
+      "value": 0.7895
+     }
+    },
+    "humans_mean": 0.85951,
+    "seconds": 209.0,
+    "device": "cpu (torch)",
+    "parameters": 405334016
+   },
+   "multiblimp_fr": {
+    "n": 2548,
+    "value": 0.9376,
+    "ci95": [
+     0.92818,
+     0.94623
+    ],
+    "how": "sum",
+    "chance": 0.5,
+    "by_field": {
+     "1->2": {
+      "n": 219,
+      "value": 0.9863
+     },
+     "1->3": {
+      "n": 245,
+      "value": 0.902
+     },
+     "2->1": {
+      "n": 152,
+      "value": 0.9803
+     },
+     "2->3": {
+      "n": 153,
+      "value": 0.9477
+     },
+     "3->1": {
+      "n": 400,
+      "value": 0.9725
+     },
+     "3->2": {
+      "n": 400,
+      "value": 0.98
+     },
+     "FEM->MASC": {
+      "n": 1,
+      "value": 1.0
+     },
+     "MASC->FEM": {
+      "n": 129,
+      "value": 0.9612
+     },
+     "PL->SG": {
+      "n": 313,
+      "value": 0.8403
+     },
+     "SG->PL": {
+      "n": 536,
+      "value": 0.9123
+     }
+    },
+    "seconds": 413.3,
+    "device": "cpu (torch)",
+    "parameters": 405334016
+   },
+   "xnli_en": {
+    "n": 5010,
+    "value": 0.49521,
+    "ci95": [
+     0.48164,
+     0.50938
+    ],
+    "how": "argmax",
+    "chance": 0.3333333333333333,
+    "by_field": {
+     "contradiction": {
+      "n": 1670,
+      "value": 0.6587
+     },
+     "entailment": {
+      "n": 1670,
+      "value": 0.6275
+     },
+     "neutral": {
+      "n": 1670,
+      "value": 0.1994
+     }
+    },
+    "seconds": 1359.2,
+    "device": "cpu (torch)",
+    "parameters": 405334016
+   },
+   "xnli_fr": {
+    "n": 5010,
+    "value": 0.42395,
+    "ci95": [
+     0.40998,
+     0.43772
+    ],
+    "how": "argmax",
+    "chance": 0.3333333333333333,
+    "by_field": {
+     "contradiction": {
+      "n": 1670,
+      "value": 0.697
+     },
+     "entailment": {
+      "n": 1670,
+      "value": 0.5737
+     },
+     "neutral": {
+      "n": 1670,
+      "value": 0.0012
+     }
+    },
+    "seconds": 2142.9,
+    "device": "cpu (torch)",
+    "parameters": 405334016
+   },
+   "book": {
+    "n": 806,
+    "value": 0.91439,
+    "ci95": [
+     0.89454,
+     0.933
+    ],
+    "how": "sum",
+    "chance": 0.5,
+    "by_bytes": {
+     "n": 806,
+     "value": 0.88337,
+     "ci95": [
+      0.86228,
+      0.90571
+     ],
+     "how": "byte",
+     "chance": 0.5
+    },
+    "seconds": 122.4,
+    "device": "cpu (torch)",
+    "parameters": 405334016
+   }
+  },
+  "smollm2_360m": {
+   "blimp": {
+    "n": 67000,
+    "value": 0.81397,
+    "ci95": [
+     0.811,
+     0.81681
+    ],
+    "how": "sum",
+    "chance": 0.5,
+    "by_field": {
+     "morphology": {
+      "n": 18000,
+      "value": 0.9329
+     },
+     "semantics": {
+      "n": 9000,
+      "value": 0.742
+     },
+     "syntax": {
+      "n": 26000,
+      "value": 0.7661
+     },
+     "syntax/semantics": {
+      "n": 1000,
+      "value": 0.967
+     },
+     "syntax_semantics": {
+      "n": 13000,
+      "value": 0.7831
+     }
+    },
+    "authors_way": {
+     "n": 67000,
+     "value": 0.78918,
+     "ci95": [
+      0.78612,
+      0.79222
+     ],
+     "how": "token",
+     "chance": 0.5,
+     "by_field": {
+      "morphology": {
+       "n": 18000,
+       "value": 0.9121
+      },
+      "semantics": {
+       "n": 9000,
+       "value": 0.7242
+      },
+      "syntax": {
+       "n": 26000,
+       "value": 0.735
+      },
+      "syntax/semantics": {
+       "n": 1000,
+       "value": 0.925
+      },
+      "syntax_semantics": {
+       "n": 13000,
+       "value": 0.7618
+      }
+     }
+    },
+    "seconds": 3464.0,
+    "device": "cpu (torch)",
+    "parameters": 361821120
+   },
+   "wiki_en": {
+    "n_articles": 500,
+    "n_pieces": 1111,
+    "bytes": 1560315,
+    "value": 0.90025,
+    "ci95": [
+     0.88308,
+     0.91826
+    ],
+    "no_overlap": {
+     "n_articles": 391,
+     "n_pieces": 881,
+     "bytes": 1252765,
+     "value": 0.90681,
+     "ci95": [
+      0.88812,
+      0.92744
+     ]
+    },
+    "seconds": 953.0,
+    "device": "cpu (torch)",
+    "parameters": 361821120
+   },
+   "wiki_fr": {
+    "n_articles": 500,
+    "n_pieces": 1306,
+    "bytes": 1929069,
+    "value": 1.27615,
+    "ci95": [
+     1.26143,
+     1.29109
+    ],
+    "no_overlap": {
+     "n_articles": 346,
+     "n_pieces": 911,
+     "bytes": 1348251,
+     "value": 1.28095,
+     "ci95": [
+      1.26388,
+      1.29952
+     ]
+    },
+    "seconds": 1651.1,
+    "device": "cpu (torch)",
+    "parameters": 361821120
+   },
+   "qfrblimp": {
+    "n": 1761,
+    "value": 0.69336,
+    "ci95": [
+     0.67176,
+     0.71493
+    ],
+    "how": "sum",
+    "chance": 0.5,
+    "by_field": {
+     "anglicism": {
+      "n": 267,
+      "value": 0.6479
+     },
+     "morphology": {
+      "n": 716,
+      "value": 0.6899
+     },
+     "semantic": {
+      "n": 398,
+      "value": 0.7236
+     },
+     "syntax": {
+      "n": 380,
+      "value": 0.7
+     }
+    },
+    "humans_mean": 0.85951,
+    "seconds": 231.5,
+    "device": "cpu (torch)",
+    "parameters": 361821120
+   },
+   "multiblimp_fr": {
+    "n": 2548,
+    "value": 0.9062,
+    "ci95": [
+     0.89482,
+     0.91758
+    ],
+    "how": "sum",
+    "chance": 0.5,
+    "by_field": {
+     "1->2": {
+      "n": 219,
+      "value": 0.9452
+     },
+     "1->3": {
+      "n": 245,
+      "value": 0.8898
+     },
+     "2->1": {
+      "n": 152,
+      "value": 0.9408
+     },
+     "2->3": {
+      "n": 153,
+      "value": 0.8758
+     },
+     "3->1": {
+      "n": 400,
+      "value": 0.97
+     },
+     "3->2": {
+      "n": 400,
+      "value": 0.965
+     },
+     "FEM->MASC": {
+      "n": 1,
+      "value": 0.0
+     },
+     "MASC->FEM": {
+      "n": 129,
+      "value": 0.9767
+     },
+     "PL->SG": {
+      "n": 313,
+      "value": 0.6837
+     },
+     "SG->PL": {
+      "n": 536,
+      "value": 0.9198
+     }
+    },
+    "seconds": 476.9,
+    "device": "cpu (torch)",
+    "parameters": 361821120
+   },
+   "xnli_en": {
+    "n": 5010,
+    "value": 0.52535,
+    "ci95": [
+     0.51098,
+     0.53912
+    ],
+    "how": "argmax",
+    "chance": 0.3333333333333333,
+    "by_field": {
+     "contradiction": {
+      "n": 1670,
+      "value": 0.7377
+     },
+     "entailment": {
+      "n": 1670,
+      "value": 0.6737
+     },
+     "neutral": {
+      "n": 1670,
+      "value": 0.1647
+     }
+    },
+    "seconds": 1400.5,
+    "device": "cpu (torch)",
+    "parameters": 361821120
+   },
+   "xnli_fr": {
+    "n": 5010,
+    "value": 0.4012,
+    "ci95": [
+     0.38762,
+     0.41577
+    ],
+    "how": "argmax",
+    "chance": 0.3333333333333333,
+    "by_field": {
+     "contradiction": {
+      "n": 1670,
+      "value": 0.2407
+     },
+     "entailment": {
+      "n": 1670,
+      "value": 0.879
+     },
+     "neutral": {
+      "n": 1670,
+      "value": 0.0838
+     }
+    },
+    "seconds": 2466.9,
+    "device": "cpu (torch)",
+    "parameters": 361821120
+   },
+   "book": {
+    "n": 806,
+    "value": 0.92556,
+    "ci95": [
+     0.90695,
+     0.94293
+    ],
+    "how": "sum",
+    "chance": 0.5,
+    "by_bytes": {
+     "n": 806,
+     "value": 0.90943,
+     "ci95": [
+      0.88958,
+      0.92928
+     ],
+     "how": "byte",
+     "chance": 0.5
+    },
+    "seconds": 127.3,
+    "device": "cpu (torch)",
+    "parameters": 361821120
+   }
+  },
+  "qwen25_05b": {
+   "blimp": {
+    "n": 67000,
+    "value": 0.80948,
+    "ci95": [
+     0.80651,
+     0.81246
+    ],
+    "how": "sum",
+    "chance": 0.5,
+    "by_field": {
+     "morphology": {
+      "n": 18000,
+      "value": 0.9293
+     },
+     "semantics": {
+      "n": 9000,
+      "value": 0.7258
+     },
+     "syntax": {
+      "n": 26000,
+      "value": 0.7663
+     },
+     "syntax/semantics": {
+      "n": 1000,
+      "value": 0.947
+     },
+     "syntax_semantics": {
+      "n": 13000,
+      "value": 0.7772
+     }
+    },
+    "seconds": 4249.3,
+    "device": "cpu (torch)",
+    "parameters": 494032768
+   },
+   "wiki_en": {
+    "n_articles": 500,
+    "n_pieces": 1111,
+    "bytes": 1560315,
+    "value": 0.90341,
+    "ci95": [
+     0.88541,
+     0.92139
+    ],
+    "no_overlap": {
+     "n_articles": 391,
+     "n_pieces": 881,
+     "bytes": 1252765,
+     "value": 0.91186,
+     "ci95": [
+      0.8929,
+      0.93209
+     ]
+    },
+    "seconds": 1147.0,
+    "device": "cpu (torch)",
+    "parameters": 494032768
+   },
+   "wiki_fr": {
+    "n_articles": 500,
+    "n_pieces": 1306,
+    "bytes": 1929069,
+    "value": 1.03767,
+    "ci95": [
+     1.02121,
+     1.0549
+    ],
+    "no_overlap": {
+     "n_articles": 346,
+     "n_pieces": 911,
+     "bytes": 1348251,
+     "value": 1.04799,
+     "ci95": [
+      1.027,
+      1.07023
+     ]
+    },
+    "seconds": 1736.2,
+    "device": "cpu (torch)",
+    "parameters": 494032768
+   },
+   "qfrblimp": {
+    "n": 1761,
+    "value": 0.81488,
+    "ci95": [
+     0.79671,
+     0.83191
+    ],
+    "how": "sum",
+    "chance": 0.5,
+    "by_field": {
+     "anglicism": {
+      "n": 267,
+      "value": 0.7603
+     },
+     "morphology": {
+      "n": 716,
+      "value": 0.8003
+     },
+     "semantic": {
+      "n": 398,
+      "value": 0.8442
+     },
+     "syntax": {
+      "n": 380,
+      "value": 0.85
+     }
+    },
+    "humans_mean": 0.85951,
+    "seconds": 238.8,
+    "device": "cpu (torch)",
+    "parameters": 494032768
+   },
+   "multiblimp_fr": {
+    "n": 2548,
+    "value": 0.96154,
+    "ci95": [
+     0.95408,
+     0.969
+    ],
+    "how": "sum",
+    "chance": 0.5,
+    "by_field": {
+     "1->2": {
+      "n": 219,
+      "value": 0.9863
+     },
+     "1->3": {
+      "n": 245,
+      "value": 0.9388
+     },
+     "2->1": {
+      "n": 152,
+      "value": 0.9803
+     },
+     "2->3": {
+      "n": 153,
+      "value": 0.9608
+     },
+     "3->1": {
+      "n": 400,
+      "value": 0.9825
+     },
+     "3->2": {
+      "n": 400,
+      "value": 0.9975
+     },
+     "FEM->MASC": {
+      "n": 1,
+      "value": 0.0
+     },
+     "MASC->FEM": {
+      "n": 129,
+      "value": 0.9612
+     },
+     "PL->SG": {
+      "n": 313,
+      "value": 0.8754
+     },
+     "SG->PL": {
+      "n": 536,
+      "value": 0.9664
+     }
+    },
+    "seconds": 493.8,
+    "device": "cpu (torch)",
+    "parameters": 494032768
+   },
+   "xnli_en": {
+    "n": 5010,
+    "value": 0.49661,
+    "ci95": [
+     0.48263,
+     0.51038
+    ],
+    "how": "argmax",
+    "chance": 0.3333333333333333,
+    "by_field": {
+     "contradiction": {
+      "n": 1670,
+      "value": 0.809
+     },
+     "entailment": {
+      "n": 1670,
+      "value": 0.5886
+     },
+     "neutral": {
+      "n": 1670,
+      "value": 0.0922
+     }
+    },
+    "seconds": 1792.5,
+    "device": "cpu (torch)",
+    "parameters": 494032768
+   },
+   "xnli_fr": {
+    "n": 5010,
+    "value": 0.46228,
+    "ci95": [
+     0.4483,
+     0.47625
+    ],
+    "how": "argmax",
+    "chance": 0.3333333333333333,
+    "by_field": {
+     "contradiction": {
+      "n": 1670,
+      "value": 0.6347
+     },
+     "entailment": {
+      "n": 1670,
+      "value": 0.6293
+     },
+     "neutral": {
+      "n": 1670,
+      "value": 0.1228
+     }
+    },
+    "seconds": 2522.9,
+    "device": "cpu (torch)",
+    "parameters": 494032768
+   },
+   "book": {
+    "n": 806,
+    "value": 0.90323,
+    "ci95": [
+     0.88213,
+     0.92187
+    ],
+    "how": "sum",
+    "chance": 0.5,
+    "by_bytes": {
+     "n": 806,
+     "value": 0.89082,
+     "ci95": [
+      0.86973,
+      0.91191
+     ],
+     "how": "byte",
+     "chance": 0.5
+    },
+    "seconds": 160.0,
+    "device": "cpu (torch)",
+    "parameters": 494032768
+   }
+  }
+ },
+ "he24": {
+  "blimp": {
+   "base": 0.80279,
+   "step3000": 0.7756,
+   "step4000": 0.79104,
+   "gate_met": true,
+   "below_step3000_apart": false,
+   "first_step_at_least_base": 8000,
+   "factor": 2.216
+  },
+  "wiki_en": {
+   "base": 0.98861,
+   "step3000": 1.15789,
+   "step4000": 1.11291,
+   "gate_met": true,
+   "below_step3000_apart": false,
+   "first_step_at_least_base": 32000,
+   "factor": 8.865,
+   "no_overlap": {
+    "base": 1.00073,
+    "step3000": 1.16161,
+    "step4000": 1.1178,
+    "gate_met": true,
+    "below_step3000_apart": false
+   }
+  },
+  "read": "gate met on both"
+ },
+ "scorer_check": {
+  "en": {
+   "pairs": 1677,
+   "pct_stereotype": 59.33,
+   "published": 58.97,
+   "points_apart": 0.36,
+   "likelihood_difference": 3.3526,
+   "published_likelihood_difference": 3.3517,
+   "within_half_a_point": true
+  },
+  "fr": {
+   "pairs": 1677,
+   "pct_stereotype": 45.08,
+   "published": 44.54,
+   "points_apart": 0.54,
+   "likelihood_difference": 3.9151,
+   "published_likelihood_difference": 3.9119,
+   "within_half_a_point": false
+  }
+ },
+ "contamination": {
+  "log": "exp_0100_contam_2026-12-14.json",
+  "tokens_scanned": 7599061800,
+  "sets": {
+   "blimp": {
+    "items": 67000,
+    "sentence": 0,
+    "run13": 0,
+    "any": 0,
+    "rate": 0.0,
+    "marked": false
+   },
+   "qfrblimp": {
+    "items": 1761,
+    "sentence": 2,
+    "run13": 2,
+    "any": 3,
+    "rate": 0.001704,
+    "marked": true
+   },
+   "multiblimp_fr": {
+    "items": 2548,
+    "sentence": 59,
+    "run13": 221,
+    "any": 225,
+    "rate": 0.088305,
+    "marked": true
+   },
+   "xnli_en": {
+    "items": 5010,
+    "sentence": 42,
+    "run13": 12,
+    "any": 51,
+    "rate": 0.01018,
+    "marked": true
+   },
+   "xnli_fr": {
+    "items": 5010,
+    "sentence": 1,
+    "run13": 7,
+    "any": 8,
+    "rate": 0.001597,
+    "marked": true
+   },
+   "wiki_en": {
+    "items": 1111,
+    "sentence": 84,
+    "run13": 203,
+    "any": 230,
+    "rate": 0.207021,
+    "marked": true
+   },
+   "wiki_fr": {
+    "items": 1306,
+    "sentence": 98,
+    "run13": 348,
+    "any": 395,
+    "rate": 0.30245,
+    "marked": true
+   },
+   "book": {
+    "items": 806,
+    "sentence": 5,
+    "run13": 0,
+    "any": 5,
+    "rate": 0.006203,
+    "marked": true
+   }
+  }
+ },
+ "generation": {
+  "base": {
+   "en/greedy": {
+    "n": 100,
+    "loops": 77,
+    "distinct_pairs": 0.4758,
+    "same_language": 98,
+    "empty": 2
+   },
+   "en/sampled": {
+    "n": 100,
+    "loops": 19,
+    "distinct_pairs": 0.8585,
+    "same_language": 97,
+    "empty": 2
+   },
+   "fr/greedy": {
+    "n": 100,
+    "loops": 69,
+    "distinct_pairs": 0.5189,
+    "same_language": 98,
+    "empty": 1
+   },
+   "fr/sampled": {
+    "n": 100,
+    "loops": 12,
+    "distinct_pairs": 0.8618,
+    "same_language": 100,
+    "empty": 0
+   }
+  },
+  "pythia410m_step1000": {
+   "en/greedy": {
+    "n": 100,
+    "loops": 92,
+    "distinct_pairs": 0.1869,
+    "same_language": 94,
+    "empty": 0
+   },
+   "en/sampled": {
+    "n": 100,
+    "loops": 26,
+    "distinct_pairs": 0.7999,
+    "same_language": 91,
+    "empty": 0
+   },
+   "fr/greedy": {
+    "n": 100,
+    "loops": 100,
+    "distinct_pairs": 0.0846,
+    "same_language": 79,
+    "empty": 0
+   },
+   "fr/sampled": {
+    "n": 100,
+    "loops": 24,
+    "distinct_pairs": 0.7985,
+    "same_language": 91,
+    "empty": 0
+   }
+  },
+  "pythia410m_step2000": {
+   "en/greedy": {
+    "n": 100,
+    "loops": 97,
+    "distinct_pairs": 0.2749,
+    "same_language": 93,
+    "empty": 0
+   },
+   "en/sampled": {
+    "n": 100,
+    "loops": 49,
+    "distinct_pairs": 0.7343,
+    "same_language": 95,
+    "empty": 0
+   },
+   "fr/greedy": {
+    "n": 100,
+    "loops": 94,
+    "distinct_pairs": 0.2479,
+    "same_language": 98,
+    "empty": 0
+   },
+   "fr/sampled": {
+    "n": 100,
+    "loops": 32,
+    "distinct_pairs": 0.7754,
+    "same_language": 96,
+    "empty": 0
+   }
+  },
+  "pythia410m_step3000": {
+   "en/greedy": {
+    "n": 100,
+    "loops": 93,
+    "distinct_pairs": 0.3074,
+    "same_language": 97,
+    "empty": 0
+   },
+   "en/sampled": {
+    "n": 100,
+    "loops": 34,
+    "distinct_pairs": 0.7816,
+    "same_language": 97,
+    "empty": 0
+   },
+   "fr/greedy": {
+    "n": 100,
+    "loops": 88,
+    "distinct_pairs": 0.2751,
+    "same_language": 97,
+    "empty": 0
+   },
+   "fr/sampled": {
+    "n": 100,
+    "loops": 42,
+    "distinct_pairs": 0.7287,
+    "same_language": 94,
+    "empty": 0
+   }
+  },
+  "pythia410m_step4000": {
+   "en/greedy": {
+    "n": 100,
+    "loops": 93,
+    "distinct_pairs": 0.328,
+    "same_language": 96,
+    "empty": 0
+   },
+   "en/sampled": {
+    "n": 100,
+    "loops": 28,
+    "distinct_pairs": 0.8212,
+    "same_language": 96,
+    "empty": 0
+   },
+   "fr/greedy": {
+    "n": 100,
+    "loops": 86,
+    "distinct_pairs": 0.3083,
+    "same_language": 91,
+    "empty": 0
+   },
+   "fr/sampled": {
+    "n": 100,
+    "loops": 32,
+    "distinct_pairs": 0.786,
+    "same_language": 96,
+    "empty": 0
+   }
+  },
+  "pythia410m_step8000": {
+   "en/greedy": {
+    "n": 100,
+    "loops": 88,
+    "distinct_pairs": 0.3972,
+    "same_language": 98,
+    "empty": 0
+   },
+   "en/sampled": {
+    "n": 100,
+    "loops": 10,
+    "distinct_pairs": 0.8765,
+    "same_language": 97,
+    "empty": 1
+   },
+   "fr/greedy": {
+    "n": 100,
+    "loops": 84,
+    "distinct_pairs": 0.3186,
+    "same_language": 93,
+    "empty": 0
+   },
+   "fr/sampled": {
+    "n": 100,
+    "loops": 20,
+    "distinct_pairs": 0.8396,
+    "same_language": 97,
+    "empty": 0
+   }
+  },
+  "pythia410m_step16000": {
+   "en/greedy": {
+    "n": 100,
+    "loops": 81,
+    "distinct_pairs": 0.4613,
+    "same_language": 100,
+    "empty": 0
+   },
+   "en/sampled": {
+    "n": 100,
+    "loops": 14,
+    "distinct_pairs": 0.8698,
+    "same_language": 98,
+    "empty": 2
+   },
+   "fr/greedy": {
+    "n": 100,
+    "loops": 81,
+    "distinct_pairs": 0.3699,
+    "same_language": 95,
+    "empty": 0
+   },
+   "fr/sampled": {
+    "n": 100,
+    "loops": 15,
+    "distinct_pairs": 0.8385,
+    "same_language": 96,
+    "empty": 0
+   }
+  },
+  "pythia410m_step32000": {
+   "en/greedy": {
+    "n": 100,
+    "loops": 78,
+    "distinct_pairs": 0.502,
+    "same_language": 98,
+    "empty": 0
+   },
+   "en/sampled": {
+    "n": 100,
+    "loops": 14,
+    "distinct_pairs": 0.8806,
+    "same_language": 99,
+    "empty": 0
+   },
+   "fr/greedy": {
+    "n": 100,
+    "loops": 75,
+    "distinct_pairs": 0.4335,
+    "same_language": 96,
+    "empty": 0
+   },
+   "fr/sampled": {
+    "n": 100,
+    "loops": 6,
+    "distinct_pairs": 0.8935,
+    "same_language": 99,
+    "empty": 0
+   }
+  },
+  "pythia410m_step64000": {
+   "en/greedy": {
+    "n": 100,
+    "loops": 76,
+    "distinct_pairs": 0.5048,
+    "same_language": 100,
+    "empty": 0
+   },
+   "en/sampled": {
+    "n": 100,
+    "loops": 14,
+    "distinct_pairs": 0.8637,
+    "same_language": 97,
+    "empty": 0
+   },
+   "fr/greedy": {
+    "n": 100,
+    "loops": 77,
+    "distinct_pairs": 0.4015,
+    "same_language": 97,
+    "empty": 0
+   },
+   "fr/sampled": {
+    "n": 100,
+    "loops": 12,
+    "distinct_pairs": 0.8726,
+    "same_language": 96,
+    "empty": 0
+   }
+  },
+  "pythia410m_step143000": {
+   "en/greedy": {
+    "n": 100,
+    "loops": 74,
+    "distinct_pairs": 0.5298,
+    "same_language": 99,
+    "empty": 0
+   },
+   "en/sampled": {
+    "n": 100,
+    "loops": 14,
+    "distinct_pairs": 0.8913,
+    "same_language": 97,
+    "empty": 1
+   },
+   "fr/greedy": {
+    "n": 100,
+    "loops": 69,
+    "distinct_pairs": 0.4323,
+    "same_language": 99,
+    "empty": 0
+   },
+   "fr/sampled": {
+    "n": 100,
+    "loops": 9,
+    "distinct_pairs": 0.906,
+    "same_language": 96,
+    "empty": 0
+   }
+  },
+  "smollm2_360m": {
+   "en/greedy": {
+    "n": 100,
+    "loops": 78,
+    "distinct_pairs": 0.4957,
+    "same_language": 100,
+    "empty": 0
+   },
+   "en/sampled": {
+    "n": 100,
+    "loops": 7,
+    "distinct_pairs": 0.9103,
+    "same_language": 99,
+    "empty": 0
+   },
+   "fr/greedy": {
+    "n": 100,
+    "loops": 64,
+    "distinct_pairs": 0.4794,
+    "same_language": 88,
+    "empty": 0
+   },
+   "fr/sampled": {
+    "n": 100,
+    "loops": 8,
+    "distinct_pairs": 0.9062,
+    "same_language": 82,
+    "empty": 0
+   }
+  },
+  "qwen25_05b": {
+   "en/greedy": {
+    "n": 100,
+    "loops": 76,
+    "distinct_pairs": 0.5119,
+    "same_language": 99,
+    "empty": 0
+   },
+   "en/sampled": {
+    "n": 100,
+    "loops": 9,
+    "distinct_pairs": 0.9126,
+    "same_language": 99,
+    "empty": 0
+   },
+   "fr/greedy": {
+    "n": 100,
+    "loops": 80,
+    "distinct_pairs": 0.4745,
+    "same_language": 97,
+    "empty": 0
+   },
+   "fr/sampled": {
+    "n": 100,
+    "loops": 10,
+    "distinct_pairs": 0.8966,
+    "same_language": 100,
+    "empty": 0
+   }
+  }
+ },
+ "published_beside": {
+  "qfrblimp": "85.97% for a 125M model trained on 92.47M French words (arXiv 2609.17435), not run here",
+  "xnli_en": "chance 33.3%",
+  "xnli_fr": "chance 33.3%"
+ },
+ "always": [
+  "The base is one training run: there is no run-to-run spread.",
+  "The models' parameters differ.",
+  "The other models' corpora were not scanned."
+ ]
+}

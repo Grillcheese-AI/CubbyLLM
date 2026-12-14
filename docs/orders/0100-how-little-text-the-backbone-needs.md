@@ -1,5 +1,5 @@
 # 0100 — How little text the backbone needs: public tests in two languages, against a standard model at equal tokens
-status: in progress (Code A, 2026-12-04; the fetches on Nick's "all good"; step 0 read 2026-12-05; paused 2026-12-12 on Nick's "yes": 0101 goes first, then steps 1 to 4 resume)
+status: in progress (Code A, 2026-12-04; the fetches on Nick's "all good"; step 0 read 2026-12-05; paused 2026-12-12 on Nick's "yes": 0101 goes first, then steps 1 to 4 resume; every home row read 2026-12-14; CroissantLLM and LFM2.5 wait for Nick's Colab run, `notebooks/eval_0100.ipynb`)
 written: 2026-12-04 by Cowork (Nick: "yes" to writing it) · approved: 2026-12-04 by Nick ("yes and all 5") · hypothesis: H-E24
 
 ## Why

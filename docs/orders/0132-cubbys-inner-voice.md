@@ -1,5 +1,5 @@
 # 0132 — Cubby's inner voice: practice in its downtime, and thinking out loud in a turn
-status: approved (Nick, 2026-12-10: "cubby should have an internal dialogue and learn in its downtimes"; "Both" for the inner voice; "Memory, facts and skills, plus the card" for what it may learn); three steps; taker: steps 1 and 2 Code A after 0130's step 1, step 3 Code B after 0120, unless Nick moves them; steps 1 and 2: blocked (Code A, 2026-12-11: built and tested; both lines need the card, step 2's with the hippocampus mounted, Report finding 1)
+status: approved (Nick, 2026-12-10: "cubby should have an internal dialogue and learn in its downtimes"; "Both" for the inner voice; "Memory, facts and skills, plus the card" for what it may learn); three steps; taker: steps 1 and 2 Code A after 0130's step 1, step 3 Code B after 0120, unless Nick moves them; step 1: in progress (Code A, 2026-12-14: its line on the card after 0130's, on Nick's go); step 2: blocked (Code A, 2026-12-11: built and tested; its line, about 2.5 hours of card with the hippocampus mounted, waits for Nick's word, Report finding 1)
 written: 2026-12-10 by Cowork · approved: 2026-12-10 by Nick · hypothesis: H-A22 (new, step 2) · follows: 0049 (self-improvement), 0053 (the fast learner), 0120 (think mode), 0126 (form keys), 0127 (salience), sleep.py (the night)
 
 ## Why
