@@ -1,5 +1,5 @@
 # 0134 — Anticipation: the router sees an event that may cascade, and Cubby gets ready before it does
-status: in progress (Code C, 2026-12-14, 13:30: step 1b's three choices decided (Cowork, 13:12; the root gate tightened with a bootstrap interval); Nick's yes for GDELT 2026, "Yes, fetch it", fetched after this commit; step 4's question moved to 1b's read. Before: 2026-12-14, step 1 accepted as killed (Cowork, 2026-12-14; H-P9 falsified on 2024-2025); step 1b written on Nick's "Fresh test on 2026 news", its choices with Cowork and GDELT 2026's size with Nick; step 4 added on Nick's "yes" (2026-12-12). Before: 2026-12-13, step 1's gate measured: KILL, pooled Brier skill -0.027. Before: 2026-12-12, Nick's yes to both downloads, "Yes, both." (GDELT 2.0 export 2015-02-18 to 2025-12-31, streamed, about 1-3 GB kept; UCDP GED 26.1 with the 2026 candidates); the seed rules' format yes (Cowork), not 0015's registry); taker: Code C (a third Claude Code session, on Nick's "maybe we need one more agent"), step 1 first; step 2 waits for 0130's step 2 (the stress axes and the danger map it reacts through)
+status: in progress (Code C, 2026-12-14, 14:40: step 1b built and tested; GDELT 2026 fetched (889,786 rows kept), unread; 1b's links being learned on everything before 2026; the one read waits on Cowork's word on six readings (Report). Before: 13:30, step 1b's three choices decided (Cowork, 13:12; the root gate tightened with a bootstrap interval); Nick's yes for GDELT 2026, "Yes, fetch it", fetched after this commit; step 4's question moved to 1b's read. Before: 2026-12-14, step 1 accepted as killed (Cowork, 2026-12-14; H-P9 falsified on 2024-2025); step 1b written on Nick's "Fresh test on 2026 news", its choices with Cowork and GDELT 2026's size with Nick; step 4 added on Nick's "yes" (2026-12-12). Before: 2026-12-13, step 1's gate measured: KILL, pooled Brier skill -0.027. Before: 2026-12-12, Nick's yes to both downloads, "Yes, both." (GDELT 2.0 export 2015-02-18 to 2025-12-31, streamed, about 1-3 GB kept; UCDP GED 26.1 with the 2026 candidates); the seed rules' format yes (Cowork), not 0015's registry); taker: Code C (a third Claude Code session, on Nick's "maybe we need one more agent"), step 1 first; step 2 waits for 0130's step 2 (the stress axes and the danger map it reacts through)
 written: 2026-12-11 by Cowork · hypothesis: H-P9 (new) · follows: 0024 (the news archive), 0025 (world watch), 0026 (forecasts and the tree), 0093 (the web, told as reported), 0130 (the stress axes and the danger map), MoWM (one world per era, topic or domain)
 
 ## Why
@@ -103,8 +103,11 @@ into the order before any 2026 row is read; the choices Code C proposed were con
 4d. **One read on 2026,** January to the last full month, with step 1's no-look-ahead pin.
 4e. **The download:** GDELT 2.0's export for 2026, streamed and kept compact as step 1's history: January to
    November, 32,063 files, 2.16 GB zipped (GDELT's file list, read 2026-12-14), about 0.1 GB kept. Nick's yes:
-   "Yes, fetch it" (2026-12-14, after its size). Kept in a store of its own beside step 1's, so no 2026 row is in
-   the store 1b's code is built and tested on; the two are read together only by the read.
+   "Yes, fetch it" (2026-12-14, after its size). Kept in a store of its own beside step 1's; the two are read
+   together only by the read. (Corrected 2026-12-14: step 1's store is not free of 2026 rows. It holds 4,592 GDELT
+   rows from 0024's archive, reported 2026-10-22 and 23, one day of the poller, taken in by step 1's `--archive`.
+   Every read of 1b's code before the read is cut at 2026-01-01, as learning's own check logs, so none of them is
+   read before it; the read takes them with the rest.)
 
 **Step 2: the router reacts** (`CB_ANTICIPATE=1`).
 
@@ -249,6 +252,43 @@ The count never changes whether a link acts: the record decides that.
 
 ## Report
 <!-- the taker fills this in, one block a step, then sets status: review -->
+**Step 1b, built (Code C, 2026-12-14): the three fixes in code; GDELT 2026 fetched, unread; learning; the read
+waits on six readings below.**
+- **Files:** `cubbyllm/cascades/fresh.py` (new: the burst baseline as a second base rate, the 24-month window, the
+  gate per B root with its bootstrap, QuadClass beside); `record.py` (`since=`: the window, off by default, so step
+  1's numbers are unchanged); `mine.py` (`burst=True`: a link is kept past the burst baseline too; off, step 1's
+  links are unchanged); `validation/exp_cascades_0134_1b.py` (`learn`; `read`, once: a marker beside the store,
+  written before the read starts, refuses a second); `tests/cascades/test_fresh.py` and `cascade_synth.burst_world`
+  (a world where every happening, of any kind, is followed by B).
+- **Tests:** `tests/cascades` 62 passed (9 new: the window, off = step 1, mining past the burst keeps the planted
+  cascade and drops a burst, a burst link beats B's own base rate by 0.37 and the burst baseline by 0.01 and does not
+  act, the planted link passes its root, no month looks ahead (forecast, base rate and burst baseline), a root
+  passes only with its interval above 0, QuadClass); `test_package_rules`, `test_local_paths`, `test_guards` pass.
+  The whole suite runs before review. A trial of both commands on a synthetic store split at 2025 ran end to end.
+- **GDELT 2026, fetched** (Nick's "Yes, fetch it"; `validation/logs/cascade_events_2026-12-14.json`): 32,064
+  15-minute files, 32,063 read and one missing at GDELT (404); 33,964,100 rows read, 889,786 kept (2+ sources),
+  83 MB, 811 s. In a store of its own beside step 1's; no row of it has been read by anything but the fetch.
+  Learning's check found 4,592 rows reported in 2026 in step 1's store itself: 0024's archive rows of 2026-10-22
+  and 23, taken in by step 1's `--archive`. Learning reads only what was reported before 2026-01-01 (step 1's gate
+  read before 2026-02-01), so none was read; the 4e line says so, corrected.
+- **Readings I made in code** (set before the read; Cowork to confirm or change them before it):
+  1. The window bounds the base rate's control windows too: only those that start inside the 24 months count (for
+     most A, its window two and three years earlier falls outside). The literal reading bounds only the A
+     happenings, whose control windows then reach up to three years further back, into fuller years.
+  2. The burst baseline for a firing: happenings of any kind in the firing's country, reported inside the window and
+     before the month, their window closed before it, at most ~500 (`thin`), B searched as the link searches (L, D,
+     the same country), (k + 1/2) / (n + 1).
+  3. A link acts when its root passes and its own record passes against both base rates (20 firings, skill >= 0.05
+     against each, its mean forecast above both means); the interval is the root's only.
+  4. A root is killed when its skill against either base rate is at or below 0; one that neither passes nor is
+     killed reads "neither".
+  5. The bootstrap: 1,000 resamples, seed 0, the 2.5th percentile; a resample with no followed firing has no skill
+     and is left out.
+  6. Mining past the burst baseline: B's rate after 200 happenings of any kind in A's country (evenly spread,
+     windows closed before the cutoff), shrunk (k + 1/2) / (n + 1); kept when the gap is >= 0.05 and z >= 3.5
+     against it, on top of step 1's rules; of a pair's (L, D) variants, the largest z against B's own base rate
+     among those that pass both.
+
 **Step 1, after the review (Code C, 2026-12-14): the splits; a correction; UCDP closed; 1b and 4 written.**
 - **The splits** (pre-registered by Cowork 2026-12-12 22:10, before the read; computed from the gate run's per-link
   records, Brier scores pooled count-weighted as `record.pooled` does;

@@ -48,3 +48,26 @@ def world(first=dt.date(2019, 1, 1), last=dt.date(2025, 12, 31), seed=0, late_sh
                               actors=("COP",) if code == "173" else ("GOV",), host=f"h{i % 5}.example")); i += 1
         d += dt.timedelta(days=1)
     return out
+
+
+def burst_world(first=dt.date(2019, 1, 1), last=dt.date(2025, 12, 31), seed=1, p_spawn=0.4):
+    """News in bursts (order 0134, step 1b): protests (14) and consultations (04) at random; *every* happening, of
+    any kind, is followed by an arrest (17) 1-3 days later within ~30 km with probability ``p_spawn`` (arrests spawn
+    too, five generations at most). B follows A's kind no more than it follows anything reported there."""
+    rng = np.random.default_rng(seed)
+    out, i = [], 0
+    rep_of = lambda d: dt.datetime(d.year, d.month, d.day, 0, 15, tzinfo=dt.timezone.utc) + dt.timedelta(days=1)
+    d = first
+    while d <= last:
+        todo = [(code, d, 10 + 20 * rng.random(), 20 + 20 * rng.random(), 0)
+                for code, rate in (("141", A_PER_DAY), ("040", A_PER_DAY), ("173", BASE_PER_DAY))
+                for _ in range(rng.poisson(rate))]
+        while todo:
+            code, day, lat, lon, gen = todo.pop()
+            out.append(ev(i, code, day, lat, lon, rep_of(day), actors=("COP",) if code == "173" else ("CVL",),
+                          host=f"h{i % 4}.example")); i += 1
+            if gen < 5 and rng.random() < p_spawn and day + dt.timedelta(days=3) <= last:
+                todo.append(("173", day + dt.timedelta(days=int(rng.integers(1, 4))),
+                             lat + 0.1 * rng.standard_normal(), lon + 0.1 * rng.standard_normal(), gen + 1))
+        d += dt.timedelta(days=1)
+    return out

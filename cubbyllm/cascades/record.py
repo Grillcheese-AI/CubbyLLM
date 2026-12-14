@@ -101,10 +101,12 @@ def _searches(frame) -> Searches:
     return frame._searches
 
 
-def controls(frame: Frame, a, link: Link, before: int) -> tuple[int, int]:
-    """(windows with B, windows) among ``a``'s control windows, B reported before ``before``."""
+def controls(frame: Frame, a, link: Link, before: int, since_day: int | None = None) -> tuple[int, int]:
+    """(windows with B, windows) among ``a``'s control windows, B reported before ``before``; with ``since_day``
+    (step 1b's window), only the windows that start on or after that day."""
     s = _searches(frame)
-    hits = [s.earliest(a, link, sh) < before for sh in control_shifts(link.lag) if frame.covered(a, sh)]
+    hits = [s.earliest(a, link, sh) < before for sh in control_shifts(link.lag)
+            if frame.covered(a, sh) and (since_day is None or a.day - sh + 1 >= since_day)]
     return sum(hits), len(hits)
 
 
@@ -115,28 +117,34 @@ def thin(frame: Frame, ix: np.ndarray, cap: int) -> np.ndarray:
     return ix if len(ix) <= cap else ix[frame.u[ix] < cap / len(ix)]
 
 
-def history(frame: Frame, link: Link, t0: int, d0: int, a_ix: np.ndarray | None = None) -> tuple[int, int, int, int]:
+def history(frame: Frame, link: Link, t0: int, d0: int, a_ix: np.ndarray | None = None,
+            since: tuple[int, int] | None = None) -> tuple[int, int, int, int]:
     """(followed, total, control windows with B, control windows) among A happenings reported before ``t0`` whose
     window closed before day ``d0`` (at most ~``HISTORY`` of them, ``thin``); B counted only when reported before
-    ``t0``."""
+    ``t0``. ``since`` (step 1b: (instant, day), 24 months before ``t0``) keeps only the A happenings reported from the
+    instant on and the control windows that start from the day on."""
     s = _searches(frame)
     a_ix = frame.of(link.a) if a_ix is None else a_ix
-    ix = a_ix[(frame.reported[a_ix] < t0) & (frame.day[a_ix].astype(np.int64) + link.lag < d0)]
+    ok = (frame.reported[a_ix] < t0) & (frame.day[a_ix].astype(np.int64) + link.lag < d0)
+    if since is not None:
+        ok &= frame.reported[a_ix] >= since[0]
+    ix = a_ix[ok]
     k = n = kc = nc = 0
     for i in thin(frame, ix, HISTORY):
         a = frame.h[i]
         n += 1
         k += s.earliest(a, link) < t0
-        ck, cn = controls(frame, a, link, t0)
+        ck, cn = controls(frame, a, link, t0, None if since is None else since[1])
         kc += ck; nc += cn
     return k, n, kc, nc
 
 
-def forecast(frame: Frame, link: Link, a, month: Month, hist: tuple | None = None) -> tuple[float, float]:
+def forecast(frame: Frame, link: Link, a, month: Month, hist: tuple | None = None,
+             since: tuple[int, int] | None = None) -> tuple[float, float]:
     """(the link's forecast, the base rate) for a firing ``a`` in ``month``, from what ``frame`` holds reported before
-    the month began."""
-    k, n, kc, nc = hist if hist is not None else history(frame, link, month.t0, month.d0)
-    ok, on = controls(frame, a, link, month.t0)
+    the month began (``since``: step 1b's window, as ``history`` reads it)."""
+    k, n, kc, nc = hist if hist is not None else history(frame, link, month.t0, month.d0, since=since)
+    ok, on = controls(frame, a, link, month.t0, None if since is None else since[1])
     b = (kc + ok + 0.5) / (nc + on + 1.0)
     return (k + ALPHA * b) / (n + ALPHA), b
 

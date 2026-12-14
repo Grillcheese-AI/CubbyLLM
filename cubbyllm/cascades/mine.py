@@ -11,6 +11,11 @@ of 2023), the pairs where B follows A within L days and D km more often than B's
 - **Kept** when, over the sampled A happenings: ``p - b >= MIN_GAP`` and ``z >= Z_MIN`` (one-sided, against the base
   rate b), at least ``MIN_EPISODES`` distinct episodes (followed A happenings, one per ISO week and region), and
   at least ``MIN_HOSTS`` source hosts on each side. Of a pair's (L, D) variants, the one with the largest z.
+- **Past the burst baseline** (step 1b, ``burst=True``; off, step 1's links are unchanged): B's rate after a happening
+  of *any* kind in A's country (``SAMPLE`` of them, evenly spread, windows closed before the cutoff), shrunk as the
+  base rate is, (k + 1/2) / (n + 1). A link is kept only past it too, by the same rules (gap >= ``MIN_GAP``, z >=
+  ``Z_MIN`` against it): A's kind must carry something "a happening was reported here" does not (news comes in
+  bursts; ``validation/cascades_burst_check_0134.py`` found it explained half the gap of 70% of step 1's links).
 
 No external model writes a link: counts, distances and days.
 
@@ -51,11 +56,25 @@ def _sample(ix: np.ndarray, n: int) -> np.ndarray:
 
 
 class Miner:
-    def __init__(self, frame: Frame, cutoff: dt.datetime) -> None:
-        self.f, self.cut_day = frame, day_of(cutoff)
+    def __init__(self, frame: Frame, cutoff: dt.datetime, burst: bool = False) -> None:
+        self.f, self.cut_day, self.burst = frame, day_of(cutoff), burst
         self.kinds = frame.roots                                          # B kinds: the root kinds, by root id
         self.root = frame.root_id
         self.shifts = tuple(sorted({s for L in LAGS for s in control_shifts(L)}))
+        self._any: dict[str, tuple] = {}
+
+    def any_rate(self, country: str) -> tuple[np.ndarray, int]:
+        """(B followed [nL, nD, nK], n) over ``SAMPLE`` happenings of any kind in ``country``, windows closed."""
+        if country not in self._any:
+            every = self.f.in_country(country, -(1 << 30), 1 << 30)
+            every = _sample(every[self.f.day[every].astype(np.int64) + max(LAGS) < self.cut_day], SAMPLE)
+            hit = np.zeros((len(LAGS), len(KMS), len(self.kinds)))
+            for i in every:
+                minlag = self.search(self.f.h[i], 0)[0]
+                for li, L in enumerate(LAGS):
+                    hit[li] += minlag <= L
+            self._any[country] = (hit, len(every))
+        return self._any[country]
 
     def search(self, a, shift: int) -> tuple[np.ndarray, np.ndarray]:
         """(min lag, the B at it) per (D, B kind) from ``a``'s place, ``shift`` days back; FAR / -1 when none."""
@@ -118,6 +137,13 @@ class Miner:
                     z = (p - b) / math.sqrt(b * (1 - b) / n)
                     if p - b < MIN_GAP or z < Z_MIN:
                         continue
+                    z_any = q_any = None
+                    if self.burst:
+                        ahit, an = self.any_rate(country)
+                        q_any = (ahit[LAGS.index(L), di, kb] + 0.5) / (an + 1.0)
+                        z_any = (p - q_any) / math.sqrt(q_any * (1 - q_any) / n)
+                        if p - q_any < MIN_GAP or z_any < Z_MIN:
+                            continue
                     hs = [self.f.h[a_ix[r]] for r in rows]
                     bs = [self.f.h[arg[r, di, kb]] for r in rows]
                     episodes = len({(date_of(h.day).isocalendar()[:2], h.region) for h in hs})
@@ -130,16 +156,19 @@ class Miner:
                     dists = np.array([self.f.km_from(h, np.array([bb.idx]))[0] for h, bb in zip(hs, bs)])
                     kb_name = self.kinds[kb]
                     if kb_name not in best or z > best[kb_name][0]:
-                        best[kb_name] = (z, L, D, p, b, episodes, lags, dists)
+                        best[kb_name] = (z, L, D, p, b, episodes, lags, dists, q_any, z_any)
         out = []
-        for kb_name, (z, L, D, p, b, episodes, lags, dists) in sorted(best.items()):
+        for kb_name, (z, L, D, p, b, episodes, lags, dists, q_any, z_any) in sorted(best.items()):
+            rec = {"z": round(z, 2), "sampled": nA}
+            if q_any is not None:
+                rec.update(p_any=round(float(q_any), 4), z_any=round(float(z_any), 2))
             q = lambda v: tuple(round(float(x), 1) for x in np.percentile(v, (25, 50, 75)))
             out.append(Link(id=f"learned:{ka}@{country}->{kb_name}:{L}d:{'any' if D is None else int(D)}km",
                             origin="learned", a=Pattern((ka,), place=country), b=Pattern((kb_name,)),
                             rel=Relation(same_place="country"), lag=L, km=D,
                             direction="harm" if kb_name.split(":")[1] >= "10" else "good",
                             whom=f"people in {country}", p=round(p, 4), base=round(b, 4), episodes=episodes,
-                            lags=q(lags), dists=q(dists), record={"z": round(z, 2), "sampled": nA}))
+                            lags=q(lags), dists=q(dists), record=rec))
         return out
 
     def mine(self, log=None) -> list[Link]:
@@ -152,6 +181,7 @@ class Miner:
         return links
 
 
-def learn(store, cutoff: dt.datetime, first_day: int | None = None, log=None) -> list[Link]:
-    """The links learned from what ``store`` holds reported before ``cutoff`` (nothing after it is read)."""
-    return Miner(Frame.from_store(store, cutoff, MIN_SOURCES, first_day), cutoff).mine(log)
+def learn(store, cutoff: dt.datetime, first_day: int | None = None, log=None, burst: bool = False) -> list[Link]:
+    """The links learned from what ``store`` holds reported before ``cutoff`` (nothing after it is read); ``burst``:
+    step 1b's rule, kept only past the burst baseline too."""
+    return Miner(Frame.from_store(store, cutoff, MIN_SOURCES, first_day), cutoff, burst).mine(log)

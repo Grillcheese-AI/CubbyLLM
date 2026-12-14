@@ -1,0 +1,23 @@
+{
+ "store_before": 0,
+ "approved": "Yes, fetch it (Nick, 2026-12-14)",
+ "gdelt_history": [
+  {
+   "files": 32064,
+   "rows": 33964100,
+   "kept": 889786,
+   "seconds": 811,
+   "status": {
+    "200": 32063,
+    "404": 1
+   }
+  }
+ ],
+ "history_kept": 889786,
+ "counts_rows": 907551,
+ "store_after": 0,
+ "store_bytes": 83193856,
+ "worlds": {},
+ "precision": {},
+ "by_feed": {}
+}

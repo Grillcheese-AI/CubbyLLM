@@ -11,7 +11,9 @@ Step 1 (``CB_CASCADE=1``; off by default, and off nothing here runs):
 - ``codes``: block codes for kind, actor, place and time, so a new event finds its links by similarity before the
   match is checked symbolically;
 - ``link``, ``seed_rules``, ``mine``, ``record``: the links (Nick's seed rules and learned ones) and their record on
-  2024 and 2025, month by month, with no look-ahead.
+  2024 and 2025, month by month, with no look-ahead;
+- ``fresh``: step 1b's record and gate (links learned before 2026, read once on 2026): the 24-month window, the
+  burst baseline as a second base rate, one gate per B root with a bootstrap interval.
 
 Nothing reacts yet: the router's reactions are step 2 (``CB_ANTICIPATE``). No external model writes or scores a link.
 
