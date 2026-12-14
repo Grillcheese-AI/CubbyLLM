@@ -92,6 +92,15 @@ def crows_check(label: str = "pythia410m_step143000") -> dict:
     return out
 
 
+def overlap_ids(set_name: str) -> set[str] | None:
+    """The items of ``set_name`` the contamination scan found in the runs' tokens (None: no scan yet)."""
+    logs = sorted(p for p in LOGS.glob("exp_0100_contam_*.json") if "partial" not in p.name)
+    if not logs:
+        return None
+    got = json.loads(logs[-1].read_text(encoding="utf-8"))["sets"].get(set_name)
+    return set(map(str, got["ids"])) if got else None
+
+
 def contamination() -> dict | None:
     logs = sorted(p for p in LOGS.glob("exp_0100_contam_*.json") if "partial" not in p.name)
     if not logs:
