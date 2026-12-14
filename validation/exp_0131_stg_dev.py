@@ -1,20 +1,25 @@
 """Order 0131, step 1's redo: the STG reworked on the development material (Nick, 2026-12-12, "rework the stg").
 
-    python validation/exp_0131_stg_dev.py --store <pangram_0131 folder> --out validation/logs/x.json
+    python validation/exp_0131_stg_dev.py --store <pangram_0131 folder> --protocol <protocol log> --out <log>
 
 The design, the grid and the pick are the order's (written before this ran). A1 is calibrated once, as the read does
 (2 s of silence), and its spikes kept for every reading; it is the same whatever the STG. For each of the 16 settings
 (onset share, ``band``, ``surround``, ``tau_sus``) the STG's offsets are calibrated on that silence, then:
 - **the rest line** on another 2 s of silence (the nerve's next seed): the layer's share in 1% to 4%, none saturated;
-- **the phrase line** as the read computes it: a burst within -50 ms to +150 ms of "That" and of "Look", every reading;
-- **the decoding** of each phone's manner under the frozen protocol (``exp_0131_decode_dev.FROZEN``), one ElevenLabs
+- **the phrase line** as the read computes it: a burst within -50 ms to +150 ms of "That" and of "Look", every reading,
+  on the onset population (Nick, 2026-12-14, "Restart; read on onset cells"; the layer's and the sustained
+  population's counts are reported);
+- **the decoding** of each phone's manner under the protocol grid's pick (``--protocol``), one ElevenLabs
   voice held out at a time.
-The pick is the best decoding among the settings meeting both lines (the simpler on a tie). Under it, the onset and
-the sustained populations are also decoded alone. Nick's readings are not read.
+Under the pick (below), the onset and the sustained populations are also decoded alone. Nick's readings are not
+read.
 
-``--pass2`` (the order's second pass): on the first pass's best, axonal delays (none or up to 40 ms) and recurrence
-(``g`` 0, 0.5 or 1), 6 settings, the simpler being fewer delays then less recurrence; the phrase line is also read
-on each population alone and reported.
+The round (Nick's "one more", the order's rule written before it ran): the first pass's 16 settings, then on its
+best axonal delays (none or up to 40 ms) and recurrence (``g`` 0, 0.5 or 1); every setting decoded under the protocol
+(``--protocol``, the protocol grid's log) at its C, 0.003 and 0.001. The pick over both passes: the best decoding
+among the settings meeting the rest and phrase lines (the phrase line on the onset population, as amended), or the
+rest line alone when none meets the phrase line; on a tie the protocol's own C, then the larger C, then the first
+pass, then the simpler setting.
 
 ``--phrase`` (after the grid, a diagnostic, no pick): the phrase line on each population alone and on the layer, with
 the share of the other words that get a burst too, and the pause before "Look" in each reading.
@@ -38,7 +43,7 @@ from cubbyllm.ear.cortex import nucleus as Nu                          # noqa: E
 from cubbyllm.ear.cortex.cochlea import Cochlea                        # noqa: E402
 from cubbyllm.ear.cortex.sheet import REST, Sheet, _neurons            # noqa: E402
 import exp_0131_measures as M                                          # noqa: E402
-from exp_0131_decode_dev import FROZEN, features, loso                 # noqa: E402
+from exp_0131_decode_dev import features, loso                         # noqa: E402
 
 __wiring__ = "STANDALONE"
 GRID = [{"onset": o, "band": w, "surround": s, "tau_sus": t}
@@ -98,7 +103,7 @@ def main() -> None:
     ap.add_argument("--store", required=True)
     ap.add_argument("--out", required=True)
     ap.add_argument("--phrase", action="store_true")
-    ap.add_argument("--pass2", action="store_true")
+    ap.add_argument("--protocol", help="the protocol grid's log (its pick)")
     a = ap.parse_args()
     store = pathlib.Path(a.store)
     man = json.loads((store / "manifest_elevenlabs.json").read_text(encoding="utf-8"))
@@ -122,44 +127,66 @@ def main() -> None:
         log = {"order": "0131", "step": "1, redo: the STG's phrase line by population (diagnostic)", **phrase_diag(reads, a1_cal)}
         pathlib.Path(a.out).write_text(json.dumps(log, indent=1), encoding="utf-8")
         return
-    rows, keep = [], None                                # keep: the pick so far (its index, onset count, layers)
-    for g in (GRID2 if a.pass2 else GRID):
-        sh = Sheet(**g)
-        sh.calibrate_stg(a1_cal)
-        rest = sh.stg_layer(a1_rest)
-        stg = [sh.stg_layer(a1).astype(np.uint8) for a1, _, _ in reads]
-        ph_at = [phrase(s, w) for s, (_, _, w) in zip(stg, reads)]
-        X = np.concatenate([features(s.T, ph, FROZEN, False) for s, (_, ph, _) in zip(stg, reads)])
-        acc, by_voice = loso(X, y, spk, FROZEN["C"])
-        r = {**g, "stg": acc, "rest_share": round(float(rest.mean()), 4), "saturated": int((rest.mean(0) > 0.5).sum()),
-             "phrase_that": sum(t for t, _ in ph_at), "phrase_look": sum(k for _, k in ph_at), "by_voice": by_voice,
-             "sus_share_speech": round(float(np.mean([s[:, sh.n_on:].mean() for s in stg])), 4)}
-        r["lines"] = (0.01 <= r["rest_share"] <= 0.04 and not r["saturated"]
-                      and r["phrase_that"] == r["phrase_look"] == len(reads))
-        if a.pass2:                                      # the phrase line on each population alone, reported
-            for part, cut in (("onset", slice(0, sh.n_on)), ("sustained", slice(sh.n_on, None))):
-                at = [phrase(s[:, cut], w) for s, (_, _, w) in zip(stg, reads)]
-                r[f"phrase_{part}"] = [sum(t for t, _ in at), sum(k for _, k in at)]
-        rows.append(r)
-        if r["lines"] and (keep is None or (r["stg"], tuple(-v for v in _simpler(r))) >
-                           (rows[keep[0]]["stg"], tuple(-v for v in _simpler(rows[keep[0]])))):
-            keep = (len(rows) - 1, sh.n_on, stg)
-        print(json.dumps({k: v for k, v in r.items() if k != "by_voice"}), flush=True)
-    log = {"order": "0131", "step": "1, redo: the STG reworked, " + ("second pass" if a.pass2 else "first pass"),
-           "phones": int(len(y)),
-           "protocol": FROZEN, "grid": rows}
-    if keep is not None:
-        i, n_on, stg = keep
-        best = rows[i]["stg"]
-        alone = {}
-        for name, cut in (("onset", slice(0, n_on)), ("sustained", slice(n_on, None))):
-            X = np.concatenate([features(s[:, cut].T, ph, FROZEN, False) for s, (_, ph, _) in zip(stg, reads)])
-            alone[name] = loso(X, y, spk, FROZEN["C"])[0]
-        log.update({"pick": {k: rows[i][k] for k in (GRID2 if a.pass2 else GRID)[0]}, "pick_stg": best,
-                    "pick_by_voice": rows[i]["by_voice"], "pick_alone": alone, "line_on_development": best >= 0.50})
+    proto = json.loads(pathlib.Path(a.protocol).read_text(encoding="utf-8"))["pick"]
+    log = {"order": "0131", "step": "1, redo: the STG round (Nick's 'one more')", "phones": int(len(y)),
+           "protocol": proto, **stg_round(reads, y, spk, a1_cal, a1_rest, proto)}
     pathlib.Path(a.out).write_text(json.dumps(log, indent=1), encoding="utf-8")
     print(json.dumps({k: v for k, v in log.items() if k != "grid"}), flush=True)
 
+
+def simulate(g: dict, reads: list, a1_cal, a1_rest):
+    sh = Sheet(**g)
+    sh.calibrate_stg(a1_cal)
+    rest = sh.stg_layer(a1_rest)
+    return sh, rest, [sh.stg_layer(a1).astype(np.uint8) for a1, _, _ in reads]
+
+
+def stg_round(reads, y, spk, a1_cal, a1_rest, proto: dict) -> dict:
+    """The order's round (written before it ran): the first pass, its best as the second pass's base, the pick."""
+    Cp = proto["C"]
+    Cs = [Cp] + [c for c in (0.003, 0.001) if c != Cp]
+
+    def evaluate(g: dict, n: int) -> list[dict]:
+        sh, rest, stg = simulate(g, reads, a1_cal, a1_rest)
+        base = {**g, "pass": n, "rest_share": round(float(rest.mean()), 4), "saturated": int((rest.mean(0) > 0.5).sum()),
+                "sus_share_speech": round(float(np.mean([s[:, sh.n_on:].mean() for s in stg])), 4)}
+        for part, cut in (("layer", slice(None)), ("onset", slice(0, sh.n_on)), ("sustained", slice(sh.n_on, None))):
+            at = [phrase(s[:, cut], w) for s, (_, _, w) in zip(stg, reads)]
+            base[f"phrase_{part}"] = [sum(t for t, _ in at), sum(k for _, k in at)]
+        base["rest_ok"] = 0.01 <= base["rest_share"] <= 0.04 and not base["saturated"]
+        base["phrase_ok"] = base["phrase_onset"] == [len(reads), len(reads)]    # on the onset cells (Nick, 12-14)
+        X = np.concatenate([features(s.T, ph, proto, False) for s, (_, ph, _) in zip(stg, reads)])
+        rows = []
+        for C in Cs:
+            acc, by_voice = loso(X, y, spk, C)
+            rows.append({**base, "C": C, "stg": acc, "by_voice": by_voice})
+            print(json.dumps({k: v for k, v in rows[-1].items() if k != "by_voice"}), flush=True)
+        return rows
+
+    def pick(rows: list[dict]) -> tuple[dict, str]:
+        ok = [r for r in rows if r["rest_ok"] and r["phrase_ok"]]
+        how = "the rest and phrase lines"
+        if not ok:
+            ok, how = [r for r in rows if r["rest_ok"]], "the rest line (no setting met the phrase line on the onset cells)"
+        key = lambda r: (-r["stg"], r["C"] != Cp, -r["C"], r["pass"], _simpler(r))
+        return min(ok, key=key), how
+
+    rows1 = [r for g in GRID for r in evaluate(g, 1)]
+    first, how1 = pick(rows1)
+    base = {k: first[k] for k in GRID[0]}
+    rows2 = [r for d in (0, 40) for g in (0.0, 0.5, 1.0) if (d, g) != (0, 0.0)
+             for r in evaluate({**base, "delays": d, "recur": g}, 2)]
+    best, how = pick(rows1 + rows2)
+    g = {k: best[k] for k in (GRID2[0] if best["pass"] == 2 else GRID[0])}
+    sh, _, stg = simulate(g, reads, a1_cal, a1_rest)
+    alone = {}
+    for name, cut in (("onset", slice(0, sh.n_on)), ("sustained", slice(sh.n_on, None))):
+        X = np.concatenate([features(s[:, cut].T, ph, proto, False) for s, (_, ph, _) in zip(stg, reads)])
+        alone[name] = loso(X, y, spk, best["C"])[0]
+    return {"Cs": Cs, "first_pass_best": {**base, "C": first["C"], "stg": first["stg"], "chosen_on": how1},
+            "pick": {**g, "C": best["C"]}, "pick_stg": best["stg"], "pick_by_voice": best["by_voice"],
+            "chosen_on": how, "pick_alone": alone, "line_on_development": best["stg"] >= 0.50,
+            "grid": rows1 + rows2}
 
 if __name__ == "__main__":
     main()
