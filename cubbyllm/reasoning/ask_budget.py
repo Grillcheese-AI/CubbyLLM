@@ -28,18 +28,15 @@ _local = threading.local()
 
 
 def budget_s() -> float | None:
-    """The budget in seconds; None when off (unset, empty or not a positive number) or inside ``unbounded()``. Under
-    order 0130's stress budget (``CB_STRESS_BUDGET=1``), scaled down by the load, at most by half."""
+    """The budget in seconds; None when off (unset, empty or not a positive number) or inside ``unbounded()``. Order
+    0130's stress budget never scales it: stress cuts deliberation, never the wait for facts (Cowork, 2026-12-14)."""
     if getattr(_local, "unbounded", False):
         return None
     try:
         v = float(os.environ.get("CB_ASK_BUDGET") or 0)
     except ValueError:
         return None
-    if v <= 0:
-        return None
-    from ..affect import stress_budget
-    return stress_budget.seconds(v) if stress_budget.on() else v
+    return v if v > 0 else None
 
 
 @contextlib.contextmanager

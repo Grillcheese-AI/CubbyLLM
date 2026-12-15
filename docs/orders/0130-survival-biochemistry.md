@@ -1,5 +1,5 @@
 # 0130 — Survival biochemistry: a stress axis, danger maps, and neurons that keep their balance
-status: approved (Nick, 2026-12-10: "we need to implement this", with his notes on threat, reward and homeostasis); three steps, each read before the next opens on its taker's side; taker: steps 1 and 2 Code A (after 0121), step 3 Code B (after 0127, before 0129), unless Nick moves them; step 1: fix ordered (the line met on 2026-12-14; the cold read's kill fired, 1 right answer lost to the deadline under load; Cowork's ruling the same day: the kill stands, the budget leaves the ask's deadline as set, then both reads again; see the Report)
+status: approved (Nick, 2026-12-10: "we need to implement this", with his notes on threat, reward and homeostasis); three steps, each read before the next opens on its taker's side; taker: steps 1 and 2 Code A (after 0121), step 3 Code B (after 0127, before 0129), unless Nick moves them; step 1: fix built, its two reads wait for Nick's go for the card (Code A, 2026-12-14: the budget leaves the ask's deadline as set, as Cowork ruled after the cold read's kill; see the Report)
 written: 2026-12-10 by Cowork · approved: 2026-12-10 by Nick · hypothesis: step 1 none (an engineering step); step 2 H-A21, step 3 H-S17 (new) · follows: 0127 (the VM's outcomes move the hormones), 0110 and 0114 (the SNN), 0097 (the chemistry modulates the neurons)
 
 ## Why
@@ -373,4 +373,21 @@ its own; the shared cache was not touched), one turn a question with no warm tur
   turn in both, and the line's mean turn time under load is still lower. Card time on Nick's go.
 - **What it brings:** under pressure Cubby answers faster but still takes the time to check its facts, so stress never
   costs a right answer.
+
+### Step 1's fix (Code A, 2026-12-14), on the ruling
+- **Built:** the stress budget no longer scales the ask's deadline (0092's `CB_ASK_BUDGET`).
+  - `stress_budget.seconds` is gone. `ask_budget.budget_s` returns the deadline as set.
+  - The harness's `wall_s` and the exploratory lines are scaled as before. So are the striatum's order and talk's lean.
+  - Off: unchanged.
+- **Test:** `test_stress_never_cuts_the_wait_for_facts` (in `tests/affect/test_stress_budget_0130.py`). At load 0 and
+  load 1 the ask's deadline is 6 s and its clock runs, while the harness's `wall_s` goes from 10 s to 5 s. The
+  earlier test that expected 4.5 s at load 0.5 now checks only the harness's lines.
+- **What is left to stress on set A, as served for the line:** no harness is mounted (`PRESET_ARGS` has no
+  `--harness`), so `wall_s` does not apply. Under load, a turn keeps only the striatum asking the fast proposer first
+  and talk leaning direct (0 talk calls on set A).
+  - The warm line's mean under load was lower by 0.044 s, interval [-0.101, +0.007]. Its turns held almost no calls,
+    so the fix should leave it about where it was.
+  - "The mean still lower under load" may then come down to the noise. Said now, before the card is spent.
+- **The reads again:** the warm line and the cold read, on this build, unchanged otherwise. About 50 and 45 minutes
+  of card, on Nick's go.
 

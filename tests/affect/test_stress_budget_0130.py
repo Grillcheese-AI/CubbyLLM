@@ -51,7 +51,7 @@ def test_off_nothing_is_attached_and_every_part_returns_what_it_was_given(monkey
     c.nudge("this is urgent, a dangerous fire!")
     assert not hasattr(c.chem, "axis") and B.current() is None
     base = {"tool_calls": 8, "vm_runs": 16, "wall_s": 10.0, "reads": 256}
-    assert B.budget(base) == base and B.seconds(6.0) == 6.0
+    assert B.budget(base) == base
     assert B.fast_first(["emitter", "hippocampus"], {"hippocampus": 0.05, "emitter": 1.0}) == ["emitter", "hippocampus"]
     assert talk_mode.lean(Chat()) is None and talk_mode.of(Chat()) is None
     rec = {"plan": "p", "verified": False, "reason": "contradiction"}
@@ -132,8 +132,21 @@ def test_the_budget_halves_at_most_and_keeps_every_line_at_least_one(monkeypatch
     assert B.budget(base) == base
     monkeypatch.setenv("CB_STRESS_LOAD", "0.5")
     assert B.budget(base)["tool_calls"] == 6 and B.budget(base)["wall_s"] == 7.5
+
+
+def test_stress_never_cuts_the_wait_for_facts(monkeypatch):
+    """Cowork's ruling after the cold read (2026-12-14): the ask's deadline (0092) is the same at load 0 and load 1,
+    and so is the clock an ask runs under, while the harness's wall time still shrinks."""
+    monkeypatch.setenv("CB_STRESS_BUDGET", "1")
     monkeypatch.setenv("CB_ASK_BUDGET", "6")
-    assert ask_budget.budget_s() == pytest.approx(4.5)
+    seen = {}
+    for load in ("0", "1"):
+        monkeypatch.setenv("CB_STRESS_LOAD", load)
+        with ask_budget.clock() as c:
+            seen[load] = (ask_budget.budget_s(), c is not None and not ask_budget.over())
+        seen[load] += (B.budget({"wall_s": 10.0})["wall_s"],)
+    assert seen["0"][:2] == seen["1"][:2] == (6.0, True)
+    assert (seen["0"][2], seen["1"][2]) == (10.0, 5.0)
 
 
 def test_the_harness_frame_takes_the_scaled_budget(monkeypatch):
