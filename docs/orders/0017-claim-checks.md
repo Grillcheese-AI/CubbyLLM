@@ -1,6 +1,6 @@
 # 0017 — Claim checks: yes/no and tag questions, false premises, and no agreeing just to please
-status: proposed
-written: 2026-10-22 by Cowork (Nick: "what if someone asks: 'Napoleon was king of France wasn't he?'") · approved: — ·
+status: approved in part (Nick, 2026-12-15: "yes"): false premises in yes/no, tag and leading questions; the rest stays proposed. "Given that ..." premises are 0135's (done, `CB_PREMISE_CHECK=1`). Taker: Code A, after client mode
+written: 2026-10-22 by Cowork (Nick: "what if someone asks: 'Napoleon was king of France wasn't he?'") · approved: 2026-12-15 by Nick (the false-premise part) ·
 hypothesis: the ask loop, H-F2 (temporal worlds)
 
 ## Why
