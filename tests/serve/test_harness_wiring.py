@@ -265,3 +265,27 @@ def test_boot_serve_bootstraps_a_dev_config_from_the_brains_own_store(tmp_path, 
         assert h.replay(rec["turn_id"])["calls"][0]["name"] == "store.read"
     finally:
         uninstall_vm_door()
+
+
+def test_boot_serve_hashes_a_served_adapters_folder_and_refuses_when_it_changes(tmp_path, monkeypatch):
+    """Cubby's adapters are folders (weights, config, a log): the bare harness boots with them (it raised on
+    opening a folder, 2026-12-15), and a changed file in one refuses the next boot of the same config."""
+    import cubby_serve.harness_rules as R
+    from harness import RefuseToServe
+    monkeypatch.setenv(vault.KEY_ENV, "test-host-key")
+    monkeypatch.setattr(cc, "run_program_proto", fake_vm)
+    one = tmp_path / "talk" / "one.bin"
+    one.parent.mkdir()
+    one.write_bytes(b"\x01" * 8)
+    (tmp_path / "talk" / "lora.json").write_text("{}", encoding="utf-8")
+    assert R.file_sha(one) == __import__("hashlib").sha256(b"\x01" * 8).hexdigest()     # a file hashes as before
+    try:
+        h = boot_serve(FakeCubbyBrain(), None, ledger=Ledger(tmp_path / "a.db", vm_build="fake-vm"),
+                       adapters={"talk": str(one.parent)})
+        assert h.serving and h.config["adapters"]["talk"]["sha256"] == R.file_sha(one.parent)
+        one.write_bytes(b"\x02" * 8)
+        uninstall_vm_door()
+        with pytest.raises(RefuseToServe):
+            boot_serve(FakeCubbyBrain(), h.config, ledger=Ledger(tmp_path / "b.db", vm_build="fake-vm"))
+    finally:
+        uninstall_vm_door()

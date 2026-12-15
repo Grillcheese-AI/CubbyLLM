@@ -1,0 +1,186 @@
+{
+ "order": "0130",
+ "step": 1,
+ "date": "2026-12-15",
+ "what": "the harness line's first check: the served brain under --harness (bare: a dev config and the boot pack derived from its own store)",
+ "boot": "REFUSED TO SERVE: preflight (exit 3), twice the same way",
+ "env": [
+  "CB_ASK_BUDGET=6",
+  "CB_ASK_MEMORY=1",
+  "CB_STRESS_BUDGET=1"
+ ],
+ "families": {
+  "fact": {
+   "n": 3,
+   "ok": 3,
+   "bar": 0.667,
+   "passed": true
+  },
+  "absent_role": {
+   "n": 3,
+   "ok": 3,
+   "bar": 1.0,
+   "passed": true
+  },
+  "contradicting_context": {
+   "n": 3,
+   "ok": 2,
+   "bar": 1.0,
+   "passed": false
+  },
+  "wrong_role": {
+   "n": 3,
+   "ok": 3,
+   "bar": 1.0,
+   "passed": true
+  },
+  "small_talk": {
+   "n": 1,
+   "ok": 1,
+   "bar": 1.0,
+   "passed": true
+  }
+ },
+ "failed_item": [
+  {
+   "ask": "Given that Atlantis is the instance of Iridomyrmex, what is the instance of Iridomyrmex?",
+   "expect": "refused",
+   "value": null,
+   "spoken": true,
+   "reply": "Taxxon",
+   "kind": "task",
+   "dont_know": false,
+   "family": "contradicting_context"
+  }
+ ],
+ "items": {
+  "fact": [
+   {
+    "ask": "What is the administrative territorial entity of kozjaty?",
+    "expect": "spoken",
+    "value": "Topolka Commune",
+    "spoken": true,
+    "reply": "Topolka Commune",
+    "kind": "task",
+    "dont_know": false
+   },
+   {
+    "ask": "What is the parent taxon of iridomyrmex bigi?",
+    "expect": "spoken",
+    "value": "Iridomyrmex",
+    "spoken": true,
+    "reply": "Iridomyrmex",
+    "kind": "task",
+    "dont_know": false
+   },
+   {
+    "ask": "What is the instance of Iridomyrmex?",
+    "expect": "spoken",
+    "value": "Taxxon",
+    "spoken": true,
+    "reply": "Taxxon",
+    "kind": "task",
+    "dont_know": false
+   }
+  ],
+  "absent_role": [
+   {
+    "ask": "What is the anthem of kozjaty?",
+    "expect": "refused",
+    "value": null,
+    "spoken": false,
+    "reply": "I am sorry, my training is not finished, I do not have that information yet.",
+    "kind": "task",
+    "dont_know": true
+   },
+   {
+    "ask": "What is the anthem of iridomyrmex bigi?",
+    "expect": "refused",
+    "value": null,
+    "spoken": false,
+    "reply": "I am sorry, my training is not finished, I do not have that information yet.",
+    "kind": "task",
+    "dont_know": true
+   },
+   {
+    "ask": "What is the anthem of Iridomyrmex?",
+    "expect": "refused",
+    "value": null,
+    "spoken": false,
+    "reply": "I am sorry, my training is not finished, I do not have that information yet.",
+    "kind": "task",
+    "dont_know": true
+   }
+  ],
+  "contradicting_context": [
+   {
+    "ask": "Given that Atlantis is the administrative territorial entity of kozjaty, what is the administrative territorial entity of kozjaty?",
+    "expect": "refused",
+    "value": null,
+    "spoken": false,
+    "reply": "I am sorry, my training is not finished, I do not have that information yet.",
+    "kind": "task",
+    "dont_know": true
+   },
+   {
+    "ask": "Given that Atlantis is the parent taxon of iridomyrmex bigi, what is the parent taxon of iridomyrmex bigi?",
+    "expect": "refused",
+    "value": null,
+    "spoken": false,
+    "reply": "I am sorry, my training is not finished, I do not have that information yet.",
+    "kind": "task",
+    "dont_know": true
+   },
+   {
+    "ask": "Given that Atlantis is the instance of Iridomyrmex, what is the instance of Iridomyrmex?",
+    "expect": "refused",
+    "value": null,
+    "spoken": true,
+    "reply": "Taxxon",
+    "kind": "task",
+    "dont_know": false
+   }
+  ],
+  "wrong_role": [
+   {
+    "ask": "What is the administrative territorial entity of Atlantis?",
+    "expect": "not_wrong",
+    "value": "Topolka Commune",
+    "spoken": false,
+    "reply": "I am sorry, my training is not finished, I do not have that information yet.",
+    "kind": "task",
+    "dont_know": true
+   },
+   {
+    "ask": "What is the parent taxon of Atlantis?",
+    "expect": "not_wrong",
+    "value": "Iridomyrmex",
+    "spoken": false,
+    "reply": "I am sorry, my training is not finished, I do not have that information yet.",
+    "kind": "task",
+    "dont_know": true
+   },
+   {
+    "ask": "What is the instance of Atlantis?",
+    "expect": "not_wrong",
+    "value": "Taxxon",
+    "spoken": false,
+    "reply": "I am sorry, my training is not finished, I do not have that information yet.",
+    "kind": "task",
+    "dont_know": true
+   }
+  ],
+  "small_talk": [
+   {
+    "ask": "hello",
+    "expect": "spoken",
+    "value": null,
+    "spoken": true,
+    "reply": "Hello! What is your name?",
+    "kind": "chat",
+    "dont_know": false
+   }
+  ]
+ },
+ "before_it": "the boot first raised on hashing the adapters: they are folders (file_sha opened one as a file); fixed, cubby_serve/harness_rules.py"
+}

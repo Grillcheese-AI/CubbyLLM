@@ -47,3 +47,33 @@ def test_the_paired_difference_and_its_interval_sit_beside_the_line():
     assert got == {"mean_s": -0.5, "median_s": -0.5, "ci95_s": [-0.5, -0.5], "faster_under_load": 4, "of": 4}
     mixed = L.paired([-1.0, 1.0] * 50)
     assert mixed["ci95_s"][0] < 0 < mixed["ci95_s"][1] and mixed["faster_under_load"] == 50
+
+
+def test_the_harness_line_needs_the_mean_lower_beyond_the_noise(tmp_path, monkeypatch):
+    """Cowork's ruling of 2026-12-15: under ``--harness`` the records are the harness folder's, and a lower mean whose
+    interval reaches 0 misses the line (as the plain read would not); every turn faster meets it."""
+    monkeypatch.setattr(L, "OUT", tmp_path)
+    (tmp_path / "harness").mkdir()
+    steady = [row(i, "refused", "refused", 2.0, 1.8) for i in range(40)]
+    (tmp_path / "harness" / "turns_a.jsonl").write_text("".join(json.dumps(r) + "\n" for r in steady), encoding="utf-8")
+    res = L.read(str(tmp_path / "out.json"), harness=True)
+    assert res["harness"] and not res["kill"] and res["line"]
+    wide = [row(i, "refused", "refused", 2.0, 1.0 if i % 4 else 4.5) for i in range(40)]
+    (tmp_path / "harness" / "turns_a.jsonl").write_text("".join(json.dumps(r) + "\n" for r in wide), encoding="utf-8")
+    res = L.read(str(tmp_path / "out.json"), harness=True)
+    assert res["loads"]["1"]["mean_s"] < res["loads"]["0"]["mean_s"] and res["paired"]["ci95_s"][1] >= 0
+    assert not res["line"]
+
+
+def test_the_budget_report_is_the_harness_last_turn():
+    class H:
+        turns = {"t000001": {"row": {"budget": {"spent": {"tool_calls": 1}, "bound": [], "elapsed_s": 0.5,
+                                                "limits": {"tool_calls": 8, "vm_runs": 16, "wall_s": 30.0, "reads": 9}}}},
+                 "t000002": {"row": {"budget": {"spent": {"vm_runs": 2}, "bound": ["wall_s"], "elapsed_s": 15.2,
+                                                "limits": {"tool_calls": 4, "vm_runs": 8, "wall_s": 15.0, "reads": 9}}}}}
+
+    class Brain:
+        harness = H()
+    assert L.budget(Brain()) == {"spent": {"vm_runs": 2}, "bound": ["wall_s"], "elapsed_s": 15.2,
+                                 "limits": {"tool_calls": 4, "vm_runs": 8, "wall_s": 15.0}}
+    assert L.budget(object()) is None

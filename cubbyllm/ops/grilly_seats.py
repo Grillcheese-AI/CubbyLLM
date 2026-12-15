@@ -187,6 +187,19 @@ def generate(model, rows: list, max_new_tokens: int, eos: int, temperature: floa
     return _generate(model, rows, max_new_tokens, eos, temperature, top_k, g, hook)
 
 
+@contextmanager
+def rng_kept(g=None):
+    """grilly2's default sampler stream, set back on exit to where it was on entry (order 0132 step 1b: the warm-up's
+    decode must not move the draws a turn takes). grilly2's ``Generator.get_state`` is not implemented yet; its own
+    checkpoint (``grilly.utils.checkpoint``) keeps the stream through the native generator's state pair, as here."""
+    native = (g or grilly()).random.default_generator._g
+    state = native.get_state_pair()
+    try:
+        yield
+    finally:
+        native.set_state_pair(state)
+
+
 def _generate(model, rows, max_new_tokens, eos, temperature, top_k, g, hook) -> list:
     with g.no_grad():
         if temperature > 0:

@@ -9,7 +9,10 @@
 - **the night** (``CB_NIGHT_AT=HH:MM``) is the harness's night when it has one (the next generation beside the one
   serving, behind its gate), else ``sleep.py``'s cycle over the history and the practice log into the sleep folder
   (beside ``--learned``), as ``python -m cubbyllm.reasoning.sleep`` runs it by hand;
-- **a turn**: every POST calls ``touch(brain)``, which stops a nap at its next step or token.
+- **a turn**: every POST calls ``touch(brain)``, which stops a nap at its next step or token;
+- **the warm-up** (step 1b, ``CB_NAP_WARMUP=1``; off, the boot is unchanged): one short sampled decode on the programs
+  seat before the napper starts (``cubbyllm/reasoning/nap_warmup.py``), so the first nap does not pay the first
+  decode's one-time costs while a turn waits.
 
 Wired: WIRED (``cubby_serve.cli`` mounts it; ``cubby_serve.post.handle_post`` touches it).
 """
@@ -79,6 +82,11 @@ def mount(brain, args, log=print):
         out = pathlib.Path(args.learned).parent if getattr(args, "learned", None) else history.with_name("sleep")
         return sleep.sleep(day, out)
 
+    from cubbyllm.reasoning import nap_warmup
+    if nap_warmup.on():                                 # step 1b (CB_NAP_WARMUP=1): the first nap stops like the others
+        w = nap_warmup.run(loop.emitter)
+        log(f"naps: warm-up at boot, {w['rows']} rows x {w['tokens']} tokens in {w['s']:.2f}s" if w
+            else "naps: CB_NAP_WARMUP=1 but the programs seat does not sample: no warm-up")
     brain.napper = naps.Napper(work=work, night=night).start()
     brain.practice = pr
     at = naps.night_at()

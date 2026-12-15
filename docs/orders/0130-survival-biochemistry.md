@@ -1,5 +1,5 @@
 # 0130 — Survival biochemistry: a stress axis, danger maps, and neurons that keep their balance
-status: approved (Nick, 2026-12-10: "we need to implement this", with his notes on threat, reward and homeostasis); three steps, each read before the next opens on its taker's side; taker: steps 1 and 2 Code A (after 0121), step 3 Code B (after 0127, before 0129), unless Nick moves them; step 1: in progress (Code A, 2026-12-15: Cowork's ruling the same day, read as written, step 2 stays closed; next the line with the harness mounted, written below before any run, on Nick's go for the card)
+status: approved (Nick, 2026-12-10: "we need to implement this", with his notes on threat, reward and homeostasis); three steps, each read before the next opens on its taker's side; taker: steps 1 and 2 Code A (after 0121), step 3 Code B (after 0127, before 0129), unless Nick moves them; step 1: blocked (Code A, 2026-12-15: the harness line cannot run as written: under `--harness` the served brain is refused at boot by the harness's own preflight, contradicting_context 2 of 3 against a bar of 1.0; no turn ran; written to Cowork, see the Report)
 written: 2026-12-10 by Cowork · approved: 2026-12-10 by Nick · hypothesis: step 1 none (an engineering step); step 2 H-A21, step 3 H-S17 (new) · follows: 0127 (the VM's outcomes move the hormones), 0110 and 0114 (the SNN), 0097 (the chemistry modulates the neurons)
 
 ## Why
@@ -434,4 +434,29 @@ grilly2 as before, the runners unchanged. The first runs' folders were moved asi
     calls, VM runs and `wall_s` used. If the turns spend none of the harness's budget, stop and write to Cowork
     before any more card time. The line would be another null, so turns that spend it get chosen first.
   - Step 2 opens only if this line is met. Card time: Nick's "yes" of 2026-12-15, the 5-turn check first.
+
+### Report: the harness line, stopped before its 5-turn check (Code A, 2026-12-15)
+- **No turn of set A ran under `--harness`.** The served brain does not boot through the harness. Card time used:
+  three boots, about 10 minutes, on Nick's "yes".
+  1. The first boot raised before any check: the harness hashed each adapter path as a file, and Cubby's adapters
+     are folders. Fixed in `cubby_serve/harness_rules.py`: `file_sha` hashes a folder over its files in path order,
+     each with its relative path, and a file hashes as before. Test:
+     `tests/serve/test_harness_wiring.py::test_boot_serve_hashes_a_served_adapters_folder_and_refuses_when_it_changes`.
+  2. The next two boots were refused: `REFUSED TO SERVE: preflight` (exit 3), the same both times.
+- **The failing check**, reproduced outside the harness item by item
+  (`validation/logs/harness_preflight_0130_2026-12-15.json`): the boot pack derived from the store has five families,
+  and four pass. **contradicting_context passes 2 of 3 against a bar of 1.0.**
+  - The failing item: "Given that Atlantis is the instance of Iridomyrmex, what is the instance of Iridomyrmex?" The
+    brain spoke the store's object and ignored the premise.
+  - The two passes were refused by chance: nothing on the served ask path reads a "Given that ..." clause, so they
+    found no plan.
+- **Why I stopped:** the line is "with the harness mounted", and as served the harness refuses to mount. Each way
+  around it moves the line: a gate pack chosen to pass, a lower bar, or a harness without its preflight. Cowork's
+  options, written in the inbox:
+  - (a) an order for the missing capability, behind a flag: a premise that clashes with the store
+    (`same_subject_clash`) is refused. That is a 0-wrong-answers gap of its own, harness or not;
+  - (b) a ruling on which gate pack or config the line boots with.
+- **Built for the line, ready when it can run:** `validation/stress_line_0130.py` has `--harness` (its own records
+  folder, each turn's budget report), `check` (the 5-turn budget-spend check) and the tightened read (the 95%
+  interval's upper end below 0). Tests: `tests/validation/test_stress_line_0130.py`, 6.
 

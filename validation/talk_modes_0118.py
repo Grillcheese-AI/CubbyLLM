@@ -131,7 +131,9 @@ def prepare() -> dict:
     return meta
 
 
-def brain_served():
+def brain_served(harness: bool = False, extra: tuple = ()):
+    """The served brain; ``harness`` (order 0130's harness line) boots it through the harness, bare (a dev config);
+    ``extra``: more arguments (order 0132 step 1b: ``--history``, so the naps mount runs)."""
     from cubby_serve import cli
     from cubbyllm.local_paths import value
     models = value("CUBBY_MODELS")
@@ -139,7 +141,8 @@ def brain_served():
         raise SystemExit("CUBBY_MODELS is not set (the environment or paths.local.json)")
     os.environ.update(PRESET_ENV)
     ap = cli.parser()
-    args = ap.parse_args([a.replace("{models}", str(models)) for a in PRESET_ARGS] + ["--web", "off"])
+    args = ap.parse_args([a.replace("{models}", str(models)) for a in PRESET_ARGS] + ["--web", "off"]
+                         + (["--harness"] if harness else []) + list(extra))
     return cli.boot(args, ap)
 
 

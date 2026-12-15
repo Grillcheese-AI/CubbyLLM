@@ -12,6 +12,7 @@ import json
 import os
 import time
 from dataclasses import dataclass, field
+from pathlib import Path
 from typing import Any, Callable
 
 __wiring__ = "WIRED"
@@ -80,10 +81,18 @@ def sha(obj: Any) -> str:
 
 
 def file_sha(path: str | os.PathLike, chunk: int = 1 << 20) -> str:
+    """A file's sha256; a folder's (a served adapter is one: weights, config, its training log) is the sha256 over its
+    files in path order, each as its relative path and its bytes, so a renamed, added or changed file changes it."""
     h = hashlib.sha256()
-    with open(path, "rb") as f:
-        for b in iter(lambda: f.read(chunk), b""):
-            h.update(b)
+    root = Path(path)
+    files = sorted((q for q in root.rglob("*") if q.is_file()), key=lambda q: q.relative_to(root).as_posix()) \
+        if root.is_dir() else [root]
+    for q in files:
+        if root.is_dir():
+            h.update(q.relative_to(root).as_posix().encode("utf-8") + b"\0")
+        with open(q, "rb") as f:
+            for b in iter(lambda: f.read(chunk), b""):
+                h.update(b)
     return h.hexdigest()
 
 
