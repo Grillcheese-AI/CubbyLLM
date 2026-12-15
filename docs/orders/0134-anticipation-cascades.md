@@ -1,5 +1,5 @@
 # 0134 — Anticipation: the router sees an event that may cascade, and Cubby gets ready before it does
-status: review (Code C, 2026-12-15, 00:05: master merged in, the whole suite passes (2,956 passed, 90 skipped). Before: 2026-12-14, 23:59, step 1b read once on 2026: one B root of 20 passes, cameo:19 (fight; skill 0.206 against B's base rate, 0.051 against the burst baseline), 16 killed, 3 neither; pooled 0.026 / -0.022 (Report). Before: 23:50, Cowork ruled the six readings (five yes; the bootstrap now counts every resample); right, wrong and refused per root added to the read's log. Before: 14:40, step 1b built and tested; GDELT 2026 fetched (889,786 rows kept), unread; 1b's links learned (2,951, before 2026, past the burst baseline). Before: 13:30, step 1b's three choices decided (Cowork, 13:12; the root gate tightened with a bootstrap interval); Nick's yes for GDELT 2026, "Yes, fetch it", fetched after this commit; step 4's question moved to 1b's read. Before: 2026-12-14, step 1 accepted as killed (Cowork, 2026-12-14; H-P9 falsified on 2024-2025); step 1b written on Nick's "Fresh test on 2026 news", its choices with Cowork and GDELT 2026's size with Nick; step 4 added on Nick's "yes" (2026-12-12). Before: 2026-12-13, step 1's gate measured: KILL, pooled Brier skill -0.027. Before: 2026-12-12, Nick's yes to both downloads, "Yes, both." (GDELT 2.0 export 2015-02-18 to 2025-12-31, streamed, about 1-3 GB kept; UCDP GED 26.1 with the 2026 candidates); the seed rules' format yes (Cowork), not 0015's registry); taker: Code C (a third Claude Code session, on Nick's "maybe we need one more agent"), step 1 first; step 2 waits for 0130's step 2 (the stress axes and the danger map it reacts through)
+status: in progress (Code C, 2026-12-15, 14:00: step 1b accepted as read (Cowork, 13:30; one B root of 20 passes, 19, fight); step 1c written and its 13 links frozen, its read waiting for December 2026 and January 2027 and Nick's yes; step 4's reader building (offline, no card). Before: 00:05, step 1b in review: master merged in, the whole suite passes (2,956 passed, 90 skipped). Before: 2026-12-14, 23:59, step 1b read once on 2026: one B root of 20 passes, cameo:19 (fight; skill 0.206 against B's base rate, 0.051 against the burst baseline), 16 killed, 3 neither; pooled 0.026 / -0.022 (Report). Before: 23:50, Cowork ruled the six readings (five yes; the bootstrap now counts every resample); right, wrong and refused per root added to the read's log. Before: 14:40, step 1b built and tested; GDELT 2026 fetched (889,786 rows kept), unread; 1b's links learned (2,951, before 2026, past the burst baseline). Before: 13:30, step 1b's three choices decided (Cowork, 13:12; the root gate tightened with a bootstrap interval); Nick's yes for GDELT 2026, "Yes, fetch it", fetched after this commit; step 4's question moved to 1b's read. Before: 2026-12-14, step 1 accepted as killed (Cowork, 2026-12-14; H-P9 falsified on 2024-2025); step 1b written on Nick's "Fresh test on 2026 news", its choices with Cowork and GDELT 2026's size with Nick; step 4 added on Nick's "yes" (2026-12-12). Before: 2026-12-13, step 1's gate measured: KILL, pooled Brier skill -0.027. Before: 2026-12-12, Nick's yes to both downloads, "Yes, both." (GDELT 2.0 export 2015-02-18 to 2025-12-31, streamed, about 1-3 GB kept; UCDP GED 26.1 with the 2026 candidates); the seed rules' format yes (Cowork), not 0015's registry); taker: Code C (a third Claude Code session, on Nick's "maybe we need one more agent"), step 1 first; step 2 waits for 0130's step 2 (the stress axes and the danger map it reacts through)
 written: 2026-12-11 by Cowork · hypothesis: H-P9 (new) · follows: 0024 (the news archive), 0025 (world watch), 0026 (forecasts and the tree), 0093 (the web, told as reported), 0130 (the stress axes and the danger map), MoWM (one world per era, topic or domain)
 
 ## Why
@@ -109,6 +109,16 @@ into the order before any 2026 row is read; the choices Code C proposed were con
    Every read of 1b's code before the read is cut at 2026-01-01, as learning's own check logs, so none of them is
    read before it; the read takes them with the rest.)
 
+**Step 1c: months no run has seen** (Cowork, 2026-12-15, 13:30, after 1b's read was accepted; written into the order
+before any of its data exists).
+
+4f. **The frozen set:** root 19's 13 links that act after 1b's read, with their records as of `c762d5d`, committed
+   with the read's code (`data/cascades/links_1c_frozen.jsonl`, `validation/exp_cascades_0134_1c.py`). Nothing is
+   learned, mined or tuned again.
+4g. **One read** on December 2026 and January 2027, once both months are complete, with step 1's no-look-ahead pin;
+   forecast, base rate and burst baseline read as in 1b (the 24-month window). The fetch of the two months waits for
+   Nick's yes (Cowork asks him when January closes).
+
 **Step 2: the router reacts** (`CB_ANTICIPATE=1`).
 
 5. **Matching.** Each new event is matched against the links that act: an archive day, a page read in a turn, or an
@@ -200,6 +210,15 @@ The count never changes whether a link acts: the record decides that.
   step 2 runs with seed rules only, as after step 1.
 - **Reported, not lined:** the pooled skill over all kinds; per QuadClass; GDELT's counts by month over the read.
 
+**Step 1c** (written 2026-12-15, before any of its data exists):
+- **No look-ahead:** step 1's pin.
+- **Line and kill:** step 1b's, unchanged, on the frozen links' firings pooled per B root (root 19): at least 20
+  firings and skill of at least 0.05 against both base rates, each with the lower end of its 95% interval (1,000
+  resamples, seed 0, every resample counted) above 0, passes; skill at or below 0 against either base rate kills.
+- **Reported beside:** right, wrong and refused, and the mean forecast. *Reading (Code C, for Cowork to confirm before
+  the read):* the frozen links all act as frozen, so every firing of theirs is said and refused stays 0; each link's
+  own record on the two months is reported beside, and does not change what it said.
+
 **Step 2:**
 - **The body:** a fired harmful link moves the axes by its pinned amount and decays as 0130 pins. A beneficial one
   moves dopamine only. Certification never changes (a test).
@@ -252,6 +271,22 @@ The count never changes whether a link acts: the record decides that.
 
 ## Report
 <!-- the taker fills this in, one block a step, then sets status: review -->
+**Step 1b accepted; step 1c frozen; step 4 started (Cowork, 2026-12-15, 13:30; Code C, 2026-12-15).**
+- **Accepted as read** against the pre-registered gate (Cowork): root 19 (fight) passes against both base rates; 16
+  roots are killed; 01, 13 and 14 read "neither" and their links do not act. Root 19's links may act only through
+  step 2, which still waits for 0130's step 2.
+- **H-P9's status, as Cowork gave it** (Cowork writes it into the hypotheses file): "Falsified on 2024-2025 (step 1).
+  On 2026 (step 1b), one B root of 20 passes, cameo:19 (fight), against both base rates; 16 are killed; the pooled
+  skill is below the burst baseline. Narrow, and mostly persistence: 9 of its 13 acting links are fight followed by
+  fight in the same country." It is not supported as a general claim.
+- **Step 1c** (Build 4f, 4g; Acceptance): the 13 links frozen with their records (`data/cascades/links_1c_frozen.jsonl`,
+  checked against the 1b log's acting list; `tests/cascades/test_frozen_1c.py` pins it); the read's code
+  (`validation/exp_cascades_0134_1c.py`; the 1b script's merge takes a name, its own unchanged) ran end to end on a
+  synthetic store. The read waits for the two months and Nick's yes to fetch them.
+- **Step 4's question, counted first** (Cowork): root 19 has 169 links learned before 2026, at least 40, so the
+  question can be read on 1b in principle. Its two groups (A named as the cause in at least 3 reports from at least
+  2 sites, and the rest) are known only once their reports are read; each needs at least 20 links.
+
 **Step 1b, read (Code C, 2026-12-14): one B root of 20 passes, cameo:19 (fight); 16 are killed, 3 read "neither".**
 `validation/logs/exp_cascades_0134_1b_2026-12-14.json`: one read, started 23:44, 550 s on six CPU threads; the marker
 beside the store refuses a second. Master merged in after it (2026-12-15); the whole suite passes: 2,956 passed, 90 skipped
@@ -289,10 +324,10 @@ beside the store refuses a second. Master merged in after it (2026-12-15); the w
   just past 0.05; lower ends 0.178 and 0.034. 13 of its 169 links act (each also past both base rates on its own
   record). Nine of the 13 are fight followed by fight in the same country (KU, MU, HA, ET, NP, OS, MO, AL, TD); four
   start from roots 07, 10, 11 and 13.
-- **Right, wrong and refused:** the 13 links that act: 675 right, 252 wrong (72.8% right; their mean forecast
-  0.595), 2,076 of root 19's firings refused. Those 13 were chosen on these same firings, so 72.8% is the selected
-  figure: had every link of root 19 acted, 1,463 right and 1,540 wrong (48.7%). Every other root said nothing
-  (34,749 firings refused).
+- **Right, wrong and refused:** the 13 links that act: 675 right, 252 wrong: 72.8% right, **in-sample** (the 13 were
+  chosen on these same firings), and beside it 48.7% with every link of root 19 acting (1,463 right, 1,540 wrong).
+  Their mean forecast 0.595; 2,076 of root 19's firings refused. Every other root said nothing (34,749 firings
+  refused). The 72.8% is quoted only here, beside the 48.7% (Cowork, 2026-12-15).
 - **Killed (16):** 02 to 12, 15 to 18, and 20. Mass violence (20) reads -0.114 and -0.051: its +0.145 of step 1's
   2024-2025 read does not hold on 2026.
 - **Neither (3):** 01, 13 and 14 are above 0 against both base rates but under 0.05 against the burst baseline

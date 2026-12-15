@@ -78,12 +78,13 @@ def learn(a) -> None:
     print(json.dumps({k: out[k] for k in ("learned", "rows_after_cutoff", "by_b_root", "wall_s")}, indent=1))
 
 
-def merged(old: pathlib.Path, new: pathlib.Path) -> EventStore:
-    """Step 1's store and 2026's in a third file (sqlite's backup of the first, then the second's rows added: history
-    and events by id, counts added up, places joined); neither source is changed."""
-    out = old.parent / "events_1b_read.sqlite"
+def merged(old: pathlib.Path, new: pathlib.Path, name: str = "events_1b_read") -> EventStore:
+    """Step 1's store and 2026's in a third file, ``<name>.sqlite`` beside the first (sqlite's backup of the first,
+    then the second's rows added: history and events by id, counts added up, places joined); neither source is
+    changed. Step 1c merges 1b's file with its two months the same way."""
+    out = old.parent / f"{name}.sqlite"
     if out.exists():
-        out.rename(old.parent / f"_events_1b_read_{time.strftime('%Y%m%d%H%M%S')}.sqlite")   # moved aside, never lost
+        out.rename(old.parent / f"_{name}_{time.strftime('%Y%m%d%H%M%S')}.sqlite")   # moved aside, never lost
     src, db = sqlite3.connect(str(old)), sqlite3.connect(str(out))
     src.backup(db); src.close()
     db.execute("ATTACH DATABASE ? AS new", (str(new),))
