@@ -1,5 +1,5 @@
 # 0134 — Anticipation: the router sees an event that may cascade, and Cubby gets ready before it does
-status: in progress (Code C, 2026-12-14, 14:40: step 1b built and tested; GDELT 2026 fetched (889,786 rows kept), unread; 1b's links learned (2,951, before 2026, past the burst baseline); the one read waits on Cowork's word on six readings (Report). Before: 13:30, step 1b's three choices decided (Cowork, 13:12; the root gate tightened with a bootstrap interval); Nick's yes for GDELT 2026, "Yes, fetch it", fetched after this commit; step 4's question moved to 1b's read. Before: 2026-12-14, step 1 accepted as killed (Cowork, 2026-12-14; H-P9 falsified on 2024-2025); step 1b written on Nick's "Fresh test on 2026 news", its choices with Cowork and GDELT 2026's size with Nick; step 4 added on Nick's "yes" (2026-12-12). Before: 2026-12-13, step 1's gate measured: KILL, pooled Brier skill -0.027. Before: 2026-12-12, Nick's yes to both downloads, "Yes, both." (GDELT 2.0 export 2015-02-18 to 2025-12-31, streamed, about 1-3 GB kept; UCDP GED 26.1 with the 2026 candidates); the seed rules' format yes (Cowork), not 0015's registry); taker: Code C (a third Claude Code session, on Nick's "maybe we need one more agent"), step 1 first; step 2 waits for 0130's step 2 (the stress axes and the danger map it reacts through)
+status: in progress (Code C, 2026-12-14, 23:50: Cowork ruled the six readings (five yes; the bootstrap now counts every resample); right, wrong and refused per root added to the read's log; the one read of 2026 runs now. Before: 14:40, step 1b built and tested; GDELT 2026 fetched (889,786 rows kept), unread; 1b's links learned (2,951, before 2026, past the burst baseline). Before: 13:30, step 1b's three choices decided (Cowork, 13:12; the root gate tightened with a bootstrap interval); Nick's yes for GDELT 2026, "Yes, fetch it", fetched after this commit; step 4's question moved to 1b's read. Before: 2026-12-14, step 1 accepted as killed (Cowork, 2026-12-14; H-P9 falsified on 2024-2025); step 1b written on Nick's "Fresh test on 2026 news", its choices with Cowork and GDELT 2026's size with Nick; step 4 added on Nick's "yes" (2026-12-12). Before: 2026-12-13, step 1's gate measured: KILL, pooled Brier skill -0.027. Before: 2026-12-12, Nick's yes to both downloads, "Yes, both." (GDELT 2.0 export 2015-02-18 to 2025-12-31, streamed, about 1-3 GB kept; UCDP GED 26.1 with the 2026 candidates); the seed rules' format yes (Cowork), not 0015's registry); taker: Code C (a third Claude Code session, on Nick's "maybe we need one more agent"), step 1 first; step 2 waits for 0130's step 2 (the stress axes and the danger map it reacts through)
 written: 2026-12-11 by Cowork · hypothesis: H-P9 (new) · follows: 0024 (the news archive), 0025 (world watch), 0026 (forecasts and the tree), 0093 (the web, told as reported), 0130 (the stress axes and the danger map), MoWM (one world per era, topic or domain)
 
 ## Why
@@ -252,6 +252,28 @@ The count never changes whether a link acts: the record decides that.
 
 ## Report
 <!-- the taker fills this in, one block a step, then sets status: review -->
+**Step 1b, the readings ruled (Cowork, 2026-12-14, note of 23:58; Code C, 23:50): five yes, one change; then the
+read.**
+- **1, 2, 3, 4 and 6: yes,** as read below.
+- **5, changed:** every resample counts, those with no followed B too. Their skill is defined (a base rate is never
+  0, so neither is its Brier score) and is below 0 when the forecast sits above the base rate; leaving them out
+  raised the interval's lower end. In `fresh.interval`; a test pins it: 2 hits in 200 firings, skill 0.95 against
+  both base rates, now reads "neither" (lower end below 0), where the old rule, by hand on the same resamples, passed.
+- **The root gate was not computed in learning** (learning mines links; the gate is the read's), so there is nothing
+  to compute again; the links learned stay as they are.
+- **Right, wrong and refused per root** (`fresh.said`, in the read's log), over the scored firings: right, a link
+  that acts and B followed; wrong, a link that acts and B did not follow; refused, a link that does not act (nothing
+  said). Beside them: the mean forecast of what was said (a link says a scenario with its probability, so its wrong
+  are read against it), and, since a link's own record is read on these same firings, the counts as if every link of
+  a passing root had acted. Every scored firing goes beside the store (`firings_1b.jsonl`), so any count can be
+  taken again without a second read.
+- **Left as built:** the point skill, a root's or a link's, still reads none when no firing is followed by B (such a
+  root reads "void"). That only makes passing harder, and the log keeps the three Brier scores it comes from.
+- **Tests:** `tests/cascades` 64 passed (2 new: the few-hits root, `said`); `test_package_rules` and
+  `test_local_paths` pass. The whole suite, before the change: 2,946 passed, 90 skipped (404 s); the change touches
+  only `fresh.py` and the read's script. The trial on the synthetic store reads as before (lower ends 0.59 and 0.24:
+  it has no resample without a hit).
+
 **Step 1b, built (Code C, 2026-12-14): the three fixes in code; GDELT 2026 fetched, unread; learning; the read
 waits on six readings below.**
 - **Files:** `cubbyllm/cascades/fresh.py` (new: the burst baseline as a second base rate, the 24-month window, the

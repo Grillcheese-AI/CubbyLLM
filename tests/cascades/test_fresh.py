@@ -126,6 +126,34 @@ def test_a_root_passes_only_with_its_interval_above_zero():
     assert fresh.root_verdict(s, fresh.interval(beats_one, 200)).startswith("kill")
 
 
+def test_a_root_with_few_hits_fails_now_that_every_resample_counts():
+    """Two hits in 200 firings: about one resample in seven has no hit, and its skill (below 0) now counts, so the
+    interval's lower end falls below 0 and the root fails where, those resamples left out, it passed (Cowork,
+    2026-12-14, 23:58)."""
+    import numpy as np
+    fires = [("2026-01", .9, .01, .01, 1)] * 2 + [("2026-01", .02, .01, .01, 0)] * 198
+    s, lo = fresh.summary(fires), fresh.interval(fires)
+    assert s["skill"] > 0.9 and s["skill_burst"] > 0.9
+    assert lo[0] < 0 and lo[1] < 0 and fresh.root_verdict(s, lo) == "neither"
+    p, b, o = (np.array([f[i] for f in fires]) for i in (1, 2, 4))        # the old rule, by hand: no-hit ones left out
+    ix = np.random.default_rng(fresh.SEED).integers(0, len(fires), size=(fresh.BOOT, len(fires)))
+    keep = o[ix].any(1)
+    old = 1 - ((p[ix] - o[ix]) ** 2).mean(1)[keep] / ((b[ix] - o[ix]) ** 2).mean(1)[keep]
+    assert 0.8 < keep.mean() < 0.95 and np.percentile(old, 2.5) > 0
+
+
+def test_said_counts_right_wrong_and_refused_per_root():
+    a, b = Link.from_dict(PLANTED.to_dict()), Link.from_dict(NULL.to_dict())
+    a.acts, b.acts = True, False
+    recs = {a.id: {"firings": [("2026-01", .6, .1, .1, 1)] * 3 + [("2026-01", .6, .1, .1, 0)] * 2},
+            b.id: {"firings": [("2026-01", .2, .1, .1, 0)] * 4}}
+    out = fresh.said([a, b], recs, ["cameo:17"])
+    assert out["cameo:17"] == {"right": 3, "wrong": 2, "refused": 0, "root_right": 3, "root_wrong": 2,
+                               "p_mean_said": pytest.approx(.6)}
+    assert out["cameo:04"] == {"right": 0, "wrong": 0, "refused": 4, "root_right": 0, "root_wrong": 0,
+                               "p_mean_said": None}
+
+
 def test_quadclass_of_a_root():
     assert [fresh.quad(f"cameo:{r:02d}") for r in (1, 4, 5, 8, 9, 13, 14, 20)] == \
         ["verbal cooperation"] * 2 + ["material cooperation"] * 2 + ["verbal conflict"] * 2 + ["material conflict"] * 2

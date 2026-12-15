@@ -15,10 +15,12 @@ reported before 2026, past the burst baseline; read once on 2026, January to the
    (``read_1b.json``) is written before the read starts; the read refuses to run again once it exists.
    ``--trial`` (a synthetic store) skips the marker.
 
-The read's log (``exp_cascades_0134_1b_<date>.json``): the gate per root with its intervals and verdicts, the pooled
-skills and per QuadClass beside it (not lined), GDELT's counts by month over the window and the read, the firings by
-month, every link that acts and the 20 best that would act alone. Every link with its record goes beside the store
-(``links_1b.jsonl``; data, not committed).
+The read's log (``exp_cascades_0134_1b_<date>.json``): the gate per root with its intervals and verdicts, right, wrong
+and refused per root (``fresh.said``), the pooled skills and per QuadClass beside it (not lined), GDELT's counts by
+month over the window and the read, the firings by month, every link that acts and the 20 best that would act alone.
+Beside the store (data, not committed): every link with its record (``links_1b.jsonl``) and every scored firing
+(``firings_1b.jsonl``: link, root, acts, then month, forecast, base rate, burst baseline, outcome), so any count can be
+taken again without a second read.
 """
 from __future__ import annotations
 
@@ -142,7 +144,8 @@ def read(a) -> None:
            "caps": {"history": record.HISTORY, "firings_a_month": record.FIRINGS},
            "frame_happenings": len(frame), "history_rows": history.count(store.db),
            "fired": sum(r["fired"] for r in recs.values()), "scored": sum(r["n"] for r in recs.values()),
-           "gate": g, "acting": sorted(l.id for l in learned + seeds if l.acts),
+           "gate": g, "said": fresh.said(learned, recs, g["passing"]),
+           "acting": sorted(l.id for l in learned + seeds if l.acts),
            "learned_acting_alone": len(alone),
            "learned_acting_alone_top": [{"id": l.id, "text": l.text(), "record": l.record} for l in alone[:20]],
            "links_shown": [{"id": l.id, "text": l.text(), "p": l.p, "base": l.base, "record": l.record}
@@ -154,10 +157,14 @@ def read(a) -> None:
     with (old.path.parent / "links_1b.jsonl").open("w", encoding="utf-8", newline="\n") as f:
         for l in learned + seeds:
             f.write(json.dumps(l.to_dict(), ensure_ascii=False) + "\n")
+    with (old.path.parent / "firings_1b.jsonl").open("w", encoding="utf-8", newline="\n") as f:
+        for l in learned + seeds:
+            f.write(json.dumps({"id": l.id, "root": fresh.b_root(l), "origin": l.origin, "acts": l.acts,
+                                "firings": recs[l.id]["firings"]}) + "\n")
     log = pathlib.Path(a.log) if a.log else stamp("exp_cascades_0134_1b")
     log.write_text(json.dumps(out, indent=1), encoding="utf-8")
     print(json.dumps({k: out[k] for k in ("learned", "fired", "scored", "acting", "learned_acting_alone")}, indent=1))
-    print(json.dumps({"passing": g["passing"], "pooled": g.get("pooled")}, indent=1))
+    print(json.dumps({"passing": g["passing"], "pooled": g.get("pooled"), "said": out["said"]}, indent=1))
 
 
 def main() -> None:

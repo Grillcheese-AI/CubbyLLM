@@ -12,9 +12,12 @@
   base rates, and its mean forecast above both means.
 - **The gate, one per B root** (fix 3, CAMEO's 20 roots; QuadClass reported beside): a root passes when its links'
   firings, pooled, number >= 20 and have skill >= 0.05 against both base rates, and the lower end of each skill's
-  95% interval is above 0 (a bootstrap over the root's firings, ``BOOT`` resamples, seed 0; a resample with no
-  followed firing has no skill and is left out). A root is killed when either skill is at or below 0. Only a
-  passing root's links may act, each on its own record. Mass violence (root 20) gets no special treatment.
+  95% interval is above 0 (a bootstrap over the root's firings, ``BOOT`` resamples, seed 0, every resample counted:
+  one with no followed firing has a skill, below 0 when the forecast sits above the base rate; Cowork, 2026-12-14,
+  23:58). A root is killed when either skill is at or below 0. Only a passing root's links may act, each on its own
+  record. Mass violence (root 20) gets no special treatment.
+- **What was said** (``said``), per B root over the read's scored firings: right (a link that acts, B followed),
+  wrong (a link that acts, B did not follow), refused (a link that does not act: nothing said).
 
 A firing is (month, forecast, base rate, burst baseline, outcome). Nothing here reads a month's data reported after it
 began (``tests/cascades/test_fresh.py`` pins it, as ``test_record`` does for step 1).
@@ -112,16 +115,17 @@ def summary(fires: list[tuple]) -> dict:
 
 
 def interval(fires: list[tuple], boot: int = BOOT, seed: int = SEED, chunk: int = 20) -> tuple:
-    """The lower ends (2.5th percentile) of the two skills' bootstrap distributions over the firings."""
+    """The lower ends (2.5th percentile) of the two skills' bootstrap distributions over the firings. Every resample
+    counts, those with no followed firing too (a base rate is never 0, so its Brier score is not either)."""
     p, b, q, o = (np.array([f[i] for f in fires], dtype=float) for i in (1, 2, 3, 4))
     rng, n, sb, sq = np.random.default_rng(seed), len(fires), [], []
     for start in range(0, boot, chunk):
         ix = rng.integers(0, n, size=(min(chunk, boot - start), n))
         P, B, Q, O = p[ix], b[ix], q[ix], o[ix]
-        bs, bsb, bsq, ok = ((P - O) ** 2).mean(1), ((B - O) ** 2).mean(1), ((Q - O) ** 2).mean(1), O.any(1)
+        bs, bsb, bsq = ((P - O) ** 2).mean(1), ((B - O) ** 2).mean(1), ((Q - O) ** 2).mean(1)
         with np.errstate(divide="ignore", invalid="ignore"):
-            sb.append(np.where(ok & (bsb > 0), 1 - bs / bsb, np.nan))
-            sq.append(np.where(ok & (bsq > 0), 1 - bs / bsq, np.nan))
+            sb.append(np.where(bsb > 0, 1 - bs / bsb, np.nan))
+            sq.append(np.where(bsq > 0, 1 - bs / bsq, np.nan))
     lo = lambda v: None if np.isnan(v).all() else float(np.nanpercentile(v, 2.5))
     return lo(np.concatenate(sb)), lo(np.concatenate(sq))
 
@@ -174,3 +178,27 @@ def apply(links: list[Link], records: dict[str, dict], passing: list[str]) -> No
         r = records[l.id]
         l.record = {**l.record, **{k: v for k, v in r.items() if k != "firings"}, "acts_alone": r["acts"]}
         l.acts = bool(r["acts"]) and b_root(l) in passing
+
+
+def said(links: list[Link], records: dict[str, dict], passing: list[str]) -> dict:
+    """Per B root, over the scored firings: right, wrong and refused (above); ``p_mean_said``, the mean forecast of
+    what was said (the share of right it stands for); and, since a link's own record is read on these same firings,
+    ``root_right`` and ``root_wrong``: the counts if every link of a passing root had acted."""
+    out: dict[str, dict] = {}
+    for l in links:
+        f = records[l.id]["firings"]
+        hits, r = sum(x[4] for x in f), b_root(l)
+        c = out.setdefault(r, {"right": 0, "wrong": 0, "refused": 0, "p_sum": 0.0, "root_right": 0, "root_wrong": 0})
+        if l.acts:
+            c["right"] += hits
+            c["wrong"] += len(f) - hits
+            c["p_sum"] += sum(x[1] for x in f)
+        else:
+            c["refused"] += len(f)
+        if r in passing:
+            c["root_right"] += hits
+            c["root_wrong"] += len(f) - hits
+    for c in out.values():
+        k, p = c["right"] + c["wrong"], c.pop("p_sum")
+        c["p_mean_said"] = p / k if k else None
+    return dict(sorted(out.items()))
