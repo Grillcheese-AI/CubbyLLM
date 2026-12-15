@@ -1,5 +1,5 @@
 # 0138 — A grounded answer is spoken in the store's own wording
-status: review (Code B, 2026-12-14: every line met on the card; 40 verdicts the same, 0 wrong added, the two cut answers spoken whole) · in progress (Code B, 2026-12-14) · open (Code B, after 0132 step 3's host thought; small)
+status: done (Cowork, 2026-12-14: accepted; the Off line on 0054's arm-C by construction and its pin) · review (Code B, 2026-12-14: every line met on the card; 40 verdicts the same, 0 wrong added, the two cut answers spoken whole) · in progress (Code B, 2026-12-14) · open (Code B, after 0132 step 3's host thought; small)
 written: 2026-12-14 by Cowork, on Code B's finding in 0137 · approved: 2026-12-14 by Nick ("Yes, a small order") · hypothesis: none (a fix)
 
 ## Why
