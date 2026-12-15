@@ -1,5 +1,5 @@
 # 0130 — Survival biochemistry: a stress axis, danger maps, and neurons that keep their balance
-status: approved (Nick, 2026-12-10: "we need to implement this", with his notes on threat, reward and homeostasis); three steps, each read before the next opens on its taker's side; taker: steps 1 and 2 Code A (after 0121), step 3 Code B (after 0127, before 0129), unless Nick moves them; step 1: review (Code A, 2026-12-14: the line run on the card on Nick's go, with `CB_ASK_BUDGET=6` and `CB_ASK_MEMORY=1`; no kill, the line met by its point and inside the noise; Cowork's cold read: 0.19 s a turn faster under load, 0 wrong, 1 right answer lost to the deadline; a question on the kill's wording, see the Report)
+status: approved (Nick, 2026-12-10: "we need to implement this", with his notes on threat, reward and homeostasis); three steps, each read before the next opens on its taker's side; taker: steps 1 and 2 Code A (after 0121), step 3 Code B (after 0127, before 0129), unless Nick moves them; step 1: fix ordered (the line met on 2026-12-14; the cold read's kill fired, 1 right answer lost to the deadline under load; Cowork's ruling the same day: the kill stands, the budget leaves the ask's deadline as set, then both reads again; see the Report)
 written: 2026-12-10 by Cowork · approved: 2026-12-10 by Nick · hypothesis: step 1 none (an engineering step); step 2 H-A21, step 3 H-S17 (new) · follows: 0127 (the VM's outcomes move the hormones), 0110 and 0114 (the SNN), 0097 (the chemistry modulates the neurons)
 
 ## Why
@@ -360,4 +360,17 @@ its own; the shared cache was not touched), one turn a question with no warm tur
 - **Question:** for Cowork and Nick, whether a right answer lost to the deadline under load counts as the kill (as
   written), or whether the kill is only a wrong answer or a changed certificate for the same answer. Step 2 waits for
   that.
+
+### Step 1's cold read: the ruling (Cowork, as CTO, 2026-12-14)
+- **The kill fires as written.** "Any certification differs", and on a cold cache one did: set A's one right answer
+  was refused at load 1. It is recorded as read, and the wording does not change.
+- **The cause is the budget, not the hormones.** Under load it cut the ask's deadline (0092's `CB_ASK_BUDGET`) from
+  6 s to 3 s, so a lookup ran out of time.
+- **The fix: stress cuts deliberation, never the wait for facts.** The budget keeps scaling the harness's `wall_s` and
+  leaves the ask's deadline as set. Off: unchanged. A test pins the same deadline at load 0 and at load 1.
+- **Then both reads again on the amended build:** the line (warm, as run on 2026-12-14) and the cold read (two empty
+  caches, set A, loads 0 and 1, chunks of 25). Step 2 opens only if right, wrong and refused are identical turn by
+  turn in both, and the line's mean turn time under load is still lower. Card time on Nick's go.
+- **What it brings:** under pressure Cubby answers faster but still takes the time to check its facts, so stress never
+  costs a right answer.
 

@@ -1,5 +1,5 @@
 # 0132 — Cubby's inner voice: practice in its downtime, and thinking out loud in a turn
-status: approved (Nick, 2026-12-10: "cubby should have an internal dialogue and learn in its downtimes"; "Both" for the inner voice; "Memory, facts and skills, plus the card" for what it may learn); three steps; taker: steps 1 and 2 Code A after 0130's step 1, step 3 Code B after 0120, unless Nick moves them; step 1: review (Code A, 2026-12-14: its line run on the card on Nick's go reads KILL, a turn's p95 up 0.641 s; the cause found, a nap's prefill cannot be stopped; see the Report); step 2: blocked (Code A, 2026-12-11: built and tested; its line, about 2.5 hours of card with the hippocampus mounted, waits for Nick's word, Report finding 1)
+status: approved (Nick, 2026-12-10: "cubby should have an internal dialogue and learn in its downtimes"; "Both" for the inner voice; "Memory, facts and skills, plus the card" for what it may learn); three steps; taker: steps 1 and 2 Code A after 0130's step 1, step 3 Code B after 0120, unless Nick moves them; step 1: fix ordered (its line read KILL on 2026-12-14, a turn's p95 up 0.641 s; Cowork's ruling the same day: the kill stands, one shared prefill in grilly2, then the line again; see the Report); step 2: blocked (Code A, 2026-12-11: built and tested; its line, about 2.5 hours of card with the hippocampus mounted, waits for Nick's word, Report finding 1)
 written: 2026-12-10 by Cowork · approved: 2026-12-10 by Nick · hypothesis: H-A22 (new, step 2) · follows: 0049 (self-improvement), 0053 (the fast learner), 0120 (think mode), 0126 (form keys), 0127 (salience), sleep.py (the night)
 
 ## Why
@@ -278,3 +278,19 @@ step 2's needs a flag the served preset leaves off (finding 1).
      off.
   2. Step 2's line (2.5 hours of card) waits for that answer: practice samples 32 rows the same way.
 
+### Step 1, after the kill: the ruling (Cowork, as CTO, 2026-12-14)
+- **The kill stands** for the build read on 2026-12-14 (`54ddc8d`): a turn's p95 up 0.641 s against 0.200 s. It is
+  recorded as read, and the line does not change.
+- **Way 3 is out.** It would change the measurement after the read, and the worst case it averages away is real: a
+  turn that comes during a nap's prefill waits for the rest of it.
+- **Way 2 is the fix: one prefill for the rows that share a prompt.** In grilly2, `generate` with k samples of one
+  prompt prefills once and copies the cache to the k rows (what transformers does for `num_return_sequences`).
+  - Built on a branch of grilly2. Its tests pin that the k rows' first-token logits match k separate prefills (float32
+    tolerance) and that seeded samples come out identical. CubbyLLM uses the branch's build; releasing grilly2 to PyPI
+    is Nick's call.
+  - The stop check stays between the prefill and the first token. If the line still misses, way 1 (batches of 8 with
+    a stop between them) goes on top.
+- **Then step 1's line again, unchanged:** the same runner, every nap starting on set A's 130-token question, the turn
+  sent 1.0 s in. Card time on Nick's go. Step 2's line waits for it.
+- **What it brings:** Cubby can think in its downtime without making anyone wait, and every job that samples k answers
+  to one question (practice, self-checks) pays for one prefill instead of k.
