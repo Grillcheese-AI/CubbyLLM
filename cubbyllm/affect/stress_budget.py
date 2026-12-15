@@ -8,8 +8,9 @@ Two arms, each a load in [0, 1) (``arms``):
   striatum asks the fast proposer first (the hippocampus before the emitter, 0083).
 - **HPA** (minutes to hours; cortisol above its rest) keeps it sparing with exploratory calls: the harness's
   ``tool_calls`` and ``vm_runs`` are scaled by ``1 - CUT * hpa``.
-- **Wall time** reads the larger of the two: the harness's ``wall_s`` and the ask's deadline (0092's ``CB_ASK_BUDGET``,
-  when set) are scaled by ``1 - CUT * load``.
+- **Wall time** reads the larger of the two: the harness's ``wall_s`` is scaled by ``1 - CUT * load``. The ask's
+  deadline (0092's ``CB_ASK_BUDGET``) is never scaled: stress cuts deliberation, never the wait for facts (Cowork's
+  ruling of 2026-12-14, after the cold read lost a right answer to a deadline halved under load).
 ``CUT`` is 0.5: at full load, at most half. Think mode's budget (0120) joins when it exists.
 
 It never removes a check: every spoken answer is still the VM's, a refusal stays a refusal, and every line keeps at
@@ -17,10 +18,9 @@ least 1. ``CB_STRESS_LOAD=<0..1>`` forces both arms (a measurement's override: 0
 and 1).
 
 The chemistry is the chat's: ``watch(chem)`` (``ChatState.nudge``, on) names it for the parts that have no chat in
-hand (the ask's deadline, the striatum's order, the harness).
+hand (the striatum's order, the harness).
 
-Wired: WIRED (``ChatState.nudge``, ``talk_mode.of``, ``ask_budget.budget_s``, ``AskRecall._recall``,
-``Harness.frame_for``).
+Wired: WIRED (``ChatState.nudge``, ``talk_mode.of``, ``AskRecall._recall``, ``Harness.frame_for``).
 """
 from __future__ import annotations
 
@@ -92,13 +92,6 @@ def budget(base: dict, chem=None) -> dict:
     if "wall_s" in out:
         out["wall_s"] = float(out["wall_s"]) * (1 - CUT * a["load"])
     return out
-
-
-def seconds(s: float | None, chem=None) -> float | None:
-    """A deadline in seconds under stress (on): scaled by the larger load. None stays None; off, unchanged."""
-    if s is None or not on():
-        return s
-    return float(s) * (1 - CUT * arms(chem)["load"])
 
 
 def direct(chem=None) -> bool:

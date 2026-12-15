@@ -1,0 +1,35 @@
+{
+ "order": "0132",
+ "step": 1,
+ "what": "a nap's cost to a turn: 0118's set A with no nap and with a busy one",
+ "date": "2026-12-14",
+ "questions": 200,
+ "arms": {
+  "off": {
+   "mean_s": 3.305,
+   "p95_s": 10.042,
+   "right": 1,
+   "unmatched": 0,
+   "refused": 199
+  },
+  "on": {
+   "mean_s": 3.857,
+   "p95_s": 10.683,
+   "right": 1,
+   "unmatched": 0,
+   "refused": 199
+  }
+ },
+ "naps": {
+  "busy_when_the_turn_came": 200,
+  "ended": {
+   "stopped by a turn": 200
+  },
+  "stop_s_p95": 0.6658
+ },
+ "verdict_differs": 0,
+ "certified_differs": 0,
+ "p95_rise_s": 0.641,
+ "line": false,
+ "kill": true
+}

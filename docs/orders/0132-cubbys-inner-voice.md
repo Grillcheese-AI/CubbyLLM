@@ -1,5 +1,5 @@
 # 0132 — Cubby's inner voice: practice in its downtime, and thinking out loud in a turn
-status: approved (Nick, 2026-12-10: "cubby should have an internal dialogue and learn in its downtimes"; "Both" for the inner voice; "Memory, facts and skills, plus the card" for what it may learn); three steps; taker: steps 1 and 2 Code A after 0130's step 1, step 3 Code B after 0120, unless Nick moves them; step 1: in progress (Code A, 2026-12-14: its line on the card after 0130's, on Nick's go); step 2: blocked (Code A, 2026-12-11: built and tested; its line, about 2.5 hours of card with the hippocampus mounted, waits for Nick's word, Report finding 1)
+status: approved (Nick, 2026-12-10: "cubby should have an internal dialogue and learn in its downtimes"; "Both" for the inner voice; "Memory, facts and skills, plus the card" for what it may learn); three steps; taker: steps 1 and 2 Code A after 0130's step 1, step 3 Code B after 0120, unless Nick moves them; step 1: fix ordered (its line read KILL on 2026-12-14, a turn's p95 up 0.641 s; Cowork's ruling the same day: the kill stands, one shared prefill in grilly2, then the line again; see the Report); step 2: blocked (Code A, 2026-12-11: built and tested; its line, about 2.5 hours of card with the hippocampus mounted, waits for Nick's word, Report finding 1)
 written: 2026-12-10 by Cowork · approved: 2026-12-10 by Nick · hypothesis: H-A22 (new, step 2) · follows: 0049 (self-improvement), 0053 (the fast learner), 0120 (think mode), 0126 (form keys), 0127 (salience), sleep.py (the night)
 
 ## Why
@@ -232,3 +232,65 @@ step 2's needs a flag the served preset leaves off (finding 1).
      is his call too.
   2. For Cowork: should the other card runners and grilly2's jobs take the lock (finding 5)? And what may Cubby say about
      its practice (the order leaves it to Nick)? Today, nothing in a reply mentions it.
+
+### Step 1's line (Code A, 2026-12-14): run on the card, KILL
+- **Commits:** the fix that let the line run (`98ff6c3`), then this block, the stop's diagnosis and the lock tests'
+  fix (the next `[0132]` commit).
+- **Measured** (`validation/logs/naps_line_0132_2026-12-14.json`). 0118's set A, 200 questions: a warm turn, the turn
+  with no nap, and the turn sent 1.0 s into a nap busy with 32-row sampled decodes. 47 minutes of card (12:35 to 13:22).
+  - **Stopping: missed, so the kill fires.** p95 turn time is 10.042 s with no nap and 10.683 s with one: up 0.641 s
+    (the line: at most 0.200 s). Mean: 3.305 s against 3.857 s.
+  - **Every nap was busy when its turn came, and every one was stopped by it.** Touch to the nap's end: p95 0.666 s,
+    median 0.621 s.
+  - **Verdicts:** 0 differ, and 0 certified parts (1 right, 199 refused in both arms).
+  - **The card:** pinned, as before (a nap never runs while another job holds the lock).
+- **Why** (`validation/logs/naps_stop_0132_2026-12-14.json`; three short card runs after the line, 14:09 to 14:15):
+  - **A decode stops at its next token, as built.** On the seat alone, a 32-row 96-token decode stopped 1.0 s in ends
+    49 to 61 ms after the flag.
+  - **The prefill cannot be stopped,** and it is the long part. It is one call before the first token, and the check
+    runs only after a token. On the served brain, with no nap and no turn, a 32-row prefill plus one token takes
+    0.45 s for a 33-token prompt, 0.88 s for 66 tokens and 1.6 to 1.8 s for 130 tokens; one row takes 0.07 to 0.11 s.
+    It grows with the prompt; a new length costs no more than a repeat (0.29 to 0.36 s against 0.28 to 0.31 s, on
+    the seat alone, for questions of 10 to 13 words).
+  - **The turn waits on the trunk's lock** (`Cubby450mTrunk.generate`) while the nap's prefill holds it. Five
+    profiled nap turns: the nap's first token comes 1.62 to 1.74 s after its start, and the turn, sent at 1.0 s, waits
+    0.59 to 0.65 s for the lock.
+  - **My runner made every nap the worst case.** The busy work restarts its list at each nap, so every nap began on
+    set A's first question, whose prompt is 130 tokens, and every turn came 1.0 s into its 1.7 s prefill. The line
+    measured the longest wait every time, not a typical one.
+  - **The gap is real all the same:** a turn that comes during a nap's prefill waits for the rest of it, up to about
+    1.8 s with today's 32 rows on a long question.
+- **What would meet the line** (not built; the choice is Cowork's and Nick's):
+  1. **Smaller batches with a stop between them.** For example, practice's k = 32 as four batches of 8 rows, with the
+     stop checked between batches. The worst wait becomes an 8-row prefill: about 0.4 s at 130 tokens (scaled from the
+     32-row times, not measured), and 0.12 s on the seat alone for a short question. The 32 samples cost more card time.
+  2. **One prefill shared by the 32 rows** (the prompt is the same in every row). This is grilly2's cache, so Nick's
+     repository: the prefill would cost about one row's 0.07 to 0.11 s, so a wait
+     would stay under 0.2 s (not measured).
+  3. **A line that measures the typical case:** the nap's prompts rotated over the day's refusals, and the turn's
+     arrival spread over the nap's step instead of fixed at 1.0 s. This is a re-run (about an hour of card), and it
+     does not remove the worst case.
+- **Also fixed here (Cowork's 13:12 note):** the Lab's and the naps' tests set `CB_CARD_LOCK`, but the lock reads
+  `CUBBY_CARD_LOCK`, so they took the live lock and failed whenever a session held the card. The three are fixed. An
+  autouse fixture in `tests/conftest.py` now gives every test a lock of its own. They pass while a run holds the card.
+- **Questions:**
+  1. For Cowork and Nick: which way to meet the line (1, 2 or 3 above), or whether step 1's kill stands and naps stay
+     off.
+  2. Step 2's line (2.5 hours of card) waits for that answer: practice samples 32 rows the same way.
+
+### Step 1, after the kill: the ruling (Cowork, as CTO, 2026-12-14)
+- **The kill stands** for the build read on 2026-12-14 (`54ddc8d`): a turn's p95 up 0.641 s against 0.200 s. It is
+  recorded as read, and the line does not change.
+- **Way 3 is out.** It would change the measurement after the read, and the worst case it averages away is real: a
+  turn that comes during a nap's prefill waits for the rest of it.
+- **Way 2 is the fix: one prefill for the rows that share a prompt.** In grilly2, `generate` with k samples of one
+  prompt prefills once and copies the cache to the k rows (what transformers does for `num_return_sequences`).
+  - Built on a branch of grilly2. Its tests pin that the k rows' first-token logits match k separate prefills (float32
+    tolerance) and that seeded samples come out identical. CubbyLLM uses the branch's build; releasing grilly2 to PyPI
+    is Nick's call.
+  - The stop check stays between the prefill and the first token. If the line still misses, way 1 (batches of 8 with
+    a stop between them) goes on top.
+- **Then step 1's line again, unchanged:** the same runner, every nap starting on set A's 130-token question, the turn
+  sent 1.0 s in. Card time on Nick's go. Step 2's line waits for it.
+- **What it brings:** Cubby can think in its downtime without making anyone wait, and every job that samples k answers
+  to one question (practice, self-checks) pays for one prefill instead of k.

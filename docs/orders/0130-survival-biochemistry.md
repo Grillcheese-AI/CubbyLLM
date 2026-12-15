@@ -1,5 +1,5 @@
 # 0130 — Survival biochemistry: a stress axis, danger maps, and neurons that keep their balance
-status: approved (Nick, 2026-12-10: "we need to implement this", with his notes on threat, reward and homeostasis); three steps, each read before the next opens on its taker's side; taker: steps 1 and 2 Code A (after 0121), step 3 Code B (after 0127, before 0129), unless Nick moves them; step 1: in progress (Code A, 2026-12-14: the line on the card on Nick's go, with `CB_ASK_BUDGET=6` and `CB_ASK_MEMORY=1`, his pick for Report finding 1)
+status: approved (Nick, 2026-12-10: "we need to implement this", with his notes on threat, reward and homeostasis); three steps, each read before the next opens on its taker's side; taker: steps 1 and 2 Code A (after 0121), step 3 Code B (after 0127, before 0129), unless Nick moves them; step 1: fix built, its two reads wait for Nick's go for the card (Code A, 2026-12-14: the budget leaves the ask's deadline as set, as Cowork ruled after the cold read's kill; see the Report)
 written: 2026-12-10 by Cowork · approved: 2026-12-10 by Nick · hypothesis: step 1 none (an engineering step); step 2 H-A21, step 3 H-S17 (new) · follows: 0127 (the VM's outcomes move the hormones), 0110 and 0114 (the SNN), 0097 (the chemistry modulates the neurons)
 
 ## Why
@@ -306,3 +306,88 @@ card (0118's set A twice, about 25 minutes), and the flags it runs under are a q
 - **Questions:**
   1. For Cowork: which flags should the line run under (finding 1)?
   2. For Nick: the card for the line, about 25 minutes (200 questions, a warm turn and two loads each), after 0118.
+
+### Step 1's line (Code A, 2026-12-14): run on the card
+Nick's go and his pick of flags (finding 1): `CB_ASK_BUDGET=6` and `CB_ASK_MEMORY=1` on both loads, beside the served
+preset with `--web off`. 0118's set A, 200 questions; each one a warm turn (not kept), then load 0 and load 1 back to back,
+their order alternating. 48 minutes of card (11:44 to 12:32; three turns a question, not the 25 minutes I had said).
+- **Commits:** this block, the read's paired interval and its test (the next `[0130]` commit).
+- **Measured** (`validation/logs/stress_line_0130_2026-12-14.json`):
+  - **Kill: not met.** 0 of 200 turns differ in verdict, and 0 in the certified part. Both loads: 1 right, 0 wrong,
+    199 refused (the same counts as 0118's set A as served, `talk_modes_0118_2026-12-11.json`).
+  - **Line: met by its point value, inside the noise.**
+    - Mean turn time: 3.772 s at load 0, 3.728 s at load 1.
+    - Turn by turn, load 1 minus load 0: mean -0.044 s, 95% interval [-0.101, +0.007] s (2,000 draws over
+      questions); faster in 110 of 200.
+    - p95 is higher under load: 11.210 s against 10.897 s.
+  - **Talk calls:** 0 at both loads. No turn on set A paraphrased, so leaning direct had nothing to cut.
+- **Found on the way:**
+  1. **Even with the levers, the budget has little to cut on set A.**
+     - The ask's deadline (0092) gates only Wikidata calls that would start after it, and the cache still answers.
+       The warm turn fetches, so both loads read the cache.
+     - The harness is not mounted under the preset (no `--harness`), so `tool_calls`, `vm_runs` and `wall_s` are
+       not used.
+     - What load 1 did change is the order of the proposers (`CB_ASK_MEMORY=1`) and the deadline's length (3 s
+       against 6 s). Neither moved a verdict.
+     - A line that shows the budget at work needs turns that spend it: cold Wikidata calls, or the harness's tool
+       turns. That is a new measurement, not this one.
+  2. **0132's practice never sampled as served** (found while starting 0132 step 1's line, fixed): the programs seat is
+     a `SlotEmitter` around the 450M's emitter, which had no `emit_samples`. Fixed in `slots.py`, with a test there
+     and one in `test_practice_0132.py` (0132's Report).
+- **Questions:** for Cowork, whether this null line closes step 1, or whether a line on cold calls or harness turns is
+  wanted before step 2 opens.
+
+### Step 1's cold read (Code A, 2026-12-14): Cowork's read before step 2, beside the line
+Set A at load 0 and at load 1, the same flags, each load an arm of its own whose Wikidata cache starts empty (a folder of
+its own; the shared cache was not touched), one turn a question with no warm turn, the arms taking chunks of 25 in turn.
+42 minutes of card (13:22 to 14:07), with live Wikidata calls.
+- **Files:** `validation/stress_cold_0130.py` (new) and `tests/validation/test_stress_cold_0130.py` (4 tests: the arms'
+  turns, a source with no named cache gets the arm's own, the deadline's held calls counted, the read's pairing).
+- **Measured** (`validation/logs/stress_cold_0130_2026-12-14.json`):
+  - **Live calls:** 205 made at load 0, 127 at load 1. The deadline held calls in 3 turns at load 0 (6 s) and in
+    20 turns at load 1 (3 s). The held counts (214 and 72) count each refused attempt, so a turn that keeps asking
+    counts many.
+  - **Time:** mean 4.231 s at load 0, 4.042 s at load 1. Turn by turn: -0.189 s, 95% interval [-0.270, -0.112], faster
+    in 118 of 200. p95: 11.161 s against 11.005 s.
+  - **Verdicts:** 0 wrong at either load. **1 turn differs:** set A's only right answer (a SimpleQA question) is right
+    at load 0 (3 calls, 3.8 s) and refused at load 1 (2 calls made, 2 held by the 3 s deadline).
+- **Read against the step's kill ("any certification differs"):** on a cold cache, the kill fires, by that one turn.
+  - Nothing wrong was said. The load cost a right answer by cutting the time to look it up, and the answer became a
+    refusal, as the deadline (0092) is built to do.
+  - Under load, the budget trades answers for time. On set A, as served, that was one answer of 200 for 0.19 s a turn.
+  - The order's line reads it as a kill: "a refusal is never punished", but an answer lost under load changes what
+    is certified.
+- **Question:** for Cowork and Nick, whether a right answer lost to the deadline under load counts as the kill (as
+  written), or whether the kill is only a wrong answer or a changed certificate for the same answer. Step 2 waits for
+  that.
+
+### Step 1's cold read: the ruling (Cowork, as CTO, 2026-12-14)
+- **The kill fires as written.** "Any certification differs", and on a cold cache one did: set A's one right answer
+  was refused at load 1. It is recorded as read, and the wording does not change.
+- **The cause is the budget, not the hormones.** Under load it cut the ask's deadline (0092's `CB_ASK_BUDGET`) from
+  6 s to 3 s, so a lookup ran out of time.
+- **The fix: stress cuts deliberation, never the wait for facts.** The budget keeps scaling the harness's `wall_s` and
+  leaves the ask's deadline as set. Off: unchanged. A test pins the same deadline at load 0 and at load 1.
+- **Then both reads again on the amended build:** the line (warm, as run on 2026-12-14) and the cold read (two empty
+  caches, set A, loads 0 and 1, chunks of 25). Step 2 opens only if right, wrong and refused are identical turn by
+  turn in both, and the line's mean turn time under load is still lower. Card time on Nick's go.
+- **What it brings:** under pressure Cubby answers faster but still takes the time to check its facts, so stress never
+  costs a right answer.
+
+### Step 1's fix (Code A, 2026-12-14), on the ruling
+- **Built:** the stress budget no longer scales the ask's deadline (0092's `CB_ASK_BUDGET`).
+  - `stress_budget.seconds` is gone. `ask_budget.budget_s` returns the deadline as set.
+  - The harness's `wall_s` and the exploratory lines are scaled as before. So are the striatum's order and talk's lean.
+  - Off: unchanged.
+- **Test:** `test_stress_never_cuts_the_wait_for_facts` (in `tests/affect/test_stress_budget_0130.py`). At load 0 and
+  load 1 the ask's deadline is 6 s and its clock runs, while the harness's `wall_s` goes from 10 s to 5 s. The
+  earlier test that expected 4.5 s at load 0.5 now checks only the harness's lines.
+- **What is left to stress on set A, as served for the line:** no harness is mounted (`PRESET_ARGS` has no
+  `--harness`), so `wall_s` does not apply. Under load, a turn keeps only the striatum asking the fast proposer first
+  and talk leaning direct (0 talk calls on set A).
+  - The warm line's mean under load was lower by 0.044 s, interval [-0.101, +0.007]. Its turns held almost no calls,
+    so the fix should leave it about where it was.
+  - "The mean still lower under load" may then come down to the noise. Said now, before the card is spent.
+- **The reads again:** the warm line and the cold read, on this build, unchanged otherwise. About 50 and 45 minutes
+  of card, on Nick's go.
+

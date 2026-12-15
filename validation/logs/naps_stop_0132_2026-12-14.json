@@ -1,0 +1,169 @@
+{
+ "order": "0132",
+ "step": 1,
+ "what": "why a turn waits for a nap: the programs seat's 32-row prefill, alone and in the served brain",
+ "date": "2026-12-14",
+ "seat_alone": {
+  "same_prompt_min_of_3": {
+   "n1": {
+    "prefill_plus_1_s": 0.059,
+    "per_token_s": 0.0341
+   },
+   "n8": {
+    "prefill_plus_1_s": 0.118,
+    "per_token_s": 0.0479
+   },
+   "n32": {
+    "prefill_plus_1_s": 0.31,
+    "per_token_s": 0.0655
+   }
+  },
+  "stop_1s_into_a_32x96_decode": [
+   {
+    "ended": "stopped",
+    "stop_s": 0.049,
+    "ran_s": 1.05
+   },
+   {
+    "ended": "stopped",
+    "stop_s": 0.052,
+    "ran_s": 1.052
+   },
+   {
+    "ended": "stopped",
+    "stop_s": 0.061,
+    "ran_s": 1.063
+   }
+  ],
+  "whole_32x96_s": 5.798,
+  "new_lengths_first_and_second_call": [
+   {
+    "len_words": 10,
+    "rows": 32,
+    "first_s": 0.361,
+    "second_s": 0.277
+   },
+   {
+    "len_words": 10,
+    "rows": 1,
+    "first_s": 0.072,
+    "second_s": 0.061
+   },
+   {
+    "len_words": 11,
+    "rows": 32,
+    "first_s": 0.287,
+    "second_s": 0.291
+   },
+   {
+    "len_words": 11,
+    "rows": 1,
+    "first_s": 0.064,
+    "second_s": 0.068
+   },
+   {
+    "len_words": 12,
+    "rows": 32,
+    "first_s": 0.298,
+    "second_s": 0.303
+   },
+   {
+    "len_words": 12,
+    "rows": 1,
+    "first_s": 0.075,
+    "second_s": 0.062
+   },
+   {
+    "len_words": 13,
+    "rows": 32,
+    "first_s": 0.307,
+    "second_s": 0.308
+   },
+   {
+    "len_words": 13,
+    "rows": 1,
+    "first_s": 0.065,
+    "second_s": 0.064
+   }
+  ]
+ },
+ "served_brain_no_nap_no_turn": [
+  {
+   "tokens": 130,
+   "rows32_first_s": 1.778,
+   "rows32_again_s": 1.622,
+   "rows1_s": 0.113
+  },
+  {
+   "tokens": 39,
+   "rows32_first_s": 0.532,
+   "rows32_again_s": 0.527,
+   "rows1_s": 0.079
+  },
+  {
+   "tokens": 51,
+   "rows32_first_s": 0.674,
+   "rows32_again_s": 0.671,
+   "rows1_s": 0.08
+  },
+  {
+   "tokens": 33,
+   "rows32_first_s": 0.452,
+   "rows32_again_s": 0.451,
+   "rows1_s": 0.07
+  },
+  {
+   "tokens": 58,
+   "rows32_first_s": 0.746,
+   "rows32_again_s": 0.75,
+   "rows1_s": 0.078
+  },
+  {
+   "tokens": 66,
+   "rows32_first_s": 0.881,
+   "rows32_again_s": 0.847,
+   "rows1_s": 0.083
+  }
+ ],
+ "profiled_nap_turns": {
+  "lead_s": 1.0,
+  "nap_prompt": "set A's first question, 130 tokens, at every nap (the runner's work restarts its list)",
+  "turns": [
+   {
+    "nap_first_token_s": 1.7428,
+    "touch_s": 1.0008,
+    "turn_waited_for_lock_s": 0.6468,
+    "on_s": 5.3827,
+    "off_s": 4.7565
+   },
+   {
+    "nap_first_token_s": 1.6311,
+    "touch_s": 1.0007,
+    "turn_waited_for_lock_s": 0.6026,
+    "on_s": 3.2276,
+    "off_s": 2.745
+   },
+   {
+    "nap_first_token_s": 1.6269,
+    "touch_s": 1.0007,
+    "turn_waited_for_lock_s": 0.5932,
+    "on_s": 11.1464,
+    "off_s": 10.4476
+   },
+   {
+    "nap_first_token_s": 1.6172,
+    "touch_s": 1.0007,
+    "turn_waited_for_lock_s": 0.5874,
+    "on_s": 3.0727,
+    "off_s": 2.6639
+   },
+   {
+    "nap_first_token_s": 1.6226,
+    "touch_s": 1.0007,
+    "turn_waited_for_lock_s": 0.5936,
+    "on_s": 9.4242,
+    "off_s": 9.2175
+   }
+  ]
+ }
+}
