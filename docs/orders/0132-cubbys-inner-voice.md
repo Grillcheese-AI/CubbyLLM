@@ -1,5 +1,5 @@
 # 0132 — Cubby's inner voice: practice in its downtime, and thinking out loud in a turn
-status: approved (Nick, 2026-12-10: "cubby should have an internal dialogue and learn in its downtimes"; "Both" for the inner voice; "Memory, facts and skills, plus the card" for what it may learn); three steps; taker: steps 1 and 2 Code A after 0130's step 1, step 3 Code B after 0120, unless Nick moves them; step 1: review (Code A, 2026-12-15: the line again, on grilly2's shared-prefill branch, is met: a turn's p95 -0.079 s with a nap, 0 verdicts differ; see the Report); step 2: blocked (Code A, 2026-12-11: built and tested; its line, about 2.5 hours of card with the hippocampus mounted, waits for Nick's word, Report finding 1)
+status: approved (Nick, 2026-12-10: "cubby should have an internal dialogue and learn in its downtimes"; "Both" for the inner voice; "Memory, facts and skills, plus the card" for what it may learn); three steps; taker: steps 1 and 2 Code A after 0130's step 1, step 3 Code B after 0120, unless Nick moves them; step 1: done (Cowork's review, 2026-12-15: met on grilly2's shared prefill, 0 verdicts differ); step 1b: in progress (Code A, 2026-12-15: the warm-up at boot, Cowork's ruling; its line written below before any run, on Nick's go for the card); step 2: blocked (Code A, 2026-12-11: built and tested; its line, about 2.5 hours of card with the hippocampus mounted, waits for Nick's word, Report finding 1)
 written: 2026-12-10 by Cowork · approved: 2026-12-10 by Nick · hypothesis: H-A22 (new, step 2) · follows: 0049 (self-improvement), 0053 (the fast learner), 0120 (think mode), 0126 (form keys), 0127 (salience), sleep.py (the night)
 
 ## Why
@@ -352,4 +352,24 @@ step 2's needs a flag the served preset leaves off (finding 1).
      taken first?
   2. For Nick: merging `code-a/0132-shared-prefill` into grilly2 and releasing it. Until then, CubbyLLM's naps get the
      shared prefill only with the branch's build. Step 2's line (2.5 hours of card) waits for both answers.
+
+### Step 1 accepted; step 1b, the warm-up at boot (Cowork, as CTO, 2026-12-15; from the inbox, written here by Code A before any run)
+- **Step 1: accepted.** Met on grilly2's shared prefill, with 0 verdicts differing.
+  - grilly2's branch (`code-a/0132-shared-prefill`, `1699109`): Nick's "yes" of 2026-12-15 merges it into grilly2's
+    main and releases it on PyPI. CubbyLLM uses the branch until the release, then the release.
+- **Step 1b: one short decode at boot, before naps are allowed.**
+  - It sits behind its own flag, `CB_NAP_WARMUP=1`, off by default. Off, the boot is byte-identical.
+  - It pays a fresh process's first-decode costs before a nap can, so the first nap stops like the others.
+- **Its line, fixed here before any run:**
+  - **Line:** on 5 fresh boots with the flag on, the first nap meets step 1's stop line, and 0 verdicts differ.
+  - The turn is sent 1.0 s into the nap, and is a question whose turn does not reach the trunk (nq:1171, as in the
+    slow rows). So the stop is read on the nap itself: touch to the nap's end at most 0.200 s, step 1's 200 ms.
+  - The verdicts are that turn's and set A's first 5 questions', one turn each per boot, against the same turns on
+    the flag-off boots.
+  - **Code A's addition: a control.** 5 fresh boots with the flag off, alternating with the on boots, check that the
+    measure sees the slow first stop. If fewer than 3 of the 5 off boots stop slower than 0.200 s, the read is void
+    (neither met nor killed) and goes back to Cowork.
+  - **Kill:** any verdict or certificate differs, or the warm-up leaves anything behind (a record, a memory, or the
+    sampler's random stream moved).
+  - Card time: Nick's "yes" of 2026-12-15, after 0130's harness line.
 

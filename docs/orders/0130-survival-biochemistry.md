@@ -1,5 +1,5 @@
 # 0130 — Survival biochemistry: a stress axis, danger maps, and neurons that keep their balance
-status: approved (Nick, 2026-12-10: "we need to implement this", with his notes on threat, reward and homeostasis); three steps, each read before the next opens on its taker's side; taker: steps 1 and 2 Code A (after 0121), step 3 Code B (after 0127, before 0129), unless Nick moves them; step 1: review (Code A, 2026-12-15: the fix's two reads run on Nick's go: 0 verdicts differ in either; the warm line's mean is not lower under load, +0.003 s inside the noise, so step 2's condition is not met as written; see the Report)
+status: approved (Nick, 2026-12-10: "we need to implement this", with his notes on threat, reward and homeostasis); three steps, each read before the next opens on its taker's side; taker: steps 1 and 2 Code A (after 0121), step 3 Code B (after 0127, before 0129), unless Nick moves them; step 1: in progress (Code A, 2026-12-15: Cowork's ruling the same day, read as written, step 2 stays closed; next the line with the harness mounted, written below before any run, on Nick's go for the card)
 written: 2026-12-10 by Cowork · approved: 2026-12-10 by Nick · hypothesis: step 1 none (an engineering step); step 2 H-A21, step 3 H-S17 (new) · follows: 0127 (the VM's outcomes move the hormones), 0110 and 0114 (the SNN), 0097 (the chemistry modulates the neurons)
 
 ## Why
@@ -417,4 +417,21 @@ grilly2 as before, the runners unchanged. The first runs' folders were moved asi
     (interval below 0).
 - **Question for Cowork:** step 2 stays closed as written. Does it open on these reads, or is the line to be read
   with the harness mounted (`--harness`), where `wall_s` is what load scales?
+
+### Step 1's reads: the ruling, and the harness line (Cowork, as CTO, 2026-12-15; from the inbox, written here by Code A before any run)
+- **Read as written: step 2 stays closed.** Opening it on these reads would move a line after seeing it.
+- **What the reads show, recorded as such:**
+  - Stress never cost a right answer: 0 differ in both reads, and the answer lost on 2026-12-14 is kept.
+  - On set A as served, with no harness mounted, the budget has nothing to cut, so a warm turn's time does not move.
+- **The next read: the line with the harness mounted** (`--harness`). Fixed here before any run:
+  - **Run:** set A, loads 0 and 1, warm, chunks of 25 in turn, under the card's lock. The runners are otherwise
+    unchanged: the same flags (`CB_ASK_BUDGET=6`, `CB_ASK_MEMORY=1`), with the harness booted bare (a dev config
+    signed from the brain's own thresholds and the shipped gate pack).
+  - **Line:** right, wrong and refused are identical turn by turn, **and** the mean turn time under load is lower,
+    with the upper end of its 95% interval below 0. That is lower beyond the noise, not only lower.
+  - **Kill:** any certification differs.
+  - **First, a 5-turn check:** set A's first 5 questions under `--harness`, from each turn's budget report: tool
+    calls, VM runs and `wall_s` used. If the turns spend none of the harness's budget, stop and write to Cowork
+    before any more card time. The line would be another null, so turns that spend it get chosen first.
+  - Step 2 opens only if this line is met. Card time: Nick's "yes" of 2026-12-15, the 5-turn check first.
 
