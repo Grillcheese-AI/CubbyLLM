@@ -153,7 +153,8 @@ help. The 128k route and the loci link are off by default until their serving ch
 ## Run it
 
 With Python 3.12 or later, `pip install -e .` installs the two packages (their dependencies are not declared yet:
-numpy, and torch for training), and `pip install grilly2` brings the Vulkan runtime for the 450M. A built CubeLang
+numpy, and torch for training), and `pip install "grilly2>=0.2.0"` brings the Vulkan runtime for the 450M (0.2.0
+prefills a prompt once for all its sampled rows, which naps rely on: order 0132). A built CubeLang
 binary is needed (`cargo build --release` in the CubeLang repository), found through `--exe`, `$CUBELANG_EXE`, or a
 `cubelang` checkout beside this one. The base, the adapters, the tokenizer and the worlds' data are kept off the
 repository.

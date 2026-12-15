@@ -406,3 +406,23 @@ step 2's needs a flag the served preset leaves off (finding 1).
 - **Not done here:** turning `CB_NAP_WARMUP` on where Cubby is served is Nick's call. It does nothing unless
   `CB_NAPS=1`.
 
+### grilly2 0.2.0, released (Code A, 2026-12-15, on Nick's "yes")
+- **Merged and released.** The branch merged into grilly2's main as PR #15 (`1a290eb`) and was tagged `v0.2.0`;
+  `release.yml` published it: https://pypi.org/project/grilly2/0.2.0/ (Windows and Linux wheels, and the sdist).
+- **The version: 0.2.0, not a bump.** PyPI held 0.1.0 only. 0.2.0 was set in grilly2 on 2026-12-12 for the next
+  release and never published. The shared prefill's API additions (`GenerationConfig.share_prefill`,
+  `LoRALinear.holds_rows`) fall in that same minor step. The release also adds a `CHANGELOG.md` to grilly2.
+- **Tested before the merge**, on the merged tree, built in a worktree and run on the RX 6750 XT:
+  - Python suite: 1391 passed, 17 skipped, 0 failed (including `test_cubby`'s seeded samples and the logits
+    tests);
+  - Rust workspace: 157 passed, 6 ignored, 0 failed, over 41 test binaries.
+  - On GitHub, CI's lavapipe job fails two tests on #15: `fused_autograd::every_unary_rule_matches_eager_bit_for_bit`
+    and `test_transposed_matmul::test_the_gradients_are_the_ones_the_eager_route_gave`. Both have failed on main
+    since #13 (2026-12-13), on Mesa 26.2's software Vulkan. Both pass on the card. Open PR #14
+    (`fix/lavapipe-mesa-26.2`, green) fixes them; it is not part of this order.
+- **CubbyLLM now names the release:** `pyproject.toml`'s extra `grilly = ["grilly2>=0.2.0"]` and the README's
+  install line.
+  - This machine's `python3` still imports grilly2 from its checkout, which sits on `docs` (without the shared
+    prefill). Moving that checkout, or installing the wheel over it, changes every session's grilly2, so it is
+    Nick's call.
+
