@@ -426,3 +426,23 @@ step 2's needs a flag the served preset leaves off (finding 1).
     prefill). Moving that checkout, or installing the wheel over it, changes every session's grilly2, so it is
     Nick's call.
 
+- **The wheel in the served Python: tried, then put back (Code A, 2026-12-15, on Cowork's ruling of 17:54).**
+  - The served stack's brain runs grilly2's own `.venv` (not `python3`). That venv held two editable records of
+    grilly2's checkout: `grilly` 0.1.0 (pip) and `grilly2` 0.2.0 (uv).
+  - Swapped in the wheel: the two records were copied aside (to `_editable_backup_2026-12-15/` in that venv) and
+    uninstalled, then `pip install --no-deps --only-binary :all: grilly2==0.2.0`. It imported from site-packages.
+  - CubbyLLM's suite on that Python: before 3101 passed, 12 skipped; after 3102 passed, 10 skipped, **1 failed**.
+    Both runs had the same 2 collection errors, which come from the environment (`tests.serve` does not import as a
+    package there).
+  - **The failure is the finding.** `test_r2_arms.py::test_qfhrr_decides_past_the_margin_on_grilly2` runs `uv run`
+    in grilly2's checkout. uv syncs that venv to `uv.lock`, which installs grilly2 editable from the checkout: it
+    deleted the wheel's `Scripts/grilly-doctor.exe`, then failed on `grilly/_C.pyd`, which the test process held.
+    So the wheel cannot stay in a uv project's own venv. The next `uv run` in grilly2 (how grilly2 is run) puts the
+    editable install back. While the brain holds `_C.pyd`, it would leave a half-removed install under a running
+    server.
+  - **Put back:** the wheel uninstalled, the two records copied back, and `grilly-doctor.exe` remade with pip's
+    script maker (same entry point). The test passes again (19 of 19 in its file), and `import grilly` reads the
+    checkout as before.
+  - **What would work:** a venv of the brain's own, with the 0.2.0 wheel, named in `stack.json`'s `brain.python`.
+    That means a new torch 2.10 download (a few hundred MB) and a serving change, so it is Nick's and Cowork's call.
+    The other way, moving grilly2's checkout to `main`, was ruled out ("leave the checkout as it is").
