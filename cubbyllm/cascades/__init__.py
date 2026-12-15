@@ -15,6 +15,10 @@ Step 1 (``CB_CASCADE=1``; off by default, and off nothing here runs):
 - ``fresh``: step 1b's record and gate (links learned before 2026, read once on 2026): the 24-month window, the
   burst baseline as a second base rate, one gate per B root with a bootstrap interval.
 
+Step 4 (``CB_CASCADE_CAUSES=1``; off by default): ``causes``, the causes a sentence states through a fixed list of cue
+phrases (English and French), its sides' kinds by ``kinds.web_kind``, a party's claim kept with its claimant; no model
+reads a sentence.
+
 Nothing reacts yet: the router's reactions are step 2 (``CB_ANTICIPATE``). No external model writes or scores a link.
 
 Wired: STANDALONE (the archive's poll writes events here when the flag is on; nothing reads links yet).

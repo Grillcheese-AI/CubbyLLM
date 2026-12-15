@@ -1,5 +1,5 @@
 # 0134 — Anticipation: the router sees an event that may cascade, and Cubby gets ready before it does
-status: in progress (Code C, 2026-12-15, 14:00: step 1b accepted as read (Cowork, 13:30; one B root of 20 passes, 19, fight); step 1c written and its 13 links frozen, its read waiting for December 2026 and January 2027 and Nick's yes; step 4's reader building (offline, no card). Before: 00:05, step 1b in review: master merged in, the whole suite passes (2,956 passed, 90 skipped). Before: 2026-12-14, 23:59, step 1b read once on 2026: one B root of 20 passes, cameo:19 (fight; skill 0.206 against B's base rate, 0.051 against the burst baseline), 16 killed, 3 neither; pooled 0.026 / -0.022 (Report). Before: 23:50, Cowork ruled the six readings (five yes; the bootstrap now counts every resample); right, wrong and refused per root added to the read's log. Before: 14:40, step 1b built and tested; GDELT 2026 fetched (889,786 rows kept), unread; 1b's links learned (2,951, before 2026, past the burst baseline). Before: 13:30, step 1b's three choices decided (Cowork, 13:12; the root gate tightened with a bootstrap interval); Nick's yes for GDELT 2026, "Yes, fetch it", fetched after this commit; step 4's question moved to 1b's read. Before: 2026-12-14, step 1 accepted as killed (Cowork, 2026-12-14; H-P9 falsified on 2024-2025); step 1b written on Nick's "Fresh test on 2026 news", its choices with Cowork and GDELT 2026's size with Nick; step 4 added on Nick's "yes" (2026-12-12). Before: 2026-12-13, step 1's gate measured: KILL, pooled Brier skill -0.027. Before: 2026-12-12, Nick's yes to both downloads, "Yes, both." (GDELT 2.0 export 2015-02-18 to 2025-12-31, streamed, about 1-3 GB kept; UCDP GED 26.1 with the 2026 candidates); the seed rules' format yes (Cowork), not 0015's registry); taker: Code C (a third Claude Code session, on Nick's "maybe we need one more agent"), step 1 first; step 2 waits for 0130's step 2 (the stress axes and the danger map it reacts through)
+status: in progress (Code C, 2026-12-15, 14:00: step 1b accepted as read (Cowork, 13:30; one B root of 20 passes, 19, fight); step 1c written and its 13 links frozen, its read waiting for December 2026 and January 2027 and Nick's yes; step 4's reader built (57 of 58 stated causes on its pinned sentences, 0 time words, negations or denials read as causes); its real pages wait on their size (inbox). Before: 00:05, step 1b in review: master merged in, the whole suite passes (2,956 passed, 90 skipped). Before: 2026-12-14, 23:59, step 1b read once on 2026: one B root of 20 passes, cameo:19 (fight; skill 0.206 against B's base rate, 0.051 against the burst baseline), 16 killed, 3 neither; pooled 0.026 / -0.022 (Report). Before: 23:50, Cowork ruled the six readings (five yes; the bootstrap now counts every resample); right, wrong and refused per root added to the read's log. Before: 14:40, step 1b built and tested; GDELT 2026 fetched (889,786 rows kept), unread; 1b's links learned (2,951, before 2026, past the burst baseline). Before: 13:30, step 1b's three choices decided (Cowork, 13:12; the root gate tightened with a bootstrap interval); Nick's yes for GDELT 2026, "Yes, fetch it", fetched after this commit; step 4's question moved to 1b's read. Before: 2026-12-14, step 1 accepted as killed (Cowork, 2026-12-14; H-P9 falsified on 2024-2025); step 1b written on Nick's "Fresh test on 2026 news", its choices with Cowork and GDELT 2026's size with Nick; step 4 added on Nick's "yes" (2026-12-12). Before: 2026-12-13, step 1's gate measured: KILL, pooled Brier skill -0.027. Before: 2026-12-12, Nick's yes to both downloads, "Yes, both." (GDELT 2.0 export 2015-02-18 to 2025-12-31, streamed, about 1-3 GB kept; UCDP GED 26.1 with the 2026 candidates); the seed rules' format yes (Cowork), not 0015's registry); taker: Code C (a third Claude Code session, on Nick's "maybe we need one more agent"), step 1 first; step 2 waits for 0130's step 2 (the stress axes and the danger map it reacts through)
 written: 2026-12-11 by Cowork · hypothesis: H-P9 (new) · follows: 0024 (the news archive), 0025 (world watch), 0026 (forecasts and the tree), 0093 (the web, told as reported), 0130 (the stress axes and the danger map), MoWM (one world per era, topic or domain)
 
 ## Why
@@ -271,6 +271,26 @@ The count never changes whether a link acts: the record decides that.
 
 ## Report
 <!-- the taker fills this in, one block a step, then sets status: review -->
+**Step 4, the reader (Code C, 2026-12-15): built; on its pinned sentences, 57 of 58 stated causes read right, 0 time
+words, negations or denials read as causes, every claim keeps its claimant.**
+- **Files:** `cubbyllm/cascades/causes.py` (the order's cue list, English and French, each cue with the side its cause
+  is on; forms of the same cue read as it: French agreement and contraction, "caused by"; a negation among the four
+  words before a cue, or a sentence that denies, gives no cause; a party's claim keeps its claimant; the sides' kinds
+  by `kinds.web_kind`, French elision split; no model reads a sentence); `tests/cascades/causes_pinned.jsonl` (97
+  sentences: 58 stating a cause, 46 the site's own and 12 a party's claim; 12 with time words alone; 12 negated; 10
+  denied; 5 with a side that has no kind; English 61, French 36), `tests/cascades/test_causes.py`.
+- **Off:** nothing in Cubby imports the reader (a test); `CB_CASCADE_CAUSES` is read nowhere else yet.
+- **The pinned set:** 57 of 58 stated causes read with the right direction and kinds (98%; the line is 90%). The miss,
+  c14, "Aid deliveries were suspended because of the fighting around the port.": the effect reads 07 (aid) by its
+  word, where it means 16 (aid halted). 0 of the 34 time-word, negated and denied sentences read as a cause, nor any
+  of the 5 with a side that has no kind; 12 of 12 claims keep their claimant.
+- **Read with care:** I wrote the sentences (labelled by meaning, before the reader) knowing the kinds' word list, so
+  the set tests the cues, negations, denials and claimants more than the kinds; the 100 causes from real pages test
+  the kinds on text nobody wrote for it.
+- **The real pages** (11) wait on their size: root 19's 169 links have 3,192 B episodes (at most 20 each) and up to
+  6,384 reports (2 each), each URL in GDELT's 15-minute file its row's stamp names. The count and size go to the
+  inbox first.
+
 **Step 1b accepted; step 1c frozen; step 4 started (Cowork, 2026-12-15, 13:30; Code C, 2026-12-15).**
 - **Accepted as read** against the pre-registered gate (Cowork): root 19 (fight) passes against both base rates; 16
   roots are killed; 01, 13 and 14 read "neither" and their links do not act. Root 19's links may act only through

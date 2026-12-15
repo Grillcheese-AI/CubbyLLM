@@ -1,0 +1,97 @@
+{"id": "c01", "lang": "en", "group": "cause", "sentence": "Police arrested dozens of demonstrators in response to the riots in the capital.", "expect": [{"cause": "14", "effect": "17", "claimant": null}]}
+{"id": "c02", "lang": "en", "group": "cause", "sentence": "The army shelled rebel positions in retaliation for the attack on a checkpoint.", "expect": [{"cause": "18", "effect": "19", "claimant": null}]}
+{"id": "c03", "lang": "en", "group": "cause", "sentence": "Authorities imposed a curfew in the city because of the clashes between rival groups.", "expect": [{"cause": "19", "effect": "17", "claimant": null}]}
+{"id": "c04", "lang": "en", "group": "cause", "sentence": "Thousands of workers went on strike because of the arrests of union leaders.", "expect": [{"cause": "17", "effect": "14", "claimant": null}]}
+{"id": "c05", "lang": "en", "group": "cause", "sentence": "The European Union imposed sanctions on the regime due to the crackdown on the opposition.", "expect": [{"cause": "17", "effect": "16", "claimant": null}]}
+{"id": "c06", "lang": "en", "group": "cause", "sentence": "Fresh protests erupted across the north, sparked by the arrests of opposition leaders.", "expect": [{"cause": "17", "effect": "14", "claimant": null}]}
+{"id": "c07", "lang": "en", "group": "cause", "sentence": "Heavy fighting broke out near the border, triggered by an airstrike on a village.", "expect": [{"cause": "19", "effect": "19", "claimant": null}]}
+{"id": "c08", "lang": "en", "group": "cause", "sentence": "Troops were deployed to the capital, prompted by the threats of the armed group.", "expect": [{"cause": "13", "effect": "15", "claimant": null}]}
+{"id": "c09", "lang": "en", "group": "cause", "sentence": "Rebels kidnapped two engineers in retaliation for the airstrikes on their camps.", "expect": [{"cause": "19", "effect": "18", "claimant": null}]}
+{"id": "c10", "lang": "en", "group": "cause", "sentence": "Demonstrators rallied outside parliament because of the new sanctions.", "expect": [{"cause": "16", "effect": "14", "claimant": null}]}
+{"id": "c11", "lang": "en", "group": "cause", "sentence": "The government declared martial law due to the riots that followed the election.", "expect": [{"cause": "14", "effect": "17", "claimant": null}]}
+{"id": "c12", "lang": "en", "group": "cause", "sentence": "Several countries recalled their ambassadors in response to the massacre in the village.", "expect": [{"cause": "20", "effect": "16", "claimant": null}]}
+{"id": "c13", "lang": "en", "group": "cause", "sentence": "A truce was agreed in response to a summit of regional leaders.", "expect": [{"cause": "04", "effect": "08", "claimant": null}]}
+{"id": "c14", "lang": "en", "group": "cause", "sentence": "Aid deliveries were suspended because of the fighting around the port.", "expect": [{"cause": "19", "effect": "16", "claimant": null}]}
+{"id": "c15", "lang": "en", "group": "cause", "sentence": "The opposition called a general strike in response to the arrests of its leaders.", "expect": [{"cause": "17", "effect": "14", "claimant": null}]}
+{"id": "c16", "lang": "en", "group": "cause", "sentence": "Militants attacked a market in retaliation for the military's crackdown in the valley.", "expect": [{"cause": "17", "effect": "18", "claimant": null}]}
+{"id": "c17", "lang": "en", "group": "cause", "sentence": "The minister resigned because of the protests over fuel prices.", "expect": [{"cause": "14", "effect": "08", "claimant": null}]}
+{"id": "c18", "lang": "en", "group": "cause", "sentence": "The airstrike on the hospital led to protests in several cities.", "expect": [{"cause": "19", "effect": "14", "claimant": null}]}
+{"id": "c19", "lang": "en", "group": "cause", "sentence": "The arrests of the journalists led to sanctions from several governments.", "expect": [{"cause": "17", "effect": "16", "claimant": null}]}
+{"id": "c20", "lang": "en", "group": "cause", "sentence": "The assassination of the governor resulted in clashes between his supporters and the police.", "expect": [{"cause": "18", "effect": "19", "claimant": null}]}
+{"id": "c21", "lang": "en", "group": "cause", "sentence": "The riots resulted in a curfew across the province.", "expect": [{"cause": "14", "effect": "17", "claimant": null}]}
+{"id": "c22", "lang": "en", "group": "cause", "sentence": "The bombing caused a wave of arrests in the capital.", "expect": [{"cause": "18", "effect": "17", "claimant": null}]}
+{"id": "c23", "lang": "en", "group": "cause", "sentence": "The crackdown on the opposition led to a strike by dock workers.", "expect": [{"cause": "17", "effect": "14", "claimant": null}]}
+{"id": "c24", "lang": "en", "group": "cause", "sentence": "The attack on the convoy resulted in the deployment of more troops to the area.", "expect": [{"cause": "18", "effect": "15", "claimant": null}]}
+{"id": "c25", "lang": "en", "group": "cause", "sentence": "The shelling of the town caused demonstrations in the capital.", "expect": [{"cause": "19", "effect": "14", "claimant": null}]}
+{"id": "c26", "lang": "en", "group": "cause", "sentence": "The massacre led to an international investigation.", "expect": [{"cause": "20", "effect": "09", "claimant": null}]}
+{"id": "c27", "lang": "en", "group": "cause", "sentence": "Months of protests led to the signing of a peace agreement.", "expect": [{"cause": "14", "effect": "05", "claimant": null}]}
+{"id": "c28", "lang": "en", "group": "cause", "sentence": "The clashes in the south were caused by the deployment of troops near the border.", "expect": [{"cause": "15", "effect": "19", "claimant": null}]}
+{"id": "c29", "lang": "fr", "group": "cause", "sentence": "La police a arrêté des dizaines de manifestants en réponse aux émeutes.", "expect": [{"cause": "14", "effect": "17", "claimant": null}]}
+{"id": "c30", "lang": "fr", "group": "cause", "sentence": "L'armée a mené des frappes contre les positions rebelles en représailles à l'attaque d'un poste frontière.", "expect": [{"cause": "18", "effect": "19", "claimant": null}]}
+{"id": "c31", "lang": "fr", "group": "cause", "sentence": "Un couvre-feu a été imposé en raison des affrontements entre bandes rivales.", "expect": [{"cause": "19", "effect": "17", "claimant": null}]}
+{"id": "c32", "lang": "fr", "group": "cause", "sentence": "Les syndicats ont appelé à la grève à cause des arrestations de leurs dirigeants.", "expect": [{"cause": "17", "effect": "14", "claimant": null}]}
+{"id": "c33", "lang": "fr", "group": "cause", "sentence": "De nouvelles manifestations ont éclaté, provoquées par l'arrestation d'un opposant.", "expect": [{"cause": "17", "effect": "14", "claimant": null}]}
+{"id": "c34", "lang": "fr", "group": "cause", "sentence": "Les combats ont repris dans le nord, déclenchés par une frappe aérienne sur un village.", "expect": [{"cause": "19", "effect": "19", "claimant": null}]}
+{"id": "c35", "lang": "fr", "group": "cause", "sentence": "Le gouvernement a instauré un couvre-feu en réponse aux attentats dans la capitale.", "expect": [{"cause": "18", "effect": "17", "claimant": null}]}
+{"id": "c36", "lang": "fr", "group": "cause", "sentence": "Plusieurs pays ont imposé des sanctions en raison de la répression des manifestants.", "expect": [{"cause": "17", "effect": "16", "claimant": null}]}
+{"id": "c37", "lang": "fr", "group": "cause", "sentence": "Des rebelles ont enlevé deux ingénieurs en représailles aux frappes contre leurs camps.", "expect": [{"cause": "19", "effect": "18", "claimant": null}]}
+{"id": "c38", "lang": "fr", "group": "cause", "sentence": "Les manifestants ont bloqué les routes en raison de l'arrestation de leur porte-parole.", "expect": [{"cause": "17", "effect": "14", "claimant": null}]}
+{"id": "c39", "lang": "fr", "group": "cause", "sentence": "L'Union européenne a imposé un embargo en réponse au massacre de civils.", "expect": [{"cause": "20", "effect": "16", "claimant": null}]}
+{"id": "c40", "lang": "fr", "group": "cause", "sentence": "Une trêve a été conclue en réponse aux pourparlers menés par les pays voisins.", "expect": [{"cause": "04", "effect": "08", "claimant": null}]}
+{"id": "c41", "lang": "fr", "group": "cause", "sentence": "La frappe sur l'hôpital a entraîné des manifestations dans plusieurs villes.", "expect": [{"cause": "19", "effect": "14", "claimant": null}]}
+{"id": "c42", "lang": "fr", "group": "cause", "sentence": "Les émeutes ont entraîné l'instauration d'un couvre-feu.", "expect": [{"cause": "14", "effect": "17", "claimant": null}]}
+{"id": "c43", "lang": "fr", "group": "cause", "sentence": "L'attentat contre le convoi a conduit au déploiement de troupes supplémentaires.", "expect": [{"cause": "18", "effect": "15", "claimant": null}]}
+{"id": "c44", "lang": "fr", "group": "cause", "sentence": "La répression de l'opposition a conduit à une grève générale.", "expect": [{"cause": "17", "effect": "14", "claimant": null}]}
+{"id": "c45", "lang": "fr", "group": "cause", "sentence": "L'enlèvement du gouverneur a entraîné des affrontements entre ses partisans et la police.", "expect": [{"cause": "18", "effect": "19", "claimant": null}]}
+{"id": "c46", "lang": "fr", "group": "cause", "sentence": "Le massacre a conduit à l'ouverture d'une enquête internationale.", "expect": [{"cause": "20", "effect": "09", "claimant": null}]}
+{"id": "k01", "lang": "en", "group": "claim", "sentence": "The interior ministry said the arrests were in response to the riots.", "expect": [{"cause": "14", "effect": "17", "claimant": "the interior ministry"}]}
+{"id": "k02", "lang": "en", "group": "claim", "sentence": "According to the army, the airstrikes were carried out in retaliation for the attack on its base.", "expect": [{"cause": "18", "effect": "19", "claimant": "the army"}]}
+{"id": "k03", "lang": "en", "group": "claim", "sentence": "Rebel leaders claimed that the bombing was in response to the government's crackdown.", "expect": [{"cause": "17", "effect": "18", "claimant": "rebel leaders"}]}
+{"id": "k04", "lang": "en", "group": "claim", "sentence": "The police said the curfew was imposed because of the clashes.", "expect": [{"cause": "19", "effect": "17", "claimant": "the police"}]}
+{"id": "k05", "lang": "en", "group": "claim", "sentence": "Opposition leaders said the protests were sparked by the arrests of journalists.", "expect": [{"cause": "17", "effect": "14", "claimant": "opposition leaders"}]}
+{"id": "k06", "lang": "en", "group": "claim", "sentence": "Officials said the fighting led to a wave of protests in the capital.", "expect": [{"cause": "19", "effect": "14", "claimant": "officials"}]}
+{"id": "k07", "lang": "en", "group": "claim", "sentence": "Protesters said the strike was in response to the crackdown.", "expect": [{"cause": "17", "effect": "14", "claimant": "protesters"}]}
+{"id": "k08", "lang": "en", "group": "claim", "sentence": "The sanctions were imposed in response to the massacre, the foreign minister said.", "expect": [{"cause": "20", "effect": "16", "claimant": "the foreign minister"}]}
+{"id": "k09", "lang": "fr", "group": "claim", "sentence": "Le ministère de l'Intérieur a déclaré que les arrestations avaient eu lieu en réponse aux émeutes.", "expect": [{"cause": "14", "effect": "17", "claimant": "le ministère de l'intérieur"}]}
+{"id": "k10", "lang": "fr", "group": "claim", "sentence": "Selon l'armée, les frappes ont été menées en représailles à l'attaque de sa base.", "expect": [{"cause": "18", "effect": "19", "claimant": "l'armée"}]}
+{"id": "k11", "lang": "fr", "group": "claim", "sentence": "Les rebelles affirment que l'attentat a été commis en réponse à la répression.", "expect": [{"cause": "17", "effect": "18", "claimant": "les rebelles"}]}
+{"id": "k12", "lang": "fr", "group": "claim", "sentence": "La police a indiqué que le couvre-feu avait été instauré à cause des affrontements.", "expect": [{"cause": "19", "effect": "17", "claimant": "la police"}]}
+{"id": "t01", "lang": "en", "group": "time", "sentence": "Police arrested dozens of protesters after the riots in the capital.", "expect": []}
+{"id": "t02", "lang": "en", "group": "time", "sentence": "Fighting broke out near the border following an airstrike on a village.", "expect": []}
+{"id": "t03", "lang": "en", "group": "time", "sentence": "Sanctions were imposed after the massacre.", "expect": []}
+{"id": "t04", "lang": "en", "group": "time", "sentence": "A curfew was declared following the clashes.", "expect": []}
+{"id": "t05", "lang": "en", "group": "time", "sentence": "Protests spread to other cities after the arrests of opposition leaders.", "expect": []}
+{"id": "t06", "lang": "en", "group": "time", "sentence": "Following the attack on the convoy, more troops were deployed to the area.", "expect": []}
+{"id": "t07", "lang": "en", "group": "time", "sentence": "Days after the bombing, the army mobilized reservists.", "expect": []}
+{"id": "t08", "lang": "fr", "group": "time", "sentence": "La police a arrêté des manifestants après les émeutes.", "expect": []}
+{"id": "t09", "lang": "fr", "group": "time", "sentence": "Un couvre-feu a été instauré à la suite des affrontements.", "expect": []}
+{"id": "t10", "lang": "fr", "group": "time", "sentence": "Des manifestations ont éclaté après l'arrestation d'un opposant.", "expect": []}
+{"id": "t11", "lang": "fr", "group": "time", "sentence": "À la suite de l'attentat, des troupes ont été déployées dans la région.", "expect": []}
+{"id": "t12", "lang": "fr", "group": "time", "sentence": "Les combats ont repris après une frappe sur un village.", "expect": []}
+{"id": "n01", "lang": "en", "group": "negation", "sentence": "The arrests were not in response to the protests, the court said.", "expect": []}
+{"id": "n02", "lang": "en", "group": "negation", "sentence": "The curfew was not imposed because of the clashes but because of the storm.", "expect": []}
+{"id": "n03", "lang": "en", "group": "negation", "sentence": "The airstrikes were not carried out in retaliation for the attack on the base.", "expect": []}
+{"id": "n04", "lang": "en", "group": "negation", "sentence": "The strike was not triggered by the arrests, union leaders insisted.", "expect": []}
+{"id": "n05", "lang": "en", "group": "negation", "sentence": "The crackdown has not led to new protests so far.", "expect": []}
+{"id": "n06", "lang": "en", "group": "negation", "sentence": "The fighting was not caused by the troop deployment, officials said.", "expect": []}
+{"id": "n07", "lang": "en", "group": "negation", "sentence": "Officials said the attack was not in retaliation for the arrests.", "expect": []}
+{"id": "n08", "lang": "en", "group": "negation", "sentence": "The sanctions were never in response to the protests.", "expect": []}
+{"id": "n09", "lang": "fr", "group": "negation", "sentence": "Les arrestations n'ont pas été provoquées par les manifestations.", "expect": []}
+{"id": "n10", "lang": "fr", "group": "negation", "sentence": "Le couvre-feu n'a pas été instauré en raison des affrontements.", "expect": []}
+{"id": "n11", "lang": "fr", "group": "negation", "sentence": "Les frappes n'ont jamais été menées en représailles aux attaques.", "expect": []}
+{"id": "n12", "lang": "fr", "group": "negation", "sentence": "La grève n'a pas été déclenchée par les arrestations.", "expect": []}
+{"id": "d01", "lang": "en", "group": "denial", "sentence": "The government denied that the arrests were in response to the protests.", "expect": []}
+{"id": "d02", "lang": "en", "group": "denial", "sentence": "The army denied reports that the airstrike was in retaliation for the attack on its convoy.", "expect": []}
+{"id": "d03", "lang": "en", "group": "denial", "sentence": "Rebel leaders dismissed claims that the bombing was triggered by the crackdown.", "expect": []}
+{"id": "d04", "lang": "en", "group": "denial", "sentence": "The ministry rejected suggestions that the curfew was imposed because of the clashes.", "expect": []}
+{"id": "d05", "lang": "en", "group": "denial", "sentence": "Police deny that the crackdown led to the riots.", "expect": []}
+{"id": "d06", "lang": "en", "group": "denial", "sentence": "The opposition denies the strike was sparked by the arrests.", "expect": []}
+{"id": "d07", "lang": "fr", "group": "denial", "sentence": "Le gouvernement a démenti que les arrestations aient eu lieu en réponse aux manifestations.", "expect": []}
+{"id": "d08", "lang": "fr", "group": "denial", "sentence": "L'armée dément que les frappes aient été menées en représailles à l'attaque.", "expect": []}
+{"id": "d09", "lang": "fr", "group": "denial", "sentence": "Les rebelles nient que l'attentat ait été provoqué par la répression.", "expect": []}
+{"id": "d10", "lang": "fr", "group": "denial", "sentence": "La police a nié que le couvre-feu ait été décrété à cause des affrontements.", "expect": []}
+{"id": "x01", "lang": "en", "group": "nokind", "sentence": "Prices rose sharply because of the drought.", "expect": []}
+{"id": "x02", "lang": "en", "group": "nokind", "sentence": "The flights were cancelled due to the storm.", "expect": []}
+{"id": "x03", "lang": "en", "group": "nokind", "sentence": "The protests were sparked by rising fuel prices.", "expect": []}
+{"id": "x04", "lang": "en", "group": "nokind", "sentence": "The economic crisis led to protests in several cities.", "expect": []}
+{"id": "x05", "lang": "fr", "group": "nokind", "sentence": "Les vols ont été annulés en raison de la tempête.", "expect": []}
