@@ -164,12 +164,23 @@ class CubbyBrain(BrainRoute):
         cortex = route["cortex"]
         from .reasoning import math_turn                 # order 0119 (CB_MATH_HELPER=1): explicit mathematics, found by
         maths = math_turn.answer(user_text) if math_turn.on() else None    # the grammar, goes to the helper, then the VM
+        from .reasoning import premise                   # order 0135 (CB_PREMISE_CHECK=1): a stated premise the store
+        held = premise.turn(self, user_text, route, feedback) if premise.on() and maths is None else None   # does not confirm
+        agreed = held if held is not None and held.get("handoff") else None     # order 0137 (CB_PREMISE_HANDOFF=1): it
+        if agreed is not None:                                                   # does: the turn reads only its question
+            held, user_text = None, agreed["question"]
+            route = self.route(user_text)
+            self.trace("route", **route)
+            cortex = route["cortex"]
+            maths = math_turn.answer(user_text) if math_turn.on() else None
 
         if maths is not None:
             said = math_turn.line(maths)
             rec = self.chat.mediate(user_text, [said, dont_know] if said else [dont_know], rejected=[], feedback=feedback)
             rec.update({"kind": "math", "math": maths,
                         "task": {"speak_ok": said is not None, "vm_answer": said, "verdict": maths.get("how")}})
+        elif held is not None:                           # refused, saying what the store holds (or the name asked back)
+            rec = held
         elif cortex == "talk":                             # no facts at stake: the model speaks, hormones only
             self._opinion_facts(user_text)               # 0079 (CB_OPINION_FACTS=1): "do you like the Hobbit?"
             rec = self.chat.turn(user_text, feedback, mediate=self.mediate_chat)
@@ -189,6 +200,12 @@ class CubbyBrain(BrainRoute):
                        else [dont_know])
             rec = self.chat.mediate(user_text, offered, rejected=[], feedback=feedback)
             rec.update({"kind": "learn", "learn": learn})
+        elif cortex == "reasoning" and route.get("plan"):  # order 0120 (CB_THINK=1): `plans`, the step loop under
+            from .reasoning import plan_turn             # 0078's vote; only a proposed route carries "plan"
+            task = plan_turn.answer(self, user_text)
+            offered = ([task["vm_answer"], dont_know] if task["speak_ok"] else [dont_know])
+            rec = self.chat.mediate(user_text, offered, rejected=[], feedback=feedback)
+            rec.update({"kind": "task", "task": task})
         elif cortex == "reasoning":
             task = self.reason.task_answer(route.get("ask") or user_text, self.worlds[route["world"]], trace=self.trace,
                                            allow_flat=(route.get("score", 0.0) >= route.get("tau_eff", 1.0)))
@@ -203,6 +220,8 @@ class CubbyBrain(BrainRoute):
             rec.update({"kind": f"plugin:{cortex}", "plugin": res.get("meta")})
 
         rec["route"] = route
+        if agreed is not None:
+            rec["premise"] = agreed["premise"]
         from .affect import stress_axis                  # order 0130 (CB_HPA=1): a program the VM caught, or a turn out of
         stress_axis.after_turn(getattr(getattr(self, "chat", None), "chem", None), rec)   # its wall time, raises the axes
         from .reasoning import ask_commands              # order 0079 (CB_ASK_COMMANDS=1): the router keeps the reply's
@@ -220,6 +239,12 @@ class CubbyBrain(BrainRoute):
         said, hits = guard.check(rec.get("reply"), {"answer": (rec.get("task") or {}).get("vm_answer"), "learned": []})
         if hits:                                         # cut where it only named a source; refused (I don't know) otherwise
             rec.update(guard=hits, reply=said if said is not None else dont_know, dont_know=said is None or rec["dont_know"])
+        from .affect import outcomes                    # order 0127 (CB_MOOD_OUTCOMES=1): the verdict moves the hormones
+        if outcomes.on():
+            outcomes.after_turn(self, user_text, rec)
+        from .snn import homeostasis as balance          # order 0130 step 3 (CB_UNIT_SURVIVAL=1): a certified turn
+        if balance.survival_on():                        # feeds the text neurons that fired on it
+            balance.after_turn(self, rec)
         self.trace("speak", turn_kind=rec["kind"], reply=rec["reply"],
                    offered=len(rec.get("offered", [])), register=rec.get("register"))
         for obs in self._observers:

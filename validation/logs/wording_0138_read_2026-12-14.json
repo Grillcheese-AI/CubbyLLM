@@ -1,0 +1,47 @@
+{
+ "order": "0138",
+ "date": "2026-12-14",
+ "lines": {
+  "turns": 40,
+  "verdicts_off": {
+   "refused": 34,
+   "right": 6
+  },
+  "verdicts_on": {
+   "refused": 34,
+   "right": 6
+  },
+  "verdict_same": "40 of 40",
+  "wrong_added": 0,
+  "replies_changed": 2,
+  "changed_equal_under_normalize": 2,
+  "found_whole": {
+   "p06": true,
+   "p27": true
+  },
+  "vm_string_kept": 2
+ },
+ "met": true,
+ "killed": false,
+ "flips": [],
+ "changed": [
+  {
+   "id": "p06",
+   "set": "bare",
+   "equal_under_normalize": true,
+   "off": "Claudia (first name",
+   "on": "Claudia (first name)"
+  },
+  {
+   "id": "p27",
+   "set": "bare",
+   "equal_under_normalize": true,
+   "off": "Otto (last name",
+   "on": "Otto (last name)"
+  }
+ ],
+ "ms_mean": {
+  "off": 4703,
+  "on": 4677
+ }
+}

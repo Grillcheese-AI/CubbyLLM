@@ -1,0 +1,407 @@
+{
+ "order": "0130",
+ "step": 3,
+ "hypothesis": "H-S17",
+ "rest": 0.02,
+ "line_share": [
+  0.01,
+  0.04
+ ],
+ "line_cuts": {
+  "found": 0.9,
+  "away": 0.2
+ },
+ "rule": "0110's floored burst rule (floor = rest)",
+ "calibrated": {
+  "files": [
+   "cal0"
+  ],
+  "offset": -0.306755
+ },
+ "brake": {
+  "lo": 0.013333333333333334,
+  "hi": 0.03,
+  "tau": 30.0,
+  "up": 0.02,
+  "down": 0.005,
+  "b_min": -1.5,
+  "b_max": 5.0
+ },
+ "survival": {
+  "sat": 10,
+  "silent": 3000,
+  "loss": 0.002,
+  "floor": 0.2,
+  "revive": 5,
+  "revived": 0.5
+ },
+ "files": {
+  "held0": {
+   "frames": 600,
+   "frozen": {
+    "offset": -0.306755,
+    "share": 0.02879,
+    "in_line": true,
+    "true": {
+     "cuts": 3,
+     "found": 3,
+     "bursts": 5,
+     "away": 2
+    }
+   },
+   "brake": {
+    "offset": -0.306755,
+    "share": 0.02447,
+    "in_line": true,
+    "true": {
+     "cuts": 3,
+     "found": 3,
+     "bursts": 5,
+     "away": 2
+    },
+    "brake": {
+     "b_min": 0.0,
+     "b_max": 0.0504,
+     "gain_end": 0.9508
+    }
+   },
+   "per_file": {
+    "offset": -0.34511,
+    "share": 0.02,
+    "in_line": true,
+    "true": {
+     "cuts": 3,
+     "found": 3,
+     "bursts": 4,
+     "away": 1
+    }
+   }
+  },
+  "held1": {
+   "frames": 600,
+   "frozen": {
+    "offset": -0.306755,
+    "share": 0.03844,
+    "in_line": true,
+    "true": {
+     "cuts": 7,
+     "found": 7,
+     "bursts": 14,
+     "away": 5
+    }
+   },
+   "brake": {
+    "offset": -0.306755,
+    "share": 0.02516,
+    "in_line": true,
+    "true": {
+     "cuts": 7,
+     "found": 7,
+     "bursts": 19,
+     "away": 10
+    },
+    "brake": {
+     "b_min": 0.0,
+     "b_max": 0.1518,
+     "gain_end": 0.8591
+    }
+   },
+   "per_file": {
+    "offset": -0.385877,
+    "share": 0.02,
+    "in_line": true,
+    "true": {
+     "cuts": 7,
+     "found": 7,
+     "bursts": 14,
+     "away": 6
+    }
+   }
+  },
+  "held2": {
+   "frames": 600,
+   "frozen": {
+    "offset": -0.306755,
+    "share": 0.04517,
+    "in_line": false,
+    "true": {
+     "cuts": 15,
+     "found": 15,
+     "bursts": 20,
+     "away": 3
+    }
+   },
+   "brake": {
+    "offset": -0.306755,
+    "share": 0.02177,
+    "in_line": true,
+    "true": {
+     "cuts": 15,
+     "found": 14,
+     "bursts": 17,
+     "away": 1
+    },
+    "brake": {
+     "b_min": 0.0,
+     "b_max": 0.2746,
+     "gain_end": 0.7792
+    }
+   },
+   "per_file": {
+    "offset": -0.415293,
+    "share": 0.02,
+    "in_line": true,
+    "true": {
+     "cuts": 15,
+     "found": 14,
+     "bursts": 15,
+     "away": 1
+    }
+   }
+  },
+  "held3": {
+   "frames": 600,
+   "frozen": {
+    "offset": -0.306755,
+    "share": 0.05949,
+    "in_line": false,
+    "true": {
+     "cuts": 18,
+     "found": 15,
+     "bursts": 21,
+     "away": 4
+    }
+   },
+   "brake": {
+    "offset": -0.306755,
+    "share": 0.02104,
+    "in_line": true,
+    "true": {
+     "cuts": 18,
+     "found": 18,
+     "bursts": 26,
+     "away": 4
+    },
+    "brake": {
+     "b_min": 0.0,
+     "b_max": 0.5053,
+     "gain_end": 0.6989
+    }
+   },
+   "per_file": {
+    "offset": -0.47372,
+    "share": 0.02,
+    "in_line": true,
+    "true": {
+     "cuts": 18,
+     "found": 18,
+     "bursts": 26,
+     "away": 3
+    }
+   }
+  },
+  "held4": {
+   "frames": 600,
+   "frozen": {
+    "offset": -0.306755,
+    "share": 0.04058,
+    "in_line": false,
+    "true": {
+     "cuts": 27,
+     "found": 27,
+     "bursts": 28,
+     "away": 0
+    }
+   },
+   "brake": {
+    "offset": -0.306755,
+    "share": 0.0205,
+    "in_line": true,
+    "true": {
+     "cuts": 27,
+     "found": 27,
+     "bursts": 27,
+     "away": 0
+    },
+    "brake": {
+     "b_min": 0.0,
+     "b_max": 0.2541,
+     "gain_end": 0.791
+    }
+   },
+   "per_file": {
+    "offset": -0.404068,
+    "share": 0.02,
+    "in_line": true,
+    "true": {
+     "cuts": 27,
+     "found": 27,
+     "bursts": 27,
+     "away": 0
+    }
+   }
+  },
+  "held5": {
+   "frames": 600,
+   "frozen": {
+    "offset": -0.306755,
+    "share": 0.04489,
+    "in_line": false,
+    "true": {
+     "cuts": 27,
+     "found": 26,
+     "bursts": 37,
+     "away": 0
+    }
+   },
+   "brake": {
+    "offset": -0.306755,
+    "share": 0.02559,
+    "in_line": true,
+    "true": {
+     "cuts": 27,
+     "found": 27,
+     "bursts": 31,
+     "away": 2
+    },
+    "brake": {
+     "b_min": 0.0,
+     "b_max": 0.3175,
+     "gain_end": 0.7279
+    }
+   },
+   "per_file": {
+    "offset": -0.422765,
+    "share": 0.02,
+    "in_line": true,
+    "true": {
+     "cuts": 27,
+     "found": 27,
+     "bursts": 33,
+     "away": 3
+    }
+   }
+  }
+ },
+ "pooled": {
+  "frozen": {
+   "clips": 6,
+   "in_line": 2,
+   "share_min": 0.02879,
+   "share_max": 0.05949,
+   "cuts": 97,
+   "found": 93,
+   "bursts": 125,
+   "away": 14,
+   "found_share": 0.9588,
+   "away_share": 0.112,
+   "cut_line": true
+  },
+  "brake": {
+   "clips": 6,
+   "in_line": 6,
+   "share_min": 0.0205,
+   "share_max": 0.02559,
+   "cuts": 97,
+   "found": 96,
+   "bursts": 125,
+   "away": 19,
+   "found_share": 0.9897,
+   "away_share": 0.152,
+   "cut_line": true
+  },
+  "per_file": {
+   "clips": 6,
+   "in_line": 6,
+   "share_min": 0.02,
+   "share_max": 0.02,
+   "cuts": 97,
+   "found": 96,
+   "bursts": 119,
+   "away": 14,
+   "found_share": 0.9897,
+   "away_share": 0.1176,
+   "cut_line": true
+  }
+ },
+ "line": true,
+ "kill": false,
+ "hour": {
+  "bear2": {
+   "frames": 36364,
+   "minutes": 61,
+   "frozen": {
+    "share": 0.10003,
+    "minute_min": 0.05684,
+    "minute_max": 0.14259,
+    "minutes_in_line": 0,
+    "never_fired": 0.5367,
+    "silent_long": 0.6743,
+    "saturated_long": 0.0,
+    "cubemind": {
+     "cuts": 2533,
+     "found": 242,
+     "bursts": 186,
+     "away": 0
+    },
+    "s": 23.2
+   },
+   "brake": {
+    "share": 0.0186,
+    "minute_min": 0.01383,
+    "minute_max": 0.02504,
+    "minutes_in_line": 61,
+    "never_fired": 0.6381,
+    "silent_long": 0.8279,
+    "saturated_long": 0.0,
+    "cubemind": {
+     "cuts": 2533,
+     "found": 1135,
+     "bursts": 748,
+     "away": 2
+    },
+    "s": 19.1,
+    "brake": {
+     "0": {
+      "b": 0.7427,
+      "gain": 0.4758,
+      "a": 0.03086,
+      "b_min_seen": 0.0,
+      "b_max_seen": 1.2084
+     }
+    }
+   },
+   "brake_survival": {
+    "share": 0.01855,
+    "minute_min": 0.01382,
+    "minute_max": 0.02504,
+    "minutes_in_line": 61,
+    "never_fired": 0.7231,
+    "silent_long": 0.8279,
+    "saturated_long": 0.0,
+    "cubemind": {
+     "cuts": 2533,
+     "found": 1134,
+     "bursts": 743,
+     "away": 2
+    },
+    "s": 23.1,
+    "brake": {
+     "0": {
+      "b": 0.7427,
+      "gain": 0.4758,
+      "a": 0.03086,
+      "b_min_seen": 0.0,
+      "b_max_seen": 1.2084
+     }
+    },
+    "survival": {
+     "latent": 6718,
+     "retired": 6767,
+     "revived": 49,
+     "pieces": 36364
+    }
+   }
+  }
+ }
+}

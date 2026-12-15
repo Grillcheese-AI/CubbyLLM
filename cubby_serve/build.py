@@ -87,6 +87,8 @@ def build_serve(gguf: str | None, table: str | None, n_store: int, exe: str | No
         print(f"loading base450m {cubby450m} on grilly2 with {sorted(roles)} ...", flush=True)
         trunk = Cubby450mTrunk(cubby450m, tokenizer or os.path.join(cubby450m, "tokenizer.json"), roles)
         slotted = SlotEmitter(Cubby450mEmitter(trunk), index=None)      # the names come once the worlds are up
+        from cubbyllm.reasoning import think_route                      # order 0120 (CB_THINK=1, CB_THINK_ADAPTER):
+        route_seat = think_route.seat(trunk)                            # the route role on the same trunk; else None
         if split:
             print(f"loading the talk adapter's own base {talk_export} (a second trunk) ...", flush=True)
             talk = Cubby450mTalk(Cubby450mTrunk(talk_export, tokenizer or os.path.join(talk_export, "tokenizer.json"),
@@ -109,6 +111,7 @@ def build_serve(gguf: str | None, table: str | None, n_store: int, exe: str | No
             talk = LlamaCppEmitter(talk_gguf, n_ctx=4096, n_gpu_layers=n_gpu_layers)
             emitter = ContextualEmitter({"programs": emitter, "talk": talk}, default="programs")
     brain = CubbyBrain(emitter, world, exe=exe, route_tau=route_tau)
+    brain.route_seat = route_seat if cubby450m else None                # the harness's proposer (harness_wiring)
     if wiki:                                             # the wikikg world (H-G6): lookup-first, lexical fallback, no cosine rows
         from cubbyllm.worlds.wikikg import ensure_data, wiki_world
         from cubby_serve.sources.hub import download

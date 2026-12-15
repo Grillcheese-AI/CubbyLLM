@@ -1,0 +1,62 @@
+{
+ "order": "0131",
+ "step": 1,
+ "what": "diagnostics after the read",
+ "onsets": {
+  "n": 410,
+  "hit": 176,
+  "by_gap_since_last_octopus_spike": {
+   "0-0.1s": {
+    "n": 50,
+    "hit": 3
+   },
+   "0.1-0.2s": {
+    "n": 69,
+    "hit": 15
+   },
+   "0.2-0.5s": {
+    "n": 168,
+    "hit": 84
+   },
+   "0.5-99s": {
+    "n": 123,
+    "hit": 74
+   }
+  },
+  "rise_at_hits_median": 1.561,
+  "rise_at_misses_median": 1.293,
+  "misses_rise_under_1.5": 229
+ },
+ "word_times": {
+  "start_minus_nearest_onset_median_s": -0.002,
+  "abs_median_s": 0.044,
+  "first_onset_minus_first_word_s": [
+   0.041,
+   0.041,
+   0.037,
+   0.035,
+   0.043,
+   0.041,
+   0.056,
+   0.089,
+   0.03,
+   0.042,
+   0.034,
+   0.061,
+   0.041,
+   0.064
+  ]
+ },
+ "decoding_mid": {
+  "fb_mid": 0.4454,
+  "a1_mid": 0.4276,
+  "majority": 0.3889,
+  "chance": 0.1667
+ },
+ "decoding_voicing_mid": {
+  "fb_mid": 0.7262,
+  "a1_mid": 0.7133,
+  "majority": 0.7083,
+  "chance": 0.5
+ }
+}

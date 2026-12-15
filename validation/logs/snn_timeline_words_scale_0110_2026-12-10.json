@@ -1,0 +1,528 @@
+{
+ "order": "0110",
+ "step": 1,
+ "gain": 10.0,
+ "floor": 0.02,
+ "neurons": 8192,
+ "rule": [
+  3.0,
+  10,
+  0.5
+ ],
+ "per_file": true,
+ "words": 2.2,
+ "ear": "scale",
+ "calibrated": {
+  "files": [
+   "cal0"
+  ],
+  "offset": -0.306755,
+  "share": 0.02
+ },
+ "pooled": {
+  "cubemind": {
+   "snn": {
+    "files": 6,
+    "cuts": 427,
+    "found": 265,
+    "bursts": 258,
+    "away": 14,
+    "found_share": 0.6206,
+    "away_share": 0.0543,
+    "line": false,
+    "kill": true
+   },
+   "snn_floored": {
+    "files": 6,
+    "cuts": 427,
+    "found": 187,
+    "bursts": 111,
+    "away": 0,
+    "found_share": 0.4379,
+    "away_share": 0.0,
+    "line": false,
+    "kill": true
+   },
+   "dense": {
+    "files": 6,
+    "cuts": 427,
+    "found": 101,
+    "bursts": 55,
+    "away": 0,
+    "found_share": 0.2365,
+    "away_share": 0.0,
+    "line": false,
+    "kill": true
+   }
+  },
+  "true": {
+   "snn": {
+    "files": 6,
+    "cuts": 97,
+    "found": 97,
+    "bursts": 258,
+    "away": 96,
+    "found_share": 1.0,
+    "away_share": 0.3721,
+    "line": false,
+    "kill": false
+   },
+   "snn_floored": {
+    "files": 6,
+    "cuts": 97,
+    "found": 96,
+    "bursts": 111,
+    "away": 10,
+    "found_share": 0.9897,
+    "away_share": 0.0901,
+    "line": true,
+    "kill": false
+   },
+   "dense": {
+    "files": 6,
+    "cuts": 97,
+    "found": 55,
+    "bursts": 55,
+    "away": 0,
+    "found_share": 0.567,
+    "away_share": 0.0,
+    "line": false,
+    "kill": true
+   }
+  }
+ },
+ "event": {
+  "snn": [
+   0.3358,
+   0.1918,
+   0.1085,
+   0.0975,
+   0.0972,
+   0.0707
+  ],
+  "dense": [
+   0.8474,
+   0.7676,
+   0.6967,
+   0.6999,
+   0.6986,
+   0.6489
+  ]
+ },
+ "files": {
+  "held0": {
+   "words": 136,
+   "ear": "scale",
+   "offset_ear": -0.34511,
+   "ear_gain": 0.328,
+   "share_words": 0.02,
+   "share_frames": 0.016,
+   "offset": -0.34511,
+   "frames": 600,
+   "minutes": 1.0,
+   "ms": 632.1,
+   "ms_a_minute": 632.1,
+   "share": 0.016,
+   "spikes": 116560,
+   "cubemind": {
+    "snn": {
+     "cuts": 79,
+     "found": 18,
+     "bursts": 10,
+     "away": 0
+    },
+    "snn_floored": {
+     "cuts": 79,
+     "found": 12,
+     "bursts": 4,
+     "away": 0
+    },
+    "dense": {
+     "cuts": 79,
+     "found": 7,
+     "bursts": 2,
+     "away": 0
+    }
+   },
+   "true": {
+    "snn": {
+     "cuts": 3,
+     "found": 3,
+     "bursts": 10,
+     "away": 7
+    },
+    "snn_floored": {
+     "cuts": 3,
+     "found": 3,
+     "bursts": 4,
+     "away": 1
+    },
+    "dense": {
+     "cuts": 3,
+     "found": 2,
+     "bursts": 2,
+     "away": 0
+    }
+   },
+   "event": {
+    "snn": {
+     "stretches": 60,
+     "still": 1221.917,
+     "busy": 3638.5,
+     "ratio": 0.3358
+    },
+    "dense": {
+     "stretches": 60,
+     "still": 6910.293,
+     "busy": 8154.424,
+     "ratio": 0.8474
+    }
+   }
+  },
+  "held1": {
+   "words": 136,
+   "ear": "scale",
+   "offset_ear": -0.385877,
+   "ear_gain": 0.3588,
+   "share_words": 0.02,
+   "share_frames": 0.016,
+   "offset": -0.385877,
+   "frames": 600,
+   "minutes": 1.0,
+   "ms": 557.6,
+   "ms_a_minute": 557.6,
+   "share": 0.016,
+   "spikes": 132770,
+   "cubemind": {
+    "snn": {
+     "cuts": 106,
+     "found": 50,
+     "bursts": 34,
+     "away": 0
+    },
+    "snn_floored": {
+     "cuts": 106,
+     "found": 27,
+     "bursts": 12,
+     "away": 0
+    },
+    "dense": {
+     "cuts": 106,
+     "found": 3,
+     "bursts": 2,
+     "away": 0
+    }
+   },
+   "true": {
+    "snn": {
+     "cuts": 7,
+     "found": 7,
+     "bursts": 34,
+     "away": 22
+    },
+    "snn_floored": {
+     "cuts": 7,
+     "found": 7,
+     "bursts": 12,
+     "away": 4
+    },
+    "dense": {
+     "cuts": 7,
+     "found": 2,
+     "bursts": 2,
+     "away": 0
+    }
+   },
+   "event": {
+    "snn": {
+     "stretches": 60,
+     "still": 942.583,
+     "busy": 4914.917,
+     "ratio": 0.1918
+    },
+    "dense": {
+     "stretches": 60,
+     "still": 7125.64,
+     "busy": 9283.157,
+     "ratio": 0.7676
+    }
+   }
+  },
+  "held2": {
+   "words": 136,
+   "ear": "scale",
+   "offset_ear": -0.415293,
+   "ear_gain": 0.3812,
+   "share_words": 0.02,
+   "share_frames": 0.0166,
+   "offset": -0.415293,
+   "frames": 600,
+   "minutes": 1.0,
+   "ms": 559.5,
+   "ms_a_minute": 559.5,
+   "share": 0.0166,
+   "spikes": 178667,
+   "cubemind": {
+    "snn": {
+     "cuts": 83,
+     "found": 58,
+     "bursts": 35,
+     "away": 0
+    },
+    "snn_floored": {
+     "cuts": 83,
+     "found": 32,
+     "bursts": 15,
+     "away": 0
+    },
+    "dense": {
+     "cuts": 83,
+     "found": 21,
+     "bursts": 10,
+     "away": 0
+    }
+   },
+   "true": {
+    "snn": {
+     "cuts": 15,
+     "found": 15,
+     "bursts": 35,
+     "away": 17
+    },
+    "snn_floored": {
+     "cuts": 15,
+     "found": 14,
+     "bursts": 15,
+     "away": 1
+    },
+    "dense": {
+     "cuts": 15,
+     "found": 10,
+     "bursts": 10,
+     "away": 0
+    }
+   },
+   "event": {
+    "snn": {
+     "stretches": 60,
+     "still": 910.0,
+     "busy": 8389.5,
+     "ratio": 0.1085
+    },
+    "dense": {
+     "stretches": 60,
+     "still": 7403.441,
+     "busy": 10626.035,
+     "ratio": 0.6967
+    }
+   }
+  },
+  "held3": {
+   "words": 136,
+   "ear": "scale",
+   "offset_ear": -0.47372,
+   "ear_gain": 0.4259,
+   "share_words": 0.02,
+   "share_frames": 0.0163,
+   "offset": -0.47372,
+   "frames": 600,
+   "minutes": 1.0,
+   "ms": 592.2,
+   "ms_a_minute": 592.2,
+   "share": 0.0163,
+   "spikes": 187626,
+   "cubemind": {
+    "snn": {
+     "cuts": 47,
+     "found": 42,
+     "bursts": 70,
+     "away": 11
+    },
+    "snn_floored": {
+     "cuts": 47,
+     "found": 29,
+     "bursts": 21,
+     "away": 0
+    },
+    "dense": {
+     "cuts": 47,
+     "found": 14,
+     "bursts": 8,
+     "away": 0
+    }
+   },
+   "true": {
+    "snn": {
+     "cuts": 18,
+     "found": 18,
+     "bursts": 70,
+     "away": 28
+    },
+    "snn_floored": {
+     "cuts": 18,
+     "found": 18,
+     "bursts": 21,
+     "away": 1
+    },
+    "dense": {
+     "cuts": 18,
+     "found": 8,
+     "bursts": 8,
+     "away": 0
+    }
+   },
+   "event": {
+    "snn": {
+     "stretches": 60,
+     "still": 790.5,
+     "busy": 8110.667,
+     "ratio": 0.0975
+    },
+    "dense": {
+     "stretches": 60,
+     "still": 7910.863,
+     "busy": 11302.526,
+     "ratio": 0.6999
+    }
+   }
+  },
+  "held4": {
+   "words": 136,
+   "ear": "scale",
+   "offset_ear": -0.404068,
+   "ear_gain": 0.3727,
+   "share_words": 0.02,
+   "share_frames": 0.017,
+   "offset": -0.404068,
+   "frames": 600,
+   "minutes": 1.0,
+   "ms": 585.6,
+   "ms_a_minute": 585.6,
+   "share": 0.017,
+   "spikes": 207335,
+   "cubemind": {
+    "snn": {
+     "cuts": 45,
+     "found": 38,
+     "bursts": 42,
+     "away": 1
+    },
+    "snn_floored": {
+     "cuts": 45,
+     "found": 36,
+     "bursts": 27,
+     "away": 0
+    },
+    "dense": {
+     "cuts": 45,
+     "found": 26,
+     "bursts": 18,
+     "away": 0
+    }
+   },
+   "true": {
+    "snn": {
+     "cuts": 27,
+     "found": 27,
+     "bursts": 42,
+     "away": 4
+    },
+    "snn_floored": {
+     "cuts": 27,
+     "found": 27,
+     "bursts": 27,
+     "away": 0
+    },
+    "dense": {
+     "cuts": 27,
+     "found": 18,
+     "bursts": 18,
+     "away": 0
+    }
+   },
+   "event": {
+    "snn": {
+     "stretches": 60,
+     "still": 778.5,
+     "busy": 8012.75,
+     "ratio": 0.0972
+    },
+    "dense": {
+     "stretches": 60,
+     "still": 7116.375,
+     "busy": 10186.121,
+     "ratio": 0.6986
+    }
+   }
+  },
+  "held5": {
+   "words": 136,
+   "ear": "scale",
+   "offset_ear": -0.422765,
+   "ear_gain": 0.3876,
+   "share_words": 0.02,
+   "share_frames": 0.0167,
+   "offset": -0.422765,
+   "frames": 600,
+   "minutes": 1.0,
+   "ms": 562.1,
+   "ms_a_minute": 562.1,
+   "share": 0.0167,
+   "spikes": 195151,
+   "cubemind": {
+    "snn": {
+     "cuts": 67,
+     "found": 59,
+     "bursts": 67,
+     "away": 2
+    },
+    "snn_floored": {
+     "cuts": 67,
+     "found": 51,
+     "bursts": 32,
+     "away": 0
+    },
+    "dense": {
+     "cuts": 67,
+     "found": 30,
+     "bursts": 15,
+     "away": 0
+    }
+   },
+   "true": {
+    "snn": {
+     "cuts": 27,
+     "found": 27,
+     "bursts": 67,
+     "away": 18
+    },
+    "snn_floored": {
+     "cuts": 27,
+     "found": 27,
+     "bursts": 32,
+     "away": 3
+    },
+    "dense": {
+     "cuts": 27,
+     "found": 15,
+     "bursts": 15,
+     "away": 0
+    }
+   },
+   "event": {
+    "snn": {
+     "stretches": 60,
+     "still": 559.583,
+     "busy": 7913.833,
+     "ratio": 0.0707
+    },
+    "dense": {
+     "stretches": 60,
+     "still": 6914.28,
+     "busy": 10655.019,
+     "ratio": 0.6489
+    }
+   }
+  }
+ }
+}

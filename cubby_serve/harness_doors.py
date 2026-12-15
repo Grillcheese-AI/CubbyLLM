@@ -170,6 +170,30 @@ def gate_emitter(emitter) -> None:
     emitter._harness_gated = True
 
 
+def gate_samples(seat) -> None:
+    """`seat.emit_samples` (n rows in one decode: order 0120's `plans` vote) spends gen_tokens inside a turn, every
+    row's; each row is capped to an equal share of what the frame has left. The seat's own `emit` is not wrapped
+    (the slot wrapper's, which calls it, already is)."""
+    if seat is None or getattr(seat, "_harness_samples_gated", False) or not hasattr(seat, "emit_samples"):
+        return
+    orig = seat.emit_samples
+
+    def emit_samples(prompt, n, *args, **kwargs):
+        f = current_frame()
+        if f is None:
+            return orig(prompt, n, *args, **kwargs)
+        each = f.budget.remaining("gen_tokens") // max(1, n)
+        if each <= 0:
+            f.budget.spend("gen_tokens")                 # raises Exhausted("gen_tokens") before the model runs
+        kwargs["max_new_tokens"] = min(int(kwargs.get("max_new_tokens", 96)), each)
+        rows = orig(prompt, n, *args, **kwargs)
+        f.budget.spend("gen_tokens", n=sum(max(1, min(kwargs["max_new_tokens"], len(str(r)) // 4)) for r in rows))
+        return rows
+
+    seat.emit_samples = emit_samples
+    seat._harness_samples_gated = True
+
+
 class RoutedBrain:
     """The brain as the harness drives it: SENSED and routed once, outside the frame, in the brain's own order
     (appraisal -> hormones -> route), the route handed to the turn so nothing is re-read inside the frame."""

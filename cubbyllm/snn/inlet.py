@@ -66,9 +66,11 @@ def trunk_of(brain):
 class Inlet:
     def __init__(self, sense, neurons: Neurons, readout: Readout | None = None) -> None:
         self.sense, self.neurons, self.readout = sense, neurons, readout
+        self.fired = None                                # the units that fired on the last input (order 0130, step 3)
 
     def fire(self, text: str, chem=None) -> tuple[np.ndarray, dict]:
         x, rec, _ = fire(self.sense, self.neurons, text, chem)
+        self.fired = x > 0
         return x, rec
 
     def decide(self, x: np.ndarray) -> tuple[bool | None, float]:

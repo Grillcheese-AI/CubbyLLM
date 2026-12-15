@@ -1,0 +1,66 @@
+{
+ "order": "0120",
+ "seed": 120,
+ "labels": {
+  "facts": [
+   "facts"
+  ],
+  "plans": [
+   "plans",
+   "math"
+  ],
+  "math": [
+   "math",
+   "plans"
+  ],
+  "talk": [
+   "talk"
+  ],
+  "memory": [
+   "memory"
+  ]
+ },
+ "licences": {
+  "gen3-rule": "CubbyLLM's own rule-written questions over Wikidata (CC0 facts)",
+  "webquestions": "CC BY 4.0",
+  "nq": "CC BY-SA 3.0",
+  "gsm8k": "MIT",
+  "math-0119": "generated here (0119)",
+  "topical-chat": "CDLA-Sharing-1.0 (Amazon's Topical-Chat)",
+  "memory-templates": "written here (templates and value lists)"
+ },
+ "dropped_as_held_or_never": {
+  "facts": 3,
+  "plans": 0,
+  "math": 60,
+  "talk": 0,
+  "memory": 0
+ },
+ "train": {
+  "facts": 6000,
+  "plans": 6000,
+  "math": 4185,
+  "talk": 6000,
+  "memory": 3000
+ },
+ "held": {
+  "facts": 300,
+  "plans": 329,
+  "math": 300,
+  "talk": 300,
+  "memory": 300
+ },
+ "no_rows": {
+  "web": "0093's news questions are not on disk",
+  "record": "0110's watch questions do not exist"
+ },
+ "sha256": {
+  "train.jsonl": "348d982ab0f65481f9e35052ff80b5c5c56693e4fec7177294dc3fb495390b91",
+  "held_facts.jsonl": "ab1e84d0e1479895a4806d5d660e4ef510baca3a35d2aa046dc77d262974ae34",
+  "held_plans.jsonl": "786fd3f09f64b9bf2b211fb836dbbb1c3a9318fad81994c354932c52b89a3c74",
+  "held_math.jsonl": "370dbc355678958185cd29bd5823b285c4c1b12e2b1e8bffadd0c97f57ea9595",
+  "held_talk.jsonl": "857954591a4a0a55ce5a1450f7286305fdafd70f1fa1fffe2418cbac216b89c7",
+  "held_memory.jsonl": "0806f07c896676da641dd174e7b63b5c8e6330583a565f03e722118ae1c516ae",
+  "emitter_route_0120.jsonl": "8c4a4793123a3ee7bfaf9a9faabde076a6d768e140c5382cfd9668a888311ac7"
+ }
+}

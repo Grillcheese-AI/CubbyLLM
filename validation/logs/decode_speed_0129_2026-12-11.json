@@ -1,0 +1,207 @@
+{
+ "order": "0129",
+ "what": "speed",
+ "date": "2026-12-11",
+ "grilly": "grilly2-b",
+ "device": "AMD Radeon RX 6750 XT",
+ "machine": "Intel64 Family 6 Model 151 Stepping 5, GenuineIntel",
+ "note": "the other sessions ran nothing on the card meanwhile (card_lock)",
+ "rows": [
+  {
+   "clip": "long720_h264.mp4",
+   "probe": {
+    "codec_name": "h264",
+    "profile": "High",
+    "width": 1280,
+    "height": 720,
+    "pix_fmt": "yuv420p",
+    "bit_rate": "11603",
+    "nb_frames": "9000"
+   },
+   "size": [
+    1280,
+    720
+   ],
+   "frames_in_file": 9000,
+   "planes": {
+    "frames": 9000,
+    "wall_s": 24.193,
+    "fps": 372.0,
+    "cpu_share": 0.039
+   },
+   "rgb": {
+    "frames": 9000,
+    "wall_s": 20.778,
+    "fps": 433.1,
+    "cpu_share": 0.097
+   },
+   "card_mb": {
+    "after_open": null,
+    "peak_decoding": 169.7,
+    "decoder_and_frames": null
+   },
+   "took_s": 46.9
+  },
+  {
+   "clip": "c1080_h264.mp4",
+   "probe": {
+    "codec_name": "h264",
+    "profile": "High",
+    "width": 1920,
+    "height": 1080,
+    "pix_fmt": "yuv420p",
+    "bit_rate": "83115",
+    "nb_frames": "1800"
+   },
+   "size": [
+    1920,
+    1080
+   ],
+   "frames_in_file": 1800,
+   "planes": {
+    "frames": 1800,
+    "wall_s": 6.594,
+    "fps": 273.0,
+    "cpu_share": 0.014
+   },
+   "rgb": {
+    "frames": 1800,
+    "wall_s": 6.26,
+    "fps": 287.5,
+    "cpu_share": 0.06
+   },
+   "card_mb": {
+    "after_open": 134.5,
+    "peak_decoding": 328.3,
+    "decoder_and_frames": 193.8
+   },
+   "took_s": 14.9
+  },
+  {
+   "clip": "bear.mp4",
+   "probe": {
+    "codec_name": "h264",
+    "profile": "High",
+    "width": 1080,
+    "height": 1920,
+    "pix_fmt": "yuv420p",
+    "color_range": "tv",
+    "color_space": "bt709",
+    "bit_rate": "5979052",
+    "nb_frames": "762"
+   },
+   "size": [
+    1080,
+    1920
+   ],
+   "frames_in_file": 762,
+   "planes": {
+    "frames": 762,
+    "wall_s": 3.321,
+    "fps": 229.5,
+    "cpu_share": 0.042
+   },
+   "rgb": {
+    "frames": 762,
+    "wall_s": 3.279,
+    "fps": 232.4,
+    "cpu_share": 0.038
+   },
+   "card_mb": {
+    "after_open": 263.0,
+    "peak_decoding": 328.8,
+    "decoder_and_frames": 65.8
+   },
+   "took_s": 9.9
+  },
+  {
+   "clip": "emotion_relief.mp4",
+   "probe": {
+    "codec_name": "h264",
+    "profile": "High",
+    "width": 4096,
+    "height": 1974,
+    "pix_fmt": "yuv420p",
+    "color_range": "tv",
+    "color_space": "bt709",
+    "bit_rate": "7919374",
+    "nb_frames": "788"
+   },
+   "size": [
+    4096,
+    1974
+   ],
+   "frames_in_file": 788,
+   "planes": {
+    "frames": 788,
+    "wall_s": 8.702,
+    "fps": 90.6,
+    "cpu_share": 0.011
+   },
+   "rgb": {
+    "frames": 788,
+    "wall_s": 8.981,
+    "fps": 87.7,
+    "cpu_share": 0.066
+   },
+   "card_mb": {
+    "after_open": 263.0,
+    "peak_decoding": 775.5,
+    "decoder_and_frames": 512.5
+   },
+   "took_s": 19.8
+  },
+  {
+   "clip": "music_video_explosions.mp4",
+   "probe": {
+    "codec_name": "h264",
+    "profile": "Main",
+    "width": 640,
+    "height": 360,
+    "pix_fmt": "yuv420p",
+    "color_range": "tv",
+    "color_space": "bt709",
+    "bit_rate": "335125",
+    "nb_frames": "4516"
+   },
+   "size": [
+    640,
+    360
+   ],
+   "frames_in_file": 4516,
+   "planes": {
+    "frames": 4516,
+    "wall_s": 8.052,
+    "fps": 560.9,
+    "cpu_share": 0.066
+   },
+   "rgb": {
+    "frames": 4516,
+    "wall_s": 8.484,
+    "fps": 532.3,
+    "cpu_share": 0.127
+   },
+   "card_mb": {
+    "after_open": 520.0,
+    "peak_decoding": 536.1,
+    "decoder_and_frames": 16.1
+   },
+   "took_s": 18.3
+  },
+  {
+   "clip": "fastpaced.mp4",
+   "probe": {
+    "codec_name": "h264",
+    "profile": "High 4:2:2",
+    "width": 1920,
+    "height": 1080,
+    "pix_fmt": "yuvj422p",
+    "color_range": "pc",
+    "bit_rate": "9611088",
+    "nb_frames": "900"
+   },
+   "refused": "invalid argument: h264: profile_idc 122 is not Baseline (66), Main (77) or High (100)",
+   "took_s": 1.7
+  }
+ ]
+}

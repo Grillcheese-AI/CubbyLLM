@@ -34,7 +34,14 @@ class GapFinder:
     probed: dict = field(default_factory=dict)        # key -> (night probed, gain or None)
 
     def candidates(self, ledger) -> list[str]:
-        return sorted(k for k, n in ledger.failures().items() if n >= self.rule.min_failures and k not in self.gaps)
+        """The signatures to probe, by name; with ``CB_MOOD_OUTCOMES=1`` (order 0127) by salience first, the surprise
+        their refusals caused (``Ledger.salience``), so what surprised Cubby most is probed first."""
+        keys = sorted(k for k, n in ledger.failures().items() if n >= self.rule.min_failures and k not in self.gaps)
+        from ..affect import outcomes
+        if not outcomes.on():
+            return keys
+        sal = ledger.salience()
+        return sorted(keys, key=lambda k: (-sal.get(k, 0.0), k))
 
     def night(self, ledger, n: int, probe: Callable[[str, int, int], float | None]) -> list[str]:
         """One night: probe each candidate (unless probed within ``recheck`` nights) -> the keys newly flagged.

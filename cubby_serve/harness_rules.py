@@ -12,7 +12,6 @@ import json
 import os
 import time
 from dataclasses import dataclass, field
-from pathlib import Path
 from typing import Any, Callable
 
 __wiring__ = "WIRED"
@@ -81,18 +80,19 @@ def sha(obj: Any) -> str:
 
 
 def file_sha(path: str | os.PathLike, chunk: int = 1 << 20) -> str:
-    """A file's sha256; a folder's (a served adapter is one: weights, config, its training log) is the sha256 over its
-    files in path order, each as its relative path and its bytes, so a renamed, added or changed file changes it."""
+    """A file's sha256; a folder's (a 450M LoRA adapter is a folder) over its files' relative names and sha256s,
+    in name order (order 0120 found the harness's 450M boot opening a folder as a file)."""
+    if os.path.isdir(path):
+        h = hashlib.sha256()
+        for root, _, names in sorted(os.walk(path)):
+            for n in sorted(names):
+                p = os.path.join(root, n)
+                h.update(f"{os.path.relpath(p, path).replace(os.sep, '/')}\0{file_sha(p, chunk)}\n".encode())
+        return h.hexdigest()
     h = hashlib.sha256()
-    root = Path(path)
-    files = sorted((q for q in root.rglob("*") if q.is_file()), key=lambda q: q.relative_to(root).as_posix()) \
-        if root.is_dir() else [root]
-    for q in files:
-        if root.is_dir():
-            h.update(q.relative_to(root).as_posix().encode("utf-8") + b"\0")
-        with open(q, "rb") as f:
-            for b in iter(lambda: f.read(chunk), b""):
-                h.update(b)
+    with open(path, "rb") as f:
+        for b in iter(lambda: f.read(chunk), b""):
+            h.update(b)
     return h.hexdigest()
 
 

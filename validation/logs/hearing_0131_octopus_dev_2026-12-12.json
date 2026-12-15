@@ -1,0 +1,712 @@
+{
+ "order": "0131",
+ "step": "1, redo",
+ "what": "the octopus cells set on development material (ElevenLabs' readings)",
+ "rule": "most onsets hit with steady vowels <= 5/s a cell, the synthetic onsets all hit, none in their silence",
+ "grid": {
+  "signals": 12,
+  "thresholds": 24
+ },
+ "pick": {
+  "i": 33,
+  "signal": [
+   "all",
+   "lag",
+   5.0,
+   15.0,
+   10.0
+  ],
+  "rise": 1.12,
+  "adapt_ms": 10.0,
+  "jump": 2.0,
+  "onsets_share": 0.8732,
+  "onsets_hit": 358,
+  "onsets": 410,
+  "steady_max_per_s": 2.8,
+  "spikes_per_onset": 1.2,
+  "synthetic_hit": 4,
+  "synthetic_onsets": 4,
+  "synthetic_steady_per_s": 0.86,
+  "synthetic_silence_spikes": 0
+ },
+ "first_pass_pick": {
+  "i": 200,
+  "signal": [
+   "all",
+   "lag",
+   8.0,
+   20.0,
+   5.0
+  ],
+  "rise": 1.12,
+  "adapt_ms": 10.0,
+  "jump": 0.5,
+  "onsets_share": 0.9,
+  "onsets_hit": 369,
+  "onsets": 410,
+  "steady_max_per_s": 3.92,
+  "spikes_per_onset": 2.73,
+  "synthetic_hit": 4,
+  "synthetic_onsets": 4,
+  "synthetic_steady_per_s": 0.86,
+  "synthetic_silence_spikes": 0
+ },
+ "one_voice_held_out": [
+  {
+   "voice": "el_aanya_in_f",
+   "same_pick": true,
+   "pick": [
+    5.0,
+    15.0,
+    10.0,
+    1.12,
+    10.0,
+    2.0
+   ],
+   "onsets_share": 0.875,
+   "steady_max_per_s": 2.17,
+   "spikes_per_onset": 1.08
+  },
+  {
+   "voice": "el_alice_uk_f",
+   "same_pick": true,
+   "pick": [
+    5.0,
+    15.0,
+    10.0,
+    1.12,
+    10.0,
+    2.0
+   ],
+   "onsets_share": 0.8871,
+   "steady_max_per_s": 2.46,
+   "spikes_per_onset": 1.29
+  },
+  {
+   "voice": "el_bella_us_f",
+   "same_pick": true,
+   "pick": [
+    5.0,
+    15.0,
+    10.0,
+    1.12,
+    10.0,
+    2.0
+   ],
+   "onsets_share": 0.9219,
+   "steady_max_per_s": 3.57,
+   "spikes_per_onset": 1.26
+  },
+  {
+   "voice": "el_charlie_au_m",
+   "same_pick": true,
+   "pick": [
+    5.0,
+    15.0,
+    10.0,
+    1.12,
+    10.0,
+    2.0
+   ],
+   "onsets_share": 0.8667,
+   "steady_max_per_s": 2.77,
+   "spikes_per_onset": 1.2
+  },
+  {
+   "voice": "el_george_uk_m",
+   "same_pick": true,
+   "pick": [
+    5.0,
+    15.0,
+    10.0,
+    1.12,
+    10.0,
+    2.0
+   ],
+   "onsets_share": 0.8421,
+   "steady_max_per_s": 3.44,
+   "spikes_per_onset": 1.19
+  },
+  {
+   "voice": "el_paul_fr_m",
+   "same_pick": true,
+   "pick": [
+    5.0,
+    15.0,
+    10.0,
+    1.12,
+    10.0,
+    2.0
+   ],
+   "onsets_share": 0.8507,
+   "steady_max_per_s": 2.33,
+   "spikes_per_onset": 1.12
+  },
+  {
+   "voice": "el_roger_us_m",
+   "same_pick": false,
+   "pick": [
+    8.0,
+    20.0,
+    5.0,
+    1.12,
+    10.0,
+    4.0
+   ],
+   "onsets_share": 0.7255,
+   "steady_max_per_s": 4.71,
+   "spikes_per_onset": 1.27
+  }
+ ],
+ "module_is_the_pick": true,
+ "module": {
+  "fast_ms": 5.0,
+  "lag_ms": 15.0,
+  "floor": 10.0,
+  "rise": 1.12,
+  "adapt_ms": 10.0,
+  "jump": 2.0
+ },
+ "top": [
+  {
+   "i": 0,
+   "signal": [
+    "all",
+    "lag",
+    5.0,
+    15.0,
+    5.0
+   ],
+   "rise": 1.08,
+   "adapt_ms": 10.0,
+   "jump": 0.5,
+   "onsets_share": 0.9854,
+   "onsets_hit": 404,
+   "onsets": 410,
+   "steady_max_per_s": 15.76,
+   "spikes_per_onset": 2.61,
+   "synthetic_hit": 4,
+   "synthetic_onsets": 4,
+   "synthetic_steady_per_s": 18.97,
+   "synthetic_silence_spikes": 8
+  },
+  {
+   "i": 48,
+   "signal": [
+    "all",
+    "lag",
+    5.0,
+    20.0,
+    5.0
+   ],
+   "rise": 1.08,
+   "adapt_ms": 10.0,
+   "jump": 0.5,
+   "onsets_share": 0.9756,
+   "onsets_hit": 400,
+   "onsets": 410,
+   "steady_max_per_s": 15.52,
+   "spikes_per_onset": 3.25,
+   "synthetic_hit": 4,
+   "synthetic_onsets": 4,
+   "synthetic_steady_per_s": 17.24,
+   "synthetic_silence_spikes": 11
+  },
+  {
+   "i": 96,
+   "signal": [
+    "all",
+    "lag",
+    5.0,
+    30.0,
+    5.0
+   ],
+   "rise": 1.08,
+   "adapt_ms": 10.0,
+   "jump": 0.5,
+   "onsets_share": 0.9634,
+   "onsets_hit": 395,
+   "onsets": 410,
+   "steady_max_per_s": 16.28,
+   "spikes_per_onset": 4.2,
+   "synthetic_hit": 4,
+   "synthetic_onsets": 4,
+   "synthetic_steady_per_s": 16.38,
+   "synthetic_silence_spikes": 10
+  },
+  {
+   "i": 8,
+   "signal": [
+    "all",
+    "lag",
+    5.0,
+    15.0,
+    5.0
+   ],
+   "rise": 1.12,
+   "adapt_ms": 10.0,
+   "jump": 0.5,
+   "onsets_share": 0.9585,
+   "onsets_hit": 393,
+   "onsets": 410,
+   "steady_max_per_s": 9.0,
+   "spikes_per_onset": 2.45,
+   "synthetic_hit": 4,
+   "synthetic_onsets": 4,
+   "synthetic_steady_per_s": 10.34,
+   "synthetic_silence_spikes": 6
+  },
+  {
+   "i": 97,
+   "signal": [
+    "all",
+    "lag",
+    5.0,
+    30.0,
+    5.0
+   ],
+   "rise": 1.08,
+   "adapt_ms": 10.0,
+   "jump": 2.0,
+   "onsets_share": 0.9585,
+   "onsets_hit": 393,
+   "onsets": 410,
+   "steady_max_per_s": 11.28,
+   "spikes_per_onset": 2.19,
+   "synthetic_hit": 4,
+   "synthetic_onsets": 4,
+   "synthetic_steady_per_s": 13.79,
+   "synthetic_silence_spikes": 10
+  },
+  {
+   "i": 56,
+   "signal": [
+    "all",
+    "lag",
+    5.0,
+    20.0,
+    5.0
+   ],
+   "rise": 1.12,
+   "adapt_ms": 10.0,
+   "jump": 0.5,
+   "onsets_share": 0.9561,
+   "onsets_hit": 392,
+   "onsets": 410,
+   "steady_max_per_s": 9.44,
+   "spikes_per_onset": 3.04,
+   "synthetic_hit": 4,
+   "synthetic_onsets": 4,
+   "synthetic_steady_per_s": 10.34,
+   "synthetic_silence_spikes": 8
+  },
+  {
+   "i": 4,
+   "signal": [
+    "all",
+    "lag",
+    5.0,
+    15.0,
+    5.0
+   ],
+   "rise": 1.08,
+   "adapt_ms": 20.0,
+   "jump": 0.5,
+   "onsets_share": 0.9537,
+   "onsets_hit": 391,
+   "onsets": 410,
+   "steady_max_per_s": 10.68,
+   "spikes_per_onset": 1.91,
+   "synthetic_hit": 4,
+   "synthetic_onsets": 4,
+   "synthetic_steady_per_s": 13.79,
+   "synthetic_silence_spikes": 8
+  },
+  {
+   "i": 1,
+   "signal": [
+    "all",
+    "lag",
+    5.0,
+    15.0,
+    5.0
+   ],
+   "rise": 1.08,
+   "adapt_ms": 10.0,
+   "jump": 2.0,
+   "onsets_share": 0.9488,
+   "onsets_hit": 389,
+   "onsets": 410,
+   "steady_max_per_s": 12.64,
+   "spikes_per_onset": 1.43,
+   "synthetic_hit": 4,
+   "synthetic_onsets": 4,
+   "synthetic_steady_per_s": 15.52,
+   "synthetic_silence_spikes": 7
+  },
+  {
+   "i": 49,
+   "signal": [
+    "all",
+    "lag",
+    5.0,
+    20.0,
+    5.0
+   ],
+   "rise": 1.08,
+   "adapt_ms": 10.0,
+   "jump": 2.0,
+   "onsets_share": 0.9488,
+   "onsets_hit": 389,
+   "onsets": 410,
+   "steady_max_per_s": 11.96,
+   "spikes_per_onset": 1.7,
+   "synthetic_hit": 4,
+   "synthetic_onsets": 4,
+   "synthetic_steady_per_s": 14.66,
+   "synthetic_silence_spikes": 10
+  },
+  {
+   "i": 100,
+   "signal": [
+    "all",
+    "lag",
+    5.0,
+    30.0,
+    5.0
+   ],
+   "rise": 1.08,
+   "adapt_ms": 20.0,
+   "jump": 0.5,
+   "onsets_share": 0.9415,
+   "onsets_hit": 386,
+   "onsets": 410,
+   "steady_max_per_s": 10.48,
+   "spikes_per_onset": 3.04,
+   "synthetic_hit": 4,
+   "synthetic_onsets": 4,
+   "synthetic_steady_per_s": 12.07,
+   "synthetic_silence_spikes": 10
+  }
+ ],
+ "beside": {
+  "step1_cells": {
+   "i": 0,
+   "signal": [
+    "all",
+    "ratio",
+    2.0,
+    20.0,
+    0.0
+   ],
+   "rise": 1.5,
+   "adapt_ms": 100.0,
+   "jump": 1.0,
+   "onsets_share": 0.4293,
+   "onsets_hit": 176,
+   "onsets": 410,
+   "steady_max_per_s": 0.04,
+   "spikes_per_onset": 1.0,
+   "synthetic_hit": 4,
+   "synthetic_onsets": 4,
+   "synthetic_steady_per_s": 0.0,
+   "synthetic_silence_spikes": 2
+  },
+  "low_only": {
+   "i": 1,
+   "signal": [
+    "low",
+    "lag",
+    5.0,
+    15.0,
+    10.0
+   ],
+   "rise": 1.12,
+   "adapt_ms": 10.0,
+   "jump": 2.0,
+   "onsets_share": 0.0122,
+   "onsets_hit": 5,
+   "onsets": 410,
+   "steady_max_per_s": 12.04,
+   "spikes_per_onset": 1.04,
+   "synthetic_hit": 0,
+   "synthetic_onsets": 4,
+   "synthetic_steady_per_s": 12.07,
+   "synthetic_silence_spikes": 1
+  },
+  "low_and_mid": {
+   "i": 2,
+   "signal": [
+    "lowmid",
+    "lag",
+    5.0,
+    15.0,
+    10.0
+   ],
+   "rise": 1.12,
+   "adapt_ms": 10.0,
+   "jump": 2.0,
+   "onsets_share": 0.5585,
+   "onsets_hit": 229,
+   "onsets": 410,
+   "steady_max_per_s": 8.8,
+   "spikes_per_onset": 1.33,
+   "synthetic_hit": 1,
+   "synthetic_onsets": 4,
+   "synthetic_steady_per_s": 9.48,
+   "synthetic_silence_spikes": 0
+  }
+ },
+ "through_the_module": {
+  "per_reading": [
+   {
+    "reading": "synthetic",
+    "onsets": 4,
+    "onsets_hit": 4,
+    "steady_s": 1.16,
+    "steady_spikes": [
+     0,
+     0,
+     1
+    ],
+    "spikes": [
+     9,
+     12,
+     10
+    ]
+   },
+   {
+    "reading": "el_bella_us_f_take1",
+    "onsets": 31,
+    "onsets_hit": 28,
+    "steady_s": 2.3,
+    "steady_spikes": [
+     4,
+     6,
+     6
+    ],
+    "spikes": [
+     47,
+     60,
+     62
+    ]
+   },
+   {
+    "reading": "el_bella_us_f_take2",
+    "onsets": 33,
+    "onsets_hit": 31,
+    "steady_s": 2.46,
+    "steady_spikes": [
+     8,
+     11,
+     11
+    ],
+    "spikes": [
+     47,
+     62,
+     56
+    ]
+   },
+   {
+    "reading": "el_alice_uk_f_take1",
+    "onsets": 32,
+    "onsets_hit": 29,
+    "steady_s": 1.33,
+    "steady_spikes": [
+     1,
+     2,
+     3
+    ],
+    "spikes": [
+     45,
+     57,
+     60
+    ]
+   },
+   {
+    "reading": "el_alice_uk_f_take2",
+    "onsets": 30,
+    "onsets_hit": 26,
+    "steady_s": 1.51,
+    "steady_spikes": [
+     1,
+     5,
+     4
+    ],
+    "spikes": [
+     50,
+     57,
+     60
+    ]
+   },
+   {
+    "reading": "el_aanya_in_f_take1",
+    "onsets": 31,
+    "onsets_hit": 27,
+    "steady_s": 1.92,
+    "steady_spikes": [
+     2,
+     0,
+     4
+    ],
+    "spikes": [
+     39,
+     51,
+     52
+    ]
+   },
+   {
+    "reading": "el_aanya_in_f_take2",
+    "onsets": 33,
+    "onsets_hit": 29,
+    "steady_s": 1.77,
+    "steady_spikes": [
+     1,
+     2,
+     4
+    ],
+    "spikes": [
+     42,
+     52,
+     52
+    ]
+   },
+   {
+    "reading": "el_george_uk_m_take1",
+    "onsets": 28,
+    "onsets_hit": 23,
+    "steady_s": 1.67,
+    "steady_spikes": [
+     2,
+     7,
+     4
+    ],
+    "spikes": [
+     43,
+     56,
+     51
+    ]
+   },
+   {
+    "reading": "el_george_uk_m_take2",
+    "onsets": 29,
+    "onsets_hit": 25,
+    "steady_s": 1.53,
+    "steady_spikes": [
+     1,
+     4,
+     1
+    ],
+    "spikes": [
+     41,
+     52,
+     51
+    ]
+   },
+   {
+    "reading": "el_charlie_au_m_take1",
+    "onsets": 22,
+    "onsets_hit": 18,
+    "steady_s": 1.52,
+    "steady_spikes": [
+     2,
+     4,
+     6
+    ],
+    "spikes": [
+     37,
+     47,
+     48
+    ]
+   },
+   {
+    "reading": "el_charlie_au_m_take2",
+    "onsets": 23,
+    "onsets_hit": 21,
+    "steady_s": 1.73,
+    "steady_spikes": [
+     0,
+     1,
+     3
+    ],
+    "spikes": [
+     37,
+     44,
+     46
+    ]
+   },
+   {
+    "reading": "el_paul_fr_m_take1",
+    "onsets": 34,
+    "onsets_hit": 29,
+    "steady_s": 1.8,
+    "steady_spikes": [
+     0,
+     2,
+     1
+    ],
+    "spikes": [
+     42,
+     50,
+     50
+    ]
+   },
+   {
+    "reading": "el_paul_fr_m_take2",
+    "onsets": 33,
+    "onsets_hit": 28,
+    "steady_s": 1.64,
+    "steady_spikes": [
+     2,
+     4,
+     7
+    ],
+    "spikes": [
+     35,
+     47,
+     48
+    ]
+   },
+   {
+    "reading": "el_roger_us_m_take1",
+    "onsets": 25,
+    "onsets_hit": 22,
+    "steady_s": 1.95,
+    "steady_spikes": [
+     6,
+     9,
+     9
+    ],
+    "spikes": [
+     42,
+     53,
+     51
+    ]
+   },
+   {
+    "reading": "el_roger_us_m_take2",
+    "onsets": 26,
+    "onsets_hit": 22,
+    "steady_s": 1.87,
+    "steady_spikes": [
+     3,
+     5,
+     7
+    ],
+    "spikes": [
+     39,
+     50,
+     52
+    ]
+   }
+  ],
+  "onsets": 410,
+  "onsets_hit": 358,
+  "onsets_share": 0.8732,
+  "steady_per_s_by_cell": [
+   1.32,
+   2.48,
+   2.8
+  ]
+ }
+}

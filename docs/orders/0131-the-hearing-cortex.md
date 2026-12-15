@@ -1,5 +1,5 @@
 # 0131 — Cubby's hearing cortex: a cochlea, the brainstem's cells and a cortex sheet, tested on Nick's pangram; then hearing itself speak
-status: approved (Nick, 2026-12-10: the test sentence; "Both arms" for the front end; "Both" for the audio; his two notes on the auditory pathway and on hearing against speaking); taker: Code B after 0130 step 3 (before 0129 unless Nick says otherwise); the audio by Cowork
+status: in progress, step 1's redo: the round run and frozen (Code B, 2026-12-14): the STG's pick reads 59.7% on the development material; the development read again, frozen: every line met (STG 59.9%); Nick's readings next, once, when they land · the round restarted (Code B, 2026-12-14; Nick: "Restart; read on onset cells": the phrase line read on the onset population) · step 1's redo (Code B, 2026-12-12; Nick: "Redo with the redesign"): the development read meets every line but the decoding; the decoding protocol reworked on the development material (Nick, 2026-12-12) and frozen: the manner reaches 50% through A1, the STG reads 44.8%; Nick's readings not read; the STG reworked on the development material (Nick, 2026-12-12: "rework the stg"), its grid and pick written before any run · step 1 read (Code B, 2026-12-11): kill reached on three lines, the read stands · approved (Nick, 2026-12-10: the test sentence; "Both arms" for the front end; "Both" for the audio; his two notes on the auditory pathway and on hearing against speaking); taker: Code B after 0130 step 3 (before 0129 unless Nick says otherwise); the audio by Cowork
 written: 2026-12-10 by Cowork · approved: 2026-12-10 by Nick · hypothesis: H-S18 (step 1), H-S19 (step 2), new · follows: 0097 (the ear as sound, planned), 0098 (timed words), 0110 and 0114 (the SNN on the card)
 
 ## Why
@@ -81,7 +81,24 @@ These are models after the biology, named as such. Some of the notes' finer clai
   or more), octopus cells fire at most 10 times a second.
 - **Phase locking (nerve):** in voiced frames, fibres under 2 kHz lock to the voice's pitch with a vector strength of
   at least 0.3, and fibres over 4 kHz at most 0.1.
+  - **Amended for step 1's redo only** (Nick, 2026-12-12, "Redo with the redesign"; written before the redo; step 1's
+    read stands as read): in voiced frames, fibres under 2 kHz lock to the harmonic of the pitch nearest their centre
+    with a vector strength of at least 0.3, and fibres over 4 kHz at most 0.1 against it. The locking to the pitch
+    itself is reported, not gated.
+  - **The redo's material:** ElevenLabs' readings are development material, used to set the redesign. Phones are
+    placed by ElevenLabs' character timestamps (no forced aligner, nothing downloaded). Nick's own readings are the
+    held set: read once, after everything is frozen.
+  - **Nick's readings' labels** (Nick, 2026-12-12, "ElevenLabs aligns mine"): ElevenLabs' forced alignment of his
+    audio to the pangram's text places the phones there (the "no forced aligner" above is for ElevenLabs' own
+    readings). Fetched and frozen before anything reads Nick's audio through the cochlea; checked only for covering
+    the sentence's 23 words, never against spikes (`validation/fetch_0131_alignments.py --nick`).
+  - **Phones in a word** are placed by their letters: a fixed map of the 23 words' spellings to the fixture's 72
+    phones (`LETTERS` in `validation/exp_0131_measures.py`, written before any decoding), each phone spanning its
+    letters' times.
 - **Phrase onset (STG):** a population burst at "That" and at "Look" (after the pause) in every reading.
+  - **Amended for step 1's redo only** (Nick, 2026-12-14, "Restart; read on onset cells", through Cowork; written
+    before the round restarts and before Nick's readings are read): the burst is read on the STG's onset population
+    (its share of the layer with step 1's wiring), not on the whole layer. The layer's own count is reported.
 - **Decoding:** the manner of each phone (vowel, stop, fricative, affricate, nasal, approximant) is read from the
   STG's spike counts, holding out one speaker at a time, with at least 50% right (chance is about a sixth).
 - **Kill:** any line above missed.
@@ -127,3 +144,259 @@ the octopus cells' onsets and the STG's phrase-onset burst decides when the 450M
 - **Not verified here:**
 - **Found on the way:**
 - **Questions:**
+
+### Step 1 (Code B, 2026-12-11): hearing. **Kill reached on three lines** (onsets, locking under 2 kHz as worded, decoding)
+- **Commits:** on `agent-b`, `[0131] step 1 ...` (this one).
+- **Files:**
+  - `cubbyllm/ear/cortex/` (new, STANDALONE): `cochlea.py`, `nucleus.py` and `sheet.py`.
+  - `validation/exp_0131_hearing.py` (the read), `exp_0131_measures.py` (its measures), `exp_0131_diagnose.py`
+    (after the read).
+  - `tests/ear/test_cortex_0131.py`: 6 tests.
+- **What was built:**
+  - **The cochlea:**
+    - 64 gammatone channels, ERB-spaced, 80 Hz to **7.5 kHz** (8 kHz is the Nyquist frequency at 16 kHz, where a
+      gammatone cannot sit).
+    - The input is scaled to a fixed level.
+    - The inner hair cell: half-wave, cube root, then a 1 kHz low-pass of second order. The order was set on pure
+      tones against the physiology's fall (0.55 at 500 Hz, 0.13 at 2 kHz, under 0.1 from 3 kHz).
+    - 6 fibres a channel (low, mid and high spontaneous rates). A fibre's mean rate saturates on the hair cell's level
+      while its moment-to-moment rate keeps the timing. A seeded draw with refractory periods turns rates into spikes.
+  - **The nucleus:**
+    - bushy cells: coincidence of two spikes within 0.5 ms;
+    - 3 octopus cells, each pooling the fibres of a wide span of channels and firing when the pooled rate jumps 1.5x,
+      with adaptation;
+    - choppers: a 5 ms integrator over each channel's spikes above spontaneous, less the sidebands.
+  - **A1:** 32 GIF neurons a channel (2,048).
+    - **SST+:** a 300 ms average subtracted.
+    - **PV+:** the drive's change, dividing it.
+    - Both are rate populations, not spiking neurons.
+  - **STG:** 1,024 GIF neurons over A1, through depressing synapses (recovery 400 ms).
+  - **Offsets:** both calibrated on silence to 2%.
+- **How the parameters were set:** on sounds made here (two synthetic vowels, a noise and a tone burst, silence, and
+  pure tones for the phase locking), before any reading went through them.
+  - That first pass also fixed the measures: 5 ms energy windows read each glottal pulse as an onset (now 20 ms),
+    the steady spans started before the sound, and a static rate curve lost the timing at saturation.
+  - Nothing was changed after the pangram read.
+- **Tests:** `tests/ear`, 13 passed (6 new). They pin:
+  - ERB spacing; the seed fixes the spikes; the spontaneous rates in silence;
+  - fibres lock to 500 Hz (VS >= 0.4) and not to 5 kHz (<= 0.1);
+  - octopus cells fire once at an onset and never in a steady vowel; choppers follow the level;
+  - the sheet rests in band and the STG bursts after a pause.
+- **Measured** (`validation/logs/hearing_0131_2026-12-11.json`): ElevenLabs' 14 readings (7 voices x 2 takes; the "cat"
+  ones wait for step 2), their word times from the manifest, each word's phones split evenly.
+
+  | line | result | |
+  |---|---|---|
+  | at rest: 1% to 4%, none saturated | A1 1.91%, STG 1.93%, none saturated | met |
+  | determinism (CPU here) | every spike equal, nerve to STG | met |
+  | **onsets: >= 80% with an octopus spike within 10 ms** | **176/410 = 42.9%** | **missed** |
+  | steady vowels: <= 10 octopus spikes a second | 0, 0 and 0.04 a second (25 s of steady vowel) | met |
+  | **under 2 kHz: VS against the pitch >= 0.3** | **median 0.0 (0 to 0.12 by reading)** | **missed** |
+  | over 4 kHz: VS against the pitch <= 0.1 | 0 to 0.018 | met |
+  | a burst at "That" and at "Look", every reading | 14 of 14 | met |
+  | **manner from the STG, one speaker held out: >= 50%** | **40.2%** (majority class 38.9%, chance 16.7%) | **missed** |
+
+  - **Reported:**
+    - the same decoding on A1: 46.5%; on the filterbank: 43.5%;
+    - fine-structure locking (against the harmonic nearest each channel's centre): 0.34 to 0.38 under 2 kHz in every
+      reading, at most 0.065 over 4 kHz;
+    - the STG bursts at 86% to 100% of the other words too: an onset response, not a phrase one;
+    - choppers against the spectrum: r 0.59 to 0.69 a voiced frame;
+    - the PV+ peak 27 to 37 ms after an onset;
+    - about 9 s a 9 s reading on this CPU (6 threads).
+- **Why, from the diagnostics** (`hearing_0131_diagnose_2026-12-11.json`, run after the read; no line is re-read
+  there):
+  - **Onsets:**
+    - Speech's onsets come about every 0.3 s (410 in 126 s). An octopus cell's adaptation (100 ms) blocks the next one:
+      3 of 50 hit when the last octopus spike was under 0.1 s before, and 15 of 69 at 0.1 to 0.2 s, against 84 of 168
+      at 0.2 to 0.5 s.
+    - And 229 of the 234 misses rose less than 1.5x in the pooled nerve rate (median 1.29). The nerve compresses, so
+      a 6 dB rise in the sound is a smaller rise in spikes.
+    - The cells were set on onsets from silence, 150 ms or more apart. Speech has smaller, denser ones.
+  - **Locking under 2 kHz:** the line measures against the pitch, but a fibre under 2 kHz locks to the harmonic near
+    its centre. One locked to the 4th harmonic fires at four phases of each pitch cycle, so its strength against the
+    pitch is near 0. Only channels near the pitch lock to it (0.40 at 170 Hz on the synthetic vowel). Nick's note says
+    the fibres "phase-lock to the voice below a few kHz", which is the fine structure, and that reads 0.34 to 0.38.
+    **The line's wording, not the cochlea, is what missed.**
+  - **Decoding:** the labels are the limit, not the neurons.
+    - Even the raw filterbank on the middle half of each phone reaches only 44.5% (majority 38.9%), and voicing 72.6%
+      (majority 70.8%). Voicing should be easy from the spectrum when the phones are in the right place.
+    - Splitting each word evenly into its phones misplaces them. The word times themselves sit near the acoustic onsets
+      (median distance 44 ms; the first onset 30 to 90 ms after the first word).
+- **Not verified here:**
+  - **The card:** determinism on the card and the card time, which need the GPU and a note to Code A.
+  - **Arm 2** (EfficientAT `mn10_as`): not fetched yet. With these labels its decoding would hit the same limit.
+  - **Arm 3** (Spiking-LEAF): needs a licensed speech set, its size and licence stated, and Nick's yes.
+  - SST+ with babble at 0 dB, and the /d/ against /b/ order: not measured yet.
+  - The cross-check of the word times against 0098's engine.
+- **Found on the way:**
+  - The order's 8 kHz top is the Nyquist frequency at 16 kHz; the top channel is at 7.5 kHz.
+  - A static rate-level curve on the instantaneous hair-cell output kills phase locking at saturation (vector
+    strength 0 at 1.6 kHz on a synthetic vowel). Real fibres keep their timing, so the level and the timing are now
+    separate.
+- **Proposal (for Cowork and Nick):**
+  - Count ElevenLabs' readings as spent: they are development material now.
+  - Then, before a second read:
+    - (1) amend the locking line to the fine structure (under 2 kHz >= 0.3, over 4 kHz <= 0.1, against the nearest
+      harmonic). The pitch can stay reported, or be read as envelope locking in the mid channels.
+    - (2) give the labels a phone-level alignment: ElevenLabs' character timestamps, if the API returns them, or a
+      forced aligner (a download: its size and licence first).
+    - (3) redesign the octopus cells for speech, on the ElevenLabs readings: a lower rise, and a shorter adaptation
+      that still holds the steady-vowel line.
+  - Then read Nick's own readings (none have landed yet) once, as the held set.
+
+### Step 1's redo (Code B, 2026-12-12): the development read. Every line met but the decoding; the redo's premise does not hold
+On ElevenLabs' 14 readings (7 voices, development material). Nick's readings are not read.
+- **Built:**
+  - the octopus cells, redesigned on these readings (`63fb785`;
+    [log](../../validation/logs/hearing_0131_octopus_dev_2026-12-12.json));
+  - the phones placed by ElevenLabs' character times through a letter map of the 23 words (`d44095c`);
+  - the 16 readings' alignments, fetched from their history items, each matched to its own take (`912a360`);
+  - `exp_0131_hearing.py --redo` (the new labels, the locking line as amended).
+- **The read** ([log](../../validation/logs/hearing_0131_redo_dev_2026-12-12.json)):
+  - at rest 1.9% and 1.95% (A1, STG), none saturated; deterministic;
+  - **onsets 87.3%** (358 of 410; step 1, 42.9%);
+  - steady vowels at most 2.8 a second a cell;
+  - **locking against the nearest harmonic:** 0.34 to 0.38 under 2 kHz and at most 0.065 over 4 kHz, every reading;
+  - a burst at "That" and "Look" in every reading;
+  - **decoding: STG 28.8%** (A1 38.1%, the filterbank 45.0%, the majority class 38.9%; step 1: 40.2%, 46.5%, 43.5%).
+- **Where the manner is lost** ([log](../../validation/logs/hearing_0131_redo_decode_2026-12-12.json); the same phones and the same
+  decoder at every stage): the filterbank 43.3%, the nerve 40.7%, bushy 38.9%, chopper 39.4%, octopus 38.9%, A1 38.6%,
+  STG 28.9%. With the octopus cells silenced at the sheet's input: A1 36.4%, STG 29.2%, so the redesign is not the cause.
+- **What it says:**
+  1. **The labels were not the limit.** Character-timed phones lift the spectrum's own reading by 1.5 points, to 45%.
+     Under this protocol (a phone's mean over its span, six classes, one speaker held out, about 1,000 phones) the
+     line of 50% is above what the spectrum carries. The nucleus is already at the majority class, and the sheet
+     falls below it: the STG's 1,024 binary neurons, fitted on about 860 training phones, read 10 points under
+     the majority class.
+  2. **The burst line does not discriminate:** the STG bursts within -50 to +150 ms of 90% to 100% of all words, so
+     "That" and "Look" pass by default (step 1 the same: 86% to 100%).
+- **Not done, and why:** nothing is frozen and Nick's readings are not read. The decoding line cannot be met by the
+  redesign as ordered, and reading the held set once would spend it on a known miss. What next is Cowork's call (the
+  inbox), e.g.:
+  - read the held set on the five lines that pass here, with the decoding reported, not lined;
+  - first change the decoding protocol (a phone's time course rather than its mean, its neighbours' context);
+  - change the STG's readout.
+
+- **Nick's call** (2026-12-12, "rework the decoding protocol on the ElevenLabs readings first"). The decoding protocol
+  is set on the development material, then frozen before Nick's readings are read once. It is written here before any
+  run:
+  - **features:** each phone's span cut into 1 or 3 equal parts (each part's mean), with or without its context (the
+    mean of the 50 or 100 ms before and after it), and the span's log duration always;
+  - **the decoder:** the same (standardized, logistic regression), its C one of 0.01, 0.1 and 1;
+  - **the pick:** the protocol with the best STG reading, one ElevenLabs voice held out at a time (the simpler on a
+    tie). Each stage is then reported under it, beside step 1's protocol.
+  - **The line is unchanged:** manner from the STG >= 50%. On the held read, it is fitted on the 7 ElevenLabs voices
+    and tested on Nick's readings.
+- **The decoding protocol, reworked** (`exp_0131_decode_dev.py`;
+  [log](../../validation/logs/hearing_0131_decode_dev_2026-12-12.json); the grid and the pick as written above, before the run):
+  - **The pick:** one mean over the span, 50 ms of context on each side, the log duration, C = 0.01: **STG 44.8%**
+    (by voice 39.6% to 50.7%). The grid's 18 STG readings run from 29.0% to 44.8%. Context is what counts: every
+    protocol without it reads 29% to 34%, every one with it 38% to 45%. Three parts over one adds nothing.
+  - **Each stage under the pick** (under step 1's protocol): the filterbank 52.1% (45.1%), the nerve 55.4% (41.1%),
+    bushy 54.5% (38.7%), chopper 53.9% (39.4%), octopus 40.2% (38.5%), A1 50.2% (38.1%), STG 44.8% (28.9%); the
+    majority class 38.9%. Step 1's protocol here gives the STG 28.9%, the read's own 28.8%, so the two scripts agree.
+  - **What it says:** under the reworked protocol the manner reaches 50% through the nerve, the nucleus and A1. **The
+    STG is now where it is lost** (A1 50.2%, STG 44.8%). The decoding line is not met on the development material.
+  - **The pick is frozen** for the held read as written. The grid's best sits at its edge (C = 0.01, the smallest
+    tried). A smaller C was not tried: choosing it now would be a choice made after seeing the result.
+  - **Not done:** Nick's readings are still not read. What next is Nick's call: rework the STG on this development
+    material, or read the held set with the decoding line expected to miss.
+- **Nick's call** (2026-12-12, "rework the stg"). Written before any run:
+  - **The design**, after the human STG's two zones: an onset zone that answers a phrase's start after silence, and
+    a sustained zone tuned to spectrotemporal features such as manner (Hamilton, Edwards & Chang 2018; Mesgarani et
+    al. 2014). The STG gets two populations:
+    - **onset:** a share of the layer keeps step 1's wiring (a random fan over all of A1, depressing synapses);
+    - **sustained:** the rest. Each neuron has a home channel. It reads `FAN` A1 neurons within `w` channels of it
+      (excitatory) and `FAN` from the next `2w` channels on each side (inhibitory, scaled by `s`). Its synapses do not
+      depress, and its current is low-passed over `tau` ms.
+    - Each population's offset is calibrated on silence to `REST`. A1 is unchanged, bit for bit.
+  - **The grid** (16): onset share 0.25 or 0.5; `w` 1 or 3; `s` 0 or 0.5; `tau` 5 or 20 ms.
+  - **The pick:** the best STG decoding under the frozen protocol (ElevenLabs' 7 voices, one held out at a time).
+    It is chosen among the settings that meet, on this material, the rest line (1% to 4%, none saturated) and the
+    phrase line ("That" and "Look" in every reading, as the read computes it). On a tie, the simpler: no surround,
+    then the shorter `tau`, then the narrower band, then the larger onset share.
+  - **Then:** the pick becomes the sheet's default; `onset=1.0` gives step 1's layer bit for bit. The full
+    development read runs again (`--redo`, its decoding under the frozen protocol), then Nick's readings once.
+- **The STG's first pass** (`exp_0131_stg_dev.py`; [log](../../validation/logs/hearing_0131_stg_dev_2026-12-12.json)):
+  - decoding from 47.5% to **51.6%** (onset 0.5, `w` 1, `s` 0.5, `tau` 20, and `w` 3 the same);
+  - the rest line met by all 16 (1.91% to 1.97%, none saturated);
+  - **the phrase line missed by all 16:** "That" 14 of 14, "Look" 11 of 14, on the layer as the read computes it.
+    So no setting is picked.
+- **Nick's direction** (2026-12-12, a note on spiking auditory networks): a convolutional layer for spectrotemporal
+  patterns, recurrence for a short-term memory (a liquid state machine) and axonal delays for coincidence. The ear has
+  the front end it names (gammatone, rate and phase-locked spikes, change detectors) and integrate-and-fire neurons.
+  The STG has neither delays nor recurrence. **The second pass**, written before it ran:
+  - **delays:** each sustained synapse gets a fixed axonal delay drawn from 0, 10, 20, 30 and 40 ms, so a neuron reads
+    a pattern over its band and 40 ms;
+  - **recurrence:** each sustained neuron gets 16 synapses from the others. A fifth of the neurons are inhibitory (a
+    neuron's sign is its own), four times as strong, so the two balance. One ms's spikes enter the next through a 5 ms
+    synapse, and the whole is scaled by `g`;
+  - **the grid** (6), on the first pass's best: onset 0.5, `w` 1, `s` 0.5, `tau` 20; delays none or up to 40 ms; `g` 0,
+    0.5 or 1 (no delays and `g` 0 is the first pass's own setting, so it should give 51.6% again);
+  - **the pick:** as the first pass's; the phrase line also read on each population alone, reported.
+- **Found: the phone ends were wrong** (Code B, 2026-12-12). In these Flow history items, ElevenLabs'
+  `character_end_times_seconds` hold each character's duration (start plus it is the next start, in all 16 files). I
+  read them as end times, so every character-timed phone spanned about 1 ms. **Void:** the decoding numbers of the
+  development read (28.8%), of the by-stage read, of the protocol grid (its pick, 3769ec2, is not frozen) and of the
+  STG's first pass (51.6%). **Stand:** the onset, locking, rest and phrase lines, which do not use phone ends.
+  - The fix: the fetch makes durations absolute and says so in each file (`ends_given_as`). The reader refuses an
+    end before its start. Both are tested. The 16 files were fetched again: phones now last 13 to 200 ms (median
+    60), and the word ends match the manifest's.
+  - The phrase line on each population ([log](../../validation/logs/hearing_0131_stg_phrase_2026-12-12.json); starts only, it stands):
+    on the layer "Look" 11 of 14 in all 16 settings; on the onset population alone 14 of 14 in all 16; the onset
+    population bursts at 94% of the other words, the layer at 40% to 56%.
+- **The round** (Nick, 2026-12-12, "One more cortex round", through Cowork: one bounded rework of the STG's readout,
+  its grid here before it runs, a C below the last grid's edge included, ElevenLabs' readings only, one voice held
+  out at a time; then freeze and Nick's readings once, pass or fail). Written before any of it runs:
+  1. **the protocol grid again**, on the fixed labels, exactly as written (8ea2082), to a new pick;
+  2. **the STG's first pass** (ea9f732, its 16 settings); then **the second pass** (4d754d2: delays none or up to
+     40 ms, `g` 0, 0.5 or 1) on the first pass's best. Every setting is decoded under the new protocol at three Cs:
+     the protocol's own, 0.003 and 0.001;
+  3. **the pick**, over every setting and C of both passes: the best decoding among those meeting the rest line and
+     the phrase line as the read computes it (on the layer). If none meets the phrase line, the pick is among those
+     meeting the rest line, and the held read reads the phrase line on the layer as before: a miss stays a miss,
+     unless Nick and Cowork say how it is read before the held read. On a tie, the simpler: the protocol's own C
+     before a smaller one, then the passes' own orders. The first pass's best (for the second pass's base) is chosen
+     by the same rule;
+     - **Amended** (Nick, 2026-12-14, "Restart; read on onset cells"; written before the round restarts): the
+       phrase line in this pick, in the development read again and in the held read is read on the onset
+       population, as the acceptance line now says. The layer's count is reported beside it;
+  4. **freeze:** the sheet's defaults become the pick, and the protocol's C becomes the pick's; the full development
+     read again (`--redo`); then Nick's readings once.
+- **The round, run** (Code B, 2026-12-14; after Nick's "Restart; read on onset cells", `4c32473`; ElevenLabs' 7
+  voices, 1,008 phones, one voice held out at a time; Nick's readings not read):
+  1. **The protocol grid** on the fixed labels ([log](../../validation/logs/hearing_0131_decode_dev_2026-12-14.json)): the
+     pick is **3 parts, 50 ms of context, C = 0.1**. Under it: the filterbank 53.8%, the nerve 61.6%, bushy 55.0%,
+     chopper 53.9%, octopus 45.2%, A1 53.7%, step 1's STG 48.8% (step 1's protocol: 50.1%, 53.9%, 48.6%, 51.8%, 38.3%,
+     47.6%, 42.1%); the majority class 38.9%.
+  2. **The STG's two passes** ([log](../../validation/logs/hearing_0131_stg_round_2026-12-14.json); 63 rows, each setting
+     at C 0.1, 0.003 and 0.001):
+     - the first pass's 16: 51.0% to 56.9%, every one meeting the rest line (1.91% to 1.97%) and the phrase line on
+       the onset cells ("That" and "Look" 14 of 14). Its best: onset 0.5, `w` 1, `s` 0.5, `tau` 5 ms (56.9% at
+       C = 0.003);
+     - the second pass on it: delays up to 40 ms without recurrence 57.6% to **59.7%**; recurrence costs (`g` 0.5:
+       48.6% to 51.9%; `g` 1: 46.1% to 48.2%) and its rest is out of band with `g` 1 (0.98% without delays, 8.43%
+       with), so 6 rows miss the rest line;
+     - on the layer, "Look" is 11 of 14 without recurrence and 0 of 14 with it; on the onset cells 14 of 14 in all 63.
+  3. **The pick:** onset 0.5, `w` 1, `s` 0.5, `tau` 5 ms, **delays up to 40 ms, no recurrence, C = 0.1: STG 59.7%**
+     (by voice 54.2% to 66.7%; the onset cells alone 47.3%, the sustained alone 54.9%). It meets the rest and phrase
+     lines; **the decoding line (>= 50%) is met on the development material.**
+  4. **Frozen** (this commit, before the development read again): the sheet's defaults are the pick
+     (`cubbyllm/ear/cortex/sheet.py`; `onset=1.0` is still step 1's layer, bit for bit), the decoding protocol is the
+     grid's pick (`exp_0131_decode_dev.FROZEN`), and the read (`exp_0131_hearing.py --redo`) reads the phrase line
+     on the onset cells, the layer's beside it. The earlier scripts name their sheet as they ran (`onset=1.0`; the
+     round's first pass without delays). Next: the development read again, then Nick's readings once, when they land.
+- **The development read again, frozen** ([log](../../validation/logs/hearing_0131_redo_dev_2026-12-14.json); the 14
+  readings, CPU, 129 s of simulation): **every line met.**
+  - at rest 1.94% and 1.97% (A1, STG), none saturated; deterministic;
+  - onsets 87.3% (358 of 410); steady vowels at most 2.8 a second a cell;
+  - locking against the nearest harmonic 0.34 to 0.38 under 2 kHz, at most 0.065 over 4 kHz;
+  - the phrase line on the onset cells: "That" 14 of 14, "Look" 14 of 14 (the layer 14 and 11);
+  - **decoding: STG 59.9%** (A1 54.1%, the filterbank 53.7%; the majority class 38.9%).
+  - **Still true:** the onset cells burst at 90.5% to 100% of the other words too, so the phrase line passes but does
+    not tell a phrase's start from a word's (as in step 1 and the first redo).
+  - **Next:** Nick's readings, read once with everything as frozen here (fitted on the 7 ElevenLabs voices, tested on
+    his). They have not landed yet (Cowork has reminded him). The line is not changed; the held read's Report gives
+    the onset cells' burst rate on the other words beside the phrase line, so its pass is read for what it is
+    (Cowork, 2026-12-14). The read logs it per reading (`burst_other_words`).

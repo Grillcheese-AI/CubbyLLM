@@ -1,5 +1,5 @@
 # 0130 — Survival biochemistry: a stress axis, danger maps, and neurons that keep their balance
-status: approved (Nick, 2026-12-10: "we need to implement this", with his notes on threat, reward and homeostasis); three steps, each read before the next opens on its taker's side; taker: steps 1 and 2 Code A (after 0121), step 3 Code B (after 0127, before 0129), unless Nick moves them; step 1: blocked (Code A, 2026-12-15: the harness line cannot run as written: under `--harness` the served brain is refused at boot by the harness's own preflight, contradicting_context 2 of 3 against a bar of 1.0; no turn ran; written to Cowork, see the Report)
+status: approved (Nick, 2026-12-10: "we need to implement this", with his notes on threat, reward and homeostasis); three steps, each read before the next opens on its taker's side; taker: steps 1 and 2 Code A (after 0121), step 3 Code B (after 0127, before 0129), unless Nick moves them; step 1: blocked (Code A, 2026-12-15: the harness line cannot run as written: under `--harness` the served brain is refused at boot by the harness's own preflight, contradicting_context 2 of 3 against a bar of 1.0; no turn ran; written to Cowork, see the Report); step 3: review (Code B, 2026-12-11)
 written: 2026-12-10 by Cowork · approved: 2026-12-10 by Nick · hypothesis: step 1 none (an engineering step); step 2 H-A21, step 3 H-S17 (new) · follows: 0127 (the VM's outcomes move the hormones), 0110 and 0114 (the SNN), 0097 (the chemistry modulates the neurons)
 
 ## Why
@@ -307,6 +307,108 @@ card (0118's set A twice, about 25 minutes), and the flags it runs under are a q
   1. For Cowork: which flags should the line run under (finding 1)?
   2. For Nick: the card for the line, about 25 minutes (200 questions, a warm turn and two loads each), after 0118.
 
+### Step 3 (Code B, 2026-12-11): balance in the neurons
+- **Commits:** on `agent-b`, `[0130] step 3 ...` (this one); master merged before it.
+- **Files:**
+  - `cubbyllm/snn/homeostasis.py` (new, WIRED, about 210 lines): `Brake`, `Survival`, `Homeostasis`, `after_turn`.
+    - The flags are `CB_SNN_HOMEOSTASIS` (the brake) and `CB_UNIT_SURVIVAL` (survival).
+  - `cubbyllm/snn/afferent.py`: with either flag on, `Neurons.run` runs the pieces one at a time under the brake and
+    survival. Their state lives on the `Neurons` and lasts across runs.
+    - `groups` (one population a row) and `balance=False` (forced off) are new arguments.
+    - `share` and `calibrate` never use the brake.
+    - With `CB_GIF_CARD=1` the brake steps beside 0114's kernel, one piece a call, the membrane carried.
+  - `cubbyllm/snn/timeline.py`:
+    - each sense is its own population (`run(..., senses)`);
+    - `ear_scale` (a calibration) runs without the brake;
+    - with the brake on, `attach` takes the offset frozen on cal0 (`FROZEN`, -0.306755) in place of the per-file
+      calibration, and the record carries `snn.balance` (the brake's state, units retired and revived).
+  - `cubbyllm/eye/watch.py`: with the timeline and either flag on, the watch cache keys the braked record apart. The
+    bridge is asked as before.
+  - `cubbyllm/snn/inlet.py`: the inlet keeps the units that fired on its last input.
+  - `cubbyllm/brain.py` (+3 lines, 275): under `CB_UNIT_SURVIVAL=1`, `_turn` calls `homeostasis.after_turn`. A turn
+    that 0127's `outcomes.verdict` calls certified consolidates the text neurons that fired on it.
+  - `validation/exp_0130_balance.py`: the read.
+  - `tests/snn/test_homeostasis_0130.py`: 11 tests.
+- **The brake:** an input gain `exp(-b)` a population, on the currents; the frozen offset stays where it was.
+  - The receptor averages the population's firing share over 30 pieces (3 s of frames). It starts at the rest share,
+    so a cut's few frames barely move it.
+  - Above the band (rest x 1.5 = 3%), `b` rises at 0.02 x the overshoot x (1 + b): the binding strengthens with its
+    own activation.
+  - Below the band (rest / 1.5 = 1.33%), `b` falls at 0.005 x the shortfall, a slow release. It can go below 0, the
+    tonic brake released.
+  - In band, nothing moves.
+  - These parameters were set before any read and checked on the calibration clips only (below). None was changed
+    after.
+- **Survival:** a unit's balance in [0, 1].
+  - It loses 0.002 a piece while saturated (at L every step) for 10 pieces in a row, or silent for 3,000 (5 minutes).
+  - It gains 0.05 when a certified turn follows its firing.
+  - Under 0.2 it goes latent: out of the readout, its (v, theta) kept (`latent_state`, `save`), still running in the
+    shadow.
+  - Five pieces in a row in the working range (fired, not saturated) revive it at 0.5.
+  - Nothing is deleted.
+- **Tests:** `tests/snn/test_homeostasis_0130.py`, 11 passed. They pin:
+  - off is unchanged, and calibration never sees the brake;
+  - in band, the brake moves nothing (bit for bit);
+  - a threefold drift up is brought back to 1% to 4%, and a lull is released toward the band;
+  - a surge is caught faster than a lull is released, and the same overshoot binds more on an engaged brake;
+  - a 3-frame burst barely moves it;
+  - units retire to latent and revive, and are never deleted;
+  - consolidation, and a certified turn consolidating the text neurons;
+  - each sense is its own population;
+  - the served watch takes the frozen offset and keys the braked record apart.
+  - With them, `tests/snn`, `eye`, `affect`, `brain`, `speech`, the selfimprove tests and the guards: 727 passed,
+    10 skipped; `tests/serve`, `reasoning` and `validation`: 1,160 passed, 21 skipped.
+- **Measured:** `validation/logs/snn_balance_0130_2026-12-11.json`. The offset was calibrated on cal0 (0097's rule,
+  2%) and frozen at -0.306755. The brake is fresh on each clip.
+  - **Calibration clips first (cal1-cal7), to check the parameters** (`snn_balance_dev_0130_2026-12-11.json`):
+    - braked: 7 of 7 in 1% to 4% (2.0% to 2.5%); cuts 75/78 found, 6/89 bursts away;
+    - frozen alone: 4 of 7 in band.
+  - **The line (H-S17), on the held clips (held0-held5), read once:**
+
+    | | rest share by clip | in 1% to 4% | cuts found | bursts away |
+    |---|---|---|---|---|
+    | frozen offset alone | 2.9%, 3.8%, 4.5%, 5.9%, 4.1%, 4.5% | 2 of 6 | 93/97 = 95.9% | 14/125 = 11.2% |
+    | **frozen + brake** | **2.4%, 2.5%, 2.2%, 2.1%, 2.1%, 2.6%** | **6 of 6** | **96/97 = 99.0%** | **19/125 = 15.2%** |
+    | per-file calibration (0110's read, reference) | 2.0% each | 6 of 6 | 96/97 = 99.0% | 14/119 = 11.8% |
+
+    - **Line met; kill not reached.**
+    - The brake's `b` peaked between 0.05 and 0.51 across the clips; their gains ended between 0.70 and 0.95.
+    - Bursts away rose from 11.2% (frozen) to 15.2%, most on held1 (5 to 10).
+  - **bear2's hour** (36,364 frames at 10 a second, 61 minutes; the frozen offset; streamed):
+
+    | | share | minutes in 1% to 4% | never fired | silent 5 min or more | saturated 1 s or more |
+    |---|---|---|---|---|---|
+    | frozen | 10.0% (5.7% to 14.3% a minute) | 0 of 61 | 53.7% | 67.4% | 0 |
+    | brake | 1.86% (1.38% to 2.50%) | 61 of 61 | 63.8% | 82.8% | 0 |
+    | brake + survival | 1.86% | 61 of 61 | 72.3% (latent counted as silent) | 82.8% | 0 |
+
+    - The brake's `b` peaked at 1.21 and ended at 0.74 (gain 0.48).
+    - **Units retired: 6,767; revived: 49; latent at the end: 6,718 (82% of 8,192).**
+    - Against 0096's cuts (reported beside; the hour has no true cuts): frozen 242/2,533 found, braked 1,135/2,533
+      (44.8%) with 2 of 748 bursts away. 0110's per-file read of bear2 found 955 (37.7%).
+    - About 20 s an arm on this CPU (6 threads; the other session's load not controlled).
+- **Not verified here:**
+  - The card path (`CB_GIF_CARD=1` with the brake), which needs the GPU. It is one dispatch a piece, so slow.
+  - The text inlet under the brake. The readout (0097) was fitted on unbraked features. In band nothing moves; out of
+    band the features shift, not measured.
+  - Consolidation on served turns: wired and tested on a fake turn only.
+- **Found on the way:**
+  - **The receptor must start at its set point.** Started at the first piece's share, a fresh membrane's onset
+    transient (6.4% on the first piece) wound the brake up and held the share at 0.8%. Starting it at the rest share
+    fixed it; the test pins it.
+  - **82% of the eye's units go latent within the hour.** The eye's input is three numbers (change, valence,
+    arousal) projected onto 8,192 units, so most units stay under threshold whatever the frame. Survival names
+    them. A latent unit still runs in the shadow so it can revive, so no time is saved today.
+  - **Under the brake the hour's cut read rose** from 9.6% (frozen) to 44.8% of 0096's cuts: the frozen offset fired
+    at 10% and drowned the bursts.
+- **Questions:**
+  - Should a latent unit skip its integration (only its current checked, for revival)? On the eye that would save
+    most of the run.
+  - Should the eye's projection be narrowed instead, given that most of its units never fire?
+  - Should the brake's state persist across watches? Today it is fresh each watch (`attach` builds its own
+    `Neurons`), and it lasts across turns on the text inlet.
+  - The survival thresholds (silent 5 minutes, saturated 1 s, loss 0.002, floor 0.2, revive 5) are stated
+    parameters, not fitted.
 ### Step 1's line (Code A, 2026-12-14): run on the card
 Nick's go and his pick of flags (finding 1): `CB_ASK_BUDGET=6` and `CB_ASK_MEMORY=1` on both loads, beside the served
 preset with `--web off`. 0118's set A, 200 questions; each one a warm turn (not kept), then load 0 and load 1 back to back,

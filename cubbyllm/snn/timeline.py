@@ -7,6 +7,11 @@ timeline into 0097's neurons, bound by scene on the watch record.
   move slowly.
 - **The ear** (`Ear`): 0098's timed words through stage 1's W encoder (`afferent.TextW`), each word at its time (a
   cue's words spread evenly over the cue).
+- **Each sense at the rest share** (`ear_scale`, 0110 step 2): the words' currents are scaled so that their rows fire
+  at 0097's 2% on the merged run, the frames' offset kept. With the frames' offset alone the hour's words fired at
+  8.4% against the frames' 1.5%. A lower offset for the words (`ear_offset`), alone or bisected jointly with the
+  frames', reached 2% too, but it pulled the shared membrane down and the cuts were missed (calibration clips: 69/78
+  and 62/78 found, against 76/78 scaled).
 - **One timeline** (`merge`): the rows of both, ordered by time (a frame before a word at the same time), into one
   `afferent.Neurons` run, so a word lands on the membrane the frames before it left. Gaps between rows are not
   modelled: a row is a row, wherever it sits in time.
@@ -31,9 +36,10 @@ from .afferent import Current, Neurons, TextW, words
 
 __wiring__ = "WIRED"
 
-VERSION = 1
+VERSION = 2           # 2: the words scaled to fire at the rest share on the shared membrane (0110 step 2)
 GAIN = 10.0           # the change's scale against valence and arousal (set on synthetic calibration clips only)
 SEED = 110
+FROZEN = -0.306755    # under 0130's brake: the offset calibrated once on 0110's calibration clip cal0, then frozen
 
 
 def on() -> bool:
@@ -95,10 +101,12 @@ def merge(eye: Current, ear: Current | None) -> tuple[Current, list[str]]:
             [s for *_, s in keyed])
 
 
-def run(neurons: Neurons, cur: Current, chem=None) -> tuple[np.ndarray, float]:
-    """The whole timeline through the neurons -> (activity, ms)."""
+def run(neurons: Neurons, cur: Current, chem=None, senses: list[str] | None = None) -> tuple[np.ndarray, float]:
+    """The whole timeline through the neurons -> (activity, ms). Under 0130's brake each sense is its own population
+    (``senses``: the eye's rows one, the ear's the other)."""
     t0 = time.perf_counter()
-    act = neurons.run(cur.rows, chem)
+    groups = None if senses is None else [0 if s == "eye" else 1 for s in senses]
+    act = neurons.run(cur.rows, chem, groups=groups)
     return act, (time.perf_counter() - t0) * 1000.0
 
 
@@ -151,16 +159,55 @@ def calibrated(frames: list[dict], eye: Eye, neurons: Neurons) -> float:
     return neurons.offset
 
 
+def ear_offset(ear: Current, neurons: Neurons) -> float:
+    """The offset at which ``rest`` of the (word, neuron) pairs fire over the words alone (0097's rule)."""
+    if neurons.dense or not len(ear.rows):
+        return neurons.offset
+    own = Neurons(neurons.s)
+    own.calibrate([ear.rows])
+    return own.offset
+
+
+def ear_scale(eye: Current, ear: Current, neurons: Neurons, iters: int = 14, hi: float = 4.0) -> float:
+    """A gain on the words' currents, the frames' offset kept, so that the words' rows fire at ``rest`` in the
+    merged run: the words are made quieter, not shifted down, so they do not drag the shared membrane below where
+    the frames left it."""
+    if neurons.dense or not len(ear.rows):
+        return 1.0
+    lo = 0.0
+    for _ in range(iters):
+        g = (lo + hi) / 2
+        cur, senses = merge(eye, ear._replace(rows=ear.rows * np.float32(g)))
+        act = neurons.run(cur.rows, balance=False) > 0      # a calibration: no brake (order 0130)
+        got = float(act[np.array([x == "ear" for x in senses])].mean())
+        lo, hi = (lo, g) if got > neurons.s.rest else (g, hi)
+    return (lo + hi) / 2
+
+
+def shifted(cur: Current, delta: float) -> Current:
+    """The same rows plus `delta` (an offset of the sense's own, on top of the neurons' shared one)."""
+    return cur._replace(rows=cur.rows + np.float32(delta)) if delta else cur
+
+
 def attach(rec: dict, frames: list[dict], enc=None, *, neurons: Neurons | None = None, gain: float = GAIN,
            ear_store: str | None = None, chem=None) -> dict:
     """The watch record `rec` -> the same with ``"snn"``: the frames (and, with a word table `enc` and a transcript
     in the ear's store, the words) through the neurons, bound by the record's scenes."""
     from ..selfimprove.fastlearn import Settings
+    from . import homeostasis as H
     neurons = neurons or Neurons(Settings())
     eye = Eye(neurons.s.neurons, gain)
+    if H.brake_on() and not neurons.offset and not neurons.dense:
+        neurons.offset = FROZEN                          # the brake in place of the per-file calibration (0130)
     calibrated(frames, eye, neurons)
     tr = transcript(rec["sha256"], ear_store) if enc is not None else None
     ear = Ear(enc, neurons.s.neurons).current(tr.get("cues") or []) if tr else None
-    cur, senses = merge(eye.current(frames), ear)
-    act, _ = run(neurons, cur, chem)
-    return {**rec, "snn": record(act, cur, senses, rec.get("scenes") or [], neurons, gain)}
+    seen = eye.current(frames)
+    g = ear_scale(seen, ear, neurons) if ear is not None else None
+    cur, senses = merge(seen, ear._replace(rows=ear.rows * np.float32(g)) if ear is not None else None)
+    act, _ = run(neurons, cur, chem, senses)
+    out = record(act, cur, senses, rec.get("scenes") or [], neurons, gain)
+    out["ear_gain"] = round(g, 4) if g is not None else None
+    if getattr(neurons, "homeo", None) is not None:
+        out["balance"] = neurons.homeo.report()          # 0130: the brake's state, units retired and revived
+    return {**rec, "snn": out}

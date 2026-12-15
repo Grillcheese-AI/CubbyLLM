@@ -1,0 +1,58 @@
+{
+ "order": "0132",
+ "step": 3,
+ "date": "2026-12-14",
+ "set_a_sha": "258f7cdecaa81f26",
+ "a": {
+  "turns": 200,
+  "said_same": "200 of 200",
+  "thoughts": 200,
+  "ungrounded_kept": 0,
+  "check_differs": 0,
+  "sentences": 624,
+  "unsure": 0,
+  "thought_ms_mean": 0.192,
+  "thought_ms_p95": 0.276,
+  "turn_s_mean": {
+   "off": 3.857,
+   "on": 3.697
+  },
+  "turn_s_p95": {
+   "off": 10.104,
+   "on": 9.672
+  },
+  "verdict_same": "200 of 200",
+  "cert_same": "200 of 200",
+  "verdicts": {
+   "off": {
+    "refused": 199,
+    "right": 1
+   },
+   "on": {
+    "refused": 199,
+    "right": 1
+   }
+  }
+ },
+ "dev": {
+  "turns": 150,
+  "said_same": "150 of 150",
+  "thoughts": 150,
+  "ungrounded_kept": 0,
+  "check_differs": 0,
+  "sentences": 501,
+  "unsure": 0,
+  "thought_ms_mean": 0.117,
+  "thought_ms_p95": 0.168,
+  "turn_s_mean": {
+   "off": 3.786,
+   "on": 3.769
+  },
+  "turn_s_p95": {
+   "off": 9.356,
+   "on": 9.232
+  }
+ },
+ "killed": false,
+ "met": true
+}

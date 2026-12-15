@@ -1,0 +1,16 @@
+{
+ "order": "0135",
+ "what": "the existing batteries' questions read for a premise form (0054's arm C; the stack's 20)",
+ "date": "2026-12-12",
+ "questions": {
+  "aa": 600,
+  "clutrr": 1146,
+  "nq": 3610,
+  "simpleqa": 4326,
+  "webq": 2032,
+  "stack_20": 20
+ },
+ "total": 11734,
+ "premise_forms": 0,
+ "found": []
+}

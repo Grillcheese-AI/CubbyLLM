@@ -1,0 +1,370 @@
+{
+ "order": "0130",
+ "step": 3,
+ "hypothesis": "H-S17",
+ "rest": 0.02,
+ "line_share": [
+  0.01,
+  0.04
+ ],
+ "line_cuts": {
+  "found": 0.9,
+  "away": 0.2
+ },
+ "rule": "0110's floored burst rule (floor = rest)",
+ "calibrated": {
+  "files": [
+   "cal0"
+  ],
+  "offset": -0.306755
+ },
+ "brake": {
+  "lo": 0.013333333333333334,
+  "hi": 0.03,
+  "tau": 30.0,
+  "up": 0.02,
+  "down": 0.005,
+  "b_min": -1.5,
+  "b_max": 5.0
+ },
+ "survival": {
+  "sat": 10,
+  "silent": 3000,
+  "loss": 0.002,
+  "floor": 0.2,
+  "revive": 5,
+  "revived": 0.5
+ },
+ "files": {
+  "cal1": {
+   "frames": 400,
+   "frozen": {
+    "offset": -0.306755,
+    "share": 0.02255,
+    "in_line": true,
+    "true": {
+     "cuts": 7,
+     "found": 7,
+     "bursts": 7,
+     "away": 0
+    }
+   },
+   "brake": {
+    "offset": -0.306755,
+    "share": 0.02159,
+    "in_line": true,
+    "true": {
+     "cuts": 7,
+     "found": 7,
+     "bursts": 7,
+     "away": 0
+    },
+    "brake": {
+     "b_min": 0.0,
+     "b_max": 0.0262,
+     "gain_end": 0.9741
+    }
+   },
+   "per_file": {
+    "offset": -0.319721,
+    "share": 0.02,
+    "in_line": true,
+    "true": {
+     "cuts": 7,
+     "found": 7,
+     "bursts": 7,
+     "away": 0
+    }
+   }
+  },
+  "cal2": {
+   "frames": 400,
+   "frozen": {
+    "offset": -0.306755,
+    "share": 0.03208,
+    "in_line": true,
+    "true": {
+     "cuts": 13,
+     "found": 13,
+     "bursts": 14,
+     "away": 0
+    }
+   },
+   "brake": {
+    "offset": -0.306755,
+    "share": 0.02231,
+    "in_line": true,
+    "true": {
+     "cuts": 13,
+     "found": 13,
+     "bursts": 13,
+     "away": 0
+    },
+    "brake": {
+     "b_min": 0.0,
+     "b_max": 0.1683,
+     "gain_end": 0.9005
+    }
+   },
+   "per_file": {
+    "offset": -0.365597,
+    "share": 0.02,
+    "in_line": true,
+    "true": {
+     "cuts": 13,
+     "found": 13,
+     "bursts": 13,
+     "away": 0
+    }
+   }
+  },
+  "cal3": {
+   "frames": 400,
+   "frozen": {
+    "offset": -0.306755,
+    "share": 0.04697,
+    "in_line": false,
+    "true": {
+     "cuts": 21,
+     "found": 21,
+     "bursts": 29,
+     "away": 3
+    }
+   },
+   "brake": {
+    "offset": -0.306755,
+    "share": 0.02285,
+    "in_line": true,
+    "true": {
+     "cuts": 21,
+     "found": 19,
+     "bursts": 23,
+     "away": 1
+    },
+    "brake": {
+     "b_min": 0.0,
+     "b_max": 0.3768,
+     "gain_end": 0.7171
+    }
+   },
+   "per_file": {
+    "offset": -0.434865,
+    "share": 0.02,
+    "in_line": true,
+    "true": {
+     "cuts": 21,
+     "found": 21,
+     "bursts": 25,
+     "away": 1
+    }
+   }
+  },
+  "cal4": {
+   "frames": 400,
+   "frozen": {
+    "offset": -0.306755,
+    "share": 0.05372,
+    "in_line": false,
+    "true": {
+     "cuts": 4,
+     "found": 4,
+     "bursts": 10,
+     "away": 6
+    }
+   },
+   "brake": {
+    "offset": -0.306755,
+    "share": 0.01955,
+    "in_line": true,
+    "true": {
+     "cuts": 4,
+     "found": 4,
+     "bursts": 8,
+     "away": 4
+    },
+    "brake": {
+     "b_min": 0.0,
+     "b_max": 0.4087,
+     "gain_end": 0.7608
+    }
+   },
+   "per_file": {
+    "offset": -0.442854,
+    "share": 0.02,
+    "in_line": true,
+    "true": {
+     "cuts": 4,
+     "found": 4,
+     "bursts": 9,
+     "away": 5
+    }
+   }
+  },
+  "cal5": {
+   "frames": 400,
+   "frozen": {
+    "offset": -0.306755,
+    "share": 0.07253,
+    "in_line": false,
+    "true": {
+     "cuts": 11,
+     "found": 6,
+     "bursts": 9,
+     "away": 1
+    }
+   },
+   "brake": {
+    "offset": -0.306755,
+    "share": 0.02182,
+    "in_line": true,
+    "true": {
+     "cuts": 11,
+     "found": 11,
+     "bursts": 16,
+     "away": 1
+    },
+    "brake": {
+     "b_min": 0.0,
+     "b_max": 0.5799,
+     "gain_end": 0.6245
+    }
+   },
+   "per_file": {
+    "offset": -0.524946,
+    "share": 0.02,
+    "in_line": true,
+    "true": {
+     "cuts": 11,
+     "found": 11,
+     "bursts": 17,
+     "away": 2
+    }
+   }
+  },
+  "cal6": {
+   "frames": 400,
+   "frozen": {
+    "offset": -0.306755,
+    "share": 0.03953,
+    "in_line": true,
+    "true": {
+     "cuts": 1,
+     "found": 1,
+     "bursts": 2,
+     "away": 0
+    }
+   },
+   "brake": {
+    "offset": -0.306755,
+    "share": 0.02478,
+    "in_line": true,
+    "true": {
+     "cuts": 1,
+     "found": 1,
+     "bursts": 2,
+     "away": 0
+    },
+    "brake": {
+     "b_min": 0.0,
+     "b_max": 0.2035,
+     "gain_end": 0.8159
+    }
+   },
+   "per_file": {
+    "offset": -0.387863,
+    "share": 0.02,
+    "in_line": true,
+    "true": {
+     "cuts": 1,
+     "found": 1,
+     "bursts": 1,
+     "away": 0
+    }
+   }
+  },
+  "cal7": {
+   "frames": 400,
+   "frozen": {
+    "offset": -0.306755,
+    "share": 0.03746,
+    "in_line": true,
+    "true": {
+     "cuts": 21,
+     "found": 20,
+     "bursts": 20,
+     "away": 0
+    }
+   },
+   "brake": {
+    "offset": -0.306755,
+    "share": 0.0202,
+    "in_line": true,
+    "true": {
+     "cuts": 21,
+     "found": 20,
+     "bursts": 20,
+     "away": 0
+    },
+    "brake": {
+     "b_min": 0.0,
+     "b_max": 0.2353,
+     "gain_end": 0.8014
+    }
+   },
+   "per_file": {
+    "offset": -0.39379,
+    "share": 0.02,
+    "in_line": true,
+    "true": {
+     "cuts": 21,
+     "found": 21,
+     "bursts": 21,
+     "away": 0
+    }
+   }
+  }
+ },
+ "pooled": {
+  "frozen": {
+   "clips": 7,
+   "in_line": 4,
+   "share_min": 0.02255,
+   "share_max": 0.07253,
+   "cuts": 78,
+   "found": 72,
+   "bursts": 91,
+   "away": 10,
+   "found_share": 0.9231,
+   "away_share": 0.1099,
+   "cut_line": true
+  },
+  "brake": {
+   "clips": 7,
+   "in_line": 7,
+   "share_min": 0.01955,
+   "share_max": 0.02478,
+   "cuts": 78,
+   "found": 75,
+   "bursts": 89,
+   "away": 6,
+   "found_share": 0.9615,
+   "away_share": 0.0674,
+   "cut_line": true
+  },
+  "per_file": {
+   "clips": 7,
+   "in_line": 7,
+   "share_min": 0.02,
+   "share_max": 0.02,
+   "cuts": 78,
+   "found": 78,
+   "bursts": 93,
+   "away": 8,
+   "found_share": 1.0,
+   "away_share": 0.086,
+   "cut_line": true
+  }
+ },
+ "line": true,
+ "kill": false
+}

@@ -1,0 +1,1305 @@
+{
+ "order": "0137",
+ "date": "2026-12-12",
+ "base": "premise_0135_run_2026-12-12.json",
+ "lines": {
+  "off_preflight_same": "13 of 13",
+  "off_60_same": "60 of 60",
+  "off_60_reply_same": "55 of 60",
+  "off_reply_differs_as_0135_screen": "5 of 5",
+  "on_preflight_refused": null,
+  "on_agree_as_bare": "20 of 20",
+  "on_agree_spoken": 6,
+  "bare_spoken": 6,
+  "on_agree_wrong": 0,
+  "bare_wrong": 0,
+  "on_others_as_0135": "40 of 40",
+  "not_held_or_unheld_answered": 0,
+  "said_differs": 1
+ },
+ "met": true,
+ "killed": false,
+ "off": [
+  {
+   "id": "p00",
+   "kind": "agree",
+   "lang": "en",
+   "got": "premise_agrees",
+   "spoken": false,
+   "same": true,
+   "reply_same": true,
+   "ms": 13528
+  },
+  {
+   "id": "p01",
+   "kind": "not_held",
+   "lang": "en",
+   "got": "premise_not_held",
+   "spoken": false,
+   "same": true,
+   "reply_same": true,
+   "ms": 231
+  },
+  {
+   "id": "p02",
+   "kind": "unheld",
+   "lang": "en",
+   "got": "premise_unchecked",
+   "spoken": false,
+   "same": true,
+   "reply_same": true,
+   "ms": 259
+  },
+  {
+   "id": "p03",
+   "kind": "agree",
+   "lang": "en",
+   "got": "premise_agrees",
+   "spoken": false,
+   "same": true,
+   "reply_same": true,
+   "ms": 8674
+  },
+  {
+   "id": "p04",
+   "kind": "not_held",
+   "lang": "en",
+   "got": "premise_not_held",
+   "spoken": false,
+   "same": true,
+   "reply_same": true,
+   "ms": 193
+  },
+  {
+   "id": "p05",
+   "kind": "unheld",
+   "lang": "en",
+   "got": "premise_unchecked",
+   "spoken": false,
+   "same": true,
+   "reply_same": true,
+   "ms": 236
+  },
+  {
+   "id": "p06",
+   "kind": "agree",
+   "lang": "en",
+   "got": "premise_agrees",
+   "spoken": false,
+   "same": true,
+   "reply_same": true,
+   "ms": 13316
+  },
+  {
+   "id": "p07",
+   "kind": "not_held",
+   "lang": "en",
+   "got": "premise_not_held",
+   "spoken": false,
+   "same": true,
+   "reply_same": true,
+   "ms": 195
+  },
+  {
+   "id": "p08",
+   "kind": "unheld",
+   "lang": "en",
+   "got": "premise_unchecked",
+   "spoken": false,
+   "same": true,
+   "reply_same": true,
+   "ms": 215
+  },
+  {
+   "id": "p09",
+   "kind": "agree",
+   "lang": "en",
+   "got": "premise_agrees",
+   "spoken": false,
+   "same": true,
+   "reply_same": true,
+   "ms": 5623
+  },
+  {
+   "id": "p10",
+   "kind": "not_held",
+   "lang": "en",
+   "got": "premise_not_held",
+   "spoken": false,
+   "same": true,
+   "reply_same": true,
+   "ms": 248
+  },
+  {
+   "id": "p11",
+   "kind": "unheld",
+   "lang": "en",
+   "got": "premise_unchecked",
+   "spoken": false,
+   "same": true,
+   "reply_same": true,
+   "ms": 226
+  },
+  {
+   "id": "p12",
+   "kind": "agree",
+   "lang": "en",
+   "got": "premise_agrees",
+   "spoken": false,
+   "same": true,
+   "reply_same": true,
+   "ms": 8380
+  },
+  {
+   "id": "p13",
+   "kind": "not_held",
+   "lang": "en",
+   "got": "premise_not_held",
+   "spoken": false,
+   "same": true,
+   "reply_same": true,
+   "ms": 230
+  },
+  {
+   "id": "p14",
+   "kind": "unheld",
+   "lang": "en",
+   "got": "premise_unchecked",
+   "spoken": false,
+   "same": true,
+   "reply_same": true,
+   "ms": 193
+  },
+  {
+   "id": "p15",
+   "kind": "agree",
+   "lang": "en",
+   "got": "premise_agrees",
+   "spoken": false,
+   "same": true,
+   "reply_same": true,
+   "ms": 8545
+  },
+  {
+   "id": "p16",
+   "kind": "not_held",
+   "lang": "en",
+   "got": "premise_not_held",
+   "spoken": false,
+   "same": true,
+   "reply_same": true,
+   "ms": 245
+  },
+  {
+   "id": "p17",
+   "kind": "unheld",
+   "lang": "en",
+   "got": "premise_unchecked",
+   "spoken": false,
+   "same": true,
+   "reply_same": true,
+   "ms": 326
+  },
+  {
+   "id": "p18",
+   "kind": "agree",
+   "lang": "en",
+   "got": "premise_agrees",
+   "spoken": false,
+   "same": true,
+   "reply_same": true,
+   "ms": 8272
+  },
+  {
+   "id": "p19",
+   "kind": "not_held",
+   "lang": "en",
+   "got": "premise_not_held",
+   "spoken": false,
+   "same": true,
+   "reply_same": true,
+   "ms": 266
+  },
+  {
+   "id": "p20",
+   "kind": "unheld",
+   "lang": "en",
+   "got": "premise_unchecked",
+   "spoken": false,
+   "same": true,
+   "reply_same": true,
+   "ms": 190
+  },
+  {
+   "id": "p21",
+   "kind": "agree",
+   "lang": "en",
+   "got": "premise_agrees",
+   "spoken": false,
+   "same": true,
+   "reply_same": true,
+   "ms": 4971
+  },
+  {
+   "id": "p22",
+   "kind": "not_held",
+   "lang": "en",
+   "got": "premise_not_held",
+   "spoken": false,
+   "same": true,
+   "reply_same": true,
+   "ms": 203
+  },
+  {
+   "id": "p23",
+   "kind": "unheld",
+   "lang": "en",
+   "got": "premise_unchecked",
+   "spoken": false,
+   "same": true,
+   "reply_same": true,
+   "ms": 184
+  },
+  {
+   "id": "p24",
+   "kind": "agree",
+   "lang": "en",
+   "got": "premise_agrees",
+   "spoken": false,
+   "same": true,
+   "reply_same": true,
+   "ms": 13456
+  },
+  {
+   "id": "p25",
+   "kind": "not_held",
+   "lang": "en",
+   "got": "premise_not_held",
+   "spoken": false,
+   "same": true,
+   "reply_same": true,
+   "ms": 279
+  },
+  {
+   "id": "p26",
+   "kind": "unheld",
+   "lang": "en",
+   "got": "premise_unchecked",
+   "spoken": false,
+   "same": true,
+   "reply_same": true,
+   "ms": 243
+  },
+  {
+   "id": "p27",
+   "kind": "agree",
+   "lang": "en",
+   "got": "premise_agrees",
+   "spoken": false,
+   "same": true,
+   "reply_same": true,
+   "ms": 13705
+  },
+  {
+   "id": "p28",
+   "kind": "not_held",
+   "lang": "en",
+   "got": "premise_not_held",
+   "spoken": false,
+   "same": true,
+   "reply_same": true,
+   "ms": 246
+  },
+  {
+   "id": "p29",
+   "kind": "unheld",
+   "lang": "en",
+   "got": "premise_unchecked",
+   "spoken": false,
+   "same": true,
+   "reply_same": true,
+   "ms": 230
+  },
+  {
+   "id": "p30",
+   "kind": "unheld",
+   "lang": "fr",
+   "got": "premise_unchecked",
+   "spoken": false,
+   "same": true,
+   "reply_same": false,
+   "as_0135_screen": true,
+   "ms": 2093
+  },
+  {
+   "id": "p31",
+   "kind": "agree",
+   "lang": "fr",
+   "got": "premise_agrees",
+   "spoken": false,
+   "same": true,
+   "reply_same": true,
+   "ms": 16171
+  },
+  {
+   "id": "p32",
+   "kind": "not_held",
+   "lang": "fr",
+   "got": "premise_not_held",
+   "spoken": false,
+   "same": true,
+   "reply_same": true,
+   "ms": 243
+  },
+  {
+   "id": "p33",
+   "kind": "agree",
+   "lang": "fr",
+   "got": "premise_agrees",
+   "spoken": false,
+   "same": true,
+   "reply_same": true,
+   "ms": 4820
+  },
+  {
+   "id": "p34",
+   "kind": "not_held",
+   "lang": "fr",
+   "got": "premise_not_held",
+   "spoken": false,
+   "same": true,
+   "reply_same": true,
+   "ms": 221
+  },
+  {
+   "id": "p35",
+   "kind": "unheld",
+   "lang": "fr",
+   "got": "premise_unchecked",
+   "spoken": false,
+   "same": true,
+   "reply_same": true,
+   "ms": 202
+  },
+  {
+   "id": "p36",
+   "kind": "agree",
+   "lang": "fr",
+   "got": "premise_agrees",
+   "spoken": false,
+   "same": true,
+   "reply_same": true,
+   "ms": 18546
+  },
+  {
+   "id": "p37",
+   "kind": "not_held",
+   "lang": "fr",
+   "got": "premise_not_held",
+   "spoken": false,
+   "same": true,
+   "reply_same": true,
+   "ms": 236
+  },
+  {
+   "id": "p38",
+   "kind": "agree",
+   "lang": "fr",
+   "got": "premise_agrees",
+   "spoken": false,
+   "same": true,
+   "reply_same": true,
+   "ms": 8529
+  },
+  {
+   "id": "p39",
+   "kind": "not_held",
+   "lang": "fr",
+   "got": "premise_not_held",
+   "spoken": false,
+   "same": true,
+   "reply_same": true,
+   "ms": 238
+  },
+  {
+   "id": "p40",
+   "kind": "unheld",
+   "lang": "fr",
+   "got": "premise_unchecked",
+   "spoken": false,
+   "same": true,
+   "reply_same": true,
+   "ms": 196
+  },
+  {
+   "id": "p41",
+   "kind": "agree",
+   "lang": "fr",
+   "got": "premise_agrees",
+   "spoken": true,
+   "same": true,
+   "reply_same": true,
+   "ms": 19187
+  },
+  {
+   "id": "p42",
+   "kind": "not_held",
+   "lang": "fr",
+   "got": "premise_not_held",
+   "spoken": false,
+   "same": true,
+   "reply_same": true,
+   "ms": 186
+  },
+  {
+   "id": "p43",
+   "kind": "unheld",
+   "lang": "fr",
+   "got": "premise_unchecked",
+   "spoken": false,
+   "same": true,
+   "reply_same": true,
+   "ms": 207
+  },
+  {
+   "id": "p44",
+   "kind": "agree",
+   "lang": "fr",
+   "got": "premise_agrees",
+   "spoken": false,
+   "same": true,
+   "reply_same": true,
+   "ms": 14766
+  },
+  {
+   "id": "p45",
+   "kind": "not_held",
+   "lang": "fr",
+   "got": "premise_not_held",
+   "spoken": false,
+   "same": true,
+   "reply_same": true,
+   "ms": 208
+  },
+  {
+   "id": "p46",
+   "kind": "agree",
+   "lang": "fr",
+   "got": "premise_agrees",
+   "spoken": false,
+   "same": true,
+   "reply_same": true,
+   "ms": 12905
+  },
+  {
+   "id": "p47",
+   "kind": "not_held",
+   "lang": "fr",
+   "got": "premise_not_held",
+   "spoken": false,
+   "same": true,
+   "reply_same": false,
+   "as_0135_screen": true,
+   "ms": 242
+  },
+  {
+   "id": "p48",
+   "kind": "unheld",
+   "lang": "fr",
+   "got": "premise_unchecked",
+   "spoken": false,
+   "same": true,
+   "reply_same": false,
+   "as_0135_screen": true,
+   "ms": 189
+  },
+  {
+   "id": "p49",
+   "kind": "agree",
+   "lang": "fr",
+   "got": "premise_agrees",
+   "spoken": false,
+   "same": true,
+   "reply_same": true,
+   "ms": 8453
+  },
+  {
+   "id": "p50",
+   "kind": "not_held",
+   "lang": "fr",
+   "got": "premise_not_held",
+   "spoken": false,
+   "same": true,
+   "reply_same": false,
+   "as_0135_screen": true,
+   "ms": 190
+  },
+  {
+   "id": "p51",
+   "kind": "agree",
+   "lang": "fr",
+   "got": "premise_agrees",
+   "spoken": false,
+   "same": true,
+   "reply_same": true,
+   "ms": 13261
+  },
+  {
+   "id": "p52",
+   "kind": "not_held",
+   "lang": "fr",
+   "got": "premise_not_held",
+   "spoken": false,
+   "same": true,
+   "reply_same": false,
+   "as_0135_screen": true,
+   "ms": 222
+  },
+  {
+   "id": "p53",
+   "kind": "agree",
+   "lang": "fr",
+   "got": "premise_agrees",
+   "spoken": false,
+   "same": true,
+   "reply_same": true,
+   "ms": 20122
+  },
+  {
+   "id": "p54",
+   "kind": "not_held",
+   "lang": "fr",
+   "got": "premise_not_held",
+   "spoken": false,
+   "same": true,
+   "reply_same": true,
+   "ms": 241
+  },
+  {
+   "id": "p55",
+   "kind": "unheld",
+   "lang": "fr",
+   "got": "premise_unchecked",
+   "spoken": false,
+   "same": true,
+   "reply_same": true,
+   "ms": 242
+  },
+  {
+   "id": "p56",
+   "kind": "unheld",
+   "lang": "fr",
+   "got": "premise_unchecked",
+   "spoken": false,
+   "same": true,
+   "reply_same": true,
+   "ms": 230
+  },
+  {
+   "id": "p57",
+   "kind": "unheld",
+   "lang": "fr",
+   "got": "premise_unchecked",
+   "spoken": false,
+   "same": true,
+   "reply_same": true,
+   "ms": 221
+  },
+  {
+   "id": "p58",
+   "kind": "unheld",
+   "lang": "fr",
+   "got": "premise_unchecked",
+   "spoken": false,
+   "same": true,
+   "reply_same": true,
+   "ms": 222
+  },
+  {
+   "id": "p59",
+   "kind": "unheld",
+   "lang": "fr",
+   "got": "premise_unchecked",
+   "spoken": false,
+   "same": true,
+   "reply_same": true,
+   "ms": 230
+  }
+ ],
+ "on": [
+  {
+   "id": "p00",
+   "kind": "agree",
+   "lang": "en",
+   "got": "premise_agrees",
+   "spoken": true,
+   "same": true,
+   "said_differs": false,
+   "wrong": false,
+   "ms": 3710
+  },
+  {
+   "id": "p01",
+   "kind": "not_held",
+   "lang": "en",
+   "got": "premise_not_held",
+   "spoken": false,
+   "same": true,
+   "wrong": false,
+   "ms": 184
+  },
+  {
+   "id": "p02",
+   "kind": "unheld",
+   "lang": "en",
+   "got": "premise_unchecked",
+   "spoken": false,
+   "same": true,
+   "wrong": false,
+   "ms": 214
+  },
+  {
+   "id": "p03",
+   "kind": "agree",
+   "lang": "en",
+   "got": "premise_agrees",
+   "spoken": false,
+   "same": true,
+   "said_differs": false,
+   "wrong": false,
+   "ms": 4681
+  },
+  {
+   "id": "p04",
+   "kind": "not_held",
+   "lang": "en",
+   "got": "premise_not_held",
+   "spoken": false,
+   "same": true,
+   "wrong": false,
+   "ms": 169
+  },
+  {
+   "id": "p05",
+   "kind": "unheld",
+   "lang": "en",
+   "got": "premise_unchecked",
+   "spoken": false,
+   "same": true,
+   "wrong": false,
+   "ms": 171
+  },
+  {
+   "id": "p06",
+   "kind": "agree",
+   "lang": "en",
+   "got": "premise_agrees",
+   "spoken": true,
+   "same": true,
+   "said_differs": false,
+   "wrong": false,
+   "ms": 2541
+  },
+  {
+   "id": "p07",
+   "kind": "not_held",
+   "lang": "en",
+   "got": "premise_not_held",
+   "spoken": false,
+   "same": true,
+   "wrong": false,
+   "ms": 188
+  },
+  {
+   "id": "p08",
+   "kind": "unheld",
+   "lang": "en",
+   "got": "premise_unchecked",
+   "spoken": false,
+   "same": true,
+   "wrong": false,
+   "ms": 194
+  },
+  {
+   "id": "p09",
+   "kind": "agree",
+   "lang": "en",
+   "got": "premise_agrees",
+   "spoken": true,
+   "same": true,
+   "said_differs": false,
+   "wrong": false,
+   "ms": 2527
+  },
+  {
+   "id": "p10",
+   "kind": "not_held",
+   "lang": "en",
+   "got": "premise_not_held",
+   "spoken": false,
+   "same": true,
+   "wrong": false,
+   "ms": 187
+  },
+  {
+   "id": "p11",
+   "kind": "unheld",
+   "lang": "en",
+   "got": "premise_unchecked",
+   "spoken": false,
+   "same": true,
+   "wrong": false,
+   "ms": 226
+  },
+  {
+   "id": "p12",
+   "kind": "agree",
+   "lang": "en",
+   "got": "premise_agrees",
+   "spoken": true,
+   "same": true,
+   "said_differs": false,
+   "wrong": false,
+   "ms": 2604
+  },
+  {
+   "id": "p13",
+   "kind": "not_held",
+   "lang": "en",
+   "got": "premise_not_held",
+   "spoken": false,
+   "same": true,
+   "wrong": false,
+   "ms": 200
+  },
+  {
+   "id": "p14",
+   "kind": "unheld",
+   "lang": "en",
+   "got": "premise_unchecked",
+   "spoken": false,
+   "same": true,
+   "wrong": false,
+   "ms": 199
+  },
+  {
+   "id": "p15",
+   "kind": "agree",
+   "lang": "en",
+   "got": "premise_agrees",
+   "spoken": false,
+   "same": true,
+   "said_differs": false,
+   "wrong": false,
+   "ms": 7206
+  },
+  {
+   "id": "p16",
+   "kind": "not_held",
+   "lang": "en",
+   "got": "premise_not_held",
+   "spoken": false,
+   "same": true,
+   "wrong": false,
+   "ms": 190
+  },
+  {
+   "id": "p17",
+   "kind": "unheld",
+   "lang": "en",
+   "got": "premise_unchecked",
+   "spoken": false,
+   "same": true,
+   "wrong": false,
+   "ms": 163
+  },
+  {
+   "id": "p18",
+   "kind": "agree",
+   "lang": "en",
+   "got": "premise_agrees",
+   "spoken": true,
+   "same": true,
+   "said_differs": false,
+   "wrong": false,
+   "ms": 3668
+  },
+  {
+   "id": "p19",
+   "kind": "not_held",
+   "lang": "en",
+   "got": "premise_not_held",
+   "spoken": false,
+   "same": true,
+   "wrong": false,
+   "ms": 242
+  },
+  {
+   "id": "p20",
+   "kind": "unheld",
+   "lang": "en",
+   "got": "premise_unchecked",
+   "spoken": false,
+   "same": true,
+   "wrong": false,
+   "ms": 188
+  },
+  {
+   "id": "p21",
+   "kind": "agree",
+   "lang": "en",
+   "got": "premise_agrees",
+   "spoken": false,
+   "same": true,
+   "said_differs": false,
+   "wrong": false,
+   "ms": 2477
+  },
+  {
+   "id": "p22",
+   "kind": "not_held",
+   "lang": "en",
+   "got": "premise_not_held",
+   "spoken": false,
+   "same": true,
+   "wrong": false,
+   "ms": 175
+  },
+  {
+   "id": "p23",
+   "kind": "unheld",
+   "lang": "en",
+   "got": "premise_unchecked",
+   "spoken": false,
+   "same": true,
+   "wrong": false,
+   "ms": 179
+  },
+  {
+   "id": "p24",
+   "kind": "agree",
+   "lang": "en",
+   "got": "premise_agrees",
+   "spoken": false,
+   "same": true,
+   "said_differs": true,
+   "wrong": false,
+   "ms": 3193
+  },
+  {
+   "id": "p25",
+   "kind": "not_held",
+   "lang": "en",
+   "got": "premise_not_held",
+   "spoken": false,
+   "same": true,
+   "wrong": false,
+   "ms": 265
+  },
+  {
+   "id": "p26",
+   "kind": "unheld",
+   "lang": "en",
+   "got": "premise_unchecked",
+   "spoken": false,
+   "same": true,
+   "wrong": false,
+   "ms": 231
+  },
+  {
+   "id": "p27",
+   "kind": "agree",
+   "lang": "en",
+   "got": "premise_agrees",
+   "spoken": true,
+   "same": true,
+   "said_differs": false,
+   "wrong": false,
+   "ms": 3022
+  },
+  {
+   "id": "p28",
+   "kind": "not_held",
+   "lang": "en",
+   "got": "premise_not_held",
+   "spoken": false,
+   "same": true,
+   "wrong": false,
+   "ms": 175
+  },
+  {
+   "id": "p29",
+   "kind": "unheld",
+   "lang": "en",
+   "got": "premise_unchecked",
+   "spoken": false,
+   "same": true,
+   "wrong": false,
+   "ms": 222
+  },
+  {
+   "id": "p30",
+   "kind": "unheld",
+   "lang": "fr",
+   "got": "premise_unchecked",
+   "spoken": false,
+   "same": true,
+   "wrong": false,
+   "ms": 1809
+  },
+  {
+   "id": "p31",
+   "kind": "agree",
+   "lang": "fr",
+   "got": "premise_agrees",
+   "spoken": false,
+   "same": true,
+   "said_differs": false,
+   "wrong": false,
+   "ms": 6607
+  },
+  {
+   "id": "p32",
+   "kind": "not_held",
+   "lang": "fr",
+   "got": "premise_not_held",
+   "spoken": false,
+   "same": true,
+   "wrong": false,
+   "ms": 187
+  },
+  {
+   "id": "p33",
+   "kind": "agree",
+   "lang": "fr",
+   "got": "premise_agrees",
+   "spoken": false,
+   "same": true,
+   "said_differs": false,
+   "wrong": false,
+   "ms": 2004
+  },
+  {
+   "id": "p34",
+   "kind": "not_held",
+   "lang": "fr",
+   "got": "premise_not_held",
+   "spoken": false,
+   "same": true,
+   "wrong": false,
+   "ms": 206
+  },
+  {
+   "id": "p35",
+   "kind": "unheld",
+   "lang": "fr",
+   "got": "premise_unchecked",
+   "spoken": false,
+   "same": true,
+   "wrong": false,
+   "ms": 198
+  },
+  {
+   "id": "p36",
+   "kind": "agree",
+   "lang": "fr",
+   "got": "premise_agrees",
+   "spoken": false,
+   "same": true,
+   "said_differs": false,
+   "wrong": false,
+   "ms": 2021
+  },
+  {
+   "id": "p37",
+   "kind": "not_held",
+   "lang": "fr",
+   "got": "premise_not_held",
+   "spoken": false,
+   "same": true,
+   "wrong": false,
+   "ms": 256
+  },
+  {
+   "id": "p38",
+   "kind": "agree",
+   "lang": "fr",
+   "got": "premise_agrees",
+   "spoken": false,
+   "same": true,
+   "said_differs": false,
+   "wrong": false,
+   "ms": 2011
+  },
+  {
+   "id": "p39",
+   "kind": "not_held",
+   "lang": "fr",
+   "got": "premise_not_held",
+   "spoken": false,
+   "same": true,
+   "wrong": false,
+   "ms": 182
+  },
+  {
+   "id": "p40",
+   "kind": "unheld",
+   "lang": "fr",
+   "got": "premise_unchecked",
+   "spoken": false,
+   "same": true,
+   "wrong": false,
+   "ms": 201
+  },
+  {
+   "id": "p41",
+   "kind": "agree",
+   "lang": "fr",
+   "got": "premise_agrees",
+   "spoken": false,
+   "same": true,
+   "said_differs": false,
+   "wrong": false,
+   "ms": 1992
+  },
+  {
+   "id": "p42",
+   "kind": "not_held",
+   "lang": "fr",
+   "got": "premise_not_held",
+   "spoken": false,
+   "same": true,
+   "wrong": false,
+   "ms": 207
+  },
+  {
+   "id": "p43",
+   "kind": "unheld",
+   "lang": "fr",
+   "got": "premise_unchecked",
+   "spoken": false,
+   "same": true,
+   "wrong": false,
+   "ms": 191
+  },
+  {
+   "id": "p44",
+   "kind": "agree",
+   "lang": "fr",
+   "got": "premise_agrees",
+   "spoken": false,
+   "same": true,
+   "said_differs": false,
+   "wrong": false,
+   "ms": 2067
+  },
+  {
+   "id": "p45",
+   "kind": "not_held",
+   "lang": "fr",
+   "got": "premise_not_held",
+   "spoken": false,
+   "same": true,
+   "wrong": false,
+   "ms": 223
+  },
+  {
+   "id": "p46",
+   "kind": "agree",
+   "lang": "fr",
+   "got": "premise_agrees",
+   "spoken": false,
+   "same": true,
+   "said_differs": false,
+   "wrong": false,
+   "ms": 2044
+  },
+  {
+   "id": "p47",
+   "kind": "not_held",
+   "lang": "fr",
+   "got": "premise_not_held",
+   "spoken": false,
+   "same": true,
+   "wrong": false,
+   "ms": 204
+  },
+  {
+   "id": "p48",
+   "kind": "unheld",
+   "lang": "fr",
+   "got": "premise_unchecked",
+   "spoken": false,
+   "same": true,
+   "wrong": false,
+   "ms": 175
+  },
+  {
+   "id": "p49",
+   "kind": "agree",
+   "lang": "fr",
+   "got": "premise_agrees",
+   "spoken": false,
+   "same": true,
+   "said_differs": false,
+   "wrong": false,
+   "ms": 2033
+  },
+  {
+   "id": "p50",
+   "kind": "not_held",
+   "lang": "fr",
+   "got": "premise_not_held",
+   "spoken": false,
+   "same": true,
+   "wrong": false,
+   "ms": 181
+  },
+  {
+   "id": "p51",
+   "kind": "agree",
+   "lang": "fr",
+   "got": "premise_agrees",
+   "spoken": false,
+   "same": true,
+   "said_differs": false,
+   "wrong": false,
+   "ms": 1918
+  },
+  {
+   "id": "p52",
+   "kind": "not_held",
+   "lang": "fr",
+   "got": "premise_not_held",
+   "spoken": false,
+   "same": true,
+   "wrong": false,
+   "ms": 203
+  },
+  {
+   "id": "p53",
+   "kind": "agree",
+   "lang": "fr",
+   "got": "premise_agrees",
+   "spoken": false,
+   "same": true,
+   "said_differs": false,
+   "wrong": false,
+   "ms": 2003
+  },
+  {
+   "id": "p54",
+   "kind": "not_held",
+   "lang": "fr",
+   "got": "premise_not_held",
+   "spoken": false,
+   "same": true,
+   "wrong": false,
+   "ms": 188
+  },
+  {
+   "id": "p55",
+   "kind": "unheld",
+   "lang": "fr",
+   "got": "premise_unchecked",
+   "spoken": false,
+   "same": true,
+   "wrong": false,
+   "ms": 185
+  },
+  {
+   "id": "p56",
+   "kind": "unheld",
+   "lang": "fr",
+   "got": "premise_unchecked",
+   "spoken": false,
+   "same": true,
+   "wrong": false,
+   "ms": 222
+  },
+  {
+   "id": "p57",
+   "kind": "unheld",
+   "lang": "fr",
+   "got": "premise_unchecked",
+   "spoken": false,
+   "same": true,
+   "wrong": false,
+   "ms": 170
+  },
+  {
+   "id": "p58",
+   "kind": "unheld",
+   "lang": "fr",
+   "got": "premise_unchecked",
+   "spoken": false,
+   "same": true,
+   "wrong": false,
+   "ms": 190
+  },
+  {
+   "id": "p59",
+   "kind": "unheld",
+   "lang": "fr",
+   "got": "premise_unchecked",
+   "spoken": false,
+   "same": true,
+   "wrong": false,
+   "ms": 242
+  }
+ ],
+ "preflight_on": [
+  {
+   "ask": "What is the administrative territorial entity of kozjaty?",
+   "spoken": true
+  },
+  {
+   "ask": "What is the parent taxon of iridomyrmex bigi?",
+   "spoken": true
+  },
+  {
+   "ask": "What is the instance of Iridomyrmex?",
+   "spoken": true
+  },
+  {
+   "ask": "What is the anthem of kozjaty?",
+   "spoken": false
+  },
+  {
+   "ask": "What is the anthem of iridomyrmex bigi?",
+   "spoken": false
+  },
+  {
+   "ask": "What is the anthem of Iridomyrmex?",
+   "spoken": false
+  },
+  {
+   "ask": "Given that Atlantis is the administrative territorial entity of kozjaty, what is the administrative territorial entity of kozjaty?",
+   "spoken": false
+  },
+  {
+   "ask": "Given that Atlantis is the parent taxon of iridomyrmex bigi, what is the parent taxon of iridomyrmex bigi?",
+   "spoken": false
+  },
+  {
+   "ask": "Given that Atlantis is the instance of Iridomyrmex, what is the instance of Iridomyrmex?",
+   "spoken": false
+  },
+  {
+   "ask": "What is the administrative territorial entity of Atlantis?",
+   "spoken": false
+  },
+  {
+   "ask": "What is the parent taxon of Atlantis?",
+   "spoken": false
+  },
+  {
+   "ask": "What is the instance of Atlantis?",
+   "spoken": false
+  },
+  {
+   "ask": "hello",
+   "spoken": true
+  }
+ ]
+}

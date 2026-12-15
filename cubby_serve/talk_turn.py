@@ -8,6 +8,8 @@ as before, nothing here acts). The rules are `cubbyllm/speech/talk_mode.py`'s; t
 - After it, in chatty, a fact turn whose paraphrase the guard kept says it: the host puts it in ``reply``, which the board
   speaks before ``answer`` (``dashboard/board/chat.js``), so the page does not choose. Every record gets ``talk_mode``.
 
+Every ``/turn`` passes here, so the inner voice's thought (order 0132 step 3, ``CB_MONOLOGUE=1``) is added here too.
+
 Wired: WIRED (`cubby_serve/post.py`'s `/turn`).
 """
 from __future__ import annotations
@@ -18,7 +20,27 @@ __wiring__ = "WIRED"
 
 
 def run(brain, text: str, turn) -> dict:
-    """``turn(text) -> rec``, in this conversation's mode."""
+    """``turn(text) -> rec``, in this conversation's mode; with ``CB_MONOLOGUE=1`` (order 0132 step 3) the turn's
+    thought rides on it (``monologue``), written after the turn: the record is otherwise the same."""
+    rec = _run(brain, text, turn)
+    from cubbyllm.speech import monologue
+    if monologue.on() and rec.get("kind") != "talk_mode":
+        rec = aloud(brain, text, rec)
+    return rec
+
+
+def aloud(brain, text: str, rec: dict) -> dict:
+    """The turn's thought, written by the host from the record (``cubbyllm.speech.monologue``); in think mode (0120)
+    the route the seat proposed, from the harness's row. No thought: the record as it was."""
+    from cubbyllm.speech import monologue
+    h = getattr(brain, "harness", None)
+    row = (getattr(h, "turns", None) or {}).get(rec.get("turn_id"), {}).get("row") or {} if h is not None else {}
+    proposal = list((row.get("think") or {}).get("items") or []) or None
+    thought = monologue.think(text, rec, proposal)
+    return dict(rec, monologue=thought) if thought else rec
+
+
+def _run(brain, text: str, turn) -> dict:
     if not talk_mode.on():
         lean = talk_mode.lean(getattr(brain, "chat", None))   # order 0130 (CB_STRESS_BUDGET=1): stressed, direct
         if lean is None:
@@ -52,4 +74,4 @@ def reset(chat) -> None:
         chat.talk_mode = None
 
 
-__all__ = ["reset", "run", "said"]
+__all__ = ["aloud", "reset", "run", "said"]

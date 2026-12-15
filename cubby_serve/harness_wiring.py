@@ -35,7 +35,7 @@ from cubby_serve.harness import Fact, Tool, current_frame
 
 # split out in order 0031 (tools/split_module.py); re-exported so importers do not change
 from .harness_doors import (GatedStore, GatedWorlds, RoutedBrain, _USE, _raw_store, declare_doors,  # noqa: F401
-                            gate_emitter, install_vm_door, uninstall_vm_door)
+                            gate_emitter, gate_samples, install_vm_door, uninstall_vm_door)
 
 __wiring__ = "STANDALONE"
 
@@ -47,6 +47,8 @@ def wire(brain, harness, max_ops: int | None = None, max_queries: int | None = N
     brain.worlds = GatedWorlds(dict(brain.worlds), harness)
     if getattr(brain, "emitter", None) is not None:
         gate_emitter(brain.emitter)
+        from cubbyllm.reasoning.plan_turn import programs_seat          # order 0120's `plans` vote samples here
+        gate_samples(programs_seat(brain.emitter))
     harness.brain = RoutedBrain(brain)
     declare_doors(harness, max_ops, max_queries)
     install_vm_door(harness)
@@ -141,6 +143,9 @@ def boot_serve(brain, config: dict | str | None = None, ledger=None, speaker=Non
                 on_event=on_event, owner_key=vault.subkey("harness-owner"), harness_key=vault.subkey("harness"),
                 speaker=speaker)
     wire(brain, h, max_ops=vm_cfg.get("max_ops"), max_queries=vm_cfg.get("max_queries"))
+    from cubbyllm.reasoning import think_route           # order 0120 (CB_THINK=1): the route seat proposes; none: thalamus
+    if think_route.on() and getattr(brain, "route_seat", None) is not None:
+        h.proposer = think_route.Proposer(brain.route_seat)
     h.boot()
     brain.harness = h
     return h

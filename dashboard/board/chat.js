@@ -39,6 +39,13 @@ async function follow(job) {
   }
 }
 
+// order 0132 step 3 (CB_MONOLOGUE=1): the turn's thought, grounded by the host, shown before the answer and folded
+function thought(rec) {
+  const m = rec && rec.monologue;
+  if (!m || !m.text) return null;
+  return el('details', { class: 'thought' }, el('summary', {}, 'Thinking'), el('p', {}, m.text));
+}
+
 function tags(rec) {
   const t = [];
   if (rec.kind === 'watch') return [el('span', { class: 'tg ok' }, 'watch')];
@@ -117,6 +124,7 @@ async function render() {
   };
   const msgs = el('div', { class: 'msgs', 'aria-live': 'polite' }, turns.map((t) => [
     t.q ? el('div', { class: 'me' }, t.q) : null,
+    thought(t.rec),
     el('button', { class: 'cubby' + (sel === t.rec ? ' sel' : ''), 'aria-pressed': String(sel === t.rec),
       onclick: () => { if (!t.rec.error) { sel = t.rec; render(); } } },
       el('span', {}, said(t.rec)), el('span', { class: 'tags' }, t.rec.error ? [] : tags(t.rec)))]));

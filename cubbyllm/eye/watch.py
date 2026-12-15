@@ -9,6 +9,10 @@ With ``CB_SNN_TIMELINE=1`` (order 0110) the bridge also returns each read frame'
 With ``CB_EYE_FEATURES=resnet18`` (order 0125) the frames go through ResNet-18 first (`cubbyllm.eye.features`); the
 settings carry ``"features"`` (the encoder and where it ran), and CubeMind's taste is kept in its own files.
 
+With ``CB_EYE_DECODE=vulkan`` (order 0129) the frames are decoded on the card and their features computed there; the
+settings carry ``"decode"``, and the record says which decoder read the file (``"decoder"``: the card's, or OpenCV's
+with the reason the card refused it).
+
 The owner's folders: ``CUBBY_EYE_ALLOW`` (`;`-separated, from the local config); a path outside them is refused.
 
 Wired: WIRED (`cubby_serve.watch`).
@@ -62,8 +66,15 @@ def watch(path, *, keep: R.Store | None = None, run=eye_client.run, commit=eye_c
     from . import features as eye_features
     if eye_features.on():                                # order 0125: the frames through ResNet-18, its own key
         settings["features"] = eye_features.tag()
+    from ..ops import grilly_video
+    if grilly_video.on():                                # order 0129: decoded on the card, its own key
+        settings["decode"] = grilly_video.KIND
     digest, version = R.sha256(path), commit()
-    key = keep.key(digest, settings, version)
+    from ..snn import homeostasis
+    keyed = dict(settings)
+    if timeline.on() and homeostasis.on():               # order 0130: the braked record is not the plain one
+        keyed["snn_balance"] = f"brake{int(homeostasis.brake_on())}-survival{int(homeostasis.survival_on())}"
+    key = keep.key(digest, keyed, version)
     held = keep.get(key)
     if held is not None:
         return {"ok": True, "record": json.loads(held), "text": held, "cached": True}

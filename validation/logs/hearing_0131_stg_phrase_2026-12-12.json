@@ -1,0 +1,292 @@
+{
+ "order": "0131",
+ "step": "1, redo: the STG's phrase line by population (diagnostic)",
+ "pause_before_look_ms": [
+  4187,
+  4107,
+  4427,
+  4347,
+  4213,
+  4213,
+  4213,
+  4213,
+  3973,
+  3893,
+  4347,
+  4107,
+  4187,
+  4107
+ ],
+ "onset 0.25 band 1 surround 0.0 tau 5.0": {
+  "layer": {
+   "that": 14,
+   "look": 11,
+   "other_words": 0.548
+  },
+  "onset": {
+   "that": 14,
+   "look": 14,
+   "other_words": 0.942
+  },
+  "sustained": {
+   "that": 14,
+   "look": 11,
+   "other_words": 0.544
+  }
+ },
+ "onset 0.25 band 1 surround 0.0 tau 20.0": {
+  "layer": {
+   "that": 14,
+   "look": 11,
+   "other_words": 0.429
+  },
+  "onset": {
+   "that": 14,
+   "look": 14,
+   "other_words": 0.942
+  },
+  "sustained": {
+   "that": 14,
+   "look": 11,
+   "other_words": 0.432
+  }
+ },
+ "onset 0.25 band 1 surround 0.5 tau 5.0": {
+  "layer": {
+   "that": 14,
+   "look": 11,
+   "other_words": 0.537
+  },
+  "onset": {
+   "that": 14,
+   "look": 14,
+   "other_words": 0.942
+  },
+  "sustained": {
+   "that": 14,
+   "look": 11,
+   "other_words": 0.531
+  }
+ },
+ "onset 0.25 band 1 surround 0.5 tau 20.0": {
+  "layer": {
+   "that": 14,
+   "look": 11,
+   "other_words": 0.415
+  },
+  "onset": {
+   "that": 14,
+   "look": 14,
+   "other_words": 0.942
+  },
+  "sustained": {
+   "that": 14,
+   "look": 11,
+   "other_words": 0.418
+  }
+ },
+ "onset 0.25 band 3 surround 0.0 tau 5.0": {
+  "layer": {
+   "that": 14,
+   "look": 11,
+   "other_words": 0.541
+  },
+  "onset": {
+   "that": 14,
+   "look": 14,
+   "other_words": 0.942
+  },
+  "sustained": {
+   "that": 14,
+   "look": 11,
+   "other_words": 0.531
+  }
+ },
+ "onset 0.25 band 3 surround 0.0 tau 20.0": {
+  "layer": {
+   "that": 14,
+   "look": 11,
+   "other_words": 0.408
+  },
+  "onset": {
+   "that": 14,
+   "look": 14,
+   "other_words": 0.942
+  },
+  "sustained": {
+   "that": 14,
+   "look": 11,
+   "other_words": 0.415
+  }
+ },
+ "onset 0.25 band 3 surround 0.5 tau 5.0": {
+  "layer": {
+   "that": 14,
+   "look": 11,
+   "other_words": 0.517
+  },
+  "onset": {
+   "that": 14,
+   "look": 14,
+   "other_words": 0.942
+  },
+  "sustained": {
+   "that": 14,
+   "look": 11,
+   "other_words": 0.507
+  }
+ },
+ "onset 0.25 band 3 surround 0.5 tau 20.0": {
+  "layer": {
+   "that": 14,
+   "look": 11,
+   "other_words": 0.395
+  },
+  "onset": {
+   "that": 14,
+   "look": 14,
+   "other_words": 0.942
+  },
+  "sustained": {
+   "that": 14,
+   "look": 11,
+   "other_words": 0.391
+  }
+ },
+ "onset 0.5 band 1 surround 0.0 tau 5.0": {
+  "layer": {
+   "that": 14,
+   "look": 11,
+   "other_words": 0.558
+  },
+  "onset": {
+   "that": 14,
+   "look": 14,
+   "other_words": 0.946
+  },
+  "sustained": {
+   "that": 14,
+   "look": 11,
+   "other_words": 0.544
+  }
+ },
+ "onset 0.5 band 1 surround 0.0 tau 20.0": {
+  "layer": {
+   "that": 14,
+   "look": 11,
+   "other_words": 0.415
+  },
+  "onset": {
+   "that": 14,
+   "look": 14,
+   "other_words": 0.946
+  },
+  "sustained": {
+   "that": 14,
+   "look": 11,
+   "other_words": 0.429
+  }
+ },
+ "onset 0.5 band 1 surround 0.5 tau 5.0": {
+  "layer": {
+   "that": 14,
+   "look": 11,
+   "other_words": 0.561
+  },
+  "onset": {
+   "that": 14,
+   "look": 14,
+   "other_words": 0.946
+  },
+  "sustained": {
+   "that": 14,
+   "look": 11,
+   "other_words": 0.531
+  }
+ },
+ "onset 0.5 band 1 surround 0.5 tau 20.0": {
+  "layer": {
+   "that": 14,
+   "look": 11,
+   "other_words": 0.415
+  },
+  "onset": {
+   "that": 14,
+   "look": 14,
+   "other_words": 0.946
+  },
+  "sustained": {
+   "that": 14,
+   "look": 11,
+   "other_words": 0.418
+  }
+ },
+ "onset 0.5 band 3 surround 0.0 tau 5.0": {
+  "layer": {
+   "that": 14,
+   "look": 11,
+   "other_words": 0.548
+  },
+  "onset": {
+   "that": 14,
+   "look": 14,
+   "other_words": 0.946
+  },
+  "sustained": {
+   "that": 14,
+   "look": 11,
+   "other_words": 0.537
+  }
+ },
+ "onset 0.5 band 3 surround 0.0 tau 20.0": {
+  "layer": {
+   "that": 14,
+   "look": 11,
+   "other_words": 0.412
+  },
+  "onset": {
+   "that": 14,
+   "look": 14,
+   "other_words": 0.946
+  },
+  "sustained": {
+   "that": 14,
+   "look": 11,
+   "other_words": 0.412
+  }
+ },
+ "onset 0.5 band 3 surround 0.5 tau 5.0": {
+  "layer": {
+   "that": 14,
+   "look": 11,
+   "other_words": 0.551
+  },
+  "onset": {
+   "that": 14,
+   "look": 14,
+   "other_words": 0.946
+  },
+  "sustained": {
+   "that": 14,
+   "look": 11,
+   "other_words": 0.507
+  }
+ },
+ "onset 0.5 band 3 surround 0.5 tau 20.0": {
+  "layer": {
+   "that": 14,
+   "look": 11,
+   "other_words": 0.395
+  },
+  "onset": {
+   "that": 14,
+   "look": 14,
+   "other_words": 0.946
+  },
+  "sustained": {
+   "that": 14,
+   "look": 11,
+   "other_words": 0.395
+  }
+ }
+}

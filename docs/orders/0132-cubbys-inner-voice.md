@@ -1,5 +1,5 @@
 # 0132 — Cubby's inner voice: practice in its downtime, and thinking out loud in a turn
-status: approved (Nick, 2026-12-10: "cubby should have an internal dialogue and learn in its downtimes"; "Both" for the inner voice; "Memory, facts and skills, plus the card" for what it may learn); three steps; taker: steps 1 and 2 Code A after 0130's step 1, step 3 Code B after 0120, unless Nick moves them; step 1: done (Cowork's review, 2026-12-15: met on grilly2's shared prefill, 0 verdicts differ); step 1b: done (Cowork's review, 2026-12-15: accepted; Code A sets it): the line is met on 5 fresh boots with CB_NAP_WARMUP=1 the first nap stopped in 0.028-0.065 s, against 5.7-6.8 s on the 5 boots without it; 0 verdicts differ, nothing left behind; see the Report); step 2: blocked (Code A, 2026-12-11: built and tested; its line, about 2.5 hours of card with the hippocampus mounted, waits for Nick's word, Report finding 1)
+status: approved (Nick, 2026-12-10: "cubby should have an internal dialogue and learn in its downtimes"; "Both" for the inner voice; "Memory, facts and skills, plus the card" for what it may learn); three steps; taker: steps 1 and 2 Code A after 0130's step 1, step 3 Code B after 0120, unless Nick moves them; step 1: done (Cowork's review, 2026-12-15: met on grilly2's shared prefill, 0 verdicts differ); step 1b: done (Cowork's review, 2026-12-15: accepted; Code A sets it): the line is met: on 5 fresh boots with CB_NAP_WARMUP=1 the first nap stopped in 0.028-0.065 s, against 5.7-6.8 s on the 5 boots without it; 0 verdicts differ, nothing left behind; see the Report); step 2: blocked (Code A, 2026-12-11: built and tested; its line, about 2.5 hours of card with the hippocampus mounted, waits for Nick's word, Report finding 1); step 3: done (Cowork, 2026-12-14: accepted, every pin met)
 written: 2026-12-10 by Cowork · approved: 2026-12-10 by Nick · hypothesis: H-A22 (new, step 2) · follows: 0049 (self-improvement), 0053 (the fast learner), 0120 (think mode), 0126 (form keys), 0127 (salience), sleep.py (the night)
 
 ## Why
@@ -57,6 +57,10 @@ and Cubby never talks to itself.
 9. **It is grounded as replies are:** `grounded_prose` lets through no name or number that is not in the question or
    the turn's certified record. A thought that would state an unchecked fact says "I'm not sure" instead. The answer
    is still the VM's.
+   - **Amended** (Nick, 2026-12-14, "Fixed sentences from the record", through Cowork, on step 3's question 1; written
+     before the pins' read): the host writes the thought from the record, in fixed sentences in English and French:
+     what was asked, the way taken, what the check said. The talk seat writes nothing here. A thought role trained
+     on rows from records is not this order's.
 
 ## Acceptance (pre-registered)
 **Step 1:**
@@ -81,6 +85,8 @@ and Cubby never talks to itself.
 **Step 3:**
 - **Pins:** on 0104's development turns and 0118's set A, no name or number in a monologue outside the question or
   the turn's record, and right, wrong and refused unchanged.
+  - **Added** (Nick, 2026-12-14, on step 3's question 2; written before the pins' read): no sentence about the check
+    that differs from what the check said.
 - **Reported:** the time a monologue adds (the talk seat's decode).
 - **Kill:** an ungrounded name or number spoken.
 
@@ -233,6 +239,75 @@ step 2's needs a flag the served preset leaves off (finding 1).
   2. For Cowork: should the other card runners and grilly2's jobs take the lock (finding 5)? And what may Cubby say about
      its practice (the order leaves it to Nick)? Today, nothing in a reply mentions it.
 
+### Step 3 (Code B, 2026-12-13): the turn's thought. Built and tested; blocked: the seat cannot yet write it
+- **Commits:** `4f289a8` (the code); this block's commit (the read's script and the probe's log).
+- **Files:**
+  - `cubbyllm/speech/monologue.py` (new, WIRED, 131 lines).
+  - `cubby_serve/talk_turn.py`: every `/turn` passes there; with the flag on, the record gains `monologue`.
+  - `dashboard/board/chat.js` and `board.css`: the thought before the reply, folded ("Thinking").
+  - `tests/speech/test_monologue_0132.py`.
+  - `validation/exp_0132_monologue.py`: the pins' read, not yet run.
+- **As built** (`CB_MONOLOGUE=1`, off by default):
+  - After the turn, the talk seat writes a short thought: greedy, 64 tokens at most, outside the turn's budget.
+  - Each sentence passes `grounded_prose`, read through the opener view, against the question and the turn's
+    certified record: the VM's answer when it was spoken, the store's facts the turn offered, and Cubby's name.
+    A sentence that fails is said "I'm not sure." ("Je ne suis pas sûr.").
+  - The record is otherwise untouched, so the answer is still the VM's. No talk seat, or a failing one: no thought.
+- **Tests:** 9:
+  - off, the turn is unchanged and the seat is never asked;
+  - on, only `monologue` is added;
+  - an unchecked name or number is said as not sure, and a refused answer is no ground;
+  - the ask loop and a chat; French; no seat or a failing one; a bare talk-mode phrase; think mode's proposal.
+  
+  speech, serve, brain, reasoning and guards: 1259 passed, 8 skipped.
+- **Found: the talk seat (talk_v3a) writes no usable thought, and the pin misses an untrue one**
+  ([probe](../../validation/logs/monologue_0132_probe_2026-12-13.txt), the local card):
+  - **As committed** (the turn's lines, "What are you thinking?"): 9 of 10 smoke turns said "The facts don't say."
+    The seat was trained on one shape, a facts block and a question the facts answer, and nothing here answers it.
+  - **The best of three framings** (facts about "you", the question naming the three parts): one short line about the
+    check alone ("The check said Paris."), and garbled on a refused turn ("The check is being taken by the check
+    certified no answer.").
+  - **Another framing:** "The check said Emma was written by someone else." The check had certified nothing.
+    Every name in it is in the question, so the pre-registered pin (no ungrounded name or number) passes a thought
+    that misstates the record.
+  - Decode: 0.3 to 1 s a thought.
+- **Not run:** the pins' read (0118's set A and 0104's 150 turns, one boot an arm). It waits on the question below:
+  it would measure a thought that says nothing.
+- **Questions** (Cowork's, and Nick's where it changes what Cubby says):
+  1. **Who writes the thought?** (a) The host, from the record, in fixed sentences (EN and FR): what was asked, the way
+     taken, what the check said. No decode, and nothing untrue by construction, but not the seat's words. (b) The
+     seat, with the best framing and a second check: a sentence about the check must carry what the check said, else
+     "I'm not sure". That gives one line, often only "The check said X." (c) A thought role trained on rule-written
+     rows from records: a Colab run, outside this order (it excludes adapter training).
+     (Default: (a) now, with (c) as its own order if the seat's words matter.)
+  2. **The pin:** add "no sentence about the check that differs from what the check said"? Names and numbers alone
+     pass the Emma line. (Default: yes, whichever writer.)
+
+### Step 3, rebuilt (Code B, 2026-12-14): the host's thought, on Nick's answers. Every pin met
+- **Nick's answers** (through Cowork, 2026-12-14; written into Build item 9 and the pins before the read): (a) "Fixed
+  sentences from the record", and the pin on what the check said, added.
+- **Commits:** `30c05d6` (the thought rebuilt, the read's new pin); this block's commit (the read's log).
+- **As built** (`CB_MONOLOGUE=1`, off by default): after the turn, the host writes three fixed sentences from the
+  record, in the question's language: what was asked ("You asked: ..."), the way taken ("I'll check the facts.", or
+  think mode's proposal in its order), and what the check said ("What I found: X." from the certified answer only;
+  "I couldn't confirm an answer."; "There is nothing to check here." on a chat). A plugin's cortex is not named. No
+  decode: the talk seat writes nothing. Each sentence still passes `grounded_prose` through the opener view.
+- **Tests:** `tests/speech/test_monologue_0132.py`, 9; the full suite 3049 passed, 59 skipped (Code A's 5
+  lock-reading tests deselected while the card was held).
+- **The pins' read** ([log](../../validation/logs/monologue_0132_read_2026-12-14.json); 0118's set A, sha
+  `258f7cdecaa81f26`, 200 questions, and 0104's 40 development conversations, 150 turns; one boot an arm on the card,
+  the flag the only difference):
+  - **no name or number outside the question or the record:** 0 kept (1,125 sentences, 0 said as "I'm not sure.");
+  - **no sentence about the check that differs from what the check said:** 0 of 350 (read from the record itself,
+    not through `monologue`);
+  - **right, wrong and refused unchanged:** set A's verdicts 200 of 200 the same (199 refused, 1 right, both arms),
+    its certified fields 200 of 200; what is said 350 of 350 the same, byte for byte;
+  - **the kill** (an ungrounded name or number spoken): not reached.
+  - **Reported:** a thought takes 0.19 ms on set A (p95 0.28) and 0.12 ms on the development turns; the turn itself
+    3.86 s off and 3.70 s on (set A), 3.79 and 3.77 s (development), so it adds nothing measurable. The thoughts:
+    set A 1 with an answer, 194 that the check confirmed none, 5 with no check; the development turns 62 and 88.
+  - Every turn got a thought (350 of 350). English and French both seen (29 French ways).
+- **Not verified here:** how the folded "Thinking" reads on the board (the page is unchanged since `4f289a8`).
 ### Step 1's line (Code A, 2026-12-14): run on the card, KILL
 - **Commits:** the fix that let the line run (`98ff6c3`), then this block, the stop's diagnosis and the lock tests'
   fix (the next `[0132]` commit).

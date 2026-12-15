@@ -19,6 +19,11 @@ Reads, per file and pooled:
 - **the share of neurons firing, the cost a minute of video (ms), the hormones at three states** (rest, stressed:
   cortisol 0.9, alert: noradrenaline 0.9 and dopamine 0.8): spikes and share against rest.
 
+With ``--words R`` (step 2's first item: step 1's line read again with the words' own offset) each file also gets
+synthetic timed words, ``R`` a second at seeded random times, each drawn from the word table. They go on the same
+timeline into the same neurons: scaled so their rows fire at the rest share (``--ear scale``, the one kept), shifted
+to an offset of their own (``--ear own``) or left on the frames' (``--ear shared``). Bursts are still read on the frames' rows. The word rows' share is reported beside.
+
 Wired: STANDALONE (order 0110's read).
 """
 from __future__ import annotations
@@ -80,24 +85,56 @@ def chems():
     return {"rest": rest, "stressed": stressed, "alert": alert}
 
 
-def one(res: dict, nrn: Neurons, eye: TL.Eye, floor: float, hormones: bool, per_file: bool = False) -> dict:
+def word_cues(fr: list[dict], rate: float, vocab: list[str], seed: int = 7) -> list[dict]:
+    # one seed for every file: the same word times on each 60-s clip (a fixed second sense, not a tuned one)
+    """Synthetic timed words: `rate` a second over the frames' span, at seeded random times."""
+    rng = np.random.default_rng(seed)
+    span = fr[-1]["t"] - fr[0]["t"]
+    n = int(rng.poisson(rate * span))
+    ts = np.sort(rng.uniform(fr[0]["t"], fr[-1]["t"], n))
+    return [{"start": round(float(t), 4), "end": round(float(t) + 0.3, 4), "text": vocab[int(rng.integers(len(vocab)))]}
+            for t in ts]
+
+
+def one(res: dict, nrn: Neurons, eye: TL.Eye, floor: float, hormones: bool, per_file: bool = False,
+        words: tuple | None = None) -> dict:
     fr = res["frames"]
     cur = eye.current(fr)
     if per_file:
         nrn = Neurons(nrn.s)
         TL.calibrated(fr, eye, nrn)
+    mask, extra, dense_rows = None, {}, cur.rows
+    if words:
+        ear_sense, rate, vocab, mode = words
+        ear = ear_sense.current(word_cues(fr, rate, vocab))
+        if mode == "scale":
+            g = TL.ear_scale(cur, ear, nrn)
+            ear, own = ear._replace(rows=ear.rows * np.float32(g)), nrn.offset
+            extra_g = {"ear_gain": round(g, 4)}
+        else:
+            own = TL.ear_offset(ear, nrn) if mode == "own" else nrn.offset
+        merged, senses = TL.merge(cur, TL.shifted(ear, own - nrn.offset))
+        dense_rows = TL.merge(cur, ear)[0].rows
+        mask = np.array([s == "eye" for s in senses])
+        extra = {"words": int(len(ear.rows)), "ear": mode, "offset_ear": round(own, 6),
+                 **(extra_g if mode == "scale" else {})}
+        cur = merged
     times = np.array(cur.times)
     t0 = time.perf_counter()
     act = nrn.run(cur.rows)
     ms = (time.perf_counter() - t0) * 1000.0
-    dense = Neurons(nrn.s, dense=True).run(cur.rows)
+    dense = Neurons(nrn.s, dense=True).run(dense_rows)
+    if mask is not None:
+        extra["share_words"] = round(float((act[~mask] > 0).mean()), 4) if (~mask).any() else None
+        extra["share_frames"] = round(float((act[mask] > 0).mean()), 4)
+        act, dense, times = act[mask], dense[mask], times[mask]
     minutes = max(1e-9, (times[-1] - times[0] + (times[1] - times[0] if len(times) > 1 else 0)) / 60.0)
     share = (act > 0).mean(1)
     dshare = np.maximum(dense, 0).mean(1)
     refs = {"cubemind": [s["start_s"] for s in R.scenes(res["segments"])[1:]]}
     if "true_cuts" in res:
         refs["true"] = list(res["true_cuts"])
-    out = {"offset": round(nrn.offset, 6), "frames": len(fr), "minutes": round(minutes, 3), "ms": round(ms, 1), "ms_a_minute": round(ms / minutes, 1),
+    out = {**extra, "offset": round(nrn.offset, 6), "frames": len(fr), "minutes": round(minutes, 3), "ms": round(ms, 1), "ms_a_minute": round(ms / minutes, 1),
            "share": round(float(share.mean()), 4), "spikes": int(act.sum())}
     for ref, cuts in refs.items():
         out[ref] = {"snn": against(times, bursts(share), cuts), "snn_floored": against(times, bursts(share, floor), cuts),
@@ -127,14 +164,23 @@ def main(argv=None) -> dict:
     ap.add_argument("--neurons", type=int, default=Settings().neurons)
     ap.add_argument("--hormones", action="store_true")
     ap.add_argument("--per-file", action="store_true", help="calibrate the offset on each read file's own frames")
+    ap.add_argument("--words", type=float, default=0.0, help="synthetic timed words a second (0: none)")
+    ap.add_argument("--ear", choices=("own", "shared", "scale"), default="own")
     ap.add_argument("--out")
     a = ap.parse_args(argv)
     load = lambda p: json.loads(pathlib.Path(p).read_text(encoding="utf-8"))
     nrn, eye = Neurons(Settings(neurons=a.neurons)), TL.Eye(a.neurons, a.gain)
+    words = None
+    if a.words > 0:
+        from cubbyllm.worlds.fact_pool import V4_TABLE
+        from cubbyllm.worlds.fast_words import FastWordEncoder
+        enc = FastWordEncoder.from_npz(str(V4_TABLE))
+        vocab = [w for w in sorted(enc._vec) if w.isalpha() and len(w) >= 3]
+        words = (TL.Ear(enc, a.neurons), a.words, vocab, a.ear)
     share = nrn.calibrate([eye.current(load(p)["frames"]).rows for p in a.calibrate])
-    files = {pathlib.Path(p).stem: one(load(p), nrn, eye, a.floor, a.hormones, a.per_file) for p in a.read}
+    files = {pathlib.Path(p).stem: one(load(p), nrn, eye, a.floor, a.hormones, a.per_file, words) for p in a.read}
     rows = list(files.values())
-    rep = {"order": "0110", "step": 1, "gain": a.gain, "floor": a.floor, "neurons": a.neurons, "rule": [K, WIN, NEAR], "per_file": a.per_file,
+    rep = {"order": "0110", "step": 1, "gain": a.gain, "floor": a.floor, "neurons": a.neurons, "rule": [K, WIN, NEAR], "per_file": a.per_file, "words": a.words, "ear": a.ear if a.words else None,
            "calibrated": {"files": [pathlib.Path(p).stem for p in a.calibrate], "offset": round(nrn.offset, 6),
                           "share": round(share, 4)},
            "pooled": {ref: {arm: pool(rows, ref, arm) for arm in ("snn", "snn_floored", "dense")}
