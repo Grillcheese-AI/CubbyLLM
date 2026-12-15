@@ -1,5 +1,5 @@
 # 0134 — Anticipation: the router sees an event that may cascade, and Cubby gets ready before it does
-status: in progress (Code C, 2026-12-14, 23:50: Cowork ruled the six readings (five yes; the bootstrap now counts every resample); right, wrong and refused per root added to the read's log; the one read of 2026 runs now. Before: 14:40, step 1b built and tested; GDELT 2026 fetched (889,786 rows kept), unread; 1b's links learned (2,951, before 2026, past the burst baseline). Before: 13:30, step 1b's three choices decided (Cowork, 13:12; the root gate tightened with a bootstrap interval); Nick's yes for GDELT 2026, "Yes, fetch it", fetched after this commit; step 4's question moved to 1b's read. Before: 2026-12-14, step 1 accepted as killed (Cowork, 2026-12-14; H-P9 falsified on 2024-2025); step 1b written on Nick's "Fresh test on 2026 news", its choices with Cowork and GDELT 2026's size with Nick; step 4 added on Nick's "yes" (2026-12-12). Before: 2026-12-13, step 1's gate measured: KILL, pooled Brier skill -0.027. Before: 2026-12-12, Nick's yes to both downloads, "Yes, both." (GDELT 2.0 export 2015-02-18 to 2025-12-31, streamed, about 1-3 GB kept; UCDP GED 26.1 with the 2026 candidates); the seed rules' format yes (Cowork), not 0015's registry); taker: Code C (a third Claude Code session, on Nick's "maybe we need one more agent"), step 1 first; step 2 waits for 0130's step 2 (the stress axes and the danger map it reacts through)
+status: in progress (Code C, 2026-12-14, 23:59: step 1b read once on 2026: one B root of 20 passes, cameo:19 (fight; skill 0.206 against B's base rate, 0.051 against the burst baseline), 16 killed, 3 neither; pooled 0.026 / -0.022 (Report). Before: 23:50, Cowork ruled the six readings (five yes; the bootstrap now counts every resample); right, wrong and refused per root added to the read's log. Before: 14:40, step 1b built and tested; GDELT 2026 fetched (889,786 rows kept), unread; 1b's links learned (2,951, before 2026, past the burst baseline). Before: 13:30, step 1b's three choices decided (Cowork, 13:12; the root gate tightened with a bootstrap interval); Nick's yes for GDELT 2026, "Yes, fetch it", fetched after this commit; step 4's question moved to 1b's read. Before: 2026-12-14, step 1 accepted as killed (Cowork, 2026-12-14; H-P9 falsified on 2024-2025); step 1b written on Nick's "Fresh test on 2026 news", its choices with Cowork and GDELT 2026's size with Nick; step 4 added on Nick's "yes" (2026-12-12). Before: 2026-12-13, step 1's gate measured: KILL, pooled Brier skill -0.027. Before: 2026-12-12, Nick's yes to both downloads, "Yes, both." (GDELT 2.0 export 2015-02-18 to 2025-12-31, streamed, about 1-3 GB kept; UCDP GED 26.1 with the 2026 candidates); the seed rules' format yes (Cowork), not 0015's registry); taker: Code C (a third Claude Code session, on Nick's "maybe we need one more agent"), step 1 first; step 2 waits for 0130's step 2 (the stress axes and the danger map it reacts through)
 written: 2026-12-11 by Cowork · hypothesis: H-P9 (new) · follows: 0024 (the news archive), 0025 (world watch), 0026 (forecasts and the tree), 0093 (the web, told as reported), 0130 (the stress axes and the danger map), MoWM (one world per era, topic or domain)
 
 ## Why
@@ -252,6 +252,62 @@ The count never changes whether a link acts: the record decides that.
 
 ## Report
 <!-- the taker fills this in, one block a step, then sets status: review -->
+**Step 1b, read (Code C, 2026-12-14): one B root of 20 passes, cameo:19 (fight); 16 are killed, 3 read "neither".**
+`validation/logs/exp_cascades_0134_1b_2026-12-14.json`: one read, started 23:44, 550 s on six CPU threads; the marker
+beside the store refuses a second.
+- **What was read:** the 2,951 links learned before 2026, January to November 2026 (frame 17,171,977 happenings, last
+  day 2026-11-30); 41,545 firings, 37,752 scored (at most ~50 a link a month), 13,070 followed by B. No seed rule:
+  Nick's rules file is not written yet, as in step 1.
+- **The gate per B root** (skill against B's own base rate / against the burst baseline; the lower ends of their 95%
+  intervals; right, wrong, refused over the scored firings):
+
+  | root | links | firings | followed | skill | skill, burst | lower ends | verdict | right | wrong | refused |
+  |---|---|---|---|---|---|---|---|---|---|---|
+  | 01 | 77 | 795 | 369 | 0.125 | 0.014 | 0.080 / -0.014 | neither | 0 | 0 | 795 |
+  | 02 | 114 | 1,054 | 426 | -0.062 | -0.172 | -0.117 / -0.207 | kill | 0 | 0 | 1,054 |
+  | 03 | 128 | 1,803 | 583 | -0.020 | -0.005 | -0.053 / -0.024 | kill | 0 | 0 | 1,803 |
+  | 04 | 74 | 784 | 297 | -0.036 | -0.031 | -0.085 / -0.054 | kill | 0 | 0 | 784 |
+  | 05 | 87 | 1,031 | 428 | 0.104 | -0.001 | 0.056 / -0.028 | kill | 0 | 0 | 1,031 |
+  | 06 | 125 | 1,392 | 456 | 0.090 | -0.015 | 0.059 / -0.039 | kill | 0 | 0 | 1,392 |
+  | 07 | 113 | 939 | 383 | 0.076 | -0.011 | 0.035 / -0.040 | kill | 0 | 0 | 939 |
+  | 08 | 185 | 2,517 | 663 | -0.082 | -0.073 | -0.113 / -0.092 | kill | 0 | 0 | 2,517 |
+  | 09 | 169 | 1,541 | 464 | 0.038 | -0.033 | 0.006 / -0.061 | kill | 0 | 0 | 1,541 |
+  | 10 | 193 | 2,411 | 700 | 0.040 | -0.002 | 0.008 / -0.023 | kill | 0 | 0 | 2,411 |
+  | 11 | 147 | 1,923 | 859 | 0.015 | -0.061 | -0.023 / -0.082 | kill | 0 | 0 | 1,923 |
+  | 12 | 165 | 2,657 | 1,050 | -0.024 | -0.033 | -0.050 / -0.044 | kill | 0 | 0 | 2,657 |
+  | 13 | 183 | 2,014 | 699 | 0.063 | 0.025 | 0.031 / -0.001 | neither | 0 | 0 | 2,014 |
+  | 14 | 226 | 3,115 | 1,128 | 0.040 | 0.016 | 0.011 / -0.008 | neither | 0 | 0 | 3,115 |
+  | 15 | 187 | 3,414 | 1,155 | 0.018 | -0.012 | -0.009 / -0.034 | kill | 0 | 0 | 3,414 |
+  | 16 | 215 | 2,601 | 826 | 0.028 | -0.021 | 0.003 / -0.040 | kill | 0 | 0 | 2,601 |
+  | 17 | 151 | 1,205 | 326 | -0.084 | -0.050 | -0.127 / -0.080 | kill | 0 | 0 | 1,205 |
+  | 18 | 200 | 2,420 | 512 | -0.146 | -0.114 | -0.180 / -0.136 | kill | 0 | 0 | 2,420 |
+  | **19** | 169 | 3,003 | 1,463 | **0.206** | **0.051** | **0.178 / 0.034** | **pass** | 675 | 252 | 2,076 |
+  | 20 | 43 | 1,133 | 283 | -0.114 | -0.051 | -0.142 / -0.069 | kill | 0 | 0 | 1,133 |
+
+- **The one root that passes, 19 (fight):** skill 0.206 against B's base rate and 0.051 against the burst baseline,
+  just past 0.05; lower ends 0.178 and 0.034. 13 of its 169 links act (each also past both base rates on its own
+  record). Nine of the 13 are fight followed by fight in the same country (KU, MU, HA, ET, NP, OS, MO, AL, TD); four
+  start from roots 07, 10, 11 and 13.
+- **Right, wrong and refused:** the 13 links that act: 675 right, 252 wrong (72.8% right; their mean forecast
+  0.595), 2,076 of root 19's firings refused. Those 13 were chosen on these same firings, so 72.8% is the selected
+  figure: had every link of root 19 acted, 1,463 right and 1,540 wrong (48.7%). Every other root said nothing
+  (34,749 firings refused).
+- **Killed (16):** 02 to 12, 15 to 18, and 20. Mass violence (20) reads -0.114 and -0.051: its +0.145 of step 1's
+  2024-2025 read does not hold on 2026.
+- **Neither (3):** 01, 13 and 14 are above 0 against both base rates but under 0.05 against the burst baseline
+  (0.014, 0.025, 0.016).
+- **Reported, not lined:** pooled over all roots, 0.026 against B's base rate and -0.022 against the burst baseline.
+  Per QuadClass (B's base / burst): verbal cooperation -0.004 / -0.042, material cooperation 0.026 / -0.035, verbal
+  conflict 0.024 / -0.019, material conflict 0.035 / -0.014. 81 learned links would act on their own record alone;
+  13 act.
+- **GDELT's counts by month** (events read, by the day they happened): 2026, 2.79M to 3.48M a month; the window's
+  2024, 3.48M to 4.02M; 2025, 2.98M to 3.89M except June 2025, 1.69M (about half). Firings by month: 2,810 to
+  4,094, and 2,054 in November, where a firing counts only when its window closes by November 30.
+- **A reading for Cowork** (hypothesis status is Cowork's): against the burst baseline, every QuadClass pools below 0.
+  On 2026, a learned link mostly does not beat "something happened in this country". The root that passes is mostly
+  fighting going on where it was going on (9 of its 13 acting links), a persistence that the burst baseline (any
+  happening there, then fight) does not fully take out.
+
 **Step 1b, the readings ruled (Cowork, 2026-12-14, note of 23:58; Code C, 23:50): five yes, one change; then the
 read.**
 - **1, 2, 3, 4 and 6: yes,** as read below.
