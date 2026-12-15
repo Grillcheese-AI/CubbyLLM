@@ -562,3 +562,20 @@ grilly2 as before, the runners unchanged. The first runs' folders were moved asi
   folder, each turn's budget report), `check` (the 5-turn budget-spend check) and the tightened read (the 95%
   interval's upper end below 0). Tests: `tests/validation/test_stress_line_0130.py`, 6.
 
+
+### Report: the 5-turn check with the premise check on, stopped (Code A, 2026-12-15, Cowork's order of work of 17:59)
+- **The served brain now boots through the harness.** The preset gained `CB_PREMISE_CHECK=1` (order 0135, merged from
+  `agent-b` in `116f095`) and `CB_NAP_WARMUP=1` (inert: naps are not mounted). With them, the harness's preflight
+  passes and the harness serves. The folder hash is now 0120's (`agent-b`'s), kept in that merge; master's folder
+  test passes on it.
+- **The check** (`validation/logs/harness_check_0130_2026-12-15.json`: set A's first 5 questions, loads 0 and 1,
+  `CB_ASK_BUDGET=6`, `CB_ASK_MEMORY=1` and the two preset flags; one boot, about 4 minutes of card): **0 of 10
+  turns carried a harness report**, so none spent its budget.
+- **Why: set A's turns never reach the harness.** The runner turns each question as the board's chat does
+  (`post._board_turn`). For a factual question that path calls `loop.ask` directly. The harness wraps only
+  `post._turn` (POST `/turn`, and the board's turns that are not questions).
+  - So under `--harness` the board chat's questions get no frame, no budget and no ledger row, though the boot line
+    says "every turn a frame, a budget and a ledger row".
+  - The line as written (the runners unchanged) cannot measure the harness. Turning set A through `post._turn`
+    instead would change the runner, so it is Cowork's call.
+- **Stopped here, as the rule for a turn that spends nothing says.** Written to Cowork. No more card time on 0130.

@@ -1,0 +1,77 @@
+{
+ "order": "0130",
+ "step": 1,
+ "what": "the harness line's check: does set A spend the harness's budget?",
+ "date": "2026-12-15",
+ "env": [
+  "CB_ASK_BUDGET=6",
+  "CB_ASK_MEMORY=1",
+  "CB_NAP_WARMUP=1",
+  "CB_PREMISE_CHECK=1"
+ ],
+ "questions": 5,
+ "turns": [
+  {
+   "id": "simpleqa:1495",
+   "load": "0",
+   "t_s": 4.2594,
+   "budget": null
+  },
+  {
+   "id": "simpleqa:1495",
+   "load": "1",
+   "t_s": 4.2859,
+   "budget": null
+  },
+  {
+   "id": "simpleqa:2557",
+   "load": "1",
+   "t_s": 2.4931,
+   "budget": null
+  },
+  {
+   "id": "simpleqa:2557",
+   "load": "0",
+   "t_s": 2.3306,
+   "budget": null
+  },
+  {
+   "id": "simpleqa:811",
+   "load": "0",
+   "t_s": 9.8953,
+   "budget": null
+  },
+  {
+   "id": "simpleqa:811",
+   "load": "1",
+   "t_s": 9.9137,
+   "budget": null
+  },
+  {
+   "id": "simpleqa:2967",
+   "load": "1",
+   "t_s": 2.5021,
+   "budget": null
+  },
+  {
+   "id": "simpleqa:2967",
+   "load": "0",
+   "t_s": 2.415,
+   "budget": null
+  },
+  {
+   "id": "simpleqa:2407",
+   "load": "0",
+   "t_s": 8.05,
+   "budget": null
+  },
+  {
+   "id": "simpleqa:2407",
+   "load": "1",
+   "t_s": 8.1967,
+   "budget": null
+  }
+ ],
+ "turns_with_a_harness_report": 0,
+ "turns_spending_tool_calls_or_vm_runs_or_bound_by_wall": 0
+}
