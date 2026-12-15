@@ -1,5 +1,5 @@
 # 0132 — Cubby's inner voice: practice in its downtime, and thinking out loud in a turn
-status: approved (Nick, 2026-12-10: "cubby should have an internal dialogue and learn in its downtimes"; "Both" for the inner voice; "Memory, facts and skills, plus the card" for what it may learn); three steps; taker: steps 1 and 2 Code A after 0130's step 1, step 3 Code B after 0120, unless Nick moves them; step 1: fix ordered (its line read KILL on 2026-12-14, a turn's p95 up 0.641 s; Cowork's ruling the same day: the kill stands, one shared prefill in grilly2, then the line again; see the Report); step 2: blocked (Code A, 2026-12-11: built and tested; its line, about 2.5 hours of card with the hippocampus mounted, waits for Nick's word, Report finding 1)
+status: approved (Nick, 2026-12-10: "cubby should have an internal dialogue and learn in its downtimes"; "Both" for the inner voice; "Memory, facts and skills, plus the card" for what it may learn); three steps; taker: steps 1 and 2 Code A after 0130's step 1, step 3 Code B after 0120, unless Nick moves them; step 1: review (Code A, 2026-12-15: the line again, on grilly2's shared-prefill branch, is met: a turn's p95 -0.079 s with a nap, 0 verdicts differ; see the Report); step 2: blocked (Code A, 2026-12-11: built and tested; its line, about 2.5 hours of card with the hippocampus mounted, waits for Nick's word, Report finding 1)
 written: 2026-12-10 by Cowork · approved: 2026-12-10 by Nick · hypothesis: H-A22 (new, step 2) · follows: 0049 (self-improvement), 0053 (the fast learner), 0120 (think mode), 0126 (form keys), 0127 (salience), sleep.py (the night)
 
 ## Why
@@ -294,3 +294,62 @@ step 2's needs a flag the served preset leaves off (finding 1).
   sent 1.0 s in. Card time on Nick's go. Step 2's line waits for it.
 - **What it brings:** Cubby can think in its downtime without making anyone wait, and every job that samples k answers
   to one question (practice, self-checks) pays for one prefill instead of k.
+
+### Step 1's fix (Code A, 2026-12-14), on the ruling: one prefill for the rows of one prompt
+- **Built in grilly2**, on the branch `code-a/0132-shared-prefill` (commit `1699109`, off the build CubbyLLM runs
+  today). It lives in a worktree of its own beside grilly2's checkout, so the checkout every session imports is
+  unchanged. The 0132 line puts the worktree first on `PYTHONPATH`. Merging and a PyPI release are Nick's.
+  - `generate` with a batch whose rows are all one prompt (what CubbyLLM's `emit_samples` builds: `[ids] * n`) runs
+    the prompt on one row. It then copies the state and the logits to every row with the cache's `select_rows`.
+  - It applies only when no layer holds data of its own per row: `LoRALinear.holds_rows` is true under an ES
+    population, where every row is a different model. A layer with `select_rows` that does not say is taken to hold
+    some. `share_prefill=False` turns it off: it is grilly's own field, like `use_shortlist`.
+  - **The stop check stays where it was.** The streamer still sees the prompt before the prefill, then the first
+    token after it, so a nap stops at its first token as before. Nothing in CubbyLLM changes.
+- **Tests (grilly2's `tests/python/test_cubby.py`, plain and memory models):**
+  - Five rows of one 20-token prompt run one forward of one row, then steps of five.
+  - Each first token's logits, shared or not, are within the prompt's bound against float64: 0.98 and 0.92 of torch
+    float32's error (plain), 0.59 and 0.61 (memory). Shared and unshared differ from each other by 1.9e-6 and
+    9.5e-7: a batch of one and a batch of five round differently, as grilly2's selected-rows test measured.
+  - One seed draws the same 12 tokens on five sampled rows either way.
+  - Under a LoRA population, one prompt still runs on every row, and each row continues as its member does alone.
+    Breaking `holds_rows` on purpose makes this test fail.
+  - grilly2's generation, LoRA, ES, shortlist, logits-processor, LFM2, sampling, KV-cache and docs suites: 194
+    passed, 1 skipped, on the RX 6750 XT.
+- **On the served seat** (`validation/logs/naps_prefill_0132_2026-12-14.json`; the brain booted, no nap and no
+  turn, the same 6 questions as the diagnosis):
+  - A 32-row prefill plus one token takes 0.09 to 0.12 s with the branch. On today's build it took 0.45 to 1.8 s.
+  - The 130-token prompt: 0.124 s against 1.6 s. Its first call took 0.308 s, the first run of a new shape.
+  - One row takes 0.07 to 0.11 s, unchanged.
+
+### Step 1's line again, on the fix (Code A, 2026-12-15): met
+- **Run:** on Nick's go, the same runner unchanged: set A, every nap starting on set A's 130-token question, the turn
+  sent 1.0 s in. 09:43 to 10:27, under the card's lock. CubbyLLM `a98246b`; grilly2 `1699109` (the branch, first on
+  `PYTHONPATH`; the run's chain log names the file it imported).
+- **Measured** (`validation/logs/naps_line_0132_2026-12-15.json`):
+  - **Line met, no kill.** p95 turn time: 9.853 s with no nap, 9.774 s with one, so -0.079 s (the line allows
+    +0.200 s; before the fix +0.641 s). Mean: 3.229 s against 3.243 s. Turn by turn: +0.015 s, 95% interval
+    [-0.021, +0.044], slower with a nap in 114 of 200.
+  - **Every nap was busy when its turn came, and every one was stopped by it.** Touch to the nap's end: median
+    0.051 s (quartiles 0.024 and 0.069), p95 0.106 s. Before the fix: median 0.621 s, p95 0.666 s.
+  - **Verdicts:** 0 differ, and 0 certified parts (1 right, 199 refused in both arms).
+- **Two slow stops, in both runs.** In rows 50 and 75 (nq:1171 and nq:1048), the nap ended 4.35 and 4.45 s after the
+  touch. Before the fix, the same two rows took 4.80 and 4.71 s, so the fix did not cause them. I missed them in the
+  first report, which gave the p95 and the spread, not the maximum.
+  - **The turns did not wait:** 13 to 20 ms in both arms. Neither question's turn uses the trunk.
+  - **What the two share:** each is the first question of a chunk, so its nap is the first in a freshly booted
+    brain. Its warm turn and its no-nap turn took 13 to 20 ms, too short for any decode. So the nap's decode was the
+    first use of the trunk in that process. In the other six chunks the warm turn had used the trunk first, and
+    their first naps stopped in 0.025 to 0.22 s.
+  - **Likely, not confirmed:** a process's first decode pays one-time costs, such as setting up the card's kernels
+    or loading the role's adapter. No token comes until they are paid, so a stop has nowhere to land.
+  - **What it would mean where Cubby is served:** the first nap after a boot could hold the trunk for about 4.5 s
+    without a stop. A turn that arrives in that window waits.
+  - **A fix, not built:** one short decode at boot, a few rows sampled for a few tokens on the programs seat,
+    before naps are allowed. The choice is Cowork's, not mine.
+- **Questions:**
+  1. For Cowork: is step 1 accepted on this line? Should the first-nap warm-up be built, or a boot-time measure of it
+     taken first?
+  2. For Nick: merging `code-a/0132-shared-prefill` into grilly2 and releasing it. Until then, CubbyLLM's naps get the
+     shared prefill only with the branch's build. Step 2's line (2.5 hours of card) waits for both answers.
+

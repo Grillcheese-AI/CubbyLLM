@@ -1,0 +1,45 @@
+{
+ "order": "0130",
+ "step": 1,
+ "what": "the line: 0118's set A at load 0 and 1",
+ "date": "2026-12-15",
+ "questions": 200,
+ "env": [
+  "CB_ASK_BUDGET=6",
+  "CB_ASK_MEMORY=1"
+ ],
+ "loads": {
+  "0": {
+   "right": 1,
+   "unmatched": 0,
+   "refused": 199,
+   "other": 0,
+   "mean_s": 3.237,
+   "p95_s": 10.056,
+   "talk_calls": 0
+  },
+  "1": {
+   "right": 1,
+   "unmatched": 0,
+   "refused": 199,
+   "other": 0,
+   "mean_s": 3.24,
+   "p95_s": 9.965,
+   "talk_calls": 0
+  }
+ },
+ "verdict_differs": 0,
+ "certified_differs": 0,
+ "kill": false,
+ "line": false,
+ "paired": {
+  "mean_s": 0.0029,
+  "median_s": -0.0002,
+  "ci95_s": [
+   -0.015,
+   0.0225
+  ],
+  "faster_under_load": 104,
+  "of": 200
+ }
+}

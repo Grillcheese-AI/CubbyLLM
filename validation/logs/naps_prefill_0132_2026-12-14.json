@@ -1,0 +1,86 @@
+{
+ "order": "0132",
+ "step": 1,
+ "date": "2026-12-14",
+ "what": "the served programs seat, brain booted, no nap and no turn: 32-row prefill plus one token, then once more, then one row, on set A's first 6 questions",
+ "grilly2": {
+  "before": "the build CubbyLLM imports today (branch docs, 066a5f5)",
+  "after": "code-a/0132-shared-prefill (1699109): a batch of one prompt prefills once"
+ },
+ "before": [
+  {
+   "tokens": 130,
+   "rows32_first_s": 1.778,
+   "rows32_again_s": 1.622,
+   "rows1_s": 0.113
+  },
+  {
+   "tokens": 39,
+   "rows32_first_s": 0.532,
+   "rows32_again_s": 0.527,
+   "rows1_s": 0.079
+  },
+  {
+   "tokens": 51,
+   "rows32_first_s": 0.674,
+   "rows32_again_s": 0.671,
+   "rows1_s": 0.08
+  },
+  {
+   "tokens": 33,
+   "rows32_first_s": 0.452,
+   "rows32_again_s": 0.451,
+   "rows1_s": 0.07
+  },
+  {
+   "tokens": 58,
+   "rows32_first_s": 0.746,
+   "rows32_again_s": 0.75,
+   "rows1_s": 0.078
+  },
+  {
+   "tokens": 66,
+   "rows32_first_s": 0.881,
+   "rows32_again_s": 0.847,
+   "rows1_s": 0.083
+  }
+ ],
+ "after": [
+  {
+   "tokens": 130,
+   "rows32_first_s": 0.308,
+   "rows32_again_s": 0.124,
+   "rows1_s": 0.105
+  },
+  {
+   "tokens": 39,
+   "rows32_first_s": 0.089,
+   "rows32_again_s": 0.089,
+   "rows1_s": 0.07
+  },
+  {
+   "tokens": 51,
+   "rows32_first_s": 0.095,
+   "rows32_again_s": 0.097,
+   "rows1_s": 0.076
+  },
+  {
+   "tokens": 33,
+   "rows32_first_s": 0.088,
+   "rows32_again_s": 0.091,
+   "rows1_s": 0.073
+  },
+  {
+   "tokens": 58,
+   "rows32_first_s": 0.094,
+   "rows32_again_s": 0.095,
+   "rows1_s": 0.073
+  },
+  {
+   "tokens": 66,
+   "rows32_first_s": 0.098,
+   "rows32_again_s": 0.098,
+   "rows1_s": 0.079
+  }
+ ]
+}

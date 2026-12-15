@@ -1,0 +1,52 @@
+{
+ "order": "0130",
+ "step": 1,
+ "what": "the cold read: set A at load 0 and 1, each arm's Wikidata cache empty at its start",
+ "date": "2026-12-15",
+ "questions": 200,
+ "env": [
+  "CB_ASK_BUDGET=6",
+  "CB_ASK_MEMORY=1"
+ ],
+ "loads": {
+  "0": {
+   "right": 1,
+   "unmatched": 0,
+   "refused": 199,
+   "mean_s": 3.888,
+   "p95_s": 9.978,
+   "calls": 206,
+   "held": 236,
+   "turns_cut": 3
+  },
+  "1": {
+   "right": 1,
+   "unmatched": 0,
+   "refused": 199,
+   "mean_s": 3.834,
+   "p95_s": 9.944,
+   "calls": 205,
+   "held": 214,
+   "turns_cut": 3
+  }
+ },
+ "verdict_differs": 0,
+ "wrong_only_at": {
+  "0": 0,
+  "1": 0
+ },
+ "right_only_at": {
+  "0": 0,
+  "1": 0
+ },
+ "paired": {
+  "mean_s": -0.0543,
+  "median_s": -0.0156,
+  "ci95_s": [
+   -0.1227,
+   -0.0019
+  ],
+  "faster_under_load": 108,
+  "of": 200
+ }
+}

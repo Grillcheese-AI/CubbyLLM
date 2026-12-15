@@ -1,5 +1,5 @@
 # 0130 — Survival biochemistry: a stress axis, danger maps, and neurons that keep their balance
-status: approved (Nick, 2026-12-10: "we need to implement this", with his notes on threat, reward and homeostasis); three steps, each read before the next opens on its taker's side; taker: steps 1 and 2 Code A (after 0121), step 3 Code B (after 0127, before 0129), unless Nick moves them; step 1: fix built, its two reads wait for Nick's go for the card (Code A, 2026-12-14: the budget leaves the ask's deadline as set, as Cowork ruled after the cold read's kill; see the Report)
+status: approved (Nick, 2026-12-10: "we need to implement this", with his notes on threat, reward and homeostasis); three steps, each read before the next opens on its taker's side; taker: steps 1 and 2 Code A (after 0121), step 3 Code B (after 0127, before 0129), unless Nick moves them; step 1: review (Code A, 2026-12-15: the fix's two reads run on Nick's go: 0 verdicts differ in either; the warm line's mean is not lower under load, +0.003 s inside the noise, so step 2's condition is not met as written; see the Report)
 written: 2026-12-10 by Cowork · approved: 2026-12-10 by Nick · hypothesis: step 1 none (an engineering step); step 2 H-A21, step 3 H-S17 (new) · follows: 0127 (the VM's outcomes move the hormones), 0110 and 0114 (the SNN), 0097 (the chemistry modulates the neurons)
 
 ## Why
@@ -390,4 +390,31 @@ its own; the shared cache was not touched), one turn a question with no warm tur
   - "The mean still lower under load" may then come down to the noise. Said now, before the card is spent.
 - **The reads again:** the warm line and the cold read, on this build, unchanged otherwise. About 50 and 45 minutes
   of card, on Nick's go.
+
+### Step 1's reads again, on the fix (Code A, 2026-12-15)
+Run on Nick's go (Cowork's note, 2026-12-14 23:58), one at a time under the card's lock, on CubbyLLM `a98246b`,
+grilly2 as before, the runners unchanged. The first runs' folders were moved aside.
+- **The warm line** (`validation/logs/stress_line_0130_2026-12-15.json`; 2026-12-14 23:48 to 00:29):
+  - **Verdicts:** 0 differ, and 0 certified parts (1 right and 199 refused at each load). Talk calls: 0.
+  - **Time:** mean 3.237 s at load 0, 3.240 s at load 1. Turn by turn: +0.003 s, 95% interval [-0.015, +0.023],
+    faster under load in 104 of 200. p95: 10.056 s against 9.965 s.
+  - **So the mean is not lower under load.** The read's `line` is false.
+- **The cold read** (`validation/logs/stress_cold_0130_2026-12-15.json`; two empty caches, chunks of 25 in turn):
+  - **Interrupted once.** My session ended at 00:34 with 2 of 16 chunks done, cleanly between chunks. The rest ran
+    09:08 to 09:43 (Nick's go stands), so each arm's cache went on from exactly its first 25 questions. The arms
+    alternate, so the gap falls on both.
+  - **Verdicts:** 0 differ. 1 right and 199 refused at each load: the answer lost on 2026-12-14 is kept. 0 wrong.
+  - **Live calls:** 206 at load 0, 205 at load 1. The 6 s deadline cut 3 turns at each load (before the fix: 3
+    and 20). Held attempts: 236 and 214.
+  - **Time:** mean 3.888 s against 3.834 s. Turn by turn: -0.054 s, interval [-0.123, -0.002], faster under load in
+    108 of 200.
+- **Read against the ruling:**
+  - **Met:** right, wrong and refused are identical turn by turn in both reads.
+  - **Not met:** "the line's mean turn time under load is still lower." The warm line's is +0.003 s, inside the
+    noise. On the 2026-12-14 build it was -0.044 s, also inside the noise (interval [-0.101, +0.007]).
+  - As said before the runs: with no harness mounted, a set-A turn keeps only the striatum's order and talk's lean
+    under load, and neither moves a warm turn's time. On a cold cache, load still makes turns 0.05 s faster
+    (interval below 0).
+- **Question for Cowork:** step 2 stays closed as written. Does it open on these reads, or is the line to be read
+  with the harness mounted (`--harness`), where `wall_s` is what load scales?
 
