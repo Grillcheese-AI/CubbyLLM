@@ -9,6 +9,8 @@ itself, and the seat is not asked) and with it off (``CB_EVERYDAY=0``, as on 202
 
   <grilly2's python> validation/exp_0081_live.py --cubby450m <export> --emitter-adapter <dir> [--talk-adapter <dir>]
       -> validation/logs/exp_0081_live_<date>.json
+  Order 0084: ``--flag CB_SEAT_RETRY --arms off,sample,feedback --everyday off`` (H-E15's condition), the trie off;
+      -> validation/logs/exp_0084_live_<date>.json, each row with the loop's ``retry`` record.
 
 Wired: STANDALONE (order 0081's bench).
 """
@@ -49,6 +51,8 @@ def main() -> None:
     ap.add_argument("--talk-adapter", default=None)
     ap.add_argument("--tokenizer", default=None)
     ap.add_argument("--arms", default="off,rel,rel+slot")
+    ap.add_argument("--flag", default="CB_EMIT_TRIE", choices=("CB_EMIT_TRIE", "CB_SEAT_RETRY"),
+                    help="the flag the arms set: 0081's trie, or order 0084's retry (CB_SEAT_RETRY: off,sample,feedback)")
     ap.add_argument("--everyday", default="on,off", help="the everyday table: on (today's default), off (2026-10-17's)")
     ap.add_argument("--out", default=None)
     ap.add_argument("--shared", action="store_true",
@@ -68,7 +72,9 @@ def main() -> None:
     brain = cli.boot(sap.parse_args(argv), sap)
     loop = brain.ask_loop
     seat = loop.emitter.adapters["programs"] if hasattr(loop.emitter, "adapters") else loop.emitter
-    report = {"order": "0081", "what": "H-E15's eight live questions, the 450M seat under each trie arm",
+    retry = a.flag == "CB_SEAT_RETRY"
+    report = {"order": "0084" if retry else "0081", "flag": a.flag,
+              "what": f"H-E15's eight live questions, the 450M seat under each {'retry' if retry else 'trie'} arm",
               "export": short_name(a.cubby450m), "adapter": short_name(a.emitter_adapter),
               "talk": short_name(a.talk_adapter) if a.talk_adapter else None, "relations": len(loop.known),
               "card": device_name(),
@@ -80,7 +86,7 @@ def main() -> None:
             loop._everyday = EverydayForms()
         for q in QUESTIONS:
             for arm in a.arms.split(","):
-                os.environ["CB_EMIT_TRIE"] = arm
+                os.environ[a.flag] = arm
                 seat.last = {}
                 t0 = time.perf_counter()
                 rec = loop.ask(q)
@@ -89,13 +95,13 @@ def main() -> None:
                        "answer": rec.get("answer"), "reason": rec.get("reason"), "plan": rec.get("plan"),
                        "seed": rec.get("seed"), "restated": rec.get("restated"), "learned": rec.get("learned"),
                        "aliased": rec.get("aliased"), "raw": last.get("raw"), "trie": last.get("trie"),
-                       "s": round(time.perf_counter() - t0, 2)}
+                       "retry": rec.get("retry"), "s": round(time.perf_counter() - t0, 2)}
                 report["runs"].append(row)
                 print(f"[{everyday}|{arm}] {q} -> {row['answer']!r} verified={row['verified']} reason={row['reason']} "
                       f"plan={row['plan']} seed={row['seed']} restated={bool(row['restated'])} trie={row['trie']} "
                       f"({row['s']}s)", flush=True)
-    os.environ["CB_EMIT_TRIE"] = "off"
-    out = a.out or str(ROOT / "validation" / "logs" / f"exp_0081_live_{datetime.date.today().isoformat()}.json")
+    os.environ[a.flag] = "off"
+    out = a.out or default_out(a)
     pathlib.Path(out).write_text(json.dumps(report, indent=1, ensure_ascii=False), encoding="utf-8")
     print("->", out)
 
@@ -103,13 +109,13 @@ def main() -> None:
 def fresh(a) -> None:
     """Each (everyday, arm) in its own process, so no run reads a fact lever 4 learned in another; one report."""
     import subprocess
-    out = a.out or str(ROOT / "validation" / "logs" / f"exp_0081_live_{datetime.date.today().isoformat()}.json")
+    out = a.out or default_out(a)
     report = None
     for everyday in a.everyday.split(","):
         for arm in a.arms.split(","):
-            part = ROOT / "validation" / "logs" / f"_exp_0081_live_{everyday}_{arm.replace('+', '_')}.json"
+            part = ROOT / "validation" / "logs" / f"_{pathlib.Path(default_out(a)).stem}_{everyday}_{arm.replace('+', '_')}.json"
             cmd = [sys.executable, __file__, "--cubby450m", a.cubby450m, "--emitter-adapter", a.emitter_adapter,
-                   "--arms", arm, "--everyday", everyday, "--out", str(part)]
+                   "--arms", arm, "--everyday", everyday, "--flag", a.flag, "--out", str(part)]
             cmd += ["--talk-adapter", a.talk_adapter] if a.talk_adapter else []
             cmd += ["--tokenizer", a.tokenizer] if a.tokenizer else []
             subprocess.run(cmd, check=True)
@@ -118,6 +124,11 @@ def fresh(a) -> None:
             report["runs"] += r["runs"]
     pathlib.Path(out).write_text(json.dumps(report, indent=1, ensure_ascii=False), encoding="utf-8")
     print("->", out)
+
+
+def default_out(a) -> str:
+    stem = "exp_0084_live" if a.flag == "CB_SEAT_RETRY" else "exp_0081_live"
+    return str(ROOT / "validation" / "logs" / f"{stem}_{datetime.date.today().isoformat()}.json")
 
 
 if __name__ == "__main__":

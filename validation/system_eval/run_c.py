@@ -135,6 +135,7 @@ def build(seat, online: bool, vm: str):
                                                           "CB_ORIGINAL_FIRST", "CB_ALIAS_OPEN", "CB_VALUE_DATE",
                                                           "CB_ORIGINAL_ASIDE")},
             **({"store_guards": True} if os.environ.get("CB_STORE_GUARDS") == "1" else {}),   # 0136; off: as before
+            **({"seat_retry": os.environ["CB_SEAT_RETRY"]} if os.environ.get("CB_SEAT_RETRY", "off") != "off" else {}),  # 0084
             "skills": len(loop.skills), "books": bool(os.environ.get("CUBBY_BOOKS_INDEX")), "online": online,
             "everyday": loop._everyday is not None, "tense": loop.tense, "vm": vm}
     return loop, timing, meta
@@ -174,6 +175,7 @@ def one(loop, seat, timing, row: dict, run_learned: set) -> dict:
             "checks": {k: rec[k] for k in ("kind_unknown", "qword", "dates") if rec.get(k)} or None,
             "name": name,                                # the certificate's name statement (a record: no answer changes)
             **({"store_faults": rec["store_faults"]} if rec.get("store_faults") else {}),   # 0136 (CB_STORE_GUARDS=1)
+            **({"retry": rec["retry"]} if rec.get("retry") else {}),     # order 0084 (CB_SEAT_RETRY): the seat's tries
             **({"cert": cert_facts.record(loop, rec, row["question"], timing["programs"])} if cert_facts.on() else {})}
 
 

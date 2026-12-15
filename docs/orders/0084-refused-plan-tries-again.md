@@ -82,10 +82,62 @@ More tries are also more chances to certify a wrong plan, so the wrong-answer li
 
 ## Report
 <!-- Claude Code fills this in, then sets status: review -->
-- **Commits:**
+**The build (Code A, 2026-12-15).** The three benches wait for card time (below).
+- **Commits:** `[0084] the seat tries again after a refusal, behind CB_SEAT_RETRY; the benches` (this one).
 - **Files:**
+  - `cubbyllm/reasoning/seat_retry.py` (new, WIRED). `mode()`, `retryable(reason)` (any refusal but a `clarify`
+    route of `sleep.ROUTES`: `ambiguous_relation`, `ambiguous_hop`, `time_mismatch`, `time_undated`), `proposals`,
+    `first_certified` (the search over any disposer) and `in_loop` (the ask loop's hook).
+  - `cubbyllm/reasoning/ask.py`: two lines after the first plan's walk, for the seat's own plan only (not a remembered
+    plan, not a host restatement). Off: not entered.
+  - `validation/exp_0084_r17.py` (new): the held split. Arm `off` is 0081's arm A (`CB_EMIT_TRIE=off`), rerun. Greedy
+    is deterministic, so all three arms share the first plan and its walk, and differ only in the tries after it.
+    Each arm's time is the first plan's plus its own tries. `--read <log>` prints the pre-registered lines.
+  - `validation/exp_0081_live.py`: `--flag CB_SEAT_RETRY` (the live eight, -> `exp_0084_live_<date>.json`, each row
+    with the loop's `retry` record).
+  - `validation/system_eval/run_c.py`: a record keeps `retry` when there is one, and the meta keeps `seat_retry`
+    when the flag is on. WebQuestions runs with `--seat grilly2` (the live seat behind `SlotEmitter`).
+- **Fixed before any read** (in `seat_retry.py`):
+  - **sample:** K = 4, temperature 0.7, top-k 40, seeded by the question (crc32 of its lower-cased words). The
+    programs seat's `emit_samples` through `SlotEmitter`, so a sample with a copied literal or an unknown slot is
+    dropped, as the first plan would be.
+  - **feedback:** the question, a newline, then `Refused: <reason> (relations: <the plan's relations>).` The reasons
+    as written:
+
+    | reason | the line says |
+    |---|---|
+    | plan_does_not_cover_question | the plan does not cover the question |
+    | retrieval_exhausted | no fact was found along the plan |
+    | unknown_relation | no held relation answers to the plan's wording |
+    | seed_is_relation | the plan's seed is a word of its relation, not a name |
+    | name_left_over | a name in the question is not in the plan |
+    | answer_type_mismatch | the plan ends on the wrong kind of answer |
+    | any other | the plan was not certified |
+
+  - A try whose plan (relations and seed, normalized) was already disposed of is logged as `repeat` and not walked.
+    The record's `retry`: the mode, the first refusal, each try (index, plan, seed, reason), `answered_by` and the
+    time. When nothing certifies, the first plan's record stands unchanged.
 - **Tests:**
-- **Measured:** <against each acceptance line>
-- **Not verified here:**
-- **Found on the way:**
-- **Questions:**
+  - `tests/reasoning/test_seat_retry_0084.py` (14): off and an unknown value leave the record as before and ask the
+    seat once; a sampled plan is walked by the same gate and the first certified is spoken with its index; a repeat
+    is not walked; the feedback line is the fixed one, after the question; the clarify refusals are not retried;
+    nothing certified leaves the first refusal and plan; a seat that cannot sample proposes nothing. Two mutations
+    (repeats walked; the record not restored) each fail them.
+  - `tests/validation/test_exp_0084_r17.py` (4): the arms share the first walk; an answered or clarify first plan
+    is never retried; the read's counts, new wrongs, gate and kill.
+  - The full suite: 2954 passed, 58 skipped (after moving the bench's three imports to their new homes, which `test_shim_count` caught).
+- **Smoke run** (home card, 6 rows of the split, `--tag _smoke`, scratch log): the bench runs end to end. The seat is
+  S0 (`emitter/cubby450m_v12e_w_step_cont`, the served one; 0082's P is not served). The first plan took 2.3 s (the
+  first question 7.7 s, the load). On the 4 refused rows the tries added 3.8-6.0 s (`sample`) and 2.7-3.1 s
+  (`feedback`) a row; none certified.
+  - Most samples at 0.7 repeated the greedy plan (10 of 16 tries).
+  - The feedback plans bound the feedback line's own words as relations ("plan", "where", "is born"), which the
+    order's Why foresaw (the adapter never saw such a line).
+  - Six rows say nothing about the right and wrong lines. **The time line looks hard to meet, though:** about 2/3
+    of the split is refused and retryable (0081: 402 of 600), and a retried row took 2.3-3.6x the first plan's
+    time here. So the median per question would be a retried row's, at about 2-3x `off`'s, against the gate's
+    1.5x. That would leave the arms between the kill and the gate even with +30 right. Said before the run, so
+    the line is not read after it.
+- **Measured:** not yet. It needs card time.
+- **Not verified here:** every line of the gate.
+- **Questions:** the card time for the three benches (in the inbox).

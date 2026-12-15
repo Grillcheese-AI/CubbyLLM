@@ -33,7 +33,7 @@ from .ask_words import (ABSENT_REPLY, SAY, _AS_OF_PHRASE, _CATEGORY, _GROUP, _IS
 from .ask_claims import (BACKWARD_CUES, FORWARD_CUES, _BEGIN, _CAUSAL_REL, _END, _PRONOUN, _SENT,  # noqa: F401
                          _aliases, _cue, _learned, _mentions, branch_clarify, claim_check, parse_choose, talk_reply)
 from .ask_namesakes import after_walk, also, seed_for
-from . import uncertified as unc
+from . import seat_retry, uncertified as unc
 from ..spatial.scene_ask import scene_ask
 from .ask_memory import AskMemory
 from .ask_recall import AskRecall
@@ -271,6 +271,8 @@ class AskLoop(AskDated, AskProfile, AskRelation, AskMemory, AskRecall):
                         return rec
                 with one_item:
                     lr = learn()
+                if not (sa or ed) and seat_retry.mode() != "off":   # order 0084 (CB_SEAT_RETRY): the seat tries again
+                    rels, seed, plan, learn, lr = seat_retry.in_loop(self, question, item, choose, rec, rels, seed, plan, learn, lr)
 
         def again():                                     # the same walk once more, under the same pin or cue: a snapshot's
             with self._lock, seed_for(self, seed, item, question=question, rels=rels):    # changing value, the source
@@ -292,7 +294,6 @@ class AskLoop(AskDated, AskProfile, AskRelation, AskMemory, AskRecall):
             rec["evidence"] = {f: self.books.citations[normalize(f)] for f in rec["trace"] if normalize(f) in self.books.citations}
         self._keep(rec)
         return rec
-
 
     FAMILY_FETCH_MAX = 40                                # source calls one relation ask may spend
 
