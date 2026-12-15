@@ -1,0 +1,86 @@
+{
+ "order": "0132",
+ "step": "1b",
+ "what": "the warm-up at boot: the first nap's stop on fresh boots, off and on",
+ "date": "2026-12-15",
+ "boots": {
+  "off": 5,
+  "on": 5
+ },
+ "first": "nq:1171",
+ "arms": {
+  "off": {
+   "stop_s": [
+    5.6851,
+    5.9727,
+    6.8223,
+    6.6596,
+    5.8842
+   ],
+   "slower_than_line": 5,
+   "busy": 5,
+   "warmup_s": [
+    null,
+    null,
+    null,
+    null,
+    null
+   ],
+   "boot_s": [
+    35.9,
+    36.9,
+    36.0,
+    38.8,
+    36.3
+   ]
+  },
+  "on": {
+   "stop_s": [
+    0.0545,
+    0.0517,
+    0.0646,
+    0.0278,
+    0.0546
+   ],
+   "slower_than_line": 0,
+   "busy": 5,
+   "warmup_s": [
+    8.353,
+    7.614,
+    8.111,
+    7.397,
+    7.421
+   ],
+   "boot_s": [
+    45.6,
+    45.0,
+    47.4,
+    43.6,
+    43.8
+   ]
+  }
+ },
+ "verdict_or_cert_differs": 0,
+ "after_boot": {
+  "rng_after_boot": {
+   "off": [
+    "[67280421310721, 0]"
+   ],
+   "on": [
+    "[67280421310721, 0]"
+   ]
+  },
+  "files_after_boot": {
+   "off": [
+    "[]"
+   ],
+   "on": [
+    "[]"
+   ]
+  }
+ },
+ "left_behind": false,
+ "void": false,
+ "kill": false,
+ "line": true
+}

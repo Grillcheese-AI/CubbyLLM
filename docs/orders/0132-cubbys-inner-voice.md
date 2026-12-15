@@ -1,5 +1,5 @@
 # 0132 — Cubby's inner voice: practice in its downtime, and thinking out loud in a turn
-status: approved (Nick, 2026-12-10: "cubby should have an internal dialogue and learn in its downtimes"; "Both" for the inner voice; "Memory, facts and skills, plus the card" for what it may learn); three steps; taker: steps 1 and 2 Code A after 0130's step 1, step 3 Code B after 0120, unless Nick moves them; step 1: done (Cowork's review, 2026-12-15: met on grilly2's shared prefill, 0 verdicts differ); step 1b: in progress (Code A, 2026-12-15: the warm-up at boot, Cowork's ruling; its line written below before any run, on Nick's go for the card); step 2: blocked (Code A, 2026-12-11: built and tested; its line, about 2.5 hours of card with the hippocampus mounted, waits for Nick's word, Report finding 1)
+status: approved (Nick, 2026-12-10: "cubby should have an internal dialogue and learn in its downtimes"; "Both" for the inner voice; "Memory, facts and skills, plus the card" for what it may learn); three steps; taker: steps 1 and 2 Code A after 0130's step 1, step 3 Code B after 0120, unless Nick moves them; step 1: done (Cowork's review, 2026-12-15: met on grilly2's shared prefill, 0 verdicts differ); step 1b: review (Code A, 2026-12-15: the line is met: on 5 fresh boots with CB_NAP_WARMUP=1 the first nap stopped in 0.028-0.065 s, against 5.7-6.8 s on the 5 boots without it; 0 verdicts differ, nothing left behind; see the Report); step 2: blocked (Code A, 2026-12-11: built and tested; its line, about 2.5 hours of card with the hippocampus mounted, waits for Nick's word, Report finding 1)
 written: 2026-12-10 by Cowork · approved: 2026-12-10 by Nick · hypothesis: H-A22 (new, step 2) · follows: 0049 (self-improvement), 0053 (the fast learner), 0120 (think mode), 0126 (form keys), 0127 (salience), sleep.py (the night)
 
 ## Why
@@ -372,4 +372,37 @@ step 2's needs a flag the served preset leaves off (finding 1).
   - **Kill:** any verdict or certificate differs, or the warm-up leaves anything behind (a record, a memory, or the
     sampler's random stream moved).
   - Card time: Nick's "yes" of 2026-12-15, after 0130's harness line.
+
+### Report: step 1b, the warm-up at boot (Code A, 2026-12-15)
+- **Built** (`4cd8f67`). Behind `CB_NAP_WARMUP=1`, read only when naps are on; off, the mount never calls it.
+  - `cubbyllm/reasoning/nap_warmup.py`: one decode on the programs seat with practice's K = 32 rows and 4 tokens,
+    called by `cubby_serve/naps_mount.mount` before the napper starts.
+  - It leaves nothing behind. grilly2's sampler stream is set back (`ops.grilly_seats.rng_kept`, through the
+    native generator's state pair, as grilly2's own checkpoint does), the trunk's step counts are set back, and
+    nothing is written.
+  - Tests: `tests/reasoning/test_nap_warmup_0132.py` (6) and the runner's read,
+    `tests/validation/test_naps_warmup_0132.py` (4).
+- **The line, as fixed before the run:** `validation/naps_warmup_0132.py`, 10 fresh boots, one process each,
+  alternating off and on, through the naps mount, under the card's lock. Run 13:48-14:02 on grilly2's
+  shared-prefill branch. Log: `validation/logs/naps_warmup_0132_2026-12-15.json`.
+
+| | first nap's stop (touch to its end) | slower than 0.200 s | boot | warm-up |
+|---|---|---|---|---|
+| off (control) | 5.685, 5.973, 6.822, 6.660, 5.884 s | 5 of 5 | 35.9-38.8 s | — |
+| on | 0.055, 0.052, 0.065, 0.028, 0.055 s | 0 of 5 | 43.6-47.4 s | 7.4-8.4 s |
+
+- **Met:** on all 5 boots with the flag on, the first nap stopped within step 1's 200 ms. The control is valid:
+  5 of 5 off boots stopped slower.
+- **Not killed:**
+  - 0 verdicts or certified parts differ between the arms, across nq:1171's nap turn and set A's first 5 questions
+    on every boot.
+  - After the boot, the sampler state is the same on all 10 boots (both arms), and the scratch history folder is
+    empty on all 10.
+- **What it costs:** 7.4-8.4 s more at boot. Each nap was busy when its turn came, 10 of 10.
+- **What the slow stop was, as far as this shows:** step 1's two slow stops were the only chunk starts whose
+  first question never reached the trunk, and the trunk loads its model lazily on first use. So the first nap was
+  most likely paying the trunk's first load, plus the first sampled batch decode, while the turn waited. The warm-up
+  pays both at boot. This run does not separate the two costs.
+- **Not done here:** turning `CB_NAP_WARMUP` on where Cubby is served is Nick's call. It does nothing unless
+  `CB_NAPS=1`.
 
