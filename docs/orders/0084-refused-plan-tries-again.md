@@ -1,5 +1,5 @@
 # 0084 - A refused plan gets more tries: the gate picks among the seat's samples, or tells it why
-status: open (Code A, after 0082's report and once 0083's `_ask` change is on master)
+status: in progress (Code A, 2026-12-15: 0082 and 0083 done; built on master, the benches wait for card time)
 written: 2026-11-25 by Cowork, after Seed-Prover (arXiv 2507.23726) · approved: 2026-11-25 by Nick ("yes") · hypothesis: H-E15 (the emitter never copies a name or a number)
 
 ## Why
