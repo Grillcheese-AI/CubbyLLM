@@ -1,0 +1,24 @@
+{
+ "store_events": 4592,
+ "sample": 200,
+ "seed": 0,
+ "time_precision": {
+  "day": 200
+ },
+ "place_precision": {
+  "city": 149,
+  "country": 41,
+  "region": 7,
+  "unknown": 3
+ },
+ "failed": {},
+ "guessed": 0,
+ "raw": {
+  "found": 200,
+  "precision_agrees": 199,
+  "disagree": [
+   "gdelt:1329404782"
+  ]
+ },
+ "line": "met"
+}

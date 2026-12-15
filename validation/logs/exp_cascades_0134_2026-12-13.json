@@ -1,0 +1,659 @@
+{
+ "store": {
+  "events": 4592,
+  "history": 19101755,
+  "worlds": {
+   "reality:news-events:2025": 31,
+   "reality:news-events:2026": 4561
+  }
+ },
+ "cutoff": "2024-01-01",
+ "span": [
+  "2024-01",
+  "2025-12"
+ ],
+ "first_day": "2015-02-18",
+ "caps": {
+  "history": 500,
+  "firings_a_month": 50
+ },
+ "learned_by_b_kind": {
+  "cameo:01": 926,
+  "cameo:02": 932,
+  "cameo:03": 824,
+  "cameo:04": 734,
+  "cameo:05": 916,
+  "cameo:06": 748,
+  "cameo:07": 812,
+  "cameo:08": 1020,
+  "cameo:09": 860,
+  "cameo:10": 956,
+  "cameo:11": 1003,
+  "cameo:12": 963,
+  "cameo:13": 882,
+  "cameo:14": 843,
+  "cameo:15": 692,
+  "cameo:16": 922,
+  "cameo:17": 832,
+  "cameo:18": 730,
+  "cameo:19": 896,
+  "cameo:20": 230
+ },
+ "fired": 2553983,
+ "scored": 1484450,
+ "frame_happenings": 16404890,
+ "learned": 16721,
+ "seed_rules": 0,
+ "pooled_learned": {
+  "per_b_kind": {
+   "cameo:01": {
+    "n": 67957,
+    "hits": 40309,
+    "p_mean": 0.696666638356379,
+    "b_mean": 0.5424408965289639,
+    "bs": 0.21619279478918488,
+    "bs_base": 0.21349615851089634,
+    "skill": -0.012630842152370203
+   },
+   "cameo:02": {
+    "n": 70921,
+    "hits": 36108,
+    "p_mean": 0.619332162514713,
+    "b_mean": 0.47212239066901485,
+    "bs": 0.20617333564794485,
+    "bs_base": 0.19736492371156691,
+    "skill": -0.044630077983110805
+   },
+   "cameo:03": {
+    "n": 68361,
+    "hits": 32487,
+    "p_mean": 0.601889711428446,
+    "b_mean": 0.4578565754203625,
+    "bs": 0.2113211844909209,
+    "bs_base": 0.19756614179790385,
+    "skill": -0.069622469558005
+   },
+   "cameo:04": {
+    "n": 57383,
+    "hits": 34089,
+    "p_mean": 0.6991457497067678,
+    "b_mean": 0.5453440477883721,
+    "bs": 0.2157660760402624,
+    "bs_base": 0.21312548700807193,
+    "skill": -0.012389832249816601
+   },
+   "cameo:05": {
+    "n": 69767,
+    "hits": 35790,
+    "p_mean": 0.6102111812969111,
+    "b_mean": 0.4614831864541139,
+    "bs": 0.21690235948939965,
+    "bs_base": 0.21166907566986873,
+    "skill": -0.02472389413979892
+   },
+   "cameo:06": {
+    "n": 68340,
+    "hits": 26383,
+    "p_mean": 0.48896046182005026,
+    "b_mean": 0.34799652034983336,
+    "bs": 0.18567181429547125,
+    "bs_base": 0.18006390199576583,
+    "skill": -0.03114401186217375
+   },
+   "cameo:07": {
+    "n": 71871,
+    "hits": 35559,
+    "p_mean": 0.5839199789189323,
+    "b_mean": 0.4371678356667797,
+    "bs": 0.18929018680447657,
+    "bs_base": 0.1880582369035409,
+    "skill": -0.006550895729005246
+   },
+   "cameo:08": {
+    "n": 84458,
+    "hits": 38975,
+    "p_mean": 0.5790010843387533,
+    "b_mean": 0.4369793564749623,
+    "bs": 0.20334508268487997,
+    "bs_base": 0.19415601843011876,
+    "skill": -0.0473282483286428
+   },
+   "cameo:09": {
+    "n": 73531,
+    "hits": 24941,
+    "p_mean": 0.46987263470859647,
+    "b_mean": 0.33613810072522576,
+    "bs": 0.19654022750330696,
+    "bs_base": 0.18172162861525784,
+    "skill": -0.08154559807200035
+   },
+   "cameo:10": {
+    "n": 87584,
+    "hits": 31106,
+    "p_mean": 0.46623585981263443,
+    "b_mean": 0.32713300674201184,
+    "bs": 0.17507318291950655,
+    "bs_base": 0.17013969184270442,
+    "skill": -0.02899670866550763
+   },
+   "cameo:11": {
+    "n": 75050,
+    "hits": 38960,
+    "p_mean": 0.6342235169395896,
+    "b_mean": 0.48209504247963353,
+    "bs": 0.20742872511385266,
+    "bs_base": 0.1990505064697163,
+    "skill": -0.04209091849465363
+   },
+   "cameo:12": {
+    "n": 79133,
+    "hits": 34715,
+    "p_mean": 0.5385530735530827,
+    "b_mean": 0.39723916234995676,
+    "bs": 0.18955903427606943,
+    "bs_base": 0.18530257801840663,
+    "skill": -0.022970302427416822
+   },
+   "cameo:13": {
+    "n": 86624,
+    "hits": 35759,
+    "p_mean": 0.48137529955971703,
+    "b_mean": 0.33592874047605115,
+    "bs": 0.18080345772345932,
+    "bs_base": 0.18730067355754224,
+    "skill": 0.03468869444341238
+   },
+   "cameo:14": {
+    "n": 78086,
+    "hits": 22812,
+    "p_mean": 0.446193837380937,
+    "b_mean": 0.3172048420754355,
+    "bs": 0.18606520731470486,
+    "bs_base": 0.16216644371760555,
+    "skill": -0.14737181780169206
+   },
+   "cameo:15": {
+    "n": 81145,
+    "hits": 29289,
+    "p_mean": 0.43922839940248865,
+    "b_mean": 0.31962493046808976,
+    "bs": 0.1652787012822395,
+    "bs_base": 0.16125825443538866,
+    "skill": -0.024931727438868734
+   },
+   "cameo:16": {
+    "n": 84228,
+    "hits": 28640,
+    "p_mean": 0.45422454355609015,
+    "b_mean": 0.3148429096961686,
+    "bs": 0.18197325462288877,
+    "bs_base": 0.173202423874212,
+    "skill": -0.05063919171850939
+   },
+   "cameo:17": {
+    "n": 63021,
+    "hits": 29690,
+    "p_mean": 0.5997221672678629,
+    "b_mean": 0.45450213043600424,
+    "bs": 0.21773999373713177,
+    "bs_base": 0.20271404711088467,
+    "skill": -0.07412385495923668
+   },
+   "cameo:18": {
+    "n": 72563,
+    "hits": 29731,
+    "p_mean": 0.48808979321733564,
+    "b_mean": 0.34162998990926524,
+    "bs": 0.18030968414355814,
+    "bs_base": 0.18645075894037016,
+    "skill": 0.032936711181615785
+   },
+   "cameo:19": {
+    "n": 77345,
+    "hits": 43139,
+    "p_mean": 0.6520740471460534,
+    "b_mean": 0.5068448929879997,
+    "bs": 0.18386897645699432,
+    "bs_base": 0.17916115775061242,
+    "skill": -0.02627700538157418
+   },
+   "cameo:20": {
+    "n": 67082,
+    "hits": 22337,
+    "p_mean": 0.3069252137401017,
+    "b_mean": 0.1956726061179376,
+    "bs": 0.160174344913457,
+    "bs_base": 0.18729702722969388,
+    "skill": 0.14481106677136235
+   }
+  },
+  "overall": {
+   "n": 1484450,
+   "hits": 650819,
+   "p_mean": 0.5386944508388501,
+   "b_mean": 0.3976637030159716,
+   "bs": 0.19252690423529756,
+   "bs_base": 0.18753215191416955,
+   "skill": -0.026634111911721714
+  },
+  "b_kinds_counted": [
+   "cameo:01",
+   "cameo:02",
+   "cameo:03",
+   "cameo:04",
+   "cameo:05",
+   "cameo:06",
+   "cameo:07",
+   "cameo:08",
+   "cameo:09",
+   "cameo:10",
+   "cameo:11",
+   "cameo:12",
+   "cameo:13",
+   "cameo:14",
+   "cameo:15",
+   "cameo:16",
+   "cameo:17",
+   "cameo:18",
+   "cameo:19",
+   "cameo:20"
+  ],
+  "b_kinds_passing": [
+   "cameo:20"
+  ],
+  "verdict": "kill (pooled Brier skill <= 0)"
+ },
+ "monthly_firings": {
+  "2024-01": 76044,
+  "2024-02": 81676,
+  "2024-03": 84421,
+  "2024-04": 79333,
+  "2024-05": 77578,
+  "2024-06": 66019,
+  "2024-07": 63088,
+  "2024-08": 57047,
+  "2024-09": 66982,
+  "2024-10": 61522,
+  "2024-11": 59931,
+  "2024-12": 58423,
+  "2025-01": 61041,
+  "2025-02": 60334,
+  "2025-03": 62569,
+  "2025-04": 61598,
+  "2025-05": 52787,
+  "2025-06": 29432,
+  "2025-07": 51685,
+  "2025-08": 57849,
+  "2025-09": 61876,
+  "2025-10": 65201,
+  "2025-11": 50416,
+  "2025-12": 37598
+ },
+ "wall_s": 9207.3,
+ "verdict": "kill (pooled Brier skill <= 0)",
+ "acting": [],
+ "learned_acting_alone": 2183,
+ "learned_acting_alone_top": [
+  {
+   "id": "learned:cameo:09@BO->cameo:17:30d:500km",
+   "text": "cameo:09 in BO -> cameo:17 (same country) within 30 days, 500 km [harm, people in BO; learned]",
+   "record": {
+    "z": 3.62,
+    "sampled": 200,
+    "fired": 32,
+    "n": 32,
+    "hits": 32,
+    "p_mean": 0.9912458414849141,
+    "b_mean": 0.927001658508559,
+    "bs": 7.681810484921336e-05,
+    "bs_base": 0.005338214081583573,
+    "skill": 0.9856097744160861,
+    "acts": true,
+    "acts_alone": true
+   }
+  },
+  {
+   "id": "learned:cameo:13@RW->cameo:12:30d:500km",
+   "text": "cameo:13 in RW -> cameo:12 (same country) within 30 days, 500 km [harm, people in RW; learned]",
+   "record": {
+    "z": 5.51,
+    "sampled": 178,
+    "fired": 80,
+    "n": 80,
+    "hits": 80,
+    "p_mean": 0.9650389782024575,
+    "b_mean": 0.8180668558607932,
+    "bs": 0.0012413626526192483,
+    "bs_base": 0.03325906010261622,
+    "skill": 0.9626759550994768,
+    "acts": true,
+    "acts_alone": true
+   }
+  },
+  {
+   "id": "learned:cameo:15@GZ->cameo:01:30d:100km",
+   "text": "cameo:15 in GZ -> cameo:01 (same country) within 30 days, 100 km [good, people in GZ; learned]",
+   "record": {
+    "z": 4.02,
+    "sampled": 41,
+    "fired": 20,
+    "n": 20,
+    "hits": 20,
+    "p_mean": 0.946064618843598,
+    "b_mean": 0.749876062016442,
+    "bs": 0.0029736515913745903,
+    "bs_base": 0.064012060330884,
+    "skill": 0.9535454479046055,
+    "acts": true,
+    "acts_alone": true
+   }
+  },
+  {
+   "id": "learned:cameo:10@GZ->cameo:13:30d:100km",
+   "text": "cameo:10 in GZ -> cameo:13 (same country) within 30 days, 100 km [harm, people in GZ; learned]",
+   "record": {
+    "z": 8.41,
+    "sampled": 66,
+    "fired": 101,
+    "n": 101,
+    "hits": 101,
+    "p_mean": 0.8980136134578496,
+    "b_mean": 0.5269995441760752,
+    "bs": 0.011531436474147762,
+    "bs_base": 0.23060914606372912,
+    "skill": 0.9499957539803688,
+    "acts": true,
+    "acts_alone": true
+   }
+  },
+  {
+   "id": "learned:cameo:14@GZ->cameo:11:30d:100km",
+   "text": "cameo:14 in GZ -> cameo:11 (same country) within 30 days, 100 km [harm, people in GZ; learned]",
+   "record": {
+    "z": 5.71,
+    "sampled": 165,
+    "fired": 50,
+    "n": 50,
+    "hits": 50,
+    "p_mean": 0.9308168612795051,
+    "b_mean": 0.7512927462522481,
+    "bs": 0.004823992933914031,
+    "bs_base": 0.062060852101152364,
+    "skill": 0.9222699532701959,
+    "acts": true,
+    "acts_alone": true
+   }
+  },
+  {
+   "id": "learned:cameo:16@GZ->cameo:02:30d:100km",
+   "text": "cameo:16 in GZ -> cameo:02 (same country) within 30 days, 100 km [good, people in GZ; learned]",
+   "record": {
+    "z": 4.19,
+    "sampled": 92,
+    "fired": 88,
+    "n": 88,
+    "hits": 88,
+    "p_mean": 0.9131969267781259,
+    "b_mean": 0.7325975848720166,
+    "bs": 0.007897863113910468,
+    "bs_base": 0.0722756358904205,
+    "skill": 0.890725788620045,
+    "acts": true,
+    "acts_alone": true
+   }
+  },
+  {
+   "id": "learned:cameo:05@SI->cameo:04:30d:100km",
+   "text": "cameo:05 in SI -> cameo:04 (same country) within 30 days, 100 km [good, people in SI; learned]",
+   "record": {
+    "z": 3.56,
+    "sampled": 200,
+    "fired": 34,
+    "n": 34,
+    "hits": 34,
+    "p_mean": 0.9544159331386703,
+    "b_mean": 0.8699044430161204,
+    "bs": 0.002080377539809537,
+    "bs_base": 0.016930209780665284,
+    "skill": 0.8771203920824786,
+    "acts": true,
+    "acts_alone": true
+   }
+  },
+  {
+   "id": "learned:cameo:17@GZ->cameo:04:30d:100km",
+   "text": "cameo:17 in GZ -> cameo:04 (same country) within 30 days, 100 km [good, people in GZ; learned]",
+   "record": {
+    "z": 4.53,
+    "sampled": 200,
+    "fired": 185,
+    "n": 185,
+    "hits": 185,
+    "p_mean": 0.9316957599397655,
+    "b_mean": 0.8046389323886646,
+    "bs": 0.004786388886454691,
+    "bs_base": 0.03855211708593191,
+    "skill": 0.8758462764629521,
+    "acts": true,
+    "acts_alone": true
+   }
+  },
+  {
+   "id": "learned:cameo:18@GZ->cameo:13:30d:anykm",
+   "text": "cameo:18 in GZ -> cameo:13 (same country) within 30 days, anywhere [harm, people in GZ; learned]",
+   "record": {
+    "z": 10.45,
+    "sampled": 200,
+    "fired": 200,
+    "n": 200,
+    "hits": 199,
+    "p_mean": 0.8460188160876114,
+    "b_mean": 0.5343830598256575,
+    "bs": 0.028752410918869833,
+    "bs_base": 0.22142930802715077,
+    "skill": 0.8701508342547666,
+    "acts": true,
+    "acts_alone": true
+   }
+  },
+  {
+   "id": "learned:cameo:14@WE->cameo:04:7d:500km",
+   "text": "cameo:14 in WE -> cameo:04 (same country) within 7 days, 500 km [good, people in WE; learned]",
+   "record": {
+    "z": 4.14,
+    "sampled": 200,
+    "fired": 47,
+    "n": 47,
+    "hits": 47,
+    "p_mean": 0.9381356403059739,
+    "b_mean": 0.8324113430862073,
+    "bs": 0.0038304588001772206,
+    "bs_base": 0.028086936200197723,
+    "skill": 0.8636213372339894,
+    "acts": true,
+    "acts_alone": true
+   }
+  },
+  {
+   "id": "learned:cameo:02@GZ->cameo:04:30d:100km",
+   "text": "cameo:02 in GZ -> cameo:04 (same country) within 30 days, 100 km [good, people in GZ; learned]",
+   "record": {
+    "z": 5.66,
+    "sampled": 200,
+    "fired": 346,
+    "n": 346,
+    "hits": 345,
+    "p_mean": 0.9418623068489939,
+    "b_mean": 0.7962549801400053,
+    "bs": 0.006146168155026304,
+    "bs_base": 0.043740813673304235,
+    "skill": 0.8594866524218909,
+    "acts": true,
+    "acts_alone": true
+   }
+  },
+  {
+   "id": "learned:cameo:13@GZ->cameo:01:7d:100km",
+   "text": "cameo:13 in GZ -> cameo:01 (same country) within 7 days, 100 km [good, people in GZ; learned]",
+   "record": {
+    "z": 11.06,
+    "sampled": 169,
+    "fired": 202,
+    "n": 202,
+    "hits": 198,
+    "p_mean": 0.8536523353280336,
+    "b_mean": 0.515146308022295,
+    "bs": 0.037578460455250436,
+    "bs_base": 0.24166055018178784,
+    "skill": 0.8444989865868374,
+    "acts": true,
+    "acts_alone": true
+   }
+  },
+  {
+   "id": "learned:cameo:15@WE->cameo:17:7d:100km",
+   "text": "cameo:15 in WE -> cameo:17 (same country) within 7 days, 100 km [harm, people in WE; learned]",
+   "record": {
+    "z": 4.32,
+    "sampled": 113,
+    "fired": 30,
+    "n": 30,
+    "hits": 30,
+    "p_mean": 0.8742595880273486,
+    "b_mean": 0.6816809312624944,
+    "bs": 0.01586480245291716,
+    "bs_base": 0.10140369222037597,
+    "skill": 0.8435480789157173,
+    "acts": true,
+    "acts_alone": true
+   }
+  },
+  {
+   "id": "learned:cameo:13@GZ->cameo:19:7d:100km",
+   "text": "cameo:13 in GZ -> cameo:19 (same country) within 7 days, 100 km [harm, people in GZ; learned]",
+   "record": {
+    "z": 7.38,
+    "sampled": 169,
+    "fired": 202,
+    "n": 202,
+    "hits": 200,
+    "p_mean": 0.903332792192898,
+    "b_mean": 0.6681942018749245,
+    "bs": 0.018348927988480992,
+    "bs_base": 0.1166073571221832,
+    "skill": 0.8426434794396835,
+    "acts": true,
+    "acts_alone": true
+   }
+  },
+  {
+   "id": "learned:cameo:08@GZ->cameo:12:30d:100km",
+   "text": "cameo:08 in GZ -> cameo:12 (same country) within 30 days, 100 km [harm, people in GZ; learned]",
+   "record": {
+    "z": 9.1,
+    "sampled": 200,
+    "fired": 323,
+    "n": 323,
+    "hits": 318,
+    "p_mean": 0.8770719600052409,
+    "b_mean": 0.6005004869671527,
+    "bs": 0.028839589611972347,
+    "bs_base": 0.1682138448556956,
+    "skill": 0.8285540073308904,
+    "acts": true,
+    "acts_alone": true
+   }
+  },
+  {
+   "id": "learned:cameo:13@GZ->cameo:13:30d:100km",
+   "text": "cameo:13 in GZ -> cameo:13 (same country) within 30 days, 100 km [harm, people in GZ; learned]",
+   "record": {
+    "z": 11.78,
+    "sampled": 169,
+    "fired": 202,
+    "n": 202,
+    "hits": 197,
+    "p_mean": 0.8367726523086928,
+    "b_mean": 0.4860066366005967,
+    "bs": 0.04714323745739097,
+    "bs_base": 0.27382860570243817,
+    "skill": 0.8278366961097549,
+    "acts": true,
+    "acts_alone": true
+   }
+  },
+  {
+   "id": "learned:cameo:06@UP->cameo:15:30d:500km",
+   "text": "cameo:06 in UP -> cameo:15 (same country) within 30 days, 500 km [harm, people in UP; learned]",
+   "record": {
+    "z": 4.13,
+    "sampled": 200,
+    "fired": 1063,
+    "n": 941,
+    "hits": 940,
+    "p_mean": 0.9533270444726007,
+    "b_mean": 0.8687955825097303,
+    "bs": 0.0031751365618965305,
+    "bs_base": 0.018125293873293796,
+    "skill": 0.8248228920263276,
+    "acts": true,
+    "acts_alone": true
+   }
+  },
+  {
+   "id": "learned:cameo:15@WE->cameo:10:30d:100km",
+   "text": "cameo:15 in WE -> cameo:10 (same country) within 30 days, 100 km [harm, people in WE; learned]",
+   "record": {
+    "z": 4.3,
+    "sampled": 113,
+    "fired": 30,
+    "n": 30,
+    "hits": 30,
+    "p_mean": 0.8738565810522604,
+    "b_mean": 0.7046327282501291,
+    "bs": 0.015972684031732846,
+    "bs_base": 0.08743573403455565,
+    "skill": 0.8173208676280999,
+    "acts": true,
+    "acts_alone": true
+   }
+  },
+  {
+   "id": "learned:cameo:14@GZ->cameo:01:30d:100km",
+   "text": "cameo:14 in GZ -> cameo:01 (same country) within 30 days, 100 km [good, people in GZ; learned]",
+   "record": {
+    "z": 4.56,
+    "sampled": 165,
+    "fired": 50,
+    "n": 50,
+    "hits": 50,
+    "p_mean": 0.905423729959165,
+    "b_mean": 0.7794983182896656,
+    "bs": 0.009017273236589247,
+    "bs_base": 0.0492377062243919,
+    "skill": 0.816862442870619,
+    "acts": true,
+    "acts_alone": true
+   }
+  },
+  {
+   "id": "learned:cameo:16@GZ->cameo:18:30d:100km",
+   "text": "cameo:16 in GZ -> cameo:18 (same country) within 30 days, 100 km [harm, people in GZ; learned]",
+   "record": {
+    "z": 6.27,
+    "sampled": 92,
+    "fired": 88,
+    "n": 88,
+    "hits": 88,
+    "p_mean": 0.7820437400081695,
+    "b_mean": 0.5054369728643153,
+    "bs": 0.04977364308727399,
+    "bs_base": 0.24861411954265697,
+    "skill": 0.799795590134478,
+    "acts": true,
+    "acts_alone": true
+   }
+  }
+ ],
+ "links_shown": []
+}

@@ -1,0 +1,97 @@
+{
+ "source": "the gate run's links.jsonl (per-link records); Brier scores pooled count-weighted, as record.pooled does",
+ "pre_registered": "Cowork, 2026-12-12 22:10, before the read; reported beside the gate, not lined",
+ "split_by_base_rate_in_window": {
+  "b_mean < 0.5": {
+   "links": 14009,
+   "fired": 1295878,
+   "scored": 969629,
+   "followed": 0.282,
+   "p_mean": 0.403,
+   "b_mean": 0.256,
+   "skill": -0.0551
+  },
+  "b_mean >= 0.5": {
+   "links": 2494,
+   "fired": 1258105,
+   "scored": 514821,
+   "followed": 0.732,
+   "p_mean": 0.794,
+   "b_mean": 0.664,
+   "skill": 0.0254
+  },
+  "no scored firing": {
+   "links": 218,
+   "fired": 0,
+   "scored": 0
+  }
+ },
+ "split_by_learned_base_rate": {
+  "base < 0.5": {
+   "links": 14010,
+   "fired": 1366117,
+   "scored": 998187,
+   "followed": 0.301,
+   "p_mean": 0.413,
+   "b_mean": 0.264,
+   "skill": -0.0333
+  },
+  "base >= 0.5": {
+   "links": 2493,
+   "fired": 1187866,
+   "scored": 486263,
+   "followed": 0.72,
+   "p_mean": 0.797,
+   "b_mean": 0.671,
+   "skill": -0.013
+  },
+  "no scored firing": {
+   "links": 218,
+   "fired": 0,
+   "scored": 0
+  }
+ },
+ "split_by_b_quadclass": {
+  "material conflict (14-20)": {
+   "links": 5089,
+   "fired": 1058027,
+   "scored": 523470,
+   "followed": 0.393,
+   "p_mean": 0.483,
+   "b_mean": 0.35,
+   "skill": -0.0212
+  },
+  "material cooperation (05-08)": {
+   "links": 3452,
+   "fired": 465264,
+   "scored": 294436,
+   "followed": 0.464,
+   "p_mean": 0.567,
+   "b_mean": 0.422,
+   "skill": -0.0283
+  },
+  "no scored firing": {
+   "links": 218,
+   "fired": 0,
+   "scored": 0
+  },
+  "verbal conflict (09-13)": {
+   "links": 4601,
+   "fired": 620195,
+   "scored": 401922,
+   "followed": 0.412,
+   "p_mean": 0.516,
+   "b_mean": 0.373,
+   "skill": -0.026
+  },
+  "verbal cooperation (01-04)": {
+   "links": 3361,
+   "fired": 410497,
+   "scored": 264622,
+   "followed": 0.54,
+   "p_mean": 0.652,
+   "b_mean": 0.502,
+   "skill": -0.035
+  }
+ }
+}

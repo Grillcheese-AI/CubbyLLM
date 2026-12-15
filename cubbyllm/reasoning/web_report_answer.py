@@ -17,6 +17,7 @@ Wired: WIRED (``AskLoop._ask``, the flag on).
 from __future__ import annotations
 
 import datetime
+import os
 import re
 import time
 
@@ -137,6 +138,9 @@ def record(loop, question: str, how: dict, t0: float, today: datetime.date | Non
     ws, today = loop.web, today or datetime.date.today()
     calls0 = dict(ws.calls)
     got = W.read(question, _search(ws), ws._page, recent=bool(how.get("recent")))
+    if os.environ.get("CB_CASCADE") == "1":                  # order 0134: the kept claims with a kind, as events
+        from cubbyllm.cascades.hooks import web_read
+        got["cascade_events"] = web_read(got)
     lang = "fr" if guess_lang(question) == "fr" else "en"
     reply, made = say(loop, question, got, today, lang)
     got["calls"] = {k: ws.calls.get(k, 0) - calls0.get(k, 0) for k in ("search", "page")}
