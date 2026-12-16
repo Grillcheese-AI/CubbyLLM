@@ -171,6 +171,17 @@ and the gate is read; it does not wait for step 2.
     reports of each, the pages GDELT's rows name (the URL is in GDELT's file the row's report stamp names), read
     through 0093's reader and its two-site rule. A page that is gone is counted, never guessed. Before reading at
     scale, the page count and the size go in the inbox; past 50,000 pages or 1 GB, Nick's yes first.
+    - **Through GDELT's mentions** (Nick, 2026-12-16, on GDELT 2.0's codebook: "perfect that will help a lot";
+      Cowork, 06:03): the reports of a B event are its web mentions published before 2026, two from different sites
+      (seed 0), in place of the export row's one URL; the export-row read joins the pool. Read first, as ruled.
+    - **Coverage, widened** (Nick, 2026-12-16: "3 I approve / in fact I approve all", on Code C's three proposals;
+      written before any page they add is read; the reading as first ruled is reported beside): (a) every episode of
+      a link, not up to 20 (root 19's 169 links: 8,555 episodes, not 3,192); (b) an event's mentions over the 24
+      hours after its first report (96 mentions files from its report stamp, none from 2026 on), not only its first
+      15-minute file; if the files needed pass the space Nick allows for 0134 (20% of the data disk's free space),
+      the window is the most whole hours that fit, fixed before any is read; (c) of each B happening's sites (one
+      mention a site, its most confident, the export row's URL among them), in an order drawn with seed 0, pages are
+      fetched until 2 load: up to 2 reports read from different sites, each gone page still counted with its reason.
 12. **Each link gets a count,** told as reported: of the M reports read, N name A's kind as B's cause, K name
     another cause, and the rest name none, with their sites and dates. The store never holds "A caused B" as a
     fact; it holds that a site stated it.
