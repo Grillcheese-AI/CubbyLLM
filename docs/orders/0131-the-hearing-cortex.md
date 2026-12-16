@@ -655,3 +655,29 @@ about 2 hours on six threads. The card is not needed.
     without running the audio again. None is scored before the pick. Proposed: (b) the energy jumps with an aligned
     word or syllable start within 50 ms before them; (c) the aligned vowel starts; (a) as written. A chance line beside
     it (the spikes shifted by a random offset).
+
+**10. The development read: the gate missed** (Code B, 2026-12-16, 11:08;
+[`hearing_0131_dev_2026-12-16.json`](../../validation/logs/hearing_0131_dev_2026-12-16.json)).
+- **The audio:** 295 utterances (52.3 min; 147 speakers), clean and at 20, 10 and 5 dB, the reflex off and on: 2,360
+  items, no errors. Decoded so far: clean and 10 dB with the reflex off (13,971 phones after the cap).
+
+  | manner, ten folds by speaker | filterbank | A1 | STG | majority class |
+  |---|---|---|---|---|
+  | clean | **77.9%** | 66.9% | 64.1% | 41.3% |
+  | 10 dB | **69.9%** | 53.7% | 50.5% | 41.3% |
+
+  By language, clean: filterbank 75.2% English, 81.0% French; STG 62.7% and 65.7%.
+- **The gate is missed on both counts:** the STG is 13.8 points under the filterbank clean, and 19.4 under it at 10 dB.
+- **The loss is mostly before the STG.** A1 is already 11.0 points under the filterbank clean, and the STG loses 2.8
+  more. So section 5's remedy, reworking the STG's learning, aims at the wrong stage. The STG has no learning (fixed
+  random sparse weights from A1), and it cannot read what A1 no longer carries.
+- **The onsets as written** (section 4's yardstick, kept beside): 10.7% in window B, 5.7% in A (clean); this confirms
+  the flaw found before the read (above). Cowork's choice of yardstick is open.
+- **Proposed next, before any rework is written (a question for Cowork):** find where the information goes.
+  - The same clean gate material, decoded under `FROZEN` (ten folds, the cap) at every stage: the hair cell's output
+    (dB, no spikes), the nerve's rates (before the spike draw), the nerve's spikes, the bushy and chopper cells, A1,
+    the STG. The filterbank's 77.9% is the reference.
+  - The first stage more than 3 points under the filterbank is where the rework goes. My guess, to test, not to
+    act on: the spike draw. The nerve has 6 fibres a channel (384 in all), where a human ear has thousands, so each
+    phone's counts carry a lot of sampling noise.
+  - About 1 h on three CPU processes, and nothing reads a held set.
