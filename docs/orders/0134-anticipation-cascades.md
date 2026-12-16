@@ -156,7 +156,13 @@ written before any of its data is read, for Cowork to review first).
    - **GDELT 1.0's history, 1979 to 2015** (the same CAMEO coding; open): its file list and size measured and written
      to the inbox before it is fetched (Nick's line for 0134: 20% of the data disk's free space). Its coverage grows
      many times over those years: every era is read against its own base rates and burst baseline, and its volume
-     by month goes beside.
+     by month goes beside. Measured 2026-12-16 (GDELT's file list): 798 files from 1979 to 2015-02-17, 13.27 GB
+     zipped (14 MB for 1979, 3.3 GB for 2014).
+     - *The report time (open, Cowork rules before any row is read):* GDELT 1.0's codebook (v1.03, 2013-08-25) says
+       rows before April 1, 2013 have 57 fields, no URL, and a DATEADDED that is "the date the event was added to
+       the database", so the backfile's rows carry their processing date, not when they were reported. Proposed: a
+       row before April 2013 is put as reported the day after its event day (as UCDP's rows are put after its
+       release), and its eras' reads say so; from April 2013, DATEADDED as GDELT 2.0's rows.
    - **ICEWS (1995 on) and UCDP's GED (1989 on)**, 1e's, as long series over the same eras.
    - **Wikidata's dated cause and effect statements** between historical events ("has cause", "has effect",
      "followed by", with their dates), already in the store (0055), no download: for each link's two kinds, how many
