@@ -459,10 +459,34 @@ Nick asked how we fix it. This round goes after the held read's two losses:
 Nothing below runs until Cowork says yes; then the round is set on development material, frozen, and read once on a
 fresh held set.
 
-**1. The development material** (all off the repo; licences recorded beside each set; sizes as listed when fetched):
-- **LibriSpeech dev-clean and dev-other** (OpenSLR SLR12, CC BY 4.0; 337 MB and 314 MB).
-  - Read speech by LibriVox volunteers, recorded at home on their own microphones: 40 and 33 speakers.
+**1. The development material** (all off the repo; licences recorded; sizes as listed before fetching; with Nick's
+pointers through Cowork, 2026-12-16 06:52 and 06:53):
+- **English: LibriSpeech dev-clean and dev-other** (OpenSLR SLR12, CC BY 4.0, credited; 337 MB and 314 MB).
+  - LibriVox volunteers reading at home on their own microphones: 40 and 33 speakers. "Other" holds the harder,
+    noisier readers.
   - Two utterances per speaker, picked by a fixed seed before anything is read: 146 utterances, about 30 minutes.
+  - train-clean-100 (6.3 GB, 251 speakers) only if the development read needs more voices. It is written here before
+    it is fetched.
+- **French: Multilingual LibriSpeech's French dev, test and 9-hour sets** (`facebook/multilingual_librispeech` on
+  Hugging Face, CC BY 4.0, credited; 157, 158 and 142 MB).
+  - LibriVox readings already cut into utterances, each with its transcript and speaker id.
+  - The same picking: two utterances per speaker, by a fixed seed.
+  - The held set is English, so French is development only. It widens the voices, and the read reports whether the
+    manner holds across the two languages.
+- **LibriVox's catalog** (`mrfakename/librivox-full-catalog-archive`, CC0; 1.2 MB, 19.2K books, no audio), only for
+  readers neither set covers, and not in the first pass.
+  - Picked by reader, not by book: one section per reader, a few minutes of it. The readers of each section come from
+    LibriVox's own API.
+  - Its sections run a chapter long, too long for the aligner. Each is cut at the pauses that 0098's local engine
+    (Parakeet TDT 0.6B v3, CC BY 4.0) finds, and the engine's words are matched to the book's text from Project
+    Gutenberg. A piece whose words disagree with the book's beyond a share set before any read is dropped, and the
+    count is reported.
+  - LibriVox puts its recordings in the US public domain.
+- **The speakers are listed.**
+  - Every speaker and reader id used (numbers only) goes in a committed list, `validation/hearing_0131/speakers.json`,
+    made before any read. No voice is in development and in a held set.
+  - LibriSpeech and MLS both come from LibriVox. Where their ids can be matched to one LibriVox reader, they are, and
+    the check is reported.
 - **Common Voice: blocked; a question for Cowork and Nick.**
   - Since October 2025 it is downloaded only through a Mozilla Data Collective account, under that site's terms of
     service.
@@ -483,8 +507,12 @@ fresh held set.
   - It installs through conda (conda-forge). This machine has no conda, so Miniforge goes in first (local and free;
   about 3 GB with the aligner's environment, on the system disk).
   - conda-forge's Windows build may lag the newest release. The version used is recorded.
+- **French:** the aligner's French MFA acoustic model and dictionary (CC BY 4.0).
 - **The phones:** each aligned ARPA phone maps to its manner by the fixture's existing table (the same ARPAbet
-  alphabet, so no new mapping is written).
+  alphabet, so no new mapping is written). French phones get their own table, committed before any read:
+  - the nasal vowels are vowels;
+  - /j/, /w/, /ɥ/ and /l/ are approximants;
+  - /ʁ/ is a fricative.
 - **Every set is aligned the same way:** LibriSpeech, ElevenLabs' readings, Nick's takes, and later the held set. The
   held set's alignments are made and frozen before anything reads its audio through the cochlea, and are checked only
   for covering the sentence's 23 words.
@@ -534,11 +562,13 @@ fresh held set.
 **7. What this needs, and in what order:**
 1. Cowork's yes to the round, with answers to the questions in sections 1, 2 and 4: Common Voice, Nick's spent takes,
    the onset window, and the files on the system disk.
-2. The downloads, with inbox notes:
+2. The downloads, with inbox notes and the licences recorded:
    - LibriSpeech's two dev sets (0.65 GB);
+   - MLS French's dev, test and 9-hour sets (0.46 GB);
    - SLR28 (1.3 GB);
-   - Miniforge and the aligner (about 3 GB);
-   - the aligner's English model.
+   - Miniforge and the aligner (about 3 GB, software);
+   - the aligner's English and French models;
+   - the data comes to 2.4 GB, or 8.7 GB with train-clean-100.
 3. The alignments and the noise manifest, committed (names and numbers only).
 4. The reflex and the onset yardstick, with tests.
 5. The development read.
