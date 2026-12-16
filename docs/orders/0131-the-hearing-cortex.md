@@ -1,5 +1,5 @@
 # 0131 — Cubby's hearing cortex: a cochlea, the brainstem's cells and a cortex sheet, tested on Nick's pangram; then hearing itself speak
-status: proposed, step 1's second redo: real voices, written before any run (Code B, 2026-12-16, from Cowork's round of 06:48); waits for Cowork's yes · review, step 1's redo: the held read (Code B, 2026-12-16): kill reached on two lines, the onsets (69.1%) and the decoding (STG 38.4%, the majority class 38.9%); the other six met · in progress, step 1's redo: the round run and frozen (Code B, 2026-12-14): the STG's pick reads 59.7% on the development material; the development read again, frozen: every line met (STG 59.9%); Nick's readings next, once, when they land · the round restarted (Code B, 2026-12-14; Nick: "Restart; read on onset cells": the phrase line read on the onset population) · step 1's redo (Code B, 2026-12-12; Nick: "Redo with the redesign"): the development read meets every line but the decoding; the decoding protocol reworked on the development material (Nick, 2026-12-12) and frozen: the manner reaches 50% through A1, the STG reads 44.8%; Nick's readings not read; the STG reworked on the development material (Nick, 2026-12-12: "rework the stg"), its grid and pick written before any run · step 1 read (Code B, 2026-12-11): kill reached on three lines, the read stands · approved (Nick, 2026-12-10: the test sentence; "Both arms" for the front end; "Both" for the audio; his two notes on the auditory pathway and on hearing against speaking); taker: Code B after 0130 step 3 (before 0129 unless Nick says otherwise); the audio by Cowork
+status: in progress, step 1's second redo: real voices (Code B, 2026-12-16; Cowork's yes at 07:08 to the round as written in `a1718a3`, its answers in section 8) · proposed (Code B, 2026-12-16, from Cowork's round of 06:48) · review, step 1's redo: the held read (Code B, 2026-12-16): kill reached on two lines, the onsets (69.1%) and the decoding (STG 38.4%, the majority class 38.9%); the other six met · in progress, step 1's redo: the round run and frozen (Code B, 2026-12-14): the STG's pick reads 59.7% on the development material; the development read again, frozen: every line met (STG 59.9%); Nick's readings next, once, when they land · the round restarted (Code B, 2026-12-14; Nick: "Restart; read on onset cells": the phrase line read on the onset population) · step 1's redo (Code B, 2026-12-12; Nick: "Redo with the redesign"): the development read meets every line but the decoding; the decoding protocol reworked on the development material (Nick, 2026-12-12) and frozen: the manner reaches 50% through A1, the STG reads 44.8%; Nick's readings not read; the STG reworked on the development material (Nick, 2026-12-12: "rework the stg"), its grid and pick written before any run · step 1 read (Code B, 2026-12-11): kill reached on three lines, the read stands · approved (Nick, 2026-12-10: the test sentence; "Both arms" for the front end; "Both" for the audio; his two notes on the auditory pathway and on hearing against speaking); taker: Code B after 0130 step 3 (before 0129 unless Nick says otherwise); the audio by Cowork
 written: 2026-12-10 by Cowork · approved: 2026-12-10 by Nick · hypothesis: H-S18 (step 1), H-S19 (step 2), new · follows: 0097 (the ear as sound, planned), 0098 (timed words), 0110 and 0114 (the SNN on the card)
 
 ## Why
@@ -449,7 +449,7 @@ On ElevenLabs' 14 readings (7 voices, development material). Nick's readings are
     material;
   - the filterbank decoding beating the STG's on the held set is the plainest sign of where the loss is.
 
-### Step 1's second redo: real voices (proposed by Code B, 2026-12-16, from Cowork's round of 06:48). **Written before any run; waits for Cowork's yes**
+### Step 1's second redo: real voices (proposed by Code B, 2026-12-16, from Cowork's round of 06:48). **Written before any run; Cowork's yes on 2026-12-16 at 07:08**
 
 Nick asked how we fix it. This round goes after the held read's two losses:
 - **the decoding:** what the STG learned from seven clean synthetic voices did not carry to a phone recording in a
@@ -578,3 +578,29 @@ pointers through Cowork, 2026-12-16 06:52 and 06:53):
 
 The CPU runs at about real time, so a development pass over the clean and noisy sets (about 2 hours of audio) takes
 about 2 hours on six threads. The card is not needed.
+
+**8. Cowork's answers (2026-12-16, 07:08), written in before any run.**
+- **Yes** to the round as written in `a1718a3`, and to:
+  - SLR28 in place of MUSAN;
+  - `$CUBBY_SPEECH` on the system disk;
+  - Miniforge and the aligner;
+  - onset window B, with A reported beside it;
+  - the noise reflex off by default and set on development material only;
+  - the gate before any held read.
+- **Nick's three spent takes join development.** Their held read stands as recorded. They are aligned again by the
+  local aligner, like every other set.
+- **Common Voice stays out** (it needs Nick's account).
+- **The go:** up to 15 GB for this round, on `$CUBBY_SPEECH`. The licences are recorded in master's rights file by Cowork.
+- **Added (Nick): WorldSpeech's `fr_ca` test split** (`disco-eth/WorldSpeech` on Hugging Face; 10.9K segments, 1.4 GB in
+  11 files; CC BY-NC 4.0).
+  - Sittings of the Assemblée nationale du Québec, at 24 kHz. Each segment carries the Journal des débats text, an
+    ASR text, and the CER between the two. It gives Québec French, which MLS lacks.
+  - **Development only,** and never in weights that are sold.
+  - **The CER line, set before reading:** a segment is kept if its CER is at most 0.05. The aligner gets the
+    Journal's text. A segment the aligner fails on is dropped, and the count is reported.
+  - **No speaker ids:** the sitting is the unit. Up to four segments per sitting are taken, by a fixed seed, and the
+    sittings are listed in `speakers.json`.
+  - **Held out by sitting, not by speaker.** Members speak in many sittings, so this read is not a speaker
+    hold-out. It is reported beside the gate, not counted in it. The gate is read on the sets held out by speaker:
+    LibriSpeech, MLS, ElevenLabs' voices, and Nick's takes as one speaker.
+  - `ca_fr` (1.2M segments, 159 GB, earlier sittings) is left for later.
