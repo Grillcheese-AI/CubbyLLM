@@ -488,6 +488,14 @@ from a news site is in the repo.
   question, as written, asks more of stated causes than reporters give: they rarely write "in response to" between
   two of GDELT's kinds. The scan of the 24-hour mentions runs on (only bandwidth, nothing kept but the lines that
   match); fetching its pages waits for Cowork's word.
+- **The scan, ended (2026-12-16, 6.4 h; Cowork: stop at the scan, so no page of it is fetched):** 279,452 of 283,804
+  mentions files read (52.8 GB through, nothing kept but the matching lines); the 4,352 others are GDELT's gaps (a
+  sample of 12, seed 0, asked again: 12 answered 404; 1,850 of them in 2020). 166,949 mentions of the 8,858 picked
+  reports' 7,470 rows, 166,224 addresses on 5,803 sites. Every row has a mention (its own source); the sites a row
+  has within 24 hours: median 7 (mean 19.7; 5 rows 1, 2,572 rows 2-4, 4,893 rows 5 or more), 6 to 8 in every year
+  2015-2025, against the one site an export row names; a link's reports reach 47 to 1,861 sites (median 504).
+  So the widened read has the sites it planned on; what it lacks is the rate above. Log:
+  `validation/logs/cascades_coverage_0134_counts_2026-12-16.json`.
 
 **Step 4, the real pages measured on a sample (Code C, 2026-12-15): of 20 pages, 5 still load; the whole pick would
 take about 0.55 GB.** (Cowork's yes to the sample, 17:54: inside the order's 1 GB.)

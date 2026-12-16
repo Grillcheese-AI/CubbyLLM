@@ -1,0 +1,87 @@
+{
+ "what": "0134 step 4, the 24-hour mentions scan (stopped at the scan, Cowork 2026-12-16): counts only",
+ "files_planned": 283804,
+ "files_read": 279452,
+ "bytes_read": 52750127951,
+ "files_404_gdelt_gaps": 4352,
+ "gaps_by_year": {
+  "2015": 111,
+  "2016": 41,
+  "2017": 869,
+  "2018": 894,
+  "2019": 10,
+  "2020": 1850,
+  "2021": 546,
+  "2022": 2,
+  "2023": 14,
+  "2024": 1,
+  "2025": 14
+ },
+ "gaps_check": "12 of them asked again, seed 0: 12 answered 404",
+ "reports": 8858,
+ "report_rows": 7470,
+ "mentions": 166949,
+ "distinct_urls": 166224,
+ "distinct_sites": 5803,
+ "sites_a_report": {
+  "median": 7.0,
+  "mean": 19.69,
+  "1": 5,
+  "2-4": 2572,
+  "5+": 4893
+ },
+ "sites_a_report_by_year": {
+  "2015": {
+   "rows": 1177,
+   "median": 8
+  },
+  "2016": {
+   "rows": 1052,
+   "median": 8.0
+  },
+  "2017": {
+   "rows": 987,
+   "median": 7
+  },
+  "2018": {
+   "rows": 1024,
+   "median": 8.0
+  },
+  "2019": {
+   "rows": 656,
+   "median": 8.0
+  },
+  "2020": {
+   "rows": 432,
+   "median": 6.0
+  },
+  "2021": {
+   "rows": 590,
+   "median": 7.0
+  },
+  "2022": {
+   "rows": 359,
+   "median": 8
+  },
+  "2023": {
+   "rows": 507,
+   "median": 7
+  },
+  "2024": {
+   "rows": 388,
+   "median": 7.0
+  },
+  "2025": {
+   "rows": 298,
+   "median": 7.0
+  }
+ },
+ "sites_a_link": {
+  "links": 169,
+  "min": 47,
+  "median": 504,
+  "max": 1861
+ },
+ "export_rows_give": "one site a report (its SOURCEURL)",
+ "not_run": "order, fetch and the archive's fetch (Cowork: stop at the scan)"
+}
