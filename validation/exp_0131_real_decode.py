@@ -121,12 +121,14 @@ def main() -> None:
     ap.add_argument("--out", required=True)
     ap.add_argument("--runs", default="", help="comma-separated runs (clean_off, 10_off, ...); all by default")
     ap.add_argument("--workers", type=int, default=3)
+    ap.add_argument("--stages", default="fb,stg,a1")
+    ap.add_argument("--sets", default="gate,worldspeech")
     a = ap.parse_args()
     cache = pathlib.Path(a.cache)
     runs = a.runs.split(",") if a.runs else sorted(p.name for p in cache.iterdir() if p.is_dir())
     first = [r for r in ("clean_off", "10_off") if r in runs]                      # the gate's two first
     jobs = [(str(cache), r, n, k) for r in first + [r for r in runs if r not in first]
-            for n in ("gate", "worldspeech") for k in ("fb", "stg", "a1")]
+            for n in a.sets.split(",") for k in a.stages.split(",")]
     out = pathlib.Path(a.out)
     log = json.loads(out.read_text(encoding="utf-8")) if out.exists() else {
         "order": "0131", "step": "1, second redo: the development read", "cap": CAP, "folds": FOLDS, "seed": SEED,
