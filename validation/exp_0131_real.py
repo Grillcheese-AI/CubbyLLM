@@ -8,7 +8,8 @@ Each item (an utterance, a condition, the reflex off or on) runs through the coc
 process an item (six at most, one thread each), and leaves one ``.npz`` in the cache (resumable: a cached item is
 skipped). It holds the frozen protocol's features for each phone (``exp_0131_decode_dev.features``, ``FROZEN``) at
 the filterbank, A1 and the STG; each phone's manner; the onsets hit by an octopus spike (windows B and A); the
-octopus spikes in the steady vowels. ``exp_0131_real_decode.py`` pools the cache and decodes. Nothing of the audio
+octopus spikes in the steady vowels; and, so another onset yardstick can be scored without running the audio again,
+every octopus spike's time and cell, and the clean speech's energy onsets (``exp_0131_measures.onsets``). ``exp_0131_real_decode.py`` pools the cache and decodes. Nothing of the audio
 comes into the repo; the cache stays in ``$CUBBY_SPEECH``.
 
 - **The conditions:** ``clean``, or the utterance through its room response and with its noise at 20, 10 or 5 dB
@@ -75,12 +76,14 @@ def one(job: dict) -> str:
     from cubbyllm.ear.cortex.cochlea import Cochlea
     from exp_0131_decode_dev import FROZEN, features
     import exp_0131_labels as L
+    import exp_0131_measures as M
     import exp_0131_noise as N
     t0 = time.perf_counter()
     sr, x = wavfile.read(job["wav"])
     assert sr == FS
     x = x.astype(np.float64) / 32768.0
     lab = L.read(job["align"], job["lang"], job["manner"])
+    eo = np.asarray(M.onsets(x), np.float32)            # the clean speech's energy onsets (before any room or noise)
     if job["cond"] != "clean":
         x = N.mix(x, job["noise"], float(job["cond"]), pathlib.Path(job["rirs"]))
     nerve = Cochlea(seed=131, reflex=job["reflex_constants"] if job["reflex"] == "on" else None)(x)
@@ -102,7 +105,10 @@ def one(job: dict) -> str:
     np.savez_compressed(tmp, fb=F["fb"].astype(np.float32), a1=F["a1"].astype(np.float32),
                         stg=F["stg"].astype(np.float32), y=np.array([p["manner"] for p in ph]),
                         onsets=h["onsets"], hit_b=h["hit_b"], hit_a=h["hit_a"], steady_s=st_s,
-                        steady_spikes=np.array(st), spn=lab["spn"], secs=time.perf_counter() - t0, dur=len(x) / FS)
+                        steady_spikes=np.array(st), spn=lab["spn"], secs=time.perf_counter() - t0, dur=len(x) / FS,
+                        oct_t=np.concatenate(ots).astype(np.float32),
+                        oct_k=np.concatenate([np.full(len(t), k, np.uint8) for k, t in enumerate(ots)]),
+                        energy_onsets=eo)
     os.replace(tmp, out)
     return f"done {out.parent.parent.name}/{out.name} {len(x) / FS:.1f}s in {time.perf_counter() - t0:.1f}s"
 
