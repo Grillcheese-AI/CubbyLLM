@@ -604,3 +604,20 @@ about 2 hours on six threads. The card is not needed.
     hold-out. It is reported beside the gate, not counted in it. The gate is read on the sets held out by speaker:
     LibriSpeech, MLS, ElevenLabs' voices, and Nick's takes as one speaker.
   - `ca_fr` (1.2M segments, 159 GB, earlier sittings) is left for later.
+
+**9. Details fixed before any read (Code B, 2026-12-16), from building the picks** (`validation/hearing_0131/speakers.json`).
+- **The picks** (seed 131):
+  - LibriSpeech: 73 speakers, 146 utterances, 17 min.
+  - MLS French: 66 speakers, 132 utterances, 33 min.
+  - ElevenLabs: 7 voices, 14 readings.
+  - Nick: 3 takes.
+  - WorldSpeech: 5,467 of 10,919 segments under the CER line; 304 sittings, 1,184 segments, 5.9 h.
+- **A sitting** is the date and the room in the video's name (`20251210_CH`). Committees sit in many rooms, so there
+  are 304, not the few dozen expected. How much of WorldSpeech is read is a question for Cowork, and it is answered
+  before the read.
+- **The onsets** (section 4): every word start and every syllable start from the alignment. Two onsets closer than
+  20 ms count once. Phones the aligner marks `spn` (spoken noise, or a word not in its dictionary) give no syllable
+  start and no manner.
+- **The steady vowels:** the aligner's vowels of 80 ms or more.
+- **The labels:** the aligner's own phones; a word not in its dictionary is aligned as `spn`. ARPA stress digits are
+  stripped before the fixture's table; French phones go through `manner_fr.json`.
