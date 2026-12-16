@@ -29,6 +29,8 @@ sys.path[:0] = [str(ROOT), str(ROOT / "validation")]
 __wiring__ = "STANDALONE"
 
 ARMS = ("off", "sample", "feedback")
+SEAT = ("$CUBBY_MODELS/base450m_cont/grilly", "$CUBBY_MODELS/emitter/cubby450m_v12e_w_step_cont")   # the served S0, as
+#        benches 1 and 2 ran (the cubby preset's base and programs adapter)
 FLAGS = {"CB_WD_STORE": "1", "CB_WD_KINDS": "1", "CB_ANSWER_CLASS": "1",
          "CB_QWORD_KIND": "1", "CB_ORIGINAL_FIRST": "1", "CB_ALIAS_OPEN": "1", "CB_VALUE_DATE": "1"}
 
@@ -48,6 +50,8 @@ def main(argv=None) -> int:
     a = ap.parse_args(argv)
     from system_eval.run_c import stop_at
     from cubbyllm.card_lock import hold
+    from cubbyllm.local_paths import expand
+    export, adapter = (expand(x) for x in SEAT)
     out = pathlib.Path(a.out)
     stop = stop_at(a.until)
     env = {**os.environ, **FLAGS, "OMP_NUM_THREADS": "6"}
@@ -74,7 +78,8 @@ def main(argv=None) -> int:
                     say(f"stopped ({stop.why}) before {arm}'s chunk to {upto}; rerun the same line to resume")
                     return 0
                 cmd = [sys.executable, str(ROOT / "validation" / "system_eval" / "run_c.py"), "--bench", "webq",
-                       "--seat", "grilly2", "--out", str(out / arm), "--n", str(upto), "--until", a.until]
+                       "--seat", "grilly2", "--export", export, "--adapter", adapter,
+                       "--out", str(out / arm), "--n", str(upto), "--until", a.until]
                 say(f"{arm}: {have[arm]} -> {upto}" + (" (dry)" if a.dry else ""))
                 if a.dry:
                     continue
