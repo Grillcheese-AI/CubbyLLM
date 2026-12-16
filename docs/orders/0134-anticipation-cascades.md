@@ -440,6 +440,15 @@ The count never changes whether a link acts: the record decides that.
 
 ## Report
 <!-- the taker fills this in, one block a step, then sets status: review -->
+**Step 1f's sources, fetched so far (Code C, 2026-12-16; none read for a link yet: 1f is read after 1d, 1e and 1g).**
+- **American Stories, whole** (Nick's go: stream every year, keep date and headline): 180 yearly files, 1770 to 1964
+  (15 years before 1796 have none), 340.4 GB streamed in 2.6 h on three workers, nothing failed or retried, 0
+  unreadable scans; 222.9 million headlines kept of 370.3 million articles (60%; 1805, the trial year, 20,897 more),
+  5.7 GB beside the store. Log: `validation/logs/american_stories_0134_2026-12-16.json` (counts a year only).
+- **The NYT's months:** 480 requests in the first 24 hours (the ledger's cap), 12 s apart, no 429; the rest at the
+  same pace (about 3 more days).
+- **WorldReasoner's records** (1g): fetched and hash-checked, not read.
+
 **Step 4, read as first ruled (Code C, 2026-12-16): the question cannot be read. Of 2,633 reports read, 2 name A's
 kind as B's cause; no link reaches 3 such reports from 2 sites (0 named, 169 rest; each group needs 20).** The
 20-episode pool as Cowork ruled (06:03): GDELT's mentions, two sites an episode, with the export-row read joined;
