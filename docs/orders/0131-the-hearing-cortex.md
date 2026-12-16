@@ -639,3 +639,14 @@ about 2 hours on six threads. The card is not needed.
   - the protocol (`FROZEN`) is unchanged. Flagged to Cowork; nothing before the decoding depends on it.
 - **What is read:** the gate's sets, clean and at 20, 10 and 5 dB, the reflex off and on; WorldSpeech as Cowork answers.
   An utterance the aligner fails on is dropped and counted.
+- **The alignments:** every gate utterance (295 of 295); WorldSpeech 1,182 of 1,184 (2 dropped). The aligner marked
+  0.4–0.5% of LibriSpeech's words `spn`, 1.8–2.4% of MLS's, none of ElevenLabs' or Nick's.
+- **Found before the read: section 4's yardstick measures the wrong event** (Code B, 2026-12-16, 07:46; development:
+  Nick's take 1).
+  - Only 3 of the aligner's 28 onsets have an octopus spike within ±10 ms. The aligner starts a stop at its closure
+    (silence), and the burst comes 30–100 ms later; the octopus cells fire at the burst (K +36 ms, D +43 ms, B +48 ms),
+    as step 1's energy jumps do. No onset detector could meet the line against these starts.
+  - The cache keeps every octopus spike and the clean speech's energy onsets, so the yardstick Cowork picks is scored
+    without running the audio again. None is scored before the pick. Proposed: (b) the energy jumps with an aligned
+    word or syllable start within 50 ms before them; (c) the aligned vowel starts; (a) as written. A chance line beside
+    it (the spikes shifted by a random offset).
