@@ -203,3 +203,31 @@ def test_a_door_must_be_named():
         assert "DOORS" in str(e)
     else:
         raise AssertionError("an unnamed door ran")
+
+
+def test_the_loops_resident_vm_is_charged_to_the_turn(tmp_path, monkeypatch):
+    """The ask loop's VM is a resident session (``CubelangSession.run``): behind the harness its runs are the turn's
+    (``vm.session``: vm_runs spent, the request's budget set by the harness); outside a turn it runs untouched."""
+    import cubbyllm.bridges.cubelang_client as cc
+    from cubby_serve.harness_doors import install_session_door, uninstall_vm_door
+    budgets = []
+
+    def fake_run(self, program_source, fn="solve", args=None, answers=None, knowledge_path=None, branch=None, budget=None):
+        budgets.append(budget)
+        return {"ok": True, "result": "1683"}
+    monkeypatch.setattr(cc.CubelangSession, "run", fake_run)
+    h, led = _make(tmp_path, monkeypatch)
+    install_session_door(h)
+    try:
+        session = object.__new__(cc.CubelangSession)
+
+        class VMLoop(Loop):
+            def ask(self, text, **kw):
+                session.run("program P {}", fn="solve")
+                return super().ask(text, **kw)
+        rec = post._board_turn(None, _brain(h, VMLoop()), "when was x?", {})
+        assert _row(led, rec)["budget"]["spent"].get("vm_runs") == 1 and budgets[-1] is not None
+        session.run("program P {}")
+        assert budgets[-1] is None
+    finally:
+        uninstall_vm_door()
