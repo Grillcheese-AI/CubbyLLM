@@ -43,7 +43,8 @@ def catalog(root: pathlib.Path) -> dict:
     base = root / "RIRS_NOISES"
     rirs = [d["file"] for d in _list(base / "real_rirs_isotropic_noises" / "rir_list")]
     noises = [d["file"] for d in _list(base / "real_rirs_isotropic_noises" / "noise_list")
-              + _list(base / "pointsource_noises" / "noise_list") if d.get("bg-fg-type") == "background"]
+              + _list(base / "pointsource_noises" / "noise_list")
+              if d.get("noise-type") == "isotropic" or d.get("bg-fg-type") == "background"]
     return {"rirs": sorted(set(rirs)), "noises": sorted(set(noises))}
 
 
