@@ -117,7 +117,7 @@ optional episodic read (`CB_MEM_EVERY`), a 128k byte-level BPE vocabulary, a top
   `tools/scrub_local_paths.py --write <files>` rewrites them.
 - No permanent deletion: move things aside (`_discard/`, `docs/archive/`). Downloads: see "What needs no one's go" above.
 - **Sources are internal** (Nick, 2026-10-22): no reply to a regular user names a source, author, title, site or
-  dataset, or quotes a passage. The record keeps every source, and the audit view (owner or auditor) shows it
+  dataset, or quotes a passage. A firm's own files are the exception: they are named to that firm (order 0139). The record keeps every source, and the audit view (owner or auditor) shows it
   (`docs/WORLDS.md`). Cubby paraphrases in its own words: no run of 8+ words from a source, no imitation of a style.
 
 ## Working here
