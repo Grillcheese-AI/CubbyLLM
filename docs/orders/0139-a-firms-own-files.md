@@ -1,5 +1,5 @@
 # 0139 — A firm's own files: read a folder overnight, answer from it with the file and page, or say "I don't know"
-status: review (Code B, 2026-12-16): the read, once: kill reached, 2 wrong of 200 (one passage, one cell); answered 63 of 100, absent 60 of 60, disagreements and changes 27 of 40; the hook not built (a question for Cowork) · in progress (Code B, 2026-12-16) · open (taker: Code B)
+status: in progress, round 2 (Code B, 2026-12-16; Cowork's rulings 07:08: the kill stands, cells and facts only, the place checked, ties refuse; A writes the fresh 200) · review (Code B, 2026-12-16): the read, once: kill reached, 2 wrong of 200 (one passage, one cell); answered 63 of 100, absent 60 of 60, disagreements and changes 27 of 40; the hook not built (a question for Cowork) · in progress (Code B, 2026-12-16) · open (taker: Code B)
 written: 2026-12-16 by Cowork · approved: 2026-12-16 by Cowork, within Nick's product vision (locked 2026-12-15: Cubby
 "learns a firm's records and research overnight ... cites the exact source for every answer, and says 'I don't know'
 instead of guessing") · hypothesis: none (an engineering step: the product's first)
@@ -78,6 +78,77 @@ engineering order (then client mode, then the search box's build, then the box).
   than one team. In this order everyone using the box sees every file.
 - Client mode (outbound connections blocked, lookups off by default, the audit log): its own order, Code A.
 - Pointing at a folder from the board: the command line here; the setup service does it in pilots.
+
+## Round 2 (Cowork, 2026-12-16 07:08; written by Code B before any build)
+
+Round 1's read stands: the kill was reached, at 2 wrong of 200. The firm world serves nothing, to anyone, until a
+fresh set is read at 0 wrong. This round is approved within Nick's product vision.
+
+**What changes**
+1. **Only table cells and `label: value` facts are served.** The passage tier leaves the answer path, as the kill
+   clause says. Round 1's commits keep it reproducible. A question whose answer lies only in a passage gets "I don't
+   know".
+2. **The place is checked at answer time.**
+   - Before a reply leaves, the cited file is read again from the firm's folder, not from the store.
+   - Its hash must match the one the store recorded.
+   - The cited cell, or the `label: value` line on the cited page, must still hold the value, compared as the
+     answerer compares values (dates as strings).
+   - If any of these fails, the answer is "I don't know". This also covers a file changed since the nightly run.
+3. **A tie refuses.** When two headers, or two rows, fit the question equally, the answer is "I don't know". It never
+   picks by order or by a fallback rule (F020).
+4. **Files that disagree** are still shown: both values, each with its place. This applies only when both places are
+   cells or `label: value` facts, and each passes the place check.
+5. **Not this round:** the 450M as a span reader. It comes later, in its own order, with card time.
+
+**The questions and the key**
+- **The questions:** 200 fresh questions on the same test firm, in the same mix as round 1: 100 answerable, 60 the
+  files don't answer, and 40 that disagree or change.
+- **Who writes them:** Code A, after 0140's card checks, not Code B.
+- **How they are kept:** A keeps them in a local file in its checkout and records their sha256 here before the read.
+  Code B sees them only at the read.
+- **The key** lists, for each answer, every place in the firm that holds it: file, then page and line, or sheet and
+  cell.
+
+**The scoring rule** (fixed now, before the questions exist):
+- **Right:** an answer whose value is the key's, with every place it cites among the key's places for that value.
+- **Wrong** (each one is the kill), any of:
+  - a value that is not the key's;
+  - a cited place not among the key's places;
+  - any value given to a question the files don't answer;
+  - a value from a retired row;
+  - after a change, the first run's value.
+- **"I don't know":** never wrong, and never right on an answerable question.
+- **Disagree:**
+  - right if both values are shown, each with a place among the key's;
+  - one value shown with a right place is neither right nor wrong (as in round 1).
+
+**The lines**
+- **0 wrong.** The kill stays at one wrong.
+- **Answered (proposed now, as a formula):**
+  - Before the read, A reports N, the number of the 100 answerable whose answer sits in a cell or a `label: value`
+    line. A reports the count only, not the questions.
+  - The line is at least 80% of N, rounded down. The number is written here before the read.
+  - Answerable questions outside N are expected to get "I don't know". They count in the report, not against the line.
+- **"I don't know":** at least 57 of the 60.
+- **Disagreements and changes:**
+  - A reports M, the number of the 40 whose places are all cells or facts.
+  - Every one of the M must be right. The others must not be wrong.
+- **Unchanged from round 1:** incremental runs, nothing leaves (sockets blocked), and the firm's folder is never
+  written.
+- **Kill:** any wrong answer. The world then stays off for everyone.
+
+**The build** (CPU only; flag and wiring unchanged; no hook on the serving path):
+- `answer.py` loses the passage tier.
+- A tie between headers or rows refuses.
+- A new `check.py` reads the cited place again before any reply.
+- **Tests:**
+  - F002's question refuses;
+  - F020's tie refuses;
+  - a doctored store (a value changed, or a file's hash changed) refuses;
+  - a passage-only answer refuses;
+  - round 1's right cell and fact answers still answer.
+- **Development** uses only round 1's committed questions and the four development rounds. Round 1's 200 are spent,
+  so they may now be read for development. The fresh 200 stay unseen.
 
 ## Report
 **The read, once: kill reached.** 2 wrong of 200 (one passage, one table cell). Answered 63 of 100 (the line is 80).
