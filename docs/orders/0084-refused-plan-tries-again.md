@@ -1,5 +1,5 @@
 # 0084 - A refused plan gets more tries: the gate picks among the seat's samples, or tells it why
-status: in progress (Code A, 2026-12-15: 0082 and 0083 done; built on master, the benches wait for card time)
+status: review (Code A, 2026-12-15: benches 1 and 2 read on Nick's card time; `sample` +68 right on the held split with 0 wrong, at 2.41x the median time: between the kill and the gate; `feedback` +0; the live eight's four stay answered; bench 3, WebQuestions, is due on Colab, Cowork's)
 written: 2026-11-25 by Cowork, after Seed-Prover (arXiv 2507.23726) · approved: 2026-11-25 by Nick ("yes") · hypothesis: H-E15 (the emitter never copies a name or a number)
 
 ## Why
@@ -83,7 +83,7 @@ More tries are also more chances to certify a wrong plan, so the wrong-answer li
 ## Report
 <!-- Claude Code fills this in, then sets status: review -->
 **The build (Code A, 2026-12-15).** The three benches wait for card time (below).
-- **Commits:** `[0084] the seat tries again after a refusal, behind CB_SEAT_RETRY; the benches` (this one).
+- **Commits:** `7d71aac` (the build, the benches, the smoke run), and the read's (this Report and its two logs).
 - **Files:**
   - `cubbyllm/reasoning/seat_retry.py` (new, WIRED). `mode()`, `retryable(reason)` (any refusal but a `clarify`
     route of `sleep.ROUTES`: `ambiguous_relation`, `ambiguous_hop`, `time_mismatch`, `time_undated`), `proposals`,
@@ -138,6 +138,54 @@ More tries are also more chances to certify a wrong plan, so the wrong-answer li
     time here. So the median per question would be a retried row's, at about 2-3x `off`'s, against the gate's
     1.5x. That would leave the arms between the kill and the gate even with +30 right. Said before the run, so
     the line is not read after it.
-- **Measured:** not yet. It needs card time.
-- **Not verified here:** every line of the gate.
-- **Questions:** the card time for the three benches (in the inbox).
+- **Measured** (home card, RX 6750 XT, on Nick's "yes" of 2026-12-15, with the other sessions idle; the seat S0,
+  `CB_EMIT_TRIE=off`):
+  - **Bench 1, the held split** (`validation/logs/exp_0084_r17_s7_2026-12-15.json`; 600 rows, seed 7, all arms in
+    one pass; 77 minutes). Arm `off` reproduces 0081's arm A exactly, reason by reason.
+
+    | | off | sample | feedback |
+    |---|---|---|---|
+    | right | 198 | **266 (+68, +11.3 points)** | 198 (+0) |
+    | wrong | 0 | 0 | 0 |
+    | refused: plan_does_not_cover_question | 265 | 215 | 265 |
+    | refused: retrieval_exhausted | 91 | 74 | 91 |
+    | refused: ambiguous_relation (not retried) | 39 | 39 | 39 |
+    | refused: no plan | 6 | 6 | 6 |
+    | refused: unknown_relation | 1 | 0 | 1 |
+    | answers by try (0 = the first plan) | 198 | 198, 23, 22, 16, 7 | 198 |
+    | time a question, median / p95 | 2.33 / 3.10 s | 5.62 / 8.31 s (2.41x) | 5.03 / 10.67 s (2.16x) |
+    | time a refused question, median / p95 | 2.34 / 3.18 s | 6.17 / 8.84 s | 5.37 / 11.22 s |
+
+    - All 68 answers `sample` added match the record's gold exactly; read by hand down the list. They were 50
+      coverage refusals, 17 retrieval exhausted and 1 unknown relation. Most are a birth-date wording the first
+      plan named awkwardly (`date, year`, `current birth date`) and a sample named plainly (`born`, `birth date`).
+    - `sample`: 357 rows retried, 1,428 tries; 619 repeated a plan already disposed of (43%, not walked) and 68
+      certified.
+    - `feedback`: 357 tries, none certified (241 coverage refusals, 114 no plan, 2 ambiguous). The plans bind the
+      line's own words as relations, as in the smoke run.
+  - **Bench 2, H-E15's live eight** (`validation/logs/exp_0084_live_2026-12-15.json`; `--ask --web off`, the everyday
+    table off, one fresh loop per arm, as 0081 ran them). In every arm the four `off` answers stay answered (Margaret
+    Trudeau, United States, Jim Haslam, Marie Curie's profile), and the four others stay refused.
+    - `sample` drew only repeats and other uncovered plans for those four.
+    - `feedback`'s plans repeated the line ("plan", "not covered") or wrote none.
+    - Refused turns took 5.2-11.2 s against 2.3-3.2 s.
+  - **Against the lines:**
+    - wrong answers: none new on either set, so the line holds (bench 3's reading is still owed);
+    - the held split: `sample` +68, so the line holds (>= +30); `feedback` +0;
+    - the live eight: the four stay answered, so the line holds;
+    - **time: the median is 2.41x (`sample`) and 2.16x (`feedback`), so the line fails (<= 1.5x).**
+    - **Kill: not reached** (`sample` is past +12 and nothing new is wrong).
+    - So the arms land **between the kill and the gate**, as written before the run.
+- **Not verified here:** bench 3 (WebQuestions' 2,032 with 0066's checks: the wrong-answer line on the set where
+  Cubby says the most). By Cowork's ruling it runs only if bench 1 did not kill, and on Colab. Bench 1 did not
+  kill, so it is due there. `run_c.py --seat grilly2` keeps each record's `retry` for it.
+- **Found on the way:**
+  - The time goes into the batched decode of K = 4 rows: about 3-4 s for each retried question on this card.
+    Nearly half its rows repeat the greedy plan.
+  - `feedback` gains nothing from the served adapter as it is. The order's follow-up (training on feedback rows) is
+    what it would need, but the order wrote that follow-up for the case where `feedback` gains and `sample` does
+    not, which is not this one.
+- **Questions:**
+  - Bench 3 on Colab: whose notebook, and when.
+  - Whether a gain of +11 points at 2.4x the time is worth a line of its own. Moving the 1.5x line after this
+    read would move a line after seeing it, so that is Cowork's and Nick's.
