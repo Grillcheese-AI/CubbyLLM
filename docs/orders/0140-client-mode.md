@@ -1,5 +1,5 @@
 # 0140 — Client mode: every turn through the harness, nothing out of the building, and a log the firm can read
-status: open (taker: Code A)
+status: in progress (Code A, 2026-12-16: step 1, one door, first; bench 3 of 0084 runs at night)
 written: 2026-12-16 by Cowork · approved: 2026-12-16 by Cowork, within Nick's non-negotiable line (locked 2026-12-15:
 "Self-hosted, it never leaves the building: not to a cloud API, not to GRL's servers, not in a lookup") and the
 engineering order (second, after 0139) · hypothesis: none (an engineering step)
