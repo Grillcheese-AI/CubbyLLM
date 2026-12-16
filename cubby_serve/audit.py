@@ -3,7 +3,8 @@
     python -m cubby_serve.audit --since 2026-12-16 [--ledger <ledger.sqlite>] [--json]
 
 Reads the ledger (default: the harness's, ``$CUBBY_DATA/ledger.sqlite``), walks its chain (``Ledger.verify_chain``), and
-prints counts since the date:
+prints counts since the date, one per event: the chain's links (a row is one decision, content-addressed, so the same
+refusal in a later boot is the same row with a second link; a ledger with no chain counts its rows):
   - the chain: verified (its links), or broken at a link and why: an edited line breaks it, and the summary says so;
   - turns, by door (the board, POST /ask, POST /turn, ...), and by what answered: the firm's files (a world named in
     ``CB_CLIENT_WORLDS``), public knowledge, "I don't know" (refused or out of budget), asked back;
@@ -37,10 +38,14 @@ def _what(ledger, h: str) -> dict:
 def summary(ledger, since: str = "", firm=()) -> dict:
     """The counts since ``since`` (an ISO date or time; "" = all)."""
     firm = set(firm)
-    with ledger._lock:
-        rows = ledger.db.execute("SELECT hash, kind, fn, verdict, program FROM certifications WHERE created_utc >= ? "
-                                 "AND kind IN ('turn', 'lookup', 'egress') ORDER BY created_utc, rowid",
-                                 (since or "",)).fetchall()
+    with ledger._lock:                                   # a row is one decision (content-addressed: the same refusal
+        chained = ledger.db.execute(                     # in a later boot is the same row); the chain has one link per
+            "SELECT 1 FROM sqlite_master WHERE type = 'table' AND name = 'chain'").fetchone()   # event: count links
+        rows = ledger.db.execute(
+            ("SELECT c.hash, c.kind, c.fn, c.verdict, c.program FROM chain AS l JOIN certifications AS c ON c.hash = l.hash "
+             "WHERE l.created_utc >= ? AND c.kind IN ('turn', 'lookup', 'egress') ORDER BY l.seq") if chained else
+            ("SELECT hash, kind, fn, verdict, program FROM certifications WHERE created_utc >= ? "
+             "AND kind IN ('turn', 'lookup', 'egress') ORDER BY created_utc, rowid"), (since or "",)).fetchall()
     doors, worlds = collections.Counter(), collections.Counter()
     looked, hosts, refused_lookups = collections.Counter(), collections.defaultdict(collections.Counter), collections.Counter()
     refused = collections.Counter()
@@ -69,7 +74,8 @@ def summary(ledger, since: str = "", firm=()) -> dict:
                 refused_lookups[f"{fn}: {str(verdict).removeprefix('refused: ')}"] += 1
         elif kind == "egress":
             refused[str(_what(ledger, h).get("host") or "?")] += 1
-    return {"since": since or None, "chain": ledger.verify_chain(), "turns": n_turns, "by_door": dict(doors),
+    return {"since": since or None, "chain": ledger.verify_chain(), "counted": "links" if chained else "rows",
+            "turns": n_turns, "by_door": dict(doors),
             "by_world": dict(worlds), "lookups": dict(looked), "lookup_hosts": {k: dict(v) for k, v in hosts.items()},
             "lookups_refused": dict(refused_lookups), "connections_refused": sum(refused.values()),
             "refused_hosts": dict(refused)}

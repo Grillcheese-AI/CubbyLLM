@@ -155,3 +155,15 @@ def test_the_summary_counts_are_the_ledgers(tmp_path, monkeypatch):
     led.db.commit()
     assert audit.main(["--ledger", str(tmp_path / "ledger.db")]) == 1
     assert "BROKEN" in audit.text(audit.summary(led, "", ["firm"]))
+
+
+def test_the_same_refusal_in_a_later_boot_is_counted_again(mode):
+    """A row is one decision (content-addressed): the guard's first refusal of an address in each boot is the same row.
+    The chain has a link per event, and the summary counts links, so the second boot's refusal is not lost."""
+    for _boot in range(2):
+        mode.record('egress:1|{"host": "203.0.113.9"}', name="egress:1", kind="egress", fn="connect",
+                    input='{"host": "203.0.113.9"}', expected=None, got=None, ok=False, verdict="refused: not allowed")
+    assert len(mode.rows("egress")) == 1 and mode.verify_chain()["links"] == 2
+    s = audit.summary(mode, "", ["firm"])
+    assert s["connections_refused"] == 2 and s["refused_hosts"] == {"203.0.113.9": 2}
+    assert s["counted"] == "links"
