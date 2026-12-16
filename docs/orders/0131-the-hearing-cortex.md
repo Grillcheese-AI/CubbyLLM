@@ -668,6 +668,9 @@ about 2 hours on six threads. The card is not needed.
 
   By language, clean: filterbank 75.2% English, 81.0% French; STG 62.7% and 65.7%.
 - **The gate is missed on both counts:** the STG is 13.8 points under the filterbank clean, and 19.4 under it at 10 dB.
+- **The reflex on, beside the gate** (its constants by section 9's rule): the STG reads 64.0% clean (64.1% off) and
+  49.6% at 10 dB (50.5% off). The filterbank is the same either way (77.9%, 69.9%), as it should be: the reflex acts
+  after the basilar membrane. The reflex as set does not help, and it slightly hurts at 10 dB.
 - **The loss is mostly before the STG.** A1 is already 11.0 points under the filterbank clean, and the STG loses 2.8
   more. So section 5's remedy, reworking the STG's learning, aims at the wrong stage. The STG has no learning (fixed
   random sparse weights from A1), and it cannot read what A1 no longer carries.
