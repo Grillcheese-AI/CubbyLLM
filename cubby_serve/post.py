@@ -1,6 +1,7 @@
 """serve_post -- every POST route of the stand-in server (split out of serve_api.py, order 0030): the board's
 plugin actions, /ask/feedback, /turn, /ask, /pac/say, /watch (order 0096, CB_EYE=1); with CB_API_ROLES=1, /turn's roles and sessions and /rules/
-(`cubby_serve/rule_api.py`, order 0067). `handle_post(h, brain)` runs on the request handler `h`.
+(`cubby_serve/rule_api.py`, order 0067). `handle_post(h, brain)` runs on the request handler `h`. Every route that
+answers a user goes through `cubby_serve.doors` (order 0140): behind the harness when one is mounted, as before when not.
 
 Wired: WIRED (cubby_serve.api's handler).
 """
@@ -65,7 +66,7 @@ def handle_post(h, brain) -> None:
         h._send(404, {"error": "unknown path"})
         return
     from cubbyllm.speech.audience import for_user
-    from cubby_serve import talk_turn                    # order 0118 (CB_TALK_MODE): unset, each turn as before
+    from cubby_serve import doors, talk_turn             # order 0118 (CB_TALK_MODE): unset, each turn as before
     try:
         n = int(h.headers.get("Content-Length", 0))
         req = json.loads(h.rfile.read(n) or b"{}")
@@ -85,33 +86,20 @@ def handle_post(h, brain) -> None:
             if live is None:
                 h._send(404, {"error": "no pac maze mounted (start with --pacman)"})
                 return
-            h._send(200, _json_safe(live.say(text)))
+            h._send(200, _json_safe(doors.through(brain, "pac", text, lambda fr: live.say(text), route=doors.TALK_ROUTE)))
             return
         if h.path == "/ask":                  # the verified-program loop on one natural question (standin/ask.py);
             loop = getattr(brain, "ask_loop", None)   # every step streams to /loop/stream -> the panel
             if loop is None:
                 h._send(503, {"error": "no ask loop mounted: start serve_api with --ask"})
                 return
-            if getattr(brain, "plugins", None) is not None:      # order 0028: wake what the question needs
-                from cubby_serve.plugins import on_question
-                on_question(brain, text)
-            from cubbyllm.snn import inlet                 # order 0097 (CB_SNN_INPUT): the input fires the neurons first
-            fired = inlet.sense(brain, text).record if inlet.on() else None
-            from cubbyllm.reasoning import ask_budget     # order 0092 (CB_ASK_BUDGET): "yes": true lets the web run
-            with ask_budget.yes(bool(req.get("yes"))):
-                rec = loop.ask(text, item=(str(req.get("item")) if req.get("item") else None),
-                               asker=(str(req.get("asker")) if req.get("asker") else None), choose=req.get("choose") or None)
-            if fired is not None:
-                rec = {**rec, "afferent": fired}
-            if getattr(brain, "plugins", None) is not None:
-                from cubby_serve.plugins import on_question
-                on_question(brain, text, rec)
+            rec = doors.through(brain, "ask", text, lambda fr: _ask_rec(brain, loop, text, req, fr), route=doors.ASK_ROUTE)
             h._send(200, _json_safe(rec if h._who() == "audit" else for_user(rec)))   # sources stay internal
             return
         from cubby_serve import watch                  # order 0096 (CB_EYE=1): "watch <file>" starts a watch
         said = watch.chat_turn(h, brain, text) if h.path == "/turn" else None
         if said is not None:
-            h._send(200, _json_safe(said))
+            h._send(200, _json_safe(doors.through(brain, "watch", text, lambda fr: said, route=doors.TALK_ROUTE)))
             return
         if req.get("use_ask") and hasattr(brain, "route"):   # unified board chat: casual -> CubbyChat, facts -> AskLoop
             rec = _board_turn(h, brain, text, req)
@@ -135,12 +123,35 @@ def _lab(h, brain) -> bool:
     return lab.handle_post(h, brain, h._who(), req if isinstance(req, dict) else {})
 
 
+def _ask_rec(brain, loop, text: str, req: dict, frame=None) -> dict:
+    """POST /ask's work: the verified-program loop on one natural question (inside the harness's frame when one is
+    mounted, order 0140)."""
+    from cubby_serve import doors
+    doors.mark_loop(frame)
+    if getattr(brain, "plugins", None) is not None:      # order 0028: wake what the question needs
+        from cubby_serve.plugins import on_question
+        on_question(brain, text)
+    from cubbyllm.snn import inlet                 # order 0097 (CB_SNN_INPUT): the input fires the neurons first
+    fired = inlet.sense(brain, text).record if inlet.on() else None
+    from cubbyllm.reasoning import ask_budget     # order 0092 (CB_ASK_BUDGET): "yes": true lets the web run
+    with ask_budget.yes(bool(req.get("yes"))):
+        rec = loop.ask(text, item=(str(req.get("item")) if req.get("item") else None),
+                       asker=(str(req.get("asker")) if req.get("asker") else None), choose=req.get("choose") or None)
+    if fired is not None:
+        rec = {**rec, "afferent": fired}
+    if getattr(brain, "plugins", None) is not None:
+        from cubby_serve.plugins import on_question
+        on_question(brain, text, rec)
+    return rec
+
+
 def _board_turn(h, brain, text: str, req: dict) -> dict:
     """Unified Control Board chat turn: sense + thalamus route; factual questions go to AskLoop (full journey/audit)
     when mounted, and casual chat / help / memory / plugins go through CubbyBrain.turn(). In the conversation's talk
-    mode (order 0118, ``CB_TALK_MODE``); the turn kept in the board's chat."""
+    mode (order 0118, ``CB_TALK_MODE``); the turn kept in the board's chat. Behind the harness when one is mounted
+    (order 0140): it senses and routes, the board's branches run in its frame, the stress axes read the judged record."""
     from cubby_serve import talk_turn
-    rec = talk_turn.run(brain, text, lambda t: _board_rec(h, brain, t, req))
+    rec = talk_turn.run(brain, text, lambda t: _board_door(h, brain, t, req))
     store = getattr(brain, "board_chat", None)
     if store is not None:
         try:
@@ -150,15 +161,32 @@ def _board_turn(h, brain, text: str, req: dict) -> dict:
     return rec
 
 
-def _board_rec(h, brain, text: str, req: dict) -> dict:
-    if hasattr(brain, "sense"):
-        brain.sense(text)
-    route = brain.route(text)
+def _board_door(h, brain, text: str, req: dict, door: str = "board") -> dict:
+    """The board's path as a door (order 0140): ``_board_rec`` behind the harness when one is mounted (the Lab's turn
+    too, ``door="lab"``); the stress axes read the record once the harness judged it."""
+    from cubby_serve import doors
+    rec = doors.through(brain, door, text, lambda fr: _board_rec(h, brain, text, req) if fr is None    # none: as before
+                        else _board_rec(h, brain, text, req, frame=fr), feedback=req.get("feedback"))
+    if getattr(brain, "harness", None) is not None:
+        from cubbyllm.affect import stress_axis           # order 0130 (CB_HPA=1): a caught program or a timeout raises
+        stress_axis.after_turn(getattr(getattr(brain, "chat", None), "chem", None), rec)   # the axes
+    return rec
+
+
+def _board_rec(h, brain, text: str, req: dict, frame=None) -> dict:
+    if frame is not None:                                 # order 0140: the harness sensed and routed (once)
+        route = frame.route
+    else:
+        if hasattr(brain, "sense"):
+            brain.sense(text)
+        route = brain.route(text)
     loop = getattr(brain, "ask_loop", None)
-    from cubby_serve import link_turn
+    from cubby_serve import doors, link_turn
     if loop is not None and link_turn.wants(text):        # order 0093 (CB_WEB_REPORT=1): a link the user gives
+        doors.mark_loop(frame)
         rec = dict(link_turn.turn(loop, text), route=route)
     elif route.get("cortex") == "reasoning" and loop is not None:
+        doors.mark_loop(frame)
         if getattr(brain, "plugins", None) is not None:
             from cubby_serve.plugins import on_question
             on_question(brain, text)
@@ -185,22 +213,26 @@ def _board_rec(h, brain, text: str, req: dict) -> dict:
         rec.setdefault("kind", "ask")
         rec["route"] = route
         rec["emotion"] = getattr(getattr(brain, "chat", None), "emotion", None)
-        from cubbyllm.affect import stress_axis           # order 0130 (CB_HPA=1): a caught program or a timeout raises
-        stress_axis.after_turn(getattr(getattr(brain, "chat", None), "chem", None), rec)   # the axes
+        if frame is None:                                 # behind the harness: read once the harness judged it
+            from cubbyllm.affect import stress_axis       # order 0130 (CB_HPA=1): a caught program or a timeout raises
+            stress_axis.after_turn(getattr(getattr(brain, "chat", None), "chem", None), rec)   # the axes
     else:
-        rec = _turn(h, brain, text, req, route=route, sensed=hasattr(brain, "sense"))
+        rec = _turn(h, brain, text, req, route=route, sensed=hasattr(brain, "sense"), frame=frame)
     return rec
 
 
-def _turn(h, brain, text: str, req: dict, route: dict | None = None, sensed: bool = False) -> dict:
-    """One chat turn, as the server runs it: the plugins woken, the harness if mounted, the raw output dropped."""
+def _turn(h, brain, text: str, req: dict, route: dict | None = None, sensed: bool = False, frame=None) -> dict:
+    """One chat turn, as the server runs it: the plugins woken, the harness if mounted, the raw output dropped.
+    `frame`: already inside a door's frame (order 0140): the harness's routed brain turns, in that frame."""
     harness = getattr(brain, "harness", None)       # --harness: the turn is a frame, a budget and a ledger row
     woke = []
     if getattr(brain, "plugins", None) is not None:  # order 0028: a turn's plugins (the talk role) first
         from cubby_serve.plugins import on_question
         woke = on_question(brain, text)
-    if harness is not None:
-        rec = harness.turn(text, feedback=req.get("feedback"))
+    if frame is not None:
+        rec = harness.brain.turn(text, req.get("feedback"), frame=frame)
+    elif harness is not None:
+        rec = harness.turn(text, feedback=req.get("feedback"), door="turn")   # order 0140: the row names its door
         from cubbyllm.affect import stress_axis       # order 0130 (CB_HPA=1): the harness's wall time ran out: a timeout
         stress_axis.after_turn(getattr(getattr(brain, "chat", None), "chem", None), rec)
     elif route is not None or sensed:
