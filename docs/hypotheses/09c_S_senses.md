@@ -485,7 +485,7 @@ and a tonotopic cortex sheet with PV+ and SST+ interneurons turn speech into spi
 on Nick's phonetic pangram. Octopus cells mark at least 80% of the acoustic onsets within 10 ms. Nerve fibres under
 2 kHz phase-lock to the voice (vector strength at least 0.3), and those over 4 kHz don't (at most 0.1). The STG
 bursts at both phrase onsets. A phone's manner is read across speakers at 50% or better.** Source: Nick, 2026-12-10
-(the test sentence and his notes on the auditory pathway). **Kill:** any of these missed. Status: **PROPOSED**.
+(the test sentence and his notes on the auditory pathway). **Kill:** any of these missed. Status: **FALSIFIED on Nick's held readings** (0131 step 1's redo, read once on 2026-12-16, `761bc27`; accepted by Cowork): the kill is reached on two lines. Onsets 69.1% (take 3 92%, takes 1 and 2 58% and 62%, recorded in noisier rooms); the manner read at 38.4% by the STG, the majority class's rate (38.9%), with A1 at 39.8% and the filterbank at 44.0%. Met: rest, determinism, steady vowels, locking under 2 kHz on the fine structure (0.39-0.41) and none over 4 kHz (at most 0.098), the phrase bursts on the onset cells (3 of 3). Development on synthetic voices did not carry to a phone recording. Next: develop on real recorded speech, with a fresh held set.
 
 **H-S19 - (added 2026-12-10, order 0131 step 2) A corollary discharge suppresses Cubby's hearing of its own voice and
 flags its mistakes. With the prediction of the intended text on, the STG's response is at most half what it is to
