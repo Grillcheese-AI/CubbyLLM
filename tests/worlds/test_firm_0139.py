@@ -191,3 +191,11 @@ def test_a_place_that_no_longer_holds_its_value_refuses(world, tmp_path):
         shutil.rmtree(root1)
         shutil.copytree(moved, root1)
     assert "Not started" in answer(FirmIndex(world["run1"]), status)["reply"]
+
+
+def test_how_much_reads_the_sum_and_a_tie_in_a_row_that_only_mentions_the_entity_does_not_refuse(world):
+    idx = FirmIndex(world["store"])
+    r = answer(idx, "How much was invoice INV-25-049?")                    # "how much": the row's one money column
+    assert r["at"] == [{"file": "finance/invoices_2025_Q3.xlsx", "cell": "Invoices!E3"}] and "12300" in r["reply"]
+    r = answer(idx, "When is project P-2405 due?")       # invoices mention P-2405 (Date / Paid on); run 2's date
+    assert r["at"] == [{"file": "projects/project_register.xlsx", "cell": "Register!F4"}] and "2026-02-27" in r["reply"]

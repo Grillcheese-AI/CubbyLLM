@@ -151,7 +151,7 @@ def _passages(cands, a, ctx, qwords) -> list[dict]:
 def _cells(idx, cands, a, qwords) -> tuple[list[dict], bool]:
     """The fitting cells, and whether a tie was met (two headers of one row, or two rows of one table)."""
     asked = a["content"] + a["types"]
-    out, tied = [], False
+    out = []
     for c in cands:
         if c["sheet"] is None:
             continue
@@ -176,19 +176,23 @@ def _cells(idx, cands, a, qwords) -> tuple[list[dict], bool]:
         for x in free:
             n = sum(W.found(w, W.bag(x["header"])) for w in (a["head"] or asked))
             best, top = ([x], n) if n > top else (best + [x], top) if n == top and n else (best, top)
-        if not best and (a["want"] in ("date", "measure", "time") or set(a["types"]) & MONEY_WORDS):
+        money = set(a["types"]) & MONEY_WORDS or (a["want"] == "number" and {"much", "combien"} & set(a["types"]))
+        if not best and (a["want"] in ("date", "measure", "time") or money):      # "how much": a sum
             kind = MONEY_WORDS if a["want"] == "number" else set(W.TYPES["date"].split()) | {"due", "on", "expires"}
             best = [x for x in free if W.bag(x["header"]) & {W.stem(k) for k in kind}]
+        key = any(W.found(w, W.bag(cells[0]["value"])) for w in anchors)
+        if len(best) > 1:                              # two headers fit equally: kept as a tie, to refuse below
+            out.append({**c, "kind": "tie", "key": key})
         if len(best) != 1:
-            tied = tied or len(best) > 1               # two headers fit equally: the whole question refuses
             continue
         x = best[0]
         if a["head"] and not any(W.found(w, W.bag(x["header"]) | vals) for w in a["head"]):
             continue
-        key = any(W.found(w, W.bag(cells[0]["value"])) for w in anchors)
         out.append({**c, "kind": "cell", "ref": x["ref"], "value": x["value"], "header": x["header"], "key": key})
-    if any(x["key"] for x in out):
+    if any(x["key"] for x in out):                 # the entity's own row (its first cell) over rows that mention it
         out = [x for x in out if x["key"]]
+    tied = any(x["kind"] == "tie" for x in out)   # a tie among the rows kept refuses the whole question
+    out = [x for x in out if x["kind"] != "tie"]
     rows = {}
     for x in out:
         rows.setdefault((x["file"], x["sheet"]), set()).add(x["row"])
