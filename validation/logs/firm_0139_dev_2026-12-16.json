@@ -1,0 +1,94 @@
+{
+ "order": "0139",
+ "what": "the answerer's development, before the read of the 200 (questions.jsonl, untouched by it)",
+ "rounds": {
+  "dev": {
+   "file": "validation/firm_0139/dev_questions.jsonl",
+   "n": 45,
+   "written": "before the answerer's first run",
+   "first_pass": "answer right 10/25, 0 wrong; absent 12/12 refused; disagree 1/2 shown, 1 refused; change 6/6"
+  },
+  "dev2": {
+   "file": "validation/firm_0139/dev2_questions.jsonl",
+   "n": 28,
+   "written": "after tuning on dev, run once before any change",
+   "first_pass": "answer right 10/20, 0 wrong; absent 7/8 refused, 1 wrong (Y007: a year matched inside training dates, two rows of one table reported as agreeing)"
+  },
+  "dev3": {
+   "file": "validation/firm_0139/dev3_questions.jsonl",
+   "n": 30,
+   "written": "after tuning on dev and dev2, run once before any change",
+   "first_pass": "answer right 12/20, 0 wrong; absent 8/12 refused, 3 wrong (Z002: the month only in the title, the sentence said December; Z008: a common word dropped, 'field staff' answered with 'office-based staff'; Z010: the year from a neighbouring list item) and 1 my key's error (Z012, see exposures)"
+  },
+  "dev4": {
+   "file": "validation/firm_0139/dev4_questions.jsonl",
+   "n": 30,
+   "written": "after tuning on dev to dev3, checked against the 200 by question, cell and answer, run once before any change",
+   "first_pass": "answer right 12/15, 0 wrong; absent 14/15 refused, 1 wrong (R007: 'May' dropped as a verb, '2 May' answered with '2 April')"
+  }
+ },
+ "final": {
+  "dev": {
+   "run1": {
+    "absent right": 12,
+    "answer dont_know": 5,
+    "answer right": 20,
+    "change right": 6,
+    "disagree right": 2
+   },
+   "run2": {
+    "absent right": 12,
+    "answer dont_know": 5,
+    "answer right": 20,
+    "change right": 6,
+    "disagree right": 2
+   },
+   "network_attempts": 0
+  },
+  "dev2": {
+   "run1": {
+    "absent right": 8,
+    "answer dont_know": 2,
+    "answer right": 18
+   },
+   "run2": {
+    "absent right": 8,
+    "answer dont_know": 2,
+    "answer right": 18
+   },
+   "network_attempts": 0
+  },
+  "dev3": {
+   "run1": {
+    "absent right": 10,
+    "answer dont_know": 5,
+    "answer right": 15
+   },
+   "run2": {
+    "absent right": 10,
+    "answer dont_know": 5,
+    "answer right": 15
+   },
+   "network_attempts": 0
+  },
+  "dev4": {
+   "run1": {
+    "absent right": 15,
+    "answer dont_know": 3,
+    "answer right": 12
+   },
+   "run2": {
+    "absent right": 15,
+    "answer dont_know": 3,
+    "answer right": 12
+   },
+   "network_attempts": 0
+  }
+ },
+ "final_summary": "all four rounds after the last change: 0 wrong; answerable 65/80 answered right (81%); absent 45/45 refused; disagreements 2/2 shown; changes 6/6 in both runs",
+ "exposures": [
+  "dev3 Z012 was, word for word, the 200's A066 (What is Brenda Okafor's phone number?); its reply was seen (client_contacts.csv C6, 555-0133: right); the line was removed from dev3 and nothing was changed for it",
+  "dev3 Z006 was, word for word, the 200's N031 (the serial number of total station TS-3); its reply was seen (I don't know: right); removed, nothing changed for it",
+  "the 200 and every development round were written by the same session that built the answerer: the read is not blind"
+ ]
+}
