@@ -671,6 +671,9 @@ about 2 hours on six threads. The card is not needed.
 - **The reflex on, beside the gate** (its constants by section 9's rule): the STG reads 64.0% clean (64.1% off) and
   49.6% at 10 dB (50.5% off). The filterbank is the same either way (77.9%, 69.9%), as it should be: the reflex acts
   after the basilar membrane. The reflex as set does not help, and it slightly hurts at 10 dB.
+- **WorldSpeech, beside the gate** (304 sittings, one segment each, 92.3 min; 28,847 phones after the cap; ten folds by
+  sitting, so not a speaker hold-out): filterbank 79.7%, A1 63.2%, STG 60.4% clean; 70.3%, 50.1% and 49.2% at 10 dB
+  (majority 44.3%). The same order as the gate: Québec parliament French reads like the gate's sets.
 - **The loss is mostly before the STG.** A1 is already 11.0 points under the filterbank clean, and the STG loses 2.8
   more. So section 5's remedy, reworking the STG's learning, aims at the wrong stage. The STG has no learning (fixed
   random sparse weights from A1), and it cannot read what A1 no longer carries.

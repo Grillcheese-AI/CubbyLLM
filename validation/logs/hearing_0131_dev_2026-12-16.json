@@ -50,6 +50,48 @@
      ],
      "spn_words": 129
     }
+   },
+   "worldspeech": {
+    "decoding": {
+     "phones": 28847,
+     "speakers": 304,
+     "fb": 0.7969,
+     "fb_by_lang": {
+      "fr": 0.7969
+     },
+     "majority": 0.4426,
+     "chance": 0.1667,
+     "classes": {
+      "affricate": 10,
+      "approximant": 2702,
+      "fricative": 5699,
+      "nasal": 1809,
+      "stop": 5859,
+      "vowel": 12768
+     },
+     "stg": 0.6044,
+     "stg_by_lang": {
+      "fr": 0.6044
+     },
+     "a1": 0.6324,
+     "a1_by_lang": {
+      "fr": 0.6324
+     }
+    },
+    "measures": {
+     "items": 304,
+     "audio_min": 92.3,
+     "onsets": 22652,
+     "onsets_b": 0.0788,
+     "onsets_a": 0.0428,
+     "steady_s": 1233.4,
+     "steady_rate_by_cell": [
+      3.13,
+      4.4,
+      4.1
+     ],
+     "spn_words": 350
+    }
    }
   },
   "10_off": {
@@ -96,6 +138,48 @@
       2.99
      ],
      "spn_words": 129
+    }
+   },
+   "worldspeech": {
+    "decoding": {
+     "phones": 28847,
+     "speakers": 304,
+     "fb": 0.7026,
+     "fb_by_lang": {
+      "fr": 0.7026
+     },
+     "majority": 0.4426,
+     "chance": 0.1667,
+     "classes": {
+      "affricate": 10,
+      "approximant": 2702,
+      "fricative": 5699,
+      "nasal": 1809,
+      "stop": 5859,
+      "vowel": 12768
+     },
+     "stg": 0.4916,
+     "stg_by_lang": {
+      "fr": 0.4916
+     },
+     "a1": 0.5008,
+     "a1_by_lang": {
+      "fr": 0.5008
+     }
+    },
+    "measures": {
+     "items": 304,
+     "audio_min": 92.3,
+     "onsets": 22652,
+     "onsets_b": 0.0636,
+     "onsets_a": 0.0343,
+     "steady_s": 1233.4,
+     "steady_rate_by_cell": [
+      1.56,
+      3.19,
+      2.87
+     ],
+     "spn_words": 350
     }
    }
   },
