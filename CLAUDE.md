@@ -43,7 +43,7 @@ say so in the report**: the reasoning is the deliverable, not the diff. The live
 - Shared machine: at most six of the twelve CPU threads a session; the home card (the GPU) is shared, so say so in the
   inbox before a long run. A timing line is measured while the other sessions run nothing, and says so. All use the
   same Python and data folders (`paths.local.json` is copied) and run scripts from their own checkout's root.
-- **What needs no one's go** (Nick, 2026-12-15: "grant them some more autonomy as I don't have time to revise
+- **What needs no one's go** (Nick, 2026-12-16: "grant them some more autonomy as I don't have time to revise
   everything they do and give access all the time"):
   - **The home card:** any run an order needs, under the card's lock, one heavy run at a time, with an inbox note
     before a run over 15 minutes and an end note after. Stop at once, between chunks, if a file named `PAUSE-CARD`
