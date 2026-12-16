@@ -46,10 +46,23 @@ def fetcher(ua: str, timeout: float = 30):
     return lambda url: get(url, ua, timeout)
 
 
+def named(name: str, fetch):
+    """``fetch`` as the lookup ``name`` (order 0140, ``CB_CLIENT_MODE=1``: each call refused when the firm did not turn
+    it on, screened, logged; ``cubby_serve.client_mode.lookup``). Off: ``fetch`` itself."""
+    from cubby_serve import client_mode
+    if not client_mode.on():
+        return fetch
+
+    def f(url):
+        with client_mode.lookup(name, url):
+            return fetch(url)
+    return f
+
+
 def wikidata():
     """The Wikidata source's fetch: its own User-Agent, 30 s."""
     from cubbyllm.sources.wikidata import UA
-    return fetcher(UA, 30)
+    return named("wikidata", fetcher(UA, 30))
 
 
 def web(url: str, headers: dict | None = None, timeout_s: float = 10, limit: int | None = None):
@@ -57,10 +70,12 @@ def web(url: str, headers: dict | None = None, timeout_s: float = 10, limit: int
     None, never raising (a site that is down is not an answer); its User-Agent; at most ``limit`` bytes (the source's
     page cap when None)."""
     from cubbyllm.sources.web import MAX_PAGE_BYTES, UA
+    from cubby_serve import client_mode                      # order 0140 (CB_CLIENT_MODE=1): a lookup; off: nothing
     try:
-        req = urllib.request.Request(url, headers={"User-Agent": UA, **(headers or {})})
-        with urllib.request.urlopen(req, timeout=timeout_s) as r:
-            return r.headers.get("Content-Type", ""), r.read(MAX_PAGE_BYTES if limit is None else limit)
+        with client_mode.lookup("web", url, headers):
+            req = urllib.request.Request(url, headers={"User-Agent": UA, **(headers or {})})
+            with urllib.request.urlopen(req, timeout=timeout_s) as r:
+                return r.headers.get("Content-Type", ""), r.read(MAX_PAGE_BYTES if limit is None else limit)
     except Exception:                                        # noqa: BLE001
         return None
 
@@ -69,4 +84,4 @@ def news(timeout_s: float = 20):
     """The news source's fetch: the poller's one name (``news.NAME``, ``CubbyLLM/0.1``, set by the server) and its
     timeout (20 s by default). It takes no name."""
     from .news import NAME
-    return fetcher(NAME, timeout_s)
+    return named("news", fetcher(NAME, timeout_s))
