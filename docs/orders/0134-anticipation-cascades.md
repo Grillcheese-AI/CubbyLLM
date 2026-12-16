@@ -188,7 +188,7 @@ written before any of its data is read, for Cowork to review first).
        sample's read, never as the century's. The missing months (about 1,800) wait for the download below.
      - *The download* (Nick: "we can always download the missing archives"; Cowork, 06:21): the Archive API, one
        request a month, kept compact on the data disk (the fields above), with Nick's key in `validation/.env` as
-       `NYT_API_KEY` (absent today). Its terms are read and recorded in `docs/RIGHTS.local.md` before any request:
+       `NYT_API_KEY` (Nick found it, 2026-12-16; put there, never printed). Its terms are read and recorded in `docs/RIGHTS.local.md` before any request:
        the NYT's developer site refuses Code C's fetcher, so a person reads them (Cowork or Nick), and the download
        waits for that.
    - **The history books' dated events** (0094) only once 0094 is accepted. Seshat's databank is non-commercial: not
