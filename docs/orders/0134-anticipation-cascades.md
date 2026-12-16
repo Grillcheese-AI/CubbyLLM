@@ -182,6 +182,12 @@ and the gate is read; it does not wait for step 2.
       the window is the most whole hours that fit, fixed before any is read; (c) of each B happening's sites (one
       mention a site, its most confident, the export row's URL among them), in an order drawn with seed 0, pages are
       fetched until 2 load: up to 2 reports read from different sites, each gone page still counted with its reason.
+    - **Archived copies** (Nick's yes, through Cowork, 2026-12-16, 06:14, with Cowork's three conditions; written
+      before any archived page is read): for a B happening that does not reach 2 live reports, its gone pages are
+      looked for in the Internet Archive only (the Wayback Machine), a snapshot taken before 2026 (the no-look-ahead
+      pin holds for them too), within the Archive's published rate limits; each page read from it is marked
+      archived, and the Report gives the counts with archived pages beside the live pages' counts, never pooled
+      silently; the pages stay off the repo like the live ones, counts only in the Report.
 12. **Each link gets a count,** told as reported: of the M reports read, N name A's kind as B's cause, K name
     another cause, and the rest name none, with their sites and dates. The store never holds "A caused B" as a
     fact; it holds that a site stated it.
