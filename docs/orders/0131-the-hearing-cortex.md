@@ -1,5 +1,5 @@
 # 0131 — Cubby's hearing cortex: a cochlea, the brainstem's cells and a cortex sheet, tested on Nick's pangram; then hearing itself speak
-status: review, step 1's redo: the held read (Code B, 2026-12-16): kill reached on two lines, the onsets (69.1%) and the decoding (STG 38.4%, the majority class 38.9%); the other six met · in progress, step 1's redo: the round run and frozen (Code B, 2026-12-14): the STG's pick reads 59.7% on the development material; the development read again, frozen: every line met (STG 59.9%); Nick's readings next, once, when they land · the round restarted (Code B, 2026-12-14; Nick: "Restart; read on onset cells": the phrase line read on the onset population) · step 1's redo (Code B, 2026-12-12; Nick: "Redo with the redesign"): the development read meets every line but the decoding; the decoding protocol reworked on the development material (Nick, 2026-12-12) and frozen: the manner reaches 50% through A1, the STG reads 44.8%; Nick's readings not read; the STG reworked on the development material (Nick, 2026-12-12: "rework the stg"), its grid and pick written before any run · step 1 read (Code B, 2026-12-11): kill reached on three lines, the read stands · approved (Nick, 2026-12-10: the test sentence; "Both arms" for the front end; "Both" for the audio; his two notes on the auditory pathway and on hearing against speaking); taker: Code B after 0130 step 3 (before 0129 unless Nick says otherwise); the audio by Cowork
+status: proposed, step 1's second redo: real voices, written before any run (Code B, 2026-12-16, from Cowork's round of 06:48); waits for Cowork's yes · review, step 1's redo: the held read (Code B, 2026-12-16): kill reached on two lines, the onsets (69.1%) and the decoding (STG 38.4%, the majority class 38.9%); the other six met · in progress, step 1's redo: the round run and frozen (Code B, 2026-12-14): the STG's pick reads 59.7% on the development material; the development read again, frozen: every line met (STG 59.9%); Nick's readings next, once, when they land · the round restarted (Code B, 2026-12-14; Nick: "Restart; read on onset cells": the phrase line read on the onset population) · step 1's redo (Code B, 2026-12-12; Nick: "Redo with the redesign"): the development read meets every line but the decoding; the decoding protocol reworked on the development material (Nick, 2026-12-12) and frozen: the manner reaches 50% through A1, the STG reads 44.8%; Nick's readings not read; the STG reworked on the development material (Nick, 2026-12-12: "rework the stg"), its grid and pick written before any run · step 1 read (Code B, 2026-12-11): kill reached on three lines, the read stands · approved (Nick, 2026-12-10: the test sentence; "Both arms" for the front end; "Both" for the audio; his two notes on the auditory pathway and on hearing against speaking); taker: Code B after 0130 step 3 (before 0129 unless Nick says otherwise); the audio by Cowork
 written: 2026-12-10 by Cowork · approved: 2026-12-10 by Nick · hypothesis: H-S18 (step 1), H-S19 (step 2), new · follows: 0097 (the ear as sound, planned), 0098 (timed words), 0110 and 0114 (the SNN on the card)
 
 ## Why
@@ -448,3 +448,103 @@ On ElevenLabs' 14 readings (7 voices, development material). Nick's readings are
     from a fresh held set), and the onset line needs a detector that is not moved by room noise, set on development
     material;
   - the filterbank decoding beating the STG's on the held set is the plainest sign of where the loss is.
+
+### Step 1's second redo: real voices (proposed by Code B, 2026-12-16, from Cowork's round of 06:48). **Written before any run; waits for Cowork's yes**
+
+Nick asked how we fix it. This round goes after the held read's two losses:
+- **the decoding:** what the STG learned from seven clean synthetic voices did not carry to a phone recording in a
+  room, and the raw filterbank read more than the STG did;
+- **the onsets:** the yardstick, energy jumps in the waveform, seems to count room noise.
+
+Nothing below runs until Cowork says yes; then the round is set on development material, frozen, and read once on a
+fresh held set.
+
+**1. The development material** (all off the repo; licences recorded beside each set; sizes as listed when fetched):
+- **LibriSpeech dev-clean and dev-other** (OpenSLR SLR12, CC BY 4.0; 337 MB and 314 MB).
+  - Read speech by LibriVox volunteers, recorded at home on their own microphones: 40 and 33 speakers.
+  - Two utterances per speaker, picked by a fixed seed before anything is read: 146 utterances, about 30 minutes.
+- **Common Voice: blocked; a question for Cowork and Nick.**
+  - Since October 2025 it is downloaded only through a Mozilla Data Collective account, under that site's terms of
+    service.
+  - English's scripted release is about 87 GB. A spontaneous-speech English set exists (CC0, about 18 hours), behind
+    the same account.
+  - The account and its terms are Nick's to take. Without Common Voice the round runs on LibriSpeech, which has more
+    quiet rooms and fewer phones than Common Voice.
+- **ElevenLabs' seven readings** stay as one more development voice, as Cowork said.
+- **Proposed: Nick's three spent takes join the development set.**
+  - Their held read is recorded, and nothing was tuned on them. They are the only phone recordings in a real room we
+    have.
+  - The fresh held set (section 6) replaces them as the test.
+  - If Cowork says no, they stay out.
+
+**2. The labels: a local forced aligner** (no outside service).
+- **The aligner:** Montreal Forced Aligner (MIT), with its English (US) ARPA acoustic model and dictionary (CC BY 4.0;
+  the model is trained on LibriSpeech).
+  - It installs through conda (conda-forge). This machine has no conda, so Miniforge goes in first (local and free;
+  about 3 GB with the aligner's environment, on the system disk).
+  - conda-forge's Windows build may lag the newest release. The version used is recorded.
+- **The phones:** each aligned ARPA phone maps to its manner by the fixture's existing table (the same ARPAbet
+  alphabet, so no new mapping is written).
+- **Every set is aligned the same way:** LibriSpeech, ElevenLabs' readings, Nick's takes, and later the held set. The
+  held set's alignments are made and frozen before anything reads its audio through the cochlea, and are checked only
+  for covering the sentence's 23 words.
+- **The files go on the system disk,** in `$CUBBY_SPEECH` (a new folder variable; its path goes in `CLAUDE.local.md` and
+  `paths.local.json`). The two data disks have 9.4 GB and 6.6 GB free, too little under the rule of three times the
+  size; the system disk has 135 GB.
+
+**3. Noise and rooms.**
+- **The source: OpenSLR SLR28, "RIRS_NOISES"** (Apache 2.0; one 1.3 GB zip).
+  - Real room impulse responses, from the RWCP, REVERB 2014 and Aachen AIR sets.
+  - Point-source noises taken from MUSAN.
+- **In place of MUSAN itself,** whose one 11 GB archive is over my 10 GB line and would need 33 GB free on a disk.
+  If Cowork wants MUSAN in full, that is Cowork's go (up to 50 GB), on the system disk.
+- **The mix:** each development utterance is kept clean, and also reverberated through one real room response and
+  mixed with one noise at 20, 10 and 5 dB SNR. The response, the noise and the offsets are chosen by a fixed seed and
+  written to a manifest before any read.
+- **The pathway's noise handling: an efferent reflex** (the medial olivocochlear system), in `cubbyllm/ear/cortex/`.
+  - A per-channel floor estimate (the minimum of the smoothed envelope over about a second) turns down the inner hair
+    cell's drive in that channel.
+  - Its attack and release take hundreds of milliseconds; its most attenuation is a few tens of dB.
+  - Its constants are set on the development material only, and it is off by default (a meta key at its default).
+  - With the reflex off, the cochlea is unchanged bit for bit (a test pins it).
+
+**4. The onset yardstick.**
+- **The new onsets:** the aligner's word starts and syllable starts, in place of energy jumps. A syllable start is
+  the start of the consonants before each vowel inside a word, or the vowel itself when none come before it.
+- **The tolerance: a question for Cowork.** The aligner's boundaries fall on a 10 ms grid, so one frame of label error
+  costs a whole window. Option A keeps the window at "an octopus spike within 10 ms after". Option B widens it to
+  "from 10 ms before to 10 ms after". I'd write B, and report A beside it. Either way it is fixed before any run.
+- **The steady-vowel line** reads its vowels from the aligner's spans.
+
+**5. Each layer earns its place** (development material only, before any held read).
+- **Decoding read at three levels:** manner, at the filterbank, A1 and the STG. One speaker is held out at a time,
+  both clean and in each noise.
+- **The gate:** the STG must beat the filterbank on the clean development material, and not fall below it at 10 dB.
+  If it does not, the STG's learning gets fixed (reworked on development material) before any held read, and that
+  rework is written here first.
+- **Reported beside it:** A1 against the filterbank; the reflex on against off.
+
+**6. The fresh held set.**
+- Nick's pangram, five takes in different rooms, recorded once the round is frozen.
+- The takes are kept unread until the read. The only exception is the aligner's labels, made and frozen first.
+- Read once, pass or fail, with step 1's lines as worded, the onset yardstick of section 4, and the decoder fitted on
+  every development speaker and tested on Nick's five takes.
+- Other voices are added only with their owners' yes.
+
+**7. What this needs, and in what order:**
+1. Cowork's yes to the round, with answers to the questions in sections 1, 2 and 4: Common Voice, Nick's spent takes,
+   the onset window, and the files on the system disk.
+2. The downloads, with inbox notes:
+   - LibriSpeech's two dev sets (0.65 GB);
+   - SLR28 (1.3 GB);
+   - Miniforge and the aligner (about 3 GB);
+   - the aligner's English model.
+3. The alignments and the noise manifest, committed (names and numbers only).
+4. The reflex and the onset yardstick, with tests.
+5. The development read.
+6. The freeze (committed).
+7. Nick's five takes, recorded.
+8. The held read, once.
+
+The CPU runs at about real time, so a development pass over the clean and noisy sets (about 2 hours of audio) takes
+about 2 hours on six threads. The card is not needed.
