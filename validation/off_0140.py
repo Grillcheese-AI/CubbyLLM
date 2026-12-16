@@ -22,10 +22,12 @@ Hashes only: no turn's text leaves the data root. Wired: STANDALONE (a measureme
 from __future__ import annotations
 
 import argparse
+import collections
 import importlib
 import json
 import os
 import pathlib
+import re
 import subprocess
 import sys
 import time
@@ -104,50 +106,86 @@ def _remote() -> list[str]:
     return seen
 
 
-def client(out: str, log: str, dev: str | None) -> dict:
+def _names(texts: list[str]) -> set[str]:
+    """The planted firm text's proper names (capitalised words of 4+ letters not opening a sentence), lower-cased:
+    the payload check's own list, apart from the screen's hashes."""
+    out = set()
+    for t in texts:
+        for m in re.finditer(r"(?<![.?!]\s)(?<!^)\b([A-Z][a-z]{3,})\b", t):
+            out.add(m.group(1).lower())
+    return out
+
+
+def client(out: str, log: str, dev: str | None, lookups: str = "", set_a: int = 0, plant: int = 0) -> dict:
+    """``lookups`` off: the development turns; on (a name): set A's first ``set_a`` questions, the first ``plant`` of
+    them planted as the firm's text (the screen reads them; the payload check reads their names apart)."""
     import datetime
+    import urllib.parse
     import urllib.request
     os.environ["CB_CLIENT_MODE"] = "1"
     os.environ.pop("CB_CLIENT_LOOKUPS", None)
+    if lookups:
+        os.environ["CB_CLIENT_LOOKUPS"] = lookups
     import talk_modes_0118 as T
     from cubbyllm.card_lock import hold
     from cubbyllm.local_paths import data_dir
-    convs = [json.loads(x) for x in open(dev or data_dir("chat_0079_dev/dev_set.jsonl"), encoding="utf-8")]
+    if set_a:
+        texts = [(q["id"], q["question"]) for q in T.rows("set_a")[:set_a]]
+    else:
+        texts = [(f"{c['id']}.{i}", t["text"] if isinstance(t, dict) else str(t))
+                 for c in (json.loads(x) for x in open(dev or data_dir("chat_0079_dev/dev_set.jsonl"), encoding="utf-8"))
+                 for i, t in enumerate(c["turns"])]
+    firm = [t for _, t in texts[:plant]]
     since = datetime.datetime.now(datetime.timezone.utc).isoformat(timespec="seconds")
-    with hold("code-a: 0140 nothing out (client mode)"):
+    with hold("code-a: 0140 client mode (" + (f"lookup {lookups}" if lookups else "nothing out") + ")"):
         t0 = time.perf_counter()
         brain = T.brain_served()
-        from cubby_serve import audit, egress
+        from cubby_serve import audit, client_mode, egress
         assert egress.installed() and brain.harness is not None
+        if firm:
+            client_mode._texts = lambda: list(firm)      # the firm's world, planted (order 0139 builds the real one)
+            client_mode.STATE.update(screen=None, n_texts=-1)
         n = T.instrument(brain)
-        boot_st, boot_remote = egress.stats(), _remote()
+        boot_st, remote = egress.stats(), _remote()
         print(f"booted in client mode in {time.perf_counter() - t0:.0f}s; guard {boot_st}", flush=True)
-        remote, turns = list(boot_remote), 0
         with open(out, "w", encoding="utf-8") as f:
-            for c in convs:
-                for i, t in enumerate(c["turns"]):
-                    got = T.one_turn(brain, t["text"] if isinstance(t, dict) else str(t), "unset", n)
-                    r = _remote()
-                    remote += r
-                    turns += 1
-                    f.write(json.dumps({"id": f"{c['id']}.{i}", "said": got["said_sha"], "kind": got["kind"],
-                                        "t_s": got["t_s"], "guard": egress.stats(), "remote": r}) + "\n")
-                    f.flush()
+            for tid, text in texts:
+                got = T.one_turn(brain, text, "unset", n)
+                r = _remote()
+                remote += r
+                f.write(json.dumps({"id": tid, "said": got["said_sha"], "kind": got["kind"], "t_s": got["t_s"],
+                                    "guard": {k: v for k, v in egress.stats().items() if k != "last_refused"},
+                                    "remote": r}) + "\n")
+                f.flush()
         st = egress.stats()
         try:
             urllib.request.urlopen("http://203.0.113.9/", timeout=5)
             planted = "connected"
         except Exception as e:                           # noqa: BLE001 -- the outcome is what is reported
-            planted = "refused" if "203.0.113.9" in repr(e) or isinstance(getattr(e, "reason", None), egress.Refused) else repr(e)[:200]
-        s = audit.summary(brain.harness.ledger, since, [])
-    res = {"what": "order 0140: nothing out, client mode, lookups off, on 0104's development turns (the board's path)",
-           "turns": turns, "guard_after_boot": boot_st, "guard_after_turns": st, "os_remote_sockets": sorted(set(remote)),
-           "planted_outside_call": planted, "refusal_rows_after_planted": egress.stats()["refused"] - st["refused"],
-           "audit": {k: s[k] for k in ("chain", "turns", "by_door", "by_world", "lookups", "connections_refused",
-                                       "refused_hosts")},
-           "kill": bool(st["out"] or remote or planted == "connected" or s["turns"] != turns)}
-    pathlib.Path(log).write_text(json.dumps(res, indent=1) + "\n", encoding="utf-8")
-    print(json.dumps(res, indent=1))
+            planted = "refused" if isinstance(getattr(e, "reason", None), egress.Refused) or "203.0.113.9" in repr(e) else repr(e)[:200]
+        led = brain.harness.ledger
+        s = audit.summary(led, since, [])
+        rows = [r for r in led.rows("lookup") if r.get("created_utc", "") >= since]
+        sent = [json.loads(led.get(r["hash"])["input"]).get("url", "") for r in rows if r["verdict"] == "sent"]
+    names = _names(firm)
+    leaked = [u for u in sent if names & set(re.findall(r"[a-z]+", urllib.parse.unquote_plus(u).lower()))]
+    res = {"what": "order 0140: client mode on the served brain, the board's path: " + (
+               f"one lookup on ({lookups}), set A's first {set_a} questions, {plant} planted as the firm's text"
+               if lookups else "nothing out (lookups off), 0104's development turns"),
+           "turns": len(texts), "guard_after_boot": boot_st, "guard_after_turns": st,
+           "os_remote_sockets": sorted(set(remote)), "planted_outside_call": planted,
+           "refusal_rows_after_planted": egress.stats()["refused"] - st["refused"],
+           "lookup_rows": {"sent": len(sent), "refused": collections.Counter(r["verdict"] for r in rows if r["verdict"] != "sent"),
+                           "sent_without_url": sum(1 for u in sent if not u)},
+           "payloads_with_firm_names": len(leaked), "planted_names": len(names),
+           "audit": {k: s[k] for k in ("chain", "turns", "by_door", "by_world", "lookups", "lookup_hosts",
+                                       "lookups_refused", "connections_refused", "refused_hosts")}}
+    off_host = [k for k in st["out_to"] if not (lookups and k.startswith(lookups + ":"))]
+    res["out_not_its_lookup"] = off_host
+    res["kill"] = bool(off_host or (not lookups and (st["out"] or remote)) or planted == "connected" or leaked
+                       or s["turns"] != len(texts))
+    pathlib.Path(log).write_text(json.dumps(res, indent=1, default=dict) + "\n", encoding="utf-8")
+    print(json.dumps(res, indent=1, default=dict))
     return res
 
 
@@ -181,6 +219,9 @@ def main(argv=None) -> None:
     q.add_argument("--out", required=True)
     q.add_argument("--log", required=True)
     q.add_argument("--dev", default=None)
+    q.add_argument("--lookups", default="", help="one lookup on by name (CB_CLIENT_LOOKUPS), on set A's questions")
+    q.add_argument("--set-a", type=int, default=0, help="set A's first n questions in place of the development turns")
+    q.add_argument("--plant", type=int, default=0, help="the first n of them planted as the firm's text")
     c = sub.add_parser("compare")
     c.add_argument("a")
     c.add_argument("b")
@@ -192,7 +233,7 @@ def main(argv=None) -> None:
     if a.cmd == "play":
         play(a.out, a.dev, a.before)
     elif a.cmd == "client":
-        client(a.out, a.log, a.dev)
+        client(a.out, a.log, a.dev, a.lookups, a.set_a, a.plant)
     else:
         compare(a.a, a.b, a.out, a.also)
 

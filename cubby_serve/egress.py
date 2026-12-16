@@ -39,6 +39,7 @@ _lock = threading.Lock()
 _seq = itertools.count(1)
 _local = threading.local()                                  # .lookup, .hosts (None: any), .ips while a lookup runs
 S = {"nets": [], "hosts": set(), "ips": set(), "ledger": None, "refused": 0, "out": 0, "loopback": 0, "refusals": [],
+     "out_to": {},                                           # "<lookup or firm>:<address>" -> connections let out
      "pending": []}
 
 
@@ -148,8 +149,12 @@ def _check(address, family=None, count: bool = True) -> None:
         _refuse(host, port)
     if not count:
         return
+    local = _local_host(str(host).lower())
     with _lock:
-        S["loopback" if _local_host(str(host).lower()) else "out"] += 1
+        S["loopback" if local else "out"] += 1
+        if not local:
+            k = f"{getattr(_local, 'lookup', None) or 'firm'}:{host}"
+            S["out_to"][k] = S["out_to"].get(k, 0) + 1
 
 
 def _resolved(host, infos) -> None:
@@ -236,7 +241,7 @@ def uninstall() -> None:
         from asyncio import windows_events as we
         we.IocpProactor.connect = _orig["proactor"]
     _orig.clear()
-    S.update(nets=[], hosts=set(), ips=set(), ledger=None, refused=0, out=0, loopback=0, refusals=[], pending=[])
+    S.update(nets=[], hosts=set(), ips=set(), ledger=None, refused=0, out=0, loopback=0, refusals=[], pending=[], out_to={})
 
 
 def installed() -> bool:
@@ -256,5 +261,5 @@ def allowing(name: str, hosts=None):
 
 def stats() -> dict:
     with _lock:
-        return {"refused": S["refused"], "out": S["out"], "loopback": S["loopback"],
+        return {"refused": S["refused"], "out": S["out"], "loopback": S["loopback"], "out_to": dict(S["out_to"]),
                 "last_refused": list(S["refusals"][-10:])}

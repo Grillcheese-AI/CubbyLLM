@@ -85,7 +85,7 @@ def test_loopback_and_the_firms_network_are_allowed(guard):
     finally:
         srv.server_close()
     st = egress.stats()
-    assert st["loopback"] >= 1 and st["out"] == 0 and st["refused"] == 0
+    assert st["loopback"] >= 1 and st["out"] == 0 and st["refused"] == 0 and st["out_to"] == {}
     assert egress.permitted("10.1.2.3") and egress.permitted("files.firm.local") and egress.permitted("localhost")
     assert not egress.permitted(OUT) and not egress.permitted("www.wikidata.org")
 
