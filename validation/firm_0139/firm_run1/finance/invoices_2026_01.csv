@@ -1,0 +1,5 @@
+Invoice,Date,Client,Project,Amount (CAD),Status,Paid on
+INV-26-002,2026-01-09,C-103,P-2419,3600,Outstanding,
+INV-26-005,2026-01-16,C-106,P-2411,1600,Outstanding,
+INV-26-007,2026-01-23,C-110,P-2417,3680,Outstanding,
+INV-26-009,2026-01-30,C-102,P-2405,9125,Outstanding,

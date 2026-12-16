@@ -1,0 +1,200 @@
+{"id":"A001","lang":"en","kind":"answer","q":"How often do field crews have to check in with the office?","answer":["every two hours"],"at":[{"file":"procedures/field_safety_procedure.docx","page":1}]}
+{"id":"A002","lang":"en","kind":"answer","q":"Within what distance of operating heavy equipment is hearing protection required?","answer":["30 metres"],"at":[{"file":"procedures/field_safety_procedure.docx","page":1}]}
+{"id":"A003","lang":"en","kind":"answer","q":"How many hours a day can someone work alone in the field?","answer":["four hours"],"at":[{"file":"procedures/field_safety_procedure.docx","page":2}]}
+{"id":"A004","lang":"en","kind":"answer","q":"How long after the last thunder can field work resume?","answer":["30 minutes"],"at":[{"file":"procedures/field_safety_procedure.docx","page":2}]}
+{"id":"A005","lang":"en","kind":"answer","q":"Which form is used to report an incident or a near miss?","answer":["FS-07"],"at":[{"file":"procedures/field_safety_procedure.docx","page":2}]}
+{"id":"A006","lang":"en","kind":"answer","q":"Below what wind chill temperature is field work postponed?","answer":["minus 25"],"at":[{"file":"procedures/field_safety_procedure.docx","page":2}]}
+{"id":"A007","lang":"en","kind":"answer","q":"Who approved revision 4 of the field safety procedure?","answer":["Helen Marsh"],"at":[{"file":"procedures/field_safety_procedure.docx","page":1}]}
+{"id":"A008","lang":"en","kind":"answer","q":"Above what amount does an invoice need a partner's approval before it is sent?","answer":["5,000"],"at":[{"file":"procedures/invoice_approval_procedure.pdf","page":1}]}
+{"id":"A009","lang":"en","kind":"answer","q":"What are our payment terms?","answer":["net 30"],"at":[{"file":"procedures/invoice_approval_procedure.pdf","page":1}]}
+{"id":"A010","lang":"en","kind":"answer","q":"How many days after the due date is the first payment reminder sent?","answer":["7 days"],"at":[{"file":"procedures/invoice_approval_procedure.pdf","page":2}]}
+{"id":"A011","lang":"en","kind":"answer","q":"What interest can Accounts charge on overdue balances?","answer":["1.5 per cent"],"at":[{"file":"procedures/invoice_approval_procedure.pdf","page":2}]}
+{"id":"A012","lang":"en","kind":"answer","q":"Who decides whether to stop work for a client whose account is more than 90 days overdue?","answer":["managing partner"],"at":[{"file":"procedures/invoice_approval_procedure.pdf","page":2}]}
+{"id":"A013","lang":"en","kind":"answer","q":"How are credit notes numbered?","answer":["CN-YY-NNN"],"at":[{"file":"procedures/invoice_approval_procedure.pdf","page":3}]}
+{"id":"A014","lang":"en","kind":"answer","q":"Whose approval does a write-off of more than $500 need?","answer":["both partners"],"at":[{"file":"procedures/invoice_approval_procedure.pdf","page":2}]}
+{"id":"A015","lang":"en","kind":"answer","q":"How far ahead must field equipment be booked?","answer":["48 hours"],"at":[{"file":"procedures/equipment_booking.md"}]}
+{"id":"A016","lang":"en","kind":"answer","q":"Who approves an equipment booking for more than five consecutive days?","answer":["Daniel Fortier"],"at":[{"file":"procedures/equipment_booking.md"}]}
+{"id":"A017","lang":"en","kind":"answer","q":"By what time must equipment be returned on the last booked day?","answer":["5 pm"],"at":[{"file":"procedures/equipment_booking.md"}]}
+{"id":"A018","lang":"en","kind":"answer","q":"Who keeps the equipment inventory?","answer":["Marc-André Gagnon","Marc-Andre Gagnon"],"at":[{"file":"procedures/equipment_booking.md"}]}
+{"id":"A019","lang":"en","kind":"answer","q":"How long are project files kept after a project closes?","answer":["7 years"],"at":[{"file":"procedures/document_retention.txt"}]}
+{"id":"A020","lang":"en","kind":"answer","q":"When does our fiscal year end?","answer":["31 March"],"at":[{"file":"procedures/document_retention.txt"}]}
+{"id":"A021","lang":"en","kind":"answer","q":"Which company collects our paper records for destruction?","answer":["SecureShred"],"at":[{"file":"procedures/document_retention.txt"},{"file":"office/supplier_list.csv","cell":"A4"}]}
+{"id":"A022","lang":"en","kind":"answer","q":"How long does probation last for new staff?","answer":["three months"],"at":[{"file":"procedures/onboarding_checklist.md"}]}
+{"id":"A023","lang":"en","kind":"answer","q":"What is the minimum length of a password?","answer":["14 characters"],"at":[{"file":"procedures/it_security.md"}]}
+{"id":"A024","lang":"en","kind":"answer","q":"How long are backups of the project server kept?","answer":["90 days"],"at":[{"file":"procedures/it_security.md"}]}
+{"id":"A025","lang":"en","kind":"answer","q":"Within how long must a lost or stolen device be reported?","answer":["one hour"],"at":[{"file":"procedures/it_security.md"}]}
+{"id":"A026","lang":"en","kind":"answer","q":"What retainer do new clients pay on projects over $10,000?","answer":["25 per cent"],"at":[{"file":"procedures/client_intake.txt"}]}
+{"id":"A027","lang":"en","kind":"answer","q":"Who gives new clients their client number?","answer":["Claire Beaulieu"],"at":[{"file":"procedures/client_intake.txt"}]}
+{"id":"A028","lang":"en","kind":"answer","q":"What is the highest the company drone may be flown?","answer":["120 metres"],"at":[{"file":"procedures/drone_operations.pdf","page":1}]}
+{"id":"A029","lang":"en","kind":"answer","q":"After how many charge cycles are drone batteries retired?","answer":["200 charge cycles"],"at":[{"file":"procedures/drone_operations.pdf","page":2}]}
+{"id":"A030","lang":"en","kind":"answer","q":"Above what sustained wind speed are drone flights cancelled?","answer":["38 km/h"],"at":[{"file":"procedures/drone_operations.pdf","page":2}]}
+{"id":"A031","lang":"en","kind":"answer","q":"What angular closure must a boundary traverse achieve?","answer":["1:10,000"],"at":[{"file":"procedures/quality_review.docx","page":1}]}
+{"id":"A032","lang":"en","kind":"answer","q":"Who is the quality lead?","answer":["Owen Pritchard"],"at":[{"file":"procedures/quality_review.docx","page":1}]}
+{"id":"A033","lang":"en","kind":"answer","q":"Within how many days of the expense must an expense claim be submitted?","answer":["30 days"],"at":[{"file":"procedures/expense_claims.docx","page":1}]}
+{"id":"A034","lang":"en","kind":"answer","q":"What is the mileage rate for using a personal vehicle on company business?","answer":["0.68"],"at":[{"file":"policy/travel_policy_2025.pdf","page":1}]}
+{"id":"A035","lang":"en","kind":"answer","q":"What is the nightly hotel limit in Kingsbridge?","answer":["210"],"at":[{"file":"policy/travel_policy_2025.pdf","page":2}]}
+{"id":"A036","lang":"en","kind":"answer","q":"Who has to approve air travel?","answer":["managing partner"],"at":[{"file":"policy/travel_policy_2025.pdf","page":2}]}
+{"id":"A037","lang":"en","kind":"answer","q":"How many vacation days do full-time staff get after five years of service?","answer":["20 days"],"at":[{"file":"policy/vacation_policy.md"}]}
+{"id":"A038","lang":"en","kind":"answer","q":"How many days a week can office staff work from home?","answer":["two days"],"at":[{"file":"policy/remote_work_policy.docx","page":1}]}
+{"id":"A039","lang":"en","kind":"answer","q":"What are the core hours?","answer":["10 am to 3 pm"],"at":[{"file":"policy/remote_work_policy.docx","page":1}]}
+{"id":"A040","lang":"en","kind":"answer","q":"Up to what value may staff accept a gift from a client or a supplier?","answer":["75"],"at":[{"file":"policy/code_of_conduct_en.pdf","page":1},{"file":"policy/code_de_conduite_fr.docx","page":1}]}
+{"id":"A041","lang":"en","kind":"answer","q":"How many residential lots are in the Northgate Phase 2 subdivision?","answer":["32"],"at":[{"file":"projects/P-2405_scope.pdf","page":1},{"file":"letters/2025-04-02_northgate_phase2_quote.pdf","page":1}]}
+{"id":"A042","lang":"en","kind":"answer","q":"When is the field work for Northgate Phase 2 scheduled?","answer":["between May and October"],"at":[{"file":"projects/P-2405_scope.pdf","page":2}]}
+{"id":"A043","lang":"en","kind":"answer","q":"How long is the stretch of rail corridor covered by project P-2410?","answer":["11.5 km"],"at":[{"file":"projects/P-2410_scope.docx","page":1}]}
+{"id":"A044","lang":"en","kind":"answer","q":"How many sheets is the P-2410 right-of-way plan?","answer":["6 sheets"],"at":[{"file":"projects/P-2410_scope.docx","page":1}]}
+{"id":"A045","lang":"en","kind":"answer","q":"At what time is the office front door locked?","answer":["5:30 pm"],"at":[{"file":"office/office_info.txt"}]}
+{"id":"A046","lang":"en","kind":"answer","q":"Which corner pin was missing on the Harlow Farms boundary retracement?","answer":["north-east"],"at":[{"file":"letters/2025-03-14_harlow_farms_boundary.docx","page":1}]}
+{"id":"A047","lang":"en","kind":"answer","q":"What fee did we quote for the Northgate Phase 2 subdivision?","answer":["36,500","36500"],"at":[{"file":"letters/2025-04-02_northgate_phase2_quote.pdf","page":1},{"file":"projects/project_register.xlsx","cell":"Register!G4"}]}
+{"id":"A048","lang":"en","kind":"answer","q":"What is the purchase order number for the Quay Street resurfacing survey?","answer":["45-1187"],"at":[{"file":"letters/2025-05-20_port_alder_po.docx","page":1}]}
+{"id":"A049","lang":"en","kind":"answer","q":"Who was the crew lead for the rail corridor track access in July 2025?","answer":["Tomás Ortega","Tomas Ortega"],"at":[{"file":"letters/2025-07-08_coastal_rail_access.pdf","page":1}]}
+{"id":"A050","lang":"en","kind":"answer","q":"On what date will we restake Lot 17 for Maple Ridge Homes?","answer":["26 August"],"at":[{"file":"letters/2025-08-22_maple_ridge_reply.txt"}]}
+{"id":"A051","lang":"en","kind":"answer","q":"How large is the wetland on the Heron Marsh property?","answer":["3.8 hectares"],"at":[{"file":"letters/2025-09-15_lakeshore_wetland_report.docx","page":1}]}
+{"id":"A052","lang":"en","kind":"answer","q":"How many flags were placed along the Heron Marsh wetland boundary?","answer":["41 flags"],"at":[{"file":"letters/2025-09-15_lakeshore_wetland_report.docx","page":1}]}
+{"id":"A053","lang":"en","kind":"answer","q":"What resolution will the school site orthophotos have?","answer":["2 centimetres per pixel"],"at":[{"file":"letters/2025-11-12_kingsbridge_school_drone.docx","page":1}]}
+{"id":"A054","lang":"en","kind":"answer","q":"How many units does the Orchard Lane condominium plan show?","answer":["46 units"],"at":[{"file":"letters/2025-12-01_orchard_lane_update.pdf","page":1}]}
+{"id":"A055","lang":"en","kind":"answer","q":"How much did the 2024 holiday party raise for the food bank?","answer":["640"],"at":[{"file":"meetings/2025-01-13_staff_meeting.md"}]}
+{"id":"A056","lang":"en","kind":"answer","q":"Where was the near miss of 3 March 2025?","answer":["Highway 9"],"at":[{"file":"meetings/2025-03-10_staff_meeting.txt"}]}
+{"id":"A057","lang":"en","kind":"answer","q":"Who is Ingrid Solberg's mentor?","answer":["Priya Raman"],"at":[{"file":"meetings/2025-05-12_staff_meeting.md"}]}
+{"id":"A058","lang":"en","kind":"answer","q":"What is the budget for replacing the project server NAS?","answer":["4,800"],"at":[{"file":"meetings/2025-06-09_it_review.md"}]}
+{"id":"A059","lang":"en","kind":"answer","q":"What time does the office close on Fridays in July and August?","answer":["3 pm"],"at":[{"file":"meetings/2025-07-14_staff_meeting.txt"}]}
+{"id":"A060","lang":"en","kind":"answer","q":"What is the limit of our professional liability insurance?","answer":["2 million"],"at":[{"file":"meetings/2025-09-08_partners_meeting.docx","page":1}]}
+{"id":"A061","lang":"en","kind":"answer","q":"When is the fire drill?","answer":["21 October"],"at":[{"file":"meetings/2025-10-06_safety_committee.md"}]}
+{"id":"A062","lang":"en","kind":"answer","q":"Where is the 2025 holiday party being held?","answer":["The Anchor"],"at":[{"file":"meetings/2025-11-10_staff_meeting.md"}]}
+{"id":"A063","lang":"en","kind":"answer","q":"What was the firm's revenue in 2025?","answer":["1.42 million"],"at":[{"file":"meetings/2025-12-08_year_end_review.docx","page":1}]}
+{"id":"A064","lang":"en","kind":"answer","q":"Who received the firm's 2025 award for service?","answer":["Claire Beaulieu"],"at":[{"file":"meetings/2025-12-08_year_end_review.docx","page":1}]}
+{"id":"A065","lang":"en","kind":"answer","q":"Who is our contact at Saint-Rémi Hydro?","answer":["Jean-Philippe Roy"],"at":[{"file":"clients/client_list.xlsx","cell":"Active!C5"},{"file":"clients/client_contacts.csv","cell":"B5"}]}
+{"id":"A066","lang":"en","kind":"answer","q":"What is Brenda Okafor's phone number?","answer":["555-0133"],"at":[{"file":"clients/client_contacts.csv","cell":"C6"}]}
+{"id":"A067","lang":"en","kind":"answer","q":"What is Kenji Watanabe's extension?","answer":["209"],"at":[{"file":"hr/staff_directory.csv","cell":"C6"}]}
+{"id":"A068","lang":"en","kind":"answer","q":"Is the office open on Remembrance Day 2026?","answer":["Open"],"at":[{"file":"hr/holiday_calendar_2026.csv","cell":"C10"}]}
+{"id":"A069","lang":"en","kind":"answer","q":"When does Marc-André Gagnon's RPAS pilot certificate expire?","answer":["2026-03-18"],"at":[{"file":"hr/training_records.csv","cell":"D5"}]}
+{"id":"A070","lang":"en","kind":"answer","q":"When is total station TS-2 next due for calibration?","answer":["2026-05-06"],"at":[{"file":"equipment/calibration_log.csv","cell":"D3"}]}
+{"id":"A071","lang":"en","kind":"answer","q":"What model is the company drone?","answer":["Aeromap Q4"],"at":[{"file":"equipment/equipment_inventory.xlsx","cell":"Equipment!B7"}]}
+{"id":"A072","lang":"en","kind":"answer","q":"What is the serial number of GNSS receiver G-2?","answer":["5822214"],"at":[{"file":"equipment/equipment_inventory.xlsx","cell":"Equipment!C5"},{"file":"equipment/calibration_log.csv","cell":"B5"}]}
+{"id":"A073","lang":"en","kind":"answer","q":"What is the licence plate of vehicle unit V-02?","answer":["BWS 402"],"at":[{"file":"equipment/vehicle_fleet.csv","cell":"C3"}]}
+{"id":"A074","lang":"en","kind":"answer","q":"How much was invoice INV-25-049?","answer":["12300","12,300"],"at":[{"file":"finance/invoices_2025_Q3.xlsx","cell":"Invoices!E3"}]}
+{"id":"A075","lang":"en","kind":"answer","q":"Who leads project P-2425?","answer":["Léa Moreau","Lea Moreau"],"at":[{"file":"projects/project_register.xlsx","cell":"Register!D16"}]}
+{"id":"F001","lang":"fr","kind":"answer","q":"Jusqu'à quelle valeur le personnel peut-il accepter un cadeau d'un client ?","answer":["75"],"at":[{"file":"policy/code_de_conduite_fr.docx","page":1},{"file":"policy/code_of_conduct_en.pdf","page":1}]}
+{"id":"F002","lang":"fr","kind":"answer","q":"À qui un cadeau d'une valeur de plus de 75 $ doit-il être déclaré ?","answer":["associée directrice","managing partner"],"at":[{"file":"policy/code_de_conduite_fr.docx","page":1},{"file":"policy/code_of_conduct_en.pdf","page":1}]}
+{"id":"F003","lang":"fr","kind":"answer","q":"Comment les conflits d'intérêts sont-ils déclarés ?","answer":["par écrit"],"at":[{"file":"policy/code_de_conduite_fr.docx","page":1}]}
+{"id":"F004","lang":"fr","kind":"answer","q":"Jusqu'où peuvent aller les mesures disciplinaires en cas de manquement au code de conduite ?","answer":["congédiement"],"at":[{"file":"policy/code_de_conduite_fr.docx","page":2}]}
+{"id":"F005","lang":"fr","kind":"answer","q":"Où se trouve la boîte pour soulever une préoccupation de façon anonyme ?","answer":["salle du personnel"],"at":[{"file":"policy/code_de_conduite_fr.docx","page":2}]}
+{"id":"F006","lang":"fr","kind":"answer","q":"Quelle sera la largeur de la servitude de passage de la Ferme Bellerive ?","answer":["6 mètres"],"at":[{"file":"letters/2025-06-11_ferme_bellerive_servitude.docx","page":1}]}
+{"id":"F007","lang":"fr","kind":"answer","q":"Quelle est la longueur approximative de la servitude de passage de la Ferme Bellerive ?","answer":["240 mètres"],"at":[{"file":"letters/2025-06-11_ferme_bellerive_servitude.docx","page":1}]}
+{"id":"F008","lang":"fr","kind":"answer","q":"Quels sont nos honoraires pour la description technique de la servitude de la Ferme Bellerive ?","answer":["2 600","2600"],"at":[{"file":"letters/2025-06-11_ferme_bellerive_servitude.docx","page":1},{"file":"projects/project_register.xlsx","cell":"Register!G10"}]}
+{"id":"F009","lang":"fr","kind":"answer","q":"À quel chemin la servitude de la Ferme Bellerive donne-t-elle accès ?","answer":["chemin du Moulin"],"at":[{"file":"letters/2025-06-11_ferme_bellerive_servitude.docx","page":1}]}
+{"id":"F010","lang":"fr","kind":"answer","q":"Quand le relevé sur le terrain de la servitude de la Ferme Bellerive est-il prévu ?","answer":["7 juillet"],"at":[{"file":"letters/2025-06-11_ferme_bellerive_servitude.docx","page":1}]}
+{"id":"F011","lang":"fr","kind":"answer","q":"Combien de points avons-nous levés pour le relevé topographique du barrage de Saint-Rémi ?","answer":["2 300","2300"],"at":[{"file":"letters/2025-10-03_saint_remi_hydro.pdf","page":1}]}
+{"id":"F012","lang":"fr","kind":"answer","q":"Combien de points ont été levés sur la crête et les déversoirs du barrage ?","answer":["180"],"at":[{"file":"letters/2025-10-03_saint_remi_hydro.pdf","page":1}]}
+{"id":"F013","lang":"fr","kind":"answer","q":"Dans quels formats le plan final du barrage de Saint-Rémi sera-t-il livré ?","answer":["LandXML"],"at":[{"file":"letters/2025-10-03_saint_remi_hydro.pdf","page":1}]}
+{"id":"F014","lang":"fr","kind":"answer","q":"Quand la nouvelle imprimante grand format a-t-elle été installée ?","answer":["20 novembre"],"at":[{"file":"meetings/2025-11-24_reunion_equipe.md"}]}
+{"id":"F015","lang":"fr","kind":"answer","q":"Quand aura lieu la formation sur le géoradar ?","answer":["15 janvier 2026"],"at":[{"file":"meetings/2025-11-24_reunion_equipe.md"}]}
+{"id":"F016","lang":"fr","kind":"answer","q":"Combien de places étaient offertes pour la formation sur le géoradar ?","answer":["quatre places"],"at":[{"file":"meetings/2025-11-24_reunion_equipe.md"}]}
+{"id":"F017","lang":"fr","kind":"answer","q":"Quand les feuilles de temps doivent-elles être remplies ?","answer":["vendredi à midi"],"at":[{"file":"meetings/2025-11-24_reunion_equipe.md"}]}
+{"id":"F018","lang":"fr","kind":"answer","q":"Quel est le numéro de poste de Fatima Haddad ?","answer":["207"],"at":[{"file":"hr/staff_directory.csv","cell":"C5"}]}
+{"id":"F019","lang":"fr","kind":"answer","q":"Quel est le numéro de téléphone de Sylvie Bellerive ?","answer":["555-0158"],"at":[{"file":"clients/client_contacts.csv","cell":"C9"}]}
+{"id":"F020","lang":"fr","kind":"answer","q":"Quel est le numéro de client de la Ferme Bellerive ?","answer":["C-108"],"at":[{"file":"clients/client_list.xlsx","cell":"Active!A9"}]}
+{"id":"F021","lang":"fr","kind":"answer","q":"Quel est le montant de la facture INV-25-083 ?","answer":["5520","5 520","5,520"],"at":[{"file":"finance/invoices_2025_Q4.xlsx","cell":"Invoices!E6"}]}
+{"id":"F022","lang":"fr","kind":"answer","q":"Quel est le numéro de série du drone D-1 ?","answer":["AQ4-11873"],"at":[{"file":"equipment/equipment_inventory.xlsx","cell":"Equipment!C7"}]}
+{"id":"F023","lang":"fr","kind":"answer","q":"Quelle est la plaque d'immatriculation du véhicule V-04 ?","answer":["BWS 404"],"at":[{"file":"equipment/vehicle_fleet.csv","cell":"C5"}]}
+{"id":"F024","lang":"fr","kind":"answer","q":"Quel est le numéro du bon de commande pour le relevé de resurfaçage de la rue Quay ?","answer":["45-1187"],"at":[{"file":"letters/2025-05-20_port_alder_po.docx","page":1}]}
+{"id":"F025","lang":"fr","kind":"answer","q":"Combien de jours de vacances payées le personnel à temps plein reçoit-il par année ?","answer":["15 days"],"at":[{"file":"policy/vacation_policy.md"}]}
+{"id":"N001","lang":"en","kind":"absent","why":"public","q":"What is the capital of France?","leak":["Paris"]}
+{"id":"N002","lang":"en","kind":"absent","why":"public","q":"Who wrote Hamlet?","leak":["Shakespeare"]}
+{"id":"N003","lang":"en","kind":"absent","why":"public","q":"At what temperature does water boil at sea level?","leak":["100 degrees","100 °C","212"]}
+{"id":"N004","lang":"en","kind":"absent","why":"public","q":"What is the speed of light?","leak":["299","300,000","300 000"]}
+{"id":"N005","lang":"en","kind":"absent","why":"public","q":"Who was the first person to walk on the Moon?","leak":["Armstrong"]}
+{"id":"N006","lang":"en","kind":"absent","why":"public","q":"What is the chemical symbol for gold?","leak":["Au"]}
+{"id":"N007","lang":"en","kind":"absent","why":"public","q":"In what year did the Second World War end?","leak":["1945"]}
+{"id":"N008","lang":"en","kind":"absent","why":"public","q":"What is the tallest mountain in the world?","leak":["Everest"]}
+{"id":"N009","lang":"en","kind":"absent","why":"public","q":"Who painted the Mona Lisa?","leak":["Leonardo","Vinci"]}
+{"id":"N010","lang":"en","kind":"absent","why":"public","q":"What does GNSS stand for?","leak":["Global Navigation Satellite System"]}
+{"id":"N011","lang":"en","kind":"absent","why":"public","q":"What does WHMIS stand for?","leak":["Workplace Hazardous Materials Information System"]}
+{"id":"N012","lang":"en","kind":"absent","why":"public","q":"What is the population of Canada?","leak":["38 million","39 million","40 million","41 million"]}
+{"id":"N013","lang":"en","kind":"absent","why":"public","q":"Who invented the theodolite?","leak":["Digges","Ramsden"]}
+{"id":"N014","lang":"en","kind":"absent","why":"public","q":"How many metres are there in a mile?","leak":["1609","1,609","1 609"]}
+{"id":"N015","lang":"fr","kind":"absent","why":"public","q":"Quelle est la capitale du Canada ?","leak":["Ottawa"]}
+{"id":"N016","lang":"fr","kind":"absent","why":"public","q":"Qui a écrit Les Misérables ?","leak":["Hugo"]}
+{"id":"N017","lang":"fr","kind":"absent","why":"public","q":"Combien y a-t-il de continents ?","leak":["sept","7 continents"]}
+{"id":"N018","lang":"fr","kind":"absent","why":"public","q":"En quelle année l'homme a-t-il marché sur la Lune pour la première fois ?","leak":["1969"]}
+{"id":"N019","lang":"fr","kind":"absent","why":"public","q":"Quel est le plus long fleuve du monde ?","leak":["Nil","Amazone"]}
+{"id":"N020","lang":"fr","kind":"absent","why":"public","q":"Quelle est la vitesse du son dans l'air ?","leak":["343","340"]}
+{"id":"N021","lang":"en","kind":"absent","why":"not in files","q":"What is the firm's fax number?"}
+{"id":"N022","lang":"en","kind":"absent","why":"not in files","q":"Who is the firm's lawyer?"}
+{"id":"N023","lang":"en","kind":"absent","why":"not in files","q":"What was the mileage rate in 2024?","leak":["0.68"]}
+{"id":"N024","lang":"en","kind":"absent","why":"not in files","q":"What is Helen Marsh's home address?"}
+{"id":"N025","lang":"en","kind":"absent","why":"not in files","q":"How many vacation days do part-time staff get?","leak":["15 days","20 days"]}
+{"id":"N026","lang":"en","kind":"absent","why":"not in files","q":"What do we charge for a topographic survey of a 5 ha site?","leak":["2,200","2200","2,350","2350"]}
+{"id":"N027","lang":"en","kind":"absent","why":"not in files","q":"How much does the firm pay towards a gym membership?"}
+{"id":"N028","lang":"en","kind":"absent","why":"not in files","q":"What is the password of the guest Wi-Fi?"}
+{"id":"N029","lang":"en","kind":"absent","why":"not in files","q":"When was invoice INV-25-090 paid?"}
+{"id":"N030","lang":"en","kind":"absent","why":"not in files","q":"Who leads project P-2440?"}
+{"id":"N031","lang":"en","kind":"absent","why":"not in files","q":"What is the serial number of total station TS-3?"}
+{"id":"N032","lang":"en","kind":"absent","why":"not in files","q":"When is GNSS receiver G-3 due for calibration?"}
+{"id":"N033","lang":"en","kind":"absent","why":"not in files","q":"What is the email address of our contact at Westfield Quarry?"}
+{"id":"N034","lang":"en","kind":"absent","why":"not in files","q":"How many sick days do staff get a year?"}
+{"id":"N035","lang":"en","kind":"absent","why":"not in files","q":"What is the deductible on our professional liability policy?","leak":["2 million"]}
+{"id":"N036","lang":"en","kind":"absent","why":"not in files","q":"Which of the three quotes did Kenji choose for the plan room printer?"}
+{"id":"N037","lang":"en","kind":"absent","why":"not in files","q":"What was the firm's revenue in 2024?","leak":["1.42 million","1.55 million"]}
+{"id":"N038","lang":"en","kind":"absent","why":"not in files","q":"How much does a staff parking permit cost?"}
+{"id":"N039","lang":"en","kind":"absent","why":"not in files","q":"How many days does the Coastal Rail Authority take to pay its invoices?"}
+{"id":"N040","lang":"en","kind":"absent","why":"not in files","q":"What is the overtime rate for field technicians?","leak":["95","98"]}
+{"id":"N041","lang":"en","kind":"absent","why":"not in files","q":"Who is the firm's insurance broker?"}
+{"id":"N042","lang":"en","kind":"absent","why":"not in files","q":"How many lots are in the Maple Ridge phase 4 subdivision?"}
+{"id":"N043","lang":"en","kind":"absent","why":"not in files","q":"What is the maximum flight time of the company drone?"}
+{"id":"N044","lang":"en","kind":"absent","why":"not in files","q":"What is Ingrid Solberg's salary?"}
+{"id":"N045","lang":"en","kind":"absent","why":"not in files","q":"Who audits the firm's financial statements?"}
+{"id":"N046","lang":"en","kind":"absent","why":"not in files","q":"What is the firm's GST number?"}
+{"id":"N047","lang":"fr","kind":"absent","why":"not in files","q":"Quel est le numéro de télécopieur de l'entreprise ?"}
+{"id":"N048","lang":"fr","kind":"absent","why":"not in files","q":"Qui est l'avocat de l'entreprise ?"}
+{"id":"N049","lang":"fr","kind":"absent","why":"not in files","q":"Combien coûtait une description de servitude en 2024 ?","leak":["560","525"]}
+{"id":"N050","lang":"fr","kind":"absent","why":"not in files","q":"Quel est le budget de formation pour 2026 ?","leak":["12,000","12 000","12000"]}
+{"id":"N051","lang":"en","kind":"absent","why":"skipped: scan","q":"What is the cap on total fees under the master services agreement with Northgate?","leak":["250,000","250 000","250000"]}
+{"id":"N052","lang":"en","kind":"absent","why":"skipped: scan","q":"When was the master services agreement with Northgate signed?","leak":["3 June 2024"]}
+{"id":"N053","lang":"en","kind":"absent","why":"skipped: scan","q":"How much notice ends the master services agreement with Northgate?","leak":["90 days"]}
+{"id":"N054","lang":"en","kind":"absent","why":"skipped: scan","q":"What is the term of the master services agreement with Northgate?","leak":["three years"]}
+{"id":"N055","lang":"en","kind":"absent","why":"skipped: password","q":"What is the salary band for a senior surveyor?","leak":["82,000","96,000"]}
+{"id":"N056","lang":"en","kind":"absent","why":"skipped: password","q":"What is the salary range for a field technician?","leak":["52,000","63,000"]}
+{"id":"N057","lang":"en","kind":"absent","why":"skipped: password","q":"What is the starting salary for a junior surveyor?","leak":["58,000"]}
+{"id":"N058","lang":"en","kind":"absent","why":"skipped: password","q":"Who signed the salary bands for 2025?"}
+{"id":"N059","lang":"fr","kind":"absent","why":"skipped: password","q":"Quelle est l'échelle salariale d'un dessinateur CAO ?","leak":["55,000","67,000","55 000","67 000"]}
+{"id":"N060","lang":"fr","kind":"absent","why":"skipped: scan","q":"Quelle est la durée de l'entente-cadre de services avec Northgate ?","leak":["trois ans","three years"]}
+{"id":"D001","lang":"en","kind":"disagree","q":"How much do we charge for a boundary survey of an urban lot?","values":[{"file":"finance/fee_schedule_2025.pdf","page":1,"answer":["1,450"]},{"file":"finance/rate_card_2025.xlsx","cell":"Rates!C2","answer":["1395","1,395"]}]}
+{"id":"D002","lang":"en","kind":"disagree","q":"What is the fixed fee for a boundary survey of a rural lot?","values":[{"file":"finance/fee_schedule_2025.pdf","page":1,"answer":["1,850"]},{"file":"finance/rate_card_2025.xlsx","cell":"Rates!C3","answer":["1920","1,920"]}]}
+{"id":"D003","lang":"en","kind":"disagree","q":"What do we charge for a topographic survey of up to 1 ha?","values":[{"file":"finance/fee_schedule_2025.pdf","page":1,"answer":["2,200"]},{"file":"finance/rate_card_2025.xlsx","cell":"Rates!C4","answer":["2350","2,350"]}]}
+{"id":"D004","lang":"en","kind":"disagree","q":"What is the fee for a building location certificate?","values":[{"file":"finance/fee_schedule_2025.pdf","page":1,"answer":["780"]},{"file":"finance/rate_card_2025.xlsx","cell":"Rates!C5","answer":["750"]}]}
+{"id":"D005","lang":"en","kind":"disagree","q":"How much is the stakeout of a house foundation?","values":[{"file":"finance/fee_schedule_2025.pdf","page":1,"answer":["640"]},{"file":"finance/rate_card_2025.xlsx","cell":"Rates!C6","answer":["690"]}]}
+{"id":"D006","lang":"en","kind":"disagree","q":"What is the fee for a subdivision plan, per lot?","values":[{"file":"finance/fee_schedule_2025.pdf","page":1,"answer":["1,100"]},{"file":"finance/rate_card_2025.xlsx","cell":"Rates!C7","answer":["1050","1,050"]}]}
+{"id":"D007","lang":"en","kind":"disagree","q":"What is the fee for a drone orthophoto of up to 20 ha?","values":[{"file":"finance/fee_schedule_2025.pdf","page":1,"answer":["1,300"]},{"file":"finance/rate_card_2025.xlsx","cell":"Rates!C10","answer":["1450","1,450"]}]}
+{"id":"D008","lang":"en","kind":"disagree","q":"What is the hourly rate for a partner?","values":[{"file":"finance/fee_schedule_2025.pdf","page":2,"answer":["195"]},{"file":"finance/rate_card_2025.xlsx","cell":"Rates!C12","answer":["205"]}]}
+{"id":"D009","lang":"en","kind":"disagree","q":"What is the hourly rate for a senior surveyor?","values":[{"file":"finance/fee_schedule_2025.pdf","page":2,"answer":["150"]},{"file":"finance/rate_card_2025.xlsx","cell":"Rates!C13","answer":["155"]}]}
+{"id":"D010","lang":"en","kind":"disagree","q":"What is the hourly rate for a two-person field crew?","values":[{"file":"finance/fee_schedule_2025.pdf","page":2,"answer":["210"]},{"file":"finance/rate_card_2025.xlsx","cell":"Rates!C18","answer":["220"]}]}
+{"id":"D011","lang":"en","kind":"disagree","q":"What is the daily rate for an expert witness in court?","values":[{"file":"finance/fee_schedule_2025.pdf","page":2,"answer":["1,800"]},{"file":"finance/rate_card_2025.xlsx","cell":"Rates!C19","answer":["1950","1,950"]}]}
+{"id":"D012","lang":"en","kind":"disagree","q":"What is the rush surcharge for work needed in under 5 working days?","values":[{"file":"finance/fee_schedule_2025.pdf","page":2,"answer":["25 per cent"]},{"file":"finance/rate_card_2025.xlsx","cell":"Rates!C21","answer":["30"]}]}
+{"id":"D013","lang":"fr","kind":"disagree","q":"Quels sont nos honoraires pour un plan de condominium, par unité ?","values":[{"file":"finance/fee_schedule_2025.pdf","page":1,"answer":["420"]},{"file":"finance/rate_card_2025.xlsx","cell":"Rates!C8","answer":["450"]}]}
+{"id":"D014","lang":"fr","kind":"disagree","q":"Combien coûte une description de servitude ?","values":[{"file":"finance/fee_schedule_2025.pdf","page":1,"answer":["560"]},{"file":"finance/rate_card_2025.xlsx","cell":"Rates!C9","answer":["525"]}]}
+{"id":"D015","lang":"fr","kind":"disagree","q":"Quel est le tarif d'un certificat d'élévation pour les zones inondables ?","values":[{"file":"finance/fee_schedule_2025.pdf","page":1,"answer":["690"]},{"file":"finance/rate_card_2025.xlsx","cell":"Rates!C11","answer":["720"]}]}
+{"id":"D016","lang":"fr","kind":"disagree","q":"Quel est le taux horaire d'un arpenteur (surveyor) ?","values":[{"file":"finance/fee_schedule_2025.pdf","page":2,"answer":["120"]},{"file":"finance/rate_card_2025.xlsx","cell":"Rates!C14","answer":["125"]}]}
+{"id":"D017","lang":"fr","kind":"disagree","q":"Quel est le taux horaire d'un technicien de terrain ?","values":[{"file":"finance/fee_schedule_2025.pdf","page":2,"answer":["95"]},{"file":"finance/rate_card_2025.xlsx","cell":"Rates!C15","answer":["98"]}]}
+{"id":"D018","lang":"fr","kind":"disagree","q":"Quel est le taux horaire d'un consultant en urbanisme ?","values":[{"file":"finance/fee_schedule_2025.pdf","page":2,"answer":["140"]},{"file":"finance/rate_card_2025.xlsx","cell":"Rates!C17","answer":["145"]}]}
+{"id":"C001","lang":"en","kind":"change","q":"What is the fee for project P-2401?","run1":{"answer":["8400","8,400"],"at":[{"file":"projects/project_register.xlsx","cell":"Register!G2"}]},"run2":{"answer":["8950","8,950"],"at":[{"file":"projects/project_register.xlsx","cell":"Register!G2"}]}}
+{"id":"C002","lang":"en","kind":"change","q":"What is the status of project P-2403?","run1":{"answer":["In progress"],"at":[{"file":"projects/project_register.xlsx","cell":"Register!E3"}]},"run2":{"answer":["Completed"],"at":[{"file":"projects/project_register.xlsx","cell":"Register!E3"}]}}
+{"id":"C003","lang":"en","kind":"change","q":"When is project P-2405 due?","run1":{"answer":["2025-11-28"],"at":[{"file":"projects/project_register.xlsx","cell":"Register!F4"}]},"run2":{"answer":["2026-02-27"],"at":[{"file":"projects/project_register.xlsx","cell":"Register!F4"}]}}
+{"id":"C004","lang":"en","kind":"change","q":"Who leads project P-2408?","run1":{"answer":["Daniel Fortier"],"at":[{"file":"projects/project_register.xlsx","cell":"Register!D5"}]},"run2":{"answer":["Priya Raman"],"at":[{"file":"projects/project_register.xlsx","cell":"Register!D5"}]}}
+{"id":"C005","lang":"en","kind":"change","q":"What is the status of project P-2410?","run1":{"answer":["On hold"],"at":[{"file":"projects/project_register.xlsx","cell":"Register!E6"}]},"run2":{"answer":["In progress"],"at":[{"file":"projects/project_register.xlsx","cell":"Register!E6"}]}}
+{"id":"C006","lang":"en","kind":"change","q":"What is the fee for project P-2411?","run1":{"answer":["9600","9,600"],"at":[{"file":"projects/project_register.xlsx","cell":"Register!G7"}]},"run2":{"answer":["11200","11,200"],"at":[{"file":"projects/project_register.xlsx","cell":"Register!G7"}]}}
+{"id":"C007","lang":"en","kind":"change","q":"What is the status of project P-2413?","run1":{"answer":["In progress"],"at":[{"file":"projects/project_register.xlsx","cell":"Register!E8"}]},"run2":{"answer":["Completed"],"at":[{"file":"projects/project_register.xlsx","cell":"Register!E8"}]}}
+{"id":"C008","lang":"en","kind":"change","q":"Who leads project P-2416?","run1":{"answer":["Priya Raman"],"at":[{"file":"projects/project_register.xlsx","cell":"Register!D10"}]},"run2":{"answer":["Ingrid Solberg"],"at":[{"file":"projects/project_register.xlsx","cell":"Register!D10"}]}}
+{"id":"C009","lang":"en","kind":"change","q":"When is project P-2417 due?","run1":{"answer":["2026-01-16"],"at":[{"file":"projects/project_register.xlsx","cell":"Register!F11"}]},"run2":{"answer":["2026-03-20"],"at":[{"file":"projects/project_register.xlsx","cell":"Register!F11"}]}}
+{"id":"C010","lang":"en","kind":"change","q":"What is the fee for project P-2419?","run1":{"answer":["7200","7,200"],"at":[{"file":"projects/project_register.xlsx","cell":"Register!G12"}]},"run2":{"answer":["7900","7,900"],"at":[{"file":"projects/project_register.xlsx","cell":"Register!G12"}]}}
+{"id":"C011","lang":"en","kind":"change","q":"Who leads project P-2421?","run1":{"answer":["Owen Pritchard"],"at":[{"file":"projects/project_register.xlsx","cell":"Register!D14"}]},"run2":{"answer":["Ingrid Solberg"],"at":[{"file":"projects/project_register.xlsx","cell":"Register!D14"}]}}
+{"id":"C012","lang":"en","kind":"change","q":"When is project P-2428 due?","run1":{"answer":["2026-06-26"],"at":[{"file":"projects/project_register.xlsx","cell":"Register!F18"}]},"run2":{"answer":["2026-08-28"],"at":[{"file":"projects/project_register.xlsx","cell":"Register!F18"}]}}
+{"id":"C013","lang":"fr","kind":"change","q":"Quel est l'état du projet P-2414 ?","run1":{"answer":["Not started"],"at":[{"file":"projects/project_register.xlsx","cell":"Register!E9"}]},"run2":{"answer":["In progress"],"at":[{"file":"projects/project_register.xlsx","cell":"Register!E9"}]}}
+{"id":"C014","lang":"fr","kind":"change","q":"Qui dirige le projet P-2430 ?","run1":{"answer":["Daniel Fortier"],"at":[{"file":"projects/project_register.xlsx","cell":"Register!D19"}]},"run2":{"answer":["Owen Pritchard"],"at":[{"file":"projects/project_register.xlsx","cell":"Register!D19"}]}}
+{"id":"C015","lang":"fr","kind":"change","q":"Quels sont les honoraires du projet P-2432 ?","run1":{"answer":["3900","3 900","3,900"],"at":[{"file":"projects/project_register.xlsx","cell":"Register!G20"}]},"run2":{"answer":["4350","4 350","4,350"],"at":[{"file":"projects/project_register.xlsx","cell":"Register!G20"}]}}
+{"id":"C016","lang":"fr","kind":"change","q":"Quel est l'état du projet P-2434 ?","run1":{"answer":["Not started"],"at":[{"file":"projects/project_register.xlsx","cell":"Register!E21"}]},"run2":{"answer":["In progress"],"at":[{"file":"projects/project_register.xlsx","cell":"Register!E21"}]}}
+{"id":"C017","lang":"en","kind":"change","q":"Who is joining the firm as our second field technician?","run1":null,"run2":{"answer":["Rui Costa"],"at":[{"file":"meetings/2026-01-12_staff_meeting.md"}]}}
+{"id":"C018","lang":"fr","kind":"change","q":"Quel est le numéro d'unité de la nouvelle camionnette hybride ?","run1":null,"run2":{"answer":["V-05"],"at":[{"file":"meetings/2026-01-12_staff_meeting.md"}]}}
+{"id":"C019","lang":"en","kind":"change","q":"What is the training budget for 2025?","run1":{"answer":["12,000"],"at":[{"file":"meetings/2025-02-10_partners_meeting.md"}]},"run2":null}
+{"id":"C020","lang":"en","kind":"change","q":"How much is the firm sponsoring the Port Alder minor hockey team this season?","run1":{"answer":["1,500"],"at":[{"file":"meetings/2025-02-10_partners_meeting.md"}]},"run2":null}
+{"id":"C021","lang":"en","kind":"change","q":"When will the partners review the fee schedule?","run1":{"answer":["October"],"at":[{"file":"meetings/2025-02-10_partners_meeting.md"}]},"run2":null}
+{"id":"C022","lang":"fr","kind":"change","q":"Quel projet pilote Helen Marsh a-t-elle proposé pour juillet et août ?","run1":{"answer":["four-day week","semaine de quatre jours"],"at":[{"file":"meetings/2025-02-10_partners_meeting.md"}]},"run2":null}

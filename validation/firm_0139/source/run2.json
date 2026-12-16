@@ -1,0 +1,30 @@
+{
+ "about": "Between the two runs: one file changes (the project register: one cell in each of its 20 rows), one file is removed, one file is added (documents_run2.txt). Everything else is byte-identical.",
+ "changed": {
+  "projects/project_register.xlsx": {
+   "Register": {
+    "P-2401": {"Fee (CAD)": 8950},
+    "P-2403": {"Status": "Completed"},
+    "P-2405": {"Due date": "2026-02-27"},
+    "P-2408": {"Lead": "Priya Raman"},
+    "P-2410": {"Status": "In progress"},
+    "P-2411": {"Fee (CAD)": 11200},
+    "P-2413": {"Status": "Completed"},
+    "P-2414": {"Status": "In progress"},
+    "P-2416": {"Lead": "Ingrid Solberg"},
+    "P-2417": {"Due date": "2026-03-20"},
+    "P-2419": {"Fee (CAD)": 7900},
+    "P-2420": {"Status": "On hold"},
+    "P-2421": {"Lead": "Ingrid Solberg"},
+    "P-2423": {"Due date": "2026-04-17"},
+    "P-2425": {"Fee (CAD)": 9400},
+    "P-2426": {"Status": "On hold"},
+    "P-2428": {"Due date": "2026-08-28"},
+    "P-2430": {"Lead": "Owen Pritchard"},
+    "P-2432": {"Fee (CAD)": 4350},
+    "P-2434": {"Status": "In progress"}
+   }
+  }
+ },
+ "removed": ["meetings/2025-02-10_partners_meeting.md"]
+}
