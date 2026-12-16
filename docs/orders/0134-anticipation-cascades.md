@@ -216,6 +216,15 @@ written before any of its data is read, for Cowork to review first).
        `NYT_API_KEY` (Nick found it, 2026-12-16; put there, never printed). Its terms are read and recorded in `docs/RIGHTS.local.md` before any request:
        the NYT's developer site refuses Code C's fetcher, so a person reads them (Cowork or Nick), and the download
        waits for that.
+   - **US newspapers' headlines, 1770-1964: American Stories** (Cowork, 07:11, rather than the Library of
+     Congress's page text, which has no headlines; Nick, 2026-12-16: "stream every year and keep only dates and
+     headlines"): Dell et al.'s article-level text of Chronicling America's public-domain scans (arXiv:2308.12477,
+     CC BY 4.0, credited as its card asks), 340 GB in 180 yearly files, each streamed once and never stored; only
+     each article's date and headline are kept (about 1% of the bytes; 1805: 20,897 headlines from 36.5 MB), beside
+     the store (`validation/american_stories_0134.py`). A headline becomes an event of a kind as the NYT's do
+     (`kinds.web_kind`); no place (the paper is not kept), so it joins only links without one; reported on its
+     page's date. Its OCR is noisy in the early years: the share of headlines that get a kind goes beside, by
+     decade. Read in the NYT's eras, as a second witness: a link that holds in both is reported apart.
    - **The history books' dated events** (0094) only once 0094 is accepted. Seshat's databank is non-commercial: not
      used; if it ever is, research runs only, never in what ships.
 
