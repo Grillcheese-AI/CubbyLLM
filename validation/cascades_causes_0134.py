@@ -1,8 +1,8 @@
 """validation/cascades_causes_0134.py -- order 0134, step 4 (items 12 and the question): the causes the fetched pages
 state, counted per link, and H-P9's second part read on step 1b's links.
 
-    python validation/cascades_causes_0134.py [--source pool|export|mentions] [--store <step 1's events.sqlite>]
-        [--seed 0]
+    python validation/cascades_causes_0134.py [--source pool|export|mentions|coverage|coverage_archive]
+        [--store <step 1's events.sqlite>] [--seed 0]
 
 Offline. The reports: ``export``, the export rows' own URLs (``cascades_pages_0134.py`` picked, ``.._read.py``
 fetched: ``pages_pick.jsonl``, ``pages_read.jsonl``, ``pages/``); ``mentions``, two mentions of each B event from
@@ -22,7 +22,8 @@ report is its URL: one URL counts once in an episode, and a page fetched by eith
   links whose reports state another cause more often than A.
 - **Beside, not a line:** how many read pages name a fight at all (root 19's words in the kinds' list), and the counts
   over those pages alone; and, wider, how many name any violence (roots 18 to 20: attack, fight, mass violence).
-- **The 100 causes for Nick** (seed 0) go beside the store (``causes_100_<source>.md``), with their sentences, sites and dates:
+- **The 100 causes for Nick** (seed 0) go beside the store (``causes_100_<source>.md``), with their sentences, sites
+  and dates:
   sentences from news sites stay out of the public repo; the log keeps the counts.
 
 No look-ahead: every report was picked from GDELT rows reported before 2026 (``cascades_pages_0134.py``; a page
@@ -117,7 +118,8 @@ def question(per_link: dict, firings: dict) -> dict:
 
 
 def pooled(folder: pathlib.Path, source: str) -> tuple[list[dict], dict]:
-    """(the picked reports, each with its URL's ``key``, one a URL an episode; {key: read record with its page's path})."""
+    """(the picked reports, each with its URL's ``key``, one a URL an episode;
+    {key: read record with its page's path})."""
     from cascades_mentions_0134 import key_of
     load = lambda name: [json.loads(x) for x in (folder / name).read_text(encoding="utf-8").splitlines() if x] \
         if (folder / name).exists() else []
@@ -126,23 +128,38 @@ def pooled(folder: pathlib.Path, source: str) -> tuple[list[dict], dict]:
         k = gid_key[r["gid"]] = key_of(r["url"]) if r.get("url") else f"gid:{r['gid']}"
         if reads.get(k, {}).get("page") != "read":
             reads[k] = dict(r, path=folder / "pages" / f"{r['gid']}.html.gz")
-    for r in load("mentions_read.jsonl"):
-        if reads.get(r["key"], {}).get("page") != "read":
-            reads[r["key"]] = dict(r, path=folder / "pages_m" / f"{r['key']}.html.gz")
+    for name, sub in (("mentions_read.jsonl", "pages_m"), ("coverage_read.jsonl", "pages_c"),
+                      ("archive_read.jsonl", "pages_a")):               # archived pages carry ``archived``
+        for r in load(name):
+            if reads.get(r["key"], {}).get("page") != "read":
+                reads[r["key"]] = dict(r, path=folder / sub / f"{r['key']}.html.gz")
+    if source in ("coverage", "coverage_archive"):   # item 11 widened: every episode, its B happening's pages until 2
+        done = {r["b"]: r["read"] for r in load("coverage_done.jsonl")}
+        if source == "coverage_archive":             # with the Archive's copies, counted beside, never silently
+            for r in load("archive_done.jsonl"):
+                done[r["b"]] = done.get(r["b"], []) + r["archived"]
+        picks = [dict(p, key=k, site=reads.get(k, {}).get("site", p["site"]))   # the page's own site
+                 for p in load("pages_pick_all.jsonl") for k in done.get(p["b"], [])]
+        return dedup(picks), reads
     picks = [dict(p, key=gid_key[p["gid"]]) for p in load("pages_pick.jsonl") if p["gid"] in gid_key] \
         if source in ("export", "pool") else []
     picks += load("mentions_pick.jsonl") if source in ("mentions", "pool") else []
+    return dedup(picks), reads
+
+
+def dedup(picks: list[dict]) -> list[dict]:
+    """One report a URL an episode, in the picks' order."""
     seen, out = set(), []
     for p in picks:
         if (p["link"], p["episode"], p["key"]) not in seen:
             seen.add((p["link"], p["episode"], p["key"]))
             out.append(p)
-    return out, reads
+    return out
 
 
 def main() -> None:
     ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
-    ap.add_argument("--source", choices=("pool", "export", "mentions"), default="pool")
+    ap.add_argument("--source", choices=("pool", "export", "mentions", "coverage", "coverage_archive"), default="pool")
     ap.add_argument("--store")
     ap.add_argument("--seed", type=int, default=0)
     ap.add_argument("--log")
@@ -182,7 +199,9 @@ def main() -> None:
                      f"\"{c.cue}\"{claim}\n   > {c.sentence}\n\n")
     total = lambda d, k: sum(c[k] for c in d.values())
     log = {"source": a.source, "reports_picked": len(picks), "urls": len({p["key"] for p in picks}),
-           "pages_read": len(found), "pages_read_share": round(len(found) / max(1, len({p["key"] for p in picks})), 3), "sentences": n_sent, "causes": len(every),
+           "pages_read": len(found), "pages_read_archived": sum(1 for g in found if reads[g].get("archived")),
+           "pages_read_share": round(len(found) / max(1, len({p["key"] for p in picks})), 3),
+           "sentences": n_sent, "causes": len(every),
            "causes_of_b": sum(1 for _, c in every if c.effect == B),
            "claims": sum(1 for _, c in every if c.claimant),
            "by_cue": dict(collections.Counter(c.cue for _, c in every).most_common()),

@@ -48,14 +48,14 @@ def urls_at(body: bytes, gids: set[int]) -> dict[int, str]:
     return out
 
 
-def page_of(url: str, out: pathlib.Path, timeout: float) -> dict:
+def page_of(url: str, out: pathlib.Path, timeout: float, robots: bool = True) -> dict:
     """The page's record: read (its bytes, language, text size; the body kept gzipped in ``out``) or gone with its
-    reason."""
+    reason. ``robots=False`` only where the caller has read the site's robots.txt itself (the Archive's)."""
     from cubby_serve.sources import safe_fetch
     from cubbyllm.sources.web_pages import parse_page
     t = time.time()
     try:
-        page = safe_fetch.fetch(url, timeout=timeout)
+        page = safe_fetch.fetch(url, timeout=timeout, robots=robots)
     except safe_fetch.Refused as e:
         return {"page": "gone", "reason": e.reason, "page_bytes": 0, "seconds": round(time.time() - t, 1)}
     except Exception as e:                                              # noqa: BLE001 -- one page never stops the read

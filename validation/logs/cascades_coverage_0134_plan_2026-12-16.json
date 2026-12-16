@@ -1,0 +1,11 @@
+{
+ "hours": 24,
+ "asked_hours": 24,
+ "rows": 8858,
+ "gids": 7470,
+ "files": 283804,
+ "mean_file_bytes": 222599,
+ "estimate_gb": 63.2,
+ "free_gb": 556.3,
+ "allowed_gb": 111.3
+}
