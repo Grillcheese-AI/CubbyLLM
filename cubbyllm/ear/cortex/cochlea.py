@@ -15,6 +15,9 @@
   timing when its mean rate saturates), turned into spikes by a seeded inhomogeneous Bernoulli draw a sample, with an absolute refractory period
   (0.75 ms) and a relative one (decaying over 1 ms). The same waveform and seed give the same spikes, bit for bit.
 
+- **The efferent reflex** (``reflex.py``, order 0131's second redo): off by default (``reflex=None``); given its
+  constants (a dict), it turns each channel's hair-cell output down in steady noise, before the nerve.
+
 Wired: STANDALONE (``cubbyllm.ear.cortex``).
 """
 from __future__ import annotations
@@ -125,6 +128,7 @@ class Cochlea:
     hi: float = 7500.0
     fs: int = FS
     seed: int = 131
+    reflex: dict | None = None        # the efferent reflex's constants; None (the default): off, the cochlea as before
 
     def __post_init__(self) -> None:
         self.cf = erb_space(self.lo, self.hi, self.channels)
@@ -136,6 +140,9 @@ class Cochlea:
         x = scaled(x)
         bm = basilar(x, self.cf, self.fs)
         ihc = hair_cell(bm, self.fs)
+        if self.reflex is not None:
+            from .reflex import apply
+            ihc = apply(ihc, self.fs, **self.reflex)
         r, names = rates(ihc, self.fs)
         return {"bm": bm.astype(np.float32), "ihc": ihc.astype(np.float32), "rate": r,
                 "spikes": spikes(r, self.fs, self.seed), "cf": self.cf, "classes": names,
