@@ -130,6 +130,10 @@ effect of everything"; Cowork, 06:15; written by Code C before any run, for Cowo
    seven reads at about 10 on six threads: about 7 hours, after step 4's fetch.
    - *Read with care:* Y = 2017 learns on less than two years, and its 24-month window starts at the history's first
      day; GDELT's volume by month goes beside every year.
+   - *The shuffled control* (Cowork, 2026-12-16, 07:48; not a line): the same links, A's firings and forecasts, each
+     firing's outcome read 12 months later (B within L days and D km of A's place, a year after A's day); the same
+     gate on those firings. The roots that pass there are what chance gives at this many roots: the two counts side
+     by side.
 
 **Step 1g: the outside check, WorldReasoner v2.1** (Cowork, 2026-12-16, 07:11; Nick accepted its gate; written by
 Code C before any of its records is read, for Cowork's review; after 1d).
@@ -178,16 +182,24 @@ written before any of its data is read, for Cowork to review first).
 4j. **Eras, walk-forward.** Links mined only on what was reported before each era, scored on it, as in 1d; a link
    counts as a pattern only if it holds across eras, not in one year. The eras, fixed here: 1979-1989, 1990-1999,
    2000-2009, 2010-2014 (GDELT 1.0), 2015-2023 (GDELT 2.0, 1d).
-   - **GDELT 1.0's history, 1979 to 2015** (the same CAMEO coding; open): its file list and size measured and written
-     to the inbox before it is fetched (Nick's line for 0134: 20% of the data disk's free space). Its coverage grows
-     many times over those years: every era is read against its own base rates and burst baseline, and its volume
-     by month goes beside. Measured 2026-12-16 (GDELT's file list): 798 files from 1979 to 2015-02-17, 13.27 GB
-     zipped (14 MB for 1979, 3.3 GB for 2014).
-     - *The report time (open, Cowork rules before any row is read):* GDELT 1.0's codebook (v1.03, 2013-08-25) says
-       rows before April 1, 2013 have 57 fields, no URL, and a DATEADDED that is "the date the event was added to
-       the database", so the backfile's rows carry their processing date, not when they were reported. Proposed: a
-       row before April 2013 is put as reported the day after its event day (as UCDP's rows are put after its
-       release), and its eras' reads say so; from April 2013, DATEADDED as GDELT 2.0's rows.
+   - **GDELT 1.0's history, 1979 to 2015** (the same CAMEO coding; open; cite GDELT). Its coverage grows many times
+     over those years: every era is read against its own base rates and burst baseline, and its volume by month goes
+     beside. GDELT 1.0 only (no Mentions, no GKG); 2015-2023 stays on 2.0, as 1d.
+     - *The source* (Nick and Cowork, 2026-12-16, 07:15 and 07:48; it replaces GDELT's 798 ZIPs, 13.27 GB): the
+       parquet snapshot `hsilvosa/gdelt-events` (the GDELT 1.0 event database 1979 to 2026-08-14, 889,592,605
+       rows in one typed 59-column schema, the 57- and 58-field layouts joined; 929 zstd shards, 45.2 GB; every row
+       keeps its `source_archive`; its author credited beside GDELT). Only the columns and dates 1f needs are read
+       (a column projection and a date filter), the compact copy kept on the data disk; if projection over the
+       network misbehaves, the whole snapshot (up to 45 GB, keeping three times its size free).
+     - *Checked against GDELT before any read:* three of GDELT's own archives (one annual before 2006, one monthly
+       2006-2013, one daily after 2013) fetched from GDELT, their row counts and a hash of their rows compared with
+       the snapshot's rows of that `source_archive`; any mismatch stops the step and goes to Cowork.
+     - *Dropped and noted:* the rows dated 1920-01-01 to 1920-01-06 (a source anomaly, per its card; 536,074 by its
+       count, the count read reported); two daily archives missing (2022-11-10 and 2023-03-23), outside 1f's eras.
+     - *The report time* (ruled by Cowork, 07:15, as proposed): GDELT 1.0's codebook (v1.03, 2013-08-25) says rows
+       before April 1, 2013 carry a DATEADDED that is "the date the event was added to the database", not when they
+       were reported. A row before April 2013 is put as reported the day after its event day, and every read of
+       those eras says so; from April 2013, DATEADDED as GDELT 2.0's rows.
    - **ICEWS (1995 on) and UCDP's GED (1989 on)**, 1e's, as long series over the same eras.
    - **Wikidata's dated cause and effect statements** between historical events ("has cause", "has effect",
      "followed by", with their dates), already in the store (0055), no download: for each link's two kinds, how many
@@ -212,10 +224,11 @@ written before any of its data is read, for Cowork to review first).
        24 months before for the base rates, cut to the held months) lies in held months; this is reported as the
        sample's read, never as the century's. The missing months (about 1,800) wait for the download below.
      - *The download* (Nick: "we can always download the missing archives"; Cowork, 06:21): the Archive API, one
-       request a month, kept compact on the data disk (the fields above), with Nick's key in `validation/.env` as
-       `NYT_API_KEY` (Nick found it, 2026-12-16; put there, never printed). Its terms are read and recorded in `docs/RIGHTS.local.md` before any request:
-       the NYT's developer site refuses Code C's fetcher, so a person reads them (Cowork or Nick), and the download
-       waits for that.
+       request a month, kept compact on the data disk (the fields above). Nick's key is read at run time from his
+       own file (`NYT_API_KEY_FILE`, a local path; never copied, printed or logged). The terms are as Nick read them
+       (2026-12-16; recorded by Cowork in `docs/RIGHTS.local.md`): internal research only, nothing from the NYT
+       served, quoted, committed or used in a public build; his pace, 500 requests a day and 5 a minute, 12 s
+       apart: at most 480 in any 24 hours, by a ledger of every request kept across restarts; a 429 stops it.
    - **US newspapers' headlines, 1770-1964: American Stories** (Cowork, 07:11, rather than the Library of
      Congress's page text, which has no headlines; Nick, 2026-12-16: "stream every year and keep only dates and
      headlines"): Dell et al.'s article-level text of Chronicling America's public-domain scans (arXiv:2308.12477,
@@ -353,7 +366,8 @@ The count never changes whether a link acts: the record decides that.
   fewer than 5 years is reported as "one era's", not as passing.
 - **Kill, per B root:** pooled skill at or below 0 against either base rate.
 - **Reported beside:** every year's skill against both base rates and its firings; GDELT's counts by month; right,
-  wrong and refused per root; root 19's result set beside 1b's 2026 read, which stands.
+  wrong and refused per root; root 19's result set beside 1b's 2026 read, which stands; the shuffled control's
+  passing roots (outcomes 12 months later, the same line) beside the read's, as two counts.
 
 **Step 1g** (written 2026-12-16, before any of its records is read):
 - **No line:** an outside check, reported beside 1c's and 1d's reads: per acting link, the reference edges matching

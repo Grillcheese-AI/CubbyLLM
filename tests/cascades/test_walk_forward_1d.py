@@ -56,3 +56,24 @@ def test_each_year_learns_only_before_it_and_is_scored_on_it_alone(tmp_path):
     months = {f[0] for x in firings for f in x["firings"]}
     assert months and all(m.startswith("2023-") for m in months)
     assert not (out / "_firings_2023.jsonl").exists()                # the year's file is whole or absent
+    assert (out / "firings_2023_control.jsonl").exists()               # the control beside it
+
+
+def test_the_control_keeps_the_read_s_firings_and_reads_each_outcome_a_year_later(tmp_path):
+    from cubbyllm.cascades import fresh, mine, record
+    from cubbyllm.cascades.frame import Frame
+    store = EventStore(tmp_path / "events.sqlite")
+    store.add(world(first=dt.date(2021, 1, 1), last=dt.date(2024, 12, 31)))
+    first = day_of(dt.date(2021, 1, 1))
+    span = record.months("2023-01", "2023-12")
+    horizon = dt.datetime(2024, 1, 31, tzinfo=dt.timezone.utc)
+    frame = Frame.from_store(store, horizon, mine.MIN_SOURCES, first)
+    late = Frame.from_store(store, horizon + dt.timedelta(days=d1.SHIFT), mine.MIN_SOURCES, first)
+    link = Link("planted", "learned", Pattern(("cameo:14",), place="XX"), Pattern(("cameo:17",)),
+                Relation(same_place="country"), lag=7, km=50.0)
+    last_day = day_of(dt.date(2023, 12, 31))
+    read, control = d1.score_both(frame, late, link, span, last_day)
+    assert read["firings"] == fresh.score(frame, link, span, last_day)["firings"]       # the read is 1b's, unchanged
+    assert [f[:4] for f in control["firings"]] == [f[:4] for f in read["firings"]]     # the same firings
+    assert sum(f[4] for f in control["firings"]) < sum(f[4] for f in read["firings"])  # a planted cascade's B is not
+    # there a year later
