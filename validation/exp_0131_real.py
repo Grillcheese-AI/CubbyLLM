@@ -40,6 +40,7 @@ FS = 16000
 HERE = pathlib.Path(__file__).resolve().parent
 FRENCH = ("mls_french_dev", "mls_french_test", "mls_french_9_hours", "worldspeech_fr_ca")
 REFLEX_FILE = HERE / "hearing_0131" / "reflex.json"          # the reflex's constants, written by the setting rule
+LONG_S = 30                         # an item over this (WorldSpeech's longest, to 87 s) takes ~8 GB: read one at a time
 _SHEET = None
 
 
@@ -121,8 +122,11 @@ def jobs(a) -> list[dict]:
     noise = json.loads((HERE / "hearing_0131" / "noise.json").read_text(encoding="utf-8"))["items"] \
         if any(c != "clean" for c in a.conds.split(",")) else {}
     consts = json.loads(REFLEX_FILE.read_text(encoding="utf-8"))["constants"] if "on" in a.reflex.split(",") else None
+    only = set(json.loads(pathlib.Path(a.only).read_text(encoding="utf-8"))["items"]) if a.only else None
     out = []
     for s, spk, utt in items(dev, a.sets.split(",")):
+        if only is not None and s in {k.split("/")[0] for k in only} and f"{s}/{spk}/{utt}" not in only:
+            continue                                    # a set the list names: only its listed utterances
         j = al / s / spk / f"{utt}.json"
         if not j.exists():
             continue                                    # the aligner failed on it: dropped, and counted by the decode
@@ -147,13 +151,18 @@ def main() -> None:
     ap.add_argument("--conds", default="clean")
     ap.add_argument("--reflex", default="off")
     ap.add_argument("--workers", type=int, default=6)
+    ap.add_argument("--only", help="a JSON list ({'items': ['set/speaker/utt', ...]}): in the sets it names, only these")
     a = ap.parse_args()
     js = jobs(a)
-    print(f"{len(js)} items", flush=True)
+    long = [j for j in js if os.path.getsize(j["wav"]) > LONG_S * 2 * FS]
+    print(f"{len(js)} items ({len(long)} over {LONG_S} s, read one at a time first)", flush=True)
     from multiprocessing import get_context
-    with get_context("spawn").Pool(min(a.workers, 6), maxtasksperchild=20) as pool:
-        for i, line in enumerate(pool.imap_unordered(one, js), 1):
-            print(f"{time.strftime('%H:%M:%S')} {i}/{len(js)} {line}", flush=True)
+    i = 0
+    for part, width in ((long, 1), ([j for j in js if j not in long], min(a.workers, 6))):
+        with get_context("spawn").Pool(width, maxtasksperchild=20) as pool:
+            for line in pool.imap_unordered(one, part):
+                i += 1
+                print(f"{time.strftime('%H:%M:%S')} {i}/{len(js)} {line}", flush=True)
 
 
 if __name__ == "__main__":

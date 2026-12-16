@@ -637,7 +637,12 @@ about 2 hours on six threads. The card is not needed.
   - at most 100 phones a speaker, picked by seed 131;
   - ten folds by speaker: no phone is predicted by a model that saw its speaker;
   - the protocol (`FROZEN`) is unchanged. Flagged to Cowork; nothing before the decoding depends on it.
-- **What is read:** the gate's sets, clean and at 20, 10 and 5 dB, the reflex off and on; WorldSpeech as Cowork answers.
+- **What is read:** the gate's sets, clean and at 20, 10 and 5 dB, the reflex off and on.
+- **WorldSpeech (Cowork, 07:48: one segment a sitting):** the first of each sitting's seeded picks that the aligner
+  aligned, listed in `validation/hearing_0131/worldspeech_one.json` (304 segments, 1.54 h) before any read. Read
+  clean and at 10 dB, the reflex off (the gate's two conditions), on three processes so Code C's run can share the
+  CPU. Its 18 segments over 30 s are read one at a time (the longest needs about 8 GB). Ten folds by sitting.
+- **The folds (Cowork, 07:48: yes):** at most 100 phones a speaker, ten folds by speaker, `FROZEN` unchanged.
   An utterance the aligner fails on is dropped and counted.
 - **The alignments:** every gate utterance (295 of 295); WorldSpeech 1,182 of 1,184 (2 dropped). The aligner marked
   0.4–0.5% of LibriSpeech's words `spn`, 1.8–2.4% of MLS's, none of ElevenLabs' or Nick's.

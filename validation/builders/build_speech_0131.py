@@ -97,7 +97,8 @@ def sitting(url: str) -> str:
     return f"{m.group(1)}_{m.group(2)}" if m else "unknown"
 
 
-def worldspeech(src: Path, out: Path, rng: random.Random, cer: float = 0.05) -> dict:
+def worldspeech_picks(src: Path, rng: random.Random, cer: float = 0.05):
+    """The segments under the CER line by sitting, and each sitting's seeded picks in the order drawn."""
     files = sorted((src / "worldspeech_fr_ca").glob("test-*.parquet"))
     keep, seen = defaultdict(list), 0
     for fi, path in enumerate(files):
@@ -105,7 +106,27 @@ def worldspeech(src: Path, out: Path, rng: random.Random, cer: float = 0.05) -> 
             seen += 1
             if r["cer"] is not None and r["cer"] <= cer:
                 keep[sitting(r["source_url"])].append((r["segment_id"], fi, i))
-    pick = {(fi, i) for s in sorted(keep) for _sid, fi, i in rng.sample(sorted(keep[s]), min(4, len(keep[s])))}
+    order = {s: rng.sample(sorted(keep[s]), min(4, len(keep[s]))) for s in sorted(keep)}
+    return files, keep, seen, order
+
+
+def one_a_sitting(src: Path, align: Path, path: Path) -> int:
+    """Cowork, 2026-12-16 07:48: one WorldSpeech segment a sitting, the first of its seeded picks the aligner aligned."""
+    _f, _k, _s, order = worldspeech_picks(src, random.Random(SEED + 2))
+    got = []
+    for s, picks in order.items():
+        ok = [sid for sid, _fi, _i in picks if (align / "worldspeech_fr_ca" / s / f"{sid}.json").exists()]
+        if ok:
+            got.append(f"worldspeech_fr_ca/{s}/{ok[0]}")
+    path.write_text(json.dumps({"order": "0131", "rule": "one segment a sitting: the first of its seeded picks "
+                                "(seed 133) that the aligner aligned", "sittings": len(order), "items": got},
+                               indent=1), encoding="utf-8")
+    return len(got)
+
+
+def worldspeech(src: Path, out: Path, rng: random.Random, cer: float = 0.05) -> dict:
+    files, keep, seen, order = worldspeech_picks(src, rng, cer)
+    pick = {(fi, i) for s in order for _sid, fi, i in order[s]}
     spk = {}
     for fi, path in enumerate(files):
         for i, r in enumerate(parquet_rows(path, ["audio", "human_transcript", "source_url", "segment_id"])):
@@ -141,10 +162,15 @@ def pangram(ear: Path, out: Path) -> dict:
 def main(argv=None) -> None:
     ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
     ap.add_argument("--src", required=True)
-    ap.add_argument("--ear", required=True)
-    ap.add_argument("--out", required=True)
-    ap.add_argument("--speakers", required=True)
+    ap.add_argument("--ear")
+    ap.add_argument("--out")
+    ap.add_argument("--speakers")
+    ap.add_argument("--one-a-sitting", help="write only WorldSpeech's one-a-sitting list here (needs --align)")
+    ap.add_argument("--align", help="the aligner's output folder")
     a = ap.parse_args(argv)
+    if a.one_a_sitting:
+        print(one_a_sitting(Path(a.src), Path(a.align), Path(a.one_a_sitting)), "segments")
+        return
     src, out = Path(a.src), Path(a.out)
     got = {}
     got.update(librispeech(src, out, random.Random(SEED)))
