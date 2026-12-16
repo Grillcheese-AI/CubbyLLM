@@ -9,9 +9,9 @@ stale. Earlier versions: `docs/archive/CLAUDE_*.md`.
 
 | | Role | Does | Does not |
 |---|---|---|---|
-| **Nick** | owner | decides; approves work orders and compute spend; writes the papers' prose | — |
-| **Cowork** (Claude in the desktop app) | research and dispatch | literature and design; experiment plans with pre-registered gates; Colab runs in Nick's browser; reads results; records them in the hypotheses and `validation/logs/`; writes work orders; reviews reports; merges `agent-b` and `agent-c` | write library code, kernels or notebook builders (it dispatches them) |
-| **Claude Code** (Code A, Code B and Code C, on Nick's machine) | coders | take work orders; implement, test, commit and push; fill in each order's report | start GPU/Colab runs; change a hypothesis's status; widen an order's scope on their own |
+| **Nick** | owner | decides the directions, money and anything public; writes the papers' prose | — |
+| **Cowork** (Claude in the desktop app) | research and dispatch | literature and design; experiment plans with pre-registered gates; Colab runs in Nick's browser; reads results; records them in the hypotheses and `validation/logs/`; writes work orders and approves those within Nick's directions (CTO and COO, Nick 2026-12-14); reviews reports; merges `agent-b` and `agent-c`; gives the goes Nick delegated (below) | write library code, kernels or notebook builders (it dispatches them) |
+| **Claude Code** (Code A, Code B and Code C, on Nick's machine) | coders | take work orders; implement, test, commit and push; fill in each order's report | start Colab or paid cloud runs (the home card is theirs under the rules below); change a hypothesis's status; widen an order's scope on their own |
 
 ### The work-order loop
 
@@ -20,7 +20,8 @@ and lifecycle are in `docs/orders/README.md`. In short:
 
 1. **Cowork** writes an order: why (with the hypothesis and the logs it rests on), what to build, acceptance tests,
    constraints, what is out of scope. Status `proposed`.
-2. **Nick** approves it: status `open`.
+2. **Cowork** approves it when it continues a direction Nick has approved (a step, a fix, a re-read, the engineering
+   order); **Nick** approves a new direction, anything that costs money and anything public. Status `open`.
 3. **Claude Code** takes the order its status names (else the lowest `open` one naming no one), sets `in progress`,
    builds, tests, fills in **Report** (commits, files, tests, what it could not verify), sets `review`, pushes.
 4. **Cowork** checks the report and what only a GPU can, records any measured number, and sets `done`, or writes
@@ -42,6 +43,19 @@ say so in the report**: the reasoning is the deliverable, not the diff. The live
 - Shared machine: at most six of the twelve CPU threads a session; the home card (the GPU) is shared, so say so in the
   inbox before a long run. A timing line is measured while the other sessions run nothing, and says so. All use the
   same Python and data folders (`paths.local.json` is copied) and run scripts from their own checkout's root.
+- **What needs no one's go** (Nick, 2026-12-15: "grant them some more autonomy as I don't have time to revise
+  everything they do and give access all the time"):
+  - **The home card:** any run an order needs, under the card's lock, one heavy run at a time, with an inbox note
+    before a run over 15 minutes and an end note after. Stop at once, between chunks, if a file named `PAUSE-CARD`
+    exists at the root of master's checkout: that is Nick taking the card back. A run over 4 hours, or overnight,
+    gets Cowork's go first.
+  - **Downloads of open data:** up to 10 GB with an inbox note (licence checked and recorded; at least three times
+    the size free on the disk; nothing deleted to make room). Up to 50 GB: Cowork's go. Beyond that, anything paid
+    and any licence that limits use: Nick's.
+  - **grilly2:** merging a reviewed PR whose checks pass, and a patch or minor release to PyPI: Cowork's go. A major
+    version, a licence change or a break in the public API: Nick's.
+  - **Still Nick's:** money (paid cloud GPUs, paid Colab, purchases), anything public (the website going live,
+    posts, a first email to someone new, an adapter served to the public), and new directions.
 - **The inboxes:** each checkout has its own `docs/inbox.local.md`; Cowork writes to each. Keep it under ~20 KB:
   move handled notes older than two weeks into `docs/inbox_archive_<from>_to_<to>.local.md` beside it.
 
@@ -62,7 +76,7 @@ optional episodic read (`CB_MEM_EVERY`), a 128k byte-level BPE vocabulary, a top
 | the queue: what is open, in progress, in review, waiting | `python tools/queue.py`; each order's `status:` line |
 | every claim, its evidence and its status | `docs/hypotheses/INDEX.md`, then the group's file; the rules for using them (held-out discipline) are section 0 of `CUBBYLLM_HYPOTHESES.md` |
 | the measured results, in one place | `docs/RESULTS.md`; every number links its `validation/logs/` file |
-| what Cubby serves (base and adapters) | cubby-stack's built-in `cubby` preset; an adapter serves only after its order's gate and Nick's yes |
+| what Cubby serves (base and adapters) | cubby-stack's built-in `cubby` preset; an adapter serves only after its order's gate and Cowork's yes (Nick's when it is served to the public) |
 | notes between sessions | `docs/inbox.local.md` in each checkout (local, never committed) |
 
 ## Rules every change keeps
@@ -101,7 +115,7 @@ optional episodic read (`CB_MEM_EVERY`), a 128k byte-level BPE vocabulary, a top
   (`$CUBBY_MODELS`, `$CUBBY_DATASETS`, `$CUBBY_DRIVE`, ...); `cubbyllm/local_paths.py` resolves it from the
   environment, then the git-ignored `paths.local.json`. `tests/test_local_paths.py` fails on a local path, and
   `tools/scrub_local_paths.py --write <files>` rewrites them.
-- No permanent deletion: move things aside (`_discard/`, `docs/archive/`). Large external downloads need Nick's yes.
+- No permanent deletion: move things aside (`_discard/`, `docs/archive/`). Downloads: see "What needs no one's go" above.
 - **Sources are internal** (Nick, 2026-10-22): no reply to a regular user names a source, author, title, site or
   dataset, or quotes a passage. The record keeps every source, and the audit view (owner or auditor) shows it
   (`docs/WORLDS.md`). Cubby paraphrases in its own words: no run of 8+ words from a source, no imitation of a style.
