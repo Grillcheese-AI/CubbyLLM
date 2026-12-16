@@ -233,3 +233,6 @@ _discard/
 
 # order 0093: the link denylist (Nick's, local)
 cubby_serve/*.local.txt
+
+# order 0139 round 2: question sets and their keys stay local until the read (Cowork, 2026-12-16)
+validation/*.local.json

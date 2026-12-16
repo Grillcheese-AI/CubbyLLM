@@ -1,5 +1,6 @@
 """Order 0140's "Off: byte-identical on 0104's development turns": the served brain (0118's: cubby-stack's ``cubby``
-preset and its flags, ``--web off``, no harness, ``CB_CLIENT_MODE`` unset) plays 0104's 40 development conversations
+preset and its flags, with the two it gained on 2026-12-15 that 0118's copy lacks, ``PRESET_NOW``; ``--web off``, no
+harness, ``CB_CLIENT_MODE`` unset) plays 0104's 40 development conversations
 (150 user turns) through the board's path (``post._board_turn``, ``use_ask``: the door 0140 put under the harness), in
 order on one boot; per turn the sha256 of what is said, of the certified part (0118's ``certified``), the kind and the
 route. ``compare`` counts the turns that differ between two plays.
@@ -49,14 +50,29 @@ def _swapped(rev: str) -> list[str]:
     return [n for n in names if _git("ls-tree", rev, "--", n).strip()]
 
 
-def boot(before: str | None):
+def fresh_store(out: str) -> tuple:
+    """The board's chat store for this play alone (``--chat-store``), empty: a play neither restores the board's real
+    turns nor adds to them, and two plays start from the same history (an earlier store of the same name moved aside)."""
+    p = pathlib.Path(out).with_suffix(".chat.vault.jsonl")
+    if p.exists():
+        p.rename(p.with_name(p.name + f".{int(time.time())}"))
+    return ("--chat-store", str(p))
+
+
+# cubby-stack's stack.py since 2026-12-15 (orders 0135 and 0132): 0118's PRESET_ENV is its copy of 2026-12-10. Without
+# CB_PREMISE_CHECK the harness's boot check refuses to serve (a stated premise the store does not hold is answered).
+PRESET_NOW = {"CB_PREMISE_CHECK": "1", "CB_NAP_WARMUP": "1"}
+
+
+def boot(before: str | None, extra: tuple = ()):
     import talk_modes_0118 as T
+    os.environ.update(PRESET_NOW)
     if not before:
-        return T.brain_served()
+        return T.brain_served(extra=extra)
     files = _swapped(before)
     _git("checkout", before, "--", *files)
     try:
-        brain = T.brain_served()
+        brain = T.brain_served(extra=extra)
         for n in files:                                  # every swapped module in memory before the files go back
             importlib.import_module(n[:-3].replace("/", "."))
     finally:
@@ -75,7 +91,7 @@ def play(out: str, dev: str | None, before: str | None) -> None:
     convs = [json.loads(x) for x in open(dev or data_dir("chat_0079_dev/dev_set.jsonl"), encoding="utf-8")]
     with hold("code-a: 0140 off check" + (f" (before: {before})" if before else "")):
         t0 = time.perf_counter()
-        brain = boot(before)
+        brain = boot(before, fresh_store(out))
         n = T.instrument(brain)
         print(f"booted in {time.perf_counter() - t0:.0f}s", flush=True)
         with open(out, "w", encoding="utf-8") as f:
@@ -136,10 +152,16 @@ def client(out: str, log: str, dev: str | None, lookups: str = "", set_a: int = 
                  for c in (json.loads(x) for x in open(dev or data_dir("chat_0079_dev/dev_set.jsonl"), encoding="utf-8"))
                  for i, t in enumerate(c["turns"])]
     firm = [t for _, t in texts[:plant]]
+    if lookups == "wikidata":                            # its own empty cache: set A's requests are all in the shared
+        from cubbyllm.sources import wikidata as W       # one from earlier runs, and a cached request opens no socket
+        cache = pathlib.Path(out).with_suffix(".wd_cache")
+        if cache.exists():
+            cache.rename(cache.with_name(cache.name + f".{int(time.time())}"))
+        W.WikidataSource.__init__.__defaults__ = (str(cache),) + W.WikidataSource.__init__.__defaults__[1:]
     since = datetime.datetime.now(datetime.timezone.utc).isoformat(timespec="seconds")
     with hold("code-a: 0140 client mode (" + (f"lookup {lookups}" if lookups else "nothing out") + ")"):
         t0 = time.perf_counter()
-        brain = T.brain_served()
+        brain = boot(None, fresh_store(out))
         from cubby_serve import audit, client_mode, egress
         assert egress.installed() and brain.harness is not None
         if firm:
@@ -182,6 +204,7 @@ def client(out: str, log: str, dev: str | None, lookups: str = "", set_a: int = 
                                        "lookups_refused", "connections_refused", "refused_hosts")}}
     off_host = [k for k in st["out_to"] if not (lookups and k.startswith(lookups + ":"))]
     res["out_not_its_lookup"] = off_host
+    res["lookup_exercised"] = bool(sent) if lookups else None    # no call sent: the run says nothing of the lookup
     res["kill"] = bool(off_host or (not lookups and (st["out"] or remote)) or planted == "connected" or leaked
                        or s["turns"] != len(texts))
     pathlib.Path(log).write_text(json.dumps(res, indent=1, default=dict) + "\n", encoding="utf-8")

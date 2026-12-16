@@ -7,7 +7,8 @@ prints counts since the date, one per event: the chain's links (a row is one dec
 refusal in a later boot is the same row with a second link; a ledger with no chain counts its rows):
   - the chain: verified (its links), or broken at a link and why: an edited line breaks it, and the summary says so;
   - turns, by door (the board, POST /ask, POST /turn, ...), and by what answered: the firm's files (a world named in
-    ``CB_CLIENT_WORLDS``), public knowledge, "I don't know" (refused or out of budget), asked back;
+    ``CB_CLIENT_WORLDS``), public knowledge, conversation (a chat reply: no fact asked), "I don't know" (refused or
+    out of budget), asked back;
   - lookups made, by name, with their hosts, and lookups refused (off, or the firm's own text);
   - connections refused, by host: "this many questions; 0 connections out".
 Counts and hosts only: no question, answer or payload is printed.
@@ -60,7 +61,8 @@ def summary(ledger, since: str = "", firm=()) -> dict:
             doors[row.get("door") or "turn"] += 1
             status = row.get("status")
             if status == "answered":
-                worlds["the firm's files" if row.get("world") in firm else "public knowledge"] += 1
+                worlds["the firm's files" if row.get("world") in firm else       # a chat reply asks no
+                       "conversation" if row.get("kind") == "chat" else "public knowledge"] += 1   # store: not a fact
             elif status == "asked":
                 worlds["asked back"] += 1
             else:

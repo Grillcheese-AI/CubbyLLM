@@ -147,7 +147,7 @@ def test_the_summary_counts_are_the_ledgers(tmp_path, monkeypatch):
         egress.uninstall()
     s = audit.summary(led, "", ["firm"])
     assert s["chain"]["ok"] and s["turns"] == 4 and s["by_door"] == {"board": 4}
-    assert s["by_world"] == {"public knowledge": 2, "the firm's files": 1, "I don't know": 1}
+    assert s["by_world"] == {"public knowledge": 1, "conversation": 1, "the firm's files": 1, "I don't know": 1}
     assert s["lookups"] == {"wikidata": 1} and s["lookup_hosts"] == {"wikidata": {"www.wikidata.org": 1}}
     assert s["connections_refused"] == 2 == len(led.rows("egress")) and s["refused_hosts"] == {"203.0.113.9": 2}
     assert audit.main(["--ledger", str(tmp_path / "ledger.db")]) == 0
