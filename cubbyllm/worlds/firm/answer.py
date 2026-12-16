@@ -11,17 +11,20 @@
      both fit mean the table does not say which: "I don't know".
 3. **A fact:** a ``label: value`` line ("Chair: Helen Marsh.", "Owner: ...") whose label is the asked attribute, with
    every other asked word in its file's title, path or the page's heading (not in the sentences around it).
-4. **A passage:** one sentence that holds, with its heading, half the asked words (numbers aside) and a word its
-   file's title does not; the rest are in its title, path, heading or paragraph (a list's items are not each other's
-   context). A number, a code or a month asked must be in the sentence, its title or its heading; a sentence that
-   names another of the same kind sends it away (asked 2025, it says 2026; asked November, it says December). It
-   holds an answer of the asked type.
-5. **Two places that differ** (a cell against a ``label: value`` line, two cells, two lines) are both shown, each
-   with its place. Two that agree are both cited. Two passages that cannot be compared (no figure in each) are
-   unclear, and unclear is "I don't know".
+4. **No passage** (round 2, after round 1's kill): a sentence is scored with the gates below only to find a
+   ``label: value`` line; a sentence that is not one is never served. (Round 1's passage tier: commit ``a5b8324``.)
+   The gates: with its heading, half the asked words (numbers aside) and a word its file's title does not; a
+   number, a code or a month asked in the line, its title or its heading; one that names another of the same kind
+   is sent away (asked 2025, it says 2026); it holds an answer of the asked type.
+5. **A tie refuses** (round 2, F020): two headers of a fitting row that fit the question equally, or two rows of one
+   table, are "I don't know" for the whole question; no other table answers in their place.
+6. **Two places that differ** (a cell against a ``label: value`` line, two cells, two lines) are both shown, each
+   with its place. Two that agree are both cited. Two that cannot be compared are "I don't know".
+7. **The place is read again** (``check.holds``): every place a reply would cite is read from the firm's folder
+   before the reply leaves; one that no longer holds the value makes the reply "I don't know".
 
 Nothing is generated: the reply quotes the file. The trunk never fills a gap. Developed on four rounds of questions
-apart from order 0139's 200 (``validation/firm_0139/dev*_questions.jsonl``).
+apart from order 0139's 200 (``validation/firm_0139/dev*_questions.jsonl``); round 2 also on round 1's spent 200.
 
 Wired: WIRED (the command line, ``python -m cubbyllm.worlds.firm --ask``, calls ``answer``).
 """
@@ -29,7 +32,7 @@ from __future__ import annotations
 
 import re
 
-from . import frames, words as W
+from . import check, frames, words as W
 
 __wiring__ = "WIRED"
 
@@ -145,9 +148,10 @@ def _passages(cands, a, ctx, qwords) -> list[dict]:
     return out
 
 
-def _cells(idx, cands, a, qwords) -> list[dict]:
+def _cells(idx, cands, a, qwords) -> tuple[list[dict], bool]:
+    """The fitting cells, and whether a tie was met (two headers of one row, or two rows of one table)."""
     asked = a["content"] + a["types"]
-    out = []
+    out, tied = [], False
     for c in cands:
         if c["sheet"] is None:
             continue
@@ -176,6 +180,7 @@ def _cells(idx, cands, a, qwords) -> list[dict]:
             kind = MONEY_WORDS if a["want"] == "number" else set(W.TYPES["date"].split()) | {"due", "on", "expires"}
             best = [x for x in free if W.bag(x["header"]) & {W.stem(k) for k in kind}]
         if len(best) != 1:
+            tied = tied or len(best) > 1               # two headers fit equally: the whole question refuses
             continue
         x = best[0]
         if a["head"] and not any(W.found(w, W.bag(x["header"]) | vals) for w in a["head"]):
@@ -187,7 +192,8 @@ def _cells(idx, cands, a, qwords) -> list[dict]:
     rows = {}
     for x in out:
         rows.setdefault((x["file"], x["sheet"]), set()).add(x["row"])
-    return [x for x in out if len(rows[(x["file"], x["sheet"])]) == 1]     # two rows of one table: it does not say which
+    tied = tied or any(len(r) > 1 for r in rows.values())                  # two rows of one table: it does not say which
+    return out, tied
 
 
 def _place(x: dict, lang: str) -> str:
@@ -233,8 +239,11 @@ def answer(idx, question: str, lang: str = "en") -> dict:
     terms = a["content"] + a["types"] + sorted({x for w in a["content"] for x in W.alts(w)})
     cands = idx.search(terms)
     qwords = {W.stem(p) for t in W.tokens(question) for p in W.parts(t)}
-    cells = _cells(idx, cands, a, qwords)
-    psg = sorted(_passages(cands, a, _Ctx(idx), qwords), key=lambda x: (-x["score"], len(x["text"])))
+    cells, tied = _cells(idx, cands, a, qwords)
+    if tied:
+        return _reply("dont_know", [], lang, _near(cands))
+    psg = [p for p in _passages(cands, a, _Ctx(idx), qwords) if p["kind"] == "fact"]      # round 2: no passage
+    psg = sorted(psg, key=lambda x: (-x["score"], len(x["text"])))
     psg = [p for p in psg if p["score"] == psg[0]["score"]] if psg else []
     places = {(p["path"], p["page"]) for p in psg}
     if len(places) > 1 or (cells and psg):
@@ -242,12 +251,19 @@ def answer(idx, question: str, lang: str = "en") -> dict:
         vals = [_value(x) for x in found]
         if any(v is None for v in vals) or len({(x["path"], x.get("page"), x.get("ref")) for x in found}) != len(found):
             return _reply("dont_know", [], lang, _near(cands))
-        return _reply("agree" if len(set(vals)) == 1 else "disagree", found, lang)
+        return _checked("agree" if len(set(vals)) == 1 else "disagree", found, lang, idx, cands)
     if len(cells) > 1:
         vals = [_value(x) for x in cells]
-        return _reply("agree" if len(set(vals)) == 1 else "disagree", cells, lang)
+        return _checked("agree" if len(set(vals)) == 1 else "disagree", cells, lang, idx, cands)
     if cells or psg:
-        return _reply("answer", (cells or psg)[:1], lang)
+        return _checked("answer", (cells or psg)[:1], lang, idx, cands)
+    return _reply("dont_know", [], lang, _near(cands))
+
+
+def _checked(kind, found, lang, idx, cands) -> dict:
+    """The reply only if every place it cites still holds its value in the firm's folder (``check.holds``)."""
+    if all(check.holds(idx, x) for x in found):
+        return _reply(kind, found, lang)
     return _reply("dont_know", [], lang, _near(cands))
 
 

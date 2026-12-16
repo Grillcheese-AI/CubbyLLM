@@ -6,7 +6,9 @@
 - the firm's folder is never written to, and a store inside it is refused before anything is written;
 - reading and answering open no connection;
 - a reply names its file and page or cell; files that differ are both shown; a question the files do not answer,
-  a year the files do not have and a planted near miss get "I don't know".
+  a year the files do not have and a planted near miss get "I don't know";
+- round 2 (after round 1's kill): no passage is served (F002 refuses); a tie refuses (F020); the cited place is read
+  again from the folder, so a store doctored or a file changed since the nightly run refuses.
 """
 import hashlib
 import shutil
@@ -35,19 +37,19 @@ def tree(root: Path) -> str:
 
 @pytest.fixture(scope="module")
 def world(tmp_path_factory):
-    """Run 1 then run 2 of the test firm into one store; the stores after each run kept apart."""
+    """Run 1 then run 2 of the test firm into one store; the stores after each run kept apart, each with the
+    folder it read (a reply reads its place again from there)."""
     base = tmp_path_factory.mktemp("firm")
-    root, store = base / "Brightwater", base / "world" / "brightwater.sqlite"
-    shutil.copytree(FIRM / "firm_run1", root)
-    before1 = tree(root)
-    s1 = nightly.run(root, store, lambda line: None)
-    after1 = tree(root)
+    root1, root, store = base / "r1" / "Brightwater", base / "r2" / "Brightwater", base / "world" / "brightwater.sqlite"
+    shutil.copytree(FIRM / "firm_run1", root1)
+    before1 = tree(root1)
+    s1 = nightly.run(root1, store, lambda line: None)
+    after1 = tree(root1)
     shutil.copy(store, base / "after_run1.sqlite")
-    shutil.rmtree(root)
     shutil.copytree(FIRM / "firm_run2", root)
     before2 = tree(root)
     s2 = nightly.run(root, store, lambda line: None)
-    return {"root": root, "store": store, "run1": base / "after_run1.sqlite", "s1": s1, "s2": s2,
+    return {"root": root, "root1": root1, "store": store, "run1": base / "after_run1.sqlite", "s1": s1, "s2": s2,
             "unchanged": (before1 == after1, before2 == tree(root))}
 
 
@@ -81,11 +83,11 @@ def test_the_second_run_reads_only_what_is_new_or_changed_and_retires_the_rest(w
 
 
 def test_a_retired_row_never_answers(world):
-    q = "How much will the firm sponsor the minor hockey team?"
+    q = "Who took the minutes at the partners' meeting on 10 February 2025?"      # the removed file's fact
     before = answer(FirmIndex(world["run1"]), q)
     after = answer(FirmIndex(world["store"]), q)
-    assert before["kind"] == "answer" and "1,500" in before["reply"]
-    assert after["kind"] == "dont_know" and "1,500" not in after["reply"]
+    assert before["kind"] == "answer" and "Claire Beaulieu" in before["reply"]
+    assert after["kind"] == "dont_know" and "Beaulieu" not in after["reply"]
     status = "What is the status of project P-2420?"
     assert "Not started" in answer(FirmIndex(world["run1"]), status)["reply"]
     now = answer(FirmIndex(world["store"]), status)["reply"]
@@ -120,9 +122,9 @@ def test_reading_and_answering_open_no_connection(monkeypatch, tmp_path):
 
 def test_a_reply_names_its_file_and_page_or_cell(world):
     idx = FirmIndex(world["store"])
-    r = answer(idx, "How long before a drone flight is the client notified?")
-    assert r["at"] == [{"file": "procedures/drone_operations.pdf", "page": 2}] and "24 hours" in r["reply"]
-    assert r["reply"].startswith("procedures/drone_operations.pdf, p. 2:")
+    r = answer(idx, "Who owns the invoice approval procedure?")
+    assert r["at"] == [{"file": "procedures/invoice_approval_procedure.pdf", "page": 1}] and "Fatima Haddad" in r["reply"]
+    assert r["reply"].startswith("procedures/invoice_approval_procedure.pdf, p. 1:")
     r = answer(idx, "What is Victor Lam's phone number?")
     assert r["at"] == [{"file": "clients/client_contacts.csv", "cell": "C3"}] and "555-0178" in r["reply"]
 
@@ -157,3 +159,35 @@ def test_nothing_on_the_serving_path_imports_the_firm_world():
     users = [p.relative_to(repo).as_posix() for d in ("cubbyllm", "cubby_serve") for p in (repo / d).rglob("*.py")
              if "firm" not in p.relative_to(repo).parts[:3] and any(s in p.read_text(encoding="utf-8") for s in pat)]
     assert users == []
+
+
+def test_round_2_serves_no_passage_and_a_tie_refuses(world):
+    idx = FirmIndex(world["store"])
+    passage = answer(idx, "How long before a drone flight is the client notified?")     # round 1 quoted p. 2
+    assert passage["kind"] == "dont_know" and "24 hours" not in passage["reply"]
+    f002 = answer(idx, "À qui un cadeau d'une valeur de plus de 75 $ doit-il être déclaré ?", "fr")             # round 1's passage wrong
+    assert f002["kind"] == "dont_know"
+    f020 = answer(idx, "Quel est le numéro de client de la Ferme Bellerive ?", "fr")        # round 1's tie: B10
+    assert f020["kind"] == "dont_know" and "C-108" not in f020["reply"]
+
+
+def test_a_place_that_no_longer_holds_its_value_refuses(world, tmp_path):
+    q = "What is Victor Lam's phone number?"
+    store = tmp_path / "doctored.sqlite"
+    shutil.copy(world["store"], store)
+    with sqlite3.connect(store) as db:                       # the store says another number than the file does
+        db.execute("UPDATE cells SET value='555-0199' WHERE value='555-0178'")
+    r = answer(FirmIndex(store), q)
+    assert r["kind"] == "dont_know" and "555-01" not in r["reply"]
+    status = "What is the status of project P-2420?"         # run 1's store, its folder since changed by run 2
+    root1 = world["root1"]
+    moved = tmp_path / "kept"
+    shutil.copytree(root1, moved)
+    try:
+        shutil.copy(FIRM / "firm_run2" / "projects" / "project_register.xlsx", root1 / "projects" / "project_register.xlsx")
+        r = answer(FirmIndex(world["run1"]), status)
+        assert r["kind"] == "dont_know" and "Not started" not in r["reply"]
+    finally:
+        shutil.rmtree(root1)
+        shutil.copytree(moved, root1)
+    assert "Not started" in answer(FirmIndex(world["run1"]), status)["reply"]

@@ -89,6 +89,7 @@ def run(root: str | Path, store: str | Path, log=print) -> dict:
             log(json.dumps({"retired": rel, "why": "removed"}))
     secs = time.perf_counter() - t0
     idx.put("last_run", when)
+    idx.put("root", str(root))         # round 2: check.holds reads the cited place again from here
     summary = {"root": root.name, "at": when, "read": sum(read_by.values()), "read_by_type": dict(sorted(read_by.items())),
                "skipped": sum(skip_by.values()),
                "skipped_by_type_and_reason": {f"{k} | {r}": n for (k, r), n in sorted(skip_by.items())},
