@@ -5,7 +5,7 @@ In each channel:
 - **the floor:** the hair cell's envelope (its output over ``smooth_ms``) is taken every ``frame_ms``, and the floor is
   its minimum over the last ``window_s`` (looking back only: the reflex does not know the future);
 - **the target attenuation:** ``slope`` dB for each dB the floor sits above ``ref_db`` (the floor of a quiet room, in
-  dB of hair-cell units), at most ``max_db``;
+  dB of hair-cell units; one number, or one a channel), at most ``max_db``;
 - **the gain** moves toward its target with ``attack_ms`` when it falls (noise arriving) and ``release_ms`` when it
   rises (noise leaving), and multiplies the hair cell's output, sample by sample, in that channel.
 
@@ -37,11 +37,13 @@ def floor(ihc: np.ndarray, fs: int, smooth_ms: float, frame_ms: float, window_s:
     return np.lib.stride_tricks.sliding_window_view(pad, n, axis=1).min(-1)
 
 
-def gains(fl: np.ndarray, frame_ms: float, ref_db: float, slope: float, max_db: float, attack_ms: float,
+def gains(fl: np.ndarray, frame_ms: float, ref_db, slope: float, max_db: float, attack_ms: float,
           release_ms: float) -> np.ndarray:
     """(channels, frames) floors -> (channels, frames) linear gains <= 1, smoothed with the attack and the release."""
     db = 20.0 * np.log10(np.maximum(fl, 1e-9))
-    target = -np.clip(slope * (db - ref_db), 0.0, max_db)
+    ref = np.asarray(ref_db, np.float64)
+    ref = ref[:, None] if ref.ndim == 1 else ref                         # one floor for all, or one a channel
+    target = -np.clip(slope * (db - ref), 0.0, max_db)
     att, rel = np.exp(-frame_ms / attack_ms), np.exp(-frame_ms / release_ms)
     g = np.zeros_like(target)
     cur = np.zeros(target.shape[0])

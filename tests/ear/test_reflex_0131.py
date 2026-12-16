@@ -50,3 +50,13 @@ def test_the_reflex_looks_only_at_the_past_and_repeats_itself():
     a, b = reflex.apply(ihc, FS), reflex.apply(other, FS)
     assert np.array_equal(a[:, :FS], b[:, :FS]) and not np.array_equal(a[:, FS:], b[:, FS:])
     assert np.array_equal(a, reflex.apply(ihc, FS))
+
+
+def test_one_floor_a_channel_turns_down_only_the_channels_above_theirs():
+    ihc = _ihc(np.random.default_rng(3).standard_normal(2 * FS) * 0.1)
+    ref = np.full(ihc.shape[0], 40.0)                                        # no channel's floor reaches +40 dB
+    ref[:4] = -60.0                                                          # the first four: far below theirs
+    out = reflex.apply(ihc, FS, ref_db=ref)
+    last = slice(FS, 2 * FS)
+    assert np.all(out[:4, last].mean(1) < ihc[:4, last].mean(1) * 0.5)
+    assert np.array_equal(out[4:], ihc[4:])

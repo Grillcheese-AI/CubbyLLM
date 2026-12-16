@@ -621,3 +621,21 @@ about 2 hours on six threads. The card is not needed.
 - **The steady vowels:** the aligner's vowels of 80 ms or more.
 - **The labels:** the aligner's own phones; a word not in its dictionary is aligned as `spn`. ARPA stress digits are
   stripped before the fixture's table; French phones go through `manner_fr.json`.
+- **The noise** (section 3; `validation/exp_0131_noise.py`, its manifest `validation/hearing_0131/noise.json`, seed 131):
+  - each utterance gets one real room response (`real_rirs_isotropic_noises/rir_list`) and one background noise (the
+    point-source noises marked background, and the rooms' own isotropic recordings), and a start point in the noise;
+    the same pair serves the three levels;
+  - the response's first channel, shifted so its strongest peak (the direct path) falls at 0, so the aligner's times
+    hold; the noise looped when shorter; the SNR is taken over the whole utterance.
+- **The reflex's constants** (section 3; `validation/exp_0131_reflex_set.py`, written to
+  `validation/hearing_0131/reflex.json` and committed before the read):
+  - each channel's floor of reference is the 95th percentile of its floors over the gate's sets, clean, through the
+    cochlea's front only; the other constants stay at `reflex.DEFAULT`;
+  - no noisy material and no decoding result enters the setting.
+- **The decoding at this size** (section 5): 147 speakers and about 37,000 phones make one model per held-out speaker
+  too slow on this CPU (A1's features hold 10,241 numbers a phone). So:
+  - at most 100 phones a speaker, picked by seed 131;
+  - ten folds by speaker: no phone is predicted by a model that saw its speaker;
+  - the protocol (`FROZEN`) is unchanged. Flagged to Cowork; nothing before the decoding depends on it.
+- **What is read:** the gate's sets, clean and at 20, 10 and 5 dB, the reflex off and on; WorldSpeech as Cowork answers.
+  An utterance the aligner fails on is dropped and counted.
