@@ -119,6 +119,52 @@ before any of its data exists).
    forecast, base rate and burst baseline read as in 1b (the 24-month window). The fetch of the two months waits for
    Nick's yes (Cowork asks him when January closes).
 
+**Step 1d: a walk-forward read over 2017 to 2023** (Nick, 2026-12-16: "we need more than 2026 to evaluate causal
+effect of everything"; Cowork, 06:15; written by Code C before any run, for Cowork to review before the read).
+
+4h. **Seven reads, one a year.** For each year Y from 2017 to 2023: links mined only on GDELT's history reported
+   before Y (from 2015-02-18, step 1's first day), with 1b's fixes unchanged (`mine.learn(..., burst=True)`: the burst
+   baseline, the gap and z rules); every learned link scored month by month on Y (`fresh.score`: the 24-month window,
+   the burst baseline), step 1's no-look-ahead pin; the firings gated per B root (`fresh.gate`). No download: the
+   history is on disk. 2024 and 2025 stay unscored (4c); 2026's read stands. Seven learnings at about 50 minutes and
+   seven reads at about 10 on six threads: about 7 hours, after step 4's fetch.
+   - *Read with care:* Y = 2017 learns on less than two years, and its 24-month window starts at the history's first
+     day; GDELT's volume by month goes beside every year.
+
+**Step 1e: a source that people coded** (Cowork, 2026-12-16, 06:15, to test whether GDELT's machine coding repeats
+itself; written before any of its data is read).
+
+4i. **UCDP's GED** (GED 26.1, Nick's yes of 2026-12-12; CC BY 4.0; its server refused on 2026-12-12, tried again;
+   its 2026 candidate events are not read here, 2026 being held out), read the walk-forward way of 1d on the same
+   years, its report time after UCDP's release as step 1's reader puts it. Its three kinds (`read_ucdp`: "1", "2",
+   "3") map to CAMEO roots, written here before reading: state-based (1) and non-state (2) conflict to 19 (fight);
+   one-sided violence against civilians (3) to 20 (mass violence) when its best estimate is 10 deaths or more, else
+   18 (assault). It codes violence only, so only links between those roots can be read in it: of root 19's 13
+   acting links (1c's frozen set), 9 are fight to fight; the other 4 (A: roots 07, 10, 11, 13) cannot be read in it.
+   - **ICEWS** (Harvard Dataverse, 1995 to 2023; its licence is read and recorded before any download): CAMEO-coded,
+     so its roots map one to one. *Read with care:* ICEWS is coded by machine too (BBN's ACCENT and its
+     predecessor), with dictionaries people built and checked; it tests GDELT's coder, not machine coding as such.
+     UCDP is the source that people coded.
+   - A root holds only if it passes in GDELT (1d) and in the coded source on the years both cover.
+
+**Step 1f: historical patterns** (Nick, 2026-12-16: "we need historical patterns"; Cowork, 06:15; after 1d and 1e;
+written before any of its data is read, for Cowork to review first).
+
+4j. **Eras, walk-forward.** Links mined only on what was reported before each era, scored on it, as in 1d; a link
+   counts as a pattern only if it holds across eras, not in one year. The eras, fixed here: 1979-1989, 1990-1999,
+   2000-2009, 2010-2014 (GDELT 1.0), 2015-2023 (GDELT 2.0, 1d).
+   - **GDELT 1.0's history, 1979 to 2015** (the same CAMEO coding; open): its file list and size measured and written
+     to the inbox before it is fetched (Nick's line for 0134: 20% of the data disk's free space). Its coverage grows
+     many times over those years: every era is read against its own base rates and burst baseline, and its volume
+     by month goes beside.
+   - **ICEWS (1995 on) and UCDP's GED (1989 on)**, 1e's, as long series over the same eras.
+   - **Wikidata's dated cause and effect statements** between historical events ("has cause", "has effect",
+     "followed by", with their dates), already in the store (0055), no download: for each link's two kinds, how many
+     such statements join an event of A's kind to one of B's, in which eras. Reported beside, never a line: people
+     wrote them, but not as a sample.
+   - **The history books' dated events** (0094) only once 0094 is accepted. Seshat's databank is non-commercial: not
+     used; if it ever is, research runs only, never in what ships.
+
 **Step 2: the router reacts** (`CB_ANTICIPATE=1`).
 
 5. **Matching.** Each new event is matched against the links that act: an archive day, a page read in a turn, or an
@@ -235,6 +281,30 @@ The count never changes whether a link acts: the record decides that.
 - **Reported beside:** right, wrong and refused, and the mean forecast. All 13 act as frozen, so refused stays 0 by
   construction; the gate reads their firings, and each link's own record on the two months goes beside and changes
   nothing (Cowork, 2026-12-15, 17:54, confirming Code C's reading before the read).
+
+**Step 1d** (written 2026-12-16, before any run; Cowork reviews it before the read):
+- **No look-ahead:** step 1's pin, in each year Y; links learned only on what was reported before Y.
+- **Line, per B root:** 1b's gate on the seven years' firings pooled (at least 20 firings; skill of at least 0.05
+  against both base rates, each with the lower end of its 95% interval, 1,000 resamples, seed 0, above 0), **and**
+  skill above 0 against the burst baseline in at least 5 of the 7 years. A root that passes the pooled gate in
+  fewer than 5 years is reported as "one era's", not as passing.
+- **Kill, per B root:** pooled skill at or below 0 against either base rate.
+- **Reported beside:** every year's skill against both base rates and its firings; GDELT's counts by month; right,
+  wrong and refused per root; root 19's result set beside 1b's 2026 read, which stands.
+
+**Step 1e** (written 2026-12-16, before any of its data is read):
+- **Line:** a B root holds only if it passes 1d's line in GDELT and, in UCDP (the roots it codes: 18, 19, 20), 1b's
+  gate on the years both cover, pooled. ICEWS's read is reported beside UCDP's; a root that passes in GDELT and
+  ICEWS but not UCDP is "machine-coded only".
+- **Reported beside:** each source's events by year and kind; for each frozen link UCDP can read, its record in
+  UCDP; ICEWS's licence as read.
+
+**Step 1f** (written 2026-12-16, before any of its data is read; Cowork reviews it first):
+- **Line:** a link is a pattern only if its skill is above 0 against both base rates in at least 3 of the 5 eras
+  with at least 20 firings each, and pooled over the eras it passes 1b's gate. A link that passes in one era only
+  is reported as that era's.
+- **Reported beside:** each era's volume by month; Wikidata's cause and effect statements per kind pair and era
+  (never a line); which eras each source covers.
 
 **Step 2:**
 - **The body:** a fired harmful link moves the axes by its pinned amount and decays as 0130 pins. A beneficial one

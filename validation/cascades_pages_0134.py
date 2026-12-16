@@ -9,9 +9,10 @@ sample of them before the whole read.
    store), its episodes are found again as the miner found them: the same frame (reported before the cutoff), the same
    sampled A happenings, B at the shortest lag within the link's L days and D km. Each link's rate and episode count
    are checked against its learned record (a link that differs is logged, never adjusted). Up to 20 episodes a link
-   (seed 0), the episode's first followed A and its B; of each B happening, up to 2 reports from different sites
-   (seed 0): GDELT rows of that happening (the frame's merge key), each with its gid, report stamp and host. Written
-   beside the store (``pages_pick.jsonl``); the log ``cascades_pages_0134_pick_<date>.json``.
+   (seed 0; ``--episodes 0``: every one, Nick 2026-12-16, to ``pages_pick_all.jsonl``), the episode's first followed
+   A and its B; of each B happening, up to 2 reports from different sites (seed 0): GDELT rows of that happening (the
+   frame's merge key), each with its gid, report stamp and host. Written beside the store (``pages_pick.jsonl``); the
+   log ``cascades_pages_0134_pick_<date>.json``.
 2. **sample**: n of the picked reports (seed 0). Each one's export file (the 15-minute file its stamp names) is fetched
    and the URL read at the row's gid; the page through 0093's fetcher (``cubby_serve.sources.safe_fetch``: public
    hosts only, robots.txt, text or HTML, the page cap). Bytes are counted as received. A page that is gone is counted
@@ -125,8 +126,8 @@ def pick(a) -> None:
         if round(p, 4) != l.p or len(eps) != l.episodes:
             differ.append({"id": l.id, "p": [l.p, round(p, 4)], "episodes": [l.episodes, len(eps)]})
         keys = list(eps)
-        if len(keys) > EPISODES:
-            keys = [keys[i] for i in sorted(rng.choice(len(keys), EPISODES, replace=False))]
+        if a.episodes and len(keys) > a.episodes:
+            keys = [keys[i] for i in sorted(rng.choice(len(keys), a.episodes, replace=False))]
         chosen[l.id] = [eps[k] for k in keys]
         for _, b in chosen[l.id]:
             bs[b.id] = b.idx
@@ -144,16 +145,18 @@ def pick(a) -> None:
                             "b_day": str(date_of(bh.day)), "gid": gid,
                             "stamp": dt.datetime.fromtimestamp(rep, UTC).strftime("%Y%m%d%H%M%S"),
                             "host": host, "site": s})
-    with (folder / "pages_pick.jsonl").open("w", encoding="utf-8", newline="\n") as fh:
+    suffix = "" if a.episodes == EPISODES else "_all" if not a.episodes else f"_{a.episodes}"
+    with (folder / f"pages_pick{suffix}.jsonl").open("w", encoding="utf-8", newline="\n") as fh:
         for r in out:
             fh.write(json.dumps(r) + "\n")
     log = {"cutoff": a.cutoff, "first_day": a.first_day, "seed": a.seed, "b_root": a.b_root, "links": len(links),
+           "episodes_a_link": a.episodes or "all",
            "links_differing_from_record": differ, "episodes": sum(map(len, chosen.values())),
            "b_happenings": len(bs), "b_with_no_rows": no_rows, "b_with_one_site": one_site, "reports": len(out),
            "sites": len({r["site"] for r in out}), "export_files": len({r["stamp"] for r in out}),
            "by_year": dict(sorted(collections.Counter(r["b_day"][:4] for r in out).items())),
            "wall_s": round(time.time() - t0, 1)}
-    path = pathlib.Path(a.log) if a.log else stamp("cascades_pages_0134_pick")
+    path = pathlib.Path(a.log) if a.log else stamp(f"cascades_pages_0134_pick{suffix}")
     path.write_text(json.dumps(log, indent=1) + "\n", encoding="utf-8")
     print(json.dumps({k: v for k, v in log.items() if k != "links_differing_from_record"}, indent=1))
     print(f"links differing from their record: {len(differ)}; log {path.name}")
@@ -238,6 +241,8 @@ def main() -> None:
         s.add_argument("--log")
     sub.choices["pick"].add_argument("--cutoff", default="2026-01-01")
     sub.choices["pick"].add_argument("--first-day", default="2015-02-18")
+    sub.choices["pick"].add_argument("--episodes", type=int, default=EPISODES,
+                                     help="episodes a link (seed 0); 0: every one (Nick, 2026-12-16), to pages_pick_all")
     sub.choices["pick"].add_argument("--b-root", default=B_ROOT, help="the B root the links share (a trial store's)")
     sub.choices["sample"].add_argument("--n", type=int, default=20)
     a = ap.parse_args()
