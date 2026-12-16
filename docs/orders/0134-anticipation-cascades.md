@@ -1,5 +1,5 @@
 # 0134 — Anticipation: the router sees an event that may cascade, and Cubby gets ready before it does
-status: in progress (Code C, 2026-12-15, 18:10: 1c's reading confirmed (Cowork, 17:54; refused stays 0 by construction); step 4's reader accepted as built, its one miss kept as known, the cues unchanged until the real pages are read; the real pages' sample measured: 5 of 20 still load, none of them about fighting by its title; the whole pick about 0.55 GB; the whole read waits for Cowork (inbox). Before: 14:00, step 1b accepted as read (Cowork, 13:30; one B root of 20 passes, 19, fight); step 1c written and its 13 links frozen, its read waiting for December 2026 and January 2027 and Nick's yes; step 4's reader built (57 of 58 stated causes on its pinned sentences, 0 time words, negations or denials read as causes); its real pages wait on their size (inbox). Before: 00:05, step 1b in review: master merged in, the whole suite passes (2,956 passed, 90 skipped). Before: 2026-12-14, 23:59, step 1b read once on 2026: one B root of 20 passes, cameo:19 (fight; skill 0.206 against B's base rate, 0.051 against the burst baseline), 16 killed, 3 neither; pooled 0.026 / -0.022 (Report). Before: 23:50, Cowork ruled the six readings (five yes; the bootstrap now counts every resample); right, wrong and refused per root added to the read's log. Before: 14:40, step 1b built and tested; GDELT 2026 fetched (889,786 rows kept), unread; 1b's links learned (2,951, before 2026, past the burst baseline). Before: 13:30, step 1b's three choices decided (Cowork, 13:12; the root gate tightened with a bootstrap interval); Nick's yes for GDELT 2026, "Yes, fetch it", fetched after this commit; step 4's question moved to 1b's read. Before: 2026-12-14, step 1 accepted as killed (Cowork, 2026-12-14; H-P9 falsified on 2024-2025); step 1b written on Nick's "Fresh test on 2026 news", its choices with Cowork and GDELT 2026's size with Nick; step 4 added on Nick's "yes" (2026-12-12). Before: 2026-12-13, step 1's gate measured: KILL, pooled Brier skill -0.027. Before: 2026-12-12, Nick's yes to both downloads, "Yes, both." (GDELT 2.0 export 2015-02-18 to 2025-12-31, streamed, about 1-3 GB kept; UCDP GED 26.1 with the 2026 candidates); the seed rules' format yes (Cowork), not 0015's registry); taker: Code C (a third Claude Code session, on Nick's "maybe we need one more agent"), step 1 first; step 2 waits for 0130's step 2 (the stress axes and the danger map it reacts through)
+status: in progress (Code C, 2026-12-16, 11:50: step 4 read as first ruled (the 20-episode pool, mentions and export rows): 2 of 2,633 reports read name A's kind as B's cause, the question not readable (0 named links, 169 rest); 31.7% of the read pages name a fight; Code C's projection: the widened read cannot make it readable either; Nick's widened coverage and the Archive's copies written in and built, the 24-hour scan running, its pages waiting for Cowork; steps 1d, 1e and 1f written for Cowork's review, 1d's runner built; the NYT's missing months fetching on Nick's key and his reading of the terms (about 4 days). Before: 2026-12-15, 18:10: 1c's reading confirmed (Cowork, 17:54; refused stays 0 by construction); step 4's reader accepted as built, its one miss kept as known, the cues unchanged until the real pages are read; the real pages' sample measured: 5 of 20 still load, none of them about fighting by its title; the whole pick about 0.55 GB; the whole read waits for Cowork (inbox). Before: 14:00, step 1b accepted as read (Cowork, 13:30; one B root of 20 passes, 19, fight); step 1c written and its 13 links frozen, its read waiting for December 2026 and January 2027 and Nick's yes; step 4's reader built (57 of 58 stated causes on its pinned sentences, 0 time words, negations or denials read as causes); its real pages wait on their size (inbox). Before: 00:05, step 1b in review: master merged in, the whole suite passes (2,956 passed, 90 skipped). Before: 2026-12-14, 23:59, step 1b read once on 2026: one B root of 20 passes, cameo:19 (fight; skill 0.206 against B's base rate, 0.051 against the burst baseline), 16 killed, 3 neither; pooled 0.026 / -0.022 (Report). Before: 23:50, Cowork ruled the six readings (five yes; the bootstrap now counts every resample); right, wrong and refused per root added to the read's log. Before: 14:40, step 1b built and tested; GDELT 2026 fetched (889,786 rows kept), unread; 1b's links learned (2,951, before 2026, past the burst baseline). Before: 13:30, step 1b's three choices decided (Cowork, 13:12; the root gate tightened with a bootstrap interval); Nick's yes for GDELT 2026, "Yes, fetch it", fetched after this commit; step 4's question moved to 1b's read. Before: 2026-12-14, step 1 accepted as killed (Cowork, 2026-12-14; H-P9 falsified on 2024-2025); step 1b written on Nick's "Fresh test on 2026 news", its choices with Cowork and GDELT 2026's size with Nick; step 4 added on Nick's "yes" (2026-12-12). Before: 2026-12-13, step 1's gate measured: KILL, pooled Brier skill -0.027. Before: 2026-12-12, Nick's yes to both downloads, "Yes, both." (GDELT 2.0 export 2015-02-18 to 2025-12-31, streamed, about 1-3 GB kept; UCDP GED 26.1 with the 2026 candidates); the seed rules' format yes (Cowork), not 0015's registry); taker: Code C (a third Claude Code session, on Nick's "maybe we need one more agent"), step 1 first; step 2 waits for 0130's step 2 (the stress axes and the danger map it reacts through)
 written: 2026-12-11 by Cowork · hypothesis: H-P9 (new) · follows: 0024 (the news archive), 0025 (world watch), 0026 (forecasts and the tree), 0093 (the web, told as reported), 0130 (the stress axes and the danger map), MoWM (one world per era, topic or domain)
 
 ## Why
@@ -387,6 +387,55 @@ The count never changes whether a link acts: the record decides that.
 
 ## Report
 <!-- the taker fills this in, one block a step, then sets status: review -->
+**Step 4, read as first ruled (Code C, 2026-12-16): the question cannot be read. Of 2,633 reports read, 2 name A's
+kind as B's cause; no link reaches 3 such reports from 2 sites (0 named, 169 rest; each group needs 20).** The
+20-episode pool as Cowork ruled (06:03): GDELT's mentions, two sites an episode, with the export-row read joined;
+read first and reported apart from the widened read (Cowork, 06:13). Counts, sites and dates only: no sentence
+from a news site is in the repo.
+- **Files:** `validation/cascades_pages_0134_read.py` (the export rows' pages), `validation/cascades_mentions_0134.py`
+  (`pick`, `fetch`), `validation/cascades_causes_0134.py` (the count and the question); tests in `tests/cascades/`
+  (`test_pages_pick.py`, `test_mentions_pick.py`, `test_causes_count.py`); 0093's fetcher fixed: a page cut off
+  mid-read is refused, no longer raised (`tests/serve/test_safe_fetch.py`).
+- **Logs:** `validation/logs/cascades_pages_0134_fetch_2026-12-16.json` (export rows),
+  `cascades_mentions_0134_pick_2026-12-16.json`, `cascades_mentions_0134_fetch_2026-12-16.json`,
+  `cascades_causes_0134_{export,mentions,pool}_2026-12-16.json`.
+- **Pages gone (the acceptance's line), share of pages that load, by the year of B:**
+
+  | source | tried | read | 2015 | 2016 | 2017 | 2018 | 2019 | 2020 | 2021 | 2022 | 2023 | 2024 | 2025 |
+  |---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+  | export rows | 2,882 | 1,085 (37.6%) | 28% | 30% | 35% | 31% | 34% | 38% | 44% | 47% | 53% | 64% | 61% |
+  | mentions | 3,394 | 1,247 (36.7%) | 26% | 27% | 30% | 32% | 35% | 47% | 46% | 48% | 56% | 64% | 61% |
+
+  Not read, mentions: 404 (1,192), 403 (449), robots.txt (104), timeouts (77), 429 (73), resets (51), 401 (50),
+  no DNS (45), 410 (32), others (2 or fewer each). Pages kept off the repo, beside the store (0.65 GB).
+- **The mentions pick:** 2,779 mentions files (0.62 GB, all answered); every episode but 4 has two sites (1,980 with
+  two, 1,208 with three or more; 4 with one); 6,380 reports at 5,633 addresses; GDELT's confidence spread from 10 to
+  100 and did not separate its miscodings (the 20-page sample).
+- **The count (item 12), pooled:** 6,246 addresses, 2,323 pages read (37.2%), 116,334 sentences of 8 words or more,
+  51 causes read (6 with B's kind, fight, as the effect; 9 a party's claim). Per report over the 169 links: M =
+  2,633 read, N = 2 name A's kind as B's cause, K = 4 name another cause, 2,627 name none. 3 links have more reports
+  naming another cause than A's. The 2 named reports are of one link (fight to fight, Cambodia, 7 days, 100 km), two
+  sites on 2025-07-26: one short of the 3 the question asks. The pairs most read (cause -> effect): investigate ->
+  assault (15), assault -> exhibit force posture (5), protest -> assault (5), coerce -> assault (4); the cues: "led
+  to" 19, "in response to" 16, "because of" and "in retaliation for" 5 each, 6 others. The export rows alone: M
+  1,229, N 1, K 3; the mentions alone: M 2,405, N 1, K 4.
+- **Pages that name a fight** (Cowork: its own line, not a filter): 31.7% of the pages read (737 of 2,323) name a
+  fight in a sentence; 53.3% name any violence (attack, fight or mass violence). On the pages that name a fight,
+  N = 2 of M = 809. Most pages GDELT coded as a fight say nothing of one: a measure of its miscoding on these links.
+- **The causes for Nick** (item 12's 100, seed 0): only 51 exist in the pool, so all 51 are listed, each with its
+  sentence, site and day, in `causes_100_pool.md` beside the store (off the repo, as Cowork ruled; the export rows'
+  and the mentions' own lists beside it). No model read or scored them.
+- **The question (H-P9, its second part): not readable.** Named 0, rest 169; each group needs 20 links. It is the
+  same on the pages that name a fight.
+- **The widened read cannot make it readable either (Code C's projection, before reading it).** At the pool's rate
+  (2 named reports in 2,633), the widened read (every episode, pages until 2 load: at most about 17,000 link-reports
+  over 8,555 episodes, if every happening reached 2) would give about 13 named reports over 169 links; a link needs
+  3 from 2 sites, and the named group 20 such links, so about 60 named reports in the right places at least. The
+  rate would have to be 5 to 10 times the pool's. Archived copies raise the pages read, not the rate. So the
+  question, as written, asks more of stated causes than reporters give: they rarely write "in response to" between
+  two of GDELT's kinds. The scan of the 24-hour mentions runs on (only bandwidth, nothing kept but the lines that
+  match); fetching its pages waits for Cowork's word.
+
 **Step 4, the real pages measured on a sample (Code C, 2026-12-15): of 20 pages, 5 still load; the whole pick would
 take about 0.55 GB.** (Cowork's yes to the sample, 17:54: inside the order's 1 GB.)
 - **Files:** `validation/cascades_pages_0134.py` (`pick`, offline; `sample`, through 0093's fetcher,
