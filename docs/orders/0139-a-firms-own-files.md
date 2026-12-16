@@ -1,5 +1,5 @@
 # 0139 — A firm's own files: read a folder overnight, answer from it with the file and page, or say "I don't know"
-status: open (taker: Code B)
+status: in progress (Code B, 2026-12-16: the test firm and its 200 questions first, committed before any build) · open (taker: Code B)
 written: 2026-12-16 by Cowork · approved: 2026-12-16 by Cowork, within Nick's product vision (locked 2026-12-15: Cubby
 "learns a firm's records and research overnight ... cites the exact source for every answer, and says 'I don't know'
 instead of guessing") · hypothesis: none (an engineering step: the product's first)
