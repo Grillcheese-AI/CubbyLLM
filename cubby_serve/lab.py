@@ -181,7 +181,7 @@ def turn(h, brain, text: str, settings: dict) -> dict:
     name (or the conversation's); the record and the loop's events it emitted. Not kept in the board's chat: an
     experiment at another temperature is not the conversation there."""
     from cubby_serve import talk_turn
-    from cubby_serve.post import _board_rec
+    from cubby_serve.post import _board_door              # order 0140: behind the harness when one is mounted
     from cubbyllm.emit.overrides import scope
     from cubbyllm.reasoning import events as ev
     from cubbyllm.speech import talk_mode
@@ -198,10 +198,10 @@ def turn(h, brain, text: str, settings: dict) -> dict:
     try:
         with scope(settings):
             if mode is None:
-                rec = talk_turn.run(brain, text, lambda t: _board_rec(h, brain, t, req))
+                rec = talk_turn.run(brain, text, lambda t: _board_door(h, brain, t, req, door="lab"))
             else:
                 with talk_mode.during(mode):
-                    rec = talk_turn.said(_board_rec(h, brain, text, req), mode)
+                    rec = talk_turn.said(_board_door(h, brain, text, req, door="lab"), mode)
     finally:
         ev.remove_sink(sink)
     out = {"rec": rec, "events": list(sink), "ms": round(1000 * (time.perf_counter() - t0), 1),

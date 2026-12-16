@@ -224,24 +224,31 @@ class Harness(HarnessNight):
         return TaskFrame(turn_id, kind, goal, allowed=allowed, budget=budget or self.budget(),  # a turn's routes share one
                          generation=self.generation, hormones=h)
 
-    def turn(self, user_text: str, feedback: str | None = None) -> dict:
+    def turn(self, user_text: str, feedback: str | None = None, body=None, door: str | None = None,
+             route: dict | None = None) -> dict:
+        """One turn. A door (order 0140, `cubby_serve.doors`) hands `body(frame) -> rec`, its own work, run inside the
+        frame in place of the brain's turn (think mode does not propose for it), and may hand its `route` (nothing
+        sensed); the row names the door. None of the three: the turn as before."""
         if not self.serving:
             raise RefuseToServe("not booted")
         with self._lock:
             self._n += 1
             turn_id = f"t{self._n:06d}"
-        route = self.brain.route(user_text) if hasattr(self.brain, "route") else {"cortex": "talk"}
+        if route is None:
+            route = self.brain.route(user_text) if hasattr(self.brain, "route") else {"cortex": "talk"}
         from . import harness_think as think              # order 0120 (CB_THINK=1): the seat proposes up to 3 routes,
         t0 = time.perf_counter()                          # each run under its kind's grant; off: the thalamus's, once
-        frame, rec, thought = think.run(self, user_text, feedback, turn_id, route) if think.on() \
-            else (*think.attempt(self, user_text, feedback, turn_id, route), None)
+        frame, rec, thought = think.run(self, user_text, feedback, turn_id, route) if think.on() and body is None \
+            else (*think.attempt(self, user_text, feedback, turn_id, route, body=body), None)
         frame.verdicts = list(rec.get("verdicts", [])) or ([rec["task"].get("verdict")] if isinstance(rec.get("task"), dict) and rec["task"].get("verdict") else [])
-        reply = rec.get("reply") if frame.status in ("answered", "asked") or (frame.status == "refused" and rec.get("reply")) else None
+        said = rec.get("reply") if body is None else (rec.get("reply") or rec.get("answer"))   # a loop's record: its answer
+        reply = said if frame.status in ("answered", "asked") or (frame.status == "refused" and said) else None
         reply_hash = sha(reply or "")
         cfg = self.config
         row = {"turn": turn_id, "frame": frame.frame_id, "kind": frame.kind, "post": frame.post, "status": frame.status,
                "reply_sha256": reply_hash, "calls": list(frame.calls), "verdicts": frame.verdicts,
                "budget": frame.budget.as_dict(), "route": route, "wall_ms": round((time.perf_counter() - t0) * 1000),
+               **({"door": door, "world": rec["world"] if isinstance(rec.get("world"), str) else None} if door else {}),
                **({"think": thought} if thought is not None else {}),
                # everything that bends a turn (change 3): replay needs all of it
                "generation": frame.generation, "hormones": frame.hormones,
@@ -256,7 +263,8 @@ class Harness(HarnessNight):
             self.ledger.record(f"model:{turn_id}", name=turn_id, kind="model", fn=frame.kind,
                                input=json.dumps(rec["model_outputs"], ensure_ascii=False, default=str),
                                expected=None, got=reply_hash, ok=True, verdict="recorded")
-        rec = dict(rec, reply=reply, turn_id=turn_id, ledger=h, frame=frame.frame_id, status=frame.status,
+        rec = dict(rec, **({} if body is not None and "reply" not in rec else {"reply": reply}), turn_id=turn_id,
+                   ledger=h, frame=frame.frame_id, status=frame.status,
                    generation=frame.generation, budget_bound=list(frame.budget.bound))
         self.turns[turn_id] = {"row": row, "hash": h, "user_text": user_text}
         self.on_event({"kind": "turn", "turn": turn_id, "status": frame.status, "ledger": h})

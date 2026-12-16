@@ -31,8 +31,10 @@ def on() -> bool:
     return think_route.on()
 
 
-def attempt(h, user_text: str, feedback: str | None, turn_id: str, route: dict, budget=None, k: int = 0):
-    """One frame for ``route``: framed by its kind's grant, run, judged. -> (frame, rec)."""
+def attempt(h, user_text: str, feedback: str | None, turn_id: str, route: dict, budget=None, k: int = 0, body=None):
+    """One frame for ``route``: framed by its kind's grant, run, judged. -> (frame, rec). ``body(frame) -> rec`` (a
+    door's own work, order 0140) runs in place of the brain's turn; a body that ran the ask loop sets
+    ``frame.door_judge`` (``cubby_serve.doors.mark_loop``), and the frame is judged by it."""
     from .harness import _current, _takes_frame
     kind = KINDS.get(route.get("cortex"), route.get("cortex"))
     plugin = None if kind in GRANTS else route.get("cortex")
@@ -45,9 +47,12 @@ def attempt(h, user_text: str, feedback: str | None, turn_id: str, route: dict, 
     _current.frame = frame
     try:
         try:
-            rec = h.brain.turn(user_text, feedback, frame=frame) if _takes_frame(h.brain.turn) \
-                else h.brain.turn(user_text, feedback)
-            frame.status = frame.judge(rec)
+            if body is not None:
+                rec = body(frame)
+            else:
+                rec = h.brain.turn(user_text, feedback, frame=frame) if _takes_frame(h.brain.turn) \
+                    else h.brain.turn(user_text, feedback)
+            frame.status = getattr(frame, "door_judge", frame.judge)(rec)
         except Exhausted as e:
             rec = {"reply": None, "kind": "exhausted", "reason": str(e)}
             frame.status = "exhausted"
