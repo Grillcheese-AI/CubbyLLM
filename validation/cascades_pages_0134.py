@@ -79,9 +79,10 @@ def episodes_of(miner: mine.Miner, pats: dict, link: Link, kb: int) -> tuple[flo
 def members(store: EventStore, f: Frame, bs: dict, cut: int) -> dict[str, list[tuple]]:
     """{B's id: [(gid, reported, host)]}: the GDELT rows each B happening merged (one scan of the history)."""
     db = store.db
-    db.execute("CREATE TEMP TABLE keys(bid TEXT, code TEXT, day INTEGER, rlat REAL, rlon REAL, country TEXT, "
-               "region TEXT, actors TEXT)")
-    db.execute("CREATE INDEX temp.keys_dc ON keys(day, code)")
+    db.execute("CREATE TEMP TABLE IF NOT EXISTS keys(bid TEXT, code TEXT, day INTEGER, rlat REAL, rlon REAL, "
+               "country TEXT, region TEXT, actors TEXT)")
+    db.execute("CREATE INDEX IF NOT EXISTS temp.keys_dc ON keys(day, code)")
+    db.execute("DELETE FROM keys")
     for bid, j in bs.items():
         db.execute("INSERT INTO keys VALUES (?,?,?,round(?,1),round(?,1),?,?,?)",
                    (bid, f.names["kind"][f.kind[j]][1], int(f.day[j]), float(f.lat[j]), float(f.lon[j]),

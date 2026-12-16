@@ -48,6 +48,17 @@ def test_a_happening_s_reports_are_its_merged_rows_from_two_sites(tmp_path):
     assert [g[0] for g in one] == [1]                                          # one site's two hosts: one report
 
 
+def test_no_look_ahead_a_report_published_after_the_cutoff_is_never_picked(tmp_path):
+    """The acceptance's pin, read on 1b (Cowork, 2026-12-14): a link scored after the cutoff gets its count only from
+    reports published before it, even a report of the very happening the pick chose."""
+    s = EventStore(tmp_path / "e.sqlite")
+    history.take(s.db, [report(1, "https://a.com/x"), report(2, "https://late.com/y", added="20240310001500")])
+    for cut, gids in ((CUT, [1]), (dt.datetime(2030, 1, 1, tzinfo=UTC), [1, 2])):
+        f = Frame.from_store(s, cut, mine.MIN_SOURCES)
+        rows = pages.members(s, f, {f.h[0].id: 0}, int(cut.timestamp()))
+        assert sorted(g for g, _, _ in rows[f.h[0].id]) == gids
+
+
 def test_a_report_s_url_is_read_at_its_gid_in_its_export_file():
     buf = io.BytesIO()
     with zipfile.ZipFile(buf, "w") as z:

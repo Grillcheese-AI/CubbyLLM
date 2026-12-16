@@ -207,7 +207,10 @@ def fetch(url: str, ua: str | None = None, timeout: float = 10, max_bytes: int |
             size = r.getheader("Content-Length")
             if size and size.isdigit() and int(size) > cap:
                 raise Refused("the page is too large")
-            body = r.read(cap + 1)
+            try:
+                body = r.read(cap + 1)
+            except Exception as e:                           # noqa: BLE001 -- cut off mid-page (IncompleteRead, a
+                raise Refused(f"the page did not load ({type(e).__name__})") from None   # reset, a timeout): said so
             if len(body) > cap:
                 raise Refused("the page is too large")
             return {"url": url, "final_url": at, "content_type": ctype, "body": body,
