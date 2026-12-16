@@ -24,6 +24,11 @@ With ``--redo`` (step 1's redo): the phones by the readings' character times, th
 harmonic, the sheet's STG with its two populations, and the decoding under the frozen protocol
 (``exp_0131_decode_dev.FROZEN``). Without it, step 1's read as it ran (``Sheet(onset=1.0)``).
 
+With ``--redo --held`` (the held read, once): Nick's takes (``nick_take*.wav``, labelled by their frozen
+``.chars.json``, ElevenLabs' forced alignment) are read beside the 14 development readings. The lines are read on
+his takes alone; the decoding is fitted on the 7 ElevenLabs voices and tested on his takes (``decode_held``), under
+the frozen protocol. The log keeps each alignment's SHA-256, so the labels read are the ones frozen.
+
 Wired: STANDALONE (order 0131's read).
 """
 from __future__ import annotations
@@ -153,6 +158,24 @@ def decode_frozen(F: dict, y: np.ndarray, spk: np.ndarray) -> dict:
             "protocol": FROZEN}
 
 
+def decode_held(F: dict, y: np.ndarray, spk: np.ndarray, take: np.ndarray) -> dict:
+    """The held read's decoding: the frozen protocol fitted on the ElevenLabs voices only, tested on Nick's takes."""
+    from sklearn.linear_model import LogisticRegression
+    from sklearn.preprocessing import StandardScaler
+    from exp_0131_decode_dev import FROZEN
+    tr, te = spk != "nick", spk == "nick"
+    out = {}
+    for k, X in F.items():
+        sc = StandardScaler().fit(X[tr])
+        ok = LogisticRegression(C=FROZEN["C"], max_iter=3000).fit(sc.transform(X[tr]), y[tr]).predict(
+            sc.transform(X[te])) == y[te]
+        out[k] = round(float(ok.mean()), 4)
+        out[f"{k}_by_take"] = {t: round(float(ok[take[te] == t].mean()), 4) for t in np.unique(take[te])}
+    vals, cnt = np.unique(y[te], return_counts=True)
+    return {**out, "majority": round(float(cnt.max() / te.sum()), 4), "chance": round(1.0 / len(np.unique(y)), 4),
+            "fitted_on_phones": int(tr.sum()), "tested_on_phones": int(te.sum()), "protocol": FROZEN}
+
+
 def decode_manner(F: dict, y: np.ndarray, spk: np.ndarray) -> dict:
     from sklearn.linear_model import LogisticRegression
     from sklearn.preprocessing import StandardScaler
@@ -178,8 +201,13 @@ def main() -> None:
     ap.add_argument("--out", required=True)
     ap.add_argument("--redo", action="store_true", help="step 1's redo: words and phones by each reading's character "
                     "times (<file>.chars.json, letter map), and the locking lines against the nearest harmonic (amended)")
+    ap.add_argument("--held", action="store_true", help="the held read, once (with --redo): Nick's takes beside the "
+                    "development readings; lines on his takes, the decoder fitted on the ElevenLabs voices")
     a = ap.parse_args()
+    if a.held and not a.redo:
+        ap.error("--held reads under the redo's frozen protocol: give --redo too")
     store = pathlib.Path(a.store)
+    held = sorted(store.glob("nick_take*.wav")) if a.held else []
     man = json.loads((store / "manifest_elevenlabs.json").read_text(encoding="utf-8"))
     fx = json.loads((store / "pangram_phones.json").read_text(encoding="utf-8"))
     reads = [r for r in man["readings"] if r.get("variant") == "original"]
@@ -193,31 +221,39 @@ def main() -> None:
         from exp_0131_decode_dev import FROZEN as frozen
     log["rest"] = at_rest(sheet)
     print("rest", log["rest"], flush=True)
-    x0 = M.decode(str(store / reads[0]["file"]))
+    if held:
+        import hashlib
+        log["step"], log["held"] = "1, redo: the held read", {f.name: hashlib.sha256(
+            (store / (f.name + ".chars.json")).read_bytes()).hexdigest() for f in held}
+    x0 = M.decode(str(held[0] if held else store / reads[0]["file"]))
     r1, r2 = run(x0, sheet), run(x0, sheet)
     log["deterministic"] = all(np.array_equal(r1[k], r2[k]) for k in ("a1", "stg")) and all(
         np.array_equal(r1["nuc"][k], r2["nuc"][k]) for k in ("bushy", "octopus", "chopper")) and np.array_equal(
         r1["nerve"]["spikes"], r2["nerve"]["spikes"])
-    F, y, spk, log["files"] = {"stg": [], "a1": [], "fb": []}, [], [], {}
-    for rd in reads:
-        x = M.decode(str(store / rd["file"]))
+    F, y, spk, take, log["files"] = {"stg": [], "a1": [], "fb": []}, [], [], [], {}
+    for file, rd in [(rd["file"], rd) for rd in reads] + [(f.name, None) for f in held]:
+        x = M.decode(str(store / file))
         if a.redo:
-            al = json.loads((store / (rd["file"] + ".chars.json")).read_text(encoding="utf-8"))
+            al = json.loads((store / (file + ".chars.json")).read_text(encoding="utf-8"))
             words, ph = M.words_by_chars(al, fx["words"]), M.phones_by_chars(al, fx["words"], fx["manner"])
         else:
             words = [w for w in rd["words"] if w.get("type", "word") == "word"]
             ph = M.phones(words, fx["words"], fx["manner"])
         rep, feats = reading(x, words, ph, sheet, frozen)
-        name = pathlib.Path(rd["file"]).stem
+        name = pathlib.Path(file).stem
         log["files"][name] = rep
         print(name, {k: v for k, v in rep.items() if "by_channel" not in k}, flush=True)
         for k in F:
             F[k].append(feats[k])
         y += [p["manner"] for p in ph]
-        spk += ["_".join(name.split("_")[1:-1])] * len(ph)
+        spk += ["nick" if rd is None else "_".join(name.split("_")[1:-1])] * len(ph)
+        take += [name] * len(ph)
     F = {k: np.concatenate(v) for k, v in F.items()}
-    log["decoding"] = (decode_frozen if a.redo else decode_manner)(F, np.array(y), np.array(spk))
-    fs = log["files"].values()
+    if held:
+        log["decoding"] = decode_held(F, np.array(y), np.array(spk), np.array(take))
+    else:
+        log["decoding"] = (decode_frozen if a.redo else decode_manner)(F, np.array(y), np.array(spk))
+    fs = [f for n, f in log["files"].items() if not held or n.startswith("nick_take")]   # the lines: his takes alone
     on, hit = sum(f["onsets"] for f in fs), sum(f["onsets_hit"] for f in fs)
     st_s = sum(f["steady_s"] for f in fs)
     st_rate = [round(sum(f["steady_spikes"][k] for f in fs) / max(st_s, 1e-9), 2) for k in range(len(Nu.OCTOPUS))]
@@ -229,7 +265,8 @@ def main() -> None:
              "phrase": all(f["burst_that"] and f["burst_look"] for f in fs),
              "decoding": log["decoding"]["stg"] >= 0.50}
     log["pooled"] = {"onsets": on, "onsets_hit": hit, "onsets_share": round(hit / max(on, 1), 4), "steady_s": round(st_s, 2),
-                     "steady_rate_by_cell": st_rate}
+                     "steady_rate_by_cell": st_rate,
+                     "burst_other_words": [f["burst_other_words"] for f in fs]}
     log["lines"], log["line"] = lines, all(lines.values())
     print(json.dumps({"pooled": log["pooled"], "decoding": log["decoding"], "lines": lines}), flush=True)
     pathlib.Path(a.out).write_text(json.dumps(log, indent=1), encoding="utf-8")
