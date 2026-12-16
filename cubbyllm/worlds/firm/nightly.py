@@ -43,10 +43,16 @@ def digest(raw: bytes) -> str:
     return hashlib.blake2b(raw, digest_size=16).hexdigest()
 
 
-def run(root: str | Path, store: str | Path, log=print) -> dict:
+def inside(root: str | Path, store: str | Path) -> bool:
+    """Does ``store`` lie in the firm's folder (where nothing may be written)?"""
     root, store = Path(root).resolve(), Path(store).resolve()
-    if store == root or root in store.parents:
+    return store == root or root in store.parents
+
+
+def run(root: str | Path, store: str | Path, log=print) -> dict:
+    if inside(root, store):
         raise ValueError("the world goes outside the firm's folder (the folder is read-only)")
+    root, store = Path(root).resolve(), Path(store).resolve()
     idx = FirmIndex(store)
     t0, when = time.perf_counter(), now()
     held = idx.active()

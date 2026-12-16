@@ -12,19 +12,13 @@ The trunk never fills a gap. This world is never mixed into the public worlds, a
 for a firm's question. A reply here names the file and the page: for the firm's own files, the 2026-10-22 rule
 (sources are internal) gives way to the order (0139). Public sources keep the rule.
 
-Off by default: ``CB_FIRM_FILES=1`` mounts it on the ask loop (``serve.before``), with the world's store in
-``CUBBY_FIRM_STORE`` (a ``.sqlite`` file, written by the nightly run). Off, nothing here is imported on the serving
-path and replies are unchanged.
+Not on the serving path: the ask loop does not call this package. Order 0139's read reached its kill (2 wrong of
+200, `validation/logs/firm_0139_read_2026-12-16.json`), and the hook (``CB_FIRM_FILES=1``) waits for Cowork's or
+Nick's word on what a firm's world may serve. Until then it is reached by the command line only
+(``python -m cubbyllm.worlds.firm``), and serving is unchanged.
 
-Wired: WIRED (``cubbyllm.reasoning.ask`` calls ``serve.before`` when the flag is on).
+Wired: WIRED (the command line, ``__main__``).
 """
 from __future__ import annotations
 
-import os
-
 __wiring__ = "WIRED"
-
-
-def on() -> bool:
-    """CB_FIRM_FILES=1: the ask loop answers from the firm's world only (read where the loop asks)."""
-    return os.environ.get("CB_FIRM_FILES") == "1"

@@ -1,5 +1,5 @@
 # 0139 — A firm's own files: read a folder overnight, answer from it with the file and page, or say "I don't know"
-status: in progress (Code B, 2026-12-16: the test firm and its 200 questions first, committed before any build) · open (taker: Code B)
+status: review (Code B, 2026-12-16): the read, once: kill reached, 2 wrong of 200 (one passage, one cell); answered 63 of 100, absent 60 of 60, disagreements and changes 27 of 40; the hook not built (a question for Cowork) · in progress (Code B, 2026-12-16) · open (taker: Code B)
 written: 2026-12-16 by Cowork · approved: 2026-12-16 by Cowork, within Nick's product vision (locked 2026-12-15: Cubby
 "learns a firm's records and research overnight ... cites the exact source for every answer, and says 'I don't know'
 instead of guessing") · hypothesis: none (an engineering step: the product's first)
@@ -80,11 +80,119 @@ engineering order (then client mode, then the search box's build, then the box).
 - Pointing at a folder from the board: the command line here; the setup service does it in pilots.
 
 ## Report
-<!-- Claude Code fills this in, then sets status: review -->
-- **Commits:**
+**The read, once: kill reached.** 2 wrong of 200 (one passage, one table cell). Answered 63 of 100 (the line is 80).
+All 60 absent questions refused. 27 of the 40 disagreements and changes right (the line is all 40). Incremental run
+met; no connection opened.
+
+- **Commits** (`agent-b`):
+  - `852ce69`: in progress.
+  - `6cb44ad`: the test firm and its 200 questions, committed before any build.
+  - `a5b8324`: the readers, the index, the nightly run and the answerer, with four development rounds; the read ran
+    from this commit.
+  - `d01fe5c`: the read's log, as it came out.
+  - The next commit: the tests, two command-line fixes, the docstring and this Report.
 - **Files:**
-- **Tests:**
-- **Measured:**
+  - `cubbyllm/worlds/firm/`:
+    - `readers.py`, `office.py`: PDF (pypdf); DOCX and XLSX (standard-library zip and XML); CSV, TXT, MD.
+    - `index.py`: SQLite FTS5 over sentences, table rows and cells; incremental by blake2b hash; old rows retired.
+    - `frames.py`: `label: value` lines.
+    - `words.py`, `answer.py`: the answerer.
+    - `nightly.py`, `__main__.py`: `python -m cubbyllm.worlds.firm --root <folder> --nightly` and `--ask`.
+  - `validation/exp_0139_firm.py`: the read and its scorer.
+  - `validation/firm_0139/dev*_questions.jsonl`: the four development rounds.
+  - `tests/worlds/test_firm_0139.py`; `pyproject.toml` (`firm = ["pypdf>=6"]`).
+- **Tests:** `tests/worlds/test_firm_0139.py`, 16, all pass:
+  - the readers, by type, with the two skips and their reasons;
+  - the second run reads only what is new or changed, and retires the rest (kept, not deleted);
+  - a retired row never answers (the removed file's sponsorship; P-2420's status before and after the change);
+  - the folder is unchanged, and a store inside it is refused before anything is written;
+  - no connection is opened (sockets refused);
+  - a reply names its file and its page or cell;
+  - files that differ are both shown;
+  - eight planted near misses get "I don't know" (each was a wrong answer during development);
+  - nothing on the serving path imports the package.
+
+  `tests/validation/test_firm_0139_material.py` (5) pins the test firm. The full suite before the merge: 3,187 passed, 59 skipped, 0 failed (412 s; collected before the 16th firm test, which passes alone); after `git merge master`: see the inbox note.
+
+- **Measured** (`validation/logs/firm_0139_read_2026-12-16.json`; the development:
+  `validation/logs/firm_0139_dev_2026-12-16.json`):
+
+  | line | result |
+  |---|---|
+  | 0 wrong | **missed: 2 (kill)** |
+  | answered, at least 80 of 100 | **missed: 63** (35 "I don't know") |
+  | "I don't know", at least 57 of 60 | met: 60, no leak |
+  | disagreements and changes, all 40 | **missed: 27** (disagreements 9 both shown, 2 one side only, 7 refused; changes 18 right, 4 refused) |
+  | incremental | met: run 2 read 2 files (the new note, the changed register), left 57 unchanged, retired the removed file and the register's old rows |
+  | nothing leaves | met: 0 connection attempts in the read (sockets refused); a test pins it |
+  | off: byte-identical on 0104's turns | not run: no hook was wired (see Questions), so the serving path is unchanged by construction; a test pins that nothing on it imports the package |
+
+  - **The two wrong answers:**
+    - **F002** ("À qui un cadeau d'une valeur de plus de 75 $ doit-il être déclaré ?"): the reply quotes the gift-limit
+      sentence of `policy/code_de_conduite_fr.docx`, p. 1, which does not say to whom. Two of my late changes let it
+      through: the paragraph context supplied "déclaré" from the next sentence, and "personnel" counted as an answer
+      to "qui". The right sentence was refused because it does not repeat "75".
+    - **F020** (Ferme Bellerive's client number): the value is right (C-108), but the reply cites
+      `projects/project_register.xlsx` Register!B10, a cell the key's `at` does not list. It is wrong under the
+      registered rule. The client list's row dropped out on a tie between its "Client no" and "Client since" columns.
+  - **Reported** (run 1):
+    - read 57 files (csv 8, docx 14, md 11, pdf 10, txt 6, xlsx 8);
+    - skipped 2 (pdf: password-protected 1, scanned 1);
+    - 33 pages in 0.498 s (15.1 s per 1,000 pages; measured on 33 pages only, while the other sessions ran);
+    - store 221,184 bytes after run 1, 245,760 after run 2;
+    - 200 questions answered in 2.7 s.
+  - **Answers by tier** (run 1):
+    - answerable: 12 right from a cell, 51 from a passage; the wrong ones were 1 cell and 1 passage;
+    - changes: 13 right from a cell, 3 from a passage;
+    - disagreements: all 9 shown pair a cell with a `label: value` fact.
+
+    0013's reader (the 450M) was not used. Its relations are Wikidata's, which do not fit a firm's files. Facts here
+    are the table cells and the `label: value` lines.
+  - **Why it refuses** (the 47 refusals and one-sided answers, post hoc):
+    - 26: a word in the question that no file uses. 18 of them are French questions on English files or French
+      wording: "taux horaire", "état", "dirige", "plaque d'immatriculation". 8 are English synonyms: alone, highest,
+      speed, achieve, value, stretch, licence, using.
+    - 8: a question word not in the sentence (used, payment, held, received).
+    - 6: a sentence whose asked words all sit in its title.
+    - 7: the table gates ("how much" lost its fallback to the sum column in a development change).
+    - the rest: ties.
+- **How it was developed** (the honest part): four rounds of questions apart from the 200. Each later round was
+  written after the earlier tuning, and each was run once before any change.
+  - The first passes found new wrong answers every time: 1 in 28, 3 in 30, then 1 in 30.
+    - Each wrong showed a general cause, and each was fixed:
+      - a year inside a date cell;
+      - two rows of one table taken as two sources;
+      - a month only in the title;
+      - a dropped common word;
+      - a neighbouring list item;
+      - "May" read as a verb.
+    - After the last fix all four rounds gave 0 wrong and 81% answered. The read still found two more kinds.
+  - Lexical matching with hand-made gates did not reach the order's 0-wrong line on a fresh set.
+  - The 200 and the rounds were written by the session that built the answerer, so the read is not blind.
+  - Two of the 200 (A066, N031) were repeated word for word in round 3 by mistake. Both replies were seen (both
+    right), the questions were removed, and nothing was changed for them.
 - **Not verified here:**
+  - The off arm on the served stack. There is no hook to switch off.
+  - A real firm's files. Only the synthetic firm was read: 33 pages, 59 files.
+  - Speed at scale.
 - **Found on the way:**
+  - **The command line:** it opened its log beside the store before the store check ran, so a store inside the folder
+    would have written a log file there. It now refuses first, and creates the store's folder. Fixed in the next
+    commit, with a test.
+  - **`__init__.py`'s docstring:** it said the ask loop calls `serve.before`, but no such hook exists. Rewritten to
+    say the package is not on the serving path.
+  - **0012:** its entity-mention table was not carried over. A firm has no `SpanIndex` of names yet.
 - **Questions:**
+  1. **The kill clause** says the passage path then stays off and only checked facts are served. Turning passages
+     off would have refused F002 but not F020, a table cell. What may a firm's world serve, if anything, before a
+     fresh question set is read? Until then the ask-loop hook (`CB_FIRM_FILES`) is not built, so nothing changes in
+     serving.
+  2. **The next step**, if the line goes on: my reading is that matching a question to a sentence by its words cannot
+     reach 0 wrong with ~80% answered. Each fresh set finds a new way to be wrong. The candidates:
+     - the 450M as a reader that must point at the span holding the answer, with the gates kept as vetoes;
+     - narrowing what is served to cells and `label: value` facts, with a check that the cited place holds the value
+       (F020's kind);
+     - both.
+
+     This is a new step and Cowork's call. A fresh question set is needed either way, written by someone other than
+     the builder if possible.

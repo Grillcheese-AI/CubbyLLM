@@ -41,13 +41,18 @@ def main(argv: list[str] | None = None) -> int:
     if a.nightly:
         if not a.root:
             ap.error("--nightly needs --root")
-        from .nightly import run
+        from .nightly import inside, run
+        if inside(a.root, store):                 # refused before anything is written: the folder is read-only
+            ap.error("the store (and its log) must lie outside the firm's folder")
+        Path(store).parent.mkdir(parents=True, exist_ok=True)
         with open(store + ".log.jsonl", "a", encoding="utf-8") as fh:
             def log(line: str) -> None:
                 print(line, flush=True)
                 fh.write(line + "\n")
             run(a.root, store, log)
     if a.ask:
+        if not Path(store).is_file():
+            ap.error(f"no world at {store}: run --nightly first")
         from .answer import answer
         from .index import FirmIndex
         print(json.dumps(answer(FirmIndex(store), a.ask, a.lang), ensure_ascii=False, indent=1))

@@ -20,6 +20,8 @@ dependencies = []
 dev = ["grpcio-tools"]
 # the 450M seats on the card (cubbyllm/ops/ only); 0.2.0 prefills one prompt once for its k sampled rows (order 0132)
 grilly = ["grilly2>=0.2.0"]
+# a firm's own files (order 0139): PDF text; DOCX, XLSX, CSV, TXT and MD need the standard library only
+firm = ["pypdf>=6"]
 
 [tool.setuptools.packages.find]
 include = ["cubbyllm*", "cubby_serve*"]   # the two homes (order 0031)
