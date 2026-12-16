@@ -36,8 +36,8 @@ BESIDE = ("worldspeech_fr_ca",)
 FR = ("mls_french_dev", "mls_french_test", "mls_french_9_hours", "worldspeech_fr_ca")
 
 
-def load(folder: pathlib.Path, sets: tuple) -> dict:
-    rows = {k: [] for k in ("fb", "a1", "stg")}
+def load(folder: pathlib.Path, sets: tuple, stages: tuple = ("fb", "a1", "stg")) -> dict:
+    rows = {k: [] for k in stages}
     y, spk, lang, meas = [], [], [], {"onsets": 0, "hit_b": 0, "hit_a": 0, "steady_s": 0.0, "steady_spikes": 0,
                                        "spn_words": 0, "items": 0, "audio_s": 0.0}
     for s in sets:
@@ -107,27 +107,48 @@ def measures(m: dict) -> dict:
             "spn_words": m["spn_words"]}
 
 
+def task(job: tuple) -> tuple:
+    """One (run, sets, stage): loaded from the cache by the worker itself, decoded in ten folds."""
+    cache, run, name, stage = job
+    d = load(pathlib.Path(cache) / run, GATE if name == "gate" else BESIDE, (stage,))
+    return (run, name, stage, decode(d), measures(d["meas"])) if d else (run, name, stage, None, None)
+
+
 def main() -> None:
+    import os
     ap = argparse.ArgumentParser()
     ap.add_argument("--cache", required=True)
     ap.add_argument("--out", required=True)
+    ap.add_argument("--runs", default="", help="comma-separated runs (clean_off, 10_off, ...); all by default")
+    ap.add_argument("--workers", type=int, default=3)
     a = ap.parse_args()
     cache = pathlib.Path(a.cache)
-    log = {"order": "0131", "step": "1, second redo: the development read", "cap": CAP, "folds": FOLDS, "seed": SEED,
-           "runs": {}}
-    for run in sorted(p.name for p in cache.iterdir() if p.is_dir()):
-        log["runs"][run] = {}
-        for name, sets in (("gate", GATE), ("worldspeech", BESIDE)):
-            d = load(cache / run, sets)
-            if d:
-                log["runs"][run][name] = {"decoding": decode(d), "measures": measures(d["meas"])}
-                print(run, name, json.dumps(log["runs"][run][name]["decoding"]), flush=True)
-    r = log["runs"]
-    if "clean_off" in r and "10_off" in r:
-        g0, g10 = r["clean_off"]["gate"]["decoding"], r["10_off"]["gate"]["decoding"]
-        log["gate"] = {"clean_stg_over_fb": g0["stg"] > g0["fb"], "ten_db_stg_not_below_fb": g10["stg"] >= g10["fb"]}
-        log["gate"]["met"] = all(log["gate"].values())
-    pathlib.Path(a.out).write_text(json.dumps(log, indent=1), encoding="utf-8")
+    runs = a.runs.split(",") if a.runs else sorted(p.name for p in cache.iterdir() if p.is_dir())
+    first = [r for r in ("clean_off", "10_off") if r in runs]                      # the gate's two first
+    jobs = [(str(cache), r, n, k) for r in first + [r for r in runs if r not in first]
+            for n in ("gate", "worldspeech") for k in ("fb", "stg", "a1")]
+    out = pathlib.Path(a.out)
+    log = json.loads(out.read_text(encoding="utf-8")) if out.exists() else {
+        "order": "0131", "step": "1, second redo: the development read", "cap": CAP, "folds": FOLDS, "seed": SEED,
+        "runs": {}}
+    for k in ("OMP_NUM_THREADS", "MKL_NUM_THREADS", "OPENBLAS_NUM_THREADS"):
+        os.environ[k] = "1"
+    from multiprocessing import get_context
+    with get_context("spawn").Pool(min(a.workers, 6)) as pool:
+        for run, name, stage, dec, meas in pool.imap_unordered(task, jobs):
+            if dec is None:
+                continue
+            cell = log["runs"].setdefault(run, {}).setdefault(name, {"decoding": {}, "measures": meas})
+            cell["decoding"].update(dec)
+            print(run, name, stage, dec[stage], dec[f"{stage}_by_lang"], "majority", dec["majority"], flush=True)
+            r = log["runs"]
+            try:
+                g0, g10 = r["clean_off"]["gate"]["decoding"], r["10_off"]["gate"]["decoding"]
+                log["gate"] = {"clean_stg_over_fb": g0["stg"] > g0["fb"], "ten_db_stg_not_below_fb": g10["stg"] >= g10["fb"]}
+                log["gate"]["met"] = all(log["gate"].values())
+            except KeyError:
+                pass
+            out.write_text(json.dumps(log, indent=1), encoding="utf-8")
     print(json.dumps(log.get("gate")), flush=True)
 
 
