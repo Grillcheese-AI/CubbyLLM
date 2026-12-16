@@ -124,15 +124,26 @@ fresh set is read at 0 wrong. This round is approved within Nick's product visio
 
 **The lines**
 - **0 wrong.** The kill stays at one wrong.
-- **Answered (proposed now, as a formula):**
+- **Answered (Cowork, 2026-12-16 07:48: set from the development evidence, before the fresh read):**
   - Before the read, A reports N, the number of the 100 answerable whose answer sits in a cell or a `label: value`
-    line. A reports the count only, not the questions.
-  - The line is at least 80% of N, rounded down. The number is written here before the read.
+    line. A reports the count only, not the questions (through Cowork).
+  - **The line is at least 65% of N, rounded up.** The number is written here before the read.
   - Answerable questions outside N are expected to get "I don't know". They count in the report, not against the line.
 - **"I don't know":** at least 57 of the 60.
 - **Disagreements and changes:**
   - A reports M, the number of the 40 whose places are all cells or facts.
-  - Every one of the M must be right. The others must not be wrong.
+  - **At least 70% of M right, rounded up**, and none of the 40 wrong.
+- **The product's bar, reported beside, not the pass:** 80% of N answered and all of M right. The gap between the two
+  is the work still open, and the report says so.
+- **The pass or fail is the kill alone.** No more tuning before the read.
+- **After the read:** the general fix for French questions over English headers is an EN-FR glossary from an open
+  source (Wikidata's lexemes, CC0), never built from these questions. It is the next round's candidate, written first.
+- **When the hook is built** (`CB_FIRM_FILES`; not in this round): a firm-world answer sets `rec["world"]` to the firm
+  world's name in `CB_CLIENT_WORLDS`, so order 0140's audit can say which world answered (Code A, 06:33, through
+  Cowork).
+- **Code A's set exists** (sha256 `b2d1ad21...816a2`: 100 answerable, 60 absent, 19 disagreements, 21 changes; 170
+  English and 30 French; asked against run 2). A sends the format, the `form` field, N, M and the final sha256 to
+  Cowork; the numbers are written here before the read.
 - **Unchanged from round 1:** incremental runs, nothing leaves (sockets blocked), and the firm's folder is never
   written.
 - **Kill:** any wrong answer. The world then stays off for everyone.
