@@ -1,5 +1,5 @@
 # 0131 — Cubby's hearing cortex: a cochlea, the brainstem's cells and a cortex sheet, tested on Nick's pangram; then hearing itself speak
-status: in progress, step 1's redo: the round run and frozen (Code B, 2026-12-14): the STG's pick reads 59.7% on the development material; the development read again, frozen: every line met (STG 59.9%); Nick's readings next, once, when they land · the round restarted (Code B, 2026-12-14; Nick: "Restart; read on onset cells": the phrase line read on the onset population) · step 1's redo (Code B, 2026-12-12; Nick: "Redo with the redesign"): the development read meets every line but the decoding; the decoding protocol reworked on the development material (Nick, 2026-12-12) and frozen: the manner reaches 50% through A1, the STG reads 44.8%; Nick's readings not read; the STG reworked on the development material (Nick, 2026-12-12: "rework the stg"), its grid and pick written before any run · step 1 read (Code B, 2026-12-11): kill reached on three lines, the read stands · approved (Nick, 2026-12-10: the test sentence; "Both arms" for the front end; "Both" for the audio; his two notes on the auditory pathway and on hearing against speaking); taker: Code B after 0130 step 3 (before 0129 unless Nick says otherwise); the audio by Cowork
+status: review, step 1's redo: the held read (Code B, 2026-12-16): kill reached on two lines, the onsets (69.1%) and the decoding (STG 38.4%, the majority class 38.9%); the other six met · in progress, step 1's redo: the round run and frozen (Code B, 2026-12-14): the STG's pick reads 59.7% on the development material; the development read again, frozen: every line met (STG 59.9%); Nick's readings next, once, when they land · the round restarted (Code B, 2026-12-14; Nick: "Restart; read on onset cells": the phrase line read on the onset population) · step 1's redo (Code B, 2026-12-12; Nick: "Redo with the redesign"): the development read meets every line but the decoding; the decoding protocol reworked on the development material (Nick, 2026-12-12) and frozen: the manner reaches 50% through A1, the STG reads 44.8%; Nick's readings not read; the STG reworked on the development material (Nick, 2026-12-12: "rework the stg"), its grid and pick written before any run · step 1 read (Code B, 2026-12-11): kill reached on three lines, the read stands · approved (Nick, 2026-12-10: the test sentence; "Both arms" for the front end; "Both" for the audio; his two notes on the auditory pathway and on hearing against speaking); taker: Code B after 0130 step 3 (before 0129 unless Nick says otherwise); the audio by Cowork
 written: 2026-12-10 by Cowork · approved: 2026-12-10 by Nick · hypothesis: H-S18 (step 1), H-S19 (step 2), new · follows: 0097 (the ear as sound, planned), 0098 (timed words), 0110 and 0114 (the SNN on the card)
 
 ## Why
@@ -400,3 +400,51 @@ On ElevenLabs' 14 readings (7 voices, development material). Nick's readings are
     his). They have not landed yet (Cowork has reminded him). The line is not changed; the held read's Report gives
     the onset cells' burst rate on the other words beside the phrase line, so its pass is read for what it is
     (Cowork, 2026-12-14). The read logs it per reading (`burst_other_words`).
+
+### Step 1's redo, the held read (Code B, 2026-12-16): Nick's readings, read once. **Kill reached on two lines**
+
+- **The material:** Nick's three takes, recorded on his phone (`nick_take1..3.wav` in the ear store, 16-bit mono,
+  48 kHz; 12.56 s, 11.37 s and 13.42 s; peaks -1.3, -0.6 and -0.1 dBFS; none clipped).
+  - **Labels:** ElevenLabs' forced alignment of each take to the pangram, fetched and frozen before the read
+    (`fetch_0131_alignments.py --nick`). Each covers the 23 words. Its loss is 0.69, 0.61 and 0.61.
+  - **No take is cut:** the last word ends 1.7 s, 1.3 s and 1.9 s before the file does.
+  - **The first fetch was refused** (HTTP 401: the key lacked the `forced_alignment` permission). Nick enabled it and
+    the second fetch ran.
+  - The log keeps each alignment's SHA-256.
+- **The read:** `exp_0131_hearing.py --redo --held` (`05aa222`, committed before it ran), CPU. The lines are read on
+  his three takes alone. The decoder is fitted on the 7 ElevenLabs voices (1,008 phones) and tested on his takes
+  (216 phones). The 14 development readings, recomputed alongside, match the committed development log in every field
+  but wall time.
+- **The results** ([log](../../validation/logs/hearing_0131_held_2026-12-16.json)):
+
+  | line | Nick's takes | development (frozen) | |
+  |---|---|---|---|
+  | at rest (A1, STG) 1% to 4%, none saturated | 1.94%, 1.97%, none | the same (no audio) | met |
+  | deterministic | yes (take 1 twice) | yes | met |
+  | **onsets >= 80% with an octopus spike within 10 ms** | **69.1%** (56 of 81: 18/31, 16/26, 22/24) | 87.3% | **missed** |
+  | steady vowels <= 10 a second, each cell | at most 1.96 | 2.8 | met |
+  | locking under 2 kHz >= 0.3 (nearest harmonic) | 0.40, 0.41, 0.39 | 0.34 to 0.38 | met |
+  | locking over 4 kHz <= 0.1 | 0.098, 0.062, 0.038 | at most 0.065 | met (take 1 at the edge) |
+  | phrase: a burst at "That" and at "Look" (onset cells) | 3 of 3, 3 of 3 | 14 and 14 of 14 | met |
+  | **manner from the STG >= 50%** (fitted on ElevenLabs, tested on Nick) | **38.4%** (36.1%, 40.3%, 38.9%) | 59.9% (one voice held out) | **missed** |
+
+  - **Reported beside the phrase line (Cowork, 2026-12-14):** the onset cells burst at 90.5% of the other words in
+    each take. The layer as a whole bursts at neither "That" nor "Look" in any take. So the phrase line's pass does
+    not tell a phrase's start from a word's, as on the development material.
+  - **The decoding sits at the majority class** (38.9% of Nick's phones are vowels). A1 reads 39.8% and the raw
+    filterbank 44.0%. What the STG learns from ElevenLabs' seven synthetic voices does not carry to a phone recording
+    of a real voice. The filterbank carries a little more.
+  - **The onsets:** take 3 reaches 22 of 24, takes 1 and 2 only 18 of 31 and 16 of 26. Takes 1 and 2 have more
+    detected onsets per second, in rooms whose noise is louder (take 1's floor is the highest). This suggests the
+    onset detector marks noise events the octopus cells rightly ignore. That is a reading of the counts, not checked
+    (no audio is kept or listened to). The line is read as written.
+  - **Reported:** the choppers follow the spectrum at r = 0.74, 0.74 and 0.71. PV+ onset latency is 21 to 31.5 ms.
+    The CPU time is about real time (12.8 s, 11.4 s and 13.4 s for 12.6 s, 11.4 s and 13.4 s of audio).
+- **The held set is spent.** Per the round's terms ("then freeze and Nick's readings once, pass or fail"), nothing is
+  tuned after it. H-S18's status is Cowork's to record.
+- **What the read suggests (for Cowork and Nick, not done):**
+  - the development material (synthetic voices, clean) does not stand in for a phone recording in a room;
+  - a next round, if there is one, needs real voices in its development set (more of Nick's readings, held apart
+    from a fresh held set), and the onset line needs a detector that is not moved by room noise, set on development
+    material;
+  - the filterbank decoding beating the STG's on the held set is the plainest sign of where the loss is.
