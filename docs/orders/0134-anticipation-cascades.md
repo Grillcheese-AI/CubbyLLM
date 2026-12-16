@@ -168,6 +168,29 @@ written before any of its data is read, for Cowork to review first).
      "followed by", with their dates), already in the store (0055), no download: for each link's two kinds, how many
      such statements join an event of A's kind to one of B's, in which eras. Reported beside, never a line: people
      wrote them, but not as a sample.
+   - **The New York Times' dated metadata** (Nick, 2026-12-16: "we have the nyt dataset we can also use", "to
+     identify links over a century of event"; Cowork, 06:20 to 06:31): what is held, measured 2026-12-16, is 294
+     monthly files of the NYT Archive API's records, 1851-08 to 2024-07, about one month in seven (2,049,631
+     records), left where they are; only their date, headline, abstract, subject terms, section and type are read,
+     never body text. Internal research only: nothing from the NYT is served, quoted, committed or in a public build.
+     - *An event of a kind:* a record whose headline, else its abstract, holds a kind's words (`kinds.web_kind`,
+       the same fixed list as step 4's reader; no model reads them) is one happening of that CAMEO root; its place,
+       the record's first location subject term mapped to a country (none: no place, so it joins only links without
+       one); reported at its publication date, which the no-look-ahead pin reads as is. Only types "News" and
+       "Archives" count (not reviews, letters, opinion, notices); the share of records that get a kind and a place
+       is reported by decade before any link is scored.
+     - *Its eras* (its own, a century deep): 1851-1875, 1876-1900, 1901-1925, 1926-1950, 1951-1975, 1976-2000,
+       2001-2024, read walk-forward like the others, each against its own base rates and burst baseline (one paper's
+       coverage is thin and changes; its volume by month goes beside). A link holds in the NYT only if its skill is
+       above 0 against both base rates in at least 4 of the 7 eras, each with at least 20 firings.
+     - *While only the held months exist,* a firing is scored only if its whole window (L days after A, and the
+       24 months before for the base rates, cut to the held months) lies in held months; this is reported as the
+       sample's read, never as the century's. The missing months (about 1,800) wait for the download below.
+     - *The download* (Nick: "we can always download the missing archives"; Cowork, 06:21): the Archive API, one
+       request a month, kept compact on the data disk (the fields above), with Nick's key in `validation/.env` as
+       `NYT_API_KEY` (absent today). Its terms are read and recorded in `docs/RIGHTS.local.md` before any request:
+       the NYT's developer site refuses Code C's fetcher, so a person reads them (Cowork or Nick), and the download
+       waits for that.
    - **The history books' dated events** (0094) only once 0094 is accepted. Seshat's databank is non-commercial: not
      used; if it ever is, research runs only, never in what ships.
 
