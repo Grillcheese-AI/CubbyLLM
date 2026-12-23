@@ -137,9 +137,12 @@ class YearWorlds:
 
 
 def line(f: Fact) -> str:
-    """One fact as MoWM's fact text: plain, with its place, year span, kind, value and unit."""
+    """One fact as MoWM's fact text, in the reply's plain words (MoWM's word encoder matches a question's words,
+    not a code such as ``temperature_anomaly``), with its exact value and unit after."""
+    from .year_worlds_say import say
     span = str(f.start) if f.start == f.end else f"{f.start}-{f.end}"
-    return f"{f.place} {span}: {f.kind} {f.value:g} {f.unit}"
+    words = say(f, "en") or f.kind.replace("_", " ")
+    return f"In {span}, in {f.place}, {words} ({f.value:g} {f.unit})"
 
 
 def mount(possibility, worlds: YearWorlds, names: list[str]) -> dict[str, int]:

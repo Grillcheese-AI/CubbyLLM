@@ -949,6 +949,26 @@ The count never changes whether a link acts: the record decides that.
 
 ## Report
 <!-- the taker fills this in, one block a step, then sets status: review -->
+**1i's worlds in MoWM's own environment (Code C, 2026-12-23; Cowork, 15:01; `validation/logs/year_worlds_mowm_2026-12-23.json`).**
+- **The setup:**
+  - `validation/check_year_worlds_0134.py` reads seven worlds' served lines from the table: Central Europe in
+    1815, 1816 and 1817; North China, Europe, the Arctic and France in 1816.
+  - MoWM's interpreter runs `validation/mowm_year_worlds_driver.py` with JSON in and out, as the laws bridge
+    does.
+  - The driver mounts each world through MoWM's own `MoWMPossibility.add_world` (`cross_world` off, the v4 word
+    table), then asks "What was the 1816 summer like in Central Europe?".
+  - It ran under the card's lock: importing MoWM's router starts the Vulkan device, for seconds.
+- **The results:**
+  - **Routing is right:** Central Europe@1816 scores 0.45, with a margin of 0.11 over the next world. That
+    includes the same place in 1815 and 1817.
+  - **MoWM's own answer is empty:** `possible()` says "covered_unsupported". The best member scores 0.45 against
+    `tau_answer` = 0.6, the threshold set for MoWM's earlier fact worlds.
+  - Written as codes ("temperature_anomaly -2.68"), the lines scored 0.37. `line()` now writes them in the
+    reply's plain words, with the exact value and unit after.
+  - `year_worlds_say.answer`, which looks up the place and year exactly, gives the answer from the same facts.
+- **Open (Cowork's call):** should a host route with MoWM and answer with the year worlds' exact lookup, or should
+  the year worlds get their own `tau_answer`? The threshold was not changed here.
+
 **Step 1i's worlds, served (Code C, 2026-12-23; Cowork, 12:31: "the place-and-year worlds mounted through
 `add_world` from the fact-record table, with rights classes enforced").**
 - **Files:**

@@ -1,0 +1,37 @@
+{
+ "order": "0134",
+ "check": "1i's worlds mounted in MoWM",
+ "date": "2026-12-23",
+ "worlds": {
+  "Central Europe@1815": 3,
+  "Central Europe@1816": 2,
+  "Central Europe@1817": 2,
+  "North China@1816": 2,
+  "Europe@1816": 1,
+  "Arctic@1816": 1,
+  "France@1816": 3
+ },
+ "question": "What was the 1816 summer like in Central Europe?",
+ "mowm": {
+  "routed": "Central Europe@1816",
+  "score": 0.4506594240665436,
+  "margin": 0.11268433928489685,
+  "possible": false,
+  "verdict": "Verdict.UNKNOWN",
+  "why": "covered_unsupported",
+  "support": [
+   [
+    "In 1816, in Central Europe, the summer (June to August) was 2.7 °C colder than the 1961–1990 average (-2.683 °C, anomaly from the 1961-1990 average)",
+    0.4506594240665436
+   ],
+   [
+    "In 1816, in Europe, the year was 1.6 °C colder than the 1961–1990 average (-1.5519 °C, anomaly from the 1961-1990 average)",
+    0.2534469962120056
+   ]
+  ],
+  "tau_answer": 0.6,
+  "answer": []
+ },
+ "routed_right": true,
+ "year_worlds_answer": "In 1816, in Central Europe: the summer (June to August) was 2.7 °C colder than the 1961–1990 average; across Europe, the year was 1.6 °C colder than the 1961–1990 average."
+}

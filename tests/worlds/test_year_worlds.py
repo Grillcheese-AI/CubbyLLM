@@ -74,9 +74,10 @@ def test_mount_hands_each_worlds_served_lines_to_add_world(worlds):
 
     p = Possibility()
     assert Y.mount(p, worlds, ["Central Europe@1816", "Atlantis@1816"]) == {"Central Europe@1816": 3}
-    assert p.worlds["Central Europe@1816"][0] == ("Central Europe 1816: temperature_anomaly -2.68 °C, anomaly from "
-                                                   "the 1961-1990 average")
-    assert not any("war_onset" in x for x in p.worlds["Central Europe@1816"])
+    assert p.worlds["Central Europe@1816"][0] == ("In 1816, in Central Europe, the summer (June to August) was 2.7 °C "
+                                                   "colder than the 1961–1990 average (-2.68 °C, anomaly from the "
+                                                   "1961-1990 average)")
+    assert not any("war" in x for x in p.worlds["Central Europe@1816"])
 
 
 def test_the_real_table_answers_1816_in_central_europe():
