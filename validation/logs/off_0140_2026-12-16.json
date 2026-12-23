@@ -1,0 +1,35 @@
+{
+ "order": "0140",
+ "date": "2026-12-16",
+ "card": "AMD Radeon RX 6750 XT (grilly2); the served brain: cubby-stack's cubby preset (args and flags as served on 2026-12-16, CB_PREMISE_CHECK and CB_NAP_WARMUP included), --web off, no harness, CB_CLIENT_MODE unset",
+ "what": "Off: byte-identical on 0104's 150 development turns (40 conversations, in order, one boot each) through the board's path (post._board_turn, use_ask): cubby_serve at 4579f04 (before 0140; the files 0140 changed checked out for the boot only) vs at HEAD (207b1b4); per turn the sha256 of what is said and of the certified part, the kind and the route; each play with its own empty board chat store (--chat-store)",
+ "result": {
+  "turns": [
+   150,
+   150
+  ],
+  "differ": 0,
+  "kinds": {
+   "ask": 62,
+   "chat": 88
+  },
+  "mean_turn_s": {
+   "before": 4.017,
+   "now": 3.4
+  }
+ },
+ "earlier_pairs": [
+  {
+   "flags": "0118's copy of the preset (2026-12-10: no CB_PREMISE_CHECK, no CB_NAP_WARMUP)",
+   "chat_store": "the board's real one",
+   "differ": 80,
+   "why": "all 80 are chat turns' spoken replies (0 ask turns, 0 kinds or routes): the board's real chat store restores its last turns at boot and keeps every board turn, so the second boot started from the first play's turns and the chat's draw counter (its seeds) shifted for every later turn. Not the code: with a store each, 0 differ",
+   "side_effect": "those plays (like 0118's and 0130's runs before them) appended their test turns to the board's real chat store (append-only: nothing lost; the board's last-500 view holds them)"
+  },
+  {
+   "flags": "0118's copy of the preset",
+   "chat_store": "one each, empty",
+   "differ": 0
+  }
+ ]
+}

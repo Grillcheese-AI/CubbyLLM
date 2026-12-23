@@ -163,6 +163,8 @@ def boot(args, ap: argparse.ArgumentParser):
     """The brain the arguments describe, everything mounted (or `ap.error` when no emitter is named)."""
     from cubby_serve.keys import use_host_key
     use_host_key()                                       # the vault's key: the server names its place (0031)
+    from cubby_serve import client_mode                  # order 0140 (CB_CLIENT_MODE=1): lookups off, harness, guard
+    client_mode.before(args)
     from cubby_serve.build import build_serve
     from cubby_serve.api import serve_http  # noqa: F401 -- the shell serves it
     if args.ask and not args.wiki:
@@ -302,6 +304,7 @@ def boot(args, ap: argparse.ArgumentParser):
         gen = f"generation {h.generation}" if h.generation is not None else "stores built in memory (no generation manifest)"
         print(f"harness: serving, {gen}; every turn a frame, a budget and a ledger row "
               f"(POST /turn replies carry turn_id, ledger, status, spoken)", flush=True)
+    client_mode.after(brain)                           # order 0140: refusals to the harness's ledger; off: nothing
     from cubby_serve.warm import warm_boot             # order 0092 (CB_WARM_BOOT=1): each seat's emit once; off: nothing
     brain.warm = warm_boot(brain, log=lambda m: print(m, flush=True), marks=marks)
     return brain

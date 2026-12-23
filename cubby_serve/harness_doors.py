@@ -138,12 +138,54 @@ def install_vm_door(harness) -> None:
     cc.run_program_proto = door
 
 
+def install_session_door(harness, max_ops: int | None = None, max_queries: int | None = None) -> None:
+    """The resident session's `run` (the ask loop's VM; order 0140) goes through the registry inside a turn, as
+    `run_program_proto` does: the tool `vm.session`, charged to the frame's vm_runs and tool calls, its request's budget
+    (and knowledge path) set by the harness. Outside a turn it runs untouched."""
+    import cubbyllm.bridges.cubelang_client as cc
+    if "vm.session" not in harness.registry.tools:
+        orig = getattr(cc, "_harness_orig_session_run", None) or cc.CubelangSession.run
+
+        def bind(frame, args: dict) -> dict:
+            bound = {"budget": frame.budget.vm(max_ops, max_queries)}
+            kp = harness.stores.get("knowledge")
+            if kp:
+                bound["knowledge_path"] = kp
+            return bound
+        harness.registry.declare(Tool("vm.session", "read", frozenset({"vm"}),
+                                      fn=lambda session=None, uses=None, **kw: orig(session, **kw), spends="vm_runs",
+                                      bind=bind, doc="the resident cubelang session; budget and knowledge set by the harness"))
+    if getattr(cc, "_harness_session_door", None) is not None:
+        cc._harness_session_door = harness               # a second harness (tests) takes the door over
+        return
+    orig_run = cc.CubelangSession.run
+    sig = inspect.signature(orig_run)
+
+    def run(self, *args, **kwargs):
+        h = cc._harness_session_door
+        f = current_frame()
+        if h is None or f is None:
+            return orig_run(self, *args, **kwargs)
+        kw = dict(sig.bind_partial(self, *args, **kwargs).arguments)
+        kw.pop("self", None)
+        uses = _USE.findall(kw.get("program_source", "")) if h.registry.vm_modules else []
+        return h.registry.call(f, "vm.session", session=self, uses=uses, **kw)
+
+    cc._harness_orig_session_run = orig_run
+    cc._harness_session_door = harness
+    cc.CubelangSession.run = run
+
+
 def uninstall_vm_door() -> None:
     import cubbyllm.bridges.cubelang_client as cc
     if getattr(cc, "_harness_orig_run", None) is not None:
         cc.run_program_proto = cc._harness_orig_run
         cc._harness_orig_run = None
         cc._harness_door = None
+    if getattr(cc, "_harness_orig_session_run", None) is not None:
+        cc.CubelangSession.run = cc._harness_orig_session_run
+        cc._harness_orig_session_run = None
+        cc._harness_session_door = None
 
 
 def gate_emitter(emitter) -> None:

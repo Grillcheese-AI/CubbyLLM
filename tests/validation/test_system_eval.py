@@ -188,3 +188,17 @@ def test_opposite_pairs_golds_differ_and_a_polarity_error_is_caught():
     assert O.side_verdict(False, None, ["Paris"], ["Lyon"]) == "refused"
     assert O.pair_verdict("right", "opposite") == "polarity" and O.pair_verdict("right", "right") == "both_right"
     assert O.pair_verdict("refused", "refused") == "refused" and O.pair_verdict("right", "refused") == "mixed"
+
+
+def test_an_overnight_run_stops_at_pause_card_and_at_its_hour_only_when_it_comes(tmp_path):
+    """Order 0084's bench 3: ``--until HH:MM`` stops between questions at that time's next coming (an hour already past
+    today is tomorrow's), and a PAUSE-CARD file at the checkout's root stops it at once."""
+    import datetime
+    from system_eval.run_c import stop_at
+    past = (datetime.datetime.now() - datetime.timedelta(minutes=2)).strftime("%H:%M")
+    stop = stop_at(past, root=tmp_path)
+    assert stop() is False and stop.why is None          # past today: its next coming is tomorrow
+    assert stop_at(None, root=tmp_path)() is False
+    (tmp_path / "PAUSE-CARD").write_text("")
+    stop = stop_at(None, root=tmp_path)
+    assert stop() is True and stop.why == "PAUSE-CARD"
