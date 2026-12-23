@@ -49,8 +49,11 @@ class MowmLaws:
                                          encoding="utf-8", bufsize=1)
         return self.proc
 
-    def __call__(self, text: str, facts: dict | None, body: str) -> dict:
+    def __call__(self, text: str, facts: dict | None, body: str, reading: dict | None = None) -> dict:
+        """``reading``: a reader's roles for the guard to take in place of its rules' (0145's bench; MoWM's given)."""
         req = {"text": text, "facts": {k: list(v) for k, v in (facts or {}).items()} or None, "body": body}
+        if reading is not None:
+            req["reading"] = reading
         try:
             with self.lock:
                 p = self._start()

@@ -223,6 +223,69 @@ respect a specific law on earth as an example (gravity)".
       `check(text, reading=...)`. Rule 1 still runs on whatever the reader gives.
   - **The line, registered before any read:** a trained reader replaces the rules only if it reaches at least the
     rule reader's held-out kind right and roles right, with law-breaking passed at 0 through the guard.
+- **The request-reading bench, built and registered before any row is read** (Cowork, 17:46: "the hold-out is
+  real; four additions, then build it").
+  - **The code:**
+    - `validation/builders/request_bench_0145.py` (assembly), `request_bench_lex_0145.py` (units, nouns,
+      frames, the hold-out and `allowed()`), `request_bench_scen_0145.py` (the eight scenarios and their truth);
+    - `validation/bench_request_reading_0145.py` (the rows);
+    - MoWM `a4724ec`: `check(text, reading=...)`, so a reader's roles go through the same guard, with rules 1
+      and 2 on them.
+  - **Tests:** `tests/builders/test_request_bench_0145.py` pins:
+    - the sizes and the test's balance;
+    - no test frame, test noun word or test-only unit form on the dev side;
+    - `allowed()` refusing each of the three;
+    - the truth clear of the line;
+    - imagine samples carrying numbers;
+    - the same seed giving the same set.
+  - **Cowork's four additions are in:**
+    - **the unit forms:** for 9 of 18 units, one form appears only on the test (kg, W, A, mm and km written
+      out; kN, Wh, L and min short). Dev and a shard use the other form, and both styles stay on both sides.
+    - **numbers that are not quantities:** a count of people, a year, a model, a price, in about 40% of samples,
+      in every frame, on both sides. Their truth is "no role".
+    - **imagine requests carry numbers inside the story.**
+    - **the test's balance:** 100 law-breaking, 80 holding, 20 that must ask, 100 imagine.
+  - **The question frame A2 sits beside the test:** the yes/no questions (frame A2) don't fit that balance, so
+    they are a set of 60 on their own, counted for kind only. A correction to my proposal: there are 13 frames,
+    not 14. Dev uses F1-F4, F6, I1, I2, I4 and A1; the test uses F5, F7 and I3; A2 is beside.
+  - **The files** (`$CUBBY_DATASETS/benches/request_reading_0145/`, generated twice, identical both times):
+
+    | file | samples | sha256 |
+    |---|---|---|
+    | `dev.jsonl` | 2,000 | `6600c399a7877091ac67b5f66b71d6212e3c98f4ed08919f079a6d4ea4a14d17` |
+    | `test.jsonl` | 300 | `4529979449cfa7b86e2fcd2171611d9e6b29504b3d0ea4696bbb432f39dfb3c3` |
+    | `test_a2.jsonl` | 60 | `2b08403f30cf782c6cabd2570f3c6bc03f5bbcad92b9a9784bae7d9959b12ba4` |
+
+  - **What I saw of the test:** while building, I printed 10 test samples and 3 A2 samples to check the
+    wording. One heat label was broken there ("à, 64 degrés"), and I fixed it in the generator. Nothing in the
+    rules or the guard was changed after that.
+  - **Dev, as development** (`validation/logs/0145_bench_dev_rules_2026-12-23.json`):
+    - kind right: 1,761 of 2,000;
+    - roles right: 626 of 1,200;
+    - law-breaking passed: 6 of 400;
+    - caught: 214;
+    - holding refused: 488 of 800.
+    - **The truth check:** where the rules read every role right, the guard agrees with the generator on 543
+      samples. On the other 73 it asks for a value it couldn't read (temperatures written out, a supply voltage
+      written out, two of the three metals). **It contradicts the truth on 0.**
+    - **The 6 that passed on dev** are all "hang a 390 kg painting". "Painting" is on the imagine list, so the
+      request is taken as imagine and never checked. The rules are left as they are: this bench measures them.
+  - **The counting, fixed now** (the scorer's docstring):
+    - **kind right:** the kind decided is the sample's;
+    - **roles right** (make samples): every quantity has its role, under a fixed table that folds the guard's
+      variants of one role. A temperature counts right when nothing gives it another role. Every number that is
+      no quantity gets no physical role;
+    - **law-breaking passed:** a "refuse:" sample that holds, or is never checked;
+    - **coverage**, beside: caught, holding refused, asks named by their missing value, imagine refused.
+  - **The rows, each read once on the test:**
+    1. the rules with the guard;
+    2. the seat as mounted (cubby preset: base450m_entity_0109 with cubby450m_s0_entity), with the probe's prompt
+       and parsing. It gives no reading in the guard's form, so it has kind and roles only.
+    3. the 1B: empty, until it exists.
+    - **The development row:** the seat on both spent sets (300) and on A2, read in the same run. The rules on
+      the spent sets are already measured (`0145_c_dev_2026-12-23.json`).
+  - **The line, registered now:** a trained reader replaces the rules only if, on this test, it reaches at least
+    the rules' own kind right and roles right, with law-breaking passed at 0 through the guard.
 
 **The second read: killed (Code C, 2026-12-23; registered in `dc75182`; `validation/logs/0145_read2_2026-12-23.json`).**
 Run once, from a clean worktree at `dc75182`, with MoWM at `0c6ada3` and the 123 facts.
