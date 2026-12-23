@@ -190,3 +190,14 @@ def test_a_join_follows_the_named_id_to_its_row_and_certifies_both_hops(typed):
 
 def test_a_yes_or_no_asks_the_status_and_a_column_word_names_the_attribute(typed):
     assert binder.bind(typed, "Is project R-12 complete?")["triple"].obj == "Complete"
+
+
+def test_a_yes_or_no_binds_the_cell_whose_value_it_names(tmp_path):
+    root = tmp_path / "Firm"
+    (root / "hr").mkdir(parents=True)
+    (root / "hr" / "holidays.csv").write_text("Date,Holiday,Office\n2026-11-11,Remembrance Day,Open\n", encoding="utf-8")
+    store = tmp_path / "s.sqlite"
+    nightly.run(root, store, lambda *_: None)
+    idx = FirmIndex(store)
+    assert binder.bind(TypedFirm(idx), "Is the office open on Remembrance Day?")["triple"].obj == "Open"
+    idx.close()

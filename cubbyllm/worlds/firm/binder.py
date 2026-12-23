@@ -32,8 +32,9 @@ KINDS = [  # (regex on the folded question, the types it takes); the first that 
      r"\bquel(?:le)? (?:est |etait )?(?:le |la )?(?:taux|prix|montant|tarif|cout)\b", {"amount"}),
     (r"^(?:when|quand)\b|\bwhat date\b|\bwhich date\b|\bquelle date\b|\bwhat year\b|\bsince when\b", {"date"}),
     (r"\b(?:status|statut|etat)\b|\bwhere does .* stand\b|\bou en est\b", {"status"}),
-    (r"^(?:has|have|is|are|was|were|does|did)\b|^est-ce\b", {"status"}),   # a yes or no: the row's status
+    (r"^(?:has|have|is|are|was|were|does|did)\b|^est-ce\b", {"status", "text"}),   # a yes or no (YESNO)
 ]
+YESNO = {"status", "text"}
 FRAMING = {"currently", "actuellement", "recorded", "enregistre", "according", "selon", "register", "registre",
            "listed", "file", "files", "fichier", "fichiers", "our", "notre", "nos", "firm", "entreprise"}
 FITTED = ("the row whose key is the mention, over rows that mention it", "never the key as the attribute",
@@ -109,6 +110,10 @@ def bind(typed, question: str) -> dict:
     named_words = {w for w in content if W.stem(w) in named or w in named}
     free = content - named_words
     cands = [(r, c) for r in rows for c in r["cells"][1:] if any(W.found(w, W.bag(c["header"])) for w in free)]
+    if want == YESNO:                                    # a yes or no: the one cell whose value it names, if one
+        said = [(r, c) for r in rows for c in r["cells"][1:] if any(W.found(w, W.bag(c["value"])) for w in free)]
+        if len({W.fold(c["header"]) for _r, c in said}) == 1:
+            cands = said
     hop = None
     if cands:
         if want is not None:
@@ -127,7 +132,7 @@ def bind(typed, question: str) -> dict:
         return {"bound": False, "why": "two_attributes"}
     row, cell = cands[0]
     used = named_words | {w for w in content if W.found(w, W.bag(cell["header"]))} | set(asked["types"])
-    if want == {"status"}:                               # a yes or no names the value it asks about ("complete")
+    if want == YESNO:                                    # a yes or no names the value it asks about ("complete")
         used |= {w for w in content if W.found(w, W.bag(cell["value"]))}
     left = [w for w in content - used if w not in FRAMING and not _kind_word(w, want)]
     if left:
