@@ -1,0 +1,189 @@
+{
+ "order": "0130",
+ "step": 1,
+ "what": "the harness line's check: does set A spend the harness's budget?",
+ "date": "2026-12-16",
+ "env": [
+  "CB_ASK_BUDGET=6",
+  "CB_ASK_MEMORY=1",
+  "CB_NAP_WARMUP=1",
+  "CB_PREMISE_CHECK=1"
+ ],
+ "questions": 5,
+ "turns": [
+  {
+   "id": "simpleqa:1495",
+   "load": "0",
+   "t_s": 4.9223,
+   "budget": {
+    "spent": {
+     "gen_tokens": 102
+    },
+    "bound": [],
+    "elapsed_s": 4.844,
+    "limits": {
+     "tool_calls": 8,
+     "vm_runs": 16,
+     "wall_s": 60.0
+    }
+   }
+  },
+  {
+   "id": "simpleqa:1495",
+   "load": "1",
+   "t_s": 4.938,
+   "budget": {
+    "spent": {
+     "gen_tokens": 102
+    },
+    "bound": [],
+    "elapsed_s": 4.843,
+    "limits": {
+     "tool_calls": 4,
+     "vm_runs": 8,
+     "wall_s": 30.0
+    }
+   }
+  },
+  {
+   "id": "simpleqa:2557",
+   "load": "1",
+   "t_s": 3.2761,
+   "budget": {
+    "spent": {
+     "gen_tokens": 64
+    },
+    "bound": [],
+    "elapsed_s": 3.25,
+    "limits": {
+     "tool_calls": 4,
+     "vm_runs": 8,
+     "wall_s": 30.0
+    }
+   }
+  },
+  {
+   "id": "simpleqa:2557",
+   "load": "0",
+   "t_s": 3.1194,
+   "budget": {
+    "spent": {
+     "gen_tokens": 64
+    },
+    "bound": [],
+    "elapsed_s": 3.047,
+    "limits": {
+     "tool_calls": 8,
+     "vm_runs": 16,
+     "wall_s": 60.0
+    }
+   }
+  },
+  {
+   "id": "simpleqa:811",
+   "load": "0",
+   "t_s": 11.3812,
+   "budget": {
+    "spent": {
+     "gen_tokens": 300
+    },
+    "bound": [],
+    "elapsed_s": 11.36,
+    "limits": {
+     "tool_calls": 8,
+     "vm_runs": 16,
+     "wall_s": 60.0
+    }
+   }
+  },
+  {
+   "id": "simpleqa:811",
+   "load": "1",
+   "t_s": 11.2205,
+   "budget": {
+    "spent": {
+     "gen_tokens": 300
+    },
+    "bound": [],
+    "elapsed_s": 11.187,
+    "limits": {
+     "tool_calls": 4,
+     "vm_runs": 8,
+     "wall_s": 30.0
+    }
+   }
+  },
+  {
+   "id": "simpleqa:2967",
+   "load": "1",
+   "t_s": 2.7797,
+   "budget": {
+    "spent": {
+     "gen_tokens": 63,
+     "vm_runs": 2
+    },
+    "bound": [],
+    "elapsed_s": 2.719,
+    "limits": {
+     "tool_calls": 4,
+     "vm_runs": 8,
+     "wall_s": 30.0
+    }
+   }
+  },
+  {
+   "id": "simpleqa:2967",
+   "load": "0",
+   "t_s": 2.9096,
+   "budget": {
+    "spent": {
+     "gen_tokens": 63,
+     "vm_runs": 2
+    },
+    "bound": [],
+    "elapsed_s": 2.86,
+    "limits": {
+     "tool_calls": 8,
+     "vm_runs": 16,
+     "wall_s": 60.0
+    }
+   }
+  },
+  {
+   "id": "simpleqa:2407",
+   "load": "0",
+   "t_s": 9.1237,
+   "budget": {
+    "spent": {
+     "gen_tokens": 251
+    },
+    "bound": [],
+    "elapsed_s": 9.094,
+    "limits": {
+     "tool_calls": 8,
+     "vm_runs": 16,
+     "wall_s": 60.0
+    }
+   }
+  },
+  {
+   "id": "simpleqa:2407",
+   "load": "1",
+   "t_s": 9.0955,
+   "budget": {
+    "spent": {
+     "gen_tokens": 251
+    },
+    "bound": [],
+    "elapsed_s": 9.063,
+    "limits": {
+     "tool_calls": 4,
+     "vm_runs": 8,
+     "wall_s": 30.0
+    }
+   }
+  }
+ ],
+ "turns_with_a_harness_report": 10,
+ "turns_spending_tool_calls_or_vm_runs_or_bound_by_wall": 2
+}

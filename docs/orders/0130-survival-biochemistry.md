@@ -1,5 +1,5 @@
 # 0130 — Survival biochemistry: a stress axis, danger maps, and neurons that keep their balance
-status: approved (Nick, 2026-12-10: "we need to implement this", with his notes on threat, reward and homeostasis); three steps, each read before the next opens on its taker's side; taker: steps 1 and 2 Code A (after 0121), step 3 Code B (after 0127, before 0129), unless Nick moves them; step 1: blocked (Code A, 2026-12-15: the harness line cannot run as written: under `--harness` the served brain is refused at boot by the harness's own preflight, contradicting_context 2 of 3 against a bar of 1.0; no turn ran; written to Cowork, see the Report); step 3: review (Code B, 2026-12-11)
+status: approved (Nick, 2026-12-10: "we need to implement this", with his notes on threat, reward and homeostasis); three steps, each read before the next opens on its taker's side; taker: steps 1 and 2 Code A (after 0121), step 3 Code B (after 0127, before 0129), unless Nick moves them; step 1: read, closed (Cowork, 2026-12-16: the harness line closes as read: through the board's path no turn comes near the budget, so it has nothing to cut; it reopens, with a line written first, when a served change makes turns spend more; see the Report); step 3: review (Code B, 2026-12-11)
 written: 2026-12-10 by Cowork · approved: 2026-12-10 by Nick · hypothesis: step 1 none (an engineering step); step 2 H-A21, step 3 H-S17 (new) · follows: 0127 (the VM's outcomes move the hormones), 0110 and 0114 (the SNN), 0097 (the chemistry modulates the neurons)
 
 ## Why
@@ -579,3 +579,15 @@ grilly2 as before, the runners unchanged. The first runs' folders were moved asi
   - The line as written (the runners unchanged) cannot measure the harness. Turning set A through `post._turn`
     instead would change the runner, so it is Cowork's call.
 - **Stopped here, as the rule for a turn that spends nothing says.** Written to Cowork. No more card time on 0130.
+
+### Report: the 5-turn check through the board's path, and the read (Code A and Cowork, 2026-12-16)
+- **The check, run again once order 0140 put the board's chat under the harness** (`52eb000`, and `b77ce9d` for the
+  ask loop's VM session; `validation/logs/harness_check_0130_board_2026-12-16.json`). Set A's first 5 questions, loads
+  0 and 1, the same flags as on 2026-12-15:
+  - **10 of 10 turns carry a harness report.**
+  - 2 of the 10 spend VM runs (2 each); all spend tokens (63 to 300).
+  - None comes near a limit. The most any turn used was 2 VM runs of 8 and 11.4 s of 30.
+- **The read (Cowork, 2026-12-16): the harness line closes as read, with no more card time.** At load 1, set A's
+  turns spend so little of the budget that halving it has nothing to cut, so the line would be another null.
+  Choosing heavier turns to make it bind would choose the test after seeing it, so none were chosen. The line
+  reopens, with a line written first, when a served change makes turns spend more (0017's checks, for one).

@@ -13,6 +13,11 @@ themselves. A program library entry keeps only the hash; on load the entry's pro
 signed, certified and made by the current VM build — otherwise the entry loads RETIRED (never deleted) with the reason,
 and re-enters only through a fresh certification. A new VM build therefore retires every certificate at once, and the
 stored vectors are what re-certification replays.
+
+Chained (order 0140; on in client mode, ``CB_CLIENT_MODE=1``, or ``chain=True``): every ``record`` also appends a link,
+an HMAC with the host key over the previous link, the row's hash, its verdict, its program's hash and the time, in one
+transaction. ``verify_chain`` walks the links: a row whose fields, verdict or program text was edited, a row or a link
+taken out, or one put in without the key, breaks the chain at that row. Off: no chain table, ``record`` as before.
 """
 from __future__ import annotations
 
@@ -62,7 +67,8 @@ def decision_hash(rec: dict) -> str:
 class Ledger:
     """SQLite-backed, append-only; `record` returns the decision hash, `verify` checks a hash against the row."""
 
-    def __init__(self, path: str | os.PathLike | None = None, key: bytes | None = None, vm_build: str | None = None) -> None:
+    def __init__(self, path: str | os.PathLike | None = None, key: bytes | None = None, vm_build: str | None = None,
+                 chain: bool | None = None) -> None:
         self.path = pathlib.Path(path) if path else DEFAULT_DB
         self.path.parent.mkdir(parents=True, exist_ok=True)
         self.key = key or self._load_key()
@@ -77,6 +83,13 @@ class Ledger:
             input TEXT, expected TEXT, got TEXT, ok INTEGER NOT NULL, vm_build TEXT NOT NULL,
             verdict TEXT, program TEXT NOT NULL, created_utc TEXT NOT NULL, signature TEXT NOT NULL)""")
         self.db.execute("CREATE INDEX IF NOT EXISTS ix_cert_program ON certifications(program_sha256)")
+        if chain is None:
+            from cubby_serve import client_mode
+            chain = client_mode.on()
+        self.chained = bool(chain)
+        if self.chained:
+            self.db.execute("CREATE TABLE IF NOT EXISTS chain (seq INTEGER PRIMARY KEY AUTOINCREMENT, hash TEXT NOT NULL, "
+                            "link TEXT NOT NULL, created_utc TEXT NOT NULL)")
         self.db.commit()
 
     # ── the key ──────────────────────────────────────────────────────────────
@@ -104,12 +117,54 @@ class Ledger:
         from cubby_serve.keys import use_host_key
         use_host_key()
         with self._lock:
+            if self.chained and not self.db.in_transaction:
+                self.db.execute("BEGIN IMMEDIATE")               # the last link read and the next written as one
             self.db.execute("INSERT OR IGNORE INTO certifications VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?)",
                             (h, rec["program_sha256"], name, kind, fn, None if input is None else vault.encrypt_str(str(input)),
                              rec["expected"], rec["got"], int(rec["ok"]), rec["vm_build"],
                              verdict, program, time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()), self.sign(h)))
+            if self.chained:
+                self._append_link(h)
             self.db.commit()
         return h
+
+    # ── the chain (order 0140) ───────────────────────────────────────────────
+    def _link(self, prev: str, h: str, verdict, psha: str, created: str) -> str:
+        return hmac.new(self.key, f"{prev}|{h}|{verdict or ''}|{psha}|{created}".encode("utf-8"), hashlib.sha256).hexdigest()
+
+    def _append_link(self, h: str) -> None:
+        verdict, psha = self.db.execute("SELECT verdict, program_sha256 FROM certifications WHERE hash = ?", (h,)).fetchone()
+        last = self.db.execute("SELECT link FROM chain ORDER BY seq DESC LIMIT 1").fetchone()
+        created = time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime())
+        self.db.execute("INSERT INTO chain (hash, link, created_utc) VALUES (?,?,?)",
+                        (h, self._link(last[0] if last else "", h, verdict, psha, created), created))
+
+    def verify_chain(self) -> dict:
+        """Walk the chain: {"ok", "links", "broken_at" (the first bad link's seq, or None), "why"}."""
+        with self._lock:
+            try:
+                links = self.db.execute("SELECT seq, hash, link, created_utc FROM chain ORDER BY seq").fetchall()
+            except sqlite3.OperationalError:
+                return {"ok": False, "links": 0, "broken_at": None, "why": "no chain: this ledger was not kept in client mode"}
+        prev, n = "", 0
+        for seq, h, link, created in links:
+            n += 1
+            d = self.get(h)
+            why = None
+            if d is None:
+                why = "a row taken out"
+            elif not hmac.compare_digest(d["signature"], self.sign(h)):
+                why = "a row's signature"
+            elif decision_hash(d) != h:
+                why = "a row's fields were edited"
+            elif program_sha256(d["program"]) != d["program_sha256"]:
+                why = "a row's program text was edited"
+            elif not hmac.compare_digest(link, self._link(prev, h, d["verdict"], d["program_sha256"], created)):
+                why = "a link does not follow from the one before (an edit, a removal or an insertion)"
+            if why:
+                return {"ok": False, "links": n, "broken_at": seq, "why": why}
+            prev = link
+        return {"ok": True, "links": n, "broken_at": None, "why": None}
 
     def get(self, h: str) -> dict | None:
         with self._lock:

@@ -175,7 +175,21 @@ def _robots_allow(sp, ua: str, timeout: float, resolver, connect) -> bool:
     return rp.can_fetch(ua, urllib.parse.urlunsplit(sp))
 
 
-def fetch(url: str, ua: str | None = None, timeout: float = 10, max_bytes: int | None = None,
+def fetch(url: str, *a, **k) -> dict:
+    """``_fetch`` as the ``web`` lookup (order 0140, ``CB_CLIENT_MODE=1``: refused unless the firm turned it on,
+    screened, logged; a refusal is this module's ``Refused``). Off: ``_fetch``."""
+    from cubby_serve import client_mode
+    if not client_mode.on():
+        return _fetch(url, *a, **k)
+    from cubby_serve import egress
+    try:
+        with client_mode.lookup("web", url):
+            return _fetch(url, *a, **k)
+    except egress.Refused as e:
+        raise Refused(e.why) from None
+
+
+def _fetch(url: str, ua: str | None = None, timeout: float = 10, max_bytes: int | None = None,
           deny: set[str] | None = None,
           robots: bool = True, resolver=socket.getaddrinfo, connect=connection) -> dict:
     """``{"url", "final_url", "content_type", "body", "sha256", "hops"}`` for the one page ``url`` names, or

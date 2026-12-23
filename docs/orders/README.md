@@ -10,8 +10,8 @@ The second line of every order is `status: <one of these>`:
 
 | status | set by | means |
 |---|---|---|
-| `proposed` | Cowork | written, waiting for Nick |
-| `open` | Nick (or Cowork on his word) | approved; Claude Code may take it |
+| `proposed` | Cowork | written, waiting for its approver (Cowork within Nick's directions, else Nick) |
+| `open` | Cowork within Nick's directions, Nick for a new direction, money or anything public (CLAUDE.md) | approved; Claude Code may take it |
 | `in progress` | Claude Code | claimed (commit the status change, so the other side sees it) |
 | `review` | Claude Code | built, tested, pushed, **Report** filled in |
 | `done` | Cowork | checked (GPU parts included), numbers recorded where they belong |

@@ -195,8 +195,11 @@ def main(argv=None) -> None:
     ap.add_argument("--n", type=int, default=0, help="the first n questions (the preflight)")
     ap.add_argument("--note", default=None, help="a JSON object added to every record and to the meta (0101 step 8: "
                     "the arm's two bases and their hashes); unset, the records are unchanged")
+    ap.add_argument("--until", default=None, help="HH:MM: stop between questions once this local time comes (order "
+                    "0084's bench 3, overnight); a file PAUSE-CARD at the checkout's root stops it too; a rerun resumes")
     a = ap.parse_args(argv)
     note = json.loads(a.note) if a.note else {}
+    stop = stop_at(a.until)
     os.environ["CB_RECORD_UNCERTIFIED"] = "1"
     os.makedirs(a.out, exist_ok=True)
     rows = load(a.bench)
@@ -232,6 +235,9 @@ def main(argv=None) -> None:
     run_learned: set = set()
     with open(path, "a", encoding="utf-8") as f:
         for i, r in enumerate(todo):
+            if stop():
+                print(f"  stopped after {i} of {len(todo)} ({stop.why}); a rerun resumes", flush=True)
+                return
             f.write(json.dumps({**one(loop, seat, timing, r, run_learned), **note}, ensure_ascii=False) + "\n")
             f.flush()
             if a.seat in ("record", "gather") and (i + 1) % 25 == 0:
@@ -242,6 +248,31 @@ def main(argv=None) -> None:
         seat.save(os.path.join(a.out, "prompts.jsonl"))
     json.dump({**meta, **note, "bench": a.bench, "arm": arm, "rows": len(rows), "wall_s": round(time.perf_counter() - t0, 1)},
               open(os.path.join(a.out, f"{arm}_{a.bench}.meta.json"), "w"), indent=1)
+
+
+def stop_at(until: str | None, root=None):
+    """A check between questions: the local time ``until`` (HH:MM, its next coming) has come, or PAUSE-CARD exists at
+    ``root`` (default: this checkout's root)."""
+    import datetime
+    import pathlib
+    pause = pathlib.Path(root or pathlib.Path(__file__).resolve().parents[2]) / "PAUSE-CARD"
+    end = None
+    if until:
+        now = datetime.datetime.now()
+        hh, mm = (int(x) for x in until.split(":"))
+        end = now.replace(hour=hh, minute=mm, second=0, microsecond=0)
+        end += datetime.timedelta(days=1) if end <= now else datetime.timedelta(0)
+
+    def check() -> bool:
+        if pause.exists():
+            check.why = "PAUSE-CARD"
+        elif end is not None and datetime.datetime.now() >= end:
+            check.why = f"{until} came"
+        else:
+            return False
+        return True
+    check.why = None
+    return check
 
 
 if __name__ == "__main__":
