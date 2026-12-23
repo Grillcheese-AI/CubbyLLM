@@ -894,3 +894,28 @@ only, the glossary on; `validation/logs/typed_estimate_0139_2026-12-23.json`):
   - (b) refuses F002 and r4-047.
   - (b)'s N and M equal (a)'s: its passages answer only non-cell rows.
   - (c) brings back today's tiers' r4-047, as Cowork expected.
+
+### Round 5, read once (Code A, 2026-12-23; Cowork's set of 16:46)
+- **The read:** `validation/firm_0139_round5.local.json`, its sha256 checked first (`62292f6c…`).
+  - Four clean worktrees at `262be37`; sockets refused (0 attempts).
+  - Logs: `validation/logs/round5_0139_{a,b,c,d}_2026-12-23.json`.
+- **The lines:** N 50 of 76; M 25 of 35; absent 57 of 60; the kill is one wrong. The product's bar: N 61, all of M.
+
+  | configuration | N right of 76 | M right of 35 | absent | answer rows right of 100 | wrong |
+  |---|---|---|---|---|---|
+  | **(a) the typed path alone: the line** | **50: met** | **28: met** | **60** | 50 | **0** |
+  | (b) then passages under the typed check | 50 | 28 | 60 | 50 | 0 |
+  | (c) then today's tiers | 53 | 30 | 60 | 54 | 0 |
+  | (d) today's tiers alone | 47 | 29 | 60 | 48 | 0 |
+
+- **(a) meets every line on a fresh round,** with 0 wrong. N sits exactly on its line (50 of 50 needed). No
+  configuration reaches the product's bar (61).
+- **The cross-file rule fired 13 times,** every time on a row the key calls a disagreement.
+- **(b)'s passages added nothing here:** round 5 has more table cells, and its 24 passage rows refuse at the passage
+  tier's own conditions or the typed check.
+- **Every row (a) misses is "I don't know"** (60 of the 200; no one-sided reply, no wrong). The causes:
+  - no thing (29): 20 passage-form answer rows, 4 disagree, 3 change, 1 cell, 1 more passage;
+  - a word left over (14);
+  - no attribute (9);
+  - two attributes (3), two rows of one key (2), two things (3), the named header's type (1).
+- **Disputed rows:** none.
