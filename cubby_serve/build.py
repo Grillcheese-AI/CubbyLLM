@@ -112,6 +112,8 @@ def build_serve(gguf: str | None, table: str | None, n_store: int, exe: str | No
             emitter = ContextualEmitter({"programs": emitter, "talk": talk}, default="programs")
     brain = CubbyBrain(emitter, world, exe=exe, route_tau=route_tau)
     brain.route_seat = route_seat if cubby450m else None                # the harness's proposer (harness_wiring)
+    from cubby_serve import laws_bridge                    # order 0145 (CB_REQUEST_KIND=1): MoWM's law checks,
+    laws_bridge.mount(brain)                               # a subprocess in MoWM's env; off or not found: none
     if wiki:                                             # the wikikg world (H-G6): lookup-first, lexical fallback, no cosine rows
         from cubbyllm.worlds.wikikg import ensure_data, wiki_world
         from cubby_serve.sources.hub import download
