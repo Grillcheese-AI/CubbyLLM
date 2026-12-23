@@ -120,3 +120,11 @@ def test_the_time_check_itself():
     assert guard.time_agrees(idx, "When does the new hire start?", "2026-02-02")
     assert not guard.time_agrees(idx, "When did the former office lease end?", "2027-01-01")
     assert guard.time_agrees(idx, "What is the start date of Lena Ortiz?", "2018-04-23")
+
+
+def test_a_cell_whose_header_sets_the_time_is_said_as_the_file_says():
+    from cubbyllm.worlds.firm import guard
+    idx = type("I", (), {"db": type("D", (), {"execute": staticmethod(
+        lambda *a: [("meetings/2026-01-12_staff_meeting.md",)])})()})()
+    assert guard.time_agrees(idx, "When is level L-1 next due for calibration?", "2025-11-19", "Next due")   # overdue
+    assert not guard.time_agrees(idx, "When is level L-1 next due for calibration?", "2025-11-19", "Last calibrated")

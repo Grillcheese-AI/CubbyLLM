@@ -127,19 +127,21 @@ def firm_today(idx) -> str | None:
     return max(days) if days else None
 
 
-def time_agrees(idx, question: str, value) -> bool:
+def time_agrees(idx, question: str, value, header: str | None = None) -> bool:
     """The cell tier's time check (round 3: r3-195, "When does our new field technician start?" answered with an
     existing technician's 2018 start date): a question looking ahead ("new", "next", "does ... start") is not answered
-    with a date before the firm's present; one looking back ("former", "previous") not with a date after it."""
+    with a date before the firm's present; one looking back ("former", "previous") not with a date after it. A cell
+    whose own header carries the time word ("Next due", r3-062) is said as the file says it."""
     m = _ISO.search(str(value or ""))
     today = firm_today(idx) if m else None
     if not m or not today:
         return True
     q = W.fold(question)
+    h = W.fold(header or "")
     if AHEAD.search(q) and m.group(1) < today:
-        return False
+        return bool(AHEAD.search(h))                     # the file sets that time itself ("Next due"): as it says
     if BEHIND.search(q) and not AHEAD.search(q) and m.group(1) > today:
-        return False
+        return bool(BEHIND.search(h))
     return True
 
 

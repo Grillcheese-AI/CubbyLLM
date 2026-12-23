@@ -247,7 +247,7 @@ def answer(idx, question: str, lang: str = "en") -> dict:
     cands = idx.search(terms)
     qwords = {W.stem(p) for t in W.tokens(question) for p in W.parts(t)}
     cells, tied = _cells(idx, cands, a, qwords)
-    cells = [x for x in cells if guard.time_agrees(idx, question, x.get("value"))]   # "our new technician" (r3-195)
+    cells = [x for x in cells if guard.time_agrees(idx, question, x.get("value"), x.get("header"))]   # r3-195
     if tied:
         return _reply("dont_know", [], lang, _near(cands))
     psg = [p for p in _passages(cands, a, _Ctx(idx), qwords)                             # round 2: no passage, but
