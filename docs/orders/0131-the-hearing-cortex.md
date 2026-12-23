@@ -780,3 +780,35 @@ today's outputs bit for bit), development material only.
     sustained half's rate and share over 150 Hz; the onset half's P10 to P90 spread).
   - A1's spikes at the pick are computed once an utterance and kept, so each point runs only the STG layer. Each point's
     STG offsets are set so 2% of each population fires a ms over twenty tuning utterances' clean speech.
+
+**13. Stage B read** (Code B, 2026-12-23; the tuning half, on stage A's pick;
+[`hearing_0131_stage_b_2026-12-23.json`](../../validation/logs/hearing_0131_stage_b_2026-12-23.json)).
+- **The health:** set on speech, every point's populations fire near 21 Hz, none over 150 Hz (today's sustained half
+  ran at 205 Hz). The onset half's P10 to P90 stays narrow (16 to 26 Hz at the faster depressions, 18 to 24 today).
+  ON/OFF pairs on today's surround leave the OFF half dead (48% of the sustained half), as a net-positive surround
+  predicts; on the balanced surround none is dead.
+
+  | point | surround / ON-OFF / depression | STG clean | STG 10 dB | mean | pooled clean | pooled 10 dB | sustained dead |
+  |---|---|---|---|---|---|---|---|
+  | 0 | 0.5 / no / (0.3, 400 ms) | 65.7% | 54.5% | 60.1% | 66.6% | 57.0% | 1% |
+  | 1 | 0.5 / no / (0.2, 125 ms) | 65.8% | 55.1% | 60.5% | 66.4% | 57.4% | 1% |
+  | 2 | 0.5 / no / (0.3, 125 ms) | 66.4% | 54.9% | 60.7% | 66.2% | 57.4% | 1% |
+  | 3 | 0.5 / yes / (0.3, 400 ms) | 65.9% | 53.6% | 59.8% | 67.7% | 57.4% | 48% |
+  | 4 | 0.5 / yes / (0.2, 125 ms) | 65.6% | 53.9% | 59.8% | 67.7% | 58.1% | 48% |
+  | 5 | 0.5 / yes / (0.3, 125 ms) | 66.6% | 54.4% | 60.5% | 67.9% | 58.1% | 48% |
+  | 6 | 1.0 / no / (0.3, 400 ms) | 68.0% | 54.3% | 61.1% | 67.1% | 56.4% | 0% |
+  | 7 | 1.0 / no / (0.2, 125 ms) | 68.2% | 54.8% | 61.5% | 67.0% | 56.8% | 0% |
+  | 8 | 1.0 / no / (0.3, 125 ms) | 68.7% | 54.7% | 61.7% | 67.4% | 56.9% | 0% |
+  | 9 | 1.0 / yes / (0.3, 400 ms) | 67.9% | 54.2% | 61.0% | 65.6% | 54.8% | 0% |
+  | 10 | 1.0 / yes / (0.2, 125 ms) | 67.8% | 53.9% | 60.9% | 66.2% | 55.3% | 0% |
+  | 11 | 1.0 / yes / (0.3, 125 ms) | 68.6% | 54.9% | 61.8% | 66.3% | 55.2% | 0% |
+
+  The filterbank on the same half: 77.6% clean, 68.2% at 10 dB.
+- **The pick: point 8** (surround 1.0, no ON/OFF, depression (0.3, 125 ms)). Point 11 reads 0.07 points higher, within
+  the 0.5 margin, with one change more, so the rule takes point 8. It gains 1.9 points of mean over stage A's pick
+  (61.7% against 59.8%): the balanced surround gives most of it (about 2.5 points clean); the faster depression a
+  little; ON/OFF pairs nothing as read.
+- **The gate is still far:** point 8 trails the filterbank by 8.9 points clean and 13.5 at 10 dB. Stage B closed the
+  part of the gap that was the STG's own; the rest is lost before A1's spikes.
+- **Next, by the grid:** stage C (a tonic stream in A1) runs if the steady classes still trail the filterbank by more
+  than 10 points at point 8. Their recall is decoded next.
