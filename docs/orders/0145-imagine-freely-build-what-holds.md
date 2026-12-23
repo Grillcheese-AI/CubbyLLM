@@ -63,10 +63,39 @@ respect a specific law on earth as an example (gravity)".
 
 ## Report
 <!-- Claude Code fills this in, then sets status: review -->
-- **Commits:**
-- **Files:**
-- **Tests:**
-- **Measured:**
-- **Not verified here:**
+**Build, first pass (Code C, 2026-12-22): steps 1-4 built and tested; not yet read on the test set (Cowork writes it
+first). In progress.**
+- **Commits:** CubbyLLM `agent-c`: this commit; MoWM branch `code-c-0145`: `81608a9`.
+- **Files:** `cubbyllm/worlds/request_kind.py` (step 1: imagine / make / ask, fixed EN+FR word lists, the body a make
+  request names, Earth by default; `CB_REQUEST_KIND`, off by default); `cubbyllm/worlds/request_world.py` (steps 3-4:
+  the make path, the reply lines in EN and FR, 0135 skipped for an imagine request); `cubbyllm/brain.py` (the turn's
+  hook, three lines; the file is now 300 lines); MoWM `mowm/laws/quantities.py` (number + unit into SI through
+  sympy's units, already a MoWM dependency: no new package, so pint is not needed) and `mowm/laws/checks.py` (step 2:
+  the five checks, each citing the physics domain's own axiom, read from its table: Weight and Buoyancy for support,
+  Conservation of Energy, Pressure read as stress, Lorentz Factor for speed; units by dimension).
+- **Tests:** MoWM `tests/test_laws.py`, 12 (the planted balloon that lifts and one too small, the perpetual-motion
+  wheel, more out than in, the unit mismatch, the faster-than-light ship and a 0.1c probe, a wire that snaps and one
+  that holds, the Moon's gravity, a mass floating with nothing holding it, a bare "build a bridge" never passing,
+  the axioms equal to the physics table's). CubbyLLM `tests/worlds/test_request_kind.py` (14) and
+  `tests/worlds/test_request_world_0145.py` (6: a law broken is refused naming it; holds is said as a scope; no
+  checker or a missing value never passes; an imagined premise is not checked, while today's turn refuses it; ask and
+  flag off are today's). Whole suite: 3,221 passed, 90 skipped (`tests/validation/test_pod_runner.py` failed once on
+  timing under load and passes alone: 6 passed).
+- **Measured:** nothing yet: the 150 requests are Cowork's to write before the build reads them.
+- **Not verified here:** the real checker in a served turn. The host must mount MoWM's `check` as `brain.laws`, but
+  MoWM is not importable from CubbyLLM's environment, and importing `mowm` starts the GPU through grilly. The tests
+  use a stand-in checker.
 - **Found on the way:**
+  - **No bending law in MoWM.** The order's planted "cantilever that breaks" needs one, and no law may be written by
+    a model, so a cantilever gets "I can't check this yet: I need a bending law" (never a pass). It needs a sourced
+    axiom from Cowork or Nick.
+  - **MoWM's formula executor reads a missing variable as 0.0.** The checks don't go through it, so no default ever
+    stands in.
+  - **Only the SI's defined constants are built in** (standard gravity, 3rd CGPM 1901; c, 17th CGPM 1983). Every
+    other value (another body's gravity, a material's strength, a gas's density) is a store fact the host hands in
+    with its source; until then those checks answer "can't check".
 - **Questions:**
+  1. The materials table: which sourced table holds the strengths as store facts?
+  2. The bending law (above): a source for it, or should a cantilever stay "can't check"?
+  3. How should the host reach MoWM: an import path that doesn't start the GPU, or a small call over the VM's
+     channel (the VM world-calls spec)?
