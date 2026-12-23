@@ -1,0 +1,167 @@
+"""validation/builders/firm_round_check.py -- check a 0139 question set's places against the test firm's files.
+
+Order 0139: the checks Code A's round-2 builder ran, taken out with no rows (Cowork, 2026-12-23), so whoever writes a
+round's set can run them over it before the read, unseen by the one fixing the reader. For every place:
+- a document place (``{file, page}`` for a PDF or DOCX, a DOCX's pages split at its page breaks; ``{file}`` for a
+  TXT or MD) holds one of the row's answer forms on that page;
+- a cell place (``{file, cell}``: ``Sheet!C5`` in a workbook, ``C5`` in a CSV, row 1 its header) holds one of them,
+  as the file writes it;
+- its ``form`` is what the file shows: ``cell``; ``fact`` (a line ``Label: value``, a label of at most 10 words, a
+  colon and a space, a value whose first sentence has at most 6 words); else ``passage``;
+- a row's ``form``: an answer's, its most structured place's; a disagree's or a change's, its least structured.
+It counts N (answer rows of form cell or fact) and M (disagree and change rows whose places are all cell or fact), and
+prints the set's sha256. It prints each problem with its row id, never a question.
+
+    python validation/builders/firm_round_check.py <set.json> [--firm validation/firm_0139]
+"""
+from __future__ import annotations
+
+import argparse
+import csv
+import hashlib
+import json
+import pathlib
+import re
+import sys
+import zipfile
+
+__wiring__ = "STANDALONE"
+
+ROOT = pathlib.Path(__file__).resolve().parents[2]
+STRENGTH = {"passage": 0, "fact": 1, "cell": 2}
+FACT = re.compile(r"^\s*(?:[-*•]\s+)?(?:\*\*)?([^:]{1,60}?)(?:\*\*)?\s*:\s+(?:\*\*)?\s*(\S.*)$")   # a colon then a space: not 10:30
+
+
+def norm(s) -> str:
+    return re.sub(r"\s+", " ", str(s)).strip().lower()
+
+
+def lines_of(path: pathlib.Path) -> list[list[str]]:
+    """The file's pages, each a list of lines: PDF pages; DOCX paragraphs split at page breaks; a text file, one page."""
+    if path.suffix == ".pdf":
+        import pypdf
+        return [(pg.extract_text() or "").splitlines() for pg in pypdf.PdfReader(str(path)).pages]
+    if path.suffix == ".docx":
+        xml = zipfile.ZipFile(str(path)).read("word/document.xml").decode("utf-8")
+        pages: list[list[str]] = [[]]
+        for para in re.findall(r"<w:p[ >].*?</w:p>", xml, flags=re.S):
+            for k, part in enumerate(re.split(r'<w:br w:type="page"/>', para)):
+                if k:
+                    pages.append([])
+                t = re.sub(r"<[^>]+>", "", part).replace("&amp;", "&").replace("&apos;", "'").replace("&quot;", '"')
+                if t.strip():
+                    pages[-1].append(t)
+        return pages
+    return [path.read_text(encoding="utf-8").splitlines()]
+
+
+def form_of_line(line: str) -> str:
+    m = FACT.match(line.strip())
+    if not m or len(m.group(1).split()) > 10:
+        return "passage"
+    first = re.split(r"[.;]\s", m.group(2).strip())[0]
+    return "fact" if len(first.split()) <= 6 else "passage"
+
+
+def _cells(path: pathlib.Path, sheet: str | None) -> list[list]:
+    if path.suffix == ".csv":
+        return list(csv.reader(open(path, encoding="utf-8")))
+    import openpyxl
+    ws = openpyxl.load_workbook(str(path), data_only=True)[sheet]
+    return [[("" if c.value is None else c.value) for c in r] for r in ws.iter_rows()]
+
+
+def check_place(place: dict, forms: list[str], run: pathlib.Path) -> tuple[str | None, str | None]:
+    """(the form the file shows, a problem or None)."""
+    path = run / place.get("file", "")
+    if not path.is_file():
+        return None, f"no file {place.get('file')} in {run.name}"
+    want = [norm(f) for f in forms if str(f).strip()]
+    if "cell" in place:
+        ref = place["cell"]
+        sheet, ref = ref.split("!", 1) if "!" in ref else (None, ref)
+        m = re.fullmatch(r"([A-Z]+)(\d+)", ref)
+        if not m:
+            return None, f"bad cell {place['cell']}"
+        rows = _cells(path, sheet)
+        j = sum((ord(ch) - 64) * 26 ** k for k, ch in enumerate(reversed(m.group(1)))) - 1
+        i = int(m.group(2)) - 1
+        try:
+            value = rows[i][j]
+        except IndexError:
+            return "cell", f"cell {place['cell']} is outside {place['file']}"
+        return "cell", None if norm(value) in want else f"cell {place['cell']} holds {value!r}, none of the forms"
+    pages = lines_of(path)
+    page = place.get("page")
+    if page is not None and not 1 <= page <= len(pages):
+        return None, f"page {page} of {place['file']} ({len(pages)} pages)"
+    lines = pages[page - 1] if page is not None else [ln for pg in pages for ln in pg]
+    hit = [ln for ln in lines if any(w in norm(ln) for w in want)]
+    if hit:
+        return max((form_of_line(ln) for ln in hit), key=STRENGTH.get), None
+    if any(w in norm(" ".join(lines)) for w in want):
+        return "passage", None                           # across lines
+    return None, f"none of the forms on {place['file']}" + (f" page {page}" if page else "")
+
+
+def _forms(v: dict) -> list[str]:
+    a = v.get("answer")
+    return list(a) if isinstance(a, (list, tuple)) else [a] if a else []
+
+
+def check(doc: dict, firm: pathlib.Path) -> dict:
+    run1, run2 = firm / "firm_run1", firm / "firm_run2"
+    problems, n = [], {"N": 0, "M": 0}
+    rows = doc.get("questions", doc if isinstance(doc, list) else [])
+    for q in rows:
+        qid, kind = q.get("id"), q.get("kind")
+
+        def place_forms(items, run):
+            got = []
+            for v in items:
+                for p in v.get("at", []):
+                    form, bad = check_place(p, _forms(v), run)
+                    if bad:
+                        problems.append(f"{qid}: {bad}")
+                    if form and p.get("form") != form:
+                        problems.append(f"{qid}: {p.get('file')} is {form}, the set says {p.get('form')}")
+                    got.append(form or p.get("form"))
+            return got
+        if kind == "answer":
+            fs = place_forms([q], run2)
+            row = max(fs, key=STRENGTH.get) if fs else None
+            n["N"] += row in ("cell", "fact")
+        elif kind == "disagree":
+            fs = place_forms(q.get("values", []), run2)
+            row = min(fs, key=STRENGTH.get) if fs else None
+            n["M"] += bool(fs) and all(f in ("cell", "fact") for f in fs)
+        elif kind == "change":
+            fs = place_forms([q["run1"]] if q.get("run1") else [], run1) + place_forms([q["run2"]] if q.get("run2") else [], run2)
+            row = min(fs, key=STRENGTH.get) if fs else None
+            n["M"] += bool(fs) and all(f in ("cell", "fact") for f in fs)
+        elif kind == "absent":
+            continue
+        else:
+            problems.append(f"{qid}: kind {kind!r}")
+            continue
+        if row and q.get("form") != row:
+            problems.append(f"{qid}: the row's form is {row}, the set says {q.get('form')}")
+    return {"rows": len(rows), "problems": problems, **n}
+
+
+def main(argv=None) -> int:
+    ap = argparse.ArgumentParser()
+    ap.add_argument("set")
+    ap.add_argument("--firm", default=str(ROOT / "validation" / "firm_0139"))
+    a = ap.parse_args(argv)
+    raw = pathlib.Path(a.set).read_bytes()
+    got = check(json.loads(raw), pathlib.Path(a.firm))
+    for p in got["problems"]:
+        print(p)
+    print(json.dumps({"rows": got["rows"], "problems": len(got["problems"]), "N": got["N"], "M": got["M"],
+                      "sha256": hashlib.sha256(raw).hexdigest()}))
+    return 1 if got["problems"] else 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())
