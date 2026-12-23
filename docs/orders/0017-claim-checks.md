@@ -1,5 +1,5 @@
 # 0017 — Claim checks: yes/no and tag questions, false premises, and no agreeing just to please
-status: review (Code A, 2026-12-23; Cowork's ruling of 15:01: the store bench passes every line; the natural set is 0 wrong, invariance 57 of 60 as registered; the French gap goes to a follow-up) · in progress (Code A, 2026-12-16: the parser first, `ff54f2c`; the verdicts wait for Cowork's answers) · approved in part (Nick, 2026-12-15: "yes"): false premises in yes/no, tag and leading questions; the rest stays proposed. "Given that ..." premises are 0135's (done, `CB_PREMISE_CHECK=1`). Taker: Code A, after client mode
+status: done (accepted by Cowork, 2026-12-23, on the store bench's registered lines; CB_CLAIM_CHECK off in the served preset; the follow-up is order 0147) · review (Code A, 2026-12-23; Cowork's ruling of 15:01: the store bench passes every line; the natural set is 0 wrong, invariance 57 of 60 as registered; the French gap goes to a follow-up) · in progress (Code A, 2026-12-16: the parser first, `ff54f2c`; the verdicts wait for Cowork's answers) · approved in part (Nick, 2026-12-15: "yes"): false premises in yes/no, tag and leading questions; the rest stays proposed. "Given that ..." premises are 0135's (done, `CB_PREMISE_CHECK=1`). Taker: Code A, after client mode
 written: 2026-10-22 by Cowork (Nick: "what if someone asks: 'Napoleon was king of France wasn't he?'") · approved: 2026-12-15 by Nick (the false-premise part) ·
 hypothesis: the ask loop, H-F2 (temporal worlds)
 
@@ -158,6 +158,20 @@ question. Under the kill line, **agreeing with a false premise is a wrong answer
       the loop's own errors (H-E15's line), and every "no" would inherit them.
     - On the false claims, the loop's certified values were right (Kingstown, Praia, Niamey, Tirana): there a "no"
       would have been right.
+- **The full `pytest tests`** (the acceptance), from a clean worktree at `f283f29`: **3302 passed, 90 skipped, 1
+  failed**. The failure is `tests/validation/test_pod_runner.py::test_every_phase_runs_and_writes_its_outputs_then_a_kill_mid_arm_resumes_from_the_remote`,
+  not 0017's code. It passes on its own, 6 of 6, in that worktree and in master's tree: it fails under the full
+  suite's load only. The worktree skips 90 tests where master's tree skips 58, for local data the worktree does not
+  hold.
+- **Cowork's note from the review** (2026-12-23): the safety lines hold, but on claims worded as people ask them, the
+  checker does little yet.
+  - Of the natural set's 15 true claims it confirms 5.
+  - Of its 30 false and near claims it corrects none: 61 of those 90 turns are "can't confirm" and 28 ask the name
+    back.
+  - "Is Sydney the capital of Australia?" gets "can't confirm": safe, but not yet the order's promise ("if you tell it
+    something wrong, it politely corrects you").
+  - So the flag stays off for users until the follow-up, order 0147, passes coverage lines as well as safety lines.
+    0147 also has the loop record every fact's item (record only, behind its own flag).
 - **Not verified here:**
   - The French phrasings nt14 and nf14 (the follow-up).
   - "No" on short names: the natural set's 34 false and near turns stop at guard 1, because a short name is several
