@@ -1120,3 +1120,13 @@ evidence.
 - **M is the larger gap:** 12 of the 19 disagree rows over documents refuse (the 20th is a passage). The cross-file pairing finds 7: it needs
   the fact's label to be one of the row's own names, with money in the same unit.
 - **Nothing fixed after the read.** Disputed rows: none.
+
+### Round 8 by language (Cowork, 17:46)
+- **English vs French on (a):** 44 of the 61 English cell rows are right, and 4 of the 20 French ones. English alone
+  clears the line; French doesn't start.
+  - Brightwater's French worked because its words were fitted (projet, facture, honoraires). Nothing maps Cedar Row's
+    French to its headers.
+- **The price lists:** 12 of the 19 document disagreements refuse. Charges named "... fee" fail with no attribute:
+  "fee" is taken by the row's name and isn't left to name the column.
+- **Cedar Row stays held out.** Round 8 is spent as a read but is not a development set: it isn't re-read after
+  changes, and nothing from its questions, headers or files goes into a glossary, the concepts or a rule.

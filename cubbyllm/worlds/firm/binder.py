@@ -67,7 +67,8 @@ FITTED = ("the row whose key is the mention, over rows that mention it", "never 
           "the glossary: number with no, num, numero (r6-010)",
           # general, asked for by Cowork (17:22), not fitted to wording; prompted by r7-020:
           "the attribute picks the table: a file whose rows can't be told apart is left when its columns can't hold "
-          "the attribute asked")
+          "the attribute asked",
+          "a word can be in the row's name and be the ask-word: the name matched first, whole (general, Cowork 17:46)")
 
 
 def _own_names(r: dict) -> set[str]:
@@ -172,6 +173,9 @@ def bind(typed, question: str) -> dict:
     cands = _by_header(rows, free, start)
     if not cands:                                        # word does ("rate" in rate_card and "Rate (CAD)")
         free = content - thing_words
+        cands = _by_header(rows, free, start)
+    if not cands and want is None:                       # the name matched first, whole; its own words are then free
+        free = content                                   # to be the ask-word (Cowork 17:46: "the late fee": "fee")
         cands = _by_header(rows, free, start)
     if want == YESNO:                                    # a yes or no: the one cell whose value it names, if one
         said = [(r, c) for r in rows for c in r["cells"][1:] if any(W.found(w, W.bag(c["value"])) for w in free)]

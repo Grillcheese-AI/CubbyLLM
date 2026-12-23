@@ -40,6 +40,9 @@ def bind_fact(typed, question: str, f: str | None = None, want=None, content: se
     named = {w for w in content if any(W.found(w, {x}) for x in hits[doc])}
     free = content - named
     facts = [x for x in typed.facts if x["file"] == doc and any(names_column(w, x, "label") for w in free)]
+    if not facts and want is None:                       # the document's name matched first; its words may then ask
+        free = content
+        facts = [x for x in typed.facts if x["file"] == doc and any(names_column(w, x, "label") for w in free)]
     if want is not None:
         facts = [x for x in facts if x["type"] in want]
     labels = {W.fold(x["label"]) for x in facts}

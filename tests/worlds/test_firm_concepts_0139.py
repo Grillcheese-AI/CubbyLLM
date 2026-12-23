@@ -49,3 +49,14 @@ def test_an_ask_word_is_never_reached_through_the_glossary(tmp_path, monkeypatch
     t = TypedFirm(FirmIndex(tmp_path / "s.sqlite"))
     assert binder.bind(t, "How much does a partner bill?")["triple"].obj == "205"               # "bill": the word itself
     assert not binder.bind(t, "What amount does an invoice for a partner need?")["bound"]   # "invoice" -> "bill": no
+
+
+def test_a_word_of_the_row_name_can_be_the_ask_word(tmp_path):
+    root = tmp_path / "Firm"
+    (root / "finance").mkdir(parents=True)
+    (root / "finance" / "charges.csv").write_text("Charge,Fee (CAD),Notes\nLate payment fee,40,after 5 days\n",
+                                                   encoding="utf-8")
+    nightly.run(root, tmp_path / "s.sqlite", lambda *_: None)
+    t = TypedFirm(FirmIndex(tmp_path / "s.sqlite"))
+    assert binder.bind(t, "What is the late payment fee?")["triple"].obj == "40"       # "fee": the name, then the column
+    assert binder.bind(t, "What are the notes on the late payment fee?")["triple"].obj == "after 5 days"
