@@ -118,10 +118,15 @@ def sidebands(level: np.ndarray, near: int = 2, far: int = 4) -> np.ndarray:
 
 
 def chopper(counts: np.ndarray, fs: int = FS, tau_ms: float = 5.0, gain: float = 0.75, side: float = SIDE,
-            refractory_ms: float = 1.0) -> np.ndarray:
-    """(channels, samples) -> (channels, samples) uint8 chopper spikes: regular, rate after the level."""
+            refractory_ms: float = 1.0, divisive: float | None = None) -> np.ndarray:
+    """(channels, samples) -> (channels, samples) uint8 chopper spikes: regular, rate after the level. With
+    ``divisive`` (order 0131 section 18), the sidebands divide the drive (``ex / (1 + divisive × sidebands)``) in
+    place of subtracting from it."""
     ex = counts - np.float32(spont_rate() / fs)
-    drive = (ex - side * sidebands(ex)) * np.float32(gain)
+    if divisive is None:
+        drive = (ex - side * sidebands(ex)) * np.float32(gain)
+    else:
+        drive = ex / (1.0 + np.float32(divisive) * np.maximum(sidebands(ex), 0.0)) * np.float32(gain)
     d = np.float32(np.exp(-1000.0 / (tau_ms * fs)))
     ref = refractory_ms * fs / 1000.0
     v = np.zeros(counts.shape[0], np.float32)
@@ -136,12 +141,22 @@ def chopper(counts: np.ndarray, fs: int = FS, tau_ms: float = 5.0, gain: float =
     return out
 
 
-def nucleus(nerve: dict) -> dict:
-    """The cochlea's output -> {"bushy", "octopus", "chopper", "counts"}."""
+def nucleus(nerve: dict, opts: dict | None = None) -> dict:
+    """The cochlea's output -> {"bushy", "octopus", "chopper", "counts"}. ``opts`` (order 0131 section 18; None:
+    today's cells): ``divisive`` (the choppers' sidebands divide), ``gains`` (one chopper a channel at each of these
+    multiples of today's gain, rows channel-major), ``bushy_below_hz`` and ``bushy_threshold`` (bushy cells only in the
+    channels under that frequency, at that threshold)."""
     counts = per_channel(nerve["spikes"], nerve["channel"], len(nerve["cf"]))
     if "scale" in nerve:                                    # a population nerve (order 0131, section 17): the mean
         counts = counts * np.float32(nerve["scale"])        # drive of 6 fibres, with less sampling noise
-    return {"counts": counts, "bushy": bushy(counts), "octopus": octopus(counts), "chopper": chopper(counts)}
+    if not opts:
+        return {"counts": counts, "bushy": bushy(counts), "octopus": octopus(counts), "chopper": chopper(counts)}
+    low = np.asarray(nerve["cf"]) < opts.get("bushy_below_hz", np.inf)
+    b = np.zeros(counts.shape, np.uint8)
+    b[low] = bushy(counts[low], threshold=opts.get("bushy_threshold", 1.5))
+    ch = [chopper(counts, gain=0.75 * g, divisive=opts.get("divisive")) for g in opts.get("gains", (1.0,))]
+    c = np.stack(ch, axis=1).reshape(-1, counts.shape[1]) if len(ch) > 1 else ch[0]
+    return {"counts": counts, "bushy": b, "octopus": octopus(counts), "chopper": c, "bushy_rows": low}
 
 
 __all__ = ["ADAPT_MS", "FAST_MS", "FLOOR", "JUMP", "LAG_MS", "OCTOPUS", "RISE", "bushy", "chopper", "nucleus", "octopus", "per_channel", "sidebands", "spont_rate"]

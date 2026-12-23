@@ -51,3 +51,17 @@ def test_the_nucleus_sees_six_fibres_mean():
     scaled = Nu.per_channel(pop["spikes"], pop["channel"], 8) * pop["scale"]
     assert np.allclose(scaled.mean(1), today.mean(1), rtol=0.15, atol=0.002)
     assert Nu.nucleus(pop)["counts"].mean() == pytest.approx(scaled.mean(), rel=1e-5)
+
+
+def test_the_nucleus_options_off_and_on():
+    x = _tone(f=500.0, s=0.4) + 0.05 * _tone(f=4000.0, s=0.4)
+    nerve = C.Cochlea(channels=16)(x)
+    today, none = Nu.nucleus(nerve), Nu.nucleus(nerve, None)
+    for k in ("bushy", "chopper", "octopus"):
+        assert np.array_equal(today[k], none[k])
+    on = Nu.nucleus(nerve, {"divisive": 2.0, "gains": (0.5, 1.0, 2.0), "bushy_below_hz": 2000.0, "bushy_threshold": 1.5})
+    assert on["chopper"].shape == (16 * 3, len(x))
+    high = np.asarray(nerve["cf"]) >= 2000.0
+    assert on["bushy"][high].sum() == 0 and np.array_equal(on["bushy"][~high], today["bushy"][~high])
+    rates = on["chopper"].reshape(16, 3, -1).sum(2).sum(0)
+    assert rates[0] <= rates[1] <= rates[2]                    # the staggered gains: more drive, more spikes
