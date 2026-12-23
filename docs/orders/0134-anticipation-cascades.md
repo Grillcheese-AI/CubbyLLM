@@ -542,9 +542,8 @@ The count never changes whether a link acts: the record decides that.
 ## Report
 <!-- the taker fills this in, one block a step, then sets status: review -->
 **Step 1h, beside: two hand-made tables for Cowork's check, committed before any read (Code C, 2026-12-23).**
-- `data/cascades/epidemics_chrystal_1h.csv`: Chrystal (2021)'s chapters dated 900-1999, 43 rows. Each row has
-  its years, the place in its title and a Seshat region with its basis. **15 are kept** (East Coast 8; Western
-  Europe 3; Southern Europe, Mexico, Northern Europe and Central Europe 1 each). 28 are dropped: a pandemic,
+- `data/cascades/epidemics_chrystal_1h.csv`: Chrystal (2021)'s chapters dated 900-1999, 44 rows. Each row has
+  its years, the place in its title and a Seshat region with its basis. **14 are kept** (East Coast 7; Western Europe 3; Southern Europe 1; Mexico 1; Northern Europe 1; Central Europe 1). 30 are dropped: a pandemic,
   a continent, no place, or a place that fits two regions or none of Polaris's.
   - The book's contents list has 65 chapters, not the 83 I first said; the earlier count was wrong. Only
     chapter numbers, years and places go in the repo, never the book's text.
