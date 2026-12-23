@@ -64,6 +64,39 @@ respect a specific law on earth as an example (gravity)".
 
 ## Report
 <!-- Claude Code fills this in, then sets status: review -->
+**Metals from MIL-HDBK-5J (Code C, 2026-12-23): facts built, not yet served (they wait on the generic-name rule).**
+- **Files:** `validation/builders/metal_strengths_0145.py` (tests: `tests/builders/test_metal_strengths_0145.py`, 5). The
+  output, `metal_strengths_5J.json`, sits beside the other law facts in the worlds store's `laws_0145\`.
+- **How a value is read:**
+  - 5J's design tables print every form, temper, thickness and basis side by side, and neither text dump keeps
+    those columns reliably. So each table gives only the **lowest** Ftu and the lowest Fty it prints, which is
+    conservative over all its columns.
+  - Two dumps of the PDF are read, `pdftotext -layout` and `-table`. A value stands only where every dump that
+    reads it agrees.
+  - The page header is struck out first: its date ("31 January 2003") once read as a 31 ksi strength. A table
+    with digits glued together is left unread.
+- **The counts:**
+  - 216 tables read; 393 facts (Ftu and Fty).
+  - 12 tables unread, and 23 values on which the dumps disagree.
+  - 355.0's Fty of 17 ksi had been read into its Ftu row. The page prints 27.
+- **Each family's lowest value** (each checked against its page image):
+
+  | family | lowest Ftu | lowest Fty |
+  |---|---|---|
+  | steel | 55 ksi, AISI 1025 annealed (p. 2-8) | 26 ksi, AISI 301 annealed (p. 2-223) |
+  | aluminium | 22 ksi, 356.0-T6 sand casting (p. 3-504) | 9.5 ksi, 5052-O (p. 3-220) |
+  | titanium | 35 ksi, CP-4 (p. 5-7) | 25 ksi, CP-4 (p. 5-7) |
+
+  - For each floor, the builder lists the unread tables whose readings go below it. Only 355.0 does, under
+    aluminium's Ftu, and its page prints 27.
+- **What 5J does not hold:**
+  - pure copper (only manganese bronze and beryllium copper, which never stand for "copper"), iron, concrete,
+    glass, rope, brick, plastic, paper, ice;
+  - any alloy names in MoWM's material words, so only the plain words would use these facts.
+- **To rule on** (inbox, 2026-12-23): the generic-name rule; the basis; yield or ultimate; and whether 356.0's
+  sand-casting column counts, since 5J footnotes it "not minimum values, but based upon average of not less than
+  four specimens".
+
 **Build, first pass (Code C, 2026-12-22): steps 1-4 built and tested; not yet read on the test set (Cowork writes it
 first). In progress.**
 - **Commits:** CubbyLLM `agent-c`: this commit; MoWM branch `code-c-0145`: `81608a9`.
