@@ -1,0 +1,34 @@
+{
+ "fb_clean": {
+  "vowel": 92.8,
+  "stop": 74.7,
+  "fricative": 74.0,
+  "affricate": 34.8,
+  "nasal": 63.2,
+  "approximant": 45.0
+ },
+ "stg8_clean": {
+  "vowel": 86.3,
+  "stop": 68.0,
+  "fricative": 63.6,
+  "affricate": 21.2,
+  "nasal": 44.8,
+  "approximant": 33.3
+ },
+ "fb_10": {
+  "vowel": 90.8,
+  "stop": 61.5,
+  "fricative": 59.5,
+  "affricate": 16.7,
+  "nasal": 43.4,
+  "approximant": 32.2
+ },
+ "stg8_10": {
+  "vowel": 78.2,
+  "stop": 47.0,
+  "fricative": 47.9,
+  "affricate": 6.1,
+  "nasal": 20.6,
+  "approximant": 21.3
+ }
+}

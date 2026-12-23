@@ -812,3 +812,23 @@ today's outputs bit for bit), development material only.
   part of the gap that was the STG's own; the rest is lost before A1's spikes.
 - **Next, by the grid:** stage C (a tonic stream in A1) runs if the steady classes still trail the filterbank by more
   than 10 points at point 8. Their recall is decoded next.
+- **The steady classes at point 8** ([`hearing_0131_stage_b_classes_2026-12-23.json`](../../validation/logs/hearing_0131_stage_b_classes_2026-12-23.json);
+  recall, tuning half): clean, nasals 44.8% against the filterbank's 63.2% (-18.4), approximants 33.3% against 45.0%
+  (-11.7), vowels 86.3% against 92.8% (-6.5). At 10 dB every class trails (nasals -22.8). Two steady classes trail by
+  more than 10 points, so **stage C runs.**
+
+**14. Stage C's grid: a tonic stream in A1, written before it runs** (Code B, 2026-12-23; under Nick's go for the
+grid). Off by default (a sheet field at 0: today's A1, bit for bit).
+- **The change:** in each channel, the last `tonic` of A1's 32 neurons take their drive without the 300 ms SST
+  subtraction (the steady background kept); the PV gain control and everything else as today. The other neurons are
+  today's (phasic).
+- **The points:** `tonic` = 0 (stage B's pick as it stands), 8, 16 of the 32. Three points.
+- **At each point:** A1's offset set again on speech (2% a ms, stage A's rule and calibration speech); the STG at
+  point 8's settings, its offsets set on speech (stage B's rule); the tuning half read clean and at 10 dB (the reflex
+  off), decoded as read and pooled, and the steady classes' recall.
+- **The pick:** the highest mean of the STG's clean and 10 dB accuracy as read; within 0.5 points, the fewest tonic
+  neurons.
+- **Then the freeze:** the picks of stages A, B and C committed as the round's settings; the check half (73 speakers)
+  read once, and the gate read there.
+- **Cost:** about 2.5 h on three processes; no card; memory kept under about 9 GB (longest items first, three
+  processes).
