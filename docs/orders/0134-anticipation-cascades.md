@@ -328,6 +328,112 @@ Cowork's review first. Only the column names of the files below have been seen. 
          Antarctica from 167. 1h never read them, since its panel starts at 900. Eras 1-299, 300-599 and 600-899
          would be read walk-forward, the first learned from and never scored. Cowork decides whether it runs.
 
+**Step 1i: the past's ripples** (Build 4m, written for Cowork's review before any of its data is read; Nick,
+2026-12-23: "we need to learn the past to predict the future not only collapses"; "each world represents a year, an
+era, a place with its own data"; "each era is having its meteo, climate, geopoliticals, etc."). 1h's kill stands.
+
+- **The worlds.** One world per place and year. It holds that year's facts for that place, one record per fact:
+  - **The fact record:** place (in the source's own unit), span (start and end year), precision (year, decade,
+    century), layer, kind, value, unit, source, licence and rights class.
+  - **Rights classes:** *served* (open data, cited) and *internal* (Mitchell, EM-DAT, the books). Internal facts
+    never leave this machine; only results do.
+  - **A fact with a span is stored once, with its span.** A century value from Seshat, or an era's climate, is
+    never copied into each year as if it were measured yearly.
+  - **Era worlds** (1h's five eras, and the 1-899 CE span) gather their years and hold the era's base rates and the
+    climate layer's mean and spread.
+- **MoWM's interface, checked** (`mowm/world.py`, `mowm/bridges/possibility.py`, `cubbyllm/worlds/base.py`):
+  - MoWM's `World` is a vector expert (axioms and transition modules), not a store of facts. It has no time,
+    place, span, provenance or rights field, no relation between worlds, and no save or load.
+  - `cubbyllm/worlds/base.py`'s `FactStore` already keeps a span (`times`) and a source (`provenance`) per fact.
+    But its `add` drops a second source's copy of the same fact text, so layered facts would be lost.
+  - **Proposed shape:**
+    - The fact records are one table (sqlite, under `$CUBBY_WORLDS/history_1i/`), keyed by place and span. A
+      world is a view of that table for one place and year.
+    - Worlds are mounted for questions through MoWM's own `MoWMPossibility.add_world("<place>@<year>", facts)`,
+      with `cross_world` off as it already is for time worlds.
+    - **Lead links** go in a second table of relations between worlds: A's kind and window at place p, B's kind at
+      place q (q = p, or a neighbour by a place table), the lag, and the link's record.
+    - The record's counts reuse `CausalEdge`'s sign and strength, with a lag added.
+    - Nothing new is built in `mowm/`, which another checkout owns. What MoWM lacks (records with rights, saved
+      worlds, edges with a lag) stays on this side unless Cowork orders it there.
+- **The layers, each from its own source** (status: *held* = on this machine; *lead* = not fetched):
+
+  | layer | series (kind) | source | status | licence |
+  |---|---|---|---|---|
+  | weather (year) | eruption | eVolv2k v3 (500 BCE-1900) | lead | CC BY 4.0 (WDCC page) |
+  | | eruption | NOAA NCEI significant eruptions | lead | US government data; terms page not reached |
+  | | cold | PAGES 2k | held | NOAA, cite |
+  | | drought | OWDA, MADA, NADA (NOAA paleo) | lead | not reached |
+  | climate (era) | the era's mean and spread | PAGES 2k | held | as above |
+  | geopolitics | polity holding the place, governance, warfare | Seshat / Polaris | held | as 1h |
+  | | war | Brecke | held | as 1h |
+  | | crisis onset | CrisisDB (Polaris sheet) | held | as 1h |
+  | | borders after 1886 | CShapes 2.0 | lead | CC BY-NC-SA 4.0 (NC: MVP only) |
+  | economy | harvest failure | Mitchell C2 | held | internal |
+  | | price spike | Mitchell H1; Clio Infra inflation (1500-) | held / lead | internal / none stated |
+  | | trade drop | Mitchell C10; the Blue Books later | held / fetching | internal / likely out of copyright |
+  | | real wages | Clio Infra (1820-) | lead | none stated |
+  | | grain prices | IISH | lead | page not reached; Clio has none |
+  | population and land | population | Mitchell A1, A5; HYDE 2025 | held / pending | internal / per HYDE |
+  | health | epidemic | Chrystal, the placed books, the events file | held | internal |
+  | | death spike | Mitchell A6 (and A7 infants) | held | internal |
+  | other layers held | unrest: industrial disputes | Mitchell B3 (late 1800s on) | held | internal |
+  | | emigration | Mitchell A8, A9 | held | internal |
+  | | money and finance | Mitchell G1-G6 | held | internal |
+
+  - **No source yet:** famine as such, riots and revolts before the late 1800s (beyond CrisisDB's crises),
+    religion, and technology. None is filled from a model's text.
+- **Each kind's event,** fixed now for each place and year:
+  - eruption: eVolv2k's global stratospheric sulphur load of at least 5 Tg, felt in every place;
+  - cold: 1h's definition;
+  - harvest failure: the main crop's output below 0.8 times its median over the 10 years before;
+  - price spike: a wholesale or grain-price index above 1.25 times its median over the 10 years before;
+  - death spike: a crude death rate above the mean of the 10 years before plus 2 sd;
+  - trade drop: grain imports or total trade below 0.7 times the median of the 10 years before;
+  - war, epidemic and crisis onset: as 1h and the epidemic read;
+  - industrial disputes: days lost above 2 times the median of the 10 years before.
+  - Only a source's own numbers make an event; none comes from a model's summary.
+- **Every kind is both a possible cause and a possible effect.** The question for each ordered pair (A, B): does A
+  in a lag window improve the forecast of B beyond B's own past (B in the last 10 years) and its era's base rate?
+  - Two windows, fixed now: **short (lags 0-2)** and **long (lags 3-10)**. One window per lag would multiply the
+    pairs elevenfold for little gain. The physics of eruption and cold (0-3 years) falls in the short window, so
+    no pair kind gets its own range.
+- **Learn early, score late.**
+  - A pair is learned on its shared years before 1800 if both series begin before 1700. Otherwise it is learned on
+    the first 60% of its shared years. Each pair's cut is written in the run's manifest before any value is read.
+  - A quarter of the regions (chosen with seed 0 from the crosswalk's list, before the read) is never learned
+    from, and is scored only.
+  - Links are frozen, then scored on the years after the cut and on the held-out regions.
+- **Context** is fixed now and counted among the pairs. A link is reported with the layers of the worlds where it
+  held and failed, by three contexts:
+  1. grain imports that year (Mitchell C10 > 0), or not;
+  2. at war that year (Brecke), or not;
+  3. a crisis onset in the 20 years before (CrisisDB), or not.
+- **Controls:** the own-past baseline; the shuffled control (A circularly shifted in time within its place, 100
+  draws); the block bootstrap over regions (1,000 resamples, seed 0).
+- **Many pairs make false finds.** With 13 kinds there are 156 ordered pairs, times 2 windows, which is 312 tests
+  on the learning part, plus 3 contexts for each link kept. The Report gives the count actually tried, since a pair
+  with no shared years is not tried.
+  - On the learning part, only links under Benjamini-Hochberg at q = 0.1 are kept.
+- **Eruptions first:** the chain eruption → cold → harvest → prices → deaths → unrest is read and reported first.
+  - **Named hypotheses, listed in advance** from the model's text Nick pasted; the general read confirms or kills
+    them, and they get no other treatment:
+    - H1i-a: the Laki eruption (1783) came before cold, harvest failure and a crisis onset in France by 1789;
+    - H1i-b: the 1845 potato blight came before a harvest failure and a death spike in Ireland. Ireland needs its
+      own row in a place table, and Mitchell's Ireland rows decide whether it can be read.
+- **The words:** a passing link is a *lead link* ("A came before B more often than chance, on years it never
+  learned from"), not a cause. Only chains that start from a shock no one chose (eruption, cold) are read closer to
+  a cause, and the Report says which is which.
+- **Where it goes:** passing links become 0134's seed links, each with its record. A learned link acts only once its
+  record passes the gate. Users hear it as a scenario with its record ("past worlds in a state like this were
+  followed by B in N of M cases", with the cases named), never as a fact.
+- **Order of work after Cowork's review:**
+  1. the licences read (eVolv2k's, done above; NOAA's and IISH's pages, and the drought atlases);
+  2. Mitchell's series extracted (counts only in the repo);
+  3. a place table per source unit (Mitchell's countries, the price cities), committed before the read;
+  4. the run manifest (the cuts, the held-out regions), committed;
+  5. the one read.
+
 **Step 2: the router reacts** (`CB_ANTICIPATE=1`).
 
 5. **Matching.** Each new event is matched against the links that act: an archive day, a page read in a turn, or an
@@ -523,6 +629,22 @@ The count never changes whether a link acts: the record decides that.
   Also reported: the share of links whose reports name another cause more often than A.
 - **Speaking:** in step 2's replay, 0 replies that say a cascade as a cause in Cubby's own voice, and every count
   said comes with its sites.
+
+- **Step 1i** (Build 4m; proposed, for Cowork's review):
+  - **Pass:** a lead link passes if all of these hold:
+    - it is kept under BH q = 0.1 on the learning part;
+    - on the scored part (later years and held-out regions), at least 20 B events fall in its window;
+    - its pooled Brier skill over the own-past baseline is at least 0.05;
+    - the 2.5th percentile of the block bootstrap over regions is above 0;
+    - its sign is the same as when it was learned;
+    - fewer than 5 of 100 shuffled draws pass.
+  - **Kill:** if no link passes, 1i reports that the past's ripples are not shown at these sources and step sizes.
+    If the eruption chain fails while other links pass, the passing links are lead links only: none is read
+    closer to a cause.
+  - **Always reported:** the count of pairs tried; the count kept on the learning part; the passing links with
+    their contexts (held in N of M worlds, and what those worlds shared); H1i-a and H1i-b as confirmed or killed.
+  - **Rights:** a test pins that no internal fact (Mitchell, EM-DAT, the books) leaves the worlds store except as a
+    count or a result.
 
 ## Constraints
 - Rules in `CLAUDE.md` hold. No external model writes or scores a link.
