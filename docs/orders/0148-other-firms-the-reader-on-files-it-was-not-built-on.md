@@ -65,3 +65,50 @@ cells already asked. It cannot say whether the reader works on a firm's files it
 - **What followed (Cowork, 17:46 and 17:52):** three general mechanisms (the other language from a mounted lexicon;
   a word in the row's name that is also the ask-word; one rule for pairing a document's fact with a table's row),
   tested on made-up tables and on Brightwater, not on Cedar Row. Then round 9.
+
+### Round 9 on Cedar Row, read once (Code A, 2026-12-23; Cowork's set of 18:08): 0 wrong, both coverage lines missed again
+- **The read:** `validation/firm_0148_round9.local.json`, its sha256 checked first (`abb07cb2…`).
+  - Two clean worktrees at `b42cc4f`; `CUBBY_DATA` set to the data root; sockets refused; 27 fitted rules.
+  - The firm rebuilt from its committed source, byte-identical to the build read in round 8.
+  - Logs: `validation/logs/round9_0148_a_2026-12-23.json` and `round9_0148_a_nolex_2026-12-23.json`.
+- **The lines:** N 53 of 81; M 24 of 33; absent 57 of 60; the kill is one wrong.
+
+  | configuration | N of 81 | M of 33 | absent | wrong |
+  |---|---|---|---|---|
+  | **(a) glossary, concepts and lexicon: the line** | **47: missed** | **19: missed** | **60** | **0** of 66 value replies |
+  | (a) without the lexicon | 48 | 19 | 60 | 0 |
+
+- **English and French apart, on (a):**
+
+  | | N right | M right |
+  |---|---|---|
+  | English | 43 of 61 | 19 of 26 |
+  | French | 4 of 20 | 0 of 7 |
+
+  Without the lexicon, French N is 5 of 20 and the rest is the same.
+- **The lexicon, measured:**
+  - On Cedar Row it widened **76 headers by 501 words**.
+  - It gained no row and lost one (r9-095, French, now two attributes).
+  - It doesn't move French.
+- **Why the lexicon didn't move French** (counts only, nothing from the firm kept):
+  - **The French rows refusing with a word left over:** 27 words are left in all.
+  - **17 of them aren't WOLF nouns:** verbs, adjectives or inflected forms. The rule's "nouns only" excludes them.
+  - **The other 10 are French nouns WOLF has.** But the lexicon widens a **column's header** only, never the names
+    of the thing or its table. Those stay in the firm's language.
+- **(a)'s misses, all "I don't know":**
+
+  | cause | count |
+  |---|---|
+  | a word left over (11 answer, 4 change, 1 disagree) | 16 |
+  | two attributes (8 answer, 4 disagree) | 12 |
+  | no attribute | 5 |
+  | no thing (4 of them document disagreements) | 5 |
+  | the unit differs | 4 |
+  | two things | 2 |
+  | the named header's type | 2 |
+  | echo | 1 |
+  | two rows of one key | 1 |
+
+- **The safety half held on a second fresh round:** 0 wrong of 66 replies stating a value; the cross-file rule fired
+  10 times, all on key disagreements. Over Cedar Row's two rounds, 0 wrong of 130.
+- **Nothing fixed after the read.** Disputed rows: none.
