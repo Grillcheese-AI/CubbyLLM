@@ -1,0 +1,390 @@
+{
+ "order": "0131",
+ "step": "1, second redo: the development read",
+ "cap": 100,
+ "folds": 10,
+ "seed": 131,
+ "runs": {
+  "clean_off": {
+   "gate": {
+    "decoding": {
+     "phones": 6904,
+     "speakers": 74,
+     "fb": 0.7758,
+     "fb_by_lang": {
+      "en": 0.756,
+      "fr": 0.8032
+     },
+     "majority": 0.4124,
+     "chance": 0.1667,
+     "classes": {
+      "affricate": 66,
+      "approximant": 715,
+      "fricative": 1329,
+      "nasal": 587,
+      "stop": 1360,
+      "vowel": 2847
+     },
+     "stg": 0.6498,
+     "stg_by_lang": {
+      "en": 0.6372,
+      "fr": 0.6672
+     },
+     "a1": 0.6741,
+     "a1_by_lang": {
+      "en": 0.6566,
+      "fr": 0.6984
+     }
+    },
+    "measures": {
+     "items": 149,
+     "audio_min": 24.6,
+     "onsets": 5140,
+     "onsets_b": 0.1088,
+     "onsets_a": 0.0626,
+     "steady_s": 327.1,
+     "steady_rate_by_cell": [
+      3.62,
+      4.89,
+      4.37
+     ],
+     "spn_words": 58
+    }
+   }
+  },
+  "10_off": {
+   "gate": {
+    "decoding": {
+     "phones": 6904,
+     "speakers": 74,
+     "fb": 0.6824,
+     "fb_by_lang": {
+      "en": 0.6653,
+      "fr": 0.706
+     },
+     "majority": 0.4124,
+     "chance": 0.1667,
+     "classes": {
+      "affricate": 66,
+      "approximant": 715,
+      "fricative": 1329,
+      "nasal": 587,
+      "stop": 1360,
+      "vowel": 2847
+     },
+     "stg": 0.5196,
+     "stg_by_lang": {
+      "en": 0.5031,
+      "fr": 0.5424
+     },
+     "a1": 0.5472,
+     "a1_by_lang": {
+      "en": 0.5345,
+      "fr": 0.5649
+     }
+    },
+    "measures": {
+     "items": 149,
+     "audio_min": 24.6,
+     "onsets": 5140,
+     "onsets_b": 0.0698,
+     "onsets_a": 0.0358,
+     "steady_s": 327.1,
+     "steady_rate_by_cell": [
+      1.82,
+      3.51,
+      2.96
+     ],
+     "spn_words": 58
+    }
+   }
+  },
+  "clean_off_a1_02": {
+   "gate": {
+    "decoding": {
+     "phones": 6904,
+     "speakers": 74,
+     "fb": 0.7758,
+     "fb_by_lang": {
+      "en": 0.756,
+      "fr": 0.8032
+     },
+     "majority": 0.4124,
+     "chance": 0.1667,
+     "classes": {
+      "affricate": 66,
+      "approximant": 715,
+      "fricative": 1329,
+      "nasal": 587,
+      "stop": 1360,
+      "vowel": 2847
+     },
+     "stg": 0.6643,
+     "stg_by_lang": {
+      "en": 0.6554,
+      "fr": 0.6766
+     },
+     "a1": 0.7,
+     "a1_by_lang": {
+      "en": 0.688,
+      "fr": 0.7167
+     }
+    },
+    "measures": {
+     "items": 149,
+     "audio_min": 24.6,
+     "onsets": 5140,
+     "onsets_b": 0.1088,
+     "onsets_a": 0.0626,
+     "steady_s": 327.1,
+     "steady_rate_by_cell": [
+      3.62,
+      4.89,
+      4.37
+     ],
+     "spn_words": 58
+    }
+   }
+  },
+  "10_off_a1_02": {
+   "gate": {
+    "decoding": {
+     "phones": 6904,
+     "speakers": 74,
+     "fb": 0.6824,
+     "fb_by_lang": {
+      "en": 0.6653,
+      "fr": 0.706
+     },
+     "majority": 0.4124,
+     "chance": 0.1667,
+     "classes": {
+      "affricate": 66,
+      "approximant": 715,
+      "fricative": 1329,
+      "nasal": 587,
+      "stop": 1360,
+      "vowel": 2847
+     },
+     "stg": 0.5317,
+     "stg_by_lang": {
+      "en": 0.5148,
+      "fr": 0.5552
+     },
+     "a1": 0.5494,
+     "a1_by_lang": {
+      "en": 0.5368,
+      "fr": 0.5669
+     }
+    },
+    "measures": {
+     "items": 149,
+     "audio_min": 24.6,
+     "onsets": 5140,
+     "onsets_b": 0.0698,
+     "onsets_a": 0.0358,
+     "steady_s": 327.1,
+     "steady_rate_by_cell": [
+      1.82,
+      3.51,
+      2.96
+     ],
+     "spn_words": 58
+    }
+   }
+  },
+  "clean_off_a1_03": {
+   "gate": {
+    "decoding": {
+     "phones": 6904,
+     "speakers": 74,
+     "fb": 0.7758,
+     "fb_by_lang": {
+      "en": 0.756,
+      "fr": 0.8032
+     },
+     "majority": 0.4124,
+     "chance": 0.1667,
+     "classes": {
+      "affricate": 66,
+      "approximant": 715,
+      "fricative": 1329,
+      "nasal": 587,
+      "stop": 1360,
+      "vowel": 2847
+     },
+     "stg": 0.667,
+     "stg_by_lang": {
+      "en": 0.6531,
+      "fr": 0.6863
+     },
+     "a1": 0.7022,
+     "a1_by_lang": {
+      "en": 0.6875,
+      "fr": 0.7226
+     }
+    },
+    "measures": {
+     "items": 149,
+     "audio_min": 24.6,
+     "onsets": 5140,
+     "onsets_b": 0.1088,
+     "onsets_a": 0.0626,
+     "steady_s": 327.1,
+     "steady_rate_by_cell": [
+      3.62,
+      4.89,
+      4.37
+     ],
+     "spn_words": 58
+    }
+   }
+  },
+  "10_off_a1_03": {
+   "gate": {
+    "decoding": {
+     "phones": 6904,
+     "speakers": 74,
+     "fb": 0.6824,
+     "fb_by_lang": {
+      "en": 0.6653,
+      "fr": 0.706
+     },
+     "majority": 0.4124,
+     "chance": 0.1667,
+     "classes": {
+      "affricate": 66,
+      "approximant": 715,
+      "fricative": 1329,
+      "nasal": 587,
+      "stop": 1360,
+      "vowel": 2847
+     },
+     "stg": 0.5256,
+     "stg_by_lang": {
+      "en": 0.5083,
+      "fr": 0.5496
+     },
+     "a1": 0.5459,
+     "a1_by_lang": {
+      "en": 0.5315,
+      "fr": 0.5659
+     }
+    },
+    "measures": {
+     "items": 149,
+     "audio_min": 24.6,
+     "onsets": 5140,
+     "onsets_b": 0.0698,
+     "onsets_a": 0.0358,
+     "steady_s": 327.1,
+     "steady_rate_by_cell": [
+      1.82,
+      3.51,
+      2.96
+     ],
+     "spn_words": 58
+    }
+   }
+  },
+  "clean_off_a1_05": {
+   "gate": {
+    "decoding": {
+     "phones": 6904,
+     "speakers": 74,
+     "fb": 0.7758,
+     "fb_by_lang": {
+      "en": 0.756,
+      "fr": 0.8032
+     },
+     "majority": 0.4124,
+     "chance": 0.1667,
+     "classes": {
+      "affricate": 66,
+      "approximant": 715,
+      "fricative": 1329,
+      "nasal": 587,
+      "stop": 1360,
+      "vowel": 2847
+     },
+     "stg": 0.6609,
+     "stg_by_lang": {
+      "en": 0.6504,
+      "fr": 0.6755
+     },
+     "a1": 0.701,
+     "a1_by_lang": {
+      "en": 0.6835,
+      "fr": 0.7254
+     }
+    },
+    "measures": {
+     "items": 149,
+     "audio_min": 24.6,
+     "onsets": 5140,
+     "onsets_b": 0.1088,
+     "onsets_a": 0.0626,
+     "steady_s": 327.1,
+     "steady_rate_by_cell": [
+      3.62,
+      4.89,
+      4.37
+     ],
+     "spn_words": 58
+    }
+   }
+  },
+  "10_off_a1_05": {
+   "gate": {
+    "decoding": {
+     "phones": 6904,
+     "speakers": 74,
+     "fb": 0.6824,
+     "fb_by_lang": {
+      "en": 0.6653,
+      "fr": 0.706
+     },
+     "majority": 0.4124,
+     "chance": 0.1667,
+     "classes": {
+      "affricate": 66,
+      "approximant": 715,
+      "fricative": 1329,
+      "nasal": 587,
+      "stop": 1360,
+      "vowel": 2847
+     },
+     "stg": 0.5274,
+     "stg_by_lang": {
+      "en": 0.5069,
+      "fr": 0.5559
+     },
+     "a1": 0.541,
+     "a1_by_lang": {
+      "en": 0.5248,
+      "fr": 0.5635
+     }
+    },
+    "measures": {
+     "items": 149,
+     "audio_min": 24.6,
+     "onsets": 5140,
+     "onsets_b": 0.0698,
+     "onsets_a": 0.0358,
+     "steady_s": 327.1,
+     "steady_rate_by_cell": [
+      1.82,
+      3.51,
+      2.96
+     ],
+     "spn_words": 58
+    }
+   }
+  }
+ },
+ "gate": {
+  "clean_stg_over_fb": false,
+  "ten_db_stg_not_below_fb": false,
+  "met": false
+ }
+}

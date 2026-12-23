@@ -750,3 +750,24 @@ today's outputs bit for bit), development material only.
   classes still trail the filterbank by more than 10 points after stage B. Its own grid would be written here first.
 - **Then:** the freeze (committed), the check half read once, and the gate read there. Only then Nick's five new takes.
 - **Cost:** stage A about 2 h on three processes; stage B about 3 h; no card.
+
+**12. Stage A read, and A1 pooled** (Code B, 2026-12-23; the tuning half, 74 speakers;
+[`hearing_0131_stage_a_2026-12-23.json`](../../validation/logs/hearing_0131_stage_a_2026-12-23.json),
+[`hearing_0131_pooled_2026-12-23.json`](../../validation/logs/hearing_0131_pooled_2026-12-23.json)).
+
+| tuning half | STG clean | STG 10 dB | mean (the pick's measure) | A1 clean | A1 10 dB |
+|---|---|---|---|---|---|
+| filterbank | 77.6% | 68.2% | | | |
+| today (A1 set at rest) | 65.0% | 52.0% | 58.5% | 67.4% | 54.7% |
+| A1 at 2% on speech | 66.4% | 53.2% | **59.8%** | 70.0% | 54.9% |
+| A1 at 3% on speech | 66.7% | 52.6% | 59.6% | 70.2% | 54.6% |
+| A1 at 5% on speech | 66.1% | 52.7% | 59.4% | 70.1% | — |
+
+- **The pick: A1 at 2% on speech** (offset -0.104). It gains 1.3 points of STG, and almost nothing at 10 dB: the
+  calibration closes little of the gap.
+- **A1 pooled by channel** (from the cache, no audio; 64 values a window in place of 2,048): 68.6% clean and 55.2% at
+  10 dB today; **71.9% and 59.9%** at the pick. With A1 set on speech, pooling adds 5 points at 10 dB, so part of the
+  noise loss was the readout (10,241 sparse columns under C = 0.1), not lost information. Pooled, A1 is still 5.7
+  points under the filterbank clean and 8.3 at 10 dB: the rest is lost before the readout.
+- **Next:** stage B (the STG's grid) on the pick. Because the readout matters, stage B's report gives the STG pooled
+  beside the STG as read (pooled by home channel for the sustained half), the pick still made on the STG as read.
