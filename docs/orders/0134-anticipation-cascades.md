@@ -696,9 +696,10 @@ no value of its data has been read. 1l's method (superposed epochs, a shared off
     - **Read before:** these months (2017-2023) were read in 1b-1g as yes/no root events. Volume is another
       measure, but the months are not new; the Report says so.
   - **B2, local food prices:** WFP's market prices (HDX), the lead Cowork named.
-    - **Not fetched, licence unread:** HDX's page answered 403 to the fetch. Per the rules, no way round it was
-      tried, so B2 waits on the licence being read in a browser (Cowork or Nick) and on a download (open data, about
-      100 MB if it is the global file; to be checked).
+    - **Licence: CC BY-IGO** (HDX's page, now `global-wfp-food-prices`; read by Nick in his browser on 2026-12-23,
+      because HDX answers automated fetches with 403). Cite WFP via HDX.
+    - **The files:** HDX gives one file a year. Nick downloaded 2026's (349,221 rows, 70 countries). 1m does not
+      read it, since 2026 is held out. B2 waits on the files up to 2023.
     - **Seasons:** B2 = the year-on-year log change (log p_t - log p_{t-12}), per market and commodity. A month is
       compared with the same month of the year before, so the seasonal cycle cancels. Then the median over the
       country's markets and commodities in that month. Each series needs 24 months with values.
@@ -1045,7 +1046,7 @@ The count never changes whether a link acts: the record decides that.
     - EM-DAT is Nick's personal licence: his research runs on this machine, and the log holds results only (counts,
       effects, intervals), never a row.
     - HazEL is cited as NOAA NCEI / WDS, GDELT as GDELT, and DesInventar by institution (UNDRR).
-    - WFP is recorded once its licence is read.
+    - WFP is CC BY-IGO: cite WFP via HDX.
     - WorldReasoner stays out.
 
 ## Constraints
