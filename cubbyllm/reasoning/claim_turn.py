@@ -83,6 +83,11 @@ def _settle(c: dict, worlds, ask, fr_table, pin) -> tuple:
             return {**scr, "x": split[0]}, None
         held = scr if scr is not None and scr["code"] in ("premise_agrees", "premise_not_held") else {}
         res = {**p, **_relation(p), **held, "x": split[0], "held": held.get("held", []), "code": held.get("code", "loop")}
+        names = getattr(worlds[0], "namesakes", None) if worlds else None   # the name asked back, on the subject as
+        by = names(res["subj"]) if callable(names) and pin is None else {}  # _relation reads it (0135's reader cut
+        if by and len(by) > 1:                                              # "place of birth of S" at "birth of S")
+            from .ask_namesakes import choices
+            return {**res, "code": "ambiguous_entity", "choices": choices(by), "of": len(by)}, None
         rec = ask(question(res, c["time"])) or {}
         if rec.get("verified") and rec.get("answer") is not None:
             return res, rec
@@ -243,7 +248,9 @@ def turn(brain, text: str, route: dict | None, feedback: str | None, dont_know: 
         from cubbyllm.speech.identity import T, guess_lang
         dont_know = T(brain.facts, "dont_know_line", guess_lang(text))
     held_by = getattr(brain, "worlds", None) or {}
-    first = world if world is not None else held_by.get((route or {}).get("world") or "facts")
+    # the loop's world first, whichever path calls (c130, 2026-12-23): the talk route handed the routed "facts" world
+    # first, whose screen saw no namesakes, so a tag phrasing went to the loop while the neutral one asked "which"
+    first = world if world is not None else getattr(loop, "world", None) or held_by.get((route or {}).get("world") or "facts")
     ws = [first] + [w for w in held_by.values() if w is not first]
     ws = [w for w in ws if w is not None]
     v = verdict(text, ws, ask, pin=pin, ids=store_ids(ws), within=store_within(ws))

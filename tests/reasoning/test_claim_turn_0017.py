@@ -282,3 +282,21 @@ def test_a_claim_is_never_a_no_across_containment():
     assert nap["why"] == "containment"
     assert _v("Was Spain the place of birth of Pablo Picasso?", ask, [], within=None)["why"] == "no_off_no_containment_check"
     assert _v("Was Linz the place of birth of Pablo Picasso?", ask, [])["verdict"] == "no"   # Linz: neither way
+
+
+def test_the_verdict_is_the_same_whichever_route_the_phrasing_takes(monkeypatch):
+    """c130: the talk route screened its routed world first, the board's path the loop's world. The tag phrasing went
+    to the loop while the neutral one asked "which". The loop's world now comes first on both."""
+    monkeypatch.setenv("CB_CLAIM_CHECK", "1")
+    shared = _world("Yamen is the place of birth of Song Bing")
+    from cubbyllm.reasoning.planner import Triple
+    two = {q: [(f"{c} is the occupation of Song Bing", Triple(obj=c, rel="occupation", subj="Song Bing"))]
+           for q, c in (("Q1", "poet"), ("Q2", "general"))}
+    shared.namesakes = lambda name: two if name == "Song Bing" else {}
+    b = _Brain(_loop({"What was the place of birth of Song Bing?": "Yamen"}))
+    b.ask_loop.world = shared
+    b.worlds = {"facts": _world(), "wiki": shared}
+    texts = ("Was Yamen the place of birth of Song Bing?", "Yamen was the place of birth of Song Bing, wasn't it?")
+    talk = [CT.turn(b, t, {"world": "facts", "cortex": "talk"}, None, "x")["claim"]["verdict"] for t in texts]
+    board = [CT.turn(b, t, {"world": "facts"}, None, "x", world=shared)["claim"]["verdict"] for t in texts]
+    assert talk == board == ["which", "which"]
