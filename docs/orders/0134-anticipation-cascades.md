@@ -716,6 +716,24 @@ The count never changes whether a link acts: the record decides that.
 
 ## Report
 <!-- the taker fills this in, one block a step, then sets status: review -->
+**Step 1i: eVolv2k v3 in hand (Code C, 2026-12-23; nothing read against any other series).**
+- The file is WDCC's `eVolv2k_v3_ds_1.nc` (CC BY 4.0, doi:10.26050/WDCC/eVolv2k_v3), downloaded by Nick. It
+  matches WDCC's listed size (28,689 bytes) and MD5 (18ef1877...). It is NetCDF-4 and holds 256 eruptions from
+  491 BCE to 1890 CE, with year, month, day, latitude, VSSI (Tg S), its 1-sigma error and hemispheric asymmetry.
+- **Unknown places:** eruptions known only from ice cores sit at placeholder latitudes: 45°N (104 eruptions),
+  0° (63) and 45°S (58). 1i's band rule reads them this way:
+  - 0° is a bipolar eruption, assumed tropical and felt everywhere;
+  - ±45° keeps its hemisphere, as the rule said.
+- **Events at the 3 Tg S threshold:** 94 eruptions, 44 of them in 900-1899:
+  - 900-1399: 23;
+  - 1400-1599: 5;
+  - 1600-1799: 10;
+  - 1800-1890: 6.
+  - By band: 62 tropical, 29 north, 3 south.
+- At 5 Tg S there would be 55 eruptions, 28 of them in 900-1899. 3 Tg S stays as ruled.
+- The positive control (eruption → cold, short window) thus has 44 A events inside PAGES 2k's Europe span.
+- v2.1 (`eVolv2k_v2.1_ds_1.nc`, from the EVA repo) stays beside it, unused.
+
 **Step 1i: Mitchell's series built, and his place table for Cowork's check (Code C, 2026-12-23; nothing read).**
 - `validation/mitchell_series.py` builds the series from agreeing cells only. A series is (table, country,
   sub-head, page, unit segment, column), so it never crosses a page:
