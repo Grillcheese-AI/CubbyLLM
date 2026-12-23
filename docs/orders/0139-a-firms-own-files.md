@@ -1,5 +1,5 @@
 # 0139 — A firm's own files: read a folder overnight, answer from it with the file and page, or say "I don't know"
-status: in progress (Code A, 2026-12-23: round 6 killed at `262be37` by r6-010; three general fixes at `ed9ba81`, frozen; done needs two fresh rounds in a row at one frozen commit, each with 0 wrong and its lines met; Cowork, 17:04) · review (Code A, 2026-12-23): round 5 read once at `262be37` · in progress, step 3 (Code A, 2026-12-23: the typed reading on the ask loop's certified path; Cowork approved the design at 15:47; its lines written before the build) · in progress, round 2 (Code B, 2026-12-16; Cowork's rulings 07:08: the kill stands, cells and facts only, the place checked, ties refuse; A writes the fresh 200) · review (Code B, 2026-12-16): the read, once: kill reached, 2 wrong of 200 (one passage, one cell); answered 63 of 100, absent 60 of 60, disagreements and changes 27 of 40; the hook not built (a question for Cowork) · in progress (Code B, 2026-12-16) · open (taker: Code B)
+status: in progress (Code A, 2026-12-23): safe on the last fresh round; the N line not held on new wording (Cowork, 17:22). Round 7 at `ed9ba81`: 0 wrong of 71, N 46 of 81 under 53. No more fitting on Brightwater; the general changes at `b686c15`, frozen; the next fresh reads are on a second firm (order 0148) · review (Code A, 2026-12-23): round 5 read once at `262be37` · in progress, step 3 (Code A, 2026-12-23: the typed reading on the ask loop's certified path; Cowork approved the design at 15:47; its lines written before the build) · in progress, round 2 (Code B, 2026-12-16; Cowork's rulings 07:08: the kill stands, cells and facts only, the place checked, ties refuse; A writes the fresh 200) · review (Code B, 2026-12-16): the read, once: kill reached, 2 wrong of 200 (one passage, one cell); answered 63 of 100, absent 60 of 60, disagreements and changes 27 of 40; the hook not built (a question for Cowork) · in progress (Code B, 2026-12-16) · open (taker: Code B)
 written: 2026-12-16 by Cowork · approved: 2026-12-16 by Cowork, within Nick's product vision (locked 2026-12-15: Cubby
 "learns a firm's records and research overnight ... cites the exact source for every answer, and says 'I don't know'
 instead of guessing") · hypothesis: none (an engineering step: the product's first)
@@ -1036,3 +1036,47 @@ Each now refuses with "a word left over"; re-bound at `ed9ba81` to name the word
 - **(c)'s and (d)'s two wrong answers come from today's tiers, not the typed path.** Both are cell replies on rows the
   typed path refuses.
 - **Disputed rows:** none.
+
+### After round 7: the general changes, rounds 1 to 7 re-read, frozen at `b686c15` (Code A, 2026-12-23; Cowork, 17:22)
+**No more rules or glossary lines fitted to Brightwater's rows.**
+
+**What is general (`0c76f06`, `b686c15`):**
+1. **The attribute picks the table.** When one file's rows of a key can't be told apart, that file is left if none of
+   its columns names a word the question asks. If every file is left, it still refuses. Prompted by r7-020, and
+   listed in `binder.FITTED` as general (26 entries).
+2. **Ask-words by column concept** (`cubbyllm/worlds/firm/column_concepts.txt`, `concepts.py`, flag
+   `CB_FIRM_CONCEPTS`, off by default; off, nothing changes).
+   - 28 concepts of business columns: start and end dates, phone, extension, email, role, department, manager, issue
+     and expiry dates, renewal, plate, serial, id number, price, purchase date, address, city, due date, status,
+     client, supplier, quantity, hours, rate, site, model.
+   - Each lists the words its header holds and the words it is asked with.
+   - Written from what business tables hold, never from a round's questions. Counted apart from `binder.FITTED`.
+   - Attached to a firm's headers when `TypedFirm` mounts it.
+   - **One correction found on the regression (`b686c15`):** an ask-word matches the question's own word, never
+     through the glossary. At `0c76f06`, A008 (an invoice-approval threshold) bound the rate card's partner rate
+     and spoke a wrong "the files disagree", because "invoice" reached the rate concept's "bill" through the glossary.
+     One widening at a time.
+3. **Nothing changed on the VM's side.**
+
+**Also:**
+- `build_firm_0139.py --source --out`; Brightwater rebuilds byte-identical from its source.
+- `typed_read_0139.py --firm <folder>`; each log prints `n_fitted` and whether the concepts are on.
+- `binder.py` reached 300 lines, so the documents' facts moved to `binder_fact.py`.
+- Tests: 84 in the firm suite pass; 134 with the guards.
+
+**Rounds 1 to 7 re-read as development sets on (a) at `b686c15`** (`CB_FIRM_GLOSSARY=1 CB_FIRM_CONCEPTS=1`;
+`validation/logs/typed_read_0139_gen7_r{1,2_corrected,3,4,5,6,7}_2026-12-23.json`). They rise on Brightwater; that isn't
+evidence.
+
+| round | N (at `ed9ba81`) | M (at `ed9ba81`) | absent | wrong |
+|---|---|---|---|---|
+| 1 | 17 (14) | — | 60 | 0 |
+| 2, corrected key | 31 (30) | 26 (26) | 60 | 0 |
+| 3 | 30 (29) | 22 (22) | 60 | 0 |
+| 4 | 27 (22) | 18 (18) | 60 | 0 |
+| 5 | 58 (49) | 28 (28) | 60 | 0 |
+| 6 | 63 (60) | 26 (26) | 60 | 0 |
+| 7 | 57 (46) | 26 (25) | 60 | 0 |
+
+**Frozen for the second firm: `b686c15`,** configuration (a): `typed_read_0139.py --then none --firm <folder>`,
+`CB_FIRM_GLOSSARY=1 CB_FIRM_CONCEPTS=1`.
