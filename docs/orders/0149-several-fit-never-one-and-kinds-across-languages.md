@@ -1,0 +1,55 @@
+# 0149 — Several fit, never one; and a kind is a kind in both languages: two safety fixes in the firm-files reader
+status: open (Cowork, 2026-12-23, within 0139's direction); taker: Code A, before 0147
+written: 2026-12-23 by Cowork · follows: 0139, 0148 (closed as read), 0144's schema-planning bench · hypothesis: 0139's
+
+## Why
+On three real test firms the typed path never answered wrong: 0 of 197 value replies on the two firms nothing was
+fitted to. The schema-planning bench then read it on 600 generated samples with twin tables and questions that
+two rows fit, and it answered wrong 20 times (Code A, 2026-12-23, `49819e9`).
+- **18 of the 20 are one of several values that fit:** two rows, or two attributes, certify for the question, and
+  the reader spoke one.
+- **One is a kind crossed between languages:** an English "Location" bound a French firm's email column.
+- **One is borderline:** "montant dû" took a contractor's fee.
+
+Cowork's firms had no twin tables and almost no question that two rows fit, so their rounds could not see this.
+"It never answers wrong" was true of those rounds and not of the reader.
+
+**What it brings:** a firm's folder is full of look-alikes: last year's price list beside this year's, two
+branches' client lists. A reader that picks one silently is wrong in the way that costs most, because its answer
+looks certain. After this, it shows both, or says it can't tell.
+
+## Build (Code A)
+On the VM's side, so it holds whatever proposes the binding.
+1. **Several fit, never one.** After a binding certifies, the check enumerates every other binding of the same
+   question that also certifies (another row of the thing, another table holding it, another attribute the words
+   fit). If their values differ and nothing in the question separates them, the reply shows each value with its
+   place, or refuses. A word of the question that only one candidate's table, file or row holds does separate them.
+2. **A kind is a kind in both languages.** An ask-word matches a column only when the column's kind is the kind
+   asked (a place, a person, a date, an amount, an email, a phone). Trace how "Location" reached an email column,
+   and close it as a rule about kinds, not about that word.
+3. **"One side" on a disagreement stays a counted row,** as ruled on round 10. No change here.
+
+Tested on made-up tables. Nothing from Cedar Row or Paysages Laforêt is used: they stay held out.
+
+## Acceptance (pre-registered)
+- **Regression, development:** Brightwater's rounds 1 to 7, 0 wrong on each; N and M per round beside the last
+  numbers.
+- **Read 1, generated:** a fresh schema-planning test (a new seed over the same held-out families, its sha256
+  recorded before the read), read once by the rule binder: **0 wrong as the bench scores it. Kill: one.** Reported
+  beside: planned right, refused, "several fit" shown.
+- **Read 2, a real firm:** a fresh round of Cowork's on a held-out firm, with 0139's kinds and a new one, **"several
+  fit"** (the right reply shows every candidate, or refuses). Read once at the same commit: **0 wrong. Kill: one.**
+  Coverage is reported, not lined (0139's lines are closed).
+- **The typed path goes to no pilot, and its flag stays off in the served preset, until both reads are clean.**
+
+## Constraints
+- Rules written after a row was seen are counted (`binder.FITTED`), with what they were seen on.
+- Rounds 8 to 10 are not re-read.
+- Every value spoken names its place. "Certified" is never written as "correct."
+
+## Out of scope
+- Coverage (the trained planner, 0144's proposed shard).
+- Pairing a document's fact with a table's row beyond today's rule ("one side").
+
+## Report
+(empty)
