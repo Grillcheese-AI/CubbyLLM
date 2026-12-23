@@ -500,6 +500,18 @@ The count never changes whether a link acts: the record decides that.
 
 ## Report
 <!-- the taker fills this in, one block a step, then sets status: review -->
+**Step 1h, the climate record fetched (Code C, 2026-12-23; nothing about outcomes read).** PAGES 2k Consortium
+(2013), "Continental-scale temperature variability during the past two millennia", Nature Geoscience 6, 339-346
+(doi 10.1038/ngeo1797), its Database S2 (11 April 2013), from NOAA NCEI's paleo archive (2.5 MB, sha256 `c861f437...`;
+terms: "free of charge; please cite the original references"; no other licence stated), kept off the repo.
+- *What it holds:* annual temperature anomalies (°C against 1961-1990, with bounds) for 7 regions: Antarctica
+  167-2005, Arctic 1-2000, Asia 800-1989, Australasia 1001-2001, Europe 1-2003, South America 857-1995 (all
+  yearly), North America by trees 1204-1974 (10-year steps) and by pollen 480-1950 (30-year steps).
+- *What it does not:* Africa and the Middle East have no series, so their polities get no climate shock and are
+  counted; it is temperature only, so "dry" has no regional record except North America's (PAGES 2k's
+  NAm2kHydro, not fetched): 1h reads cold anomalies only unless Cowork rules otherwise. The North American series'
+  10- and 30-year steps are their precision, said beside.
+
 **Step 1d, read (Code C, 2026-12-16): no root passes; all 20 are killed. Over 2017-2023 the learned links do not beat
 the burst baseline in any root, and root 19's 2026 pass reads as one era's.**
 - **Run:** `validation/exp_cascades_0134_1d.py run` then `gate`, as written (approved by Cowork, 07:48, with the
