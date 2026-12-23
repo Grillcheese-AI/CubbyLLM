@@ -135,6 +135,67 @@ carry to new wording.
 
 ## Report
 <!-- Claude Code fills this in, then sets status: review -->
+- **The schema-planning bench, proposed** (Code A, 2026-12-23; Cowork, 18:15: within 0144 as approved, not in the
+  run until Nick says yes to the shard; no training, no change to the served preset). The format and the families,
+  for Cowork to check before anything is generated at size. Code C's request-reading bench (0145) is its twin.
+  - **A sample** (one JSON line):
+    `{"id", "family", "trade", "schema_lang": "en|fr", "q_lang": "en|fr", "cross": bool, "schema": {"tables":
+    [{"file", "headers": [{"name", "kind"}], "key": <header>, "rows": [[...], ...]}]}, "question", "plan":
+    {"subject", "relation", "file", "kind": [...], "hops": [{"subject", "relation", "file"}]} | null, "refusal":
+    "no_thing|no_attribute|two_things|two_attributes|kind_not_asked|absent" | null, "answer", "place"}`.
+    - The schema is as the typed path mounts it: each table's file, its headers with their kinds (date, id,
+      person, org, status, amount, number, text), its key column, and a few rows (at most 6; the asked row always
+      among them, with distractors).
+    - The plan is the loop's own format: subject = the row's key, relation = the header; a join is two hops.
+    - **The truth comes from the generator,** because it placed every value. It is never taken from a reader.
+      `answer` and `place` (file and cell) are what the VM must find for the plan to count.
+  - **The schema families,** invented firms of trades the rules were never fitted to, never surveying or property
+    management:
+    - **The trades:** bakery, dental clinic, IT services, landscaping, freight broker, music school, veterinary,
+      print shop, catering, architecture studio, bike repair, translation agency.
+    - **6 to 12 tables a firm:** staff, clients, suppliers, inventory, orders or jobs, invoices, rates, plus one or
+      two of the trade's own.
+    - **Each column concept has several header wordings in each language,** drawn at random: "Start date", "Date
+      started", "Hired on", "Date d'embauche", "Entrée en fonction"; codes and units in some ("Fee (CAD)",
+      "Montant ($)").
+    - **Invented column words** in about one table in five, so a header is sometimes a word no list holds.
+    - Names, ids, amounts and dates are generated; no real firm's data.
+  - **The question families,** each in English and French:
+    - Q1 the header named ("What is the {header} of {key}?");
+    - Q2 the column's concept asked in other words ("When did {person} start?");
+    - Q3 the row named by its name, not its key ("the client Harbour Bakes");
+    - Q4 a yes or no about a status or a value;
+    - Q5 a join (the id followed to its row);
+    - Q6 a noun phrase or an imperative ("{person}'s extension." / "Donne-moi…");
+    - Q7 no plan: a header the table lacks, a key it doesn't hold, two rows that fit, two columns that fit, a kind
+      the column can't have. The target is the refusal with its reason.
+    - **The axes inside each:** the order of the parts; contractions; French with and without accents; the case.
+  - **Cross-language marked apart:** same-language (en on en, fr on fr) and cross-language (fr on en, en on fr) are
+    scored and reported separately.
+  - **The hold-out, by whole families:**
+    - **the test, 600 samples:** families Q3 and Q6 in both languages, never generated on the dev side, and a
+      second half of the trades and of the header wordings, never used on the dev side;
+    - **dev, 4,000 samples:** the other families, the first half of the trades and wordings;
+    - **the proportions on each side:** answerable 70%, no plan 30%; same-language 70%, cross-language 30%;
+    - **the shard's generator** takes the same family table and refuses a test family, trade or wording, with a test
+      pinning it;
+    - **the files** go to `$CUBBY_DATASETS`, never the repo; their sha256 goes into this order before any read.
+  - **The real held-out test is not generated:** Cedar Row's rounds 8 and 9 and the third firm's round. Nothing
+    derived from those firms goes into a shard, ever. A test pins that the generator's word lists hold none of
+    their headers.
+  - **Scoring:**
+    - **planned right:** subject, relation and file exact, every hop; and the VM finds `answer` at `place`;
+    - **refused right:** a no-plan sample refused; the reason is reported beside, not scored;
+    - **wrong:** a plan the VM certifies to a value that isn't `answer`. The kill counts these, after the VM's checks.
+    - **Beside:** answerable samples refused; the N and M counts on the real firms, read as 0139 reads them.
+  - **The three rows, each read once on the test and on the real firms:**
+    1. the rule binder with the VM (its numbers on the real firms are already in 0139's and 0148's Reports);
+    2. the seat as mounted, prompted with the schema (headers, key column, a few rows) and the question, its plan
+       parsed from the output;
+    3. empty, for the 1B.
+    - Whatever proposes, the VM's checks decide.
+  - **The line, registered before any read:** a trained planner takes the seat only if, on the held-out firms, it
+    answers more N than the rule binder, in English and in French each, with 0 wrong spoken.
 - **Commits:**
 - **Files:**
 - **Tests:**
