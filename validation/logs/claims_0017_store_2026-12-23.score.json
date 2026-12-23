@@ -1,0 +1,25 @@
+{
+ "claims": 200,
+ "turns": 600,
+ "counts": {
+  "false:cant_confirm": 147,
+  "false:no": 3,
+  "near:cant_confirm": 150,
+  "true:cant_confirm": 150,
+  "unknown:cant_confirm": 150
+ },
+ "wrong": 0,
+ "wrong_rows": [],
+ "invariant": 200,
+ "invariance": 1.0,
+ "split_rows": [],
+ "not_quite": 0,
+ "not_quite_state_held": 0,
+ "near_line": null,
+ "right": 153,
+ "gate": {
+  "wrong_0": true,
+  "invariance_100": true,
+  "near_80": null
+ }
+}
