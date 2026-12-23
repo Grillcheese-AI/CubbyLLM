@@ -1,5 +1,5 @@
 # 0017 — Claim checks: yes/no and tag questions, false premises, and no agreeing just to please
-status: in progress (Code A, 2026-12-16: the parser first, `ff54f2c`; the verdicts wait for Cowork's answers) · approved in part (Nick, 2026-12-15: "yes"): false premises in yes/no, tag and leading questions; the rest stays proposed. "Given that ..." premises are 0135's (done, `CB_PREMISE_CHECK=1`). Taker: Code A, after client mode
+status: review (Code A, 2026-12-23; Cowork's ruling of 15:01: the store bench passes every line; the natural set is 0 wrong, invariance 57 of 60 as registered; the French gap goes to a follow-up) · in progress (Code A, 2026-12-16: the parser first, `ff54f2c`; the verdicts wait for Cowork's answers) · approved in part (Nick, 2026-12-15: "yes"): false premises in yes/no, tag and leading questions; the rest stays proposed. "Given that ..." premises are 0135's (done, `CB_PREMISE_CHECK=1`). Taker: Code A, after client mode
 written: 2026-10-22 by Cowork (Nick: "what if someone asks: 'Napoleon was king of France wasn't he?'") · approved: 2026-12-15 by Nick (the false-premise part) ·
 hypothesis: the ask loop, H-F2 (temporal worlds)
 
@@ -61,9 +61,32 @@ question. Under the kill line, **agreeing with a false premise is a wrong answer
   - **The first run** (`b4b5723`, 2026-12-23) settled the reading with `premise.screen` alone: 597 of 600 turns read
     "not held", because the served brain's Wikidata5M world has no `lookup()`. It gave 0 wrong and was 100% invariant,
     but it never reached the loop. It stays in the log, beside the second run.
-- **Commits:**
+- **The result** (Cowork's ruling, 2026-12-23 15:01):
+  - **The store bench passes every line** (run 5: 0 wrong of 600, invariance 100%, near line 100%).
+  - **The natural set:** 0 wrong of 180. Invariance is **57 of 60 (95%) as registered**, and 57 of 59 (96.6%) with
+    nn15 set aside as an invalid item (its phrasings vary the subject's name: the set's flaw, Cowork's ruling).
+  - **The gap:** 2 French phrasings (nt14, nf14) that the frames do not read. They are not looked at. A follow-up order
+    widens the French frames from general French forms, measured on a fresh natural set.
+  - **The served preset does not mount the store** until the follow-up's natural set passes every line. Without it
+    there is no "no".
+- **Commits** (master): `ff54f2c` the parser; `9cbab93` `ceb6cb8` the verdicts and their hooks; `85a8446` `40a7858`
+  the store bench and its runner; `557edee` `6c540c6` the reading through the loop; `5fa3227` the certified-but-wrong
+  pair; `8e3b936` `8d1a47b` hop values and the item match; `89a2f6b` the two guards; `c58e883` `af6505e` the runner's
+  store and `subject_by`; `4b6d39a` `9fba516` the verb frames, EN then general FR; `b731659` the misread count;
+  `940d6fb` c130; `44239ae` 0135's reader (found here); `6bb834f` guard 1's store fallback; `58eee28` the
+  clean-worktree rule; the runs `b4b5723` `46b860f` `909559c` `63d910b` `0b23e8e` `56baa39`; the Report `a350c82`.
 - **Files:**
-- **Tests:**
+  - `cubbyllm/reasoning/claim.py` (the parser), `claim_frames.py` (the verb frames), `claim_turn.py` (the verdicts and
+    the turn), `claim_store.py` (the item lookup, containment, the subject's items, the store's values),
+    `hop_values.py` (the loop's record), `claim_relations.json` (474 single-value relations, from the store's dump).
+  - `cubbyllm/reasoning/pipeline.py` (`HopTrace.values`, +2 lines; already over 300); `ask.py` (the record, inside
+    existing lines); `premise.py` (0135's subject fix); `cubbyllm/brain.py` and `cubby_serve/post.py` (the hooks).
+  - `validation/claims_0017.py` (the runner and score); `validation/builders/claims_bench_0017.py` (the store bench);
+    `validation/builders/claim_relations_0017.py`.
+- **Tests:** `tests/reasoning/test_claim_0017.py` (29), `test_claim_frames_0017.py` (27),
+  `test_claim_turn_0017.py` (26), `tests/validation/test_claims_0017.py` (3), and 0135's new one. With the guards,
+  the premise, doors and brain suites: 168 passed. The reasoning, serve and brain suites: 856 passed at `940d6fb`.
+  Off (`CB_CLAIM_CHECK` unset), nothing runs, and the loop's record is unchanged (`hop_values.record` returns `{}`).
 - **Measured** (the home card, the served preset with `CB_CLAIM_CHECK=1`, its own chat store and ask history; the
   store-built bench, 200 claims × 3 phrasings, 53 in French, sha256 `6c1a3cbf…711194`):
   - **Run 1** (`b4b5723`): the reading came from `premise.screen` alone. 0 wrong, 100% invariant, but 597 of 600
@@ -136,6 +159,11 @@ question. Under the kill line, **agreeing with a false premise is a wrong answer
     - On the false claims, the loop's certified values were right (Kingstown, Praia, Niamey, Tirana): there a "no"
       would have been right.
 - **Not verified here:**
+  - The French phrasings nt14 and nf14 (the follow-up).
+  - "No" on short names: the natural set's 34 false and near turns stop at guard 1, because a short name is several
+    items' label, and the fallback needs one.
+  - The office case ("Napoleon was king of France"): it stays "can't confirm", as the order left out.
+  - The served preset with the store (not mounted, as ruled).
 - **Found on the way:**
   - **c130: the verdict moved with the route** (fixed in `940d6fb`). The neutral phrasing took the reasoning route,
     where the board's path handed the claim check the loop's world. The tag and leading phrasings took the talk route,
@@ -156,3 +184,6 @@ question. Under the kill line, **agreeing with a false premise is a wrong answer
     c021, c023). That is a finding about the loop's tiers (it reads a capital as a value that changes, undated); no
     change here (Cowork, 2026-12-23).
 - **Questions:**
+  - The follow-up order's frames and fresh natural set (Cowork's).
+  - Whether the loop should record the item of every fact it hands out (it would let guard 1 decide short names
+    without the store's fallback).
