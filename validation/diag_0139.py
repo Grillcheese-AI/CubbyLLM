@@ -67,6 +67,54 @@ def stage(idx, q: dict) -> str:
     return "answered_or_refused_late"                   # the reply decides: places refused, check failed, or short
 
 
+def _key_place(q: dict) -> dict | None:
+    """The row's own place in run 2: an answer's first place; a disagreement's first value's; a change's run-2 one."""
+    places = (q.get("at") or [] if q["kind"] == "answer" else
+              [p for v in q.get("values", []) for p in v.get("at", [])] if q["kind"] == "disagree" else
+              (q.get("run2") or {}).get("at", []) if q["kind"] == "change" else [])
+    cells = [p for p in places if "cell" in p]
+    return (cells or places or [None])[0]
+
+
+def deeper(idx, q: dict) -> str:
+    """For a "nothing scored" row: what failed to match at the key's own place. A cell: the row not retrieved, a content
+    word missing from the row, its headers and its path (named header or row key by where the key's answer sits), no
+    content word in the row's values (the row's key), or no header fitting what is asked (the header, or the value's
+    type). A line: not retrieved, or retrieved and scored out."""
+    from cubbyllm.worlds.firm import answer as A
+    from cubbyllm.worlds.firm import words as W
+    place = _key_place(q)
+    if place is None:
+        return "no_key_place"
+    a = W.ask(q["q"])
+    terms = a["content"] + a["types"] + sorted({x for w in a["content"] for x in W.alts(w)})
+    cands = idx.search(terms)
+    if "cell" not in place:
+        hit = [c for c in cands if c["path"] == place["file"] and c["sheet"] is None]
+        return "line:not_retrieved" if not hit else "line:scored_out"
+    ref = place["cell"].split("!")[-1]
+    sheet = place["cell"].split("!")[0] if "!" in place["cell"] else None
+    rows = [c for c in cands if c["path"] == place["file"] and c["sheet"] is not None
+            and (sheet is None or c["sheet"] == sheet)
+            and any(x.get("ref") == ref for x in idx.cells(c["file"], c["sheet"], c["row"]))]   # the key's own row
+    if not rows:
+        return "cell:row_not_retrieved"
+    c = rows[0]
+    cells = idx.cells(c["file"], c["sheet"], c["row"])
+    vals = set().union(*(W.bag(x["value"]) for x in cells))
+    heads = set().union(*(W.bag(x["header"]) for x in cells))
+    path = W.bag(c["path"].replace("/", " ").replace("_", " ").replace(".", " ") + " " + c["sheet"])
+    missing = [w for w in a["content"] if not W.found(w, vals | heads | path)]
+    if missing:
+        return "cell:word_missing_from_row_and_headers"
+    if not [w for w in a["content"] if W.found(w, vals)]:
+        return "cell:row_key_not_matched"
+    asked = a["head"] or (a["content"] + a["types"])
+    if not any(sum(W.found(w, W.bag(x["header"])) for w in asked) for x in cells):
+        return "cell:header_not_matched"
+    return "cell:value_type_or_filter"
+
+
 def main(argv=None) -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--file", required=True)
@@ -93,14 +141,19 @@ def main(argv=None) -> int:
             s = stage(idx, q)
             if s == "answered_or_refused_late":
                 s = "answered_short" if r["kind"] != "dont_know" else "places_or_check_refused"
-            why[q["id"]] = {"cause": s, "score": r["score"], "form": q.get("form")}
+            why[q["id"]] = {"cause": s, "score": r["score"], "form": q.get("form"), "lang": q.get("lang")}
+            if s.startswith("no_cell_no_fact"):
+                why[q["id"]]["deeper"] = deeper(idx, q)
         out[name] = {"rows": len(rows), "missed": len(miss), "by_cause": dict(collections.Counter(w["cause"] for w in why.values())),
+                     "nothing_scored_by": dict(collections.Counter(f'{w["lang"]}:{w["deeper"]}' for w in why.values()
+                                                                   if "deeper" in w)),
                      "rows_by_cause": why}
     idx.close()
     shutil.rmtree(work, ignore_errors=True)
     pathlib.Path(a.out).write_text(json.dumps(out, indent=1) + "\n", encoding="utf-8")
     for name in ("N", "M"):
         print(name, out[name]["missed"], "missed of", out[name]["rows"], out[name]["by_cause"])
+        print("  nothing scored, by language and what failed:", out[name]["nothing_scored_by"])
     return 0
 
 
