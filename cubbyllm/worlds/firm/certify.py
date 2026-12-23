@@ -1,0 +1,66 @@
+"""cubbyllm/worlds/firm/certify.py -- the VM decides what the typed binder proposed (order 0139 step 3).
+
+The binder (``binder.bind``) proposes a plan and its triple; this decides, in order (Cowork, 2026-12-23):
+1. **Disagreement:** when the files hold two values for the bound key and header, the outcome is ``disagree`` with
+   both values and both places, never an answer picked between them.
+2. **The VM certifies** the triple: its chain program (``programs.build_chain_program``) runs on the CubeLang VM, and
+   the value must come back at the one-hop threshold. Certified is not correct: the VM says the fact is held, not that
+   the plan fits the question.
+3. **The kind, on the VM's side:** the certified value's type must be the kind asked. With the binder's "no word left
+   over", this is what stands against a wrong bind, the one way left to a wrong answer.
+4. **The place is read again** (``check.holds``): the cell, or the fact's line, must still hold the value.
+Every outcome names its proposer ("the typed binder (rules)"). ``run_fn(source, fn) -> dict`` is the VM: the resident
+CubeLang session by default, a stand-in in tests.
+
+Wired: STANDALONE (order 0139 step 3, behind ``CB_FIRM_TYPED``).
+"""
+from __future__ import annotations
+
+from . import check
+from . import words as W
+
+__wiring__ = "STANDALONE"
+
+TAU_1HOP = 1.0                                           # exp_r11's one-hop threshold (ask_forms.TAU_VM[1])
+
+
+def _place_for_check(idx, cell: dict) -> dict | None:
+    """The cited place as ``check.holds`` reads it."""
+    place = cell["place"]
+    row = idx.db.execute("SELECT id FROM files WHERE path=? AND retired IS NULL", (place["file"],)).fetchone()
+    if not row:
+        return None
+    if "cell" in place:
+        sheet, ref = place["cell"].split("!", 1) if "!" in place["cell"] else ("", place["cell"])
+        return {"file": row[0], "path": place["file"], "kind": "cell", "sheet": sheet, "ref": ref, "value": cell["value"]}
+    unit = idx.db.execute("SELECT text FROM units WHERE id=?", (place.get("unit"),)).fetchone()
+    return {"file": row[0], "path": place["file"], "kind": "fact", "page": place.get("page"),
+            "text": unit[0] if unit else ""}
+
+
+def certify(idx, typed, bound: dict, run_fn) -> dict:
+    """The outcome of a binder's proposal: ``answer``, ``disagree`` or ``dont_know`` (with why), and its proposer."""
+    from cubbyllm.reasoning.planner import normalize
+    from cubbyllm.reasoning.programs import build_chain_program
+    out = {"proposer": bound.get("proposer"), "kind": "dont_know", "why": bound.get("why"), "places": []}
+    if not bound.get("bound"):
+        return out
+    t, cell, row = bound["triple"], bound["cell"], bound["row"]
+    vals = typed.values(row["key"], cell["header"])
+    if len({W.fold(v["value"]) for v in vals}) > 1:
+        return {**out, "kind": "disagree", "why": "the files disagree",
+                "values": [{"value": v["value"], "place": v["place"]} for v in vals],
+                "places": [v["place"] for v in vals]}
+    source, fns = build_chain_program([t], [t.rel])
+    got = run_fn(source, fns[0]) or {}
+    sim = got.get("similarity")
+    if sim is None or sim < TAU_1HOP or normalize(str(got.get("result") or "")) != normalize(t.obj):
+        return {**out, "why": "vm_not_certified", "similarity": sim}
+    want = bound.get("kind")
+    if want and cell["type"] not in want:
+        return {**out, "why": "kind_not_asked", "certified": True}
+    x = _place_for_check(idx, cell)
+    if x is None or not check.holds(idx, x):
+        return {**out, "why": "place_not_held", "certified": True}
+    return {**out, "kind": "answer", "why": None, "value": cell["value"], "type": cell["type"], "certified": True,
+            "similarity": sim, "places": [cell["place"]], "fact": f"{t.obj} is the {t.rel} of {t.subj}"}

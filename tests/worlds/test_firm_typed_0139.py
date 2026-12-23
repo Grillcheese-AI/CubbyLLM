@@ -23,7 +23,9 @@ def typed(tmp_path):
     store = tmp_path / "store.sqlite"
     nightly.run(root, store, lambda *_: None)
     idx = FirmIndex(store)
-    yield TypedFirm(idx)
+    t = TypedFirm(idx)
+    t._idx, t._root = idx, root
+    yield t
     idx.close()
 
 
@@ -51,3 +53,71 @@ def test_two_values_for_one_key_and_header_are_a_disagreement_never_a_pick(typed
     vals = typed.values("R-11", "Fee (CAD)")
     assert sorted(v["value"] for v in vals) == ["4200", "4500"] and typed.disagree("R-11", "Fee (CAD)")
     assert not typed.disagree("R-12", "Fee (CAD)")
+
+
+from cubbyllm.worlds.firm import binder  # noqa: E402
+
+
+def test_the_binder_binds_the_kind_the_thing_and_the_attribute(typed):
+    b = binder.bind(typed, "Who is the lead on project R-11?")
+    assert b["bound"] and (b["triple"].subj, b["triple"].rel, b["triple"].obj) == ("R-11", "lead", "Nora Lind")
+    assert b["proposer"] == "the typed binder (rules)" and b["plan"].n_hop == 1
+
+
+def test_an_alias_names_the_thing_and_the_kind_binds_an_unnamed_attribute(typed):
+    b = binder.bind(typed, "What is the status of the Mill road staking project?")
+    assert b["bound"] and b["triple"].obj == "Complete"
+
+
+@pytest.mark.parametrize("question, why", [
+    ("Who is the client on project R-11?", "type_of_named_header"),   # the Client column holds an id, not a "who"
+    ("Who painted the canal on project R-11?", "word_left_over"),     # "painted": a word left over
+    ("What is the fee for project R-99?", "no_thing"),
+    ("What is the fee for projects R-11 and R-12?", "two_things"),
+])
+def test_the_binder_refuses_rather_than_guess(typed, question, why):
+    assert binder.bind(typed, question)["why"] == why
+
+
+from cubbyllm.worlds.firm import certify as C  # noqa: E402
+
+
+def _vm_echo(source, fn):
+    """A stand-in VM that recovers what the chain program binds (the real one runs in kernels_check and the bench)."""
+    import re as _re
+    m = _re.findall(r'"([^"]+)"', source)
+    return {"result": m[0] if m else None, "similarity": 1.0}
+
+
+def test_certify_answers_only_what_the_vm_recovers_and_its_place_still_holds(typed):
+    b = binder.bind(typed, "Who is the lead on project R-12?")
+    out = C.certify(typed._idx, typed, b, _vm_echo)
+    assert (out["kind"], out["value"], out["places"][0]["cell"]) == ("answer", "Nora Lind", "D3")
+    assert out["proposer"] == "the typed binder (rules)" and out["certified"]
+    miss = C.certify(typed._idx, typed, b, lambda src, fn: {"result": "Someone Else", "similarity": 1.0})
+    assert (miss["kind"], miss["why"]) == ("dont_know", "vm_not_certified")
+
+
+def test_a_place_changed_since_the_nightly_run_is_not_said(typed):
+    b = binder.bind(typed, "Who is the lead on project R-12?")
+    reg = typed._root / "projects" / "register.csv"
+    reg.write_text(reg.read_text(encoding="utf-8").replace("Mill road staking", "Mill road staking (moved)"), encoding="utf-8")
+    out = C.certify(typed._idx, typed, b, _vm_echo)
+    assert (out["kind"], out["why"]) == ("dont_know", "place_not_held")
+
+
+def test_certify_on_the_real_cubelang_vm(typed):
+    from cubbyllm.bridges import cubelang_client as cc
+    try:
+        session = cc.CubelangSession()
+    except Exception as e:                               # noqa: BLE001 -- no VM here: the stand-in tests stand
+        pytest.skip(f"no CubeLang VM: {e!r}"[:120])
+    b = binder.bind(typed, "Who is the lead on project R-12?")
+    out = C.certify(typed._idx, typed, b, lambda src, fn: session.run(src, fn=fn))
+    assert out["kind"] == "answer" and out["value"] == "Nora Lind"
+
+
+def test_two_values_are_the_files_disagreeing_with_both_places(typed):
+    b = binder.bind(typed, "What is the fee for project R-11?")
+    out = C.certify(None, typed, b, _vm_echo)
+    assert out["kind"] == "disagree" and len(out["places"]) == 2 and out["proposer"] == "the typed binder (rules)"

@@ -99,7 +99,7 @@ class TypedFirm:
             self.facts.append({"file": f["path"], "label": f["subject"] or "", "value": value,
                                "type": type_of(f["subject"] or "", value, people, orgs),
                                "doc": W.bag(posixpath.splitext(f["path"])[0].replace("/", " ").replace("_", " ")),
-                               "place": {"file": f["path"], "page": f["page"]}})
+                               "place": {"file": f["path"], "page": f["page"], "unit": f["unit"]}})
         self.people, self.orgs = people, orgs
 
     def row_of(self, key: str) -> list[dict]:
