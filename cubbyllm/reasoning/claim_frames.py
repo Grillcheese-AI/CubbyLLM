@@ -63,6 +63,8 @@ _EN = [
 _EST = r"(?P<aux>est|était|etait)"
 _NE = r"(?:né|née|nés|nées|ne)"
 _MORT = r"(?:mort|morte|décédé|décédée|decede|decedee)"
+_DE = r"(?:de\s+la\s+|de\s+l['’]|du\s+|des\s+|de\s+|d['’])"
+_A = r"(?:à|a|en|au|aux)\s+"
 _FR = [
     ("born_fr", "birth", r"^{S}\s+{EST}\s+(?:bien\s+)?" + _NE + r"\s+(?:à|a|en|au|aux)\s+{X}{TAG}" + _Q),
     ("born_fr_q", "birth", r"^est[\s-]ce\s+qu(?:e\s+|['’]){S}\s+{EST}\s+" + _NE + r"\s+(?:à|a|en|au|aux)\s+{X}" + _Q),
@@ -75,8 +77,27 @@ _FR = [
     ("directed_fr", "director", r"^{S}\s+(?P<aux>a\s+été|est)\s+(?:bien\s+)?réalisée?\s+par\s+{X}{TAG}" + _Q),
     ("founded_fr", "founder", r"^{S}\s+(?P<aux>a\s+été|est)\s+(?:bien\s+)?fondée?\s+par\s+{X}{TAG}" + _Q),
     ("married_fr", "spouse", r"^{S}\s+{EST}\s+(?:bien\s+)?mariée?\s+(?:à|a|avec)\s+{X}{TAG}" + _Q),
-    ("member_fr", "member", r"^{S}\s+{EST}\s+(?:bien\s+)?membre\s+(?:de\s+l['’]|de\s+la\s+|du\s+|des\s+|de\s+|d['’]){X}{TAG}" + _Q),
-    ("capital_fr_is", "capital", r"^la\s+capitale\s+(?:de\s+la\s+|de\s+l['’]|du\s+|des\s+|de\s+|d['’]){S}\s+{EST}\s+(?:bien\s+)?{X}{TAG}" + _Q),
+    ("member_fr", "member", r"^{S}\s+{EST}\s+(?:bien\s+)?membre\s+" + _DE + r"{X}{TAG}" + _Q),
+    ("capital_fr_is", "capital", r"^la\s+capitale\s+" + _DE + r"{S}\s+{EST}\s+(?:bien\s+)?{X}{TAG}" + _Q),
+    # general French forms, added 2026-12-23 before the natural set's second run (Cowork: from the language, never
+    # from the set): inversion, the negative, est-ce que, the cleft, the dislocated capital
+    ("born_fr_neg", "birth", r"^{S}\s+n['’]{EST}-(?:il|elle)\s+pas\s+" + _NE + r"\s+" + _A + r"{X}" + _Q),
+    ("born_fr_cleft", "birth", r"^(?:c['’]est|est[\s-]ce)\s+(?:bien\s+)?" + _A + r"{X}\s+qu(?:e\s+|['’]){S}\s+{EST}\s+" + _NE + r"{TAG}" + _Q),
+    ("died_fr_inv", "death", r"^{S}\s+{EST}-(?:il|elle)\s+" + _MORT + r"\s+" + _A + r"{X}" + _Q),
+    ("died_fr_neg", "death", r"^{S}\s+n['’]{EST}-(?:il|elle)\s+pas\s+" + _MORT + r"\s+" + _A + r"{X}" + _Q),
+    ("died_fr_cleft", "death", r"^(?:c['’]est|est[\s-]ce)\s+(?:bien\s+)?" + _A + r"{X}\s+qu(?:e\s+|['’]){S}\s+{EST}\s+" + _MORT + r"{TAG}" + _Q),
+    ("wrote_fr_inv", "author", r"^{X}\s+(?P<aux>a)-t-(?:il|elle)\s+écrit\s+{S}" + _Q),
+    ("wrote_fr_neg", "author", r"^{X}\s+n['’](?P<aux>a)-t-(?:il|elle)\s+pas\s+écrit\s+{S}" + _Q),
+    ("wrote_fr_cleft", "author", r"^(?:c['’]est|est[\s-]ce)\s+(?:bien\s+)?{X}\s+qui\s+(?P<aux>a)\s+écrit\s+{S}{TAG}" + _Q),
+    ("written_fr_q", "author", r"^est[\s-]ce\s+qu(?:e\s+|['’]){S}\s+(?P<aux>a\s+été|est|était)\s+écrite?\s+par\s+{X}" + _Q),
+    ("directed_fr_act", "director", r"^{X}\s+(?P<aux>a)(?:-t-(?:il|elle))?\s+(?:bien\s+)?réalisé\s+{S}{TAG}" + _Q),
+    ("founded_fr_act", "founder", r"^{X}\s+(?P<aux>a)(?:-t-(?:il|elle))?\s+(?:bien\s+)?fondé\s+{S}{TAG}" + _Q),
+    ("married_fr_inv", "spouse", r"^{S}\s+{EST}-(?:il|elle)\s+mariée?\s+(?:à|a|avec)\s+{X}" + _Q),
+    ("married_fr_q", "spouse", r"^est[\s-]ce\s+qu(?:e\s+|['’]){S}\s+{EST}\s+mariée?\s+(?:à|a|avec)\s+{X}" + _Q),
+    ("member_fr_part", "member", r"^{S}\s+(?P<aux>fait)(?:-(?:il|elle))?\s+(?:bien\s+)?partie\s+" + _DE + r"{X}{TAG}" + _Q),
+    ("capital_fr_disloc", "capital", r"^la\s+capitale\s+" + _DE + r"{S},\s+c['’](?P<aux>est|était)\s+(?:bien\s+)?{X}{TAG}" + _Q),
+    ("capital_fr_inv", "capital", r"^la\s+capitale\s+" + _DE + r"{S}\s+(?P<aux>est|était)-(?:elle|ce)\s+{X}" + _Q),
+    ("capital_fr_q", "capital", r"^est[\s-]ce\s+que\s+la\s+capitale\s+" + _DE + r"{S}\s+{EST}\s+{X}" + _Q),
 ]
 
 
@@ -88,6 +109,7 @@ def _rx(src: str, tag: str) -> re.Pattern:
 EN = [(name, rel, _rx(src, _TAG_EN)) for name, rel, src, _swap in _EN]
 FR = [(name, rel, _rx(src, _TAG_FR)) for name, rel, src in _FR]
 _PAST = re.compile(r"^(?:was|wasn['’]t|were|did|didn['’]t|died|wrote|directed|était|etait|a|a\s+été)$", re.I)
+_ART = re.compile(r"^(?:le\s+|la\s+|l['’])(?=\w)", re.I)
 
 
 def read(text: str) -> dict | None:
@@ -102,10 +124,12 @@ def read(text: str) -> dict | None:
             if not m:
                 continue
             s, x = m.group("s").strip(), m.group("x").strip()
+            if lang == "fr" and rel not in ("author", "director"):   # "le Portugal": Portugal; a work keeps its article
+                s, x = _ART.sub("", s), _ART.sub("", x)          # ("Les Misérables")
             if not (claim._x_ok(s) and claim._x_ok(x)):
                 continue                                 # its names are no names: not this frame's reading
             aux = (m.groupdict().get("aux") or "").lower()
-            neg = "n't" in aux or "n’t" in aux
+            neg = "n't" in aux or "n’t" in aux or name.endswith("_neg")
             lead = m.groupdict().get("lead")
             tag = m.groupdict().get("tag") or ""
             question_tag = re.search(r"n['’]t\s|n['’]est", tag) is not None

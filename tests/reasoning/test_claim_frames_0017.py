@@ -69,3 +69,28 @@ def test_the_of_forms_still_read_as_before():
     c = claim.read("Is Paris the capital of France?")
     assert (c["x"], c["tail"], c.get("frame")) == ("Paris", "capital of France", None)
     assert claim.read("Napoleon was king of France, wasn't he?")["tail"] == "king of France"
+
+
+
+@pytest.mark.parametrize("phrasings, x, tail", [
+    (("Marie Curie n'est-elle pas née à Varsovie ?", "C'est à Varsovie que Marie Curie est née, non ?",
+      "Marie Curie est-elle née à Varsovie ?"), "Varsovie", "place of birth of Marie Curie"),
+    (("Victor Hugo est-il mort à Paris ?", "Victor Hugo n'est-il pas mort à Paris ?",
+      "C'est à Paris que Victor Hugo est mort, n'est-ce pas ?"), "Paris", "place of death of Victor Hugo"),
+    (("Victor Hugo a-t-il écrit Les Misérables ?", "C'est Victor Hugo qui a écrit Les Misérables, n'est-ce pas ?",
+      "Est-ce que Les Misérables a été écrit par Victor Hugo ?"), "Victor Hugo", "author of Les Misérables"),
+    (("La capitale du Pérou, c'est Lima ?", "La capitale du Pérou est-elle Lima ?", "Est-ce que la capitale du Pérou est Lima ?"),
+     "Lima", "capital of Pérou"),
+    (("Le Portugal fait partie de l'OTAN, non ?", "Le Portugal est membre de l'OTAN, n'est-ce pas ?",
+      "Le Portugal fait-il partie de l'OTAN ?"), "OTAN", "member of Portugal"),
+])
+def test_the_general_french_forms_read_the_same_claim(phrasings, x, tail):
+    got = [claim.read(t) for t in phrasings]
+    assert all(got), [t for t, g in zip(phrasings, got) if not g]
+    assert {(c["x"], c["tail"]) for c in got} == {(x, tail)}
+
+
+def test_a_french_negative_inversion_is_negated_and_a_pronoun_reads_nothing():
+    assert claim.read("Victor Hugo n'a-t-il pas écrit Les Misérables ?")["negated"] is True
+    assert claim.read("Est-ce qu'il est né à Paris ?") is None
+    assert claim.read("C'est à Paris qu'il est né, non ?") is None
