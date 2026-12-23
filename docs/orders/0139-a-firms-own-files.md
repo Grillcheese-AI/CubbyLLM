@@ -141,9 +141,13 @@ fresh set is read at 0 wrong. This round is approved within Nick's product visio
 - **When the hook is built** (`CB_FIRM_FILES`; not in this round): a firm-world answer sets `rec["world"]` to the firm
   world's name in `CB_CLIENT_WORLDS`, so order 0140's audit can say which world answered (Code A, 06:33, through
   Cowork).
-- **Code A's set exists** (sha256 `b2d1ad21...816a2`: 100 answerable, 60 absent, 19 disagreements, 21 changes; 170
-  English and 30 French; asked against run 2). A sends the format, the `form` field, N, M and the final sha256 to
-  Cowork; the numbers are written here before the read.
+- **Code A's set** (Cowork, 2026-12-23 04:35; written here before the read): 200 rows (100 answerable, 60 absent, 19
+  disagreements, 21 changes; 170 English and 30 French; asked against run 2), sha256
+  `8b1dfb76064ea24d5d97ba8e2e48a02ee7f9f7a4b25012768c8f1cf09ad2fd16`.
+  - **N = 42**: the answered line is **at least 28 of the 42** right (65%, rounded up).
+  - **M = 36**: **at least 26 of the 36** right (70%, rounded up), and none of the 40 wrong.
+  - **"I don't know":** at least 57 of the 60. **The kill: one wrong.**
+  - Beside it, the product's bar: 34 of 42 (80%) and all 36.
 - **Unchanged from round 1:** incremental runs, nothing leaves (sockets blocked), and the firm's folder is never
   written.
 - **Kill:** any wrong answer. The world then stays off for everyone.
