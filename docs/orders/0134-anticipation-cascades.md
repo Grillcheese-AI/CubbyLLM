@@ -398,6 +398,26 @@ era, a place with its own data"; "each era is having its meteo, climate, geopoli
   - Two windows, fixed now: **short (lags 0-2)** and **long (lags 3-10)**. One window per lag would multiply the
     pairs elevenfold for little gain. The physics of eruption and cold (0-3 years) falls in the short window, so
     no pair kind gets its own range.
+- **Era to era** (Nick, 2026-12-23: "an era events can also influence another era"). Some ripples take longer
+  than 10 years: a plague's labour shortage, a war's debt, a climate shift. So a third window works on era worlds,
+  at their own time step:
+  - **Era series:** for each place and era, each kind's era rate (events per year in that era) or its era mean,
+    stored once with the era's span.
+  - **The question:** does A's rate in era e, at place p, improve the forecast of B's rate in era e+1 (and e+2)
+    beyond B's own rate in era e and the region's mean? Eras are 1h's five plus 1-899; the long series give finer
+    centuries where both series allow.
+  - **Learn early, score late:** transitions into eras before 1600 are learned from, and those into 1600-1799 and
+    later are scored, together with the held-out regions.
+  - **The danger:** persistence results across eras are known to be inflated by spatial correlation. Kelly (2019),
+    "The Standard Errors of Persistence", found that many such results match what spatial noise gives. So this
+    window gets a fourth control: **spatial noise**. A is replaced by a random field with the same spatial
+    correlation across places (100 draws, seed 0), and if 5 or more pass, the link is "not shown beyond spatial
+    noise".
+  - **Counted with the rest:** 156 ordered pairs times 2 era lags adds 312 tests, for 624 in all, under the same
+    BH q = 0.1. Few places times few transitions makes n small, so at least 20 scored place-transitions with the
+    event are needed.
+  - **The words:** a passing era link is a lead link between eras ("places where A was frequent in one era saw more
+    B in the next, on eras it never learned from"), never a cause.
 - **Learn early, score late.**
   - A pair is learned on its shared years before 1800 if both series begin before 1700. Otherwise it is learned on
     the first 60% of its shared years. Each pair's cut is written in the run's manifest before any value is read.
@@ -638,6 +658,8 @@ The count never changes whether a link acts: the record decides that.
     - the 2.5th percentile of the block bootstrap over regions is above 0;
     - its sign is the same as when it was learned;
     - fewer than 5 of 100 shuffled draws pass.
+    - for an era link: also fewer than 5 of 100 spatial-noise draws pass, with at least 20 scored
+      place-transitions.
   - **Kill:** if no link passes, 1i reports that the past's ripples are not shown at these sources and step sizes.
     If the eruption chain fails while other links pass, the passing links are lead links only: none is read
     closer to a cause.
