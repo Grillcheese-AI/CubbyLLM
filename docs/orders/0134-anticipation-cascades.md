@@ -541,6 +541,41 @@ The count never changes whether a link acts: the record decides that.
 
 ## Report
 <!-- the taker fills this in, one block a step, then sets status: review -->
+**Step 1h, beside: epidemics placed through the place table, read once (Code C, 2026-12-23; never a line).**
+Log: `validation/logs/epidemics_lexicon_0134_1h_2026-12-23.json`. Reader: `validation/epidemics_lexicon_0134.py`
+(`cbc859a`), committed before the read. Cowork approved both tables (06:01). Chrystal's seven chapters that had no
+row (17, 20, 24, 27, 35, 50, 54) now have one each; all seven are dropped, with the reason given.
+- **The books:** 983 of 6,805 dated mentions are placed (14.4%, against 1.8% by region names alone). Another 140
+  name two regions and are left unplaced.
+  - Hits per name: England 329, France 159, Italy 77, Germany 49, Scotland 46, Britain 38, Egypt 37, Iceland 33.
+  - **England alone carries a third of the placed mentions**, so Western Europe dominates this read.
+- **Nick's events file:**
+  - 2,153 records hold a word from the list.
+  - Dropped: 411 have no year in 900-1999; 161 have a year not written in their text; 402 were already counted in
+    the books.
+  - 1,179 are kept, and 286 of them are placed. The names with the most hits are England 100, France 60, Britain 45
+    and Mississippi 29. "Mississippi" maps to the Mississippi Basin, but it can be the river or the US state.
+- **Chrystal's table:** 14 kept rows, 64 region-years.
+- **Matched periods, beside** (union of the three; onset rate, shocked/calm, with the shocked polity-years):
+
+  | era | shocked n | shocked | calm |
+  |---|---|---|---|
+  | 900-1399 | 152 | 0.013 | 0.021 |
+  | 1400-1599 | 169 | 0.107 | 0.069 |
+  | 1600-1799 | 195 | 0.164 | 0.063 |
+  | 1800-1899 | 98 | 0.010 | 0.055 |
+  | 1900-1999 | 7 | 0.429 | 0.152 |
+
+  The rate is higher after an epidemic year in 1400-1799 and lower in 900-1399 and the 1800s. With 7 shocked
+  polity-years, 1900-1999 is noise. This is the same mixed picture as the war gap: not evidence for a link, and it
+  carries no line.
+
+**Step 1h: the cold held-out set, 1-899 CE, counted before any read (Code C, 2026-12-23).** The effect table has 30
+onsets in 1-899: 8 present, 12 absent, 10 unknown. Only 7 of them fall in regions and years with a PAGES 2k series,
+all in Europe and across 6 polities: **1 present, 4 absent, 2 unknown.** One crisis cannot support a line, so the cold
+held-out read would have nothing to score. **The ratio forecast stays an open hypothesis for cold as for war,**
+unless 1i's eruption series (eVolv2k from 500 BCE) and more effect kinds give the early years more to score.
+
 **Step 1h, beside: two hand-made tables for Cowork's check, committed before any read (Code C, 2026-12-23).**
 - `data/cascades/epidemics_chrystal_1h.csv`: Chrystal (2021)'s chapters dated 900-1999, 44 rows. Each row has
   its years, the place in its title and a Seshat region with its basis. **14 are kept** (East Coast 7; Western Europe 3; Southern Europe 1; Mexico 1; Northern Europe 1; Central Europe 1). 30 are dropped: a pandemic,
