@@ -22,8 +22,12 @@ from . import words as W
 
 __wiring__ = "STANDALONE"
 
-UNITS = ((r"per\s+hour|/\s*h\b|de l'heure|par heure|hourly", "hour"), (r"per\s+day|par jour|daily", "day"),
-         (r"per\s+cent|%|pour\s+cent", "percent"))
+UNITS = ((r"per\s+hour|/\s*h\b|de l'heure|par heure|\bhourly\b|\bhoraire\b|\ban hour\b|\bune heure\b|\bl'heure\b",
+          "hour"),
+         (r"per\s+day|par jour|\bdaily\b|\bjournalier\b|\ba day\b|\bun jour\b", "day"),
+         (r"per\s+cent|%|pour\s+cent|\bpercentage\b|\bpourcentage\b", "percent"))
+UNIT_WORDS = {"hourly", "hour", "hours", "heure", "horaire", "daily", "day", "jour", "journalier", "percent",
+              "percentage", "pourcentage", "cent"}
 MONEY = re.compile(r"[$€]|\bcad\b", re.I)
 
 

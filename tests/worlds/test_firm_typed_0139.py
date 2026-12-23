@@ -235,3 +235,34 @@ def test_another_unit_or_the_same_amount_is_no_disagreement(tmp_path, question):
     idx, t = _rates_firm(tmp_path)
     assert C.certify(idx, t, binder.bind(t, question), _vm_echo)["kind"] == "answer"
     idx.close()
+
+
+def _card_firm(tmp_path):
+    root = tmp_path / "Firm"
+    (root / "finance").mkdir(parents=True)
+    (root / "finance" / "rate_card.csv").write_text(
+        "Service,Unit,Rate (CAD)\nBoundary survey, urban lot,fixed fee,1395\nTopographic survey, up to 1 ha,fixed fee,2350\n"
+        "Surveyor,per hour,120\nSenior surveyor,per hour,150\n".replace("Boundary survey, urban lot", '"Boundary survey, urban lot"')
+        .replace("Topographic survey, up to 1 ha", '"Topographic survey, up to 1 ha"'), encoding="utf-8")
+    store = tmp_path / "s.sqlite"
+    nightly.run(root, store, lambda *_: None)
+    idx = FirmIndex(store)
+    return idx, TypedFirm(idx)
+
+
+def test_a_row_named_by_its_words_in_another_order(tmp_path):
+    idx, t = _card_firm(tmp_path)
+    assert binder.bind(t, "What is the rate for a boundary survey of an urban lot?")["triple"].obj == "1395"
+    assert binder.bind(t, "What is the hourly rate for a senior surveyor?")["triple"].obj == "150"   # the longest name
+    idx.close()
+
+
+@pytest.mark.parametrize("question", ["What is the hourly rate for a junior surveyor?",          # a qualifier it lacks
+                                      "What is the rate for a topographic survey of up to 5 ha?",  # another number
+                                      "What is the rate for a boundary survey of an urban lot at a second site?",
+                                      "What is the rate for a hydrographic survey?",               # a service not listed
+                                      "What is the daily rate for a senior surveyor?"])            # another unit
+def test_near_misses_of_a_row_named_by_its_words_refuse(tmp_path, question):
+    idx, t = _card_firm(tmp_path)
+    assert not binder.bind(t, question)["bound"]
+    idx.close()

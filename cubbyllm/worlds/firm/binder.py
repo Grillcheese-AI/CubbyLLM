@@ -48,7 +48,8 @@ FITTED = ("the row whose key is the mention, over rows that mention it", "never 
           "a yes or no asks the row's status (r2-024)",
           "a join: the named id followed to its one row, its name the answer (r3-076)",
           "the kind's own words are never left over; a yes or no names its value (r2-015, r2-024)",
-          "a document fact of the same thing, kind and unit is a second value (across.py; Cowork 16:19)")
+          "a document fact of the same thing, kind and unit is a second value (across.py; Cowork 16:19)",
+          "a row named by its words: every word and number of its name, the longest name, none left over (Cowork 16:26)")
 
 
 def _own_names(r: dict) -> set[str]:
@@ -56,6 +57,31 @@ def _own_names(r: dict) -> set[str]:
     first = r["cells"][0]["value"] if r["cells"] else r["key"]
     from .typed import _aliases
     return _aliases(first) | {W.fold(r["key"])}
+
+
+_NUM = __import__("re").compile(r"\d+(?:[.,]\d+)?")
+
+
+def _numbers(text: str) -> set[str]:
+    return {n.replace(",", ".") for n in _NUM.findall(text or "")}
+
+
+def _name_words(name: str) -> set[str]:
+    return {w for w in W.bag(name) if not any(ch.isdigit() for ch in w) and len(w) >= 2} - W.STOP
+
+
+def _by_words(typed, question: str) -> list[dict]:
+    """Fitted rule 15 (Cowork 16:26): rows whose name's every content word (through the glossary) and every number is
+    in the question; the longest fully named name wins; one name left, or none. The leftover rule still applies."""
+    qb, qn = W.bag(question), _numbers(question)
+    hits = []
+    for r in typed.rows:
+        words = _name_words(r["key"])
+        if len(words) >= 2 and all(W.found(w, qb) for w in words) and _numbers(r["key"]) <= qn:
+            hits.append((r, words))
+    longest = [(r, w) for r, w in hits if not any(w < w2 for _r2, w2 in hits)]
+    names = {W.fold(r["key"]) for r, _w in longest}
+    return [r for r, _w in longest] if len(names) == 1 else []
 
 
 def _by_alias(typed, f: str) -> list[dict]:
@@ -86,9 +112,17 @@ def bind(typed, question: str) -> dict:
     asked = W.ask(question)
     content = set(asked["content"]) | set(asked["types"])  # "paid" in "when was it paid": a column word
     own = [r for r in typed.rows if r["key"] and _named(f, W.fold(r["key"]))]
+    keys = {W.fold(r["key"]) for r in own}               # a key inside a longer key named is no mention ("Surveyor")
+    own = [r for r in own if not any(k != W.fold(r["key"]) and _named(k, W.fold(r["key"])) for k in keys)]
     if len({(r["file"], r["key"]) for r in own}) > 1 and len({W.fold(r["key"]) for r in own}) > 1:
         return {"bound": False, "why": "two_things"}
     rows = own or _by_alias(typed, f)
+    by_words = False
+    if not rows:
+        rows = _by_words(typed, question)
+        by_words = bool(rows)
+        if rows and _numbers(question) - set().union(*(_numbers(r["key"]) for r in rows)):
+            return {"bound": False, "why": "number_left_over"}
     if not rows:
         return bind_fact(typed, question, f, want, content)
     if len({W.fold(r["key"]) for r in rows}) > 1:
@@ -106,10 +140,12 @@ def bind(typed, question: str) -> dict:
         rows = keep
     named = {w for r in rows for a in ({W.fold(r["key"])} | r["aliases"]) if _named(f, a) for w in W.bag(a)}
     named |= {w for r in rows for w in W.bag(r["key"])}  # the thing's own name ("level" in "the level L-1")
-    named |= {w for r in rows for w in W.bag(r["cells"][0]["header"] if r["cells"] else "")}   # the thing's own table:
-    named |= {w for r in rows for w in W.bag(r["file"].replace("/", " ").replace("_", " ").rsplit(".", 1)[0])}  # "project"
-    named_words = {w for w in content if W.found(w, named)}   # through the glossary too ("facture", "projet")
-    free = content - named_words
+    table = {w for r in rows for w in W.bag(r["cells"][0]["header"] if r["cells"] else "")}   # the thing's own table:
+    table |= {w for r in rows for w in W.bag(r["file"].replace("/", " ").replace("_", " ").rsplit(".", 1)[0])}  # "project"
+    thing_words = {w for w in content if W.found(w, named)}    # through the glossary too ("facture", "projet")
+    table_words = {w for w in content if W.found(w, table)}    # used, but still free to name a column ("rate card")
+    named_words = thing_words | table_words
+    free = content - thing_words
     cands = [(r, c) for r in rows for c in r["cells"][1:] if any(W.found(w, W.bag(c["header"])) for w in free)]
     if want == YESNO:                                    # a yes or no: the one cell whose value it names, if one
         said = [(r, c) for r in rows for c in r["cells"][1:] if any(W.found(w, W.bag(c["value"])) for w in free)]
@@ -136,6 +172,12 @@ def bind(typed, question: str) -> dict:
     if want == YESNO:                                    # a yes or no names the value it asks about ("complete")
         used |= {w for w in content if W.found(w, W.bag(cell["value"]))}
     used |= _source_words(typed, content)
+    if cell["type"] == "amount":                         # the question's unit agrees with the row's, or it refuses
+        from . import across
+        q_unit = across.unit_of(question)
+        if q_unit != "fixed" and q_unit != across._row_unit(row, cell):
+            return {"bound": False, "why": "unit_differs"}
+        used |= {w for w in content if W.fold(w) in across.UNIT_WORDS}
     left = [w for w in content - used if w not in FRAMING and not _kind_word(w, want)]
     if left:
         return {"bound": False, "why": "word_left_over", "left": sorted(left)}
