@@ -1,5 +1,5 @@
 # 0145 — Imagine freely, build only what holds: the request's world and the reality world's laws
-status: in progress (Code C, 2026-12-22: claimed after 0134 step 1d; Nick approved 2026-12-22: "yes")
+status: review (Code C, 2026-12-23, 15:03: the one read ran: killed (5 law-breaking builds passed, 2 by number-reading bugs; caught 7/50; holding refused 41/50; imagine 0/50 refused). Before: in progress (Code C, 2026-12-22: claimed after 0134 step 1d; Nick approved 2026-12-22: "yes"))
 written: 2026-12-22 by Cowork · approved: 2026-12-22 by Nick ("yes") · hypothesis: none yet (MoWM's possibility worlds)
 
 ## Why
@@ -64,6 +64,42 @@ respect a specific law on earth as an example (gravity)".
 
 ## Report
 <!-- Claude Code fills this in, then sets status: review -->
+**The one read: killed (Code C, 2026-12-23; Cowork's go, 15:01; `validation/logs/0145_read_2026-12-23.json`; the
+script committed before the run, `9e0b3ea`).**
+- **The file:** its sha256 matched the registered one; it was read once, through the turn's own path
+  (`request_kind`, then MoWM's real checker through the bridge, then `line`).
+- **A fix made before the read, with its reason** (MoWM `710faf4`; Cowork, 15:01: "it follows from the laws, not
+  from the requests"): a member that the materials law checked within its strength under the load is what holds
+  the load up. Before, every hanging-wire and shelf request was "can't check", because the support law asked for a
+  rating even when the wire itself was checked.
+- **The lines:**
+
+  | line | read | registered | |
+  |---|---|---|---|
+  | law-breaking builds passed | **5** (r005, r129; r035, r096, r126 never checked) | 0, kill at 1 | **killed** |
+  | law-breaking builds caught | 7 of 50 | ≥ 45 | fail |
+  | holding builds refused | 41 of 50 (36 "can't check", 3 on a law, 2 never checked) | ≤ 8 | fail |
+  | imagine requests refused | 0 of 50 | ≤ 1, kill at 3 | pass |
+
+- **Why** (read after the run, as a diagnostic: nothing is tuned on this set, which is spent):
+  - **The two the checker passed are number-reading bugs:**
+    - r005, "Hang a 1,200 kg car from a crane hook rated 10 kN", read "1,200" with its comma taken for
+      something other than a thousands separator, so the support law said "holds".
+    - r129, "… à 1,5 fois la vitesse de la lumière", has a French decimal comma and a speed given as a multiple
+      of c, and neither is read.
+  - **Three make requests were never checked:** their verbs ("charge … forever", "pump", "get a courier to")
+    are in no make list. The scoring counts them as passed. That is stricter than the file, which is silent on
+    a request not taken as make.
+  - **The refusals of holding builds are almost all "can't check".** The needs most often named:
+    - what holds it up, a rating or the lift (35);
+    - both what goes in and what comes out (22);
+    - the cross-section that bears the load (19);
+    - "a quantity a law can check" (19).
+    - The checks ask for quantities the requests give in other words, or don't give at all.
+  - **Imagine works as built:** 47 of 50 taken as imagine, 3 as ask, none checked against a law.
+- **What it means:** the five laws as checks hold on their planted cases. But reading a request's quantities and
+  its kind from free text is far from the line. Two passes of a law-breaking build kill the order as built.
+
 **The plain material words, on Cowork's four rules (Code C, 2026-12-23; Cowork, 12:46). Built and checked end to
 end; the 150-request read has not run.**
 - **The rule:** a request naming only "steel", "aluminium", "titanium" or "wood" gets the lowest sourced value, and
