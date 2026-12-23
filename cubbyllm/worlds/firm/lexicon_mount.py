@@ -47,8 +47,8 @@ def _wordnet() -> tuple[dict[str, frozenset[str]], dict[str, frozenset[str]]]:
     from cubbyllm.local_paths import data_dir
     syn = {"en": defaultdict(list), "fr": defaultdict(list)}
     path = data_dir("lexicon_en_fr.jsonl")
-    if not path.exists():
-        return {}, {}
+    if not path.exists():                                # the flag on and no lexicon: say so, never read without it
+        raise FileNotFoundError(f"{FLAG}=1 but the lexicon is not at {path} (set CUBBY_DATA)")
     with open(path, encoding="utf-8") as fh:
         for line in fh:
             s = json.loads(line)
@@ -80,7 +80,7 @@ def _properties() -> dict[str, frozenset[str]]:
     from cubbyllm.local_paths import data_dir
     path = data_dir("wikidata_properties_en_fr.json")
     if not path.exists():
-        return {}
+        raise FileNotFoundError(f"{FLAG}=1 but the property table is not at {path} (set CUBBY_DATA)")
     props = json.loads(path.read_text(encoding="utf-8"))["properties"]
     hits: dict[str, list[set[str]]] = defaultdict(list)
     for p in props.values():
