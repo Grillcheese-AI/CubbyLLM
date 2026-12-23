@@ -1,0 +1,278 @@
+=== procedures/sante_securite_chantier.docx ===
+Paysages Laforêt inc.
+Procédure de santé et sécurité sur les chantiers (SS-01), révision 5, approuvée par Hugo Laforêt le 7 janvier 2025.
+
+1. Objet
+La présente procédure fixe les règles minimales de sécurité pour tous les travaux exécutés par le personnel de Paysages Laforêt et par ses sous-traitants.
+
+2. Équipement de protection
+Chaque personne sur un chantier porte des bottes de sécurité et un dossard à haute visibilité. Les lunettes et les protecteurs auditifs sont obligatoires pour l'utilisation de la déchiqueteuse, des tracteurs à gazon et des souffleuses. Le casque est obligatoire pour tout travail d'abattage ou d'élagage.
+
+3. Chaleur
+Lorsque l'indice humidex dépasse 40, les équipes prennent une pause de quinze minutes à l'ombre toutes les heures. L'eau est fournie par l'entreprise.
+---page---
+4. Travail seul
+Le travail seul est limité à trois heures par jour. Il est interdit avec la déchiqueteuse, pour l'abattage et pour tout travail en hauteur de plus de trois mètres.
+
+5. Circulation
+Tout travail à moins de deux mètres d'une voie de circulation exige des cônes, un panneau de travaux et une personne formée en signalisation de chantier.
+
+6. Véhicules
+Chaque véhicule contient une trousse de premiers soins, un extincteur et une trousse de déversement. La ronde de sécurité est notée dans le carnet du véhicule avant chaque départ.
+
+7. Accidents
+Tout accident ou passé proche est déclaré à Josée Pelletier sur le formulaire SS-4 dans les 24 heures.
+
+=== procedures/facturation_et_recouvrement.pdf ===
+Procédure de facturation et de recouvrement (FN-02)
+Responsable : Réjean Côté, comptable. Dernière révision le 14 février 2025.
+
+Les factures sont préparées par le responsable du contrat et vérifiées par la comptabilité avant leur envoi. Toute facture de plus de 10 000 $ doit être approuvée par le président avant son envoi.
+
+Les factures adressées à la Ville de Pointe-Grise doivent indiquer le numéro du bon de commande sur la première ligne.
+
+Nos conditions de paiement sont de 30 jours nets à compter de la date de la facture.
+---page---
+Recouvrement
+
+Un premier rappel est envoyé par courriel 10 jours après l'échéance. Un deuxième rappel, par lettre, suit 30 jours après l'échéance.
+
+La comptabilité peut facturer des intérêts de 2 pour cent par mois sur les soldes en souffrance.
+
+Les comptes en souffrance depuis plus de 90 jours sont soumis à la directrice des opérations, qui décide si les travaux sont suspendus.
+
+Les radiations de plus de 300 $ exigent l'approbation du président.
+---page---
+Notes de crédit
+
+Une note de crédit n'est émise que pour une facture existante et elle est approuvée par le responsable du contrat et par la comptabilité. Les notes de crédit sont numérotées NC-AA-NNN.
+
+=== procedures/accueil_nouvel_employe.md ===
+# Accueil d'un nouvel employé
+
+## Premier jour
+- Josée Pelletier remet la clé de l'entrepôt, le dossard et la carte d'essence.
+- Marcel Dubé présente l'atelier et les règles d'utilisation de l'équipement.
+- Lire la procédure de santé et sécurité (SS-01) et signer l'accusé de lecture.
+
+## Première semaine
+- Accompagner un chef d'équipe pendant au moins trois journées de chantier.
+- Suivre la formation en ligne sur le SIMDUT.
+
+## Premier mois
+- Rencontrer son parrain ou sa marraine tous les vendredis matin.
+- La période d'essai dure trois mois ; l'évaluation est faite par la directrice des opérations.
+
+=== procedures/entretien_equipement.docx ===
+Procédure d'entretien de l'équipement (EQ-03)
+
+Les lames des tracteurs à gazon sont affûtées toutes les 25 heures d'utilisation. L'huile des moteurs est changée toutes les 100 heures.
+
+Chaque appareil est nettoyé à la fin de la journée et rangé dans l'entrepôt. Toute défectuosité est signalée le jour même à Marcel Dubé, qui tient l'inventaire de l'équipement.
+
+Un appareil défectueux porte une étiquette rouge et ne sort pas de l'atelier.
+
+Les souffleuses sont inspectées avant le 15 octobre de chaque année. La déchiqueteuse ne peut être utilisée que par le personnel qui a suivi la formation du fabricant.
+
+=== procedures/controle_des_cles.txt ===
+CONTRÔLE DES CLÉS
+
+Chaque clé de client porte un numéro et est inscrite dans le registre des clés tenu par Josée Pelletier.
+
+Les clés des clients sont rangées dans l'armoire verrouillée du bureau et ne restent jamais dans un véhicule pendant la nuit.
+
+Les passe-partout de l'entrepôt sont détenus seulement par Hugo Laforêt et Marcel Dubé.
+
+La perte d'une clé de client est signalée au client le jour même, et la serrure est remplacée à nos frais dans les 72 heures.
+
+=== procedures/tempete_de_neige.pdf ===
+Procédure en cas de tempête de neige (DN-01)
+
+Le déneigement commence dès que l'accumulation atteint 5 centimètres. Les stationnements commerciaux sont dégagés avant 7 h, les entrées résidentielles avant 8 h.
+
+Le chef de la tournée de nuit est Dany Lévesque. Il surveille les prévisions et appelle les chauffeurs au moins deux heures avant le départ.
+
+La ligne d'urgence du déneigement est le 555-0190.
+---page---
+Lors d'une tempête de plus de 30 centimètres, un deuxième passage est fait dans les douze heures.
+
+Le sel est épandu lorsque la température est au-dessus de moins 15 degrés Celsius ; en dessous, on utilise un abrasif.
+
+Après chaque sortie, le chauffeur inscrit dans le journal de déneigement l'heure de départ, l'heure de retour et la quantité de sel utilisée.
+
+=== procedures/accueil_nouveau_client.md ===
+# Accueil d'un nouveau client
+
+- Chaque nouveau client reçoit un numéro de client (K-2NN) attribué par Josée Pelletier avant le début des travaux.
+- Une visite des lieux est faite par le responsable avant toute soumission de plus de 5 000 $.
+- Les nouveaux clients versent un acompte de 30 pour cent sur les contrats d'aménagement de plus de 8 000 $.
+- Le contrat est signé avant la livraison des matériaux.
+- Une soumission est valide pendant 45 jours.
+
+=== procedures/controle_qualite.docx ===
+Procédure de contrôle de la qualité (QA-02)
+
+Chaque aménagement est inspecté avec le client à la fin des travaux. Le responsable remplit la liste de vérification QA-6 et la fait signer par le client.
+
+Les végétaux plantés par nos équipes sont garantis un an, pourvu que le client suive le guide d'arrosage. Le pavé uni est garanti trois ans contre l'affaissement.
+
+Amélie Girard est la responsable de la qualité. Elle visite quatre chantiers terminés chaque mois.
+
+=== procedures/remboursement_depenses.pdf ===
+Remboursement des dépenses (FN-05)
+
+Les demandes sont présentées sur le formulaire de dépenses dans les 30 jours, avec un reçu pour tout achat de plus de 15 $.
+
+L'utilisation d'un véhicule personnel est remboursée à 0,62 $ le kilomètre.
+---page---
+Tout achat de plus de 200 $ doit être approuvé à l'avance par la directrice des opérations.
+
+Les repas sont remboursés seulement pour un quart de travail de plus de dix heures, jusqu'à 20 $ par repas. L'alcool n'est jamais remboursé.
+
+=== procedures/conservation_documents.txt ===
+CONSERVATION DES DOCUMENTS
+
+Les dossiers de contrats (soumissions, plans, correspondance) sont conservés pendant 7 ans après la fin du contrat. Les registres comptables sont conservés pendant 6 ans après la fin de l'exercice. Notre exercice se termine le 31 décembre.
+
+Les documents papier à détruire sont ramassés par Déchiquetage Rive-Sud le premier mardi de chaque mois.
+
+Les dossiers numériques sont archivés sur le serveur lorsque le contrat se termine. Réjean Côté lance l'archivage le dernier vendredi de chaque mois.
+
+=== procedures/informatique.md ===
+# Informatique et mots de passe
+
+- Les mots de passe comptent au moins 12 caractères et sont changés tous les 90 jours.
+- L'authentification à deux facteurs est exigée pour le courriel et pour le logiciel de facturation.
+- Le Wi-Fi des invités est séparé du réseau du bureau.
+- La perte d'un téléphone ou d'une tablette est signalée à Josée Pelletier dans l'heure.
+- Les sauvegardes du serveur sont faites chaque nuit à 2 h et conservées pendant 45 jours.
+
+=== politiques/politique_vehicules_fr.pdf ===
+Politique d'utilisation des véhicules
+
+Seuls les employés autorisés par écrit conduisent les véhicules de l'entreprise. Le conducteur doit détenir un permis valide depuis au moins deux ans.
+
+Les véhicules ne servent pas à des fins personnelles. Il est interdit de fumer dans les véhicules.
+---page---
+Les contraventions sont à la charge du conducteur. Tout accident est déclaré à la directrice des opérations dans l'heure.
+
+Le plein est fait chez Pétroles Marceau avec la carte d'essence. Une remorque chargée ne dépasse jamais 90 km/h.
+
+=== politiques/vehicle_use_policy_en.docx ===
+Vehicle Use Policy
+
+Only employees authorized in writing drive company vehicles. The driver must have held a valid licence for at least two years.
+
+Vehicles are not used for personal purposes. Smoking is not allowed in the vehicles.
+---page---
+Traffic tickets are paid by the driver. Any accident is reported to the operations director within the hour.
+
+Vehicles are refuelled at Pétroles Marceau with the fuel card. A loaded trailer never goes faster than 90 km/h.
+
+=== politiques/vacances_et_conges.md ===
+# Vacances et congés
+
+- Les employés à temps plein ont droit à 10 jours de vacances payées par année, puis à 15 jours après trois ans de service.
+- Les demandes de vacances sont remises à Josée Pelletier au moins quatre semaines à l'avance. Aucune vacance n'est accordée entre le 1er mai et le 15 juin.
+- Jusqu'à trois jours non utilisés peuvent être reportés ; ils doivent être pris avant le 30 avril.
+- Le bureau est fermé entre Noël et le jour de l'An.
+
+=== politiques/pesticides_et_environnement.docx ===
+Politique sur les pesticides et l'environnement
+
+Les pesticides ne sont appliqués que par une personne titulaire du certificat d'application, et seulement lorsque le vent est inférieur à 15 km/h.
+
+Le client est avisé au moins 48 heures avant toute application. Une affiche est posée sur le terrain et y reste 72 heures.
+
+Les résidus verts sont compostés à la Ferme Lavallée et fils. Aucun produit n'est appliqué à moins de 10 mètres d'un cours d'eau.
+
+=== politiques/code_de_conduite.pdf ===
+Code de conduite
+
+Le personnel de Paysages Laforêt agit avec honnêteté, respecte la propriété des clients et traite chacun avec courtoisie.
+
+Cadeaux : le personnel peut accepter des cadeaux de clients ou de fournisseurs d'une valeur maximale de 50 $. Au-delà, le cadeau est refusé ou déclaré au président.
+---page---
+Les conflits d'intérêts sont déclarés par écrit à la directrice des opérations dès qu'ils surviennent.
+
+Un manquement au présent code peut entraîner des mesures disciplinaires pouvant aller jusqu'au congédiement.
+
+=== politiques/confidentialite.txt ===
+POLITIQUE DE CONFIDENTIALITÉ
+
+Paysages Laforêt ne recueille que les renseignements personnels nécessaires à l'exécution de ses contrats.
+
+Un client peut demander à voir les renseignements que nous détenons à son sujet ; la demande reçoit une réponse dans les 30 jours.
+
+La responsable de la protection des renseignements personnels est Karine Laforêt.
+
+Les soumissions qui ne mènent pas à un contrat sont détruites après deux ans.
+
+=== politiques/teletravail.md ===
+# Télétravail
+
+- Le personnel de bureau peut travailler de la maison jusqu'à un jour par semaine, de novembre à mars seulement.
+- Les heures de présence obligatoire sont de 9 h à 15 h.
+- L'accès au logiciel de facturation se fait par le réseau privé virtuel.
+
+=== finances/liste_de_prix_2025.pdf ===
+Paysages Laforêt - Liste de prix 2025
+
+Prix avant taxes :
+Tonte de pelouse, terrain résidentiel : 45 $ par visite
+Tonte de pelouse, terrain commercial (jusqu'à 1 ha) : 160 $ par visite
+Taille de haie de cèdres : 6 $ par mètre linéaire
+Ouverture de terrain au printemps : 220 $
+Fermeture de terrain à l'automne : 240 $
+Plantation d'un arbre (calibre de 50 mm) : 380 $ par arbre
+Pose de tourbe : 9 $ par mètre carré
+Pose de pavé uni : 85 $ par mètre carré
+Paillis de cèdre, livré et étendu : 95 $ par verge cube
+Déneigement d'une entrée résidentielle : 520 $ par saison
+---page---
+Autres prix et taux horaires, avant taxes :
+Déneigement d'un stationnement commercial : 7 800 $ par hectare et par saison
+Épandage de sel : 140 $ par application
+Architecte paysagiste : 110 $ par heure
+Chargé de projets : 85 $ par heure
+Horticultrice : 68 $ par heure
+Opérateur de machinerie avec chargeuse : 125 $ par heure
+Journalier : 48 $ par heure
+Équipe de deux personnes avec camionnette : 130 $ par heure
+Transport de matériaux : 90 $ par voyage
+Supplément pour travaux urgents (moins de 3 jours ouvrables) : 20 pour cent
+
+=== projets/C-2509_cour_ecole_devis.pdf ===
+Devis - Contrat C-2509, aménagement de la cour d'école
+Client : École primaire des Érables (K-206). Responsable : Mathieu Gendron.
+
+Les travaux comprennent l'aménagement de la cour de l'École primaire des Érables : une aire de jeux de 600 mètres carrés en copeaux de bois, un sentier en pavé uni de 85 mètres, la plantation de 24 arbres et un potager en bacs.
+
+Les travaux bruyants se font en dehors des heures de classe. Le chantier est clôturé pendant toute sa durée.
+---page---
+Exclusions : les modules de jeux, l'éclairage et tout travail sur le réseau d'égout.
+
+Hypothèses : l'école retire les anciens modules de jeux avant le 1er mai 2026. Les arbres sont fournis par la Pépinière du Coteau.
+
+=== projets/C-2523_terrasse_plan.docx ===
+Plan de travail - Contrat C-2523, terrasse en pavé uni
+Client : Auberge du Vieux Moulin (K-207). Responsable : Karine Laforêt. Conception : Amélie Girard.
+
+La terrasse aura une superficie de 140 mètres carrés, en pavé gris anthracite, avec un muret de pierre de 18 mètres le long de la rivière.
+
+Les travaux dureront environ douze jours ouvrables. Le pavé est livré par Matériaux Rive-Sud dans la semaine précédant le début des travaux.
+
+L'auberge reste ouverte pendant les travaux ; l'accès au stationnement est maintenu en tout temps.
+
+=== bureau/renseignements_bureau.txt ===
+RENSEIGNEMENTS SUR LE BUREAU
+
+Paysages Laforêt inc., 1280, chemin du Rang-Double, Val-Marceau.
+
+Le bureau est ouvert de 7 h 30 à 16 h 30, du lundi au vendredi. L'entrepôt ouvre à 6 h 30 pendant la saison.
+
+Les visiteurs se garent devant le bureau ; la cour arrière est réservée aux camions.
+
+La trousse de premiers soins et le défibrillateur se trouvent à côté de la cuisine.
+
+Le code de l'alarme est détenu par Hugo Laforêt, Karine Laforêt et Josée Pelletier.
