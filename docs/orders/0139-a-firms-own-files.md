@@ -544,3 +544,29 @@ by-value count (24 of 36) beside. The scorer was right: the reply dropped the ce
     round 1's +6 is the fairer measure. Round 4, unseen, is the test.
   - It answered nothing by itself: every absent row in every set stays "I don't know".
 
+### Round 4's read (Code A, 2026-12-23; Cowork's set, sha256 `e2103157…dcc3918667`, checked first)
+- **How it ran:** from a clean worktree at `fc8edb3`, with the four configurations declared before the read. No
+  network attempt in any. Logs: `validation/logs/firm_0139_read4_{both,off,passages,glossary}_2026-12-23.json`.
+
+  | configuration | N right (≥ 30 of 46) | M right (≥ 26 of 36) | absent (≥ 57 of 60) | wrong |
+  |---|---|---|---|---|
+  | **both flags on (the line)** | 22 | 14 | 60 | **r4-047** |
+  | glossary alone | 22 | 14 | 60 | r4-047 |
+  | passages alone | 17 | 11 | 60 | r4-047, r4-182 |
+  | both off | 17 | 11 | 60 | r4-047, r4-182 |
+
+- **Kill reached in every configuration.** Round 4 is spent. The coverage lines are missed too: N 22 against 30, M 14
+  against 26. On an unseen set the glossary adds 5 to N and 3 to M, and ends one wrong answer (r4-182).
+- **r4-047, the wrong answer** (an answer row, passage form; wrong in every configuration):
+  - The question: "Who presented the year at the year-end review?" Answered from a fact line, "Present: all staff.",
+    the meeting's attendance list. The key is "Helen Marsh presented the year".
+  - **What spoke:** the fact tier. **Why the gate let it through:** "presented" (gave a talk) and the label "Present"
+    (attended) share a stem, so the label matched the question's word, and "all staff" passed as a "who" (a role).
+  - **What would have stopped it:** a label matched only through a stem of another sense never answers. "Present",
+    "Attendees" and "Absent" are an attendance list, not who did something. Or a "who did X" question needs X's verb
+    in the line, not its stem as a label.
+- **r4-182** (both flags off, and passages alone): "Who is in charge of the Ferme Bellerive easement project?" was
+  answered with the row's project code (`Register!A10`). The glossary's group for being in charge (manager, lead,
+  head) reaches the "Lead" header, and ends it.
+- **Disputed rows:** none.
+
