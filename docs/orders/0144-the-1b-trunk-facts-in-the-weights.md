@@ -196,6 +196,32 @@ carry to new wording.
     - Whatever proposes, the VM's checks decide.
   - **The line, registered before any read:** a trained planner takes the seat only if, on the held-out firms, it
     answers more N than the rule binder, in English and in French each, with 0 wrong spoken.
+- **The generator, built** (Code A, 2026-12-23; Cowork 18:21: yes, with three changes, all taken).
+  - **The changes:**
+    - landscaping is out of the trades; a plumbing contractor and a bookshop are in;
+    - every sample hands the whole firm's schema, 9 to 20 tables, with look-alike copies (an archive of the clients,
+      a second site's staff) that share headers and keys;
+    - half the firms are French-first (French headers and file names).
+    - Tables only; document facts come later as their own family.
+  - **Files:** `validation/builders/schema_plan_0144.py` (the generator) and `schema_plan_vocab_0144.py` (the
+    word lists, the frames, the generic one-word headers). Tests: `tests/builders/test_schema_plan_0144.py`.
+  - **What the tests pin:**
+    - each answer is found at its place when the firm is mounted by the typed path, with its key and header as the
+      plan says;
+    - dev and test share no family, trade or header wording;
+    - a crossing (a test family or trade asked of the dev side) raises;
+    - a refusal has no plan and one of the five reasons;
+    - no held-out header is in the word lists except the generic one-word ones: Cedar Row's 61 headers are read,
+      and the 9 shared are all generic. The third firm is added to the pin when it lands.
+  - **The sets, in `$CUBBY_DATASETS/schema_plan_0144/`** (sha256 before any read):
+
+    | | samples | answerable | cross-language | French-first schema | sha256 |
+    |---|---|---|---|---|---|
+    | dev (Q1, Q2, Q4, Q5; seed 1) | 4,000 | 2,892 | 1,227 | 1,970 | `28eebe1a3d4b683a59be9418edc199769508f1fd12de02c9282da463452bb812` |
+    | test (Q3, Q6; seed 2) | 600 | 414 | 185 | 245 | `d317f85d859908709e2b490af75f3f6275cc36401610897c4cba4c943f66da5d` |
+
+    - The refusals on the test side: no_thing 58, two_things 50, no_attribute 34, two_attributes 32,
+      kind_not_asked 12.
 - **Commits:**
 - **Files:**
 - **Tests:**
