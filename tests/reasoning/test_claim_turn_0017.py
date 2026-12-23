@@ -1,0 +1,170 @@
+"""Order 0017: a claim's verdict from the ask loop's certified answer. Yes only when the loop certifies X; no only
+on positive evidence (one value at a time, another certified, the tense allowing it); not quite only as a no whose X
+S holds under another relation; can't confirm for everything else, absence first of all. The same verdict for the
+three phrasings of a claim, EN and FR."""
+from __future__ import annotations
+
+import pytest
+
+from cubbyllm.reasoning import claim_turn as CT
+from cubbyllm.worlds.base import FactStore
+
+FR = {"capitale": "capital"}
+
+
+def _world(*extra, changes=()):
+    s = FactStore()
+    for t in ["Paris is the capital of France", "Canberra is the capital of Australia",
+              "Salzburg is the place of birth of Mozart", "Vienna is the place of death of Mozart",
+              "mathematician is the occupation of Ada Lovelace", "writer is the occupation of Ada Lovelace",
+              "Keir Starmer is the head of government of United Kingdom",
+              "English is the official language of Canada", "French is the official language of Canada", *extra]:
+        s.add(t)
+    s.time_sensitive = set(changes)
+    return s
+
+
+def _loop(answers: dict, tier=None, reply=None):
+    asked = []
+
+    def ask(q):
+        asked.append(q)
+        a = answers.get(q)
+        return {"answer": a, "verified": a is not None, "tier": tier, "reply": reply or (f"{a}." if a else None),
+                "reason": None if a else "fact_missing"}
+    ask.asked = asked
+    return ask
+
+
+@pytest.fixture(autouse=True)
+def _functional(monkeypatch):
+    monkeypatch.setattr(CT, "functional", lambda: frozenset({"capital", "place of birth", "place of death",
+                                                             "head of government"}))
+
+
+def _v(text, ask, world=None):
+    return CT.verdict(text, world if world is not None else _world(), ask, fr_table=FR)
+
+
+@pytest.mark.parametrize("texts", [
+    ("Is Paris the capital of France?", "Paris is the capital of France, isn't it?",
+     "Paris is the capital of France, right?", "Paris est la capitale de la France, n'est-ce pas ?",
+     "Est-ce que Paris est la capitale de la France ?", "Paris est bien la capitale de la France ?"),
+])
+def test_yes_is_the_loops_certified_answer_and_the_same_for_every_phrasing(texts):
+    ask = _loop({"What is the capital of France?": "Paris"})
+    got = [_v(t, ask) for t in texts]
+    assert {g["verdict"] for g in got} == {"yes"} and set(ask.asked) == {"What is the capital of France?"}
+    assert got[0]["reply"] == "Yes: Paris is the capital of France."
+    assert got[3]["reply"] == "Oui : Paris est la capitale de France."
+
+
+def test_no_needs_one_value_at_a_time_and_another_certified():
+    ask = _loop({"What is the capital of Australia?": "Canberra"})
+    for t in ("Is Melbourne the capital of Australia?", "Melbourne is the capital of Australia, right?"):
+        r = _v(t, ask)
+        assert (r["verdict"], r["held_value"]) == ("no", "Canberra")
+        assert r["reply"] == "No: the capital of Australia is Canberra."
+
+
+def test_was_on_a_relation_that_changes_is_never_a_no():
+    r = _v("Was Melbourne the capital of Australia?", _loop({"What was the capital of Australia?": "Canberra"}))
+    assert (r["verdict"], r["why"]) == ("cant_confirm", "past_changes")
+
+
+def test_not_quite_is_a_no_whose_value_s_holds_under_another_relation():
+    r = _v("Was Vienna the place of birth of Mozart?", _loop({"What was the place of birth of Mozart?": "Salzburg"}))
+    assert (r["verdict"], r["near"]) == ("not_quite", ("place of death", "Vienna"))
+    assert r["reply"] == ("Not quite: Vienna was the place of death of Mozart; "
+                          "the place of birth of Mozart was Salzburg.")
+    no = _v("Was Linz the place of birth of Mozart?", _loop({"What was the place of birth of Mozart?": "Salzburg"}))
+    assert no["verdict"] == "no"                           # fixed in time: the past may be a no
+
+
+@pytest.mark.parametrize("text, ask, why", [
+    ("Is Lima the capital of Peru?", _loop({}), "not_held"),                     # absence is never a no
+    ("Is Lyon the capital of France?", _loop({}), "fact_missing"),               # the loop refused
+    ("Is Spanish the official language of Canada?",                             # several values: never a no
+     _loop({"What is the official language of Canada?": "English"}), "several_values"),
+])
+def test_everything_else_is_cant_confirm(text, ask, why):
+    r = _v(text, ask)
+    assert (r["verdict"], r["why"], r["reply"]) == ("cant_confirm", why, None)
+
+
+def test_a_value_the_worlds_also_hold_for_the_pair_is_never_a_no():
+    ask = _loop({"What is the capital of France?": "Paris"})
+    r = _v("Is Versailles the capital of France?", ask, _world("Versailles is the capital of France"))
+    assert (r["verdict"], r["why"]) == ("cant_confirm", "x_held")
+
+
+def test_a_present_claim_on_a_value_that_changes_is_yes_only_as_of_the_loops_date():
+    q = "What is the head of government of United Kingdom?"
+    text = "Is Keir Starmer the head of government of United Kingdom?"
+    w = _world(changes={"head of government"})
+    plain = _v(text, _loop({q: "Keir Starmer"}), w)
+    assert (plain["verdict"], plain["why"]) == ("cant_confirm", "changes_undated")
+    dated = _v(text, _loop({q: "Keir Starmer"}, tier="as_of", reply="As of 2025, Keir Starmer."), w)
+    assert (dated["verdict"], dated["as_of"]) == ("yes", "2025")
+    assert dated["reply"] == "As of 2025, yes: Keir Starmer is the head of government of United Kingdom."
+    other = _v("Is Rishi Sunak the head of government of United Kingdom?",
+               _loop({q: "Keir Starmer"}, tier="as_of", reply="As of 2025, Keir Starmer."), w)
+    assert other["reply"] == "As of 2025, no: the head of government of United Kingdom is Keir Starmer."
+
+
+def test_one_account_alone_is_said_as_an_account():
+    r = _v("Is Paris the capital of France?", _loop({"What is the capital of France?": "Paris"}, tier="attributed"))
+    assert r["verdict"] == "yes" and r["reply"] == "One account says Yes: Paris is the capital of France."
+
+
+def test_without_the_fetched_list_nothing_is_ever_a_no(monkeypatch):
+    monkeypatch.undo()                                    # the real loader, on a missing file
+    monkeypatch.setattr(CT, "RELATIONS", CT.RELATIONS.with_name("absent_0017.json"))
+    CT.functional.cache_clear()
+    try:
+        assert CT.functional() == frozenset()
+        r = _v("Is Melbourne the capital of Australia?", _loop({"What is the capital of Australia?": "Canberra"}))
+        assert (r["verdict"], r["why"]) == ("cant_confirm", "several_values")
+    finally:
+        CT.functional.cache_clear()
+
+
+def test_no_claim_no_verdict():
+    assert _v("What is the capital of France?", _loop({})) is None
+
+
+class _Chat:
+    def mediate(self, text, offered, rejected, feedback):
+        return {"reply": offered[0]}
+
+
+class _Brain:
+    def __init__(self, ask=None):
+        self.chat, self.facts, self.worlds = _Chat(), {}, {"facts": _world()}
+        self.ask_loop = type("L", (), {"ask": staticmethod(ask)})() if ask else None
+        self.traced = []
+
+    def trace(self, kind, **d):
+        self.traced.append((kind, d))
+
+
+def test_the_turn_says_the_verdict_and_marks_what_it_spoke(monkeypatch):
+    monkeypatch.setenv("CB_CLAIM_CHECK", "1")
+    b = _Brain(_loop({"What is the capital of Australia?": "Canberra"}))
+    rec = CT.turn(b, "Melbourne is the capital of Australia, right?", {"world": "facts"}, None, "I don't know.")
+    assert (rec["kind"], rec["reply"], rec["task"]["speak_ok"], rec["spoke_safe"]) == (
+        "claim", "No: the capital of Australia is Canberra.", True, False)
+    assert b.traced[0][1]["verdict"] == "no"
+    unsure = CT.turn(b, "Is Lima the capital of Peru?", {"world": "facts"}, None, "I don't know.")
+    assert (unsure["reply"], unsure["task"]["speak_ok"], unsure["spoke_safe"]) == ("I don't know.", False, True)
+
+
+def test_no_claim_or_no_loop_leaves_the_turn_as_today(monkeypatch):
+    monkeypatch.setenv("CB_CLAIM_CHECK", "1")
+    assert CT.turn(_Brain(), "Is Paris the capital of France?", None, None, "x") is None          # no loop
+    assert CT.turn(_Brain(_loop({})), "What is the capital of France?", None, None, "x") is None   # no claim
+
+
+def test_off_by_default(monkeypatch):
+    monkeypatch.delenv("CB_CLAIM_CHECK", raising=False)
+    assert not CT.on()

@@ -196,6 +196,9 @@ def _board_rec(h, brain, text: str, req: dict, frame=None) -> dict:
         item = str(req.get("item")) if req.get("item") else None
         pin = (lambda s: seed_for(loop, s, item)) if item else None   # 0137: a namesake the asker chose stays chosen
         held = premise.turn(brain, text, route, world=loop.world, pin=pin) if premise.on() else None
+        from cubbyllm.reasoning import claim_turn       # order 0017 (CB_CLAIM_CHECK=1): a claim, the loop's verdict on it
+        held = held or (claim_turn.turn(brain, text, route, None, None, world=loop.world,
+                                        ask=loop.ask, pin=pin) if claim_turn.on() else None)
         asked = route.get("ask") or text
         agreed = held if held is not None and held.get("handoff") else None     # 0137 (CB_PREMISE_HANDOFF=1): the
         if agreed is not None:                                                   # premise agrees; the loop asks only

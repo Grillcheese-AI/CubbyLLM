@@ -166,6 +166,9 @@ class CubbyBrain(BrainRoute):
         maths = math_turn.answer(user_text) if math_turn.on() else None    # the grammar, goes to the helper, then the VM
         from .reasoning import premise                   # order 0135 (CB_PREMISE_CHECK=1): a stated premise the store
         held = premise.turn(self, user_text, route, feedback) if premise.on() and maths is None else None   # does not confirm
+        from .reasoning import claim_turn                # order 0017 (CB_CLAIM_CHECK=1): a claim asked to be agreed with
+        held = held or (claim_turn.turn(self, user_text, route, feedback, dont_know)
+                        if claim_turn.on() and maths is None else None)   # gets the ask loop's verdict on it
         agreed = held if held is not None and held.get("handoff") else None     # order 0137 (CB_PREMISE_HANDOFF=1): it
         if agreed is not None:                                                   # does: the turn reads only its question
             held, user_text = None, agreed["question"]

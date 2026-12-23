@@ -35,6 +35,7 @@ ALLOWED = {
     ("cubby_serve/post.py", "_ask_rec", "loop.ask"): "the body of the 'ask' door",
     ("cubby_serve/post.py", "_board_rec", "link_turn.turn"): "the body of the 'board' and 'lab' doors",
     ("cubby_serve/post.py", "_board_rec", "premise.turn"): "the body of the 'board' and 'lab' doors",
+    ("cubby_serve/post.py", "_board_rec", "claim_turn.turn"): "the body of the 'board' and 'lab' doors",
     ("cubby_serve/post.py", "_board_rec", "loop.ask"): "the body of the 'board' and 'lab' doors",
     ("cubby_serve/post.py", "_board_rec", "_turn"): "the body's talk branch (in the door's frame)",
     ("cubby_serve/post.py", "_turn", "harness.brain.turn"): "inside a door's frame",
