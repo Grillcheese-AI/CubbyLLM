@@ -716,6 +716,59 @@ The count never changes whether a link acts: the record decides that.
 
 ## Report
 <!-- the taker fills this in, one block a step, then sets status: review -->
+**Step 1i: the run manifest, for Cowork's check (Code C, 2026-12-23; nothing read).**
+- `validation/history_1i_manifest.py` writes `validation/logs/history_1i_manifest_2026-12-23.json`. It reads only
+  which years and places each source covers, never a value's size.
+- **Eight kinds are ready, not thirteen.** The 13 in Build 4m were miscounted: only 10 kinds have a fixed event
+  rule.
+  - **Ready:** eruption, cold, war, crisis, harvest, price, death and trade, each with its source, column, unit
+    and rule in the manifest.
+  - **Not ready:**
+    - *epidemic* is beside only. The ruling covers the books and Chrystal; the events file is a list too, so no
+      epidemic source gives a "no" year.
+    - *disputes* needs Mitchell B3, not yet extracted.
+    - *drought* has neither its data (OWDA and NADA are not fetched) nor an event rule.
+  - **So:**
+    - 56 ordered pairs, all tried, times 2 windows: **112 tests**;
+    - plus **21 era tests** (below): **133 under BH, q = 0.1**;
+    - the negative control is the **7** links into eruption.
+- **Each pair's cut:**
+  - The 24 pairs among eruption, cold, war and crisis are learned before 1800.
+  - The 32 with a Mitchell kind take the first 60% of shared years. Their cuts fall between 1845 (eruption ↔
+    death) and 1939 (harvest ↔ trade).
+  - Shared years are those in which at least one place covers both kinds.
+- **Held out, by the unit where B is observed** (a change from "a quarter of the crosswalk's regions"):
+  - A PAGES 2k or Brecke series spans many Seshat regions, so holding out a Seshat region holds out nothing of it.
+  - So one draw per unit, seed 0, a quarter rounded down:
+    - Seshat regions (for crisis): 10 of 42, Northern Europe among them;
+    - Brecke regions (for war): 3 of 12 (1, 4, 9);
+    - PAGES 2k regions (for cold): 1 of 7 (South America). So cold in Europe is scored only after its cut;
+    - Mitchell units (for harvest, price, death and trade): 5 of 21. These are the Austria group (Austria,
+      Austria-Hungary, Czechoslovakia, Hungary), France, Norway, Poland and Russia.
+  - Names covering the same land are one unit, held out together. The UK group includes the Irelands; the other
+    groups are Germany with West and East Germany, and Serbia with Yugoslavia.
+  - Eruption as B has no place to hold out and is cut in time only.
+- **Era to era:**
+  - Only the four long kinds can be tried. A Mitchell series begins in 1749 or later, so it has no transition
+    into an era before 1600 to learn from.
+  - That leaves 12 pairs. 9 can be tried at lags 1 and 2; war → eruption, war → cold and war → crisis only at
+    lag 1, since Brecke begins in 900.
+- **Joins:**
+  - A region kind meets a country kind through the Mitchell place table.
+  - A country kind meets a region kind as "any placed country in the region": an event if one has it; covered if
+    one covers the year.
+  - Eruption reaches every European country by the band rule.
+- **eVolv2k:**
+  - v3 is read: 256 eruptions, of which 104 sit at 45°N, 63 at 0° and 58 at 45°S (placed by their ice-core signal
+    alone).
+  - v2.1 was fetched and is not read.
+- **Two questions for Cowork,** besides checking the above:
+  1. Which sources give a "no"?
+     - Mitchell and PAGES 2k values, below an event's threshold, are a "no" by their nature.
+     - eVolv2k is a continuous ice-core record: is a year without an eruption above 3 Tg S a "no"?
+     - Does CrisisDB give a "no" for a polity's years without an onset? The ruling named only Brecke.
+  2. Should drought and disputes be added, with rules fixed now, or should 1i run with the eight?
+
 **Step 1i: Mitchell's series, rebuilt after the label fixes (Code C, 2026-12-23; counts only; nothing read).**
 - 858 series (`validation/logs/mitchell_series_0134_1i_2026-12-23.json`). They replace the 755 Cowork accepted at
   10:00; the rules are unchanged, and the labels are now checked.
