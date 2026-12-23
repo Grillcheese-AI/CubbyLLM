@@ -915,6 +915,33 @@ set on them).
   grid is written here first. A1 and the STG are read again on the pick after that, still on the tuning half.
 - **Cost:** about 20 minutes a point on three processes; no card.
 
+**Section 17's read: the fibres** (Code B, 2026-12-23; the tuning half;
+[`hearing_0131_fibres_n6_2026-12-23.json`](../../validation/logs/hearing_0131_fibres_n6_2026-12-23.json),
+[`_n30_`](../../validation/logs/hearing_0131_fibres_n30_2026-12-23.json),
+[`_n60_`](../../validation/logs/hearing_0131_fibres_n60_2026-12-23.json)).
+
+| the nerve | nerve spikes, clean | 10 dB | bushy, clean | 10 dB | chopper, clean | 10 dB |
+|---|---|---|---|---|---|---|
+| the nerve's rates (the ceiling) | 78.3% | 68.3% | | | | |
+| today: 6 fibres, each drawn with its refractory periods | 71.1% | 59.9% | 66.1% | 51.7% | 64.8% | 52.5% |
+| population draw, 6 fibres | 69.2% | 55.9% | 63.8% | 48.3% | 62.4% | 47.7% |
+| population draw, 30 | 74.6% | 63.2% | 53.2% | 46.4% | 68.2% | 53.0% |
+| population draw, 60 | **75.4%** | **65.6%** | 40.9% | 40.2% | **70.4%** | **55.9%** |
+
+- **The pick: 60** (no count comes within 2 points of the rates at both levels, so the rule takes the largest; 60 is
+  2.9 under clean and 2.7 at 10 dB).
+- **At 6 fibres the population draw is worse than today's** (-1.9 clean, -4.0 at 10 dB): the dead-time correction keeps
+  the mean but not the refractory periods' regularity (a dead-time renewal process's counts have a Fano factor of
+  about (1 - rate x dead time)^2, 0.4 for a busy fibre, against 1 for the binomial draw). More fibres outweigh it:
+  60 gains 4.3 points clean and 5.7 at 10 dB over today's nerve.
+- **The variance trap, as watched:** with the counts scaled to 6 fibres' mean but far smoother, today's bushy cells
+  (a fixed threshold of 1.5) stop firing: 40.9% at 60 fibres. Section 18's under-2 kHz bushy cells, their threshold set
+  on speech, are the answer the grid already holds. The choppers gain (70.4% and 55.9%, against today's 64.8% and
+  52.5%) but still lose 5.0 and 9.7 points against the nerve at 60.
+- **Left for later (not started):** the rest of the gap to the rates (about 3 points) would need each fibre's own
+  refractory state (exact, slower), or more fibres.
+- Section 18's grid started at 10:53 on 60 fibres.
+
 **18. The nucleus's grid, written before it runs** (Nick, 2026-12-23: "write the nucleus grid now"; it runs after
 section 17's fibre pick; development speakers only).
 - **Why:** on today's nerve the bushy cells lose 5.0 points against the nerve's spikes clean and 8.2 at 10 dB, and the
