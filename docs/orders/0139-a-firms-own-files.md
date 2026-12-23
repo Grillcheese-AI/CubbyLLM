@@ -1,5 +1,5 @@
 # 0139 — A firm's own files: read a folder overnight, answer from it with the file and page, or say "I don't know"
-status: review (Code A, 2026-12-23): round 5 read once at `262be37`, configuration (a) the typed path alone: N 50 of 76, M 28 of 35, absent 60 of 60, 0 wrong of 77 replies stating a value; a confirmation round 6 at the same commit before done (Cowork, 16:55) · in progress, step 3 (Code A, 2026-12-23: the typed reading on the ask loop's certified path; Cowork approved the design at 15:47; its lines written before the build) · in progress, round 2 (Code B, 2026-12-16; Cowork's rulings 07:08: the kill stands, cells and facts only, the place checked, ties refuse; A writes the fresh 200) · review (Code B, 2026-12-16): the read, once: kill reached, 2 wrong of 200 (one passage, one cell); answered 63 of 100, absent 60 of 60, disagreements and changes 27 of 40; the hook not built (a question for Cowork) · in progress (Code B, 2026-12-16) · open (taker: Code B)
+status: in progress (Code A, 2026-12-23: round 6 killed at `262be37` by r6-010; three general fixes at `ed9ba81`, frozen; done needs two fresh rounds in a row at one frozen commit, each with 0 wrong and its lines met; Cowork, 17:04) · review (Code A, 2026-12-23): round 5 read once at `262be37` · in progress, step 3 (Code A, 2026-12-23: the typed reading on the ask loop's certified path; Cowork approved the design at 15:47; its lines written before the build) · in progress, round 2 (Code B, 2026-12-16; Cowork's rulings 07:08: the kill stands, cells and facts only, the place checked, ties refuse; A writes the fresh 200) · review (Code B, 2026-12-16): the read, once: kill reached, 2 wrong of 200 (one passage, one cell); answered 63 of 100, absent 60 of 60, disagreements and changes 27 of 40; the hook not built (a question for Cowork) · in progress (Code B, 2026-12-16) · open (taker: Code B)
 written: 2026-12-16 by Cowork · approved: 2026-12-16 by Cowork, within Nick's product vision (locked 2026-12-15: Cubby
 "learns a firm's records and research overnight ... cites the exact source for every answer, and says 'I don't know'
 instead of guessing") · hypothesis: none (an engineering step: the product's first)
@@ -972,3 +972,35 @@ only, the glossary on; `validation/logs/typed_estimate_0139_2026-12-23.json`):
   - Today's tiers (d) answered it right from the key cell.
 - **Not fixed:** the commit stays frozen for the review. Cowork rules on what follows.
 - **Disputed rows:** none.
+
+### After round 6's kill: three general fixes, the six rounds re-read, a new frozen commit (Code A, 2026-12-23; Cowork, 17:04)
+- **The sum at `262be37` over two unseen rounds:** 1 wrong of 159 value replies (77 on round 5, 82 on round 6).
+  Round 6 is now spent.
+- **The fixes** (`ed9ba81`), each counted as fitted:
+  1. **Excused means enforced:** a kind word is used only when the answer's cell must have that kind.
+  2. **No echo:** a value the question itself names is refused, on the VM's side (`certify`), a yes or no aside.
+  3. **The key can be asked** when the row is named another way; the header covering most of the attribute's words
+     wins. It needed the glossary line "number no num numéro".
+- **The fitted count, settled: 25.** `binder.FITTED` now lists all of them:
+  - the 16 it had;
+  - 5 written after seeing rows but never listed: A068's yes or no, a key inside a longer key, the unit agreement,
+    table words naming a column last, and typed_passage's date check. My 18 counted only two of these five; my error.
+  - these 4 (the three fixes and the glossary line).
+- **The six rounds re-read on (a) at `ed9ba81`** (`validation/logs/typed_read_0139_fix6_r{1,2_corrected,3,4,5,6}_2026-12-23.json`):
+
+  | round | N (at `262be37`) | M (at `262be37`) | absent | wrong |
+  |---|---|---|---|---|
+  | 1 | 14 (16) | — | 60 | 0 |
+  | 2, corrected key | 30 (28) | 26 (26) | 60 | 0 |
+  | 3 | 29 (29) | 22 (22) | 60 | 0 |
+  | 4 | 22 (22) | 18 (19) | 60 | 0 |
+  | 5 | 49 (50) | 28 (28) | 60 | 0 |
+  | 6 | 60 (57) | 26 (26) | 60 | **0** (was 1) |
+
+- **Right answers lost, all to fix 1** ("a word left over": a kind word no longer excused when no kind is asked):
+  A072, F018, F022, r2-015, r3-093, r4-090, r4-173, r5-028, r5-032, r5-078, r6-029, r6-030, r6-086.
+- **Gained:** F020, r2-007, r2-009, r2-047, r3-058, r4-058, r5-004, r5-019, r6-005, r6-006, r6-010, r6-022, r6-023,
+  r6-078.
+- **r6-005, r6-006 and r6-078** (two attributes before) answer right through fix 3 alone, as Cowork expected.
+- **No right answer was lost to fix 2** (no echo).
+- **Frozen for round 7: `ed9ba81`,** configuration (a): `typed_read_0139.py --then none`, `CB_FIRM_GLOSSARY=1`.
