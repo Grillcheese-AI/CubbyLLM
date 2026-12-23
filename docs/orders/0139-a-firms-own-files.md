@@ -759,3 +759,27 @@ only, the glossary on; `validation/logs/typed_estimate_0139_2026-12-23.json`):
     - Absent 60 of 60; wrong unchanged (round 2's key gap).
     - The fitted count is now 7.
   - **Still below every bar** (28, 27, 34, 22).
+- **Round 2 against a corrected key** (Cowork, 16:06; `validation/builders/firm_key_fix_0139.py`):
+  - **The copy:** `validation/firm_0139_round2_corrected.local.json`, never committed; the changes in
+    `validation/logs/firm_key_fix_0139_r2_2026-12-23.json`.
+  - **What changed:**
+    - 12 rate-card forms added as the file writes them;
+    - 4 places moved within their row (the key pointed at the row's name cell);
+    - r2-066's PDF place left as it is: no page of its letter holds the key's forms.
+  - **The F020 kind:** no place added; no reply cited an unlisted place that holds the answer.
+  - **Scores** (`tiers_0139_r2_key_2026-12-23.json`, `tiers_0139_r2_corrected_key_2026-12-23.json`,
+    `typed_read_0139_step3a_r2_corrected_key_2026-12-23.json`):
+
+  | round 2 | N | M | absent | wrong |
+  |---|---|---|---|---|
+  | today's tiers, the original key | 27 of 42 | 20 of 36 | 60 | 8 (the rate cards) |
+  | today's tiers, the corrected key | 27 of 42 | **27** of 36 | 60 | **0** |
+  | the typed path (`f34c75f`), the original key | 25 | 12 | 60 | 2 (r2-164, r2-174) |
+  | the typed path, the corrected key | 25 | 12 | 60 | **0** |
+
+  - **So round 2's M bar is 27 on the corrected key,** and "0 wrong" on both paths is now a number.
+- **Coverage step 3, first part, measured** (`f34c75f`; `typed_read_0139_step3a_r{1,2,3,4}_2026-12-23.json`):
+  - **What changed:** one key's rows in different files are one thing in several tables. Several rows in one file
+    still need the question to name one.
+  - **Result:** N 14, 25, 25 and 18 against the bars 28, 27, 34 and 22. M 12, 9 and 7.
+  - Absent 60 of 60; no new wrong; the fitted count is 8.
