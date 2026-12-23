@@ -28,6 +28,7 @@ import argparse
 import collections
 import hashlib
 import json
+import os
 import pathlib
 import re
 import shutil
@@ -163,10 +164,13 @@ def main() -> None:
                  "M": len(M), "M_right": sum(r2[q["id"]]["score"] == "right" for q in M),
                  "absent_dont_know": sum(r2[q["id"]]["score"] == "right" for q in qs if q["kind"] == "absent"),
                  "wrong": wrong}
-        lines["met"] = {"kill (no wrong)": not wrong, "answered >= 28 of 42": lines["N_right"] >= 28,
-                        "M >= 26 of 36": lines["M_right"] >= 26, "absent >= 57": lines["absent_dont_know"] >= 57,
-                        "product: 34 of 42": lines["N_right"] >= 34, "product: all of M": lines["M_right"] == len(M)}
-        log["round2"] = lines
+        import math                                            # the order's percentages, rounded up: round 2's
+        n65, m70, n80 = math.ceil(0.65 * len(N)), math.ceil(0.70 * len(M)), math.ceil(0.80 * len(N))   # 28, 26, 34
+        lines["met"] = {"kill (no wrong)": not wrong, f"answered >= {n65} of {len(N)}": lines["N_right"] >= n65,
+                        f"M >= {m70} of {len(M)}": lines["M_right"] >= m70, "absent >= 57": lines["absent_dont_know"] >= 57,
+                        f"product: {n80} of {len(N)}": lines["N_right"] >= n80, "product: all of M": lines["M_right"] == len(M)}
+        log["round2"] = log["lines"] = lines                   # "round2" kept for the older logs' readers
+        log["passages"] = os.environ.get("CB_FIRM_PASSAGES") == "1"
         print(json.dumps(lines, indent=1), flush=True)
     shutil.rmtree(work, ignore_errors=True)
     pathlib.Path(a.out).write_text(json.dumps(log, indent=1, ensure_ascii=False), encoding="utf-8")
