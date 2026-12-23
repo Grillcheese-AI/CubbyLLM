@@ -383,6 +383,11 @@ by-value count (24 of 36) beside. The scorer was right: the reply dropped the ce
   - Scored: 17 of 36. With the key corrected: 24 of 36.
   - The line (26) is missed either way, and the kill stands on the 2 wrong.
   - Round 3's key is Cowork's, run through the check until it reports 0 problems.
+- **A second kind of key gap, beside the 17 form gaps: the right value at a place the key does not list.** F020's
+  "C-108" was in the project register (`Register!B10`) as well as the client list (`Active!A9`), and the key gave
+  only the client list. Round 3 lists every place that holds the answer (Cowork, 2026-12-23). The check's `--also`
+  reports, for review, every other place holding an answer's forms that `at` leaves out. On round 2's set it lists 170
+  (unreviewed: twin EN/FR files are among them).
 
 ### Round 1's fall from 63 right to 13, traced to its commit (Code A, 2026-12-23; Cowork's request of 11:49)
 - **The bisect:** round 1's 200 scored at each firm-reader commit since the 16th's read, each in a clean worktree,

@@ -9,7 +9,9 @@ round's set can run them over it before the read, unseen by the one fixing the r
 - its ``form`` is what the file shows: ``cell``; ``fact`` (a line ``Label: value``, a label of at most 10 words, a
   colon and a space, a value whose first sentence has at most 6 words); else ``passage``;
 - a row's ``form``: an answer's, its most structured place's; a disagree's or a change's, its least structured.
-It counts N (answer rows of form cell or fact) and M (disagree and change rows whose places are all cell or fact), and
+With ``--also``, for each answer row, every other place in the files holding one of its forms and missing from its
+``at`` is reported too (F020's gap: the right value at a place the key did not list). It counts N (answer rows of
+form cell or fact) and M (disagree and change rows whose places are all cell or fact), and
 prints the set's sha256. It prints each problem with its row id, never a question.
 
     python validation/builders/firm_round_check.py <set.json> [--firm validation/firm_0139]
@@ -109,9 +111,38 @@ def _forms(v: dict) -> list[str]:
     return list(a) if isinstance(a, (list, tuple)) else [a] if a else []
 
 
-def check(doc: dict, firm: pathlib.Path) -> dict:
+def unlisted(q: dict, run: pathlib.Path) -> list[str]:
+    """For an answer row: every other place in ``run`` holding one of its forms (a cell equal to one, a document page
+    holding one), not in its ``at``. F020's kind of key gap: the right value at a place the key does not list."""
+    forms = [norm(f) for f in _forms(q)
+             if len(norm(f)) >= 3 or (len(norm(f)) >= 2 and any(ch.isdigit() for ch in str(f)))]   # "92", not "a"
+    listed = {(p.get("file"), p.get("page"), p.get("cell")) for p in q.get("at", [])}
+    out = []
+    for path in sorted(x for x in run.rglob("*") if x.is_file()):
+        rel = path.relative_to(run).as_posix()
+        try:
+            if path.suffix in (".csv", ".xlsx"):
+                sheets = [None] if path.suffix == ".csv" else __import__("openpyxl").load_workbook(str(path), read_only=True).sheetnames
+                for sh in sheets:
+                    for i, row in enumerate(_cells(path, sh)):
+                        for j, v in enumerate(row):
+                            ref = f"{chr(65 + j)}{i + 1}" if j < 26 else None
+                            cell = f"{sh}!{ref}" if sh else ref
+                            if ref and norm(v) in forms and (rel, None, cell) not in listed:
+                                out.append(f"{rel} {cell}")
+            elif path.suffix in (".pdf", ".docx", ".md", ".txt"):
+                for k, lines in enumerate(lines_of(path), 1):
+                    page = k if path.suffix in (".pdf", ".docx") else None
+                    if any(f in norm(" ".join(lines)) for f in forms) and (rel, page, None) not in listed:
+                        out.append(f"{rel}" + (f" p.{page}" if page else ""))
+        except Exception:                                # noqa: BLE001 -- a file this check cannot read is skipped
+            continue
+    return out
+
+
+def check(doc: dict, firm: pathlib.Path, also: bool = False) -> dict:
     run1, run2 = firm / "firm_run1", firm / "firm_run2"
-    problems, n = [], {"N": 0, "M": 0}
+    problems, also_at, n = [], [], {"N": 0, "M": 0}
     rows = doc.get("questions", doc if isinstance(doc, list) else [])
     for q in rows:
         qid, kind = q.get("id"), q.get("kind")
@@ -128,6 +159,8 @@ def check(doc: dict, firm: pathlib.Path) -> dict:
                     got.append(form or p.get("form"))
             return got
         if kind == "answer":
+            if also:
+                also_at += [f"{qid}: also at {place}, not in at" for place in unlisted(q, run2)]
             fs = place_forms([q], run2)
             row = max(fs, key=STRENGTH.get) if fs else None
             n["N"] += row in ("cell", "fact")
@@ -146,19 +179,23 @@ def check(doc: dict, firm: pathlib.Path) -> dict:
             continue
         if row and q.get("form") != row:
             problems.append(f"{qid}: the row's form is {row}, the set says {q.get('form')}")
-    return {"rows": len(rows), "problems": problems, **n}
+    return {"rows": len(rows), "problems": problems, "also_at": also_at, **n}
 
 
 def main(argv=None) -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("set")
     ap.add_argument("--firm", default=str(ROOT / "validation" / "firm_0139"))
+    ap.add_argument("--also", action="store_true", help="for answer rows, every other place holding a form (F020's gap)")
     a = ap.parse_args(argv)
     raw = pathlib.Path(a.set).read_bytes()
-    got = check(json.loads(raw), pathlib.Path(a.firm))
+    got = check(json.loads(raw), pathlib.Path(a.firm), also=a.also)
     for p in got["problems"]:
         print(p)
-    print(json.dumps({"rows": got["rows"], "problems": len(got["problems"]), "N": got["N"], "M": got["M"],
+    for p in got["also_at"]:                             # for review, not a problem: twins and other files may hold it
+        print("review:", p)
+    print(json.dumps({"rows": got["rows"], "problems": len(got["problems"]), "also_at": len(got["also_at"]),
+                      "N": got["N"], "M": got["M"],
                       "sha256": hashlib.sha256(raw).hexdigest()}))
     return 1 if got["problems"] else 0
 
