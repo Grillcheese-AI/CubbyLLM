@@ -705,3 +705,37 @@ only, the glossary on; `validation/logs/typed_estimate_0139_2026-12-23.json`):
   typed, and no thing. The glossary and a fact binding would reach some of them; a word left over is the line doing
   its job.
 
+### Step 3, first build and its first read on the spent rounds (Code A, 2026-12-23)
+- **Built** (Cowork's ruling of 15:54: the typed binder is the planner, and the VM certifies):
+  - `typed.py` (`76708ee`): the typed world from the nightly index; rows with a key, aliases and typed cells; facts;
+    every value with its place.
+  - `binder.py` and `certify.py` (`08744cd`): the binder proposes in the loop's plan format, proposer "the typed binder
+    (rules)". `certify` gives "the files disagree" when two values are held, runs the chain program on the CubeLang
+    VM at the one-hop threshold, checks the kind on the VM's side, and reads the place again.
+  - Tests: 15, one on the real VM. A wrong bind is the one way left to a wrong answer. The "no word left over" rule and
+    the kind check on the VM's side are what stand against it.
+- **The probe that set the path:** the served loop, its world swapped for a FactStore of the typed rows, answered 0 of
+  7. Its relation lexicon and name slots are built when it is mounted, and the seat was trained on public relations.
+  The seat planning firm relations is a training question (0144).
+- **The first read** (`validation/typed_read_0139.py`, from clean worktrees). The first try found one wrong kind:
+  - r2-045 and r3-061: one key with several rows (a person's trainings) read as a disagreement.
+  - Fixed: the binder binds the row the question also names, or refuses (`57a3f40`, the fourth fitted rule).
+  - The read after the fix (`validation/logs/typed_read_0139_r{1,2,3,4}_2026-12-23.json`):
+
+  | round | N right, typed (the bar) | M right | absent | wrong |
+  |---|---|---|---|---|
+  | 1 (its answer rows) | 10 (28) | — | 60 of 60 | 0 |
+  | 2 | 18 of 42 (27) | 12 of 36 | 60 of 60 | 2: r2-164 and r2-174, the rate-card key gap ("$750" against the file's 750) |
+  | 3 | 17 of 47 (34) | 6 of 35 | 60 of 60 | 0 |
+  | 4 | 14 of 46 (22) | 5 of 36 | 60 of 60 | 0 |
+
+  - **Below every bar,** with no genuine wrong answer. **The fitted count: 4 rules** (`binder.FITTED`).
+  - **Refused by:** "no thing" dominates (105 to 130 a round, the 60 absent rows among them), then no attribute
+    (21 to 29), two things (11 to 19), two rows of one key (4 to 7), a word left over (6 to 9).
+- **Next, as ruled (coverage in steps):**
+  1. the "Label: value" facts bound as things, their document the thing;
+  2. aliases from the files' own tables;
+  3. joins through a shared key, each step certified;
+  4. the glossary and the closed framing list.
+  Each measured on the spent rounds, with its wrong binds counted.
+
