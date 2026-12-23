@@ -1,5 +1,5 @@
 # 0134 — Anticipation: the router sees an event that may cascade, and Cubby gets ready before it does
-status: in progress (Code C, 2026-12-23, 11:30: step 1i read once: no lead link passes; the positive control (eruption -> cold) is kept but its skill is 0.006, under the 0.05 line, so every kill reads "not powered"; 1 of 7 links into eruption and 3 of 16 into earthquakes kept on the learning part (row p-values too small); questions to Cowork. Before: step 1h read once: war and cold both killed (pooled skill -0.039 and -0.049; 0 of 100 shuffles pass); the matched periods beside show war-shocked years followed by onsets more often in 3 of 4 eras; disasters not readable walk-forward; the books' epidemic read beside still to run. Before: 2026-12-16, 11:50: step 4 read as first ruled (the 20-episode pool, mentions and export rows): 2 of 2,633 reports read name A's kind as B's cause, the question not readable (0 named links, 169 rest); 31.7% of the read pages name a fight; Code C's projection: the widened read cannot make it readable either; Nick's widened coverage and the Archive's copies written in and built, the 24-hour scan running, its pages waiting for Cowork; steps 1d, 1e and 1f written for Cowork's review, 1d's runner built; the NYT's missing months fetching on Nick's key and his reading of the terms (about 4 days). Before: 2026-12-15, 18:10: 1c's reading confirmed (Cowork, 17:54; refused stays 0 by construction); step 4's reader accepted as built, its one miss kept as known, the cues unchanged until the real pages are read; the real pages' sample measured: 5 of 20 still load, none of them about fighting by its title; the whole pick about 0.55 GB; the whole read waits for Cowork (inbox). Before: 14:00, step 1b accepted as read (Cowork, 13:30; one B root of 20 passes, 19, fight); step 1c written and its 13 links frozen, its read waiting for December 2026 and January 2027 and Nick's yes; step 4's reader built (57 of 58 stated causes on its pinned sentences, 0 time words, negations or denials read as causes); its real pages wait on their size (inbox). Before: 00:05, step 1b in review: master merged in, the whole suite passes (2,956 passed, 90 skipped). Before: 2026-12-14, 23:59, step 1b read once on 2026: one B root of 20 passes, cameo:19 (fight; skill 0.206 against B's base rate, 0.051 against the burst baseline), 16 killed, 3 neither; pooled 0.026 / -0.022 (Report). Before: 23:50, Cowork ruled the six readings (five yes; the bootstrap now counts every resample); right, wrong and refused per root added to the read's log. Before: 14:40, step 1b built and tested; GDELT 2026 fetched (889,786 rows kept), unread; 1b's links learned (2,951, before 2026, past the burst baseline). Before: 13:30, step 1b's three choices decided (Cowork, 13:12; the root gate tightened with a bootstrap interval); Nick's yes for GDELT 2026, "Yes, fetch it", fetched after this commit; step 4's question moved to 1b's read. Before: 2026-12-14, step 1 accepted as killed (Cowork, 2026-12-14; H-P9 falsified on 2024-2025); step 1b written on Nick's "Fresh test on 2026 news", its choices with Cowork and GDELT 2026's size with Nick; step 4 added on Nick's "yes" (2026-12-12). Before: 2026-12-13, step 1's gate measured: KILL, pooled Brier skill -0.027. Before: 2026-12-12, Nick's yes to both downloads, "Yes, both." (GDELT 2.0 export 2015-02-18 to 2025-12-31, streamed, about 1-3 GB kept; UCDP GED 26.1 with the 2026 candidates); the seed rules' format yes (Cowork), not 0015's registry); taker: Code C (a third Claude Code session, on Nick's "maybe we need one more agent"), step 1 first; step 2 waits for 0130's step 2 (the stress axes and the danger map it reacts through)
+status: in progress (Code C, 2026-12-23, 11:50: step 1j (rare shocks by superposed epochs) written for Cowork's review, nothing run; 1i stands as "not powered" (Cowork, 11:35). Before: 11:30: step 1i read once: no lead link passes; the positive control (eruption -> cold) is kept but its skill is 0.006, under the 0.05 line, so every kill reads "not powered"; 1 of 7 links into eruption and 3 of 16 into earthquakes kept on the learning part (row p-values too small); questions to Cowork. Before: step 1h read once: war and cold both killed (pooled skill -0.039 and -0.049; 0 of 100 shuffles pass); the matched periods beside show war-shocked years followed by onsets more often in 3 of 4 eras; disasters not readable walk-forward; the books' epidemic read beside still to run. Before: 2026-12-16, 11:50: step 4 read as first ruled (the 20-episode pool, mentions and export rows): 2 of 2,633 reports read name A's kind as B's cause, the question not readable (0 named links, 169 rest); 31.7% of the read pages name a fight; Code C's projection: the widened read cannot make it readable either; Nick's widened coverage and the Archive's copies written in and built, the 24-hour scan running, its pages waiting for Cowork; steps 1d, 1e and 1f written for Cowork's review, 1d's runner built; the NYT's missing months fetching on Nick's key and his reading of the terms (about 4 days). Before: 2026-12-15, 18:10: 1c's reading confirmed (Cowork, 17:54; refused stays 0 by construction); step 4's reader accepted as built, its one miss kept as known, the cues unchanged until the real pages are read; the real pages' sample measured: 5 of 20 still load, none of them about fighting by its title; the whole pick about 0.55 GB; the whole read waits for Cowork (inbox). Before: 14:00, step 1b accepted as read (Cowork, 13:30; one B root of 20 passes, 19, fight); step 1c written and its 13 links frozen, its read waiting for December 2026 and January 2027 and Nick's yes; step 4's reader built (57 of 58 stated causes on its pinned sentences, 0 time words, negations or denials read as causes); its real pages wait on their size (inbox). Before: 00:05, step 1b in review: master merged in, the whole suite passes (2,956 passed, 90 skipped). Before: 2026-12-14, 23:59, step 1b read once on 2026: one B root of 20 passes, cameo:19 (fight; skill 0.206 against B's base rate, 0.051 against the burst baseline), 16 killed, 3 neither; pooled 0.026 / -0.022 (Report). Before: 23:50, Cowork ruled the six readings (five yes; the bootstrap now counts every resample); right, wrong and refused per root added to the read's log. Before: 14:40, step 1b built and tested; GDELT 2026 fetched (889,786 rows kept), unread; 1b's links learned (2,951, before 2026, past the burst baseline). Before: 13:30, step 1b's three choices decided (Cowork, 13:12; the root gate tightened with a bootstrap interval); Nick's yes for GDELT 2026, "Yes, fetch it", fetched after this commit; step 4's question moved to 1b's read. Before: 2026-12-14, step 1 accepted as killed (Cowork, 2026-12-14; H-P9 falsified on 2024-2025); step 1b written on Nick's "Fresh test on 2026 news", its choices with Cowork and GDELT 2026's size with Nick; step 4 added on Nick's "yes" (2026-12-12). Before: 2026-12-13, step 1's gate measured: KILL, pooled Brier skill -0.027. Before: 2026-12-12, Nick's yes to both downloads, "Yes, both." (GDELT 2.0 export 2015-02-18 to 2025-12-31, streamed, about 1-3 GB kept; UCDP GED 26.1 with the 2026 candidates); the seed rules' format yes (Cowork), not 0015's registry); taker: Code C (a third Claude Code session, on Nick's "maybe we need one more agent"), step 1 first; step 2 waits for 0130's step 2 (the stress axes and the danger map it reacts through)
 written: 2026-12-11 by Cowork · hypothesis: H-P9 (new) · follows: 0024 (the news archive), 0025 (world watch), 0026 (forecasts and the tree), 0093 (the web, told as reported), 0130 (the stress axes and the danger map), MoWM (one world per era, topic or domain)
 
 ## Why
@@ -482,6 +482,64 @@ era, a place with its own data"; "each era is having its meteo, climate, geopoli
   4. the run manifest (the cuts, the held-out regions), committed;
   5. the one read.
 
+**Step 1j: rare shocks, by superposed epochs** (Build 4n; Cowork, 2026-12-23, 11:35: "a method for rare shocks,
+chosen before any run, from how the field already measures them"). Written for Cowork's review; nothing of it has
+run.
+
+- **Why:** 1i stands as "not powered". Yearly Brier skill dilutes a rare cause: about 94 eruptions in roughly 2,400
+  years hardly move a pooled score, even if each one cools. The field's tool for eruptions and climate is the
+  superposed epoch analysis: line up the years after each shock and compare B's rate there with its rate elsewhere.
+- **What is kept from 1i:**
+  - the 9 kinds and their rules, the place tables and the joins (`history_1i_events`);
+  - the two windows (short: lags 0-2; long: lags 3-10);
+  - the cuts, the held-out units (seed 0), and the learning and scored parts;
+  - earthquakes beside as a second negative control;
+  - the books', Chrystal's and the plague epidemics, and REACHES, the grapes and Dobrovolny, all beside only.
+- **What changes:**
+  - **No era links in 1j.** 1i found 6 of 40 era tests could be fitted at all. Where A is one value for all of
+    B's places, it is the same as the regions' mean. The superposed epoch is a year-step method.
+  - **No logistic model.** The measure is a rate ratio, stratified.
+- **Rows:**
+  - A row is a B place and a year t with B's 10-year baseline (at least 6 of t-10 .. t-1 covered) and A's window
+    covered (each lag year covered at one of A's places for B's place, as in 1i).
+  - The row is *in the window* if A has an event in one of the lag years, and *outside* if not.
+  - Only testable rows count, for the floor too: **at least 30 testable rows in the learning part, of which at
+    least 5 are in the window**. Below that a pair is listed "not tried" and left out of the BH count. The floor
+    is counted on coverage alone, before any B event is read, and written in the 1j manifest.
+- **The measure:**
+  - B's rate in A's window over its rate outside it: a **Mantel-Haenszel rate ratio**, stratified by B's place and
+    era (1h's eras, and 1-899).
+  - The strata keep a place with a high base rate and many shocks from making a ratio on its own.
+  - 1i's own-past baseline (B's last 10 years) enters as a third stratum key: B's own past rate in three bins
+    (0, under 0.2, 0.2 and over). So the ratio is read beyond B's own past, as 1i's question asked.
+- **p, by block permutation** (on the learning part, for BH):
+  - Each draw shifts A's event and covered years circularly within each A place, by one offset of 11 years or more
+    shared by all of A's places. A's own run of years, and the way places share a shock (one eruption felt
+    everywhere), move as a block. The shift is a year offset, never a row shuffle.
+  - 1,000 draws, seed 0. p is two-sided on log RR: (1 + the draws at least as far from 0) / 1,001.
+  - BH at q = 0.1 over the tried tests (pairs × 2 windows), as before.
+- **The interval:**
+  - A block bootstrap over time blocks: 25-year spans pooled over all places (longer than the longest lag, 10),
+    resampled 1,000 times, seed 0. The 2.5th and 97.5th percentiles of the MH ratio.
+  - Time blocks, not places. 1i's controls showed the dependence runs across places in the same years.
+- **Mitchell's series joined across pages** (Cowork's rule, 11:35). For one table, country and column (sub-head),
+  the page segments in order of their first year are spliced as follows:
+  - where two segments share **at least 3 years with values in both**, the later one is scaled by the median
+    ratio of the earlier to the later over those years (a ratio splice). The earlier page's values stand in the
+    overlap, and the scaled later values follow;
+  - where they share fewer than 3 years, or none, they stay split (Sweden's A6 from 1796 to 1800, for example);
+  - a splice whose overlap ratios spread more than 10% around their median (the largest and smallest within
+    0.9-1.1 of it) is not made. That is a change of unit or definition, not a continuation;
+  - the count of splices made and refused per table is written in the 1j manifest, before any event is read.
+- **The 1j manifest** (`validation/logs/history_1j_manifest_<date>.json`, committed before the read):
+  - the spliced series' counts;
+  - the pairs tried and not tried by the testable-row floor;
+  - the BH family's size, the seeds, and the line below.
+- **The words:** a pass is a **lead found on data read before**. 1i read the scored part once, in aggregate, and
+  1j reads it again with a new measure. A lead becomes a link only when it holds on data not yet read: a later
+  source such as REACHES or the plague record kept for this, a new release, or years not yet out.
+  - The Report lists such data for each lead. Nothing in 1j acts.
+
 **Step 2: the router reacts** (`CB_ANTICIPATE=1`).
 
 5. **Matching.** Each new event is matched against the links that act: an archive day, a page read in a turn, or an
@@ -698,6 +756,27 @@ The count never changes whether a link acts: the record decides that.
     their contexts (held in N of M worlds, and what those worlds shared); H1i-a and H1i-b as confirmed or killed.
   - **Rights:** a test pins that no internal fact (Mitchell, EM-DAT, the books) leaves the worlds store except as a
     count or a result.
+
+- **Step 1j** (Build 4n; proposed, for Cowork's review, before any 1j number is seen):
+  - **Pass:** a lead passes if all of these hold:
+    - it is kept under BH q = 0.1 on the learning part (block-permutation p);
+    - on the scored part (later years and held-out places), at least 20 B events fall in A's window;
+    - its MH rate ratio on the scored part is **at least 1.25, or at most 0.8**, on the side learned;
+    - the 95% block-bootstrap interval on the scored part lies wholly on that side of 1;
+    - none of its A or B is a beside kind (the epidemics, the plague, earthquakes, REACHES, the grapes, Dobrovolny).
+  - **Why 1.25:** it is the size 1i's kinds already use to call an event (a 25% rise in price). Below it, a lead
+    would not change what Cubby says in a scenario. It is fixed here, before any rate is read.
+  - **The controls decide whether the read counts:**
+    - eruption → cold (short) must pass, or the whole read is "not powered" and no lead is reported as found;
+    - the links into eruption (7 kinds × 2 windows), and into earthquakes beside (8 × 2), must stay clean. If any
+      passes, the count is reported, and every other pass is read with that false-find count beside it. If more
+      than 1 of these 30 control tests passes, the read is "not clean" and no lead is reported as found.
+  - **Kill:** if the positive control passes, the controls are clean, and no other lead passes: the leads between
+    these kinds are not shown at a yearly step and these sources' coverage.
+  - **Always reported:** the pairs tried, and not tried by the floor; the count kept; each lead's ratio, interval,
+    events in the window and strata count; the splices made and refused; and H1i-a as a case (covered by a lead or
+    not).
+  - **Rights:** the log holds counts, ratios and intervals only. Mitchell's values never leave the store.
 
 ## Constraints
 - Rules in `CLAUDE.md` hold. No external model writes or scores a link.
