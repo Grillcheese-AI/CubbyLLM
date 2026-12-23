@@ -339,3 +339,21 @@ by-value count (24 of 36) beside. The scorer was right: the reply dropped the ce
 - **Proposed next, before round 3:** build (a), (b), the measure rule and the cell's form. Then (c) if it holds on the
   development sets. Each comes with tests on the development sets and on new examples written for them, never on
   round 2's rows. Then round 3: a fresh set from A, unseen, with the same lines.
+
+**Built after the diagnosis** (Code B, 2026-12-23; never on round 2's rows):
+- **The guards** (`cubbyllm/worlds/firm/guard.py`, wired from `answer.py`; `8609165`):
+  - a measure is answered only by a measure's header;
+  - a fact that repeats the question is refused;
+  - a fact from a dated note is set aside when a newer dated note in the folder carries the same label, unless the
+    question names the older note's own date.
+  - Six tests on a firm written for them. The four development rounds and round 1's 200 score exactly as before:
+    nothing lost, nothing gained, 0 wrong.
+- **A cell as the file writes it** (`office.py`): a currency, thousands, decimals, percent or unit format is honoured
+  ("$1,250.50", "12.50%", "14.0 m"), rounded as Excel rounds; a cell with no format stays the bare number. Three tests.
+- **A finding against the premise of the ruling on the seven:** the test firm's workbooks carry **no number format at
+  all** (no `styles.xml`). The rate card's cell holds the bare 92, under the header "Rate (CAD)". So the replies
+  ("Rate (CAD): 92") printed exactly what the file writes, unit included, and the key's forms ("$92", "92 $") did not
+  allow the file's own form. The cell-form fix is right for real firms' files, but it changes nothing on this firm.
+  The seven stay as scored, as ruled; this is recorded for round 3's key: its forms should include the cell as written.
+- **Not built:** (c) a date the question names matched to a note's own date (so r2-200 would be answered, not
+  refused). Its test material is not written yet; it waits for Cowork's word.
