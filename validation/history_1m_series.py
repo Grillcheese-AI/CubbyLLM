@@ -1,9 +1,11 @@
 """validation/history_1m_series.py -- step 1m's outcomes as amounts, by country (FIPS) and month (order 0134, Build
 4q; Cowork, 2026-12-23, 15:17).
 
-- **B1, news attention** (the GDELT history's ``counts``: every event read, by event day, root and country):
-  log((the country's events in the month + 0.5) / the month's events), from 2015-03 to 2023-12. Nothing from 2024
-  on is read. Its months 2017-2023 were read before, in 1b-1g, as yes/no root events.
+- **B1, news attention** (GDELT 1.0's events, one source over 1979-2023: ``gdelt1/counts1.sqlite``, every event by
+  event day, root and the action's country, built by ``builders/gdelt1_counts_0134.py``; Cowork, 2026-12-23, 15:40
+  and 15:47, amended before the read, for power seen from counts alone): log((the country's events in the month +
+  0.5) / the month's events), from 1979-01 to 2023-12. Nothing from 2024 on is read. 1.0's early decades are thin
+  (its coverage grows many times over); the share of the month and the common movement take out that growth.
 - **B2, local food prices** (WFP via HDX, CC BY-IGO; the yearly files 1990-2023 only): retail prices flagged
   "actual"; a series is (market, commodity, unit, currency) with at least 24 months. Its value in month t is
   log(p_t / p_(t-12)), year on year, so the seasons cancel. The country's value is the median over its series that
@@ -28,9 +30,9 @@ import numpy as np
 
 __wiring__ = "STANDALONE"
 
-M0 = 1989 * 12            # the month axis starts 1989-01
+M0 = 1979 * 12            # the month axis starts 1979-01 (GDELT 1.0's first year)
 M1 = 2023 * 12 + 11       # and ends 2023-12: nothing after it is read
-B1_FIRST = 2015 * 12 + 2  # 2015-03, the first whole month of the history
+B1_FIRST = 1979 * 12      # 1979-01, GDELT 1.0's first month
 EPOCH = dt.date(1970, 1, 1)
 
 
@@ -55,7 +57,7 @@ class Grid:
 
 
 def b1(db: str, grid: Grid) -> tuple[np.ndarray, dict]:
-    lo = (dt.date(2015, 3, 1) - EPOCH).days
+    lo = (dt.date(B1_FIRST // 12, B1_FIRST % 12 + 1, 1) - EPOCH).days
     hi = (dt.date(2024, 1, 1) - EPOCH).days
     con = sqlite3.connect(f"file:{db}?mode=ro", uri=True)
     per = defaultdict(float)

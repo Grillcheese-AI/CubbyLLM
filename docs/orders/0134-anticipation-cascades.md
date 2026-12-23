@@ -1,5 +1,5 @@
 # 0134 — Anticipation: the router sees an event that may cascade, and Cubby gets ready before it does
-status: in progress (Code C, 2026-12-23, 12:32: steps 1h-1l closed (Cowork, 12:31): the 0/1 kills were a limit of the measure; the continuous method finds eruption cooling (-0.22 sd, p 0.0001); no human-side link held; next for link-learning is Nick's call. Before: 12:30: step 1l read once: the continuous method has the power: eruption cooling -0.22 sd in years 0-2 (interval -0.32 to -0.12, p 0.0001); leads 2-3 as price changes not leads (drought -0.048, p 0.058; war +0.021, p 0.45); where link-learning goes next is Nick's call. Before: 12:19: step 1l written for Cowork's review; 1k stands as "not powered" (Cowork, 12:18). Before: 12:12: step 1k read once: "not powered": eruption -> cold 1.32 on new records (interval 0.96-1.68, p 0.13), so leads 2-3 read only (drought -> price spike 0.81, the other way; war -> price 1.15). Before: 11:59: step 1k written for Cowork's review; 1j stands as "not powered" (Cowork, 11:57). Before: 11:52: step 1j read once: "not powered": eruption -> cold kept (ratio 1.46, p 0.001), scored ratio 1.33 but its 25-year-block interval 0.66-1.73 crosses 1; negative controls clean (0 of 14 into eruption, 0 of 12 earthquakes pass); no lead. Before: 11:40: step 1j written for Cowork's review; 1i stands as "not powered" (Cowork, 11:35). Before: 11:30: step 1i read once: no lead link passes; the positive control (eruption -> cold) is kept but its skill is 0.006, under the 0.05 line, so every kill reads "not powered"; 1 of 7 links into eruption and 3 of 16 into earthquakes kept on the learning part (row p-values too small); questions to Cowork. Before: step 1h read once: war and cold both killed (pooled skill -0.039 and -0.049; 0 of 100 shuffles pass); the matched periods beside show war-shocked years followed by onsets more often in 3 of 4 eras; disasters not readable walk-forward; the books' epidemic read beside still to run. Before: 2026-12-16, 11:50: step 4 read as first ruled (the 20-episode pool, mentions and export rows): 2 of 2,633 reports read name A's kind as B's cause, the question not readable (0 named links, 169 rest); 31.7% of the read pages name a fight; Code C's projection: the widened read cannot make it readable either; Nick's widened coverage and the Archive's copies written in and built, the 24-hour scan running, its pages waiting for Cowork; steps 1d, 1e and 1f written for Cowork's review, 1d's runner built; the NYT's missing months fetching on Nick's key and his reading of the terms (about 4 days). Before: 2026-12-15, 18:10: 1c's reading confirmed (Cowork, 17:54; refused stays 0 by construction); step 4's reader accepted as built, its one miss kept as known, the cues unchanged until the real pages are read; the real pages' sample measured: 5 of 20 still load, none of them about fighting by its title; the whole pick about 0.55 GB; the whole read waits for Cowork (inbox). Before: 14:00, step 1b accepted as read (Cowork, 13:30; one B root of 20 passes, 19, fight); step 1c written and its 13 links frozen, its read waiting for December 2026 and January 2027 and Nick's yes; step 4's reader built (57 of 58 stated causes on its pinned sentences, 0 time words, negations or denials read as causes); its real pages wait on their size (inbox). Before: 00:05, step 1b in review: master merged in, the whole suite passes (2,956 passed, 90 skipped). Before: 2026-12-14, 23:59, step 1b read once on 2026: one B root of 20 passes, cameo:19 (fight; skill 0.206 against B's base rate, 0.051 against the burst baseline), 16 killed, 3 neither; pooled 0.026 / -0.022 (Report). Before: 23:50, Cowork ruled the six readings (five yes; the bootstrap now counts every resample); right, wrong and refused per root added to the read's log. Before: 14:40, step 1b built and tested; GDELT 2026 fetched (889,786 rows kept), unread; 1b's links learned (2,951, before 2026, past the burst baseline). Before: 13:30, step 1b's three choices decided (Cowork, 13:12; the root gate tightened with a bootstrap interval); Nick's yes for GDELT 2026, "Yes, fetch it", fetched after this commit; step 4's question moved to 1b's read. Before: 2026-12-14, step 1 accepted as killed (Cowork, 2026-12-14; H-P9 falsified on 2024-2025); step 1b written on Nick's "Fresh test on 2026 news", its choices with Cowork and GDELT 2026's size with Nick; step 4 added on Nick's "yes" (2026-12-12). Before: 2026-12-13, step 1's gate measured: KILL, pooled Brier skill -0.027. Before: 2026-12-12, Nick's yes to both downloads, "Yes, both." (GDELT 2.0 export 2015-02-18 to 2025-12-31, streamed, about 1-3 GB kept; UCDP GED 26.1 with the 2026 candidates); the seed rules' format yes (Cowork), not 0015's registry); taker: Code C (a third Claude Code session, on Nick's "maybe we need one more agent"), step 1 first; step 2 waits for 0130's step 2 (the stress axes and the danger map it reacts through)
+status: in progress (Code C, 2026-12-23: step 1m amended before the read (Cowork, 15:47): B1 is GDELT 1.0, 1979-2023; the three-archive check matches; next the one read of all ten pairs)
 written: 2026-12-11 by Cowork · hypothesis: H-P9 (new) · follows: 0024 (the news archive), 0025 (world watch), 0026 (forecasts and the tree), 0093 (the web, told as reported), 0130 (the stress axes and the danger map), MoWM (one world per era, topic or domain)
 
 ## Why
@@ -1066,6 +1066,64 @@ The count never changes whether a link acts: the record decides that.
 
 ## Report
 <!-- the taker fills this in, one block a step, then sets status: review -->
+**Step 1m amended before the read: B1 is GDELT 1.0 over 1979-2023 (Code C, 2026-12-23; Cowork, 15:40 and 15:47;
+`validation/logs/history_1m_manifest_2026-12-23.json` rerun, `validation/logs/gdelt1_archive_check_2026-12-23.json`).
+Counts only; no effect read.**
+
+- **Why:** B1 from GDELT 2.0 starts in 2015-03, which left 18 or fewer clean shocks per kind in the learning
+  part. GDELT 1.0 has one source from 1979 on. Cowork chose to fetch it (option (a), 15:47).
+- **The fetch:** `validation/builders/gdelt1_counts_0134.py`, by column projection from the `hsilvosa/gdelt-events`
+  snapshot (open; cite the GDELT Project).
+  - **0.96 GB fetched** for 929 shards: event date, root code, the action's country, date added, source archive.
+    The columns 1f also needs were not added, because the 10 GB line was never near.
+  - 889,592,605 rows; 889,056,192 counted.
+  - 536,073 rows were left out: they are the 1920-01-01..06 anomaly (dates that can't be the event's).
+  - The snapshot leaves **date added empty on every row**, though GDELT's own files carry it (20130203 in the
+    annual and monthly ones). So no date-added rule is applied: 1f's ruling counts such rows as reported the day
+    after their event, and B1 counts by event day.
+  - Every day from 1979-01-01 to 2025-12-31 is present. Volume grows about a hundredfold, from 0.43 M events in
+    1979 to 66 M in 2015; B1's share of the month and the common movement take it out.
+- **1f's three-archive check, against GDELT's own files** (`validation/check_gdelt1_archives_0134.py`): one annual
+  (1995.zip), one monthly (200907.zip) and one daily (20140115.export.CSV.zip), downloaded from
+  data.gdeltproject.org. Row count, and a sha256 over the sorted (GLOBALEVENTID, SQLDATE, EventRootCode,
+  ActionGeo_CountryCode):
+
+  | archive | GDELT's rows | the snapshot's rows | sha256 |
+  |---|---|---|---|
+  | 1995.zip | 1,780,524 | 1,780,524 | match |
+  | 200907.zip | 1,489,073 | 1,489,073 | match |
+  | 20140115.export.CSV.zip | 154,905 | 154,905 | match |
+
+- **The amendment:**
+  - B1 = log((the country's events in the month + 0.5) / the month's events), from 1979-01 to 2023-12;
+  - learning to 2019-12; scored 2020-2023;
+  - the same 53 held-out countries (of 242); B2 unchanged (its counts are identical to the first manifest's).
+  - Code: `history_1m_series.py` (M0 1979-01, B1_FIRST 1979-01) and `exp_history_0134_1m.py` (B1 reads
+    `gdelt1/counts1.sqlite`; the positive control by decade beside).
+- **B1's clean shocks, before → after:**
+
+  | kind | learning | scored |
+  |---|---|---|
+  | earthquake | 18 → 202 | 19 → 36 |
+  | eruption | 6 → 78 | 6 → 19 |
+  | storm | 18 → 125 | 51 → 79 |
+  | flood | 72 → 344 | 124 → 227 |
+  | drought | 18 → 95 | 23 → 40 |
+
+- **The positive control by decade** (top two dose bands, learning part, beside; not lined):
+
+  | decade | candidates | clean |
+  |---|---|---|
+  | 1979-1989 | 29 | 17 |
+  | 1990-1999 | 33 | 16 |
+  | 2000-2009 | 206 | 58 |
+  | 2010-2019 | 179 | 57 |
+
+- **Read before:** B1 from GDELT 1.0 was never read for a link. 2.0's months 2017-2023 were read in 1b-1g, as
+  yes/no root events: another source and another measure.
+- **Places:** Guinea-Bissau is mapped to PU, by GDELT's own FIPS table. Palestine stays out: GDELT splits it into
+  WE and GZ. **25,352 of WFP's rows** are therefore unmapped in B2.
+
 **Step 1m: the manifest (Code C, 2026-12-23; `validation/logs/history_1m_manifest_2026-12-23.json`, committed before the read; it reads no effect).**
 - **Code:**
   - `validation/history_1m_shocks.py`: the shocks, floors, bands, crosswalk, held-out rule and clean baseline;

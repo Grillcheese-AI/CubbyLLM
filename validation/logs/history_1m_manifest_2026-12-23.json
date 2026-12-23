@@ -88,53 +88,54 @@
  "outcomes": {
   "B1": {
    "months": [
-    "2015-03",
+    "1979-01",
     "2023-12"
    ],
-   "events": 481914382,
-   "first": "2015-03",
+   "events": 780027910,
+   "source": "GDELT 1.0 (hsilvosa/gdelt-events snapshot; cite the GDELT Project)",
+   "first": "1979-01",
    "last": "2023-12",
    "countries_with_values": 242,
    "shocks": {
     "earthquake, learning": {
-     "candidates": 78,
-     "clean": 18
+     "candidates": 458,
+     "clean": 202
     },
     "eruption, learning": {
-     "candidates": 30,
-     "clean": 6
+     "candidates": 194,
+     "clean": 78
     },
     "storm, learning": {
-     "candidates": 125,
-     "clean": 18
+     "candidates": 634,
+     "clean": 125
     },
     "flood, learning": {
-     "candidates": 246,
-     "clean": 72
+     "candidates": 1185,
+     "clean": 344
     },
     "drought, learning": {
-     "candidates": 28,
-     "clean": 18
+     "candidates": 155,
+     "clean": 95
     },
     "earthquake, scored": {
-     "candidates": 50,
-     "clean": 19
+     "candidates": 70,
+     "clean": 36
     },
     "eruption, scored": {
-     "candidates": 14,
-     "clean": 6
+     "candidates": 30,
+     "clean": 19
     },
     "storm, scored": {
-     "candidates": 140,
-     "clean": 51
+     "candidates": 215,
+     "clean": 79
     },
     "flood, scored": {
-     "candidates": 293,
-     "clean": 124
+     "candidates": 469,
+     "clean": 227
     },
     "drought, scored": {
-     "candidates": 37,
-     "clean": 23
+     "candidates": 61,
+     "clean": 40
     }
    }
   },
@@ -226,6 +227,24 @@
      "clean": 36
     }
    }
+  }
+ },
+ "positive_control_by_decade": {
+  "1979-1989": {
+   "candidates": 29,
+   "clean": 17
+  },
+  "1990-1999": {
+   "candidates": 33,
+   "clean": 16
+  },
+  "2000-2009": {
+   "candidates": 206,
+   "clean": 58
+  },
+  "2010-2019": {
+   "candidates": 179,
+   "clean": 57
   }
  },
  "wrong_place": "drawn at the read by the fixed rule (it reads B1's level in the 12 months before)"

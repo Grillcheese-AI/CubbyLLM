@@ -4,7 +4,7 @@
     python validation/exp_history_0134_1m.py --manifest   # committed before the read; reads no effect
     python validation/exp_history_0134_1m.py --read       # the one read
 
-Data under ``$CUBBY_WORLDS``: ``cascades/events.sqlite`` (B1, GDELT), ``wfp/`` (B2, the yearly files 1990-2023),
+Data under ``$CUBBY_WORLDS``: ``gdelt1/counts1.sqlite`` (B1, GDELT 1.0; ``cascades/events.sqlite`` for the places), ``wfp/`` (B2, the yearly files 1990-2023),
 ``emdat/public_emdat_2026-12-21.xlsx`` (Nick's personal licence: the log holds results only), HazEL's earthquakes
 and eruptions. The parts, windows and lines are Build 4q's and its Acceptance block's; each module's docstring
 holds its own rules (``history_1m_shocks``, ``history_1m_series``, ``history_1m_epochs``).
@@ -50,7 +50,8 @@ def load():
     left = Counter()
     shocks = K.emdat(f"{base}/emdat/public_emdat_2026-12-21.xlsx", places, left) + K.hazel(base, places, left)
     grid = S.Grid(places.at)
-    b1, b1_info = S.b1(f"{base}/cascades/events.sqlite", grid)
+    b1, b1_info = S.b1(f"{base}/gdelt1/counts1.sqlite", grid)  # GDELT 1.0, 1979-2023 (Cowork, 15:47)
+    b1_info["source"] = "GDELT 1.0 (hsilvosa/gdelt-events snapshot; cite the GDELT Project)"
     files = sorted(f for f in glob.glob(f"{base}/wfp/wfp_food_prices_global_*.csv") if int(f[-8:-4]) <= 2023)
     b2, b2_info = S.b2(files, {v: k for k, v in places.iso3.items()}, grid)
     b2_info["files"] = [pathlib.Path(f).name for f in files]
@@ -133,9 +134,29 @@ def manifest(path):
                 n = sum(len(x[0]) for x in g)
                 kept = sum(int(E.clean_mask(ci, s, o, len(grid.countries), grid.n_months, 6).sum()) for ci, s, *_r in g)
                 man["outcomes"][out].setdefault("shocks", {})[f"{kind}, {part}"] = {"candidates": n, "clean": kept}
+    first_b1 = first_month(B["B1"][0])
+    learn = parts(shocks, places, grid, "B1", first_b1)["learning"]
+    man["positive_control_by_decade"] = {}
+    for lo, hi, name in decades(first_b1):
+        spec = [([i for i in learn[0][0] if lo <= shocks[i].month <= hi], lo, hi)]
+        g = groups(shocks, grid, spec, lambda s: s.band in K.TOP2)
+        o = others(grid, shocks, {int(i) for *_x, idx in g for i in idx})
+        man["positive_control_by_decade"][name] = {
+            "candidates": sum(len(x[0]) for x in g),
+            "clean": sum(int(E.clean_mask(ci, s, o, len(grid.countries), grid.n_months, 6).sum()) for ci, s, *_r in g)}
     man["wrong_place"] = "drawn at the read by the fixed rule (it reads B1's level in the 12 months before)"
     path.write_text(json.dumps(man, indent=1, ensure_ascii=False), encoding="utf-8")
     print(json.dumps(man, indent=1, ensure_ascii=False)[:4000])
+
+
+def decades(first):
+    """The learning part's decades, beside the positive control (Cowork, 15:47: "the early decades are thin")."""
+    out, lo = [], first + 6
+    for y0, y1 in ((1979, 1989), (1990, 1999), (2000, 2009), (2010, 2019)):
+        a, b = max(lo, S.month_of(y0, 1)), min(LEARN_END - OUT["B1"]["win"][1], S.month_of(y1, 12))
+        if a <= b:
+            out.append((a, b, f"{y0}-{y1}"))
+    return out
 
 
 def read(path, draws=E.DRAWS):
@@ -155,6 +176,11 @@ def read(path, draws=E.DRAWS):
               OUT["B1"], draws=draws)
     res["positive_control"] = dict(public(pos), passes=pos.get("n", 0) > 0 and pos["effect"] > 0 and pos["p"] <= 0.05
                                    and pos["interval"][0] > 0)
+    res["positive_control_by_decade"] = {}  # beside, not lined
+    for lo, hi, name in decades(first["B1"]):
+        spec = [([i for i in P["B1"]["learning"][0][0] if lo <= shocks[i].month <= hi], lo, hi)]
+        r = run(Bp["B1"], grid, shocks, groups(shocks, grid, spec, lambda s: s.band in K.TOP2), OUT["B1"], draws=draws)
+        res["positive_control_by_decade"][name] = public(r)
     res["negative_control"] = {}
     for o in B:
         lo, hi = first[o] + 9, LEARN_END
@@ -193,7 +219,8 @@ def read(path, draws=E.DRAWS):
             bands = [v for bd, v in out["by_band"].items() if bd != "none"]
             out["weaker"] = len(bands) > 1 and sign * bands[-1] <= sign * bands[0]
         res["scored"][key] = out
-    res["read_before"] = "B1's months 2017-2023 were read in 1b-1g as yes/no root events; volume is another measure"
+    res["read_before"] = ("B1 is GDELT 1.0, never read for a link; 2.0's months 2017-2023 were read in 1b-1g as "
+                          "yes/no root events, another source and another measure")
     path.write_text(json.dumps(res, indent=1, ensure_ascii=False), encoding="utf-8")
     print(json.dumps(res, indent=1, ensure_ascii=False))
 
