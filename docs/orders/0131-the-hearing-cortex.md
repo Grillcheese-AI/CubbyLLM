@@ -718,13 +718,15 @@ only).
   | | vowel | stop | fricative | affricate | nasal | approximant |
   |---|---|---|---|---|---|---|
   | filterbank, clean | 92.6% | 77.4% | 74.3% | 31.0% | 63.7% | 42.5% |
+  | A1, clean | 82.6% | 66.5% | 66.0% | 15.9% | **40.3%** | 33.0% |
   | STG, clean | 80.3% | 67.5% | 61.3% | 15.9% | **35.7%** | **25.7%** |
   | filterbank, 10 dB | 91.3% | 66.0% | 61.6% | 15.9% | 45.8% | 32.0% |
   | A1, 10 dB | 75.0% | 45.4% | 51.1% | 3.5% | 21.1% | 20.1% |
   | STG, 10 dB | 69.6% | 44.4% | 45.2% | 6.2% | 25.5% | 20.0% |
 
   Clean, the STG loses most on the steady voiced classes (nasals -28, approximants -17). At 10 dB, A1 already loses
-  what the STG loses. A1 clean is added to the log when its fit ends; it decides whether stage A runs.
+  what the STG loses. **A1 clean already loses 23.4 points on nasals** (approximants 9.5): by the rule below, stage A
+  runs.
 
 **The rework's grid** (proposed; nothing runs before Cowork's yes). All off by default (meta keys at today's values,
 today's outputs bit for bit), development material only.
