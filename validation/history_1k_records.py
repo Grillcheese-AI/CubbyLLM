@@ -112,6 +112,25 @@ def ghd(base: pathlib.Path) -> dict[str, dict[int, float]]:
 
 
 def allen_unger(base: pathlib.Path) -> tuple[dict[str, tuple[set, set]], dict]:
+    series, left_out = au_series(base)
+    out: dict[str, tuple[set, set]] = {}
+    for (market, _, _), vals in series.items():
+        ev, cov = set(), set()
+        for t in vals:
+            f = E.fires("price", vals, t)
+            if f is not None:
+                cov.add(t)
+                if f:
+                    ev.add(t)
+        e, c = out.setdefault(market, (set(), set()))
+        e |= ev
+        c |= cov
+    return out, left_out
+
+
+def au_series(base: pathlib.Path) -> tuple[dict[tuple, dict[int, float]], dict]:
+    """(market, grain, variety) -> year -> the median of that year's `Standardized Value`; rows naming Clark or
+    Mitchell in `Sources` left out (1k; also 1l's continuous price changes)."""
     z = zipfile.ZipFile(base / ALLEN_UNGER)
     series: dict[tuple, dict[int, list[float]]] = defaultdict(lambda: defaultdict(list))
     dropped = defaultdict(int)
@@ -127,20 +146,8 @@ def allen_unger(base: pathlib.Path) -> tuple[dict[str, tuple[set, set]], dict]:
             y, v = _num((r.get("Year") or "").strip()), _num((r.get("Standardized Value") or "").strip())
             if y is not None and v is not None and float(y).is_integer():
                 series[(market, grain, (r.get("Variety") or "").strip())][int(y)].append(v)
-    out: dict[str, tuple[set, set]] = {}
-    for (market, _, _), by_year in series.items():
-        vals = {y: statistics.median(v) for y, v in by_year.items()}
-        ev, cov = set(), set()
-        for t in vals:
-            f = E.fires("price", vals, t)
-            if f is not None:
-                cov.add(t)
-                if f:
-                    ev.add(t)
-        e, c = out.setdefault(market, (set(), set()))
-        e |= ev
-        c |= cov
-    return out, {"files_with_rows_left_out": len(dropped), "rows_left_out": sum(dropped.values()),
+    med = {k: {y: statistics.median(v) for y, v in by_year.items()} for k, by_year in series.items()}
+    return med, {"files_with_rows_left_out": len(dropped), "rows_left_out": sum(dropped.values()),
                  "series": len(series)}
 
 
