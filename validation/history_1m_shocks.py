@@ -68,6 +68,12 @@ HAZEL_ALIAS = {
 }
 
 
+# Codes in GDELT's own FIPS table (gdeltproject.org/data/lookups/FIPS.country.txt, read 2026-12-23) that have no
+# country-level place row in the store: added by that table's name, with no centroid (no wrong place for them).
+# "State of Palestine" stays out: the table gives two codes for it (WE, West Bank; GZ, Gaza Strip).
+FIPS_EXTRA = {"PU": "Guinea-Bissau"}
+
+
 def fold(s: str) -> str:
     return re.sub(r"[^a-z]", "", unicodedata.normalize("NFKD", s or "").encode("ascii", "ignore").decode().lower())
 
@@ -103,6 +109,10 @@ class Places:
             self.by_name[fold(name)] = fips
             self.at[fips] = (name, lat, lon)
         con.close()
+        for fips, name in FIPS_EXTRA.items():
+            if fips not in self.at:
+                self.by_name[fold(name)] = fips
+                self.at[fips] = (name, None, None)
         self.iso3: dict[str, str] = {}         # FIPS -> ISO3, filled as EM-DAT's names match
         self.unmatched: Counter = Counter()
 

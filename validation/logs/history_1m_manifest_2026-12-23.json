@@ -5,7 +5,7 @@
  "reads": "no window mean, no effect",
  "shocks": {
   "flood": 1824,
-  "drought": 232,
+  "drought": 233,
   "storm": 951,
   "earthquake": 1432,
   "eruption": 688
@@ -16,7 +16,6 @@
   "storm: country not matched": 1,
   "drought: below the floor": 158,
   "drought: no start month": 39,
-  "drought: country not matched": 1,
   "earthquake: below the floor": 5257,
   "earthquake: no start month": 7,
   "earthquake: country not matched": 4,
@@ -28,7 +27,6 @@
   "Pacific Ocean": 7,
   "USA TERRITORY": 3,
   "State of Palestine": 1,
-  "Guinea-Bissau": 1,
   "WALLIS AND FUTUNA (FRENCH TERRITORY)": 1
  },
  "held_out_countries": [
@@ -50,6 +48,7 @@
   "FIPS:SV",
   "GBR",
   "GHA",
+  "GNB",
   "GUY",
   "HUN",
   "IRQ",
@@ -85,7 +84,7 @@
   "ZAF",
   "ZWE"
  ],
- "countries": 241,
+ "countries": 242,
  "outcomes": {
   "B1": {
    "months": [
@@ -95,7 +94,7 @@
    "events": 481914382,
    "first": "2015-03",
    "last": "2023-12",
-   "countries_with_values": 241,
+   "countries_with_values": 242,
    "shocks": {
     "earthquake, learning": {
      "candidates": 78,
@@ -140,11 +139,11 @@
    }
   },
   "B2": {
-   "rows_read": 2505441,
-   "rows_unmapped": 88883,
-   "series": 58241,
-   "series_24m": 35621,
-   "country_months": 14169,
+   "rows_read": 2568972,
+   "rows_unmapped": 25352,
+   "series": 60276,
+   "series_24m": 37060,
+   "country_months": 14332,
    "high_inflation_left_out": 257,
    "files": [
     "wfp_food_prices_global_1990.csv",
@@ -184,7 +183,7 @@
    ],
    "first": "1991-01",
    "last": "2023-12",
-   "countries_with_values": 84,
+   "countries_with_values": 85,
    "shocks": {
     "earthquake, learning": {
      "candidates": 337,
@@ -223,8 +222,8 @@
      "clean": 212
     },
     "drought, scored": {
-     "candidates": 56,
-     "clean": 35
+     "candidates": 57,
+     "clean": 36
     }
    }
   }
