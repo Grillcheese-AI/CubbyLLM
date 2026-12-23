@@ -46,8 +46,8 @@ sys.path.insert(0, str(ROOT / "validation"))
 
 __wiring__ = "STANDALONE"
 
-SHA = {"test.jsonl": "4529979449cfa7b86e2fcd2171611d9e6b29504b3d0ea4696bbb432f39dfb3c3",  # registered before the read
-       "test_a2.jsonl": "2b08403f30cf782c6cabd2570f3c6bc03f5bbcad92b9a9784bae7d9959b12ba4"}
+SHA = {"test.jsonl": "23b66b7984db822ff074608c2460a3575fa657e6d0570ff8fd1fc87bbe7d36c5",  # the corrected test (Cowork, 18:53), registered before its read
+       "test_a2.jsonl": "7c355fec6e5d9e61a8abc8dfab77114093692b5e36f6d4e2d20668b9287dd927"}
 CANON = {"power in": "power", "power out": "power", "voltage": "supply voltage", "battery voltage": "supply voltage",
          "volume": "water amount"}
 PHYSICAL_NOT = {"", "position"}

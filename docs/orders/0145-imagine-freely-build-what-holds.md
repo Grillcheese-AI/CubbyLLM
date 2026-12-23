@@ -63,6 +63,9 @@ respect a specific law on earth as an example (gravity)".
 - Robots and sensors acting on the checks; laws beyond the five (each new law, its own line, later).
 
 ## Report
+
+**On the request-reading bench's dev set, the guard never contradicted the truth where the roles were read right: 543 agree, 73 ask, 0 contradict** (`validation/logs/0145_bench_dev_rules_2026-12-23.json`; Cowork, 18:53).
+
 <!-- Claude Code fills this in, then sets status: review -->
 **After the kill: the one "holds", option (c), the three imagine refusals (Code C, 2026-12-23; Cowork, 16:46).**
 
@@ -286,13 +289,13 @@ respect a specific law on earth as an example (gravity)".
       the spent sets are already measured (`0145_c_dev_2026-12-23.json`).
   - **The line, registered now:** a trained reader replaces the rules only if, on this test, it reaches at least
     the rules' own kind right and roles right, with law-breaking passed at 0 through the guard.
-- **The bench's rows, each read once at `f1f3ba7` from a clean worktree** (MoWM `a4724ec`;
+- **The bench's rows, first read: frame and language confounded on F5 and F7** (each read once at `f1f3ba7` from a clean worktree (MoWM `a4724ec`;
   `validation/logs/0145_bench_rules_2026-12-23.json`, `validation/logs/0145_bench_seat_2026-12-23.json`):
 
   | row | kind right | roles right | law-breaking passed | caught | holding refused | imagine refused | A2 kind |
   |---|---|---|---|---|---|---|---|
   | **the rules with the guard** | **200 of 300** | **28 of 200** | **0** | 11 of 100 | 90 of 100 | 92 of 100 | 0 of 60 |
-  | the seat as mounted | 0 of 300 | 0 of 200 | (no reading in the guard's form) | | | | 0 of 60 |
+  | the seat as mounted (read on the first test; it stands, Cowork 18:53) | 0 of 300 | 0 of 200 | (no reading in the guard's form) | | | | 0 of 60 |
   | the 1B | (empty) | | | | | | |
 
   - **The rules:**
@@ -672,3 +675,19 @@ first). In progress.**
   2. The bending law (above): a source for it, or should a cantilever stay "can't check"?
   3. How should the host reach MoWM: an import path that doesn't start the GPU, or a small call over the VM's
      channel (the VM world-calls spec)?
+- **The corrected test, registered before its read** (Cowork, 18:53):
+  - **The fix:** the plan steps the frame fastest, then the language, then the scenario.
+  - **A second confound, found while fixing:** in the one-frame groups (I3, A1, A2), scenario and language had
+    also moved together, even scenarios English and odd French. The same fix covers it.
+  - **A test pins it:** every frame and every scenario has both languages, on every side.
+  - **Dev changes too** (A1 had the second confound), so its sha256 is new. The first files are kept aside in
+    `_first_read/`.
+
+    | file | sha256 |
+    |---|---|
+    | `dev.jsonl` | `c91032fd33c13b718a4068f6d1ec95de5b28a4075b6cac2934c745fc7ab8c62e` |
+    | `test.jsonl` | `23b66b7984db822ff074608c2460a3575fa657e6d0570ff8fd1fc87bbe7d36c5` |
+    | `test_a2.jsonl` | `7c355fec6e5d9e61a8abc8dfab77114093692b5e36f6d4e2d20668b9287dd927` |
+
+  - **What is read:** the rules' row, once, unchanged. The seat's row stands from the first read. The 1B's line
+    is taken from this read's rules row.

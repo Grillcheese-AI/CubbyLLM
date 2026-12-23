@@ -171,7 +171,9 @@ def sample(i: int, side: str, frame: str, scen: str, truth: str, lang: str, rng,
 
 
 def plan(side: str) -> list:
-    """(frame, scenario, truth) for every sample of a side, balanced over scenarios and languages."""
+    """(frame, scenario, truth, lang) for every sample of a side. The frame steps fastest, then the language, then
+    the scenario, so no two of them move together. The first test stepped frame and language on one counter
+    (F5 English only, F7 French only) and, in one-frame groups, scenario and language (Cowork, 18:53: corrected)."""
     out, scens = [], list(SC.S)
     if side == "test":
         groups = [(("F5", "F7"), "breaks", 100), (("F5", "F7"), "holds", 80), (("F5", "F7"), "asks", 20),
@@ -182,14 +184,15 @@ def plan(side: str) -> list:
         groups = [(("F1", "F2", "F3", "F4", "F6"), t, 400) for t in ("holds", "breaks", "asks")] + \
                  [(("I1", "I2", "I4"), "-", 400), (("A1",), "-", 400)]
     for frames, truth, n in groups:
-        out += [(frames[j % len(frames)], scens[(j // len(frames)) % len(scens)], truth) for j in range(n)]
+        k = len(frames)
+        out += [(frames[j % k], scens[(j // (2 * k)) % len(scens)], truth, ("en", "fr")[(j // k) % 2]) for j in range(n)]
     return out
 
 
 def build(side: str, F: dict, seed: int) -> list:
     rng = random.Random(seed)
     real = "test" if side in ("test", "a2") else "dev"
-    return [sample(i, real, fr, sc, tr, ("en", "fr")[i % 2], rng, F) for i, (fr, sc, tr) in enumerate(plan(side))]
+    return [sample(i, real, fr, sc, tr, lang, rng, F) for i, (fr, sc, tr, lang) in enumerate(plan(side))]
 
 
 def main() -> None:

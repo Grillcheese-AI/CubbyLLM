@@ -73,3 +73,14 @@ def test_imagine_carries_numbers_and_the_same_seed_gives_the_same_set(sets):
 
     assert all(r["quantities"] for r in sets["test"] if r["kind"] == "imagine")
     assert RB.build("test", B.load_facts(), 1) == sets["test"]
+
+
+def test_frame_language_and_scenario_do_not_move_together(sets):
+    from collections import Counter
+
+    for side in ("dev", "test", "a2"):
+        cells = Counter((r["frame"], r["lang"]) for r in sets[side])
+        frames = {r["frame"] for r in sets[side]}
+        assert all(cells[(f, lang)] for f in frames for lang in ("en", "fr")), side
+        sl = Counter((r["scenario"], r["lang"]) for r in sets[side])
+        assert all(sl[(s, lang)] for s in {r["scenario"] for r in sets[side]} for lang in ("en", "fr")), side
