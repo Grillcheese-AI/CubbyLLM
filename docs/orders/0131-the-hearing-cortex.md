@@ -761,7 +761,7 @@ today's outputs bit for bit), development material only.
 | today (A1 set at rest) | 65.0% | 52.0% | 58.5% | 67.4% | 54.7% |
 | A1 at 2% on speech | 66.4% | 53.2% | **59.8%** | 70.0% | 54.9% |
 | A1 at 3% on speech | 66.7% | 52.6% | 59.6% | 70.2% | 54.6% |
-| A1 at 5% on speech | 66.1% | 52.7% | 59.4% | 70.1% | — |
+| A1 at 5% on speech | 66.1% | 52.7% | 59.4% | 70.1% | 54.1% |
 
 - **The pick: A1 at 2% on speech** (offset -0.104). It gains 1.3 points of STG, and almost nothing at 10 dB: the
   calibration closes little of the gap.
