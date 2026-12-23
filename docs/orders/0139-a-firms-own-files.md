@@ -1004,3 +1004,35 @@ only, the glossary on; `validation/logs/typed_estimate_0139_2026-12-23.json`):
 - **r6-005, r6-006 and r6-078** (two attributes before) answer right through fix 3 alone, as Cowork expected.
 - **No right answer was lost to fix 2** (no echo).
 - **Frozen for round 7: `ed9ba81`,** configuration (a): `typed_read_0139.py --then none`, `CB_FIRM_GLOSSARY=1`.
+
+### The 13 right answers fix 1 cost, by cause (Cowork, 17:13)
+Each now refuses with "a word left over"; re-bound at `ed9ba81` to name the word.
+- **"number" or "numéro" with no kind asked (12):** A072, r2-015, r5-028, r5-032, r6-029, r6-030 ("number"); F018,
+  F022, r3-093, r4-090, r5-078, r6-086 ("numéro"). Each answered from a cell whose header the other words named; the
+  word once excused as a kind is now enforced, and no kind was asked.
+- **"time" (1):** r4-173.
+- These are the first rows for the coverage order.
+
+### Round 7, the first of the two, read once (Code A, 2026-12-23; Cowork's set of 17:13): 0 wrong, the N line missed
+- **The read:** `validation/firm_0139_round7.local.json`, its sha256 checked first (`767c2ba1…`).
+  - Four clean worktrees at `ed9ba81`; sockets refused; `binder.FITTED` has 25 rules, listed in each log.
+  - Logs: `validation/logs/round7_0139_{a,b,c,d}_2026-12-23.json`.
+- **The lines:** N 53 of 81; M 24 of 34; absent 57 of 60; the kill is one wrong.
+
+  | configuration | N of 81 | M of 34 | absent | wrong |
+  |---|---|---|---|---|
+  | **(a) the typed path alone: the line** | **46: missed** | 25: met | 60 | **0** |
+  | (b) then passages under the typed check | 46 | 25 | 60 | 0 |
+  | (c) then today's tiers | 54 | 26 | 59 | **2:** r7-145 (absent), r7-186 (change) |
+  | (d) today's tiers alone | 47 | 25 | 59 | **2:** r7-145, r7-186 |
+
+- **(a): 0 wrong of 71 replies stating a value, but N is 7 under its line.** Round 7 is therefore not clean on its
+  lines, and it doesn't count as the first of the two.
+- **Why (a) missed N** (the 46 N and M rows not right are all "I don't know"):
+  - a word left over (20);
+  - no attribute (8);
+  - no thing (6; 5 of them disagree rows over documents);
+  - two attributes (4), two rows of one key (3), two things (2), the named header's type (1).
+- **(c)'s and (d)'s two wrong answers come from today's tiers, not the typed path.** Both are cell replies on rows the
+  typed path refuses.
+- **Disputed rows:** none.
