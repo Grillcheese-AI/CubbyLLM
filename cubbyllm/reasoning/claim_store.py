@@ -77,3 +77,27 @@ def _subject_items(worlds, fact) -> set:
         if callable(f):
             out |= set(f(fact) or ())
     return out
+
+
+def store_values(worlds):
+    """``(item, relation label) -> {value items}``: the store's own truthy statements of that relation for that item
+    (``wd_store_values.kept``), or None when no store is mounted. For guard 1's fallback (Cowork, 2026-12-23): when the
+    loop's fact records no item, the claim check reads R of S's one item from the store itself; the loop is unchanged."""
+    from .planner import normalize
+    ask = _store_ask(worlds)
+    world = next((w for w in _flat(worlds) if type(w).__name__ == "WdStoreWorld"), None)
+    labels = getattr(world, "_pid_label", None) or {}
+    if ask is None or not labels:
+        return None
+    by_label = {normalize(lab): pid for pid, lab in labels.items()}
+    changes = set(getattr(world, "_ts_pids", ()) or ())
+
+    def values(item: str, rel: str) -> set:
+        from cubbyllm.worlds import wd_store_values as vals
+        pid = by_label.get(normalize(rel))
+        if pid is None:
+            return set()
+        e = ask({"op": "get", "id": item}) or {}
+        return {s["value"]["entity"] for s in e.get("statements", []) if s.get("pid") == pid
+                and vals.kept(s, pid in changes) and isinstance(s.get("value"), dict) and s["value"].get("entity")}
+    return values

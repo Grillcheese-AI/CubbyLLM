@@ -28,7 +28,7 @@ import pathlib
 import re
 
 from . import claim, premise
-from .claim_store import _subject_items, store_ids, store_within  # noqa: F401  (re-exported)
+from .claim_store import _subject_items, store_ids, store_values, store_within  # noqa: F401  (re-exported)
 from .planner import normalize
 
 __wiring__ = "WIRED"
@@ -136,7 +136,23 @@ def _year(rec: dict) -> str | None:
     return m.group(1) if m and rec.get("tier") == "as_of" else None
 
 
-def verdict(text: str, worlds, ask, fr_table: dict | None = None, pin=None, ids=None, within=None) -> dict | None:
+def by_store(res: dict, got, ids, store_vals) -> list | None:
+    """Guard 1's fallback: S's one item (exactly one item holds the name, label or alias, either language), the store's
+    own values of R for it, and the loop's certified answer among them; then those values (as items) count as held.
+    None otherwise: then there is no "no"."""
+    if store_vals is None or ids is None:
+        return None
+    items = ids(res["subj"])
+    if len(items) != 1:
+        return None
+    held = store_vals(next(iter(items)), res["rel"])
+    if not held or not ids(got) & held:
+        return None
+    return sorted(held)
+
+
+def verdict(text: str, worlds, ask, fr_table: dict | None = None, pin=None, ids=None, within=None,
+            store_vals=None) -> dict | None:
     """The claim's verdict (module doc), or None when ``text`` states no claim. ``worlds``: the routed world first;
     ``ask(question) -> record``: the ask loop (its ``answer``, ``verified``, ``tier``, ``reply``, ``hop_values``);
     ``ids(text) -> {item ids}`` (``store_ids``): X matched by item and alias; None: "yes" by the words, and no "no".
@@ -179,22 +195,27 @@ def verdict(text: str, worlds, ask, fr_table: dict | None = None, pin=None, ids=
         return {**out, "why": "several_values"}
     if c["time"] == "past" and rel not in FIXED:
         return {**out, "why": "past_changes"}
-    seen = [_match(x, v, ids) for v in held]
-    if None in seen:                                     # X or a held value names no item the lookup knows
+    xs = ids(x)
+    held_sets = [ids(v) for v in held]                   # each held value as its items
+    if not xs or not all(held_sets):                     # X or a held value names no item the lookup knows
         return {**out, "why": "no_off_unresolved"}
-    if any(seen):
+    if any(xs & h for h in held_sets):
         return {**out, "why": "x_held"}
     last = (rec.get("trace") or [None])[-1]              # guard 1 (Cowork): the loop's subject is the claim's S
     subj = _subject_items(worlds, last) if last else set()
-    if len(subj) != 1:
-        return {**out, "why": "no_off_subject_unrecorded"}
-    if not subj & ids(res["subj"]):
+    if len(subj) != 1:                                   # no item recorded: the store's own R of S's one item, when the
+        store = by_store(res, got, ids, store_vals)      # name is one item's and the store holds the loop's answer
+        if store is None:
+            return {**out, "why": "no_off_subject_unrecorded"}
+        out["subject_by"] = "store"
+        if xs & set(store):
+            return {**out, "why": "x_held"}
+        held_sets += [{q} for q in store]
+    elif not subj & ids(res["subj"]):
         return {**out, "why": "no_off_other_subject"}
     if within is None:                                   # guard 2: no "no" across containment (Malaga in Spain)
         return {**out, "why": "no_off_no_containment_check"}
-    xs = ids(x)
-    for v in held:
-        vs = ids(v)
+    for vs in held_sets:
         if any(a in within(b) for a in xs for b in vs) or any(b in within(a) for a in xs for b in vs):
             return {**out, "why": "containment"}
     for w in worlds:                                     # a "no" whose X is S's under another relation: not quite
@@ -253,7 +274,7 @@ def turn(brain, text: str, route: dict | None, feedback: str | None, dont_know: 
     first = world if world is not None else getattr(loop, "world", None) or held_by.get((route or {}).get("world") or "facts")
     ws = [first] + [w for w in held_by.values() if w is not first]
     ws = [w for w in ws if w is not None]
-    v = verdict(text, ws, ask, pin=pin, ids=store_ids(ws), within=store_within(ws))
+    v = verdict(text, ws, ask, pin=pin, ids=store_ids(ws), within=store_within(ws), store_vals=store_values(ws))
     getattr(brain, "trace", lambda kind, **d: None)("claim", verdict=v["verdict"], why=v["why"], asked=v["asked"])
     said = premise.line(v["premise"]) if v["verdict"] == "which" else v["reply"]
     rec = brain.chat.mediate(text, [said, dont_know] if said else [dont_know], rejected=[], feedback=feedback)

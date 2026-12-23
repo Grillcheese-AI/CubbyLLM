@@ -300,3 +300,22 @@ def test_the_verdict_is_the_same_whichever_route_the_phrasing_takes(monkeypatch)
     talk = [CT.turn(b, t, {"world": "facts", "cortex": "talk"}, None, "x")["claim"]["verdict"] for t in texts]
     board = [CT.turn(b, t, {"world": "facts"}, None, "x", world=shared)["claim"]["verdict"] for t in texts]
     assert talk == board == ["which", "which"]
+
+
+def test_guard_1s_store_fallback_when_the_loops_fact_records_no_item(monkeypatch):
+    """Cowork, 2026-12-23: the loop unchanged; the claim check reads R of S's one item from the store, and only when
+    the name is one item's and the store holds the loop's answer."""
+    monkeypatch.setattr(CT, "_subject_items", lambda worlds, fact: set())             # the loop's fact: no item
+    ask = _loop({"What was the place of birth of Mozart?": "Salzburg"})
+    agree = lambda item, rel: {"salzburg"} if item == "mozart" else set()             # noqa: E731
+    r = CT.verdict("Was Linz the place of birth of Mozart?", [], ask, ids=_ids, within=_within, store_vals=agree)
+    assert (r["verdict"], r.get("subject_by")) == ("no", "store")
+    held = CT.verdict("Was Linz the place of birth of Mozart?", [], ask, ids=_ids, within=_within,
+                      store_vals=lambda item, rel: {"salzburg", "linz"})
+    assert held["why"] == "x_held"                                                   # the store holds Linz too
+    other = CT.verdict("Was Linz the place of birth of Mozart?", [], ask, ids=_ids, within=_within,
+                       store_vals=lambda item, rel: {"vienna"})                       # the store disagrees with the loop
+    assert other["why"] == "no_off_subject_unrecorded"
+    two = lambda t: {"q1", "q2"} if "mozart" in t.lower() else _ids(t)               # noqa: E731
+    many = CT.verdict("Was Linz the place of birth of Mozart?", [], ask, ids=two, within=_within, store_vals=agree)
+    assert many["why"] == "no_off_subject_unrecorded"                                # two items hold the name
