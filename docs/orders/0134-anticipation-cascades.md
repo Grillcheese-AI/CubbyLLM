@@ -1,5 +1,5 @@
 # 0134 — Anticipation: the router sees an event that may cascade, and Cubby gets ready before it does
-status: review (Code C, 2026-12-23: 1m accepted; 1n read once: drought -> food prices fails (-0.020 [-0.061, 0.019], 15 shocks), closed for this data; where link-learning goes next is Nick's)
+status: closed (Cowork, 2026-12-23: the method holds (both controls, in 1l and 1m); one link passes, eruption to news attention; no human-side link in this data. Where link-learning goes next is Nick's)
 written: 2026-12-11 by Cowork · hypothesis: H-P9 (new) · follows: 0024 (the news archive), 0025 (world watch), 0026 (forecasts and the tree), 0093 (the web, told as reported), 0130 (the stress axes and the danger map), MoWM (one world per era, topic or domain)
 
 ## Why
