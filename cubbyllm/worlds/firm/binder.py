@@ -145,8 +145,11 @@ def bind(typed, question: str) -> dict:
     thing_words = {w for w in content if W.found(w, named)}    # through the glossary too ("facture", "projet")
     table_words = {w for w in content if W.found(w, table)}    # used, but still free to name a column ("rate card")
     named_words = thing_words | table_words
-    free = content - thing_words
+    free = content - named_words                         # the table's own words name a column only when no other
     cands = [(r, c) for r in rows for c in r["cells"][1:] if any(W.found(w, W.bag(c["header"])) for w in free)]
+    if not cands:                                        # word does ("rate" in rate_card and "Rate (CAD)")
+        free = content - thing_words
+        cands = [(r, c) for r in rows for c in r["cells"][1:] if any(W.found(w, W.bag(c["header"])) for w in free)]
     if want == YESNO:                                    # a yes or no: the one cell whose value it names, if one
         said = [(r, c) for r in rows for c in r["cells"][1:] if any(W.found(w, W.bag(c["value"])) for w in free)]
         if len({W.fold(c["header"]) for _r, c in said}) == 1:
