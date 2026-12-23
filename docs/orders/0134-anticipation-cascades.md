@@ -310,6 +310,23 @@ Cowork's review first. Only the column names of the files below have been seen. 
        of the history books, duplicates dropped by hash, and `historical_facts.jsonl` stays out. Counts are given
        by word; the books are internal research only, with counts in the repo and never passages. 0134's rule on
        0094 covers 0094's extracted events only, so this read may run now.
+   - **The ratio forecast, for a held-out set only** (Cowork, 2026-12-23, 05:25; written before any data it will
+     read, never run on 1h's data, not even as exploratory, since the matched periods already show what it would
+     say there):
+     - *The forecast* for a shocked polity-year in era e is the ratio times era e's base rate, capped at 1. The ratio
+       is the onset rate among shocked polity-years in the earlier eras, divided by the rate among calm ones. If the
+       calm rate is 0 or no earlier era exists, there is no forecast and the era is not scored.
+     - *The line:* 1h's, unchanged. At least 20 shocked polity-years scored. Pooled Brier skill of at least 0.05
+       against the era base rate, with the 2.5th percentile of the block bootstrap over regions (1,000 resamples,
+       seed 0) above 0. Skill above 0 in at least 3 of the eras scored, or in all of them if fewer than 4 are
+       scored. Kill: pooled skill at or below 0.
+     - *Shuffled:* 100 circular shifts of each polity's shocks (seed 0). Five or more passing: "timing not shown".
+     - *Held-out sets:*
+       - For **war**, none exists: Brecke's record starts at 900 (Europe) and 1400 (elsewhere), and 1h read all of
+         it. It stays an open hypothesis until a later Seshat or CrisisDB release adds polities or crises.
+       - For **cold**, the polity-years from 1 to 899 CE, where PAGES 2k has Europe and the Arctic from 1 CE and
+         Antarctica from 167. 1h never read them, since its panel starts at 900. Eras 1-299, 300-599 and 600-899
+         would be read walk-forward, the first learned from and never scored. Cowork decides whether it runs.
 
 **Step 2: the router reacts** (`CB_ANTICIPATE=1`).
 
@@ -558,7 +575,8 @@ Log: `validation/logs/exp_history_0134_1h_2026-12-23.json` (counts and scores on
 - **Beside, all killed:** P alone (war -0.028, cold -0.059); W = 10 (-0.025, -0.039); W = 50 (-0.113, -0.065);
   Brecke's 32-death floor (-0.047, 2,134 shocked polity-years).
 - **Shuffled:** 0 of 100 draws pass, for either kind. Chance alone passes nothing here, and neither does the read.
-- **The matched periods, beside (not a line), show something the line does not.** In three of the four scored eras,
+- **Seen after the read (Cowork, 05:25: the kill stands; this is not evidence for a link).** The matched
+  periods, beside and not a line, show something the line does not. In three of the four scored eras,
   onsets follow war years more often than calm years:
 
   | Era | Shocked rate | Calm rate |
@@ -574,10 +592,9 @@ Log: `validation/logs/exp_history_0134_1h_2026-12-23.json` (counts and scores on
     rate forward, while each era's base rate moves. The 900-1399 era (Europe only, none of its 140 war-shocked
     polity-years followed by an onset) pulls the forecast for 1400-1599 down. In 1600-1799 the forecast is about
     0.06, while war-shocked years ran at 0.145.
-  - A forecast built from the earlier eras' *ratio* of shocked to calm onset rates, scaled by the era's base rate,
-    would test the gap the matched periods show. That is a new design, chosen after seeing this read, so it is not
-    a result. It is for Cowork to rule on, and any read of it would be exploratory on these data.
-- **Disasters were not read:** EM-DAT begins in 1900, the last era, so the walk-forward has no earlier era to learn
+  - A forecast built from the ratio of shocked to calm onset rates is now written into Build 4l for a held-out
+    set only (Cowork, 05:25). It is not run on these data.
+- **Disasters are out of 1h** (Cowork, 05:25): EM-DAT begins in 1900, the last era, so the walk-forward has no earlier era to learn
   from. The argument for a disaster shock in 1h does not hold as written. It would need its own design, for
   example years within 1900-1999.
 - **Caveats:**
