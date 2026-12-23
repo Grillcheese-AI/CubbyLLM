@@ -234,3 +234,16 @@ def test_the_french_reply_elides_de_before_a_vowel():
     s.add("village is the instance of Ashkarlet")
     r = P.screen(s, "Si Atlantis est la nature de l'élément d'Ashkarlet, qu'en dites-vous ?", fr_table=FR)
     assert P.line(r) == "Votre question dit Atlantis ; pour la nature de l'élément d'Ashkarlet, j'ai village."
+
+
+def test_a_relation_of_several_words_asks_its_name_back_on_its_subject():
+    """Found on order 0017's way (2026-12-23): the reader cut "the place of birth of S" at the first " of ", so the
+    namesake check asked about "birth of S" and never asked the name back."""
+    from cubbyllm.reasoning.planner import Triple
+    w = _store()
+    w.add("Ulm is the place of birth of Albert Einstein")
+    two = {q: [(f"{c} is the occupation of Albert Einstein", Triple(obj=c, rel="occupation", subj="Albert Einstein"))]
+           for q, c in (("Q937", "physicist"), ("Q99", "footballer"))}
+    w.namesakes = lambda name: two if name == "Albert Einstein" else {}
+    r = _screen("Given that Ulm is the place of birth of Albert Einstein, what is its population?", w)
+    assert (r["code"], r["subj"]) == ("ambiguous_entity", "Albert Einstein")

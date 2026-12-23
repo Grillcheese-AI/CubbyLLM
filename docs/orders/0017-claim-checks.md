@@ -110,6 +110,13 @@ question. Under the kill line, **agreeing with a false premise is a wrong answer
       would have been right.
 - **Not verified here:**
 - **Found on the way:**
+  - **c130: the verdict moved with the route** (fixed in `940d6fb`). The neutral phrasing took the reasoning route,
+    where the board's path handed the claim check the loop's world. The tag and leading phrasings took the talk route,
+    where the brain's turn handed it the small facts world first. `premise.screen` checks namesakes only on its first
+    world, so there it never asked the name back. The loop's world now comes first on both paths, and a test pins one
+    verdict whichever route a phrasing takes. On the way: 0135's reader cut "the place of birth of S" at the first
+    " of ", so no English claim on a relation of several words ever asked its name back. The claim check reads the
+    subject itself; 0135's screen is fixed too (its Report).
   - **Certified is not correct (run 2).** Two of the loop's certified answers are about another item: Pieter Brueghel
     l'Ancien's birthplace was seeded "ancien" and answered "Marseille"; Sabine Bau's was seeded "bau" and answered
     "Takarazuka". The store holds the right values (Bree and Breda; Würzburg), so this is an entity-resolution error,
