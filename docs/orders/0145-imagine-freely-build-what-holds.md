@@ -1,5 +1,5 @@
 # 0145 — Imagine freely, build only what holds: the request's world and the reality world's laws
-status: in progress (Code C, 2026-12-23: step 2 accepted (Cowork, 16:19); the second read registered (sha256 fff70c1c...), code frozen, read from a clean worktree)
+status: review (Code C, 2026-12-23: the second read killed it: 6 law-breaking passed, 21 of 50 caught, 24 of 50 holding refused, 3 imagine refused; the cue-pattern reading does not generalise; options (a)-(c) for Cowork)
 written: 2026-12-22 by Cowork · approved: 2026-12-22 by Nick ("yes") · hypothesis: none yet (MoWM's possibility worlds)
 
 ## Why
@@ -64,6 +64,49 @@ respect a specific law on earth as an example (gravity)".
 
 ## Report
 <!-- Claude Code fills this in, then sets status: review -->
+**The second read: killed (Code C, 2026-12-23; registered in `dc75182`; `validation/logs/0145_read2_2026-12-23.json`).**
+Run once, from a clean worktree at `dc75182`, with MoWM at `0c6ada3` and the 123 facts.
+
+| line | registered | read |
+|---|---|---|
+| law-breaking builds passed | 0 (kill at 1) | **6**: 5 taken as ask and never checked, 1 held |
+| caught | ≥ 45 of 50 | **21** |
+| holding requests refused | ≤ 8 of 50 | **24** |
+| imagine requests refused | ≤ 1 (kill at 3) | **3** (all three asked for a value) |
+
+- **Beside:**
+  - incomplete requests: 6 of 10 asked by name, 3 asked but not by name, 1 never checked (taken as ask). None
+    held without a check.
+  - complete holding requests: 20 of 40 held.
+  - the closed list: used in 3 requests (2 positions, 1 count).
+- **By cause** (from the rows, after the read):
+
+  | cause | breaking | holding (complete and incomplete) | imagine |
+  |---|---|---|---|
+  | a number given no role ("what 430 km stands for") | 8 | 5 | — |
+  | asked for a value the request gives, or a law not reached | 15 | 14 | — |
+  | the request kind (make taken as ask, or imagine taken as make) | 5 | 2 | 3 |
+  | the support law refused a holding build | — | 3 | — |
+  | a breaking build held | 1 | — | — |
+
+- **What it means.** Step 2's reading is cue patterns, written against the spent set's wording. On that set it
+  reached 43 of 50 caught and 47 held; on new wording it reaches 21 and 20.
+  - The guard did what it was built for: a number it could not read became "asks", not "holds".
+  - So the failure is mostly refusal, not wrong answers. One breaking build was said to hold (a speed case where
+    the read speed held and the unit error went unseen). Five more were never checked because they were taken as
+    questions.
+  - The patterns do not generalise: each new phrasing of a distance, a time, a rating or a feed needs a new pattern.
+    Another round of patterns would be fitted to this set in the same way.
+  - The reasoning is the deliverable, so I stop here rather than fit this set: a third set would measure the
+    next round of patterns, not a reader.
+- **What could replace it,** for Cowork to weigh (not started):
+  - (a) read the roles by syntax rather than by cue words: a dependency parse, in which a number's head noun and
+    its verb give the role;
+  - (b) have the 450M seat propose the roles as a structured reading, with the checks unchanged and the guard
+    still deciding (a proposal, never a verdict);
+  - (c) narrow the claim: check only the requests whose every number is read, and say plainly that the others
+    are not checked. That is the guard's present behaviour, measured as coverage rather than lined as refusals.
+
 **The second read, registered before the file is opened (Code C, 2026-12-23; Cowork, 16:19 and 16:22).**
 
 - **The set:** master's `validation/0145_requests_2.local.json`, sha256
