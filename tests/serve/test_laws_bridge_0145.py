@@ -51,3 +51,13 @@ def test_off_nothing_is_mounted(monkeypatch):
     monkeypatch.delenv("CB_REQUEST_KIND", raising=False)
     brain = type("B", (), {})()
     assert LB.mount(brain) is False and not hasattr(brain, "laws")
+
+
+def test_the_facts_file_is_handed_in_with_its_sources(tmp_path, monkeypatch):
+    import json
+    f = tmp_path / "facts.json"
+    f.write_text(json.dumps({"density:air": [1.225, "a source, p. 3"]}))
+    monkeypatch.setenv("CUBBY_LAW_FACTS", str(f))
+    assert LB.load_facts() == {"density:air": (1.225, "a source, p. 3")}
+    monkeypatch.setenv("CUBBY_LAW_FACTS", str(tmp_path / "none.json"))
+    assert LB.load_facts() == {}

@@ -5,7 +5,8 @@ as a subprocess in MoWM's own env, JSON in and out, behind ``CB_REQUEST_KIND``".
 CubbyLLM's environment, and the dependency runs mowm -> cubbyllm, never the reverse, so the host runs
 ``python -m mowm.laws`` in MoWM's checkout with MoWM's own Python and keeps it open: one request a line, one verdict
 a line. ``mount(brain)`` sets ``brain.laws`` when the flag is on and both folders resolve (``$CUBBY_MOWM``, the
-checkout; ``$CUBBY_MOWM_PYTHON``, its interpreter, else the checkout's ``.venv``); otherwise nothing is mounted and a
+checkout; ``$CUBBY_MOWM_PYTHON``, its interpreter, else the checkout's ``.venv``), with the facts in
+``$CUBBY_LAW_FACTS``; otherwise nothing is mounted and a
 make request answers "I can't check this yet" (``cubbyllm.worlds.request_world``). A checker that fails or answers
 an error code gives ``cant_check``, never a pass.
 
@@ -79,4 +80,16 @@ def mount(brain) -> bool:
     if found is None:
         return False
     brain.laws = MowmLaws(*found)
+    brain.laws.facts = load_facts()
     return True
+
+
+def load_facts() -> dict:
+    """The reality world's facts with their sources (``$CUBBY_LAW_FACTS``, built by
+    ``validation/builders/law_facts_0145.py``); none when it is not there, so those checks can't check."""
+    from cubbyllm.local_paths import value
+    path = value("CUBBY_LAW_FACTS")
+    if not path or not os.path.isfile(path):
+        return {}
+    with open(path, encoding="utf-8") as f:
+        return {k: tuple(v) for k, v in json.load(f).items()}
