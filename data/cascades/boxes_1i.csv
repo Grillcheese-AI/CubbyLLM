@@ -1,40 +1,40 @@
-place,unit,atlas,lat_s,lat_n,lon_w,lon_e,basis
-Albania,country,owda,39.6,42.7,19.2,21.1,present borders
-Austria,country,owda,46.4,49.0,9.5,17.2,present borders
-Austria-Hungary,country,owda,42.4,51.1,9.5,26.6,the 1914 monarchy's extent
-Belgium,country,owda,49.5,51.5,2.5,6.4,present borders
-Britain,country,owda,49.9,58.7,-6.0,1.8,Great Britain
-Bulgaria,country,owda,41.2,44.2,22.4,28.6,present borders
-Czechoslovakia,country,owda,47.7,51.1,12.1,22.6,the 1920-1938 borders
-Denmark,country,owda,54.6,57.8,8.0,12.7,present borders
-East Germany,country,owda,50.2,54.7,9.9,15.0,the GDR
-England,country,owda,50.0,55.8,-5.7,1.8,England with Wales
-Finland,country,owda,59.8,70.1,20.6,31.6,present borders
-France,country,owda,42.3,51.1,-4.8,8.2,present borders
-Germany,country,owda,47.3,55.1,5.9,15.0,present borders; the lands east of the Oder before 1945 are left out
-Great Britain,country,owda,49.9,58.7,-6.0,1.8,as Britain
-Greece,country,owda,34.8,41.8,19.4,28.3,present borders
-Hungary,country,owda,45.7,48.6,16.1,22.9,present borders
-Ireland,country,owda,51.4,55.4,-10.5,-5.4,the whole island
-Italy,country,owda,36.6,47.1,6.6,18.5,present borders
-Netherlands,country,owda,50.7,53.6,3.3,7.2,present borders
-Northern Ireland,country,owda,54.0,55.3,-8.2,-5.4,present borders
-Norway,country,owda,58.0,71.2,4.6,31.1,present borders
-Poland,country,owda,49.0,54.8,14.1,24.2,present borders
-Portugal,country,owda,36.9,42.2,-9.5,-6.2,present borders
-Romania,country,owda,43.6,48.3,20.2,29.7,present borders
-Russia,country,owda,44.0,70.0,28.0,44.75,European Russia west of OWDA's east edge (44.75 E)
-Scotland,country,owda,54.6,58.7,-6.3,-1.7,present borders
-Serbia,country,owda,42.2,46.2,18.8,23.0,present borders
-Southern Ireland,country,owda,51.4,55.4,-10.5,-6.0,the Irish Free State / Republic
-Spain,country,owda,36.0,43.8,-9.3,3.3,present borders
-Sweden,country,owda,55.3,69.1,11.1,24.2,present borders
-Switzerland,country,owda,45.8,47.8,5.9,10.5,present borders
-UK,country,owda,49.9,58.7,-8.2,1.8,Great Britain and Northern Ireland
-United Kingdom,country,owda,49.9,58.7,-8.2,1.8,as UK
-West Germany,country,owda,47.3,55.1,5.9,13.8,the FRG
-Yugoslavia,country,owda,40.8,46.9,13.4,23.0,the 1945-1991 borders
-East Coast,seshat_region,nada,30.0,45.0,-82.0,-70.0,the Atlantic seaboard
-Mississippi Basin,seshat_region,nada,29.0,48.0,-100.0,-82.0,the basin's main stem and tributaries east of the Plains edge
-Western North America,seshat_region,nada,32.0,49.0,-125.0,-104.0,west of the Rockies' east front
-Mexico,seshat_region,nada,15.0,32.0,-117.0,-87.0,present borders
+place,unit,atlas,shape,outline,lat_s,lat_n,lon_w,lon_e,basis
+Albania,country,owda,outline,Albania,39.6,42.7,19.2,21.1,Natural Earth 1:50m admin-0 map units
+Austria,country,owda,outline,Austria,46.4,49.0,9.5,17.2,Natural Earth 1:50m admin-0 map units
+Austria-Hungary,country,owda,rectangle,,42.4,51.1,9.5,26.6,the 1914 monarchy's extent; no present-day outline: rectangle
+Belgium,country,owda,outline,Brussels+Flemish+Walloon,49.5,51.5,2.5,6.4,Natural Earth 1:50m admin-0 map units
+Britain,country,owda,outline,England+Scotland+Wales,49.9,58.7,-6.0,1.8,Natural Earth 1:50m admin-0 map units
+Bulgaria,country,owda,outline,Bulgaria,41.2,44.2,22.4,28.6,Natural Earth 1:50m admin-0 map units
+Czechoslovakia,country,owda,rectangle,,47.7,51.1,12.1,22.6,the 1920-1938 borders; no present-day outline: rectangle
+Denmark,country,owda,outline,Denmark,54.6,57.8,8.0,12.7,Natural Earth 1:50m admin-0 map units
+East Germany,country,owda,rectangle,,50.2,54.7,9.9,15.0,the GDR; no present-day outline: rectangle
+England,country,owda,outline,England+Wales,50.0,55.8,-5.7,1.8,"England and Wales, as Mitchell's England"
+Finland,country,owda,outline,Finland+Åland,59.8,70.1,20.6,31.6,Natural Earth 1:50m admin-0 map units
+France,country,owda,outline,France,42.3,51.1,-4.8,8.2,Natural Earth 1:50m admin-0 map units
+Germany,country,owda,outline,Germany,47.3,55.1,5.9,15.0,Natural Earth 1:50m admin-0 map units
+Great Britain,country,owda,outline,England+Scotland+Wales,49.9,58.7,-6.0,1.8,Natural Earth 1:50m admin-0 map units
+Greece,country,owda,outline,Greece,34.8,41.8,19.4,28.3,Natural Earth 1:50m admin-0 map units
+Hungary,country,owda,outline,Hungary,45.7,48.6,16.1,22.9,Natural Earth 1:50m admin-0 map units
+Ireland,country,owda,outline,Ireland+N. Ireland,51.4,55.4,-10.5,-5.4,"the whole island, as Mitchell's Ireland before 1922"
+Italy,country,owda,outline,Italy,36.6,47.1,6.6,18.5,Natural Earth 1:50m admin-0 map units
+Netherlands,country,owda,outline,Netherlands,50.7,53.6,3.3,7.2,Natural Earth 1:50m admin-0 map units
+Northern Ireland,country,owda,outline,N. Ireland,54.0,55.3,-8.2,-5.4,Natural Earth 1:50m admin-0 map units
+Norway,country,owda,outline,Norway,58.0,71.2,4.6,31.1,Natural Earth 1:50m admin-0 map units
+Poland,country,owda,outline,Poland,49.0,54.8,14.1,24.2,Natural Earth 1:50m admin-0 map units
+Portugal,country,owda,outline,Portugal,36.9,42.2,-9.5,-6.2,Natural Earth 1:50m admin-0 map units
+Romania,country,owda,outline,Romania,43.6,48.3,20.2,29.7,Natural Earth 1:50m admin-0 map units
+Russia,country,owda,outline,Russia,44.0,70.0,28.0,44.75,"Russia's outline; OWDA's grid ends at 44.75 E, so only European Russia west of it"
+Scotland,country,owda,outline,Scotland,54.6,58.7,-6.3,-1.7,Natural Earth 1:50m admin-0 map units
+Serbia,country,owda,outline,Serbia,42.2,46.2,18.8,23.0,"Natural Earth's Serbia map unit (without Vojvodina or Kosovo), near the Kingdom of Serbia before 1912"
+Southern Ireland,country,owda,outline,Ireland,51.4,55.4,-10.5,-6.0,Natural Earth 1:50m admin-0 map units
+Spain,country,owda,outline,Spain,36.0,43.8,-9.3,3.3,Natural Earth 1:50m admin-0 map units
+Sweden,country,owda,outline,Sweden,55.3,69.1,11.1,24.2,Natural Earth 1:50m admin-0 map units
+Switzerland,country,owda,outline,Switzerland,45.8,47.8,5.9,10.5,Natural Earth 1:50m admin-0 map units
+UK,country,owda,outline,England+Scotland+Wales+N. Ireland,49.9,58.7,-8.2,1.8,Natural Earth 1:50m admin-0 map units
+United Kingdom,country,owda,outline,England+Scotland+Wales+N. Ireland,49.9,58.7,-8.2,1.8,Natural Earth 1:50m admin-0 map units
+West Germany,country,owda,rectangle,,47.3,55.1,5.9,13.8,the FRG; no present-day outline: rectangle
+Yugoslavia,country,owda,rectangle,,40.8,46.9,13.4,23.0,the 1945-1991 borders; no present-day outline: rectangle
+East Coast,seshat_region,nada,rectangle,,30.0,45.0,-82.0,-70.0,the Atlantic seaboard; a Seshat region: rectangle
+Mississippi Basin,seshat_region,nada,rectangle,,29.0,48.0,-100.0,-82.0,the basin's main stem and tributaries east of the Plains edge; a Seshat region: rectangle
+Western North America,seshat_region,nada,rectangle,,32.0,49.0,-125.0,-104.0,west of the Rockies' east front; a Seshat region: rectangle
+Mexico,seshat_region,nada,rectangle,,15.0,32.0,-117.0,-87.0,present borders; a Seshat region: rectangle

@@ -26,11 +26,13 @@ import zipfile
 ROOT = pathlib.Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "validation"))
 
+import ne_outlines  # noqa: E402
 import xlsx_cells  # noqa: E402
 
 __wiring__ = "STANDALONE"
 
 BOXES = ROOT / "data" / "cascades" / "boxes_1i.csv"
+OUTLINES = "older_1i/natural_earth/ne_50m_admin_0_map_units.geojson"
 OWDA_TXT, OWDA_XY = "older_1i/owda/owda.txt", "older_1i/owda/owda-xy.txt"
 NADA = "older_1i/nada/NADAv2-2008.nc"
 BURIALS = "older_1i/burials/854344_BurialCounts.zip"
@@ -71,13 +73,23 @@ def nada(base: pathlib.Path) -> tuple[list[tuple[float, float]], dict[int, list[
     return xy, {int(y): [float(v) for v in p[i].ravel()] for i, y in enumerate(t)}
 
 
+def cells(b: dict, xy: list[tuple[float, float]], shapes: dict) -> list[int]:
+    """The atlas columns whose cell centres lie in the place: inside its Natural Earth outline (the union of the
+    named map units), or, for a unit with no present-day outline, inside its rectangle."""
+    if b["shape"] == "outline":
+        polys = [p for n in b["outline"].split("+") for p in shapes[n]]
+        return [i for i, (lo, la) in enumerate(xy) if ne_outlines.inside(polys, lo, la)]
+    return [i for i, (lo, la) in enumerate(xy) if _inside(b, la, lo)]
+
+
 def drought(base: pathlib.Path) -> dict[str, dict[int, float]]:
-    """place -> year -> the mean scPDSI over its box's cells with a value."""
+    """place -> year -> the mean scPDSI over the place's cells with a value."""
     grids = {"owda": owda(base), "nada": nada(base)}
+    shapes = ne_outlines.load(base / OUTLINES)
     out = {}
     for b in boxes():
         xy, years = grids[b["atlas"]]
-        cols = [i for i, (lo, la) in enumerate(xy) if _inside(b, la, lo)]
+        cols = cells(b, xy, shapes)
         series = {}
         for y, vals in years.items():
             v = [vals[i] for i in cols if i < len(vals) and not math.isnan(vals[i])]

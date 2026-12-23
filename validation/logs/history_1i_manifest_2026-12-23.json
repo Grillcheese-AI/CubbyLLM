@@ -49,7 +49,7 @@
    "source": "Mitchell B3",
    "column": "workers involved",
    "unit": "country",
-   "rule": "PROPOSED, for Cowork: > 2 x the median of the 10 years before (>= 6 with values)"
+   "rule": "> 2 x the median of the 10 years before (>= 6 with values); Cowork, 11:13"
   },
   "trade": {
    "source": "Mitchell C10",
@@ -185,11 +185,12 @@
    "learn": 284
   },
   "eruption->disputes": {
-   "tried": true,
+   "tried": false,
    "rule": "first 60%",
    "cut": 1899,
    "shared": 4,
-   "learn": 2
+   "learn": 2,
+   "why": "under 30 shared years to learn from"
   },
   "eruption->trade": {
    "tried": true,
@@ -535,11 +536,12 @@
    "learn": 81
   },
   "disputes->eruption": {
-   "tried": true,
+   "tried": false,
    "rule": "first 60%",
    "cut": 1899,
    "shared": 4,
-   "learn": 2
+   "learn": 2,
+   "why": "under 30 shared years to learn from"
   },
   "disputes->cold": {
    "tried": true,
@@ -584,11 +586,12 @@
    "learn": 51
   },
   "disputes->trade": {
-   "tried": true,
+   "tried": false,
    "rule": "first 60%",
    "cut": 1970,
    "shared": 34,
-   "learn": 20
+   "learn": 20,
+   "why": "under 30 shared years to learn from"
   },
   "trade->eruption": {
    "tried": true,
@@ -640,14 +643,15 @@
    "learn": 81
   },
   "trade->disputes": {
-   "tried": true,
+   "tried": false,
    "rule": "first 60%",
    "cut": 1970,
    "shared": 34,
-   "learn": 20
+   "learn": 20,
+   "why": "under 30 shared years to learn from"
   }
  },
- "pairs_tried": 72,
+ "pairs_tried": 68,
  "era_pairs": {
   "eruption->cold": [
    1,
@@ -741,13 +745,15 @@
   ]
  },
  "tests": {
-  "short_and_long": 144,
+  "short_and_long": 136,
   "era_to_era": 40,
   "bh_q": 0.1
  },
+ "learn_floor": 30,
  "controls": {
   "positive": "eruption->cold, short window",
   "negative": "the links into eruption",
+  "negative_beside": "the links into earthquakes (NCEI), beside: recording bias",
   "own_past": "B's own last 10 years and its era's base rate",
   "shuffled": "A circularly shifted within its place, 100 draws",
   "bootstrap": "block bootstrap over regions, 1,000, seed 0",

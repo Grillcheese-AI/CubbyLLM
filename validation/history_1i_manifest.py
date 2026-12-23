@@ -64,7 +64,7 @@ KINDS = {
               "rule": "> mean + 2 sd of the 10 years before (>= 6 with values); burials: the panel is the parishes "
                       "with a count in t and each of the 10 years before, at least 20 of them, else empty"},
     "disputes": {"source": "Mitchell B3", "column": "workers involved", "unit": "country",
-                 "rule": "PROPOSED, for Cowork: > 2 x the median of the 10 years before (>= 6 with values)"},
+                 "rule": "> 2 x the median of the 10 years before (>= 6 with values); Cowork, 11:13"},
     "trade": {"source": "Mitchell C10", "column": "I and E", "unit": "country",
               "rule": "< 0.7 x the median of the 10 years before (>= 6 with values)"},
 }
@@ -162,14 +162,20 @@ def nada_regions() -> list[str]:
     return sorted(b["place"] for b in O.boxes() if b["unit"] == "seshat_region")
 
 
+LEARN_FLOOR = 30    # shared years in the learning part (Cowork, 11:13): below it a pair is not tried, nor counted
+
+
 def cut(a: str, b: str, ys: set[int], first: dict[str, int]) -> dict:
     if not ys:
         return {"tried": False, "why": "no shared years"}
     if first[a] < 1700 and first[b] < 1700:
-        return {"tried": True, "rule": "before 1800", "cut": 1800, "shared": len(ys), "learn": sum(y < 1800 for y in ys)}
-    s = sorted(ys)
-    c = s[int(0.6 * len(s))]
-    return {"tried": True, "rule": "first 60%", "cut": c, "shared": len(s), "learn": sum(y < c for y in s)}
+        out = {"rule": "before 1800", "cut": 1800, "shared": len(ys), "learn": sum(y < 1800 for y in ys)}
+    else:
+        s = sorted(ys)
+        c = s[int(0.6 * len(s))]
+        out = {"rule": "first 60%", "cut": c, "shared": len(s), "learn": sum(y < c for y in s)}
+    ok = out["learn"] >= LEARN_FLOOR
+    return {"tried": ok, **out, **({} if ok else {"why": f"under {LEARN_FLOOR} shared years to learn from"})}
 
 
 ERAS = [(1, 899), (900, 1399), (1400, 1599), (1600, 1799), (1800, 1899), (1900, 1999)]
@@ -245,7 +251,9 @@ def main() -> None:
                              "negative control) has no place to hold out and is cut in time only"},
         "pairs": pairs, "pairs_tried": tried, "era_pairs": era,
         "tests": {"short_and_long": 2 * tried, "era_to_era": sum(len(v) for v in era.values()), "bh_q": 0.1},
+        "learn_floor": LEARN_FLOOR,
         "controls": {"positive": "eruption->cold, short window", "negative": "the links into eruption",
+                     "negative_beside": "the links into earthquakes (NCEI), beside: recording bias",
                      "own_past": "B's own last 10 years and its era's base rate",
                      "shuffled": "A circularly shifted within its place, 100 draws",
                      "bootstrap": "block bootstrap over regions, 1,000, seed 0",
