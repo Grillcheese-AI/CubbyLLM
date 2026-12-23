@@ -194,7 +194,7 @@ def bind(typed, question: str) -> dict:
     if len({W.fold(c["header"]) for _r, c in cands}) > 1:
         return {"bound": False, "why": "two_attributes"}
     row, cell = cands[0]
-    used = named_words | {w for w in content if W.found(w, _hdr(cell))}
+    used = named_words | {w for w in content if hits(w, cell)}
     if want is not None:                                 # excused means enforced: a kind word is used only when the
         used |= set(asked["types"])                      # answer's cell must have that kind (r6-010)
     if want == YESNO:                                    # a yes or no names the value it asks about ("complete")
@@ -222,22 +222,24 @@ def bind(typed, question: str) -> dict:
             "row": row, "rows": rows, "cell": cell, "kind": sorted(want) if want else None, "proposer": PROPOSER}
 
 
-def _hdr(c: dict) -> set[str]:
-    """A header's words, and the ask-words of its column concept (``concepts``, attached when the firm is mounted)."""
-    return W.bag(c["header"]) | c.get("asks", set())
+def hits(w: str, c: dict, key: str = "header") -> bool:
+    """A question word names a column: its header's words (through the glossary), or the ask-words of its column
+    concept (``concepts``, attached when the firm is mounted), the word itself only, never through the glossary: one
+    widening at a time (A008: "invoice" reached the rate column's "bill" by the glossary)."""
+    return W.found(w, W.bag(c[key])) or W.stem(w) in c.get("asks", ())
 
 
 def _holds_asked(rows, file: str, content: set[str], f: str) -> bool:
     """Whether one file's columns name a word the question asks, its thing's own names aside."""
     names = {w for r in rows for a in {W.fold(r["key"])} | r["aliases"] if _named(f, a) for w in W.bag(a)}
     free = {w for w in content if not W.found(w, names)}
-    return any(W.found(w, _hdr(c)) for r in rows if r["file"] == file for c in r["cells"][1:] for w in free)
+    return any(hits(w, c) for r in rows if r["file"] == file for c in r["cells"][1:] for w in free)
 
 
 def _by_header(rows, free: set[str], start: int) -> list:
     """The cells whose header the free words name; the header covering the most of them wins ("client number":
     "Client no" over "Client"); a tie stays a tie (two attributes)."""
-    scored = [(sum(W.found(w, _hdr(c)) for w in free), r, c) for r in rows for c in r["cells"][start:]]
+    scored = [(sum(hits(w, c) for w in free), r, c) for r in rows for c in r["cells"][start:]]
     best = max((s for s, _r, _c in scored), default=0)
     return [(r, c) for s, r, c in scored if s and s == best]
 

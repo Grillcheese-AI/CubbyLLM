@@ -21,6 +21,7 @@ def bind_fact(typed, question: str, f: str | None = None, want=None, content: se
     the attribute: one of its labels, through the glossary, of the kind asked; no word left over, as for rows."""
     from cubbyllm.reasoning.planner import QuestionPlan, Triple
     from .binder import FRAMING, PROPOSER, _kind_word, kind_of
+    from .binder import hits as names_column
     if f is None:
         f, want, a = W.fold(question), kind_of(question), W.ask(question)
         content = set(a["content"]) | set(a["types"])
@@ -38,7 +39,7 @@ def bind_fact(typed, question: str, f: str | None = None, want=None, content: se
     doc = top[0]
     named = {w for w in content if any(W.found(w, {x}) for x in hits[doc])}
     free = content - named
-    facts = [x for x in typed.facts if x["file"] == doc and any(W.found(w, W.bag(x["label"]) | x.get("asks", set())) for w in free)]
+    facts = [x for x in typed.facts if x["file"] == doc and any(names_column(w, x, "label") for w in free)]
     if want is not None:
         facts = [x for x in facts if x["type"] in want]
     labels = {W.fold(x["label"]) for x in facts}
@@ -47,7 +48,7 @@ def bind_fact(typed, question: str, f: str | None = None, want=None, content: se
     if len(labels) > 1:
         return {"bound": False, "why": "two_attributes"}
     fact = facts[0]
-    used = named | {w for w in content if W.found(w, W.bag(fact["label"]) | fact.get("asks", set()))}
+    used = named | {w for w in content if names_column(w, fact, "label")}
     left = [w for w in content - used if w not in FRAMING and not _kind_word(w, want)]
     if left:
         return {"bound": False, "why": "word_left_over", "left": sorted(left)}

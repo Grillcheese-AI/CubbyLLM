@@ -37,3 +37,15 @@ def test_the_attribute_picks_the_table(tmp_path):
     t = _firm(tmp_path)                                  # two training rows; only the directory has an email
     assert binder.bind(t, "What is Ana Ruiz's email?")["triple"].obj == "ana@example.test"
     assert binder.bind(t, "When did Ana Ruiz complete the course?")["why"] == "two_rows_of_one_key"
+
+
+def test_an_ask_word_is_never_reached_through_the_glossary(tmp_path, monkeypatch):
+    monkeypatch.setenv(concepts.FLAG, "1")
+    monkeypatch.setenv("CB_FIRM_GLOSSARY", "1")
+    root = tmp_path / "Firm"
+    (root / "finance").mkdir(parents=True)
+    (root / "finance" / "rate_card.csv").write_text("Role,Rate (CAD)\nPartner,205\n", encoding="utf-8")
+    nightly.run(root, tmp_path / "s.sqlite", lambda *_: None)
+    t = TypedFirm(FirmIndex(tmp_path / "s.sqlite"))
+    assert binder.bind(t, "How much does a partner bill?")["triple"].obj == "205"               # "bill": the word itself
+    assert not binder.bind(t, "What amount does an invoice for a partner need?")["bound"]   # "invoice" -> "bill": no
