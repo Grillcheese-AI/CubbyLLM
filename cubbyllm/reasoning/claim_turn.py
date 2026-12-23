@@ -1,14 +1,15 @@
 """cubbyllm/reasoning/claim_turn.py -- a claim's verdict: yes, no, not quite or can't confirm (order 0017).
 
-``claim.read`` gives the claim (X, the R of S, its time); 0135's ``premise.screen`` settles which reading of it a world
-holds (the split, the store's own R and S, the values held). Then the ask loop is asked "What was / is the R of S?" in
-the claim's own tense, and its certified answer decides (Cowork, 2026-12-23):
+``claim.read`` gives the claim (X, the R of S, its time). Each reading (split) is asked to the ask loop, "What was / is
+the R of S?" in the claim's own tense, and the first it certifies is the claim's reading; its certified answer decides
+(Cowork, 2026-12-23). 0135's ``premise.screen`` adds what a world with ``lookup()`` holds:
 
 - **yes:** the loop certifies X. It is said in the loop's tier: "as of <year>" for a value that changes, hedged when
   one account alone holds it. A present-tense claim on a relation whose value changes (a world's ``time_sensitive``)
   is "yes" only when the loop said it "as of" its date; else it stays "can't confirm".
 - **no:** the loop certifies another value, R takes one value at a time (Wikidata's single-value constraint,
-  ``claim_relations.json``), X is not among the values any world holds for R of S, and the tense allows it: the
+  ``claim_relations.json``), X is none of the values held for R of S (every value the loop's last hop found,
+  ``hop_values``, plus ``premise.screen``'s; a record that lists none: no "no" at all), and the tense allows it: the
   present, or the past on a relation fixed in time (``FIXED``: a birthplace, an author). "Was Melbourne the capital of
   Australia?" is never a "no": the capital changes, and it was.
 - **not quite:** a "no" whose X the worlds hold for S under another relation (Paris is where Napoleon died, not where
@@ -67,13 +68,33 @@ def _about(world, subj: str) -> list:
     return list(rows.get(normalize(subj)) or []) if rows is not None else []
 
 
-def _settle(c: dict, worlds, fr_table, pin) -> dict | None:
-    """The first reading of the claim a world holds (premise.screen's verdict on it), or None when none is held."""
+def _settle(c: dict, worlds, ask, fr_table, pin) -> tuple:
+    """(the claim's reading, the loop's record on it): each split asked to the loop in turn, the first it certifies
+    an answer for (Cowork, 2026-12-23). ``premise.screen`` adds what a world with ``lookup()`` holds (its values, a
+    name several items share); on the served brain most worlds have none, so the loop settles the reading."""
+    first = None
     for split in c["splits"]:
-        res = premise.screen(worlds, claim.as_premise(c, split), fr_table, pin)
-        if res is not None and res["code"] != "premise_unchecked":
-            return {**res, "x": split[0]}
-    return None
+        p = premise.read(claim.as_premise(c, split), fr_table)
+        if p is None or not p.get("tail"):
+            continue
+        scr = premise.screen(worlds, claim.as_premise(c, split), fr_table, pin) if worlds else None
+        if scr is not None and scr["code"] == "ambiguous_entity":
+            return {**scr, "x": split[0]}, None
+        held = scr if scr is not None and scr["code"] in ("premise_agrees", "premise_not_held") else {}
+        res = {**p, **held, "x": split[0], "held": held.get("held", []), "code": held.get("code", "loop")}
+        rec = ask(question(res, c["time"])) or {}
+        if rec.get("verified") and rec.get("answer") is not None:
+            return res, rec
+        first = first or (res, rec)
+    return first or (None, None)
+
+
+def hop_values(rec: dict) -> list | None:
+    """Every value the loop's last hop found, or None when its record does not list them. Today it does not: its
+    ``trace`` holds the one fact it chose ("Seoul is the capital of South Korea"; the check of 2026-12-23), so there
+    is no "no" (Cowork: values are not read any other way). A record that carries ``hop_values`` turns it on."""
+    got = rec.get("hop_values")
+    return list(got) if isinstance(got, (list, tuple)) else None
 
 
 def question(res: dict, time: str) -> str:
@@ -98,7 +119,7 @@ def verdict(text: str, worlds, ask, fr_table: dict | None = None, pin=None) -> d
     worlds = [w for w in (worlds if isinstance(worlds, (list, tuple)) else [worlds]) if w is not None]
     out = {"claim": c, "verdict": "cant_confirm", "why": "not_held", "premise": None, "asked": None, "loop": None,
            "held_value": None, "near": None, "as_of": None, "tier": None, "reply": None}
-    res = _settle(c, worlds, fr_table, pin)
+    res, rec = _settle(c, worlds, ask, fr_table, pin)
     if res is None:
         return out
     out["premise"] = res
@@ -106,7 +127,6 @@ def verdict(text: str, worlds, ask, fr_table: dict | None = None, pin=None) -> d
         return {**out, "verdict": "which", "why": "ambiguous_entity"}
     x, rel = res["x"], normalize(res["rel"])
     out["asked"] = question(res, c["time"])
-    rec = ask(out["asked"]) or {}
     got = rec.get("answer") if rec.get("verified") else None
     out.update(loop={k: rec.get(k) for k in ("answer", "verified", "tier", "reason")}, tier=rec.get("tier"),
                as_of=_year(rec))
@@ -115,10 +135,13 @@ def verdict(text: str, worlds, ask, fr_table: dict | None = None, pin=None) -> d
         return {**out, "why": rec.get("reason") or "loop_refused"}
     out["held_value"] = got
     if _same(got, x):
-        if c["time"] == "present" and changes and out["as_of"] is None:
-            return {**out, "why": "changes_undated"}
+        if c["time"] == "present" and ((changes and out["as_of"] is None) or out["tier"] == "at_one_point"):
+            return {**out, "why": "changes_undated"}        # the loop holds it true at one point, not now
         return _say({**out, "verdict": "yes", "why": "certified"}, c, res)
-    held = {normalize(str(v)) for v in res.get("held") or ()}
+    values = hop_values(rec)
+    if values is None:                                   # the loop's record lists no hop values: no "no" (module doc)
+        return {**out, "why": "no_off_hop_values_unlisted"}
+    held = {normalize(str(v)) for v in list(res.get("held") or ()) + values}
     if rel not in functional():
         return {**out, "why": "several_values"}
     if c["time"] == "past" and rel not in FIXED:

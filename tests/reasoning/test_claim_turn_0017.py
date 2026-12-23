@@ -24,14 +24,19 @@ def _world(*extra, changes=()):
     return s
 
 
-def _loop(answers: dict, tier=None, reply=None):
+def _loop(answers: dict, tier=None, reply=None, values=True):
+    """A fake ask loop; ``values``: its record lists the last hop's values (``hop_values``), as the served loop's
+    does not yet (then there is no "no")."""
     asked = []
 
     def ask(q):
         asked.append(q)
         a = answers.get(q)
-        return {"answer": a, "verified": a is not None, "tier": tier, "reply": reply or (f"{a}." if a else None),
-                "reason": None if a else "fact_missing"}
+        rec = {"answer": a, "verified": a is not None, "tier": tier, "reply": reply or (f"{a}." if a else None),
+               "reason": None if a else "fact_missing"}
+        if values and a is not None:
+            rec["hop_values"] = [a]
+        return rec
     ask.asked = asked
     return ask
 
@@ -82,7 +87,7 @@ def test_not_quite_is_a_no_whose_value_s_holds_under_another_relation():
 
 
 @pytest.mark.parametrize("text, ask, why", [
-    ("Is Lima the capital of Peru?", _loop({}), "not_held"),                     # absence is never a no
+    ("Is Lima the capital of Peru?", _loop({}), "fact_missing"),                 # absence is never a no
     ("Is Lyon the capital of France?", _loop({}), "fact_missing"),               # the loop refused
     ("Is Spanish the official language of Canada?",                             # several values: never a no
      _loop({"What is the official language of Canada?": "English"}), "several_values"),
@@ -168,3 +173,25 @@ def test_no_claim_or_no_loop_leaves_the_turn_as_today(monkeypatch):
 def test_off_by_default(monkeypatch):
     monkeypatch.delenv("CB_CLAIM_CHECK", raising=False)
     assert not CT.on()
+
+
+def test_without_the_hop_values_there_is_no_no_or_not_quite():
+    no = _v("Is Melbourne the capital of Australia?",
+            _loop({"What is the capital of Australia?": "Canberra"}, values=False))
+    nq = _v("Was Vienna the place of birth of Mozart?",
+            _loop({"What was the place of birth of Mozart?": "Salzburg"}, values=False))
+    assert {(r["verdict"], r["why"]) for r in (no, nq)} == {("cant_confirm", "no_off_hop_values_unlisted")}
+    yes = _v("Is Paris the capital of France?", _loop({"What is the capital of France?": "Paris"}, values=False))
+    assert yes["verdict"] == "yes"                       # yes needs only the certified answer
+
+
+def test_the_reading_is_the_loops_first_certified_split_even_where_no_world_has_lookup():
+    ask = _loop({"What was the king of France?": None, "What was the king of France of Napoleon?": None,
+                 "What was the father of Napoleon Bonaparte?": "Carlo Buonaparte"})
+    r = CT.verdict("Was Carlo Buonaparte the father of Napoleon Bonaparte?", [], ask)
+    assert (r["verdict"], r["asked"]) == ("yes", "What was the father of Napoleon Bonaparte?")
+
+
+def test_a_present_claim_the_loop_holds_true_only_at_one_point_is_not_a_yes():
+    r = _v("Is Paris the capital of France?", _loop({"What is the capital of France?": "Paris"}, tier="at_one_point"))
+    assert (r["verdict"], r["why"]) == ("cant_confirm", "changes_undated")
