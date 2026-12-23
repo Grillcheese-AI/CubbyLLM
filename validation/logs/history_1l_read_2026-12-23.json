@@ -1,0 +1,90 @@
+{
+ "order": "0134",
+ "step": "1l",
+ "date": "2026-12-23",
+ "manifest": "history_1l_manifest_2026-12-23.json",
+ "verdict": "the continuous method has the power",
+ "control": {
+  "key_years_used": 67,
+  "mean_anomaly": -0.2206463430439376,
+  "interval": [
+   -0.3188201272834794,
+   -0.12233323031576598
+  ],
+  "p": 9.999000099990002e-05,
+  "pass": true
+ },
+ "control_beside": {
+  "years 3-5 (sd units)": {
+   "key_years_used": 67,
+   "mean_anomaly": -0.09093787173201014,
+   "interval": [
+    -0.19910555610499872,
+    0.029856059793616767
+   ]
+  },
+  "PAGES 2k alone (native units)": {
+   "key_years_used": 67,
+   "mean_anomaly": -0.07921514157403277,
+   "interval": [
+    -0.12544705512215587,
+    -0.03059602299742911
+   ]
+  },
+  "Dobrovolny alone (native units)": {
+   "key_years_used": 16,
+   "mean_anomaly": -0.6207816666666663,
+   "interval": [
+    -0.9147101291666663,
+    -0.3598073168498167
+   ]
+  },
+  "REACHES alone (native units)": {
+   "key_years_used": 19,
+   "mean_anomaly": -4.828334087465447,
+   "interval": [
+    -10.705005834279874,
+    0.599069769637744
+   ]
+  },
+  "grape harvests alone (native units)": {
+   "key_years_used": 19,
+   "mean_anomaly": -2.510034476975269,
+   "interval": [
+    -3.6030822037337478,
+    -1.275319333290454
+   ]
+  }
+ },
+ "leads": {
+  "lead2: drought->price change|short": {
+   "markets": 132,
+   "rows": 19077,
+   "rows_in_window": 5801,
+   "rows_outside": 13276,
+   "gap": -0.0479254595255618,
+   "p": 0.057894210578942104,
+   "interval": [
+    -0.0843490598449744,
+    -0.01405474580717088
+   ],
+   "side": "down",
+   "lead_on_data_read_before": false
+  },
+  "lead3: war->price change|long": {
+   "markets": 174,
+   "rows": 20306,
+   "rows_in_window": 17083,
+   "rows_outside": 3223,
+   "gap": 0.02051578677634523,
+   "p": 0.4450554944505549,
+   "interval": [
+    -0.019150578023470595,
+    0.07255467919874409
+   ],
+   "side": "up",
+   "lead_on_data_read_before": false
+  }
+ },
+ "words": "records read before in 0/1 form: a check of the method, not a discovery"
+}
