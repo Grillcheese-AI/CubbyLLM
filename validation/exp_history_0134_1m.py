@@ -102,6 +102,18 @@ def run(b, grid, shocks, g, w, back=6, draws=E.DRAWS):
     return r
 
 
+def dumps(obj) -> str:
+    """JSON with numpy's scalars and arrays as Python's (the first run of the read failed here, writing its log,
+    before printing anything: a numpy bool)."""
+    def plain(o):
+        if isinstance(o, np.generic):
+            return o.item()
+        if isinstance(o, np.ndarray):
+            return o.tolist()
+        raise TypeError(f"{type(o).__name__} is not JSON serializable")
+    return json.dumps(obj, indent=1, ensure_ascii=False, default=plain)
+
+
 def public(r):
     return {k: v for k, v in r.items() if not k.startswith("_")}
 
@@ -221,8 +233,8 @@ def read(path, draws=E.DRAWS):
         res["scored"][key] = out
     res["read_before"] = ("B1 is GDELT 1.0, never read for a link; 2.0's months 2017-2023 were read in 1b-1g as "
                           "yes/no root events, another source and another measure")
-    path.write_text(json.dumps(res, indent=1, ensure_ascii=False), encoding="utf-8")
-    print(json.dumps(res, indent=1, ensure_ascii=False))
+    path.write_text(dumps(res), encoding="utf-8")
+    print(dumps(res))
 
 
 def main() -> None:

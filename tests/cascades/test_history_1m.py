@@ -100,3 +100,12 @@ def test_the_wrong_place_is_far_and_of_similar_size():
     at = [(0, 0), (0, 50), (0, 60), (0, 1)]                         # country 3 is close by: never chosen
     far = E.wrong_place(np.array([0]), np.array([S.M0 + 20]), raw, np.zeros((4, n_m), bool), np.isfinite(raw), at)
     assert far.tolist() == [1]
+
+
+def test_the_read_writes_numpy_values():
+    import json
+
+    import numpy as np
+    from validation.exp_history_0134_1m import dumps
+    got = json.loads(dumps({"passes": np.bool_(True), "p": np.float64(0.5), "n": np.int64(3), "a": np.arange(2)}))
+    assert got == {"passes": True, "p": 0.5, "n": 3, "a": [0, 1]}
