@@ -845,3 +845,21 @@ only, the glossary on; `validation/logs/typed_estimate_0139_2026-12-23.json`):
   | 4 | **22 (22)** | **15 (14)** | 60 | 0 |
 
   - **The fitted count:** 15.
+- **Step 4, the change rows and the framing list** (`0296c0b`; `typed_read_0139_step4_r{1,2_corrected,3,4}_2026-12-23.json`,
+  and today's tiers on the same glossary in `tiers_0139_step4_glossary_r{2_corrected,3,4}_2026-12-23.json`):
+  - **What was added:** the glossary groups "running"/"runs" with lead and "due"/"échéance" with deadline (fitted rule
+    16); a closed list of framing words: show, say, give, indicate, prévu (17).
+  - **The typed path:** N 16, 28, 29 and 22; M 26, 22 and 19 (+4 on round 4). Absent 60 of 60; 0 wrong.
+  - **Today's tiers on the same glossary** (it is shared): N 27, 34 and 22; M 27, 21 and 16 (round 4's M bar moves
+    from 14 to 16). Wrong: r4-047 only, the known passage row ("Present: all staff").
+  - **The change rows still missed (14 in all):** mostly project titles in other words or in French ("la délimitation
+    des milieux humides de Heron Marsh" for an English title). Only a translation would reach those.
+
+  | round | N typed (bar) | M typed (bar) |
+  |---|---|---|
+  | 1 | 16 (28) | — |
+  | 2, corrected key | **28 (27)** | 26 (27) |
+  | 3 | 29 (34) | **22 (21)** |
+  | 4 | **22 (22)** | **19 (16)** |
+
+  - **The fitted count:** 17.
