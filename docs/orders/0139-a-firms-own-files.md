@@ -426,3 +426,17 @@ by-value count (24 of 36) beside. The scorer was right: the reply dropped the ce
   - **To measure it** (development sets only: the four development rounds and round 1): 0 wrong; how many of the 51
     come back; F002 refused. Round 3, Cowork's read, then runs with the flag at whatever passed.
 
+### Passages behind `CB_FIRM_PASSAGES=1`, measured on the development sets (Code A, 2026-12-23; Cowork's yes)
+- **Built** (`a05fd89`, `cubbyllm/worlds/firm/passages.py`; `answer.py` and `check.py` wired). The flag is off
+  by default; off, nothing changes (31 firm tests). The five conditions are as proposed above. Tests on a firm of
+  Code A's own: 4 pass, among them an F002-like sentence refused and two spans refused.
+- **Measured** from a clean worktree at `a05fd89`, on the four development rounds and round 1 (development sets),
+  the flag on against off. Logs: `validation/logs/firm_0139_passages_{on,off}_{dev,dev2,dev3,dev4,test}_2026-12-23.json`.
+  - **0 wrong** on all five sets, in both runs.
+  - **F002 refused** ("Je ne sais pas").
+  - **13 of the 51** answers that round 2's rule lost come back.
+  - Right replies, all kinds, run 2, flag off then on: dev 27 → 32, dev2 16 → 18, dev3 12 → 16, dev4 19 → 21, round 1
+    101 → 114. Round 1's answer rows: 26 right and 74 "I don't know" (13 right with the flag off; 63 on the 16th).
+- **So:** the conditions are strict, and they bring back a quarter of what the passage rule cost, with nothing wrong.
+  Round 3, Cowork's read, can run with the flag on.
+
