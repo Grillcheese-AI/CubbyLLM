@@ -1,0 +1,162 @@
+{
+ "set": "firm_0139_round2.local.json",
+ "changes": [
+  {
+   "id": "r2-009",
+   "place": {
+    "file": "clients/client_list.xlsx",
+    "cell": "Active!A11",
+    "form": "cell"
+   },
+   "to": "Active!A11",
+   "change": "place moved within its row"
+  },
+  {
+   "id": "r2-017",
+   "place": {
+    "file": "office/supplier_list.csv",
+    "cell": "A3",
+    "form": "cell"
+   },
+   "to": "A3",
+   "change": "place moved within its row"
+  },
+  {
+   "id": "r2-047",
+   "place": {
+    "file": "hr/holiday_calendar_2026.csv",
+    "cell": "A7",
+    "form": "cell"
+   },
+   "to": "A7",
+   "change": "place moved within its row"
+  },
+  {
+   "id": "r2-051",
+   "place": {
+    "file": "hr/staff_directory.csv",
+    "cell": "A4",
+    "form": "cell"
+   },
+   "to": "A4",
+   "change": "place moved within its row"
+  },
+  {
+   "id": "r2-066",
+   "place": {
+    "file": "letters/2025-10-03_saint_remi_hydro.pdf",
+    "page": 1,
+    "form": "passage"
+   },
+   "change": "none: 0 pages hold it"
+  },
+  {
+   "id": "r2-164",
+   "place": {
+    "file": "finance/rate_card_2025.xlsx",
+    "cell": "Rates!C5",
+    "form": "cell"
+   },
+   "change": "form added, as the file writes it"
+  },
+  {
+   "id": "r2-165",
+   "place": {
+    "file": "finance/rate_card_2025.xlsx",
+    "cell": "Rates!C6",
+    "form": "cell"
+   },
+   "change": "form added, as the file writes it"
+  },
+  {
+   "id": "r2-167",
+   "place": {
+    "file": "finance/rate_card_2025.xlsx",
+    "cell": "Rates!C8",
+    "form": "cell"
+   },
+   "change": "form added, as the file writes it"
+  },
+  {
+   "id": "r2-168",
+   "place": {
+    "file": "finance/rate_card_2025.xlsx",
+    "cell": "Rates!C9",
+    "form": "cell"
+   },
+   "change": "form added, as the file writes it"
+  },
+  {
+   "id": "r2-170",
+   "place": {
+    "file": "finance/rate_card_2025.xlsx",
+    "cell": "Rates!C11",
+    "form": "cell"
+   },
+   "change": "form added, as the file writes it"
+  },
+  {
+   "id": "r2-171",
+   "place": {
+    "file": "finance/rate_card_2025.xlsx",
+    "cell": "Rates!C12",
+    "form": "cell"
+   },
+   "change": "form added, as the file writes it"
+  },
+  {
+   "id": "r2-172",
+   "place": {
+    "file": "finance/rate_card_2025.xlsx",
+    "cell": "Rates!C13",
+    "form": "cell"
+   },
+   "change": "form added, as the file writes it"
+  },
+  {
+   "id": "r2-173",
+   "place": {
+    "file": "finance/rate_card_2025.xlsx",
+    "cell": "Rates!C14",
+    "form": "cell"
+   },
+   "change": "form added, as the file writes it"
+  },
+  {
+   "id": "r2-174",
+   "place": {
+    "file": "finance/rate_card_2025.xlsx",
+    "cell": "Rates!C15",
+    "form": "cell"
+   },
+   "change": "form added, as the file writes it"
+  },
+  {
+   "id": "r2-175",
+   "place": {
+    "file": "finance/rate_card_2025.xlsx",
+    "cell": "Rates!C16",
+    "form": "cell"
+   },
+   "change": "form added, as the file writes it"
+  },
+  {
+   "id": "r2-176",
+   "place": {
+    "file": "finance/rate_card_2025.xlsx",
+    "cell": "Rates!C18",
+    "form": "cell"
+   },
+   "change": "form added, as the file writes it"
+  },
+  {
+   "id": "r2-178",
+   "place": {
+    "file": "finance/rate_card_2025.xlsx",
+    "cell": "Rates!C21",
+    "form": "cell"
+   },
+   "change": "form added, as the file writes it"
+  }
+ ]
+}
