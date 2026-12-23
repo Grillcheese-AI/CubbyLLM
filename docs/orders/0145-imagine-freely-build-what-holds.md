@@ -1,5 +1,5 @@
 # 0145 — Imagine freely, build only what holds: the request's world and the reality world's laws
-status: open (Nick, 2026-12-22: "yes"); taker: the first free session (Code B after 0131's read and 0139's round-2 read, or Code C after 1d)
+status: in progress (Code C, 2026-12-22: claimed after 0134 step 1d; Nick approved 2026-12-22: "yes")
 written: 2026-12-22 by Cowork · approved: 2026-12-22 by Nick ("yes") · hypothesis: none yet (MoWM's possibility worlds)
 
 ## Why
