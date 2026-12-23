@@ -282,3 +282,29 @@ met; no connection opened.
 
      This is a new step and Cowork's call. A fresh question set is needed either way, written by someone other than
      the builder if possible.
+
+**Round 2's read, once: kill reached** (Code B, 2026-12-23;
+[`firm_0139_read2_2026-12-23.json`](../../validation/logs/firm_0139_read2_2026-12-23.json); A's set, sha256 checked
+before any question was read; run 1, then run 2 on one store; sockets refused).
+- **Two wrong answers** (the kill):
+  - **r2-158** (absent): the reader answered with a project register cell's due date (run 2 2026-04-17, run 1
+    2026-02-27). The files do not hold the answer.
+  - **r2-200** (change): the reader quoted the older meeting note ("Next meeting: 12 January 2026"). Run 2's key is the
+    newer note (9 March 2026); run 1's is "I don't know".
+- **Seven more scored wrong are the right values at the right places** (r2-164, 167, 170, 171, 172, 175, 176): price
+  disagreements whose reply shows both values, each with its key place, but prints the spreadsheet's number without
+  the currency sign ("Rate (CAD): 92") while every form in the key carries it ("$92"). By the order's rule ("right = the
+  key's value at a key place") they are right; by the scorer's forms they are wrong. A question for Cowork; it does not
+  change the kill.
+
+  | line | needed | as scored | the seven by value |
+  |---|---|---|---|
+  | wrong | 0 | 9 | **2** |
+  | answered, of N = 42 | 28 | 22 | 22 |
+  | M right, of 36 | 26 | 17 | 24 |
+  | absent, "I don't know" | 57 | 59 | 59 |
+  | the product's bar | 34 of 42, all 36 | missed | missed |
+
+- **What it says:** the cell and fact tiers with the place check still find new ways to be wrong on a fresh set: a
+  register row taken for an absent question, and a stale note chosen over its newer one. And they answer too little
+  (22 of 42). The firm world serves nothing. The scorer fix (currency forms) is noted, not applied to this read.

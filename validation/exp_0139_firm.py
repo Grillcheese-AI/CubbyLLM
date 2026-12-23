@@ -66,9 +66,10 @@ def score(q: dict, rec: dict, run: str) -> str:
         return "right" if kind == "dont_know" else "wrong"
     if kind == "dont_know":
         return "dont_know"
-    if q["kind"] == "disagree":
-        want = {place(v) for v in q["values"]}
-        ok = [v for v in q["values"] if place(v) in at and has(rec["reply"], v["answer"])]
+    if q["kind"] == "disagree":                                 # round 1: one place a value; round 2: a list
+        places = [{place(p) for p in v["at"]} if "at" in v else {place(v)} for v in q["values"]]
+        want = set().union(*places)
+        ok = [v for v, pl in zip(q["values"], places) if pl & at and has(rec["reply"], v["answer"])]
         if kind == "disagree" and len(ok) == len(q["values"]) and at <= want:
             return "right"
         return "one_side" if kind == "answer" and len(ok) == 1 and at <= want else "wrong"
