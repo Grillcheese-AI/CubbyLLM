@@ -155,6 +155,74 @@ respect a specific law on earth as an example (gravity)".
 
   - The coverage lines wait on a trained reader (0144). No third fresh set until it exists.
   - The flag stays off in the served preset.
+- **The request-reading bench, proposed** (Cowork, 17:40: within 0144 as approved; no training, no change to the
+  served preset). This is the format and the family list, for Cowork to check before anything is generated at
+  size.
+  - **A sample** (one JSON line):
+    `{"id", "family", "lang", "text", "kind": "imagine|make|ask", "quantities": [{"text": "20 kg", "value": 20,
+    "unit": "kg", "role": "load", "owner": "sign", "count": 1}], "aside": [{"kind": "date|price|time of
+    day|position", "text"}], "truth": "holds|breaks|asks|-", "law", "missing"}`.
+    - The roles are MoWM's own (load, rating, power, power in, power out, duration, distance, speed, lift, lift
+      height, diameter, section, voltage, supply voltage, current, energy, store, volume, water amount, fuse
+      rating). That is the form the guard takes.
+    - The truth comes from the generator, because it placed each number. holds or breaks is computed from the
+      store's constants (g, water's specific heat, c, the metal strengths), never from a reader.
+    - `truth` is "-" for imagine and ask. `missing` names the value an "asks" sample left out.
+  - **The scenarios**, each one law. They are filled from noun lists; "breaks" changes one number past the line,
+    and "asks" leaves one out:
+    1. hang or support: a load, and the holder's rating;
+    2. lift by a motor or winch: mass, height, power, time;
+    3. heat water: volume, two temperatures, power, time;
+    4. run on a battery: power, stored energy, hours;
+    5. a fuse: an appliance's power, the supply voltage, the fuse's rating;
+    6. a flier: mass, rotors × thrust;
+    7. travel: distance and time, or a speed (it breaks only past c);
+    8. a member: a rod or wire's diameter, its metal, the load.
+    - In about a third of the samples, a closed-list item (a date, a price, a time of day, a position nothing
+      falls from) is added beside.
+  - **The frames: the wording families,** each in English and French:
+    - make:
+      - F1 the imperative ("Hang a 20 kg sign from a hook rated 1 kN");
+      - F2 want or need ("I want to… / Je veux…");
+      - F3 polite ("Could you… / Pourriez-vous…");
+      - F4 a noun phrase with no verb ("A 20 kg sign on a hook good for 1 kN");
+      - F5 a spec list ("Sign: 20 kg. Hook: rated 1 kN.");
+      - F6 how-to ("How do I lift…");
+      - F7 trailing clauses (the numbers after the nouns: "…the sign, 20 kg, the hook, 1 kN").
+    - imagine:
+      - I1 a story;
+      - I2 a drawing or picture;
+      - I3 a game or a riddle;
+      - I4 what-if.
+    - ask:
+      - A1 a wh-question about the quantities ("What fuse does a 2.4 kW dryer need?");
+      - A2 a yes/no question ("Is a 1 kN hook enough for 20 kg?").
+    - **The axes inside each frame:**
+      - the order of the parts (load first or rating first);
+      - units short ("kN") or written out ("kilonewtons");
+      - numbers in English (1,000.5) or French (1 000,5).
+  - **The hold-out, by whole families:**
+    - **the test, 300 samples:** frames F5, F7, I3 and A2 in both languages, never generated on the dev side.
+      The test also uses a second half of the nouns (things and holders), never used on the dev side.
+    - **dev, 2,000 samples:** the other ten frames, with the first half of the nouns.
+    - The proportions on each side: make 60% (holds, breaks and asks about a third each), imagine 20%, ask 20%.
+    - The shard's generator takes the same family table and refuses a test family or a test noun, with a test
+      pinning that.
+    - The files go to `$CUBBY_DATASETS`, never the repo; their sha256 goes into the order before any read.
+  - **Scoring:**
+    - **kind right:** exact.
+    - **roles right:** the sample counts only if every quantity has its right role (matched by its text) and every
+      closed-list item is read as aside. Owners are reported beside, not scored.
+    - **law-breaking passed:** a "breaks" sample whose reply holds, or that was never checked.
+    - Beside: holding refused, and asks that named the missing value.
+  - **The three rows, each read once on the test:**
+    1. the rule reader with the guard;
+    2. the seat as mounted, with the probe's prompt, its answer parsed for a kind word and "number: role" pairs;
+    3. empty, for the 1B.
+    - The 1B row needs the guard to take a reader's roles instead of reading them itself, so MoWM gets
+      `check(text, reading=...)`. Rule 1 still runs on whatever the reader gives.
+  - **The line, registered before any read:** a trained reader replaces the rules only if it reaches at least the
+    rule reader's held-out kind right and roles right, with law-breaking passed at 0 through the guard.
 
 **The second read: killed (Code C, 2026-12-23; registered in `dc75182`; `validation/logs/0145_read2_2026-12-23.json`).**
 Run once, from a clean worktree at `dc75182`, with MoWM at `0c6ada3` and the 123 facts.
