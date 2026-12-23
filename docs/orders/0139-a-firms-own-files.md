@@ -525,3 +525,22 @@ by-value count (24 of 36) beside. The scorer was right: the reply dropped the ce
   - So the glossary can reach most of these too, if it maps framing words to header concepts and types ("year" as a
     date, "stand" as status, "worth" as a fee), and not only French to English.
 
+### The office glossary behind `CB_FIRM_GLOSSARY=1`, measured (Code A, 2026-12-23; Cowork's yes)
+- **Built** (`06122c4`): `cubbyllm/worlds/firm/glossary_office.txt` holds general office and table words in English and
+  French, with their inflections and plain synonyms, both ways, and the framing words people ask with mapped to header
+  concepts. Read by `words.alts` with the flag (off: unchanged). Tests on a firm of Code A's own: 4.
+- **Measured** from a clean worktree at `06122c4`, with `CB_FIRM_PASSAGES=1` in both arms, the glossary off against
+  on. Logs: `validation/logs/firm_0139_gloss_{off,on}_{dev,dev2,dev3,dev4,test,r3}_2026-12-23.json`.
+
+  | set | right, off | right, on | wrong (on) | absent "I don't know" (on) |
+  |---|---|---|---|---|
+  | dev, dev2, dev3, dev4 | 32, 18, 16, 21 | 32, 18, 16, 21 | 0 | 12, 8, 10, 15 (all) |
+  | round 1 | 114 | **120** | 0 | 60 of 60 |
+  | round 3 | 111 | **124** | 0 | 60 of 60 |
+
+  - Round 3's lines with the glossary: **N 34 of 47** (25 without), **M 21 of 35** (17), absent 60, 0 wrong.
+  - **A fair reading needs a caveat:** the glossary was written after round 3's misses were sorted, so its framing
+    groups (status/stand, fee/worth, year/since) were chosen knowing round 3's words. Round 3's gain is partly fitted;
+    round 1's +6 is the fairer measure. Round 4, unseen, is the test.
+  - It answered nothing by itself: every absent row in every set stays "I don't know".
+
