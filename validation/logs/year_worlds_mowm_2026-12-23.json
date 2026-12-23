@@ -33,5 +33,10 @@
   "answer": []
  },
  "routed_right": true,
- "year_worlds_answer": "In 1816, in Central Europe: the summer (June to August) was 2.7 °C colder than the 1961–1990 average; across Europe, the year was 1.6 °C colder than the 1961–1990 average."
+ "year_worlds_answer": "In 1816, in Central Europe: the summer (June to August) was 2.7 °C colder than the 1961–1990 average; across Europe, the year was 1.6 °C colder than the 1961–1990 average.",
+ "routed_answer": {
+  "asks": false,
+  "text": "In 1816, in Central Europe: the summer (June to August) was 2.7 °C colder than the 1961–1990 average; across Europe, the year was 1.6 °C colder than the 1961–1990 average.",
+  "facts": 2
+ }
 }

@@ -5,7 +5,7 @@ import pathlib
 import pytest
 
 from cubbyllm.worlds import year_worlds as Y
-from cubbyllm.worlds.year_worlds_say import answer
+from cubbyllm.worlds.year_worlds_say import answer, routed
 
 
 def _fact(place, y, kind="temperature_anomaly", value=-1.0, rights="served", season="JJA", end=None, retired=None,
@@ -91,3 +91,17 @@ def test_the_real_table_answers_1816_in_central_europe():
     assert (first.place, first.season, round(first.value, 3)) == ("Central Europe", "JJA", -2.683)
     assert "2.7 °C colder" in r.text and all(f.rights == "served" for f in r.facts)
     assert first.source.startswith("Central European 500 Year Temperature Reconstructions")
+
+
+def test_routed_answers_by_the_exact_lookup_and_asks_when_unsure(worlds):
+    """Route with MoWM, answer by the exact lookup; no year, another world or a thin margin asks (Cowork, 15:17)."""
+    q = "What was the 1816 summer like in Central Europe?"
+    good = routed(worlds, q, lambda t: ("Central Europe@1816", 0.45, 0.11), lang="en")
+    assert not good.asks and "2.7 °C colder" in good.text and good.facts
+    for route in (lambda t: ("Central Europe@1817", 0.45, 0.11), lambda t: ("Central Europe@1816", 0.45, 0.03),
+                  lambda t: ("Central Europe@1816", 0.45, None)):
+        r = routed(worlds, q, route, lang="en")
+        assert r.asks and r.text == "Which place and which year do you mean?" and not r.facts
+    no_year = routed(worlds, "What was the summer like in Central Europe?", lambda t: ("Central Europe@1816", .5, .2),
+                     lang="en")
+    assert no_year.asks and not no_year.facts

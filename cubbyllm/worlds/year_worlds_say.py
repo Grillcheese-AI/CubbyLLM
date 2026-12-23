@@ -23,6 +23,8 @@ __wiring__ = "STANDALONE"
 SEASONS = {"summer": "JJA", "été": "JJA", "ete": "JJA"}
 DONT_KNOW = {"en": "I don't have a record of that place in that year.",
              "fr": "Je n'ai pas de relevé de ce lieu pour cette année-là."}
+WHICH = {"en": "Which place and which year do you mean?", "fr": "Quel lieu et quelle année voulez-vous dire ?"}
+MARGIN = 0.05                   # MoWM's route must lead the next world by this much (Cowork, 2026-12-23, 15:17)
 
 
 @dataclass
@@ -30,6 +32,7 @@ class Reply:
     text: str
     facts: list[Fact]
     lang: str
+    asks: bool = False          # the reply asks which place and year instead of answering
 
 
 def _base(unit: str) -> str:
@@ -124,3 +127,24 @@ def answer(worlds: YearWorlds, text: str, audit: bool = False, lang: str | None 
         parts.append(s)
     head = f"In {year}, in {place}: " if lang == "en" else f"En {year}, en {worlds.name(place, lang)} : "
     return Reply(head + "; ".join(parts) + ".", facts, lang)
+
+
+def routed(worlds: YearWorlds, text: str, route, audit: bool = False, lang: str | None = None,
+           dont_know: dict | None = None) -> Reply:
+    """Route with MoWM, answer with the exact lookup (Cowork, 2026-12-23, 15:17). The place and the year are read
+    from the question itself; ``route(text) -> (world name, score, margin)`` (``MoWMPossibility.route``, over worlds
+    mounted as ``place@year``) is the cross-check. A question naming no place or no year, a route to another world,
+    or a margin under ``MARGIN`` asks which place and year rather than answer. MoWM's own ``tau_answer`` is not
+    used: a similarity is not evidence of a fact, and the world's facts are exact records."""
+    if lang is None:
+        from ..speech.identity import guess_lang
+        lang = guess_lang(text)
+    lang = "fr" if lang == "fr" else "en"
+    year, _season = ask(text)
+    place = worlds.find_place(text)
+    if year is None or place is None:
+        return Reply(WHICH[lang], [], lang, asks=True)
+    name, _score, margin = route(text)
+    if name != f"{place}@{year}" or margin is None or margin < MARGIN:
+        return Reply(WHICH[lang], [], lang, asks=True)
+    return answer(worlds, text, audit=audit, lang=lang, dont_know=dont_know)

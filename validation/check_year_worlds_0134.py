@@ -24,7 +24,7 @@ from cubby_serve.laws_bridge import _paths  # noqa: E402
 from cubbyllm.card_lock import hold  # noqa: E402
 from cubbyllm.local_paths import expand  # noqa: E402
 from cubbyllm.worlds.year_worlds import YearWorlds, line  # noqa: E402
-from cubbyllm.worlds.year_worlds_say import answer  # noqa: E402
+from cubbyllm.worlds.year_worlds_say import answer, routed  # noqa: E402
 
 __wiring__ = "STANDALONE"
 
@@ -43,10 +43,12 @@ def main() -> None:
                            input=json.dumps(req), capture_output=True, encoding="utf-8", timeout=600)
     got = json.loads(p.stdout.strip().splitlines()[-1]) if p.returncode == 0 else {"error": p.stderr[-2000:]}
     ours = answer(w, QUESTION, lang="en")
+    via = routed(w, QUESTION, lambda t: (got.get("routed"), got.get("score"), got.get("margin")), lang="en")
     out = {"order": "0134", "check": "1i's worlds mounted in MoWM", "date": dt.date.today().isoformat(),
            "worlds": {n: len(v) for n, v in worlds.items()}, "question": QUESTION, "mowm": got,
            "routed_right": got.get("routed") == "Central Europe@1816",
-           "year_worlds_answer": ours.text}
+           "year_worlds_answer": ours.text,
+           "routed_answer": {"asks": via.asks, "text": via.text, "facts": len(via.facts)}}
     (ROOT / "validation" / "logs" / f"year_worlds_mowm_{out['date']}.json").write_text(
         json.dumps(out, indent=1, ensure_ascii=False), encoding="utf-8")
     print(json.dumps(out, indent=1, ensure_ascii=False))

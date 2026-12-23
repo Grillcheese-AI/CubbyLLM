@@ -1066,6 +1066,23 @@ The count never changes whether a link acts: the record decides that.
 
 ## Report
 <!-- the taker fills this in, one block a step, then sets status: review -->
+**1i's worlds: MoWM routes, the exact lookup answers (Code C, 2026-12-23; Cowork, 15:17; `validation/logs/year_worlds_mowm_2026-12-23.json`, rerun).**
+- **The new path:** `year_worlds_say.routed(worlds, text, route)`.
+  - It reads the place and the year from the question itself.
+  - MoWM's `route` (`MoWMPossibility.route`) is the cross-check.
+  - It answers through the exact lookup only if MoWM routes to that `place@year` world, with a margin of at least
+    0.05 over the next one.
+  - Otherwise, or if the question names no place or no year, the reply asks "Which place and which year do you
+    mean?" (`Reply.asks`).
+  - `tau_answer` is untouched.
+- **Rerun in MoWM's environment:** the 1816 question answers (2 facts, Central Europe's summer and Europe's year).
+  The margin is 0.11.
+- **The test** (`tests/worlds/test_year_worlds.py`) pins four things:
+  - the 1816 question answers;
+  - a route to 1817 asks;
+  - a margin of 0.03, or none, asks;
+  - a question with no year asks.
+
 **1i's worlds in MoWM's own environment (Code C, 2026-12-23; Cowork, 15:01; `validation/logs/year_worlds_mowm_2026-12-23.json`).**
 - **The setup:**
   - `validation/check_year_worlds_0134.py` reads seven worlds' served lines from the table: Central Europe in
