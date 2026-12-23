@@ -1,5 +1,5 @@
 # 0139 — A firm's own files: read a folder overnight, answer from it with the file and page, or say "I don't know"
-status: in progress, round 2 (Code B, 2026-12-16; Cowork's rulings 07:08: the kill stands, cells and facts only, the place checked, ties refuse; A writes the fresh 200) · review (Code B, 2026-12-16): the read, once: kill reached, 2 wrong of 200 (one passage, one cell); answered 63 of 100, absent 60 of 60, disagreements and changes 27 of 40; the hook not built (a question for Cowork) · in progress (Code B, 2026-12-16) · open (taker: Code B)
+status: in progress, step 3 (Code A, 2026-12-23: the typed reading on the ask loop's certified path; Cowork approved the design at 15:47; its lines written before the build) · in progress, round 2 (Code B, 2026-12-16; Cowork's rulings 07:08: the kill stands, cells and facts only, the place checked, ties refuse; A writes the fresh 200) · review (Code B, 2026-12-16): the read, once: kill reached, 2 wrong of 200 (one passage, one cell); answered 63 of 100, absent 60 of 60, disagreements and changes 27 of 40; the hook not built (a question for Cowork) · in progress (Code B, 2026-12-16) · open (taker: Code B)
 written: 2026-12-16 by Cowork · approved: 2026-12-16 by Cowork, within Nick's product vision (locked 2026-12-15: Cubby
 "learns a firm's records and research overnight ... cites the exact source for every answer, and says 'I don't know'
 instead of guessing") · hypothesis: none (an engineering step: the product's first)
@@ -164,6 +164,47 @@ fresh set is read at 0 wrong. This round is approved within Nick's product visio
   - round 1's right cell and fact answers still answer.
 - **Development** uses only round 1's committed questions and the four development rounds. Round 1's 200 are spent,
   so they may now be read for development. The fresh 200 stay unseen.
+
+## Step 3: the typed reading on the ask loop's certified path (Cowork, 2026-12-23 15:47; written before the build)
+**Why:** four reads and four kills, each a new kind (round 1's passage, round 2's register cell and stale note,
+round 3's past date for "new", round 4's stem across two senses), say the stem-matching tiers cannot hold a zero-wrong
+line. A guard per kill is always a round behind. The design note (above, `89dd205`) types the files, reads the
+question into three parts, and answers only when all three bind with no word left over. The firm's typed facts become
+a world for the ask loop, so the firm runs on the same certified path as the rest of Cubby, and 0017's claim checks
+work on its files.
+
+**Build** (each behind a flag, off by default; off, the firm reader is unchanged):
+1. **The typed world** (`CB_FIRM_TYPED=1`): the nightly run's store typed into rows and facts.
+   - Each table row: a key, its aliases from the files' own tables, and each cell's header, value and type.
+   - Each "Label: value" line: a fact of its document, typed the same way.
+   - Mounted as a world the ask loop reads: subject = a row's key (its aliases the names it answers to), relation =
+     the header or label, object = the value.
+2. **The place:** each typed fact carries its file and cell (or page) as its provenance, and the certificate shows it.
+   The place is read again before anything is said (`check.holds`), as now.
+3. **Disagreements:** when the files hold two values for one key and header, the outcome is "the files disagree",
+   with both values and both places. It is an outcome of its own, never an answer picked between them.
+4. **Isolation:** in client mode a firm question is answered from the firm's world only. No public world and nothing
+   from the trunk may answer it.
+5. **Cost:** recorded (about 3 s a question on the card), not optimised.
+
+**Coverage, widened in steps,** each measured on the spent rounds with its wrong binds counted:
+1. the "Label: value" facts typed as well as the table cells;
+2. aliases for keys from the files' own tables (a project's title for its id, a client's name for its number);
+3. joins through a shared key (an invoice's client number to the client's name), each step certified;
+4. the attribute through the glossary, and a closed list of framing words that bind to nothing ("recorded",
+   "currently", "according to the register").
+
+**Acceptance (pre-registered):**
+- **On the four spent rounds, as development sets:** 0 wrong, and every absent row "I don't know".
+- **Coverage reported by round,** for N and M, with the count of binds refused and why.
+- **Before round 5 is written:** the new base answers at least as many N rows as today's tiers on each spent round
+  (round 1: on its answer rows; round 2: 34 with the 16th's tiers; round 3: 25; round 4: 22), with 0 wrong. Under
+  that it cannot reach the line, and the design is looked at again before a round is spent.
+- **Round 5,** fresh, on round 3's rule: 65% of N, 70% of M, 57 of 60 absent, the kill at one wrong.
+- **The fitted count:** every rule added after seeing a spent round's rows is counted in the Report (3 so far, from
+  the prototype: the row whose key is the mention; never the key as the attribute; a named header fixes the
+  attribute).
+- Off = unchanged; the full `pytest tests`.
 
 ## Report
 **The read, once: kill reached.** 2 wrong of 200 (one passage, one table cell). Answered 63 of 100 (the line is 80).
