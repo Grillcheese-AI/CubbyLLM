@@ -266,3 +266,47 @@ def test_near_misses_of_a_row_named_by_its_words_refuse(tmp_path, question):
     idx, t = _card_firm(tmp_path)
     assert not binder.bind(t, question)["bound"]
     idx.close()
+
+
+from cubbyllm.worlds.firm import typed_passage as TP  # noqa: E402
+
+
+def _notes_firm(tmp_path):
+    root = tmp_path / "Firm"
+    (root / "hr").mkdir(parents=True)
+    (root / "hr" / "staff_directory.csv").write_text("Name,Role\nNora Lind,Surveyor\n", encoding="utf-8")
+    (root / "notes").mkdir()
+    (root / "notes" / "safety_notes.md").write_text(
+        "# Safety notes\n\nThe next safety audit is on 12 May.\n\n"
+        "The audit was planned by Nora Lind with the regional inspector Paul Vance.\n", encoding="utf-8")
+    store = tmp_path / "s.sqlite"
+    nightly.run(root, store, lambda *_: None)
+    idx = FirmIndex(store)
+    return idx, TypedFirm(idx)
+
+
+def test_a_passage_under_the_typed_check_answers_with_its_place(tmp_path):
+    idx, t = _notes_firm(tmp_path)
+    out = TP.answer(idx, t, "When is the next safety audit?", _vm_echo)
+    assert (out["kind"], out["value"], out["places"][0]["file"]) == ("answer", "12 may", "notes/safety_notes.md")
+    assert out["proposer"] == "the passage tier under the typed check (rules)"
+    idx.close()
+
+
+def test_a_passage_whose_span_is_not_of_the_kind_refuses(tmp_path):
+    idx, t = _notes_firm(tmp_path)
+    assert TP.answer(idx, t, "What is the next safety audit?", _vm_echo)["why"] == "kind_not_a_span"   # no kind asked
+    assert TP.answer(idx, t, "When is the next safety audit?", lambda s, f: {"result": "x", "similarity": 1.0}
+                     )["why"] == "vm_not_certified"
+    idx.close()
+
+
+def test_a_span_that_is_no_date_refuses(tmp_path):
+    root = tmp_path / "Firm"
+    (root / "notes").mkdir(parents=True)
+    (root / "notes" / "plan.md").write_text("# Plan\n\nThe roof inspection is planned for 2026.\n", encoding="utf-8")
+    store = tmp_path / "s.sqlite"
+    nightly.run(root, store, lambda *_: None)
+    idx = FirmIndex(store)
+    assert TP.answer(idx, TypedFirm(idx), "When is the roof inspection?", _vm_echo)["kind"] == "dont_know"
+    idx.close()

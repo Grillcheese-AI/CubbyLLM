@@ -7,6 +7,7 @@ for the whole read. Besides the score it counts the binds refused and why, and t
 Run it from a clean worktree at a commit (Cowork, 2026-12-23).
 
     python validation/typed_read_0139.py --questions test|dev|dev2|dev3|dev4|file [--file F --sha256 H] --out <log.json>
+        [--then none|passages|tiers]     (round 5: (a) none, (b) passages, (c) tiers; (d) is exp_0139_firm.py)
 """
 from __future__ import annotations
 
@@ -40,7 +41,8 @@ def reply(out: dict) -> dict:
 def main(argv=None) -> int:
     import exp_0139_firm as E
     from cubbyllm.bridges import cubelang_client as cc
-    from cubbyllm.worlds.firm import binder, certify, nightly
+    from cubbyllm.worlds.firm import binder, certify, nightly, typed_passage
+    from cubbyllm.worlds.firm.answer import answer as tiers_answer
     from cubbyllm.worlds.firm.index import FirmIndex
     from cubbyllm.worlds.firm.typed import TypedFirm
     ap = argparse.ArgumentParser()
@@ -48,6 +50,9 @@ def main(argv=None) -> int:
     ap.add_argument("--file")
     ap.add_argument("--sha256")
     ap.add_argument("--out", required=True)
+    ap.add_argument("--then", choices=("none", "passages", "tiers"), default="none",
+                    help="round 5 (Cowork 16:39): (a) none; (b) passages under the typed check where the binder finds "
+                         "no thing; (c) today's tiers wherever the typed path refuses")
     a = ap.parse_args(argv)
     if a.questions == "file":
         raw = pathlib.Path(a.file).read_bytes()
@@ -60,7 +65,7 @@ def main(argv=None) -> int:
         qs = [json.loads(x) for x in src.read_text(encoding="utf-8").splitlines() if x.strip()]
     session = cc.CubelangSession()
     vm = (lambda source, fn: session.run(source, fn=fn))
-    log = {"order": "0139 step 3", "questions": a.questions, "n": len(qs), "proposer": binder.PROPOSER,
+    log = {"order": "0139 step 3", "questions": a.questions, "then": a.then, "n": len(qs), "proposer": binder.PROPOSER,
            "fitted_rules": list(binder.FITTED), "runs": {}}
     work = pathlib.Path(tempfile.mkdtemp(prefix="typed0139_"))
     store, root = work / "world" / "brightwater.sqlite", work / "Brightwater"
@@ -77,6 +82,14 @@ def main(argv=None) -> int:
                 b = binder.bind(typed, q["q"])
                 out = certify.certify(idx, typed, b, vm)
                 rec = reply(out)
+                if out["kind"] == "dont_know" and a.then == "passages" and out.get("why") == "no_thing":
+                    tp = typed_passage.answer(idx, typed, q["q"], vm)
+                    if tp["kind"] == "answer":
+                        out, rec = tp, {"kind": "answer", "reply": f"{tp['value']} (\"{tp['text']}\")",
+                                        "at": tp["places"], "from": ["passage"]}
+                elif out["kind"] == "dont_know" and a.then == "tiers":
+                    rec = dict(tiers_answer(idx, q["q"], "fr" if q.get("lang") == "fr" else "en"))
+                    out = {**out, "proposer": "today's tiers"} if rec["kind"] != "dont_know" else out
                 rec["score"] = E.score(q, rec, run)
                 rec["why"], rec["proposer"], rec["across"] = out.get("why"), out.get("proposer"), bool(out.get("across"))
                 recs[q["id"]] = rec
