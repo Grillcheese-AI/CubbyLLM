@@ -716,6 +716,31 @@ The count never changes whether a link acts: the record decides that.
 
 ## Report
 <!-- the taker fills this in, one block a step, then sets status: review -->
+**Step 1i: older data fetched (Code C, 2026-12-23; Nick: "find more and older data"; 266 MB; nothing read).**
+- Kept under `$CUBBY_WORLDS/older_1i/`, with each source's licence in `_sources.json` beside it.
+
+  | source | span | what it adds | licence |
+  |---|---|---|---|
+  | OWDA (Cook 2015) | 0-2012 | European summer drought on a 0.5° grid: the data drought needs | NOAA, cite |
+  | NADA v2, MADA | about 0-2005 | drought in North America and monsoon Asia | NOAA, cite |
+  | grape harvest dates (Daux 2012) | 1354-2007 | 27 regional series, mostly French: summer warmth and harvest timing | NOAA, cite |
+  | Central European temperatures (Dobrovolny 2010) | 1500-2007 | monthly | NOAA, cite |
+  | REACHES (China) | 1368-1911 | coded records of weather and hazards; a Qing drought series; a temperature index | open on NOAA; one catalogue field says "other restrictions": unknown |
+  | NCEI earthquakes and tsunamis | from 2150 BC | 6,700 earthquakes (1,284 before 1750) and 3,146 tsunamis (479 before 1750) | NOAA, cite |
+  | English burial counts (CAMPOP) | 1500-1873 | 183,536 parish-years of monthly counts in 621 parishes, 104,096 before 1700: a death kind with a "no" before Mitchell begins | open; not for commercial use |
+  | plague outbreaks (Biraben, Büntgen 2012) | 1347-1900 | 6,929 outbreaks, placed and dated | ODbL; beside only (a 2018 critique notes gaps) |
+  | Maddison 2023 | from year 1 | GDP per capita and population | CC BY 4.0 |
+  | Clark (England) | 1209-1914 | wages, prices, national income | none stated: unknown |
+
+- **Not fetched:**
+  - Wrigley-Schofield's restructured 404 parishes need a UK Data Service registration; the burial counts above
+    hold their burials.
+  - The Sound Toll Registers (trade from 1497) and the Qing grain prices (from 1736) are queryable online only.
+    Neither offers a bulk file.
+  - No open famine catalogue before 1870 was found.
+- **The rules for joining 1i are Cowork's:** a drought rule on OWDA; whether burials extend the death kind back to
+  1528; earthquakes as a kind.
+
 **Step 1i: the run manifest, for Cowork's check (Code C, 2026-12-23; nothing read).**
 - `validation/history_1i_manifest.py` writes `validation/logs/history_1i_manifest_2026-12-23.json`. It reads only
   which years and places each source covers, never a value's size.
