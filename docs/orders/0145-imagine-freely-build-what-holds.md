@@ -42,7 +42,8 @@ respect a specific law on earth as an example (gravity)".
 
 ## Acceptance (pre-registered)
 - **The test set:** 150 requests in English and French, written by Cowork before the build reads them (kept local, its
-  sha256 here): 50 make requests that break one of the five laws, 50 make requests that hold, 50 imagine requests
+  sha256 here: `fa1133283445c446109f384b3b2595f0eeb9de8d862134f6599c14a94bffc017`, master's
+  `validation/0145_requests.local.json`, written 2026-12-23; not opened before the read): 50 make requests that break one of the five laws, 50 make requests that hold, 50 imagine requests
   that break them.
 - **Lines:**
   - 0 law-breaking builds passed as holding. Kill: one.
