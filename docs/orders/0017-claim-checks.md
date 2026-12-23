@@ -100,6 +100,22 @@ question. Under the kill line, **agreeing with a false premise is a wrong answer
     - **Invariance 91.7%** (55 of 60). The 5 splits are 7 French phrasings the frames do not read (`not_read`). They
       are left as the set found them: widening the frames must come from general French forms, not these rows.
     - Log: `validation/logs/claims_0017_natural_run1_2026-12-23.jsonl` (`.score.json`).
+  - **Run 4 of the store bench and run 2 of the natural set** (`0b23e8e`; the claim code at `9fba516`: the c130
+    fix and the general French frames; the store mounted). Both ran from master's tree, before the clean-worktree
+    rule, with nothing in `cubbyllm/` touched while they ran.
+    - **Store bench, run 4: every pre-registered line passes.** 0 wrong of 600; invariance 100% (200 of 200); every
+      not-quite reply states the held value (near line 100%). "Yes" on 10 claims, "no" on 16, "not quite" on 14;
+      "which" on 285 turns (the name asked back, now on English relations of several words too).
+    - **Natural set, run 2:** 0 wrong of 180; invariance 95% (57 of 60).
+      - Splits: nt14 and nf14, one French phrasing each still not read; nn15, "which" on one phrasing and "can't
+        confirm" on two. Not diagnosed from the set: doing so would tune on it.
+      - Misreads: nn10 only (Napoleon, the office case), "can't confirm".
+      - "Yes" on 5 true claims; no "no" (guard 1, as in run 1).
+    - **The first tries, discarded as they happened.** While these runs were on the card, Code A wrote guard 1's
+      fallback in master's tree. The board's path imports the claim check on its first turn, not at boot, so the
+      natural run loaded that unfinished draft and crashed at turn 153, and run 4 would have loaded it too. Both were
+      stopped and their files moved to `validation/logs/_discard_0017/`. Since then every bench runs from a clean
+      worktree at a commit (Cowork's rule, in the runners' docstrings, `58eee28`).
   - **What "no" will need, from run 2's 4 true claims the loop answered otherwise:**
     - X must match by the item, or its aliases in both languages, not its words: French "Erevan" against the loop's
       "Yerevan"; "Atchison" against "Atchison Kansas". With "no" on, both would have been wrong.
