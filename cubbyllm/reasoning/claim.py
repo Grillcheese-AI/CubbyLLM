@@ -139,6 +139,10 @@ def read(text: str) -> dict | None:
     t = " ".join((text or "").split())
     if not t.endswith("?") or t.count("?") != 1:
         return None
+    from . import claim_frames                           # a verb or another word order first (born in, wrote, S's
+    framed = claim_frames.read(t)                        # capital): more specific than the no-article reading, which
+    if framed is not None:                               # read "Is Portugal a member of NATO?" as X = Portugal
+        return framed
     tries = [(form, rx, (lambda m: _the_splits(m.group("x"), m.group("tail"))) if i < 3 else   # the article forms:
               (lambda m: [(m.group("x"), m.group("tail"))]), "en") for i, (form, rx) in enumerate(_EN)]  # each "the"
     tries.append(("neutral", _EN_REVERSE, lambda m: _reverse_splits(m.group("rest")), "en"))   # before the bare
@@ -155,6 +159,6 @@ def read(text: str) -> dict | None:
 def as_premise(claim: dict, split: tuple[str, str] | None = None) -> str:
     """The claim as 0135's premise sentence, so ``premise.screen`` reads it with its own lookup."""
     x, tail = split or (claim["x"], claim["tail"])
-    if claim["lang"] == "fr":
+    if claim["lang"] == "fr" and claim.get("premise_lang") != "en":   # a verb frame's tail is the store's English
         return f"Si {x} est {claim['art']}{tail}, non ?"
     return f"Given that {x} is the {tail}, is it?"

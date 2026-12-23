@@ -204,7 +204,7 @@ def _say(out: dict, c: dict, res: dict) -> dict:
     from .ask_words import hedged
     fr, past = c["lang"] == "fr", c["time"] == "past"
     x, got, subj, when = res["x"], out["held_value"], res["subj"], out["as_of"]
-    rel = res["rel_said"] if fr else res["rel"]
+    rel = (c.get("rel_fr") or res["rel_said"]) if fr else res["rel"]     # a verb frame says its French relation
     cop = ("était" if past else "est") if fr else ("was" if past else "is")
     of = premise._de(subj) if fr else f"of {subj}"
     kind = out["verdict"]
