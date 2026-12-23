@@ -116,6 +116,17 @@ question. Under the kill line, **agreeing with a false premise is a wrong answer
       natural run loaded that unfinished draft and crashed at turn 153, and run 4 would have loaded it too. Both were
       stopped and their files moved to `validation/logs/_discard_0017/`. Since then every bench runs from a clean
       worktree at a commit (Cowork's rule, in the runners' docstrings, `58eee28`).
+  - **Store run 5 and natural run 3** (from a clean worktree at `af6505e`: guard 1's store fallback in, `subject_by`
+    counted). Logs: `validation/logs/claims_0017_{store_run5,natural_run3}_2026-12-23.jsonl`.
+    - **Store bench, run 5: every line passes again.** 0 wrong of 600, invariance 100%, near line 100%. The fallback
+      decided 6 turns, so "no" goes from 48 turns to 54.
+    - **Natural set, run 3: unchanged from run 2.** 0 wrong of 180; invariance 95%. The fallback decided 0 turns.
+      34 false and near turns still stop at guard 1: a short name ("Mozart", "Picasso") holds several items as a label
+      or an alias, and the fallback resolves S only when exactly one does.
+    - **The natural set's three splits:**
+      - nt14 and nf14: one French phrasing each not read.
+      - nn15: "which" on the short name, "can't confirm" on the full one. Cowork, 2026-12-23: a flaw in the set, which
+        varies the name across the phrasings in nt02, nn08, nn14 and nn15. Reported apart, as ruled.
   - **What "no" will need, from run 2's 4 true claims the loop answered otherwise:**
     - X must match by the item, or its aliases in both languages, not its words: French "Erevan" against the loop's
       "Yerevan"; "Atchison" against "Atchison Kansas". With "no" on, both would have been wrong.
