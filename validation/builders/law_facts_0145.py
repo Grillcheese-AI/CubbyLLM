@@ -62,6 +62,9 @@ def facts() -> dict:
         # 0145 step 2: a heated amount of water given by volume; the table's value at 20 °C, read off the page
         "density:water": [998.2, "OpenStax, University Physics Volume 1 (2016), Table 14.2 Densities of Water, "
                                  "p. 658: water (20 °C), 9.982 x 10^2 kg/m^3"],
+        # 0145 step 2: water heated when the request gives no specific heat; read off the page
+        "specific heat:water": [4186.0, "OpenStax, University Physics Volume 2 (2016), Table 1.3 Specific Heats of "
+                                        "Various Substances, p. 19: water (15.0 °C), 4186 J/(kg·°C)"],
     }
 
 

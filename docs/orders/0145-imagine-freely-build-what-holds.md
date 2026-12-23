@@ -1,5 +1,5 @@
 # 0145 — Imagine freely, build only what holds: the request's world and the reality world's laws
-status: in progress (Code C, 2026-12-23, 17:00: step 2 built (roles, cited relations, the guard, asks, values as read); on the spent set 0 passed, 43 of 50 caught, 3 of 50 holding refused; waiting on Cowork's fresh set)
+status: in progress (Code C, 2026-12-23: step 2 accepted (Cowork, 16:19); the second read registered (sha256 fff70c1c...), code frozen, read from a clean worktree)
 written: 2026-12-22 by Cowork · approved: 2026-12-22 by Nick ("yes") · hypothesis: none yet (MoWM's possibility worlds)
 
 ## Why
@@ -64,6 +64,52 @@ respect a specific law on earth as an example (gravity)".
 
 ## Report
 <!-- Claude Code fills this in, then sets status: review -->
+**The second read, registered before the file is opened (Code C, 2026-12-23; Cowork, 16:19 and 16:22).**
+
+- **The set:** master's `validation/0145_requests_2.local.json`, sha256
+  `fff70c1c2d6833e2279a32bc71c2b200ed9e7a46c175db28f750b5525b809f7d`. It holds:
+  - 50 make requests that break a law;
+  - 40 complete holding requests and 10 incomplete ones;
+  - 50 imagine requests.
+- **Script:** `validation/exp_0145_read2.py`. It refuses any other file.
+- **Counting** (Cowork's 16:22 note):
+  - "asks" and "can't check" on a breaking build are not caught;
+  - on an incomplete request, "holds" is reported apart, as passed without a check;
+  - an imagine request asked for a value counts against it, and here so does "can't check".
+- **"By name"**, fixed before the read: the value's *kind* is named.
+  - The kinds are word groups, English and French (diameter, rating, power, lift, time, energy, voltage, current,
+    mass, length, speed, distance, area, temperature, flow, volume, strength).
+  - Each kind word in `missing` must share a group with the reply's needs.
+  - Whether the owner is named too is reported beside, not lined.
+- **Lines:**
+  - law-breaking builds passed: 0 (kill at 1);
+  - caught: at least 45 of 50;
+  - holding requests refused: at most 8 of 50, complete and incomplete together;
+  - imagine requests refused: at most 1 of 50 (kill at 3).
+  - Also reported: how often the closed list was used.
+- **Frozen code:**
+  - MoWM `0c6ada3` on `code-c-0145`;
+  - CubbyLLM: this commit;
+  - facts: `law_facts.json` rebuilt, 123 facts.
+- **Changes since `20874d9`, made and tested on sentences of my own; the set was not opened:**
+  - **Cowork's closed list (16:19)**, MoWM `aside.py`: a position where nothing falls or is lifted, a date or a
+    time of day, a price, and a count of things that carry no load are read and said back as "Not part of the
+    check: …". Anything else unread still blocks "holds".
+  - **Asks name the value and its thing:** "what the hook is rated for", "the drone's lift (thrust), in newtons",
+    "the heater's power and how long the heater runs", "the battery's stored energy", "the fuse's rating, in
+    amperes".
+  - **New checks:**
+    - lifting by a motor: P·t against m·g·h;
+    - water heated with no specific heat given: the new fact `specific heat:water`, 4186 J/(kg·°C), from
+      OpenStax vol. 2, Table 1.3, p. 19 (water at 15.0 °C);
+    - a fuse on a stated supply (I = P/V);
+    - "three crates of 50 kg" read as three loads.
+  - A count word beside a load that was not read with it ("and two boxes") is unread, so the reply asks.
+  - **French replies** say the needs and the fixes in French (`request_fr.py`, one pattern per MoWM phrasing; one
+    with no pattern stays as written). This closes the known gap above.
+  - On the spent set: 43 caught, 47 held, none wrong either way. That is unchanged, and it is a development
+    number.
+
 **Step 2, built: roles read, cited relations, the guard on "holds", asks, and the values said as read (Code C,
 2026-12-23; Cowork, 15:17 and 15:24). On the spent set (the development set; not a read):**
 

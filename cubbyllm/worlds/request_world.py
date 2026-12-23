@@ -15,13 +15,15 @@ asks ``at_turn(brain, text, feedback, maths)`` once, before 0135's premise check
   - a value the asker can give is missing (0145 step 2, ``asks``): "To check this I need X. Can you tell me?";
   - anything else (a fact or law not held, no checker mounted): "I can't check this yet: I need X", never a pass;
   - every reply ends with the values as read ("As I read it: boat load 1,500 kg, hook rated 12 kN."), so a misreading
-    shows.
+    shows, and with what was read but is not part of the check (Cowork's closed list, 16:19: a position where
+    nothing falls or is lifted, a date or time of day, a price, a count of things that carry no load).
 
 Wired: STANDALONE until ``CubbyBrain._turn`` reads it behind its flag (order 0145).
 """
 from __future__ import annotations
 
 from . import request_kind
+from .request_fr import said_fr
 
 __wiring__ = "STANDALONE"
 
@@ -43,12 +45,14 @@ _LINES = {"en": {"breaks": "I can't make that as asked: it breaks {law}{nums}.{f
                  "holds": "It holds under these checks: {laws}{where}.",
                  "cant": "I can't check this yet: I need {need}.",
                  "asks": "To check this I need {need}. Can you tell me?",
-                 "read": " As I read it: {vals}."},
+                 "read": " As I read it: {vals}.",
+                 "aside": " Not part of the check: {vals}."},
           "fr": {"breaks": "Je ne peux pas le faire ainsi : cela enfreint {law}{nums}.{fix}",
                  "holds": "Cela tient selon ces vérifications : {laws}{where}.",
                  "cant": "Je ne peux pas encore le vérifier : il me faut {need}.",
                  "asks": "Pour le vérifier, il me faut {need}. Pouvez-vous me le dire ?",
-                 "read": " Tel que je le lis : {vals}."}}
+                 "read": " Tel que je le lis : {vals}.",
+                 "aside": " Hors de la vérification : {vals}."}}
 # 0145 step 2 (Cowork, 15:24: "the reply states the values as read ... so a misreading shows")
 _ROLE_WORD = {"en": {"load": "load", "rating": "rated", "lift": "thrust or lift", "body": "mass",
                      "diameter": "diameter", "section": "section", "member length": "length", "lift height": "lifted",
@@ -121,20 +125,23 @@ def line(result: dict, lang: str) -> str:
     lang = "fr" if lang == "fr" else "en"
     L, law = _LINES[lang], _LAW[lang]
     vals = _values(result.get("read"), lang)
-    return _said(result, lang, L, law) + (L["read"].format(vals=vals) if vals else "")
+    aside = ", ".join(a["text"] for a in result.get("aside") or [])  # the closed list (Cowork, 16:19)
+    return (_said(result, lang, L, law) + (L["read"].format(vals=vals) if vals else "")
+            + (L["aside"].format(vals=aside) if aside else ""))
 
 
 def _said(result: dict, lang: str, L: dict, law: dict) -> str:
     if result["verdict"] == "breaks":
         v = next(x for x in result["laws"] if x.status == "breaks")
-        fix = f" To hold, {v.fix}." if v.fix and lang == "en" else (f" Pour tenir : {v.fix}." if v.fix else "")
+        fix = f" To hold, {v.fix}." if v.fix and lang == "en" else (f" Pour tenir : {said_fr(v.fix)}." if v.fix else "")
         return L["breaks"].format(law=law[v.law], nums=_nums(v) if lang == "en" else "", fix=fix)
     if result["verdict"] == "holds":
         held = [law[x.law].split(" (")[0] for x in result["laws"] if x.status == "holds"]
         where = "" if result.get("body", "Earth") == "Earth" else f" ({result['body']})"
         return L["holds"].format(laws=", ".join(held), where=where) + _taken(result["laws"], lang)
     key = "asks" if result["verdict"] == "asks" else "cant"
-    return L[key].format(need=", ".join(result.get("need") or ["a quantity a law can check"]))
+    need = result.get("need") or ["a quantity a law can check"]
+    return L[key].format(need=", ".join(said_fr(x) for x in need) if lang == "fr" else ", ".join(need))
 
 
 def check(brain, text: str, body: str) -> dict:
@@ -167,6 +174,7 @@ def turn(brain, text: str, feedback=None) -> tuple[str, dict | None]:
     rec.update({"kind": "make", "laws": {"verdict": res["verdict"], "body": res.get("body"),
                                          "need": res.get("need"), "cues": list(k.cues),
                                          "read": res.get("read") or [], "unread": res.get("unread") or [],
+                                         "aside": res.get("aside") or [],
                                          "each": [{"law": v.law, "status": v.status, "numbers": v.numbers,
                                                    "axiom": v.axiom, "need": v.need, "fix": v.fix,
                                                    "sources": list(v.sources),

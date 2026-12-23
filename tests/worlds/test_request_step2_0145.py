@@ -60,3 +60,21 @@ def test_the_rating_law_and_energy_numbers_are_said():
     assert "rating (what a part is rated for" in RW.line(r, "en") and "12.5 A drawn" in RW.line(r, "en")
     e = _res("breaks", law="energy", numbers={"needed_J": 4903.0, "given_J": 3000.0, "dim": "energy"}, fix="more")
     assert "4903 J needed, 3000 J given" in RW.line(e, "en")
+
+
+def test_what_is_not_part_of_the_check_is_said_last():
+    r = dict(_res("holds"), aside=[{"kind": "position", "text": "4 m"}, {"kind": "date", "text": "3 May 2024"}])
+    assert RW.line(r, "en").endswith("Not part of the check: 4 m, 3 May 2024.")
+    assert RW.line(r, "fr").endswith("Hors de la vérification : 4 m, 3 May 2024.")
+
+
+def test_a_french_reply_says_the_need_and_the_fix_in_french():
+    from cubbyllm.worlds.request_fr import said_fr
+    assert said_fr("what the crochet is rated for") == "la charge nominale (crochet)"
+    assert said_fr("the bouilloire's power and how long the bouilloire runs") == \
+        "la puissance et la durée de fonctionnement (bouilloire)"
+    assert said_fr("a fuse of at least 13.0 A") == "un fusible d'au moins 13.0 A"
+    assert said_fr("something MoWM never wrote") == "something MoWM never wrote"  # kept, never dropped
+    asks = {"verdict": "asks", "laws": [], "need": ["what the étagère is rated for"], "read": []}
+    assert RW.line(asks, "fr") == ("Pour le vérifier, il me faut la charge nominale (étagère). "
+                                   "Pouvez-vous me le dire ?")
