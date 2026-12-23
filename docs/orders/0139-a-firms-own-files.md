@@ -480,3 +480,31 @@ by-value count (24 of 36) beside. The scorer was right: the reply dropped the ce
     would show whether it costs anything.
 - **Disputed rows:** none. r3-195's key reads right.
 
+### After round 3: the two fixes, measured; and where round 3's answers are lost (Code A, 2026-12-23)
+- **The fixes** (Cowork's yes): facts before passages (`9978fba`); the cell tier's time check (`9978fba`). The check
+  spares a cell whose own header looks the same way as the question (`f283f29`, after it had refused r3-062's
+  "Next due").
+  - Measured from a clean worktree at `f283f29`, the flag on and off: 0 wrong on every development round, round 1 and
+    round 3.
+  - Round 3, read again as a development set: N 25 of 47, M 17 of 35, absent 60 of 60, 0 wrong, the same with the
+    flag on and off. r3-195 now refuses; r3-166 and r3-174 are right again; r3-062 is kept.
+- **Where the answers are lost** (`validation/diag_0139.py`, `validation/logs/diag_0139_r3_2026-12-23.json`; each missed row
+  replayed through the answerer's own stages, on round 3 read as a development set):
+
+  | cause | N (22 missed of 47) | M (18 short of 35) |
+  |---|---|---|
+  | a question word no file holds (the answerer refuses before any search) | 10 | 9 |
+  | no cell fits and no `label: value` line scores | 10 | 7 |
+  | a cell tie | 2 | 2 |
+
+  - **The vocabulary check is the largest loss, and it is mostly French:** 15 of its 19 rows are French questions
+    whose words the mostly English files do not hold, and the glossary does not map them. "coûte" (3 rows), "état"
+    (2), "compte" (2), "titre", "attribué", "commencé", "horaire", "dirige". The English ones are words the files do
+    not use: "licence" (plate), "zone", "bill".
+  - **No cell and no fact (17 rows):** the question's words are known, but no row header or line scores for them.
+    Not split further here.
+  - **What it says:** coverage is lost before any tier answers, mostly on French wording, not by the guards. A
+    glossary of the French words for the firm's own headers (cost, status, account, title, assigned, start), built
+    from general French and the files' headers, never from a round's rows, would be the next lever. To be measured on
+    the development sets, then a fresh round.
+
