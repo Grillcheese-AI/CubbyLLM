@@ -1,0 +1,146 @@
+{
+ "order": "0134",
+ "step": "1h, beside only",
+ "date": "2026-12-23",
+ "roots": [
+  "HUGE_ENTITIES_HISTORICAL_VERIFIED_FACTS",
+  "history"
+ ],
+ "books": 6603,
+ "duplicates_dropped": 279,
+ "mentions": 6805,
+ "with_region": 124,
+ "by_word": {
+  "plague": 2802,
+  "black death": 1023,
+  "epidemic": 987,
+  "smallpox": 542,
+  "pestilence": 344,
+  "cholera": 343,
+  "yellow fever": 151,
+  "influenza": 144,
+  "bubonic": 142,
+  "pandemic": 109,
+  "typhus": 104,
+  "measles": 49,
+  "sweating sickness": 33,
+  "peste": 19,
+  "épidémie": 7,
+  "grippe": 5,
+  "petite vérole": 1
+ },
+ "by_century": {
+  "900": 32,
+  "1000": 86,
+  "1100": 66,
+  "1200": 128,
+  "1300": 2223,
+  "1400": 530,
+  "1500": 732,
+  "1600": 1021,
+  "1700": 466,
+  "1800": 918,
+  "1900": 603
+ },
+ "by_folder": {
+  "history/.": 3110,
+  "HUGE_ENTITIES_HISTORICAL_VERIFIED_FACTS/MiddleAges": 3006,
+  "HUGE_ENTITIES_HISTORICAL_VERIFIED_FACTS/AncientClassical": 608,
+  "HUGE_ENTITIES_HISTORICAL_VERIFIED_FACTS/1. Prehistory": 81
+ },
+ "by_region": {
+  "null": 6681,
+  "Mexico": 40,
+  "Western Europe": 16,
+  "Caribbean": 13,
+  "Levant": 8,
+  "Iran": 7,
+  "Mesopotamia": 5,
+  "Southern Europe": 5,
+  "Northern Europe": 4,
+  "East Africa": 4,
+  "Central Europe": 4,
+  "Mongolia": 4,
+  "Arabia": 3,
+  "Eastern Europe": 3,
+  "West Africa": 2,
+  "Siberia": 2,
+  "South China": 1,
+  "Pakistan": 1,
+  "Andes": 1,
+  "Afghanistan": 1
+ },
+ "matched": {
+  "900-1399": {
+   "shocked": 13,
+   "rate_shocked": 0.0,
+   "calm": 7122,
+   "rate_calm": 0.02106149957877001
+  },
+  "1400-1599": {
+   "shocked": 12,
+   "rate_shocked": 0.16666666666666666,
+   "calm": 2828,
+   "rate_calm": 0.07036775106082037
+  },
+  "1600-1799": {
+   "shocked": 4,
+   "rate_shocked": 0.0,
+   "calm": 2798,
+   "rate_calm": 0.07040743388134382
+  },
+  "1800-1899": {
+   "shocked": 11,
+   "rate_shocked": 0.0,
+   "calm": 1517,
+   "rate_calm": 0.05207646671061305
+  },
+  "1900-1999": {
+   "shocked": 1,
+   "rate_shocked": 0.0,
+   "calm": 381,
+   "rate_calm": 0.15748031496062992
+  }
+ },
+ "panel": {
+  "polities": 150,
+  "clusters": [
+   "Afghanistan",
+   "Amazonia",
+   "Anatolia-Caucasus",
+   "Andes",
+   "Arabia",
+   "Central Europe",
+   "East Coast",
+   "Eastern Europe",
+   "Eastern South Asia",
+   "Iran",
+   "Levant",
+   "Maghreb",
+   "Mainland Southeast Asia",
+   "Maritime Southeast Asia",
+   "Mesopotamia",
+   "Mexico",
+   "Mississippi Basin",
+   "Mongolia",
+   "New Guinea",
+   "North China",
+   "North India",
+   "Northeast Africa",
+   "Northeast Asia",
+   "Northern Europe",
+   "Polynesia",
+   "Pontic-Caspian",
+   "Siberia",
+   "South China",
+   "Southeastern Europe",
+   "Southern Europe",
+   "Southern India",
+   "Turkestan",
+   "West Africa",
+   "Western Europe",
+   "Western North America"
+  ],
+  "left_unknown_years": 364
+ }
+}

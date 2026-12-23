@@ -524,6 +524,27 @@ The count never changes whether a link acts: the record decides that.
 
 ## Report
 <!-- the taker fills this in, one block a step, then sets status: review -->
+**Step 1h, beside: epidemics in the history books (Code C, 2026-12-23; never a line).** Read once with the reader
+as committed (`106395c`). Log: `validation/logs/books_epidemics_0134_1h_2026-12-23.json`, counts only.
+- **What was read:** 6,603 books from both folders; 279 duplicates were dropped by hash. **6,805 dated
+  mentions** (a word and a year 900-1999 in one sentence).
+  - By word: plague 2,802, black death 1,023, epidemic 987, smallpox 542, pestilence 344, cholera 343, and others.
+  - By century: the 1300s hold 2,223 (the Black Death), the 1600s 1,021, the 1800s 918.
+- **It cannot place them:** only 124 mentions (1.8%) name a Seshat region verbatim. "Mexico" leads with 40, some
+  of which may be New Mexico. So 41 shocked polity-years, across all eras, are too few to read:
+
+  | Era | Shocked polity-years | Followed by an onset |
+  |---|---|---|
+  | 900-1399 | 13 | 0 |
+  | 1400-1599 | 12 | 2 |
+  | 1600-1799 | 4 | 0 |
+  | 1800-1899 | 11 | 0 |
+  | 1900-1999 | 1 | 0 |
+
+- **Reading:** the books date epidemics well but do not place them in Seshat's regions. A place lexicon (towns
+  and countries mapped to regions) would be a hand-made table like the crosswalk, for Cowork's ruling, and it
+  would still be beside only.
+
 **Step 1h, read (Code C, 2026-12-23): both kinds are killed. Neither war nor cold comes before a decline or
 collapse better than each era's base rate, walk-forward.** Read once, with the runner as committed (`9b6100f`).
 Log: `validation/logs/exp_history_0134_1h_2026-12-23.json` (counts and scores only).
