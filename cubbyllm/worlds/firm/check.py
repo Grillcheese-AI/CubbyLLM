@@ -39,7 +39,7 @@ def holds(idx, x: dict) -> bool:
         return False
     if x["kind"] == "cell":
         return _cell(doc, x["sheet"] or "", x["ref"]) == x["value"]
-    if x["kind"] != "fact" or not doc.pages:
+    if x["kind"] not in ("fact", "passage") or not doc.pages:
         return False
     if doc.paged:
         if not x["page"] or not 0 < x["page"] <= len(doc.pages):
@@ -47,6 +47,8 @@ def holds(idx, x: dict) -> bool:
         page = doc.pages[x["page"] - 1]
     else:
         page = doc.pages[0]
+    if x["kind"] == "passage":                           # CB_FIRM_PASSAGES (passages.py): the sentence itself, still
+        return any(t == x["text"] for _p, t in units_of(page))   # on the cited page
     said = frames.read(x["text"])
     return bool(said) and any(t == x["text"] and frames.read(t) == said for _p, t in units_of(page))
 
