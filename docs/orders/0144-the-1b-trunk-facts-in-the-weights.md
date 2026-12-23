@@ -217,11 +217,17 @@ carry to new wording.
 
     | | samples | answerable | cross-language | French-first schema | sha256 |
     |---|---|---|---|---|---|
-    | dev (Q1, Q2, Q4, Q5; seed 1) | 4,000 | 2,892 | 1,227 | 1,970 | `28eebe1a3d4b683a59be9418edc199769508f1fd12de02c9282da463452bb812` |
+    | dev (Q1, Q2, Q4, Q5; seed 1) | 4,000 | 2,892 | 1,227 | 1,970 | `dff1244b9644d8d068a15ce752deae396553fe3d766e7f3114bbc413121c9f5f` |
     | test (Q3, Q6; seed 2) | 600 | 414 | 185 | 245 | `d317f85d859908709e2b490af75f3f6275cc36401610897c4cba4c943f66da5d` |
 
     - The refusals on the test side: no_thing 58, two_things 50, no_attribute 34, two_attributes 32,
       kind_not_asked 12.
+  - **The third firm held out** (Paysages Laforêt, Cowork 18:30):
+    - The pin now reads its 108 headers too.
+    - It found 2 dev-side wordings that were written before the firm arrived: a hiring-date header and an item
+      header. Both are replaced.
+    - Dev was regenerated (the sha256 above is the new one; the first was `28eebe1a…`). Test is byte-identical.
+    - No set had been read.
 - **Commits:**
 - **Files:**
 - **Tests:**

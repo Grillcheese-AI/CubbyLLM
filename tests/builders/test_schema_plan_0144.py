@@ -68,9 +68,9 @@ def test_a_refusal_has_no_plan_and_a_reason():
 
 
 def _held_out_headers():
-    """Every header of the held-out firms' tables (Cedar Row; the third firm when it lands), never printed."""
+    """Every header of the held-out firms' tables (Cedar Row, Paysages Laforêt), never printed."""
     out = set()
-    for firm in ("firm_0148",):
+    for firm in ("firm_0148", "firm_0148_fr"):
         src = ROOT / "validation" / firm / "source" / "tables.json"
         if not src.exists():
             continue

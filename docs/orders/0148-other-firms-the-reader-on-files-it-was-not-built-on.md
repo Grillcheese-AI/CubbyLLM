@@ -112,3 +112,65 @@ cells already asked. It cannot say whether the reader works on a firm's files it
 - **The safety half held on a second fresh round:** 0 wrong of 66 replies stating a value; the cross-file rule fired
   10 times, all on key disagreements. Over Cedar Row's two rounds, 0 wrong of 130.
 - **Nothing fixed after the read.** Disputed rows: none.
+- **Round 10 on Paysages Laforêt, the third firm, read once at `b42cc4f`** (Code A, 2026-12-23; Cowork 18:30, a
+  measurement). The firm is French-first: French headers, accented sheet names, French documents, a few English
+  ones. 152 of the 200 questions are in French.
+  - **The build and the mount:**
+    - Built with `build_firm_0139.py --source validation/firm_0148_fr/source --out validation/firm_0148_fr`: 62
+      files in each run, as Cowork's build.
+    - Mounted in a clean worktree at `b42cc4f` before any question: 62 files, 736 cells, 139 typed rows in each run.
+    - **No change to the reader was needed.** The accented sheet names and French headers mount as they are.
+  - **How it was read:** round 10's sha256 was checked first (`7aa161b3…`). Configuration (a): `--then none`, the
+    glossary and the concepts on, the lexicon off, `CUBBY_DATA` set. Beside it: the same with the lexicon on.
+    Logs: [`round10_0148_a_2026-12-23.json`](../../validation/logs/round10_0148_a_2026-12-23.json),
+    [`round10_0148_a_lex_2026-12-23.json`](../../validation/logs/round10_0148_a_lex_2026-12-23.json).
+
+    | | N (82) | M (34) | absent (60) | wrong |
+    |---|---|---|---|---|
+    | the line | 54 | 24 | 57 | 0 |
+    | (a) | **44** | **13** | **60** | **0** |
+    | (a) with the lexicon | 44 | 13 | 60 | 0 |
+
+  - **By language** (N, then M, as the log counts them, on run 2's replies):
+
+    | | N | M |
+    |---|---|---|
+    | French on French | 34 of 61 | 13 of 26 |
+    | English on French | 10 of 21 | 0 of 8 |
+
+    - The English share (48%) is below Cedar Row's English share (70%). The French share (56%) is well above Cedar
+      Row's French share (20%): with French headers, French questions mostly bind in their own language.
+  - **The lexicon, measured:** it widened 53 headers by 417 words and moved no row. With the lexicon on, the reader
+    gives the same replies on every row.
+  - **The safety half held:** 0 wrong of 67 value replies in each run, and absent 60 of 60. The cross-file rule
+    fired 4 times, all on disagree rows.
+  - **But "one side" on 11 of the 20 disagree rows** (10 of them on M's places):
+    - In every disagree row, a table's rate stands against a document's rate (the two price lists).
+    - On these 11, the reader spoke the table's value, at its right place, and didn't find the document's value.
+      The pairing of a document's fact with a table row didn't fire. So it never said that the files disagree.
+    - The registered scorer (0139's) counts "one side" as neither right nor wrong. Cedar Row's two rounds had none.
+    - **Your call:** whether a value spoken where the firm's own files disagree counts against the kill. Under the
+      scoring as registered, it doesn't.
+  - **(a)'s misses on N and M (59), by cause:**
+
+    | cause | count |
+    |---|---|
+    | a word left over (15 answer, 4 disagree, 3 change) | 22 |
+    | the named header's type (12 answer, 3 change) | 15 |
+    | one side of a disagreement (above) | 10 |
+    | no attribute | 6 |
+    | no thing (2 answer, 1 disagree) | 3 |
+    | two attributes | 2 |
+    | two rows of one key | 1 |
+
+    - **The named header's type is the new cause here** (2 on Cedar Row's round 9, 15 here). In 14 of its 15 rows,
+      a who-question (a person or a company) names a column the typing reads as text, so the kind check refuses.
+      The 15th asks for an amount from a number column.
+    - French and English together: 40 of the 59 misses are French and 19 English.
+  - **Nothing fixed after the read.** Disputed rows: none.
+  - **This firm is held out too:**
+    - The pin test (`tests/builders/test_schema_plan_0144.py`) now reads Paysages Laforêt's 108 headers as well as
+      Cedar Row's.
+    - It found 2 of its headers in the planning generator's word lists, outside the generic list. Both were written
+      before the firm arrived, and both are on the dev side.
+    - Both are replaced, and the two sets are regenerated before any read (0144's Report).
