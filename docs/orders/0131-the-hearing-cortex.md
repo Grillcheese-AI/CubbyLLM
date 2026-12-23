@@ -849,3 +849,16 @@ grid). Off by default (a sheet field at 0: today's A1, bit for bit).
   no ON/OFF, depression (0.3, 125 ms), its offsets set on speech (-0.0026 and 0.0241); no tonic neurons; the reflex
   off; the decoding as before.
 - **Next:** the check half (73 speakers) read once at these settings, clean and at 10 dB, and the gate read there.
+
+**16. The nerve check, written before it runs** (Nick's yes, 2026-12-23: "I accept the proposal"; development only).
+- **Why:** after stages A to C the STG still trails the filterbank by about 9 points clean and 13.5 at 10 dB, and
+  nasals by about 18 whatever A1 and the STG do. So the loss is before A1.
+- **What:** `exp_0131_stages.py` on the tuning half (74 speakers), clean and at 10 dB (the same room and noise
+  manifest), today's cochlea (the reflex off). Manner decoded under `FROZEN` (the cap, ten folds by speaker) at the
+  hair cell (dB, no spikes), the nerve's rates (the spike draw's expectation), the nerve's spikes, and the bushy and
+  chopper cells. The filterbank on the same half is the reference (77.6% clean, 68.2% at 10 dB).
+- **How it is read:** the first stage more than 3 points under the filterbank, at each level, is where the next rework
+  goes. If the rates hold and the spikes fall, it is the spike draw (6 fibres a channel); if the rates already fall,
+  it is the hair cell or the rate's saturation; if both hold and the bushy or chopper cells fall, it is the nucleus.
+  Nothing is tuned here.
+- **Cost:** about 1.5 h on three processes, after the check half's read.
