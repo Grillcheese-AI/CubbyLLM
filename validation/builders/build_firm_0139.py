@@ -1,6 +1,10 @@
 """Order 0139's test firm: a synthetic survey firm's folder, built from ``validation/firm_0139/source/``.
 
     python validation/builders/build_firm_0139.py            # writes validation/firm_0139/firm_run1 and firm_run2
+    python validation/builders/build_firm_0139.py --source <firm>/source --out <firm>   # another firm, same format
+
+A source folder holds ``documents_*.txt`` (``documents_run2.txt`` is run 2's additions), ``tables.json``, ``run2.json``
+and, optionally, ``firm.json`` (``{"password": ...}`` for its protected PDF) and ``binary/`` (pinned skipped files).
 
 The firm (Brightwater Survey & Design, Port Alder) is invented for this order: no real client, person or firm.
 Its texts are the ``documents_*.txt`` blocks (``=== <path> ===``, ``---page---`` between pages) and ``tables.json``
@@ -178,10 +182,15 @@ def scan(text: str) -> bytes:
 def protect(data: bytes) -> bytes:
     from pypdf import PdfReader, PdfWriter
     w = PdfWriter(clone_from=PdfReader(io.BytesIO(data)))
-    w.encrypt(PASSWORD, algorithm="AES-128")
+    w.encrypt(_password(), algorithm="AES-128")
     buf = io.BytesIO()
     w.write(buf)
     return buf.getvalue()
+
+
+def _password() -> str:
+    extra = SRC / "firm.json"
+    return json.loads(extra.read_text(encoding="utf-8")).get("password", PASSWORD) if extra.exists() else PASSWORD
 
 
 def pinned(rel: str, make) -> bytes:
@@ -235,19 +244,25 @@ def write(root: pathlib.Path, docs: list, tables: dict) -> int:
     return len(docs) + len(tables)
 
 
-def build(out: pathlib.Path = HERE) -> tuple[int, int]:
-    """Write ``out/firm_run1`` and ``out/firm_run2``; the number of files in each."""
-    docs = [b for f in ("documents_procedures.txt", "documents_letters.txt", "documents_skipped.txt")
-            for b in blocks(SRC / f)]
+def build(out: pathlib.Path = HERE, src: pathlib.Path | None = None) -> tuple[int, int]:
+    global SRC
+    SRC = pathlib.Path(src) if src is not None else HERE / "source"
+    docs = [b for f in sorted(SRC.glob("documents_*.txt")) if f.name != "documents_run2.txt" for b in blocks(f)]
     tables = json.loads((SRC / "tables.json").read_text(encoding="utf-8"))
     run2 = json.loads((SRC / "run2.json").read_text(encoding="utf-8"))
     n1 = write(out / "firm_run1", docs, tables)
-    docs2 = [d for d in docs if d[0] not in run2["removed"]] + blocks(SRC / "documents_run2.txt")
+    extra = SRC / "documents_run2.txt"
+    docs2 = [d for d in docs if d[0] not in run2["removed"]] + (blocks(extra) if extra.exists() else [])
     return n1, write(out / "firm_run2", docs2, apply(tables, run2["changed"]))
 
 
-def main() -> None:
-    n1, n2 = build()
+def main(argv=None) -> None:
+    import argparse
+    ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
+    ap.add_argument("--source", default=None, help="a firm's source folder (default: validation/firm_0139/source)")
+    ap.add_argument("--out", default=None, help="where firm_run1 and firm_run2 go (default: validation/firm_0139)")
+    a = ap.parse_args(argv)
+    n1, n2 = build(pathlib.Path(a.out) if a.out else HERE, a.source)
     print(f"run 1: {n1} files; run 2: {n2} files")
 
 

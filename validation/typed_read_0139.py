@@ -53,7 +53,11 @@ def main(argv=None) -> int:
     ap.add_argument("--then", choices=("none", "passages", "tiers"), default="none",
                     help="round 5 (Cowork 16:39): (a) none; (b) passages under the typed check where the binder finds "
                          "no thing; (c) today's tiers wherever the typed path refuses")
+    ap.add_argument("--firm", default=None, help="a firm's folder holding firm_run1 and firm_run2 (built by "
+                    "build_firm_0139.py --out); default validation/firm_0139")
     a = ap.parse_args(argv)
+    if a.firm:
+        E.FIRM = pathlib.Path(a.firm).resolve()
     if a.questions == "file":
         raw = pathlib.Path(a.file).read_bytes()
         if hashlib.sha256(raw).hexdigest() != a.sha256:
@@ -66,9 +70,10 @@ def main(argv=None) -> int:
     session = cc.CubelangSession()
     vm = (lambda source, fn: session.run(source, fn=fn))
     log = {"order": "0139 step 3", "questions": a.questions, "then": a.then, "n": len(qs), "proposer": binder.PROPOSER,
-           "fitted_rules": list(binder.FITTED), "runs": {}}
+           "fitted_rules": list(binder.FITTED), "n_fitted": len(binder.FITTED),
+           "concepts": __import__("os").environ.get("CB_FIRM_CONCEPTS") == "1", "firm": E.FIRM.name, "runs": {}}
     work = pathlib.Path(tempfile.mkdtemp(prefix="typed0139_"))
-    store, root = work / "world" / "brightwater.sqlite", work / "Brightwater"
+    store, root = work / "world" / "firm.sqlite", work / "Firm"
     with E.NoNet() as net:
         for run in ("run1", "run2"):
             if root.exists():
@@ -112,7 +117,7 @@ def main(argv=None) -> int:
              "M_right": sum(r2[q["id"]]["score"] == "right" for q in M),
              "absent_dont_know": sum(r2[q["id"]]["score"] == "right" for q in qs if q["kind"] == "absent"),
              "answer_rows_right": sum(r2[q["id"]]["score"] == "right" for q in qs if q["kind"] == "answer"),
-             "wrong": wrong, "n65": math.ceil(0.65 * len(N)), "m70": math.ceil(0.70 * len(M))}
+             "wrong": wrong, "n65": math.ceil(0.65 * len(N)), "m70": math.ceil(0.70 * len(M)), "n_fitted": len(binder.FITTED)}
     fired = [q for q in qs if r2[q["id"]].get("across")]  # across.py (Cowork 16:19): each firing, and the key's kind
     lines["across_fired"] = len(fired)
     lines["across_on_disagree_rows"] = sum(q["kind"] == "disagree" for q in fired)

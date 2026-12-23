@@ -1,0 +1,32 @@
+# How a kind of business column is asked for (order 0139, Cowork 2026-12-23 17:22). General, not one firm's:
+# written from what business tables hold (staff, contacts, clients, suppliers, equipment, vehicles, projects,
+# invoices, rates), never from a round's questions. Counted apart from binder.FITTED.
+# One concept a line:  concept: the words a header of this kind holds | the words a question asks it with
+# A header takes every concept one of its words names; the question's words then count for that column.
+start_date: start started hire hired hiring joined since embauche entree debut | start started starting began begin joined join hired hire employed commence embauche arrive entre
+end_date: end ended departure left termination fin depart sortie | end ended ending leave left leaving quit departed terminated quitte parti
+phone: phone telephone tel mobile cell cellular cellulaire | number numero call reach ring dial phone telephone joindre appeler
+extension: extension ext poste | number numero extension poste dial
+email: email courriel mail | email mail write address adresse courriel reach contact ecrire
+role: title role position job function fonction poste | title position job role works fonction poste emploi metier
+department: department dept team service division unit equipe | department team service division unit equipe
+manager: lead manager head supervisor owner responsible responsable chef gestionnaire superviseur | charge leads lead runs manages managed heads head responsible supervises oversees owner dirige gere responsable
+issue_date: issued issue delivered emission delivrance | issued issue granted delivered obtained emis delivre obtenu
+expiry: expiry expires expiration expiring until valid | expire expires expiring expiry valid lapse lapses expirer
+renewal: renewal renew renouvellement | renew renewed renewal renouveler
+plate: plate registration immatriculation plaque | plate registration licence license number numero immatriculation plaque
+serial: serial sn serie | serial number numero serie
+id_number: id no number num code ref reference numero identifier | number numero code reference id
+price: price cost value prix cout valeur | cost costs paid pay price worth value bought coute paye valeur
+purchase_date: purchased purchase bought acquired acquisition achat | bought purchased acquired buy achete acquis
+address: address street location adresse rue lieu | located location address based situated adresse situe trouve
+city: city town municipality ville | city town located based ville situe
+due_date: due deadline echeance delai | due deadline
+status: status state statut etat | status state stage statut etat
+client: client customer | client customer
+supplier: supplier vendor fournisseur | supplier vendor supplied supplies provides provider fournisseur fournit
+quantity: quantity qty count quantite | many quantity count units quantite
+hours: hours hrs heures | hours heures
+rate: rate taux tarif | rate charge charges billed bills taux tarif
+site: site location lieu emplacement | site located location lieu emplacement
+model: model make brand modele marque | model make brand modele marque

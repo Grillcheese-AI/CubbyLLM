@@ -64,7 +64,10 @@ FITTED = ("the row whose key is the mention, over rows that mention it", "never 
           "excused means enforced: a kind word is used only when the answer's cell must have that kind (r6-010)",
           "no echo: a value the question itself names is refused, a yes or no aside (certify, r6-010)",
           "the key can be asked when the row is named another way; the header covering most words wins (r6-010)",
-          "the glossary: number with no, num, numero (r6-010)")
+          "the glossary: number with no, num, numero (r6-010)",
+          # general, asked for by Cowork (17:22), not fitted to wording; prompted by r7-020:
+          "the attribute picks the table: a file whose rows can't be told apart is left when its columns can't hold "
+          "the attribute asked")
 
 
 def _own_names(r: dict) -> set[str]:
@@ -150,8 +153,12 @@ def bind(typed, question: str) -> dict:
             if len(mine) > 1:
                 mine = [r for r in mine if any(_named(f, a) for a in r["aliases"] - {k} - _own_names(r))]
                 if len(mine) != 1:
-                    return {"bound": False, "why": "two_rows_of_one_key"}
-            keep += mine
+                    if _holds_asked(rows, file, content, f):
+                        return {"bound": False, "why": "two_rows_of_one_key"}
+                    continue                             # the attribute picks the table (Cowork 17:22): a file whose
+            keep += mine                                 # columns can't hold the asked attribute is not the one
+        if not keep:
+            return {"bound": False, "why": "two_rows_of_one_key"}
         rows = keep
     named = {w for r in rows for a in ({W.fold(r["key"])} | r["aliases"]) if _named(f, a) for w in W.bag(a)}
     named |= {w for r in rows for w in W.bag(r["key"])}  # the thing's own name ("level" in "the level L-1")
@@ -187,7 +194,7 @@ def bind(typed, question: str) -> dict:
     if len({W.fold(c["header"]) for _r, c in cands}) > 1:
         return {"bound": False, "why": "two_attributes"}
     row, cell = cands[0]
-    used = named_words | {w for w in content if W.found(w, W.bag(cell["header"]))}
+    used = named_words | {w for w in content if W.found(w, _hdr(cell))}
     if want is not None:                                 # excused means enforced: a kind word is used only when the
         used |= set(asked["types"])                      # answer's cell must have that kind (r6-010)
     if want == YESNO:                                    # a yes or no names the value it asks about ("complete")
@@ -215,10 +222,22 @@ def bind(typed, question: str) -> dict:
             "row": row, "rows": rows, "cell": cell, "kind": sorted(want) if want else None, "proposer": PROPOSER}
 
 
+def _hdr(c: dict) -> set[str]:
+    """A header's words, and the ask-words of its column concept (``concepts``, attached when the firm is mounted)."""
+    return W.bag(c["header"]) | c.get("asks", set())
+
+
+def _holds_asked(rows, file: str, content: set[str], f: str) -> bool:
+    """Whether one file's columns name a word the question asks, its thing's own names aside."""
+    names = {w for r in rows for a in {W.fold(r["key"])} | r["aliases"] if _named(f, a) for w in W.bag(a)}
+    free = {w for w in content if not W.found(w, names)}
+    return any(W.found(w, _hdr(c)) for r in rows if r["file"] == file for c in r["cells"][1:] for w in free)
+
+
 def _by_header(rows, free: set[str], start: int) -> list:
     """The cells whose header the free words name; the header covering the most of them wins ("client number":
     "Client no" over "Client"); a tie stays a tie (two attributes)."""
-    scored = [(sum(W.found(w, W.bag(c["header"])) for w in free), r, c) for r in rows for c in r["cells"][start:]]
+    scored = [(sum(W.found(w, _hdr(c)) for w in free), r, c) for r in rows for c in r["cells"][start:]]
     best = max((s for s, _r, _c in scored), default=0)
     return [(r, c) for s, r, c in scored if s and s == best]
 
@@ -242,59 +261,4 @@ def _kind_word(word: str, want: set[str] | None) -> bool:
     return want is not None and W.stem(word) in {W.stem(k) for k in kinds}
 
 
-_DOC_STOP = {"the", "and", "of", "de", "la", "le", "du", "des", "et", "en", "md", "txt", "pdf", "docx", "2025", "2026",
-             "fr", "en"}
-
-
-def bind_fact(typed, question: str, f: str, want, content: set[str]) -> dict:
-    """Coverage step 1 (Cowork, 2026-12-23): a document's "Label: value" facts as the thing. The thing: the one
-    document whose name's words (its file name, dates and file kinds aside) the question names, at least two of them;
-    the attribute: one of its labels, through the glossary, of the kind asked; no word left over, as for rows."""
-    from cubbyllm.reasoning.planner import QuestionPlan, Triple
-    docs: dict[str, set[str]] = {}
-    for x in typed.facts:
-        docs.setdefault(x["file"], {w for w in x["doc"] if w not in _DOC_STOP and not w.isdigit()})
-    hits = {d: {w for w in words if W.found(w, W.bag(f))} for d, words in docs.items()}
-    hits = {d: ws for d, ws in hits.items() if len(ws) >= 2 and len(ws) >= len(docs[d]) - 1}
-    if not hits:
-        return {"bound": False, "why": "no_thing"}
-    best = max(len(ws) for ws in hits.values())
-    top = [d for d, ws in hits.items() if len(ws) == best]
-    if len(top) != 1:
-        return {"bound": False, "why": "two_things"}
-    doc = top[0]
-    named = {w for w in content if any(W.found(w, {x}) for x in hits[doc])}
-    free = content - named
-    facts = [x for x in typed.facts if x["file"] == doc and any(W.found(w, W.bag(x["label"])) for w in free)]
-    if want is not None:
-        facts = [x for x in facts if x["type"] in want]
-    labels = {W.fold(x["label"]) for x in facts}
-    if not facts:
-        return {"bound": False, "why": "no_attribute"}
-    if len(labels) > 1:
-        return {"bound": False, "why": "two_attributes"}
-    fact = facts[0]
-    used = named | {w for w in content if W.found(w, W.bag(fact["label"]))}
-    left = [w for w in content - used if w not in FRAMING and not _kind_word(w, want)]
-    if left:
-        return {"bound": False, "why": "word_left_over", "left": sorted(left)}
-    name = doc.rsplit("/", 1)[-1].rsplit(".", 1)[0].replace("_", " ")
-    cell = {"header": fact["label"], "value": fact["value"], "type": fact["type"], "place": fact["place"]}
-    row = {"file": doc, "key": name, "aliases": set(), "cells": [cell]}
-    plan = QuestionPlan(relations=[None], tail=f"{fact['label'].lower()} of {name}", n_hop=1)
-    return {"bound": True, "plan": plan, "triple": Triple(obj=fact["value"], rel=fact["label"].lower(), subj=name),
-            "row": row, "rows": [row], "cell": cell, "kind": sorted(want) if want else None, "proposer": PROPOSER,
-            "question": question,
-            "thing": "document"}
-
-
-def _source_words(typed, content: set[str]) -> set[str]:
-    """The words naming a source ("according to the fee schedule"): one file's name, two or more of its words named."""
-    files = {r["file"] for r in typed.rows} | {f["file"] for f in typed.facts}
-    hits = []
-    for p in files:
-        name = {w for w in W.bag(p.rsplit("/", 1)[-1].rsplit(".", 1)[0].replace("_", " ")) if not w.isdigit()}
-        got = {w for w in content if W.stem(w) in name or w in name}
-        if len(got) >= 2:
-            hits.append(got)
-    return hits[0] if len(hits) == 1 else set()
+from .binder_fact import _source_words, bind_fact  # noqa: E402  (the documents' facts as the thing)

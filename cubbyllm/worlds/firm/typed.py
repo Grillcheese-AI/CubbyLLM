@@ -19,6 +19,7 @@ import os
 import posixpath
 import re
 
+from . import concepts
 from . import words as W
 
 __wiring__ = "STANDALONE"
@@ -91,6 +92,8 @@ class TypedFirm:
 
     def __init__(self, idx) -> None:
         people, orgs = _people_orgs(idx)
+        seen: dict[str, set[str]] = {}
+        asks = (lambda h: seen.setdefault(h or "", concepts.asks_for(h or "")))   # a header's concept ask-words
         self.rows: list[dict] = []
         self.facts: list[dict] = []
         sql = ("SELECT f.path, c.sheet, c.row, c.ref, c.header, c.value FROM cells c JOIN files f ON f.id = c.file "
@@ -105,14 +108,14 @@ class TypedFirm:
             if not value:
                 continue
             t = type_of(header, value, people, orgs)
-            key["cells"].append({"header": header or "", "value": value, "type": t,
+            key["cells"].append({"header": header or "", "value": value, "type": t, "asks": asks(header),
                                  "place": {"file": path, "cell": f"{sheet}!{ref}" if sheet else ref}})
             if t in ("text", "org", "person", "id") and len(value.strip()) >= 3:
                 key["aliases"] |= _aliases(value.strip())
         for f in idx.facts():
             value = (f["value"] or "").strip()
             self.facts.append({"file": f["path"], "label": f["subject"] or "", "value": value,
-                               "type": type_of(f["subject"] or "", value, people, orgs),
+                               "type": type_of(f["subject"] or "", value, people, orgs), "asks": asks(f["subject"]),
                                "doc": W.bag(posixpath.splitext(f["path"])[0].replace("/", " ").replace("_", " ")),
                                "place": {"file": f["path"], "page": f["page"], "unit": f["unit"]}})
         self.people, self.orgs = people, orgs
