@@ -53,7 +53,18 @@ FITTED = ("the row whose key is the mention, over rows that mention it", "never 
           "a document fact of the same thing, kind and unit is a second value (across.py; Cowork 16:19)",
           "a row named by its words: every word and number of its name, the longest name, none left over (Cowork 16:26)",
           "the glossary: running and runs with lead, due and echeance with deadline (r4-183, r4-185, r4-186)",
-          "a closed list of framing words: show, say, give, indicate, prevu (r4-181, r4-184)")
+          "a closed list of framing words: show, say, give, indicate, prevu (r4-181, r4-184)",
+          # written after seeing a spent round's rows, but not listed here until Cowork's count of 17:04:
+          "a yes or no binds the one cell whose value it names, else a status or text cell (A068)",
+          "a key inside a longer named key is no mention (rule 14's read)",
+          "the question's unit agrees with the row's, or it refuses (rule 14's read)",
+          "the table's own words name a column only when no other word does (rule 14's read)",
+          "typed_passage: a date span must be a date (round 5's configuration (b))",
+          # after round 6 (Cowork 17:04):
+          "excused means enforced: a kind word is used only when the answer's cell must have that kind (r6-010)",
+          "no echo: a value the question itself names is refused, a yes or no aside (certify, r6-010)",
+          "the key can be asked when the row is named another way; the header covering most words wins (r6-010)",
+          "the glossary: number with no, num, numero (r6-010)")
 
 
 def _own_names(r: dict) -> set[str]:
@@ -149,11 +160,12 @@ def bind(typed, question: str) -> dict:
     thing_words = {w for w in content if W.found(w, named)}    # through the glossary too ("facture", "projet")
     table_words = {w for w in content if W.found(w, table)}    # used, but still free to name a column ("rate card")
     named_words = thing_words | table_words
+    start = 1 if own else 0                              # the key can be asked when the row is named another way
     free = content - named_words                         # the table's own words name a column only when no other
-    cands = [(r, c) for r in rows for c in r["cells"][1:] if any(W.found(w, W.bag(c["header"])) for w in free)]
+    cands = _by_header(rows, free, start)
     if not cands:                                        # word does ("rate" in rate_card and "Rate (CAD)")
         free = content - thing_words
-        cands = [(r, c) for r in rows for c in r["cells"][1:] if any(W.found(w, W.bag(c["header"])) for w in free)]
+        cands = _by_header(rows, free, start)
     if want == YESNO:                                    # a yes or no: the one cell whose value it names, if one
         said = [(r, c) for r in rows for c in r["cells"][1:] if any(W.found(w, W.bag(c["value"])) for w in free)]
         if len({W.fold(c["header"]) for _r, c in said}) == 1:
@@ -175,7 +187,9 @@ def bind(typed, question: str) -> dict:
     if len({W.fold(c["header"]) for _r, c in cands}) > 1:
         return {"bound": False, "why": "two_attributes"}
     row, cell = cands[0]
-    used = named_words | {w for w in content if W.found(w, W.bag(cell["header"]))} | set(asked["types"])
+    used = named_words | {w for w in content if W.found(w, W.bag(cell["header"]))}
+    if want is not None:                                 # excused means enforced: a kind word is used only when the
+        used |= set(asked["types"])                      # answer's cell must have that kind (r6-010)
     if want == YESNO:                                    # a yes or no names the value it asks about ("complete")
         used |= {w for w in content if W.found(w, W.bag(cell["value"]))}
     used |= _source_words(typed, content)
@@ -195,10 +209,18 @@ def bind(typed, question: str) -> dict:
         second = Triple(obj=name["value"], rel=name["header"].lower(), subj=far["key"])
         plan = QuestionPlan(relations=[None, None], tail=f"{name['header'].lower()} of {header.lower()} of {key}", n_hop=2)
         return {"bound": True, "plan": plan, "triple": second, "chain": [(first, row, cell), (second, far, name)],
-                "row": far, "rows": [far], "cell": name, "kind": sorted(want), "proposer": PROPOSER}
+                "row": far, "rows": [far], "cell": name, "kind": sorted(want), "proposer": PROPOSER, "question": question}
     plan = QuestionPlan(relations=[None], tail=f"{header.lower()} of {key}", n_hop=1)
     return {"bound": True, "plan": plan, "triple": first, "question": question,
             "row": row, "rows": rows, "cell": cell, "kind": sorted(want) if want else None, "proposer": PROPOSER}
+
+
+def _by_header(rows, free: set[str], start: int) -> list:
+    """The cells whose header the free words name; the header covering the most of them wins ("client number":
+    "Client no" over "Client"); a tie stays a tie (two attributes)."""
+    scored = [(sum(W.found(w, W.bag(c["header"])) for w in free), r, c) for r in rows for c in r["cells"][start:]]
+    best = max((s for s, _r, _c in scored), default=0)
+    return [(r, c) for s, r, c in scored if s and s == best]
 
 
 def _join(typed, cands, want) -> dict | None:
@@ -262,6 +284,7 @@ def bind_fact(typed, question: str, f: str, want, content: set[str]) -> dict:
     plan = QuestionPlan(relations=[None], tail=f"{fact['label'].lower()} of {name}", n_hop=1)
     return {"bound": True, "plan": plan, "triple": Triple(obj=fact["value"], rel=fact["label"].lower(), subj=name),
             "row": row, "rows": [row], "cell": cell, "kind": sorted(want) if want else None, "proposer": PROPOSER,
+            "question": question,
             "thing": "document"}
 
 

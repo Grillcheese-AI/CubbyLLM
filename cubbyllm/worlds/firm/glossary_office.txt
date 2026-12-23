@@ -41,3 +41,4 @@ department departments service services
 location located where lieu emplacement situe situee ou
 quantity quantities count nombre quantite quantites
 total totals sum somme
+number numbers no nos num numero numeros

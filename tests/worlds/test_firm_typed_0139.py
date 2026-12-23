@@ -175,7 +175,8 @@ def test_aliases_the_code_in_a_name_the_name_without_it_and_the_longest_name_nam
     nightly.run(root, store, lambda *_: None)
     idx = FirmIndex(store)
     t = TypedFirm(idx)
-    assert binder.bind(t, "What is the serial number of the drone?")["triple"].obj == "AQ4-118"
+    assert binder.bind(t, "What serial does the drone have?")["triple"].obj == "AQ4-118"
+    assert binder.bind(t, "What is the serial number of the drone?")["why"] == "word_left_over"   # "number": no kind
     assert binder.bind(t, "When was the level L-1 purchased?")["triple"].obj == "2021"
     assert binder.bind(t, "What city is Saint-Remi Hydro in?")["triple"].obj == "Laval"
     idx.close()
@@ -309,4 +310,38 @@ def test_a_span_that_is_no_date_refuses(tmp_path):
     nightly.run(root, store, lambda *_: None)
     idx = FirmIndex(store)
     assert TP.answer(idx, TypedFirm(idx), "When is the roof inspection?", _vm_echo)["kind"] == "dont_know"
+    idx.close()
+
+
+def _clients_firm(tmp_path):
+    root = tmp_path / "Firm"
+    (root / "clients").mkdir(parents=True)
+    (root / "clients" / "client_list.csv").write_text(
+        "Client no,Client,City,Contact\nC-095,Bayview Marina,Harbourside,Ana Ruiz\n", encoding="utf-8")
+    store = tmp_path / "s.sqlite"
+    nightly.run(root, store, lambda *_: None)
+    idx = FirmIndex(store)
+    return idx, TypedFirm(idx)
+
+
+def test_the_key_can_be_asked_when_the_row_is_named_another_way(tmp_path, monkeypatch):
+    monkeypatch.setenv("CB_FIRM_GLOSSARY", "1")                         # "number" with "no": the office glossary
+    idx, t = _clients_firm(tmp_path)
+    b = binder.bind(t, "What client number did Bayview Marina have?")
+    assert b["bound"] and b["triple"].obj == "C-095"                      # "Client no" covers more than "Client"
+    assert C.certify(idx, t, b, _vm_echo)["value"] == "C-095"
+    idx.close()
+
+
+def test_a_reply_that_echoes_the_question_is_refused(tmp_path):
+    idx, t = _clients_firm(tmp_path)
+    b = binder.bind(t, "Which client is Bayview Marina?")              # would bind the client's own name
+    out = C.certify(idx, t, b, _vm_echo) if b.get("bound") else {"kind": "dont_know"}
+    assert out["kind"] == "dont_know"
+    idx.close()
+
+
+def test_a_kind_word_is_excused_only_when_enforced(tmp_path):
+    idx, t = _clients_firm(tmp_path)
+    assert not binder.bind(t, "What number is the city of Bayview Marina?")["bound"]   # "number" with no kind asked
     idx.close()

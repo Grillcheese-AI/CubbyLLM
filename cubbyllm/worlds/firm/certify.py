@@ -67,6 +67,8 @@ def certify(idx, typed, bound: dict, run_fn) -> dict:
     want = bound.get("kind")
     if want and cell["type"] not in want:
         return {**out, "why": "kind_not_asked", "certified": True}
+    if _echo(bound.get("question") or "", cell["value"], want):
+        return {**out, "why": "echo", "certified": True}
     x = _place_for_check(idx, cell)
     if x is None or not check.holds(idx, x):
         return {**out, "why": "place_not_held", "certified": True}
@@ -96,3 +98,10 @@ def _named_source(question: str, vals: list[dict]) -> int | None:
         if len(words & f) >= 2:
             hits.append(i)
     return hits[0] if len(hits) == 1 else None
+
+
+def _echo(question: str, value: str, want) -> bool:
+    """No echo (Cowork 17:04, r6-010): a value the question itself names is no answer, a yes or no aside."""
+    from .binder import YESNO, _named
+    v = W.fold(value or "").strip()
+    return bool(question) and want != sorted(YESNO) and len(v) >= 3 and _named(W.fold(question), v)
