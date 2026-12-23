@@ -1,5 +1,5 @@
 # 0134 — Anticipation: the router sees an event that may cascade, and Cubby gets ready before it does
-status: in progress (Code C, 2026-12-23, 11:59: step 1k (three named leads on records not yet read) written for Cowork's review, nothing read; 1j stands as "not powered" (Cowork, 11:57). Before: 11:52: step 1j read once: "not powered": eruption -> cold kept (ratio 1.46, p 0.001), scored ratio 1.33 but its 25-year-block interval 0.66-1.73 crosses 1; negative controls clean (0 of 14 into eruption, 0 of 12 earthquakes pass); no lead. Before: 11:40: step 1j written for Cowork's review; 1i stands as "not powered" (Cowork, 11:35). Before: 11:30: step 1i read once: no lead link passes; the positive control (eruption -> cold) is kept but its skill is 0.006, under the 0.05 line, so every kill reads "not powered"; 1 of 7 links into eruption and 3 of 16 into earthquakes kept on the learning part (row p-values too small); questions to Cowork. Before: step 1h read once: war and cold both killed (pooled skill -0.039 and -0.049; 0 of 100 shuffles pass); the matched periods beside show war-shocked years followed by onsets more often in 3 of 4 eras; disasters not readable walk-forward; the books' epidemic read beside still to run. Before: 2026-12-16, 11:50: step 4 read as first ruled (the 20-episode pool, mentions and export rows): 2 of 2,633 reports read name A's kind as B's cause, the question not readable (0 named links, 169 rest); 31.7% of the read pages name a fight; Code C's projection: the widened read cannot make it readable either; Nick's widened coverage and the Archive's copies written in and built, the 24-hour scan running, its pages waiting for Cowork; steps 1d, 1e and 1f written for Cowork's review, 1d's runner built; the NYT's missing months fetching on Nick's key and his reading of the terms (about 4 days). Before: 2026-12-15, 18:10: 1c's reading confirmed (Cowork, 17:54; refused stays 0 by construction); step 4's reader accepted as built, its one miss kept as known, the cues unchanged until the real pages are read; the real pages' sample measured: 5 of 20 still load, none of them about fighting by its title; the whole pick about 0.55 GB; the whole read waits for Cowork (inbox). Before: 14:00, step 1b accepted as read (Cowork, 13:30; one B root of 20 passes, 19, fight); step 1c written and its 13 links frozen, its read waiting for December 2026 and January 2027 and Nick's yes; step 4's reader built (57 of 58 stated causes on its pinned sentences, 0 time words, negations or denials read as causes); its real pages wait on their size (inbox). Before: 00:05, step 1b in review: master merged in, the whole suite passes (2,956 passed, 90 skipped). Before: 2026-12-14, 23:59, step 1b read once on 2026: one B root of 20 passes, cameo:19 (fight; skill 0.206 against B's base rate, 0.051 against the burst baseline), 16 killed, 3 neither; pooled 0.026 / -0.022 (Report). Before: 23:50, Cowork ruled the six readings (five yes; the bootstrap now counts every resample); right, wrong and refused per root added to the read's log. Before: 14:40, step 1b built and tested; GDELT 2026 fetched (889,786 rows kept), unread; 1b's links learned (2,951, before 2026, past the burst baseline). Before: 13:30, step 1b's three choices decided (Cowork, 13:12; the root gate tightened with a bootstrap interval); Nick's yes for GDELT 2026, "Yes, fetch it", fetched after this commit; step 4's question moved to 1b's read. Before: 2026-12-14, step 1 accepted as killed (Cowork, 2026-12-14; H-P9 falsified on 2024-2025); step 1b written on Nick's "Fresh test on 2026 news", its choices with Cowork and GDELT 2026's size with Nick; step 4 added on Nick's "yes" (2026-12-12). Before: 2026-12-13, step 1's gate measured: KILL, pooled Brier skill -0.027. Before: 2026-12-12, Nick's yes to both downloads, "Yes, both." (GDELT 2.0 export 2015-02-18 to 2025-12-31, streamed, about 1-3 GB kept; UCDP GED 26.1 with the 2026 candidates); the seed rules' format yes (Cowork), not 0015's registry); taker: Code C (a third Claude Code session, on Nick's "maybe we need one more agent"), step 1 first; step 2 waits for 0130's step 2 (the stress axes and the danger map it reacts through)
+status: in progress (Code C, 2026-12-23, 12:12: step 1k read once: "not powered": eruption -> cold 1.32 on new records (interval 0.96-1.68, p 0.13), so leads 2-3 read only (drought -> price spike 0.81, the other way; war -> price 1.15). Before: 11:59: step 1k written for Cowork's review; 1j stands as "not powered" (Cowork, 11:57). Before: 11:52: step 1j read once: "not powered": eruption -> cold kept (ratio 1.46, p 0.001), scored ratio 1.33 but its 25-year-block interval 0.66-1.73 crosses 1; negative controls clean (0 of 14 into eruption, 0 of 12 earthquakes pass); no lead. Before: 11:40: step 1j written for Cowork's review; 1i stands as "not powered" (Cowork, 11:35). Before: 11:30: step 1i read once: no lead link passes; the positive control (eruption -> cold) is kept but its skill is 0.006, under the 0.05 line, so every kill reads "not powered"; 1 of 7 links into eruption and 3 of 16 into earthquakes kept on the learning part (row p-values too small); questions to Cowork. Before: step 1h read once: war and cold both killed (pooled skill -0.039 and -0.049; 0 of 100 shuffles pass); the matched periods beside show war-shocked years followed by onsets more often in 3 of 4 eras; disasters not readable walk-forward; the books' epidemic read beside still to run. Before: 2026-12-16, 11:50: step 4 read as first ruled (the 20-episode pool, mentions and export rows): 2 of 2,633 reports read name A's kind as B's cause, the question not readable (0 named links, 169 rest); 31.7% of the read pages name a fight; Code C's projection: the widened read cannot make it readable either; Nick's widened coverage and the Archive's copies written in and built, the 24-hour scan running, its pages waiting for Cowork; steps 1d, 1e and 1f written for Cowork's review, 1d's runner built; the NYT's missing months fetching on Nick's key and his reading of the terms (about 4 days). Before: 2026-12-15, 18:10: 1c's reading confirmed (Cowork, 17:54; refused stays 0 by construction); step 4's reader accepted as built, its one miss kept as known, the cues unchanged until the real pages are read; the real pages' sample measured: 5 of 20 still load, none of them about fighting by its title; the whole pick about 0.55 GB; the whole read waits for Cowork (inbox). Before: 14:00, step 1b accepted as read (Cowork, 13:30; one B root of 20 passes, 19, fight); step 1c written and its 13 links frozen, its read waiting for December 2026 and January 2027 and Nick's yes; step 4's reader built (57 of 58 stated causes on its pinned sentences, 0 time words, negations or denials read as causes); its real pages wait on their size (inbox). Before: 00:05, step 1b in review: master merged in, the whole suite passes (2,956 passed, 90 skipped). Before: 2026-12-14, 23:59, step 1b read once on 2026: one B root of 20 passes, cameo:19 (fight; skill 0.206 against B's base rate, 0.051 against the burst baseline), 16 killed, 3 neither; pooled 0.026 / -0.022 (Report). Before: 23:50, Cowork ruled the six readings (five yes; the bootstrap now counts every resample); right, wrong and refused per root added to the read's log. Before: 14:40, step 1b built and tested; GDELT 2026 fetched (889,786 rows kept), unread; 1b's links learned (2,951, before 2026, past the burst baseline). Before: 13:30, step 1b's three choices decided (Cowork, 13:12; the root gate tightened with a bootstrap interval); Nick's yes for GDELT 2026, "Yes, fetch it", fetched after this commit; step 4's question moved to 1b's read. Before: 2026-12-14, step 1 accepted as killed (Cowork, 2026-12-14; H-P9 falsified on 2024-2025); step 1b written on Nick's "Fresh test on 2026 news", its choices with Cowork and GDELT 2026's size with Nick; step 4 added on Nick's "yes" (2026-12-12). Before: 2026-12-13, step 1's gate measured: KILL, pooled Brier skill -0.027. Before: 2026-12-12, Nick's yes to both downloads, "Yes, both." (GDELT 2.0 export 2015-02-18 to 2025-12-31, streamed, about 1-3 GB kept; UCDP GED 26.1 with the 2026 candidates); the seed rules' format yes (Cowork), not 0015's registry); taker: Code C (a third Claude Code session, on Nick's "maybe we need one more agent"), step 1 first; step 2 waits for 0130's step 2 (the stress axes and the danger map it reacts through)
 written: 2026-12-11 by Cowork · hypothesis: H-P9 (new) · follows: 0024 (the news archive), 0025 (world watch), 0026 (forecasts and the tree), 0093 (the web, told as reported), 0130 (the stress axes and the danger map), MoWM (one world per era, topic or domain)
 
 ## Why
@@ -880,6 +880,58 @@ The count never changes whether a link acts: the record decides that.
 
 ## Report
 <!-- the taker fills this in, one block a step, then sets status: review -->
+**Step 1k: the one read (Code C, 2026-12-23; `validation/logs/history_1k_read_2026-12-23.json`, manifest
+`validation/logs/history_1k_manifest_2026-12-23.json`).** On Cowork's 12:04 go. The market table, the manifest and the
+code were committed before the run (`60d6b78`).
+
+- **Verdict: "not powered".** Lead 1, the control, does not pass, so leads 2 and 3 are reported as read: neither
+  confirmed nor killed.
+- **Seen before the read** (as Cowork asked, named here):
+  - the records' layout notes and headers;
+  - Allen-Unger's `Sources` labels;
+  - 5 January values of Dobrovolny's own example lines (1500-1504), not the summer series used.
+- **REACHES' terms** (read first): study 37720's ISO record gives a citation, "None", and NOAA's
+  cite-and-disclaimer text. No limit on use is stated, so REACHES ran, cited.
+- **The leads** (all rows scored; Bonferroni line p ≤ 0.0167; at least 20 events; ratio ≥ 1.25; interval above 1):
+
+  | lead | places | rows | B in A's window | ratio | 95% interval (25-year blocks) | p | reading |
+  |---|---|---|---|---|---|---|---|
+  | 1: eruption → cold, short | 31 | 5,851 | 158 | 1.32 | 0.96-1.68 | 0.13 | fails (p, interval) |
+  | 2: drought → price spike, short | 131 markets | 17,820 | 1,437 | **0.81** | 0.67-0.97 | 0.016 | read only; *opposite* to its named side |
+  | 3: war → price spike, long | 169 markets | 18,620 | 4,614 | 1.15 | 0.86-1.69 | 0.22 | read only |
+
+- **Lead 1 by record** (beside, never lined):
+
+  | record | rows | B in window | ratio | interval | p |
+  |---|---|---|---|---|---|
+  | Dobrovolny | 375 | 14 | 1.69 | 0.72-2.75 | 0.22 |
+  | REACHES B-D | 1,521 | 26 | 1.62 | 0.84-2.63 | 0.14 |
+  | grape harvests | 3,955 | 118 | 1.23 | 0.81-1.63 | 0.35 |
+  | without Dobrovolny | 5,476 | 144 | 1.29 | 0.96-1.64 | 0.17 |
+
+  - **Lead 1 reads the same size on new records as on the old:**
+    - 1.32 here; 1.33 scored and 1.46 learned in 1j;
+    - every record points up.
+  - **On how much the records overlap:** Dobrovolny and the grape harvests share documentary sources in Central
+    Europe. The shared offset and the year blocks move every place together, so that overlap cannot inflate the
+    ratio or its interval (Cowork, 12:04).
+  - **Why it still fails:** 22 eruption years felt in the north (3 Tg S or more) fall in 1384-1900. 25-year blocks over
+    1384-1900 give about 20 blocks, and that is not enough to bring a ratio of 1.3 inside a 5% family-wise line.
+- **Lead 2 reads the other way:**
+  - Grain price spikes are *less* frequent in the 0-2 years after a drought in the market's country (0.81,
+    interval below 1, p = 0.016).
+  - It is not a finding. The control failed, and the side named in advance was up.
+  - A reading, not tested here: in much of north-west Europe a bad grain harvest comes with a cold, wet summer,
+    not a drought. Drought years there are often warm years with good harvests.
+- **Found:**
+  1. The Clark and Mitchell filter left out 3,127 Allen-Unger rows in 9 files. A source Mitchell compiled from
+     without naming cannot be seen this way.
+  2. Santiago and Medina were left out of the market table, since each name fits two cities.
+- **What it means:** across 1i, 1j and 1k, eruption → cold reads about 1.3 on every record. With yearly 0/1 events
+  it has not closed a confirmatory interval at 25-year blocks on any single span or on these records together.
+  Confirming it needs either far more shocks (more eruptions, as in other ice-core series) or a continuous measure
+  (degrees of cooling, not a 0/1 cold year). Both are a change of method, not a re-read.
+
 **Step 1j: the one read (Code C, 2026-12-23; `validation/logs/history_1j_read_2026-12-23.json`, manifest
 `validation/logs/history_1j_manifest_2026-12-23.json`).** On Cowork's 11:43 go. The manifest and code were committed
 before the run (`7cf5deb`). Labelled as ruled: any pass would be a "lead found on data read before".
