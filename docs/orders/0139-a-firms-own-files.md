@@ -749,3 +749,13 @@ only, the glossary on; `validation/logs/typed_estimate_0139_2026-12-23.json`):
     - two rows of one key 2 to 6, two things 2 to 4, two attributes 1 to 5;
     - a word left over 4 to 5, the named header of the wrong type 1 to 3.
   - Step 2 (aliases) aims at "no thing" and "two things"; step 3 (joins) at part of "no attribute".
+- **Coverage step 2, measured** (`ca35fc3`; `validation/logs/typed_read_0139_step2_r{1,2,3,4}_2026-12-23.json`):
+  - **What was added:**
+    - aliases from the files' own tables: the codes inside a name ("L-1"), and the name without them ("drone");
+    - a name inside a longer one that is named is no mention;
+    - a year under a header that is not money is a date.
+  - **Result:**
+    - N 10, 21, 18 and 14 (+0, +3, +1, +0); M 12, 9 and 7 (+0, +3, +2).
+    - Absent 60 of 60; wrong unchanged (round 2's key gap).
+    - The fitted count is now 7.
+  - **Still below every bar** (28, 27, 34, 22).
