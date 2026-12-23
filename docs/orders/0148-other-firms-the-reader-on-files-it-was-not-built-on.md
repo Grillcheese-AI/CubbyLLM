@@ -1,5 +1,5 @@
 # 0148 — Other firms: the firm-files reader on files it was not built on
-status: open (Cowork, 2026-12-23, within 0139's direction); takers: Code A (the reader), Cowork (the firms and the rounds)
+status: done (closed as read; Cowork, 2026-12-23): rounds 8, 9 and 10 on two firms nothing was fitted to: 0 wrong of 197 value replies; every round under its coverage lines; one side on 11 disagree rows of round 10.
 written: 2026-12-23 by Cowork · follows: 0139 (firm files) · hypothesis: 0139's, on firms unseen
 
 ## Why
@@ -174,3 +174,82 @@ cells already asked. It cannot say whether the reader works on a firm's files it
     - It found 2 of its headers in the planning generator's word lists, outside the generic list. Both were written
       before the firm arrived, and both are on the dev side.
     - Both are replaced, and the two sets are regenerated before any read (0144's Report).
+
+## Closed as read (Code A, 2026-12-23; Cowork, 18:39)
+- **Rounds 8, 9 and 10 on the two firms nothing was fitted to**, configuration (a) (`--then none`, the glossary and
+  the concepts on). Round 8 was read at `b686c15`, rounds 9 and 10 at `b42cc4f`. Logs:
+  [`round8_0148_a`](../../validation/logs/round8_0148_a_2026-12-23.json),
+  [`round9_0148_a`](../../validation/logs/round9_0148_a_2026-12-23.json),
+  [`round10_0148_a`](../../validation/logs/round10_0148_a_2026-12-23.json) (all `_2026-12-23.json`).
+
+  | round | firm | N | M | absent | value replies | wrong | one side |
+  |---|---|---|---|---|---|---|---|
+  | 8 | Cedar Row | 48 of 81 | 16 of 33 | 60 of 60 | 64 | 0 | 0 |
+  | 9 | Cedar Row | 47 of 81 | 19 of 33 | 60 of 60 | 66 | 0 | 0 |
+  | 10 | Paysages Laforêt | 44 of 82 | 13 of 34 | 60 of 60 | 67 | 0 | **11** |
+  | the lines | | 65% of N | 70% of M | 57 | | 0 | |
+
+  - **0 wrong of 197 value replies.** Every round is under its coverage lines.
+- **By language** (run 2's replies, as the log counts N and M):
+
+  | round | English N | English M | French N | French M |
+  |---|---|---|---|---|
+  | 8 (English firm) | 44 of 61 | 16 of 26 | 4 of 20 | 0 of 7 |
+  | 9 (English firm) | 43 of 61 | 19 of 26 | 4 of 20 | 0 of 7 |
+  | 10 (French firm) | 10 of 21 | 0 of 8 | 34 of 61 | 13 of 26 |
+
+  - In the firm's own language, N is 56% to 72% (English on English 70% and 72%, French on French 56%). Across
+    languages it is 20% to 48% (French on English 20%, English on French 48%).
+- **"One side," its own row** (Cowork's call):
+  - It counts neither toward the kill nor as right.
+  - Brightwater: 0 on rounds 1 to 7 at `b42cc4f`, and 0 on the fresh reads of rounds 5 to 7. Cedar Row: 0 on
+    rounds 8 and 9. Paysages Laforêt: 11 on round 10.
+  - Every value it speaks is true of the place it names. It doesn't promise that no other file disagrees.
+  - **Its cause on round 10:** the pairing rule's bases (hour, day, week, month, year, percent, none) don't hold
+    the price list's "per visit", "per square metre" or "per season". So the document's fact never paired, and
+    the table answered alone. Nothing is fixed.
+  - **Registered for later rounds and benches:** a disagree row answered with one side only goes on its own line.
+    A reader that replaces the rules must have fewer of them, not more.
+- **The misses on N and M, by cause:**
+
+  | cause | round 8 | round 9 | round 10 |
+  |---|---|---|---|
+  | a word left over | 18 | 16 | 22 |
+  | no attribute | 14 | 5 | 6 |
+  | two attributes | 10 | 12 | 2 |
+  | the named header's type | 1 | 2 | 15 |
+  | no thing | 5 | 5 | 3 |
+  | one side | 0 | 0 | 10 |
+  | the unit differs | 1 | 4 | 0 |
+  | two things | 1 | 2 | 0 |
+  | two rows of one key | 0 | 1 | 1 |
+  | echo | 0 | 1 | 0 |
+
+- **The 27 rules fitted to Brightwater's rounds** (`binder.FITTED` at `b42cc4f`; round 8 ran with the first 26):
+    1. the row whose key is the mention, over rows that mention it
+    2. never the key as the attribute
+    3. a named header fixes the attribute (a type mismatch refuses)
+    4. one key, several rows: the row whose other cells the question names (r2-045, r3-061)
+    5. a name inside a longer name named is no mention (r2-002)
+    6. the codes inside a name, and the name without them, are aliases (r2-015, r2-020)
+    7. a year under a header that is not money is a date (r2-003)
+    8. one key's rows in different files are one thing in several tables (r2-013, r3-064)
+    9. a column word the kind list holds counts for the attribute (r2-025)
+    10. a yes or no asks the row's status (r2-024)
+    11. a join: the named id followed to its one row, its name the answer (r3-076)
+    12. the kind's own words are never left over; a yes or no names its value (r2-015, r2-024)
+    13. a document fact of the same thing, kind and unit is a second value (across.py; Cowork 16:19)
+    14. a row named by its words: every word and number of its name, the longest name, none left over (Cowork 16:26)
+    15. the glossary: running and runs with lead, due and echeance with deadline (r4-183, r4-185, r4-186)
+    16. a closed list of framing words: show, say, give, indicate, prevu (r4-181, r4-184)
+    17. a yes or no binds the one cell whose value it names, else a status or text cell (A068)
+    18. a key inside a longer named key is no mention (rule 14's read)
+    19. the question's unit agrees with the row's, or it refuses (rule 14's read)
+    20. the table's own words name a column only when no other word does (rule 14's read)
+    21. typed_passage: a date span must be a date (round 5's configuration (b))
+    22. excused means enforced: a kind word is used only when the answer's cell must have that kind (r6-010)
+    23. no echo: a value the question itself names is refused, a yes or no aside (certify, r6-010)
+    24. the key can be asked when the row is named another way; the header covering most words wins (r6-010)
+    25. the glossary: number with no, num, numero (r6-010)
+    26. the attribute picks the table: a file whose rows can't be told apart is left when its columns can't hold the attribute asked
+    27. a word can be in the row's name and be the ask-word: the name matched first, whole (general, Cowork 17:46)
