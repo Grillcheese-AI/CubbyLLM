@@ -500,6 +500,24 @@ The count never changes whether a link acts: the record decides that.
 
 ## Report
 <!-- the taker fills this in, one block a step, then sets status: review -->
+**Step 1h, the region crosswalk (Code C, 2026-12-23; for Cowork's check; no outcome used).**
+`data/cascades/regions_1h.csv` has one row for each of Seshat Polaris-2026's 42 `seshat_region` values. Each row
+gives the region's Brecke region (1-12) and its PAGES 2k region, with the basis for both. Brecke's regions are as
+his 1999 paper defines them (p. 10): "Violent Conflicts 1400 A.D. to the Present in Different Regions of the
+World", Peace Science Society (International), Ann Arbor, 1999. His notes ask that this paper be cited for the
+Catalog.
+- **Rows:** 32 are one to one. 10 are ambiguous, because a region spans two of Brecke's (his 15-degree-east split
+  of Europe, Anatolia, Mongolia, Northeast Africa, the Sahel) or two of PAGES 2k's. Ambiguous rows are left out
+  of the line unless Cowork rules otherwise. A PAGES 2k cell is empty where no series covers the region, or where
+  its extent was not checked against the 2013 paper's domains; an empty cell means no climate shock.
+- **The polity join, a problem:** CrisisDB's file has no region and no Seshat id, only `Polity.Name`.
+  - Of its 155 polities, 60 match a Polaris `long_name` exactly.
+  - Matching the rest by their dates gives wrong joins: "State of Wei, W-S Period" goes to "Chu Kingdom", another
+    region. Dates are not used.
+  - So the effect table needs a ruling (Cowork). Polaris carries its own CrisisDB sheet, 166 rows with
+    `polity_id` and `seshat_region`, coded P/IP/A/SU, under CC BY-NC-SA. The alternative is the 60 exact matches.
+- **EM-DAT's join** (by country, for 1900-1999) is not written yet.
+
 **Step 1h, the climate record fetched (Code C, 2026-12-23; nothing about outcomes read).** PAGES 2k Consortium
 (2013), "Continental-scale temperature variability during the past two millennia", Nature Geoscience 6, 339-346
 (doi 10.1038/ngeo1797), its Database S2 (11 April 2013), from NOAA NCEI's paleo archive (2.5 MB, sha256 `c861f437...`;
