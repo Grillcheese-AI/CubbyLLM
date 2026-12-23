@@ -832,3 +832,20 @@ grid). Off by default (a sheet field at 0: today's A1, bit for bit).
   read once, and the gate read there.
 - **Cost:** about 2.5 h on three processes; no card; memory kept under about 9 GB (longest items first, three
   processes).
+
+**15. Stage C read, and the freeze** (Code B, 2026-12-23;
+[`hearing_0131_stage_c_2026-12-23.json`](../../validation/logs/hearing_0131_stage_c_2026-12-23.json),
+[`frozen_redo2.json`](../../validation/hearing_0131/frozen_redo2.json)).
+
+| tonic neurons a channel | STG clean | STG 10 dB | mean | nasal, clean | approximant, clean | nasal, 10 dB |
+|---|---|---|---|---|---|---|
+| 0 (stage B's pick) | 68.7% | 54.7% | 61.7% | 44.8% | 33.3% | 20.6% |
+| 8 | 68.4% | 55.6% | 62.0% | 42.8% | 33.6% | 24.0% |
+| 16 | 68.5% | 53.7% | 61.1% | 44.1% | 31.3% | 24.4% |
+
+- **The pick: 0** (8 is 0.3 points higher, within the margin, with more change). Keeping the steady background in A1
+  does not bring the nasals or approximants back, so the 300 ms subtraction is not where they are lost either.
+- **Frozen** (committed before the check half is read): A1's offset -0.104 (2% on speech); the STG's surround 1.0,
+  no ON/OFF, depression (0.3, 125 ms), its offsets set on speech (-0.0026 and 0.0241); no tonic neurons; the reflex
+  off; the decoding as before.
+- **Next:** the check half (73 speakers) read once at these settings, clean and at 10 dB, and the gate read there.

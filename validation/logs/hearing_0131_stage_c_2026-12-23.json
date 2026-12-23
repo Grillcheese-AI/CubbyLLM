@@ -1,0 +1,154 @@
+{
+ "order": "0131",
+ "stage": "C",
+ "stg_point": {
+  "surround": 1.0,
+  "onoff": false,
+  "u": 0.3,
+  "recover_ms": 125.0
+ },
+ "points": {
+  "0": {
+   "tonic": 0,
+   "a1_offset": -0.10411,
+   "clean_stg": 0.6871,
+   "10_stg": 0.5466,
+   "clean_stg_pooled": 0.6744,
+   "10_stg_pooled": 0.5688,
+   "health": {
+    "onset": {
+     "mean_hz": 21.0,
+     "p10_p90_hz": [
+      16.0,
+      26.1
+     ],
+     "over_150_pct": 0.0,
+     "dead_pct": 0.0
+    },
+    "sustained": {
+     "mean_hz": 21.0,
+     "p10_p90_hz": [
+      7.4,
+      39.3
+     ],
+     "over_150_pct": 0.0,
+     "dead_pct": 0.0
+    }
+   },
+   "classes": {
+    "clean": {
+     "vowel": 86.3,
+     "stop": 68.0,
+     "fricative": 63.6,
+     "affricate": 21.2,
+     "nasal": 44.8,
+     "approximant": 33.3
+    },
+    "10": {
+     "vowel": 78.2,
+     "stop": 47.0,
+     "fricative": 47.9,
+     "affricate": 6.1,
+     "nasal": 20.6,
+     "approximant": 21.3
+    }
+   },
+   "mean": 0.6169
+  },
+  "8": {
+   "tonic": 8,
+   "a1_offset": -0.15985,
+   "health": {
+    "onset": {
+     "mean_hz": 21.1,
+     "p10_p90_hz": [
+      15.7,
+      26.6
+     ],
+     "over_150_pct": 0.0,
+     "dead_pct": 0.0
+    },
+    "sustained": {
+     "mean_hz": 20.9,
+     "p10_p90_hz": [
+      5.2,
+      42.9
+     ],
+     "over_150_pct": 0.0,
+     "dead_pct": 0.2
+    }
+   },
+   "clean_stg_pooled": 0.6782,
+   "10_stg_pooled": 0.5636,
+   "10_stg": 0.5559,
+   "clean_stg": 0.6844,
+   "classes": {
+    "clean": {
+     "vowel": 86.1,
+     "stop": 69.5,
+     "fricative": 62.6,
+     "affricate": 7.6,
+     "nasal": 42.8,
+     "approximant": 33.6
+    },
+    "10": {
+     "vowel": 78.9,
+     "stop": 48.3,
+     "fricative": 47.6,
+     "affricate": 7.6,
+     "nasal": 24.0,
+     "approximant": 21.8
+    }
+   },
+   "mean": 0.6201
+  },
+  "16": {
+   "tonic": 16,
+   "a1_offset": -0.20192,
+   "health": {
+    "onset": {
+     "mean_hz": 21.1,
+     "p10_p90_hz": [
+      15.1,
+      27.1
+     ],
+     "over_150_pct": 0.0,
+     "dead_pct": 0.0
+    },
+    "sustained": {
+     "mean_hz": 21.0,
+     "p10_p90_hz": [
+      4.2,
+      45.8
+     ],
+     "over_150_pct": 0.0,
+     "dead_pct": 0.8
+    }
+   },
+   "clean_stg_pooled": 0.6777,
+   "10_stg_pooled": 0.5689,
+   "10_stg": 0.5369,
+   "clean_stg": 0.6854,
+   "classes": {
+    "clean": {
+     "vowel": 86.4,
+     "stop": 69.8,
+     "fricative": 62.7,
+     "affricate": 9.1,
+     "nasal": 44.1,
+     "approximant": 31.3
+    },
+    "10": {
+     "vowel": 77.8,
+     "stop": 44.5,
+     "fricative": 45.1,
+     "affricate": 4.5,
+     "nasal": 24.4,
+     "approximant": 19.9
+    }
+   },
+   "mean": 0.6112
+  }
+ },
+ "pick": "0"
+}
