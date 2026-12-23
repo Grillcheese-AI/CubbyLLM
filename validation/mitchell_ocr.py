@@ -182,6 +182,9 @@ def stamp(words) -> tuple[str | None, int | None]:
     ymax = max(y for _, y, _ in words)
     topw = [(x, y, t) for x, y, t in words if y > ymax - 60]
     code = next((t for _, _, t in sorted(topw, key=lambda w: -w[1]) if re.fullmatch(r"[A-J]\d{1,2}", t)), None)
+    # Tesseract reads a bold "B3" as "83": a two-digit 8x below the page-number line is section B's code.
+    code = code or next(("B" + t[1] for _, y, t in sorted(topw, key=lambda w: -w[1])
+                         if y <= ymax - 8 and re.fullmatch(r"8\d", t)), None)
     nums = [int(t) for _, y, t in topw if y > ymax - 8 and re.fullmatch(r"\d{1,3}", t)]
     return code, (nums[0] if nums else None)
 

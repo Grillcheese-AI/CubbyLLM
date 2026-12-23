@@ -1,7 +1,7 @@
 {
  "counts": {
-  "left_out": 16125,
-  "series": 858
+  "left_out": 18788,
+  "series": 897
  },
  "by_table": {
   "A6": {
@@ -41,6 +41,34 @@
     "Switzerland",
     "West Germany",
     "Yugoslavia"
+   ]
+  },
+  "B3": {
+   "series": 39,
+   "countries": 18,
+   "values": 497,
+   "first_year": 1897,
+   "last_year": 1988,
+   "series_with_20_years": 13,
+   "countries_list": [
+    "Austria",
+    "Belgium",
+    "Czechoslovakia",
+    "Denmark",
+    "Finland",
+    "France",
+    "Germany",
+    "Greece",
+    "Hungary",
+    "Ireland",
+    "Italy",
+    "Netherlands",
+    "Norway",
+    "Poland",
+    "Romania",
+    "Spain",
+    "Switzerland",
+    "United Kingdom"
    ]
   },
   "C2": {

@@ -4,9 +4,8 @@
 
 It reads only which years and places each source covers, never a value's size. It writes:
 - the kinds, each with its source, column, place unit and event rule;
-- the held-out places, drawn with seed 0:
-  - a quarter of the crosswalk's Seshat regions, for kinds scored by region;
-  - a quarter of Mitchell's place units, for kinds scored by country;
+- the held-out places, drawn with seed 0, a quarter of each unit where a B kind is observed (Brecke regions, PAGES
+  2k regions, Mitchell's country units, North America's drought regions; Cowork, 2026-12-23 10:53);
 - each ordered pair's cut (Build 4m's rule):
   - 1800 if both kinds' series begin before 1700;
   - otherwise the year at 60% of the pair's shared years;
@@ -31,6 +30,7 @@ sys.path.insert(0, str(ROOT))
 sys.path.insert(0, str(ROOT / "validation"))
 
 import history_1h_data as D  # noqa: E402
+import history_1i_older as O  # noqa: E402
 
 __wiring__ = "STANDALONE"
 
@@ -43,7 +43,7 @@ GROUPS = [{"England", "Scotland", "Britain", "Great Britain", "UK", "United King
           {"Germany", "West Germany", "East Germany"},
           {"Austria", "Austria-Hungary", "Hungary", "Czechoslovakia"},
           {"Serbia", "Yugoslavia"}]
-MITCHELL_KIND = {"A6": "death", "C2": "harvest", "C10": "trade", "H1": "price"}
+MITCHELL_KIND = {"A6": "death", "B3": "disputes", "C2": "harvest", "C10": "trade", "H1": "price"}
 KINDS = {
     "eruption": {"source": "eVolv2k v3", "column": "vssi (Tg S)", "unit": "band",
                  "rule": "vssi >= 3; |lat| <= 30 felt everywhere, else its own hemisphere"},
@@ -51,22 +51,32 @@ KINDS = {
              "rule": "as 1h: > 1 sd below the mean of the 100 years before (>= 10 of them)"},
     "war": {"source": "Brecke (Conflict Catalog and pre-1400 Europe)", "column": "TotalFatalities",
             "unit": "brecke_region", "rule": "as 1h: a conflict of >= 1,000 deaths starting that year"},
-    "crisis": {"source": "CrisisDB (Polaris sheet)", "column": "year_from", "unit": "seshat_region",
-               "rule": "as 1h: an onset in a polity of the region"},
+    "drought": {"source": "OWDA (Europe), NADA v2 (North America)", "column": "summer scPDSI, mean over the box's cells",
+                "unit": "drought_place", "rule": "mean <= -2 (moderate); <= -3 (severe) read beside; boxes in "
+                                                 "data/cascades/boxes_1i.csv"},
     "harvest": {"source": "Mitchell C2", "column": "each crop", "unit": "country",
                 "rule": "< 0.8 x the median of the 10 years before (>= 6 with values)"},
-    "price": {"source": "Mitchell H1", "column": "each index", "unit": "country",
+    "price": {"source": "Mitchell H1; before 1750, England from Clark (cost of living, Wages 2014)",
+              "column": "each index", "unit": "country",
               "rule": "> 1.25 x the median of the 10 years before (>= 6 with values)"},
-    "death": {"source": "Mitchell A6", "column": "D (crude death rate)", "unit": "country",
-              "rule": "> mean + 2 sd of the 10 years before (>= 6 with values)"},
+    "death": {"source": "Mitchell A6; before 1750, England from CAMPOP's burials (621 parishes)",
+              "column": "D (crude death rate); burials: a panel's total", "unit": "country",
+              "rule": "> mean + 2 sd of the 10 years before (>= 6 with values); burials: the panel is the parishes "
+                      "with a count in t and each of the 10 years before, at least 20 of them, else empty"},
+    "disputes": {"source": "Mitchell B3", "column": "workers involved", "unit": "country",
+                 "rule": "PROPOSED, for Cowork: > 2 x the median of the 10 years before (>= 6 with values)"},
     "trade": {"source": "Mitchell C10", "column": "I and E", "unit": "country",
               "rule": "< 0.7 x the median of the 10 years before (>= 6 with values)"},
 }
 NOT_YET = {
+    "crisis": "beside only: CrisisDB is a selection of crises, not a census (169 cases over 155 polities, 142 with "
+              "one case; median polity span 168 years); its readme claims no completeness",
+    "earthquake": "beside only (Cowork): a second negative control; any link into earthquakes that passes shows "
+                  "recording bias",
+    "plague": "beside only: Biraben/Buentgen outbreaks, gaps noted by the 2018 critique",
+    "REACHES, grape harvests, Dobrovolny": "beside only: checks on PAGES 2k's cold; Maddison is context",
     "epidemic": "beside only: the books and Chrystal by ruling; the events file is a list too, so no source gives a "
                 "'no' year",
-    "disputes": "Mitchell B3 not yet extracted",
-    "drought": "OWDA/NADA not fetched, and no event rule fixed",
 }
 
 
@@ -81,10 +91,6 @@ def mitchell_cover(base: pathlib.Path) -> dict[str, dict[str, set[int]]]:
 
 
 def region_cover(base: pathlib.Path) -> dict[str, dict[str, set[int]]]:
-    pol = D.polities(base)
-    crisis: dict[str, set[int]] = {}
-    for p in pol.values():
-        crisis.setdefault(p["region"], set()).update(range(p["start"], p["end"] + 1))
     cold = {r: set(range(min(s) + 10, max(s) + 1)) for r, s in D.climate(base).items() if s}
     wars = D.wars(base)
     first = {"catalog": min(w["start"] for w in wars if w["source"] == "catalog" and w["start"] is not None),
@@ -93,7 +99,14 @@ def region_cover(base: pathlib.Path) -> dict[str, dict[str, set[int]]]:
     war = {r: set(range(first["catalog"], 2001)) for r in regions}
     for r in ("3", "4"):
         war[r] |= set(range(first["europe"], first["catalog"]))
-    return {"crisis": crisis, "cold": cold, "war": war}
+    return {"cold": cold, "war": war}
+
+
+def older_cover(base: pathlib.Path, cover: dict) -> None:
+    """Drought by place; England's deaths and prices before 1750 from CAMPOP and Clark (years only)."""
+    cover["drought"] = O.drought_cover(base)
+    cover["death"].setdefault("England", set()).update(O.burial_cover(base))
+    cover["price"].setdefault("England", set()).update(O.clark_cover(base))
 
 
 def places() -> dict[str, dict[str, str]]:
@@ -110,15 +123,20 @@ def years_at(kind: str, place: str, cover, pt) -> set[int]:
     unit = KINDS[kind]["unit"]
     if unit == "band":
         return set(range(1, 1901))
-    if unit == "country":
+    if unit in ("country", "drought_place"):
         return cover[kind].get(place, set())
     r = pt.get(place, {}).get(UNIT_COL[unit], "")
     return cover[kind].get(r, set()) if r else set()
 
 
 def shared(a: str, b: str, cover, pt, regions) -> set[int]:
-    if KINDS[a]["unit"] == "country" or KINDS[b]["unit"] == "country":
-        return set().union(*[years_at(a, p, cover, pt) & years_at(b, p, cover, pt) for p in pt]) if pt else set()
+    units_ab = {KINDS[a]["unit"], KINDS[b]["unit"]}
+    if "country" in units_ab or "drought_place" in units_ab:
+        out = set().union(*[years_at(a, p, cover, pt) & years_at(b, p, cover, pt) for p in pt]) if pt else set()
+        if "drought_place" in units_ab:   # North America's drought places are Seshat regions
+            for r in nada_regions():
+                out |= years_region(a, r, regions[r], cover) & years_region(b, r, regions[r], cover)
+        return out
     # Two region-or-band kinds meet in a Seshat region, joined through the 1h crosswalk.
     out = set()
     for r, row in regions.items():
@@ -132,8 +150,16 @@ def years_region(kind: str, r: str, row: dict, cover) -> set[int]:
     unit = KINDS[kind]["unit"]
     if unit == "band":
         return set(range(1, 1901))
+    if unit == "drought_place":
+        return cover[kind].get(r, set())
+    if unit == "country":
+        return set()
     key = {"seshat_region": r, "brecke_region": D.certain(row["brecke"]), "pages2k_region": D.certain(row["pages"])}[unit]
     return cover[kind].get(key, set()) if key else set()
+
+
+def nada_regions() -> list[str]:
+    return sorted(b["place"] for b in O.boxes() if b["unit"] == "seshat_region")
 
 
 def cut(a: str, b: str, ys: set[int], first: dict[str, int]) -> dict:
@@ -185,6 +211,7 @@ def main() -> None:
     base = D.root()
     pt, regions = places(), D.crosswalk()
     cover = {**mitchell_cover(base), **region_cover(base)}
+    older_cover(base, cover)
     first = {k: min((min(v) for v in cover[k].values() if v), default=None) for k in KINDS if k != "eruption"}
     first["eruption"] = 1
     with open(base / EVOLV, encoding="utf-8") as f:
@@ -203,7 +230,7 @@ def main() -> None:
     # Held out at the unit where each kind is observed: a Seshat region holds out nothing of a PAGES 2k or Brecke
     # series, which spans many Seshat regions. One draw per unit, each with seed 0, a quarter rounded down (at least
     # one).
-    pools = {"seshat_region": sorted(regions), "brecke_region": sorted(cover["war"]),
+    pools = {"nada_region": nada_regions(), "brecke_region": sorted(cover["war"]),
              "pages2k_region": sorted(cover["cold"]), "country": units(sorted(pt))}
     held = {u: sorted(random.Random(0).sample(v, max(1, len(v) // 4))) for u, v in pools.items()}
     tried = sum(p["tried"] for p in pairs.values())
@@ -212,8 +239,9 @@ def main() -> None:
         "order": "0134", "step": "1i", "date": dt.date.today().isoformat(), "kinds": KINDS, "not_yet": NOT_YET,
         "first_year": first, "eVolv2k_header": header, "eVolv2k": evolv,
         "held_out": {"by_unit": held, "of": {u: len(v) for u, v in pools.items()}, "seed": 0,
-                     "rule": "B is held out at the unit where it is observed (crisis: Seshat region; war: Brecke "
-                             "region; cold: PAGES 2k region; Mitchell kinds: country unit); eruption as B (the "
+                     "rule": "B is held out at the unit where it is observed (war: Brecke region; cold: PAGES 2k "
+                             "region; Mitchell kinds, England's burials and prices, and Europe's drought: country "
+                             "unit; North America's drought: its Seshat region); eruption as B (the "
                              "negative control) has no place to hold out and is cut in time only"},
         "pairs": pairs, "pairs_tried": tried, "era_pairs": era,
         "tests": {"short_and_long": 2 * tried, "era_to_era": sum(len(v) for v in era.values()), "bh_q": 0.1},

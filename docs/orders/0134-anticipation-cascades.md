@@ -716,6 +716,77 @@ The count never changes whether a link acts: the record decides that.
 
 ## Report
 <!-- the taker fills this in, one block a step, then sets status: review -->
+**Step 1i: Cowork's 10:53 rulings applied; the manifest re-issued (Code C, 2026-12-23; nothing read).**
+- **H1i-b cannot be read.** Mitchell's Irish potatoes begin in 1847 and Irish deaths in 1864, both after the
+  1845-46 failures.
+- **H1i-a is scored only, never learned from:** France is among the held-out country units.
+- **eVolv2k gives a "no":** a year in its span without an eruption of at least 3 Tg S.
+- **CrisisDB does not give a "no", so crisis goes beside:**
+  - The paper's text could not be read: PMC returned a reCAPTCHA page and the publisher a 403, and neither was
+    worked around.
+  - Its readme claims no completeness. It describes a collection: "We have systematically collected information
+    about the character and consequences of over 150 past societal crises covering multiple world regions at
+    different historical periods", and "Crisis cases are defined as periods of turmoil within a polity duration."
+    It never says every crisis in a polity's span was coded.
+  - The data's shape points to a selection. There are 169 cases over 155 polities, 142 of them with exactly one
+    case, against a median polity span of 168 years (59 polities last over 200 years).
+  - **So crisis is beside, like epidemics.** If the paper's methods say otherwise, it comes back, on Cowork's word.
+  - **A note for 1h:** its calm polity-years (and the matched-period table beside it) assumed that a polity-year
+    without an onset had none. Under a selection, they are "not recorded" years. The kills stand, since the line
+    scored onsets against a rate that this changes for shocked and calm years alike. But the shocked-against-calm
+    gap seen after the read cannot be read as calm years being calmer.
+- **The kinds in the line:** eruption, cold, war, drought, harvest, price, death, disputes and trade.
+  - **Drought:**
+    - OWDA for Europe, NADA v2 for 4 North American Seshat regions.
+    - A place's year is the mean summer scPDSI over the atlas cells whose centres lie in its box
+      (`data/cascades/boxes_1i.csv`, 39 boxes, committed before any value is read).
+    - Drought is a mean of -2 or below; -3 or below goes beside.
+    - Boxes hold 12 cells (Northern Ireland) to 1,472 (European Russia). They are rectangles, so they take in
+      some neighbouring land; each box's basis is in the table, for Cowork's check.
+  - **Deaths before 1750:** England's burials from CAMPOP.
+    - For a year t, the panel is the parishes with a count in t and in each of the 10 years before.
+    - A year with fewer than 20 parishes in its panel (fixed now) stays empty.
+    - The spike rule is Mitchell's: the panel's total above the mean plus 2 sd of its own totals in the 10 years
+      before.
+    - Covered: 1510-1749, every year. 4 parish-years appear twice in the file; the later row is kept.
+  - **Prices before 1750:** England from Clark's cost of living (Wages 2014), with the price rule as written
+    (1.25 times the median of the 10 years before, at least 6 with values). Covered: 526 years between 1209
+    and 1749.
+  - **Disputes (Mitchell B3):** read by the same two-reading pipeline. The column is "workers involved".
+    - **The other tables are unchanged:** their 30,409 cells are identical to the last run. The one change in
+      the reader is that Tesseract reads the bold "B3" as "83", so a two-digit 8x below the page-number line is
+      taken as section B's code (with a test).
+    - **The label check covered all 12 B3 pages, 214 columns.** All 69 "workers involved" columns are right.
+      The only odd labels are on p. 177: 5 columns with no sub-head, in blank space beside Norway's block,
+      labelled Norway. They never enter a series.
+    - **Series:** 39 in 18 countries (497 values, 1897-1988; 13 with 20 or more years). The series total is now
+      897.
+    - **Its rule is proposed, not given:** above 2 times the median of the 10 years before (at least 6 with
+      values). Cowork to fix it or change it before the read.
+- **The re-issued manifest** (`validation/logs/history_1i_manifest_2026-12-23.json`):
+  - 9 kinds, 72 ordered pairs, all tried, times 2 windows: **144 tests**;
+  - plus **40 era tests**, so **184 under BH, q = 0.1**;
+  - the negative control is the **8** links into eruption.
+  - **Cuts:**
+    - Pairs whose two kinds both begin before 1700 are learned before 1800. Thanks to the English burials and
+      prices, these now include eruption, cold, war and drought with death and price.
+    - The rest take the first 60% of their shared years.
+  - **Held out:**
+    - North America's drought regions: 1 of 4 (Western North America);
+    - Brecke regions: 3 of 12; PAGES 2k regions: 1 of 7;
+    - Mitchell units: 5 of 21. Europe's drought and England's burials and prices use the same country draw, and
+      England is not held out.
+  - **For Cowork:** some pairs share few years. Disputes → eruption shares 4 years, of which 2 are learned from;
+    disputes → trade shares 34. The order fixes no minimum. Should a pair need, say, 20 years to learn from, or
+    be tried anyway?
+- **Beside, never in the line:**
+  - crisis;
+  - epidemics;
+  - plague outbreaks;
+  - earthquakes, as a second negative control: a link into earthquakes that passes shows recording bias;
+  - REACHES, the grape harvests and Dobrovolny's temperatures, as checks on cold;
+  - Maddison, as context.
+
 **Step 1i: older data fetched (Code C, 2026-12-23; Nick: "find more and older data"; 266 MB; nothing read).**
 - Kept under `$CUBBY_WORLDS/older_1i/`, with each source's licence in `_sources.json` beside it.
 

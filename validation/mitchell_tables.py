@@ -25,7 +25,7 @@ import sys
 __wiring__ = "STANDALONE"
 
 # Book page ranges of each table (from the contents); the PDF's index is the book page + OFFSET.
-TABLES = {"A6": (90, 115), "C2": (255, 311), "C10": (390, 398), "H1": (839, 845)}
+TABLES = {"A6": (90, 115), "B3": (167, 178), "C2": (255, 311), "C10": (390, 398), "H1": (839, 845)}
 OFFSET = 18
 ROW_TOL = 6.0
 COL_TOL = 14.0

@@ -23,7 +23,7 @@ import pathlib
 
 __wiring__ = "STANDALONE"
 
-KEEP = {"A6": {"D"}, "C10": {"I", "E"}}      # C2 and H1: every sub-head
+KEEP = {"A6": {"D"}, "B3": {"Involved"}, "C10": {"I", "E"}}      # C2 and H1: every sub-head
 
 
 def key(c: dict) -> tuple | None:
@@ -35,6 +35,8 @@ def key(c: dict) -> tuple | None:
         c = {**c, "sub": "index"}
     if c["sub"] == "Beet":          # "Sugar Beet" read by its second word
         c = {**c, "sub": "Sugar"}
+    if c["sub"] == "Invoived":      # B3's "Workers Involved" with one letter misread
+        c = {**c, "sub": "Involved"}
     if c["table"] in KEEP and c["sub"] not in KEEP[c["table"]]:
         return None
     # The column's x (to 20 points) too: one country may have two indices on a page with no sub-head between them.
@@ -77,7 +79,7 @@ def main() -> None:
             f.write(json.dumps({"table": tab, "country": country, "sub": sub, "seg": list(seg),
                                 "values": {str(y): v for y, v in s.items()}}, ensure_ascii=False) + "\n")
     counts = {"counts": dict(n), "by_table": {}}
-    for tab in ("A6", "C2", "C10", "H1"):
+    for tab in ("A6", "B3", "C2", "C10", "H1"):
         ss = {k: s for k, s in series.items() if k[0] == tab}
         years = [y for s in ss.values() for y in s]
         counts["by_table"][tab] = {
