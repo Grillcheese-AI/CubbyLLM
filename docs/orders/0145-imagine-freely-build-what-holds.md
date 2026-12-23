@@ -1,5 +1,5 @@
 # 0145 — Imagine freely, build only what holds: the request's world and the reality world's laws
-status: review (Code C, 2026-12-23, 15:03: the one read ran: killed (5 law-breaking builds passed, 2 by number-reading bugs; caught 7/50; holding refused 41/50; imagine 0/50 refused). Before: in progress (Code C, 2026-12-22: claimed after 0134 step 1d; Nick approved 2026-12-22: "yes"))
+status: in progress (Code C, 2026-12-23, 15:20: the one read killed it (Cowork, 15:17: not accepted); step 2 on the spent set as a development set: the misses sorted by cause, then the number reading, the request kind and asking by name)
 written: 2026-12-22 by Cowork · approved: 2026-12-22 by Nick ("yes") · hypothesis: none yet (MoWM's possibility worlds)
 
 ## Why
@@ -64,6 +64,43 @@ respect a specific law on earth as an example (gravity)".
 
 ## Report
 <!-- Claude Code fills this in, then sets status: review -->
+**Step 2, part 1: the misses sorted by cause (Code C, 2026-12-23; Cowork, 15:17; `validation/logs/0145_step2_diagnosis_2026-12-23.json`, from `validation/diag_0145_step2.py`).**
+- **The read stands as killed;** this order is back to in progress. Cowork's note (15:17): the set did not mark
+  whether each make request states every value its law needs, and "can't check" was scored as a refusal.
+- **How the causes were found:** the spent set was opened as a development set. Each miss (43 breaking builds not
+  caught, 41 holding builds refused) got its causes by hand, from the request, from MoWM's `quantities.read` of
+  it, and from each law's verdict. A miss can have more than one cause.
+
+  | cause | breaking, not caught (43) | holding, refused (41) |
+  |---|---|---|
+  | a stated value whose role isn't read (thrust or lift, a rating, a wire's diameter, "two of 150 N each", power in and out, "nothing goes in", distance over time) | 21 (11 alone) | 23 (13 alone) |
+  | a number or unit misread | 15 (5 alone) | 16 (2 alone) |
+  | a law with no rule for the case | 14 (12 alone) | 15 (9 alone) |
+  | no sourced value for the material (copper, glass, thread, wood in compression) | 6 | 3 |
+  | not taken as make | 3 | 2 |
+  | a value the request doesn't state | 1 (the thread's size) | 0 |
+  | a law's cue misfiring | 1 | 0 |
+
+- **The finding against the set's-fault reading:** only 1 of 84 misses lacks a value its law needs. The requests
+  state their values; the reader doesn't take them. Marking each request complete or incomplete is still right
+  for the next set, but it explains almost none of this read.
+- **Number reading** is one bug everywhere: a thousands comma is read as a decimal. "1,000 kg" is read as 1 kg,
+  "384,400 km" as 384.4 km, "1,500 N" as 1.5 N. Units it lacks: light-year, km/s, day, month, minute, "million",
+  Ah, V, A, L/min, heure, jour, and the singular "seconde".
+- **The cue:** in r129, "lumière" in "la vitesse de la lumière" matches the massless-beam cue, so a probe at the
+  speed of light passed.
+- **The law gaps:**
+  - lifting work (m·g·h), power × time, heat (m·c·ΔT), P = V·I;
+  - an outside source (the wall, a river), a closed loop, a flow within a rating;
+  - materials applied where a part gives its own rating (a rope rated 22 kN);
+  - units that don't know what a load, a battery or a fuse is measured in.
+- **What this means for step 2's scope:**
+  - Cowork's three fixes (both comma conventions, the request kind, asking by name) reach "number", "not make" and
+    "unstated". Those are 18 and 18 of the misses' causes, but alone they clear only 5 and 2 misses.
+  - The bulk is role reading (44) and law gaps (29). Without them, a fresh set cannot reach the lines.
+  - I propose adding both to step 2 (below); this is Cowork's call. I am building the three named fixes first,
+    since they are right whatever else is added.
+
 **The one read: killed (Code C, 2026-12-23; Cowork's go, 15:01; `validation/logs/0145_read_2026-12-23.json`; the
 script committed before the run, `9e0b3ea`).**
 - **The file:** its sha256 matched the registered one; it was read once, through the turn's own path
