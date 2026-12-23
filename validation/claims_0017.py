@@ -103,6 +103,7 @@ def main(argv=None) -> int:
     ap.add_argument("--set")
     ap.add_argument("--out")
     ap.add_argument("--read")
+    ap.add_argument("--store", action="store_true", help="mount the Wikidata store (CB_WD_STORE=1): the item lookup 'no' needs")
     a = ap.parse_args(argv)
     if a.read:
         rep = score([json.loads(x) for x in open(a.read, encoding="utf-8")])
@@ -110,6 +111,8 @@ def main(argv=None) -> int:
                                                                    encoding="utf-8")
         print(json.dumps({k: rep[k] for k in ("claims", "turns", "wrong", "invariance", "near_line", "gate")}))
         return 0
+    if a.store:
+        os.environ["CB_WD_STORE"] = "1"
     run(a.set, a.out, ROOT / "PAUSE-CARD")
     return 0
 
