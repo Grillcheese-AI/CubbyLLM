@@ -75,7 +75,11 @@ def keep(p: dict, a: dict, qwords: set[str]) -> bool:
 
 
 def agree(psg: list[dict]) -> list[dict]:
-    """Condition 3: passages with different spans refuse; with one span, one place answers (the first)."""
+    """Facts first: when a fact answers, no passage stands beside it (round 3: r3-166 and r3-174, where a passage of a
+    higher score displaced the fact holding a disagreement's second value). Then condition 3: passages with different
+    spans refuse; with one span, one place answers (the first)."""
+    if any(p.get("kind") == "fact" for p in psg):
+        return [p for p in psg if p.get("kind") != "passage"]
     spans = {W.fold(p["span"]) for p in psg if p.get("kind") == "passage"}
     if len(spans) > 1:
         return []

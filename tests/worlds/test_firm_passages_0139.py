@@ -44,3 +44,11 @@ def test_on_a_sentence_with_two_spans_of_the_asked_type_refuses(idx, monkeypatch
     monkeypatch.setenv("CB_FIRM_PASSAGES", "1")
     r = answer(idx, "At what time does the yard close?")                # "between 4 pm and 6 pm": two times
     assert r["kind"] == "dont_know"
+
+
+def test_on_a_fact_answers_before_any_passage():
+    from cubbyllm.worlds.firm import passages
+    fact = {"kind": "fact", "text": "Rate: 92"}
+    psg = {"kind": "passage", "text": "The rate is 95 dollars.", "span": "95 dollars"}
+    assert passages.agree([psg, fact]) == [fact]                        # r3-166, r3-174: no passage beside a fact
+    assert passages.agree([psg]) == [psg]

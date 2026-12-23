@@ -6,6 +6,9 @@
 - **A fact that repeats the question is not an answer** (r2-200, "after the one on 12 January" answered "Next meeting:
   12 January 2026"): as the cell tier already refuses a value the question holds, a ``label: value`` line whose value
   is all words of the question is not an answer.
+- **A time word agrees with the cell's date** (round 3: r3-195): a question looking ahead ("new", "next", "does ...
+  start") is not answered with a date before the firm's present (its latest dated file); one looking back ("former")
+  not with a date after it (``time_agrees``).
 - **The note the question names** ((c), Code A, 2026-12-23): "the meeting on 12 January" answers from the note dated
   that day, with or without the year; another dated note never answers for it (``named_note``).
 - **A newer note wins on the same matter** (r2-200): a fact from a dated file (``YYYY-MM-DD`` in its name) is set aside
@@ -111,4 +114,33 @@ def named_note(cands: list[dict], question: str) -> list[dict]:
     return [c for c, m in dated if not m]
 
 
-__all__ = ["MEASURE_HEADS", "measure_head", "repeats", "superseded", "named_note", "days_named"]
+AHEAD = re.compile(r"\b(?:new|next|upcoming|will|starts?\s+(?:on|in)|does\b.*\b(?:start|begin|join|arrive)|"
+                   r"prochaine?s?|nouvel(?:le)?s?|nouveaux?|va\s+(?:commencer|arriver)|commencera|arrivera)\b", re.I)
+BEHIND = re.compile(r"\b(?:former|previous|last|ancienne?s?|precedente?s?|dernier|derniere)\b", re.I)
+_ISO = re.compile(r"\b(\d{4}-\d{2}-\d{2})\b")
+
+
+def firm_today(idx) -> str | None:
+    """The firm's own present: the latest date in a dated file's name (``YYYY-MM-DD``), or None."""
+    days = [m.group(1) for (path,) in idx.db.execute("SELECT path FROM files WHERE retired IS NULL")
+            for m in [_DATED.search(posixpath.basename(path))] if m]
+    return max(days) if days else None
+
+
+def time_agrees(idx, question: str, value) -> bool:
+    """The cell tier's time check (round 3: r3-195, "When does our new field technician start?" answered with an
+    existing technician's 2018 start date): a question looking ahead ("new", "next", "does ... start") is not answered
+    with a date before the firm's present; one looking back ("former", "previous") not with a date after it."""
+    m = _ISO.search(str(value or ""))
+    today = firm_today(idx) if m else None
+    if not m or not today:
+        return True
+    q = W.fold(question)
+    if AHEAD.search(q) and m.group(1) < today:
+        return False
+    if BEHIND.search(q) and not AHEAD.search(q) and m.group(1) > today:
+        return False
+    return True
+
+
+__all__ = ["MEASURE_HEADS", "measure_head", "repeats", "superseded", "named_note", "days_named", "time_agrees"]

@@ -83,3 +83,40 @@ def test_c_the_days_a_question_names():
     assert days_named("the meeting on 12 January 2026") == {"2026-01-12"}
     assert days_named("la réunion du 5 janvier") == {"--01-05"}
     assert days_named("When is the next meeting?") == set()
+
+
+@pytest.fixture()
+def staff(tmp_path):
+    """A firm whose staff list has an existing technician (2018) and whose newest note names a new one starting soon."""
+    root = tmp_path / "Westmark"
+    (root / "hr").mkdir(parents=True)
+    (root / "meetings").mkdir()
+    (root / "hr" / "staff.csv").write_text(
+        "Name,Role,Start date\nLena Ortiz,Field technician,2018-04-23\nOmar Diallo,Surveyor,2021-09-01\n", encoding="utf-8")
+    (root / "meetings" / "2026-01-12_staff_meeting.md").write_text(
+        "# Staff meeting, 12 January 2026\n\n- Chair: Omar Diallo\n", encoding="utf-8")
+    store = tmp_path / "store.sqlite"
+    nightly.run(root, store, lambda *_: None)
+    i = FirmIndex(store)
+    yield i
+    i.close()
+
+
+def test_a_question_looking_ahead_is_not_answered_with_a_past_date(staff):
+    r = answer(staff, "When does our new field technician start?")
+    assert "2018-04-23" not in r["reply"]
+
+
+def test_a_plain_question_still_takes_the_cells_date(staff):
+    r = answer(staff, "When did Lena Ortiz start?")
+    assert r["kind"] == "answer" and "2018-04-23" in r["reply"]
+
+
+def test_the_time_check_itself():
+    from cubbyllm.worlds.firm import guard
+    idx = type("I", (), {"db": type("D", (), {"execute": staticmethod(
+        lambda *a: [("meetings/2026-01-12_staff_meeting.md",)])})()})()
+    assert not guard.time_agrees(idx, "When does the new hire start?", "2018-04-23")
+    assert guard.time_agrees(idx, "When does the new hire start?", "2026-02-02")
+    assert not guard.time_agrees(idx, "When did the former office lease end?", "2027-01-01")
+    assert guard.time_agrees(idx, "What is the start date of Lena Ortiz?", "2018-04-23")
