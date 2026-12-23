@@ -507,4 +507,21 @@ by-value count (24 of 36) beside. The scorer was right: the reply dropped the ce
     glossary of the French words for the firm's own headers (cost, status, account, title, assigned, start), built
     from general French and the files' headers, never from a round's rows, would be the next lever. To be measured on
     the development sets, then a fresh round.
+- **The 17 "nothing scored" rows, one level further** (`validation/logs/diag_0139_r3b_2026-12-23.json`; at the key's own place):
+
+  | what failed | EN | FR |
+  |---|---|---|
+  | a content word in the files, but not in the key's row, its headers or its path | 11 | 2 |
+  | the value's type or a filter (a header fitted) | 2 | 0 |
+  | no header fitting what is asked | 1 | 0 |
+  | a line retrieved, then scored out | 1 | 0 |
+
+  - The 13 missing words are mostly how a person frames the question, not what a table holds:
+    - a type: "year" (2 rows; since what year, in what year: a date);
+    - a concept a header names otherwise: "stand" (status), "worth" and "cost … a client" (fee), "daily" (per day),
+      "stop" (a reason, an end), "sent … to" (the client), "certificate" (a "First aid" header);
+    - filler: "recorded", "job", "work";
+    - French: "levé topographique", "Vendredi saint".
+  - So the glossary can reach most of these too, if it maps framing words to header concepts and types ("year" as a
+    date, "stand" as status, "worth" as a fee), and not only French to English.
 

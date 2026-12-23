@@ -1,0 +1,292 @@
+{
+ "N": {
+  "rows": 47,
+  "missed": 22,
+  "by_cause": {
+   "cell_tie": 2,
+   "no_cell_no_fact:nothing_scored": 10,
+   "unread_word": 10
+  },
+  "nothing_scored_by": {
+   "en:line:scored_out": 1,
+   "en:cell:word_missing_from_row_and_headers": 5,
+   "en:cell:value_type_or_filter": 2,
+   "en:cell:header_not_matched": 1,
+   "fr:cell:word_missing_from_row_and_headers": 1
+  },
+  "rows_by_cause": {
+   "r3-041": {
+    "cause": "cell_tie",
+    "score": "dont_know",
+    "form": "cell",
+    "lang": "en"
+   },
+   "r3-043": {
+    "cause": "no_cell_no_fact:nothing_scored",
+    "score": "dont_know",
+    "form": "fact",
+    "lang": "en",
+    "deeper": "line:scored_out"
+   },
+   "r3-051": {
+    "cause": "no_cell_no_fact:nothing_scored",
+    "score": "dont_know",
+    "form": "cell",
+    "lang": "en",
+    "deeper": "cell:word_missing_from_row_and_headers"
+   },
+   "r3-053": {
+    "cause": "no_cell_no_fact:nothing_scored",
+    "score": "dont_know",
+    "form": "cell",
+    "lang": "en",
+    "deeper": "cell:word_missing_from_row_and_headers"
+   },
+   "r3-058": {
+    "cause": "no_cell_no_fact:nothing_scored",
+    "score": "dont_know",
+    "form": "cell",
+    "lang": "en",
+    "deeper": "cell:value_type_or_filter"
+   },
+   "r3-059": {
+    "cause": "no_cell_no_fact:nothing_scored",
+    "score": "dont_know",
+    "form": "cell",
+    "lang": "en",
+    "deeper": "cell:header_not_matched"
+   },
+   "r3-060": {
+    "cause": "no_cell_no_fact:nothing_scored",
+    "score": "dont_know",
+    "form": "cell",
+    "lang": "en",
+    "deeper": "cell:word_missing_from_row_and_headers"
+   },
+   "r3-064": {
+    "cause": "no_cell_no_fact:nothing_scored",
+    "score": "dont_know",
+    "form": "cell",
+    "lang": "en",
+    "deeper": "cell:word_missing_from_row_and_headers"
+   },
+   "r3-066": {
+    "cause": "cell_tie",
+    "score": "dont_know",
+    "form": "cell",
+    "lang": "en"
+   },
+   "r3-068": {
+    "cause": "unread_word",
+    "score": "dont_know",
+    "form": "cell",
+    "lang": "en"
+   },
+   "r3-074": {
+    "cause": "no_cell_no_fact:nothing_scored",
+    "score": "dont_know",
+    "form": "cell",
+    "lang": "en",
+    "deeper": "cell:value_type_or_filter"
+   },
+   "r3-075": {
+    "cause": "no_cell_no_fact:nothing_scored",
+    "score": "dont_know",
+    "form": "cell",
+    "lang": "en",
+    "deeper": "cell:word_missing_from_row_and_headers"
+   },
+   "r3-089": {
+    "cause": "unread_word",
+    "score": "dont_know",
+    "form": "cell",
+    "lang": "fr"
+   },
+   "r3-090": {
+    "cause": "no_cell_no_fact:nothing_scored",
+    "score": "dont_know",
+    "form": "cell",
+    "lang": "fr",
+    "deeper": "cell:word_missing_from_row_and_headers"
+   },
+   "r3-091": {
+    "cause": "unread_word",
+    "score": "dont_know",
+    "form": "cell",
+    "lang": "fr"
+   },
+   "r3-092": {
+    "cause": "unread_word",
+    "score": "dont_know",
+    "form": "cell",
+    "lang": "fr"
+   },
+   "r3-094": {
+    "cause": "unread_word",
+    "score": "dont_know",
+    "form": "cell",
+    "lang": "fr"
+   },
+   "r3-095": {
+    "cause": "unread_word",
+    "score": "dont_know",
+    "form": "cell",
+    "lang": "fr"
+   },
+   "r3-097": {
+    "cause": "unread_word",
+    "score": "dont_know",
+    "form": "cell",
+    "lang": "fr"
+   },
+   "r3-098": {
+    "cause": "unread_word",
+    "score": "dont_know",
+    "form": "cell",
+    "lang": "fr"
+   },
+   "r3-099": {
+    "cause": "unread_word",
+    "score": "dont_know",
+    "form": "cell",
+    "lang": "fr"
+   },
+   "r3-100": {
+    "cause": "unread_word",
+    "score": "dont_know",
+    "form": "cell",
+    "lang": "fr"
+   }
+  }
+ },
+ "M": {
+  "rows": 35,
+  "missed": 18,
+  "by_cause": {
+   "unread_word": 9,
+   "no_cell_no_fact:nothing_scored": 7,
+   "cell_tie": 2
+  },
+  "nothing_scored_by": {
+   "en:cell:word_missing_from_row_and_headers": 6,
+   "fr:cell:word_missing_from_row_and_headers": 1
+  },
+  "rows_by_cause": {
+   "r3-165": {
+    "cause": "unread_word",
+    "score": "dont_know",
+    "form": "fact",
+    "lang": "fr"
+   },
+   "r3-169": {
+    "cause": "unread_word",
+    "score": "dont_know",
+    "form": "fact",
+    "lang": "fr"
+   },
+   "r3-170": {
+    "cause": "unread_word",
+    "score": "dont_know",
+    "form": "fact",
+    "lang": "en"
+   },
+   "r3-171": {
+    "cause": "no_cell_no_fact:nothing_scored",
+    "score": "dont_know",
+    "form": "fact",
+    "lang": "en",
+    "deeper": "cell:word_missing_from_row_and_headers"
+   },
+   "r3-172": {
+    "cause": "unread_word",
+    "score": "dont_know",
+    "form": "fact",
+    "lang": "fr"
+   },
+   "r3-173": {
+    "cause": "cell_tie",
+    "score": "dont_know",
+    "form": "fact",
+    "lang": "en"
+   },
+   "r3-176": {
+    "cause": "unread_word",
+    "score": "dont_know",
+    "form": "fact",
+    "lang": "fr"
+   },
+   "r3-178": {
+    "cause": "no_cell_no_fact:nothing_scored",
+    "score": "dont_know",
+    "form": "fact",
+    "lang": "en",
+    "deeper": "cell:word_missing_from_row_and_headers"
+   },
+   "r3-179": {
+    "cause": "unread_word",
+    "score": "dont_know",
+    "form": "fact",
+    "lang": "en"
+   },
+   "r3-180": {
+    "cause": "no_cell_no_fact:nothing_scored",
+    "score": "dont_know",
+    "form": "fact",
+    "lang": "en",
+    "deeper": "cell:word_missing_from_row_and_headers"
+   },
+   "r3-181": {
+    "cause": "no_cell_no_fact:nothing_scored",
+    "score": "dont_know",
+    "form": "cell",
+    "lang": "en",
+    "deeper": "cell:word_missing_from_row_and_headers"
+   },
+   "r3-184": {
+    "cause": "cell_tie",
+    "score": "dont_know",
+    "form": "cell",
+    "lang": "en"
+   },
+   "r3-185": {
+    "cause": "no_cell_no_fact:nothing_scored",
+    "score": "dont_know",
+    "form": "cell",
+    "lang": "en",
+    "deeper": "cell:word_missing_from_row_and_headers"
+   },
+   "r3-186": {
+    "cause": "unread_word",
+    "score": "dont_know",
+    "form": "cell",
+    "lang": "fr"
+   },
+   "r3-187": {
+    "cause": "no_cell_no_fact:nothing_scored",
+    "score": "dont_know",
+    "form": "cell",
+    "lang": "en",
+    "deeper": "cell:word_missing_from_row_and_headers"
+   },
+   "r3-188": {
+    "cause": "unread_word",
+    "score": "dont_know",
+    "form": "cell",
+    "lang": "fr"
+   },
+   "r3-192": {
+    "cause": "unread_word",
+    "score": "dont_know",
+    "form": "cell",
+    "lang": "fr"
+   },
+   "r3-194": {
+    "cause": "no_cell_no_fact:nothing_scored",
+    "score": "dont_know",
+    "form": "cell",
+    "lang": "fr",
+    "deeper": "cell:word_missing_from_row_and_headers"
+   }
+  }
+ }
+}
