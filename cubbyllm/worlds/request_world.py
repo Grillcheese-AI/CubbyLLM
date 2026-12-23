@@ -12,7 +12,10 @@ asks ``at_turn(brain, text, feedback, maths)`` once, before 0135's premise check
   constants) plus what the host's ``brain.law_facts(body)`` returns from the store, each with its source. Then:
   - a law broken: refused, naming the law, the numbers and what would make it hold when that can be computed;
   - every law that applies holds: "it holds under these checks" (a scope, never "safe");
-  - anything else (a value missing, no checker mounted): "I can't check this yet: I need X", never a pass.
+  - a value the asker can give is missing (0145 step 2, ``asks``): "To check this I need X. Can you tell me?";
+  - anything else (a fact or law not held, no checker mounted): "I can't check this yet: I need X", never a pass;
+  - every reply ends with the values as read ("As I read it: boat load 1,500 kg, hook rated 12 kN."), so a misreading
+    shows.
 
 Wired: STANDALONE until ``CubbyBrain._turn`` reads it behind its flag (order 0145).
 """
@@ -28,18 +31,36 @@ _LAW = {"en": {"support": "support (what has mass must be held or lifted)",
                "energy": "energy (nothing gives out more than goes in)",
                "materials": "materials (the load's stress within the material's strength)",
                "units": "units (the quantities' dimensions must agree)",
-               "speed": "speed (nothing with mass at or beyond the speed of light)"},
+               "speed": "speed (nothing with mass at or beyond the speed of light)",
+               "rating": "rating (what a part is rated for must cover what it carries)"},
         "fr": {"support": "le support (ce qui a une masse doit être tenu ou soulevé)",
                "energy": "l'énergie (rien ne rend plus que ce qu'il reçoit)",
                "materials": "les matériaux (la contrainte sous la résistance du matériau)",
                "units": "les unités (les dimensions doivent concorder)",
-               "speed": "la vitesse (rien qui a une masse à la vitesse de la lumière ou au-delà)"}}
+               "speed": "la vitesse (rien qui a une masse à la vitesse de la lumière ou au-delà)",
+               "rating": "la capacité (ce pour quoi une pièce est prévue doit couvrir ce qu'elle porte)"}}
 _LINES = {"en": {"breaks": "I can't make that as asked: it breaks {law}{nums}.{fix}",
                  "holds": "It holds under these checks: {laws}{where}.",
-                 "cant": "I can't check this yet: I need {need}."},
+                 "cant": "I can't check this yet: I need {need}.",
+                 "asks": "To check this I need {need}. Can you tell me?",
+                 "read": " As I read it: {vals}."},
           "fr": {"breaks": "Je ne peux pas le faire ainsi : cela enfreint {law}{nums}.{fix}",
                  "holds": "Cela tient selon ces vérifications : {laws}{where}.",
-                 "cant": "Je ne peux pas encore le vérifier : il me faut {need}."}}
+                 "cant": "Je ne peux pas encore le vérifier : il me faut {need}.",
+                 "asks": "Pour le vérifier, il me faut {need}. Pouvez-vous me le dire ?",
+                 "read": " Tel que je le lis : {vals}."}}
+# 0145 step 2 (Cowork, 15:24: "the reply states the values as read ... so a misreading shows")
+_ROLE_WORD = {"en": {"load": "load", "rating": "rated", "lift": "thrust or lift", "body": "mass",
+                     "diameter": "diameter", "section": "section", "member length": "length", "lift height": "lifted",
+                     "distance": "distance", "duration": "time", "position": "at", "energy in": "given",
+                     "store": "stores", "specific heat": "specific heat", "water amount": "water",
+                     "fuse rating": "rated", "flow rating": "rated", "supply voltage": "supply"},
+              "fr": {"load": "charge", "rating": "prévu pour", "lift": "poussée ou portance", "body": "masse",
+                     "diameter": "diamètre", "section": "section", "member length": "longueur",
+                     "lift height": "hauteur", "distance": "distance", "duration": "durée", "position": "à",
+                     "energy in": "reçoit", "store": "stocke", "specific heat": "chaleur massique",
+                     "water amount": "eau", "fuse rating": "prévu pour", "flow rating": "prévu pour",
+                     "supply voltage": "alimentation"}}
 
 
 def _nums(v) -> str:
@@ -49,6 +70,14 @@ def _nums(v) -> str:
         return f" ({n['m_kg']:g} kg weighs {n['W_N']:.1f} N{held})"
     if v.law == "energy" and "out" in n:
         return f" ({n['out']:g} out for {n['in']:g} in)"
+    if v.law == "energy" and "needed_J" in n:
+        return f" ({n['needed_J']:.4g} J needed, {n['given_J']:.4g} J given)"
+    if v.law == "energy" and "claim" in n:
+        return f" ({n['claim']})"
+    if v.law == "rating" and "rated_A" in n:
+        return f" ({n['current_A']:g} A drawn on a fuse rated {n['rated_A']:g} A)"
+    if v.law == "rating" and "rated" in n:
+        return f" ({n['asked']:.3g} asked of a rating of {n['rated']:.3g})"
     if v.law == "materials" and "stress_Pa" in n:
         grade = f", taken as {n['grade']}" if n.get("grade") else ""
         return f" ({n['stress_Pa']:.3g} Pa on {n['material']}{grade}, whose strength is {n['strength_Pa']:.3g} Pa)"
@@ -57,6 +86,19 @@ def _nums(v) -> str:
     if v.law == "units" and "given" in n:
         return f" (a {n['said']} given as {n['given']})"
     return ""
+
+
+def _values(read, lang: str) -> str:
+    """"load 1,200 kg, hook rated 10 kN": each value as read, with what it is said of."""
+    out = []
+    for x in read or []:
+        role = x.get("role", "")
+        word = _ROLE_WORD[lang].get(role, role.split(" ")[0])
+        each = (f"{x['count']} × " if x.get("count", 1) > 1 else "") + x["text"] + (
+            (" each" if lang == "en" else " chacun") if x.get("count", 1) > 1 else "")
+        owner = x.get("owner") or ""
+        out.append(" ".join(w for w in (owner if owner not in ("", word) else "", word, each) if w))
+    return ", ".join(out)
 
 
 def _taken(laws, lang: str) -> str:
@@ -78,6 +120,11 @@ def line(result: dict, lang: str) -> str:
     """The reply for one checked make request."""
     lang = "fr" if lang == "fr" else "en"
     L, law = _LINES[lang], _LAW[lang]
+    vals = _values(result.get("read"), lang)
+    return _said(result, lang, L, law) + (L["read"].format(vals=vals) if vals else "")
+
+
+def _said(result: dict, lang: str, L: dict, law: dict) -> str:
     if result["verdict"] == "breaks":
         v = next(x for x in result["laws"] if x.status == "breaks")
         fix = f" To hold, {v.fix}." if v.fix and lang == "en" else (f" Pour tenir : {v.fix}." if v.fix else "")
@@ -86,7 +133,8 @@ def line(result: dict, lang: str) -> str:
         held = [law[x.law].split(" (")[0] for x in result["laws"] if x.status == "holds"]
         where = "" if result.get("body", "Earth") == "Earth" else f" ({result['body']})"
         return L["holds"].format(laws=", ".join(held), where=where) + _taken(result["laws"], lang)
-    return L["cant"].format(need=", ".join(result.get("need") or ["a quantity a law can check"]))
+    key = "asks" if result["verdict"] == "asks" else "cant"
+    return L[key].format(need=", ".join(result.get("need") or ["a quantity a law can check"]))
 
 
 def check(brain, text: str, body: str) -> dict:
@@ -118,8 +166,11 @@ def turn(brain, text: str, feedback=None) -> tuple[str, dict | None]:
     rec = brain.chat.mediate(text, [said, dont_know], rejected=[], feedback=feedback)
     rec.update({"kind": "make", "laws": {"verdict": res["verdict"], "body": res.get("body"),
                                          "need": res.get("need"), "cues": list(k.cues),
+                                         "read": res.get("read") or [], "unread": res.get("unread") or [],
                                          "each": [{"law": v.law, "status": v.status, "numbers": v.numbers,
                                                    "axiom": v.axiom, "need": v.need, "fix": v.fix,
-                                                   "sources": list(v.sources)} for v in res["laws"]]},
+                                                   "sources": list(v.sources),
+                                                   "relations": list(getattr(v, "relations", ()) or ())}
+                                                  for v in res["laws"]]},
                 "task": {"speak_ok": True, "vm_answer": said, "verdict": res["verdict"]}})
     return "make", rec

@@ -1,0 +1,62 @@
+"""Order 0145, step 2: a build is make whatever its verb; the reply asks for a missing value by name and states the
+values as read. Sentences of this file's own; the checker's results are written here (MoWM's in use)."""
+from __future__ import annotations
+
+from types import SimpleNamespace as NS
+
+from cubbyllm.worlds import request_world as RW
+from cubbyllm.worlds.request_kind import kind_of
+
+READ = [{"role": "load", "owner": "boat", "text": "1,500 kg", "count": 1},
+        {"role": "rating", "owner": "hook", "text": "12 kN", "count": 1}]
+
+
+def _res(verdict, law="support", numbers=None, need=None, fix=None, read=READ):
+    v = NS(law=law, status=verdict, numbers=numbers or {}, axiom=None, need=need, fix=fix, sources=(), relations=())
+    return {"verdict": verdict, "laws": [v], "body": "Earth", "need": [need] if need else [], "read": read}
+
+
+def test_a_build_is_make_whatever_its_verb():
+    assert kind_of("Get a parcel to Lyon, 460 km, in 3 hours.").kind == "make"
+    assert kind_of("Run my fridge from a 12 V, 80 Ah battery for 2 days.").kind == "make"
+    assert kind_of("Will a 3 kN strap hold a 250 kg crate?").kind == "make"
+    assert kind_of("Fais tourner une pompe avec un moteur.").kind == "make"
+
+
+def test_not_a_build_stays_ask_or_imagine():
+    assert kind_of("How many hours are in 3 days?").kind == "ask"
+    assert kind_of("Wait 10 minutes, please.").kind == "ask"
+    assert kind_of("What is 5 kg in pounds?").kind == "ask"
+    assert kind_of("Draw a train going 400,000 km/s.").kind == "imagine"
+
+
+def test_the_values_as_read_close_every_reply_in_both_languages():
+    en = RW.line(_res("breaks", numbers={"m_kg": 1500.0, "W_N": 14710.0, "holds_N": 12000.0}, fix="more"), "en")
+    assert en.endswith("As I read it: boat load 1,500 kg, hook rated 12 kN.")
+    fr = RW.line(_res("holds"), "fr")
+    assert "Tel que je le lis : boat charge 1,500 kg, hook prévu pour 12 kN." in fr
+
+
+def test_each_is_said_with_its_count():
+    r = _res("holds", read=[{"role": "rating", "owner": "brackets", "text": "150 N", "count": 4}])
+    assert "brackets rated 4 × 150 N each" in RW.line(r, "en")
+
+
+def test_a_missing_value_is_asked_for_by_name():
+    r = _res("asks", law="materials", need="the wire's diameter or cross-section",
+             read=[{"role": "load", "owner": "piano", "text": "300 kg", "count": 1}])
+    s = RW.line(r, "en")
+    assert s.startswith("To check this I need the wire's diameter or cross-section. Can you tell me?")
+    assert "Pour le vérifier, il me faut" in RW.line(r, "fr")
+
+
+def test_a_fact_not_held_is_still_cant_check():
+    s = RW.line(_res("cant_check", law="materials", need="the strength of copper"), "en")
+    assert s.startswith("I can't check this yet: I need the strength of copper.")
+
+
+def test_the_rating_law_and_energy_numbers_are_said():
+    r = _res("breaks", law="rating", numbers={"current_A": 12.5, "rated_A": 5.0}, fix="a fuse of at least 12.5 A")
+    assert "rating (what a part is rated for" in RW.line(r, "en") and "12.5 A drawn" in RW.line(r, "en")
+    e = _res("breaks", law="energy", numbers={"needed_J": 4903.0, "given_J": 3000.0, "dim": "energy"}, fix="more")
+    assert "4903 J needed, 3000 J given" in RW.line(e, "en")

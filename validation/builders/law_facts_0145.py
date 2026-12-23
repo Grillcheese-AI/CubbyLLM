@@ -59,6 +59,9 @@ def facts() -> dict:
         "density:helium": [rho(HE), f"{law}; He {HE} ({AW}); P0, T0, R* from {USSA}, Table 2, p. 2"],
         "density:hydrogen": [rho(2 * H_HIGH), f"{law}; H2 2 x {H_HIGH}, the upper end of H's {AW}; "
                                                 f"P0, T0, R* from {USSA}, Table 2, p. 2"],
+        # 0145 step 2: a heated amount of water given by volume; the table's value at 20 °C, read off the page
+        "density:water": [998.2, "OpenStax, University Physics Volume 1 (2016), Table 14.2 Densities of Water, "
+                                 "p. 658: water (20 °C), 9.982 x 10^2 kg/m^3"],
     }
 
 

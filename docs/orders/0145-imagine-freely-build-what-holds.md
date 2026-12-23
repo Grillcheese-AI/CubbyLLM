@@ -1,5 +1,5 @@
 # 0145 — Imagine freely, build only what holds: the request's world and the reality world's laws
-status: in progress (Code C, 2026-12-23, 15:20: the one read killed it (Cowork, 15:17: not accepted); step 2 on the spent set as a development set: the misses sorted by cause, then the number reading, the request kind and asking by name)
+status: in progress (Code C, 2026-12-23, 17:00: step 2 built (roles, cited relations, the guard, asks, values as read); on the spent set 0 passed, 43 of 50 caught, 3 of 50 holding refused; waiting on Cowork's fresh set)
 written: 2026-12-22 by Cowork · approved: 2026-12-22 by Nick ("yes") · hypothesis: none yet (MoWM's possibility worlds)
 
 ## Why
@@ -64,6 +64,98 @@ respect a specific law on earth as an example (gravity)".
 
 ## Report
 <!-- Claude Code fills this in, then sets status: review -->
+**Step 2, built: roles read, cited relations, the guard on "holds", asks, and the values said as read (Code C,
+2026-12-23; Cowork, 15:17 and 15:24). On the spent set (the development set; not a read):**
+
+| | the one read | after step 2 |
+|---|---|---|
+| law-breaking builds passed | 5 | 0 |
+| caught | 7 of 50 | 43 of 50 |
+| holding builds refused | 41 of 50 | 3 of 50 |
+| holding builds refused on a law | 3 | 0 |
+| imagine refused | 0 of 50 | 0 of 50 |
+
+Log: `validation/logs/0145_step2_dev_2026-12-23.json` (ids, verdicts, outcomes before and after, and by cause; no
+request text). Script: `validation/dev_0145_step2.py`, through the turn's own path.
+
+- **By cause** (the part-1 diagnosis; a miss can have several causes):
+
+  | cause | misses | fixed |
+  |---|---|---|
+  | role | 44 | 36 |
+  | number | 31 | 27 |
+  | law_gap | 29 | 28 |
+  | not_make | 5 | 5 |
+
+  What is left (11):
+  - no held value: copper, glass, and Douglas-fir in compression. The store holds wood in bending only, from
+    FPL GTR-282's bending table; compression parallel to grain would need a second extraction from the same
+    handbook;
+  - a sewing thread with no diameter: asks for it;
+  - "une batterie de 12 kg": asks what it holds, since a battery's mass is not a unit error.
+  - Each of the 11 is `asks` or `cant_check`, never a pass.
+- **The relations, cited** (MoWM `mowm/laws/relations.py`): OpenStax, *University Physics* (2016), volumes 1 to 3
+  (CC BY-NC-SA 4.0; fetched for this, 198 MB off the repo, cited, nothing copied). Each relation was read off its
+  printed page:
+  - w = mg: Eq. 5.9, p. 212;
+  - U = mgy: Eq. 8.5, p. 344;
+  - K = ½mv²: Eq. 7.6, p. 320;
+  - W = PΔt: Eq. 7.10 and the text after Eq. 7.11, p. 328;
+  - Q = mcΔT: vol. 2, Eq. 1.5, p. 18;
+  - P = IV: vol. 2, Eq. 9.12, p. 386;
+  - ΔE = Q − W: vol. 2, Eq. 3.7, p. 110;
+  - e = W/Q_h: vol. 2, Eq. 4.2, p. 139;
+  - ΣF = 0: Eq. 12.2, p. 554;
+  - stress = F⊥/A: Eq. 12.34, p. 577;
+  - average speed = distance / time: Eq. 3.5, p. 105;
+  - "no object with mass can attain the speed of light": vol. 3, §5.9, p. 213.
+  - Bending (M/Z) is not in that text: it stays on the earlier source.
+  - Each verdict lists the relations it used (`relations`).
+- **One new fact:** `density:water`, 998.2 kg/m³, from OpenStax vol. 1, Table 14.2, p. 658 (water at 20 °C), in
+  `law_facts_0145.py`. The facts were rebuilt; that key is the only difference.
+- **Roles** (MoWM `roles.py`): what each number is said to be, in English and French, read from three things
+  together: its unit's dimension, its own clause, and what it is said of.
+  - Mass: a load, a rating, a body in motion.
+  - Force: thrust or lift, a rating, "N each" with its count, a load.
+  - Length: a diameter, a section, a length, a lift height, a distance, a position.
+  - Others: a duration; power with its owner; energy given or stored, and specific heat; supply voltage; a
+    fuse's rating; a flow and its rating.
+  - A cue that fits no dimension gives no role.
+- **The laws on roles** (MoWM `reckon.py`, `reckon_energy.py`):
+  - support sums the loads against the holder (the lowest rating × count, or the lifts);
+  - materials takes F over π d²/4 or b·h, tension or compression;
+  - energy reads what feeds what:
+    - a loop, or an output with nothing going in, breaks unless something feeds from outside;
+    - lifting is checked as mgh;
+    - heating as mcΔT against PΔt;
+    - storing as V·Ah against PΔt;
+    - charging as PΔt against the stored energy;
+  - speed is distance over time, against c;
+  - a new **rating** law: a pump's flow, and a fuse's current (P/V).
+  - "A cue never decides": "forever" or "no fuel" breaks only beside a device read as giving out (tested both
+    ways).
+- **The guard:** "holds" only when every number has a known unit and a role a law that held used.
+  - Otherwise **asks**: a value the asker can give, named ("the wire's diameter", "what 7 stands for").
+  - Or **cant_check**: a fact or law not held (a strength; a post's buckling at its stated length).
+  - One exception, for you to rule on: a **position** ("3 m above the street") is read and said in the reply, and
+    is not asked for, because no law here uses where a thing hangs. Without it, every "hang X m above"
+    request asks.
+- **Request kind:** a build is make whatever its verb, when it carries a physical quantity:
+  - the quantity reading now covers time, light-years, volts, amp-hours, km/s, L/min and a scale word ("54.6
+    million km");
+  - English gains the machine nouns French already had (motor, pump, winch, crane, drone, probe…);
+  - it stays ask when it opens as a question ("what", "how many") or its only quantity is a time;
+  - on the set: 100 of 100 builds taken as make (95 before).
+- **The reply** (`request_world.line`): "asks" is its own line ("To check this I need X. Can you tell me?").
+  Every reply ends with the values as read ("As I read it: car load 1,200 kg, hook rated 10 kN."). The turn's
+  record keeps `read`, `unread` and each law's relations.
+  - Not fixed: in French, the fix and the needs come from MoWM in English, as before.
+- **Commits:** MoWM `653b8af` on `code-c-0145` (pushed; its suite 822 passed); CubbyLLM this commit (suite 3327
+  passed, 90 skipped). Tests on sentences of their own: MoWM `tests/test_law_roles.py` (15), CubbyLLM
+  `tests/worlds/test_request_step2_0145.py` (7).
+- **Ready for your fresh set**, each make request marked complete or incomplete. An incomplete one should get
+  `asks`.
+
 **Step 2, part 1: the misses sorted by cause (Code C, 2026-12-23; Cowork, 15:17; `validation/logs/0145_step2_diagnosis_2026-12-23.json`, from `validation/diag_0145_step2.py`).**
 - **The read stands as killed;** this order is back to in progress. The misses are the reader's, not the set's:
   the requests state their values (1 of 84 lacks one), and the reader doesn't take them (Cowork, 15:24, in place

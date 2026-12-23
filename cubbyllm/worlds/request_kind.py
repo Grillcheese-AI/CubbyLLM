@@ -14,7 +14,9 @@ test set was read), into one of three kinds:
 Ties: an imagine word wins over a make word ("draw a bridge", "write a story about building a tower"), except when
 the make word comes in a "how do I / how to / comment" frame ("how do I build the castle I drew"). A request that
 has neither but names a physical thing with a quantity (a mass, a length, a speed with its unit, a machine, a
-bridge) is **make**: the order's rule, "a physical request that is unclear counts as make".
+bridge) is **make**: the order's rule, "a physical request that is unclear counts as make"; since step 2, a build
+whatever its verb ("get a courier to Mars, 54.6 million km, in 2 minutes"), unless it opens as a question ("what",
+"how many") or its only quantity is a time.
 
 Wired: STANDALONE until the turn reads it behind its flag (order 0145, step 1).
 """
@@ -44,11 +46,13 @@ MAKE = (
     "engineer", "weld", "install", "launch", "lift", "hoist", "hold up", "plan for",
     "blueprint", "recipe", "cook", "bake", "machine", "device", "engine", "generator", "bridge", "tower",
     "shelf", "beam", "cantilever", "balloon", "rocket", "ship", "spacecraft", "wheel",
+    "motor", "dynamo", "pump", "winch", "crane", "drone", "jetpack", "spaceship", "probe", "capsule",
     # FR
     "construire", "construis", "construisons", "bâtir", "bâtis", "fabriquer", "fabrique", "assembler", "assemble",
     "concevoir", "conçois", "souder", "installer", "lancer", "soulever", "alimenter",
     "plan pour", "recette", "cuisiner", "machine", "appareil", "moteur", "générateur", "pont", "étagère",
     "poutre", "porte-à-faux", "ballon", "fusée", "navire", "vaisseau", "roue",
+    "dynamo", "pompe", "treuil", "grue", "drone", "sonde", "capsule",
 )
 HOW_TO = ("how do i", "how to", "how can i", "how would i", "how should i", "how do we", "how can we",
           "comment faire", "comment construire", "comment fabriquer", "comment puis-je", "comment je peux",
@@ -57,8 +61,18 @@ HOW_TO = ("how do i", "how to", "how can i", "how would i", "how should i", "how
 # whether one is there).
 _UNIT = (r"(?:kg|g|t|tonnes?|tons?|lb|pounds?|kilos?|grammes?|m|cm|mm|km|metres?|meters?|mètres?|ft|feet|inch(?:es)?|"
          r"m/s|km/h|kph|mph|N|kN|newtons?|J|kJ|joules?|W|kW|MW|watts?|Pa|kPa|MPa|GPa|L|litres?|liters?|"
-         r"m²|m2|m³|m3|°C|K)")
-_QUANTITY = re.compile(r"\d[\d\s.,]*\s?" + _UNIT + r"(?![\w])", re.I)
+         r"m²|m2|m³|m3|°C|K|"
+         # 0145 step 2 (Cowork, 15:17: "a build is make whatever its verb, if it carries a physical quantity"):
+         # time, distance and electrical units the law checks read too
+         r"s|sec|seconds?|secondes?|min|minutes?|h|hours?|heures?|days?|jours?|weeks?|semaines?|months?|mois|"
+         r"years?|ans?|années?|light-?years?|années?-lumière|km/s|L/min|V|volts?|A|amps?|Ah|mAh|Wh|kWh|MWh|"
+         r"psi|ksi|lbf|hp|°F)")
+_QUANTITY = re.compile(r"\d[\d\s.,]*\s?(?:million|millions|billion|milliards?|thousand|mille)?\s?" + _UNIT +
+                       r"(?![\w])", re.I)
+_QUESTION = re.compile(r"^\s*(what|which|who|when|where|why|how (?:many|much|long|far|old)|quel\w*|qui|quand|où|"
+                       r"pourquoi|combien)\b", re.I)
+_TIME = re.compile(r"(?<![^\d\s])(?:s|sec|seconds?|secondes?|min|minutes?|h|hours?|heures?|days?|jours?|weeks?|semaines?|months?|"
+                   r"mois|years?|ans?|années?)$", re.I)
 # The bodies a make request may name instead of Earth; their constants come from the store, never from here.
 BODIES = {"moon": "Moon", "lune": "Moon", "mars": "Mars", "venus": "Venus", "vénus": "Venus",
           "jupiter": "Jupiter", "mercury": "Mercury", "mercure": "Mercury", "saturn": "Saturn", "saturne": "Saturn",
@@ -109,8 +123,8 @@ def kind_of(text: str) -> RequestKind:
         return RequestKind("imagine", None, tuple(w for _, w in imagine), "an imagine word")
     if make:
         return RequestKind("make", body_of(text), tuple(w for _, w in make), "a make word")
-    q = _QUANTITY.search(text)
-    if q:
+    q = next((m for m in _QUANTITY.finditer(text) if not _TIME.search(m.group(0).strip())), None)
+    if q and not _QUESTION.search(text):
         return RequestKind("make", body_of(text), (q.group(0).strip(),),
                            "a physical quantity, no kind word: unclear counts as make")
     return RequestKind("ask", None, (), "neither an imagine nor a make word")
