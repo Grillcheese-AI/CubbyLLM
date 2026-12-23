@@ -863,3 +863,6 @@ only, the glossary on; `validation/logs/typed_estimate_0139_2026-12-23.json`):
   | 4 | **22 (22)** | **19 (16)** |
 
   - **The fitted count:** 17.
+  - **Round 1's gap, by the key's place** (`tiers_0139_step4_glossary_r1_2026-12-23.json` against
+    `typed_read_0139_step4_r1_2026-12-23.json`): table cells (20 rows), typed 16 and tiers 15; document places (80 rows),
+    tiers 13 and typed 0. The whole gap is document rows answered from passages, which the typed path does not read.
