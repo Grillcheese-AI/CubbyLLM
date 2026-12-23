@@ -821,3 +821,27 @@ only, the glossary on; `validation/logs/typed_estimate_0139_2026-12-23.json`):
   - **Why M stays low:** every missed disagree row (17, 16 and 19) is a rate-card question that names its service in
     other words: "a boundary survey of an urban lot" for "Boundary survey, urban lot", "stake out a house foundation",
     and French throughout. The binder finds no thing, so the rule never gets a chance.
+- **Fitted rule 15, a row named by its words** (Cowork, 16:26; `591a97c`, `45bc113`;
+  `validation/logs/typed_read_0139_rule15_r{1,2,2_corrected,3,4}_2026-12-23.json`):
+  - **The rule:** every content word (through the glossary) and every number of the row's name are in the question;
+    the longest fully named name wins; no word or number is left over.
+  - **Added with it:**
+    - a key inside a longer named key is no mention ("Surveyor" in "Senior surveyor");
+    - the question's unit agrees with the row's, or it refuses ("daily" against "per hour").
+  - **Tests:** near misses refuse: a qualifier the table lacks (junior), another number (5 ha), a second site, a
+    service not listed, another unit.
+  - **The first read lost 10 answer rows to two-column ties** ("vehicle" against Plate). The table's own words now
+    name a column only when no other word does (`45bc113`). The read below is after that fix.
+  - **Rows bound by their words** (`typed_read_0139_rule15_rows_2026-12-23.json`, row by row): 6, 5, 8 and 3 on rounds 1 to
+    4. All are disagree rows except one absent row, and each scored right or "I don't know": **0 wrong binds.**
+  - **The cross-file rule fired** 10, 10, 12 and 7 times, every time on a key disagreement.
+
+  | round | N typed (bar) | M typed (bar: today's tiers) | absent | wrong |
+  |---|---|---|---|---|
+  | 1 | 16 (28) | — | 60 | 0 |
+  | 2, corrected key | **28 (27)** | 26 (27) | 60 | 0 |
+  | 2, original key | 28 | 18 | 60 | 8, the rate-card key gap |
+  | 3 | 29 (34) | **22 (21)** | 60 | 0 |
+  | 4 | **22 (22)** | **15 (14)** | 60 | 0 |
+
+  - **The fitted count:** 15.
