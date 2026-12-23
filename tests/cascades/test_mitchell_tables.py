@@ -9,9 +9,12 @@ import mitchell_tables as M  # noqa: E402
 
 
 def _page():
-    return [(100, 700, "Ireland"), (100, 690, "D"), (200, 690, "M"),
-            (40, 670, "1864"), (100, 670, "16.8"), (200, 670, "9.7"),
-            (40, 659, "1865"), (100, 659, "16.9"), (200, 659, "11.0"), (200, 660, "12.0")]
+    words = [(100, 700, "Ireland"), (100, 690, "D"), (200, 690, "M"),
+             (40, 670, "1864"), (100, 670, "16.8"), (200, 670, "9.7"),
+             (40, 659, "1865"), (100, 659, "16.9"), (200, 659, "11.0"), (200, 660, "12.0")]
+    for i, yr in enumerate(range(1866, 1870)):     # enough rows to make a year column
+        words += [(40, 648 - 11 * i, str(yr)), (100, 648 - 11 * i, "17.0"), (200, 648 - 11 * i, "10.0")]
+    return words
 
 
 def test_cells_land_on_their_year_and_column():
@@ -28,5 +31,31 @@ def test_two_numbers_in_one_cell_are_dropped():
 
 
 def test_value_rejects_ocr_noise():
-    assert M.value("40.716") == 40.716 and M.value("1,234") == 1234.0
+    assert M.value("40.7") == 40.7 and M.value("1,234") == 1234.0 and M.value("12,345.6") == 12345.6
     assert M.value("1.2.3") is None and M.value("~~9") is None
+    assert M.value("40.7,,") is None and M.value("32.54,") is None
+
+
+def test_a_mid_page_year_column_takes_the_numbers_on_its_right():
+    words = []
+    for i, (a, b) in enumerate(zip(range(1770, 1776), range(1820, 1826))):
+        y = 600 - 11 * i
+        words += [(40, y, str(a)), (100, y, "10"), (300, y, str(b)), (360, y, "20")]
+    cells, _ = M.grid(words)
+    years = {(c["value"], c["year"]) for c in cells}
+    assert (10.0, 1770) in years and (20.0, 1820) in years and (20.0, 1770) not in years
+
+
+def test_a_lost_decimal_point_is_dropped():
+    words = []
+    for i, yr in enumerate(range(1900, 1907)):
+        words += [(40, 600 - 11 * i, str(yr)), (100, 600 - 11 * i, "97" if yr == 1903 else "9.5")]
+    cells, n = M.grid(words)
+    assert 1903 not in {c["year"] for c in cells} and n["decimal_lost"] == 1
+
+
+def test_a_year_inside_a_footnote_gives_no_row():
+    words = [(40, 600 - 11 * i, str(1900 + i)) for i in range(6)] + [(100, 600 - 11 * i, "5.0") for i in range(6)]
+    words += [(90, 520, "1792"), (150, 520, "1934")]
+    cells, _ = M.grid(words)
+    assert 1934.0 not in {c["value"] for c in cells} and 1792 not in {c["year"] for c in cells}

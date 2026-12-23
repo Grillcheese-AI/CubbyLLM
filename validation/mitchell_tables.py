@@ -5,8 +5,8 @@ Europe 1750-1988) from the PDF's own text layer, by position. No model reads a p
 
 The scan's OCR text carries each word's position. A page is read as a grid:
 
-- **Year rows:** a 4-digit year from 1700 to 1999 at the left or right edge of the page. Several rows on one line
-  (a span such as "1850-59") are not taken.
+- **Year rows:** a 4-digit year from 1700 to 1999 in a column of at least ``MIN_YEARS`` years, anywhere on the page
+  (a table split in halves has one mid-page). A span such as "1850-59" and a year inside a footnote are not taken.
 - **Columns:** the x positions of the numbers, clustered (``COL_TOL``). A column's header is the text above the
   first year row that lies within its x range: country names and the sub-heads (D, M, wheat...).
 - **A cell:** a number is assigned to the nearest year row within ``ROW_TOL`` and to its column. Two numbers in one
@@ -29,6 +29,7 @@ TABLES = {"A6": (90, 115), "C2": (255, 311), "C10": (390, 398), "H1": (839, 845)
 OFFSET = 18
 ROW_TOL = 6.0
 COL_TOL = 14.0
+MIN_YEARS = 5
 YEAR = re.compile(r"^1[789]\d\d$")
 NUM = re.compile(r"^[\d.,]+$")
 
@@ -45,27 +46,43 @@ def items(page) -> list[tuple[float, float, str]]:
 
 
 def value(text: str) -> float | None:
-    t = text.replace(",", "")
-    if t.count(".") > 1 or not re.fullmatch(r"\d+(\.\d+)?", t):
+    """A plain number, with thousands commas allowed; a footnote mark or stray punctuation gives None."""
+    if not re.fullmatch(r"(\d{1,3}(,\d{3})+|\d+)(\.\d+)?", text):
         return None
-    return float(t)
+    return float(text.replace(",", ""))
 
 
 def grid(words: list[tuple[float, float, str]], width: float = 600.0) -> tuple[list[dict], collections.Counter]:
-    """The cells of one page, with counts of what was kept and dropped."""
+    """The cells of one page, with counts of what was kept and dropped.
+
+    Year columns are found anywhere on the page (a table split in two halves has one mid-page): at least
+    ``MIN_YEARS`` years at one x. A number belongs to the nearest year column on its left. A year printed inside a
+    line of text (a footnote) is not in a column, so its line gives no row. ``width`` is kept for the callers.
+    """
     n = collections.Counter()
-    years = [(x, y, int(t)) for x, y, t in words if YEAR.match(t) and (x < 80 or x > width - 80)]
-    rows = {}
-    for x, y, yr in years:
-        if any(abs(y - y2) < ROW_TOL / 2 and yr2 != yr for y2, yr2 in rows.items()):
-            n["row_clash"] += 1
+    ytok = sorted(((x, y, int(t)) for x, y, t in words if YEAR.match(t)), key=lambda w: w[0])
+    groups = []
+    for w in ytok:
+        if groups and w[0] - groups[-1][-1][0] <= COL_TOL:
+            groups[-1].append(w)
+        else:
+            groups.append([w])
+    ycols = []
+    for g in groups:
+        if len(g) < MIN_YEARS:
             continue
-        rows[y] = yr
-    if not rows:
+        rows = {}
+        for x, y, yr in g:
+            if any(abs(y - y2) < ROW_TOL / 2 and yr2 != yr for y2, yr2 in rows.items()):
+                n["row_clash"] += 1
+                continue
+            rows[y] = yr
+        ycols.append((sum(w[0] for w in g) / len(g), rows))
+    if not ycols:
         return [], n
-    top = max(rows)
-    nums = [(x, y, t) for x, y, t in words if NUM.match(t) and not (YEAR.match(t) and (x < 80 or x > width - 80))
-            and y <= top + ROW_TOL]
+    used = {(x, y) for x0, rows in ycols for x, y, _ in ytok if abs(x - x0) <= COL_TOL and y in rows}
+    top = max(max(rows) for _, rows in ycols)
+    nums = [(x, y, t) for x, y, t in words if NUM.match(t) and (x, y) not in used and y <= top + ROW_TOL]
     xs = sorted(x for x, _, _ in nums)
     cols = []
     for x in xs:
@@ -78,22 +95,35 @@ def grid(words: list[tuple[float, float, str]], width: float = 600.0) -> tuple[l
             for lo, hi in spans]
     cells = collections.defaultdict(list)
     for x, y, t in nums:
+        left = [yc for yc in ycols if yc[0] < x]
+        if not left:
+            n["no_row"] += 1
+            continue
+        rows = max(left, key=lambda yc: yc[0])[1]
         ry = min(rows, key=lambda r: abs(r - y))
         if abs(ry - y) > ROW_TOL:
             n["no_row"] += 1
             continue
         ci = next(i for i, (lo, hi) in enumerate(spans) if lo <= x <= hi)
-        cells[(ci, rows[ry])].append(t)
+        cells[(ci, rows[ry])].append((t, x, ry))
+    dec = collections.defaultdict(list)
+    for (ci, _), ts in cells.items():
+        if len(ts) == 1:
+            dec[ci].append("." in ts[0][0])
     out = []
     for (ci, yr), ts in cells.items():
         if len(ts) > 1:
             n["conflict"] += len(ts)
             continue
-        v = value(ts[0])
+        raw, x, ry = ts[0]
+        v = value(raw)
         if v is None:
             n["not_a_number"] += 1
             continue
-        out.append({"col": ci, "head": head[ci], "year": yr, "value": v, "raw": ts[0]})
+        if "." not in raw and len(dec[ci]) >= 5 and sum(dec[ci]) >= 0.8 * len(dec[ci]):
+            n["decimal_lost"] += 1   # a column of decimals, and this one has none: "9.7" read as "97"
+            continue
+        out.append({"col": ci, "head": head[ci], "year": yr, "value": v, "raw": raw, "x": x, "y": ry})
         n["kept"] += 1
     return out, n
 

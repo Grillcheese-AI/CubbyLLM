@@ -716,6 +716,32 @@ The count never changes whether a link acts: the record decides that.
 
 ## Report
 <!-- the taker fills this in, one block a step, then sets status: review -->
+**Step 1i: Mitchell's tables read twice and hand-checked (Code C, 2026-12-23; nothing read into 1i yet).**
+Tesseract and Poppler are installed (Nick's yes). Poppler stands in for jbig2dec, which winget does not carry.
+- **The second reading:** `validation/mitchell_ocr.py` renders each page at 300 dpi and reads it with Tesseract,
+  then compares it with the PDF's own OCR layer.
+  - A page is found by its own table code and printed page number. The book-to-PDF offset varies (18 at page
+    96, 17 at page 259), so a fixed offset read the wrong page.
+  - A cell is flagged `agree` when both readings give the same value in the same year and column.
+  - The harvest tables' unit changes (hectolitres, then metric tons) start a new segment, so a baseline never
+    spans two units.
+- **The hand check:** `validation/mitchell_check.py` crops each sampled cell's printed row, with the cell boxed, and
+  I read every crop by eye.
+  - **Sample 1 (seed 0), 80 cells:** all 40 agreeing values were right, but 2 had the wrong year. All 3 errors
+    among the 40 cells only Tesseract read were real errors too. The causes:
+    - the price table's mid-page year column, which gave prices printed beside 1825 the year 1777;
+    - a footnote's year read as a data row;
+    - a lost decimal point.
+    - All three are fixed, each with its own test.
+  - **Sample 2 (seed 1), 80 fresh cells, after the fixes:**
+    - **cells where both readings agree: 40 of 40 right** (95% upper bound on the error rate about 7.5%);
+    - **cells only Tesseract read: 35 of 40 right.** The 5 failures: a lost decimal point, a footnote's year read
+      as a value, a misread digit, a footnote mark read as a digit, and a value between two rows.
+- **Proposed for 1i: only agreeing cells** (18,008 of 30,538 Tesseract cells), unless Cowork rules otherwise.
+- **Not yet checked:** the country and sub-head labels. The crops show the row, not the header, and some labels
+  are wrong (a Greek column labelled "Greece WestGermany", sub-heads missing). They get their own check, against
+  each page's header, before any series is built.
+
 **Step 1i: Mitchell's tables, first pass of the reader (Code C, 2026-12-23; nothing read into 1i yet).**
 `validation/mitchell_tables.py` reads the PDF's own OCR text layer by position: year rows at the page edges,
 number columns clustered by x, and each number put in its year and column. A cell holding two numbers is dropped,
