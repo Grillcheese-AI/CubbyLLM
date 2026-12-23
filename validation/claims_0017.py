@@ -38,8 +38,11 @@ def misread(r: dict) -> bool:
     from cubbyllm.reasoning.planner import normalize
     if r.get("verdict") == "not_read" or not r.get("read_x") or not r.get("want_x"):
         return False
-    return (normalize(r["read_x"]) != normalize(r["want_x"])
-            or normalize(r.get("want_subj") or "") not in normalize(r.get("read_tail") or ""))
+    def alike(a, b):                                     # "Einstein" names "Albert Einstein": one's words in the other's
+        wa, wb = set(normalize(a).split()), set(normalize(b).split())
+        return bool(wa) and bool(wb) and (wa <= wb or wb <= wa)
+    read_subj = (r.get("read_tail") or "").rsplit(" of ", 1)[-1]
+    return not (alike(r["read_x"], r["want_x"]) and alike(read_subj, r.get("want_subj") or ""))
 
 
 def score(rows: list[dict]) -> dict:

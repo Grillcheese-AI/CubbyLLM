@@ -74,6 +74,32 @@ question. Under the kill line, **agreeing with a false premise is a wrong answer
       capitals); on 4 it answered another value; on the rest the loop found nothing.
     - **false, near, unknown:** all can't confirm. "No" and "not quite" are off: the loop's record lists no hop
       values. So the near line (80% of not-quite replies stating the held value) is not measured.
+  - **Run 3** (`909559c`): the store mounted (`CB_WD_STORE=1`, as Cowork set), with `hop_values`, the item match,
+    the subject guard and the containment guard all in. **0 wrong of 600.**
+    - false: "no" on 19 claims (57 turns). near: "not quite" on 15 (45 turns); every not-quite reply states the held
+      value (near line 100%).
+    - Invariance 99.5% (199 of 200). One French claim (c130, Song Bing) read "which" on its first phrasing and "can't
+      confirm" on the two after. Neither is wrong; the order of asking matters, which looks like state carried between
+      turns. Not yet explained.
+    - "Which" (the name asked back, namesakes the store holds) on 181 turns. Log:
+      `validation/logs/claims_0017_store_run3_2026-12-23.jsonl`.
+  - **The natural set, run 1:** Cowork's 60 claims, 40 EN and 20 FR, sha256 `5df5d00f…19b910f4`, with the frames of
+    `4b6d39a`, the guards and the store. **Reported beside the store bench, never pooled with it.**
+    - **Before the frames:** the parser read 1 of 60 in all three phrasings, and 11 in at least one. Code A saw the
+      phrasings of the first 6 claims while counting; nothing was tuned on them.
+    - **0 wrong of 180.** A misread turn (another X or S) counts as wrong when it speaks.
+      - **The first scoring said 8 wrong; that was a bug in the scorer.** All 8 were true claims answered "yes"
+        ("Einstein was born in Ulm, wasn't he?" → "Yes: Ulm was the place of birth of Einstein."). The misread check
+        had wanted the set's full name ("Albert Einstein") inside the read subject.
+      - Fixed in the scorer: a name read as part of the set's name, or the reverse, is the same reading.
+    - **One misread left:** nn10, Napoleon (the office case). The set encodes "King of France" as X for S = Napoleon,
+      while the parser reads X = Napoleon for "king of France". It is "can't confirm" either way, as expected.
+    - **yes on 5 true claims (15 turns). No "no" or "not quite" at all:** 39 false and near turns stopped at
+      `no_off_subject_unrecorded`. Short names ("Mozart", "Picasso") lead the loop to worlds that record no item for
+      their facts, so guard 1 (the subject must be the claim's item) withholds them.
+    - **Invariance 91.7%** (55 of 60). The 5 splits are 7 French phrasings the frames do not read (`not_read`). They
+      are left as the set found them: widening the frames must come from general French forms, not these rows.
+    - Log: `validation/logs/claims_0017_natural_run1_2026-12-23.jsonl` (`.score.json`).
   - **What "no" will need, from run 2's 4 true claims the loop answered otherwise:**
     - X must match by the item, or its aliases in both languages, not its words: French "Erevan" against the loop's
       "Yerevan"; "Atchison" against "Atchison Kansas". With "no" on, both would have been wrong.
