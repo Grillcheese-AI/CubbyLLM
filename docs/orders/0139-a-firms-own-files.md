@@ -383,3 +383,43 @@ by-value count (24 of 36) beside. The scorer was right: the reply dropped the ce
   - Scored: 17 of 36. With the key corrected: 24 of 36.
   - The line (26) is missed either way, and the kill stands on the 2 wrong.
   - Round 3's key is Cowork's, run through the check until it reports 0 problems.
+
+### Round 1's fall from 63 right to 13, traced to its commit (Code A, 2026-12-23; Cowork's request of 11:49)
+- **The bisect:** round 1's 200 scored at each firm-reader commit since the 16th's read, each in a clean worktree,
+  always with master's scorer. Answer rows, right / "I don't know" / wrong:
+
+  | commit | right | don't know | wrong |
+  |---|---|---|---|
+  | `a5b8324` (the 16th's read) | 63 | 35 | 2 |
+  | `f6c3501` | 63 | 35 | 2 |
+  | **`babc407`** (round 2's answerer: no passage, a tie refuses, every cited place read again) | **12** | **88** | **0** |
+  | `1339525` | 13 | 87 | 0 |
+  | `ceddfa8` … `38128af` (master) | 13 | 87 | 0 |
+
+- **`babc407` explains the whole fall:**
+  - 51 answer rows that were right at `f6c3501` say "I don't know" at `babc407`, and **all 51 were answered from a
+    passage**. None is right again on master.
+  - The same commit ended both of the 16th's wrong answers: F002 (a passage) by the passage rule, and F020 (a cell),
+    presumably by its other rules (the tie, the re-read).
+  - It gained 1.
+  - So the passage rule cost 51 right answers to stop 1 wrong one.
+- **How the one passage went wrong (F002):** "À qui un cadeau d'une valeur de plus de 75 $ doit-il être déclaré ?"
+  was answered with « Cadeaux : le personnel peut accepter des cadeaux … d'une valeur maximale de 75 $. ». That
+  sentence is on the question's topic, but it holds neither what is asked (to whom) nor the question's own predicate
+  ("déclaré"). The 51 right ones are of another kind. For example: "Hearing protection is required within 30
+  metres of operating heavy equipment." holds the question's terms and the one thing asked.
+- **Proposal: passages answer again, safely** (written before any new read; for Cowork's yes). Behind a flag, off by
+  default, `CB_FIRM_PASSAGES=1`; round 2's rule stays the default.
+  1. **The predicate is covered.** The quoted sentence holds every content word of the question by stem, EN and FR
+     (the question minus its question word, stop words and the words that name the asked type). F002 fails:
+     "déclaré" is not in its sentence.
+  2. **One new span of the asked type.** The sentence holds exactly one span of the type asked (a quantity with its
+     unit for how much / far / long / many; a date for when; a name or a role for who; a place for where), and that
+     span is not among the question's own words.
+  3. **The places agree.** One place, or the same span at every cited place (the EN and FR twins). Two sentences with
+     different spans refuse, as the tie rule does.
+  4. **The place is read again** (`check.py`): the quoted sentence is found at the cited file and page.
+  5. **The reply as on the 16th:** the sentence quoted, with its file and page, never the span alone.
+  - **To measure it** (development sets only: the four development rounds and round 1): 0 wrong; how many of the 51
+    come back; F002 refused. Round 3, Cowork's read, then runs with the flag at whatever passed.
+
