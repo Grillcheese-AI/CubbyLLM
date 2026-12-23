@@ -78,3 +78,17 @@ def test_a_french_reply_says_the_need_and_the_fix_in_french():
     asks = {"verdict": "asks", "laws": [], "need": ["what the étagère is rated for"], "read": []}
     assert RW.line(asks, "fr") == ("Pour le vérifier, il me faut la charge nominale (étagère). "
                                    "Pouvez-vous me le dire ?")
+
+
+def test_c_a_quantity_written_out_or_light_speed_makes_it_a_build():
+    from cubbyllm.worlds import request_kind as K
+    assert K.kind_of("Order 3 kilowatts of sand for the path.").kind == "make"
+    assert K.kind_of("Un train vers Lyon, à 2 milliards de km, en une heure.").kind == "make"
+    assert K.kind_of("Make the wheel's rim turn at the speed of light.").kind == "make"
+    assert K.kind_of("What is the speed of light?").kind == "ask"  # a question stays a question
+
+
+def test_c_the_number_not_read_is_named_plainly():
+    r = {"verdict": "asks", "laws": [], "need": ["what 30 km/h stands for"], "read": [], "unread": ["30 km/h"]}
+    assert RW.line(r, "en") == 'I couldn\'t check this as asked: I can\'t tell what "30 km/h" means here. Can you say?'
+    assert RW.line(r, "fr").startswith("Je n'ai pas pu le vérifier : je ne sais pas ce que « 30 km/h » représente")

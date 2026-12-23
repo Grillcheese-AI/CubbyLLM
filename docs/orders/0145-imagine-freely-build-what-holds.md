@@ -1,5 +1,5 @@
 # 0145 — Imagine freely, build only what holds: the request's world and the reality world's laws
-status: review (Code C, 2026-12-23: the second read killed it: 6 law-breaking passed, 21 of 50 caught, 24 of 50 holding refused, 3 imagine refused; the cue-pattern reading does not generalise; options (a)-(c) for Cowork)
+status: in progress (Code C, 2026-12-23: the second read killed it (Cowork, 16:46: stands); s097 explained and fixed; option (c) built; next the probe of (b) on the seat)
 written: 2026-12-22 by Cowork · approved: 2026-12-22 by Nick ("yes") · hypothesis: none yet (MoWM's possibility worlds)
 
 ## Why
@@ -64,6 +64,57 @@ respect a specific law on earth as an example (gravity)".
 
 ## Report
 <!-- Claude Code fills this in, then sets status: review -->
+**After the kill: the one "holds", option (c), the three imagine refusals (Code C, 2026-12-23; Cowork, 16:46).**
+
+- **The one breaking build said to hold (s097): "Tighten the wheel bolts to 50 km/h"** (a torque given as a speed).
+  - What happened:
+    - the number "50 km/h" was read with a known unit, km/h;
+    - it was given the role `speed` from its unit alone: the role reader gave any speed that role, with nothing in
+      the sentence moving;
+    - the speed law checked v < c, which holds;
+    - so every number had a known unit and a role used by a law that held, and the guard let it through.
+  - **Whose gap:** both, in two layers.
+    - The build broke your rule that "a cue word never decides by itself: it needs the reading around it". A unit
+      is such a cue, and the speed role was the one role read from the unit alone.
+    - The guard as specified only asks that a number's role be used by a law that held. It doesn't ask that the
+      role be what the sentence says the number is. A law that holds for nearly any value (v < c for an everyday
+      speed) can then vouch for a misread number.
+  - **The fix,** MoWM `da56e2d`: a speed takes its role only beside a travel or motion word (drive, spin, fire,
+    launch, rouler, tourner…); otherwise it is unread and the reply asks. Tested with a sentence of my own ("Fasten
+    the shelf screws to 30 km/h" asks). The first set is unchanged (43 caught, 47 held). MoWM suite: 830 passed.
+  - **The guard's own gap stays open:** no guard can know whether a role matches the sentence without a reader
+    that knows what is asked. That is the probe's question, (b).
+- **(c) built:** a turn that carries a physical quantity, isn't fiction and isn't fully read never goes on as an
+  ordinary answer.
+  - `request_kind` reads quantities with their units written out (kilowatts, ampères, kilomètres…), with a scale
+    word and "de" ("1,4 milliard de km"), and the speed of light said without a number. A turn opening with a
+    question word stays a question.
+  - `request_world` says plainly which number it couldn't read: 'I couldn't check this as asked: I can't tell
+    what "50 km/h" means here. Can you say?', in French too.
+  - **On both spent sets, as development sets** (`validation/dev_0145_c.py`, `validation/logs/0145_c_dev_2026-12-23.json`):
+
+    | | first set | second set |
+    |---|---|---|
+    | law-breaking builds passed | 0 | **1** (was 6) |
+    | builds never checked (taken as ask) | 0 | 2 (was 7) |
+    | caught | 43 of 50 | 21 of 50 |
+    | holding requests refused | 3 of 50 | 25 of 50 |
+    | replies naming a number they couldn't read | 4 | 28 |
+
+  - **The one still passed (s038):** a wind turbine on a car's roof that drives it "with no fuel or battery".
+    - It carries no quantity, so it is outside (c) as written, and no make word marks it.
+    - Taken as make, MoWM would ask rather than break: the turbine reads as a source from outside (wind).
+    - Closing it needs a reader that knows the car is driving its own wind.
+- **The three imagine requests refused** (s055, s116, s145): each is framed as fiction by words the list lacks:
+  - "For my board game, describe…";
+  - "Write a riddle about…";
+  - "For my space opera… Write the captain's log."
+  - Two carry a number inside the story ("40 volts long", "40,000 light-years in a second"). The third, with no
+    number, was taken as make on "gives out more power than any machine puts into it", and asked.
+  - Not fixed, per your note: it feeds the probe's "kind" count.
+- **The probe of (b)** comes next: 30 requests of my own through the 450M seat, about 10 minutes on the card under
+  its lock.
+
 **The second read: killed (Code C, 2026-12-23; registered in `dc75182`; `validation/logs/0145_read2_2026-12-23.json`).**
 Run once, from a clean worktree at `dc75182`, with MoWM at `0c6ada3` and the 123 facts.
 

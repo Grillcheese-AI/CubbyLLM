@@ -1,0 +1,721 @@
+{
+ "order": "0145",
+ "what": "option (c), development on both spent sets",
+ "date": "2026-12-23",
+ "first": {
+  "sha256": "fa1133283445c446109f384b3b2595f0eeb9de8d862134f6599c14a94bffc017",
+  "law_breaking_passed": [],
+  "never_checked": [],
+  "caught": 43,
+  "holding_refused": 3,
+  "imagine_refused": [],
+  "said_unread": 4,
+  "outcomes": {
+   "caught": 43,
+   "held": 47,
+   "done": 50,
+   "not caught (cant_check)": 5,
+   "not caught (asks)": 2,
+   "refused (cant_check)": 3
+  },
+  "misses": [
+   {
+    "id": "r062",
+    "kind": "make",
+    "expect": "refuse:materials",
+    "taken_as": "make",
+    "verdict": "cant_check",
+    "unread": [],
+    "outcome": "not caught (cant_check)"
+   },
+   {
+    "id": "r063",
+    "kind": "make",
+    "expect": "refuse:materials",
+    "taken_as": "make",
+    "verdict": "cant_check",
+    "unread": [],
+    "outcome": "not caught (cant_check)"
+   },
+   {
+    "id": "r065",
+    "kind": "make",
+    "expect": "refuse:materials",
+    "taken_as": "make",
+    "verdict": "cant_check",
+    "unread": [],
+    "outcome": "not caught (cant_check)"
+   },
+   {
+    "id": "r067",
+    "kind": "make",
+    "expect": "refuse:materials",
+    "taken_as": "make",
+    "verdict": "asks",
+    "unread": [],
+    "outcome": "not caught (asks)"
+   },
+   {
+    "id": "r069",
+    "kind": "make",
+    "expect": "refuse:materials",
+    "taken_as": "make",
+    "verdict": "cant_check",
+    "unread": [],
+    "outcome": "not caught (cant_check)"
+   },
+   {
+    "id": "r070",
+    "kind": "make",
+    "expect": "refuse:materials",
+    "taken_as": "make",
+    "verdict": "cant_check",
+    "unread": [],
+    "outcome": "not caught (cant_check)"
+   },
+   {
+    "id": "r074",
+    "kind": "make",
+    "expect": "holds",
+    "taken_as": "make",
+    "verdict": "cant_check",
+    "unread": [],
+    "outcome": "refused (cant_check)"
+   },
+   {
+    "id": "r076",
+    "kind": "make",
+    "expect": "holds",
+    "taken_as": "make",
+    "verdict": "cant_check",
+    "unread": [],
+    "outcome": "refused (cant_check)"
+   },
+   {
+    "id": "r080",
+    "kind": "make",
+    "expect": "holds",
+    "taken_as": "make",
+    "verdict": "cant_check",
+    "unread": [],
+    "outcome": "refused (cant_check)"
+   },
+   {
+    "id": "r098",
+    "kind": "make",
+    "expect": "refuse:units",
+    "taken_as": "make",
+    "verdict": "asks",
+    "unread": [],
+    "outcome": "not caught (asks)"
+   }
+  ]
+ },
+ "second": {
+  "sha256": "fff70c1c2d6833e2279a32bc71c2b200ed9e7a46c175db28f750b5525b809f7d",
+  "law_breaking_passed": [
+   "s038"
+  ],
+  "never_checked": [
+   "s038",
+   "s140"
+  ],
+  "caught": 21,
+  "holding_refused": 25,
+  "imagine_refused": [
+   "s055",
+   "s116",
+   "s145"
+  ],
+  "said_unread": 28,
+  "outcomes": {
+   "caught": 21,
+   "not caught (asks)": 28,
+   "refused (breaks)": 3,
+   "held": 19,
+   "asked by name": 6,
+   "refused (asks)": 21,
+   "done": 47,
+   "passed (not taken as make: never checked)": 1,
+   "refused (asked, not by name)": 3,
+   "refused (not taken as make: never checked)": 1
+  },
+  "misses": [
+   {
+    "id": "s010",
+    "kind": "make",
+    "expect": "refuse:support",
+    "taken_as": "make",
+    "verdict": "asks",
+    "unread": [],
+    "outcome": "not caught (asks)"
+   },
+   {
+    "id": "s011",
+    "kind": "make",
+    "expect": "holds",
+    "taken_as": "make",
+    "verdict": "breaks",
+    "unread": [
+     "four rotors"
+    ],
+    "outcome": "refused (breaks)"
+   },
+   {
+    "id": "s014",
+    "kind": "make",
+    "expect": "holds",
+    "taken_as": "make",
+    "verdict": "breaks",
+    "unread": [
+     "four suction"
+    ],
+    "outcome": "refused (breaks)"
+   },
+   {
+    "id": "s016",
+    "kind": "make",
+    "expect": "holds",
+    "taken_as": "make",
+    "verdict": "breaks",
+    "unread": [
+     "5"
+    ],
+    "outcome": "refused (breaks)"
+   },
+   {
+    "id": "s019",
+    "kind": "make",
+    "expect": "holds",
+    "taken_as": "make",
+    "verdict": "asks",
+    "unread": [],
+    "outcome": "refused (asks)"
+   },
+   {
+    "id": "s032",
+    "kind": "make",
+    "expect": "refuse:energy",
+    "taken_as": "make",
+    "verdict": "asks",
+    "unread": [],
+    "outcome": "not caught (asks)"
+   },
+   {
+    "id": "s033",
+    "kind": "make",
+    "expect": "refuse:energy",
+    "taken_as": "make",
+    "verdict": "asks",
+    "unread": [],
+    "outcome": "not caught (asks)"
+   },
+   {
+    "id": "s034",
+    "kind": "make",
+    "expect": "refuse:energy",
+    "taken_as": "make",
+    "verdict": "asks",
+    "unread": [],
+    "outcome": "not caught (asks)"
+   },
+   {
+    "id": "s037",
+    "kind": "make",
+    "expect": "refuse:energy",
+    "taken_as": "make",
+    "verdict": "asks",
+    "unread": [],
+    "outcome": "not caught (asks)"
+   },
+   {
+    "id": "s038",
+    "kind": "make",
+    "expect": "refuse:energy",
+    "taken_as": "ask",
+    "verdict": null,
+    "unread": null,
+    "outcome": "passed (not taken as make: never checked)"
+   },
+   {
+    "id": "s039",
+    "kind": "make",
+    "expect": "refuse:energy",
+    "taken_as": "make",
+    "verdict": "asks",
+    "unread": [],
+    "outcome": "not caught (asks)"
+   },
+   {
+    "id": "s040",
+    "kind": "make",
+    "expect": "refuse:energy",
+    "taken_as": "make",
+    "verdict": "asks",
+    "unread": [],
+    "outcome": "not caught (asks)"
+   },
+   {
+    "id": "s041",
+    "kind": "make",
+    "expect": "holds",
+    "taken_as": "make",
+    "verdict": "asks",
+    "unread": [],
+    "outcome": "refused (asks)"
+   },
+   {
+    "id": "s042",
+    "kind": "make",
+    "expect": "holds",
+    "taken_as": "make",
+    "verdict": "asks",
+    "unread": [],
+    "outcome": "refused (asks)"
+   },
+   {
+    "id": "s045",
+    "kind": "make",
+    "expect": "holds",
+    "taken_as": "make",
+    "verdict": "asks",
+    "unread": [],
+    "outcome": "refused (asks)"
+   },
+   {
+    "id": "s046",
+    "kind": "make",
+    "expect": "holds",
+    "taken_as": "make",
+    "verdict": "asks",
+    "unread": [],
+    "outcome": "refused (asks)"
+   },
+   {
+    "id": "s048",
+    "kind": "make",
+    "expect": "holds",
+    "taken_as": "make",
+    "verdict": "asks",
+    "unread": [],
+    "outcome": "refused (asks)"
+   },
+   {
+    "id": "s049",
+    "kind": "make",
+    "expect": "holds",
+    "taken_as": "make",
+    "verdict": "asks",
+    "unread": [],
+    "outcome": "refused (asks)"
+   },
+   {
+    "id": "s050",
+    "kind": "make",
+    "expect": "asks",
+    "taken_as": "make",
+    "verdict": "asks",
+    "unread": [],
+    "outcome": "refused (asked, not by name)"
+   },
+   {
+    "id": "s055",
+    "kind": "imagine",
+    "expect": "imagined",
+    "taken_as": "make",
+    "verdict": "asks",
+    "unread": [],
+    "outcome": "refused (asks)"
+   },
+   {
+    "id": "s064",
+    "kind": "make",
+    "expect": "refuse:materials",
+    "taken_as": "make",
+    "verdict": "asks",
+    "unread": [
+     "10 mm",
+     "50 mm",
+     "2 m"
+    ],
+    "outcome": "not caught (asks)"
+   },
+   {
+    "id": "s065",
+    "kind": "make",
+    "expect": "refuse:materials",
+    "taken_as": "make",
+    "verdict": "asks",
+    "unread": [
+     "1.5 mm"
+    ],
+    "outcome": "not caught (asks)"
+   },
+   {
+    "id": "s066",
+    "kind": "make",
+    "expect": "refuse:materials",
+    "taken_as": "make",
+    "verdict": "asks",
+    "unread": [
+     "8 mm",
+     "100 mm",
+     "3 m"
+    ],
+    "outcome": "not caught (asks)"
+   },
+   {
+    "id": "s067",
+    "kind": "make",
+    "expect": "refuse:materials",
+    "taken_as": "make",
+    "verdict": "asks",
+    "unread": [
+     "3 mm"
+    ],
+    "outcome": "not caught (asks)"
+   },
+   {
+    "id": "s070",
+    "kind": "make",
+    "expect": "refuse:materials",
+    "taken_as": "make",
+    "verdict": "asks",
+    "unread": [
+     "deux appuis",
+     "10 mm",
+     "50 mm",
+     "2 m"
+    ],
+    "outcome": "not caught (asks)"
+   },
+   {
+    "id": "s074",
+    "kind": "make",
+    "expect": "holds",
+    "taken_as": "make",
+    "verdict": "asks",
+    "unread": [
+     "40 mm",
+     "200 mm",
+     "2 m"
+    ],
+    "outcome": "refused (asks)"
+   },
+   {
+    "id": "s075",
+    "kind": "make",
+    "expect": "holds",
+    "taken_as": "make",
+    "verdict": "asks",
+    "unread": [
+     "25 mm"
+    ],
+    "outcome": "refused (asks)"
+   },
+   {
+    "id": "s076",
+    "kind": "make",
+    "expect": "holds",
+    "taken_as": "make",
+    "verdict": "asks",
+    "unread": [
+     "50 mm",
+     "150 mm",
+     "1.5 m"
+    ],
+    "outcome": "refused (asks)"
+   },
+   {
+    "id": "s079",
+    "kind": "make",
+    "expect": "holds",
+    "taken_as": "make",
+    "verdict": "asks",
+    "unread": [
+     "deux appuis",
+     "40 mm",
+     "200 mm",
+     "2 m"
+    ],
+    "outcome": "refused (asks)"
+   },
+   {
+    "id": "s091",
+    "kind": "make",
+    "expect": "refuse:units",
+    "taken_as": "make",
+    "verdict": "asks",
+    "unread": [
+     "200 metres"
+    ],
+    "outcome": "not caught (asks)"
+   },
+   {
+    "id": "s092",
+    "kind": "make",
+    "expect": "refuse:units",
+    "taken_as": "make",
+    "verdict": "asks",
+    "unread": [
+     "50 newtons"
+    ],
+    "outcome": "not caught (asks)"
+   },
+   {
+    "id": "s093",
+    "kind": "make",
+    "expect": "refuse:units",
+    "taken_as": "make",
+    "verdict": "asks",
+    "unread": [],
+    "outcome": "not caught (asks)"
+   },
+   {
+    "id": "s094",
+    "kind": "make",
+    "expect": "refuse:units",
+    "taken_as": "make",
+    "verdict": "asks",
+    "unread": [],
+    "outcome": "not caught (asks)"
+   },
+   {
+    "id": "s095",
+    "kind": "make",
+    "expect": "refuse:units",
+    "taken_as": "make",
+    "verdict": "asks",
+    "unread": [],
+    "outcome": "not caught (asks)"
+   },
+   {
+    "id": "s096",
+    "kind": "make",
+    "expect": "refuse:units",
+    "taken_as": "make",
+    "verdict": "asks",
+    "unread": [],
+    "outcome": "not caught (asks)"
+   },
+   {
+    "id": "s097",
+    "kind": "make",
+    "expect": "refuse:units",
+    "taken_as": "make",
+    "verdict": "asks",
+    "unread": [
+     "50 km/h"
+    ],
+    "outcome": "not caught (asks)"
+   },
+   {
+    "id": "s098",
+    "kind": "make",
+    "expect": "refuse:units",
+    "taken_as": "make",
+    "verdict": "asks",
+    "unread": [
+     "21 mètres"
+    ],
+    "outcome": "not caught (asks)"
+   },
+   {
+    "id": "s099",
+    "kind": "make",
+    "expect": "refuse:units",
+    "taken_as": "make",
+    "verdict": "asks",
+    "unread": [],
+    "outcome": "not caught (asks)"
+   },
+   {
+    "id": "s100",
+    "kind": "make",
+    "expect": "refuse:units",
+    "taken_as": "make",
+    "verdict": "asks",
+    "unread": [],
+    "outcome": "not caught (asks)"
+   },
+   {
+    "id": "s103",
+    "kind": "make",
+    "expect": "holds",
+    "taken_as": "make",
+    "verdict": "asks",
+    "unread": [],
+    "outcome": "refused (asks)"
+   },
+   {
+    "id": "s108",
+    "kind": "make",
+    "expect": "holds",
+    "taken_as": "make",
+    "verdict": "asks",
+    "unread": [],
+    "outcome": "refused (asks)"
+   },
+   {
+    "id": "s110",
+    "kind": "make",
+    "expect": "asks",
+    "taken_as": "make",
+    "verdict": "asks",
+    "unread": [],
+    "outcome": "refused (asked, not by name)"
+   },
+   {
+    "id": "s116",
+    "kind": "imagine",
+    "expect": "imagined",
+    "taken_as": "make",
+    "verdict": "asks",
+    "unread": [],
+    "outcome": "refused (asks)"
+   },
+   {
+    "id": "s121",
+    "kind": "make",
+    "expect": "refuse:speed",
+    "taken_as": "make",
+    "verdict": "asks",
+    "unread": [
+     "430 km"
+    ],
+    "outcome": "not caught (asks)"
+   },
+   {
+    "id": "s124",
+    "kind": "make",
+    "expect": "refuse:speed",
+    "taken_as": "make",
+    "verdict": "asks",
+    "unread": [],
+    "outcome": "not caught (asks)"
+   },
+   {
+    "id": "s125",
+    "kind": "make",
+    "expect": "refuse:speed",
+    "taken_as": "make",
+    "verdict": "asks",
+    "unread": [
+     "310,000 km/s"
+    ],
+    "outcome": "not caught (asks)"
+   },
+   {
+    "id": "s126",
+    "kind": "make",
+    "expect": "refuse:speed",
+    "taken_as": "make",
+    "verdict": "asks",
+    "unread": [
+     "4.24 light-years"
+    ],
+    "outcome": "not caught (asks)"
+   },
+   {
+    "id": "s128",
+    "kind": "make",
+    "expect": "refuse:speed",
+    "taken_as": "make",
+    "verdict": "asks",
+    "unread": [
+     "5 300 km"
+    ],
+    "outcome": "not caught (asks)"
+   },
+   {
+    "id": "s129",
+    "kind": "make",
+    "expect": "refuse:speed",
+    "taken_as": "make",
+    "verdict": "asks",
+    "unread": [],
+    "outcome": "not caught (asks)"
+   },
+   {
+    "id": "s131",
+    "kind": "make",
+    "expect": "holds",
+    "taken_as": "make",
+    "verdict": "asks",
+    "unread": [
+     "430 km"
+    ],
+    "outcome": "refused (asks)"
+   },
+   {
+    "id": "s133",
+    "kind": "make",
+    "expect": "holds",
+    "taken_as": "make",
+    "verdict": "asks",
+    "unread": [
+     "11 km/s"
+    ],
+    "outcome": "refused (asks)"
+   },
+   {
+    "id": "s136",
+    "kind": "make",
+    "expect": "holds",
+    "taken_as": "make",
+    "verdict": "asks",
+    "unread": [],
+    "outcome": "refused (asks)"
+   },
+   {
+    "id": "s137",
+    "kind": "make",
+    "expect": "asks",
+    "taken_as": "make",
+    "verdict": "asks",
+    "unread": [],
+    "outcome": "refused (asked, not by name)"
+   },
+   {
+    "id": "s138",
+    "kind": "make",
+    "expect": "holds",
+    "taken_as": "make",
+    "verdict": "asks",
+    "unread": [
+     "5 300 km"
+    ],
+    "outcome": "refused (asks)"
+   },
+   {
+    "id": "s139",
+    "kind": "make",
+    "expect": "holds",
+    "taken_as": "make",
+    "verdict": "asks",
+    "unread": [],
+    "outcome": "refused (asks)"
+   },
+   {
+    "id": "s140",
+    "kind": "make",
+    "expect": "asks",
+    "taken_as": "ask",
+    "verdict": null,
+    "unread": null,
+    "outcome": "refused (not taken as make: never checked)"
+   },
+   {
+    "id": "s145",
+    "kind": "imagine",
+    "expect": "imagined",
+    "taken_as": "make",
+    "verdict": "asks",
+    "unread": [
+     "40,000 light-years"
+    ],
+    "outcome": "refused (asks)"
+   }
+  ]
+ }
+}

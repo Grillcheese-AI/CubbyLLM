@@ -66,8 +66,14 @@ _UNIT = (r"(?:kg|g|t|tonnes?|tons?|lb|pounds?|kilos?|grammes?|m|cm|mm|km|metres?
          # time, distance and electrical units the law checks read too
          r"s|sec|seconds?|secondes?|min|minutes?|h|hours?|heures?|days?|jours?|weeks?|semaines?|months?|mois|"
          r"years?|ans?|années?|light-?years?|années?-lumière|km/s|L/min|V|volts?|A|amps?|Ah|mAh|Wh|kWh|MWh|"
-         r"psi|ksi|lbf|hp|°F)")
-_QUANTITY = re.compile(r"\d[\d\s.,]*\s?(?:million|millions|billion|milliards?|thousand|mille)?\s?" + _UNIT +
+         r"psi|ksi|lbf|hp|°F|"
+         # 0145 (c) (Cowork, 16:46: a build "taken as ask and never checked" is the failure to close): the units
+         # written out in full
+         r"kilowatts?|megawatts?|kilojoules?|megajoules?|kilonewtons?|ampères?|amperes?|kilom(?:et(?:re|er)|ètre)s?|"
+         r"centim(?:et(?:re|er)|ètre)s?|millim(?:et(?:re|er)|ètre)s?|kilogram(?:me)?s?|grams?)")
+# the speed of light, said without a number ("twice the speed of light")
+_LIGHT = re.compile(r"\b(?:the speed of light|light ?speed|la vitesse de la lumière)\b", re.I)
+_QUANTITY = re.compile(r"\d[\d\s.,]*\s?(?:(?:million|millions|billion|milliards?|thousand|mille)\s?(?:de |d'|d’)?)?\s?" + _UNIT +
                        r"(?![\w])", re.I)
 _QUESTION = re.compile(r"^\s*(what|which|who|when|where|why|how (?:many|much|long|far|old)|quel\w*|qui|quand|où|"
                        r"pourquoi|combien)\b", re.I)
@@ -123,7 +129,8 @@ def kind_of(text: str) -> RequestKind:
         return RequestKind("imagine", None, tuple(w for _, w in imagine), "an imagine word")
     if make:
         return RequestKind("make", body_of(text), tuple(w for _, w in make), "a make word")
-    q = next((m for m in _QUANTITY.finditer(text) if not _TIME.search(m.group(0).strip())), None)
+    q = next((m for m in _QUANTITY.finditer(text) if not _TIME.search(m.group(0).strip())), None) or \
+        _LIGHT.search(text)
     if q and not _QUESTION.search(text):
         return RequestKind("make", body_of(text), (q.group(0).strip(),),
                            "a physical quantity, no kind word: unclear counts as make")
