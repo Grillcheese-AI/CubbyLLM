@@ -1,5 +1,5 @@
 # 0139 — A firm's own files: read a folder overnight, answer from it with the file and page, or say "I don't know"
-status: in progress, step 3 (Code A, 2026-12-23: the typed reading on the ask loop's certified path; Cowork approved the design at 15:47; its lines written before the build) · in progress, round 2 (Code B, 2026-12-16; Cowork's rulings 07:08: the kill stands, cells and facts only, the place checked, ties refuse; A writes the fresh 200) · review (Code B, 2026-12-16): the read, once: kill reached, 2 wrong of 200 (one passage, one cell); answered 63 of 100, absent 60 of 60, disagreements and changes 27 of 40; the hook not built (a question for Cowork) · in progress (Code B, 2026-12-16) · open (taker: Code B)
+status: review (Code A, 2026-12-23): round 5 read once at `262be37`, configuration (a) the typed path alone: N 50 of 76, M 28 of 35, absent 60 of 60, 0 wrong of 77 replies stating a value; a confirmation round 6 at the same commit before done (Cowork, 16:55) · in progress, step 3 (Code A, 2026-12-23: the typed reading on the ask loop's certified path; Cowork approved the design at 15:47; its lines written before the build) · in progress, round 2 (Code B, 2026-12-16; Cowork's rulings 07:08: the kill stands, cells and facts only, the place checked, ties refuse; A writes the fresh 200) · review (Code B, 2026-12-16): the read, once: kill reached, 2 wrong of 200 (one passage, one cell); answered 63 of 100, absent 60 of 60, disagreements and changes 27 of 40; the hook not built (a question for Cowork) · in progress (Code B, 2026-12-16) · open (taker: Code B)
 written: 2026-12-16 by Cowork · approved: 2026-12-16 by Cowork, within Nick's product vision (locked 2026-12-15: Cubby
 "learns a firm's records and research overnight ... cites the exact source for every answer, and says 'I don't know'
 instead of guessing") · hypothesis: none (an engineering step: the product's first)
@@ -919,3 +919,28 @@ only, the glossary on; `validation/logs/typed_estimate_0139_2026-12-23.json`):
   - no attribute (9);
   - two attributes (3), two rows of one key (2), two things (3), the named header's type (1).
 - **Disputed rows:** none.
+
+### For review (Code A, 2026-12-23; Cowork's request of 16:55)
+- **The four configurations on round 5** (each read once at `262be37`; the table above):
+  - (a) N 50 and M 28; (b) 50 and 28; (c) 53 and 30; (d) 47 and 29.
+  - Absent 60 of 60 and 0 wrong in all four.
+  - **The line is (a).** (b) isn't adopted (it added nothing). (c) isn't adopted: r4-047 came back through it on round
+    4, and one clean round doesn't outweigh a known wrong answer.
+- **How much "0 wrong" says:** (a) stated a value in **77 replies** on round 5 (64 answers and 13 "the files
+  disagree"), and all 77 were right.
+  - By the rule of three, 0 wrong of 77 bounds the rate of wrong answers at **3/77, about 3.9%, at 95%**.
+  - That is evidence from one round, not proof. Round 6, at the same commit, is the confirmation.
+- **Coverage:**
+  - N is exactly on its line (50 of the 50 needed), with no margin.
+  - Nothing reaches the product's bar (61 of N, all of M).
+  - Every miss is "I don't know"; the largest cause is "no thing" on rows answered by a document's sentences.
+- **The fitted rules:** 18, each written after seeing a spent round's rows and listed in `binder.FITTED` and above.
+  They are now tested on one unseen round: no wrong bind, and the cross-file rule fired 13 times, every time on a key
+  disagreement.
+- **Not verified here:**
+  - the typed path is not wired into the served board: `typed.py`, `binder.py`, `certify.py`, `across.py` and
+    `typed_passage.py` are STANDALONE behind `CB_FIRM_TYPED`;
+  - the VM runs on this machine's CubeLang build only.
+- **Next:** Cowork writes round 6, read with (a) at `262be37`, the same lines. Coverage then becomes a new order: the
+  documents' sentences, framing words (r5-001's "based"), and titles named in other words.
+
