@@ -70,7 +70,7 @@ def heads(words, cells) -> dict[int, tuple[str | None, str | None]]:
     if not cells:
         return {}
     top = max(c["y"] for c in cells)
-    names = [(x, y, n) for x, y, t in words if y > top + 3 and (n := country(t))]
+    names = header_names([w for w in words if w[1] > top + 3])
     # Sub-heads: capitalised words (D, M, Wheat...) in the band above the first row; unit words are lower case.
     subs = [(x, y, t) for x, y, t in words if top + 3 < y < top + 60 and t.isalpha() and len(t) <= 14
             and t[0].isupper() and not country(t)]
@@ -83,12 +83,39 @@ def heads(words, cells) -> dict[int, tuple[str | None, str | None]]:
     return out
 
 
+TWO_WORD = {"Northern Ireland", "Southern Ireland", "West Germany", "East Germany", "Great Britain",
+            "United Kingdom", "Soviet Union", "European Russia"}
+
+
 def country(t: str) -> str | None:
-    """A country name as printed ("Ireland", "BELGIUM", "UK"), normalised to the list's spelling."""
-    s = t.strip(",.0123456789")
+    """A country name as printed ("Ireland", "BELGIUM", "Greece13"), normalised to the list's spelling. A
+    footnote mark or any other non-letter is stripped first."""
+    s = re.sub(r"[^A-Za-z-]", "", t)
     if s in COUNTRIES:
         return s
     return s.title() if s.title() in COUNTRIES else None
+
+
+def header_names(words) -> list[tuple[float, float, str]]:
+    """(x, y, name) for the country names on the header lines; two-word names ("NORTHERN IRELAND") first."""
+    ws = sorted(words, key=lambda w: (round(w[1]), w[0]))
+    out, used = [], set()
+    for i, (x, y, t) in enumerate(ws):
+        if i in used:
+            continue
+        nxt = ws[i + 1] if i + 1 < len(ws) else None
+        if nxt and abs(nxt[1] - y) < 3 and 0 < nxt[0] - x < 90:
+            pair = (re.sub(r"[^A-Za-z]", "", t) + " " + re.sub(r"[^A-Za-z]", "", nxt[2])).title()
+            if pair in TWO_WORD:
+                out.append(((x + nxt[0]) / 2, y, pair))
+                used.add(i + 1)
+                continue
+        n = country(t)
+        if n:
+            out.append((x, y, n))
+    # "U.K.: Great Britain" is one head: the UK before a Great Britain on its line is not a second country.
+    return [o for o in out if not (o[2] == "UK" and any(g[2] == "Great Britain" and abs(g[1] - o[1]) < 3
+                                                        and 0 < g[0] - o[0] < 150 for g in out))]
 
 
 UNIT_WORDS = ("thousand", "million", "hectolitre", "tons", "quintal", "bushel", "kilogram", "index")

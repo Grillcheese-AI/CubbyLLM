@@ -738,9 +738,14 @@ Tesseract and Poppler are installed (Nick's yes). Poppler stands in for jbig2dec
     - **cells only Tesseract read: 35 of 40 right.** The 5 failures: a lost decimal point, a footnote's year read
       as a value, a misread digit, a footnote mark read as a digit, and a value between two rows.
 - **Proposed for 1i: only agreeing cells** (18,008 of 30,538 Tesseract cells), unless Cowork rules otherwise.
-- **Not yet checked:** the country and sub-head labels. The crops show the row, not the header, and some labels
-  are wrong (a Greek column labelled "Greece WestGermany", sub-heads missing). They get their own check, against
-  each page's header, before any series is built.
+- **The labels, checked against each page's header** (`mitchell_check.py --labels`: the page's top, each column
+  marked with its label):
+  - **First sample (8 pages, seed 0):** two errors were found.
+    - "NORTHERN IRELAND" was labelled Ireland, because names were matched one word at a time.
+    - A footnoted "Greece" went unmatched, so its columns took the nearest name, Germany.
+    - Both are fixed, with tests.
+  - **Fresh sample (10 pages, seed 1, after the fixes): 107 of 109 columns right.** The 2 wrong were "U.K.: Great
+    Britain" read as two countries. That is fixed too (one head), with a test, and the tables were read again.
 
 **Step 1i: Mitchell's tables, first pass of the reader (Code C, 2026-12-23; nothing read into 1i yet).**
 `validation/mitchell_tables.py` reads the PDF's own OCR text layer by position: year rows at the page edges,

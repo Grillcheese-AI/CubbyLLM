@@ -36,6 +36,43 @@ def sample(cells: list[dict], n: int, seed: int) -> list[dict]:
     return out
 
 
+def labels(pdf: str, cells: list[dict], out: pathlib.Path, pdftoppm: str, pages: int, seed: int) -> None:
+    """For a sample of pages: the page's top half, each column marked with the country and sub-head it was given."""
+    from PIL import Image, ImageDraw
+    rng = random.Random(seed)
+    by = {}
+    for c in cells:
+        by.setdefault(c["idx"], []).append(c)
+    k = DPI / 72.0
+    rows = []
+    for idx in sorted(rng.sample(sorted(by), min(pages, len(by)))):
+        stem = out / f"_l{idx}"
+        subprocess.run([pdftoppm, "-f", str(idx + 1), "-l", str(idx + 1), "-r", str(DPI), "-gray", "-png",
+                        "-singlefile", pdf, str(stem)], check=True, capture_output=True)
+        im = Image.open(stem.with_suffix(".png")).convert("RGB")
+        stem.with_suffix(".png").unlink()
+        cols = {}
+        for c in by[idx]:
+            cols.setdefault(round(c["x"] / 10), c)
+        top = max(c["y"] for c in by[idx])
+        band = im.crop((0, 0, im.width, int(im.height - top * k + 40)))
+        sheet = Image.new("RGB", (band.width, band.height + 30 * 6), "white")
+        sheet.paste(band, (0, 0))
+        d = ImageDraw.Draw(sheet)
+        for j, c in enumerate(sorted(cols.values(), key=lambda c: c["x"])):
+            x = int(c["x"] * k)
+            d.line((x, band.height - 30, x, band.height + 10), fill=(255, 0, 0), width=2)
+            d.text((x - 30, band.height + 12 + 28 * (j % 6)), f"{c['country']}/{c['sub']}", fill=(200, 0, 0))
+            rows.append({"idx": idx, "page": c["page"], "table": c["table"], "x": c["x"], "country": c["country"],
+                         "sub": c["sub"], "right": ""})
+        sheet.save(out / f"labels_{idx}.png")
+    with open(out / "labels.csv", "w", encoding="utf-8", newline="") as f:
+        w = csv.DictWriter(f, fieldnames=list(rows[0]))
+        w.writeheader()
+        w.writerows(rows)
+    print(len(rows), "columns on", len({r["idx"] for r in rows}), "pages in", out)
+
+
 def main() -> None:
     from PIL import Image, ImageDraw
     ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
@@ -45,10 +82,13 @@ def main() -> None:
     ap.add_argument("--pdftoppm", required=True)
     ap.add_argument("--n", type=int, default=40)
     ap.add_argument("--seed", type=int, default=0)
+    ap.add_argument("--labels", type=int, default=0, help="check the labels of this many pages instead")
     a = ap.parse_args()
     out = pathlib.Path(a.out)
     out.mkdir(parents=True, exist_ok=True)
     cells = [json.loads(line) for line in open(a.cells, encoding="utf-8")]
+    if a.labels:
+        return labels(a.pdf, cells, out, a.pdftoppm, a.labels, a.seed)
     picks = sample(cells, a.n, a.seed)
     pages = {}
     k = DPI / 72.0

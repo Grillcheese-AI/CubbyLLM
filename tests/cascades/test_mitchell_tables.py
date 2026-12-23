@@ -59,3 +59,16 @@ def test_a_year_inside_a_footnote_gives_no_row():
     words += [(90, 520, "1792"), (150, 520, "1934")]
     cells, _ = M.grid(words)
     assert 1934.0 not in {c["value"] for c in cells} and 1792 not in {c["year"] for c in cells}
+
+
+def test_country_names_two_words_and_footnote_marks():
+    import mitchell_ocr as O
+    assert O.country("Greece13") == "Greece" and O.country("BELGIUM") == "Belgium" and O.country("Wheat") is None
+    names = O.header_names([(100, 700, "NORTHERN"), (160, 700, "IRELAND"), (400, 700, "Ireland")])
+    assert [n for _, _, n in names] == ["Northern Ireland", "Ireland"]
+
+
+def test_uk_great_britain_is_one_head():
+    import mitchell_ocr as O
+    names = O.header_names([(300, 700, "U.K.:"), (360, 700, "Great"), (400, 700, "Britain")])
+    assert [n for _, _, n in names] == ["Great Britain"]
