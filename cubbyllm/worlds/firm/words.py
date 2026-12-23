@@ -139,10 +139,31 @@ for _g in GLOSSARY.split("|"):
         _ALTS.setdefault(stem(_w), set()).update(stem(x) for x in _g.split())
 
 
+_OFFICE: dict[str, set[str]] | None = None
+
+
+def _office() -> dict[str, set[str]]:
+    """The general office glossary (``glossary_office.txt``), read once: stem -> its groups' stems."""
+    global _OFFICE
+    if _OFFICE is None:
+        import pathlib
+        _OFFICE = {}
+        text = pathlib.Path(__file__).with_name("glossary_office.txt").read_text(encoding="utf-8")
+        for line in text.splitlines():
+            if line.strip() and not line.startswith("#"):
+                group = {stem(x) for x in line.split()}
+                for g in group:
+                    _OFFICE.setdefault(g, set()).update(group)
+    return _OFFICE
+
+
 def alts(word: str) -> set[str]:
-    """The word's stem and those of its glossary group."""
+    """The word's stem and those of its glossary group; with ``CB_FIRM_GLOSSARY=1`` (order 0139, off by default) the
+    general office glossary's too (EN and FR, both ways, framing words to header concepts)."""
+    import os
     w = stem(word)
-    return _ALTS.get(w, set()) | {w}
+    extra = _office().get(w, set()) if os.environ.get("CB_FIRM_GLOSSARY") == "1" else set()
+    return _ALTS.get(w, set()) | extra | {w}
 
 
 def _found1(w: str, words: set[str]) -> bool:
