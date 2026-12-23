@@ -92,3 +92,18 @@ def test_c_the_number_not_read_is_named_plainly():
     r = {"verdict": "asks", "laws": [], "need": ["what 30 km/h stands for"], "read": [], "unread": ["30 km/h"]}
     assert RW.line(r, "en") == 'I couldn\'t check this as asked: I can\'t tell what "30 km/h" means here. Can you say?'
     assert RW.line(r, "fr").startswith("Je n'ai pas pu le vérifier : je ne sais pas ce que « 30 km/h » représente")
+
+
+def test_guard_rule_2_nothing_checked_is_said():
+    r = {"verdict": "cant_check", "laws": [], "read": [],
+         "need": ["nothing here I could check: no quantity read with what it is"]}
+    assert RW.line(r, "en").startswith("I couldn't check this: there's no quantity here")
+    assert RW.line(r, "fr").startswith("Je n'ai pas pu le vérifier : je n'y lis aucune grandeur")
+
+
+def test_a_statement_that_claims_a_drive_is_a_build_to_check():
+    from cubbyllm.worlds.request_kind import kind_of
+    assert kind_of("A wind turbine on the roof of a car that drives it with no fuel.").kind == "make"
+    assert kind_of("Une éolienne sur une voiture qui la fait avancer sans carburant.").kind == "make"
+    assert kind_of("Does a wind turbine drive a car?").kind == "ask"  # a question stays a question
+    assert kind_of("My car broke down this morning.").kind == "ask"

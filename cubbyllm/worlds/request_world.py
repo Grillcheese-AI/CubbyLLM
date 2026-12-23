@@ -46,6 +46,8 @@ _LINES = {"en": {"breaks": "I can't make that as asked: it breaks {law}{nums}.{f
                  "cant": "I can't check this yet: I need {need}.",
                  "asks": "To check this I need {need}. Can you tell me?",
                  "unread": "I couldn't check this as asked: I can't tell what {nums} {verb} here. Can you say?",
+                 "nothing": "I couldn't check this: there's no quantity here I could read with what it is, so nothing "
+                            "was checked.",
                  "read": " As I read it: {vals}.",
                  "aside": " Not part of the check: {vals}."},
           "fr": {"breaks": "Je ne peux pas le faire ainsi : cela enfreint {law}{nums}.{fix}",
@@ -53,6 +55,8 @@ _LINES = {"en": {"breaks": "I can't make that as asked: it breaks {law}{nums}.{f
                  "cant": "Je ne peux pas encore le vérifier : il me faut {need}.",
                  "asks": "Pour le vérifier, il me faut {need}. Pouvez-vous me le dire ?",
                  "unread": "Je n'ai pas pu le vérifier : je ne sais pas ce que {nums} {verb} ici. Pouvez-vous préciser ?",
+                 "nothing": "Je n'ai pas pu le vérifier : je n'y lis aucune grandeur avec ce qu'elle représente, donc "
+                            "rien n'a été vérifié.",
                  "read": " Tel que je le lis : {vals}.",
                  "aside": " Hors de la vérification : {vals}."}}
 # 0145 step 2 (Cowork, 15:24: "the reply states the values as read ... so a misreading shows")
@@ -141,6 +145,8 @@ def _said(result: dict, lang: str, L: dict, law: dict) -> str:
         held = [law[x.law].split(" (")[0] for x in result["laws"] if x.status == "holds"]
         where = "" if result.get("body", "Earth") == "Earth" else f" ({result['body']})"
         return L["holds"].format(laws=", ".join(held), where=where) + _taken(result["laws"], lang)
+    if (result.get("need") or [""])[0].startswith("nothing here I could check"):  # guard rule 2 (Cowork, 17:16)
+        return L["nothing"]
     unread = [u for u in result.get("unread") or []]
     if result["verdict"] in ("asks", "cant_check") and unread:  # 0145 (c): which number could not be read, plainly
         nums = ", ".join(f"« {u} »" if lang == "fr" else f'"{u}"' for u in unread)

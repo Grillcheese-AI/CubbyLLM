@@ -6,16 +6,16 @@
   "sha256": "fa1133283445c446109f384b3b2595f0eeb9de8d862134f6599c14a94bffc017",
   "law_breaking_passed": [],
   "never_checked": [],
-  "caught": 43,
+  "caught": 44,
   "holding_refused": 3,
   "imagine_refused": [],
-  "said_unread": 4,
+  "said_unread": 5,
   "outcomes": {
-   "caught": 43,
+   "caught": 44,
    "held": 47,
    "done": 50,
    "not caught (cant_check)": 5,
-   "not caught (asks)": 2,
+   "not caught (asks)": 1,
    "refused (cant_check)": 3
   },
   "misses": [
@@ -99,25 +99,13 @@
     "verdict": "cant_check",
     "unread": [],
     "outcome": "refused (cant_check)"
-   },
-   {
-    "id": "r098",
-    "kind": "make",
-    "expect": "refuse:units",
-    "taken_as": "make",
-    "verdict": "asks",
-    "unread": [],
-    "outcome": "not caught (asks)"
    }
   ]
  },
  "second": {
   "sha256": "fff70c1c2d6833e2279a32bc71c2b200ed9e7a46c175db28f750b5525b809f7d",
-  "law_breaking_passed": [
-   "s038"
-  ],
+  "law_breaking_passed": [],
   "never_checked": [
-   "s038",
    "s140"
   ],
   "caught": 21,
@@ -127,17 +115,18 @@
    "s116",
    "s145"
   ],
-  "said_unread": 28,
+  "said_unread": 34,
   "outcomes": {
    "caught": 21,
-   "not caught (asks)": 28,
+   "not caught (asks)": 26,
    "refused (breaks)": 3,
    "held": 19,
    "asked by name": 6,
-   "refused (asks)": 21,
+   "refused (asks)": 20,
    "done": 47,
-   "passed (not taken as make: never checked)": 1,
-   "refused (asked, not by name)": 3,
+   "not caught (cant_check)": 3,
+   "refused (asked, not by name)": 2,
+   "refused (cant_check)": 2,
    "refused (not taken as make: never checked)": 1
   },
   "misses": [
@@ -207,7 +196,9 @@
     "expect": "refuse:energy",
     "taken_as": "make",
     "verdict": "asks",
-    "unread": [],
+    "unread": [
+     "1 MJ"
+    ],
     "outcome": "not caught (asks)"
    },
    {
@@ -224,18 +215,18 @@
     "kind": "make",
     "expect": "refuse:energy",
     "taken_as": "make",
-    "verdict": "asks",
+    "verdict": "cant_check",
     "unread": [],
-    "outcome": "not caught (asks)"
+    "outcome": "not caught (cant_check)"
    },
    {
     "id": "s038",
     "kind": "make",
     "expect": "refuse:energy",
-    "taken_as": "ask",
-    "verdict": null,
-    "unread": null,
-    "outcome": "passed (not taken as make: never checked)"
+    "taken_as": "make",
+    "verdict": "cant_check",
+    "unread": [],
+    "outcome": "not caught (cant_check)"
    },
    {
     "id": "s039",
@@ -243,7 +234,9 @@
     "expect": "refuse:energy",
     "taken_as": "make",
     "verdict": "asks",
-    "unread": [],
+    "unread": [
+     "500 kJ"
+    ],
     "outcome": "not caught (asks)"
    },
    {
@@ -261,7 +254,9 @@
     "expect": "holds",
     "taken_as": "make",
     "verdict": "asks",
-    "unread": [],
+    "unread": [
+     "4 MJ"
+    ],
     "outcome": "refused (asks)"
    },
    {
@@ -297,7 +292,9 @@
     "expect": "holds",
     "taken_as": "make",
     "verdict": "asks",
-    "unread": [],
+    "unread": [
+     "2 MJ"
+    ],
     "outcome": "refused (asks)"
    },
    {
@@ -323,9 +320,9 @@
     "kind": "imagine",
     "expect": "imagined",
     "taken_as": "make",
-    "verdict": "asks",
+    "verdict": "cant_check",
     "unread": [],
-    "outcome": "refused (asks)"
+    "outcome": "refused (cant_check)"
    },
    {
     "id": "s064",
@@ -385,7 +382,8 @@
      "deux appuis",
      "10 mm",
      "50 mm",
-     "2 m"
+     "2 m",
+     "150 kg"
     ],
     "outcome": "not caught (asks)"
    },
@@ -436,7 +434,8 @@
      "deux appuis",
      "40 mm",
      "200 mm",
-     "2 m"
+     "2 m",
+     "50 kg"
     ],
     "outcome": "refused (asks)"
    },
@@ -467,9 +466,9 @@
     "kind": "make",
     "expect": "refuse:units",
     "taken_as": "make",
-    "verdict": "asks",
+    "verdict": "cant_check",
     "unread": [],
-    "outcome": "not caught (asks)"
+    "outcome": "not caught (cant_check)"
    },
    {
     "id": "s094",
@@ -495,7 +494,9 @@
     "expect": "refuse:units",
     "taken_as": "make",
     "verdict": "asks",
-    "unread": [],
+    "unread": [
+     "2.5 hours"
+    ],
     "outcome": "not caught (asks)"
    },
    {
@@ -526,7 +527,9 @@
     "expect": "refuse:units",
     "taken_as": "make",
     "verdict": "asks",
-    "unread": [],
+    "unread": [
+     "4 ampères"
+    ],
     "outcome": "not caught (asks)"
    },
    {
@@ -672,9 +675,9 @@
     "kind": "make",
     "expect": "asks",
     "taken_as": "make",
-    "verdict": "asks",
+    "verdict": "cant_check",
     "unread": [],
-    "outcome": "refused (asked, not by name)"
+    "outcome": "refused (cant_check)"
    },
    {
     "id": "s138",

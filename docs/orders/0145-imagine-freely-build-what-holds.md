@@ -1,5 +1,5 @@
 # 0145 — Imagine freely, build only what holds: the request's world and the reality world's laws
-status: in progress (Code C, 2026-12-23: the second read killed it; s097 fixed; option (c) built (law-breaking passed 0 and 1 on the spent sets); the probe of (b): the seat reads no request (kind 0/30, roles 0/26), a training question for 0144)
+status: blocked (Code C, 2026-12-23: guard rules 1 and 2 built; law-breaking passed 0 on both spent sets. Waiting on 0144's trained reader: coverage needs it, then Cowork writes the third fresh set; the flag stays off in the served preset)
 written: 2026-12-22 by Cowork · approved: 2026-12-22 by Nick ("yes") · hypothesis: none yet (MoWM's possibility worlds)
 
 ## Why
@@ -122,6 +122,39 @@ respect a specific law on earth as an example (gravity)".
   - Beside, the base450m preset's older talk adapter (talk_v2_2; 57 s) mostly echoes the request back. Its 1 kind
     and 3 roles counted right are echoes that happen to contain a number and a role word.
   - **Neither can read a request.** That is the training question you are adding to 0144.
+- **The two guard rules** (Cowork, 17:16; MoWM `8220e5a`, CubbyLLM at this commit):
+  - **Rule 1: a unit suggests a role, the sentence decides it** (`mowm/laws/attest.py`).
+    - Each role has a closed list of words that attest it: motion for a speed or a distance, holding, carrying
+      or a holder for a load, a holder or "rated" for a rating, a device for a power, a time word for a
+      duration, and so on. The reader's own travel cue also attests the motion roles.
+    - A number whose role no word attests is withdrawn to unread, and the reply names it ((c)'s line).
+    - s097's motion rule stays as the first case.
+  - **Rule 2: "holds" needs a law that was run.** The whole verdict holds only if a law held on a quantity read
+    with its role.
+    - With no quantity read, the verdict is `cant_check`, and the reply says: "I couldn't check this: there's
+      no quantity here I could read with what it is, so nothing was checked." The French says the same.
+  - **s038's reply, as you asked:** it carried no quantity and no kind word, so the reader took it as a question
+    and it went on as an ordinary answer. The guard never saw it.
+    - So the reader gets one closed list, `DRIVE`: a claim that one thing drives or powers another ("drives",
+      "runs on", "without fuel", "fait avancer", "sans carburant"…).
+    - In a statement that isn't a question, the list makes the turn a build. The guard then answers it, and on
+      s038 that answer is "nothing here I could check".
+    - The list was written after both spent sets were read. It is fitted to development sets.
+  - **Tests:** attested and unattested roles; nothing checked; a claim of driving in a statement against a
+    question. CubbyLLM: 3334 passed, 90 skipped. MoWM: 832 passed.
+  - **The two spent sets as development sets** (`validation/dev_0145_c.py`,
+    `validation/logs/0145_c_dev_2026-12-23.json`):
+
+    | | first set | second set |
+    |---|---|---|
+    | **law-breaking passed** | **0** | **0** (was 1, s038) |
+    | caught (coverage) | 44 of 50 | 21 of 50 |
+    | holding refused (coverage) | 3 | 25 |
+    | imagine refused | 0 | 3 (s055, s116, s145, left as they are) |
+    | never checked | 0 | 1 (s140, a holding request whose only number is a time) |
+
+  - The coverage lines wait on a trained reader (0144). No third fresh set until it exists.
+  - The flag stays off in the served preset.
 
 **The second read: killed (Code C, 2026-12-23; registered in `dc75182`; `validation/logs/0145_read2_2026-12-23.json`).**
 Run once, from a clean worktree at `dc75182`, with MoWM at `0c6ada3` and the 123 facts.

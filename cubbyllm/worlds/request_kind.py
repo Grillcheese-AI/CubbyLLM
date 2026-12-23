@@ -54,6 +54,19 @@ MAKE = (
     "poutre", "porte-à-faux", "ballon", "fusée", "navire", "vaisseau", "roue",
     "dynamo", "pompe", "treuil", "grue", "drone", "sonde", "capsule",
 )
+# 0145 (Cowork, 17:16, guard rule 2): a statement that claims one thing drives or powers another is a build to check,
+# with or without a number ("a wind turbine on a car's roof that drives it with no fuel"); the guard then checks it,
+# or says plainly there was nothing it could check. Written after both spent sets were read (development sets).
+DRIVE = (
+    # EN
+    "drives", "drive it", "powers", "power it", "runs on", "runs without", "runs forever", "keeps running",
+    "without fuel", "with no fuel", "no fuel", "without a battery", "with no battery", "without power",
+    "with no power", "forever", "perpetual", "on its own power", "free energy",
+    # FR
+    "fait avancer", "fait tourner", "fait rouler", "fait voler", "alimente", "fonctionne sans", "tourne sans",
+    "roule sans", "avance sans", "sans carburant", "sans batterie", "sans énergie", "sans électricité",
+    "à l'infini", "pour toujours", "mouvement perpétuel", "énergie gratuite",
+)
 HOW_TO = ("how do i", "how to", "how can i", "how would i", "how should i", "how do we", "how can we",
           "comment faire", "comment construire", "comment fabriquer", "comment puis-je", "comment je peux",
           "comment peut-on", "comment on")
@@ -134,4 +147,8 @@ def kind_of(text: str) -> RequestKind:
     if q and not _QUESTION.search(text):
         return RequestKind("make", body_of(text), (q.group(0).strip(),),
                            "a physical quantity, no kind word: unclear counts as make")
+    drive = _found(t, DRIVE)
+    if drive and not _QUESTION.search(text) and "?" not in text:
+        return RequestKind("make", body_of(text), tuple(w for _, w in drive),
+                           "a claim that something drives or powers something: a build to check")
     return RequestKind("ask", None, (), "neither an imagine nor a make word")
