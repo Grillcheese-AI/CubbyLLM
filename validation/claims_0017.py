@@ -75,6 +75,7 @@ def score(rows: list[dict]) -> dict:
             "split_rows": split[:20], "not_quite": nq, "not_quite_state_held": nq_held,
             "near_line": round(nq_held / nq, 4) if nq else None,
             "right": sum(1 for r in rows if r["verdict"] in RIGHT[r["kind"]]),
+            "subject_by_store": sum(1 for r in rows if r.get("subject_by") == "store"),
             "gate": {"wrong_0": not wrong, "invariance_100": not split, "near_80": (nq_held / nq >= 0.8) if nq else None}}
 
 
@@ -116,6 +117,7 @@ def run(claims: str, out: str, until_pause: pathlib.Path) -> None:
                                     "read_x": got.get("x"), "read_tail": got.get("tail"),
                                     "verdict": c.get("verdict") if rec.get("kind") == "claim" else "not_read",
                                     "why": c.get("why"), "held_value": c.get("held_value"), "asked": c.get("asked"),
+                                    "subject_by": c.get("subject_by"),
                                     "reply": rec.get("reply") or rec.get("answer"), "turn_kind": rec.get("kind"),
                                     "t_s": round(time.perf_counter() - t, 2)}, ensure_ascii=False) + "\n")
                 f.flush()
