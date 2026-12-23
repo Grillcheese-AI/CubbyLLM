@@ -13,7 +13,15 @@ Every value comes from a source the order or Nick named, with its page; none is 
   Table 3 for air, and from the standard atomic weights for helium and hydrogen (CIAAW 2024; NIST's Atomic Weights
   and Isotopic Compositions the same). Hydrogen's weight is an interval: its upper end is used, the heavier gas
   lifting less, so a lift is never overstated. Hot air has no fact (its temperature is the request's).
-- **Wood** (with ``--wood``): the builder ``wood_strengths_0145.py``'s rows, as they are.
+- **Wood** (with ``--wood``): the builder ``wood_strengths_0145.py``'s rows, as they are; and the plain word's fact,
+  ``bending:wood``, the lowest modulus of rupture over every species and condition (green is the lower where both
+  are given), naming the species. MOR is a breaking stress: a wood "holds" means it would not break, not that it
+  would not bend for good (Cowork, 2026-12-23, 12:46).
+- **Metals** (with ``--metals``, ``metal_strengths_0145.py``'s output): the plain words' facts, ``strength:steel``,
+  ``strength:aluminium`` and ``strength:titanium``, each the family's lowest tensile yield (Fty) over every table
+  read, every basis (A, B, S) and thickness, naming the grade. Yield, the conservative one: no build that would
+  bend for good is said to hold. 356.0's averages are out of every floor (Cowork, 12:46). No pure copper or iron is
+  in MIL-HDBK-5J, and a copper alloy never stands for copper: those words keep "can't check".
 
 The out file goes beside the worlds store; ``cubby_serve.laws_bridge`` hands it to the checks (``$CUBBY_LAW_FACTS``).
 
@@ -54,10 +62,41 @@ def facts() -> dict:
     }
 
 
+PLAIN = ("steel", "aluminium", "titanium")
+
+
+def wood_word(wood: dict) -> dict:
+    """``bending:wood``: the lowest species value, its species and condition named."""
+    rows = [(v[0], k, v[1]) for k, v in wood.items() if k.startswith("bending:wood:")]
+    if not rows:
+        return {}
+    val, key, src = min(rows)
+    species, cond = key.split(":")[2], key.split(":")[3]
+    grade = f"{species.replace('_', ' ')}, {'green' if cond == 'green' else '12% moisture'}"
+    return {"bending:wood": [val, src + ", the lowest of its species", {
+        "grade": grade, "basis": "modulus of rupture (a breaking stress: 'holds' means it would not break)"}]}
+
+
+def metal_words(metals: dict) -> dict:
+    """``strength:<word>``: the family's lowest Fty over every table read (``metal_strengths_0145``'s floors)."""
+    out = {}
+    for word in PLAIN:
+        w = metals["floors"].get(word, {}).get("Fty")
+        if w and not w["unread_below"]:
+            out[f"strength:{word}"] = [w["ksi"] * 6_894_757.293168, f"MIL-HDBK-5J (2003), Table {w['table']}, p. "
+                                       f"{w['page']}: the lowest Fty of the {word} tables read, {w['ksi']:g} ksi",
+                                       {"grade": w["name"], "basis": "tensile yield (Fty)"}]
+    return out
+
+
 def main() -> None:
     out = facts()
     if "--wood" in sys.argv:
-        out.update(json.load(open(sys.argv[sys.argv.index("--wood") + 1], encoding="utf-8"))["facts"])
+        wood = json.load(open(sys.argv[sys.argv.index("--wood") + 1], encoding="utf-8"))["facts"]
+        out.update(wood)
+        out.update(wood_word(wood))
+    if "--metals" in sys.argv:
+        out.update(metal_words(json.load(open(sys.argv[sys.argv.index("--metals") + 1], encoding="utf-8"))))
     json.dump(out, open(sys.argv[1], "w", encoding="utf-8"), indent=1)
     print(json.dumps({k: round(v[0], 5) for k, v in out.items() if not k.startswith("bending:wood")}, indent=1))
     print(len(out), "facts")

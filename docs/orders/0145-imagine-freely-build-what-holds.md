@@ -64,6 +64,34 @@ respect a specific law on earth as an example (gravity)".
 
 ## Report
 <!-- Claude Code fills this in, then sets status: review -->
+**The plain material words, on Cowork's four rules (Code C, 2026-12-23; Cowork, 12:46). Built and checked end to
+end; the 150-request read has not run.**
+- **The rule:** a request naming only "steel", "aluminium", "titanium" or "wood" gets the lowest sourced value, and
+  the reply names the grade.
+  - Metals use tensile yield (Fty), the lowest over every table read, every basis and thickness:
+    - steel 26 ksi = 179 MPa (AISI 301 and related stainless steels, p. 2-223);
+    - aluminium 9.5 ksi = 65.5 MPa (5052, p. 3-220);
+    - titanium 25 ksi = 172 MPa (commercially pure, p. 5-7).
+  - Wood uses the modulus of rupture: 27 MPa (balsam poplar, green, Wood Handbook Table 5-3a). The reply says that
+    for wood "holding means it would not break; it may still bend".
+  - 356.0's sand-casting averages are out of every floor; 5J has no other table marked so.
+  - Copper and iron stay "can't check".
+- **Found and fixed on the way** (MoWM `710faf4`): a wire, rod or beam that the materials law checked within its
+  strength under the load is now what holds the load up.
+  - Before, "hang 100 kg from a steel wire of 100 mm²" passed the materials law, but the whole verdict was "can't
+    check", because the support law asked for a rating.
+  - Support still asks what holds a load when no member was checked.
+- **Commits:**
+  - MoWM `code-c-0145`: `57db1c1` (a fact may carry its grade and basis into the verdict) and `710faf4`. MoWM's
+    suite: 796 passed.
+  - CubbyLLM: this commit. `law_facts_0145.py --metals` writes the plain-word facts.
+  - Tests: `tests/builders/test_law_facts_0145_words.py` (2) and `test_request_world_0145.py` (one more).
+- **End to end on the real checker:**
+  - "Hang a 100 kg load from a steel wire with a cross-section of 10 mm²": holds under support, materials and
+    units, "The steel is taken as AISI 301 and Related Stainless Steels, the weakest on record."
+  - A wood cantilever 1 m long, 20 × 2 cm, with 10 kg at its end: holds, with the wood note.
+  - A copper wire: "I can't check this yet".
+
 **Metals from MIL-HDBK-5J (Code C, 2026-12-23): facts built, not yet served (they wait on the generic-name rule).**
 - **Files:** `validation/builders/metal_strengths_0145.py` (tests: `tests/builders/test_metal_strengths_0145.py`, 5). The
   output, `metal_strengths_5J.json`, sits beside the other law facts in the worlds store's `laws_0145\`.

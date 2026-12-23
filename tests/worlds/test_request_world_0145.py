@@ -93,3 +93,17 @@ def test_ask_and_flag_off_are_todays(monkeypatch, flags):
 def test_the_line_in_french():
     res = {"verdict": "cant_check", "laws": [], "need": ["la masse"]}
     assert RW.line(res, "fr") == "Je ne peux pas encore le vérifier : il me faut la masse."
+
+
+def _held(material, grade, basis):
+    mat = NS(law="materials", status="holds", fix=None,
+             numbers={"material": material, "grade": grade, "basis": basis, "stress_Pa": 1.0, "strength_Pa": 2.0})
+    return {"verdict": "holds", "body": "Earth", "laws": [NS(law="support", status="holds", numbers={}), mat]}
+
+
+def test_a_plain_word_names_the_grade_it_was_taken_as_and_wood_says_what_holding_means():
+    steel = RW.line(_held("steel", "AISI 301 and Related Stainless Steels", "tensile yield (Fty)"), "en")
+    assert steel.endswith("The steel is taken as AISI 301 and Related Stainless Steels, the weakest on record.")
+    wood = RW.line(_held("wood", "balsam poplar, green", "modulus of rupture (a breaking stress)"), "en")
+    assert wood.endswith("For wood, holding means it would not break; it may still bend.")
+    assert "ne pas casser" in RW.line(_held("wood", "balsam poplar, green", "modulus of rupture"), "fr")

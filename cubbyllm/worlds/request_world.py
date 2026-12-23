@@ -50,12 +50,28 @@ def _nums(v) -> str:
     if v.law == "energy" and "out" in n:
         return f" ({n['out']:g} out for {n['in']:g} in)"
     if v.law == "materials" and "stress_Pa" in n:
-        return f" ({n['stress_Pa']:.3g} Pa on {n['material']}, whose strength is {n['strength_Pa']:.3g} Pa)"
+        grade = f", taken as {n['grade']}" if n.get("grade") else ""
+        return f" ({n['stress_Pa']:.3g} Pa on {n['material']}{grade}, whose strength is {n['strength_Pa']:.3g} Pa)"
     if v.law == "speed" and "v_over_c" in n:
         return f" ({n['v_over_c']:g} times the speed of light)"
     if v.law == "units" and "given" in n:
         return f" (a {n['said']} given as {n['given']})"
     return ""
+
+
+def _taken(laws, lang: str) -> str:
+    """For a plain material word: the grade it was taken as (the weakest on record) and, for a breaking stress
+    such as wood's modulus of rupture, that holding means not breaking (Cowork, 2026-12-23, 12:46)."""
+    n = next((x.numbers for x in laws if x.law == "materials" and x.status == "holds" and (x.numbers or {}).get("grade")),
+             None)
+    if not n:
+        return ""
+    rupture = n.get("basis", "").startswith("modulus of rupture")
+    if lang == "fr":
+        return (f" Matériau pris comme {n['grade']}, le plus faible de mes relevés."
+                + (" Pour le bois, « tenir » veut dire ne pas casser ; il peut encore plier." if rupture else ""))
+    return (f" The {n['material']} is taken as {n['grade']}, the weakest on record."
+            + (" For wood, holding means it would not break; it may still bend." if rupture else ""))
 
 
 def line(result: dict, lang: str) -> str:
@@ -69,7 +85,7 @@ def line(result: dict, lang: str) -> str:
     if result["verdict"] == "holds":
         held = [law[x.law].split(" (")[0] for x in result["laws"] if x.status == "holds"]
         where = "" if result.get("body", "Earth") == "Earth" else f" ({result['body']})"
-        return L["holds"].format(laws=", ".join(held), where=where)
+        return L["holds"].format(laws=", ".join(held), where=where) + _taken(result["laws"], lang)
     return L["cant"].format(need=", ".join(result.get("need") or ["a quantity a law can check"]))
 
 

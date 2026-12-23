@@ -35,6 +35,8 @@ NUM = re.compile(r"(?<![\w.\-])(\d{1,3}(?:\.\d)?)[a-z]?(?![\w.\-])")
 FAMILY = {"2": "steel", "3": "aluminium", "4": "magnesium", "5": "titanium", "6": "heat_resistant",
           "7.2": "beryllium", "7.3": "copper_alloy", "7.4": "multiphase", "7.5": "fibre_laminate"}
 COMMON = {"steel", "aluminium", "magnesium", "titanium"}  # the families a plain word may stand for
+AVERAGES = {"3.9.4.0(b)": "5J's footnote b: its sand-casting column is 'not minimum values, but based upon average "
+                          "of not less than four specimens' (Cowork, 2026-12-23: out of every floor)"}
 LO, HI = 5.0, 400.0  # ksi: anything outside is not a strength (a footnote, a page number, a year)
 
 
@@ -62,7 +64,9 @@ def _name(lines: list[str], i: int) -> str:
     name = re.split(r"\s{3,}|Specification|Alloy \.|Form \.|Basis|Mechanical|\bTable\b", name)[0]
     alloy = next((x for x in lines[i:i + 12] if re.match(r"\s*Alloy\s*\.", x)), "")
     alloy = re.sub(r"\s+", " ", alloy.split(". .")[-1].strip(" .")) if alloy else ""
-    return re.sub(r"\s+", " ", (name + (f" ({alloy})" if alloy and alloy not in name else ""))).strip(" -,")
+    name = re.sub(r"\s+", " ", (name + (f" ({alloy})" if alloy and alloy not in name else ""))).strip(" -,")
+    name = re.sub(r"(\d)(and)\b", r"\1 \2", name)               # "301and" as the PDF runs it together
+    return re.sub(r"([a-z]{3,})[a-e](?:,[a-e])+\b", r"\1", name)  # footnote marks: "Relateda,b,c"
 
 
 def _lows(block: list[str]) -> dict:
@@ -174,7 +178,7 @@ def floors(rows: list[dict]) -> dict:
     good as what it was taken over: those must be checked on their pages before the floor stands)."""
     out: dict = {}
     for fam in sorted({r["family"] for r in rows}):
-        rs = [r for r in rows if r["family"] == fam]
+        rs = [r for r in rows if r["family"] == fam and r["table"] not in AVERAGES]
         for k in ("Ftu", "Fty"):
             w = min((r for r in rs if k in r), key=lambda r: r[k], default=None)
             if not w:
