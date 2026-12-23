@@ -914,3 +914,31 @@ set on them).
 - **Then:** the nucleus at the pick, compared with the nerve's spikes; if it still loses more than 3 points, its own
   grid is written here first. A1 and the STG are read again on the pick after that, still on the tuning half.
 - **Cost:** about 20 minutes a point on three processes; no card.
+
+**18. The nucleus's grid, written before it runs** (Nick, 2026-12-23: "write the nucleus grid now"; it runs after
+section 17's fibre pick; development speakers only).
+- **Why:** on today's nerve the bushy cells lose 5.0 points against the nerve's spikes clean and 8.2 at 10 dB, and the
+  choppers 6.3 and 7.4 (section 16). The cells were set on synthetic sounds; on speech they clip weak channels to zero.
+- **Today's cells:**
+  - **bushy, one a channel:** a 0.5 ms membrane, firing at 1.5 coincident spikes, a 0.7 ms refractory period;
+  - **chopper, one a channel:** the count above its spontaneous mean, minus 0.5 × its sidebands (2 to 4 channels
+    away), into a 5 ms integrator firing at 1, a 1 ms refractory period.
+- **The options** (nucleus options, off by default: today's cells, bit for bit):
+  - **(i) sideband inhibition:** subtractive (today), or divisive: `drive / (1 + g × sidebands)`, with g set so the mean
+    drive over clean tuning speech equals the subtractive one's (a rule, not a fit);
+  - **(ii) chopper population:** one a channel (today), or three, at gains of 0.5, 1 and 2 times today's (staggered
+    thresholds, so weak and strong channels both drive one);
+  - **(iii) bushy cells:** today's, or kept only in the channels under 2 kHz (where fibres phase-lock), their threshold
+    set so their mean rate over clean tuning speech equals today's bushy rate there (a rule, set on speech, not tones).
+- **The points:** 2 × 2 × 2 = 8, on the fibre pick's nerve (with its count scaling).
+- **What is read:** the tuning half, clean and at 10 dB, the reflex off; manner under `FROZEN` (the cap, ten folds by
+  speaker) on the bushy cells, on the choppers, and on the two together (A1's input). The nerve's spikes at the pick
+  are the reference.
+- **The pick:** the highest mean of clean and 10 dB on the bushy and choppers together; within 0.5 points, the fewest
+  changes. **The line, reported:** the nucleus within 3 points of the nerve's spikes at both levels. If it is still
+  more than 3 under, that is written here before anything else is tried.
+- **Then:** A1 and the STG read again on the pick's nucleus (the tuning half), and their own settings checked again
+  (stage A's speech calibration, stage B's pick). Still no gated read before Nick's fresh takes, at settings frozen
+  before them.
+- **Watched, not picked on:** the spiking health of each population (rate, dead share, share over 150 Hz), since with
+  many fibres scaled to six the counts fluctuate less and a fixed threshold can stop firing in quiet channels.
