@@ -41,7 +41,7 @@ HERE = pathlib.Path(__file__).resolve().parent
 FRENCH = ("mls_french_dev", "mls_french_test", "mls_french_9_hours", "worldspeech_fr_ca")
 REFLEX_FILE = HERE / "hearing_0131" / "reflex.json"          # the reflex's constants, written by the setting rule
 LONG_S = 30                         # an item over this (WorldSpeech's longest, to 87 s) takes ~8 GB: read one at a time
-_SHEET = None
+_SHEETS: dict = {}
 
 
 def lang_of(set_name: str) -> str:
@@ -56,15 +56,20 @@ def items(dev: pathlib.Path, sets: list[str]) -> list[tuple[str, str, str]]:
     return out
 
 
-def _sheet():
-    global _SHEET
-    if _SHEET is None:
+def _sheet(a1_offset: float | None = None):
+    """The sheet calibrated at rest (today's rule); with ``a1_offset`` (section 11's stage A), A1's offset set to it and
+    the STG's offsets set again at rest on the A1 it gives."""
+    if a1_offset not in _SHEETS:
         from cubbyllm.ear.cortex import nucleus as Nu
         from cubbyllm.ear.cortex.cochlea import Cochlea
-        from cubbyllm.ear.cortex.sheet import Sheet
-        _SHEET = Sheet()
-        _SHEET.calibrate(Nu.nucleus(Cochlea()(np.zeros(2 * FS))))
-    return _SHEET
+        from cubbyllm.ear.cortex.sheet import Sheet, _neurons
+        sh, nuc = Sheet(), Nu.nucleus(Cochlea()(np.zeros(2 * FS)))
+        sh.calibrate(nuc)
+        if a1_offset is not None:
+            sh.a1_offset = float(a1_offset)
+            sh.calibrate_stg(_neurons(sh.a1_currents(sh.drive(nuc)) + np.float32(sh.a1_offset)))
+        _SHEETS[a1_offset] = sh
+    return _SHEETS[a1_offset]
 
 
 def one(job: dict) -> str:
@@ -89,7 +94,7 @@ def one(job: dict) -> str:
         x = N.mix(x, job["noise"], float(job["cond"]), pathlib.Path(job["rirs"]))
     nerve = Cochlea(seed=131, reflex=job["reflex_constants"] if job["reflex"] == "on" else None)(x)
     nuc = Nu.nucleus(nerve)
-    r = _sheet()(nuc)
+    r = _sheet(job.get("a1_offset"))(nuc)
     T = len(x) // 16
     bm2 = nerve["bm"].astype(np.float64) ** 2
     fb = bm2[:, :T * 16].reshape(bm2.shape[0], T, 16).mean(2)
@@ -135,7 +140,8 @@ def jobs(a) -> list[dict]:
                 out.append({"wav": str(dev / s / spk / f"{utt}.wav"), "align": str(j), "lang": lang_of(s),
                             "manner": tables[lang_of(s)], "cond": c, "reflex": rf, "reflex_constants": consts,
                             "noise": noise.get(f"{s}/{spk}/{utt}"), "rirs": a.rirs,
-                            "out": str(cache / f"{c}_{rf}" / s / f"{spk}__{utt}.npz")})
+                            "a1_offset": a.a1_offset,
+                            "out": str(cache / (f"{c}_{rf}" + (f"_{a.tag}" if a.tag else "")) / s / f"{spk}__{utt}.npz")})
     out.sort(key=lambda d: -os.path.getsize(d["wav"]))       # the longest first, so the pool ends evenly
     return out
 
@@ -151,6 +157,8 @@ def main() -> None:
     ap.add_argument("--conds", default="clean")
     ap.add_argument("--reflex", default="off")
     ap.add_argument("--workers", type=int, default=6)
+    ap.add_argument("--a1-offset", type=float, default=None, help="section 11's stage A: A1's offset set on speech")
+    ap.add_argument("--tag", default="", help="a suffix for the cache's run folders (e.g. a1_03)")
     ap.add_argument("--only", help="a JSON list ({'items': ['set/speaker/utt', ...]}): in the sets it names, only these")
     a = ap.parse_args()
     js = jobs(a)

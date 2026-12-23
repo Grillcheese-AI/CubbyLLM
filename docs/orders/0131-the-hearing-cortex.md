@@ -728,7 +728,7 @@ only).
   what the STG loses. **A1 clean already loses 23.4 points on nasals** (approximants 9.5): by the rule below, stage A
   runs.
 
-**The rework's grid** (proposed; nothing runs before Cowork's yes). All off by default (meta keys at today's values,
+**The rework's grid** (Nick's go, 2026-12-23: "run it"; written before any of it ran). All off by default (meta keys at today's values,
 today's outputs bit for bit), development material only.
 - **The split, so the pick is not read on the material it was picked on:** the gate's 147 speakers split by seed 131
   into a tuning half (74) and a check half (73). The grid is decoded on the tuning half; the check half is read once,
