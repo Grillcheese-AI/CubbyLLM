@@ -198,9 +198,19 @@ work on its files.
 - **On the four spent rounds, as development sets:** 0 wrong, and every absent row "I don't know".
 - **Coverage reported by round,** for N and M, with the count of binds refused and why.
 - **Before round 5 is written:** the new base answers at least as many N rows as today's tiers on each spent round
-  (round 1: on its answer rows; round 2: 34 with the 16th's tiers; round 3: 25; round 4: 22), with 0 wrong. Under
+  (today's tiers, both flags on, measured before the build and written into the Report), with 0 wrong. Under
   that it cannot reach the line, and the design is looked at again before a round is spent.
 - **Round 5,** fresh, on round 3's rule: 65% of N, 70% of M, 57 of 60 absent, the kill at one wrong.
+- **The bars, today's tiers measured before the build** (`fc8edb3`'s firm code, both flags on, a clean worktree;
+  `validation/logs/firm_0139_bars_r{1,2,3,4}_2026-12-23.json`):
+
+  | round | N right | M right | absent | wrong |
+  |---|---|---|---|---|
+  | 1 (no forms: its answer rows) | 28 of 100 | — | 60 of 60 | 0 |
+  | 2 | 27 of 42 | 20 of 36 | 60 of 60 | 8 (r2-164 … r2-176: the rate-card key gap, "$92" against the file's 92) |
+  | 3 | 34 of 47 (partly fitted by the glossary) | 21 of 35 | 60 of 60 | 0 |
+  | 4 | 22 of 46 | 14 of 36 | 60 of 60 | 1 (r4-047) |
+
 - **The fitted count:** every rule added after seeing a spent round's rows is counted in the Report (3 so far, from
   the prototype: the row whose key is the mention; never the key as the attribute; a named header fixes the
   attribute).
