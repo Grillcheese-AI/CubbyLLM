@@ -65,10 +65,12 @@ def _add(out, place, ev, cov):
     c |= cov
 
 
-def mitchell(base: pathlib.Path) -> dict[str, dict[str, tuple[set, set]]]:
+def mitchell(base: pathlib.Path, series=None) -> dict[str, dict[str, tuple[set, set]]]:
+    """``series``: the Mitchell series to read (1j passes them spliced across pages); default, one per page."""
     out: dict[str, dict] = {k: {} for k in COUNTRY_KINDS}
-    for line in open(base / M.SERIES, encoding="utf-8"):
-        s = json.loads(line)
+    if series is None:
+        series = [json.loads(line) for line in open(base / M.SERIES, encoding="utf-8")]
+    for s in series:
         k = TABLE[s["table"]]
         vals = {int(y): float(v) for y, v in s["values"].items()}
         ev, cov = set(), set()
@@ -123,9 +125,9 @@ def drought(base: pathlib.Path) -> dict[str, tuple[set, set]]:
     return {p: ({y for y, v in s.items() if v <= O.DROUGHT}, set(s)) for p, s in O.drought(base).items()}
 
 
-def load(base: pathlib.Path) -> dict[str, dict[str, tuple[set, set]]]:
+def load(base: pathlib.Path, series=None) -> dict[str, dict[str, tuple[set, set]]]:
     return {"eruption": eruptions(base), "cold": cold(base), "war": war(base), "drought": drought(base),
-            **mitchell(base)}
+            **mitchell(base, series)}
 
 
 class Places:
