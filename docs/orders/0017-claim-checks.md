@@ -64,7 +64,24 @@ question. Under the kill line, **agreeing with a false premise is a wrong answer
 - **Commits:**
 - **Files:**
 - **Tests:**
-- **Measured:**
+- **Measured** (the home card, the served preset with `CB_CLAIM_CHECK=1`, its own chat store and ask history; the
+  store-built bench, 200 claims × 3 phrasings, 53 in French, sha256 `6c1a3cbf…711194`):
+  - **Run 1** (`b4b5723`): the reading came from `premise.screen` alone. 0 wrong, 100% invariant, but 597 of 600
+    turns read "not held": the loop was never reached (the reason is above).
+  - **Run 2** (the rule of `557edee`, built in `6c540c6`): **0 wrong of 600; invariance 100% (200 of 200).** Log:
+    `validation/logs/claims_0017_store_run2_2026-12-23.jsonl` (`.score.json`); 2.9 s a turn.
+    - **true:** yes on 13 claims (39 turns). Can't confirm on 12 claims the loop holds only "at one point" (present
+      capitals); on 4 it answered another value; on the rest the loop found nothing.
+    - **false, near, unknown:** all can't confirm. "No" and "not quite" are off: the loop's record lists no hop
+      values. So the near line (80% of not-quite replies stating the held value) is not measured.
+  - **What "no" will need, from run 2's 4 true claims the loop answered otherwise:**
+    - X must match by the item, or its aliases in both languages, not its words: French "Erevan" against the loop's
+      "Yerevan"; "Atchison" against "Atchison Kansas". With "no" on, both would have been wrong.
+    - Two of the loop's certified answers look wrong (not yet checked against Wikidata): Pieter Brueghel the Elder
+      "born in Marseille"; Sabine Bau "born in Takarazuka". The claim check stays "can't confirm" on them. They are
+      the loop's own errors (H-E15's line), and every "no" would inherit them.
+    - On the false claims, the loop's certified values were right (Kingstown, Praia, Niamey, Tirana): there a "no"
+      would have been right.
 - **Not verified here:**
 - **Found on the way:**
 - **Questions:**
