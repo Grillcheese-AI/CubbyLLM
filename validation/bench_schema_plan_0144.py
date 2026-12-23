@@ -53,6 +53,24 @@ def mount(schema: dict, work: pathlib.Path):
     return idx, TypedFirm(idx)
 
 
+def seat_bind(typed, question: str, answer: str) -> dict:
+    """The seat's ``file | key | column`` as a bind the VM certifies, else a refusal (a reply naming no cell)."""
+    import re
+    from cubbyllm.reasoning.planner import QuestionPlan, Triple
+    m = re.search(r"([\w./-]+\.csv)\s*\|\s*([^|]+?)\s*\|\s*([^|\n]+?)\s*\.?$", answer.strip(), re.M)
+    if not m:
+        return {"bound": False, "why": "seat_no_cell"}
+    file, key, col = (g.strip() for g in m.groups())
+    rows = [r for r in typed.rows if r["key"].lower() == key.lower() and any(c["place"]["file"] == file for c in r["cells"])]
+    cells = [(r, c) for r in rows for c in r["cells"] if c["header"].lower() == col.lower() and c["place"]["file"] == file]
+    if len(cells) != 1:
+        return {"bound": False, "why": "seat_cell_not_found"}
+    row, cell = cells[0]
+    plan = QuestionPlan(relations=[None], tail=f"{cell['header'].lower()} of {row['key']}", n_hop=1)
+    return {"bound": True, "plan": plan, "triple": Triple(obj=cell["value"], rel=cell["header"].lower(), subj=row["key"]),
+            "question": question, "row": row, "rows": [row], "cell": cell, "kind": None, "proposer": "seat 450M"}
+
+
 def score(s: dict, out: dict) -> str:
     """right | refused_right | wrong | refused | disagree."""
     if out["kind"] == "dont_know":
@@ -74,7 +92,8 @@ def main(argv=None) -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--set", required=True)
     ap.add_argument("--sha256", required=True)
-    ap.add_argument("--row", choices=("binder",), required=True)
+    ap.add_argument("--row", choices=("binder", "seat"), required=True)
+    ap.add_argument("--answers", help="row seat: the seat's raw answers (seat_plan_0144.py's output)")
     ap.add_argument("--limit", type=int, default=None, help="development only: the first N samples")
     ap.add_argument("--out", required=True)
     a = ap.parse_args(argv)
@@ -82,6 +101,12 @@ def main(argv=None) -> int:
     if hashlib.sha256(raw).hexdigest() != a.sha256:
         raise SystemExit("the set's sha256 is not the one given")
     samples = [json.loads(x) for x in raw.decode("utf-8").splitlines() if x.strip()][: a.limit]
+    seat = {}
+    if a.row == "seat":
+        seat = {r["id"]: r["answer"] for r in map(json.loads, pathlib.Path(a.answers).read_text(encoding="utf-8").splitlines())}
+        missing = [x["id"] for x in samples if x["id"] not in seat]
+        if missing:
+            raise SystemExit(f"{len(missing)} samples have no seat answer")
     session = cc.CubelangSession()
     vm = (lambda source, fn: session.run(source, fn=fn))
     mounted, recs = {}, []
@@ -93,7 +118,7 @@ def main(argv=None) -> int:
                 mounted.clear()                         # one firm resident at a time
                 mounted[key] = mount(s["schema"], tmp / key)
             idx, typed = mounted[key]
-            b = binder.bind(typed, s["question"])
+            b = binder.bind(typed, s["question"]) if a.row == "binder" else seat_bind(typed, s["question"], seat[s["id"]])
             out = certify.certify(idx, typed, b, vm)
             recs.append({"id": s["id"], "family": s["family"], "pair": f"{s['q_lang']} on {s['schema_lang']}",
                          "cross": s["cross"], "refusal": s["refusal"], "got": score(s, out),
@@ -109,7 +134,8 @@ def main(argv=None) -> int:
            "by_family": by(lambda r: r["family"]), "by_pair": by(lambda r: r["pair"]),
            "by_cross": by(lambda r: str(r["cross"])), "refusals_why": dict(collections.Counter(
                r["why"] for r in recs if r["got"] in ("refused", "refused_right"))), "rows": recs,
-           "proposer": binder.PROPOSER, "n_fitted": len(binder.FITTED)}
+           "proposer": binder.PROPOSER if a.row == "binder" else "seat 450M",
+           "n_fitted": len(binder.FITTED) if a.row == "binder" else 0}
     pathlib.Path(a.out).write_text(json.dumps(log, indent=1, ensure_ascii=False), encoding="utf-8")
     print(json.dumps({"row": a.row, "n": len(samples), "right": tally["right"], "of_answerable": n_ans,
                       "refused_right": tally["refused_right"], "of_no_plan": len(samples) - n_ans,

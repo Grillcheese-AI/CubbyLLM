@@ -133,3 +133,15 @@ def test_the_bench_scores_a_value_against_the_generators_place():
     assert B.score(s, {"kind": "dont_know"}) == "refused"
     assert B.score({"plan": None}, {"kind": "answer", "value": "1", "places": []}) == "wrong"
     assert B.score({"plan": None}, {"kind": "dont_know"}) == "refused_right"
+
+
+def test_the_seats_answer_binds_only_a_cell_the_firm_has(tmp_path):
+    sys.path.insert(0, str(ROOT / "validation"))
+    import bench_schema_plan_0144 as B
+    s = next(s for s in G.generate("dev", 60, 11) if s["plan"] and not s["plan"]["hops"])
+    _idx, typed = B.mount(s["schema"], tmp_path)
+    p = s["plan"]
+    b = B.seat_bind(typed, s["question"], f"{p['file']} | {p['subject']} | {p['relation']}")
+    assert b["bound"] and b["cell"]["value"] == s["answer"]
+    assert not B.seat_bind(typed, s["question"], "refuse | key | column.")["bound"]
+    assert not B.seat_bind(typed, s["question"], f"{p['file']} | X-0000 | {p['relation']}")["bound"]
