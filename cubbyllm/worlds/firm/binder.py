@@ -37,7 +37,18 @@ FRAMING = {"currently", "actuellement", "recorded", "enregistre", "according", "
            "listed", "file", "files", "fichier", "fichiers", "our", "notre", "nos", "firm", "entreprise"}
 FITTED = ("the row whose key is the mention, over rows that mention it", "never the key as the attribute",
           "a named header fixes the attribute (a type mismatch refuses)",
-          "one key, several rows: the row whose other cells the question names (r2-045, r3-061)")
+          "one key, several rows: the row whose other cells the question names (r2-045, r3-061)",
+          "a name inside a longer name named is no mention (r2-002)",
+          "the codes inside a name, and the name without them, are aliases (r2-015, r2-020)",
+          "a year under a header that is not money is a date (r2-003)")
+
+
+def _by_alias(typed, f: str) -> list[dict]:
+    """Rows named by an alias; a name inside a longer one named ("Saint-Rémi" in "Saint-Rémi Hydro") is no mention."""
+    hits = [(r, a) for r in typed.rows for a in r["aliases"] if _named(f, a)]
+    names = {a for _r, a in hits}
+    longest = {a for a in names if not any(a != b and _named(b, a) for b in names)}
+    return [r for r in {id(r): r for r, a in hits if a in longest}.values()]
 
 
 def kind_of(question: str) -> set[str] | None:
@@ -61,7 +72,7 @@ def bind(typed, question: str) -> dict:
     own = [r for r in typed.rows if r["key"] and _named(f, W.fold(r["key"]))]
     if len({(r["file"], r["key"]) for r in own}) > 1 and len({W.fold(r["key"]) for r in own}) > 1:
         return {"bound": False, "why": "two_things"}
-    rows = own or [r for r in typed.rows if any(_named(f, a) for a in r["aliases"])]
+    rows = own or _by_alias(typed, f)
     if not rows:
         return bind_fact(typed, question, f, want, content)
     if len({W.fold(r["key"]) for r in rows}) > 1:
@@ -76,6 +87,7 @@ def bind(typed, question: str) -> dict:
         else:
             return {"bound": False, "why": "two_rows_of_one_key"}
     named = {w for r in rows for a in ({W.fold(r["key"])} | r["aliases"]) if _named(f, a) for w in W.bag(a)}
+    named |= {w for r in rows for w in W.bag(r["key"])}  # the thing's own name ("level" in "the level L-1")
     named |= {w for r in rows for w in W.bag(r["cells"][0]["header"] if r["cells"] else "")}   # the thing's own table:
     named |= {w for r in rows for w in W.bag(r["file"].replace("/", " ").replace("_", " ").rsplit(".", 1)[0])}  # "project"
     named_words = {w for w in content if W.stem(w) in named or w in named}

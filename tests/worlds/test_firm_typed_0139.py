@@ -161,3 +161,21 @@ def test_a_document_named_by_two_words_binds_its_labelled_fact(tmp_path):
     assert b.get("thing") == "document" and (out["kind"], out["value"]) == ("answer", "Nora Lind")
     assert binder.bind(t, "Who painted the field safety procedure?")["why"] in ("no_attribute", "word_left_over")
     idx.close()
+
+
+def test_aliases_the_code_in_a_name_the_name_without_it_and_the_longest_name_named(tmp_path):
+    root = tmp_path / "Firm"
+    (root / "equipment").mkdir(parents=True)
+    (root / "equipment" / "inventory.csv").write_text(
+        "Item,Serial,Purchased\nDrone D-1,AQ4-118,2023\nDigital level L-1,771045,2021\n", encoding="utf-8")
+    (root / "clients").mkdir()
+    (root / "clients" / "client_list.csv").write_text(
+        "Client no,Client,City\nC-104,Saint-Remi Hydro,Laval\nC-108,Brook Farms,Saint-Remi\n", encoding="utf-8")
+    store = tmp_path / "s.sqlite"
+    nightly.run(root, store, lambda *_: None)
+    idx = FirmIndex(store)
+    t = TypedFirm(idx)
+    assert binder.bind(t, "What is the serial number of the drone?")["triple"].obj == "AQ4-118"
+    assert binder.bind(t, "When was the level L-1 purchased?")["triple"].obj == "2021"
+    assert binder.bind(t, "What city is Saint-Remi Hydro in?")["triple"].obj == "Laval"
+    idx.close()

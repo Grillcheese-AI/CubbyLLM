@@ -54,9 +54,24 @@ def _people_orgs(idx) -> tuple[set[str], set[str]]:
     return people, orgs - people
 
 
+CODE = re.compile(r"(?<![\w-])[A-Z]{1,4}-\d[\dA-Z]*(?![\w-])")
+YEAR = re.compile(r"^(?:19|20)\d{2}$")
+
+
+def _aliases(value: str) -> set[str]:
+    """A name, the codes inside it ("L-1" in "Digital level L-1") and the name without them ("digital level")."""
+    out = {W.fold(value)}
+    codes = CODE.findall(value)
+    out |= {W.fold(c) for c in codes}
+    rest = W.fold(CODE.sub(" ", value)).strip(" -,")
+    if codes and len(rest) >= 3:
+        out.add(" ".join(rest.split()))
+    return out
+
+
 def type_of(header: str, value: str, people: set[str], orgs: set[str]) -> str:
     v, h = (value or "").strip(), W.fold(header or "")
-    if DATE.match(v):
+    if DATE.match(v) or (YEAR.match(v) and not MONEY_HEAD.search(h)):
         return "date"
     if ID.match(v):
         return "id"
@@ -93,7 +108,7 @@ class TypedFirm:
             key["cells"].append({"header": header or "", "value": value, "type": t,
                                  "place": {"file": path, "cell": f"{sheet}!{ref}" if sheet else ref}})
             if t in ("text", "org", "person", "id") and len(value.strip()) >= 3:
-                key["aliases"].add(W.fold(value.strip()))
+                key["aliases"] |= _aliases(value.strip())
         for f in idx.facts():
             value = (f["value"] or "").strip()
             self.facts.append({"file": f["path"], "label": f["subject"] or "", "value": value,
