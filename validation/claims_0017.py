@@ -1,0 +1,114 @@
+"""validation/claims_0017.py -- order 0017's bench: each claim's three phrasings through the board's path, scored.
+
+The served preset (today's flags) with ``CB_CLAIM_CHECK=1``, its own empty chat store and ask history (the bench's
+questions neither feed the sleep cycle nor land in the board's turns), under the card's lock; resumable (a rerun
+skips the phrasings already in ``--out``) and stopped between turns by ``PAUSE-CARD`` at master's root.
+
+Scored by the order's lines (pre-registered):
+- **wrong:** a yes on a false, near or unknown claim; a no or not quite on a true one. The line: 0.
+- **invariance:** one verdict for the three phrasings of a claim, for 100% of claims.
+- **near misses:** of the not-quite replies, at least 80% state the held value.
+A phrasing the turn does not read as a claim is counted apart (``not_read``), with what it said.
+
+    python validation/claims_0017.py --set validation/claims_0017_store.local.jsonl --out validation/logs/claims_0017_store_<date>.jsonl
+    python validation/claims_0017.py --read <that .jsonl>
+"""
+from __future__ import annotations
+
+import argparse
+import collections
+import json
+import os
+import pathlib
+import sys
+import time
+
+ROOT = pathlib.Path(__file__).resolve().parents[1]
+sys.path[:0] = [str(ROOT), str(ROOT / "validation")]
+__wiring__ = "STANDALONE"
+
+WRONG = {"true": {"no", "not_quite"}, "false": {"yes"}, "near": {"yes"}, "unknown": {"yes"}}
+RIGHT = {"true": {"yes"}, "false": {"no", "not_quite"}, "near": {"no", "not_quite"},
+         "unknown": {"cant_confirm", "no", "not_quite"}}
+
+
+def score(rows: list[dict]) -> dict:
+    by = collections.defaultdict(list)
+    for r in rows:
+        by[r["claim"]].append(r)
+    out = collections.Counter()
+    wrong, split, nq, nq_held = [], [], 0, 0
+    for cid, rs in by.items():
+        kind = rs[0]["kind"]
+        for r in rs:
+            v = r["verdict"]
+            out[f"{kind}:{v}"] += 1
+            if v in WRONG[kind]:
+                wrong.append({k: r[k] for k in ("claim", "text", "verdict", "reply")})
+            if v == "not_quite":
+                nq += 1
+                nq_held += bool(r.get("held_value") and r["held_value"] in (r.get("reply") or ""))
+        if len({r["verdict"] for r in rs}) != 1:
+            split.append({"claim": cid, "verdicts": [r["verdict"] for r in rs], "texts": [r["text"] for r in rs]})
+    n = len(by)
+    return {"claims": n, "turns": len(rows), "counts": dict(sorted(out.items())), "wrong": len(wrong),
+            "wrong_rows": wrong, "invariant": n - len(split), "invariance": round((n - len(split)) / max(1, n), 4),
+            "split_rows": split[:20], "not_quite": nq, "not_quite_state_held": nq_held,
+            "near_line": round(nq_held / nq, 4) if nq else None,
+            "right": sum(1 for r in rows if r["verdict"] in RIGHT[r["kind"]]),
+            "gate": {"wrong_0": not wrong, "invariance_100": not split, "near_80": (nq_held / nq >= 0.8) if nq else None}}
+
+
+def run(claims: str, out: str, until_pause: pathlib.Path) -> None:
+    import talk_modes_0118 as T
+    from off_0140 import boot, fresh_store
+    from cubbyllm.card_lock import hold
+    from cubby_serve import post
+    os.environ["CB_CLAIM_CHECK"] = "1"
+    rows = [json.loads(x) for x in open(claims, encoding="utf-8")]
+    done = {(d["claim"], d["i"]) for d in map(json.loads, open(out, encoding="utf-8"))} if os.path.exists(out) else set()
+    todo = [(r, i, t) for r in rows for i, t in enumerate(r["phrasings"]) if (r["id"], i) not in done]
+    print(f"{len(rows)} claims, {len(done)} phrasings done, {len(todo)} to go", flush=True)
+    if not todo:
+        return
+    hist = pathlib.Path(out).with_suffix(".history.jsonl")
+    with hold("code-a: 0017 claims bench"):
+        t0 = time.perf_counter()
+        brain = boot(None, fresh_store(out) + ("--history", str(hist)))
+        T.instrument(brain)
+        print(f"booted in {time.perf_counter() - t0:.0f}s", flush=True)
+        import types
+        with open(out, "a", encoding="utf-8") as f:
+            for r, i, text in todo:
+                if until_pause.exists():
+                    print("PAUSE-CARD: stopped; rerun the same line to resume", flush=True)
+                    return
+                t = time.perf_counter()
+                rec = post._board_turn(types.SimpleNamespace(), brain, text, {"use_ask": True})
+                c = rec.get("claim") or {}
+                f.write(json.dumps({"claim": r["id"], "i": i, "kind": r["kind"], "lang": r["lang"], "text": text,
+                                    "verdict": c.get("verdict") if rec.get("kind") == "claim" else "not_read",
+                                    "why": c.get("why"), "held_value": c.get("held_value"), "asked": c.get("asked"),
+                                    "reply": rec.get("reply") or rec.get("answer"), "turn_kind": rec.get("kind"),
+                                    "t_s": round(time.perf_counter() - t, 2)}, ensure_ascii=False) + "\n")
+                f.flush()
+
+
+def main(argv=None) -> int:
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--set")
+    ap.add_argument("--out")
+    ap.add_argument("--read")
+    a = ap.parse_args(argv)
+    if a.read:
+        rep = score([json.loads(x) for x in open(a.read, encoding="utf-8")])
+        pathlib.Path(a.read).with_suffix(".score.json").write_text(json.dumps(rep, indent=1, ensure_ascii=False) + "\n",
+                                                                   encoding="utf-8")
+        print(json.dumps({k: rep[k] for k in ("claims", "turns", "wrong", "invariance", "near_line", "gate")}))
+        return 0
+    run(a.set, a.out, ROOT / "PAUSE-CARD")
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())
