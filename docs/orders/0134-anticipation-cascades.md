@@ -667,6 +667,97 @@ of the method, not a discovery. Leads 2 and 3 are "leads on data read before", n
   - the line.
   - It reads no anomaly and no window mean.
 
+**Step 1m: modern shocks nobody chose, outcomes as amounts** (Build 4q; Nick's yes, 2026-12-23, through Cowork,
+15:09: "modern data, by amounts, from shocks nobody chose"). Written for Cowork's review; nothing of it has run, and
+no value of its data has been read. 1l's method (superposed epochs, a shared offset, blocks), in months.
+
+- **The shocks (A): five kinds, from physical and disaster records only.** Each shock keeps its kind, start month,
+  country and size.
+  - **Earthquakes:** NOAA NCEI HazEL's significant earthquakes (held: `older_1i/hazel`). Size: deaths, with the
+    magnitude beside. Floor: magnitude 6.0 or more and deaths 1 or more.
+  - **Eruptions:** HazEL's significant eruptions (held: `noaa_eruptions`). Size: deaths, with the VEI beside. Floor:
+    VEI 2 or more, or deaths 1 or more.
+  - **Storms, floods, droughts:** EM-DAT (held, Nick's personal licence), its natural group only: "Storm", "Flood"
+    and "Drought".
+    - Size: deaths for storms and floods; people affected for droughts, since EM-DAT rarely gives drought deaths.
+    - Floor: deaths 10 or more (storms and floods); affected 100,000 or more (droughts).
+  - **Not a shock:** an event without a start month, or without a country; the counts left out go in the manifest.
+  - **Size bands, for dose:** deaths 1-9, 10-99, 100-999, 1,000+; affected 10^5-10^6, 10^6-10^7, 10^7+.
+  - **A clean baseline** (1l's rule in months): a shock counts only if no other shock of the five kinds, above its
+    floor, hit the same country in the 6 months before it. Shocks are taken in time order; kept and skipped counts by
+    kind go in the manifest.
+  - **DesInventar** (held, 83 countries, sub-national): beside only. Its records are by municipality, with no event
+    id across them; joining them into shocks is a step of its own. Cited by institution (UNDRR).
+- **The outcomes (B): amounts, never yes/no.**
+  - **B1, news attention** (held: the GDELT history's `counts`, every event read, by day, root and country,
+    2015-02-18 on):
+    - A country's events in a month as a share of all events that month, summed over roots; B1 = log(share + 0.5 /
+      the month's total), so that a month with none stays finite.
+    - **Read before:** these months (2017-2023) were read in 1b-1g as yes/no root events. Volume is another
+      measure, but the months are not new; the Report says so.
+  - **B2, local food prices:** WFP's market prices (HDX), the lead Cowork named.
+    - **Not fetched, licence unread:** HDX's page answered 403 to the fetch. Per the rules, no way round it was
+      tried, so B2 waits on the licence being read in a browser (Cowork or Nick) and on a download (open data, about
+      100 MB if it is the global file; to be checked).
+    - **Seasons:** B2 = the year-on-year log change (log p_t - log p_{t-12}), per market and commodity. A month is
+      compared with the same month of the year before, so the seasonal cycle cancels. Then the median over the
+      country's markets and commodities in that month. Each series needs 24 months with values.
+    - **Very high inflation is out:** a country-month whose median year-on-year change is above log 2 (prices
+      doubled) is not read. The count goes in the manifest.
+  - **Out of 1m:**
+    - **The World Bank's Pink Sheet** is world prices. A local shock moves them only through a large producer, so it
+      needs a producer-share table, which is not held. Its licence is also unread: the catalog entry Cowork named is
+      the Global Economic Monitor (CC BY 4.0), and the site's general terms are non-commercial without derivatives.
+    - **Twelve Data:** not held. Its terms allow storing data "solely for Internal Use", but for the free tier "not
+      … for commercial purposes", within the storage times in its documentation, and with deletion within 30 days of
+      ending. That is an internal-research fit at most; a step of its own if wanted.
+- **Places:**
+  - EM-DAT and WFP use ISO3, HazEL a country name, and GDELT FIPS 10-4. A crosswalk (ISO3 ↔ FIPS ↔ name) is
+    written from GDELT's own country-level places and the names, with every unmatched name listed in the manifest
+    and never guessed.
+  - GDELT's country-level places also give each country's centroid, for the wrong-place control.
+- **The method, in months** (m0 = the shock's start month):
+  - **The effect:** for a shock, the mean of B over the window minus its mean over the baseline months m-6 to m-1.
+    It needs 2 window months and 4 baseline months with values.
+    - B1 window: m0 to m+1. Beside: m+2 to m+6, to show how long it lasts.
+    - B2 window: m+1 to m+6. A price moves after the harvest or the market is hit, not in the shock's month.
+  - **The composite:** the mean over shocks, each counted once.
+  - **p:** every shock of the kind is shifted by one shared offset k months, circularly within B's span, with k
+    from 12 to the span less 12. The baseline rule and the statistic are then recomputed. 10,000 draws, seed 0,
+    two-sided: (1 + draws at least as far from 0) / 10,001.
+  - **Interval:** blocks by country (one country's shocks share reporters and markets): 1,000 resamples, seed 0,
+    the 2.5th and 97.5th percentiles.
+- **The three controls, named now:**
+  1. **Positive:** a large disaster is followed by more news on its place. All five kinds pooled, the top two bands
+     (deaths 100+, or affected 10^6+), B1, the learning part.
+  2. **Negative: nothing leads into an earthquake.** B1 and B2 over the 3 months before an earthquake (m-3 to m-1)
+     minus m-9 to m-4: a change there is a false find.
+     - **Eruptions are kept out of this control, beside only.** A volcano's unrest is reported before it erupts
+       (alerts, evacuations), so news can rise before an eruption, and that would not be a false find.
+     - Storms are forecast, so they are out too.
+  3. **Wrong place:** each shock is also given to one far country of similar size. It is the country with the
+     nearest mean B1 share over the 12 months before, at least 3,000 km between centroids, and with no shock of
+     its own in either window. The effect there should be nil: its 95% interval holds 0.
+- **Learn early, score late:**
+  - **Held-out countries:** a country is held out if the first hex digit of sha256(its ISO3) is 0-3, about a
+    quarter. The list is fixed by that rule alone.
+  - **The learning part:** shocks starting up to 2019-12, in the other countries.
+  - **The scored part:** shocks from 2020-01 to 2023-12, in every country, and the held-out countries' shocks up
+    to 2019.
+  - **2024 and 2025** may be learned from and are never scored again (4c). 1m reads neither, so that "early" stays
+    early.
+  - **2026** stays out: its one read was step 4's.
+- **The family:** the 5 kinds × B1 and B2 = 10 pairs (B2's five only once its licence and data are in). The two
+  controls are outside it.
+  - BH at q = 0.1 on the learning part.
+  - Minimum effects: B1 +0.10 log points (a tenth more of the news); B2 +0.02 (two points more of year-on-year
+    price growth).
+- **The 1m manifest** (`validation/logs/history_1m_manifest_<date>.json`, committed before the read): each kind's
+  shocks kept, left out and skipped, with the reasons; the crosswalk and its unmatched names; the held-out
+  countries; the wrong-place pairs; B's months and series by country. It reads no window mean and no effect.
+- **What passes:** a seed link for 0134's router, kept with its record: "after shocks like this, B changed by this
+  much, in M of K cases it never learned from". It is said as a scenario, never as a fact.
+
 **Step 2: the router reacts** (`CB_ANTICIPATE=1`).
 
 5. **Matching.** Each new event is matched against the links that act: an archive day, a page read in a turn, or an
@@ -931,6 +1022,31 @@ The count never changes whether a link acts: the record decides that.
   - **Always reported:** the control by record and in native units, with years 3-5 beside; the key years kept and
     skipped; leads 2 and 3's statistic, interval, p, markets and rows.
   - **After 1l,** where link-learning goes is Nick's call (Cowork asks him). The worlds stay either way.
+
+- **Step 1m** (Build 4q; proposed, for Cowork's review, before any of its data is read):
+  - **The positive control's line:** the pooled effect on B1 is above 0, with p ≤ 0.05 and its 95% interval wholly
+    above 0, on the learning part. If it fails, the read is "not powered": places and dates do not line up across
+    the sources, and nothing else in 1m is lined.
+  - **The negative control:** the earthquake pre-window's effect on B1 (and on B2 once it is in) has p > 0.05.
+    - A pass there counts as one false find. It is reported beside the family's count, and the family's passes are
+      read against it.
+  - **Wrong place:** for every pair that passes, the wrong-place effect's 95% interval holds 0. A pair whose effect
+    is as large at the far country is not a local link, and fails.
+  - **A link passes** when all of these hold:
+    - it survives BH at q = 0.1 on the learning part;
+    - on the scored part: the same sign, p ≤ 0.05, and the 95% interval wholly on that side of 0;
+    - the scored effect is at least its outcome's minimum (B1 0.10, B2 0.02);
+    - the wrong-place interval holds 0.
+  - **Dose:** each passing link is reported by size band. A link whose top band's effect is not above its lowest
+    band's is reported as "weaker" (it still passes).
+  - **Always reported:** each pair's learned and scored effect, interval, p and shocks; the controls; the counts
+    left out by reason; B1's months that were read before in 1b-1g; B2's status (waiting on its licence, or read).
+  - **Rights:**
+    - EM-DAT is Nick's personal licence: his research runs on this machine, and the log holds results only (counts,
+      effects, intervals), never a row.
+    - HazEL is cited as NOAA NCEI / WDS, GDELT as GDELT, and DesInventar by institution (UNDRR).
+    - WFP is recorded once its licence is read.
+    - WorldReasoner stays out.
 
 ## Constraints
 - Rules in `CLAUDE.md` hold. No external model writes or scores a link.
