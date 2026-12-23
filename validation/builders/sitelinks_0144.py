@@ -40,11 +40,11 @@ def count(path: str, top: int = 140_000_000, log=print) -> tuple:
     import numpy as np
     counts = np.zeros(top, dtype=np.uint16)
     sites: dict[str, int] = {}
-    rows = t0 = 0
+    rows, next_log = 0, 20_000_000
     t0 = time.perf_counter()
     with gzip.open(path, "rb") as f:
-        for line in f:
-            if not line.startswith(b"INSERT INTO"):
+        for line in f:                                     # the rows may follow "INSERT ... VALUES" on lines of
+            if line.startswith((b"CREATE", b"  `", b"  PRIMARY", b"  UNIQUE", b"  KEY")):   # their own: every line
                 continue
             for m in ROW.finditer(line):
                 rows += 1
@@ -57,8 +57,9 @@ def count(path: str, top: int = 140_000_000, log=print) -> tuple:
                     if q >= len(counts):
                         counts = np.concatenate([counts, np.zeros(q - len(counts) + 1_000_000, dtype=np.uint16)])
                     counts[q] += 1
-            if rows and rows % 20_000_000 < 50_000:
+            if rows >= next_log:
                 log(f"  {rows:,} rows, {time.perf_counter() - t0:.0f} s")
+                next_log += 20_000_000
     return counts, rows, sorted(s for s, ok in sites.items() if ok), sorted(s for s, ok in sites.items() if not ok)
 
 

@@ -4,11 +4,13 @@ The main entities are ranked by the number of Wikipedias with an article on them
 Each one's facts come from the hot store (the 2025-12-29 dump; Wikidata is CC0), by the rules Cowork approved on
 2026-12-23:
 - **kind:** person (P31 human), taxon (P31 taxon), event (a class under occurrence, Q1190554, within 6 subclass
-  steps), work, organisation and place (the store's roots table), else other; the first in that order.
+  steps, not under time interval, Q186081, and dated by P585, P580 or P582: a sport is no event), work, place and organisation (the store's roots
+  table), else other; the first in that order (place before organisation: a country reaches both).
 - **properties:** the kind's list, in order; the first 8 an entity holds are its facts; at most 2 values a property
   (most Wikipedias first).
 - **values that change** (the time-sensitive set): kept with their date, "since <year>" (P580) or "in <year>" (P585);
-  with none, a current holder is said "as of" the dump. An ended one is not a fact (``wd_store_values.kept``).
+  with none, a current holder is said "as of" the dump. An ended statement (P582) is no fact on any relation: in the
+  weights it would read as today's (the pilot's "Paris is in the Kingdom of France").
 - **P31:** kept when its value has 30 or more Wikipedias; else the first class up P279, at most 2 steps, with 30 or
   more; else dropped.
 - **left out:** anything ``wd_store_values.say`` cannot say; a value with no English (or ``mul``) label. A value with
@@ -41,9 +43,16 @@ PROPS = {  # Cowork approved, 2026-12-23 (inbox): the order is the priority
     "event": [31, 585, 580, 582, 276, 17, 361, 710, 1120],
     "taxon": [225, 105, 171, 1843, 141, 183, 9714],
     "other": [31, 279, 361, 527, 571, 138, 17, 495]}
-ORDER = ("person", "taxon", "event", "work", "organisation", "place", "other")
+ORDER = ("person", "taxon", "event", "work", "place", "organisation", "other")   # place before organisation:
+#   a country reaches the organisation root through "state" (the pilot of 2026-12-23 read France as an organisation)
 MAX_FACTS, MAX_VALUES, MIN_P31, DUMP_YEAR = 8, 2, 30, "2025"
 DATED = {580: "since", 585: "in"}
+# Calendar items (a day, a month, a year, a decade, a century): every Wikipedia has one a day, so they crowd the top
+CALENDAR = {"Q14795564", "Q47150325", "Q3186692", "Q577", "Q39911", "Q578", "Q36507", "Q47018901", "Q18602249"}
+# Wikimedia's own pages, whose sitelinks top the count (the Main Page, templates, categories): never a main entity
+INTERNAL = {"Q5296", "Q4167836", "Q11266439", "Q4167410", "Q13406463", "Q15184295", "Q14204246", "Q4663903",
+            "Q17633526", "Q19842659", "Q20010800", "Q11753321", "Q15647814", "Q17362920", "Q21528878",
+            "Q22808320", "Q24046192", "Q26267864", "Q56005592", "Q59541917", "Q97303168", "Q13442814"}
 
 
 class Store:
@@ -93,10 +102,11 @@ def kind_of(st: Store, q: str, roots) -> str:
     for _ in range(6):
         front = [c for f in front for c in st.items(f, 279) if c not in seen]
         seen |= set(front)
-        if "Q1190554" in seen:
-            return "event"
+    dated = any(s.get("pid") in (585, 580, 582) for s in st.get(q).get("statements", []))
+    if "Q1190554" in seen and "Q186081" not in seen and dated:   # an occurrence with a date of its own: not a month,
+        return "event"                                           # not a sport or a religion ("hobby", "sport")
     got = set().union(*(roots.of(c) for c in classes)) if roots is not None and classes else set()
-    for k, root in (("work", "work"), ("organisation", "organisation"), ("place", "place")):
+    for k, root in (("work", "work"), ("place", "place"), ("organisation", "organisation")):   # a state reaches both
         if root in got:
             return k
     return "other"
@@ -117,6 +127,11 @@ def _p31(st: Store, v: str, why: collections.Counter) -> str | None:
     return None
 
 
+def _ent(s: dict) -> str:
+    v = s.get("value")
+    return v.get("entity", "") if isinstance(v, dict) else ""      # "somevalue" / "novalue" are strings
+
+
 def facts(st: Store, q: str, kind: str, why: collections.Counter) -> list[dict]:
     from cubbyllm.worlds import wd_store_values as vals
     from cubbyllm.worlds.hdc_world import TIME_SENSITIVE
@@ -132,21 +147,32 @@ def facts(st: Store, q: str, kind: str, why: collections.Counter) -> list[dict]:
         sts = [s for s in e.get("statements", []) if s.get("pid") == pid]
         keep = [s for s in sts if vals.kept(s, pid in ts)]
         why["ended_or_not_best"] += len(sts) - len(keep)
+        ended = [s for s in keep if any(qp == vals.END_TIME for qp, _v in s.get("hot_qualifiers", []))]
+        if ended:                                        # in the weights an ended statement reads as today's
+            why["ended_dropped"] += len(ended)           # ("Paris is in the Kingdom of France"): none is a fact here
+            keep = [s for s in keep if s not in ended]
         if pid == 31:
-            keep = [{**s, "value": {"entity": c}} for s in keep if "entity" in (s.get("value") or {})
-                    for c in [_p31(st, s["value"]["entity"], why)] if c]
-        ents = [s["value"]["entity"] for s in keep if "entity" in (s.get("value") or {})]
-        keep.sort(key=lambda s: -st.n((s.get("value") or {}).get("entity", "")))
+            keep = [{**s, "value": {"entity": c}} for s in keep if _ent(s) for c in [_p31(st, _ent(s), why)] if c]
+        ents = [_ent(s) for s in keep if _ent(s)]
+        keep.sort(key=lambda s: -st.n(_ent(s)))
         if len(keep) > MAX_VALUES:
             why["cut_at_2_values"] += len(keep) - MAX_VALUES
             keep = keep[:MAX_VALUES]
         en, fr = st.labels(ents, "en"), st.labels(ents, "fr")
+        said_here: set = set()
         for s in keep:
+            if len(out) >= MAX_FACTS:
+                why["cut_at_8_facts"] += 1
+                break
             v = s["value"]
             said = vals.say(v, nodes.get(s.get("value_node") or ""), meta.get("datatype"), en)
             if said is None:
                 why["unsayable"] += 1
                 continue
+            if said in said_here:                        # two classes walked up to one ("state", "state")
+                why["duplicate_value"] += 1
+                continue
+            said_here.add(said)
             said_fr = vals.say(v, nodes.get(s.get("value_node") or ""), meta.get("datatype"), fr)
             why["no_french_value"] += said_fr is None
             when = None
@@ -161,7 +187,7 @@ def facts(st: Store, q: str, kind: str, why: collections.Counter) -> list[dict]:
                 when = when or {"how": "as_of", "date": DUMP_YEAR}
                 why[f"dated_{when['how']}"] += 1
             out.append({"q": q, "kind": kind, "pid": pid, "rel_en": meta.get("en"), "rel_fr": meta.get("fr"),
-                        "value_id": v.get("entity"), "value_en": said, "value_fr": said_fr, "when": when})
+                        "value_id": _ent(s) or None, "value_en": said, "value_fr": said_fr, "when": when})
     return out
 
 
@@ -188,6 +214,12 @@ def main(argv=None) -> int:
         q = f"Q{int(i)}"
         if not st.get(q).get("found"):
             absent += 1
+            continue
+        if q in INTERNAL or set(st.items(q, 31)) & INTERNAL:
+            why["skipped_wikimedia_internal"] += 1
+            continue
+        if set(st.items(q, 31)) & CALENDAR:
+            why["skipped_calendar"] += 1
             continue
         k = kind_of(st, q, roots)
         got = facts(st, q, k, why)
