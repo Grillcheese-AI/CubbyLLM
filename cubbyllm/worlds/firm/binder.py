@@ -36,7 +36,8 @@ KINDS = [  # (regex on the folded question, the types it takes); the first that 
 FRAMING = {"currently", "actuellement", "recorded", "enregistre", "according", "selon", "register", "registre",
            "listed", "file", "files", "fichier", "fichiers", "our", "notre", "nos", "firm", "entreprise"}
 FITTED = ("the row whose key is the mention, over rows that mention it", "never the key as the attribute",
-          "a named header fixes the attribute (a type mismatch refuses)")
+          "a named header fixes the attribute (a type mismatch refuses)",
+          "one key, several rows: the row whose other cells the question names (r2-045, r3-061)")
 
 
 def kind_of(question: str) -> set[str] | None:
@@ -65,6 +66,15 @@ def bind(typed, question: str) -> dict:
         return {"bound": False, "why": "no_thing"}
     if len({W.fold(r["key"]) for r in rows}) > 1:
         return {"bound": False, "why": "two_things"}
+    if len(rows) > 1:                                    # one key, several rows (a person's trainings, r2-045): the
+        k = W.fold(rows[0]["key"])                       # thing is the row whose other cells the question also names
+        named_rows = [r for r in rows if any(_named(f, a) for a in r["aliases"] - {k})]
+        if len(named_rows) == 1:
+            rows = named_rows
+        elif len({r["file"] for r in rows}) == len(rows) and not named_rows:
+            pass                                         # one row a file: the same thing in each (a disagreement)
+        else:
+            return {"bound": False, "why": "two_rows_of_one_key"}
     named = {w for r in rows for a in ({W.fold(r["key"])} | r["aliases"]) if _named(f, a) for w in W.bag(a)}
     named |= {w for r in rows for w in W.bag(r["cells"][0]["header"] if r["cells"] else "")}   # the thing's own table:
     named |= {w for r in rows for w in W.bag(r["file"].replace("/", " ").replace("_", " ").rsplit(".", 1)[0])}  # "project"
@@ -90,7 +100,7 @@ def bind(typed, question: str) -> dict:
     header, key = cell["header"], row["key"]
     plan = QuestionPlan(relations=[None], tail=f"{header.lower()} of {key}", n_hop=1)
     return {"bound": True, "plan": plan, "triple": Triple(obj=cell["value"], rel=header.lower(), subj=key),
-            "row": row, "cell": cell, "kind": sorted(want) if want else None, "proposer": PROPOSER}
+            "row": row, "rows": rows, "cell": cell, "kind": sorted(want) if want else None, "proposer": PROPOSER}
 
 
 def _kind_word(word: str, want: set[str] | None) -> bool:

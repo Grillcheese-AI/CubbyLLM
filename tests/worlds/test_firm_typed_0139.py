@@ -121,3 +121,20 @@ def test_two_values_are_the_files_disagreeing_with_both_places(typed):
     b = binder.bind(typed, "What is the fee for project R-11?")
     out = C.certify(None, typed, b, _vm_echo)
     assert out["kind"] == "disagree" and len(out["places"]) == 2 and out["proposer"] == "the typed binder (rules)"
+
+
+def test_one_key_several_rows_the_thing_is_the_row_the_question_names(tmp_path):
+    root = tmp_path / "Firm"
+    (root / "hr").mkdir(parents=True)
+    (root / "hr" / "training_records.csv").write_text(
+        "Name,Course,Completed,Expires\nIngrid Solberg,First aid,2024-01-10,2027-06-30\n"
+        "Ingrid Solberg,WHMIS,2023-05-09,2026-05-09\n", encoding="utf-8")
+    store = tmp_path / "s.sqlite"
+    nightly.run(root, store, lambda *_: None)
+    idx = FirmIndex(store)
+    t = TypedFirm(idx)
+    b = binder.bind(t, "When does Ingrid Solberg's WHMIS training expire?")
+    out = C.certify(idx, t, b, _vm_echo)
+    assert (out["kind"], out["value"]) == ("answer", "2026-05-09")            # never the two courses as a disagreement
+    assert binder.bind(t, "When does Ingrid Solberg's training expire?")["why"] == "two_rows_of_one_key"
+    idx.close()

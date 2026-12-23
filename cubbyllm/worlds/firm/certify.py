@@ -46,7 +46,8 @@ def certify(idx, typed, bound: dict, run_fn) -> dict:
     if not bound.get("bound"):
         return out
     t, cell, row = bound["triple"], bound["cell"], bound["row"]
-    vals = typed.values(row["key"], cell["header"])
+    same = bound.get("rows") or [row]                    # the thing's own rows only: one a file, or the one named
+    vals = [c for r in same for c in r["cells"] if W.fold(c["header"]) == W.fold(cell["header"])]
     if len({W.fold(v["value"]) for v in vals}) > 1:
         return {**out, "kind": "disagree", "why": "the files disagree",
                 "values": [{"value": v["value"], "place": v["place"]} for v in vals],
