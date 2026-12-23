@@ -445,3 +445,38 @@ by-value count (24 of 36) beside. The scorer was right: the reply dropped the ce
 - **So:** the conditions are strict, and they bring back a quarter of what the passage rule cost, with nothing wrong.
   Round 3, Cowork's read, can run with the flag on.
 
+### Round 3's read (Code A, 2026-12-23; Cowork's set, sha256 `2312ccec…193ab7cc4`, checked first)
+- **How it ran:** once per configuration, from a clean worktree at `c7e96f0`, with the line computed from the order's
+  percentages (65% of N, 70% of M, 80% for the product, rounded up). No network attempt in either. Logs:
+  `validation/logs/firm_0139_read3_on_2026-12-23.json` (the line) and `_off_` (beside it).
+
+  | line | `CB_FIRM_PASSAGES=1` (the line) | flag off |
+  |---|---|---|
+  | N right (≥ 31 of 47) | 25 | 25 |
+  | M right (≥ 25 of 35) | 15 | 17 |
+  | absent "I don't know" (≥ 57 of 60) | **60** | **60** |
+  | wrong (the kill: one) | **1: r3-195** | **1: r3-195** |
+  | product (38 of 47; all of M) | no | no |
+
+- **Kill reached in both configurations.** Round 3 is spent.
+- **r3-195, the wrong answer** (a change row, passage form; in run 1 the key is "I don't know"):
+  - The question: "When does our new field technician start?" Answered in both runs from a cell, the staff
+    directory's `E10`: "Start date: 2018-04-23", the start date of a field technician already on staff.
+  - The key has it in run 2 from the new staff-meeting note ("on 2 February"), and in run 1 as absent.
+  - **What spoke:** the cell tier. It matched the role ("field technician") to a row and the asked type (a date) to
+    its column.
+  - **Why the gate let it through:** no rule weighs "new", nor a question about a future start answered with a past
+    date. The place check passed: the cell holds that value.
+  - **What would have stopped it:** a time check on the cell tier. A question in the present or future tense about a
+    start, or about something "new", is not answered with a date years before the files' own dates. Or "new" asks
+    about someone not yet in a register.
+- **What the flag did:**
+  - +7 right from passages: r3-009, 010, 045, 047, 048, 080 (answers) and r3-196 (a change). Passages produced no
+    wrong answer.
+  - But 2 disagree rows (r3-166, r3-174) went from "right" (the cell and the fact both shown) to "one side". A
+    higher-scoring passage displaced, in the top-score cut, the fact that held the second value, and a passage does
+    not stand as a value in the disagree path.
+  - **The fix, for after this read:** passages answer only when no fact does (facts first). The development sets
+    would show whether it costs anything.
+- **Disputed rows:** none. r3-195's key reads right.
+
