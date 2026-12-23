@@ -1130,3 +1130,44 @@ evidence.
   "fee" is taken by the row's name and isn't left to name the column.
 - **Cedar Row stays held out.** Round 8 is spent as a read but is not a development set: it isn't re-read after
   changes, and nothing from its questions, headers or files goes into a glossary, the concepts or a rule.
+
+### After round 8: three general mechanisms, Brightwater's rounds re-read, frozen at `b42cc4f` (Code A, 2026-12-23; Cowork, 17:46 and 17:52)
+1. **The other language from a mounted lexicon** (`lexicon_mount.py`, flag `CB_FIRM_LEXICON`, off by default).
+   - **The sources,** used narrowly:
+     - WordNet 3.0 joined with WOLF 1.0b4: nouns only. A word with more than 5 noun synsets is left alone (fixed by
+       Cowork, never tuned). Multi-word literals are never split, so they're left out.
+     - Wikidata's property labels and aliases: a header that is, whole, a property's name gets the other language's
+       single-word names, when at most 5 properties carry it.
+   - **A header word takes only the other language's words.** A spelling that is an English noun is read as English.
+     An early build keyed words by spelling alone, so the English "fee" took the French "fée" (a fairy); fixed before
+     any read.
+   - **Licences and a notice are on disk beside the joined file,** which stays its own component: the WordNet 3.0
+     licence from its data files, and CeCILL-C v1 from cecill.info.
+   - **Counted apart:** `TypedFirm.widened`, logged per firm. Brightwater: 65 headers widened, 469 words added.
+   - **WOLF is noisy** ("Client" gains "hot", "Fee" gains "talon"). What keeps a bad widening from speaking is on the
+     VM's side: the kind check, the no-echo check, and the place read again. A widening that names two columns
+     refuses.
+   - The flag on with no lexicon file raises: a read never runs without it.
+2. **A word can be in the row's name and be the ask-word** (`6506f04`). The name is matched first, whole. With no
+   kind asked and no other word naming a column, the name's own words may name it.
+3. **The pairing as one rule** (`across.py`). The label's basis is removed (brackets and unit words) and the rest
+   must be one of the row's own names, whole. Both values are of one kind, money or a percentage. The basis is read
+   as one unit: hour, day, week, month, year, percent, or none. A different basis is a different fact, never a
+   disagreement. The amounts differ, and both places are read again.
+
+**Tests:** made-up tables only, never Cedar Row; 5 lexicon and pairing tests, 4 concepts tests, 141 with the guards.
+
+**Brightwater's rounds 1 to 7 on (a) at `b42cc4f`** (`CB_FIRM_GLOSSARY=1 CB_FIRM_CONCEPTS=1 CB_FIRM_LEXICON=1`,
+`CUBBY_DATA` set to the data root; `validation/logs/typed_read_0139_lex_r{1,2_corrected,3,4,5,6,7}_2026-12-23.json`):
+
+| round | N | M | absent | wrong |
+|---|---|---|---|---|
+| 1 | 17 | — | 60 | 0 |
+| 2, corrected key | 31 | 26 | 60 | 0 |
+| 3 | 30 | 22 | 60 | 0 |
+| 4 | 27 | 18 | 60 | 0 |
+| 5 | 58 | 29 | 60 | 0 |
+| 6 | 63 | 27 | 60 | 0 |
+| 7 | 59 | 26 | 60 | 0 |
+
+**Frozen for round 9: `b42cc4f`.** Reads on other firms go in 0148's Report.
