@@ -1,5 +1,5 @@
 # 0134 — Anticipation: the router sees an event that may cascade, and Cubby gets ready before it does
-status: review (Code C, 2026-12-23: step 1m read once: the positive control passes, no false find; one link passes, eruption -> news attention (+0.61, 19 scored, wrong place holds 0); no food-price link; the next step is Cowork's and Nick's)
+status: review (Code C, 2026-12-23: 1m accepted (Cowork, 17:16); step 1n registered: drought -> B2 on 1m's scored records, count first, read once)
 written: 2026-12-11 by Cowork · hypothesis: H-P9 (new) · follows: 0024 (the news archive), 0025 (world watch), 0026 (forecasts and the tree), 0093 (the web, told as reported), 0130 (the stress axes and the danger map), MoWM (one world per era, topic or domain)
 
 ## Why
@@ -1066,6 +1066,32 @@ The count never changes whether a link acts: the record decides that.
 
 ## Report
 <!-- the taker fills this in, one block a step, then sets status: review -->
+**Step 1n, registered before it runs: drought → food prices (B2) on 1m's scored records (Code C, 2026-12-23;
+Cowork, 17:16; `validation/exp_history_0134_1n.py`).**
+
+- **Never scored before.** 1m's `read()` forms scored effects only for the pairs BH chose (`for key in
+  sorted(chosen)`), and drought → B2 was not among them. Both runs used that code: the one at `a447ddb`, which
+  failed while writing and printed nothing, and the one at `45e02b4`. So nothing for this pair was computed or
+  printed on the scored side.
+- **The measure:** one pair, drought → B2, on 1m's scored records (2020-2023 in every country, and the held-out
+  countries' earlier shocks). It uses 1m's code and measure, nothing re-tuned:
+  - the B2 window m+1 to m+6, against m-6 to m-1;
+  - the clean baseline, and the common movement taken out;
+  - 10,000 circular shifts, and the country-block interval;
+  - the wrong place, and the dose by band.
+- **First the count** (`--count`): the scored droughts that can give a B2 effect, with no effect formed. Fewer
+  than 15 means "not powered", and no read.
+- **One test at 0.05.** The verdict comes three ways, against the learned +0.066:
+  - **passes:** the interval lies wholly above 0, p ≤ 0.05, and the wrong place's interval holds 0;
+  - **fails:** the interval holds 0 and lies wholly below +0.066; or it lies wholly below 0; or the wrong place
+    excludes 0;
+  - **not powered:** the interval holds both 0 and +0.066.
+- **The looks:** 1k (reversed, not powered), 1l (p 0.058), 1m's learning half (p 0.046). This is the fourth, and
+  the first on records unread for it.
+- **Read once.** Whatever it says closes drought → prices for this data.
+- **Earthquake → B1 stays failed, as registered.** Its scored bands are steep: 1-9 deaths -0.09, 10-99 -0.28,
+  100-999 +0.97, 1,000+ +1.05. That is what a dose-first design would test; nothing is re-cut here.
+
 **Step 1m read once: one link passes, eruption → news attention (Code C, 2026-12-23; registered at `a447ddb`, run at
 `45e02b4`; `validation/logs/history_1m_read_2026-12-23.json`).**
 
