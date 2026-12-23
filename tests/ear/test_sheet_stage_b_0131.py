@@ -40,3 +40,20 @@ def test_faster_recovery_leaves_the_onset_synapses_less_depressed():
     slow = S.Sheet()._onset_currents(a1)[1000:].mean()
     fast = S.Sheet(u=0.2, recover_ms=125.0)._onset_currents(a1)[1000:].mean()
     assert fast > 1.5 * slow
+
+
+def _drive(T=400, seed=2):
+    rng = np.random.default_rng(seed)
+    return {"b": rng.random((64, T)).astype(np.float32), "c": rng.random((64, T)).astype(np.float32),
+            "o": rng.random((3, T)).astype(np.float32), "sst": np.full((64, T), 0.8, np.float32),
+            "pv": rng.random((64, T)).astype(np.float32) * 0.1}
+
+
+def test_tonic_zero_is_todays_a1_and_tonic_neurons_skip_the_sst_subtraction():
+    d = _drive()
+    today, zero, tonic = S.Sheet(), S.Sheet(tonic=0), S.Sheet(tonic=8)
+    assert np.array_equal(today.a1_currents(d), zero.a1_currents(d))
+    a, b = today.a1_currents(d), tonic.a1_currents(d)
+    keep = (np.arange(64 * S.PER) % S.PER) >= S.PER - 8
+    assert np.array_equal(a[:, ~keep], b[:, ~keep])
+    assert b[:, keep].mean() > a[:, keep].mean()            # the steady background is no longer taken away

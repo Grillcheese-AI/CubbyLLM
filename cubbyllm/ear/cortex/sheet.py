@@ -24,6 +24,8 @@ sparse STG layer over it. Steps of 1 ms; the nucleus's spikes are binned to it.
   - **Stage B's options** (order 0131, section 11; off by default): ``u`` and ``recover_ms`` (the onset synapses'
     depression), ``onoff`` (the sustained half's second half carries the first half's weights negated, so a dip below
     the surround drives it). At their defaults the sheet is today's, bit for bit.
+  - **Stage C's option** (off by default): ``tonic``, the last ``tonic`` of A1's ``PER`` neurons a channel take their
+    drive without the SST subtraction, so a steady spectrum still drives them; at 0, A1 is today's, bit for bit.
   - ``onset=1.0`` is step 1's layer, bit for bit. The readouts (manner, voicing, phrase onset) are linear, fitted by
     the caller.
   - **The defaults** are step 1's redo's round pick, frozen (2026-12-14, ``hearing_0131_stg_round_2026-12-14.json``):
@@ -93,6 +95,8 @@ class Sheet:
     u: float = U                                         # order 0131, section 11's stage B: the onset synapses'
     recover_ms: float = RECOVER_MS                       # depression; today's values by default
     onoff: bool = False                                  # stage B: the sustained half as ON/OFF pairs (off: today's)
+    tonic: int = 0                                       # stage C: the last ``tonic`` of A1's neurons a channel
+                                                         # without the SST subtraction (0: today's A1)
     W: dict = field(default_factory=dict)
 
     def __post_init__(self) -> None:
@@ -139,6 +143,9 @@ class Sheet:
         """-> (ms, A1 neurons) currents, before the offset."""
         tono = self.W["tono"]
         x = tono @ (0.6 * d["b"] + 0.4 * d["c"] - SST * d["sst"]) + self.W["octopus"] @ d["o"]
+        if self.tonic:                                   # stage C: the tonic neurons keep the steady background
+            keep = (np.arange(len(self.home)) % self.per) >= self.per - self.tonic
+            x[keep] = (tono[keep] @ (0.6 * d["b"] + 0.4 * d["c"]) + self.W["octopus"][keep] @ d["o"])
         x = x / (1.0 + PV_GAIN * d["pv"][self.home])
         return _lp(np.maximum(x, 0.0), 2.0).T
 
