@@ -1117,6 +1117,6 @@ evidence.
   | the named header's type | 1 | — | — | 1 |
   | the unit differs | — | 1 | — | 1 |
 
-- **M is the larger gap:** 13 of the 19 disagree rows over documents refuse. The cross-file pairing finds 7: it needs
+- **M is the larger gap:** 12 of the 19 disagree rows over documents refuse (the 20th is a passage). The cross-file pairing finds 7: it needs
   the fact's label to be one of the row's own names, with money in the same unit.
 - **Nothing fixed after the read.** Disputed rows: none.
