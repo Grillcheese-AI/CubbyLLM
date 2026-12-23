@@ -716,6 +716,29 @@ The count never changes whether a link acts: the record decides that.
 
 ## Report
 <!-- the taker fills this in, one block a step, then sets status: review -->
+**Step 1i: Mitchell's tables, first pass of the reader (Code C, 2026-12-23; nothing read into 1i yet).**
+`validation/mitchell_tables.py` reads the PDF's own OCR text layer by position: year rows at the page edges,
+number columns clustered by x, and each number put in its year and column. A cell holding two numbers is dropped,
+not guessed. The cells go to `$CUBBY_WORLDS/mitchell/series/` only; the repo gets counts.
+
+| table | cells kept | dropped: two in one cell | dropped: no year row |
+|---|---|---|---|
+| A6 deaths | 6,310 | 2,037 | 2,187 |
+| C2 harvests | 12,078 | 3,464 | 2,168 |
+| C10 grain trade | 1,441 | 652 | 359 |
+| H1 prices | 1,677 | 215 | 495 |
+
+- **Spot check, A6 page 96:** Ireland's death rate in 1864 reads 16.8, and Hungary's birth rate in 1861 reads
+  39.7, both as the text layer has them.
+  - On the same page, Norway's marriage column holds a second run of numbers, evenly spaced and offset from the
+    year rows. That leaves two numbers in its cells, so they are dropped.
+- **The OCR layer's error rate is not known.** The scans are JBIG2 images, and this machine has no decoder (no
+  jbig2dec, no Tesseract). So no cell has been checked against the printed page yet.
+- **The column heads** (country, sub-head) are only partly read. The country of a column is not yet assigned
+  reliably.
+- **Not used in 1i** until the heads are assigned, a sample of cells is checked against the printed page, and the
+  error rate is in this Report.
+
 **Step 1i: the licences read (Code C, 2026-12-23; nothing fetched but the pages and the API's first page).**
 - **NOAA NCEI Significant Volcanic Eruptions:**
   - Its public API (`ngdc.noaa.gov/hazel/hazard-service/api/v1/volcanoes`) answers without a login: 884
