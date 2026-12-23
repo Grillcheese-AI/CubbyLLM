@@ -61,3 +61,25 @@ def test_a_fact_that_repeats_the_question_is_not_an_answer(idx):
 def test_an_older_note_still_answers_what_only_it_says(idx):
     r = answer(idx, "Who chaired the team meeting on 5 January 2026?")
     assert r["kind"] == "answer" and "Ada Okafor" in r["reply"]
+
+
+def test_c_the_note_a_question_names_by_its_day_answers_with_or_without_the_year(idx):
+    r = answer(idx, "Who chaired the team meeting on 2 February?")
+    assert r["kind"] == "answer" and "Tom Reyes" in r["reply"] and "2026-02-02" in r["at"][0]["file"]
+    old = answer(idx, "Who chaired the team meeting on 5 January?")
+    assert old["kind"] == "answer" and "Ada Okafor" in old["reply"] and "2026-01-05" in old["at"][0]["file"]
+    fr = answer(idx, "Qui a présidé la réunion d'équipe du 5 janvier 2026 ?", "fr")
+    assert "Tom Reyes" not in fr["reply"]
+
+
+def test_c_another_days_note_never_answers_for_the_day_named(idx):
+    r = answer(idx, "Who chaired the team meeting on 9 March?")
+    assert r["kind"] == "dont_know" and "Tom Reyes" not in r["reply"] and "Ada Okafor" not in r["reply"]
+
+
+def test_c_the_days_a_question_names():
+    from cubbyllm.worlds.firm.guard import days_named
+    assert days_named("the meeting on 12 January") == {"--01-12"}
+    assert days_named("the meeting on 12 January 2026") == {"2026-01-12"}
+    assert days_named("la réunion du 5 janvier") == {"--01-05"}
+    assert days_named("When is the next meeting?") == set()

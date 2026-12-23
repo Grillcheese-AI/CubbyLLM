@@ -6,6 +6,8 @@
 - **A fact that repeats the question is not an answer** (r2-200, "after the one on 12 January" answered "Next meeting:
   12 January 2026"): as the cell tier already refuses a value the question holds, a ``label: value`` line whose value
   is all words of the question is not an answer.
+- **The note the question names** ((c), Code A, 2026-12-23): "the meeting on 12 January" answers from the note dated
+  that day, with or without the year; another dated note never answers for it (``named_note``).
 - **A newer note wins on the same matter** (r2-200): a fact from a dated file (``YYYY-MM-DD`` in its name) is set aside
   when a newer dated file in the same folder carries a line with the same label; the answer, if any, is then the
   newer one's, and the old one is never spoken in its place.
@@ -65,7 +67,7 @@ def superseded(idx, c: dict, question: str = "") -> bool:
     """A fact from a dated file, when a newer dated file of the same folder has a line with the same label, unless
     the question names this file's own date (then it asks about that note: "the meeting on 5 January")."""
     m, label = _DATED.search(posixpath.basename(c["path"])), _label(c["text"])
-    if not m or not label or m.group(1) in dates_named(question):
+    if not m or not label or _on(m.group(1), days_named(question)):     # named by its day, with or without the year
         return False
     folder = posixpath.dirname(c["path"])
     rows = idx.db.execute("SELECT id, path FROM files WHERE retired IS NULL AND skip IS NULL").fetchall()
@@ -79,4 +81,34 @@ def superseded(idx, c: dict, question: str = "") -> bool:
     return False
 
 
-__all__ = ["MEASURE_HEADS", "measure_head", "repeats", "superseded"]
+def days_named(question: str) -> set[str]:
+    """The days a question names, as ``YYYY-MM-DD`` or, with no year, ``--MM-DD`` ("on 12 January", "le 5 janvier")."""
+    q, out = W.fold(question), set(dates_named(question))
+    for d, mon in re.findall(r"\b(\d{1,2})(?:er)? ([a-z]+)\b(?!,? \d{4})", q):
+        if mon in _MONTHS:
+            out.add(f"--{_MONTHS[mon]:02d}-{int(d):02d}")
+    for mon, d in re.findall(r"\b([a-z]+) (\d{1,2})\b(?!,? \d{4})(?!\d)", q):
+        if mon in _MONTHS:
+            out.add(f"--{_MONTHS[mon]:02d}-{int(d):02d}")
+    return out
+
+
+def _on(day: str, named: set[str]) -> bool:
+    return day in named or f"--{day[5:]}" in named
+
+
+def named_note(cands: list[dict], question: str) -> list[dict]:
+    """(c) The note the question names by its day: when it names a day and a candidate comes from a file dated that day
+    (``YYYY-MM-DD`` in its name), only that file's facts answer; a candidate from a file dated another day is dropped
+    (another meeting's note never answers for this one); undated files are left as they are."""
+    named = days_named(question)
+    if not named:
+        return cands
+    dated = [(c, _DATED.search(posixpath.basename(c["path"]))) for c in cands]
+    on = [c for c, m in dated if m and _on(m.group(1), named)]
+    if on:
+        return on
+    return [c for c, m in dated if not m]
+
+
+__all__ = ["MEASURE_HEADS", "measure_head", "repeats", "superseded", "named_note", "days_named"]

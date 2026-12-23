@@ -251,6 +251,7 @@ def answer(idx, question: str, lang: str = "en") -> dict:
         return _reply("dont_know", [], lang, _near(cands))
     psg = [p for p in _passages(cands, a, _Ctx(idx), qwords) if p["kind"] == "fact"      # round 2: no passage
            and not guard.repeats(p["text"], qwords) and not guard.superseded(idx, p, question)]  # the guards (r2-200)
+    psg = guard.named_note(psg, question)                # (c): the note a question names by its day
     psg = sorted(psg, key=lambda x: (-x["score"], len(x["text"])))
     psg = [p for p in psg if p["score"] == psg[0]["score"]] if psg else []
     places = {(p["path"], p["page"]) for p in psg}

@@ -357,3 +357,29 @@ by-value count (24 of 36) beside. The scorer was right: the reply dropped the ce
   The seven stay as scored, as ruled; this is recorded for round 3's key: its forms should include the cell as written.
 - **Not built:** (c) a date the question names matched to a note's own date (so r2-200 would be answered, not
   refused). Its test material is not written yet; it waits for Cowork's word.
+
+### Code A takes 0139 (2026-12-23; Nick: B stays on the hearing)
+- **The merge** (`0acc4ab`): agent-b into master, checked first against master's uncommitted files (the other agent's
+  0141 to 0143 work). None of agent-b's 37 files is among them, and none was touched. The full suite on the merge:
+  3334 passed, 58 skipped.
+- **B's fixes, reviewed by their new owner:** `guard.py`'s three guards and `office.py`'s cell format read right, and
+  their tests pass (28 firm tests). Two points shaped (c):
+  - `superseded` already spared an older note whose day the question names. But it did not prefer that note, so the
+    newer note's line on the same label stayed a candidate beside it.
+  - `dates_named` needs a year, so "the meeting on 12 January" named nothing.
+- **(c), built** (`guard.named_note`, `guard.days_named`; wired from `answer.py` after the guards):
+  - A question that names a day, with or without the year (EN and FR), answers from the note dated that day.
+  - A dated note of another day never answers for it.
+  - `superseded` honours a day named without a year too. Undated files are left as they are.
+  - Tests on a firm written for them, never round 2's rows: 3 new in `tests/worlds/test_firm_guard_0139.py` (the
+    named note with and without the year; another day's note refused; the days a question names). 31 firm tests pass.
+- **(c) changes nothing on the sets already run:** the four development rounds and round 1 give the same tallies with
+  and without it, with 0 wrong. On this code, round 1 scores 13 right and 87 "I don't know" among its answer rows
+  (the 2026-12-16 read: 63 right). That fall came before (c), most likely from round 2's "facts only, no passage"
+  ruling (`answer.py`: passages no longer answer). Not checked further here.
+- **Round 2's key, checked after the read** (`validation/builders/firm_round_check.py`, `4eb70ee`, a check the builder
+  did not have): 17 places whose forms are not written the file's way. 12 rate cards ("92" where the key had "$92"),
+  4 other cells and 1 PDF page.
+  - Scored: 17 of 36. With the key corrected: 24 of 36.
+  - The line (26) is missed either way, and the kill stands on the 2 wrong.
+  - Round 3's key is Cowork's, run through the check until it reports 0 problems.
