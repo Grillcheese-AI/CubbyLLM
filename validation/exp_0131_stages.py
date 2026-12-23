@@ -54,10 +54,10 @@ def one(job: dict) -> str:
     if job.get("cond", "clean") != "clean":                        # section 16: the room and the noise as the read
         import exp_0131_noise as N
         x = N.mix(x, job["noise"], float(job["cond"]), pathlib.Path(job["rirs"]))
-    nerve = Cochlea(seed=131)(x)
+    nerve = Cochlea(seed=131, population=job.get("population"))(x)          # section 17: more fibres
     nuc = Nu.nucleus(nerve)
     T, n = len(x) // MS, len(nerve["cf"])
-    rate = Nu.per_channel(nerve["rate"], nerve["channel"], n) / FS          # expected spikes a sample, a channel
+    rate = Nu.per_channel(nerve["rate"], np.repeat(np.arange(n), nerve["rate"].shape[0] // n), n) / FS
     a = {"ihc": _per_ms(nerve["ihc"], T), "rate": _per_ms(rate, T) * MS, "nerve": _per_ms(nuc["counts"], T) * MS,
          "bushy": _per_ms(nuc["bushy"], T) * MS, "chopper": _per_ms(nuc["chopper"], T) * MS}
     F = {k: features(v, ph, FROZEN, k == "ihc").astype(np.float32) for k, v in a.items()} if ph else {}
@@ -80,6 +80,7 @@ def main() -> None:
     ap.add_argument("--conds", default="clean", help="section 16: clean,10")
     ap.add_argument("--rirs", default="")
     ap.add_argument("--only", help="split.json: only its tuning speakers")
+    ap.add_argument("--population", type=int, default=None, help="section 17: fibres a channel, as a population")
     a = ap.parse_args()
     fx = json.loads(pathlib.Path(a.fixture).read_text(encoding="utf-8"))
     tables = {"en": L.manner_table("en", fx), "fr": L.manner_table("fr")}
@@ -89,6 +90,7 @@ def main() -> None:
         encoding="utf-8"))["items"]
     js = [{"wav": str(dev / s / spk / f"{u}.wav"), "align": str(al / s / spk / f"{u}.json"), "lang": R.lang_of(s),
            "manner": tables[R.lang_of(s)], "cond": c, "noise": noise.get(f"{s}/{spk}/{u}"), "rirs": a.rirs,
+           "population": a.population,
            "out": str(cache / c / s / f"{spk}__{u}.npz")}
           for s, spk, u in R.items(dev, list(GATE)) if (al / s / spk / f"{u}.json").exists()
           and (keep is None or f"{s}/{spk}" in keep) for c in a.conds.split(",")]
