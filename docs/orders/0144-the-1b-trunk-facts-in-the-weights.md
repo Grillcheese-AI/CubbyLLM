@@ -113,6 +113,21 @@ its planner. This shard is what would let the trunk take that seat later.
   Here the trunk only proposes the lookup, and the VM certifies the cell.
 - **In plain words:** Cubby learns how to read any spreadsheet's columns, not one company's spreadsheet.
 
+**A second shard, of the same kind: reading a request into its quantities and their roles** (Cowork, 2026-12-23;
+also waiting for Nick's yes). From 0145's two reads: its rule-based reader caught 43 of 50 law-breaking builds on the
+set it was built on and 21 of 50 on a fresh set, and one breaking build was said to hold. Patterns on wording don't
+carry to new wording.
+- **What it is:** generated requests (make, imagine and ask; EN and FR; many wordings per case) with the reading as
+  the target: the kind of request, and each number with its unit and its role (a load, a rating, an input, an output,
+  a size, a distance, a time). The laws and the guard stay outside the trunk and decide, as now.
+- **Held-out wordings:** whole families of phrasing are kept out of training, so the read measures new wording, not
+  remembered templates.
+- **Its size:** small, with the schema shard: at most 1% of the mix for the two together.
+- **Its read, lines written before the run:** on held-out wordings, the kind right, and every number given its right
+  role. Then 0145's lines on a fresh request set, with the trunk as the reader.
+- **In plain words:** Cubby learns to understand what a build request is asking and what each number means, so the
+  physics check gets the right numbers however the request is worded.
+
 ## Out of scope
 - The reality world's laws and the imagine-or-build split (0145).
 - The qFHRR phase head (0146): an arm here only if it passes, with Nick's go.
