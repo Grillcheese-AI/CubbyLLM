@@ -384,7 +384,7 @@ era, a place with its own data"; "each era is having its meteo, climate, geopoli
   - **No source yet:** famine as such, riots and revolts before the late 1800s (beyond CrisisDB's crises),
     religion, and technology. None is filled from a model's text.
 - **Each kind's event,** fixed now for each place and year:
-  - eruption: eVolv2k's global stratospheric sulphur load of at least 5 Tg, felt in every place;
+  - eruption: eVolv2k's stratospheric sulphur injection of at least 3 Tg S, felt by the band rule below;
   - cold: 1h's definition;
   - harvest failure: the main crop's output below 0.8 times its median over the 10 years before;
   - price spike: a wholesale or grain-price index above 1.25 times its median over the 10 years before;
@@ -447,6 +447,34 @@ era, a place with its own data"; "each era is having its meteo, climate, geopoli
 - **Where it goes:** passing links become 0134's seed links, each with its record. A learned link acts only once its
   record passes the gate. Users hear it as a scenario with its record ("past worlds in a state like this were
   followed by B in N of M cases", with the cases named), never as a fact.
+- **Cowork's rulings on 4m (2026-12-23, 06:18): approved, with these, all fixed before the read.**
+  - **Positive control:** eruption → cold in the short window. Volcanic cooling is a known physical effect. If it
+    does not pass, every kill in 1i reads "not powered", not "not there".
+  - **Negative control:** the 12 links into eruption, since nothing people do causes one. The Report gives how many
+    pass. If any does, every other pass is read with that false-find rate beside it.
+  - **The eruption event:**
+    - eVolv2k's stratospheric sulphur injection (VSSI, in Tg of sulphur) of at least **3 Tg S**, about
+      Pinatubo's size. This is lowered from the 5 Tg first written, so that the positive control has events to
+      find. The column is checked against the file's own header and named in the manifest.
+    - **The tropical band is 30°S-30°N.** An eruption in the band is felt everywhere; one outside it only in its
+      own hemisphere. An eruption of unknown place keeps the hemisphere eVolv2k gives it from the ice cores.
+  - **Two clocks on every fact record:**
+    - the span the fact is true for;
+    - when it was recorded, from which file and that file's sha256.
+    - A correction adds a record and retires the old one. Nothing is overwritten.
+  - **Missing is not "no event":**
+    - A year a source does not cover stays empty, and a pair is scored only on years both series cover.
+    - Only a source that claims full coverage gives a "no". Brecke, at its threshold, is one.
+  - **The books' and Chrystal's epidemics** count among the pairs tried. Any link with them as A or B is reported
+    beside and never passes: book mentions are not a sample, and Chrystal is one author's choice.
+  - **H1i-a and H1i-b are cases, not tests.** The Report says whether the general read's passing links, if any,
+    cover each case. A case alone confirms nothing.
+    - Checked for H1i-b: Mitchell's Irish crude death rates (table A6) start in **1864**, from civil registration.
+      So deaths in 1846-49 cannot be read from Mitchell, and only the harvest half (Irish potato output in C2, if
+      Mitchell has it) may be. This is checked when the series are extracted.
+  - **Rights:** eVolv2k (CC BY 4.0), CShapes 2.0 (CC BY-NC-SA 4.0, MVP only) and Clio Infra (no licence stated) are
+    recorded in `docs/RIGHTS.local.md` by Cowork.
+  - **Before the read,** the manifest and the place tables go to Cowork.
 - **Order of work after Cowork's review:**
   1. the licences read (eVolv2k's, done above; NOAA's and IISH's pages, and the drought atlases);
   2. Mitchell's series extracted (counts only in the repo);
@@ -658,11 +686,14 @@ The count never changes whether a link acts: the record decides that.
     - the 2.5th percentile of the block bootstrap over regions is above 0;
     - its sign is the same as when it was learned;
     - fewer than 5 of 100 shuffled draws pass.
+    - neither the books' nor Chrystal's epidemics is its A or B (those are beside only);
     - for an era link: also fewer than 5 of 100 spatial-noise draws pass, with at least 20 scored
       place-transitions.
   - **Kill:** if no link passes, 1i reports that the past's ripples are not shown at these sources and step sizes.
     If the eruption chain fails while other links pass, the passing links are lead links only: none is read
     closer to a cause.
+  - **Controls read first:** if eruption → cold (short) does not pass, every kill reads "not powered". The
+    count of links into eruption that pass is the false-find rate set beside every other pass.
   - **Always reported:** the count of pairs tried; the count kept on the learning part; the passing links with
     their contexts (held in N of M worlds, and what those worlds shared); H1i-a and H1i-b as confirmed or killed.
   - **Rights:** a test pins that no internal fact (Mitchell, EM-DAT, the books) leaves the worlds store except as a
