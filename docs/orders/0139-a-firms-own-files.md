@@ -308,3 +308,34 @@ before any question was read; run 1, then run 2 on one store; sockets refused).
 - **What it says:** the cell and fact tiers with the place check still find new ways to be wrong on a fresh set: a
   register row taken for an absent question, and a stale note chosen over its newer one. And they answer too little
   (22 of 42). The firm world serves nothing. The scorer fix (currency forms) is noted, not applied to this read.
+
+**Cowork's ruling (2026-12-23 10:12):** the kill stands; round 2's set is spent. The seven stay as scored, the
+by-value count (24 of 36) beside. The scorer was right: the reply dropped the cell's currency.
+
+**Diagnosis of round 2's wrongs** (Code B, 2026-12-23; traced through `answer.py` on the test firm's store):
+- **r2-158, absent: "How long are the Lakeshore trail easements?"** answered "Due date: 2026-04-17".
+  - **The path:** the cell tier. The question reads as a measure (`want = measure`, "how long"). Its words
+    ("lakeshore", "trail", "easements") all occur in one register row, a project's name. No header of that row is a
+    length.
+  - **Why the gate let it through:** a fallback written for "how much" (a sum) and for dates, "if no header fits, take
+    a date-like column", also runs for measures. So a due date was spoken for a length.
+  - **What would have stopped it:** a measure is answered only by a header that is a measure (length, area, size,
+    duration words), never by the date fallback. That fallback stays for dates and money only.
+- **r2-200, change: "When is the next staff meeting after the one on 12 January 2026?"** answered "Next meeting:
+  12 January 2026" from the November note.
+  - **The path:** the fact tier. The only fact found is the older note's "Next meeting" line, whose value is the date
+    the question itself names.
+  - **Why the gate let it through:** the cell tier refuses a value the question already holds; the fact tier has no
+    such check. The newer note (12 January) was never a candidate: its line ("Next meeting: 9 March 2026") holds none
+    of the question's words; its date is in its file name.
+  - **What would have stopped it:**
+    - (a) a fact whose value the question already holds is not an answer (as for cells); that alone makes it refuse;
+    - (b) a newer note wins on the same matter: when facts with the same label come from dated notes of one folder,
+      only the newest is kept; if it is not among the candidates, the question refuses;
+    - (c) to answer it, a date the question names may match a note's own date (its file name or heading), so "after
+      the one on 12 January" reads the 12 January note.
+- **The reply keeps the cell's form (the seven):** a cell's value is printed as the file writes it (its number format:
+  currency, thousands, percent, unit), never the bare number.
+- **Proposed next, before round 3:** build (a), (b), the measure rule and the cell's form. Then (c) if it holds on the
+  development sets. Each comes with tests on the development sets and on new examples written for them, never on
+  round 2's rows. Then round 3: a fresh set from A, unseen, with the same lines.
