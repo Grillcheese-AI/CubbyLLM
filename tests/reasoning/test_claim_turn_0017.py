@@ -229,3 +229,20 @@ def test_the_walk_records_every_value_its_lookup_held_only_with_the_flag(monkeyp
     monkeypatch.setenv("CB_CLAIM_CHECK", "1")
     assert hop_values.record(lr) == {"hop_values": [{"value": "Pretoria"}, {"value": "Cape Town"}]}
     assert CT.hop_values(hop_values.record(lr)) == ["Pretoria", "Cape Town"]
+
+
+def test_the_item_lookup_is_found_inside_a_stores_world():
+    WdStoreWorld = type("WdStoreWorld", (), {"ask": staticmethod(lambda m: {"hits": [
+        {"how": "exact", "id": "Q1953"}, {"how": "fuzzy", "id": "Q9"}]})})
+    stores = type("Stores", (), {})()
+    stores.others = [object(), WdStoreWorld()]
+    ids = CT.store_ids([stores])
+    assert ids is not None and ids("Erevan") == {"Q1953"}           # exact or folded only
+    assert CT.store_ids([object()]) is None
+
+
+def test_the_relation_is_the_longest_known_one_before_an_of():
+    assert CT._relation({"lang": "en", "tail": "place of birth of Wolfgang Amadeus Mozart"}) == {
+        "rel": "place of birth", "rel_said": "place of birth", "subj": "Wolfgang Amadeus Mozart"}
+    r = _v("Was Linz the place of birth of Mozart?", _loop({"What was the place of birth of Mozart?": "Salzburg"}), [])
+    assert (r["verdict"], r["premise"]["rel"]) == ("no", "place of birth")          # no world: the loop and the list

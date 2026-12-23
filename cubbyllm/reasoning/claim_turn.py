@@ -81,12 +81,26 @@ def _settle(c: dict, worlds, ask, fr_table, pin) -> tuple:
         if scr is not None and scr["code"] == "ambiguous_entity":
             return {**scr, "x": split[0]}, None
         held = scr if scr is not None and scr["code"] in ("premise_agrees", "premise_not_held") else {}
-        res = {**p, **held, "x": split[0], "held": held.get("held", []), "code": held.get("code", "loop")}
+        res = {**p, **_relation(p), **held, "x": split[0], "held": held.get("held", []), "code": held.get("code", "loop")}
         rec = ask(question(res, c["time"])) or {}
         if rec.get("verified") and rec.get("answer") is not None:
             return res, rec
         first = first or (res, rec)
     return first or (None, None)
+
+
+def _relation(p: dict) -> dict:
+    """R and S of an English tail cut at the " of " whose relation is the longest one known ("place of birth of
+    Mozart": R "place of birth", not "place"); 0135's reader cuts at the first. French: the reader's own (its table)."""
+    if p.get("lang") != "en" or not p.get("tail"):
+        return {}
+    tail = p["tail"]
+    known = functional() | FIXED
+    cuts = [i for i in range(len(tail)) if tail.lower().startswith(" of ", i)]
+    for i in sorted(cuts, reverse=True):
+        if normalize(tail[:i]) in known:
+            return {"rel": tail[:i], "rel_said": tail[:i], "subj": tail[i + 4:].strip()}
+    return {}
 
 
 def hop_values(rec: dict) -> list | None:
@@ -102,7 +116,10 @@ def store_ids(worlds):
     """``text -> {item ids}`` from a mounted Wikidata store world (its ``name`` lookup: English, French and ``mul``
     labels and aliases, exact or case-folded), or None when no world is one: then X matches only by its words, and
     there is no "no" (Cowork, 2026-12-23: never a "no" from words alone)."""
-    for w in worlds:
+    flat = []
+    for w in worlds:                                     # a Stores world holds the store among its ``others``
+        flat += [w] + list(vars(w).get("others", []) if hasattr(w, "__dict__") else [])
+    for w in flat:
         if type(w).__name__ == "WdStoreWorld" and callable(getattr(w, "ask", None)):
             ask = w.ask
             return lambda text: {h["id"] for h in (ask({"op": "name", "text": str(text)}) or {}).get("hits", [])
