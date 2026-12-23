@@ -107,7 +107,7 @@ def bind(typed, question: str) -> dict:
     named |= {w for r in rows for w in W.bag(r["key"])}  # the thing's own name ("level" in "the level L-1")
     named |= {w for r in rows for w in W.bag(r["cells"][0]["header"] if r["cells"] else "")}   # the thing's own table:
     named |= {w for r in rows for w in W.bag(r["file"].replace("/", " ").replace("_", " ").rsplit(".", 1)[0])}  # "project"
-    named_words = {w for w in content if W.stem(w) in named or w in named}
+    named_words = {w for w in content if W.found(w, named)}   # through the glossary too ("facture", "projet")
     free = content - named_words
     cands = [(r, c) for r in rows for c in r["cells"][1:] if any(W.found(w, W.bag(c["header"])) for w in free)]
     if want == YESNO:                                    # a yes or no: the one cell whose value it names, if one
