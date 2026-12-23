@@ -122,15 +122,72 @@ T = {  # family: (English frames, French frames); {h} a header, {k} a key, {n} a
     "Q2": (["Which {a} is on file for {k}?", "What {a} do we have for {k}?"], ["Quel {a} avons-nous pour {k} ?", "Quel {a} est noté pour {k} ?"]),
     "Q3": (["What is the {h} of {n}?", "What's {n}'s {h}?"], ["Quel est le {h} de {n} ?", "Pour {n}, quel est le {h} ?"]),
     "Q4": (["Is {k} {v}?", "Is {k} currently {v}?"], ["{k} est-il {v} ?", "Est-ce que {k} est {v} ?"]),
-    "Q5": (["Who is the {h} of {k}?", "Which company is the {h} for {k}?"], ["Qui est le {h} de {k} ?", "Quelle entreprise est le {h} pour {k} ?"]),
+    "Q5": (["What is the name of the {a} on {k}?", "What is the {a}'s company name for {k}?"],
+           ["Quel est le nom du {a} de {k} ?", "Quelle est la raison sociale du {a} de {k} ?"]),
     "Q6": (["{k}'s {h}.", "Give me the {h} for {k}.", "{h} of {k}, please."], ["{h} de {k}.", "Donne-moi le {h} de {k}.", "Le {h} pour {k}, svp."]),
 }
-WHEN = (["When was the {h} of {k}?"], ["Quand était le {h} de {k} ?"])
+WHEN = {"dev": (["When was the {h} of {k}?"], ["Quand était le {h} de {k} ?"]),     # a date asked of a text column
+        "test": (["When was {n}'s {h}?", "The date of the {h} for {k}, please."],
+                 ["Pour {n}, quelle date pour le {h} ?", "La date du {h} de {k}, svp."])}
 
 
 NOT_NOUNS = {"much", "many", "where", "combien", "où", "call", "write", "appeler", "écrire", "start", "join", "hired",
              "embauché", "commencé", "arrivé", "issued", "dated", "émise", "datée", "supplied", "fourni", "handles",
              "assigned", "suit", "assigné", "charge", "located", "situé", "coûte", "facture", "boss"}
+
+
+def name(rng, words=2) -> str:
+    """An invented name of syllables."""
+    return " ".join(("".join(rng.choice(SYL) for _ in range(rng.randint(2, 3)))).capitalize() for _ in range(words))
+
+
+def value(rng, concept: str, lang: str, keys: dict) -> str:
+    kind = CONCEPTS[concept][0]
+    if concept == "name_org":
+        return f"{name(rng, 1)} {rng.choice(ORG_TAIL_EN if lang == 'en' else ORG_TAIL_FR)}"
+    if kind == "person":
+        return name(rng)
+    if concept == "name_item":
+        return f"{rng.choice(keys['items'])} {rng.choice(SYL).upper()}{rng.randint(1, 9)}"
+    if concept == "supplier_ref":
+        return rng.choice(keys["S"]) if keys["S"] else "S-100"
+    if concept == "client_ref":
+        return rng.choice(keys["C"]) if keys["C"] else "C-100"
+    if kind == "date":
+        return f"20{rng.randint(19, 26)}-{rng.randint(1, 12):02d}-{rng.randint(1, 28):02d}"
+    if kind == "amount":
+        return f"{rng.randint(20, 9000)}"
+    if kind == "number":
+        return str(rng.randint(1, 60))
+    if kind == "status":
+        return rng.choice(STATUS_EN if lang == "en" else STATUS_FR)
+    if kind == "id":
+        return f"{rng.choice('ABDGHJ')}{rng.randint(10, 99)}-{rng.randint(1000, 9999)}"
+    if concept == "role":
+        return rng.choice(ROLE_EN if lang == "en" else ROLE_FR)
+    if concept == "department":
+        return rng.choice(DEPT_EN if lang == "en" else DEPT_FR)
+    if concept == "city":
+        return rng.choice(CITY)
+    if concept == "phone":
+        return f"555-{rng.randint(1000, 9999)}"
+    if concept == "email":
+        return f"{rng.choice(SYL)}{rng.choice(SYL)}@example.test"
+    return name(rng, 1).lower()
+
+
+def header_words(name: str) -> set[str]:
+    """A header's folded words, with the words of its same-place wording in the other language (a word that names
+    one header in either language never asks for two)."""
+    import re
+    import unicodedata
+    fold = lambda s: "".join(c for c in unicodedata.normalize("NFD", s.lower()) if unicodedata.category(c) != "Mn")
+    names = [name]
+    for c in CONCEPTS.values():
+        for a, b in ((c[1], c[2]), (c[2], c[1])):
+            if name in a:
+                names.append(b[a.index(name)])
+    return {w for n in names for w in re.findall(r"[a-z0-9]+", fold(n))}
 
 
 def split_half(words: list[str], split: str) -> list[str]:

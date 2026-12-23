@@ -48,43 +48,8 @@ def strip_accents(t: str) -> str:
     return "".join(c for c in unicodedata.normalize("NFD", t) if unicodedata.category(c) != "Mn")
 
 
-def _name(rng, words=2) -> str:
-    return " ".join(("".join(rng.choice(V.SYL) for _ in range(rng.randint(2, 3)))).capitalize() for _ in range(words))
-
-
-def _value(rng, concept: str, lang: str, keys: dict) -> str:
-    kind = V.CONCEPTS[concept][0]
-    if concept == "name_org":
-        return f"{_name(rng, 1)} {rng.choice(V.ORG_TAIL_EN if lang == 'en' else V.ORG_TAIL_FR)}"
-    if kind == "person":
-        return _name(rng)
-    if concept == "name_item":
-        return f"{rng.choice(keys['items'])} {rng.choice(V.SYL).upper()}{rng.randint(1, 9)}"
-    if concept == "supplier_ref":
-        return rng.choice(keys["S"]) if keys["S"] else "S-100"
-    if concept == "client_ref":
-        return rng.choice(keys["C"]) if keys["C"] else "C-100"
-    if kind == "date":
-        return f"20{rng.randint(19, 26)}-{rng.randint(1, 12):02d}-{rng.randint(1, 28):02d}"
-    if kind == "amount":
-        return f"{rng.randint(20, 9000)}"
-    if kind == "number":
-        return str(rng.randint(1, 60))
-    if kind == "status":
-        return rng.choice(V.STATUS_EN if lang == "en" else V.STATUS_FR)
-    if kind == "id":
-        return f"{rng.choice('ABDGHJ')}{rng.randint(10, 99)}-{rng.randint(1000, 9999)}"
-    if concept == "role":
-        return rng.choice(V.ROLE_EN if lang == "en" else V.ROLE_FR)
-    if concept == "department":
-        return rng.choice(V.DEPT_EN if lang == "en" else V.DEPT_FR)
-    if concept == "city":
-        return rng.choice(V.CITY)
-    if concept == "phone":
-        return f"555-{rng.randint(1000, 9999)}"
-    if concept == "email":
-        return f"{rng.choice(V.SYL)}{rng.choice(V.SYL)}@example.test"
-    return _name(rng, 1).lower()
+def fold(t: str) -> str:
+    return strip_accents(t).lower()
 
 
 def make_firm(rng, trade: str, lang: str, split: str) -> dict:
@@ -106,7 +71,7 @@ def make_firm(rng, trade: str, lang: str, split: str) -> dict:
             wordings = V.split_half(V.CONCEPTS[c][1 if lang == "en" else 2], split)
             heads.append({"name": rng.choice(wordings), "kind": V.CONCEPTS[c][0], "concept": c})
         if rng.random() < 0.2:                           # an invented column word, about one table in five
-            heads.append({"name": _name(rng, 1), "kind": "text", "concept": "invented"})
+            heads.append({"name": V.name(rng, 1), "kind": "text", "concept": "invented"})
         rows = []
         reuse = [r[0] for tb in tables if tb["type"] == t for r in tb["rows"]]
         for i in range(rng.randint(3, 6)):
@@ -114,7 +79,7 @@ def make_firm(rng, trade: str, lang: str, split: str) -> dict:
                 key = rng.choice(reuse) if reuse and rng.random() < 0.4 else f"{prefix}-{rng.randint(100, 999)}"
             else:
                 key = rng.choice(services).capitalize() + (f" {i + 1}" if i else "")
-            rows.append([key] + [_value(rng, h["concept"], lang, keys) if h["concept"] != "invented" else _name(rng, 1).lower()
+            rows.append([key] + [V.value(rng, h["concept"], lang, keys) if h["concept"] != "invented" else V.name(rng, 1).lower()
                                  for h in heads[1:]])
         seen, uniq = set(), []                           # one key once per table
         for r in rows:
@@ -168,7 +133,7 @@ def _answerable(rng, firm, fam, q_lang, split):
             return None
         t2, r2 = far[0]
         nj = next(i for i, h in enumerate(t2["headers"]) if h["concept"] == "name_org")
-        q = rng.choice(T[fam][fr]).format(h=_word(tb["headers"][j], q_lang, s_lang, split, rng), k=r[0])
+        q = rng.choice(T[fam][fr]).format(a=V.CONCEPTS[tb["headers"][j]["concept"]][4 if fr else 3][0], k=r[0])
         return q, _plan(t2, r2, nj, hops=[_plan(tb, r, j)]), r2[nj], (t2, r2, nj)
     want = {"Q2": [c for c in V.CONCEPTS if c not in NAME_CONCEPTS], "Q4": ["status"]}.get(fam)
     got = _pick(rng, firm, want)
@@ -178,7 +143,8 @@ def _answerable(rng, firm, fam, q_lang, split):
     h = tb["headers"][j]
     fill = {"h": _word(h, q_lang, s_lang, split, rng), "k": r[0]}
     if fam == "Q2":                                      # a noun that asks the concept ("Which extension…")
-        nouns = [w for w in V.CONCEPTS[h["concept"]][4 if fr else 3] if w not in NOT_NOUNS]
+        taken = {w for i, x in enumerate(tb["headers"]) if i != j for w in V.header_words(x["name"])}
+        nouns = [w for w in V.CONCEPTS[h["concept"]][4 if fr else 3] if w not in NOT_NOUNS and fold(w) not in taken]
         if not nouns:
             return None
         fill["a"] = rng.choice(nouns)
@@ -195,27 +161,29 @@ def _answerable(rng, firm, fam, q_lang, split):
 
 def _refusal(rng, firm, fam, q_lang, split, why):
     s_lang, fr = firm["lang"], 1 if q_lang == "fr" else 0
-    frames = T[fam][fr] if fam in ("Q1", "Q6") else T["Q1"][fr]
+    frames = T[fam][fr] if fam in ("Q1", "Q3", "Q6") else T["Q1"][fr]   # a test family's refusal keeps its own frames
     got = _pick(rng, firm)
     if not got:
         return None
     tb, r, j = got
-    h, k = _word(tb["headers"][j], q_lang, s_lang, split, rng), r[0]
+    h, k, cand = _word(tb["headers"][j], q_lang, s_lang, split, rng), r[0], None
     if why == "no_thing":
-        k = f"{r[0].split('-')[0]}-{rng.randint(1000, 1999)}" if "-" in r[0] else _name(rng)
+        k = f"{r[0].split('-')[0]}-{rng.randint(1000, 1999)}" if "-" in r[0] else V.name(rng)
     elif why == "no_attribute":
         held = {x["concept"] for t2, _r in _rows_of(firm, r[0]) for x in t2["headers"]}
         absent = [c for c in V.CONCEPTS if c not in held]
         h = rng.choice(V.split_half(V.CONCEPTS[rng.choice(absent)][2 if fr else 1], split))
-    elif why == "two_things":
+    elif why == "two_things":                            # one key in several tables, one concept, values apart
+        def vals(key, c):
+            return [(tt["file"], rr[i]) for tt, rr in _rows_of(firm, key) for i, x in enumerate(tt["headers"]) if x["concept"] == c]
         shared = [(t1, r1, i) for t1 in firm["tables"] for r1 in t1["rows"] if len(_rows_of(firm, r1[0])) > 1
-                  for i, x in enumerate(t1["headers"]) if i and x["concept"] not in ("invented",)
-                  and len({rr[[y["name"] for y in tt["headers"]].index(x["name"])] for tt, rr in _rows_of(firm, r1[0])
-                           if x["name"] in [y["name"] for y in tt["headers"]]}) > 1]
+                  for i, x in enumerate(t1["headers"]) if i and x["concept"] not in ("invented", "key")
+                  and len({v for _f, v in vals(r1[0], x["concept"])}) > 1]
         if not shared:
             return None
         t1, r1, i = rng.choice(shared)
         h, k = _word(t1["headers"][i], q_lang, s_lang, split, rng), r1[0]
+        cand = sorted({v for _f, v in vals(r1[0], t1["headers"][i]["concept"])})
     elif why == "two_attributes":
         c = tb["headers"][j]["concept"]
         if c in ("key", "invented") or not V.CONCEPTS[c][3]:
@@ -225,14 +193,18 @@ def _refusal(rng, firm, fam, q_lang, split, why):
             return None
         tb["headers"].append({"name": rng.choice(other), "kind": tb["headers"][j]["kind"], "concept": c})
         for row in tb["rows"]:
-            row.append(_value(rng, c, s_lang, {"S": [], "C": [], "items": ["item"]}))
-        h = rng.choice(V.CONCEPTS[c][4 if fr else 3])
+            row.append(V.value(rng, c, s_lang, {"S": [], "C": [], "items": ["item"]}))
+        both = V.header_words(tb["headers"][j]["name"]) | V.header_words(tb["headers"][-1]["name"])
+        asks = [w for w in V.CONCEPTS[c][4 if fr else 3] if fold(w) not in both and w not in NOT_NOUNS]
+        if not asks:
+            return None
+        h = rng.choice(asks)
+        cand = [r[j], r[-1]]
     elif why == "kind_not_asked":
         if tb["headers"][j]["kind"] != "text":
             return None
-        frames = WHEN[fr]
-    fill = {"h": h, "k": k, "n": k}
-    return rng.choice(frames).format(**fill)
+        frames = WHEN[split][fr]
+    return rng.choice(frames).format(h=h, k=k, n=k), cand
 
 
 def _axes(rng, q: str, q_lang: str) -> str:
@@ -255,10 +227,10 @@ def generate(split: str, n: int, seed: int, family: str | None = None, trade: st
         q_lang = firm["lang"] if rng.random() < 0.7 else ("fr" if firm["lang"] == "en" else "en")
         fam = family or rng.choice(FAMILIES[split])
         work = json.loads(json.dumps(firm))
-        plan = answer = place = refusal = None
+        plan = answer = place = refusal = cand = None
         if rng.random() < 0.3:
             refusal = rng.choice(REFUSALS)
-            q = _refusal(rng, work, fam, q_lang, split, refusal)
+            q, cand = _refusal(rng, work, fam, q_lang, split, refusal) or (None, None)
         else:
             got = _answerable(rng, work, fam, q_lang, split)
             q = got and got[0]
@@ -273,7 +245,8 @@ def generate(split: str, n: int, seed: int, family: str | None = None, trade: st
         sid = hashlib.sha256(f"{split}{seed}{len(out)}{q}".encode()).hexdigest()[:12]
         out.append({"id": f"{split}-{sid}", "family": fam, "trade": work["trade"], "schema_lang": work["lang"],
                     "q_lang": q_lang, "cross": q_lang != work["lang"], "schema": schema, "question": q, "plan": plan,
-                    "refusal": refusal, "answer": answer, "place": place})
+                    "refusal": refusal, "answer": answer, "place": place,
+                    "fitting": cand})
     return out
 
 

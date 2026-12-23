@@ -53,6 +53,18 @@ def test_dev_and_test_share_no_family_trade_or_header_wording():
     assert not (wordings(dev) & wordings(test) & concept_words)
 
 
+def test_a_test_familys_refusals_use_its_own_frames():
+    """Every test-side question, refusal or not, is in a test family's frames, never a dev family's."""
+    import re
+
+    def rx(f):
+        return re.compile(re.sub(r"\\\{[a-z]\\\}", ".+", re.escape(G.fold(f))) + "$")
+    test_rx = [rx(f) for fam in G.FAMILIES["test"] for side in G.T[fam] for f in side]
+    test_rx += [rx(f) for side in G.WHEN["test"] for f in side]
+    for s in G.generate("test", 300, 3):
+        assert any(r.match(G.fold(s["question"])) for r in test_rx), s["question"]
+
+
 def test_a_crossing_refuses():
     with pytest.raises(ValueError):
         G.generate("dev", 1, 0, family="Q3")
@@ -90,3 +102,34 @@ def test_no_held_out_header_is_in_the_word_lists_but_the_generic_ones():
     ours |= {G.strip_accents(k).lower() for _s, ks, _p, _c in V.TABLES.values() for k in ks}
     leak = (held & ours) - V.GENERIC
     assert not leak, f"{len(leak)} held-out header(s) in the generator's lists"
+
+
+def test_a_join_asks_for_the_name():
+    """Dev read, 2026-12-23: "Which company is the Client no. for F-603?" asked the id column and wanted the join."""
+    for s in [s for s in G.generate("dev", 300, 9, family="Q5") if s["plan"]]:
+        q = G.fold(s["question"])
+        assert ("name" in q or "nom" in q or "raison sociale" in q) and "which company is the" not in q, s["question"]
+
+
+def test_a_header_word_holds_its_other_language_wording():
+    """Dev read: "statut" asked over "Status" and "State" names one of them, so it can't ask two attributes."""
+    assert {"status", "statut"} <= V.header_words("Status")
+    assert {"state", "etat"} <= V.header_words("State")
+    assert "statut" not in V.header_words("State")
+
+
+def test_two_things_records_the_values_that_fit():
+    for s in G.generate("dev", 600, 4):
+        if s["refusal"] == "two_things":
+            assert s["fitting"] and len(set(s["fitting"])) > 1
+
+
+def test_the_bench_scores_a_value_against_the_generators_place():
+    sys.path.insert(0, str(ROOT / "validation"))
+    import bench_schema_plan_0144 as B
+    s = {"plan": {"subject": "O-1"}, "answer": "42", "place": {"file": "a.csv", "cell": "C2"}}
+    assert B.score(s, {"kind": "answer", "value": "42", "places": [{"file": "a.csv", "cell": "C2"}]}) == "right"
+    assert B.score(s, {"kind": "answer", "value": "41", "places": [{"file": "a.csv", "cell": "C2"}]}) == "wrong"
+    assert B.score(s, {"kind": "dont_know"}) == "refused"
+    assert B.score({"plan": None}, {"kind": "answer", "value": "1", "places": []}) == "wrong"
+    assert B.score({"plan": None}, {"kind": "dont_know"}) == "refused_right"

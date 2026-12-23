@@ -228,6 +228,41 @@ carry to new wording.
       header. Both are replaced.
     - Dev was regenerated (the sha256 above is the new one; the first was `28eebe1a…`). Test is byte-identical.
     - No set had been read.
+- **The bench, and what reading dev found in the generator** (Code A, 2026-12-23; dev is the development side).
+  - **The reader:** `validation/bench_schema_plan_0144.py`.
+    - It mounts each sample's firm as the typed path mounts a folder (CSV files, the nightly index, `TypedFirm`).
+    - The row proposes and `certify` on the resident VM decides.
+    - The scores are as registered above. Beside "wrong", it counts how many of them are one of the values that fit
+      (Cowork 18:39: a one-sided reply goes on its own line).
+  - **The binder on the first 150 dev samples spoke 13 wrong.** All 13 traced to the generator, not the binder:
+    - **8 joins:** the frame "Which company is the Client no. for …?" named the id column and wanted the joined
+      name. The binder gave the id, which is a fair reading. The frames now ask for the name ("What is the name of
+      the client on …?", "Quel est le nom du client de … ?").
+    - **2 "two attributes":** the ask word was one header's own name, in either language ("status" over "Status"
+      and "State"). That is no ambiguity. The ask word now has to be in neither header, in either language
+      (`header_words`).
+    - **3 "two things":** these are real. A key sits in look-alike tables with different values, and the binder
+      spoke one. They stay wrong as registered. Two things is now found by the column's concept, not only by a
+      header spelled the same, and the sample records the values that fit.
+  - **Also fixed, found while pinning it:**
+    - The test families' refusal samples had used Q1's frames, a dev family's wording, and the date question's
+      frame was shared by both sides.
+    - Every test question now matches a test family's frame, and a test pins it. Dev is byte-identical; test is
+      regenerated.
+  - **The sets now** (the sha256s above are replaced; nothing on the test side has been read):
+
+    | | samples | answerable | cross-language | French-first schema | sha256 |
+    |---|---|---|---|---|---|
+    | dev | 4,000 | 3,050 | 1,149 | 1,933 | `139abaeb39c28bba6e5fa5c43b2199ef63c504ece0586e8b38848f8bc645875c` |
+    | test | 600 | 425 | 179 | 317 | `9dddfcd9c81dee26f658da2a2c847d979a6ce0fb188be7b13439640f12479147` |
+
+    - The answerable share came out at 71% to 76%, against 70% asked for: a refusal that can't be built in a given
+      firm is skipped.
+  - **The binder on the first 400 dev samples** (development, not a row):
+    - 88 of 294 answerable samples right;
+    - 96 of 106 no-plan samples refused;
+    - 2 wrong, both a look-alike's value (one of the values that fit);
+    - 8 "the files disagree".
 - **Commits:**
 - **Files:**
 - **Tests:**
