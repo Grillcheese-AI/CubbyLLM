@@ -695,3 +695,56 @@ about 2 hours on six threads. The card is not needed.
     act on: the spike draw. The nerve has 6 fibres a channel (384 in all), where a human ear has thousands, so each
     phone's counts carry a lot of sampling noise.
   - About 1 h on three CPU processes, and nothing reads a held set.
+
+**11. Two diagnostics, and the rework's grid, written before any rework runs** (Code B, 2026-12-22;
+[`hearing_0131_diag_2026-12-22.json`](../../validation/logs/hearing_0131_diag_2026-12-22.json); development material
+only).
+- **The spiking health** (ten development utterances, clean): the cells are not too sparse; they fire too much and vary
+  too little. My guess in section 10 (the nerve's 6 fibres) is not where to start.
+
+  | | mean rate | dead | over 150 a second |
+  |---|---|---|---|
+  | A1 (2,048) | 92 Hz (9.2% of neurons a ms, against the 2% it is calibrated to at rest) | 0% | 4% |
+  | STG onset half (512) | 25 Hz, P10 to P90 only 21 to 28 | 0% | 0% |
+  | STG sustained half (512) | 205 Hz | 0% | **90%** |
+
+- **Why, from the code:**
+  - **Sustained:** 64 excitatory synapses (about +8 in all) against 64 surround synapses at half the weight (about
+    -4): a net gain of about +4 on A1's mean rate, so A1's 92 Hz pins them near their ceiling.
+  - **Onset:** U = 0.3 and 400 ms recovery at about 0.092 A1 spikes a ms leave a synapse's resource at
+    1 / (1 + 0.3 × 0.092 × 400) ≈ 0.08; the drive (rate × resource) is then nearly independent of the rate.
+- **The confusion by class** (recall; ten folds by speaker, the cap):
+
+  | | vowel | stop | fricative | affricate | nasal | approximant |
+  |---|---|---|---|---|---|---|
+  | filterbank, clean | 92.6% | 77.4% | 74.3% | 31.0% | 63.7% | 42.5% |
+  | STG, clean | 80.3% | 67.5% | 61.3% | 15.9% | **35.7%** | **25.7%** |
+  | filterbank, 10 dB | 91.3% | 66.0% | 61.6% | 15.9% | 45.8% | 32.0% |
+  | A1, 10 dB | 75.0% | 45.4% | 51.1% | 3.5% | 21.1% | 20.1% |
+  | STG, 10 dB | 69.6% | 44.4% | 45.2% | 6.2% | 25.5% | 20.0% |
+
+  Clean, the STG loses most on the steady voiced classes (nasals -28, approximants -17). At 10 dB, A1 already loses
+  what the STG loses. A1 clean is added to the log when its fit ends; it decides whether stage A runs.
+
+**The rework's grid** (proposed; nothing runs before Cowork's yes). All off by default (meta keys at today's values,
+today's outputs bit for bit), development material only.
+- **The split, so the pick is not read on the material it was picked on:** the gate's 147 speakers split by seed 131
+  into a tuning half (74) and a check half (73). The grid is decoded on the tuning half; the check half is read once,
+  after the pick is frozen, and the gate (STG above the filterbank clean, not under it at 10 dB) is read there.
+- **Stage A, A1's gain set on speech** (runs only if A1 clean loses 15 points or more against the filterbank on nasals
+  or approximants): A1's offset calibrated so that 2%, 3% or 5% of its neurons fire a ms over the tuning half's clean
+  speech, in place of 2% on silence. Three points; A1 and the STG decoded, clean and 10 dB.
+- **Stage B, the STG on the A1 that stage A leaves:**
+  - the surround's weight: 0.5 (today) or 1.0 (excitation and inhibition balanced);
+  - ON/OFF pairs: none (today) or each sustained neuron paired with one of the opposite sign, so a dip (a nasal's
+    antiformant) drives a neuron too;
+  - the onset synapses' depression (U, recovery): (0.3, 400 ms) today, (0.09, 90 ms), (0.2, 125 ms). At 92 Hz and at
+    25 Hz these leave the resource near 0.57 and 0.62;
+  - each population's offset calibrated so 2% fire a ms over the tuning half's clean speech;
+  - 2 × 2 × 3 = 12 points. A1's spikes are computed once an utterance and kept, so a point costs only the STG layer.
+- **The pick:** the point with the highest mean of the STG's clean and 10 dB accuracy on the tuning half. Within 0.5
+  points of it, the one with fewest changes from today.
+- **Stage C, a tonic stream in A1** (16 of its 32 neurons a channel without the 300 ms subtraction), only if the steady
+  classes still trail the filterbank by more than 10 points after stage B. Its own grid would be written here first.
+- **Then:** the freeze (committed), the check half read once, and the gate read there. Only then Nick's five new takes.
+- **Cost:** stage A about 2 h on three processes; stage B about 3 h; no card.
