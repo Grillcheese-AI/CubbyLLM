@@ -90,11 +90,32 @@ def _settle(c: dict, worlds, ask, fr_table, pin) -> tuple:
 
 
 def hop_values(rec: dict) -> list | None:
-    """Every value the loop's last hop found, or None when its record does not list them. Today it does not: its
-    ``trace`` holds the one fact it chose ("Seoul is the capital of South Korea"; the check of 2026-12-23), so there
-    is no "no" (Cowork: values are not read any other way). A record that carries ``hop_values`` turns it on."""
+    """Every value the loop's last hop held (``hop_values.record``: ``[{"value": ...}]``), or None when the record
+    lists none (a hop found by search, or ``CB_CLAIM_CHECK`` off when the loop asked): then there is no "no"."""
     got = rec.get("hop_values")
-    return list(got) if isinstance(got, (list, tuple)) else None
+    if not isinstance(got, (list, tuple)):
+        return None
+    return [g.get("value") if isinstance(g, dict) else g for g in got]
+
+
+def store_ids(worlds):
+    """``text -> {item ids}`` from a mounted Wikidata store world (its ``name`` lookup: English, French and ``mul``
+    labels and aliases, exact or case-folded), or None when no world is one: then X matches only by its words, and
+    there is no "no" (Cowork, 2026-12-23: never a "no" from words alone)."""
+    for w in worlds:
+        if type(w).__name__ == "WdStoreWorld" and callable(getattr(w, "ask", None)):
+            ask = w.ask
+            return lambda text: {h["id"] for h in (ask({"op": "name", "text": str(text)}) or {}).get("hits", [])
+                                 if h.get("how") in ("exact", "folded") and h.get("id")}
+    return None
+
+
+def _match(a, b, ids) -> bool | None:
+    """Do ``a`` and ``b`` name one item? True or False by their items when ``ids`` resolves both; else None."""
+    if ids is None:
+        return None
+    ia, ib = ids(a), ids(b)
+    return bool(ia & ib) if ia and ib else None
 
 
 def question(res: dict, time: str) -> str:
@@ -107,9 +128,10 @@ def _year(rec: dict) -> str | None:
     return m.group(1) if m and rec.get("tier") == "as_of" else None
 
 
-def verdict(text: str, worlds, ask, fr_table: dict | None = None, pin=None) -> dict | None:
+def verdict(text: str, worlds, ask, fr_table: dict | None = None, pin=None, ids=None) -> dict | None:
     """The claim's verdict (module doc), or None when ``text`` states no claim. ``worlds``: the routed world first;
-    ``ask(question) -> record``: the ask loop (its ``answer``, ``verified``, ``tier``, ``reply``).
+    ``ask(question) -> record``: the ask loop (its ``answer``, ``verified``, ``tier``, ``reply``, ``hop_values``);
+    ``ids(text) -> {item ids}`` (``store_ids``): X matched by item and alias; None: "yes" by the words, and no "no".
 
     {"claim", "verdict" (yes, no, not_quite, cant_confirm, which), "why", "premise", "asked", "loop", "held_value",
     "near" (not quite: (relation, X)), "as_of", "tier", "reply"}"""
@@ -134,19 +156,24 @@ def verdict(text: str, worlds, ask, fr_table: dict | None = None, pin=None) -> d
     if got is None:
         return {**out, "why": rec.get("reason") or "loop_refused"}
     out["held_value"] = got
-    if _same(got, x):
+    if _match(got, x, ids) or (_match(got, x, ids) is None and _same(got, x)):
         if c["time"] == "present" and ((changes and out["as_of"] is None) or out["tier"] == "at_one_point"):
             return {**out, "why": "changes_undated"}        # the loop holds it true at one point, not now
         return _say({**out, "verdict": "yes", "why": "certified"}, c, res)
     values = hop_values(rec)
     if values is None:                                   # the loop's record lists no hop values: no "no" (module doc)
         return {**out, "why": "no_off_hop_values_unlisted"}
-    held = {normalize(str(v)) for v in list(res.get("held") or ()) + values}
+    if ids is None:                                      # no item lookup: never a "no" from the words alone
+        return {**out, "why": "no_off_no_item_lookup"}
+    held = list(dict.fromkeys([str(v) for v in list(res.get("held") or ()) + values + [got]]))
     if rel not in functional():
         return {**out, "why": "several_values"}
     if c["time"] == "past" and rel not in FIXED:
         return {**out, "why": "past_changes"}
-    if normalize(x) in held:
+    seen = [_match(x, v, ids) for v in held]
+    if None in seen:                                     # X or a held value names no item the lookup knows
+        return {**out, "why": "no_off_unresolved"}
+    if any(seen):
         return {**out, "why": "x_held"}
     for w in worlds:                                     # a "no" whose X is S's under another relation: not quite
         for _f, t in _about(w, res["subj"]):
@@ -200,7 +227,8 @@ def turn(brain, text: str, route: dict | None, feedback: str | None, dont_know: 
         dont_know = T(brain.facts, "dont_know_line", guess_lang(text))
     held_by = getattr(brain, "worlds", None) or {}
     first = world if world is not None else held_by.get((route or {}).get("world") or "facts")
-    v = verdict(text, [first] + [w for w in held_by.values() if w is not first], ask, pin=pin)
+    ws = [first] + [w for w in held_by.values() if w is not first]
+    v = verdict(text, ws, ask, pin=pin, ids=store_ids([w for w in ws if w is not None]))
     getattr(brain, "trace", lambda kind, **d: None)("claim", verdict=v["verdict"], why=v["why"], asked=v["asked"])
     said = premise.line(v["premise"]) if v["verdict"] == "which" else v["reply"]
     rec = brain.chat.mediate(text, [said, dont_know] if said else [dont_know], rejected=[], feedback=feedback)

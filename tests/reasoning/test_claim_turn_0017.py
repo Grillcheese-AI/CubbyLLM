@@ -47,8 +47,18 @@ def _functional(monkeypatch):
                                                              "head of government"}))
 
 
-def _v(text, ask, world=None):
-    return CT.verdict(text, world if world is not None else _world(), ask, fr_table=FR)
+ALIASES = {"erevan": "Q1953", "yerevan": "Q1953", "atchison kansas": "Q753949", "atchison": "Q753949"}
+
+
+def _ids(text):
+    """A fake item lookup: every name is its own item, but for a few aliases; "Nowhere" names none."""
+    from cubbyllm.reasoning.planner import normalize
+    n = normalize(text)
+    return set() if n == "nowhere" else {ALIASES.get(n, n)}
+
+
+def _v(text, ask, world=None, ids=_ids):
+    return CT.verdict(text, world if world is not None else _world(), ask, fr_table=FR, ids=ids)
 
 
 @pytest.mark.parametrize("texts", [
@@ -155,6 +165,7 @@ class _Brain:
 
 def test_the_turn_says_the_verdict_and_marks_what_it_spoke(monkeypatch):
     monkeypatch.setenv("CB_CLAIM_CHECK", "1")
+    monkeypatch.setattr(CT, "store_ids", lambda worlds: _ids)
     b = _Brain(_loop({"What is the capital of Australia?": "Canberra"}))
     rec = CT.turn(b, "Melbourne is the capital of Australia, right?", {"world": "facts"}, None, "I don't know.")
     assert (rec["kind"], rec["reply"], rec["task"]["speak_ok"], rec["spoke_safe"]) == (
@@ -195,3 +206,26 @@ def test_the_reading_is_the_loops_first_certified_split_even_where_no_world_has_
 def test_a_present_claim_the_loop_holds_true_only_at_one_point_is_not_a_yes():
     r = _v("Is Paris the capital of France?", _loop({"What is the capital of France?": "Paris"}, tier="at_one_point"))
     assert (r["verdict"], r["why"]) == ("cant_confirm", "changes_undated")
+
+
+def test_x_matches_by_item_and_alias_never_by_words_alone():
+    ask = _loop({"What is the capital of Armenia?": "Yerevan"})
+    w = _world("Yerevan is the capital of Armenia")
+    assert _v("Is Erevan the capital of Armenia?", ask, w)["verdict"] == "yes"       # one item, two names
+    assert _v("Is Erevan the capital of Armenia?", ask, w, ids=None)["verdict"] == "cant_confirm"
+    unknown = _v("Is Nowhere the capital of Armenia?", ask, w)
+    assert (unknown["verdict"], unknown["why"]) == ("cant_confirm", "no_off_unresolved")
+    plain = _v("Is Gyumri the capital of Armenia?", ask, w, ids=None)
+    assert (plain["verdict"], plain["why"]) == ("cant_confirm", "no_off_no_item_lookup")
+
+
+def test_the_walk_records_every_value_its_lookup_held_only_with_the_flag(monkeypatch):
+    from cubbyllm.reasoning import hop_values
+    from cubbyllm.reasoning.pipeline import HopTrace
+    lr = type("LR", (), {"result": type("R", (), {"trace": [HopTrace("q", "f", None, 1.0, source="lookup",
+                                                                     values=("Pretoria", "Cape Town"))]})()})()
+    monkeypatch.delenv("CB_CLAIM_CHECK", raising=False)
+    assert hop_values.record(lr) == {}
+    monkeypatch.setenv("CB_CLAIM_CHECK", "1")
+    assert hop_values.record(lr) == {"hop_values": [{"value": "Pretoria"}, {"value": "Cape Town"}]}
+    assert CT.hop_values(hop_values.record(lr)) == ["Pretoria", "Cape Town"]
