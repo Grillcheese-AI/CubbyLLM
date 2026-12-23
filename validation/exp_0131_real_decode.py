@@ -36,6 +36,9 @@ BESIDE = ("worldspeech_fr_ca",)
 FR = ("mls_french_dev", "mls_french_test", "mls_french_9_hours", "worldspeech_fr_ca")
 
 
+ONLY: set | None = None                    # with --only: the speakers ("set/speaker") whose phones are read
+
+
 def load(folder: pathlib.Path, sets: tuple, stages: tuple = ("fb", "a1", "stg")) -> dict:
     rows = {k: [] for k in stages}
     y, spk, lang, meas = [], [], [], {"onsets": 0, "hit_b": 0, "hit_a": 0, "steady_s": 0.0, "steady_spikes": 0,
@@ -44,6 +47,8 @@ def load(folder: pathlib.Path, sets: tuple, stages: tuple = ("fb", "a1", "stg"))
         for f in sorted((folder / s).glob("*.npz")):
             z = np.load(f)
             speaker = f"{s}/{f.stem.split('__')[0]}"
+            if ONLY is not None and speaker not in ONLY:
+                continue
             for k in rows:
                 if len(z["y"]):
                     rows[k].append(z[k])
@@ -109,7 +114,9 @@ def measures(m: dict) -> dict:
 
 def task(job: tuple) -> tuple:
     """One (run, sets, stage): loaded from the cache by the worker itself, decoded in ten folds."""
-    cache, run, name, stage = job
+    global ONLY
+    cache, run, name, stage, only = job
+    ONLY = set(only) if only else None
     d = load(pathlib.Path(cache) / run, GATE if name == "gate" else BESIDE, (stage,))
     return (run, name, stage, decode(d), measures(d["meas"])) if d else (run, name, stage, None, None)
 
@@ -123,11 +130,14 @@ def main() -> None:
     ap.add_argument("--workers", type=int, default=3)
     ap.add_argument("--stages", default="fb,stg,a1")
     ap.add_argument("--sets", default="gate,worldspeech")
+    ap.add_argument("--only", help="a split file (validation/hearing_0131/split.json): only its speakers")
+    ap.add_argument("--only-key", default="tuning_speakers")
     a = ap.parse_args()
     cache = pathlib.Path(a.cache)
     runs = a.runs.split(",") if a.runs else sorted(p.name for p in cache.iterdir() if p.is_dir())
     first = [r for r in ("clean_off", "10_off") if r in runs]                      # the gate's two first
-    jobs = [(str(cache), r, n, k) for r in first + [r for r in runs if r not in first]
+    only = sorted(json.loads(pathlib.Path(a.only).read_text(encoding="utf-8"))[a.only_key]) if a.only else None
+    jobs = [(str(cache), r, n, k, only) for r in first + [r for r in runs if r not in first]
             for n in a.sets.split(",") for k in a.stages.split(",")]
     out = pathlib.Path(a.out)
     log = json.loads(out.read_text(encoding="utf-8")) if out.exists() else {

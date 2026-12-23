@@ -130,8 +130,8 @@ def jobs(a) -> list[dict]:
     only = set(json.loads(pathlib.Path(a.only).read_text(encoding="utf-8"))["items"]) if a.only else None
     out = []
     for s, spk, utt in items(dev, a.sets.split(",")):
-        if only is not None and s in {k.split("/")[0] for k in only} and f"{s}/{spk}/{utt}" not in only:
-            continue                                    # a set the list names: only its listed utterances
+        if only is not None and f"{s}/{spk}/{utt}" not in only:
+            continue                                    # with a list: only its utterances
         j = al / s / spk / f"{utt}.json"
         if not j.exists():
             continue                                    # the aligner failed on it: dropped, and counted by the decode
@@ -159,7 +159,7 @@ def main() -> None:
     ap.add_argument("--workers", type=int, default=6)
     ap.add_argument("--a1-offset", type=float, default=None, help="section 11's stage A: A1's offset set on speech")
     ap.add_argument("--tag", default="", help="a suffix for the cache's run folders (e.g. a1_03)")
-    ap.add_argument("--only", help="a JSON list ({'items': ['set/speaker/utt', ...]}): in the sets it names, only these")
+    ap.add_argument("--only", help="a JSON list ({'items': ['set/speaker/utt', ...]}): only these utterances")
     a = ap.parse_args()
     js = jobs(a)
     long = [j for j in js if os.path.getsize(j["wav"]) > LONG_S * 2 * FS]
