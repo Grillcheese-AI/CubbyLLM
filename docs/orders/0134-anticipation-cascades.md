@@ -1,5 +1,5 @@
 # 0134 — Anticipation: the router sees an event that may cascade, and Cubby gets ready before it does
-status: in progress (Code C, 2026-12-16, 11:50: step 4 read as first ruled (the 20-episode pool, mentions and export rows): 2 of 2,633 reports read name A's kind as B's cause, the question not readable (0 named links, 169 rest); 31.7% of the read pages name a fight; Code C's projection: the widened read cannot make it readable either; Nick's widened coverage and the Archive's copies written in and built, the 24-hour scan running, its pages waiting for Cowork; steps 1d, 1e and 1f written for Cowork's review, 1d's runner built; the NYT's missing months fetching on Nick's key and his reading of the terms (about 4 days). Before: 2026-12-15, 18:10: 1c's reading confirmed (Cowork, 17:54; refused stays 0 by construction); step 4's reader accepted as built, its one miss kept as known, the cues unchanged until the real pages are read; the real pages' sample measured: 5 of 20 still load, none of them about fighting by its title; the whole pick about 0.55 GB; the whole read waits for Cowork (inbox). Before: 14:00, step 1b accepted as read (Cowork, 13:30; one B root of 20 passes, 19, fight); step 1c written and its 13 links frozen, its read waiting for December 2026 and January 2027 and Nick's yes; step 4's reader built (57 of 58 stated causes on its pinned sentences, 0 time words, negations or denials read as causes); its real pages wait on their size (inbox). Before: 00:05, step 1b in review: master merged in, the whole suite passes (2,956 passed, 90 skipped). Before: 2026-12-14, 23:59, step 1b read once on 2026: one B root of 20 passes, cameo:19 (fight; skill 0.206 against B's base rate, 0.051 against the burst baseline), 16 killed, 3 neither; pooled 0.026 / -0.022 (Report). Before: 23:50, Cowork ruled the six readings (five yes; the bootstrap now counts every resample); right, wrong and refused per root added to the read's log. Before: 14:40, step 1b built and tested; GDELT 2026 fetched (889,786 rows kept), unread; 1b's links learned (2,951, before 2026, past the burst baseline). Before: 13:30, step 1b's three choices decided (Cowork, 13:12; the root gate tightened with a bootstrap interval); Nick's yes for GDELT 2026, "Yes, fetch it", fetched after this commit; step 4's question moved to 1b's read. Before: 2026-12-14, step 1 accepted as killed (Cowork, 2026-12-14; H-P9 falsified on 2024-2025); step 1b written on Nick's "Fresh test on 2026 news", its choices with Cowork and GDELT 2026's size with Nick; step 4 added on Nick's "yes" (2026-12-12). Before: 2026-12-13, step 1's gate measured: KILL, pooled Brier skill -0.027. Before: 2026-12-12, Nick's yes to both downloads, "Yes, both." (GDELT 2.0 export 2015-02-18 to 2025-12-31, streamed, about 1-3 GB kept; UCDP GED 26.1 with the 2026 candidates); the seed rules' format yes (Cowork), not 0015's registry); taker: Code C (a third Claude Code session, on Nick's "maybe we need one more agent"), step 1 first; step 2 waits for 0130's step 2 (the stress axes and the danger map it reacts through)
+status: in progress (Code C, 2026-12-23: step 1h (historical shocks and collapses) written for Cowork's review, before any of its data is read. Before: 2026-12-16, 11:50: step 4 read as first ruled (the 20-episode pool, mentions and export rows): 2 of 2,633 reports read name A's kind as B's cause, the question not readable (0 named links, 169 rest); 31.7% of the read pages name a fight; Code C's projection: the widened read cannot make it readable either; Nick's widened coverage and the Archive's copies written in and built, the 24-hour scan running, its pages waiting for Cowork; steps 1d, 1e and 1f written for Cowork's review, 1d's runner built; the NYT's missing months fetching on Nick's key and his reading of the terms (about 4 days). Before: 2026-12-15, 18:10: 1c's reading confirmed (Cowork, 17:54; refused stays 0 by construction); step 4's reader accepted as built, its one miss kept as known, the cues unchanged until the real pages are read; the real pages' sample measured: 5 of 20 still load, none of them about fighting by its title; the whole pick about 0.55 GB; the whole read waits for Cowork (inbox). Before: 14:00, step 1b accepted as read (Cowork, 13:30; one B root of 20 passes, 19, fight); step 1c written and its 13 links frozen, its read waiting for December 2026 and January 2027 and Nick's yes; step 4's reader built (57 of 58 stated causes on its pinned sentences, 0 time words, negations or denials read as causes); its real pages wait on their size (inbox). Before: 00:05, step 1b in review: master merged in, the whole suite passes (2,956 passed, 90 skipped). Before: 2026-12-14, 23:59, step 1b read once on 2026: one B root of 20 passes, cameo:19 (fight; skill 0.206 against B's base rate, 0.051 against the burst baseline), 16 killed, 3 neither; pooled 0.026 / -0.022 (Report). Before: 23:50, Cowork ruled the six readings (five yes; the bootstrap now counts every resample); right, wrong and refused per root added to the read's log. Before: 14:40, step 1b built and tested; GDELT 2026 fetched (889,786 rows kept), unread; 1b's links learned (2,951, before 2026, past the burst baseline). Before: 13:30, step 1b's three choices decided (Cowork, 13:12; the root gate tightened with a bootstrap interval); Nick's yes for GDELT 2026, "Yes, fetch it", fetched after this commit; step 4's question moved to 1b's read. Before: 2026-12-14, step 1 accepted as killed (Cowork, 2026-12-14; H-P9 falsified on 2024-2025); step 1b written on Nick's "Fresh test on 2026 news", its choices with Cowork and GDELT 2026's size with Nick; step 4 added on Nick's "yes" (2026-12-12). Before: 2026-12-13, step 1's gate measured: KILL, pooled Brier skill -0.027. Before: 2026-12-12, Nick's yes to both downloads, "Yes, both." (GDELT 2.0 export 2015-02-18 to 2025-12-31, streamed, about 1-3 GB kept; UCDP GED 26.1 with the 2026 candidates); the seed rules' format yes (Cowork), not 0015's registry); taker: Code C (a third Claude Code session, on Nick's "maybe we need one more agent"), step 1 first; step 2 waits for 0130's step 2 (the stress axes and the danger map it reacts through)
 written: 2026-12-11 by Cowork · hypothesis: H-P9 (new) · follows: 0024 (the news archive), 0025 (world watch), 0026 (forecasts and the tree), 0093 (the web, told as reported), 0130 (the stress axes and the danger map), MoWM (one world per era, topic or domain)
 
 ## Why
@@ -241,6 +241,49 @@ written before any of its data is read, for Cowork to review first).
    - **The history books' dated events** (0094) only once 0094 is accepted. Seshat's databank is non-commercial: not
      used; if it ever is, research runs only, never in what ships.
 
+**Step 1h: shocks and collapses, cause and effect from different records** (Nick's sources, 2026-12-23; Cowork,
+2026-12-23, 04:35: "yes, as step 1h", with four conditions; written by Code C before any of its data is read, for
+Cowork's review first. Only the column names of the files below have been seen.)
+
+4l. **The question.** Does a shock recorded in one dataset come before a polity's decline or collapse, recorded in
+   another, more often than in the same polity's periods without one? A step of its own, beside 1d: there the cause
+   and the effect were two news bursts from one coder; here they come from separate records.
+   - **The effect** (CrisisDB "Navigating Polycrisis" 2023.03, CC0 1.0, cite doi 10.1098/rstb.2022.0402): a crisis
+     whose `decline` or `collapse` is coded 1, its onset the first year of `Crisis.Period`, within its polity's
+     `Polity.Date.From` to `Polity.Date.To`. Its other columns (`epidemic`, `conquest`, `civil.war`, ...) are effects
+     of the same crisis, not shocks, and its `Notes` (prose on causes) are never read for 1h (Cowork's condition 1).
+     Seshat Polaris-2026 (CC BY-NC-SA, research runs only) gives only each polity's region and years, where CrisisDB
+     has none; its own crisis variables are not used as effects in the same read as CrisisDB's.
+   - **The shocks,** each from a source that does not code the effect:
+     - *War:* the onset of a conflict in the polity's region, Brecke's Conflict Catalog (1400 on; licence not
+       stated, recorded so; cite Brecke) and its European extension (900-1399), with `TotalFatalities` of at least
+       1,000 where given (rows without it counted apart, never in the line); COW's Intra-State Wars (1818 on) as a
+       second witness, reported beside.
+     - *Climate:* a cold or dry anomaly in the polity's region from PAGES 2k (or TraCE-21ka before 1 CE): a year
+       whose reconstructed value is more than one standard deviation below the mean of the 100 years before it (no
+       look-ahead in the baseline). Neither is fetched yet: each licence is read and recorded first, each download
+       under Code C's 30 GB line, with an inbox note.
+     - *Disaster* (1900 on): an EM-DAT disaster in the polity's country with at least 1,000 deaths. EM-DAT is Nick's
+       personal licence: this machine only, results and counts with its citation, nothing copied out.
+     - *Epidemics:* no source outside CrisisDB is held; the kind is not read until one is, and the Report says so.
+   - **Place:** a polity joins a shock only through a region both records name in their own fields (Seshat's region,
+     Brecke's `Region`, PAGES 2k's regions, EM-DAT's country). The crosswalk between those region lists is the one
+     hand-made piece: it is written and committed before the read, each row naming the two fields it joins, for
+     Cowork to check; a polity with no crosswalk row is left out and counted.
+   - **Time:** each source's precision goes beside (CrisisDB and Seshat by year or range, Brecke to the day where
+     known, PAGES 2k by year or coarser, EM-DAT by day); a shock counts before an onset only if its latest possible
+     year precedes the onset's earliest possible year.
+   - **The window:** an onset within W = 20 years after a shock; W = 10 and W = 50 reported beside, never a line.
+   - **Walk-forward by era:** 900-1399 (Europe only), 1400-1599, 1600-1799, 1800-1899, 1900-1999. In each era the
+     forecast for a polity-year with a shock in the W years before is the share of such polity-years followed by an
+     onset in the earlier eras only; it is scored against the era's own base rate (the share of all its polity-years
+     followed by an onset), as each source's coverage by era changes (EM-DAT's "historic" years included).
+   - **The controls,** fixed here: (a) *matched* periods, the same polity and the same window length with no shock of
+     that kind, their onset rate beside the shocked periods'; (b) *shuffled,* each polity's shocks moved in time
+     within its own years (a circular shift drawn with seed 0, 100 draws), read through the same line.
+   - **Values:** only the datasets' own coded values, never a model's summary of them; no model reads a note, a
+     name or a page for 1h.
+
 **Step 2: the router reacts** (`CB_ANTICIPATE=1`).
 
 5. **Matching.** Each new event is matched against the links that act: an archive day, a page read in a turn, or an
@@ -387,6 +430,19 @@ The count never changes whether a link acts: the record decides that.
   is reported as that era's.
 - **Reported beside:** each era's volume by month; Wikidata's cause and effect statements per kind pair and era
   (never a line); which eras each source covers.
+
+**Step 1h** (written 2026-12-23, before any of its data is read; Cowork reviews it first):
+- **No look-ahead:** in each era, the forecasts use only earlier eras, and the climate baseline only earlier years.
+- **Line, per shock kind:** pooled over the eras after the first, at least 20 shocked polity-years, Brier skill of at
+  least 0.05 against the era base rate with the lower end of its 95% interval (1,000 resamples over polities, seed 0,
+  every resample counted) above 0, **and** skill above 0 in at least 3 of the 4 eras scored. A kind that passes the
+  pooled line in fewer eras is reported as "one era's".
+- **Kill, per shock kind:** pooled skill at or below 0.
+- **The shuffled control:** a kind passes only if fewer than 5 of the 100 shuffled draws pass the same line; else
+  it is reported as "timing not shown".
+- **Reported beside:** the matched periods' onset rate against the shocked periods'; each era's polity-years,
+  onsets and shocks by kind; W = 10 and 50; COW beside Brecke; each source's precision and coverage by era; the
+  polities left out (no crosswalk row) and the rows without fatalities; every licence as recorded.
 
 **Step 2:**
 - **The body:** a fired harmful link moves the axes by its pinned amount and decays as 0130 pins. A beneficial one
