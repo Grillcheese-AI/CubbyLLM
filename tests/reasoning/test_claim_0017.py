@@ -83,3 +83,15 @@ def test_off_by_default(monkeypatch):
     assert not claim.on()
     monkeypatch.setenv(claim.FLAG, "1")
     assert claim.on()
+
+
+def test_a_name_with_its_own_the_reads_the_same_in_every_phrasing():
+    got = [claim.read(t) for t in ("Was Antiochus III the Great the father of Seleucus IV?",
+                                   "Antiochus III the Great was the father of Seleucus IV, wasn't he?",
+                                   "Antiochus III the Great was the father of Seleucus IV, right?")]
+    assert {(c["x"], c["tail"]) for c in got} == {("Antiochus III the Great", "father of Seleucus IV")}
+
+
+def test_a_value_the_reader_cannot_take_as_a_name_is_read_in_no_phrasing():
+    assert [claim.read(t) for t in ("Was Hedvig Eleonora parish the place of birth of Ingrid Bergman?",
+                                    "Hedvig Eleonora parish was the place of birth of Ingrid Bergman, right?")] == [None, None]

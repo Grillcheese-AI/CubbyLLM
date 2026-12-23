@@ -87,7 +87,20 @@ def _x_ok(x: str) -> bool:
 
 
 def _tail_ok(tail: str, lang: str) -> bool:
-    return bool(_FR_OF.search(f" {tail} ")) if lang == "fr" else " of " in f" {tail.lower()} "
+    """FR: a "de" holds the subject. EN: an " of " does, and the relation before it holds no " the " (a split taken at
+    a name's own "the", as in "Antiochus III the Great", reads "Great the father" as the relation: never a reading)."""
+    if lang == "fr":
+        return bool(_FR_OF.search(f" {tail} "))
+    low = f" {tail.lower()} "
+    return " of " in low and " the " not in low[:low.index(" of ")]
+
+
+def _the_splits(x: str, tail: str) -> list[tuple[str, str]]:
+    """'Antiochus III the Great the father of S': a split at each " the ", X shortest first."""
+    whole = f"{x} the {tail}"
+    low = whole.lower()
+    cuts = [i for i in range(len(low)) if low.startswith(" the ", i)]
+    return [(whole[:i], whole[i + 5:]) for i in cuts]
 
 
 def _claim(lang: str, form: str, cop: str, splits: list[tuple[str, str]], art: str = "") -> dict | None:
@@ -126,7 +139,8 @@ def read(text: str) -> dict | None:
     t = " ".join((text or "").split())
     if not t.endswith("?") or t.count("?") != 1:
         return None
-    tries = [(form, rx, lambda m: [(m.group("x"), m.group("tail"))], "en") for form, rx in _EN]
+    tries = [(form, rx, (lambda m: _the_splits(m.group("x"), m.group("tail"))) if i < 3 else   # the article forms:
+              (lambda m: [(m.group("x"), m.group("tail"))]), "en") for i, (form, rx) in enumerate(_EN)]  # each "the"
     tries.append(("neutral", _EN_REVERSE, lambda m: _reverse_splits(m.group("rest")), "en"))   # before the bare
     tries += [(form, rx, lambda m: _bare_splits(m.group("rest")), "en") for form, rx in _EN_BARE]  # ones: "the" no X
     tries += [(form, rx, lambda m: [(m.group("x"), m.group("tail"))], "fr") for form, rx in _FR]
