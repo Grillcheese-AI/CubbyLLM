@@ -10,9 +10,9 @@
   "taxon": 37,
   "event": 6
  },
- "facts": 6019,
+ "facts": 6025,
  "facts_per_entity": {
-  "mean": 6.02,
+  "mean": 6.03,
   "hist": {
    "0": 23,
    "1": 33,
@@ -20,37 +20,38 @@
    "3": 68,
    "4": 97,
    "5": 103,
-   "6": 92,
+   "6": 89,
    "7": 69,
-   "8": 469
+   "8": 472
   }
  },
  "by_kind_facts": {
-  "place": 3327,
+  "place": 3332,
   "work": 86,
   "other": 1426,
   "organisation": 74,
-  "person": 923,
+  "person": 924,
   "taxon": 153,
   "event": 30
  },
  "rules": {
-  "ended_or_not_best": 15734,
-  "p31_dropped": 260,
+  "ended_or_not_best": 15683,
+  "p31_dropped": 262,
   "skipped_wikimedia_internal": 422,
-  "p31_kept": 1334,
-  "p31_up_1": 719,
-  "cut_at_2_values": 5556,
-  "no_french_value": 86,
-  "duplicate_value": 133,
+  "p31_kept": 1342,
+  "p31_up_1": 727,
+  "cut_at_2_values": 5525,
+  "no_french_value": 87,
+  "duplicate_value": 134,
   "dated_in": 426,
-  "cut_at_8_facts": 492,
-  "ended_dropped": 184,
-  "unsayable": 279,
+  "cut_at_8_facts": 496,
+  "ended_no_year_dropped": 38,
+  "unsayable": 275,
   "dated_as_of": 25,
-  "p31_up_2": 191,
-  "dated_since": 101,
-  "skipped_calendar": 628
+  "p31_up_2": 194,
+  "ended_until": 45,
+  "skipped_calendar": 628,
+  "dated_since": 98
  },
  "wikipedias_min_kept": 170,
  "counts_source": {
@@ -670,46 +671,62 @@
    "value_id": "Q7275",
    "value_en": "state",
    "value_fr": "État",
-   "when": null
+   "when": null,
+   "ended": false
   },
   {
-   "q": "Q869",
+   "q": "Q902",
    "kind": "place",
-   "pid": 38,
-   "rel_en": "currency",
-   "rel_fr": "monnaie",
-   "value_id": "Q177882",
-   "value_en": "baht",
-   "value_fr": "baht",
-   "when": null
+   "pid": 31,
+   "rel_en": "instance of",
+   "rel_fr": "nature de l’élément",
+   "value_id": "Q6256",
+   "value_en": "country",
+   "value_fr": "pays",
+   "when": null,
+   "ended": false
   },
   {
-   "q": "Q1030",
-   "kind": "place",
-   "pid": 38,
-   "rel_en": "currency",
-   "rel_fr": "monnaie",
-   "value_id": "Q181907",
-   "value_en": "rand",
-   "value_fr": "rand",
-   "when": null
+   "q": "Q1071",
+   "kind": "other",
+   "pid": 279,
+   "rel_en": "subclass of",
+   "rel_fr": "sous-classe de",
+   "value_id": "Q336",
+   "value_en": "science",
+   "value_fr": "science",
+   "when": null,
+   "ended": false
   },
   {
-   "q": "Q1007",
+   "q": "Q3740",
+   "kind": "work",
+   "pid": 31,
+   "rel_en": "instance of",
+   "rel_fr": "nature de l’élément",
+   "value_id": "Q4167836",
+   "value_en": "Wikimedia category",
+   "value_fr": "page de catégorie d'un projet Wikimédia",
+   "when": null,
+   "ended": false
+  },
+  {
+   "q": "Q1524",
    "kind": "place",
    "pid": 1082,
    "rel_en": "population",
    "rel_fr": "population",
    "value_id": null,
-   "value_en": "1861283",
-   "value_fr": "1861283",
+   "value_en": "643452",
+   "value_fr": "643452",
    "when": {
     "how": "in",
-    "date": "2017"
-   }
+    "date": "2021"
+   },
+   "ended": false
   },
   {
-   "q": "Q1524",
+   "q": "Q1404",
    "kind": "place",
    "pid": 31,
    "rel_en": "instance of",
@@ -717,87 +734,80 @@
    "value_id": "Q515",
    "value_en": "city",
    "value_fr": "ville",
-   "when": null
-  },
-  {
-   "q": "Q8409",
-   "kind": "person",
-   "pid": 20,
-   "rel_en": "place of death",
-   "rel_fr": "lieu de mort",
-   "value_id": "Q5684",
-   "value_en": "Babylon",
-   "value_fr": "Babylone",
-   "when": null
+   "when": null,
+   "ended": false
   },
   {
    "q": "Q10693",
    "kind": "other",
-   "pid": 527,
-   "rel_en": "has part(s)",
-   "rel_fr": "comprend",
-   "value_id": "Q101843",
-   "value_en": "period",
-   "value_fr": "période du tableau périodique",
-   "when": null
+   "pid": 495,
+   "rel_en": "country of origin",
+   "rel_fr": "pays d'origine",
+   "value_id": "Q34266",
+   "value_en": "Russian Empire",
+   "value_fr": "Empire russe",
+   "when": null,
+   "ended": false
   },
   {
-   "q": "Q1726",
-   "kind": "place",
-   "pid": 1082,
-   "rel_en": "population",
-   "rel_fr": "population",
+   "q": "Q9554",
+   "kind": "person",
+   "pid": 570,
+   "rel_en": "date of death",
+   "rel_fr": "date de mort",
    "value_id": null,
-   "value_en": "1510378",
-   "value_fr": "1510378",
-   "when": {
-    "how": "in",
-    "date": "31 December 2023"
-   }
+   "value_en": "1546",
+   "value_fr": "1546",
+   "when": null,
+   "ended": false
   },
   {
-   "q": "Q5451",
-   "kind": "place",
-   "pid": 17,
-   "rel_en": "country",
-   "rel_fr": "pays",
-   "value_id": "Q148",
-   "value_en": "People's Republic of China",
-   "value_fr": "République populaire de Chine",
-   "when": null
-  },
-  {
-   "q": "Q318",
-   "kind": "other",
-   "pid": 361,
-   "rel_en": "part of",
-   "rel_fr": "partie de",
-   "value_id": "Q14515149",
-   "value_en": "galaxy group or cluster",
-   "value_fr": "groupes et amas de galaxies",
-   "when": null
-  },
-  {
-   "q": "Q654",
+   "q": "Q1311",
    "kind": "other",
    "pid": 279,
    "rel_en": "subclass of",
    "rel_fr": "sous-classe de",
-   "value_id": "Q19609",
-   "value_en": "noble gases",
-   "value_fr": "gaz noble",
-   "when": null
+   "value_id": "Q24384",
+   "value_en": "season",
+   "value_fr": "saison",
+   "when": null,
+   "ended": false
   },
   {
-   "q": "Q12501",
+   "q": "Q1533",
    "kind": "place",
    "pid": 131,
    "rel_en": "located in the administrative territorial entity",
    "rel_fr": "localisation administrative",
-   "value_id": "Q956",
-   "value_en": "Beijing",
-   "value_fr": "Pékin",
-   "when": null
+   "value_id": "Q887222",
+   "value_en": "Libertador Municipality",
+   "value_fr": "Libertador",
+   "when": null,
+   "ended": false
+  },
+  {
+   "q": "Q12136",
+   "kind": "other",
+   "pid": 527,
+   "rel_en": "has part(s)",
+   "rel_fr": "comprend",
+   "value_id": "Q727096",
+   "value_en": "congenital disorder",
+   "value_fr": "maladie congénitale",
+   "when": null,
+   "ended": false
+  },
+  {
+   "q": "Q670",
+   "kind": "other",
+   "pid": 361,
+   "rel_en": "part of",
+   "rel_fr": "partie de",
+   "value_id": "Q211331",
+   "value_en": "period 3",
+   "value_fr": "troisième période du tableau périodique",
+   "when": null,
+   "ended": false
   }
  ]
 }

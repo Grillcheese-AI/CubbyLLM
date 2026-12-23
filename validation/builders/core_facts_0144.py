@@ -7,10 +7,11 @@ Each one's facts come from the hot store (the 2025-12-29 dump; Wikidata is CC0),
   steps, not under time interval, Q186081, and dated by P585, P580 or P582: a sport is no event), work, place and organisation (the store's roots
   table), else other; the first in that order (place before organisation: a country reaches both).
 - **properties:** the kind's list, in order; the first 8 an entity holds are its facts; at most 2 values a property
-  (most Wikipedias first).
+  (current before ended, then most Wikipedias).
 - **values that change** (the time-sensitive set): kept with their date, "since <year>" (P580) or "in <year>" (P585);
-  with none, a current holder is said "as of" the dump. An ended statement (P582) is no fact on any relation: in the
-  weights it would read as today's (the pilot's "Paris is in the Kingdom of France").
+  with none, a current holder is said "as of" the dump. An ended statement (P582) is kept, said "until <year>" or
+  "from <year> until <year>" ("Paris was in the Kingdom of France until 1792"; Cowork, 2026-12-23), and marked
+  ``ended``: those go to the held-out new-wording set too. An end with no readable year: no fact.
 - **P31:** kept when its value has 30 or more Wikipedias; else the first class up P279, at most 2 steps, with 30 or
   more; else dropped.
 - **left out:** anything ``wd_store_values.say`` cannot say; a value with no English (or ``mul``) label. A value with
@@ -132,6 +133,19 @@ def _ent(s: dict) -> str:
     return v.get("entity", "") if isinstance(v, dict) else ""      # "somevalue" / "novalue" are strings
 
 
+def _span(s: dict, nodes: dict, vals) -> dict | None:
+    """An ended statement's "until <end>" (with "from <start>" when it has one), or None: its end has no readable year."""
+    qn = dict(s.get("hot_qualifier_nodes", []))
+    said = {}
+    for qp, qv in s.get("hot_qualifiers", []):
+        if qp in (580, 582) and isinstance(qv, dict) and "typed" in qv:
+            said[qp] = vals.say_time(qv["typed"][0], nodes.get(qn.get(qp) or ""))
+    if not said.get(582):
+        return None
+    return {"how": "from_until", "from": said[580], "date": said[582]} if said.get(580) else {"how": "until",
+                                                                                              "date": said[582]}
+
+
 def facts(st: Store, q: str, kind: str, why: collections.Counter) -> list[dict]:
     from cubbyllm.worlds import wd_store_values as vals
     from cubbyllm.worlds.hdc_world import TIME_SENSITIVE
@@ -147,14 +161,15 @@ def facts(st: Store, q: str, kind: str, why: collections.Counter) -> list[dict]:
         sts = [s for s in e.get("statements", []) if s.get("pid") == pid]
         keep = [s for s in sts if vals.kept(s, pid in ts)]
         why["ended_or_not_best"] += len(sts) - len(keep)
-        ended = [s for s in keep if any(qp == vals.END_TIME for qp, _v in s.get("hot_qualifiers", []))]
-        if ended:                                        # in the weights an ended statement reads as today's
-            why["ended_dropped"] += len(ended)           # ("Paris is in the Kingdom of France"): none is a fact here
-            keep = [s for s in keep if s not in ended]
+        ended = {id(s): _span(s, nodes, vals) for s in keep
+                 if any(qp == vals.END_TIME for qp, _v in s.get("hot_qualifiers", []))}
+        if any(v is None for v in ended.values()):       # an end with no readable year: no fact
+            why["ended_no_year_dropped"] += sum(v is None for v in ended.values())
+            keep = [s for s in keep if ended.get(id(s), 1) is not None]
         if pid == 31:
             keep = [{**s, "value": {"entity": c}} for s in keep if _ent(s) for c in [_p31(st, _ent(s), why)] if c]
         ents = [_ent(s) for s in keep if _ent(s)]
-        keep.sort(key=lambda s: -st.n(_ent(s)))
+        keep.sort(key=lambda s: (id(s) in ended, -st.n(_ent(s))))   # current values first; ended ones fill what is left
         if len(keep) > MAX_VALUES:
             why["cut_at_2_values"] += len(keep) - MAX_VALUES
             keep = keep[:MAX_VALUES]
@@ -175,8 +190,10 @@ def facts(st: Store, q: str, kind: str, why: collections.Counter) -> list[dict]:
             said_here.add(said)
             said_fr = vals.say(v, nodes.get(s.get("value_node") or ""), meta.get("datatype"), fr)
             why["no_french_value"] += said_fr is None
-            when = None
-            if pid in ts:
+            when = ended.get(id(s))                      # Cowork, 2026-12-23: kept, said "until <year>"
+            if when is not None:
+                why["ended_until"] += 1
+            elif pid in ts:
                 for qp, qv in s.get("hot_qualifiers", []):
                     if qp in DATED and isinstance(qv, dict) and "typed" in qv:
                         node = dict(s.get("hot_qualifier_nodes", [])).get(qp)
@@ -187,7 +204,8 @@ def facts(st: Store, q: str, kind: str, why: collections.Counter) -> list[dict]:
                 when = when or {"how": "as_of", "date": DUMP_YEAR}
                 why[f"dated_{when['how']}"] += 1
             out.append({"q": q, "kind": kind, "pid": pid, "rel_en": meta.get("en"), "rel_fr": meta.get("fr"),
-                        "value_id": _ent(s) or None, "value_en": said, "value_fr": said_fr, "when": when})
+                        "value_id": _ent(s) or None, "value_en": said, "value_fr": said_fr, "when": when,
+                        "ended": id(s) in ended})                # ended facts go to the held-out new-wording set too
     return out
 
 

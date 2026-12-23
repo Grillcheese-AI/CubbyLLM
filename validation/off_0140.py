@@ -61,6 +61,14 @@ def fresh_store(out: str) -> tuple:
 
 # cubby-stack's stack.py since 2026-12-15 (orders 0135 and 0132): 0118's PRESET_ENV is its copy of 2026-12-10. Without
 # CB_PREMISE_CHECK the harness's boot check refuses to serve (a stated premise the store does not hold is answered).
+MIN_FREE_GB = 8
+
+
+def free_gb() -> float:
+    import psutil
+    return psutil.virtual_memory().available / 2 ** 30
+
+
 PRESET_NOW = {"CB_PREMISE_CHECK": "1", "CB_NAP_WARMUP": "1"}
 
 
@@ -159,6 +167,7 @@ def client(out: str, log: str, dev: str | None, lookups: str = "", set_a: int = 
             cache.rename(cache.with_name(cache.name + f".{int(time.time())}"))
         W.WikidataSource.__init__.__defaults__ = (str(cache),) + W.WikidataSource.__init__.__defaults__[1:]
     since = datetime.datetime.now(datetime.timezone.utc).isoformat(timespec="seconds")
+    stopped = None
     with hold("code-a: 0140 client mode (" + (f"lookup {lookups}" if lookups else "nothing out") + ")"):
         t0 = time.perf_counter()
         brain = boot(None, fresh_store(out))
@@ -172,6 +181,10 @@ def client(out: str, log: str, dev: str | None, lookups: str = "", set_a: int = 
         print(f"booted in client mode in {time.perf_counter() - t0:.0f}s; guard {boot_st}", flush=True)
         with open(out, "w", encoding="utf-8") as f:
             for tid, text in texts:
+                if free_gb() < MIN_FREE_GB:              # Cowork, 2026-12-23: stop between turns under 8 GB free
+                    stopped = f"free memory {free_gb():.1f} GB, under {MIN_FREE_GB} GB, before {tid}"
+                    print("stopped:", stopped, flush=True)
+                    break
                 got = T.one_turn(brain, text, "unset", n)
                 r = _remote()
                 remote += r
@@ -205,8 +218,9 @@ def client(out: str, log: str, dev: str | None, lookups: str = "", set_a: int = 
     off_host = [k for k in st["out_to"] if not (lookups and k.startswith(lookups + ":"))]
     res["out_not_its_lookup"] = off_host
     res["lookup_exercised"] = bool(sent) if lookups else None    # no call sent: the run says nothing of the lookup
+    res["stopped"] = stopped
     res["kill"] = bool(off_host or (not lookups and (st["out"] or remote)) or planted == "connected" or leaked
-                       or s["turns"] != len(texts))
+                       or (s["turns"] != len(texts) and not stopped))
     pathlib.Path(log).write_text(json.dumps(res, indent=1, default=dict) + "\n", encoding="utf-8")
     print(json.dumps(res, indent=1, default=dict))
     return res

@@ -83,6 +83,10 @@ def run(claims: str, out: str, until_pause: pathlib.Path) -> None:
                 if until_pause.exists():
                     print("PAUSE-CARD: stopped; rerun the same line to resume", flush=True)
                     return
+                from off_0140 import MIN_FREE_GB, free_gb
+                if free_gb() < MIN_FREE_GB:                   # Cowork, 2026-12-23: under 8 GB free, stop between turns
+                    print(f"free memory {free_gb():.1f} GB: stopped; rerun the same line to resume", flush=True)
+                    return
                 t = time.perf_counter()
                 rec = post._board_turn(types.SimpleNamespace(), brain, text, {"use_ask": True})
                 c = rec.get("claim") or {}
