@@ -1,0 +1,111 @@
+"""validation/typed_read_0139.py -- order 0139 step 3: a set read through the typed binder and the VM, scored as the
+read script scores it (``exp_0139_firm.score``), with the lines on run 2.
+
+Each run's folder is copied and read by the nightly run, as ``exp_0139_firm`` does; then every question goes through
+``binder.bind`` (the proposer) and ``certify.certify`` on the resident CubeLang VM (the decider). Sockets are refused
+for the whole read. Besides the score it counts the binds refused and why, and the proposer of every reply.
+Run it from a clean worktree at a commit (Cowork, 2026-12-23).
+
+    python validation/typed_read_0139.py --questions test|dev|dev2|dev3|dev4|file [--file F --sha256 H] --out <log.json>
+"""
+from __future__ import annotations
+
+import argparse
+import collections
+import hashlib
+import json
+import math
+import pathlib
+import shutil
+import sys
+import tempfile
+
+ROOT = pathlib.Path(__file__).resolve().parents[1]
+sys.path[:0] = [str(ROOT), str(ROOT / "validation")]
+__wiring__ = "STANDALONE"
+
+
+def reply(out: dict) -> dict:
+    """A certify outcome in the read script's reply shape."""
+    def place(p):
+        return {"file": p["file"], **({"cell": p["cell"]} if "cell" in p else {"page": p.get("page")})}
+    if out["kind"] == "answer":
+        return {"kind": "answer", "reply": f"{out['value']}", "at": [place(p) for p in out["places"]], "from": ["typed"]}
+    if out["kind"] == "disagree":
+        text = " ; ".join(v["value"] for v in out["values"])
+        return {"kind": "disagree", "reply": text, "at": [place(p) for p in out["places"]], "from": ["typed"]}
+    return {"kind": "dont_know", "reply": "I don't know.", "at": [], "from": []}
+
+
+def main(argv=None) -> int:
+    import exp_0139_firm as E
+    from cubbyllm.bridges import cubelang_client as cc
+    from cubbyllm.worlds.firm import binder, certify, nightly
+    from cubbyllm.worlds.firm.index import FirmIndex
+    from cubbyllm.worlds.firm.typed import TypedFirm
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--questions", choices=("dev", "dev2", "dev3", "dev4", "test", "file"), required=True)
+    ap.add_argument("--file")
+    ap.add_argument("--sha256")
+    ap.add_argument("--out", required=True)
+    a = ap.parse_args(argv)
+    if a.questions == "file":
+        raw = pathlib.Path(a.file).read_bytes()
+        if hashlib.sha256(raw).hexdigest() != a.sha256:
+            raise SystemExit("the question file's sha256 is not the one given")
+        qs = json.loads(raw.decode("utf-8"))["questions"]
+    else:
+        src = E.FIRM / {"dev": "dev_questions.jsonl", "dev2": "dev2_questions.jsonl", "dev3": "dev3_questions.jsonl",
+                        "dev4": "dev4_questions.jsonl", "test": "questions.jsonl"}[a.questions]
+        qs = [json.loads(x) for x in src.read_text(encoding="utf-8").splitlines() if x.strip()]
+    session = cc.CubelangSession()
+    vm = (lambda source, fn: session.run(source, fn=fn))
+    log = {"order": "0139 step 3", "questions": a.questions, "n": len(qs), "proposer": binder.PROPOSER,
+           "fitted_rules": list(binder.FITTED), "runs": {}}
+    work = pathlib.Path(tempfile.mkdtemp(prefix="typed0139_"))
+    store, root = work / "world" / "brightwater.sqlite", work / "Brightwater"
+    with E.NoNet() as net:
+        for run in ("run1", "run2"):
+            if root.exists():
+                shutil.rmtree(root)
+            shutil.copytree(E.FIRM / f"firm_{run}", root)
+            nightly.run(root, store, lambda *_: None)
+            idx = FirmIndex(store)
+            typed = TypedFirm(idx)
+            recs, tally, why = {}, collections.Counter(), collections.Counter()
+            for q in qs:
+                b = binder.bind(typed, q["q"])
+                out = certify.certify(idx, typed, b, vm)
+                rec = reply(out)
+                rec["score"] = E.score(q, rec, run)
+                rec["why"], rec["proposer"] = out.get("why"), out.get("proposer")
+                recs[q["id"]] = rec
+                tally[(q["kind"], rec["score"])] += 1
+                if rec["kind"] == "dont_know":
+                    why[out.get("why") or "?"] += 1
+            idx.close()
+            log["runs"][run] = {"tally": {f"{k} {s}": n for (k, s), n in sorted(tally.items())},
+                                "refused_by": dict(why), "replies": recs}
+            print(run, json.dumps(log["runs"][run]["tally"]), flush=True)
+        log["network_attempts"] = net.tries
+    r2 = log["runs"]["run2"]["replies"]
+    for q in qs:                                         # round 1 has no forms: a cell place makes a cell row
+        if "form" not in q and any("cell" in p for p in (q.get("at") or [])):
+            q["form"] = "cell"
+    N = [q for q in qs if q["kind"] == "answer" and q.get("form") in ("cell", "fact")]
+    M = [q for q in qs if q["kind"] in ("disagree", "change") and q.get("form") in ("cell", "fact")]
+    wrong = [q["id"] for q in qs if r2[q["id"]]["score"] == "wrong"]
+    lines = {"N": len(N), "N_right": sum(r2[q["id"]]["score"] == "right" for q in N), "M": len(M),
+             "M_right": sum(r2[q["id"]]["score"] == "right" for q in M),
+             "absent_dont_know": sum(r2[q["id"]]["score"] == "right" for q in qs if q["kind"] == "absent"),
+             "answer_rows_right": sum(r2[q["id"]]["score"] == "right" for q in qs if q["kind"] == "answer"),
+             "wrong": wrong, "n65": math.ceil(0.65 * len(N)), "m70": math.ceil(0.70 * len(M))}
+    log["lines"] = lines
+    print(json.dumps({k: v for k, v in lines.items()}), flush=True)
+    shutil.rmtree(work, ignore_errors=True)
+    pathlib.Path(a.out).write_text(json.dumps(log, indent=1, ensure_ascii=False) + "\n", encoding="utf-8")
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())
