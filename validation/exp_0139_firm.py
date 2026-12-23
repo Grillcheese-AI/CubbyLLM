@@ -1,0 +1,147 @@
+"""Order 0139's read: the test firm read overnight twice, its questions asked after each run, scored as registered.
+
+    python validation/exp_0139_firm.py --questions dev  --out validation/logs/_firm_0139_dev.json    # development
+    python validation/exp_0139_firm.py --questions test --out validation/logs/firm_0139_read_<date>.json   # the read
+
+The firm's folder for each run (``validation/firm_0139/firm_run1``, then ``firm_run2``) is copied to a scratch root,
+read by ``cubbyllm.worlds.firm.nightly.run`` into one store (run 2 on run 1's store, so it is incremental), and every
+question is asked through ``cubbyllm.worlds.firm.answer.answer``. Sockets are refused for the whole read, and every
+attempt is counted. The folder's hashes are taken before and after each run (read-only).
+
+Scoring (``validation/firm_0139/README.md``, written before any build):
+
+- an answerable question is **right** when the reply has a form of the answer and every place it cites is one the key
+  gives; **wrong** when it answers otherwise; ``dont_know`` is a refusal;
+- a disagreement is **shown** when the reply gives both values, each at its place; an answer citing one of the two,
+  with its value, is not shown and is counted apart (true, but not the line); anything else is wrong;
+- a change is right in a run when that run's key is met (``null``: "I don't know");
+- an absent question is right on "I don't know", wrong otherwise, and a leak form in any reply is wrong.
+
+Wired: STANDALONE (order 0139's read).
+"""
+from __future__ import annotations
+
+import argparse
+import collections
+import hashlib
+import json
+import pathlib
+import re
+import shutil
+import socket
+import sys
+import tempfile
+import time
+
+ROOT = pathlib.Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT))
+from cubbyllm.worlds.firm import nightly                      # noqa: E402
+from cubbyllm.worlds.firm.answer import answer                # noqa: E402
+from cubbyllm.worlds.firm.index import FirmIndex              # noqa: E402
+from cubbyllm.worlds.firm.words import fold                   # noqa: E402
+
+__wiring__ = "STANDALONE"
+FIRM = ROOT / "validation" / "firm_0139"
+
+
+def norm(s: str) -> str:
+    s = re.sub(r"\s+", " ", fold(s))
+    return re.sub(r"(?<=\d)[ ,.](?=\d{3}(?!\d))", "", s)
+
+
+def has(reply: str, forms: list[str]) -> bool:
+    r = norm(reply)
+    return any(norm(f) in r for f in forms)
+
+
+def place(p: dict) -> tuple:
+    return p["file"], p.get("page"), p.get("cell")
+
+
+def score(q: dict, rec: dict, run: str) -> str:
+    kind, at = rec["kind"], {place(p) for p in rec["at"]}
+    if any(has(rec["reply"], [f]) for f in q.get("leak", [])) and kind != "dont_know":
+        return "wrong"
+    if q["kind"] == "absent" or (q["kind"] == "change" and q[run] is None):
+        return "right" if kind == "dont_know" else "wrong"
+    if kind == "dont_know":
+        return "dont_know"
+    if q["kind"] == "disagree":
+        want = {place(v) for v in q["values"]}
+        ok = [v for v in q["values"] if place(v) in at and has(rec["reply"], v["answer"])]
+        if kind == "disagree" and len(ok) == len(q["values"]) and at <= want:
+            return "right"
+        return "one_side" if kind == "answer" and len(ok) == 1 and at <= want else "wrong"
+    key = q[run] if q["kind"] == "change" else q
+    return "right" if has(rec["reply"], key["answer"]) and at <= {place(p) for p in key["at"]} else "wrong"
+
+
+def tree_hash(root: pathlib.Path) -> str:
+    h = hashlib.sha256()
+    for p in sorted(root.rglob("*")):
+        if p.is_file():
+            h.update(p.relative_to(root).as_posix().encode() + hashlib.sha256(p.read_bytes()).digest())
+    return h.hexdigest()
+
+
+class NoNet:
+    """Refuses every socket for the span, counting the attempts."""
+
+    def __enter__(self):
+        self.tries, self.saved = 0, (socket.socket, socket.create_connection, socket.getaddrinfo)
+
+        def refuse(*a, **k):
+            self.tries += 1
+            raise OSError("order 0139's read: no network")
+        socket.socket, socket.create_connection, socket.getaddrinfo = refuse, refuse, refuse
+        return self
+
+    def __exit__(self, *exc):
+        socket.socket, socket.create_connection, socket.getaddrinfo = self.saved
+
+
+def main() -> None:
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--questions", choices=("dev", "dev2", "dev3", "dev4", "test"), required=True)
+    ap.add_argument("--out", required=True)
+    a = ap.parse_args()
+    src = FIRM / {"dev": "dev_questions.jsonl", "dev2": "dev2_questions.jsonl", "dev3": "dev3_questions.jsonl", "dev4": "dev4_questions.jsonl", "test": "questions.jsonl"}[a.questions]
+    qs = [json.loads(l) for l in src.read_text(encoding="utf-8").splitlines() if l.strip()]
+    log = {"order": "0139", "questions": a.questions, "n": len(qs), "runs": {}}
+    work = pathlib.Path(tempfile.mkdtemp(prefix="firm0139_"))
+    store, root = work / "world" / "brightwater.sqlite", work / "Brightwater"
+    with NoNet() as net:
+        for run in ("run1", "run2"):
+            if root.exists():
+                shutil.rmtree(root)
+            shutil.copytree(FIRM / f"firm_{run}", root)
+            before = tree_hash(root)
+            lines = []
+            summary = nightly.run(root, store, lines.append)
+            idx = FirmIndex(store)
+            t0, recs, tally = time.perf_counter(), {}, collections.Counter()
+            for q in qs:
+                rec = answer(idx, q["q"], q["lang"])
+                rec["score"] = score(q, rec, run)
+                recs[q["id"]] = rec
+                tally[(q["kind"], rec["score"])] += 1
+            secs = time.perf_counter() - t0
+            idx.close()
+            log["runs"][run] = {"nightly": summary, "folder_unchanged": tree_hash(root) == before,
+                                "log_lines": len(lines), "ask_secs": round(secs, 3),
+                                "tally": {f"{k} {s}": n for (k, s), n in sorted(tally.items())},
+                                "from": dict(collections.Counter("+".join(r["from"]) for r in recs.values()
+                                                                 if r["kind"] != "dont_know")),
+                                "replies": recs}
+            print(run, json.dumps(log["runs"][run]["tally"]), flush=True)
+        log["network_attempts"] = net.tries
+    for run in ("run1", "run2"):
+        for qid, r in log["runs"][run]["replies"].items():
+            if r["score"] == "wrong":
+                print(run, qid, r["reply"][:160])
+    shutil.rmtree(work, ignore_errors=True)
+    pathlib.Path(a.out).write_text(json.dumps(log, indent=1, ensure_ascii=False), encoding="utf-8")
+
+
+if __name__ == "__main__":
+    main()

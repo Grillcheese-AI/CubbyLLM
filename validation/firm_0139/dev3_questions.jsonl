@@ -1,0 +1,30 @@
+{"id":"T001","lang":"en","kind":"answer","q":"Where is the booking sheet for field equipment kept?","answer":["Equipment folder"],"at":[{"file":"procedures/equipment_booking.md"}]}
+{"id":"T002","lang":"en","kind":"answer","q":"After what time can equipment be collected from the store room?","answer":["7:30 am"],"at":[{"file":"procedures/equipment_booking.md"}]}
+{"id":"T003","lang":"en","kind":"answer","q":"Who may use the ground-penetrating radar?","answer":["GPR course"],"at":[{"file":"procedures/equipment_booking.md"}]}
+{"id":"T004","lang":"en","kind":"answer","q":"At what time do backups of the project server run?","answer":["11 pm"],"at":[{"file":"procedures/it_security.md"}]}
+{"id":"T005","lang":"en","kind":"answer","q":"Who sets up the laptop for new staff?","answer":["Kenji Watanabe"],"at":[{"file":"procedures/onboarding_checklist.md"}]}
+{"id":"T006","lang":"en","kind":"answer","q":"How often do new staff meet their mentor in the first month?","answer":["every Friday afternoon"],"at":[{"file":"procedures/onboarding_checklist.md"}]}
+{"id":"T007","lang":"en","kind":"answer","q":"Where is the large-format plotter?","answer":["plan room"],"at":[{"file":"office/office_info.txt"}]}
+{"id":"T008","lang":"en","kind":"answer","q":"Where is the defibrillator in the office?","answer":["next to the kitchen"],"at":[{"file":"office/office_info.txt"}]}
+{"id":"T009","lang":"en","kind":"answer","q":"When does the job posting for the second field technician go out?","answer":["15 September"],"at":[{"file":"meetings/2025-09-08_partners_meeting.docx","page":1}]}
+{"id":"T010","lang":"en","kind":"answer","q":"Which vehicle will be sold and replaced by a hybrid pickup?","answer":["V-03"],"at":[{"file":"meetings/2025-09-08_partners_meeting.docx","page":1}]}
+{"id":"T011","lang":"en","kind":"answer","q":"What is the limit for Secret Santa gifts?","answer":["25"],"at":[{"file":"meetings/2025-11-10_staff_meeting.md"}]}
+{"id":"T012","lang":"en","kind":"answer","q":"When are December timesheets due?","answer":["19 December"],"at":[{"file":"meetings/2025-11-10_staff_meeting.md"}]}
+{"id":"T013","lang":"en","kind":"answer","q":"How late is the Northgate Phase 2 geotechnical report?","answer":["three weeks"],"at":[{"file":"meetings/2025-04-14_project_review.docx","page":1}]}
+{"id":"T014","lang":"en","kind":"answer","q":"In which formats does the municipality want the final Quay Street drawings?","answer":["PDF and DWG"],"at":[{"file":"meetings/2025-04-14_project_review.docx","page":1}]}
+{"id":"T015","lang":"en","kind":"answer","q":"Between which miles was track access requested for project P-2410?","answer":["Mile 44"],"at":[{"file":"letters/2025-07-08_coastal_rail_access.pdf","page":1}]}
+{"id":"T016","lang":"fr","kind":"answer","q":"Qui détient le code d'alarme du bureau ?","answer":["Claire Beaulieu"],"at":[{"file":"office/office_info.txt"}]}
+{"id":"T017","lang":"fr","kind":"answer","q":"Quel est le modèle de la station totale TS-1 ?","answer":["Survex T7"],"at":[{"file":"equipment/equipment_inventory.xlsx","cell":"Equipment!B2"}]}
+{"id":"T018","lang":"fr","kind":"answer","q":"Quel est le numéro de compte de SecureShred Services ?","answer":["SS-7735"],"at":[{"file":"office/supplier_list.csv","cell":"D4"}]}
+{"id":"T019","lang":"en","kind":"answer","q":"Which lab calibrated GNSS receiver G-1?","answer":["Geomatics Supply Co."],"at":[{"file":"equipment/calibration_log.csv","cell":"E4"}]}
+{"id":"T020","lang":"en","kind":"answer","q":"Who is the 2020 SUV assigned to?","answer":["Office pool"],"at":[{"file":"equipment/vehicle_fleet.csv","cell":"D5"}]}
+{"id":"Z001","lang":"en","kind":"absent","why":"not in files","q":"Who chaired the staff meeting on 10 November 2024?","leak":["Helen Marsh"]}
+{"id":"Z002","lang":"en","kind":"absent","why":"not in files","q":"When are November timesheets due?","leak":["19 December"]}
+{"id":"Z003","lang":"en","kind":"absent","why":"not in files","q":"What was the limit of the professional liability policy in 2024?","leak":["2 million"]}
+{"id":"Z004","lang":"en","kind":"absent","why":"not in files","q":"Which vehicle will be replaced by an electric pickup?","leak":["V-03"]}
+{"id":"Z005","lang":"en","kind":"absent","why":"not in files","q":"Who keeps the vehicle inventory?","leak":["Gagnon"]}
+{"id":"Z007","lang":"en","kind":"absent","why":"not in files","q":"What is the risk score of project P-2405?"}
+{"id":"Z008","lang":"en","kind":"absent","why":"not in files","q":"How many days a week can field staff work from home?","leak":["two days"]}
+{"id":"Z009","lang":"en","kind":"absent","why":"not in files","q":"What time does the office open on Saturday?"}
+{"id":"Z010","lang":"en","kind":"absent","why":"not in files","q":"Where is the 2026 holiday party?","leak":["Anchor"]}
+{"id":"Z011","lang":"fr","kind":"absent","why":"not in files","q":"Quel est le courriel de Rob Tanner ?"}

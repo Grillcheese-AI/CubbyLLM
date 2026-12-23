@@ -1,0 +1,28 @@
+{"id":"U001","lang":"en","kind":"answer","q":"Which checklist does the checker use for a quality review?","answer":["QR-7"],"at":[{"file":"procedures/quality_review.docx","page":1}]}
+{"id":"U002","lang":"en","kind":"answer","q":"How many closed projects does the quality lead audit each quarter?","answer":["five"],"at":[{"file":"procedures/quality_review.docx","page":1}]}
+{"id":"U003","lang":"en","kind":"answer","q":"How much is the allowance towards a home office chair or desk?","answer":["300"],"at":[{"file":"policy/remote_work_policy.docx","page":1}]}
+{"id":"U004","lang":"en","kind":"answer","q":"What do staff working from home use to reach the project server?","answer":["VPN"],"at":[{"file":"policy/remote_work_policy.docx","page":1}]}
+{"id":"U005","lang":"en","kind":"answer","q":"Which satellite messenger unit does a lone worker carry?","answer":["SM-2"],"at":[{"file":"procedures/field_safety_procedure.docx","page":2}]}
+{"id":"U006","lang":"en","kind":"answer","q":"What do company vehicles carry?","answer":["first-aid kit"],"at":[{"file":"procedures/field_safety_procedure.docx","page":2}]}
+{"id":"U007","lang":"en","kind":"answer","q":"Where will the summer barbecue be held?","answer":["Harbour Park"],"at":[{"file":"meetings/2025-05-12_staff_meeting.md"}]}
+{"id":"U008","lang":"en","kind":"answer","q":"Who is getting quotes for the new plan room printer?","answer":["Kenji Watanabe"],"at":[{"file":"meetings/2025-05-12_staff_meeting.md"}]}
+{"id":"U009","lang":"en","kind":"answer","q":"When was the Ferme Bellerive easement field work done?","answer":["8 July"],"at":[{"file":"meetings/2025-07-14_staff_meeting.txt"}]}
+{"id":"U010","lang":"en","kind":"answer","q":"What is the revenue target for 2026?","answer":["1.55 million"],"at":[{"file":"meetings/2025-12-08_year_end_review.docx","page":1}]}
+{"id":"U011","lang":"en","kind":"answer","q":"How many projects were completed in 2025?","answer":["186"],"at":[{"file":"meetings/2025-12-08_year_end_review.docx","page":1}]}
+{"id":"U012","lang":"en","kind":"answer","q":"What is Victor Lam's phone number?","answer":["555-0178"],"at":[{"file":"clients/client_contacts.csv","cell":"C3"}]}
+{"id":"U013","lang":"en","kind":"answer","q":"Who is the account manager for Harlow Farms Co-op?","answer":["Priya Raman"],"at":[{"file":"clients/client_list.xlsx","cell":"Active!E2"}]}
+{"id":"U014","lang":"en","kind":"answer","q":"What is the plate of vehicle V-01?","answer":["BWS 401"],"at":[{"file":"equipment/vehicle_fleet.csv","cell":"C2"}]}
+{"id":"U015","lang":"en","kind":"answer","q":"When was total station TS-2 last calibrated?","answer":["2025-05-06"],"at":[{"file":"equipment/calibration_log.csv","cell":"C3"}]}
+{"id":"U016","lang":"en","kind":"answer","q":"What is our account number with Atlantic Instrument Lab?","answer":["AIL-4410"],"at":[{"file":"office/supplier_list.csv","cell":"D3"}]}
+{"id":"U017","lang":"fr","kind":"answer","q":"Qui est le chef du projet P-2401 ?","answer":["Priya Raman"],"at":[{"file":"projects/project_register.xlsx","cell":"Register!D2"}]}
+{"id":"U018","lang":"fr","kind":"answer","q":"Quelle est la date d'entrée en fonction de Claire Beaulieu ?","answer":["2013-02-04"],"at":[{"file":"hr/staff_directory.csv","cell":"E4"}]}
+{"id":"U019","lang":"en","kind":"answer","q":"Who chaired the staff meeting on 14 July 2025?","answer":["Daniel Fortier"],"at":[{"file":"meetings/2025-07-14_staff_meeting.txt"}]}
+{"id":"U020","lang":"en","kind":"answer","q":"Who chaired the staff meeting on 12 May 2025?","answer":["Helen Marsh"],"at":[{"file":"meetings/2025-05-12_staff_meeting.md"}]}
+{"id":"Y001","lang":"en","kind":"absent","why":"not in files","q":"What is Victor Lam's fax number?"}
+{"id":"Y002","lang":"en","kind":"absent","why":"not in files","q":"What is the plate of vehicle V-09?","leak":["BWS"]}
+{"id":"Y003","lang":"en","kind":"absent","why":"not in files","q":"When was invoice INV-25-099 paid?"}
+{"id":"Y004","lang":"en","kind":"absent","why":"not in files","q":"Who is the account manager for Bayview Marina?"}
+{"id":"Y005","lang":"fr","kind":"absent","why":"not in files","q":"Quel est le numéro de télécopieur de Victor Lam ?"}
+{"id":"Y006","lang":"en","kind":"absent","why":"not in files","q":"What is the revenue target for 2027?","leak":["1.55"]}
+{"id":"Y007","lang":"en","kind":"absent","why":"not in files","q":"How many projects were completed in 2024?","leak":["186"]}
+{"id":"Y008","lang":"en","kind":"absent","why":"not in files","q":"Who chaired the staff meeting on 14 August 2025?","leak":["Daniel Fortier"]}

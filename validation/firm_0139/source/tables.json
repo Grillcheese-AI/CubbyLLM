@@ -1,0 +1,211 @@
+{
+ "clients/client_list.xlsx": {
+  "Active": [
+   ["Client no", "Client", "Contact", "City", "Account manager", "Client since"],
+   ["C-101", "Harlow Farms Co-op", "Agnes Harlow", "Port Alder", "Priya Raman", 2014],
+   ["C-102", "Northgate Developments", "Victor Lam", "Kingsbridge", "Owen Pritchard", 2017],
+   ["C-103", "Municipality of Port Alder", "Rita Delgado", "Port Alder", "Helen Marsh", 2011],
+   ["C-104", "Saint-Rémi Hydro", "Jean-Philippe Roy", "Saint-Rémi", "Daniel Fortier", 2019],
+   ["C-105", "Coastal Rail Authority", "Brenda Okafor", "Kingsbridge", "Daniel Fortier", 2020],
+   ["C-106", "Maple Ridge Homes", "Tariq Hussain", "Maple Ridge", "Owen Pritchard", 2021],
+   ["C-107", "Lakeshore Conservation Trust", "Mira Kowalski", "Port Alder", "Léa Moreau", 2018],
+   ["C-108", "Ferme Bellerive", "Sylvie Bellerive", "Saint-Rémi", "Priya Raman", 2022],
+   ["C-109", "Kingsbridge School Board", "Arthur Nguyen", "Kingsbridge", "Helen Marsh", 2016],
+   ["C-110", "Orchard Lane Estates", "Paula Mendes", "Maple Ridge", "Owen Pritchard", 2023]
+  ],
+  "Archived": [
+   ["Client no", "Client", "Contact", "Closed", "Reason"],
+   ["C-090", "Westfield Quarry Ltd", "Graham Westfield", 2022, "Quarry sold"],
+   ["C-095", "Bayview Marina", "Lucia Ferraro", 2023, "Client moved to another firm"]
+  ]
+ },
+ "clients/client_contacts.csv": [
+  ["Client no", "Contact", "Phone", "Email"],
+  ["C-101", "Agnes Harlow", "555-0142", "agnes@harlowfarms.example"],
+  ["C-102", "Victor Lam", "555-0178", "vlam@northgate.example"],
+  ["C-103", "Rita Delgado", "555-0101", "rdelgado@portalder.example"],
+  ["C-104", "Jean-Philippe Roy", "555-0190", "jp.roy@stremihydro.example"],
+  ["C-105", "Brenda Okafor", "555-0133", "bokafor@coastalrail.example"],
+  ["C-106", "Tariq Hussain", "555-0165", "tariq@mapleridgehomes.example"],
+  ["C-107", "Mira Kowalski", "555-0127", "mkowalski@lakeshoretrust.example"],
+  ["C-108", "Sylvie Bellerive", "555-0158", "sylvie@fermebellerive.example"],
+  ["C-109", "Arthur Nguyen", "555-0119", "anguyen@kingsbridgeschools.example"],
+  ["C-110", "Paula Mendes", "555-0184", "paula@orchardlane.example"]
+ ],
+ "hr/staff_directory.csv": [
+  ["Name", "Role", "Extension", "Email", "Start date"],
+  ["Helen Marsh", "Managing Partner", "201", "helen.marsh@brightwater.example", "2009-04-01"],
+  ["Daniel Fortier", "Partner", "202", "daniel.fortier@brightwater.example", "2011-09-12"],
+  ["Claire Beaulieu", "Office Manager", "205", "claire.beaulieu@brightwater.example", "2013-02-04"],
+  ["Fatima Haddad", "Accounts", "207", "fatima.haddad@brightwater.example", "2019-08-19"],
+  ["Kenji Watanabe", "IT and Systems (part-time)", "209", "kenji.watanabe@brightwater.example", "2020-01-06"],
+  ["Priya Raman", "Senior Surveyor", "214", "priya.raman@brightwater.example", "2014-06-02"],
+  ["Owen Pritchard", "Senior Surveyor", "215", "owen.pritchard@brightwater.example", "2015-03-16"],
+  ["Ingrid Solberg", "Junior Surveyor", "216", "ingrid.solberg@brightwater.example", "2025-05-05"],
+  ["Tomás Ortega", "Field Technician", "221", "tomas.ortega@brightwater.example", "2018-04-23"],
+  ["Marc-André Gagnon", "Drone Pilot and Technician", "223", "marc-andre.gagnon@brightwater.example", "2021-05-10"],
+  ["Samuel Adeyemi", "CAD Designer", "231", "samuel.adeyemi@brightwater.example", "2017-10-02"],
+  ["Léa Moreau", "Planning Consultant", "241", "lea.moreau@brightwater.example", "2022-01-10"]
+ ],
+ "hr/holiday_calendar_2026.csv": [
+  ["Date", "Holiday", "Office"],
+  ["2026-01-01", "New Year's Day", "Closed"],
+  ["2026-02-16", "Family Day", "Closed"],
+  ["2026-04-03", "Good Friday", "Closed"],
+  ["2026-05-18", "Victoria Day", "Closed"],
+  ["2026-07-01", "Canada Day", "Closed"],
+  ["2026-08-03", "Civic Holiday", "Closed"],
+  ["2026-09-07", "Labour Day", "Closed"],
+  ["2026-10-12", "Thanksgiving", "Closed"],
+  ["2026-11-11", "Remembrance Day", "Open"],
+  ["2026-12-25", "Christmas Day", "Closed"],
+  ["2026-12-26", "Boxing Day", "Closed"]
+ ],
+ "hr/training_records.csv": [
+  ["Name", "Course", "Completed", "Expires"],
+  ["Priya Raman", "Confined spaces", "2025-04-02", "2028-04-02"],
+  ["Tomás Ortega", "Confined spaces", "2025-04-02", "2028-04-02"],
+  ["Ingrid Solberg", "Advanced RPAS pilot certificate", "2025-06-30", "2027-06-30"],
+  ["Marc-André Gagnon", "Advanced RPAS pilot certificate", "2024-03-18", "2026-03-18"],
+  ["Owen Pritchard", "First aid (standard)", "2025-11-18", "2028-11-18"],
+  ["Claire Beaulieu", "First aid (standard)", "2025-11-18", "2028-11-18"],
+  ["Tomás Ortega", "GPR course", "2024-10-09", "none"],
+  ["Samuel Adeyemi", "WHMIS", "2025-01-20", "2026-01-20"],
+  ["Ingrid Solberg", "WHMIS", "2025-05-09", "2026-05-09"]
+ ],
+ "equipment/calibration_log.csv": [
+  ["Instrument", "Serial", "Calibrated on", "Next due", "Lab"],
+  ["Total station TS-1", "3104471", "2025-02-11", "2026-02-11", "Atlantic Instrument Lab"],
+  ["Total station TS-2", "3104502", "2025-05-06", "2026-05-06", "Atlantic Instrument Lab"],
+  ["GNSS receiver G-1", "5822190", "2025-03-04", "2026-03-04", "Geomatics Supply Co."],
+  ["GNSS receiver G-2", "5822214", "2025-03-04", "2026-03-04", "Geomatics Supply Co."],
+  ["Digital level L-1", "771045", "2024-11-19", "2025-11-19", "Atlantic Instrument Lab"],
+  ["GPR unit R-1", "20931", "2025-08-27", "2026-08-27", "Subsurface Tech Services"]
+ ],
+ "equipment/equipment_inventory.xlsx": {
+  "Equipment": [
+   ["Item", "Model", "Serial", "Purchased", "Assigned to"],
+   ["Total station TS-1", "Survex T7", "3104471", 2019, "Field crew A"],
+   ["Total station TS-2", "Survex T7", "3104502", 2021, "Field crew B"],
+   ["GNSS receiver G-1", "Orbis R12", "5822190", 2025, "Priya Raman"],
+   ["GNSS receiver G-2", "Orbis R12", "5822214", 2025, "Owen Pritchard"],
+   ["Digital level L-1", "Levelo DL-5", "771045", 2016, "Field crew A"],
+   ["Drone D-1", "Aeromap Q4", "AQ4-11873", 2023, "Marc-André Gagnon"],
+   ["GPR unit R-1", "Subscan 400", "20931", 2022, "Tomás Ortega"],
+   ["Satellite messenger SM-2", "Beacon Mini", "BM-55210", 2024, "Field crew A"]
+  ]
+ },
+ "equipment/vehicle_fleet.csv": [
+  ["Unit", "Vehicle", "Plate", "Assigned to", "Next service"],
+  ["V-01", "2021 pickup truck", "BWS 401", "Field crew A", "2026-02-14"],
+  ["V-02", "2022 pickup truck", "BWS 402", "Field crew B", "2026-03-09"],
+  ["V-03", "2016 pickup truck", "BWS 403", "Spare", "2025-12-01"],
+  ["V-04", "2020 SUV", "BWS 404", "Office pool", "2026-01-20"]
+ ],
+ "office/supplier_list.csv": [
+  ["Supplier", "Service", "Contact", "Account no"],
+  ["Geomatics Supply Co.", "GNSS equipment and calibration", "Rob Tanner", "GS-20981"],
+  ["Atlantic Instrument Lab", "Total station and level calibration", "Nadia Petrov", "AIL-4410"],
+  ["SecureShred Services", "Document shredding", "Carl Bennett", "SS-7735"],
+  ["Port Alder Office Supplies", "Stationery and paper", "Jenny Cho", "PAOS-1182"],
+  ["Subsurface Tech Services", "GPR servicing", "Amir Saleh", "STS-0921"],
+  ["Quay Street Printing", "Plan printing and binding", "Lou Martin", "QSP-330"]
+ ],
+ "finance/invoices_2025_Q1.xlsx": {
+  "Invoices": [
+   ["Invoice", "Date", "Client", "Project", "Amount (CAD)", "Status", "Paid on"],
+   ["INV-25-003", "2025-01-17", "C-103", "P-2401", 2400, "Paid", "2025-02-12"],
+   ["INV-25-008", "2025-02-07", "C-101", "P-2403", 1850, "Paid", "2025-03-01"],
+   ["INV-25-012", "2025-02-21", "C-109", "P-2398", 3150, "Paid", "2025-03-19"],
+   ["INV-25-015", "2025-03-07", "C-106", "P-2411", 4800, "Paid", "2025-04-02"],
+   ["INV-25-019", "2025-03-28", "C-103", "P-2401", 6000, "Paid", "2025-04-25"]
+  ]
+ },
+ "finance/invoices_2025_Q2.xlsx": {
+  "Invoices": [
+   ["Invoice", "Date", "Client", "Project", "Amount (CAD)", "Status", "Paid on"],
+   ["INV-25-024", "2025-04-11", "C-102", "P-2405", 9125, "Paid", "2025-05-09"],
+   ["INV-25-027", "2025-04-30", "C-101", "P-2403", 2350, "Paid", "2025-05-21"],
+   ["INV-25-031", "2025-05-16", "C-107", "P-2413", 2920, "Paid", "2025-06-13"],
+   ["INV-25-036", "2025-06-06", "C-104", "P-2408", 7600, "Paid", "2025-07-04"],
+   ["INV-25-040", "2025-06-27", "C-102", "P-2405", 9125, "Paid", "2025-07-30"]
+  ]
+ },
+ "finance/invoices_2025_Q3.xlsx": {
+  "Invoices": [
+   ["Invoice", "Date", "Client", "Project", "Amount (CAD)", "Status", "Paid on"],
+   ["INV-25-044", "2025-07-18", "C-108", "P-2416", 1300, "Paid", "2025-08-08"],
+   ["INV-25-049", "2025-08-08", "C-105", "P-2410", 12300, "Paid", "2025-09-10"],
+   ["INV-25-053", "2025-08-29", "C-106", "P-2411", 4800, "Paid", "2025-09-26"],
+   ["INV-25-058", "2025-09-19", "C-107", "P-2413", 4380, "Paid", "2025-10-15"],
+   ["INV-25-061", "2025-09-30", "C-102", "P-2405", 9125, "Outstanding", ""]
+  ]
+ },
+ "finance/invoices_2025_Q4.xlsx": {
+  "Invoices": [
+   ["Invoice", "Date", "Client", "Project", "Amount (CAD)", "Status", "Paid on"],
+   ["INV-25-066", "2025-10-17", "C-104", "P-2408", 7600, "Paid", "2025-11-14"],
+   ["INV-25-070", "2025-10-31", "C-109", "P-2414", 1770, "Paid", "2025-11-28"],
+   ["INV-25-074", "2025-11-14", "C-105", "P-2410", 14350, "Outstanding", ""],
+   ["INV-25-079", "2025-11-28", "C-108", "P-2416", 1300, "Outstanding", ""],
+   ["INV-25-083", "2025-12-12", "C-110", "P-2417", 5520, "Paid", "2026-01-09"]
+  ]
+ },
+ "finance/invoices_2026_01.csv": [
+  ["Invoice", "Date", "Client", "Project", "Amount (CAD)", "Status", "Paid on"],
+  ["INV-26-002", "2026-01-09", "C-103", "P-2419", "3600", "Outstanding", ""],
+  ["INV-26-005", "2026-01-16", "C-106", "P-2411", "1600", "Outstanding", ""],
+  ["INV-26-007", "2026-01-23", "C-110", "P-2417", "3680", "Outstanding", ""],
+  ["INV-26-009", "2026-01-30", "C-102", "P-2405", "9125", "Outstanding", ""]
+ ],
+ "finance/rate_card_2025.xlsx": {
+  "Rates": [
+   ["Service", "Unit", "Rate (CAD)"],
+   ["Boundary survey, urban lot", "fixed fee", 1395],
+   ["Boundary survey, rural lot (up to 10 ha)", "fixed fee", 1920],
+   ["Topographic survey, up to 1 ha", "fixed fee", 2350],
+   ["Building location certificate", "fixed fee", 750],
+   ["Stakeout of a house foundation", "fixed fee", 690],
+   ["Subdivision plan, per lot", "fixed fee", 1050],
+   ["Condominium plan, per unit", "fixed fee", 450],
+   ["Easement description", "fixed fee", 525],
+   ["Drone orthophoto, up to 20 ha", "fixed fee", 1450],
+   ["Elevation certificate (flood)", "fixed fee", 720],
+   ["Partner", "per hour", 205],
+   ["Senior surveyor", "per hour", 155],
+   ["Surveyor", "per hour", 125],
+   ["Field technician", "per hour", 98],
+   ["CAD designer", "per hour", 92],
+   ["Planning consultant", "per hour", 145],
+   ["Two-person field crew", "per hour", 220],
+   ["Expert witness (court)", "per day", 1950],
+   ["Travel time", "per hour", 65],
+   ["Rush surcharge (under 5 working days)", "per cent", 30]
+  ]
+ },
+ "projects/project_register.xlsx": {
+  "Register": [
+   ["Project", "Client", "Title", "Lead", "Status", "Due date", "Fee (CAD)"],
+   ["P-2401", "C-103", "Quay Street resurfacing survey", "Priya Raman", "Completed", "2025-06-27", 8400],
+   ["P-2403", "C-101", "Harlow Farms boundary retracement", "Priya Raman", "In progress", "2025-03-28", 4200],
+   ["P-2405", "C-102", "Northgate Phase 2 subdivision", "Owen Pritchard", "In progress", "2025-11-28", 36500],
+   ["P-2408", "C-104", "Saint-Rémi dam topographic survey", "Daniel Fortier", "In progress", "2025-12-19", 15200],
+   ["P-2410", "C-105", "Rail corridor right-of-way plan", "Daniel Fortier", "On hold", "2026-01-30", 41000],
+   ["P-2411", "C-106", "Maple Ridge lot stakeouts, batch 3", "Owen Pritchard", "In progress", "2025-10-31", 9600],
+   ["P-2413", "C-107", "Heron Marsh wetland delineation", "Léa Moreau", "In progress", "2025-09-30", 7300],
+   ["P-2414", "C-109", "School sites drone mapping", "Marc-André Gagnon", "Not started", "2026-01-30", 5900],
+   ["P-2416", "C-108", "Ferme Bellerive easement", "Priya Raman", "In progress", "2025-12-05", 2600],
+   ["P-2417", "C-110", "Orchard Lane condominium plan", "Owen Pritchard", "In progress", "2026-01-16", 18400],
+   ["P-2419", "C-103", "Storm sewer as-built survey", "Ingrid Solberg", "In progress", "2026-02-13", 7200],
+   ["P-2420", "C-101", "Harlow Farms drainage topographic survey", "Priya Raman", "Not started", "2026-04-30", 3300],
+   ["P-2421", "C-109", "Kingsbridge High boundary survey", "Owen Pritchard", "Not started", "2026-03-31", 1450],
+   ["P-2423", "C-107", "Lakeshore trail easements", "Léa Moreau", "In progress", "2026-02-27", 4900],
+   ["P-2425", "C-102", "Northgate Phase 3 concept plan", "Léa Moreau", "Not started", "2026-05-29", 6800],
+   ["P-2426", "C-104", "Saint-Rémi spillway monitoring", "Daniel Fortier", "In progress", "2026-06-30", 12000],
+   ["P-2428", "C-106", "Maple Ridge phase 4 subdivision", "Owen Pritchard", "Not started", "2026-06-26", 28000],
+   ["P-2430", "C-105", "Bridge 12 clearance survey", "Daniel Fortier", "Not started", "2026-03-06", 5400],
+   ["P-2432", "C-110", "Orchard Lane phase 2 stakeout", "Ingrid Solberg", "Not started", "2026-04-24", 3900],
+   ["P-2434", "C-103", "Harbour Park topographic survey", "Priya Raman", "Not started", "2026-03-27", 2750]
+  ]
+ }
+}

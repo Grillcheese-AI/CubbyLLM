@@ -9,3 +9,6 @@ validation/retrieval_sets/r2_fresh_el_seed2.json -text
 
 # shell scripts run on Linux pods: LF on every checkout, or bash reads a stray \r on each line
 *.sh text eol=lf
+
+# order 0139's test firm: its folders are hashed (run 2 must read only what changed), so no end-of-line conversion
+validation/firm_0139/** -text

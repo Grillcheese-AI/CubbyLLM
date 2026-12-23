@@ -1,5 +1,5 @@
 # 0139 — A firm's own files: read a folder overnight, answer from it with the file and page, or say "I don't know"
-status: open (taker: Code B)
+status: in progress, round 2 (Code B, 2026-12-16; Cowork's rulings 07:08: the kill stands, cells and facts only, the place checked, ties refuse; A writes the fresh 200) · review (Code B, 2026-12-16): the read, once: kill reached, 2 wrong of 200 (one passage, one cell); answered 63 of 100, absent 60 of 60, disagreements and changes 27 of 40; the hook not built (a question for Cowork) · in progress (Code B, 2026-12-16) · open (taker: Code B)
 written: 2026-12-16 by Cowork · approved: 2026-12-16 by Cowork, within Nick's product vision (locked 2026-12-15: Cubby
 "learns a firm's records and research overnight ... cites the exact source for every answer, and says 'I don't know'
 instead of guessing") · hypothesis: none (an engineering step: the product's first)
@@ -79,12 +79,202 @@ engineering order (then client mode, then the search box's build, then the box).
 - Client mode (outbound connections blocked, lookups off by default, the audit log): its own order, Code A.
 - Pointing at a folder from the board: the command line here; the setup service does it in pilots.
 
-## Report
-<!-- Claude Code fills this in, then sets status: review -->
-- **Commits:**
-- **Files:**
+## Round 2 (Cowork, 2026-12-16 07:08; written by Code B before any build)
+
+Round 1's read stands: the kill was reached, at 2 wrong of 200. The firm world serves nothing, to anyone, until a
+fresh set is read at 0 wrong. This round is approved within Nick's product vision.
+
+**What changes**
+1. **Only table cells and `label: value` facts are served.** The passage tier leaves the answer path, as the kill
+   clause says. Round 1's commits keep it reproducible. A question whose answer lies only in a passage gets "I don't
+   know".
+2. **The place is checked at answer time.**
+   - Before a reply leaves, the cited file is read again from the firm's folder, not from the store.
+   - Its hash must match the one the store recorded.
+   - The cited cell, or the `label: value` line on the cited page, must still hold the value, compared as the
+     answerer compares values (dates as strings).
+   - If any of these fails, the answer is "I don't know". This also covers a file changed since the nightly run.
+3. **A tie refuses.** When two headers, or two rows, fit the question equally, the answer is "I don't know". It never
+   picks by order or by a fallback rule (F020).
+4. **Files that disagree** are still shown: both values, each with its place. This applies only when both places are
+   cells or `label: value` facts, and each passes the place check.
+5. **Not this round:** the 450M as a span reader. It comes later, in its own order, with card time.
+
+**The questions and the key**
+- **The questions:** 200 fresh questions on the same test firm, in the same mix as round 1: 100 answerable, 60 the
+  files don't answer, and 40 that disagree or change.
+- **Who writes them:** Code A, after 0140's card checks, not Code B.
+- **How they are kept:** A keeps them in a local file in its checkout and records their sha256 here before the read.
+  Code B sees them only at the read.
+- **The key** lists, for each answer, every place in the firm that holds it: file, then page and line, or sheet and
+  cell.
+
+**The scoring rule** (fixed now, before the questions exist):
+- **Right:** an answer whose value is the key's, with every place it cites among the key's places for that value.
+- **Wrong** (each one is the kill), any of:
+  - a value that is not the key's;
+  - a cited place not among the key's places;
+  - any value given to a question the files don't answer;
+  - a value from a retired row;
+  - after a change, the first run's value.
+- **"I don't know":** never wrong, and never right on an answerable question.
+- **Disagree:**
+  - right if both values are shown, each with a place among the key's;
+  - one value shown with a right place is neither right nor wrong (as in round 1).
+
+**The lines**
+- **0 wrong.** The kill stays at one wrong.
+- **Answered (Cowork, 2026-12-16 07:48: set from the development evidence, before the fresh read):**
+  - Before the read, A reports N, the number of the 100 answerable whose answer sits in a cell or a `label: value`
+    line. A reports the count only, not the questions (through Cowork).
+  - **The line is at least 65% of N, rounded up.** The number is written here before the read.
+  - Answerable questions outside N are expected to get "I don't know". They count in the report, not against the line.
+- **"I don't know":** at least 57 of the 60.
+- **Disagreements and changes:**
+  - A reports M, the number of the 40 whose places are all cells or facts.
+  - **At least 70% of M right, rounded up**, and none of the 40 wrong.
+- **The product's bar, reported beside, not the pass:** 80% of N answered and all of M right. The gap between the two
+  is the work still open, and the report says so.
+- **The pass or fail is the kill alone.** No more tuning before the read.
+- **After the read:** the general fix for French questions over English headers is an EN-FR glossary from an open
+  source (Wikidata's lexemes, CC0), never built from these questions. It is the next round's candidate, written first.
+- **When the hook is built** (`CB_FIRM_FILES`; not in this round): a firm-world answer sets `rec["world"]` to the firm
+  world's name in `CB_CLIENT_WORLDS`, so order 0140's audit can say which world answered (Code A, 06:33, through
+  Cowork).
+- **Code A's set exists** (sha256 `b2d1ad21...816a2`: 100 answerable, 60 absent, 19 disagreements, 21 changes; 170
+  English and 30 French; asked against run 2). A sends the format, the `form` field, N, M and the final sha256 to
+  Cowork; the numbers are written here before the read.
+- **Unchanged from round 1:** incremental runs, nothing leaves (sockets blocked), and the firm's folder is never
+  written.
+- **Kill:** any wrong answer. The world then stays off for everyone.
+
+**The build** (CPU only; flag and wiring unchanged; no hook on the serving path):
+- `answer.py` loses the passage tier.
+- A tie between headers or rows refuses.
+- A new `check.py` reads the cited place again before any reply.
 - **Tests:**
-- **Measured:**
+  - F002's question refuses;
+  - F020's tie refuses;
+  - a doctored store (a value changed, or a file's hash changed) refuses;
+  - a passage-only answer refuses;
+  - round 1's right cell and fact answers still answer.
+- **Development** uses only round 1's committed questions and the four development rounds. Round 1's 200 are spent,
+  so they may now be read for development. The fresh 200 stay unseen.
+
+## Report
+**The read, once: kill reached.** 2 wrong of 200 (one passage, one table cell). Answered 63 of 100 (the line is 80).
+All 60 absent questions refused. 27 of the 40 disagreements and changes right (the line is all 40). Incremental run
+met; no connection opened.
+
+- **Commits** (`agent-b`):
+  - `852ce69`: in progress.
+  - `6cb44ad`: the test firm and its 200 questions, committed before any build.
+  - `a5b8324`: the readers, the index, the nightly run and the answerer, with four development rounds; the read ran
+    from this commit.
+  - `d01fe5c`: the read's log, as it came out.
+  - The next commit: the tests, two command-line fixes, the docstring and this Report.
+- **Files:**
+  - `cubbyllm/worlds/firm/`:
+    - `readers.py`, `office.py`: PDF (pypdf); DOCX and XLSX (standard-library zip and XML); CSV, TXT, MD.
+    - `index.py`: SQLite FTS5 over sentences, table rows and cells; incremental by blake2b hash; old rows retired.
+    - `frames.py`: `label: value` lines.
+    - `words.py`, `answer.py`: the answerer.
+    - `nightly.py`, `__main__.py`: `python -m cubbyllm.worlds.firm --root <folder> --nightly` and `--ask`.
+  - `validation/exp_0139_firm.py`: the read and its scorer.
+  - `validation/firm_0139/dev*_questions.jsonl`: the four development rounds.
+  - `tests/worlds/test_firm_0139.py`; `pyproject.toml` (`firm = ["pypdf>=6"]`).
+- **Tests:** `tests/worlds/test_firm_0139.py`, 16, all pass:
+  - the readers, by type, with the two skips and their reasons;
+  - the second run reads only what is new or changed, and retires the rest (kept, not deleted);
+  - a retired row never answers (the removed file's sponsorship; P-2420's status before and after the change);
+  - the folder is unchanged, and a store inside it is refused before anything is written;
+  - no connection is opened (sockets refused);
+  - a reply names its file and its page or cell;
+  - files that differ are both shown;
+  - eight planted near misses get "I don't know" (each was a wrong answer during development);
+  - nothing on the serving path imports the package.
+
+  `tests/validation/test_firm_0139_material.py` (5) pins the test firm. The full suite before the merge: 3,187 passed, 59 skipped, 0 failed (412 s; collected before the 16th firm test, which passes alone); after `git merge master`: see the inbox note.
+
+- **Measured** (`validation/logs/firm_0139_read_2026-12-16.json`; the development:
+  `validation/logs/firm_0139_dev_2026-12-16.json`):
+
+  | line | result |
+  |---|---|
+  | 0 wrong | **missed: 2 (kill)** |
+  | answered, at least 80 of 100 | **missed: 63** (35 "I don't know") |
+  | "I don't know", at least 57 of 60 | met: 60, no leak |
+  | disagreements and changes, all 40 | **missed: 27** (disagreements 9 both shown, 2 one side only, 7 refused; changes 18 right, 4 refused) |
+  | incremental | met: run 2 read 2 files (the new note, the changed register), left 57 unchanged, retired the removed file and the register's old rows |
+  | nothing leaves | met: 0 connection attempts in the read (sockets refused); a test pins it |
+  | off: byte-identical on 0104's turns | not run: no hook was wired (see Questions), so the serving path is unchanged by construction; a test pins that nothing on it imports the package |
+
+  - **The two wrong answers:**
+    - **F002** ("À qui un cadeau d'une valeur de plus de 75 $ doit-il être déclaré ?"): the reply quotes the gift-limit
+      sentence of `policy/code_de_conduite_fr.docx`, p. 1, which does not say to whom. Two of my late changes let it
+      through: the paragraph context supplied "déclaré" from the next sentence, and "personnel" counted as an answer
+      to "qui". The right sentence was refused because it does not repeat "75".
+    - **F020** (Ferme Bellerive's client number): the value is right (C-108), but the reply cites
+      `projects/project_register.xlsx` Register!B10, a cell the key's `at` does not list. It is wrong under the
+      registered rule. The client list's row dropped out on a tie between its "Client no" and "Client since" columns.
+  - **Reported** (run 1):
+    - read 57 files (csv 8, docx 14, md 11, pdf 10, txt 6, xlsx 8);
+    - skipped 2 (pdf: password-protected 1, scanned 1);
+    - 33 pages in 0.498 s (15.1 s per 1,000 pages; measured on 33 pages only, while the other sessions ran);
+    - store 221,184 bytes after run 1, 245,760 after run 2;
+    - 200 questions answered in 2.7 s.
+  - **Answers by tier** (run 1):
+    - answerable: 12 right from a cell, 51 from a passage; the wrong ones were 1 cell and 1 passage;
+    - changes: 13 right from a cell, 3 from a passage;
+    - disagreements: all 9 shown pair a cell with a `label: value` fact.
+
+    0013's reader (the 450M) was not used. Its relations are Wikidata's, which do not fit a firm's files. Facts here
+    are the table cells and the `label: value` lines.
+  - **Why it refuses** (the 47 refusals and one-sided answers, post hoc):
+    - 26: a word in the question that no file uses. 18 of them are French questions on English files or French
+      wording: "taux horaire", "état", "dirige", "plaque d'immatriculation". 8 are English synonyms: alone, highest,
+      speed, achieve, value, stretch, licence, using.
+    - 8: a question word not in the sentence (used, payment, held, received).
+    - 6: a sentence whose asked words all sit in its title.
+    - 7: the table gates ("how much" lost its fallback to the sum column in a development change).
+    - the rest: ties.
+- **How it was developed** (the honest part): four rounds of questions apart from the 200. Each later round was
+  written after the earlier tuning, and each was run once before any change.
+  - The first passes found new wrong answers every time: 1 in 28, 3 in 30, then 1 in 30.
+    - Each wrong showed a general cause, and each was fixed:
+      - a year inside a date cell;
+      - two rows of one table taken as two sources;
+      - a month only in the title;
+      - a dropped common word;
+      - a neighbouring list item;
+      - "May" read as a verb.
+    - After the last fix all four rounds gave 0 wrong and 81% answered. The read still found two more kinds.
+  - Lexical matching with hand-made gates did not reach the order's 0-wrong line on a fresh set.
+  - The 200 and the rounds were written by the session that built the answerer, so the read is not blind.
+  - Two of the 200 (A066, N031) were repeated word for word in round 3 by mistake. Both replies were seen (both
+    right), the questions were removed, and nothing was changed for them.
 - **Not verified here:**
+  - The off arm on the served stack. There is no hook to switch off.
+  - A real firm's files. Only the synthetic firm was read: 33 pages, 59 files.
+  - Speed at scale.
 - **Found on the way:**
+  - **The command line:** it opened its log beside the store before the store check ran, so a store inside the folder
+    would have written a log file there. It now refuses first, and creates the store's folder. Fixed in the next
+    commit, with a test.
+  - **`__init__.py`'s docstring:** it said the ask loop calls `serve.before`, but no such hook exists. Rewritten to
+    say the package is not on the serving path.
+  - **0012:** its entity-mention table was not carried over. A firm has no `SpanIndex` of names yet.
 - **Questions:**
+  1. **The kill clause** says the passage path then stays off and only checked facts are served. Turning passages
+     off would have refused F002 but not F020, a table cell. What may a firm's world serve, if anything, before a
+     fresh question set is read? Until then the ask-loop hook (`CB_FIRM_FILES`) is not built, so nothing changes in
+     serving.
+  2. **The next step**, if the line goes on: my reading is that matching a question to a sentence by its words cannot
+     reach 0 wrong with ~80% answered. Each fresh set finds a new way to be wrong. The candidates:
+     - the 450M as a reader that must point at the span holding the answer, with the gates kept as vetoes;
+     - narrowing what is served to cells and `label: value` facts, with a check that the cited place holds the value
+       (F020's kind);
+     - both.
+
+     This is a new step and Cowork's call. A fresh question set is needed either way, written by someone other than
+     the builder if possible.

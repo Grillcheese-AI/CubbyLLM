@@ -1,0 +1,43 @@
+%PDF-1.4
+1 0 obj
+<< /Type /Catalog /Pages 2 0 R >>
+endobj
+2 0 obj
+<< /Type /Pages /Kids [5 0 R 7 0 R] /Count 2 >>
+endobj
+3 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica /Encoding /WinAnsiEncoding >>
+endobj
+4 0 obj
+<< /Length 473 >>
+stream
+BT /F1 11 Tf 14 TL 72 740 Td (Drone Operations Procedure \(FS-04\)) Tj T* () Tj T* (Only staff holding an advanced RPAS pilot certificate fly the company drone. Our current) Tj T* (pilots are Marc-André Gagnon and Ingrid Solberg.) Tj T* () Tj T* (The drone is never flown higher than 120 metres above ground level, never within 5.6) Tj T* (kilometres of the Port Alder airport without approval, and never over people who are not) Tj T* (involved in the operation.) Tj T* ET
+endstream
+endobj
+5 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 3 0 R >> >> /Contents 4 0 R >>
+endobj
+6 0 obj
+<< /Length 337 >>
+stream
+BT /F1 11 Tf 14 TL 72 740 Td (The client is notified at least 24 hours before a flight.) Tj T* () Tj T* (A flight log entry is made after every flight, with the battery number and the flight time.) Tj T* (Batteries are retired after 200 charge cycles.) Tj T* () Tj T* (Flights are cancelled when sustained winds exceed 38 km/h.) Tj T* ET
+endstream
+endobj
+7 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 3 0 R >> >> /Contents 6 0 R >>
+endobj
+xref
+0 8
+0000000000 65535 f 
+0000000009 00000 n 
+0000000058 00000 n 
+0000000121 00000 n 
+0000000218 00000 n 
+0000000742 00000 n 
+0000000868 00000 n 
+0000001256 00000 n 
+trailer
+<< /Size 8 /Root 1 0 R >>
+startxref
+1382
+%%EOF

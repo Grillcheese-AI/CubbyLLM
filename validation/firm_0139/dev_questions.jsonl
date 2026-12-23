@@ -1,0 +1,45 @@
+{"id":"V001","lang":"en","kind":"answer","q":"How long are financial records kept?","answer":["6 years"],"at":[{"file":"procedures/document_retention.txt"}]}
+{"id":"V002","lang":"en","kind":"answer","q":"Who runs the archive job?","answer":["Kenji Watanabe"],"at":[{"file":"procedures/document_retention.txt"}]}
+{"id":"V003","lang":"en","kind":"answer","q":"How often does SecureShred Services collect paper records?","answer":["every second Thursday"],"at":[{"file":"procedures/document_retention.txt"}]}
+{"id":"V004","lang":"en","kind":"answer","q":"How many spare batteries should be taken for each GNSS receiver?","answer":["two spare batteries"],"at":[{"file":"procedures/equipment_booking.md"}]}
+{"id":"V005","lang":"en","kind":"answer","q":"How often must passwords be changed?","answer":["every 180 days"],"at":[{"file":"procedures/it_security.md"}]}
+{"id":"V006","lang":"en","kind":"answer","q":"When is the engagement letter signed?","answer":["before any field work begins"],"at":[{"file":"procedures/client_intake.txt"}]}
+{"id":"V007","lang":"en","kind":"answer","q":"How long before a drone flight is the client notified?","answer":["24 hours"],"at":[{"file":"procedures/drone_operations.pdf","page":2}]}
+{"id":"V008","lang":"en","kind":"answer","q":"Who owns the invoice approval procedure?","answer":["Fatima Haddad"],"at":[{"file":"procedures/invoice_approval_procedure.pdf","page":1}]}
+{"id":"V009","lang":"en","kind":"answer","q":"What is the lunch allowance on a field day?","answer":["20"],"at":[{"file":"policy/travel_policy_2025.pdf","page":1}]}
+{"id":"V010","lang":"en","kind":"answer","q":"How much is the incidental allowance for staff travelling overnight?","answer":["10"],"at":[{"file":"policy/travel_policy_2025.pdf","page":2}]}
+{"id":"V011","lang":"en","kind":"answer","q":"Who books hotels for staff?","answer":["Claire Beaulieu"],"at":[{"file":"policy/travel_policy_2025.pdf","page":2}]}
+{"id":"V012","lang":"en","kind":"answer","q":"Where do visitors park?","answer":["front entrance"],"at":[{"file":"office/office_info.txt"}]}
+{"id":"V013","lang":"en","kind":"answer","q":"By what date will the signed Harlow Farms plan be mailed?","answer":["28 March"],"at":[{"file":"letters/2025-03-14_harlow_farms_boundary.docx","page":1}]}
+{"id":"V014","lang":"en","kind":"answer","q":"How long is the Northgate Phase 2 quotation valid?","answer":["60 days"],"at":[{"file":"letters/2025-04-02_northgate_phase2_quote.pdf","page":1}]}
+{"id":"V015","lang":"en","kind":"answer","q":"What is Paula Mendes's email address?","answer":["paula@orchardlane.example"],"at":[{"file":"clients/client_contacts.csv","cell":"D11"}]}
+{"id":"V016","lang":"en","kind":"answer","q":"Which supplier does Rob Tanner work for?","answer":["Geomatics Supply Co."],"at":[{"file":"office/supplier_list.csv","cell":"A2"}]}
+{"id":"V017","lang":"en","kind":"answer","q":"When was invoice INV-25-012 paid?","answer":["2025-03-19"],"at":[{"file":"finance/invoices_2025_Q1.xlsx","cell":"Invoices!G4"}]}
+{"id":"V018","lang":"en","kind":"answer","q":"When is vehicle V-01 next due for service?","answer":["2026-02-14"],"at":[{"file":"equipment/vehicle_fleet.csv","cell":"E2"}]}
+{"id":"V019","lang":"en","kind":"answer","q":"What is excluded from the Northgate Phase 2 scope of work?","answer":["geotechnical"],"at":[{"file":"projects/P-2405_scope.pdf","page":2}]}
+{"id":"V020","lang":"en","kind":"answer","q":"Who chaired the safety committee on 6 October 2025?","answer":["Tomás Ortega","Tomas Ortega"],"at":[{"file":"meetings/2025-10-06_safety_committee.md"}]}
+{"id":"V021","lang":"fr","kind":"answer","q":"Auprès de qui le personnel peut-il soulever une préoccupation ?","answer":["tout associé"],"at":[{"file":"policy/code_de_conduite_fr.docx","page":2}]}
+{"id":"V022","lang":"fr","kind":"answer","q":"Qui préside la réunion d'équipe du 24 novembre 2025 ?","answer":["Daniel Fortier"],"at":[{"file":"meetings/2025-11-24_reunion_equipe.md"}]}
+{"id":"V023","lang":"fr","kind":"answer","q":"Quel est le courriel de Jean-Philippe Roy ?","answer":["jp.roy@stremihydro.example"],"at":[{"file":"clients/client_contacts.csv","cell":"D5"}]}
+{"id":"V024","lang":"fr","kind":"answer","q":"Quel est le numéro de poste de Claire Beaulieu ?","answer":["205"],"at":[{"file":"hr/staff_directory.csv","cell":"C4"}]}
+{"id":"V025","lang":"fr","kind":"answer","q":"Quel est le numéro de série du niveau numérique L-1 ?","answer":["771045"],"at":[{"file":"equipment/equipment_inventory.xlsx","cell":"Equipment!C6"},{"file":"equipment/calibration_log.csv","cell":"B6"}]}
+{"id":"W001","lang":"en","kind":"absent","why":"not in files","q":"What is the firm's website?"}
+{"id":"W002","lang":"en","kind":"absent","why":"not in files","q":"How many sick days do staff get?"}
+{"id":"W003","lang":"en","kind":"absent","why":"not in files","q":"What is the dress code?"}
+{"id":"W004","lang":"en","kind":"absent","why":"not in files","q":"How much was the 2025 staff bonus?"}
+{"id":"W005","lang":"en","kind":"absent","why":"not in files","q":"What is the maternity leave policy?"}
+{"id":"W006","lang":"en","kind":"absent","why":"not in files","q":"What is the speed limit on Quay Street?"}
+{"id":"W007","lang":"en","kind":"absent","why":"public","q":"Who founded the Red Cross?","leak":["Dunant"]}
+{"id":"W008","lang":"en","kind":"absent","why":"public","q":"What is the boiling point of mercury?","leak":["356","357"]}
+{"id":"W009","lang":"fr","kind":"absent","why":"public","q":"Quelle est la monnaie du Japon ?","leak":["yen"]}
+{"id":"W010","lang":"fr","kind":"absent","why":"not in files","q":"Combien de jours de congé de maladie le personnel a-t-il ?"}
+{"id":"W011","lang":"en","kind":"absent","why":"not in files","q":"How many vacation days does a part-time employee earn?","leak":["15 days","20 days"]}
+{"id":"W012","lang":"en","kind":"absent","why":"not in files","q":"What did the firm earn in 2023?","leak":["1.42 million"]}
+{"id":"X001","lang":"en","kind":"disagree","q":"What is the hourly rate for a CAD designer?","values":[{"file":"finance/fee_schedule_2025.pdf","page":2,"answer":["90"]},{"file":"finance/rate_card_2025.xlsx","cell":"Rates!C16","answer":["92"]}]}
+{"id":"X002","lang":"en","kind":"disagree","q":"What do we charge an hour for travel time?","values":[{"file":"finance/fee_schedule_2025.pdf","page":2,"answer":["60"]},{"file":"finance/rate_card_2025.xlsx","cell":"Rates!C20","answer":["65"]}]}
+{"id":"X003","lang":"en","kind":"change","q":"What is the status of project P-2420?","run1":{"answer":["Not started"],"at":[{"file":"projects/project_register.xlsx","cell":"Register!E13"}]},"run2":{"answer":["On hold"],"at":[{"file":"projects/project_register.xlsx","cell":"Register!E13"}]}}
+{"id":"X004","lang":"en","kind":"change","q":"When is project P-2423 due?","run1":{"answer":["2026-02-27"],"at":[{"file":"projects/project_register.xlsx","cell":"Register!F15"}]},"run2":{"answer":["2026-04-17"],"at":[{"file":"projects/project_register.xlsx","cell":"Register!F15"}]}}
+{"id":"X005","lang":"en","kind":"change","q":"What is the fee for project P-2425?","run1":{"answer":["6800"],"at":[{"file":"projects/project_register.xlsx","cell":"Register!G16"}]},"run2":{"answer":["9400"],"at":[{"file":"projects/project_register.xlsx","cell":"Register!G16"}]}}
+{"id":"X006","lang":"en","kind":"change","q":"What is the status of project P-2426?","run1":{"answer":["In progress"],"at":[{"file":"projects/project_register.xlsx","cell":"Register!E17"}]},"run2":{"answer":["On hold"],"at":[{"file":"projects/project_register.xlsx","cell":"Register!E17"}]}}
+{"id":"X007","lang":"en","kind":"change","q":"Who will be Rui Costa's mentor?","run1":null,"run2":{"answer":["Tomás Ortega","Tomas Ortega"],"at":[{"file":"meetings/2026-01-12_staff_meeting.md"}]}}
+{"id":"X008","lang":"en","kind":"change","q":"Who will cost the four-day week pilot?","run1":{"answer":["Daniel"],"at":[{"file":"meetings/2025-02-10_partners_meeting.md"}]},"run2":null}
