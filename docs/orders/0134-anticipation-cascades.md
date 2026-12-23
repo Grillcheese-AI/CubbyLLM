@@ -716,6 +716,33 @@ The count never changes whether a link acts: the record decides that.
 
 ## Report
 <!-- the taker fills this in, one block a step, then sets status: review -->
+**Step 1i: Mitchell's series built, and his place table for Cowork's check (Code C, 2026-12-23; nothing read).**
+- `validation/mitchell_series.py` builds the series from agreeing cells only. A series is (table, country,
+  sub-head, page, unit segment, column), so it never crosses a page:
+  - Mitchell re-bases his price indices from page to page; 137 years printed twice disagreed when pages were joined;
+  - a page's units sit in its title, which the reader does not see;
+  - one country can have two indices on one page.
+  - With these rules, no year holds two values. A page spans about 50 years, so a 10-year baseline still fits.
+  - Counts: `validation/logs/mitchell_series_0134_1i_2026-12-23.json` (counts only).
+
+  | table | series | countries | values | series of 20+ years | years |
+  |---|---|---|---|---|---|
+  | A6 deaths | 83 | 29 | 1,621 | 41 | 1749-1988 |
+  | C2 harvests | 558 | 29 | 9,257 | 201 | 1802-1988 |
+  | C10 grain trade | 38 | 12 | 685 | 16 | 1750-1988 |
+  | H1 prices | 76 | 22 | 1,675 | 40 | 1750-1988 |
+
+  - Only about half of Tesseract's cells agree, so the series have gaps, and a gap shortens a 10-year baseline.
+    The event rules use only years that have a value, and a baseline needs at least 6 of its 10 years.
+- `data/cascades/places_mitchell_1i.csv`: Mitchell's 35 country names. Each name has a Seshat region (by Polaris's
+  id prefixes, as places_1h), a Brecke region (Brecke's 15°E line; Sweden and Italy named as 3) and PAGES 2k
+  Europe, each with its basis.
+  - 17 names have all three.
+  - 18 lack one. They have no Polaris polity (Belgium, Denmark, Finland, Ireland, Poland, Romania, Russia, Serbia,
+    Sweden, Switzerland, Yugoslavia, Albania, Southern Ireland), or they span 15°E (Austria, Austria-Hungary,
+    Czechoslovakia, Germany before 1945, Norway).
+  - A missing column leaves that country out of only the joins that need it, as 1h's crosswalk rule said.
+
 **Step 1i: Mitchell's tables read twice and hand-checked (Code C, 2026-12-23; nothing read into 1i yet).**
 Tesseract and Poppler are installed (Nick's yes). Poppler stands in for jbig2dec, which winget does not carry.
 - **The second reading:** `validation/mitchell_ocr.py` renders each page at 300 dpi and reads it with Tesseract,

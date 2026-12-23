@@ -72,3 +72,19 @@ def test_uk_great_britain_is_one_head():
     import mitchell_ocr as O
     names = O.header_names([(300, 700, "U.K.:"), (360, 700, "Great"), (400, 700, "Britain")])
     assert [n for _, _, n in names] == ["Great Britain"]
+
+
+def test_series_never_cross_a_page_or_join_two_columns():
+    import mitchell_series as S
+    cells = [{"table": "H1", "country": "Italy", "sub": None, "seg": 0, "agree": True, "page": 840, "x": 100,
+              "year": 1900, "value": 100.0},
+             {"table": "H1", "country": "Italy", "sub": None, "seg": 0, "agree": True, "page": 842, "x": 100,
+              "year": 1900, "value": 60.0},
+             {"table": "H1", "country": "Italy", "sub": None, "seg": 0, "agree": True, "page": 840, "x": 300,
+              "year": 1900, "value": 75.0},
+             {"table": "A6", "country": "Italy", "sub": "B", "seg": 0, "agree": True, "page": 96, "x": 100,
+              "year": 1900, "value": 30.0},
+             {"table": "A6", "country": "Italy", "sub": "D", "seg": 0, "agree": False, "page": 96, "x": 150,
+              "year": 1900, "value": 20.0}]
+    series, n = S.build(cells)
+    assert len(series) == 3 and n["year_twice_differs"] == 0 and n["left_out"] == 2
