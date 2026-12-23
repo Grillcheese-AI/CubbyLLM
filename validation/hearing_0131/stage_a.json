@@ -1,0 +1,12 @@
+{
+ "order": "0131",
+ "stage": "A",
+ "utterances": 74,
+ "minutes": 12.2,
+ "neurons_sampled": 256,
+ "a1_offset_by_target": {
+  "0.02": -0.10411,
+  "0.03": -0.06924,
+  "0.05": -0.02221
+ }
+}
