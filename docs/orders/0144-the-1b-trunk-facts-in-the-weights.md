@@ -270,3 +270,44 @@ carry to new wording.
 - **Not verified here:**
 - **Found on the way:**
 - **Questions:**
+- **Row 1, the rule binder, read once on the test set** (Code A, 2026-12-23; Cowork 18:39's go).
+  - **How:** a clean worktree at `d2faab7`, whose `cubbyllm/` is identical to `b42cc4f`. The glossary and the concepts
+    on, the lexicon off. The set's sha256 (`9dddfcd9…`) was checked first. Log:
+    [`schema_plan_0144_binder_test_2026-12-23.json`](../../validation/logs/schema_plan_0144_binder_test_2026-12-23.json).
+
+    | | count |
+    |---|---|
+    | answerable, planned right | **211 of 425** (50%) |
+    | answerable, refused | 199 |
+    | no plan, refused right | **144 of 175** |
+    | "the files disagree" (all on two-things samples) | 12 |
+    | **wrong** | **20** |
+    | of which one of the values that fit (10 two things, 8 two attributes) | 18 |
+
+  - **By language pair** (answerable samples planned right):
+
+    | | right |
+    |---|---|
+    | English on English | 96 of 141 (68%) |
+    | French on French | 72 of 156 (46%) |
+    | English on French | 30 of 72 (42%) |
+    | French on English | 13 of 56 (23%) |
+
+  - **By family:** Q3 (the row by its name) 123 right, 15 wrong. Q6 (a noun phrase or an imperative) 88 right,
+    5 wrong; 176 of its answerable samples were refused.
+  - **The two wrong that aren't a fitting value:**
+    - **A real cross-language wrong:** an English "Location" asked of a French firm's supplier. The binder bound
+      the email column, not the city ("Municipalité").
+    - **A borderline one:** a French "amount due" asked of a contractor's row. The binder read "montant" as the
+      kind asked and bound the row's only amount column (the fee). The generator's truth is "no attribute": a fee
+      isn't an amount due.
+    - Both stay wrong, as registered.
+  - **What it says:**
+    - On generated firms built with look-alike tables, the rule binder speaks a wrong value: 20 of 600, against 0
+      of 197 value replies on the real held-out firms. 18 of the 20 are a look-alike's value.
+    - Refusals come mostly from a word left over (111) and no attribute (69).
+    - **The bar a trained planner must clear on this set,** beside the real line: more than 211 right, and fewer
+      than 20 wrong, with fewer one-of-the-fitting-values among them (Cowork's line for one side).
+    - The real line is unchanged: more N than the rule binder on the held-out firms, in English and in French
+      each, with 0 wrong.
+  - **Nothing was fixed after the read.**
