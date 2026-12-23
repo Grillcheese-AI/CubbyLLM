@@ -1,5 +1,5 @@
 # 0134 — Anticipation: the router sees an event that may cascade, and Cubby gets ready before it does
-status: in progress (Code C, 2026-12-23: step 1m amended before the read (Cowork, 15:47): B1 is GDELT 1.0, 1979-2023; the three-archive check matches; next the one read of all ten pairs)
+status: review (Code C, 2026-12-23: step 1m read once: the positive control passes, no false find; one link passes, eruption -> news attention (+0.61, 19 scored, wrong place holds 0); no food-price link; the next step is Cowork's and Nick's)
 written: 2026-12-11 by Cowork · hypothesis: H-P9 (new) · follows: 0024 (the news archive), 0025 (world watch), 0026 (forecasts and the tree), 0093 (the web, told as reported), 0130 (the stress axes and the danger map), MoWM (one world per era, topic or domain)
 
 ## Why
@@ -1066,6 +1066,56 @@ The count never changes whether a link acts: the record decides that.
 
 ## Report
 <!-- the taker fills this in, one block a step, then sets status: review -->
+**Step 1m read once: one link passes, eruption → news attention (Code C, 2026-12-23; registered at `a447ddb`, run at
+`45e02b4`; `validation/logs/history_1m_read_2026-12-23.json`).**
+
+- **About the run.** The first run, at `a447ddb`, failed at its last step while writing the log (a numpy bool
+  isn't JSON). It printed nothing, so no result was seen. `45e02b4` changes only the writing, and the read ran
+  once there, from a clean worktree.
+- **The positive control passes:** +0.169 log points, 148 shocks, p 0.0001, interval [0.105, 0.238]. Places and
+  dates line up, so the read is powered.
+  - By decade, beside (not lined): 1979-89 +0.47 [0.21, 0.89], 17 shocks; 1990-99 +0.16 [0.02, 0.32], 16;
+    2000-09 +0.18 [0.09, 0.28], 58; 2010-19 +0.07 [-0.01, 0.16], 57.
+  - The control weakens as GDELT's volume grows: a disaster is a smaller share of a larger stream.
+- **The negative control has no false find** (nothing leads into an earthquake): B1 +0.020, p 0.47; B2 +0.018,
+  p 0.41.
+- **The learning part** (BH at q = 0.1 chose earthquake, eruption and storm → B1):
+
+  | pair | effect | shocks | p | interval |
+  |---|---|---|---|---|
+  | earthquake → B1 | +0.114 | 202 | 0.0001 | [0.063, 0.177] |
+  | eruption → B1 | +0.133 | 78 | 0.018 | [0.040, 0.269] |
+  | storm → B1 | +0.090 | 125 | 0.024 | [0.017, 0.162] |
+  | flood → B1 | +0.007 | 344 | 0.77 | [-0.023, 0.037] |
+  | drought → B1 | +0.023 | 95 | 0.61 | [-0.073, 0.111] |
+  | earthquake → B2 | +0.022 | 17 | 0.37 | [-0.018, 0.088] |
+  | eruption → B2 | +0.026 | 3 | 0.31 | [0.012, 0.045] |
+  | storm → B2 | +0.027 | 29 | 0.30 | [-0.004, 0.060] |
+  | flood → B2 | +0.018 | 134 | 0.24 | [0.001, 0.037] |
+  | drought → B2 | +0.066 | 52 | 0.046 | [0.027, 0.110] (not chosen by BH) |
+
+- **The scored part** (2020-2023 in every country, plus the held-out countries' earlier shocks):
+
+  | pair | effect | shocks | p | interval | wrong place | passes |
+  |---|---|---|---|---|---|---|
+  | earthquake → B1 | +0.118 | 36 | 0.0001 | [-0.107, 0.387] | -0.035 [-0.178, 0.122] | no: the interval holds 0 |
+  | **eruption → B1** | **+0.608** | **19** | **0.0001** | **[0.200, 1.061]** | -0.020 [-0.199, 0.267] | **yes** |
+  | storm → B1 | +0.103 | 79 | 0.041 | [-0.006, 0.254] | +0.011 [-0.039, 0.057] | no: the interval holds 0 |
+
+- **The link that passes, said as a scenario:** "after a volcano erupts, the news about its country rises, by
+  about 0.6 log points (nearly twice its usual share) in that month and the next, in 19 of 19 cases it never
+  learned from".
+  - Dose, by deaths: no deaths +0.48, 1-9 +0.70, 10-99 +1.12. It rises with size, so it is not "weaker".
+  - The wrong place holds 0, so the rise is local.
+- **What it is, and isn't.** An eruption is itself news, so this link is close to the positive control's kind: the
+  world reports where the disaster is. It is not a human-side cascade.
+  - No B2 pair (food prices) passed, and no pair was chosen for B2.
+  - That is the result that matters for anticipation: on these sources, disasters leave a trace in the news and
+    none in local food prices.
+- **Read before:** B1 from GDELT 1.0 had not been read for a link. 2.0's months 2017-2023 were read in 1b-1g, as
+  yes/no root events.
+- **Rights:** the log holds effects, counts and intervals only (EM-DAT is Nick's personal licence).
+
 **Step 1m amended before the read: B1 is GDELT 1.0 over 1979-2023 (Code C, 2026-12-23; Cowork, 15:40 and 15:47;
 `validation/logs/history_1m_manifest_2026-12-23.json` rerun, `validation/logs/gdelt1_archive_check_2026-12-23.json`).
 Counts only; no effect read.**
