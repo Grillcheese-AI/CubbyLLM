@@ -1,0 +1,1791 @@
+{
+ "order": "0134",
+ "step": "1j",
+ "date": "2026-12-23",
+ "manifest": "history_1j_manifest_2026-12-23.json",
+ "verdict": "not powered",
+ "positive_control": {
+  "test": "eruption->cold|short",
+  "pass": false,
+  "record": {
+   "learn_rr": 1.4614092961564813,
+   "p": 0.000999000999000999,
+   "learn_events_in_window": 177,
+   "learn_rows": 6950,
+   "kept": true,
+   "scored_rows": 1473,
+   "scored_rows_in_window": 189,
+   "events_in_window": 50,
+   "scored_rr": 1.3273410419231821,
+   "interval": [
+    0.6592696069732795,
+    1.7274787359261252
+   ],
+   "side": "up",
+   "pass": false
+  }
+ },
+ "negative_controls": {
+  "tests": 26,
+  "passing_into_eruption": [],
+  "passing_into_earthquakes": [],
+  "clean": true
+ },
+ "tests_tried": 94,
+ "kept_bh": 2,
+ "passing": [],
+ "leads": [],
+ "leads_label": "leads found on data read before",
+ "tests": {
+  "eruption->cold|short": {
+   "learn_rr": 1.4614092961564813,
+   "p": 0.000999000999000999,
+   "learn_events_in_window": 177,
+   "learn_rows": 6950,
+   "kept": true,
+   "scored_rows": 1473,
+   "scored_rows_in_window": 189,
+   "events_in_window": 50,
+   "scored_rr": 1.3273410419231821,
+   "interval": [
+    0.6592696069732795,
+    1.7274787359261252
+   ],
+   "side": "up",
+   "pass": false
+  },
+  "eruption->cold|long": {
+   "learn_rr": 1.2293601547131268,
+   "p": 0.027972027972027972,
+   "learn_events_in_window": 397,
+   "learn_rows": 6950,
+   "kept": false,
+   "scored_rows": 1491,
+   "scored_rows_in_window": 461,
+   "events_in_window": 129,
+   "scored_rr": 1.5468781900037383,
+   "interval": [
+    0.9407141969459519,
+    2.278158835122036
+   ],
+   "side": "up",
+   "pass": false
+  },
+  "eruption->war|short": {
+   "learn_rr": 0.8570519381733187,
+   "p": 0.4045954045954046,
+   "learn_events_in_window": 24,
+   "learn_rows": 4046,
+   "kept": false,
+   "scored_rows": 2774,
+   "scored_rows_in_window": 412,
+   "events_in_window": 81,
+   "scored_rr": 1.2193631992663398,
+   "interval": [
+    0.9660222794305531,
+    1.4901054449322135
+   ],
+   "side": "down",
+   "pass": false
+  },
+  "eruption->war|long": {
+   "learn_rr": 0.9858773226344512,
+   "p": 0.9230769230769231,
+   "learn_events_in_window": 68,
+   "learn_rows": 4046,
+   "kept": false,
+   "scored_rows": 2810,
+   "scored_rows_in_window": 1009,
+   "events_in_window": 163,
+   "scored_rr": 0.973393954555525,
+   "interval": [
+    0.8760735134513586,
+    1.127759580334512
+   ],
+   "side": "down",
+   "pass": false
+  },
+  "eruption->drought|short": {
+   "learn_rr": 1.0865789983794796,
+   "p": 0.43456543456543456,
+   "learn_events_in_window": 820,
+   "learn_rows": 52033,
+   "kept": false,
+   "scored_rows": 19695,
+   "scored_rows_in_window": 2430,
+   "events_in_window": 264,
+   "scored_rr": 1.0063580324262802,
+   "interval": [
+    0.7957294847663717,
+    1.1554319750304092
+   ],
+   "side": "up",
+   "pass": false
+  },
+  "eruption->drought|long": {
+   "learn_rr": 0.7706451933352578,
+   "p": 0.000999000999000999,
+   "learn_events_in_window": 1637,
+   "learn_rows": 52033,
+   "kept": true,
+   "scored_rows": 19812,
+   "scored_rows_in_window": 6039,
+   "events_in_window": 655,
+   "scored_rr": 0.9928801754921852,
+   "interval": [
+    0.7119793172758386,
+    1.3741798868386277
+   ],
+   "side": "down",
+   "pass": false
+  },
+  "eruption->harvest|short": {
+   "learn_rr": 1.2261904761904763,
+   "p": 0.36363636363636365,
+   "learn_events_in_window": 4,
+   "learn_rows": 30,
+   "kept": false,
+   "scored_rows": 67,
+   "scored_rows_in_window": 8,
+   "events_in_window": 3,
+   "scored_rr": 1.4622641509433965,
+   "interval": [
+    1.163793103448276,
+    1.4622641509433965
+   ],
+   "side": "up",
+   "pass": false
+  },
+  "eruption->harvest|long": {
+   "learn_rr": 0.7500000000000001,
+   "p": 0.24775224775224775,
+   "learn_events_in_window": 4,
+   "learn_rows": 30,
+   "kept": false,
+   "scored_rows": 82,
+   "scored_rows_in_window": 40,
+   "events_in_window": 12,
+   "scored_rr": 0.8427350427350427,
+   "interval": [
+    0.5384615384615384,
+    0.8427350427350427
+   ],
+   "side": "down",
+   "pass": false
+  },
+  "eruption->price|short": {
+   "learn_rr": 2.215366147746564,
+   "p": 0.2177822177822178,
+   "learn_events_in_window": 7,
+   "learn_rows": 497,
+   "kept": false,
+   "scored_rows": 236,
+   "scored_rows_in_window": 40,
+   "events_in_window": 0,
+   "scored_rr": 0.0,
+   "interval": [
+    0.0,
+    0.0
+   ],
+   "side": "up",
+   "pass": false
+  },
+  "eruption->price|long": {
+   "learn_rr": 0.7894016386070186,
+   "p": 0.6183816183816184,
+   "learn_events_in_window": 9,
+   "learn_rows": 497,
+   "kept": false,
+   "scored_rows": 256,
+   "scored_rows_in_window": 122,
+   "events_in_window": 1,
+   "scored_rr": 0.6521739130434783,
+   "interval": [
+    0.0,
+    0.946236559139785
+   ],
+   "side": "down",
+   "pass": false
+  },
+  "eruption->death|short": {
+   "learn_rr": 1.042163453612117,
+   "p": 0.9600399600399601,
+   "learn_events_in_window": 6,
+   "learn_rows": 277,
+   "kept": false,
+   "scored_rows": 154,
+   "scored_rows_in_window": 18,
+   "events_in_window": 2,
+   "scored_rr": 0.0,
+   "interval": [
+    0.0,
+    0.0
+   ],
+   "side": "up",
+   "pass": false
+  },
+  "eruption->death|long": {
+   "learn_rr": 1.1395861724291232,
+   "p": 0.7652347652347652,
+   "learn_events_in_window": 14,
+   "learn_rows": 277,
+   "kept": false,
+   "scored_rows": 165,
+   "scored_rows_in_window": 83,
+   "events_in_window": 5,
+   "scored_rr": 1.4438502673796791,
+   "interval": [
+    0.0,
+    1000000000.0
+   ],
+   "side": "up",
+   "pass": false
+  },
+  "eruption->trade|short": {
+   "learn_rr": 0.29333333333333333,
+   "p": 0.2087912087912088,
+   "learn_events_in_window": 2,
+   "learn_rows": 48,
+   "kept": false,
+   "scored_rows": 135,
+   "scored_rows_in_window": 21,
+   "events_in_window": 7,
+   "scored_rr": 1.2366215344938747,
+   "interval": [
+    0.7134092900964066,
+    2.0952380952380953
+   ],
+   "side": "down",
+   "pass": false
+  },
+  "eruption->trade|long": {
+   "learn_rr": 1.4416180150125104,
+   "p": 0.5664335664335665,
+   "learn_events_in_window": 6,
+   "learn_rows": 48,
+   "kept": false,
+   "scored_rows": 147,
+   "scored_rows_in_window": 94,
+   "events_in_window": 29,
+   "scored_rr": 1.762124239039814,
+   "interval": [
+    0.6666666666666666,
+    4.540909090909091
+   ],
+   "side": "up",
+   "pass": false
+  },
+  "cold->eruption|short": {
+   "learn_rr": 1.3007250695717485,
+   "p": 0.42957042957042957,
+   "learn_events_in_window": 146,
+   "learn_rows": 5361,
+   "kept": false,
+   "scored_rows": 273,
+   "scored_rows_in_window": 261,
+   "events_in_window": 12,
+   "scored_rr": 0.1,
+   "interval": [
+    0.0,
+    0.21951219512195122
+   ],
+   "side": "up",
+   "pass": false
+  },
+  "cold->eruption|long": {
+   "learn_rr": 1.5422030877396746,
+   "p": 0.5074925074925075,
+   "learn_events_in_window": 166,
+   "learn_rows": 5337,
+   "kept": false,
+   "scored_rows": 273,
+   "scored_rows_in_window": 273,
+   "events_in_window": 18,
+   "scored_rr": null,
+   "interval": null,
+   "side": "up",
+   "pass": false
+  },
+  "cold->war|short": {
+   "learn_rr": 0.8635677681984603,
+   "p": 0.2597402597402597,
+   "learn_events_in_window": 74,
+   "learn_rows": 2470,
+   "kept": false,
+   "scored_rows": 2657,
+   "scored_rows_in_window": 797,
+   "events_in_window": 153,
+   "scored_rr": 1.0210250722525207,
+   "interval": [
+    0.778829238246677,
+    1.2518210078691765
+   ],
+   "side": "down",
+   "pass": false
+  },
+  "cold->war|long": {
+   "learn_rr": 1.1180427350961253,
+   "p": 0.3356643356643357,
+   "learn_events_in_window": 138,
+   "learn_rows": 2470,
+   "kept": false,
+   "scored_rows": 2669,
+   "scored_rows_in_window": 1332,
+   "events_in_window": 258,
+   "scored_rr": 1.182762321300035,
+   "interval": [
+    0.8760932448396369,
+    1.4722457057371536
+   ],
+   "side": "up",
+   "pass": false
+  },
+  "cold->drought|short": {
+   "learn_rr": 0.9367087589787859,
+   "p": 0.43156843156843155,
+   "learn_events_in_window": 2308,
+   "learn_rows": 47289,
+   "kept": false,
+   "scored_rows": 21436,
+   "scored_rows_in_window": 7078,
+   "events_in_window": 589,
+   "scored_rr": 0.7833209027654743,
+   "interval": [
+    0.4175985096746446,
+    1.1250189710616207
+   ],
+   "side": "down",
+   "pass": false
+  },
+  "cold->drought|long": {
+   "learn_rr": 0.9368864782656214,
+   "p": 0.5044955044955045,
+   "learn_events_in_window": 3773,
+   "learn_rows": 47081,
+   "kept": false,
+   "scored_rows": 21477,
+   "scored_rows_in_window": 11875,
+   "events_in_window": 1097,
+   "scored_rr": 0.9134320888351498,
+   "interval": [
+    0.7234487487398061,
+    1.1806924184205685
+   ],
+   "side": "down",
+   "pass": false
+  },
+  "cold->harvest|short": {
+   "learn_rr": 1.1451836608891146,
+   "p": 0.45454545454545453,
+   "learn_events_in_window": 22,
+   "learn_rows": 190,
+   "kept": false,
+   "scored_rows": 527,
+   "scored_rows_in_window": 92,
+   "events_in_window": 57,
+   "scored_rr": 1.1108563578350885,
+   "interval": [
+    0.8091668268975806,
+    1.4287777920898266
+   ],
+   "side": "up",
+   "pass": false
+  },
+  "cold->harvest|long": {
+   "learn_rr": 0.7391096818806281,
+   "p": 0.1918081918081918,
+   "learn_events_in_window": 33,
+   "learn_rows": 190,
+   "kept": false,
+   "scored_rows": 527,
+   "scored_rows_in_window": 232,
+   "events_in_window": 123,
+   "scored_rr": 0.9425203388787108,
+   "interval": [
+    0.828976420592232,
+    1.0687438665358193
+   ],
+   "side": "down",
+   "pass": false
+  },
+  "cold->price|short": {
+   "learn_rr": 2.1180549424532407,
+   "p": 0.06393606393606394,
+   "learn_events_in_window": 19,
+   "learn_rows": 497,
+   "kept": false,
+   "scored_rows": 532,
+   "scored_rows_in_window": 109,
+   "events_in_window": 33,
+   "scored_rr": 0.9377042573289122,
+   "interval": [
+    0.0,
+    1.1906468557077143
+   ],
+   "side": "up",
+   "pass": false
+  },
+  "cold->price|long": {
+   "learn_rr": 2.053232940273223,
+   "p": 0.09090909090909091,
+   "learn_events_in_window": 28,
+   "learn_rows": 497,
+   "kept": false,
+   "scored_rows": 532,
+   "scored_rows_in_window": 214,
+   "events_in_window": 71,
+   "scored_rr": 0.9183761128455821,
+   "interval": [
+    0.0,
+    5.208899614906184
+   ],
+   "side": "up",
+   "pass": false
+  },
+  "cold->death|short": {
+   "learn_rr": 0.9614228538448194,
+   "p": 0.9110889110889111,
+   "learn_events_in_window": 15,
+   "learn_rows": 277,
+   "kept": false,
+   "scored_rows": 470,
+   "scored_rows_in_window": 105,
+   "events_in_window": 8,
+   "scored_rr": 0.6855239045302514,
+   "interval": [
+    0.0,
+    1.436858174977786
+   ],
+   "side": "down",
+   "pass": false
+  },
+  "cold->death|long": {
+   "learn_rr": 0.6570904014426693,
+   "p": 0.2997002997002997,
+   "learn_events_in_window": 22,
+   "learn_rows": 277,
+   "kept": false,
+   "scored_rows": 470,
+   "scored_rows_in_window": 244,
+   "events_in_window": 13,
+   "scored_rr": 0.578112191751891,
+   "interval": [
+    0.05712709302964243,
+    17.233156028368665
+   ],
+   "side": "down",
+   "pass": false
+  },
+  "cold->trade|short": {
+   "learn_rr": 1.2874493927125508,
+   "p": 0.5404595404595405,
+   "learn_events_in_window": 6,
+   "learn_rows": 100,
+   "kept": false,
+   "scored_rows": 144,
+   "scored_rows_in_window": 22,
+   "events_in_window": 10,
+   "scored_rr": 1.1643573921207875,
+   "interval": [
+    0.4863013698630137,
+    2.5197775030902347
+   ],
+   "side": "up",
+   "pass": false
+  },
+  "cold->trade|long": {
+   "learn_rr": 0.9187358916478555,
+   "p": 0.9080919080919081,
+   "learn_events_in_window": 7,
+   "learn_rows": 100,
+   "kept": false,
+   "scored_rows": 144,
+   "scored_rows_in_window": 63,
+   "events_in_window": 22,
+   "scored_rr": 1.025251574479737,
+   "interval": [
+    0.4666666666666666,
+    1.611111111111111
+   ],
+   "side": "down",
+   "pass": false
+  },
+  "war->eruption|short": {
+   "learn_rr": 0.477439716085781,
+   "p": 0.09090909090909091,
+   "learn_events_in_window": 40,
+   "learn_rows": 2694,
+   "kept": false,
+   "scored_rows": 273,
+   "scored_rows_in_window": 273,
+   "events_in_window": 18,
+   "scored_rr": null,
+   "interval": null,
+   "side": "down",
+   "pass": false
+  },
+  "war->eruption|long": {
+   "learn_rr": 0.9609711906881208,
+   "p": 0.926073926073926,
+   "learn_events_in_window": 67,
+   "learn_rows": 2670,
+   "kept": false,
+   "scored_rows": 273,
+   "scored_rows_in_window": 273,
+   "events_in_window": 18,
+   "scored_rr": null,
+   "interval": null,
+   "side": "down",
+   "pass": false
+  },
+  "war->cold|short": {
+   "learn_rr": 1.079051643241073,
+   "p": 0.5614385614385614,
+   "learn_events_in_window": 123,
+   "learn_rows": 1694,
+   "kept": false,
+   "scored_rows": 1186,
+   "scored_rows_in_window": 554,
+   "events_in_window": 87,
+   "scored_rr": 1.055653318816515,
+   "interval": [
+    0.4783093469830669,
+    1.5914847038213817
+   ],
+   "side": "up",
+   "pass": false
+  },
+  "war->cold|long": {
+   "learn_rr": 1.0796959249373212,
+   "p": 0.7532467532467533,
+   "learn_events_in_window": 175,
+   "learn_rows": 1670,
+   "kept": false,
+   "scored_rows": 1182,
+   "scored_rows_in_window": 712,
+   "events_in_window": 113,
+   "scored_rr": 1.8094008527523495,
+   "interval": [
+    0.44422935590693774,
+    4.465672113689631
+   ],
+   "side": "up",
+   "pass": false
+  },
+  "war->drought|short": {
+   "learn_rr": 1.0889372241313193,
+   "p": 0.45354645354645357,
+   "learn_events_in_window": 1362,
+   "learn_rows": 24471,
+   "kept": false,
+   "scored_rows": 10824,
+   "scored_rows_in_window": 4654,
+   "events_in_window": 679,
+   "scored_rr": 1.1099530421340877,
+   "interval": [
+    0.7532410810373827,
+    1.5221559993854388
+   ],
+   "side": "up",
+   "pass": false
+  },
+  "war->drought|long": {
+   "learn_rr": 0.9886872253289757,
+   "p": 0.9410589410589411,
+   "learn_events_in_window": 2081,
+   "learn_rows": 24247,
+   "kept": false,
+   "scored_rows": 10886,
+   "scored_rows_in_window": 7370,
+   "events_in_window": 1063,
+   "scored_rr": 1.6150615925723748,
+   "interval": [
+    0.929024413135389,
+    2.431530729443551
+   ],
+   "side": "down",
+   "pass": false
+  },
+  "war->harvest|short": {
+   "learn_rr": 1.1645014186107954,
+   "p": 0.4865134865134865,
+   "learn_events_in_window": 32,
+   "learn_rows": 190,
+   "kept": false,
+   "scored_rows": 480,
+   "scored_rows_in_window": 110,
+   "events_in_window": 66,
+   "scored_rr": 1.0826068086473382,
+   "interval": [
+    0.7308435975587256,
+    1.156370218647911
+   ],
+   "side": "up",
+   "pass": false
+  },
+  "war->harvest|long": {
+   "learn_rr": 1.299746514575412,
+   "p": 0.30569430569430567,
+   "learn_events_in_window": 44,
+   "learn_rows": 190,
+   "kept": false,
+   "scored_rows": 480,
+   "scored_rows_in_window": 262,
+   "events_in_window": 162,
+   "scored_rr": 1.3063007484186593,
+   "interval": [
+    0.8921423276501114,
+    1.6338954530504086
+   ],
+   "side": "up",
+   "pass": false
+  },
+  "war->price|short": {
+   "learn_rr": 1.4285281728352393,
+   "p": 0.4515484515484515,
+   "learn_events_in_window": 24,
+   "learn_rows": 497,
+   "kept": false,
+   "scored_rows": 437,
+   "scored_rows_in_window": 154,
+   "events_in_window": 38,
+   "scored_rr": 0.841126440493007,
+   "interval": [
+    0.17874019219746537,
+    1.1335649278706548
+   ],
+   "side": "up",
+   "pass": false
+  },
+  "war->price|long": {
+   "learn_rr": 1.3151276403033663,
+   "p": 0.6013986013986014,
+   "learn_events_in_window": 33,
+   "learn_rows": 497,
+   "kept": false,
+   "scored_rows": 437,
+   "scored_rows_in_window": 276,
+   "events_in_window": 90,
+   "scored_rr": 1.2695183540306956,
+   "interval": [
+    1.1003802033067052,
+    1000000000.0
+   ],
+   "side": "up",
+   "pass": false
+  },
+  "war->death|short": {
+   "learn_rr": 0.9195249942870936,
+   "p": 0.8681318681318682,
+   "learn_events_in_window": 25,
+   "learn_rows": 277,
+   "kept": false,
+   "scored_rows": 349,
+   "scored_rows_in_window": 124,
+   "events_in_window": 11,
+   "scored_rr": 1.4282557630837966,
+   "interval": [
+    0.5692173789855235,
+    103.12879870129863
+   ],
+   "side": "down",
+   "pass": false
+  },
+  "war->death|long": {
+   "learn_rr": 1.0470059058348296,
+   "p": 0.936063936063936,
+   "learn_events_in_window": 36,
+   "learn_rows": 277,
+   "kept": false,
+   "scored_rows": 349,
+   "scored_rows_in_window": 206,
+   "events_in_window": 15,
+   "scored_rr": 1.8243160210353389,
+   "interval": [
+    0.11826211871141268,
+    1000000000.0
+   ],
+   "side": "up",
+   "pass": false
+  },
+  "war->trade|short": {
+   "learn_rr": 0.2797202797202797,
+   "p": 0.08291708291708291,
+   "learn_events_in_window": 14,
+   "learn_rows": 84,
+   "kept": false,
+   "scored_rows": 84,
+   "scored_rows_in_window": 23,
+   "events_in_window": 6,
+   "scored_rr": 0.7925033467202142,
+   "interval": [
+    0.16666666666666666,
+    1.3
+   ],
+   "side": "down",
+   "pass": false
+  },
+  "war->trade|long": {
+   "learn_rr": 0.5011086474501107,
+   "p": 0.2817182817182817,
+   "learn_events_in_window": 21,
+   "learn_rows": 84,
+   "kept": false,
+   "scored_rows": 84,
+   "scored_rows_in_window": 48,
+   "events_in_window": 15,
+   "scored_rr": 0.8312629399585922,
+   "interval": [
+    0.6923076923076923,
+    0.8596802841918296
+   ],
+   "side": "down",
+   "pass": false
+  },
+  "drought->eruption|short": {
+   "learn_rr": 0.8575887910250922,
+   "p": 0.7762237762237763,
+   "learn_events_in_window": 161,
+   "learn_rows": 5394,
+   "kept": false,
+   "scored_rows": 273,
+   "scored_rows_in_window": 270,
+   "events_in_window": 18,
+   "scored_rr": Infinity,
+   "interval": [
+    1000000000.0,
+    1000000000.0
+   ],
+   "side": "down",
+   "pass": false
+  },
+  "drought->eruption|long": {
+   "learn_rr": Infinity,
+   "p": 1.0,
+   "learn_events_in_window": 173,
+   "learn_rows": 5370,
+   "kept": false,
+   "scored_rows": 273,
+   "scored_rows_in_window": 273,
+   "events_in_window": 18,
+   "scored_rr": null,
+   "interval": null,
+   "side": "up",
+   "pass": false
+  },
+  "drought->cold|short": {
+   "learn_rr": 1.227090792812904,
+   "p": 0.27372627372627373,
+   "learn_events_in_window": 292,
+   "learn_rows": 1783,
+   "kept": false,
+   "scored_rows": 204,
+   "scored_rows_in_window": 186,
+   "events_in_window": 22,
+   "scored_rr": 0.3852748703096072,
+   "interval": [
+    0.12470940092924089,
+    1000000000.0
+   ],
+   "side": "up",
+   "pass": false
+  },
+  "drought->cold|long": {
+   "learn_rr": 1.0143978557174484,
+   "p": 0.9690309690309691,
+   "learn_events_in_window": 326,
+   "learn_rows": 1783,
+   "kept": false,
+   "scored_rows": 204,
+   "scored_rows_in_window": 204,
+   "events_in_window": 26,
+   "scored_rr": null,
+   "interval": null,
+   "side": "up",
+   "pass": false
+  },
+  "drought->war|short": {
+   "learn_rr": 0.8641653297322254,
+   "p": 0.38161838161838163,
+   "learn_events_in_window": 107,
+   "learn_rows": 894,
+   "kept": false,
+   "scored_rows": 1891,
+   "scored_rows_in_window": 1225,
+   "events_in_window": 214,
+   "scored_rr": 0.9974703450902832,
+   "interval": [
+    0.737504202469745,
+    1.3688950179786563
+   ],
+   "side": "down",
+   "pass": false
+  },
+  "drought->war|long": {
+   "learn_rr": 1.5380924423291678,
+   "p": 0.28471528471528473,
+   "learn_events_in_window": 143,
+   "learn_rows": 894,
+   "kept": false,
+   "scored_rows": 1891,
+   "scored_rows_in_window": 1726,
+   "events_in_window": 293,
+   "scored_rr": 1.0672902727558689,
+   "interval": [
+    0.6874751064985731,
+    1.8626010792069798
+   ],
+   "side": "up",
+   "pass": false
+  },
+  "drought->harvest|short": {
+   "learn_rr": 1.3855927264249912,
+   "p": 0.12987012987012986,
+   "learn_events_in_window": 16,
+   "learn_rows": 190,
+   "kept": false,
+   "scored_rows": 527,
+   "scored_rows_in_window": 136,
+   "events_in_window": 89,
+   "scored_rr": 1.2049401909737754,
+   "interval": [
+    1.1183568968811142,
+    1.4114575157937865
+   ],
+   "side": "up",
+   "pass": false
+  },
+  "drought->harvest|long": {
+   "learn_rr": 1.1098259647605666,
+   "p": 0.7522477522477522,
+   "learn_events_in_window": 31,
+   "learn_rows": 190,
+   "kept": false,
+   "scored_rows": 527,
+   "scored_rows_in_window": 283,
+   "events_in_window": 155,
+   "scored_rr": 0.8567099745209553,
+   "interval": [
+    0.7433386746398385,
+    1.1298605526120518
+   ],
+   "side": "up",
+   "pass": false
+  },
+  "drought->price|short": {
+   "learn_rr": 0.42197093802473173,
+   "p": 0.04295704295704296,
+   "learn_events_in_window": 9,
+   "learn_rows": 497,
+   "kept": false,
+   "scored_rows": 532,
+   "scored_rows_in_window": 143,
+   "events_in_window": 27,
+   "scored_rr": 1.0069687628786843,
+   "interval": [
+    0.7891998778434135,
+    1.636824238548847
+   ],
+   "side": "down",
+   "pass": false
+  },
+  "drought->price|long": {
+   "learn_rr": 0.5364388791354001,
+   "p": 0.17882117882117882,
+   "learn_events_in_window": 25,
+   "learn_rows": 497,
+   "kept": false,
+   "scored_rows": 532,
+   "scored_rows_in_window": 306,
+   "events_in_window": 72,
+   "scored_rr": 1.0759167645594883,
+   "interval": [
+    0.8866910380337172,
+    2.537435821191396
+   ],
+   "side": "down",
+   "pass": false
+  },
+  "drought->death|short": {
+   "learn_rr": 1.8975281862782898,
+   "p": 0.09290709290709291,
+   "learn_events_in_window": 20,
+   "learn_rows": 277,
+   "kept": false,
+   "scored_rows": 470,
+   "scored_rows_in_window": 108,
+   "events_in_window": 8,
+   "scored_rr": 2.0275812820745114,
+   "interval": [
+    0.1405637594109832,
+    6.106175595238093
+   ],
+   "side": "up",
+   "pass": false
+  },
+  "drought->death|long": {
+   "learn_rr": 0.8176969923809042,
+   "p": 0.6153846153846154,
+   "learn_events_in_window": 26,
+   "learn_rows": 277,
+   "kept": false,
+   "scored_rows": 470,
+   "scored_rows_in_window": 201,
+   "events_in_window": 15,
+   "scored_rr": 4.059599520909597,
+   "interval": [
+    0.5844155844155844,
+    1000000000.0
+   ],
+   "side": "down",
+   "pass": false
+  },
+  "drought->trade|short": {
+   "learn_rr": 0.5813625132368514,
+   "p": 0.1878121878121878,
+   "learn_events_in_window": 11,
+   "learn_rows": 100,
+   "kept": false,
+   "scored_rows": 144,
+   "scored_rows_in_window": 44,
+   "events_in_window": 15,
+   "scored_rr": 0.653340598171028,
+   "interval": [
+    0.4251924159939928,
+    1.3366336633663365
+   ],
+   "side": "down",
+   "pass": false
+  },
+  "drought->trade|long": {
+   "learn_rr": 1.2088607594936709,
+   "p": 0.6833166833166833,
+   "learn_events_in_window": 20,
+   "learn_rows": 100,
+   "kept": false,
+   "scored_rows": 144,
+   "scored_rows_in_window": 80,
+   "events_in_window": 24,
+   "scored_rr": 0.39996167675811667,
+   "interval": [
+    0.23648260820572958,
+    1000000000.0
+   ],
+   "side": "up",
+   "pass": false
+  },
+  "harvest->eruption|short": {
+   "learn_rr": 0.32499999999999996,
+   "p": 0.6193806193806194,
+   "learn_events_in_window": 3,
+   "learn_rows": 87,
+   "kept": false,
+   "scored_rows": 69,
+   "scored_rows_in_window": 69,
+   "events_in_window": 3,
+   "scored_rr": null,
+   "interval": null,
+   "side": "down",
+   "pass": false
+  },
+  "harvest->eruption|long": {
+   "learn_rr": Infinity,
+   "p": 1.0,
+   "learn_events_in_window": 3,
+   "learn_rows": 48,
+   "kept": false,
+   "scored_rows": 69,
+   "scored_rows_in_window": 69,
+   "events_in_window": 3,
+   "scored_rr": null,
+   "interval": null,
+   "side": "up",
+   "pass": false
+  },
+  "harvest->cold|short": {
+   "learn_rr": 1.25,
+   "p": 0.6623376623376623,
+   "learn_events_in_window": 9,
+   "learn_rows": 82,
+   "kept": false,
+   "scored_rows": 68,
+   "scored_rows_in_window": 68,
+   "events_in_window": 4,
+   "scored_rr": null,
+   "interval": null,
+   "side": "up",
+   "pass": false
+  },
+  "harvest->cold|long": {
+   "learn_rr": Infinity,
+   "p": 1.0,
+   "learn_events_in_window": 8,
+   "learn_rows": 69,
+   "kept": false,
+   "scored_rows": 71,
+   "scored_rows_in_window": 71,
+   "events_in_window": 4,
+   "scored_rr": null,
+   "interval": null,
+   "side": "up",
+   "pass": false
+  },
+  "harvest->war|short": {
+   "learn_rr": 0.8590604026845637,
+   "p": 0.8471528471528471,
+   "learn_events_in_window": 12,
+   "learn_rows": 82,
+   "kept": false,
+   "scored_rows": 164,
+   "scored_rows_in_window": 157,
+   "events_in_window": 26,
+   "scored_rr": 0.5238390092879256,
+   "interval": [
+    0.2823529411764706,
+    1000000000.0
+   ],
+   "side": "down",
+   "pass": false
+  },
+  "harvest->war|long": {
+   "learn_rr": 0.35,
+   "p": 0.6543456543456544,
+   "learn_events_in_window": 13,
+   "learn_rows": 69,
+   "kept": false,
+   "scored_rows": 150,
+   "scored_rows_in_window": 149,
+   "events_in_window": 29,
+   "scored_rr": Infinity,
+   "interval": [
+    1000000000.0,
+    1000000000.0
+   ],
+   "side": "down",
+   "pass": false
+  },
+  "harvest->drought|short": {
+   "learn_rr": 1.9541666666666668,
+   "p": 0.3856143856143856,
+   "learn_events_in_window": 16,
+   "learn_rows": 251,
+   "kept": false,
+   "scored_rows": 628,
+   "scored_rows_in_window": 477,
+   "events_in_window": 62,
+   "scored_rr": 1.538537538301484,
+   "interval": [
+    0.7880131290598914,
+    2.633147804576376
+   ],
+   "side": "up",
+   "pass": false
+  },
+  "harvest->drought|long": {
+   "learn_rr": null,
+   "p": 1.0,
+   "learn_events_in_window": 11,
+   "learn_rows": 151,
+   "kept": false,
+   "scored_rows": 359,
+   "scored_rows_in_window": 349,
+   "events_in_window": 46,
+   "scored_rr": Infinity,
+   "interval": [
+    1000000000.0,
+    1000000000.0
+   ],
+   "side": "down",
+   "pass": false
+  },
+  "harvest->price|short": {
+   "learn_rr": null,
+   "p": 1.0,
+   "learn_events_in_window": 0,
+   "learn_rows": 38,
+   "kept": false,
+   "scored_rows": 107,
+   "scored_rows_in_window": 77,
+   "events_in_window": 47,
+   "scored_rr": 1.0751366699156673,
+   "interval": [
+    0.9328436516264428,
+    1.3846153846153846
+   ],
+   "side": "down",
+   "pass": false
+  },
+  "harvest->death|short": {
+   "learn_rr": 0.3333333333333333,
+   "p": 0.6323676323676324,
+   "learn_events_in_window": 1,
+   "learn_rows": 35,
+   "kept": false,
+   "scored_rows": 40,
+   "scored_rows_in_window": 29,
+   "events_in_window": 0,
+   "scored_rr": null,
+   "interval": null,
+   "side": "down",
+   "pass": false
+  },
+  "price->eruption|short": {
+   "learn_rr": 0.6060102867549527,
+   "p": 0.24975024975024976,
+   "learn_events_in_window": 6,
+   "learn_rows": 1512,
+   "kept": false,
+   "scored_rows": 129,
+   "scored_rows_in_window": 18,
+   "events_in_window": 0,
+   "scored_rr": 0.0,
+   "interval": [
+    0.0,
+    0.0
+   ],
+   "side": "down",
+   "pass": false
+  },
+  "price->eruption|long": {
+   "learn_rr": 0.7747765105872919,
+   "p": 0.4875124875124875,
+   "learn_events_in_window": 14,
+   "learn_rows": 1476,
+   "kept": false,
+   "scored_rows": 75,
+   "scored_rows_in_window": 45,
+   "events_in_window": 3,
+   "scored_rr": Infinity,
+   "interval": [
+    1000000000.0,
+    1000000000.0
+   ],
+   "side": "down",
+   "pass": false
+  },
+  "price->cold|short": {
+   "learn_rr": 0.8902177114162908,
+   "p": 0.8611388611388612,
+   "learn_events_in_window": 16,
+   "learn_rows": 504,
+   "kept": false,
+   "scored_rows": 105,
+   "scored_rows_in_window": 51,
+   "events_in_window": 6,
+   "scored_rr": Infinity,
+   "interval": [
+    1000000000.0,
+    1000000000.0
+   ],
+   "side": "down",
+   "pass": false
+  },
+  "price->cold|long": {
+   "learn_rr": 1.0176732700482505,
+   "p": 0.9300699300699301,
+   "learn_events_in_window": 33,
+   "learn_rows": 492,
+   "kept": false,
+   "scored_rows": 65,
+   "scored_rows_in_window": 50,
+   "events_in_window": 3,
+   "scored_rr": 0.22439024390243903,
+   "interval": [
+    0.0,
+    1000000000.0
+   ],
+   "side": "up",
+   "pass": false
+  },
+  "price->war|short": {
+   "learn_rr": 1.371224135397295,
+   "p": 0.03296703296703297,
+   "learn_events_in_window": 26,
+   "learn_rows": 504,
+   "kept": false,
+   "scored_rows": 145,
+   "scored_rows_in_window": 70,
+   "events_in_window": 12,
+   "scored_rr": 1.3233350279613625,
+   "interval": [
+    0.45490192746846453,
+    11.130096153845878
+   ],
+   "side": "up",
+   "pass": false
+  },
+  "price->war|long": {
+   "learn_rr": 0.847750506586781,
+   "p": 0.07892107892107893,
+   "learn_events_in_window": 36,
+   "learn_rows": 492,
+   "kept": false,
+   "scored_rows": 85,
+   "scored_rows_in_window": 60,
+   "events_in_window": 13,
+   "scored_rr": 3.8109243697479,
+   "interval": [
+    3.4285714285714284,
+    1000000000.0
+   ],
+   "side": "down",
+   "pass": false
+  },
+  "price->drought|short": {
+   "learn_rr": 0.6496440783950908,
+   "p": 0.2837162837162837,
+   "learn_events_in_window": 12,
+   "learn_rows": 503,
+   "kept": false,
+   "scored_rows": 608,
+   "scored_rows_in_window": 187,
+   "events_in_window": 15,
+   "scored_rr": 1.4130700641543648,
+   "interval": [
+    0.7593658401655063,
+    2.992437456965301
+   ],
+   "side": "down",
+   "pass": false
+  },
+  "price->drought|long": {
+   "learn_rr": 1.187632793550328,
+   "p": 0.5364635364635365,
+   "learn_events_in_window": 40,
+   "learn_rows": 492,
+   "kept": false,
+   "scored_rows": 255,
+   "scored_rows_in_window": 106,
+   "events_in_window": 16,
+   "scored_rr": 2.4057556699066134,
+   "interval": [
+    0.0,
+    1000000000.0
+   ],
+   "side": "up",
+   "pass": false
+  },
+  "price->death|short": {
+   "learn_rr": 1.1378040498200008,
+   "p": 0.8241758241758241,
+   "learn_events_in_window": 8,
+   "learn_rows": 234,
+   "kept": false,
+   "scored_rows": 72,
+   "scored_rows_in_window": 24,
+   "events_in_window": 2,
+   "scored_rr": null,
+   "interval": null,
+   "side": "up",
+   "pass": false
+  },
+  "price->death|long": {
+   "learn_rr": 1.3507157835502586,
+   "p": 0.6913086913086913,
+   "learn_events_in_window": 16,
+   "learn_rows": 234,
+   "kept": false,
+   "scored_rows": 14,
+   "scored_rows_in_window": 10,
+   "events_in_window": 0,
+   "scored_rr": null,
+   "interval": null,
+   "side": "up",
+   "pass": false
+  },
+  "death->eruption|short": {
+   "learn_rr": 3.067746029055479,
+   "p": 0.17482517482517482,
+   "learn_events_in_window": 19,
+   "learn_rows": 813,
+   "kept": false,
+   "scored_rows": 168,
+   "scored_rows_in_window": 96,
+   "events_in_window": 6,
+   "scored_rr": 0.588235294117647,
+   "interval": [
+    0.0,
+    1000000000.0
+   ],
+   "side": "up",
+   "pass": false
+  },
+  "death->eruption|long": {
+   "learn_rr": 1.641155512076714,
+   "p": 0.6383616383616384,
+   "learn_events_in_window": 23,
+   "learn_rows": 753,
+   "kept": false,
+   "scored_rows": 99,
+   "scored_rows_in_window": 96,
+   "events_in_window": 3,
+   "scored_rr": Infinity,
+   "interval": [
+    1000000000.0,
+    1000000000.0
+   ],
+   "side": "up",
+   "pass": false
+  },
+  "death->cold|short": {
+   "learn_rr": 0.6674724384853766,
+   "p": 0.4075924075924076,
+   "learn_events_in_window": 16,
+   "learn_rows": 271,
+   "kept": false,
+   "scored_rows": 138,
+   "scored_rows_in_window": 79,
+   "events_in_window": 7,
+   "scored_rr": 0.710052966156488,
+   "interval": [
+    0.2876664251837029,
+    1.8882820331132686
+   ],
+   "side": "down",
+   "pass": false
+  },
+  "death->cold|long": {
+   "learn_rr": 1.3839734660703948,
+   "p": 0.36363636363636365,
+   "learn_events_in_window": 32,
+   "learn_rows": 251,
+   "kept": false,
+   "scored_rows": 108,
+   "scored_rows_in_window": 95,
+   "events_in_window": 8,
+   "scored_rr": Infinity,
+   "interval": [
+    1000000000.0,
+    1000000000.0
+   ],
+   "side": "up",
+   "pass": false
+  },
+  "death->war|short": {
+   "learn_rr": 0.7843842900718038,
+   "p": 0.22577422577422576,
+   "learn_events_in_window": 19,
+   "learn_rows": 265,
+   "kept": false,
+   "scored_rows": 224,
+   "scored_rows_in_window": 77,
+   "events_in_window": 18,
+   "scored_rr": 1.214404097018373,
+   "interval": [
+    0.6931429098643969,
+    1.9815269574033259
+   ],
+   "side": "down",
+   "pass": false
+  },
+  "death->war|long": {
+   "learn_rr": 0.8314785206777319,
+   "p": 0.3106893106893107,
+   "learn_events_in_window": 37,
+   "learn_rows": 245,
+   "kept": false,
+   "scored_rows": 143,
+   "scored_rows_in_window": 98,
+   "events_in_window": 22,
+   "scored_rr": 1.3142514845296385,
+   "interval": [
+    0.41297744790179847,
+    1000000000.0
+   ],
+   "side": "down",
+   "pass": false
+  },
+  "death->drought|short": {
+   "learn_rr": 1.395356818221272,
+   "p": 0.22277722277722278,
+   "learn_events_in_window": 17,
+   "learn_rows": 282,
+   "kept": false,
+   "scored_rows": 564,
+   "scored_rows_in_window": 81,
+   "events_in_window": 9,
+   "scored_rr": 0.6750006739191108,
+   "interval": [
+    0.0,
+    2.0197779245045284
+   ],
+   "side": "up",
+   "pass": false
+  },
+  "death->drought|long": {
+   "learn_rr": 0.4500948674005574,
+   "p": 0.04895104895104895,
+   "learn_events_in_window": 19,
+   "learn_rows": 246,
+   "kept": false,
+   "scored_rows": 231,
+   "scored_rows_in_window": 72,
+   "events_in_window": 5,
+   "scored_rr": 2.9941724941724943,
+   "interval": [
+    0.0,
+    1000000000.0
+   ],
+   "side": "down",
+   "pass": false
+  },
+  "death->harvest|short": {
+   "learn_rr": 1.5698324022346368,
+   "p": 0.35364635364635366,
+   "learn_events_in_window": 4,
+   "learn_rows": 40,
+   "kept": false,
+   "scored_rows": 51,
+   "scored_rows_in_window": 3,
+   "events_in_window": 1,
+   "scored_rr": Infinity,
+   "interval": [
+    1000000000.0,
+    1000000000.0
+   ],
+   "side": "up",
+   "pass": false
+  },
+  "death->price|short": {
+   "learn_rr": 0.5874247588657626,
+   "p": 0.5804195804195804,
+   "learn_events_in_window": 4,
+   "learn_rows": 238,
+   "kept": false,
+   "scored_rows": 82,
+   "scored_rows_in_window": 9,
+   "events_in_window": 1,
+   "scored_rr": 0.16033755274261605,
+   "interval": [
+    0.0,
+    1.0
+   ],
+   "side": "down",
+   "pass": false
+  },
+  "death->price|long": {
+   "learn_rr": 1.2228345558891722,
+   "p": 0.7872127872127872,
+   "learn_events_in_window": 11,
+   "learn_rows": 230,
+   "kept": false,
+   "scored_rows": 42,
+   "scored_rows_in_window": 8,
+   "events_in_window": 6,
+   "scored_rr": 1.090909090909091,
+   "interval": [
+    1.0303030303030303,
+    1000000000.0
+   ],
+   "side": "up",
+   "pass": false
+  },
+  "trade->eruption|short": {
+   "learn_rr": 0.10087719298245612,
+   "p": 0.22477522477522477,
+   "learn_events_in_window": 8,
+   "learn_rows": 141,
+   "kept": false,
+   "scored_rows": 75,
+   "scored_rows_in_window": 75,
+   "events_in_window": 6,
+   "scored_rr": null,
+   "interval": null,
+   "side": "down",
+   "pass": false
+  },
+  "trade->eruption|long": {
+   "learn_rr": null,
+   "p": 1.0,
+   "learn_events_in_window": 3,
+   "learn_rows": 63,
+   "kept": false,
+   "scored_rows": 36,
+   "scored_rows_in_window": 36,
+   "events_in_window": 0,
+   "scored_rr": null,
+   "interval": null,
+   "side": "down",
+   "pass": false
+  },
+  "trade->cold|short": {
+   "learn_rr": Infinity,
+   "p": 1.0,
+   "learn_events_in_window": 7,
+   "learn_rows": 71,
+   "kept": false,
+   "scored_rows": 25,
+   "scored_rows_in_window": 24,
+   "events_in_window": 1,
+   "scored_rr": null,
+   "interval": null,
+   "side": "up",
+   "pass": false
+  },
+  "trade->cold|long": {
+   "learn_rr": null,
+   "p": 1.0,
+   "learn_events_in_window": 4,
+   "learn_rows": 33,
+   "kept": false,
+   "scored_rows": 17,
+   "scored_rows_in_window": 17,
+   "events_in_window": 2,
+   "scored_rr": null,
+   "interval": null,
+   "side": "down",
+   "pass": false
+  },
+  "trade->war|short": {
+   "learn_rr": Infinity,
+   "p": 1.0,
+   "learn_events_in_window": 19,
+   "learn_rows": 66,
+   "kept": false,
+   "scored_rows": 36,
+   "scored_rows_in_window": 21,
+   "events_in_window": 1,
+   "scored_rr": 0.0,
+   "interval": [
+    0.0,
+    0.0
+   ],
+   "side": "up",
+   "pass": false
+  },
+  "trade->war|long": {
+   "learn_rr": null,
+   "p": 1.0,
+   "learn_events_in_window": 9,
+   "learn_rows": 33,
+   "kept": false,
+   "scored_rows": 14,
+   "scored_rows_in_window": 12,
+   "events_in_window": 0,
+   "scored_rr": null,
+   "interval": null,
+   "side": "down",
+   "pass": false
+  },
+  "trade->drought|short": {
+   "learn_rr": 0.8252487562189054,
+   "p": 0.6743256743256744,
+   "learn_events_in_window": 11,
+   "learn_rows": 102,
+   "kept": false,
+   "scored_rows": 148,
+   "scored_rows_in_window": 79,
+   "events_in_window": 15,
+   "scored_rr": 1.1214198844633627,
+   "interval": [
+    0.375,
+    1000000000.0
+   ],
+   "side": "down",
+   "pass": false
+  }
+ },
+ "beside_earthquakes": {
+  "eruption->earthquake|short": {
+   "learn_rr": 1.2791885387059527,
+   "p": 0.23376623376623376,
+   "learn_events_in_window": 54,
+   "learn_rows": 53790,
+   "kept": false,
+   "scored_rows": 19686,
+   "scored_rows_in_window": 2430,
+   "events_in_window": 57,
+   "scored_rr": 0.9780737822317255,
+   "interval": [
+    0.7594028115551164,
+    1.322748409997062
+   ],
+   "side": "up",
+   "pass": false
+  },
+  "eruption->earthquake|long": {
+   "learn_rr": 0.6896799477168677,
+   "p": 0.003996003996003996,
+   "learn_events_in_window": 86,
+   "learn_rows": 53790,
+   "kept": true,
+   "scored_rows": 19803,
+   "scored_rows_in_window": 6039,
+   "events_in_window": 130,
+   "scored_rr": 0.8955322082615415,
+   "interval": [
+    0.7159670625911941,
+    1.2786912456373443
+   ],
+   "side": "down",
+   "pass": false
+  },
+  "cold->earthquake|short": {
+   "learn_rr": 1.0522751094530578,
+   "p": 0.7692307692307693,
+   "learn_events_in_window": 110,
+   "learn_rows": 48249,
+   "kept": false,
+   "scored_rows": 21436,
+   "scored_rows_in_window": 7078,
+   "events_in_window": 160,
+   "scored_rr": 1.034383860788598,
+   "interval": [
+    0.8508904293991604,
+    1.3159860854931775
+   ],
+   "side": "up",
+   "pass": false
+  },
+  "cold->earthquake|long": {
+   "learn_rr": 1.087206968077984,
+   "p": 0.5564435564435565,
+   "learn_events_in_window": 184,
+   "learn_rows": 48033,
+   "kept": false,
+   "scored_rows": 21477,
+   "scored_rows_in_window": 11875,
+   "events_in_window": 310,
+   "scored_rr": 1.2030997540680202,
+   "interval": [
+    0.9662505532985564,
+    1.5947002031355397
+   ],
+   "side": "up",
+   "pass": false
+  },
+  "war->earthquake|short": {
+   "learn_rr": 0.9464109306904466,
+   "p": 0.7522477522477522,
+   "learn_events_in_window": 130,
+   "learn_rows": 24542,
+   "kept": false,
+   "scored_rows": 10824,
+   "scored_rows_in_window": 4654,
+   "events_in_window": 262,
+   "scored_rr": 0.9434022178612573,
+   "interval": [
+    0.8192728729401418,
+    1.0851559202798462
+   ],
+   "side": "down",
+   "pass": false
+  },
+  "war->earthquake|long": {
+   "learn_rr": 1.3267841272001464,
+   "p": 0.11288711288711288,
+   "learn_events_in_window": 218,
+   "learn_rows": 24310,
+   "kept": false,
+   "scored_rows": 10886,
+   "scored_rows_in_window": 7370,
+   "events_in_window": 445,
+   "scored_rr": 1.1247687445296795,
+   "interval": [
+    0.9253960135900906,
+    1.5266319287588122
+   ],
+   "side": "up",
+   "pass": false
+  },
+  "drought->earthquake|short": {
+   "learn_rr": 1.060216092572655,
+   "p": 0.7142857142857143,
+   "learn_events_in_window": 59,
+   "learn_rows": 52023,
+   "kept": false,
+   "scored_rows": 24420,
+   "scored_rows_in_window": 5306,
+   "events_in_window": 164,
+   "scored_rr": 0.9319705267180388,
+   "interval": [
+    0.8103828947163535,
+    1.0735463472111981
+   ],
+   "side": "up",
+   "pass": false
+  },
+  "drought->earthquake|long": {
+   "learn_rr": 0.9661649359121464,
+   "p": 0.8411588411588412,
+   "learn_events_in_window": 111,
+   "learn_rows": 51913,
+   "kept": false,
+   "scored_rows": 24510,
+   "scored_rows_in_window": 10290,
+   "events_in_window": 337,
+   "scored_rr": 0.880466558906129,
+   "interval": [
+    0.7688224902019183,
+    1.0298328288199863
+   ],
+   "side": "down",
+   "pass": false
+  },
+  "price->earthquake|short": {
+   "learn_rr": null,
+   "p": 1.0,
+   "learn_events_in_window": 0,
+   "learn_rows": 503,
+   "kept": false,
+   "scored_rows": 608,
+   "scored_rows_in_window": 187,
+   "events_in_window": 22,
+   "scored_rr": 1.2294497631525638,
+   "interval": [
+    0.2942470135452592,
+    6.422916666666661
+   ],
+   "side": "down",
+   "pass": false
+  },
+  "price->earthquake|long": {
+   "learn_rr": null,
+   "p": 1.0,
+   "learn_events_in_window": 0,
+   "learn_rows": 492,
+   "kept": false,
+   "scored_rows": 255,
+   "scored_rows_in_window": 106,
+   "events_in_window": 7,
+   "scored_rr": 1.164705882352941,
+   "interval": [
+    0.0,
+    5.142857142857143
+   ],
+   "side": "down",
+   "pass": false
+  },
+  "death->earthquake|short": {
+   "learn_rr": null,
+   "p": 1.0,
+   "learn_events_in_window": 0,
+   "learn_rows": 282,
+   "kept": false,
+   "scored_rows": 564,
+   "scored_rows_in_window": 81,
+   "events_in_window": 1,
+   "scored_rr": 2.4,
+   "interval": [
+    0.0,
+    4.5600000000000005
+   ],
+   "side": "down",
+   "pass": false
+  },
+  "death->earthquake|long": {
+   "learn_rr": null,
+   "p": 1.0,
+   "learn_events_in_window": 0,
+   "learn_rows": 246,
+   "kept": false,
+   "scored_rows": 231,
+   "scored_rows_in_window": 72,
+   "events_in_window": 0,
+   "scored_rr": null,
+   "interval": null,
+   "side": "down",
+   "pass": false
+  }
+ }
+}
