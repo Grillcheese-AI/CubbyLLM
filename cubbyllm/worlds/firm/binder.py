@@ -40,7 +40,15 @@ FITTED = ("the row whose key is the mention, over rows that mention it", "never 
           "one key, several rows: the row whose other cells the question names (r2-045, r3-061)",
           "a name inside a longer name named is no mention (r2-002)",
           "the codes inside a name, and the name without them, are aliases (r2-015, r2-020)",
-          "a year under a header that is not money is a date (r2-003)")
+          "a year under a header that is not money is a date (r2-003)",
+          "one key's rows in different files are one thing in several tables (r2-013, r3-064)")
+
+
+def _own_names(r: dict) -> set[str]:
+    """The names of the thing itself (its key and the aliases of its key cell), which every row of it shares."""
+    first = r["cells"][0]["value"] if r["cells"] else r["key"]
+    from .typed import _aliases
+    return _aliases(first) | {W.fold(r["key"])}
 
 
 def _by_alias(typed, f: str) -> list[dict]:
@@ -77,15 +85,17 @@ def bind(typed, question: str) -> dict:
         return bind_fact(typed, question, f, want, content)
     if len({W.fold(r["key"]) for r in rows}) > 1:
         return {"bound": False, "why": "two_things"}
-    if len(rows) > 1:                                    # one key, several rows (a person's trainings, r2-045): the
-        k = W.fold(rows[0]["key"])                       # thing is the row whose other cells the question also names
-        named_rows = [r for r in rows if any(_named(f, a) for a in r["aliases"] - {k})]
-        if len(named_rows) == 1:
-            rows = named_rows
-        elif len({r["file"] for r in rows}) == len(rows) and not named_rows:
-            pass                                         # one row a file: the same thing in each (a disagreement)
-        else:
-            return {"bound": False, "why": "two_rows_of_one_key"}
+    if len(rows) > 1:                                    # one key, several rows of one file (a person's trainings,
+        k = W.fold(rows[0]["key"])                       # r2-045): the row whose other cells the question also names;
+        keep = []                                        # rows in different files are one thing in several tables
+        for file in dict.fromkeys(r["file"] for r in rows):
+            mine = [r for r in rows if r["file"] == file]
+            if len(mine) > 1:
+                mine = [r for r in mine if any(_named(f, a) for a in r["aliases"] - {k} - _own_names(r))]
+                if len(mine) != 1:
+                    return {"bound": False, "why": "two_rows_of_one_key"}
+            keep += mine
+        rows = keep
     named = {w for r in rows for a in ({W.fold(r["key"])} | r["aliases"]) if _named(f, a) for w in W.bag(a)}
     named |= {w for r in rows for w in W.bag(r["key"])}  # the thing's own name ("level" in "the level L-1")
     named |= {w for r in rows for w in W.bag(r["cells"][0]["header"] if r["cells"] else "")}   # the thing's own table:
