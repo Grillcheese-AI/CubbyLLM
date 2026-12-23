@@ -771,3 +771,12 @@ today's outputs bit for bit), development material only.
   points under the filterbank clean and 8.3 at 10 dB: the rest is lost before the readout.
 - **Next:** stage B (the STG's grid) on the pick. Because the readout matters, stage B's report gives the STG pooled
   beside the STG as read (pooled by home channel for the sustained half), the pick still made on the STG as read.
+- **Stage B's grid, amended before any of it runs** (Code B, 2026-12-23). The depression points were written for A1 at
+  92 Hz; at the pick A1 runs near 20 Hz (2% a ms), where (0.09, 90 ms) leaves a resource of 0.86, barely depressing.
+  - The depression points become (0.3, 400 ms) today (resource 0.29 at 20 Hz), (0.2, 125 ms) (0.67) and
+    (0.3, 125 ms) (0.57). Still 2 × 2 × 3 = 12 points; nothing else changes.
+  - ON/OFF pairs: each OFF neuron carries its ON partner's weights negated (a dip below the surround drives it).
+  - **A preflight, reported, not a pick criterion:** the spiking health on ten tuning utterances at each point (the
+    sustained half's rate and share over 150 Hz; the onset half's P10 to P90 spread).
+  - A1's spikes at the pick are computed once an utterance and kept, so each point runs only the STG layer. Each point's
+    STG offsets are set so 2% of each population fires a ms over twenty tuning utterances' clean speech.
