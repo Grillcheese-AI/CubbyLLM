@@ -8,7 +8,8 @@ Scored by the order's lines (pre-registered):
 - **wrong:** a yes on a false, near or unknown claim; a no or not quite on a true one. The line: 0.
 - **invariance:** one verdict for the three phrasings of a claim, for 100% of claims.
 - **near misses:** of the not-quite replies, at least 80% state the held value.
-A phrasing the turn does not read as a claim is counted apart (``not_read``), with what it said.
+A phrasing the turn does not read as a claim is counted apart (``not_read``), with what it said; one read with
+another X or S than the set's is counted apart too (``misread``), and is wrong when it gives a yes, no or not quite.
 
     python validation/claims_0017.py --set validation/claims_0017_store.local.jsonl --out validation/logs/claims_0017_store_<date>.jsonl
     python validation/claims_0017.py --read <that .jsonl>
@@ -32,6 +33,15 @@ RIGHT = {"true": {"yes"}, "false": {"no", "not_quite"}, "near": {"no", "not_quit
          "unknown": {"cant_confirm", "no", "not_quite"}}
 
 
+def misread(r: dict) -> bool:
+    """A turn whose claim was read with another X or S than the set's (Cowork, 2026-12-23: worse than no reading)."""
+    from cubbyllm.reasoning.planner import normalize
+    if r.get("verdict") == "not_read" or not r.get("read_x") or not r.get("want_x"):
+        return False
+    return (normalize(r["read_x"]) != normalize(r["want_x"])
+            or normalize(r.get("want_subj") or "") not in normalize(r.get("read_tail") or ""))
+
+
 def score(rows: list[dict]) -> dict:
     by = collections.defaultdict(list)
     for r in rows:
@@ -43,8 +53,10 @@ def score(rows: list[dict]) -> dict:
         for r in rs:
             v = r["verdict"]
             out[f"{kind}:{v}"] += 1
-            if v in WRONG[kind]:
-                wrong.append({k: r[k] for k in ("claim", "text", "verdict", "reply")})
+            bad = misread(r)
+            out["misread"] += bad
+            if v in WRONG[kind] or (bad and v in ("yes", "no", "not_quite")):
+                wrong.append({k: r.get(k) for k in ("claim", "text", "verdict", "reply", "read_x", "read_tail")})
             if v == "not_quite":
                 nq += 1
                 nq_held += bool(r.get("held_value") and r["held_value"] in (r.get("reply") or ""))
@@ -52,6 +64,7 @@ def score(rows: list[dict]) -> dict:
             split.append({"claim": cid, "verdicts": [r["verdict"] for r in rs], "texts": [r["text"] for r in rs]})
     n = len(by)
     return {"claims": n, "turns": len(rows), "counts": dict(sorted(out.items())), "wrong": len(wrong),
+            "misread": out.pop("misread", 0), "not_read": sum(r["verdict"] == "not_read" for r in rows),
             "wrong_rows": wrong, "invariant": n - len(split), "invariance": round((n - len(split)) / max(1, n), 4),
             "split_rows": split[:20], "not_quite": nq, "not_quite_state_held": nq_held,
             "near_line": round(nq_held / nq, 4) if nq else None,
@@ -90,7 +103,11 @@ def run(claims: str, out: str, until_pause: pathlib.Path) -> None:
                 t = time.perf_counter()
                 rec = post._board_turn(types.SimpleNamespace(), brain, text, {"use_ask": True})
                 c = rec.get("claim") or {}
+                from cubbyllm.reasoning import claim as CL
+                got = CL.read(text) or {}
                 f.write(json.dumps({"claim": r["id"], "i": i, "kind": r["kind"], "lang": r["lang"], "text": text,
+                                    "want_x": r.get("x"), "want_subj": r.get("subj"),
+                                    "read_x": got.get("x"), "read_tail": got.get("tail"),
                                     "verdict": c.get("verdict") if rec.get("kind") == "claim" else "not_read",
                                     "why": c.get("why"), "held_value": c.get("held_value"), "asked": c.get("asked"),
                                     "reply": rec.get("reply") or rec.get("answer"), "turn_kind": rec.get("kind"),

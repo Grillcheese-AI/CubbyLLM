@@ -17,3 +17,11 @@ def test_the_score_counts_wrong_split_and_the_near_line():
     got = score(rows)
     assert (got["wrong"], got["invariance"], got["near_line"], got["right"]) == (3, 0.75, 1.0, 8)
     assert got["gate"] == {"wrong_0": False, "invariance_100": False, "near_80": True}
+
+
+def test_a_misread_turn_is_counted_and_wrong_when_it_speaks():
+    ok = dict(_r("e", "false", "cant_confirm"), want_x="Linz", want_subj="Mozart", read_x="Linz",
+              read_tail="place of birth of Mozart")
+    bad = dict(_r("f", "false", "no"), want_x="Linz", want_subj="Mozart", read_x="Mozart", read_tail="place of birth of Linz")
+    got = score([ok, bad])
+    assert (got["misread"], got["wrong"]) == (1, 1)
