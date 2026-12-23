@@ -65,8 +65,9 @@ respect a specific law on earth as an example (gravity)".
 ## Report
 <!-- Claude Code fills this in, then sets status: review -->
 **Step 2, part 1: the misses sorted by cause (Code C, 2026-12-23; Cowork, 15:17; `validation/logs/0145_step2_diagnosis_2026-12-23.json`, from `validation/diag_0145_step2.py`).**
-- **The read stands as killed;** this order is back to in progress. Cowork's note (15:17): the set did not mark
-  whether each make request states every value its law needs, and "can't check" was scored as a refusal.
+- **The read stands as killed;** this order is back to in progress. The misses are the reader's, not the set's:
+  the requests state their values (1 of 84 lacks one), and the reader doesn't take them (Cowork, 15:24, in place
+  of 15:17's reading). The fresh set still marks each make request complete or incomplete.
 - **How the causes were found:** the spent set was opened as a development set. Each miss (43 breaking builds not
   caught, 41 holding builds refused) got its causes by hand, from the request, from MoWM's `quantities.read` of
   it, and from each law's verdict. A miss can have more than one cause.
@@ -94,7 +95,11 @@ respect a specific law on earth as an example (gravity)".
   - an outside source (the wall, a river), a closed loop, a flow within a rating;
   - materials applied where a part gives its own rating (a rope rated 22 kN);
   - units that don't know what a load, a battery or a fuse is measured in.
-- **What this means for step 2's scope:**
+- **Number reading, done** (MoWM `b36e5d7`): both comma conventions, by the digits' grouping and the request's
+  language; one wider unit table (SI and the common ones: km/s, L/min, light-year, day to year, V, A, Ah, ksi, psi,
+  bar, lbf, kip, Wh to GWh, hp); "lumière" alone no longer marks a massless beam. Tested on new examples
+  (`tests/test_law_numbers.py`); MoWM's suite: 807 passed.
+- **What this means for step 2's scope** (Cowork, 15:24: widened, yes):
   - Cowork's three fixes (both comma conventions, the request kind, asking by name) reach "number", "not make" and
     "unstated". Those are 18 and 18 of the misses' causes, but alone they clear only 5 and 2 misses.
   - The bulk is role reading (44) and law gaps (29). Without them, a fresh set cannot reach the lines.
