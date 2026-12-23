@@ -1,5 +1,5 @@
 # 0134 — Anticipation: the router sees an event that may cascade, and Cubby gets ready before it does
-status: review (Code C, 2026-12-23: 1m accepted (Cowork, 17:16); step 1n registered: drought -> B2 on 1m's scored records, count first, read once)
+status: review (Code C, 2026-12-23: 1m accepted; 1n read once: drought -> food prices fails (-0.020 [-0.061, 0.019], 15 shocks), closed for this data; where link-learning goes next is Nick's)
 written: 2026-12-11 by Cowork · hypothesis: H-P9 (new) · follows: 0024 (the news archive), 0025 (world watch), 0026 (forecasts and the tree), 0093 (the web, told as reported), 0130 (the stress axes and the danger map), MoWM (one world per era, topic or domain)
 
 ## Why
@@ -1066,6 +1066,20 @@ The count never changes whether a link acts: the record decides that.
 
 ## Report
 <!-- the taker fills this in, one block a step, then sets status: review -->
+**Step 1n read once: drought → food prices fails, and the question is closed for this data (Code C, 2026-12-23;
+registered at `a71fa30`, run there from a clean worktree; `validation/logs/history_1n_count_2026-12-23.json`,
+`validation/logs/history_1n_read_2026-12-23.json`).**
+
+- **The count:** 57 scored droughts; 15 give a B2 effect, in 12 countries. That is exactly the line (fewer than 15
+  is not powered), so the read went ahead.
+- **The read:** **−0.020** log points over months m+1 to m+6; 15 shocks; p 0.42; interval **[−0.061, +0.019]**.
+  - The wrong place: +0.008 [−0.046, +0.089], 14 shocks.
+  - By band (people affected): 10^5-10^6 −0.020; 10^6-10^7 −0.021.
+- **Verdict: fails.** The interval holds 0 and lies wholly below the learned +0.066.
+  - On records unread for it, the lead's sign turns. 1m's learning half (+0.066, p 0.046) was the selected best
+    of ten; on new records there is nothing.
+  - This was the lead's fourth look: 1k, 1l, 1m learning, 1n. It closes drought → prices for this data.
+
 **Step 1n, registered before it runs: drought → food prices (B2) on 1m's scored records (Code C, 2026-12-23;
 Cowork, 17:16; `validation/exp_history_0134_1n.py`).**
 

@@ -1,0 +1,38 @@
+{
+ "order": "0134",
+ "step": "1n",
+ "pair": "drought -> B2",
+ "date": "2026-12-23",
+ "count": {
+  "candidates": 57,
+  "with_effect": 15,
+  "countries": 12,
+  "powered": true
+ },
+ "looks": "1k (reversed, not powered), 1l (p 0.058), 1m learning (p 0.046); this is the fourth",
+ "read": {
+  "effect": -0.020446476849003924,
+  "n": 15,
+  "countries": 12,
+  "p": 0.42285771422857715,
+  "interval": [
+   -0.06116473367275404,
+   0.01893212515324464
+  ],
+  "wrong_place": {
+   "n": 14,
+   "none": 0,
+   "effect": 0.00780001276608463,
+   "interval": [
+    -0.04552524881550028,
+    0.08877525710372663
+   ]
+  },
+  "by_band": {
+   "1e5-1e6": -0.019621448573437186,
+   "1e6-1e7": -0.020996495699381758
+  },
+  "learned": 0.06565391271462463,
+  "verdict": "fails"
+ }
+}
