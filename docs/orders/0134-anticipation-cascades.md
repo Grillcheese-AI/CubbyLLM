@@ -1066,6 +1066,42 @@ The count never changes whether a link acts: the record decides that.
 
 ## Report
 <!-- the taker fills this in, one block a step, then sets status: review -->
+**Step 1m: the manifest (Code C, 2026-12-23; `validation/logs/history_1m_manifest_2026-12-23.json`, committed before the read; it reads no effect).**
+- **Code:**
+  - `validation/history_1m_shocks.py`: the shocks, floors, bands, crosswalk, held-out rule and clean baseline;
+  - `validation/history_1m_series.py`: B1, B2 and the common movement taken out (addition 1);
+  - `validation/history_1m_epochs.py`: the effects, permutation, blocks and wrong place;
+  - `validation/exp_history_0134_1m.py`: the run;
+  - `validation/xlsx_rows.py`: EM-DAT's xlsx read with the standard library, since nothing was installed;
+  - tests in `tests/cascades/test_history_1m.py` (8), on planted data.
+- **Shocks above their floors:** floods 1,824; earthquakes 1,432; storms 951; eruptions 684; droughts 232.
+  - The counts left out by reason are in the manifest.
+  - Unmatched names (never guessed): the Pacific Ocean (7), "USA TERRITORY" (3), Guinea-Bissau, the State of
+    Palestine, and Wallis and Futuna. GDELT's country list has no Guinea-Bissau, and Palestine is split there into
+    the West Bank and Gaza. So 91,370 and 27,236 WFP rows stay out.
+- **Countries:** 241 for B1, 84 with B2 values; 52 held out.
+- **B2:**
+  - 2,410,753 retail rows flagged "actual" (1991-2023);
+  - 34,604 series with 24 months or more;
+  - 257 country-months left out for prices that doubled within a year.
+- **One rule made precise:** the clean baseline is symmetric. No other shock may fall in m0-6 to m0, the shock's
+  own month included, so two shocks in one country's month are both skipped. The negative control looks back 9
+  months.
+- **Wrong-place pairs** are drawn at the read by the fixed rule, since the rule reads B1's level in the 12 months
+  before each shock.
+- **Power, before the read** (candidates → clean):
+
+  | | earthquake | eruption | storm | flood | drought |
+  |---|---|---|---|---|---|
+  | B1, learning (2015-09 to 2019-11) | 78 → 18 | 30 → 6 | 125 → 18 | 246 → 72 | 28 → 18 |
+  | B1, scored | 50 → 19 | 14 → 6 | 140 → 51 | 293 → 124 | 37 → 23 |
+  | B2, learning (1991-07 to 2019-06) | 337 → 132 | 145 → 47 | 628 → 125 | 1,148 → 331 | 153 → 93 |
+  | B2, scored | 57 → 28 | 24 → 14 | 202 → 72 | 439 → 212 | 56 → 35 |
+
+  B2's counts are before the "has a price" filter, so fewer will have values. B1 holds tens of clean shocks, not
+  thousands: GDELT starts in 2015, and the clean rule drops most shocks in the countries hit most often. The read
+  waits on Cowork's word on this.
+
 **1i's worlds: MoWM routes, the exact lookup answers (Code C, 2026-12-23; Cowork, 15:17; `validation/logs/year_worlds_mowm_2026-12-23.json`, rerun).**
 - **The new path:** `year_worlds_say.routed(worlds, text, route)`.
   - It reads the place and the year from the question itself.

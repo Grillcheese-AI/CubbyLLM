@@ -1,0 +1,233 @@
+{
+ "order": "0134",
+ "step": "1m",
+ "date": "2026-12-23",
+ "reads": "no window mean, no effect",
+ "shocks": {
+  "flood": 1824,
+  "drought": 232,
+  "storm": 951,
+  "earthquake": 1432,
+  "eruption": 688
+ },
+ "left_out": {
+  "storm: below the floor": 2004,
+  "flood: below the floor": 2496,
+  "storm: country not matched": 1,
+  "drought: below the floor": 158,
+  "drought: no start month": 39,
+  "drought: country not matched": 1,
+  "earthquake: below the floor": 5257,
+  "earthquake: no start month": 7,
+  "earthquake: country not matched": 4,
+  "eruption: no start month": 93,
+  "eruption: below the floor": 96,
+  "eruption: country not matched": 7
+ },
+ "unmatched_names": {
+  "Pacific Ocean": 7,
+  "USA TERRITORY": 3,
+  "State of Palestine": 1,
+  "Guinea-Bissau": 1,
+  "WALLIS AND FUTUNA (FRENCH TERRITORY)": 1
+ },
+ "held_out_countries": [
+  "AGO",
+  "ARE",
+  "ARG",
+  "ARM",
+  "BGD",
+  "BHS",
+  "BOL",
+  "CAF",
+  "CIV",
+  "COK",
+  "DMA",
+  "DZA",
+  "FIPS:FO",
+  "FIPS:PC",
+  "FIPS:PG",
+  "FIPS:SV",
+  "GBR",
+  "GHA",
+  "GUY",
+  "HUN",
+  "IRQ",
+  "ISL",
+  "JOR",
+  "KHM",
+  "KOR",
+  "KWT",
+  "LBR",
+  "MAC",
+  "MHL",
+  "MNE",
+  "MRT",
+  "MSR",
+  "NCL",
+  "NGA",
+  "NLD",
+  "PRI",
+  "PRY",
+  "QAT",
+  "RUS",
+  "SAU",
+  "SLV",
+  "SSD",
+  "TCD",
+  "TJK",
+  "TON",
+  "TUN",
+  "VEN",
+  "VGB",
+  "VIR",
+  "WSM",
+  "ZAF",
+  "ZWE"
+ ],
+ "countries": 241,
+ "outcomes": {
+  "B1": {
+   "months": [
+    "2015-03",
+    "2023-12"
+   ],
+   "events": 481914382,
+   "first": "2015-03",
+   "last": "2023-12",
+   "countries_with_values": 241,
+   "shocks": {
+    "earthquake, learning": {
+     "candidates": 78,
+     "clean": 18
+    },
+    "eruption, learning": {
+     "candidates": 30,
+     "clean": 6
+    },
+    "storm, learning": {
+     "candidates": 125,
+     "clean": 18
+    },
+    "flood, learning": {
+     "candidates": 246,
+     "clean": 72
+    },
+    "drought, learning": {
+     "candidates": 28,
+     "clean": 18
+    },
+    "earthquake, scored": {
+     "candidates": 50,
+     "clean": 19
+    },
+    "eruption, scored": {
+     "candidates": 14,
+     "clean": 6
+    },
+    "storm, scored": {
+     "candidates": 140,
+     "clean": 51
+    },
+    "flood, scored": {
+     "candidates": 293,
+     "clean": 124
+    },
+    "drought, scored": {
+     "candidates": 37,
+     "clean": 23
+    }
+   }
+  },
+  "B2": {
+   "rows_read": 2505441,
+   "rows_unmapped": 88883,
+   "series": 58241,
+   "series_24m": 35621,
+   "country_months": 14169,
+   "high_inflation_left_out": 257,
+   "files": [
+    "wfp_food_prices_global_1990.csv",
+    "wfp_food_prices_global_1991.csv",
+    "wfp_food_prices_global_1992.csv",
+    "wfp_food_prices_global_1993.csv",
+    "wfp_food_prices_global_1994.csv",
+    "wfp_food_prices_global_1995.csv",
+    "wfp_food_prices_global_1996.csv",
+    "wfp_food_prices_global_1997.csv",
+    "wfp_food_prices_global_1998.csv",
+    "wfp_food_prices_global_1999.csv",
+    "wfp_food_prices_global_2000.csv",
+    "wfp_food_prices_global_2001.csv",
+    "wfp_food_prices_global_2002.csv",
+    "wfp_food_prices_global_2003.csv",
+    "wfp_food_prices_global_2004.csv",
+    "wfp_food_prices_global_2005.csv",
+    "wfp_food_prices_global_2006.csv",
+    "wfp_food_prices_global_2007.csv",
+    "wfp_food_prices_global_2008.csv",
+    "wfp_food_prices_global_2009.csv",
+    "wfp_food_prices_global_2010.csv",
+    "wfp_food_prices_global_2011.csv",
+    "wfp_food_prices_global_2012.csv",
+    "wfp_food_prices_global_2013.csv",
+    "wfp_food_prices_global_2014.csv",
+    "wfp_food_prices_global_2015.csv",
+    "wfp_food_prices_global_2016.csv",
+    "wfp_food_prices_global_2017.csv",
+    "wfp_food_prices_global_2018.csv",
+    "wfp_food_prices_global_2019.csv",
+    "wfp_food_prices_global_2020.csv",
+    "wfp_food_prices_global_2021.csv",
+    "wfp_food_prices_global_2022.csv",
+    "wfp_food_prices_global_2023.csv"
+   ],
+   "first": "1991-01",
+   "last": "2023-12",
+   "countries_with_values": 84,
+   "shocks": {
+    "earthquake, learning": {
+     "candidates": 337,
+     "clean": 132
+    },
+    "eruption, learning": {
+     "candidates": 145,
+     "clean": 47
+    },
+    "storm, learning": {
+     "candidates": 628,
+     "clean": 125
+    },
+    "flood, learning": {
+     "candidates": 1148,
+     "clean": 331
+    },
+    "drought, learning": {
+     "candidates": 153,
+     "clean": 93
+    },
+    "earthquake, scored": {
+     "candidates": 57,
+     "clean": 28
+    },
+    "eruption, scored": {
+     "candidates": 24,
+     "clean": 14
+    },
+    "storm, scored": {
+     "candidates": 202,
+     "clean": 72
+    },
+    "flood, scored": {
+     "candidates": 439,
+     "clean": 212
+    },
+    "drought, scored": {
+     "candidates": 56,
+     "clean": 35
+    }
+   }
+  }
+ },
+ "wrong_place": "drawn at the read by the fixed rule (it reads B1's level in the 12 months before)"
+}
