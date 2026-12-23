@@ -53,3 +53,23 @@ def asks_for(header: str) -> set[str]:
         return set()
     words = W.bag(header or "")
     return set().union(*(asks for _n, heads, asks in table() if heads & words))
+
+
+@functools.lru_cache(maxsize=1)
+def _raw() -> tuple[tuple[frozenset[str], frozenset[str]], ...]:
+    """(header stems, ask words as written) per concept, for the lexicon to widen (``lexicon_mount``)."""
+    out = []
+    text = pathlib.Path(__file__).with_name("column_concepts.txt").read_text(encoding="utf-8")
+    for line in text.splitlines():
+        if line.strip() and not line.startswith("#"):
+            heads, asks = line.split(":", 1)[1].split("|", 1)
+            out.append((frozenset(W.stem(w) for w in heads.split()), frozenset(asks.split())))
+    return tuple(out)
+
+
+def ask_words(header: str) -> set[str]:
+    """The ask-words of a header's concepts, as written; empty when the flag is off."""
+    if not on():
+        return set()
+    words = W.bag(header or "")
+    return set().union(*(asks for heads, asks in _raw() if heads & words))

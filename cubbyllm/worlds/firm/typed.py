@@ -19,7 +19,7 @@ import os
 import posixpath
 import re
 
-from . import concepts
+from . import concepts, lexicon_mount
 from . import words as W
 
 __wiring__ = "STANDALONE"
@@ -93,7 +93,17 @@ class TypedFirm:
     def __init__(self, idx) -> None:
         people, orgs = _people_orgs(idx)
         seen: dict[str, set[str]] = {}
-        asks = (lambda h: seen.setdefault(h or "", concepts.asks_for(h or "")))   # a header's concept ask-words
+        self.widened = {"headers": 0, "words": 0}        # the lexicon's additions, counted apart (lexicon_mount)
+
+        def asks(h: str | None) -> set[str]:             # a header's concept ask-words, and the lexicon's widening
+            h = h or ""
+            if h not in seen:
+                more = lexicon_mount.widen(h, concepts.ask_words(h))
+                if more:
+                    self.widened["headers"] += 1
+                    self.widened["words"] += len(more)
+                seen[h] = concepts.asks_for(h) | more
+            return seen[h]
         self.rows: list[dict] = []
         self.facts: list[dict] = []
         sql = ("SELECT f.path, c.sheet, c.row, c.ref, c.header, c.value FROM cells c JOIN files f ON f.id = c.file "

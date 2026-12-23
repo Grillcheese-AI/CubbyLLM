@@ -71,7 +71,8 @@ def main(argv=None) -> int:
     vm = (lambda source, fn: session.run(source, fn=fn))
     log = {"order": "0139 step 3", "questions": a.questions, "then": a.then, "n": len(qs), "proposer": binder.PROPOSER,
            "fitted_rules": list(binder.FITTED), "n_fitted": len(binder.FITTED),
-           "concepts": __import__("os").environ.get("CB_FIRM_CONCEPTS") == "1", "firm": E.FIRM.name, "runs": {}}
+           "concepts": __import__("os").environ.get("CB_FIRM_CONCEPTS") == "1",
+           "lexicon": __import__("os").environ.get("CB_FIRM_LEXICON") == "1", "firm": E.FIRM.name, "runs": {}}
     work = pathlib.Path(tempfile.mkdtemp(prefix="typed0139_"))
     store, root = work / "world" / "firm.sqlite", work / "Firm"
     with E.NoNet() as net:
@@ -82,6 +83,7 @@ def main(argv=None) -> int:
             nightly.run(root, store, lambda *_: None)
             idx = FirmIndex(store)
             typed = TypedFirm(idx)
+            log.setdefault("widened", {})[run] = dict(typed.widened)     # the lexicon's additions, counted apart
             recs, tally, why = {}, collections.Counter(), collections.Counter()
             for q in qs:
                 b = binder.bind(typed, q["q"])
