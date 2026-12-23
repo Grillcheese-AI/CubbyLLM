@@ -850,6 +850,21 @@ grid). Off by default (a sheet field at 0: today's A1, bit for bit).
   off; the decoding as before.
 - **Next:** the check half (73 speakers) read once at these settings, clean and at 10 dB, and the gate read there.
 
+**The check half, read once at the frozen settings: the gate missed** (Code B, 2026-12-23;
+[`hearing_0131_check_2026-12-23.json`](../../validation/logs/hearing_0131_check_2026-12-23.json); 73 speakers, nothing
+set on them).
+
+| check half | filterbank | STG | A1 pooled |
+|---|---|---|---|
+| clean | **77.4%** | 68.1% | 72.4% |
+| 10 dB | **69.8%** | 56.3% | 61.2% |
+
+- The STG is 9.3 points under the filterbank clean and 13.5 at 10 dB: the gate is missed on both counts.
+- The check half reads like the tuning half (68.7% and 54.7% there), so the picks did not fit the tuning speakers.
+- Against the first development read (64.1% and 50.5% on all 147 speakers), stages A to C gain about 4 points clean
+  and 6 at 10 dB. A1 pooled stays above the STG: the STG still loses part of what A1 carries.
+- Nick's five fresh takes are not recorded or read while the gate is missed: section 5's rule (rework first).
+
 **16. The nerve check, written before it runs** (Nick's yes, 2026-12-23: "I accept the proposal"; development only).
 - **Why:** after stages A to C the STG still trails the filterbank by about 9 points clean and 13.5 at 10 dB, and
   nasals by about 18 whatever A1 and the STG do. So the loss is before A1.
