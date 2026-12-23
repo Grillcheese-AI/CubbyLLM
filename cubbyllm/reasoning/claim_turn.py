@@ -28,6 +28,7 @@ import pathlib
 import re
 
 from . import claim, premise
+from .claim_store import _subject_items, store_ids, store_within  # noqa: F401  (re-exported)
 from .planner import normalize
 
 __wiring__ = "WIRED"
@@ -112,21 +113,6 @@ def hop_values(rec: dict) -> list | None:
     return [g.get("value") if isinstance(g, dict) else g for g in got]
 
 
-def store_ids(worlds):
-    """``text -> {item ids}`` from a mounted Wikidata store world (its ``name`` lookup: English, French and ``mul``
-    labels and aliases, exact or case-folded), or None when no world is one: then X matches only by its words, and
-    there is no "no" (Cowork, 2026-12-23: never a "no" from words alone)."""
-    flat = []
-    for w in worlds:                                     # a Stores world holds the store among its ``others``
-        flat += [w] + list(vars(w).get("others", []) if hasattr(w, "__dict__") else [])
-    for w in flat:
-        if type(w).__name__ == "WdStoreWorld" and callable(getattr(w, "ask", None)):
-            ask = w.ask
-            return lambda text: {h["id"] for h in (ask({"op": "name", "text": str(text)}) or {}).get("hits", [])
-                                 if h.get("how") in ("exact", "folded") and h.get("id")}
-    return None
-
-
 def _match(a, b, ids) -> bool | None:
     """Do ``a`` and ``b`` name one item? True or False by their items when ``ids`` resolves both; else None."""
     if ids is None:
@@ -145,10 +131,11 @@ def _year(rec: dict) -> str | None:
     return m.group(1) if m and rec.get("tier") == "as_of" else None
 
 
-def verdict(text: str, worlds, ask, fr_table: dict | None = None, pin=None, ids=None) -> dict | None:
+def verdict(text: str, worlds, ask, fr_table: dict | None = None, pin=None, ids=None, within=None) -> dict | None:
     """The claim's verdict (module doc), or None when ``text`` states no claim. ``worlds``: the routed world first;
     ``ask(question) -> record``: the ask loop (its ``answer``, ``verified``, ``tier``, ``reply``, ``hop_values``);
     ``ids(text) -> {item ids}`` (``store_ids``): X matched by item and alias; None: "yes" by the words, and no "no".
+    ``within(item) -> {items}`` (``store_within``): what an item lies in; None: no "no" (no containment check).
 
     {"claim", "verdict" (yes, no, not_quite, cant_confirm, which), "why", "premise", "asked", "loop", "held_value",
     "near" (not quite: (relation, X)), "as_of", "tier", "reply"}"""
@@ -192,6 +179,19 @@ def verdict(text: str, worlds, ask, fr_table: dict | None = None, pin=None, ids=
         return {**out, "why": "no_off_unresolved"}
     if any(seen):
         return {**out, "why": "x_held"}
+    last = (rec.get("trace") or [None])[-1]              # guard 1 (Cowork): the loop's subject is the claim's S
+    subj = _subject_items(worlds, last) if last else set()
+    if len(subj) != 1:
+        return {**out, "why": "no_off_subject_unrecorded"}
+    if not subj & ids(res["subj"]):
+        return {**out, "why": "no_off_other_subject"}
+    if within is None:                                   # guard 2: no "no" across containment (Malaga in Spain)
+        return {**out, "why": "no_off_no_containment_check"}
+    xs = ids(x)
+    for v in held:
+        vs = ids(v)
+        if any(a in within(b) for a in xs for b in vs) or any(b in within(a) for a in xs for b in vs):
+            return {**out, "why": "containment"}
     for w in worlds:                                     # a "no" whose X is S's under another relation: not quite
         for _f, t in _about(w, res["subj"]):
             if _same(t.obj, x) and normalize(t.rel) != rel:
@@ -245,7 +245,8 @@ def turn(brain, text: str, route: dict | None, feedback: str | None, dont_know: 
     held_by = getattr(brain, "worlds", None) or {}
     first = world if world is not None else held_by.get((route or {}).get("world") or "facts")
     ws = [first] + [w for w in held_by.values() if w is not first]
-    v = verdict(text, ws, ask, pin=pin, ids=store_ids([w for w in ws if w is not None]))
+    ws = [w for w in ws if w is not None]
+    v = verdict(text, ws, ask, pin=pin, ids=store_ids(ws), within=store_within(ws))
     getattr(brain, "trace", lambda kind, **d: None)("claim", verdict=v["verdict"], why=v["why"], asked=v["asked"])
     said = premise.line(v["premise"]) if v["verdict"] == "which" else v["reply"]
     rec = brain.chat.mediate(text, [said, dont_know] if said else [dont_know], rejected=[], feedback=feedback)

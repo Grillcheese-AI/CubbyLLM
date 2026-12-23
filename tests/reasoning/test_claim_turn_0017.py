@@ -36,6 +36,8 @@ def _loop(answers: dict, tier=None, reply=None, values=True):
                "reason": None if a else "fact_missing"}
         if values and a is not None:
             rec["hop_values"] = [a]
+        if a is not None:                               # the loop's fact: "<a> is the <R> of <S>"
+            rec["trace"] = [f"{a} is the {q[len('What was the '):-1] if q.startswith('What was') else q[len('What is the '):-1]}"]
         return rec
     ask.asked = asked
     return ask
@@ -57,8 +59,21 @@ def _ids(text):
     return set() if n == "nowhere" else {ALIASES.get(n, n)}
 
 
-def _v(text, ask, world=None, ids=_ids):
-    return CT.verdict(text, world if world is not None else _world(), ask, fr_table=FR, ids=ids)
+WITHIN = {"malaga": {"province of malaga", "andalusia", "spain"}, "ajaccio": {"corse du sud", "corsica", "france"}}
+
+
+def _within(q):
+    return WITHIN.get(q, set())
+
+
+def _v(text, ask, world=None, ids=_ids, within=_within):
+    return CT.verdict(text, world if world is not None else _world(), ask, fr_table=FR, ids=ids, within=within)
+
+
+@pytest.fixture(autouse=True)
+def _subjects(monkeypatch):
+    """The worlds' fact_items: the subject of "<v> is the <R> of <S>" is S's own item, as _ids names it."""
+    monkeypatch.setattr(CT, "_subject_items", lambda worlds, fact: _ids(fact.rsplit(" of ", 1)[-1]) if fact else set())
 
 
 @pytest.mark.parametrize("texts", [
@@ -166,6 +181,7 @@ class _Brain:
 def test_the_turn_says_the_verdict_and_marks_what_it_spoke(monkeypatch):
     monkeypatch.setenv("CB_CLAIM_CHECK", "1")
     monkeypatch.setattr(CT, "store_ids", lambda worlds: _ids)
+    monkeypatch.setattr(CT, "store_within", lambda worlds: _within)
     b = _Brain(_loop({"What is the capital of Australia?": "Canberra"}))
     rec = CT.turn(b, "Melbourne is the capital of Australia, right?", {"world": "facts"}, None, "I don't know.")
     assert (rec["kind"], rec["reply"], rec["task"]["speak_ok"], rec["spoke_safe"]) == (
@@ -246,3 +262,23 @@ def test_the_relation_is_the_longest_known_one_before_an_of():
         "rel": "place of birth", "rel_said": "place of birth", "subj": "Wolfgang Amadeus Mozart"}
     r = _v("Was Linz the place of birth of Mozart?", _loop({"What was the place of birth of Mozart?": "Salzburg"}), [])
     assert (r["verdict"], r["premise"]["rel"]) == ("no", "place of birth")          # no world: the loop and the list
+
+
+def test_a_no_needs_the_loops_subject_to_be_the_claims_own_item(monkeypatch):
+    ask = _loop({"What was the place of birth of Sabine Bau?": "Takarazuka"})
+    w = _world("Würzburg is the place of birth of Sabine Bau")
+    monkeypatch.setattr(CT, "_subject_items", lambda worlds, fact: {"Q-another-bau"})     # the seed took "bau"
+    r = _v("Was Linz the place of birth of Sabine Bau?", ask, w)
+    assert (r["verdict"], r["why"]) == ("cant_confirm", "no_off_other_subject")
+    monkeypatch.setattr(CT, "_subject_items", lambda worlds, fact: set())                  # no item recorded
+    assert _v("Was Linz the place of birth of Sabine Bau?", ask, w)["why"] == "no_off_subject_unrecorded"
+
+
+def test_a_claim_is_never_a_no_across_containment():
+    ask = _loop({"What was the place of birth of Pablo Picasso?": "Malaga"})
+    r = _v("Was Spain the place of birth of Pablo Picasso?", ask, [])
+    assert (r["verdict"], r["why"]) == ("cant_confirm", "containment")              # Malaga lies in Spain
+    nap = _v("Was Corsica the place of birth of Napoleon?", _loop({"What was the place of birth of Napoleon?": "Ajaccio"}), [])
+    assert nap["why"] == "containment"
+    assert _v("Was Spain the place of birth of Pablo Picasso?", ask, [], within=None)["why"] == "no_off_no_containment_check"
+    assert _v("Was Linz the place of birth of Pablo Picasso?", ask, [])["verdict"] == "no"   # Linz: neither way
