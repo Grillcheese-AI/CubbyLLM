@@ -91,6 +91,28 @@ gravity on Earth: that half is 0145).
 - No fact written by a model: values from Wikidata only; frames may be model-written.
 - Wikipedia text is CC BY-SA, Wikidata CC0, as recorded in `docs/RIGHTS.local.md`; nothing public from this order.
 
+## Proposed addition (Cowork, 2026-12-23; not in the run until Nick says yes)
+**A shard that teaches the trunk to plan over a schema it is handed.** From 0139's probe: the firm's typed facts,
+mounted as a world for the ask loop, got 0 of 7 plain questions planned ("What is the status of project P-2403?"). The
+seat was trained on public relations, not on a firm's "Lead" or "Fee (CAD)". 0139 goes on with a rule-based binder as
+its planner. This shard is what would let the trunk take that seat later.
+- **What it is:** generated tables with headers, keys and values the trunk has never seen (invented names, random
+  column words, EN and FR), each with its lexicon (the headers and the key column) written before the question, and
+  the plan as the target: subject = the row's key, relation = the header.
+  - No real firm's data, and no fact to remember: the headers change from table to table, so only the skill is
+    learned.
+  - Some questions have no plan (a header the table lacks, a key it doesn't hold); their target is the refusal.
+- **Its size:** small. It's a skill, not a memory, so it doesn't need the facts shard's 100 exposures. Proposed: at
+  most 1% of the mix, written with the mix in step 4b.
+- **Its read, with lines written before the run:** on held-out tables with unseen headers, the share of questions
+  planned right, and the share of unanswerable ones refused. The kill is the same as everywhere: behind the VM, 0
+  wrong spoken on 0139's spent rounds.
+- **What it brings:** a firm's own files answered through the trunk's planning, with no hand-written rules per kind
+  of question.
+- **Over a conventional model:** a conventional model answers from a pasted table in one step, and nothing checks it.
+  Here the trunk only proposes the lookup, and the VM certifies the cell.
+- **In plain words:** Cubby learns how to read any spreadsheet's columns, not one company's spreadsheet.
+
 ## Out of scope
 - The reality world's laws and the imagine-or-build split (0145).
 - The qFHRR phase head (0146): an arm here only if it passes, with Nick's go.
