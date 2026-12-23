@@ -79,6 +79,8 @@ gravity on Earth: that half is 0145).
 - **Facts, unknown:** the trunk must be less sure of facts it never saw than of facts it did. AUROC of the answer's
   probability, shown against unknown: gate 0.75, kill under 0.6. A trunk as sure of what it never saw is inventing.
 - **Served:** behind the VM, 0 wrong answers spoken on 0104's 150 turns and on the facts sets. Kill: one.
+- **Grammar** (0095's tests, read the same way): gate at or above base450m's 87.1% on the Destination B2 book and
+  80.3% on BLiMP; kill below their lower bounds, 84.7% and 80.0%.
 - **Reported beside (no line):** held-out fiction loss against the 450M's; the world leak (200 questions on
   fiction-only facts asked under `world: reality`, the share answered as real fact), which sets the router's line;
   hours, dollars, tokens, exposures reached per fact, total and non-embedding parameters.

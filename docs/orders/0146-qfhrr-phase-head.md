@@ -27,6 +27,8 @@ only at inference, for the tables, the SDM and the VM.
      0144's facts shard); the target is that entity's qFHRR code.
 - **The runs:** loss = token CE + λ × phase loss (+ the calibration term), λ in {0.1, 0.3}, against a control at
   λ = 0; the same tokens, seeds 0 and 1; 0143's small shape (d 512, L 8), so the six runs cost little.
+- **Arm U (Nick's handoff):** the best λ again with the uniformity term on (weight 0.05) beside the frozen targets,
+  to show they need none; seeds 0 and 1.
 - **The read:** cleanup, the predicted phasor's nearest codebook entity among the held-out set's candidates.
 - **Arm B, a fact's slots** (Nick's handoff of 2026-12-22): the target is a whole fact bound by role,
   subject ⊗ role_s + relation ⊗ role_r + object ⊗ role_o, from 0144's facts shard (or 0109's entity lines until it
@@ -47,6 +49,8 @@ only at inference, for the tables, the SDM and the VM.
 - **Arm B, the slots:** per-slot top-1 after unbinding (subject, relation, object), reported; on the held-out set,
   at the development threshold, the share of slots handed to the VM that are wrong: gate under 2%, kill over 5%,
   with the share refused beside it.
+- **Arm U:** mean phase agreement within 0.02 of the same λ without the term; the batch's mean phasor norm reported
+  on both arms, and an arm whose norm reaches 0.35 is read as collapsed.
 - **If it passes:** an arm in 0144's 1B run, with Nick's go.
 
 ## Constraints
