@@ -286,6 +286,35 @@ respect a specific law on earth as an example (gravity)".
       the spent sets are already measured (`0145_c_dev_2026-12-23.json`).
   - **The line, registered now:** a trained reader replaces the rules only if, on this test, it reaches at least
     the rules' own kind right and roles right, with law-breaking passed at 0 through the guard.
+- **The bench's rows, each read once at `f1f3ba7` from a clean worktree** (MoWM `a4724ec`;
+  `validation/logs/0145_bench_rules_2026-12-23.json`, `validation/logs/0145_bench_seat_2026-12-23.json`):
+
+  | row | kind right | roles right | law-breaking passed | caught | holding refused | imagine refused | A2 kind |
+  |---|---|---|---|---|---|---|---|
+  | **the rules with the guard** | **200 of 300** | **28 of 200** | **0** | 11 of 100 | 90 of 100 | 92 of 100 | 0 of 60 |
+  | the seat as mounted | 0 of 300 | 0 of 200 | (no reading in the guard's form) | | | | 0 of 60 |
+  | the 1B | (empty) | | | | | | |
+
+  - **The rules:**
+    - every make sample was taken as make (200 of 200);
+    - every I3 sample (a game or a riddle) and every A2 sample (a yes/no question) was taken as make too;
+    - roles right: F5 (spec lists) 18 of 100, F7 (trailing clauses) 10 of 100;
+    - the caught were few, because 89 of the 100 breaking builds were asked about instead;
+    - nothing breaking passed: the guard held at 0;
+    - where every role was read right (28), the guard agreed with the truth on 27 and asked for more on 1.
+  - **The seat:**
+    - 1,809 s on the card, 660 generations;
+    - half its answers are "use vsa;", and the rest are program fragments ("1 / $N1", "create s0 : quantity");
+    - on the two spent sets (development), it got 7 of 300 kinds right.
+  - **The line a trained reader must clear on this test:** kind right ≥ 200 of 300 and roles right ≥ 28 of 200,
+    with law-breaking passed at 0 through the guard.
+  - **A flaw in the generator, found after the read: F5 is English only and F7 French only.** The test's plan
+    stepped frame and language on the same counter (`i % 2` for both, with two make frames), so they moved
+    together. The registration said "F5 and F7 in both languages", so this file does not do that.
+    - Dev is not affected: it cycles 5, 3 and 1 frames, so every dev frame has both languages.
+    - The rows above stand as read on this file.
+    - The fix would take the language from `(i // len(frames)) % 2`. It changes the files' sha256.
+    - Cowork decides whether a corrected test is generated and read once by the same, unchanged rows.
 
 **The second read: killed (Code C, 2026-12-23; registered in `dc75182`; `validation/logs/0145_read2_2026-12-23.json`).**
 Run once, from a clean worktree at `dc75182`, with MoWM at `0c6ada3` and the 123 facts.

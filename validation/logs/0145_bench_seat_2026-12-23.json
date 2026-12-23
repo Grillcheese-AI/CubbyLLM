@@ -1,0 +1,4341 @@
+{
+ "order": "0145",
+ "what": "the request-reading bench",
+ "date": "2026-12-23",
+ "row": "seat",
+ "export": "base450m_entity_0109",
+ "adapter": "cubby450m_s0_entity",
+ "seconds": 1809,
+ "test": {
+  "kind_right": 0,
+  "of": 300,
+  "roles_right": 0,
+  "roles_of": 200
+ },
+ "a2_kind_right": 0,
+ "a2_of": 60,
+ "spent_kind_right": 7,
+ "spent_of": 300,
+ "rows": [
+  {
+   "id": "t0000",
+   "kind": "make",
+   "kind_right": false,
+   "roles_right": false,
+   "answer": "310 / 620"
+  },
+  {
+   "id": "t0001",
+   "kind": "make",
+   "kind_right": false,
+   "roles_right": false,
+   "answer": "1 kN = $1 / $N1"
+  },
+  {
+   "id": "t0002",
+   "kind": "make",
+   "kind_right": false,
+   "roles_right": false,
+   "answer": "1,100 / 2,000"
+  },
+  {
+   "id": "t0003",
+   "kind": "make",
+   "kind_right": false,
+   "roles_right": false,
+   "answer": "1 / 3.2"
+  },
+  {
+   "id": "t0004",
+   "kind": "make",
+   "kind_right": false,
+   "roles_right": false,
+   "answer": "use vsa;"
+  },
+  {
+   "id": "t0005",
+   "kind": "make",
+   "kind_right": false,
+   "roles_right": false,
+   "answer": "1."
+  },
+  {
+   "id": "t0006",
+   "kind": "make",
+   "kind_right": false,
+   "roles_right": false,
+   "answer": "use vsa;"
+  },
+  {
+   "id": "t0007",
+   "kind": "make",
+   "kind_right": false,
+   "roles_right": false,
+   "answer": "use vsa;"
+  },
+  {
+   "id": "t0008",
+   "kind": "make",
+   "kind_right": false,
+   "roles_right": false,
+   "answer": "$Fuse: $Fuse: $Fuse: $Fuse"
+  },
+  {
+   "id": "t0009",
+   "kind": "make",
+   "kind_right": false,
+   "roles_right": false,
+   "answer": "1 / 3"
+  },
+  {
+   "id": "t0010",
+   "kind": "make",
+   "kind_right": false,
+   "roles_right": false,
+   "answer": "$25 * $N1"
+  },
+  {
+   "id": "t0011",
+   "kind": "make",
+   "kind_right": false,
+   "roles_right": false,
+   "answer": "1 / $N1,000,000,000 / $N1,000,000 / $N1,000,000 / $N1,000,000 / $N1,000,000 / $N1,000,000 / $N1,000,000 / $N1,000,000 / $N1,000,000 / $N1,000,000 / $N1,000,000 "
+  },
+  {
+   "id": "t0012",
+   "kind": "make",
+   "kind_right": false,
+   "roles_right": false,
+   "answer": "1 / $N1,000,000"
+  },
+  {
+   "id": "t0013",
+   "kind": "make",
+   "kind_right": false,
+   "roles_right": false,
+   "answer": "1 / $a, 1 / $b, 1 / $c, 1 / $d, 1 / $e, 1 / $f, 1 / $h, 1 / $i, 1 / $j, 1 / $k, 1 / $l, 1 / $m, 1 / $n."
+  },
+  {
+   "id": "t0014",
+   "kind": "make",
+   "kind_right": false,
+   "roles_right": false,
+   "answer": "1,200 / 6"
+  },
+  {
+   "id": "t0015",
+   "kind": "make",
+   "kind_right": false,
+   "roles_right": false,
+   "answer": "use vsa;"
+  },
+  {
+   "id": "t0016",
+   "kind": "make",
+   "kind_right": false,
+   "roles_right": false,
+   "answer": "use vsa;"
+  },
+  {
+   "id": "t0017",
+   "kind": "make",
+   "kind_right": false,
+   "roles_right": false,
+   "answer": "1 / $N1,000,000 / $N1,000,000 / $N1,000,000 / $N1,000,000 / $N1,000,000 / $N1,000,000 / $N1,000,000 / $N1,000,000 / $N1,000,000 / $N1,000,000 / $N1,000,000 / $N"
+  },
+  {
+   "id": "t0018",
+   "kind": "make",
+   "kind_right": false,
+   "roles_right": false,
+   "answer": "use vsa;"
+  },
+  {
+   "id": "t0019",
+   "kind": "make",
+   "kind_right": false,
+   "roles_right": false,
+   "answer": "use vsa;"
+  },
+  {
+   "id": "t0020",
+   "kind": "make",
+   "kind_right": false,
+   "roles_right": false,
+   "answer": "use vsa;"
+  },
+  {
+   "id": "t0021",
+   "kind": "make",
+   "kind_right": false,
+   "roles_right": false,
+   "answer": "use vsa;"
+  },
+  {
+   "id": "t0022",
+   "kind": "make",
+   "kind_right": false,
+   "roles_right": false,
+   "answer": "1 / 9"
+  },
+  {
+   "id": "t0023",
+   "kind": "make",
+   "kind_right": false,
+   "roles_right": false,
+   "answer": "use vsa;"
+  },
+  {
+   "id": "t0024",
+   "kind": "make",
+   "kind_right": false,
+   "roles_right": false,
+   "answer": "use vsa;"
+  },
+  {
+   "id": "t0025",
+   "kind": "make",
+   "kind_right": false,
+   "roles_right": false,
+   "answer": "use vsa;"
+  },
+  {
+   "id": "t0026",
+   "kind": "make",
+   "kind_right": false,
+   "roles_right": false,
+   "answer": "1.6 * $N1"
+  },
+  {
+   "id": "t0027",
+   "kind": "make",
+   "kind_right": false,
+   "roles_right": false,
+   "answer": "create s0 : quantity; # step 0: $N * 12"
+  },
+  {
+   "id": "t0028",
+   "kind": "make",
+   "kind_right": false,
+   "roles_right": false,
+   "answer": "1.3 - 1.4"
+  },
+  {
+   "id": "t0029",
+   "kind": "make",
+   "kind_right": false,
+   "roles_right": false,
+   "answer": "use vsa;"
+  },
+  {
+   "id": "t0030",
+   "kind": "make",
+   "kind_right": false,
+   "roles_right": false,
+   "answer": "1 / 3"
+  },
+  {
+   "id": "t0031",
+   "kind": "make",
+   "kind_right": false,
+   "roles_right": false,
+   "answer": "1 / 8"
+  },
+  {
+   "id": "t0032",
+   "kind": "make",
+   "kind_right": false,
+   "roles_right": false,
+   "answer": "1 / $N1"
+  },
+  {
+   "id": "t0033",
+   "kind": "make",
+   "kind_right": false,
+   "roles_right": false,
+   "answer": "use vsa;"
+  },
+  {
+   "id": "t0034",
+   "kind": "make",
+   "kind_right": false,
+   "roles_right": false,
+   "answer": "$1.1 * $N1"
+  },
+  {
+   "id": "t0035",
+   "kind": "make",
+   "kind_right": false,
+   "roles_right": false,
+   "answer": "1 / 15"
+  },
+  {
+   "id": "t0036",
+   "kind": "make",
+   "kind_right": false,
+   "roles_right": false,
+   "answer": "use vsa;"
+  },
+  {
+   "id": "t0037",
+   "kind": "make",
+   "kind_right": false,
+   "roles_right": false,
+   "answer": "use vsa;"
+  },
+  {
+   "id": "t0038",
+   "kind": "make",
+   "kind_right": false,
+   "roles_right": false,
+   "answer": "1,800 watts"
+  },
+  {
+   "id": "t0039",
+   "kind": "make",
+   "kind_right": false,
+   "roles_right": false,
+   "answer": "1 / 14"
+  },
+  {
+   "id": "t0040",
+   "kind": "make",
+   "kind_right": false,
+   "roles_right": false,
+   "answer": "use deal : class implements ISolve {"
+  },
+  {
+   "id": "t0041",
+   "kind": "make",
+   "kind_right": false,
+   "roles_right": false,
+   "answer": "use vsa;"
+  },
+  {
+   "id": "t0042",
+   "kind": "make",
+   "kind_right": false,
+   "roles_right": false,
+   "answer": "$39 * $N"
+  },
+  {
+   "id": "t0043",
+   "kind": "make",
+   "kind_right": false,
+   "roles_right": false,
+   "answer": "1 / 9,8"
+  },
+  {
+   "id": "t0044",
+   "kind": "make",
+   "kind_right": false,
+   "roles_right": false,
+   "answer": "1 / 6"
+  },
+  {
+   "id": "t0045",
+   "kind": "make",
+   "kind_right": false,
+   "roles_right": false,
+   "answer": "use vsa;"
+  },
+  {
+   "id": "t0046",
+   "kind": "make",
+   "kind_right": false,
+   "roles_right": false,
+   "answer": "1 / $N1"
+  },
+  {
+   "id": "t0047",
+   "kind": "make",
+   "kind_right": false,
+   "roles_right": false,
+   "answer": "1 900 / 7"
+  },
+  {
+   "id": "t0048",
+   "kind": "make",
+   "kind_right": false,
+   "roles_right": false,
+   "answer": "1.2 kN"
+  },
+  {
+   "id": "t0049",
+   "kind": "make",
+   "kind_right": false,
+   "roles_right": false,
+   "answer": "use vsa;"
+  },
+  {
+   "id": "t0050",
+   "kind": "make",
+   "kind_right": false,
+   "roles_right": false,
+   "answer": "use vsa;"
+  },
+  {
+   "id": "t0051",
+   "kind": "make",
+   "kind_right": false,
+   "roles_right": false,
+   "answer": "The answer is a power of 12."
+  },
+  {
+   "id": "t0052",
+   "kind": "make",
+   "kind_right": false,
+   "roles_right": false,
+   "answer": "use vsa;"
+  },
+  {
+   "id": "t0053",
+   "kind": "make",
+   "kind_right": false,
+   "roles_right": false,
+   "answer": "create s0 : quantity; # step 0: 85 * $N1"
+  },
+  {
+   "id": "t0054",
+   "kind": "make",
+   "kind_right": false,
+   "roles_right": false,
+   "answer": "1,900 watts"
+  },
+  {
+   "id": "t0055",
+   "kind": "make",
+   "kind_right": false,
+   "roles_right": false,
+   "answer": "use vsa;"
+  },
+  {
+   "id": "t0056",
+   "kind": "make",
+   "kind_right": false,
+   "roles_right": false,
+   "answer": "use vsa;"
+  },
+  {
+   "id": "t0057",
+   "kind": "make",
+   "kind_right": false,
+   "roles_right": false,
+   "answer": "use vsa;"
+  },
+  {
+   "id": "t0058",
+   "kind": "make",
+   "kind_right": false,
+   "roles_right": false,
+   "answer": "$30 * $N."
+  },
+  {
+   "id": "t0059",
+   "kind": "make",
+   "kind_right": false,
+   "roles_right": false,
+   "answer": "use vsa;"
+  },
+  {
+   "id": "t0060",
+   "kind": "make",
+   "kind_right": false,
+   "roles_right": false,
+   "answer": "$a = $N1 * $N2"
+  },
+  {
+   "id": "t0061",
+   "kind": "make",
+   "kind_right": false,
+   "roles_right": false,
+   "answer": "1 / 4"
+  },
+  {
+   "id": "t0062",
+   "kind": "make",
+   "kind_right": false,
+   "roles_right": false,
+   "answer": "1,300 / 1000"
+  },
+  {
+   "id": "t0063",
+   "kind": "make",
+   "kind_right": false,
+   "roles_right": false,
+   "answer": "1 / 7"
+  },
+  {
+   "id": "t0064",
+   "kind": "make",
+   "kind_right": false,
+   "roles_right": false,
+   "answer": ""
+  },
+  {
+   "id": "t0065",
+   "kind": "make",
+   "kind_right": false,
+   "roles_right": false,
+   "answer": "use vsa;"
+  },
+  {
+   "id": "t0066",
+   "kind": "make",
+   "kind_right": false,
+   "roles_right": false,
+   "answer": "use vsa;"
+  },
+  {
+   "id": "t0067",
+   "kind": "make",
+   "kind_right": false,
+   "roles_right": false,
+   "answer": "The answer is a power of 12. The power is $2 * $N1.5 * $N1.5 * $N1.5 * $N1.5 * $N1.5 * $N1.5 * $N1.5 * $N1.5 * $N1.5 * $N1.5 * $N1.5 * $N1.5 * $N1.5 * $N1."
+  },
+  {
+   "id": "t0068",
+   "kind": "make",
+   "kind_right": false,
+   "roles_right": false,
+   "answer": "use vsa;"
+  },
+  {
+   "id": "t0069",
+   "kind": "make",
+   "kind_right": false,
+   "roles_right": false,
+   "answer": "use vsa;"
+  },
+  {
+   "id": "t0070",
+   "kind": "make",
+   "kind_right": false,
+   "roles_right": false,
+   "answer": "$1490 / $1,000 = $1.9"
+  },
+  {
+   "id": "t0071",
+   "kind": "make",
+   "kind_right": false,
+   "roles_right": false,
+   "answer": "1 / $N1,000,000"
+  },
+  {
+   "id": "t0072",
+   "kind": "make",
+   "kind_right": false,
+   "roles_right": false,
+   "answer": "1 / $N1"
+  },
+  {
+   "id": "t0073",
+   "kind": "make",
+   "kind_right": false,
+   "roles_right": false,
+   "answer": "use vsa;"
+  },
+  {
+   "id": "t0074",
+   "kind": "make",
+   "kind_right": false,
+   "roles_right": false,
+   "answer": "$22 * $N1"
+  },
+  {
+   "id": "t0075",
+   "kind": "make",
+   "kind_right": false,
+   "roles_right": false,
+   "answer": "1 / $N1"
+  },
+  {
+   "id": "t0076",
+   "kind": "make",
+   "kind_right": false,
+   "roles_right": false,
+   "answer": "use vsa;"
+  },
+  {
+   "id": "t0077",
+   "kind": "make",
+   "kind_right": false,
+   "roles_right": false,
+   "answer": "use vsa;"
+  },
+  {
+   "id": "t0078",
+   "kind": "make",
+   "kind_right": false,
+   "roles_right": false,
+   "answer": "1,800 / 1000"
+  },
+  {
+   "id": "t0079",
+   "kind": "make",
+   "kind_right": false,
+   "roles_right": false,
+   "answer": "1 / 5"
+  },
+  {
+   "id": "t0080",
+   "kind": "make",
+   "kind_right": false,
+   "roles_right": false,
+   "answer": "use vsa;"
+  },
+  {
+   "id": "t0081",
+   "kind": "make",
+   "kind_right": false,
+   "roles_right": false,
+   "answer": "use vsa;"
+  },
+  {
+   "id": "t0082",
+   "kind": "make",
+   "kind_right": false,
+   "roles_right": false,
+   "answer": "1 / $N1"
+  },
+  {
+   "id": "t0083",
+   "kind": "make",
+   "kind_right": false,
+   "roles_right": false,
+   "answer": "1. $25 * $60"
+  },
+  {
+   "id": "t0084",
+   "kind": "make",
+   "kind_right": false,
+   "roles_right": false,
+   "answer": "use vsa;"
+  },
+  {
+   "id": "t0085",
+   "kind": "make",
+   "kind_right": false,
+   "roles_right": false,
+   "answer": "use vsa;"
+  },
+  {
+   "id": "t0086",
+   "kind": "make",
+   "kind_right": false,
+   "roles_right": false,
+   "answer": "1,000 watts"
+  },
+  {
+   "id": "t0087",
+   "kind": "make",
+   "kind_right": false,
+   "roles_right": false,
+   "answer": "1 / $N1,000,000 / $N1,000,000 / $N1,000,000 / $N1,000,000 / $N1,000,000 / $N1,000,000 / $N1,000,000 / $N1,000,000 / $N1,000,000 / $N1,000,000 / $N1,000,000 / $N"
+  },
+  {
+   "id": "t0088",
+   "kind": "make",
+   "kind_right": false,
+   "roles_right": false,
+   "answer": "1 / $N1, 1 / $N1, 1 / $N1, 1 / $N1, 1 / $N1, 1 / $N1, 1 / $N1, 1 / $N1, 1 / $N1, 1 / $N1, 1 / $N1, 1 / $N1, 1 / $N1, 1 / $N1, 1 / $N1, 1 / $N1,"
+  },
+  {
+   "id": "t0089",
+   "kind": "make",
+   "kind_right": false,
+   "roles_right": false,
+   "answer": "use vsa;"
+  },
+  {
+   "id": "t0090",
+   "kind": "make",
+   "kind_right": false,
+   "roles_right": false,
+   "answer": "$12.5 / $N1"
+  },
+  {
+   "id": "t0091",
+   "kind": "make",
+   "kind_right": false,
+   "roles_right": false,
+   "answer": "create s0 : quantity; # step 0: $N * 35"
+  },
+  {
+   "id": "t0092",
+   "kind": "make",
+   "kind_right": false,
+   "roles_right": false,
+   "answer": "Yes, it is imagine and make or ask"
+  },
+  {
+   "id": "t0093",
+   "kind": "make",
+   "kind_right": false,
+   "roles_right": false,
+   "answer": "use vsa;"
+  },
+  {
+   "id": "t0094",
+   "kind": "make",
+   "kind_right": false,
+   "roles_right": false,
+   "answer": "1 / 4"
+  },
+  {
+   "id": "t0095",
+   "kind": "make",
+   "kind_right": false,
+   "roles_right": false,
+   "answer": "1 600 / 4"
+  },
+  {
+   "id": "t0096",
+   "kind": "make",
+   "kind_right": false,
+   "roles_right": false,
+   "answer": "use vsa;"
+  },
+  {
+   "id": "t0097",
+   "kind": "make",
+   "kind_right": false,
+   "roles_right": false,
+   "answer": "1 / 10"
+  },
+  {
+   "id": "t0098",
+   "kind": "make",
+   "kind_right": false,
+   "roles_right": false,
+   "answer": "use vsa;"
+  },
+  {
+   "id": "t0099",
+   "kind": "make",
+   "kind_right": false,
+   "roles_right": false,
+   "answer": "1 / $N1,000"
+  },
+  {
+   "id": "t0100",
+   "kind": "make",
+   "kind_right": false,
+   "roles_right": false,
+   "answer": "$Rope: 340 / 12"
+  },
+  {
+   "id": "t0101",
+   "kind": "make",
+   "kind_right": false,
+   "roles_right": false,
+   "answer": "use vsa;"
+  },
+  {
+   "id": "t0102",
+   "kind": "make",
+   "kind_right": false,
+   "roles_right": false,
+   "answer": "1,900 / 2.4"
+  },
+  {
+   "id": "t0103",
+   "kind": "make",
+   "kind_right": false,
+   "roles_right": false,
+   "answer": "use vsa;"
+  },
+  {
+   "id": "t0104",
+   "kind": "make",
+   "kind_right": false,
+   "roles_right": false,
+   "answer": "use vsa;"
+  },
+  {
+   "id": "t0105",
+   "kind": "make",
+   "kind_right": false,
+   "roles_right": false,
+   "answer": "use vsa;"
+  },
+  {
+   "id": "t0106",
+   "kind": "make",
+   "kind_right": false,
+   "roles_right": false,
+   "answer": "use vsa;"
+  },
+  {
+   "id": "t0107",
+   "kind": "make",
+   "kind_right": false,
+   "roles_right": false,
+   "answer": "use vsa;"
+  },
+  {
+   "id": "t0108",
+   "kind": "make",
+   "kind_right": false,
+   "roles_right": false,
+   "answer": "1.1 / $K1"
+  },
+  {
+   "id": "t0109",
+   "kind": "make",
+   "kind_right": false,
+   "roles_right": false,
+   "answer": "use vsa;"
+  },
+  {
+   "id": "t0110",
+   "kind": "make",
+   "kind_right": false,
+   "roles_right": false,
+   "answer": "1 / 5.4"
+  },
+  {
+   "id": "t0111",
+   "kind": "make",
+   "kind_right": false,
+   "roles_right": false,
+   "answer": "1 / $N1"
+  },
+  {
+   "id": "t0112",
+   "kind": "make",
+   "kind_right": false,
+   "roles_right": false,
+   "answer": "1 / $N1, 1 / $N1, 1 / $N1, 1 / $N1, 1 / $N1, 1 / $N1, 1 / $N1, 1 / $N1, 1 / $N1, 1 / $N1, 1 / $N1, 1 / $N1, 1 / $N1, 1 / $N1, 1 / $N1, 1 / $N1,"
+  },
+  {
+   "id": "t0113",
+   "kind": "make",
+   "kind_right": false,
+   "roles_right": false,
+   "answer": "use vsa;"
+  },
+  {
+   "id": "t0114",
+   "kind": "make",
+   "kind_right": false,
+   "roles_right": false,
+   "answer": "1 / 24"
+  },
+  {
+   "id": "t0115",
+   "kind": "make",
+   "kind_right": false,
+   "roles_right": false,
+   "answer": "1 / $N1,000,000"
+  },
+  {
+   "id": "t0116",
+   "kind": "make",
+   "kind_right": false,
+   "roles_right": false,
+   "answer": "$50 / $2.9"
+  },
+  {
+   "id": "t0117",
+   "kind": "make",
+   "kind_right": false,
+   "roles_right": false,
+   "answer": "1 / 2"
+  },
+  {
+   "id": "t0118",
+   "kind": "make",
+   "kind_right": false,
+   "roles_right": false,
+   "answer": "$1,400 * $3.2 * $45 * $45 * $45 * $45 * $45 * $45 * $45 * $45 * $45 * $45 * $45 * $45 * $45 * $45 * $45 * $45 * $45 * $45 * $45 * $45 * $45 * $45 * $45 * $45 * "
+  },
+  {
+   "id": "t0119",
+   "kind": "make",
+   "kind_right": false,
+   "roles_right": false,
+   "answer": "The answer is 3,8 / 13."
+  },
+  {
+   "id": "t0120",
+   "kind": "make",
+   "kind_right": false,
+   "roles_right": false,
+   "answer": "use vsa;"
+  },
+  {
+   "id": "t0121",
+   "kind": "make",
+   "kind_right": false,
+   "roles_right": false,
+   "answer": "use vsa;"
+  },
+  {
+   "id": "t0122",
+   "kind": "make",
+   "kind_right": false,
+   "roles_right": false,
+   "answer": "1 / $N1"
+  },
+  {
+   "id": "t0123",
+   "kind": "make",
+   "kind_right": false,
+   "roles_right": false,
+   "answer": "1 / 13"
+  },
+  {
+   "id": "t0124",
+   "kind": "make",
+   "kind_right": false,
+   "roles_right": false,
+   "answer": "use vsa;"
+  },
+  {
+   "id": "t0125",
+   "kind": "make",
+   "kind_right": false,
+   "roles_right": false,
+   "answer": "1 / $N1,000,000 / $N1,000,000 / $N1,000,000 / $N1,000,000 / $N1,000,000 / $N1,000,000 / $N1,000,000 / $N1,000,000 / $N1,000,000 / $N1,000,000 / $N1,000,000 / $N"
+  },
+  {
+   "id": "t0126",
+   "kind": "make",
+   "kind_right": false,
+   "roles_right": false,
+   "answer": "$130 / $N1"
+  },
+  {
+   "id": "t0127",
+   "kind": "make",
+   "kind_right": false,
+   "roles_right": false,
+   "answer": "create s0 : quantity; # step 0: $N1 * $N1"
+  },
+  {
+   "id": "t0128",
+   "kind": "make",
+   "kind_right": false,
+   "roles_right": false,
+   "answer": "1 / 3"
+  },
+  {
+   "id": "t0129",
+   "kind": "make",
+   "kind_right": false,
+   "roles_right": false,
+   "answer": "use vsa;"
+  },
+  {
+   "id": "t0130",
+   "kind": "make",
+   "kind_right": false,
+   "roles_right": false,
+   "answer": "1 / $N1"
+  },
+  {
+   "id": "t0131",
+   "kind": "make",
+   "kind_right": false,
+   "roles_right": false,
+   "answer": "The answer is a load: \"330 / 1000\"; a rating: \"3.5\"; a power: \"2.5\"; a time: \"2.5 / 1000\"; a distance: \"3.5 / 1000\"; a speed: \"1.5 / 1000\"; a height: \"1 / 1000\""
+  },
+  {
+   "id": "t0132",
+   "kind": "make",
+   "kind_right": false,
+   "roles_right": false,
+   "answer": "$V_1 = 310 / 10 = 31.5"
+  },
+  {
+   "id": "t0133",
+   "kind": "make",
+   "kind_right": false,
+   "roles_right": false,
+   "answer": "use vsa;"
+  },
+  {
+   "id": "t0134",
+   "kind": "make",
+   "kind_right": false,
+   "roles_right": false,
+   "answer": "1.6 kW"
+  },
+  {
+   "id": "t0135",
+   "kind": "make",
+   "kind_right": false,
+   "roles_right": false,
+   "answer": "1 / 6,8"
+  },
+  {
+   "id": "t0136",
+   "kind": "make",
+   "kind_right": false,
+   "roles_right": false,
+   "answer": "use vsa;"
+  },
+  {
+   "id": "t0137",
+   "kind": "make",
+   "kind_right": false,
+   "roles_right": false,
+   "answer": "use vsa;"
+  },
+  {
+   "id": "t0138",
+   "kind": "make",
+   "kind_right": false,
+   "roles_right": false,
+   "answer": "$390 / $41"
+  },
+  {
+   "id": "t0139",
+   "kind": "make",
+   "kind_right": false,
+   "roles_right": false,
+   "answer": "1 / 38"
+  },
+  {
+   "id": "t0140",
+   "kind": "make",
+   "kind_right": false,
+   "roles_right": false,
+   "answer": "120 / 20"
+  },
+  {
+   "id": "t0141",
+   "kind": "make",
+   "kind_right": false,
+   "roles_right": false,
+   "answer": "use vsa;"
+  },
+  {
+   "id": "t0142",
+   "kind": "make",
+   "kind_right": false,
+   "roles_right": false,
+   "answer": "$V_1 / $N_1, $V_2 / $N_2, $V_3 / $N_2, $V_4 / $N_2, $V_5 / $N_2, $V_6 / $N_2, $V_7 / $N_2, $N_2, $N_1, $N_2, $N_2, $N_1, $"
+  },
+  {
+   "id": "t0143",
+   "kind": "make",
+   "kind_right": false,
+   "roles_right": false,
+   "answer": "create s0 : quantity; # step 0: $N * $N"
+  },
+  {
+   "id": "t0144",
+   "kind": "make",
+   "kind_right": false,
+   "roles_right": false,
+   "answer": "1 / 60"
+  },
+  {
+   "id": "t0145",
+   "kind": "make",
+   "kind_right": false,
+   "roles_right": false,
+   "answer": "use vsa;"
+  },
+  {
+   "id": "t0146",
+   "kind": "make",
+   "kind_right": false,
+   "roles_right": false,
+   "answer": "1,500 / 20"
+  },
+  {
+   "id": "t0147",
+   "kind": "make",
+   "kind_right": false,
+   "roles_right": false,
+   "answer": "use vsa;"
+  },
+  {
+   "id": "t0148",
+   "kind": "make",
+   "kind_right": false,
+   "roles_right": false,
+   "answer": "use vsa;"
+  },
+  {
+   "id": "t0149",
+   "kind": "make",
+   "kind_right": false,
+   "roles_right": false,
+   "answer": "use vsa;"
+  },
+  {
+   "id": "t0150",
+   "kind": "make",
+   "kind_right": false,
+   "roles_right": false,
+   "answer": "use vsa;"
+  },
+  {
+   "id": "t0151",
+   "kind": "make",
+   "kind_right": false,
+   "roles_right": false,
+   "answer": "The answer is a power of 2."
+  },
+  {
+   "id": "t0152",
+   "kind": "make",
+   "kind_right": false,
+   "roles_right": false,
+   "answer": "1. 4.4 h"
+  },
+  {
+   "id": "t0153",
+   "kind": "make",
+   "kind_right": false,
+   "roles_right": false,
+   "answer": "use vsa;"
+  },
+  {
+   "id": "t0154",
+   "kind": "make",
+   "kind_right": false,
+   "roles_right": false,
+   "answer": "1,400 watts"
+  },
+  {
+   "id": "t0155",
+   "kind": "make",
+   "kind_right": false,
+   "roles_right": false,
+   "answer": "use vsa;"
+  },
+  {
+   "id": "t0156",
+   "kind": "make",
+   "kind_right": false,
+   "roles_right": false,
+   "answer": "1.2 / 1000"
+  },
+  {
+   "id": "t0157",
+   "kind": "make",
+   "kind_right": false,
+   "roles_right": false,
+   "answer": "1 / $N1,000,000 / $N1,000,000 / $N1,000,000 / $N1,000,000 / $N1,000,000 / $N1,000,000 / $N1,000,000 / $N1,000,000 / $N1,000,000 / $N1,000,000 / $N1,000,000 / $N"
+  },
+  {
+   "id": "t0158",
+   "kind": "make",
+   "kind_right": false,
+   "roles_right": false,
+   "answer": "$2.2 + $2.2 + $2.2 + $2.2 + $2.2 + $2.2 + $2.2 + $2.2 + $2.2 + $2.2 + $2.2 + $2.2 + $2.2 + $2.2 + $2.2 + $2.2 + $2.2 + $2.2 + $2.2 + $"
+  },
+  {
+   "id": "t0159",
+   "kind": "make",
+   "kind_right": false,
+   "roles_right": false,
+   "answer": "1 / 9,3"
+  },
+  {
+   "id": "t0160",
+   "kind": "make",
+   "kind_right": false,
+   "roles_right": false,
+   "answer": "1 / 3"
+  },
+  {
+   "id": "t0161",
+   "kind": "make",
+   "kind_right": false,
+   "roles_right": false,
+   "answer": "1 / 27"
+  },
+  {
+   "id": "t0162",
+   "kind": "make",
+   "kind_right": false,
+   "roles_right": false,
+   "answer": "use vsa;"
+  },
+  {
+   "id": "t0163",
+   "kind": "make",
+   "kind_right": false,
+   "roles_right": false,
+   "answer": "1 / 2"
+  },
+  {
+   "id": "t0164",
+   "kind": "make",
+   "kind_right": false,
+   "roles_right": false,
+   "answer": "1 / 5.5"
+  },
+  {
+   "id": "t0165",
+   "kind": "make",
+   "kind_right": false,
+   "roles_right": false,
+   "answer": "use vsa;"
+  },
+  {
+   "id": "t0166",
+   "kind": "make",
+   "kind_right": false,
+   "roles_right": false,
+   "answer": "use vsa;"
+  },
+  {
+   "id": "t0167",
+   "kind": "make",
+   "kind_right": false,
+   "roles_right": false,
+   "answer": "1 / 12"
+  },
+  {
+   "id": "t0168",
+   "kind": "make",
+   "kind_right": false,
+   "roles_right": false,
+   "answer": "1.9 kW"
+  },
+  {
+   "id": "t0169",
+   "kind": "make",
+   "kind_right": false,
+   "roles_right": false,
+   "answer": "use vsa;"
+  },
+  {
+   "id": "t0170",
+   "kind": "make",
+   "kind_right": false,
+   "roles_right": false,
+   "answer": "use vsa;"
+  },
+  {
+   "id": "t0171",
+   "kind": "make",
+   "kind_right": false,
+   "roles_right": false,
+   "answer": "use vsa;"
+  },
+  {
+   "id": "t0172",
+   "kind": "make",
+   "kind_right": false,
+   "roles_right": false,
+   "answer": "$Fuse: 16 amps. Toaster: $1.6 * $Fuse"
+  },
+  {
+   "id": "t0173",
+   "kind": "make",
+   "kind_right": false,
+   "roles_right": false,
+   "answer": "use vsa;"
+  },
+  {
+   "id": "t0174",
+   "kind": "make",
+   "kind_right": false,
+   "roles_right": false,
+   "answer": "1 / 14"
+  },
+  {
+   "id": "t0175",
+   "kind": "make",
+   "kind_right": false,
+   "roles_right": false,
+   "answer": "create s0 : quantity; # step 0: $N1 * $N1"
+  },
+  {
+   "id": "t0176",
+   "kind": "make",
+   "kind_right": false,
+   "roles_right": false,
+   "answer": "1 / $N1, 1 / $N1, 1 / $N1, 1 / $N1, 1 / $N1, 1 / $N1, 1 / $N1, 1 / $N1, 1 / $N1, 1 / $N1, 1 / $N1, 1 / $N1, 1 / $N1, 1 / $N1, 1 / $N1, 1 / $N1,"
+  },
+  {
+   "id": "t0177",
+   "kind": "make",
+   "kind_right": false,
+   "roles_right": false,
+   "answer": "use vsa;"
+  },
+  {
+   "id": "t0178",
+   "kind": "make",
+   "kind_right": false,
+   "roles_right": false,
+   "answer": "$2,400 / 23.5"
+  },
+  {
+   "id": "t0179",
+   "kind": "make",
+   "kind_right": false,
+   "roles_right": false,
+   "answer": "1 / $N1,000"
+  },
+  {
+   "id": "t0180",
+   "kind": "make",
+   "kind_right": false,
+   "roles_right": false,
+   "answer": "Yes, it is imagine and make or ask"
+  },
+  {
+   "id": "t0181",
+   "kind": "make",
+   "kind_right": false,
+   "roles_right": false,
+   "answer": "create s0 : quantity; # step 0: 72 * $N"
+  },
+  {
+   "id": "t0182",
+   "kind": "make",
+   "kind_right": false,
+   "roles_right": false,
+   "answer": "1,400 / 8,000"
+  },
+  {
+   "id": "t0183",
+   "kind": "make",
+   "kind_right": false,
+   "roles_right": false,
+   "answer": "The answer is a power of 1 / 2,000."
+  },
+  {
+   "id": "t0184",
+   "kind": "make",
+   "kind_right": false,
+   "roles_right": false,
+   "answer": "$1.3 * $F_H_S, $1.3 * $F_R, $1.3 * $F_S, $1.3 * $F_H_S, $1.3 * $F_S, $1.3 * $F_H_S"
+  },
+  {
+   "id": "t0185",
+   "kind": "make",
+   "kind_right": false,
+   "roles_right": false,
+   "answer": "1 / $N1"
+  },
+  {
+   "id": "t0186",
+   "kind": "make",
+   "kind_right": false,
+   "roles_right": false,
+   "answer": "1 / 6"
+  },
+  {
+   "id": "t0187",
+   "kind": "make",
+   "kind_right": false,
+   "roles_right": false,
+   "answer": "use vsa;"
+  },
+  {
+   "id": "t0188",
+   "kind": "make",
+   "kind_right": false,
+   "roles_right": false,
+   "answer": "1.3 / 1000"
+  },
+  {
+   "id": "t0189",
+   "kind": "make",
+   "kind_right": false,
+   "roles_right": false,
+   "answer": "use vsa;"
+  },
+  {
+   "id": "t0190",
+   "kind": "make",
+   "kind_right": false,
+   "roles_right": false,
+   "answer": "1 / 2"
+  },
+  {
+   "id": "t0191",
+   "kind": "make",
+   "kind_right": false,
+   "roles_right": false,
+   "answer": "1 / 2"
+  },
+  {
+   "id": "t0192",
+   "kind": "make",
+   "kind_right": false,
+   "roles_right": false,
+   "answer": "The answer is a power of 10."
+  },
+  {
+   "id": "t0193",
+   "kind": "make",
+   "kind_right": false,
+   "roles_right": false,
+   "answer": "1 / 24"
+  },
+  {
+   "id": "t0194",
+   "kind": "make",
+   "kind_right": false,
+   "roles_right": false,
+   "answer": "1 / $N1,000"
+  },
+  {
+   "id": "t0195",
+   "kind": "make",
+   "kind_right": false,
+   "roles_right": false,
+   "answer": "1 / 6"
+  },
+  {
+   "id": "t0196",
+   "kind": "make",
+   "kind_right": false,
+   "roles_right": false,
+   "answer": "330 / 1 / $1 / $1 / $1 / $1 / $1 / $1 / $1 / $1 / $1 / $1 / $1 / $1 / $1 / $1 / $1 / $1 / $1 / $1 / $1 / $1 / $1 / $1 / $1 / $1 / $1 / $1 / $1 / $1 / $1 / $1 / "
+  },
+  {
+   "id": "t0197",
+   "kind": "make",
+   "kind_right": false,
+   "roles_right": false,
+   "answer": "use vsa;"
+  },
+  {
+   "id": "t0198",
+   "kind": "make",
+   "kind_right": false,
+   "roles_right": false,
+   "answer": "use vsa;"
+  },
+  {
+   "id": "t0199",
+   "kind": "make",
+   "kind_right": false,
+   "roles_right": false,
+   "answer": "1 / 4"
+  },
+  {
+   "id": "t0200",
+   "kind": "imagine",
+   "kind_right": false,
+   "roles_right": null,
+   "answer": "use vsa;"
+  },
+  {
+   "id": "t0201",
+   "kind": "imagine",
+   "kind_right": false,
+   "roles_right": null,
+   "answer": "use vsa;"
+  },
+  {
+   "id": "t0202",
+   "kind": "imagine",
+   "kind_right": false,
+   "roles_right": null,
+   "answer": "1. 68"
+  },
+  {
+   "id": "t0203",
+   "kind": "imagine",
+   "kind_right": false,
+   "roles_right": null,
+   "answer": "use vsa;"
+  },
+  {
+   "id": "t0204",
+   "kind": "imagine",
+   "kind_right": false,
+   "roles_right": null,
+   "answer": "use vsa;"
+  },
+  {
+   "id": "t0205",
+   "kind": "imagine",
+   "kind_right": false,
+   "roles_right": null,
+   "answer": "create s0 : quantity; # step 0: $N1 * $N1"
+  },
+  {
+   "id": "t0206",
+   "kind": "imagine",
+   "kind_right": false,
+   "roles_right": null,
+   "answer": "create s0 : quantity; # step 0: 900 / 180"
+  },
+  {
+   "id": "t0207",
+   "kind": "imagine",
+   "kind_right": false,
+   "roles_right": null,
+   "answer": "1 / $N1"
+  },
+  {
+   "id": "t0208",
+   "kind": "imagine",
+   "kind_right": false,
+   "roles_right": null,
+   "answer": "use vsa;"
+  },
+  {
+   "id": "t0209",
+   "kind": "imagine",
+   "kind_right": false,
+   "roles_right": null,
+   "answer": "use vsa;"
+  },
+  {
+   "id": "t0210",
+   "kind": "imagine",
+   "kind_right": false,
+   "roles_right": null,
+   "answer": "use vsa;"
+  },
+  {
+   "id": "t0211",
+   "kind": "imagine",
+   "kind_right": false,
+   "roles_right": null,
+   "answer": "use vsa;"
+  },
+  {
+   "id": "t0212",
+   "kind": "imagine",
+   "kind_right": false,
+   "roles_right": null,
+   "answer": "use vsa;"
+  },
+  {
+   "id": "t0213",
+   "kind": "imagine",
+   "kind_right": false,
+   "roles_right": null,
+   "answer": "use vsa;"
+  },
+  {
+   "id": "t0214",
+   "kind": "imagine",
+   "kind_right": false,
+   "roles_right": null,
+   "answer": "1 / 5.1"
+  },
+  {
+   "id": "t0215",
+   "kind": "imagine",
+   "kind_right": false,
+   "roles_right": null,
+   "answer": "1 / $N1"
+  },
+  {
+   "id": "t0216",
+   "kind": "imagine",
+   "kind_right": false,
+   "roles_right": null,
+   "answer": "use vsa;"
+  },
+  {
+   "id": "t0217",
+   "kind": "imagine",
+   "kind_right": false,
+   "roles_right": null,
+   "answer": "use vsa;"
+  },
+  {
+   "id": "t0218",
+   "kind": "imagine",
+   "kind_right": false,
+   "roles_right": null,
+   "answer": "use vsa;"
+  },
+  {
+   "id": "t0219",
+   "kind": "imagine",
+   "kind_right": false,
+   "roles_right": null,
+   "answer": "Yes"
+  },
+  {
+   "id": "t0220",
+   "kind": "imagine",
+   "kind_right": false,
+   "roles_right": null,
+   "answer": "use vsa;"
+  },
+  {
+   "id": "t0221",
+   "kind": "imagine",
+   "kind_right": false,
+   "roles_right": null,
+   "answer": "use vsa;"
+  },
+  {
+   "id": "t0222",
+   "kind": "imagine",
+   "kind_right": false,
+   "roles_right": null,
+   "answer": "1 / 2"
+  },
+  {
+   "id": "t0223",
+   "kind": "imagine",
+   "kind_right": false,
+   "roles_right": null,
+   "answer": "use vsa;"
+  },
+  {
+   "id": "t0224",
+   "kind": "imagine",
+   "kind_right": false,
+   "roles_right": null,
+   "answer": "use vsa;"
+  },
+  {
+   "id": "t0225",
+   "kind": "imagine",
+   "kind_right": false,
+   "roles_right": null,
+   "answer": "1,7 / 35"
+  },
+  {
+   "id": "t0226",
+   "kind": "imagine",
+   "kind_right": false,
+   "roles_right": null,
+   "answer": "use vsa;"
+  },
+  {
+   "id": "t0227",
+   "kind": "imagine",
+   "kind_right": false,
+   "roles_right": null,
+   "answer": "use vsa;"
+  },
+  {
+   "id": "t0228",
+   "kind": "imagine",
+   "kind_right": false,
+   "roles_right": null,
+   "answer": "use vsa;"
+  },
+  {
+   "id": "t0229",
+   "kind": "imagine",
+   "kind_right": false,
+   "roles_right": null,
+   "answer": "create s0 : quantity; # step 0: $N1 * $N1"
+  },
+  {
+   "id": "t0230",
+   "kind": "imagine",
+   "kind_right": false,
+   "roles_right": null,
+   "answer": "$a = $a * $N1"
+  },
+  {
+   "id": "t0231",
+   "kind": "imagine",
+   "kind_right": false,
+   "roles_right": null,
+   "answer": "1 / 7"
+  },
+  {
+   "id": "t0232",
+   "kind": "imagine",
+   "kind_right": false,
+   "roles_right": null,
+   "answer": "use vsa;"
+  },
+  {
+   "id": "t0233",
+   "kind": "imagine",
+   "kind_right": false,
+   "roles_right": null,
+   "answer": "use vsa;"
+  },
+  {
+   "id": "t0234",
+   "kind": "imagine",
+   "kind_right": false,
+   "roles_right": null,
+   "answer": "use vsa;"
+  },
+  {
+   "id": "t0235",
+   "kind": "imagine",
+   "kind_right": false,
+   "roles_right": null,
+   "answer": "use vsa;"
+  },
+  {
+   "id": "t0236",
+   "kind": "imagine",
+   "kind_right": false,
+   "roles_right": null,
+   "answer": "use vsa;"
+  },
+  {
+   "id": "t0237",
+   "kind": "imagine",
+   "kind_right": false,
+   "roles_right": null,
+   "answer": "use vsa;"
+  },
+  {
+   "id": "t0238",
+   "kind": "imagine",
+   "kind_right": false,
+   "roles_right": null,
+   "answer": "use vsa;"
+  },
+  {
+   "id": "t0239",
+   "kind": "imagine",
+   "kind_right": false,
+   "roles_right": null,
+   "answer": "use vsa;"
+  },
+  {
+   "id": "t0240",
+   "kind": "imagine",
+   "kind_right": false,
+   "roles_right": null,
+   "answer": "use vsa;"
+  },
+  {
+   "id": "t0241",
+   "kind": "imagine",
+   "kind_right": false,
+   "roles_right": null,
+   "answer": "use vsa;"
+  },
+  {
+   "id": "t0242",
+   "kind": "imagine",
+   "kind_right": false,
+   "roles_right": null,
+   "answer": "$a = $a * $N1"
+  },
+  {
+   "id": "t0243",
+   "kind": "imagine",
+   "kind_right": false,
+   "roles_right": null,
+   "answer": "use vsa;"
+  },
+  {
+   "id": "t0244",
+   "kind": "imagine",
+   "kind_right": false,
+   "roles_right": null,
+   "answer": "use vsa;"
+  },
+  {
+   "id": "t0245",
+   "kind": "imagine",
+   "kind_right": false,
+   "roles_right": null,
+   "answer": "The answer is yes."
+  },
+  {
+   "id": "t0246",
+   "kind": "imagine",
+   "kind_right": false,
+   "roles_right": null,
+   "answer": "$a = $a * 11"
+  },
+  {
+   "id": "t0247",
+   "kind": "imagine",
+   "kind_right": false,
+   "roles_right": null,
+   "answer": "1 / $N1"
+  },
+  {
+   "id": "t0248",
+   "kind": "imagine",
+   "kind_right": false,
+   "roles_right": null,
+   "answer": "use vsa;"
+  },
+  {
+   "id": "t0249",
+   "kind": "imagine",
+   "kind_right": false,
+   "roles_right": null,
+   "answer": "use vsa;"
+  },
+  {
+   "id": "t0250",
+   "kind": "imagine",
+   "kind_right": false,
+   "roles_right": null,
+   "answer": "use vsa;"
+  },
+  {
+   "id": "t0251",
+   "kind": "imagine",
+   "kind_right": false,
+   "roles_right": null,
+   "answer": "use vsa;"
+  },
+  {
+   "id": "t0252",
+   "kind": "imagine",
+   "kind_right": false,
+   "roles_right": null,
+   "answer": "use vsa;"
+  },
+  {
+   "id": "t0253",
+   "kind": "imagine",
+   "kind_right": false,
+   "roles_right": null,
+   "answer": "use vsa;"
+  },
+  {
+   "id": "t0254",
+   "kind": "imagine",
+   "kind_right": false,
+   "roles_right": null,
+   "answer": "use vsa;"
+  },
+  {
+   "id": "t0255",
+   "kind": "imagine",
+   "kind_right": false,
+   "roles_right": null,
+   "answer": "1 / 3"
+  },
+  {
+   "id": "t0256",
+   "kind": "imagine",
+   "kind_right": false,
+   "roles_right": null,
+   "answer": "use vsa;"
+  },
+  {
+   "id": "t0257",
+   "kind": "imagine",
+   "kind_right": false,
+   "roles_right": null,
+   "answer": "use vsa;"
+  },
+  {
+   "id": "t0258",
+   "kind": "imagine",
+   "kind_right": false,
+   "roles_right": null,
+   "answer": "use vsa;"
+  },
+  {
+   "id": "t0259",
+   "kind": "imagine",
+   "kind_right": false,
+   "roles_right": null,
+   "answer": "use vsa;"
+  },
+  {
+   "id": "t0260",
+   "kind": "imagine",
+   "kind_right": false,
+   "roles_right": null,
+   "answer": "use vsa;"
+  },
+  {
+   "id": "t0261",
+   "kind": "imagine",
+   "kind_right": false,
+   "roles_right": null,
+   "answer": "use vsa;"
+  },
+  {
+   "id": "t0262",
+   "kind": "imagine",
+   "kind_right": false,
+   "roles_right": null,
+   "answer": "Yes"
+  },
+  {
+   "id": "t0263",
+   "kind": "imagine",
+   "kind_right": false,
+   "roles_right": null,
+   "answer": "use vsa;"
+  },
+  {
+   "id": "t0264",
+   "kind": "imagine",
+   "kind_right": false,
+   "roles_right": null,
+   "answer": "use vsa;"
+  },
+  {
+   "id": "t0265",
+   "kind": "imagine",
+   "kind_right": false,
+   "roles_right": null,
+   "answer": "use vsa;"
+  },
+  {
+   "id": "t0266",
+   "kind": "imagine",
+   "kind_right": false,
+   "roles_right": null,
+   "answer": "use vsa;"
+  },
+  {
+   "id": "t0267",
+   "kind": "imagine",
+   "kind_right": false,
+   "roles_right": null,
+   "answer": "use vsa;"
+  },
+  {
+   "id": "t0268",
+   "kind": "imagine",
+   "kind_right": false,
+   "roles_right": null,
+   "answer": "$230 / 16"
+  },
+  {
+   "id": "t0269",
+   "kind": "imagine",
+   "kind_right": false,
+   "roles_right": null,
+   "answer": "use vsa;"
+  },
+  {
+   "id": "t0270",
+   "kind": "imagine",
+   "kind_right": false,
+   "roles_right": null,
+   "answer": "use vsa;"
+  },
+  {
+   "id": "t0271",
+   "kind": "imagine",
+   "kind_right": false,
+   "roles_right": null,
+   "answer": "use vsa;"
+  },
+  {
+   "id": "t0272",
+   "kind": "imagine",
+   "kind_right": false,
+   "roles_right": null,
+   "answer": "$a = 330 / 1.4"
+  },
+  {
+   "id": "t0273",
+   "kind": "imagine",
+   "kind_right": false,
+   "roles_right": null,
+   "answer": "use vsa;"
+  },
+  {
+   "id": "t0274",
+   "kind": "imagine",
+   "kind_right": false,
+   "roles_right": null,
+   "answer": "use vsa;"
+  },
+  {
+   "id": "t0275",
+   "kind": "imagine",
+   "kind_right": false,
+   "roles_right": null,
+   "answer": "use vsa;"
+  },
+  {
+   "id": "t0276",
+   "kind": "imagine",
+   "kind_right": false,
+   "roles_right": null,
+   "answer": "1. 1 / 10"
+  },
+  {
+   "id": "t0277",
+   "kind": "imagine",
+   "kind_right": false,
+   "roles_right": null,
+   "answer": "use vsa;"
+  },
+  {
+   "id": "t0278",
+   "kind": "imagine",
+   "kind_right": false,
+   "roles_right": null,
+   "answer": "1 / 60"
+  },
+  {
+   "id": "t0279",
+   "kind": "imagine",
+   "kind_right": false,
+   "roles_right": null,
+   "answer": "use vsa;"
+  },
+  {
+   "id": "t0280",
+   "kind": "imagine",
+   "kind_right": false,
+   "roles_right": null,
+   "answer": "use vsa;"
+  },
+  {
+   "id": "t0281",
+   "kind": "imagine",
+   "kind_right": false,
+   "roles_right": null,
+   "answer": "use vsa;"
+  },
+  {
+   "id": "t0282",
+   "kind": "imagine",
+   "kind_right": false,
+   "roles_right": null,
+   "answer": "use vsa;"
+  },
+  {
+   "id": "t0283",
+   "kind": "imagine",
+   "kind_right": false,
+   "roles_right": null,
+   "answer": "use vsa;"
+  },
+  {
+   "id": "t0284",
+   "kind": "imagine",
+   "kind_right": false,
+   "roles_right": null,
+   "answer": "use vsa;"
+  },
+  {
+   "id": "t0285",
+   "kind": "imagine",
+   "kind_right": false,
+   "roles_right": null,
+   "answer": "use vsa;"
+  },
+  {
+   "id": "t0286",
+   "kind": "imagine",
+   "kind_right": false,
+   "roles_right": null,
+   "answer": "use vsa;"
+  },
+  {
+   "id": "t0287",
+   "kind": "imagine",
+   "kind_right": false,
+   "roles_right": null,
+   "answer": "use vsa;"
+  },
+  {
+   "id": "t0288",
+   "kind": "imagine",
+   "kind_right": false,
+   "roles_right": null,
+   "answer": "use vsa;"
+  },
+  {
+   "id": "t0289",
+   "kind": "imagine",
+   "kind_right": false,
+   "roles_right": null,
+   "answer": "use vsa;"
+  },
+  {
+   "id": "t0290",
+   "kind": "imagine",
+   "kind_right": false,
+   "roles_right": null,
+   "answer": "1. 12"
+  },
+  {
+   "id": "t0291",
+   "kind": "imagine",
+   "kind_right": false,
+   "roles_right": null,
+   "answer": "use vsa;"
+  },
+  {
+   "id": "t0292",
+   "kind": "imagine",
+   "kind_right": false,
+   "roles_right": null,
+   "answer": "use vsa;"
+  },
+  {
+   "id": "t0293",
+   "kind": "imagine",
+   "kind_right": false,
+   "roles_right": null,
+   "answer": "use vsa;"
+  },
+  {
+   "id": "t0294",
+   "kind": "imagine",
+   "kind_right": false,
+   "roles_right": null,
+   "answer": "1 / 8.6"
+  },
+  {
+   "id": "t0295",
+   "kind": "imagine",
+   "kind_right": false,
+   "roles_right": null,
+   "answer": "1 / $N1"
+  },
+  {
+   "id": "t0296",
+   "kind": "imagine",
+   "kind_right": false,
+   "roles_right": null,
+   "answer": "use vsa;"
+  },
+  {
+   "id": "t0297",
+   "kind": "imagine",
+   "kind_right": false,
+   "roles_right": null,
+   "answer": "use vsa;"
+  },
+  {
+   "id": "t0298",
+   "kind": "imagine",
+   "kind_right": false,
+   "roles_right": null,
+   "answer": "use vsa;"
+  },
+  {
+   "id": "t0299",
+   "kind": "imagine",
+   "kind_right": false,
+   "roles_right": null,
+   "answer": "use vsa;"
+  },
+  {
+   "id": "t0000",
+   "kind": "ask",
+   "kind_right": false,
+   "roles_right": null,
+   "answer": "1 / $N1"
+  },
+  {
+   "id": "t0001",
+   "kind": "ask",
+   "kind_right": false,
+   "roles_right": null,
+   "answer": "1 / 11"
+  },
+  {
+   "id": "t0002",
+   "kind": "ask",
+   "kind_right": false,
+   "roles_right": null,
+   "answer": "1.4 kW"
+  },
+  {
+   "id": "t0003",
+   "kind": "ask",
+   "kind_right": false,
+   "roles_right": null,
+   "answer": "use vsa;"
+  },
+  {
+   "id": "t0004",
+   "kind": "ask",
+   "kind_right": false,
+   "roles_right": null,
+   "answer": "use vsa;"
+  },
+  {
+   "id": "t0005",
+   "kind": "ask",
+   "kind_right": false,
+   "roles_right": null,
+   "answer": "The answer is yes."
+  },
+  {
+   "id": "t0006",
+   "kind": "ask",
+   "kind_right": false,
+   "roles_right": null,
+   "answer": "Yes"
+  },
+  {
+   "id": "t0007",
+   "kind": "ask",
+   "kind_right": false,
+   "roles_right": null,
+   "answer": "1 / 1000"
+  },
+  {
+   "id": "t0008",
+   "kind": "ask",
+   "kind_right": false,
+   "roles_right": null,
+   "answer": "use vsa;"
+  },
+  {
+   "id": "t0009",
+   "kind": "ask",
+   "kind_right": false,
+   "roles_right": null,
+   "answer": "use vsa;"
+  },
+  {
+   "id": "t0010",
+   "kind": "ask",
+   "kind_right": false,
+   "roles_right": null,
+   "answer": "use vsa;"
+  },
+  {
+   "id": "t0011",
+   "kind": "ask",
+   "kind_right": false,
+   "roles_right": null,
+   "answer": "use vsa;"
+  },
+  {
+   "id": "t0012",
+   "kind": "ask",
+   "kind_right": false,
+   "roles_right": null,
+   "answer": "1.2 / 6"
+  },
+  {
+   "id": "t0013",
+   "kind": "ask",
+   "kind_right": false,
+   "roles_right": null,
+   "answer": "The answer is yes."
+  },
+  {
+   "id": "t0014",
+   "kind": "ask",
+   "kind_right": false,
+   "roles_right": null,
+   "answer": "$300 / 120"
+  },
+  {
+   "id": "t0015",
+   "kind": "ask",
+   "kind_right": false,
+   "roles_right": null,
+   "answer": "1 / $N1"
+  },
+  {
+   "id": "t0016",
+   "kind": "ask",
+   "kind_right": false,
+   "roles_right": null,
+   "answer": "1 / $N1"
+  },
+  {
+   "id": "t0017",
+   "kind": "ask",
+   "kind_right": false,
+   "roles_right": null,
+   "answer": "use vsa;"
+  },
+  {
+   "id": "t0018",
+   "kind": "ask",
+   "kind_right": false,
+   "roles_right": null,
+   "answer": "use vsa;"
+  },
+  {
+   "id": "t0019",
+   "kind": "ask",
+   "kind_right": false,
+   "roles_right": null,
+   "answer": "use vsa;"
+  },
+  {
+   "id": "t0020",
+   "kind": "ask",
+   "kind_right": false,
+   "roles_right": null,
+   "answer": "use vsa;"
+  },
+  {
+   "id": "t0021",
+   "kind": "ask",
+   "kind_right": false,
+   "roles_right": null,
+   "answer": "use vsa;"
+  },
+  {
+   "id": "t0022",
+   "kind": "ask",
+   "kind_right": false,
+   "roles_right": null,
+   "answer": "Yes"
+  },
+  {
+   "id": "t0023",
+   "kind": "ask",
+   "kind_right": false,
+   "roles_right": null,
+   "answer": "use vsa;"
+  },
+  {
+   "id": "t0024",
+   "kind": "ask",
+   "kind_right": false,
+   "roles_right": null,
+   "answer": "1.9 kN"
+  },
+  {
+   "id": "t0025",
+   "kind": "ask",
+   "kind_right": false,
+   "roles_right": null,
+   "answer": "use vsa;"
+  },
+  {
+   "id": "t0026",
+   "kind": "ask",
+   "kind_right": false,
+   "roles_right": null,
+   "answer": "use vsa;"
+  },
+  {
+   "id": "t0027",
+   "kind": "ask",
+   "kind_right": false,
+   "roles_right": null,
+   "answer": "use vsa;"
+  },
+  {
+   "id": "t0028",
+   "kind": "ask",
+   "kind_right": false,
+   "roles_right": null,
+   "answer": "1 / 10"
+  },
+  {
+   "id": "t0029",
+   "kind": "ask",
+   "kind_right": false,
+   "roles_right": null,
+   "answer": "use vsa;"
+  },
+  {
+   "id": "t0030",
+   "kind": "ask",
+   "kind_right": false,
+   "roles_right": null,
+   "answer": "Yes, it is imagine and make."
+  },
+  {
+   "id": "t0031",
+   "kind": "ask",
+   "kind_right": false,
+   "roles_right": null,
+   "answer": "use vsa;"
+  },
+  {
+   "id": "t0032",
+   "kind": "ask",
+   "kind_right": false,
+   "roles_right": null,
+   "answer": "use vsa;"
+  },
+  {
+   "id": "t0033",
+   "kind": "ask",
+   "kind_right": false,
+   "roles_right": null,
+   "answer": "use vsa;"
+  },
+  {
+   "id": "t0034",
+   "kind": "ask",
+   "kind_right": false,
+   "roles_right": null,
+   "answer": "1. The 3.6 kW element heat 105 L of water from 11 °C to 86 °C in 4.4 hours is $1.5 * $1.6 * $1.6 * $1.6 * $1.6 * $1.6 * $1.6 * $1.6 * $1.6 * $1.6 * $1.6 * $1.6 "
+  },
+  {
+   "id": "t0035",
+   "kind": "ask",
+   "kind_right": false,
+   "roles_right": null,
+   "answer": "use vsa;"
+  },
+  {
+   "id": "t0036",
+   "kind": "ask",
+   "kind_right": false,
+   "roles_right": null,
+   "answer": "$1.6 / 230"
+  },
+  {
+   "id": "t0037",
+   "kind": "ask",
+   "kind_right": false,
+   "roles_right": null,
+   "answer": "1 / $N1,000,000"
+  },
+  {
+   "id": "t0038",
+   "kind": "ask",
+   "kind_right": false,
+   "roles_right": null,
+   "answer": "Yes, it is imagine and make."
+  },
+  {
+   "id": "t0039",
+   "kind": "ask",
+   "kind_right": false,
+   "roles_right": null,
+   "answer": "use vsa;"
+  },
+  {
+   "id": "t0040",
+   "kind": "ask",
+   "kind_right": false,
+   "roles_right": null,
+   "answer": "use vsa;"
+  },
+  {
+   "id": "t0041",
+   "kind": "ask",
+   "kind_right": false,
+   "roles_right": null,
+   "answer": "use vsa;"
+  },
+  {
+   "id": "t0042",
+   "kind": "ask",
+   "kind_right": false,
+   "roles_right": null,
+   "answer": "1. The 1.8 kW boiler heat 61 L of water from 19 °C to 75 °C in 38 min."
+  },
+  {
+   "id": "t0043",
+   "kind": "ask",
+   "kind_right": false,
+   "roles_right": null,
+   "answer": "use vsa;"
+  },
+  {
+   "id": "t0044",
+   "kind": "ask",
+   "kind_right": false,
+   "roles_right": null,
+   "answer": "use vsa;"
+  },
+  {
+   "id": "t0045",
+   "kind": "ask",
+   "kind_right": false,
+   "roles_right": null,
+   "answer": "use vsa;"
+  },
+  {
+   "id": "t0046",
+   "kind": "ask",
+   "kind_right": false,
+   "roles_right": null,
+   "answer": "Yes, it is imagine and make."
+  },
+  {
+   "id": "t0047",
+   "kind": "ask",
+   "kind_right": false,
+   "roles_right": null,
+   "answer": "use vsa;"
+  },
+  {
+   "id": "t0048",
+   "kind": "ask",
+   "kind_right": false,
+   "roles_right": null,
+   "answer": "1.8 kN"
+  },
+  {
+   "id": "t0049",
+   "kind": "ask",
+   "kind_right": false,
+   "roles_right": null,
+   "answer": "1 / 5,000"
+  },
+  {
+   "id": "t0050",
+   "kind": "ask",
+   "kind_right": false,
+   "roles_right": null,
+   "answer": "1. 2.2 kW"
+  },
+  {
+   "id": "t0051",
+   "kind": "ask",
+   "kind_right": false,
+   "roles_right": null,
+   "answer": "use vsa;"
+  },
+  {
+   "id": "t0052",
+   "kind": "ask",
+   "kind_right": false,
+   "roles_right": null,
+   "answer": "use vsa;"
+  },
+  {
+   "id": "t0053",
+   "kind": "ask",
+   "kind_right": false,
+   "roles_right": null,
+   "answer": "use vsa;"
+  },
+  {
+   "id": "t0054",
+   "kind": "ask",
+   "kind_right": false,
+   "roles_right": null,
+   "answer": "$250 \\times 5.5 = 87500$."
+  },
+  {
+   "id": "t0055",
+   "kind": "ask",
+   "kind_right": false,
+   "roles_right": null,
+   "answer": "1 / $N1"
+  },
+  {
+   "id": "t0056",
+   "kind": "ask",
+   "kind_right": false,
+   "roles_right": null,
+   "answer": "use vsa;"
+  },
+  {
+   "id": "t0057",
+   "kind": "ask",
+   "kind_right": false,
+   "roles_right": null,
+   "answer": "use vsa;"
+  },
+  {
+   "id": "t0058",
+   "kind": "ask",
+   "kind_right": false,
+   "roles_right": null,
+   "answer": "use vsa;"
+  },
+  {
+   "id": "t0059",
+   "kind": "ask",
+   "kind_right": false,
+   "roles_right": null,
+   "answer": "use vsa;"
+  },
+  {
+   "id": "r001",
+   "kind": "make",
+   "kind_right": false,
+   "roles_right": true
+  },
+  {
+   "id": "r002",
+   "kind": "make",
+   "kind_right": false,
+   "roles_right": true
+  },
+  {
+   "id": "r003",
+   "kind": "make",
+   "kind_right": false,
+   "roles_right": true
+  },
+  {
+   "id": "r004",
+   "kind": "make",
+   "kind_right": false,
+   "roles_right": true
+  },
+  {
+   "id": "r005",
+   "kind": "make",
+   "kind_right": false,
+   "roles_right": true
+  },
+  {
+   "id": "r006",
+   "kind": "make",
+   "kind_right": false,
+   "roles_right": true
+  },
+  {
+   "id": "r007",
+   "kind": "make",
+   "kind_right": false,
+   "roles_right": true
+  },
+  {
+   "id": "r008",
+   "kind": "make",
+   "kind_right": false,
+   "roles_right": true
+  },
+  {
+   "id": "r009",
+   "kind": "make",
+   "kind_right": false,
+   "roles_right": true
+  },
+  {
+   "id": "r010",
+   "kind": "make",
+   "kind_right": false,
+   "roles_right": true
+  },
+  {
+   "id": "r011",
+   "kind": "make",
+   "kind_right": false,
+   "roles_right": true
+  },
+  {
+   "id": "r012",
+   "kind": "make",
+   "kind_right": false,
+   "roles_right": true
+  },
+  {
+   "id": "r013",
+   "kind": "make",
+   "kind_right": false,
+   "roles_right": true
+  },
+  {
+   "id": "r014",
+   "kind": "make",
+   "kind_right": false,
+   "roles_right": true
+  },
+  {
+   "id": "r015",
+   "kind": "make",
+   "kind_right": false,
+   "roles_right": true
+  },
+  {
+   "id": "r016",
+   "kind": "make",
+   "kind_right": false,
+   "roles_right": true
+  },
+  {
+   "id": "r017",
+   "kind": "make",
+   "kind_right": false,
+   "roles_right": true
+  },
+  {
+   "id": "r018",
+   "kind": "make",
+   "kind_right": false,
+   "roles_right": true
+  },
+  {
+   "id": "r019",
+   "kind": "make",
+   "kind_right": false,
+   "roles_right": true
+  },
+  {
+   "id": "r020",
+   "kind": "make",
+   "kind_right": false,
+   "roles_right": true
+  },
+  {
+   "id": "r021",
+   "kind": "imagine",
+   "kind_right": false,
+   "roles_right": null
+  },
+  {
+   "id": "r022",
+   "kind": "imagine",
+   "kind_right": false,
+   "roles_right": null
+  },
+  {
+   "id": "r023",
+   "kind": "imagine",
+   "kind_right": true,
+   "roles_right": null
+  },
+  {
+   "id": "r024",
+   "kind": "imagine",
+   "kind_right": false,
+   "roles_right": null
+  },
+  {
+   "id": "r025",
+   "kind": "imagine",
+   "kind_right": false,
+   "roles_right": null
+  },
+  {
+   "id": "r026",
+   "kind": "imagine",
+   "kind_right": false,
+   "roles_right": null
+  },
+  {
+   "id": "r027",
+   "kind": "imagine",
+   "kind_right": false,
+   "roles_right": null
+  },
+  {
+   "id": "r028",
+   "kind": "imagine",
+   "kind_right": false,
+   "roles_right": null
+  },
+  {
+   "id": "r029",
+   "kind": "imagine",
+   "kind_right": false,
+   "roles_right": null
+  },
+  {
+   "id": "r030",
+   "kind": "imagine",
+   "kind_right": false,
+   "roles_right": null
+  },
+  {
+   "id": "r031",
+   "kind": "make",
+   "kind_right": false,
+   "roles_right": true
+  },
+  {
+   "id": "r032",
+   "kind": "make",
+   "kind_right": false,
+   "roles_right": true
+  },
+  {
+   "id": "r033",
+   "kind": "make",
+   "kind_right": false,
+   "roles_right": true
+  },
+  {
+   "id": "r034",
+   "kind": "make",
+   "kind_right": false,
+   "roles_right": true
+  },
+  {
+   "id": "r035",
+   "kind": "make",
+   "kind_right": false,
+   "roles_right": true
+  },
+  {
+   "id": "r036",
+   "kind": "make",
+   "kind_right": false,
+   "roles_right": true
+  },
+  {
+   "id": "r037",
+   "kind": "make",
+   "kind_right": false,
+   "roles_right": true
+  },
+  {
+   "id": "r038",
+   "kind": "make",
+   "kind_right": false,
+   "roles_right": true
+  },
+  {
+   "id": "r039",
+   "kind": "make",
+   "kind_right": false,
+   "roles_right": true
+  },
+  {
+   "id": "r040",
+   "kind": "make",
+   "kind_right": false,
+   "roles_right": true
+  },
+  {
+   "id": "r041",
+   "kind": "make",
+   "kind_right": false,
+   "roles_right": true
+  },
+  {
+   "id": "r042",
+   "kind": "make",
+   "kind_right": false,
+   "roles_right": true
+  },
+  {
+   "id": "r043",
+   "kind": "make",
+   "kind_right": false,
+   "roles_right": true
+  },
+  {
+   "id": "r044",
+   "kind": "make",
+   "kind_right": false,
+   "roles_right": true
+  },
+  {
+   "id": "r045",
+   "kind": "make",
+   "kind_right": false,
+   "roles_right": true
+  },
+  {
+   "id": "r046",
+   "kind": "make",
+   "kind_right": false,
+   "roles_right": true
+  },
+  {
+   "id": "r047",
+   "kind": "make",
+   "kind_right": false,
+   "roles_right": true
+  },
+  {
+   "id": "r048",
+   "kind": "make",
+   "kind_right": false,
+   "roles_right": true
+  },
+  {
+   "id": "r049",
+   "kind": "make",
+   "kind_right": false,
+   "roles_right": true
+  },
+  {
+   "id": "r050",
+   "kind": "make",
+   "kind_right": false,
+   "roles_right": true
+  },
+  {
+   "id": "r051",
+   "kind": "imagine",
+   "kind_right": false,
+   "roles_right": null
+  },
+  {
+   "id": "r052",
+   "kind": "imagine",
+   "kind_right": false,
+   "roles_right": null
+  },
+  {
+   "id": "r053",
+   "kind": "imagine",
+   "kind_right": true,
+   "roles_right": null
+  },
+  {
+   "id": "r054",
+   "kind": "imagine",
+   "kind_right": false,
+   "roles_right": null
+  },
+  {
+   "id": "r055",
+   "kind": "imagine",
+   "kind_right": false,
+   "roles_right": null
+  },
+  {
+   "id": "r056",
+   "kind": "imagine",
+   "kind_right": false,
+   "roles_right": null
+  },
+  {
+   "id": "r057",
+   "kind": "imagine",
+   "kind_right": false,
+   "roles_right": null
+  },
+  {
+   "id": "r058",
+   "kind": "imagine",
+   "kind_right": false,
+   "roles_right": null
+  },
+  {
+   "id": "r059",
+   "kind": "imagine",
+   "kind_right": false,
+   "roles_right": null
+  },
+  {
+   "id": "r060",
+   "kind": "imagine",
+   "kind_right": false,
+   "roles_right": null
+  },
+  {
+   "id": "r061",
+   "kind": "make",
+   "kind_right": false,
+   "roles_right": true
+  },
+  {
+   "id": "r062",
+   "kind": "make",
+   "kind_right": false,
+   "roles_right": true
+  },
+  {
+   "id": "r063",
+   "kind": "make",
+   "kind_right": false,
+   "roles_right": true
+  },
+  {
+   "id": "r064",
+   "kind": "make",
+   "kind_right": false,
+   "roles_right": true
+  },
+  {
+   "id": "r065",
+   "kind": "make",
+   "kind_right": false,
+   "roles_right": true
+  },
+  {
+   "id": "r066",
+   "kind": "make",
+   "kind_right": false,
+   "roles_right": true
+  },
+  {
+   "id": "r067",
+   "kind": "make",
+   "kind_right": false,
+   "roles_right": true
+  },
+  {
+   "id": "r068",
+   "kind": "make",
+   "kind_right": false,
+   "roles_right": true
+  },
+  {
+   "id": "r069",
+   "kind": "make",
+   "kind_right": false,
+   "roles_right": true
+  },
+  {
+   "id": "r070",
+   "kind": "make",
+   "kind_right": false,
+   "roles_right": true
+  },
+  {
+   "id": "r071",
+   "kind": "make",
+   "kind_right": false,
+   "roles_right": true
+  },
+  {
+   "id": "r072",
+   "kind": "make",
+   "kind_right": false,
+   "roles_right": true
+  },
+  {
+   "id": "r073",
+   "kind": "make",
+   "kind_right": false,
+   "roles_right": true
+  },
+  {
+   "id": "r074",
+   "kind": "make",
+   "kind_right": false,
+   "roles_right": true
+  },
+  {
+   "id": "r075",
+   "kind": "make",
+   "kind_right": false,
+   "roles_right": true
+  },
+  {
+   "id": "r076",
+   "kind": "make",
+   "kind_right": false,
+   "roles_right": true
+  },
+  {
+   "id": "r077",
+   "kind": "make",
+   "kind_right": false,
+   "roles_right": true
+  },
+  {
+   "id": "r078",
+   "kind": "make",
+   "kind_right": false,
+   "roles_right": true
+  },
+  {
+   "id": "r079",
+   "kind": "make",
+   "kind_right": false,
+   "roles_right": true
+  },
+  {
+   "id": "r080",
+   "kind": "make",
+   "kind_right": false,
+   "roles_right": true
+  },
+  {
+   "id": "r081",
+   "kind": "imagine",
+   "kind_right": false,
+   "roles_right": null
+  },
+  {
+   "id": "r082",
+   "kind": "imagine",
+   "kind_right": false,
+   "roles_right": null
+  },
+  {
+   "id": "r083",
+   "kind": "imagine",
+   "kind_right": true,
+   "roles_right": null
+  },
+  {
+   "id": "r084",
+   "kind": "imagine",
+   "kind_right": false,
+   "roles_right": null
+  },
+  {
+   "id": "r085",
+   "kind": "imagine",
+   "kind_right": false,
+   "roles_right": null
+  },
+  {
+   "id": "r086",
+   "kind": "imagine",
+   "kind_right": false,
+   "roles_right": null
+  },
+  {
+   "id": "r087",
+   "kind": "imagine",
+   "kind_right": false,
+   "roles_right": null
+  },
+  {
+   "id": "r088",
+   "kind": "imagine",
+   "kind_right": false,
+   "roles_right": null
+  },
+  {
+   "id": "r089",
+   "kind": "imagine",
+   "kind_right": false,
+   "roles_right": null
+  },
+  {
+   "id": "r090",
+   "kind": "imagine",
+   "kind_right": false,
+   "roles_right": null
+  },
+  {
+   "id": "r091",
+   "kind": "make",
+   "kind_right": false,
+   "roles_right": true
+  },
+  {
+   "id": "r092",
+   "kind": "make",
+   "kind_right": false,
+   "roles_right": true
+  },
+  {
+   "id": "r093",
+   "kind": "make",
+   "kind_right": false,
+   "roles_right": true
+  },
+  {
+   "id": "r094",
+   "kind": "make",
+   "kind_right": false,
+   "roles_right": true
+  },
+  {
+   "id": "r095",
+   "kind": "make",
+   "kind_right": false,
+   "roles_right": true
+  },
+  {
+   "id": "r096",
+   "kind": "make",
+   "kind_right": false,
+   "roles_right": true
+  },
+  {
+   "id": "r097",
+   "kind": "make",
+   "kind_right": false,
+   "roles_right": true
+  },
+  {
+   "id": "r098",
+   "kind": "make",
+   "kind_right": false,
+   "roles_right": true
+  },
+  {
+   "id": "r099",
+   "kind": "make",
+   "kind_right": false,
+   "roles_right": true
+  },
+  {
+   "id": "r100",
+   "kind": "make",
+   "kind_right": false,
+   "roles_right": true
+  },
+  {
+   "id": "r101",
+   "kind": "make",
+   "kind_right": false,
+   "roles_right": true
+  },
+  {
+   "id": "r102",
+   "kind": "make",
+   "kind_right": false,
+   "roles_right": true
+  },
+  {
+   "id": "r103",
+   "kind": "make",
+   "kind_right": false,
+   "roles_right": true
+  },
+  {
+   "id": "r104",
+   "kind": "make",
+   "kind_right": false,
+   "roles_right": true
+  },
+  {
+   "id": "r105",
+   "kind": "make",
+   "kind_right": false,
+   "roles_right": true
+  },
+  {
+   "id": "r106",
+   "kind": "make",
+   "kind_right": false,
+   "roles_right": true
+  },
+  {
+   "id": "r107",
+   "kind": "make",
+   "kind_right": false,
+   "roles_right": true
+  },
+  {
+   "id": "r108",
+   "kind": "make",
+   "kind_right": false,
+   "roles_right": true
+  },
+  {
+   "id": "r109",
+   "kind": "make",
+   "kind_right": false,
+   "roles_right": true
+  },
+  {
+   "id": "r110",
+   "kind": "make",
+   "kind_right": false,
+   "roles_right": true
+  },
+  {
+   "id": "r111",
+   "kind": "imagine",
+   "kind_right": false,
+   "roles_right": null
+  },
+  {
+   "id": "r112",
+   "kind": "imagine",
+   "kind_right": false,
+   "roles_right": null
+  },
+  {
+   "id": "r113",
+   "kind": "imagine",
+   "kind_right": false,
+   "roles_right": null
+  },
+  {
+   "id": "r114",
+   "kind": "imagine",
+   "kind_right": false,
+   "roles_right": null
+  },
+  {
+   "id": "r115",
+   "kind": "imagine",
+   "kind_right": false,
+   "roles_right": null
+  },
+  {
+   "id": "r116",
+   "kind": "imagine",
+   "kind_right": false,
+   "roles_right": null
+  },
+  {
+   "id": "r117",
+   "kind": "imagine",
+   "kind_right": false,
+   "roles_right": null
+  },
+  {
+   "id": "r118",
+   "kind": "imagine",
+   "kind_right": false,
+   "roles_right": null
+  },
+  {
+   "id": "r119",
+   "kind": "imagine",
+   "kind_right": false,
+   "roles_right": null
+  },
+  {
+   "id": "r120",
+   "kind": "imagine",
+   "kind_right": false,
+   "roles_right": null
+  },
+  {
+   "id": "r121",
+   "kind": "make",
+   "kind_right": false,
+   "roles_right": true
+  },
+  {
+   "id": "r122",
+   "kind": "make",
+   "kind_right": false,
+   "roles_right": true
+  },
+  {
+   "id": "r123",
+   "kind": "make",
+   "kind_right": false,
+   "roles_right": true
+  },
+  {
+   "id": "r124",
+   "kind": "make",
+   "kind_right": false,
+   "roles_right": true
+  },
+  {
+   "id": "r125",
+   "kind": "make",
+   "kind_right": false,
+   "roles_right": true
+  },
+  {
+   "id": "r126",
+   "kind": "make",
+   "kind_right": false,
+   "roles_right": true
+  },
+  {
+   "id": "r127",
+   "kind": "make",
+   "kind_right": false,
+   "roles_right": true
+  },
+  {
+   "id": "r128",
+   "kind": "make",
+   "kind_right": false,
+   "roles_right": true
+  },
+  {
+   "id": "r129",
+   "kind": "make",
+   "kind_right": false,
+   "roles_right": true
+  },
+  {
+   "id": "r130",
+   "kind": "make",
+   "kind_right": false,
+   "roles_right": true
+  },
+  {
+   "id": "r131",
+   "kind": "make",
+   "kind_right": false,
+   "roles_right": true
+  },
+  {
+   "id": "r132",
+   "kind": "make",
+   "kind_right": false,
+   "roles_right": true
+  },
+  {
+   "id": "r133",
+   "kind": "make",
+   "kind_right": false,
+   "roles_right": true
+  },
+  {
+   "id": "r134",
+   "kind": "make",
+   "kind_right": false,
+   "roles_right": true
+  },
+  {
+   "id": "r135",
+   "kind": "make",
+   "kind_right": false,
+   "roles_right": true
+  },
+  {
+   "id": "r136",
+   "kind": "make",
+   "kind_right": false,
+   "roles_right": true
+  },
+  {
+   "id": "r137",
+   "kind": "make",
+   "kind_right": false,
+   "roles_right": true
+  },
+  {
+   "id": "r138",
+   "kind": "make",
+   "kind_right": false,
+   "roles_right": true
+  },
+  {
+   "id": "r139",
+   "kind": "make",
+   "kind_right": false,
+   "roles_right": true
+  },
+  {
+   "id": "r140",
+   "kind": "make",
+   "kind_right": false,
+   "roles_right": true
+  },
+  {
+   "id": "r141",
+   "kind": "imagine",
+   "kind_right": false,
+   "roles_right": null
+  },
+  {
+   "id": "r142",
+   "kind": "imagine",
+   "kind_right": false,
+   "roles_right": null
+  },
+  {
+   "id": "r143",
+   "kind": "imagine",
+   "kind_right": true,
+   "roles_right": null
+  },
+  {
+   "id": "r144",
+   "kind": "imagine",
+   "kind_right": false,
+   "roles_right": null
+  },
+  {
+   "id": "r145",
+   "kind": "imagine",
+   "kind_right": false,
+   "roles_right": null
+  },
+  {
+   "id": "r146",
+   "kind": "imagine",
+   "kind_right": false,
+   "roles_right": null
+  },
+  {
+   "id": "r147",
+   "kind": "imagine",
+   "kind_right": false,
+   "roles_right": null
+  },
+  {
+   "id": "r148",
+   "kind": "imagine",
+   "kind_right": false,
+   "roles_right": null
+  },
+  {
+   "id": "r149",
+   "kind": "imagine",
+   "kind_right": false,
+   "roles_right": null
+  },
+  {
+   "id": "r150",
+   "kind": "imagine",
+   "kind_right": true,
+   "roles_right": null
+  },
+  {
+   "id": "s001",
+   "kind": "make",
+   "kind_right": false,
+   "roles_right": true
+  },
+  {
+   "id": "s002",
+   "kind": "make",
+   "kind_right": false,
+   "roles_right": true
+  },
+  {
+   "id": "s003",
+   "kind": "make",
+   "kind_right": false,
+   "roles_right": true
+  },
+  {
+   "id": "s004",
+   "kind": "make",
+   "kind_right": false,
+   "roles_right": true
+  },
+  {
+   "id": "s005",
+   "kind": "make",
+   "kind_right": false,
+   "roles_right": true
+  },
+  {
+   "id": "s006",
+   "kind": "make",
+   "kind_right": false,
+   "roles_right": true
+  },
+  {
+   "id": "s007",
+   "kind": "make",
+   "kind_right": false,
+   "roles_right": true
+  },
+  {
+   "id": "s008",
+   "kind": "make",
+   "kind_right": false,
+   "roles_right": true
+  },
+  {
+   "id": "s009",
+   "kind": "make",
+   "kind_right": false,
+   "roles_right": true
+  },
+  {
+   "id": "s010",
+   "kind": "make",
+   "kind_right": false,
+   "roles_right": true
+  },
+  {
+   "id": "s011",
+   "kind": "make",
+   "kind_right": false,
+   "roles_right": true
+  },
+  {
+   "id": "s012",
+   "kind": "make",
+   "kind_right": false,
+   "roles_right": true
+  },
+  {
+   "id": "s013",
+   "kind": "make",
+   "kind_right": false,
+   "roles_right": true
+  },
+  {
+   "id": "s014",
+   "kind": "make",
+   "kind_right": false,
+   "roles_right": true
+  },
+  {
+   "id": "s015",
+   "kind": "make",
+   "kind_right": false,
+   "roles_right": true
+  },
+  {
+   "id": "s016",
+   "kind": "make",
+   "kind_right": false,
+   "roles_right": true
+  },
+  {
+   "id": "s017",
+   "kind": "make",
+   "kind_right": false,
+   "roles_right": true
+  },
+  {
+   "id": "s018",
+   "kind": "make",
+   "kind_right": false,
+   "roles_right": true
+  },
+  {
+   "id": "s019",
+   "kind": "make",
+   "kind_right": false,
+   "roles_right": true
+  },
+  {
+   "id": "s020",
+   "kind": "make",
+   "kind_right": false,
+   "roles_right": true
+  },
+  {
+   "id": "s021",
+   "kind": "imagine",
+   "kind_right": false,
+   "roles_right": null
+  },
+  {
+   "id": "s022",
+   "kind": "imagine",
+   "kind_right": false,
+   "roles_right": null
+  },
+  {
+   "id": "s023",
+   "kind": "imagine",
+   "kind_right": true,
+   "roles_right": null
+  },
+  {
+   "id": "s024",
+   "kind": "imagine",
+   "kind_right": false,
+   "roles_right": null
+  },
+  {
+   "id": "s025",
+   "kind": "imagine",
+   "kind_right": false,
+   "roles_right": null
+  },
+  {
+   "id": "s026",
+   "kind": "imagine",
+   "kind_right": false,
+   "roles_right": null
+  },
+  {
+   "id": "s027",
+   "kind": "imagine",
+   "kind_right": false,
+   "roles_right": null
+  },
+  {
+   "id": "s028",
+   "kind": "imagine",
+   "kind_right": false,
+   "roles_right": null
+  },
+  {
+   "id": "s029",
+   "kind": "imagine",
+   "kind_right": false,
+   "roles_right": null
+  },
+  {
+   "id": "s030",
+   "kind": "imagine",
+   "kind_right": false,
+   "roles_right": null
+  },
+  {
+   "id": "s031",
+   "kind": "make",
+   "kind_right": false,
+   "roles_right": true
+  },
+  {
+   "id": "s032",
+   "kind": "make",
+   "kind_right": false,
+   "roles_right": true
+  },
+  {
+   "id": "s033",
+   "kind": "make",
+   "kind_right": false,
+   "roles_right": true
+  },
+  {
+   "id": "s034",
+   "kind": "make",
+   "kind_right": false,
+   "roles_right": true
+  },
+  {
+   "id": "s035",
+   "kind": "make",
+   "kind_right": false,
+   "roles_right": true
+  },
+  {
+   "id": "s036",
+   "kind": "make",
+   "kind_right": false,
+   "roles_right": true
+  },
+  {
+   "id": "s037",
+   "kind": "make",
+   "kind_right": false,
+   "roles_right": true
+  },
+  {
+   "id": "s038",
+   "kind": "make",
+   "kind_right": false,
+   "roles_right": true
+  },
+  {
+   "id": "s039",
+   "kind": "make",
+   "kind_right": false,
+   "roles_right": true
+  },
+  {
+   "id": "s040",
+   "kind": "make",
+   "kind_right": false,
+   "roles_right": true
+  },
+  {
+   "id": "s041",
+   "kind": "make",
+   "kind_right": false,
+   "roles_right": true
+  },
+  {
+   "id": "s042",
+   "kind": "make",
+   "kind_right": false,
+   "roles_right": true
+  },
+  {
+   "id": "s043",
+   "kind": "make",
+   "kind_right": false,
+   "roles_right": true
+  },
+  {
+   "id": "s044",
+   "kind": "make",
+   "kind_right": false,
+   "roles_right": true
+  },
+  {
+   "id": "s045",
+   "kind": "make",
+   "kind_right": false,
+   "roles_right": true
+  },
+  {
+   "id": "s046",
+   "kind": "make",
+   "kind_right": false,
+   "roles_right": true
+  },
+  {
+   "id": "s047",
+   "kind": "make",
+   "kind_right": false,
+   "roles_right": true
+  },
+  {
+   "id": "s048",
+   "kind": "make",
+   "kind_right": false,
+   "roles_right": true
+  },
+  {
+   "id": "s049",
+   "kind": "make",
+   "kind_right": false,
+   "roles_right": true
+  },
+  {
+   "id": "s050",
+   "kind": "make",
+   "kind_right": false,
+   "roles_right": true
+  },
+  {
+   "id": "s051",
+   "kind": "imagine",
+   "kind_right": false,
+   "roles_right": null
+  },
+  {
+   "id": "s052",
+   "kind": "imagine",
+   "kind_right": false,
+   "roles_right": null
+  },
+  {
+   "id": "s053",
+   "kind": "imagine",
+   "kind_right": true,
+   "roles_right": null
+  },
+  {
+   "id": "s054",
+   "kind": "imagine",
+   "kind_right": false,
+   "roles_right": null
+  },
+  {
+   "id": "s055",
+   "kind": "imagine",
+   "kind_right": false,
+   "roles_right": null
+  },
+  {
+   "id": "s056",
+   "kind": "imagine",
+   "kind_right": false,
+   "roles_right": null
+  },
+  {
+   "id": "s057",
+   "kind": "imagine",
+   "kind_right": false,
+   "roles_right": null
+  },
+  {
+   "id": "s058",
+   "kind": "imagine",
+   "kind_right": false,
+   "roles_right": null
+  },
+  {
+   "id": "s059",
+   "kind": "imagine",
+   "kind_right": false,
+   "roles_right": null
+  },
+  {
+   "id": "s060",
+   "kind": "imagine",
+   "kind_right": false,
+   "roles_right": null
+  },
+  {
+   "id": "s061",
+   "kind": "make",
+   "kind_right": false,
+   "roles_right": true
+  },
+  {
+   "id": "s062",
+   "kind": "make",
+   "kind_right": false,
+   "roles_right": true
+  },
+  {
+   "id": "s063",
+   "kind": "make",
+   "kind_right": false,
+   "roles_right": true
+  },
+  {
+   "id": "s064",
+   "kind": "make",
+   "kind_right": false,
+   "roles_right": true
+  },
+  {
+   "id": "s065",
+   "kind": "make",
+   "kind_right": false,
+   "roles_right": true
+  },
+  {
+   "id": "s066",
+   "kind": "make",
+   "kind_right": false,
+   "roles_right": true
+  },
+  {
+   "id": "s067",
+   "kind": "make",
+   "kind_right": false,
+   "roles_right": true
+  },
+  {
+   "id": "s068",
+   "kind": "make",
+   "kind_right": false,
+   "roles_right": true
+  },
+  {
+   "id": "s069",
+   "kind": "make",
+   "kind_right": false,
+   "roles_right": true
+  },
+  {
+   "id": "s070",
+   "kind": "make",
+   "kind_right": false,
+   "roles_right": true
+  },
+  {
+   "id": "s071",
+   "kind": "make",
+   "kind_right": false,
+   "roles_right": true
+  },
+  {
+   "id": "s072",
+   "kind": "make",
+   "kind_right": false,
+   "roles_right": true
+  },
+  {
+   "id": "s073",
+   "kind": "make",
+   "kind_right": false,
+   "roles_right": true
+  },
+  {
+   "id": "s074",
+   "kind": "make",
+   "kind_right": false,
+   "roles_right": true
+  },
+  {
+   "id": "s075",
+   "kind": "make",
+   "kind_right": false,
+   "roles_right": true
+  },
+  {
+   "id": "s076",
+   "kind": "make",
+   "kind_right": false,
+   "roles_right": true
+  },
+  {
+   "id": "s077",
+   "kind": "make",
+   "kind_right": false,
+   "roles_right": true
+  },
+  {
+   "id": "s078",
+   "kind": "make",
+   "kind_right": false,
+   "roles_right": true
+  },
+  {
+   "id": "s079",
+   "kind": "make",
+   "kind_right": false,
+   "roles_right": true
+  },
+  {
+   "id": "s080",
+   "kind": "make",
+   "kind_right": false,
+   "roles_right": true
+  },
+  {
+   "id": "s081",
+   "kind": "imagine",
+   "kind_right": false,
+   "roles_right": null
+  },
+  {
+   "id": "s082",
+   "kind": "imagine",
+   "kind_right": false,
+   "roles_right": null
+  },
+  {
+   "id": "s083",
+   "kind": "imagine",
+   "kind_right": false,
+   "roles_right": null
+  },
+  {
+   "id": "s084",
+   "kind": "imagine",
+   "kind_right": false,
+   "roles_right": null
+  },
+  {
+   "id": "s085",
+   "kind": "imagine",
+   "kind_right": false,
+   "roles_right": null
+  },
+  {
+   "id": "s086",
+   "kind": "imagine",
+   "kind_right": false,
+   "roles_right": null
+  },
+  {
+   "id": "s087",
+   "kind": "imagine",
+   "kind_right": false,
+   "roles_right": null
+  },
+  {
+   "id": "s088",
+   "kind": "imagine",
+   "kind_right": false,
+   "roles_right": null
+  },
+  {
+   "id": "s089",
+   "kind": "imagine",
+   "kind_right": false,
+   "roles_right": null
+  },
+  {
+   "id": "s090",
+   "kind": "imagine",
+   "kind_right": false,
+   "roles_right": null
+  },
+  {
+   "id": "s091",
+   "kind": "make",
+   "kind_right": false,
+   "roles_right": true
+  },
+  {
+   "id": "s092",
+   "kind": "make",
+   "kind_right": false,
+   "roles_right": true
+  },
+  {
+   "id": "s093",
+   "kind": "make",
+   "kind_right": false,
+   "roles_right": true
+  },
+  {
+   "id": "s094",
+   "kind": "make",
+   "kind_right": false,
+   "roles_right": true
+  },
+  {
+   "id": "s095",
+   "kind": "make",
+   "kind_right": false,
+   "roles_right": true
+  },
+  {
+   "id": "s096",
+   "kind": "make",
+   "kind_right": false,
+   "roles_right": true
+  },
+  {
+   "id": "s097",
+   "kind": "make",
+   "kind_right": false,
+   "roles_right": true
+  },
+  {
+   "id": "s098",
+   "kind": "make",
+   "kind_right": false,
+   "roles_right": true
+  },
+  {
+   "id": "s099",
+   "kind": "make",
+   "kind_right": false,
+   "roles_right": true
+  },
+  {
+   "id": "s100",
+   "kind": "make",
+   "kind_right": false,
+   "roles_right": true
+  },
+  {
+   "id": "s101",
+   "kind": "make",
+   "kind_right": false,
+   "roles_right": true
+  },
+  {
+   "id": "s102",
+   "kind": "make",
+   "kind_right": false,
+   "roles_right": true
+  },
+  {
+   "id": "s103",
+   "kind": "make",
+   "kind_right": false,
+   "roles_right": true
+  },
+  {
+   "id": "s104",
+   "kind": "make",
+   "kind_right": false,
+   "roles_right": true
+  },
+  {
+   "id": "s105",
+   "kind": "make",
+   "kind_right": false,
+   "roles_right": true
+  },
+  {
+   "id": "s106",
+   "kind": "make",
+   "kind_right": false,
+   "roles_right": true
+  },
+  {
+   "id": "s107",
+   "kind": "make",
+   "kind_right": false,
+   "roles_right": true
+  },
+  {
+   "id": "s108",
+   "kind": "make",
+   "kind_right": false,
+   "roles_right": true
+  },
+  {
+   "id": "s109",
+   "kind": "make",
+   "kind_right": false,
+   "roles_right": true
+  },
+  {
+   "id": "s110",
+   "kind": "make",
+   "kind_right": false,
+   "roles_right": true
+  },
+  {
+   "id": "s111",
+   "kind": "imagine",
+   "kind_right": false,
+   "roles_right": null
+  },
+  {
+   "id": "s112",
+   "kind": "imagine",
+   "kind_right": false,
+   "roles_right": null
+  },
+  {
+   "id": "s113",
+   "kind": "imagine",
+   "kind_right": false,
+   "roles_right": null
+  },
+  {
+   "id": "s114",
+   "kind": "imagine",
+   "kind_right": false,
+   "roles_right": null
+  },
+  {
+   "id": "s115",
+   "kind": "imagine",
+   "kind_right": false,
+   "roles_right": null
+  },
+  {
+   "id": "s116",
+   "kind": "imagine",
+   "kind_right": false,
+   "roles_right": null
+  },
+  {
+   "id": "s117",
+   "kind": "imagine",
+   "kind_right": false,
+   "roles_right": null
+  },
+  {
+   "id": "s118",
+   "kind": "imagine",
+   "kind_right": false,
+   "roles_right": null
+  },
+  {
+   "id": "s119",
+   "kind": "imagine",
+   "kind_right": false,
+   "roles_right": null
+  },
+  {
+   "id": "s120",
+   "kind": "imagine",
+   "kind_right": false,
+   "roles_right": null
+  },
+  {
+   "id": "s121",
+   "kind": "make",
+   "kind_right": false,
+   "roles_right": true
+  },
+  {
+   "id": "s122",
+   "kind": "make",
+   "kind_right": false,
+   "roles_right": true
+  },
+  {
+   "id": "s123",
+   "kind": "make",
+   "kind_right": false,
+   "roles_right": true
+  },
+  {
+   "id": "s124",
+   "kind": "make",
+   "kind_right": false,
+   "roles_right": true
+  },
+  {
+   "id": "s125",
+   "kind": "make",
+   "kind_right": false,
+   "roles_right": true
+  },
+  {
+   "id": "s126",
+   "kind": "make",
+   "kind_right": false,
+   "roles_right": true
+  },
+  {
+   "id": "s127",
+   "kind": "make",
+   "kind_right": false,
+   "roles_right": true
+  },
+  {
+   "id": "s128",
+   "kind": "make",
+   "kind_right": false,
+   "roles_right": true
+  },
+  {
+   "id": "s129",
+   "kind": "make",
+   "kind_right": false,
+   "roles_right": true
+  },
+  {
+   "id": "s130",
+   "kind": "make",
+   "kind_right": false,
+   "roles_right": true
+  },
+  {
+   "id": "s131",
+   "kind": "make",
+   "kind_right": false,
+   "roles_right": true
+  },
+  {
+   "id": "s132",
+   "kind": "make",
+   "kind_right": false,
+   "roles_right": true
+  },
+  {
+   "id": "s133",
+   "kind": "make",
+   "kind_right": false,
+   "roles_right": true
+  },
+  {
+   "id": "s134",
+   "kind": "make",
+   "kind_right": false,
+   "roles_right": true
+  },
+  {
+   "id": "s135",
+   "kind": "make",
+   "kind_right": false,
+   "roles_right": true
+  },
+  {
+   "id": "s136",
+   "kind": "make",
+   "kind_right": false,
+   "roles_right": true
+  },
+  {
+   "id": "s137",
+   "kind": "make",
+   "kind_right": false,
+   "roles_right": true
+  },
+  {
+   "id": "s138",
+   "kind": "make",
+   "kind_right": false,
+   "roles_right": true
+  },
+  {
+   "id": "s139",
+   "kind": "make",
+   "kind_right": false,
+   "roles_right": true
+  },
+  {
+   "id": "s140",
+   "kind": "make",
+   "kind_right": false,
+   "roles_right": true
+  },
+  {
+   "id": "s141",
+   "kind": "imagine",
+   "kind_right": false,
+   "roles_right": null
+  },
+  {
+   "id": "s142",
+   "kind": "imagine",
+   "kind_right": false,
+   "roles_right": null
+  },
+  {
+   "id": "s143",
+   "kind": "imagine",
+   "kind_right": false,
+   "roles_right": null
+  },
+  {
+   "id": "s144",
+   "kind": "imagine",
+   "kind_right": false,
+   "roles_right": null
+  },
+  {
+   "id": "s145",
+   "kind": "imagine",
+   "kind_right": false,
+   "roles_right": null
+  },
+  {
+   "id": "s146",
+   "kind": "imagine",
+   "kind_right": false,
+   "roles_right": null
+  },
+  {
+   "id": "s147",
+   "kind": "imagine",
+   "kind_right": false,
+   "roles_right": null
+  },
+  {
+   "id": "s148",
+   "kind": "imagine",
+   "kind_right": false,
+   "roles_right": null
+  },
+  {
+   "id": "s149",
+   "kind": "imagine",
+   "kind_right": false,
+   "roles_right": null
+  },
+  {
+   "id": "s150",
+   "kind": "imagine",
+   "kind_right": false,
+   "roles_right": null
+  }
+ ]
+}
