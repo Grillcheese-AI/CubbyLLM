@@ -1080,3 +1080,43 @@ evidence.
 
 **Frozen for the second firm: `b686c15`,** configuration (a): `typed_read_0139.py --then none --firm <folder>`,
 `CB_FIRM_GLOSSARY=1 CB_FIRM_CONCEPTS=1`.
+
+### Round 8, the second firm's first round, read once (Code A, 2026-12-23; Cowork's set of 17:40): 0 wrong, both coverage lines missed
+- **The firm:** Cedar Row Property Management (`validation/firm_0148/`, Cowork's, left untracked).
+  - Built with `build_firm_0139.py --source validation/firm_0148/source --out validation/firm_0148`: 62 files in
+    each run, as Cowork's build.
+- **Mounting needed no change to the reader:**
+  - `typed_read_0139.py --firm validation/firm_0148` at `b686c15`.
+  - (d) is `exp_0139_firm.py` with its folder constant set to the firm from the command line. The experiment script
+    has no `--firm` option at `b686c15`. That is the harness, not the reader.
+- **The read:** `validation/firm_0148_round8.local.json`, its sha256 checked first (`6657b33d…`). Three clean
+  worktrees at `b686c15`; sockets refused; 26 fitted rules.
+  - Logs: `validation/logs/round8_0148_{a,a0,d}_2026-12-23.json`.
+- **The lines:** N 53 of 81; M 24 of 33; absent 57 of 60; the kill is one wrong.
+
+  | configuration | N of 81 | M of 33 | absent | wrong |
+  |---|---|---|---|---|
+  | **(a) the typed path, glossary and concepts: the line** | **48: missed** | **16: missed** | **60** | **0** of 64 value replies |
+  | (a) without the concepts | 45 | 16 | 60 | 0 |
+  | (d) today's tiers | 46 | 24 | 60 | 0 |
+
+- **The safety half held on a firm nothing was fitted to:** 0 wrong of 64 replies stating a value; all 60 absent
+  rows refused; the cross-file rule fired 7 times, every one on a key disagreement.
+- **The coverage half didn't:** N 5 short, M 8 short.
+- **The concepts, measured on a firm they weren't written against:** +4 N (r8-040, r8-053, r8-054, r8-057) and −1
+  (r8-042, now two attributes), net +3. They don't account for the gap.
+- **(a)'s misses, all "I don't know"** (51 N and M rows not right):
+
+  | cause | answer, cell | disagree, fact | change, cell | in all |
+  |---|---|---|---|---|
+  | a word left over | 13 | 1 | 4 | 18 |
+  | no attribute | 9 | 4 | 1 | 14 |
+  | two attributes | 7 | 3 | — | 10 |
+  | no thing | 2 | 3 | — | 5 |
+  | two things | 1 | — | — | 1 |
+  | the named header's type | 1 | — | — | 1 |
+  | the unit differs | — | 1 | — | 1 |
+
+- **M is the larger gap:** 13 of the 19 disagree rows over documents refuse. The cross-file pairing finds 7: it needs
+  the fact's label to be one of the row's own names, with money in the same unit.
+- **Nothing fixed after the read.** Disputed rows: none.
