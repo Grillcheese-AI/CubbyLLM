@@ -35,7 +35,9 @@ KINDS = [  # (regex on the folded question, the types it takes); the first that 
     (r"^(?:has|have|is|are|was|were|does|did)\b|^est-ce\b", {"status", "text"}),   # a yes or no (YESNO)
 ]
 YESNO = {"status", "text"}
-FRAMING = {"currently", "actuellement", "recorded", "enregistre", "according", "selon", "register", "registre",
+FRAMING = {"show", "shows", "say", "says", "give", "gives", "indicate", "indicates", "indique", "indiquent", "prevu",
+           "prevus", "prevue", "prevues",                # how a file is asked about (fitted rule 17)
+           "currently", "actuellement", "recorded", "enregistre", "according", "selon", "register", "registre",
            "listed", "file", "files", "fichier", "fichiers", "our", "notre", "nos", "firm", "entreprise"}
 FITTED = ("the row whose key is the mention, over rows that mention it", "never the key as the attribute",
           "a named header fixes the attribute (a type mismatch refuses)",
@@ -49,7 +51,9 @@ FITTED = ("the row whose key is the mention, over rows that mention it", "never 
           "a join: the named id followed to its one row, its name the answer (r3-076)",
           "the kind's own words are never left over; a yes or no names its value (r2-015, r2-024)",
           "a document fact of the same thing, kind and unit is a second value (across.py; Cowork 16:19)",
-          "a row named by its words: every word and number of its name, the longest name, none left over (Cowork 16:26)")
+          "a row named by its words: every word and number of its name, the longest name, none left over (Cowork 16:26)",
+          "the glossary: running and runs with lead, due and echeance with deadline (r4-183, r4-185, r4-186)",
+          "a closed list of framing words: show, say, give, indicate, prevu (r4-181, r4-184)")
 
 
 def _own_names(r: dict) -> set[str]:

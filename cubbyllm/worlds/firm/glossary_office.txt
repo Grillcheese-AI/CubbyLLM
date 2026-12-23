@@ -17,7 +17,7 @@ year years annee annees since depuis
 day days daily per jour jours journalier journaliere quotidien quotidienne
 hour hours hourly heure heures horaire horaires
 client clients customer customers sent billed recipient destinataire envoye envoyee
-manager managers lead leads head heads leader directs directed dirige dirigee diriger gestionnaire chef responsable
+manager managers lead leads head heads leader directs directed dirige dirigee diriger gestionnaire chef responsable running runs
 open opens opened closed closes ouvert ouverte ouverts ferme fermee fermes fermeture ouverture
 holiday holidays feast ferie feries fete fetes conge
 licence license plate plates registration plaque immatriculation
@@ -34,7 +34,7 @@ phone telephone tel mobile cellulaire portable
 address adresse adresses
 due owing outstanding exigible du
 paid payment payments settled paye payee paiement paiements regle
-deadline deadlines delai delais limite
+deadline deadlines delai delais limite due echeance echeances
 contact contacts interlocuteur
 employee employees staff hire hired personnel employe employes embauche embauchee
 department departments service services
