@@ -17,7 +17,7 @@ the claim's own tense, and its certified answer decides (Cowork, 2026-12-23):
 - **can't confirm:** everything else. Absence is never a "no", and nothing here is ever a "yes" without the loop.
 
 ``verdict`` returns the verdict and its reply (None for "can't confirm": the caller says its own don't-know line, with
-the lookup offer). Wired: STANDALONE until the hook in ``CubbyBrain._turn`` and ``post._board_turn`` (order 0017).
+the lookup offer). Wired: WIRED (``CubbyBrain._turn`` and ``post._board_rec`` call ``turn``, behind ``CB_CLAIM_CHECK=1``).
 """
 from __future__ import annotations
 
@@ -29,7 +29,7 @@ import re
 from . import claim, premise
 from .planner import normalize
 
-__wiring__ = "STANDALONE"
+__wiring__ = "WIRED"
 
 RELATIONS = pathlib.Path(__file__).with_name("claim_relations.json")
 # Relations whose value is fixed in time: a past-tense claim on one can be a "no" (Code A's hand list, Cowork 2026-12-23)

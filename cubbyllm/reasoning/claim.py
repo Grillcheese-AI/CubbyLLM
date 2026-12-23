@@ -16,15 +16,14 @@ The reading is deliberately narrow: a wrong reading of a sentence could turn a c
   holds. The same for "Is the R of S X?", where S ends and X begins.
 - The tense gives the time: "was / were / était" is the past, "is / are / est" the present.
 
-Wired: STANDALONE until the verdict is wired (order 0017's next step: ``CubbyBrain._turn`` and the ask loop's path,
-beside 0135's premise check).
+Wired: WIRED (``claim_turn``, which ``CubbyBrain._turn`` and ``post._board_rec`` call behind ``CB_CLAIM_CHECK=1``).
 """
 from __future__ import annotations
 
 import os
 import re
 
-__wiring__ = "STANDALONE"
+__wiring__ = "WIRED"
 
 FLAG = "CB_CLAIM_CHECK"
 X_MAX = 6                                                # the words a claimed value may have
