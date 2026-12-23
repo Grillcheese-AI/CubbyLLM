@@ -570,3 +570,87 @@ by-value count (24 of 36) beside. The scorer was right: the reply dropped the ce
   head) reaches the "Lead" header, and ends it.
 - **Disputed rows:** none.
 
+### Round 4's misses by cause, and the design note for a typed reading (Code A, 2026-12-23; Cowork's ruling of 15:40)
+**Round 4's misses** (`validation/logs/diag_0139_r4_2026-12-23.json`; both flags on; round 4 is a development set now):
+
+| cause | N (24 missed of 46) | M (22 short of 36) |
+|---|---|---|
+| nothing scored | 13 (a word missing from the key's row: 9; no header: 3; type: 1) | 7 (a word missing from the row: 7) |
+| a question word no file holds | 9 | 11 |
+| a cell tie | 1 | 3 |
+| a passage kept out | 1 | 1 |
+
+**The design note: a typed reading** (for Cowork's ruling; no production code yet).
+1. **The files are typed when read.**
+   - A table becomes rows. Each has a key (its first cell: a project, invoice, person, client, unit id) and aliases
+     (its name-like cells), and each cell has a header, a value and a type: date, amount, id, person, organisation,
+     status, number or text.
+   - The types come from the files themselves: ids by pattern, dates and amounts by form, people and organisations
+     from the firm's own staff, client and supplier tables.
+   - A "Label: value" line becomes a fact of its document, typed the same way.
+2. **The question is read into three parts:**
+   - the kind asked: who, when, how much, which id or number, what status;
+   - the thing: it must resolve to exactly one key the files hold, the row whose key is the mention before rows that
+     only mention it;
+   - the attribute: one header or label, through the glossary.
+   - Plus any time words, which go through the time check.
+3. **It answers only when all three bind, and every content word is used by one of them.** A word left over means "I
+   don't know". The answer's type must be the type asked. A header named fixes the attribute, and a type mismatch
+   then refuses (or resolves through a join: the Client column's C-105, through the client list). The type never
+   falls back to another column. "Who" takes a person or an organisation the files name, never "all staff".
+4. **The lookup is exact:** a row's key and a column, or a labelled fact about that document, read again at its place
+   as now. Passages stay behind their flag, under the same type check.
+
+**Reuse: the firm's typed facts as a world for the ask loop.** It can, with four things to build:
+- **The fit:** subject = the row's key, with its aliases as the names it answers to; relation = the header; object =
+  the value. The loop already reads a question into a subject and a relation, certifies the answer through the VM,
+  and refuses a plan that does not cover the question (`plan_does_not_cover_question`, the same rule as "a word left
+  over"). It also checks the kind asked against the answer's class (0066's checks, `CB_ANSWER_CLASS`).
+- **What blocks it today:**
+  1. **The place.** The firm's reply cites the file and the cell. The loop certifies a fact, not a place. The firm
+     world must map each fact to its place (as the store worlds' `fact_items` map a fact to its item), and the reply
+     must carry it.
+  2. **Disagreements and changes.** The loop refuses a hop with two values (ambiguous). The firm must show both values,
+     each at its place, which needs an output that names both and cites both.
+  3. **Isolation.** In client mode the firm world must answer the firm's questions alone. No public world may answer
+     them, and no firm fact may reach a public lookup.
+  4. **Cost.** The loop plans through the 450M seat on the card, about 3 s a question, against the firm reader's
+     milliseconds.
+- **A recommendation:** the typed rows and facts as a world, and the loop as the reader, with those four built. Then
+  the firm product runs on the same certified path as the rest of Cubby, and 0017's claim checks work on a firm's files
+  too.
+
+**The kills, stopped by construction:**
+- **F002** ("à qui … doit-il être déclaré"): the gifts sentence holds no "who" for "déclaré". The attribute does not
+  bind, and the verb is a word left over: "I don't know".
+- **r2-158** ("How long are the easements?"): "how long" asks a measure, and the register's due date is a date. The
+  types differ: no answer.
+- **r2-200** (the next staff meeting, after 12 January): the thing is the newest note, through the time words. The old
+  note's "Next meeting" is about another note's day, so it does not bind.
+- **r3-195** ("our new field technician"): "new" is a time word, and the directory's technician's 2018 start is before
+  the firm's present. The thing is someone the directory does not hold, and "new" stays a word left over: "I don't
+  know".
+- **r4-047** ("Who presented the year"): the attendance line's label "Present" is not "presented". The attribute binds
+  by its header or label word, never by a shared stem in another sense, and "all staff" is not a person or an
+  organisation the files name. The type fails: "I don't know".
+
+**Coverage from the spent rounds** (`validation/typed_estimate_0139.py`, a prototype of steps 1 to 3 for table cells
+only, the glossary on; `validation/logs/typed_estimate_0139_2026-12-23.json`):
+
+| round | N bound at the key's place | M bound at the key's place | bound at another place |
+|---|---|---|---|
+| 1 | 6 of 20 | 15 of 16 | 0 |
+| 2 | 13 of 42 | 10 of 36 | 0 |
+| 3 | 11 of 47 | 7 of 35 | 0 |
+| 4 | 11 of 46 | 5 of 36 | 0 |
+
+- **Read this as a floor, not a forecast.** The prototype binds table cells only: no "Label: value" fact, no
+  passage, crude kind words. Today's tiers answer more N (round 4: 22, with 1 wrong).
+- **Its zero at another place was fitted too:** three of its rules were found by reading these same rounds' wrong
+  binds. The first version had 15 wrong-place binds over the four rounds; the rules (the row whose key is the mention;
+  never the key as the attribute; a named header fixes the attribute) brought them to 0. A fresh round is the only fair
+  test of that zero.
+- **Where it refuses most:** a word left over (N: 8, 12, 16 and 12 across the four rounds), no attribute named or
+  typed, and no thing. The glossary and a fact binding would reach some of them; a word left over is the line doing
+  its job.
+

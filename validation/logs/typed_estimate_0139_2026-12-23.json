@@ -1,0 +1,95 @@
+{
+ "questions.jsonl": {
+  "N": {
+   "rows": 20,
+   "refused": 14,
+   "bound_right_place": 6,
+   "refused_by": {
+    "no_thing": 2,
+    "word_left_over": 8,
+    "two_attributes": 3,
+    "no_attribute": 1
+   }
+  },
+  "M": {
+   "rows": 16,
+   "bound_right_place": 15,
+   "refused": 1,
+   "refused_by": {
+    "no_attribute": 1
+   }
+  }
+ },
+ "firm_0139_round2.local.json": {
+  "N": {
+   "rows": 42,
+   "bound_right_place": 13,
+   "refused": 29,
+   "refused_by": {
+    "type": 4,
+    "word_left_over": 12,
+    "no_attribute": 5,
+    "no_thing": 5,
+    "two_attributes": 3
+   }
+  },
+  "M": {
+   "rows": 36,
+   "refused": 26,
+   "bound_right_place": 10,
+   "refused_by": {
+    "word_left_over": 13,
+    "no_thing": 11,
+    "no_attribute": 2
+   }
+  }
+ },
+ "firm_0139_round3.local.json": {
+  "N": {
+   "rows": 47,
+   "refused": 36,
+   "bound_right_place": 11,
+   "refused_by": {
+    "type": 3,
+    "no_thing": 10,
+    "word_left_over": 16,
+    "no_attribute": 5,
+    "two_attributes": 2
+   }
+  },
+  "M": {
+   "rows": 35,
+   "refused": 28,
+   "bound_right_place": 7,
+   "refused_by": {
+    "no_thing": 17,
+    "no_attribute": 1,
+    "word_left_over": 10
+   }
+  }
+ },
+ "firm_0139_round4.local.json": {
+  "N": {
+   "rows": 46,
+   "refused": 35,
+   "bound_right_place": 11,
+   "refused_by": {
+    "no_thing": 8,
+    "word_left_over": 12,
+    "type": 2,
+    "no_attribute": 10,
+    "two_attributes": 3
+   }
+  },
+  "M": {
+   "rows": 36,
+   "refused": 31,
+   "bound_right_place": 5,
+   "refused_by": {
+    "no_thing": 16,
+    "word_left_over": 10,
+    "no_attribute": 5
+   }
+  }
+ }
+}
