@@ -894,3 +894,23 @@ set on them).
 - **What this points to (a proposal, not started):** first more fibres a channel (a binomial draw at 16 kHz with the
   dead-time correction, so phase locking is kept, behind a cochlea option, off by default), then the nucleus's cells
   read again on the larger nerve. Its grid is written here before it runs.
+
+**17. More fibres: the grid, written before it runs** (Cowork's yes, 2026-12-23 10:00; development speakers only).
+- **The check half is spent** (Cowork): it is never read again for a gate. The next gated read is Nick's five fresh
+  takes, once, at settings frozen before it.
+- **The change** (a cochlea option, `population`, off by default: today's per-fibre draw, bit for bit):
+  - each channel's fibres drawn as a population: for each spontaneous-rate class, its count of spikes a sample is
+    binomial over the class's fibres, at the class's rate corrected for dead time (rate / (1 + rate × 1.75 ms), the
+    absolute 0.75 ms and the relative 1 ms refractory periods together). At 16 kHz, so phase locking is kept.
+  - the classes keep today's shares (1 low, 2 mid, 3 high in every 6).
+  - the nucleus sees each channel's count scaled by 6 / N, so its thresholds, set on 6 fibres, keep their meaning: the
+    mean drive is today's; only the sampling noise falls.
+- **The points:** N = 6 a channel (the population draw at today's count: what the draw's form changes alone), 30 and
+  60. Today's per-fibre nerve (the nerve check, section 16) is the reference.
+- **What is read:** the tuning half (74 speakers), clean and at 10 dB, the reflex off; manner under `FROZEN` (the cap,
+  ten folds by speaker) at the nerve's spikes and at the bushy and chopper cells.
+- **The pick:** the smallest N whose nerve spikes come within 2 points of the nerve's rates (78.3% clean, 68.3% at
+  10 dB) at both levels; if none does, the largest. Nothing about the nucleus or the cortex enters the pick.
+- **Then:** the nucleus at the pick, compared with the nerve's spikes; if it still loses more than 3 points, its own
+  grid is written here first. A1 and the STG are read again on the pick after that, still on the tuning half.
+- **Cost:** about 20 minutes a point on three processes; no card.
