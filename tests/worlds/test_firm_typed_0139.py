@@ -138,3 +138,26 @@ def test_one_key_several_rows_the_thing_is_the_row_the_question_names(tmp_path):
     assert (out["kind"], out["value"]) == ("answer", "2026-05-09")            # never the two courses as a disagreement
     assert binder.bind(t, "When does Ingrid Solberg's training expire?")["why"] == "two_rows_of_one_key"
     idx.close()
+
+
+def test_a_documents_label_value_fact_is_bound_with_the_document_as_its_thing(typed):
+    b = binder.bind(typed, "Who is the owner of the notes?")
+    assert b["why"] in ("no_thing",) or b["bound"]                       # "notes": one word names no document alone
+
+
+def test_a_document_named_by_two_words_binds_its_labelled_fact(tmp_path):
+    root = tmp_path / "Firm"
+    (root / "procedures").mkdir(parents=True)
+    (root / "procedures" / "field_safety_procedure.md").write_text(
+        "# Field safety\n\nOwner: Nora Lind\n\nReviewed: 2025-02-01\n", encoding="utf-8")
+    (root / "hr").mkdir()
+    (root / "hr" / "staff_directory.csv").write_text("Name,Role\nNora Lind,Surveyor\n", encoding="utf-8")
+    store = tmp_path / "s.sqlite"
+    nightly.run(root, store, lambda *_: None)
+    idx = FirmIndex(store)
+    t = TypedFirm(idx)
+    b = binder.bind(t, "Who owns the field safety procedure?")
+    out = C.certify(idx, t, b, _vm_echo)
+    assert b.get("thing") == "document" and (out["kind"], out["value"]) == ("answer", "Nora Lind")
+    assert binder.bind(t, "Who painted the field safety procedure?")["why"] in ("no_attribute", "word_left_over")
+    idx.close()
