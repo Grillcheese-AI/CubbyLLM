@@ -866,3 +866,31 @@ only, the glossary on; `validation/logs/typed_estimate_0139_2026-12-23.json`):
   - **Round 1's gap, by the key's place** (`tiers_0139_step4_glossary_r1_2026-12-23.json` against
     `typed_read_0139_step4_r1_2026-12-23.json`): table cells (20 rows), typed 16 and tiers 15; document places (80 rows),
     tiers 13 and typed 0. The whole gap is document rows answered from passages, which the typed path does not read.
+
+### Round 5's four configurations, frozen at `262be37` (Code A, 2026-12-23; Cowork's ruling of 16:39)
+- **(a) The line: the typed path alone.**
+  `python validation/typed_read_0139.py --then none --questions file --file F --sha256 H --out L`
+  (`CB_FIRM_GLOSSARY=1`).
+- **(b) The typed path, then a passage under the typed check where the binder finds no thing** (`typed_passage.py`):
+  - the five passage conditions, the guards, facts first;
+  - one passage place, never a cell;
+  - the kind checked on the VM's side, and a date must be a date ("for 2026" refuses);
+  - the VM's certificate, the place read again.
+  - Its rules are counted as fitted: **the fitted count is 18.**
+  - `--then passages`, `CB_FIRM_GLOSSARY=1`.
+- **(c) The typed path, then today's tiers wherever it refuses:** `--then tiers`, `CB_FIRM_GLOSSARY=1 CB_FIRM_PASSAGES=1`.
+- **(d) Today's tiers alone:** `python validation/exp_0139_firm.py --questions file ...`,
+  `CB_FIRM_GLOSSARY=1 CB_FIRM_PASSAGES=1`.
+- **On the spent rounds** (`typed_read_0139_{passages,tiers}_r{1,2_corrected,3,4}_2026-12-23.json`; (a) is
+  `typed_read_0139_step4_*`, (d) is `tiers_0139_step4_glossary_*`). Answer rows right, and wrong:
+
+  | round | (a) | (b) | (c) | (d) |
+  |---|---|---|---|---|
+  | 1 (100 answer rows) | 16, 0 | 20, 0 | 30, 0 | 28, 0 |
+  | 2, corrected key | 28, 0 | 32, 0 | 43, 0 | (N 27, M 27), 0 |
+  | 3 | 29, 0 | 30, 0 | 42, 0 | (N 34, M 21), 0 |
+  | 4 | 22, 0 | 23, 0 | 29, **1 (r4-047)** | (N 22, M 16), **1 (r4-047)** |
+
+  - (b) refuses F002 and r4-047.
+  - (b)'s N and M equal (a)'s: its passages answer only non-cell rows.
+  - (c) brings back today's tiers' r4-047, as Cowork expected.
