@@ -814,6 +814,16 @@ write a label the store holds, and inside the seed literal only the prompt's slo
 refusals were not the spelling: coverage and levers 4 and 6 read the question's own word ("born"), and the constraint
 removed it. `CB_EMIT_TRIE` stays off.
 
+**Known failure (2026-12-23, order 0017's claims bench, run 2; Code A, at Cowork's request; the status is unchanged):
+a certified answer about the wrong item, through the seed.** Two certified answers on the served brain were about
+another item named by the last word of the asked name:
+- "What was the place of birth of Pieter Brueghel l'Ancien?" was seeded "ancien" and certified "Marseille" ("Marseille
+  is the place of birth of ancien").
+- "What was the place of birth of Sabine Bau?" was seeded "bau" and certified "Takarazuka".
+The store holds the right values (Bree and Breda; Würzburg), so the data is right and the entity resolution is wrong. The VM certifies the
+fact it was handed, not that the item is the one asked about: **certified is not correct.** Log:
+`validation/logs/claims_0017_store_run2_2026-12-23.jsonl` (claims c035, c041).
+
 **H-E16 — (added 2026-09-29) The branch runner is the graph-of-thought walk generalised: every alternative — an
 ambiguous hop, a counterfactual, a timeline — is a branch run in its own VM, and the decision among branch reports is a
 certified CubeLang decision program, not a host heuristic.** Source: the owner, 2026-09-29 ("do not forget GoT and

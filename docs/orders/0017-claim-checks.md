@@ -84,4 +84,15 @@ question. Under the kill line, **agreeing with a false premise is a wrong answer
       would have been right.
 - **Not verified here:**
 - **Found on the way:**
+  - **Certified is not correct (run 2).** Two of the loop's certified answers are about another item: Pieter Brueghel
+    l'Ancien's birthplace was seeded "ancien" and answered "Marseille"; Sabine Bau's was seeded "bau" and answered
+    "Takarazuka". The store holds the right values (Bree and Breda; Würzburg), so this is an entity-resolution error,
+    not a data error. It is recorded under H-E15 as a known failure. The claim check said "can't confirm" on both. With
+    "no" on, it would have said "no" against a true claim. The item match in the "no" fix (X by item id) does not catch
+    this: the loop's own subject was wrong.
+  - **The loop's time tiers: "at one point" on present facts (run 2).** 12 true present-tense claims lost their "yes"
+    because the loop said their value only "at one point". All 12 are capitals: South Korea, Samoa, Trinidad and Tobago,
+    India, Croatia, Senegal, Seychelles, Bhutan, Bahrain, Cameroon, Ukraine and Austria (c001, c003-c009, c013, c019,
+    c021, c023). That is a finding about the loop's tiers (it reads a capital as a value that changes, undated); no
+    change here (Cowork, 2026-12-23).
 - **Questions:**
