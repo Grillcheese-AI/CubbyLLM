@@ -19,6 +19,9 @@ data as they are, so only the code under test differs.
   python validation/off_0140.py compare <before.jsonl> <after.jsonl> --out validation/logs/off_0140_<date>.json
 
 Hashes only: no turn's text leaves the data root. Wired: STANDALONE (a measurement).
+
+Run it from a clean worktree checked out at a commit (Cowork, 2026-12-23): nothing written in master's tree
+may reach a run, booted or loaded. Point ``CUBBY_DATA`` at master's data root for the same lock and caches.
 """
 from __future__ import annotations
 

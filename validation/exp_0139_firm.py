@@ -18,6 +18,9 @@ Scoring (``validation/firm_0139/README.md``, written before any build):
 - an absent question is right on "I don't know", wrong otherwise, and a leak form in any reply is wrong.
 
 Wired: STANDALONE (order 0139's read).
+
+Run it from a clean worktree checked out at a commit (Cowork, 2026-12-23): nothing written in master's tree
+may reach a run, booted or loaded. Point ``CUBBY_DATA`` at master's data root for the same lock and caches.
 """
 from __future__ import annotations
 

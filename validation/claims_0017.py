@@ -8,6 +8,9 @@ Scored by the order's lines (pre-registered):
 - **wrong:** a yes on a false, near or unknown claim; a no or not quite on a true one. The line: 0.
 - **invariance:** one verdict for the three phrasings of a claim, for 100% of claims.
 - **near misses:** of the not-quite replies, at least 80% state the held value.
+Run it from a clean worktree checked out at a commit (Cowork, 2026-12-23), as bench 3 runs: the board's path imports
+the claim check on its first claim turn, not at boot, so anything written in master's tree mid-run is what a run from
+master measures (2026-12-23: a draft did exactly that). Point ``CUBBY_DATA`` at master's data root for the same lock.
 A phrasing the turn does not read as a claim is counted apart (``not_read``), with what it said; one read with
 another X or S than the set's is counted apart too (``misread``), and is wrong when it gives a yes, no or not quite.
 

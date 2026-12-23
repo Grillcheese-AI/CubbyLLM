@@ -12,6 +12,9 @@ stopped (``run_c``'s records are one line a question, and a question already wri
   python3 validation/bench3_0084.py --out <folder, off the repo> [--chunk 400] [--until 07:30] [--n 2032]
 
 Wired: STANDALONE (order 0084's bench).
+
+Run it from a clean worktree checked out at a commit (Cowork, 2026-12-23): nothing written in master's tree
+may reach a run, booted or loaded. Point ``CUBBY_DATA`` at master's data root for the same lock and caches.
 """
 from __future__ import annotations
 
