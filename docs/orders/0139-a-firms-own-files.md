@@ -399,8 +399,11 @@ by-value count (24 of 36) beside. The scorer was right: the reply dropped the ce
 - **`babc407` explains the whole fall:**
   - 51 answer rows that were right at `f6c3501` say "I don't know" at `babc407`, and **all 51 were answered from a
     passage**. None is right again on master.
-  - The same commit ended both of the 16th's wrong answers: F002 (a passage) by the passage rule, and F020 (a cell),
-    presumably by its other rules (the tie, the re-read).
+  - The same commit ended both of the 16th's wrong answers: F002 (a passage) by the passage rule, and **F020 (a cell)
+    by the tie rule**. "Quel est le numéro de client de la Ferme Bellerive ?" On the 16th it was answered "C-108" from
+    the project register (`Register!B10`) while the client list tied. The value was right, but the place was not the
+    key's (`Active!A9`), so it was scored wrong. At `babc407` the tie refuses the whole question, and no other table
+    answers in its place: the commit's own message names F020 as that rule's case.
   - It gained 1.
   - So the passage rule cost 51 right answers to stop 1 wrong one.
 - **How the one passage went wrong (F002):** "À qui un cadeau d'une valeur de plus de 75 $ doit-il être déclaré ?"
