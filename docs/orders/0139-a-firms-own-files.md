@@ -804,3 +804,9 @@ only, the glossary on; `validation/logs/typed_estimate_0139_2026-12-23.json`):
   - **The fitted count:** 13.
   - **M is far below on every round.** The typed path says "the files disagree" only when one key and one header hold
     two values. M's rows mostly disagree across a table and a document (the rate card against the fee schedule PDF).
+- **Coverage step 4, first part, measured** (`9c5c6f3`; `validation/logs/typed_read_0139_step4a_r{1,2,2_corrected,3,4}_2026-12-23.json`):
+  - **What changed:** the thing's own table words are matched through the glossary too ("facture", "projet").
+    The glossary already held these words, so this is not a fitted rule.
+  - **Result:** N 15, 27, 29 and 21 against the bars 28, 27, 34 and 22. M 16, 10 and 8.
+  - Absent 60 of 60; 0 wrong on the corrected key (round 2's original key: r2-164 only).
+  - The fitted count is still 13.
