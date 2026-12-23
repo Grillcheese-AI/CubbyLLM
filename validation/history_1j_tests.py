@@ -56,13 +56,16 @@ class Context:
 
 
 class Test:
-    def __init__(self, cx: Context, ka: str, kb: str, lags, cut: int):
+    def __init__(self, cx: Context, ka: str, kb: str, lags, cut: int, sources=None, places=None):
+        """``sources(q)``: A's places for B's place q (default the place tables, as 1i-1j); ``places``: B's places
+        to read (default all of B's). 1k passes both, and a cut below every year, so nothing is learned."""
         self.cx, self.ka, self.lags = cx, ka, tuple(lags)
+        sources = sources or (lambda q: cx.P.sources(ka, cx.ev[ka], kb, q))
         self.aplaces = cx.a_places(ka)
         tuples, cols = {}, {c: [] for c in ("t", "own", "y", "learn", "place", "tup")}
-        places = []
-        for q in sorted(cx.ev[kb]):
-            srcs = tuple(cx.P.sources(ka, cx.ev[ka], kb, q))
+        wanted, places = (places if places is not None else cx.ev[kb]), []
+        for q in sorted(wanted):
+            srcs = tuple(sources(q))
             if not srcs:
                 continue
             t, own, y = cx.b_rows(kb, q)

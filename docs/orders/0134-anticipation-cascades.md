@@ -592,7 +592,14 @@ January values (1500-1504) were seen in the file's own example lines. They are n
   - **Strata:** B's place × era × own-past bin. **Measure:** the MH rate ratio.
   - **p:** the shared-offset block permutation, 1,000 draws, seed 0, two-sided. **Interval:** 25-year blocks
     pooled over places, 1,000 resamples, seed 0.
-  - **Bonferroni over the 3 leads** in place of BH: a lead's p must be at most 0.1 / 3 = 0.033.
+  - **Bonferroni over the 3 leads** in place of BH, at the usual family-wise 5% (Cowork, 12:04): a lead's p must
+    be at most 0.05 / 3 = 0.0167.
+  - **REACHES' terms, read first** (Cowork, 12:04; study 37720's ISO record, saved beside the data): its three
+    `otherRestrictions` fields are a citation ("Cite as: Wang, P.-K.; Lin, K.E. (2023-03-13) ... doi:10.25921/nqcg-7e62"),
+    "None", and NOAA's standard cite-and-disclaimer text. No limit on use is stated, so research use stands, with
+    the citation; recorded in the manifest.
+  - **Dobrovolny and the grape harvests share documentary sources in Central Europe** (Cowork, 12:04): the shared
+    offset and the year blocks move every place together, so that overlap cannot inflate the ratio or its interval.
 - **The 1k manifest** (`validation/logs/history_1k_manifest_<date>.json`, committed before the read):
   - for each lead, the records, places, testable rows and B events (B alone);
   - the bin edges and the rows left out by source;
@@ -844,7 +851,7 @@ The count never changes whether a link acts: the record decides that.
 
 - **Step 1k** (Build 4o; proposed, for Cowork's review, before any of its records is read):
   - **Pass, per lead:** all of these hold, on the lead's new records:
-    - the block-permutation p is at most 0.033 (Bonferroni over 3, family-wise 0.1);
+    - the block-permutation p is at most 0.0167 (Bonferroni over 3, family-wise 0.05; Cowork, 12:04);
     - at least 20 B events fall in A's window;
     - the MH rate ratio is at least 1.25 (each lead's side is up);
     - the 95% interval over 25-year blocks lies wholly above 1.
