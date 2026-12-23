@@ -783,3 +783,24 @@ only, the glossary on; `validation/logs/typed_estimate_0139_2026-12-23.json`):
     still need the question to name one.
   - **Result:** N 14, 25, 25 and 18 against the bars 28, 27, 34 and 22. M 12, 9 and 7.
   - Absent 60 of 60; no new wrong; the fitted count is 8.
+- **Coverage step 3, measured** (`c8b5c91`; `validation/logs/typed_read_0139_step3_r{1,2,2_corrected,3,4}_2026-12-23.json`):
+  - **What was added:**
+    - joins: the named id is followed to its one row, and that row's name is the answer; each hop is certified on
+      the VM and its place read again;
+    - the kind list's column words ("paid") name the attribute;
+    - a yes or no binds the one cell whose value it names, else a status or text cell.
+  - **The first try lost A068** (round 1: "open" is a text cell, and the rule then asked for a status). Fixed
+    before this read.
+  - **Result:**
+
+  | round | N typed (bar) | M typed (bar) | absent | wrong |
+  |---|---|---|---|---|
+  | 1 | 14 (28) | — | 60 | 0 |
+  | 2, corrected key | **27 (27): the bar met** | 12 (27) | 60 | 0 |
+  | 2, original key | 27 | 12 | 60 | 2, the key gap |
+  | 3 | 27 (34) | 10 | 60 | 0 |
+  | 4 | 20 (22) | 7 | 60 | 0 |
+
+  - **The fitted count:** 13.
+  - **M is far below on every round.** The typed path says "the files disagree" only when one key and one header hold
+    two values. M's rows mostly disagree across a table and a document (the rate card against the fee schedule PDF).
