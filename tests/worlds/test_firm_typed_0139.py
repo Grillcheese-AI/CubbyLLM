@@ -201,3 +201,37 @@ def test_a_yes_or_no_binds_the_cell_whose_value_it_names(tmp_path):
     idx = FirmIndex(store)
     assert binder.bind(TypedFirm(idx), "Is the office open on Remembrance Day?")["triple"].obj == "Open"
     idx.close()
+
+
+def _rates_firm(tmp_path):
+    root = tmp_path / "Firm"
+    (root / "finance").mkdir(parents=True)
+    (root / "finance" / "rate_card.csv").write_text(
+        "Service,Unit,Rate (CAD)\nBuilding location certificate,fixed fee,750\nSurveyor,per hour,120\n"
+        "Easement description,fixed fee,560\n", encoding="utf-8")
+    (root / "finance" / "fee_schedule.md").write_text(
+        "# Fees\n\nBuilding location certificate: $780\n\nSurveyor: $120 per day\n\nEasement description: $560\n",
+        encoding="utf-8")
+    store = tmp_path / "s.sqlite"
+    nightly.run(root, store, lambda *_: None)
+    idx = FirmIndex(store)
+    return idx, TypedFirm(idx)
+
+
+def test_a_document_fact_of_the_same_thing_kind_and_unit_is_a_second_value(tmp_path):
+    idx, t = _rates_firm(tmp_path)
+    out = C.certify(idx, t, binder.bind(t, "What is the rate for a building location certificate?"), _vm_echo)
+    assert out["kind"] == "disagree" and [v["value"] for v in out["values"]] == ["750", "$780"]
+    assert {p["file"] for p in out["places"]} == {"finance/rate_card.csv", "finance/fee_schedule.md"}
+    named = C.certify(idx, t, binder.bind(t, "According to the fee schedule, what is the rate for a building location "
+                                              "certificate?"), _vm_echo)
+    assert named["source"] and named["values"][0]["value"] == "$780"
+    idx.close()
+
+
+@pytest.mark.parametrize("question", ["What is the rate for a surveyor?",              # per hour against per day
+                                      "What is the rate for an easement description?"])  # the same amount
+def test_another_unit_or_the_same_amount_is_no_disagreement(tmp_path, question):
+    idx, t = _rates_firm(tmp_path)
+    assert C.certify(idx, t, binder.bind(t, question), _vm_echo)["kind"] == "answer"
+    idx.close()

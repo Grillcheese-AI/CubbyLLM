@@ -47,7 +47,8 @@ FITTED = ("the row whose key is the mention, over rows that mention it", "never 
           "a column word the kind list holds counts for the attribute (r2-025)",
           "a yes or no asks the row's status (r2-024)",
           "a join: the named id followed to its one row, its name the answer (r3-076)",
-          "the kind's own words are never left over; a yes or no names its value (r2-015, r2-024)")
+          "the kind's own words are never left over; a yes or no names its value (r2-015, r2-024)",
+          "a document fact of the same thing, kind and unit is a second value (across.py; Cowork 16:19)")
 
 
 def _own_names(r: dict) -> set[str]:
@@ -134,6 +135,7 @@ def bind(typed, question: str) -> dict:
     used = named_words | {w for w in content if W.found(w, W.bag(cell["header"]))} | set(asked["types"])
     if want == YESNO:                                    # a yes or no names the value it asks about ("complete")
         used |= {w for w in content if W.found(w, W.bag(cell["value"]))}
+    used |= _source_words(typed, content)
     left = [w for w in content - used if w not in FRAMING and not _kind_word(w, want)]
     if left:
         return {"bound": False, "why": "word_left_over", "left": sorted(left)}
@@ -146,7 +148,7 @@ def bind(typed, question: str) -> dict:
         return {"bound": True, "plan": plan, "triple": second, "chain": [(first, row, cell), (second, far, name)],
                 "row": far, "rows": [far], "cell": name, "kind": sorted(want), "proposer": PROPOSER}
     plan = QuestionPlan(relations=[None], tail=f"{header.lower()} of {key}", n_hop=1)
-    return {"bound": True, "plan": plan, "triple": first,
+    return {"bound": True, "plan": plan, "triple": first, "question": question,
             "row": row, "rows": rows, "cell": cell, "kind": sorted(want) if want else None, "proposer": PROPOSER}
 
 
@@ -212,3 +214,15 @@ def bind_fact(typed, question: str, f: str, want, content: set[str]) -> dict:
     return {"bound": True, "plan": plan, "triple": Triple(obj=fact["value"], rel=fact["label"].lower(), subj=name),
             "row": row, "rows": [row], "cell": cell, "kind": sorted(want) if want else None, "proposer": PROPOSER,
             "thing": "document"}
+
+
+def _source_words(typed, content: set[str]) -> set[str]:
+    """The words naming a source ("according to the fee schedule"): one file's name, two or more of its words named."""
+    files = {r["file"] for r in typed.rows} | {f["file"] for f in typed.facts}
+    hits = []
+    for p in files:
+        name = {w for w in W.bag(p.rsplit("/", 1)[-1].rsplit(".", 1)[0].replace("_", " ")) if not w.isdigit()}
+        got = {w for w in content if W.stem(w) in name or w in name}
+        if len(got) >= 2:
+            hits.append(got)
+    return hits[0] if len(hits) == 1 else set()

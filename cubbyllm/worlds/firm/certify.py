@@ -70,6 +70,29 @@ def certify(idx, typed, bound: dict, run_fn) -> dict:
     x = _place_for_check(idx, cell)
     if x is None or not check.holds(idx, x):
         return {**out, "why": "place_not_held", "certified": True}
+    from . import across
+    other = [o for o in across.others(typed, row, cell)       # a document giving another value (across.py)
+             if (y := _place_for_check(idx, o)) is not None and check.holds(idx, y)]
+    if other:
+        vals = [{"value": cell["value"], "place": cell["place"]}] + [{"value": o["value"], "place": o["place"]}
+                                                                       for o in other]
+        src = _named_source(bound.get("question") or "", vals)
+        if src is not None:                              # "according to the rate card": that one first, the other said
+            vals.insert(0, vals.pop(src))
+        return {**out, "kind": "disagree", "why": "the files disagree", "across": True, "certified": True,
+                "values": vals, "places": [v["place"] for v in vals], "source": src is not None}
     places = [hc["place"] for _ht, _hr, hc in hops if hc is not cell] + [cell["place"]]
     return {**out, "kind": "answer", "why": None, "value": cell["value"], "type": cell["type"], "certified": True,
             "similarity": sim, "places": places, "fact": f"{t.obj} is the {t.rel} of {t.subj}"}
+
+
+def _named_source(question: str, vals: list[dict]) -> int | None:
+    """The one value whose file the question names by at least two of its name's words ("the rate card")."""
+    f = W.bag(question)
+    hits = []
+    for i, v in enumerate(vals):
+        name = v["place"]["file"].rsplit("/", 1)[-1].rsplit(".", 1)[0].replace("_", " ")
+        words = {w for w in W.bag(name) if not w.isdigit()}
+        if len(words & f) >= 2:
+            hits.append(i)
+    return hits[0] if len(hits) == 1 else None

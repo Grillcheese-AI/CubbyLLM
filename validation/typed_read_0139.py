@@ -78,7 +78,7 @@ def main(argv=None) -> int:
                 out = certify.certify(idx, typed, b, vm)
                 rec = reply(out)
                 rec["score"] = E.score(q, rec, run)
-                rec["why"], rec["proposer"] = out.get("why"), out.get("proposer")
+                rec["why"], rec["proposer"], rec["across"] = out.get("why"), out.get("proposer"), bool(out.get("across"))
                 recs[q["id"]] = rec
                 tally[(q["kind"], rec["score"])] += 1
                 if rec["kind"] == "dont_know":
@@ -100,6 +100,10 @@ def main(argv=None) -> int:
              "absent_dont_know": sum(r2[q["id"]]["score"] == "right" for q in qs if q["kind"] == "absent"),
              "answer_rows_right": sum(r2[q["id"]]["score"] == "right" for q in qs if q["kind"] == "answer"),
              "wrong": wrong, "n65": math.ceil(0.65 * len(N)), "m70": math.ceil(0.70 * len(M))}
+    fired = [q for q in qs if r2[q["id"]].get("across")]  # across.py (Cowork 16:19): each firing, and the key's kind
+    lines["across_fired"] = len(fired)
+    lines["across_on_disagree_rows"] = sum(q["kind"] == "disagree" for q in fired)
+    lines["across_on_other_rows"] = sorted(q["id"] for q in fired if q["kind"] != "disagree")   # a wrong bind each
     log["lines"] = lines
     print(json.dumps({k: v for k, v in lines.items()}), flush=True)
     shutil.rmtree(work, ignore_errors=True)
