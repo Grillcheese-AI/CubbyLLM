@@ -949,6 +949,43 @@ The count never changes whether a link acts: the record decides that.
 
 ## Report
 <!-- the taker fills this in, one block a step, then sets status: review -->
+**Step 1i's worlds, served (Code C, 2026-12-23; Cowork, 12:31: "the place-and-year worlds mounted through
+`add_world` from the fact-record table, with rights classes enforced").**
+- **Files:**
+  - `cubbyllm/worlds/year_worlds.py`: the fact record, the table, a world's view and the mount. `CB_YEAR_WORLDS`,
+    off by default.
+  - `cubbyllm/worlds/year_worlds_say.py`: a question asked of one world, answered in English or French.
+  - `validation/builders/year_facts_1i.py`: builds the table.
+  - Tests: `tests/worlds/test_year_worlds.py`, 7.
+- **The table** is `$CUBBY_WORLDS/history_1i/facts.sqlite`, with 135,054 facts over 259 places:
+  - climate 9,250 (PAGES 2k), weather 2,140 (Dobrovolny, REACHES), harvest 5,963 (grapes), volcanism 256
+    (eVolv2k, every eruption), drought 76,696 (OWDA, NADA), prices 39,350 (Allen-Unger);
+  - war 1,399, all **internal** (Brecke states no licence).
+  - Each record carries its span, layer, kind, season and unit, and its source with the reference text the file
+    itself prints. It also carries the licence, the rights class, the file, the file's sha256, when it was
+    recorded, and `retired`.
+  - Units come from the files: °C against 1961-1990 (PAGES 2k's READ ME, Dobrovolny's header); "days after 31
+    August" (Daux); REACHES' index "dimensionless"; Allen-Unger's own Standard Currency per Standard Measure.
+  - A rebuild moves the old table to `_discard/`.
+- **A world `"<place>@<year>"`** holds:
+  - the place's own facts whose span covers the year;
+  - then its parents', its hemisphere's and the world's, each saying which place it is about.
+  - Internal facts and retired ones never enter it, except in the audit view (owner or auditor).
+- **Mounting:** `mount()` hands each world's served fact lines to MoWM's own `add_world(name, facts)`. Nothing new
+  is built in `mowm/`.
+- **The question** (tested on the real table): "What was the 1816 summer like in Central Europe?"
+  - The answer: "In 1816, in Central Europe: the summer (June to August) was 2.7 °C colder than the 1961–1990
+    average; across Europe, the year was 1.6 °C colder than the 1961–1990 average."
+  - French: "En 1816, en Europe centrale : l'été (juin à août) a été plus froid de 2,7 °C …".
+  - The reply names no source, as CLAUDE.md's rule on sources requires; the reply object keeps every fact with its
+    source, and the audit view adds them to the text.
+  - A place or year with no served fact gets the don't-know line.
+- **Not verified here:**
+  - the mount into a real `MoWMPossibility`: it needs MoWM's environment and an encoder, so the test uses a
+    stand-in with the same `add_world`;
+  - no turn calls the worlds yet: wiring them into the router is later work.
+- **Not in the table yet:** Mitchell (internal), the NCEI earthquakes and EM-DAT (internal).
+
 **Steps 1h-1l, closed (Code C, 2026-12-23; Cowork, 12:31: "the series 1h to 1l stops here, as planned").**
 - **The 0/1 kills were a limit of the measure.** Yearly yes/no events (1h-1k) found eruption → cold at about 1.3
   as a rate ratio on every record, and none could confirm it.
