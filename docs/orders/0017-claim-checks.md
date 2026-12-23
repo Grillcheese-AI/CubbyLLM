@@ -45,6 +45,22 @@ question. Under the kill line, **agreeing with a false premise is a wrong answer
 
 ## Report
 <!-- Claude Code fills this in, then sets status: review -->
+- **The verdict rule, as run** (Cowork's answers of 2026-12-23; this part written before the bench's second run):
+  - **The reading:** a claim's possible splits (X, the R of S) are asked to the ask loop in turn, as "What was/is the
+    R of S?" in the claim's tense. The first split the loop certifies an answer for is the claim's reading. A split no
+    world and no loop certifies leaves the claim "can't confirm".
+  - **yes:** the loop's certified answer is X, said in the loop's tier ("as of <year>", hedged when attributed). A
+    present-tense claim on a relation that changes is "yes" only when the loop said it "as of" its date.
+  - **no:** the loop certifies another value; R is a single-value relation (the single-value or single-best-value
+    constraint, read from the store's dump); the tense allows it (the present, or the past on a relation fixed in
+    time); and X is none of the values held for R of S. **Held** means every value the loop's trace shows at its last
+    hop, plus `premise.screen`'s values where a world has `lookup()`. If the trace does not list the hop's values,
+    there is no "no" at all, and the Report says so; values are not read any other way.
+  - **not quite:** a "no" whose X the worlds hold for S under another relation; the office case is left out.
+  - **can't confirm:** everything else; absence is never a "no".
+  - **The first run** (`b4b5723`, 2026-12-23) settled the reading with `premise.screen` alone: 597 of 600 turns read
+    "not held", because the served brain's Wikidata5M world has no `lookup()`. It gave 0 wrong and was 100% invariant,
+    but it never reached the loop. It stays in the log, beside the second run.
 - **Commits:**
 - **Files:**
 - **Tests:**
