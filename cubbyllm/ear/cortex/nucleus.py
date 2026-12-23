@@ -139,6 +139,8 @@ def chopper(counts: np.ndarray, fs: int = FS, tau_ms: float = 5.0, gain: float =
 def nucleus(nerve: dict) -> dict:
     """The cochlea's output -> {"bushy", "octopus", "chopper", "counts"}."""
     counts = per_channel(nerve["spikes"], nerve["channel"], len(nerve["cf"]))
+    if "scale" in nerve:                                    # a population nerve (order 0131, section 17): the mean
+        counts = counts * np.float32(nerve["scale"])        # drive of 6 fibres, with less sampling noise
     return {"counts": counts, "bushy": bushy(counts), "octopus": octopus(counts), "chopper": chopper(counts)}
 
 
