@@ -141,9 +141,13 @@ fresh set is read at 0 wrong. This round is approved within Nick's product visio
 - **When the hook is built** (`CB_FIRM_FILES`; not in this round): a firm-world answer sets `rec["world"]` to the firm
   world's name in `CB_CLIENT_WORLDS`, so order 0140's audit can say which world answered (Code A, 06:33, through
   Cowork).
-- **Code A's set exists** (sha256 `b2d1ad21...816a2`: 100 answerable, 60 absent, 19 disagreements, 21 changes; 170
-  English and 30 French; asked against run 2). A sends the format, the `form` field, N, M and the final sha256 to
-  Cowork; the numbers are written here before the read.
+- **Code A's set** (Cowork, 2026-12-23 04:35; written here before the read): 200 rows (100 answerable, 60 absent, 19
+  disagreements, 21 changes; 170 English and 30 French; asked against run 2), sha256
+  `8b1dfb76064ea24d5d97ba8e2e48a02ee7f9f7a4b25012768c8f1cf09ad2fd16`.
+  - **N = 42**: the answered line is **at least 28 of the 42** right (65%, rounded up).
+  - **M = 36**: **at least 26 of the 36** right (70%, rounded up), and none of the 40 wrong.
+  - **"I don't know":** at least 57 of the 60. **The kill: one wrong.**
+  - Beside it, the product's bar: 34 of 42 (80%) and all 36.
 - **Unchanged from round 1:** incremental runs, nothing leaves (sockets blocked), and the firm's folder is never
   written.
 - **Kill:** any wrong answer. The world then stays off for everyone.
@@ -278,3 +282,78 @@ met; no connection opened.
 
      This is a new step and Cowork's call. A fresh question set is needed either way, written by someone other than
      the builder if possible.
+
+**Round 2's read, once: kill reached** (Code B, 2026-12-23;
+[`firm_0139_read2_2026-12-23.json`](../../validation/logs/firm_0139_read2_2026-12-23.json); A's set, sha256 checked
+before any question was read; run 1, then run 2 on one store; sockets refused).
+- **Two wrong answers** (the kill):
+  - **r2-158** (absent): the reader answered with a project register cell's due date (run 2 2026-04-17, run 1
+    2026-02-27). The files do not hold the answer.
+  - **r2-200** (change): the reader quoted the older meeting note ("Next meeting: 12 January 2026"). Run 2's key is the
+    newer note (9 March 2026); run 1's is "I don't know".
+- **Seven more scored wrong are the right values at the right places** (r2-164, 167, 170, 171, 172, 175, 176): price
+  disagreements whose reply shows both values, each with its key place, but prints the spreadsheet's number without
+  the currency sign ("Rate (CAD): 92") while every form in the key carries it ("$92"). By the order's rule ("right = the
+  key's value at a key place") they are right; by the scorer's forms they are wrong. A question for Cowork; it does not
+  change the kill.
+
+  | line | needed | as scored | the seven by value |
+  |---|---|---|---|
+  | wrong | 0 | 9 | **2** |
+  | answered, of N = 42 | 28 | 22 | 22 |
+  | M right, of 36 | 26 | 17 | 24 |
+  | absent, "I don't know" | 57 | 59 | 59 |
+  | the product's bar | 34 of 42, all 36 | missed | missed |
+
+- **What it says:** the cell and fact tiers with the place check still find new ways to be wrong on a fresh set: a
+  register row taken for an absent question, and a stale note chosen over its newer one. And they answer too little
+  (22 of 42). The firm world serves nothing. The scorer fix (currency forms) is noted, not applied to this read.
+
+**Cowork's ruling (2026-12-23 10:12):** the kill stands; round 2's set is spent. The seven stay as scored, the
+by-value count (24 of 36) beside. The scorer was right: the reply dropped the cell's currency.
+
+**Diagnosis of round 2's wrongs** (Code B, 2026-12-23; traced through `answer.py` on the test firm's store):
+- **r2-158, absent: "How long are the Lakeshore trail easements?"** answered "Due date: 2026-04-17".
+  - **The path:** the cell tier. The question reads as a measure (`want = measure`, "how long"). Its words
+    ("lakeshore", "trail", "easements") all occur in one register row, a project's name. No header of that row is a
+    length.
+  - **Why the gate let it through:** a fallback written for "how much" (a sum) and for dates, "if no header fits, take
+    a date-like column", also runs for measures. So a due date was spoken for a length.
+  - **What would have stopped it:** a measure is answered only by a header that is a measure (length, area, size,
+    duration words), never by the date fallback. That fallback stays for dates and money only.
+- **r2-200, change: "When is the next staff meeting after the one on 12 January 2026?"** answered "Next meeting:
+  12 January 2026" from the November note.
+  - **The path:** the fact tier. The only fact found is the older note's "Next meeting" line, whose value is the date
+    the question itself names.
+  - **Why the gate let it through:** the cell tier refuses a value the question already holds; the fact tier has no
+    such check. The newer note (12 January) was never a candidate: its line ("Next meeting: 9 March 2026") holds none
+    of the question's words; its date is in its file name.
+  - **What would have stopped it:**
+    - (a) a fact whose value the question already holds is not an answer (as for cells); that alone makes it refuse;
+    - (b) a newer note wins on the same matter: when facts with the same label come from dated notes of one folder,
+      only the newest is kept; if it is not among the candidates, the question refuses;
+    - (c) to answer it, a date the question names may match a note's own date (its file name or heading), so "after
+      the one on 12 January" reads the 12 January note.
+- **The reply keeps the cell's form (the seven):** a cell's value is printed as the file writes it (its number format:
+  currency, thousands, percent, unit), never the bare number.
+- **Proposed next, before round 3:** build (a), (b), the measure rule and the cell's form. Then (c) if it holds on the
+  development sets. Each comes with tests on the development sets and on new examples written for them, never on
+  round 2's rows. Then round 3: a fresh set from A, unseen, with the same lines.
+
+**Built after the diagnosis** (Code B, 2026-12-23; never on round 2's rows):
+- **The guards** (`cubbyllm/worlds/firm/guard.py`, wired from `answer.py`; `8609165`):
+  - a measure is answered only by a measure's header;
+  - a fact that repeats the question is refused;
+  - a fact from a dated note is set aside when a newer dated note in the folder carries the same label, unless the
+    question names the older note's own date.
+  - Six tests on a firm written for them. The four development rounds and round 1's 200 score exactly as before:
+    nothing lost, nothing gained, 0 wrong.
+- **A cell as the file writes it** (`office.py`): a currency, thousands, decimals, percent or unit format is honoured
+  ("$1,250.50", "12.50%", "14.0 m"), rounded as Excel rounds; a cell with no format stays the bare number. Three tests.
+- **A finding against the premise of the ruling on the seven:** the test firm's workbooks carry **no number format at
+  all** (no `styles.xml`). The rate card's cell holds the bare 92, under the header "Rate (CAD)". So the replies
+  ("Rate (CAD): 92") printed exactly what the file writes, unit included, and the key's forms ("$92", "92 $") did not
+  allow the file's own form. The cell-form fix is right for real firms' files, but it changes nothing on this firm.
+  The seven stay as scored, as ruled; this is recorded for round 3's key: its forms should include the cell as written.
+- **Not built:** (c) a date the question names matched to a note's own date (so r2-200 would be answered, not
+  refused). Its test material is not written yet; it waits for Cowork's word.

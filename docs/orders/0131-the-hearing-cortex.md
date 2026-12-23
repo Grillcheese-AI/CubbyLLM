@@ -750,3 +750,228 @@ today's outputs bit for bit), development material only.
   classes still trail the filterbank by more than 10 points after stage B. Its own grid would be written here first.
 - **Then:** the freeze (committed), the check half read once, and the gate read there. Only then Nick's five new takes.
 - **Cost:** stage A about 2 h on three processes; stage B about 3 h; no card.
+
+**12. Stage A read, and A1 pooled** (Code B, 2026-12-23; the tuning half, 74 speakers;
+[`hearing_0131_stage_a_2026-12-23.json`](../../validation/logs/hearing_0131_stage_a_2026-12-23.json),
+[`hearing_0131_pooled_2026-12-23.json`](../../validation/logs/hearing_0131_pooled_2026-12-23.json)).
+
+| tuning half | STG clean | STG 10 dB | mean (the pick's measure) | A1 clean | A1 10 dB |
+|---|---|---|---|---|---|
+| filterbank | 77.6% | 68.2% | | | |
+| today (A1 set at rest) | 65.0% | 52.0% | 58.5% | 67.4% | 54.7% |
+| A1 at 2% on speech | 66.4% | 53.2% | **59.8%** | 70.0% | 54.9% |
+| A1 at 3% on speech | 66.7% | 52.6% | 59.6% | 70.2% | 54.6% |
+| A1 at 5% on speech | 66.1% | 52.7% | 59.4% | 70.1% | 54.1% |
+
+- **The pick: A1 at 2% on speech** (offset -0.104). It gains 1.3 points of STG, and almost nothing at 10 dB: the
+  calibration closes little of the gap.
+- **A1 pooled by channel** (from the cache, no audio; 64 values a window in place of 2,048): 68.6% clean and 55.2% at
+  10 dB today; **71.9% and 59.9%** at the pick. With A1 set on speech, pooling adds 5 points at 10 dB, so part of the
+  noise loss was the readout (10,241 sparse columns under C = 0.1), not lost information. Pooled, A1 is still 5.7
+  points under the filterbank clean and 8.3 at 10 dB: the rest is lost before the readout.
+- **Next:** stage B (the STG's grid) on the pick. Because the readout matters, stage B's report gives the STG pooled
+  beside the STG as read (pooled by home channel for the sustained half), the pick still made on the STG as read.
+- **Stage B's grid, amended before any of it runs** (Code B, 2026-12-23). The depression points were written for A1 at
+  92 Hz; at the pick A1 runs near 20 Hz (2% a ms), where (0.09, 90 ms) leaves a resource of 0.86, barely depressing.
+  - The depression points become (0.3, 400 ms) today (resource 0.29 at 20 Hz), (0.2, 125 ms) (0.67) and
+    (0.3, 125 ms) (0.57). Still 2 × 2 × 3 = 12 points; nothing else changes.
+  - ON/OFF pairs: each OFF neuron carries its ON partner's weights negated (a dip below the surround drives it).
+  - **A preflight, reported, not a pick criterion:** the spiking health on ten tuning utterances at each point (the
+    sustained half's rate and share over 150 Hz; the onset half's P10 to P90 spread).
+  - A1's spikes at the pick are computed once an utterance and kept, so each point runs only the STG layer. Each point's
+    STG offsets are set so 2% of each population fires a ms over twenty tuning utterances' clean speech.
+
+**13. Stage B read** (Code B, 2026-12-23; the tuning half, on stage A's pick;
+[`hearing_0131_stage_b_2026-12-23.json`](../../validation/logs/hearing_0131_stage_b_2026-12-23.json)).
+- **The health:** set on speech, every point's populations fire near 21 Hz, none over 150 Hz (today's sustained half
+  ran at 205 Hz). The onset half's P10 to P90 stays narrow (16 to 26 Hz at the faster depressions, 18 to 24 today).
+  ON/OFF pairs on today's surround leave the OFF half dead (48% of the sustained half), as a net-positive surround
+  predicts; on the balanced surround none is dead.
+
+  | point | surround / ON-OFF / depression | STG clean | STG 10 dB | mean | pooled clean | pooled 10 dB | sustained dead |
+  |---|---|---|---|---|---|---|---|
+  | 0 | 0.5 / no / (0.3, 400 ms) | 65.7% | 54.5% | 60.1% | 66.6% | 57.0% | 1% |
+  | 1 | 0.5 / no / (0.2, 125 ms) | 65.8% | 55.1% | 60.5% | 66.4% | 57.4% | 1% |
+  | 2 | 0.5 / no / (0.3, 125 ms) | 66.4% | 54.9% | 60.7% | 66.2% | 57.4% | 1% |
+  | 3 | 0.5 / yes / (0.3, 400 ms) | 65.9% | 53.6% | 59.8% | 67.7% | 57.4% | 48% |
+  | 4 | 0.5 / yes / (0.2, 125 ms) | 65.6% | 53.9% | 59.8% | 67.7% | 58.1% | 48% |
+  | 5 | 0.5 / yes / (0.3, 125 ms) | 66.6% | 54.4% | 60.5% | 67.9% | 58.1% | 48% |
+  | 6 | 1.0 / no / (0.3, 400 ms) | 68.0% | 54.3% | 61.1% | 67.1% | 56.4% | 0% |
+  | 7 | 1.0 / no / (0.2, 125 ms) | 68.2% | 54.8% | 61.5% | 67.0% | 56.8% | 0% |
+  | 8 | 1.0 / no / (0.3, 125 ms) | 68.7% | 54.7% | 61.7% | 67.4% | 56.9% | 0% |
+  | 9 | 1.0 / yes / (0.3, 400 ms) | 67.9% | 54.2% | 61.0% | 65.6% | 54.8% | 0% |
+  | 10 | 1.0 / yes / (0.2, 125 ms) | 67.8% | 53.9% | 60.9% | 66.2% | 55.3% | 0% |
+  | 11 | 1.0 / yes / (0.3, 125 ms) | 68.6% | 54.9% | 61.8% | 66.3% | 55.2% | 0% |
+
+  The filterbank on the same half: 77.6% clean, 68.2% at 10 dB.
+- **The pick: point 8** (surround 1.0, no ON/OFF, depression (0.3, 125 ms)). Point 11 reads 0.07 points higher, within
+  the 0.5 margin, with one change more, so the rule takes point 8. It gains 1.9 points of mean over stage A's pick
+  (61.7% against 59.8%): the balanced surround gives most of it (about 2.5 points clean); the faster depression a
+  little; ON/OFF pairs nothing as read.
+- **The gate is still far:** point 8 trails the filterbank by 8.9 points clean and 13.5 at 10 dB. Stage B closed the
+  part of the gap that was the STG's own; the rest is lost before A1's spikes.
+- **Next, by the grid:** stage C (a tonic stream in A1) runs if the steady classes still trail the filterbank by more
+  than 10 points at point 8. Their recall is decoded next.
+- **The steady classes at point 8** ([`hearing_0131_stage_b_classes_2026-12-23.json`](../../validation/logs/hearing_0131_stage_b_classes_2026-12-23.json);
+  recall, tuning half): clean, nasals 44.8% against the filterbank's 63.2% (-18.4), approximants 33.3% against 45.0%
+  (-11.7), vowels 86.3% against 92.8% (-6.5). At 10 dB every class trails (nasals -22.8). Two steady classes trail by
+  more than 10 points, so **stage C runs.**
+
+**14. Stage C's grid: a tonic stream in A1, written before it runs** (Code B, 2026-12-23; under Nick's go for the
+grid). Off by default (a sheet field at 0: today's A1, bit for bit).
+- **The change:** in each channel, the last `tonic` of A1's 32 neurons take their drive without the 300 ms SST
+  subtraction (the steady background kept); the PV gain control and everything else as today. The other neurons are
+  today's (phasic).
+- **The points:** `tonic` = 0 (stage B's pick as it stands), 8, 16 of the 32. Three points.
+- **At each point:** A1's offset set again on speech (2% a ms, stage A's rule and calibration speech); the STG at
+  point 8's settings, its offsets set on speech (stage B's rule); the tuning half read clean and at 10 dB (the reflex
+  off), decoded as read and pooled, and the steady classes' recall.
+- **The pick:** the highest mean of the STG's clean and 10 dB accuracy as read; within 0.5 points, the fewest tonic
+  neurons.
+- **Then the freeze:** the picks of stages A, B and C committed as the round's settings; the check half (73 speakers)
+  read once, and the gate read there.
+- **Cost:** about 2.5 h on three processes; no card; memory kept under about 9 GB (longest items first, three
+  processes).
+
+**15. Stage C read, and the freeze** (Code B, 2026-12-23;
+[`hearing_0131_stage_c_2026-12-23.json`](../../validation/logs/hearing_0131_stage_c_2026-12-23.json),
+[`frozen_redo2.json`](../../validation/hearing_0131/frozen_redo2.json)).
+
+| tonic neurons a channel | STG clean | STG 10 dB | mean | nasal, clean | approximant, clean | nasal, 10 dB |
+|---|---|---|---|---|---|---|
+| 0 (stage B's pick) | 68.7% | 54.7% | 61.7% | 44.8% | 33.3% | 20.6% |
+| 8 | 68.4% | 55.6% | 62.0% | 42.8% | 33.6% | 24.0% |
+| 16 | 68.5% | 53.7% | 61.1% | 44.1% | 31.3% | 24.4% |
+
+- **The pick: 0** (8 is 0.3 points higher, within the margin, with more change). Keeping the steady background in A1
+  does not bring the nasals or approximants back, so the 300 ms subtraction is not where they are lost either.
+- **Frozen** (committed before the check half is read): A1's offset -0.104 (2% on speech); the STG's surround 1.0,
+  no ON/OFF, depression (0.3, 125 ms), its offsets set on speech (-0.0026 and 0.0241); no tonic neurons; the reflex
+  off; the decoding as before.
+- **Next:** the check half (73 speakers) read once at these settings, clean and at 10 dB, and the gate read there.
+
+**The check half, read once at the frozen settings: the gate missed** (Code B, 2026-12-23;
+[`hearing_0131_check_2026-12-23.json`](../../validation/logs/hearing_0131_check_2026-12-23.json); 73 speakers, nothing
+set on them).
+
+| check half | filterbank | STG | A1 pooled |
+|---|---|---|---|
+| clean | **77.4%** | 68.1% | 72.4% |
+| 10 dB | **69.8%** | 56.3% | 61.2% |
+
+- The STG is 9.3 points under the filterbank clean and 13.5 at 10 dB: the gate is missed on both counts.
+- The check half reads like the tuning half (68.7% and 54.7% there), so the picks did not fit the tuning speakers.
+- Against the first development read (64.1% and 50.5% on all 147 speakers), stages A to C gain about 4 points clean
+  and 6 at 10 dB. A1 pooled stays above the STG: the STG still loses part of what A1 carries.
+- Nick's five fresh takes are not recorded or read while the gate is missed: section 5's rule (rework first).
+
+**16. The nerve check, written before it runs** (Nick's yes, 2026-12-23: "I accept the proposal"; development only).
+- **Why:** after stages A to C the STG still trails the filterbank by about 9 points clean and 13.5 at 10 dB, and
+  nasals by about 18 whatever A1 and the STG do. So the loss is before A1.
+- **What:** `exp_0131_stages.py` on the tuning half (74 speakers), clean and at 10 dB (the same room and noise
+  manifest), today's cochlea (the reflex off). Manner decoded under `FROZEN` (the cap, ten folds by speaker) at the
+  hair cell (dB, no spikes), the nerve's rates (the spike draw's expectation), the nerve's spikes, and the bushy and
+  chopper cells. The filterbank on the same half is the reference (77.6% clean, 68.2% at 10 dB).
+- **How it is read:** the first stage more than 3 points under the filterbank, at each level, is where the next rework
+  goes. If the rates hold and the spikes fall, it is the spike draw (6 fibres a channel); if the rates already fall,
+  it is the hair cell or the rate's saturation; if both hold and the bushy or chopper cells fall, it is the nucleus.
+  Nothing is tuned here.
+- **Cost:** about 1.5 h on three processes, after the check half's read.
+
+**The nerve check's result** (Code B, 2026-12-23;
+[`hearing_0131_nerve_2026-12-23.json`](../../validation/logs/hearing_0131_nerve_2026-12-23.json); the tuning half).
+
+| manner | filterbank | hair cell | nerve rates | nerve spikes | bushy | chopper |
+|---|---|---|---|---|---|---|
+| clean | 77.6% | 77.9% | 78.3% | **71.1%** | 66.1% | 64.8% |
+| 10 dB | 68.2% | 68.8% | 68.3% | **59.9%** | 51.7% | 52.5% |
+
+- **The cochlea is not the loss:** the hair cell and the nerve's rates match the filterbank, clean and at 10 dB.
+- **The spike draw is the first stage more than 3 points under** (-7.2 clean, -8.3 at 10 dB): 6 fibres a channel
+  carry too few spikes for a phone. **The nucleus loses 5 to 8 more** (bushy and chopper), most at 10 dB.
+- A1's 70% and the STG's 68.7% sit near what the nucleus leaves them: the cortex layers mostly pass on a signal that is
+  already degraded.
+- **What this points to (a proposal, not started):** first more fibres a channel (a binomial draw at 16 kHz with the
+  dead-time correction, so phase locking is kept, behind a cochlea option, off by default), then the nucleus's cells
+  read again on the larger nerve. Its grid is written here before it runs.
+
+**17. More fibres: the grid, written before it runs** (Cowork's yes, 2026-12-23 10:00; development speakers only).
+- **The check half is spent** (Cowork): it is never read again for a gate. The next gated read is Nick's five fresh
+  takes, once, at settings frozen before it.
+- **The change** (a cochlea option, `population`, off by default: today's per-fibre draw, bit for bit):
+  - each channel's fibres drawn as a population: for each spontaneous-rate class, its count of spikes a sample is
+    binomial over the class's fibres, at the class's rate corrected for dead time (rate / (1 + rate × 1.75 ms), the
+    absolute 0.75 ms and the relative 1 ms refractory periods together). At 16 kHz, so phase locking is kept.
+  - the classes keep today's shares (1 low, 2 mid, 3 high in every 6).
+  - the nucleus sees each channel's count scaled by 6 / N, so its thresholds, set on 6 fibres, keep their meaning: the
+    mean drive is today's; only the sampling noise falls.
+- **The points:** N = 6 a channel (the population draw at today's count: what the draw's form changes alone), 30 and
+  60. Today's per-fibre nerve (the nerve check, section 16) is the reference.
+- **What is read:** the tuning half (74 speakers), clean and at 10 dB, the reflex off; manner under `FROZEN` (the cap,
+  ten folds by speaker) at the nerve's spikes and at the bushy and chopper cells.
+- **The pick:** the smallest N whose nerve spikes come within 2 points of the nerve's rates (78.3% clean, 68.3% at
+  10 dB) at both levels; if none does, the largest. Nothing about the nucleus or the cortex enters the pick.
+- **Then:** the nucleus at the pick, compared with the nerve's spikes; if it still loses more than 3 points, its own
+  grid is written here first. A1 and the STG are read again on the pick after that, still on the tuning half.
+- **Cost:** about 20 minutes a point on three processes; no card.
+
+**Section 17's read: the fibres** (Code B, 2026-12-23; the tuning half;
+[`hearing_0131_fibres_n6_2026-12-23.json`](../../validation/logs/hearing_0131_fibres_n6_2026-12-23.json),
+[`_n30_`](../../validation/logs/hearing_0131_fibres_n30_2026-12-23.json),
+[`_n60_`](../../validation/logs/hearing_0131_fibres_n60_2026-12-23.json)).
+
+| the nerve | nerve spikes, clean | 10 dB | bushy, clean | 10 dB | chopper, clean | 10 dB |
+|---|---|---|---|---|---|---|
+| the nerve's rates (the ceiling) | 78.3% | 68.3% | | | | |
+| today: 6 fibres, each drawn with its refractory periods | 71.1% | 59.9% | 66.1% | 51.7% | 64.8% | 52.5% |
+| population draw, 6 fibres | 69.2% | 55.9% | 63.8% | 48.3% | 62.4% | 47.7% |
+| population draw, 30 | 74.6% | 63.2% | 53.2% | 46.4% | 68.2% | 53.0% |
+| population draw, 60 | **75.4%** | **65.6%** | 40.9% | 40.2% | **70.4%** | **55.9%** |
+
+- **The pick: 60** (no count comes within 2 points of the rates at both levels, so the rule takes the largest; 60 is
+  2.9 under clean and 2.7 at 10 dB).
+- **At 6 fibres the population draw is worse than today's** (-1.9 clean, -4.0 at 10 dB): the dead-time correction keeps
+  the mean but not the refractory periods' regularity (a dead-time renewal process's counts have a Fano factor of
+  about (1 - rate x dead time)^2, 0.4 for a busy fibre, against 1 for the binomial draw). More fibres outweigh it:
+  60 gains 4.3 points clean and 5.7 at 10 dB over today's nerve.
+- **The variance trap, as watched:** with the counts scaled to 6 fibres' mean but far smoother, today's bushy cells
+  (a fixed threshold of 1.5) stop firing: 40.9% at 60 fibres. Section 18's under-2 kHz bushy cells, their threshold set
+  on speech, are the answer the grid already holds. The choppers gain (70.4% and 55.9%, against today's 64.8% and
+  52.5%) but still lose 5.0 and 9.7 points against the nerve at 60.
+- **Left for later (not started):** the rest of the gap to the rates (about 3 points) would need each fibre's own
+  refractory state (exact, slower), or more fibres.
+- Section 18's grid started at 10:53 on 60 fibres.
+
+**18. The nucleus's grid, written before it runs** (Nick, 2026-12-23: "write the nucleus grid now"; it runs after
+section 17's fibre pick; development speakers only).
+- **Why:** on today's nerve the bushy cells lose 5.0 points against the nerve's spikes clean and 8.2 at 10 dB, and the
+  choppers 6.3 and 7.4 (section 16). The cells were set on synthetic sounds; on speech they clip weak channels to zero.
+- **Today's cells:**
+  - **bushy, one a channel:** a 0.5 ms membrane, firing at 1.5 coincident spikes, a 0.7 ms refractory period;
+  - **chopper, one a channel:** the count above its spontaneous mean, minus 0.5 × its sidebands (2 to 4 channels
+    away), into a 5 ms integrator firing at 1, a 1 ms refractory period.
+- **The options** (nucleus options, off by default: today's cells, bit for bit):
+  - **(i) sideband inhibition:** subtractive (today), or divisive: `drive / (1 + g × sidebands)`, with g set so the mean
+    drive over clean tuning speech equals the subtractive one's (a rule, not a fit);
+  - **(ii) chopper population:** one a channel (today), or three, at gains of 0.5, 1 and 2 times today's (staggered
+    thresholds, so weak and strong channels both drive one);
+  - **(iii) bushy cells:** today's, or kept only in the channels under 2 kHz (where fibres phase-lock), their threshold
+    set so their mean rate over clean tuning speech equals today's bushy rate there (a rule, set on speech, not tones).
+- **The points:** 2 × 2 × 2 = 8, on the fibre pick's nerve (with its count scaling).
+- **What is read:** the tuning half, clean and at 10 dB, the reflex off; manner under `FROZEN` (the cap, ten folds by
+  speaker) on the bushy cells, on the choppers, and on the two together (A1's input). The nerve's spikes at the pick
+  are the reference.
+- **The pick:** the highest mean of clean and 10 dB on the bushy and choppers together; within 0.5 points, the fewest
+  changes. **The line, reported:** the nucleus within 3 points of the nerve's spikes at both levels. If it is still
+  more than 3 under, that is written here before anything else is tried.
+- **Then:** A1 and the STG read again on the pick's nucleus (the tuning half), and their own settings checked again
+  (stage A's speech calibration, stage B's pick). Still no gated read before Nick's fresh takes, at settings frozen
+  before them.
+- **Watched, not picked on:** the spiking health of each population (rate, dead share, share over 150 Hz), since with
+  many fibres scaled to six the counts fluctuate less and a fixed threshold can stop firing in quiet channels.
+- **Section 18 amended before it runs** (Code B, 2026-12-23; a smoke test on one development take, no read): the
+  divisive rule as written cannot be met. The subtractive drive's mean is pulled down by negative values, which a
+  divisive drive never reaches (g ran to its bound). The chopper floors its integrator at zero, so the rule becomes:
+  **g so the mean positive drive equals the subtractive one's.** The smoke test also showed the trap the grid watches:
+  at 30 fibres, today's bushy cells fire at 0.8 Hz on the smoother counts, while the under-2 kHz variant, its threshold
+  set on speech (0.80), fires at 94 Hz, today's rate there.

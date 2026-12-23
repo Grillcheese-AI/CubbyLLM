@@ -66,9 +66,10 @@ def score(q: dict, rec: dict, run: str) -> str:
         return "right" if kind == "dont_know" else "wrong"
     if kind == "dont_know":
         return "dont_know"
-    if q["kind"] == "disagree":
-        want = {place(v) for v in q["values"]}
-        ok = [v for v in q["values"] if place(v) in at and has(rec["reply"], v["answer"])]
+    if q["kind"] == "disagree":                                 # round 1: one place a value; round 2: a list
+        places = [{place(p) for p in v["at"]} if "at" in v else {place(v)} for v in q["values"]]
+        want = set().union(*places)
+        ok = [v for v, pl in zip(q["values"], places) if pl & at and has(rec["reply"], v["answer"])]
         if kind == "disagree" and len(ok) == len(q["values"]) and at <= want:
             return "right"
         return "one_side" if kind == "answer" and len(ok) == 1 and at <= want else "wrong"
@@ -102,11 +103,21 @@ class NoNet:
 
 def main() -> None:
     ap = argparse.ArgumentParser()
-    ap.add_argument("--questions", choices=("dev", "dev2", "dev3", "dev4", "test"), required=True)
+    ap.add_argument("--questions", choices=("dev", "dev2", "dev3", "dev4", "test", "file"), required=True)
+    ap.add_argument("--file", help="round 2: a question file ({'questions': [...]}, asked against run 2)")
+    ap.add_argument("--sha256", help="round 2: the file's hash, checked before any question is read")
     ap.add_argument("--out", required=True)
     a = ap.parse_args()
-    src = FIRM / {"dev": "dev_questions.jsonl", "dev2": "dev2_questions.jsonl", "dev3": "dev3_questions.jsonl", "dev4": "dev4_questions.jsonl", "test": "questions.jsonl"}[a.questions]
-    qs = [json.loads(l) for l in src.read_text(encoding="utf-8").splitlines() if l.strip()]
+    if a.questions == "file":
+        raw = pathlib.Path(a.file).read_bytes()
+        if hashlib.sha256(raw).hexdigest() != a.sha256:
+            raise SystemExit("order 0139: the question file's sha256 is not the one written in the order")
+        qs = json.loads(raw.decode("utf-8"))["questions"]
+        src = None
+    else:
+        src = FIRM / {"dev": "dev_questions.jsonl", "dev2": "dev2_questions.jsonl", "dev3": "dev3_questions.jsonl",
+                      "dev4": "dev4_questions.jsonl", "test": "questions.jsonl"}[a.questions]
+        qs = [json.loads(l) for l in src.read_text(encoding="utf-8").splitlines() if l.strip()]
     log = {"order": "0139", "questions": a.questions, "n": len(qs), "runs": {}}
     work = pathlib.Path(tempfile.mkdtemp(prefix="firm0139_"))
     store, root = work / "world" / "brightwater.sqlite", work / "Brightwater"
@@ -139,6 +150,21 @@ def main() -> None:
         for qid, r in log["runs"][run]["replies"].items():
             if r["score"] == "wrong":
                 print(run, qid, r["reply"][:160])
+    if a.questions == "file":                                  # round 2's lines (the order), scored on run 2
+        r2, r1 = log["runs"]["run2"]["replies"], log["runs"]["run1"]["replies"]
+        N = [q for q in qs if q["kind"] == "answer" and q.get("form") in ("cell", "fact")]
+        M = [q for q in qs if q["kind"] in ("disagree", "change") and q.get("form") in ("cell", "fact")]
+        wrong = [q["id"] for q in qs if r2[q["id"]]["score"] == "wrong"]
+        wrong += [f"{q['id']} (run 1)" for q in qs if q["kind"] == "change" and r1[q["id"]]["score"] == "wrong"]
+        lines = {"N": len(N), "N_right": sum(r2[q["id"]]["score"] == "right" for q in N),
+                 "M": len(M), "M_right": sum(r2[q["id"]]["score"] == "right" for q in M),
+                 "absent_dont_know": sum(r2[q["id"]]["score"] == "right" for q in qs if q["kind"] == "absent"),
+                 "wrong": wrong}
+        lines["met"] = {"kill (no wrong)": not wrong, "answered >= 28 of 42": lines["N_right"] >= 28,
+                        "M >= 26 of 36": lines["M_right"] >= 26, "absent >= 57": lines["absent_dont_know"] >= 57,
+                        "product: 34 of 42": lines["N_right"] >= 34, "product: all of M": lines["M_right"] == len(M)}
+        log["round2"] = lines
+        print(json.dumps(lines, indent=1), flush=True)
     shutil.rmtree(work, ignore_errors=True)
     pathlib.Path(a.out).write_text(json.dumps(log, indent=1, ensure_ascii=False), encoding="utf-8")
 

@@ -1,0 +1,29 @@
+{
+ "order": "0131",
+ "what": "the second redo's settings, frozen before the check half is read (sections 11 to 14)",
+ "cochlea": {
+  "reflex": null
+ },
+ "sheet": {
+  "a1_offset": -0.10411,
+  "surround": 1.0,
+  "onoff": false,
+  "u": 0.3,
+  "recover_ms": 125.0,
+  "tonic": 0,
+  "stg_offset": -0.002646,
+  "sus_offset": 0.024142
+ },
+ "rules": {
+  "a1_offset": "2% of A1 a ms over one clean utterance a tuning speaker (stage A)",
+  "stg_offsets": "2% of each STG population a ms over twenty tuning utterances' clean A1 (stage B)"
+ },
+ "decoding": "FROZEN (3 parts, 50 ms context, duration, C = 0.1), the cap 100 a speaker, ten folds by speaker",
+ "calibration_share": 0.02,
+ "tuning_half": {
+  "stg_clean": 0.6871,
+  "stg_10db": 0.5466,
+  "filterbank_clean": 0.7758,
+  "filterbank_10db": 0.6824
+ }
+}

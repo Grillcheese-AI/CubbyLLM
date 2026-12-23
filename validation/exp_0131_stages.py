@@ -51,10 +51,13 @@ def one(job: dict) -> str:
     sr, x = wavfile.read(job["wav"])
     x = x.astype(np.float64) / 32768.0
     ph = L.read(job["align"], job["lang"], job["manner"])["phones"]
-    nerve = Cochlea(seed=131)(x)
+    if job.get("cond", "clean") != "clean":                        # section 16: the room and the noise as the read
+        import exp_0131_noise as N
+        x = N.mix(x, job["noise"], float(job["cond"]), pathlib.Path(job["rirs"]))
+    nerve = Cochlea(seed=131, population=job.get("population"))(x)          # section 17: more fibres
     nuc = Nu.nucleus(nerve)
     T, n = len(x) // MS, len(nerve["cf"])
-    rate = Nu.per_channel(nerve["rate"], nerve["channel"], n) / FS          # expected spikes a sample, a channel
+    rate = Nu.per_channel(nerve["rate"], np.repeat(np.arange(n), nerve["rate"].shape[0] // n), n) / FS
     a = {"ihc": _per_ms(nerve["ihc"], T), "rate": _per_ms(rate, T) * MS, "nerve": _per_ms(nuc["counts"], T) * MS,
          "bushy": _per_ms(nuc["bushy"], T) * MS, "chopper": _per_ms(nuc["chopper"], T) * MS}
     F = {k: features(v, ph, FROZEN, k == "ihc").astype(np.float32) for k, v in a.items()} if ph else {}
@@ -74,13 +77,23 @@ def main() -> None:
     for k in ("dev", "align", "cache", "fixture", "out"):
         ap.add_argument(f"--{k}", required=True)
     ap.add_argument("--workers", type=int, default=3)
+    ap.add_argument("--conds", default="clean", help="section 16: clean,10")
+    ap.add_argument("--rirs", default="")
+    ap.add_argument("--only", help="split.json: only its tuning speakers")
+    ap.add_argument("--population", type=int, default=None, help="section 17: fibres a channel, as a population")
     a = ap.parse_args()
     fx = json.loads(pathlib.Path(a.fixture).read_text(encoding="utf-8"))
     tables = {"en": L.manner_table("en", fx), "fr": L.manner_table("fr")}
     dev, al, cache = pathlib.Path(a.dev), pathlib.Path(a.align), pathlib.Path(a.cache)
+    keep = set(json.loads(pathlib.Path(a.only).read_text(encoding="utf-8"))["tuning_speakers"]) if a.only else None
+    noise = json.loads((pathlib.Path(__file__).resolve().parent / "hearing_0131" / "noise.json").read_text(
+        encoding="utf-8"))["items"]
     js = [{"wav": str(dev / s / spk / f"{u}.wav"), "align": str(al / s / spk / f"{u}.json"), "lang": R.lang_of(s),
-           "manner": tables[R.lang_of(s)], "out": str(cache / s / f"{spk}__{u}.npz")}
-          for s, spk, u in R.items(dev, list(GATE)) if (al / s / spk / f"{u}.json").exists()]
+           "manner": tables[R.lang_of(s)], "cond": c, "noise": noise.get(f"{s}/{spk}/{u}"), "rirs": a.rirs,
+           "population": a.population,
+           "out": str(cache / c / s / f"{spk}__{u}.npz")}
+          for s, spk, u in R.items(dev, list(GATE)) if (al / s / spk / f"{u}.json").exists()
+          and (keep is None or f"{s}/{spk}" in keep) for c in a.conds.split(",")]
     js.sort(key=lambda d: -os.path.getsize(d["wav"]))
     for k in ("OMP_NUM_THREADS", "MKL_NUM_THREADS", "OPENBLAS_NUM_THREADS"):
         os.environ[k] = "1"
@@ -88,24 +101,25 @@ def main() -> None:
     with get_context("spawn").Pool(min(a.workers, 6), maxtasksperchild=20) as pool:
         for i, line in enumerate(pool.imap_unordered(one, js), 1):
             print(f"{time.strftime('%H:%M:%S')} {i}/{len(js)} {line}", flush=True)
-    X, y, spk = {k: [] for k in STAGES}, [], []
-    for s in GATE:
-        for f in sorted((cache / s).glob("*.npz")):
-            z = np.load(f)
-            if len(z["y"]):
-                for k in STAGES:
-                    X[k].append(z[k])
-                y += list(z["y"])
-                spk += [f"{s}/{f.stem.split('__')[0]}"] * len(z["y"])
-    y, spk = np.array(y), np.array(spk)
-    i = capped(spk)
-    log = {"order": "0131", "what": "manner at each stage before A1, the gate's sets, clean, the reflex off",
-           "phones": int(len(i)), "speakers": int(len(np.unique(spk)))}
-    for k in STAGES:
-        log[k] = round(float((folds(np.concatenate(X[k])[i], y[i], spk[i], FROZEN["C"]) == y[i]).mean()), 4)
-        print(k, log[k], flush=True)
-        pathlib.Path(a.out).write_text(json.dumps(log, indent=1), encoding="utf-8")
-
+    log = {"order": "0131", "what": "manner at each stage before A1 (section 16), the reflex off", "runs": {}}
+    for c in a.conds.split(","):
+        X, y, spk = {k: [] for k in STAGES}, [], []
+        for s in GATE:
+            for f in sorted((cache / c / s).glob("*.npz")):
+                z = np.load(f)
+                if len(z["y"]):
+                    for k in STAGES:
+                        X[k].append(z[k])
+                    y += list(z["y"])
+                    spk += [f"{s}/{f.stem.split('__')[0]}"] * len(z["y"])
+        y, spk = np.array(y), np.array(spk)
+        i = capped(spk)
+        run = {"phones": int(len(i)), "speakers": int(len(np.unique(spk)))}
+        for k in STAGES:
+            run[k] = round(float((folds(np.concatenate(X[k])[i], y[i], spk[i], FROZEN["C"]) == y[i]).mean()), 4)
+            print(c, k, run[k], flush=True)
+            log["runs"][c] = run
+            pathlib.Path(a.out).write_text(json.dumps(log, indent=1), encoding="utf-8")
 
 if __name__ == "__main__":
     main()

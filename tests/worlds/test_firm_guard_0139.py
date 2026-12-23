@@ -1,0 +1,63 @@
+"""Order 0139, after round 2: the guards, on examples written for them (never round 2's rows). A measure is answered
+only by a measure; a fact that repeats the question is not an answer; a newer dated note wins over an older one."""
+import pathlib
+
+import pytest
+
+from cubbyllm.worlds.firm import nightly
+from cubbyllm.worlds.firm.answer import answer
+from cubbyllm.worlds.firm.index import FirmIndex
+
+
+@pytest.fixture()
+def idx(tmp_path):
+    root = tmp_path / "Northwind"
+    (root / "projects").mkdir(parents=True)
+    (root / "equipment").mkdir()
+    (root / "meetings").mkdir()
+    (root / "projects" / "projects.csv").write_text(
+        "Project,Name,Lead,Due date\nN-1,Harbour pier survey,Ada Okafor,2026-05-01\n"
+        "N-2,Millbrook culvert inspection,Tom Reyes,2026-06-12\n", encoding="utf-8")
+    (root / "equipment" / "booms.csv").write_text(
+        "Boom,Site,Length (m)\nB-7,Quarry gate,14\nB-9,North yard,22\n", encoding="utf-8")
+    (root / "meetings" / "2026-01-05_team_meeting.md").write_text(
+        "# Team meeting, 5 January 2026\n\n- Chair: Ada Okafor\n- Next meeting: 2 February 2026.\n", encoding="utf-8")
+    (root / "meetings" / "2026-02-02_team_meeting.md").write_text(
+        "# Team meeting, 2 February 2026\n\n- Chair: Tom Reyes\n- Next meeting: 2 March 2026.\n", encoding="utf-8")
+    store = tmp_path / "store.sqlite"
+    nightly.run(root, store, lambda *_: None)
+    i = FirmIndex(store)
+    yield i
+    i.close()
+
+
+def test_a_length_question_is_not_answered_with_a_date(idx):
+    r = answer(idx, "How long is the Harbour pier survey?")
+    assert r["kind"] == "dont_know" and "2026-05-01" not in r["reply"]
+
+
+def test_a_length_question_is_answered_by_a_length_column(idx):
+    r = answer(idx, "How long is boom B-9?")
+    assert r["kind"] == "answer" and "22" in r["reply"] and r["at"][0]["cell"] == "C3"
+
+
+def test_a_date_question_still_takes_the_date_column(idx):
+    r = answer(idx, "When is the Millbrook culvert inspection due?")
+    assert r["kind"] == "answer" and "2026-06-12" in r["reply"]
+
+
+def test_the_newer_note_wins_on_the_same_label(idx):
+    r = answer(idx, "When is the next team meeting?")
+    assert "2 February" not in r["reply"]
+    assert r["kind"] == "dont_know" or ("2 March" in r["reply"] and "2026-02-02" in r["at"][0]["file"])
+
+
+def test_a_fact_that_repeats_the_question_is_not_an_answer(idx):
+    r = answer(idx, "When is the next team meeting after the one on 2 February 2026?")
+    assert "Next meeting: 2 February" not in r["reply"]
+    assert r["kind"] == "dont_know" or "2 March" in r["reply"]
+
+
+def test_an_older_note_still_answers_what_only_it_says(idx):
+    r = answer(idx, "Who chaired the team meeting on 5 January 2026?")
+    assert r["kind"] == "answer" and "Ada Okafor" in r["reply"]

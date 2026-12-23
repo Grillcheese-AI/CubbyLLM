@@ -4,7 +4,9 @@
   pages where Word put them: its rendered page breaks (``w:lastRenderedPageBreak``) when the file has any, else the
   explicit ones (a page break, a paragraph that starts a page, a section that starts a new page).
 - **XLSX:** every sheet's cells with their references (shared strings, inline strings, numbers, booleans, a formula's
-  cached value); a number in a date format is shown as its date (ISO), the 1904 system honoured.
+  cached value); a number in a date format is shown as its date (ISO), the 1904 system honoured; a number in a
+  currency, thousands or percent format is shown as the file writes it (order 0139 round 2: "$1,250", "12.5%",
+  "90 CAD"), never the bare number.
 
 Wired: WIRED (``readers.read`` calls it for .docx and .xlsx).
 """
@@ -94,6 +96,43 @@ def _date_styles(z: zipfile.ZipFile) -> set[int]:
     return {k for k, xf in enumerate(xfs if xfs is not None else []) if int(xf.get("numFmtId", 0)) in dated}
 
 
+BUILTIN = {3: "#,##0", 4: "#,##0.00", 5: "$#,##0", 6: "$#,##0", 7: "$#,##0.00", 8: "$#,##0.00", 9: "0%",
+           10: "0.00%", 37: "#,##0", 38: "#,##0", 39: "#,##0.00", 40: "#,##0.00"}
+
+
+def _formats(z: zipfile.ZipFile) -> dict[int, str]:
+    """The cell style indexes whose number format shows more than the bare number: their format codes."""
+    try:
+        st = ET.fromstring(z.read("xl/styles.xml"))
+    except KeyError:
+        return {}
+    codes = {**BUILTIN, **{int(n.get("numFmtId")): n.get("formatCode", "") for n in st.iter(f"{S}numFmt")}}
+    xfs = st.find(f"{S}cellXfs")
+    out = {}
+    for k, xf in enumerate(xfs if xfs is not None else []):
+        code = codes.get(int(xf.get("numFmtId", 0)), "").split(";")[0]
+        if re.search(r"[$€£%]|#,##|\[\$|\"", code):
+            out[k] = code
+    return out
+
+
+def shown(x: float, code: str) -> str:
+    """A number as a format code writes it: its literal text and currency, thousands, decimals and percent."""
+    code = re.sub(r"\[\$([^\]-]*)[^\]]*\]", lambda m: m.group(1), code)            # [$$-409] -> $, [$CAD] -> CAD
+    code = re.sub(r"\[[^\]]*\]|_.|\*.", "", code)                                  # colours, padding
+    num = re.search(r"[#0][#0,]*(?:\.0+)?%?", code)
+    if not num:
+        return repr(x)
+    part = num.group(0)
+    dec = len(part.split(".")[1].rstrip("%")) if "." in part else 0
+    from decimal import ROUND_HALF_UP, Decimal
+    val = Decimal(repr(x)) * (100 if part.endswith("%") else 1)
+    val = val.quantize(Decimal(1).scaleb(-dec), rounding=ROUND_HALF_UP)       # as Excel rounds: half away from zero
+    body = f"{val:,.{dec}f}" if "," in part else f"{val:.{dec}f}"
+    text = lambda t: re.sub(r'"([^"]*)"|\\(.)', lambda m: m.group(1) or m.group(2), t)
+    return (text(code[:num.start()]) + body + ("%" if part.endswith("%") else "") + text(code[num.end():])).strip()
+
+
 def _number(v: str, dated: bool, epoch: _dt.datetime) -> str:
     x = float(v)
     if dated:
@@ -115,7 +154,7 @@ def xlsx(raw: bytes, rel: str) -> Doc:
         if "xl/sharedStrings.xml" in names:
             for si in ET.fromstring(z.read("xl/sharedStrings.xml")).iter(f"{S}si"):
                 shared.append("".join(t.text or "" for t in si.iter(f"{S}t")))
-        dated = _date_styles(z)
+        dated, fmts = _date_styles(z), _formats(z)
         for sh in wb.iter(f"{S}sheet"):
             target = rels[sh.get(f"{R}id")]
             part = target.lstrip("/") if target.startswith("/") else posixpath.normpath(posixpath.join("xl", target))
@@ -135,7 +174,10 @@ def xlsx(raw: bytes, rel: str) -> Doc:
                     elif t in ("str", "e"):
                         val = v.text
                     else:
-                        val = _number(v.text, int(c.get("s", 0)) in dated, epoch)
+                        sty = int(c.get("s", 0))
+                        val = _number(v.text, sty in dated, epoch)
+                        if sty in fmts and sty not in dated:
+                            val = shown(float(v.text), fmts[sty])
                     if val.strip():
                         cells.append((re.match(r"[A-Z]+", c.get("r")).group(0), val.strip()))
                 if cells:

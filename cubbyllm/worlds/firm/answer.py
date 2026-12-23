@@ -32,6 +32,7 @@ from __future__ import annotations
 
 import re
 
+from . import guard
 from . import check, frames, words as W
 
 __wiring__ = "WIRED"
@@ -177,7 +178,9 @@ def _cells(idx, cands, a, qwords) -> tuple[list[dict], bool]:
             n = sum(W.found(w, W.bag(x["header"])) for w in (a["head"] or asked))
             best, top = ([x], n) if n > top else (best + [x], top) if n == top and n else (best, top)
         money = set(a["types"]) & MONEY_WORDS or (a["want"] == "number" and {"much", "combien"} & set(a["types"]))
-        if not best and (a["want"] in ("date", "measure", "time") or money):      # "how much": a sum
+        if not best and a["want"] == "measure":     # a measure only from a measure's header (guard; r2-158)
+            best = [x for x in free if guard.measure_head(x["header"])]
+        elif not best and (a["want"] in ("date", "time") or money):      # "how much": a sum
             kind = MONEY_WORDS if a["want"] == "number" else set(W.TYPES["date"].split()) | {"due", "on", "expires"}
             best = [x for x in free if W.bag(x["header"]) & {W.stem(k) for k in kind}]
         key = any(W.found(w, W.bag(cells[0]["value"])) for w in anchors)
@@ -246,7 +249,8 @@ def answer(idx, question: str, lang: str = "en") -> dict:
     cells, tied = _cells(idx, cands, a, qwords)
     if tied:
         return _reply("dont_know", [], lang, _near(cands))
-    psg = [p for p in _passages(cands, a, _Ctx(idx), qwords) if p["kind"] == "fact"]      # round 2: no passage
+    psg = [p for p in _passages(cands, a, _Ctx(idx), qwords) if p["kind"] == "fact"      # round 2: no passage
+           and not guard.repeats(p["text"], qwords) and not guard.superseded(idx, p, question)]  # the guards (r2-200)
     psg = sorted(psg, key=lambda x: (-x["score"], len(x["text"])))
     psg = [p for p in psg if p["score"] == psg[0]["score"]] if psg else []
     places = {(p["path"], p["page"]) for p in psg}
