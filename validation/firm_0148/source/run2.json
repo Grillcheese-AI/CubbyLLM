@@ -1,0 +1,72 @@
+{
+ "about": "Between the two runs: one file changes (the lease register: one cell in each of its 20 rows), one file is removed, one file is added (documents_run2.txt). Everything else is byte-identical.",
+ "changed": {
+  "leases/lease_register.xlsx": {
+   "Leases": {
+    "L-3101": {
+     "Rent (CAD)": 1390
+    },
+    "L-3102": {
+     "Status": "Notice given"
+    },
+    "L-3104": {
+     "End": "2027-01-31"
+    },
+    "L-3107": {
+     "Rent (CAD)": 2215
+    },
+    "L-3110": {
+     "Status": "Notice given"
+    },
+    "L-3111": {
+     "Status": "Ended"
+    },
+    "L-3113": {
+     "Deposit (CAD)": 960
+    },
+    "L-3116": {
+     "End": "2027-10-31"
+    },
+    "L-3118": {
+     "Rent (CAD)": 1690
+    },
+    "L-3119": {
+     "Status": "Active"
+    },
+    "L-3121": {
+     "End": "2027-05-31"
+    },
+    "L-3124": {
+     "Deposit (CAD)": 1045
+    },
+    "L-3126": {
+     "Rent (CAD)": 1245
+    },
+    "L-3127": {
+     "Status": "Month to month"
+    },
+    "L-3129": {
+     "Status": "Ended"
+    },
+    "L-3130": {
+     "End": "2027-06-30"
+    },
+    "L-3132": {
+     "Rent (CAD)": 3360
+    },
+    "L-3133": {
+     "Deposit (CAD)": 2100
+    },
+    "L-3135": {
+     "Status": "Active"
+    },
+    "L-3136": {
+     "Start": "2026-04-01"
+    }
+   }
+  }
+ },
+ "removed": [
+  "meetings/2025-02-12_owners_call.md"
+ ]
+}
