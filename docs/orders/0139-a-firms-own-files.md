@@ -739,3 +739,13 @@ only, the glossary on; `validation/logs/typed_estimate_0139_2026-12-23.json`):
   4. the glossary and the closed framing list.
   Each measured on the spent rounds, with its wrong binds counted.
 
+- **Coverage step 1, measured** (`98fff3f`; `validation/logs/typed_read_0139_step1_r{1,2,3,4}_2026-12-23.json`):
+  - A document's "Label: value" facts are now bound, with the document as the thing.
+  - Nothing moved: N 10, 18, 17 and 14; M 12, 6 and 5; absent 60 of 60; wrong unchanged (round 2's key gap only).
+  - The spent rounds hold only 5 fact-form answer rows in all, so the ceiling of this step is small. All 5 still
+    refuse: no attribute (2), no thing, two things, a word left over.
+  - **The gap is in the cell rows:** 23, 27 and 31 misses. The causes are spread out:
+    - no thing 4 to 7, no attribute 4 to 7;
+    - two rows of one key 2 to 6, two things 2 to 4, two attributes 1 to 5;
+    - a word left over 4 to 5, the named header of the wrong type 1 to 3.
+  - Step 2 (aliases) aims at "no thing" and "two things"; step 3 (joins) at part of "no attribute".
