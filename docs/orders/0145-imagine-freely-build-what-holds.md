@@ -1,5 +1,5 @@
 # 0145 — Imagine freely, build only what holds: the request's world and the reality world's laws
-status: in progress (Code C, 2026-12-23: the second read killed it (Cowork, 16:46: stands); s097 explained and fixed; option (c) built; next the probe of (b) on the seat)
+status: in progress (Code C, 2026-12-23: the second read killed it; s097 fixed; option (c) built (law-breaking passed 0 and 1 on the spent sets); the probe of (b): the seat reads no request (kind 0/30, roles 0/26), a training question for 0144)
 written: 2026-12-22 by Cowork · approved: 2026-12-22 by Nick ("yes") · hypothesis: none yet (MoWM's possibility worlds)
 
 ## Why
@@ -112,8 +112,16 @@ respect a specific law on earth as an example (gravity)".
   - Two carry a number inside the story ("40 volts long", "40,000 light-years in a second"). The third, with no
     number, was taken as make on "gives out more power than any machine puts into it", and asked.
   - Not fixed, per your note: it feeds the probe's "kind" count.
-- **The probe of (b)** comes next: 30 requests of my own through the 450M seat, about 10 minutes on the card under
-  its lock.
+- **The probe of (b)** (`validation/probe_0145_seat.py`, `validation/logs/0145_seat_probe_2026-12-23.json`):
+  - The set: 30 requests of my own, in new wording: 20 make, 7 imagine, 3 ask, 26 of them with numbers.
+  - How it was asked: the seat's own prompt shape, with the instruction as the question; greedy; under the card's
+    lock.
+  - **The seat as mounted** (cubby preset: base450m_entity_0109 with cubby450m_s0_entity; 105 s): **kind right
+    0 of 30; every role right 0 of 26.** It is a program emitter, so it writes "use vsa;", a bare number or
+    "Yes".
+  - Beside, the base450m preset's older talk adapter (talk_v2_2; 57 s) mostly echoes the request back. Its 1 kind
+    and 3 roles counted right are echoes that happen to contain a number and a role word.
+  - **Neither can read a request.** That is the training question you are adding to 0144.
 
 **The second read: killed (Code C, 2026-12-23; registered in `dc75182`; `validation/logs/0145_read2_2026-12-23.json`).**
 Run once, from a clean worktree at `dc75182`, with MoWM at `0c6ada3` and the 123 facts.
