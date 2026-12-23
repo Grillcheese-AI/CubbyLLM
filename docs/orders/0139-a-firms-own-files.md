@@ -810,3 +810,14 @@ only, the glossary on; `validation/logs/typed_estimate_0139_2026-12-23.json`):
   - **Result:** N 15, 27, 29 and 21 against the bars 28, 27, 34 and 22. M 16, 10 and 8.
   - Absent 60 of 60; 0 wrong on the corrected key (round 2's original key: r2-164 only).
   - The fitted count is still 13.
+- **Disagreements across a table and a document** (Cowork, 16:19; `6ad93f3`, `cubbyllm/worlds/firm/across.py`;
+  `validation/logs/typed_read_0139_across_r{1,2,2_corrected,3,4}_2026-12-23.json`):
+  - **The conditions:** the fact's label is the row's own name exactly; both values are amounts; the units agree;
+    the amounts differ; both places are read again. A named source ("according to the fee schedule") answers first,
+    with the other value said. Fitted rule 14.
+  - **Firings:** 3, 1, 4 and 1 on rounds 1 to 4. Every one fell on a row the key calls a disagreement: **0 wrong binds.**
+  - **Result:** N 16, 28, 29 and 21 (bars 28, 27, 34, 22). M 17, 14 and 9 (bars 27, 25 by the line, 26 by the line).
+    Absent 60 of 60. Wrong: 0 on the corrected key; round 2's original key keeps r2-164, its "$750" gap.
+  - **Why M stays low:** every missed disagree row (17, 16 and 19) is a rate-card question that names its service in
+    other words: "a boundary survey of an urban lot" for "Boundary survey, urban lot", "stake out a house foundation",
+    and French throughout. The binder finds no thing, so the rule never gets a chance.
