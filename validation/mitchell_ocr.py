@@ -39,7 +39,7 @@ COUNTRIES = {"Austria", "Belgium", "Bulgaria", "Czechoslovakia", "Denmark", "Fin
              "Hungary", "Ireland", "Italy", "Netherlands", "Norway", "Poland", "Portugal", "Romania", "Russia",
              "Serbia", "Spain", "Sweden", "Switzerland", "Yugoslavia", "UK", "Britain", "Scotland", "England",
              "Albania", "Luxembourg", "Montenegro", "Iceland", "Turkey", "Bohemia", "Croatia", "Slovenia",
-             "Austria-Hungary", "USSR", "Wales"}
+             "Austria-Hungary", "USSR", "Wales", "Latvia", "Lithuania", "Estonia"}
 
 
 def tess_words(png: pathlib.Path, exe: str) -> tuple[list[tuple[float, float, str]], float]:
@@ -69,11 +69,29 @@ def heads(words, cells) -> dict[int, tuple[str | None, str | None]]:
     """col -> (country, sub-head), from the words above the first row."""
     if not cells:
         return {}
-    top = max(c["y"] for c in cells)
+    # The first row is the topmost year at the left margin, not the first row holding a number: a column of
+    # "..." would push the band of heads down into the body.
+    left = min(c["x"] for c in cells)
+    years = [y for x, y, t in words if T.YEAR.match(t) and x < left]
+    top = max(years) if years else max(c["y"] for c in cells)
     names = header_names([w for w in words if w[1] > top + 3])
     # Sub-heads: capitalised words (D, M, Wheat...) in the band above the first row; unit words are lower case.
-    subs = [(x, y, t) for x, y, t in words if top + 3 < y < top + 60 and t.isalpha() and len(t) <= 14
-            and t[0].isupper() and not country(t)]
+    # A word's trailing comma ("Potatoes,") is stripped; the table's title line (the one holding its code) is not a
+    # sub-head line, though it names crops ("Sugar Beet").
+    title = {round(y) for x, y, t in words if re.fullmatch(r"[A-J]\d{1,2}", t)}
+    # A footnote mark ("Rye18") is stripped too. Words on a year's row ("1800  Years ending 22 September") are a
+    # note in the body, not a head.
+    rows = {round(y) for x, y, t in words if T.YEAR.match(t)}
+    # Tesseract reads a lone capital I (imports) as a bar, a small l, a 1 or a !. In the band of heads (above the
+    # first row) no value stands, so a lone 1 there is that I.
+    words = [(x, y, "I" if t in ("|", "l", "1", "!") else t) for x, y, t in words]
+    # The band runs up to 60 points above the first row, or, where Tesseract dropped the rows of dots above it, up
+    # to just under the lowest line of country names.
+    roof = max(top + 60, min((n[1] for n in names), default=top + 60) - 3)
+    subs = [(x, y, w) for x, y, t in words if top + 3 < y < roof
+            and (w := re.sub(r"[^A-Za-z]+$", "", t)).isalpha()
+            and len(w) <= 14 and w[0].isupper() and not country(w) and all(abs(y - ty) > 3 for ty in title)
+            and all(abs(y - ry) > 3 for ry in rows)]
     out = {}
     for col, x in centres(cells).items():
         name = min(names, key=lambda n: abs(n[0] - x))[2] if names else None
@@ -90,35 +108,60 @@ TWO_WORD = {"Northern Ireland", "Southern Ireland", "West Germany", "East German
 def country(t: str) -> str | None:
     """A country name as printed ("Ireland", "BELGIUM", "Greece13"), normalised to the list's spelling. A
     footnote mark or any other non-letter is stripped first."""
+    # The leading run of letters first: a footnote mark read as "'s" ("Greece's") must not join the name.
+    lead = re.match(r"[A-Za-z-]*", t).group()
+    for cand in (lead, lead.title()):
+        if len(cand) > 2 and cand in COUNTRIES:
+            return cand
     s = re.sub(r"[^A-Za-z-]", "", t)
     if s in COUNTRIES:
         return s
-    return s.title() if s.title() in COUNTRIES else None
+    if s.title() in COUNTRIES:
+        return s.title()
+    # One letter misread in a long name ("Franee"): the single country of the same length one letter away.
+    near = [c for c in COUNTRIES if len(c) == len(s) >= 6 and sum(a != b for a, b in zip(c, s.title())) == 1]
+    return near[0] if len(near) == 1 else None
+
+
+CHAR = 3.7   # points per character of a bold head, measured on the page ("Northern " spans 33 points)
 
 
 def header_names(words) -> list[tuple[float, float, str]]:
     """(x, y, name) for the country names on the header lines; two-word names ("NORTHERN IRELAND") first."""
     ws = sorted(words, key=lambda w: (round(w[1]), w[0]))
     out, used = [], set()
+    # Two-word names first, over every word, so a name's second word is never also read alone.
     for i, (x, y, t) in enumerate(ws):
-        if i in used:
+        right = [(j, w) for j, w in enumerate(ws) if j not in used and j != i and abs(w[1] - y) < 3
+                 and 0 < w[0] - x < 90]
+        if i in used or not right:
             continue
-        nxt = ws[i + 1] if i + 1 < len(ws) else None
-        if nxt and abs(nxt[1] - y) < 3 and 0 < nxt[0] - x < 90:
-            pair = (re.sub(r"[^A-Za-z]", "", t) + " " + re.sub(r"[^A-Za-z]", "", nxt[2])).title()
-            if pair in TWO_WORD:
-                out.append(((x + nxt[0]) / 2, y, pair))
-                used.add(i + 1)
-                continue
-        n = country(t)
+        j, nxt = min(right, key=lambda jw: jw[1][0])
+        pair = (re.sub(r"[^A-Za-z]", "", t) + " " + re.sub(r"[^A-Za-z]", "", nxt[2])).title()
+        # One misread letter allowed, as for one-word names ("Northern lreland").
+        near = [n for n in TWO_WORD if len(n) == len(pair) and sum(a != b for a, b in zip(n, pair)) <= 1]
+        if len(near) == 1:
+            out.append(((x + nxt[0] + CHAR * len(nxt[2])) / 2, y, near[0]))
+            used |= {i, j}
+    for i, (x, y, t) in enumerate(ws):
+        # A name in brackets ("YUGOSLAVIA (Serbia to 1912)") glosses the head before it; it is not a head.
+        n = None if i in used or t.startswith("(") else country(t)
         if n:
-            out.append((x, y, n))
+            out.append((x + CHAR * len(t) / 2, y, n))
+    # "United Kingdom:" over "England and Wales" or "Scotland": the line below names the part, and wins.
+    out = [o for o in out if not (o[2] in ("United Kingdom", "UK") and any(
+        g is not o and 3 < o[1] - g[1] < 25 and abs(g[0] - o[0]) < 150 for g in out))]
     # "U.K.: Great Britain" is one head: the UK before a Great Britain on its line is not a second country.
+    # "England and Wales" is one head too: a Wales just right of an England on its line is that same head.
+    def merged(o, first, second):
+        return o[2] == second and any(g[2] == first and abs(g[1] - o[1]) < 3 and 0 < o[0] - g[0] < 150 for g in out)
     return [o for o in out if not (o[2] == "UK" and any(g[2] == "Great Britain" and abs(g[1] - o[1]) < 3
-                                                        and 0 < g[0] - o[0] < 150 for g in out))]
+                                                        and 0 < g[0] - o[0] < 150 for g in out))
+            and not merged(o, "England", "Wales")]
 
 
-UNIT_WORDS = ("thousand", "million", "hectolitre", "tons", "quintal", "bushel", "kilogram", "index")
+# "=100" marks a new index base printed among the rows ("1913=100"): the rows below it are a new segment.
+UNIT_WORDS = ("thousand", "million", "hectolitre", "tons", "quintal", "bushel", "kilogram", "index", "=100")
 
 
 def segments(words, cells) -> dict[float, int]:
@@ -155,12 +198,43 @@ def read_page(job):
     code, bp = stamp(tw)
     if code != tab:
         return [], collections.Counter(skipped_page=1)
+    # A table's notes pages carry its code too, and their small text tables (Khromov's harvests, weight ratios)
+    # are not the table: a page whose head says NOTES is skipped.
+    ytop = max(w[1] for w in tw)
+    if any(t == "NOTES" for x, y, t in tw if y > ytop - 120):
+        return [], collections.Counter(notes_page=1)
+    # A page of footnotes that runs on without the word NOTES has years only inside its prose: a table page has a
+    # column of years at its left margin (five or more within the left eighth of the page).
+    if sum(1 for x, y, t in tw if T.YEAR.match(t) and x < width / 8) < T.MIN_YEARS:
+        return [], collections.Counter(notes_page=1)
     pg = pypdf.PdfReader(pdf).pages[idx]
     lw = T.items(pg)
     a, _ = T.grid(lw, float(pg.mediabox.width))
     b, nb = T.grid(tw, width)
-    hd = heads(tw, b)
     seg = segments(tw, b)
+    # Each block below a unit line ("SOUTHERN IRELAND (thousands of metric tons)") has its own heads: read them from
+    # the words between that block's first row and the last row of the block above.
+    # A block with no heads of its own (a unit line mid-table, under the same columns) keeps the block above's, by
+    # the nearest column within 25 points; a name or sub-head it does print wins.
+    # The page's own top heads, as the last fallback: a block below a mid-page re-base ("1913=100" in one
+    # column) inherits from the top even where the block above it had no cells in that column.
+    top_heads = heads(tw, b)
+    page = [(x, *top_heads.get(col, (None, None))) for col, x in centres(b).items()]
+    hd, floor, above = {}, float("inf"), []
+    for s in sorted(set(seg.values())):
+        cs = [c for c in b if seg.get(c["y"], 0) == s]
+        own = heads([w for w in tw if w[1] < floor], cs)
+        here = []
+        for col, x in centres(cs).items():
+            name, sub = own.get(col, (None, None))
+            for pool in (above, page):
+                near = [a for a in pool if abs(a[0] - x) < 25]
+                if near and (name is None or sub is None):
+                    up = min(near, key=lambda a: abs(a[0] - x))
+                    name, sub = name or up[1], sub or up[2]
+            hd[(s, col)] = (name, sub)
+            here.append((x, name, sub))
+        above, floor = here, min(c["y"] for c in cs)
     kept, n = [], collections.Counter(tess=len(b), layer=len(a))
     index = collections.defaultdict(list)
     for c in a:
@@ -169,7 +243,7 @@ def read_page(job):
         m = [d for d in index[c["year"]] if abs(d["x"] - c["x"]) <= AGREE_X]
         agree = len(m) == 1 and m[0]["value"] == c["value"]
         n["agree" if agree else ("disagree" if m else "tess_only")] += 1
-        country, sub = hd.get(c["col"], (None, None))
+        country, sub = hd.get((seg.get(c["y"], 0), c["col"]), (None, None))
         kept.append({"table": tab, "page": bp, "year": c["year"], "country": country, "sub": sub,
                      "seg": seg.get(c["y"], 0), "value": c["value"], "agree": agree, "x": round(c["x"], 1),
                      "y": round(c["y"], 1), "idx": idx})

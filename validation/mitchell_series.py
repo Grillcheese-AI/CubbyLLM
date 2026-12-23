@@ -33,6 +33,8 @@ def key(c: dict) -> tuple | None:
         if c["table"] != "H1":      # H1 prints one index per country column, often with no sub-head
             return None
         c = {**c, "sub": "index"}
+    if c["sub"] == "Beet":          # "Sugar Beet" read by its second word
+        c = {**c, "sub": "Sugar"}
     if c["table"] in KEEP and c["sub"] not in KEEP[c["table"]]:
         return None
     # The column's x (to 20 points) too: one country may have two indices on a page with no sub-head between them.

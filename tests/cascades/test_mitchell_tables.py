@@ -88,3 +88,52 @@ def test_series_never_cross_a_page_or_join_two_columns():
               "year": 1900, "value": 20.0}]
     series, n = S.build(cells)
     assert len(series) == 3 and n["year_twice_differs"] == 0 and n["left_out"] == 2
+
+
+def test_sub_heads_skip_the_title_line_and_keep_a_trailing_comma_word():
+    import mitchell_ocr as O
+    words = [(51, 733, "C2"), (259, 732, "Sugar"), (284, 733, "Beet"), (65, 721, "IRELAND"), (275, 702, "Potatoes,")]
+    cells = [{"col": 4, "x": 273.0, "y": 686.0, "year": 1847}]
+    assert O.heads(words, cells) == {4: ("Ireland", "Potatoes")}
+
+
+def test_england_and_wales_is_one_head():
+    import mitchell_ocr as O
+    names = O.header_names([(450, 700, "England"), (530, 700, "and"), (570, 700, "Wales"), (800, 700, "Wales")])
+    assert [n for _, _, n in names] == ["England", "Wales"]
+
+
+def test_heads_skip_notes_on_year_rows_strip_footnotes_and_pair_by_position():
+    import mitchell_ocr as O
+    words = [(300, 760, "France"), (290, 740, "D"), (60, 720, "1800"), (300, 720.4, "September"),
+             (500, 761, "Rye18")]
+    cells = [{"col": 1, "x": 292.0, "y": 718.0, "year": 1801}, {"col": 2, "x": 500.0, "y": 718.0, "year": 1801}]
+    assert O.heads(words, cells) == {1: ("France", "D"), 2: ("France", "Rye")}
+    names = O.header_names([(100, 700.4, "East"), (160, 699.6, "Germany")])
+    assert [n for _, _, n in names] == ["East Germany"]
+
+
+def test_one_misread_letter_in_a_long_country_name():
+    import mitchell_ocr as O
+    assert O.country("Greece's") == "Greece" and O.country("U.K.:") == "UK"
+    assert O.country("Franee") == "France" and O.country("Spaln") is None and O.country("Oats") is None
+
+
+def test_two_word_names_win_and_the_united_kingdom_yields_to_its_part():
+    import mitchell_ocr as O
+    names = O.header_names([(160, 699.6, "Germany"), (100, 700.4, "East")])
+    assert [n for _, _, n in names] == ["East Germany"]
+    names = O.header_names([(600, 712, "United"), (650, 712, "Kingdom:"), (610, 700, "Scotland")])
+    assert [n for _, _, n in names] == ["Scotland"]
+
+
+def test_a_bracketed_name_is_a_gloss_not_a_head():
+    import mitchell_ocr as O
+    names = O.header_names([(60, 720, "YUGOSLAVIA"), (160, 720, "(Serbia"), (200, 720, "to"), (215, 720, "1912)")])
+    assert [n for _, _, n in names] == ["Yugoslavia"]
+
+
+def test_a_two_word_name_with_one_misread_letter():
+    import mitchell_ocr as O
+    names = O.header_names([(132, 698, "Ireland"), (249, 699, "Northern"), (282, 699, "lreland")])
+    assert sorted(n for _, _, n in names) == ["Ireland", "Northern Ireland"]

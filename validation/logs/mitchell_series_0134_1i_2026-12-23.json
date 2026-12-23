@@ -1,16 +1,16 @@
 {
  "counts": {
-  "left_out": 17300,
-  "series": 755
+  "left_out": 16125,
+  "series": 858
  },
  "by_table": {
   "A6": {
-   "series": 83,
+   "series": 87,
    "countries": 29,
-   "values": 1621,
+   "values": 1709,
    "first_year": 1749,
    "last_year": 1988,
-   "series_with_20_years": 41,
+   "series_with_20_years": 44,
    "countries_list": [
     "Albania",
     "Austria",
@@ -18,6 +18,7 @@
     "Bulgaria",
     "Czechoslovakia",
     "Denmark",
+    "East Germany",
     "England",
     "Finland",
     "France",
@@ -38,27 +39,26 @@
     "Spain",
     "Sweden",
     "Switzerland",
-    "United Kingdom",
     "West Germany",
     "Yugoslavia"
    ]
   },
   "C2": {
-   "series": 558,
-   "countries": 29,
-   "values": 9257,
+   "series": 599,
+   "countries": 30,
+   "values": 9935,
    "first_year": 1802,
    "last_year": 1988,
-   "series_with_20_years": 201,
+   "series_with_20_years": 211,
    "countries_list": [
     "Albania",
     "Austria",
     "Belgium",
-    "Britain",
     "Bulgaria",
     "Czechoslovakia",
     "Denmark",
     "East Germany",
+    "Estonia",
     "Finland",
     "France",
     "Germany",
@@ -67,6 +67,7 @@
     "Hungary",
     "Ireland",
     "Italy",
+    "Latvia",
     "Netherlands",
     "Northern Ireland",
     "Norway",
@@ -74,21 +75,21 @@
     "Portugal",
     "Romania",
     "Russia",
-    "Serbia",
     "Southern Ireland",
     "Spain",
     "Sweden",
     "Switzerland",
-    "West Germany"
+    "West Germany",
+    "Yugoslavia"
    ]
   },
   "C10": {
-   "series": 38,
-   "countries": 12,
-   "values": 685,
+   "series": 55,
+   "countries": 14,
+   "values": 965,
    "first_year": 1750,
    "last_year": 1988,
-   "series_with_20_years": 16,
+   "series_with_20_years": 22,
    "countries_list": [
     "Austria",
     "Austria-Hungary",
@@ -97,20 +98,22 @@
     "Germany",
     "Great Britain",
     "Hungary",
+    "Italy",
     "Norway",
     "Romania",
     "Russia",
     "Spain",
-    "Sweden"
+    "Sweden",
+    "UK"
    ]
   },
   "H1": {
-   "series": 76,
+   "series": 117,
    "countries": 22,
    "values": 1675,
    "first_year": 1750,
    "last_year": 1988,
-   "series_with_20_years": 40,
+   "series_with_20_years": 38,
    "countries_list": [
     "Austria",
     "Austria-Hungary",

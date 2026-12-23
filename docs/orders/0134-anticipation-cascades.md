@@ -716,6 +716,21 @@ The count never changes whether a link acts: the record decides that.
 
 ## Report
 <!-- the taker fills this in, one block a step, then sets status: review -->
+**Step 1i: Mitchell's series, rebuilt after the label fixes (Code C, 2026-12-23; counts only; nothing read).**
+- 858 series (`validation/logs/mitchell_series_0134_1i_2026-12-23.json`). They replace the 755 Cowork accepted at
+  10:00; the rules are unchanged, and the labels are now checked.
+
+  | table | series | countries | values | series of 20+ years | years |
+  |---|---|---|---|---|---|
+  | A6 deaths | 87 | 29 | 1,709 | 44 | 1749-1988 |
+  | C2 harvests | 599 | 30 | 9,935 | 211 | 1802-1988 |
+  | C10 grain trade | 55 | 14 | 965 | 22 | 1750-1988 |
+  | H1 prices | 117 | 22 | 1,675 | 38 | 1750-1988 |
+
+- **H1i-b:** Ireland's potatoes are in C2 from 1847 (36 years to 1884, then 20 to 1922; 1848 has no agreeing
+  value). So the blight case can read the harvest half only from 1847, after the 1845-46 failures. A baseline of 6
+  in 10 years first holds in the mid-1850s. **The 1845 case cannot be read from Mitchell.**
+
 **Step 1i: eVolv2k v3 in hand (Code C, 2026-12-23; nothing read against any other series).**
 - The file is WDCC's `eVolv2k_v3_ds_1.nc` (CC BY 4.0, doi:10.26050/WDCC/eVolv2k_v3), downloaded by Nick. It
   matches WDCC's listed size (28,689 bytes) and MD5 (18ef1877...). It is NetCDF-4 and holds 256 eruptions from
@@ -791,6 +806,38 @@ Tesseract and Poppler are installed (Nick's yes). Poppler stands in for jbig2dec
     - Both are fixed, with tests.
   - **Fresh sample (10 pages, seed 1, after the fixes): 107 of 109 columns right.** The 2 wrong were "U.K.: Great
     Britain" read as two countries. That is fixed too (one head), with a test, and the tables were read again.
+  - **Then, sample by sample (seeds 2-10, a fresh draw after each round of fixes):**
+    - **The check that started this:** Irish potatoes were labelled "Sugar". Two causes, both fixed:
+      - a word with a trailing comma ("Potatoes,") was skipped;
+      - the title line ("... Sugar Beet Crops") was read as a sub-head line.
+    - **Later blocks on a page now get their own heads** ("SOUTHERN IRELAND" under Ireland). A block with none
+      keeps the heads of the block above, or else the page's top heads.
+    - **Further fixes, each pinned by a test:**
+      - names: "England and Wales" and "East Germany" read as one head; "United Kingdom:" yields to the part
+        named below it; a name in brackets ("YUGOSLAVIA (Serbia to 1912)") is a gloss;
+      - misreads: one misread letter is allowed in a name ("Franee", "Northern lreland"); a name is read from its
+        leading letters ("Greece's"); a lone I read as "|", "1" or "!" is the I of imports;
+      - pages: notes pages are skipped, including footnote pages with no NOTES head (no year column at the left
+        margin); a note on a year's row ("Years ending 22 September") is not a head;
+      - columns: the band of heads is anchored on the year column, not the first row with a number; a re-base
+        printed among the rows ("1913=100") starts a new segment.
+    - **Wrong labels per sample** (a column unlabelled is counted as lost, not wrong):
+
+      | sample (seed) | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 |
+      |---|---|---|---|---|---|---|---|---|
+      | wrong of columns | 6/95 | 6/126 | 13/107 | 3/141 | 7/139 | 3/145 | 7/154 | 3/137 |
+
+      - Each sample's errors were fixed before the next was drawn.
+      - Seed 2's sheets were not checked. The potato bug was found first, and the tables were read again.
+      - Seed 5's 13 include a footnote page read as a table (11 columns), and one column given to the
+        neighbouring country because a name was placed by its left edge. Names are now placed by their centre.
+      - **After every fix (seed 11, 12 fresh pages, 144 columns): 0 wrong.** That puts the 95% upper bound near 2%.
+        2 columns were lost (a crop head misread).
+    - **Lost columns:** a head the reader cannot make out leaves its column unlabelled, so it drops out of the
+      series rather than going in mislabelled. Examples: "West / Germany" split over two lines in C10, and Latvia's
+      page.
+    - **Lower blocks:** where a second country starts lower on a page, its labels were checked on the full page:
+      Finland under Denmark, West Germany under East Germany, Switzerland under Sweden.
 
 **Step 1i: Mitchell's tables, first pass of the reader (Code C, 2026-12-23; nothing read into 1i yet).**
 `validation/mitchell_tables.py` reads the PDF's own OCR text layer by position: year rows at the page edges,
