@@ -942,3 +942,9 @@ section 17's fibre pick; development speakers only).
   before them.
 - **Watched, not picked on:** the spiking health of each population (rate, dead share, share over 150 Hz), since with
   many fibres scaled to six the counts fluctuate less and a fixed threshold can stop firing in quiet channels.
+- **Section 18 amended before it runs** (Code B, 2026-12-23; a smoke test on one development take, no read): the
+  divisive rule as written cannot be met. The subtractive drive's mean is pulled down by negative values, which a
+  divisive drive never reaches (g ran to its bound). The chopper floors its integrator at zero, so the rule becomes:
+  **g so the mean positive drive equals the subtractive one's.** The smoke test also showed the trap the grid watches:
+  at 30 fibres, today's bushy cells fire at 0.8 Hz on the smoother counts, while the under-2 kHz variant, its threshold
+  set on speech (0.80), fires at 94 Hz, today's rate there.
