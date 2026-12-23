@@ -541,6 +541,21 @@ The count never changes whether a link acts: the record decides that.
 
 ## Report
 <!-- the taker fills this in, one block a step, then sets status: review -->
+**Step 1h, beside: two hand-made tables for Cowork's check, committed before any read (Code C, 2026-12-23).**
+- `data/cascades/epidemics_chrystal_1h.csv`: Chrystal (2021)'s chapters dated 900-1999, 43 rows. Each row has
+  its years, the place in its title and a Seshat region with its basis. **15 are kept** (East Coast 8; Western
+  Europe 3; Southern Europe, Mexico, Northern Europe and Central Europe 1 each). 28 are dropped: a pandemic,
+  a continent, no place, or a place that fits two regions or none of Polaris's.
+  - The book's contents list has 65 chapters, not the 83 I first said; the earlier count was wrong. Only
+    chapter numbers, years and places go in the repo, never the book's text.
+- `data/cascades/places_1h.csv`: 88 names, modern and historical, mapped to Seshat regions. Each mapping's basis
+  is Polaris's own polity id prefixes (all the polities with that prefix sit in one region), or the region's own
+  name.
+  - A country whose polities span regions (China, India, Iraq, Russia, the United States) is left out. So are
+    names that fit two places (Georgia, Bengal, Punjab).
+  - `not_after` blocks "New Mexico", "New England" and "New South Wales".
+  - Prefixes whose country is not certain from the code are not used.
+
 **Step 1h, beside: epidemics in the history books (Code C, 2026-12-23; never a line).** Read once with the reader
 as committed (`106395c`). Log: `validation/logs/books_epidemics_0134_1h_2026-12-23.json`, counts only.
 - **What was read:** 6,603 books from both folders; 279 duplicates were dropped by hash. **6,805 dated
