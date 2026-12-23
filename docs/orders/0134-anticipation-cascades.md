@@ -716,6 +716,25 @@ The count never changes whether a link acts: the record decides that.
 
 ## Report
 <!-- the taker fills this in, one block a step, then sets status: review -->
+**Step 1i: the licences read (Code C, 2026-12-23; nothing fetched but the pages and the API's first page).**
+- **NOAA NCEI Significant Volcanic Eruptions:**
+  - Its public API (`ngdc.noaa.gov/hazel/hazard-service/api/v1/volcanoes`) answers without a login: 884
+    eruptions from -500 on, with year, place, latitude and longitude, VEI and deaths.
+  - No licence is stated. It is US government data, cited as NOAA NCEI / WDS. Its pages are a script app, so no
+    terms page was read.
+- **eVolv2k v3:** CC BY 4.0 (the WDCC entry; v2 was "for scientific use only"). Coverage is 500 BCE-1900, as NetCDF.
+- **IISH historical prices and wages:** the old IISH pages now redirect to DataverseNL (KNAW-HuC).
+  - "Historical Prices and Wages Dataset" (doi:10.34894/6XKTMN, 580 files, 59 MB) and "The Allen-Unger
+    Commodities Dataset" (doi:10.34894/IPVXMW, 973 files, 36 MB) are **CC BY-SA 4.0**. The Allen-Unger dataset is
+    where grain prices by city are.
+- **Drought atlases (NOAA paleo):**
+  - OWDA (study 19419, 0-2012 CE, doi:10.25921/rjm6-mq74) and NADA (study 6232, Cook et al. 2004,
+    doi:10.25921/grrg-z534) are found.
+  - Neither study's metadata states a licence ("None"). NOAA paleo's terms are, as for PAGES 2k, free of charge,
+    please cite.
+  - MADA's study was not found by its name yet.
+- **CShapes 2.0:** CC BY-NC-SA 4.0 (MVP only). **Clio Infra:** no licence stated, and no grain prices.
+
 **Step 1h, beside: epidemics placed through the place table, read once (Code C, 2026-12-23; never a line).**
 Log: `validation/logs/epidemics_lexicon_0134_1h_2026-12-23.json`. Reader: `validation/epidemics_lexicon_0134.py`
 (`cbc859a`), committed before the read. Cowork approved both tables (06:01). Chrystal's seven chapters that had no
