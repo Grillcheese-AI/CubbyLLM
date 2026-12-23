@@ -52,16 +52,24 @@ def certify(idx, typed, bound: dict, run_fn) -> dict:
         return {**out, "kind": "disagree", "why": "the files disagree",
                 "values": [{"value": v["value"], "place": v["place"]} for v in vals],
                 "places": [v["place"] for v in vals]}
-    source, fns = build_chain_program([t], [t.rel])
-    got = run_fn(source, fns[0]) or {}
-    sim = got.get("similarity")
-    if sim is None or sim < TAU_1HOP or normalize(str(got.get("result") or "")) != normalize(t.obj):
-        return {**out, "why": "vm_not_certified", "similarity": sim}
+    hops = bound.get("chain") or [(t, row, cell)]       # a join: every hop certified and its place read again
+    sim = None
+    for ht, _hr, hc in hops:
+        source, fns = build_chain_program([ht], [ht.rel])
+        got = run_fn(source, fns[0]) or {}
+        sim = got.get("similarity")
+        if sim is None or sim < TAU_1HOP or normalize(str(got.get("result") or "")) != normalize(ht.obj):
+            return {**out, "why": "vm_not_certified", "similarity": sim}
+        if hc is not cell:
+            x = _place_for_check(idx, hc)
+            if x is None or not check.holds(idx, x):
+                return {**out, "why": "place_not_held", "certified": True}
     want = bound.get("kind")
     if want and cell["type"] not in want:
         return {**out, "why": "kind_not_asked", "certified": True}
     x = _place_for_check(idx, cell)
     if x is None or not check.holds(idx, x):
         return {**out, "why": "place_not_held", "certified": True}
+    places = [hc["place"] for _ht, _hr, hc in hops if hc is not cell] + [cell["place"]]
     return {**out, "kind": "answer", "why": None, "value": cell["value"], "type": cell["type"], "certified": True,
-            "similarity": sim, "places": [cell["place"]], "fact": f"{t.obj} is the {t.rel} of {t.subj}"}
+            "similarity": sim, "places": places, "fact": f"{t.obj} is the {t.rel} of {t.subj}"}

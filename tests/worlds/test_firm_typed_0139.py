@@ -70,7 +70,7 @@ def test_an_alias_names_the_thing_and_the_kind_binds_an_unnamed_attribute(typed)
 
 
 @pytest.mark.parametrize("question, why", [
-    ("Who is the client on project R-11?", "type_of_named_header"),   # the Client column holds an id, not a "who"
+    ("Who is the status of project R-11?", "type_of_named_header"),   # the Status column holds no "who"
     ("Who painted the canal on project R-11?", "word_left_over"),     # "painted": a word left over
     ("What is the fee for project R-99?", "no_thing"),
     ("What is the fee for projects R-11 and R-12?", "two_things"),
@@ -179,3 +179,14 @@ def test_aliases_the_code_in_a_name_the_name_without_it_and_the_longest_name_nam
     assert binder.bind(t, "When was the level L-1 purchased?")["triple"].obj == "2021"
     assert binder.bind(t, "What city is Saint-Remi Hydro in?")["triple"].obj == "Laval"
     idx.close()
+
+
+def test_a_join_follows_the_named_id_to_its_row_and_certifies_both_hops(typed):
+    b = binder.bind(typed, "Who is the client on project R-11?")
+    assert b["bound"] and b["plan"].n_hop == 2 and b["triple"].obj == "Alder Mills"
+    out = C.certify(typed._idx, typed, b, _vm_echo)
+    assert (out["kind"], out["value"]) == ("answer", "Alder Mills") and len(out["places"]) == 2
+
+
+def test_a_yes_or_no_asks_the_status_and_a_column_word_names_the_attribute(typed):
+    assert binder.bind(typed, "Is project R-12 complete?")["triple"].obj == "Complete"

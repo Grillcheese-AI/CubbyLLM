@@ -32,6 +32,7 @@ KINDS = [  # (regex on the folded question, the types it takes); the first that 
      r"\bquel(?:le)? (?:est |etait )?(?:le |la )?(?:taux|prix|montant|tarif|cout)\b", {"amount"}),
     (r"^(?:when|quand)\b|\bwhat date\b|\bwhich date\b|\bquelle date\b|\bwhat year\b|\bsince when\b", {"date"}),
     (r"\b(?:status|statut|etat)\b|\bwhere does .* stand\b|\bou en est\b", {"status"}),
+    (r"^(?:has|have|is|are|was|were|does|did)\b|^est-ce\b", {"status"}),   # a yes or no: the row's status
 ]
 FRAMING = {"currently", "actuellement", "recorded", "enregistre", "according", "selon", "register", "registre",
            "listed", "file", "files", "fichier", "fichiers", "our", "notre", "nos", "firm", "entreprise"}
@@ -41,7 +42,11 @@ FITTED = ("the row whose key is the mention, over rows that mention it", "never 
           "a name inside a longer name named is no mention (r2-002)",
           "the codes inside a name, and the name without them, are aliases (r2-015, r2-020)",
           "a year under a header that is not money is a date (r2-003)",
-          "one key's rows in different files are one thing in several tables (r2-013, r3-064)")
+          "one key's rows in different files are one thing in several tables (r2-013, r3-064)",
+          "a column word the kind list holds counts for the attribute (r2-025)",
+          "a yes or no asks the row's status (r2-024)",
+          "a join: the named id followed to its one row, its name the answer (r3-076)",
+          "the kind's own words are never left over; a yes or no names its value (r2-015, r2-024)")
 
 
 def _own_names(r: dict) -> set[str]:
@@ -76,7 +81,8 @@ def bind(typed, question: str) -> dict:
     from cubbyllm.reasoning.planner import QuestionPlan, Triple
     f = W.fold(question)
     want = kind_of(question)
-    content = set(W.ask(question)["content"])
+    asked = W.ask(question)
+    content = set(asked["content"]) | set(asked["types"])  # "paid" in "when was it paid": a column word
     own = [r for r in typed.rows if r["key"] and _named(f, W.fold(r["key"]))]
     if len({(r["file"], r["key"]) for r in own}) > 1 and len({W.fold(r["key"]) for r in own}) > 1:
         return {"bound": False, "why": "two_things"}
@@ -103,11 +109,16 @@ def bind(typed, question: str) -> dict:
     named_words = {w for w in content if W.stem(w) in named or w in named}
     free = content - named_words
     cands = [(r, c) for r in rows for c in r["cells"][1:] if any(W.found(w, W.bag(c["header"])) for w in free)]
+    hop = None
     if cands:
         if want is not None:
-            cands = [(r, c) for r, c in cands if c["type"] in want]
-            if not cands:
-                return {"bound": False, "why": "type_of_named_header"}
+            typed_ok = [(r, c) for r, c in cands if c["type"] in want]
+            if not typed_ok:
+                hop = _join(typed, cands, want)
+                if hop is None:
+                    return {"bound": False, "why": "type_of_named_header"}
+                typed_ok = [hop["via"]]
+            cands = typed_ok
     elif want is not None:
         cands = [(r, c) for r in rows for c in r["cells"][1:] if c["type"] in want]
     if not cands:
@@ -115,14 +126,35 @@ def bind(typed, question: str) -> dict:
     if len({W.fold(c["header"]) for _r, c in cands}) > 1:
         return {"bound": False, "why": "two_attributes"}
     row, cell = cands[0]
-    used = named_words | {w for w in content if W.found(w, W.bag(cell["header"]))}
+    used = named_words | {w for w in content if W.found(w, W.bag(cell["header"]))} | set(asked["types"])
+    if want == {"status"}:                               # a yes or no names the value it asks about ("complete")
+        used |= {w for w in content if W.found(w, W.bag(cell["value"]))}
     left = [w for w in content - used if w not in FRAMING and not _kind_word(w, want)]
     if left:
         return {"bound": False, "why": "word_left_over", "left": sorted(left)}
     header, key = cell["header"], row["key"]
+    first = Triple(obj=cell["value"], rel=header.lower(), subj=key)
+    if hop is not None:                                  # a join: the id, then its own row's name; each hop certified
+        far, name = hop["row"], hop["cell"]
+        second = Triple(obj=name["value"], rel=name["header"].lower(), subj=far["key"])
+        plan = QuestionPlan(relations=[None, None], tail=f"{name['header'].lower()} of {header.lower()} of {key}", n_hop=2)
+        return {"bound": True, "plan": plan, "triple": second, "chain": [(first, row, cell), (second, far, name)],
+                "row": far, "rows": [far], "cell": name, "kind": sorted(want), "proposer": PROPOSER}
     plan = QuestionPlan(relations=[None], tail=f"{header.lower()} of {key}", n_hop=1)
-    return {"bound": True, "plan": plan, "triple": Triple(obj=cell["value"], rel=header.lower(), subj=key),
+    return {"bound": True, "plan": plan, "triple": first,
             "row": row, "rows": rows, "cell": cell, "kind": sorted(want) if want else None, "proposer": PROPOSER}
+
+
+def _join(typed, cands, want) -> dict | None:
+    """The one named cell that is an id, followed to the one row it keys, whose name (its second cell) is the kind."""
+    ids = [(r, c) for r, c in cands if c["type"] == "id"]
+    if len(ids) != 1:
+        return None
+    r, c = ids[0]
+    far = [x for x in typed.row_of(c["value"]) if x["file"] != r["file"] and len(x["cells"]) > 1]
+    if len(far) != 1 or far[0]["cells"][1]["type"] not in want:
+        return None
+    return {"via": (r, c), "row": far[0], "cell": far[0]["cells"][1]}
 
 
 def _kind_word(word: str, want: set[str] | None) -> bool:
