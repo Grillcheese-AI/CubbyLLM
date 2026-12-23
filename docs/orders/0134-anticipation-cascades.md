@@ -440,6 +440,33 @@ The count never changes whether a link acts: the record decides that.
 
 ## Report
 <!-- the taker fills this in, one block a step, then sets status: review -->
+**Step 1d, read (Code C, 2026-12-16): no root passes; all 20 are killed. Over 2017-2023 the learned links do not beat
+the burst baseline in any root, and root 19's 2026 pass reads as one era's.**
+- **Run:** `validation/exp_cascades_0134_1d.py run` then `gate`, as written (approved by Cowork, 07:48, with the
+  shuffled control); seven years, each learned only on what was reported before it (1,357 links before 2017 to
+  2,694 before 2023), scored on its twelve months; about 7.5 h on three threads while Code B's read ran. Logs:
+  `validation/logs/exp_cascades_0134_1d_<year>_2026-12-16.json` (seven) and `..._1d_gate_2026-12-16.json`.
+- **The line:** passing none; kill for every root (pooled skill at or below 0 against a base rate; in every root
+  against the burst baseline). Pooled over all
+  578,898 firings: skill -0.020 against the place's base rate, -0.043 against the burst baseline; the forecasts run
+  high (mean 0.484 against an outcome rate of 0.416: links picked for their strength in the past do worse after).
+- **Beating the place's base rate, not the burst:** three roots have the lower end of their interval above 0 against
+  the base rate (19: +0.048, lower +0.038; 11: +0.027, lower +0.016; 17: +0.012, lower +0.004), none against the burst
+  baseline (19: -0.007, 14: -0.007, the rest -0.026 to -0.075). What the links know is mostly that violence follows
+  recent happenings in the same country, which the burst baseline already says.
+- **Years:** skill above 0 against the burst baseline in at most 3 of 7 years for any root (19: 2018, 2021, 2023;
+  the line needs 5). Within a single year, 1b's gate passed 14 in 2019 and 20 in 2023 only.
+- **Root 19 beside 1b's 2026 read (which stands):** 2026, 3,003 firings, skill +0.206 and +0.051 against the burst
+  baseline (lower +0.034), pass; 2017-2023, 30,914 firings, +0.048 and -0.007. The 2026 pass is one era's.
+- **The shuffled control** (outcomes 12 months later): passing 0, as the read; its skill is far below the read's in
+  every root (-0.23 to -0.46 against the base rate), so the forecasts do carry the timing a year's shift breaks.
+  Passing roots side by side: read 0, control 0.
+- **Said:** nothing passes the line, so over the seven years nothing is said: 0 right, 0 wrong. (Within the two years
+  where a single year's gate passed, its links said 1,914 right and 807 wrong in 2019 (root 14) and 109 right and 3
+  wrong in 2023 (root 20), on the firings that chose them: reported beside, not a result.)
+- **What it means for H-P9 (for Cowork):** learned GDELT links, read forward over seven years, are not ahead of the
+  country's own recent activity; 1c's acting links rest on root 19's 2026 pass, which this read does not repeat.
+
 **Step 1f's sources, fetched so far (Code C, 2026-12-16; none read for a link yet: 1f is read after 1d, 1e and 1g).**
 - **American Stories, whole** (Nick's go: stream every year, keep date and headline): 180 yearly files, 1770 to 1964
   (15 years before 1796 have none), 340.4 GB streamed in 2.6 h on three workers, nothing failed or retried, 0
