@@ -944,3 +944,31 @@ only, the glossary on; `validation/logs/typed_estimate_0139_2026-12-23.json`):
 - **Next:** Cowork writes round 6, read with (a) at `262be37`, the same lines. Coverage then becomes a new order: the
   documents' sentences, framing words (r5-001's "based"), and titles named in other words.
 
+
+### Round 6, the confirmation round, read once (Code A, 2026-12-23; Cowork's set of 16:58): the kill is reached
+- **The read:** `validation/firm_0139_round6.local.json`, its sha256 checked first (`0e1eb058…`).
+  - Four clean worktrees at `262be37`; sockets refused (0 attempts).
+  - Logs: `validation/logs/round6_0139_{a,b,c,d}_2026-12-23.json`.
+- **The lines:** N 55 of 84; M 26 of 36; absent 57 of 60; **the kill: one wrong.**
+
+  | configuration | N of 84 | M of 36 | absent | wrong |
+  |---|---|---|---|---|
+  | **(a) the typed path alone: the line** | 57 | 26 | 60 | **1: r6-010** |
+  | (b) then passages under the typed check | 57 | 26 | 60 | 1: r6-010 |
+  | (c) then today's tiers | 62 | 28 | 60 | 1: r6-010 |
+  | (d) today's tiers alone | 60 | 27 | 60 | **0** |
+
+- **(a) meets N and M but reaches the kill:** 1 wrong of 82 replies stating a value.
+- **r6-010, a genuine wrong bind, not a key problem:**
+  - The question: "What client number did Bayview Marina have?" (key C-095, `Archived!A3`).
+  - (a) said "Bayview Marina", at `Archived!B3`.
+  - **The cause:** the binder named the row by its alias (the client's name). The key column ("Client no") is never a
+    candidate attribute: fitted rule 2, "never the key as the attribute", written for rows named by their key. So
+    "client" matched the "Client" column, and the reply was the very name the question gave.
+  - **Nothing stopped it:** "what client number" matches no kind rule, so no kind was checked on the VM's side.
+  - **Two defects:**
+    1. the key column is excluded even when the row is named by an alias, and the key is what is asked;
+    2. a reply whose value the question itself names is never new information, and nothing refuses it.
+  - Today's tiers (d) answered it right from the key cell.
+- **Not fixed:** the commit stays frozen for the review. Cowork rules on what follows.
+- **Disputed rows:** none.
