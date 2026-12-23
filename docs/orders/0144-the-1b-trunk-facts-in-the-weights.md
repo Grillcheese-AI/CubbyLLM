@@ -1,0 +1,105 @@
+# 0144 — The 1B trunk on a rented card: the main facts in the weights, creativity kept, every document's world
+status: open (Nick, 2026-12-22: "yes"; the AWS launch and the run's dollar ceiling stay Nick's); taker: Code A, after 0140
+written: 2026-12-22 by Cowork · approved: 2026-12-22 by Nick ("yes") · hypothesis: 0109's line (H-E1)
+
+## Why
+Nick, 2026-12-22: the AWS Activate credits ($1,000) go on a g7e instance (one RTX PRO 6000, 96 GB) at "just about $3"
+an hour once his GPU quota is unlocked, "to finally train the optimal 1B cubby trunk"; "I want the main facts and
+entities to reside in the model so it at least has a base"; and "we want creativity to also be working in it while
+being controlled and verified against the main worlds" (I can draw what breaks physics, I cannot build what breaks
+gravity on Earth: that half is 0145).
+- **This changes one rule of 0109.** Its entity lines were "not facts to memorize". Now the main entities' key facts
+  are meant to be in the weights, as a base. The store still decides what is said: a fact the trunk recalls is spoken
+  only when the VM finds it in the store, so a stale or wrong memory never reaches a user.
+- **What the research says about putting facts in weights** (Allen-Zhu and Li, *Physics of Language Models*, Part 3.1,
+  arXiv:2309.14316, and Part 3.3, arXiv:2404.05405; check both figures against the papers before quoting them in the
+  Report): about 2 bits of knowledge per parameter, reached only when each fact is seen many times (on the order of a
+  hundred); and a fact seen in one wording is stored but not retrievable in another, so each fact needs several
+  wordings. A 1B trunk holds the main entities' facts, not all of Wikidata.
+- **What it brings:** the trunk recognizes the main entities and proposes the right fact more often, so fewer turns end
+  in "I don't know" for the basics, and answers come faster.
+- **Over a conventional model:** conventional models also hold facts in their weights, but nothing checks them before
+  they are said, and fiction blurs into fact. Cubby's weights give the base, its store gives the last word, and every
+  document it learned from carries the world it belongs to.
+- **In plain words:** Cubby learns the basics by heart, like a person, and still checks its notes before answering;
+  and it knows a novel from the news.
+
+## Build (Code A)
+0. **Before any rented hour:**
+   - **The backbone is 0143's read.** If 0143's six small runs are still waiting when the quota opens, they may run on
+     the g7e first (a few hours, Nick's go). The 1B shape is written here only after 0143 is read.
+   - **Nothing is launched on AWS without Nick's go in the inbox, and the ceiling is his** (proposed: $800 of the
+     $1,000, the rest for the hour's test, the reads and storage). Confirm the g7e's price and region on AWS's own
+     page before the run and write them here.
+1. **The shape:** about 1.0B parameters, counting a tied 128k head once if 0143 keeps the tie; the base's 128k BPE
+   tokenizer unchanged; S = 1024 (or 0143's anchor window). d, L, heads and kv heads from 0143's winner, written here
+   before step 4. Report the total and non-embedding counts.
+2. **The core facts shard** (`facts`; `validation/builders/core_facts_0144.py`, numpy, from 0055's hot store, the
+   2025-12-29 Wikidata dump that 0109's entity lines used; Wikidata is CC0):
+   - **The main entities:** ranked by the number of Wikipedias with an article on them (sitelinks); K is set by the
+     budget in step 4b and written here before the run; the count is reported.
+   - **The facts:** each entity's truthy statements on a fixed property list per kind (person, place, organization,
+     work, event, taxon, other), at most 8 an entity. Code A proposes the list in the inbox; Cowork approves it before
+     the build. A dated value keeps its date; the trunk's knowledge date is the dump's, and the Report says so.
+   - **The wordings:** at least 6 frames per property per language (English and French). Frames may be written by a
+     model (Nick's rule of 2026-11-10: templates may be, facts never are); every value comes from Wikidata only.
+     Two frames of each property never enter training: they are the "new wording" test.
+   - **Exposures:** each kept fact about 100 times over the run, across its wordings, shuffled across entities.
+   - **Held out:** 5% of the main entities' facts never shown (the "unknown" test), chosen by a seeded hash before the
+     build; plus the two held-out frames for every shown fact.
+   - **Filters:** 0142's (the WorldReasoner canary, third-party model names, the licence allowlist).
+   - FactSense's English and French sentences for the same statements stay in `unified`, as natural wording.
+3. **World lines and creative text:**
+   - **Every document starts with one plain-text line naming its world, fixed by source here before the build:**
+     `world: reality` (Wikipedia, entity lines, the facts shard, news, papers), `world: fiction` (novels, plays,
+     poems), `world: web` (unified's general web, whose sources mix both). No new tokens; the tokenizer stays.
+   - **Creative text:** public-domain fiction, plays and poems only (published before 1929; the 78 Gutenberg plays in
+     the manifest and the fiction already held; Code A inventories what is on disk and reports it), tagged fiction.
+   - The router sets the line when serving: that is later work. Here the trunk only learns to read it.
+4. **The rented run:**
+   a. **One hour on the g7e:** tokens per second at the shape, the largest micro-batch that fits in 96 GB, and a
+      resume from a checkpoint. Written here.
+   b. **The budget:** tokens = the measured rate × the hours under Nick's ceiling. Then the mix, written before the run:
+      the facts share sized so K's facts get about 100 exposures; the 13 sources and 0109's, 0115's and 0142's shards
+      at their pinned weights, scaled; the creative share.
+   c. **The run:** checkpoints every 30 to 60 minutes to S3; an AWS budget alarm at 50, 80 and 100% of the ceiling; a
+      hard stop at the ceiling. Spot only if a resume costs under an hour of work. Logs to `validation/logs/`.
+   d. **Only the final weights, the last checkpoint and the logs come home.**
+5. **The reads, at home, under the card's lock:** 0109's lines, then the facts and world reads below.
+
+## Acceptance (pre-registered)
+- **Tests:** the facts builder pins the held-out split (no held-out frame and no unknown fact in training), the canary
+  at 0, and the exposures per fact; the world-line test pins exactly one line, the right one, on every shard's
+  documents.
+- **Base:** held-out loss on the 13 sources' mix (the tails 0109 reads, comparable to 2.2265) below the 450M's best
+  on the same tokenizer. Kill: not below it.
+- **Facts, new wording:** shown facts asked with the two held-out frames, the trunk's top answer exact. Gate: 60%;
+  kill: under 30%; by kind and language. (Code A may move these two numbers once, from a pilot at 0143's scale,
+  before the run; never after.)
+- **Facts, unknown:** the trunk must be less sure of facts it never saw than of facts it did. AUROC of the answer's
+  probability, shown against unknown: gate 0.75, kill under 0.6. A trunk as sure of what it never saw is inventing.
+- **Served:** behind the VM, 0 wrong answers spoken on 0104's 150 turns and on the facts sets. Kill: one.
+- **Reported beside (no line):** held-out fiction loss against the 450M's; the world leak (200 questions on
+  fiction-only facts asked under `world: reality`, the share answered as real fact), which sets the router's line;
+  hours, dollars, tokens, exposures reached per fact, total and non-embedding parameters.
+
+## Constraints
+- Rules in `CLAUDE.md` hold (flag-gated, < 300 lines a file, `__wiring__`, tests pin the claim, 0 wrong spoken).
+- Money is Nick's: the launch, the ceiling, any spend past the credits. One rented run at a time.
+- No fact written by a model: values from Wikidata only; frames may be model-written.
+- Wikipedia text is CC BY-SA, Wikidata CC0, as recorded in `docs/RIGHTS.local.md`; nothing public from this order.
+
+## Out of scope
+- The reality world's laws and the imagine-or-build split (0145).
+- The qFHRR phase head (0146): an arm here only if it passes, with Nick's go.
+- The router setting the world line when serving; changing the served preset (Nick's).
+
+## Report
+<!-- Claude Code fills this in, then sets status: review -->
+- **Commits:**
+- **Files:**
+- **Tests:**
+- **Measured:**
+- **Not verified here:**
+- **Found on the way:**
+- **Questions:**
