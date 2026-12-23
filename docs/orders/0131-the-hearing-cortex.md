@@ -877,3 +877,20 @@ set on them).
   it is the hair cell or the rate's saturation; if both hold and the bushy or chopper cells fall, it is the nucleus.
   Nothing is tuned here.
 - **Cost:** about 1.5 h on three processes, after the check half's read.
+
+**The nerve check's result** (Code B, 2026-12-23;
+[`hearing_0131_nerve_2026-12-23.json`](../../validation/logs/hearing_0131_nerve_2026-12-23.json); the tuning half).
+
+| manner | filterbank | hair cell | nerve rates | nerve spikes | bushy | chopper |
+|---|---|---|---|---|---|---|
+| clean | 77.6% | 77.9% | 78.3% | **71.1%** | 66.1% | 64.8% |
+| 10 dB | 68.2% | 68.8% | 68.3% | **59.9%** | 51.7% | 52.5% |
+
+- **The cochlea is not the loss:** the hair cell and the nerve's rates match the filterbank, clean and at 10 dB.
+- **The spike draw is the first stage more than 3 points under** (-7.2 clean, -8.3 at 10 dB): 6 fibres a channel
+  carry too few spikes for a phone. **The nucleus loses 5 to 8 more** (bushy and chopper), most at 10 dB.
+- A1's 70% and the STG's 68.7% sit near what the nucleus leaves them: the cortex layers mostly pass on a signal that is
+  already degraded.
+- **What this points to (a proposal, not started):** first more fibres a channel (a binomial draw at 16 kHz with the
+  dead-time correction, so phase locking is kept, behind a cochlea option, off by default), then the nucleus's cells
+  read again on the larger nerve. Its grid is written here before it runs.
