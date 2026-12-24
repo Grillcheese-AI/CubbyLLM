@@ -222,6 +222,25 @@ Nick, 2026-12-24: "now that our amazon aws quotas are increased we can finally t
     - **The tied arm's place in the 1B is no longer taken for granted.** It rests on the pilot and on the pair of
       runs in the small rented session (tied against separate tables). Code A counts a separate-tables shape near
       the approved size, so that the other choice is ready if the pair says so.
+    - **Guard 2a, read (Code A, 2026-12-24; `3752b509`, `bc84228e`, `18e296b6`):**
+      - **The first loss over ln(V) = 11.760,** at the pilot's shape, the approved shape and the fallback:
+        tied +0.003, +0.001, +0.001: **met.** Separate tables +0.094, +0.510, +0.397: **missed at the approved
+        shape by 0.01.** Its head's spread grows with the width. It isn't changed now (0143's test pins it weight
+        for weight); if that arm is chosen for the 1B, its head's start is set first, with its test.
+      - **Validation through the fused loss:** the whole trainer peaks at 6.71 GiB, validation included (18.0
+        before).
+      - **The 30-step check,** held-out loss at steps 0, 10, 20 and 30: tied as it was 22.19, 15.90, 12.79, 11.27;
+        tied fixed 11.76, 10.59, 9.04, 8.21; separate tables 11.89, 9.81, 8.22, 8.01.
+        - The fixed tied arm trails by 0.20 at step 30, on different batches and a held-out of 2,048 tokens, and a
+          60-step run had the two even at 60. **Cowork doesn't read that as falling behind,** so the other way
+          (the embedding multiplied on the way in) isn't tried.
+        - **A gap that size can't be read on different batches.** So the pair in the small rented session draws
+          the same batches and the same held-out for both arms, from one seed.
+      - **The separate-tables shape, ready if the pair goes against tying:** d 1,536, L 23, the same heads,
+        1,035,742,992 parameters (the two tables 196.6M each, the rest 642.5M), with two anchors where the
+        approved shape has three.
+      - **The pilot runs tonight:** the tied arm as fixed, 8 hours on the CPU without the card
+        (`CB_NO_GRILLY=1`), checkpoints every 20 minutes, a resume tried in the first half hour.
   - **A step this order missed: the reads at home need base-v2 in grilly2.** Step 5 reads the 1B on the home card,
     and grilly2's cubby model has none of base-v2's four pieces. Code A ports them for inference, with a parity
     test against torch at d 512, L 8, and says before any long run if a piece looks hard on Vulkan. The work stays
