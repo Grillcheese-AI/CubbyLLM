@@ -59,6 +59,22 @@ On the VM's side, so it holds whatever proposes the binding.
        - **B, recorded as fitted to dev's twins:** names also look alike when one's tokens are the other's plus
          exactly one; signatures also match when the kinds differ by at most one column. Read 1 can't judge B
          (the same generator makes its twins); read 2's firm gets hand-written twins from Cowork.
+   - **The guard on widened binds, as written before it is measured** (Cowork 20:50, Code A's wording):
+     - **A widened bind** is an answer whose header holds no word of the question (the `widened` mark every answer
+       carries).
+     - **It gives no value** when the bound row holds another column of the bound column's kind (not the key,
+       not the thing's own name). The reply names the headers that could hold it and asks which; it is scored
+       refused (`widened_ambiguous`).
+     - **The same kind:** a column's kind as for the twins (most of its cells' typed kind; text is email or phone
+       when all its values have that shape). For text columns, from the values alone:
+       - `code`: every value holds a digit and no space;
+       - `name`: every value is 2 to 4 words, each word starting with a capital (a joining word between them:
+         `and`, `et`, `&`, `de`, `of`, `du`, `des`);
+       - `label`: every value is 1 to 3 words, none starting with a capital;
+       - `text`: anything else.
+     - **The fallback, measured too:** no widening in the typed path (glossary and concepts off).
+     - **Taken:** the guard, if it leaves none of the 17 on the spent test (a diagnostic, not a read) and dev
+       stays at 0 wrong; otherwise the fallback.
 3. **"One side" on a disagreement stays a counted row,** as ruled on round 10. No change here.
 
 Tested on made-up tables. Nothing from Cedar Row or Paysages Laforêt is used: they stay held out.
