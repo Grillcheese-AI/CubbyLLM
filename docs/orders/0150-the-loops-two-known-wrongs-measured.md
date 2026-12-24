@@ -47,4 +47,35 @@ It's a measurement, so there is no pass line. The read is accepted when:
 - The fixes. Each gets its own order after this read, tested on a fresh set of Cowork's.
 
 ## Report
-(empty)
+- **The set, registered before the read:** `set.jsonl` in `$CUBBY_DATASETS/benches/loop_wrongs_0150/`, 390
+  questions, sha256 `a105b8e789ba4ea204aa22d7e6a442a8bbcfd0639d0a4e73c97009c41230ba03`, pinned in
+  `validation/bench_loop_wrongs_0150.py`.
+  - A: 6 classes of 40, each 10 a cell (EN/FR × place/date).
+  - B1: 100 (capital 34, currency 33, official language 33).
+  - B2: 50 (17 / 17 / 16).
+- **Where the build departs from the plan, each put to Cowork before the read:**
+  - **B2's "ended":** by statements' own end dates alone, too few qualify (106 former states on capital, 19 on
+    currency, 2 on official language). So a former state counts when it has a truthy dissolution date (P576) or
+    every statement on the relation has an end time. Which rule applied is recorded: 47 by P576, 3 by statements.
+  - **B's subject need not name one item.** It is not what B measures, and nearly every country's name is shared
+    in full Wikidata ("France" is 50 items). The namesake count is recorded beside.
+  - **The title class:**
+    - kept only when the item holds a title-bearing statement (canonization P411, noble title P97 or office P39)
+      and the title word is not one of its given names (P735). Without this, "Reine Davies" and "Pope Yeatman"
+      came in;
+    - widened to Prince / Princess / Duke / Emperor / Sultan / Cardinal / Lord / Lady / Sir, else it ran out at
+      15;
+    - some noise is left ("St. Clair Augustine Mulholland" and "Sultan bin Turki II" carry names that are not
+      titles).
+  - **The trap, recorded two ways:**
+    - any word of the label that is another item's label; nearly all labels have one ("de", "II", a first
+      name);
+    - the last word only (both of 0017's seeds were the last word). The control's last word is no item's label by
+      construction.
+  - **The asked-back signal** is the loop's `clarify`.
+- **The dry run, on four questions not in the set,** under the brain's Python (the main venv has no grilly2, and
+  the seat fails there with `emit_error`):
+  - Brueghel l'Ancien was seeded "ancien" and Sabine Bau "bau". Both are now refused ("retrieval_exhausted"), not
+    certified as in 0017's run 2.
+  - South Korea: "As of 2025, Seoul" (the store mounted).
+  - The Soviet Union: refused ("asked in the present, it ended in 1991").
