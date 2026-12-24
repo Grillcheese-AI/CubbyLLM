@@ -222,6 +222,25 @@ Nick, 2026-12-24: "now that our amazon aws quotas are increased we can finally t
     - **The tied arm's place in the 1B is no longer taken for granted.** It rests on the pilot and on the pair of
       runs in the small rented session (tied against separate tables). Code A counts a separate-tables shape near
       the approved size, so that the other choice is ready if the pair says so.
+    - **Guard 2a, read (Code A, 2026-12-24; `3752b509`, `bc84228e`, `18e296b6`):**
+      - **The first loss over ln(V) = 11.760,** at the pilot's shape, the approved shape and the fallback:
+        tied +0.003, +0.001, +0.001: **met.** Separate tables +0.094, +0.510, +0.397: **missed at the approved
+        shape by 0.01.** Its head's spread grows with the width. It isn't changed now (0143's test pins it weight
+        for weight); if that arm is chosen for the 1B, its head's start is set first, with its test.
+      - **Validation through the fused loss:** the whole trainer peaks at 6.71 GiB, validation included (18.0
+        before).
+      - **The 30-step check,** held-out loss at steps 0, 10, 20 and 30: tied as it was 22.19, 15.90, 12.79, 11.27;
+        tied fixed 11.76, 10.59, 9.04, 8.21; separate tables 11.89, 9.81, 8.22, 8.01.
+        - The fixed tied arm trails by 0.20 at step 30, on different batches and a held-out of 2,048 tokens, and a
+          60-step run had the two even at 60. **Cowork doesn't read that as falling behind,** so the other way
+          (the embedding multiplied on the way in) isn't tried.
+        - **A gap that size can't be read on different batches.** So the pair in the small rented session draws
+          the same batches and the same held-out for both arms, from one seed.
+      - **The separate-tables shape, ready if the pair goes against tying:** d 1,536, L 23, the same heads,
+        1,035,742,992 parameters (the two tables 196.6M each, the rest 642.5M), with two anchors where the
+        approved shape has three.
+      - **The pilot runs tonight:** the tied arm as fixed, 8 hours on the CPU without the card
+        (`CB_NO_GRILLY=1`), checkpoints every 20 minutes, a resume tried in the first half hour.
   - **A step this order missed: the reads at home need base-v2 in grilly2.** Step 5 reads the 1B on the home card,
     and grilly2's cubby model has none of base-v2's four pieces. Code A ports them for inference, with a parity
     test against torch at d 512, L 8, and says before any long run if a piece looks hard on Vulkan. The work stays
@@ -540,6 +559,14 @@ use all the data we can for the prototype which is still not public".
     said "until <year>" or "from <year> until <year>", and goes to the held-out new-wording set too. An end with no
     readable year is dropped.
   - The date gap: the ranking is a year newer than the facts (2026-12 against the 2025-12-29 dump).
+  - **Rerun with the six rulings** (`2dd0a7ec`, Code A, 2026-12-24; log
+    [`core_facts_0144_pilot_2026-12-24.json`](../../validation/logs/core_facts_0144_pilot_2026-12-24.json)): the same
+    1,000 entities and kinds; **6,052 facts** (6.05 an entity; 6,025 in the 12-23 log); 474 at the cap of 8, 23 with
+    none.
+    - What the rulings did, counted: a head of state that isn't a state's dropped 172 (`p35_not_a_state_dropped`);
+      a place moved up to its settlement 32 (`place_moved_up_p131`), and 35 kept with no settlement above them;
+      values cut at 2 a property 4,848 (5,525 before); no French value 114 (87), no English value 31; unsayable
+      226 (275); "as of" dates 19 (25), past dates 5.
 - **The frames** (Code A, 2026-12-24): `validation/builders/frames_0144.json` and `frames_0144.py`.
   - 6 per property per language, English and French, for all 59 properties on the list. The value is always last, so
     a read asks with the sentence up to it. The last 2 of each list are held out of training (`frame(..., "train")`
@@ -691,3 +718,41 @@ use all the data we can for the prototype which is still not public".
     Vulkan core takes the card. The numpy path is pinned equal to grilly's (`tests/ops/test_vsa.py`), and the
     model build never calls the VSA's algebra (`tests/ops/test_no_grilly_0144.py`), so the flag can't change a
     weight. Both probes ran with no grilly import attempted.
+  - **The validation pass through the fused loss** (`bc84228e`, `fused_ce.token_losses`): three pilot steps through
+    the whole trainer at `bc84228e` peaked at **6.71 GiB private, val included** (18.0 before). First losses 11.760,
+    11.735, 11.664, against ln V = 11.760. No grilly import across the run (`CB_NO_GRILLY=1` and an import blocker).
+  - **The 30-step check, one arm a process** (Cowork, 14:55;
+    [`tied_steps30_0144_2026-12-24.json`](../../validation/logs/tied_steps30_0144_2026-12-24.json)). Pilot shape,
+    S 256, batch 4, real tokens; loss at steps 1 / 10 / 20 / 30, train then held-out (held-out at 0 / 10 / 20 / 30):
+
+    | arm | train | held-out | peak |
+    |---|---|---|---|
+    | tied, table as before the fix | 22.65 / 16.48 / 12.29 / 11.51 | 22.19 / 15.90 / 12.79 / 11.27 | 4.55 GiB |
+    | tied, as built now | 11.76 / 10.99 / 8.95 / 8.24 | 11.76 / 10.59 / 9.04 / 8.21 | 4.55 GiB |
+    | separate tables | 11.88 / 10.36 / 7.90 / 7.89 | 11.89 / 9.81 / 8.22 / 8.01 | 5.55 GiB |
+
+    - At 30 steps the fixed tied arm trails the separate-tables arm by 0.20 held-out. The 60-step run above had them
+      even at step 60 (8.60 against 8.62) and the tied arm behind at 20 and 40 (0.28, 0.15). Each held-out is 2,048
+      tokens, and the two runs drew different batches. The separate-tables arm has 65.5M more parameters at this
+      shape (its own head).
+  - **A separate-tables shape near the approved size** (Cowork, 14:55; `build_model` on the meta device): d 1,536,
+    **L 23**, the same heads (24 of 64 over 6), **1,035,742,992 parameters** (0.70M over the tied approved shape):
+    embedding 196,608,000, head 196,608,000, the rest 642,526,992 (trunk 641,983,488). L 22 is 27.6M under, L 24
+    29.0M over. At L 23 the attention layers are 0, 3, ..., 21 (8), so only two anchors (layers 6 and 15).
+  - **The locks:**
+    - `validation/train_base.py` takes the card's lock at its entry and exits naming the holder when another job
+      holds it; it releases it at the end, also on a failure. `CB_CARD_LOCK=0` for a machine of its own
+      (`tests/validation/test_train_lock_0144.py`).
+    - A full suite run (`python -m pytest tests`) takes it too; a narrower run doesn't; `CB_SUITE_LOCK=0` skips it
+      (`tools/suite_lock.py`, `tests/conftest.py`, `tests/test_suite_lock_0144.py`). `CB_NO_GRILLY=1` can't make the
+      suite card-free: tests reach grilly through `cubbyllm.ops` (the seats, the GIF), some by a grilly2
+      subprocess no in-process switch can block.
+    - The two probes take no lock: both stay under 8 GB (6.6 GiB at most) and never import grilly.
+- **The pair draws the same batches and held-out for both arms** (Cowork's requirement, 15:43): **the trainer needs
+  no change.** A training batch is a function of (`CB_SEED`, step, micro, phase) alone, and the held-out windows are
+  fixed. The phase follows the decay start, which is `CB_STEPS × (1 − CB_DECAY_FRAC)` when `CB_STEPS` is set; left
+  at 0, the trainer sizes the run from each arm's measured speed, and two arms of different speeds would change
+  phase at different steps. **So the run kit sets `CB_STEPS`, `CB_SEED`, `CB_MICRO`, `CB_TOKENS_PER_STEP`, `CB_S`
+  and the corpus the same for both arms.** Pinned by `tests/validation/test_pair_batches_0144.py`: two corpora with
+  one seed draw the same windows with a tied and a separate model built between the draws; two real trainer runs of
+  the two arms at `CB_STEPS=10` log the same phase at every step.

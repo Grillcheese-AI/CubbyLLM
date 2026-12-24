@@ -158,6 +158,8 @@ CKPT_MIN = _env("CB_CKPT_MIN", 45.0, float)
 LOCAL_DIR = _env("CB_LOCAL_DIR", "/content/ckpt_base", str)
 DRIVE_DIR = _env("CB_DRIVE_DIR", "", str)    # where checkpoints + metrics persist
 NAME = _env("CB_NAME", "base450m", str)
+CARD_LOCK = _env("CB_CARD_LOCK", 1)          # 0144 (Cowork, 2026-12-24): the run takes the card lock; 0 = a machine
+                                            #   of its own (Colab, a rented box)
 RESUME_FROM = _env("CB_RESUME_FROM", "", str)  # a specific checkpoint (else the newest slot)
 # Weights only, for a run that starts from another model's weights (a grown base,
 # validation/grow_base.py): step 0, a fresh optimizer and schedule. Used only
@@ -1224,13 +1226,23 @@ def main():
     def _stop(signum, frame):                       # SIGTERM (a stopped cell) saves like Ctrl-C
         raise KeyboardInterrupt
     signal.signal(signal.SIGTERM, _stop)
-    dev = device()
-    if MODE == "bench":
-        bench(dev)
-    elif MODE == "lrprobe":
-        lrprobe(dev)
-    else:
-        train(dev)
+    # Order 0144 (Cowork, 14:32): a run of the trainer takes the card's lock and doesn't start while another job holds
+    # it -- the card (grilly's Vulkan core, unless CB_NO_GRILLY=1) and the machine's memory are shared.
+    from cubbyllm import card_lock
+    holder = f"train_base {MODE} {NAME}"
+    if CARD_LOCK and not card_lock.take(holder):
+        raise SystemExit(f"not starting: the card is held by {card_lock.held_by()} ({card_lock.path()})")
+    try:
+        dev = device()
+        if MODE == "bench":
+            bench(dev)
+        elif MODE == "lrprobe":
+            lrprobe(dev)
+        else:
+            train(dev)
+    finally:
+        if CARD_LOCK:
+            card_lock.release(holder)
 
 
 if __name__ == "__main__":

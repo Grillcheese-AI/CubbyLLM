@@ -128,6 +128,15 @@ differs from the Build or the Acceptance above, the ruling holds.
    - **A scoring rule the order lacked, as in 0152:** a fact that changed on live Wikidata since the store was
      written is counted apart, with both values, and is neither right nor wrong. One such on the development read.
    - **The French ceiling on 0153's set is 91,** not 92 (29 dates have no plan).
+10. **The freeze and the salt (2026-12-24).** Code C froze at `b23c8835` (agent-c, master merged in); nothing in
+    `cubbyllm/` or `cubby_serve/` changes after it.
+    - **The set's input:** the store's full input, kept to people with a page. 0153's partial input ran out of
+      epithets at 35 of 40 once the three spent sets' 748 items were excluded. On the partial file the new scan
+      gives exactly 0150's candidates, so the sampler is the same; the population is wider. The Report says how
+      many of the 300 lie beyond the partial file's cut.
+    - **The salt:** `cw0154-603c18f162654c92`, given after the freeze. The set is built once, its title class marked by eye before
+      any read, its sha256 pinned and sent to Cowork.
+    - **The two arms the same day,** the base first, then both flags, from a clean worktree at the frozen commit.
 
 ## Constraints
 - Rules in `CLAUDE.md` hold (flag-gated, < 300 lines a file, `__wiring__`, tests pin the claim, 0 wrong spoken).

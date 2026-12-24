@@ -22,6 +22,24 @@ if str(ROOT / "tests" / "reasoning") not in sys.path:
 
 import pytest  # noqa: E402
 
+sys.path.insert(0, str(ROOT / "tools"))
+import suite_lock  # noqa: E402
+
+
+def pytest_sessionstart(session):
+    """Order 0144: a full suite run takes the card's lock before any test runs (``tools/suite_lock.py``)."""
+    session.config._suite_lock = False
+    why = suite_lock.start(session.config.args, ROOT / "tests", pathlib.Path(session.config.invocation_params.dir))
+    if why:
+        pytest.exit(why, returncode=3)
+    session.config._suite_lock = suite_lock.wants(session.config.args, ROOT / "tests",
+                                                  pathlib.Path(session.config.invocation_params.dir))
+
+
+def pytest_sessionfinish(session, exitstatus):
+    if getattr(session.config, "_suite_lock", False):
+        suite_lock.finish()
+
 
 @pytest.fixture(autouse=True)
 def _card_lock_of_its_own(tmp_path_factory, monkeypatch):

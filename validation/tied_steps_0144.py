@@ -3,7 +3,7 @@ real tokens for three arms: tied with the table put back at N(0, 1) (as built be
 now (scaled), separate tables. Same windows, same seed, same optimizer
 as the trainer (AdamW 0.9/0.95, wd 0.1 on matrices, linear warmup to 6e-4).
 
-    python validation/tied_steps_0144.py <a .u32 shard> [steps] [out.json]
+    python validation/tied_steps_0144.py <a .u32 shard> [steps] [out.json] [arms, comma-separated]
 
 Wired: NOT_WIRED (a probe).
 """
@@ -61,7 +61,7 @@ def run(arm):
         torch.nn.utils.clip_grad_norm_(params, 1.0)
         opt.step()
         out["train"].append(round(float(loss), 3))
-        if step % 20 == 0:
+        if step % 10 == 0:
             out["held"].append((step, round(held_loss(), 3)))
     out["seconds"] = round(time.time() - t0, 1)
     print(json.dumps({"arm": arm, "held": out["held"], "train_first5": out["train"][:5],
@@ -70,5 +70,6 @@ def run(arm):
 
 
 if __name__ == "__main__":
-    res = [run(a) for a in ("tied_unscaled", "tied", "untied")]
+    arms = sys.argv[4].split(",") if len(sys.argv) > 4 else ["tied_unscaled", "tied", "untied"]
+    res = [run(a) for a in arms]                    # under 8 GB and off the card (CB_NO_GRILLY): no lock needed
     pathlib.Path(sys.argv[3] if len(sys.argv) > 3 else "validation/logs/tied_steps_0144.json").write_text(json.dumps(res))
