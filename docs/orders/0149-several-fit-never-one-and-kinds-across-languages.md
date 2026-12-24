@@ -1,5 +1,5 @@
 # 0149 — Several fit, never one; and a kind is a kind in both languages: two safety fixes in the firm-files reader
-status: in progress (Code A, 2026-12-23): the last round (Cowork 20:50), frozen, read 1b next; taker: Code A, before 0147
+status: review (Code A, 2026-12-23): read 1b killed (1 wrong of 600); closes as read, not passed, on Cowork's terms (20:50); taker: Code A, before 0147
 written: 2026-12-23 by Cowork · follows: 0139, 0148 (closed as read), 0144's schema-planning bench · hypothesis: 0139's
 
 ## Why
@@ -204,3 +204,13 @@ Tested on made-up tables. Nothing from Cedar Row or Paysages Laforêt is used: t
 - **Read 1b, registered before it is read:** frozen `65f9a96`, configuration (a) with `CB_FIRM_WIDEN_GUARD=all`; a
   fresh test split, 600 samples, seed 4, sha256 `b2422dee6ca14296224d3d73103de526f0a9b7045fc5ee8782451c4b0c0fa460`;
   the binder row, read once; kill at one wrong. If killed, 0149 closes as read, not passed (Cowork 20:50).
+- **Read 1b, read once at `65f9a96`: killed. 1 wrong of 600** (one of the two that fit); right 146 of 416, refused
+  right 164 of 184, 15 disagree, 4 several. Log:
+  [`schema_plan_0144_binder_read1b_0149_2026-12-23.json`](../../validation/logs/schema_plan_0144_binder_read1b_0149_2026-12-23.json).
+  - **The cause is a gap in the build, not in the rule.** The no-widened-answer check ran on the bound cell, before
+    the separation. A key held in a table and its look-alike (`inventory` and `inventory_2024`); the question's
+    words separated the look-alike, and the reply came from its column, under a header holding no word of the
+    question: a widened answer the rule, as written, refuses.
+  - The check belongs on the cell the reply answers from. I haven't changed it: the read is spent.
+- **0149 closes as read, not passed** (Cowork 20:50): the rule binder goes to no pilot; the guard (`CB_FIRM_WIDEN_GUARD`,
+  off by default) stays in the host for the trained planner, with the gap above to close first.
