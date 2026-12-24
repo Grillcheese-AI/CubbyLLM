@@ -15,7 +15,7 @@ builds the brain's command line), so a bench boots what people talk to.
   ``booted(log)`` into the committed log.
 - **The Python:** the stack boots the brain with its own (``brain_python``: ``brain.python`` in ``stack.json``); a bench
   run in another stops, since the seats load through what that Python holds (the entity seat needs grilly2's
-  ``grilly.infer``; a run in ``.venv-dml`` failed 276 of 600 turns on it, 0147's first baseline).
+  ``grilly.infer``; a run in CubbyLLM's own environment failed 276 of 600 turns on it, 0147's first baseline).
 - **The data root, checked before the boot:** ``CUBBY_DATA`` must hold the key and the caches the served brain reads
   (``NEEDS``); else the boot stops, so a worktree never gets a new key or an empty cache written into it.
 
@@ -96,7 +96,7 @@ def preset(expect: str | None = None) -> tuple[list, dict, dict]:
     python = getattr(st, "brain_python", None)          # the stack boots the brain in its own Python: so must a bench
     if callable(python) and Path(python()).resolve() != Path(sys.executable).resolve():
         raise SystemExit("this bench runs in another Python than the one the stack boots the brain with (brain.python "
-                         "in stack.json, else CubbyLLM's .venv-dml): run it with that Python, so the seats load as served")
+                         "in stack.json, else CubbyLLM's own environment): run it with that Python, so the seats load as served")
     want = expect or os.environ.get(PIN)
     if want and want != rec["sha"]:
         raise SystemExit(f"the stack's {NAME!r} preset is not the one this run started on: it hashes {rec['sha'][:12]}, "
