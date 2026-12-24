@@ -194,6 +194,18 @@ Nick, 2026-12-24: "now that our amazon aws quotas are increased we can finally t
     L 8. If it fails, the instance is stopped and Cowork rules.
   - **Guard 2 is a CPU pilot** (d 512, L 8, one night), with checkpoints every 20 minutes and a resume tried. It
     shows no NaN and a falling loss. It is too small to move the two facts gates, which stay as written.
+    - **What its first three steps showed (Code A, 2026-12-24, `94de28af`): the tied head starts too sharp.** The
+      first losses were 22.5, 19.6 and 18.4, against ln(128,000) = 11.76. The logits' spread at the start was about
+      4.6, and a spread of 4.6 over a uniform target costs about 10.6 nats, which is the gap.
+    - **Guard 2a, added before the pilot runs and before any rented hour:**
+      - the cause is traced (how 0143's tied arm sets the shared table, and whether its own runs started the same);
+      - the tied arm's start is fixed, with a test;
+      - **the first loss on untrained weights is within 0.5 of ln(V)** at d 512, L 8 and at the approved shape, for
+        the tied arm and for the separate-tables arm, both reported. If the spread grows with the width, the
+        approved shape starts worse than the pilot's, so it is checked at that shape and not inferred.
+    - **The validation pass goes through the same fused loss as training,** with a test that the two losses agree.
+      Unfused, it held 18.0 GiB on the pilot's shape against 6.8 GiB in training.
+    - **The pilot runs after both,** not before: a night on a start known to be wrong shows nothing.
   - **A step this order missed: the reads at home need base-v2 in grilly2.** Step 5 reads the 1B on the home card,
     and grilly2's cubby model has none of base-v2's four pieces. Code A ports them for inference, with a parity
     test against torch at d 512, L 8, and says before any long run if a piece looks hard on Vulkan. The work stays
