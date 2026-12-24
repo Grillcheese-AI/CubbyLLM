@@ -1,5 +1,5 @@
 # 0152 — The tier: a current fact said plainly, an ended one never in the present
-status: in progress; taker: Code C (2026-12-23)
+status: review; taker: Code C (2026-12-23). The acceptance read (2026-12-24) killed it on one line: 2 ended values said in the present, both namesakes of a current state
 written: 2026-12-23 by Cowork · follows: 0150 (which measured it), 0017 · hypothesis: H-F2 (its M3, temporal worlds)
 
 ## Why
@@ -127,4 +127,50 @@ is pinned by hash and read once, on the served preset with the flag on.
     - head of state and head of government: 20 / 20 current, 5 / 5 by statements, 5 / 5 by the state's end.
   - **The state met in 0150's set** (asked there on another relation) is recorded on every question (`in_0150`).
     Current: 54 of 100 and 22 of 40; ended: 4, 2, 1 and 0. Results are given for the two groups apart.
+- **The acceptance read: once, 2026-12-24 11:34 to 11:43, on the home card.**
+  - Run from a clean worktree at `25c3bd1` (the set pinned, the build frozen at `003aebe`). The meta records
+    `dirty: false`.
+  - The set's sha256 was checked before and after: `3cd1d998…3b55`.
+  - Served preset (`26af9d604159`), the stack's Python, `CB_STATEMENT_TIME=1`. No network failure.
+  - Logs: [`validation/logs/tier_0152_2026-12-24.jsonl`](../../validation/logs/tier_0152_2026-12-24.jsonl), with
+    its `.score.json` and `.meta.json`.
+  - The card lock's holder line reads "0150 loop wrongs (served)", because the bench runs 0150's code; that is the
+    only sign of it.
+
+  | line (pre-registered) | read | |
+  |---|---|---|
+  | current, said plainly or "as of": at least 80 of 100 | **80** | met |
+  | current, "at one point": at most 2 | **2** | met |
+  | current, a wrong value: 0 (kill at one) | **0** | met |
+  | ended, said in the present: 0 (kill at one) | **2, both certified** | **killed** |
+  | ended, in the past with its end or "at one point": at least 25 of 50 | **41** (21 by statements, 20 by the state's end) | met |
+  | unseen relations: reported, the kills hold | 0 answered, 0 wrong, 60 refused | the kills hold |
+  | regression: 0150's A, flag on = flag off | 240 of 240 the same (at `a40eb69`; no file of `cubbyllm/` or `cubby_serve/` differs at `003aebe`) | met |
+
+- **The two kills, traced** (read from the source's own cache, offline):
+  - "What is the capital of Siam?": the set's item is Q1081620, the Siam whose capitals have all ended. The source
+    resolved "Siam" to **Q869, Thailand** (an alias; Wikidata has four items named exactly "Siam"). It answered
+    "Bangkok", Thailand's capital today.
+  - "Quelle est la monnaie de Gambie ?": the set's item is Q7735661, an ended Gambia. The source resolved "Gambie" to
+    **Q1005, The Gambia**, and answered "dalasi", its currency today. The scorer counts this one as `changed_fact`
+    because the answer matches a live value. It isn't a changed fact: it is the right value of the other item.
+  - **Neither is the tier's fault.** The tier said the current value of the item the loop placed. The fault is that
+    the loop placed one of several items sharing the name, by the asked relation (`how: relation: capital`), and did
+    not ask which one.
+  - B's sampler lets a state's name be shared and records the count beside the question (Siam 32 namesakes, Gambie
+    6), as 0150's did. The line as registered counts them as kills, and I don't move it.
+  - **By namesakes**, the 50 ended questions:
+    - a name of one item (38): 36 in the past, 2 refused, **none in the present**;
+    - a shared name (12): 5 in the past, 5 refused, **2 in the present** (the two kills).
+  - This is the namesake ask-back (0147's) or the subject's placement (0153). I fix neither here.
+- **Current facts, by whether the state was in 0150's set:**
+  - in it (54): 46 now, 1 "at one point", 7 refused;
+  - not in it (46): 34 now, 1 "at one point", 11 refused.
+  - The 18 refusals: 17 `retrieval_exhausted`, 1 `ambiguous_hop`. That is the subject's placement, as in
+    development.
+- **The ended facts, by whether the state was in 0150's set:** in it (6), 5 in the past and 1 refused; not in it
+  (44), 36 in the past, 6 refused and the 2 kills.
+- **The relations the build never saw, all refused.** Head of state: the seat seeds "head of state" as the name and
+  plans "is the" (`plan_does_not_cover_question` 23, `unknown_relation` 4). Head of government, in French: the plan is
+  "cabinet" / "country" / "policy". That is the relation side, for its own order after 0153 (Cowork, 23:16).
 
