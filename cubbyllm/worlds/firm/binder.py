@@ -36,7 +36,7 @@ KINDS = [  # (regex on the folded question, the types it takes); the first that 
 ]
 YESNO = {"status", "text"}
 ATTRIBUTES = set("cost costs price prices fee fees rate rates prix cout couts tarif tarifs taux "
-                 "honoraires".split())                   # not "charge": "in charge" asks for a person                   # money words that name a column, not only a kind (0149)
+                 "honoraires amount amounts montant montants".split())                   # not "charge": "in charge" asks for a person                   # money words that name a column, not only a kind (0149)
 FRAMING = {"show", "shows", "say", "says", "give", "gives", "indicate", "indicates", "indique", "indiquent", "prevu",
            "prevus", "prevue", "prevues",                # how a file is asked about (fitted rule 17)
            "currently", "actuellement", "recorded", "enregistre", "according", "selon", "register", "registre",
