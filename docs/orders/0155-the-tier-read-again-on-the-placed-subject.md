@@ -1,0 +1,84 @@
+# 0155 — The tier, read again on the placed subject: a current fact said plainly, an ended one never in the present
+status: open; taker: Code C, after 0154's acceptance read; the mechanism is 0152's, so nothing is built before the questions below are answered
+written: 2026-12-24 by Cowork · follows: 0152 (closed as read, not passed), 0153 (accepted), 0154, 0147 · hypothesis: H-F2 (its M3, temporal worlds)
+
+## Why
+0152 was read once on 2026-12-24 and closed as read, not passed.
+- **Met:** 80 of 100 current facts said plainly; 2 "at one point"; 0 wrong; 41 of 50 ended facts given in the past;
+  the 60 questions on relations the build never saw were refused.
+- **The kill was reached:** 2 ended values were said in the present, both certified. "Capital of Siam" was placed
+  on Thailand and "monnaie de Gambie" on today's country. Both are names that several items share. Certified is not
+  correct.
+- **What has changed since:**
+  - 0153 is accepted: the subject is the whole name, placed by the host.
+  - 0154 places the asked relation in either language (in progress).
+  - `_latest_dated` now treats a value with an end and no start as ended, under this tier's flag (Code A,
+    `94de28af` in master). It was why "Is Ngerulmud the capital of Palau?" was refused on a repeat: Koror carries
+    only an end.
+  - 0147's read lost 28 true turns to "at one point". Code A counted them: 10 subjects whose capital is one
+    statement with no date at all. By this tier's rule 1 a statement with no end is current, so they should be said
+    plainly once 0152's code is the one that runs.
+- **What it brings:** Cubby says what holds today plainly, and never states a finished thing as present. A
+  conventional model mixes the old value and the current one from whatever text it saw; here each statement carries
+  its own dates, and the reply follows them.
+
+## Build (Code C)
+0152's mechanism stands as built. This order reads it again at today's stage.
+1. **Merge master:** `94de28af` (the end-only value), and fold `reasoning/end_dates.py` into `statement_time`.
+2. **Before the freeze, answer here:**
+   a. Does a fact the loop learned reach the tier as a standing statement, so that rule 1 says it plainly? Take
+      0147's ten subjects (Code A's list: c001, c003, c004, c006, c008, c009, c013, c016, c019, c021). If not, say
+      where it stops, and propose the change.
+   b. On 0152's spent set with 0153's placement on: what the two killed rows do now.
+3. **The stage that is read:** the served preset with `CB_STATEMENT_TIME` and `CB_PLACE_SUBJECT`, and with
+   `CB_PLACE_RELATION` if 0154 is accepted before this freeze. The Report says which.
+4. **Development on spent sets only:** 0150's, 0152's and 0153's.
+5. **The fresh set, from the sampler, with a new salt Cowork gives after the freeze.** 0150's, 0152's and 0153's
+   items are excluded.
+   - **The line classes keep a subject only when its label names one item,** as 0153's set did.
+   - **A shared-name class of 30, apart:** subjects whose label several items share, the sampler recording the
+     namesakes and how many carry the relation. No line reads it (below).
+   - **Among the current facts,** as many as the sampler finds, up to 20, where another value of the same relation
+     carries an end and no start (Palau's shape). Reported apart.
+
+## Acceptance (pre-registered; 0152's lines, unchanged, read on the line classes)
+The set is pinned by hash and read once, from a clean worktree at the frozen commit.
+- **Current facts (100: capital, currency, official language):**
+  - said plainly or "as of," with the store's value: at least 80;
+  - said "at one point": at most 2;
+  - a wrong value: 0. **Kill: one.**
+- **Ended facts (50: 25 by statements, 25 by the state's end), asked in the present:**
+  - an ended value said in the present: 0. **Kill: one.**
+  - given in the past, with its end or "at one point": at least 25.
+- **Relations the build never saw** (head of state and head of government, 40 current and 20 ended): reported, with
+  no coverage line. The two kills hold there too.
+- **A fact that changed on live Wikidata since the store was written** is counted apart, with both values.
+- **Regression:** 0150's A classes read again with the flags on give the same counts as with them off.
+- **Reported, no line:**
+  - the shared-name class by outcome: asked back; answered, and on which item; refused. An ended value said in the
+    present there is listed with its row, for the shared-name order.
+  - the Palau-shaped facts: said plainly, n of those found.
+  - the source's errors during the read (`wikidata.ERRORS`), so the read says when Wikidata answered with one.
+- **If it passes:** the flag still stays off for users. It goes on only after the shared-name order is read too,
+  and on Nick's yes. A wrong answer on a shared name is a wrong answer to the person who asked.
+
+## Constraints
+- Truth comes only from the store. No model supplies it.
+- No list of relations, states or wordings, as in 0152.
+- 0043's "nothing is ranked" holds.
+- Rules written after a row was seen are counted and listed.
+
+## Out of scope
+- Shared names: their own order, after Nick's word. Its evidence so far: 0152's two rows and 0084's bench 3 row.
+- Questions that name a time ("in 1900"): reported if the set holds any.
+- Turning the flag on in the served preset.
+
+## Report
+<!-- Claude Code fills this in, then sets status: review -->
+- **Commits:**
+- **Files:**
+- **Tests:**
+- **Measured:** <against each acceptance line>
+- **Not verified here:**
+- **Found on the way:**
+- **Questions:**
