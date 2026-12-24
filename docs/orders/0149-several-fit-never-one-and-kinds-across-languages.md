@@ -1,5 +1,5 @@
 # 0149 — Several fit, never one; and a kind is a kind in both languages: two safety fixes in the firm-files reader
-status: in progress (Code A, 2026-12-23): frozen, read 1 next; taker: Code A, before 0147
+status: review (Code A, 2026-12-23): read 1 killed (17 wrong of 600); the finding is Cowork's; taker: Code A, before 0147
 written: 2026-12-23 by Cowork · follows: 0139, 0148 (closed as read), 0144's schema-planning bench · hypothesis: 0139's
 
 ## Why
@@ -153,3 +153,15 @@ Tested on made-up tables. Nothing from Cedar Row or Paysages Laforêt is used: t
   (families Q3 and Q6, the held-out trades and wordings), 600 samples, seed 3, sha256
   `9b0a336a23f5eebfe9710819a489d1ca0b4abc21a596bf503898215e58406423`; the binder row, configuration (a), read once;
   kill at one wrong.
+- **Read 1, read once: killed. 17 wrong of 600** (14 one-of-fitting); right 196 of 426, refused right 148 of 174,
+  5 several, 5 disagree. Log:
+  [`schema_plan_0144_binder_read1_0149_2026-12-23.json`](../../validation/logs/schema_plan_0144_binder_read1_0149_2026-12-23.json).
+  - **16 are two columns of one concept in one table**, under the held-out wordings (a second status column beside
+    "Statut actuel" or "Current status", a second place beside "Municipality", a second supplier beside "Fourni
+    par", two titles or two leads). The question's word fits one; the reader can't know the other is the same
+    attribute, so it says one. This is the in-row form of "several fit", and the kind test can't see it when no
+    word fits the second column.
+  - **1** is an answerable question answered from the wrong column ("Date de début").
+  - None is a twin across tables; the twin test (A and B) wasn't the cause. Read 2 still waits for Cowork's
+    hand-written twins.
+  - Nothing was tuned on this set; it stays read.
