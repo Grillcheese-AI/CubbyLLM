@@ -90,3 +90,20 @@ def test_a_widened_reply_names_its_header(tmp_path, vm, monkeypatch):
     idx, t = _firm(tmp_path, {"sales/orders.csv": "Order no.,Due date,Total\nO-1,2025-03-01,810\n"})
     out = _ask(idx, t, "What is the total of O-1?", vm)
     assert out["header"] == "Total" and out["widened"] is False
+
+
+def test_text_kinds_from_values_alone():
+    assert twins.text_kind(["J30-4713", "MAR9"]) == "code"
+    assert twins.text_kind(["Nora Lind", "Paul et Fils"]) == "name"
+    assert twins.text_kind(["in progress", "late"]) == "label"
+    assert twins.text_kind(["Mill road staking, phase 2"]) == "text"
+
+
+def test_the_guard_a_widened_bind_beside_a_column_of_its_kind_gives_no_value(tmp_path, vm, monkeypatch):
+    monkeypatch.setenv("CB_FIRM_GLOSSARY", "1")
+    files = {"site/rooms.csv": "Room,Sector,Floor\nR-9,north wing,ground\nR-8,east wing,upper\n"}
+    idx, t = _firm(tmp_path, files)
+    monkeypatch.setenv(certify.GUARD, "1")
+    out = _ask(idx, t, "What is the area of R-9?", vm)   # "area" widens to Sector; Floor is a label too
+    assert out["kind"] == "dont_know" and out["why"] == "widened_ambiguous" and set(out["headers"]) == {"Sector", "Floor"}
+    assert _ask(idx, t, "What is the sector of R-9?", vm)["value"] == "north wing"   # the header's own word: no guard

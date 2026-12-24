@@ -16,6 +16,8 @@ Wired: STANDALONE (order 0139 step 3, behind ``CB_FIRM_TYPED``).
 """
 from __future__ import annotations
 
+import os
+
 from . import check
 from . import words as W
 
@@ -88,6 +90,8 @@ def certify(idx, typed, bound: dict, run_fn) -> dict:
         q = bound.get("question") or ""
         if several.names_another(row, cell, q, want):
             return {**out, "why": "names_another_column", "certified": True}
+        if os.environ.get(GUARD) == "1" and (alike := _widened_alike(typed, row, cell, q)):
+            return {**out, "why": "widened_ambiguous", "certified": True, "headers": alike}
         got = several.candidates(typed, row, cell, q, want)
         if got is None:                                  # a twin table with no single column of the kind
             return {**out, "why": "twin_unmatched", "certified": True}
@@ -110,6 +114,23 @@ def certify(idx, typed, bound: dict, run_fn) -> dict:
     return {**out, "kind": "answer", "why": None, "value": cell["value"], "type": cell["type"], "certified": True,
             **_header(bound.get("question") or "", cell),
             "similarity": sim, "places": places, "fact": f"{t.obj} is the {t.rel} of {t.subj}"}
+
+
+GUARD = "CB_FIRM_WIDEN_GUARD"   # 0149: a widened bind gives no value beside another column of its kind (off: unchanged)
+
+
+def _widened_alike(typed, row: dict, cell: dict, question: str) -> list[str]:
+    """The headers that could hold a widened bind's value: the bound one and every other column of the row of the
+    same kind (not the key, not the thing's own name); empty when the bind isn't widened or none is alike."""
+    from . import twins
+    from .binder import _own_names
+    if not _header(question, cell)["widened"]:
+        return []
+    k = twins.fine_kind(typed, row, cell)
+    names = _own_names(row)
+    alike = [c["header"] for c in row["cells"][1:] if c is not cell and c["header"] != cell["header"]
+             and W.fold(c["value"]) not in names and twins.fine_kind(typed, row, c) == k]
+    return [cell["header"]] + alike if alike else []
 
 
 def _header(question: str, cell: dict) -> dict:
