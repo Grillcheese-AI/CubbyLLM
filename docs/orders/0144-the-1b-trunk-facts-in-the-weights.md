@@ -312,6 +312,32 @@ Nick's and are put to him.
   tokens, about 19,500 tokens a second over 214 hours), and if its decode on the home card is judged fast enough
   to converse. Otherwise the smaller shape is trained.
 
+## Data for the prototype (Nick, 2026-12-24)
+Asked whether three share-alike conversation sets may go in the trunk, Nick answered for the data as a whole: "we will
+use all the data we can for the prototype which is still not public".
+- **Cowork's reading, sent back to Nick:**
+  - **In:** every source whose licence allows use in a run that isn't public. That is the open class, the
+    share-alike class (Topical-Chat, DiaBLa, Dolly-15k) and the non-commercial class (ESConv, MENTOS).
+  - **A source with no licence recorded:** Code A reads its card. It goes in if the card allows research use, and
+    stays out if no licence can be found (chatbot_arena, Claire FR's subsets, FineInstructions, SystemChat, everyday,
+    Orca, UltraData).
+  - **Still out, by a rule Nick set for each and hasn't lifted:**
+    - WorldReasoner (0142's canary stays);
+    - EM-DAT (his personal licence: his research runs on his machine, results only);
+    - Mitchell's book and the history books (counts only);
+    - `conversations_svc`, until Nick says whose conversations they are (his rule: no client data).
+  - **Out:** MELD (a show's scripts).
+  - Unchanged: no fact is written by a model.
+- **What it costs.** A trunk doesn't unlearn. This trunk's weights can't be published, served to customers or sold
+  as they are. A public trunk is a new run on a mix without the non-commercial class, after a qualified licence
+  check of the share-alike class.
+- **So the mix is built to be rebuilt:**
+  - the manifest gives every source a licence class: open, share-alike, non-commercial, or model-written with its
+    own licence;
+  - the mix log keeps the tokens of each source and each class, and the Report gives each class's share;
+  - the builder drops a class by one option.
+  - 0142's files aren't touched; the class lives in the manifest and in this run's mix builder.
+
 ## Out of scope
 - The reality world's laws and the imagine-or-build split (0145).
 - The qFHRR phase head (0146): an arm here only if it passes, with Nick's go.
