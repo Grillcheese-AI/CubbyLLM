@@ -84,6 +84,10 @@ Progress so far (Code A, 2026-12-23). Item 4 waits on Nick (Cowork 22:03), and t
     refused. 6 true turns were lost to the loop's tier (item 6).
   - Log: [`claims_0147_baseline_store_2026-12-23.score.json`](../../validation/logs/claims_0147_baseline_store_2026-12-23.score.json),
     with the turns and the boot's record beside it.
+- **The freeze (2026-12-24, 11:45): `a2912a5d`.** Every item is built (1 to 6, item 4 on Nick's yes); the after reads
+  run on this commit and nothing of 0147 changes after it. Code C's 0152 (the "ended" tier) and 0153 (the subject
+  placed by the host) are **not merged** at the freeze: only their order files are on master. The claim check reads
+  tiers closed (`NOW_TIERS`), so 0152's tier gives no "yes" when it lands.
 - **A void first run, kept:** [`claims_0147_baseline_void_store_2026-12-23.score.json`](../../validation/logs/claims_0147_baseline_void_store_2026-12-23.score.json).
   It ran in CubbyLLM's own environment, not the stack's Python, and 276 of 600 turns failed with `emit_error: No
   module named 'grilly.infer'`. It measured the Python, not the loop (Cowork, 22:03). The reader now stops a bench
