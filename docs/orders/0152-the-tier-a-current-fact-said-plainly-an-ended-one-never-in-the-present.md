@@ -53,3 +53,68 @@ is pinned by hash and read once, on the served preset with the flag on.
 - Turning the flag on in the served preset. That follows a clean read, in its own step.
 
 ## Report
+- **Built (Code C, 2026-12-23), behind `CB_STATEMENT_TIME=1`:** `cubbyllm/reasoning/statement_time.py`. Off, every
+  output is unchanged. Hooks:
+  - `sources/wikidata.py`: the rank and the item's end, beside the fact's dates;
+  - `pipeline._walk`: the current value, asked now;
+  - `ask_memory._checked`: an ended value said in the past;
+  - `ask_memory._undated`: a standing statement is not hedged;
+  - `question_forms.tense_of`: French auxiliaries, read after English;
+  - `sleep.ROUTES`: the new reason `ended_undated`, routed as a clarify.
+- **0150's three B faults, traced before any change.** Each fix is a mechanism, with no list of relations, states or
+  wordings:
+  - **Current capitals said "at one point":** the time rule (0012) hedges an undated value of a relation that
+    changes, and a statement still standing carries no date. Now: a fact read from a statement with no end is current.
+  - **Ended values said in the present:** all 5 were asked in French. The tense reader knew English auxiliaries only,
+    so the end date the source gave was never checked. Now French is read too (step 4).
+  - **A dissolved state's values said in the present:** nothing read the item's own end. Now a dissolution or an end
+    time on the item ends every statement it has.
+  - **Plus:** one fact text with several statements behind it kept the last-read statement's dates (Belarus's three
+    "Belarusian ruble"s; the current one was refused as ended in 2000). Now the standing statement's dates are kept.
+- **The steps as built:**
+  1. Asked now (the present or no tense, no year), the walk keeps the standing values at the best rank. If none is
+     standing, it keeps the value that ended last (Venice's capital, Venice, until 1797). Nothing is picked on a tie,
+     or when a value wasn't read from a statement.
+  2. Said: "Venetian lira was the currency of Republic of Venice until 1797." / "… a été currency de … jusqu'en 1797."
+  3. When an end is stated as unknown: "That has ended. Which time do you mean?" (`ended_undated`, a clarify).
+- **Development, on 0150's set (spent), flag on**, served preset, the stack's Python, the card's lock:
+  - B read 21:42 to 21:52; A read 21:57 to 22:09.
+  - Logs: `validation/logs/dev0152_{B,A}_on_2026-12-23.{jsonl,meta.json}`, with B's `.score.json` from
+    `validation/tier_0152_score.py`.
+
+  | 0150's B | flag off (0150, row 1) | flag on |
+  |---|---|---|
+  | current: the store's value said now | 51 of 100 | **83** |
+  | current: "at one point" | 23 | **0** |
+  | current: a wrong value | 0 | **0** |
+  | ended: said in the present | 14 of 50 (all certified) | **0** |
+  | ended: given in the past, with its end or "at one point" | 7 | **36** (19 by statements, 17 by the state's end) |
+
+  - **The current refusals left (17):**
+    - 16 fetched nothing at all, the same 16 as with the flag off. That's where the subject is placed (0153), not the
+      tier: shared names such as Malta, Djibouti, Singapore, "Kingdom of Denmark", and French names.
+    - 1 is Pakistan: Islamabad and Rawalpindi are both standing at one rank in live Wikidata. Nothing orders them, so
+      it refuses, as it should.
+  - **The ended refusals (14)** are of the same two kinds: nothing fetched, or values the statements don't order.
+  - **Regression:** with the flag on, 0150's A classes are identical to its row 1, 240 of 240 (seed, answer, tier).
+- **Rules written after a row was seen: none.** The build was written from 0150's read (the measurement) and frozen
+  unchanged after the development read.
+- **The acceptance set, ready for the salt:**
+  - `validation/builders/tier_set_0152.py` is 0150's sampler with the salt in its hash order. A (state, relation) pair
+    0150 asked is never asked again.
+  - The unseen relations are head of state (P35) and head of government (P6): 40 current, then 10 by statements and
+    10 by the state's end.
+  - A throwaway salt builds all 210 questions. One stratum is short of a relation: by statements gets no official
+    language, since 0150 used both of the states that qualify (capital 18, currency 7).
+  - The read is `validation/bench_tier_0152.py`, 0150's served row with the flag forced on. It refuses until the
+    set's hash is pinned. The score is `validation/tier_0152_score.py`.
+  - Tests: `tests/reasoning/test_statement_time.py` (11), `tests/builders/test_tier_set_0152.py` (3).
+  - **0150's bench now boots through `served_preset` (order 0151)**, not its own copy checked against the stack's
+    file. The preset that reader gives today is the same one, argument for argument and flag for flag (hash
+    `26af9d604159`), so 0150's rows and this read boot the same Cubby.
+- **Suite:** 3573 passed. 2 failed:
+  - my 0150 correction named a venv (fixed);
+  - `test_no_copy_of_the_preset_stays_in_validation` fails on master too: `served_preset.py`'s own docstring names
+    `PRESET_ARGS`. That's Code A's file, so it's left to them through Cowork.
+- **Not verified here:** the reply's French uses the relation's English label ("a été currency de"), as the time
+  rule's "at one point" does. That's a wording matter for the emitter, outside this order.

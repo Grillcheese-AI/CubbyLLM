@@ -59,32 +59,15 @@ def pause_files() -> list:
     return [p for p in (ROOT / "PAUSE-CARD", pathlib.Path(value("CUBBY_DATA") or ROOT) / "PAUSE-CARD")]
 
 
-# cubby-stack's built-in `cubby` preset (`cubbystack/stack.py`, read 2026-12-23): the seat served today. The harness's
-# copy (`talk_modes_0118.PRESET_ARGS`, of 2026-12-10) boots base450m_cont with v12e, a seat no longer served. With
-# CUBBY_STACK_PY set (the stack's stack.py), the run checks every argument and flag below is still in it.
-SERVED_ARGS = ["--cubby450m", "{models}/base450m_entity_0109", "--emitter-adapter", "{models}/emitter/cubby450m_s0_entity",
-               "--talk-adapter", "{models}/emitter/cubby450m_s0_entity", "--ask"]
-SERVED_ENV = {"CB_OPENER_VIEW": "1", "CB_TALK_LINES": "1", "CB_CUBBY_RECORD": "1", "CB_CHAT_NO_LOOP": "1",
-              "CB_CHAT_ABILITIES": "1", "CB_TALK_CHECKED": "1", "CB_TALK_CAP": "1", "CB_PREMISE_CHECK": "1",
-              "CB_NAP_WARMUP": "1"}
+# The served preset is read from cubby-stack through the stack's own code (order 0151, `served_preset`), never copied
+# here. 0150's two rows booted the same preset from a copy checked against the stack's file; their meta files hold it.
 NET = {"calls": 0, "failed": 0, "refused": 0}
 
 
-def boot_served(extra: tuple):
-    """The brain as the stack serves it: the `cubby` preset's arguments and flags, the board's own boot (`cli`)."""
-    from cubby_serve import cli
-    from cubbyllm.local_paths import value
-    src = os.environ.get("CUBBY_STACK_PY")
-    if src:
-        text = pathlib.Path(src).read_text(encoding="utf-8")
-        missing = [a for a in SERVED_ARGS + [f'"{k}": "{v}"' for k, v in SERVED_ENV.items()] if f'"{a}"' not in text
-                   and a not in text]
-        if missing:
-            raise SystemExit(f"the stack's cubby preset has changed: {missing}")
-    os.environ.update(SERVED_ENV)
-    ap = cli.parser()
-    args = ap.parse_args([a.replace("{models}", value("CUBBY_MODELS")) for a in SERVED_ARGS] + ["--web", "off"] + list(extra))
-    return cli.boot(args, ap)
+def boot_served(extra: tuple, log=None):
+    """The brain as the stack serves it: the `cubby` preset, booted by `served_preset` (its first boot pins it)."""
+    import served_preset
+    return served_preset.boot(extra, log=log)[0]
 
 
 def count_network() -> None:
@@ -131,7 +114,7 @@ def run(set_path: str, out: str, row: str) -> None:
     if not data_dir("wikidata_cache").is_dir():          # one (master's root, not its data root): stop before boot
         raise SystemExit(f"CUBBY_DATA holds no wikidata_cache ({data_dir()}): point it at master's data root")
     import subprocess
-    meta = {"row": row, "preset": {"args": SERVED_ARGS, "env": SERVED_ENV}, "python": os.path.basename(os.path.dirname(os.path.dirname(sys.executable))), "version": sys.version, "set_sha256": SET_SHA,
+    meta = {"row": row, "preset": __import__("served_preset").record(), "python": os.path.basename(os.path.dirname(os.path.dirname(sys.executable))), "version": sys.version, "set_sha256": SET_SHA,
             "commit": subprocess.run(["git", "rev-parse", "HEAD"], cwd=ROOT, capture_output=True, text=True).stdout.strip(),
             "dirty": bool(subprocess.run(["git", "status", "--porcelain"], cwd=ROOT, capture_output=True, text=True).stdout.strip()),
             "flags": {k: v for k, v in sorted(os.environ.items()) if k.startswith("CB_")}, "started": time.strftime("%Y-%m-%d %H:%M:%S")}
@@ -144,7 +127,7 @@ def run(set_path: str, out: str, row: str) -> None:
     hist = pathlib.Path(out).with_suffix(".history.jsonl")
     with hold(f"code-c: 0150 loop wrongs ({row})"):
         t0 = time.perf_counter()
-        brain = boot_served(fresh_store(out) + ("--history", str(hist)))
+        brain = boot_served(fresh_store(out) + ("--history", str(hist)), log=out)
         T.instrument(brain)
         count_network()
         print(f"booted in {time.perf_counter() - t0:.0f}s", flush=True)
