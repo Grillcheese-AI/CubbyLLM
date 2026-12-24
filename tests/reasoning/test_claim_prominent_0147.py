@@ -101,3 +101,22 @@ def test_the_loop_answering_about_another_item_than_the_one_taken_is_not_a_yes(m
     v = CT.verdict("Was Mozart born in Salzburg?", [Namesakes()], ask, ids=_ids, within=lambda q: set(),
                    pick=_pick(monkeypatch, Store(), []))
     assert IDS and v["verdict"] == "cant_confirm" and v["why"] == "other_subject_recorded"
+
+
+def test_a_namesake_the_asker_chose_runs_the_loops_walk_pinned_to_it():
+    inside = []
+
+    @contextlib.contextmanager
+    def chose(s):                                        # the board's pin: the asker picked Leopold
+        inside.append(True)
+        yield
+        inside.pop()
+
+    seen = []
+    loop = _loop("Augsburg", ["Q76523"], ["Q2749"], rel="place of birth", subj="Mozart")
+
+    def ask(q):
+        seen.append(bool(inside))
+        return loop(q)
+    CT.verdict("Was Mozart born in Augsburg?", [Namesakes()], ask, pin=chose, ids=_ids, within=lambda q: set())
+    assert seen and all(seen)
