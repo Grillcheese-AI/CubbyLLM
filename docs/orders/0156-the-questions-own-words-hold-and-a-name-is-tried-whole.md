@@ -86,3 +86,59 @@ gate line. The read also showed a fault in 0153's placement that 0153's own set 
 - **Not verified here:**
 - **Found on the way:**
 - **Questions:**
+- **Item 1, the counts and the causes (2026-12-24, before anything is built).** From `validation/counts_0156.py`,
+  log `validation/logs/counts_0156_2026-12-24.json`. Offline, with the real property table and the real store, and
+  no seat or walk. The seat's plan is each read's own. The subject is the read's seed where it ran with
+  `CB_PLACE_SUBJECT=1` (0153's and 0154's reads); for 0150 and 0152 it is 0153's placement run on the question.
+  The simulation reproduces the two reads that ran the hook: 0 conflicts on 0153's set and 12 on 0154's.
+  - **a. Every conflict on the spent sets: 13 under today's rule, 1 under the narrower one.**
+
+    | set (read) | the hook's case | conflict today | conflict under 0156 |
+    |---|---|---|---|
+    | 0150 (`loop_wrongs_0150_served`) | B: 150 not reached (the everyday restatement, as the both-flags read shows); A: 188 placed, 29 no plan, 23 several hops | 1 | 1 |
+    | 0152 (`tier_0152`) | 52 placed, 102 `no_item`, 52 several hops, 3 stopped, 1 form | 0 | 0 |
+    | 0153 (`subject_0153`) | 209 placed, 30 no plan, 1 several hops | 0 | 0 |
+    | 0154 (`acc0154_base`) | 253 placed, 44 no plan, 1 stopped, 1 form, 1 several hops | 12 | 0 |
+
+    - **The 12 (0154):** French "lieu de décès", where the seat wrote "mort". That is only an alias (of P8032,
+      "victim"), and it isn't in the question. The narrower rule makes no conflict, and P20 is used.
+    - **The 1 (0150, "Quel était le lieu de naissance de Darvin Ham ?"):** the seat wrote "nom de naissance", the
+      label of P1477 (birth name), against P19 placed. A label against a label stays a refusal under both rules.
+      Without the hook it was refused too (`plan_does_not_cover_question`).
+    - No seat wording that is an alias appears in its question, so that cell is empty. No wording would become a
+      new conflict under the narrower rule: there is no row where a wording names several properties today and
+      one of them, a label, isn't the placed one.
+    - 0152's questions were never read with both flags, so its row assumes the hook is reached. 0152's B
+      questions are the same kind as 0150's ("What is the capital of X?"), which the restatement takes. Its 102
+      `no_item` are state names that name several items exactly in the store.
+  - **b. Where the three names were cut, and by which rule.** All three cuts are made by the capitalised-run finder
+    (`slots.NameIndex`, read raw by `place_subject.place`) and its frame words. In all three, the whole name is a
+    label in the store, so trying it whole first places it.
+    - **"Bradford How":** the run "Bradford How" loses "How" from its end. "how" is in `_CAP_STOP`, and the trim
+      takes frame words off both ends. `_widen` never ends a span on a frame word, so the whole is never looked up.
+      Placed: "Bradford".
+    - **"A. J. Cole III":** the period ends each one-letter run. "A" alone is trimmed away ("a" is in `_CAP_STOP`,
+      and in `FRAME_FR`), leaving the runs "J" and "Cole III". The join fails ("J. Cole III" is no label), and
+      `_widen` never starts a span on a frame word. Widening "J" finds **"J. Cole", the label of another person**.
+      Placed: "J. Cole" and "Cole III"; the seat seeded "j cole".
+    - **"A. Lee Bentley, III":** "A" is trimmed the same way, and the comma splits off "III". Placed: "Lee
+      Bentley" and "III".
+  - **c. The store's people with a page** (rank-0 labels): 1,971,781 English and 1,656,219 French. Labels by where
+    a frame word stands (the placement's own set, `place_subject._frame()`), and a sample of 200 each placed today
+    in "What was the date of birth of X?" / "Quelle était la date de naissance de X ?" with the real store:
+
+    | class | English | placed whole today (of 200) | French | placed whole today (of 200) |
+    |---|---|---|---|---|
+    | a frame word first | 5,353 | 134 | 3,891 | 148 |
+    | a frame word last | 2,073 | **33** | 985 | **46** |
+    | a frame word inside | 87,478 | 197 | 67,889 | 198 |
+    | a one-letter initial first | 18,521 | 191 | 12,616 | 185 |
+
+    - **The words that do it.** First: "a" (an initial "A."), "les" (the given name Les), "d", "l", "the", "i",
+      "he". Last: **"i" (1,146 English labels: the regnal "I", as in "Charles I")**, "d", "he" and "an" (the surnames
+      He and An), "so", "list", "say". Inside: "de" and "of", the joints `_CAP_RX` already keeps; they are rarely cut.
+    - An initial cuts only when its letter is a frame word (A, I, D, L). Most initials ("J.", "M.") stay whole.
+    - **For the seventh class, I suggest drawing from "a frame word first or last"**: up to 7,426 English and 4,876 French
+      labels (a label with both is counted twice), with 26-84% of the sample cut today. Taking "inside" as well would add 155,367 labels that stay whole
+      (2 or 3 in 200 cut) and leave the class about not at risk. 40 is 10 a language and relation, as written.
+      The order's class definition is Cowork's.
