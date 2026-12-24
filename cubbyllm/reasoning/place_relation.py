@@ -76,6 +76,11 @@ def load(d: dict | None = None) -> dict:
                 t["by_alias"].setdefault(normalize(a), set()).add(pid)
         for text in [*p["label"].values(), *(a for v in p.get("aliases", {}).values() for a in v)]:
             t["vocab"].update(normalize(text).split())
+    t["wordings"] = {}                                    # pid -> the wordings that name it by ruling 2 (label first)
+    for key in {*t["by_label"], *t["by_alias"]}:
+        pid = one(key, t)
+        if pid is not None:
+            t["wordings"].setdefault(pid, set()).add(key)
     if keep:
         with _LOCK:
             _TABLE = t
@@ -145,7 +150,8 @@ def apply(loop, question: str, rels: list, seed: str, rec: dict) -> list | None:
         else:
             got["seat_wording"] = rels[0]
             rels = [got["label"]]
-            PLACED.set((normalize(f"{rels[0]} of {seed}"), rels[0], normalize(seed), got["run"]))
+            words = frozenset(load()["wordings"].get(got["pid"], ())) | {rels[0]}
+            PLACED.set((normalize(seed), rels[0], got["run"], words))
             _ITEM.pin = (normalize(seed), got["qid"])
             _hook(loop.source)
     ms = round(1000 * (time.perf_counter() - t0), 1)

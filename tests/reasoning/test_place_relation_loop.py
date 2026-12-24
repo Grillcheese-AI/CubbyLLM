@@ -83,3 +83,38 @@ def test_off_the_turn_is_as_before(monkeypatch):
     rec, _ = ask(["lieu de naissance de"], False, monkeypatch)
     assert "placed_relation" not in rec and rec["plan"] == ["lieu de naissance de"]
     assert not rec.get("verified")
+
+
+def test_the_loops_sibling_retry_keeps_the_placement(monkeypatch, tmp_path):
+    """The served read's failure (2026-12-24, 14:26): the world holds the property under both wordings, the first
+    walk finds nothing, and the loop retries the other wording ('birthplace') before it fetches. That retry's tail is
+    the placed property's, so it is covered and the fetch follows."""
+    import json
+
+    from cubbyllm.sources.wikidata_aliases import PropertyAliases
+    path = tmp_path / "props.json"
+    path.write_text(json.dumps(TABLE), encoding="utf-8")
+
+    class Src(Counting):
+        aliases = PropertyAliases(path)
+
+        def relations(self, text):
+            return self.aliases.relations(text)
+
+        def wordings(self, label):
+            return self.aliases.wordings(label)
+
+    monkeypatch.setenv("CB_PLACE_RELATION", "1")
+    monkeypatch.setattr(PR, "STORE", Store())
+    monkeypatch.setattr(PR, "_TABLE", PR.load(TABLE))
+    world = LookupStore(["york is the place of birth of ann", "leeds is the birthplace of bob"])
+    src = Src(FACTS)
+    loop = AskLoop(FakeEmitter({Q: ("jon kolb", ["lieu de naissance de ."])}), world=world, source=src,
+                   lexicon=False, run_fn=exact_vm(), everyday=False)
+    try:
+        rec = loop.ask(Q)
+    finally:
+        V.PLACED.set(None)
+        PR._ITEM.pin = None
+    assert rec["verified"] and normalize(rec["answer"]) == "ada", rec
+    assert ["place of birth", "birthplace"] in [list(x) for x in rec.get("aliased") or []]   # the retry happened

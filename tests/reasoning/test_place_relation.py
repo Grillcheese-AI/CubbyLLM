@@ -115,7 +115,9 @@ def test_the_seats_wording_is_replaced_and_the_tail_pinned(placed):
     rec = {}
     for seat in (["lieu de naissance de"], ["birth"], ["place of birth"]):
         assert PR.apply(placed, "Quel était le lieu de naissance de Jon Kolb ?", seat, "jon kolb", rec) == ["place of birth"]
-    assert V.PLACED.get() == ("place of birth of jon kolb", "place of birth", "jon kolb", "lieu de naissance")
+    entity, label, run, words = V.PLACED.get()
+    assert (entity, label, run) == ("jon kolb", "place of birth", "lieu de naissance")
+    assert {"place of birth", "birthplace", "lieu de naissance"} <= words and "naissance" not in words   # P569's
 
 
 def test_several_or_none_abstains_and_keeps_the_seats_plan(placed):
@@ -135,10 +137,12 @@ class Known:
 
 def test_the_placed_tail_is_never_re_cut():
     assert V.split_tail("date of birth of jon kolb", Known())[0] == "date"            # Jon Kolb's cut, unpinned
-    tok = V.PLACED.set(("date of birth of jon kolb", "date of birth", "jon kolb", "date de naissance"))
+    tok = V.PLACED.set(("jon kolb", "date of birth", "date de naissance", T["wordings"]["P569"]))
     try:
         assert V.split_tail("date of birth of jon kolb", Known()) == ("date of birth", "jon kolb")
-        assert V.split_tail("date of jon kolb", Known())[0] == "date"                  # another tail: as before
+        assert V.split_tail("birth date of jon kolb", Known()) == ("birth date", "jon kolb")   # a sibling's rewrite
+        assert V.split_tail("date of jon kolb", Known())[0] == "date"                  # not a wording: as before
+        assert V.split_tail("date of birth of jon kolb jr", Known())[1] != "jon kolb"   # another entity: as before
     finally:
         V.PLACED.reset(tok)
 
@@ -148,10 +152,12 @@ def test_coverage_reads_the_questions_own_words():
     plan = QuestionPlan([None], "date of birth of christoph weigel l ancien", 1)
     known = V.StoreRelations(["date of birth of christoph weigel l ancien"])
     assert not V.covers(q, plan, known)
-    tok = V.PLACED.set(("date of birth of christoph weigel l ancien", "date of birth", "christoph weigel l ancien",
-                        "date de naissance"))
+    sib = QuestionPlan([None], "birth date of christoph weigel l ancien", 1)       # the loop's sibling retry
+    assert not V.covers(q, sib, known)
+    tok = V.PLACED.set(("christoph weigel l ancien", "date of birth", "date de naissance", T["wordings"]["P569"]))
     try:
-        assert V.covers(q, plan, known)
+        assert V.covers(q, plan, known) and V.covers(q, sib, known)
+        assert not V.covers(q, QuestionPlan([None], "place of birth of christoph weigel l ancien", 1), known)
     finally:
         V.PLACED.reset(tok)
 
