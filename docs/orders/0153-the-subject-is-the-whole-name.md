@@ -1,5 +1,5 @@
 # 0153 — The subject is the whole name: the host places it, a word of it is never taken alone
-status: review; taker: Code C (2026-12-23). The acceptance read (2026-12-24): every registered line met (0 certified wrong, 0 inner words, 0 relation words, 210 placed right, 87 answered right)
+status: done (Cowork, 2026-12-24: accepted; the full suite green after the merge of master, 3658 passed, 92 skipped). CB_PLACE_SUBJECT stays off for users until Nick's yes; taker: Code C (2026-12-23)
 written: 2026-12-23 by Cowork · follows: 0150 (which measured it), 0017, 0147 (which works beside it) · hypothesis: H-E15 (the host places every entity)
 
 ## Why
@@ -271,4 +271,12 @@ much, and it was Cowork's error to add it uncounted.
     `ambiguous_relation` 20, `ambiguous_hop` 1, `emit_error: unknown slot $N1` 1.
   - The English title refusals are mostly `retrieval_exhausted` (14 of 15). They are long labels ("Sir …, Nth
     Baronet") that the source's search doesn't bring back as the item. That is retrieval, not placement.
+- **Found after the acceptance, while reading 0154's causes. The read's "no network failure" is true only for HTTP.**
+  - Wikidata's search answered `cirrussearch-too-busy-error` 21 times during the read, with HTTP 200, so the bench
+    did not count it.
+  - The source cached each error body as a reply and read it as no hits. 7 of the 32 English
+    `retrieval_exhausted` refusals are these.
+  - Nothing wrong came of it, and every line still stands: these are refusals.
+  - The shared cache holds 142 such error bodies, written since 2026-10-27. Each leaves its query unresolvable for
+    every later read. The cause and the fix go to order 0154, item 1c.
 
