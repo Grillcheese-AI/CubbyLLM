@@ -72,6 +72,14 @@ def test_a_runs_first_boot_pins_the_rest(tmp_path, monkeypatch):
         P.boot(log=log)
 
 
+def test_a_bench_in_another_python_than_the_stacks_brain_stops(tmp_path, monkeypatch):
+    _stack(tmp_path, monkeypatch, ["--ask"], {})
+    import cubbystack.stack as S
+    monkeypatch.setattr(S.Stack, "brain_python", lambda self: tmp_path / "other" / "python.exe", raising=False)
+    with pytest.raises(SystemExit, match="another Python"):
+        P.preset()
+
+
 def test_the_data_root_must_hold_the_key_and_caches(tmp_path, monkeypatch):
     monkeypatch.setenv("CUBBY_DATA", str(tmp_path))
     with pytest.raises(SystemExit, match="lacks host.key"):
@@ -83,5 +91,5 @@ def test_the_data_root_must_hold_the_key_and_caches(tmp_path, monkeypatch):
 
 def test_no_copy_of_the_preset_stays_in_validation():
     hits = subprocess.run(["git", "grep", "-l", "-e", "PRESET_ARGS", "-e", "PRESET_ENV", "-e", "PRESET_NOW", "--",
-                           "validation", ":!validation/logs"], cwd=ROOT, capture_output=True, text=True).stdout.split()
+                           "validation", ":!validation/logs", ":!validation/served_preset.py"], cwd=ROOT, capture_output=True, text=True).stdout.split()
     assert hits == []

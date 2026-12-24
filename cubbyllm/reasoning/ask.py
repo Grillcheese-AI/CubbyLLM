@@ -199,7 +199,7 @@ class AskLoop(AskDated, AskProfile, AskRelation, AskMemory, AskRecall):
                      "learned": [], "entities": [], "aliased": [], "snapped": None, "trace": [], "wall_s": 0.0}
         with self._lock:
             self.calls["asked"] += 1
-            from . import ask_self, hop_values, web_report_answer    # 0079 item 6 (CB_ASK_SELF=1); 0093; 0017
+            from . import ask_self, fact_items, hop_values, web_report_answer   # 0079 item 6; 0093; 0017; 0147
             got = ask_self.answer(self, question, t0) if ask_self.on() and ask_self.about(question) else \
                 web_report_answer.before(self, question, t0)
             if got is not None:
@@ -282,7 +282,7 @@ class AskLoop(AskDated, AskProfile, AskRelation, AskMemory, AskRecall):
                    learned=[_learned(p) for p in lr.learned],
                    entities=list(lr.entities), aliased=[list(a) for a in lr.aliased], snapped=list(lr.snapped) if lr.snapped else None,
                    trace=[h.fact for h in lr.result.trace if h.fact], refused=lr.result.refused,
-                   branches=lr.result.branches, chose=choose or None, **hop_values.record(lr),   # 0017 (CB_CLAIM_CHECK)
+                   branches=lr.result.branches, chose=choose or None, **hop_values.record(lr), **fact_items.record(lr, self.world),
                    clarify=branch_clarify(lr.plan or plan, lr.result, parse_choose(choose)),
                    wall_s=round(time.perf_counter() - t0, 3))
         if unc.on():                                     # a measurement's field (order 0054), never said; off: unchanged

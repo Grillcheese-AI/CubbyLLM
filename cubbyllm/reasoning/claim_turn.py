@@ -28,6 +28,7 @@ import pathlib
 import re
 
 from . import claim, premise
+from . import claim_items as CI
 from .claim_store import _subject_items, store_ids, store_values, store_within  # noqa: F401  (re-exported)
 from .planner import normalize
 
@@ -43,6 +44,11 @@ FIXED = {normalize(r) for r in (
     "language of work or name", "first performance", "discoverer or inventor", "time of discovery or invention",
     "point in time", "start time", "end time", "follows", "followed by", "named after", "parent taxon",
     "taxon rank", "taxon name", "basionym", "dissolved, abolished or demolished date")}
+
+
+# The loop's tiers a present claim may be a "yes" in (0147, Cowork 21:56): every other one, "at_one_point", 0152's
+# "ended", "event", "reported" and any tier added later, reads as not now, so a new tier never gives a "yes" by default
+NOW_TIERS = frozenset({None, "as_of", "attributed"})
 
 
 @functools.lru_cache(maxsize=1)
@@ -181,10 +187,16 @@ def verdict(text: str, worlds, ask, fr_table: dict | None = None, pin=None, ids=
     if got is None:
         return {**out, "why": rec.get("reason") or "loop_refused"}
     out["held_value"] = got
-    if _match(got, x, ids) or (_match(got, x, ids) is None and _same(got, x)):
-        if c["time"] == "present" and ((changes and out["as_of"] is None) or out["tier"] == "at_one_point"):
+    by_items = CI.recorded(rec)                          # 0147: the loop's record holds its facts' items (CB_FACT_ITEMS)
+    if by_items and CI.subject_ok(rec, ids(res["subj"]) if ids else None) is False:
+        return {**out, "why": "other_subject_recorded"}  # item 3: answered about an item the subject can't name
+    m = CI.value_match(rec, ids(x) if ids else None) if by_items else _match(got, x, ids)
+    if m or (not by_items and m is None and _same(got, x)):    # item 2: by item; with the record, never by spelling
+        if c["time"] == "present" and ((changes and out["as_of"] is None) or out["tier"] not in NOW_TIERS):
             return {**out, "why": "changes_undated"}        # the loop holds it true at one point, not now
         return _say({**out, "verdict": "yes", "why": "certified"}, c, res)
+    if by_items and m is None:
+        return {**out, "why": "value_unresolved"}
     values = hop_values(rec)
     if values is None:                                   # the loop's record lists no hop values: no "no" (module doc)
         return {**out, "why": "no_off_hop_values_unlisted"}
@@ -196,13 +208,13 @@ def verdict(text: str, worlds, ask, fr_table: dict | None = None, pin=None, ids=
     if c["time"] == "past" and rel not in FIXED:
         return {**out, "why": "past_changes"}
     xs = ids(x)
-    held_sets = [ids(v) for v in held]                   # each held value as its items
+    held_sets = [ids(v) for v in held] if not by_items else CI.held_items(rec) + [CI.value_items(rec)]
     if not xs or not all(held_sets):                     # X or a held value names no item the lookup knows
         return {**out, "why": "no_off_unresolved"}
     if any(xs & h for h in held_sets):
         return {**out, "why": "x_held"}
     last = (rec.get("trace") or [None])[-1]              # guard 1 (Cowork): the loop's subject is the claim's S
-    subj = _subject_items(worlds, last) if last else set()
+    subj = (CI.subject_items(rec) if by_items else set()) or (_subject_items(worlds, last) if last else set())
     if len(subj) != 1:                                   # no item recorded: the store's own R of S's one item, when the
         store = by_store(res, got, ids, store_vals)      # name is one item's and the store holds the loop's answer
         if store is None:
