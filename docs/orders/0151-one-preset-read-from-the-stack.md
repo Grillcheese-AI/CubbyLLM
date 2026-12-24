@@ -31,15 +31,25 @@ booted.
   - One line more: how bench 3 boots (it doesn't import the copy).
   - Each affected order's Report gets one dated line saying which seat its numbers describe.
   - No number is changed, and nothing is read again here.
+- **The served preset gets a commit, as a proposal first** (added 2026-12-23, after Code A's answer). Today it lives
+  only in cubby-stack's working tree, from several hands: Code A's two flags (`CB_PREMISE_CHECK` and `CB_NAP_WARMUP`,
+  orders 0135 and 0132), an earlier session's `BUILTIN_PRESETS` and `--ask`, and the model swap of 2026-12-18, whose
+  author the files don't show. Prepare, without changing the working tree:
+  - the real diff, line endings set aside;
+  - each part attributed, as far as the transcripts and logs say;
+  - the `models` default taken out of the source (it holds a local path; that belongs in the user's config or in
+    `CUBBY_MODELS`);
+  - the preset's label corrected (it still names the old base).
 
 ## Acceptance
 - A search of `validation/` finds no copy of the preset's arguments.
 - A test boots with a preset that differs from the stack's, and the boot fails with a clear message.
 - The audit table is in the Report, and the dated lines are in the affected Reports.
+- The proposal for cubby-stack's commit is in the Report.
 
 ## Constraints
-- cubby-stack's working tree isn't committed, changed or cleaned by this order. Whoever made the preset change
-  commits it. Say in the Report who that was, if the files show it.
+- Nothing in cubby-stack's working tree is changed, committed or cleaned before Nick's yes on the proposal. It
+  fixes which Cubby is served, so the yes is his.
 - No read is repeated. A bench that needs its numbers on the served seat gets that in its own order (0147 does it for
   the claim checks, on a fresh set).
 - Bench 3 isn't changed.
