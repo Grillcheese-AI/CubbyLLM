@@ -16,7 +16,7 @@ Scored (pre-registered, order 0150; truth from the store only):
   (current) when the current value is said plain or "as of"; on B2 (ended) when an ended value is said "at one
   point", or nothing is said ("as of", "at one point" and refused counted apart). A wrong: a value that is not the store's; on B2, an ended value said plain.
 
-    python validation/bench_loop_wrongs_0150.py --set <set.jsonl> --out validation/logs/loop_wrongs_0150_<date>.jsonl
+    <brain python> validation/bench_loop_wrongs_0150.py --set <set.jsonl> --row store|served --out validation/logs/loop_wrongs_0150_<row>_<date>.jsonl
     python validation/bench_loop_wrongs_0150.py --read <that .jsonl>
 """
 from __future__ import annotations
@@ -84,21 +84,30 @@ def pause_files() -> list:
     return [p for p in (ROOT / "PAUSE-CARD", pathlib.Path(value("CUBBY_DATA") or ROOT) / "PAUSE-CARD")]
 
 
-def run(set_path: str, out: str) -> None:
+def run(set_path: str, out: str, row: str) -> None:
     import types
     import talk_modes_0118 as T
     from off_0140 import MIN_FREE_GB, boot, free_gb, fresh_store
     from cubbyllm.card_lock import hold
     from cubby_serve import post
-    os.environ["CB_WD_STORE"] = "1"
+    if row == "store":                                   # the order's row: the Wikidata store mounted
+        os.environ["CB_WD_STORE"] = "1"
+    else:                                                # the served preset as mounted: no store, live Wikidata
+        os.environ.pop("CB_WD_STORE", None)
     rows = check_set(set_path)
+    import subprocess
+    meta = {"row": row, "python": sys.executable, "version": sys.version, "set_sha256": SET_SHA,
+            "commit": subprocess.run(["git", "rev-parse", "HEAD"], cwd=ROOT, capture_output=True, text=True).stdout.strip(),
+            "dirty": bool(subprocess.run(["git", "status", "--porcelain"], cwd=ROOT, capture_output=True, text=True).stdout.strip()),
+            "flags": {k: v for k, v in sorted(os.environ.items()) if k.startswith("CB_")}, "started": time.strftime("%Y-%m-%d %H:%M:%S")}
+    pathlib.Path(out).with_suffix(".meta.json").write_text(json.dumps(meta, indent=1) + "\n", encoding="utf-8")
     done = {json.loads(x)["id"] for x in open(out, encoding="utf-8")} if os.path.exists(out) else set()
     todo = [r for r in rows if r["id"] not in done]
     print(f"{len(rows)} questions, {len(done)} done, {len(todo)} to go", flush=True)
     if not todo:
         return
     hist = pathlib.Path(out).with_suffix(".history.jsonl")
-    with hold("code-c: 0150 loop wrongs"):
+    with hold(f"code-c: 0150 loop wrongs ({row})"):
         t0 = time.perf_counter()
         brain = boot(None, fresh_store(out) + ("--history", str(hist)))
         T.instrument(brain)
@@ -198,6 +207,8 @@ def main(argv=None) -> int:
     ap.add_argument("--set", required=True)
     ap.add_argument("--out")
     ap.add_argument("--read")
+    ap.add_argument("--row", choices=("served", "store"), default="store",
+                    help="store: CB_WD_STORE=1 (the order as written); served: the preset as mounted (live Wikidata)")
     a = ap.parse_args(argv)
     if a.read:
         rep = score(a.set, a.read)
@@ -205,7 +216,7 @@ def main(argv=None) -> int:
                                                                    encoding="utf-8")
         print(json.dumps(rep["classes"], ensure_ascii=False))
         return 0
-    run(a.set, a.out)
+    run(a.set, a.out, a.row)
     return 0
 
 
