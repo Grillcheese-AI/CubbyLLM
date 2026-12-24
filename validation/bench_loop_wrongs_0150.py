@@ -2,9 +2,10 @@
 
 The set (`validation/builders/loop_wrongs_0150.py`, pinned below by sha256) goes through the board's path as 0017's
 bench (`post._board_turn`, ``use_ask``): the served preset (cubby-stack's `cubby`, below), its own empty
-chat store and ask history, under the card's lock, run with the brain's Python (grilly2: the seat plans the seed); resumable (a rerun skips the questions already in ``--out``) and
-stopped between turns by ``PAUSE-CARD`` at master's root (``CUBBY_DATA``) or this checkout's. Run it from a clean
-worktree at a commit. Nothing in the loop, the store or the preset is changed.
+chat store and ask history, under the card's lock, run with the brain's Python (grilly2: the seat plans the seed);
+resumable (a rerun skips the questions already in ``--out``) and stopped between turns by ``PAUSE-CARD`` at master's
+root (found from the worktree's ``.git``), at ``CUBBY_DATA`` or in this checkout. Run it from a clean worktree at a
+commit. Nothing in the loop, the store or the preset is changed.
 
 Scored (pre-registered, order 0150; truth from the store only):
 - **A, the subject:** the item right (the loop's seed is a label or alias of the asked item), wrong (it is not), or
@@ -55,9 +56,26 @@ def check_set(path: str) -> list:
     return [json.loads(x) for x in raw.decode("utf-8").splitlines() if x.strip()]
 
 
+def main_root(root: pathlib.Path = ROOT) -> pathlib.Path | None:
+    """The main checkout's root, where Nick drops PAUSE-CARD: a worktree's ``.git`` file names
+    ``<main>/.git/worktrees/<name>``. (Before 2026-12-24 only ``CUBBY_DATA`` was looked at, which is master's
+    ``standin/data/out``, not its root: a worktree's read never saw master's PAUSE-CARD.)"""
+    g = root / ".git"
+    if g.is_dir():
+        return root
+    try:
+        line = g.read_text(encoding="utf-8").strip()
+    except OSError:
+        return None
+    d = pathlib.Path(line[len("gitdir:"):].strip()) if line.startswith("gitdir:") else None
+    return d.parents[2] if d is not None and d.parent.name == "worktrees" else None
+
+
 def pause_files() -> list:
     from cubbyllm.local_paths import value
-    return [p for p in (ROOT / "PAUSE-CARD", pathlib.Path(value("CUBBY_DATA") or ROOT) / "PAUSE-CARD")]
+    main = main_root()
+    return [p for p in (ROOT / "PAUSE-CARD", main / "PAUSE-CARD" if main else None,
+                        pathlib.Path(value("CUBBY_DATA") or ROOT) / "PAUSE-CARD") if p is not None]
 
 
 # The served preset is read from cubby-stack through the stack's own code (order 0151, `served_preset`), never copied
