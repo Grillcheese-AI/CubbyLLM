@@ -134,3 +134,7 @@ booted.
   brain in its own Python (`brain.python` in `stack.json`), and the entity seat loads only there (it needs grilly2's
   `grilly.infer`). A bench started in another Python stops. A baseline run without this check failed 276 of 600
   turns on that module, and it is kept as void (0147's Report). Test: `test_a_bench_in_another_python_than_the_stacks_brain_stops`.
+- **A test failed as committed (2026-12-23):** `test_no_copy_of_the_preset_stays_in_validation` passed only while
+  `served_preset.py` was untracked. Committed in `0b07db5`, the test found `PRESET_ARGS` in that file's own docstring,
+  which names the removed copy. Fixed in `883a483`, the same evening: the reader's own file is excluded from the
+  search. Now 6 passed. Code C found it.
