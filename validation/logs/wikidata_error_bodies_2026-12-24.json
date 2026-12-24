@@ -1,0 +1,738 @@
+{
+ "what": "Wikidata API error bodies the source had cached as replies (HTTP 200), moved aside, not deleted (Code A, 2026-12-24, on Code C's finding and Cowork's ruling)",
+ "moved_to": "standin/data/out/wikidata_cache_error_bodies_2026-12-24/",
+ "query": "not in the body: the cache key is a hash of the request's parameters",
+ "count": 142,
+ "by_day_written": {
+  "2026-10-27": 2,
+  "2026-10-28": 42,
+  "2026-10-31": 9,
+  "2026-11-04": 1,
+  "2026-11-06": 2,
+  "2026-11-25": 16,
+  "2026-11-27": 2,
+  "2026-12-03": 1,
+  "2026-12-10": 21,
+  "2026-12-12": 1,
+  "2026-12-16": 1,
+  "2026-12-22": 3,
+  "2026-12-23": 14,
+  "2026-12-24": 27
+ },
+ "by_code": {
+  "cirrussearch-too-busy-error": 137,
+  "no-such-entity": 5
+ },
+ "files": [
+  {
+   "file": "42297ec430749a6ffbd4568b.json",
+   "written": "2026-10-27",
+   "code": "cirrussearch-too-busy-error"
+  },
+  {
+   "file": "4c9acb06910c94b892816cf1.json",
+   "written": "2026-10-27",
+   "code": "cirrussearch-too-busy-error"
+  },
+  {
+   "file": "011ad96d8e01d3a4f9f7d6f5.json",
+   "written": "2026-10-28",
+   "code": "cirrussearch-too-busy-error"
+  },
+  {
+   "file": "01365321bd6058d156c129fd.json",
+   "written": "2026-10-28",
+   "code": "cirrussearch-too-busy-error"
+  },
+  {
+   "file": "22b585b3ed8155e9f4a5d94c.json",
+   "written": "2026-10-28",
+   "code": "cirrussearch-too-busy-error"
+  },
+  {
+   "file": "24a2cb86ec30c807f8a07d0c.json",
+   "written": "2026-10-28",
+   "code": "cirrussearch-too-busy-error"
+  },
+  {
+   "file": "27bfe2f10a00c1c0255a573e.json",
+   "written": "2026-10-28",
+   "code": "cirrussearch-too-busy-error"
+  },
+  {
+   "file": "32a091558471ab0ec395a4ba.json",
+   "written": "2026-10-28",
+   "code": "cirrussearch-too-busy-error"
+  },
+  {
+   "file": "330a4188be098855be29c1fa.json",
+   "written": "2026-10-28",
+   "code": "cirrussearch-too-busy-error"
+  },
+  {
+   "file": "3590ecc4e0b2da66f6924716.json",
+   "written": "2026-10-28",
+   "code": "cirrussearch-too-busy-error"
+  },
+  {
+   "file": "395efa5442fdc2a47aac4d66.json",
+   "written": "2026-10-28",
+   "code": "cirrussearch-too-busy-error"
+  },
+  {
+   "file": "42cbd0198916be4b1217f61f.json",
+   "written": "2026-10-28",
+   "code": "cirrussearch-too-busy-error"
+  },
+  {
+   "file": "46a608fc8015dd8c19c1ffa5.json",
+   "written": "2026-10-28",
+   "code": "cirrussearch-too-busy-error"
+  },
+  {
+   "file": "536feb1ece48074d669ba23a.json",
+   "written": "2026-10-28",
+   "code": "cirrussearch-too-busy-error"
+  },
+  {
+   "file": "53730f7cb7a432ee192efe14.json",
+   "written": "2026-10-28",
+   "code": "cirrussearch-too-busy-error"
+  },
+  {
+   "file": "550de8319a25fbc87770bea3.json",
+   "written": "2026-10-28",
+   "code": "cirrussearch-too-busy-error"
+  },
+  {
+   "file": "5b36a79c2e8adc24f973ef82.json",
+   "written": "2026-10-28",
+   "code": "cirrussearch-too-busy-error"
+  },
+  {
+   "file": "5ba553d470c80e0f8612acfc.json",
+   "written": "2026-10-28",
+   "code": "cirrussearch-too-busy-error"
+  },
+  {
+   "file": "68b2c6fef699d5e07764b039.json",
+   "written": "2026-10-28",
+   "code": "cirrussearch-too-busy-error"
+  },
+  {
+   "file": "6950fc5bf312f1bf13b2f73b.json",
+   "written": "2026-10-28",
+   "code": "cirrussearch-too-busy-error"
+  },
+  {
+   "file": "6c45f6d981618d184759e9ba.json",
+   "written": "2026-10-28",
+   "code": "cirrussearch-too-busy-error"
+  },
+  {
+   "file": "6d371597f087764eeb542abf.json",
+   "written": "2026-10-28",
+   "code": "cirrussearch-too-busy-error"
+  },
+  {
+   "file": "7078aa9e41874569df528ee3.json",
+   "written": "2026-10-28",
+   "code": "cirrussearch-too-busy-error"
+  },
+  {
+   "file": "70b231ec767145a11c6c69c9.json",
+   "written": "2026-10-28",
+   "code": "cirrussearch-too-busy-error"
+  },
+  {
+   "file": "7140dd7043442cb6bde50b97.json",
+   "written": "2026-10-28",
+   "code": "cirrussearch-too-busy-error"
+  },
+  {
+   "file": "714207d80580ef4c88242431.json",
+   "written": "2026-10-28",
+   "code": "cirrussearch-too-busy-error"
+  },
+  {
+   "file": "73c8395aa2e185a65c03880e.json",
+   "written": "2026-10-28",
+   "code": "cirrussearch-too-busy-error"
+  },
+  {
+   "file": "79b40f80babfc46366a1b985.json",
+   "written": "2026-10-28",
+   "code": "cirrussearch-too-busy-error"
+  },
+  {
+   "file": "79c916a405e7efdc06e26ea1.json",
+   "written": "2026-10-28",
+   "code": "cirrussearch-too-busy-error"
+  },
+  {
+   "file": "855d58c378ca043bfee7f1c0.json",
+   "written": "2026-10-28",
+   "code": "cirrussearch-too-busy-error"
+  },
+  {
+   "file": "931423403e0eb6f2d30fcce6.json",
+   "written": "2026-10-28",
+   "code": "cirrussearch-too-busy-error"
+  },
+  {
+   "file": "acf4df63d94c905ffed6246c.json",
+   "written": "2026-10-28",
+   "code": "cirrussearch-too-busy-error"
+  },
+  {
+   "file": "adc12cd1d431ea9bd46a3bba.json",
+   "written": "2026-10-28",
+   "code": "cirrussearch-too-busy-error"
+  },
+  {
+   "file": "ae9a311b12fe4b44f5835a68.json",
+   "written": "2026-10-28",
+   "code": "cirrussearch-too-busy-error"
+  },
+  {
+   "file": "b189ccfbfd7c5b435a685b9f.json",
+   "written": "2026-10-28",
+   "code": "cirrussearch-too-busy-error"
+  },
+  {
+   "file": "bd0dec8b2298ffd372b97dc6.json",
+   "written": "2026-10-28",
+   "code": "cirrussearch-too-busy-error"
+  },
+  {
+   "file": "cbf88abf56d09595b500d70f.json",
+   "written": "2026-10-28",
+   "code": "cirrussearch-too-busy-error"
+  },
+  {
+   "file": "d279c8d6a04a5a2cd306a3e7.json",
+   "written": "2026-10-28",
+   "code": "cirrussearch-too-busy-error"
+  },
+  {
+   "file": "daebbd05858a9574313bc80c.json",
+   "written": "2026-10-28",
+   "code": "cirrussearch-too-busy-error"
+  },
+  {
+   "file": "e45aead325ef832c8cdb391d.json",
+   "written": "2026-10-28",
+   "code": "cirrussearch-too-busy-error"
+  },
+  {
+   "file": "f56e7508afa3496f35e04c7e.json",
+   "written": "2026-10-28",
+   "code": "cirrussearch-too-busy-error"
+  },
+  {
+   "file": "f5afeec9f0375d3c68c84196.json",
+   "written": "2026-10-28",
+   "code": "cirrussearch-too-busy-error"
+  },
+  {
+   "file": "f6a7b8bede4f0cc297c6f6a1.json",
+   "written": "2026-10-28",
+   "code": "cirrussearch-too-busy-error"
+  },
+  {
+   "file": "f706aa8eba892a2d0df17d78.json",
+   "written": "2026-10-28",
+   "code": "cirrussearch-too-busy-error"
+  },
+  {
+   "file": "31b56d580875630d8d0d9a11.json",
+   "written": "2026-10-31",
+   "code": "cirrussearch-too-busy-error"
+  },
+  {
+   "file": "4c2287a50c35631535da8624.json",
+   "written": "2026-10-31",
+   "code": "cirrussearch-too-busy-error"
+  },
+  {
+   "file": "67a0d1d13abace52f60f251c.json",
+   "written": "2026-10-31",
+   "code": "cirrussearch-too-busy-error"
+  },
+  {
+   "file": "67df8de61d17ebaeee3c6210.json",
+   "written": "2026-10-31",
+   "code": "cirrussearch-too-busy-error"
+  },
+  {
+   "file": "6cbb6e134141bfe1d61731d5.json",
+   "written": "2026-10-31",
+   "code": "cirrussearch-too-busy-error"
+  },
+  {
+   "file": "a1cdd3889e748fde546cd997.json",
+   "written": "2026-10-31",
+   "code": "cirrussearch-too-busy-error"
+  },
+  {
+   "file": "a30ea8b3fced680e9e941cc2.json",
+   "written": "2026-10-31",
+   "code": "cirrussearch-too-busy-error"
+  },
+  {
+   "file": "f286bfec6839a14138f17b05.json",
+   "written": "2026-10-31",
+   "code": "cirrussearch-too-busy-error"
+  },
+  {
+   "file": "fa77ddb474bf76a59447da8c.json",
+   "written": "2026-10-31",
+   "code": "cirrussearch-too-busy-error"
+  },
+  {
+   "file": "654928888809e3805bac0db7.json",
+   "written": "2026-11-04",
+   "code": "no-such-entity"
+  },
+  {
+   "file": "644c18dc51aa70f6a47b1d1e.json",
+   "written": "2026-11-06",
+   "code": "no-such-entity"
+  },
+  {
+   "file": "b278ac48fa1cb7a25e12ac22.json",
+   "written": "2026-11-06",
+   "code": "no-such-entity"
+  },
+  {
+   "file": "06738da8c189549f4f03f382.json",
+   "written": "2026-11-25",
+   "code": "cirrussearch-too-busy-error"
+  },
+  {
+   "file": "09fd33bf5157140a0934eea5.json",
+   "written": "2026-11-25",
+   "code": "cirrussearch-too-busy-error"
+  },
+  {
+   "file": "0a43b4281357c8b00237a238.json",
+   "written": "2026-11-25",
+   "code": "cirrussearch-too-busy-error"
+  },
+  {
+   "file": "1574703120f214a8b4c3c398.json",
+   "written": "2026-11-25",
+   "code": "cirrussearch-too-busy-error"
+  },
+  {
+   "file": "31910357944a87b0363101e1.json",
+   "written": "2026-11-25",
+   "code": "cirrussearch-too-busy-error"
+  },
+  {
+   "file": "5ae5cb686b05fb416efc4d29.json",
+   "written": "2026-11-25",
+   "code": "cirrussearch-too-busy-error"
+  },
+  {
+   "file": "5deae1fc9e901cd4839cd9e1.json",
+   "written": "2026-11-25",
+   "code": "cirrussearch-too-busy-error"
+  },
+  {
+   "file": "6115259ca5f2042c58ec7906.json",
+   "written": "2026-11-25",
+   "code": "cirrussearch-too-busy-error"
+  },
+  {
+   "file": "877611c5ec0a3471fcb9a14e.json",
+   "written": "2026-11-25",
+   "code": "cirrussearch-too-busy-error"
+  },
+  {
+   "file": "8e7c79d61142370f43541fc5.json",
+   "written": "2026-11-25",
+   "code": "cirrussearch-too-busy-error"
+  },
+  {
+   "file": "90982626c6b71c8038306999.json",
+   "written": "2026-11-25",
+   "code": "cirrussearch-too-busy-error"
+  },
+  {
+   "file": "96e3bca3db0a878ee9b33139.json",
+   "written": "2026-11-25",
+   "code": "cirrussearch-too-busy-error"
+  },
+  {
+   "file": "b33a33fcd5c61367f71cad70.json",
+   "written": "2026-11-25",
+   "code": "cirrussearch-too-busy-error"
+  },
+  {
+   "file": "e7912b416600a5516dca0466.json",
+   "written": "2026-11-25",
+   "code": "cirrussearch-too-busy-error"
+  },
+  {
+   "file": "f75d30413adb8fd8d6555e6c.json",
+   "written": "2026-11-25",
+   "code": "cirrussearch-too-busy-error"
+  },
+  {
+   "file": "fbe203d340ce9398a2bd16d1.json",
+   "written": "2026-11-25",
+   "code": "cirrussearch-too-busy-error"
+  },
+  {
+   "file": "e1b5b4ecfce2b4f4204c4a53.json",
+   "written": "2026-11-27",
+   "code": "no-such-entity"
+  },
+  {
+   "file": "fb154a3caf573f4af44590ea.json",
+   "written": "2026-11-27",
+   "code": "no-such-entity"
+  },
+  {
+   "file": "e3674fe8035741ee8cac1f9a.json",
+   "written": "2026-12-03",
+   "code": "cirrussearch-too-busy-error"
+  },
+  {
+   "file": "16c5c875604a9620161abc03.json",
+   "written": "2026-12-10",
+   "code": "cirrussearch-too-busy-error"
+  },
+  {
+   "file": "18ce5a5021d18bc14a901889.json",
+   "written": "2026-12-10",
+   "code": "cirrussearch-too-busy-error"
+  },
+  {
+   "file": "1a97ea2c9f92e551c2bd36e7.json",
+   "written": "2026-12-10",
+   "code": "cirrussearch-too-busy-error"
+  },
+  {
+   "file": "2a11936e6f725d2169780070.json",
+   "written": "2026-12-10",
+   "code": "cirrussearch-too-busy-error"
+  },
+  {
+   "file": "2ef64630fad43746b936ebb8.json",
+   "written": "2026-12-10",
+   "code": "cirrussearch-too-busy-error"
+  },
+  {
+   "file": "50c23345830053bc1de45ffb.json",
+   "written": "2026-12-10",
+   "code": "cirrussearch-too-busy-error"
+  },
+  {
+   "file": "57e33a67c7b096b49c2fb3f8.json",
+   "written": "2026-12-10",
+   "code": "cirrussearch-too-busy-error"
+  },
+  {
+   "file": "58ae20d2b327e7f21d9970fd.json",
+   "written": "2026-12-10",
+   "code": "cirrussearch-too-busy-error"
+  },
+  {
+   "file": "674a3981e85990314219b57f.json",
+   "written": "2026-12-10",
+   "code": "cirrussearch-too-busy-error"
+  },
+  {
+   "file": "7f718c897dcc83c7dd7a5651.json",
+   "written": "2026-12-10",
+   "code": "cirrussearch-too-busy-error"
+  },
+  {
+   "file": "9330dba030c0c9174e9fb65e.json",
+   "written": "2026-12-10",
+   "code": "cirrussearch-too-busy-error"
+  },
+  {
+   "file": "97406cab7307efc34b8c4f47.json",
+   "written": "2026-12-10",
+   "code": "cirrussearch-too-busy-error"
+  },
+  {
+   "file": "a26f3c7b1bb106671475115f.json",
+   "written": "2026-12-10",
+   "code": "cirrussearch-too-busy-error"
+  },
+  {
+   "file": "a954c45c8647d6d73f023fba.json",
+   "written": "2026-12-10",
+   "code": "cirrussearch-too-busy-error"
+  },
+  {
+   "file": "a9a9707524f3e1cff0d04639.json",
+   "written": "2026-12-10",
+   "code": "cirrussearch-too-busy-error"
+  },
+  {
+   "file": "b2ab7b7030ed6bc781bf27c3.json",
+   "written": "2026-12-10",
+   "code": "cirrussearch-too-busy-error"
+  },
+  {
+   "file": "b36c620aadda7ccec2f5c299.json",
+   "written": "2026-12-10",
+   "code": "cirrussearch-too-busy-error"
+  },
+  {
+   "file": "becfb89fc67dd94eb5835f1f.json",
+   "written": "2026-12-10",
+   "code": "cirrussearch-too-busy-error"
+  },
+  {
+   "file": "d74774cfe740c74db4d98362.json",
+   "written": "2026-12-10",
+   "code": "cirrussearch-too-busy-error"
+  },
+  {
+   "file": "f8412fef947e67b6d517c2ab.json",
+   "written": "2026-12-10",
+   "code": "cirrussearch-too-busy-error"
+  },
+  {
+   "file": "ff43201f0c97b3621a991622.json",
+   "written": "2026-12-10",
+   "code": "cirrussearch-too-busy-error"
+  },
+  {
+   "file": "bce2d72174583b6729b87a9d.json",
+   "written": "2026-12-12",
+   "code": "cirrussearch-too-busy-error"
+  },
+  {
+   "file": "241f73817fe1b41905950007.json",
+   "written": "2026-12-16",
+   "code": "cirrussearch-too-busy-error"
+  },
+  {
+   "file": "0d0e889012c570743ce6a2a6.json",
+   "written": "2026-12-22",
+   "code": "cirrussearch-too-busy-error"
+  },
+  {
+   "file": "5d5b22ceee781c8436b0d18b.json",
+   "written": "2026-12-22",
+   "code": "cirrussearch-too-busy-error"
+  },
+  {
+   "file": "9224bd0b9c3a7aac2bab0bc6.json",
+   "written": "2026-12-22",
+   "code": "cirrussearch-too-busy-error"
+  },
+  {
+   "file": "1cca9eac66f345524b536e30.json",
+   "written": "2026-12-23",
+   "code": "cirrussearch-too-busy-error"
+  },
+  {
+   "file": "4c998ba8a14c4dcae4b273ea.json",
+   "written": "2026-12-23",
+   "code": "cirrussearch-too-busy-error"
+  },
+  {
+   "file": "68adc0cde71cd8b0c262075c.json",
+   "written": "2026-12-23",
+   "code": "cirrussearch-too-busy-error"
+  },
+  {
+   "file": "7ff65c3671d53cd4f10ddf6c.json",
+   "written": "2026-12-23",
+   "code": "cirrussearch-too-busy-error"
+  },
+  {
+   "file": "a0df44895323f7e6cf49015a.json",
+   "written": "2026-12-23",
+   "code": "cirrussearch-too-busy-error"
+  },
+  {
+   "file": "a812385d2f396d22f64d5adb.json",
+   "written": "2026-12-23",
+   "code": "cirrussearch-too-busy-error"
+  },
+  {
+   "file": "b876525ae7eede08a9503371.json",
+   "written": "2026-12-23",
+   "code": "cirrussearch-too-busy-error"
+  },
+  {
+   "file": "ba13d44adb857f5bcd439352.json",
+   "written": "2026-12-23",
+   "code": "cirrussearch-too-busy-error"
+  },
+  {
+   "file": "c1f133797ed9a2713b4697cc.json",
+   "written": "2026-12-23",
+   "code": "cirrussearch-too-busy-error"
+  },
+  {
+   "file": "c2224e43facc64df32f9e6a1.json",
+   "written": "2026-12-23",
+   "code": "cirrussearch-too-busy-error"
+  },
+  {
+   "file": "dec58aa6906280fc99f65fe7.json",
+   "written": "2026-12-23",
+   "code": "cirrussearch-too-busy-error"
+  },
+  {
+   "file": "e0f72f3ea4690b21d83741cf.json",
+   "written": "2026-12-23",
+   "code": "cirrussearch-too-busy-error"
+  },
+  {
+   "file": "f84556bd90877d6062a559ab.json",
+   "written": "2026-12-23",
+   "code": "cirrussearch-too-busy-error"
+  },
+  {
+   "file": "fa3317927e0ff17da42d183f.json",
+   "written": "2026-12-23",
+   "code": "cirrussearch-too-busy-error"
+  },
+  {
+   "file": "012e1d2901866bc2006afb5c.json",
+   "written": "2026-12-24",
+   "code": "cirrussearch-too-busy-error"
+  },
+  {
+   "file": "0e1856b21165a80e2c38a37e.json",
+   "written": "2026-12-24",
+   "code": "cirrussearch-too-busy-error"
+  },
+  {
+   "file": "21546205f85b2900c2f9f995.json",
+   "written": "2026-12-24",
+   "code": "cirrussearch-too-busy-error"
+  },
+  {
+   "file": "2a9f4caa9581adeabad857de.json",
+   "written": "2026-12-24",
+   "code": "cirrussearch-too-busy-error"
+  },
+  {
+   "file": "2eaee0d23cb5e34a0d265942.json",
+   "written": "2026-12-24",
+   "code": "cirrussearch-too-busy-error"
+  },
+  {
+   "file": "428a8dfe1ac39aa06db2684f.json",
+   "written": "2026-12-24",
+   "code": "cirrussearch-too-busy-error"
+  },
+  {
+   "file": "461832e126d358b45bfd0fc0.json",
+   "written": "2026-12-24",
+   "code": "cirrussearch-too-busy-error"
+  },
+  {
+   "file": "4c3ff4eccbeb7dbbd63cbf0e.json",
+   "written": "2026-12-24",
+   "code": "cirrussearch-too-busy-error"
+  },
+  {
+   "file": "50ae879373daae18d64b2cb6.json",
+   "written": "2026-12-24",
+   "code": "cirrussearch-too-busy-error"
+  },
+  {
+   "file": "530555deb7e963c7523e8abd.json",
+   "written": "2026-12-24",
+   "code": "cirrussearch-too-busy-error"
+  },
+  {
+   "file": "5ffe7d864b7408791bdda44e.json",
+   "written": "2026-12-24",
+   "code": "cirrussearch-too-busy-error"
+  },
+  {
+   "file": "687b1060421fe5652f8c57e4.json",
+   "written": "2026-12-24",
+   "code": "cirrussearch-too-busy-error"
+  },
+  {
+   "file": "6c49619a12be1bb923805b3b.json",
+   "written": "2026-12-24",
+   "code": "cirrussearch-too-busy-error"
+  },
+  {
+   "file": "7f26926deefb26f9240ae930.json",
+   "written": "2026-12-24",
+   "code": "cirrussearch-too-busy-error"
+  },
+  {
+   "file": "80ffd049e3aab9451ed700d2.json",
+   "written": "2026-12-24",
+   "code": "cirrussearch-too-busy-error"
+  },
+  {
+   "file": "831b616a5b484f1bfa19334b.json",
+   "written": "2026-12-24",
+   "code": "cirrussearch-too-busy-error"
+  },
+  {
+   "file": "89b0a30096b751fa17fd62d8.json",
+   "written": "2026-12-24",
+   "code": "cirrussearch-too-busy-error"
+  },
+  {
+   "file": "a1aaf6629325c6b966225bda.json",
+   "written": "2026-12-24",
+   "code": "cirrussearch-too-busy-error"
+  },
+  {
+   "file": "a415006db5bb12108b506d4b.json",
+   "written": "2026-12-24",
+   "code": "cirrussearch-too-busy-error"
+  },
+  {
+   "file": "b35117a36692b16952d1418d.json",
+   "written": "2026-12-24",
+   "code": "cirrussearch-too-busy-error"
+  },
+  {
+   "file": "b879af0735f5ce4095de75c9.json",
+   "written": "2026-12-24",
+   "code": "cirrussearch-too-busy-error"
+  },
+  {
+   "file": "be3d6912533c78ecdcd81015.json",
+   "written": "2026-12-24",
+   "code": "cirrussearch-too-busy-error"
+  },
+  {
+   "file": "c241f052edeed2c19c5ce7f8.json",
+   "written": "2026-12-24",
+   "code": "cirrussearch-too-busy-error"
+  },
+  {
+   "file": "d4f976650af7888463beef29.json",
+   "written": "2026-12-24",
+   "code": "cirrussearch-too-busy-error"
+  },
+  {
+   "file": "df62db459591f85decd786ab.json",
+   "written": "2026-12-24",
+   "code": "cirrussearch-too-busy-error"
+  },
+  {
+   "file": "e615520e83dcad995f8575fa.json",
+   "written": "2026-12-24",
+   "code": "cirrussearch-too-busy-error"
+  },
+  {
+   "file": "f7d97dc00b7eea1c1b93d11f.json",
+   "written": "2026-12-24",
+   "code": "cirrussearch-too-busy-error"
+  }
+ ]
+}

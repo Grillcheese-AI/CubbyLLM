@@ -16,6 +16,7 @@ byte-identical, and `last` records the QID, the label and whether the hit came t
 """
 from __future__ import annotations
 
+import collections
 import hashlib
 import json
 import pathlib
@@ -40,9 +41,17 @@ UA = "cubbyllm-standin/0.1 (research; licensing@grillcheese.ai)"
 SKIP_PROPS = {"P31"}       # 'instance of' floods every entity with class facts; the store calls it 'instance' when it wants it
 CLASS_PROPS = ("P31",)     # ... and a profile ask WANTS it: "what is X" is a question about the kind
 MAX_CLASS_FACTS = 3        # the kind, not the whole taxonomy
+# An API error at HTTP 200 (`{"error": {"code": "cirrussearch-too-busy-error", ...}}`, 2026-12-24): a failed call,
+# never cached, never read as hits; counted by code here so a read can say it happened.
+ERRORS: collections.Counter = collections.Counter()
 
 
 from cubbyllm.reasoning.planner import Triple, normalize as _normalize   # noqa: E402
+
+
+def _api_error(body) -> bool:
+    """An API error body (it carries `error`), not a reply: a miss."""
+    return isinstance(body, dict) and "error" in body
 
 
 class WikidataSource(WikiResolve, WikiNamesakes):
@@ -90,9 +99,13 @@ class WikidataSource(WikiResolve, WikiNamesakes):
         path = self.cache / f"{key}.json" if self.cache else None
         if path and path.exists():
             try:
-                return json.loads(path.read_text(encoding="utf-8"))
+                got = json.loads(path.read_text(encoding="utf-8"))
             except ValueError:                             # a write a stopped process left torn (2026-11-05): moved
                 path.replace(path.with_suffix(".torn"))    # aside, and fetched again like a miss
+            else:
+                if not _api_error(got):
+                    return got
+                path.replace(path.with_suffix(".error"))   # an error body an older run cached: aside, and a miss
         if self.offline or _over_budget():                 # past an ask's budget (0092): a miss, as offline
             return None
         if self.fetch is None:
@@ -105,10 +118,16 @@ class WikidataSource(WikiResolve, WikiNamesakes):
         for attempt in range(2):                           # one retry (2026-10-24, live: a label call failed once,
             try:                                           #   and "where was stephen g. breyer born?" lost its fact)
                 data = json.loads(self.fetch(url).decode("utf-8"))
-                break
             except Exception:                              # noqa: BLE001 -- a source that fails returns nothing
-                if attempt == 0:
-                    time.sleep(RETRY_S)
+                data = None
+            if _api_error(data):                           # the API's error at HTTP 200: a failed call, like the above
+                with par.CALLS:
+                    ERRORS[str((data.get("error") or {}).get("code"))] += 1
+                data = None
+            if data is not None:
+                break
+            if attempt == 0:
+                time.sleep(RETRY_S)
         if data is None:
             return None
         if path:                                           # whole or not at all: a temp file renamed into place
