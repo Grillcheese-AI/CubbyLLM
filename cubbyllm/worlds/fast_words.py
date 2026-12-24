@@ -28,6 +28,7 @@ import numpy as np
 __wiring__ = "WIRED"
 
 _WORD_SPLIT = re.compile(r"[^a-z0-9]+")
+SIG_KEPT = 1_000_000   # unseen words whose signal indices stay cached (4k bytes each: 320 MB at k = 80)
 
 
 def split_words(text: str) -> set[str]:
@@ -87,7 +88,10 @@ class FastWordEncoder:
         self._idf = dict(idf)
         self.default_idf = float(default_idf)
         self.meta = dict(meta or {})
+        # An unseen word's signal code, kept as its k flat indices (4k bytes), not the dense k*l vector (40 KB at
+        # 80 x 128: a million names held 20 GB, 2026-12-24); cleared past SIG_KEPT words. Same codes, bit for bit.
         self._sig_cache: dict[str, np.ndarray] = {}
+        self._sig_val = float(np.float32(1.0 / np.sqrt(self.k)))
 
     @classmethod
     def build(cls, words: list[str], embed_fn, idf: dict[str, float], default_idf: float, *, k: int = 80,
@@ -114,10 +118,14 @@ class FastWordEncoder:
         for w in split_words(text):
             v = self._vec.get(w)
             if v is None:
-                v = self._sig_cache.get(w)
-                if v is None:
-                    v = signal_code(w, self.k, self.l)
-                    self._sig_cache[w] = v
+                at = self._sig_cache.get(w)
+                if at is None:
+                    if len(self._sig_cache) >= SIG_KEPT:
+                        self._sig_cache.clear()
+                    at = np.flatnonzero(signal_code(w, self.k, self.l)).astype(np.int32)
+                    self._sig_cache[w] = at
+                acc[at] += self._idf.get(w, self.default_idf) * self._sig_val
+                continue
             acc += self._idf.get(w, self.default_idf) * v.astype(np.float64)
         return acc.reshape(self.k, self.l).astype(np.float32)
 

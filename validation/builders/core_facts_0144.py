@@ -34,6 +34,8 @@ import sys
 
 ROOT = pathlib.Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT))
+sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
+import core_facts_rules_0144 as R  # noqa: E402  (Cowork's rulings of 2026-12-24)
 __wiring__ = "STANDALONE"
 
 PROPS = {  # Cowork approved, 2026-12-23 (inbox): the order is the priority
@@ -153,7 +155,11 @@ def facts(st: Store, q: str, kind: str, why: collections.Counter) -> list[dict]:
     e = st.get(q)
     nodes = e.get("nodes", {})
     out: list[dict] = []
+    gone, own = R.gone(e), (st.labels([q], "en")[q], st.labels([q], "fr")[q])
     for pid in PROPS[kind]:
+        if pid == R.HEAD_OF_STATE and not R.sovereign(st, q):    # "the head of state of Andorra la Vella"
+            why["p35_not_a_state_dropped"] += 1
+            continue
         if len(out) >= MAX_FACTS:
             why["cut_at_8_facts"] += 1
             break
@@ -168,6 +174,20 @@ def facts(st: Store, q: str, kind: str, why: collections.Counter) -> list[dict]:
             keep = [s for s in keep if ended.get(id(s), 1) is not None]
         if pid == 31:
             keep = [{**s, "value": {"entity": c}} for s in keep if _ent(s) for c in [_p31(st, _ent(s), why)] if c]
+        moved = set()
+        if pid in (R.BIRTHPLACE, R.DEATHPLACE):            # a hospital, a residence: the town it is in
+            for i, s in enumerate(keep):
+                if _ent(s) and (c := R.settle(st, _ent(s))) and c != _ent(s):
+                    keep[i] = {**s, "value": {"entity": c}}
+                    moved.add(id(keep[i]))
+                    if id(s) in ended:
+                        ended[id(keep[i])] = ended[id(s)]
+                    why["place_moved_up_p131"] += 1
+                elif _ent(s) and c is None:
+                    why["place_no_settlement_kept"] += 1
+        if any(isinstance(s.get("value"), dict) and "mono" in s["value"] for s in keep):   # one a language
+            keep = [s for lg in (("en", "mul"), ("fr",)) for s in [next((s for s in keep if "mono" in s["value"]
+                                                                          and s["value"]["mono"][1] in lg), None)] if s]
         ents = [_ent(s) for s in keep if _ent(s)]
         keep.sort(key=lambda s: (id(s) in ended, -st.n(_ent(s))))   # current values first; ended ones fill what is left
         if len(keep) > MAX_VALUES:
@@ -180,16 +200,18 @@ def facts(st: Store, q: str, kind: str, why: collections.Counter) -> list[dict]:
                 why["cut_at_8_facts"] += 1
                 break
             v = s["value"]
-            said = vals.say(v, nodes.get(s.get("value_node") or ""), meta.get("datatype"), en)
-            if said is None:
+            node = nodes.get(s.get("value_node") or "")
+            said, said_fr = R.say_both(vals, v, node, meta.get("datatype"), en, fr)
+            said, said_fr = R.not_own_label(pid, said, own[0]), R.not_own_label(pid, said_fr, own[1])
+            if said is None and said_fr is None:
                 why["unsayable"] += 1
                 continue
-            if said in said_here:                        # two classes walked up to one ("state", "state")
+            if (said or said_fr) in said_here:                        # two classes walked up to one ("state", "state")
                 why["duplicate_value"] += 1
                 continue
-            said_here.add(said)
-            said_fr = vals.say(v, nodes.get(s.get("value_node") or ""), meta.get("datatype"), fr)
+            said_here.add(said or said_fr)
             why["no_french_value"] += said_fr is None
+            why["no_english_value"] += said is None
             when = ended.get(id(s))                      # Cowork, 2026-12-23: kept, said "until <year>"
             if when is not None:
                 why["ended_until"] += 1
@@ -201,11 +223,11 @@ def facts(st: Store, q: str, kind: str, why: collections.Counter) -> list[dict]:
                         if y:
                             when = {"how": DATED[qp], "date": y}
                             break
-                when = when or {"how": "as_of", "date": DUMP_YEAR}
+                when = when or ({"how": "past"} if gone else {"how": "as_of", "date": DUMP_YEAR})
                 why[f"dated_{when['how']}"] += 1
             out.append({"q": q, "kind": kind, "pid": pid, "rel_en": meta.get("en"), "rel_fr": meta.get("fr"),
                         "value_id": _ent(s) or None, "value_en": said, "value_fr": said_fr, "when": when,
-                        "ended": id(s) in ended})                # ended facts go to the held-out new-wording set too
+                        "ended": id(s) in ended, "moved": id(s) in moved})                # ended facts go to the held-out new-wording set too
     return out
 
 

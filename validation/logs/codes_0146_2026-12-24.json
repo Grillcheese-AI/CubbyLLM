@@ -1,0 +1,163 @@
+{
+ "order": "0146",
+ "what": "the count before the target is ruled (Cowork, 2026-12-24, second amendment)",
+ "table": "fastword_table_v4.npz",
+ "table_words": 60151,
+ "k": 80,
+ "l": 128,
+ "pool_rule": "items by Wikipedia count (0144's ranking), English label else mul, Wikimedia pages out",
+ "left_out_on_the_way": {
+  "wikimedia_page": 318384,
+  "no_label": 3224
+ },
+ "seed": 146,
+ "draws": 2000,
+ "pools": {
+  "100000": {
+   "items": 100000,
+   "distinct_labels": 95861,
+   "distinct_t1_codes": 85438,
+   "items_sharing_a_label": 6748,
+   "labels_with_no_word": 241,
+   "heaviest_word_in_table": 0.4754,
+   "blocks_on_heaviest_signal_bin": 0.9215,
+   "t1": {
+    "max_agreement": {
+     "mean": 37.22,
+     "median": 30.0,
+     "p99": 80.0,
+     "max": 80
+    },
+    "share_ge_40": 0.466,
+    "share_eq_80": 0.2
+   },
+   "t2_e_qid": {
+    "max_agreement": {
+     "mean": 6.29,
+     "median": 6.0,
+     "p99": 8.0,
+     "max": 10
+    },
+    "share_ge_40": 0.0,
+    "share_eq_80": 0.0
+   },
+   "t1_examples_ge_40": [
+    {
+     "a": "Lys-lez-Lannoy",
+     "b": "Lannoy",
+     "blocks": 80
+    },
+    {
+     "a": "Rocha",
+     "b": "Rocha Department",
+     "blocks": 80
+    },
+    {
+     "a": "list of cities in Canada",
+     "b": "list of United States cities by population",
+     "blocks": 61
+    },
+    {
+     "a": "East Siberian Sea",
+     "b": "Siberian",
+     "blocks": 80
+    },
+    {
+     "a": "web service",
+     "b": "Web 2.0",
+     "blocks": 80
+    },
+    {
+     "a": "linear algebra",
+     "b": "algebra",
+     "blocks": 71
+    },
+    {
+     "a": "90",
+     "b": "T-90",
+     "blocks": 80
+    },
+    {
+     "a": "Queen Maud Land",
+     "b": "Maud of Wales",
+     "blocks": 78
+    }
+   ]
+  },
+  "1000000": {
+   "items": 1000000,
+   "distinct_labels": 918079,
+   "distinct_t1_codes": 711062,
+   "items_sharing_a_label": 122836,
+   "labels_with_no_word": 1802,
+   "heaviest_word_in_table": 0.3874,
+   "blocks_on_heaviest_signal_bin": 0.8826,
+   "t1": {
+    "max_agreement": {
+     "mean": 50.78,
+     "median": 62.0,
+     "p99": 80.0,
+     "max": 80
+    },
+    "share_ge_40": 0.6695,
+    "share_eq_80": 0.346
+   },
+   "t2_e_qid": {
+    "max_agreement": {
+     "mean": 7.19,
+     "median": 7.0,
+     "p99": 9.0,
+     "max": 10
+    },
+    "share_ge_40": 0.0,
+    "share_eq_80": 0.0
+   },
+   "t1_examples_ge_40": [
+    {
+     "a": "Cihuatlán",
+     "b": "Cihuatlán Municipality",
+     "blocks": 80
+    },
+    {
+     "a": "Marcelo Espina",
+     "b": "Concha Espina",
+     "blocks": 80
+    },
+    {
+     "a": "Natrix helvetica",
+     "b": "Helvetica",
+     "blocks": 51
+    },
+    {
+     "a": "Air on the G String",
+     "b": "string",
+     "blocks": 80
+    },
+    {
+     "a": "Książ Castle and park complex",
+     "b": "Ksi",
+     "blocks": 78
+    },
+    {
+     "a": "Anuak people",
+     "b": "Anuak",
+     "blocks": 80
+    },
+    {
+     "a": "Şehitlik-Moschee",
+     "b": "Şehitlik",
+     "blocks": 45
+    },
+    {
+     "a": "Lewis County",
+     "b": "C. S. Lewis",
+     "blocks": 80
+    }
+   ]
+  }
+ },
+ "seconds": {
+  "pool": 317,
+  "all": 730
+ }
+}

@@ -16,6 +16,10 @@ gravity on Earth: that half is 0145).
   Report): about 2 bits of knowledge per parameter, reached only when each fact is seen many times (on the order of a
   hundred); and a fact seen in one wording is stored but not retrievable in another, so each fact needs several
   wordings. A 1B trunk holds the main entities' facts, not all of Wikidata.
+  - **Corrected on 2026-12-24, checked against the paper:** 2 bits a parameter is reached at 1,000 exposures.
+    At 100 exposures an undertrained GPT-2 falls to about 1 bit a parameter, and architectures with a gated MLP
+    (LLaMA, Mistral) sit 1.3 times lower still. Base-v2's feed-forward is a gated one (SwiGLU). So "about 100
+    exposures" is not enough to assume: the small session measures it (the outside review, below).
 - **What it brings:** the trunk recognizes the main entities and proposes the right fact more often, so fewer turns end
   in "I don't know" for the basics, and answers come faster.
 - **Over a conventional model:** conventional models also hold facts in their weights, but nothing checks them before
@@ -195,6 +199,171 @@ Nick, 2026-12-24: "now that our amazon aws quotas are increased we can finally t
     test against torch at d 512, L 8, and says before any long run if a piece looks hard on Vulkan. The work stays
     on a local branch in grilly2 until Nick says yes to the push.
 
+## The run's purposes, as Nick put them (added 2026-12-24)
+Nick, 2026-12-24, after the decisions above: "the point of this run is also to make cubby more fluent and hold a
+conversation", then "with some thinking abilities that will help it route and with maths numbers". With his words of
+2026-12-22 (the main facts in the weights; creativity kept and checked), the run has five purposes. Each needs
+something that trains it in the mix and a read that shows it. The shares are fixed in step 4b, once the rented hour
+gives the rate.
+
+| purpose | what trains it | how it is read |
+|---|---|---|
+| The main facts and entities | the facts shard, 0109's entity lines | the two facts gates |
+| Creativity, kept and checked | the fiction share, the world lines | the world leak and the fiction loss, reported |
+| Fluent, holds a conversation | the 13 sources; 0109's `chat` (303M tokens) and `convs` shards | the grammar gates (English); **new:** the conversation lines below |
+| Thinking that helps it route | **new:** a route shard from 0120's rule-labelled rows | **new:** 0120's route read, with the 1B proposing |
+| Maths and numbers | 0115's `plans` shard, 0109's `math` shard, the request-reading shard | **new:** the plans line below |
+
+- **What the trunk does with numbers, so the purpose isn't misread.** The trunk doesn't compute. The tokenizer keeps
+  most numbers as one token, so the trunk sees no digits to carry (0115: 0 of 50 additions on the base alone). It
+  reads the numbers and their roles, plans the steps, and the helper and the VM compute.
+  - **The tokenizer stays as it is for this run.** Changing it would re-tokenize every cache and break every
+    comparison with the 450M.
+- **The seats come after the trunk, inside the credits.** Nick, the same day: "in fact the whole prototype while we
+  have the credits, maybe we should ask the board about it".
+  - The emitter's and the talk seat's adapters were trained on the 450M and don't fit a trunk of another shape.
+    Each is trained again on the 1B before the 1B can serve.
+  - **The split of the $1,000** between the trunk, the seats, the reads and the storage is Nick's. Until he changes
+    it, the trunk's ceiling stays $800 and the rest comes out of the other $200.
+  - **The board** (CubbyConsul's) is asked first, on Nick's word: the backbone, one 1B or a smaller trunk, the mix,
+    the split. Its answer is advice. A figure it gives enters this order only after it is checked against a source.
+  - The seats' training gets its own order once the split is set.
+
+**Added to the build:**
+6. **Conversation (Code A):**
+   - Inventory the conversation text on disk (`chat`, `convs`, anything else): its licence, its tokens, and whether
+     people or a model wrote it. Propose the conversation share for step 4b.
+   - **Speed on the home card, before the long run.** A model that converses has to answer fast, and speed doesn't
+     need trained weights. Once base-v2 is in grilly2, measure the approved shape's decode there on random weights
+     (ms a token at batch 1), against the 450M's 22 ms (0071). If Cowork judges it too slow to converse, the trunk
+     is made smaller before the run. The tie stays: it costs no speed.
+7. **Routing (the taker is named after Nick's word):** a `route` shard from 0120's training rows as 0120 defines
+   them: rule-labelled, no model writes them, its closed menu (facts, math, plans, web, memory, record, talk), the
+   route written as the seat writes it. 0120's held sets never enter. At most 1% of the mix, set in step 4b.
+8. **Maths (Code A):** 0115's `plans` shard goes in as 0115 built it; it has never been trained on, since its
+   continuation didn't run. Its share and `math`'s are set in step 4b.
+
+**Lines added, before any run.** Each compares with the 450M read the same day, the same way, not with a fixed
+figure.
+- **Conversation, the trunk alone:** the held-out loss on the `chat` and the `convs` tails. Gate: below the 450M's
+  on both. No kill.
+- **French, reported:** the held-out loss on the French sources' tails against the 450M's. Nothing gates French
+  today: 0095's two tests are English.
+- **Conversation, whole:** not this order's. Once the talk seat is trained on the 1B, 0079's test is run again (40
+  held conversations, judged blind by Nick against a small open chat model). That is the read that shows it holds a
+  conversation, and it gets its own order when the 1B is home.
+- **Routing:** 0120's route read as registered there (its arms, line and kill), with the 1B under the proposer,
+  beside the 450M's.
+- **Plans, the trunk alone:** the 1B with no adapter through 0078's loop on the 80:200 split (top-1), against S0's
+  0.158 and S1's 0.467. Reported. Under 0.10, the plans taught the loop nothing (H-E19's line, kept as a finding,
+  not a kill of the run). The seat trained on the 1B is a later order.
+
+## The outside review (a model's answer to six questions, pasted by Nick on 2026-12-24), checked by Cowork
+Nick put the board's six questions to an outside model and pasted its answer. It is advice. What follows is what was
+checked against a source, what was not, and what this order takes. The split of the money and the size rule are
+Nick's and are put to him.
+
+**Checked against the source, and right:**
+- The rented card: 96 GB GDDR7 with ECC, 1,597 GB/s, "1 PFLOP" for FP16 and BF16 with no word on sparsity (NVIDIA's
+  page). Blackwell is compute capability 12.0: CUDA 12.8 is the first CUDA that supports it, with driver R570 or
+  higher, and torch has to be a CUDA 12.8 build (NVIDIA's migration guide).
+- Allen-Zhu and Li, Part 3.3: int8 keeps the capacity and int4 drops it to 0.7 bit a parameter; a domain name
+  written before knowledge-rich text raises capacity; the 100-exposure figures in the correction above.
+- Allen-Zhu and Li, Part 3.1: knowledge has to be augmented in pretraining to be extractable, and question-style
+  data belongs in pretraining, not only in a later fine-tune.
+- Its arithmetic on our own shape: one 128k table at d 1,536 is 196.6M parameters; the KV cache of the approved shape
+  at 2,048 tokens is 14.9 MB (7 layers at 512 and 3 at 2,048, 6 key-value heads of 64, 2 bytes a value).
+
+**Not confirmed; nothing here rests on them:**
+- That tying the tables lowers factual capacity (not found in the parts of Part 3.3 that were read).
+- OLMo 2's GSM8K figures (24.1 to 67.5) and the venues it names. Its throughput guesses for the rented card and its
+  35 to 51 ms a token for the home card are its own estimates.
+
+**Taken into this order:**
+1. **The run kit checks the build first:** driver R570 or higher and a torch built for CUDA 12.8 that names
+   compute capability 12.0, in the session's first minutes, before anything is built.
+2. **Two measures before the long run, as it says:** the decode time on the home card (item 6) and the training
+   rate on the rented card (step 4a), each for the approved shape and for a smaller fallback of about 700M (d 1,280;
+   Code A proposes its layers and counts it).
+3. **The small session carries two questions in one pair of runs:** tied against separate tables at small size, each
+   run holding development facts at 30, 60 and 100 exposures, read on unseen wordings and against never-shown facts.
+   Development facts only; the facts shard's held-out sets stay unread. 0146's arms run in the same session.
+4. **The stable phase ends with a checkpoint on S3,** so that a failed gate can be answered by a new decay from it,
+   not a new run. Whether the decay phase takes a different mix (more plans, maths, chat and skills) is decided
+   with the mix in step 4b; the trainer gains shares by phase if so.
+5. **Reads added, reported, each baselined on the 450M at home before the run:**
+   - facts shown in one language and asked in the other;
+   - 50 scripted six-turn dialogues on unseen templates: what was said in turn 1 recalled at turn 6, the share of
+     repeated 4-grams, and a rule kept across the turns;
+   - in 0120's route read, the count of fact and maths requests sent to plain talk.
+6. **Serving the 1B at home in int8** is allowed by the source (no capacity lost); it goes with the grilly2 port.
+
+**Not taken:**
+- New domain tokens: the world lines already name the world in plain text, and the tokenizer stays.
+- FastKV: nothing to gain at this cache size, and dropping tokens mid-stack would break the recurrent layers. A
+  probe past 2,048 tokens can be tried on the trained trunk later.
+- A number-copy gate: the host places numbers as slots, so the trunk doesn't copy digits.
+
+**For Nick:**
+- **The split it proposes,** adjusted for 0146's runs: tests $40, the trunk $720 (about 214 hours), the trunk's
+  reads $20, the two seats $90, the end-to-end reads $30, a reserve of $100.
+- **A size rule, written before the rate is measured:** the 1B is trained only if the rented hours give it at
+  least as many tokens a parameter as today's trunk has seen (8.38B over 576.2M, 14.5 a parameter; so 15.05B
+  tokens, about 19,500 tokens a second over 214 hours), and if its decode on the home card is judged fast enough
+  to converse. Otherwise the smaller shape is trained.
+
+## Data for the prototype (Nick, 2026-12-24)
+Asked whether three share-alike conversation sets may go in the trunk, Nick answered for the data as a whole: "we will
+use all the data we can for the prototype which is still not public".
+- **Cowork's reading, sent back to Nick:**
+  - **In:** every source whose licence allows use in a run that isn't public. That is the open class, the
+    share-alike class (Topical-Chat, DiaBLa, Dolly-15k) and the non-commercial class (ESConv, MENTOS).
+  - **A source with no licence recorded:** Code A reads its card. It goes in if the card allows research use, and
+    stays out if no licence can be found (chatbot_arena, Claire FR's subsets, FineInstructions, SystemChat, everyday,
+    Orca, UltraData).
+  - **Still out, by a rule Nick set for each and hasn't lifted:**
+    - WorldReasoner (0142's canary stays);
+    - EM-DAT (his personal licence: his research runs on his machine, results only);
+    - Mitchell's book (counts only; it isn't in the cache);
+    - `conversations_svc`, until Nick says whose conversations they are (his rule: no client data).
+  - **Out:** MELD (a show's scripts).
+  - Unchanged: no fact is written by a model.
+- **What it costs.** A trunk doesn't unlearn. This trunk's weights can't be published, served to customers or sold
+  as they are. A public trunk is a new run on a mix without the non-commercial class, after a qualified licence
+  check of the share-alike class.
+- **So the mix is built to be rebuilt:**
+  - the manifest gives every source a licence class: open, share-alike, non-commercial, or model-written with its
+    own licence;
+  - the mix log keeps the tokens of each source and each class, and the Report gives each class's share;
+  - the builder drops a class by one option.
+  - 0142's files aren't touched; the class lives in the manifest and in this run's mix builder.
+- **Nick, the same day, on the pinned token cache: "these are all needed".** All 13 shards go in the run; none is
+  dropped. Cowork had listed the history books as out, and that was wrong: it went against the rule Nick set on
+  2026-10-22 (`docs/RIGHTS.local.md`, "Internal vs public"), that internal builds train on everything we hold, all
+  books included.
+  - **The cache, as counted by Cowork on disk:** 13 shards, 17,744,604,983 tokens (70.98 GB), one tokenizer
+    (`grillcheese_bbpe128k`), all built on 2026-07-30.
+  - **Three shards hold books:** `books` (7,552 files: factual, fiction, history, science), `kbtxt` (2,157) and
+    `verified_facts` (4,321, retail history books among them). Together 2,134,499,964 tokens, 12.0% of the cache.
+    The rights tracker says which works are cleared.
+  - **A fifth licence class:** held, not cleared (books, by the rights tracker). A public trunk is retrained on
+    cleared sources only, as that rule says.
+  - **All 13 are in the mix at their pinned weights** (step 4b). Whether the run sees every token is a matter of
+    the rate: one pass of the cache alone over the trunk's 214 hours needs about 23,000 tokens a second, before the
+    new shards. If the first rented hour gives less, each source is scaled by the same factor; none is cut.
+  - **On AWS:** the shards go to a private bucket with public access blocked, and are deleted from it when the
+    run ends. Only the final weights, the last checkpoint and the logs come home, as step 4d says.
+- **Nick, the same day, on order 0079's chat sessions: "these too".** The folder he named holds the sessions'
+  prompts and logs (219 files, under 1 MB). What they produced is in 0079's work folder: 995 conversation files
+  between a user and Cubby, drafted by models through the step tool, each Cubby turn passed by the host's checks.
+  - **They go in the run,** as conversation in Cubby's own character. Class: model-written (the drafting models'
+    terms go on the lawyer's list before a public release, as `docs/RIGHTS.local.md` does for other model output).
+    Code A reports how many conversations are kept, their tokens, and the pilot's beside them.
+  - **No held or test set of any order enters the mix.** For conversation that means 0079's 40 held
+    conversations and the held pool of Topical-Chat that their openers come from, its blind, dev and reads sets,
+    Nick's own set, and the emotion read's held set. Topical-Chat goes in without that pool. Code A lists every
+    held and spent set it keeps out, with the mix in step 4b.
+
 ## Out of scope
 - The reality world's laws and the imagine-or-build split (0145).
 - The qFHRR phase head (0146): an arm here only if it passes, with Nick's go.
@@ -352,6 +521,49 @@ Nick, 2026-12-24: "now that our amazon aws quotas are increased we can finally t
   - Written by Code A, as Nick's rule of 2026-11-10 allows; every value is Wikidata's.
   - Tests: `tests/builders/test_frames_0144.py` (6). A sample on the pilot's facts, one training and one held-out frame
     per property and language: [`frames_0144_sample_2026-12-24.md`](../../validation/logs/frames_0144_sample_2026-12-24.md).
+- **The article table** (Code A, 2026-12-24; Cowork's ruling 4: counted, capped at half a day):
+  `validation/builders/articles_0144.py`. Each label's article (EN the; FR le, la, l', les) and, in French, its gender
+  are counted where the label stands in Wikipedia's own text. Kept on a two-thirds majority of at least 5 counts. A
+  sentence start is no count. Only counts are stored (the table is local, `articles_0144.local.json`).
+  - **Coverage on 2 GB of each language** (4 and 12 minutes, one thread; the cap was far off):
+    [`articles_0144_coverage_2026-12-24.json`](../../validation/logs/articles_0144_coverage_2026-12-24.json).
+
+    | | labels | decided | coverage | the / le, la, l', les | none (bare) |
+    |---|---|---|---|---|---|
+    | EN | 2,888 | 2,140 | 74.1% | 171 | 1,969 |
+    | FR | 2,772 | 1,676 | 60.5% | 311, 150, 28, 58 | 1,129 |
+
+  - A frame that needs an article for an undecided label is not used for that fact (`frames_articles_0144.py`).
+    P31 says "is a country" / "est un pays" with the class's article.
+- **The shape** (Code A, 2026-12-24 11:55; Cowork approved it as proposed, 11:58): base-v2 at d 1,536, L 30.
+  - 24 query heads of 64 over 6 key-value heads, attention on every third layer (layers 0, 3, ..., 27).
+  - 3 anchors with a 2,048-token window: the 3rd, 6th and 9th attention layers, which are layers 6, 15 and 24. The
+    other 7 attention layers keep a 512-token window.
+  - SwiGLU ×3, conv 4, the SiLU gate, highway off, and the 128k head tied.
+  - **Counted** with `build_model` on the meta device (at d 512, L 8 the same count gives 90,612,240, 0143's tied arm
+    exactly):
+
+    | | total (tied head once) | embedding | non-embedding | trunk |
+    |---|---|---|---|---|
+    | **d 1,536, L 30 (approved)** | **1,035,041,296** | 196,608,000 | **838,433,296** | 837,888,000 |
+    | d 1,536, L 28 | 978,386,960 | 196,608,000 | 781,778,960 | 781,234,176 |
+    | d 2,048, L 15 (5 attention layers, 1 anchor) | 1,007,510,288 | 262,144,000 | 745,366,288 | 744,693,760 |
+
+  - **The fallback, ~700M** (Code A's count, 2026-12-24; Cowork took it at 13:04, checking both sums): d 1,280, L 27,
+    20 query heads of 64 over 5 key-value heads, **688,018,192 parameters in all, 524,178,192 outside the
+    embedding**. Attention on every third layer: layers 0, 3, ..., 24 (9 layers). The anchors are the 3rd, 6th and 9th
+    attention layers, so **layers 6, 15 and 24** again, at 2,048 tokens; the other 6 keep 512. Everything else is the
+    approved shape's (SwiGLU ×3, conv 4, the SiLU gate, highway off, the 128k head tied). Beside it at d 1,280:
+    L 24 629.8M, L 30 746.2M, L 33 804.4M.
+
+  - **S = 2,048**, the anchor window, since the planning prompts average about 1,240 tokens.
+  - **The base line read stays comparable.** The 450M's 2.2265 is `train_base.evaluate`: 8 fixed, evenly spaced
+    1,024-token windows from each source's held-out tail (`_holdout.json`), weighted by the stable phase's mix
+    probabilities. The 1B's final weights are read the same way once, at S 1,024, on the same windows and the same
+    13 sources' weights (`CB_S=1024`, `CB_EVAL_WINDOWS=8`). Its own evaluations during the run, at S 2,048, are
+    logged beside, not compared.
+- **Guard 1** (2026-12-24): the compiled attention (flex_attention and Triton) needs CUDA. Torch at home is a CPU
+  build and the home card runs on Vulkan, so the check opens the rented hour.
 - **Commits:**
 - **Files:**
 - **Tests:**

@@ -92,6 +92,14 @@ ATTN_HEADS = _env("CB_HEADS", 8)             # attention heads (must divide CB_D
 # CB_HIGHWAY (order 0107, H-D6): 'off' (default) = today's norms; 'mixer' = a highway gate in place of the
 # MinGRU layers' mixer norm + residual; 'both' = SwiGLU's too. Written into the meta so the needle rebuilds it.
 HIGHWAY = os.environ.get("CB_HIGHWAY", "off")
+# Order 0108 / 0143 (Base-v2 knobs, all off/default = bit-identical to today):
+CONV = _env("CB_CONV", 0)
+OUT_GATE = os.environ.get("CB_OUT_GATE", "off")
+KV_HEADS = _env("CB_KV_HEADS", 0)
+ANCHOR_EVERY = _env("CB_ANCHOR_EVERY", 0)
+ANCHOR_WINDOW = _env("CB_ANCHOR_WINDOW", 2048)
+FFN_MULT = _env("CB_FFN_MULT", 2)
+TIE_EMBED = bool(_env("CB_TIE_EMBED", 0))
 # CB_HELD (order 0107; validation/train_held.py): 1 = hold each shard's tail out of training (as train_base does),
 # score held bpc every CB_HELD_EVERY steps and at the end (<ckpt>.held.json), log every step's loss and gradient
 # norm (<ckpt>.steps.tsv). 0 (default) = unchanged.
@@ -159,21 +167,26 @@ def _make_backbone():
     if BACKBONE == "hybrid":
         return HybridBackbone(D, N_LAYERS, attn_every=ATTN_EVERY, window=ATTN_WINDOW,
                               heads=ATTN_HEADS, grad_checkpoint=GRAD_CKPT,
-                              mem_every=MEM_EVERY, mem_topk=MEM_TOPK, mem_key=MEM_KEY, highway=HIGHWAY)
+                              mem_every=MEM_EVERY, mem_topk=MEM_TOPK, mem_key=MEM_KEY,
+                              ffn_mult=FFN_MULT, highway=HIGHWAY, conv=CONV, out_gate=OUT_GATE,
+                              kv_heads=(KV_HEADS or None), anchor_every=ANCHOR_EVERY,
+                              anchor_window=ANCHOR_WINDOW)
     return MinGRUBackbone(D, N_LAYERS, grad_checkpoint=GRAD_CKPT, highway=HIGHWAY)
 
 
 def build(vocab, dev):
     torch.manual_seed(SEED)
     cfg = CubbyConfig(d_model=D, n_layers=N_LAYERS, ctx_dim=CTX, vocab_core=vocab)
+    ctx_src = FrozenSlotRouter(input_dim=D, n_slots=N_SLOTS, ctx_dim=CTX).freeze()
+    bb = _make_backbone()
+    mem = MemoryLayer(_make_generator(), SnapshotHardener(), d_model=D)
+    bind = BindingHead()
+    emb = HybridEmbedding(vocab, D)
+    head = (TopKRetrievalHead(emb.core.weight, learnable=True, tied_to=emb.core)
+            if TIE_EMBED else TopKRetrievalHead(torch.randn(vocab, D) * 0.02, learnable=True))
     model = CubbyModel(
-        config=cfg,
-        context_source=FrozenSlotRouter(input_dim=D, n_slots=N_SLOTS, ctx_dim=CTX).freeze(),
-        backbone=_make_backbone(),
-        memory=MemoryLayer(_make_generator(), SnapshotHardener(), d_model=D),
-        binding=BindingHead(), embedding=HybridEmbedding(vocab, D),
-        head=TopKRetrievalHead(torch.randn(vocab, D) * 0.02, learnable=True),
-        retrieval_k=vocab,
+        config=cfg, context_source=ctx_src, backbone=bb, memory=mem,
+        binding=bind, embedding=emb, head=head, retrieval_k=vocab,
     )
     move_model(model, dev)                       # BEFORE the optimizer is built
     return model
@@ -508,6 +521,19 @@ def main():
             "mem_every": MEM_EVERY, "mem_topk": MEM_TOPK, "mem_key": MEM_KEY}
     if HIGHWAY != "off":                       # absent when off, so older checkpoints still resume
         meta["highway"] = HIGHWAY
+    if CONV:
+        meta["conv"] = CONV
+    if OUT_GATE != "off":
+        meta["out_gate"] = OUT_GATE
+    if KV_HEADS:
+        meta["kv_heads"] = KV_HEADS
+    if ANCHOR_EVERY:
+        meta["anchor_every"] = ANCHOR_EVERY
+        meta["anchor_window"] = ANCHOR_WINDOW
+    if FFN_MULT != 2:
+        meta["ffn_mult"] = FFN_MULT
+    if TIE_EMBED:
+        meta["tie_embed"] = True
     if SEED:
         meta["seed"] = SEED
     start_step = 0

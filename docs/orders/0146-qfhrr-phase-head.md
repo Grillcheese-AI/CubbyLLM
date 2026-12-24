@@ -1,5 +1,5 @@
 # 0146 — A qFHRR phase head on the trunk (JEPA-style): predict the concept's code, with its own confidence
-status: blocked (Code C, 2026-12-23: the four answers before any run. 0143's recipe is only in master's uncommitted tree, and the runs cannot train on this machine; no code written, no run. Waiting on Cowork); taker: Code C (reassigned by Cowork, 2026-12-23 19:15)
+status: open (Nick, 2026-12-22: "something I would like to test too"; 2026-12-24: "we needed to test this too"); taker: Code A; small runs on the g7e, in its first session and before the 1B, on Nick's go
 written: 2026-12-22 by Cowork · approved: 2026-12-22 by Nick · hypothesis: none yet (qFHRR, "Semantic Block Codes")
 
 ## Why
@@ -15,6 +15,83 @@ only at inference, for the tables, the SDM and the VM.
   know the thing; this head names the concept in the store's own code and how sure it is.
 - **In plain words:** Cubby doesn't only predict the next word, it points at the idea it means, and says how sure it is.
 
+## Amended 2026-12-24 (the quota is open; Nick: "we needed to test this too")
+Nick pasted the reference again today. It is the appendix's code with one change: `uniformity_weight` now defaults to
+0.0, with the note "set uniformity_weight=0.0 for fixed wdstore/fast_words.py codebooks". That is change 1 of the
+build, already in his own code.
+- **Where it runs:** on the g7e, in its first session, after 0144's CUDA check and before the 1B's long run. The
+  home card can't train it: torch at home is a CPU build.
+  - Why before the 1B: if it passes, it becomes an arm of the 1B run (Nick's go), so the read has to exist first.
+- **The backbone is base-v2,** the shape 0144 approved, at d 512, L 8 (0143's tied arm).
+  - **Its control arm (λ = 0, seeds 0 and 1) is also the GPU pilot of the new backbone:** the first real training
+    of base-v2 on CUDA. It reports no NaN, the loss curve and the needle at 1,024 and 2,048 tokens, as 0144's guard 2
+    asks. The CPU pilot at home stays as the first check.
+- **Arm F, added: the head alone on a frozen trunk.** From the control's final checkpoint, train only the head
+  (the trunk frozen), seeds 0 and 1, and read it the same way. It says whether the head can be added after a trunk
+  is trained, which decides whether the 1B has to carry it from the start. Reported; the lines below stay on the
+  joint arms.
+- **The concept gate is written for 8 bins and is registered again before any run.** "Mean exact-bin agreement,
+  gate 0.5" assumes chance at 1 in 8. Code A first reports the store's codebook: which one, its bins, its dimension
+  and how an entity's code is made. Cowork then writes the gate for that bin count, here, before the first run.
+  - **Done the same day:** the block "Amended 2026-12-24, second" below.
+- **The runs' length and the money:** Code A proposes the steps a run from the rate measured in the session's first
+  minutes. The session's dollar cap is Nick's.
+
+## Amended 2026-12-24, second: the codebook is 80 blocks of 128 bins, and its bins are categories
+Code A reported the codebook (inbox, 13:00). It is the fast-word table (`cubbyllm/worlds/fast_words.py`): k = 80
+blocks of l = 128. A text's code is a real-valued (80, 128) array; its compact reading is the argmax of each block,
+80 integers in 0..127. Binding is addition mod 128 a block. No store keeps an entity's code.
+- **`num_bins` = 128, 80 phasors a target.** Chance agreement on a block is 1/128 (0.0078), not 1/8.
+- **The bins are categories, not points on a circle.** Checked by Cowork in the code and in H-M1's log:
+  - The table projects the teacher's vector with a seeded random orthonormal map, and the compact reading compares
+    by equality.
+  - At the stored blend (0.5), two words' phases agree on 0.0082 of blocks for paraphrases, 0.0076 for semantic
+    neighbours and 0.0083 for random pairs (`validation/logs/exp_hm1_ngram_hv_v4.json`). All three are chance. So a
+    word's compact code is its seeded hash: a neighbouring bin means nothing, and a near code is no near word.
+  - The paste's loss is a cosine on a phasor. At 128 bins it counts a neighbouring bin as 0.9988 right, and between
+    two likely entities it settles on an angle between their bins, which is a third bin.
+- **Arm C, added: a one-of-128 head beside the paste's head.** The same read position, targets and hidden width.
+  - It gives 128 logits a block. Its loss is the mean cross-entropy over the 80 blocks, divided by ln 128 so that it
+    starts at 1.0, as the cosine loss does at a random angle. A block's confidence is its top probability.
+  - Runs: jointly at λ = 0.3, seeds 0 and 1; and on the frozen trunk beside arm F (both heads on the same frozen
+    checkpoint).
+  - **Arm P is the paste's head,** unchanged but for `num_bins`. The lines below read both arms the same way.
+  - **Arm B stays on the paste's head:** a sum of three bound codes isn't one bin a block. Code A states here, before
+    building it, how the bundle becomes a target and how a slot is cleaned up after unbinding at 128 bins.
+- **The target is ruled after a count** (CPU, at home, no rented hour).
+  - **My reading of the code, to be confirmed by the count:** a word's signal code enters a block at 0.5/√80 = 0.056,
+    and the teacher half's entries are near 0.005. So a label's phases are the hash of its heaviest (highest-IDF)
+    word. Labels that share that word would share most of their phases, and a name outside the table's 60,151 words
+    is a hash alone.
+  - **Code A counts,** on the pool (every entity that would get a target: say which set and its size), from the
+    production table and the English labels:
+    1. entities, distinct labels, distinct codes;
+    2. the share of labels whose heaviest word is in the table;
+    3. the share of blocks whose phase is the heaviest word's signal bin;
+    4. on 2,000 entities drawn with a stated seed: the largest block agreement with any pool entity of another
+       label; the share at 40 or more of 80, and at 80 of 80.
+  - **Two targets are on the table:**
+    - T1, the English label through the table, as Code A proposes and Nick's note names;
+    - T2, a seeded code an item: the signal code of its QID (`"e:<QID>"`), which no two items share. The head then
+      names an item, which is what the VM works on. A shared name gets one code under T1 and two under T2.
+  - Cowork rules on the target with the count in hand, here, before anything is built.
+  - Approved now, for either target: one code an entity for both languages; a mention in French text reads the same
+    target and is reported apart.
+- **The concept lines** (they replace "mean exact-bin agreement, gate 0.5"; the same for arms P and C and for either
+  target):
+  - **The pool** is every entity with a target in the build; its size is reported. **Cleanup** picks the pool entity
+    whose 80 phases equal the predicted bins on the most blocks; a tie is wrong.
+  - **The line reads** held-out mentions of entities whose code agrees with no other pool entity's on 40 or more
+    blocks. The others, a shared label among them, are counted apart with no line.
+  - **Gate:** on the mentions where the same run's token head writes the label right (greedy, from the same
+    position), top-1 by cleanup is right on at least 0.8. **Kill:** under 0.5. With fewer than 200 such mentions the
+    line isn't read, and Cowork rules.
+    - Why on those mentions: at d 512, L 8 the trunk knows few entities. The line asks whether the head reads out
+      what the trunk knows; a state that already fixes the label should name the entity nearly every time.
+  - **Reported beside:** top-1 on all the line's mentions (chance is 1 over the pool), the token head's rate on them,
+    and the mean block agreement (chance 1/128), each by the mention's language.
+- **Arm U's line** ("mean phase agreement within 0.02") reads the mean block agreement.
+
 ## Build (Code A)
 - **The head** (`cubbyllm/model/heads/qfhrr_phase.py`, `CB_QFHRR_HEAD=1`, off by default; `__wiring__` set): the
   appendix's head and loss, with three changes, each tested:
@@ -22,7 +99,8 @@ only at inference, for the tables, the SDM and the VM.
      so itself). The paste names `fast_words.py` and the `wdstore` codebooks: Code A confirms which one the store
      uses, and `num_bins` is the store's.
   2. **Calibration target:** exact-bin agreement per dimension (what the VM's lookup needs). The paste's version
-     (cosine, clamped) counts a neighbouring bin as about 0.71 right at 8 bins; it is reported beside, not used.
+     (cosine, clamped) counts a neighbouring bin as about 0.71 right at 8 bins (0.9988 at the store's 128); it is
+     reported beside, not used.
   3. **Where it reads:** the hidden state just before an entity mention whose QID is known (0109's entity lines and
      0144's facts shard); the target is that entity's qFHRR code.
 - **The runs:** loss = token CE + λ × phase loss (+ the calibration term), λ in {0.1, 0.3}, against a control at
@@ -43,8 +121,9 @@ only at inference, for the tables, the SDM and the VM.
 - **Tests:** flags off byte-identical; finite gradients near θ = ±π; quantize and back round-trips on planted
   phasors; the calibration term cannot move the phase prediction (it reads a detached agreement).
 - **Token loss:** held-out bpc within +0.01 of the control. Kill: worse than +0.02.
-- **The concept:** mean exact-bin agreement on held-out mentions, gate 0.5 (chance is 1/8 at 8 bins); top-1 entity by
-  cleanup, reported.
+- **The concept:** the lines in "Amended 2026-12-24, second" (top-1 by cleanup where the token head knows the
+  label: gate 0.8, kill under 0.5). They replace the 8-bin line, "mean exact-bin agreement on held-out mentions, gate
+  0.5", which no run was read against.
 - **The confidence:** AUROC of the confidence, top-1 right against wrong: gate 0.75; kill under 0.6.
 - **Arm B, the slots:** per-slot top-1 after unbinding (subject, relation, object), reported; on the held-out set,
   at the development threshold, the share of slots handed to the VM that are wrong: gate under 2%, kill over 5%,

@@ -88,6 +88,58 @@ Progress so far (Code A, 2026-12-23). Item 4 waits on Nick (Cowork 22:03), and t
   run on this commit and nothing of 0147 changes after it. Code C's 0152 (the "ended" tier) and 0153 (the subject
   placed by the host) are **not merged** at the freeze: only their order files are on master. The claim check reads
   tiers closed (`NOW_TIERS`), so 0152's tier gives no "yes" when it lands.
+- **The after read: 0017's store bench at the freeze** (2026-12-24, 11:52 to 12:23; a clean worktree at `a2912a5d`,
+  the stack's own Python, the store mounted, `--items --prominent`; it booted `cubby` as the baseline did):
+  [`claims_0147_after_store_2026-12-24.score.json`](../../validation/logs/claims_0147_after_store_2026-12-24.score.json).
+
+  | | baseline | after |
+  |---|---|---|
+  | wrong of 600 | 0 | **0** |
+  | invariance | 1.0 | **0.965** (193 of 200) |
+  | the near line | 1.0 | 1.0 |
+  | right | 228 | **301** |
+  | true confirmed | 10 of 50 | 16 of 50 (EN 3 → 9 of 34) |
+  | false and near corrected | 32 of 100 | 43 of 100 (EN 24 → 37 of 78; **FR 8 → 6 of 22**) |
+  | unknown, can't confirm | 34 of 50 | 39 of 50 |
+  | true turns lost to the tier | 6 | 28 |
+
+  - **The regression line fails:** invariance is below the baseline's 1.0, and French corrections fell from 8 to 6.
+    The kill line holds: 0 wrong.
+  - **The 7 claims that split** (c011, c017, c018, c058, c061, c062, c063): in each, the first phrasing settles and
+    the other two get "can't confirm". All three ask the loop the same question, and the loop answers the repeat
+    differently from the first ask:
+    - **6 claims, `value_unresolved`** (Dili and Timor oriental, Taipei and Taïwan, Bucarest and Corée du Nord,
+      Dodoma and Suisse, Apia and Equatorial Guinea, Zagreb and Ouzbékistan; counted 5 at first, corrected the same
+      day). The first ask learns the fact from the source ("Dili is the
+      capital of Timor oriental", `learned: accepted`), and its record still holds the store's items (Q574, Q9310).
+      The repeats answer from that learned fact. It carries no items (`world: None`), so the match by item (item 2,
+      never by spelling) can't decide. In the baseline the spelling matched.
+    - **1 claim, `ambiguous_hop`** (Ngerulmud and Palau; counted 2 at first). It is new from item 4: in the
+      baseline all three phrasings gave "which". The first ask is pinned to the far-ahead item and certified.
+      In the repeats the claim check finds no shared name, so nothing is pinned, and the loop's walk finds two
+      capitals (Ngerulmud and Koror). Why the name stops looking shared after the first ask is not yet found.
+  - **Not read:** Cowork's fresh set waits; it would read the same split.
+  - **Two breakdowns (Cowork, 12:30):**
+    1. **True turns lost to the tier, 6 → 28:** all 28 are capitals the loop holds "at one point" (`at_one_point`),
+       none from another tier or relation. The 22 new ones (c003, c004, c006, c008, c009, c013, c016's first
+       phrasing, c019, c021) come from item 4. In the baseline these claims stopped at "which" (a shared name); now
+       the far-ahead item is taken, the loop answers, and it holds the capital only "at one point". It is the
+       tier's matter (0152): an acceptance read before the tier lands loses the same capitals.
+    2. **French corrected, 8 → 6 of 22:** c058 (Bucarest, Corée du Nord) and c063 (Zagreb, Ouzbékistan), both split
+       by cause 1: "no" on the first phrasing, `value_unresolved` on the repeats.
+- **The freeze is lifted (Cowork, 12:30).** Changes made after the regression bench's after read, counted:
+  1. **(a) A learned fact keeps the items its fetch came with** (`cubbyllm/reasoning/learned_items.py`, under
+     `CB_FACT_ITEMS`). The learn step notes, beside each fact it fetched, the subject's item the source resolved
+     (`WikidataSource.last["qid"]`) and the value's item it linked (`links`); `fact_items` reads them when no
+     world's statements say the fact.
+     - **The format:** no stored record changes. The items are kept in memory beside the store's facts, like its
+       `times`, and go into the record's existing `fact_items`.
+     - **Facts learned before:** a fact from an earlier session, or one the sleep cycle made durable, has no items
+       until a source states it again; until then the check refuses it (`value_unresolved`), never a guess.
+     - **Test** (`tests/reasoning/test_learned_items_0147.py`, a stub source): a claim asked three times gets
+       "yes" three times. Without the fix, all three are `value_unresolved`. A false claim gets "no" three times;
+       a source that resolves no item records nothing; off, nothing is kept.
+  2. **(b) The pin lost on a repeat** (c018): the cause first, on a live repro; not built yet.
 - **A void first run, kept:** [`claims_0147_baseline_void_store_2026-12-23.score.json`](../../validation/logs/claims_0147_baseline_void_store_2026-12-23.score.json).
   It ran in CubbyLLM's own environment, not the stack's Python, and 276 of 600 turns failed with `emit_error: No
   module named 'grilly.infer'`. It measured the Python, not the loop (Cowork, 22:03). The reader now stops a bench

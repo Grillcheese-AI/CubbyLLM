@@ -106,6 +106,10 @@ def build(meta, dev):
         backbone = HybridBackbone(d, L, attn_every=int(meta.get("attn_every", 3)),
                                   window=int(meta.get("window", 512)),
                                   heads=int(meta.get("heads", 8)),
+                                  kv_heads=(int(meta["kv_heads"]) if meta.get("kv_heads") else None),
+                                  anchor_every=int(meta.get("anchor_every", 0)),
+                                  anchor_window=int(meta.get("anchor_window", 2048)),
+                                  ffn_mult=int(meta.get("ffn_mult", 2)),
                                   mem_every=int(meta.get("mem_every", 0)),
                                   mem_topk=int(meta.get("mem_topk", 8)),
                                   mem_key=int(meta.get("mem_key", 64)),
@@ -114,14 +118,16 @@ def build(meta, dev):
     else:
         backbone = MinGRUBackbone(d, L, highway=str(meta.get("highway", "off")))
     torch.manual_seed(0)
+    ctx_src = FrozenSlotRouter(input_dim=d, n_slots=8, ctx_dim=CTX_DIM).freeze()
+    mem = MemoryLayer(gen, SnapshotHardener(), d_model=d)
+    bind = BindingHead()
+    emb = HybridEmbedding(V, d)
+    head = (TopKRetrievalHead(emb.core.weight, learnable=True, tied_to=emb.core)
+            if meta.get("tie_embed") else TopKRetrievalHead(torch.randn(V, d) * 0.02, learnable=True))
     m = CubbyModel(
         config=CubbyConfig(d_model=d, n_layers=L, ctx_dim=CTX_DIM, vocab_core=V),
-        context_source=FrozenSlotRouter(input_dim=d, n_slots=8, ctx_dim=CTX_DIM).freeze(),
-        backbone=backbone,
-        memory=MemoryLayer(gen, SnapshotHardener(), d_model=d),
-        binding=BindingHead(), embedding=HybridEmbedding(V, d),
-        head=TopKRetrievalHead(torch.randn(V, d) * 0.02, learnable=True),
-        retrieval_k=V)
+        context_source=ctx_src, backbone=backbone, memory=mem,
+        binding=bind, embedding=emb, head=head, retrieval_k=V)
     move_model(m, dev)
     return m, d, L, V, kind
 

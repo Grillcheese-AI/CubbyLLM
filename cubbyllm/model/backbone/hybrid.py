@@ -70,6 +70,7 @@ from ...core.protocols import Wiring
 from ..recall import EpisodicStore, MemoryRead
 from .banded import banded_attention, dense_attention
 from ..recall.store import DEFAULT_CAPACITY
+from . import gqa_attn as _gqa
 from . import highway as _hw
 from .mingru import _MinGRUMixer, _RMSNorm, _SwiGLU
 
@@ -294,30 +295,24 @@ class HybridBackbone(nn.Module):
                  window: int = 512, heads: int = 4, grad_checkpoint: bool = False,
                  mem_every: int = 0, mem_topk: int = 8, mem_key: int = 64,
                  mem_capacity: int = DEFAULT_CAPACITY, ffn_mult: int = 2, highway: str = "off",
-                 conv: int = 0, out_gate: str = "off"):
+                 conv: int = 0, out_gate: str = "off", kv_heads: int | None = None,
+                 anchor_every: int = 0, anchor_window: int = 2048):
         super().__init__()
-        self.d_model = int(d_model)
-        # SwiGLU hidden width = ffn_mult * d_model. 2 is every checkpoint trained
-        # so far; a grown model (cubbyllm/model/grow.py) may widen it.
-        self.ffn_mult = int(ffn_mult)
-        self.attn_every = int(attn_every)
-        self.window = int(window)
+        self.d_model, self.ffn_mult = int(d_model), int(ffn_mult)
+        self.attn_every, self.window = int(attn_every), int(window)
+        self.kv_heads, self.anchor_every, self.anchor_window = (None if kv_heads is None else int(kv_heads)), int(anchor_every), int(anchor_window)
         self.is_attn = [i % self.attn_every == 0 for i in range(n_layers)]
-        # highway (order 0107, H-D6; highway.py): "off" (the default) builds today's layers in today's order;
-        # "mixer" / "both" put highway gates in place of the MinGRU layers' norms. Attention layers never change.
+        ranks = [sum(self.is_attn[:i]) for i in range(n_layers)]
+        mk_attn = lambda r: _gqa.make_attn(d_model, heads, window, attn_rank=r, kv_heads=self.kv_heads, anchor_every=self.anchor_every, anchor_window=self.anchor_window)
         self.highway = _hw.check(highway, conv, out_gate)     # order 0108: conv / out_gate, gated or not
         if _hw.today(highway, conv, out_gate):       # 0108 arm 3: off with conv / out_gate builds below
             self.n1 = nn.ModuleList([_RMSNorm(d_model) for _ in range(n_layers)])
-            self.mix = nn.ModuleList([
-                _WindowedAttnMixer(d_model, heads, window) if a else _MinGRUMixer(d_model)
-                for a in self.is_attn
-            ])
+            self.mix = nn.ModuleList([mk_attn(ranks[i]) if a else _MinGRUMixer(d_model) for i, a in enumerate(self.is_attn)])
             self.n2 = nn.ModuleList([_RMSNorm(d_model) for _ in range(n_layers)])
             self.ffn = nn.ModuleList([_SwiGLU(d_model, self.ffn_mult) for _ in range(n_layers)])
         else:
-            parts = [(_RMSNorm(d_model), _WindowedAttnMixer(d_model, heads, window), _RMSNorm(d_model),
-                      _SwiGLU(d_model, self.ffn_mult)) if a else _hw.layer(d_model, self.highway, self.ffn_mult, conv, out_gate)
-                     for a in self.is_attn]
+            parts = [(_RMSNorm(d_model), mk_attn(ranks[i]), _RMSNorm(d_model), _SwiGLU(d_model, self.ffn_mult))
+                     if a else _hw.layer(d_model, self.highway, self.ffn_mult, conv, out_gate) for i, a in enumerate(self.is_attn)]
             self.n1, self.mix, self.n2, self.ffn = (nn.ModuleList(p) for p in zip(*parts))
         self.grad_checkpoint = bool(grad_checkpoint)
 

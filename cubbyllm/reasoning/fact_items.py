@@ -7,7 +7,8 @@ Behind ``CB_FACT_ITEMS=1``: the ask loop's record gets ``fact_items``, one entry
 
 The items come from the worlds that handed the fact: a store world's statements (``statements_of``: the item and the
 value's item each statement was read from) and, for the others, ``fact_items`` (``world_handed``: the subject's ids,
-no value item). An entry whose world recorded nothing has empty lists: unknown, never a guess. Record only: nothing
+no value item), and for a fact the loop learned, the items its fetch came with (``learned_items``, 0147's
+(a)). An entry whose world recorded nothing has empty lists: unknown, never a guess. Record only: nothing
 the loop says depends on it; the claim check reads it (``claim_turn``: the value matched by item, the subject guard).
 Off, the record is unchanged (``record`` returns ``{}``).
 
@@ -49,6 +50,11 @@ def items(worlds, subj: str, rel: str, obj: str, fact: str) -> dict:
         if got:
             return {"fact": fact, "subject": list(got), "rel": rel, "value": [],
                     "world": getattr(w, "name", type(w).__name__)}
+    from .learned_items import of                       # a fact the loop learned: the items its fetch came with
+    for w in worlds:
+        got = of(w, subj, rel, obj)
+        if got:
+            return {"fact": fact, "subject": got["subject"], "rel": rel, "value": got["value"], "world": got["world"]}
     return {"fact": fact, "subject": [], "rel": rel, "value": [], "world": None}
 
 

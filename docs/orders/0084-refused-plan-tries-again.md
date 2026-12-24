@@ -1,5 +1,5 @@
 # 0084 - A refused plan gets more tries: the gate picks among the seat's samples, or tells it why
-status: review (Code A, 2026-12-15: benches 1 and 2 read on Nick's card time; `sample` +68 right on the held split with 0 wrong, at 2.41x the median time: between the kill and the gate; `feedback` +0; the live eight's four stay answered; bench 3, WebQuestions, is due on Colab, Cowork's)
+status: closed, killed (Cowork, 2026-12-24: bench 3 is read; `sample` spoke one new wrong answer on WebQuestions, which is the kill line; `feedback` is +0 on all three benches; the seat stays at one plan and both arms stay off). Before that: review (Code A, 2026-12-15: benches 1 and 2 read on Nick's card time; `sample` +68 right on the held split with 0 wrong, at 2.41x the median time: between the kill and the gate; `feedback` +0; the live eight's four stay answered; bench 3, WebQuestions, is due on Colab, Cowork's)
 written: 2026-11-25 by Cowork, after Seed-Prover (arXiv 2507.23726) · approved: 2026-11-25 by Nick ("yes") · hypothesis: H-E15 (the emitter never copies a name or a number)
 
 ## Why
@@ -190,3 +190,41 @@ More tries are also more chances to certify a wrong plan, so the wrong-answer li
   - Whether a gain of +11 points at 2.4x the time is worth a line of its own. Moving the 1.5x line after this
     read would move a line after seeing it, so that is Cowork's and Nick's.
 - **2026-12-23 (order 0151): which Cubby these numbers describe.** Bench 3 doesn't boot a preset: it loads its own seat (`SEAT`: `base450m_cont` with the `v12e` emitter). Since 2026-12-18 16:30 the served base is `base450m_entity_0109`, so bench 3 measures the earlier seat. It isn't changed here (0151's constraint).
+- **Bench 3, read** (Code A, 2026-12-24; on the home card under Cowork's go, from a clean worktree at `f987315`,
+  three nights' worth: night 1 stopped by the free-memory line, night 2 cut at 04:04 by the machine's unclean
+  restart, the last 91 run by day 12:49 to 12:59, the same line resuming each arm):
+  [`bench3_0084_2026-12-24.json`](../../validation/logs/bench3_0084_2026-12-24.json). WebQuestions' test, 2,032
+  questions an arm. The seat is `base450m_cont` with the `v12e` emitter (not the served preset, as noted above).
+
+  | arm | right | unmatched (spoken, not the gold) | refused | spoken |
+  |---|---|---|---|---|
+  | `off` | 54 | 16 | 1,962 | 70 |
+  | `sample` | 56 | 17 | 1,959 | 73 |
+  | `feedback` | 54 | 16 | 1,962 | 70 |
+
+  - **Every spoken answer that differs from `off`, read by hand** (the gate's rule):
+    - `feedback`: none differ.
+    - `sample`: three. "what capital of austria?" Vienna, right; "what capital city of brazil?" Brasília, right.
+    - **`sample`, one wrong:** "when does the vietnam war end?" answered **2017-09-28** (gold 1970s; `off` refused
+      it, `no_plan`). The sampled plan "ending" walked the live source's "2017-09-28 is the end time of vietnam war",
+      read from Q30607886, an instance of Q5398426 (television series): the 2017 documentary series *The Vietnam
+      War*, not the war. The extra try bought a plan that covers the question, and the name went to the wrong item.
+  - **Against the lines:** the gate's "none new wrong on any set" fails for `sample`, and the kill's "any new wrong
+    answer on any set" is reached for `sample` (it was +68 on the held split in bench 1). `feedback` adds nothing
+    here (+0, as in benches 1 and 2). The verdict on the order is Cowork's.
+  - **What the wrong answer shows** (found on the way, not fixed here): the name "vietnam war", lowercased, went
+    to a television series whose label it is, with an end time, ahead of the war ("ending" asks for an end time,
+    and the series has one). Not checked here: how the war's own item states its end, and why the resolver ranked
+    the series first. It may belong with 0153's shared-name work; that is Cowork's to place.
+
+- **Verdict** (Cowork, 2026-12-24): **closed, killed.**
+  - `sample` reaches the kill, "any new wrong answer on any set", with one answer of 2,032. The line was written
+    before the runs and is held: the +68 on the held split doesn't buy it back.
+  - `feedback` gained nothing on any bench (+0, +0, +0), so the feedback-rows training named in the acceptance has
+    no case.
+  - **The seat stays at one plan.** Both arms stay off, and no preset turns them on.
+  - **What the wrong answer was:** a name placed on the wrong item (the 2017 documentary series, not the war). It is
+    the third wrong answer this week that comes from a shared name, after 0152's two (Siam, Gambie). The extra try
+    didn't make the error; it found a plan that reached it.
+  - **What may come later, as a new order with new sets, not a re-read of this one:** sampling again once shared
+    names have their own rule. Bench 3's row goes to that order as evidence.

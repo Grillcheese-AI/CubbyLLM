@@ -172,6 +172,13 @@ HIGHWAY = _env("CB_HIGHWAY", "off", str)
 # output gate CB_OUT_GATE (off | silu): m = h * SiLU(W_s x). Absent from the meta at their defaults.
 CONV = _env("CB_CONV", 0)
 OUT_GATE = _env("CB_OUT_GATE", "off", str)
+# order 0144 (base-v2, 0143's pieces): CB_KV_HEADS key-value heads shared by the query heads (0 = one each, every base so
+# far), every CB_ANCHOR_EVERY-th attention layer at a CB_ANCHOR_WINDOW-token window (0 = none), CB_TIE_EMBED=1 the head
+# tied to the embedding. Absent from the meta at their defaults.
+KV_HEADS = _env("CB_KV_HEADS", 0)
+ANCHOR_EVERY = _env("CB_ANCHOR_EVERY", 0)
+ANCHOR_WINDOW = _env("CB_ANCHOR_WINDOW", 2048)
+TIE_EMBED = _env("CB_TIE_EMBED", 0)
 # order 0108: a finished run's metrics to print beside this one's at every evaluation (validation/base_compare.py),
 # and the stop rule: at the first evaluation at or after CB_STOP_AT, more than CB_STOP_MARGIN above it stops the run.
 COMPARE = _env("CB_COMPARE", "", str)
@@ -447,6 +454,12 @@ def arch_meta(vocab_real: int, vocab: int) -> dict:
         meta["conv"] = CONV
     if OUT_GATE != "off":
         meta["out_gate"] = OUT_GATE
+    if KV_HEADS:
+        meta["kv_heads"] = KV_HEADS
+    if ANCHOR_EVERY:
+        meta["anchor_every"], meta["anchor_window"] = ANCHOR_EVERY, ANCHOR_WINDOW
+    if TIE_EMBED:
+        meta["tie_embed"] = True
     if MEM_EVERY:                     # absent at 0, for the same reason
         meta["mem_topk"], meta["mem_key"] = MEM_TOPK, MEM_KEY
     if SPATIAL:                       # absent at 0, for the same reason
@@ -556,8 +569,8 @@ def make_fns(model: CubbyModel, vocab: int, dev):
             lambda _m, _i, out: taps.append(out) if torch.is_grad_enabled() else None)   # must not pile up activations
 
     from cubbyllm.model.vocab import fused_ce
-    fused = (fused_ce.on() and model.spatial is None and getattr(model.head, "learnable", False)
-             and float(getattr(model.head, "temperature", 1.0)) == 1.0)
+    fused = fused_ce.on() and model.spatial is None and getattr(model.head, "learnable", False)
+    temp = float(getattr(model.head, "temperature", 1.0))   # a tied head's 1/sqrt(d) (0143): h is scaled by it instead
     if fused_ce.on():
         print("  loss: " + ("chunked cross-entropy, the logits never stored (CB_FUSED_CE=1)" if fused else
                             "CB_FUSED_CE=1 asked, but the model has a link or a fixed head: the full loss"), flush=True)
@@ -568,6 +581,8 @@ def make_fns(model: CubbyModel, vocab: int, dev):
             ids = x.ids if isinstance(x, Tokens) else x                      # stored (no link: the head is plain h W^T)
             with torch.autocast("cuda", dtype=torch.bfloat16, enabled=amp):
                 h = model.features(ids)
+            if temp != 1.0:                          # (h t) W^T = (h W^T) t: the head's own logits
+                h = h * temp
             return fused_ce.chunked_cross_entropy(h, model.head._codes(), y,      # the matmuls in bf16, as
                                                   dtype=torch.bfloat16 if amp else None)  # the full head runs
         with torch.autocast("cuda", dtype=torch.bfloat16, enabled=amp):

@@ -24,7 +24,7 @@ __wiring__ = "STANDALONE"
 
 PATH = pathlib.Path(__file__).with_name("frames_0144.json")
 N, HELD = 6, 2
-PAST = {"in", "until", "from_until"}                     # a dated past value; "since", "as of" and none: the present
+PAST = {"in", "until", "from_until", "past"}   # past tense: dated past, ended, or a dead subject; else present
 MONTHS_FR = ("janvier", "février", "mars", "avril", "mai", "juin", "juillet", "août", "septembre", "octobre",
              "novembre", "décembre")
 MONTHS_EN = ("January", "February", "March", "April", "May", "June", "July", "August", "September", "October",
@@ -73,7 +73,7 @@ def _de(s: str) -> str:
 
 def _when(w: dict | None, lang: str) -> str:
     """The date phrase that opens a dated fact ("In 2023, ", "Depuis le 9 mai 2016, ")."""
-    if not w:
+    if not w or w["how"] == "past":                # "past": a dead or dissolved subject's undated value, no date
         return ""
     fr = lang == "fr"
     d = fr_date(w["date"]) if fr else w["date"]
@@ -91,8 +91,10 @@ def _when(w: dict | None, lang: str) -> str:
             "until": f"Until {d}, "}[how]
 
 
-def say(fact: dict, text: str, lang: str) -> tuple[str, str, str]:
-    """(the sentence, its prompt up to the value, the value) for ``fact`` in frame ``text``."""
+def say(fact: dict, text: str, lang: str, arts: dict | None = None) -> tuple[str, str, str] | None:
+    """(the sentence, its prompt up to the value, the value) for ``fact`` in frame ``text``. ``arts``: the counted
+    article table (``articles_0144``); with it, labels take their articles, and None means the frame needs one the
+    table does not cover (``frames_articles_0144``)."""
     fr = lang == "fr"
     s = fact["subject_fr"] if fr and fact.get("subject_fr") else fact["subject_en"]   # no French label: the English
     o = fact["value_fr"] if fr else fact["value_en"]
@@ -105,9 +107,18 @@ def say(fact: dict, text: str, lang: str) -> tuple[str, str, str]:
         t = t.replace(" on {o}", " in {o}").replace(" est le {o}", " est {o}").replace(" le {o}", " en {o}") \
              .replace(" du {o}", " de {o}") \
              .replace(" au {o}", " en {o}") if fact["pid"] in DATE_PIDS else t
+    starts_s = t.startswith("{s}")
+    if arts is not None:
+        import sys
+        sys.path.insert(0, str(PATH.parent))
+        from frames_articles_0144 import apply
+        got = apply(t, s, o, bool(fact.get("value_id")) and fact["pid"] not in DATE_PIDS, lang, arts)
+        if got is None:
+            return None
+        t, o = got
     t = t.replace("{de_s}", _de(s)).replace("{a}", "an" if o[:1].lower() in "aeiou" else "a")
     lead = _when(w, lang)
-    if lead and not t.startswith("{s}"):
+    if lead and not starts_s:
         t = t[0].lower() + t[1:]
     t = lead + t
     prompt = t.split("{o}")[0].replace("{s}", s)
