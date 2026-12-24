@@ -1,5 +1,5 @@
 # 0151 — One preset, read from the stack: the harness's copy removed, and the reads that booted it marked
-status: review (Code A, 2026-12-23): one preset read from the stack, the audit, the proposal (Nick's yes for the commit); taker: Code A, after 0149's last round and before 0147's bench is built
+status: done (accepted by Cowork, 2026-12-23) but for the stack's commit, waiting on Nick's yes; taker: Code A, after 0149's last round and before 0147's bench is built
 written: 2026-12-23 by Cowork · follows: 0150 (Code C found it while setting up its read), 0017, 0118 · hypothesis: none (the benches' own soundness)
 
 ## Why
