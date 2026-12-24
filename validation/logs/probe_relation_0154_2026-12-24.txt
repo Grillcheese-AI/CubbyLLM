@@ -1,5 +1,5 @@
 property table: query.wikidata.org, fetched 2026-09-12, 12684 properties
-== E:/datasets/benches/loop_wrongs_0150/set.jsonl
+== $CUBBY_DATASETS/benches/loop_wrongs_0150/set.jsonl
    60 en P19 (place of birth): right
    34 en P36 (capital): several
    22 en P37 (official language): right
@@ -11,7 +11,7 @@ property table: query.wikidata.org, fetched 2026-09-12, 12684 properties
    32 fr P38 (currency): right
    60 fr P569 (date of birth): right
   e.g. ('en', 'P36', 'several'): 'What is the capital of Belgium?' -> (1, [('capital', ['capital', 'capital of'])])
-== E:/datasets/benches/tier_0152/set.jsonl
+== $CUBBY_DATASETS/benches/tier_0152/set.jsonl
    30 en P35 (head of state): several
    35 en P36 (capital): several
    21 en P37 (official language): right
@@ -23,7 +23,7 @@ property table: query.wikidata.org, fetched 2026-09-12, 12684 properties
   e.g. ('en', 'P35', 'several'): 'Who is the head of state of Uruguay?' -> (3, [('head of state', ['head of state', 'office held by head of state'])])
   e.g. ('en', 'P36', 'several'): 'What is the capital of Canada?' -> (1, [('capital', ['capital', 'capital of'])])
   e.g. ('fr', 'P6', 'several'): 'Qui est le chef du gouvernement de Liberia ?' -> (1, [('chef', ['director / manager']), ('gouvernement', ['member of cabinet'])])
-== E:/datasets/benches/subject_0153/set.jsonl
+== $CUBBY_DATASETS/benches/subject_0153/set.jsonl
    60 en P19 (place of birth): right
    60 en P569 (date of birth): right
    60 fr P19 (place of birth): right
