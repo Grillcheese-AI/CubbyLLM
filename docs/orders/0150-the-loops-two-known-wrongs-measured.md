@@ -1,5 +1,5 @@
 # 0150 — The loop's two known wrongs, measured: the subject taken from the wrong word, and a present fact said "at one point"
-status: open (Cowork, 2026-12-23, within 0017's direction); taker: Code C; a measurement, no change to the loop
+status: in progress (Code C, 2026-12-23); taker: Code C; a measurement, no change to the loop
 written: 2026-12-23 by Cowork · follows: 0017 (its review found both), 0147 (which will change code near here) · hypothesis: H-E15 (the host places every entity), H-F2 (its M3, temporal worlds)
 
 ## Why
