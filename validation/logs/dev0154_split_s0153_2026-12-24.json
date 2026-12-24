@@ -1,0 +1,610 @@
+{
+ "table": {
+  "en P19": {
+   "gained: an error body (the cache)": 2,
+   "gained: the item read by its id": 9,
+   "refused in both: ambiguous_hop": 1,
+   "refused in both: plan_does_not_cover_question": 1,
+   "right in both": 47
+  },
+  "en P569": {
+   "gained: an error body (the cache)": 4,
+   "gained: the item read by its id": 13,
+   "gained: the tail pin": 1,
+   "refused in both: ambiguous_hop": 3,
+   "refused in both: no_plan": 1,
+   "right in both": 38
+  },
+  "fr P19": {
+   "gained: an error body (the cache)": 1,
+   "gained: the relation placed": 54,
+   "refused in both: None": 1,
+   "refused in both: ambiguous_hop": 2,
+   "right in both": 2
+  },
+  "fr P569": {
+   "gained: the relation placed": 29,
+   "refused in both: ambiguous_hop": 2,
+   "refused in both: emit_error: unknown slot $N1": 1,
+   "refused in both: no_plan": 28
+  }
+ },
+ "lists": {
+  "the relation placed": [
+   {
+    "id": "s_epithet_01",
+    "text": "Quel était le lieu de naissance de Hendrick van Balen le Jeune ?",
+    "base_reason": "unknown_relation"
+   },
+   {
+    "id": "s_epithet_03",
+    "text": "Quelle était la date de naissance de Christoph Weigel l'Ancien ?",
+    "base_reason": "plan_does_not_cover_question"
+   },
+   {
+    "id": "s_epithet_05",
+    "text": "Quel était le lieu de naissance de Francesco Bassano le Jeune ?",
+    "base_reason": "unknown_relation"
+   },
+   {
+    "id": "s_epithet_09",
+    "text": "Quel était le lieu de naissance de Dario Varotari le Jeune ?",
+    "base_reason": "unknown_relation"
+   },
+   {
+    "id": "s_epithet_13",
+    "text": "Quel était le lieu de naissance de Jean-Baptiste Charpentier le Vieux ?",
+    "base_reason": "unknown_relation"
+   },
+   {
+    "id": "s_epithet_17",
+    "text": "Quel était le lieu de naissance de Daniel Mytens l'Ancien ?",
+    "base_reason": "plan_does_not_cover_question"
+   },
+   {
+    "id": "s_epithet_21",
+    "text": "Quel était le lieu de naissance de Carcinos le Jeune ?",
+    "base_reason": "plan_does_not_cover_question"
+   },
+   {
+    "id": "s_epithet_25",
+    "text": "Quel était le lieu de naissance de Charles Emil Lewenhaupt l'Ancien ?",
+    "base_reason": "unknown_relation"
+   },
+   {
+    "id": "s_epithet_27",
+    "text": "Quelle était la date de naissance de George Dance le Jeune ?",
+    "base_reason": "plan_does_not_cover_question"
+   },
+   {
+    "id": "s_epithet_29",
+    "text": "Quel était le lieu de naissance de Pieter Pietersz l'Ancien ?",
+    "base_reason": "unknown_relation"
+   },
+   {
+    "id": "s_epithet_31",
+    "text": "Quelle était la date de naissance de Ercole Graziani le Jeune ?",
+    "base_reason": "plan_does_not_cover_question"
+   },
+   {
+    "id": "s_epithet_33",
+    "text": "Quel était le lieu de naissance de Nicolas Kedroff l'Aîné ?",
+    "base_reason": "plan_does_not_cover_question"
+   },
+   {
+    "id": "s_epithet_35",
+    "text": "Quelle était la date de naissance de Malaclypse the Younger ?",
+    "base_reason": "plan_does_not_cover_question"
+   },
+   {
+    "id": "s_epithet_37",
+    "text": "Quel était le lieu de naissance de Paolo da Caylina le Jeune ?",
+    "base_reason": "unknown_relation"
+   },
+   {
+    "id": "s_epithet_39",
+    "text": "Quelle était la date de naissance de Friedrich Preller l'Ancien ?",
+    "base_reason": "plan_does_not_cover_question"
+   },
+   {
+    "id": "s_ordinal_01",
+    "text": "Quel était le lieu de naissance de Walter Jeremiah Sanders III ?",
+    "base_reason": "ambiguous_relation"
+   },
+   {
+    "id": "s_ordinal_03",
+    "text": "Quelle était la date de naissance de Marshall Field IV ?",
+    "base_reason": "plan_does_not_cover_question"
+   },
+   {
+    "id": "s_ordinal_05",
+    "text": "Quel était le lieu de naissance de Valencia II ?",
+    "base_reason": "unknown_relation"
+   },
+   {
+    "id": "s_ordinal_09",
+    "text": "Quel était le lieu de naissance de Bob Log III ?",
+    "base_reason": "unknown_relation"
+   },
+   {
+    "id": "s_ordinal_17",
+    "text": "Quel était le lieu de naissance de Pie VII ?",
+    "base_reason": "plan_does_not_cover_question"
+   },
+   {
+    "id": "s_ordinal_21",
+    "text": "Quel était le lieu de naissance de Nicholas Scull II ?",
+    "base_reason": "ambiguous_relation"
+   },
+   {
+    "id": "s_ordinal_25",
+    "text": "Quel était le lieu de naissance de Ismael Kiram II ?",
+    "base_reason": "unknown_relation"
+   },
+   {
+    "id": "s_ordinal_29",
+    "text": "Quel était le lieu de naissance de Urbain IV ?",
+    "base_reason": "plan_does_not_cover_question"
+   },
+   {
+    "id": "s_ordinal_33",
+    "text": "Quel était le lieu de naissance de Clément II ?",
+    "base_reason": "unknown_relation"
+   },
+   {
+    "id": "s_ordinal_37",
+    "text": "Quel était le lieu de naissance de Baselios Geevarghese II ?",
+    "base_reason": "unknown_relation"
+   },
+   {
+    "id": "s_ordinal_39",
+    "text": "Quelle était la date de naissance de Paku Alam VI ?",
+    "base_reason": "plan_does_not_cover_question"
+   },
+   {
+    "id": "s_particle_05",
+    "text": "Quel était le lieu de naissance de H.H. ter Balkt ?",
+    "base_reason": "ambiguous_relation"
+   },
+   {
+    "id": "s_particle_09",
+    "text": "Quel était le lieu de naissance de Leo van Aken ?",
+    "base_reason": "unknown_relation"
+   },
+   {
+    "id": "s_particle_13",
+    "text": "Quel était le lieu de naissance de Johannes von Welczeck ?",
+    "base_reason": "ambiguous_relation"
+   },
+   {
+    "id": "s_particle_17",
+    "text": "Quel était le lieu de naissance de Paula von Preradović ?",
+    "base_reason": "ambiguous_relation"
+   },
+   {
+    "id": "s_particle_19",
+    "text": "Quelle était la date de naissance de José de Hermosilla ?",
+    "base_reason": "plan_does_not_cover_question"
+   },
+   {
+    "id": "s_particle_21",
+    "text": "Quel était le lieu de naissance de André de Rivaudeau ?",
+    "base_reason": "unknown_relation"
+   },
+   {
+    "id": "s_particle_23",
+    "text": "Quelle était la date de naissance de Robert von Steiger ?",
+    "base_reason": "plan_does_not_cover_question"
+   },
+   {
+    "id": "s_particle_25",
+    "text": "Quel était le lieu de naissance de Charles de Chilly ?",
+    "base_reason": "unknown_relation"
+   },
+   {
+    "id": "s_particle_29",
+    "text": "Quel était le lieu de naissance de Robert de Ketton ?",
+    "base_reason": "unknown_relation"
+   },
+   {
+    "id": "s_particle_33",
+    "text": "Quel était le lieu de naissance de Moacyr de Góes ?",
+    "base_reason": "unknown_relation"
+   },
+   {
+    "id": "s_particle_35",
+    "text": "Quelle était la date de naissance de Lara van Ruijven ?",
+    "base_reason": "plan_does_not_cover_question"
+   },
+   {
+    "id": "s_particle_37",
+    "text": "Quel était le lieu de naissance de Peter de Blaquière ?",
+    "base_reason": "unknown_relation"
+   },
+   {
+    "id": "s_particle_39",
+    "text": "Quelle était la date de naissance de Arthur von Hübl ?",
+    "base_reason": "plan_does_not_cover_question"
+   },
+   {
+    "id": "s_title_03",
+    "text": "Quelle était la date de naissance de Sir Richard Neil Posnett ?",
+    "base_reason": "plan_does_not_cover_question"
+   },
+   {
+    "id": "s_title_05",
+    "text": "Quel était le lieu de naissance de Sultan ibn Ahmad ?",
+    "base_reason": "ambiguous_relation"
+   },
+   {
+    "id": "s_title_07",
+    "text": "Quelle était la date de naissance de Sir Louis Vangeke ?",
+    "base_reason": "plan_does_not_cover_question"
+   },
+   {
+    "id": "s_title_09",
+    "text": "Quel était le lieu de naissance de Princess Salha bint Asem ?",
+    "base_reason": "plan_does_not_cover_question"
+   },
+   {
+    "id": "s_title_11",
+    "text": "Quelle était la date de naissance de Sir Max Aitken, 2nd Baronet ?",
+    "base_reason": "plan_does_not_cover_question"
+   },
+   {
+    "id": "s_title_13",
+    "text": "Quel était le lieu de naissance de Saint Obice ?",
+    "base_reason": "plan_does_not_cover_question"
+   },
+   {
+    "id": "s_title_15",
+    "text": "Quelle était la date de naissance de Prince William de Denmark ?",
+    "base_reason": "plan_does_not_cover_question"
+   },
+   {
+    "id": "s_title_17",
+    "text": "Quel était le lieu de naissance de Sir Walter Dwyer ?",
+    "base_reason": "ambiguous_relation"
+   },
+   {
+    "id": "s_title_19",
+    "text": "Quelle était la date de naissance de Sir Peter Bristow ?",
+    "base_reason": "plan_does_not_cover_question"
+   },
+   {
+    "id": "s_title_21",
+    "text": "Quel était le lieu de naissance de Prince Morikuni ?",
+    "base_reason": "unknown_relation"
+   },
+   {
+    "id": "s_title_25",
+    "text": "Quel était le lieu de naissance de Sir Nugent Everard ?",
+    "base_reason": "ambiguous_relation"
+   },
+   {
+    "id": "s_title_29",
+    "text": "Quel était le lieu de naissance de Prince Joseph Clemens of Bavaria ?",
+    "base_reason": "ambiguous_relation"
+   },
+   {
+    "id": "s_title_33",
+    "text": "Quel était le lieu de naissance de Saint Beuvon ?",
+    "base_reason": "plan_does_not_cover_question"
+   },
+   {
+    "id": "s_title_35",
+    "text": "Quelle était la date de naissance de Sir Hereward Wake, 14th Baronet ?",
+    "base_reason": "plan_does_not_cover_question"
+   },
+   {
+    "id": "s_title_37",
+    "text": "Quel était le lieu de naissance de Saint Urfol ?",
+    "base_reason": "plan_does_not_cover_question"
+   },
+   {
+    "id": "s_short_surname_01",
+    "text": "Quel était le lieu de naissance de Lothar Penz ?",
+    "base_reason": "ambiguous_relation"
+   },
+   {
+    "id": "s_short_surname_03",
+    "text": "Quelle était la date de naissance de Cem Ince ?",
+    "base_reason": "plan_does_not_cover_question"
+   },
+   {
+    "id": "s_short_surname_05",
+    "text": "Quel était le lieu de naissance de Deborah York ?",
+    "base_reason": "unknown_relation"
+   },
+   {
+    "id": "s_short_surname_09",
+    "text": "Quel était le lieu de naissance de Maba Jobe ?",
+    "base_reason": "ambiguous_relation"
+   },
+   {
+    "id": "s_short_surname_11",
+    "text": "Quelle était la date de naissance de Karel Gut ?",
+    "base_reason": "plan_does_not_cover_question"
+   },
+   {
+    "id": "s_short_surname_17",
+    "text": "Quel était le lieu de naissance de Jethro New ?",
+    "base_reason": "plan_does_not_cover_question"
+   },
+   {
+    "id": "s_short_surname_19",
+    "text": "Quelle était la date de naissance de Cyba Audi ?",
+    "base_reason": "plan_does_not_cover_question"
+   },
+   {
+    "id": "s_short_surname_21",
+    "text": "Quel était le lieu de naissance de Dat Phan ?",
+    "base_reason": "plan_does_not_cover_question"
+   },
+   {
+    "id": "s_short_surname_23",
+    "text": "Quelle était la date de naissance de Shayne Edge ?",
+    "base_reason": "plan_does_not_cover_question"
+   },
+   {
+    "id": "s_short_surname_25",
+    "text": "Quel était le lieu de naissance de Al Njie ?",
+    "base_reason": "unknown_relation"
+   },
+   {
+    "id": "s_short_surname_27",
+    "text": "Quelle était la date de naissance de Matt Goss ?",
+    "base_reason": "plan_does_not_cover_question"
+   },
+   {
+    "id": "s_short_surname_31",
+    "text": "Quelle était la date de naissance de Silouane Oner ?",
+    "base_reason": "plan_does_not_cover_question"
+   },
+   {
+    "id": "s_short_surname_33",
+    "text": "Quel était le lieu de naissance de Brendan Wise ?",
+    "base_reason": "ambiguous_relation"
+   },
+   {
+    "id": "s_short_surname_35",
+    "text": "Quelle était la date de naissance de Roland Buti ?",
+    "base_reason": "plan_does_not_cover_question"
+   },
+   {
+    "id": "s_short_surname_37",
+    "text": "Quel était le lieu de naissance de Catherine Coll ?",
+    "base_reason": "unknown_relation"
+   },
+   {
+    "id": "s_control_01",
+    "text": "Quel était le lieu de naissance de Andrew Krepinevich ?",
+    "base_reason": "ambiguous_relation"
+   },
+   {
+    "id": "s_control_05",
+    "text": "Quel était le lieu de naissance de Tsepo Lekhoana ?",
+    "base_reason": "plan_does_not_cover_question"
+   },
+   {
+    "id": "s_control_07",
+    "text": "Quelle était la date de naissance de Yinka Ayenuwa ?",
+    "base_reason": "plan_does_not_cover_question"
+   },
+   {
+    "id": "s_control_09",
+    "text": "Quel était le lieu de naissance de Emily Waheneka ?",
+    "base_reason": "ambiguous_relation"
+   },
+   {
+    "id": "s_control_11",
+    "text": "Quelle était la date de naissance de Kocho Angjushev ?",
+    "base_reason": "plan_does_not_cover_question"
+   },
+   {
+    "id": "s_control_13",
+    "text": "Quel était le lieu de naissance de Martin Filchock ?",
+    "base_reason": "ambiguous_relation"
+   },
+   {
+    "id": "s_control_17",
+    "text": "Quel était le lieu de naissance de Tella Kpomahou ?",
+    "base_reason": "ambiguous_relation"
+   },
+   {
+    "id": "s_control_19",
+    "text": "Quelle était la date de naissance de Kora Knühmann ?",
+    "base_reason": "plan_does_not_cover_question"
+   },
+   {
+    "id": "s_control_21",
+    "text": "Quel était le lieu de naissance de Weng Tojirakarn ?",
+    "base_reason": "ambiguous_relation"
+   },
+   {
+    "id": "s_control_23",
+    "text": "Quelle était la date de naissance de Tshepang Makhethe ?",
+    "base_reason": "plan_does_not_cover_question"
+   },
+   {
+    "id": "s_control_25",
+    "text": "Quel était le lieu de naissance de Mahesh Elkunchwar ?",
+    "base_reason": "ambiguous_relation"
+   },
+   {
+    "id": "s_control_29",
+    "text": "Quel était le lieu de naissance de Aleksandra Vrebalov ?",
+    "base_reason": "unknown_relation"
+   },
+   {
+    "id": "s_control_31",
+    "text": "Quelle était la date de naissance de Asim Duttaroy ?",
+    "base_reason": "plan_does_not_cover_question"
+   },
+   {
+    "id": "s_control_33",
+    "text": "Quel était le lieu de naissance de Kasym Tynystanov ?",
+    "base_reason": "unknown_relation"
+   }
+  ],
+  "an error body (the cache)": [
+   {
+    "id": "s_epithet_14",
+    "text": "What was the date of birth of Helmuth von Moltke the Younger?",
+    "base_reason": "retrieval_exhausted"
+   },
+   {
+    "id": "s_epithet_30",
+    "text": "What was the date of birth of Friedrich Preller the Younger?",
+    "base_reason": "retrieval_exhausted"
+   },
+   {
+    "id": "s_title_01",
+    "text": "Quel était le lieu de naissance de Reine Noguk ?",
+    "base_reason": "unknown_relation"
+   },
+   {
+    "id": "s_short_surname_06",
+    "text": "What was the date of birth of Henry Azra?",
+    "base_reason": "retrieval_exhausted"
+   },
+   {
+    "id": "s_control_00",
+    "text": "What was the place of birth of Weerasak Kowsurat?",
+    "base_reason": "retrieval_exhausted"
+   },
+   {
+    "id": "s_control_08",
+    "text": "What was the place of birth of Cadwgan Ffôl?",
+    "base_reason": "retrieval_exhausted"
+   },
+   {
+    "id": "s_control_38",
+    "text": "What was the date of birth of Vjekoslav Servatzy?",
+    "base_reason": "retrieval_exhausted"
+   }
+  ],
+  "the item read by its id": [
+   {
+    "id": "s_ordinal_12",
+    "text": "What was the place of birth of Rodolfo T. Albano III?",
+    "base_reason": "retrieval_exhausted"
+   },
+   {
+    "id": "s_ordinal_20",
+    "text": "What was the place of birth of K'inich Ahkal Mo' Naab' III?",
+    "base_reason": "retrieval_exhausted"
+   },
+   {
+    "id": "s_ordinal_22",
+    "text": "What was the date of birth of Ulysses S. Grant III?",
+    "base_reason": "retrieval_exhausted"
+   },
+   {
+    "id": "s_ordinal_26",
+    "text": "What was the date of birth of William P. Foley II?",
+    "base_reason": "retrieval_exhausted"
+   },
+   {
+    "id": "s_ordinal_36",
+    "text": "What was the place of birth of John G. Heyburn II?",
+    "base_reason": "retrieval_exhausted"
+   },
+   {
+    "id": "s_ordinal_38",
+    "text": "What was the date of birth of Walter T. Cox III?",
+    "base_reason": "retrieval_exhausted"
+   },
+   {
+    "id": "s_title_04",
+    "text": "What was the place of birth of Prince William Henry, Duke of Gloucester and Edinburgh?",
+    "base_reason": "retrieval_exhausted"
+   },
+   {
+    "id": "s_title_10",
+    "text": "What was the date of birth of Sir Alfred Allen Booth, 1st Baronet?",
+    "base_reason": "retrieval_exhausted"
+   },
+   {
+    "id": "s_title_12",
+    "text": "What was the place of birth of Sir John Rose, 1st Baronet?",
+    "base_reason": "retrieval_exhausted"
+   },
+   {
+    "id": "s_title_14",
+    "text": "What was the date of birth of Sir Neville Pearson, 2nd Baronet?",
+    "base_reason": "retrieval_exhausted"
+   },
+   {
+    "id": "s_title_16",
+    "text": "What was the place of birth of Prince Robert Hugo, Hereditary Duke of Parma?",
+    "base_reason": "retrieval_exhausted"
+   },
+   {
+    "id": "s_title_18",
+    "text": "What was the date of birth of Sir Thomas Gage, 7th Baronet?",
+    "base_reason": "retrieval_exhausted"
+   },
+   {
+    "id": "s_title_20",
+    "text": "What was the place of birth of Sir Henry Wrey, 10th Baronet?",
+    "base_reason": "retrieval_exhausted"
+   },
+   {
+    "id": "s_title_22",
+    "text": "What was the date of birth of Sir Thomas Grosvenor, 3rd Baronet?",
+    "base_reason": "retrieval_exhausted"
+   },
+   {
+    "id": "s_title_26",
+    "text": "What was the date of birth of Sir Charles Solomon Henry, 1st Baronet?",
+    "base_reason": "retrieval_exhausted"
+   },
+   {
+    "id": "s_title_28",
+    "text": "What was the place of birth of Princess Maria Carolina, Duchess of Berry?",
+    "base_reason": "retrieval_exhausted"
+   },
+   {
+    "id": "s_title_30",
+    "text": "What was the date of birth of Sir Henry Beaumont, 2nd Baronet?",
+    "base_reason": "retrieval_exhausted"
+   },
+   {
+    "id": "s_title_34",
+    "text": "What was the date of birth of Prince Elias, Hereditary Duke of Parma?",
+    "base_reason": "retrieval_exhausted"
+   },
+   {
+    "id": "s_title_36",
+    "text": "What was the place of birth of Sir William Napier, 3rd Baronet?",
+    "base_reason": "retrieval_exhausted"
+   },
+   {
+    "id": "s_title_38",
+    "text": "What was the date of birth of Sir Charles Clifford, 4th Baronet?",
+    "base_reason": "retrieval_exhausted"
+   },
+   {
+    "id": "s_short_surname_10",
+    "text": "What was the date of birth of Hasnain Shah?",
+    "base_reason": "retrieval_exhausted"
+   },
+   {
+    "id": "s_short_surname_34",
+    "text": "What was the date of birth of Paul Lewi?",
+    "base_reason": "retrieval_exhausted"
+   }
+  ],
+  "the tail pin": [
+   {
+    "id": "s_short_surname_02",
+    "text": "What was the date of birth of Jon Kolb?",
+    "base_reason": "retrieval_exhausted"
+   }
+  ]
+ },
+ "bodies": 142,
+ "base": "subject_0153_2026-12-24.jsonl",
+ "new": "dev0154_s0153_new_2026-12-24.jsonl"
+}

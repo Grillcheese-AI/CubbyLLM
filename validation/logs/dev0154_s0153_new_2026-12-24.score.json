@@ -1,0 +1,98 @@
+{
+ "read": "dev0154_s0153_new_2026-12-24.jsonl",
+ "rows": {
+  "all": {
+   "answer:changed_fact": 1,
+   "answer:refused": 39,
+   "answer:right": 200,
+   "certified_wrong": 0,
+   "item:no_seed": 30,
+   "item:right": 210,
+   "n": 240,
+   "placement:hops": 1,
+   "placement:placed": 209,
+   "relation_placed_right": 209,
+   "relation_seed": 0,
+   "seat_wrote_a_plan": 210,
+   "walked_differs": 0,
+   "walked_is_placed": 210
+  },
+  "en date of birth": {
+   "answer:refused": 4,
+   "answer:right": 56,
+   "certified_wrong": 0,
+   "item:no_seed": 1,
+   "item:right": 59,
+   "n": 60,
+   "placement:placed": 59,
+   "relation_placed_right": 59,
+   "relation_seed": 0,
+   "seat_wrote_a_plan": 59,
+   "walked_differs": 0,
+   "walked_is_placed": 59
+  },
+  "en place of birth": {
+   "answer:refused": 2,
+   "answer:right": 58,
+   "certified_wrong": 0,
+   "item:right": 60,
+   "n": 60,
+   "placement:hops": 1,
+   "placement:placed": 59,
+   "relation_placed_right": 59,
+   "relation_seed": 0,
+   "seat_wrote_a_plan": 60,
+   "walked_differs": 0,
+   "walked_is_placed": 60
+  },
+  "fr date of birth": {
+   "answer:refused": 31,
+   "answer:right": 29,
+   "certified_wrong": 0,
+   "item:no_seed": 29,
+   "item:right": 31,
+   "n": 60,
+   "placement:placed": 31,
+   "relation_placed_right": 31,
+   "relation_seed": 0,
+   "seat_wrote_a_plan": 31,
+   "walked_differs": 0,
+   "walked_is_placed": 31
+  },
+  "fr place of birth": {
+   "answer:changed_fact": 1,
+   "answer:refused": 2,
+   "answer:right": 57,
+   "certified_wrong": 0,
+   "item:right": 60,
+   "n": 60,
+   "placement:placed": 60,
+   "relation_placed_right": 60,
+   "relation_seed": 0,
+   "seat_wrote_a_plan": 60,
+   "walked_differs": 0,
+   "walked_is_placed": 60
+  }
+ },
+ "refused_by_reason": {
+  "en date of birth | ambiguous_hop": 3,
+  "en date of birth | no_plan": 1,
+  "en place of birth | ambiguous_hop": 1,
+  "en place of birth | plan_does_not_cover_question": 1,
+  "fr date of birth | ambiguous_hop": 2,
+  "fr date of birth | emit_error: unknown slot $N1": 1,
+  "fr date of birth | no_plan": 28,
+  "fr place of birth | ambiguous_hop": 2
+ },
+ "placement_ms": {
+  "n": 210,
+  "median": 8.95,
+  "worst": 531.0
+ },
+ "against": {
+  "read": "subject_0153_2026-12-24.jsonl",
+  "right_there_not_here": [],
+  "wrong_here_not_there": []
+ },
+ "set_sha256": "ac19f3220a5f44c87ed8046138e59f3645bb7bda53182bd8640652a9d2c717dc"
+}

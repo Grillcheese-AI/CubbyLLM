@@ -135,11 +135,20 @@ differs from the Build or the Acceptance above, the ruling holds.
 
 ## Report
 <!-- Claude Code fills this in, then sets status: review -->
-- **Commits:**
-- **Files:**
-- **Tests:**
-- **Measured:** <against each acceptance line>
-- **Not verified here:**
+- **Commits:** `1acc0a11` (the build), `95ff9f80` (the bench stops on master's PAUSE-CARD from a worktree),
+  `016cf239` (the pin holds the property's wordings), and the development reads' commit. The acceptance read follows
+  the freeze.
+- **Files:** `cubbyllm/reasoning/place_relation.py` (new); `plan_verify.py` (`PLACED`, `placed_tail`; `split_tail`
+  and `covers` read it); `ask.py` (the hook); `sleep.py` (`relation_conflict` routed); `cubby_serve/board/store_client.py`
+  (`relation_store`); `cubby_serve/build.py`; `validation/bench_relation_0154.py`, `relation_0154_score.py`,
+  `relation_0154_split.py`, `builders/relation_set_0154.py`; `bench_loop_wrongs_0150.py` (`placed_relation` kept;
+  API errors counted; `main_root`).
+- **Tests:** `tests/reasoning/test_place_relation.py` (15), `test_place_relation_loop.py` (6, through the ask loop:
+  on, off, the conflict, and the loop's sibling retry), `tests/validation/test_bench_pause_0150.py` (3).
+  `tests/reasoning`, `tests/serve`, `tests/validation` and the guards: 1575 passed, 26 skipped, 3 failed (master's
+  `test_exp_0084_r17.py`, which imports `seat_retry` after `dcf69fa1`; Code A's).
+- **Measured:** the development reads below; the acceptance lines after the freeze.
+- **Not verified here:** the acceptance set (built after the freeze, with Cowork's salt).
 - **The causes (item 1, 2026-12-24, before anything is built).** They are read from 0153's acceptance rows
   ([`subject_0153_2026-12-24.jsonl`](../../validation/logs/subject_0153_2026-12-24.jsonl) and its history file,
   untracked in the read's worktree), the shared Wikidata cache, and the code at `c52b60b`. Every count of Cowork's
@@ -279,7 +288,49 @@ differs from the Build or the Acceptance above, the ruling holds.
       - The residual check itself (`_residual_ok`) stops on digits and on the store's relation words, which are
         English. With those words, "chef" and "pays" would not stop, so (b) reads the table's words in their
         place.
+- **The development reads (2026-12-24, spent sets only; the served preset, live Wikidata, a clean worktree at
+  `016cf239`; 14:41 to 14:58).** Logs: `validation/logs/dev0154_s0153_new_2026-12-24.{jsonl,meta.json,score.json}`,
+  `dev0154_b0150_{base,new}_2026-12-24.*`, `dev0154_split_s0153_2026-12-24.json`.
+  - **A first read was stopped at 122 of 240, on a bug of mine** (`dev0154_s0153_new_stopped_1acc0a1_2026-12-24.jsonl`,
+    at `95ff9f80`, the build's code). Every French question was placed right and refused
+    `plan_does_not_cover_question`, unfetched. The first walk on the store found nothing. The loop then retried the
+    property's other held wording ("birthplace") before fetching, and that tail was not the pinned one. Fixed in
+    `016cf239`: the pin holds the property's wordings (those that name it by ruling 2). The loop test with a world
+    holding both wordings reproduces the read's refusal on the old pin.
+  - **(1) 0153's set, both flags, against 0153's acceptance read (13:01, at `26383ae`, `CB_PLACE_SUBJECT` alone):**
+
+    | | before | now |
+    |---|---|---|
+    | answered right, English (of 120) | 85 | 114 (place 58, date 56) |
+    | answered right, French (of 120) | 2 | 86 (place 57, date 29; the ceiling is 91) |
+    | certified wrong | 0 | 0 |
+    | a relation's words seeded | 0 | 0 |
+    | the walked entity is the placed subject | 209 of 210 | 210 of 210 |
+    | the relation placed on the asked property, where the seat wrote a plan | -- | 209 of 210 (the other: a two-hop plan, left alone) |
+    | right there, refused here / wrong here, not there | -- | 0 / 0 |
+
+    - 1 changed fact, counted apart (0150's rule): David Efianayi, Orlando in the store, Manchester in live Wikidata,
+      the same item.
+    - Refused now: English `ambiguous_hop` 4, `plan_does_not_cover_question` 1, `no_plan` 1; French `no_plan` 28,
+      `ambiguous_hop` 4, `emit_error` 1. A placement's added time: median 9 ms, worst 531 ms (210 placements).
+    - **The gain, 113, by cause** (`relation_0154_split.py`; the first cause that holds): the relation placed 83
+      (French); the item read by its id 22 (English `retrieval_exhausted`); an error body in the base read 7 (the
+      cache, `e65f7b7`; it is in `016cf239`, not in `26383ae`; the same 7 as cause c); the tail pin 1 (Jon Kolb).
+  - **(2) and (3) 0150's B classes (150), base and both flags** (`$CUBBY_DATASETS/benches/relation_0154/dev_0150_b.jsonl`:
+    the B rows of 0150's registered set, in its order, sha256 `c9650914…57f4`): the same answer, reason and verification on 150 of
+    150. 0 lost, 0 new wrong. All 150 take the everyday table's restatement, which the hook skips by design: the
+    host planned them, not the seat. The 14 ended values said in the present are B's known wrong, in both arms; 0150's
+    served read had the same 5 + 9.
+  - **Code A's full suite ran 14:41 to 14:51 with the card initialized (Cowork, 14:55):** no slow chunk in (1). The
+    turns' median was 3.2 s in the first 120 and 4.0 s after. 0 failed calls, 0 API errors, 0 memory stops.
+  - **Rule c, counted before the freeze** (`validation/logs/probe_relation_0154_v3_2026-12-24.txt`): on the three
+    spent sets and the death wordings it stops 0 right placements and 30 wrong (French "chef du gouvernement" ->
+    P5054; rule b stops the same 30). On the extra wordings it stops "the former capital of" and "l'ancienne
+    capitale de" (required) and "pays de naissance" (P569 by its alias).
 - **Found on the way:**
+  - **The bench never saw master's PAUSE-CARD from a worktree** (`95ff9f80`). It looked in the checkout and under
+    `CUBBY_DATA`, which is master's `standin/data/out`, not its root. None of today's reads was paused. Fixed: the
+    main checkout's root is read from the worktree's `.git` file.
   - **The cached error bodies, by the day they were written** (file times in the shared Wikidata cache; Code A fixes
     and moves them):
 

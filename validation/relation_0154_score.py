@@ -34,9 +34,9 @@ __wiring__ = "STANDALONE"
 REL = {"P19": "place of birth", "P569": "date of birth", "P20": "place of death", "P570": "date of death"}
 
 
-def walked(read: str) -> dict:
-    """question -> the entities its first walk in this read used (the history file beside the read)."""
-    h = pathlib.Path(read).with_suffix(".history.jsonl")
+def walked(read: str, history: str | None = None) -> dict:
+    """question -> the entities its first walk in this read used (the history file beside the read, or `history`)."""
+    h = pathlib.Path(history) if history else pathlib.Path(read).with_suffix(".history.jsonl")
     out: dict = {}
     if h.exists():
         for line in open(h, encoding="utf-8"):
