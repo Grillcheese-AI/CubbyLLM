@@ -1,5 +1,5 @@
 # 0147 — Claim checks on claims as people word them: the item recorded, the name resolved, coverage measured
-status: open (Cowork, 2026-12-23, within 0017's direction as Nick approved it); taker: Code A, after the planning bench's rows (0144)
+status: in progress (Code A, 2026-12-23; within 0017's direction as Nick approved it); taker: Code A, after the planning bench's rows (0144)
 written: 2026-12-23 by Cowork · follows: 0017 (claim checks) · hypothesis: the ask loop, H-E15 (entity resolution), H-F2 (temporal worlds)
 
 ## Why
@@ -73,4 +73,35 @@ Mechanisms only. No wording frame is added for a claim seen in a set (0139 and 0
 - A trained reader for claims (the 1B trunk, 0144).
 
 ## Report
-(empty)
+Progress so far (Code A, 2026-12-23). Item 4 waits on Nick (Cowork 22:03), and the order isn't in review yet.
+- **The baseline: 0017's store bench, read once on the served preset before any change** (a clean worktree at
+  `1d50aff`, in the stack's own Python, with the store mounted). It booted `cubby`, which hashes `26af9d60…`
+  (`base450m_entity_0109` with `cubby450m_s0_entity` in both seats).
+  - It passes every line of 0017: **0 wrong of 600**, invariance 1.0, the near line 1.0, 228 right.
+  - Its verdict counts are **the same, row for row, as 0017's run 5** on `base450m_cont`. So the store bench's
+    numbers don't depend on the seat: the loop's facts and the store decide them.
+  - Coverage by claim: 10 of 50 true claims confirmed, 32 of 100 false and near corrected, 34 of 50 unknown
+    refused. 6 true turns were lost to the loop's tier (item 6).
+  - Log: [`claims_0147_baseline_store_2026-12-23.score.json`](../../validation/logs/claims_0147_baseline_store_2026-12-23.score.json),
+    with the turns and the boot's record beside it.
+- **A void first run, kept:** [`claims_0147_baseline_void_store_2026-12-23.score.json`](../../validation/logs/claims_0147_baseline_void_store_2026-12-23.score.json).
+  It ran in CubbyLLM's own environment, not the stack's Python, and 276 of 600 turns failed with `emit_error: No
+  module named 'grilly.infer'`. It measured the Python, not the loop (Cowork, 22:03). The reader now stops a bench
+  run in another Python (0151's Report).
+- **Built** (commits `883a483` and after; claim tests 141 passed, 29 skipped):
+  - item 1, `CB_FACT_ITEMS`: the loop's record carries each hop's subject item, relation, value item and world,
+    and the last hop's every value as items;
+  - item 2: with the record, X is the loop's value only when their items meet, never by spelling
+    (`value_unresolved`);
+  - item 3: the loop's subject must be an item the claim's subject can name, for "yes" and "no" alike
+    (`other_subject_recorded`);
+  - the namesake check (Cowork 22:03): no "no" when another item the name labels or aliases holds X under R (up to
+    60; beyond, no "no");
+  - the tiers (Cowork 21:56, for Code C's 0152 "ended"): a present claim is a "yes" only in tier None, `as_of` or
+    `attributed`;
+  - items 5 and 6, measured, not fitted: the bench scores coverage by claim, all, EN and FR, and the true turns
+    lost to the tier.
+- **Not built:** item 4 (a prominence measure), on Nick's decision. It would set aside 0043's "nothing is ranked",
+  which Nick approved. My probe and proposal are in
+  [`prominence_probe_0147_2026-12-23.json`](../../validation/logs/prominence_probe_0147_2026-12-23.json).
+
