@@ -22,6 +22,18 @@ Placed here, with no list of epithets, titles or particles:
    offered. When nothing is, the index's spans are, minus relation wordings and frame words, as before.
 5. A placed span that names several items is resolved downstream, as now: the namesake ask-back (0147's ground).
 
+Order 0156 (the same flag; Cowork's rulings on its counts), because 0154's read cut three names the store holds
+whole: "Bradford How" lost "How" to the frame-word trim, "A. J. Cole III" lost "A" and became "J. Cole", another
+person, and "A. Lee Bentley, III" lost "A" and "III":
+6. **A name is tried whole first.** Before the runs are trimmed, the question's spans of 2 to 8 words that start and
+   end on a capitalised word -- or end the question, whatever their case (a question typed without capitals) -- are
+   looked up, longest first. Only a space, ". " or ", " is read through between two words, and a span holding the
+   question's relation never counts. The first that is a store label is placed whole; the rest runs as above.
+7. **A name word left beside a placed span stops the placement.** A capitalised word or a one-letter initial
+   directly beside it (a space between, or an initial's ". "), other than a frame word that starts the question,
+   means the name is longer than what was placed: nothing is placed, and the index is not offered either. When the
+   asked person isn't in the store, trying the whole name can't help ("Q. Bradford How"); this does.
+
 `labels(text) -> bool`: the store's exact label-or-alias lookup, handed in by the server (`cubby_serve.build`: a
 pipe to `wdstore serve` of its own). `cubbyllm` opens nothing. Without it (no store on disk), the runs are still
 kept whole, and a lowercase name stays unplaced. `LAST` holds the last placement's cost for the bench.
@@ -97,6 +109,49 @@ def first_relation(toks: list) -> set:
     return out
 
 
+GAP = re.compile(r"[.,]?\s+|\.")                            # read through between two words of a name (rule 6)
+
+
+def _cap(tok: str) -> bool:
+    """A capitalised word: its first letter, or the first after an elided article ("l'Ancien", "d'Aigrefeuille")."""
+    return tok[:1].isupper() or (len(tok) > 2 and tok[1] == "'" and tok[2:3].isupper())
+
+
+def _whole(question: str, toks: list, masked: set, label) -> tuple | None:
+    """Rule 6: the longest span that is a store label, tried before any word of it is read as a frame word.
+    `masked`: the question's own relation (its positions)."""
+    n, cands = len(toks), []
+    for i in range(n):
+        for j in range(i + 1, min(n, i + MAX_WORDS)):
+            if j in masked or i in masked or not GAP.fullmatch(question[toks[j - 1][2]:toks[j][1]]):
+                break
+            if (_cap(toks[i][0]) and _cap(toks[j][0])) or j == n - 1:
+                cands.append((j - i, i, j))
+    for _n, i, j in sorted(cands, key=lambda c: (-c[0], c[1])):
+        text = question[toks[i][1]:toks[j][2]]
+        if not is_relation(text) and label(text):
+            return (text, toks[i][1], toks[j][2])
+    return None
+
+
+def _beside(question: str, toks: list, span: tuple) -> str | None:
+    """Rule 7: the name word directly beside a placed span, if there is one."""
+    _text, s, e = span
+    a = next((k for k, t in enumerate(toks) if t[1] <= s < t[2]), None)
+    b = next((k for k, t in enumerate(toks) if t[1] < e <= t[2]), None)
+    if a is None or b is None:
+        return None
+    frame = _frame()
+    if a > 0 and s == toks[a][1]:                           # (a span that starts inside a word, after "d'", has none)
+        w, gap = toks[a - 1][0], question[toks[a - 1][2]:s]
+        if gap.isspace() or (len(w) == 1 and GAP.fullmatch(gap) and gap.startswith(".")):
+            if _cap(w) and not (a - 1 == 0 and w.lower() in frame):
+                return w
+    if b + 1 < len(toks) and question[e:toks[b + 1][1]].isspace() and _cap(toks[b + 1][0]):
+        return toks[b + 1][0]
+    return None
+
+
 def _widen(question: str, toks: list, masked: set, run: tuple, label) -> tuple:
     """A run widened over the words around it when the store holds the longer span: a French label may start or
     go on lowercase ("république de Venise", "Guinée équatoriale"), an English one end on one ("Han dynasty"), and
@@ -134,6 +189,13 @@ def place(question: str, index_spans: list, labels=None) -> list:
     how = "runs" if runs else "scan" if labels is not None else "none"
     toks = _toks(question)
     masked = relation_mask(toks)
+    # rule 6, barred only by the question's own relation: the mask also reads a name's last word as one ("I" of
+    # "Charles I", "Jeune" of "le Jeune"), which would leave the father ("Ercole Procaccini") as the longest label
+    whole = _whole(question, toks, first_relation(toks), label) if labels is not None else None
+    if whole is not None:
+        placed.append(whole)
+        runs = [r for r in runs if not (r[1] < whole[2] and whole[1] < r[2])]
+        how = "whole"
     if runs:
         own = first_relation(toks)
         i = 0
@@ -146,7 +208,7 @@ def place(question: str, index_spans: list, labels=None) -> list:
             else:
                 placed.append(_widen(question, toks, own, runs[i], label)); i += 1
         placed = [p for p in placed if not is_relation(p[0])]          # a run that is the relation alone ("Capital")
-    elif labels is not None:
+    elif labels is not None and whole is None:
         frame = _frame()
         cands = [(j - i, i, j) for i in range(len(toks)) for j in range(i + 1, min(len(toks), i + MAX_WORDS) + 1)
                  if toks[i][0].lower() not in frame and toks[j - 1][0].lower() not in frame
@@ -165,13 +227,16 @@ def place(question: str, index_spans: list, labels=None) -> list:
             if tail and all(toks.index(t) in masked for t in tail[1:]) and toks.index(tail[-1]) in masked \
                     and label(question[s:tail[-1][2]]):
                 placed[k] = (question[s:tail[-1][2]], s, tail[-1][2])
-    if not placed:
+    stop = next(((p[0], w) for p in placed for w in [_beside(question, toks, p)] if w), None)   # rule 7
+    if stop is not None:
+        how, placed = f"{how}+stopped", []
+    elif not placed:
         how += "+index"
         frame = _frame()
         placed = [x for x in index_spans if not is_relation(x[0]) and not all(w.lower() in frame for w in x[0].split())]
     LAST.clear()
     LAST.update(calls=calls[0], ms=round(1000 * (time.perf_counter() - t0), 1), capped=calls[0] >= CAP,
-                placed=[p[0] for p in placed], how=how)
+                placed=[p[0] for p in placed], how=how, **({"stopped": list(stop)} if stop else {}))
     TOTAL["placements"] += 1
     TOTAL["calls"] += calls[0]
     TOTAL["ms"] += LAST["ms"]

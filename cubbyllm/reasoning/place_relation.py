@@ -18,6 +18,10 @@ rulings on the proposal (the order's "Rulings" block):
    never places date of birth. And the word right before the run is an article, a question word or the copula (that
    frame set less 0153's joints), or the run starts the question: "chef DU gouvernement", "the FORMER capital".
 4. **The seat and the placement name different properties: refused** (``relation_conflict``), never overridden.
+   Order 0156 made it narrower: the seat's wording names a property, for a conflict, only when it is a property's
+   label, or one's alias that the question itself holds. An alias the question lacks names nothing (0154's French
+   "lieu de décès", where the seat wrote "mort", P8032's alias), and the placed property is used. A label against a
+   label stays a refusal: the tripwire for a wrong placement ("nom de naissance", P1477's label, against P19).
 5. **Several, none, another form: the placement abstains** and the seat's plan runs as today.
 
 Placed, the plan's hop-0 relation is the property's English label (the store's key); the tail "<label> of <seed>" is
@@ -104,6 +108,16 @@ def named(wording: str, t: dict) -> set:
     return t["by_label"].get(key, set()) | t["by_alias"].get(key, set())
 
 
+def seat_names(wording: str, question: str, t: dict) -> set:
+    """The properties the seat's wording names for a conflict (rule 4 as order 0156 narrowed it): its labels; else,
+    when the question holds the wording, its aliases; else none."""
+    key = normalize(wording)
+    lab = t["by_label"].get(key, set())
+    if lab:
+        return set(lab)
+    return set(t["by_alias"].get(key, set())) if f" {key} " in f" {normalize(question)} " else set()
+
+
 def place(question: str, seed: str, store=None, table: dict | None = None) -> dict:
     """{"case": placed / form / none / several / stopped / no_item / not_carried, ...} for one question and its placed
     subject. Placed: {"pid", "label" (English, normalized), "run", "qid"}. Nothing here asks the network."""
@@ -144,8 +158,8 @@ def apply(loop, question: str, rels: list, seed: str, rec: dict) -> list | None:
     _ITEM.pin = None
     got = place(question, seed) if len(rels) == 1 and rels[0] else {"case": "hops" if rels else "no_plan"}
     if got["case"] == "placed":
-        seat = named(rels[0], load())
-        if len(seat) == 1 and got["pid"] not in seat:
+        seat = seat_names(rels[0], question, load())
+        if seat and got["pid"] not in seat:
             got["case"], got["seat_named"] = "conflict", sorted(seat)
         else:
             got["seat_wording"] = rels[0]

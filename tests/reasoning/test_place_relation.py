@@ -111,6 +111,28 @@ def test_the_seat_and_the_placement_disagree_refuses(placed):
     assert rec["reason"] == "relation_conflict" and rec["placed_relation"]["case"] == "conflict"
 
 
+def test_an_alias_the_question_lacks_names_nothing_and_the_placed_property_is_used(placed):
+    """Order 0156, rule 4 narrowed: "birth date" is only P569's alias, and the French question doesn't hold it (0154's
+    "mort" for "lieu de décès"): no conflict, P19 is walked."""
+    rec = {}
+    assert PR.apply(placed, "Quel était le lieu de naissance de Jon Kolb ?", ["birth date"], "jon kolb", rec) == ["place of birth"]
+    assert rec["placed_relation"]["case"] == "placed"
+
+
+def test_an_alias_the_question_holds_still_conflicts(placed):
+    """Cowork's ruling 2 on 0156's counts: an alias-only wording that is in the question still makes a conflict."""
+    rec = {}
+    assert PR.apply(placed, "Quel était le lieu de naissance de Jon Kolb ?", ["naissance"], "jon kolb", rec) is None
+    assert rec["reason"] == "relation_conflict" and rec["placed_relation"]["seat_named"] == ["P569"]
+
+
+def test_a_label_against_a_label_still_refuses(placed):
+    """0150's Darvin Ham: the seat's wording is another property's label ("date de naissance", P569) against P19."""
+    rec = {}
+    assert PR.apply(placed, "Quel était le lieu de naissance de Jon Kolb ?", ["date de naissance"], "jon kolb", rec) is None
+    assert rec["placed_relation"]["case"] == "conflict" and rec["placed_relation"]["seat_named"] == ["P569"]
+
+
 def test_the_seats_wording_is_replaced_and_the_tail_pinned(placed):
     rec = {}
     for seat in (["lieu de naissance de"], ["birth"], ["place of birth"]):
