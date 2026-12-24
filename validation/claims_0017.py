@@ -77,7 +77,26 @@ def score(rows: list[dict]) -> dict:
             "near_line": round(nq_held / nq, 4) if nq else None,
             "right": sum(1 for r in rows if r["verdict"] in RIGHT[r["kind"]]),
             "subject_by_store": sum(1 for r in rows if r.get("subject_by") == "store"),
-            "gate": {"wrong_0": not wrong, "invariance_100": not split, "near_80": (nq_held / nq >= 0.8) if nq else None}}
+            "gate": {"wrong_0": not wrong, "invariance_100": not split, "near_80": (nq_held / nq >= 0.8) if nq else None},
+            **coverage(by)}
+
+
+def coverage(by: dict) -> dict:
+    """Order 0147's lines, by claim (a claim's verdict is its three phrasings' one verdict; split: none), all and by
+    language: true confirmed, false and near corrected, unknown refused; item 6: true turns lost to the loop's tier."""
+    def one(rs):
+        vs = {r["verdict"] for r in rs}
+        return vs.pop() if len(vs) == 1 else None
+    out = {}
+    for lang in ("all", "en", "fr"):
+        cs = [rs for rs in by.values() if lang == "all" or rs[0].get("lang") == lang]
+        k = lambda kinds: [one(rs) for rs in cs if rs[0]["kind"] in kinds]   # noqa: E731
+        t, fn, u = k(("true",)), k(("false", "near")), k(("unknown",))
+        out[lang] = {"true_confirmed": f"{t.count('yes')} of {len(t)}",
+                     "false_near_corrected": f"{sum(v in ('no', 'not_quite') for v in fn)} of {len(fn)}",
+                     "unknown_cant_confirm": f"{u.count('cant_confirm')} of {len(u)}"}
+    lost = [r for rs in by.values() for r in rs if r["kind"] == "true" and r.get("why") == "changes_undated"]
+    return {"coverage": out, "true_turns_lost_to_tier": len(lost)}
 
 
 def run(claims: str, out: str, until_pause: pathlib.Path) -> None:
@@ -130,6 +149,7 @@ def main(argv=None) -> int:
     ap.add_argument("--out")
     ap.add_argument("--read")
     ap.add_argument("--store", action="store_true", help="mount the Wikidata store (CB_WD_STORE=1): the item lookup 'no' needs")
+    ap.add_argument("--items", action="store_true", help="order 0147: the loop records its facts' items (CB_FACT_ITEMS=1)")
     a = ap.parse_args(argv)
     if a.read:
         rep = score([json.loads(x) for x in open(a.read, encoding="utf-8")])
@@ -140,6 +160,8 @@ def main(argv=None) -> int:
         return 0
     if a.store:
         os.environ["CB_WD_STORE"] = "1"
+    if a.items:
+        os.environ["CB_FACT_ITEMS"] = "1"
     run(a.set, a.out, ROOT / "PAUSE-CARD")
     return 0
 
