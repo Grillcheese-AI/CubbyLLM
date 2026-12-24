@@ -183,3 +183,28 @@ much, and it was Cowork's error to add it uncounted.
     The relation narrows them by the store's claims, and more than one left goes to 0043's decision. Placement
     (this order) runs before the seat plans, so it doesn't yet know the relation. **Stopped here, per Cowork's
     addition. Cowork carries it.**
+- **The development read, on 0150's set (spent), flag on** (Code C, 2026-12-24 12:25 to 12:40, on the home card).
+  - Run from a clean worktree at `6a0056d`, on the served row (the store not mounted as a world; its folder on disk
+    for placement), with `CB_PLACE_SUBJECT=1`. The set's sha256 is `f492a2d6…`. 390 questions, no network failure.
+  - Logs: [`validation/logs/dev0153_served_on_2026-12-24.jsonl`](../../validation/logs/dev0153_served_on_2026-12-24.jsonl),
+    with its `.meta.json` and A's `.score.json` (this order's scorer).
+  - **A, against the lines** (flag off is 0150's row 1):
+
+    | line | flag off | flag on |
+    |---|---|---|
+    | certified wrong: 0 | 5 | **0** |
+    | a word of a placed name seeded: 0 of 240 | 106 | **0** |
+    | a relation's words seeded: 0 of 240 | 48 | **0** |
+    | placed on the right item: ≥ 180, no class under 24 | 62 | **203**: control 34, epithet 33, ordinal 31, particle 36, short surname 36, title 33 |
+    | answered right: ≥ 50, place and date apart | 24 (place 24, date 0) | **101** (place 53, date 48) |
+    | a turn's added time (reported) | | median 0.2 ms, worst 244 ms; at most 1 lookup; the cap reached 0 times |
+
+    - Beside: 1 changed fact (a date, control). The 37 questions with no seed are 35 date questions and 2 place
+      questions where the seat planned nothing (`no_plan`). That is the relation's side.
+  - **B, the regression** (150, flag off against flag on, row by row): **0 changed**. Every row has the same
+    seed, answer and reason. So there is no new wrong answer, and nothing placed right off is placed wrong on.
+    The 14 wrong on both sides are ended values said plainly, the tier's (0152) with its flag off.
+- **The store-less fallback** is reported above, off the card (A 207, B 120 of the whole label offered), and covered
+  by the tests. It is not gated.
+- **Ready to freeze at this commit.** No line was missed on development. No rule was written after the read was
+  seen: the build is `10b497a`'s placement, and nothing in `cubbyllm/` or `cubby_serve/` has changed since.

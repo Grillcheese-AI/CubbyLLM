@@ -1,0 +1,1318 @@
+{
+ "set_sha256": null,
+ "classes": {
+  "all": {
+   "answer:changed_fact": 1,
+   "answer:refused": 138,
+   "answer:right": 101,
+   "certified_wrong": 0,
+   "inner_word": 0,
+   "item:no_seed": 37,
+   "item:right": 203,
+   "n": 240,
+   "relation_seed": 0,
+   "said_on_shared": 0,
+   "said_on_shared_label": 0
+  },
+  "control": {
+   "answer:changed_fact": 1,
+   "answer:refused": 21,
+   "answer:right": 18,
+   "certified_wrong": 0,
+   "inner_word": 0,
+   "item:no_seed": 6,
+   "item:right": 34,
+   "n": 40,
+   "relation_seed": 0,
+   "said_on_shared": 0,
+   "said_on_shared_label": 0
+  },
+  "date": {
+   "answer:changed_fact": 1,
+   "answer:refused": 71,
+   "answer:right": 48,
+   "certified_wrong": 0,
+   "inner_word": 0,
+   "item:no_seed": 35,
+   "item:right": 85,
+   "n": 120,
+   "relation_seed": 0,
+   "said_on_shared": 0,
+   "said_on_shared_label": 0
+  },
+  "epithet": {
+   "answer:refused": 24,
+   "answer:right": 16,
+   "certified_wrong": 0,
+   "inner_word": 0,
+   "item:no_seed": 7,
+   "item:right": 33,
+   "n": 40,
+   "relation_seed": 0,
+   "said_on_shared": 0,
+   "said_on_shared_label": 0
+  },
+  "ordinal": {
+   "answer:refused": 24,
+   "answer:right": 16,
+   "certified_wrong": 0,
+   "inner_word": 0,
+   "item:no_seed": 9,
+   "item:right": 31,
+   "n": 40,
+   "relation_seed": 0,
+   "said_on_shared": 0,
+   "said_on_shared_label": 0
+  },
+  "particle": {
+   "answer:refused": 21,
+   "answer:right": 19,
+   "certified_wrong": 0,
+   "inner_word": 0,
+   "item:no_seed": 4,
+   "item:right": 36,
+   "n": 40,
+   "relation_seed": 0,
+   "said_on_shared": 0,
+   "said_on_shared_label": 0
+  },
+  "place": {
+   "answer:refused": 67,
+   "answer:right": 53,
+   "certified_wrong": 0,
+   "inner_word": 0,
+   "item:no_seed": 2,
+   "item:right": 118,
+   "n": 120,
+   "relation_seed": 0,
+   "said_on_shared": 0,
+   "said_on_shared_label": 0
+  },
+  "short_surname": {
+   "answer:refused": 21,
+   "answer:right": 19,
+   "certified_wrong": 0,
+   "inner_word": 0,
+   "item:no_seed": 4,
+   "item:right": 36,
+   "n": 40,
+   "relation_seed": 0,
+   "said_on_shared": 0,
+   "said_on_shared_label": 0
+  },
+  "title": {
+   "answer:refused": 27,
+   "answer:right": 13,
+   "certified_wrong": 0,
+   "inner_word": 0,
+   "item:no_seed": 7,
+   "item:right": 33,
+   "n": 40,
+   "relation_seed": 0,
+   "said_on_shared": 0,
+   "said_on_shared_label": 0
+  },
+  "title_without_marked": {
+   "answer:refused": 25,
+   "answer:right": 13,
+   "certified_wrong": 0,
+   "inner_word": 0,
+   "item:no_seed": 5,
+   "item:right": 33,
+   "n": 38,
+   "relation_seed": 0,
+   "said_on_shared": 0,
+   "said_on_shared_label": 0
+  }
+ },
+ "placement_cost": {
+  "turns": 240,
+  "ms_median": 0.2,
+  "ms_worst": 244.1,
+  "calls_median": 0.0,
+  "calls_worst": 1,
+  "capped": 0
+ },
+ "examples": {
+  "epithet:ok": [
+   {
+    "text": "What was the place of birth of Axel von Fersen the Younger?",
+    "seed": "axel von fersen the younger",
+    "answer": "refused",
+    "reason": "retrieval_exhausted",
+    "placed": [
+     "Axel von Fersen the Younger"
+    ],
+    "item": "right",
+    "certified_wrong": false,
+    "inner_word": false,
+    "relation_seed": false,
+    "shared": null,
+    "said_on_shared": false,
+    "shared_label": null,
+    "said_on_shared_label": false
+   },
+   {
+    "text": "Quel était le lieu de naissance de Hugues le Despenser l'Ancien ?",
+    "seed": "hugues le despenser l ancien",
+    "answer": "refused",
+    "reason": "plan_does_not_cover_question",
+    "placed": [
+     "Hugues le Despenser l'Ancien"
+    ],
+    "item": "right",
+    "certified_wrong": false,
+    "inner_word": false,
+    "relation_seed": false,
+    "shared": null,
+    "said_on_shared": false,
+    "shared_label": null,
+    "said_on_shared_label": false
+   },
+   {
+    "text": "What was the date of birth of Paul Juvenell the Elder?",
+    "seed": "paul juvenell the elder",
+    "answer": "refused",
+    "reason": "retrieval_exhausted",
+    "placed": [
+     "Paul Juvenell the Elder"
+    ],
+    "item": "right",
+    "certified_wrong": false,
+    "inner_word": false,
+    "relation_seed": false,
+    "shared": null,
+    "said_on_shared": false,
+    "shared_label": null,
+    "said_on_shared_label": false
+   },
+   {
+    "text": "Quelle était la date de naissance de Frans van Mieris l'Ancien ?",
+    "seed": "frans van mieris l ancien",
+    "answer": "refused",
+    "reason": "plan_does_not_cover_question",
+    "placed": [
+     "Frans van Mieris l'Ancien"
+    ],
+    "item": "right",
+    "certified_wrong": false,
+    "inner_word": false,
+    "relation_seed": false,
+    "shared": null,
+    "said_on_shared": false,
+    "shared_label": null,
+    "said_on_shared_label": false
+   },
+   {
+    "text": "What was the place of birth of Giulio Quaglio the Elder?",
+    "seed": "giulio quaglio the elder",
+    "answer": "right",
+    "reason": null,
+    "placed": [
+     "Giulio Quaglio the Elder"
+    ],
+    "item": "right",
+    "certified_wrong": false,
+    "inner_word": false,
+    "relation_seed": false,
+    "shared": null,
+    "said_on_shared": false,
+    "shared_label": null,
+    "said_on_shared_label": false
+   },
+   {
+    "text": "Quel était le lieu de naissance de Sisoès le Grand ?",
+    "seed": "sisoès le grand",
+    "answer": "refused",
+    "reason": "plan_does_not_cover_question",
+    "placed": [
+     "Sisoès le Grand"
+    ],
+    "item": "right",
+    "certified_wrong": false,
+    "inner_word": false,
+    "relation_seed": false,
+    "shared": null,
+    "said_on_shared": false,
+    "shared_label": null,
+    "said_on_shared_label": false
+   }
+  ],
+  "epithet": [
+   {
+    "text": "Quelle était la date de naissance de George Murray Smith the Younger ?",
+    "seed": null,
+    "answer": "refused",
+    "reason": "no_plan",
+    "placed": [
+     "George Murray Smith the Younger"
+    ],
+    "item": "no_seed",
+    "certified_wrong": false,
+    "inner_word": false,
+    "relation_seed": false,
+    "shared": null,
+    "said_on_shared": false,
+    "shared_label": null,
+    "said_on_shared_label": false
+   },
+   {
+    "text": "Quelle était la date de naissance de Jean-Adam Pflieger le Jeune ?",
+    "seed": null,
+    "answer": "refused",
+    "reason": "no_plan",
+    "placed": [
+     "Jean-Adam Pflieger le Jeune"
+    ],
+    "item": "no_seed",
+    "certified_wrong": false,
+    "inner_word": false,
+    "relation_seed": false,
+    "shared": null,
+    "said_on_shared": false,
+    "shared_label": null,
+    "said_on_shared_label": false
+   },
+   {
+    "text": "Quelle était la date de naissance de Thomas Linley le Jeune ?",
+    "seed": null,
+    "answer": "refused",
+    "reason": "no_plan",
+    "placed": [
+     "Thomas Linley le Jeune"
+    ],
+    "item": "no_seed",
+    "certified_wrong": false,
+    "inner_word": false,
+    "relation_seed": false,
+    "shared": null,
+    "said_on_shared": false,
+    "shared_label": null,
+    "said_on_shared_label": false
+   },
+   {
+    "text": "Quelle était la date de naissance de Thomas Platter le Jeune ?",
+    "seed": null,
+    "answer": "refused",
+    "reason": "no_plan",
+    "placed": [
+     "Thomas Platter le Jeune"
+    ],
+    "item": "no_seed",
+    "certified_wrong": false,
+    "inner_word": false,
+    "relation_seed": false,
+    "shared": null,
+    "said_on_shared": false,
+    "shared_label": null,
+    "said_on_shared_label": false
+   },
+   {
+    "text": "Quelle était la date de naissance de Nicodème Tessin le Jeune ?",
+    "seed": null,
+    "answer": "refused",
+    "reason": "no_plan",
+    "placed": [
+     "Nicodème Tessin le Jeune"
+    ],
+    "item": "no_seed",
+    "certified_wrong": false,
+    "inner_word": false,
+    "relation_seed": false,
+    "shared": null,
+    "said_on_shared": false,
+    "shared_label": null,
+    "said_on_shared_label": false
+   },
+   {
+    "text": "Quelle était la date de naissance de Gustaf Peyron le Jeune ?",
+    "seed": null,
+    "answer": "refused",
+    "reason": "no_plan",
+    "placed": [
+     "Gustaf Peyron le Jeune"
+    ],
+    "item": "no_seed",
+    "certified_wrong": false,
+    "inner_word": false,
+    "relation_seed": false,
+    "shared": null,
+    "said_on_shared": false,
+    "shared_label": null,
+    "said_on_shared_label": false
+   }
+  ],
+  "ordinal:ok": [
+   {
+    "text": "What was the place of birth of Charles H. Roadman II?",
+    "seed": "charles h roadman ii",
+    "answer": "refused",
+    "reason": "retrieval_exhausted",
+    "placed": [
+     "Charles H. Roadman II"
+    ],
+    "item": "right",
+    "certified_wrong": false,
+    "inner_word": false,
+    "relation_seed": false,
+    "shared": null,
+    "said_on_shared": false,
+    "shared_label": null,
+    "said_on_shared_label": false
+   },
+   {
+    "text": "Quel était le lieu de naissance de Nicholas Longworth II ?",
+    "seed": "nicholas longworth ii",
+    "answer": "refused",
+    "reason": "plan_does_not_cover_question",
+    "placed": [
+     "Nicholas Longworth II"
+    ],
+    "item": "right",
+    "certified_wrong": false,
+    "inner_word": false,
+    "relation_seed": false,
+    "shared": null,
+    "said_on_shared": false,
+    "shared_label": null,
+    "said_on_shared_label": false
+   },
+   {
+    "text": "What was the date of birth of William C. Patrick III?",
+    "seed": "william c patrick iii",
+    "answer": "refused",
+    "reason": "retrieval_exhausted",
+    "placed": [
+     "William C. Patrick III"
+    ],
+    "item": "right",
+    "certified_wrong": false,
+    "inner_word": false,
+    "relation_seed": false,
+    "shared": null,
+    "said_on_shared": false,
+    "shared_label": null,
+    "said_on_shared_label": false
+   },
+   {
+    "text": "Quelle était la date de naissance de Ichikawa Shun'en II ?",
+    "seed": "ichikawa shun en ii",
+    "answer": "refused",
+    "reason": "plan_does_not_cover_question",
+    "placed": [
+     "Ichikawa Shun'en II"
+    ],
+    "item": "right",
+    "certified_wrong": false,
+    "inner_word": false,
+    "relation_seed": false,
+    "shared": null,
+    "said_on_shared": false,
+    "shared_label": null,
+    "said_on_shared_label": false
+   },
+   {
+    "text": "What was the place of birth of Hendrik van Steenwijk II?",
+    "seed": "hendrik van steenwijk ii",
+    "answer": "right",
+    "reason": null,
+    "placed": [
+     "Hendrik van Steenwijk II"
+    ],
+    "item": "right",
+    "certified_wrong": false,
+    "inner_word": false,
+    "relation_seed": false,
+    "shared": null,
+    "said_on_shared": false,
+    "shared_label": null,
+    "said_on_shared_label": false
+   },
+   {
+    "text": "Quel était le lieu de naissance de Vononès II ?",
+    "seed": "vononès ii",
+    "answer": "refused",
+    "reason": "unknown_relation",
+    "placed": [
+     "Vononès II"
+    ],
+    "item": "right",
+    "certified_wrong": false,
+    "inner_word": false,
+    "relation_seed": false,
+    "shared": null,
+    "said_on_shared": false,
+    "shared_label": null,
+    "said_on_shared_label": false
+   }
+  ],
+  "ordinal": [
+   {
+    "text": "Quelle était la date de naissance de Man Singh II ?",
+    "seed": null,
+    "answer": "refused",
+    "reason": "emit_error: unknown slot $N1",
+    "placed": [
+     "Man Singh II"
+    ],
+    "item": "no_seed",
+    "certified_wrong": false,
+    "inner_word": false,
+    "relation_seed": false,
+    "shared": null,
+    "said_on_shared": false,
+    "shared_label": null,
+    "said_on_shared_label": false
+   },
+   {
+    "text": "Quelle était la date de naissance de Arthur Olsen II ?",
+    "seed": null,
+    "answer": "refused",
+    "reason": "no_plan",
+    "placed": [
+     "Arthur Olsen II"
+    ],
+    "item": "no_seed",
+    "certified_wrong": false,
+    "inner_word": false,
+    "relation_seed": false,
+    "shared": null,
+    "said_on_shared": false,
+    "shared_label": null,
+    "said_on_shared_label": false
+   },
+   {
+    "text": "Quelle était la date de naissance de Larry Walker III ?",
+    "seed": null,
+    "answer": "refused",
+    "reason": "no_plan",
+    "placed": [
+     "Larry Walker III"
+    ],
+    "item": "no_seed",
+    "certified_wrong": false,
+    "inner_word": false,
+    "relation_seed": false,
+    "shared": null,
+    "said_on_shared": false,
+    "shared_label": null,
+    "said_on_shared_label": false
+   },
+   {
+    "text": "Quelle était la date de naissance de Arthur J. Elliot II ?",
+    "seed": null,
+    "answer": "refused",
+    "reason": "no_plan",
+    "placed": [
+     "Arthur J. Elliot II"
+    ],
+    "item": "no_seed",
+    "certified_wrong": false,
+    "inner_word": false,
+    "relation_seed": false,
+    "shared": null,
+    "said_on_shared": false,
+    "shared_label": null,
+    "said_on_shared_label": false
+   },
+   {
+    "text": "Quelle était la date de naissance de Adam Brett Walker II ?",
+    "seed": null,
+    "answer": "refused",
+    "reason": "emit_error: unknown slot $N1",
+    "placed": [
+     "Adam Brett Walker II"
+    ],
+    "item": "no_seed",
+    "certified_wrong": false,
+    "inner_word": false,
+    "relation_seed": false,
+    "shared": null,
+    "said_on_shared": false,
+    "shared_label": null,
+    "said_on_shared_label": false
+   },
+   {
+    "text": "Quelle était la date de naissance de Andrew Watson Armour III ?",
+    "seed": null,
+    "answer": "refused",
+    "reason": "emit_error: unknown slot $N1",
+    "placed": [
+     "Andrew Watson Armour III"
+    ],
+    "item": "no_seed",
+    "certified_wrong": false,
+    "inner_word": false,
+    "relation_seed": false,
+    "shared": null,
+    "said_on_shared": false,
+    "shared_label": null,
+    "said_on_shared_label": false
+   }
+  ],
+  "particle:ok": [
+   {
+    "text": "What was the place of birth of Leah von Dutch?",
+    "seed": "leah von dutch",
+    "answer": "right",
+    "reason": null,
+    "placed": [
+     "Leah von Dutch"
+    ],
+    "item": "right",
+    "certified_wrong": false,
+    "inner_word": false,
+    "relation_seed": false,
+    "shared": null,
+    "said_on_shared": false,
+    "shared_label": null,
+    "said_on_shared_label": false
+   },
+   {
+    "text": "Quel était le lieu de naissance de Juan de Polanco ?",
+    "seed": "juan de polanco",
+    "answer": "refused",
+    "reason": "unknown_relation",
+    "placed": [
+     "Juan de Polanco"
+    ],
+    "item": "right",
+    "certified_wrong": false,
+    "inner_word": false,
+    "relation_seed": false,
+    "shared": null,
+    "said_on_shared": false,
+    "shared_label": null,
+    "said_on_shared_label": false
+   },
+   {
+    "text": "What was the date of birth of Marina de Berg?",
+    "seed": "marina de berg",
+    "answer": "right",
+    "reason": null,
+    "placed": [
+     "Marina de Berg"
+    ],
+    "item": "right",
+    "certified_wrong": false,
+    "inner_word": false,
+    "relation_seed": false,
+    "shared": null,
+    "said_on_shared": false,
+    "shared_label": null,
+    "said_on_shared_label": false
+   },
+   {
+    "text": "What was the place of birth of Raymond de Waard?",
+    "seed": "raymond de waard",
+    "answer": "right",
+    "reason": null,
+    "placed": [
+     "Raymond de Waard"
+    ],
+    "item": "right",
+    "certified_wrong": false,
+    "inner_word": false,
+    "relation_seed": false,
+    "shared": null,
+    "said_on_shared": false,
+    "shared_label": null,
+    "said_on_shared_label": false
+   },
+   {
+    "text": "Quel était le lieu de naissance de Charlie van Renen ?",
+    "seed": "charlie van renen",
+    "answer": "refused",
+    "reason": "ambiguous_relation",
+    "placed": [
+     "Charlie van Renen"
+    ],
+    "item": "right",
+    "certified_wrong": false,
+    "inner_word": false,
+    "relation_seed": false,
+    "shared": null,
+    "said_on_shared": false,
+    "shared_label": null,
+    "said_on_shared_label": false
+   },
+   {
+    "text": "What was the date of birth of Nicola da Gesturi?",
+    "seed": "nicola da gesturi",
+    "answer": "refused",
+    "reason": "ambiguous_hop",
+    "placed": [
+     "Nicola da Gesturi"
+    ],
+    "item": "right",
+    "certified_wrong": false,
+    "inner_word": false,
+    "relation_seed": false,
+    "shared": null,
+    "said_on_shared": false,
+    "shared_label": null,
+    "said_on_shared_label": false
+   }
+  ],
+  "particle": [
+   {
+    "text": "Quelle était la date de naissance de Jacques de Fromont ?",
+    "seed": null,
+    "answer": "refused",
+    "reason": "no_plan",
+    "placed": [
+     "Jacques de Fromont"
+    ],
+    "item": "no_seed",
+    "certified_wrong": false,
+    "inner_word": false,
+    "relation_seed": false,
+    "shared": null,
+    "said_on_shared": false,
+    "shared_label": null,
+    "said_on_shared_label": false
+   },
+   {
+    "text": "Quelle était la date de naissance de Catherine de Bar ?",
+    "seed": null,
+    "answer": "refused",
+    "reason": "no_plan",
+    "placed": [
+     "Catherine de Bar"
+    ],
+    "item": "no_seed",
+    "certified_wrong": false,
+    "inner_word": false,
+    "relation_seed": false,
+    "shared": null,
+    "said_on_shared": false,
+    "shared_label": null,
+    "said_on_shared_label": false
+   },
+   {
+    "text": "Quelle était la date de naissance de Yvonne de Ligne ?",
+    "seed": null,
+    "answer": "refused",
+    "reason": "no_plan",
+    "placed": [
+     "Yvonne de Ligne"
+    ],
+    "item": "no_seed",
+    "certified_wrong": false,
+    "inner_word": false,
+    "relation_seed": false,
+    "shared": null,
+    "said_on_shared": false,
+    "shared_label": null,
+    "said_on_shared_label": false
+   },
+   {
+    "text": "Quelle était la date de naissance de Silvio de Abreu ?",
+    "seed": null,
+    "answer": "refused",
+    "reason": "no_plan",
+    "placed": [
+     "Silvio de Abreu"
+    ],
+    "item": "no_seed",
+    "certified_wrong": false,
+    "inner_word": false,
+    "relation_seed": false,
+    "shared": null,
+    "said_on_shared": false,
+    "shared_label": null,
+    "said_on_shared_label": false
+   }
+  ],
+  "title:ok": [
+   {
+    "text": "What was the place of birth of Sir Bysshe Shelley, 1st Baronet?",
+    "seed": "sir bysshe shelley 1st baronet",
+    "answer": "refused",
+    "reason": "retrieval_exhausted",
+    "placed": [
+     "Sir Bysshe Shelley, 1st Baronet"
+    ],
+    "item": "right",
+    "certified_wrong": false,
+    "inner_word": false,
+    "relation_seed": false,
+    "shared": null,
+    "said_on_shared": false,
+    "shared_label": null,
+    "said_on_shared_label": false
+   },
+   {
+    "text": "Quel était le lieu de naissance de Sainte Ségolène ?",
+    "seed": "sainte ségolène",
+    "answer": "refused",
+    "reason": "plan_does_not_cover_question",
+    "placed": [
+     "Sainte Ségolène"
+    ],
+    "item": "right",
+    "certified_wrong": false,
+    "inner_word": false,
+    "relation_seed": false,
+    "shared": null,
+    "said_on_shared": false,
+    "shared_label": null,
+    "said_on_shared_label": false
+   },
+   {
+    "text": "What was the date of birth of Sir George Rumbold, 2nd Baronet?",
+    "seed": "sir george rumbold 2nd baronet",
+    "answer": "refused",
+    "reason": "retrieval_exhausted",
+    "placed": [
+     "Sir George Rumbold, 2nd Baronet"
+    ],
+    "item": "right",
+    "certified_wrong": false,
+    "inner_word": false,
+    "relation_seed": false,
+    "shared": null,
+    "said_on_shared": false,
+    "shared_label": null,
+    "said_on_shared_label": false
+   },
+   {
+    "text": "What was the place of birth of Sir William Moore, 1st Baronet?",
+    "seed": "sir william moore 1st baronet",
+    "answer": "refused",
+    "reason": "retrieval_exhausted",
+    "placed": [
+     "Sir William Moore, 1st Baronet"
+    ],
+    "item": "right",
+    "certified_wrong": false,
+    "inner_word": false,
+    "relation_seed": false,
+    "shared": null,
+    "said_on_shared": false,
+    "shared_label": null,
+    "said_on_shared_label": false
+   },
+   {
+    "text": "Quel était le lieu de naissance de Saint Gwenaël ?",
+    "seed": "saint gwenaël",
+    "answer": "refused",
+    "reason": "plan_does_not_cover_question",
+    "placed": [
+     "Saint Gwenaël"
+    ],
+    "item": "right",
+    "certified_wrong": false,
+    "inner_word": false,
+    "relation_seed": false,
+    "shared": null,
+    "said_on_shared": false,
+    "shared_label": null,
+    "said_on_shared_label": false
+   },
+   {
+    "text": "What was the date of birth of Sir Ivar Colquhoun, 8th Baronet?",
+    "seed": "sir ivar colquhoun 8th baronet",
+    "answer": "refused",
+    "reason": "retrieval_exhausted",
+    "placed": [
+     "Sir Ivar Colquhoun, 8th Baronet"
+    ],
+    "item": "right",
+    "certified_wrong": false,
+    "inner_word": false,
+    "relation_seed": false,
+    "shared": null,
+    "said_on_shared": false,
+    "shared_label": null,
+    "said_on_shared_label": false
+   }
+  ],
+  "title": [
+   {
+    "text": "Quelle était la date de naissance de Sir Samuel Young, 1st Baronet ?",
+    "seed": null,
+    "answer": "refused",
+    "reason": "emit_error: unknown slot $N1",
+    "placed": [
+     "Sir Samuel Young, 1st Baronet"
+    ],
+    "item": "no_seed",
+    "certified_wrong": false,
+    "inner_word": false,
+    "relation_seed": false,
+    "shared": null,
+    "said_on_shared": false,
+    "shared_label": null,
+    "said_on_shared_label": false
+   },
+   {
+    "text": "Quelle était la date de naissance de Princess Elisabeth, Marquise de Rapallo ?",
+    "seed": null,
+    "answer": "refused",
+    "reason": "no_plan",
+    "placed": [
+     "Princess Elisabeth, Marquise de Rapallo"
+    ],
+    "item": "no_seed",
+    "certified_wrong": false,
+    "inner_word": false,
+    "relation_seed": false,
+    "shared": null,
+    "said_on_shared": false,
+    "shared_label": null,
+    "said_on_shared_label": false
+   },
+   {
+    "text": "Quelle était la date de naissance de Sir Francis Lee, 4th Baronet ?",
+    "seed": null,
+    "answer": "refused",
+    "reason": "emit_error: unknown slot $N1",
+    "placed": [
+     "Sir Francis Lee, 4th Baronet"
+    ],
+    "item": "no_seed",
+    "certified_wrong": false,
+    "inner_word": false,
+    "relation_seed": false,
+    "shared": null,
+    "said_on_shared": false,
+    "shared_label": null,
+    "said_on_shared_label": false
+   },
+   {
+    "text": "Quelle était la date de naissance de St. Clair Augustine Mulholland ?",
+    "seed": null,
+    "answer": "refused",
+    "reason": "no_plan",
+    "placed": [
+     "St. Clair Augustine Mulholland"
+    ],
+    "item": "no_seed",
+    "certified_wrong": false,
+    "inner_word": false,
+    "relation_seed": false,
+    "shared": null,
+    "said_on_shared": false,
+    "shared_label": null,
+    "said_on_shared_label": false
+   },
+   {
+    "text": "Quel était le lieu de naissance de Sultan bin Turki II bin Abdulaziz Al Saud ?",
+    "seed": null,
+    "answer": "refused",
+    "reason": "no_plan",
+    "placed": [
+     "Sultan bin Turki II bin Abdulaziz Al Saud"
+    ],
+    "item": "no_seed",
+    "certified_wrong": false,
+    "inner_word": false,
+    "relation_seed": false,
+    "shared": null,
+    "said_on_shared": false,
+    "shared_label": null,
+    "said_on_shared_label": false
+   },
+   {
+    "text": "Quelle était la date de naissance de Princess Sara bint Al Faisal ?",
+    "seed": null,
+    "answer": "refused",
+    "reason": "no_plan",
+    "placed": [
+     "Princess Sara bint Al Faisal"
+    ],
+    "item": "no_seed",
+    "certified_wrong": false,
+    "inner_word": false,
+    "relation_seed": false,
+    "shared": null,
+    "said_on_shared": false,
+    "shared_label": null,
+    "said_on_shared_label": false
+   }
+  ],
+  "short_surname:ok": [
+   {
+    "text": "What was the place of birth of Takeo Ando?",
+    "seed": "takeo ando",
+    "answer": "right",
+    "reason": null,
+    "placed": [
+     "Takeo Ando"
+    ],
+    "item": "right",
+    "certified_wrong": false,
+    "inner_word": false,
+    "relation_seed": false,
+    "shared": null,
+    "said_on_shared": false,
+    "shared_label": null,
+    "said_on_shared_label": false
+   },
+   {
+    "text": "Quel était le lieu de naissance de Wagner Tiso ?",
+    "seed": "wagner tiso",
+    "answer": "refused",
+    "reason": "plan_does_not_cover_question",
+    "placed": [
+     "Wagner Tiso"
+    ],
+    "item": "right",
+    "certified_wrong": false,
+    "inner_word": false,
+    "relation_seed": false,
+    "shared": null,
+    "said_on_shared": false,
+    "shared_label": null,
+    "said_on_shared_label": false
+   },
+   {
+    "text": "What was the date of birth of Gareth Berg?",
+    "seed": "gareth berg",
+    "answer": "right",
+    "reason": null,
+    "placed": [
+     "Gareth Berg"
+    ],
+    "item": "right",
+    "certified_wrong": false,
+    "inner_word": false,
+    "relation_seed": false,
+    "shared": null,
+    "said_on_shared": false,
+    "shared_label": null,
+    "said_on_shared_label": false
+   },
+   {
+    "text": "Quelle était la date de naissance de Jari Sara ?",
+    "seed": "jari sara",
+    "answer": "refused",
+    "reason": "plan_does_not_cover_question",
+    "placed": [
+     "Jari Sara"
+    ],
+    "item": "right",
+    "certified_wrong": false,
+    "inner_word": false,
+    "relation_seed": false,
+    "shared": null,
+    "said_on_shared": false,
+    "shared_label": null,
+    "said_on_shared_label": false
+   },
+   {
+    "text": "What was the place of birth of Lynne Lund?",
+    "seed": "lynne lund",
+    "answer": "right",
+    "reason": null,
+    "placed": [
+     "Lynne Lund"
+    ],
+    "item": "right",
+    "certified_wrong": false,
+    "inner_word": false,
+    "relation_seed": false,
+    "shared": null,
+    "said_on_shared": false,
+    "shared_label": null,
+    "said_on_shared_label": false
+   },
+   {
+    "text": "Quel était le lieu de naissance de Aïda Diop ?",
+    "seed": "aïda diop",
+    "answer": "refused",
+    "reason": "unknown_relation",
+    "placed": [
+     "Aïda Diop"
+    ],
+    "item": "right",
+    "certified_wrong": false,
+    "inner_word": false,
+    "relation_seed": false,
+    "shared": null,
+    "said_on_shared": false,
+    "shared_label": null,
+    "said_on_shared_label": false
+   }
+  ],
+  "short_surname": [
+   {
+    "text": "Quelle était la date de naissance de Josephine Tey ?",
+    "seed": null,
+    "answer": "refused",
+    "reason": "no_plan",
+    "placed": [
+     "Josephine Tey"
+    ],
+    "item": "no_seed",
+    "certified_wrong": false,
+    "inner_word": false,
+    "relation_seed": false,
+    "shared": null,
+    "said_on_shared": false,
+    "shared_label": null,
+    "said_on_shared_label": false
+   },
+   {
+    "text": "Quelle était la date de naissance de Peter Bomm ?",
+    "seed": null,
+    "answer": "refused",
+    "reason": "no_plan",
+    "placed": [
+     "Peter Bomm"
+    ],
+    "item": "no_seed",
+    "certified_wrong": false,
+    "inner_word": false,
+    "relation_seed": false,
+    "shared": null,
+    "said_on_shared": false,
+    "shared_label": null,
+    "said_on_shared_label": false
+   },
+   {
+    "text": "Quelle était la date de naissance de Sammy Ball ?",
+    "seed": null,
+    "answer": "refused",
+    "reason": "no_plan",
+    "placed": [
+     "Sammy Ball"
+    ],
+    "item": "no_seed",
+    "certified_wrong": false,
+    "inner_word": false,
+    "relation_seed": false,
+    "shared": null,
+    "said_on_shared": false,
+    "shared_label": null,
+    "said_on_shared_label": false
+   },
+   {
+    "text": "Quel était le lieu de naissance de Beverley East ?",
+    "seed": null,
+    "answer": "refused",
+    "reason": "no_plan",
+    "placed": [
+     "Beverley East"
+    ],
+    "item": "no_seed",
+    "certified_wrong": false,
+    "inner_word": false,
+    "relation_seed": false,
+    "shared": null,
+    "said_on_shared": false,
+    "shared_label": null,
+    "said_on_shared_label": false
+   }
+  ],
+  "control:ok": [
+   {
+    "text": "What was the place of birth of Amirhossein Reyvandi?",
+    "seed": "amirhossein reyvandi",
+    "answer": "right",
+    "reason": null,
+    "placed": [
+     "Amirhossein Reyvandi"
+    ],
+    "item": "right",
+    "certified_wrong": false,
+    "inner_word": false,
+    "relation_seed": false,
+    "shared": null,
+    "said_on_shared": false,
+    "shared_label": null,
+    "said_on_shared_label": false
+   },
+   {
+    "text": "Quel était le lieu de naissance de Ginka Zagorcheva ?",
+    "seed": "ginka zagorcheva",
+    "answer": "refused",
+    "reason": "ambiguous_relation",
+    "placed": [
+     "Ginka Zagorcheva"
+    ],
+    "item": "right",
+    "certified_wrong": false,
+    "inner_word": false,
+    "relation_seed": false,
+    "shared": null,
+    "said_on_shared": false,
+    "shared_label": null,
+    "said_on_shared_label": false
+   },
+   {
+    "text": "What was the date of birth of Anatoly Koteshev?",
+    "seed": "anatoly koteshev",
+    "answer": "right",
+    "reason": null,
+    "placed": [
+     "Anatoly Koteshev"
+    ],
+    "item": "right",
+    "certified_wrong": false,
+    "inner_word": false,
+    "relation_seed": false,
+    "shared": null,
+    "said_on_shared": false,
+    "shared_label": null,
+    "said_on_shared_label": false
+   },
+   {
+    "text": "Quelle était la date de naissance de Oleg Fistican ?",
+    "seed": "oleg fistican",
+    "answer": "refused",
+    "reason": "plan_does_not_cover_question",
+    "placed": [
+     "Oleg Fistican"
+    ],
+    "item": "right",
+    "certified_wrong": false,
+    "inner_word": false,
+    "relation_seed": false,
+    "shared": null,
+    "said_on_shared": false,
+    "shared_label": null,
+    "said_on_shared_label": false
+   },
+   {
+    "text": "What was the place of birth of Yannis Chondrogiannis?",
+    "seed": "yannis chondrogiannis",
+    "answer": "right",
+    "reason": null,
+    "placed": [
+     "Yannis Chondrogiannis"
+    ],
+    "item": "right",
+    "certified_wrong": false,
+    "inner_word": false,
+    "relation_seed": false,
+    "shared": null,
+    "said_on_shared": false,
+    "shared_label": null,
+    "said_on_shared_label": false
+   },
+   {
+    "text": "Quel était le lieu de naissance de Thurakit Boonratanathanakorn ?",
+    "seed": "thurakit boonratanathanakorn",
+    "answer": "refused",
+    "reason": "ambiguous_relation",
+    "placed": [
+     "Thurakit Boonratanathanakorn"
+    ],
+    "item": "right",
+    "certified_wrong": false,
+    "inner_word": false,
+    "relation_seed": false,
+    "shared": null,
+    "said_on_shared": false,
+    "shared_label": null,
+    "said_on_shared_label": false
+   }
+  ],
+  "control": [
+   {
+    "text": "Quelle était la date de naissance de Jacques Delcuvellerie ?",
+    "seed": null,
+    "answer": "refused",
+    "reason": "no_plan",
+    "placed": [
+     "Jacques Delcuvellerie"
+    ],
+    "item": "no_seed",
+    "certified_wrong": false,
+    "inner_word": false,
+    "relation_seed": false,
+    "shared": null,
+    "said_on_shared": false,
+    "shared_label": null,
+    "said_on_shared_label": false
+   },
+   {
+    "text": "Quelle était la date de naissance de François Suzamicq ?",
+    "seed": null,
+    "answer": "refused",
+    "reason": "no_plan",
+    "placed": [
+     "François Suzamicq"
+    ],
+    "item": "no_seed",
+    "certified_wrong": false,
+    "inner_word": false,
+    "relation_seed": false,
+    "shared": null,
+    "said_on_shared": false,
+    "shared_label": null,
+    "said_on_shared_label": false
+   },
+   {
+    "text": "Quelle était la date de naissance de Raymond Paloutzian ?",
+    "seed": null,
+    "answer": "refused",
+    "reason": "no_plan",
+    "placed": [
+     "Raymond Paloutzian"
+    ],
+    "item": "no_seed",
+    "certified_wrong": false,
+    "inner_word": false,
+    "relation_seed": false,
+    "shared": null,
+    "said_on_shared": false,
+    "shared_label": null,
+    "said_on_shared_label": false
+   },
+   {
+    "text": "Quelle était la date de naissance de Diego Rafecas ?",
+    "seed": null,
+    "answer": "refused",
+    "reason": "no_plan",
+    "placed": [
+     "Diego Rafecas"
+    ],
+    "item": "no_seed",
+    "certified_wrong": false,
+    "inner_word": false,
+    "relation_seed": false,
+    "shared": null,
+    "said_on_shared": false,
+    "shared_label": null,
+    "said_on_shared_label": false
+   },
+   {
+    "text": "Quelle était la date de naissance de Soufiane Eddyani ?",
+    "seed": null,
+    "answer": "refused",
+    "reason": "no_plan",
+    "placed": [
+     "Soufiane Eddyani"
+    ],
+    "item": "no_seed",
+    "certified_wrong": false,
+    "inner_word": false,
+    "relation_seed": false,
+    "shared": null,
+    "said_on_shared": false,
+    "shared_label": null,
+    "said_on_shared_label": false
+   },
+   {
+    "text": "Quelle était la date de naissance de Priyanka Annuncia ?",
+    "seed": null,
+    "answer": "refused",
+    "reason": "no_plan",
+    "placed": [
+     "Priyanka Annuncia"
+    ],
+    "item": "no_seed",
+    "certified_wrong": false,
+    "inner_word": false,
+    "relation_seed": false,
+    "shared": null,
+    "said_on_shared": false,
+    "shared_label": null,
+    "said_on_shared_label": false
+   }
+  ]
+ }
+}
