@@ -24,7 +24,7 @@ def test_every_approved_property_has_six_frames_a_language_the_value_last():
             for t in fs:
                 assert t.count("{o}") == 1 and re.search(r"\{o\}[.!?]$", t), (pid, lang, t)
                 assert "{s}" in t or "{de_s}" in t, (pid, lang, t)
-                assert not set(re.findall(r"\{(\w+)", t)) - {"s", "o", "de_s", "a", "v"}, (pid, lang, t)
+                assert not set(re.findall(r"\{(\w+)", t)) - {"s", "o", "de_s", "a", "un", "v"}, (pid, lang, t)
 
 
 def test_the_held_out_frames_never_reach_training():
