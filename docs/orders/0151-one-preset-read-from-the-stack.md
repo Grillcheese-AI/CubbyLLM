@@ -1,5 +1,5 @@
 # 0151 — One preset, read from the stack: the harness's copy removed, and the reads that booted it marked
-status: open; taker: Code A, after 0149's last round and before 0147's bench is built
+status: in progress (Code A, 2026-12-23); taker: Code A, after 0149's last round and before 0147's bench is built
 written: 2026-12-23 by Cowork · follows: 0150 (Code C found it while setting up its read), 0017, 0118 · hypothesis: none (the benches' own soundness)
 
 ## Why
