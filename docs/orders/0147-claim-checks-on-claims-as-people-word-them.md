@@ -101,7 +101,15 @@ Progress so far (Code A, 2026-12-23). Item 4 waits on Nick (Cowork 22:03), and t
     `attributed`;
   - items 5 and 6, measured, not fitted: the bench scores coverage by claim, all, EN and FR, and the true turns
     lost to the tier.
-- **Not built:** item 4 (a prominence measure), on Nick's decision. It would set aside 0043's "nothing is ranked",
-  which Nick approved. My probe and proposal are in
-  [`prominence_probe_0147_2026-12-23.json`](../../validation/logs/prominence_probe_0147_2026-12-23.json).
+- **Item 4, built on Nick's yes (2026-12-24, in Code A's session):** `CB_CLAIM_PROMINENT`, off by default; commit
+  `32ec832`. 0043's "nothing is ranked" is set aside for claims only.
+  - A claim's short name is taken as its one item when that item has at least 20x the runner-up's in-links in the
+    store and at least 100 of its own, over every item the name labels or aliases (up to 400). The item must be one
+    of the loop's namesakes; the loop's walk then runs pinned to it, and the reply names it in full. Otherwise the
+    name is asked back, as before.
+  - The namesake check still guards every "no".
+  - Found on the way: a namesake the asker chose on the board went to the loop unpinned (the claim check skipped
+    asking back, but its question wasn't pinned). The ask now runs under that pin too.
+  - Probe and margin: [`prominence_probe_0147_2026-12-23.json`](../../validation/logs/prominence_probe_0147_2026-12-23.json).
+    Not measured yet on the bench: the after read runs with `--items --prominent` once the card is free.
 
