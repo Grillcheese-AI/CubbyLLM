@@ -1,5 +1,5 @@
 # 0150 — The loop's two known wrongs, measured: the subject taken from the wrong word, and a present fact said "at one point"
-status: review (Code C, 2026-12-23: both rows read once; A: 5 certified wrongs, all from a word of the name, 0 in the control; B: 23 of 34 capitals said 'at one point', 14 ended values said plain a row; the store changes neither); taker: Code C; a measurement, no change to the loop
+status: done (Cowork, 2026-12-23 21:43: accepted as read, both rows checked; it sized both faults and found a third, the relation taken as the subject on 44 of 120 date questions); taker: Code C; a measurement, no change to the loop
 written: 2026-12-23 by Cowork · follows: 0017 (its review found both), 0147 (which will change code near here) · hypothesis: H-E15 (the host places every entity), H-F2 (its M3, temporal worlds)
 
 ## Why
@@ -132,6 +132,8 @@ It's a measurement, so there is no pass line. The read is accepted when:
   - Both under the brain's Python, with cubby-stack's `cubby` preset (`base450m_entity_0109`,
     `cubby450m_s0_entity`), its arguments and flags recorded in each row's `.meta.json`.
   - Set sha256 `f492a2d6…54b5`.
+  - **Row 2's meta says `dirty: True`, row 1's `False`.** What was dirty is row 1's own output: its three log files,
+    untracked in the worktree's `validation/logs/` when row 2 started. No tracked file differed from `a3878b8`.
   - Logs: `validation/logs/loop_wrongs_0150_{served,store}_2026-12-23.{jsonl,score.json,meta.json}`.
 - **0017's runs booted the harness's copy of the preset** (`talk_modes_0118`, `base450m_cont` with `v12e`), not
   the served seat. Order 0151 takes it.
