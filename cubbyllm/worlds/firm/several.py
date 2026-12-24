@@ -36,11 +36,13 @@ def tokens(text: str) -> set[str]:
     return out
 
 
-def candidates(typed, row: dict, cell: dict, question: str, want) -> list[tuple[dict, dict]]:
-    """(row, cell) of every binding of the question, the bound one first.
+def candidates(typed, row: dict, cell: dict, question: str, want) -> list[tuple[dict, dict]] | None:
+    """(row, cell) of every binding of the question, the bound one first; None when a twin table holding the key
+    has no single column of the bound column's kind (``twins``: the reply refuses).
 
     In the bound row: a column fitting every word the bound column fits (a kind word aside when a kind is asked),
-    never the key or the thing's own name. In each other file holding the key: the binder's own binding of the
+    never the key or the thing's own name. In each twin table holding the key: its one column of the bound column's
+kind (``twins``). In each other file holding the key: the binder's own binding of the
     question on that file alone (a look-alike table, last year's list), with no facts to fall back on; when it binds
     nothing there, its columns of the bound column's concept (``CB_FIRM_CONCEPTS``)."""
     import copy
@@ -57,9 +59,15 @@ def candidates(typed, row: dict, cell: dict, question: str, want) -> list[tuple[
             continue
         if fit and all(hits(w, c) for w in fit):
             out.append((row, c))
-    for file in dict.fromkeys(r["file"] for r in typed.rows if r["file"] != row["file"] and W.fold(r["key"]) == key):
+    from . import twins
+    got, seen, refuse = twins.in_twins(typed, row, cell)  # twin tables, by structure: their one column of the kind
+    if refuse:
+        return None
+    out += [rc for rc in got if rc[1] is not cell]
+    rest = [r for r in typed.rows if (r["file"], r.get("sheet")) not in seen]
+    for file in dict.fromkeys(r["file"] for r in rest if r["file"] != row["file"] and W.fold(r["key"]) == key):
         view = copy.copy(typed)
-        view.rows, view.facts = [r for r in typed.rows if r["file"] == file], []
+        view.rows, view.facts = [r for r in rest if r["file"] == file], []
         b = bind(view, question)
         if b.get("bound") and not b.get("chain") and W.fold(b["row"]["key"]) == key and "cell" in b["cell"]["place"]:
             out.append((b["row"], b["cell"]))
