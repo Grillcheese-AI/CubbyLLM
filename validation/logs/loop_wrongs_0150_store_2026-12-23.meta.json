@@ -22,7 +22,7 @@
    "CB_NAP_WARMUP": "1"
   }
  },
- "python": "C:\\Users\\grill\\.cubby-stack\\venv-brain\\Scripts\\python.exe",
+ "python": "~\\.cubby-stack\\venv-brain\\Scripts\\python.exe",
  "version": "3.12.10 (tags/v3.12.10:0cc8128, Apr  8 2025, 12:21:36) [MSC v.1943 64 bit (AMD64)]",
  "set_sha256": "f492a2d686ca33391923435b24217ad5a44afe9ba2570c6687052137becd54b5",
  "commit": "a3878b81890ed9a2f5b2b29e2acb11ce8e4787eb",
