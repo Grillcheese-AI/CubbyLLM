@@ -81,6 +81,20 @@ asked relation, with no ask-back.
 - **Reported, no line:** the shared-name questions by outcome (asked back; one fits and answered; agreed and said
   once; refused).
 
+**Withdrawn the same day, before the freeze,** on Code C's count on 0152's spent set. The block above asked too
+much, and it was Cowork's error to add it uncounted.
+- **What the count showed:** of the 150 B questions, 18 carry a value on a name shared by items that carry the
+  relation, when every exact name counts (Canada, France, Taiwan, Armenia, Vietnam, Siam), and 5 when only labels
+  count (Canada, Palestine, Gambie). The rule as written would ask "which Canada?" for the capital of Canada.
+- **The added line can't fire here:** this order's set keeps a person only when the label names one item, so no
+  row has more than one carrier.
+- **So:** the rule at placement (item 4 "made exact") and the added kill line are withdrawn from this order. Item 4
+  stands as first written.
+- **Kept:** the sampler records the namesakes and how many carry the relation, and the scorer counts the values said
+  on a shared name. Both are reported, with no line.
+- **Shared names get their own order.** It waits for Nick's word on whether a far-ahead item may be taken on a
+  shared name in a question, as 0147's item 4 does in a claim check. That is an exception to 0043, and it is his.
+
 ## Constraints
 - Truth comes only from the store. No model supplies it.
 - 0147 is being built beside this in the claim check (Code A). Its subject guard reads what the loop placed; say in

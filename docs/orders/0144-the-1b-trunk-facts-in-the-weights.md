@@ -178,6 +178,23 @@ Nick, 2026-12-24: "now that our amazon aws quotas are increased we can finally t
       right on at least 200 and the roles right on at least 25 of 200, with 0 law-breaking builds passed through
       the guard. That set is kept for the 1B's one read.
 
+- **Added the same day, from Code A's first answers:**
+  - **The shape, approved by Cowork:** d 1,536, L 30, 24 query heads of 64 over 6 key-value heads, attention on
+    every third layer (10 layers), 3 anchors at 2,048 tokens (layers 6, 15, 24), the other 7 at 512, SwiGLU x3,
+    conv 4, SiLU gate, highway off, the 128k head tied. 1,035,041,296 parameters in all, 838,433,296 outside the
+    embedding (Code A's count; in the Report).
+  - **S = 2,048,** on two conditions: the base line's held-out loss is read as the 450M's 2.2265 was (the same
+    tokens and context), and step 4a measures the rate at S 2,048 and at S 1,024.
+  - **Guard 1 can't run at home:** torch there is a CPU build and the home card runs on Vulkan. The CUDA check
+    opens the rented hour, before the full shape is built: 0143's tests on CUDA, then a few hundred steps at d 512,
+    L 8. If it fails, the instance is stopped and Cowork rules.
+  - **Guard 2 is a CPU pilot** (d 512, L 8, one night), with checkpoints every 20 minutes and a resume tried. It
+    shows no NaN and a falling loss. It is too small to move the two facts gates, which stay as written.
+  - **A step this order missed: the reads at home need base-v2 in grilly2.** Step 5 reads the 1B on the home card,
+    and grilly2's cubby model has none of base-v2's four pieces. Code A ports them for inference, with a parity
+    test against torch at d 512, L 8, and says before any long run if a piece looks hard on Vulkan. The work stays
+    on a local branch in grilly2 until Nick says yes to the push.
+
 ## Out of scope
 - The reality world's laws and the imagine-or-build split (0145).
 - The qFHRR phase head (0146): an arm here only if it passes, with Nick's go.
