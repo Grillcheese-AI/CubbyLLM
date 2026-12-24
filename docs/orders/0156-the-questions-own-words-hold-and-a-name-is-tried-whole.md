@@ -113,6 +113,20 @@ and names with a frame word first or last are placed whole on only 33 to 148 of 
    - **Known and left, for 0155:** on French head-of-government questions the subject is placed on "gouvernement
      de <country>", under 0153 as under this order, because the table holds no "chef du gouvernement". It is a
      wrong item on a set that is no regression read here; 0155's read holds those questions and its kills.
+7. **The made names, checked before the freeze (Code C, `1b2dc033`, on a dry build with a throwaway salt):**
+   - **As asked:** 0 of 20 placed on the near item. The 10 with an initial in front place nothing (the
+     leftover-name rule); the 10 with an ordinal behind find no item.
+   - **In lower case, before a fix:** 6 of the 10 initial-made names were placed on the near item. The rule read
+     only a capitalised initial.
+   - **The fix, approved:** an initial before a placed span stops the placement whatever its case, and so do two
+     placed spans with only a space or quotes between them. On the four spent sets it stops no right placement,
+     as asked or in lower case. After it, 0 of 20 in lower case.
+   - **The store's typo hits reach no answer today:** every answer path takes exact or folded hits only, now pinned
+     by a test. So the word-count rule Cowork proposed isn't built; there is nothing for it to guard.
+8. **The freeze and the salt (2026-12-24).** Frozen at `1b2dc033` (agent-c). The salt, given after it:
+   `cw0156-cf556d551b9973bb`. The set of 360 is built once from a clean worktree at the frozen commit, its title class marked by
+   eye from the labels only, its sha256 pinned and sent to Cowork before the first arm. Then the base arm, both
+   flags, and the regression reads at the frozen commit.
 
 ## Constraints
 - Rules in `CLAUDE.md` hold (flag-gated, < 300 lines a file, `__wiring__`, tests pin the claim, 0 wrong spoken).
