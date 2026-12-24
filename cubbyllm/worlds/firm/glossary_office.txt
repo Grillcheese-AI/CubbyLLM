@@ -6,9 +6,8 @@
 # words match, and never answers by itself.
 # One group a line: words separated by spaces (accents folded, as words.fold does). Lines starting with # are notes.
 status statuses state stage progress stand standing statut statuts etat etats avancement situation
-# 0149: a fee is a price and a rate, but a rate isn't a price, and neither is an invoice's amount (Cowork 19:52)
-fee fees honoraires tarif tarifs rate rates taux charge charges charged worth
-fee fees cost costs coute coutent couter cout couts price prix worth
+# 0149: an amount (an invoice's, an order's total) is apart: a rate or a price is never one (Cowork 19:52)
+fee fees honoraires tarif tarifs rate rates taux charge charges charged worth cost costs coute coutent couter cout couts price prix
 amount amounts montant montants bill bills billed billing factures facturer facture
 account accounts compte comptes
 title titles name heading titre titres intitule nom

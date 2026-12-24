@@ -194,3 +194,6 @@ def split_half(words: list[str], split: str) -> list[str]:
     """The dev side takes the first half of a list of wordings, the test side the second half."""
     h = len(words) // 2
     return words[:h] if split == "dev" else words[h:]
+
+
+FITS = {"price": ("rate",), "rate": ("price",)}   # 0149: concepts a question for one fits (a service's price is its rate)

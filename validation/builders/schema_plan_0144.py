@@ -180,6 +180,7 @@ def _refusal(rng, firm, fam, q_lang, split, why):
     elif why == "no_attribute":
         held = {x["concept"] for t2, _r in _rows_of(firm, r[0]) for x in t2["headers"]}
         heads = {fold(x["name"]) for t2, _r in _rows_of(firm, r[0]) for x in t2["headers"]}
+        held |= {o for c in held for o in V.FITS.get(c, ())}   # 0149: a rate is a price, a price a rate
         absent = [c for c in V.CONCEPTS if c not in held]
         words = V.split_half(V.CONCEPTS[rng.choice(absent)][2 if fr else 1], split)
         words = [w for w in words if fold(w) not in heads]   # 0149: never a header the key's tables hold
