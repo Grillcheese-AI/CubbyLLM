@@ -103,5 +103,5 @@ A fresh set from 0150's sampler, the same six classes of 40, with a salt Cowork 
   - then the freeze and the salt.
   - The set builder is `validation/builders/subject_set_0153.py` (0150's A sampler, salted, 0150's people left
     out). The bench records `placed` and its cost per turn (`CB_PLACE_SUBJECT=1`).
-- **Tests:** `tests/reasoning/test_place_subject.py` (8), `tests/builders/test_subject_0153.py` (2).
+- **Tests:** `tests/reasoning/test_place_subject.py` (8), `tests/builders/test_subject_0153.py` (2); the full suite at `10b497a`: 3601 passed, 92 skipped, none failed.
 
