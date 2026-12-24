@@ -1,5 +1,5 @@
 # 0149 — Several fit, never one; and a kind is a kind in both languages: two safety fixes in the firm-files reader
-status: review (Code A, 2026-12-23): read 1 killed (17 wrong of 600); the finding is Cowork's; taker: Code A, before 0147
+status: in progress (Code A, 2026-12-23): the last round (Cowork 20:50), frozen, read 1b next; taker: Code A, before 0147
 written: 2026-12-23 by Cowork · follows: 0139, 0148 (closed as read), 0144's schema-planning bench · hypothesis: 0139's
 
 ## Why
@@ -181,3 +181,26 @@ Tested on made-up tables. Nothing from Cedar Row or Paysages Laforêt is used: t
   - None is a twin across tables; the twin test (A and B) wasn't the cause. Read 2 still waits for Cowork's
     hand-written twins.
   - Nothing was tuned on this set; it stays read.
+- **The last round (Cowork 20:50): the guard on widened binds, and the fallback, measured once each.**
+  - Configuration (a). The spent test is a diagnostic, not a read: nothing from it went into a rule. Logs:
+    `schema_plan_0144_binder_{dev,spent}_0149_{guard,nowiden,noanswer}_2026-12-23.json` and
+    `firm_0149_brightwater_regression_2026-12-23.json`.
+  - Right / wrong, by language pair (question on schema), en-en, en-fr, fr-en, fr-fr:
+
+  | variant | dev right | dev wrong | spent right | spent wrong | Brightwater N right r1..r7 (0 wrong in all) |
+  |---|---|---|---|---|---|
+  | the guard (`CB_FIRM_WIDEN_GUARD=1`) | 606, 168, 72, 256 | 0 | 106, 15, 12, 63 | **1, 7, 1, 2** | 16, 29, 28, 25, 55, 62, 54 |
+  | glossary and concepts off | 524, 115, 42, 256 | 0, 0, **3**, 0 | 108, 7, 8, 63 | 0, 0, **1, 3** | 8, 21, 21, 17, 41, 49, 36 |
+  | no widened answer (`=all`) | 441, 27, 12, 256 | 0 | 106, 3, 6, 63 | 0 | 10, 26, 19, 17, 45, 54, 37 |
+
+  - **The guard leaves 11 of the 17**, so by the rule widening goes off.
+  - **Glossary and concepts off doesn't turn widening off:** its 7 wrongs are widened answers through the binder's
+    built-in word matching ("nom" to "Business name").
+  - **Taken: no widened answer (`CB_FIRM_WIDEN_GUARD=all`),** the Build's definition of a widened bind turned off:
+    0 wrong on dev, the spent test and Brightwater.
+  - **The cost:** cross-language answers nearly all go (dev en-fr 168 to 27, fr-en 72 to 12), and Brightwater's N
+    right falls by 3 to 21 a round. Brightwater's M right with it: 0, 20, 20, 11, 26, 23, 21.
+- **Frozen for read 1b:** `65f9a96`, configuration (a) with `CB_FIRM_WIDEN_GUARD=all`.
+- **Read 1b, registered before it is read:** frozen `65f9a96`, configuration (a) with `CB_FIRM_WIDEN_GUARD=all`; a
+  fresh test split, 600 samples, seed 4, sha256 `b2422dee6ca14296224d3d73103de526f0a9b7045fc5ee8782451c4b0c0fa460`;
+  the binder row, read once; kill at one wrong. If killed, 0149 closes as read, not passed (Cowork 20:50).

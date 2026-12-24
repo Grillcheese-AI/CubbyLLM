@@ -1,5 +1,5 @@
 {
- "what": "order 0149: Brightwater rounds 1-7, configuration (a), at the fixes' commit and with the strict variant (scratch, not committed); tw = twins as written (4b1b2c7); twh = plus header words not separating across tables (scratch); twh2 = plus one extra name token and one extra column (scratch); fx = the frozen build (de952ed and the FITTED count)",
+ "what": "order 0149: Brightwater rounds 1-7, configuration (a), at the fixes' commit and with the strict variant (scratch, not committed); tw = twins as written (4b1b2c7); twh = plus header words not separating across tables (scratch); twh2 = plus one extra name token and one extra column (scratch); fx = the frozen build (de952ed and the FITTED count); guard = CB_FIRM_WIDEN_GUARD=1; nowiden = glossary and concepts off; noanswer = CB_FIRM_WIDEN_GUARD=all (taken)",
  "rounds": {
   "r1": {
    "fix": {
@@ -45,6 +45,30 @@
    "fx": {
     "N": 20,
     "N_right": 17,
+    "M": 0,
+    "M_right": 0,
+    "absent_dont_know": 60,
+    "wrong": []
+   },
+   "guard": {
+    "N": 20,
+    "N_right": 16,
+    "M": 0,
+    "M_right": 0,
+    "absent_dont_know": 60,
+    "wrong": []
+   },
+   "nowiden": {
+    "N": 20,
+    "N_right": 8,
+    "M": 0,
+    "M_right": 0,
+    "absent_dont_know": 60,
+    "wrong": []
+   },
+   "noanswer": {
+    "N": 20,
+    "N_right": 10,
     "M": 0,
     "M_right": 0,
     "absent_dont_know": 60,
@@ -99,6 +123,30 @@
     "M_right": 26,
     "absent_dont_know": 60,
     "wrong": []
+   },
+   "guard": {
+    "N": 42,
+    "N_right": 29,
+    "M": 36,
+    "M_right": 26,
+    "absent_dont_know": 60,
+    "wrong": []
+   },
+   "nowiden": {
+    "N": 42,
+    "N_right": 21,
+    "M": 36,
+    "M_right": 19,
+    "absent_dont_know": 60,
+    "wrong": []
+   },
+   "noanswer": {
+    "N": 42,
+    "N_right": 26,
+    "M": 36,
+    "M_right": 20,
+    "absent_dont_know": 60,
+    "wrong": []
    }
   },
   "r3": {
@@ -147,6 +195,30 @@
     "N_right": 31,
     "M": 35,
     "M_right": 22,
+    "absent_dont_know": 60,
+    "wrong": []
+   },
+   "guard": {
+    "N": 47,
+    "N_right": 28,
+    "M": 35,
+    "M_right": 22,
+    "absent_dont_know": 60,
+    "wrong": []
+   },
+   "nowiden": {
+    "N": 47,
+    "N_right": 21,
+    "M": 35,
+    "M_right": 15,
+    "absent_dont_know": 60,
+    "wrong": []
+   },
+   "noanswer": {
+    "N": 47,
+    "N_right": 19,
+    "M": 35,
+    "M_right": 20,
     "absent_dont_know": 60,
     "wrong": []
    }
@@ -199,6 +271,30 @@
     "M_right": 18,
     "absent_dont_know": 60,
     "wrong": []
+   },
+   "guard": {
+    "N": 46,
+    "N_right": 25,
+    "M": 36,
+    "M_right": 18,
+    "absent_dont_know": 60,
+    "wrong": []
+   },
+   "nowiden": {
+    "N": 46,
+    "N_right": 17,
+    "M": 36,
+    "M_right": 12,
+    "absent_dont_know": 60,
+    "wrong": []
+   },
+   "noanswer": {
+    "N": 46,
+    "N_right": 17,
+    "M": 36,
+    "M_right": 11,
+    "absent_dont_know": 60,
+    "wrong": []
    }
   },
   "r5": {
@@ -247,6 +343,30 @@
     "N_right": 58,
     "M": 35,
     "M_right": 29,
+    "absent_dont_know": 60,
+    "wrong": []
+   },
+   "guard": {
+    "N": 76,
+    "N_right": 55,
+    "M": 35,
+    "M_right": 29,
+    "absent_dont_know": 60,
+    "wrong": []
+   },
+   "nowiden": {
+    "N": 76,
+    "N_right": 41,
+    "M": 35,
+    "M_right": 20,
+    "absent_dont_know": 60,
+    "wrong": []
+   },
+   "noanswer": {
+    "N": 76,
+    "N_right": 45,
+    "M": 35,
+    "M_right": 26,
     "absent_dont_know": 60,
     "wrong": []
    }
@@ -299,6 +419,30 @@
     "M_right": 27,
     "absent_dont_know": 60,
     "wrong": []
+   },
+   "guard": {
+    "N": 84,
+    "N_right": 62,
+    "M": 36,
+    "M_right": 27,
+    "absent_dont_know": 60,
+    "wrong": []
+   },
+   "nowiden": {
+    "N": 84,
+    "N_right": 49,
+    "M": 36,
+    "M_right": 22,
+    "absent_dont_know": 60,
+    "wrong": []
+   },
+   "noanswer": {
+    "N": 84,
+    "N_right": 54,
+    "M": 36,
+    "M_right": 23,
+    "absent_dont_know": 60,
+    "wrong": []
    }
   },
   "r7": {
@@ -347,6 +491,30 @@
     "N_right": 58,
     "M": 34,
     "M_right": 26,
+    "absent_dont_know": 60,
+    "wrong": []
+   },
+   "guard": {
+    "N": 81,
+    "N_right": 54,
+    "M": 34,
+    "M_right": 26,
+    "absent_dont_know": 60,
+    "wrong": []
+   },
+   "nowiden": {
+    "N": 81,
+    "N_right": 36,
+    "M": 34,
+    "M_right": 14,
+    "absent_dont_know": 60,
+    "wrong": []
+   },
+   "noanswer": {
+    "N": 81,
+    "N_right": 37,
+    "M": 34,
+    "M_right": 21,
     "absent_dont_know": 60,
     "wrong": []
    }
