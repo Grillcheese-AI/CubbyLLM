@@ -22,8 +22,13 @@ if str(ROOT / "tests" / "reasoning") not in sys.path:
 
 import pytest  # noqa: E402
 
-sys.path.insert(0, str(ROOT / "tools"))
-import suite_lock  # noqa: E402
+import importlib.util  # noqa: E402
+
+# tools/ is never put on sys.path: it holds a `queue.py`, which would shadow the standard library's in every spawned
+# worker (process pools inherit the path). The lock's module is loaded from its file and registered by name instead.
+_spec = importlib.util.spec_from_file_location("suite_lock", ROOT / "tools" / "suite_lock.py")
+suite_lock = sys.modules["suite_lock"] = importlib.util.module_from_spec(_spec)
+_spec.loader.exec_module(suite_lock)
 
 
 def pytest_sessionstart(session):

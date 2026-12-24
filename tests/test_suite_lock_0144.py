@@ -43,3 +43,13 @@ def test_free_it_takes_the_lock_and_finish_releases_it(monkeypatch):
     assert card_lock.held_by()["holder"] == suite_lock.HOLDER
     suite_lock.finish()
     assert card_lock.held_by() is None
+
+
+def test_the_tools_folder_is_never_on_the_path_so_queue_stays_the_standard_librarys():
+    """``tools/queue.py`` would shadow the standard library's ``queue`` in every spawned worker (a process pool inherits
+    the path): the 8 fact-store tests broke on it at 18e296b6. The conftest loads the lock's module from its file."""
+    import queue
+    import sys
+    tools = pathlib.Path(__file__).resolve().parent.parent / "tools"
+    assert all(pathlib.Path(p).resolve() != tools for p in sys.path if p)
+    assert pathlib.Path(queue.__file__).resolve().parent != tools
