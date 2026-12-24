@@ -16,6 +16,8 @@ Wired: STANDALONE (order 0139 step 3, behind ``CB_FIRM_TYPED``).
 """
 from __future__ import annotations
 
+import os
+
 from . import check
 from . import words as W
 
@@ -86,6 +88,12 @@ def certify(idx, typed, bound: dict, run_fn) -> dict:
     if len(hops) == 1 and "cell" in cell["place"]:     # several fit, never one (0149): every binding that certifies
         from . import several
         q = bound.get("question") or ""
+        if several.names_another(row, cell, q, want):
+            return {**out, "why": "names_another_column", "certified": True}
+        if os.environ.get(GUARD) == "all" and _header(q, cell)["widened"]:   # the fallback: no widened answer
+            return {**out, "why": "widened", "certified": True}
+        if os.environ.get(GUARD) == "1" and (alike := _widened_alike(typed, row, cell, q)):
+            return {**out, "why": "widened_ambiguous", "certified": True, "headers": alike}
         got = several.candidates(typed, row, cell, q, want)
         if got is None:                                  # a twin table with no single column of the kind
             return {**out, "why": "twin_unmatched", "certified": True}
@@ -101,11 +109,39 @@ def certify(idx, typed, bound: dict, run_fn) -> dict:
         if left[0][1] is not cell or len(left) > 1:      # one value: said once, every place named
             cell = left[0][1]
             return {**out, "kind": "answer", "why": None, "value": cell["value"], "type": cell["type"],
+                    **_header(q, cell),
                     "certified": True, "similarity": sim, "places": [c["place"] for _r, c in left],
                     "fact": f"{cell['value']} is the {cell['header'].lower()} of {left[0][0]['key']}"}
     places = [hc["place"] for _ht, _hr, hc in hops if hc is not cell] + [cell["place"]]
     return {**out, "kind": "answer", "why": None, "value": cell["value"], "type": cell["type"], "certified": True,
+            **_header(bound.get("question") or "", cell),
             "similarity": sim, "places": places, "fact": f"{t.obj} is the {t.rel} of {t.subj}"}
+
+
+GUARD = "CB_FIRM_WIDEN_GUARD"   # 0149: "1" a widened bind gives no value beside another column of its kind;
+                                # "all": no widened answer at all (the fallback); off: unchanged
+
+
+def _widened_alike(typed, row: dict, cell: dict, question: str) -> list[str]:
+    """The headers that could hold a widened bind's value: the bound one and every other column of the row of the
+    same kind (not the key, not the thing's own name); empty when the bind isn't widened or none is alike."""
+    from . import twins
+    from .binder import _own_names
+    if not _header(question, cell)["widened"]:
+        return []
+    k = twins.fine_kind(typed, row, cell)
+    names = _own_names(row)
+    alike = [c["header"] for c in row["cells"][1:] if c is not cell and c["header"] != cell["header"]
+             and W.fold(c["value"]) not in names and twins.fine_kind(typed, row, c) == k]
+    return [cell["header"]] + alike if alike else []
+
+
+def _header(question: str, cell: dict) -> dict:
+    """The header a reply answers from, and whether it was widened to (no word of the question is in it): a widened
+    reply names its header, so what it says is what the file says under that header (Cowork 19:52)."""
+    from . import several
+    head = several.tokens(cell["header"])
+    return {"header": cell["header"], "widened": not (head & several.tokens(question))}
 
 
 def _holds_alone(idx, r: dict, c: dict, question: str, want, run_fn) -> bool:

@@ -20,7 +20,7 @@ from __future__ import annotations
 
 import re
 
-from . import words as W
+from . import concepts, words as W
 
 __wiring__ = "STANDALONE"
 
@@ -35,6 +35,8 @@ KINDS = [  # (regex on the folded question, the types it takes); the first that 
     (r"^(?:has|have|is|are|was|were|does|did)\b|^est-ce\b", {"status", "text"}),   # a yes or no (YESNO)
 ]
 YESNO = {"status", "text"}
+ATTRIBUTES = set("cost costs price prices fee fees rate rates prix cout couts tarif tarifs taux "
+                 "honoraires amount amounts montant montants".split())                   # not "charge": "in charge" asks for a person                   # money words that name a column, not only a kind (0149)
 FRAMING = {"show", "shows", "say", "says", "give", "gives", "indicate", "indicates", "indique", "indiquent", "prevu",
            "prevus", "prevue", "prevues",                # how a file is asked about (fitted rule 17)
            "currently", "actuellement", "recorded", "enregistre", "according", "selon", "register", "registre",
@@ -68,7 +70,12 @@ FITTED = ("the row whose key is the mention, over rows that mention it", "never 
           # general, asked for by Cowork (17:22), not fitted to wording; prompted by r7-020:
           "the attribute picks the table: a file whose rows can't be told apart is left when its columns can't hold "
           "the attribute asked",
-          "a word can be in the row's name and be the ask-word: the name matched first, whole (general, Cowork 17:46)")
+          "a word can be in the row's name and be the ask-word: the name matched first, whole (general, Cowork 17:46)",
+          # order 0149 (Cowork 18:56, 19:34, 19:52); the twin test's B is fitted to dev's twins:
+          "several fit, never one: every binding that certifies is enumerated, the registered separation keeps one",
+          "twin tables by structure: their one column of the kind is a candidate; none or several refuses",
+          "a quoted span is the attribute; a named header of a kind not asked refuses; an alias inside a longer "
+          "unheld name is no mention", "an amount, a price, a rate, a fee or a cost names a column, never a kind")
 
 
 def _own_names(r: dict) -> set[str]:
@@ -103,9 +110,12 @@ def _by_words(typed, question: str) -> list[dict]:
     return [r for r, _w in longest] if len(names) == 1 else []
 
 
-def _by_alias(typed, f: str) -> list[dict]:
+def _by_alias(typed, f: str, spans: set[str] = frozenset()) -> list[dict]:
     """Rows named by an alias; a name inside a longer one named ("Saint-Rémi" in "Saint-Rémi Hydro") is no mention."""
     hits = [(r, a) for r in typed.rows for a in r["aliases"] if _named(f, a)]
+    if spans:                                            # 0149: "sufen" in "Anziden Sufen", a name no row holds
+        hits = [(r, a) for r, a in hits if not any(_named(sp, a) and sp != a and sp not in r["aliases"]
+                                                   for sp in spans)]
     names = {a for _r, a in hits}
     longest = {a for a in names if not any(a != b and _named(b, a) for b in names)}
     return [r for r in {id(r): r for r, a in hits if a in longest}.values()]
@@ -119,6 +129,12 @@ def kind_of(question: str) -> set[str] | None:
     return None
 
 
+def _quoted(question: str) -> set[str]:
+    """The folded words inside quotes (« », “ ”, " "), the question's own name for the attribute."""
+    spans = re.findall(r'[«“"]\s*([^»”"]+?)\s*[»”"]', question)
+    return {w for sp in spans for w in re.findall(r"[a-z0-9-]+", W.fold(sp))}
+
+
 def _named(f: str, name: str) -> bool:
     return len(name) >= 3 and re.search(r"(?<![\w-])" + re.escape(name) + r"(?![\w-])", f) is not None
 
@@ -130,12 +146,16 @@ def bind(typed, question: str) -> dict:
     want = kind_of(question)
     asked = W.ask(question)
     content = set(asked["content"]) | set(asked["types"])  # "paid" in "when was it paid": a column word
+    if quoted := _quoted(question):                     # 0149: a quoted span is the attribute, the rest is frame
+        content = {w for w in content if W.fold(w) in quoted or w in asked["codes"]}  # ("la valeur « stock »")
     own = [r for r in typed.rows if r["key"] and _named(f, W.fold(r["key"]))]
     keys = {W.fold(r["key"]) for r in own}               # a key inside a longer key named is no mention ("Surveyor")
     own = [r for r in own if not any(k != W.fold(r["key"]) and _named(k, W.fold(r["key"])) for k in keys)]
     if len({(r["file"], r["key"]) for r in own}) > 1 and len({W.fold(r["key"]) for r in own}) > 1:
         return {"bound": False, "why": "two_things"}
-    rows = own or _by_alias(typed, f)
+    spans = {re.sub(r"(?:'s|')(?=\s|$)", "", W.fold(m))                    # "Okafor's": the name, not its 's
+             for m in re.findall(r"\b[A-ZÀ-Ý][\w'’-]+(?:\s+[A-ZÀ-Ý][\w'’-]+)+", question.replace("’", "'"))}
+    rows = own or _by_alias(typed, f, spans)
     by_words = False
     if not rows:
         rows = _by_words(typed, question)
@@ -199,8 +219,10 @@ def bind(typed, question: str) -> dict:
         return {"bound": False, "why": "two_attributes"}
     row, cell = cands[0]
     used = named_words | {w for w in content if hits(w, cell)}
+    used |= {w for w in content if W.stem(w) in concepts.shared_of(cell["header"])}   # a shared ask-word chooses no
     if want is not None:                                 # excused means enforced: a kind word is used only when the
-        used |= set(asked["types"])                      # answer's cell must have that kind (r6-010)
+        used |= set(asked["types"]) - ATTRIBUTES         # answer's cell must have that kind (r6-010); a price, a rate
+                                                         # or a fee names a column and must be fitted (0149)
     if want == YESNO:                                    # a yes or no names the value it asks about ("complete")
         used |= {w for w in content if W.found(w, W.bag(cell["value"]))}
     used |= _source_words(typed, content)
@@ -262,8 +284,8 @@ def _join(typed, cands, want) -> dict | None:
 
 def _kind_word(word: str, want: set[str] | None) -> bool:
     """A content word that only says the kind asked ("date" in "what date", "status" with no Status column named)."""
-    kinds = {"date", "year", "annee", "status", "statut", "etat", "amount", "montant", "number", "numero", "much",
-             "many", "combien", "fee", "cost", "price", "rate"}
+    kinds = {"date", "year", "annee", "status", "statut", "etat", "number", "numero", "much", "many",
+             "combien"}                                  # 0149: an amount, a fee, a price, a rate name columns
     return want is not None and W.stem(word) in {W.stem(k) for k in kinds}
 
 

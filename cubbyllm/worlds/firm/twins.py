@@ -52,7 +52,7 @@ def _tables(typed) -> dict:
                 shape = concepts.shape_of([c["value"] for c in cells])
                 kind = shape if shape in ("email", "phone") else kind
             kinds[head] = kind
-        got[t] = {"rows": rows[t], "kinds": kinds}
+        got[t] = {"rows": rows[t], "kinds": kinds}       # (and ("fine", header) -> text kind, filled as asked)
     typed._twin_tables = got
     return got
 
@@ -68,9 +68,11 @@ def are_twins(typed, a: tuple, b: tuple) -> bool:
     kb = next(iter(tb["kinds"].values()), None)
     if ka != kb:
         return False
-    if name_tokens(*a) == name_tokens(*b):
+    na, nb = name_tokens(*a), name_tokens(*b)          # the same, or one the other's plus exactly one (B, fitted)
+    if na == nb or (na and nb and (na <= nb or nb <= na) and len(na ^ nb) == 1):
         return True
-    return collections.Counter(ta["kinds"].values()) == collections.Counter(tb["kinds"].values())
+    ca, cb = collections.Counter(ta["kinds"].values()), collections.Counter(tb["kinds"].values())
+    return sum(((ca - cb) + (cb - ca)).values()) <= 1   # kinds differing by at most one column (B, fitted)
 
 
 def in_twins(typed, row: dict, cell: dict) -> tuple[list[tuple[dict, dict]], list[tuple], bool]:
@@ -91,3 +93,35 @@ def in_twins(typed, row: dict, cell: dict) -> tuple[list[tuple[dict, dict]], lis
             if W.fold(r["key"]) == key:
                 out += [(r, c) for c in r["cells"][1:] if c["header"] == heads[0] and "cell" in c["place"]]
     return out, seen, False
+
+
+_JOIN = {"and", "et", "&", "de", "of", "du", "des"}
+
+
+def text_kind(values) -> str:
+    """A text column's kind from its values alone (0149, the guard): code, name, label or text."""
+    vals = [str(v).strip() for v in values if str(v).strip()]
+    if not vals:
+        return "text"
+    if all(any(ch.isdigit() for ch in v) and " " not in v for v in vals):
+        return "code"
+    def name(v):
+        ws = v.split()
+        return 2 <= len(ws) <= 4 and all(w[0].isupper() or w.lower() in _JOIN for w in ws) and ws[0][0].isupper()
+    if all(name(v) for v in vals):
+        return "name"
+    if all(1 <= len(v.split()) <= 3 and not any(w[0].isupper() for w in v.split()) for v in vals):
+        return "label"
+    return "text"
+
+
+def fine_kind(typed, row: dict, cell: dict) -> str:
+    """The column's kind for the guard on widened binds: ``kind``, with text split by ``text_kind``."""
+    k = kind(typed, row, cell)
+    if k != "text":
+        return k
+    tab = _tables(typed)[(row["file"], row.get("sheet"))]
+    key = ("fine", cell["header"])
+    if key not in tab:
+        tab[key] = text_kind(c["value"] for r in tab["rows"] for c in r["cells"] if c["header"] == cell["header"])
+    return tab[key]

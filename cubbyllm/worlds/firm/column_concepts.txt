@@ -13,7 +13,7 @@ extension: extension ext poste | number numero extension poste dial | any
 email: email courriel mail | email mail write address adresse courriel reach contact ecrire | email
 role: title role position job function fonction poste | title position job role works fonction poste emploi metier | text
 department: department dept team service division unit equipe | department team service division unit equipe | text
-manager: lead manager head supervisor owner responsible responsable chef gestionnaire superviseur | charge leads lead runs manages managed heads head responsible supervises oversees owner dirige gere responsable | text
+manager: lead manager head supervisor owner responsible responsable chef gestionnaire superviseur superieur reports | chef charge leads lead runs manages managed heads head responsible supervises oversees owner dirige gere responsable | text
 issue_date: issued issue delivered emission delivrance | issued issue granted delivered obtained emis delivre obtenu | date
 expiry: expiry expires expiration expiring until valid | expire expires expiring expiry valid lapse lapses expirer | date
 renewal: renewal renew renouvellement | renew renewed renewal renouveler | date
@@ -33,3 +33,4 @@ hours: hours hrs heures | hours heures | number
 rate: rate taux tarif | rate charge charges billed bills taux tarif | number
 site: site location lieu emplacement | site located location lieu emplacement | text
 model: model make brand modele marque | model make brand modele marque | text
+org_name: company entreprise societe business organisation organisme firm raison | name nom names noms | text

@@ -43,8 +43,19 @@ def _lines() -> list[tuple[str, list[str], list[str], str]]:
 
 @functools.lru_cache(maxsize=1)
 def table() -> tuple[tuple[str, frozenset[str], frozenset[str], str], ...]:
-    """(concept, header stems, ask stems, shape) for every line of ``column_concepts.txt``."""
-    return tuple((n, frozenset(W.stem(w) for w in h), frozenset(W.stem(w) for w in a), s) for n, h, a, s in _lines())
+    """(concept, header stems, ask stems, shape) for every line of ``column_concepts.txt``; an ask-word listed under
+    more than one concept widens to none (0149: it can't say which)."""
+    shared = _shared()
+    return tuple((n, frozenset(W.stem(w) for w in h), frozenset(W.stem(w) for w in a) - shared, s)
+                 for n, h, a, s in _lines())
+
+
+@functools.lru_cache(maxsize=1)
+def _shared() -> frozenset[str]:
+    """The ask stems more than one concept lists."""
+    import collections
+    n = collections.Counter(st for _n, _h, a, _s in _lines() for st in {W.stem(w) for w in a})
+    return frozenset(st for st, k in n.items() if k > 1)
 
 
 EMAIL = re.compile(r"^\S+@\S+\.\S+$")
@@ -86,7 +97,9 @@ def asks_for(header: str, shape: str | None = None) -> set[str]:
 @functools.lru_cache(maxsize=1)
 def _raw() -> tuple[tuple[frozenset[str], frozenset[str], str], ...]:
     """(header stems, ask words as written, shape) per concept, for the lexicon to widen (``lexicon_mount``)."""
-    return tuple((frozenset(W.stem(w) for w in h), frozenset(a), s) for _n, h, a, s in _lines())
+    shared = _shared()
+    return tuple((frozenset(W.stem(w) for w in h), frozenset(w for w in a if W.stem(w) not in shared), s)
+                 for _n, h, a, s in _lines())
 
 
 def ask_words(header: str, shape: str | None = None) -> set[str]:
@@ -95,3 +108,12 @@ def ask_words(header: str, shape: str | None = None) -> set[str]:
         return set()
     words = W.bag(header or "")
     return set().union(*(asks for heads, asks, s in _raw() if heads & words and _fits(s, shape)))
+
+
+def shared_of(header: str) -> set[str]:
+    """The shared ask stems a header's own concepts list: they choose no column, but where the column was bound by
+    another word they aren't left over ("number" in "serial number"); empty when the flag is off."""
+    if not on():
+        return set()
+    words, shared = W.bag(header or ""), _shared()
+    return {st for _n, h, a, _s in _lines() if {W.stem(w) for w in h} & words for st in {W.stem(w) for w in a} & shared}

@@ -65,7 +65,15 @@ def make_firm(rng, trade: str, lang: str, split: str) -> dict:
         (stem_en, stem_fr), (key_en, key_fr), prefix, concepts = V.TABLES[t]
         stem = stem_en if lang == "en" else stem_fr
         if n >= len(types):
-            stem += rng.choice(["_2024", "_north", "_old", "_site2"]) if lang == "en" else rng.choice(["_2024", "_nord", "_ancien", "_site2"])
+            sufs = ["_2024", "_north", "_old", "_site2"] if lang == "en" else ["_2024", "_nord", "_ancien", "_site2"]
+            used = {tb["file"] for tb in tables}
+            suf = rng.choice(sufs)
+            if f"{stem}{suf}.csv" in used:   # 0149: a name used twice lost a table
+                left = [x for x in sufs if f"{stem}{x}.csv" not in used]
+                if not left:
+                    continue
+                suf = rng.choice(left)
+            stem += suf
         heads = [{"name": key_en if lang == "en" else key_fr, "kind": "id" if prefix else "text", "concept": "key"}]
         for c in concepts:
             wordings = V.split_half(V.CONCEPTS[c][1 if lang == "en" else 2], split)
@@ -171,8 +179,14 @@ def _refusal(rng, firm, fam, q_lang, split, why):
         k = f"{r[0].split('-')[0]}-{rng.randint(1000, 1999)}" if "-" in r[0] else V.name(rng)
     elif why == "no_attribute":
         held = {x["concept"] for t2, _r in _rows_of(firm, r[0]) for x in t2["headers"]}
+        heads = {fold(x["name"]) for t2, _r in _rows_of(firm, r[0]) for x in t2["headers"]}
+        held |= {o for c in held for o in V.FITS.get(c, ())}   # 0149: a rate is a price, a price a rate
         absent = [c for c in V.CONCEPTS if c not in held]
-        h = rng.choice(V.split_half(V.CONCEPTS[rng.choice(absent)][2 if fr else 1], split))
+        words = V.split_half(V.CONCEPTS[rng.choice(absent)][2 if fr else 1], split)
+        words = [w for w in words if fold(w) not in heads]   # 0149: never a header the key's tables hold
+        if not words:
+            return None
+        h = rng.choice(words)
     elif why == "two_things":                            # one key in several tables, one concept, values apart
         def vals(key, c):
             return [(tt["file"], rr[i]) for tt, rr in _rows_of(firm, key) for i, x in enumerate(tt["headers"]) if x["concept"] == c]

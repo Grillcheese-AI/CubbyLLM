@@ -50,6 +50,7 @@ kind (``twins``). In each other file holding the key: the binder's own binding o
     asked = W.ask(question)
     content = set(asked["content"]) | set(asked["types"])
     fit = {w for w in content if hits(w, cell) and not _kind_word(w, want)}
+    from . import twins
     key = W.fold(row["key"])
     out = [(row, cell)]
     for c in row["cells"][1:]:
@@ -57,9 +58,9 @@ kind (``twins``). In each other file holding the key: the binder's own binding o
             continue
         if W.fold(c["value"]) == key or W.fold(c["value"]) in _own_names(row):
             continue
-        if fit and all(hits(w, c) for w in fit):
-            out.append((row, c))
-    from . import twins
+        if fit and (all(hits(w, c) for w in fit)        # it fits every word the bound column fits, or it is of the
+                    or (twins.kind(typed, row, c) == twins.kind(typed, row, cell) and any(hits(w, c) for w in fit))):
+            out.append((row, c))                         # bound column's kind and fits one of them, as in a twin
     got, seen, refuse = twins.in_twins(typed, row, cell)  # twin tables, by structure: their one column of the kind
     if refuse:
         return None
@@ -98,7 +99,8 @@ def separate(question: str, cands: list[tuple[dict, dict]], want) -> list[tuple[
     asked = W.ask(question)
     words = {t for w in set(asked["content"]) | set(asked["types"]) for t in tokens(w)}
     words = {w for w in words if w not in FRAMING and not _kind_word(w, want)}
-    own = [own_tokens(r, c) for r, c in cands]
+    spans = len({(r["file"], r.get("sheet")) for r, _c in cands}) > 1   # across tables, a header never separates
+    own = [own_tokens(r, c) - (tokens(c["header"]) if spans else set()) for r, c in cands]
     seps = [w for w in words if sum(w in o for o in own) == 1]
     keep = [rc for rc, o in zip(cands, own) if any(w in o for w in seps)]
     return keep if len(keep) == 1 else cands
@@ -119,3 +121,16 @@ def elsewhere(typed, question: str, left: list[tuple[dict, dict]], want) -> bool
         if any(w in theirs and w not in mine for w in words):
             return True
     return False
+
+
+def names_another(row: dict, cell: dict, question: str, want) -> bool:
+    """The question names another column of the row by its whole header, and that column's kind isn't the kind
+    asked, and no word of the question fits the bound column ("Quand était le Adresse courriel de K-627 ?" bound
+    to a date by "quand" alone): the reply refuses (Cowork 19:52)."""
+    from .binder import hits
+    asked = W.ask(question)
+    if not want or any(hits(w, cell) for w in set(asked["content"]) | set(asked["types"])):
+        return False                                     # only a column bound by the kind alone ("quand")
+    q = tokens(question)
+    return any(c is not cell and c["header"] != cell["header"] and (h := tokens(c["header"])) and h <= q
+               and c["type"] not in want for c in row["cells"][1:])   # the key names the thing, not an attribute
