@@ -84,6 +84,10 @@ Progress so far (Code A, 2026-12-23). Item 4 waits on Nick (Cowork 22:03), and t
     refused. 6 true turns were lost to the loop's tier (item 6).
   - Log: [`claims_0147_baseline_store_2026-12-23.score.json`](../../validation/logs/claims_0147_baseline_store_2026-12-23.score.json),
     with the turns and the boot's record beside it.
+- **The freeze (2026-12-24, 11:45): `a2912a5d`.** Every item is built (1 to 6, item 4 on Nick's yes); the after reads
+  run on this commit and nothing of 0147 changes after it. Code C's 0152 (the "ended" tier) and 0153 (the subject
+  placed by the host) are **not merged** at the freeze: only their order files are on master. The claim check reads
+  tiers closed (`NOW_TIERS`), so 0152's tier gives no "yes" when it lands.
 - **A void first run, kept:** [`claims_0147_baseline_void_store_2026-12-23.score.json`](../../validation/logs/claims_0147_baseline_void_store_2026-12-23.score.json).
   It ran in CubbyLLM's own environment, not the stack's Python, and 276 of 600 turns failed with `emit_error: No
   module named 'grilly.infer'`. It measured the Python, not the loop (Cowork, 22:03). The reader now stops a bench
@@ -101,7 +105,20 @@ Progress so far (Code A, 2026-12-23). Item 4 waits on Nick (Cowork 22:03), and t
     `attributed`;
   - items 5 and 6, measured, not fitted: the bench scores coverage by claim, all, EN and FR, and the true turns
     lost to the tier.
-- **Not built:** item 4 (a prominence measure), on Nick's decision. It would set aside 0043's "nothing is ranked",
-  which Nick approved. My probe and proposal are in
-  [`prominence_probe_0147_2026-12-23.json`](../../validation/logs/prominence_probe_0147_2026-12-23.json).
+- **Item 4, built on Nick's yes, as said to Code A** (in Code A's session, 2026-12-24, about 02:30; not seen in
+  Cowork's session, which has asked him to confirm there): `CB_CLAIM_PROMINENT`, off by default; commit
+  `32ec832`. 0043's "nothing is ranked" is set aside for claims only.
+  - A claim's short name is taken as its one item when that item has at least 20x the runner-up's in-links in the
+    store and at least 100 of its own, over every item the name labels or aliases (up to 400). The item must be one
+    of the loop's namesakes; the loop's walk then runs pinned to it, and the reply names it in full. Otherwise the
+    name is asked back, as before.
+  - The question as put to him: "Should the claim check be allowed to pick the far most-linked item for a short name
+    (20x the runner-up and at least 100 links), and say its full name in the reply, as an exception to 0043's
+    'nothing is ranked' rule?" His words: "yes for item 4".
+  - The namesake check still guards every "no".
+  - Found on the way: a namesake the asker chose on the board went to the loop unpinned (the claim check skipped
+    asking back, but its question wasn't pinned). The ask now runs under that pin too
+    (`test_a_namesake_the_asker_chose_runs_the_loops_walk_pinned_to_it`).
+  - Probe and margin: [`prominence_probe_0147_2026-12-23.json`](../../validation/logs/prominence_probe_0147_2026-12-23.json).
+    Not measured yet on the bench: the after read runs with `--items --prominent` once the card is free.
 

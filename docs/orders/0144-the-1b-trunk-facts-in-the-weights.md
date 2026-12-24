@@ -263,6 +263,28 @@ carry to new wording.
     - 96 of 106 no-plan samples refused;
     - 2 wrong, both a look-alike's value (one of the values that fit);
     - 8 "the files disagree".
+- **The property list** (Code A, 2026-12-22; Cowork approved it as written, 2026-12-23 00:32): the lists per kind in
+  `validation/builders/core_facts_0144.py` (`PROPS`). Dated values are kept with their date, a current holder with none
+  said "as of" the dump. P31 is kept when its value has 30 or more Wikipedias, else up P279 at most two steps, else
+  dropped.
+- **The pilot, 1,000 entities** (`47257f6`; log
+  [`core_facts_0144_pilot_2026-12-23.json`](../../validation/logs/core_facts_0144_pilot_2026-12-23.json)):
+  - ranked by Wikimedia's sitelinks table of 2026-12-01 (365 Wikipedias); the 1,000th entity has 170;
+  - kinds: place 456, other 312, person 116, work 56, taxon 37, organisation 17, event 6; 6.0 facts an entity;
+  - **the four rules it showed, as ruled** (Cowork, 2026-12-23 04:35): calendar items skipped; Wikimedia's own pages
+    skipped; place before organisation; an event needs its own date (P585, P580 or P582). An ended statement is kept,
+    said "until <year>" or "from <year> until <year>", and goes to the held-out new-wording set too. An end with no
+    readable year is dropped.
+  - The date gap: the ranking is a year newer than the facts (2026-12 against the 2025-12-29 dump).
+- **The frames** (Code A, 2026-12-24): `validation/builders/frames_0144.json` and `frames_0144.py`.
+  - 6 per property per language, English and French, for all 59 properties on the list. The value is always last, so
+    a read asks with the sentence up to it. The last 2 of each list are held out of training (`frame(..., "train")`
+    raises on them).
+  - A dated fact opens with its date, in the tense the date asks for ("On 1 January 2023, the population of Naples was
+    913462."; "Jusqu'en 1792, ..."). French dates are said in French.
+  - Written by Code A, as Nick's rule of 2026-11-10 allows; every value is Wikidata's.
+  - Tests: `tests/builders/test_frames_0144.py` (6). A sample on the pilot's facts, one training and one held-out frame
+    per property and language: [`frames_0144_sample_2026-12-24.md`](../../validation/logs/frames_0144_sample_2026-12-24.md).
 - **Commits:**
 - **Files:**
 - **Tests:**
