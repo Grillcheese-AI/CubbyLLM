@@ -64,6 +64,23 @@ A fresh set from 0150's sampler, the same six classes of 40, with a salt Cowork 
 - "The B classes give the same counts" would have failed on an improvement: 16 of B's refusals come from placement
   and should now be answered.
 
+**Added on 2026-12-24, before the freeze,** from 0152's read. Two answers there were certified on a shared name:
+"Siam" was placed on Thailand, which holds it as an alias, and "Gambie" on today's Gambia. Each was picked by the
+asked relation, with no ask-back.
+- **Build, item 4, made exact: 0043's rule holds at placement.**
+  - The asked relation narrows the items that carry the name to those that carry the relation.
+  - If more than one is left, 0043 decides, unchanged: nothing is ranked, two of a kind are never separated, and
+    they are asked back with each named in full, or said once when they all give the same value.
+  - The relation never picks one of several that all carry it. Search order decides nothing.
+- **Code C first traces the two rows** through 0043's rule: which step picked, and whether the rule is on in the
+  served path. Development for this is 0152's set, which is spent.
+- **The sampler records on every question** how many items carry the asked name, and how many of them carry the
+  asked relation.
+- **A line added:** a value said on a shared name while more than one namesake carries the relation and their
+  values differ: 0 of 240. Kill: one. It holds whichever item the set took as the truth.
+- **Reported, no line:** the shared-name questions by outcome (asked back; one fits and answered; agreed and said
+  once; refused).
+
 ## Constraints
 - Truth comes only from the store. No model supplies it.
 - 0147 is being built beside this in the claim check (Code A). Its subject guard reads what the loop placed; say in
