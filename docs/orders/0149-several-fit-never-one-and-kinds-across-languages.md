@@ -149,4 +149,7 @@ Tested on made-up tables. Nothing from Cedar Row or Paysages Laforêt is used: t
   - Dev was read many times while building: it's development, and its 0 says nothing held out.
 - **Tests:** `tests/worlds/test_firm_several_0149.py`, `test_firm_twins_0149.py`, `test_firm_kinds_0149.py`,
   `tests/validation/test_several_0149.py`; firm and guard suites 302 passed, 1 skipped.
-
+- **Read 1, registered before it is read** (Code A, 2026-12-23): frozen commit `90c1af97fb4f`; a fresh test split
+  (families Q3 and Q6, the held-out trades and wordings), 600 samples, seed 3, sha256
+  `9b0a336a23f5eebfe9710819a489d1ca0b4abc21a596bf503898215e58406423`; the binder row, configuration (a), read once;
+  kill at one wrong.
