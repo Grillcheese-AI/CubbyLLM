@@ -30,16 +30,26 @@ __wiring__ = "STANDALONE"
 
 FLAG = "CB_REQUEST_KIND"
 
-IMAGINE = (
+IMAGINE = (  # verbs and frames of imagining or depicting (0145, Cowork 18:53: never a noun for a thing)
     # EN
-    "draw", "drawing", "paint", "painting", "sketch", "illustrate", "illustration", "imagine", "imagined",
-    "picture of", "story", "tale", "poem", "poetry", "fable", "fairy tale", "what if", "pretend", "make believe",
-    "fantasy", "fictional", "dream", "daydream", "cartoon", "comic", "myth", "legend", "describe a world",
+    "draw", "paint", "sketch", "illustrate", "imagine", "imagined", "picture a", "what if", "pretend",
+    "make believe", "daydream", "dream up", "describe a world", "fictional",
     # FR
-    "dessine", "dessiner", "dessin", "peins", "peindre", "peinture", "esquisse", "illustre", "illustrer",
-    "imagine", "imaginer", "imaginons", "histoire", "conte", "poème", "poésie", "fable", "et si", "fais semblant",
-    "faisons semblant", "fantaisie", "fictif", "fictive", "rêve", "bande dessinée", "mythe", "légende",
+    "dessine", "dessiner", "peins", "peindre", "illustre", "illustrer", "imagine", "imaginer", "imaginons", "et si",
+    "fais semblant", "faisons semblant", "fictif", "fictive",
 )
+# Nouns for a work: an imagine cue only when a verb of making or telling governs them ("write a story", "tell me a
+# poem", "fais un dessin") or a possessive frames them ("in my comic"). Alone they may name a thing one can build,
+# hang or carry ("hang a 390 kg painting", the bench's dev finding), and then they decide nothing.
+WORKS = ("story", "stories", "tale", "poem", "poetry", "fable", "fairy tale", "fantasy", "myth", "legend", "cartoon",
+         "comic", "drawing", "painting", "illustration", "picture", "dream",
+         "histoire", "conte", "poème", "poésie", "fable", "fantaisie", "rêve", "bande dessinée", "mythe", "légende",
+         "dessin", "peinture")
+_TELL = (r"(?:write|writes|tell|tells|compose|create|invent|make up|give me|read me|sing|do|make|"
+         r"écris|écrire|raconte|raconter|compose|composer|invente|inventer|crée|créer|fais|faire|chante)")
+_FRAMED = re.compile(r"(?:\b" + _TELL + r"\b(?:\W+[\w'-]+){0,3}?|\b(?:my|our|your|in a|in the|mon|ma|mes|notre|votre|"
+                     r"dans une?|dans la|dans le)\b(?:\W+[\w'-]+){0,2}?)\W+(" +
+                     "|".join(re.escape(w) for w in sorted(WORKS, key=len, reverse=True)) + r")\b", re.I)
 MAKE = (
     # EN
     "build", "building", "construct", "construction", "make", "assemble", "fabricate", "manufacture", "design",
@@ -134,7 +144,8 @@ def body_of(text: str) -> str:
 def kind_of(text: str) -> RequestKind:
     """The request's kind, its body (make only) and the cues that decided it."""
     t = _norm(text)
-    imagine, make, how = _found(t, IMAGINE), _found(t, MAKE), _found(t, HOW_TO)
+    imagine = sorted(_found(t, IMAGINE) + [(m.start(1), m.group(1).lower()) for m in _FRAMED.finditer(t)])
+    make, how = _found(t, MAKE), _found(t, HOW_TO)
     if imagine and make and how and how[0][0] < make[0][0]:
         return RequestKind("make", body_of(text), tuple(w for _, w in how + make),
                            "a make word in a how-to frame wins over an imagine word")

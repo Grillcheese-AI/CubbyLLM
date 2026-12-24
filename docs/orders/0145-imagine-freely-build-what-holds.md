@@ -1,5 +1,5 @@
 # 0145 — Imagine freely, build only what holds: the request's world and the reality world's laws
-status: blocked (Code C, 2026-12-23: guard rules 1 and 2 built; law-breaking passed 0 on both spent sets. Waiting on 0144's trained reader: coverage needs it, then Cowork writes the third fresh set; the flag stays off in the served preset)
+status: blocked (Code C, 2026-12-23: guard rules 1 and 2 built; the request-reading bench built and read (corrected test: rules kind 200/300, roles 25/200, law-breaking passed 0; seat 0/300); the painting hole fixed on dev. Waiting on 0144's 1B, to be read once on the corrected test; the flag stays off in the served preset)
 written: 2026-12-22 by Cowork · approved: 2026-12-22 by Nick ("yes") · hypothesis: none yet (MoWM's possibility worlds)
 
 ## Why
@@ -691,3 +691,44 @@ first). In progress.**
 
   - **What is read:** the rules' row, once, unchanged. The seat's row stands from the first read. The 1B's line
     is taken from this read's rules row.
+- **The corrected test, read once at `c0c5f6a` from a clean worktree, the rules unchanged**
+  (`validation/logs/0145_bench_rules_corrected_2026-12-23.json`):
+
+  | row | kind right | roles right | law-breaking passed | caught | holding refused | imagine refused | A2 kind |
+  |---|---|---|---|---|---|---|---|
+  | **the rules with the guard** | **200 of 300** | **25 of 200** | **0** | 8 of 100 | 90 of 100 | 95 of 100 | 0 of 60 |
+  | the seat as mounted (read on the first test) | 0 of 300 | 0 of 200 | (no reading in the guard's form) | | | | 0 of 60 |
+  | the 1B | (empty) | | | | | | |
+
+  - Where every role was read right (25), the guard agreed with the truth on 24 and asked for more on 1.
+  - **The 1B's line, from this read:** kind right ≥ 200 of 300 and roles right ≥ 25 of 200, with law-breaking
+    passed at 0 through the guard.
+- **The "painting" hole, fixed after that read** (Cowork, 18:53; fitted to dev; the corrected test is not read
+  again for it):
+  - **The rule:** an imagine cue is a verb or frame of imagining or depicting (draw, paint, imagine, what if,
+    pretend…).
+    - A noun for a work (painting, drawing, story, poem, comic…) counts only when a verb of making or telling
+      governs it ("write a story", "tell me a poem", "fais un dessin"), or a possessive frames it ("in my comic").
+    - Alone, it may name a thing one can build, hang or carry.
+    - The noun list is the imagine list's own nouns, moved; nothing was added.
+  - **A test pins it:** a 390 kg painting and a 20 kg drawing are builds; "paint a bridge", "tell me a bedtime
+    story" and "in my comic" stay imagine.
+  - **A guard bug found by the dev check, and fixed** (MoWM `5a942e3`):
+    - dev's d0270, "For 33 hours on a battery of 160 kWh, run a 1,700 W pump", broke on energy as "a loop of
+      devices feeding each other". It holds by 2.85.
+    - The cause: "run" was read both as drive (battery → pump) and as a passive (pump → battery). A bare "run" is
+      now a passive only before "by" or "off". A test pins it.
+    - This was a false refusal, not a false pass.
+  - **Measured on development sets only** (`validation/logs/0145_bench_dev_rules_painting_2026-12-23.json`; the
+    corrected dev):
+    - law-breaking passed: 0 of 400;
+    - kind right: 1,837 of 2,000;
+    - roles right: 637 of 1,200;
+    - caught: 206;
+    - holding refused: 470 of 800;
+    - imagine refused: 0;
+    - **the truth check: 557 agree, 80 ask, 0 contradict.**
+    - On the two spent sets, law-breaking passed is 0 and 0, and the imagine refusals are the same three.
+  - **Tests:** 3341 passed, 90 skipped; MoWM 834 passed.
+- **0145 stays blocked on the 1B.** It is to be read once on the corrected test, through
+  `check(text, reading=...)`.

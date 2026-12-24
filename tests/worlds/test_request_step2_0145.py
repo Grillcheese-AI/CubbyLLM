@@ -107,3 +107,15 @@ def test_a_statement_that_claims_a_drive_is_a_build_to_check():
     assert kind_of("Une éolienne sur une voiture qui la fait avancer sans carburant.").kind == "make"
     assert kind_of("Does a wind turbine drive a car?").kind == "ask"  # a question stays a question
     assert kind_of("My car broke down this morning.").kind == "ask"
+
+
+def test_an_imagine_cue_is_a_verb_never_a_noun_for_a_thing():
+    """0145 (Cowork, 18:53): "hang a 390 kg painting" was taken as imagine and never checked."""
+    from cubbyllm.worlds.request_kind import kind_of
+    assert kind_of("Hang a 390 kg painting from a hook rated 660 N.").kind == "make"
+    assert kind_of("Accroche une peinture de 40 kg à un crochet de 200 N.").kind == "make"
+    assert kind_of("Carry the 20 kg drawing up the stairs.").kind == "make"
+    assert kind_of("Paint a bridge 3 km long.").kind == "imagine"
+    assert kind_of("Tell me a bedtime story about a 9 tonne dragon.").kind == "imagine"
+    assert kind_of("In my comic, the hero throws a 40 t truck.").kind == "imagine"
+    assert kind_of("Fais un dessin d'un pont de 3 km.").kind == "imagine"
