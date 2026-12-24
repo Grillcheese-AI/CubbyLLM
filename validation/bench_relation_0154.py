@@ -28,7 +28,7 @@ import bench_loop_wrongs_0150 as B  # noqa: E402
 
 __wiring__ = "STANDALONE"
 
-SET_SHA_PINNED = ""                                       # the fresh set's sha256, pinned after the freeze (Cowork's salt)
+SET_SHA_PINNED = "3bd7ce7bc1ca4e0de73fedc66f59b92ca2e610fad8feca258a2ca2b2c82bd801"  # built 2026-12-24 with cw0154-603c18f162654c92
 ARMS = {"base": {"CB_PLACE_SUBJECT": "1"}, "new": {"CB_PLACE_SUBJECT": "1", "CB_PLACE_RELATION": "1"}}
 
 
