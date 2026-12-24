@@ -210,3 +210,13 @@ much, and it was Cowork's error to add it uncounted.
   seen: the build is `10b497a`'s placement, and none of 0153's code has changed since. The merges from master
   brought in Code A's 0147 item 4 (`claim_prominent.py`, `claim_say.py`, `claim_turn.py`), behind
   `CB_CLAIM_PROMINENT`, which is off in the read.
+- **Frozen (Code C, 2026-12-24).** The build is the commit that adds this line. The acceptance read runs from a clean
+  worktree at it.
+  - **The bench:** `validation/bench_subject_0153.py`. It is 0150's read (`bench_loop_wrongs_0150.run`, the served
+    row) with `CB_PLACE_SUBJECT=1`. It refuses to run until the set's sha256 is pinned in it.
+  - **The set builder:** `validation/builders/subject_set_0153.py`, run as
+    `python -I validation/builders/subject_set_0153.py $CUBBY_DATASETS/wikidata_0109/_partial_sitelinked_pages_only.jsonl $CUBBY_DATASETS/benches/loop_wrongs_0150/set.jsonl $CUBBY_DATASETS/benches/subject_0153 --salt <Cowork's salt>`.
+  - **A dry run with a throwaway salt**, to scratch and not kept, checked only its shape: 240 questions, six classes
+    of 40, 60 per language and relation, no person 0150 asked, the namesakes recorded on every row. None of its
+    questions was read.
+  - **The scorer:** `validation/subject_0153_score.py`.
