@@ -207,4 +207,6 @@ much, and it was Cowork's error to add it uncounted.
 - **The store-less fallback** is reported above, off the card (A 207, B 120 of the whole label offered), and covered
   by the tests. It is not gated.
 - **Ready to freeze at this commit.** No line was missed on development. No rule was written after the read was
-  seen: the build is `10b497a`'s placement, and nothing in `cubbyllm/` or `cubby_serve/` has changed since.
+  seen: the build is `10b497a`'s placement, and none of 0153's code has changed since. The merges from master
+  brought in Code A's 0147 item 4 (`claim_prominent.py`, `claim_say.py`, `claim_turn.py`), behind
+  `CB_CLAIM_PROMINENT`, which is off in the read.
