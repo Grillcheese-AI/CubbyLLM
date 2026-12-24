@@ -1,5 +1,5 @@
 # 0144 — The 1B trunk on a rented card: the main facts in the weights, creativity kept, every document's world
-status: open (Nick, 2026-12-22: "yes"; the AWS launch and the run's dollar ceiling stay Nick's); taker: Code A, after 0140
+status: open (Nick, 2026-12-22: "yes"; 2026-12-24: the quota is open, no bake-off, $800 on-demand only, both skill shards in; the AWS launch stays Nick's); taker: Code A
 written: 2026-12-22 by Cowork · approved: 2026-12-22 by Nick ("yes") · hypothesis: 0109's line (H-E1)
 
 ## Why
@@ -28,6 +28,7 @@ gravity on Earth: that half is 0145).
 0. **Before any rented hour:**
    - **The backbone is 0143's read.** If 0143's six small runs are still waiting when the quota opens, they may run on
      the g7e first (a few hours, Nick's go). The 1B shape is written here only after 0143 is read.
+     *(Replaced on 2026-12-24: no bake-off. See "Decisions of 2026-12-24" below.)*
    - **Nothing is launched on AWS without Nick's go in the inbox, and the ceiling is his** (proposed: $800 of the
      $1,000, the rest for the hour's test, the reads and storage). Confirm the g7e's price and region on AWS's own
      page before the run and write them here.
@@ -91,7 +92,7 @@ gravity on Earth: that half is 0145).
 - No fact written by a model: values from Wikidata only; frames may be model-written.
 - Wikipedia text is CC BY-SA, Wikidata CC0, as recorded in `docs/RIGHTS.local.md`; nothing public from this order.
 
-## Proposed addition (Cowork, 2026-12-23; not in the run until Nick says yes)
+## Proposed addition (Cowork, 2026-12-23; Nick, 2026-12-24: both shards go in the run)
 **A shard that teaches the trunk to plan over a schema it is handed.** From 0139's probe: the firm's typed facts,
 mounted as a world for the ask loop, got 0 of 7 plain questions planned ("What is the status of project P-2403?"). The
 seat was trained on public relations, not on a firm's "Lead" or "Fee (CAD)". 0139 goes on with a rule-based binder as
@@ -114,7 +115,7 @@ its planner. This shard is what would let the trunk take that seat later.
 - **In plain words:** Cubby learns how to read any spreadsheet's columns, not one company's spreadsheet.
 
 **A second shard, of the same kind: reading a request into its quantities and their roles** (Cowork, 2026-12-23;
-also waiting for Nick's yes). From 0145's two reads: its rule-based reader caught 43 of 50 law-breaking builds on the
+Nick's yes given 2026-12-24). From 0145's two reads: its rule-based reader caught 43 of 50 law-breaking builds on the
 set it was built on and 21 of 50 on a fresh set, and one breaking build was said to hold. Patterns on wording don't
 carry to new wording.
 - **What it is:** generated requests (make, imagine and ask; EN and FR; many wordings per case) with the reading as
@@ -127,6 +128,51 @@ carry to new wording.
   role. Then 0145's lines on a fresh request set, with the trunk as the reader.
 - **In plain words:** Cubby learns to understand what a build request is asking and what each number means, so the
   physics check gets the right numbers however the request is worded.
+
+## Decisions of 2026-12-24 (the quota is open)
+Nick, 2026-12-24: "now that our amazon aws quotas are increased we can finally train cubby with an rtx 6000", then
+"I have 8 vcpu". The same day he answered four questions from Cowork; his answers are quoted below.
+- **The instance:** 8 vCPUs is one g7e.2xlarge, the smallest size: one NVIDIA RTX PRO 6000 Blackwell Server Edition
+  (96 GB), 8 vCPUs, 64 GiB of memory, one 1.9 TB local NVMe disk (AWS's G7e page, read 2026-12-24).
+  - **Prices, from two third-party trackers, not AWS's own page** (one dated 2026-12-19): on-demand $3.3631 an hour
+    in us-east-1, us-east-2 and us-west-2, and $5.0777 in ca-central-1.
+  - Step 0's confirmation on AWS's own page still stands, for the region Nick's quota is in. A quota is per region.
+- **No bake-off** (Nick: "no bake-off"). 0143's six runs are not run. This replaces step 0's first item and step 1's
+  "from 0143's winner".
+  - **Cowork's ruling within it** (the backbone is a technical choice; told to Nick the same day, who may overrule
+    it): the 1B takes base-v2 as 0143 built it. That is the tied 128k head, grouped attention (4 query heads to 1
+    key-value head), the long-window anchor layers, and the MinGRU of 0108's arm 3 (conv 4, silu gate, highway off).
+  - **Why:**
+    - the two skill shards hand prompts longer than today's 512-token window (the planning bench's prompts average
+      about 1,240 tokens);
+    - the tie moves parameters from the embeddings into the trunk, where the facts are stored (0143's measure at
+      d 1024: the total down 8.3%, the trunk up 26.6%).
+  - **Code A proposes the shape** on base-v2 at about 1.0B (d, L, heads, kv heads, the anchor layers, the tied head
+    counted once), with the total and non-embedding counts, for Cowork's approval before step 4.
+  - **The guards, in place of the bake-off, written before any rented hour:**
+    1. 0143's tests pass, and its CUDA path runs on the home card if the compiled attention path can run there. If
+       it can't, Code A says so and the rented hour of step 4a carries this check.
+    2. One pilot of this backbone at 0143's scale (d 512, L 8), sized for one night on the home card. Code A states
+       the steps, the time and the peak memory before starting. It is the same pilot that may move the two facts
+       gates once.
+       - No NaN and no divergence.
+       - Reported: the held-out loss curve and the needle recall at 1,024 and 2,048 tokens, beside a logged run at
+         the same scale on the same tokens if one exists.
+    3. The rented hour of step 4a at the full shape: no NaN, the loss falling, and a resume from a checkpoint.
+  - **If a guard fails:** Code A reports which piece failed, and nothing more is rented until Cowork rules. The last
+    resort is today's backbone scaled to 1B.
+- **0143's code** (Nick: "Code A commits it"): Code A commits the files 0143's Report lists as they stand, credited
+  to their author, after running their tests. 0141's and 0142's files are not in this word.
+- **The ceiling** (Nick: "$800, on-demand only"): about 237 hours at $3.3631 an hour (800 / 3.3631 = 237.9). No
+  spot. The test hour, the reads and the storage come out of the other $200. The launch is still Nick's go.
+- **The two skill shards** (Nick: "Both in"): at most 1% of the mix for the two together, written with the mix in
+  step 4b.
+  - The schema-planning shard comes from Code A's generator: dev-side families, trades and wordings only.
+  - The request-reading shard comes from Code C's generator (0145): dev-side wording families only.
+  - **Their reads' lines** are written here by Cowork before the mix is fixed in step 4b.
+    - The schema lines are registered in the Report: more N than the rule binder on the held-out firms, in English
+      and in French each, with 0 wrong spoken; and on the test set, more than 211 right and fewer than 20 wrong.
+    - The request-reading lines are still to write.
 
 ## Out of scope
 - The reality world's laws and the imagine-or-build split (0145).
