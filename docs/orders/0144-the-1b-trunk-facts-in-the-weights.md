@@ -497,6 +497,13 @@ Nick's and are put to him.
     | d 1,536, L 28 | 978,386,960 | 196,608,000 | 781,778,960 | 781,234,176 |
     | d 2,048, L 15 (5 attention layers, 1 anchor) | 1,007,510,288 | 262,144,000 | 745,366,288 | 744,693,760 |
 
+  - **The fallback, ~700M** (Code A's count, 2026-12-24; Cowork took it at 13:04, checking both sums): d 1,280, L 27,
+    20 query heads of 64 over 5 key-value heads, **688,018,192 parameters in all, 524,178,192 outside the
+    embedding**. Attention on every third layer: layers 0, 3, ..., 24 (9 layers). The anchors are the 3rd, 6th and 9th
+    attention layers, so **layers 6, 15 and 24** again, at 2,048 tokens; the other 6 keep 512. Everything else is the
+    approved shape's (SwiGLU ×3, conv 4, the SiLU gate, highway off, the 128k head tied). Beside it at d 1,280:
+    L 24 629.8M, L 30 746.2M, L 33 804.4M.
+
   - **S = 2,048**, the anchor window, since the planning prompts average about 1,240 tokens.
   - **The base line read stays comparable.** The 450M's 2.2265 is `train_base.evaluate`: 8 fixed, evenly spaced
     1,024-token windows from each source's held-out tail (`_holdout.json`), weighted by the stable phase's mix
