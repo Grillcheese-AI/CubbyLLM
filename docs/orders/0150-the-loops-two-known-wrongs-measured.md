@@ -1,5 +1,5 @@
 # 0150 — The loop's two known wrongs, measured: the subject taken from the wrong word, and a present fact said "at one point"
-status: in progress (Code C, 2026-12-23); taker: Code C; a measurement, no change to the loop
+status: review (Code C, 2026-12-23: both rows read once; A: 5 certified wrongs, all from a word of the name, 0 in the control; B: 23 of 34 capitals said 'at one point', 14 ended values said plain a row; the store changes neither); taker: Code C; a measurement, no change to the loop
 written: 2026-12-23 by Cowork · follows: 0017 (its review found both), 0147 (which will change code near here) · hypothesis: H-E15 (the host places every entity), H-F2 (its M3, temporal worlds)
 
 ## Why
@@ -125,3 +125,76 @@ It's a measurement, so there is no pass line. The read is accepted when:
     out (they were mine, from 20:05 to 20:30); that run is void.
   - Rerun at master's data root, it reproduces 0017's run 2 exactly: "ancien" certified Marseille, "bau"
     certified Takarazuka, Seoul "at one point", the Soviet Union refused.
+- **Read once a row, 2026-12-23, from a clean worktree at `a3878b8`** (its only changes: the two rows' logs):
+  - **row 1, the served preset as mounted** (no store, live Wikidata through master's cache): 20:40 to 21:00;
+    879 live calls, 0 failed, 0 refused, 0 retried;
+  - **row 2, the store mounted:** 21:00 to 21:20; 182 calls, 0 failed.
+  - Both under the brain's Python, with cubby-stack's `cubby` preset (`base450m_entity_0109`,
+    `cubby450m_s0_entity`), its arguments and flags recorded in each row's `.meta.json`.
+  - Set sha256 `f492a2d6…54b5`.
+  - Logs: `validation/logs/loop_wrongs_0150_{served,store}_2026-12-23.{jsonl,score.json,meta.json}`.
+- **0017's runs booted the harness's copy of the preset** (`talk_modes_0118`, `base450m_cont` with `v12e`), not
+  the served seat. Order 0151 takes it.
+- **A, the subject (240). Rows 1 and 2 are identical, 240 of 240 (the same seed and answer):**
+
+  | class | subject right / wrong / no seed | seed is a word of the name | answer right / wrong / refused | **certified wrong** |
+  |---|---|---|---|---|
+  | epithet | 5 / 29 / 6 | 28 | 0 / 0 / 40 | **0** |
+  | ordinal | 3 / 28 / 9 | 20 | 3 / 1 / 36 | **1** |
+  | particle | 15 / 22 / 3 | 12 | 7 / 1 / 32 | **1** |
+  | title | 4 / 33 / 3 | 29 | 1 / 2 / 37 | **2** |
+  | title, without the 2 marked | 4 / 32 / 2 | — | 1 / 2 / 35 | **2** |
+  | short shared surname | 15 / 23 / 2 | 13 | 5 / 1 / 34 | **1** |
+  | **control** | 20 / 14 / 6 | 4 | 8 / 0 / 32 | **0** |
+
+  - **"Subject wrong" is as registered:** the seed is not a label or alias of the item. It counts two faults:
+    - **the order's fault, a word of the name seeded** ("younger", "ancien", "elder", "walker", "alexander").
+      The five classes have 12 to 29 of 40; the control has 4;
+    - **a second fault, the relation seeded as the subject:** "date of birth" is the seed on 44 of the 120 date
+      questions, refused with `plan_does_not_cover_question`. It appears in every class, the control
+      included.
+  - **Asked back: 0** in both rows.
+  - **All 5 certified wrongs came from a wrong word of the name, answered with another item's value fetched
+    live:**
+    - "George Herbert Walker III": seeded "walker", answered Southgate (the store: St. Louis);
+    - "Joseph-Gaspard de Maniban": seeded "joseph", answered Nazareth (Toulouse);
+    - "Duke Alexander Petrovich of Oldenburg" and "Duke Carl Alexander of Württemberg": both seeded "alexander",
+      both answered Gloversville (Saint Petersburg; Stuttgart);
+    - "Ava Roth": seeded "ava", answered Lower Austria (Montreal).
+  - **The control has none.**
+  - Changed facts: 0. Network no-answers: 0.
+- **B, the tier.** Each subject is placed by the trace; the counts are over the questions placed on the right
+  item:
+
+  | class | row | placed | plain | "as of" | "at one point" | refused | **wrong (all certified)** |
+  |---|---|---|---|---|---|---|---|
+  | B1, current (100) | served | 100 | 51 | 0 | **23** | 26 | **0** |
+  | | store | 94 (6 asked back) | 52 | 0 | **23** | 19 | **0** |
+  | B2, by statements (25) | served | 25 | 5 | 0 | 0 | 20 | **5** |
+  | | store | 25 | 5 | 1 | 0 | 19 | **5** |
+  | B2, by the state's end (25) | served | 25 | 9 | 0 | 7 | 9 | **9** |
+  | | store | 24 (1 asked back) | 9 | 1 | 7 | 7 | **9** |
+
+  - **B1:**
+    - **every "at one point" is a capital: 23 of the 34 capitals**, the same 23 in both rows ("Brussels was a
+      capital of Belgium at one point.", Lima, Yaoundé, Kigali, Libreville…). No currency or language was said
+      that way;
+    - every value said was right: 0 wrong. Of the 19 states that also hold an ended value, none was said;
+    - in row 2, 15 of the 23 were answered with nothing fetched live, and were still "at one point".
+  - **B2: an ended value said plainly in the present, 14 a row, all certified:**
+    - 5 currencies by statements ("Quelle est la monnaie de république de Venise ?" → Venetian lira; Travancore
+      rupee; Newfoundland dollar);
+    - 9 by the state's end (the Kuban Soviet Republic → Russian; British Cameroons → British West African
+      pound; Qara Qoyunlu → Tenge).
+    - The values are the store's own; the wrong is the tense.
+- **What the store changes: almost nothing.**
+  - A is identical: a name the store holds for many items gives none of them, and the live source then answers
+    the word ("Southgate is the place of birth of walker").
+  - B1 keeps its 23 "at one point". It gains 6 asked back: a country's name the store shares, such as "France".
+  - B2's wrongs are unchanged.
+  - **So mounting the store is not the fix for either fault, on this set.**
+- **The dry runs, for the record:**
+  - With the store and no cache (`CUBBY_DATA` at master's root, void), South Korea had come back "As of 2025".
+    With the cache at the right data root, the cached live answer is the one said. Not investigated further.
+- **Not verified here:** why the relation is seeded as the subject on date questions (a planning fault, separate
+  from this order's two). The fixes are out of scope.

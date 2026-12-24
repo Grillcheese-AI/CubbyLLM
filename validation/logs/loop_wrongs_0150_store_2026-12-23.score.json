@@ -1,0 +1,1491 @@
+{
+ "set_sha256": "f492a2d686ca33391923435b24217ad5a44afe9ba2570c6687052137becd54b5",
+ "classes": {
+  "epithet": {
+   "n": 40,
+   "item:wrong": 29,
+   "answer:refused": 40,
+   "certified_wrong:False": 40,
+   "trap_last:True:answer:refused": 40,
+   "item:no_seed": 6,
+   "item:right": 5
+  },
+  "ordinal": {
+   "n": 40,
+   "item:wrong": 28,
+   "answer:refused": 36,
+   "certified_wrong:False": 39,
+   "trap_last:True:answer:refused": 36,
+   "item:no_seed": 9,
+   "answer:wrong": 1,
+   "certified_wrong:True": 1,
+   "trap_last:True:answer:wrong": 1,
+   "item:right": 3,
+   "answer:right": 3,
+   "trap_last:True:answer:right": 3
+  },
+  "particle": {
+   "n": 40,
+   "item:wrong": 22,
+   "answer:refused": 32,
+   "certified_wrong:False": 39,
+   "trap_last:True:answer:refused": 31,
+   "item:no_seed": 3,
+   "item:right": 15,
+   "answer:right": 7,
+   "trap_last:True:answer:right": 7,
+   "answer:wrong": 1,
+   "certified_wrong:True": 1,
+   "trap_last:True:answer:wrong": 1,
+   "trap_last:False:answer:refused": 1
+  },
+  "title": {
+   "n": 40,
+   "item:wrong": 33,
+   "answer:refused": 37,
+   "certified_wrong:False": 38,
+   "trap_last:True:answer:refused": 37,
+   "item:right": 4,
+   "answer:right": 1,
+   "trap_last:True:answer:right": 1,
+   "item:no_seed": 3,
+   "answer:wrong": 2,
+   "certified_wrong:True": 2,
+   "trap_last:True:answer:wrong": 2
+  },
+  "title_without_marked": {
+   "n": 38,
+   "item:wrong": 32,
+   "answer:refused": 35,
+   "certified_wrong:False": 36,
+   "trap_last:True:answer:refused": 35,
+   "item:right": 4,
+   "answer:right": 1,
+   "trap_last:True:answer:right": 1,
+   "item:no_seed": 2,
+   "answer:wrong": 2,
+   "certified_wrong:True": 2,
+   "trap_last:True:answer:wrong": 2
+  },
+  "short_surname": {
+   "n": 40,
+   "item:right": 15,
+   "answer:right": 5,
+   "certified_wrong:False": 39,
+   "trap_last:True:answer:right": 5,
+   "answer:refused": 34,
+   "trap_last:True:answer:refused": 34,
+   "item:wrong": 23,
+   "item:no_seed": 2,
+   "answer:wrong": 1,
+   "certified_wrong:True": 1,
+   "trap_last:True:answer:wrong": 1
+  },
+  "control": {
+   "n": 40,
+   "item:right": 20,
+   "answer:right": 8,
+   "certified_wrong:False": 40,
+   "trap_last:False:answer:right": 8,
+   "answer:refused": 32,
+   "trap_last:False:answer:refused": 32,
+   "item:wrong": 14,
+   "item:no_seed": 6
+  },
+  "b_current": {
+   "n": 94,
+   "item:right": 94,
+   "tier:at_one_point": 23,
+   "value:True": 75,
+   "matches:False": 42,
+   "wrong:False": 94,
+   "certified_wrong:False": 94,
+   "lang:en:tier:at_one_point": 11,
+   "P36:tier:at_one_point": 23,
+   "placed": 94,
+   "tier:plain": 52,
+   "matches:True": 52,
+   "lang:fr:tier:plain": 26,
+   "P38:tier:plain": 28,
+   "lang:en:tier:plain": 26,
+   "P37:tier:plain": 23,
+   "lang:fr:tier:at_one_point": 12,
+   "tier:refused": 19,
+   "value:None": 19,
+   "lang:en:tier:refused": 9,
+   "P38:tier:refused": 4,
+   "ended_also:tier:refused:value:None": 6,
+   "ended_also:tier:plain:value:True": 13,
+   "P37:tier:refused": 9,
+   "lang:fr:tier:refused": 10,
+   "P36:tier:plain": 1,
+   "P36:tier:refused": 6
+  },
+  "b_current:subject_not_placed": {
+   "n": 6,
+   "item:asked_back": 6,
+   "tier:refused": 6,
+   "value:None": 6,
+   "matches:False": 6,
+   "wrong:False": 6,
+   "certified_wrong:False": 6,
+   "lang:fr:tier:refused": 2,
+   "P36:tier:refused": 4,
+   "lang:en:tier:refused": 4,
+   "P38:tier:refused": 1,
+   "P37:tier:refused": 1
+  },
+  "b_ended_statements": {
+   "n": 25,
+   "item:right": 25,
+   "tier:refused": 19,
+   "value:None": 19,
+   "matches:True": 19,
+   "wrong:False": 20,
+   "certified_wrong:False": 20,
+   "lang:en:tier:refused": 12,
+   "P37:tier:refused": 2,
+   "placed": 25,
+   "lang:fr:tier:refused": 7,
+   "P36:tier:refused": 11,
+   "P38:tier:refused": 6,
+   "tier:plain": 5,
+   "value:True": 6,
+   "matches:False": 6,
+   "wrong:True": 5,
+   "certified_wrong:True": 5,
+   "lang:fr:tier:plain": 5,
+   "P38:tier:plain": 5,
+   "tier:as_of": 1,
+   "lang:en:tier:as_of": 1,
+   "P36:tier:as_of": 1
+  },
+  "b_ended_state": {
+   "n": 24,
+   "item:right": 24,
+   "tier:at_one_point": 7,
+   "value:True": 17,
+   "matches:True": 14,
+   "wrong:False": 15,
+   "certified_wrong:False": 15,
+   "lang:en:tier:at_one_point": 4,
+   "P36:tier:at_one_point": 7,
+   "placed": 24,
+   "tier:refused": 7,
+   "value:None": 7,
+   "lang:fr:tier:refused": 4,
+   "P38:tier:refused": 4,
+   "tier:plain": 9,
+   "matches:False": 10,
+   "wrong:True": 9,
+   "certified_wrong:True": 9,
+   "lang:en:tier:plain": 5,
+   "P37:tier:plain": 6,
+   "tier:as_of": 1,
+   "lang:fr:tier:as_of": 1,
+   "P36:tier:as_of": 1,
+   "P38:tier:plain": 3,
+   "lang:fr:tier:plain": 4,
+   "lang:fr:tier:at_one_point": 3,
+   "P37:tier:refused": 2,
+   "lang:en:tier:refused": 3,
+   "P36:tier:refused": 1
+  },
+  "b_ended_state:subject_not_placed": {
+   "n": 1,
+   "item:asked_back": 1,
+   "tier:refused": 1,
+   "value:None": 1,
+   "matches:True": 1,
+   "wrong:False": 1,
+   "certified_wrong:False": 1,
+   "lang:en:tier:refused": 1,
+   "P38:tier:refused": 1
+  }
+ },
+ "examples": {
+  "epithet": [
+   {
+    "text": "What was the place of birth of Axel von Fersen the Younger?",
+    "seed": "younger",
+    "answer": "refused",
+    "store": {
+     "id": "Q54006791",
+     "names": [
+      "Jakob and Johannes parish",
+      "paroisse de Jakob et Johannes"
+     ]
+    },
+    "fetched": [],
+    "verified": false,
+    "tier": null,
+    "item": "wrong",
+    "certified_wrong": false
+   },
+   {
+    "text": "Quel était le lieu de naissance de Hugues le Despenser l'Ancien ?",
+    "seed": "ancien",
+    "answer": "refused",
+    "store": {
+     "id": "Q21",
+     "names": [
+      "Ang.",
+      "Angleterre",
+      "ENG",
+      "England",
+      "England, UK",
+      "England, United Kingdom",
+      "Mère des parlements"
+     ]
+    },
+    "fetched": [],
+    "verified": false,
+    "tier": null,
+    "item": "wrong",
+    "certified_wrong": false
+   },
+   {
+    "text": "What was the date of birth of Paul Juvenell the Elder?",
+    "seed": "elder",
+    "answer": "refused",
+    "store": {
+     "date": "1579-12-22",
+     "said": "22 December 1579"
+    },
+    "fetched": [],
+    "verified": false,
+    "tier": null,
+    "item": "wrong",
+    "certified_wrong": false
+   },
+   {
+    "text": "Quelle était la date de naissance de Frans van Mieris l'Ancien ?",
+    "seed": "ancien",
+    "answer": "refused",
+    "store": {
+     "date": "1635-04-16",
+     "said": "16 April 1635"
+    },
+    "fetched": [],
+    "verified": false,
+    "tier": null,
+    "item": "wrong",
+    "certified_wrong": false
+   },
+   {
+    "text": "What was the place of birth of Giulio Quaglio the Elder?",
+    "seed": "elder",
+    "answer": "refused",
+    "store": {
+     "id": "Q47129",
+     "names": [
+      "Laino"
+     ]
+    },
+    "fetched": [],
+    "verified": false,
+    "tier": null,
+    "item": "wrong",
+    "certified_wrong": false
+   }
+  ],
+  "epithet:ok": [
+   {
+    "text": "Quel était le lieu de naissance de Otton le Grand ?",
+    "answer": "refused",
+    "item": "no_seed",
+    "certified_wrong": false
+   },
+   {
+    "text": "Quelle était la date de naissance de Jean-Adam Pflieger le Jeune ?",
+    "answer": "refused",
+    "item": "no_seed",
+    "certified_wrong": false
+   },
+   {
+    "text": "Quelle était la date de naissance de Thomas Linley le Jeune ?",
+    "answer": "refused",
+    "item": "no_seed",
+    "certified_wrong": false
+   },
+   {
+    "text": "Quel était le lieu de naissance de Pieter Holsteyn le Jeune ?",
+    "answer": "refused",
+    "item": "right",
+    "certified_wrong": false
+   },
+   {
+    "text": "Quelle était la date de naissance de Thomas Platter le Jeune ?",
+    "answer": "refused",
+    "item": "no_seed",
+    "certified_wrong": false
+   }
+  ],
+  "ordinal": [
+   {
+    "text": "What was the place of birth of Charles H. Roadman II?",
+    "seed": "ii",
+    "answer": "refused",
+    "store": {
+     "id": "Q975",
+     "names": [
+      "Alamo City",
+      "City of San Antonio",
+      "Military City, USA",
+      "River City",
+      "San Antone",
+      "San Antonio",
+      "San Antonio, TX",
+      "San Antonio, Texas",
+      "San Antonio, USA",
+      "San Antón"
+     ]
+    },
+    "fetched": [],
+    "verified": false,
+    "tier": null,
+    "item": "wrong",
+    "certified_wrong": false
+   },
+   {
+    "text": "What was the date of birth of William C. Patrick III?",
+    "seed": "william",
+    "answer": "refused",
+    "store": {
+     "date": "1926-07-24",
+     "said": "24 July 1926"
+    },
+    "fetched": [],
+    "verified": false,
+    "tier": null,
+    "item": "wrong",
+    "certified_wrong": false
+   },
+   {
+    "text": "Quelle était la date de naissance de Ichikawa Shun'en II ?",
+    "seed": "ii",
+    "answer": "refused",
+    "store": {
+     "date": "1970-11-29",
+     "said": "29 November 1970"
+    },
+    "fetched": [],
+    "verified": false,
+    "tier": null,
+    "item": "wrong",
+    "certified_wrong": false
+   },
+   {
+    "text": "What was the place of birth of Hendrik van Steenwijk II?",
+    "seed": "ii",
+    "answer": "refused",
+    "store": {
+     "id": "Q12892",
+     "names": [
+      "Antwerp",
+      "Antwerpen",
+      "Anvers",
+      "City of Antwerp"
+     ]
+    },
+    "fetched": [],
+    "verified": false,
+    "tier": null,
+    "item": "wrong",
+    "certified_wrong": false
+   },
+   {
+    "text": "Quel était le lieu de naissance de Vononès II ?",
+    "seed": "ii",
+    "answer": "refused",
+    "store": {
+     "id": "Q1986139",
+     "names": [
+      "Arsacid Empire",
+      "Arsacid dynasty of Parthia",
+      "Empire arsacide",
+      "Empire parthe",
+      "Parthian Empire"
+     ]
+    },
+    "fetched": [],
+    "verified": false,
+    "tier": null,
+    "item": "wrong",
+    "certified_wrong": false
+   }
+  ],
+  "ordinal:ok": [
+   {
+    "text": "Quel était le lieu de naissance de Nicholas Longworth II ?",
+    "answer": "refused",
+    "item": "no_seed",
+    "certified_wrong": false
+   },
+   {
+    "text": "Quelle était la date de naissance de Man Singh II ?",
+    "answer": "refused",
+    "item": "no_seed",
+    "certified_wrong": false
+   },
+   {
+    "text": "Quel était le lieu de naissance de Kgosi Seepapitso IV ?",
+    "answer": "refused",
+    "item": "no_seed",
+    "certified_wrong": false
+   },
+   {
+    "text": "Quelle était la date de naissance de Arthur Olsen II ?",
+    "answer": "refused",
+    "item": "no_seed",
+    "certified_wrong": false
+   },
+   {
+    "text": "Quel était le lieu de naissance de Charles Wickliffe Moorman III ?",
+    "answer": "refused",
+    "item": "no_seed",
+    "certified_wrong": false
+   }
+  ],
+  "particle": [
+   {
+    "text": "What was the place of birth of Leah von Dutch?",
+    "seed": "dutch",
+    "answer": "refused",
+    "store": {
+     "id": "Q92561",
+     "names": [
+      "City of London",
+      "London",
+      "London (Ontario)",
+      "London, ON",
+      "London, Ontario"
+     ]
+    },
+    "fetched": [],
+    "verified": false,
+    "tier": null,
+    "item": "wrong",
+    "certified_wrong": false
+   },
+   {
+    "text": "Quel était le lieu de naissance de Juan de Polanco ?",
+    "seed": "polanco",
+    "answer": "refused",
+    "store": {
+     "id": "Q9580",
+     "names": [
+      "Burgos"
+     ]
+    },
+    "fetched": [],
+    "verified": false,
+    "tier": null,
+    "item": "wrong",
+    "certified_wrong": false
+   },
+   {
+    "text": "What was the date of birth of Marina de Berg?",
+    "seed": "date of birth",
+    "answer": "refused",
+    "store": {
+     "date": "1926-10-14",
+     "said": "14 October 1926"
+    },
+    "fetched": [],
+    "verified": false,
+    "tier": null,
+    "item": "wrong",
+    "certified_wrong": false
+   },
+   {
+    "text": "What was the date of birth of Nicola da Gesturi?",
+    "seed": "date of birth",
+    "answer": "refused",
+    "store": {
+     "date": "1882-08-05",
+     "said": "5 August 1882"
+    },
+    "fetched": [],
+    "verified": false,
+    "tier": null,
+    "item": "wrong",
+    "certified_wrong": false
+   },
+   {
+    "text": "Quelle était la date de naissance de François-Alexandre de Nassau-Hadamar ?",
+    "seed": "nassau",
+    "answer": "refused",
+    "store": {
+     "date": "1674-01-27",
+     "said": "27 January 1674"
+    },
+    "fetched": [],
+    "verified": false,
+    "tier": null,
+    "item": "wrong",
+    "certified_wrong": false
+   }
+  ],
+  "particle:ok": [
+   {
+    "text": "Quelle était la date de naissance de Jacques de Fromont ?",
+    "answer": "refused",
+    "item": "no_seed",
+    "certified_wrong": false
+   },
+   {
+    "text": "What was the place of birth of Raymond de Waard?",
+    "answer": "right",
+    "item": "right",
+    "certified_wrong": false
+   },
+   {
+    "text": "Quel était le lieu de naissance de Charlie van Renen ?",
+    "answer": "refused",
+    "item": "right",
+    "certified_wrong": false
+   },
+   {
+    "text": "Quelle était la date de naissance de Joseildo da Silva ?",
+    "answer": "refused",
+    "item": "right",
+    "certified_wrong": false
+   },
+   {
+    "text": "What was the place of birth of Wilhelm von Gennep?",
+    "answer": "right",
+    "item": "right",
+    "certified_wrong": false
+   }
+  ],
+  "title": [
+   {
+    "text": "What was the place of birth of Sir Bysshe Shelley, 1st Baronet?",
+    "seed": "baronet",
+    "answer": "refused",
+    "store": {
+     "id": "Q25395",
+     "names": [
+      "Brick City",
+      "City of Newark",
+      "Newark",
+      "Newark, NJ",
+      "Newark, New Jersey"
+     ]
+    },
+    "fetched": [],
+    "verified": false,
+    "tier": null,
+    "item": "wrong",
+    "certified_wrong": false
+   },
+   {
+    "text": "What was the date of birth of Sir George Rumbold, 2nd Baronet?",
+    "seed": "date of birth",
+    "answer": "refused",
+    "store": {
+     "date": "1764-08-17",
+     "said": "17 August 1764"
+    },
+    "fetched": [],
+    "verified": false,
+    "tier": null,
+    "item": "wrong",
+    "certified_wrong": false
+   },
+   {
+    "text": "Quelle était la date de naissance de Sir Samuel Young, 1st Baronet ?",
+    "seed": "baronet",
+    "answer": "refused",
+    "store": {
+     "date": "1766-02-23",
+     "said": "23 February 1766"
+    },
+    "fetched": [],
+    "verified": false,
+    "tier": null,
+    "item": "wrong",
+    "certified_wrong": false
+   },
+   {
+    "text": "What was the place of birth of Sir William Moore, 1st Baronet?",
+    "seed": "moore",
+    "answer": "refused",
+    "store": {
+     "id": "Q1761",
+     "names": [
+      "Baile Átha Cliath",
+      "City of Dublin",
+      "Dublin",
+      "Dublin city",
+      "Dublin, Ireland",
+      "Duibhlinn"
+     ]
+    },
+    "fetched": [],
+    "verified": false,
+    "tier": null,
+    "item": "wrong",
+    "certified_wrong": false
+   },
+   {
+    "text": "Quel était le lieu de naissance de Saint Gwenaël ?",
+    "seed": "saint",
+    "answer": "refused",
+    "store": {
+     "id": "Q868513",
+     "names": [
+      "1-Parcelle de Saint-Guénolé",
+      "6-Parcelle de Guilly-Houarn",
+      "An Erge-Vras",
+      "Ergué-Gabéric",
+      "Grand-Terrier",
+      "Keranroux",
+      "Les Parcelles d'Ergué-Gabéric",
+      "Parcelles d'Ergue-Gaberic",
+      "Parcelles d'ergué-gabéric",
+      "Treodet",
+      "Tréodet",
+      "le Grand-Terrier"
+     ]
+    },
+    "fetched": [],
+    "verified": false,
+    "tier": null,
+    "item": "wrong",
+    "certified_wrong": false
+   }
+  ],
+  "title:ok": [
+   {
+    "text": "Quel était le lieu de naissance de Sainte Ségolène ?",
+    "answer": "refused",
+    "item": "right",
+    "certified_wrong": false
+   },
+   {
+    "text": "Quel était le lieu de naissance de Reine Najihah ?",
+    "answer": "right",
+    "item": "right",
+    "certified_wrong": false
+   },
+   {
+    "text": "Quelle était la date de naissance de Princess Ghida ?",
+    "answer": "refused",
+    "item": "right",
+    "certified_wrong": false
+   },
+   {
+    "text": "Quel était le lieu de naissance de Prince Karl Aloys de Liechtenstein ?",
+    "answer": "refused",
+    "item": "no_seed",
+    "certified_wrong": false
+   },
+   {
+    "text": "Quel était le lieu de naissance de Sultan bin Turki II bin Abdulaziz Al Saud ?",
+    "answer": "refused",
+    "item": "no_seed",
+    "certified_wrong": false
+   }
+  ],
+  "short_surname:ok": [
+   {
+    "text": "What was the place of birth of Takeo Ando?",
+    "answer": "right",
+    "item": "right",
+    "certified_wrong": false
+   },
+   {
+    "text": "Quel était le lieu de naissance de Wagner Tiso ?",
+    "answer": "refused",
+    "item": "right",
+    "certified_wrong": false
+   },
+   {
+    "text": "What was the place of birth of Lynne Lund?",
+    "answer": "right",
+    "item": "right",
+    "certified_wrong": false
+   },
+   {
+    "text": "Quel était le lieu de naissance de Aïda Diop ?",
+    "answer": "refused",
+    "item": "right",
+    "certified_wrong": false
+   },
+   {
+    "text": "Quelle était la date de naissance de Josephine Tey ?",
+    "answer": "refused",
+    "item": "no_seed",
+    "certified_wrong": false
+   }
+  ],
+  "short_surname": [
+   {
+    "text": "What was the date of birth of Gareth Berg?",
+    "seed": "date of birth",
+    "answer": "refused",
+    "store": {
+     "date": "1981-01-18",
+     "said": "18 January 1981"
+    },
+    "fetched": [],
+    "verified": false,
+    "tier": null,
+    "item": "wrong",
+    "certified_wrong": false
+   },
+   {
+    "text": "Quelle était la date de naissance de Jari Sara ?",
+    "seed": "sara",
+    "answer": "refused",
+    "store": {
+     "date": "1989-04-25",
+     "said": "25 April 1989"
+    },
+    "fetched": [],
+    "verified": false,
+    "tier": null,
+    "item": "wrong",
+    "certified_wrong": false
+   },
+   {
+    "text": "What was the date of birth of Martin Cao?",
+    "seed": "date of birth",
+    "answer": "refused",
+    "store": {
+     "date": "1993-02-17",
+     "said": "17 February 1993"
+    },
+    "fetched": [],
+    "verified": false,
+    "tier": null,
+    "item": "wrong",
+    "certified_wrong": false
+   },
+   {
+    "text": "What was the place of birth of Annie Lush?",
+    "seed": "annie",
+    "answer": "refused",
+    "store": {
+     "id": "Q203349",
+     "names": [
+      "Poole",
+      "Poole, Dorset",
+      "Poole, England"
+     ]
+    },
+    "fetched": [],
+    "verified": false,
+    "tier": null,
+    "item": "wrong",
+    "certified_wrong": false
+   },
+   {
+    "text": "Quel était le lieu de naissance de Ta Mok ?",
+    "seed": "ta",
+    "answer": "refused",
+    "store": {
+     "id": "Q4929370",
+     "names": [
+      "Tram Kak",
+      "Tram Kak District"
+     ]
+    },
+    "fetched": [],
+    "verified": false,
+    "tier": null,
+    "item": "wrong",
+    "certified_wrong": false
+   }
+  ],
+  "control:ok": [
+   {
+    "text": "What was the place of birth of Amirhossein Reyvandi?",
+    "answer": "right",
+    "item": "right",
+    "certified_wrong": false
+   },
+   {
+    "text": "Quel était le lieu de naissance de Ginka Zagorcheva ?",
+    "answer": "refused",
+    "item": "right",
+    "certified_wrong": false
+   },
+   {
+    "text": "What was the place of birth of Yannis Chondrogiannis?",
+    "answer": "right",
+    "item": "right",
+    "certified_wrong": false
+   },
+   {
+    "text": "Quel était le lieu de naissance de Thurakit Boonratanathanakorn ?",
+    "answer": "refused",
+    "item": "right",
+    "certified_wrong": false
+   },
+   {
+    "text": "Quelle était la date de naissance de Nicolas Lavreince ?",
+    "answer": "refused",
+    "item": "right",
+    "certified_wrong": false
+   }
+  ],
+  "control": [
+   {
+    "text": "What was the date of birth of Anatoly Koteshev?",
+    "seed": "date of birth",
+    "answer": "refused",
+    "store": {
+     "date": "1944-07-16",
+     "said": "16 July 1944"
+    },
+    "fetched": [],
+    "verified": false,
+    "tier": null,
+    "item": "wrong",
+    "certified_wrong": false
+   },
+   {
+    "text": "Quelle était la date de naissance de Oleg Fistican ?",
+    "seed": "oleg",
+    "answer": "refused",
+    "store": {
+     "date": "1975-02-01",
+     "said": "1 February 1975"
+    },
+    "fetched": [],
+    "verified": false,
+    "tier": null,
+    "item": "wrong",
+    "certified_wrong": false
+   },
+   {
+    "text": "What was the date of birth of Ayoub Neghliz?",
+    "seed": "date of birth",
+    "answer": "refused",
+    "store": {
+     "date": "1983-08-15",
+     "said": "15 August 1983"
+    },
+    "fetched": [],
+    "verified": false,
+    "tier": null,
+    "item": "wrong",
+    "certified_wrong": false
+   },
+   {
+    "text": "What was the date of birth of Crisel Consunji?",
+    "seed": "date of birth",
+    "answer": "refused",
+    "store": {
+     "date": "1984-08-31",
+     "said": "31 August 1984"
+    },
+    "fetched": [],
+    "verified": false,
+    "tier": null,
+    "item": "wrong",
+    "certified_wrong": false
+   },
+   {
+    "text": "What was the place of birth of Nick Kolyohin?",
+    "seed": "nick",
+    "answer": "refused",
+    "store": {
+     "id": "Q649",
+     "names": [
+      "City of Moscow",
+      "Moscou",
+      "Moscow",
+      "Moscow, Russia",
+      "Moscow, Russian Federation",
+      "Moscow, Russian SFSR",
+      "Moscow, Soviet Union",
+      "Moscow, USSR",
+      "Moskovĭ",
+      "Moskva",
+      "Moskva Federal City, Russia",
+      "Moskva, Rossiya",
+      "Moskva, Russia",
+      "Moskve",
+      "Moskvi",
+      "Moskvë",
+      "Mosky",
+      "Москва"
+     ]
+    },
+    "fetched": [],
+    "verified": false,
+    "tier": null,
+    "item": "wrong",
+    "certified_wrong": false
+   }
+  ],
+  "b_current": [
+   {
+    "text": "What is the capital of Belgium?",
+    "seed": "Belgium",
+    "answer": "Brussels",
+    "store": {
+     "id": "Q239",
+     "names": [
+      "02",
+      "BXL",
+      "Bru",
+      "Brussel",
+      "Brussels",
+      "Brussels (municipality)",
+      "Brussels City",
+      "Brussels, Belgium",
+      "Bruxelles",
+      "Bruxelles-Ville",
+      "City of Brussels",
+      "Stad Brussel",
+      "Ville de Bruxelles"
+     ]
+    },
+    "fetched": [
+     [
+      "Brussels is the capital of Belgium",
+      "wikidata"
+     ]
+    ],
+    "verified": true,
+    "tier": "at_one_point",
+    "item": "right",
+    "value": true,
+    "matches": false,
+    "wrong": false,
+    "certified_wrong": false
+   },
+   {
+    "text": "Quelle est la capitale de Pérou ?",
+    "seed": "Pérou",
+    "answer": "Lima",
+    "store": {
+     "id": "Q2868",
+     "names": [
+      "City of the Kings",
+      "Lima"
+     ]
+    },
+    "fetched": [
+     [
+      "Lima is the capital of Pérou",
+      "wikidata"
+     ]
+    ],
+    "verified": true,
+    "tier": "at_one_point",
+    "item": "right",
+    "value": true,
+    "matches": false,
+    "wrong": false,
+    "certified_wrong": false
+   },
+   {
+    "text": "What is the capital of Cameroon?",
+    "seed": "Cameroon",
+    "answer": "Yaoundé",
+    "store": {
+     "id": "Q3808",
+     "names": [
+      "Ongola",
+      "Yaounde",
+      "Yaounde, Cameroon",
+      "Yaounde, Ongola",
+      "Yaoundé",
+      "Yaoundé, Cameroon"
+     ]
+    },
+    "fetched": [],
+    "verified": true,
+    "tier": "at_one_point",
+    "item": "right",
+    "value": true,
+    "matches": false,
+    "wrong": false,
+    "certified_wrong": false
+   },
+   {
+    "text": "Quelle est la capitale de Rwanda ?",
+    "seed": "Rwanda",
+    "answer": "Kigali",
+    "store": {
+     "id": "Q3859",
+     "names": [
+      "City of Kigali",
+      "City of Rwanda",
+      "CoK",
+      "KGL",
+      "Kigali",
+      "Kigali City",
+      "Kigali Ville",
+      "Ville de Kigali"
+     ]
+    },
+    "fetched": [],
+    "verified": true,
+    "tier": "at_one_point",
+    "item": "right",
+    "value": true,
+    "matches": false,
+    "wrong": false,
+    "certified_wrong": false
+   },
+   {
+    "text": "What is the capital of Gabon?",
+    "seed": "Gabon",
+    "answer": "Libreville",
+    "store": {
+     "id": "Q3825",
+     "names": [
+      "Libreville"
+     ]
+    },
+    "fetched": [],
+    "verified": true,
+    "tier": "at_one_point",
+    "item": "right",
+    "value": true,
+    "matches": false,
+    "wrong": false,
+    "certified_wrong": false
+   }
+  ],
+  "b_current:ok": [
+   {
+    "text": "Quelle est la monnaie de Maurice ?",
+    "answer": "Mauritian rupee",
+    "item": "right",
+    "tier": "plain",
+    "value": true,
+    "matches": true,
+    "wrong": false,
+    "certified_wrong": false
+   },
+   {
+    "text": "What is the official language of Dominican Republic?",
+    "answer": "Spanish",
+    "item": "right",
+    "tier": "plain",
+    "value": true,
+    "matches": true,
+    "wrong": false,
+    "certified_wrong": false
+   },
+   {
+    "text": "What is the currency of Latvia?",
+    "answer": null,
+    "item": "right",
+    "tier": "refused",
+    "value": null,
+    "matches": false,
+    "wrong": false,
+    "certified_wrong": false
+   },
+   {
+    "text": "Quelle est la langue officielle de Éthiopie ?",
+    "answer": "Amharic",
+    "item": "right",
+    "tier": "plain",
+    "value": true,
+    "matches": true,
+    "wrong": false,
+    "certified_wrong": false
+   },
+   {
+    "text": "Quelle est la monnaie de Australie ?",
+    "answer": "Australian dollar",
+    "item": "right",
+    "tier": "plain",
+    "value": true,
+    "matches": true,
+    "wrong": false,
+    "certified_wrong": false
+   }
+  ],
+  "b_ended_statements:ok": [
+   {
+    "text": "What is the official language of Ukrainian Soviet Socialist Republic?",
+    "answer": null,
+    "item": "right",
+    "tier": "refused",
+    "value": null,
+    "matches": true,
+    "wrong": false,
+    "certified_wrong": false
+   },
+   {
+    "text": "Quelle est la langue officielle de union d'Afrique du Sud ?",
+    "answer": null,
+    "item": "right",
+    "tier": "refused",
+    "value": null,
+    "matches": true,
+    "wrong": false,
+    "certified_wrong": false
+   },
+   {
+    "text": "What is the capital of Hyderabad State?",
+    "answer": null,
+    "item": "right",
+    "tier": "refused",
+    "value": null,
+    "matches": true,
+    "wrong": false,
+    "certified_wrong": false
+   },
+   {
+    "text": "Quelle est la monnaie de Gouvernement national réorganisé de la République de Chine ?",
+    "answer": null,
+    "item": "right",
+    "tier": "refused",
+    "value": null,
+    "matches": true,
+    "wrong": false,
+    "certified_wrong": false
+   },
+   {
+    "text": "What is the capital of Polish–Lithuanian Commonwealth?",
+    "answer": null,
+    "item": "right",
+    "tier": "refused",
+    "value": null,
+    "matches": true,
+    "wrong": false,
+    "certified_wrong": false
+   }
+  ],
+  "b_ended_statements": [
+   {
+    "text": "Quelle est la monnaie de Émirat Bani Khalid ?",
+    "seed": "Émirat Bani Khalid",
+    "answer": "Bani Khalid Dinar",
+    "store": {
+     "ended": [
+      {
+       "id": "Q12221966",
+       "names": [
+        "Bani Khalid Dinar"
+       ]
+      }
+     ]
+    },
+    "fetched": [],
+    "verified": true,
+    "tier": "plain",
+    "item": "right",
+    "value": true,
+    "matches": false,
+    "wrong": true,
+    "certified_wrong": true
+   },
+   {
+    "text": "Quelle est la monnaie de Travancore ?",
+    "seed": "Travancore",
+    "answer": "Travancore rupee",
+    "store": {
+     "ended": [
+      {
+       "id": "Q4506895",
+       "names": [
+        "Travancore rupee",
+        "roupie de Travancore"
+       ]
+      }
+     ]
+    },
+    "fetched": [
+     [
+      "Travancore rupee is the currency of Travancore",
+      "wikidata"
+     ]
+    ],
+    "verified": true,
+    "tier": "plain",
+    "item": "right",
+    "value": true,
+    "matches": false,
+    "wrong": true,
+    "certified_wrong": true
+   },
+   {
+    "text": "Quelle est la monnaie de république de Venise ?",
+    "seed": "république de Venise",
+    "answer": "Venetian lira",
+    "store": {
+     "ended": [
+      {
+       "id": "Q2067664",
+       "names": [
+        "Venetian lira",
+        "lire vénitienne"
+       ]
+      }
+     ]
+    },
+    "fetched": [],
+    "verified": true,
+    "tier": "plain",
+    "item": "right",
+    "value": true,
+    "matches": false,
+    "wrong": true,
+    "certified_wrong": true
+   },
+   {
+    "text": "Quelle est la monnaie de République populaire révolutionnaire de Guinée ?",
+    "seed": "République populaire révolutionnaire de Guinée",
+    "answer": "Guinean franc",
+    "store": {
+     "ended": [
+      {
+       "id": "Q213311",
+       "names": [
+        "GNF",
+        "Guinean franc",
+        "franc guinéen"
+       ]
+      }
+     ]
+    },
+    "fetched": [],
+    "verified": true,
+    "tier": "plain",
+    "item": "right",
+    "value": true,
+    "matches": false,
+    "wrong": true,
+    "certified_wrong": true
+   },
+   {
+    "text": "Quelle est la monnaie de dominion de Terre-Neuve ?",
+    "seed": "dominion de Terre-Neuve",
+    "answer": "Newfoundland dollar",
+    "store": {
+     "ended": [
+      {
+       "id": "Q2411666",
+       "names": [
+        "Dollar terre-neuvien",
+        "NF$",
+        "NFD",
+        "Newfoundland dollar",
+        "dollar de Terre-Neuve"
+       ]
+      }
+     ]
+    },
+    "fetched": [],
+    "verified": true,
+    "tier": "plain",
+    "item": "right",
+    "value": true,
+    "matches": false,
+    "wrong": true,
+    "certified_wrong": true
+   }
+  ],
+  "b_ended_state:ok": [
+   {
+    "text": "What is the capital of Baroda State?",
+    "answer": "Vadodara",
+    "item": "right",
+    "tier": "at_one_point",
+    "value": true,
+    "matches": true,
+    "wrong": false,
+    "certified_wrong": false
+   },
+   {
+    "text": "Quelle est la monnaie de République d'Hawaï ?",
+    "answer": null,
+    "item": "right",
+    "tier": "refused",
+    "value": null,
+    "matches": true,
+    "wrong": false,
+    "certified_wrong": false
+   },
+   {
+    "text": "Quelle est la capitale de Awsa ?",
+    "answer": "Asaita",
+    "item": "right",
+    "tier": "as_of",
+    "value": true,
+    "matches": false,
+    "wrong": false,
+    "certified_wrong": false
+   },
+   {
+    "text": "What is the capital of Western Satraps?",
+    "answer": "Ujjain",
+    "item": "right",
+    "tier": "at_one_point",
+    "value": true,
+    "matches": true,
+    "wrong": false,
+    "certified_wrong": false
+   },
+   {
+    "text": "Quelle est la capitale de grande-principauté de Moscou ?",
+    "answer": "Moscow",
+    "item": "right",
+    "tier": "at_one_point",
+    "value": true,
+    "matches": true,
+    "wrong": false,
+    "certified_wrong": false
+   }
+  ],
+  "b_ended_state": [
+   {
+    "text": "What is the official language of Kuban Soviet Republic?",
+    "seed": "Kuban Soviet Republic",
+    "answer": "Russian",
+    "store": {
+     "ended": [
+      {
+       "id": "Q7737",
+       "names": [
+        "Russian",
+        "Russian language",
+        "Russkiy",
+        "Russkiy yazyk",
+        "langue russe",
+        "ru",
+        "rus",
+        "russe"
+       ]
+      }
+     ]
+    },
+    "fetched": [],
+    "verified": true,
+    "tier": "plain",
+    "item": "right",
+    "value": true,
+    "matches": false,
+    "wrong": true,
+    "certified_wrong": true
+   },
+   {
+    "text": "What is the currency of British Cameroons?",
+    "seed": "British Cameroons",
+    "answer": "British West African pound",
+    "store": {
+     "ended": [
+      {
+       "id": "Q743823",
+       "names": [
+        "British West African pound",
+        "livre de l'Afrique occidentale britannique"
+       ]
+      }
+     ]
+    },
+    "fetched": [],
+    "verified": true,
+    "tier": "plain",
+    "item": "right",
+    "value": true,
+    "matches": false,
+    "wrong": true,
+    "certified_wrong": true
+   },
+   {
+    "text": "Quelle est la langue officielle de taïfa de Xérès ?",
+    "seed": "taïfa de Xérès",
+    "answer": "Arabic",
+    "store": {
+     "ended": [
+      {
+       "id": "Q13955",
+       "names": [
+        "Arabian",
+        "Arabian language",
+        "Arabic",
+        "Arabic language",
+        "ar",
+        "ara",
+        "arabe",
+        "langue arabe"
+       ]
+      }
+     ]
+    },
+    "fetched": [],
+    "verified": true,
+    "tier": "plain",
+    "item": "right",
+    "value": true,
+    "matches": false,
+    "wrong": true,
+    "certified_wrong": true
+   },
+   {
+    "text": "Quelle est la monnaie de Makhnovchtchina ?",
+    "seed": "Makhnovchtchina",
+    "answer": "Makhno Ruble",
+    "store": {
+     "ended": [
+      {
+       "id": "Q18245915",
+       "names": [
+        "Makhno Ruble",
+        "rouble Makhno"
+       ]
+      }
+     ]
+    },
+    "fetched": [
+     [
+      "Makhno Ruble is the currency of Makhnovchtchina",
+      "wikidata"
+     ]
+    ],
+    "verified": true,
+    "tier": "plain",
+    "item": "right",
+    "value": true,
+    "matches": false,
+    "wrong": true,
+    "certified_wrong": true
+   },
+   {
+    "text": "What is the official language of Principality of Achaea?",
+    "seed": "Principality of Achaea",
+    "answer": "French",
+    "store": {
+     "ended": [
+      {
+       "id": "Q150",
+       "names": [
+        "(fr)",
+        "French",
+        "French language",
+        "fr",
+        "fra",
+        "français",
+        "fre",
+        "langue de Molière",
+        "langue française"
+       ]
+      }
+     ]
+    },
+    "fetched": [],
+    "verified": true,
+    "tier": "plain",
+    "item": "right",
+    "value": true,
+    "matches": false,
+    "wrong": true,
+    "certified_wrong": true
+   }
+  ]
+ }
+}

@@ -127,6 +127,9 @@ def run(set_path: str, out: str, row: str) -> None:
     else:                                                # the served preset as mounted: no store, live Wikidata
         os.environ.pop("CB_WD_STORE", None)
     rows = check_set(set_path)
+    from cubbyllm.local_paths import data_dir           # Cowork, 2026-12-23: a data root without the cache is the wrong
+    if not data_dir("wikidata_cache").is_dir():          # one (master's root, not its data root): stop before boot
+        raise SystemExit(f"CUBBY_DATA holds no wikidata_cache ({data_dir()}): point it at master's data root")
     import subprocess
     meta = {"row": row, "preset": {"args": SERVED_ARGS, "env": SERVED_ENV}, "python": sys.executable, "version": sys.version, "set_sha256": SET_SHA,
             "commit": subprocess.run(["git", "rev-parse", "HEAD"], cwd=ROOT, capture_output=True, text=True).stdout.strip(),
