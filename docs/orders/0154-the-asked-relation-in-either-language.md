@@ -396,10 +396,27 @@ differs from the Build or the Acceptance above, the ruling holds.
       If the placement line is read on all four relations, French is 92 of 106 (86.8%), below 90%. **Counted as the
       placement naming the asked property,** death is 48 of 48 and French on all four is 104 of 106 (98.1%).
     - The lines are not moved, and which reading holds is Cowork's to rule. The seat's French is out of scope (0145).
-  - **The changed facts,** counted apart with both values, all places of birth:
-    - Mario J Cerrito III (en, both arms): Audubon, New Jersey in the store, South Philadelphia live.
-    - Souribandhu Kar (en, both arms): Jajpur district in the store, Jajpur live.
-    - Martín Gómez le Vieux (fr, both flags only): province of Cuenca in the store, San Clemente live.
+  - **The changed facts,** counted apart with both values, all places of birth. Each was read live on the set's
+    own item: that id's claims were fetched during the read (the shared cache's file time), and its live P19 is the
+    value said. The scorer judges an item by name, so this was checked by id, from the cache, after the read.
+    - Mario J Cerrito III, Q38459993 (en, both arms; claims fetched 15:28:16): Audubon, New Jersey (Q1083703) in
+      the store, South Philadelphia (Q7568214) live.
+    - Souribandhu Kar, Q29576578 (en, both arms; 15:36:10): Jajpur district (Q2087771) in the store, Jajpur
+      (Q2008623) live.
+    - Martín Gómez le Vieux, Q16601143 (fr, both flags only; 15:25:23): province of Cuenca (Q54888) in the store,
+      San Clemente (Q1750966) live.
+  - **`item:wrong`, 3 in both arms: all refused, nothing said.** Each is 0153's subject placement cutting the name
+    (`CB_PLACE_SUBJECT`, on in both arms).
+    - "What was the date of birth of Bradford How?" (Q4954701), seed "bradford": "How" is read as the question
+      word. The resolver searched "bradford" and fetched four items by that name: the City of Bradford (Q2834810),
+      Bradford in Yorkshire (Q22905), Q23542895, and the given name (Q20799155). None carries a date of birth, so
+      the walk refused `retrieval_exhausted`. Q4954701's own claims were never fetched.
+    - "Quelle était la date de naissance de A. J. Cole III ?" (Q67016852), seed "j cole", and "Quel était le lieu de
+      naissance de A. Lee Bentley, III ?" (Q25755890), seed "lee bentley": the leading "A." is cut. Both were
+      refused `plan_does_not_cover_question` before any fetch: no search and no claims for either.
+  - **The second arm's meta reads `dirty: true`** because the bench counts any `git status --porcelain` line,
+    untracked files included. At 15:43:45 the worktree's only untracked files were the base arm's logs. 0 tracked
+    files have changed in it since (checked after the read).
   - **Answered right by class,** base / both flags, of 50: control 25 / 43, epithet 17 / 32, ordinal 21 / 35,
     particle 25 / 37, short surname 21 / 36, title 14 / 40. Without the three marked title names: 14 / 37 of 47.
     Within the partial file's cut: 47 / 80 of 107; beyond it: 76 / 143 of 193.
@@ -422,6 +439,12 @@ differs from the Build or the Acceptance above, the ruling holds.
     `CB_STATEMENT_TIME`, not set in these arms), the `wikidata.py` split (unchanged), and 0144's training flags.
     Reading them again at `ffd1e195` takes about 28 minutes on the card, if Cowork wants the line read at the freeze.
 - **Found on the way:**
+  - **The full suite after merging master (`73fed56b`): 8 failed, 3,691 passed.** All 8 are
+    `tests/validation/test_fact_store_*`, and none is this order's. Master's `18e296b6` puts `tools/` first on
+    `sys.path` in `tests/conftest.py`. A spawned worker inherits that path, so the standard library's `queue`
+    resolves to `tools/queue.py`, and every process-pool test fails with `BrokenProcessPool`. They fail run alone
+    too. With `sys.path.append` in place of `insert(0, ...)`, all 19 tests in those files pass. That was checked
+    and not committed: `conftest.py` is Code A's.
   - **The bench never saw master's PAUSE-CARD from a worktree** (`95ff9f80`). It looked in the checkout and under
     `CUBBY_DATA`, which is master's `standin/data/out`, not its root. None of today's reads was paused. Fixed: the
     main checkout's root is read from the worktree's `.git` file.
