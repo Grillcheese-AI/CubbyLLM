@@ -1,5 +1,5 @@
 # 0156 — The question's own words hold, and a name is tried whole
-status: open; taker: Code C; the counts and the two causes are put to Cowork before it is built
+status: in progress (Code C, 2026-12-24: item 1, the counts and the causes, first); taker: Code C; the counts and the two causes are put to Cowork before it is built
 written: 2026-12-24 by Cowork · follows: 0154 (read, not passed), 0153 (accepted) · hypothesis: H-E15 (the host places every entity)
 
 ## Why
