@@ -540,6 +540,14 @@ use all the data we can for the prototype which is still not public".
     said "until <year>" or "from <year> until <year>", and goes to the held-out new-wording set too. An end with no
     readable year is dropped.
   - The date gap: the ranking is a year newer than the facts (2026-12 against the 2025-12-29 dump).
+  - **Rerun with the six rulings** (`2dd0a7ec`, Code A, 2026-12-24; log
+    [`core_facts_0144_pilot_2026-12-24.json`](../../validation/logs/core_facts_0144_pilot_2026-12-24.json)): the same
+    1,000 entities and kinds; **6,052 facts** (6.05 an entity; 6,025 in the 12-23 log); 474 at the cap of 8, 23 with
+    none.
+    - What the rulings did, counted: a head of state that isn't a state's dropped 172 (`p35_not_a_state_dropped`);
+      a place moved up to its settlement 32 (`place_moved_up_p131`), and 35 kept with no settlement above them;
+      values cut at 2 a property 4,848 (5,525 before); no French value 114 (87), no English value 31; unsayable
+      226 (275); "as of" dates 19 (25), past dates 5.
 - **The frames** (Code A, 2026-12-24): `validation/builders/frames_0144.json` and `frames_0144.py`.
   - 6 per property per language, English and French, for all 59 properties on the list. The value is always last, so
     a read asks with the sentence up to it. The last 2 of each list are held out of training (`frame(..., "train")`
