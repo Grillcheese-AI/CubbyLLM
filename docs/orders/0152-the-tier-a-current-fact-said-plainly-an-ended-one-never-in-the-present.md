@@ -171,6 +171,6 @@ is pinned by hash and read once, on the served preset with the flag on.
 - **The ended facts, by whether the state was in 0150's set:** in it (6), 5 in the past and 1 refused; not in it
   (44), 36 in the past, 6 refused and the 2 kills.
 - **The relations the build never saw, all refused.** Head of state: the seat seeds "head of state" as the name and
-  plans "is the" (`plan_does_not_cover_question` 23, `unknown_relation` 4). Head of government, in French: the plan is
+  plans "is the" (`plan_does_not_cover_question` 25, `unknown_relation` 4, `ambiguous_relation` 1, of 30). Head of government, in French: the plan is
   "cabinet" / "country" / "policy". That is the relation side, for its own order after 0153 (Cowork, 23:16).
 
