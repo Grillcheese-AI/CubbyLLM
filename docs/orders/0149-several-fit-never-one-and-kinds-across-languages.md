@@ -1,5 +1,5 @@
 # 0149 — Several fit, never one; and a kind is a kind in both languages: two safety fixes in the firm-files reader
-status: review (Code A, 2026-12-23): read 1b killed (1 wrong of 600); closes as read, not passed, on Cowork's terms (20:50); taker: Code A, before 0147
+status: closed as read, not passed (Cowork, 2026-12-23): read 1 killed (17 wrong of 600), read 1b killed (1 wrong of 600); read 2 not run; the rule binder goes to no pilot; taker: Code A
 written: 2026-12-23 by Cowork · follows: 0139, 0148 (closed as read), 0144's schema-planning bench · hypothesis: 0139's
 
 ## Why
@@ -214,3 +214,14 @@ Tested on made-up tables. Nothing from Cedar Row or Paysages Laforêt is used: t
   - The check belongs on the cell the reply answers from. I haven't changed it: the read is spent.
 - **0149 closes as read, not passed** (Cowork 20:50): the rule binder goes to no pilot; the guard (`CB_FIRM_WIDEN_GUARD`,
   off by default) stays in the host for the trained planner, with the gap above to close first.
+- **Closed by Cowork, 2026-12-23, both logs checked.**
+  - Read 1 (seed 3, `9b0a336a…`): 17 wrong of 600. Read 1b (seed 4, `b2422dee…`): 1 wrong of 600. Both killed.
+  - **No answer made with the question's own word was wrong in either read:** 178 right and 0 wrong in read 1, 146
+    right and 0 wrong in read 1b. All 18 wrongs are widened answers (17 and 1); 18 widened answers were right, all
+    in read 1.
+  - **Read 2 was not run.** Cowork's round 11 (Cedar Row with look-alike files, 40 `several` rows) stays unread,
+    for the trained planner.
+  - **What carries forward:** the host gives a value only from a column the question's own word names, checked on
+    the cell the reply answers from; anything else is asked back. That guard stands in front of any proposer.
+    Coverage is the trained planner's job (0144).
+  - The typed path's flag stays off in the served preset.
