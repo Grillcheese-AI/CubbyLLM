@@ -469,6 +469,20 @@ Nick's and are put to him.
   - Written by Code A, as Nick's rule of 2026-11-10 allows; every value is Wikidata's.
   - Tests: `tests/builders/test_frames_0144.py` (6). A sample on the pilot's facts, one training and one held-out frame
     per property and language: [`frames_0144_sample_2026-12-24.md`](../../validation/logs/frames_0144_sample_2026-12-24.md).
+- **The article table** (Code A, 2026-12-24; Cowork's ruling 4: counted, capped at half a day):
+  `validation/builders/articles_0144.py`. Each label's article (EN the; FR le, la, l', les) and, in French, its gender
+  are counted where the label stands in Wikipedia's own text. Kept on a two-thirds majority of at least 5 counts. A
+  sentence start is no count. Only counts are stored (the table is local, `articles_0144.local.json`).
+  - **Coverage on 2 GB of each language** (4 and 12 minutes, one thread; the cap was far off):
+    [`articles_0144_coverage_2026-12-24.json`](../../validation/logs/articles_0144_coverage_2026-12-24.json).
+
+    | | labels | decided | coverage | the / le, la, l', les | none (bare) |
+    |---|---|---|---|---|---|
+    | EN | 2,888 | 2,140 | 74.1% | 171 | 1,969 |
+    | FR | 2,772 | 1,676 | 60.5% | 311, 150, 28, 58 | 1,129 |
+
+  - A frame that needs an article for an undecided label is not used for that fact (`frames_articles_0144.py`).
+    P31 says "is a country" / "est un pays" with the class's article.
 - **The shape** (Code A, 2026-12-24 11:55; Cowork approved it as proposed, 11:58): base-v2 at d 1,536, L 30.
   - 24 query heads of 64 over 6 key-value heads, attention on every third layer (layers 0, 3, ..., 27).
   - 3 anchors with a 2,048-token window: the 3rd, 6th and 9th attention layers, which are layers 6, 15 and 24. The

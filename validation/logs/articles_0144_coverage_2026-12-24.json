@@ -1,0 +1,29 @@
+{
+ "en": {
+  "labels": 2888,
+  "covered": 2140,
+  "coverage": 0.741,
+  "by_article": {
+   "null": 748,
+   "none": 1969,
+   "the": 171
+  },
+  "gb_read": 2.0,
+  "seconds": 257.2
+ },
+ "fr": {
+  "labels": 2772,
+  "covered": 1676,
+  "coverage": 0.6046,
+  "by_article": {
+   "null": 1096,
+   "none": 1129,
+   "le": 311,
+   "les": 58,
+   "la": 150,
+   "l'": 28
+  },
+  "gb_read": 2.0,
+  "seconds": 734.1
+ }
+}
