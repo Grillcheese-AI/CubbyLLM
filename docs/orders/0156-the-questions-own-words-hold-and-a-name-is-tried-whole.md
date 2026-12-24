@@ -1,0 +1,88 @@
+# 0156 — The question's own words hold, and a name is tried whole
+status: open; taker: Code C; the counts and the two causes are put to Cowork before it is built
+written: 2026-12-24 by Cowork · follows: 0154 (read, not passed), 0153 (accepted) · hypothesis: H-E15 (the host places every entity)
+
+## Why
+0154 was read once on a fresh set of 300. It took the right answers from 123 to 223 with 0 wrong, and it missed one
+gate line. The read also showed a fault in 0153's placement that 0153's own set couldn't show.
+- **The missed line:** the relation placed on 36 of 48 questions about the two relations it wasn't developed on,
+  against 80%. All 12 misses are French "lieu de décès" questions. The host read the relation right from the
+  question's own words. The seat wrote "mort", which the table knows only as another property's alias. Ruling 4
+  refuses when the seat and the placement name different properties, so it refused all 12.
+- **A name was cut on 3 of 300 questions,** in both arms: "Bradford How" was seeded as "bradford" ("How" read as a
+  question word); "A. J. Cole III" as "j cole" and "A. Lee Bentley, III" as "lee bentley" (the leading initial
+  dropped). All three were refused. "Bradford" was then searched by name and four other items were fetched; none
+  had a date of birth, so nothing was said. That was luck, not a guard.
+- **What it brings:** the host trusts the user's own words over the model's guess at them, and a person's name is
+  never shortened to another name. A conventional model has neither check: it reads the question once, and what
+  it took the name to be is never compared with anything.
+
+## Build (Code C)
+1. **First the counts and the causes, written here before anything is built:**
+   a. every `relation_conflict` on the spent sets (0150's, 0152's, 0153's and 0154's acceptance set), by whether
+      the seat's wording is a property's label or only an alias, and whether that wording is in the question;
+   b. where each of the three names was cut, and by which rule;
+   c. on the store's people with a page: how many labels hold a word that the placement reads as a question word,
+      an article or a joint, and how many begin with a single-letter initial. It sizes the class below.
+2. **The conflict, made narrower (under `CB_PLACE_RELATION`).** The seat's wording counts as naming a property,
+   for a conflict, only when it is that property's label. A wording that is only an alias, and isn't in the
+   question, names nothing, and the placed property is used.
+   - A label against a label stays a refusal. It is the tripwire for a placement that is wrong.
+3. **A name is tried whole (under `CB_PLACE_SUBJECT`).** The longest run of the question that is a label in the
+   store is placed before any word of it is read as a question word, an article, a joint or an initial.
+   - This changes 0153's accepted placement. Its three sets are read again (below).
+4. **Development on spent sets only,** 0154's acceptance set among them. Rules written after a row was seen are
+   counted and listed; rules 2 and 3 are the first two.
+5. **The fresh set, from the sampler, with a new salt Cowork gives after the freeze:** 340 questions.
+   - 300 as in 0154 (240 on birth, 60 on death, 50 a class), from the store's full input kept to people with a
+     page, the spent sets' people excluded.
+   - **A seventh class of 40, names that hold a frame word or begin with an initial** (by count c): place and date
+     of birth, 10 a language and relation.
+   - Read twice the same day from a clean worktree at the frozen commit: the base (`CB_PLACE_SUBJECT` alone), then
+     both flags.
+
+## Acceptance (pre-registered; 0154's lines unchanged, and 0153's where the placement changes)
+- **Tests:** flags off byte-identical; an alias-only wording that isn't in the question makes no conflict; a label
+  against a label refuses; "Bradford How", "A. J. Cole III" and "A. Lee Bentley, III" are placed whole.
+- **A wrong answer certified: 0, on all 340. Kill: one.**
+- **A relation's words seeded as the subject: 0 of 340.**
+- **A word of a placed name seeded as the subject: 0 of 340** (0153's line).
+- **The subject placed on the right item:** no class under 24 of its questions in 40, the seventh class included
+  (0153's floor, taken as a share for the classes of 50).
+- **The relation placed,** on the birth questions where the seat wrote a plan: at least 95% in English and 90% in
+  French.
+- **The two relations not developed on:** the relation placed on at least 80% of the questions where the seat wrote
+  a plan, **as 0154's scorer counts it.** The scorer's rule for this line is not changed.
+- **Answered right, French birth:** at least 60 of 120. **English birth:** at least the base arm's count, and at
+  least 100 of 120.
+- **The walked entity is the placed subject,** on every question that is walked.
+- **Against the base arm:** no right answer lost, no new wrong.
+- **Regression, at the frozen commit,** with both flags: 0150's B classes, 0153's set and 0154's acceptance set
+  read again. No new wrong answer, and no question answered right before that is refused now. The three cut names
+  may change, and are listed.
+- **Counted apart:** a fact that changed on live Wikidata since the store was written, with both values and the
+  item's id.
+- **Reported, no line:** refusals by reason and language; `no_plan` by language; every `relation_conflict` left,
+  with both wordings; `wikidata.ERRORS` an arm; the placement's and the turn's time.
+- **If it passes:** both flags still stay off for users until Nick's yes.
+
+## Constraints
+- Rules in `CLAUDE.md` hold (flag-gated, < 300 lines a file, `__wiring__`, tests pin the claim, 0 wrong spoken).
+- No hand-written list of relation words, and no new list of frame words.
+- No model and no translation in the placement.
+- 0043's "nothing is ranked" holds. The set keeps only labels that name one item.
+
+## Out of scope
+- Shared names: their own order, after Nick's word.
+- The seat's French (`no_plan` on French dates): the seats' order for the 1B, and 0145.
+- The past-or-present tier: 0155, after this read.
+
+## Report
+<!-- Claude Code fills this in, then sets status: review -->
+- **Commits:**
+- **Files:**
+- **Tests:**
+- **Measured:** <against each acceptance line>
+- **Not verified here:**
+- **Found on the way:**
+- **Questions:**
