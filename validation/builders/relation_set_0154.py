@@ -6,11 +6,16 @@
   relation, by the same fit (`a_fits`: the label names one item; one best statement), people not among the 240.
   The French wordings are the ones a French asker uses, "lieu de décès" and "date de décès" (each an alias of its
   property in the table: the alias path of ruling 2); the English are the labels.
+- **The candidates are people with a page** (an item whose `wiki` is not empty), as in 0153. 0153 read them from
+  the store's partial input (`_partial_sitelinked_pages_only.jsonl`: pages only, cut near Q48989348). With the
+  three spent sets out, that file has 35 epithets of the 40 a class needs. So this reads the store's full input
+  (`entities_all.jsonl`) kept to the same population: on the partial file the filter changes nothing (0 items
+  there have no page).
 - People in 0150's, 0152's or 0153's sets are never candidates. Candidates are taken in the order of SHA-256 of
   `<salt>:<class>:<Q-id>`. The title class's labels whose title word is a name are marked by eye before the read
   (`TITLE_IS_NAME`), as in 0150 and 0153, and reported with and without.
 
-    python -I validation/builders/relation_set_0154.py <sitelinked pages.jsonl> <out dir> --salt <salt> --spent <set> ...
+    python -I validation/builders/relation_set_0154.py <entities_all.jsonl> <out dir> --salt <salt> --spent <set> ...
 
 Wired: STANDALONE (validation).
 """
@@ -33,6 +38,25 @@ __wiring__ = "STANDALONE"
 DEATH_ASK = {("en", "P20"): "What was the place of death of {s}?", ("en", "P570"): "What was the date of death of {s}?",
              ("fr", "P20"): "Quel était le lieu de décès de {s} ?", ("fr", "P570"): "Quelle était la date de décès de {s} ?"}
 TITLE_IS_NAME: dict = {}                                 # marked by eye on the built set, before the read
+
+
+def scan_pages(path: str) -> dict:
+    """`loop_wrongs_0150.scan`, kept to items with a page: {(form, lang): [(qid, label)]}."""
+    a: dict = {}
+    for line in open(path, encoding="utf-8"):
+        if f'"{L.HUMAN}"' not in line:                  # most lines are not people: skipped before parsing
+            continue
+        try:
+            e = json.loads(line)
+        except ValueError:                               # a cut last line
+            continue
+        if L.HUMAN in e.get("kinds", []) and e.get("wiki"):
+            for lang, rank, text in e["names"]:
+                if rank == 0 and lang in ("en", "fr"):
+                    k = L.a_class(text)
+                    if k:
+                        a.setdefault((k, lang), []).append((e["id"], text))
+    return a
 
 
 def build_death(st, cand: dict, used: set) -> list:
@@ -66,9 +90,10 @@ def main(argv=None) -> int:
     ap.add_argument("--salt", required=True)
     ap.add_argument("--spent", nargs="+", required=True, help="0150's, 0152's and 0153's sets: their people are out")
     a = ap.parse_args(argv)
+    sys.stdout.reconfigure(encoding="utf-8")               # run with -I, which ignores PYTHONIOENCODING
     met = {q["qid"] for p in a.spent for q in map(json.loads, open(p, encoding="utf-8"))}
     L.order = lambda cls, qid: hashlib.sha256(f"{a.salt}:{cls}:{qid}".encode()).hexdigest()   # the salted shuffle
-    cand = {k: [c for c in v if c[0] not in met] for k, v in L.scan(a.src).items()}
+    cand = {k: [c for c in v if c[0] not in met] for k, v in scan_pages(a.src).items()}
     print({f"{k}:{lang}": len(v) for (k, lang), v in sorted(cand.items())}, len(met), "items in the spent sets", flush=True)
     st = L.Store()
     rows = L.build_a(st, cand)
