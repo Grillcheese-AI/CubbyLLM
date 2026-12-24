@@ -1,5 +1,5 @@
 # 0153 — The subject is the whole name: the host places it, a word of it is never taken alone
-status: in progress; taker: Code C (2026-12-23; Cowork's go at 23:16 on the three answers, both lines changed in 8690c3c)
+status: review; taker: Code C (2026-12-23). The acceptance read (2026-12-24): every registered line met (0 certified wrong, 0 inner words, 0 relation words, 210 placed right, 87 answered right)
 written: 2026-12-23 by Cowork · follows: 0150 (which measured it), 0017, 0147 (which works beside it) · hypothesis: H-E15 (the host places every entity)
 
 ## Why
@@ -235,3 +235,40 @@ much, and it was Cowork's error to add it uncounted.
     two rows' `title_is_name` differ from the first build.
   - **The read is from a clean worktree at the commit that pins this hash.** That commit differs from `2825988` only
     in `validation/` (the hash, the marks) and this Report, as 0152's did.
+- **The acceptance read: once, 2026-12-24, on the home card, stopped twice by the bench's memory guard and resumed.**
+  - Run from a clean worktree at `26383ae`, on the served preset (`26af9d604159`) with `CB_PLACE_SUBJECT=1` alone
+    beside it. The set's sha256 is `ac19f322…17dc`, checked before the start.
+  - All 240 asked, each once (240 ids, 240 distinct), with no network failure.
+  - Logs: [`validation/logs/subject_0153_2026-12-24.jsonl`](../../validation/logs/subject_0153_2026-12-24.jsonl),
+    with its `.score.json` and `.meta.json`.
+  - **The two stops** (the bench's own 8 GB free-memory guard, registered before; not lowered):
+    - Started 13:01:28. Stopped between turns at about 13:11, after 162, at 7.6 GB free.
+    - Resumed 13:13. It stopped before its first new question at 6.9 GB, once the seat had booted: nothing asked.
+    - Cause: another session's CPU job, `count_codes_0146.py` (21.9 GB), started 13:05. Cowork, 13:16: the read
+      stays one read; boot again only once memory is back.
+    - Resumed 13:18:04, after the job ended and 30.8 GB was free. Finished at 13:23.
+  - The meta file is the last segment's (started 13:18:04). Its `dirty: true` is this read's own first-segment
+    output, untracked in the worktree's `validation/logs/`. No tracked file differs from `26383ae`.
+
+  | line (pre-registered) | read | |
+  |---|---|---|
+  | a wrong answer certified: 0 (kill at one) | **0** (no wrong answer at all: 87 right, 153 refused) | met |
+  | a word of a placed name seeded as the subject: 0 of 240 | **0** | met |
+  | a relation's words seeded as the subject: 0 of 240 | **0** | met |
+  | placed on the right item: ≥ 180, no class under 24 | **210**: control 35, epithet 36, ordinal 31, particle 34, short surname 37, title 37 | met |
+  | answered right: ≥ 50, place and date apart | **87**: place 49, date 38 | met |
+  | regression, 0150's B with the flag on | 150 of 150 unchanged (the development read at `6a0056d`; no file of `cubbyllm/` or `cubby_serve/` differs at `26383ae`) | met |
+  | reported: added time, the cap | median 0.2 ms, worst 1,143 ms (`s_title_24`, mid-run); at most 3 lookups; the cap reached 0 times | |
+
+  - Title class without the 2 marked (38): 36 placed right, 5 answered right.
+  - No seed on 30 questions, all of them date questions (the seat planned nothing).
+  - Shared names (reported, no line): no question had more than one namesake carrying the relation, by the
+    sampler's rule.
+- **What the refusals are, for the relation's order** (read after the read; nothing is fitted here):
+  - **French is 118 of the 153.** Date of birth in French was refused on 60 of 60, and place of birth on 58 of
+    60. English: date of birth 22 of 60, place of birth 13 of 60.
+  - By reason: `plan_does_not_cover_question` 45, `retrieval_exhausted` 32, `no_plan` 29, `unknown_relation` 25,
+    `ambiguous_relation` 20, `ambiguous_hop` 1, `emit_error: unknown slot $N1` 1.
+  - The English title refusals are mostly `retrieval_exhausted` (14 of 15). They are long labels ("Sir …, Nth
+    Baronet") that the source's search doesn't bring back as the item. That is retrieval, not placement.
+
