@@ -20,7 +20,7 @@ from __future__ import annotations
 
 import re
 
-from . import words as W
+from . import concepts, words as W
 
 __wiring__ = "STANDALONE"
 
@@ -41,7 +41,8 @@ def candidates(typed, row: dict, cell: dict, question: str, want) -> list[tuple[
 
     In the bound row: a column fitting every word the bound column fits (a kind word aside when a kind is asked),
     never the key or the thing's own name. In each other file holding the key: the binder's own binding of the
-    question on that file alone (a look-alike table, last year's list), with no facts to fall back on."""
+    question on that file alone (a look-alike table, last year's list), with no facts to fall back on; when it binds
+    nothing there, its columns of the bound column's concept (``CB_FIRM_CONCEPTS``)."""
     import copy
     from .binder import _kind_word, _own_names, bind, hits
     asked = W.ask(question)
@@ -62,6 +63,14 @@ def candidates(typed, row: dict, cell: dict, question: str, want) -> list[tuple[
         b = bind(view, question)
         if b.get("bound") and not b.get("chain") and W.fold(b["row"]["key"]) == key and "cell" in b["cell"]["place"]:
             out.append((b["row"], b["cell"]))
+        elif concepts.on() and (mine := set(concepts.of(cell["header"]))):
+            for r in view.rows:                          # the same concept under the other language's header
+                if W.fold(r["key"]) != key:
+                    continue
+                for c in r["cells"][1:]:
+                    if ("cell" in c["place"] and not (want and c["type"] not in want) and W.fold(c["value"]) != key
+                            and W.fold(c["value"]) not in _own_names(r) and mine & set(concepts.of(c["header"]))):
+                        out.append((r, c))
     return out
 
 
