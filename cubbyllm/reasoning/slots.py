@@ -231,8 +231,13 @@ class NameIndex(SpanIndex):
     over it; frame words (Who, The, In) are not names, a lone capital at the start of the question is not
     either, and a lowercase name the index lacks stays unslotted -- that refusal is measured, not hidden."""
 
+    labels = None                                        # order 0153: the store's label lookup, handed by the server
+
     def spans(self, question: str) -> list:
         out = list(super().spans(question))
+        from . import place_subject                       # order 0153 (CB_PLACE_SUBJECT=1): the whole name, placed
+        if place_subject.on() and not getattr(self, "raw", False):
+            return place_subject.place(question, out, self.labels)
         taken = [(s, e) for _, s, e in out]
         for m in _CAP_RX.finditer(question):
             s, e = m.start(), m.end()

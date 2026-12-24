@@ -127,6 +127,11 @@ def build_serve(gguf: str | None, table: str | None, n_store: int, exe: str | No
     if slotted is not None:
         slotted.index = slot_index(*brain.worlds.values())
         print(f"  slot index: {len(slotted.index):,} names the host knows, plus a question's own capitalised runs", flush=True)
+        from cubbyllm.reasoning import place_subject     # order 0153 (CB_PLACE_SUBJECT=1): the store's labels place names
+        if place_subject.on():
+            from .board.store_client import labels_fn
+            slotted.index.labels = labels_fn()
+            print(f"  subject placement: on, {'the store' if slotted.index.labels else 'no store on disk: runs only'}", flush=True)
     return brain
 
 

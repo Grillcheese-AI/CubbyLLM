@@ -1,5 +1,5 @@
 # 0153 — The subject is the whole name: the host places it, a word of it is never taken alone
-status: open; taker: Code C, after 0152; the mechanism and the lines are put to Cowork before it is built
+status: in progress; taker: Code C (2026-12-23; Cowork's go at 23:16 on the three answers, both lines changed in 8690c3c)
 written: 2026-12-23 by Cowork · follows: 0150 (which measured it), 0017, 0147 (which works beside it) · hypothesis: H-E15 (the host places every entity)
 
 ## Why
@@ -55,3 +55,53 @@ A fresh set from 0150's sampler, the same six classes of 40, with a salt Cowork 
 - Turning the flag on in the served preset. That follows a clean read, in its own step.
 
 ## Report
+- **The cause, traced before any change.** The served seat already takes its names from the host: a `SlotEmitter`
+  over `slots.NameIndex`. But the index placed the worlds' known names first, and they hold common words ("elder",
+  "walker", "joseph", even "date of birth"). The question's own capitalised run was dropped wherever it overlapped
+  one. So "George Herbert Walker III" was offered to the seat as "Walker".
+- **Built (Code C, 2026-12-23), behind `CB_PLACE_SUBJECT=1`:** `cubbyllm/reasoning/place_subject.py`, read from
+  `NameIndex.spans`. Off, the slot table is unchanged (pinned by a test). The steps:
+  1. The question's capitalised runs are names, each kept whole. A run widens over the words around it when the
+     store holds the longer span ("république de Venise", "Guinée équatoriale", "Han dynasty", "États-Unis"). Two
+     runs are joined when the store holds the joined span ("Bosnia and Herzegovina", "Princess Lida of Thurn and
+     Taxis").
+  2. With no capitalised run, the spans of up to 8 words that neither start nor end with a frame word are looked up
+     longest first. A hit ends the search inside it, and there are at most 24 lookups.
+  3. A relation's wording (the property table: labels, aliases, inflections, English and French) is never a name.
+     In the scan, the relation where a question puts one (before "of" / "de", or at the end) masks its words, so
+     "birth" of "date of birth" is never looked up. A widened run never takes in the question's own (leftmost)
+     relation ("capital of France" is a label, but it is never the name in "the capital of France").
+  4. When something is placed, only placed names are offered, so no inner word is offered on its own. When nothing
+     is, the index's spans are offered as before, minus relation wordings.
+  5. A span naming several items goes to the namesake ask-back, as now (0147).
+- **The store's labels:** `cubby_serve.board.store_client.labels_fn()`, a `wdstore serve` pipe of its own, handed to
+  `NameIndex.labels` in `cubby_serve.build`. `cubbyllm` opens nothing. With no store on disk, the runs are kept
+  whole and nothing is looked up.
+- **Placement, measured off the card on 0150's 390 questions** (no seat; the worlds' names left out, since they only
+  count when nothing is placed):
+
+  | | the store on disk | no store |
+  |---|---|---|
+  | A: the one name offered is the subject's whole label | **240 of 240** | 207 (epithet 35, ordinal 32, title 20) |
+  | B: likewise | **150 of 150** | 120 |
+  | lookups a question | median 0, at most 1 (63 in all) | 0 |
+  | added time | median 0.2 ms, worst 263 ms (the pipe's first start) | median 0.2 ms |
+  | reached the cap | 0 | 0 |
+
+  - Without the store, the capitalised-run reader cuts at "l'Ancien", at initials ("Charles H. Roadman II"), at a
+    comma ("Charles Schreiner, III"), at "1st Baronet" and at accented capitals ("Éthiopie").
+- **0150's row 1 (flag off) on this order's scorer** (`validation/subject_0153_score.py`), the baseline:
+  - a word of the name seeded 106 times of 240, and a relation's words 48 times;
+  - the subject placed right 62 times;
+  - answered right 24 (place 24, date 0); 5 wrong answers certified.
+- **Seen on the relation's side, not fixed here (Cowork, 23:16):** date questions refused with the right subject
+  (`plan_does_not_cover_question`: "date of birth" against "date de naissance", the English plan "birth"). French
+  place questions plan "lieu de naissance de X" as the relation, or "naissance", which is ambiguous.
+- **Still to come:**
+  - the development read on 0150's A with the seat (on the card, after 0152's read);
+  - the regression read on 0150's B;
+  - then the freeze and the salt.
+  - The set builder is `validation/builders/subject_set_0153.py` (0150's A sampler, salted, 0150's people left
+    out). The bench records `placed` and its cost per turn (`CB_PLACE_SUBJECT=1`).
+- **Tests:** `tests/reasoning/test_place_subject.py` (8), `tests/builders/test_subject_0153.py` (2).
+

@@ -80,3 +80,17 @@ def from_env() -> StoreClient | None:
         if _client is None or (_client.store, _client.exe) != (store, exe):
             _client = StoreClient(exe, store)
         return _client
+
+
+def labels_fn():
+    """Order 0153: ``text -> bool``, the store holds ``text`` exactly as an item's label or alias; a pipe to
+    ``wdstore serve`` of its own (a placement never waits on the board's). None when the store is not on disk."""
+    store, exe = value("CUBBY_WD_STORE"), value("CUBBY_WDSTORE_EXE")
+    if not store or not exe or not os.path.isdir(store) or not os.path.isfile(exe):
+        return None
+    client = StoreClient(exe, store)
+
+    def labels(text: str) -> bool:
+        return any(h.get("how") == "exact" for h in client.ask({"op": "name", "text": text}).get("hits") or [])
+    return labels
+

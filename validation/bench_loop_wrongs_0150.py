@@ -105,6 +105,7 @@ def run(set_path: str, out: str, row: str) -> None:
     from off_0140 import MIN_FREE_GB, free_gb, fresh_store
     from cubbyllm.card_lock import hold
     from cubby_serve import post
+    from cubbyllm.reasoning import place_subject      # order 0153: the placement, recorded per turn when on
     if row == "store":                                   # the order's row: the Wikidata store mounted
         os.environ["CB_WD_STORE"] = "1"
     else:                                                # the served preset as mounted: no store, live Wikidata
@@ -142,6 +143,7 @@ def run(set_path: str, out: str, row: str) -> None:
                 t, net, tries = time.perf_counter(), dict(NET), 0
                 while True:                              # a turn the network failed: retried once, then "no answer"
                     before = dict(NET)
+                    p0 = dict(place_subject.TOTAL)
                     rec = post._board_turn(types.SimpleNamespace(), brain, r["text"], {"use_ask": True})
                     tries += 1
                     failed = NET["failed"] > before["failed"] and rec.get("answer") is None
@@ -150,6 +152,9 @@ def run(set_path: str, out: str, row: str) -> None:
                     time.sleep(10)
                 got = {k: rec.get(k) for k in KEEP if k in rec}
                 got["fetched"] = fetched(rec)
+                if place_subject.on():                   # order 0153: what the host placed, and what it cost
+                    got["placed"] = {**place_subject.LAST, **{f"turn_{k}": round(place_subject.TOTAL[k] - p0[k], 1)
+                                                              for k in p0}}
                 d = {k: NET[k] - net[k] for k in NET}
                 f.write(json.dumps({"id": r["id"], "text": r["text"], "rec": got, "keys": sorted(rec), "net": d,
                                     "tries": tries, "network": "no_answer" if failed else None,
