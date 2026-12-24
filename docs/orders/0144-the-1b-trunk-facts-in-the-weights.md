@@ -16,6 +16,10 @@ gravity on Earth: that half is 0145).
   Report): about 2 bits of knowledge per parameter, reached only when each fact is seen many times (on the order of a
   hundred); and a fact seen in one wording is stored but not retrievable in another, so each fact needs several
   wordings. A 1B trunk holds the main entities' facts, not all of Wikidata.
+  - **Corrected on 2026-12-24, checked against the paper:** 2 bits a parameter is reached at 1,000 exposures.
+    At 100 exposures an undertrained GPT-2 falls to about 1 bit a parameter, and architectures with a gated MLP
+    (LLaMA, Mistral) sit 1.3 times lower still. Base-v2's feed-forward is a gated one (SwiGLU). So "about 100
+    exposures" is not enough to assume: the small session measures it (the outside review, below).
 - **What it brings:** the trunk recognizes the main entities and proposes the right fact more often, so fewer turns end
   in "I don't know" for the basics, and answers come faster.
 - **Over a conventional model:** conventional models also hold facts in their weights, but nothing checks them before
@@ -253,6 +257,60 @@ figure.
 - **Plans, the trunk alone:** the 1B with no adapter through 0078's loop on the 80:200 split (top-1), against S0's
   0.158 and S1's 0.467. Reported. Under 0.10, the plans taught the loop nothing (H-E19's line, kept as a finding,
   not a kill of the run). The seat trained on the 1B is a later order.
+
+## The outside review (a model's answer to six questions, pasted by Nick on 2026-12-24), checked by Cowork
+Nick put the board's six questions to an outside model and pasted its answer. It is advice. What follows is what was
+checked against a source, what was not, and what this order takes. The split of the money and the size rule are
+Nick's and are put to him.
+
+**Checked against the source, and right:**
+- The rented card: 96 GB GDDR7 with ECC, 1,597 GB/s, "1 PFLOP" for FP16 and BF16 with no word on sparsity (NVIDIA's
+  page). Blackwell is compute capability 12.0: CUDA 12.8 is the first CUDA that supports it, with driver R570 or
+  higher, and torch has to be a CUDA 12.8 build (NVIDIA's migration guide).
+- Allen-Zhu and Li, Part 3.3: int8 keeps the capacity and int4 drops it to 0.7 bit a parameter; a domain name
+  written before knowledge-rich text raises capacity; the 100-exposure figures in the correction above.
+- Allen-Zhu and Li, Part 3.1: knowledge has to be augmented in pretraining to be extractable, and question-style
+  data belongs in pretraining, not only in a later fine-tune.
+- Its arithmetic on our own shape: one 128k table at d 1,536 is 196.6M parameters; the KV cache of the approved shape
+  at 2,048 tokens is 14.9 MB (7 layers at 512 and 3 at 2,048, 6 key-value heads of 64, 2 bytes a value).
+
+**Not confirmed; nothing here rests on them:**
+- That tying the tables lowers factual capacity (not found in the parts of Part 3.3 that were read).
+- OLMo 2's GSM8K figures (24.1 to 67.5) and the venues it names. Its throughput guesses for the rented card and its
+  35 to 51 ms a token for the home card are its own estimates.
+
+**Taken into this order:**
+1. **The run kit checks the build first:** driver R570 or higher and a torch built for CUDA 12.8 that names
+   compute capability 12.0, in the session's first minutes, before anything is built.
+2. **Two measures before the long run, as it says:** the decode time on the home card (item 6) and the training
+   rate on the rented card (step 4a), each for the approved shape and for a smaller fallback of about 700M (d 1,280;
+   Code A proposes its layers and counts it).
+3. **The small session carries two questions in one pair of runs:** tied against separate tables at small size, each
+   run holding development facts at 30, 60 and 100 exposures, read on unseen wordings and against never-shown facts.
+   Development facts only; the facts shard's held-out sets stay unread. 0146's arms run in the same session.
+4. **The stable phase ends with a checkpoint on S3,** so that a failed gate can be answered by a new decay from it,
+   not a new run. Whether the decay phase takes a different mix (more plans, maths, chat and skills) is decided
+   with the mix in step 4b; the trainer gains shares by phase if so.
+5. **Reads added, reported, each baselined on the 450M at home before the run:**
+   - facts shown in one language and asked in the other;
+   - 50 scripted six-turn dialogues on unseen templates: what was said in turn 1 recalled at turn 6, the share of
+     repeated 4-grams, and a rule kept across the turns;
+   - in 0120's route read, the count of fact and maths requests sent to plain talk.
+6. **Serving the 1B at home in int8** is allowed by the source (no capacity lost); it goes with the grilly2 port.
+
+**Not taken:**
+- New domain tokens: the world lines already name the world in plain text, and the tokenizer stays.
+- FastKV: nothing to gain at this cache size, and dropping tokens mid-stack would break the recurrent layers. A
+  probe past 2,048 tokens can be tried on the trained trunk later.
+- A number-copy gate: the host places numbers as slots, so the trunk doesn't copy digits.
+
+**For Nick:**
+- **The split it proposes,** adjusted for 0146's runs: tests $40, the trunk $720 (about 214 hours), the trunk's
+  reads $20, the two seats $90, the end-to-end reads $30, a reserve of $100.
+- **A size rule, written before the rate is measured:** the 1B is trained only if the rented hours give it at
+  least as many tokens a parameter as today's trunk has seen (8.38B over 576.2M, 14.5 a parameter; so 15.05B
+  tokens, about 19,500 tokens a second over 214 hours), and if its decode on the home card is judged fast enough
+  to converse. Otherwise the smaller shape is trained.
 
 ## Out of scope
 - The reality world's laws and the imagine-or-build split (0145).
