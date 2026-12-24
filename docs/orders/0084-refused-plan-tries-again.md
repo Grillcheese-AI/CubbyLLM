@@ -190,3 +190,29 @@ More tries are also more chances to certify a wrong plan, so the wrong-answer li
   - Whether a gain of +11 points at 2.4x the time is worth a line of its own. Moving the 1.5x line after this
     read would move a line after seeing it, so that is Cowork's and Nick's.
 - **2026-12-23 (order 0151): which Cubby these numbers describe.** Bench 3 doesn't boot a preset: it loads its own seat (`SEAT`: `base450m_cont` with the `v12e` emitter). Since 2026-12-18 16:30 the served base is `base450m_entity_0109`, so bench 3 measures the earlier seat. It isn't changed here (0151's constraint).
+- **Bench 3, read** (Code A, 2026-12-24; on the home card under Cowork's go, from a clean worktree at `f987315`,
+  three nights' worth: night 1 stopped by the free-memory line, night 2 cut at 04:04 by the machine's unclean
+  restart, the last 91 run by day 12:49 to 12:59, the same line resuming each arm):
+  [`bench3_0084_2026-12-24.json`](../../validation/logs/bench3_0084_2026-12-24.json). WebQuestions' test, 2,032
+  questions an arm. The seat is `base450m_cont` with the `v12e` emitter (not the served preset, as noted above).
+
+  | arm | right | unmatched (spoken, not the gold) | refused | spoken |
+  |---|---|---|---|---|
+  | `off` | 54 | 16 | 1,962 | 70 |
+  | `sample` | 56 | 17 | 1,959 | 73 |
+  | `feedback` | 54 | 16 | 1,962 | 70 |
+
+  - **Every spoken answer that differs from `off`, read by hand** (the gate's rule):
+    - `feedback`: none differ.
+    - `sample`: three. "what capital of austria?" Vienna, right; "what capital city of brazil?" Brasília, right.
+    - **`sample`, one wrong:** "when does the vietnam war end?" answered **2017-09-28** (gold 1970s; `off` refused
+      it, `no_plan`). The sampled plan "ending" walked the live source's "2017-09-28 is the end time of vietnam war",
+      read from Q30607886, an instance of Q5398426 (television series): the 2017 documentary series *The Vietnam
+      War*, not the war. The extra try bought a plan that covers the question, and the name went to the wrong item.
+  - **Against the lines:** the gate's "none new wrong on any set" fails for `sample`, and the kill's "any new wrong
+    answer on any set" is reached for `sample` (it was +68 on the held split in bench 1). `feedback` adds nothing
+    here (+0, as in benches 1 and 2). The verdict on the order is Cowork's.
+  - **What the wrong answer shows** (found on the way, not fixed here): the name "vietnam war", lowercased, went
+    to a television series whose label it is, with an end time, ahead of the war. The resolver's choice is the
+    seat's plan's ("ending" asks for an end time, and the series has one; the war's item states its end as P582
+    too). It is the namesake class 0153 works on (the subject placed by the host); worth its row there.
