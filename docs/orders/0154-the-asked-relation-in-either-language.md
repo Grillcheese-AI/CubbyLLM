@@ -97,6 +97,18 @@ differs from the Build or the Acceptance above, the ruling holds.
 3. **A word left over stops the placement.** If a content word of the question lies outside the placed subject, the
    run and the frame, by the residual check's own reading, nothing is placed.
    - Test: "pays de naissance de X" doesn't place date of birth.
+   - **Made exact the same day, on Code C's count (`4532478`).** Ruling 2 alone placed 30 questions of 0152's set
+     on the wrong property ("chef du gouvernement" read as "gouvernement") and one extra wording ("pays de
+     naissance"). A strict reading of this ruling would stop every French birth question, because "était" isn't in
+     the residual check's frame set. So the ruling is two rules, and that set is not changed:
+     - **a. What stands right before the run.** It is an article, a question word or the copula from the frame set
+       the code already has, or the question starts at the run. A joint there, or any other word, means the run is
+       the tail of a longer phrase the table doesn't name ("chef du gouvernement", "pays de naissance", "former
+       capital"): nothing is placed.
+     - **b. Elsewhere in the question,** a leftover digit, or a leftover word that is part of some label or alias
+       in the table, stops the placement. Other leftover words don't.
+     - **Counted before the freeze:** on the three spent sets and the extra wordings, the wrong placements each rule
+       stops, and the right placements rule a stops.
 4. **The seat and the placement name different properties: refused** (`relation_conflict`), counted, never
    overridden.
 5. **Several or none: the placement abstains,** and the seat's plan runs as today. The Build's "stay a refusal"
