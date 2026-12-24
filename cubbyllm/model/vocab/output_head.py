@@ -54,27 +54,39 @@ class TopKRetrievalHead:
         codebook: "Tensor",
         temperature: float | None = None,
         learnable: bool = False,
+        tied_to=None,
     ) -> None:
         import math
 
         import torch.nn as nn
         import torch.nn.functional as F
 
-        self.learnable = bool(learnable)
-        self.vocab, d = codebook.shape[0], codebook.shape[1]
-        if self.learnable:
-            self._param = nn.Parameter(codebook.clone())
-            self.temperature = float(temperature) if temperature is not None else 1.0
+        self.tied = tied_to is not None
+        self._tied = tied_to
+        if self.tied:
+            self.learnable = True
+            self.vocab, d = tied_to.weight.shape[0], tied_to.weight.shape[1]
+            self.temperature = float(temperature) if temperature is not None else (1.0 / math.sqrt(d))
         else:
-            self.codebook = F.normalize(codebook, dim=-1)      # (V, d), fixed
-            self.temperature = (
-                float(temperature) if temperature is not None else math.sqrt(d)
-            )
+            self.learnable = bool(learnable)
+            self.vocab, d = codebook.shape[0], codebook.shape[1]
+            if self.learnable:
+                self._param = nn.Parameter(codebook.clone())
+                self.temperature = float(temperature) if temperature is not None else 1.0
+            else:
+                self.codebook = F.normalize(codebook, dim=-1)      # (V, d), fixed
+                self.temperature = (
+                    float(temperature) if temperature is not None else math.sqrt(d)
+                )
 
     def parameters(self):
+        if self.tied:
+            return iter(())
         return iter([self._param]) if self.learnable else iter(())
 
     def _codes(self) -> "Tensor":
+        if self.tied:
+            return self._tied.weight
         # learnable head is a plain linear projection; fixed head is cosine.
         return self._param if self.learnable else self.codebook
 
@@ -94,7 +106,11 @@ class TopKRetrievalHead:
         """
         from ...ops import int8_weight_only
 
-        if self.learnable:
+        if self.tied:
+            self._param = int8_weight_only(self._tied.weight)
+            self._tied = None
+            self.tied = False
+        elif self.learnable:
             self._param = int8_weight_only(self._param)
         else:
             self.codebook = int8_weight_only(self.codebook)

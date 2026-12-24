@@ -1,0 +1,101 @@
+{
+ "order": "0143",
+ "date": "2026-12-19",
+ "threads": 6,
+ "torch": "2.13.0+cpu",
+ "cpu": "Intel64 Family 6 Model 151 Stepping 5, GenuineIntel",
+ "note": "CPU, random weights; read arms against each other",
+ "bakeoff_512": {
+  "warmup": 200,
+  "tokens": 400,
+  "arms": {
+   "off": {
+    "trunk_params": 19676672,
+    "total_params": 151026192,
+    "state_numbers": 1577482,
+    "kv_state_numbers": 1572864,
+    "trunk_median_ms": 4.7012,
+    "trunk_p90_ms": 5.2127,
+    "model_median_ms": 15.176,
+    "model_p90_ms": 16.7602,
+    "trunk_median_vs_base": 0.0,
+    "total_params_vs_base": 0.0,
+    "trunk_params_vs_base": 0.0,
+    "kv_state_vs_base": 0.0,
+    "model_median_vs_base": 0.0
+   },
+   "gqa_anchor": {
+    "trunk_params": 18507264,
+    "total_params": 149856784,
+    "state_numbers": 800266,
+    "kv_state_numbers": 786432,
+    "trunk_median_ms": 4.8481,
+    "trunk_p90_ms": 5.2911,
+    "model_median_ms": 17.4374,
+    "model_p90_ms": 18.5108,
+    "trunk_median_vs_base": 0.0312,
+    "total_params_vs_base": -0.0077,
+    "trunk_params_vs_base": -0.0594,
+    "kv_state_vs_base": -0.5,
+    "model_median_vs_base": 0.149
+   },
+   "v2_tied": {
+    "trunk_params": 24798720,
+    "total_params": 90612240,
+    "state_numbers": 800266,
+    "kv_state_numbers": 786432,
+    "trunk_median_ms": 6.2394,
+    "trunk_p90_ms": 7.1201,
+    "model_median_ms": 17.8248,
+    "model_p90_ms": 19.3343,
+    "trunk_median_vs_base": 0.3272,
+    "total_params_vs_base": -0.4,
+    "trunk_params_vs_base": 0.2603,
+    "kv_state_vs_base": -0.5,
+    "model_median_vs_base": 0.1745
+   }
+  }
+ },
+ "prod_1024": {
+  "warmup": 100,
+  "tokens": 200,
+  "arms": {
+   "base450m": {
+    "trunk_params": 313654272,
+    "total_params": 576213008,
+    "state_numbers": 11561505,
+    "kv_state_numbers": 11534336,
+    "trunk_median_ms": 66.2277,
+    "trunk_p90_ms": 74.6408,
+    "trunk_median_vs_base": 0.0,
+    "total_params_vs_base": 0.0,
+    "trunk_params_vs_base": 0.0,
+    "kv_state_vs_base": 0.0
+   },
+   "base_v2_gqa_anchor": {
+    "trunk_params": 296481792,
+    "total_params": 559040528,
+    "state_numbers": 5339169,
+    "kv_state_numbers": 5242880,
+    "trunk_median_ms": 63.3485,
+    "trunk_p90_ms": 68.5094,
+    "trunk_median_vs_base": -0.0435,
+    "total_params_vs_base": -0.0298,
+    "trunk_params_vs_base": -0.0547,
+    "kv_state_vs_base": -0.5455
+   },
+   "base_v2_tied": {
+    "trunk_params": 397145088,
+    "total_params": 528631824,
+    "state_numbers": 5339169,
+    "kv_state_numbers": 5242880,
+    "trunk_median_ms": 82.9006,
+    "trunk_p90_ms": 93.5253,
+    "trunk_median_vs_base": 0.2518,
+    "total_params_vs_base": -0.0826,
+    "trunk_params_vs_base": 0.2662,
+    "kv_state_vs_base": -0.5455
+   }
+  }
+ }
+}

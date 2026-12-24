@@ -26,27 +26,33 @@ def build_model(meta: dict, dev, seed: int = 0, grad_checkpoint: bool = False) -
     torch.manual_seed(seed)
     d, n_layers, v = meta["D"], meta["L"], meta["vocab"]
     cfg = CubbyConfig(d_model=d, n_layers=n_layers, ctx_dim=meta["ctx"], vocab_core=v)
+    ctx_src = FrozenSlotRouter(input_dim=d, n_slots=meta["slots"],
+                               ctx_dim=meta["ctx"]).freeze()
+    bb = HybridBackbone(d, n_layers, attn_every=meta["attn_every"],
+                        ffn_mult=meta.get("ffn_mult", 2),
+                        window=meta["window"], heads=meta["heads"],
+                        kv_heads=meta.get("kv_heads"),
+                        anchor_every=int(meta.get("anchor_every", 0) or 0),
+                        anchor_window=int(meta.get("anchor_window", 2048)),
+                        mem_every=int(meta.get("mem_every", 0) or 0),
+                        mem_topk=int(meta.get("mem_topk", 8)), mem_key=int(meta.get("mem_key", 64)),
+                        highway=str(meta.get("highway", "off")),   # order 0107; absent = off
+                        conv=int(meta.get("conv", 0)),              # order 0108; absent = none
+                        out_gate=str(meta.get("out_gate", "off")),
+                        grad_checkpoint=grad_checkpoint)
+    mem = MemoryLayer(BasisHyperGenerator(ctx_dim=meta["ctx"], d_model=d,
+                                          n_layers=n_layers, n_basis=meta["gen_basis"],
+                                          rank=meta["gen_rank"]),
+                      SnapshotHardener(), d_model=d)
+    bind = BindingHead()
+    emb = HybridEmbedding(v, d)
+    tied = bool(meta.get("tie_embed", False))
+    head = (TopKRetrievalHead(emb.core.weight, learnable=True, tied_to=emb.core)
+            if tied else TopKRetrievalHead(torch.randn(v, d) * 0.02, learnable=True))
+    sp = spatial_link(meta)
     model = CubbyModel(
-        config=cfg,
-        context_source=FrozenSlotRouter(input_dim=d, n_slots=meta["slots"],
-                                        ctx_dim=meta["ctx"]).freeze(),
-        backbone=HybridBackbone(d, n_layers, attn_every=meta["attn_every"],
-                                ffn_mult=meta.get("ffn_mult", 2),
-                                window=meta["window"], heads=meta["heads"],
-                                mem_every=int(meta.get("mem_every", 0) or 0),
-                                mem_topk=int(meta.get("mem_topk", 8)), mem_key=int(meta.get("mem_key", 64)),
-                                highway=str(meta.get("highway", "off")),   # order 0107; absent = off
-                                conv=int(meta.get("conv", 0)),              # order 0108; absent = none
-                                out_gate=str(meta.get("out_gate", "off")),
-                                grad_checkpoint=grad_checkpoint),
-        memory=MemoryLayer(BasisHyperGenerator(ctx_dim=meta["ctx"], d_model=d,
-                                               n_layers=n_layers, n_basis=meta["gen_basis"],
-                                               rank=meta["gen_rank"]),
-                           SnapshotHardener(), d_model=d),
-        binding=BindingHead(), embedding=HybridEmbedding(v, d),
-        head=TopKRetrievalHead(torch.randn(v, d) * 0.02, learnable=True),
-        retrieval_k=v,
-        spatial=spatial_link(meta),
+        config=cfg, context_source=ctx_src, backbone=bb, memory=mem,
+        binding=bind, embedding=emb, head=head, retrieval_k=v, spatial=sp,
     )
     move_model(model, dev)
     return model

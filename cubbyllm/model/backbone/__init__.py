@@ -9,8 +9,9 @@ from __future__ import annotations
 
 from ...core.protocols import Wiring
 from .base import Backbone
+from .gqa_attn import GQAAttnMixer
 from .hybrid import HybridBackbone
 from .mingru import MinGRUBackbone
 
-__all__ = ["Backbone", "MinGRUBackbone", "HybridBackbone"]
+__all__ = ["Backbone", "GQAAttnMixer", "MinGRUBackbone", "HybridBackbone"]
 __wiring__ = Wiring.WIRED
