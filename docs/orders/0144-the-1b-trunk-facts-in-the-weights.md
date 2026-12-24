@@ -748,3 +748,11 @@ use all the data we can for the prototype which is still not public".
       suite card-free: tests reach grilly through `cubbyllm.ops` (the seats, the GIF), some by a grilly2
       subprocess no in-process switch can block.
     - The two probes take no lock: both stay under 8 GB (6.6 GiB at most) and never import grilly.
+- **The pair draws the same batches and held-out for both arms** (Cowork's requirement, 15:43): **the trainer needs
+  no change.** A training batch is a function of (`CB_SEED`, step, micro, phase) alone, and the held-out windows are
+  fixed. The phase follows the decay start, which is `CB_STEPS × (1 − CB_DECAY_FRAC)` when `CB_STEPS` is set; left
+  at 0, the trainer sizes the run from each arm's measured speed, and two arms of different speeds would change
+  phase at different steps. **So the run kit sets `CB_STEPS`, `CB_SEED`, `CB_MICRO`, `CB_TOKENS_PER_STEP`, `CB_S`
+  and the corpus the same for both arms.** Pinned by `tests/validation/test_pair_batches_0144.py`: two corpora with
+  one seed draw the same windows with a tied and a separate model built between the draws; two real trainer runs of
+  the two arms at `CB_STEPS=10` log the same phase at every step.
