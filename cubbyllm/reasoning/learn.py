@@ -35,6 +35,7 @@ from typing import Protocol, runtime_checkable
 
 from ..core.protocols import Wiring
 from . import events as ev
+from . import learned_items  # 0147 (a): a learned fact keeps the items its fetch came with (CB_FACT_ITEMS)
 from . import store_guards as guards
 from .pipeline import CoTResult, answer
 from .plan_verify import _FRAME_AND_JOINT, KIND_OF_ASK, ask_type, split_tail
@@ -658,6 +659,8 @@ def learn_and_answer(question: str, retrieve, run_fn, *, store, known, source: S
             attributed_f = not latent_f and normalize(fact) in (getattr(src, "attributed", None) or ())
             p = gate(fact, store, name_f, ent)
             out.learned.append(p)
+            if p.status in ("accepted", "duplicate"):    # 0147 (CB_FACT_ITEMS): the items this fetch came with
+                learned_items.note(store, item, src, last)
             lifted = False
             # WHEN the source said the fact was true, recorded beside the fact -- for a DUPLICATE
             # as well as a new one. The preloaded world carries no qualifiers at all, so every
