@@ -279,8 +279,8 @@ def _join(typed, cands, want) -> dict | None:
 
 def _kind_word(word: str, want: set[str] | None) -> bool:
     """A content word that only says the kind asked ("date" in "what date", "status" with no Status column named)."""
-    kinds = {"date", "year", "annee", "status", "statut", "etat", "amount", "montant", "number", "numero", "much",
-             "many", "combien"}                          # 0149: fee, cost, price, rate name attributes, not kinds
+    kinds = {"date", "year", "annee", "status", "statut", "etat", "number", "numero", "much", "many",
+             "combien"}                                  # 0149: an amount, a fee, a price, a rate name columns
     return want is not None and W.stem(word) in {W.stem(k) for k in kinds}
 
 
