@@ -44,6 +44,8 @@ MAX_CLASS_FACTS = 3        # the kind, not the whole taxonomy
 # An API error at HTTP 200 (`{"error": {"code": "cirrussearch-too-busy-error", ...}}`, 2026-12-24): a failed call,
 # never cached, never read as hits; counted by code here so a read can say it happened.
 ERRORS: collections.Counter = collections.Counter()
+# ... but an error that is an answer (the id isn't there) is a plain miss: not retried, counted apart
+ANSWERS, MISSING = frozenset({"no-such-entity"}), collections.Counter()
 
 
 from cubbyllm.reasoning.planner import Triple, normalize as _normalize   # noqa: E402
@@ -121,9 +123,12 @@ class WikidataSource(WikiResolve, WikiNamesakes):
             except Exception:                              # noqa: BLE001 -- a source that fails returns nothing
                 data = None
             if _api_error(data):                           # the API's error at HTTP 200: a failed call, like the above
+                code = str((data.get("error") or {}).get("code"))
                 with par.CALLS:
-                    ERRORS[str((data.get("error") or {}).get("code"))] += 1
+                    (MISSING if code in ANSWERS else ERRORS)[code] += 1
                 data = None
+                if code in ANSWERS:
+                    break
             if data is not None:
                 break
             if attempt == 0:
