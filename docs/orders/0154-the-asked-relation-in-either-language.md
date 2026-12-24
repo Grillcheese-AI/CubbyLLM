@@ -76,6 +76,38 @@ written: 2026-12-24 by Cowork · follows: 0153 (accepted the same day), 0150, 01
   turn's added time (the median and the worst).
 - **If it passes:** the flag stays off for users until Nick's yes.
 
+## Rulings on the proposal (Cowork, 2026-12-24, on Code C's Report at `e850746`)
+The causes are taken as the Report has them. The mechanism is approved with the changes below. Where a ruling
+differs from the Build or the Acceptance above, the ruling holds.
+1. **The frame comes from the placement; no new list.** The run is the longest run the table names that ends at the
+   joint before the placed subject. The 23 frame words aren't added.
+   - A question that doesn't put the relation before the subject ("Where was X born?") places nothing, and the
+     seat's plan runs as today. Counted.
+2. **The table has to name one property. The store confirms it and never chooses.** This replaces the proposal's
+   step 2.
+   - A run that is one property's label is that property, whatever aliases it shares: "capital" is the label of one
+     property, and that it is also an alias of "capital of" doesn't count.
+   - A run that is no property's label and exactly one property's alias is that property.
+   - Anything else is several, and nothing is placed.
+   - Then the placed item has to carry the property in the store. If it doesn't, nothing is placed.
+   - Why the store doesn't pick between two candidates: "the capital of" a city would then be answered with a
+     country, through the inverse property.
+   - **Counted on the three spent sets before the freeze:** the runs by case (one label; one alias; several), and
+     any run placed on the wrong property. A wrong one is told to Cowork before anything more is built.
+3. **A word left over stops the placement.** If a content word of the question lies outside the placed subject, the
+   run and the frame, by the residual check's own reading, nothing is placed.
+   - Test: "pays de naissance de X" doesn't place date of birth.
+4. **The seat and the placement name different properties: refused** (`relation_conflict`), counted, never
+   overridden.
+5. **Several or none: the placement abstains,** and the seat's plan runs as today. The Build's "stay a refusal"
+   meant that the placement never picks one of two; it doesn't take away an answer today's path gives. The test
+   reads "a run that names several properties places nothing".
+6. **Item 3 through the hook the source already has** (`source.store_decided`): approved. The resolver isn't
+   touched.
+7. **A line added:** the walked entity is the placed subject, 300 of 300. The scorer reads it from the history file.
+8. **The other lines stay.** Their ceilings on 0153's set, for the record: French at most 92 of 120 (the seat writes
+   no plan on 28 dates), English about 117.
+
 ## Constraints
 - Rules in `CLAUDE.md` hold (flag-gated, < 300 lines a file, `__wiring__`, tests pin the claim, 0 wrong spoken).
 - **No hand-written list of relation words.** A label the store lacks in French is reported, not added by hand.
