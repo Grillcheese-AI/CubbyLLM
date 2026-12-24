@@ -153,8 +153,8 @@ asked relation, with no ask-back.
     exact hits that carry the asked relation, when they are fewer than all and of different kinds.
   - **The candidates it saw: Wikidata's English search, 5 hits.** The set's item was not among them for either
     name:
-    - "Siam": 4 exact hits. Thailand (Q869, "Siam" an alias) carries P36; two items labelled Siam (a family name, a
-      disambiguation-like page) and SIAM (the society) don't. One carries it, so Thailand was taken.
+    - "Siam": 4 exact hits. Thailand (Q869, "Siam" an alias) carries P36; two items labelled Siam (name records:
+      Q37501360 a family name, Q110694191 of P31 Q3409032) and SIAM (the society) don't. One carries it, so Thailand was taken.
     - "Gambie": 2 exact hits. The Gambia (Q1005) matched through its Dutch label "Gambië", as `name_key` folds
       accents; the other is a family name. One carries P38, so The Gambia was taken.
   - **The store sees more.** "Siam" names 32 items there, and 2 carry P36: Q1081620 (the set's) and Q869.
