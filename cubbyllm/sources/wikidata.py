@@ -271,6 +271,9 @@ class WikidataSource(WikiResolve, WikiNamesakes):
                 if dv.get("type") == "wikibase-entityid":
                     targets.append(dv["value"]["id"])
         labels = self._labels_for(props + targets)
+        from ..reasoning import statement_time as st_time  # order 0152 (CB_STATEMENT_TIME=1): rank and the item's end
+        dated_st = st_time.on()
+        end_of_item = st_time.item_end(claims) if dated_st else None
         out: list[str] = []
         for p in props:
             rel = labels.get(p)
@@ -305,8 +308,11 @@ class WikidataSource(WikiResolve, WikiNamesakes):
                 if obj and " is the " not in obj:
                     out.append(Triple(obj=obj, rel=rel, subj=subj))     # structured: the store is told where REL ends
                     when = self._qual_times(st)
+                    key = _normalize(f"{obj} is the {rel} of {subj}")
+                    if dated_st:                     # beside its dates, its rank; one text, the standing statement
+                        when = st_time.merge(self.times.get(key), st_time.read(st, when, end_of_item))
                     if when:
-                        self.times[_normalize(f"{obj} is the {rel} of {subj}")] = when
+                        self.times[key] = when
                 if len(out) >= self.max_facts:
                     self._save_links()
                     return out

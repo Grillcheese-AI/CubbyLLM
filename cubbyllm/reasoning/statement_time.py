@@ -1,0 +1,187 @@
+"""cubbyllm/reasoning/statement_time.py -- what is current and what has ended, on the statements' own dates (order
+0152, `CB_STATEMENT_TIME=1`; off, nothing here runs and every output is unchanged).
+
+Order 0150 read the served loop on states' capitals, currencies and official languages. Three faults:
+- **A current capital was said "at one point"** (23 of 34): the time rule hedges an undated value of a relation that
+  changes, and a Wikidata statement still standing carries no date at all ("Brussels is the capital of Belgium").
+- **An ended value was said in the present** (5 of 25): every one asked in French. The tense reader knew English
+  auxiliaries only, so "Quelle est la monnaie de ..." asked no tense and the end date was never checked.
+- **A dissolved state's values were said in the present** (9 of 25): the item's own end (its dissolution) was read by
+  nothing, and its statements carry none.
+
+The mechanism, with no list of relations, states or wordings:
+1. **Read from a statement:** the source records each fact's rank beside its dates (`read`). The rank's presence
+   says the statement was read with its qualifiers, so an absent end means the statement still stands (`standing`).
+2. **Ended:** a statement with an end time has ended, and so has every statement of a subject that itself ended
+   (`item_end`: a dissolution or an end time on the item). An end the source states as unknown is kept as "?".
+3. **Current:** asked now, the walk keeps the standing values at the best rank (`pick`). When every value has ended,
+   it keeps the one that ended last; a tie, or one value not read from a statement, orders nothing.
+4. **An ended value is never said in the present** (`say_ended`): asked now, it is given in the past with its end
+   ("Venetian lira was the currency of Republic of Venice until 1797."). An end the source does not date is not
+   said: Cubby says that it ended and asks which time is meant.
+
+Two same-worded statements (Belarus's three "Belarusian ruble"s, 1992-2000, 2000-2016 and since 2016) share one fact
+text. The standing one keeps the text's dates (`merge`): the last-read one won before, and the present ruble was
+refused as ended in 2000.
+
+Wired: WIRED (`sources.wikidata.WikidataSource.facts`, `pipeline._walk`, `ask_memory.AskMemory._checked`,
+`question_forms.tense_of`).
+"""
+from __future__ import annotations
+
+import contextvars
+import os
+import re
+import time
+
+__wiring__ = "WIRED"
+
+# Asked now, set by `pipeline.answer` for the walk it runs: the tie-break reads it (the walk is not handed the question)
+ASKED_NOW: contextvars.ContextVar[bool] = contextvars.ContextVar("statement_time_asked_now", default=False)
+END_QUALIFIER, ITEM_ENDS = "P582", ("P576", "P582")       # end time; dissolved / abolished, and an end time on the item
+# French auxiliaries, read after English ones. Order matters: "a été" (the past) before "est" (the present)
+TENSE_FR = [(re.compile(r"\b(sera|seront)\b", re.I), "future"),
+            (re.compile(r"\b(était|étaient|fut|furent|avait|avaient|a été|ont été)\b", re.I), "past"),
+            (re.compile(r"\b(est|sont)\b", re.I), "present")]
+
+
+def on() -> bool:
+    return os.environ.get("CB_STATEMENT_TIME") == "1"
+
+
+def tense_fr(question: str) -> str | None:
+    for rx, tense in TENSE_FR:
+        if rx.search(question or ""):
+            return tense
+    return None
+
+
+def _signed(ts: str) -> str:
+    """A Wikidata time ("+1797-05-12T00:00:00Z") as the source keeps it: a BCE time keeps its minus."""
+    return ("-" if ts.startswith("-") else "") + ts[1:11]
+
+
+def item_end(claims: dict) -> str | None:
+    """The item's own end, from its best statement on a dissolution or an end time: the date, "?" when the source
+    says it ended at a time it does not know, None when the item holds no end."""
+    for pid in ITEM_ENDS:
+        sts = [s for s in claims.get(pid, []) if s.get("rank") != "deprecated"]
+        sts = [s for s in sts if s.get("rank") == "preferred"] or sts
+        for st in sts:
+            snak = st.get("mainsnak") or {}
+            if snak.get("snaktype") == "somevalue":
+                return "?"
+            t = str(((snak.get("datavalue") or {}).get("value") or {}).get("time") or "")
+            if t[:1] in "+-" and len(t) >= 5:
+                return _signed(t)
+    return None
+
+
+def read(st: dict, when: dict, end_of_item: str | None) -> dict:
+    """The statement's dates (`when`, its time qualifiers) with its rank, and the item's end when it has none of its
+    own. An end qualifier stated as unknown is "?"."""
+    out = dict(when, rank=st.get("rank") or "normal")
+    if "end" not in out and any(q.get("snaktype") == "somevalue" for q in (st.get("qualifiers") or {}).get(END_QUALIFIER, [])):
+        out["end"] = "?"
+    if "end" not in out and end_of_item:
+        out["end"], out["ended_with"] = end_of_item, "item"
+    return out
+
+
+def merge(old: dict | None, new: dict) -> dict:
+    """Two statements behind one fact text: a standing one keeps the text (the later start between two); else the
+    one that ended last."""
+    if not old:
+        return new
+    if standing(old) != standing(new):
+        return old if standing(old) else new
+    key = (lambda w: str(w.get("start") or "")) if standing(new) else (lambda w: str(w.get("end") or ""))
+    return new if key(new) > key(old) else old
+
+
+def standing(when: dict | None) -> bool:
+    """A fact read from a statement that has no end (step 1)."""
+    return bool(when) and "rank" in when and not when.get("end")
+
+
+def ended(when: dict | None) -> bool:
+    """A fact whose statement, or whose subject, has ended before today."""
+    end = str((when or {}).get("end") or "")
+    if not end:
+        return False
+    if end == "?" or end.startswith("-"):
+        return True
+    today = time.strftime("%Y-%m-%d")
+    y, md = end[:4], end[5:10].replace("-00", "")
+    return y < today[:4] or (y == today[:4] and bool(md) and len(md) == 5 and md < today[5:10])
+
+
+def asked_now(question: str, tense: str | None, year) -> bool:
+    """A question about now: the present, or no tense at all, and no year named."""
+    return year is None and tense in (None, "present")
+
+
+def _when(times, fact) -> dict:
+    from cubbyllm.reasoning.planner import normalize
+    return times.get(" ".join(str(fact).split())) or times.get(normalize(str(fact))) or {}
+
+
+def pick(cands, times):
+    """Step 3, for a hop with several values, asked now: the one current value at the best rank, else the one that
+    ended last; None when that is not one value, or when a value was not read from a statement."""
+    from cubbyllm.reasoning.planner import normalize
+    if not (on() and ASKED_NOW.get() and times):
+        return None
+    ws = [(f, t, _when(times, f)) for f, t in cands]
+    if not ws or not all("rank" in w for _f, _t, w in ws):
+        return None
+    now = [x for x in ws if standing(x[2])]
+    if now:
+        now = [x for x in now if x[2]["rank"] == "preferred"] or now
+        return (now[0][0], now[0][1]) if len({normalize(t.obj) for _f, t, _w in now}) == 1 else None
+    dated = [x for x in ws if x[2].get("end") not in (None, "", "?")]
+    if len(dated) != len(ws):
+        return None
+    dated.sort(key=lambda x: str(x[2]["end"]), reverse=True)
+    if len(dated) > 1 and dated[0][2]["end"] == dated[1][2]["end"]:
+        return None
+    return (dated[0][0], dated[0][1])
+
+
+def year_said(end: str) -> str:
+    y = end.lstrip("-")[:4].lstrip("0") or "0"
+    return f"{y} BC" if end.startswith("-") else y
+
+
+def past_reply(answer: str, rel: str, subj: str, end: str, lang: str = "en") -> str:
+    if lang.startswith("fr"):
+        return f"{answer} a été {rel} de {subj} jusqu'en {year_said(end)}."
+    return f"{answer} was the {rel} of {subj} until {year_said(end)}."
+
+
+def say_ended(loop, question: str, lr, rec: dict) -> bool:
+    """Step 4, on the record: True when the answer's last fact has ended and the question asks about now (the
+    record then says it in the past with its end, or asks which time is meant); False to leave the checks as they
+    were. A contested value is left to them."""
+    from cubbyllm.reasoning.planner import normalize
+    from .ask_words import strip_as_of
+    from .question_forms import tense_of
+    h = lr.result.trace[-1] if lr.result.trace else None
+    if not on() or h is None or h.triple is None:
+        return False
+    w = _when(getattr(loop.world, "times", None) or {}, h.fact)
+    if not ended(w) or (normalize(h.triple.subj), normalize(h.triple.rel)) in getattr(loop, "contested", ()):
+        return False
+    if not asked_now(question, tense_of(question), strip_as_of(question)[1]):
+        return False
+    i = question.lower().find(h.triple.subj.lower())                # the subject as the asker wrote it
+    subj = question[i:i + len(h.triple.subj)] if i >= 0 else h.triple.subj
+    lang = "fr" if tense_fr(question) and not re.search(r"\b(is|are|was|were|what|who|which)\b", question, re.I) else "en"
+    rec["ended"] = {"end": w["end"], "with": w.get("ended_with", "statement")}
+    if w["end"] == "?":
+        ask = "Cela a pris fin. De quelle époque parlez-vous ?" if lang == "fr" else "That has ended. Which time do you mean?"
+        rec.update(answer=None, verified=False, reason="ended_undated", reply=ask, clarify={"question": ask, "choices": []},
+                   refused={"answer": lr.result.answer, "why": "asked now, it ended at a time the source does not give"})
+        return True
+    rec.update(tier="ended", reply=past_reply(str(rec["answer"]), h.triple.rel, subj, w["end"], lang))
+    return True

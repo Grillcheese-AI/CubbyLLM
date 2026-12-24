@@ -104,7 +104,8 @@ def tense_of(question: str) -> str | None:
     for rx, tense in _TENSE_OF:
         if rx.search(question):
             return tense
-    return None
+    from . import statement_time                       # order 0152 (CB_STATEMENT_TIME=1): French auxiliaries too
+    return statement_time.tense_fr(question) if statement_time.on() else None
 
 
 def noun_tense(question: str, relation: str, tense: str | None) -> str | None:

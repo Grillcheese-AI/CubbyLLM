@@ -141,6 +141,9 @@ class AskMemory:
         ran(rec, "answer class", ok)
         if not ok:
             return
+        from . import statement_time                      # order 0152 (CB_STATEMENT_TIME=1): ended, asked now
+        if statement_time.say_ended(self, question, lr, rec):
+            return ran(rec, "ended", True)
         why = self._time_check(question, lr) if self.tense else None
         if self.tense:
             ran(rec, "tense", not why)
@@ -239,7 +242,8 @@ class AskMemory:
         if ws is None:                                   # a world's own fact (0015, Addendum 2): its "as of", or "at one point"
             from ..worlds.time_rule import changes, dated
             when = (getattr(self.world, "times", None) or {}).get(key) or {}
-            if not self.time_rule or not changes(h.triple.rel) or dated(when):
+            from .statement_time import standing          # order 0152: a statement still standing is current
+            if not self.time_rule or not changes(h.triple.rel) or dated(when) or (standing(when) and not year):
                 return None
             held = holder(self.world, h.fact) if hasattr(self.world, "held_by") else None
             own = held.fact_year(h.triple) if hasattr(held, "fact_year") else None   # (CB_VALUE_DATE=1, 0066)

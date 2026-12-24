@@ -10,7 +10,7 @@ from __future__ import annotations
 from dataclasses import dataclass, field, replace
 
 from ..core.protocols import Wiring
-from . import cover_names, simlog
+from . import cover_names, simlog, statement_time
 from .answer_values import narrow as _narrow, said as _said, several as _several, wanted as _wanted
 from .plan_verify import answer_type_mismatch, verify_plan
 from .planner import (QuestionPlan, Triple, accepts, normalize, parse_fact,
@@ -231,6 +231,8 @@ def _walk(plan: QuestionPlan, retrieve, tau_ret: float, top_k: int,
                     # refusal, which names the candidates as it always did.
                     if len({normalize(t.obj) for _f, t in covering}) == 1:
                         picked = covering[0]
+                if picked is None:                   # order 0152 (CB_STATEMENT_TIME=1): asked now, the current value
+                    picked = statement_time.pick(cands, times)
                 if picked is None:
                     picked = _latest_dated(cands, times)
                 if picked is None and want and hop == plan.n_hop - 1:
@@ -473,6 +475,9 @@ def answer(question: str, retrieve, run_fn, tau_vm: float, tau_ret: float,
         return CoTResult(answer=None, verified=False, reason="unparseable")
     m_asof = _AS_OF.search(question or "")
     as_of = int(m_asof.group(1)) if m_asof else None     # the year the QUESTION named, if it named one
+    if statement_time.on():                              # order 0152: whether the walk's question asks about now
+        from .question_forms import tense_of
+        statement_time.ASKED_NOW.set(statement_time.asked_now(question, tense_of(question or ""), as_of))
     want = _wanted(question, plan.tail)                  # the class it names for its answer (CB_ANSWER_CLASS=1)
     if known is not None:
         # The coverage check reads the question WITHOUT its year phrase, because that is the

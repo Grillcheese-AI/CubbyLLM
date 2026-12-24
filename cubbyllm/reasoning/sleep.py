@@ -58,6 +58,7 @@ ROUTES: dict[str, tuple[str, str]] = {
     "ambiguous_relation": ("clarify", "several held relations fit the wording"),
     "ambiguous_hop": ("clarify", "a multi-valued hop: the question needs a qualifier or a choice"),
     "time_mismatch": ("clarify", "the question's tense or year is not the time the fact holds (order 0012); the asker may mean another"),
+    "ended_undated": ("clarify", "asked now, the fact has ended at a time the source does not give (order 0152); the asker is asked which time"),
     "contested": ("latent_audit", "a bulk pass holds two values of the fact's relation (order 0013); never said until one is settled"),
     "time_undated": ("clarify", "a year asked of a value that changes over its subject's life, which no witness dates (order 0012)"),
     "retrieval_exhausted": ("source_gaps", "no fact reached the next hop, even after the fetch"),
