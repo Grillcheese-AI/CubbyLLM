@@ -145,3 +145,27 @@ asked relation, with no ask-back.
     out). The bench records `placed` and its cost per turn (`CB_PLACE_SUBJECT=1`).
 - **Tests:** `tests/reasoning/test_place_subject.py` (8), `tests/builders/test_subject_0153.py` (2); the full suite at `10b497a`: 3601 passed, 92 skipped, none failed.
 
+- **0152's two kills, traced through 0043's rule** (Code C, 2026-12-24; Cowork's addition, item 1; read offline from
+  the source's cache and the store):
+  - **0043's rule is off in the served path.** `CB_SOURCE_NAMESAKES` isn't in the served preset, and 0043 has been
+    blocked since 2026-10-28. With it off, `wikidata_resolve.resolve` runs the older narrowing.
+  - **The step that picked: the older narrowing, `how: relation: capital` / `relation: currency`.** It keeps the
+    exact hits that carry the asked relation, when they are fewer than all and of different kinds.
+  - **The candidates it saw: Wikidata's English search, 5 hits.** The set's item was not among them for either
+    name:
+    - "Siam": 4 exact hits. Thailand (Q869, "Siam" an alias) carries P36; two items labelled Siam (a family name, a
+      disambiguation-like page) and SIAM (the society) don't. One carries it, so Thailand was taken.
+    - "Gambie": 2 exact hits. The Gambia (Q1005) matched through its Dutch label "Gambië", as `name_key` folds
+      accents; the other is a family name. One carries P38, so The Gambia was taken.
+  - **The store sees more.** "Siam" names 32 items there, and 2 carry P36: Q1081620 (the set's) and Q869.
+    "Gambie" names 6, and 2 carry P38: Q7735661 (the Commonwealth realm, the set's) and Q1005. Their values differ
+    in both.
+  - **So 0043's rule, switched on as it stands, would not have caught either.** It narrows the same 5 hits, and
+    one carries the relation, so "one fits" and it answers. The amended rule holds only if the namesakes it
+    narrows are the store's, not the search's top 5. 0043's own item 1 named this: "some may be search depth
+    (`limit: 5`)".
+  - **Where the fix goes: the source's resolver** (`cubbyllm/sources/wikidata_resolve.py`, 0043's rule; Code A's
+    lineage: 0043, 0054, 0066, 0092). The candidates come from the store's name lookup when the store is mounted.
+    The relation narrows them by the store's claims, and more than one left goes to 0043's decision. Placement
+    (this order) runs before the seat plans, so it doesn't yet know the relation. **Stopped here, per Cowork's
+    addition. Cowork carries it.**
