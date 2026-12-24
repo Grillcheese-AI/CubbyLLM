@@ -655,3 +655,39 @@ use all the data we can for the prototype which is still not public".
       column."). So its 175 "refused right" are refusals of everything, not a reading.
   - **The seat can't plan over a handed schema,** as Code C's probe found it can't read a request (0145). The
     planner row needs training: that is 0144's shard, on Nick's yes.
+- **Guard 2a: the tied arm's start** (Code A, 2026-12-24).
+  - **The cause, measured** (one forward on untrained weights, on the CPU, uniform random ids;
+    [`first_loss_0144_2026-12-24.json`](../../validation/logs/first_loss_0144_2026-12-24.json),
+    `validation/first_loss_0144.py`):
+    - Before the fix, at the pilot's shape, the tied arm's top logit was **the input token itself at 100% of
+      positions**, with logit 22.63 = √512. The other logits' spread was 1.07.
+    - The shared table kept `nn.Embedding`'s N(0, 1) rows (norm √d). h carries the input token's own row through
+      the residual, so the tied head (1/√d) scores that token at |e|²/√d = √d. The first loss was √d, not ln(V),
+      and it grows with the width (√1,536 = 39 at the approved shape).
+    - 0143's own runs: none (its bake-off never ran), so nothing trained started this way.
+  - **The fix** (`cubbyllm/model/build.py`): the shared table is scaled by 1/√d in place at build, tied arm only,
+    so no random draw moves (0143's RNG-order test holds) and a loaded checkpoint replaces it. Tests:
+    `tests/model/test_tied_start_0144.py` (the first loss within 0.5 of ln(V) at d 128 and 256; the input token
+    not the top logit; rows of norm about 1; the head still shares the table; the unscaled table reproduces the
+    defect; the separate-tables arm untouched).
+  - **The first loss after the fix** (ln V = 11.760; S 512):
+
+    | shape | tied: loss, gap | separate tables: loss, gap |
+    |---|---|---|
+    | pilot, d 512, L 8 | 11.763, +0.003 | 11.853, +0.094 |
+    | approved, d 1,536, L 30 | 11.760, +0.001 | **12.270, +0.510** |
+    | fallback, d 1,280, L 27 | 11.760, +0.001 | 12.157, +0.397 |
+
+    - **The separate-tables arm misses the gate at the approved shape by 0.01.** Its head draws N(0, 0.02²), so
+      its spread is 0.02·|h| and grows with √d (0.49 at d 512, 1.00 at d 1,536). It's the comparison arm, not
+      the run's, and its build is pinned weight for weight, so it is reported, not changed.
+  - **It still learns** (60 CPU steps on real tokens, pilot shape, S 256, batch 4, the trainer's optimizer;
+    [`tied_steps_0144_2026-12-24.json`](../../validation/logs/tied_steps_0144_2026-12-24.json),
+    `validation/tied_steps_0144.py`). Held-out loss at steps 0 / 20 / 40 / 60:
+    - tied as before the fix: 22.21 / 13.75 / 10.64 / 9.89;
+    - tied as built now: 11.76 / 9.55 / 8.89 / 8.60;
+    - separate tables: 11.87 / 9.27 / 8.74 / 8.62.
+  - **The card:** `CB_NO_GRILLY=1` makes the VSA facade take its numpy path without importing grilly, whose
+    Vulkan core takes the card. The numpy path is pinned equal to grilly's (`tests/ops/test_vsa.py`), and the
+    model build never calls the VSA's algebra (`tests/ops/test_no_grilly_0144.py`), so the flag can't change a
+    weight. Both probes ran with no grilly import attempted.
