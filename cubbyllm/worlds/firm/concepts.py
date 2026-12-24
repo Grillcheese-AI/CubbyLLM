@@ -108,3 +108,12 @@ def ask_words(header: str, shape: str | None = None) -> set[str]:
         return set()
     words = W.bag(header or "")
     return set().union(*(asks for heads, asks, s in _raw() if heads & words and _fits(s, shape)))
+
+
+def shared_of(header: str) -> set[str]:
+    """The shared ask stems a header's own concepts list: they choose no column, but where the column was bound by
+    another word they aren't left over ("number" in "serial number"); empty when the flag is off."""
+    if not on():
+        return set()
+    words, shared = W.bag(header or ""), _shared()
+    return {st for _n, h, a, _s in _lines() if {W.stem(w) for w in h} & words for st in {W.stem(w) for w in a} & shared}

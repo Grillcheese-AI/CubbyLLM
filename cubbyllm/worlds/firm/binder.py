@@ -20,7 +20,7 @@ from __future__ import annotations
 
 import re
 
-from . import words as W
+from . import concepts, words as W
 
 __wiring__ = "STANDALONE"
 
@@ -207,6 +207,7 @@ def bind(typed, question: str) -> dict:
         return {"bound": False, "why": "two_attributes"}
     row, cell = cands[0]
     used = named_words | {w for w in content if hits(w, cell)}
+    used |= {w for w in content if W.stem(w) in concepts.shared_of(cell["header"])}   # a shared ask-word chooses no
     if want is not None:                                 # excused means enforced: a kind word is used only when the
         used |= set(asked["types"])                      # answer's cell must have that kind (r6-010)
     if want == YESNO:                                    # a yes or no names the value it asks about ("complete")

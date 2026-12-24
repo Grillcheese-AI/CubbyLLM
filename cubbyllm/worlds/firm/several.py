@@ -125,9 +125,12 @@ def elsewhere(typed, question: str, left: list[tuple[dict, dict]], want) -> bool
 
 def names_another(row: dict, cell: dict, question: str, want) -> bool:
     """The question names another column of the row by its whole header, and that column's kind isn't the kind
-    asked ("Quand était le Adresse courriel de K-627 ?" bound to a date): the reply refuses (Cowork 19:52)."""
-    if not want:
-        return False
+    asked, and no word of the question fits the bound column ("Quand était le Adresse courriel de K-627 ?" bound
+    to a date by "quand" alone): the reply refuses (Cowork 19:52)."""
+    from .binder import hits
+    asked = W.ask(question)
+    if not want or any(hits(w, cell) for w in set(asked["content"]) | set(asked["types"])):
+        return False                                     # only a column bound by the kind alone ("quand")
     q = tokens(question)
     return any(c is not cell and c["header"] != cell["header"] and (h := tokens(c["header"])) and h <= q
                and c["type"] not in want for c in row["cells"][1:])   # the key names the thing, not an attribute
