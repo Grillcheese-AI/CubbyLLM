@@ -104,7 +104,7 @@ def main(argv=None) -> int:
     import torch
     torch.set_num_threads(int(os.environ.get("OMP_NUM_THREADS", "6")))
     rows = []
-    for shape in a.shapes.split(","):
+    for shape in a.shapes.split(","):               # at most 6.6 GiB (the 1B arms) and off the card: no lock needed
         for arm in a.arms.split(","):
             r = first_loss(shape, arm == "tied", a.S)
             rows.append(r)

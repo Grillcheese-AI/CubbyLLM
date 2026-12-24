@@ -691,3 +691,33 @@ use all the data we can for the prototype which is still not public".
     Vulkan core takes the card. The numpy path is pinned equal to grilly's (`tests/ops/test_vsa.py`), and the
     model build never calls the VSA's algebra (`tests/ops/test_no_grilly_0144.py`), so the flag can't change a
     weight. Both probes ran with no grilly import attempted.
+  - **The validation pass through the fused loss** (`bc84228e`, `fused_ce.token_losses`): three pilot steps through
+    the whole trainer at `bc84228e` peaked at **6.71 GiB private, val included** (18.0 before). First losses 11.760,
+    11.735, 11.664, against ln V = 11.760. No grilly import across the run (`CB_NO_GRILLY=1` and an import blocker).
+  - **The 30-step check, one arm a process** (Cowork, 14:55;
+    [`tied_steps30_0144_2026-12-24.json`](../../validation/logs/tied_steps30_0144_2026-12-24.json)). Pilot shape,
+    S 256, batch 4, real tokens; loss at steps 1 / 10 / 20 / 30, train then held-out (held-out at 0 / 10 / 20 / 30):
+
+    | arm | train | held-out | peak |
+    |---|---|---|---|
+    | tied, table as before the fix | 22.65 / 16.48 / 12.29 / 11.51 | 22.19 / 15.90 / 12.79 / 11.27 | 4.55 GiB |
+    | tied, as built now | 11.76 / 10.99 / 8.95 / 8.24 | 11.76 / 10.59 / 9.04 / 8.21 | 4.55 GiB |
+    | separate tables | 11.88 / 10.36 / 7.90 / 7.89 | 11.89 / 9.81 / 8.22 / 8.01 | 5.55 GiB |
+
+    - At 30 steps the fixed tied arm trails the separate-tables arm by 0.20 held-out. The 60-step run above had them
+      even at step 60 (8.60 against 8.62) and the tied arm behind at 20 and 40 (0.28, 0.15). Each held-out is 2,048
+      tokens, and the two runs drew different batches. The separate-tables arm has 65.5M more parameters at this
+      shape (its own head).
+  - **A separate-tables shape near the approved size** (Cowork, 14:55; `build_model` on the meta device): d 1,536,
+    **L 23**, the same heads (24 of 64 over 6), **1,035,742,992 parameters** (0.70M over the tied approved shape):
+    embedding 196,608,000, head 196,608,000, the rest 642,526,992 (trunk 641,983,488). L 22 is 27.6M under, L 24
+    29.0M over. At L 23 the attention layers are 0, 3, ..., 21 (8), so only two anchors (layers 6 and 15).
+  - **The locks:**
+    - `validation/train_base.py` takes the card's lock at its entry and exits naming the holder when another job
+      holds it; it releases it at the end, also on a failure. `CB_CARD_LOCK=0` for a machine of its own
+      (`tests/validation/test_train_lock_0144.py`).
+    - A full suite run (`python -m pytest tests`) takes it too; a narrower run doesn't; `CB_SUITE_LOCK=0` skips it
+      (`tools/suite_lock.py`, `tests/conftest.py`, `tests/test_suite_lock_0144.py`). `CB_NO_GRILLY=1` can't make the
+      suite card-free: tests reach grilly through `cubbyllm.ops` (the seats, the GIF), some by a grilly2
+      subprocess no in-process switch can block.
+    - The two probes take no lock: both stay under 8 GB (6.6 GiB at most) and never import grilly.
