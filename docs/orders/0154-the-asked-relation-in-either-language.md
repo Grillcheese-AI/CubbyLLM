@@ -1,5 +1,5 @@
 # 0154 — The asked relation, in either language: the host places it from the store's own labels
-status: in progress (Code C, 2026-12-24: the causes first, item 1); taker: Code C; the causes, the mechanism and the lines are put to Cowork before it is built
+status: in progress (Code C, 2026-12-24: built, the development reads done, frozen; the acceptance set waits for Cowork's salt); taker: Code C
 written: 2026-12-24 by Cowork · follows: 0153 (accepted the same day), 0150, 0149 · hypothesis: H-E15 (the host places every entity; here, the relation)
 
 ## Why
@@ -336,6 +336,22 @@ differs from the Build or the Acceptance above, the ruling holds.
     spent sets and the death wordings it stops 0 right placements and 30 wrong (French "chef du gouvernement" ->
     P5054; rule b stops the same 30). On the extra wordings it stops "the former capital of" and "l'ancienne
     capitale de" (required) and "pays de naissance" (P569 by its alias).
+  - **Ruling 7 as amended (on every question that is walked):** 209 of 209 on read (1). 210 of 240 have a seed, and
+    one of them has no walk; the scorer now counts walked questions only (`relation_0154_score.py`).
+  - **The network, summed over each read** (`network()` in the scorer; `wikidata.ERRORS` is an error body at HTTP
+    200): (1) 419 GETs, 0 failed, 0 errors; (2) 13 GETs, 1 error, retried once and answered; (3) 0 GETs, 0 errors.
+- **The freeze (2026-12-24).** The code read at acceptance is this commit, merged with master (`f4aea95a`; master's
+  new changes since are 0144's training flags, off in serving). Nothing in `cubbyllm/` or `cubby_serve/` changes
+  after it.
+  - **The acceptance set's input, for Cowork's yes:** `validation/builders/relation_set_0154.py` reads the store's
+    full input (`$CUBBY_DATASETS/wikidata_0109/entities_all.jsonl`), kept to people with a page. 0153's input, the
+    partial file (pages only, cut near Q48989348), ran out of epithets at question 35 of 40 once the three spent
+    sets' 748 items were out. On the partial file the new scan gives exactly 0150's candidates. A dry run with a
+    throwaway salt (`dryrun-not-the-salt`) gives the order's shape (300; 60 a language and birth relation, 15 a
+    language and death relation; 50 a class; 300 people); the dry set is not read and is not the acceptance set.
+  - **After the salt:** the set is built once from a clean worktree at the frozen commit. The title class is marked
+    by eye before the read, as in 0150 and 0153. Its sha256 is pinned in `bench_relation_0154.py` and committed,
+    then the two arms are read the same day: the base first, then both flags.
 - **Found on the way:**
   - **The bench never saw master's PAUSE-CARD from a worktree** (`95ff9f80`). It looked in the checkout and under
     `CUBBY_DATA`, which is master's `standin/data/out`, not its root. None of today's reads was paused. Fixed: the
