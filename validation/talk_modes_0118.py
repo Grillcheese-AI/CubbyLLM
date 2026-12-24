@@ -46,10 +46,7 @@ OUT = ROOT / "validation" / "logs" / "_talk_modes_0118"
 SEED = 118
 BENCHES = ("simpleqa", "nq", "webq", "aa")
 MODES = ("unset", "direct", "chatty")
-PRESET_ARGS = ["--cubby450m", "{models}/base450m_cont/grilly", "--emitter-adapter",
-               "{models}/emitter/cubby450m_v12e_w_step_cont", "--talk-adapter", "{models}/base450m_cont/talk_v3a", "--ask"]
-PRESET_ENV = {"CB_OPENER_VIEW": "1", "CB_TALK_LINES": "1", "CB_CUBBY_RECORD": "1", "CB_CHAT_NO_LOOP": "1",
-              "CB_CHAT_ABILITIES": "1", "CB_TALK_CHECKED": "1", "CB_TALK_CAP": "1"}   # cubby-stack's stack.py, 2026-12-10
+# the served preset is read from cubby-stack at each boot (served_preset, order 0151): no copy of it here
 PERSON = {"birth date", "birthplace", "occupation", "spouse"}
 
 
@@ -131,19 +128,14 @@ def prepare() -> dict:
     return meta
 
 
-def brain_served(harness: bool = False, extra: tuple = ()):
-    """The served brain; ``harness`` (order 0130's harness line) boots it through the harness, bare (a dev config);
-    ``extra``: more arguments (order 0132 step 1b: ``--history``, so the naps mount runs)."""
-    from cubby_serve import cli
-    from cubbyllm.local_paths import value
-    models = value("CUBBY_MODELS")
-    if not models:
-        raise SystemExit("CUBBY_MODELS is not set (the environment or paths.local.json)")
-    os.environ.update(PRESET_ENV)
-    ap = cli.parser()
-    args = ap.parse_args([a.replace("{models}", str(models)) for a in PRESET_ARGS] + ["--web", "off"]
-                         + (["--harness"] if harness else []) + list(extra))
-    return cli.boot(args, ap)
+def brain_served(harness: bool = False, extra: tuple = (), log=None, env: dict | None = None):
+    """The served brain, booted from cubby-stack's ``cubby`` preset (``served_preset``, order 0151); ``harness``
+    (order 0130's harness line) boots it through the harness, bare (a dev config); ``extra``: more arguments (order
+    0132 step 1b: ``--history``, so the naps mount runs); ``log``: the run's raw output, beside which each boot's
+    preset is recorded (and the first pins the rest); ``env``: flags the bench adds."""
+    import served_preset
+    brain, _ = served_preset.boot((["--harness"] if harness else []) + list(extra), env=env, log=log)
+    return brain
 
 
 def instrument(brain) -> dict:
@@ -223,7 +215,7 @@ def run(which: str, chunk: int) -> None:
         print(f"set {which}: all {len(qs)} done", flush=True)
         return
     t0 = time.perf_counter()
-    brain = brain_served()
+    brain = brain_served(log=path)
     n = instrument(brain)
     w = warm(brain.ask_loop, rows("set_b_profile")) if which == "b" else 0.0
     print(f"set {which}: {len(done)} done, {len(todo)} now; booted in {time.perf_counter() - t0 - w:.0f}s, warm {w}s",

@@ -10,7 +10,8 @@ Scored by the order's lines (pre-registered):
 - **near misses:** of the not-quite replies, at least 80% state the held value.
 Run it from a clean worktree checked out at a commit (Cowork, 2026-12-23), as bench 3 runs: the board's path imports
 the claim check on its first claim turn, not at boot, so anything written in master's tree mid-run is what a run from
-master measures (2026-12-23: a draft did exactly that). Point ``CUBBY_DATA`` at master's data root for the same lock.
+master measures (2026-12-23: a draft did exactly that). Point ``CUBBY_DATA`` at the folder that holds the data
+(master's ``standin/data/out``), for the same lock and caches: the boot stops when it lacks them (order 0151).
 A phrasing the turn does not read as a claim is counted apart (``not_read``), with what it said; one read with
 another X or S than the set's is counted apart too (``misread``), and is wrong when it gives a yes, no or not quite.
 
@@ -94,7 +95,7 @@ def run(claims: str, out: str, until_pause: pathlib.Path) -> None:
     hist = pathlib.Path(out).with_suffix(".history.jsonl")
     with hold("code-a: 0017 claims bench"):
         t0 = time.perf_counter()
-        brain = boot(None, fresh_store(out) + ("--history", str(hist)))
+        brain = boot(None, fresh_store(out) + ("--history", str(hist)), log=out)
         T.instrument(brain)
         print(f"booted in {time.perf_counter() - t0:.0f}s", flush=True)
         import types
@@ -132,6 +133,7 @@ def main(argv=None) -> int:
     a = ap.parse_args(argv)
     if a.read:
         rep = score([json.loads(x) for x in open(a.read, encoding="utf-8")])
+        rep["booted"] = __import__("served_preset").booted(a.read)                        # order 0151
         pathlib.Path(a.read).with_suffix(".score.json").write_text(json.dumps(rep, indent=1, ensure_ascii=False) + "\n",
                                                                    encoding="utf-8")
         print(json.dumps({k: rep[k] for k in ("claims", "turns", "wrong", "invariance", "near_line", "gate")}))

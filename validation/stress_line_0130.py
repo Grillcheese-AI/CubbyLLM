@@ -94,7 +94,7 @@ def run(chunk: int, env: list[str], harness: bool = False) -> None:
         print(f"set a: all {len(qs)} done", flush=True)
         return
     t0 = time.perf_counter()
-    brain = T.brain_served(harness=harness)
+    brain = T.brain_served(harness=harness, log=path)
     n = T.instrument(brain)
     print(f"set a: {len(done)} done, {len(todo)} now; booted in {time.perf_counter() - t0:.0f}s", flush=True)
     with open(path, "a", encoding="utf-8") as f:
@@ -126,6 +126,7 @@ def check(n_q: int, env: list[str], out: str) -> dict:
     brain = T.brain_served(harness=True)
     n = T.instrument(brain)
     turns = []
+    booted = [brain.preset_record]                        # order 0151: this check's one boot
     for i, q in enumerate(qs):
         turn(brain, q, "0", n)                                # warm, as run
         for ld in (LOADS if i % 2 == 0 else LOADS[::-1]):
@@ -135,7 +136,7 @@ def check(n_q: int, env: list[str], out: str) -> dict:
                                                   or "wall_s" in t["budget"]["bound"])]
     res = {"order": "0130", "step": 1, "what": "the harness line's check: does set A spend the harness's budget?",
            "date": time.strftime("%Y-%m-%d"), "env": sorted(env), "questions": len(qs), "turns": turns,
-           "turns_with_a_harness_report": sum(t["budget"] is not None for t in turns),
+           "booted": booted, "turns_with_a_harness_report": sum(t["budget"] is not None for t in turns),
            "turns_spending_tool_calls_or_vm_runs_or_bound_by_wall": len(spent)}
     pathlib.Path(out).write_text(json.dumps(res, indent=1), encoding="utf-8")
     print(json.dumps({k: v for k, v in res.items() if k != "turns"}, indent=1))
@@ -143,13 +144,15 @@ def check(n_q: int, env: list[str], out: str) -> dict:
 
 
 def read(out: str, harness: bool = False) -> dict:
+    import served_preset as P
     rows = [json.loads(x) for x in open(folder(harness) / "turns_a.jsonl", encoding="utf-8") if x.strip()]
 
     def p95(v):
         v = sorted(v)
         return v[min(len(v) - 1, int(round(0.95 * (len(v) - 1))))]
     res = {"order": "0130", "step": 1, "what": "the line: 0118's set A at load 0 and 1", "date": time.strftime("%Y-%m-%d"),
-           "questions": len(rows), "env": sorted({e for r in rows for e in r.get("env", [])}), "loads": {}}
+           "questions": len(rows), "env": sorted({e for r in rows for e in r.get("env", [])}), "loads": {},
+           "booted": P.booted(folder(harness) / "turns_a.jsonl")}               # order 0151
     for ld in LOADS:
         t = [r["loads"][ld]["t_s"] for r in rows]
         v = [r["loads"][ld]["verdict"] for r in rows]

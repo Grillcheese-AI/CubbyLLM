@@ -70,7 +70,7 @@ def boot(i: int, arm: str) -> dict:
     qs = T.rows("set_a")
     first = next(q for q in qs if q["id"] == FIRST)
     t0 = time.perf_counter()
-    brain = T.brain_served(extra=("--history", str(scratch / "ask_history.jsonl")))
+    brain = T.brain_served(extra=("--history", str(scratch / "ask_history.jsonl")), log=OUT / "boots.jsonl")
     rec = {"i": i, "arm": arm, "boot_s": round(time.perf_counter() - t0, 1), "warmup": seen.get("warmup"),
            "mounted_napper": getattr(brain, "napper", None) is not None,
            "rng_after_boot": list(ops.grilly().random.default_generator._g.get_state_pair()),
@@ -101,10 +101,12 @@ def run() -> None:
 
 
 def read(out: str) -> dict:
+    import served_preset as P
     rows = [json.loads(x) for x in open(OUT / "boots.jsonl", encoding="utf-8") if x.strip()]
     by = {a: [r for r in rows if r["arm"] == a] for a in ARMS}
     res = {"order": "0132", "step": "1b", "what": "the warm-up at boot: the first nap's stop on fresh boots, off and on",
-           "date": time.strftime("%Y-%m-%d"), "boots": {a: len(v) for a, v in by.items()}, "first": FIRST, "arms": {}}
+           "date": time.strftime("%Y-%m-%d"), "boots": {a: len(v) for a, v in by.items()}, "first": FIRST, "arms": {},
+           "booted": P.booted(OUT / "boots.jsonl")}                                      # order 0151
     for a, v in by.items():
         stops = [r["first"]["nap"]["stop_s"] for r in v]
         res["arms"][a] = {"stop_s": stops, "slower_than_line": sum(s is None or s > LINE_S for s in stops),

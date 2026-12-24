@@ -521,3 +521,4 @@ step 2's needs a flag the served preset leaves off (finding 1).
   - **What would work:** a venv of the brain's own, with the 0.2.0 wheel, named in `stack.json`'s `brain.python`.
     That means a new torch 2.10 download (a few hundred MB) and a serving change, so it is Nick's and Cowork's call.
     The other way, moving grilly2's checkout to `main`, was ruled out ("leave the checkout as it is").
+- **2026-12-23 (order 0151): which Cubby these numbers describe.** The naps line (2026-12-14, 2026-12-15) and the warm-up read (2026-12-15) booted 0118's copy, the served seat and flags of those days. The monologue read (2026-12-14) booted 0092's copy: the served seat, but without `CB_TALK_CHECKED` and `CB_TALK_CAP`, which the stack served from 2026-12-04. The practice line has no read logged.

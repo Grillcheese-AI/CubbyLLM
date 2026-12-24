@@ -1,0 +1,179 @@
+# order 0151: the proposed commit in cubby-stack (not applied; Nick's yes first). Line endings set aside.
+# stack.py: the working tree's edit, with the models default put back to None and the label corrected.
+diff --git a/cubbystack/stack.py b/cubbystack/stack.py
+index ced28ed..c061bb2 100644
+--- a/cubbystack/stack.py
++++ b/cubbystack/stack.py
+@@ -49,18 +49,27 @@ DEFAULTS = {
+         "models": None,              # the trained models' folder; default: CUBBY_MODELS
+         "presets": {
+             # Cubby is the model served, never the stand-in (Nick, 2026-11-11). `env` is set for the
+-            # brain's process: the host changes CubbyLLM keeps behind flags.
+-            "cubby": {"label": "Cubby (base450m_cont, the voice talk adapter)",
+-                      "args": ["--cubby450m", "{models}/base450m_cont/grilly",
+-                               "--emitter-adapter", "{models}/emitter/cubby450m_v12e_w_step_cont",
+-                               "--talk-adapter", "{models}/base450m_cont/talk_v3a"],
++            # brain's process: the host changes CubbyLLM keeps behind flags. These presets are the
++            # code's own (BUILTIN_PRESETS): a copy in stack.json never stands in for them, so the stack
++            # always serves the Cubby written here. --ask mounts the loop the board's chat asks (POST /ask).
++            "cubby": {"label": "Cubby (base450m_entity_0109, the s0_entity adapter in both seats)",
++                      "args": ["--cubby450m", "{models}/base450m_entity_0109",
++                               "--emitter-adapter", "{models}/emitter/cubby450m_s0_entity",
++                               "--talk-adapter", "{models}/emitter/cubby450m_s0_entity", "--ask"],
++                      # CB_TALK_CHECKED with CB_TALK_CAP (Nick, 2026-12-04; CubbyLLM's order 0092,
++                      # addendum 2): four drafts through the sheet's checks, each capped at its length.
++                      # CB_PREMISE_CHECK (Cowork, 2026-12-15; CubbyLLM's order 0135): a stated premise the store
++                      # does not hold is refused, naming what it holds. CB_NAP_WARMUP (Cowork, 2026-12-15; order
++                      # 0132 step 1b): one short decode at boot, read only when naps are on (CB_NAPS, Nick's call).
+                       "env": {"CB_OPENER_VIEW": "1", "CB_TALK_LINES": "1", "CB_CUBBY_RECORD": "1",
+-                              "CB_CHAT_NO_LOOP": "1", "CB_CHAT_ABILITIES": "1"}},
++                              "CB_CHAT_NO_LOOP": "1", "CB_CHAT_ABILITIES": "1",
++                              "CB_TALK_CHECKED": "1", "CB_TALK_CAP": "1",
++                              "CB_PREMISE_CHECK": "1", "CB_NAP_WARMUP": "1"}},
+             "base450m": {"label": "base450m (both seats, the earlier adapters)",
+-                         "args": ["--cubby450m", "{models}/base450m_cont/grilly",
++                         "args": ["--cubby450m", "{models}/base450m_entity_0109",
+                                   "--emitter-adapter", "{models}/emitter/cubby450m_v12e_w_step_cont",
+                                   "--talk-adapter", "{models}/base450m/talk_v2_2",
+-                                  "--talk-export", "{models}/base450m/grilly"]},
++                                  "--talk-export", "{models}/base450m/grilly", "--ask"]},
+         },
+     },
+     "consul": {"python": None, "port": 8766},  # default: the CubbyConsul checkout's .venv
+@@ -74,6 +83,7 @@ DEFAULTS = {
+     # extra CA; the password is the secret smtp-password
+     "mail": {"smtp": None, "from": None, "ca": None},
+ }
++BUILTIN_PRESETS = tuple(DEFAULTS["brain"]["presets"])  # always as written above, whatever stack.json holds
+ 
+ # CubbyConsul within companies: the company role gives these roles; the owner keeps the platform's
+ # own (settings, the API's sessions) through its type
+@@ -184,11 +194,16 @@ class Stack:
+         brain = self.cfg["brain"]
+         for name in RETIRED_PRESETS:  # a stack.json written before still lists them
+             brain["presets"].pop(name, None)
++        for name in BUILTIN_PRESETS:  # a stack.json written before holds a copy, frozen when it was saved
++            brain["presets"][name] = copy.deepcopy(DEFAULTS["brain"]["presets"][name])
+         if brain["preset"] not in brain["presets"]:
+             brain["preset"] = DEFAULTS["brain"]["preset"]
+ 
+     def save_cfg(self) -> None:
+-        self.cfg_path.write_text(json.dumps(self.cfg, indent=1) + "\n", encoding="utf-8")
++        cfg = copy.deepcopy(self.cfg)
++        for name in BUILTIN_PRESETS:  # the code's own presets stay in the code: only the person's own are kept
++            cfg["brain"]["presets"].pop(name, None)
++        self.cfg_path.write_text(json.dumps(cfg, indent=1) + "\n", encoding="utf-8")
+ 
+     # ── where things are ──
+ 
+diff --git a/RUNNING.md b/RUNNING.md
+index afaab75..1d213d0 100644
+--- a/RUNNING.md
++++ b/RUNNING.md
+@@ -89,10 +89,15 @@ Restart, and its log.
+ - **Brain**: a dropdown picks the model (Cubby with its voice adapter, or base450m with the earlier
+   adapters), beside the port. The stand-in is never served: a `stack.json` that still lists it has
+   it dropped when it is read. A preset may carry `env`, settings for the brain's process.
+-  "Arguments for this model" shows the preset's `cubby_serve` arguments, one per line, to
+-  edit and save; `{models}` is the trained models' folder (`brain.models` in `stack.json`, or
+-  `CUBBY_MODELS`) and `{repo}` the CubbyLLM checkout. A preset whose files are missing says which,
+-  and cannot start. The base450m arguments are a first guess: check them against CubbyLLM.
++  Cubby and base450m are the stack's own presets: they always run the arguments in its code
++  (`cubbystack/stack.py`), so an update to the stack is the model served. A copy of them in
++  `stack.json` is ignored, and dropped when the file is next saved; for other arguments, add a
++  preset of your own under `brain.presets`. Both pass `--ask`, the loop the board's chat asks.
++  "Arguments for this model" shows the preset's `cubby_serve` arguments, one per line (a preset of
++  your own can be edited and saved there); `{models}` is the trained models' folder (`brain.models`
++  in `stack.json`, or `CUBBY_MODELS`) and `{repo}` the CubbyLLM checkout. A preset whose files are
++  missing says which, and cannot start. The base450m arguments are a first guess: check them
++  against CubbyLLM.
+ - **The dashboards**: the brain's card links to its control board (`/board`; the panel, the 3-D
+   brain and the map are its other pages). They open with the same sign-in as this page: the owner
+   reads, audits and approves; an admin reads and audits. On another port the stack adds that
+diff --git a/console/app.js b/console/app.js
+index 19ad429..01f2dac 100644
+--- a/console/app.js
++++ b/console/app.js
+@@ -61,16 +61,20 @@ function brainOpts(card, s) {
+   det.append(el("summary", {}, "Arguments for this model (one per line)"));
+   const ta = el("textarea", { id: "brain-args", spellcheck: "false", "aria-label": "Arguments" });
+   const save = el("button", { type: "button", class: "ghost" }, "Save arguments");
+-  const hint = el("p", { class: "desc" }, s.brain.models
++  const place = s.brain.models
+     ? `{models} is ${s.brain.models}; {repo} is the CubbyLLM checkout.`
+-    : "{models} is the trained models' folder (not set: brain.models in stack.json, or CUBBY_MODELS); {repo} is the CubbyLLM checkout.");
++    : "{models} is the trained models' folder (not set: brain.models in stack.json, or CUBBY_MODELS); {repo} is the CubbyLLM checkout.";
++  const hint = el("p", { class: "desc" }, place);
+   det.append(ta, hint, save);
+   const problems = el("ul", { class: "problems", "aria-live": "polite" });
+   opts.append(fields, det, problems);
+   const fill = () => {
+     const p = (last || s).brain.presets[sel.value];
+     ta.value = (p.args || p.command || []).join("\n");
+-    ta.disabled = !!p.command;
++    ta.disabled = save.disabled = !!p.command || !!p.builtin;  // the stack's own presets follow its code
++    hint.textContent = p.builtin
++      ? "This preset is the stack's own: it always runs the arguments in the stack's code. For others, add a preset of your own under brain.presets in stack.json."
++      : place;
+     showProblems(p.problems);
+   };
+   const showProblems = (list) => {
+diff --git a/cubbystack/console.py b/cubbystack/console.py
+index fc1505d..e271392 100644
+--- a/cubbystack/console.py
++++ b/cubbystack/console.py
+@@ -20,6 +20,7 @@ import urllib.request
+ from http.server import BaseHTTPRequestHandler
+ from pathlib import Path
+ 
++from .stack import BUILTIN_PRESETS
+ from .util import LOCAL, StackError
+ 
+ STATIC = Path(__file__).resolve().parents[1] / "console"
+@@ -283,6 +284,7 @@ def make_handler(sup):
+             if method == "GET" and parts == ["status"]:
+                 b = st.cfg["brain"]
+                 presets = {n: {"label": p.get("label", n), "args": p.get("args"), "command": p.get("command"),
++                               "builtin": n in BUILTIN_PRESETS,
+                                "problems": st.preset_problems(n, b["port"])} for n, p in b["presets"].items()}
+                 return self.json(200, {**sup.status(), "me": {"name": me["name"], "user_type": me["user_type"],
+                                                               "can_run": "stack:run" in me.get("permissions", [])},
+@@ -313,6 +315,9 @@ def make_handler(sup):
+                 presets = st.cfg["brain"]["presets"]
+                 if parts[2] not in presets:
+                     raise StackError(f"no preset {parts[2]!r}")
++                if parts[2] in BUILTIN_PRESETS:
++                    raise StackError(f"the {parts[2]} preset is the stack's own and follows its code; for other "
++                                     "arguments, add a preset of your own under brain.presets in stack.json")
+                 presets[parts[2]]["args"] = args
+                 st.save_cfg()
+                 return self.json(200, {"saved": parts[2], "problems": st.preset_problems(parts[2], st.cfg["brain"]["port"])})
+diff --git a/tests/smoke.py b/tests/smoke.py
+index bfb8d40..08e36bc 100644
+--- a/tests/smoke.py
++++ b/tests/smoke.py
+@@ -161,6 +161,8 @@ cfg.setdefault("brain", {}).setdefault("presets", {})["test"] = {"label": "Test
+ # a stack.json from before: it still lists the stand-in, and has it chosen
+ cfg["brain"]["presets"]["standin"] = {"label": "Stand-in (GGUF)", "args": ["--gguf", "{repo}/standin/models/x.gguf"]}
+ cfg["brain"]["preset"] = "standin"
++# and a copy of Cubby's preset, frozen when it was saved: the stack serves its own, never the copy
++cfg["brain"]["presets"]["cubby"] = {"label": "Cubby (an old copy)", "args": ["--cubby450m", "{models}/old/grilly"]}
+ if CONSUL_SRC:
+     checkout = home / "consul-checkout"  # a copy: CubbyConsul writes its settings and caches beside its package
+     shutil.copytree(Path(CONSUL_SRC) / "cubbyconsul", checkout / "cubbyconsul", ignore=shutil.ignore_patterns("__pycache__"))
+@@ -200,6 +202,15 @@ check(env["CUBBY_VM_REMOTE"] == f"127.0.0.1:{P['vm']}" and env["CUBBY_VM_SERVER_
+ check(env["passphrase_sha256"] == hashlib.sha256(pw_brain.encode()).hexdigest() != hashlib.sha256(pw_host.encode()).hexdigest(),
+       "the brain holds its own passphrase, never the host's")
+ check(json.loads((home / "stack.json").read_text())["brain"]["port"] == P["brain"] + 10, "the choice is remembered for next time")
++saved = json.loads((home / "stack.json").read_text())["brain"]["presets"]
++check("cubby" not in saved and "test" in saved, "stack.json keeps the person's own presets, never a copy of the stack's", list(saved))
++sys.path.insert(0, str(HERE))
++from cubbystack.stack import DEFAULTS, Stack  # noqa: E402
++check(Stack(home).cfg["brain"]["presets"]["cubby"] == DEFAULTS["brain"]["presets"]["cubby"]
++      and "--ask" in Stack(home).preset_argv("cubby", 8765),
++      "Cubby is always the stack's own preset, with the ask loop the board's chat asks")
++check({"CB_PREMISE_CHECK": "1", "CB_NAP_WARMUP": "1"}.items() <= DEFAULTS["brain"]["presets"]["cubby"]["env"].items(),
++      "Cubby's preset refuses a premise the store does not hold, and warms its seat when naps are on (Cowork, 2026-12-15)")
+ board = json.loads((home / "policy.json").read_text())["clients"]["board"]
+ back = f"http://127.0.0.1:{P['brain'] + 10}/auth/callback"
+ board_secret = cubby("secret", "board-client-secret").stdout.strip()

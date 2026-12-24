@@ -1,5 +1,5 @@
 # 0151 — One preset, read from the stack: the harness's copy removed, and the reads that booted it marked
-status: in progress (Code A, 2026-12-23); taker: Code A, after 0149's last round and before 0147's bench is built
+status: review (Code A, 2026-12-23): one preset read from the stack, the audit, the proposal (Nick's yes for the commit); taker: Code A, after 0149's last round and before 0147's bench is built
 written: 2026-12-23 by Cowork · follows: 0150 (Code C found it while setting up its read), 0017, 0118 · hypothesis: none (the benches' own soundness)
 
 ## Why
@@ -58,3 +58,75 @@ booted.
 - Mounting the store in the served preset. 0150's second row measures what it would change.
 
 ## Report
+- **One source: `validation/served_preset.py`.** It reads the `cubby` preset through cubby-stack's own `Stack` (its
+  `stack.json` and built-in presets) and `preset_argv`, the function that builds the brain's command line. It finds
+  the stack through `$CUBBY_STACK`, else a `cubby-stack` checkout beside this one or beside any folder above it, so
+  a worktree under `validation/logs` finds it too. Nothing is copied.
+  - `talk_modes_0118.brain_served` boots through it, and so do the nine benches and `exp_0092_serving`, which
+    carried a second copy. Their `PRESET_ARGS`, `PRESET_ENV` and `PRESET_NOW` are gone.
+  - The probes that load a trunk with a named adapter (`exp_0095`, `0097`, `0099`, `0128`, `head_*`) aren't boots
+    of the served preset, and are left as they are.
+- **Every log records what it booted.** Each boot appends its record (the arguments with `{models}` kept, so no local
+  path is logged; the flags; one sha256 of the two) to `<raw output>.booted.jsonl`. The first record pins the rest:
+  a later chunk on another preset stops, naming both hashes. `CB_PRESET_SHA` pins one by hand. Each reader puts
+  `booted` into the committed log.
+- **The data root is checked before boot.** It must hold `host.key`, `hdc_world.sqlite`, `wikidata_cache` and
+  `web_cache`; otherwise the run stops, telling you to point `CUBBY_DATA` at the folder that holds the data. So no
+  new key and no empty cache is written into a worktree. The "master's data root" in 0017's and 0140's runners is
+  corrected to that wording.
+- **Tests:** `tests/validation/test_served_preset_0151.py` (5), with a stand-in stack checkout:
+  - the preset comes through the stack's own command line;
+  - a boot on a preset that differs from the pinned one fails with "not the one this run started on" (pinned by
+    argument, by `CB_PRESET_SHA`, and by a run's first boot);
+  - the data root without the key fails;
+  - no `PRESET_*` name is left in `validation/`.
+  - `tests/validation` with the guard suite: 688 passed, 21 skipped.
+- **The audit.**
+  - **Sources:** the logs' dates, their commit times, and the stack's own boot log (`brain.log` in the stack's home,
+    which prints each boot's base). The stack booted nothing between 2026-11-27 and 2026-12-18. The seat it served
+    on a day with no boot is the one its tree held, read from the next boots: 2026-12-18's boots until 16:07 still
+    loaded `base450m_cont`. The entity seat was first served at **2026-12-18 16:30:08** (CubbyServe at `f987315`).
+  - **Flags:** `CB_TALK_CHECKED` and `CB_TALK_CAP` came 2026-12-04 (Nick); `CB_PREMISE_CHECK` and `CB_NAP_WARMUP`
+    came 2026-12-15, after 18:30 (Code A).
+
+  | bench | order | read (log) | booted | the stack served | same? |
+  |---|---|---|---|---|---|
+  | `exp_0092_serving` | 0092 | 2026-12-03 | cont · v12e · talk_v3a, 5 flags | the same | yes |
+  | `talk_modes_0118` + `read_talk_modes_0118` | 0118 | 2026-12-11 | 0118's copy: cont, 7 flags | the same | yes |
+  | `exp_0132_monologue` (boots 0092's copy) | 0132 | 2026-12-14 | cont, 5 flags | cont, 7 flags | seat yes; flags lack `CB_TALK_CHECKED`, `CB_TALK_CAP` |
+  | `stress_line_0130`, `stress_cold_0130` | 0130 | 2026-12-14; 2026-12-15 (by 10:34) | 0118's copy | the same | yes |
+  | `naps_line_0132` | 0132 | 2026-12-14; 2026-12-15 (by 10:34) | 0118's copy | the same | yes |
+  | `naps_warmup_0132` | 0132 | 2026-12-15 (by 14:02) | 0118's copy (the arm sets `CB_NAP_WARMUP`) | the same | yes |
+  | `practice_line_0132` | 0132 | no read logged | — | — | unknown |
+  | `off_0140` (off check, client runs) | 0140 | 2026-12-16 | 0118's copy + the two 12-15 flags | the same | yes |
+  | `off_0140` client, the firm | 0140 | 2026-12-23 | the same | entity_0109 · s0_entity ×2, 9 flags | **seat no** |
+  | `claims_0017` (store and natural runs) | 0017 | 2026-12-23 | 0140's boot: cont, 9 flags | entity_0109 · s0_entity ×2 | **seat no** |
+  | bench 3 (`bench3_0084`, its own `SEAT`, no preset) | 0084 | 2026-12-15 on | cont · v12e emitter only | cont until 12-18 16:30, then entity | until 12-18 yes, then **no** |
+
+  - Dated lines went into 0017, 0084, 0092, 0118, 0130, 0132 and 0140. No number is changed, and nothing is read
+    again.
+- **The proposal for cubby-stack's commit** (not applied: Nick's yes first). The patch is
+  `validation/logs/cubby_stack_preset_proposal_0151_2026-12-23.patch`.
+  - **The real diff:** 5 files, 56 lines in and 16 out, with line endings set aside. Git itself counts the same:
+    the tree's CRLF warnings are for later checkouts, and no file differs whole.
+  - **Code A, 2026-12-15 (orders 0135 and 0132):** `CB_PREMISE_CHECK` and `CB_NAP_WARMUP` in the `cubby` env, with
+    their comment, and their check in `tests/smoke.py`.
+  - **A session in the cubby-stack folder, 2026-11-27 (its transcript):**
+    - `BUILTIN_PRESETS`, so a copy in `stack.json` never stands in for the code's presets;
+    - `--ask` in both presets;
+    - the admin page's read-only built-in presets (`console/app.js`, `cubbystack/console.py`);
+    - `RUNNING.md`'s paragraph, and the smoke checks for the frozen copy.
+  - **Unknown author, 2026-12-18 between 16:07 and 16:29:**
+    - the model swap: `cubby` to `base450m_entity_0109` with `cubby450m_s0_entity` in both seats, and `base450m` to
+      the entity base, keeping its old adapters;
+    - the `models` default.
+    - No Claude Code transcript has an edit at that time. The stack's log shows that afternoon's boots trying other
+      bases first (`more_A_9071`, `base450m_cont` without `grilly`). It looks done by hand.
+  - **Changed in the proposal:**
+    - the `models` default goes back to `None`. Nick's `stack.json` sets `brain.models`, so the stack resolves the
+      same folder;
+    - the `cubby` label becomes "Cubby (base450m_entity_0109, the s0_entity adapter in both seats)".
+  - **For Nick to look at:** `base450m` now loads the `v12e` emitter on the entity base, and that adapter was trained
+    on `base450m_cont`. If that preset is kept, its base or its adapters want a choice.
+- **Not verified here:** no bench booted end to end on the new reader; that needs the card, and 0147 is the first
+  read to do it. The record's hash is `26af9d60…` for today's `cubby` preset.

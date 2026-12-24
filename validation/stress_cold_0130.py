@@ -93,7 +93,7 @@ def run(chunk: int, env: list[str]) -> None:
     cache.mkdir(parents=True, exist_ok=True)
     made, held = cold_sources(cache), held_counter()
     t0 = time.perf_counter()
-    brain = T.brain_served()
+    brain = T.brain_served(log=COLD / f"turns_{ld}.jsonl")
     n = T.instrument(brain)
     print(f"cold load {ld}: {len(have[ld])} done, {len(todo)} now; {len(made)} source(s) on the arm's cache; "
           f"booted in {time.perf_counter() - t0:.0f}s", flush=True)
@@ -108,12 +108,14 @@ def run(chunk: int, env: list[str]) -> None:
 
 
 def read(out: str) -> dict:
+    import served_preset as P
     arms = {ld: {json.loads(x)["id"]: json.loads(x) for x in open(COLD / f"turns_{ld}.jsonl", encoding="utf-8")
                  if x.strip()} for ld in L.LOADS}
     both = sorted(set(arms["0"]) & set(arms["1"]))
     res = {"order": "0130", "step": 1, "what": "the cold read: set A at load 0 and 1, each arm's Wikidata cache empty "
            "at its start", "date": time.strftime("%Y-%m-%d"), "questions": len(both),
-           "env": sorted({e for a in arms.values() for r in a.values() for e in r.get("env", [])}), "loads": {}}
+           "env": sorted({e for a in arms.values() for r in a.values() for e in r.get("env", [])}), "loads": {},
+           "booted": {ld: P.booted(COLD / f"turns_{ld}.jsonl") for ld in L.LOADS}}          # order 0151
     for ld in L.LOADS:
         rows = [arms[ld][i] for i in both]
         t, v = [r["t_s"] for r in rows], [r["verdict"] for r in rows]

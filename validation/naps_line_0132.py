@@ -93,7 +93,7 @@ def run(chunk: int, lead: float) -> None:
         print(f"set a: all {len(qs)} done", flush=True)
         return
     t0 = time.perf_counter()
-    brain = T.brain_served()
+    brain = T.brain_served(log=path)
     n = T.instrument(brain)
     napper = naps.Napper(work=busy(brain, qs), idle=0.0, lock=OUT / "card.lock")   # its own lock: main() holds the card's
     print(f"set a: {len(done)} done, {len(todo)} now; booted in {time.perf_counter() - t0:.0f}s", flush=True)
@@ -114,9 +114,11 @@ def p95(v: list[float]) -> float:
 
 
 def read(out: str) -> dict:
+    import served_preset as P
     rows = [json.loads(x) for x in open(OUT / "turns_a.jsonl", encoding="utf-8") if x.strip()]
     res = {"order": "0132", "step": 1, "what": "a nap's cost to a turn: 0118's set A with no nap and with a busy one",
-           "date": time.strftime("%Y-%m-%d"), "questions": len(rows), "arms": {}}
+           "date": time.strftime("%Y-%m-%d"), "questions": len(rows), "arms": {},
+           "booted": P.booted(OUT / "turns_a.jsonl")}                                    # order 0151
     for a in ARMS:
         t = [r["arms"][a]["t_s"] for r in rows]
         v = [r["arms"][a]["verdict"] for r in rows]
