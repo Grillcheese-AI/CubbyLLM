@@ -1,5 +1,5 @@
 # 0147 — Claim checks on claims as people word them: the item recorded, the name resolved, coverage measured
-status: open (Cowork, 2026-12-23, within 0017's direction as Nick approved it); taker: Code A, after the planning bench's rows (0144)
+status: in progress (Code A, 2026-12-23; within 0017's direction as Nick approved it); taker: Code A, after the planning bench's rows (0144)
 written: 2026-12-23 by Cowork · follows: 0017 (claim checks) · hypothesis: the ask loop, H-E15 (entity resolution), H-F2 (temporal worlds)
 
 ## Why
