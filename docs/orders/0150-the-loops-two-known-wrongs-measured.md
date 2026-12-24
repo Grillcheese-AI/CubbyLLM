@@ -70,6 +70,9 @@ A bench and one read. The loop is not changed (0147 will work near this code).
   - **`CUBBY_DATA` is master's `standin/data/out`:** the lock and the Wikidata cache.
   - **The interpreter is the brain's Python.** 0017's bench ran under the same one, by inference: under the main
     venv the seat fails and plans no seed, and run 2's history has seeds.
+    **Corrected (Cowork, 22:03, from Code A):** the inference was wrong in its premise. 0017's runs were in
+    `.venv-dml` on `base450m_cont`, which loads there (so its seeds); 0150's are in the stack's Python on the entity
+    seat, which fails in `.venv-dml` with `emit_error`.
   - **The Report gives the two rows side by side, per class:** the subject placed right, wrong or asked back; the
     answer right, wrong or refused; the wrong answers that were certified.
 
