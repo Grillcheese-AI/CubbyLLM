@@ -1,5 +1,5 @@
 # 0154 — The asked relation, in either language: the host places it from the store's own labels
-status: in progress (Code C, 2026-12-24: built, the development reads done, frozen; the acceptance set waits for Cowork's salt); taker: Code C
+status: review (Code C, 2026-12-24: the acceptance read done; every line met but the death relations' placement, 36 of 48 as scored, for Cowork's ruling); taker: Code C
 written: 2026-12-24 by Cowork · follows: 0153 (accepted the same day), 0150, 0149 · hypothesis: H-E15 (the host places every entity; here, the relation)
 
 ## Why
@@ -156,8 +156,10 @@ differs from the Build or the Acceptance above, the ruling holds.
   on, off, the conflict, and the loop's sibling retry), `tests/validation/test_bench_pause_0150.py` (3).
   `tests/reasoning`, `tests/serve`, `tests/validation` and the guards: 1575 passed, 26 skipped, 3 failed (master's
   `test_exp_0084_r17.py`, which imports `seat_retry` after `dcf69fa1`; Code A's).
-- **Measured:** the development reads below; the acceptance lines after the freeze.
-- **Not verified here:** the acceptance set (built after the freeze, with Cowork's salt).
+- **Measured:** the development reads, and the acceptance read on the fresh 300 (below): every line met but the death
+  relations' placement, 36 of 48 as the scorer counts. The miss is 12 `relation_conflict`s on French place of death,
+  where the placement is right and the seat's plan names another property. 0 wrong.
+- **Not verified here:** the regression line at the frozen commit itself (it was read at `016cf239`, see below).
 - **The causes (item 1, 2026-12-24, before anything is built).** They are read from 0153's acceptance rows
   ([`subject_0153_2026-12-24.jsonl`](../../validation/logs/subject_0153_2026-12-24.jsonl) and its history file,
   untracked in the read's worktree), the shared Wikidata cache, and the code at `c52b60b`. Every count of Cowork's
@@ -352,6 +354,64 @@ differs from the Build or the Acceptance above, the ruling holds.
   - **After the salt:** the set is built once from a clean worktree at the frozen commit. The title class is marked
     by eye before the read, as in 0150 and 0153. Its sha256 is pinned in `bench_relation_0154.py` and committed,
     then the two arms are read the same day: the base first, then both flags.
+- **The acceptance read (2026-12-24).**
+  - **How it ran:** the set was built at 15:19-15:20 with Cowork's salt `cw0154-603c18f162654c92`. Its sha256
+    `3bd7ce7b...d801` is pinned at `ffd1e195`, and was sent to Cowork before the first arm. The title marks are
+    `16215f26`. The reads came from a clean worktree at `ffd1e195`, under master's card lock: **the base arm
+    (`CB_PLACE_SUBJECT` alone) first, 15:24-15:43, then both flags, 15:43-15:59.** 300 rows each, no memory stop.
+    Logs: `validation/logs/acc0154_{base,new}_2026-12-24.{jsonl,meta.json,score.json}`.
+  - **The set:** 300 questions on 300 people. 193 of them lie beyond the partial file's cut (people after
+    Q48980120); by class: epithet 35, ordinal 30, particle 34, title 31, short surname 29, control 34.
+
+    | line | base | both flags | the line | met |
+    |---|---|---|---|---|
+    | a wrong answer certified (of 300) | 0 | **0** | 0; kill: one | yes |
+    | a relation's words seeded as the subject | 0 | **0** | 0 of 300 | yes |
+    | the relation placed, birth, where the seat wrote a plan | - | **en 119 of 120 (99.2%), fr 86 of 88 (97.7%)** | 95% en, 90% fr | yes |
+    | answered right, French birth (of 120) | 4 | **81** (date 26, place 55) | at least 60 | yes |
+    | answered right, English birth (of 120) | 93 | **107** (date 52, place 55) | at least the base, and 100 | yes |
+    | the death relations placed, where the seat wrote a plan | - | **36 of 48 (75%)**: en 30 of 30; fr date 6 of 6, fr place 0 of 12 | at least 80% | **no, as the scorer counts** |
+    | answered right, death (of 60), reported | 26 | 35 (en date 14, en place 15, fr date 6, fr place 0) | - | - |
+    | the walked entity is the placed subject (ruling 7) | 181 of 181 | **242 of 242** | every walked question | yes |
+    | against the base | | 0 right there and refused here, 0 new wrong | | yes |
+    | changed on live Wikidata, apart | 2 | 3 | - | - |
+
+  - **The miss is the same 12 questions on either reading of the placement line.** All 12 French
+    place-of-death questions that have a plan ("Quel était le lieu de décès de X ?") are refused `relation_conflict`.
+    - The placement is right on all 12: the run "lieu de décès" names P20, place of death.
+    - The seat's plan is "mort", and the table reads that as P8032 ("victim"; "mort" is one of P8032's French
+      aliases, no property's label).
+    - Ruling 4 refuses the turn and never overrides it. 0 wrong, and 0 lost: the base refused all 12
+      (`plan_does_not_cover_question`).
+    - **As the frozen scorer counts** (placed means the turn walked the placed property), the death line is 36 of 48.
+      If the placement line is read on all four relations, French is 92 of 106 (86.8%), below 90%. **Counted as the
+      placement naming the asked property,** death is 48 of 48 and French on all four is 104 of 106 (98.1%).
+    - The lines are not moved, and which reading holds is Cowork's to rule. The seat's French is out of scope (0145).
+  - **The changed facts,** counted apart with both values, all places of birth:
+    - Mario J Cerrito III (en, both arms): Audubon, New Jersey in the store, South Philadelphia live.
+    - Souribandhu Kar (en, both arms): Jajpur district in the store, Jajpur live.
+    - Martín Gómez le Vieux (fr, both flags only): province of Cuenca in the store, San Clemente live.
+  - **Answered right by class,** base / both flags, of 50: control 25 / 43, epithet 17 / 32, ordinal 21 / 35,
+    particle 25 / 37, short surname 21 / 36, title 14 / 40. Without the three marked title names: 14 / 37 of 47.
+    Within the partial file's cut: 47 / 80 of 107; beyond it: 76 / 143 of 193.
+  - **Refusals by reason and language, both flags (base):**
+
+    | | ambiguous_hop | retrieval_exhausted | no_plan | emit_error | plan_does_not_cover | relation_conflict | ambiguous / unknown relation |
+    |---|---|---|---|---|---|---|---|
+    | English | 11 (10) | 1 (19) | 0 (0) | - | - | - | - |
+    | French | 4 (0) | - | 34 (34) | 10 (10) | 2 (62) | 12 (-) | - (13 / 27) |
+
+    `no_plan` by language: English 0, French 34 in both arms, on dates (31) and French place of death (3). The 10
+    French `emit_error`s are the seat's `unknown slot $N1`.
+  - **Time:** the placement's median is 3.3 ms, the worst 242 ms (256 turns that reached the placement). The turn's median is 3.16 s with
+    both flags and 3.71 s in the base; the worst is 10.2 s and 23.7 s.
+  - **`wikidata.ERRORS`:** the base had 662 GETs, 0 failed, **9 API errors**, 4 turns retried, all answered.
+    Both flags had 483 GETs, 0 failed, **0 errors**, 0 retried.
+  - **The regression line** (0150's B classes, and 0153's set read again with both flags) rests on the development
+    reads at `016cf239`: B was the same on 150 of 150, and 0153's set had 0 lost and 0 new wrong. Between `016cf239`
+    and the freeze, the serving code changed only by master's commits: 0147's `end_dates` (under
+    `CB_STATEMENT_TIME`, not set in these arms), the `wikidata.py` split (unchanged), and 0144's training flags.
+    Reading them again at `ffd1e195` takes about 28 minutes on the card, if Cowork wants the line read at the freeze.
 - **Found on the way:**
   - **The bench never saw master's PAUSE-CARD from a worktree** (`95ff9f80`). It looked in the checkout and under
     `CUBBY_DATA`, which is master's `standin/data/out`, not its root. None of today's reads was paused. Fixed: the
