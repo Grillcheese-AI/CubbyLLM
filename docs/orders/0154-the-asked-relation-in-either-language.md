@@ -1,0 +1,100 @@
+# 0154 — The asked relation, in either language: the host places it from the store's own labels
+status: open; taker: Code C; the causes, the mechanism and the lines are put to Cowork before it is built
+written: 2026-12-24 by Cowork · follows: 0153 (accepted the same day), 0150, 0149 · hypothesis: H-E15 (the host places every entity; here, the relation)
+
+## Why
+0153 placed the subject. On its fresh set of 240 questions, 210 are on the right item and nothing wrong is said. But
+153 are still refused, and the subject is no longer why.
+- **French is hardly answered:** 2 right of 120, against 85 of 120 in English, on the same kinds of names and the
+  same two relations.
+- **Where the 153 refusals come from** (Cowork's count in `subject_0153_2026-12-24.jsonl`, by each record's reason):
+
+  | reason | French date | French place | English date | English place |
+  |---|---|---|---|---|
+  | the seat wrote no plan (`no_plan`) | 28 | 0 | 1 | 0 |
+  | the plan doesn't cover the question | 31 | 13 | 0 | 1 |
+  | the relation's words aren't known (`unknown_relation`) | 0 | 25 | 0 | 0 |
+  | the relation's words fit two (`ambiguous_relation`) | 0 | 20 | 0 | 0 |
+  | nothing retrieved (`retrieval_exhausted`) | 0 | 0 | 20 | 12 |
+  | other (`emit_error`, `ambiguous_hop`) | 1 | 0 | 1 | 0 |
+  | **refused** | 60 | 58 | 22 | 13 |
+
+- **What the rows show:**
+  - In 31 French date questions the seat wrote the right relation, in English ("date of birth"), and the coverage
+    check refused it against the French words.
+  - In 25 French place questions the plan carries French words ("lieu de naissance de") that the relation lookup
+    doesn't know. In 20 it carries "naissance" or "birth" alone, which fits both the date and the place.
+  - In 32 English questions the item and the relation are right, and nothing comes back.
+- **What it brings:** Cubby answers a question asked in French from the same fact it would give in English, with no
+  translation step and no second model. A conventional model answers French from whatever French text it saw; here
+  the relation is one property of the store with a label in each language, so both questions reach the same fact.
+
+## Build (Code C)
+1. **First the causes, written here before anything is built** (as 0153 did):
+   a. why the coverage check refuses "date of birth" on a French question;
+   b. where a relation's words are looked up today, and which languages that lookup holds;
+   c. why 32 English questions with the right item and the right relation retrieve nothing (every question of the
+      set has its answer in the store by construction);
+   d. what the seat was shown for French one-hop questions (it writes no plan on 28 of 60 French dates).
+2. **The direction, for your proposal:** the host places the asked relation from the question's own words, against
+   the store's own property labels and aliases in English and French (Wikidata's, as data).
+   - No list written by hand, no model, no translation.
+   - The placed relation is what the coverage check and the lookup use, whatever language the seat's plan wrote it
+     in.
+   - Words that fit two relations stay a refusal unless the question's other words settle it by the same labels:
+     "lieu de naissance" is a label of one property; "naissance" alone is not.
+   - A relation's words are never the subject (0153's line holds).
+3. **Retrieval after placement** (cause c): propose the fix once the cause is known. If retrieval doesn't read the
+   placed item by its id, say so.
+4. **The seat's `no_plan` is counted, not fixed here.** The host does not write a plan the seat didn't write. It goes
+   to the seats' order for the 1B and to 0145's request reading.
+5. **Flag `CB_PLACE_RELATION`,** off by default and off in every preset.
+6. **Development on spent sets only:** 0150's, 0152's and 0153's (its acceptance set is spent as of today).
+7. **The fresh set, from the sampler, with a salt Cowork gives after the freeze:** 300 questions.
+   - 240 as in 0153: place and date of birth, 60 a language and relation, a person kept only when the label names
+     one item.
+   - 60 on two relations not developed on, place and date of death, 15 a language and relation.
+   - **It is read twice the same day,** once an arm: the base (`CB_PLACE_SUBJECT` alone) and the new stage (both
+     flags). The lines compare the two.
+
+## Acceptance (pre-registered; first lines, confirmed or changed with their reasons at the proposal, before the freeze)
+- **Tests:** flags off byte-identical; the placed relation comes from the store's labels (a test pins that no
+  relation word is written in the code); a word that fits two relations refuses.
+- **A wrong answer certified: 0, on all 300. Kill: one.**
+- **A relation's words seeded as the subject: 0 of 300.**
+- **The relation placed,** on the questions where the seat wrote a plan: the asked property on at least 95% in
+  English and 90% in French.
+- **Answered right, French:** at least 60 of 120 on the two birth relations (2 of 120 on 0153's set). The date and
+  the place are reported apart.
+- **Answered right, English:** at least the base arm's count on the same set. If item 3 is built: at least 100 of
+  120 (85 on 0153's set).
+- **The two relations not developed on:** the relation placed on at least 80% of the questions where the seat wrote
+  a plan; answered right is reported.
+- **Regression, on 0150's B classes and 0153's set read again with both flags:** no new wrong answer, and no
+  question answered right before that is refused now.
+- **Reported, no line:** the refusals by reason and language, in the table's form above; `no_plan` by language; a
+  turn's added time (the median and the worst).
+- **If it passes:** the flag stays off for users until Nick's yes.
+
+## Constraints
+- Rules in `CLAUDE.md` hold (flag-gated, < 300 lines a file, `__wiring__`, tests pin the claim, 0 wrong spoken).
+- **No hand-written list of relation words.** A label the store lacks in French is reported, not added by hand.
+- No model and no translation in the placement.
+- 0043's "nothing is ranked" holds. The set keeps only labels that name one item, as 0153's did.
+- The reads run from a clean worktree at the frozen commit, with the set's sha256 pinned first.
+
+## Out of scope
+- Shared names: their own order, after Nick's word.
+- The past-or-present tier read again on 0153's placement: the next order.
+- The seat's French: the seats' order for the 1B, and 0145.
+- A date held at two precisions and read as two values (`ambiguous_hop`, 1 question): reported.
+
+## Report
+<!-- Claude Code fills this in, then sets status: review -->
+- **Commits:**
+- **Files:**
+- **Tests:**
+- **Measured:** <against each acceptance line>
+- **Not verified here:**
+- **Found on the way:**
+- **Questions:**

@@ -75,6 +75,7 @@ blocks of l = 128. A text's code is a real-valued (80, 128) array; its compact r
     - T2, a seeded code an item: the signal code of its QID (`"e:<QID>"`), which no two items share. The head then
       names an item, which is what the VM works on. A shared name gets one code under T1 and two under T2.
   - Cowork rules on the target with the count in hand, here, before anything is built.
+  - **Ruled the same day: T2.** The block "The target is T2" below has the count and the reasons.
   - Approved now, for either target: one code an entity for both languages; a mention in French text reads the same
     target and is reported apart.
 - **The concept lines** (they replace "mean exact-bin agreement, gate 0.5"; the same for arms P and C and for either
@@ -91,6 +92,41 @@ blocks of l = 128. A text's code is a real-valued (80, 128) array; its compact r
   - **Reported beside:** top-1 on all the line's mentions (chance is 1 over the pool), the token head's rate on them,
     and the mean block agreement (chance 1/128), each by the mention's language.
 - **Arm U's line** ("mean phase agreement within 0.02") reads the mean block agreement.
+
+## The target is T2, a seeded code an item (Cowork, 2026-12-24, on Code A's count at `fc51af4`)
+- **The count** (`validation/logs/codes_0146_2026-12-24.json`; items by Wikipedia count, 2,000 draws, seed 146):
+
+  | | 100,000 items | 1,000,000 items |
+  |---|---|---|
+  | distinct labels | 95,861 | 918,079 |
+  | distinct T1 codes | 85,438 | 711,062 |
+  | heaviest word in the table | 47.5% | 38.7% |
+  | blocks on the heaviest word's signal bin | 92.2% | 88.3% |
+  | T1: another label agrees on 40 or more of 80 | 46.6% | 67.0% |
+  | T1: another label agrees on all 80 | 20.0% | 34.6% |
+  | T2: the largest agreement with another item | 10 (mean 6.3) | 10 (mean 7.2) |
+
+- **Why T2:**
+  - Under T1 a third of the items in a pool of a million share their whole code with another label (Lannoy and
+    Lys-lez-Lannoy, Rocha and Rocha Department). A code that can't tell them apart can't name an item.
+  - T1 keeps no meaning to lose: a label's phases are its heaviest word's hash, as the count confirms.
+  - Nothing that serves reads the compact form (Code A checked `cubbyllm/` and `cubby_serve/`): the worlds lookup
+    reads the real-valued code by cosine. So no store has to stay in step with the head's code.
+  - The VM works on items. A head that names the item says which of two things of one name the trunk means, which
+    is where this week's three wrong answers came from.
+- **The target, then:** the signal code of `"e:<QID>"`, 80 bins of 128, the same for both languages. Fixed targets,
+  so the uniformity term stays at 0, as Nick's note says.
+- **Not taken:** Code A's split (40 blocks from the label, 40 from the QID). The label half is one word's hash and
+  halves the margin.
+- **What changes in the concept lines** (dated here, before any run):
+  - Every pool entity is in the line: no two items agree on more than 10 blocks, so the "40 or more" class is empty.
+  - **Read apart, with no line:**
+    - mentions whose label several pool items share. There the head has to pick the item from the context; this is
+      the count to watch.
+    - entities never seen in training. A seeded code can't be guessed, so chance is expected there; it is reported
+      so that nobody reads it as a failure.
+  - The gate, the kill and the 200-mention floor stay as written.
+- **Later, its own order if this one passes:** a real-valued target read by cosine, as the worlds lookup reads it.
 
 ## Build (Code A)
 - **The head** (`cubbyllm/model/heads/qfhrr_phase.py`, `CB_QFHRR_HEAD=1`, off by default; `__wiring__` set): the
