@@ -12,6 +12,10 @@ what the loop answered about and with, as items:
 
 Without the record (the flag off) both return None and the claim check is as 0017 left it.
 
+- ``namesake_holds(...)`` (Cowork 22:03, on its own: it ranks nothing): a "no" stands only when X is not S's value
+  under R for any other item the subject's name labels or aliases (read from the store, up to ``NAMESAKES_MAX``;
+  beyond, no "no"). The claim may have meant a smaller namesake for which it is true.
+
 Wired: WIRED (``claim_turn.verdict``).
 """
 from __future__ import annotations
@@ -52,9 +56,26 @@ def subject_ok(rec: dict, names: set | None) -> bool | None:
     return bool(si & set(names))
 
 
+NAMESAKES_MAX = 60
+
+
+def namesake_holds(names: set, loop_subject: set, rel: str, xs: set, store_vals) -> str | None:
+    """Why no "no" may stand: ``"namesake_holds_x"`` when another item the name stands for holds X under R,
+    ``"namesakes_too_many"`` past ``NAMESAKES_MAX``; None when the "no" may stand (or no store reads the others)."""
+    if store_vals is None:
+        return None
+    others = sorted(set(names or ()) - set(loop_subject or ()))
+    if len(others) > NAMESAKES_MAX:
+        return "namesakes_too_many"
+    for q in others:
+        if set(store_vals(q, rel) or ()) & set(xs):
+            return "namesake_holds_x"
+    return None
+
+
 def held_items(rec: dict) -> list[set]:
     """The last hop's every value as its items (``value_items`` of the record); an unresolved one is an empty set."""
     return [set(e.get("value") or ()) for e in rec.get("value_items") or []]
 
 
-__all__ = ["held_items", "recorded", "subject_items", "subject_ok", "value_items", "value_match"]
+__all__ = ["NAMESAKES_MAX", "namesake_holds", "held_items", "recorded", "subject_items", "subject_ok", "value_items", "value_match"]

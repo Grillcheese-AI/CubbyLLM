@@ -130,3 +130,7 @@ booted.
     on `base450m_cont`. If that preset is kept, its base or its adapters want a choice.
 - **Not verified here:** no bench booted end to end on the new reader; that needs the card, and 0147 is the first
   read to do it. The record's hash is `26af9d60…` for today's `cubby` preset.
+- **Added 2026-12-23, after review (0147's first baseline):** the reader also checks the Python. The stack boots the
+  brain in its own Python (`brain.python` in `stack.json`), and the entity seat loads only there (it needs grilly2's
+  `grilly.infer`). A bench started in another Python stops. A baseline run without this check failed 276 of 600
+  turns on that module, and it is kept as void (0147's Report). Test: `test_a_bench_in_another_python_than_the_stacks_brain_stops`.

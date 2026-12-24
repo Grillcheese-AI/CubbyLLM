@@ -225,6 +225,9 @@ def verdict(text: str, worlds, ask, fr_table: dict | None = None, pin=None, ids=
         held_sets += [{q} for q in store]
     elif not subj & ids(res["subj"]):
         return {**out, "why": "no_off_other_subject"}
+    why = CI.namesake_holds(ids(res["subj"]), subj, res["rel"], xs, store_vals)   # 0147: a namesake's X: no "no"
+    if why:
+        return {**out, "why": why}
     if within is None:                                   # guard 2: no "no" across containment (Malaga in Spain)
         return {**out, "why": "no_off_no_containment_check"}
     for vs in held_sets:

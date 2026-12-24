@@ -95,3 +95,23 @@ def test_a_present_claim_in_a_tier_not_known_as_now_is_never_a_yes(tier):
 def test_a_present_claim_in_a_known_now_tier_stays_a_yes():
     ask = _loop("Yerevan", ["Q399"], ["Q1953"])
     assert _v("Is Yerevan the capital of Armenia?", lambda q: {**ask(q), "tier": None})["verdict"] == "yes"
+
+
+def _no_case(store):
+    IDS["augsburg"] = {"Q2749"}
+    IDS["mozart"] = {"Q254", "Q76523"}
+    ask = _loop("Salzburg", ["Q254"], ["Q34713"], rel="place of birth", subj="Mozart")
+    return CT.verdict("Was Mozart born in Augsburg?", [FactStore()], ask, ids=_ids, within=lambda q: set(),
+                      store_vals=store)
+
+
+def test_a_no_stands_only_when_no_other_item_of_the_name_holds_x():
+    assert _no_case(lambda q, rel: {"Q34713"} if q == "Q254" else {"Q9"})["verdict"] == "no"
+    v = _no_case(lambda q, rel: {"Q2749"} if q == "Q76523" else {"Q34713"})   # Leopold Mozart: born in Augsburg
+    assert v["verdict"] == "cant_confirm" and v["why"] == "namesake_holds_x"
+
+
+def test_past_the_cap_of_namesakes_there_is_no_no(monkeypatch):
+    from cubbyllm.reasoning import claim_items as CI
+    monkeypatch.setattr(CI, "NAMESAKES_MAX", 0)
+    assert _no_case(lambda q, rel: set())["why"] == "namesakes_too_many"
