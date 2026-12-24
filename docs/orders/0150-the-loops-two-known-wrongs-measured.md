@@ -54,6 +54,25 @@ A bench and one read. The loop is not changed (0147 will work near this code).
   - **The interpreter** is the brain's Python (grilly2), recorded in the log.
   - **The set, re-pinned:** sha256 `f492a2d686ca33391923435b24217ad5a44afe9ba2570c6687052137becd54b5`.
 
+- **Amendment 2 (Cowork, 2026-12-23 20:27; before either read): two rows on the same pinned set, each read once.**
+  - **Row 1, the served preset as mounted (the order's subject; read first):** no store, live Wikidata through the
+    source's cache in master's data root.
+  - **Row 2, the same with the store mounted** (`CB_WD_STORE=1`): how much of each fault the store removes.
+  - **The rules, fixed before the read:**
+    - **A changed fact is not a wrong:** an answer that matches what the loop fetched live for the right item, and
+      not the store's, is counted apart, both values recorded;
+    - **a network failure is not a refusal:** a turn the network failed is retried once, then counted "no answer
+      (network)"; the set is not run again;
+    - **a 403 or 429 from the API stops the read.**
+  - **The preset is cubby-stack's built-in `cubby`** (`base450m_entity_0109`, with `cubby450m_s0_entity` as emitter
+    and talk adapter, its nine flags), checked against `stack.py` at boot. It is not `talk_modes_0118`'s copy of
+    2026-12-10, which boots `base450m_cont` with `v12e`, and which 0017's bench used.
+  - **`CUBBY_DATA` is master's `standin/data/out`:** the lock and the Wikidata cache.
+  - **The interpreter is the brain's Python.** 0017's bench ran under the same one, by inference: under the main
+    venv the seat fails and plans no seed, and run 2's history has seeds.
+  - **The Report gives the two rows side by side, per class:** the subject placed right, wrong or asked back; the
+    answer right, wrong or refused; the wrong answers that were certified.
+
 ## Acceptance (pre-registered)
 It's a measurement, so there is no pass line. The read is accepted when:
 - the set's sha256 was recorded before the read, and it was read once;
@@ -100,3 +119,9 @@ It's a measurement, so there is no pass line. The read is accepted when:
     certified as in 0017's run 2.
   - South Korea: "As of 2025, Seoul" (the store mounted).
   - The Soviet Union: refused ("asked in the present, it ended in 1991").
+- **The served row's dry run (the same four):**
+  - First made with `CUBBY_DATA` at master's root rather than its data root. The source missed its cache, and the
+    server wrote `host.key`, `wikikg/` and `wikidata_cache/` (34 files) into Code A's folder. All three are moved
+    out (they were mine, from 20:05 to 20:30); that run is void.
+  - Rerun at master's data root, it reproduces 0017's run 2 exactly: "ancien" certified Marseille, "bau"
+    certified Takarazuka, Seoul "at one point", the Soviet Union refused.

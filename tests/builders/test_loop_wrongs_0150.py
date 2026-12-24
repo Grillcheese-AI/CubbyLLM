@@ -71,3 +71,13 @@ def test_b2_strata_are_kept_apart_by_their_facts():
     assert not L.b_fits("b_ended_state", k(all_ended=True, now=[], dissolved=True))   # its best carries an end time
     assert L.b_fits("b_ended_state", k(dissolved=True))
     assert not L.b_fits("b_current", k(dissolved=True)) and L.b_fits("b_current", k())
+
+
+def test_a_live_value_of_the_right_item_is_a_changed_fact_not_a_wrong():
+    q = {"part": "A", "qid": "Q1", "truth": {"id": "Q2", "names": ["Breda"]}}
+    names = lambda _q: ["Jan Example"]
+    rec = {"seed": "Jan Example", "answer": "Antwerp", "verified": True,
+           "fetched": [["Antwerp is the place of birth of jan example", "wikidata"]]}
+    assert B.score_one(q, rec, names) == {"item": "right", "answer": "changed_fact", "certified_wrong": False}
+    rec["seed"] = "example"                               # the wrong item's live value stays a wrong
+    assert B.score_one(q, rec, names)["certified_wrong"]
