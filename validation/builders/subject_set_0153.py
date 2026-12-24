@@ -21,6 +21,7 @@ import sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import loop_wrongs_0150 as L  # noqa: E402
+import namesakes_0153 as N  # noqa: E402
 
 __wiring__ = "STANDALONE"
 
@@ -36,9 +37,11 @@ def main(argv=None) -> int:
     L.order = lambda cls, qid: hashlib.sha256(f"{a.salt}:{cls}:{qid}".encode()).hexdigest()   # the salted shuffle
     cand = {k: [c for c in v if c[0] not in met] for k, v in L.scan(a.src).items()}
     print({f"{k}:{lang}": len(v) for (k, lang), v in sorted(cand.items())}, len(met), "people 0150 asked", flush=True)
-    rows = L.build_a(L.Store(), cand)
+    st = L.Store()
+    rows = L.build_a(st, cand)
     for r in rows:
         r["id"] = r["id"].replace("a_", "s_", 1)
+        r["namesakes"] = N.count(st, r["subj"], int(r["pid"][1:]))   # Cowork, 2026-12-24 (item 3): the name, counted
     os.makedirs(a.out, exist_ok=True)
     p = pathlib.Path(a.out) / "set.jsonl"
     p.write_text("".join(json.dumps(r, ensure_ascii=False) + "\n" for r in rows), encoding="utf-8")
