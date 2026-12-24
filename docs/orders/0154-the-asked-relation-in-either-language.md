@@ -96,5 +96,152 @@ written: 2026-12-24 by Cowork · follows: 0153 (accepted the same day), 0150, 01
 - **Tests:**
 - **Measured:** <against each acceptance line>
 - **Not verified here:**
+- **The causes (item 1, 2026-12-24, before anything is built).** They are read from 0153's acceptance rows
+  ([`subject_0153_2026-12-24.jsonl`](../../validation/logs/subject_0153_2026-12-24.jsonl) and its history file,
+  untracked in the read's worktree), the shared Wikidata cache, and the code at `c52b60b`. Every count of Cowork's
+  table in the Why matches mine.
+  - **a. The coverage check refuses "date of birth" on a French question** (31 French dates; plus 13 French places,
+    where the plan carries junk such as "lieu de naissance de l'enfant").
+    - All 31 seeded the whole name and planned `date of birth`. The record: `covers: false`, the relation known, no
+      paraphrase.
+    - `plan_verify.covers()` rule 1 needs the plan's relation in the question, in a wording it is given. Those are
+      the plan's own words and the store's paraphrase (`aliases`), never the property table's French label.
+    - **Reproduced on a toy store:** the English question covers; the same in French does not. Passing "date de
+      naissance" (or "lieu de naissance") as the relation's wording makes it cover. Coverage is all this shows.
+  - **b. Where a relation's words are looked up, and in which languages.** Three places:
+    1. **The store's held relations** (`StoreRelations` over the world's facts), exact, then the walk's overlap
+       tier. English only, because the facts are keyed in English.
+    2. **The property table** (`wikidata_aliases.property_aliases()`, Wikidata's labels and aliases, fetched
+       2026-09-12, 12,684 properties), **English and French**, an exact lookup of the whole wording.
+       - Lever 4 in `learn.py` asks it ahead of the walk; lever 6 asks it after a coverage refusal.
+       - "lieu de naissance" names place of birth, "date de naissance" names date of birth, and "lieu de décès"
+         names place of death.
+    3. **The tail split** (`split_tail`), which knows the English joint "of" only. A French tail is returned whole,
+       with no entity.
+    - **So French fails on the plan's wording, not the table:**
+      - **25 French places:** the seat wrote `lieu de naissance de`, with the joint. The table has no entry for that
+        whole string, so the relation is unknown.
+      - **20 French places:** the seat wrote `birth`, which the table doesn't know and the store's overlap tier
+        fits to both birth relations, so it is ambiguous.
+    - **Against the order's example:** in the table, "naissance" alone is a French alias of date of birth only
+      (P569). Under a rule that takes "the longest label in the question", "lieu de naissance" still wins on a
+      place question. A question with "naissance" alone would place date of birth: that is the data's answer.
+  - **c. The 32 English questions with the right item and the right relation that retrieve nothing.** Each traced
+    through the resolver's search in the shared cache:
+    - **21: the name loses its punctuation before the search.** The source searches Wikidata with the seed's key:
+      "sir john rose 1st baronet" for "Sir John Rose, 1st Baronet", "ulysses s grant iii" for "Ulysses S. Grant
+      III". Wikidata's search returns 0 hits. These are every ordinal with an initial, and every "Sir …, Nth
+      Baronet" or "Prince …, Duke of …" title.
+    - **7: Wikidata's search answered `cirrussearch-too-busy-error`** (HTTP 200). `WikidataSource._get` cached the
+      error body and read it as no hits.
+      - The bug is Code A's to fix, in master (Cowork, 13:37). The bodies by day are under "Found on the way".
+    - **2: "Georg Philipp Rugendas the Elder":** two exact items in Wikidata's search; the store has one item of the
+      label.
+    - **1: "Paul Lewi":** the item is not in the search's top 5 ("Paul Lewis …" outranks it).
+    - **1: "Jon Kolb":** the walk split the tail "date of birth of jon kolb" at its first "of". It walked the
+      relation `date` (lever 4's alias "occurred on") on the entity "birth of jon kolb", and found nothing.
+      - It is the only question of 240 whose walked entity differs from the placed seed. 0153's scorer reads the
+        record's seed ("jon kolb"), so its line ("a relation's words seeded: 0") did not see it. It was a refusal.
+    - **What all 32 share:** the host's placement (0153) had already found the item by its id in the store, and the
+      store's ids are Wikidata's. Retrieval doesn't read the item by that id; it searches the name again.
+      `WikiResolve.resolve()` already takes `qid=`.
+  - **d. What the seat was shown for French one-hop questions: none.**
+    - The served seat (`cubby450m_s0_entity`) was trained on `emitter_sft_v12e_w_tg30_step.jsonl` (its log):
+      147,437 rows (1,201 plan, 1,213 chain, 1,769 kernel, 1,500 role binding, 142,754 arithmetic).
+    - **Not one row's question is French.** What it writes for French is what the base carries over.
+    - On French it wrote a plan for 32 of 60 dates and 60 of 60 places. Its relations: English `date of birth` for
+      dates; for places, French `lieu de naissance de` (25, plus 13 with junk) or `birth` (20).
+- **Off-card, the relation placed from the table alone** (`validation/probe_relation_0154.py`, log
+  [`probe_relation_0154_2026-12-24.txt`](../../validation/logs/probe_relation_0154_2026-12-24.txt); the subject
+  given):
+  - **The method:** the longest run of the question's words that the table names, with no frame word at either end
+    (articles, question words, the joint "of" / "de").
+  - **0153's 240:** 240 right, 0 other. Six death wordings in two languages: 6 right.
+  - **0150's set:** every relation right except English "capital" (34), which names two properties: P36 and its
+    inverse, P1376 "capital of". That makes it several, a refusal.
+  - **0152's set:** right except "capital" (35), English "head of state" (30; it is also an alias of P1906) and
+    French "chef du gouvernement" (30; the table has no such French wording, so only "chef" and "gouvernement" match
+    alone).
+  - **No run placed a wrong property on any of the three sets.**
+  - **Two ways the probe placed a wrong property while it was being written:**
+    - Without the frame rule, "the capital of" placed P1376, the inverse.
+    - With accents folded, "lieu de décès" missed the table, and "lieu" alone placed `location`.
+    - The mechanism below guards against both, and adds the store's own check.
+
+- **The mechanism proposed (for Cowork's yes; nothing built yet).** `CB_PLACE_RELATION=1`, off by default and in
+  every preset. A new `cubbyllm/reasoning/place_relation.py`, called from the ask loop after the seat's plan and
+  0153's subject placement, before lever 4 and the disposer. One-hop plans only; a longer plan is untouched and
+  counted.
+  1. **Place:** the question's words outside the placed subject; the longest run the property table names, with no
+     frame word at either end (the probe's rule). Accents are kept, as the table's keys keep them.
+  2. **The store decides between the table's answers.** Only a property the placed item itself carries in the store
+     is kept: its statements, by the store's `get`.
+     - This filters by what the item is, as 0043 does, and ranks nothing. It is what the table's own docstring asks
+       of the host ("intersects with what the store holds and refuses more than one").
+     - One kept: placed. None kept: nothing is placed.
+  3. **Several, or nothing: the placement abstains, and the seat's plan goes on exactly as today.** That is the
+     order's "stays a refusal" changed (question 3), so English "capital" (P36 and its inverse P1376) keeps
+     answering where it answers today (16 of 0150's 34).
+  4. **The seat and the placement:**
+     - **They agree**, or the seat's relation names nothing or several (`lieu de naissance de`, `birth`): the plan's
+       hop-0 relation becomes the placed property's English label (the store's key). The tail is rebuilt as "<label>
+       of <placed subject>", so no later split can cut it again: Jon Kolb.
+     - **The seat names a different single property: refused** (`relation_conflict`), counted, never overridden
+       (question 2).
+     - **No plan:** nothing (item 4).
+  5. **Coverage:** `covers()` is given the placed run (the question's own words) as that relation's wording, in
+     `aliases`. Rule 2's residual check is unchanged.
+  6. **Item 3, under the same flag:** the placed subject's item id, the store's exact hit 0153 already reads, goes
+     to the source by the hook it has (`source.store_decided`, order 0066). `resolve()` then reads that item by id,
+     with no name search.
+     - The 21 lost to punctuation, the 2 namesakes in Wikidata's search, Paul Lewi and the 7 "too busy" searches
+       are then not searched at all.
+     - Nothing in Code A's `wikidata_resolve.py` changes. The hook is set from the loop.
+  - **Tests:** flags off byte-identical; no label of the table in the module (the test reads every English and
+    French label and alias of the 4 relations and greps the source); a run that fits two refuses; a frame word at a
+    run's edge never places; a property the item doesn't carry never places; a conflict refuses; the tail rebuilt
+    can't be re-cut; item 3 reads by id (a fake source records no search).
+- **The lines, from the development counts:**
+  - **Confirmed:** 0 wrong (kill at one); 0 relation words seeded; placed ≥ 95% English and ≥ 90% French where the
+    seat wrote a plan (the probe: 240 of 240 with the subject given); the death relations ≥ 80%; the regression
+    line; the reported items.
+  - **French ≥ 60 of 120: kept, with its ceiling said.** The seat writes no plan on 28 French dates, so 92 is the
+    most this order can reach on 0153's set. 60 is 65% of the reachable.
+  - **English ≥ 100 of 120 with item 3: kept.** The ceiling is about 117 (1 `no_plan`, 1 `ambiguous_hop`, 1
+    coverage).
+  - **A seed's line should read the walked entity, not only the record's seed.** I'd add "the walked entity is
+    the placed subject: 240 of 240" (Jon Kolb's case). The scorer gets it from the history file.
 - **Found on the way:**
+  - **The cached error bodies, by the day they were written** (file times in the shared Wikidata cache; Code A fixes
+    and moves them):
+
+    | day | count | code |
+    |---|---|---|
+    | 2026-10-27 | 2 | too busy |
+    | 2026-10-28 | 42 | too busy |
+    | 2026-10-31 | 9 | too busy |
+    | 2026-11-04 | 1 | `no-such-entity` |
+    | 2026-11-06 | 2 | `no-such-entity` |
+    | 2026-11-25 | 16 | too busy |
+    | 2026-11-27 | 2 | `no-such-entity` |
+    | 2026-12-03 | 1 | too busy |
+    | 2026-12-10 | 21 | too busy |
+    | 2026-12-12 | 1 | too busy |
+    | 2026-12-16 | 1 | too busy |
+    | 2026-12-22 | 3 | too busy |
+    | 2026-12-23 | 14 | too busy |
+    | 2026-12-24 | 27 | too busy |
+    | **all** | **142** | |
+
+    - A file's time is its last write. 21 of today's 27 were written during 0153's acceptance read (13:01-13:23).
+    - The 5 `no-such-entity` bodies may be right to keep: an id that doesn't exist. That is Code A's call.
 - **Questions:**
+  1. **The frame words** (23 function words: articles, question words, the copula, the joint "of" / "de") are a
+     hand-written list, though not of relation words. Is that acceptable?
+     - The other way is to take the frame from 0153's placement: the run ends at the joint before the placed
+       subject. That reads the same here and needs no list but the joints 0153 already holds.
+  2. **The seat and the placement disagree** (each names one property): refuse, as proposed, or the placed one?
+  3. **Several, or none:** may the placement abstain, leaving the seat's plan as today, instead of refusing? The
+     order says "stays a refusal". Refusing would turn the English capital questions answered today into
+     refusals: 16 of 0150's 34 on the development read
+     ([`dev0153_served_on_2026-12-24.jsonl`](../../validation/logs/dev0153_served_on_2026-12-24.jsonl)).
