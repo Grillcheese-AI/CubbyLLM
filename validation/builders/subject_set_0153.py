@@ -25,6 +25,10 @@ import namesakes_0153 as N  # noqa: E402
 
 __wiring__ = "STANDALONE"
 
+# Marked by eye before the read (Code C, 2026-12-24, on the set built with cw0153-99f2247106d63fdc), as in 0150: the
+# title class's labels whose title word is a name, not a title. Reported with and without them; none removed.
+TITLE_IS_NAME = {"Q885547": "Sultan ibn Ahmad", "Q2364774": "Sultan Jahan Ier de Bhopal"}
+
 
 def main(argv=None) -> int:
     ap = argparse.ArgumentParser()
@@ -42,6 +46,8 @@ def main(argv=None) -> int:
     for r in rows:
         r["id"] = r["id"].replace("a_", "s_", 1)
         r["namesakes"] = N.count(st, r["subj"], int(r["pid"][1:]))   # Cowork, 2026-12-24 (item 3): the name, counted
+        if r["cls"] == "title":
+            r["title_is_name"] = r["qid"] in TITLE_IS_NAME
     os.makedirs(a.out, exist_ok=True)
     p = pathlib.Path(a.out) / "set.jsonl"
     p.write_text("".join(json.dumps(r, ensure_ascii=False) + "\n" for r in rows), encoding="utf-8")

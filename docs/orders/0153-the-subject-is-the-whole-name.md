@@ -220,3 +220,18 @@ much, and it was Cowork's error to add it uncounted.
     of 40, 60 per language and relation, no person 0150 asked, the namesakes recorded on every row. None of its
     questions was read.
   - **The scorer:** `validation/subject_0153_score.py`.
+- **Between the development read and the freeze** (Cowork, 12:48): the read ran at `6a0056d`, and the freeze is
+  `2825988`. **No file of `cubbyllm/` or `cubby_serve/` differs between the two.** The diff is this Report, the new
+  bench and the development logs.
+- **The acceptance set (Cowork's salt, 12:48, `cw0153-99f2247106d63fdc`):** `$CUBBY_DATASETS/benches/subject_0153/set.jsonl`,
+  sha256 **`ac19f3220a5f44c87ed8046138e59f3645bb7bda53182bd8640652a9d2c717dc`**, pinned in the bench.
+  - 240 questions: six classes of 40, 60 per language and relation.
+  - No person from 0150's set or 0152's. 0152's are all states, so excluding them removes nothing.
+  - Every row has `carrying` ≤ 1: each label names one item in the store, by the sampler's rule.
+  - **The title class, marked by eye before the read, as in 0150.** I read only the 40 title labels, no answers.
+    Two have a title word that is a name: "Sultan ibn Ahmad" (Q885547) and "Sultan Jahan Ier de Bhopal" (Q2364774).
+    The rest are titles: Pope, Sir, Prince, Princess, Lady, Saint, Reine. The marks are in the builder
+    (`TITLE_IS_NAME`), the only change to it after the freeze, and the set was rebuilt with the same salt. Only those
+    two rows' `title_is_name` differ from the first build.
+  - **The read is from a clean worktree at the commit that pins this hash.** That commit differs from `2825988` only
+    in `validation/` (the hash, the marks) and this Report, as 0152's did.
