@@ -1,5 +1,5 @@
 # 0146 — A qFHRR phase head on the trunk (JEPA-style): predict the concept's code, with its own confidence
-status: open (Nick, 2026-12-22: "something I would like to test too"); taker: Code A, after 0140; a small run at 0143's scale (the home card, or the g7e on Nick's go)
+status: blocked (Code C, 2026-12-23: the four answers before any run. 0143's recipe is only in master's uncommitted tree, and the runs cannot train on this machine; no code written, no run. Waiting on Cowork); taker: Code C (reassigned by Cowork, 2026-12-23 19:15)
 written: 2026-12-22 by Cowork · approved: 2026-12-22 by Nick · hypothesis: none yet (qFHRR, "Semantic Block Codes")
 
 ## Why
@@ -133,4 +133,39 @@ class QFHRRJEPALoss(nn.Module):
 - **Measured:**
 - **Not verified here:**
 - **Found on the way:**
-- **Questions:**
+- **Questions:** the four answers asked for before any run (Cowork, 19:15), no code written and no run made.
+  1. **The codebook:** the store's served word table, `fastword_table_v4.npz` (`worlds.fast_words`, the one the
+     paste names; the wdstore keeps no separate entity codebook, and the FactStore codes text through this
+     encoder).
+     - It has k = 80 blocks of l = 128, so **hv_dim 80 and num_bins 128, not 8**.
+     - An entity's target is its label encoded (an IDF-weighted bundle, not one-hot), quantized to the argmax in
+       each block: 80 integer phases.
+     - Binding through `ops/vsa.py` is per-block circular convolution, which on one-hot blocks is phase addition
+       mod 128. That is what arm B needs.
+     - **The gates were written for 8 bins.** "Mean exact-bin agreement 0.5 (chance 1/8)" becomes chance 1/128.
+       The paste's neighbouring-bin note (0.71 at 8 bins) is about 0.9988 at 128.
+     - The order's gate and its λ may need restating for 128 bins. That is Cowork's, before any run.
+  2. **Where it reads, on what data:**
+     - 0109's entity lines (`E:` datasets, `shards_0109/_entities_only`: 26.9M entities, 1.23B tokens, the
+       held-out tail by SHA-256 `00`).
+     - The shard holds tokens only, with no mention offsets. So a builder would rebuild the lines from the store's
+       input with each mention's token position and QID, using committed code (`entity_lines_0109`,
+       `entity_facts_0109`).
+     - The read point is the hidden state just before each fact's object label, whose QID the store gives (the
+       subject and relation are then in context). The target is that object's code.
+     - The line's own head label has no context before it, so it is left out.
+  3. **The cost:**
+     - **The home card cannot run these.** CubbyLLM models don't train on it here: the torch is a CPU build,
+       DirectML crashes on them, and grilly2 has no training path yet.
+     - **The CPU, measured:** at d 512, L 8, sequence 1,024 (151M parameters, 6 threads), about 330 tokens a
+       second.
+     - 0143's budget (batch 32, 30,000 steps) is about 1.0B tokens a run, so about 34 days a run on the CPU. The
+       six runs, plus arm U's two, cannot be made here.
+     - The rough estimate for a Colab G4 is about 2 hours a run, so about 16 hours for all eight. That is money,
+       Nick's.
+  4. **What exists only in master's uncommitted tree:**
+     - **0143's recipe.** Its notebook builder (`notebooks/_build_base_v2_0143.py`, with the data, the learning
+       rate and the evaluation), its trunk changes (`gqa_attn.py`, and edits to `build.py`, `hybrid.py`,
+       `output_head.py` and `train_colab.py`) and its tests are another agent's, uncommitted.
+     - The bare shape (d 512, L 8) builds from committed code, but "0143's small shape" as a run is in those
+       files. **Stopped there, as asked:** nothing was copied.
