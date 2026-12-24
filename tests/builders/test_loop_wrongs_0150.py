@@ -48,13 +48,26 @@ def test_the_wrong_seed_is_the_items_fault_even_when_refused():
 
 
 def test_the_tier_matches_the_store_only_where_it_should():
-    cur = {"part": "B", "cls": "b_current", "truth": {"id": "Q8684", "names": ["Seoul"]}}
-    assert B.score_one(cur, {"answer": "Seoul", "tier": "as_of"}, None)["matches"]
-    s = B.score_one(cur, {"answer": "Seoul", "tier": "at_one_point"}, None)
+    cur = {"part": "B", "cls": "b_current", "qid": "Q884", "truth": {"id": "Q8684", "names": ["Seoul"]}}
+    korea = lambda _q: ["South Korea", "Corée du Sud"]
+    s = B.score_one(cur, {"answer": "Seoul", "tier": "as_of", "seed": "South Korea"}, korea)
+    assert s["matches"] and s["item"] == "right"
+    assert B.score_one(cur, {"answer": "Seoul", "seed": "korea"}, korea)["item"] == "wrong"   # placed elsewhere
+    s = B.score_one(cur, {"answer": "Seoul", "tier": "at_one_point", "seed": "South Korea"}, korea)
     assert not s["matches"] and not s["wrong"]            # the failure being sized: a loss, not a wrong
-    assert B.score_one(cur, {"answer": "Busan", "verified": True}, None)["certified_wrong"]
-    end = {"part": "B", "cls": "b_ended", "truth": {"ended": [{"id": "Q649", "names": ["Moscow"]}]}}
-    assert B.score_one(end, {"answer": None}, None)["matches"]
-    assert B.score_one(end, {"answer": "Moscow", "tier": "at_one_point"}, None)["matches"]
-    s = B.score_one(end, {"answer": "Moscow", "verified": True}, None)
-    assert s["wrong"] and s["certified_wrong"]             # an ended value said plain, in the present
+    assert B.score_one(cur, {"answer": "Busan", "verified": True, "seed": "South Korea"}, korea)["certified_wrong"]
+    ussr = lambda _q: ["Soviet Union"]
+    for cls in ("b_ended_statements", "b_ended_state"):     # two strata, one rule
+        end = {"part": "B", "cls": cls, "qid": "Q15180", "truth": {"ended": [{"id": "Q649", "names": ["Moscow"]}]}}
+        assert B.score_one(end, {"answer": None, "seed": "Soviet Union"}, ussr)["matches"]
+        assert B.score_one(end, {"answer": "Moscow", "tier": "at_one_point", "seed": "Soviet Union"}, ussr)["matches"]
+        s = B.score_one(end, {"answer": "Moscow", "verified": True, "seed": "Soviet Union"}, ussr)
+        assert s["wrong"] and s["certified_wrong"]         # an ended value said plain, in the present
+
+
+def test_b2_strata_are_kept_apart_by_their_facts():
+    k = lambda **kw: {"ss": [1], "best": [1], "now": [1], "all_ended": False, "ended_any": False, "dissolved": False, **kw}
+    assert L.b_fits("b_ended_statements", k(all_ended=True, now=[], dissolved=True))
+    assert not L.b_fits("b_ended_state", k(all_ended=True, now=[], dissolved=True))   # its best carries an end time
+    assert L.b_fits("b_ended_state", k(dissolved=True))
+    assert not L.b_fits("b_current", k(dissolved=True)) and L.b_fits("b_current", k())

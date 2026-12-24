@@ -33,6 +33,27 @@ A bench and one read. The loop is not changed (0147 will work near this code).
 - **The read:** once, through the board's path as 0017's bench, the served preset with the store, a fresh chat
   store, from a clean worktree.
 
+- **Amendment (Cowork, 2026-12-23 20:16; before the read):**
+  - **B2 is 50, in two strata of 25,** each its own row, sampled by the hash as before:
+    - **by statements:** every statement on the relation has an end time. Capital and currency as near half each
+      as the store allows (12 and 11); official language wherever it qualifies (2);
+    - **by the state's end:** a truthy dissolution date (P576), and the relation's best statement has no end time
+      (9 capital, 8 currency, 8 official language).
+    - Both facts (dissolved; every statement ended) are recorded on every B2 question. An ended value said plainly
+      in the present is a wrong in both. "As of", "at one point" and refused are counted apart.
+  - **B's subject is scored** from the trace, as in A. B's table is over the questions placed on the right item;
+    the rest are counted beside, never as tier results. The state's name need not name one item; the namesake
+    count is recorded.
+  - **The title class:**
+    - a title-bearing statement is required (P411, P97 or P39), with the title word not a given name (P735);
+    - widened to Prince / Princess / Duke / Duchess / Emperor / Sultan / Cardinal / Lord / Lady / Sir;
+    - marked by eye, before the read, where the title word is a name: "St. Clair Augustine Mulholland" and
+      "Sultan bin Turki II bin Abdulaziz Al Saud" (). Reported with and without them; none
+      removed.
+  - **The trap two ways** (any word; the last word). Asked back is the loop's .
+  - **The interpreter** is the brain's Python (grilly2), recorded in the log.
+  - **The set, re-pinned:** sha256 `f492a2d686ca33391923435b24217ad5a44afe9ba2570c6687052137becd54b5`.
+
 ## Acceptance (pre-registered)
 It's a measurement, so there is no pass line. The read is accepted when:
 - the set's sha256 was recorded before the read, and it was read once;
@@ -48,7 +69,7 @@ It's a measurement, so there is no pass line. The read is accepted when:
 
 ## Report
 - **The set, registered before the read:** `set.jsonl` in `$CUBBY_DATASETS/benches/loop_wrongs_0150/`, 390
-  questions, sha256 `a105b8e789ba4ea204aa22d7e6a442a8bbcfd0639d0a4e73c97009c41230ba03`, pinned in
+  questions, sha256 `a105b8e7…ba03` (the first registration, superseded before any read by the amendment's set, `f492a2d686ca33391923435b24217ad5a44afe9ba2570c6687052137becd54b5`), pinned in
   `validation/bench_loop_wrongs_0150.py`.
   - A: 6 classes of 40, each 10 a cell (EN/FR × place/date).
   - B1: 100 (capital 34, currency 33, official language 33).

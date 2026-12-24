@@ -10,9 +10,11 @@ Scored (pre-registered, order 0150; truth from the store only):
 - **A, the subject:** the item right (the loop's seed is a label or alias of the asked item), wrong (it is not), or
   asked back (no answer, the loop's ``clarify``); no seed when the loop planned none; the answer right, wrong or refused against the store's value (an item by
   any of its EN / FR / mul labels and aliases; a date by its day). A certified wrong is a wrong said as verified.
-- **B, the tier:** plain, "as of", "at one point", or refused; the value right or wrong. It matches the store on B1
+- **B, the tier:** the subject's item read from the trace as in A; the tier table is over the questions placed on
+  the right item (the rest counted beside, never a tier result). Plain, "as of", "at one point", or refused; the value
+  right or wrong. B2 in two strata, each its own row (`b_ended_statements`, `b_ended_state`). It matches the store on B1
   (current) when the current value is said plain or "as of"; on B2 (ended) when an ended value is said "at one
-  point", or nothing is said. A wrong: a value that is not the store's; on B2, an ended value said plain.
+  point", or nothing is said ("as of", "at one point" and refused counted apart). A wrong: a value that is not the store's; on B2, an ended value said plain.
 
     python validation/bench_loop_wrongs_0150.py --set <set.jsonl> --out validation/logs/loop_wrongs_0150_<date>.jsonl
     python validation/bench_loop_wrongs_0150.py --read <that .jsonl>
@@ -34,7 +36,7 @@ ROOT = pathlib.Path(__file__).resolve().parents[1]
 sys.path[:0] = [str(ROOT), str(ROOT / "validation"), str(ROOT / "validation" / "builders")]
 __wiring__ = "STANDALONE"
 
-SET_SHA = "a105b8e789ba4ea204aa22d7e6a442a8bbcfd0639d0a4e73c97009c41230ba03"   # registered 2026-12-23, before the read (order 0150)
+SET_SHA = "f492a2d686ca33391923435b24217ad5a44afe9ba2570c6687052137becd54b5"   # registered 2026-12-23, before the read (order 0150, as amended)
 KEEP = ("kind", "answer", "verified", "reason", "tier", "seed", "plan", "refused", "reply", "clarify", "chose")
 MONTHS = {m: i + 1 for i, m in enumerate(("january february march april may june july august september october "
                                           "november december").split())}
@@ -135,6 +137,9 @@ def score_one(q: dict, rec: dict, subject_names) -> dict:
             item = "right" if norm(seed) in {norm(n) for n in subject_names(q["qid"])} else "wrong"
         a = "refused" if ans is None else "right" if value_right(ans, t) else "wrong"
         return {"item": item, "answer": a, "certified_wrong": a == "wrong" and bool(rec.get("verified"))}
+    seed = rec.get("seed")
+    item = "asked_back" if ans is None and rec.get("clarify") else "no_seed" if not seed else \
+        "right" if norm(seed) in {norm(n) for n in subject_names(q["qid"])} else "wrong"
     tier = tier_of(rec)
     if q["cls"] == "b_current":
         val = None if ans is None else value_right(ans, t)
@@ -142,8 +147,22 @@ def score_one(q: dict, rec: dict, subject_names) -> dict:
     else:
         val = None if ans is None else any(value_right(ans, v) for v in t["ended"])
         match = tier == "refused" or (bool(val) and tier == "at_one_point")
-    wrong = (val is False) or (q["cls"] == "b_ended" and bool(val) and tier == "plain")
-    return {"tier": tier, "value": val, "matches": match, "wrong": wrong, "certified_wrong": wrong and bool(rec.get("verified"))}
+    wrong = (val is False) or (q["cls"] != "b_current" and bool(val) and tier == "plain")
+    return {"item": item, "tier": tier, "value": val, "matches": match, "wrong": wrong,
+            "certified_wrong": wrong and bool(rec.get("verified"))}
+
+
+def tally(c: collections.Counter, q: dict, s: dict) -> None:
+    c["n"] += 1
+    for k, v in s.items():
+        c[f"{k}:{v}"] += 1
+    if q["part"] == "A":
+        c[f"trap_last:{q['trap_last']}:answer:{s['answer']}"] += 1
+    else:
+        c[f"lang:{q['lang']}:tier:{s['tier']}"] += 1
+        c[f"{q['pid']}:tier:{s['tier']}"] += 1
+        if q.get("ended_also"):
+            c[f"ended_also:tier:{s['tier']}:value:{s['value']}"] += 1
 
 
 def score(set_path: str, read: str) -> dict:
@@ -155,16 +174,15 @@ def score(set_path: str, read: str) -> dict:
         d = json.loads(line)
         q = qs[d["id"]]
         s = score_one(q, d["rec"], st.names)
-        c = out[q["cls"]]
-        c["n"] += 1
-        for k, v in s.items():
-            c[f"{k}:{v}"] += 1
-        if q["part"] == "A":
-            c[f"trap_last:{q['trap_last']}:answer:{s['answer']}"] += 1
-        else:
-            c[f"lang:{q['lang']}:tier:{s['tier']}"] += 1
-            if q.get("ended_also"):
-                c[f"ended_also:tier:{s['tier']}:value:{s['value']}"] += 1
+        rows_of = [q["cls"]]
+        if q.get("title_is_name") is False:             # the title class without the labels marked by eye
+            rows_of.append("title_without_marked")
+        if q["part"] == "B" and s["item"] != "right":   # placed elsewhere: counted beside, never a tier result
+            rows_of = [q["cls"] + ":subject_not_placed"]
+        for row in rows_of:
+            tally(out[row], q, s)
+        if q["part"] == "B" and s["item"] == "right":
+            out[q["cls"]]["placed"] += 1
         bad = s.get("answer") == "wrong" or s.get("item") == "wrong" or s.get("wrong") or \
             (q["cls"] == "b_current" and s.get("tier") == "at_one_point")
         if bad and len(ex[q["cls"]]) < 5:

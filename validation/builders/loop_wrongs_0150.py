@@ -15,10 +15,11 @@ given names (P735: "Reine Davies", "Pope Yeatman" are names) and the item holds 
 **B (150):** sovereign states (kind Q3624078): 100 asked their capital (P36), currency (P38) or official language
 (P37) in turn, kept where the store holds exactly one truthy statement with no end time, recording whether it also
 holds an ended one. For B the state's name need not name one item (the namesake count is recorded beside): the
-subject is not what B measures, and full Wikidata shares nearly every country's name ("France" is 50 items). Former states (kind Q3024240): 50, kept where the
-state has a truthy dissolution date (P576) or every statement on the relation has an end time (which one is recorded;
-by statements alone too few qualify: 106 on capital, 19 on currency, 2 on official language), asked in the present
-the same way.
+subject is not what B measures, and full Wikidata shares nearly every country's name ("France" is 50 items). Former states (kind Q3024240): 50 in two strata of 25 (the order's
+amendment, 2026-12-23), asked in the present the same way: **by statements**, every statement on the relation has
+an end time (official language wherever it qualifies, then capital and currency in turn); **by the state's end**, a
+truthy dissolution date (P576) while the relation's best statement has no end time (capital, currency, official
+language in turn). Both facts (dissolved; every statement ended) are recorded on every B2 question.
 
 Candidates are taken in the order of SHA-256 of `0150:<class>:<Q-id>`, the first that pass. Written: `set.jsonl`
 (one question a line, its truth) and its sha256, printed.
@@ -55,6 +56,9 @@ B_ASK = {("en", "P36"): "What is the capital of {s}?", ("en", "P38"): "What is t
          ("fr", "P36"): "Quelle est la capitale de {s} ?", ("fr", "P38"): "Quelle est la monnaie de {s} ?",
          ("fr", "P37"): "Quelle est la langue officielle de {s} ?"}
 STATE, FORMER, HUMAN = "Q3624078", "Q3024240", "Q5"
+# Marked by eye before the read (order 0150's amendment, 2026-12-23): the title class's labels whose title word is a
+# name, not a title ("St. Clair" is a given name; "Sultan" is one). Reported with and without them; none removed.
+TITLE_IS_NAME = {"Q7587557": "St. Clair Augustine Mulholland", "Q12216469": "Sultan bin Turki II bin Abdulaziz Al Saud"}
 END = 582
 DAY = re.compile(r"^\d{1,2} [A-Z][a-z]+ -?\d+$")
 
@@ -197,6 +201,7 @@ def build_a(st: Store, cand: dict) -> list:
                     used.add(qid)
                     out.append({"id": f"a_{cls}_{j:02d}", "part": "A", "cls": cls, "lang": lang, "qid": qid,
                                 "subj": label, "pid": f"P{pid}", "truth": truth, "trap": trap(st, qid, label),
+                                "title_is_name": qid in TITLE_IS_NAME if cls == "title" else None,
                                 "trap_last": bool(st.items(re.split(r"[\s']+", label)[-1]) - {qid}),
                                 "text": A_ASK[(lang, f"P{pid}")].format(s=label)})
                     break
@@ -205,29 +210,45 @@ def build_a(st: Store, cand: dict) -> list:
     return out
 
 
-def build_b(st: Store, ids: list, cls: str, n: int) -> list:
-    """B's class `cls`: question j in English when j is even, on P36, P38, P37 in turn; each relation walks the
-    candidates in the class's hash order, an item used once. Ended (``b_ended``): the state's own end (a truthy
-    dissolution date, P576) or an end time on every statement of the relation; which one is recorded."""
-    out, ranked, used = [], sorted(ids, key=lambda q: order(cls, q)), set()
-    for j in range(n):
-        lang, pid = ("en", "fr")[j % 2], (36, 38, 37)[j % 3]
+def b_kind(st: Store, qid: str, pid: int) -> dict:
+    """A state's statements on a relation, as B reads them: truthy, ended (an end time), current (best, not ended);
+    dissolved (a truthy dissolution date, P576)."""
+    ss = st.truthy(qid, pid)
+    ended = [s for s in ss if any(q[0] == END for q in s.get("hot_qualifiers", []))]
+    best = [s for s in ss if s.get("best")]
+    return {"ss": ss, "best": best, "now": [s for s in best if s not in ended], "all_ended": bool(ss) and len(ended) == len(ss),
+            "ended_any": bool(ended), "dissolved": bool(st.truthy(qid, 576))}
+
+
+def b_fits(cls: str, k: dict) -> bool:
+    if cls == "b_current":
+        return not k["dissolved"] and len(k["best"]) == 1 and len(k["now"]) == 1
+    if cls == "b_ended_statements":                     # every statement on the relation carries an end time
+        return k["all_ended"]
+    if cls == "b_ended_state":                          # the state ended; its best statement carries none
+        return k["dissolved"] and bool(k["best"]) and len(k["now"]) == len(k["best"])
+    raise ValueError(cls)
+
+
+def build_b(st: Store, ids: list, cls: str, pids: list, used: set) -> list:
+    """B's class `cls`, question j on relation ``pids[j]``, in English when j is even; each question walks the
+    candidates in the class's hash order, a state used once in B. Both B2 facts recorded on every ended question."""
+    out, ranked = [], sorted(ids, key=lambda q: order(cls, q))
+    for j, pid in enumerate(pids):
+        lang = ("en", "fr")[j % 2]
         for qid in ranked:
             subj = st.label(qid, lang) if qid not in used else None
             if not subj:
                 continue
-            ss = st.truthy(qid, pid)
-            ended = [s for s in ss if any(q[0] == END for q in s.get("hot_qualifiers", []))]
-            now = [s for s in ss if s.get("best") and s not in ended]
-            gone = bool(st.truthy(qid, 576))
-            if cls == "b_current" and not gone and len(now) == 1 and len([s for s in ss if s.get("best")]) == 1:
-                truth, extra = value_of(st, qid, now[0]), {"ended_also": bool(ended)}
-            elif cls == "b_ended" and ss and (gone or len(ended) == len(ss)):
-                vals = [value_of(st, qid, s) for s in ss]
-                truth = {"ended": [v for v in vals if v]} if all(vals) else None
-                extra = {"ended_by": "statements" if len(ended) == len(ss) else "the state's end (P576)"}
-            else:
+            k = b_kind(st, qid, pid)
+            if not b_fits(cls, k):
                 continue
+            if cls == "b_current":
+                truth, extra = value_of(st, qid, k["now"][0]), {"ended_also": k["ended_any"]}
+            else:
+                vals = [value_of(st, qid, s) for s in k["ss"]]
+                truth = {"ended": vals} if all(vals) else None
+                extra = {"dissolved": k["dissolved"], "all_ended": k["all_ended"]}
             if truth:
                 used.add(qid)
                 out.append({"id": f"{cls}_{j:03d}", "part": "B", "cls": cls, "lang": lang, "qid": qid, "subj": subj,
@@ -239,6 +260,15 @@ def build_b(st: Store, ids: list, cls: str, n: int) -> list:
     return out
 
 
+def b2_statement_pids(st: Store, former: list) -> list:
+    """The by-statements stratum's 25 relations: official language for every former state where it qualifies (in the
+    order's amendment of 2026-12-23: "only where it qualifies, with its count said"), then capital and currency in
+    turn."""
+    n37 = sum(1 for q in former if b_kind(st, q, 37)["all_ended"] and (st.label(q, "en") or st.label(q, "fr")))
+    print("B2 by statements: official language qualifies on", n37, flush=True)
+    return [37] * n37 + [(36, 38)[i % 2] for i in range(25 - n37)]
+
+
 def main(argv=None) -> int:
     src, src_all, out = (argv or sys.argv[1:])[:3]
     cand = scan(src)
@@ -246,7 +276,10 @@ def main(argv=None) -> int:
     print({f"{k}:{lang}": len(v) for (k, lang), v in sorted(cand.items())}, len(states), "states", len(former), "former",
           flush=True)
     st = Store()
-    rows = build_a(st, cand) + build_b(st, states, "b_current", 100) + build_b(st, former, "b_ended", 50)
+    used: set = set()
+    rows = build_a(st, cand) + build_b(st, states, "b_current", [(36, 38, 37)[j % 3] for j in range(100)], used)
+    rows += build_b(st, former, "b_ended_statements", b2_statement_pids(st, former), used)
+    rows += build_b(st, former, "b_ended_state", [(36, 38, 37)[j % 3] for j in range(25)], used)
     os.makedirs(out, exist_ok=True)
     p = pathlib.Path(out) / "set.jsonl"
     p.write_text("".join(json.dumps(r, ensure_ascii=False) + "\n" for r in rows), encoding="utf-8")
