@@ -1,3 +1,4 @@
+# Order 0084 is closed, killed (2026-12-24): cubbyllm.reasoning.seat_retry (CB_SEAT_RETRY) left the code; 13ccddc1 is the last commit that has it, so run this script there.
 """Order 0084's bench 3 on the home card, overnight (Cowork, 2026-12-16): WebQuestions' test (2,032) through
 ``system_eval/run_c.py --seat grilly2``, live Wikidata, the store as served in 0054's "after" (``CB_WD_STORE=1``,
 ``CB_WD_KINDS=1``, ``CB_ANSWER_CLASS=1``) and order 0066's four checks on (``CB_QWORD_KIND``, ``CB_ORIGINAL_FIRST``,

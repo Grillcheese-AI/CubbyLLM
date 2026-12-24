@@ -1,3 +1,4 @@
+# Order 0084 is closed, killed (2026-12-24): its arms here (--flag CB_SEAT_RETRY) need cubbyllm.reasoning.seat_retry, which left the code; 13ccddc1 is the last commit that has it, so run those arms there.
 """exp_0081_live -- order 0081: H-E15's eight live questions through the served loop (``--ask --web off``), the 450M
 programs seat under each ``CB_EMIT_TRIE`` arm (A ``off``, B ``rel``, C ``rel+slot``), on the same questions.
 
