@@ -150,6 +150,7 @@ def main(argv=None) -> int:
     ap.add_argument("--read")
     ap.add_argument("--store", action="store_true", help="mount the Wikidata store (CB_WD_STORE=1): the item lookup 'no' needs")
     ap.add_argument("--items", action="store_true", help="order 0147: the loop records its facts' items (CB_FACT_ITEMS=1)")
+    ap.add_argument("--prominent", action="store_true", help="order 0147 item 4: a short name taken as its far-ahead item (CB_CLAIM_PROMINENT=1)")
     a = ap.parse_args(argv)
     if a.read:
         rep = score([json.loads(x) for x in open(a.read, encoding="utf-8")])
@@ -162,6 +163,8 @@ def main(argv=None) -> int:
         os.environ["CB_WD_STORE"] = "1"
     if a.items:
         os.environ["CB_FACT_ITEMS"] = "1"
+    if a.prominent:
+        os.environ["CB_CLAIM_PROMINENT"] = "1"
     run(a.set, a.out, ROOT / "PAUSE-CARD")
     return 0
 

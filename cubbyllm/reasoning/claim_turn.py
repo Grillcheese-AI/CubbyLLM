@@ -22,6 +22,7 @@ the lookup offer). Wired: WIRED (``CubbyBrain._turn`` and ``post._board_rec`` ca
 """
 from __future__ import annotations
 
+import contextlib
 import functools
 import json
 import pathlib
@@ -29,6 +30,7 @@ import re
 
 from . import claim, premise
 from . import claim_items as CI
+from .claim_say import _say
 from .claim_store import _subject_items, store_ids, store_values, store_within  # noqa: F401  (re-exported)
 from .planner import normalize
 
@@ -75,7 +77,7 @@ def _about(world, subj: str) -> list:
     return list(rows.get(normalize(subj)) or []) if rows is not None else []
 
 
-def _settle(c: dict, worlds, ask, fr_table, pin) -> tuple:
+def _settle(c: dict, worlds, ask, fr_table, pin, pick=None) -> tuple:
     """(the claim's reading, the loop's record on it): each split asked to the loop in turn, the first it certifies
     an answer for (Cowork, 2026-12-23). ``premise.screen`` adds what a world with ``lookup()`` holds (its values, a
     name several items share); on the served brain most worlds have none, so the loop settles the reading."""
@@ -84,17 +86,28 @@ def _settle(c: dict, worlds, ask, fr_table, pin) -> tuple:
         p = premise.read(claim.as_premise(c, split), fr_table)
         if p is None or not p.get("tail"):
             continue
-        scr = premise.screen(worlds, claim.as_premise(c, split), fr_table, pin) if worlds else None
+        took, at = None, pin                             # 0147 item 4 (CB_CLAIM_PROMINENT): a shared name taken
+        scr = premise.screen(worlds, claim.as_premise(c, split), fr_table, at) if worlds else None
+        if scr is not None and scr["code"] == "ambiguous_entity" and at is None:
+            took = _taken(worlds, scr["subj"], pick, c["lang"])
+            at = took[2] if took else None
+            scr = premise.screen(worlds, claim.as_premise(c, split), fr_table, at) if took else scr
         if scr is not None and scr["code"] == "ambiguous_entity":
             return {**scr, "x": split[0]}, None
         held = scr if scr is not None and scr["code"] in ("premise_agrees", "premise_not_held") else {}
         res = {**p, **_relation(p), **held, "x": split[0], "held": held.get("held", []), "code": held.get("code", "loop")}
         names = getattr(worlds[0], "namesakes", None) if worlds else None   # the name asked back, on the subject as
-        by = names(res["subj"]) if callable(names) and pin is None else {}  # _relation reads it (0135's reader cut
+        by = names(res["subj"]) if callable(names) and at is None else {}   # _relation reads it (0135's reader cut
         if by and len(by) > 1:                                              # "place of birth of S" at "birth of S")
-            from .ask_namesakes import choices
-            return {**res, "code": "ambiguous_entity", "choices": choices(by), "of": len(by)}, None
-        rec = ask(question(res, c["time"])) or {}
+            took = _taken(worlds, res["subj"], pick, c["lang"])
+            if not took:
+                from .ask_namesakes import choices
+                return {**res, "code": "ambiguous_entity", "choices": choices(by), "of": len(by)}, None
+            at = took[2]
+        if took:
+            res = {**res, "item": took[0], "subj_full": took[1]}
+        with at(res["subj"]) if at is not None else contextlib.nullcontext():   # a namesake chosen stays chosen
+            rec = ask(question(res, c["time"])) or {}
         if rec.get("verified") and rec.get("answer") is not None:
             return res, rec
         first = first or (res, rec)
@@ -157,8 +170,14 @@ def by_store(res: dict, got, ids, store_vals) -> list | None:
     return sorted(held)
 
 
+def _taken(worlds, subj, pick, lang):
+    """(item, full label, pin) when ``pick`` takes the shared name's one far-ahead item (``claim_prominent``)."""
+    by = worlds[0].namesakes(subj) if pick is not None and hasattr(worlds[0], "namesakes") else {}
+    return pick(subj, set(by), lang) if len(by) > 1 else None
+
+
 def verdict(text: str, worlds, ask, fr_table: dict | None = None, pin=None, ids=None, within=None,
-            store_vals=None) -> dict | None:
+            store_vals=None, pick=None) -> dict | None:
     """The claim's verdict (module doc), or None when ``text`` states no claim. ``worlds``: the routed world first;
     ``ask(question) -> record``: the ask loop (its ``answer``, ``verified``, ``tier``, ``reply``, ``hop_values``);
     ``ids(text) -> {item ids}`` (``store_ids``): X matched by item and alias; None: "yes" by the words, and no "no".
@@ -172,7 +191,7 @@ def verdict(text: str, worlds, ask, fr_table: dict | None = None, pin=None, ids=
     worlds = [w for w in (worlds if isinstance(worlds, (list, tuple)) else [worlds]) if w is not None]
     out = {"claim": c, "verdict": "cant_confirm", "why": "not_held", "premise": None, "asked": None, "loop": None,
            "held_value": None, "near": None, "as_of": None, "tier": None, "reply": None}
-    res, rec = _settle(c, worlds, ask, fr_table, pin)
+    res, rec = _settle(c, worlds, ask, fr_table, pin, pick)
     if res is None:
         return out
     out["premise"] = res
@@ -188,7 +207,8 @@ def verdict(text: str, worlds, ask, fr_table: dict | None = None, pin=None, ids=
         return {**out, "why": rec.get("reason") or "loop_refused"}
     out["held_value"] = got
     by_items = CI.recorded(rec)                          # 0147: the loop's record holds its facts' items (CB_FACT_ITEMS)
-    if by_items and CI.subject_ok(rec, ids(res["subj"]) if ids else None) is False:
+    names = {res["item"]} if res.get("item") else (ids(res["subj"]) if ids else None)
+    if by_items and CI.subject_ok(rec, names) is False:
         return {**out, "why": "other_subject_recorded"}  # item 3: answered about an item the subject can't name
     m = CI.value_match(rec, ids(x) if ids else None) if by_items else _match(got, x, ids)
     if m or (not by_items and m is None and _same(got, x)):    # item 2: by item; with the record, never by spelling
@@ -223,7 +243,7 @@ def verdict(text: str, worlds, ask, fr_table: dict | None = None, pin=None, ids=
         if xs & set(store):
             return {**out, "why": "x_held"}
         held_sets += [{q} for q in store]
-    elif not subj & ids(res["subj"]):
+    elif not subj & (names or set()):
         return {**out, "why": "no_off_other_subject"}
     why = CI.namesake_holds(ids(res["subj"]), subj, res["rel"], xs, store_vals)   # 0147: a namesake's X: no "no"
     if why:
@@ -238,32 +258,6 @@ def verdict(text: str, worlds, ask, fr_table: dict | None = None, pin=None, ids=
             if _same(t.obj, x) and normalize(t.rel) != rel:
                 return _say({**out, "verdict": "not_quite", "why": "other_relation", "near": (t.rel, t.obj)}, c, res)
     return _say({**out, "verdict": "no", "why": "functional_other_value"}, c, res)
-
-
-def _say(out: dict, c: dict, res: dict) -> dict:
-    """The verdict's reply, EN or FR, in the loop's tier; the source is never named."""
-    from .ask_words import hedged
-    fr, past = c["lang"] == "fr", c["time"] == "past"
-    x, got, subj, when = res["x"], out["held_value"], res["subj"], out["as_of"]
-    rel = (c.get("rel_fr") or res["rel_said"]) if fr else res["rel"]     # a verb frame says its French relation
-    cop = ("était" if past else "est") if fr else ("was" if past else "is")
-    of = premise._de(subj) if fr else f"of {subj}"
-    kind = out["verdict"]
-    if fr:
-        lead = {"yes": "Oui", "no": "Non", "not_quite": "Pas tout à fait"}[kind]
-        body = {"yes": f"{x} {cop} {rel} {of}",
-                "no": f"{rel} {of} {cop} {got}",
-                "not_quite": f"{x} {cop} {out['near'][0] if out['near'] else ''} {of} ; {rel} {of} {cop} {got}"}[kind]
-        line = f"{lead}{f', en {when}' if when else ''} : {body}."
-    else:
-        lead = {"yes": "Yes", "no": "No", "not_quite": "Not quite"}[kind]
-        body = {"yes": f"{x} {cop} the {rel} {of}",
-                "no": f"the {rel} {of} {cop} {got}",
-                "not_quite": f"{x} {cop} the {out['near'][0] if out['near'] else ''} {of}; the {rel} {of} {cop} {got}"}[kind]
-        line = f"{f'As of {when}, ' + lead.lower() if when else lead}: {body}."
-    if out["tier"] == "attributed":                      # one account alone: said as an account
-        line = hedged(line.rstrip("."), "fr" if fr else "en")
-    return {**out, "reply": line}
 
 
 def on() -> bool:
@@ -289,7 +283,11 @@ def turn(brain, text: str, route: dict | None, feedback: str | None, dont_know: 
     first = world if world is not None else getattr(loop, "world", None) or held_by.get((route or {}).get("world") or "facts")
     ws = [first] + [w for w in held_by.values() if w is not first]
     ws = [w for w in ws if w is not None]
-    v = verdict(text, ws, ask, pin=pin, ids=store_ids(ws), within=store_within(ws), store_vals=store_values(ws))
+    from .ask_namesakes import seed_for
+    from .claim_prominent import picker
+    pick = picker(ws, (lambda q: (lambda s: seed_for(loop, s, q))) if loop is not None else None)
+    v = verdict(text, ws, ask, pin=pin, ids=store_ids(ws), within=store_within(ws), store_vals=store_values(ws),
+                pick=pick)
     getattr(brain, "trace", lambda kind, **d: None)("claim", verdict=v["verdict"], why=v["why"], asked=v["asked"])
     said = premise.line(v["premise"]) if v["verdict"] == "which" else v["reply"]
     rec = brain.chat.mediate(text, [said, dont_know] if said else [dont_know], rejected=[], feedback=feedback)
