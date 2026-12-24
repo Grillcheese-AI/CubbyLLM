@@ -33,6 +33,17 @@ Mechanisms only. No list of epithets, titles or particles.
 Before building, Code C writes to Cowork: where the label index comes from when the store isn't mounted, what this
 costs a turn, and whether a line below is wrong.
 
+**Answered on 2026-12-23, and agreed:**
+- The fault is in the host's slot table: the worlds' known names are placed first, and the question's own name is
+  dropped where it overlaps one. The fix goes there, before the seat sees the question.
+- The label index is the store's own name lookup, from the store on disk, mounted as a world or not. The serving
+  side hands the loop a lookup function; the loop opens nothing itself.
+- Spans are tried longest first, and a hit ends the search inside it. A question with no capitalised run is capped
+  at 24 lookups.
+- A relation's words come from the source's property table, not a list.
+- With no store on disk, the capitalised run is kept whole over any shorter span inside it. That path is covered
+  by tests and reported on 0150's set, not gated.
+
 ## Acceptance (pre-registered)
 A fresh set from 0150's sampler, the same six classes of 40, with a salt Cowork gives after the build is frozen.
 0150's items are excluded. It is pinned by hash and read once, with the flag on.
@@ -40,8 +51,18 @@ A fresh set from 0150's sampler, the same six classes of 40, with a salt Cowork 
 - **A word of a placed name seeded as the subject: 0 of 240.**
 - **A relation's words seeded as the subject: 0 of 240.**
 - **The subject placed on the right item:** at least 180 of 240, and no class under 24 of 40.
-- **Answered right:** at least 96 of 240.
-- **Regression:** 0150's B classes read again with the flag on give the same counts as with it off.
+- **Answered right:** at least 50 of 240, place of birth and date of birth reported apart.
+- **Regression, on 0150's B classes read again with the flag on:** no new wrong answer; no question placed right
+  with the flag off and placed wrong with it on; every change listed.
+- **Reported, no line:** a turn's added time (the median and the worst), and how many questions reach the cap on
+  index calls.
+
+**Two lines changed on 2026-12-23, before anything was built,** on Code C's reading of 0150's set:
+- "Answered right: at least 96" asked more than placement can give. With the whole name seeded, 24 of 61 were
+  answered, and none of the 12 date questions: those are refused on the relation's side ("date of birth" against
+  the plan's "birth"; the French relation words). The line is now what placement alone can reach.
+- "The B classes give the same counts" would have failed on an improvement: 16 of B's refusals come from placement
+  and should now be answered.
 
 ## Constraints
 - Truth comes only from the store. No model supplies it.
@@ -52,6 +73,8 @@ A fresh set from 0150's sampler, the same six classes of 40, with a salt Cowork 
 ## Out of scope
 - Short names that hold several items ("Mozart"): 0147.
 - Names that aren't labels or aliases in the store.
+- The relation's side: date questions refused with the right subject, and the French relation words. It gets its
+  own order once this one is frozen.
 - Turning the flag on in the served preset. That follows a clean read, in its own step.
 
 ## Report
