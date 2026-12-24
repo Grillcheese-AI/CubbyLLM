@@ -41,7 +41,7 @@ def candidates(typed, row: dict, cell: dict, question: str, want) -> list[tuple[
     from .binder import _kind_word, _own_names, hits
     asked = W.ask(question)
     content = set(asked["content"]) | set(asked["types"])
-    fit = {w for w in content if hits(w, cell) and not _kind_word(w, want)}   # a kind word says what, not which
+    fit = {w for w in content if hits(w, cell) and not _kind_word(w, set())}   # a kind word says what, not which
     head = W.fold(cell["header"])
     key = W.fold(row["key"])
     out = [(row, cell)]
@@ -73,7 +73,7 @@ def separate(question: str, cands: list[tuple[dict, dict]], want) -> list[tuple[
     from .binder import FRAMING, _kind_word
     asked = W.ask(question)
     words = {t for w in set(asked["content"]) | set(asked["types"]) for t in tokens(w)}
-    words = {w for w in words if w not in FRAMING and not _kind_word(w, want)}
+    words = {w for w in words if w not in FRAMING and not _kind_word(w, set())}
     own = [own_tokens(r, c) for r, c in cands]
     seps = [w for w in words if sum(w in o for o in own) == 1]
     keep = [rc for rc, o in zip(cands, own) if any(w in o for w in seps)]
