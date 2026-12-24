@@ -1,0 +1,162 @@
+{
+ "0150": {
+  "counts": {
+   "0153: right": 390,
+   "0156: right": 390,
+   "lower case, 0153: right": 385,
+   "lower case, 0153: several spans": 4,
+   "lower case, 0153: wrong item": 1,
+   "lower case: right": 387,
+   "lower case: right, not the whole label": 1,
+   "lower case: several spans": 2
+  },
+  "rule7_stopped_right": [],
+  "changed_0153_to_0156": [],
+  "lower_case_wrong_item": [],
+  "wrong_item_0156": []
+ },
+ "0152": {
+  "counts": {
+   "0153: right": 206,
+   "0153: wrong item": 4,
+   "0156: right": 206,
+   "0156: wrong item": 4,
+   "lower case, 0153: nothing": 1,
+   "lower case, 0153: right": 206,
+   "lower case, 0153: several spans": 1,
+   "lower case, 0153: wrong item": 2,
+   "lower case: nothing": 1,
+   "lower case: right": 206,
+   "lower case: several spans": 1,
+   "lower case: wrong item": 2
+  },
+  "rule7_stopped_right": [],
+  "changed_0153_to_0156": [],
+  "lower_case_wrong_item": [
+   {
+    "id": "b_ended_statements_019",
+    "text": "quelle est la capitale de union de kalmar ?",
+    "placed": [
+     "kalmar"
+    ],
+    "subj": "Union de Kalmar",
+    "qid": "Q62623"
+   },
+   {
+    "id": "h_ended_statements_009",
+    "text": "qui est le chef du gouvernement de état de malte ?",
+    "placed": [
+     "malte"
+    ],
+    "subj": "État de Malte",
+    "qid": "Q7603765"
+   }
+  ],
+  "wrong_item_0156": [
+   {
+    "id": "h_current_003",
+    "text": "Qui est le chef du gouvernement de Lituanie ?",
+    "placed": [
+     "gouvernement de Lituanie"
+    ],
+    "subj": "Lituanie",
+    "qid": "Q37",
+    "names": [
+     "Q1390950"
+    ]
+   },
+   {
+    "id": "h_current_011",
+    "text": "Qui est le chef du gouvernement de Libye ?",
+    "placed": [
+     "gouvernement de Libye"
+    ],
+    "subj": "Libye",
+    "qid": "Q1016",
+    "names": [
+     "Q3111812"
+    ]
+   },
+   {
+    "id": "h_current_025",
+    "text": "Qui est le chef du gouvernement de Serbie ?",
+    "placed": [
+     "gouvernement de Serbie"
+    ],
+    "subj": "Serbie",
+    "qid": "Q403",
+    "names": [
+     "Q1285499"
+    ]
+   },
+   {
+    "id": "h_current_039",
+    "text": "Qui est le chef du gouvernement de Singapour ?",
+    "placed": [
+     "gouvernement de Singapour"
+    ],
+    "subj": "Singapour",
+    "qid": "Q334",
+    "names": [
+     "Q5589317"
+    ]
+   }
+  ]
+ },
+ "0153": {
+  "counts": {
+   "0153: right": 240,
+   "0156: right": 240,
+   "lower case, 0153: right": 240,
+   "lower case: right": 240
+  },
+  "rule7_stopped_right": [],
+  "changed_0153_to_0156": [],
+  "lower_case_wrong_item": [],
+  "wrong_item_0156": []
+ },
+ "0154": {
+  "counts": {
+   "0153: right": 297,
+   "0153: several spans": 2,
+   "0153: wrong item": 1,
+   "0156: right": 300,
+   "lower case, 0153: right": 295,
+   "lower case, 0153: several spans": 4,
+   "lower case, 0153: wrong item": 1,
+   "lower case: right": 300
+  },
+  "rule7_stopped_right": [],
+  "changed_0153_to_0156": [
+   {
+    "id": "r_ordinal_27",
+    "text": "Quelle était la date de naissance de A. J. Cole III ?",
+    "0153": "several spans",
+    "0156": "right",
+    "placed": [
+     "A. J. Cole III"
+    ]
+   },
+   {
+    "id": "r_ordinal_37",
+    "text": "Quel était le lieu de naissance de A. Lee Bentley, III ?",
+    "0153": "several spans",
+    "0156": "right",
+    "placed": [
+     "A. Lee Bentley, III"
+    ]
+   },
+   {
+    "id": "r_short_surname_10",
+    "text": "What was the date of birth of Bradford How?",
+    "0153": "wrong item",
+    "0156": "right",
+    "placed": [
+     "Bradford How"
+    ]
+   }
+  ],
+  "lower_case_wrong_item": [],
+  "wrong_item_0156": []
+ }
+}

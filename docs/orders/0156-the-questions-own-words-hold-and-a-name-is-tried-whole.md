@@ -173,3 +173,70 @@ and names with a frame word first or last are placed whole on only 33 to 148 of 
       labels (a label with both is counted twice), with 26-84% of the sample cut today. Taking "inside" as well would add 155,367 labels that stay whole
       (2 or 3 in 200 cut) and leave the class about not at risk. 40 is 10 a language and relation, as written.
       The order's class definition is Cowork's.
+- **Items 2 and 3, built (2026-12-24), and the counts before the freeze.**
+  - **The conflict, made narrower** (`place_relation.seat_names`, under `CB_PLACE_RELATION`). The seat's wording
+    names, for a conflict: its labels; else its aliases, when the question holds the wording (Cowork's ruling 2);
+    else nothing. Tests: an alias the question lacks makes no conflict, and the placed property is walked; an alias
+    the question holds conflicts; a label against a label refuses.
+  - **A name tried whole** (`place_subject._whole`, rule 6 in the module doc, under `CB_PLACE_SUBJECT`). **It is not
+    the mechanism as ruled, and Cowork should say yes or no to the change.** The ruling tries the whole spans first,
+    before the runs are trimmed. The first build (`84fe2149`) did that. The first count on the spent sets placed a
+    wrong item in 6 rows where 0153 was right, and a probe found a seventh:
+    - "of Belgium", "of Hungary", "de Cuba", "de Salvador" (0150 and 0152, "What is the capital of Belgium?"): spans
+      that end the question are tried whatever their case, and "of Belgium" is a store label.
+    - "gouvernement de Côte d'Ivoire" (0152's `h_current_023`): it ends the question too. The table holds no "chef
+      du gouvernement" (P6's French label is "chef ou cheffe de l'exécutif"), so the question's own relation reads
+      as "chef" alone, and nothing bars "gouvernement".
+    - "Buenos Aires", the city, for "What is the capital of province de Buenos Aires?" (my probe; 0150's
+      `b_current_063` asks it in French). A shorter capitalised label tried first beats 0153's own widening, which
+      places "province de Buenos Aires".
+    - So rule 6 now **lengthens** what 0153 placed, and never replaces it. Each placed span is lengthened to the
+      longest span holding it, up to 8 words, that is a store label. That span must start and end on a capitalised
+      word and hold no word of the question's own relation, or it must end the question, whatever its case, and
+      hold no word the table reads as a relation. It never starts with a joint, and only " ", ". ", ", " or a
+      nickname's quotes lie between two of its words. Spans held in another are dropped, and so is a span placed
+      twice.
+  - **Rule 7, the name word beside** (`place_subject._beside`), as ruled. A capitalised word or a one-letter initial
+    directly beside a placed span stops the placement: a space or quotes between them, or an initial's ". ". A frame
+    word that starts the question ("Was Napoleon born in Corsica?") is not a name word. Stopped, nothing is placed,
+    the index isn't offered, and `LAST` records the span and the word. A name the store lacks, with an ordinal
+    behind it ("Bradford How II"), is one run that 0153 already kept whole. It names no item, so it is refused
+    downstream; it isn't a stop.
+  - **The counts** (`validation/rules_0156.py`, log `validation/logs/rules_0156_2026-12-24.json`). The placement
+    alone, offline, on the real store. A placement is right when its one span names the asked item
+    (`relation_store().items`).
+
+    | set | questions | as asked: 0153 right, 0156 right | lower case: 0153 right, 0156 right | lower case: wrong item, 0153 and 0156 | right placements rule 7 stops |
+    |---|---|---|---|---|---|
+    | 0150 | 390 | 390, 390 | 385, 388 | 1, 0 | 0 |
+    | 0152 | 210 | 206, 206 | 206, 206 | 2, 2 | 0 |
+    | 0153 | 240 | 240, 240 | 240, 240 | 0, 0 | 0 |
+    | 0154 (acceptance) | 300 | 297, **300** | 295, **300** | 1, 0 | 0 |
+
+    - **Rule 7 stops no right placement** on the four sets (1,140 questions).
+    - **As asked, rule 6 changes three rows, all three to right:** "Bradford How", "A. J. Cole III" and "A. Lee
+      Bentley, III" are placed whole.
+    - **In lower case, rule 6 adds no wrong item and removes two:** "kingdom" for "kingdom of mrauk u" (0150) and
+      "bradford" for "bradford how". It also places 6 names whole that 0153 split ("princess lida of thurn and
+      taxis", "mircea ii le jeune", "guillaume d'aigrefeuille le jeune", "a. j. cole iii", ...). Left:
+      - two lower-case wrong items, the same under 0153: "kalmar" for "union de kalmar" and "malte" for "état de
+        malte". The table reads "union" and "état" as relations before "de".
+      - "federated states of micronesia" and "free city of danzig", split under both.
+      - "united states", nothing under both.
+    - **Pre-existing, the same under 0153 and 0156, for Cowork:** 0152's French "Qui est le chef du gouvernement de
+      Lituanie ?" (and Libye, Serbie, Singapour) places "gouvernement de Lituanie", a store label for the
+      government. 0153's `_widen` goes left over it for the reason given above. This is the case `_widen` was built
+      for ("province de Buenos Aires"), and no word of the question tells the two apart. 0152 isn't among the
+      regression reads, and the flag is off for users. I've left it.
+  - **Rules written after a row was seen:**
+    - a span never starts with a joint ("of Belgium");
+    - rule 6 lengthens and never replaces ("gouvernement de Côte d'Ivoire", "province de Buenos Aires");
+    - a span that ends the question, in any case, holds no word the table reads as a relation ("gouvernement de
+      côte d'ivoire");
+    - the masked run that ends the question doesn't bar ("Charles I", "Ercole Procaccini le Jeune", both my
+      probes: the mask reads "I" and "Jeune" as relations, and barring them left "Ercole Procaccini", the father);
+    - a nickname's quotes are read through, between the words of a name and beside it (0153's `s_ordinal_30`,
+      Herman "Roscoe" Ernest III; without it, rule 6 also placed "Ernest III", another person);
+    - a span placed twice is placed once (0153's `s_title_24`).
+    - Rules written before any count: the 8-word cap, ", " read through ("A. Lee Bentley, III"), and the frame word
+      that starts the question.

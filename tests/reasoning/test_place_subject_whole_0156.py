@@ -8,12 +8,14 @@ from cubbyllm.reasoning.slots import NameIndex, extract
 
 # the store: the whole names, and the pieces today's trim used to place ("J. Cole" is another person)
 LABELS = {"bradford how", "bradford", "a. j. cole iii", "j. cole", "a. lee bentley, iii", "lee bentley", "charles i",
-          "charles", "ercole procaccini", "ercole procaccini le jeune", "napoleon", "corsica", "ham"}
+          "charles", "ercole procaccini", "ercole procaccini le jeune", "napoleon", "corsica", "ham", "of belgium",
+          "belgium", "gouvernement de côte d'ivoire", "côte d'ivoire", "ernest iii", 'herman "roscoe" ernest iii'}
 
 
 class Rel:
     WORDS = {"date of birth", "place of birth", "born", "date de naissance", "lieu de naissance", "lieu de décès",
-             "jeune", "i"}                                 # "i" and "jeune": the mask reads a name's last word as one
+             "jeune", "i", "capital", "capitale", "chef", "gouvernement", "province"}   # the table holds "chef" and
+    # "gouvernement" apart, and reads "province" as a relation ("located in the administrative territorial entity")                                 # "i" and "jeune": the mask reads a name's last word as one
 
     def relations(self, text):
         return ["x"] if " ".join(text.lower().split()) in self.WORDS else []
@@ -46,14 +48,30 @@ def test_a_question_typed_without_capitals_tries_the_span_that_ends_it(on):
 
 
 def test_a_name_word_beside_the_placed_span_stops_it_and_the_index_is_not_offered(on):
-    for q in ("What was the date of birth of Q. Bradford How?", "What was the date of birth of Bradford How II?"):
-        assert names(q, world=["bradford", "how"]) == []
-        assert P.LAST["how"].endswith("+stopped")
+    assert names("What was the date of birth of Q. Bradford How?", world=["bradford", "how"]) == []
+    assert P.LAST["how"].endswith("+stopped") and P.LAST["stopped"] == ["Bradford How", "Q"]
     assert names("Quel était le lieu de naissance de Darvin Ham ?") == ["Darvin Ham"]   # a run kept whole: no cut
+
+
+def test_a_name_the_store_lacks_is_kept_whole_as_0153_kept_it(on):
+    """An ordinal behind a one-item label (the set's eighth class): the run is whole, no store label, so it names no
+    item and is refused downstream; neither "Bradford How" nor "Bradford" is placed."""
+    assert names("What was the date of birth of Bradford How II?", world=["bradford", "how"]) == ["Bradford How II"]
 
 
 def test_a_frame_word_that_starts_the_question_is_no_name_word(on):
     assert names("Was Napoleon born in Corsica?") == ["Napoleon", "Corsica"]
+
+
+def test_a_longer_placement_is_never_replaced_by_a_shorter_label(on):
+    """Rule 6 lengthens 0153's placement, never replaces it: the widened "province de Buenos Aires" holds a shorter
+    label, the city."""
+    global LABELS
+    old, LABELS = LABELS, LABELS | {"province de buenos aires", "buenos aires"}
+    try:
+        assert names("What is the capital of province de Buenos Aires?") == ["province de Buenos Aires"]
+    finally:
+        LABELS = old
 
 
 def test_only_the_questions_own_relation_bars_a_span(on):
@@ -68,3 +86,15 @@ def test_without_the_store_the_cut_run_is_stopped_not_placed(on):
     ix = NameIndex([])
     assert [s.text for s in extract("What was the date of birth of Bradford How?", ix).spans if s.kind == "E"] == []
     assert P.LAST["stopped"] == ["Bradford", "How"]
+
+
+def test_a_span_never_starts_with_a_joint_nor_holds_the_relation_before_the_subject(on):
+    """0150's and 0152's sets on the real store: "of Belgium" and "gouvernement de Côte d'Ivoire" are labels."""
+    assert names("What is the capital of Belgium?") == ["Belgium"]
+    assert names("what is the capital of belgium?") == ["belgium"]
+    assert names("Qui est le chef du gouvernement de Côte d'Ivoire ?") == ["Côte d'Ivoire"]
+
+
+def test_a_nicknames_quotes_are_read_through(on):
+    """0153's s_ordinal_30: "Ernest III" (another person) is never placed for Herman "Roscoe" Ernest III."""
+    assert names('What was the date of birth of Herman "Roscoe" Ernest III?') == ['Herman "Roscoe" Ernest III']
