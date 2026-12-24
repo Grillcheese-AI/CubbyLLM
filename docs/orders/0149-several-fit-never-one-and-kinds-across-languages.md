@@ -1,5 +1,5 @@
 # 0149 — Several fit, never one; and a kind is a kind in both languages: two safety fixes in the firm-files reader
-status: open (Cowork, 2026-12-23, within 0139's direction); taker: Code A, before 0147
+status: in progress (Code A, 2026-12-23): frozen, read 1 next; taker: Code A, before 0147
 written: 2026-12-23 by Cowork · follows: 0139, 0148 (closed as read), 0144's schema-planning bench · hypothesis: 0139's
 
 ## Why
@@ -84,4 +84,69 @@ Tested on made-up tables. Nothing from Cedar Row or Paysages Laforêt is used: t
 - Pairing a document's fact with a table's row beyond today's rule ("one side").
 
 ## Report
-(empty)
+**Code A, 2026-12-23. Frozen; read 1 next, read 2 waits for Cowork's twin files.**
+
+- **Built** (commits `f3e4e88` .. the freeze; `cubbyllm/worlds/firm/`: `several.py`, `twins.py`, `certify.py`,
+  `binder.py`, `concepts.py`, `column_concepts.txt`, `glossary_office.txt`; `typed.py` for the shapes):
+  - **Fix 2, kinds by shape:** a concept attaches to a column only where all its values have the concept's shape
+    (email, phone, date, number).
+  - **Fix 1, several fit, never one:** every binding that certifies is enumerated on the VM's side, then the
+    registered separation:
+    - other columns of the bound row that fit every word the bound one fits, or that are of its kind and fit one
+      of them;
+    - each twin table holding the key (structure, as written, with A and B on Cowork's yes): its one column of
+      the kind, or a refusal (`twin_unmatched`);
+    - each other file holding the key: the binder's own binding on that file alone, or its columns of the bound
+      column's concept;
+    - one value is said once with every place; values that differ and aren't separated come back as `several`,
+      or the reply refuses.
+  - **Refusals added:**
+    - `points_elsewhere`: a question word only another file of the key holds;
+    - `names_another_column`: a whole header named, of a kind not asked, with the bound column reached by the
+      kind alone.
+  - **Reader rules from the dev read, each general:**
+    - a quoted span is the attribute ("la valeur « stock »": "valeur" is the frame);
+    - an ask-word listed under more than one concept widens to none, but isn't left over where another word
+      bound the column;
+    - an alias inside a longer capitalised name that no row holds is no mention;
+    - an amount, a price, a rate, a fee or a cost names a column and must be fitted, never excused as the kind;
+    - every answer names its header and whether it was widened to.
+  - **Generator** (`validation/builders/schema_plan_0144.py`):
+    - a no_attribute wording is never a header the key's tables hold (E-893);
+    - a copy's file name is never used twice ("Is C-572 paid?": the second `clients_ancien.csv` overwrote the
+      first, and the truth's table was lost);
+    - rate and price fit each other.
+    - dev `defc45c5e1b413b135995045df4417438a940962f3ef6c90314e1e8b67b93fbb`, test
+      `c03fa83384b89dc08ec5474257b73f3e3470edb1e2e1376876594ef49dd8f729` (seeds 1 and 2; the earlier sets are kept
+      aside).
+- **The widenings, judged one by one** (Cowork 19:52: which table is wrong):
+
+  | pair | wrong table | fix |
+  |---|---|---|
+  | rate / taux → an invoice's Amount, an order's Total or Montant | reader | the glossary's amount group apart; amount no kind word |
+  | montant / amount → a contractor's Taux or Hourly rate | reader | the same |
+  | prix → an invoice's Amount | reader | price no kind word, must be fitted |
+  | amount → an item's Unit price | reader | amount no kind word, must be fitted |
+  | rate / taux → an item's Price or Prix | **generator** | a rate is a price (Brightwater's rate card is "Rate (CAD)"); the generator now lets them fit |
+  | nom → Business name, beside Company | reader | `org_name` concept (Company is the firm's name too): both shown |
+  | chef → Responsable, beside Supérieur / Reports to | reader | "superieur" and "reports" are managers, "chef" their ask: both shown |
+  | name → Business name (no_attribute) | generator, as Cowork said | covered by `org_name` in the reader; the generator's map counts both as name_org |
+
+- **Measured once more** (from a clean worktree at the frozen commit; configuration (a)):
+  - **Dev, all 4,000 development samples:** right 1,134 of 3,027; refused right 858 of 973; **0 wrong** (52 before
+    0149, at `1536683` on the old dev); 23 shown as `several`, 95 disagree. Log:
+    [`schema_plan_0144_binder_dev_0149_frozen_2026-12-23.json`](../../validation/logs/schema_plan_0144_binder_dev_0149_frozen_2026-12-23.json).
+  - **Brightwater rounds 1 to 7: 0 wrong in each.**
+    - N right 17/20, 31/42, 31/47, 27/46, 58/76, 64/84, 58/81.
+    - M right 0/0, 26/36, 22/35, 18/36, 29/35, 27/36, 26/34.
+    - Absent 60/60 each.
+    - The same as before 0149, except round 3's N (31, one more).
+    - Log: [`firm_0149_brightwater_regression_2026-12-23.json`](../../validation/logs/firm_0149_brightwater_regression_2026-12-23.json),
+      `fx`.
+- **Not verified here:**
+  - B is fitted to dev's twins; read 1's twins come from the same generator, so only read 2 (Cowork's
+    hand-written twins) judges it.
+  - Dev was read many times while building: it's development, and its 0 says nothing held out.
+- **Tests:** `tests/worlds/test_firm_several_0149.py`, `test_firm_twins_0149.py`, `test_firm_kinds_0149.py`,
+  `tests/validation/test_several_0149.py`; firm and guard suites 302 passed, 1 skipped.
+

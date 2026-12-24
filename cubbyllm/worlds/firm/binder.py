@@ -70,7 +70,12 @@ FITTED = ("the row whose key is the mention, over rows that mention it", "never 
           # general, asked for by Cowork (17:22), not fitted to wording; prompted by r7-020:
           "the attribute picks the table: a file whose rows can't be told apart is left when its columns can't hold "
           "the attribute asked",
-          "a word can be in the row's name and be the ask-word: the name matched first, whole (general, Cowork 17:46)")
+          "a word can be in the row's name and be the ask-word: the name matched first, whole (general, Cowork 17:46)",
+          # order 0149 (Cowork 18:56, 19:34, 19:52); the twin test's B is fitted to dev's twins:
+          "several fit, never one: every binding that certifies is enumerated, the registered separation keeps one",
+          "twin tables by structure: their one column of the kind is a candidate; none or several refuses",
+          "a quoted span is the attribute; a named header of a kind not asked refuses; an alias inside a longer "
+          "unheld name is no mention", "an amount, a price, a rate, a fee or a cost names a column, never a kind")
 
 
 def _own_names(r: dict) -> set[str]:
