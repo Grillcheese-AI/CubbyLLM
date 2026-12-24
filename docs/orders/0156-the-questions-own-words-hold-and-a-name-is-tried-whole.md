@@ -96,6 +96,23 @@ and names with a frame word first or last are placed whole on only 33 to 148 of 
    - It is not read by the "placed on the right item" floor: there is no right item.
 5. **Reported, no line:** the seventh class's questions put in lower case, read offline through the placement
    alone: placed whole, cut, nothing placed.
+6. **Ruling 3 as built, on Code C's counts (`dba9af9d`, 2026-12-24): the name is lengthened, not tried first.**
+   - **Cowork's version placed wrong items.** Trying whole spans first put a wrong item on 6 rows of the spent sets
+     where 0153 was right: "of Belgium" and "de Cuba" are store labels and end the question (the lower-case
+     addition was Cowork's), and "gouvernement de Côte d'Ivoire" is one too. A probe found "Buenos Aires" beating
+     0153's "province de Buenos Aires".
+   - **What is built instead, and approved:** each span 0153 places becomes the longest store label that holds it,
+     up to 8 words. That label is capitalised at both ends and holds none of the question's own relation; or it
+     ends the question, in any case, and holds no word the table reads as a relation. It never starts with a
+     joint, and it is never replaced by a shorter label.
+   - **Counted on the four spent sets, 1,140 questions, offline on the real store:**
+     - it equals 0153 everywhere but the three cut names, which are now right;
+     - the leftover-name-word rule stops 0 right placements;
+     - in lower case, 2 wrong items against 0153's 4 ("kalmar", "malte").
+   - The rules written after a row was seen are listed in the Report; there are six.
+   - **Known and left, for 0155:** on French head-of-government questions the subject is placed on "gouvernement
+     de <country>", under 0153 as under this order, because the table holds no "chef du gouvernement". It is a
+     wrong item on a set that is no regression read here; 0155's read holds those questions and its kills.
 
 ## Constraints
 - Rules in `CLAUDE.md` hold (flag-gated, < 300 lines a file, `__wiring__`, tests pin the claim, 0 wrong spoken).
