@@ -20,7 +20,7 @@ year years annee annees since depuis
 day days daily per jour jours journalier journaliere quotidien quotidienne
 hour hours hourly heure heures horaire horaires
 client clients customer customers sent billed recipient destinataire envoye envoyee
-manager managers lead leads head heads leader directs directed dirige dirigee diriger gestionnaire chef responsable running runs
+manager managers lead leads head heads leader directs directed dirige dirigee diriger gestionnaire chef responsable running runs superieur superieurs
 open opens opened closed closes ouvert ouverte ouverts ferme fermee fermes fermeture ouverture
 holiday holidays feast ferie feries fete fetes conge
 licence license plate plates registration plaque immatriculation

@@ -146,7 +146,8 @@ def bind(typed, question: str) -> dict:
     own = [r for r in own if not any(k != W.fold(r["key"]) and _named(k, W.fold(r["key"])) for k in keys)]
     if len({(r["file"], r["key"]) for r in own}) > 1 and len({W.fold(r["key"]) for r in own}) > 1:
         return {"bound": False, "why": "two_things"}
-    spans = {W.fold(m) for m in re.findall(r"\b[A-ZÀ-Ý][\w'-]+(?:\s+[A-ZÀ-Ý][\w'-]+)+", question)}
+    spans = {re.sub(r"(?:'s|')(?=\s|$)", "", W.fold(m))                    # "Okafor's": the name, not its 's
+             for m in re.findall(r"\b[A-ZÀ-Ý][\w'’-]+(?:\s+[A-ZÀ-Ý][\w'’-]+)+", question.replace("’", "'"))}
     rows = own or _by_alias(typed, f, spans)
     by_words = False
     if not rows:
@@ -276,7 +277,7 @@ def _join(typed, cands, want) -> dict | None:
 def _kind_word(word: str, want: set[str] | None) -> bool:
     """A content word that only says the kind asked ("date" in "what date", "status" with no Status column named)."""
     kinds = {"date", "year", "annee", "status", "statut", "etat", "amount", "montant", "number", "numero", "much",
-             "many", "combien", "fee", "cost", "price", "rate"}
+             "many", "combien"}                          # 0149: fee, cost, price, rate name attributes, not kinds
     return want is not None and W.stem(word) in {W.stem(k) for k in kinds}
 
 
