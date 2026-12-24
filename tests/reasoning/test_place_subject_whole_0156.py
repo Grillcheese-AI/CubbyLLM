@@ -7,7 +7,7 @@ from cubbyllm.reasoning import place_subject as P
 from cubbyllm.reasoning.slots import NameIndex, extract
 
 # the store: the whole names, and the pieces today's trim used to place ("J. Cole" is another person)
-LABELS = {"bradford how", "bradford", "a. j. cole iii", "j. cole", "a. lee bentley, iii", "lee bentley", "charles i",
+LABELS = {"bradford how", "bradford", "a. j. cole iii", "alice hirose", "doug mattis", "ii", "j. cole", "a. lee bentley, iii", "lee bentley", "charles i",
           "charles", "ercole procaccini", "ercole procaccini le jeune", "napoleon", "corsica", "ham", "of belgium",
           "belgium", "gouvernement de côte d'ivoire", "côte d'ivoire", "ernest iii", 'herman "roscoe" ernest iii'}
 
@@ -98,3 +98,13 @@ def test_a_span_never_starts_with_a_joint_nor_holds_the_relation_before_the_subj
 def test_a_nicknames_quotes_are_read_through(on):
     """0153's s_ordinal_30: "Ernest III" (another person) is never placed for Herman "Roscoe" Ernest III."""
     assert names('What was the date of birth of Herman "Roscoe" Ernest III?') == ['Herman "Roscoe" Ernest III']
+
+
+def test_a_question_typed_without_capitals_still_stops_a_made_name(on):
+    """The eighth class in lower case (Cowork, 17:36): an initial counts whatever its case, and two placed spans with
+    only a space between are one name the store lacks ("doug mattis" and "ii"). Nothing is placed for either."""
+    assert names("quel était le lieu de naissance de n. alice hirose ?") == []
+    assert P.LAST["stopped"] == ["alice hirose", "n"]
+    assert names("quelle était la date de naissance de doug mattis ii ?") == []
+    assert P.LAST["stopped"] == ["doug mattis", "ii"]
+    assert names("what was the date of birth of bradford how?") == ["bradford how"]      # one span: placed

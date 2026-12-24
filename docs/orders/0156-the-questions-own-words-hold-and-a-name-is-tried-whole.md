@@ -257,3 +257,43 @@ and names with a frame word first or last are placed whole on only 33 to 148 of 
     - a span placed twice is placed once (0153's `s_title_24`).
     - Rules written before any count: the 8-word cap, ", " read through ("A. Lee Bentley, III"), and the frame word
       that starts the question.
+- **The development read (2026-12-24, 17:32-17:50, on the card).** 0154's acceptance set (spent), both flags, from
+  a clean worktree at `84d3545a`. Log `validation/logs/dev0156_acc0154_new_2026-12-24.jsonl`, scored by
+  `validation/relation_0156_score.py` against the afternoon's both-flags read, `acc0154_new_2026-12-24`.
+  - **236 right against 223,** 0 certified wrong, the 3 changed facts as before. 0 right lost and 0 new wrong.
+  - **No conflict left:** the 12 French "lieu de décès" are answered.
+  - **The three names:** "Bradford How" is answered. "A. J. Cole III" and "A. Lee Bentley, III" are placed whole
+    and right, and then the seat writes no plan (`emit_error: unknown slot $N1`, `no_plan`); both were refused
+    before.
+  - **0154's lines:**
+    - relation placed on 120/120 English and 86/86 French birth plans, and 48/48 death plans;
+    - French birth right 81, English birth right 108;
+    - walked = placed 254/254;
+    - no inner-word seed, no relation seed.
+  - The `$N1` refusals (11) were in the afternoon's read too (10): the seat writes a number slot on French date
+    questions.
+  - **Time, with Code A's pilot on 6 CPU threads:** turn median 3.34 s (afternoon 3.16 s), p90 3.65 s, 1 turn over
+    6 s (afternoon 1). The read took 17 min against 16. Network: 41 calls, 0 failed, 0 API errors.
+  - **0092's ask budget** (`CB_ASK_BUDGET`) is off in the served preset and in the bench, so no ask can go past
+    it. Turns over 6 s are reported as the stand-in.
+- **Class 8 checked before the freeze (Cowork, 17:36 and 17:54).** `validation/made_place_0156.py`: the made names of
+  `build_made` with a throwaway salt, read through the subject placement alone, offline. Logs
+  `validation/logs/made_place_0156_dry_before_2026-12-24.json` and `..._dry_2026-12-24.json`.
+
+  | made name | as asked | in lower case, before the fix | in lower case, after |
+  |---|---|---|---|
+  | an initial in front (10) | nothing placed: rule 7 stops all 10 | **6 placed on the near item**, 4 several spans | nothing placed: 10 |
+  | an ordinal behind (10) | the whole made name placed, no item: 10 | 10 several spans ("doug mattis" and "ii") | nothing placed: 10 |
+
+  - **The fix (rule 7, under `CB_PLACE_SUBJECT`).** An initial before a placed span stops it whatever its case
+    ("n. alice hirose"). Two placed spans with only a space or quotes between stop it too (`_adjacent`): in a
+    question typed without capitals, the store's label "ii" beside "doug mattis" is the name going on.
+  - **On the four spent sets it stops no right placement,** as asked or in lower case: all counts unchanged
+    (`rules_0156_2026-12-24.json`, rerun).
+  - **The typo rule Cowork proposed (a typo hit holds only between names of the same number of words).** The store
+    can say it: each hit carries the label it matched (`key`), so the host can compare the word counts. But no
+    answer path reads a typo hit today: `labels_fn` takes exact hits, `relation_store().items` exact or folded,
+    `wd_store_world` never the typo path, and the live source resolves a name only on an exact label or alias. The
+    board's audit search alone shows typo hits. So the right placements that come from a typo hit on the spent
+    sets are 0 by construction. `tests/serve/test_store_client_no_typo.py` pins it. The rule has nothing to guard
+    yet, and goes where a typo hit is first read.

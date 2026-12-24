@@ -30,9 +30,10 @@ person, and "A. Lee Bentley, III" lost "A" and "III":
    question typed without capitals); a span holding the question's relation never counts (`_whole`). Lengthened,
    never replaced: a shorter label tried first would beat 0153's own widening ("Buenos Aires", the city, for "the
    capital of province de Buenos Aires").
-7. **A name word left beside a placed span stops the placement.** A capitalised word or a one-letter initial
-   directly beside it (a space or quotes between, or an initial's ". "), other than a frame word that starts the
-   question, means the name is longer than what was placed: nothing is placed, and the index is not offered either.
+7. **A name word left beside a placed span stops the placement.** A capitalised word directly beside it (a space or
+   quotes between), other than a frame word that starts the question, or an initial before it (one letter and ". ",
+   whatever its case), or another placed span directly beside it (a question typed without capitals: "doug mattis"
+   and "ii"), means the name is longer than what was placed: nothing is placed, and the index is not offered either.
    When the asked person isn't in the store, trying the whole name can't help ("Q. Bradford How"); this does.
 
 `labels(text) -> bool`: the store's exact label-or-alias lookup, handed in by the server (`cubby_serve.build`: a
@@ -173,12 +174,19 @@ def _beside(question: str, toks: list, span: tuple) -> str | None:
     frame = _frame()
     if a > 0 and s == toks[a][1]:                           # (a span that starts inside a word, after "d'", has none)
         w, gap = toks[a - 1][0], question[toks[a - 1][2]:s]
-        if NEXT.fullmatch(gap) or (len(w) == 1 and GAP.fullmatch(gap) and gap.startswith(".")):
-            if _cap(w) and not (a - 1 == 0 and w.lower() in frame):
-                return w
+        if len(w) == 1 and w.isalpha() and GAP.fullmatch(gap) and gap.startswith("."):
+            return w                                        # an initial, whatever its case ("n. alice hirose")
+        if NEXT.fullmatch(gap) and _cap(w) and not (a - 1 == 0 and w.lower() in frame):
+            return w
     if b + 1 < len(toks) and NEXT.fullmatch(question[e:toks[b + 1][1]]) and _cap(toks[b + 1][0]):
         return toks[b + 1][0]
     return None
+
+
+def _adjacent(question: str, placed: list) -> tuple | None:
+    """Rule 7 in a question typed without capitals: two placed spans with only a space (or quotes) between."""
+    ps = sorted(placed, key=lambda p: p[1])
+    return next(((p[0], q[0]) for p, q in zip(ps, ps[1:]) if NEXT.fullmatch(question[p[2]:q[1]])), None)
 
 
 def _widen(question: str, toks: list, masked: set, run: tuple, label) -> tuple:
@@ -255,6 +263,7 @@ def place(question: str, index_spans: list, labels=None) -> list:
         placed = [p for p in dict.fromkeys(longer)            # once each (two runs 0153 widened to one span), and
                   if not any(q != p and q[1] <= p[1] and p[2] <= q[2] for q in longer)]   # none held in another
     stop = next(((p[0], w) for p in placed for w in [_beside(question, toks, p)] if w), None)   # rule 7
+    stop = stop or _adjacent(question, placed)
     if stop is not None:
         how, placed = f"{how}+stopped", []
     elif not placed:

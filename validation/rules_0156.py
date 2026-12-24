@@ -47,15 +47,15 @@ def judge(placed: list, qid: str, store) -> str:
 
 
 def run(P, q: str, labels, rule6: bool, rule7: bool) -> list:
-    whole, beside = P._whole, P._beside
+    whole, beside, adjacent = P._whole, P._beside, P._adjacent
     try:
         if not rule6:
             P._whole = lambda question, toks, span, *a: span     # rule 6 off: as placed
         if not rule7:
-            P._beside = lambda *a, **k: None
+            P._beside = P._adjacent = lambda *a, **k: None
         return P.place(q, [], labels)
     finally:
-        P._whole, P._beside = whole, beside
+        P._whole, P._beside, P._adjacent = whole, beside, adjacent
 
 
 def main(argv=None) -> int:
@@ -90,6 +90,8 @@ def main(argv=None) -> int:
             c[f"lower case, 0153: {judge(run(P, text.lower(), labels, False, False), qid, store)}"] += 1
             low_p = run(P, text.lower(), labels, True, True)
             low = judge(low_p, qid, store)
+            if judge(run(P, text.lower(), labels, True, False), qid, store) == "right" and low == "nothing":
+                stopped.append({"id": q["id"], "text": text.lower(), "lower_case": True})
             if low == "right" and [p[0] for p in low_p] != [q["subj"].lower()]:
                 low = "right, not the whole label"
             c[f"lower case: {low}"] += 1

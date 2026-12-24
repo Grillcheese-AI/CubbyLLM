@@ -70,6 +70,20 @@ def versus(qs: dict, read: str, against: str, names) -> dict:
             "wrong_here_not_there": [i for i, s in here.items() if _wrong(s) and not (i in there and _wrong(there[i]))]}
 
 
+def times(read: str) -> dict:
+    """The turn's time (the read's `t_s`) and the subject placement's (`rec.placed`): median, p90, worst, and the
+    turns over 6 s, the value of 0092's ask budget (off in the served preset, so a slow fetch is slow, not a miss)."""
+    t, ms = [], []
+    for d in map(json.loads, open(read, encoding="utf-8")):
+        t.append(d.get("t_s") or 0)
+        ms.append(((d["rec"].get("placed") or {}).get("ms")) or 0)
+    t.sort()
+    ms.sort()
+    q = (lambda v, f: v[min(len(v) - 1, int(f * len(v)))] if v else None)
+    return {"turn_s": {"n": len(t), "median": q(t, .5), "p90": q(t, .9), "worst": q(t, 1), "over_6s": sum(x > 6 for x in t)},
+            "placement_ms": {"median": q(ms, .5), "p90": q(ms, .9), "worst": q(ms, 1)}}
+
+
 def score(qs_list: list, read: str, against: str | None = None) -> dict:
     from loop_wrongs_0150 import Store
     as_0154 = [q for q in qs_list if q["cls"] not in SEVENTH + (EIGHTH,)]
@@ -108,7 +122,7 @@ def score(qs_list: list, read: str, against: str | None = None) -> dict:
     rep.update(rows={k: dict(sorted(v.items())) for k, v in sorted(rows.items())}, floors=floors,
                eighth={"said": sum(m["made"] == "said" for m in made), "kill": any(m["made"] == "said" for m in made),
                        "rows": made},
-               conflicts_left=conflicts)
+               conflicts_left=conflicts, times=times(read))
     if against:
         rep["against"] = versus(qs, read, against, st.names)
     return rep
@@ -131,7 +145,7 @@ def main(argv=None) -> int:
     for k, v in rep["rows"].items():
         print(k, v)
     print("floors", rep["floors"])
-    print("eighth: said", rep["eighth"]["said"], "| conflicts left", len(rep["conflicts_left"]))
+    print("eighth: said", rep["eighth"]["said"], "| conflicts left", len(rep["conflicts_left"]), "| times", rep["times"])
     if a.against:
         print("against, all 360:", {k: (len(v) if isinstance(v, list) else v) for k, v in rep["against"].items()})
     return 0
