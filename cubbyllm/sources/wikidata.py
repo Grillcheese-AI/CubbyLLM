@@ -29,6 +29,8 @@ from .wikidata_aliases import (CACHE, PROPERTY_TABLE, PropertyAliases, _META, _i
 from .wikidata_resolve import WikiResolve
 from .wikidata_namesakes import WikiNamesakes  # noqa: E402 -- order 0043: a shared name decided by the relation
 from .wikidata_units import quantity_text  # noqa: E402 -- order 0047: a quantity with its unit
+from .wikidata_ledger import WikiLedger  # noqa: E402 -- the files beside the cache, the choice ledger's key
+from .wikidata_times import WikiTimes  # noqa: E402 -- a statement's time qualifiers
 from . import wikidata_parallel as par  # noqa: E402 -- order 0092 (CB_WD_PARALLEL): no pause, calls in flight together
 from ..reasoning.ask_budget import over as _over_budget  # noqa: E402 -- order 0092 (CB_ASK_BUDGET): past it, a miss
 from ..reasoning.heldout import on as heldout_on  # noqa: E402
@@ -44,6 +46,8 @@ MAX_CLASS_FACTS = 3        # the kind, not the whole taxonomy
 # An API error at HTTP 200 (`{"error": {"code": "cirrussearch-too-busy-error", ...}}`, 2026-12-24): a failed call,
 # never cached, never read as hits; counted by code here so a read can say it happened.
 ERRORS: collections.Counter = collections.Counter()
+# ... but an error that is an answer (the id isn't there) is a plain miss: not retried, counted apart
+ANSWERS, MISSING = frozenset({"no-such-entity"}), collections.Counter()
 
 
 from cubbyllm.reasoning.planner import Triple, normalize as _normalize   # noqa: E402
@@ -54,7 +58,7 @@ def _api_error(body) -> bool:
     return isinstance(body, dict) and "error" in body
 
 
-class WikidataSource(WikiResolve, WikiNamesakes):
+class WikidataSource(WikiResolve, WikiNamesakes, WikiLedger, WikiTimes):
     name = "wikidata"
 
     def __init__(self, cache_dir: pathlib.Path | str | None = CACHE, sleep_s: float = 0.2,
@@ -121,9 +125,12 @@ class WikidataSource(WikiResolve, WikiNamesakes):
             except Exception:                              # noqa: BLE001 -- a source that fails returns nothing
                 data = None
             if _api_error(data):                           # the API's error at HTTP 200: a failed call, like the above
+                code = str((data.get("error") or {}).get("code"))
                 with par.CALLS:
-                    ERRORS[str((data.get("error") or {}).get("code"))] += 1
+                    (MISSING if code in ANSWERS else ERRORS)[code] += 1
                 data = None
+                if code in ANSWERS:
+                    break
             if data is not None:
                 break
             if attempt == 0:
@@ -189,57 +196,6 @@ class WikidataSource(WikiResolve, WikiNamesakes):
     def _claims(self, qid: str) -> dict:
         e = self._get({"action": "wbgetentities", "ids": qid, "props": "claims", "languages": "en"})
         return (((e or {}).get("entities") or {}).get(qid) or {}).get("claims") or {}
-
-    def _links_path(self):
-        return self.cache / "_links.json" if self.cache else None
-
-    # -- the choice ledger: what ASKERS meant by a name, and the VM none the wiser ------------
-    # Nick, 2026-09-14: "an algorithm that allows the vm to still be neutral while scoring most
-    # requested answers, this way we will eventually be able to guess the context if none".
-    # The discipline: a tally of the items askers PICKED in a clarify turn, kept host-side beside the
-    # cache. It never enters a program, a similarity or a verdict -- the VM verifies exactly what it
-    # verified before, and a fact reached this way is gated like any other. It only chooses WHICH item
-    # to ask the source about, it ranks below every context tier (the hop the question needs, label over
-    # alias), and it is on the record (`how`) whenever it decided. Off by default: the benches must stay
-    # a function of the code and the data, so only serving (`use_choices=True`) consults or writes it.
-    def _choices_path(self):
-        return self.cache / "_choices.json" if self.cache else None
-
-    @staticmethod
-    def _key(entity: str, among: list[str]) -> str:
-        """The ambiguity, not the name: (normalized surface form, the candidate set that survived the
-        deterministic tiers). A tally keyed on the name alone silently carries onto a DIFFERENT ambiguity
-        when the source gains a namesake -- the field's Q5, and the `james young` defect wearing a new
-        coat. A changed candidate set is a new key with no history, so the asker is asked again."""
-        return _normalize(entity) + "|" + ",".join(sorted(among))
-
-
-    # a sense's pull halves in a quarter: what a name meant last year is not what it means now.
-    HALF_LIFE_S = 90 * 86400
-    MIN_ASKERS, MIN_MASS, MIN_MARGIN, MIN_SHARE = 3, 3.0, 2.0, 0.7
-
-
-    # a statement's TIME qualifiers, dropped until 2026-09-14. 9-18% of statements carry one, and they
-    # are the ones that matter: `position held` 2011-2019, `spouse` 1895-1906, `educated at` 1891-1893.
-    # Without them the store cannot say WHEN a fact was true, so "who was governor in 2015" has two true
-    # answers and no way to choose (the 'as of' residue of exp_r11 and the hdc emitter arm), and no fact
-    # is datable, so "what happened in <year>" has nothing to read. The fact TEXT is untouched -- the
-    # template, the gate, the walk and the VM see exactly what they saw -- and the time rides beside it
-    # in `self.times`, the way provenance does.
-    TIME_QUALIFIERS = {"P580": "start", "P582": "end", "P585": "point"}
-
-    @staticmethod
-    def _qual_times(st: dict) -> dict:
-        out = {}
-        for pid, slot in WikidataSource.TIME_QUALIFIERS.items():
-            for q in (st.get("qualifiers") or {}).get(pid, []):
-                v = (q.get("datavalue") or {}).get("value") or {}
-                t = str(v.get("time") or "")
-                if t[:1] in "+-" and len(t) >= 5:
-                    # the SIGN is the era. Dropping it turns 2560 BC into 2560 AD -- 4,586 years of
-                    # silent error (Nick, 2026-09-14, on the Great Pyramid). A BCE time keeps its minus.
-                    out[slot] = ("-" if t.startswith("-") else "") + t[1:11]
-        return out
 
     def facts(self, entity: str, relations: list[str] | None = None, via: str | None = None,
               qid: str | None = None, asker: str | None = None, classes: bool = False) -> list["Triple"]:

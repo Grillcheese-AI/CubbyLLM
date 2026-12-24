@@ -25,7 +25,8 @@ from pathlib import Path
 __wiring__ = "STANDALONE"
 
 REPO = Path(__file__).resolve().parents[1]
-SKIP = (".venv", "_discard", "node_modules", "docs/archive", ".git", "__pycache__", ".claude")
+SKIP = (".venv", "_discard", "node_modules", "docs/archive", ".git", "__pycache__", ".claude",
+        "validation/logs/_")                              # scratch: untracked, and git worktrees of the repo itself
 _NEW = re.compile(r"""^_NEW\s*=\s*["']([\w.]+)["']""", re.M)
 FLAT_ROOTS = ("standin", "standin/data")                 # the folders scripts put on sys.path to import a flat name
 

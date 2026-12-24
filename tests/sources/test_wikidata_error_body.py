@@ -3,7 +3,8 @@
 Wikidata's search sometimes answers `cirrussearch-too-busy-error` with a 200. The source used to cache that body and
 read it as no hits, so its query stayed unresolvable on every later read. Pinned: an error body is retried once like a
 failed call, never cached and never returned; it is counted by its code in `wikidata.ERRORS`; an error body an older
-run cached is moved aside (`.error`) and the call made again; a good body is cached and read as before.
+run cached is moved aside (`.error`) and the call made again; a good body is cached and read as before; an error
+that is an answer (`no-such-entity`) is a plain miss, not retried, counted apart in `wikidata.MISSING`.
 """
 from __future__ import annotations
 
@@ -32,6 +33,7 @@ class Fetch:
 def _quiet(monkeypatch):
     monkeypatch.setattr(wd, "RETRY_S", 0.0)
     wd.ERRORS.clear()
+    wd.MISSING.clear()
 
 
 def src(tmp_path, fetch, offline=False):
@@ -70,3 +72,11 @@ def test_offline_a_cached_error_body_is_a_miss_not_no_hits(tmp_path):
     path.write_text(json.dumps(BUSY), encoding="utf-8")
     assert src(tmp_path, None, offline=True)._get(PARAMS) is None
     assert not path.exists() and path.with_suffix(".error").exists()
+
+
+def test_no_such_entity_is_a_plain_miss_not_retried_and_counted_apart(tmp_path):
+    gone = {"error": {"code": "no-such-entity", "info": "Could not find an entity with the ID \"Q0\"."}}
+    f = Fetch(gone, HITS)
+    assert src(tmp_path, f)._get({"action": "wbgetentities", "ids": "Q0"}) is None and len(f.urls) == 1
+    assert wd.MISSING == {"no-such-entity": 1} and not wd.ERRORS
+    assert list(tmp_path.iterdir()) == []
