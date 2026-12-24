@@ -1,8 +1,9 @@
 """cubbyllm/worlds/firm/several.py -- several fit, never one (order 0149, fix 1; on the VM's side).
 
 After a table cell certifies for a question, every other binding of the same question is enumerated: another row of
-the thing (the same key, in any file: a look-alike table, last year's list) and another column the question's words
-fit as well (or the same header). Each candidate is certified as the first was: the VM's hop, the kind asked, no
+the thing (the same key, in any file: a look-alike table, last year's list) and another column the question
+fits as well: every word that fits the bound column fits it too (or the same header), never the row's key or its own
+name. Each candidate is certified as the first was: the VM's hop, the kind asked, no
 echo, its place read again. Then, as registered in 0149 before any build or read (Code A 18:54, Cowork 18:56):
 
 - **What separates:** a content word of the question, a whole token (numbers and codes too), case and accents
@@ -37,10 +38,10 @@ def tokens(text: str) -> set[str]:
 
 def candidates(typed, row: dict, cell: dict, question: str, want) -> list[tuple[dict, dict]]:
     """(row, cell) of every binding the question fits as well as the bound one, the bound one first."""
-    from .binder import hits
+    from .binder import _kind_word, _own_names, hits
     asked = W.ask(question)
     content = set(asked["content"]) | set(asked["types"])
-    fit = {w for w in content if hits(w, cell)}
+    fit = {w for w in content if hits(w, cell) and not _kind_word(w, want)}   # a kind word says what, not which
     head = W.fold(cell["header"])
     key = W.fold(row["key"])
     out = [(row, cell)]
@@ -50,8 +51,10 @@ def candidates(typed, row: dict, cell: dict, question: str, want) -> list[tuple[
         for c in r["cells"][1:]:
             if c is cell or "cell" not in c["place"] or (want and c["type"] not in want):
                 continue
-            if W.fold(c["header"]) == head or (fit and any(hits(w, c) for w in fit)):
-                out.append((r, c))
+            if W.fold(c["value"]) == W.fold(r["key"]) or W.fold(c["value"]) in _own_names(r):
+                continue                                 # never the key or the thing's own name as the attribute
+            if W.fold(c["header"]) == head or (fit and all(hits(w, c) for w in fit)):
+                out.append((r, c))                       # it fits every word the bound column fits
     return out
 
 
