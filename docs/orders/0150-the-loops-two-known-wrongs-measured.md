@@ -48,9 +48,9 @@ A bench and one read. The loop is not changed (0147 will work near this code).
     - a title-bearing statement is required (P411, P97 or P39), with the title word not a given name (P735);
     - widened to Prince / Princess / Duke / Duchess / Emperor / Sultan / Cardinal / Lord / Lady / Sir;
     - marked by eye, before the read, where the title word is a name: "St. Clair Augustine Mulholland" and
-      "Sultan bin Turki II bin Abdulaziz Al Saud" (). Reported with and without them; none
+      "Sultan bin Turki II bin Abdulaziz Al Saud" (`title_is_name`). Reported with and without them; none
       removed.
-  - **The trap two ways** (any word; the last word). Asked back is the loop's .
+  - **The trap two ways** (any word; the last word). Asked back is the loop's `clarify`.
   - **The interpreter** is the brain's Python (grilly2), recorded in the log.
   - **The set, re-pinned:** sha256 `f492a2d686ca33391923435b24217ad5a44afe9ba2570c6687052137becd54b5`.
 
