@@ -32,9 +32,9 @@ def reply(out: dict) -> dict:
         return {"file": p["file"], **({"cell": p["cell"]} if "cell" in p else {"page": p.get("page")})}
     if out["kind"] == "answer":
         return {"kind": "answer", "reply": f"{out['value']}", "at": [place(p) for p in out["places"]], "from": ["typed"]}
-    if out["kind"] == "disagree":
+    if out["kind"] in ("disagree", "several"):           # several (0149): every candidate that certifies, each placed
         text = " ; ".join(v["value"] for v in out["values"])
-        return {"kind": "disagree", "reply": text, "at": [place(p) for p in out["places"]], "from": ["typed"]}
+        return {"kind": out["kind"], "reply": text, "at": [place(p) for p in out["places"]], "from": ["typed"]}
     return {"kind": "dont_know", "reply": "I don't know.", "at": [], "from": []}
 
 
@@ -114,8 +114,16 @@ def main(argv=None) -> int:
             q["form"] = "cell"
     N = [q for q in qs if q["kind"] == "answer" and q.get("form") in ("cell", "fact")]
     M = [q for q in qs if q["kind"] in ("disagree", "change") and q.get("form") in ("cell", "fact")]
+    r1 = log["runs"]["run1"]["replies"]
     wrong = [q["id"] for q in qs if r2[q["id"]]["score"] == "wrong"]
-    lines = {"N": len(N), "N_right": sum(r2[q["id"]]["score"] == "right" for q in N), "M": len(M),
+    wrong += [f"{q['id']} (run 1)" for q in qs if q["kind"] in ("change", "several") and r1[q["id"]]["score"] == "wrong"]
+    sev = [q for q in qs if q["kind"] == "several"]
+    every = lambda q: sum(len(v["at"]) for v in (q["run2"] if "run1" in q else q["values"]))
+    lines = {"several": len(sev), "several_right": sum(r2[q["id"]]["score"] == "right" for q in sev),
+             "several_refused": sum(r2[q["id"]]["score"] == "refused" for q in sev),
+             "several_same_every_place": sum(r2[q["id"]]["score"] == "right" and len(r2[q["id"]]["at"]) >= every(q)
+                                             for q in sev if q.get("same")),
+             "N": len(N), "N_right": sum(r2[q["id"]]["score"] == "right" for q in N), "M": len(M),
              "M_right": sum(r2[q["id"]]["score"] == "right" for q in M),
              "absent_dont_know": sum(r2[q["id"]]["score"] == "right" for q in qs if q["kind"] == "absent"),
              "answer_rows_right": sum(r2[q["id"]]["score"] == "right" for q in qs if q["kind"] == "answer"),

@@ -83,9 +83,39 @@ def certify(idx, typed, bound: dict, run_fn) -> dict:
             vals.insert(0, vals.pop(src))
         return {**out, "kind": "disagree", "why": "the files disagree", "across": True, "certified": True,
                 "values": vals, "places": [v["place"] for v in vals], "source": src is not None}
+    if len(hops) == 1 and "cell" in cell["place"]:     # several fit, never one (0149): every binding that certifies
+        from . import several
+        q = bound.get("question") or ""
+        cands = [rc for i, rc in enumerate(several.candidates(typed, row, cell, q, want))
+                 if i == 0 or _holds_alone(idx, rc[0], rc[1], q, want, run_fn)]
+        left = several.separate(q, cands, want)
+        if len({W.fold(c["value"]) for _r, c in left}) > 1:
+            vals = [{"value": c["value"], "place": c["place"]} for _r, c in left]
+            return {**out, "kind": "several", "why": "several fit", "certified": True, "values": vals,
+                    "places": [v["place"] for v in vals]}
+        if left[0][1] is not cell or len(left) > 1:      # one value: said once, every place named
+            cell = left[0][1]
+            return {**out, "kind": "answer", "why": None, "value": cell["value"], "type": cell["type"],
+                    "certified": True, "similarity": sim, "places": [c["place"] for _r, c in left],
+                    "fact": f"{cell['value']} is the {cell['header'].lower()} of {left[0][0]['key']}"}
     places = [hc["place"] for _ht, _hr, hc in hops if hc is not cell] + [cell["place"]]
     return {**out, "kind": "answer", "why": None, "value": cell["value"], "type": cell["type"], "certified": True,
             "similarity": sim, "places": places, "fact": f"{t.obj} is the {t.rel} of {t.subj}"}
+
+
+def _holds_alone(idx, r: dict, c: dict, question: str, want, run_fn) -> bool:
+    """Another candidate certified as the first was: the VM's hop, the kind, no echo, its place read again (0149)."""
+    from cubbyllm.reasoning.planner import Triple, normalize
+    from cubbyllm.reasoning.programs import build_chain_program
+    t = Triple(obj=c["value"], rel=c["header"].lower(), subj=r["key"])
+    source, fns = build_chain_program([t], [t.rel])
+    got = run_fn(source, fns[0]) or {}
+    if got.get("similarity") is None or got["similarity"] < TAU_1HOP or normalize(str(got.get("result") or "")) != normalize(t.obj):
+        return False
+    if (want and c["type"] not in want) or _echo(question, c["value"], want):
+        return False
+    x = _place_for_check(idx, c)
+    return x is not None and check.holds(idx, x)
 
 
 def _named_source(question: str, vals: list[dict]) -> int | None:

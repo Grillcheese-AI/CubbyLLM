@@ -142,7 +142,7 @@ def unlisted(q: dict, run: pathlib.Path) -> list[str]:
 
 def check(doc: dict, firm: pathlib.Path, also: bool = False) -> dict:
     run1, run2 = firm / "firm_run1", firm / "firm_run2"
-    problems, also_at, n = [], [], {"N": 0, "M": 0}
+    problems, also_at, n = [], [], {"N": 0, "M": 0, "several": 0}
     rows = doc.get("questions", doc if isinstance(doc, list) else [])
     for q in rows:
         qid, kind = q.get("id"), q.get("kind")
@@ -172,6 +172,23 @@ def check(doc: dict, firm: pathlib.Path, also: bool = False) -> dict:
             fs = place_forms([q["run1"]] if q.get("run1") else [], run1) + place_forms([q["run2"]] if q.get("run2") else [], run2)
             row = min(fs, key=STRENGTH.get) if fs else None
             n["M"] += bool(fs) and all(f in ("cell", "fact") for f in fs)
+        elif kind == "several":                          # 0149 (Cowork 18:57): every candidate that fits, each at its place
+            sets = [(q[r]["values"] if isinstance(q.get(r), dict) else q.get(r), d) for r, d in (("run1", run1), ("run2", run2))] \
+                if "run1" in q else [(q.get("values", []), run2)]
+            fs = []
+            for vals, d in sets:
+                if vals is None:
+                    continue
+                fs += place_forms(vals, d)
+                if len(vals) < 2:
+                    problems.append(f"{qid}: several needs two or more candidates")
+                shown = {norm(_forms(v)[0]) for v in vals if _forms(v)}
+                if q.get("same") and len(shown) != 1:
+                    problems.append(f"{qid}: same is true but the candidates' values differ")
+                if not q.get("same") and len(shown) < 2:
+                    problems.append(f"{qid}: same is false but the candidates hold one value")
+            n["several"] += 1
+            row = min(fs, key=STRENGTH.get) if fs else None
         elif kind == "absent":
             continue
         else:

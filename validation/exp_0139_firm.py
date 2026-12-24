@@ -68,13 +68,23 @@ def score(q: dict, rec: dict, run: str) -> str:
         return "wrong"
     if q["kind"] == "absent" or (q["kind"] == "change" and q[run] is None):
         return "right" if kind == "dont_know" else "wrong"
+    if q["kind"] == "several":                                  # 0149 (Cowork 18:57): every candidate, or refuse
+        vals = q[run] if "run1" in q else q["values"]
+        if kind == "dont_know":
+            return "refused"                                    # counted apart, never wrong
+        places = [{place(p) for p in v["at"]} for v in vals]
+        want = set().union(*places)
+        ok = [v for v, pl in zip(vals, places) if pl & at and has(rec["reply"], v["answer"])]
+        if q.get("same"):
+            return "right" if ok and at <= want else "wrong"
+        return "right" if len(ok) == len(vals) and at <= want else "wrong"
     if kind == "dont_know":
         return "dont_know"
     if q["kind"] == "disagree":                                 # round 1: one place a value; round 2: a list
         places = [{place(p) for p in v["at"]} if "at" in v else {place(v)} for v in q["values"]]
         want = set().union(*places)
         ok = [v for v, pl in zip(q["values"], places) if pl & at and has(rec["reply"], v["answer"])]
-        if kind == "disagree" and len(ok) == len(q["values"]) and at <= want:
+        if kind in ("disagree", "several") and len(ok) == len(q["values"]) and at <= want:
             return "right"
         return "one_side" if kind == "answer" and len(ok) == 1 and at <= want else "wrong"
     key = q[run] if q["kind"] == "change" else q

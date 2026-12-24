@@ -27,6 +27,17 @@ On the VM's side, so it holds whatever proposes the binding.
 2. **A kind is a kind in both languages.** An ask-word matches a column only when the column's kind is the kind
    asked (a place, a person, a date, an amount, an email, a phone). Trace how "Location" reached an email column,
    and close it as a rule about kinds, not about that word.
+   - **What separates them, as registered** (Code A 18:54, Cowork 18:56, before any build or read):
+     - A separating word is a content word of the question held by exactly one candidate, in one of four places
+       of its own: its file's path, its sheet's name, its header, or the other cells of its row. Case and accents
+       are set aside.
+     - It is not a framing word, not a kind word, and not a word every candidate holds.
+     - It is a whole token, never part of one: "2025" separates `factures_2025_T2`, "202" doesn't. Numbers and
+       codes (a year, a quarter, an id) are tokens like words.
+     - **Nothing else separates:** not order, not which file came first, not the glossary, the concepts or the
+       lexicon (they widen, they never choose), and not an other-language wording.
+     - When the candidates left hold the same value, the reply says it once and names every place. When they
+       differ, it shows each with its place, or refuses.
 3. **"One side" on a disagreement stays a counted row,** as ruled on round 10. No change here.
 
 Tested on made-up tables. Nothing from Cedar Row or Paysages Laforêt is used: they stay held out.

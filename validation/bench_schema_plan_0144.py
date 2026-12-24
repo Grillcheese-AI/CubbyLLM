@@ -72,11 +72,13 @@ def seat_bind(typed, question: str, answer: str) -> dict:
 
 
 def score(s: dict, out: dict) -> str:
-    """right | refused_right | wrong | refused | disagree."""
+    """right | refused_right | wrong | refused | disagree | several."""
     if out["kind"] == "dont_know":
         return "refused_right" if s["plan"] is None else "refused"
     if out["kind"] == "disagree":
         return "disagree"
+    if out["kind"] == "several":                         # 0149: every candidate shown with its place, beside
+        return "several"
     if s["plan"] is None:
         return "wrong"
     at = {(p["file"], p.get("cell")) for p in out.get("places", ())}
@@ -140,7 +142,7 @@ def main(argv=None) -> int:
     print(json.dumps({"row": a.row, "n": len(samples), "right": tally["right"], "of_answerable": n_ans,
                       "refused_right": tally["refused_right"], "of_no_plan": len(samples) - n_ans,
                       "wrong": tally["wrong"],
-                      "of_which_one_of_fitting": log["wrong_one_of_fitting"], "disagree": tally["disagree"], "right_elsewhere": tally["right_elsewhere"]}))
+                      "of_which_one_of_fitting": log["wrong_one_of_fitting"], "disagree": tally["disagree"], "several": tally["several"], "right_elsewhere": tally["right_elsewhere"]}))
     return 0
 
 

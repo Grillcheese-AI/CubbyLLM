@@ -15,6 +15,7 @@ from __future__ import annotations
 import functools
 import os
 import pathlib
+import re
 
 from . import words as W
 
@@ -28,48 +29,69 @@ def on() -> bool:
 
 
 @functools.lru_cache(maxsize=1)
-def table() -> tuple[tuple[str, frozenset[str], frozenset[str]], ...]:
-    """(concept, header stems, ask stems) for every line of ``column_concepts.txt``."""
-    out = []
-    text = pathlib.Path(__file__).with_name("column_concepts.txt").read_text(encoding="utf-8")
-    for line in text.splitlines():
-        if not line.strip() or line.startswith("#"):
-            continue
-        name, rest = line.split(":", 1)
-        heads, asks = rest.split("|", 1)
-        out.append((name.strip(), frozenset(W.stem(w) for w in heads.split()), frozenset(W.stem(w) for w in asks.split())))
-    return tuple(out)
-
-
-def of(header: str) -> list[str]:
-    """The concepts a header's words name."""
-    words = W.bag(header or "")
-    return [name for name, heads, _a in table() if heads & words]
-
-
-def asks_for(header: str) -> set[str]:
-    """The ask-words (stems) of a header's concepts; empty when the flag is off."""
-    if not on():
-        return set()
-    words = W.bag(header or "")
-    return set().union(*(asks for _n, heads, asks in table() if heads & words))
-
-
-@functools.lru_cache(maxsize=1)
-def _raw() -> tuple[tuple[frozenset[str], frozenset[str]], ...]:
-    """(header stems, ask words as written) per concept, for the lexicon to widen (``lexicon_mount``)."""
+def _lines() -> list[tuple[str, list[str], list[str], str]]:
+    """(concept, header words, ask words, shape) per line of ``column_concepts.txt``, as written."""
     out = []
     text = pathlib.Path(__file__).with_name("column_concepts.txt").read_text(encoding="utf-8")
     for line in text.splitlines():
         if line.strip() and not line.startswith("#"):
-            heads, asks = line.split(":", 1)[1].split("|", 1)
-            out.append((frozenset(W.stem(w) for w in heads.split()), frozenset(asks.split())))
-    return tuple(out)
+            name, rest = line.split(":", 1)
+            heads, asks, shape = (rest.split("|") + ["text"])[:3]
+            out.append((name.strip(), heads.split(), asks.split(), shape.strip() or "text"))
+    return out
 
 
-def ask_words(header: str) -> set[str]:
-    """The ask-words of a header's concepts, as written; empty when the flag is off."""
+@functools.lru_cache(maxsize=1)
+def table() -> tuple[tuple[str, frozenset[str], frozenset[str], str], ...]:
+    """(concept, header stems, ask stems, shape) for every line of ``column_concepts.txt``."""
+    return tuple((n, frozenset(W.stem(w) for w in h), frozenset(W.stem(w) for w in a), s) for n, h, a, s in _lines())
+
+
+EMAIL = re.compile(r"^\S+@\S+\.\S+$")
+PHONE = re.compile(r"^[+()\d\s./-]+$")
+
+
+def shape_of(values, types=()) -> str:
+    """A column's shape from all its values (and their typed kinds): email, phone, date, number or text (0149)."""
+    vals = [str(v).strip() for v in values if str(v).strip()]
+    if vals and all(EMAIL.match(v) for v in vals):
+        return "email"
+    if types and all(t == "date" for t in types):      # the typed kinds first: a date's digits look like a phone
+        return "date"
+    if types and all(t in ("amount", "number") for t in types):
+        return "number"
+    if vals and all(PHONE.match(v) and sum(ch.isdigit() for ch in v) >= 7 for v in vals):
+        return "phone"
+    return "text"
+
+
+def _fits(concept_shape: str, shape: str | None) -> bool:
+    return shape is None or concept_shape == "any" or concept_shape == shape
+
+
+def of(header: str, shape: str | None = None) -> list[str]:
+    """The concepts a header's words name (those whose shape the column's values have, when given)."""
+    words = W.bag(header or "")
+    return [name for name, heads, _a, s in table() if heads & words and _fits(s, shape)]
+
+
+def asks_for(header: str, shape: str | None = None) -> set[str]:
+    """The ask-words (stems) of a header's concepts that fit its column's shape; empty when the flag is off."""
     if not on():
         return set()
     words = W.bag(header or "")
-    return set().union(*(asks for heads, asks in _raw() if heads & words))
+    return set().union(*(asks for _n, heads, asks, s in table() if heads & words and _fits(s, shape)))
+
+
+@functools.lru_cache(maxsize=1)
+def _raw() -> tuple[tuple[frozenset[str], frozenset[str], str], ...]:
+    """(header stems, ask words as written, shape) per concept, for the lexicon to widen (``lexicon_mount``)."""
+    return tuple((frozenset(W.stem(w) for w in h), frozenset(a), s) for _n, h, a, s in _lines())
+
+
+def ask_words(header: str, shape: str | None = None) -> set[str]:
+    """The ask-words of a header's concepts, as written, that fit its shape; empty when the flag is off."""
+    if not on():
+        return set()
+    words = W.bag(header or "")
+    return set().union(*(asks for heads, asks, s in _raw() if heads & words and _fits(s, shape)))

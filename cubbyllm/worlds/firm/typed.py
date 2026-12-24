@@ -95,15 +95,16 @@ class TypedFirm:
         seen: dict[str, set[str]] = {}
         self.widened = {"headers": 0, "words": 0}        # the lexicon's additions, counted apart (lexicon_mount)
 
-        def asks(h: str | None) -> set[str]:             # a header's concept ask-words, and the lexicon's widening
-            h = h or ""
-            if h not in seen:
-                more = lexicon_mount.widen(h, concepts.ask_words(h))
+        def asks(h: str | None, shape: str | None = None) -> set[str]:   # a header's concept ask-words that fit its
+            h = h or ""                                  # column's shape (0149), and the lexicon's widening
+            if (h, shape) not in seen:
+                more = lexicon_mount.widen(h, concepts.ask_words(h, shape))
                 if more:
                     self.widened["headers"] += 1
                     self.widened["words"] += len(more)
-                seen[h] = concepts.asks_for(h) | more
-            return seen[h]
+                seen[(h, shape)] = concepts.asks_for(h, shape) | more
+            return seen[(h, shape)]
+        columns: dict[tuple, list[dict]] = {}
         self.rows: list[dict] = []
         self.facts: list[dict] = []
         sql = ("SELECT f.path, c.sheet, c.row, c.ref, c.header, c.value FROM cells c JOIN files f ON f.id = c.file "
@@ -118,14 +119,20 @@ class TypedFirm:
             if not value:
                 continue
             t = type_of(header, value, people, orgs)
-            key["cells"].append({"header": header or "", "value": value, "type": t, "asks": asks(header),
+            key["cells"].append({"header": header or "", "value": value, "type": t,
                                  "place": {"file": path, "cell": f"{sheet}!{ref}" if sheet else ref}})
+            columns.setdefault((path, sheet, header or ""), []).append(key["cells"][-1])
             if t in ("text", "org", "person", "id") and len(value.strip()) >= 3:
                 key["aliases"] |= _aliases(value.strip())
+        for (_p, _s, header), cells in columns.items():   # a column's shape from all its values, then its asks
+            shape = concepts.shape_of([c["value"] for c in cells], [c["type"] for c in cells]) if concepts.on() else None
+            for c in cells:
+                c["asks"] = asks(header, shape)
         for f in idx.facts():
             value = (f["value"] or "").strip()
             self.facts.append({"file": f["path"], "label": f["subject"] or "", "value": value,
-                               "type": type_of(f["subject"] or "", value, people, orgs), "asks": asks(f["subject"]),
+                               "type": (ft := type_of(f["subject"] or "", value, people, orgs)),
+                               "asks": asks(f["subject"], concepts.shape_of([value], [ft]) if concepts.on() else None),
                                "doc": W.bag(posixpath.splitext(f["path"])[0].replace("/", " ").replace("_", " ")),
                                "place": {"file": f["path"], "page": f["page"], "unit": f["unit"]}})
         self.people, self.orgs = people, orgs
