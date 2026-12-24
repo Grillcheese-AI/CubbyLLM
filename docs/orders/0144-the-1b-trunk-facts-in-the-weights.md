@@ -168,11 +168,15 @@ Nick, 2026-12-24: "now that our amazon aws quotas are increased we can finally t
 - **The two skill shards** (Nick: "Both in"): at most 1% of the mix for the two together, written with the mix in
   step 4b.
   - The schema-planning shard comes from Code A's generator: dev-side families, trades and wordings only.
-  - The request-reading shard comes from Code C's generator (0145): dev-side wording families only.
+  - The request-reading shard comes from Code C's generator (0145): dev-side wording families only (F1 to F4, F6,
+    I1, I2, I4 and A1). The test's families, its half of the nouns and its unit forms stay out, and so do the spent
+    sets.
   - **Their reads' lines** are written here by Cowork before the mix is fixed in step 4b.
     - The schema lines are registered in the Report: more N than the rule binder on the held-out firms, in English
       and in French each, with 0 wrong spoken; and on the test set, more than 211 right and fewer than 20 wrong.
-    - The request-reading lines are still to write.
+    - The request-reading lines are registered in 0145, from its corrected read: on its test set (300), the kind
+      right on at least 200 and the roles right on at least 25 of 200, with 0 law-breaking builds passed through
+      the guard. That set is kept for the 1B's one read.
 
 ## Out of scope
 - The reality world's laws and the imagine-or-build split (0145).
