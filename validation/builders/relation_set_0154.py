@@ -37,7 +37,10 @@ __wiring__ = "STANDALONE"
 
 DEATH_ASK = {("en", "P20"): "What was the place of death of {s}?", ("en", "P570"): "What was the date of death of {s}?",
              ("fr", "P20"): "Quel était le lieu de décès de {s} ?", ("fr", "P570"): "Quelle était la date de décès de {s} ?"}
-TITLE_IS_NAME: dict = {}                                 # marked by eye on the built set, before the read
+# Marked by eye from the labels only (Code C, 2026-12-24, on the set built with cw0154-603c18f162654c92), as in 0150
+# and 0153: the title class's labels whose title word is a name, not a title held. Reported with and without them;
+# none removed. "Duke" is a given name; the two others are stage names, the title word part of the name.
+TITLE_IS_NAME = {"Q5312732": "Duke Bainum", "Q23015664": "Princess Watahwaso", "Q2406812": "Princess Tenko"}
 
 
 def scan_pages(path: str) -> dict:
