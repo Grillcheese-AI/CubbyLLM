@@ -89,6 +89,8 @@ def certify(idx, typed, bound: dict, run_fn) -> dict:
         cands = [rc for i, rc in enumerate(several.candidates(typed, row, cell, q, want))
                  if i == 0 or _holds_alone(idx, rc[0], rc[1], q, want, run_fn)]
         left = several.separate(q, cands, want)
+        if several.elsewhere(typed, q, left, want):
+            return {**out, "why": "points_elsewhere", "certified": True}
         if len({W.fold(c["value"]) for _r, c in left}) > 1:
             vals = [{"value": c["value"], "place": c["place"]} for _r, c in left]
             return {**out, "kind": "several", "why": "several fit", "certified": True, "values": vals,

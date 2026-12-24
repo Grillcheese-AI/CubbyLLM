@@ -37,24 +37,31 @@ def tokens(text: str) -> set[str]:
 
 
 def candidates(typed, row: dict, cell: dict, question: str, want) -> list[tuple[dict, dict]]:
-    """(row, cell) of every binding the question fits as well as the bound one, the bound one first."""
-    from .binder import _kind_word, _own_names, hits
+    """(row, cell) of every binding of the question, the bound one first.
+
+    In the bound row: a column fitting every word the bound column fits (a kind word aside when a kind is asked),
+    never the key or the thing's own name. In each other file holding the key: the binder's own binding of the
+    question on that file alone (a look-alike table, last year's list), with no facts to fall back on."""
+    import copy
+    from .binder import _kind_word, _own_names, bind, hits
     asked = W.ask(question)
     content = set(asked["content"]) | set(asked["types"])
-    fit = {w for w in content if hits(w, cell) and not _kind_word(w, set())}   # a kind word says what, not which
-    head = W.fold(cell["header"])
+    fit = {w for w in content if hits(w, cell) and not _kind_word(w, want)}
     key = W.fold(row["key"])
     out = [(row, cell)]
-    for r in typed.rows:
-        if W.fold(r["key"]) != key:
+    for c in row["cells"][1:]:
+        if c is cell or "cell" not in c["place"] or (want and c["type"] not in want):
             continue
-        for c in r["cells"][1:]:
-            if c is cell or "cell" not in c["place"] or (want and c["type"] not in want):
-                continue
-            if W.fold(c["value"]) == W.fold(r["key"]) or W.fold(c["value"]) in _own_names(r):
-                continue                                 # never the key or the thing's own name as the attribute
-            if W.fold(c["header"]) == head or (fit and all(hits(w, c) for w in fit)):
-                out.append((r, c))                       # it fits every word the bound column fits
+        if W.fold(c["value"]) == key or W.fold(c["value"]) in _own_names(row):
+            continue
+        if fit and all(hits(w, c) for w in fit):
+            out.append((row, c))
+    for file in dict.fromkeys(r["file"] for r in typed.rows if r["file"] != row["file"] and W.fold(r["key"]) == key):
+        view = copy.copy(typed)
+        view.rows, view.facts = [r for r in typed.rows if r["file"] == file], []
+        b = bind(view, question)
+        if b.get("bound") and not b.get("chain") and W.fold(b["row"]["key"]) == key and "cell" in b["cell"]["place"]:
+            out.append((b["row"], b["cell"]))
     return out
 
 
@@ -73,8 +80,25 @@ def separate(question: str, cands: list[tuple[dict, dict]], want) -> list[tuple[
     from .binder import FRAMING, _kind_word
     asked = W.ask(question)
     words = {t for w in set(asked["content"]) | set(asked["types"]) for t in tokens(w)}
-    words = {w for w in words if w not in FRAMING and not _kind_word(w, set())}
+    words = {w for w in words if w not in FRAMING and not _kind_word(w, want)}
     own = [own_tokens(r, c) for r, c in cands]
     seps = [w for w in words if sum(w in o for o in own) == 1]
     keep = [rc for rc, o in zip(cands, own) if any(w in o for w in seps)]
     return keep if len(keep) == 1 else cands
+
+
+def elsewhere(typed, question: str, left: list[tuple[dict, dict]], want) -> bool:
+    """A question word only another file holding the key has in its path ("in the 2024 orders" while the binding is
+    in this year's): the question points at a table no binding came from, so the reply refuses."""
+    from .binder import FRAMING, _kind_word
+    key = W.fold(left[0][0]["key"])
+    files = {r["file"] for r, _c in left}
+    asked = W.ask(question)
+    words = {t for w in set(asked["content"]) | set(asked["types"]) for t in tokens(w)}
+    words = {w for w in words if w not in FRAMING and not _kind_word(w, want)} - tokens(key)
+    mine = set().union(*(own_tokens(r, c) for r, c in left))
+    for f in {r["file"] for r in typed.rows if W.fold(r["key"]) == key} - files:
+        theirs = tokens(f.replace("/", " ").replace("_", " ").replace(".", " "))
+        if any(w in theirs and w not in mine for w in words):
+            return True
+    return False
