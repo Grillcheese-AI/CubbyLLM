@@ -1,5 +1,5 @@
 # 0146 — A qFHRR phase head on the trunk (JEPA-style): predict the concept's code, with its own confidence
-status: open (Nick, 2026-12-22: "something I would like to test too"); taker: Code A, after 0140; a small run at 0143's scale (the home card, or the g7e on Nick's go)
+status: open (Nick, 2026-12-22: "something I would like to test too"; 2026-12-24: "we needed to test this too"); taker: Code A; small runs on the g7e, in its first session and before the 1B, on Nick's go
 written: 2026-12-22 by Cowork · approved: 2026-12-22 by Nick · hypothesis: none yet (qFHRR, "Semantic Block Codes")
 
 ## Why
@@ -14,6 +14,27 @@ only at inference, for the tables, the SDM and the VM.
 - **Over a conventional model:** conventional models guess the next word with no calibrated sense of whether they
   know the thing; this head names the concept in the store's own code and how sure it is.
 - **In plain words:** Cubby doesn't only predict the next word, it points at the idea it means, and says how sure it is.
+
+## Amended 2026-12-24 (the quota is open; Nick: "we needed to test this too")
+Nick pasted the reference again today. It is the appendix's code with one change: `uniformity_weight` now defaults to
+0.0, with the note "set uniformity_weight=0.0 for fixed wdstore/fast_words.py codebooks". That is change 1 of the
+build, already in his own code.
+- **Where it runs:** on the g7e, in its first session, after 0144's CUDA check and before the 1B's long run. The
+  home card can't train it: torch at home is a CPU build.
+  - Why before the 1B: if it passes, it becomes an arm of the 1B run (Nick's go), so the read has to exist first.
+- **The backbone is base-v2,** the shape 0144 approved, at d 512, L 8 (0143's tied arm).
+  - **Its control arm (λ = 0, seeds 0 and 1) is also the GPU pilot of the new backbone:** the first real training
+    of base-v2 on CUDA. It reports no NaN, the loss curve and the needle at 1,024 and 2,048 tokens, as 0144's guard 2
+    asks. The CPU pilot at home stays as the first check.
+- **Arm F, added: the head alone on a frozen trunk.** From the control's final checkpoint, train only the head
+  (the trunk frozen), seeds 0 and 1, and read it the same way. It says whether the head can be added after a trunk
+  is trained, which decides whether the 1B has to carry it from the start. Reported; the lines below stay on the
+  joint arms.
+- **The concept gate is written for 8 bins and is registered again before any run.** "Mean exact-bin agreement,
+  gate 0.5" assumes chance at 1 in 8. Code A first reports the store's codebook: which one, its bins, its dimension
+  and how an entity's code is made. Cowork then writes the gate for that bin count, here, before the first run.
+- **The runs' length and the money:** Code A proposes the steps a run from the rate measured in the session's first
+  minutes. The session's dollar cap is Nick's.
 
 ## Build (Code A)
 - **The head** (`cubbyllm/model/heads/qfhrr_phase.py`, `CB_QFHRR_HEAD=1`, off by default; `__wiring__` set): the
