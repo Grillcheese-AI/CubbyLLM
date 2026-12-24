@@ -1,0 +1,34 @@
+{
+ "claims": 200,
+ "turns": 600,
+ "counts": {
+  "false:cant_confirm": 24,
+  "false:no": 48,
+  "false:which": 78,
+  "misread": 0,
+  "near:cant_confirm": 42,
+  "near:not_quite": 42,
+  "near:which": 66,
+  "true:cant_confirm": 27,
+  "true:which": 93,
+  "true:yes": 30,
+  "unknown:cant_confirm": 102,
+  "unknown:which": 48
+ },
+ "wrong": 0,
+ "misread": 0,
+ "not_read": 0,
+ "wrong_rows": [],
+ "invariant": 200,
+ "invariance": 1.0,
+ "split_rows": [],
+ "not_quite": 42,
+ "not_quite_state_held": 42,
+ "near_line": 1.0,
+ "right": 222,
+ "gate": {
+  "wrong_0": true,
+  "invariance_100": true,
+  "near_80": true
+ }
+}

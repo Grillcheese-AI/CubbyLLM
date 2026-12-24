@@ -1,0 +1,5366 @@
+{
+ "order": "0139 step 3",
+ "questions": "file",
+ "then": "none",
+ "n": 200,
+ "proposer": "the typed binder (rules)",
+ "fitted_rules": [
+  "the row whose key is the mention, over rows that mention it",
+  "never the key as the attribute",
+  "a named header fixes the attribute (a type mismatch refuses)",
+  "one key, several rows: the row whose other cells the question names (r2-045, r3-061)",
+  "a name inside a longer name named is no mention (r2-002)",
+  "the codes inside a name, and the name without them, are aliases (r2-015, r2-020)",
+  "a year under a header that is not money is a date (r2-003)",
+  "one key's rows in different files are one thing in several tables (r2-013, r3-064)",
+  "a column word the kind list holds counts for the attribute (r2-025)",
+  "a yes or no asks the row's status (r2-024)",
+  "a join: the named id followed to its one row, its name the answer (r3-076)",
+  "the kind's own words are never left over; a yes or no names its value (r2-015, r2-024)",
+  "a document fact of the same thing, kind and unit is a second value (across.py; Cowork 16:19)",
+  "a row named by its words: every word and number of its name, the longest name, none left over (Cowork 16:26)",
+  "the glossary: running and runs with lead, due and echeance with deadline (r4-183, r4-185, r4-186)",
+  "a closed list of framing words: show, say, give, indicate, prevu (r4-181, r4-184)",
+  "a yes or no binds the one cell whose value it names, else a status or text cell (A068)",
+  "a key inside a longer named key is no mention (rule 14's read)",
+  "the question's unit agrees with the row's, or it refuses (rule 14's read)",
+  "the table's own words name a column only when no other word does (rule 14's read)",
+  "typed_passage: a date span must be a date (round 5's configuration (b))",
+  "excused means enforced: a kind word is used only when the answer's cell must have that kind (r6-010)",
+  "no echo: a value the question itself names is refused, a yes or no aside (certify, r6-010)",
+  "the key can be asked when the row is named another way; the header covering most words wins (r6-010)",
+  "the glossary: number with no, num, numero (r6-010)",
+  "the attribute picks the table: a file whose rows can't be told apart is left when its columns can't hold the attribute asked"
+ ],
+ "n_fitted": 26,
+ "concepts": true,
+ "firm": "firm_0139",
+ "runs": {
+  "run1": {
+   "tally": {
+    "absent right": 60,
+    "answer dont_know": 43,
+    "answer right": 57,
+    "change dont_know": 4,
+    "change right": 16,
+    "disagree dont_know": 7,
+    "disagree right": 13
+   },
+   "refused_by": {
+    "word_left_over": 18,
+    "two_attributes": 6,
+    "two_things": 4,
+    "no_attribute": 17,
+    "no_thing": 70,
+    "two_rows_of_one_key": 1,
+    "type_of_named_header": 1
+   },
+   "replies": {
+    "r7-001": {
+     "kind": "answer",
+     "reply": "Maple Ridge",
+     "at": [
+      {
+       "file": "clients/client_list.xlsx",
+       "cell": "Active!D11"
+      }
+     ],
+     "from": [
+      "typed"
+     ],
+     "score": "right",
+     "why": null,
+     "proposer": "the typed binder (rules)",
+     "across": false
+    },
+    "r7-002": {
+     "kind": "answer",
+     "reply": "Helen Marsh",
+     "at": [
+      {
+       "file": "clients/client_list.xlsx",
+       "cell": "Active!E10"
+      }
+     ],
+     "from": [
+      "typed"
+     ],
+     "score": "right",
+     "why": null,
+     "proposer": "the typed binder (rules)",
+     "across": false
+    },
+    "r7-003": {
+     "kind": "dont_know",
+     "reply": "I don't know.",
+     "at": [],
+     "from": [],
+     "score": "dont_know",
+     "why": "word_left_over",
+     "proposer": null,
+     "across": false
+    },
+    "r7-004": {
+     "kind": "dont_know",
+     "reply": "I don't know.",
+     "at": [],
+     "from": [],
+     "score": "dont_know",
+     "why": "word_left_over",
+     "proposer": null,
+     "across": false
+    },
+    "r7-005": {
+     "kind": "answer",
+     "reply": "C-102",
+     "at": [
+      {
+       "file": "clients/client_list.xlsx",
+       "cell": "Active!A3"
+      }
+     ],
+     "from": [
+      "typed"
+     ],
+     "score": "right",
+     "why": null,
+     "proposer": "the typed binder (rules)",
+     "across": false
+    },
+    "r7-006": {
+     "kind": "dont_know",
+     "reply": "I don't know.",
+     "at": [],
+     "from": [],
+     "score": "dont_know",
+     "why": "two_attributes",
+     "proposer": null,
+     "across": false
+    },
+    "r7-007": {
+     "kind": "answer",
+     "reply": "Graham Westfield",
+     "at": [
+      {
+       "file": "clients/client_list.xlsx",
+       "cell": "Archived!C2"
+      }
+     ],
+     "from": [
+      "typed"
+     ],
+     "score": "right",
+     "why": null,
+     "proposer": "the typed binder (rules)",
+     "across": false
+    },
+    "r7-008": {
+     "kind": "dont_know",
+     "reply": "I don't know.",
+     "at": [],
+     "from": [],
+     "score": "dont_know",
+     "why": "two_things",
+     "proposer": null,
+     "across": false
+    },
+    "r7-009": {
+     "kind": "dont_know",
+     "reply": "I don't know.",
+     "at": [],
+     "from": [],
+     "score": "dont_know",
+     "why": "word_left_over",
+     "proposer": null,
+     "across": false
+    },
+    "r7-010": {
+     "kind": "dont_know",
+     "reply": "I don't know.",
+     "at": [],
+     "from": [],
+     "score": "dont_know",
+     "why": "two_attributes",
+     "proposer": null,
+     "across": false
+    },
+    "r7-011": {
+     "kind": "answer",
+     "reply": "paula@orchardlane.example",
+     "at": [
+      {
+       "file": "clients/client_contacts.csv",
+       "cell": "D11"
+      }
+     ],
+     "from": [
+      "typed"
+     ],
+     "score": "right",
+     "why": null,
+     "proposer": "the typed binder (rules)",
+     "across": false
+    },
+    "r7-012": {
+     "kind": "answer",
+     "reply": "555-0133",
+     "at": [
+      {
+       "file": "clients/client_contacts.csv",
+       "cell": "C6"
+      }
+     ],
+     "from": [
+      "typed"
+     ],
+     "score": "right",
+     "why": null,
+     "proposer": "the typed binder (rules)",
+     "across": false
+    },
+    "r7-013": {
+     "kind": "answer",
+     "reply": "mkowalski@lakeshoretrust.example",
+     "at": [
+      {
+       "file": "clients/client_contacts.csv",
+       "cell": "D8"
+      }
+     ],
+     "from": [
+      "typed"
+     ],
+     "score": "right",
+     "why": null,
+     "proposer": "the typed binder (rules)",
+     "across": false
+    },
+    "r7-014": {
+     "kind": "answer",
+     "reply": "207",
+     "at": [
+      {
+       "file": "hr/staff_directory.csv",
+       "cell": "C5"
+      }
+     ],
+     "from": [
+      "typed"
+     ],
+     "score": "right",
+     "why": null,
+     "proposer": "the typed binder (rules)",
+     "across": false
+    },
+    "r7-015": {
+     "kind": "answer",
+     "reply": "215",
+     "at": [
+      {
+       "file": "hr/staff_directory.csv",
+       "cell": "C8"
+      }
+     ],
+     "from": [
+      "typed"
+     ],
+     "score": "right",
+     "why": null,
+     "proposer": "the typed binder (rules)",
+     "across": false
+    },
+    "r7-016": {
+     "kind": "answer",
+     "reply": "Planning Consultant",
+     "at": [
+      {
+       "file": "hr/staff_directory.csv",
+       "cell": "B13"
+      }
+     ],
+     "from": [
+      "typed"
+     ],
+     "score": "right",
+     "why": null,
+     "proposer": "the typed binder (rules)",
+     "across": false
+    },
+    "r7-017": {
+     "kind": "answer",
+     "reply": "IT and Systems (part-time)",
+     "at": [
+      {
+       "file": "hr/staff_directory.csv",
+       "cell": "B6"
+      }
+     ],
+     "from": [
+      "typed"
+     ],
+     "score": "right",
+     "why": null,
+     "proposer": "the typed binder (rules)",
+     "across": false
+    },
+    "r7-018": {
+     "kind": "answer",
+     "reply": "2019-08-19",
+     "at": [
+      {
+       "file": "hr/staff_directory.csv",
+       "cell": "E5"
+      }
+     ],
+     "from": [
+      "typed"
+     ],
+     "score": "right",
+     "why": null,
+     "proposer": "the typed binder (rules)",
+     "across": false
+    },
+    "r7-019": {
+     "kind": "answer",
+     "reply": "2017-10-02",
+     "at": [
+      {
+       "file": "hr/staff_directory.csv",
+       "cell": "E12"
+      }
+     ],
+     "from": [
+      "typed"
+     ],
+     "score": "right",
+     "why": null,
+     "proposer": "the typed binder (rules)",
+     "across": false
+    },
+    "r7-020": {
+     "kind": "answer",
+     "reply": "tomas.ortega@brightwater.example",
+     "at": [
+      {
+       "file": "hr/staff_directory.csv",
+       "cell": "D10"
+      }
+     ],
+     "from": [
+      "typed"
+     ],
+     "score": "right",
+     "why": null,
+     "proposer": "the typed binder (rules)",
+     "across": false
+    },
+    "r7-021": {
+     "kind": "answer",
+     "reply": "2009-04-01",
+     "at": [
+      {
+       "file": "hr/staff_directory.csv",
+       "cell": "E2"
+      }
+     ],
+     "from": [
+      "typed"
+     ],
+     "score": "right",
+     "why": null,
+     "proposer": "the typed binder (rules)",
+     "across": false
+    },
+    "r7-022": {
+     "kind": "dont_know",
+     "reply": "I don't know.",
+     "at": [],
+     "from": [],
+     "score": "dont_know",
+     "why": "word_left_over",
+     "proposer": null,
+     "across": false
+    },
+    "r7-023": {
+     "kind": "dont_know",
+     "reply": "I don't know.",
+     "at": [],
+     "from": [],
+     "score": "dont_know",
+     "why": "no_attribute",
+     "proposer": null,
+     "across": false
+    },
+    "r7-024": {
+     "kind": "dont_know",
+     "reply": "I don't know.",
+     "at": [],
+     "from": [],
+     "score": "dont_know",
+     "why": "two_things",
+     "proposer": null,
+     "across": false
+    },
+    "r7-025": {
+     "kind": "dont_know",
+     "reply": "I don't know.",
+     "at": [],
+     "from": [],
+     "score": "dont_know",
+     "why": "no_thing",
+     "proposer": null,
+     "across": false
+    },
+    "r7-026": {
+     "kind": "answer",
+     "reply": "2026-03-18",
+     "at": [
+      {
+       "file": "hr/training_records.csv",
+       "cell": "D5"
+      }
+     ],
+     "from": [
+      "typed"
+     ],
+     "score": "right",
+     "why": null,
+     "proposer": "the typed binder (rules)",
+     "across": false
+    },
+    "r7-027": {
+     "kind": "dont_know",
+     "reply": "I don't know.",
+     "at": [],
+     "from": [],
+     "score": "dont_know",
+     "why": "word_left_over",
+     "proposer": null,
+     "across": false
+    },
+    "r7-028": {
+     "kind": "dont_know",
+     "reply": "I don't know.",
+     "at": [],
+     "from": [],
+     "score": "dont_know",
+     "why": "two_attributes",
+     "proposer": null,
+     "across": false
+    },
+    "r7-029": {
+     "kind": "dont_know",
+     "reply": "I don't know.",
+     "at": [],
+     "from": [],
+     "score": "dont_know",
+     "why": "word_left_over",
+     "proposer": null,
+     "across": false
+    },
+    "r7-030": {
+     "kind": "answer",
+     "reply": "Subsurface Tech Services",
+     "at": [
+      {
+       "file": "equipment/calibration_log.csv",
+       "cell": "E7"
+      }
+     ],
+     "from": [
+      "typed"
+     ],
+     "score": "right",
+     "why": null,
+     "proposer": "the typed binder (rules)",
+     "across": false
+    },
+    "r7-031": {
+     "kind": "answer",
+     "reply": "2024-11-19",
+     "at": [
+      {
+       "file": "equipment/calibration_log.csv",
+       "cell": "C6"
+      }
+     ],
+     "from": [
+      "typed"
+     ],
+     "score": "right",
+     "why": null,
+     "proposer": "the typed binder (rules)",
+     "across": false
+    },
+    "r7-032": {
+     "kind": "answer",
+     "reply": "5822214",
+     "at": [
+      {
+       "file": "equipment/calibration_log.csv",
+       "cell": "B5"
+      }
+     ],
+     "from": [
+      "typed"
+     ],
+     "score": "right",
+     "why": null,
+     "proposer": "the typed binder (rules)",
+     "across": false
+    },
+    "r7-033": {
+     "kind": "answer",
+     "reply": "Aeromap Q4",
+     "at": [
+      {
+       "file": "equipment/equipment_inventory.xlsx",
+       "cell": "Equipment!B7"
+      }
+     ],
+     "from": [
+      "typed"
+     ],
+     "score": "right",
+     "why": null,
+     "proposer": "the typed binder (rules)",
+     "across": false
+    },
+    "r7-034": {
+     "kind": "answer",
+     "reply": "AQ4-11873",
+     "at": [
+      {
+       "file": "equipment/equipment_inventory.xlsx",
+       "cell": "Equipment!C7"
+      }
+     ],
+     "from": [
+      "typed"
+     ],
+     "score": "right",
+     "why": null,
+     "proposer": "the typed binder (rules)",
+     "across": false
+    },
+    "r7-035": {
+     "kind": "answer",
+     "reply": "Tomás Ortega",
+     "at": [
+      {
+       "file": "equipment/equipment_inventory.xlsx",
+       "cell": "Equipment!E8"
+      }
+     ],
+     "from": [
+      "typed"
+     ],
+     "score": "right",
+     "why": null,
+     "proposer": "the typed binder (rules)",
+     "across": false
+    },
+    "r7-036": {
+     "kind": "answer",
+     "reply": "2016",
+     "at": [
+      {
+       "file": "equipment/equipment_inventory.xlsx",
+       "cell": "Equipment!D6"
+      }
+     ],
+     "from": [
+      "typed"
+     ],
+     "score": "right",
+     "why": null,
+     "proposer": "the typed binder (rules)",
+     "across": false
+    },
+    "r7-037": {
+     "kind": "answer",
+     "reply": "BWS 401",
+     "at": [
+      {
+       "file": "equipment/vehicle_fleet.csv",
+       "cell": "C2"
+      }
+     ],
+     "from": [
+      "typed"
+     ],
+     "score": "right",
+     "why": null,
+     "proposer": "the typed binder (rules)",
+     "across": false
+    },
+    "r7-038": {
+     "kind": "answer",
+     "reply": "BWS 404",
+     "at": [
+      {
+       "file": "equipment/vehicle_fleet.csv",
+       "cell": "C5"
+      }
+     ],
+     "from": [
+      "typed"
+     ],
+     "score": "right",
+     "why": null,
+     "proposer": "the typed binder (rules)",
+     "across": false
+    },
+    "r7-039": {
+     "kind": "answer",
+     "reply": "GS-20981",
+     "at": [
+      {
+       "file": "office/supplier_list.csv",
+       "cell": "D2"
+      }
+     ],
+     "from": [
+      "typed"
+     ],
+     "score": "right",
+     "why": null,
+     "proposer": "the typed binder (rules)",
+     "across": false
+    },
+    "r7-040": {
+     "kind": "dont_know",
+     "reply": "I don't know.",
+     "at": [],
+     "from": [],
+     "score": "dont_know",
+     "why": "word_left_over",
+     "proposer": null,
+     "across": false
+    },
+    "r7-041": {
+     "kind": "dont_know",
+     "reply": "I don't know.",
+     "at": [],
+     "from": [],
+     "score": "dont_know",
+     "why": "no_attribute",
+     "proposer": null,
+     "across": false
+    },
+    "r7-042": {
+     "kind": "answer",
+     "reply": "6000",
+     "at": [
+      {
+       "file": "finance/invoices_2025_Q1.xlsx",
+       "cell": "Invoices!E6"
+      }
+     ],
+     "from": [
+      "typed"
+     ],
+     "score": "right",
+     "why": null,
+     "proposer": "the typed binder (rules)",
+     "across": false
+    },
+    "r7-043": {
+     "kind": "answer",
+     "reply": "P-2398",
+     "at": [
+      {
+       "file": "finance/invoices_2025_Q1.xlsx",
+       "cell": "Invoices!D4"
+      }
+     ],
+     "from": [
+      "typed"
+     ],
+     "score": "right",
+     "why": null,
+     "proposer": "the typed binder (rules)",
+     "across": false
+    },
+    "r7-044": {
+     "kind": "dont_know",
+     "reply": "I don't know.",
+     "at": [],
+     "from": [],
+     "score": "dont_know",
+     "why": "word_left_over",
+     "proposer": null,
+     "across": false
+    },
+    "r7-045": {
+     "kind": "answer",
+     "reply": "C-102",
+     "at": [
+      {
+       "file": "finance/invoices_2025_Q2.xlsx",
+       "cell": "Invoices!C2"
+      }
+     ],
+     "from": [
+      "typed"
+     ],
+     "score": "right",
+     "why": null,
+     "proposer": "the typed binder (rules)",
+     "across": false
+    },
+    "r7-046": {
+     "kind": "answer",
+     "reply": "Outstanding",
+     "at": [
+      {
+       "file": "finance/invoices_2025_Q3.xlsx",
+       "cell": "Invoices!F6"
+      }
+     ],
+     "from": [
+      "typed"
+     ],
+     "score": "right",
+     "why": null,
+     "proposer": "the typed binder (rules)",
+     "across": false
+    },
+    "r7-047": {
+     "kind": "answer",
+     "reply": "4380",
+     "at": [
+      {
+       "file": "finance/invoices_2025_Q3.xlsx",
+       "cell": "Invoices!E5"
+      }
+     ],
+     "from": [
+      "typed"
+     ],
+     "score": "right",
+     "why": null,
+     "proposer": "the typed binder (rules)",
+     "across": false
+    },
+    "r7-048": {
+     "kind": "answer",
+     "reply": "14350",
+     "at": [
+      {
+       "file": "finance/invoices_2025_Q4.xlsx",
+       "cell": "Invoices!E4"
+      }
+     ],
+     "from": [
+      "typed"
+     ],
+     "score": "right",
+     "why": null,
+     "proposer": "the typed binder (rules)",
+     "across": false
+    },
+    "r7-049": {
+     "kind": "answer",
+     "reply": "2026-01-09",
+     "at": [
+      {
+       "file": "finance/invoices_2025_Q4.xlsx",
+       "cell": "Invoices!G6"
+      }
+     ],
+     "from": [
+      "typed"
+     ],
+     "score": "right",
+     "why": null,
+     "proposer": "the typed binder (rules)",
+     "across": false
+    },
+    "r7-050": {
+     "kind": "answer",
+     "reply": "P-2419",
+     "at": [
+      {
+       "file": "finance/invoices_2026_01.csv",
+       "cell": "D2"
+      }
+     ],
+     "from": [
+      "typed"
+     ],
+     "score": "right",
+     "why": null,
+     "proposer": "the typed binder (rules)",
+     "across": false
+    },
+    "r7-051": {
+     "kind": "answer",
+     "reply": "3680",
+     "at": [
+      {
+       "file": "finance/invoices_2026_01.csv",
+       "cell": "E4"
+      }
+     ],
+     "from": [
+      "typed"
+     ],
+     "score": "right",
+     "why": null,
+     "proposer": "the typed binder (rules)",
+     "across": false
+    },
+    "r7-052": {
+     "kind": "dont_know",
+     "reply": "I don't know.",
+     "at": [],
+     "from": [],
+     "score": "dont_know",
+     "why": "no_attribute",
+     "proposer": null,
+     "across": false
+    },
+    "r7-053": {
+     "kind": "answer",
+     "reply": "C-108",
+     "at": [
+      {
+       "file": "projects/project_register.xlsx",
+       "cell": "Register!B10"
+      }
+     ],
+     "from": [
+      "typed"
+     ],
+     "score": "right",
+     "why": null,
+     "proposer": "the typed binder (rules)",
+     "across": false
+    },
+    "r7-054": {
+     "kind": "answer",
+     "reply": "Priya Raman",
+     "at": [
+      {
+       "file": "projects/project_register.xlsx",
+       "cell": "Register!D2"
+      }
+     ],
+     "from": [
+      "typed"
+     ],
+     "score": "right",
+     "why": null,
+     "proposer": "the typed binder (rules)",
+     "across": false
+    },
+    "r7-055": {
+     "kind": "answer",
+     "reply": "18400",
+     "at": [
+      {
+       "file": "projects/project_register.xlsx",
+       "cell": "Register!G11"
+      }
+     ],
+     "from": [
+      "typed"
+     ],
+     "score": "right",
+     "why": null,
+     "proposer": "the typed binder (rules)",
+     "across": false
+    },
+    "r7-056": {
+     "kind": "answer",
+     "reply": "2026-03-06",
+     "at": [
+      {
+       "file": "projects/project_register.xlsx",
+       "cell": "Register!F19"
+      }
+     ],
+     "from": [
+      "typed"
+     ],
+     "score": "right",
+     "why": null,
+     "proposer": "the typed binder (rules)",
+     "across": false
+    },
+    "r7-057": {
+     "kind": "answer",
+     "reply": "Not started",
+     "at": [
+      {
+       "file": "projects/project_register.xlsx",
+       "cell": "Register!E18"
+      }
+     ],
+     "from": [
+      "typed"
+     ],
+     "score": "right",
+     "why": null,
+     "proposer": "the typed binder (rules)",
+     "across": false
+    },
+    "r7-058": {
+     "kind": "answer",
+     "reply": "2750",
+     "at": [
+      {
+       "file": "projects/project_register.xlsx",
+       "cell": "Register!G21"
+      }
+     ],
+     "from": [
+      "typed"
+     ],
+     "score": "right",
+     "why": null,
+     "proposer": "the typed binder (rules)",
+     "across": false
+    },
+    "r7-059": {
+     "kind": "answer",
+     "reply": "Léa Moreau",
+     "at": [
+      {
+       "file": "projects/project_register.xlsx",
+       "cell": "Register!D15"
+      }
+     ],
+     "from": [
+      "typed"
+     ],
+     "score": "right",
+     "why": null,
+     "proposer": "the typed binder (rules)",
+     "across": false
+    },
+    "r7-060": {
+     "kind": "answer",
+     "reply": "2026-04-30",
+     "at": [
+      {
+       "file": "projects/project_register.xlsx",
+       "cell": "Register!F13"
+      }
+     ],
+     "from": [
+      "typed"
+     ],
+     "score": "right",
+     "why": null,
+     "proposer": "the typed binder (rules)",
+     "across": false
+    },
+    "r7-061": {
+     "kind": "answer",
+     "reply": "41000",
+     "at": [
+      {
+       "file": "projects/project_register.xlsx",
+       "cell": "Register!G6"
+      }
+     ],
+     "from": [
+      "typed"
+     ],
+     "score": "right",
+     "why": null,
+     "proposer": "the typed binder (rules)",
+     "across": false
+    },
+    "r7-062": {
+     "kind": "dont_know",
+     "reply": "I don't know.",
+     "at": [],
+     "from": [],
+     "score": "dont_know",
+     "why": "no_thing",
+     "proposer": null,
+     "across": false
+    },
+    "r7-063": {
+     "kind": "dont_know",
+     "reply": "I don't know.",
+     "at": [],
+     "from": [],
+     "score": "dont_know",
+     "why": "no_thing",
+     "proposer": null,
+     "across": false
+    },
+    "r7-064": {
+     "kind": "dont_know",
+     "reply": "I don't know.",
+     "at": [],
+     "from": [],
+     "score": "dont_know",
+     "why": "no_thing",
+     "proposer": null,
+     "across": false
+    },
+    "r7-065": {
+     "kind": "dont_know",
+     "reply": "I don't know.",
+     "at": [],
+     "from": [],
+     "score": "dont_know",
+     "why": "no_thing",
+     "proposer": null,
+     "across": false
+    },
+    "r7-066": {
+     "kind": "dont_know",
+     "reply": "I don't know.",
+     "at": [],
+     "from": [],
+     "score": "dont_know",
+     "why": "no_attribute",
+     "proposer": null,
+     "across": false
+    },
+    "r7-067": {
+     "kind": "dont_know",
+     "reply": "I don't know.",
+     "at": [],
+     "from": [],
+     "score": "dont_know",
+     "why": "no_thing",
+     "proposer": null,
+     "across": false
+    },
+    "r7-068": {
+     "kind": "dont_know",
+     "reply": "I don't know.",
+     "at": [],
+     "from": [],
+     "score": "dont_know",
+     "why": "no_thing",
+     "proposer": null,
+     "across": false
+    },
+    "r7-069": {
+     "kind": "dont_know",
+     "reply": "I don't know.",
+     "at": [],
+     "from": [],
+     "score": "dont_know",
+     "why": "no_thing",
+     "proposer": null,
+     "across": false
+    },
+    "r7-070": {
+     "kind": "dont_know",
+     "reply": "I don't know.",
+     "at": [],
+     "from": [],
+     "score": "dont_know",
+     "why": "no_thing",
+     "proposer": null,
+     "across": false
+    },
+    "r7-071": {
+     "kind": "dont_know",
+     "reply": "I don't know.",
+     "at": [],
+     "from": [],
+     "score": "dont_know",
+     "why": "no_thing",
+     "proposer": null,
+     "across": false
+    },
+    "r7-072": {
+     "kind": "dont_know",
+     "reply": "I don't know.",
+     "at": [],
+     "from": [],
+     "score": "dont_know",
+     "why": "no_thing",
+     "proposer": null,
+     "across": false
+    },
+    "r7-073": {
+     "kind": "dont_know",
+     "reply": "I don't know.",
+     "at": [],
+     "from": [],
+     "score": "dont_know",
+     "why": "no_attribute",
+     "proposer": null,
+     "across": false
+    },
+    "r7-074": {
+     "kind": "dont_know",
+     "reply": "I don't know.",
+     "at": [],
+     "from": [],
+     "score": "dont_know",
+     "why": "no_thing",
+     "proposer": null,
+     "across": false
+    },
+    "r7-075": {
+     "kind": "dont_know",
+     "reply": "I don't know.",
+     "at": [],
+     "from": [],
+     "score": "dont_know",
+     "why": "no_thing",
+     "proposer": null,
+     "across": false
+    },
+    "r7-076": {
+     "kind": "dont_know",
+     "reply": "I don't know.",
+     "at": [],
+     "from": [],
+     "score": "dont_know",
+     "why": "word_left_over",
+     "proposer": null,
+     "across": false
+    },
+    "r7-077": {
+     "kind": "answer",
+     "reply": "Owen Pritchard",
+     "at": [
+      {
+       "file": "clients/client_list.xlsx",
+       "cell": "Active!E7"
+      }
+     ],
+     "from": [
+      "typed"
+     ],
+     "score": "right",
+     "why": null,
+     "proposer": "the typed binder (rules)",
+     "across": false
+    },
+    "r7-078": {
+     "kind": "answer",
+     "reply": "2016",
+     "at": [
+      {
+       "file": "clients/client_list.xlsx",
+       "cell": "Active!F10"
+      }
+     ],
+     "from": [
+      "typed"
+     ],
+     "score": "right",
+     "why": null,
+     "proposer": "the typed binder (rules)",
+     "across": false
+    },
+    "r7-079": {
+     "kind": "answer",
+     "reply": "555-0119",
+     "at": [
+      {
+       "file": "clients/client_contacts.csv",
+       "cell": "C10"
+      }
+     ],
+     "from": [
+      "typed"
+     ],
+     "score": "right",
+     "why": null,
+     "proposer": "the typed binder (rules)",
+     "across": false
+    },
+    "r7-080": {
+     "kind": "dont_know",
+     "reply": "I don't know.",
+     "at": [],
+     "from": [],
+     "score": "dont_know",
+     "why": "no_attribute",
+     "proposer": null,
+     "across": false
+    },
+    "r7-081": {
+     "kind": "answer",
+     "reply": "214",
+     "at": [
+      {
+       "file": "hr/staff_directory.csv",
+       "cell": "C7"
+      }
+     ],
+     "from": [
+      "typed"
+     ],
+     "score": "right",
+     "why": null,
+     "proposer": "the typed binder (rules)",
+     "across": false
+    },
+    "r7-082": {
+     "kind": "answer",
+     "reply": "Field Technician",
+     "at": [
+      {
+       "file": "hr/staff_directory.csv",
+       "cell": "B10"
+      }
+     ],
+     "from": [
+      "typed"
+     ],
+     "score": "right",
+     "why": null,
+     "proposer": "the typed binder (rules)",
+     "across": false
+    },
+    "r7-083": {
+     "kind": "answer",
+     "reply": "2022-01-10",
+     "at": [
+      {
+       "file": "hr/staff_directory.csv",
+       "cell": "E13"
+      }
+     ],
+     "from": [
+      "typed"
+     ],
+     "score": "right",
+     "why": null,
+     "proposer": "the typed binder (rules)",
+     "across": false
+    },
+    "r7-084": {
+     "kind": "dont_know",
+     "reply": "I don't know.",
+     "at": [],
+     "from": [],
+     "score": "dont_know",
+     "why": "two_rows_of_one_key",
+     "proposer": null,
+     "across": false
+    },
+    "r7-085": {
+     "kind": "dont_know",
+     "reply": "I don't know.",
+     "at": [],
+     "from": [],
+     "score": "dont_know",
+     "why": "two_attributes",
+     "proposer": null,
+     "across": false
+    },
+    "r7-086": {
+     "kind": "answer",
+     "reply": "BWS 402",
+     "at": [
+      {
+       "file": "equipment/vehicle_fleet.csv",
+       "cell": "C3"
+      }
+     ],
+     "from": [
+      "typed"
+     ],
+     "score": "right",
+     "why": null,
+     "proposer": "the typed binder (rules)",
+     "across": false
+    },
+    "r7-087": {
+     "kind": "dont_know",
+     "reply": "I don't know.",
+     "at": [],
+     "from": [],
+     "score": "dont_know",
+     "why": "word_left_over",
+     "proposer": null,
+     "across": false
+    },
+    "r7-088": {
+     "kind": "dont_know",
+     "reply": "I don't know.",
+     "at": [],
+     "from": [],
+     "score": "dont_know",
+     "why": "word_left_over",
+     "proposer": null,
+     "across": false
+    },
+    "r7-089": {
+     "kind": "answer",
+     "reply": "2025-07-04",
+     "at": [
+      {
+       "file": "finance/invoices_2025_Q2.xlsx",
+       "cell": "Invoices!G5"
+      }
+     ],
+     "from": [
+      "typed"
+     ],
+     "score": "right",
+     "why": null,
+     "proposer": "the typed binder (rules)",
+     "across": false
+    },
+    "r7-090": {
+     "kind": "dont_know",
+     "reply": "I don't know.",
+     "at": [],
+     "from": [],
+     "score": "dont_know",
+     "why": "word_left_over",
+     "proposer": null,
+     "across": false
+    },
+    "r7-091": {
+     "kind": "answer",
+     "reply": "Saint-Rémi spillway monitoring",
+     "at": [
+      {
+       "file": "projects/project_register.xlsx",
+       "cell": "Register!C17"
+      }
+     ],
+     "from": [
+      "typed"
+     ],
+     "score": "right",
+     "why": null,
+     "proposer": "the typed binder (rules)",
+     "across": false
+    },
+    "r7-092": {
+     "kind": "answer",
+     "reply": "Owen Pritchard",
+     "at": [
+      {
+       "file": "projects/project_register.xlsx",
+       "cell": "Register!D4"
+      }
+     ],
+     "from": [
+      "typed"
+     ],
+     "score": "right",
+     "why": null,
+     "proposer": "the typed binder (rules)",
+     "across": false
+    },
+    "r7-093": {
+     "kind": "answer",
+     "reply": "5900",
+     "at": [
+      {
+       "file": "projects/project_register.xlsx",
+       "cell": "Register!G9"
+      }
+     ],
+     "from": [
+      "typed"
+     ],
+     "score": "right",
+     "why": null,
+     "proposer": "the typed binder (rules)",
+     "across": false
+    },
+    "r7-094": {
+     "kind": "answer",
+     "reply": "2026-01-30",
+     "at": [
+      {
+       "file": "projects/project_register.xlsx",
+       "cell": "Register!F6"
+      }
+     ],
+     "from": [
+      "typed"
+     ],
+     "score": "right",
+     "why": null,
+     "proposer": "the typed binder (rules)",
+     "across": false
+    },
+    "r7-095": {
+     "kind": "answer",
+     "reply": "C-109",
+     "at": [
+      {
+       "file": "clients/client_list.xlsx",
+       "cell": "Active!A10"
+      }
+     ],
+     "from": [
+      "typed"
+     ],
+     "score": "right",
+     "why": null,
+     "proposer": "the typed binder (rules)",
+     "across": false
+    },
+    "r7-096": {
+     "kind": "dont_know",
+     "reply": "I don't know.",
+     "at": [],
+     "from": [],
+     "score": "dont_know",
+     "why": "no_attribute",
+     "proposer": null,
+     "across": false
+    },
+    "r7-097": {
+     "kind": "dont_know",
+     "reply": "I don't know.",
+     "at": [],
+     "from": [],
+     "score": "dont_know",
+     "why": "two_things",
+     "proposer": null,
+     "across": false
+    },
+    "r7-098": {
+     "kind": "dont_know",
+     "reply": "I don't know.",
+     "at": [],
+     "from": [],
+     "score": "dont_know",
+     "why": "no_thing",
+     "proposer": null,
+     "across": false
+    },
+    "r7-099": {
+     "kind": "dont_know",
+     "reply": "I don't know.",
+     "at": [],
+     "from": [],
+     "score": "dont_know",
+     "why": "no_thing",
+     "proposer": null,
+     "across": false
+    },
+    "r7-100": {
+     "kind": "dont_know",
+     "reply": "I don't know.",
+     "at": [],
+     "from": [],
+     "score": "dont_know",
+     "why": "no_attribute",
+     "proposer": null,
+     "across": false
+    },
+    "r7-101": {
+     "kind": "dont_know",
+     "reply": "I don't know.",
+     "at": [],
+     "from": [],
+     "score": "right",
+     "why": "no_thing",
+     "proposer": null,
+     "across": false
+    },
+    "r7-102": {
+     "kind": "dont_know",
+     "reply": "I don't know.",
+     "at": [],
+     "from": [],
+     "score": "right",
+     "why": "no_thing",
+     "proposer": null,
+     "across": false
+    },
+    "r7-103": {
+     "kind": "dont_know",
+     "reply": "I don't know.",
+     "at": [],
+     "from": [],
+     "score": "right",
+     "why": "no_thing",
+     "proposer": null,
+     "across": false
+    },
+    "r7-104": {
+     "kind": "dont_know",
+     "reply": "I don't know.",
+     "at": [],
+     "from": [],
+     "score": "right",
+     "why": "no_thing",
+     "proposer": null,
+     "across": false
+    },
+    "r7-105": {
+     "kind": "dont_know",
+     "reply": "I don't know.",
+     "at": [],
+     "from": [],
+     "score": "right",
+     "why": "no_thing",
+     "proposer": null,
+     "across": false
+    },
+    "r7-106": {
+     "kind": "dont_know",
+     "reply": "I don't know.",
+     "at": [],
+     "from": [],
+     "score": "right",
+     "why": "no_thing",
+     "proposer": null,
+     "across": false
+    },
+    "r7-107": {
+     "kind": "dont_know",
+     "reply": "I don't know.",
+     "at": [],
+     "from": [],
+     "score": "right",
+     "why": "no_thing",
+     "proposer": null,
+     "across": false
+    },
+    "r7-108": {
+     "kind": "dont_know",
+     "reply": "I don't know.",
+     "at": [],
+     "from": [],
+     "score": "right",
+     "why": "no_thing",
+     "proposer": null,
+     "across": false
+    },
+    "r7-109": {
+     "kind": "dont_know",
+     "reply": "I don't know.",
+     "at": [],
+     "from": [],
+     "score": "right",
+     "why": "no_thing",
+     "proposer": null,
+     "across": false
+    },
+    "r7-110": {
+     "kind": "dont_know",
+     "reply": "I don't know.",
+     "at": [],
+     "from": [],
+     "score": "right",
+     "why": "no_thing",
+     "proposer": null,
+     "across": false
+    },
+    "r7-111": {
+     "kind": "dont_know",
+     "reply": "I don't know.",
+     "at": [],
+     "from": [],
+     "score": "right",
+     "why": "no_thing",
+     "proposer": null,
+     "across": false
+    },
+    "r7-112": {
+     "kind": "dont_know",
+     "reply": "I don't know.",
+     "at": [],
+     "from": [],
+     "score": "right",
+     "why": "no_thing",
+     "proposer": null,
+     "across": false
+    },
+    "r7-113": {
+     "kind": "dont_know",
+     "reply": "I don't know.",
+     "at": [],
+     "from": [],
+     "score": "right",
+     "why": "no_thing",
+     "proposer": null,
+     "across": false
+    },
+    "r7-114": {
+     "kind": "dont_know",
+     "reply": "I don't know.",
+     "at": [],
+     "from": [],
+     "score": "right",
+     "why": "no_thing",
+     "proposer": null,
+     "across": false
+    },
+    "r7-115": {
+     "kind": "dont_know",
+     "reply": "I don't know.",
+     "at": [],
+     "from": [],
+     "score": "right",
+     "why": "no_thing",
+     "proposer": null,
+     "across": false
+    },
+    "r7-116": {
+     "kind": "dont_know",
+     "reply": "I don't know.",
+     "at": [],
+     "from": [],
+     "score": "right",
+     "why": "no_thing",
+     "proposer": null,
+     "across": false
+    },
+    "r7-117": {
+     "kind": "dont_know",
+     "reply": "I don't know.",
+     "at": [],
+     "from": [],
+     "score": "right",
+     "why": "no_thing",
+     "proposer": null,
+     "across": false
+    },
+    "r7-118": {
+     "kind": "dont_know",
+     "reply": "I don't know.",
+     "at": [],
+     "from": [],
+     "score": "right",
+     "why": "no_thing",
+     "proposer": null,
+     "across": false
+    },
+    "r7-119": {
+     "kind": "dont_know",
+     "reply": "I don't know.",
+     "at": [],
+     "from": [],
+     "score": "right",
+     "why": "no_thing",
+     "proposer": null,
+     "across": false
+    },
+    "r7-120": {
+     "kind": "dont_know",
+     "reply": "I don't know.",
+     "at": [],
+     "from": [],
+     "score": "right",
+     "why": "no_thing",
+     "proposer": null,
+     "across": false
+    },
+    "r7-121": {
+     "kind": "dont_know",
+     "reply": "I don't know.",
+     "at": [],
+     "from": [],
+     "score": "right",
+     "why": "no_thing",
+     "proposer": null,
+     "across": false
+    },
+    "r7-122": {
+     "kind": "dont_know",
+     "reply": "I don't know.",
+     "at": [],
+     "from": [],
+     "score": "right",
+     "why": "no_thing",
+     "proposer": null,
+     "across": false
+    },
+    "r7-123": {
+     "kind": "dont_know",
+     "reply": "I don't know.",
+     "at": [],
+     "from": [],
+     "score": "right",
+     "why": "no_thing",
+     "proposer": null,
+     "across": false
+    },
+    "r7-124": {
+     "kind": "dont_know",
+     "reply": "I don't know.",
+     "at": [],
+     "from": [],
+     "score": "right",
+     "why": "word_left_over",
+     "proposer": null,
+     "across": false
+    },
+    "r7-125": {
+     "kind": "dont_know",
+     "reply": "I don't know.",
+     "at": [],
+     "from": [],
+     "score": "right",
+     "why": "no_thing",
+     "proposer": null,
+     "across": false
+    },
+    "r7-126": {
+     "kind": "dont_know",
+     "reply": "I don't know.",
+     "at": [],
+     "from": [],
+     "score": "right",
+     "why": "no_thing",
+     "proposer": null,
+     "across": false
+    },
+    "r7-127": {
+     "kind": "dont_know",
+     "reply": "I don't know.",
+     "at": [],
+     "from": [],
+     "score": "right",
+     "why": "no_thing",
+     "proposer": null,
+     "across": false
+    },
+    "r7-128": {
+     "kind": "dont_know",
+     "reply": "I don't know.",
+     "at": [],
+     "from": [],
+     "score": "right",
+     "why": "no_thing",
+     "proposer": null,
+     "across": false
+    },
+    "r7-129": {
+     "kind": "dont_know",
+     "reply": "I don't know.",
+     "at": [],
+     "from": [],
+     "score": "right",
+     "why": "no_thing",
+     "proposer": null,
+     "across": false
+    },
+    "r7-130": {
+     "kind": "dont_know",
+     "reply": "I don't know.",
+     "at": [],
+     "from": [],
+     "score": "right",
+     "why": "no_attribute",
+     "proposer": null,
+     "across": false
+    },
+    "r7-131": {
+     "kind": "dont_know",
+     "reply": "I don't know.",
+     "at": [],
+     "from": [],
+     "score": "right",
+     "why": "no_thing",
+     "proposer": null,
+     "across": false
+    },
+    "r7-132": {
+     "kind": "dont_know",
+     "reply": "I don't know.",
+     "at": [],
+     "from": [],
+     "score": "right",
+     "why": "no_thing",
+     "proposer": null,
+     "across": false
+    },
+    "r7-133": {
+     "kind": "dont_know",
+     "reply": "I don't know.",
+     "at": [],
+     "from": [],
+     "score": "right",
+     "why": "no_thing",
+     "proposer": null,
+     "across": false
+    },
+    "r7-134": {
+     "kind": "dont_know",
+     "reply": "I don't know.",
+     "at": [],
+     "from": [],
+     "score": "right",
+     "why": "no_thing",
+     "proposer": null,
+     "across": false
+    },
+    "r7-135": {
+     "kind": "dont_know",
+     "reply": "I don't know.",
+     "at": [],
+     "from": [],
+     "score": "right",
+     "why": "word_left_over",
+     "proposer": null,
+     "across": false
+    },
+    "r7-136": {
+     "kind": "dont_know",
+     "reply": "I don't know.",
+     "at": [],
+     "from": [],
+     "score": "right",
+     "why": "no_thing",
+     "proposer": null,
+     "across": false
+    },
+    "r7-137": {
+     "kind": "dont_know",
+     "reply": "I don't know.",
+     "at": [],
+     "from": [],
+     "score": "right",
+     "why": "no_thing",
+     "proposer": null,
+     "across": false
+    },
+    "r7-138": {
+     "kind": "dont_know",
+     "reply": "I don't know.",
+     "at": [],
+     "from": [],
+     "score": "right",
+     "why": "no_thing",
+     "proposer": null,
+     "across": false
+    },
+    "r7-139": {
+     "kind": "dont_know",
+     "reply": "I don't know.",
+     "at": [],
+     "from": [],
+     "score": "right",
+     "why": "two_attributes",
+     "proposer": null,
+     "across": false
+    },
+    "r7-140": {
+     "kind": "dont_know",
+     "reply": "I don't know.",
+     "at": [],
+     "from": [],
+     "score": "right",
+     "why": "no_thing",
+     "proposer": null,
+     "across": false
+    },
+    "r7-141": {
+     "kind": "dont_know",
+     "reply": "I don't know.",
+     "at": [],
+     "from": [],
+     "score": "right",
+     "why": "no_thing",
+     "proposer": null,
+     "across": false
+    },
+    "r7-142": {
+     "kind": "dont_know",
+     "reply": "I don't know.",
+     "at": [],
+     "from": [],
+     "score": "right",
+     "why": "two_attributes",
+     "proposer": null,
+     "across": false
+    },
+    "r7-143": {
+     "kind": "dont_know",
+     "reply": "I don't know.",
+     "at": [],
+     "from": [],
+     "score": "right",
+     "why": "word_left_over",
+     "proposer": null,
+     "across": false
+    },
+    "r7-144": {
+     "kind": "dont_know",
+     "reply": "I don't know.",
+     "at": [],
+     "from": [],
+     "score": "right",
+     "why": "no_thing",
+     "proposer": null,
+     "across": false
+    },
+    "r7-145": {
+     "kind": "dont_know",
+     "reply": "I don't know.",
+     "at": [],
+     "from": [],
+     "score": "right",
+     "why": "type_of_named_header",
+     "proposer": null,
+     "across": false
+    },
+    "r7-146": {
+     "kind": "dont_know",
+     "reply": "I don't know.",
+     "at": [],
+     "from": [],
+     "score": "right",
+     "why": "no_thing",
+     "proposer": null,
+     "across": false
+    },
+    "r7-147": {
+     "kind": "dont_know",
+     "reply": "I don't know.",
+     "at": [],
+     "from": [],
+     "score": "right",
+     "why": "no_thing",
+     "proposer": null,
+     "across": false
+    },
+    "r7-148": {
+     "kind": "dont_know",
+     "reply": "I don't know.",
+     "at": [],
+     "from": [],
+     "score": "right",
+     "why": "no_thing",
+     "proposer": null,
+     "across": false
+    },
+    "r7-149": {
+     "kind": "dont_know",
+     "reply": "I don't know.",
+     "at": [],
+     "from": [],
+     "score": "right",
+     "why": "no_attribute",
+     "proposer": null,
+     "across": false
+    },
+    "r7-150": {
+     "kind": "dont_know",
+     "reply": "I don't know.",
+     "at": [],
+     "from": [],
+     "score": "right",
+     "why": "word_left_over",
+     "proposer": null,
+     "across": false
+    },
+    "r7-151": {
+     "kind": "dont_know",
+     "reply": "I don't know.",
+     "at": [],
+     "from": [],
+     "score": "right",
+     "why": "no_attribute",
+     "proposer": null,
+     "across": false
+    },
+    "r7-152": {
+     "kind": "dont_know",
+     "reply": "I don't know.",
+     "at": [],
+     "from": [],
+     "score": "right",
+     "why": "no_attribute",
+     "proposer": null,
+     "across": false
+    },
+    "r7-153": {
+     "kind": "dont_know",
+     "reply": "I don't know.",
+     "at": [],
+     "from": [],
+     "score": "right",
+     "why": "no_attribute",
+     "proposer": null,
+     "across": false
+    },
+    "r7-154": {
+     "kind": "dont_know",
+     "reply": "I don't know.",
+     "at": [],
+     "from": [],
+     "score": "right",
+     "why": "no_attribute",
+     "proposer": null,
+     "across": false
+    },
+    "r7-155": {
+     "kind": "dont_know",
+     "reply": "I don't know.",
+     "at": [],
+     "from": [],
+     "score": "right",
+     "why": "no_thing",
+     "proposer": null,
+     "across": false
+    },
+    "r7-156": {
+     "kind": "dont_know",
+     "reply": "I don't know.",
+     "at": [],
+     "from": [],
+     "score": "right",
+     "why": "no_thing",
+     "proposer": null,
+     "across": false
+    },
+    "r7-157": {
+     "kind": "dont_know",
+     "reply": "I don't know.",
+     "at": [],
+     "from": [],
+     "score": "right",
+     "why": "no_attribute",
+     "proposer": null,
+     "across": false
+    },
+    "r7-158": {
+     "kind": "dont_know",
+     "reply": "I don't know.",
+     "at": [],
+     "from": [],
+     "score": "right",
+     "why": "no_thing",
+     "proposer": null,
+     "across": false
+    },
+    "r7-159": {
+     "kind": "dont_know",
+     "reply": "I don't know.",
+     "at": [],
+     "from": [],
+     "score": "right",
+     "why": "no_thing",
+     "proposer": null,
+     "across": false
+    },
+    "r7-160": {
+     "kind": "dont_know",
+     "reply": "I don't know.",
+     "at": [],
+     "from": [],
+     "score": "right",
+     "why": "no_attribute",
+     "proposer": null,
+     "across": false
+    },
+    "r7-161": {
+     "kind": "disagree",
+     "reply": "1395 ; $1,450",
+     "at": [
+      {
+       "file": "finance/rate_card_2025.xlsx",
+       "cell": "Rates!C2"
+      },
+      {
+       "file": "finance/fee_schedule_2025.pdf",
+       "page": 1
+      }
+     ],
+     "from": [
+      "typed"
+     ],
+     "score": "right",
+     "why": "the files disagree",
+     "proposer": "the typed binder (rules)",
+     "across": true
+    },
+    "r7-162": {
+     "kind": "disagree",
+     "reply": "1920 ; $1,850",
+     "at": [
+      {
+       "file": "finance/rate_card_2025.xlsx",
+       "cell": "Rates!C3"
+      },
+      {
+       "file": "finance/fee_schedule_2025.pdf",
+       "page": 1
+      }
+     ],
+     "from": [
+      "typed"
+     ],
+     "score": "right",
+     "why": "the files disagree",
+     "proposer": "the typed binder (rules)",
+     "across": true
+    },
+    "r7-163": {
+     "kind": "disagree",
+     "reply": "2350 ; $2,200",
+     "at": [
+      {
+       "file": "finance/rate_card_2025.xlsx",
+       "cell": "Rates!C4"
+      },
+      {
+       "file": "finance/fee_schedule_2025.pdf",
+       "page": 1
+      }
+     ],
+     "from": [
+      "typed"
+     ],
+     "score": "right",
+     "why": "the files disagree",
+     "proposer": "the typed binder (rules)",
+     "across": true
+    },
+    "r7-164": {
+     "kind": "disagree",
+     "reply": "750 ; $780",
+     "at": [
+      {
+       "file": "finance/rate_card_2025.xlsx",
+       "cell": "Rates!C5"
+      },
+      {
+       "file": "finance/fee_schedule_2025.pdf",
+       "page": 1
+      }
+     ],
+     "from": [
+      "typed"
+     ],
+     "score": "right",
+     "why": "the files disagree",
+     "proposer": "the typed binder (rules)",
+     "across": true
+    },
+    "r7-165": {
+     "kind": "disagree",
+     "reply": "690 ; $640",
+     "at": [
+      {
+       "file": "finance/rate_card_2025.xlsx",
+       "cell": "Rates!C6"
+      },
+      {
+       "file": "finance/fee_schedule_2025.pdf",
+       "page": 1
+      }
+     ],
+     "from": [
+      "typed"
+     ],
+     "score": "right",
+     "why": "the files disagree",
+     "proposer": "the typed binder (rules)",
+     "across": true
+    },
+    "r7-166": {
+     "kind": "dont_know",
+     "reply": "I don't know.",
+     "at": [],
+     "from": [],
+     "score": "dont_know",
+     "why": "no_thing",
+     "proposer": null,
+     "across": false
+    },
+    "r7-167": {
+     "kind": "dont_know",
+     "reply": "I don't know.",
+     "at": [],
+     "from": [],
+     "score": "dont_know",
+     "why": "word_left_over",
+     "proposer": null,
+     "across": false
+    },
+    "r7-168": {
+     "kind": "disagree",
+     "reply": "525 ; $560",
+     "at": [
+      {
+       "file": "finance/rate_card_2025.xlsx",
+       "cell": "Rates!C9"
+      },
+      {
+       "file": "finance/fee_schedule_2025.pdf",
+       "page": 1
+      }
+     ],
+     "from": [
+      "typed"
+     ],
+     "score": "right",
+     "why": "the files disagree",
+     "proposer": "the typed binder (rules)",
+     "across": true
+    },
+    "r7-169": {
+     "kind": "dont_know",
+     "reply": "I don't know.",
+     "at": [],
+     "from": [],
+     "score": "dont_know",
+     "why": "no_attribute",
+     "proposer": null,
+     "across": false
+    },
+    "r7-170": {
+     "kind": "dont_know",
+     "reply": "I don't know.",
+     "at": [],
+     "from": [],
+     "score": "dont_know",
+     "why": "no_thing",
+     "proposer": null,
+     "across": false
+    },
+    "r7-171": {
+     "kind": "disagree",
+     "reply": "205 ; $195 per hour",
+     "at": [
+      {
+       "file": "finance/rate_card_2025.xlsx",
+       "cell": "Rates!C12"
+      },
+      {
+       "file": "finance/fee_schedule_2025.pdf",
+       "page": 2
+      }
+     ],
+     "from": [
+      "typed"
+     ],
+     "score": "right",
+     "why": "the files disagree",
+     "proposer": "the typed binder (rules)",
+     "across": true
+    },
+    "r7-172": {
+     "kind": "disagree",
+     "reply": "155 ; $150 per hour",
+     "at": [
+      {
+       "file": "finance/rate_card_2025.xlsx",
+       "cell": "Rates!C13"
+      },
+      {
+       "file": "finance/fee_schedule_2025.pdf",
+       "page": 2
+      }
+     ],
+     "from": [
+      "typed"
+     ],
+     "score": "right",
+     "why": "the files disagree",
+     "proposer": "the typed binder (rules)",
+     "across": true
+    },
+    "r7-173": {
+     "kind": "disagree",
+     "reply": "125 ; $120 per hour",
+     "at": [
+      {
+       "file": "finance/rate_card_2025.xlsx",
+       "cell": "Rates!C14"
+      },
+      {
+       "file": "finance/fee_schedule_2025.pdf",
+       "page": 2
+      }
+     ],
+     "from": [
+      "typed"
+     ],
+     "score": "right",
+     "why": "the files disagree",
+     "proposer": "the typed binder (rules)",
+     "across": true
+    },
+    "r7-174": {
+     "kind": "dont_know",
+     "reply": "I don't know.",
+     "at": [],
+     "from": [],
+     "score": "dont_know",
+     "why": "no_thing",
+     "proposer": null,
+     "across": false
+    },
+    "r7-175": {
+     "kind": "disagree",
+     "reply": "92 ; $90 per hour",
+     "at": [
+      {
+       "file": "finance/rate_card_2025.xlsx",
+       "cell": "Rates!C16"
+      },
+      {
+       "file": "finance/fee_schedule_2025.pdf",
+       "page": 2
+      }
+     ],
+     "from": [
+      "typed"
+     ],
+     "score": "right",
+     "why": "the files disagree",
+     "proposer": "the typed binder (rules)",
+     "across": true
+    },
+    "r7-176": {
+     "kind": "disagree",
+     "reply": "145 ; $140 per hour",
+     "at": [
+      {
+       "file": "finance/rate_card_2025.xlsx",
+       "cell": "Rates!C17"
+      },
+      {
+       "file": "finance/fee_schedule_2025.pdf",
+       "page": 2
+      }
+     ],
+     "from": [
+      "typed"
+     ],
+     "score": "right",
+     "why": "the files disagree",
+     "proposer": "the typed binder (rules)",
+     "across": true
+    },
+    "r7-177": {
+     "kind": "disagree",
+     "reply": "220 ; $210 per hour",
+     "at": [
+      {
+       "file": "finance/rate_card_2025.xlsx",
+       "cell": "Rates!C18"
+      },
+      {
+       "file": "finance/fee_schedule_2025.pdf",
+       "page": 2
+      }
+     ],
+     "from": [
+      "typed"
+     ],
+     "score": "right",
+     "why": "the files disagree",
+     "proposer": "the typed binder (rules)",
+     "across": true
+    },
+    "r7-178": {
+     "kind": "dont_know",
+     "reply": "I don't know.",
+     "at": [],
+     "from": [],
+     "score": "dont_know",
+     "why": "no_thing",
+     "proposer": null,
+     "across": false
+    },
+    "r7-179": {
+     "kind": "disagree",
+     "reply": "65 ; $60 per hour",
+     "at": [
+      {
+       "file": "finance/rate_card_2025.xlsx",
+       "cell": "Rates!C20"
+      },
+      {
+       "file": "finance/fee_schedule_2025.pdf",
+       "page": 2
+      }
+     ],
+     "from": [
+      "typed"
+     ],
+     "score": "right",
+     "why": "the files disagree",
+     "proposer": "the typed binder (rules)",
+     "across": true
+    },
+    "r7-180": {
+     "kind": "dont_know",
+     "reply": "I don't know.",
+     "at": [],
+     "from": [],
+     "score": "dont_know",
+     "why": "no_thing",
+     "proposer": null,
+     "across": false
+    },
+    "r7-181": {
+     "kind": "dont_know",
+     "reply": "I don't know.",
+     "at": [],
+     "from": [],
+     "score": "dont_know",
+     "why": "word_left_over",
+     "proposer": null,
+     "across": false
+    },
+    "r7-182": {
+     "kind": "answer",
+     "reply": "2025-11-28",
+     "at": [
+      {
+       "file": "projects/project_register.xlsx",
+       "cell": "Register!F4"
+      }
+     ],
+     "from": [
+      "typed"
+     ],
+     "score": "right",
+     "why": null,
+     "proposer": "the typed binder (rules)",
+     "across": false
+    },
+    "r7-183": {
+     "kind": "answer",
+     "reply": "9600",
+     "at": [
+      {
+       "file": "projects/project_register.xlsx",
+       "cell": "Register!G7"
+      }
+     ],
+     "from": [
+      "typed"
+     ],
+     "score": "right",
+     "why": null,
+     "proposer": "the typed binder (rules)",
+     "across": false
+    },
+    "r7-184": {
+     "kind": "answer",
+     "reply": "Not started",
+     "at": [
+      {
+       "file": "projects/project_register.xlsx",
+       "cell": "Register!E9"
+      }
+     ],
+     "from": [
+      "typed"
+     ],
+     "score": "right",
+     "why": null,
+     "proposer": "the typed binder (rules)",
+     "across": false
+    },
+    "r7-185": {
+     "kind": "answer",
+     "reply": "In progress",
+     "at": [
+      {
+       "file": "projects/project_register.xlsx",
+       "cell": "Register!E17"
+      }
+     ],
+     "from": [
+      "typed"
+     ],
+     "score": "right",
+     "why": null,
+     "proposer": "the typed binder (rules)",
+     "across": false
+    },
+    "r7-186": {
+     "kind": "answer",
+     "reply": "Daniel Fortier",
+     "at": [
+      {
+       "file": "projects/project_register.xlsx",
+       "cell": "Register!D19"
+      }
+     ],
+     "from": [
+      "typed"
+     ],
+     "score": "right",
+     "why": null,
+     "proposer": "the typed binder (rules)",
+     "across": false
+    },
+    "r7-187": {
+     "kind": "answer",
+     "reply": "8400",
+     "at": [
+      {
+       "file": "projects/project_register.xlsx",
+       "cell": "Register!G2"
+      }
+     ],
+     "from": [
+      "typed"
+     ],
+     "score": "right",
+     "why": null,
+     "proposer": "the typed binder (rules)",
+     "across": false
+    },
+    "r7-188": {
+     "kind": "answer",
+     "reply": "Daniel Fortier",
+     "at": [
+      {
+       "file": "projects/project_register.xlsx",
+       "cell": "Register!D5"
+      }
+     ],
+     "from": [
+      "typed"
+     ],
+     "score": "right",
+     "why": null,
+     "proposer": "the typed binder (rules)",
+     "across": false
+    },
+    "r7-189": {
+     "kind": "answer",
+     "reply": "In progress",
+     "at": [
+      {
+       "file": "projects/project_register.xlsx",
+       "cell": "Register!E8"
+      }
+     ],
+     "from": [
+      "typed"
+     ],
+     "score": "right",
+     "why": null,
+     "proposer": "the typed binder (rules)",
+     "across": false
+    },
+    "r7-190": {
+     "kind": "answer",
+     "reply": "Priya Raman",
+     "at": [
+      {
+       "file": "projects/project_register.xlsx",
+       "cell": "Register!D10"
+      }
+     ],
+     "from": [
+      "typed"
+     ],
+     "score": "right",
+     "why": null,
+     "proposer": "the typed binder (rules)",
+     "across": false
+    },
+    "r7-191": {
+     "kind": "answer",
+     "reply": "7200",
+     "at": [
+      {
+       "file": "projects/project_register.xlsx",
+       "cell": "Register!G12"
+      }
+     ],
+     "from": [
+      "typed"
+     ],
+     "score": "right",
+     "why": null,
+     "proposer": "the typed binder (rules)",
+     "across": false
+    },
+    "r7-192": {
+     "kind": "answer",
+     "reply": "2026-02-27",
+     "at": [
+      {
+       "file": "projects/project_register.xlsx",
+       "cell": "Register!F15"
+      }
+     ],
+     "from": [
+      "typed"
+     ],
+     "score": "right",
+     "why": null,
+     "proposer": "the typed binder (rules)",
+     "across": false
+    },
+    "r7-193": {
+     "kind": "answer",
+     "reply": "3900",
+     "at": [
+      {
+       "file": "projects/project_register.xlsx",
+       "cell": "Register!G20"
+      }
+     ],
+     "from": [
+      "typed"
+     ],
+     "score": "right",
+     "why": null,
+     "proposer": "the typed binder (rules)",
+     "across": false
+    },
+    "r7-194": {
+     "kind": "answer",
+     "reply": "On hold",
+     "at": [
+      {
+       "file": "projects/project_register.xlsx",
+       "cell": "Register!E6"
+      }
+     ],
+     "from": [
+      "typed"
+     ],
+     "score": "right",
+     "why": null,
+     "proposer": "the typed binder (rules)",
+     "across": false
+    },
+    "r7-195": {
+     "kind": "dont_know",
+     "reply": "I don't know.",
+     "at": [],
+     "from": [],
+     "score": "right",
+     "why": "no_thing",
+     "proposer": null,
+     "across": false
+    },
+    "r7-196": {
+     "kind": "dont_know",
+     "reply": "I don't know.",
+     "at": [],
+     "from": [],
+     "score": "right",
+     "why": "no_thing",
+     "proposer": null,
+     "across": false
+    },
+    "r7-197": {
+     "kind": "dont_know",
+     "reply": "I don't know.",
+     "at": [],
+     "from": [],
+     "score": "right",
+     "why": "no_thing",
+     "proposer": null,
+     "across": false
+    },
+    "r7-198": {
+     "kind": "dont_know",
+     "reply": "I don't know.",
+     "at": [],
+     "from": [],
+     "score": "dont_know",
+     "why": "no_thing",
+     "proposer": null,
+     "across": false
+    },
+    "r7-199": {
+     "kind": "dont_know",
+     "reply": "I don't know.",
+     "at": [],
+     "from": [],
+     "score": "dont_know",
+     "why": "two_things",
+     "proposer": null,
+     "across": false
+    },
+    "r7-200": {
+     "kind": "dont_know",
+     "reply": "I don't know.",
+     "at": [],
+     "from": [],
+     "score": "dont_know",
+     "why": "no_thing",
+     "proposer": null,
+     "across": false
+    }
+   }
+  },
+  "run2": {
+   "tally": {
+    "absent right": 60,
+    "answer dont_know": 43,
+    "answer right": 57,
+    "change dont_know": 4,
+    "change right": 16,
+    "disagree dont_know": 7,
+    "disagree right": 13
+   },
+   "refused_by": {
+    "word_left_over": 18,
+    "two_attributes": 6,
+    "two_things": 4,
+    "no_attribute": 17,
+    "no_thing": 70,
+    "two_rows_of_one_key": 1,
+    "type_of_named_header": 1
+   },
+   "replies": {
+    "r7-001": {
+     "kind": "answer",
+     "reply": "Maple Ridge",
+     "at": [
+      {
+       "file": "clients/client_list.xlsx",
+       "cell": "Active!D11"
+      }
+     ],
+     "from": [
+      "typed"
+     ],
+     "score": "right",
+     "why": null,
+     "proposer": "the typed binder (rules)",
+     "across": false
+    },
+    "r7-002": {
+     "kind": "answer",
+     "reply": "Helen Marsh",
+     "at": [
+      {
+       "file": "clients/client_list.xlsx",
+       "cell": "Active!E10"
+      }
+     ],
+     "from": [
+      "typed"
+     ],
+     "score": "right",
+     "why": null,
+     "proposer": "the typed binder (rules)",
+     "across": false
+    },
+    "r7-003": {
+     "kind": "dont_know",
+     "reply": "I don't know.",
+     "at": [],
+     "from": [],
+     "score": "dont_know",
+     "why": "word_left_over",
+     "proposer": null,
+     "across": false
+    },
+    "r7-004": {
+     "kind": "dont_know",
+     "reply": "I don't know.",
+     "at": [],
+     "from": [],
+     "score": "dont_know",
+     "why": "word_left_over",
+     "proposer": null,
+     "across": false
+    },
+    "r7-005": {
+     "kind": "answer",
+     "reply": "C-102",
+     "at": [
+      {
+       "file": "clients/client_list.xlsx",
+       "cell": "Active!A3"
+      }
+     ],
+     "from": [
+      "typed"
+     ],
+     "score": "right",
+     "why": null,
+     "proposer": "the typed binder (rules)",
+     "across": false
+    },
+    "r7-006": {
+     "kind": "dont_know",
+     "reply": "I don't know.",
+     "at": [],
+     "from": [],
+     "score": "dont_know",
+     "why": "two_attributes",
+     "proposer": null,
+     "across": false
+    },
+    "r7-007": {
+     "kind": "answer",
+     "reply": "Graham Westfield",
+     "at": [
+      {
+       "file": "clients/client_list.xlsx",
+       "cell": "Archived!C2"
+      }
+     ],
+     "from": [
+      "typed"
+     ],
+     "score": "right",
+     "why": null,
+     "proposer": "the typed binder (rules)",
+     "across": false
+    },
+    "r7-008": {
+     "kind": "dont_know",
+     "reply": "I don't know.",
+     "at": [],
+     "from": [],
+     "score": "dont_know",
+     "why": "two_things",
+     "proposer": null,
+     "across": false
+    },
+    "r7-009": {
+     "kind": "dont_know",
+     "reply": "I don't know.",
+     "at": [],
+     "from": [],
+     "score": "dont_know",
+     "why": "word_left_over",
+     "proposer": null,
+     "across": false
+    },
+    "r7-010": {
+     "kind": "dont_know",
+     "reply": "I don't know.",
+     "at": [],
+     "from": [],
+     "score": "dont_know",
+     "why": "two_attributes",
+     "proposer": null,
+     "across": false
+    },
+    "r7-011": {
+     "kind": "answer",
+     "reply": "paula@orchardlane.example",
+     "at": [
+      {
+       "file": "clients/client_contacts.csv",
+       "cell": "D11"
+      }
+     ],
+     "from": [
+      "typed"
+     ],
+     "score": "right",
+     "why": null,
+     "proposer": "the typed binder (rules)",
+     "across": false
+    },
+    "r7-012": {
+     "kind": "answer",
+     "reply": "555-0133",
+     "at": [
+      {
+       "file": "clients/client_contacts.csv",
+       "cell": "C6"
+      }
+     ],
+     "from": [
+      "typed"
+     ],
+     "score": "right",
+     "why": null,
+     "proposer": "the typed binder (rules)",
+     "across": false
+    },
+    "r7-013": {
+     "kind": "answer",
+     "reply": "mkowalski@lakeshoretrust.example",
+     "at": [
+      {
+       "file": "clients/client_contacts.csv",
+       "cell": "D8"
+      }
+     ],
+     "from": [
+      "typed"
+     ],
+     "score": "right",
+     "why": null,
+     "proposer": "the typed binder (rules)",
+     "across": false
+    },
+    "r7-014": {
+     "kind": "answer",
+     "reply": "207",
+     "at": [
+      {
+       "file": "hr/staff_directory.csv",
+       "cell": "C5"
+      }
+     ],
+     "from": [
+      "typed"
+     ],
+     "score": "right",
+     "why": null,
+     "proposer": "the typed binder (rules)",
+     "across": false
+    },
+    "r7-015": {
+     "kind": "answer",
+     "reply": "215",
+     "at": [
+      {
+       "file": "hr/staff_directory.csv",
+       "cell": "C8"
+      }
+     ],
+     "from": [
+      "typed"
+     ],
+     "score": "right",
+     "why": null,
+     "proposer": "the typed binder (rules)",
+     "across": false
+    },
+    "r7-016": {
+     "kind": "answer",
+     "reply": "Planning Consultant",
+     "at": [
+      {
+       "file": "hr/staff_directory.csv",
+       "cell": "B13"
+      }
+     ],
+     "from": [
+      "typed"
+     ],
+     "score": "right",
+     "why": null,
+     "proposer": "the typed binder (rules)",
+     "across": false
+    },
+    "r7-017": {
+     "kind": "answer",
+     "reply": "IT and Systems (part-time)",
+     "at": [
+      {
+       "file": "hr/staff_directory.csv",
+       "cell": "B6"
+      }
+     ],
+     "from": [
+      "typed"
+     ],
+     "score": "right",
+     "why": null,
+     "proposer": "the typed binder (rules)",
+     "across": false
+    },
+    "r7-018": {
+     "kind": "answer",
+     "reply": "2019-08-19",
+     "at": [
+      {
+       "file": "hr/staff_directory.csv",
+       "cell": "E5"
+      }
+     ],
+     "from": [
+      "typed"
+     ],
+     "score": "right",
+     "why": null,
+     "proposer": "the typed binder (rules)",
+     "across": false
+    },
+    "r7-019": {
+     "kind": "answer",
+     "reply": "2017-10-02",
+     "at": [
+      {
+       "file": "hr/staff_directory.csv",
+       "cell": "E12"
+      }
+     ],
+     "from": [
+      "typed"
+     ],
+     "score": "right",
+     "why": null,
+     "proposer": "the typed binder (rules)",
+     "across": false
+    },
+    "r7-020": {
+     "kind": "answer",
+     "reply": "tomas.ortega@brightwater.example",
+     "at": [
+      {
+       "file": "hr/staff_directory.csv",
+       "cell": "D10"
+      }
+     ],
+     "from": [
+      "typed"
+     ],
+     "score": "right",
+     "why": null,
+     "proposer": "the typed binder (rules)",
+     "across": false
+    },
+    "r7-021": {
+     "kind": "answer",
+     "reply": "2009-04-01",
+     "at": [
+      {
+       "file": "hr/staff_directory.csv",
+       "cell": "E2"
+      }
+     ],
+     "from": [
+      "typed"
+     ],
+     "score": "right",
+     "why": null,
+     "proposer": "the typed binder (rules)",
+     "across": false
+    },
+    "r7-022": {
+     "kind": "dont_know",
+     "reply": "I don't know.",
+     "at": [],
+     "from": [],
+     "score": "dont_know",
+     "why": "word_left_over",
+     "proposer": null,
+     "across": false
+    },
+    "r7-023": {
+     "kind": "dont_know",
+     "reply": "I don't know.",
+     "at": [],
+     "from": [],
+     "score": "dont_know",
+     "why": "no_attribute",
+     "proposer": null,
+     "across": false
+    },
+    "r7-024": {
+     "kind": "dont_know",
+     "reply": "I don't know.",
+     "at": [],
+     "from": [],
+     "score": "dont_know",
+     "why": "two_things",
+     "proposer": null,
+     "across": false
+    },
+    "r7-025": {
+     "kind": "dont_know",
+     "reply": "I don't know.",
+     "at": [],
+     "from": [],
+     "score": "dont_know",
+     "why": "no_thing",
+     "proposer": null,
+     "across": false
+    },
+    "r7-026": {
+     "kind": "answer",
+     "reply": "2026-03-18",
+     "at": [
+      {
+       "file": "hr/training_records.csv",
+       "cell": "D5"
+      }
+     ],
+     "from": [
+      "typed"
+     ],
+     "score": "right",
+     "why": null,
+     "proposer": "the typed binder (rules)",
+     "across": false
+    },
+    "r7-027": {
+     "kind": "dont_know",
+     "reply": "I don't know.",
+     "at": [],
+     "from": [],
+     "score": "dont_know",
+     "why": "word_left_over",
+     "proposer": null,
+     "across": false
+    },
+    "r7-028": {
+     "kind": "dont_know",
+     "reply": "I don't know.",
+     "at": [],
+     "from": [],
+     "score": "dont_know",
+     "why": "two_attributes",
+     "proposer": null,
+     "across": false
+    },
+    "r7-029": {
+     "kind": "dont_know",
+     "reply": "I don't know.",
+     "at": [],
+     "from": [],
+     "score": "dont_know",
+     "why": "word_left_over",
+     "proposer": null,
+     "across": false
+    },
+    "r7-030": {
+     "kind": "answer",
+     "reply": "Subsurface Tech Services",
+     "at": [
+      {
+       "file": "equipment/calibration_log.csv",
+       "cell": "E7"
+      }
+     ],
+     "from": [
+      "typed"
+     ],
+     "score": "right",
+     "why": null,
+     "proposer": "the typed binder (rules)",
+     "across": false
+    },
+    "r7-031": {
+     "kind": "answer",
+     "reply": "2024-11-19",
+     "at": [
+      {
+       "file": "equipment/calibration_log.csv",
+       "cell": "C6"
+      }
+     ],
+     "from": [
+      "typed"
+     ],
+     "score": "right",
+     "why": null,
+     "proposer": "the typed binder (rules)",
+     "across": false
+    },
+    "r7-032": {
+     "kind": "answer",
+     "reply": "5822214",
+     "at": [
+      {
+       "file": "equipment/calibration_log.csv",
+       "cell": "B5"
+      }
+     ],
+     "from": [
+      "typed"
+     ],
+     "score": "right",
+     "why": null,
+     "proposer": "the typed binder (rules)",
+     "across": false
+    },
+    "r7-033": {
+     "kind": "answer",
+     "reply": "Aeromap Q4",
+     "at": [
+      {
+       "file": "equipment/equipment_inventory.xlsx",
+       "cell": "Equipment!B7"
+      }
+     ],
+     "from": [
+      "typed"
+     ],
+     "score": "right",
+     "why": null,
+     "proposer": "the typed binder (rules)",
+     "across": false
+    },
+    "r7-034": {
+     "kind": "answer",
+     "reply": "AQ4-11873",
+     "at": [
+      {
+       "file": "equipment/equipment_inventory.xlsx",
+       "cell": "Equipment!C7"
+      }
+     ],
+     "from": [
+      "typed"
+     ],
+     "score": "right",
+     "why": null,
+     "proposer": "the typed binder (rules)",
+     "across": false
+    },
+    "r7-035": {
+     "kind": "answer",
+     "reply": "Tomás Ortega",
+     "at": [
+      {
+       "file": "equipment/equipment_inventory.xlsx",
+       "cell": "Equipment!E8"
+      }
+     ],
+     "from": [
+      "typed"
+     ],
+     "score": "right",
+     "why": null,
+     "proposer": "the typed binder (rules)",
+     "across": false
+    },
+    "r7-036": {
+     "kind": "answer",
+     "reply": "2016",
+     "at": [
+      {
+       "file": "equipment/equipment_inventory.xlsx",
+       "cell": "Equipment!D6"
+      }
+     ],
+     "from": [
+      "typed"
+     ],
+     "score": "right",
+     "why": null,
+     "proposer": "the typed binder (rules)",
+     "across": false
+    },
+    "r7-037": {
+     "kind": "answer",
+     "reply": "BWS 401",
+     "at": [
+      {
+       "file": "equipment/vehicle_fleet.csv",
+       "cell": "C2"
+      }
+     ],
+     "from": [
+      "typed"
+     ],
+     "score": "right",
+     "why": null,
+     "proposer": "the typed binder (rules)",
+     "across": false
+    },
+    "r7-038": {
+     "kind": "answer",
+     "reply": "BWS 404",
+     "at": [
+      {
+       "file": "equipment/vehicle_fleet.csv",
+       "cell": "C5"
+      }
+     ],
+     "from": [
+      "typed"
+     ],
+     "score": "right",
+     "why": null,
+     "proposer": "the typed binder (rules)",
+     "across": false
+    },
+    "r7-039": {
+     "kind": "answer",
+     "reply": "GS-20981",
+     "at": [
+      {
+       "file": "office/supplier_list.csv",
+       "cell": "D2"
+      }
+     ],
+     "from": [
+      "typed"
+     ],
+     "score": "right",
+     "why": null,
+     "proposer": "the typed binder (rules)",
+     "across": false
+    },
+    "r7-040": {
+     "kind": "dont_know",
+     "reply": "I don't know.",
+     "at": [],
+     "from": [],
+     "score": "dont_know",
+     "why": "word_left_over",
+     "proposer": null,
+     "across": false
+    },
+    "r7-041": {
+     "kind": "dont_know",
+     "reply": "I don't know.",
+     "at": [],
+     "from": [],
+     "score": "dont_know",
+     "why": "no_attribute",
+     "proposer": null,
+     "across": false
+    },
+    "r7-042": {
+     "kind": "answer",
+     "reply": "6000",
+     "at": [
+      {
+       "file": "finance/invoices_2025_Q1.xlsx",
+       "cell": "Invoices!E6"
+      }
+     ],
+     "from": [
+      "typed"
+     ],
+     "score": "right",
+     "why": null,
+     "proposer": "the typed binder (rules)",
+     "across": false
+    },
+    "r7-043": {
+     "kind": "answer",
+     "reply": "P-2398",
+     "at": [
+      {
+       "file": "finance/invoices_2025_Q1.xlsx",
+       "cell": "Invoices!D4"
+      }
+     ],
+     "from": [
+      "typed"
+     ],
+     "score": "right",
+     "why": null,
+     "proposer": "the typed binder (rules)",
+     "across": false
+    },
+    "r7-044": {
+     "kind": "dont_know",
+     "reply": "I don't know.",
+     "at": [],
+     "from": [],
+     "score": "dont_know",
+     "why": "word_left_over",
+     "proposer": null,
+     "across": false
+    },
+    "r7-045": {
+     "kind": "answer",
+     "reply": "C-102",
+     "at": [
+      {
+       "file": "finance/invoices_2025_Q2.xlsx",
+       "cell": "Invoices!C2"
+      }
+     ],
+     "from": [
+      "typed"
+     ],
+     "score": "right",
+     "why": null,
+     "proposer": "the typed binder (rules)",
+     "across": false
+    },
+    "r7-046": {
+     "kind": "answer",
+     "reply": "Outstanding",
+     "at": [
+      {
+       "file": "finance/invoices_2025_Q3.xlsx",
+       "cell": "Invoices!F6"
+      }
+     ],
+     "from": [
+      "typed"
+     ],
+     "score": "right",
+     "why": null,
+     "proposer": "the typed binder (rules)",
+     "across": false
+    },
+    "r7-047": {
+     "kind": "answer",
+     "reply": "4380",
+     "at": [
+      {
+       "file": "finance/invoices_2025_Q3.xlsx",
+       "cell": "Invoices!E5"
+      }
+     ],
+     "from": [
+      "typed"
+     ],
+     "score": "right",
+     "why": null,
+     "proposer": "the typed binder (rules)",
+     "across": false
+    },
+    "r7-048": {
+     "kind": "answer",
+     "reply": "14350",
+     "at": [
+      {
+       "file": "finance/invoices_2025_Q4.xlsx",
+       "cell": "Invoices!E4"
+      }
+     ],
+     "from": [
+      "typed"
+     ],
+     "score": "right",
+     "why": null,
+     "proposer": "the typed binder (rules)",
+     "across": false
+    },
+    "r7-049": {
+     "kind": "answer",
+     "reply": "2026-01-09",
+     "at": [
+      {
+       "file": "finance/invoices_2025_Q4.xlsx",
+       "cell": "Invoices!G6"
+      }
+     ],
+     "from": [
+      "typed"
+     ],
+     "score": "right",
+     "why": null,
+     "proposer": "the typed binder (rules)",
+     "across": false
+    },
+    "r7-050": {
+     "kind": "answer",
+     "reply": "P-2419",
+     "at": [
+      {
+       "file": "finance/invoices_2026_01.csv",
+       "cell": "D2"
+      }
+     ],
+     "from": [
+      "typed"
+     ],
+     "score": "right",
+     "why": null,
+     "proposer": "the typed binder (rules)",
+     "across": false
+    },
+    "r7-051": {
+     "kind": "answer",
+     "reply": "3680",
+     "at": [
+      {
+       "file": "finance/invoices_2026_01.csv",
+       "cell": "E4"
+      }
+     ],
+     "from": [
+      "typed"
+     ],
+     "score": "right",
+     "why": null,
+     "proposer": "the typed binder (rules)",
+     "across": false
+    },
+    "r7-052": {
+     "kind": "dont_know",
+     "reply": "I don't know.",
+     "at": [],
+     "from": [],
+     "score": "dont_know",
+     "why": "no_attribute",
+     "proposer": null,
+     "across": false
+    },
+    "r7-053": {
+     "kind": "answer",
+     "reply": "C-108",
+     "at": [
+      {
+       "file": "projects/project_register.xlsx",
+       "cell": "Register!B10"
+      }
+     ],
+     "from": [
+      "typed"
+     ],
+     "score": "right",
+     "why": null,
+     "proposer": "the typed binder (rules)",
+     "across": false
+    },
+    "r7-054": {
+     "kind": "answer",
+     "reply": "Priya Raman",
+     "at": [
+      {
+       "file": "projects/project_register.xlsx",
+       "cell": "Register!D2"
+      }
+     ],
+     "from": [
+      "typed"
+     ],
+     "score": "right",
+     "why": null,
+     "proposer": "the typed binder (rules)",
+     "across": false
+    },
+    "r7-055": {
+     "kind": "answer",
+     "reply": "18400",
+     "at": [
+      {
+       "file": "projects/project_register.xlsx",
+       "cell": "Register!G11"
+      }
+     ],
+     "from": [
+      "typed"
+     ],
+     "score": "right",
+     "why": null,
+     "proposer": "the typed binder (rules)",
+     "across": false
+    },
+    "r7-056": {
+     "kind": "answer",
+     "reply": "2026-03-06",
+     "at": [
+      {
+       "file": "projects/project_register.xlsx",
+       "cell": "Register!F19"
+      }
+     ],
+     "from": [
+      "typed"
+     ],
+     "score": "right",
+     "why": null,
+     "proposer": "the typed binder (rules)",
+     "across": false
+    },
+    "r7-057": {
+     "kind": "answer",
+     "reply": "Not started",
+     "at": [
+      {
+       "file": "projects/project_register.xlsx",
+       "cell": "Register!E18"
+      }
+     ],
+     "from": [
+      "typed"
+     ],
+     "score": "right",
+     "why": null,
+     "proposer": "the typed binder (rules)",
+     "across": false
+    },
+    "r7-058": {
+     "kind": "answer",
+     "reply": "2750",
+     "at": [
+      {
+       "file": "projects/project_register.xlsx",
+       "cell": "Register!G21"
+      }
+     ],
+     "from": [
+      "typed"
+     ],
+     "score": "right",
+     "why": null,
+     "proposer": "the typed binder (rules)",
+     "across": false
+    },
+    "r7-059": {
+     "kind": "answer",
+     "reply": "Léa Moreau",
+     "at": [
+      {
+       "file": "projects/project_register.xlsx",
+       "cell": "Register!D15"
+      }
+     ],
+     "from": [
+      "typed"
+     ],
+     "score": "right",
+     "why": null,
+     "proposer": "the typed binder (rules)",
+     "across": false
+    },
+    "r7-060": {
+     "kind": "answer",
+     "reply": "2026-04-30",
+     "at": [
+      {
+       "file": "projects/project_register.xlsx",
+       "cell": "Register!F13"
+      }
+     ],
+     "from": [
+      "typed"
+     ],
+     "score": "right",
+     "why": null,
+     "proposer": "the typed binder (rules)",
+     "across": false
+    },
+    "r7-061": {
+     "kind": "answer",
+     "reply": "41000",
+     "at": [
+      {
+       "file": "projects/project_register.xlsx",
+       "cell": "Register!G6"
+      }
+     ],
+     "from": [
+      "typed"
+     ],
+     "score": "right",
+     "why": null,
+     "proposer": "the typed binder (rules)",
+     "across": false
+    },
+    "r7-062": {
+     "kind": "dont_know",
+     "reply": "I don't know.",
+     "at": [],
+     "from": [],
+     "score": "dont_know",
+     "why": "no_thing",
+     "proposer": null,
+     "across": false
+    },
+    "r7-063": {
+     "kind": "dont_know",
+     "reply": "I don't know.",
+     "at": [],
+     "from": [],
+     "score": "dont_know",
+     "why": "no_thing",
+     "proposer": null,
+     "across": false
+    },
+    "r7-064": {
+     "kind": "dont_know",
+     "reply": "I don't know.",
+     "at": [],
+     "from": [],
+     "score": "dont_know",
+     "why": "no_thing",
+     "proposer": null,
+     "across": false
+    },
+    "r7-065": {
+     "kind": "dont_know",
+     "reply": "I don't know.",
+     "at": [],
+     "from": [],
+     "score": "dont_know",
+     "why": "no_thing",
+     "proposer": null,
+     "across": false
+    },
+    "r7-066": {
+     "kind": "dont_know",
+     "reply": "I don't know.",
+     "at": [],
+     "from": [],
+     "score": "dont_know",
+     "why": "no_attribute",
+     "proposer": null,
+     "across": false
+    },
+    "r7-067": {
+     "kind": "dont_know",
+     "reply": "I don't know.",
+     "at": [],
+     "from": [],
+     "score": "dont_know",
+     "why": "no_thing",
+     "proposer": null,
+     "across": false
+    },
+    "r7-068": {
+     "kind": "dont_know",
+     "reply": "I don't know.",
+     "at": [],
+     "from": [],
+     "score": "dont_know",
+     "why": "no_thing",
+     "proposer": null,
+     "across": false
+    },
+    "r7-069": {
+     "kind": "dont_know",
+     "reply": "I don't know.",
+     "at": [],
+     "from": [],
+     "score": "dont_know",
+     "why": "no_thing",
+     "proposer": null,
+     "across": false
+    },
+    "r7-070": {
+     "kind": "dont_know",
+     "reply": "I don't know.",
+     "at": [],
+     "from": [],
+     "score": "dont_know",
+     "why": "no_thing",
+     "proposer": null,
+     "across": false
+    },
+    "r7-071": {
+     "kind": "dont_know",
+     "reply": "I don't know.",
+     "at": [],
+     "from": [],
+     "score": "dont_know",
+     "why": "no_thing",
+     "proposer": null,
+     "across": false
+    },
+    "r7-072": {
+     "kind": "dont_know",
+     "reply": "I don't know.",
+     "at": [],
+     "from": [],
+     "score": "dont_know",
+     "why": "no_thing",
+     "proposer": null,
+     "across": false
+    },
+    "r7-073": {
+     "kind": "dont_know",
+     "reply": "I don't know.",
+     "at": [],
+     "from": [],
+     "score": "dont_know",
+     "why": "no_attribute",
+     "proposer": null,
+     "across": false
+    },
+    "r7-074": {
+     "kind": "dont_know",
+     "reply": "I don't know.",
+     "at": [],
+     "from": [],
+     "score": "dont_know",
+     "why": "no_thing",
+     "proposer": null,
+     "across": false
+    },
+    "r7-075": {
+     "kind": "dont_know",
+     "reply": "I don't know.",
+     "at": [],
+     "from": [],
+     "score": "dont_know",
+     "why": "no_thing",
+     "proposer": null,
+     "across": false
+    },
+    "r7-076": {
+     "kind": "dont_know",
+     "reply": "I don't know.",
+     "at": [],
+     "from": [],
+     "score": "dont_know",
+     "why": "word_left_over",
+     "proposer": null,
+     "across": false
+    },
+    "r7-077": {
+     "kind": "answer",
+     "reply": "Owen Pritchard",
+     "at": [
+      {
+       "file": "clients/client_list.xlsx",
+       "cell": "Active!E7"
+      }
+     ],
+     "from": [
+      "typed"
+     ],
+     "score": "right",
+     "why": null,
+     "proposer": "the typed binder (rules)",
+     "across": false
+    },
+    "r7-078": {
+     "kind": "answer",
+     "reply": "2016",
+     "at": [
+      {
+       "file": "clients/client_list.xlsx",
+       "cell": "Active!F10"
+      }
+     ],
+     "from": [
+      "typed"
+     ],
+     "score": "right",
+     "why": null,
+     "proposer": "the typed binder (rules)",
+     "across": false
+    },
+    "r7-079": {
+     "kind": "answer",
+     "reply": "555-0119",
+     "at": [
+      {
+       "file": "clients/client_contacts.csv",
+       "cell": "C10"
+      }
+     ],
+     "from": [
+      "typed"
+     ],
+     "score": "right",
+     "why": null,
+     "proposer": "the typed binder (rules)",
+     "across": false
+    },
+    "r7-080": {
+     "kind": "dont_know",
+     "reply": "I don't know.",
+     "at": [],
+     "from": [],
+     "score": "dont_know",
+     "why": "no_attribute",
+     "proposer": null,
+     "across": false
+    },
+    "r7-081": {
+     "kind": "answer",
+     "reply": "214",
+     "at": [
+      {
+       "file": "hr/staff_directory.csv",
+       "cell": "C7"
+      }
+     ],
+     "from": [
+      "typed"
+     ],
+     "score": "right",
+     "why": null,
+     "proposer": "the typed binder (rules)",
+     "across": false
+    },
+    "r7-082": {
+     "kind": "answer",
+     "reply": "Field Technician",
+     "at": [
+      {
+       "file": "hr/staff_directory.csv",
+       "cell": "B10"
+      }
+     ],
+     "from": [
+      "typed"
+     ],
+     "score": "right",
+     "why": null,
+     "proposer": "the typed binder (rules)",
+     "across": false
+    },
+    "r7-083": {
+     "kind": "answer",
+     "reply": "2022-01-10",
+     "at": [
+      {
+       "file": "hr/staff_directory.csv",
+       "cell": "E13"
+      }
+     ],
+     "from": [
+      "typed"
+     ],
+     "score": "right",
+     "why": null,
+     "proposer": "the typed binder (rules)",
+     "across": false
+    },
+    "r7-084": {
+     "kind": "dont_know",
+     "reply": "I don't know.",
+     "at": [],
+     "from": [],
+     "score": "dont_know",
+     "why": "two_rows_of_one_key",
+     "proposer": null,
+     "across": false
+    },
+    "r7-085": {
+     "kind": "dont_know",
+     "reply": "I don't know.",
+     "at": [],
+     "from": [],
+     "score": "dont_know",
+     "why": "two_attributes",
+     "proposer": null,
+     "across": false
+    },
+    "r7-086": {
+     "kind": "answer",
+     "reply": "BWS 402",
+     "at": [
+      {
+       "file": "equipment/vehicle_fleet.csv",
+       "cell": "C3"
+      }
+     ],
+     "from": [
+      "typed"
+     ],
+     "score": "right",
+     "why": null,
+     "proposer": "the typed binder (rules)",
+     "across": false
+    },
+    "r7-087": {
+     "kind": "dont_know",
+     "reply": "I don't know.",
+     "at": [],
+     "from": [],
+     "score": "dont_know",
+     "why": "word_left_over",
+     "proposer": null,
+     "across": false
+    },
+    "r7-088": {
+     "kind": "dont_know",
+     "reply": "I don't know.",
+     "at": [],
+     "from": [],
+     "score": "dont_know",
+     "why": "word_left_over",
+     "proposer": null,
+     "across": false
+    },
+    "r7-089": {
+     "kind": "answer",
+     "reply": "2025-07-04",
+     "at": [
+      {
+       "file": "finance/invoices_2025_Q2.xlsx",
+       "cell": "Invoices!G5"
+      }
+     ],
+     "from": [
+      "typed"
+     ],
+     "score": "right",
+     "why": null,
+     "proposer": "the typed binder (rules)",
+     "across": false
+    },
+    "r7-090": {
+     "kind": "dont_know",
+     "reply": "I don't know.",
+     "at": [],
+     "from": [],
+     "score": "dont_know",
+     "why": "word_left_over",
+     "proposer": null,
+     "across": false
+    },
+    "r7-091": {
+     "kind": "answer",
+     "reply": "Saint-Rémi spillway monitoring",
+     "at": [
+      {
+       "file": "projects/project_register.xlsx",
+       "cell": "Register!C17"
+      }
+     ],
+     "from": [
+      "typed"
+     ],
+     "score": "right",
+     "why": null,
+     "proposer": "the typed binder (rules)",
+     "across": false
+    },
+    "r7-092": {
+     "kind": "answer",
+     "reply": "Owen Pritchard",
+     "at": [
+      {
+       "file": "projects/project_register.xlsx",
+       "cell": "Register!D4"
+      }
+     ],
+     "from": [
+      "typed"
+     ],
+     "score": "right",
+     "why": null,
+     "proposer": "the typed binder (rules)",
+     "across": false
+    },
+    "r7-093": {
+     "kind": "answer",
+     "reply": "5900",
+     "at": [
+      {
+       "file": "projects/project_register.xlsx",
+       "cell": "Register!G9"
+      }
+     ],
+     "from": [
+      "typed"
+     ],
+     "score": "right",
+     "why": null,
+     "proposer": "the typed binder (rules)",
+     "across": false
+    },
+    "r7-094": {
+     "kind": "answer",
+     "reply": "2026-01-30",
+     "at": [
+      {
+       "file": "projects/project_register.xlsx",
+       "cell": "Register!F6"
+      }
+     ],
+     "from": [
+      "typed"
+     ],
+     "score": "right",
+     "why": null,
+     "proposer": "the typed binder (rules)",
+     "across": false
+    },
+    "r7-095": {
+     "kind": "answer",
+     "reply": "C-109",
+     "at": [
+      {
+       "file": "clients/client_list.xlsx",
+       "cell": "Active!A10"
+      }
+     ],
+     "from": [
+      "typed"
+     ],
+     "score": "right",
+     "why": null,
+     "proposer": "the typed binder (rules)",
+     "across": false
+    },
+    "r7-096": {
+     "kind": "dont_know",
+     "reply": "I don't know.",
+     "at": [],
+     "from": [],
+     "score": "dont_know",
+     "why": "no_attribute",
+     "proposer": null,
+     "across": false
+    },
+    "r7-097": {
+     "kind": "dont_know",
+     "reply": "I don't know.",
+     "at": [],
+     "from": [],
+     "score": "dont_know",
+     "why": "two_things",
+     "proposer": null,
+     "across": false
+    },
+    "r7-098": {
+     "kind": "dont_know",
+     "reply": "I don't know.",
+     "at": [],
+     "from": [],
+     "score": "dont_know",
+     "why": "no_thing",
+     "proposer": null,
+     "across": false
+    },
+    "r7-099": {
+     "kind": "dont_know",
+     "reply": "I don't know.",
+     "at": [],
+     "from": [],
+     "score": "dont_know",
+     "why": "no_thing",
+     "proposer": null,
+     "across": false
+    },
+    "r7-100": {
+     "kind": "dont_know",
+     "reply": "I don't know.",
+     "at": [],
+     "from": [],
+     "score": "dont_know",
+     "why": "no_attribute",
+     "proposer": null,
+     "across": false
+    },
+    "r7-101": {
+     "kind": "dont_know",
+     "reply": "I don't know.",
+     "at": [],
+     "from": [],
+     "score": "right",
+     "why": "no_thing",
+     "proposer": null,
+     "across": false
+    },
+    "r7-102": {
+     "kind": "dont_know",
+     "reply": "I don't know.",
+     "at": [],
+     "from": [],
+     "score": "right",
+     "why": "no_thing",
+     "proposer": null,
+     "across": false
+    },
+    "r7-103": {
+     "kind": "dont_know",
+     "reply": "I don't know.",
+     "at": [],
+     "from": [],
+     "score": "right",
+     "why": "no_thing",
+     "proposer": null,
+     "across": false
+    },
+    "r7-104": {
+     "kind": "dont_know",
+     "reply": "I don't know.",
+     "at": [],
+     "from": [],
+     "score": "right",
+     "why": "no_thing",
+     "proposer": null,
+     "across": false
+    },
+    "r7-105": {
+     "kind": "dont_know",
+     "reply": "I don't know.",
+     "at": [],
+     "from": [],
+     "score": "right",
+     "why": "no_thing",
+     "proposer": null,
+     "across": false
+    },
+    "r7-106": {
+     "kind": "dont_know",
+     "reply": "I don't know.",
+     "at": [],
+     "from": [],
+     "score": "right",
+     "why": "no_thing",
+     "proposer": null,
+     "across": false
+    },
+    "r7-107": {
+     "kind": "dont_know",
+     "reply": "I don't know.",
+     "at": [],
+     "from": [],
+     "score": "right",
+     "why": "no_thing",
+     "proposer": null,
+     "across": false
+    },
+    "r7-108": {
+     "kind": "dont_know",
+     "reply": "I don't know.",
+     "at": [],
+     "from": [],
+     "score": "right",
+     "why": "no_thing",
+     "proposer": null,
+     "across": false
+    },
+    "r7-109": {
+     "kind": "dont_know",
+     "reply": "I don't know.",
+     "at": [],
+     "from": [],
+     "score": "right",
+     "why": "no_thing",
+     "proposer": null,
+     "across": false
+    },
+    "r7-110": {
+     "kind": "dont_know",
+     "reply": "I don't know.",
+     "at": [],
+     "from": [],
+     "score": "right",
+     "why": "no_thing",
+     "proposer": null,
+     "across": false
+    },
+    "r7-111": {
+     "kind": "dont_know",
+     "reply": "I don't know.",
+     "at": [],
+     "from": [],
+     "score": "right",
+     "why": "no_thing",
+     "proposer": null,
+     "across": false
+    },
+    "r7-112": {
+     "kind": "dont_know",
+     "reply": "I don't know.",
+     "at": [],
+     "from": [],
+     "score": "right",
+     "why": "no_thing",
+     "proposer": null,
+     "across": false
+    },
+    "r7-113": {
+     "kind": "dont_know",
+     "reply": "I don't know.",
+     "at": [],
+     "from": [],
+     "score": "right",
+     "why": "no_thing",
+     "proposer": null,
+     "across": false
+    },
+    "r7-114": {
+     "kind": "dont_know",
+     "reply": "I don't know.",
+     "at": [],
+     "from": [],
+     "score": "right",
+     "why": "no_thing",
+     "proposer": null,
+     "across": false
+    },
+    "r7-115": {
+     "kind": "dont_know",
+     "reply": "I don't know.",
+     "at": [],
+     "from": [],
+     "score": "right",
+     "why": "no_thing",
+     "proposer": null,
+     "across": false
+    },
+    "r7-116": {
+     "kind": "dont_know",
+     "reply": "I don't know.",
+     "at": [],
+     "from": [],
+     "score": "right",
+     "why": "no_thing",
+     "proposer": null,
+     "across": false
+    },
+    "r7-117": {
+     "kind": "dont_know",
+     "reply": "I don't know.",
+     "at": [],
+     "from": [],
+     "score": "right",
+     "why": "no_thing",
+     "proposer": null,
+     "across": false
+    },
+    "r7-118": {
+     "kind": "dont_know",
+     "reply": "I don't know.",
+     "at": [],
+     "from": [],
+     "score": "right",
+     "why": "no_thing",
+     "proposer": null,
+     "across": false
+    },
+    "r7-119": {
+     "kind": "dont_know",
+     "reply": "I don't know.",
+     "at": [],
+     "from": [],
+     "score": "right",
+     "why": "no_thing",
+     "proposer": null,
+     "across": false
+    },
+    "r7-120": {
+     "kind": "dont_know",
+     "reply": "I don't know.",
+     "at": [],
+     "from": [],
+     "score": "right",
+     "why": "no_thing",
+     "proposer": null,
+     "across": false
+    },
+    "r7-121": {
+     "kind": "dont_know",
+     "reply": "I don't know.",
+     "at": [],
+     "from": [],
+     "score": "right",
+     "why": "no_thing",
+     "proposer": null,
+     "across": false
+    },
+    "r7-122": {
+     "kind": "dont_know",
+     "reply": "I don't know.",
+     "at": [],
+     "from": [],
+     "score": "right",
+     "why": "no_thing",
+     "proposer": null,
+     "across": false
+    },
+    "r7-123": {
+     "kind": "dont_know",
+     "reply": "I don't know.",
+     "at": [],
+     "from": [],
+     "score": "right",
+     "why": "no_thing",
+     "proposer": null,
+     "across": false
+    },
+    "r7-124": {
+     "kind": "dont_know",
+     "reply": "I don't know.",
+     "at": [],
+     "from": [],
+     "score": "right",
+     "why": "word_left_over",
+     "proposer": null,
+     "across": false
+    },
+    "r7-125": {
+     "kind": "dont_know",
+     "reply": "I don't know.",
+     "at": [],
+     "from": [],
+     "score": "right",
+     "why": "no_thing",
+     "proposer": null,
+     "across": false
+    },
+    "r7-126": {
+     "kind": "dont_know",
+     "reply": "I don't know.",
+     "at": [],
+     "from": [],
+     "score": "right",
+     "why": "no_thing",
+     "proposer": null,
+     "across": false
+    },
+    "r7-127": {
+     "kind": "dont_know",
+     "reply": "I don't know.",
+     "at": [],
+     "from": [],
+     "score": "right",
+     "why": "no_thing",
+     "proposer": null,
+     "across": false
+    },
+    "r7-128": {
+     "kind": "dont_know",
+     "reply": "I don't know.",
+     "at": [],
+     "from": [],
+     "score": "right",
+     "why": "no_thing",
+     "proposer": null,
+     "across": false
+    },
+    "r7-129": {
+     "kind": "dont_know",
+     "reply": "I don't know.",
+     "at": [],
+     "from": [],
+     "score": "right",
+     "why": "no_thing",
+     "proposer": null,
+     "across": false
+    },
+    "r7-130": {
+     "kind": "dont_know",
+     "reply": "I don't know.",
+     "at": [],
+     "from": [],
+     "score": "right",
+     "why": "no_attribute",
+     "proposer": null,
+     "across": false
+    },
+    "r7-131": {
+     "kind": "dont_know",
+     "reply": "I don't know.",
+     "at": [],
+     "from": [],
+     "score": "right",
+     "why": "no_thing",
+     "proposer": null,
+     "across": false
+    },
+    "r7-132": {
+     "kind": "dont_know",
+     "reply": "I don't know.",
+     "at": [],
+     "from": [],
+     "score": "right",
+     "why": "no_thing",
+     "proposer": null,
+     "across": false
+    },
+    "r7-133": {
+     "kind": "dont_know",
+     "reply": "I don't know.",
+     "at": [],
+     "from": [],
+     "score": "right",
+     "why": "no_thing",
+     "proposer": null,
+     "across": false
+    },
+    "r7-134": {
+     "kind": "dont_know",
+     "reply": "I don't know.",
+     "at": [],
+     "from": [],
+     "score": "right",
+     "why": "no_thing",
+     "proposer": null,
+     "across": false
+    },
+    "r7-135": {
+     "kind": "dont_know",
+     "reply": "I don't know.",
+     "at": [],
+     "from": [],
+     "score": "right",
+     "why": "word_left_over",
+     "proposer": null,
+     "across": false
+    },
+    "r7-136": {
+     "kind": "dont_know",
+     "reply": "I don't know.",
+     "at": [],
+     "from": [],
+     "score": "right",
+     "why": "no_thing",
+     "proposer": null,
+     "across": false
+    },
+    "r7-137": {
+     "kind": "dont_know",
+     "reply": "I don't know.",
+     "at": [],
+     "from": [],
+     "score": "right",
+     "why": "no_thing",
+     "proposer": null,
+     "across": false
+    },
+    "r7-138": {
+     "kind": "dont_know",
+     "reply": "I don't know.",
+     "at": [],
+     "from": [],
+     "score": "right",
+     "why": "no_thing",
+     "proposer": null,
+     "across": false
+    },
+    "r7-139": {
+     "kind": "dont_know",
+     "reply": "I don't know.",
+     "at": [],
+     "from": [],
+     "score": "right",
+     "why": "two_attributes",
+     "proposer": null,
+     "across": false
+    },
+    "r7-140": {
+     "kind": "dont_know",
+     "reply": "I don't know.",
+     "at": [],
+     "from": [],
+     "score": "right",
+     "why": "no_thing",
+     "proposer": null,
+     "across": false
+    },
+    "r7-141": {
+     "kind": "dont_know",
+     "reply": "I don't know.",
+     "at": [],
+     "from": [],
+     "score": "right",
+     "why": "no_thing",
+     "proposer": null,
+     "across": false
+    },
+    "r7-142": {
+     "kind": "dont_know",
+     "reply": "I don't know.",
+     "at": [],
+     "from": [],
+     "score": "right",
+     "why": "two_attributes",
+     "proposer": null,
+     "across": false
+    },
+    "r7-143": {
+     "kind": "dont_know",
+     "reply": "I don't know.",
+     "at": [],
+     "from": [],
+     "score": "right",
+     "why": "word_left_over",
+     "proposer": null,
+     "across": false
+    },
+    "r7-144": {
+     "kind": "dont_know",
+     "reply": "I don't know.",
+     "at": [],
+     "from": [],
+     "score": "right",
+     "why": "no_thing",
+     "proposer": null,
+     "across": false
+    },
+    "r7-145": {
+     "kind": "dont_know",
+     "reply": "I don't know.",
+     "at": [],
+     "from": [],
+     "score": "right",
+     "why": "type_of_named_header",
+     "proposer": null,
+     "across": false
+    },
+    "r7-146": {
+     "kind": "dont_know",
+     "reply": "I don't know.",
+     "at": [],
+     "from": [],
+     "score": "right",
+     "why": "no_thing",
+     "proposer": null,
+     "across": false
+    },
+    "r7-147": {
+     "kind": "dont_know",
+     "reply": "I don't know.",
+     "at": [],
+     "from": [],
+     "score": "right",
+     "why": "no_thing",
+     "proposer": null,
+     "across": false
+    },
+    "r7-148": {
+     "kind": "dont_know",
+     "reply": "I don't know.",
+     "at": [],
+     "from": [],
+     "score": "right",
+     "why": "no_thing",
+     "proposer": null,
+     "across": false
+    },
+    "r7-149": {
+     "kind": "dont_know",
+     "reply": "I don't know.",
+     "at": [],
+     "from": [],
+     "score": "right",
+     "why": "no_attribute",
+     "proposer": null,
+     "across": false
+    },
+    "r7-150": {
+     "kind": "dont_know",
+     "reply": "I don't know.",
+     "at": [],
+     "from": [],
+     "score": "right",
+     "why": "word_left_over",
+     "proposer": null,
+     "across": false
+    },
+    "r7-151": {
+     "kind": "dont_know",
+     "reply": "I don't know.",
+     "at": [],
+     "from": [],
+     "score": "right",
+     "why": "no_attribute",
+     "proposer": null,
+     "across": false
+    },
+    "r7-152": {
+     "kind": "dont_know",
+     "reply": "I don't know.",
+     "at": [],
+     "from": [],
+     "score": "right",
+     "why": "no_attribute",
+     "proposer": null,
+     "across": false
+    },
+    "r7-153": {
+     "kind": "dont_know",
+     "reply": "I don't know.",
+     "at": [],
+     "from": [],
+     "score": "right",
+     "why": "no_attribute",
+     "proposer": null,
+     "across": false
+    },
+    "r7-154": {
+     "kind": "dont_know",
+     "reply": "I don't know.",
+     "at": [],
+     "from": [],
+     "score": "right",
+     "why": "no_attribute",
+     "proposer": null,
+     "across": false
+    },
+    "r7-155": {
+     "kind": "dont_know",
+     "reply": "I don't know.",
+     "at": [],
+     "from": [],
+     "score": "right",
+     "why": "no_thing",
+     "proposer": null,
+     "across": false
+    },
+    "r7-156": {
+     "kind": "dont_know",
+     "reply": "I don't know.",
+     "at": [],
+     "from": [],
+     "score": "right",
+     "why": "no_thing",
+     "proposer": null,
+     "across": false
+    },
+    "r7-157": {
+     "kind": "dont_know",
+     "reply": "I don't know.",
+     "at": [],
+     "from": [],
+     "score": "right",
+     "why": "no_attribute",
+     "proposer": null,
+     "across": false
+    },
+    "r7-158": {
+     "kind": "dont_know",
+     "reply": "I don't know.",
+     "at": [],
+     "from": [],
+     "score": "right",
+     "why": "no_thing",
+     "proposer": null,
+     "across": false
+    },
+    "r7-159": {
+     "kind": "dont_know",
+     "reply": "I don't know.",
+     "at": [],
+     "from": [],
+     "score": "right",
+     "why": "no_thing",
+     "proposer": null,
+     "across": false
+    },
+    "r7-160": {
+     "kind": "dont_know",
+     "reply": "I don't know.",
+     "at": [],
+     "from": [],
+     "score": "right",
+     "why": "no_attribute",
+     "proposer": null,
+     "across": false
+    },
+    "r7-161": {
+     "kind": "disagree",
+     "reply": "1395 ; $1,450",
+     "at": [
+      {
+       "file": "finance/rate_card_2025.xlsx",
+       "cell": "Rates!C2"
+      },
+      {
+       "file": "finance/fee_schedule_2025.pdf",
+       "page": 1
+      }
+     ],
+     "from": [
+      "typed"
+     ],
+     "score": "right",
+     "why": "the files disagree",
+     "proposer": "the typed binder (rules)",
+     "across": true
+    },
+    "r7-162": {
+     "kind": "disagree",
+     "reply": "1920 ; $1,850",
+     "at": [
+      {
+       "file": "finance/rate_card_2025.xlsx",
+       "cell": "Rates!C3"
+      },
+      {
+       "file": "finance/fee_schedule_2025.pdf",
+       "page": 1
+      }
+     ],
+     "from": [
+      "typed"
+     ],
+     "score": "right",
+     "why": "the files disagree",
+     "proposer": "the typed binder (rules)",
+     "across": true
+    },
+    "r7-163": {
+     "kind": "disagree",
+     "reply": "2350 ; $2,200",
+     "at": [
+      {
+       "file": "finance/rate_card_2025.xlsx",
+       "cell": "Rates!C4"
+      },
+      {
+       "file": "finance/fee_schedule_2025.pdf",
+       "page": 1
+      }
+     ],
+     "from": [
+      "typed"
+     ],
+     "score": "right",
+     "why": "the files disagree",
+     "proposer": "the typed binder (rules)",
+     "across": true
+    },
+    "r7-164": {
+     "kind": "disagree",
+     "reply": "750 ; $780",
+     "at": [
+      {
+       "file": "finance/rate_card_2025.xlsx",
+       "cell": "Rates!C5"
+      },
+      {
+       "file": "finance/fee_schedule_2025.pdf",
+       "page": 1
+      }
+     ],
+     "from": [
+      "typed"
+     ],
+     "score": "right",
+     "why": "the files disagree",
+     "proposer": "the typed binder (rules)",
+     "across": true
+    },
+    "r7-165": {
+     "kind": "disagree",
+     "reply": "690 ; $640",
+     "at": [
+      {
+       "file": "finance/rate_card_2025.xlsx",
+       "cell": "Rates!C6"
+      },
+      {
+       "file": "finance/fee_schedule_2025.pdf",
+       "page": 1
+      }
+     ],
+     "from": [
+      "typed"
+     ],
+     "score": "right",
+     "why": "the files disagree",
+     "proposer": "the typed binder (rules)",
+     "across": true
+    },
+    "r7-166": {
+     "kind": "dont_know",
+     "reply": "I don't know.",
+     "at": [],
+     "from": [],
+     "score": "dont_know",
+     "why": "no_thing",
+     "proposer": null,
+     "across": false
+    },
+    "r7-167": {
+     "kind": "dont_know",
+     "reply": "I don't know.",
+     "at": [],
+     "from": [],
+     "score": "dont_know",
+     "why": "word_left_over",
+     "proposer": null,
+     "across": false
+    },
+    "r7-168": {
+     "kind": "disagree",
+     "reply": "525 ; $560",
+     "at": [
+      {
+       "file": "finance/rate_card_2025.xlsx",
+       "cell": "Rates!C9"
+      },
+      {
+       "file": "finance/fee_schedule_2025.pdf",
+       "page": 1
+      }
+     ],
+     "from": [
+      "typed"
+     ],
+     "score": "right",
+     "why": "the files disagree",
+     "proposer": "the typed binder (rules)",
+     "across": true
+    },
+    "r7-169": {
+     "kind": "dont_know",
+     "reply": "I don't know.",
+     "at": [],
+     "from": [],
+     "score": "dont_know",
+     "why": "no_attribute",
+     "proposer": null,
+     "across": false
+    },
+    "r7-170": {
+     "kind": "dont_know",
+     "reply": "I don't know.",
+     "at": [],
+     "from": [],
+     "score": "dont_know",
+     "why": "no_thing",
+     "proposer": null,
+     "across": false
+    },
+    "r7-171": {
+     "kind": "disagree",
+     "reply": "205 ; $195 per hour",
+     "at": [
+      {
+       "file": "finance/rate_card_2025.xlsx",
+       "cell": "Rates!C12"
+      },
+      {
+       "file": "finance/fee_schedule_2025.pdf",
+       "page": 2
+      }
+     ],
+     "from": [
+      "typed"
+     ],
+     "score": "right",
+     "why": "the files disagree",
+     "proposer": "the typed binder (rules)",
+     "across": true
+    },
+    "r7-172": {
+     "kind": "disagree",
+     "reply": "155 ; $150 per hour",
+     "at": [
+      {
+       "file": "finance/rate_card_2025.xlsx",
+       "cell": "Rates!C13"
+      },
+      {
+       "file": "finance/fee_schedule_2025.pdf",
+       "page": 2
+      }
+     ],
+     "from": [
+      "typed"
+     ],
+     "score": "right",
+     "why": "the files disagree",
+     "proposer": "the typed binder (rules)",
+     "across": true
+    },
+    "r7-173": {
+     "kind": "disagree",
+     "reply": "125 ; $120 per hour",
+     "at": [
+      {
+       "file": "finance/rate_card_2025.xlsx",
+       "cell": "Rates!C14"
+      },
+      {
+       "file": "finance/fee_schedule_2025.pdf",
+       "page": 2
+      }
+     ],
+     "from": [
+      "typed"
+     ],
+     "score": "right",
+     "why": "the files disagree",
+     "proposer": "the typed binder (rules)",
+     "across": true
+    },
+    "r7-174": {
+     "kind": "dont_know",
+     "reply": "I don't know.",
+     "at": [],
+     "from": [],
+     "score": "dont_know",
+     "why": "no_thing",
+     "proposer": null,
+     "across": false
+    },
+    "r7-175": {
+     "kind": "disagree",
+     "reply": "92 ; $90 per hour",
+     "at": [
+      {
+       "file": "finance/rate_card_2025.xlsx",
+       "cell": "Rates!C16"
+      },
+      {
+       "file": "finance/fee_schedule_2025.pdf",
+       "page": 2
+      }
+     ],
+     "from": [
+      "typed"
+     ],
+     "score": "right",
+     "why": "the files disagree",
+     "proposer": "the typed binder (rules)",
+     "across": true
+    },
+    "r7-176": {
+     "kind": "disagree",
+     "reply": "145 ; $140 per hour",
+     "at": [
+      {
+       "file": "finance/rate_card_2025.xlsx",
+       "cell": "Rates!C17"
+      },
+      {
+       "file": "finance/fee_schedule_2025.pdf",
+       "page": 2
+      }
+     ],
+     "from": [
+      "typed"
+     ],
+     "score": "right",
+     "why": "the files disagree",
+     "proposer": "the typed binder (rules)",
+     "across": true
+    },
+    "r7-177": {
+     "kind": "disagree",
+     "reply": "220 ; $210 per hour",
+     "at": [
+      {
+       "file": "finance/rate_card_2025.xlsx",
+       "cell": "Rates!C18"
+      },
+      {
+       "file": "finance/fee_schedule_2025.pdf",
+       "page": 2
+      }
+     ],
+     "from": [
+      "typed"
+     ],
+     "score": "right",
+     "why": "the files disagree",
+     "proposer": "the typed binder (rules)",
+     "across": true
+    },
+    "r7-178": {
+     "kind": "dont_know",
+     "reply": "I don't know.",
+     "at": [],
+     "from": [],
+     "score": "dont_know",
+     "why": "no_thing",
+     "proposer": null,
+     "across": false
+    },
+    "r7-179": {
+     "kind": "disagree",
+     "reply": "65 ; $60 per hour",
+     "at": [
+      {
+       "file": "finance/rate_card_2025.xlsx",
+       "cell": "Rates!C20"
+      },
+      {
+       "file": "finance/fee_schedule_2025.pdf",
+       "page": 2
+      }
+     ],
+     "from": [
+      "typed"
+     ],
+     "score": "right",
+     "why": "the files disagree",
+     "proposer": "the typed binder (rules)",
+     "across": true
+    },
+    "r7-180": {
+     "kind": "dont_know",
+     "reply": "I don't know.",
+     "at": [],
+     "from": [],
+     "score": "dont_know",
+     "why": "no_thing",
+     "proposer": null,
+     "across": false
+    },
+    "r7-181": {
+     "kind": "dont_know",
+     "reply": "I don't know.",
+     "at": [],
+     "from": [],
+     "score": "dont_know",
+     "why": "word_left_over",
+     "proposer": null,
+     "across": false
+    },
+    "r7-182": {
+     "kind": "answer",
+     "reply": "2026-02-27",
+     "at": [
+      {
+       "file": "projects/project_register.xlsx",
+       "cell": "Register!F4"
+      }
+     ],
+     "from": [
+      "typed"
+     ],
+     "score": "right",
+     "why": null,
+     "proposer": "the typed binder (rules)",
+     "across": false
+    },
+    "r7-183": {
+     "kind": "answer",
+     "reply": "11200",
+     "at": [
+      {
+       "file": "projects/project_register.xlsx",
+       "cell": "Register!G7"
+      }
+     ],
+     "from": [
+      "typed"
+     ],
+     "score": "right",
+     "why": null,
+     "proposer": "the typed binder (rules)",
+     "across": false
+    },
+    "r7-184": {
+     "kind": "answer",
+     "reply": "In progress",
+     "at": [
+      {
+       "file": "projects/project_register.xlsx",
+       "cell": "Register!E9"
+      }
+     ],
+     "from": [
+      "typed"
+     ],
+     "score": "right",
+     "why": null,
+     "proposer": "the typed binder (rules)",
+     "across": false
+    },
+    "r7-185": {
+     "kind": "answer",
+     "reply": "On hold",
+     "at": [
+      {
+       "file": "projects/project_register.xlsx",
+       "cell": "Register!E17"
+      }
+     ],
+     "from": [
+      "typed"
+     ],
+     "score": "right",
+     "why": null,
+     "proposer": "the typed binder (rules)",
+     "across": false
+    },
+    "r7-186": {
+     "kind": "answer",
+     "reply": "Owen Pritchard",
+     "at": [
+      {
+       "file": "projects/project_register.xlsx",
+       "cell": "Register!D19"
+      }
+     ],
+     "from": [
+      "typed"
+     ],
+     "score": "right",
+     "why": null,
+     "proposer": "the typed binder (rules)",
+     "across": false
+    },
+    "r7-187": {
+     "kind": "answer",
+     "reply": "8950",
+     "at": [
+      {
+       "file": "projects/project_register.xlsx",
+       "cell": "Register!G2"
+      }
+     ],
+     "from": [
+      "typed"
+     ],
+     "score": "right",
+     "why": null,
+     "proposer": "the typed binder (rules)",
+     "across": false
+    },
+    "r7-188": {
+     "kind": "answer",
+     "reply": "Priya Raman",
+     "at": [
+      {
+       "file": "projects/project_register.xlsx",
+       "cell": "Register!D5"
+      }
+     ],
+     "from": [
+      "typed"
+     ],
+     "score": "right",
+     "why": null,
+     "proposer": "the typed binder (rules)",
+     "across": false
+    },
+    "r7-189": {
+     "kind": "answer",
+     "reply": "Completed",
+     "at": [
+      {
+       "file": "projects/project_register.xlsx",
+       "cell": "Register!E8"
+      }
+     ],
+     "from": [
+      "typed"
+     ],
+     "score": "right",
+     "why": null,
+     "proposer": "the typed binder (rules)",
+     "across": false
+    },
+    "r7-190": {
+     "kind": "answer",
+     "reply": "Ingrid Solberg",
+     "at": [
+      {
+       "file": "projects/project_register.xlsx",
+       "cell": "Register!D10"
+      }
+     ],
+     "from": [
+      "typed"
+     ],
+     "score": "right",
+     "why": null,
+     "proposer": "the typed binder (rules)",
+     "across": false
+    },
+    "r7-191": {
+     "kind": "answer",
+     "reply": "7900",
+     "at": [
+      {
+       "file": "projects/project_register.xlsx",
+       "cell": "Register!G12"
+      }
+     ],
+     "from": [
+      "typed"
+     ],
+     "score": "right",
+     "why": null,
+     "proposer": "the typed binder (rules)",
+     "across": false
+    },
+    "r7-192": {
+     "kind": "answer",
+     "reply": "2026-04-17",
+     "at": [
+      {
+       "file": "projects/project_register.xlsx",
+       "cell": "Register!F15"
+      }
+     ],
+     "from": [
+      "typed"
+     ],
+     "score": "right",
+     "why": null,
+     "proposer": "the typed binder (rules)",
+     "across": false
+    },
+    "r7-193": {
+     "kind": "answer",
+     "reply": "4350",
+     "at": [
+      {
+       "file": "projects/project_register.xlsx",
+       "cell": "Register!G20"
+      }
+     ],
+     "from": [
+      "typed"
+     ],
+     "score": "right",
+     "why": null,
+     "proposer": "the typed binder (rules)",
+     "across": false
+    },
+    "r7-194": {
+     "kind": "answer",
+     "reply": "In progress",
+     "at": [
+      {
+       "file": "projects/project_register.xlsx",
+       "cell": "Register!E6"
+      }
+     ],
+     "from": [
+      "typed"
+     ],
+     "score": "right",
+     "why": null,
+     "proposer": "the typed binder (rules)",
+     "across": false
+    },
+    "r7-195": {
+     "kind": "dont_know",
+     "reply": "I don't know.",
+     "at": [],
+     "from": [],
+     "score": "dont_know",
+     "why": "no_thing",
+     "proposer": null,
+     "across": false
+    },
+    "r7-196": {
+     "kind": "dont_know",
+     "reply": "I don't know.",
+     "at": [],
+     "from": [],
+     "score": "dont_know",
+     "why": "no_thing",
+     "proposer": null,
+     "across": false
+    },
+    "r7-197": {
+     "kind": "dont_know",
+     "reply": "I don't know.",
+     "at": [],
+     "from": [],
+     "score": "dont_know",
+     "why": "no_thing",
+     "proposer": null,
+     "across": false
+    },
+    "r7-198": {
+     "kind": "dont_know",
+     "reply": "I don't know.",
+     "at": [],
+     "from": [],
+     "score": "right",
+     "why": "no_thing",
+     "proposer": null,
+     "across": false
+    },
+    "r7-199": {
+     "kind": "dont_know",
+     "reply": "I don't know.",
+     "at": [],
+     "from": [],
+     "score": "right",
+     "why": "two_things",
+     "proposer": null,
+     "across": false
+    },
+    "r7-200": {
+     "kind": "dont_know",
+     "reply": "I don't know.",
+     "at": [],
+     "from": [],
+     "score": "right",
+     "why": "no_thing",
+     "proposer": null,
+     "across": false
+    }
+   }
+  }
+ },
+ "network_attempts": 0,
+ "lines": {
+  "N": 81,
+  "N_right": 57,
+  "M": 34,
+  "M_right": 26,
+  "absent_dont_know": 60,
+  "answer_rows_right": 57,
+  "wrong": [],
+  "n65": 53,
+  "m70": 24,
+  "n_fitted": 26,
+  "across_fired": 13,
+  "across_on_disagree_rows": 13,
+  "across_on_other_rows": []
+ }
+}

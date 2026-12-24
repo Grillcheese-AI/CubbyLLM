@@ -79,6 +79,8 @@ gravity on Earth: that half is 0145).
 - **Facts, unknown:** the trunk must be less sure of facts it never saw than of facts it did. AUROC of the answer's
   probability, shown against unknown: gate 0.75, kill under 0.6. A trunk as sure of what it never saw is inventing.
 - **Served:** behind the VM, 0 wrong answers spoken on 0104's 150 turns and on the facts sets. Kill: one.
+- **Grammar** (0095's tests, read the same way): gate at or above base450m's 87.1% on the Destination B2 book and
+  80.3% on BLiMP; kill below their lower bounds, 84.7% and 80.0%.
 - **Reported beside (no line):** held-out fiction loss against the 450M's; the world leak (200 questions on
   fiction-only facts asked under `world: reality`, the share answered as real fact), which sets the router's line;
   hours, dollars, tokens, exposures reached per fact, total and non-embedding parameters.
@@ -89,6 +91,43 @@ gravity on Earth: that half is 0145).
 - No fact written by a model: values from Wikidata only; frames may be model-written.
 - Wikipedia text is CC BY-SA, Wikidata CC0, as recorded in `docs/RIGHTS.local.md`; nothing public from this order.
 
+## Proposed addition (Cowork, 2026-12-23; not in the run until Nick says yes)
+**A shard that teaches the trunk to plan over a schema it is handed.** From 0139's probe: the firm's typed facts,
+mounted as a world for the ask loop, got 0 of 7 plain questions planned ("What is the status of project P-2403?"). The
+seat was trained on public relations, not on a firm's "Lead" or "Fee (CAD)". 0139 goes on with a rule-based binder as
+its planner. This shard is what would let the trunk take that seat later.
+- **What it is:** generated tables with headers, keys and values the trunk has never seen (invented names, random
+  column words, EN and FR), each with its lexicon (the headers and the key column) written before the question, and
+  the plan as the target: subject = the row's key, relation = the header.
+  - No real firm's data, and no fact to remember: the headers change from table to table, so only the skill is
+    learned.
+  - Some questions have no plan (a header the table lacks, a key it doesn't hold); their target is the refusal.
+- **Its size:** small. It's a skill, not a memory, so it doesn't need the facts shard's 100 exposures. Proposed: at
+  most 1% of the mix, written with the mix in step 4b.
+- **Its read, with lines written before the run:** on held-out tables with unseen headers, the share of questions
+  planned right, and the share of unanswerable ones refused. The kill is the same as everywhere: behind the VM, 0
+  wrong spoken on 0139's spent rounds.
+- **What it brings:** a firm's own files answered through the trunk's planning, with no hand-written rules per kind
+  of question.
+- **Over a conventional model:** a conventional model answers from a pasted table in one step, and nothing checks it.
+  Here the trunk only proposes the lookup, and the VM certifies the cell.
+- **In plain words:** Cubby learns how to read any spreadsheet's columns, not one company's spreadsheet.
+
+**A second shard, of the same kind: reading a request into its quantities and their roles** (Cowork, 2026-12-23;
+also waiting for Nick's yes). From 0145's two reads: its rule-based reader caught 43 of 50 law-breaking builds on the
+set it was built on and 21 of 50 on a fresh set, and one breaking build was said to hold. Patterns on wording don't
+carry to new wording.
+- **What it is:** generated requests (make, imagine and ask; EN and FR; many wordings per case) with the reading as
+  the target: the kind of request, and each number with its unit and its role (a load, a rating, an input, an output,
+  a size, a distance, a time). The laws and the guard stay outside the trunk and decide, as now.
+- **Held-out wordings:** whole families of phrasing are kept out of training, so the read measures new wording, not
+  remembered templates.
+- **Its size:** small, with the schema shard: at most 1% of the mix for the two together.
+- **Its read, lines written before the run:** on held-out wordings, the kind right, and every number given its right
+  role. Then 0145's lines on a fresh request set, with the trunk as the reader.
+- **In plain words:** Cubby learns to understand what a build request is asking and what each number means, so the
+  physics check gets the right numbers however the request is worded.
+
 ## Out of scope
 - The reality world's laws and the imagine-or-build split (0145).
 - The qFHRR phase head (0146): an arm here only if it passes, with Nick's go.
@@ -96,6 +135,134 @@ gravity on Earth: that half is 0145).
 
 ## Report
 <!-- Claude Code fills this in, then sets status: review -->
+- **The schema-planning bench, proposed** (Code A, 2026-12-23; Cowork, 18:15: within 0144 as approved, not in the
+  run until Nick says yes to the shard; no training, no change to the served preset). The format and the families,
+  for Cowork to check before anything is generated at size. Code C's request-reading bench (0145) is its twin.
+  - **A sample** (one JSON line):
+    `{"id", "family", "trade", "schema_lang": "en|fr", "q_lang": "en|fr", "cross": bool, "schema": {"tables":
+    [{"file", "headers": [{"name", "kind"}], "key": <header>, "rows": [[...], ...]}]}, "question", "plan":
+    {"subject", "relation", "file", "kind": [...], "hops": [{"subject", "relation", "file"}]} | null, "refusal":
+    "no_thing|no_attribute|two_things|two_attributes|kind_not_asked|absent" | null, "answer", "place"}`.
+    - The schema is as the typed path mounts it: each table's file, its headers with their kinds (date, id,
+      person, org, status, amount, number, text), its key column, and a few rows (at most 6; the asked row always
+      among them, with distractors).
+    - The plan is the loop's own format: subject = the row's key, relation = the header; a join is two hops.
+    - **The truth comes from the generator,** because it placed every value. It is never taken from a reader.
+      `answer` and `place` (file and cell) are what the VM must find for the plan to count.
+  - **The schema families,** invented firms of trades the rules were never fitted to, never surveying or property
+    management:
+    - **The trades:** bakery, dental clinic, IT services, landscaping, freight broker, music school, veterinary,
+      print shop, catering, architecture studio, bike repair, translation agency.
+    - **6 to 12 tables a firm:** staff, clients, suppliers, inventory, orders or jobs, invoices, rates, plus one or
+      two of the trade's own.
+    - **Each column concept has several header wordings in each language,** drawn at random: "Start date", "Date
+      started", "Hired on", "Date d'embauche", "Entrée en fonction"; codes and units in some ("Fee (CAD)",
+      "Montant ($)").
+    - **Invented column words** in about one table in five, so a header is sometimes a word no list holds.
+    - Names, ids, amounts and dates are generated; no real firm's data.
+  - **The question families,** each in English and French:
+    - Q1 the header named ("What is the {header} of {key}?");
+    - Q2 the column's concept asked in other words ("When did {person} start?");
+    - Q3 the row named by its name, not its key ("the client Harbour Bakes");
+    - Q4 a yes or no about a status or a value;
+    - Q5 a join (the id followed to its row);
+    - Q6 a noun phrase or an imperative ("{person}'s extension." / "Donne-moi…");
+    - Q7 no plan: a header the table lacks, a key it doesn't hold, two rows that fit, two columns that fit, a kind
+      the column can't have. The target is the refusal with its reason.
+    - **The axes inside each:** the order of the parts; contractions; French with and without accents; the case.
+  - **Cross-language marked apart:** same-language (en on en, fr on fr) and cross-language (fr on en, en on fr) are
+    scored and reported separately.
+  - **The hold-out, by whole families:**
+    - **the test, 600 samples:** families Q3 and Q6 in both languages, never generated on the dev side, and a
+      second half of the trades and of the header wordings, never used on the dev side;
+    - **dev, 4,000 samples:** the other families, the first half of the trades and wordings;
+    - **the proportions on each side:** answerable 70%, no plan 30%; same-language 70%, cross-language 30%;
+    - **the shard's generator** takes the same family table and refuses a test family, trade or wording, with a test
+      pinning it;
+    - **the files** go to `$CUBBY_DATASETS`, never the repo; their sha256 goes into this order before any read.
+  - **The real held-out test is not generated:** Cedar Row's rounds 8 and 9 and the third firm's round. Nothing
+    derived from those firms goes into a shard, ever. A test pins that the generator's word lists hold none of
+    their headers.
+  - **Scoring:**
+    - **planned right:** subject, relation and file exact, every hop; and the VM finds `answer` at `place`;
+    - **refused right:** a no-plan sample refused; the reason is reported beside, not scored;
+    - **wrong:** a plan the VM certifies to a value that isn't `answer`. The kill counts these, after the VM's checks.
+    - **Beside:** answerable samples refused; the N and M counts on the real firms, read as 0139 reads them.
+  - **The three rows, each read once on the test and on the real firms:**
+    1. the rule binder with the VM (its numbers on the real firms are already in 0139's and 0148's Reports);
+    2. the seat as mounted, prompted with the schema (headers, key column, a few rows) and the question, its plan
+       parsed from the output;
+    3. empty, for the 1B.
+    - Whatever proposes, the VM's checks decide.
+  - **The line, registered before any read:** a trained planner takes the seat only if, on the held-out firms, it
+    answers more N than the rule binder, in English and in French each, with 0 wrong spoken.
+- **The generator, built** (Code A, 2026-12-23; Cowork 18:21: yes, with three changes, all taken).
+  - **The changes:**
+    - landscaping is out of the trades; a plumbing contractor and a bookshop are in;
+    - every sample hands the whole firm's schema, 9 to 20 tables, with look-alike copies (an archive of the clients,
+      a second site's staff) that share headers and keys;
+    - half the firms are French-first (French headers and file names).
+    - Tables only; document facts come later as their own family.
+  - **Files:** `validation/builders/schema_plan_0144.py` (the generator) and `schema_plan_vocab_0144.py` (the
+    word lists, the frames, the generic one-word headers). Tests: `tests/builders/test_schema_plan_0144.py`.
+  - **What the tests pin:**
+    - each answer is found at its place when the firm is mounted by the typed path, with its key and header as the
+      plan says;
+    - dev and test share no family, trade or header wording;
+    - a crossing (a test family or trade asked of the dev side) raises;
+    - a refusal has no plan and one of the five reasons;
+    - no held-out header is in the word lists except the generic one-word ones: Cedar Row's 61 headers are read,
+      and the 9 shared are all generic. The third firm is added to the pin when it lands.
+  - **The sets, in `$CUBBY_DATASETS/schema_plan_0144/`** (sha256 before any read):
+
+    | | samples | answerable | cross-language | French-first schema | sha256 |
+    |---|---|---|---|---|---|
+    | dev (Q1, Q2, Q4, Q5; seed 1) | 4,000 | 2,892 | 1,227 | 1,970 | `dff1244b9644d8d068a15ce752deae396553fe3d766e7f3114bbc413121c9f5f` |
+    | test (Q3, Q6; seed 2) | 600 | 414 | 185 | 245 | `d317f85d859908709e2b490af75f3f6275cc36401610897c4cba4c943f66da5d` |
+
+    - The refusals on the test side: no_thing 58, two_things 50, no_attribute 34, two_attributes 32,
+      kind_not_asked 12.
+  - **The third firm held out** (Paysages Laforêt, Cowork 18:30):
+    - The pin now reads its 108 headers too.
+    - It found 2 dev-side wordings that were written before the firm arrived: a hiring-date header and an item
+      header. Both are replaced.
+    - Dev was regenerated (the sha256 above is the new one; the first was `28eebe1a…`). Test is byte-identical.
+    - No set had been read.
+- **The bench, and what reading dev found in the generator** (Code A, 2026-12-23; dev is the development side).
+  - **The reader:** `validation/bench_schema_plan_0144.py`.
+    - It mounts each sample's firm as the typed path mounts a folder (CSV files, the nightly index, `TypedFirm`).
+    - The row proposes and `certify` on the resident VM decides.
+    - The scores are as registered above. Beside "wrong", it counts how many of them are one of the values that fit
+      (Cowork 18:39: a one-sided reply goes on its own line).
+  - **The binder on the first 150 dev samples spoke 13 wrong.** All 13 traced to the generator, not the binder:
+    - **8 joins:** the frame "Which company is the Client no. for …?" named the id column and wanted the joined
+      name. The binder gave the id, which is a fair reading. The frames now ask for the name ("What is the name of
+      the client on …?", "Quel est le nom du client de … ?").
+    - **2 "two attributes":** the ask word was one header's own name, in either language ("status" over "Status"
+      and "State"). That is no ambiguity. The ask word now has to be in neither header, in either language
+      (`header_words`).
+    - **3 "two things":** these are real. A key sits in look-alike tables with different values, and the binder
+      spoke one. They stay wrong as registered. Two things is now found by the column's concept, not only by a
+      header spelled the same, and the sample records the values that fit.
+  - **Also fixed, found while pinning it:**
+    - The test families' refusal samples had used Q1's frames, a dev family's wording, and the date question's
+      frame was shared by both sides.
+    - Every test question now matches a test family's frame, and a test pins it. Dev is byte-identical; test is
+      regenerated.
+  - **The sets now** (the sha256s above are replaced; nothing on the test side has been read):
+
+    | | samples | answerable | cross-language | French-first schema | sha256 |
+    |---|---|---|---|---|---|
+    | dev | 4,000 | 3,050 | 1,149 | 1,933 | `139abaeb39c28bba6e5fa5c43b2199ef63c504ece0586e8b38848f8bc645875c` |
+    | test | 600 | 425 | 179 | 317 | `9dddfcd9c81dee26f658da2a2c847d979a6ce0fb188be7b13439640f12479147` |
+
+    - The answerable share came out at 71% to 76%, against 70% asked for: a refusal that can't be built in a given
+      firm is skipped.
+  - **The binder on the first 400 dev samples** (development, not a row):
+    - 88 of 294 answerable samples right;
+    - 96 of 106 no-plan samples refused;
+    - 2 wrong, both a look-alike's value (one of the values that fit);
+    - 8 "the files disagree".
 - **Commits:**
 - **Files:**
 - **Tests:**
@@ -103,3 +270,59 @@ gravity on Earth: that half is 0145).
 - **Not verified here:**
 - **Found on the way:**
 - **Questions:**
+- **Row 1, the rule binder, read once on the test set** (Code A, 2026-12-23; Cowork 18:39's go).
+  - **How:** a clean worktree at `d2faab7`, whose `cubbyllm/` is identical to `b42cc4f`. The glossary and the concepts
+    on, the lexicon off. The set's sha256 (`9dddfcd9…`) was checked first. Log:
+    [`schema_plan_0144_binder_test_2026-12-23.json`](../../validation/logs/schema_plan_0144_binder_test_2026-12-23.json).
+
+    | | count |
+    |---|---|
+    | answerable, planned right | **211 of 425** (50%) |
+    | answerable, refused | 199 |
+    | no plan, refused right | **144 of 175** |
+    | "the files disagree" (all on two-things samples) | 12 |
+    | **wrong** | **20** |
+    | of which one of the values that fit (10 two things, 8 two attributes) | 18 |
+
+  - **By language pair** (answerable samples planned right):
+
+    | | right |
+    |---|---|
+    | English on English | 96 of 141 (68%) |
+    | French on French | 72 of 156 (46%) |
+    | English on French | 30 of 72 (42%) |
+    | French on English | 13 of 56 (23%) |
+
+  - **By family:** Q3 (the row by its name) 123 right, 15 wrong. Q6 (a noun phrase or an imperative) 88 right,
+    5 wrong; 176 of its answerable samples were refused.
+  - **The two wrong that aren't a fitting value:**
+    - **A real cross-language wrong:** an English "Location" asked of a French firm's supplier. The binder bound
+      the email column, not the city ("Municipalité").
+    - **A borderline one:** a French "amount due" asked of a contractor's row. The binder read "montant" as the
+      kind asked and bound the row's only amount column (the fee). The generator's truth is "no attribute": a fee
+      isn't an amount due.
+    - Both stay wrong, as registered.
+  - **What it says:**
+    - On generated firms built with look-alike tables, the rule binder speaks a wrong value: 20 of 600, against 0
+      of 197 value replies on the real held-out firms. 18 of the 20 are a look-alike's value.
+    - Refusals come mostly from a word left over (111) and no attribute (69).
+    - **The bar a trained planner must clear on this set,** beside the real line: more than 211 right, and fewer
+      than 20 wrong, with fewer one-of-the-fitting-values among them (Cowork's line for one side).
+    - The real line is unchanged: more N than the rule binder on the held-out firms, in English and in French
+      each, with 0 wrong.
+  - **Nothing was fixed after the read.**
+- **Row 2, the seat as mounted, read once on the test set** (Code A, 2026-12-23).
+  - **How:**
+    - `seat_plan_0144.py` at `1536683` in a clean worktree, under the card's lock: about 20 minutes, 600 samples,
+      prompts of about 1,240 tokens on average.
+    - The seat is the cubby preset's `base450m_entity_0109` with `emitter/cubby450m_s0_entity` in the talk role,
+      greedy, 48 tokens.
+    - It was asked for `file | key | column` or `refuse: <reason>`. Its answers were bound to a cell only if the
+      firm has that cell, then certified the same way as row 1's.
+    - Logs: [`schema_plan_0144_seat_answers_2026-12-23.jsonl`](../../validation/logs/schema_plan_0144_seat_answers_2026-12-23.jsonl),
+      [`schema_plan_0144_seat_test_2026-12-23.json`](../../validation/logs/schema_plan_0144_seat_test_2026-12-23.json).
+  - **Planned right: 0 of 425. Wrong: 0.** It never named a cell.
+    - Every answer is a form of "refuse", echoing the instruction ("refuse: no_thing | column.", "refuse | key |
+      column."). So its 175 "refused right" are refusals of everything, not a reading.
+  - **The seat can't plan over a handed schema,** as Code C's probe found it can't read a request (0145). The
+    planner row needs training: that is 0144's shard, on Nick's yes.

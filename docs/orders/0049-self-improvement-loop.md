@@ -401,3 +401,14 @@ should route each reason to the part that can fix it.
 - **What it brings, in plain words:** every "I don't know" becomes a to-do item for the part of Cubby that can fix it.
 
 Nothing else changes here.
+
+## Cowork's note (2026-12-22): MindForge's online learning, Nick's rule
+Nick: "yes as long as it is not creative work". MindForge (CubeMind's hypernetwork that forges LoRA adapters from a
+block-code context; its B basis keeps learning at inference by a normalized least-mean-squares update) is held to this
+loop's rule when it comes into Cubby:
+- **Outside creative work:** the online update takes only what the VM certified, and its state is committed through the
+  same gates as any other change (kept as a candidate, promoted on its line, recorded with both clocks).
+- **In creative work** (an imagined world, 0145): no certified answer exists, so it learns freely, but its state stays
+  with the imagined world it was learned in and never reaches an answer about the real world.
+
+Nothing else changes here.

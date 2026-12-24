@@ -1,0 +1,22 @@
+{
+ "order": "0131",
+ "what": "A1 pooled by channel (64 a window), tuning half",
+ "runs": {
+  "10_off": {
+   "a1_pooled": 0.552,
+   "dims": 321
+  },
+  "clean_off": {
+   "a1_pooled": 0.6863,
+   "dims": 321
+  },
+  "clean_off_a1_02": {
+   "a1_pooled": 0.7189,
+   "dims": 321
+  },
+  "10_off_a1_02": {
+   "a1_pooled": 0.5986,
+   "dims": 321
+  }
+ }
+}

@@ -1,0 +1,44 @@
+# cubbyllm/worlds/firm/glossary_office.txt -- order 0139: general office and table words, English and French.
+# Source: written by Code A on 2026-12-23 from common office, invoicing, HR, equipment and project vocabulary, in
+# both languages with their usual inflections and synonyms, and the framing words people ask with mapped to the
+# header concepts they mean ("where does it stand" -> status; "worth" -> a fee). Not drawn from any one firm's
+# files: a firm's headers are a subset of it. Read with CB_FIRM_GLOSSARY=1 (words.alts); it only widens what the
+# words match, and never answers by itself.
+# One group a line: words separated by spaces (accents folded, as words.fold does). Lines starting with # are notes.
+status statuses state stage progress stand standing statut statuts etat etats avancement situation
+cost costs coute coutent couter cout couts fee fees honoraires tarif tarifs rate rates taux charge charges charged bill bills billed billing factures facturer facture worth amount amounts montant montants price prix
+account accounts compte comptes
+title titles name heading titre titres intitule nom
+assigned assign assigns assignment attribue attribuee attribues affecte affectee affectation
+start started starts starting begin began begins commence commencee commencer debut debute debutera
+end ended ends ending stop stopped stops ceased fin finit termine terminee terminer cesse arret
+reason reasons why cause raison raisons motif motifs pourquoi
+year years annee annees since depuis
+day days daily per jour jours journalier journaliere quotidien quotidienne
+hour hours hourly heure heures horaire horaires
+client clients customer customers sent billed recipient destinataire envoye envoyee
+manager managers lead leads head heads leader directs directed dirige dirigee diriger gestionnaire chef responsable running runs
+open opens opened closed closes ouvert ouverte ouverts ferme fermee fermes fermeture ouverture
+holiday holidays feast ferie feries fete fetes conge
+licence license plate plates registration plaque immatriculation
+zone zones area areas sector secteur secteurs
+survey surveys surveying topographic leve leves releve releves arpentage topographique topographiques
+certificate certificates certification certified certificat certificats brevet
+surcharge surcharges supplement supplements majoration majorations
+purchase purchased purchases bought acquired achat achats achete achetee acquis
+expire expires expired expiry expiration echeance echu expire expiree
+advanced avance avancee avances superieur
+unit units unite unites
+suv vus
+phone telephone tel mobile cellulaire portable
+address adresse adresses
+due owing outstanding exigible du
+paid payment payments settled paye payee paiement paiements regle
+deadline deadlines delai delais limite due echeance echeances
+contact contacts interlocuteur
+employee employees staff hire hired personnel employe employes embauche embauchee
+department departments service services
+location located where lieu emplacement situe situee ou
+quantity quantities count nombre quantite quantites
+total totals sum somme
+number numbers no nos num numero numeros

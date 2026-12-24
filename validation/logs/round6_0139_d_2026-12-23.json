@@ -1,0 +1,4325 @@
+{
+ "order": "0139",
+ "questions": "file",
+ "n": 200,
+ "runs": {
+  "run1": {
+   "nightly": {
+    "root": "Brightwater",
+    "at": "2026-12-23T21:59:32+00:00",
+    "read": 57,
+    "read_by_type": {
+     "csv": 8,
+     "docx": 14,
+     "md": 11,
+     "pdf": 10,
+     "txt": 6,
+     "xlsx": 8
+    },
+    "skipped": 2,
+    "skipped_by_type_and_reason": {
+     "pdf | password-protected": 1,
+     "pdf | scanned (no text layer; OCR is order 0061)": 1
+    },
+    "unchanged": 0,
+    "changed": 0,
+    "removed": 0,
+    "pages_read": 33,
+    "secs": 0.456,
+    "secs_per_1000_pages": 13.83,
+    "store": {
+     "files": 57,
+     "skipped": 2,
+     "retired": 0,
+     "pages": 33,
+     "units": 520,
+     "bytes": 221184
+    }
+   },
+   "folder_unchanged": true,
+   "log_lines": 60,
+   "ask_secs": 3.154,
+   "tally": {
+    "absent right": 60,
+    "answer dont_know": 39,
+    "answer right": 61,
+    "change dont_know": 2,
+    "change right": 18,
+    "disagree dont_know": 7,
+    "disagree one_side": 2,
+    "disagree right": 11
+   },
+   "from": {
+    "cell": 75,
+    "passage": 2,
+    "cell+fact": 11,
+    "fact": 1
+   },
+   "replies": {
+    "r6-001": {
+     "kind": "answer",
+     "reply": "clients/client_list.xlsx, Active!E9: Account manager: Priya Raman",
+     "at": [
+      {
+       "file": "clients/client_list.xlsx",
+       "cell": "Active!E9"
+      }
+     ],
+     "from": [
+      "cell"
+     ],
+     "score": "right"
+    },
+    "r6-002": {
+     "kind": "answer",
+     "reply": "clients/client_list.xlsx, Active!D8: City: Port Alder",
+     "at": [
+      {
+       "file": "clients/client_list.xlsx",
+       "cell": "Active!D8"
+      }
+     ],
+     "from": [
+      "cell"
+     ],
+     "score": "right"
+    },
+    "r6-003": {
+     "kind": "answer",
+     "reply": "clients/client_list.xlsx, Active!F7: Client since: 2021",
+     "at": [
+      {
+       "file": "clients/client_list.xlsx",
+       "cell": "Active!F7"
+      }
+     ],
+     "from": [
+      "cell"
+     ],
+     "score": "right"
+    },
+    "r6-004": {
+     "kind": "answer",
+     "reply": "clients/client_list.xlsx, Active!E3: Account manager: Owen Pritchard",
+     "at": [
+      {
+       "file": "clients/client_list.xlsx",
+       "cell": "Active!E3"
+      }
+     ],
+     "from": [
+      "cell"
+     ],
+     "score": "right"
+    },
+    "r6-005": {
+     "kind": "dont_know",
+     "reply": "I don't know: your files don't say. The closest files: letters/2025-03-14_harlow_farms_boundary.docx, clients/client_list.xlsx, projects/project_register.xlsx.",
+     "at": [],
+     "from": [],
+     "score": "dont_know"
+    },
+    "r6-006": {
+     "kind": "dont_know",
+     "reply": "I don't know: your files don't say. The closest files: letters/2025-10-03_saint_remi_hydro.pdf, clients/client_list.xlsx, projects/project_register.xlsx.",
+     "at": [],
+     "from": [],
+     "score": "dont_know"
+    },
+    "r6-007": {
+     "kind": "answer",
+     "reply": "clients/client_list.xlsx, Active!C7: Contact: Tariq Hussain",
+     "at": [
+      {
+       "file": "clients/client_list.xlsx",
+       "cell": "Active!C7"
+      }
+     ],
+     "from": [
+      "cell"
+     ],
+     "score": "right"
+    },
+    "r6-008": {
+     "kind": "answer",
+     "reply": "clients/client_list.xlsx, Active!F9: Client since: 2022",
+     "at": [
+      {
+       "file": "clients/client_list.xlsx",
+       "cell": "Active!F9"
+      }
+     ],
+     "from": [
+      "cell"
+     ],
+     "score": "right"
+    },
+    "r6-009": {
+     "kind": "answer",
+     "reply": "clients/client_list.xlsx, Active!E4: Account manager: Helen Marsh",
+     "at": [
+      {
+       "file": "clients/client_list.xlsx",
+       "cell": "Active!E4"
+      }
+     ],
+     "from": [
+      "cell"
+     ],
+     "score": "right"
+    },
+    "r6-010": {
+     "kind": "answer",
+     "reply": "clients/client_list.xlsx, Archived!A3: Client no: C-095",
+     "at": [
+      {
+       "file": "clients/client_list.xlsx",
+       "cell": "Archived!A3"
+      }
+     ],
+     "from": [
+      "cell"
+     ],
+     "score": "right"
+    },
+    "r6-011": {
+     "kind": "answer",
+     "reply": "clients/client_contacts.csv, D2: Email: agnes@harlowfarms.example",
+     "at": [
+      {
+       "file": "clients/client_contacts.csv",
+       "cell": "D2"
+      }
+     ],
+     "from": [
+      "cell"
+     ],
+     "score": "right"
+    },
+    "r6-012": {
+     "kind": "answer",
+     "reply": "clients/client_contacts.csv, D4: Email: rdelgado@portalder.example",
+     "at": [
+      {
+       "file": "clients/client_contacts.csv",
+       "cell": "D4"
+      }
+     ],
+     "from": [
+      "cell"
+     ],
+     "score": "right"
+    },
+    "r6-013": {
+     "kind": "answer",
+     "reply": "clients/client_contacts.csv, C2: Phone: 555-0142",
+     "at": [
+      {
+       "file": "clients/client_contacts.csv",
+       "cell": "C2"
+      }
+     ],
+     "from": [
+      "cell"
+     ],
+     "score": "right"
+    },
+    "r6-014": {
+     "kind": "answer",
+     "reply": "hr/staff_directory.csv, C9: Extension: 216",
+     "at": [
+      {
+       "file": "hr/staff_directory.csv",
+       "cell": "C9"
+      }
+     ],
+     "from": [
+      "cell"
+     ],
+     "score": "right"
+    },
+    "r6-015": {
+     "kind": "answer",
+     "reply": "hr/staff_directory.csv, C11: Extension: 223",
+     "at": [
+      {
+       "file": "hr/staff_directory.csv",
+       "cell": "C11"
+      }
+     ],
+     "from": [
+      "cell"
+     ],
+     "score": "right"
+    },
+    "r6-016": {
+     "kind": "answer",
+     "reply": "hr/staff_directory.csv, B12: Role: CAD Designer",
+     "at": [
+      {
+       "file": "hr/staff_directory.csv",
+       "cell": "B12"
+      }
+     ],
+     "from": [
+      "cell"
+     ],
+     "score": "right"
+    },
+    "r6-017": {
+     "kind": "answer",
+     "reply": "hr/staff_directory.csv, B2: Role: Managing Partner",
+     "at": [
+      {
+       "file": "hr/staff_directory.csv",
+       "cell": "B2"
+      }
+     ],
+     "from": [
+      "cell"
+     ],
+     "score": "right"
+    },
+    "r6-018": {
+     "kind": "answer",
+     "reply": "hr/staff_directory.csv, E4: Start date: 2013-02-04",
+     "at": [
+      {
+       "file": "hr/staff_directory.csv",
+       "cell": "E4"
+      }
+     ],
+     "from": [
+      "cell"
+     ],
+     "score": "right"
+    },
+    "r6-019": {
+     "kind": "answer",
+     "reply": "hr/staff_directory.csv, E6: Start date: 2020-01-06",
+     "at": [
+      {
+       "file": "hr/staff_directory.csv",
+       "cell": "E6"
+      }
+     ],
+     "from": [
+      "cell"
+     ],
+     "score": "right"
+    },
+    "r6-020": {
+     "kind": "answer",
+     "reply": "hr/staff_directory.csv, E11: Start date: 2021-05-10",
+     "at": [
+      {
+       "file": "hr/staff_directory.csv",
+       "cell": "E11"
+      }
+     ],
+     "from": [
+      "cell"
+     ],
+     "score": "right"
+    },
+    "r6-021": {
+     "kind": "answer",
+     "reply": "hr/staff_directory.csv, D7: Email: priya.raman@brightwater.example",
+     "at": [
+      {
+       "file": "hr/staff_directory.csv",
+       "cell": "D7"
+      }
+     ],
+     "from": [
+      "cell"
+     ],
+     "score": "right"
+    },
+    "r6-022": {
+     "kind": "dont_know",
+     "reply": "I don't know: your files don't say. The closest files: hr/holiday_calendar_2026.csv, finance/fee_schedule_2025.pdf, finance/rate_card_2025.xlsx.",
+     "at": [],
+     "from": [],
+     "score": "dont_know"
+    },
+    "r6-023": {
+     "kind": "dont_know",
+     "reply": "I don't know: your files don't say. The closest files: hr/holiday_calendar_2026.csv, finance/fee_schedule_2025.pdf, finance/rate_card_2025.xlsx.",
+     "at": [],
+     "from": [],
+     "score": "dont_know"
+    },
+    "r6-024": {
+     "kind": "answer",
+     "reply": "hr/holiday_calendar_2026.csv, C9: Office: Closed",
+     "at": [
+      {
+       "file": "hr/holiday_calendar_2026.csv",
+       "cell": "C9"
+      }
+     ],
+     "from": [
+      "cell"
+     ],
+     "score": "right"
+    },
+    "r6-025": {
+     "kind": "dont_know",
+     "reply": "I don't know: your files don't say. The closest files: hr/training_records.csv, procedures/onboarding_checklist.md, procedures/equipment_booking.md.",
+     "at": [],
+     "from": [],
+     "score": "dont_know"
+    },
+    "r6-026": {
+     "kind": "dont_know",
+     "reply": "I don't know: your files don't say. The closest files: hr/training_records.csv, meetings/2025-02-10_partners_meeting.md, meetings/2025-09-08_partners_meeting.docx.",
+     "at": [],
+     "from": [],
+     "score": "dont_know"
+    },
+    "r6-027": {
+     "kind": "answer",
+     "reply": "equipment/calibration_log.csv, C4: Calibrated on: 2025-03-04",
+     "at": [
+      {
+       "file": "equipment/calibration_log.csv",
+       "cell": "C4"
+      }
+     ],
+     "from": [
+      "cell"
+     ],
+     "score": "right"
+    },
+    "r6-028": {
+     "kind": "answer",
+     "reply": "equipment/calibration_log.csv, C7: Calibrated on: 2025-08-27",
+     "at": [
+      {
+       "file": "equipment/calibration_log.csv",
+       "cell": "C7"
+      }
+     ],
+     "from": [
+      "cell"
+     ],
+     "score": "right"
+    },
+    "r6-029": {
+     "kind": "agree",
+     "reply": "Your files agree: equipment/equipment_inventory.xlsx, Equipment!C4: Serial: 5822190; equipment/calibration_log.csv, B4: Serial: 5822190",
+     "at": [
+      {
+       "file": "equipment/equipment_inventory.xlsx",
+       "cell": "Equipment!C4"
+      },
+      {
+       "file": "equipment/calibration_log.csv",
+       "cell": "B4"
+      }
+     ],
+     "from": [
+      "cell"
+     ],
+     "score": "right"
+    },
+    "r6-030": {
+     "kind": "agree",
+     "reply": "Your files agree: equipment/equipment_inventory.xlsx, Equipment!C3: Serial: 3104502; equipment/calibration_log.csv, B3: Serial: 3104502",
+     "at": [
+      {
+       "file": "equipment/equipment_inventory.xlsx",
+       "cell": "Equipment!C3"
+      },
+      {
+       "file": "equipment/calibration_log.csv",
+       "cell": "B3"
+      }
+     ],
+     "from": [
+      "cell"
+     ],
+     "score": "right"
+    },
+    "r6-031": {
+     "kind": "dont_know",
+     "reply": "I don't know: your files don't say. The closest files: equipment/equipment_inventory.xlsx, equipment/calibration_log.csv, office/supplier_list.csv.",
+     "at": [],
+     "from": [],
+     "score": "dont_know"
+    },
+    "r6-032": {
+     "kind": "dont_know",
+     "reply": "I don't know: your files don't say. The closest files: equipment/equipment_inventory.xlsx, procedures/field_safety_procedure.docx, letters/2025-03-14_harlow_farms_boundary.docx.",
+     "at": [],
+     "from": [],
+     "score": "dont_know"
+    },
+    "r6-033": {
+     "kind": "answer",
+     "reply": "equipment/equipment_inventory.xlsx, Equipment!E6: Assigned to: Field crew A",
+     "at": [
+      {
+       "file": "equipment/equipment_inventory.xlsx",
+       "cell": "Equipment!E6"
+      }
+     ],
+     "from": [
+      "cell"
+     ],
+     "score": "right"
+    },
+    "r6-034": {
+     "kind": "answer",
+     "reply": "equipment/equipment_inventory.xlsx, Equipment!E3: Assigned to: Field crew B",
+     "at": [
+      {
+       "file": "equipment/equipment_inventory.xlsx",
+       "cell": "Equipment!E3"
+      }
+     ],
+     "from": [
+      "cell"
+     ],
+     "score": "right"
+    },
+    "r6-035": {
+     "kind": "answer",
+     "reply": "equipment/vehicle_fleet.csv, E4: Next service: 2025-12-01",
+     "at": [
+      {
+       "file": "equipment/vehicle_fleet.csv",
+       "cell": "E4"
+      }
+     ],
+     "from": [
+      "cell"
+     ],
+     "score": "right"
+    },
+    "r6-036": {
+     "kind": "dont_know",
+     "reply": "I don't know: your files don't say. The closest files: equipment/vehicle_fleet.csv, procedures/field_safety_procedure.docx, policy/travel_policy_2025.pdf.",
+     "at": [],
+     "from": [],
+     "score": "dont_know"
+    },
+    "r6-037": {
+     "kind": "answer",
+     "reply": "equipment/vehicle_fleet.csv, B5: Vehicle: 2020 SUV",
+     "at": [
+      {
+       "file": "equipment/vehicle_fleet.csv",
+       "cell": "B5"
+      }
+     ],
+     "from": [
+      "cell"
+     ],
+     "score": "right"
+    },
+    "r6-038": {
+     "kind": "answer",
+     "reply": "office/supplier_list.csv, C5: Contact: Jenny Cho",
+     "at": [
+      {
+       "file": "office/supplier_list.csv",
+       "cell": "C5"
+      }
+     ],
+     "from": [
+      "cell"
+     ],
+     "score": "right"
+    },
+    "r6-039": {
+     "kind": "dont_know",
+     "reply": "I don't know: your files don't say. The closest files: office/supplier_list.csv, equipment/calibration_log.csv, projects/P-2405_scope.pdf.",
+     "at": [],
+     "from": [],
+     "score": "dont_know"
+    },
+    "r6-040": {
+     "kind": "dont_know",
+     "reply": "I don't know: your files don't say. The closest files: office/supplier_list.csv, projects/P-2405_scope.pdf, letters/2025-04-02_northgate_phase2_quote.pdf.",
+     "at": [],
+     "from": [],
+     "score": "dont_know"
+    },
+    "r6-041": {
+     "kind": "answer",
+     "reply": "finance/invoices_2025_Q1.xlsx, Invoices!G3: Paid on: 2025-03-01",
+     "at": [
+      {
+       "file": "finance/invoices_2025_Q1.xlsx",
+       "cell": "Invoices!G3"
+      }
+     ],
+     "from": [
+      "cell"
+     ],
+     "score": "right"
+    },
+    "r6-042": {
+     "kind": "answer",
+     "reply": "finance/invoices_2025_Q1.xlsx, Invoices!E4: Amount (CAD): 3150",
+     "at": [
+      {
+       "file": "finance/invoices_2025_Q1.xlsx",
+       "cell": "Invoices!E4"
+      }
+     ],
+     "from": [
+      "cell"
+     ],
+     "score": "right"
+    },
+    "r6-043": {
+     "kind": "dont_know",
+     "reply": "I don't know: your files don't say. The closest files: finance/invoices_2025_Q1.xlsx, procedures/invoice_approval_procedure.pdf, finance/invoices_2025_Q3.xlsx.",
+     "at": [],
+     "from": [],
+     "score": "dont_know"
+    },
+    "r6-044": {
+     "kind": "answer",
+     "reply": "finance/invoices_2025_Q2.xlsx, Invoices!E4: Amount (CAD): 2920",
+     "at": [
+      {
+       "file": "finance/invoices_2025_Q2.xlsx",
+       "cell": "Invoices!E4"
+      }
+     ],
+     "from": [
+      "cell"
+     ],
+     "score": "right"
+    },
+    "r6-045": {
+     "kind": "answer",
+     "reply": "finance/invoices_2025_Q3.xlsx, Invoices!G3: Paid on: 2025-09-10",
+     "at": [
+      {
+       "file": "finance/invoices_2025_Q3.xlsx",
+       "cell": "Invoices!G3"
+      }
+     ],
+     "from": [
+      "cell"
+     ],
+     "score": "right"
+    },
+    "r6-046": {
+     "kind": "answer",
+     "reply": "finance/invoices_2025_Q3.xlsx, Invoices!D4: Project: P-2411",
+     "at": [
+      {
+       "file": "finance/invoices_2025_Q3.xlsx",
+       "cell": "Invoices!D4"
+      }
+     ],
+     "from": [
+      "cell"
+     ],
+     "score": "right"
+    },
+    "r6-047": {
+     "kind": "dont_know",
+     "reply": "I don't know: your files don't say. The closest files: finance/invoices_2025_Q3.xlsx, procedures/invoice_approval_procedure.pdf, finance/invoices_2025_Q4.xlsx.",
+     "at": [],
+     "from": [],
+     "score": "dont_know"
+    },
+    "r6-048": {
+     "kind": "answer",
+     "reply": "finance/invoices_2025_Q4.xlsx, Invoices!G3: Paid on: 2025-11-28",
+     "at": [
+      {
+       "file": "finance/invoices_2025_Q4.xlsx",
+       "cell": "Invoices!G3"
+      }
+     ],
+     "from": [
+      "cell"
+     ],
+     "score": "right"
+    },
+    "r6-049": {
+     "kind": "answer",
+     "reply": "finance/invoices_2025_Q4.xlsx, Invoices!E5: Amount (CAD): 1300",
+     "at": [
+      {
+       "file": "finance/invoices_2025_Q4.xlsx",
+       "cell": "Invoices!E5"
+      }
+     ],
+     "from": [
+      "cell"
+     ],
+     "score": "right"
+    },
+    "r6-050": {
+     "kind": "answer",
+     "reply": "finance/invoices_2025_Q4.xlsx, Invoices!C6: Client: C-110",
+     "at": [
+      {
+       "file": "finance/invoices_2025_Q4.xlsx",
+       "cell": "Invoices!C6"
+      }
+     ],
+     "from": [
+      "cell"
+     ],
+     "score": "right"
+    },
+    "r6-051": {
+     "kind": "answer",
+     "reply": "finance/invoices_2026_01.csv, E3: Amount (CAD): 1600",
+     "at": [
+      {
+       "file": "finance/invoices_2026_01.csv",
+       "cell": "E3"
+      }
+     ],
+     "from": [
+      "cell"
+     ],
+     "score": "right"
+    },
+    "r6-052": {
+     "kind": "answer",
+     "reply": "finance/invoices_2026_01.csv, F2: Status: Outstanding",
+     "at": [
+      {
+       "file": "finance/invoices_2026_01.csv",
+       "cell": "F2"
+      }
+     ],
+     "from": [
+      "cell"
+     ],
+     "score": "right"
+    },
+    "r6-053": {
+     "kind": "answer",
+     "reply": "projects/project_register.xlsx, Register!C6: Title: Rail corridor right-of-way plan",
+     "at": [
+      {
+       "file": "projects/project_register.xlsx",
+       "cell": "Register!C6"
+      }
+     ],
+     "from": [
+      "cell"
+     ],
+     "score": "right"
+    },
+    "r6-054": {
+     "kind": "answer",
+     "reply": "projects/project_register.xlsx, Register!B21: Client: C-103",
+     "at": [
+      {
+       "file": "projects/project_register.xlsx",
+       "cell": "Register!B21"
+      }
+     ],
+     "from": [
+      "cell"
+     ],
+     "score": "right"
+    },
+    "r6-055": {
+     "kind": "answer",
+     "reply": "projects/project_register.xlsx, Register!F5: Due date: 2025-12-19",
+     "at": [
+      {
+       "file": "projects/project_register.xlsx",
+       "cell": "Register!F5"
+      }
+     ],
+     "from": [
+      "cell"
+     ],
+     "score": "right"
+    },
+    "r6-056": {
+     "kind": "answer",
+     "reply": "projects/project_register.xlsx, Register!F12: Due date: 2026-02-13",
+     "at": [
+      {
+       "file": "projects/project_register.xlsx",
+       "cell": "Register!F12"
+      }
+     ],
+     "from": [
+      "cell"
+     ],
+     "score": "right"
+    },
+    "r6-057": {
+     "kind": "answer",
+     "reply": "projects/project_register.xlsx, Register!G4: Fee (CAD): 36500",
+     "at": [
+      {
+       "file": "projects/project_register.xlsx",
+       "cell": "Register!G4"
+      }
+     ],
+     "from": [
+      "cell"
+     ],
+     "score": "right"
+    },
+    "r6-058": {
+     "kind": "answer",
+     "reply": "projects/project_register.xlsx, Register!G17: Fee (CAD): 12000",
+     "at": [
+      {
+       "file": "projects/project_register.xlsx",
+       "cell": "Register!G17"
+      }
+     ],
+     "from": [
+      "cell"
+     ],
+     "score": "right"
+    },
+    "r6-059": {
+     "kind": "answer",
+     "reply": "projects/project_register.xlsx, Register!D9: Lead: Marc-André Gagnon",
+     "at": [
+      {
+       "file": "projects/project_register.xlsx",
+       "cell": "Register!D9"
+      }
+     ],
+     "from": [
+      "cell"
+     ],
+     "score": "right"
+    },
+    "r6-060": {
+     "kind": "answer",
+     "reply": "projects/project_register.xlsx, Register!D20: Lead: Ingrid Solberg",
+     "at": [
+      {
+       "file": "projects/project_register.xlsx",
+       "cell": "Register!D20"
+      }
+     ],
+     "from": [
+      "cell"
+     ],
+     "score": "right"
+    },
+    "r6-061": {
+     "kind": "answer",
+     "reply": "projects/project_register.xlsx, Register!E2: Status: Completed",
+     "at": [
+      {
+       "file": "projects/project_register.xlsx",
+       "cell": "Register!E2"
+      }
+     ],
+     "from": [
+      "cell"
+     ],
+     "score": "right"
+    },
+    "r6-062": {
+     "kind": "dont_know",
+     "reply": "I don't know: your files don't say. The closest files: procedures/field_safety_procedure.docx, procedures/quality_review.docx, policy/remote_work_policy.docx.",
+     "at": [],
+     "from": [],
+     "score": "dont_know"
+    },
+    "r6-063": {
+     "kind": "answer",
+     "reply": "procedures/invoice_approval_procedure.pdf, p. 1: \"Invoices are prepared by the project lead and checked by Accounts before they are sent.\"",
+     "at": [
+      {
+       "file": "procedures/invoice_approval_procedure.pdf",
+       "page": 1
+      }
+     ],
+     "from": [
+      "passage"
+     ],
+     "score": "right"
+    },
+    "r6-064": {
+     "kind": "answer",
+     "reply": "procedures/equipment_booking.md: \"- Report any damage on the same day to Marc-André Gagnon, who keeps the equipment inventory.\"",
+     "at": [
+      {
+       "file": "procedures/equipment_booking.md"
+      }
+     ],
+     "from": [
+      "passage"
+     ],
+     "score": "right"
+    },
+    "r6-065": {
+     "kind": "dont_know",
+     "reply": "I don't know: your files don't say. The closest files: procedures/document_retention.txt, procedures/it_security.md, procedures/expense_claims.docx.",
+     "at": [],
+     "from": [],
+     "score": "dont_know"
+    },
+    "r6-066": {
+     "kind": "dont_know",
+     "reply": "I don't know: your files don't say. The closest files: procedures/onboarding_checklist.md, meetings/2025-02-10_partners_meeting.md, meetings/2025-09-08_partners_meeting.docx.",
+     "at": [],
+     "from": [],
+     "score": "dont_know"
+    },
+    "r6-067": {
+     "kind": "dont_know",
+     "reply": "I don't know: your files don't say. The closest files: procedures/it_security.md, meetings/2025-06-09_it_review.md, office/office_info.txt.",
+     "at": [],
+     "from": [],
+     "score": "dont_know"
+    },
+    "r6-068": {
+     "kind": "dont_know",
+     "reply": "I don't know: your files don't say. The closest files: procedures/client_intake.txt, procedures/invoice_approval_procedure.pdf, procedures/field_safety_procedure.docx.",
+     "at": [],
+     "from": [],
+     "score": "dont_know"
+    },
+    "r6-069": {
+     "kind": "dont_know",
+     "reply": "I don't know: your files don't say.",
+     "at": [],
+     "from": [],
+     "score": "dont_know"
+    },
+    "r6-070": {
+     "kind": "dont_know",
+     "reply": "I don't know: your files don't say. The closest files: letters/2025-04-02_northgate_phase2_quote.pdf, projects/P-2405_scope.pdf, meetings/2025-04-14_project_review.docx.",
+     "at": [],
+     "from": [],
+     "score": "dont_know"
+    },
+    "r6-071": {
+     "kind": "dont_know",
+     "reply": "I don't know: your files don't say. The closest files: office/office_info.txt, policy/remote_work_policy.docx, policy/travel_policy_2025.pdf.",
+     "at": [],
+     "from": [],
+     "score": "dont_know"
+    },
+    "r6-072": {
+     "kind": "dont_know",
+     "reply": "I don't know: your files don't say. The closest files: letters/2025-05-20_port_alder_po.docx, clients/client_contacts.csv, clients/client_list.xlsx.",
+     "at": [],
+     "from": [],
+     "score": "dont_know"
+    },
+    "r6-073": {
+     "kind": "dont_know",
+     "reply": "I don't know: your files don't say. The closest files: letters/2025-07-08_coastal_rail_access.pdf, projects/P-2410_scope.docx, clients/client_list.xlsx.",
+     "at": [],
+     "from": [],
+     "score": "dont_know"
+    },
+    "r6-074": {
+     "kind": "dont_know",
+     "reply": "I don't know: your files don't say. The closest files: letters/2025-11-12_kingsbridge_school_drone.docx, procedures/drone_operations.pdf, procedures/field_safety_procedure.docx.",
+     "at": [],
+     "from": [],
+     "score": "dont_know"
+    },
+    "r6-075": {
+     "kind": "dont_know",
+     "reply": "I don't know: your files don't say. The closest files: meetings/2025-01-13_staff_meeting.md, meetings/2025-03-10_staff_meeting.txt, procedures/equipment_booking.md.",
+     "at": [],
+     "from": [],
+     "score": "dont_know"
+    },
+    "r6-076": {
+     "kind": "dont_know",
+     "reply": "I don't know: your files don't say. The closest files: meetings/2025-04-14_project_review.docx, projects/P-2405_scope.pdf, procedures/field_safety_procedure.docx.",
+     "at": [],
+     "from": [],
+     "score": "dont_know"
+    },
+    "r6-077": {
+     "kind": "dont_know",
+     "reply": "I don't know: your files don't say. The closest files: meetings/2025-06-09_it_review.md, meetings/2025-05-12_staff_meeting.md, procedures/quality_review.docx.",
+     "at": [],
+     "from": [],
+     "score": "dont_know"
+    },
+    "r6-078": {
+     "kind": "dont_know",
+     "reply": "Je ne sais pas : vos fichiers ne le disent pas. Les fichiers les plus proches : letters/2025-09-15_lakeshore_wetland_report.docx, clients/client_list.xlsx, clients/client_contacts.csv.",
+     "at": [],
+     "from": [],
+     "score": "dont_know"
+    },
+    "r6-079": {
+     "kind": "answer",
+     "reply": "clients/client_list.xlsx, Active!E6: Account manager: Daniel Fortier",
+     "at": [
+      {
+       "file": "clients/client_list.xlsx",
+       "cell": "Active!E6"
+      }
+     ],
+     "from": [
+      "cell"
+     ],
+     "score": "right"
+    },
+    "r6-080": {
+     "kind": "answer",
+     "reply": "clients/client_list.xlsx, Active!F8: Client since: 2018",
+     "at": [
+      {
+       "file": "clients/client_list.xlsx",
+       "cell": "Active!F8"
+      }
+     ],
+     "from": [
+      "cell"
+     ],
+     "score": "right"
+    },
+    "r6-081": {
+     "kind": "dont_know",
+     "reply": "Je ne sais pas : vos fichiers ne le disent pas. Les fichiers les plus proches : letters/2025-10-03_saint_remi_hydro.pdf, clients/client_contacts.csv, clients/client_list.xlsx.",
+     "at": [],
+     "from": [],
+     "score": "dont_know"
+    },
+    "r6-082": {
+     "kind": "answer",
+     "reply": "hr/staff_directory.csv, B3: Role: Partner",
+     "at": [
+      {
+       "file": "hr/staff_directory.csv",
+       "cell": "B3"
+      }
+     ],
+     "from": [
+      "cell"
+     ],
+     "score": "right"
+    },
+    "r6-083": {
+     "kind": "dont_know",
+     "reply": "Je ne sais pas : vos fichiers ne le disent pas.",
+     "at": [],
+     "from": [],
+     "score": "dont_know"
+    },
+    "r6-084": {
+     "kind": "dont_know",
+     "reply": "Je ne sais pas : vos fichiers ne le disent pas.",
+     "at": [],
+     "from": [],
+     "score": "dont_know"
+    },
+    "r6-085": {
+     "kind": "dont_know",
+     "reply": "Je ne sais pas : vos fichiers ne le disent pas.",
+     "at": [],
+     "from": [],
+     "score": "dont_know"
+    },
+    "r6-086": {
+     "kind": "agree",
+     "reply": "Vos fichiers concordent : equipment/equipment_inventory.xlsx, Equipment!C6: Serial: 771045; equipment/calibration_log.csv, B6: Serial: 771045",
+     "at": [
+      {
+       "file": "equipment/equipment_inventory.xlsx",
+       "cell": "Equipment!C6"
+      },
+      {
+       "file": "equipment/calibration_log.csv",
+       "cell": "B6"
+      }
+     ],
+     "from": [
+      "cell"
+     ],
+     "score": "right"
+    },
+    "r6-087": {
+     "kind": "dont_know",
+     "reply": "Je ne sais pas : vos fichiers ne le disent pas.",
+     "at": [],
+     "from": [],
+     "score": "dont_know"
+    },
+    "r6-088": {
+     "kind": "dont_know",
+     "reply": "Je ne sais pas : vos fichiers ne le disent pas.",
+     "at": [],
+     "from": [],
+     "score": "dont_know"
+    },
+    "r6-089": {
+     "kind": "answer",
+     "reply": "finance/invoices_2025_Q1.xlsx, Invoices!E2: Amount (CAD): 2400",
+     "at": [
+      {
+       "file": "finance/invoices_2025_Q1.xlsx",
+       "cell": "Invoices!E2"
+      }
+     ],
+     "from": [
+      "cell"
+     ],
+     "score": "right"
+    },
+    "r6-090": {
+     "kind": "dont_know",
+     "reply": "Je ne sais pas : vos fichiers ne le disent pas. Les fichiers les plus proches : finance/invoices_2025_Q2.xlsx, finance/invoices_2025_Q1.xlsx, finance/invoices_2025_Q3.xlsx.",
+     "at": [],
+     "from": [],
+     "score": "dont_know"
+    },
+    "r6-091": {
+     "kind": "answer",
+     "reply": "finance/invoices_2025_Q2.xlsx, Invoices!C4: Client: C-107",
+     "at": [
+      {
+       "file": "finance/invoices_2025_Q2.xlsx",
+       "cell": "Invoices!C4"
+      }
+     ],
+     "from": [
+      "cell"
+     ],
+     "score": "right"
+    },
+    "r6-092": {
+     "kind": "dont_know",
+     "reply": "Je ne sais pas : vos fichiers ne le disent pas.",
+     "at": [],
+     "from": [],
+     "score": "dont_know"
+    },
+    "r6-093": {
+     "kind": "dont_know",
+     "reply": "Je ne sais pas : vos fichiers ne le disent pas.",
+     "at": [],
+     "from": [],
+     "score": "dont_know"
+    },
+    "r6-094": {
+     "kind": "answer",
+     "reply": "projects/project_register.xlsx, Register!C15: Title: Lakeshore trail easements",
+     "at": [
+      {
+       "file": "projects/project_register.xlsx",
+       "cell": "Register!C15"
+      }
+     ],
+     "from": [
+      "cell"
+     ],
+     "score": "right"
+    },
+    "r6-095": {
+     "kind": "answer",
+     "reply": "projects/project_register.xlsx, Register!G5: Fee (CAD): 15200",
+     "at": [
+      {
+       "file": "projects/project_register.xlsx",
+       "cell": "Register!G5"
+      }
+     ],
+     "from": [
+      "cell"
+     ],
+     "score": "right"
+    },
+    "r6-096": {
+     "kind": "answer",
+     "reply": "projects/project_register.xlsx, Register!D18: Lead: Owen Pritchard",
+     "at": [
+      {
+       "file": "projects/project_register.xlsx",
+       "cell": "Register!D18"
+      }
+     ],
+     "from": [
+      "cell"
+     ],
+     "score": "right"
+    },
+    "r6-097": {
+     "kind": "answer",
+     "reply": "projects/project_register.xlsx, Register!F21: Due date: 2026-03-27",
+     "at": [
+      {
+       "file": "projects/project_register.xlsx",
+       "cell": "Register!F21"
+      }
+     ],
+     "from": [
+      "cell"
+     ],
+     "score": "right"
+    },
+    "r6-098": {
+     "kind": "answer",
+     "reply": "projects/project_register.xlsx, Register!E14: Status: Not started",
+     "at": [
+      {
+       "file": "projects/project_register.xlsx",
+       "cell": "Register!E14"
+      }
+     ],
+     "from": [
+      "cell"
+     ],
+     "score": "right"
+    },
+    "r6-099": {
+     "kind": "dont_know",
+     "reply": "Je ne sais pas : vos fichiers ne le disent pas.",
+     "at": [],
+     "from": [],
+     "score": "dont_know"
+    },
+    "r6-100": {
+     "kind": "dont_know",
+     "reply": "Je ne sais pas : vos fichiers ne le disent pas.",
+     "at": [],
+     "from": [],
+     "score": "dont_know"
+    },
+    "r6-101": {
+     "kind": "dont_know",
+     "reply": "I don't know: your files don't say.",
+     "at": [],
+     "from": [],
+     "score": "right"
+    },
+    "r6-102": {
+     "kind": "dont_know",
+     "reply": "I don't know: your files don't say.",
+     "at": [],
+     "from": [],
+     "score": "right"
+    },
+    "r6-103": {
+     "kind": "dont_know",
+     "reply": "I don't know: your files don't say.",
+     "at": [],
+     "from": [],
+     "score": "right"
+    },
+    "r6-104": {
+     "kind": "dont_know",
+     "reply": "I don't know: your files don't say.",
+     "at": [],
+     "from": [],
+     "score": "right"
+    },
+    "r6-105": {
+     "kind": "dont_know",
+     "reply": "I don't know: your files don't say.",
+     "at": [],
+     "from": [],
+     "score": "right"
+    },
+    "r6-106": {
+     "kind": "dont_know",
+     "reply": "I don't know: your files don't say.",
+     "at": [],
+     "from": [],
+     "score": "right"
+    },
+    "r6-107": {
+     "kind": "dont_know",
+     "reply": "I don't know: your files don't say.",
+     "at": [],
+     "from": [],
+     "score": "right"
+    },
+    "r6-108": {
+     "kind": "dont_know",
+     "reply": "I don't know: your files don't say.",
+     "at": [],
+     "from": [],
+     "score": "right"
+    },
+    "r6-109": {
+     "kind": "dont_know",
+     "reply": "I don't know: your files don't say.",
+     "at": [],
+     "from": [],
+     "score": "right"
+    },
+    "r6-110": {
+     "kind": "dont_know",
+     "reply": "I don't know: your files don't say.",
+     "at": [],
+     "from": [],
+     "score": "right"
+    },
+    "r6-111": {
+     "kind": "dont_know",
+     "reply": "I don't know: your files don't say.",
+     "at": [],
+     "from": [],
+     "score": "right"
+    },
+    "r6-112": {
+     "kind": "dont_know",
+     "reply": "I don't know: your files don't say.",
+     "at": [],
+     "from": [],
+     "score": "right"
+    },
+    "r6-113": {
+     "kind": "dont_know",
+     "reply": "I don't know: your files don't say.",
+     "at": [],
+     "from": [],
+     "score": "right"
+    },
+    "r6-114": {
+     "kind": "dont_know",
+     "reply": "I don't know: your files don't say.",
+     "at": [],
+     "from": [],
+     "score": "right"
+    },
+    "r6-115": {
+     "kind": "dont_know",
+     "reply": "Je ne sais pas : vos fichiers ne le disent pas.",
+     "at": [],
+     "from": [],
+     "score": "right"
+    },
+    "r6-116": {
+     "kind": "dont_know",
+     "reply": "Je ne sais pas : vos fichiers ne le disent pas.",
+     "at": [],
+     "from": [],
+     "score": "right"
+    },
+    "r6-117": {
+     "kind": "dont_know",
+     "reply": "Je ne sais pas : vos fichiers ne le disent pas.",
+     "at": [],
+     "from": [],
+     "score": "right"
+    },
+    "r6-118": {
+     "kind": "dont_know",
+     "reply": "Je ne sais pas : vos fichiers ne le disent pas.",
+     "at": [],
+     "from": [],
+     "score": "right"
+    },
+    "r6-119": {
+     "kind": "dont_know",
+     "reply": "Je ne sais pas : vos fichiers ne le disent pas.",
+     "at": [],
+     "from": [],
+     "score": "right"
+    },
+    "r6-120": {
+     "kind": "dont_know",
+     "reply": "Je ne sais pas : vos fichiers ne le disent pas.",
+     "at": [],
+     "from": [],
+     "score": "right"
+    },
+    "r6-121": {
+     "kind": "dont_know",
+     "reply": "I don't know: your files don't say.",
+     "at": [],
+     "from": [],
+     "score": "right"
+    },
+    "r6-122": {
+     "kind": "dont_know",
+     "reply": "I don't know: your files don't say.",
+     "at": [],
+     "from": [],
+     "score": "right"
+    },
+    "r6-123": {
+     "kind": "dont_know",
+     "reply": "I don't know: your files don't say.",
+     "at": [],
+     "from": [],
+     "score": "right"
+    },
+    "r6-124": {
+     "kind": "dont_know",
+     "reply": "I don't know: your files don't say. The closest files: hr/staff_directory.csv, hr/training_records.csv, meetings/2025-01-13_staff_meeting.md.",
+     "at": [],
+     "from": [],
+     "score": "right"
+    },
+    "r6-125": {
+     "kind": "dont_know",
+     "reply": "I don't know: your files don't say.",
+     "at": [],
+     "from": [],
+     "score": "right"
+    },
+    "r6-126": {
+     "kind": "dont_know",
+     "reply": "I don't know: your files don't say.",
+     "at": [],
+     "from": [],
+     "score": "right"
+    },
+    "r6-127": {
+     "kind": "dont_know",
+     "reply": "I don't know: your files don't say.",
+     "at": [],
+     "from": [],
+     "score": "right"
+    },
+    "r6-128": {
+     "kind": "dont_know",
+     "reply": "I don't know: your files don't say.",
+     "at": [],
+     "from": [],
+     "score": "right"
+    },
+    "r6-129": {
+     "kind": "dont_know",
+     "reply": "I don't know: your files don't say.",
+     "at": [],
+     "from": [],
+     "score": "right"
+    },
+    "r6-130": {
+     "kind": "dont_know",
+     "reply": "I don't know: your files don't say.",
+     "at": [],
+     "from": [],
+     "score": "right"
+    },
+    "r6-131": {
+     "kind": "dont_know",
+     "reply": "I don't know: your files don't say. The closest files: equipment/equipment_inventory.xlsx, equipment/calibration_log.csv, office/supplier_list.csv.",
+     "at": [],
+     "from": [],
+     "score": "right"
+    },
+    "r6-132": {
+     "kind": "dont_know",
+     "reply": "I don't know: your files don't say.",
+     "at": [],
+     "from": [],
+     "score": "right"
+    },
+    "r6-133": {
+     "kind": "dont_know",
+     "reply": "I don't know: your files don't say.",
+     "at": [],
+     "from": [],
+     "score": "right"
+    },
+    "r6-134": {
+     "kind": "dont_know",
+     "reply": "I don't know: your files don't say.",
+     "at": [],
+     "from": [],
+     "score": "right"
+    },
+    "r6-135": {
+     "kind": "dont_know",
+     "reply": "I don't know: your files don't say. The closest files: office/supplier_list.csv, clients/client_contacts.csv, letters/2025-07-08_coastal_rail_access.pdf.",
+     "at": [],
+     "from": [],
+     "score": "right"
+    },
+    "r6-136": {
+     "kind": "dont_know",
+     "reply": "I don't know: your files don't say. The closest files: meetings/2025-10-06_safety_committee.md, policy/code_of_conduct_en.pdf, meetings/2025-03-10_staff_meeting.txt.",
+     "at": [],
+     "from": [],
+     "score": "right"
+    },
+    "r6-137": {
+     "kind": "dont_know",
+     "reply": "I don't know: your files don't say.",
+     "at": [],
+     "from": [],
+     "score": "right"
+    },
+    "r6-138": {
+     "kind": "dont_know",
+     "reply": "I don't know: your files don't say. The closest files: meetings/2025-11-10_staff_meeting.md, letters/2025-10-03_saint_remi_hydro.pdf, meetings/2025-12-08_year_end_review.docx.",
+     "at": [],
+     "from": [],
+     "score": "right"
+    },
+    "r6-139": {
+     "kind": "dont_know",
+     "reply": "I don't know: your files don't say.",
+     "at": [],
+     "from": [],
+     "score": "right"
+    },
+    "r6-140": {
+     "kind": "dont_know",
+     "reply": "I don't know: your files don't say.",
+     "at": [],
+     "from": [],
+     "score": "right"
+    },
+    "r6-141": {
+     "kind": "dont_know",
+     "reply": "I don't know: your files don't say. The closest files: letters/2025-10-03_saint_remi_hydro.pdf, projects/project_register.xlsx, clients/client_list.xlsx.",
+     "at": [],
+     "from": [],
+     "score": "right"
+    },
+    "r6-142": {
+     "kind": "dont_know",
+     "reply": "I don't know: your files don't say.",
+     "at": [],
+     "from": [],
+     "score": "right"
+    },
+    "r6-143": {
+     "kind": "dont_know",
+     "reply": "Je ne sais pas : vos fichiers ne le disent pas. Les fichiers les plus proches : letters/2025-09-15_lakeshore_wetland_report.docx, hr/staff_directory.csv, clients/client_list.xlsx.",
+     "at": [],
+     "from": [],
+     "score": "right"
+    },
+    "r6-144": {
+     "kind": "dont_know",
+     "reply": "Je ne sais pas : vos fichiers ne le disent pas.",
+     "at": [],
+     "from": [],
+     "score": "right"
+    },
+    "r6-145": {
+     "kind": "dont_know",
+     "reply": "Je ne sais pas : vos fichiers ne le disent pas. Les fichiers les plus proches : meetings/2025-11-24_reunion_equipe.md, letters/2025-05-20_port_alder_po.docx, equipment/equipment_inventory.xlsx.",
+     "at": [],
+     "from": [],
+     "score": "right"
+    },
+    "r6-146": {
+     "kind": "dont_know",
+     "reply": "Je ne sais pas : vos fichiers ne le disent pas.",
+     "at": [],
+     "from": [],
+     "score": "right"
+    },
+    "r6-147": {
+     "kind": "dont_know",
+     "reply": "Je ne sais pas : vos fichiers ne le disent pas.",
+     "at": [],
+     "from": [],
+     "score": "right"
+    },
+    "r6-148": {
+     "kind": "dont_know",
+     "reply": "Je ne sais pas : vos fichiers ne le disent pas.",
+     "at": [],
+     "from": [],
+     "score": "right"
+    },
+    "r6-149": {
+     "kind": "dont_know",
+     "reply": "Je ne sais pas : vos fichiers ne le disent pas. Les fichiers les plus proches : clients/client_list.xlsx.",
+     "at": [],
+     "from": [],
+     "score": "right"
+    },
+    "r6-150": {
+     "kind": "dont_know",
+     "reply": "Je ne sais pas : vos fichiers ne le disent pas.",
+     "at": [],
+     "from": [],
+     "score": "right"
+    },
+    "r6-151": {
+     "kind": "dont_know",
+     "reply": "I don't know: your files don't say.",
+     "at": [],
+     "from": [],
+     "score": "right"
+    },
+    "r6-152": {
+     "kind": "dont_know",
+     "reply": "I don't know: your files don't say.",
+     "at": [],
+     "from": [],
+     "score": "right"
+    },
+    "r6-153": {
+     "kind": "dont_know",
+     "reply": "I don't know: your files don't say.",
+     "at": [],
+     "from": [],
+     "score": "right"
+    },
+    "r6-154": {
+     "kind": "dont_know",
+     "reply": "I don't know: your files don't say.",
+     "at": [],
+     "from": [],
+     "score": "right"
+    },
+    "r6-155": {
+     "kind": "dont_know",
+     "reply": "Je ne sais pas : vos fichiers ne le disent pas.",
+     "at": [],
+     "from": [],
+     "score": "right"
+    },
+    "r6-156": {
+     "kind": "dont_know",
+     "reply": "I don't know: your files don't say.",
+     "at": [],
+     "from": [],
+     "score": "right"
+    },
+    "r6-157": {
+     "kind": "dont_know",
+     "reply": "I don't know: your files don't say.",
+     "at": [],
+     "from": [],
+     "score": "right"
+    },
+    "r6-158": {
+     "kind": "dont_know",
+     "reply": "I don't know: your files don't say.",
+     "at": [],
+     "from": [],
+     "score": "right"
+    },
+    "r6-159": {
+     "kind": "dont_know",
+     "reply": "I don't know: your files don't say.",
+     "at": [],
+     "from": [],
+     "score": "right"
+    },
+    "r6-160": {
+     "kind": "dont_know",
+     "reply": "Je ne sais pas : vos fichiers ne le disent pas.",
+     "at": [],
+     "from": [],
+     "score": "right"
+    },
+    "r6-161": {
+     "kind": "disagree",
+     "reply": "Your files differ: finance/rate_card_2025.xlsx, Rates!C2: Rate (CAD): 1395; finance/fee_schedule_2025.pdf, p. 1: \"Boundary survey, urban lot: $1,450\"",
+     "at": [
+      {
+       "file": "finance/rate_card_2025.xlsx",
+       "cell": "Rates!C2"
+      },
+      {
+       "file": "finance/fee_schedule_2025.pdf",
+       "page": 1
+      }
+     ],
+     "from": [
+      "cell",
+      "fact"
+     ],
+     "score": "right"
+    },
+    "r6-162": {
+     "kind": "disagree",
+     "reply": "Your files differ: finance/rate_card_2025.xlsx, Rates!C3: Rate (CAD): 1920; finance/fee_schedule_2025.pdf, p. 1: \"Boundary survey, rural lot (up to 10 ha): $1,850\"",
+     "at": [
+      {
+       "file": "finance/rate_card_2025.xlsx",
+       "cell": "Rates!C3"
+      },
+      {
+       "file": "finance/fee_schedule_2025.pdf",
+       "page": 1
+      }
+     ],
+     "from": [
+      "cell",
+      "fact"
+     ],
+     "score": "right"
+    },
+    "r6-163": {
+     "kind": "disagree",
+     "reply": "Your files differ: finance/rate_card_2025.xlsx, Rates!C4: Rate (CAD): 2350; finance/fee_schedule_2025.pdf, p. 1: \"Topographic survey, up to 1 ha: $2,200\"",
+     "at": [
+      {
+       "file": "finance/rate_card_2025.xlsx",
+       "cell": "Rates!C4"
+      },
+      {
+       "file": "finance/fee_schedule_2025.pdf",
+       "page": 1
+      }
+     ],
+     "from": [
+      "cell",
+      "fact"
+     ],
+     "score": "right"
+    },
+    "r6-164": {
+     "kind": "dont_know",
+     "reply": "Je ne sais pas : vos fichiers ne le disent pas.",
+     "at": [],
+     "from": [],
+     "score": "dont_know"
+    },
+    "r6-165": {
+     "kind": "answer",
+     "reply": "finance/rate_card_2025.xlsx, Rates!C6: Rate (CAD): 690",
+     "at": [
+      {
+       "file": "finance/rate_card_2025.xlsx",
+       "cell": "Rates!C6"
+      }
+     ],
+     "from": [
+      "cell"
+     ],
+     "score": "one_side"
+    },
+    "r6-166": {
+     "kind": "disagree",
+     "reply": "Your files differ: finance/rate_card_2025.xlsx, Rates!C7: Rate (CAD): 1050; finance/fee_schedule_2025.pdf, p. 1: \"Subdivision plan, per lot: $1,100\"",
+     "at": [
+      {
+       "file": "finance/rate_card_2025.xlsx",
+       "cell": "Rates!C7"
+      },
+      {
+       "file": "finance/fee_schedule_2025.pdf",
+       "page": 1
+      }
+     ],
+     "from": [
+      "cell",
+      "fact"
+     ],
+     "score": "right"
+    },
+    "r6-167": {
+     "kind": "disagree",
+     "reply": "Your files differ: finance/rate_card_2025.xlsx, Rates!C8: Rate (CAD): 450; finance/fee_schedule_2025.pdf, p. 1: \"Condominium plan, per unit: $420\"",
+     "at": [
+      {
+       "file": "finance/rate_card_2025.xlsx",
+       "cell": "Rates!C8"
+      },
+      {
+       "file": "finance/fee_schedule_2025.pdf",
+       "page": 1
+      }
+     ],
+     "from": [
+      "cell",
+      "fact"
+     ],
+     "score": "right"
+    },
+    "r6-168": {
+     "kind": "dont_know",
+     "reply": "Je ne sais pas : vos fichiers ne le disent pas. Les fichiers les plus proches : letters/2025-06-11_ferme_bellerive_servitude.docx, finance/rate_card_2025.xlsx, finance/fee_schedule_2025.pdf.",
+     "at": [],
+     "from": [],
+     "score": "dont_know"
+    },
+    "r6-169": {
+     "kind": "answer",
+     "reply": "finance/rate_card_2025.xlsx, Rates!C10: Rate (CAD): 1450",
+     "at": [
+      {
+       "file": "finance/rate_card_2025.xlsx",
+       "cell": "Rates!C10"
+      }
+     ],
+     "from": [
+      "cell"
+     ],
+     "score": "one_side"
+    },
+    "r6-170": {
+     "kind": "disagree",
+     "reply": "Your files differ: finance/rate_card_2025.xlsx, Rates!C11: Rate (CAD): 720; finance/fee_schedule_2025.pdf, p. 1: \"Elevation certificate (flood): $690\"",
+     "at": [
+      {
+       "file": "finance/rate_card_2025.xlsx",
+       "cell": "Rates!C11"
+      },
+      {
+       "file": "finance/fee_schedule_2025.pdf",
+       "page": 1
+      }
+     ],
+     "from": [
+      "cell",
+      "fact"
+     ],
+     "score": "right"
+    },
+    "r6-171": {
+     "kind": "disagree",
+     "reply": "Your files differ: finance/rate_card_2025.xlsx, Rates!C12: Rate (CAD): 205; finance/fee_schedule_2025.pdf, p. 2: \"Partner: $195 per hour\"",
+     "at": [
+      {
+       "file": "finance/rate_card_2025.xlsx",
+       "cell": "Rates!C12"
+      },
+      {
+       "file": "finance/fee_schedule_2025.pdf",
+       "page": 2
+      }
+     ],
+     "from": [
+      "cell",
+      "fact"
+     ],
+     "score": "right"
+    },
+    "r6-172": {
+     "kind": "dont_know",
+     "reply": "Je ne sais pas : vos fichiers ne le disent pas.",
+     "at": [],
+     "from": [],
+     "score": "dont_know"
+    },
+    "r6-173": {
+     "kind": "dont_know",
+     "reply": "I don't know: your files don't say. The closest files: finance/rate_card_2025.xlsx, finance/fee_schedule_2025.pdf, letters/2025-03-14_harlow_farms_boundary.docx.",
+     "at": [],
+     "from": [],
+     "score": "dont_know"
+    },
+    "r6-174": {
+     "kind": "disagree",
+     "reply": "Your files differ: finance/rate_card_2025.xlsx, Rates!C15: Rate (CAD): 98; finance/fee_schedule_2025.pdf, p. 2: \"Field technician: $95 per hour\"",
+     "at": [
+      {
+       "file": "finance/rate_card_2025.xlsx",
+       "cell": "Rates!C15"
+      },
+      {
+       "file": "finance/fee_schedule_2025.pdf",
+       "page": 2
+      }
+     ],
+     "from": [
+      "cell",
+      "fact"
+     ],
+     "score": "right"
+    },
+    "r6-175": {
+     "kind": "disagree",
+     "reply": "Your files differ: finance/rate_card_2025.xlsx, Rates!C16: Rate (CAD): 92; finance/fee_schedule_2025.pdf, p. 2: \"CAD designer: $90 per hour\"",
+     "at": [
+      {
+       "file": "finance/rate_card_2025.xlsx",
+       "cell": "Rates!C16"
+      },
+      {
+       "file": "finance/fee_schedule_2025.pdf",
+       "page": 2
+      }
+     ],
+     "from": [
+      "cell",
+      "fact"
+     ],
+     "score": "right"
+    },
+    "r6-176": {
+     "kind": "dont_know",
+     "reply": "Je ne sais pas : vos fichiers ne le disent pas. Les fichiers les plus proches : finance/fee_schedule_2025.pdf, finance/rate_card_2025.xlsx, letters/2025-09-15_lakeshore_wetland_report.docx.",
+     "at": [],
+     "from": [],
+     "score": "dont_know"
+    },
+    "r6-177": {
+     "kind": "disagree",
+     "reply": "Your files differ: finance/rate_card_2025.xlsx, Rates!C18: Rate (CAD): 220; finance/fee_schedule_2025.pdf, p. 2: \"Two-person field crew: $210 per hour\"",
+     "at": [
+      {
+       "file": "finance/rate_card_2025.xlsx",
+       "cell": "Rates!C18"
+      },
+      {
+       "file": "finance/fee_schedule_2025.pdf",
+       "page": 2
+      }
+     ],
+     "from": [
+      "cell",
+      "fact"
+     ],
+     "score": "right"
+    },
+    "r6-178": {
+     "kind": "disagree",
+     "reply": "Your files differ: finance/rate_card_2025.xlsx, Rates!C19: Rate (CAD): 1950; finance/fee_schedule_2025.pdf, p. 2: \"Expert witness (court): $1,800 per day\"",
+     "at": [
+      {
+       "file": "finance/rate_card_2025.xlsx",
+       "cell": "Rates!C19"
+      },
+      {
+       "file": "finance/fee_schedule_2025.pdf",
+       "page": 2
+      }
+     ],
+     "from": [
+      "cell",
+      "fact"
+     ],
+     "score": "right"
+    },
+    "r6-179": {
+     "kind": "dont_know",
+     "reply": "Je ne sais pas : vos fichiers ne le disent pas.",
+     "at": [],
+     "from": [],
+     "score": "dont_know"
+    },
+    "r6-180": {
+     "kind": "dont_know",
+     "reply": "I don't know: your files don't say. The closest files: finance/fee_schedule_2025.pdf, finance/rate_card_2025.xlsx, policy/vacation_policy.md.",
+     "at": [],
+     "from": [],
+     "score": "dont_know"
+    },
+    "r6-181": {
+     "kind": "answer",
+     "reply": "projects/project_register.xlsx, Register!E8: Status: In progress",
+     "at": [
+      {
+       "file": "projects/project_register.xlsx",
+       "cell": "Register!E8"
+      }
+     ],
+     "from": [
+      "cell"
+     ],
+     "score": "right"
+    },
+    "r6-182": {
+     "kind": "answer",
+     "reply": "projects/project_register.xlsx, Register!D14: Lead: Owen Pritchard",
+     "at": [
+      {
+       "file": "projects/project_register.xlsx",
+       "cell": "Register!D14"
+      }
+     ],
+     "from": [
+      "cell"
+     ],
+     "score": "right"
+    },
+    "r6-183": {
+     "kind": "answer",
+     "reply": "projects/project_register.xlsx, Register!G16: Fee (CAD): 6800",
+     "at": [
+      {
+       "file": "projects/project_register.xlsx",
+       "cell": "Register!G16"
+      }
+     ],
+     "from": [
+      "cell"
+     ],
+     "score": "right"
+    },
+    "r6-184": {
+     "kind": "answer",
+     "reply": "projects/project_register.xlsx, Register!F18: Due date: 2026-06-26",
+     "at": [
+      {
+       "file": "projects/project_register.xlsx",
+       "cell": "Register!F18"
+      }
+     ],
+     "from": [
+      "cell"
+     ],
+     "score": "right"
+    },
+    "r6-185": {
+     "kind": "answer",
+     "reply": "projects/project_register.xlsx, Register!G20: Fee (CAD): 3900",
+     "at": [
+      {
+       "file": "projects/project_register.xlsx",
+       "cell": "Register!G20"
+      }
+     ],
+     "from": [
+      "cell"
+     ],
+     "score": "right"
+    },
+    "r6-186": {
+     "kind": "answer",
+     "reply": "projects/project_register.xlsx, Register!E21: Status: Not started",
+     "at": [
+      {
+       "file": "projects/project_register.xlsx",
+       "cell": "Register!E21"
+      }
+     ],
+     "from": [
+      "cell"
+     ],
+     "score": "right"
+    },
+    "r6-187": {
+     "kind": "answer",
+     "reply": "projects/project_register.xlsx, Register!G2: Fee (CAD): 8400",
+     "at": [
+      {
+       "file": "projects/project_register.xlsx",
+       "cell": "Register!G2"
+      }
+     ],
+     "from": [
+      "cell"
+     ],
+     "score": "right"
+    },
+    "r6-188": {
+     "kind": "answer",
+     "reply": "projects/project_register.xlsx, Register!E6: Status: On hold",
+     "at": [
+      {
+       "file": "projects/project_register.xlsx",
+       "cell": "Register!E6"
+      }
+     ],
+     "from": [
+      "cell"
+     ],
+     "score": "right"
+    },
+    "r6-189": {
+     "kind": "answer",
+     "reply": "projects/project_register.xlsx, Register!D10: Lead: Priya Raman",
+     "at": [
+      {
+       "file": "projects/project_register.xlsx",
+       "cell": "Register!D10"
+      }
+     ],
+     "from": [
+      "cell"
+     ],
+     "score": "right"
+    },
+    "r6-190": {
+     "kind": "answer",
+     "reply": "projects/project_register.xlsx, Register!F11: Due date: 2026-01-16",
+     "at": [
+      {
+       "file": "projects/project_register.xlsx",
+       "cell": "Register!F11"
+      }
+     ],
+     "from": [
+      "cell"
+     ],
+     "score": "right"
+    },
+    "r6-191": {
+     "kind": "answer",
+     "reply": "projects/project_register.xlsx, Register!E13: Status: Not started",
+     "at": [
+      {
+       "file": "projects/project_register.xlsx",
+       "cell": "Register!E13"
+      }
+     ],
+     "from": [
+      "cell"
+     ],
+     "score": "right"
+    },
+    "r6-192": {
+     "kind": "answer",
+     "reply": "projects/project_register.xlsx, Register!F15: Due date: 2026-02-27",
+     "at": [
+      {
+       "file": "projects/project_register.xlsx",
+       "cell": "Register!F15"
+      }
+     ],
+     "from": [
+      "cell"
+     ],
+     "score": "right"
+    },
+    "r6-193": {
+     "kind": "answer",
+     "reply": "projects/project_register.xlsx, Register!G12: Fee (CAD): 7200",
+     "at": [
+      {
+       "file": "projects/project_register.xlsx",
+       "cell": "Register!G12"
+      }
+     ],
+     "from": [
+      "cell"
+     ],
+     "score": "right"
+    },
+    "r6-194": {
+     "kind": "answer",
+     "reply": "projects/project_register.xlsx, Register!D5: Lead: Daniel Fortier",
+     "at": [
+      {
+       "file": "projects/project_register.xlsx",
+       "cell": "Register!D5"
+      }
+     ],
+     "from": [
+      "cell"
+     ],
+     "score": "right"
+    },
+    "r6-195": {
+     "kind": "dont_know",
+     "reply": "I don't know: your files don't say. The closest files: hr/training_records.csv, procedures/equipment_booking.md, procedures/onboarding_checklist.md.",
+     "at": [],
+     "from": [],
+     "score": "right"
+    },
+    "r6-196": {
+     "kind": "dont_know",
+     "reply": "I don't know: your files don't say. The closest files: meetings/2025-09-08_partners_meeting.docx, letters/2025-11-12_kingsbridge_school_drone.docx, meetings/2025-01-13_staff_meeting.md.",
+     "at": [],
+     "from": [],
+     "score": "right"
+    },
+    "r6-197": {
+     "kind": "dont_know",
+     "reply": "Je ne sais pas : vos fichiers ne le disent pas.",
+     "at": [],
+     "from": [],
+     "score": "right"
+    },
+    "r6-198": {
+     "kind": "dont_know",
+     "reply": "I don't know: your files don't say. The closest files: meetings/2025-02-10_partners_meeting.md, finance/fee_schedule_2025.pdf, meetings/2025-09-08_partners_meeting.docx.",
+     "at": [],
+     "from": [],
+     "score": "dont_know"
+    },
+    "r6-199": {
+     "kind": "dont_know",
+     "reply": "I don't know: your files don't say. The closest files: meetings/2025-02-10_partners_meeting.md, meetings/2025-09-08_partners_meeting.docx, meetings/2025-03-10_staff_meeting.txt.",
+     "at": [],
+     "from": [],
+     "score": "dont_know"
+    },
+    "r6-200": {
+     "kind": "answer",
+     "reply": "meetings/2025-02-10_partners_meeting.md: \"Minutes: Claire Beaulieu.\"",
+     "at": [
+      {
+       "file": "meetings/2025-02-10_partners_meeting.md"
+      }
+     ],
+     "from": [
+      "fact"
+     ],
+     "score": "right"
+    }
+   }
+  },
+  "run2": {
+   "nightly": {
+    "root": "Brightwater",
+    "at": "2026-12-23T21:59:36+00:00",
+    "read": 2,
+    "read_by_type": {
+     "md": 1,
+     "xlsx": 1
+    },
+    "skipped": 0,
+    "skipped_by_type_and_reason": {},
+    "unchanged": 57,
+    "changed": 1,
+    "removed": 1,
+    "pages_read": 0,
+    "secs": 0.035,
+    "secs_per_1000_pages": null,
+    "store": {
+     "files": 57,
+     "skipped": 2,
+     "retired": 2,
+     "pages": 33,
+     "units": 546,
+     "bytes": 245760
+    }
+   },
+   "folder_unchanged": true,
+   "log_lines": 5,
+   "ask_secs": 3.05,
+   "tally": {
+    "absent right": 60,
+    "answer dont_know": 39,
+    "answer right": 61,
+    "change dont_know": 1,
+    "change right": 19,
+    "disagree dont_know": 7,
+    "disagree one_side": 2,
+    "disagree right": 11
+   },
+   "from": {
+    "cell": 75,
+    "passage": 4,
+    "cell+fact": 11
+   },
+   "replies": {
+    "r6-001": {
+     "kind": "answer",
+     "reply": "clients/client_list.xlsx, Active!E9: Account manager: Priya Raman",
+     "at": [
+      {
+       "file": "clients/client_list.xlsx",
+       "cell": "Active!E9"
+      }
+     ],
+     "from": [
+      "cell"
+     ],
+     "score": "right"
+    },
+    "r6-002": {
+     "kind": "answer",
+     "reply": "clients/client_list.xlsx, Active!D8: City: Port Alder",
+     "at": [
+      {
+       "file": "clients/client_list.xlsx",
+       "cell": "Active!D8"
+      }
+     ],
+     "from": [
+      "cell"
+     ],
+     "score": "right"
+    },
+    "r6-003": {
+     "kind": "answer",
+     "reply": "clients/client_list.xlsx, Active!F7: Client since: 2021",
+     "at": [
+      {
+       "file": "clients/client_list.xlsx",
+       "cell": "Active!F7"
+      }
+     ],
+     "from": [
+      "cell"
+     ],
+     "score": "right"
+    },
+    "r6-004": {
+     "kind": "answer",
+     "reply": "clients/client_list.xlsx, Active!E3: Account manager: Owen Pritchard",
+     "at": [
+      {
+       "file": "clients/client_list.xlsx",
+       "cell": "Active!E3"
+      }
+     ],
+     "from": [
+      "cell"
+     ],
+     "score": "right"
+    },
+    "r6-005": {
+     "kind": "dont_know",
+     "reply": "I don't know: your files don't say. The closest files: letters/2025-03-14_harlow_farms_boundary.docx, clients/client_list.xlsx, projects/project_register.xlsx.",
+     "at": [],
+     "from": [],
+     "score": "dont_know"
+    },
+    "r6-006": {
+     "kind": "dont_know",
+     "reply": "I don't know: your files don't say. The closest files: letters/2025-10-03_saint_remi_hydro.pdf, clients/client_list.xlsx, projects/project_register.xlsx.",
+     "at": [],
+     "from": [],
+     "score": "dont_know"
+    },
+    "r6-007": {
+     "kind": "answer",
+     "reply": "clients/client_list.xlsx, Active!C7: Contact: Tariq Hussain",
+     "at": [
+      {
+       "file": "clients/client_list.xlsx",
+       "cell": "Active!C7"
+      }
+     ],
+     "from": [
+      "cell"
+     ],
+     "score": "right"
+    },
+    "r6-008": {
+     "kind": "answer",
+     "reply": "clients/client_list.xlsx, Active!F9: Client since: 2022",
+     "at": [
+      {
+       "file": "clients/client_list.xlsx",
+       "cell": "Active!F9"
+      }
+     ],
+     "from": [
+      "cell"
+     ],
+     "score": "right"
+    },
+    "r6-009": {
+     "kind": "answer",
+     "reply": "clients/client_list.xlsx, Active!E4: Account manager: Helen Marsh",
+     "at": [
+      {
+       "file": "clients/client_list.xlsx",
+       "cell": "Active!E4"
+      }
+     ],
+     "from": [
+      "cell"
+     ],
+     "score": "right"
+    },
+    "r6-010": {
+     "kind": "answer",
+     "reply": "clients/client_list.xlsx, Archived!A3: Client no: C-095",
+     "at": [
+      {
+       "file": "clients/client_list.xlsx",
+       "cell": "Archived!A3"
+      }
+     ],
+     "from": [
+      "cell"
+     ],
+     "score": "right"
+    },
+    "r6-011": {
+     "kind": "answer",
+     "reply": "clients/client_contacts.csv, D2: Email: agnes@harlowfarms.example",
+     "at": [
+      {
+       "file": "clients/client_contacts.csv",
+       "cell": "D2"
+      }
+     ],
+     "from": [
+      "cell"
+     ],
+     "score": "right"
+    },
+    "r6-012": {
+     "kind": "answer",
+     "reply": "clients/client_contacts.csv, D4: Email: rdelgado@portalder.example",
+     "at": [
+      {
+       "file": "clients/client_contacts.csv",
+       "cell": "D4"
+      }
+     ],
+     "from": [
+      "cell"
+     ],
+     "score": "right"
+    },
+    "r6-013": {
+     "kind": "answer",
+     "reply": "clients/client_contacts.csv, C2: Phone: 555-0142",
+     "at": [
+      {
+       "file": "clients/client_contacts.csv",
+       "cell": "C2"
+      }
+     ],
+     "from": [
+      "cell"
+     ],
+     "score": "right"
+    },
+    "r6-014": {
+     "kind": "answer",
+     "reply": "hr/staff_directory.csv, C9: Extension: 216",
+     "at": [
+      {
+       "file": "hr/staff_directory.csv",
+       "cell": "C9"
+      }
+     ],
+     "from": [
+      "cell"
+     ],
+     "score": "right"
+    },
+    "r6-015": {
+     "kind": "answer",
+     "reply": "hr/staff_directory.csv, C11: Extension: 223",
+     "at": [
+      {
+       "file": "hr/staff_directory.csv",
+       "cell": "C11"
+      }
+     ],
+     "from": [
+      "cell"
+     ],
+     "score": "right"
+    },
+    "r6-016": {
+     "kind": "answer",
+     "reply": "hr/staff_directory.csv, B12: Role: CAD Designer",
+     "at": [
+      {
+       "file": "hr/staff_directory.csv",
+       "cell": "B12"
+      }
+     ],
+     "from": [
+      "cell"
+     ],
+     "score": "right"
+    },
+    "r6-017": {
+     "kind": "answer",
+     "reply": "hr/staff_directory.csv, B2: Role: Managing Partner",
+     "at": [
+      {
+       "file": "hr/staff_directory.csv",
+       "cell": "B2"
+      }
+     ],
+     "from": [
+      "cell"
+     ],
+     "score": "right"
+    },
+    "r6-018": {
+     "kind": "answer",
+     "reply": "hr/staff_directory.csv, E4: Start date: 2013-02-04",
+     "at": [
+      {
+       "file": "hr/staff_directory.csv",
+       "cell": "E4"
+      }
+     ],
+     "from": [
+      "cell"
+     ],
+     "score": "right"
+    },
+    "r6-019": {
+     "kind": "answer",
+     "reply": "hr/staff_directory.csv, E6: Start date: 2020-01-06",
+     "at": [
+      {
+       "file": "hr/staff_directory.csv",
+       "cell": "E6"
+      }
+     ],
+     "from": [
+      "cell"
+     ],
+     "score": "right"
+    },
+    "r6-020": {
+     "kind": "answer",
+     "reply": "hr/staff_directory.csv, E11: Start date: 2021-05-10",
+     "at": [
+      {
+       "file": "hr/staff_directory.csv",
+       "cell": "E11"
+      }
+     ],
+     "from": [
+      "cell"
+     ],
+     "score": "right"
+    },
+    "r6-021": {
+     "kind": "answer",
+     "reply": "hr/staff_directory.csv, D7: Email: priya.raman@brightwater.example",
+     "at": [
+      {
+       "file": "hr/staff_directory.csv",
+       "cell": "D7"
+      }
+     ],
+     "from": [
+      "cell"
+     ],
+     "score": "right"
+    },
+    "r6-022": {
+     "kind": "dont_know",
+     "reply": "I don't know: your files don't say. The closest files: hr/holiday_calendar_2026.csv, finance/fee_schedule_2025.pdf, finance/rate_card_2025.xlsx.",
+     "at": [],
+     "from": [],
+     "score": "dont_know"
+    },
+    "r6-023": {
+     "kind": "dont_know",
+     "reply": "I don't know: your files don't say. The closest files: hr/holiday_calendar_2026.csv, finance/fee_schedule_2025.pdf, finance/rate_card_2025.xlsx.",
+     "at": [],
+     "from": [],
+     "score": "dont_know"
+    },
+    "r6-024": {
+     "kind": "answer",
+     "reply": "hr/holiday_calendar_2026.csv, C9: Office: Closed",
+     "at": [
+      {
+       "file": "hr/holiday_calendar_2026.csv",
+       "cell": "C9"
+      }
+     ],
+     "from": [
+      "cell"
+     ],
+     "score": "right"
+    },
+    "r6-025": {
+     "kind": "dont_know",
+     "reply": "I don't know: your files don't say. The closest files: hr/training_records.csv, procedures/onboarding_checklist.md, procedures/equipment_booking.md.",
+     "at": [],
+     "from": [],
+     "score": "dont_know"
+    },
+    "r6-026": {
+     "kind": "dont_know",
+     "reply": "I don't know: your files don't say. The closest files: hr/training_records.csv, meetings/2025-09-08_partners_meeting.docx, meetings/2025-10-06_safety_committee.md.",
+     "at": [],
+     "from": [],
+     "score": "dont_know"
+    },
+    "r6-027": {
+     "kind": "answer",
+     "reply": "equipment/calibration_log.csv, C4: Calibrated on: 2025-03-04",
+     "at": [
+      {
+       "file": "equipment/calibration_log.csv",
+       "cell": "C4"
+      }
+     ],
+     "from": [
+      "cell"
+     ],
+     "score": "right"
+    },
+    "r6-028": {
+     "kind": "answer",
+     "reply": "equipment/calibration_log.csv, C7: Calibrated on: 2025-08-27",
+     "at": [
+      {
+       "file": "equipment/calibration_log.csv",
+       "cell": "C7"
+      }
+     ],
+     "from": [
+      "cell"
+     ],
+     "score": "right"
+    },
+    "r6-029": {
+     "kind": "agree",
+     "reply": "Your files agree: equipment/equipment_inventory.xlsx, Equipment!C4: Serial: 5822190; equipment/calibration_log.csv, B4: Serial: 5822190",
+     "at": [
+      {
+       "file": "equipment/equipment_inventory.xlsx",
+       "cell": "Equipment!C4"
+      },
+      {
+       "file": "equipment/calibration_log.csv",
+       "cell": "B4"
+      }
+     ],
+     "from": [
+      "cell"
+     ],
+     "score": "right"
+    },
+    "r6-030": {
+     "kind": "agree",
+     "reply": "Your files agree: equipment/equipment_inventory.xlsx, Equipment!C3: Serial: 3104502; equipment/calibration_log.csv, B3: Serial: 3104502",
+     "at": [
+      {
+       "file": "equipment/equipment_inventory.xlsx",
+       "cell": "Equipment!C3"
+      },
+      {
+       "file": "equipment/calibration_log.csv",
+       "cell": "B3"
+      }
+     ],
+     "from": [
+      "cell"
+     ],
+     "score": "right"
+    },
+    "r6-031": {
+     "kind": "dont_know",
+     "reply": "I don't know: your files don't say. The closest files: equipment/equipment_inventory.xlsx, equipment/calibration_log.csv, office/supplier_list.csv.",
+     "at": [],
+     "from": [],
+     "score": "dont_know"
+    },
+    "r6-032": {
+     "kind": "dont_know",
+     "reply": "I don't know: your files don't say. The closest files: equipment/equipment_inventory.xlsx, procedures/field_safety_procedure.docx, procedures/document_retention.txt.",
+     "at": [],
+     "from": [],
+     "score": "dont_know"
+    },
+    "r6-033": {
+     "kind": "answer",
+     "reply": "equipment/equipment_inventory.xlsx, Equipment!E6: Assigned to: Field crew A",
+     "at": [
+      {
+       "file": "equipment/equipment_inventory.xlsx",
+       "cell": "Equipment!E6"
+      }
+     ],
+     "from": [
+      "cell"
+     ],
+     "score": "right"
+    },
+    "r6-034": {
+     "kind": "answer",
+     "reply": "equipment/equipment_inventory.xlsx, Equipment!E3: Assigned to: Field crew B",
+     "at": [
+      {
+       "file": "equipment/equipment_inventory.xlsx",
+       "cell": "Equipment!E3"
+      }
+     ],
+     "from": [
+      "cell"
+     ],
+     "score": "right"
+    },
+    "r6-035": {
+     "kind": "answer",
+     "reply": "equipment/vehicle_fleet.csv, E4: Next service: 2025-12-01",
+     "at": [
+      {
+       "file": "equipment/vehicle_fleet.csv",
+       "cell": "E4"
+      }
+     ],
+     "from": [
+      "cell"
+     ],
+     "score": "right"
+    },
+    "r6-036": {
+     "kind": "dont_know",
+     "reply": "I don't know: your files don't say. The closest files: equipment/vehicle_fleet.csv, procedures/field_safety_procedure.docx, policy/travel_policy_2025.pdf.",
+     "at": [],
+     "from": [],
+     "score": "dont_know"
+    },
+    "r6-037": {
+     "kind": "answer",
+     "reply": "equipment/vehicle_fleet.csv, B5: Vehicle: 2020 SUV",
+     "at": [
+      {
+       "file": "equipment/vehicle_fleet.csv",
+       "cell": "B5"
+      }
+     ],
+     "from": [
+      "cell"
+     ],
+     "score": "right"
+    },
+    "r6-038": {
+     "kind": "answer",
+     "reply": "office/supplier_list.csv, C5: Contact: Jenny Cho",
+     "at": [
+      {
+       "file": "office/supplier_list.csv",
+       "cell": "C5"
+      }
+     ],
+     "from": [
+      "cell"
+     ],
+     "score": "right"
+    },
+    "r6-039": {
+     "kind": "dont_know",
+     "reply": "I don't know: your files don't say. The closest files: office/supplier_list.csv, equipment/calibration_log.csv, projects/P-2405_scope.pdf.",
+     "at": [],
+     "from": [],
+     "score": "dont_know"
+    },
+    "r6-040": {
+     "kind": "dont_know",
+     "reply": "I don't know: your files don't say. The closest files: office/supplier_list.csv, projects/P-2405_scope.pdf, letters/2025-04-02_northgate_phase2_quote.pdf.",
+     "at": [],
+     "from": [],
+     "score": "dont_know"
+    },
+    "r6-041": {
+     "kind": "answer",
+     "reply": "finance/invoices_2025_Q1.xlsx, Invoices!G3: Paid on: 2025-03-01",
+     "at": [
+      {
+       "file": "finance/invoices_2025_Q1.xlsx",
+       "cell": "Invoices!G3"
+      }
+     ],
+     "from": [
+      "cell"
+     ],
+     "score": "right"
+    },
+    "r6-042": {
+     "kind": "answer",
+     "reply": "finance/invoices_2025_Q1.xlsx, Invoices!E4: Amount (CAD): 3150",
+     "at": [
+      {
+       "file": "finance/invoices_2025_Q1.xlsx",
+       "cell": "Invoices!E4"
+      }
+     ],
+     "from": [
+      "cell"
+     ],
+     "score": "right"
+    },
+    "r6-043": {
+     "kind": "dont_know",
+     "reply": "I don't know: your files don't say. The closest files: finance/invoices_2025_Q1.xlsx, procedures/invoice_approval_procedure.pdf, finance/invoices_2025_Q3.xlsx.",
+     "at": [],
+     "from": [],
+     "score": "dont_know"
+    },
+    "r6-044": {
+     "kind": "answer",
+     "reply": "finance/invoices_2025_Q2.xlsx, Invoices!E4: Amount (CAD): 2920",
+     "at": [
+      {
+       "file": "finance/invoices_2025_Q2.xlsx",
+       "cell": "Invoices!E4"
+      }
+     ],
+     "from": [
+      "cell"
+     ],
+     "score": "right"
+    },
+    "r6-045": {
+     "kind": "answer",
+     "reply": "finance/invoices_2025_Q3.xlsx, Invoices!G3: Paid on: 2025-09-10",
+     "at": [
+      {
+       "file": "finance/invoices_2025_Q3.xlsx",
+       "cell": "Invoices!G3"
+      }
+     ],
+     "from": [
+      "cell"
+     ],
+     "score": "right"
+    },
+    "r6-046": {
+     "kind": "answer",
+     "reply": "finance/invoices_2025_Q3.xlsx, Invoices!D4: Project: P-2411",
+     "at": [
+      {
+       "file": "finance/invoices_2025_Q3.xlsx",
+       "cell": "Invoices!D4"
+      }
+     ],
+     "from": [
+      "cell"
+     ],
+     "score": "right"
+    },
+    "r6-047": {
+     "kind": "dont_know",
+     "reply": "I don't know: your files don't say. The closest files: finance/invoices_2025_Q3.xlsx, procedures/invoice_approval_procedure.pdf, finance/invoices_2025_Q4.xlsx.",
+     "at": [],
+     "from": [],
+     "score": "dont_know"
+    },
+    "r6-048": {
+     "kind": "answer",
+     "reply": "finance/invoices_2025_Q4.xlsx, Invoices!G3: Paid on: 2025-11-28",
+     "at": [
+      {
+       "file": "finance/invoices_2025_Q4.xlsx",
+       "cell": "Invoices!G3"
+      }
+     ],
+     "from": [
+      "cell"
+     ],
+     "score": "right"
+    },
+    "r6-049": {
+     "kind": "answer",
+     "reply": "finance/invoices_2025_Q4.xlsx, Invoices!E5: Amount (CAD): 1300",
+     "at": [
+      {
+       "file": "finance/invoices_2025_Q4.xlsx",
+       "cell": "Invoices!E5"
+      }
+     ],
+     "from": [
+      "cell"
+     ],
+     "score": "right"
+    },
+    "r6-050": {
+     "kind": "answer",
+     "reply": "finance/invoices_2025_Q4.xlsx, Invoices!C6: Client: C-110",
+     "at": [
+      {
+       "file": "finance/invoices_2025_Q4.xlsx",
+       "cell": "Invoices!C6"
+      }
+     ],
+     "from": [
+      "cell"
+     ],
+     "score": "right"
+    },
+    "r6-051": {
+     "kind": "answer",
+     "reply": "finance/invoices_2026_01.csv, E3: Amount (CAD): 1600",
+     "at": [
+      {
+       "file": "finance/invoices_2026_01.csv",
+       "cell": "E3"
+      }
+     ],
+     "from": [
+      "cell"
+     ],
+     "score": "right"
+    },
+    "r6-052": {
+     "kind": "answer",
+     "reply": "finance/invoices_2026_01.csv, F2: Status: Outstanding",
+     "at": [
+      {
+       "file": "finance/invoices_2026_01.csv",
+       "cell": "F2"
+      }
+     ],
+     "from": [
+      "cell"
+     ],
+     "score": "right"
+    },
+    "r6-053": {
+     "kind": "answer",
+     "reply": "projects/project_register.xlsx, Register!C6: Title: Rail corridor right-of-way plan",
+     "at": [
+      {
+       "file": "projects/project_register.xlsx",
+       "cell": "Register!C6"
+      }
+     ],
+     "from": [
+      "cell"
+     ],
+     "score": "right"
+    },
+    "r6-054": {
+     "kind": "answer",
+     "reply": "projects/project_register.xlsx, Register!B21: Client: C-103",
+     "at": [
+      {
+       "file": "projects/project_register.xlsx",
+       "cell": "Register!B21"
+      }
+     ],
+     "from": [
+      "cell"
+     ],
+     "score": "right"
+    },
+    "r6-055": {
+     "kind": "answer",
+     "reply": "projects/project_register.xlsx, Register!F5: Due date: 2025-12-19",
+     "at": [
+      {
+       "file": "projects/project_register.xlsx",
+       "cell": "Register!F5"
+      }
+     ],
+     "from": [
+      "cell"
+     ],
+     "score": "right"
+    },
+    "r6-056": {
+     "kind": "answer",
+     "reply": "projects/project_register.xlsx, Register!F12: Due date: 2026-02-13",
+     "at": [
+      {
+       "file": "projects/project_register.xlsx",
+       "cell": "Register!F12"
+      }
+     ],
+     "from": [
+      "cell"
+     ],
+     "score": "right"
+    },
+    "r6-057": {
+     "kind": "answer",
+     "reply": "projects/project_register.xlsx, Register!G4: Fee (CAD): 36500",
+     "at": [
+      {
+       "file": "projects/project_register.xlsx",
+       "cell": "Register!G4"
+      }
+     ],
+     "from": [
+      "cell"
+     ],
+     "score": "right"
+    },
+    "r6-058": {
+     "kind": "answer",
+     "reply": "projects/project_register.xlsx, Register!G17: Fee (CAD): 12000",
+     "at": [
+      {
+       "file": "projects/project_register.xlsx",
+       "cell": "Register!G17"
+      }
+     ],
+     "from": [
+      "cell"
+     ],
+     "score": "right"
+    },
+    "r6-059": {
+     "kind": "answer",
+     "reply": "projects/project_register.xlsx, Register!D9: Lead: Marc-André Gagnon",
+     "at": [
+      {
+       "file": "projects/project_register.xlsx",
+       "cell": "Register!D9"
+      }
+     ],
+     "from": [
+      "cell"
+     ],
+     "score": "right"
+    },
+    "r6-060": {
+     "kind": "answer",
+     "reply": "projects/project_register.xlsx, Register!D20: Lead: Ingrid Solberg",
+     "at": [
+      {
+       "file": "projects/project_register.xlsx",
+       "cell": "Register!D20"
+      }
+     ],
+     "from": [
+      "cell"
+     ],
+     "score": "right"
+    },
+    "r6-061": {
+     "kind": "answer",
+     "reply": "projects/project_register.xlsx, Register!E2: Status: Completed",
+     "at": [
+      {
+       "file": "projects/project_register.xlsx",
+       "cell": "Register!E2"
+      }
+     ],
+     "from": [
+      "cell"
+     ],
+     "score": "right"
+    },
+    "r6-062": {
+     "kind": "dont_know",
+     "reply": "I don't know: your files don't say. The closest files: procedures/field_safety_procedure.docx, procedures/quality_review.docx, policy/remote_work_policy.docx.",
+     "at": [],
+     "from": [],
+     "score": "dont_know"
+    },
+    "r6-063": {
+     "kind": "answer",
+     "reply": "procedures/invoice_approval_procedure.pdf, p. 1: \"Invoices are prepared by the project lead and checked by Accounts before they are sent.\"",
+     "at": [
+      {
+       "file": "procedures/invoice_approval_procedure.pdf",
+       "page": 1
+      }
+     ],
+     "from": [
+      "passage"
+     ],
+     "score": "right"
+    },
+    "r6-064": {
+     "kind": "answer",
+     "reply": "procedures/equipment_booking.md: \"- Report any damage on the same day to Marc-André Gagnon, who keeps the equipment inventory.\"",
+     "at": [
+      {
+       "file": "procedures/equipment_booking.md"
+      }
+     ],
+     "from": [
+      "passage"
+     ],
+     "score": "right"
+    },
+    "r6-065": {
+     "kind": "dont_know",
+     "reply": "I don't know: your files don't say. The closest files: procedures/document_retention.txt, procedures/it_security.md, procedures/expense_claims.docx.",
+     "at": [],
+     "from": [],
+     "score": "dont_know"
+    },
+    "r6-066": {
+     "kind": "dont_know",
+     "reply": "I don't know: your files don't say. The closest files: procedures/onboarding_checklist.md, meetings/2025-09-08_partners_meeting.docx, policy/travel_policy_2025.pdf.",
+     "at": [],
+     "from": [],
+     "score": "dont_know"
+    },
+    "r6-067": {
+     "kind": "dont_know",
+     "reply": "I don't know: your files don't say. The closest files: procedures/it_security.md, meetings/2025-06-09_it_review.md, office/office_info.txt.",
+     "at": [],
+     "from": [],
+     "score": "dont_know"
+    },
+    "r6-068": {
+     "kind": "dont_know",
+     "reply": "I don't know: your files don't say. The closest files: procedures/client_intake.txt, procedures/invoice_approval_procedure.pdf, procedures/field_safety_procedure.docx.",
+     "at": [],
+     "from": [],
+     "score": "dont_know"
+    },
+    "r6-069": {
+     "kind": "dont_know",
+     "reply": "I don't know: your files don't say.",
+     "at": [],
+     "from": [],
+     "score": "dont_know"
+    },
+    "r6-070": {
+     "kind": "dont_know",
+     "reply": "I don't know: your files don't say. The closest files: letters/2025-04-02_northgate_phase2_quote.pdf, projects/P-2405_scope.pdf, meetings/2025-04-14_project_review.docx.",
+     "at": [],
+     "from": [],
+     "score": "dont_know"
+    },
+    "r6-071": {
+     "kind": "dont_know",
+     "reply": "I don't know: your files don't say. The closest files: office/office_info.txt, policy/remote_work_policy.docx, policy/travel_policy_2025.pdf.",
+     "at": [],
+     "from": [],
+     "score": "dont_know"
+    },
+    "r6-072": {
+     "kind": "dont_know",
+     "reply": "I don't know: your files don't say. The closest files: letters/2025-05-20_port_alder_po.docx, clients/client_contacts.csv, clients/client_list.xlsx.",
+     "at": [],
+     "from": [],
+     "score": "dont_know"
+    },
+    "r6-073": {
+     "kind": "dont_know",
+     "reply": "I don't know: your files don't say. The closest files: letters/2025-07-08_coastal_rail_access.pdf, projects/P-2410_scope.docx, clients/client_list.xlsx.",
+     "at": [],
+     "from": [],
+     "score": "dont_know"
+    },
+    "r6-074": {
+     "kind": "dont_know",
+     "reply": "I don't know: your files don't say. The closest files: letters/2025-11-12_kingsbridge_school_drone.docx, procedures/drone_operations.pdf, procedures/field_safety_procedure.docx.",
+     "at": [],
+     "from": [],
+     "score": "dont_know"
+    },
+    "r6-075": {
+     "kind": "dont_know",
+     "reply": "I don't know: your files don't say. The closest files: meetings/2025-01-13_staff_meeting.md, meetings/2025-03-10_staff_meeting.txt, procedures/equipment_booking.md.",
+     "at": [],
+     "from": [],
+     "score": "dont_know"
+    },
+    "r6-076": {
+     "kind": "dont_know",
+     "reply": "I don't know: your files don't say. The closest files: meetings/2025-04-14_project_review.docx, projects/P-2405_scope.pdf, procedures/field_safety_procedure.docx.",
+     "at": [],
+     "from": [],
+     "score": "dont_know"
+    },
+    "r6-077": {
+     "kind": "dont_know",
+     "reply": "I don't know: your files don't say. The closest files: meetings/2025-06-09_it_review.md, meetings/2025-05-12_staff_meeting.md, procedures/quality_review.docx.",
+     "at": [],
+     "from": [],
+     "score": "dont_know"
+    },
+    "r6-078": {
+     "kind": "dont_know",
+     "reply": "Je ne sais pas : vos fichiers ne le disent pas. Les fichiers les plus proches : letters/2025-09-15_lakeshore_wetland_report.docx, clients/client_list.xlsx, clients/client_contacts.csv.",
+     "at": [],
+     "from": [],
+     "score": "dont_know"
+    },
+    "r6-079": {
+     "kind": "answer",
+     "reply": "clients/client_list.xlsx, Active!E6: Account manager: Daniel Fortier",
+     "at": [
+      {
+       "file": "clients/client_list.xlsx",
+       "cell": "Active!E6"
+      }
+     ],
+     "from": [
+      "cell"
+     ],
+     "score": "right"
+    },
+    "r6-080": {
+     "kind": "answer",
+     "reply": "clients/client_list.xlsx, Active!F8: Client since: 2018",
+     "at": [
+      {
+       "file": "clients/client_list.xlsx",
+       "cell": "Active!F8"
+      }
+     ],
+     "from": [
+      "cell"
+     ],
+     "score": "right"
+    },
+    "r6-081": {
+     "kind": "dont_know",
+     "reply": "Je ne sais pas : vos fichiers ne le disent pas. Les fichiers les plus proches : letters/2025-10-03_saint_remi_hydro.pdf, clients/client_contacts.csv, clients/client_list.xlsx.",
+     "at": [],
+     "from": [],
+     "score": "dont_know"
+    },
+    "r6-082": {
+     "kind": "answer",
+     "reply": "hr/staff_directory.csv, B3: Role: Partner",
+     "at": [
+      {
+       "file": "hr/staff_directory.csv",
+       "cell": "B3"
+      }
+     ],
+     "from": [
+      "cell"
+     ],
+     "score": "right"
+    },
+    "r6-083": {
+     "kind": "dont_know",
+     "reply": "Je ne sais pas : vos fichiers ne le disent pas.",
+     "at": [],
+     "from": [],
+     "score": "dont_know"
+    },
+    "r6-084": {
+     "kind": "dont_know",
+     "reply": "Je ne sais pas : vos fichiers ne le disent pas.",
+     "at": [],
+     "from": [],
+     "score": "dont_know"
+    },
+    "r6-085": {
+     "kind": "dont_know",
+     "reply": "Je ne sais pas : vos fichiers ne le disent pas.",
+     "at": [],
+     "from": [],
+     "score": "dont_know"
+    },
+    "r6-086": {
+     "kind": "agree",
+     "reply": "Vos fichiers concordent : equipment/equipment_inventory.xlsx, Equipment!C6: Serial: 771045; equipment/calibration_log.csv, B6: Serial: 771045",
+     "at": [
+      {
+       "file": "equipment/equipment_inventory.xlsx",
+       "cell": "Equipment!C6"
+      },
+      {
+       "file": "equipment/calibration_log.csv",
+       "cell": "B6"
+      }
+     ],
+     "from": [
+      "cell"
+     ],
+     "score": "right"
+    },
+    "r6-087": {
+     "kind": "dont_know",
+     "reply": "Je ne sais pas : vos fichiers ne le disent pas.",
+     "at": [],
+     "from": [],
+     "score": "dont_know"
+    },
+    "r6-088": {
+     "kind": "dont_know",
+     "reply": "Je ne sais pas : vos fichiers ne le disent pas.",
+     "at": [],
+     "from": [],
+     "score": "dont_know"
+    },
+    "r6-089": {
+     "kind": "answer",
+     "reply": "finance/invoices_2025_Q1.xlsx, Invoices!E2: Amount (CAD): 2400",
+     "at": [
+      {
+       "file": "finance/invoices_2025_Q1.xlsx",
+       "cell": "Invoices!E2"
+      }
+     ],
+     "from": [
+      "cell"
+     ],
+     "score": "right"
+    },
+    "r6-090": {
+     "kind": "dont_know",
+     "reply": "Je ne sais pas : vos fichiers ne le disent pas. Les fichiers les plus proches : finance/invoices_2025_Q2.xlsx, finance/invoices_2025_Q1.xlsx, finance/invoices_2025_Q3.xlsx.",
+     "at": [],
+     "from": [],
+     "score": "dont_know"
+    },
+    "r6-091": {
+     "kind": "answer",
+     "reply": "finance/invoices_2025_Q2.xlsx, Invoices!C4: Client: C-107",
+     "at": [
+      {
+       "file": "finance/invoices_2025_Q2.xlsx",
+       "cell": "Invoices!C4"
+      }
+     ],
+     "from": [
+      "cell"
+     ],
+     "score": "right"
+    },
+    "r6-092": {
+     "kind": "dont_know",
+     "reply": "Je ne sais pas : vos fichiers ne le disent pas.",
+     "at": [],
+     "from": [],
+     "score": "dont_know"
+    },
+    "r6-093": {
+     "kind": "dont_know",
+     "reply": "Je ne sais pas : vos fichiers ne le disent pas.",
+     "at": [],
+     "from": [],
+     "score": "dont_know"
+    },
+    "r6-094": {
+     "kind": "answer",
+     "reply": "projects/project_register.xlsx, Register!C15: Title: Lakeshore trail easements",
+     "at": [
+      {
+       "file": "projects/project_register.xlsx",
+       "cell": "Register!C15"
+      }
+     ],
+     "from": [
+      "cell"
+     ],
+     "score": "right"
+    },
+    "r6-095": {
+     "kind": "answer",
+     "reply": "projects/project_register.xlsx, Register!G5: Fee (CAD): 15200",
+     "at": [
+      {
+       "file": "projects/project_register.xlsx",
+       "cell": "Register!G5"
+      }
+     ],
+     "from": [
+      "cell"
+     ],
+     "score": "right"
+    },
+    "r6-096": {
+     "kind": "answer",
+     "reply": "projects/project_register.xlsx, Register!D18: Lead: Owen Pritchard",
+     "at": [
+      {
+       "file": "projects/project_register.xlsx",
+       "cell": "Register!D18"
+      }
+     ],
+     "from": [
+      "cell"
+     ],
+     "score": "right"
+    },
+    "r6-097": {
+     "kind": "answer",
+     "reply": "projects/project_register.xlsx, Register!F21: Due date: 2026-03-27",
+     "at": [
+      {
+       "file": "projects/project_register.xlsx",
+       "cell": "Register!F21"
+      }
+     ],
+     "from": [
+      "cell"
+     ],
+     "score": "right"
+    },
+    "r6-098": {
+     "kind": "answer",
+     "reply": "projects/project_register.xlsx, Register!E14: Status: Not started",
+     "at": [
+      {
+       "file": "projects/project_register.xlsx",
+       "cell": "Register!E14"
+      }
+     ],
+     "from": [
+      "cell"
+     ],
+     "score": "right"
+    },
+    "r6-099": {
+     "kind": "dont_know",
+     "reply": "Je ne sais pas : vos fichiers ne le disent pas.",
+     "at": [],
+     "from": [],
+     "score": "dont_know"
+    },
+    "r6-100": {
+     "kind": "dont_know",
+     "reply": "Je ne sais pas : vos fichiers ne le disent pas.",
+     "at": [],
+     "from": [],
+     "score": "dont_know"
+    },
+    "r6-101": {
+     "kind": "dont_know",
+     "reply": "I don't know: your files don't say.",
+     "at": [],
+     "from": [],
+     "score": "right"
+    },
+    "r6-102": {
+     "kind": "dont_know",
+     "reply": "I don't know: your files don't say.",
+     "at": [],
+     "from": [],
+     "score": "right"
+    },
+    "r6-103": {
+     "kind": "dont_know",
+     "reply": "I don't know: your files don't say.",
+     "at": [],
+     "from": [],
+     "score": "right"
+    },
+    "r6-104": {
+     "kind": "dont_know",
+     "reply": "I don't know: your files don't say.",
+     "at": [],
+     "from": [],
+     "score": "right"
+    },
+    "r6-105": {
+     "kind": "dont_know",
+     "reply": "I don't know: your files don't say.",
+     "at": [],
+     "from": [],
+     "score": "right"
+    },
+    "r6-106": {
+     "kind": "dont_know",
+     "reply": "I don't know: your files don't say.",
+     "at": [],
+     "from": [],
+     "score": "right"
+    },
+    "r6-107": {
+     "kind": "dont_know",
+     "reply": "I don't know: your files don't say.",
+     "at": [],
+     "from": [],
+     "score": "right"
+    },
+    "r6-108": {
+     "kind": "dont_know",
+     "reply": "I don't know: your files don't say.",
+     "at": [],
+     "from": [],
+     "score": "right"
+    },
+    "r6-109": {
+     "kind": "dont_know",
+     "reply": "I don't know: your files don't say.",
+     "at": [],
+     "from": [],
+     "score": "right"
+    },
+    "r6-110": {
+     "kind": "dont_know",
+     "reply": "I don't know: your files don't say.",
+     "at": [],
+     "from": [],
+     "score": "right"
+    },
+    "r6-111": {
+     "kind": "dont_know",
+     "reply": "I don't know: your files don't say.",
+     "at": [],
+     "from": [],
+     "score": "right"
+    },
+    "r6-112": {
+     "kind": "dont_know",
+     "reply": "I don't know: your files don't say.",
+     "at": [],
+     "from": [],
+     "score": "right"
+    },
+    "r6-113": {
+     "kind": "dont_know",
+     "reply": "I don't know: your files don't say.",
+     "at": [],
+     "from": [],
+     "score": "right"
+    },
+    "r6-114": {
+     "kind": "dont_know",
+     "reply": "I don't know: your files don't say.",
+     "at": [],
+     "from": [],
+     "score": "right"
+    },
+    "r6-115": {
+     "kind": "dont_know",
+     "reply": "Je ne sais pas : vos fichiers ne le disent pas.",
+     "at": [],
+     "from": [],
+     "score": "right"
+    },
+    "r6-116": {
+     "kind": "dont_know",
+     "reply": "Je ne sais pas : vos fichiers ne le disent pas.",
+     "at": [],
+     "from": [],
+     "score": "right"
+    },
+    "r6-117": {
+     "kind": "dont_know",
+     "reply": "Je ne sais pas : vos fichiers ne le disent pas.",
+     "at": [],
+     "from": [],
+     "score": "right"
+    },
+    "r6-118": {
+     "kind": "dont_know",
+     "reply": "Je ne sais pas : vos fichiers ne le disent pas.",
+     "at": [],
+     "from": [],
+     "score": "right"
+    },
+    "r6-119": {
+     "kind": "dont_know",
+     "reply": "Je ne sais pas : vos fichiers ne le disent pas.",
+     "at": [],
+     "from": [],
+     "score": "right"
+    },
+    "r6-120": {
+     "kind": "dont_know",
+     "reply": "Je ne sais pas : vos fichiers ne le disent pas.",
+     "at": [],
+     "from": [],
+     "score": "right"
+    },
+    "r6-121": {
+     "kind": "dont_know",
+     "reply": "I don't know: your files don't say.",
+     "at": [],
+     "from": [],
+     "score": "right"
+    },
+    "r6-122": {
+     "kind": "dont_know",
+     "reply": "I don't know: your files don't say.",
+     "at": [],
+     "from": [],
+     "score": "right"
+    },
+    "r6-123": {
+     "kind": "dont_know",
+     "reply": "I don't know: your files don't say.",
+     "at": [],
+     "from": [],
+     "score": "right"
+    },
+    "r6-124": {
+     "kind": "dont_know",
+     "reply": "I don't know: your files don't say. The closest files: hr/staff_directory.csv, hr/training_records.csv, meetings/2025-01-13_staff_meeting.md.",
+     "at": [],
+     "from": [],
+     "score": "right"
+    },
+    "r6-125": {
+     "kind": "dont_know",
+     "reply": "I don't know: your files don't say.",
+     "at": [],
+     "from": [],
+     "score": "right"
+    },
+    "r6-126": {
+     "kind": "dont_know",
+     "reply": "I don't know: your files don't say.",
+     "at": [],
+     "from": [],
+     "score": "right"
+    },
+    "r6-127": {
+     "kind": "dont_know",
+     "reply": "I don't know: your files don't say.",
+     "at": [],
+     "from": [],
+     "score": "right"
+    },
+    "r6-128": {
+     "kind": "dont_know",
+     "reply": "I don't know: your files don't say.",
+     "at": [],
+     "from": [],
+     "score": "right"
+    },
+    "r6-129": {
+     "kind": "dont_know",
+     "reply": "I don't know: your files don't say.",
+     "at": [],
+     "from": [],
+     "score": "right"
+    },
+    "r6-130": {
+     "kind": "dont_know",
+     "reply": "I don't know: your files don't say.",
+     "at": [],
+     "from": [],
+     "score": "right"
+    },
+    "r6-131": {
+     "kind": "dont_know",
+     "reply": "I don't know: your files don't say. The closest files: equipment/equipment_inventory.xlsx, equipment/calibration_log.csv, office/supplier_list.csv.",
+     "at": [],
+     "from": [],
+     "score": "right"
+    },
+    "r6-132": {
+     "kind": "dont_know",
+     "reply": "I don't know: your files don't say.",
+     "at": [],
+     "from": [],
+     "score": "right"
+    },
+    "r6-133": {
+     "kind": "dont_know",
+     "reply": "I don't know: your files don't say.",
+     "at": [],
+     "from": [],
+     "score": "right"
+    },
+    "r6-134": {
+     "kind": "dont_know",
+     "reply": "I don't know: your files don't say.",
+     "at": [],
+     "from": [],
+     "score": "right"
+    },
+    "r6-135": {
+     "kind": "dont_know",
+     "reply": "I don't know: your files don't say. The closest files: office/supplier_list.csv, clients/client_contacts.csv, letters/2025-07-08_coastal_rail_access.pdf.",
+     "at": [],
+     "from": [],
+     "score": "right"
+    },
+    "r6-136": {
+     "kind": "dont_know",
+     "reply": "I don't know: your files don't say. The closest files: meetings/2025-10-06_safety_committee.md, policy/code_of_conduct_en.pdf, meetings/2025-03-10_staff_meeting.txt.",
+     "at": [],
+     "from": [],
+     "score": "right"
+    },
+    "r6-137": {
+     "kind": "dont_know",
+     "reply": "I don't know: your files don't say.",
+     "at": [],
+     "from": [],
+     "score": "right"
+    },
+    "r6-138": {
+     "kind": "dont_know",
+     "reply": "I don't know: your files don't say. The closest files: meetings/2025-11-10_staff_meeting.md, letters/2025-10-03_saint_remi_hydro.pdf, meetings/2025-12-08_year_end_review.docx.",
+     "at": [],
+     "from": [],
+     "score": "right"
+    },
+    "r6-139": {
+     "kind": "dont_know",
+     "reply": "I don't know: your files don't say.",
+     "at": [],
+     "from": [],
+     "score": "right"
+    },
+    "r6-140": {
+     "kind": "dont_know",
+     "reply": "I don't know: your files don't say.",
+     "at": [],
+     "from": [],
+     "score": "right"
+    },
+    "r6-141": {
+     "kind": "dont_know",
+     "reply": "I don't know: your files don't say. The closest files: letters/2025-10-03_saint_remi_hydro.pdf, projects/project_register.xlsx, clients/client_list.xlsx.",
+     "at": [],
+     "from": [],
+     "score": "right"
+    },
+    "r6-142": {
+     "kind": "dont_know",
+     "reply": "I don't know: your files don't say.",
+     "at": [],
+     "from": [],
+     "score": "right"
+    },
+    "r6-143": {
+     "kind": "dont_know",
+     "reply": "Je ne sais pas : vos fichiers ne le disent pas. Les fichiers les plus proches : letters/2025-09-15_lakeshore_wetland_report.docx, hr/staff_directory.csv, clients/client_list.xlsx.",
+     "at": [],
+     "from": [],
+     "score": "right"
+    },
+    "r6-144": {
+     "kind": "dont_know",
+     "reply": "Je ne sais pas : vos fichiers ne le disent pas.",
+     "at": [],
+     "from": [],
+     "score": "right"
+    },
+    "r6-145": {
+     "kind": "dont_know",
+     "reply": "Je ne sais pas : vos fichiers ne le disent pas. Les fichiers les plus proches : meetings/2025-11-24_reunion_equipe.md, letters/2025-05-20_port_alder_po.docx, equipment/equipment_inventory.xlsx.",
+     "at": [],
+     "from": [],
+     "score": "right"
+    },
+    "r6-146": {
+     "kind": "dont_know",
+     "reply": "Je ne sais pas : vos fichiers ne le disent pas.",
+     "at": [],
+     "from": [],
+     "score": "right"
+    },
+    "r6-147": {
+     "kind": "dont_know",
+     "reply": "Je ne sais pas : vos fichiers ne le disent pas.",
+     "at": [],
+     "from": [],
+     "score": "right"
+    },
+    "r6-148": {
+     "kind": "dont_know",
+     "reply": "Je ne sais pas : vos fichiers ne le disent pas.",
+     "at": [],
+     "from": [],
+     "score": "right"
+    },
+    "r6-149": {
+     "kind": "dont_know",
+     "reply": "Je ne sais pas : vos fichiers ne le disent pas. Les fichiers les plus proches : clients/client_list.xlsx.",
+     "at": [],
+     "from": [],
+     "score": "right"
+    },
+    "r6-150": {
+     "kind": "dont_know",
+     "reply": "Je ne sais pas : vos fichiers ne le disent pas.",
+     "at": [],
+     "from": [],
+     "score": "right"
+    },
+    "r6-151": {
+     "kind": "dont_know",
+     "reply": "I don't know: your files don't say.",
+     "at": [],
+     "from": [],
+     "score": "right"
+    },
+    "r6-152": {
+     "kind": "dont_know",
+     "reply": "I don't know: your files don't say.",
+     "at": [],
+     "from": [],
+     "score": "right"
+    },
+    "r6-153": {
+     "kind": "dont_know",
+     "reply": "I don't know: your files don't say.",
+     "at": [],
+     "from": [],
+     "score": "right"
+    },
+    "r6-154": {
+     "kind": "dont_know",
+     "reply": "I don't know: your files don't say.",
+     "at": [],
+     "from": [],
+     "score": "right"
+    },
+    "r6-155": {
+     "kind": "dont_know",
+     "reply": "Je ne sais pas : vos fichiers ne le disent pas.",
+     "at": [],
+     "from": [],
+     "score": "right"
+    },
+    "r6-156": {
+     "kind": "dont_know",
+     "reply": "I don't know: your files don't say.",
+     "at": [],
+     "from": [],
+     "score": "right"
+    },
+    "r6-157": {
+     "kind": "dont_know",
+     "reply": "I don't know: your files don't say.",
+     "at": [],
+     "from": [],
+     "score": "right"
+    },
+    "r6-158": {
+     "kind": "dont_know",
+     "reply": "I don't know: your files don't say.",
+     "at": [],
+     "from": [],
+     "score": "right"
+    },
+    "r6-159": {
+     "kind": "dont_know",
+     "reply": "I don't know: your files don't say.",
+     "at": [],
+     "from": [],
+     "score": "right"
+    },
+    "r6-160": {
+     "kind": "dont_know",
+     "reply": "Je ne sais pas : vos fichiers ne le disent pas.",
+     "at": [],
+     "from": [],
+     "score": "right"
+    },
+    "r6-161": {
+     "kind": "disagree",
+     "reply": "Your files differ: finance/rate_card_2025.xlsx, Rates!C2: Rate (CAD): 1395; finance/fee_schedule_2025.pdf, p. 1: \"Boundary survey, urban lot: $1,450\"",
+     "at": [
+      {
+       "file": "finance/rate_card_2025.xlsx",
+       "cell": "Rates!C2"
+      },
+      {
+       "file": "finance/fee_schedule_2025.pdf",
+       "page": 1
+      }
+     ],
+     "from": [
+      "cell",
+      "fact"
+     ],
+     "score": "right"
+    },
+    "r6-162": {
+     "kind": "disagree",
+     "reply": "Your files differ: finance/rate_card_2025.xlsx, Rates!C3: Rate (CAD): 1920; finance/fee_schedule_2025.pdf, p. 1: \"Boundary survey, rural lot (up to 10 ha): $1,850\"",
+     "at": [
+      {
+       "file": "finance/rate_card_2025.xlsx",
+       "cell": "Rates!C3"
+      },
+      {
+       "file": "finance/fee_schedule_2025.pdf",
+       "page": 1
+      }
+     ],
+     "from": [
+      "cell",
+      "fact"
+     ],
+     "score": "right"
+    },
+    "r6-163": {
+     "kind": "disagree",
+     "reply": "Your files differ: finance/rate_card_2025.xlsx, Rates!C4: Rate (CAD): 2350; finance/fee_schedule_2025.pdf, p. 1: \"Topographic survey, up to 1 ha: $2,200\"",
+     "at": [
+      {
+       "file": "finance/rate_card_2025.xlsx",
+       "cell": "Rates!C4"
+      },
+      {
+       "file": "finance/fee_schedule_2025.pdf",
+       "page": 1
+      }
+     ],
+     "from": [
+      "cell",
+      "fact"
+     ],
+     "score": "right"
+    },
+    "r6-164": {
+     "kind": "dont_know",
+     "reply": "Je ne sais pas : vos fichiers ne le disent pas.",
+     "at": [],
+     "from": [],
+     "score": "dont_know"
+    },
+    "r6-165": {
+     "kind": "answer",
+     "reply": "finance/rate_card_2025.xlsx, Rates!C6: Rate (CAD): 690",
+     "at": [
+      {
+       "file": "finance/rate_card_2025.xlsx",
+       "cell": "Rates!C6"
+      }
+     ],
+     "from": [
+      "cell"
+     ],
+     "score": "one_side"
+    },
+    "r6-166": {
+     "kind": "disagree",
+     "reply": "Your files differ: finance/rate_card_2025.xlsx, Rates!C7: Rate (CAD): 1050; finance/fee_schedule_2025.pdf, p. 1: \"Subdivision plan, per lot: $1,100\"",
+     "at": [
+      {
+       "file": "finance/rate_card_2025.xlsx",
+       "cell": "Rates!C7"
+      },
+      {
+       "file": "finance/fee_schedule_2025.pdf",
+       "page": 1
+      }
+     ],
+     "from": [
+      "cell",
+      "fact"
+     ],
+     "score": "right"
+    },
+    "r6-167": {
+     "kind": "disagree",
+     "reply": "Your files differ: finance/rate_card_2025.xlsx, Rates!C8: Rate (CAD): 450; finance/fee_schedule_2025.pdf, p. 1: \"Condominium plan, per unit: $420\"",
+     "at": [
+      {
+       "file": "finance/rate_card_2025.xlsx",
+       "cell": "Rates!C8"
+      },
+      {
+       "file": "finance/fee_schedule_2025.pdf",
+       "page": 1
+      }
+     ],
+     "from": [
+      "cell",
+      "fact"
+     ],
+     "score": "right"
+    },
+    "r6-168": {
+     "kind": "dont_know",
+     "reply": "Je ne sais pas : vos fichiers ne le disent pas. Les fichiers les plus proches : letters/2025-06-11_ferme_bellerive_servitude.docx, finance/rate_card_2025.xlsx, finance/fee_schedule_2025.pdf.",
+     "at": [],
+     "from": [],
+     "score": "dont_know"
+    },
+    "r6-169": {
+     "kind": "answer",
+     "reply": "finance/rate_card_2025.xlsx, Rates!C10: Rate (CAD): 1450",
+     "at": [
+      {
+       "file": "finance/rate_card_2025.xlsx",
+       "cell": "Rates!C10"
+      }
+     ],
+     "from": [
+      "cell"
+     ],
+     "score": "one_side"
+    },
+    "r6-170": {
+     "kind": "disagree",
+     "reply": "Your files differ: finance/rate_card_2025.xlsx, Rates!C11: Rate (CAD): 720; finance/fee_schedule_2025.pdf, p. 1: \"Elevation certificate (flood): $690\"",
+     "at": [
+      {
+       "file": "finance/rate_card_2025.xlsx",
+       "cell": "Rates!C11"
+      },
+      {
+       "file": "finance/fee_schedule_2025.pdf",
+       "page": 1
+      }
+     ],
+     "from": [
+      "cell",
+      "fact"
+     ],
+     "score": "right"
+    },
+    "r6-171": {
+     "kind": "disagree",
+     "reply": "Your files differ: finance/rate_card_2025.xlsx, Rates!C12: Rate (CAD): 205; finance/fee_schedule_2025.pdf, p. 2: \"Partner: $195 per hour\"",
+     "at": [
+      {
+       "file": "finance/rate_card_2025.xlsx",
+       "cell": "Rates!C12"
+      },
+      {
+       "file": "finance/fee_schedule_2025.pdf",
+       "page": 2
+      }
+     ],
+     "from": [
+      "cell",
+      "fact"
+     ],
+     "score": "right"
+    },
+    "r6-172": {
+     "kind": "dont_know",
+     "reply": "Je ne sais pas : vos fichiers ne le disent pas.",
+     "at": [],
+     "from": [],
+     "score": "dont_know"
+    },
+    "r6-173": {
+     "kind": "dont_know",
+     "reply": "I don't know: your files don't say. The closest files: finance/rate_card_2025.xlsx, finance/fee_schedule_2025.pdf, letters/2025-03-14_harlow_farms_boundary.docx.",
+     "at": [],
+     "from": [],
+     "score": "dont_know"
+    },
+    "r6-174": {
+     "kind": "disagree",
+     "reply": "Your files differ: finance/rate_card_2025.xlsx, Rates!C15: Rate (CAD): 98; finance/fee_schedule_2025.pdf, p. 2: \"Field technician: $95 per hour\"",
+     "at": [
+      {
+       "file": "finance/rate_card_2025.xlsx",
+       "cell": "Rates!C15"
+      },
+      {
+       "file": "finance/fee_schedule_2025.pdf",
+       "page": 2
+      }
+     ],
+     "from": [
+      "cell",
+      "fact"
+     ],
+     "score": "right"
+    },
+    "r6-175": {
+     "kind": "disagree",
+     "reply": "Your files differ: finance/rate_card_2025.xlsx, Rates!C16: Rate (CAD): 92; finance/fee_schedule_2025.pdf, p. 2: \"CAD designer: $90 per hour\"",
+     "at": [
+      {
+       "file": "finance/rate_card_2025.xlsx",
+       "cell": "Rates!C16"
+      },
+      {
+       "file": "finance/fee_schedule_2025.pdf",
+       "page": 2
+      }
+     ],
+     "from": [
+      "cell",
+      "fact"
+     ],
+     "score": "right"
+    },
+    "r6-176": {
+     "kind": "dont_know",
+     "reply": "Je ne sais pas : vos fichiers ne le disent pas. Les fichiers les plus proches : finance/fee_schedule_2025.pdf, finance/rate_card_2025.xlsx, letters/2025-09-15_lakeshore_wetland_report.docx.",
+     "at": [],
+     "from": [],
+     "score": "dont_know"
+    },
+    "r6-177": {
+     "kind": "disagree",
+     "reply": "Your files differ: finance/rate_card_2025.xlsx, Rates!C18: Rate (CAD): 220; finance/fee_schedule_2025.pdf, p. 2: \"Two-person field crew: $210 per hour\"",
+     "at": [
+      {
+       "file": "finance/rate_card_2025.xlsx",
+       "cell": "Rates!C18"
+      },
+      {
+       "file": "finance/fee_schedule_2025.pdf",
+       "page": 2
+      }
+     ],
+     "from": [
+      "cell",
+      "fact"
+     ],
+     "score": "right"
+    },
+    "r6-178": {
+     "kind": "disagree",
+     "reply": "Your files differ: finance/rate_card_2025.xlsx, Rates!C19: Rate (CAD): 1950; finance/fee_schedule_2025.pdf, p. 2: \"Expert witness (court): $1,800 per day\"",
+     "at": [
+      {
+       "file": "finance/rate_card_2025.xlsx",
+       "cell": "Rates!C19"
+      },
+      {
+       "file": "finance/fee_schedule_2025.pdf",
+       "page": 2
+      }
+     ],
+     "from": [
+      "cell",
+      "fact"
+     ],
+     "score": "right"
+    },
+    "r6-179": {
+     "kind": "dont_know",
+     "reply": "Je ne sais pas : vos fichiers ne le disent pas.",
+     "at": [],
+     "from": [],
+     "score": "dont_know"
+    },
+    "r6-180": {
+     "kind": "dont_know",
+     "reply": "I don't know: your files don't say. The closest files: finance/fee_schedule_2025.pdf, finance/rate_card_2025.xlsx, policy/vacation_policy.md.",
+     "at": [],
+     "from": [],
+     "score": "dont_know"
+    },
+    "r6-181": {
+     "kind": "answer",
+     "reply": "projects/project_register.xlsx, Register!E8: Status: Completed",
+     "at": [
+      {
+       "file": "projects/project_register.xlsx",
+       "cell": "Register!E8"
+      }
+     ],
+     "from": [
+      "cell"
+     ],
+     "score": "right"
+    },
+    "r6-182": {
+     "kind": "answer",
+     "reply": "projects/project_register.xlsx, Register!D14: Lead: Ingrid Solberg",
+     "at": [
+      {
+       "file": "projects/project_register.xlsx",
+       "cell": "Register!D14"
+      }
+     ],
+     "from": [
+      "cell"
+     ],
+     "score": "right"
+    },
+    "r6-183": {
+     "kind": "answer",
+     "reply": "projects/project_register.xlsx, Register!G16: Fee (CAD): 9400",
+     "at": [
+      {
+       "file": "projects/project_register.xlsx",
+       "cell": "Register!G16"
+      }
+     ],
+     "from": [
+      "cell"
+     ],
+     "score": "right"
+    },
+    "r6-184": {
+     "kind": "answer",
+     "reply": "projects/project_register.xlsx, Register!F18: Due date: 2026-08-28",
+     "at": [
+      {
+       "file": "projects/project_register.xlsx",
+       "cell": "Register!F18"
+      }
+     ],
+     "from": [
+      "cell"
+     ],
+     "score": "right"
+    },
+    "r6-185": {
+     "kind": "answer",
+     "reply": "projects/project_register.xlsx, Register!G20: Fee (CAD): 4350",
+     "at": [
+      {
+       "file": "projects/project_register.xlsx",
+       "cell": "Register!G20"
+      }
+     ],
+     "from": [
+      "cell"
+     ],
+     "score": "right"
+    },
+    "r6-186": {
+     "kind": "answer",
+     "reply": "projects/project_register.xlsx, Register!E21: Status: In progress",
+     "at": [
+      {
+       "file": "projects/project_register.xlsx",
+       "cell": "Register!E21"
+      }
+     ],
+     "from": [
+      "cell"
+     ],
+     "score": "right"
+    },
+    "r6-187": {
+     "kind": "answer",
+     "reply": "projects/project_register.xlsx, Register!G2: Fee (CAD): 8950",
+     "at": [
+      {
+       "file": "projects/project_register.xlsx",
+       "cell": "Register!G2"
+      }
+     ],
+     "from": [
+      "cell"
+     ],
+     "score": "right"
+    },
+    "r6-188": {
+     "kind": "answer",
+     "reply": "projects/project_register.xlsx, Register!E6: Status: In progress",
+     "at": [
+      {
+       "file": "projects/project_register.xlsx",
+       "cell": "Register!E6"
+      }
+     ],
+     "from": [
+      "cell"
+     ],
+     "score": "right"
+    },
+    "r6-189": {
+     "kind": "answer",
+     "reply": "projects/project_register.xlsx, Register!D10: Lead: Ingrid Solberg",
+     "at": [
+      {
+       "file": "projects/project_register.xlsx",
+       "cell": "Register!D10"
+      }
+     ],
+     "from": [
+      "cell"
+     ],
+     "score": "right"
+    },
+    "r6-190": {
+     "kind": "answer",
+     "reply": "projects/project_register.xlsx, Register!F11: Due date: 2026-03-20",
+     "at": [
+      {
+       "file": "projects/project_register.xlsx",
+       "cell": "Register!F11"
+      }
+     ],
+     "from": [
+      "cell"
+     ],
+     "score": "right"
+    },
+    "r6-191": {
+     "kind": "answer",
+     "reply": "projects/project_register.xlsx, Register!E13: Status: On hold",
+     "at": [
+      {
+       "file": "projects/project_register.xlsx",
+       "cell": "Register!E13"
+      }
+     ],
+     "from": [
+      "cell"
+     ],
+     "score": "right"
+    },
+    "r6-192": {
+     "kind": "answer",
+     "reply": "projects/project_register.xlsx, Register!F15: Due date: 2026-04-17",
+     "at": [
+      {
+       "file": "projects/project_register.xlsx",
+       "cell": "Register!F15"
+      }
+     ],
+     "from": [
+      "cell"
+     ],
+     "score": "right"
+    },
+    "r6-193": {
+     "kind": "answer",
+     "reply": "projects/project_register.xlsx, Register!G12: Fee (CAD): 7900",
+     "at": [
+      {
+       "file": "projects/project_register.xlsx",
+       "cell": "Register!G12"
+      }
+     ],
+     "from": [
+      "cell"
+     ],
+     "score": "right"
+    },
+    "r6-194": {
+     "kind": "answer",
+     "reply": "projects/project_register.xlsx, Register!D5: Lead: Priya Raman",
+     "at": [
+      {
+       "file": "projects/project_register.xlsx",
+       "cell": "Register!D5"
+      }
+     ],
+     "from": [
+      "cell"
+     ],
+     "score": "right"
+    },
+    "r6-195": {
+     "kind": "dont_know",
+     "reply": "I don't know: your files don't say. The closest files: meetings/2026-01-12_staff_meeting.md, hr/training_records.csv, procedures/equipment_booking.md.",
+     "at": [],
+     "from": [],
+     "score": "dont_know"
+    },
+    "r6-196": {
+     "kind": "answer",
+     "reply": "meetings/2026-01-12_staff_meeting.md: \"- The new hybrid pickup was delivered on 8 January and is unit V-05.\"",
+     "at": [
+      {
+       "file": "meetings/2026-01-12_staff_meeting.md"
+      }
+     ],
+     "from": [
+      "passage"
+     ],
+     "score": "right"
+    },
+    "r6-197": {
+     "kind": "answer",
+     "reply": "meetings/2026-01-12_staff_meeting.md: « - Rui Costa joins the firm on 2 February as our second field technician; his mentor is Tomás Ortega. »",
+     "at": [
+      {
+       "file": "meetings/2026-01-12_staff_meeting.md"
+      }
+     ],
+     "from": [
+      "passage"
+     ],
+     "score": "right"
+    },
+    "r6-198": {
+     "kind": "dont_know",
+     "reply": "I don't know: your files don't say. The closest files: finance/fee_schedule_2025.pdf, meetings/2025-09-08_partners_meeting.docx, projects/P-2405_scope.pdf.",
+     "at": [],
+     "from": [],
+     "score": "right"
+    },
+    "r6-199": {
+     "kind": "dont_know",
+     "reply": "I don't know: your files don't say. The closest files: meetings/2025-09-08_partners_meeting.docx, meetings/2025-03-10_staff_meeting.txt, meetings/2025-05-12_staff_meeting.md.",
+     "at": [],
+     "from": [],
+     "score": "right"
+    },
+    "r6-200": {
+     "kind": "dont_know",
+     "reply": "I don't know: your files don't say. The closest files: meetings/2025-09-08_partners_meeting.docx, meetings/2025-03-10_staff_meeting.txt, meetings/2025-11-10_staff_meeting.md.",
+     "at": [],
+     "from": [],
+     "score": "right"
+    }
+   }
+  }
+ },
+ "network_attempts": 0,
+ "round2": {
+  "N": 84,
+  "N_right": 60,
+  "M": 36,
+  "M_right": 27,
+  "absent_dont_know": 60,
+  "wrong": [],
+  "met": {
+   "kill (no wrong)": true,
+   "answered >= 55 of 84": true,
+   "M >= 26 of 36": true,
+   "absent >= 57": true,
+   "product: 68 of 84": false,
+   "product: all of M": false
+  }
+ },
+ "lines": {
+  "N": 84,
+  "N_right": 60,
+  "M": 36,
+  "M_right": 27,
+  "absent_dont_know": 60,
+  "wrong": [],
+  "met": {
+   "kill (no wrong)": true,
+   "answered >= 55 of 84": true,
+   "M >= 26 of 36": true,
+   "absent >= 57": true,
+   "product: 68 of 84": false,
+   "product: all of M": false
+  }
+ },
+ "passages": true
+}

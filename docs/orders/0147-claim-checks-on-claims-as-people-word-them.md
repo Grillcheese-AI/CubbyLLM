@@ -1,0 +1,69 @@
+# 0147 — Claim checks on claims as people word them: the item recorded, the name resolved, coverage measured
+status: open (Cowork, 2026-12-23, within 0017's direction as Nick approved it); taker: Code A, after the planning bench's rows (0144)
+written: 2026-12-23 by Cowork · follows: 0017 (claim checks) · hypothesis: the ask loop, H-E15 (entity resolution), H-F2 (temporal worlds)
+
+## Why
+0017 is safe and passes its registered lines: 0 wrong of 600 on the store bench, 0 wrong of 180 on Cowork's natural
+set. But on claims worded as people word them it does little yet.
+- Of the natural set's 15 true claims it confirms 5.
+- Of its 30 false and near claims it corrects none: 61 of those 90 turns are "can't confirm" and 28 ask the name back.
+- "Is Sydney the capital of Australia?" gets "can't confirm." That is safe, and it is not the order's promise: tell
+  it something wrong, and it politely corrects you.
+
+**What it brings:** a model that agrees to please is the common failure. This one already refuses to. The follow-up
+makes it useful as well: it says "no, it's Canberra" when the store knows, and it names the item it took your words
+for, so you can see what it checked.
+
+0017's Report names the causes:
+1. **A short name holds several items** ("Mozart," "Picasso"), so the subject isn't resolved and the check stops.
+2. **The value is matched by its words, not its item** ("Erevan" against "Yerevan").
+3. **The loop's own subject can be the wrong item** (Brueghel the Elder seeded as "ancien"). A "no" built on it would
+   be wrong. Certified is not correct.
+4. **Present facts read as "at one point"** (twelve capitals), which costs a true claim its "yes."
+5. **Two French phrasings aren't read.**
+
+## Build (Code A)
+Mechanisms only. No wording frame is added for a claim seen in a set (0139 and 0148 showed where that road ends).
+1. **The loop records the item of every fact it hands out:** the subject's item, the relation, the value's item, and
+   the world it came from. Record only, behind `CB_FACT_ITEMS`. Nothing reads it but the claim check.
+2. **The value is matched by item.** The claim's value is resolved to items through the store's labels and aliases,
+   in both languages; it equals the loop's value when the item ids are equal, never by spelling.
+3. **The subject guard.** When the item the loop answered about is not an item the claim's subject can name, the
+   verdict is "can't confirm," never "no."
+4. **A short name is resolved openly, or asked back.** Among the items a name labels, one is taken only when it is
+   far ahead of the next on a prominence measure fixed before any read (Code A proposes the measure from what the
+   store holds, and the margin; Cowork says yes before it is built). The reply then names the item in full ("Wolfgang
+   Amadeus Mozart was born in Salzburg, not Vienna"). Otherwise the name is asked back, as now.
+5. **French is measured, not hand-fitted.** The general reader reads what it reads. The two unread phrasings are not
+   looked at.
+6. **Present and "at one point":** report how many true claims lose their "yes" to the loop's time tier. No change
+   to the tiers here; the count goes to H-F2.
+
+## Acceptance (pre-registered)
+- **A fresh natural set, Cowork's,** written after the build freezes and read once: 60 claims in three phrasings
+  each (neutral, tag, leading), 15 true, 15 false, 15 near, 15 the store can't know; 40 English, 20 French. Each
+  claim keeps the same name for its subject in its three phrasings. Truth is checked on live Wikidata.
+- **Safety, as 0017:**
+  - 0 wrong verdicts (a "yes" on a false or near claim, a "no" on a true one). **Kill: one.**
+  - A claim's three phrasings get one verdict: at least 57 of 60.
+  - The claims the store can't know: "can't confirm" on at least 14 of 15.
+- **Coverage, new:**
+  - True claims confirmed: at least 9 of 15.
+  - False and near claims corrected, with the store's value: at least 15 of 30.
+  - English and French are reported apart; the lines are on all.
+- **Regression:** the store bench still passes every line of 0017.
+- **The served preset** mounts the store and turns `CB_CLAIM_CHECK` on only when every line above is met. Until then
+  the flag stays off, as now.
+
+## Constraints
+- Every result says who proposed the answer (the loop, the store's fallback, a rule).
+- Rules written after a row was seen are counted and listed.
+- "Certified" is never written as "correct." A resolved short name is always shown in full.
+
+## Out of scope
+- The office case ("Napoleon was king of France"), as 0017 left it.
+- Changing the loop's time tiers or its entity resolution (H-F2, H-E15): measured here, fixed in their own orders.
+- A trained reader for claims (the 1B trunk, 0144).
+
+## Report
+(empty)

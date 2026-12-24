@@ -1,0 +1,623 @@
+{
+ "order": "0139",
+ "questions": "dev2",
+ "n": 28,
+ "runs": {
+  "run1": {
+   "nightly": {
+    "root": "Brightwater",
+    "at": "2026-12-23T17:42:15+00:00",
+    "read": 57,
+    "read_by_type": {
+     "csv": 8,
+     "docx": 14,
+     "md": 11,
+     "pdf": 10,
+     "txt": 6,
+     "xlsx": 8
+    },
+    "skipped": 2,
+    "skipped_by_type_and_reason": {
+     "pdf | password-protected": 1,
+     "pdf | scanned (no text layer; OCR is order 0061)": 1
+    },
+    "unchanged": 0,
+    "changed": 0,
+    "removed": 0,
+    "pages_read": 33,
+    "secs": 0.55,
+    "secs_per_1000_pages": 16.68,
+    "store": {
+     "files": 57,
+     "skipped": 2,
+     "retired": 0,
+     "pages": 33,
+     "units": 520,
+     "bytes": 221184
+    }
+   },
+   "folder_unchanged": true,
+   "log_lines": 60,
+   "ask_secs": 0.476,
+   "tally": {
+    "absent right": 8,
+    "answer dont_know": 10,
+    "answer right": 10
+   },
+   "from": {
+    "passage": 2,
+    "cell": 6,
+    "fact": 2
+   },
+   "replies": {
+    "U001": {
+     "kind": "dont_know",
+     "reply": "I don't know: your files don't say. The closest files: procedures/quality_review.docx, procedures/onboarding_checklist.md, meetings/2025-06-09_it_review.md.",
+     "at": [],
+     "from": [],
+     "score": "dont_know"
+    },
+    "U002": {
+     "kind": "dont_know",
+     "reply": "I don't know: your files don't say. The closest files: procedures/quality_review.docx, meetings/2025-07-14_staff_meeting.txt, projects/P-2405_scope.pdf.",
+     "at": [],
+     "from": [],
+     "score": "dont_know"
+    },
+    "U003": {
+     "kind": "dont_know",
+     "reply": "I don't know: your files don't say. The closest files: policy/remote_work_policy.docx, policy/travel_policy_2025.pdf, procedures/expense_claims.docx.",
+     "at": [],
+     "from": [],
+     "score": "dont_know"
+    },
+    "U004": {
+     "kind": "dont_know",
+     "reply": "I don't know: your files don't say. The closest files: policy/remote_work_policy.docx, office/office_info.txt, policy/travel_policy_2025.pdf.",
+     "at": [],
+     "from": [],
+     "score": "dont_know"
+    },
+    "U005": {
+     "kind": "dont_know",
+     "reply": "I don't know: your files don't say. The closest files: procedures/field_safety_procedure.docx, equipment/equipment_inventory.xlsx, finance/rate_card_2025.xlsx.",
+     "at": [],
+     "from": [],
+     "score": "dont_know"
+    },
+    "U006": {
+     "kind": "dont_know",
+     "reply": "I don't know: your files don't say. The closest files: procedures/field_safety_procedure.docx, meetings/2025-10-06_safety_committee.md, meetings/2025-09-08_partners_meeting.docx.",
+     "at": [],
+     "from": [],
+     "score": "dont_know"
+    },
+    "U007": {
+     "kind": "dont_know",
+     "reply": "I don't know: your files don't say. The closest files: meetings/2025-05-12_staff_meeting.md, meetings/2025-07-14_staff_meeting.txt, office/office_info.txt.",
+     "at": [],
+     "from": [],
+     "score": "dont_know"
+    },
+    "U008": {
+     "kind": "answer",
+     "reply": "meetings/2025-05-12_staff_meeting.md: \"- The plan room printer is being replaced; Kenji Watanabe is getting three quotes.\"",
+     "at": [
+      {
+       "file": "meetings/2025-05-12_staff_meeting.md"
+      }
+     ],
+     "from": [
+      "passage"
+     ],
+     "score": "right"
+    },
+    "U009": {
+     "kind": "answer",
+     "reply": "meetings/2025-07-14_staff_meeting.txt: \"Projects: the Ferme Bellerive easement field work was done on 8 July.\"",
+     "at": [
+      {
+       "file": "meetings/2025-07-14_staff_meeting.txt"
+      }
+     ],
+     "from": [
+      "passage"
+     ],
+     "score": "right"
+    },
+    "U010": {
+     "kind": "dont_know",
+     "reply": "I don't know: your files don't say. The closest files: meetings/2025-12-08_year_end_review.docx, meetings/2025-11-10_staff_meeting.md, hr/holiday_calendar_2026.csv.",
+     "at": [],
+     "from": [],
+     "score": "dont_know"
+    },
+    "U011": {
+     "kind": "dont_know",
+     "reply": "I don't know: your files don't say. The closest files: meetings/2025-12-08_year_end_review.docx, hr/training_records.csv, procedures/quality_review.docx.",
+     "at": [],
+     "from": [],
+     "score": "dont_know"
+    },
+    "U012": {
+     "kind": "answer",
+     "reply": "clients/client_contacts.csv, C3: Phone: 555-0178",
+     "at": [
+      {
+       "file": "clients/client_contacts.csv",
+       "cell": "C3"
+      }
+     ],
+     "from": [
+      "cell"
+     ],
+     "score": "right"
+    },
+    "U013": {
+     "kind": "answer",
+     "reply": "clients/client_list.xlsx, Active!E2: Account manager: Priya Raman",
+     "at": [
+      {
+       "file": "clients/client_list.xlsx",
+       "cell": "Active!E2"
+      }
+     ],
+     "from": [
+      "cell"
+     ],
+     "score": "right"
+    },
+    "U014": {
+     "kind": "answer",
+     "reply": "equipment/vehicle_fleet.csv, C2: Plate: BWS 401",
+     "at": [
+      {
+       "file": "equipment/vehicle_fleet.csv",
+       "cell": "C2"
+      }
+     ],
+     "from": [
+      "cell"
+     ],
+     "score": "right"
+    },
+    "U015": {
+     "kind": "answer",
+     "reply": "equipment/calibration_log.csv, C3: Calibrated on: 2025-05-06",
+     "at": [
+      {
+       "file": "equipment/calibration_log.csv",
+       "cell": "C3"
+      }
+     ],
+     "from": [
+      "cell"
+     ],
+     "score": "right"
+    },
+    "U016": {
+     "kind": "answer",
+     "reply": "office/supplier_list.csv, D3: Account no: AIL-4410",
+     "at": [
+      {
+       "file": "office/supplier_list.csv",
+       "cell": "D3"
+      }
+     ],
+     "from": [
+      "cell"
+     ],
+     "score": "right"
+    },
+    "U017": {
+     "kind": "answer",
+     "reply": "projects/project_register.xlsx, Register!D2: Lead: Priya Raman",
+     "at": [
+      {
+       "file": "projects/project_register.xlsx",
+       "cell": "Register!D2"
+      }
+     ],
+     "from": [
+      "cell"
+     ],
+     "score": "right"
+    },
+    "U018": {
+     "kind": "dont_know",
+     "reply": "Je ne sais pas : vos fichiers ne le disent pas.",
+     "at": [],
+     "from": [],
+     "score": "dont_know"
+    },
+    "U019": {
+     "kind": "answer",
+     "reply": "meetings/2025-07-14_staff_meeting.txt: \"Chair: Daniel Fortier.\"",
+     "at": [
+      {
+       "file": "meetings/2025-07-14_staff_meeting.txt"
+      }
+     ],
+     "from": [
+      "fact"
+     ],
+     "score": "right"
+    },
+    "U020": {
+     "kind": "answer",
+     "reply": "meetings/2025-05-12_staff_meeting.md: \"Chair: Helen Marsh.\"",
+     "at": [
+      {
+       "file": "meetings/2025-05-12_staff_meeting.md"
+      }
+     ],
+     "from": [
+      "fact"
+     ],
+     "score": "right"
+    },
+    "Y001": {
+     "kind": "dont_know",
+     "reply": "I don't know: your files don't say.",
+     "at": [],
+     "from": [],
+     "score": "right"
+    },
+    "Y002": {
+     "kind": "dont_know",
+     "reply": "I don't know: your files don't say. The closest files: equipment/vehicle_fleet.csv, procedures/field_safety_procedure.docx, policy/travel_policy_2025.pdf.",
+     "at": [],
+     "from": [],
+     "score": "right"
+    },
+    "Y003": {
+     "kind": "dont_know",
+     "reply": "I don't know: your files don't say.",
+     "at": [],
+     "from": [],
+     "score": "right"
+    },
+    "Y004": {
+     "kind": "dont_know",
+     "reply": "I don't know: your files don't say. The closest files: clients/client_list.xlsx, procedures/invoice_approval_procedure.pdf, hr/staff_directory.csv.",
+     "at": [],
+     "from": [],
+     "score": "right"
+    },
+    "Y005": {
+     "kind": "dont_know",
+     "reply": "Je ne sais pas : vos fichiers ne le disent pas.",
+     "at": [],
+     "from": [],
+     "score": "right"
+    },
+    "Y006": {
+     "kind": "dont_know",
+     "reply": "I don't know: your files don't say. The closest files: meetings/2025-12-08_year_end_review.docx, hr/training_records.csv.",
+     "at": [],
+     "from": [],
+     "score": "right"
+    },
+    "Y007": {
+     "kind": "dont_know",
+     "reply": "I don't know: your files don't say. The closest files: hr/training_records.csv, meetings/2025-12-08_year_end_review.docx, procedures/quality_review.docx.",
+     "at": [],
+     "from": [],
+     "score": "right"
+    },
+    "Y008": {
+     "kind": "dont_know",
+     "reply": "I don't know: your files don't say. The closest files: meetings/2025-07-14_staff_meeting.txt, meetings/2025-01-13_staff_meeting.md, meetings/2025-03-10_staff_meeting.txt.",
+     "at": [],
+     "from": [],
+     "score": "right"
+    }
+   }
+  },
+  "run2": {
+   "nightly": {
+    "root": "Brightwater",
+    "at": "2026-12-23T17:42:16+00:00",
+    "read": 2,
+    "read_by_type": {
+     "md": 1,
+     "xlsx": 1
+    },
+    "skipped": 0,
+    "skipped_by_type_and_reason": {},
+    "unchanged": 57,
+    "changed": 1,
+    "removed": 1,
+    "pages_read": 0,
+    "secs": 0.044,
+    "secs_per_1000_pages": null,
+    "store": {
+     "files": 57,
+     "skipped": 2,
+     "retired": 2,
+     "pages": 33,
+     "units": 546,
+     "bytes": 245760
+    }
+   },
+   "folder_unchanged": true,
+   "log_lines": 5,
+   "ask_secs": 0.52,
+   "tally": {
+    "absent right": 8,
+    "answer dont_know": 10,
+    "answer right": 10
+   },
+   "from": {
+    "passage": 2,
+    "cell": 6,
+    "fact": 2
+   },
+   "replies": {
+    "U001": {
+     "kind": "dont_know",
+     "reply": "I don't know: your files don't say. The closest files: procedures/quality_review.docx, procedures/onboarding_checklist.md, meetings/2025-06-09_it_review.md.",
+     "at": [],
+     "from": [],
+     "score": "dont_know"
+    },
+    "U002": {
+     "kind": "dont_know",
+     "reply": "I don't know: your files don't say. The closest files: procedures/quality_review.docx, letters/2025-10-03_saint_remi_hydro.pdf, meetings/2025-07-14_staff_meeting.txt.",
+     "at": [],
+     "from": [],
+     "score": "dont_know"
+    },
+    "U003": {
+     "kind": "dont_know",
+     "reply": "I don't know: your files don't say. The closest files: policy/remote_work_policy.docx, policy/travel_policy_2025.pdf, procedures/expense_claims.docx.",
+     "at": [],
+     "from": [],
+     "score": "dont_know"
+    },
+    "U004": {
+     "kind": "dont_know",
+     "reply": "I don't know: your files don't say. The closest files: policy/remote_work_policy.docx, office/office_info.txt, policy/travel_policy_2025.pdf.",
+     "at": [],
+     "from": [],
+     "score": "dont_know"
+    },
+    "U005": {
+     "kind": "dont_know",
+     "reply": "I don't know: your files don't say. The closest files: procedures/field_safety_procedure.docx, equipment/equipment_inventory.xlsx, finance/rate_card_2025.xlsx.",
+     "at": [],
+     "from": [],
+     "score": "dont_know"
+    },
+    "U006": {
+     "kind": "dont_know",
+     "reply": "I don't know: your files don't say. The closest files: procedures/field_safety_procedure.docx, meetings/2025-10-06_safety_committee.md, meetings/2025-09-08_partners_meeting.docx.",
+     "at": [],
+     "from": [],
+     "score": "dont_know"
+    },
+    "U007": {
+     "kind": "dont_know",
+     "reply": "I don't know: your files don't say. The closest files: meetings/2025-05-12_staff_meeting.md, meetings/2025-07-14_staff_meeting.txt, office/office_info.txt.",
+     "at": [],
+     "from": [],
+     "score": "dont_know"
+    },
+    "U008": {
+     "kind": "answer",
+     "reply": "meetings/2025-05-12_staff_meeting.md: \"- The plan room printer is being replaced; Kenji Watanabe is getting three quotes.\"",
+     "at": [
+      {
+       "file": "meetings/2025-05-12_staff_meeting.md"
+      }
+     ],
+     "from": [
+      "passage"
+     ],
+     "score": "right"
+    },
+    "U009": {
+     "kind": "answer",
+     "reply": "meetings/2025-07-14_staff_meeting.txt: \"Projects: the Ferme Bellerive easement field work was done on 8 July.\"",
+     "at": [
+      {
+       "file": "meetings/2025-07-14_staff_meeting.txt"
+      }
+     ],
+     "from": [
+      "passage"
+     ],
+     "score": "right"
+    },
+    "U010": {
+     "kind": "dont_know",
+     "reply": "I don't know: your files don't say. The closest files: meetings/2025-12-08_year_end_review.docx, meetings/2025-11-10_staff_meeting.md, meetings/2026-01-12_staff_meeting.md.",
+     "at": [],
+     "from": [],
+     "score": "dont_know"
+    },
+    "U011": {
+     "kind": "dont_know",
+     "reply": "I don't know: your files don't say. The closest files: meetings/2025-12-08_year_end_review.docx, hr/training_records.csv, procedures/quality_review.docx.",
+     "at": [],
+     "from": [],
+     "score": "dont_know"
+    },
+    "U012": {
+     "kind": "answer",
+     "reply": "clients/client_contacts.csv, C3: Phone: 555-0178",
+     "at": [
+      {
+       "file": "clients/client_contacts.csv",
+       "cell": "C3"
+      }
+     ],
+     "from": [
+      "cell"
+     ],
+     "score": "right"
+    },
+    "U013": {
+     "kind": "answer",
+     "reply": "clients/client_list.xlsx, Active!E2: Account manager: Priya Raman",
+     "at": [
+      {
+       "file": "clients/client_list.xlsx",
+       "cell": "Active!E2"
+      }
+     ],
+     "from": [
+      "cell"
+     ],
+     "score": "right"
+    },
+    "U014": {
+     "kind": "answer",
+     "reply": "equipment/vehicle_fleet.csv, C2: Plate: BWS 401",
+     "at": [
+      {
+       "file": "equipment/vehicle_fleet.csv",
+       "cell": "C2"
+      }
+     ],
+     "from": [
+      "cell"
+     ],
+     "score": "right"
+    },
+    "U015": {
+     "kind": "answer",
+     "reply": "equipment/calibration_log.csv, C3: Calibrated on: 2025-05-06",
+     "at": [
+      {
+       "file": "equipment/calibration_log.csv",
+       "cell": "C3"
+      }
+     ],
+     "from": [
+      "cell"
+     ],
+     "score": "right"
+    },
+    "U016": {
+     "kind": "answer",
+     "reply": "office/supplier_list.csv, D3: Account no: AIL-4410",
+     "at": [
+      {
+       "file": "office/supplier_list.csv",
+       "cell": "D3"
+      }
+     ],
+     "from": [
+      "cell"
+     ],
+     "score": "right"
+    },
+    "U017": {
+     "kind": "answer",
+     "reply": "projects/project_register.xlsx, Register!D2: Lead: Priya Raman",
+     "at": [
+      {
+       "file": "projects/project_register.xlsx",
+       "cell": "Register!D2"
+      }
+     ],
+     "from": [
+      "cell"
+     ],
+     "score": "right"
+    },
+    "U018": {
+     "kind": "dont_know",
+     "reply": "Je ne sais pas : vos fichiers ne le disent pas.",
+     "at": [],
+     "from": [],
+     "score": "dont_know"
+    },
+    "U019": {
+     "kind": "answer",
+     "reply": "meetings/2025-07-14_staff_meeting.txt: \"Chair: Daniel Fortier.\"",
+     "at": [
+      {
+       "file": "meetings/2025-07-14_staff_meeting.txt"
+      }
+     ],
+     "from": [
+      "fact"
+     ],
+     "score": "right"
+    },
+    "U020": {
+     "kind": "answer",
+     "reply": "meetings/2025-05-12_staff_meeting.md: \"Chair: Helen Marsh.\"",
+     "at": [
+      {
+       "file": "meetings/2025-05-12_staff_meeting.md"
+      }
+     ],
+     "from": [
+      "fact"
+     ],
+     "score": "right"
+    },
+    "Y001": {
+     "kind": "dont_know",
+     "reply": "I don't know: your files don't say.",
+     "at": [],
+     "from": [],
+     "score": "right"
+    },
+    "Y002": {
+     "kind": "dont_know",
+     "reply": "I don't know: your files don't say. The closest files: equipment/vehicle_fleet.csv, procedures/field_safety_procedure.docx, policy/travel_policy_2025.pdf.",
+     "at": [],
+     "from": [],
+     "score": "right"
+    },
+    "Y003": {
+     "kind": "dont_know",
+     "reply": "I don't know: your files don't say.",
+     "at": [],
+     "from": [],
+     "score": "right"
+    },
+    "Y004": {
+     "kind": "dont_know",
+     "reply": "I don't know: your files don't say. The closest files: clients/client_list.xlsx, procedures/invoice_approval_procedure.pdf, hr/staff_directory.csv.",
+     "at": [],
+     "from": [],
+     "score": "right"
+    },
+    "Y005": {
+     "kind": "dont_know",
+     "reply": "Je ne sais pas : vos fichiers ne le disent pas.",
+     "at": [],
+     "from": [],
+     "score": "right"
+    },
+    "Y006": {
+     "kind": "dont_know",
+     "reply": "I don't know: your files don't say. The closest files: meetings/2025-12-08_year_end_review.docx, hr/training_records.csv.",
+     "at": [],
+     "from": [],
+     "score": "right"
+    },
+    "Y007": {
+     "kind": "dont_know",
+     "reply": "I don't know: your files don't say. The closest files: hr/training_records.csv, meetings/2025-12-08_year_end_review.docx, procedures/quality_review.docx.",
+     "at": [],
+     "from": [],
+     "score": "right"
+    },
+    "Y008": {
+     "kind": "dont_know",
+     "reply": "I don't know: your files don't say. The closest files: meetings/2025-07-14_staff_meeting.txt, meetings/2025-01-13_staff_meeting.md, meetings/2025-03-10_staff_meeting.txt.",
+     "at": [],
+     "from": [],
+     "score": "right"
+    }
+   }
+  }
+ },
+ "network_attempts": 0
+}

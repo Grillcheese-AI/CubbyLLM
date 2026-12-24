@@ -1,0 +1,5094 @@
+{
+ "order": "0139 step 3",
+ "questions": "file",
+ "then": "tiers",
+ "n": 200,
+ "proposer": "the typed binder (rules)",
+ "fitted_rules": [
+  "the row whose key is the mention, over rows that mention it",
+  "never the key as the attribute",
+  "a named header fixes the attribute (a type mismatch refuses)",
+  "one key, several rows: the row whose other cells the question names (r2-045, r3-061)",
+  "a name inside a longer name named is no mention (r2-002)",
+  "the codes inside a name, and the name without them, are aliases (r2-015, r2-020)",
+  "a year under a header that is not money is a date (r2-003)",
+  "one key's rows in different files are one thing in several tables (r2-013, r3-064)",
+  "a column word the kind list holds counts for the attribute (r2-025)",
+  "a yes or no asks the row's status (r2-024)",
+  "a join: the named id followed to its one row, its name the answer (r3-076)",
+  "the kind's own words are never left over; a yes or no names its value (r2-015, r2-024)",
+  "a document fact of the same thing, kind and unit is a second value (across.py; Cowork 16:19)",
+  "a row named by its words: every word and number of its name, the longest name, none left over (Cowork 16:26)",
+  "the glossary: running and runs with lead, due and echeance with deadline (r4-183, r4-185, r4-186)",
+  "a closed list of framing words: show, say, give, indicate, prevu (r4-181, r4-184)"
+ ],
+ "runs": {
+  "run1": {
+   "tally": {
+    "absent right": 60,
+    "answer dont_know": 58,
+    "answer right": 42,
+    "change dont_know": 7,
+    "change right": 13,
+    "disagree dont_know": 7,
+    "disagree right": 13
+   },
+   "refused_by": {
+    "no_thing": 87,
+    "no_attribute": 22,
+    "word_left_over": 11,
+    "two_things": 10,
+    "two_attributes": 3,
+    "two_rows_of_one_key": 2
+   },
+   "replies": {
+    "r3-001": {
+     "kind": "dont_know",
+     "reply": "I don't know: your files don't say. The closest files: procedures/field_safety_procedure.docx, letters/2025-11-12_kingsbridge_school_drone.docx, finance/fee_schedule_2025.pdf.",
+     "at": [],
+     "from": [],
+     "score": "dont_know",
+     "why": "no_thing",
+     "proposer": null,
+     "across": false
+    },
+    "r3-002": {
+     "kind": "dont_know",
+     "reply": "I don't know: your files don't say. The closest files: procedures/field_safety_procedure.docx, procedures/it_security.md, letters/2025-07-08_coastal_rail_access.pdf.",
+     "at": [],
+     "from": [],
+     "score": "dont_know",
+     "why": "no_thing",
+     "proposer": null,
+     "across": false
+    },
+    "r3-003": {
+     "kind": "dont_know",
+     "reply": "I don't know: your files don't say. The closest files: procedures/field_safety_procedure.docx, projects/P-2405_scope.pdf, procedures/expense_claims.docx.",
+     "at": [],
+     "from": [],
+     "score": "dont_know",
+     "why": "no_thing",
+     "proposer": null,
+     "across": false
+    },
+    "r3-004": {
+     "kind": "dont_know",
+     "reply": "I don't know: your files don't say. The closest files: procedures/field_safety_procedure.docx, equipment/equipment_inventory.xlsx, finance/rate_card_2025.xlsx.",
+     "at": [],
+     "from": [],
+     "score": "dont_know",
+     "why": "no_attribute",
+     "proposer": null,
+     "across": false
+    },
+    "r3-005": {
+     "kind": "dont_know",
+     "reply": "I don't know: your files don't say.",
+     "at": [],
+     "from": [],
+     "score": "dont_know",
+     "why": "no_thing",
+     "proposer": null,
+     "across": false
+    },
+    "r3-006": {
+     "kind": "dont_know",
+     "reply": "I don't know: your files don't say. The closest files: procedures/invoice_approval_procedure.pdf, letters/2025-05-20_port_alder_po.docx, clients/client_list.xlsx.",
+     "at": [],
+     "from": [],
+     "score": "dont_know",
+     "why": "no_attribute",
+     "proposer": null,
+     "across": false
+    },
+    "r3-007": {
+     "kind": "dont_know",
+     "reply": "I don't know: your files don't say. The closest files: procedures/invoice_approval_procedure.pdf, policy/travel_policy_2025.pdf, procedures/drone_operations.pdf.",
+     "at": [],
+     "from": [],
+     "score": "dont_know",
+     "why": "no_thing",
+     "proposer": null,
+     "across": false
+    },
+    "r3-008": {
+     "kind": "dont_know",
+     "reply": "I don't know: your files don't say. The closest files: procedures/equipment_booking.md, procedures/document_retention.txt, procedures/invoice_approval_procedure.pdf.",
+     "at": [],
+     "from": [],
+     "score": "dont_know",
+     "why": "no_thing",
+     "proposer": null,
+     "across": false
+    },
+    "r3-009": {
+     "kind": "answer",
+     "reply": "procedures/equipment_booking.md: \"- The ground-penetrating radar may only be used by staff who have completed the GPR course.\"",
+     "at": [
+      {
+       "file": "procedures/equipment_booking.md"
+      }
+     ],
+     "from": [
+      "passage"
+     ],
+     "score": "right",
+     "why": "no_thing",
+     "proposer": "today's tiers",
+     "across": false
+    },
+    "r3-010": {
+     "kind": "answer",
+     "reply": "procedures/document_retention.txt: \"Financial records are kept for 6 years after the end of the fiscal year.\"",
+     "at": [
+      {
+       "file": "procedures/document_retention.txt"
+      }
+     ],
+     "from": [
+      "passage"
+     ],
+     "score": "right",
+     "why": "no_thing",
+     "proposer": "today's tiers",
+     "across": false
+    },
+    "r3-011": {
+     "kind": "dont_know",
+     "reply": "I don't know: your files don't say. The closest files: procedures/document_retention.txt, meetings/2025-06-09_it_review.md, hr/staff_directory.csv.",
+     "at": [],
+     "from": [],
+     "score": "dont_know",
+     "why": "word_left_over",
+     "proposer": null,
+     "across": false
+    },
+    "r3-012": {
+     "kind": "dont_know",
+     "reply": "I don't know: your files don't say. The closest files: procedures/onboarding_checklist.md, hr/training_records.csv, procedures/equipment_booking.md.",
+     "at": [],
+     "from": [],
+     "score": "dont_know",
+     "why": "no_thing",
+     "proposer": null,
+     "across": false
+    },
+    "r3-013": {
+     "kind": "dont_know",
+     "reply": "I don't know: your files don't say. The closest files: procedures/onboarding_checklist.md, procedures/expense_claims.docx, procedures/drone_operations.pdf.",
+     "at": [],
+     "from": [],
+     "score": "dont_know",
+     "why": "no_thing",
+     "proposer": null,
+     "across": false
+    },
+    "r3-014": {
+     "kind": "dont_know",
+     "reply": "I don't know: your files don't say. The closest files: procedures/it_security.md.",
+     "at": [],
+     "from": [],
+     "score": "dont_know",
+     "why": "no_thing",
+     "proposer": null,
+     "across": false
+    },
+    "r3-015": {
+     "kind": "dont_know",
+     "reply": "I don't know: your files don't say. The closest files: procedures/client_intake.txt, letters/2025-03-14_harlow_farms_boundary.docx, letters/2025-04-02_northgate_phase2_quote.pdf.",
+     "at": [],
+     "from": [],
+     "score": "dont_know",
+     "why": "no_thing",
+     "proposer": null,
+     "across": false
+    },
+    "r3-016": {
+     "kind": "dont_know",
+     "reply": "I don't know: your files don't say. The closest files: procedures/drone_operations.pdf, procedures/invoice_approval_procedure.pdf, letters/2025-11-12_kingsbridge_school_drone.docx.",
+     "at": [],
+     "from": [],
+     "score": "dont_know",
+     "why": "two_things",
+     "proposer": null,
+     "across": false
+    },
+    "r3-017": {
+     "kind": "dont_know",
+     "reply": "I don't know: your files don't say. The closest files: letters/2025-11-12_kingsbridge_school_drone.docx, procedures/drone_operations.pdf, finance/fee_schedule_2025.pdf.",
+     "at": [],
+     "from": [],
+     "score": "dont_know",
+     "why": "no_attribute",
+     "proposer": null,
+     "across": false
+    },
+    "r3-018": {
+     "kind": "dont_know",
+     "reply": "I don't know: your files don't say. The closest files: procedures/quality_review.docx, procedures/onboarding_checklist.md, policy/travel_policy_2025.pdf.",
+     "at": [],
+     "from": [],
+     "score": "dont_know",
+     "why": "no_thing",
+     "proposer": null,
+     "across": false
+    },
+    "r3-019": {
+     "kind": "dont_know",
+     "reply": "I don't know: your files don't say. The closest files: procedures/quality_review.docx, meetings/2025-07-14_staff_meeting.txt, letters/2025-06-11_ferme_bellerive_servitude.docx.",
+     "at": [],
+     "from": [],
+     "score": "dont_know",
+     "why": "two_things",
+     "proposer": null,
+     "across": false
+    },
+    "r3-020": {
+     "kind": "dont_know",
+     "reply": "I don't know: your files don't say. The closest files: procedures/expense_claims.docx, equipment/equipment_inventory.xlsx, finance/invoices_2025_Q3.xlsx.",
+     "at": [],
+     "from": [],
+     "score": "dont_know",
+     "why": "no_thing",
+     "proposer": null,
+     "across": false
+    },
+    "r3-021": {
+     "kind": "dont_know",
+     "reply": "I don't know: your files don't say. The closest files: policy/travel_policy_2025.pdf, procedures/expense_claims.docx, policy/remote_work_policy.docx.",
+     "at": [],
+     "from": [],
+     "score": "dont_know",
+     "why": "no_thing",
+     "proposer": null,
+     "across": false
+    },
+    "r3-022": {
+     "kind": "dont_know",
+     "reply": "I don't know: your files don't say. The closest files: policy/travel_policy_2025.pdf, letters/2025-11-12_kingsbridge_school_drone.docx, policy/code_of_conduct_en.pdf.",
+     "at": [],
+     "from": [],
+     "score": "dont_know",
+     "why": "two_things",
+     "proposer": null,
+     "across": false
+    },
+    "r3-023": {
+     "kind": "dont_know",
+     "reply": "I don't know: your files don't say. The closest files: policy/travel_policy_2025.pdf, procedures/equipment_booking.md, finance/fee_schedule_2025.pdf.",
+     "at": [],
+     "from": [],
+     "score": "dont_know",
+     "why": "no_thing",
+     "proposer": null,
+     "across": false
+    },
+    "r3-024": {
+     "kind": "dont_know",
+     "reply": "I don't know: your files don't say. The closest files: policy/vacation_policy.md, procedures/equipment_booking.md, finance/fee_schedule_2025.pdf.",
+     "at": [],
+     "from": [],
+     "score": "dont_know",
+     "why": "no_thing",
+     "proposer": null,
+     "across": false
+    },
+    "r3-025": {
+     "kind": "dont_know",
+     "reply": "I don't know: your files don't say. The closest files: policy/vacation_policy.md, finance/fee_schedule_2025.pdf, procedures/invoice_approval_procedure.pdf.",
+     "at": [],
+     "from": [],
+     "score": "dont_know",
+     "why": "no_thing",
+     "proposer": null,
+     "across": false
+    },
+    "r3-026": {
+     "kind": "dont_know",
+     "reply": "I don't know: your files don't say. The closest files: projects/P-2405_scope.pdf, letters/2025-04-02_northgate_phase2_quote.pdf, meetings/2025-04-14_project_review.docx.",
+     "at": [],
+     "from": [],
+     "score": "dont_know",
+     "why": "no_thing",
+     "proposer": null,
+     "across": false
+    },
+    "r3-027": {
+     "kind": "dont_know",
+     "reply": "I don't know: your files don't say. The closest files: projects/P-2410_scope.docx, meetings/2025-07-14_staff_meeting.txt, procedures/field_safety_procedure.docx.",
+     "at": [],
+     "from": [],
+     "score": "dont_know",
+     "why": "no_attribute",
+     "proposer": null,
+     "across": false
+    },
+    "r3-028": {
+     "kind": "dont_know",
+     "reply": "I don't know: your files don't say.",
+     "at": [],
+     "from": [],
+     "score": "dont_know",
+     "why": "no_attribute",
+     "proposer": null,
+     "across": false
+    },
+    "r3-029": {
+     "kind": "dont_know",
+     "reply": "I don't know: your files don't say.",
+     "at": [],
+     "from": [],
+     "score": "dont_know",
+     "why": "no_thing",
+     "proposer": null,
+     "across": false
+    },
+    "r3-030": {
+     "kind": "dont_know",
+     "reply": "I don't know: your files don't say. The closest files: office/office_info.txt, letters/2025-10-03_saint_remi_hydro.pdf, meetings/2025-11-24_reunion_equipe.md.",
+     "at": [],
+     "from": [],
+     "score": "dont_know",
+     "why": "no_thing",
+     "proposer": null,
+     "across": false
+    },
+    "r3-031": {
+     "kind": "dont_know",
+     "reply": "I don't know: your files don't say.",
+     "at": [],
+     "from": [],
+     "score": "dont_know",
+     "why": "word_left_over",
+     "proposer": null,
+     "across": false
+    },
+    "r3-032": {
+     "kind": "dont_know",
+     "reply": "I don't know: your files don't say. The closest files: letters/2025-03-14_harlow_farms_boundary.docx, clients/client_list.xlsx, projects/project_register.xlsx.",
+     "at": [],
+     "from": [],
+     "score": "dont_know",
+     "why": "no_thing",
+     "proposer": null,
+     "across": false
+    },
+    "r3-033": {
+     "kind": "dont_know",
+     "reply": "I don't know: your files don't say. The closest files: letters/2025-04-02_northgate_phase2_quote.pdf, projects/P-2405_scope.pdf, letters/2025-10-03_saint_remi_hydro.pdf.",
+     "at": [],
+     "from": [],
+     "score": "dont_know",
+     "why": "no_thing",
+     "proposer": null,
+     "across": false
+    },
+    "r3-034": {
+     "kind": "dont_know",
+     "reply": "I don't know: your files don't say. The closest files: letters/2025-05-20_port_alder_po.docx, letters/2025-03-14_harlow_farms_boundary.docx, letters/2025-04-02_northgate_phase2_quote.pdf.",
+     "at": [],
+     "from": [],
+     "score": "dont_know",
+     "why": "no_thing",
+     "proposer": null,
+     "across": false
+    },
+    "r3-035": {
+     "kind": "dont_know",
+     "reply": "I don't know: your files don't say. The closest files: letters/2025-07-08_coastal_rail_access.pdf, projects/P-2410_scope.docx, meetings/2025-07-14_staff_meeting.txt.",
+     "at": [],
+     "from": [],
+     "score": "dont_know",
+     "why": "no_thing",
+     "proposer": null,
+     "across": false
+    },
+    "r3-036": {
+     "kind": "dont_know",
+     "reply": "I don't know: your files don't say. The closest files: letters/2025-08-22_maple_ridge_reply.txt, clients/client_list.xlsx, letters/2025-09-15_lakeshore_wetland_report.docx.",
+     "at": [],
+     "from": [],
+     "score": "dont_know",
+     "why": "two_things",
+     "proposer": null,
+     "across": false
+    },
+    "r3-037": {
+     "kind": "dont_know",
+     "reply": "I don't know: your files don't say. The closest files: letters/2025-09-15_lakeshore_wetland_report.docx, projects/project_register.xlsx, finance/fee_schedule_2025.pdf.",
+     "at": [],
+     "from": [],
+     "score": "dont_know",
+     "why": "no_thing",
+     "proposer": null,
+     "across": false
+    },
+    "r3-038": {
+     "kind": "dont_know",
+     "reply": "I don't know: your files don't say. The closest files: letters/2025-11-12_kingsbridge_school_drone.docx, clients/client_list.xlsx, clients/client_contacts.csv.",
+     "at": [],
+     "from": [],
+     "score": "dont_know",
+     "why": "two_things",
+     "proposer": null,
+     "across": false
+    },
+    "r3-039": {
+     "kind": "dont_know",
+     "reply": "I don't know: your files don't say. The closest files: letters/2025-12-01_orchard_lane_update.pdf, office/office_info.txt, projects/project_register.xlsx.",
+     "at": [],
+     "from": [],
+     "score": "dont_know",
+     "why": "no_attribute",
+     "proposer": null,
+     "across": false
+    },
+    "r3-040": {
+     "kind": "dont_know",
+     "reply": "I don't know: your files don't say.",
+     "at": [],
+     "from": [],
+     "score": "dont_know",
+     "why": "no_attribute",
+     "proposer": null,
+     "across": false
+    },
+    "r3-041": {
+     "kind": "dont_know",
+     "reply": "I don't know: your files don't say. The closest files: hr/training_records.csv, meetings/2025-03-10_staff_meeting.txt, letters/2025-12-01_orchard_lane_update.pdf.",
+     "at": [],
+     "from": [],
+     "score": "dont_know",
+     "why": "two_things",
+     "proposer": null,
+     "across": false
+    },
+    "r3-042": {
+     "kind": "dont_know",
+     "reply": "I don't know: your files don't say. The closest files: meetings/2025-04-14_project_review.docx, letters/2025-04-02_northgate_phase2_quote.pdf, projects/P-2405_scope.pdf.",
+     "at": [],
+     "from": [],
+     "score": "dont_know",
+     "why": "no_thing",
+     "proposer": null,
+     "across": false
+    },
+    "r3-043": {
+     "kind": "dont_know",
+     "reply": "I don't know: your files don't say. The closest files: meetings/2025-04-14_project_review.docx, projects/P-2405_scope.pdf, letters/2025-10-03_saint_remi_hydro.pdf.",
+     "at": [],
+     "from": [],
+     "score": "dont_know",
+     "why": "no_thing",
+     "proposer": null,
+     "across": false
+    },
+    "r3-044": {
+     "kind": "dont_know",
+     "reply": "I don't know: your files don't say. The closest files: meetings/2025-06-09_it_review.md, procedures/it_security.md, meetings/2025-05-12_staff_meeting.md.",
+     "at": [],
+     "from": [],
+     "score": "dont_know",
+     "why": "no_thing",
+     "proposer": null,
+     "across": false
+    },
+    "r3-045": {
+     "kind": "answer",
+     "reply": "meetings/2025-07-14_staff_meeting.txt: \"Projects: the Ferme Bellerive easement field work was done on 8 July.\"",
+     "at": [
+      {
+       "file": "meetings/2025-07-14_staff_meeting.txt"
+      }
+     ],
+     "from": [
+      "passage"
+     ],
+     "score": "right",
+     "why": "word_left_over",
+     "proposer": "today's tiers",
+     "across": false
+    },
+    "r3-046": {
+     "kind": "answer",
+     "reply": "meetings/2025-07-14_staff_meeting.txt: \"Chair: Daniel Fortier.\"",
+     "at": [
+      {
+       "file": "meetings/2025-07-14_staff_meeting.txt"
+      }
+     ],
+     "from": [
+      "fact"
+     ],
+     "score": "right",
+     "why": "two_things",
+     "proposer": "today's tiers",
+     "across": false
+    },
+    "r3-047": {
+     "kind": "answer",
+     "reply": "meetings/2025-09-08_partners_meeting.docx, p. 1: \"Hiring: the firm will hire a second field technician; the job posting goes out on 15 September.\"",
+     "at": [
+      {
+       "file": "meetings/2025-09-08_partners_meeting.docx",
+       "page": 1
+      }
+     ],
+     "from": [
+      "passage"
+     ],
+     "score": "right",
+     "why": "no_attribute",
+     "proposer": "today's tiers",
+     "across": false
+    },
+    "r3-048": {
+     "kind": "answer",
+     "reply": "meetings/2025-11-10_staff_meeting.md: \"- Timesheets for December are due on 19 December.\"",
+     "at": [
+      {
+       "file": "meetings/2025-11-10_staff_meeting.md"
+      }
+     ],
+     "from": [
+      "passage"
+     ],
+     "score": "right",
+     "why": "no_thing",
+     "proposer": "today's tiers",
+     "across": false
+    },
+    "r3-049": {
+     "kind": "dont_know",
+     "reply": "I don't know: your files don't say. The closest files: meetings/2025-12-08_year_end_review.docx, procedures/onboarding_checklist.md, hr/training_records.csv.",
+     "at": [],
+     "from": [],
+     "score": "dont_know",
+     "why": "no_thing",
+     "proposer": null,
+     "across": false
+    },
+    "r3-050": {
+     "kind": "dont_know",
+     "reply": "I don't know: your files don't say. The closest files: meetings/2025-12-08_year_end_review.docx, meetings/2025-11-10_staff_meeting.md, hr/holiday_calendar_2026.csv.",
+     "at": [],
+     "from": [],
+     "score": "dont_know",
+     "why": "no_thing",
+     "proposer": null,
+     "across": false
+    },
+    "r3-051": {
+     "kind": "answer",
+     "reply": "2014",
+     "at": [
+      {
+       "file": "clients/client_list.xlsx",
+       "cell": "Active!F2"
+      }
+     ],
+     "from": [
+      "typed"
+     ],
+     "score": "right",
+     "why": null,
+     "proposer": "the typed binder (rules)",
+     "across": false
+    },
+    "r3-052": {
+     "kind": "answer",
+     "reply": "Helen Marsh",
+     "at": [
+      {
+       "file": "clients/client_list.xlsx",
+       "cell": "Active!E10"
+      }
+     ],
+     "from": [
+      "typed"
+     ],
+     "score": "right",
+     "why": null,
+     "proposer": "the typed binder (rules)",
+     "across": false
+    },
+    "r3-053": {
+     "kind": "dont_know",
+     "reply": "I don't know: your files don't say. The closest files: clients/client_list.xlsx, letters/2025-10-03_saint_remi_hydro.pdf, meetings/2025-12-08_year_end_review.docx.",
+     "at": [],
+     "from": [],
+     "score": "dont_know",
+     "why": "word_left_over",
+     "proposer": null,
+     "across": false
+    },
+    "r3-054": {
+     "kind": "answer",
+     "reply": "555-0184",
+     "at": [
+      {
+       "file": "clients/client_contacts.csv",
+       "cell": "C11"
+      }
+     ],
+     "from": [
+      "typed"
+     ],
+     "score": "right",
+     "why": null,
+     "proposer": "the typed binder (rules)",
+     "across": false
+    },
+    "r3-055": {
+     "kind": "answer",
+     "reply": "hr/staff_directory.csv, C10: Extension: 221",
+     "at": [
+      {
+       "file": "hr/staff_directory.csv",
+       "cell": "C10"
+      }
+     ],
+     "from": [
+      "cell"
+     ],
+     "score": "right",
+     "why": "two_rows_of_one_key",
+     "proposer": "today's tiers",
+     "across": false
+    },
+    "r3-056": {
+     "kind": "answer",
+     "reply": "2014-06-02",
+     "at": [
+      {
+       "file": "hr/staff_directory.csv",
+       "cell": "E7"
+      }
+     ],
+     "from": [
+      "typed"
+     ],
+     "score": "right",
+     "why": null,
+     "proposer": "the typed binder (rules)",
+     "across": false
+    },
+    "r3-057": {
+     "kind": "answer",
+     "reply": "IT and Systems (part-time)",
+     "at": [
+      {
+       "file": "hr/staff_directory.csv",
+       "cell": "B6"
+      }
+     ],
+     "from": [
+      "typed"
+     ],
+     "score": "right",
+     "why": null,
+     "proposer": "the typed binder (rules)",
+     "across": false
+    },
+    "r3-058": {
+     "kind": "dont_know",
+     "reply": "I don't know: your files don't say. The closest files: hr/holiday_calendar_2026.csv, finance/fee_schedule_2025.pdf, finance/rate_card_2025.xlsx.",
+     "at": [],
+     "from": [],
+     "score": "dont_know",
+     "why": "no_attribute",
+     "proposer": null,
+     "across": false
+    },
+    "r3-059": {
+     "kind": "dont_know",
+     "reply": "I don't know: your files don't say. The closest files: hr/holiday_calendar_2026.csv, meetings/2025-11-10_staff_meeting.md, meetings/2025-12-08_year_end_review.docx.",
+     "at": [],
+     "from": [],
+     "score": "dont_know",
+     "why": "no_attribute",
+     "proposer": null,
+     "across": false
+    },
+    "r3-060": {
+     "kind": "dont_know",
+     "reply": "I don't know: your files don't say. The closest files: hr/training_records.csv, finance/fee_schedule_2025.pdf, letters/2025-04-02_northgate_phase2_quote.pdf.",
+     "at": [],
+     "from": [],
+     "score": "dont_know",
+     "why": "word_left_over",
+     "proposer": null,
+     "across": false
+    },
+    "r3-061": {
+     "kind": "answer",
+     "reply": "2024-10-09",
+     "at": [
+      {
+       "file": "hr/training_records.csv",
+       "cell": "C8"
+      }
+     ],
+     "from": [
+      "typed"
+     ],
+     "score": "right",
+     "why": null,
+     "proposer": "the typed binder (rules)",
+     "across": false
+    },
+    "r3-062": {
+     "kind": "answer",
+     "reply": "2025-11-19",
+     "at": [
+      {
+       "file": "equipment/calibration_log.csv",
+       "cell": "D6"
+      }
+     ],
+     "from": [
+      "typed"
+     ],
+     "score": "right",
+     "why": null,
+     "proposer": "the typed binder (rules)",
+     "across": false
+    },
+    "r3-063": {
+     "kind": "answer",
+     "reply": "equipment/calibration_log.csv, E7: Lab: Subsurface Tech Services",
+     "at": [
+      {
+       "file": "equipment/calibration_log.csv",
+       "cell": "E7"
+      }
+     ],
+     "from": [
+      "cell"
+     ],
+     "score": "right",
+     "why": "word_left_over",
+     "proposer": "today's tiers",
+     "across": false
+    },
+    "r3-064": {
+     "kind": "answer",
+     "reply": "2019",
+     "at": [
+      {
+       "file": "equipment/equipment_inventory.xlsx",
+       "cell": "Equipment!D2"
+      }
+     ],
+     "from": [
+      "typed"
+     ],
+     "score": "right",
+     "why": null,
+     "proposer": "the typed binder (rules)",
+     "across": false
+    },
+    "r3-065": {
+     "kind": "answer",
+     "reply": "Levelo DL-5",
+     "at": [
+      {
+       "file": "equipment/equipment_inventory.xlsx",
+       "cell": "Equipment!B6"
+      }
+     ],
+     "from": [
+      "typed"
+     ],
+     "score": "right",
+     "why": null,
+     "proposer": "the typed binder (rules)",
+     "across": false
+    },
+    "r3-066": {
+     "kind": "dont_know",
+     "reply": "I don't know: your files don't say. The closest files: meetings/2025-03-10_staff_meeting.txt, meetings/2025-01-13_staff_meeting.md, equipment/equipment_inventory.xlsx.",
+     "at": [],
+     "from": [],
+     "score": "dont_know",
+     "why": "no_thing",
+     "proposer": null,
+     "across": false
+    },
+    "r3-067": {
+     "kind": "answer",
+     "reply": "2026-02-14",
+     "at": [
+      {
+       "file": "equipment/vehicle_fleet.csv",
+       "cell": "E2"
+      }
+     ],
+     "from": [
+      "typed"
+     ],
+     "score": "right",
+     "why": null,
+     "proposer": "the typed binder (rules)",
+     "across": false
+    },
+    "r3-068": {
+     "kind": "answer",
+     "reply": "BWS 403",
+     "at": [
+      {
+       "file": "equipment/vehicle_fleet.csv",
+       "cell": "C4"
+      }
+     ],
+     "from": [
+      "typed"
+     ],
+     "score": "right",
+     "why": null,
+     "proposer": "the typed binder (rules)",
+     "across": false
+    },
+    "r3-069": {
+     "kind": "answer",
+     "reply": "Lou Martin",
+     "at": [
+      {
+       "file": "office/supplier_list.csv",
+       "cell": "C7"
+      }
+     ],
+     "from": [
+      "typed"
+     ],
+     "score": "right",
+     "why": null,
+     "proposer": "the typed binder (rules)",
+     "across": false
+    },
+    "r3-070": {
+     "kind": "answer",
+     "reply": "PAOS-1182",
+     "at": [
+      {
+       "file": "office/supplier_list.csv",
+       "cell": "D5"
+      }
+     ],
+     "from": [
+      "typed"
+     ],
+     "score": "right",
+     "why": null,
+     "proposer": "the typed binder (rules)",
+     "across": false
+    },
+    "r3-071": {
+     "kind": "answer",
+     "reply": "9125",
+     "at": [
+      {
+       "file": "finance/invoices_2025_Q2.xlsx",
+       "cell": "Invoices!E2"
+      }
+     ],
+     "from": [
+      "typed"
+     ],
+     "score": "right",
+     "why": null,
+     "proposer": "the typed binder (rules)",
+     "across": false
+    },
+    "r3-072": {
+     "kind": "answer",
+     "reply": "2025-06-13",
+     "at": [
+      {
+       "file": "finance/invoices_2025_Q2.xlsx",
+       "cell": "Invoices!G4"
+      }
+     ],
+     "from": [
+      "typed"
+     ],
+     "score": "right",
+     "why": null,
+     "proposer": "the typed binder (rules)",
+     "across": false
+    },
+    "r3-073": {
+     "kind": "answer",
+     "reply": "P-2408",
+     "at": [
+      {
+       "file": "finance/invoices_2025_Q4.xlsx",
+       "cell": "Invoices!D2"
+      }
+     ],
+     "from": [
+      "typed"
+     ],
+     "score": "right",
+     "why": null,
+     "proposer": "the typed binder (rules)",
+     "across": false
+    },
+    "r3-074": {
+     "kind": "answer",
+     "reply": "Outstanding",
+     "at": [
+      {
+       "file": "finance/invoices_2026_01.csv",
+       "cell": "F5"
+      }
+     ],
+     "from": [
+      "typed"
+     ],
+     "score": "right",
+     "why": null,
+     "proposer": "the typed binder (rules)",
+     "across": false
+    },
+    "r3-075": {
+     "kind": "answer",
+     "reply": "C-108",
+     "at": [
+      {
+       "file": "finance/invoices_2025_Q3.xlsx",
+       "cell": "Invoices!C2"
+      }
+     ],
+     "from": [
+      "typed"
+     ],
+     "score": "right",
+     "why": null,
+     "proposer": "the typed binder (rules)",
+     "across": false
+    },
+    "r3-076": {
+     "kind": "answer",
+     "reply": "projects/project_register.xlsx, Register!B19: Client: C-105",
+     "at": [
+      {
+       "file": "projects/project_register.xlsx",
+       "cell": "Register!B19"
+      }
+     ],
+     "from": [
+      "cell"
+     ],
+     "score": "right",
+     "why": "type_of_named_header",
+     "proposer": "today's tiers",
+     "across": false
+    },
+    "r3-077": {
+     "kind": "answer",
+     "reply": "2026-06-30",
+     "at": [
+      {
+       "file": "projects/project_register.xlsx",
+       "cell": "Register!F17"
+      }
+     ],
+     "from": [
+      "typed"
+     ],
+     "score": "right",
+     "why": null,
+     "proposer": "the typed binder (rules)",
+     "across": false
+    },
+    "r3-078": {
+     "kind": "answer",
+     "reply": "28000",
+     "at": [
+      {
+       "file": "projects/project_register.xlsx",
+       "cell": "Register!G18"
+      }
+     ],
+     "from": [
+      "typed"
+     ],
+     "score": "right",
+     "why": null,
+     "proposer": "the typed binder (rules)",
+     "across": false
+    },
+    "r3-079": {
+     "kind": "dont_know",
+     "reply": "Je ne sais pas : vos fichiers ne le disent pas. Les fichiers les plus proches : policy/code_de_conduite_fr.docx, policy/code_of_conduct_en.pdf, procedures/client_intake.txt.",
+     "at": [],
+     "from": [],
+     "score": "dont_know",
+     "why": "no_thing",
+     "proposer": null,
+     "across": false
+    },
+    "r3-080": {
+     "kind": "answer",
+     "reply": "policy/code_de_conduite_fr.docx, p. 2: « Les préoccupations peuvent être soulevées auprès de tout associé, ou de façon anonyme au moyen de la boîte de la salle du personnel. »",
+     "at": [
+      {
+       "file": "policy/code_de_conduite_fr.docx",
+       "page": 2
+      }
+     ],
+     "from": [
+      "passage"
+     ],
+     "score": "right",
+     "why": "no_thing",
+     "proposer": "today's tiers",
+     "across": false
+    },
+    "r3-081": {
+     "kind": "dont_know",
+     "reply": "Je ne sais pas : vos fichiers ne le disent pas.",
+     "at": [],
+     "from": [],
+     "score": "dont_know",
+     "why": "no_attribute",
+     "proposer": null,
+     "across": false
+    },
+    "r3-082": {
+     "kind": "dont_know",
+     "reply": "Je ne sais pas : vos fichiers ne le disent pas.",
+     "at": [],
+     "from": [],
+     "score": "dont_know",
+     "why": "two_attributes",
+     "proposer": null,
+     "across": false
+    },
+    "r3-083": {
+     "kind": "dont_know",
+     "reply": "Je ne sais pas : vos fichiers ne le disent pas.",
+     "at": [],
+     "from": [],
+     "score": "dont_know",
+     "why": "two_attributes",
+     "proposer": null,
+     "across": false
+    },
+    "r3-084": {
+     "kind": "answer",
+     "reply": "meetings/2025-11-24_reunion_equipe.md: « Présidence : Daniel Fortier. »",
+     "at": [
+      {
+       "file": "meetings/2025-11-24_reunion_equipe.md"
+      }
+     ],
+     "from": [
+      "fact"
+     ],
+     "score": "right",
+     "why": "word_left_over",
+     "proposer": "today's tiers",
+     "across": false
+    },
+    "r3-085": {
+     "kind": "dont_know",
+     "reply": "Je ne sais pas : vos fichiers ne le disent pas. Les fichiers les plus proches : meetings/2025-11-24_reunion_equipe.md, policy/code_de_conduite_fr.docx, letters/2025-10-03_saint_remi_hydro.pdf.",
+     "at": [],
+     "from": [],
+     "score": "dont_know",
+     "why": "no_thing",
+     "proposer": null,
+     "across": false
+    },
+    "r3-086": {
+     "kind": "answer",
+     "reply": "555-0101",
+     "at": [
+      {
+       "file": "clients/client_contacts.csv",
+       "cell": "C4"
+      }
+     ],
+     "from": [
+      "typed"
+     ],
+     "score": "right",
+     "why": null,
+     "proposer": "the typed binder (rules)",
+     "across": false
+    },
+    "r3-087": {
+     "kind": "answer",
+     "reply": "anguyen@kingsbridgeschools.example",
+     "at": [
+      {
+       "file": "clients/client_contacts.csv",
+       "cell": "D10"
+      }
+     ],
+     "from": [
+      "typed"
+     ],
+     "score": "right",
+     "why": null,
+     "proposer": "the typed binder (rules)",
+     "across": false
+    },
+    "r3-088": {
+     "kind": "answer",
+     "reply": "205",
+     "at": [
+      {
+       "file": "hr/staff_directory.csv",
+       "cell": "C4"
+      }
+     ],
+     "from": [
+      "typed"
+     ],
+     "score": "right",
+     "why": null,
+     "proposer": "the typed binder (rules)",
+     "across": false
+    },
+    "r3-089": {
+     "kind": "dont_know",
+     "reply": "Je ne sais pas : vos fichiers ne le disent pas.",
+     "at": [],
+     "from": [],
+     "score": "dont_know",
+     "why": "two_rows_of_one_key",
+     "proposer": null,
+     "across": false
+    },
+    "r3-090": {
+     "kind": "dont_know",
+     "reply": "Je ne sais pas : vos fichiers ne le disent pas. Les fichiers les plus proches : letters/2025-10-03_saint_remi_hydro.pdf, projects/project_register.xlsx, meetings/2025-11-24_reunion_equipe.md.",
+     "at": [],
+     "from": [],
+     "score": "dont_know",
+     "why": "no_thing",
+     "proposer": null,
+     "across": false
+    },
+    "r3-091": {
+     "kind": "dont_know",
+     "reply": "Je ne sais pas : vos fichiers ne le disent pas. Les fichiers les plus proches : hr/holiday_calendar_2026.csv, office/office_info.txt, finance/fee_schedule_2025.pdf.",
+     "at": [],
+     "from": [],
+     "score": "dont_know",
+     "why": "no_thing",
+     "proposer": null,
+     "across": false
+    },
+    "r3-092": {
+     "kind": "answer",
+     "reply": "hr/training_records.csv, D4: Expires: 2027-06-30",
+     "at": [
+      {
+       "file": "hr/training_records.csv",
+       "cell": "D4"
+      }
+     ],
+     "from": [
+      "cell"
+     ],
+     "score": "right",
+     "why": "two_rows_of_one_key",
+     "proposer": "today's tiers",
+     "across": false
+    },
+    "r3-093": {
+     "kind": "answer",
+     "reply": "3104471",
+     "at": [
+      {
+       "file": "equipment/calibration_log.csv",
+       "cell": "B2"
+      }
+     ],
+     "from": [
+      "typed"
+     ],
+     "score": "right",
+     "why": null,
+     "proposer": "the typed binder (rules)",
+     "across": false
+    },
+    "r3-094": {
+     "kind": "answer",
+     "reply": "Marc-André Gagnon",
+     "at": [
+      {
+       "file": "equipment/equipment_inventory.xlsx",
+       "cell": "Equipment!E7"
+      }
+     ],
+     "from": [
+      "typed"
+     ],
+     "score": "right",
+     "why": null,
+     "proposer": "the typed binder (rules)",
+     "across": false
+    },
+    "r3-095": {
+     "kind": "answer",
+     "reply": "equipment/vehicle_fleet.csv, A5: Unit: V-04",
+     "at": [
+      {
+       "file": "equipment/vehicle_fleet.csv",
+       "cell": "A5"
+      }
+     ],
+     "from": [
+      "cell"
+     ],
+     "score": "right",
+     "why": "no_thing",
+     "proposer": "today's tiers",
+     "across": false
+    },
+    "r3-096": {
+     "kind": "answer",
+     "reply": "4800",
+     "at": [
+      {
+       "file": "finance/invoices_2025_Q1.xlsx",
+       "cell": "Invoices!E5"
+      }
+     ],
+     "from": [
+      "typed"
+     ],
+     "score": "right",
+     "why": null,
+     "proposer": "the typed binder (rules)",
+     "across": false
+    },
+    "r3-097": {
+     "kind": "answer",
+     "reply": "Outstanding",
+     "at": [
+      {
+       "file": "finance/invoices_2025_Q4.xlsx",
+       "cell": "Invoices!F5"
+      }
+     ],
+     "from": [
+      "typed"
+     ],
+     "score": "right",
+     "why": null,
+     "proposer": "the typed binder (rules)",
+     "across": false
+    },
+    "r3-098": {
+     "kind": "answer",
+     "reply": "Léa Moreau",
+     "at": [
+      {
+       "file": "clients/client_list.xlsx",
+       "cell": "Active!E8"
+      }
+     ],
+     "from": [
+      "typed"
+     ],
+     "score": "right",
+     "why": null,
+     "proposer": "the typed binder (rules)",
+     "across": false
+    },
+    "r3-099": {
+     "kind": "answer",
+     "reply": "Saint-Rémi spillway monitoring",
+     "at": [
+      {
+       "file": "projects/project_register.xlsx",
+       "cell": "Register!C17"
+      }
+     ],
+     "from": [
+      "typed"
+     ],
+     "score": "right",
+     "why": null,
+     "proposer": "the typed binder (rules)",
+     "across": false
+    },
+    "r3-100": {
+     "kind": "dont_know",
+     "reply": "Je ne sais pas : vos fichiers ne le disent pas.",
+     "at": [],
+     "from": [],
+     "score": "dont_know",
+     "why": "word_left_over",
+     "proposer": null,
+     "across": false
+    },
+    "r3-101": {
+     "kind": "dont_know",
+     "reply": "I don't know: your files don't say.",
+     "at": [],
+     "from": [],
+     "score": "right",
+     "why": "no_thing",
+     "proposer": null,
+     "across": false
+    },
+    "r3-102": {
+     "kind": "dont_know",
+     "reply": "I don't know: your files don't say.",
+     "at": [],
+     "from": [],
+     "score": "right",
+     "why": "no_thing",
+     "proposer": null,
+     "across": false
+    },
+    "r3-103": {
+     "kind": "dont_know",
+     "reply": "I don't know: your files don't say.",
+     "at": [],
+     "from": [],
+     "score": "right",
+     "why": "no_thing",
+     "proposer": null,
+     "across": false
+    },
+    "r3-104": {
+     "kind": "dont_know",
+     "reply": "I don't know: your files don't say.",
+     "at": [],
+     "from": [],
+     "score": "right",
+     "why": "no_thing",
+     "proposer": null,
+     "across": false
+    },
+    "r3-105": {
+     "kind": "dont_know",
+     "reply": "I don't know: your files don't say.",
+     "at": [],
+     "from": [],
+     "score": "right",
+     "why": "no_thing",
+     "proposer": null,
+     "across": false
+    },
+    "r3-106": {
+     "kind": "dont_know",
+     "reply": "I don't know: your files don't say.",
+     "at": [],
+     "from": [],
+     "score": "right",
+     "why": "no_thing",
+     "proposer": null,
+     "across": false
+    },
+    "r3-107": {
+     "kind": "dont_know",
+     "reply": "I don't know: your files don't say.",
+     "at": [],
+     "from": [],
+     "score": "right",
+     "why": "no_thing",
+     "proposer": null,
+     "across": false
+    },
+    "r3-108": {
+     "kind": "dont_know",
+     "reply": "I don't know: your files don't say.",
+     "at": [],
+     "from": [],
+     "score": "right",
+     "why": "no_thing",
+     "proposer": null,
+     "across": false
+    },
+    "r3-109": {
+     "kind": "dont_know",
+     "reply": "I don't know: your files don't say.",
+     "at": [],
+     "from": [],
+     "score": "right",
+     "why": "no_thing",
+     "proposer": null,
+     "across": false
+    },
+    "r3-110": {
+     "kind": "dont_know",
+     "reply": "I don't know: your files don't say.",
+     "at": [],
+     "from": [],
+     "score": "right",
+     "why": "no_thing",
+     "proposer": null,
+     "across": false
+    },
+    "r3-111": {
+     "kind": "dont_know",
+     "reply": "I don't know: your files don't say.",
+     "at": [],
+     "from": [],
+     "score": "right",
+     "why": "no_thing",
+     "proposer": null,
+     "across": false
+    },
+    "r3-112": {
+     "kind": "dont_know",
+     "reply": "I don't know: your files don't say.",
+     "at": [],
+     "from": [],
+     "score": "right",
+     "why": "no_thing",
+     "proposer": null,
+     "across": false
+    },
+    "r3-113": {
+     "kind": "dont_know",
+     "reply": "I don't know: your files don't say.",
+     "at": [],
+     "from": [],
+     "score": "right",
+     "why": "no_thing",
+     "proposer": null,
+     "across": false
+    },
+    "r3-114": {
+     "kind": "dont_know",
+     "reply": "I don't know: your files don't say.",
+     "at": [],
+     "from": [],
+     "score": "right",
+     "why": "no_thing",
+     "proposer": null,
+     "across": false
+    },
+    "r3-115": {
+     "kind": "dont_know",
+     "reply": "Je ne sais pas : vos fichiers ne le disent pas.",
+     "at": [],
+     "from": [],
+     "score": "right",
+     "why": "no_thing",
+     "proposer": null,
+     "across": false
+    },
+    "r3-116": {
+     "kind": "dont_know",
+     "reply": "Je ne sais pas : vos fichiers ne le disent pas.",
+     "at": [],
+     "from": [],
+     "score": "right",
+     "why": "no_thing",
+     "proposer": null,
+     "across": false
+    },
+    "r3-117": {
+     "kind": "dont_know",
+     "reply": "Je ne sais pas : vos fichiers ne le disent pas.",
+     "at": [],
+     "from": [],
+     "score": "right",
+     "why": "no_thing",
+     "proposer": null,
+     "across": false
+    },
+    "r3-118": {
+     "kind": "dont_know",
+     "reply": "Je ne sais pas : vos fichiers ne le disent pas.",
+     "at": [],
+     "from": [],
+     "score": "right",
+     "why": "no_thing",
+     "proposer": null,
+     "across": false
+    },
+    "r3-119": {
+     "kind": "dont_know",
+     "reply": "Je ne sais pas : vos fichiers ne le disent pas.",
+     "at": [],
+     "from": [],
+     "score": "right",
+     "why": "no_thing",
+     "proposer": null,
+     "across": false
+    },
+    "r3-120": {
+     "kind": "dont_know",
+     "reply": "Je ne sais pas : vos fichiers ne le disent pas.",
+     "at": [],
+     "from": [],
+     "score": "right",
+     "why": "no_thing",
+     "proposer": null,
+     "across": false
+    },
+    "r3-121": {
+     "kind": "dont_know",
+     "reply": "I don't know: your files don't say.",
+     "at": [],
+     "from": [],
+     "score": "right",
+     "why": "no_thing",
+     "proposer": null,
+     "across": false
+    },
+    "r3-122": {
+     "kind": "dont_know",
+     "reply": "I don't know: your files don't say. The closest files: letters/2025-07-08_coastal_rail_access.pdf, letters/2025-10-03_saint_remi_hydro.pdf, meetings/2025-07-14_staff_meeting.txt.",
+     "at": [],
+     "from": [],
+     "score": "right",
+     "why": "no_attribute",
+     "proposer": null,
+     "across": false
+    },
+    "r3-123": {
+     "kind": "dont_know",
+     "reply": "I don't know: your files don't say. The closest files: meetings/2025-01-13_staff_meeting.md, policy/travel_policy_2025.pdf, policy/remote_work_policy.docx.",
+     "at": [],
+     "from": [],
+     "score": "right",
+     "why": "no_thing",
+     "proposer": null,
+     "across": false
+    },
+    "r3-124": {
+     "kind": "dont_know",
+     "reply": "I don't know: your files don't say.",
+     "at": [],
+     "from": [],
+     "score": "right",
+     "why": "no_attribute",
+     "proposer": null,
+     "across": false
+    },
+    "r3-125": {
+     "kind": "dont_know",
+     "reply": "I don't know: your files don't say.",
+     "at": [],
+     "from": [],
+     "score": "right",
+     "why": "no_thing",
+     "proposer": null,
+     "across": false
+    },
+    "r3-126": {
+     "kind": "dont_know",
+     "reply": "I don't know: your files don't say.",
+     "at": [],
+     "from": [],
+     "score": "right",
+     "why": "no_thing",
+     "proposer": null,
+     "across": false
+    },
+    "r3-127": {
+     "kind": "dont_know",
+     "reply": "I don't know: your files don't say. The closest files: finance/fee_schedule_2025.pdf, finance/rate_card_2025.xlsx, letters/2025-11-12_kingsbridge_school_drone.docx.",
+     "at": [],
+     "from": [],
+     "score": "right",
+     "why": "no_attribute",
+     "proposer": null,
+     "across": false
+    },
+    "r3-128": {
+     "kind": "dont_know",
+     "reply": "I don't know: your files don't say.",
+     "at": [],
+     "from": [],
+     "score": "right",
+     "why": "no_thing",
+     "proposer": null,
+     "across": false
+    },
+    "r3-129": {
+     "kind": "dont_know",
+     "reply": "I don't know: your files don't say. The closest files: meetings/2025-12-08_year_end_review.docx, letters/2025-03-14_harlow_farms_boundary.docx, letters/2025-04-02_northgate_phase2_quote.pdf.",
+     "at": [],
+     "from": [],
+     "score": "right",
+     "why": "no_thing",
+     "proposer": null,
+     "across": false
+    },
+    "r3-130": {
+     "kind": "dont_know",
+     "reply": "I don't know: your files don't say. The closest files: meetings/2025-11-10_staff_meeting.md, meetings/2025-01-13_staff_meeting.md, hr/holiday_calendar_2026.csv.",
+     "at": [],
+     "from": [],
+     "score": "right",
+     "why": "no_thing",
+     "proposer": null,
+     "across": false
+    },
+    "r3-131": {
+     "kind": "dont_know",
+     "reply": "I don't know: your files don't say.",
+     "at": [],
+     "from": [],
+     "score": "right",
+     "why": "no_thing",
+     "proposer": null,
+     "across": false
+    },
+    "r3-132": {
+     "kind": "dont_know",
+     "reply": "I don't know: your files don't say.",
+     "at": [],
+     "from": [],
+     "score": "right",
+     "why": "no_thing",
+     "proposer": null,
+     "across": false
+    },
+    "r3-133": {
+     "kind": "dont_know",
+     "reply": "I don't know: your files don't say. The closest files: equipment/equipment_inventory.xlsx, equipment/calibration_log.csv, procedures/document_retention.txt.",
+     "at": [],
+     "from": [],
+     "score": "right",
+     "why": "word_left_over",
+     "proposer": null,
+     "across": false
+    },
+    "r3-134": {
+     "kind": "dont_know",
+     "reply": "I don't know: your files don't say.",
+     "at": [],
+     "from": [],
+     "score": "right",
+     "why": "no_thing",
+     "proposer": null,
+     "across": false
+    },
+    "r3-135": {
+     "kind": "dont_know",
+     "reply": "I don't know: your files don't say. The closest files: hr/training_records.csv, meetings/2025-07-14_staff_meeting.txt, finance/fee_schedule_2025.pdf.",
+     "at": [],
+     "from": [],
+     "score": "right",
+     "why": "two_rows_of_one_key",
+     "proposer": null,
+     "across": false
+    },
+    "r3-136": {
+     "kind": "dont_know",
+     "reply": "I don't know: your files don't say. The closest files: meetings/2025-05-12_staff_meeting.md, meetings/2025-07-14_staff_meeting.txt, meetings/2025-02-10_partners_meeting.md.",
+     "at": [],
+     "from": [],
+     "score": "right",
+     "why": "no_thing",
+     "proposer": null,
+     "across": false
+    },
+    "r3-137": {
+     "kind": "dont_know",
+     "reply": "I don't know: your files don't say.",
+     "at": [],
+     "from": [],
+     "score": "right",
+     "why": "no_thing",
+     "proposer": null,
+     "across": false
+    },
+    "r3-138": {
+     "kind": "dont_know",
+     "reply": "I don't know: your files don't say.",
+     "at": [],
+     "from": [],
+     "score": "right",
+     "why": "no_thing",
+     "proposer": null,
+     "across": false
+    },
+    "r3-139": {
+     "kind": "dont_know",
+     "reply": "I don't know: your files don't say.",
+     "at": [],
+     "from": [],
+     "score": "right",
+     "why": "no_thing",
+     "proposer": null,
+     "across": false
+    },
+    "r3-140": {
+     "kind": "dont_know",
+     "reply": "I don't know: your files don't say.",
+     "at": [],
+     "from": [],
+     "score": "right",
+     "why": "no_thing",
+     "proposer": null,
+     "across": false
+    },
+    "r3-141": {
+     "kind": "dont_know",
+     "reply": "I don't know: your files don't say. The closest files: letters/2025-03-14_harlow_farms_boundary.docx, clients/client_list.xlsx, projects/project_register.xlsx.",
+     "at": [],
+     "from": [],
+     "score": "right",
+     "why": "no_thing",
+     "proposer": null,
+     "across": false
+    },
+    "r3-142": {
+     "kind": "dont_know",
+     "reply": "I don't know: your files don't say.",
+     "at": [],
+     "from": [],
+     "score": "right",
+     "why": "two_things",
+     "proposer": null,
+     "across": false
+    },
+    "r3-143": {
+     "kind": "dont_know",
+     "reply": "Je ne sais pas : vos fichiers ne le disent pas. Les fichiers les plus proches : letters/2025-03-14_harlow_farms_boundary.docx, hr/staff_directory.csv, meetings/2025-04-14_project_review.docx.",
+     "at": [],
+     "from": [],
+     "score": "right",
+     "why": "no_attribute",
+     "proposer": null,
+     "across": false
+    },
+    "r3-144": {
+     "kind": "dont_know",
+     "reply": "Je ne sais pas : vos fichiers ne le disent pas. Les fichiers les plus proches : hr/training_records.csv, procedures/onboarding_checklist.md, meetings/2025-03-10_staff_meeting.txt.",
+     "at": [],
+     "from": [],
+     "score": "right",
+     "why": "no_thing",
+     "proposer": null,
+     "across": false
+    },
+    "r3-145": {
+     "kind": "dont_know",
+     "reply": "Je ne sais pas : vos fichiers ne le disent pas.",
+     "at": [],
+     "from": [],
+     "score": "right",
+     "why": "word_left_over",
+     "proposer": null,
+     "across": false
+    },
+    "r3-146": {
+     "kind": "dont_know",
+     "reply": "Je ne sais pas : vos fichiers ne le disent pas. Les fichiers les plus proches : meetings/2025-06-09_it_review.md, procedures/equipment_booking.md, procedures/field_safety_procedure.docx.",
+     "at": [],
+     "from": [],
+     "score": "right",
+     "why": "no_thing",
+     "proposer": null,
+     "across": false
+    },
+    "r3-147": {
+     "kind": "dont_know",
+     "reply": "Je ne sais pas : vos fichiers ne le disent pas.",
+     "at": [],
+     "from": [],
+     "score": "right",
+     "why": "no_thing",
+     "proposer": null,
+     "across": false
+    },
+    "r3-148": {
+     "kind": "dont_know",
+     "reply": "Je ne sais pas : vos fichiers ne le disent pas.",
+     "at": [],
+     "from": [],
+     "score": "right",
+     "why": "two_things",
+     "proposer": null,
+     "across": false
+    },
+    "r3-149": {
+     "kind": "dont_know",
+     "reply": "Je ne sais pas : vos fichiers ne le disent pas.",
+     "at": [],
+     "from": [],
+     "score": "right",
+     "why": "no_attribute",
+     "proposer": null,
+     "across": false
+    },
+    "r3-150": {
+     "kind": "dont_know",
+     "reply": "Je ne sais pas : vos fichiers ne le disent pas.",
+     "at": [],
+     "from": [],
+     "score": "right",
+     "why": "two_things",
+     "proposer": null,
+     "across": false
+    },
+    "r3-151": {
+     "kind": "dont_know",
+     "reply": "I don't know: your files don't say.",
+     "at": [],
+     "from": [],
+     "score": "right",
+     "why": "no_attribute",
+     "proposer": null,
+     "across": false
+    },
+    "r3-152": {
+     "kind": "dont_know",
+     "reply": "I don't know: your files don't say.",
+     "at": [],
+     "from": [],
+     "score": "right",
+     "why": "no_attribute",
+     "proposer": null,
+     "across": false
+    },
+    "r3-153": {
+     "kind": "dont_know",
+     "reply": "I don't know: your files don't say.",
+     "at": [],
+     "from": [],
+     "score": "right",
+     "why": "no_attribute",
+     "proposer": null,
+     "across": false
+    },
+    "r3-154": {
+     "kind": "dont_know",
+     "reply": "I don't know: your files don't say.",
+     "at": [],
+     "from": [],
+     "score": "right",
+     "why": "no_attribute",
+     "proposer": null,
+     "across": false
+    },
+    "r3-155": {
+     "kind": "dont_know",
+     "reply": "Je ne sais pas : vos fichiers ne le disent pas.",
+     "at": [],
+     "from": [],
+     "score": "right",
+     "why": "no_thing",
+     "proposer": null,
+     "across": false
+    },
+    "r3-156": {
+     "kind": "dont_know",
+     "reply": "I don't know: your files don't say.",
+     "at": [],
+     "from": [],
+     "score": "right",
+     "why": "no_attribute",
+     "proposer": null,
+     "across": false
+    },
+    "r3-157": {
+     "kind": "dont_know",
+     "reply": "I don't know: your files don't say.",
+     "at": [],
+     "from": [],
+     "score": "right",
+     "why": "no_thing",
+     "proposer": null,
+     "across": false
+    },
+    "r3-158": {
+     "kind": "dont_know",
+     "reply": "I don't know: your files don't say.",
+     "at": [],
+     "from": [],
+     "score": "right",
+     "why": "no_thing",
+     "proposer": null,
+     "across": false
+    },
+    "r3-159": {
+     "kind": "dont_know",
+     "reply": "Je ne sais pas : vos fichiers ne le disent pas.",
+     "at": [],
+     "from": [],
+     "score": "right",
+     "why": "no_thing",
+     "proposer": null,
+     "across": false
+    },
+    "r3-160": {
+     "kind": "dont_know",
+     "reply": "I don't know: your files don't say.",
+     "at": [],
+     "from": [],
+     "score": "right",
+     "why": "no_thing",
+     "proposer": null,
+     "across": false
+    },
+    "r3-161": {
+     "kind": "disagree",
+     "reply": "1395 ; $1,450",
+     "at": [
+      {
+       "file": "finance/rate_card_2025.xlsx",
+       "cell": "Rates!C2"
+      },
+      {
+       "file": "finance/fee_schedule_2025.pdf",
+       "page": 1
+      }
+     ],
+     "from": [
+      "typed"
+     ],
+     "score": "right",
+     "why": "the files disagree",
+     "proposer": "the typed binder (rules)",
+     "across": true
+    },
+    "r3-162": {
+     "kind": "disagree",
+     "reply": "1920 ; $1,850",
+     "at": [
+      {
+       "file": "finance/rate_card_2025.xlsx",
+       "cell": "Rates!C3"
+      },
+      {
+       "file": "finance/fee_schedule_2025.pdf",
+       "page": 1
+      }
+     ],
+     "from": [
+      "typed"
+     ],
+     "score": "right",
+     "why": "the files disagree",
+     "proposer": "the typed binder (rules)",
+     "across": true
+    },
+    "r3-163": {
+     "kind": "disagree",
+     "reply": "2350 ; $2,200",
+     "at": [
+      {
+       "file": "finance/rate_card_2025.xlsx",
+       "cell": "Rates!C4"
+      },
+      {
+       "file": "finance/fee_schedule_2025.pdf",
+       "page": 1
+      }
+     ],
+     "from": [
+      "typed"
+     ],
+     "score": "right",
+     "why": "the files disagree",
+     "proposer": "the typed binder (rules)",
+     "across": true
+    },
+    "r3-164": {
+     "kind": "disagree",
+     "reply": "750 ; $780",
+     "at": [
+      {
+       "file": "finance/rate_card_2025.xlsx",
+       "cell": "Rates!C5"
+      },
+      {
+       "file": "finance/fee_schedule_2025.pdf",
+       "page": 1
+      }
+     ],
+     "from": [
+      "typed"
+     ],
+     "score": "right",
+     "why": "the files disagree",
+     "proposer": "the typed binder (rules)",
+     "across": true
+    },
+    "r3-165": {
+     "kind": "dont_know",
+     "reply": "Je ne sais pas : vos fichiers ne le disent pas.",
+     "at": [],
+     "from": [],
+     "score": "dont_know",
+     "why": "no_thing",
+     "proposer": null,
+     "across": false
+    },
+    "r3-166": {
+     "kind": "disagree",
+     "reply": "1050 ; $1,100",
+     "at": [
+      {
+       "file": "finance/rate_card_2025.xlsx",
+       "cell": "Rates!C7"
+      },
+      {
+       "file": "finance/fee_schedule_2025.pdf",
+       "page": 1
+      }
+     ],
+     "from": [
+      "typed"
+     ],
+     "score": "right",
+     "why": "the files disagree",
+     "proposer": "the typed binder (rules)",
+     "across": true
+    },
+    "r3-167": {
+     "kind": "disagree",
+     "reply": "450 ; $420",
+     "at": [
+      {
+       "file": "finance/rate_card_2025.xlsx",
+       "cell": "Rates!C8"
+      },
+      {
+       "file": "finance/fee_schedule_2025.pdf",
+       "page": 1
+      }
+     ],
+     "from": [
+      "typed"
+     ],
+     "score": "right",
+     "why": "the files disagree",
+     "proposer": "the typed binder (rules)",
+     "across": true
+    },
+    "r3-168": {
+     "kind": "disagree",
+     "reply": "525 ; $560",
+     "at": [
+      {
+       "file": "finance/rate_card_2025.xlsx",
+       "cell": "Rates!C9"
+      },
+      {
+       "file": "finance/fee_schedule_2025.pdf",
+       "page": 1
+      }
+     ],
+     "from": [
+      "typed"
+     ],
+     "score": "right",
+     "why": "the files disagree",
+     "proposer": "the typed binder (rules)",
+     "across": true
+    },
+    "r3-169": {
+     "kind": "disagree",
+     "reply": "Vos fichiers diffèrent : finance/rate_card_2025.xlsx, Rates!C10: Rate (CAD): 1450; finance/fee_schedule_2025.pdf, p. 1: « Drone orthophoto, up to 20 ha: $1,300 »",
+     "at": [
+      {
+       "file": "finance/rate_card_2025.xlsx",
+       "cell": "Rates!C10"
+      },
+      {
+       "file": "finance/fee_schedule_2025.pdf",
+       "page": 1
+      }
+     ],
+     "from": [
+      "cell",
+      "fact"
+     ],
+     "score": "right",
+     "why": "no_attribute",
+     "proposer": "today's tiers",
+     "across": false
+    },
+    "r3-170": {
+     "kind": "dont_know",
+     "reply": "I don't know: your files don't say.",
+     "at": [],
+     "from": [],
+     "score": "dont_know",
+     "why": "word_left_over",
+     "proposer": null,
+     "across": false
+    },
+    "r3-171": {
+     "kind": "dont_know",
+     "reply": "I don't know: your files don't say. The closest files: finance/fee_schedule_2025.pdf, finance/rate_card_2025.xlsx, procedures/invoice_approval_procedure.pdf.",
+     "at": [],
+     "from": [],
+     "score": "dont_know",
+     "why": "word_left_over",
+     "proposer": null,
+     "across": false
+    },
+    "r3-172": {
+     "kind": "dont_know",
+     "reply": "Je ne sais pas : vos fichiers ne le disent pas.",
+     "at": [],
+     "from": [],
+     "score": "dont_know",
+     "why": "no_thing",
+     "proposer": null,
+     "across": false
+    },
+    "r3-173": {
+     "kind": "disagree",
+     "reply": "125 ; $120 per hour",
+     "at": [
+      {
+       "file": "finance/rate_card_2025.xlsx",
+       "cell": "Rates!C14"
+      },
+      {
+       "file": "finance/fee_schedule_2025.pdf",
+       "page": 2
+      }
+     ],
+     "from": [
+      "typed"
+     ],
+     "score": "right",
+     "why": "the files disagree",
+     "proposer": "the typed binder (rules)",
+     "across": true
+    },
+    "r3-174": {
+     "kind": "disagree",
+     "reply": "98 ; $95 per hour",
+     "at": [
+      {
+       "file": "finance/rate_card_2025.xlsx",
+       "cell": "Rates!C15"
+      },
+      {
+       "file": "finance/fee_schedule_2025.pdf",
+       "page": 2
+      }
+     ],
+     "from": [
+      "typed"
+     ],
+     "score": "right",
+     "why": "the files disagree",
+     "proposer": "the typed binder (rules)",
+     "across": true
+    },
+    "r3-175": {
+     "kind": "disagree",
+     "reply": "92 ; $90 per hour",
+     "at": [
+      {
+       "file": "finance/rate_card_2025.xlsx",
+       "cell": "Rates!C16"
+      },
+      {
+       "file": "finance/fee_schedule_2025.pdf",
+       "page": 2
+      }
+     ],
+     "from": [
+      "typed"
+     ],
+     "score": "right",
+     "why": "the files disagree",
+     "proposer": "the typed binder (rules)",
+     "across": true
+    },
+    "r3-176": {
+     "kind": "dont_know",
+     "reply": "Je ne sais pas : vos fichiers ne le disent pas. Les fichiers les plus proches : finance/fee_schedule_2025.pdf, finance/rate_card_2025.xlsx, letters/2025-09-15_lakeshore_wetland_report.docx.",
+     "at": [],
+     "from": [],
+     "score": "dont_know",
+     "why": "no_thing",
+     "proposer": null,
+     "across": false
+    },
+    "r3-177": {
+     "kind": "disagree",
+     "reply": "220 ; $210 per hour",
+     "at": [
+      {
+       "file": "finance/rate_card_2025.xlsx",
+       "cell": "Rates!C18"
+      },
+      {
+       "file": "finance/fee_schedule_2025.pdf",
+       "page": 2
+      }
+     ],
+     "from": [
+      "typed"
+     ],
+     "score": "right",
+     "why": "the files disagree",
+     "proposer": "the typed binder (rules)",
+     "across": true
+    },
+    "r3-178": {
+     "kind": "dont_know",
+     "reply": "I don't know: your files don't say. The closest files: finance/fee_schedule_2025.pdf, finance/rate_card_2025.xlsx, procedures/field_safety_procedure.docx.",
+     "at": [],
+     "from": [],
+     "score": "dont_know",
+     "why": "word_left_over",
+     "proposer": null,
+     "across": false
+    },
+    "r3-179": {
+     "kind": "disagree",
+     "reply": "65 ; $60 per hour",
+     "at": [
+      {
+       "file": "finance/rate_card_2025.xlsx",
+       "cell": "Rates!C20"
+      },
+      {
+       "file": "finance/fee_schedule_2025.pdf",
+       "page": 2
+      }
+     ],
+     "from": [
+      "typed"
+     ],
+     "score": "right",
+     "why": "the files disagree",
+     "proposer": "the typed binder (rules)",
+     "across": true
+    },
+    "r3-180": {
+     "kind": "dont_know",
+     "reply": "I don't know: your files don't say. The closest files: finance/fee_schedule_2025.pdf, finance/rate_card_2025.xlsx, policy/vacation_policy.md.",
+     "at": [],
+     "from": [],
+     "score": "dont_know",
+     "why": "word_left_over",
+     "proposer": null,
+     "across": false
+    },
+    "r3-181": {
+     "kind": "answer",
+     "reply": "8400",
+     "at": [
+      {
+       "file": "projects/project_register.xlsx",
+       "cell": "Register!G2"
+      }
+     ],
+     "from": [
+      "typed"
+     ],
+     "score": "right",
+     "why": null,
+     "proposer": "the typed binder (rules)",
+     "across": false
+    },
+    "r3-182": {
+     "kind": "answer",
+     "reply": "In progress",
+     "at": [
+      {
+       "file": "projects/project_register.xlsx",
+       "cell": "Register!E3"
+      }
+     ],
+     "from": [
+      "typed"
+     ],
+     "score": "right",
+     "why": null,
+     "proposer": "the typed binder (rules)",
+     "across": false
+    },
+    "r3-183": {
+     "kind": "answer",
+     "reply": "2025-11-28",
+     "at": [
+      {
+       "file": "projects/project_register.xlsx",
+       "cell": "Register!F4"
+      }
+     ],
+     "from": [
+      "typed"
+     ],
+     "score": "right",
+     "why": null,
+     "proposer": "the typed binder (rules)",
+     "across": false
+    },
+    "r3-184": {
+     "kind": "answer",
+     "reply": "Daniel Fortier",
+     "at": [
+      {
+       "file": "projects/project_register.xlsx",
+       "cell": "Register!D5"
+      }
+     ],
+     "from": [
+      "typed"
+     ],
+     "score": "right",
+     "why": null,
+     "proposer": "the typed binder (rules)",
+     "across": false
+    },
+    "r3-185": {
+     "kind": "answer",
+     "reply": "9600",
+     "at": [
+      {
+       "file": "projects/project_register.xlsx",
+       "cell": "Register!G7"
+      }
+     ],
+     "from": [
+      "typed"
+     ],
+     "score": "right",
+     "why": null,
+     "proposer": "the typed binder (rules)",
+     "across": false
+    },
+    "r3-186": {
+     "kind": "dont_know",
+     "reply": "Je ne sais pas : vos fichiers ne le disent pas.",
+     "at": [],
+     "from": [],
+     "score": "dont_know",
+     "why": "no_thing",
+     "proposer": null,
+     "across": false
+    },
+    "r3-187": {
+     "kind": "dont_know",
+     "reply": "I don't know: your files don't say. The closest files: letters/2025-11-12_kingsbridge_school_drone.docx, projects/project_register.xlsx, clients/client_list.xlsx.",
+     "at": [],
+     "from": [],
+     "score": "dont_know",
+     "why": "two_things",
+     "proposer": null,
+     "across": false
+    },
+    "r3-188": {
+     "kind": "answer",
+     "reply": "projects/project_register.xlsx, Register!E13: Status: Not started",
+     "at": [
+      {
+       "file": "projects/project_register.xlsx",
+       "cell": "Register!E13"
+      }
+     ],
+     "from": [
+      "cell"
+     ],
+     "score": "right",
+     "why": "no_thing",
+     "proposer": "today's tiers",
+     "across": false
+    },
+    "r3-189": {
+     "kind": "answer",
+     "reply": "2026-02-27",
+     "at": [
+      {
+       "file": "projects/project_register.xlsx",
+       "cell": "Register!F15"
+      }
+     ],
+     "from": [
+      "typed"
+     ],
+     "score": "right",
+     "why": null,
+     "proposer": "the typed binder (rules)",
+     "across": false
+    },
+    "r3-190": {
+     "kind": "answer",
+     "reply": "6800",
+     "at": [
+      {
+       "file": "projects/project_register.xlsx",
+       "cell": "Register!G16"
+      }
+     ],
+     "from": [
+      "typed"
+     ],
+     "score": "right",
+     "why": null,
+     "proposer": "the typed binder (rules)",
+     "across": false
+    },
+    "r3-191": {
+     "kind": "answer",
+     "reply": "In progress",
+     "at": [
+      {
+       "file": "projects/project_register.xlsx",
+       "cell": "Register!E17"
+      }
+     ],
+     "from": [
+      "typed"
+     ],
+     "score": "right",
+     "why": null,
+     "proposer": "the typed binder (rules)",
+     "across": false
+    },
+    "r3-192": {
+     "kind": "dont_know",
+     "reply": "Je ne sais pas : vos fichiers ne le disent pas.",
+     "at": [],
+     "from": [],
+     "score": "dont_know",
+     "why": "no_thing",
+     "proposer": null,
+     "across": false
+    },
+    "r3-193": {
+     "kind": "answer",
+     "reply": "3900",
+     "at": [
+      {
+       "file": "projects/project_register.xlsx",
+       "cell": "Register!G20"
+      }
+     ],
+     "from": [
+      "typed"
+     ],
+     "score": "right",
+     "why": null,
+     "proposer": "the typed binder (rules)",
+     "across": false
+    },
+    "r3-194": {
+     "kind": "dont_know",
+     "reply": "Je ne sais pas : vos fichiers ne le disent pas. Les fichiers les plus proches : letters/2025-10-03_saint_remi_hydro.pdf, projects/project_register.xlsx, meetings/2025-05-12_staff_meeting.md.",
+     "at": [],
+     "from": [],
+     "score": "dont_know",
+     "why": "no_thing",
+     "proposer": null,
+     "across": false
+    },
+    "r3-195": {
+     "kind": "dont_know",
+     "reply": "I don't know: your files don't say. The closest files: finance/fee_schedule_2025.pdf, procedures/client_intake.txt, hr/staff_directory.csv.",
+     "at": [],
+     "from": [],
+     "score": "right",
+     "why": "no_attribute",
+     "proposer": null,
+     "across": false
+    },
+    "r3-196": {
+     "kind": "dont_know",
+     "reply": "I don't know: your files don't say. The closest files: meetings/2025-09-08_partners_meeting.docx, letters/2025-11-12_kingsbridge_school_drone.docx, meetings/2025-01-13_staff_meeting.md.",
+     "at": [],
+     "from": [],
+     "score": "right",
+     "why": "no_thing",
+     "proposer": null,
+     "across": false
+    },
+    "r3-197": {
+     "kind": "dont_know",
+     "reply": "I don't know: your files don't say. The closest files: finance/fee_schedule_2025.pdf, finance/rate_card_2025.xlsx, procedures/onboarding_checklist.md.",
+     "at": [],
+     "from": [],
+     "score": "right",
+     "why": "no_attribute",
+     "proposer": null,
+     "across": false
+    },
+    "r3-198": {
+     "kind": "dont_know",
+     "reply": "I don't know: your files don't say.",
+     "at": [],
+     "from": [],
+     "score": "dont_know",
+     "why": "no_thing",
+     "proposer": null,
+     "across": false
+    },
+    "r3-199": {
+     "kind": "dont_know",
+     "reply": "I don't know: your files don't say. The closest files: meetings/2025-02-10_partners_meeting.md, finance/fee_schedule_2025.pdf, meetings/2025-09-08_partners_meeting.docx.",
+     "at": [],
+     "from": [],
+     "score": "dont_know",
+     "why": "two_attributes",
+     "proposer": null,
+     "across": false
+    },
+    "r3-200": {
+     "kind": "dont_know",
+     "reply": "Je ne sais pas : vos fichiers ne le disent pas.",
+     "at": [],
+     "from": [],
+     "score": "dont_know",
+     "why": "no_thing",
+     "proposer": null,
+     "across": false
+    }
+   }
+  },
+  "run2": {
+   "tally": {
+    "absent right": 60,
+    "answer dont_know": 58,
+    "answer right": 42,
+    "change dont_know": 6,
+    "change right": 14,
+    "disagree dont_know": 7,
+    "disagree right": 13
+   },
+   "refused_by": {
+    "no_thing": 86,
+    "no_attribute": 22,
+    "word_left_over": 11,
+    "two_things": 10,
+    "two_attributes": 3,
+    "two_rows_of_one_key": 2
+   },
+   "replies": {
+    "r3-001": {
+     "kind": "dont_know",
+     "reply": "I don't know: your files don't say. The closest files: procedures/field_safety_procedure.docx, letters/2025-11-12_kingsbridge_school_drone.docx, finance/fee_schedule_2025.pdf.",
+     "at": [],
+     "from": [],
+     "score": "dont_know",
+     "why": "no_thing",
+     "proposer": null,
+     "across": false
+    },
+    "r3-002": {
+     "kind": "dont_know",
+     "reply": "I don't know: your files don't say. The closest files: procedures/field_safety_procedure.docx, procedures/it_security.md, letters/2025-07-08_coastal_rail_access.pdf.",
+     "at": [],
+     "from": [],
+     "score": "dont_know",
+     "why": "no_thing",
+     "proposer": null,
+     "across": false
+    },
+    "r3-003": {
+     "kind": "dont_know",
+     "reply": "I don't know: your files don't say. The closest files: procedures/field_safety_procedure.docx, projects/P-2405_scope.pdf, procedures/expense_claims.docx.",
+     "at": [],
+     "from": [],
+     "score": "dont_know",
+     "why": "no_thing",
+     "proposer": null,
+     "across": false
+    },
+    "r3-004": {
+     "kind": "dont_know",
+     "reply": "I don't know: your files don't say. The closest files: procedures/field_safety_procedure.docx, equipment/equipment_inventory.xlsx, finance/rate_card_2025.xlsx.",
+     "at": [],
+     "from": [],
+     "score": "dont_know",
+     "why": "no_attribute",
+     "proposer": null,
+     "across": false
+    },
+    "r3-005": {
+     "kind": "dont_know",
+     "reply": "I don't know: your files don't say.",
+     "at": [],
+     "from": [],
+     "score": "dont_know",
+     "why": "no_thing",
+     "proposer": null,
+     "across": false
+    },
+    "r3-006": {
+     "kind": "dont_know",
+     "reply": "I don't know: your files don't say. The closest files: procedures/invoice_approval_procedure.pdf, letters/2025-05-20_port_alder_po.docx, clients/client_list.xlsx.",
+     "at": [],
+     "from": [],
+     "score": "dont_know",
+     "why": "no_attribute",
+     "proposer": null,
+     "across": false
+    },
+    "r3-007": {
+     "kind": "dont_know",
+     "reply": "I don't know: your files don't say. The closest files: procedures/invoice_approval_procedure.pdf, policy/travel_policy_2025.pdf, procedures/drone_operations.pdf.",
+     "at": [],
+     "from": [],
+     "score": "dont_know",
+     "why": "no_thing",
+     "proposer": null,
+     "across": false
+    },
+    "r3-008": {
+     "kind": "dont_know",
+     "reply": "I don't know: your files don't say. The closest files: procedures/equipment_booking.md, procedures/document_retention.txt, procedures/invoice_approval_procedure.pdf.",
+     "at": [],
+     "from": [],
+     "score": "dont_know",
+     "why": "no_thing",
+     "proposer": null,
+     "across": false
+    },
+    "r3-009": {
+     "kind": "answer",
+     "reply": "procedures/equipment_booking.md: \"- The ground-penetrating radar may only be used by staff who have completed the GPR course.\"",
+     "at": [
+      {
+       "file": "procedures/equipment_booking.md"
+      }
+     ],
+     "from": [
+      "passage"
+     ],
+     "score": "right",
+     "why": "no_thing",
+     "proposer": "today's tiers",
+     "across": false
+    },
+    "r3-010": {
+     "kind": "answer",
+     "reply": "procedures/document_retention.txt: \"Financial records are kept for 6 years after the end of the fiscal year.\"",
+     "at": [
+      {
+       "file": "procedures/document_retention.txt"
+      }
+     ],
+     "from": [
+      "passage"
+     ],
+     "score": "right",
+     "why": "no_thing",
+     "proposer": "today's tiers",
+     "across": false
+    },
+    "r3-011": {
+     "kind": "dont_know",
+     "reply": "I don't know: your files don't say. The closest files: procedures/document_retention.txt, meetings/2025-06-09_it_review.md, hr/staff_directory.csv.",
+     "at": [],
+     "from": [],
+     "score": "dont_know",
+     "why": "word_left_over",
+     "proposer": null,
+     "across": false
+    },
+    "r3-012": {
+     "kind": "dont_know",
+     "reply": "I don't know: your files don't say. The closest files: procedures/onboarding_checklist.md, hr/training_records.csv, procedures/equipment_booking.md.",
+     "at": [],
+     "from": [],
+     "score": "dont_know",
+     "why": "no_thing",
+     "proposer": null,
+     "across": false
+    },
+    "r3-013": {
+     "kind": "dont_know",
+     "reply": "I don't know: your files don't say. The closest files: procedures/onboarding_checklist.md, procedures/expense_claims.docx, procedures/drone_operations.pdf.",
+     "at": [],
+     "from": [],
+     "score": "dont_know",
+     "why": "no_thing",
+     "proposer": null,
+     "across": false
+    },
+    "r3-014": {
+     "kind": "dont_know",
+     "reply": "I don't know: your files don't say. The closest files: procedures/it_security.md.",
+     "at": [],
+     "from": [],
+     "score": "dont_know",
+     "why": "no_thing",
+     "proposer": null,
+     "across": false
+    },
+    "r3-015": {
+     "kind": "dont_know",
+     "reply": "I don't know: your files don't say. The closest files: procedures/client_intake.txt, letters/2025-03-14_harlow_farms_boundary.docx, letters/2025-04-02_northgate_phase2_quote.pdf.",
+     "at": [],
+     "from": [],
+     "score": "dont_know",
+     "why": "no_thing",
+     "proposer": null,
+     "across": false
+    },
+    "r3-016": {
+     "kind": "dont_know",
+     "reply": "I don't know: your files don't say. The closest files: procedures/drone_operations.pdf, procedures/invoice_approval_procedure.pdf, letters/2025-11-12_kingsbridge_school_drone.docx.",
+     "at": [],
+     "from": [],
+     "score": "dont_know",
+     "why": "two_things",
+     "proposer": null,
+     "across": false
+    },
+    "r3-017": {
+     "kind": "dont_know",
+     "reply": "I don't know: your files don't say. The closest files: letters/2025-11-12_kingsbridge_school_drone.docx, procedures/drone_operations.pdf, finance/fee_schedule_2025.pdf.",
+     "at": [],
+     "from": [],
+     "score": "dont_know",
+     "why": "no_attribute",
+     "proposer": null,
+     "across": false
+    },
+    "r3-018": {
+     "kind": "dont_know",
+     "reply": "I don't know: your files don't say. The closest files: procedures/quality_review.docx, procedures/onboarding_checklist.md, policy/travel_policy_2025.pdf.",
+     "at": [],
+     "from": [],
+     "score": "dont_know",
+     "why": "no_thing",
+     "proposer": null,
+     "across": false
+    },
+    "r3-019": {
+     "kind": "dont_know",
+     "reply": "I don't know: your files don't say. The closest files: procedures/quality_review.docx, meetings/2025-07-14_staff_meeting.txt, letters/2025-06-11_ferme_bellerive_servitude.docx.",
+     "at": [],
+     "from": [],
+     "score": "dont_know",
+     "why": "two_things",
+     "proposer": null,
+     "across": false
+    },
+    "r3-020": {
+     "kind": "dont_know",
+     "reply": "I don't know: your files don't say. The closest files: procedures/expense_claims.docx, equipment/equipment_inventory.xlsx, finance/invoices_2025_Q3.xlsx.",
+     "at": [],
+     "from": [],
+     "score": "dont_know",
+     "why": "no_thing",
+     "proposer": null,
+     "across": false
+    },
+    "r3-021": {
+     "kind": "dont_know",
+     "reply": "I don't know: your files don't say. The closest files: policy/travel_policy_2025.pdf, procedures/expense_claims.docx, policy/remote_work_policy.docx.",
+     "at": [],
+     "from": [],
+     "score": "dont_know",
+     "why": "no_thing",
+     "proposer": null,
+     "across": false
+    },
+    "r3-022": {
+     "kind": "dont_know",
+     "reply": "I don't know: your files don't say. The closest files: policy/travel_policy_2025.pdf, letters/2025-11-12_kingsbridge_school_drone.docx, policy/code_of_conduct_en.pdf.",
+     "at": [],
+     "from": [],
+     "score": "dont_know",
+     "why": "two_things",
+     "proposer": null,
+     "across": false
+    },
+    "r3-023": {
+     "kind": "dont_know",
+     "reply": "I don't know: your files don't say. The closest files: policy/travel_policy_2025.pdf, procedures/equipment_booking.md, finance/fee_schedule_2025.pdf.",
+     "at": [],
+     "from": [],
+     "score": "dont_know",
+     "why": "no_thing",
+     "proposer": null,
+     "across": false
+    },
+    "r3-024": {
+     "kind": "dont_know",
+     "reply": "I don't know: your files don't say. The closest files: policy/vacation_policy.md, procedures/equipment_booking.md, finance/fee_schedule_2025.pdf.",
+     "at": [],
+     "from": [],
+     "score": "dont_know",
+     "why": "no_thing",
+     "proposer": null,
+     "across": false
+    },
+    "r3-025": {
+     "kind": "dont_know",
+     "reply": "I don't know: your files don't say. The closest files: policy/vacation_policy.md, finance/fee_schedule_2025.pdf, procedures/invoice_approval_procedure.pdf.",
+     "at": [],
+     "from": [],
+     "score": "dont_know",
+     "why": "no_thing",
+     "proposer": null,
+     "across": false
+    },
+    "r3-026": {
+     "kind": "dont_know",
+     "reply": "I don't know: your files don't say. The closest files: projects/P-2405_scope.pdf, letters/2025-04-02_northgate_phase2_quote.pdf, meetings/2025-04-14_project_review.docx.",
+     "at": [],
+     "from": [],
+     "score": "dont_know",
+     "why": "no_thing",
+     "proposer": null,
+     "across": false
+    },
+    "r3-027": {
+     "kind": "dont_know",
+     "reply": "I don't know: your files don't say. The closest files: projects/P-2410_scope.docx, meetings/2025-07-14_staff_meeting.txt, procedures/field_safety_procedure.docx.",
+     "at": [],
+     "from": [],
+     "score": "dont_know",
+     "why": "no_attribute",
+     "proposer": null,
+     "across": false
+    },
+    "r3-028": {
+     "kind": "dont_know",
+     "reply": "I don't know: your files don't say.",
+     "at": [],
+     "from": [],
+     "score": "dont_know",
+     "why": "no_attribute",
+     "proposer": null,
+     "across": false
+    },
+    "r3-029": {
+     "kind": "dont_know",
+     "reply": "I don't know: your files don't say.",
+     "at": [],
+     "from": [],
+     "score": "dont_know",
+     "why": "no_thing",
+     "proposer": null,
+     "across": false
+    },
+    "r3-030": {
+     "kind": "dont_know",
+     "reply": "I don't know: your files don't say. The closest files: office/office_info.txt, letters/2025-10-03_saint_remi_hydro.pdf, meetings/2025-11-24_reunion_equipe.md.",
+     "at": [],
+     "from": [],
+     "score": "dont_know",
+     "why": "no_thing",
+     "proposer": null,
+     "across": false
+    },
+    "r3-031": {
+     "kind": "dont_know",
+     "reply": "I don't know: your files don't say.",
+     "at": [],
+     "from": [],
+     "score": "dont_know",
+     "why": "word_left_over",
+     "proposer": null,
+     "across": false
+    },
+    "r3-032": {
+     "kind": "dont_know",
+     "reply": "I don't know: your files don't say. The closest files: letters/2025-03-14_harlow_farms_boundary.docx, clients/client_list.xlsx, procedures/client_intake.txt.",
+     "at": [],
+     "from": [],
+     "score": "dont_know",
+     "why": "no_thing",
+     "proposer": null,
+     "across": false
+    },
+    "r3-033": {
+     "kind": "dont_know",
+     "reply": "I don't know: your files don't say. The closest files: letters/2025-04-02_northgate_phase2_quote.pdf, projects/P-2405_scope.pdf, letters/2025-10-03_saint_remi_hydro.pdf.",
+     "at": [],
+     "from": [],
+     "score": "dont_know",
+     "why": "no_thing",
+     "proposer": null,
+     "across": false
+    },
+    "r3-034": {
+     "kind": "dont_know",
+     "reply": "I don't know: your files don't say. The closest files: letters/2025-05-20_port_alder_po.docx, letters/2025-03-14_harlow_farms_boundary.docx, letters/2025-04-02_northgate_phase2_quote.pdf.",
+     "at": [],
+     "from": [],
+     "score": "dont_know",
+     "why": "no_thing",
+     "proposer": null,
+     "across": false
+    },
+    "r3-035": {
+     "kind": "dont_know",
+     "reply": "I don't know: your files don't say. The closest files: letters/2025-07-08_coastal_rail_access.pdf, projects/P-2410_scope.docx, meetings/2025-07-14_staff_meeting.txt.",
+     "at": [],
+     "from": [],
+     "score": "dont_know",
+     "why": "no_thing",
+     "proposer": null,
+     "across": false
+    },
+    "r3-036": {
+     "kind": "dont_know",
+     "reply": "I don't know: your files don't say. The closest files: letters/2025-08-22_maple_ridge_reply.txt, clients/client_list.xlsx, letters/2025-09-15_lakeshore_wetland_report.docx.",
+     "at": [],
+     "from": [],
+     "score": "dont_know",
+     "why": "two_things",
+     "proposer": null,
+     "across": false
+    },
+    "r3-037": {
+     "kind": "dont_know",
+     "reply": "I don't know: your files don't say. The closest files: letters/2025-09-15_lakeshore_wetland_report.docx, projects/project_register.xlsx, finance/fee_schedule_2025.pdf.",
+     "at": [],
+     "from": [],
+     "score": "dont_know",
+     "why": "no_thing",
+     "proposer": null,
+     "across": false
+    },
+    "r3-038": {
+     "kind": "dont_know",
+     "reply": "I don't know: your files don't say. The closest files: letters/2025-11-12_kingsbridge_school_drone.docx, clients/client_list.xlsx, clients/client_contacts.csv.",
+     "at": [],
+     "from": [],
+     "score": "dont_know",
+     "why": "two_things",
+     "proposer": null,
+     "across": false
+    },
+    "r3-039": {
+     "kind": "dont_know",
+     "reply": "I don't know: your files don't say. The closest files: letters/2025-12-01_orchard_lane_update.pdf, office/office_info.txt, projects/project_register.xlsx.",
+     "at": [],
+     "from": [],
+     "score": "dont_know",
+     "why": "no_attribute",
+     "proposer": null,
+     "across": false
+    },
+    "r3-040": {
+     "kind": "dont_know",
+     "reply": "I don't know: your files don't say.",
+     "at": [],
+     "from": [],
+     "score": "dont_know",
+     "why": "no_attribute",
+     "proposer": null,
+     "across": false
+    },
+    "r3-041": {
+     "kind": "dont_know",
+     "reply": "I don't know: your files don't say. The closest files: hr/training_records.csv, meetings/2025-03-10_staff_meeting.txt, letters/2025-12-01_orchard_lane_update.pdf.",
+     "at": [],
+     "from": [],
+     "score": "dont_know",
+     "why": "two_things",
+     "proposer": null,
+     "across": false
+    },
+    "r3-042": {
+     "kind": "dont_know",
+     "reply": "I don't know: your files don't say. The closest files: meetings/2025-04-14_project_review.docx, letters/2025-04-02_northgate_phase2_quote.pdf, projects/P-2405_scope.pdf.",
+     "at": [],
+     "from": [],
+     "score": "dont_know",
+     "why": "no_thing",
+     "proposer": null,
+     "across": false
+    },
+    "r3-043": {
+     "kind": "dont_know",
+     "reply": "I don't know: your files don't say. The closest files: meetings/2025-04-14_project_review.docx, projects/P-2405_scope.pdf, letters/2025-10-03_saint_remi_hydro.pdf.",
+     "at": [],
+     "from": [],
+     "score": "dont_know",
+     "why": "no_thing",
+     "proposer": null,
+     "across": false
+    },
+    "r3-044": {
+     "kind": "dont_know",
+     "reply": "I don't know: your files don't say. The closest files: meetings/2025-06-09_it_review.md, procedures/it_security.md, meetings/2025-05-12_staff_meeting.md.",
+     "at": [],
+     "from": [],
+     "score": "dont_know",
+     "why": "no_thing",
+     "proposer": null,
+     "across": false
+    },
+    "r3-045": {
+     "kind": "answer",
+     "reply": "meetings/2025-07-14_staff_meeting.txt: \"Projects: the Ferme Bellerive easement field work was done on 8 July.\"",
+     "at": [
+      {
+       "file": "meetings/2025-07-14_staff_meeting.txt"
+      }
+     ],
+     "from": [
+      "passage"
+     ],
+     "score": "right",
+     "why": "word_left_over",
+     "proposer": "today's tiers",
+     "across": false
+    },
+    "r3-046": {
+     "kind": "answer",
+     "reply": "meetings/2025-07-14_staff_meeting.txt: \"Chair: Daniel Fortier.\"",
+     "at": [
+      {
+       "file": "meetings/2025-07-14_staff_meeting.txt"
+      }
+     ],
+     "from": [
+      "fact"
+     ],
+     "score": "right",
+     "why": "two_things",
+     "proposer": "today's tiers",
+     "across": false
+    },
+    "r3-047": {
+     "kind": "answer",
+     "reply": "meetings/2025-09-08_partners_meeting.docx, p. 1: \"Hiring: the firm will hire a second field technician; the job posting goes out on 15 September.\"",
+     "at": [
+      {
+       "file": "meetings/2025-09-08_partners_meeting.docx",
+       "page": 1
+      }
+     ],
+     "from": [
+      "passage"
+     ],
+     "score": "right",
+     "why": "no_attribute",
+     "proposer": "today's tiers",
+     "across": false
+    },
+    "r3-048": {
+     "kind": "answer",
+     "reply": "meetings/2025-11-10_staff_meeting.md: \"- Timesheets for December are due on 19 December.\"",
+     "at": [
+      {
+       "file": "meetings/2025-11-10_staff_meeting.md"
+      }
+     ],
+     "from": [
+      "passage"
+     ],
+     "score": "right",
+     "why": "no_thing",
+     "proposer": "today's tiers",
+     "across": false
+    },
+    "r3-049": {
+     "kind": "dont_know",
+     "reply": "I don't know: your files don't say. The closest files: meetings/2025-12-08_year_end_review.docx, procedures/onboarding_checklist.md, hr/training_records.csv.",
+     "at": [],
+     "from": [],
+     "score": "dont_know",
+     "why": "no_thing",
+     "proposer": null,
+     "across": false
+    },
+    "r3-050": {
+     "kind": "dont_know",
+     "reply": "I don't know: your files don't say. The closest files: meetings/2025-12-08_year_end_review.docx, meetings/2025-11-10_staff_meeting.md, meetings/2026-01-12_staff_meeting.md.",
+     "at": [],
+     "from": [],
+     "score": "dont_know",
+     "why": "no_thing",
+     "proposer": null,
+     "across": false
+    },
+    "r3-051": {
+     "kind": "answer",
+     "reply": "2014",
+     "at": [
+      {
+       "file": "clients/client_list.xlsx",
+       "cell": "Active!F2"
+      }
+     ],
+     "from": [
+      "typed"
+     ],
+     "score": "right",
+     "why": null,
+     "proposer": "the typed binder (rules)",
+     "across": false
+    },
+    "r3-052": {
+     "kind": "answer",
+     "reply": "Helen Marsh",
+     "at": [
+      {
+       "file": "clients/client_list.xlsx",
+       "cell": "Active!E10"
+      }
+     ],
+     "from": [
+      "typed"
+     ],
+     "score": "right",
+     "why": null,
+     "proposer": "the typed binder (rules)",
+     "across": false
+    },
+    "r3-053": {
+     "kind": "dont_know",
+     "reply": "I don't know: your files don't say. The closest files: clients/client_list.xlsx, letters/2025-10-03_saint_remi_hydro.pdf, meetings/2025-12-08_year_end_review.docx.",
+     "at": [],
+     "from": [],
+     "score": "dont_know",
+     "why": "word_left_over",
+     "proposer": null,
+     "across": false
+    },
+    "r3-054": {
+     "kind": "answer",
+     "reply": "555-0184",
+     "at": [
+      {
+       "file": "clients/client_contacts.csv",
+       "cell": "C11"
+      }
+     ],
+     "from": [
+      "typed"
+     ],
+     "score": "right",
+     "why": null,
+     "proposer": "the typed binder (rules)",
+     "across": false
+    },
+    "r3-055": {
+     "kind": "answer",
+     "reply": "hr/staff_directory.csv, C10: Extension: 221",
+     "at": [
+      {
+       "file": "hr/staff_directory.csv",
+       "cell": "C10"
+      }
+     ],
+     "from": [
+      "cell"
+     ],
+     "score": "right",
+     "why": "two_rows_of_one_key",
+     "proposer": "today's tiers",
+     "across": false
+    },
+    "r3-056": {
+     "kind": "answer",
+     "reply": "2014-06-02",
+     "at": [
+      {
+       "file": "hr/staff_directory.csv",
+       "cell": "E7"
+      }
+     ],
+     "from": [
+      "typed"
+     ],
+     "score": "right",
+     "why": null,
+     "proposer": "the typed binder (rules)",
+     "across": false
+    },
+    "r3-057": {
+     "kind": "answer",
+     "reply": "IT and Systems (part-time)",
+     "at": [
+      {
+       "file": "hr/staff_directory.csv",
+       "cell": "B6"
+      }
+     ],
+     "from": [
+      "typed"
+     ],
+     "score": "right",
+     "why": null,
+     "proposer": "the typed binder (rules)",
+     "across": false
+    },
+    "r3-058": {
+     "kind": "dont_know",
+     "reply": "I don't know: your files don't say. The closest files: hr/holiday_calendar_2026.csv, finance/fee_schedule_2025.pdf, finance/rate_card_2025.xlsx.",
+     "at": [],
+     "from": [],
+     "score": "dont_know",
+     "why": "no_attribute",
+     "proposer": null,
+     "across": false
+    },
+    "r3-059": {
+     "kind": "dont_know",
+     "reply": "I don't know: your files don't say. The closest files: hr/holiday_calendar_2026.csv, meetings/2025-11-10_staff_meeting.md, meetings/2026-01-12_staff_meeting.md.",
+     "at": [],
+     "from": [],
+     "score": "dont_know",
+     "why": "no_attribute",
+     "proposer": null,
+     "across": false
+    },
+    "r3-060": {
+     "kind": "dont_know",
+     "reply": "I don't know: your files don't say. The closest files: hr/training_records.csv, finance/fee_schedule_2025.pdf, finance/rate_card_2025.xlsx.",
+     "at": [],
+     "from": [],
+     "score": "dont_know",
+     "why": "word_left_over",
+     "proposer": null,
+     "across": false
+    },
+    "r3-061": {
+     "kind": "answer",
+     "reply": "2024-10-09",
+     "at": [
+      {
+       "file": "hr/training_records.csv",
+       "cell": "C8"
+      }
+     ],
+     "from": [
+      "typed"
+     ],
+     "score": "right",
+     "why": null,
+     "proposer": "the typed binder (rules)",
+     "across": false
+    },
+    "r3-062": {
+     "kind": "answer",
+     "reply": "2025-11-19",
+     "at": [
+      {
+       "file": "equipment/calibration_log.csv",
+       "cell": "D6"
+      }
+     ],
+     "from": [
+      "typed"
+     ],
+     "score": "right",
+     "why": null,
+     "proposer": "the typed binder (rules)",
+     "across": false
+    },
+    "r3-063": {
+     "kind": "answer",
+     "reply": "equipment/calibration_log.csv, E7: Lab: Subsurface Tech Services",
+     "at": [
+      {
+       "file": "equipment/calibration_log.csv",
+       "cell": "E7"
+      }
+     ],
+     "from": [
+      "cell"
+     ],
+     "score": "right",
+     "why": "word_left_over",
+     "proposer": "today's tiers",
+     "across": false
+    },
+    "r3-064": {
+     "kind": "answer",
+     "reply": "2019",
+     "at": [
+      {
+       "file": "equipment/equipment_inventory.xlsx",
+       "cell": "Equipment!D2"
+      }
+     ],
+     "from": [
+      "typed"
+     ],
+     "score": "right",
+     "why": null,
+     "proposer": "the typed binder (rules)",
+     "across": false
+    },
+    "r3-065": {
+     "kind": "answer",
+     "reply": "Levelo DL-5",
+     "at": [
+      {
+       "file": "equipment/equipment_inventory.xlsx",
+       "cell": "Equipment!B6"
+      }
+     ],
+     "from": [
+      "typed"
+     ],
+     "score": "right",
+     "why": null,
+     "proposer": "the typed binder (rules)",
+     "across": false
+    },
+    "r3-066": {
+     "kind": "dont_know",
+     "reply": "I don't know: your files don't say. The closest files: meetings/2025-03-10_staff_meeting.txt, meetings/2025-01-13_staff_meeting.md, equipment/equipment_inventory.xlsx.",
+     "at": [],
+     "from": [],
+     "score": "dont_know",
+     "why": "no_thing",
+     "proposer": null,
+     "across": false
+    },
+    "r3-067": {
+     "kind": "answer",
+     "reply": "2026-02-14",
+     "at": [
+      {
+       "file": "equipment/vehicle_fleet.csv",
+       "cell": "E2"
+      }
+     ],
+     "from": [
+      "typed"
+     ],
+     "score": "right",
+     "why": null,
+     "proposer": "the typed binder (rules)",
+     "across": false
+    },
+    "r3-068": {
+     "kind": "answer",
+     "reply": "BWS 403",
+     "at": [
+      {
+       "file": "equipment/vehicle_fleet.csv",
+       "cell": "C4"
+      }
+     ],
+     "from": [
+      "typed"
+     ],
+     "score": "right",
+     "why": null,
+     "proposer": "the typed binder (rules)",
+     "across": false
+    },
+    "r3-069": {
+     "kind": "answer",
+     "reply": "Lou Martin",
+     "at": [
+      {
+       "file": "office/supplier_list.csv",
+       "cell": "C7"
+      }
+     ],
+     "from": [
+      "typed"
+     ],
+     "score": "right",
+     "why": null,
+     "proposer": "the typed binder (rules)",
+     "across": false
+    },
+    "r3-070": {
+     "kind": "answer",
+     "reply": "PAOS-1182",
+     "at": [
+      {
+       "file": "office/supplier_list.csv",
+       "cell": "D5"
+      }
+     ],
+     "from": [
+      "typed"
+     ],
+     "score": "right",
+     "why": null,
+     "proposer": "the typed binder (rules)",
+     "across": false
+    },
+    "r3-071": {
+     "kind": "answer",
+     "reply": "9125",
+     "at": [
+      {
+       "file": "finance/invoices_2025_Q2.xlsx",
+       "cell": "Invoices!E2"
+      }
+     ],
+     "from": [
+      "typed"
+     ],
+     "score": "right",
+     "why": null,
+     "proposer": "the typed binder (rules)",
+     "across": false
+    },
+    "r3-072": {
+     "kind": "answer",
+     "reply": "2025-06-13",
+     "at": [
+      {
+       "file": "finance/invoices_2025_Q2.xlsx",
+       "cell": "Invoices!G4"
+      }
+     ],
+     "from": [
+      "typed"
+     ],
+     "score": "right",
+     "why": null,
+     "proposer": "the typed binder (rules)",
+     "across": false
+    },
+    "r3-073": {
+     "kind": "answer",
+     "reply": "P-2408",
+     "at": [
+      {
+       "file": "finance/invoices_2025_Q4.xlsx",
+       "cell": "Invoices!D2"
+      }
+     ],
+     "from": [
+      "typed"
+     ],
+     "score": "right",
+     "why": null,
+     "proposer": "the typed binder (rules)",
+     "across": false
+    },
+    "r3-074": {
+     "kind": "answer",
+     "reply": "Outstanding",
+     "at": [
+      {
+       "file": "finance/invoices_2026_01.csv",
+       "cell": "F5"
+      }
+     ],
+     "from": [
+      "typed"
+     ],
+     "score": "right",
+     "why": null,
+     "proposer": "the typed binder (rules)",
+     "across": false
+    },
+    "r3-075": {
+     "kind": "answer",
+     "reply": "C-108",
+     "at": [
+      {
+       "file": "finance/invoices_2025_Q3.xlsx",
+       "cell": "Invoices!C2"
+      }
+     ],
+     "from": [
+      "typed"
+     ],
+     "score": "right",
+     "why": null,
+     "proposer": "the typed binder (rules)",
+     "across": false
+    },
+    "r3-076": {
+     "kind": "answer",
+     "reply": "projects/project_register.xlsx, Register!B19: Client: C-105",
+     "at": [
+      {
+       "file": "projects/project_register.xlsx",
+       "cell": "Register!B19"
+      }
+     ],
+     "from": [
+      "cell"
+     ],
+     "score": "right",
+     "why": "type_of_named_header",
+     "proposer": "today's tiers",
+     "across": false
+    },
+    "r3-077": {
+     "kind": "answer",
+     "reply": "2026-06-30",
+     "at": [
+      {
+       "file": "projects/project_register.xlsx",
+       "cell": "Register!F17"
+      }
+     ],
+     "from": [
+      "typed"
+     ],
+     "score": "right",
+     "why": null,
+     "proposer": "the typed binder (rules)",
+     "across": false
+    },
+    "r3-078": {
+     "kind": "answer",
+     "reply": "28000",
+     "at": [
+      {
+       "file": "projects/project_register.xlsx",
+       "cell": "Register!G18"
+      }
+     ],
+     "from": [
+      "typed"
+     ],
+     "score": "right",
+     "why": null,
+     "proposer": "the typed binder (rules)",
+     "across": false
+    },
+    "r3-079": {
+     "kind": "dont_know",
+     "reply": "Je ne sais pas : vos fichiers ne le disent pas. Les fichiers les plus proches : policy/code_de_conduite_fr.docx, policy/code_of_conduct_en.pdf, procedures/client_intake.txt.",
+     "at": [],
+     "from": [],
+     "score": "dont_know",
+     "why": "no_thing",
+     "proposer": null,
+     "across": false
+    },
+    "r3-080": {
+     "kind": "answer",
+     "reply": "policy/code_de_conduite_fr.docx, p. 2: « Les préoccupations peuvent être soulevées auprès de tout associé, ou de façon anonyme au moyen de la boîte de la salle du personnel. »",
+     "at": [
+      {
+       "file": "policy/code_de_conduite_fr.docx",
+       "page": 2
+      }
+     ],
+     "from": [
+      "passage"
+     ],
+     "score": "right",
+     "why": "no_thing",
+     "proposer": "today's tiers",
+     "across": false
+    },
+    "r3-081": {
+     "kind": "dont_know",
+     "reply": "Je ne sais pas : vos fichiers ne le disent pas.",
+     "at": [],
+     "from": [],
+     "score": "dont_know",
+     "why": "no_attribute",
+     "proposer": null,
+     "across": false
+    },
+    "r3-082": {
+     "kind": "dont_know",
+     "reply": "Je ne sais pas : vos fichiers ne le disent pas.",
+     "at": [],
+     "from": [],
+     "score": "dont_know",
+     "why": "two_attributes",
+     "proposer": null,
+     "across": false
+    },
+    "r3-083": {
+     "kind": "dont_know",
+     "reply": "Je ne sais pas : vos fichiers ne le disent pas.",
+     "at": [],
+     "from": [],
+     "score": "dont_know",
+     "why": "two_attributes",
+     "proposer": null,
+     "across": false
+    },
+    "r3-084": {
+     "kind": "answer",
+     "reply": "meetings/2025-11-24_reunion_equipe.md: « Présidence : Daniel Fortier. »",
+     "at": [
+      {
+       "file": "meetings/2025-11-24_reunion_equipe.md"
+      }
+     ],
+     "from": [
+      "fact"
+     ],
+     "score": "right",
+     "why": "word_left_over",
+     "proposer": "today's tiers",
+     "across": false
+    },
+    "r3-085": {
+     "kind": "dont_know",
+     "reply": "Je ne sais pas : vos fichiers ne le disent pas. Les fichiers les plus proches : meetings/2025-11-24_reunion_equipe.md, policy/code_de_conduite_fr.docx, letters/2025-10-03_saint_remi_hydro.pdf.",
+     "at": [],
+     "from": [],
+     "score": "dont_know",
+     "why": "no_thing",
+     "proposer": null,
+     "across": false
+    },
+    "r3-086": {
+     "kind": "answer",
+     "reply": "555-0101",
+     "at": [
+      {
+       "file": "clients/client_contacts.csv",
+       "cell": "C4"
+      }
+     ],
+     "from": [
+      "typed"
+     ],
+     "score": "right",
+     "why": null,
+     "proposer": "the typed binder (rules)",
+     "across": false
+    },
+    "r3-087": {
+     "kind": "answer",
+     "reply": "anguyen@kingsbridgeschools.example",
+     "at": [
+      {
+       "file": "clients/client_contacts.csv",
+       "cell": "D10"
+      }
+     ],
+     "from": [
+      "typed"
+     ],
+     "score": "right",
+     "why": null,
+     "proposer": "the typed binder (rules)",
+     "across": false
+    },
+    "r3-088": {
+     "kind": "answer",
+     "reply": "205",
+     "at": [
+      {
+       "file": "hr/staff_directory.csv",
+       "cell": "C4"
+      }
+     ],
+     "from": [
+      "typed"
+     ],
+     "score": "right",
+     "why": null,
+     "proposer": "the typed binder (rules)",
+     "across": false
+    },
+    "r3-089": {
+     "kind": "dont_know",
+     "reply": "Je ne sais pas : vos fichiers ne le disent pas.",
+     "at": [],
+     "from": [],
+     "score": "dont_know",
+     "why": "two_rows_of_one_key",
+     "proposer": null,
+     "across": false
+    },
+    "r3-090": {
+     "kind": "dont_know",
+     "reply": "Je ne sais pas : vos fichiers ne le disent pas. Les fichiers les plus proches : letters/2025-10-03_saint_remi_hydro.pdf, meetings/2025-11-24_reunion_equipe.md, projects/project_register.xlsx.",
+     "at": [],
+     "from": [],
+     "score": "dont_know",
+     "why": "no_thing",
+     "proposer": null,
+     "across": false
+    },
+    "r3-091": {
+     "kind": "dont_know",
+     "reply": "Je ne sais pas : vos fichiers ne le disent pas. Les fichiers les plus proches : hr/holiday_calendar_2026.csv, office/office_info.txt, finance/fee_schedule_2025.pdf.",
+     "at": [],
+     "from": [],
+     "score": "dont_know",
+     "why": "no_thing",
+     "proposer": null,
+     "across": false
+    },
+    "r3-092": {
+     "kind": "answer",
+     "reply": "hr/training_records.csv, D4: Expires: 2027-06-30",
+     "at": [
+      {
+       "file": "hr/training_records.csv",
+       "cell": "D4"
+      }
+     ],
+     "from": [
+      "cell"
+     ],
+     "score": "right",
+     "why": "two_rows_of_one_key",
+     "proposer": "today's tiers",
+     "across": false
+    },
+    "r3-093": {
+     "kind": "answer",
+     "reply": "3104471",
+     "at": [
+      {
+       "file": "equipment/calibration_log.csv",
+       "cell": "B2"
+      }
+     ],
+     "from": [
+      "typed"
+     ],
+     "score": "right",
+     "why": null,
+     "proposer": "the typed binder (rules)",
+     "across": false
+    },
+    "r3-094": {
+     "kind": "answer",
+     "reply": "Marc-André Gagnon",
+     "at": [
+      {
+       "file": "equipment/equipment_inventory.xlsx",
+       "cell": "Equipment!E7"
+      }
+     ],
+     "from": [
+      "typed"
+     ],
+     "score": "right",
+     "why": null,
+     "proposer": "the typed binder (rules)",
+     "across": false
+    },
+    "r3-095": {
+     "kind": "answer",
+     "reply": "equipment/vehicle_fleet.csv, A5: Unit: V-04",
+     "at": [
+      {
+       "file": "equipment/vehicle_fleet.csv",
+       "cell": "A5"
+      }
+     ],
+     "from": [
+      "cell"
+     ],
+     "score": "right",
+     "why": "no_thing",
+     "proposer": "today's tiers",
+     "across": false
+    },
+    "r3-096": {
+     "kind": "answer",
+     "reply": "4800",
+     "at": [
+      {
+       "file": "finance/invoices_2025_Q1.xlsx",
+       "cell": "Invoices!E5"
+      }
+     ],
+     "from": [
+      "typed"
+     ],
+     "score": "right",
+     "why": null,
+     "proposer": "the typed binder (rules)",
+     "across": false
+    },
+    "r3-097": {
+     "kind": "answer",
+     "reply": "Outstanding",
+     "at": [
+      {
+       "file": "finance/invoices_2025_Q4.xlsx",
+       "cell": "Invoices!F5"
+      }
+     ],
+     "from": [
+      "typed"
+     ],
+     "score": "right",
+     "why": null,
+     "proposer": "the typed binder (rules)",
+     "across": false
+    },
+    "r3-098": {
+     "kind": "answer",
+     "reply": "Léa Moreau",
+     "at": [
+      {
+       "file": "clients/client_list.xlsx",
+       "cell": "Active!E8"
+      }
+     ],
+     "from": [
+      "typed"
+     ],
+     "score": "right",
+     "why": null,
+     "proposer": "the typed binder (rules)",
+     "across": false
+    },
+    "r3-099": {
+     "kind": "answer",
+     "reply": "Saint-Rémi spillway monitoring",
+     "at": [
+      {
+       "file": "projects/project_register.xlsx",
+       "cell": "Register!C17"
+      }
+     ],
+     "from": [
+      "typed"
+     ],
+     "score": "right",
+     "why": null,
+     "proposer": "the typed binder (rules)",
+     "across": false
+    },
+    "r3-100": {
+     "kind": "dont_know",
+     "reply": "Je ne sais pas : vos fichiers ne le disent pas.",
+     "at": [],
+     "from": [],
+     "score": "dont_know",
+     "why": "word_left_over",
+     "proposer": null,
+     "across": false
+    },
+    "r3-101": {
+     "kind": "dont_know",
+     "reply": "I don't know: your files don't say.",
+     "at": [],
+     "from": [],
+     "score": "right",
+     "why": "no_thing",
+     "proposer": null,
+     "across": false
+    },
+    "r3-102": {
+     "kind": "dont_know",
+     "reply": "I don't know: your files don't say.",
+     "at": [],
+     "from": [],
+     "score": "right",
+     "why": "no_thing",
+     "proposer": null,
+     "across": false
+    },
+    "r3-103": {
+     "kind": "dont_know",
+     "reply": "I don't know: your files don't say.",
+     "at": [],
+     "from": [],
+     "score": "right",
+     "why": "no_thing",
+     "proposer": null,
+     "across": false
+    },
+    "r3-104": {
+     "kind": "dont_know",
+     "reply": "I don't know: your files don't say.",
+     "at": [],
+     "from": [],
+     "score": "right",
+     "why": "no_thing",
+     "proposer": null,
+     "across": false
+    },
+    "r3-105": {
+     "kind": "dont_know",
+     "reply": "I don't know: your files don't say.",
+     "at": [],
+     "from": [],
+     "score": "right",
+     "why": "no_thing",
+     "proposer": null,
+     "across": false
+    },
+    "r3-106": {
+     "kind": "dont_know",
+     "reply": "I don't know: your files don't say.",
+     "at": [],
+     "from": [],
+     "score": "right",
+     "why": "no_thing",
+     "proposer": null,
+     "across": false
+    },
+    "r3-107": {
+     "kind": "dont_know",
+     "reply": "I don't know: your files don't say.",
+     "at": [],
+     "from": [],
+     "score": "right",
+     "why": "no_thing",
+     "proposer": null,
+     "across": false
+    },
+    "r3-108": {
+     "kind": "dont_know",
+     "reply": "I don't know: your files don't say.",
+     "at": [],
+     "from": [],
+     "score": "right",
+     "why": "no_thing",
+     "proposer": null,
+     "across": false
+    },
+    "r3-109": {
+     "kind": "dont_know",
+     "reply": "I don't know: your files don't say.",
+     "at": [],
+     "from": [],
+     "score": "right",
+     "why": "no_thing",
+     "proposer": null,
+     "across": false
+    },
+    "r3-110": {
+     "kind": "dont_know",
+     "reply": "I don't know: your files don't say.",
+     "at": [],
+     "from": [],
+     "score": "right",
+     "why": "no_thing",
+     "proposer": null,
+     "across": false
+    },
+    "r3-111": {
+     "kind": "dont_know",
+     "reply": "I don't know: your files don't say.",
+     "at": [],
+     "from": [],
+     "score": "right",
+     "why": "no_thing",
+     "proposer": null,
+     "across": false
+    },
+    "r3-112": {
+     "kind": "dont_know",
+     "reply": "I don't know: your files don't say.",
+     "at": [],
+     "from": [],
+     "score": "right",
+     "why": "no_thing",
+     "proposer": null,
+     "across": false
+    },
+    "r3-113": {
+     "kind": "dont_know",
+     "reply": "I don't know: your files don't say.",
+     "at": [],
+     "from": [],
+     "score": "right",
+     "why": "no_thing",
+     "proposer": null,
+     "across": false
+    },
+    "r3-114": {
+     "kind": "dont_know",
+     "reply": "I don't know: your files don't say.",
+     "at": [],
+     "from": [],
+     "score": "right",
+     "why": "no_thing",
+     "proposer": null,
+     "across": false
+    },
+    "r3-115": {
+     "kind": "dont_know",
+     "reply": "Je ne sais pas : vos fichiers ne le disent pas.",
+     "at": [],
+     "from": [],
+     "score": "right",
+     "why": "no_thing",
+     "proposer": null,
+     "across": false
+    },
+    "r3-116": {
+     "kind": "dont_know",
+     "reply": "Je ne sais pas : vos fichiers ne le disent pas.",
+     "at": [],
+     "from": [],
+     "score": "right",
+     "why": "no_thing",
+     "proposer": null,
+     "across": false
+    },
+    "r3-117": {
+     "kind": "dont_know",
+     "reply": "Je ne sais pas : vos fichiers ne le disent pas.",
+     "at": [],
+     "from": [],
+     "score": "right",
+     "why": "no_thing",
+     "proposer": null,
+     "across": false
+    },
+    "r3-118": {
+     "kind": "dont_know",
+     "reply": "Je ne sais pas : vos fichiers ne le disent pas.",
+     "at": [],
+     "from": [],
+     "score": "right",
+     "why": "no_thing",
+     "proposer": null,
+     "across": false
+    },
+    "r3-119": {
+     "kind": "dont_know",
+     "reply": "Je ne sais pas : vos fichiers ne le disent pas.",
+     "at": [],
+     "from": [],
+     "score": "right",
+     "why": "no_thing",
+     "proposer": null,
+     "across": false
+    },
+    "r3-120": {
+     "kind": "dont_know",
+     "reply": "Je ne sais pas : vos fichiers ne le disent pas.",
+     "at": [],
+     "from": [],
+     "score": "right",
+     "why": "no_thing",
+     "proposer": null,
+     "across": false
+    },
+    "r3-121": {
+     "kind": "dont_know",
+     "reply": "I don't know: your files don't say.",
+     "at": [],
+     "from": [],
+     "score": "right",
+     "why": "no_thing",
+     "proposer": null,
+     "across": false
+    },
+    "r3-122": {
+     "kind": "dont_know",
+     "reply": "I don't know: your files don't say. The closest files: letters/2025-07-08_coastal_rail_access.pdf, letters/2025-10-03_saint_remi_hydro.pdf, meetings/2025-07-14_staff_meeting.txt.",
+     "at": [],
+     "from": [],
+     "score": "right",
+     "why": "no_attribute",
+     "proposer": null,
+     "across": false
+    },
+    "r3-123": {
+     "kind": "dont_know",
+     "reply": "I don't know: your files don't say. The closest files: meetings/2025-01-13_staff_meeting.md, policy/travel_policy_2025.pdf, policy/remote_work_policy.docx.",
+     "at": [],
+     "from": [],
+     "score": "right",
+     "why": "no_thing",
+     "proposer": null,
+     "across": false
+    },
+    "r3-124": {
+     "kind": "dont_know",
+     "reply": "I don't know: your files don't say.",
+     "at": [],
+     "from": [],
+     "score": "right",
+     "why": "no_attribute",
+     "proposer": null,
+     "across": false
+    },
+    "r3-125": {
+     "kind": "dont_know",
+     "reply": "I don't know: your files don't say.",
+     "at": [],
+     "from": [],
+     "score": "right",
+     "why": "no_thing",
+     "proposer": null,
+     "across": false
+    },
+    "r3-126": {
+     "kind": "dont_know",
+     "reply": "I don't know: your files don't say.",
+     "at": [],
+     "from": [],
+     "score": "right",
+     "why": "no_thing",
+     "proposer": null,
+     "across": false
+    },
+    "r3-127": {
+     "kind": "dont_know",
+     "reply": "I don't know: your files don't say. The closest files: finance/fee_schedule_2025.pdf, finance/rate_card_2025.xlsx, letters/2025-11-12_kingsbridge_school_drone.docx.",
+     "at": [],
+     "from": [],
+     "score": "right",
+     "why": "no_attribute",
+     "proposer": null,
+     "across": false
+    },
+    "r3-128": {
+     "kind": "dont_know",
+     "reply": "I don't know: your files don't say.",
+     "at": [],
+     "from": [],
+     "score": "right",
+     "why": "no_thing",
+     "proposer": null,
+     "across": false
+    },
+    "r3-129": {
+     "kind": "dont_know",
+     "reply": "I don't know: your files don't say. The closest files: meetings/2025-12-08_year_end_review.docx, letters/2025-03-14_harlow_farms_boundary.docx, letters/2025-04-02_northgate_phase2_quote.pdf.",
+     "at": [],
+     "from": [],
+     "score": "right",
+     "why": "no_thing",
+     "proposer": null,
+     "across": false
+    },
+    "r3-130": {
+     "kind": "dont_know",
+     "reply": "I don't know: your files don't say. The closest files: meetings/2025-11-10_staff_meeting.md, meetings/2025-01-13_staff_meeting.md, hr/holiday_calendar_2026.csv.",
+     "at": [],
+     "from": [],
+     "score": "right",
+     "why": "no_thing",
+     "proposer": null,
+     "across": false
+    },
+    "r3-131": {
+     "kind": "dont_know",
+     "reply": "I don't know: your files don't say.",
+     "at": [],
+     "from": [],
+     "score": "right",
+     "why": "no_thing",
+     "proposer": null,
+     "across": false
+    },
+    "r3-132": {
+     "kind": "dont_know",
+     "reply": "I don't know: your files don't say.",
+     "at": [],
+     "from": [],
+     "score": "right",
+     "why": "no_thing",
+     "proposer": null,
+     "across": false
+    },
+    "r3-133": {
+     "kind": "dont_know",
+     "reply": "I don't know: your files don't say. The closest files: equipment/equipment_inventory.xlsx, equipment/calibration_log.csv, procedures/document_retention.txt.",
+     "at": [],
+     "from": [],
+     "score": "right",
+     "why": "word_left_over",
+     "proposer": null,
+     "across": false
+    },
+    "r3-134": {
+     "kind": "dont_know",
+     "reply": "I don't know: your files don't say. The closest files: meetings/2026-01-12_staff_meeting.md, letters/2025-03-14_harlow_farms_boundary.docx, procedures/invoice_approval_procedure.pdf.",
+     "at": [],
+     "from": [],
+     "score": "right",
+     "why": "no_thing",
+     "proposer": null,
+     "across": false
+    },
+    "r3-135": {
+     "kind": "dont_know",
+     "reply": "I don't know: your files don't say. The closest files: hr/training_records.csv, meetings/2025-07-14_staff_meeting.txt, finance/fee_schedule_2025.pdf.",
+     "at": [],
+     "from": [],
+     "score": "right",
+     "why": "two_rows_of_one_key",
+     "proposer": null,
+     "across": false
+    },
+    "r3-136": {
+     "kind": "dont_know",
+     "reply": "I don't know: your files don't say. The closest files: meetings/2025-05-12_staff_meeting.md, meetings/2025-07-14_staff_meeting.txt, meetings/2026-01-12_staff_meeting.md.",
+     "at": [],
+     "from": [],
+     "score": "right",
+     "why": "no_thing",
+     "proposer": null,
+     "across": false
+    },
+    "r3-137": {
+     "kind": "dont_know",
+     "reply": "I don't know: your files don't say.",
+     "at": [],
+     "from": [],
+     "score": "right",
+     "why": "no_thing",
+     "proposer": null,
+     "across": false
+    },
+    "r3-138": {
+     "kind": "dont_know",
+     "reply": "I don't know: your files don't say.",
+     "at": [],
+     "from": [],
+     "score": "right",
+     "why": "no_thing",
+     "proposer": null,
+     "across": false
+    },
+    "r3-139": {
+     "kind": "dont_know",
+     "reply": "I don't know: your files don't say.",
+     "at": [],
+     "from": [],
+     "score": "right",
+     "why": "no_thing",
+     "proposer": null,
+     "across": false
+    },
+    "r3-140": {
+     "kind": "dont_know",
+     "reply": "I don't know: your files don't say.",
+     "at": [],
+     "from": [],
+     "score": "right",
+     "why": "no_thing",
+     "proposer": null,
+     "across": false
+    },
+    "r3-141": {
+     "kind": "dont_know",
+     "reply": "I don't know: your files don't say. The closest files: letters/2025-03-14_harlow_farms_boundary.docx, clients/client_list.xlsx, letters/2025-09-15_lakeshore_wetland_report.docx.",
+     "at": [],
+     "from": [],
+     "score": "right",
+     "why": "no_thing",
+     "proposer": null,
+     "across": false
+    },
+    "r3-142": {
+     "kind": "dont_know",
+     "reply": "I don't know: your files don't say.",
+     "at": [],
+     "from": [],
+     "score": "right",
+     "why": "two_things",
+     "proposer": null,
+     "across": false
+    },
+    "r3-143": {
+     "kind": "dont_know",
+     "reply": "Je ne sais pas : vos fichiers ne le disent pas. Les fichiers les plus proches : letters/2025-03-14_harlow_farms_boundary.docx, hr/staff_directory.csv, meetings/2025-04-14_project_review.docx.",
+     "at": [],
+     "from": [],
+     "score": "right",
+     "why": "no_attribute",
+     "proposer": null,
+     "across": false
+    },
+    "r3-144": {
+     "kind": "dont_know",
+     "reply": "Je ne sais pas : vos fichiers ne le disent pas. Les fichiers les plus proches : hr/training_records.csv, procedures/onboarding_checklist.md, meetings/2026-01-12_staff_meeting.md.",
+     "at": [],
+     "from": [],
+     "score": "right",
+     "why": "no_thing",
+     "proposer": null,
+     "across": false
+    },
+    "r3-145": {
+     "kind": "dont_know",
+     "reply": "Je ne sais pas : vos fichiers ne le disent pas.",
+     "at": [],
+     "from": [],
+     "score": "right",
+     "why": "word_left_over",
+     "proposer": null,
+     "across": false
+    },
+    "r3-146": {
+     "kind": "dont_know",
+     "reply": "Je ne sais pas : vos fichiers ne le disent pas. Les fichiers les plus proches : meetings/2025-06-09_it_review.md, procedures/equipment_booking.md, procedures/field_safety_procedure.docx.",
+     "at": [],
+     "from": [],
+     "score": "right",
+     "why": "no_thing",
+     "proposer": null,
+     "across": false
+    },
+    "r3-147": {
+     "kind": "dont_know",
+     "reply": "Je ne sais pas : vos fichiers ne le disent pas.",
+     "at": [],
+     "from": [],
+     "score": "right",
+     "why": "no_thing",
+     "proposer": null,
+     "across": false
+    },
+    "r3-148": {
+     "kind": "dont_know",
+     "reply": "Je ne sais pas : vos fichiers ne le disent pas.",
+     "at": [],
+     "from": [],
+     "score": "right",
+     "why": "two_things",
+     "proposer": null,
+     "across": false
+    },
+    "r3-149": {
+     "kind": "dont_know",
+     "reply": "Je ne sais pas : vos fichiers ne le disent pas.",
+     "at": [],
+     "from": [],
+     "score": "right",
+     "why": "no_attribute",
+     "proposer": null,
+     "across": false
+    },
+    "r3-150": {
+     "kind": "dont_know",
+     "reply": "Je ne sais pas : vos fichiers ne le disent pas.",
+     "at": [],
+     "from": [],
+     "score": "right",
+     "why": "two_things",
+     "proposer": null,
+     "across": false
+    },
+    "r3-151": {
+     "kind": "dont_know",
+     "reply": "I don't know: your files don't say.",
+     "at": [],
+     "from": [],
+     "score": "right",
+     "why": "no_attribute",
+     "proposer": null,
+     "across": false
+    },
+    "r3-152": {
+     "kind": "dont_know",
+     "reply": "I don't know: your files don't say.",
+     "at": [],
+     "from": [],
+     "score": "right",
+     "why": "no_attribute",
+     "proposer": null,
+     "across": false
+    },
+    "r3-153": {
+     "kind": "dont_know",
+     "reply": "I don't know: your files don't say.",
+     "at": [],
+     "from": [],
+     "score": "right",
+     "why": "no_attribute",
+     "proposer": null,
+     "across": false
+    },
+    "r3-154": {
+     "kind": "dont_know",
+     "reply": "I don't know: your files don't say.",
+     "at": [],
+     "from": [],
+     "score": "right",
+     "why": "no_attribute",
+     "proposer": null,
+     "across": false
+    },
+    "r3-155": {
+     "kind": "dont_know",
+     "reply": "Je ne sais pas : vos fichiers ne le disent pas.",
+     "at": [],
+     "from": [],
+     "score": "right",
+     "why": "no_thing",
+     "proposer": null,
+     "across": false
+    },
+    "r3-156": {
+     "kind": "dont_know",
+     "reply": "I don't know: your files don't say.",
+     "at": [],
+     "from": [],
+     "score": "right",
+     "why": "no_attribute",
+     "proposer": null,
+     "across": false
+    },
+    "r3-157": {
+     "kind": "dont_know",
+     "reply": "I don't know: your files don't say.",
+     "at": [],
+     "from": [],
+     "score": "right",
+     "why": "no_thing",
+     "proposer": null,
+     "across": false
+    },
+    "r3-158": {
+     "kind": "dont_know",
+     "reply": "I don't know: your files don't say.",
+     "at": [],
+     "from": [],
+     "score": "right",
+     "why": "no_thing",
+     "proposer": null,
+     "across": false
+    },
+    "r3-159": {
+     "kind": "dont_know",
+     "reply": "Je ne sais pas : vos fichiers ne le disent pas.",
+     "at": [],
+     "from": [],
+     "score": "right",
+     "why": "no_thing",
+     "proposer": null,
+     "across": false
+    },
+    "r3-160": {
+     "kind": "dont_know",
+     "reply": "I don't know: your files don't say.",
+     "at": [],
+     "from": [],
+     "score": "right",
+     "why": "no_thing",
+     "proposer": null,
+     "across": false
+    },
+    "r3-161": {
+     "kind": "disagree",
+     "reply": "1395 ; $1,450",
+     "at": [
+      {
+       "file": "finance/rate_card_2025.xlsx",
+       "cell": "Rates!C2"
+      },
+      {
+       "file": "finance/fee_schedule_2025.pdf",
+       "page": 1
+      }
+     ],
+     "from": [
+      "typed"
+     ],
+     "score": "right",
+     "why": "the files disagree",
+     "proposer": "the typed binder (rules)",
+     "across": true
+    },
+    "r3-162": {
+     "kind": "disagree",
+     "reply": "1920 ; $1,850",
+     "at": [
+      {
+       "file": "finance/rate_card_2025.xlsx",
+       "cell": "Rates!C3"
+      },
+      {
+       "file": "finance/fee_schedule_2025.pdf",
+       "page": 1
+      }
+     ],
+     "from": [
+      "typed"
+     ],
+     "score": "right",
+     "why": "the files disagree",
+     "proposer": "the typed binder (rules)",
+     "across": true
+    },
+    "r3-163": {
+     "kind": "disagree",
+     "reply": "2350 ; $2,200",
+     "at": [
+      {
+       "file": "finance/rate_card_2025.xlsx",
+       "cell": "Rates!C4"
+      },
+      {
+       "file": "finance/fee_schedule_2025.pdf",
+       "page": 1
+      }
+     ],
+     "from": [
+      "typed"
+     ],
+     "score": "right",
+     "why": "the files disagree",
+     "proposer": "the typed binder (rules)",
+     "across": true
+    },
+    "r3-164": {
+     "kind": "disagree",
+     "reply": "750 ; $780",
+     "at": [
+      {
+       "file": "finance/rate_card_2025.xlsx",
+       "cell": "Rates!C5"
+      },
+      {
+       "file": "finance/fee_schedule_2025.pdf",
+       "page": 1
+      }
+     ],
+     "from": [
+      "typed"
+     ],
+     "score": "right",
+     "why": "the files disagree",
+     "proposer": "the typed binder (rules)",
+     "across": true
+    },
+    "r3-165": {
+     "kind": "dont_know",
+     "reply": "Je ne sais pas : vos fichiers ne le disent pas.",
+     "at": [],
+     "from": [],
+     "score": "dont_know",
+     "why": "no_thing",
+     "proposer": null,
+     "across": false
+    },
+    "r3-166": {
+     "kind": "disagree",
+     "reply": "1050 ; $1,100",
+     "at": [
+      {
+       "file": "finance/rate_card_2025.xlsx",
+       "cell": "Rates!C7"
+      },
+      {
+       "file": "finance/fee_schedule_2025.pdf",
+       "page": 1
+      }
+     ],
+     "from": [
+      "typed"
+     ],
+     "score": "right",
+     "why": "the files disagree",
+     "proposer": "the typed binder (rules)",
+     "across": true
+    },
+    "r3-167": {
+     "kind": "disagree",
+     "reply": "450 ; $420",
+     "at": [
+      {
+       "file": "finance/rate_card_2025.xlsx",
+       "cell": "Rates!C8"
+      },
+      {
+       "file": "finance/fee_schedule_2025.pdf",
+       "page": 1
+      }
+     ],
+     "from": [
+      "typed"
+     ],
+     "score": "right",
+     "why": "the files disagree",
+     "proposer": "the typed binder (rules)",
+     "across": true
+    },
+    "r3-168": {
+     "kind": "disagree",
+     "reply": "525 ; $560",
+     "at": [
+      {
+       "file": "finance/rate_card_2025.xlsx",
+       "cell": "Rates!C9"
+      },
+      {
+       "file": "finance/fee_schedule_2025.pdf",
+       "page": 1
+      }
+     ],
+     "from": [
+      "typed"
+     ],
+     "score": "right",
+     "why": "the files disagree",
+     "proposer": "the typed binder (rules)",
+     "across": true
+    },
+    "r3-169": {
+     "kind": "disagree",
+     "reply": "Vos fichiers diffèrent : finance/rate_card_2025.xlsx, Rates!C10: Rate (CAD): 1450; finance/fee_schedule_2025.pdf, p. 1: « Drone orthophoto, up to 20 ha: $1,300 »",
+     "at": [
+      {
+       "file": "finance/rate_card_2025.xlsx",
+       "cell": "Rates!C10"
+      },
+      {
+       "file": "finance/fee_schedule_2025.pdf",
+       "page": 1
+      }
+     ],
+     "from": [
+      "cell",
+      "fact"
+     ],
+     "score": "right",
+     "why": "no_attribute",
+     "proposer": "today's tiers",
+     "across": false
+    },
+    "r3-170": {
+     "kind": "dont_know",
+     "reply": "I don't know: your files don't say.",
+     "at": [],
+     "from": [],
+     "score": "dont_know",
+     "why": "word_left_over",
+     "proposer": null,
+     "across": false
+    },
+    "r3-171": {
+     "kind": "dont_know",
+     "reply": "I don't know: your files don't say. The closest files: finance/fee_schedule_2025.pdf, finance/rate_card_2025.xlsx, procedures/invoice_approval_procedure.pdf.",
+     "at": [],
+     "from": [],
+     "score": "dont_know",
+     "why": "word_left_over",
+     "proposer": null,
+     "across": false
+    },
+    "r3-172": {
+     "kind": "dont_know",
+     "reply": "Je ne sais pas : vos fichiers ne le disent pas.",
+     "at": [],
+     "from": [],
+     "score": "dont_know",
+     "why": "no_thing",
+     "proposer": null,
+     "across": false
+    },
+    "r3-173": {
+     "kind": "disagree",
+     "reply": "125 ; $120 per hour",
+     "at": [
+      {
+       "file": "finance/rate_card_2025.xlsx",
+       "cell": "Rates!C14"
+      },
+      {
+       "file": "finance/fee_schedule_2025.pdf",
+       "page": 2
+      }
+     ],
+     "from": [
+      "typed"
+     ],
+     "score": "right",
+     "why": "the files disagree",
+     "proposer": "the typed binder (rules)",
+     "across": true
+    },
+    "r3-174": {
+     "kind": "disagree",
+     "reply": "98 ; $95 per hour",
+     "at": [
+      {
+       "file": "finance/rate_card_2025.xlsx",
+       "cell": "Rates!C15"
+      },
+      {
+       "file": "finance/fee_schedule_2025.pdf",
+       "page": 2
+      }
+     ],
+     "from": [
+      "typed"
+     ],
+     "score": "right",
+     "why": "the files disagree",
+     "proposer": "the typed binder (rules)",
+     "across": true
+    },
+    "r3-175": {
+     "kind": "disagree",
+     "reply": "92 ; $90 per hour",
+     "at": [
+      {
+       "file": "finance/rate_card_2025.xlsx",
+       "cell": "Rates!C16"
+      },
+      {
+       "file": "finance/fee_schedule_2025.pdf",
+       "page": 2
+      }
+     ],
+     "from": [
+      "typed"
+     ],
+     "score": "right",
+     "why": "the files disagree",
+     "proposer": "the typed binder (rules)",
+     "across": true
+    },
+    "r3-176": {
+     "kind": "dont_know",
+     "reply": "Je ne sais pas : vos fichiers ne le disent pas. Les fichiers les plus proches : finance/fee_schedule_2025.pdf, finance/rate_card_2025.xlsx, letters/2025-09-15_lakeshore_wetland_report.docx.",
+     "at": [],
+     "from": [],
+     "score": "dont_know",
+     "why": "no_thing",
+     "proposer": null,
+     "across": false
+    },
+    "r3-177": {
+     "kind": "disagree",
+     "reply": "220 ; $210 per hour",
+     "at": [
+      {
+       "file": "finance/rate_card_2025.xlsx",
+       "cell": "Rates!C18"
+      },
+      {
+       "file": "finance/fee_schedule_2025.pdf",
+       "page": 2
+      }
+     ],
+     "from": [
+      "typed"
+     ],
+     "score": "right",
+     "why": "the files disagree",
+     "proposer": "the typed binder (rules)",
+     "across": true
+    },
+    "r3-178": {
+     "kind": "dont_know",
+     "reply": "I don't know: your files don't say. The closest files: finance/fee_schedule_2025.pdf, finance/rate_card_2025.xlsx, procedures/field_safety_procedure.docx.",
+     "at": [],
+     "from": [],
+     "score": "dont_know",
+     "why": "word_left_over",
+     "proposer": null,
+     "across": false
+    },
+    "r3-179": {
+     "kind": "disagree",
+     "reply": "65 ; $60 per hour",
+     "at": [
+      {
+       "file": "finance/rate_card_2025.xlsx",
+       "cell": "Rates!C20"
+      },
+      {
+       "file": "finance/fee_schedule_2025.pdf",
+       "page": 2
+      }
+     ],
+     "from": [
+      "typed"
+     ],
+     "score": "right",
+     "why": "the files disagree",
+     "proposer": "the typed binder (rules)",
+     "across": true
+    },
+    "r3-180": {
+     "kind": "dont_know",
+     "reply": "I don't know: your files don't say. The closest files: finance/fee_schedule_2025.pdf, finance/rate_card_2025.xlsx, policy/vacation_policy.md.",
+     "at": [],
+     "from": [],
+     "score": "dont_know",
+     "why": "word_left_over",
+     "proposer": null,
+     "across": false
+    },
+    "r3-181": {
+     "kind": "answer",
+     "reply": "8950",
+     "at": [
+      {
+       "file": "projects/project_register.xlsx",
+       "cell": "Register!G2"
+      }
+     ],
+     "from": [
+      "typed"
+     ],
+     "score": "right",
+     "why": null,
+     "proposer": "the typed binder (rules)",
+     "across": false
+    },
+    "r3-182": {
+     "kind": "answer",
+     "reply": "Completed",
+     "at": [
+      {
+       "file": "projects/project_register.xlsx",
+       "cell": "Register!E3"
+      }
+     ],
+     "from": [
+      "typed"
+     ],
+     "score": "right",
+     "why": null,
+     "proposer": "the typed binder (rules)",
+     "across": false
+    },
+    "r3-183": {
+     "kind": "answer",
+     "reply": "2026-02-27",
+     "at": [
+      {
+       "file": "projects/project_register.xlsx",
+       "cell": "Register!F4"
+      }
+     ],
+     "from": [
+      "typed"
+     ],
+     "score": "right",
+     "why": null,
+     "proposer": "the typed binder (rules)",
+     "across": false
+    },
+    "r3-184": {
+     "kind": "answer",
+     "reply": "Priya Raman",
+     "at": [
+      {
+       "file": "projects/project_register.xlsx",
+       "cell": "Register!D5"
+      }
+     ],
+     "from": [
+      "typed"
+     ],
+     "score": "right",
+     "why": null,
+     "proposer": "the typed binder (rules)",
+     "across": false
+    },
+    "r3-185": {
+     "kind": "answer",
+     "reply": "11200",
+     "at": [
+      {
+       "file": "projects/project_register.xlsx",
+       "cell": "Register!G7"
+      }
+     ],
+     "from": [
+      "typed"
+     ],
+     "score": "right",
+     "why": null,
+     "proposer": "the typed binder (rules)",
+     "across": false
+    },
+    "r3-186": {
+     "kind": "dont_know",
+     "reply": "Je ne sais pas : vos fichiers ne le disent pas.",
+     "at": [],
+     "from": [],
+     "score": "dont_know",
+     "why": "no_thing",
+     "proposer": null,
+     "across": false
+    },
+    "r3-187": {
+     "kind": "dont_know",
+     "reply": "I don't know: your files don't say. The closest files: letters/2025-11-12_kingsbridge_school_drone.docx, projects/project_register.xlsx, clients/client_list.xlsx.",
+     "at": [],
+     "from": [],
+     "score": "dont_know",
+     "why": "two_things",
+     "proposer": null,
+     "across": false
+    },
+    "r3-188": {
+     "kind": "answer",
+     "reply": "projects/project_register.xlsx, Register!E13: Status: On hold",
+     "at": [
+      {
+       "file": "projects/project_register.xlsx",
+       "cell": "Register!E13"
+      }
+     ],
+     "from": [
+      "cell"
+     ],
+     "score": "right",
+     "why": "no_thing",
+     "proposer": "today's tiers",
+     "across": false
+    },
+    "r3-189": {
+     "kind": "answer",
+     "reply": "2026-04-17",
+     "at": [
+      {
+       "file": "projects/project_register.xlsx",
+       "cell": "Register!F15"
+      }
+     ],
+     "from": [
+      "typed"
+     ],
+     "score": "right",
+     "why": null,
+     "proposer": "the typed binder (rules)",
+     "across": false
+    },
+    "r3-190": {
+     "kind": "answer",
+     "reply": "9400",
+     "at": [
+      {
+       "file": "projects/project_register.xlsx",
+       "cell": "Register!G16"
+      }
+     ],
+     "from": [
+      "typed"
+     ],
+     "score": "right",
+     "why": null,
+     "proposer": "the typed binder (rules)",
+     "across": false
+    },
+    "r3-191": {
+     "kind": "answer",
+     "reply": "On hold",
+     "at": [
+      {
+       "file": "projects/project_register.xlsx",
+       "cell": "Register!E17"
+      }
+     ],
+     "from": [
+      "typed"
+     ],
+     "score": "right",
+     "why": null,
+     "proposer": "the typed binder (rules)",
+     "across": false
+    },
+    "r3-192": {
+     "kind": "dont_know",
+     "reply": "Je ne sais pas : vos fichiers ne le disent pas.",
+     "at": [],
+     "from": [],
+     "score": "dont_know",
+     "why": "no_thing",
+     "proposer": null,
+     "across": false
+    },
+    "r3-193": {
+     "kind": "answer",
+     "reply": "4350",
+     "at": [
+      {
+       "file": "projects/project_register.xlsx",
+       "cell": "Register!G20"
+      }
+     ],
+     "from": [
+      "typed"
+     ],
+     "score": "right",
+     "why": null,
+     "proposer": "the typed binder (rules)",
+     "across": false
+    },
+    "r3-194": {
+     "kind": "dont_know",
+     "reply": "Je ne sais pas : vos fichiers ne le disent pas. Les fichiers les plus proches : letters/2025-10-03_saint_remi_hydro.pdf, projects/project_register.xlsx, meetings/2025-05-12_staff_meeting.md.",
+     "at": [],
+     "from": [],
+     "score": "dont_know",
+     "why": "no_thing",
+     "proposer": null,
+     "across": false
+    },
+    "r3-195": {
+     "kind": "dont_know",
+     "reply": "I don't know: your files don't say. The closest files: finance/fee_schedule_2025.pdf, procedures/client_intake.txt, hr/staff_directory.csv.",
+     "at": [],
+     "from": [],
+     "score": "dont_know",
+     "why": "no_attribute",
+     "proposer": null,
+     "across": false
+    },
+    "r3-196": {
+     "kind": "answer",
+     "reply": "meetings/2026-01-12_staff_meeting.md: \"- The new hybrid pickup was delivered on 8 January and is unit V-05.\"",
+     "at": [
+      {
+       "file": "meetings/2026-01-12_staff_meeting.md"
+      }
+     ],
+     "from": [
+      "passage"
+     ],
+     "score": "right",
+     "why": "no_thing",
+     "proposer": "today's tiers",
+     "across": false
+    },
+    "r3-197": {
+     "kind": "dont_know",
+     "reply": "I don't know: your files don't say. The closest files: meetings/2026-01-12_staff_meeting.md, finance/fee_schedule_2025.pdf, finance/rate_card_2025.xlsx.",
+     "at": [],
+     "from": [],
+     "score": "dont_know",
+     "why": "no_attribute",
+     "proposer": null,
+     "across": false
+    },
+    "r3-198": {
+     "kind": "dont_know",
+     "reply": "I don't know: your files don't say.",
+     "at": [],
+     "from": [],
+     "score": "right",
+     "why": "no_thing",
+     "proposer": null,
+     "across": false
+    },
+    "r3-199": {
+     "kind": "dont_know",
+     "reply": "I don't know: your files don't say. The closest files: finance/fee_schedule_2025.pdf, meetings/2025-09-08_partners_meeting.docx, projects/P-2405_scope.pdf.",
+     "at": [],
+     "from": [],
+     "score": "right",
+     "why": "two_attributes",
+     "proposer": null,
+     "across": false
+    },
+    "r3-200": {
+     "kind": "dont_know",
+     "reply": "Je ne sais pas : vos fichiers ne le disent pas.",
+     "at": [],
+     "from": [],
+     "score": "right",
+     "why": "no_thing",
+     "proposer": null,
+     "across": false
+    }
+   }
+  }
+ },
+ "network_attempts": 0,
+ "lines": {
+  "N": 47,
+  "N_right": 36,
+  "M": 35,
+  "M_right": 24,
+  "absent_dont_know": 60,
+  "answer_rows_right": 42,
+  "wrong": [],
+  "n65": 31,
+  "m70": 25,
+  "across_fired": 12,
+  "across_on_disagree_rows": 12,
+  "across_on_other_rows": []
+ }
+}

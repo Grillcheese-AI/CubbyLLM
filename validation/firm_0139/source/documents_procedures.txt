@@ -1,0 +1,260 @@
+=== procedures/field_safety_procedure.docx ===
+Brightwater Survey & Design Ltd.
+Field Safety Procedure (FS-01), revision 4, approved by Helen Marsh on 6 January 2025.
+
+1. Purpose
+This procedure sets the minimum safety steps for all field work done by Brightwater staff and subcontractors.
+
+2. Personal protective equipment
+Every person on a field site wears a high-visibility vest (class 2 or better) and safety boots, and a hard hat wherever there is overhead work. Hearing protection is required within 30 metres of operating heavy equipment. Safety glasses are worn when clearing brush or driving stakes.
+
+3. Check-in
+Field crews check in with the office by phone or text message every two hours. If a crew misses two check-ins in a row, the office manager calls the crew lead, then the site contact, and then emergency services.
+---page---
+4. Lone work
+Lone work is limited to four hours in a day. It is never permitted near water deeper than one metre, on rail corridors, or after sunset. A lone worker carries the satellite messenger, unit SM-2.
+
+5. Weather
+Work stops when lightning is seen or thunder is heard, and resumes 30 minutes after the last thunder. When the temperature with wind chill is below minus 25 degrees Celsius, field work is postponed.
+
+6. Vehicles
+Company vehicles carry a first-aid kit, a fire extinguisher and a spill kit. The vehicle log is filled in at the end of every trip.
+
+7. Incidents
+Every incident or near miss is reported to the office manager on form FS-07 within 24 hours.
+
+=== procedures/invoice_approval_procedure.pdf ===
+Invoice Approval and Collection Procedure (FN-03)
+Owner: Fatima Haddad, Accounts. Last reviewed on 12 February 2025.
+
+Invoices are prepared by the project lead and checked by Accounts before they are sent. Any invoice over $5,000 requires the approval of a partner before it is sent.
+
+Invoices to the Municipality of Port Alder must quote the purchase order number on the first line.
+
+Our payment terms are net 30 days from the invoice date.
+---page---
+Collection
+
+A first reminder is emailed 7 days after the due date. A second reminder, by letter, follows 21 days after the due date.
+
+Accounts may charge interest on overdue balances at 1.5 per cent per month.
+
+Accounts more than 90 days overdue are referred to the managing partner, who decides whether to stop work on the client's projects.
+
+Write-offs of more than $500 need the approval of both partners.
+---page---
+Credit notes
+
+A credit note is issued only against an existing invoice number, and is approved by the project lead and by Accounts. Credit notes are numbered CN-YY-NNN.
+
+=== procedures/equipment_booking.md ===
+# Equipment booking
+
+Field equipment (the total stations, the GNSS receivers, the drone and the ground-penetrating radar) is booked on the shared booking sheet in the Equipment folder.
+
+- Book at least 48 hours ahead. A booking for more than five consecutive days needs the approval of Daniel Fortier.
+- Collect equipment from the store room after 7:30 am, and return it by 5 pm on the last booked day.
+- Batteries are charged overnight on the rack by the back door. Take two spare batteries for each GNSS receiver.
+- Report any damage on the same day to Marc-André Gagnon, who keeps the equipment inventory.
+- The ground-penetrating radar may only be used by staff who have completed the GPR course.
+
+=== procedures/document_retention.txt ===
+DOCUMENT RETENTION
+
+Project files (field notes, calculations, plans and correspondence) are kept for 7 years after the project closes. Survey plans registered with the land registry are kept permanently. Financial records are kept for 6 years after the end of the fiscal year. Our fiscal year ends on 31 March.
+
+Paper records due for destruction are collected by SecureShred Services every second Thursday. Never put client documents in the ordinary recycling.
+
+Digital project folders are archived to the NAS when a project closes. Kenji Watanabe runs the archive job on the first Monday of each month.
+
+=== procedures/onboarding_checklist.md ===
+# New staff onboarding checklist
+
+## Day one
+- Claire Beaulieu issues the building key fob and the parking permit.
+- Kenji Watanabe sets up the laptop, the email account and the two-factor authentication app.
+- Read the Field Safety Procedure (FS-01) and sign the acknowledgement form.
+
+## First week
+- Shadow a senior surveyor on at least two field days.
+- Complete the online WHMIS course.
+
+## First month
+- Meet your mentor every Friday afternoon.
+- Probation lasts three months; the probation review is held by your team lead.
+
+=== procedures/it_security.md ===
+# IT and password rules
+
+- Passwords are at least 14 characters long and are changed every 180 days.
+- Two-factor authentication is required for email and for the project server.
+- The guest Wi-Fi is separate from the office network. Client laptops never connect to the office network.
+- A lost or stolen device is reported to Kenji Watanabe within one hour.
+- Backups of the project server run every night at 11 pm and are kept for 90 days.
+- USB drives must be encrypted; ask Kenji for one.
+
+=== procedures/client_intake.txt ===
+CLIENT INTAKE
+
+Every new client receives a client number (C-1NN) from Claire Beaulieu before any work starts.
+
+A partner runs a conflict check for any client involved in a boundary dispute.
+
+New clients pay a retainer of 25 per cent of the estimated fee on projects over $10,000.
+
+The engagement letter is signed before any field work begins.
+
+=== procedures/drone_operations.pdf ===
+Drone Operations Procedure (FS-04)
+
+Only staff holding an advanced RPAS pilot certificate fly the company drone. Our current pilots are Marc-André Gagnon and Ingrid Solberg.
+
+The drone is never flown higher than 120 metres above ground level, never within 5.6 kilometres of the Port Alder airport without approval, and never over people who are not involved in the operation.
+---page---
+The client is notified at least 24 hours before a flight.
+
+A flight log entry is made after every flight, with the battery number and the flight time. Batteries are retired after 200 charge cycles.
+
+Flights are cancelled when sustained winds exceed 38 km/h.
+
+=== procedures/quality_review.docx ===
+Quality Review Procedure (QA-02)
+
+Every plan, report and legal description leaves the office only after an independent check by a second surveyor who did not do the field work. The checker uses checklist QR-7 and signs the review sheet.
+
+The angular closure on a boundary traverse must be better than 1:10,000. Where a check finds an error, the plan goes back to its author with the review sheet, and the project lead is told.
+
+Owen Pritchard is the quality lead. He audits five closed projects each quarter.
+
+=== procedures/expense_claims.docx ===
+Expense Claims (FN-05)
+
+Claims are submitted on the expense form within 30 days of the expense, with a receipt for every item over $20.
+
+Claims are approved by the employee's team lead and paid with the next payroll.
+
+Meal allowances on field days are set by the Travel Policy. Alcohol is never reimbursed. The use of a personal vehicle is claimed at the mileage rate set in the Travel Policy.
+
+=== policy/travel_policy_2025.pdf ===
+Travel Policy 2025
+
+Mileage for the use of a personal vehicle on company business is paid at $0.68 per kilometre. Staff use a company vehicle wherever one is available.
+
+Meals on field days more than 50 km from the office are covered up to: breakfast $15, lunch $20, dinner $35.
+---page---
+Hotels are booked by Claire Beaulieu. The nightly limit is $180 before tax, except in Kingsbridge, where it is $210.
+
+Staff travelling overnight receive an incidental allowance of $10 per night.
+
+Air travel requires the approval of the managing partner.
+
+=== policy/vacation_policy.md ===
+# Vacation and leave
+
+- Full-time staff earn 15 days of paid vacation a year, rising to 20 days after five years of service.
+- Vacation requests go to Claire Beaulieu at least two weeks in advance. A request for more than ten consecutive working days needs a partner's approval.
+- Up to five unused days may be carried over to the next year; carried-over days must be used by 30 June.
+- The office closes between Christmas and New Year's Day, and those days are not taken from vacation.
+
+=== policy/remote_work_policy.docx ===
+Remote Work Policy
+
+Office-based staff may work from home up to two days a week, as agreed with their team lead.
+
+Core hours are 10 am to 3 pm.
+
+Staff working from home use the VPN for all access to the project server.
+
+Home office equipment is lent by the firm. A one-time allowance of $300 is available towards a chair or a desk.
+
+=== policy/code_of_conduct_en.pdf ===
+Code of Conduct
+
+Brightwater staff act with integrity, protect client confidentiality and treat everyone with respect.
+
+Gifts: staff may accept gifts from clients or suppliers worth up to $75. Anything worth more is declined or declared to the managing partner.
+
+Conflicts of interest are declared in writing to a partner as soon as they arise.
+---page---
+Confidentiality: client information is not discussed outside the firm and is never posted on social media.
+
+A breach of this code may lead to discipline, up to and including dismissal.
+
+Concerns can be raised with any partner, or anonymously through the box in the staff room.
+
+=== policy/code_de_conduite_fr.docx ===
+Code de conduite
+
+Le personnel de Brightwater agit avec intégrité, protège la confidentialité des clients et traite chacun avec respect.
+
+Cadeaux : le personnel peut accepter des cadeaux de clients ou de fournisseurs d'une valeur maximale de 75 $. Au-delà, le cadeau est refusé ou déclaré à l'associée directrice.
+
+Les conflits d'intérêts sont déclarés par écrit à un associé dès qu'ils surviennent.
+---page---
+Confidentialité : les renseignements sur les clients ne sont pas discutés hors de l'entreprise et ne sont jamais publiés sur les réseaux sociaux.
+
+Un manquement au présent code peut entraîner des mesures disciplinaires pouvant aller jusqu'au congédiement.
+
+Les préoccupations peuvent être soulevées auprès de tout associé, ou de façon anonyme au moyen de la boîte de la salle du personnel.
+
+=== finance/fee_schedule_2025.pdf ===
+Brightwater Survey & Design - Fee Schedule 2025
+
+Fixed fees, before tax:
+Boundary survey, urban lot: $1,450
+Boundary survey, rural lot (up to 10 ha): $1,850
+Topographic survey, up to 1 ha: $2,200
+Building location certificate: $780
+Stakeout of a house foundation: $640
+Subdivision plan, per lot: $1,100
+Condominium plan, per unit: $420
+Easement description: $560
+Drone orthophoto, up to 20 ha: $1,300
+Elevation certificate (flood): $690
+---page---
+Hourly and daily rates, before tax:
+Partner: $195 per hour
+Senior surveyor: $150 per hour
+Surveyor: $120 per hour
+Field technician: $95 per hour
+CAD designer: $90 per hour
+Planning consultant: $140 per hour
+Two-person field crew: $210 per hour
+Expert witness (court): $1,800 per day
+Travel time: $60 per hour
+Rush surcharge (under 5 working days): 25 per cent
+
+=== projects/P-2405_scope.pdf ===
+Scope of Work - Project P-2405, Northgate Phase 2 subdivision
+Client: Northgate Developments (C-102). Project lead: Owen Pritchard.
+
+The work covers the survey and plan of subdivision for 32 residential lots and one park parcel on the former Kessler farm, north of Ridge Road.
+
+Deliverables: a topographic survey of the 14 ha site, the draft plan of subdivision, the final plan for registration, and the stakeout of all lot corners.
+---page---
+Exclusions: geotechnical work, environmental assessment, and any survey of the Ridge Road right-of-way beyond the site frontage.
+
+Assumptions: the client provides the engineering servicing drawings before the final plan is prepared. Field work is scheduled between May and October, weather permitting.
+
+=== projects/P-2410_scope.docx ===
+Scope of Work - Project P-2410, rail corridor right-of-way plan
+Client: Coastal Rail Authority (C-105). Project lead: Daniel Fortier.
+
+The work covers a right-of-way plan for 11.5 km of the coastal line between Mile 42 and Mile 49.
+
+Every field day on the corridor needs a track access permit and a flagger supplied by the client. Crews work only in the windows the client grants, usually from 9 am to 3 pm.
+
+Deliverables: the right-of-way plan in 6 sheets, a report on encroachments, and the digital files in the client's CAD standard.
+
+=== office/office_info.txt ===
+OFFICE INFORMATION
+
+Brightwater Survey & Design Ltd., 14 Quay Street, Port Alder.
+
+The office is open from 8 am to 5 pm, Monday to Friday. The front door is locked at 5:30 pm; staff working late use their key fob at the side door.
+
+Staff parking is in the lot behind the building; visitors park in the two spaces marked by the front entrance.
+
+The large-format plotter is in the plan room on the second floor. The first-aid kit and the defibrillator are next to the kitchen.
+
+The office alarm code is held by Claire Beaulieu and the two partners.

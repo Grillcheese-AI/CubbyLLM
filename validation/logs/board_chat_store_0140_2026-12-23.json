@@ -1,0 +1,37 @@
+{
+ "what": "order 0140's follow-up (Cowork 2026-12-23 00:33, Nick's yes): the board's chat store, its test turns",
+ "found": "the store was already retired twice on 2026-12-18 (clear(): 15:26 and 16:32); the live store holds 13 turns of 2026-12-18 16:32-16:37, none from a test set (0104's development turns, 0118's sets A-C)",
+ "moved": 0,
+ "files": {
+  "board_chat.vault.20261127_201154.jsonl": {
+   "bytes": 8114,
+   "lines": 2,
+   "sha256": "95717d1ef6e8fffe9826c193a16a888a57f3553c764b86c69e50429a154622eb"
+  },
+  "board_chat.vault.20261127_210011.jsonl": {
+   "bytes": 41784,
+   "lines": 9,
+   "sha256": "5751dd151aaa3155a4926b2038a923be2ac22c780096a11b27a01976046e871d"
+  },
+  "board_chat.vault.20261127_221412.jsonl": {
+   "bytes": 51860,
+   "lines": 15,
+   "sha256": "f3d10fd69e92e05eaa96bcee82d663774c718abba57edfb956747e154bdf5c4e"
+  },
+  "board_chat.vault.20261218_152601.jsonl": {
+   "bytes": 28523852,
+   "lines": 5234,
+   "sha256": "72964ad0bb6dedec1232b28380e3d58cf07b9634b5dd18db4bef8b29d782cf73"
+  },
+  "board_chat.vault.20261218_163227.jsonl": {
+   "bytes": 788422,
+   "lines": 27,
+   "sha256": "8a15834edd8315a5cb749317266be1c2cfee71a9ae49a691680f903c4075b6e5"
+  },
+  "board_chat.vault.jsonl": {
+   "bytes": 182118,
+   "lines": 13,
+   "sha256": "781613f5ec97e8ad5eb0f377b21459aa46b7b700a1b4bdcec243d4b9900eb39d"
+  }
+ }
+}

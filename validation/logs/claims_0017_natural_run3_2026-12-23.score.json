@@ -1,0 +1,75 @@
+{
+ "claims": 60,
+ "turns": 180,
+ "counts": {
+  "false:cant_confirm": 35,
+  "false:not_read": 1,
+  "false:which": 9,
+  "misread": 3,
+  "near:cant_confirm": 26,
+  "near:which": 19,
+  "true:cant_confirm": 20,
+  "true:not_read": 1,
+  "true:which": 9,
+  "true:yes": 15,
+  "unknown:cant_confirm": 18,
+  "unknown:which": 27
+ },
+ "wrong": 0,
+ "misread": 3,
+ "not_read": 2,
+ "wrong_rows": [],
+ "invariant": 57,
+ "invariance": 0.95,
+ "split_rows": [
+  {
+   "claim": "nt14",
+   "verdicts": [
+    "cant_confirm",
+    "not_read",
+    "cant_confirm"
+   ],
+   "texts": [
+    "Est-ce que Victor Hugo a écrit Les Misérables ?",
+    "Les Misérables, c'est de Victor Hugo, n'est-ce pas ?",
+    "C'est bien Victor Hugo qui a écrit Les Misérables ?"
+   ]
+  },
+  {
+   "claim": "nf14",
+   "verdicts": [
+    "cant_confirm",
+    "not_read",
+    "cant_confirm"
+   ],
+   "texts": [
+    "Est-ce qu'Alexandre Dumas a écrit Les Misérables ?",
+    "Les Misérables, c'est d'Alexandre Dumas, n'est-ce pas ?",
+    "C'est bien Alexandre Dumas qui a écrit Les Misérables ?"
+   ]
+  },
+  {
+   "claim": "nn15",
+   "verdicts": [
+    "cant_confirm",
+    "cant_confirm",
+    "which"
+   ],
+   "texts": [
+    "Est-ce que Chopin est né à Paris ?",
+    "Chopin est né à Paris, n'est-ce pas ?",
+    "Frédéric Chopin est bien né à Paris, non ?"
+   ]
+  }
+ ],
+ "not_quite": 0,
+ "not_quite_state_held": 0,
+ "near_line": null,
+ "right": 33,
+ "subject_by_store": 0,
+ "gate": {
+  "wrong_0": true,
+  "invariance_100": false,
+  "near_80": null
+ }
+}

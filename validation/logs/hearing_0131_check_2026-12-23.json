@@ -1,0 +1,36 @@
+{
+ "order": "0131",
+ "what": "the check half, read once at the frozen settings",
+ "frozen": {
+  "a1_offset": -0.10411,
+  "surround": 1.0,
+  "onoff": false,
+  "u": 0.3,
+  "recover_ms": 125.0,
+  "tonic": 0,
+  "stg_offset": -0.002646,
+  "sus_offset": 0.024142
+ },
+ "speakers": 73,
+ "runs": {
+  "clean": {
+   "stg_rate_hz": 20.0,
+   "utterances": 146,
+   "a1p": 0.7239,
+   "fb": 0.7737,
+   "stg": 0.6806
+  },
+  "10": {
+   "stg_rate_hz": 22.1,
+   "utterances": 146,
+   "a1p": 0.6121,
+   "fb": 0.6982,
+   "stg": 0.5629
+  }
+ },
+ "gate": {
+  "clean_stg_over_fb": false,
+  "ten_db_stg_not_below_fb": false,
+  "met": false
+ }
+}

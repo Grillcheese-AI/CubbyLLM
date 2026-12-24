@@ -101,6 +101,16 @@ checks a stated premise; the other two cases were refused only because nothing w
   - The cold tier: the check reads every tier a world's `lookup` reads. The boot here held the facts and wiki worlds
     (no `CB_WD_STORE=1`); with the Wikidata store mounted, its lookup is read too, which was not measured.
 - **Found on the way:**
+  00. **Fixed on order 0017's way (2026-12-23, Code A): a premise on a relation of several words never asked its name
+      back.** The reader cut "the place of birth of S" at the first " of ", so the namesake check asked about "birth
+      of S". `screen` now takes the subject after the longest relation a world states (its own `_split`) before
+      the check. A test pins it (`test_a_relation_of_several_words_asks_its_name_back_on_its_subject`; it fails on
+      the old code).
+  0. **Found by order 0017's bench (2026-12-23, Code A): on the served brain the screen mostly reads "unchecked".**
+     `premise.screen` looks up through a world's `lookup()`. The served brain's Wikidata5M world has none, so a
+     premise about a pair it holds ("Seoul is the capital of South Korea") reads `premise_unchecked`. Only the small
+     facts world answers. 0017's store bench: 597 of 600 claims "not held" (`b4b5723`). Not changed here (Cowork):
+     once 0017's loop-based reading is shown to work, the same is proposed for 0135 in its own note.
   1. **An agreeing premise leaves the question to today's turn, and today's turn mostly refuses it:** 19 of the 20
      agreeing turns said "I don't know"; one spoke, right ("Taxxon"). The planner does not parse a question with a
      premise in front, and the flat fallback seldom grounds. Handing the turn only the question after the comma,

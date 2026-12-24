@@ -1,0 +1,24 @@
+{
+ "order": "0131",
+ "what": "manner at each stage before A1 (section 16), the reflex off",
+ "runs": {
+  "clean": {
+   "phones": 6904,
+   "speakers": 74,
+   "ihc": 0.7787,
+   "rate": 0.783,
+   "nerve": 0.7457,
+   "bushy": 0.5317,
+   "chopper": 0.6821
+  },
+  "10": {
+   "phones": 6904,
+   "speakers": 74,
+   "ihc": 0.6882,
+   "rate": 0.6826,
+   "nerve": 0.6321,
+   "bushy": 0.4641,
+   "chopper": 0.5298
+  }
+ }
+}

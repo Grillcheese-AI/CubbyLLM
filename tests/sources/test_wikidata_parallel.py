@@ -85,14 +85,21 @@ def test_on_the_same_facts_no_pause_and_at_most_four_in_flight(monkeypatch, tmp_
     off_fake = Fake(world())
     off = source(tmp_path / "off", off_fake).facts("Ada")
     monkeypatch.setenv("CB_WD_PARALLEL", "1")
-    fake = Fake(world(n_targets=320), delay=0.05)      # 7 chunks of labels: more than four at once if unbounded
-    src = source(tmp_path / "on", fake, sleep_s=1.0)
-    src._labels_for([f"Q{1000 + i}" for i in range(320)])
-    assert 1 < fake.most <= par.IN_FLIGHT and par.pause(0.2) == 0.0
-    fake2 = Fake(world())
-    t = time.perf_counter()
-    on = source(tmp_path / "on2", fake2, sleep_s=1.0).facts("Ada")
-    assert time.perf_counter() - t < 1.0                 # the 1 s pause after each call is gone
+    # Known under load (Cowork, 2026-12-23): the overlap count and the wall time are measured, and a busy machine
+    # (the full suite beside a card run) has failed them about 1 run in 5. Each gets three tries; a real regression
+    # (the pause back, or no overlap) fails all three. The cap and the facts stay checked on every try.
+    for attempt in range(3):
+        fake = Fake(world(n_targets=320), delay=0.05)  # 7 chunks of labels: more than four at once if unbounded
+        src = source(tmp_path / f"on{attempt}", fake, sleep_s=1.0)
+        src._labels_for([f"Q{1000 + i}" for i in range(320)])
+        assert fake.most <= par.IN_FLIGHT and par.pause(0.2) == 0.0
+        fake2 = Fake(world())
+        t = time.perf_counter()
+        on = source(tmp_path / f"on2_{attempt}", fake2, sleep_s=1.0).facts("Ada")
+        took = time.perf_counter() - t
+        if fake.most > 1 and took < 1.0:                # overlapped, and the 1 s pause after each call is gone
+            break
+    assert fake.most > 1 and took < 1.0, (fake.most, took)
     assert [repr(x) for x in on] == [repr(x) for x in off] and len(on) == 120
     assert len(fake2.urls) == len(off_fake.urls)         # the same calls, sent together
 

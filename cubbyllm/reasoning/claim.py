@@ -16,15 +16,14 @@ The reading is deliberately narrow: a wrong reading of a sentence could turn a c
   holds. The same for "Is the R of S X?", where S ends and X begins.
 - The tense gives the time: "was / were / était" is the past, "is / are / est" the present.
 
-Wired: STANDALONE until the verdict is wired (order 0017's next step: ``CubbyBrain._turn`` and the ask loop's path,
-beside 0135's premise check).
+Wired: WIRED (``claim_turn``, which ``CubbyBrain._turn`` and ``post._board_rec`` call behind ``CB_CLAIM_CHECK=1``).
 """
 from __future__ import annotations
 
 import os
 import re
 
-__wiring__ = "STANDALONE"
+__wiring__ = "WIRED"
 
 FLAG = "CB_CLAIM_CHECK"
 X_MAX = 6                                                # the words a claimed value may have
@@ -88,7 +87,20 @@ def _x_ok(x: str) -> bool:
 
 
 def _tail_ok(tail: str, lang: str) -> bool:
-    return bool(_FR_OF.search(f" {tail} ")) if lang == "fr" else " of " in f" {tail.lower()} "
+    """FR: a "de" holds the subject. EN: an " of " does, and the relation before it holds no " the " (a split taken at
+    a name's own "the", as in "Antiochus III the Great", reads "Great the father" as the relation: never a reading)."""
+    if lang == "fr":
+        return bool(_FR_OF.search(f" {tail} "))
+    low = f" {tail.lower()} "
+    return " of " in low and " the " not in low[:low.index(" of ")]
+
+
+def _the_splits(x: str, tail: str) -> list[tuple[str, str]]:
+    """'Antiochus III the Great the father of S': a split at each " the ", X shortest first."""
+    whole = f"{x} the {tail}"
+    low = whole.lower()
+    cuts = [i for i in range(len(low)) if low.startswith(" the ", i)]
+    return [(whole[:i], whole[i + 5:]) for i in cuts]
 
 
 def _claim(lang: str, form: str, cop: str, splits: list[tuple[str, str]], art: str = "") -> dict | None:
@@ -127,7 +139,12 @@ def read(text: str) -> dict | None:
     t = " ".join((text or "").split())
     if not t.endswith("?") or t.count("?") != 1:
         return None
-    tries = [(form, rx, lambda m: [(m.group("x"), m.group("tail"))], "en") for form, rx in _EN]
+    from . import claim_frames                           # a verb or another word order first (born in, wrote, S's
+    framed = claim_frames.read(t)                        # capital): more specific than the no-article reading, which
+    if framed is not None:                               # read "Is Portugal a member of NATO?" as X = Portugal
+        return framed
+    tries = [(form, rx, (lambda m: _the_splits(m.group("x"), m.group("tail"))) if i < 3 else   # the article forms:
+              (lambda m: [(m.group("x"), m.group("tail"))]), "en") for i, (form, rx) in enumerate(_EN)]  # each "the"
     tries.append(("neutral", _EN_REVERSE, lambda m: _reverse_splits(m.group("rest")), "en"))   # before the bare
     tries += [(form, rx, lambda m: _bare_splits(m.group("rest")), "en") for form, rx in _EN_BARE]  # ones: "the" no X
     tries += [(form, rx, lambda m: [(m.group("x"), m.group("tail"))], "fr") for form, rx in _FR]
@@ -142,6 +159,6 @@ def read(text: str) -> dict | None:
 def as_premise(claim: dict, split: tuple[str, str] | None = None) -> str:
     """The claim as 0135's premise sentence, so ``premise.screen`` reads it with its own lookup."""
     x, tail = split or (claim["x"], claim["tail"])
-    if claim["lang"] == "fr":
+    if claim["lang"] == "fr" and claim.get("premise_lang") != "en":   # a verb frame's tail is the store's English
         return f"Si {x} est {claim['art']}{tail}, non ?"
     return f"Given that {x} is the {tail}, is it?"

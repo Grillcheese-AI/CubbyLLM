@@ -1,5 +1,5 @@
 # 0140 — Client mode: every turn through the harness, nothing out of the building, and a log the firm can read
-status: review (Code A, 2026-12-16; step 1 accepted by Cowork, 2026-12-16)
+status: done (accepted by Cowork, 2026-12-23; 0139's 200 questions run in client mode on 2026-12-23, nothing out)
 written: 2026-12-16 by Cowork · approved: 2026-12-16 by Cowork, within Nick's non-negotiable line (locked 2026-12-15:
 "Self-hosted, it never leaves the building: not to a cloud API, not to GRL's servers, not in a lookup") and the
 engineering order (second, after 0139) · hypothesis: none (an engineering step)
@@ -133,8 +133,13 @@ count was not run either (see below).
   - **Kill:** none fired. 0 connections out with lookups off, and every answered turn has its ledger row (150 of 150,
     25 of 25).
 - **Not verified here:**
-  - **0139's 200 test-firm questions in client mode.** The reader is on `agent-b` only, so on master the firm's world
-    does not exist. The run is one line once 0139 merges: `validation/off_0140.py client` with its questions.
+  - **0139's 200 test-firm questions in client mode: run 2026-12-23, after 0139 merged (`74d2770`).**
+    - The command: `off_0140.py client --dev <the 200 as one-turn conversations>`, lookups off.
+    - The result: 200 turns; the guard's out 0 and refused 0; OS remote sockets []; the planted call outside a turn
+      refused; the chain ok with 709 links; kill false.
+    - The audit: "I don't know" 197, conversation 2, public knowledge 1.
+    - The served brain mounts no firm world, so this checks the egress line, not the answers. The answers are 0139's
+      own read, through `cubbyllm.worlds.firm.answer`. Log: `validation/logs/client_0140_firm0139_2026-12-23.json`.
   - **A packet count.** In its place: the guard, which sits in the process at the socket calls Python makes, and the
     OS's socket list after each turn. The OS list only sees sockets still open at a turn's end, and a native library
     that opens its own sockets would pass the guard. A capture on the loopback-only test, e.g. pktmon, needs admin

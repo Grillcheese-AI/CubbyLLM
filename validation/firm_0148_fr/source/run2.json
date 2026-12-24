@@ -1,0 +1,72 @@
+{
+ "about": "Entre les deux versions : un fichier change (le registre des contrats : une cellule dans chacune de ses 20 lignes), un fichier est retiré, un fichier est ajouté (documents_run2.txt). Tout le reste est identique à l'octet près.",
+ "changed": {
+  "contrats/registre_contrats.xlsx": {
+   "Contrats": {
+    "C-2501": {
+     "Montant (CAD)": 49500
+    },
+    "C-2503": {
+     "Montant (CAD)": 6450
+    },
+    "C-2504": {
+     "Date de fin": "2026-04-30"
+    },
+    "C-2506": {
+     "Montant (CAD)": 9900
+    },
+    "C-2508": {
+     "Responsable": "Hugo Laforêt"
+    },
+    "C-2509": {
+     "Date de fin": "2026-08-21"
+    },
+    "C-2511": {
+     "Montant (CAD)": 11650
+    },
+    "C-2512": {
+     "Responsable": "Karine Laforêt"
+    },
+    "C-2514": {
+     "Montant (CAD)": 5650
+    },
+    "C-2515": {
+     "Date de fin": "2026-11-13"
+    },
+    "C-2517": {
+     "Date de fin": "2026-04-30"
+    },
+    "C-2518": {
+     "Montant (CAD)": 3050
+    },
+    "C-2520": {
+     "État": "En cours"
+    },
+    "C-2521": {
+     "Date de fin": "2026-07-17"
+    },
+    "C-2523": {
+     "État": "Suspendu"
+    },
+    "C-2524": {
+     "Responsable": "Mathieu Gendron"
+    },
+    "C-2526": {
+     "Date de fin": "2026-07-24"
+    },
+    "C-2527": {
+     "État": "En cours"
+    },
+    "C-2529": {
+     "Montant (CAD)": 13900
+    },
+    "C-2530": {
+     "Responsable": "Hugo Laforêt"
+    }
+   }
+  }
+ },
+ "removed": [
+  "reunions/2025-02-11_reunion_direction.md"
+ ]
+}

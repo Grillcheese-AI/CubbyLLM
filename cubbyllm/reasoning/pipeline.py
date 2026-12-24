@@ -39,6 +39,7 @@ class HopTrace:
     # paraphrase tier: subject exact, relation by relation_matches -- 2026-09-11,
     # lever 1) or "search" (cosine top-k above tau_ret)
     source: str = "search"
+    values: tuple | None = None   # order 0017: every object the lookup held at this hop (None: found by search)
 
 
 @dataclass
@@ -192,9 +193,10 @@ def _walk(plan: QuestionPlan, retrieve, tau_ret: float, top_k: int,
             query = f"what is the {question_tail}"
         else:
             query = f"{entity} {plan.relations[hop]}"
-        found = None
+        found, held = None, None
         if lookup is not None:
             cands = [(f, t) for f, t in lookup(plan, hop, entity) if f not in banned and not self_statement(t)]
+            held = tuple(dict.fromkeys(t.obj for _f, t in cands)) or None    # before any narrowing (order 0017)
             if choose and hop in choose:
                 # the asker's choice among the branches an earlier turn offered (chosen, not
                 # invented): applied only when it names one of this hop's candidates
@@ -266,8 +268,8 @@ def _walk(plan: QuestionPlan, retrieve, tau_ret: float, top_k: int,
                 seen = " ".join(h.fact for h in trace)
                 query = f"{query} {seen}" if seen else f"{query} {question_tail}"
         score, fact, t, source = found
-        trace.append(HopTrace(query=query, fact=fact, triple=t,
-                              ret_score=score, source=source))
+        trace.append(HopTrace(query=query, fact=fact, triple=t, ret_score=score, source=source,
+                              values=held if source != "search" else None))
         triples.append(t)
         entity = t.obj
         hop += 1

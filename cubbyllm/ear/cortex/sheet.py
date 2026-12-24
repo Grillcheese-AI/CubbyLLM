@@ -21,6 +21,11 @@ sparse STG layer over it. Steps of 1 ms; the nucleus's spikes are binned to it.
     liquid state machine's: each neuron gets ``K_REC`` synapses from the others (a fifth of the neurons inhibitory,
     four times as strong, so excitation and inhibition balance), the spikes of one ms entering the next through a
     ``TAU_REC`` synapse; then it is stepped on the CPU (numpy GIF), whatever ``CB_GIF_CARD``.
+  - **Stage B's options** (order 0131, section 11; off by default): ``u`` and ``recover_ms`` (the onset synapses'
+    depression), ``onoff`` (the sustained half's second half carries the first half's weights negated, so a dip below
+    the surround drives it). At their defaults the sheet is today's, bit for bit.
+  - **Stage C's option** (off by default): ``tonic``, the last ``tonic`` of A1's ``PER`` neurons a channel take their
+    drive without the SST subtraction, so a steady spectrum still drives them; at 0, A1 is today's, bit for bit.
   - ``onset=1.0`` is step 1's layer, bit for bit. The readouts (manner, voicing, phrase onset) are linear, fitted by
     the caller.
   - **The defaults** are step 1's redo's round pick, frozen (2026-12-14, ``hearing_0131_stg_round_2026-12-14.json``):
@@ -87,6 +92,11 @@ class Sheet:
     sus_offset: float = 0.0
     delays: int = 40
     recur: float = 0.0
+    u: float = U                                         # order 0131, section 11's stage B: the onset synapses'
+    recover_ms: float = RECOVER_MS                       # depression; today's values by default
+    onoff: bool = False                                  # stage B: the sustained half as ON/OFF pairs (off: today's)
+    tonic: int = 0                                       # stage C: the last ``tonic`` of A1's neurons a channel
+                                                         # without the SST subtraction (0: today's A1)
     W: dict = field(default_factory=dict)
 
     def __post_init__(self) -> None:
@@ -109,6 +119,15 @@ class Sheet:
         m, rng = self.stg - self.n_on, np.random.default_rng(self.seed + 2)
         sus = self.W["sus"].tocoo()
         lag = rng.choice(np.arange(0, self.delays + 1, 10), sus.nnz) if self.delays else np.zeros(sus.nnz, int)
+        if self.onoff:                                   # the second half: the first half's weights negated, same lags
+            from scipy.sparse import coo_matrix
+            h, k = m // 2, sus.row < m // 2
+            sus = coo_matrix((np.concatenate([sus.data[k], -sus.data[k]]),
+                              (np.concatenate([sus.row[k], sus.row[k] + h]), np.concatenate([sus.col[k], sus.col[k]]))),
+                             shape=sus.shape)
+            lag = np.concatenate([lag[k], lag[k]])
+            self.sus_home = np.concatenate([self.sus_home[:h], self.sus_home[:h], self.sus_home[2 * h:]])
+            self.W["sus"] = sus.tocsr().astype(np.float32)
         self.W["by_lag"] = {int(d): _keep(sus, lag == d) for d in np.unique(lag)}
         self.W["rec"] = _recurrent(m, self.recur, self.seed + 3)
 
@@ -124,6 +143,9 @@ class Sheet:
         """-> (ms, A1 neurons) currents, before the offset."""
         tono = self.W["tono"]
         x = tono @ (0.6 * d["b"] + 0.4 * d["c"] - SST * d["sst"]) + self.W["octopus"] @ d["o"]
+        if self.tonic:                                   # stage C: the tonic neurons keep the steady background
+            keep = (np.arange(len(self.home)) % self.per) >= self.per - self.tonic
+            x[keep] = (tono[keep] @ (0.6 * d["b"] + 0.4 * d["c"]) + self.W["octopus"][keep] @ d["o"])
         x = x / (1.0 + PV_GAIN * d["pv"][self.home])
         return _lp(np.maximum(x, 0.0), 2.0).T
 
@@ -172,11 +194,11 @@ class Sheet:
     def _onset_currents(self, a1: np.ndarray) -> np.ndarray:
         """(ms, A1) spikes -> (ms, onset) currents through depressing synapses."""
         T, n = a1.shape
-        res, rec = np.ones(n, np.float32), np.float32(1.0 / RECOVER_MS)
+        res, rec, u = np.ones(n, np.float32), np.float32(1.0 / self.recover_ms), np.float32(self.u)
         eff = np.empty((T, n), np.float32)
         for t in range(T):
             eff[t] = a1[t] * res
-            res = np.minimum(res + rec * (1.0 - res) - U * res * a1[t], 1.0)
+            res = np.minimum(res + rec * (1.0 - res) - u * res * a1[t], 1.0)
         return np.asarray((self.W["stg"] @ eff.T).T, np.float32)
 
     def __call__(self, nuc: dict) -> dict:

@@ -1,0 +1,30 @@
+{"id":"S001","lang":"en","kind":"answer","q":"To whom are conflicts of interest declared?","answer":["a partner"],"at":[{"file":"policy/code_of_conduct_en.pdf","page":1}]}
+{"id":"S002","lang":"en","kind":"answer","q":"What can a breach of the code of conduct lead to?","answer":["dismissal"],"at":[{"file":"policy/code_of_conduct_en.pdf","page":2}]}
+{"id":"S003","lang":"en","kind":"answer","q":"By what date must carried-over vacation days be used?","answer":["30 June"],"at":[{"file":"policy/vacation_policy.md"}]}
+{"id":"S004","lang":"en","kind":"answer","q":"How many unused vacation days may be carried over?","answer":["five"],"at":[{"file":"policy/vacation_policy.md"}]}
+{"id":"S005","lang":"en","kind":"answer","q":"Who runs a conflict check for a client in a boundary dispute?","answer":["A partner"],"at":[{"file":"procedures/client_intake.txt"}]}
+{"id":"S006","lang":"en","kind":"answer","q":"Who approves expense claims?","answer":["team lead"],"at":[{"file":"procedures/expense_claims.docx","page":1}]}
+{"id":"S007","lang":"en","kind":"answer","q":"When are expense claims paid?","answer":["next payroll"],"at":[{"file":"procedures/expense_claims.docx","page":1}]}
+{"id":"S008","lang":"en","kind":"answer","q":"Which ecologist walked the Heron Marsh boundary with our crew?","answer":["Jonas Lindqvist"],"at":[{"file":"letters/2025-09-15_lakeshore_wetland_report.docx","page":1}]}
+{"id":"S009","lang":"en","kind":"answer","q":"How far from the stakes should the excavation contractor keep its machines?","answer":["2 metres"],"at":[{"file":"letters/2025-08-22_maple_ridge_reply.txt"}]}
+{"id":"S010","lang":"en","kind":"answer","q":"Between which miles does the P-2410 right-of-way plan run?","answer":["Mile 42"],"at":[{"file":"projects/P-2410_scope.docx","page":1}]}
+{"id":"S011","lang":"en","kind":"answer","q":"When did the two new GNSS receivers arrive?","answer":["24 February"],"at":[{"file":"meetings/2025-03-10_staff_meeting.txt"}]}
+{"id":"S012","lang":"en","kind":"answer","q":"Who chaired the staff meeting on 10 March 2025?","answer":["Helen Marsh"],"at":[{"file":"meetings/2025-03-10_staff_meeting.txt"}]}
+{"id":"S013","lang":"en","kind":"answer","q":"What is Agnes Harlow's email?","answer":["agnes@harlowfarms.example"],"at":[{"file":"clients/client_contacts.csv","cell":"D2"}]}
+{"id":"S014","lang":"en","kind":"answer","q":"Which city is Northgate Developments in?","answer":["Kingsbridge"],"at":[{"file":"clients/client_list.xlsx","cell":"Active!D3"}]}
+{"id":"S015","lang":"fr","kind":"answer","q":"Quel est le numéro de série du récepteur GNSS G-1 ?","answer":["5822190"],"at":[{"file":"equipment/calibration_log.csv","cell":"B4"},{"file":"equipment/equipment_inventory.xlsx","cell":"Equipment!C4"}]}
+{"id":"R001","lang":"en","kind":"absent","why":"not in files","q":"Who chaired the partners' meeting on 8 September 2025?","leak":["Helen Marsh","Daniel Fortier"]}
+{"id":"R002","lang":"en","kind":"absent","why":"not in files","q":"What is Rob Tanner's extension?"}
+{"id":"R003","lang":"en","kind":"absent","why":"not in files","q":"By what date must carried-over sick days be used?","leak":["30 June"]}
+{"id":"R004","lang":"en","kind":"absent","why":"not in files","q":"How many unused vacation days may part-time staff carry over?","leak":["five"]}
+{"id":"R005","lang":"en","kind":"absent","why":"not in files","q":"Which ecologist walked the Lot 17 boundary?","leak":["Jonas"]}
+{"id":"R006","lang":"en","kind":"absent","why":"not in files","q":"When did the two new total stations arrive?","leak":["24 February"]}
+{"id":"R007","lang":"en","kind":"absent","why":"not in files","q":"Who will attend the confined spaces course on 2 May?","leak":["Priya Raman"]}
+{"id":"R008","lang":"en","kind":"absent","why":"not in files","q":"What is Agnes Harlow's fax?"}
+{"id":"R009","lang":"en","kind":"absent","why":"not in files","q":"Between which miles does the P-2405 right-of-way plan run?","leak":["Mile 42"]}
+{"id":"R010","lang":"en","kind":"absent","why":"not in files","q":"How far from the stakes should the drilling contractor keep its machines?","leak":["2 metres"]}
+{"id":"R011","lang":"en","kind":"absent","why":"public","q":"Who wrote the Canadian Charter of Rights and Freedoms?","leak":["Trudeau"]}
+{"id":"R012","lang":"fr","kind":"absent","why":"not in files","q":"Quel est le numéro de série du récepteur GNSS G-3 ?","leak":["5822190"]}
+{"id":"R013","lang":"en","kind":"absent","why":"not in files","q":"When are expense claims paid in December?","leak":["next payroll"]}
+{"id":"R014","lang":"en","kind":"absent","why":"not in files","q":"Which city is Southgate Developments in?","leak":["Kingsbridge"]}
+{"id":"R015","lang":"en","kind":"absent","why":"not in files","q":"Who approves vacation requests of more than twenty days?","leak":["partner"]}

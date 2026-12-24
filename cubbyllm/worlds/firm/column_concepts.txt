@@ -1,0 +1,35 @@
+# How a kind of business column is asked for (order 0139, Cowork 2026-12-23 17:22). General, not one firm's:
+# written from what business tables hold (staff, contacts, clients, suppliers, equipment, vehicles, projects,
+# invoices, rates), never from a round's questions. Counted apart from binder.FITTED.
+# One concept a line:  concept: the words a header of this kind holds | the words a question asks it with | the shape
+# of value it holds (email, phone, date, number, text, or any). A concept attaches to a column only when the column's
+# values have its shape (order 0149, a kind is a kind in both languages: "Adresse électronique" holds emails, so the
+# address concept never reaches it).
+# A header takes every concept one of its words names; the question's words then count for that column.
+start_date: start started hire hired hiring joined since embauche entree debut | start started starting began begin joined join hired hire employed commence embauche arrive entre | date
+end_date: end ended departure left termination fin depart sortie | end ended ending leave left leaving quit departed terminated quitte parti | date
+phone: phone telephone tel mobile cell cellular cellulaire | number numero call reach ring dial phone telephone joindre appeler | phone
+extension: extension ext poste | number numero extension poste dial | any
+email: email courriel mail | email mail write address adresse courriel reach contact ecrire | email
+role: title role position job function fonction poste | title position job role works fonction poste emploi metier | text
+department: department dept team service division unit equipe | department team service division unit equipe | text
+manager: lead manager head supervisor owner responsible responsable chef gestionnaire superviseur | charge leads lead runs manages managed heads head responsible supervises oversees owner dirige gere responsable | text
+issue_date: issued issue delivered emission delivrance | issued issue granted delivered obtained emis delivre obtenu | date
+expiry: expiry expires expiration expiring until valid | expire expires expiring expiry valid lapse lapses expirer | date
+renewal: renewal renew renouvellement | renew renewed renewal renouveler | date
+plate: plate registration immatriculation plaque | plate registration licence license number numero immatriculation plaque | any
+serial: serial sn serie | serial number numero serie | any
+id_number: id no number num code ref reference numero identifier | number numero code reference id | any
+price: price cost value prix cout valeur | cost costs paid pay price worth value bought coute paye valeur | number
+purchase_date: purchased purchase bought acquired acquisition achat | bought purchased acquired buy achete acquis | date
+address: address street location adresse rue lieu | located location address based situated adresse situe trouve | text
+city: city town municipality ville | city town located based ville situe | text
+due_date: due deadline echeance delai | due deadline | date
+status: status state statut etat | status state stage statut etat | text
+client: client customer | client customer | any
+supplier: supplier vendor fournisseur | supplier vendor supplied supplies provides provider fournisseur fournit | any
+quantity: quantity qty count quantite | many quantity count units quantite | number
+hours: hours hrs heures | hours heures | number
+rate: rate taux tarif | rate charge charges billed bills taux tarif | number
+site: site location lieu emplacement | site located location lieu emplacement | text
+model: model make brand modele marque | model make brand modele marque | text

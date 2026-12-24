@@ -132,6 +132,8 @@ def screen(worlds, text: str, fr_table: dict | None = None, pin=None) -> dict | 
     if p is None:
         return None
     worlds = [w for w in (worlds if isinstance(worlds, (list, tuple)) else [worlds]) if w is not None]
+    if p["lang"] == "en" and p.get("tail"):              # the subject after the longest relation a world states, not
+        p = {**p, **_split(p["tail"], worlds)}           # the first " of " ("place of birth of S": S, not "birth of S")
     names = getattr(worlds[0], "namesakes", None) if worlds else None
     by = names(p["subj"]) if callable(names) and p["subj"] else {}
     if by and len(by) > 1 and pin is None:

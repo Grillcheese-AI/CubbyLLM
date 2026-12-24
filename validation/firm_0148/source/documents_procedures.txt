@@ -1,0 +1,275 @@
+=== procedures/maintenance_requests.docx ===
+Cedar Row Property Management Inc.
+Maintenance Request Procedure (MR-01), revision 3, approved by Nadine Brooks on 8 January 2025.
+
+1. Reporting
+Tenants report a repair through the tenant portal, by email, or by calling the office. Every request becomes a work order with a WO number before any work is assigned.
+
+2. Priority
+An emergency (no heat in winter, flooding, a gas smell, no power) is answered within one hour. An urgent request is answered within 24 hours. A routine request is completed within five business days.
+
+3. Entry
+Except in an emergency, the tenant is given 24 hours' written notice before staff or a vendor enters the unit. Entry is between 8 am and 8 pm.
+---page---
+4. Approvals
+Repairs costing up to $500 are approved by the property manager. Repairs over $500 need the owner's approval in writing. Any job over $2,500 needs three written quotes.
+
+5. Closing a work order
+The maintenance supervisor closes a work order only after the tenant confirms the repair or two attempts to reach the tenant have failed. Photos of the finished work are attached to the work order.
+
+6. Tenant damage
+Damage caused by the tenant is billed to the tenant at cost plus a 10 per cent administration charge.
+
+=== procedures/rent_collection.pdf ===
+Rent Collection Procedure (FN-02)
+Owner: Tobias Lindgren, Bookkeeper. Last reviewed on 20 January 2025.
+
+Rent is due on the first day of each month. Rent is late if it has not been received by the end of the fifth day.
+
+Pre-authorized debits are drawn on the first business day of the month. Cheques are deposited on the day they are received.
+---page---
+Late rent
+
+A reminder is sent by text message on the sixth day of the month. A written notice of late rent is delivered on the tenth day.
+
+A payment plan may be offered once in any twelve months and may not run longer than three months. Payment plans are approved by the general manager.
+
+After two late payments in six months, the property manager meets the tenant in person.
+---page---
+Deposits
+
+Security deposits are held in the trust account and are never used for operating costs. Interest on a deposit is paid to the tenant each year at the rate set by the province.
+
+=== procedures/move_in_checklist.md ===
+# Move-in checklist
+
+## Before the move
+- Odette Fairweather confirms the signed lease, the first month's rent and the deposit.
+- Gideon Park confirms that the unit has passed its turnover inspection.
+- The elevator is booked for the move; moves are allowed between 9 am and 6 pm.
+
+## On the day
+- The leasing agent hands over two unit keys, one mailbox key and one key fob per adult.
+- The tenant and the leasing agent walk through the unit and sign the condition report.
+- Photos of every room are saved to the lease file.
+
+## Within the first week
+- The tenant gives proof of tenant insurance with liability cover of at least $1 million.
+- The tenant sets up the tenant portal account.
+
+=== procedures/move_out_inspection.docx ===
+Move-Out Procedure (LS-04)
+
+A tenant gives at least 60 days' written notice before moving out. The notice is logged in the lease register on the day it is received.
+
+The move-out inspection is done with the tenant within three days before the move-out date. The inspector uses form LS-9 and compares the unit with the condition report signed at move-in.
+
+The deposit, less any itemised deductions, is returned within 14 days of the move-out date. Normal wear and tear is never deducted.
+
+Keys and fobs are returned at the inspection. A fob that is not returned is charged at the rate on the tenant fee sheet.
+
+=== procedures/key_control.txt ===
+KEY CONTROL
+
+Every key and fob has a tag number and is signed out in the key log kept by Priscilla Nwosu.
+
+Master keys are held only by Gideon Park and Nadine Brooks. A master key never leaves the building it belongs to overnight.
+
+Vendors sign out a key at the office and return it by 5 pm the same day.
+
+When a unit key is reported lost, the lock is rekeyed within 48 hours.
+
+=== procedures/emergency_response.pdf ===
+Emergency Response Procedure (EM-01)
+
+In a fire, call the fire department first, then the on-call technician. The after-hours emergency line is 555-0199.
+
+For a flood, shut off the water at the unit valve or at the building's main valve. The main valves are marked in red in each mechanical room.
+
+For a gas smell, leave the building, call the gas utility from outside, and do not switch any light on or off.
+---page---
+No heat: when the outdoor temperature is below 5 degrees Celsius, a no-heat call is an emergency. Portable heaters are kept in the storage room at Cedar Row Apartments; there are eight of them.
+
+After any emergency the on-call technician files an incident report on form EM-3 by noon the next business day, and the property manager calls the owner the same day.
+
+=== procedures/vendor_onboarding.md ===
+# Vendor onboarding
+
+- A new vendor gives a certificate of insurance showing liability cover of at least $2 million.
+- The vendor gives proof of workers' compensation coverage, renewed every year.
+- Priscilla Nwosu assigns the vendor number (V-NN) and adds the vendor to the vendor list.
+- Vendor invoices are paid within 21 days of approval.
+- A vendor who misses two appointments without notice is removed from the list by the maintenance supervisor.
+
+=== procedures/unit_turnover.docx ===
+Unit Turnover Procedure (MR-06)
+
+The target is ten working days from the move-out date to a unit that is ready to rent.
+
+Every unit is cleaned and its locks are rekeyed at turnover. Walls are repainted at every second turnover, or sooner if the inspector notes damage.
+
+Smoke alarms and carbon monoxide alarms are tested and their batteries are replaced. Appliances are checked against the appliance inventory.
+
+Ines Carvalho signs the turnover inspection before the unit is shown.
+
+=== procedures/owner_reporting.pdf ===
+Owner Reporting Procedure (FN-06)
+
+Each owner receives a monthly statement by the tenth day of the following month. The statement shows rent collected, expenses, the management fee and the amount paid to the owner.
+
+A reserve of 3 per cent of collected rent is held back for repairs, unless the management agreement says otherwise.
+---page---
+The year-end package, with the annual summary and copies of all invoices over $1,000, is sent by 28 February.
+
+Owners are paid by electronic transfer on the fifteenth day of each month.
+
+=== procedures/snow_and_ice.txt ===
+SNOW AND ICE
+
+Clearpath Snow & Grounds clears the walks and parking areas whenever more than 5 centimetres of snow has fallen. Walks are salted before 7 am on any morning with ice.
+
+The on-call technician checks every entrance by 7:30 am after a snowfall and records it in the snow log.
+
+Roof snow is removed by Summit Roofing when it is deeper than 40 centimetres.
+
+=== procedures/it_and_records.md ===
+# IT and records
+
+- Passwords are at least 12 characters long and are changed every 120 days.
+- Tenant files are kept for seven years after the lease ends, then shredded.
+- Backups of the property database run every night at 1 am and are kept for 60 days.
+- A lost phone or laptop is reported to Priscilla Nwosu within two hours.
+- Tenant banking details are never sent by email.
+
+=== policy/pet_policy_en.pdf ===
+Pet Policy
+
+Tenants may keep up to two pets in a unit. Dogs must weigh less than 25 kilograms when fully grown.
+
+Every pet is registered with the office before it moves in, with proof of vaccination. The monthly pet fee is set out on the tenant fee sheet.
+---page---
+Dogs are kept on a leash in all common areas. Pets are not allowed on the roof terrace of The Foundry Lofts.
+
+A tenant is responsible for any damage caused by a pet. After three written complaints about a pet in twelve months, the tenant may be asked to remove it.
+
+=== policy/politique_animaux_fr.docx ===
+Politique sur les animaux de compagnie
+
+Les locataires peuvent garder jusqu'à deux animaux par logement. Les chiens doivent peser moins de 25 kilogrammes à l'âge adulte.
+
+Chaque animal est enregistré au bureau avant son arrivée, avec une preuve de vaccination. Les frais mensuels pour animaux figurent sur la grille tarifaire des locataires.
+---page---
+Les chiens sont tenus en laisse dans toutes les aires communes. Les animaux sont interdits sur la terrasse du toit de The Foundry Lofts.
+
+Le locataire est responsable de tout dommage causé par son animal. Après trois plaintes écrites au sujet d'un animal en douze mois, le locataire peut être tenu de s'en départir.
+
+=== policy/smoking_policy.md ===
+# Smoking policy
+
+- Smoking and vaping are not allowed inside any unit or common area.
+- Smoking is not allowed within 9 metres of a door, a window or an air intake.
+- The same rules apply to cannabis.
+- A first breach brings a written warning; a second breach in twelve months is treated as a breach of the lease.
+
+=== policy/staff_leave_policy.docx ===
+Staff Leave Policy
+
+Full-time staff earn 12 days of paid vacation a year, rising to 18 days after four years of service.
+
+Vacation requests go to Priscilla Nwosu at least three weeks in advance. Only one maintenance technician may be on vacation at a time.
+
+Up to four unused days may be carried over; carried-over days must be used by 31 March.
+
+Staff on the on-call rota are paid an on-call premium of $150 for each week on call.
+
+=== policy/expense_policy_2025.pdf ===
+Expense Policy 2025
+
+Mileage for the use of a personal vehicle on company business is paid at $0.70 per kilometre.
+
+Any single purchase over $250 needs the approval of the general manager before it is made.
+---page---
+The two company credit cards are held by Gideon Park and Priscilla Nwosu. Card receipts are handed to the bookkeeper by the fifth day of the following month.
+
+Meals are covered only when staff work a shift longer than ten hours, up to $22 per meal.
+
+=== policy/privacy_policy.txt ===
+PRIVACY POLICY
+
+Cedar Row Property Management collects only the personal information it needs to manage a tenancy.
+
+A tenant may ask to see the information held about them; the request is answered within 30 days.
+
+The privacy officer is Nadine Brooks. Any loss of tenant information is reported to her on the day it is discovered.
+
+Rental applications that do not lead to a lease are destroyed after one year.
+
+=== policy/quiet_hours.md ===
+# Quiet hours and common areas
+
+- Quiet hours are from 10 pm to 7 am every day.
+- The party room is booked through the office and closes at 11 pm.
+- Laundry rooms are open from 7 am to 10 pm.
+- Bicycles are stored only in the bicycle rooms, never on balconies or in hallways.
+
+=== finance/tenant_fee_sheet_2025.pdf ===
+Cedar Row Property Management - Tenant Fee Sheet 2025
+
+Fees and charges, before tax:
+Late rent fee: $50 per month late
+Returned payment (NSF): $45 per item
+Key replacement: $25 per key
+Key fob replacement: $60 per fob
+Lockout call, business hours: $40 per call
+Lockout call, after hours: $120 per call
+Parking, surface stall: $55 per month
+Parking, covered stall: $95 per month
+Storage locker: $30 per month
+Pet fee: $25 per month
+---page---
+Other charges, before tax:
+Application fee: $35 per applicant
+Lease reassignment: $150 per lease
+Elevator booking for a move: $75 per booking
+Carpet cleaning at move-out: $180 per unit
+Unit cleaning at move-out: $40 per hour
+Garbage removal at move-out: $90 per load
+Smoke alarm replacement (tampered): $65 per alarm
+Guest suite: $85 per night
+Party room booking: $110 per evening
+Early termination: 20 per cent of the remaining rent
+
+=== projects/FL-2B_renovation_scope.pdf ===
+Scope of Work - Unit FL-2B renovation, The Foundry Lofts
+Owner: Foundry Lofts Holdings (O-202). Work order WO-5546. Contractor: Kestrel Renovations.
+
+The work covers a full renovation of the kitchen and the bathroom of unit FL-2B. The kitchen receives new cabinets, quartz counters and a tiled backsplash. In the bathroom the tub is replaced by a walk-in shower.
+
+Work began on 3 November 2025. The target for completion is 27 February 2026.
+---page---
+Exclusions: flooring outside the kitchen and bathroom, window replacement, and any work on the building's risers.
+
+Assumptions: the unit stays vacant for the whole of the work. Noisy work is done only between 9 am and 4 pm on weekdays. The contractor's site lead is Luca Moretti.
+
+=== projects/HV_boiler_replacement_plan.docx ===
+Harbour View Terrace - Boiler Replacement Plan
+Owner: Dr. Elaine Whitcombe (O-203). Prepared by Gideon Park.
+
+The building's boiler dates from 1996 and failed twice last winter. We plan to replace it in the summer of 2026, when the heating is off.
+
+Our estimate for a new high-efficiency boiler, installed, is $64,000. Three written quotes are due by 30 April 2026, and the owner's decision is needed by 15 May 2026.
+
+The work will take about nine working days. Hot water will be off for two of them.
+
+=== office/office_info.txt ===
+OFFICE INFORMATION
+
+Cedar Row Property Management Inc., 3 Wharf Street, Eastmere.
+
+The office is open from 8:30 am to 5 pm, Monday to Friday. On Saturdays the leasing desk is open from 10 am to 1 pm.
+
+Visitors park in the three spaces beside the building. Staff park in the lot on Anchor Lane.
+
+Rent cheques can be left in the drop box by the front door, which is emptied at 9 am each business day.
+
+The office safe is opened only by Nadine Brooks and Tobias Lindgren.

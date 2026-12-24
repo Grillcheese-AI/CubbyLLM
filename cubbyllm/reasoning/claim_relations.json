@@ -1,0 +1,1919 @@
+{
+ "fetched": "2026-12-23T05:39:46Z",
+ "source": "the hot Wikidata store (order 0055), P2302 = Q19474404 or Q52060874 (Wikidata, CC0)",
+ "dump": "2025-12-29T23:00:38Z",
+ "count": 474,
+ "single_value": {
+  "P6": "head of government",
+  "P19": "place of birth",
+  "P20": "place of death",
+  "P22": "father",
+  "P25": "mother",
+  "P30": "continent",
+  "P35": "head of state",
+  "P36": "capital",
+  "P53": "family",
+  "P59": "constellation",
+  "P65": "site of astronomical discovery",
+  "P78": "top-level Internet domain",
+  "P85": "anthem",
+  "P141": "IUCN conservation status",
+  "P163": "flag",
+  "P194": "legislative body",
+  "P201": "outflows",
+  "P208": "executive body",
+  "P209": "highest judicial authority",
+  "P215": "spectral class",
+  "P223": "galaxy morphological type",
+  "P225": "taxon name",
+  "P229": "IATA airline designator",
+  "P230": "ICAO airline designator",
+  "P233": "canonical SMILES",
+  "P238": "IATA airport code",
+  "P239": "ICAO airport code",
+  "P240": "FAA airport code",
+  "P241": "military branch",
+  "P274": "chemical formula",
+  "P301": "category's main topic",
+  "P373": "Commons category",
+  "P375": "space launch vehicle",
+  "P376": "located on astronomical body",
+  "P393": "edition number",
+  "P397": "parent astronomical body",
+  "P403": "mouth of the watercourse",
+  "P418": "has seal, badge, or sigil",
+  "P424": "Wikimedia language code",
+  "P461": "opposite of",
+  "P470": "Eight Banner register",
+  "P474": "telephone country code",
+  "P489": "currency symbol description",
+  "P504": "shipping port",
+  "P528": "catalog code",
+  "P532": "port of registry",
+  "P552": "handedness",
+  "P555": "doubles record",
+  "P556": "crystal system",
+  "P561": "NATO reporting name",
+  "P562": "central bank/issuer",
+  "P564": "singles record",
+  "P566": "has basionym",
+  "P569": "date of birth",
+  "P570": "date of death",
+  "P571": "inception",
+  "P576": "dissolved, abolished or demolished date",
+  "P580": "start time",
+  "P582": "end time",
+  "P585": "point in time",
+  "P591": "EC enzyme number",
+  "P593": "HomoloGene ID",
+  "P606": "first flight",
+  "P613": "OS grid reference",
+  "P617": "yard number",
+  "P619": "UTC date of spacecraft launch",
+  "P621": "time of object orbit decay",
+  "P690": "space group",
+  "P694": "replaced synonym (for nom. nov.)",
+  "P708": "diocese",
+  "P711": "Strunz 8th edition (series ID, updated)",
+  "P712": "Nickel-Strunz 9th edition (updated 2009)",
+  "P713": "Nickel-Strunz '10th ed', review of (9th ed/ 2009 update)",
+  "P729": "service entry",
+  "P730": "service retirement",
+  "P744": "asteroid family",
+  "P814": "IUCN protected areas category",
+  "P831": "parent club",
+  "P835": "author citation (zoology)",
+  "P852": "ESRB rating",
+  "P853": "CERO rating",
+  "P877": "NFPA Special",
+  "P908": "PEGI rating",
+  "P910": "topic's main category",
+  "P914": "USK rating",
+  "P916": "GSRR rating",
+  "P935": "Commons gallery",
+  "P944": "code of nomenclature",
+  "P952": "ISCO-88 occupation class",
+  "P993": "NFPA Health",
+  "P994": "NFPA Fire",
+  "P995": "NFPA Instability",
+  "P1028": "donated by",
+  "P1033": "GHS signal word",
+  "P1046": "discovery method",
+  "P1079": "launch contractor",
+  "P1081": "Human Development Index",
+  "P1082": "population",
+  "P1083": "maximum capacity",
+  "P1086": "atomic number",
+  "P1087": "Elo rating",
+  "P1088": "Mohs' hardness",
+  "P1090": "redshift",
+  "P1092": "total produced",
+  "P1098": "number of speakers, writers, or signers",
+  "P1109": "refractive index",
+  "P1113": "number of episodes",
+  "P1122": "spin quantum number",
+  "P1125": "Gini coefficient",
+  "P1128": "employees",
+  "P1145": "Lagrangian point",
+  "P1148": "neutron number",
+  "P1151": "topic's main Wikimedia portal",
+  "P1174": "visitors per year",
+  "P1183": "Gewässerkennzahl",
+  "P1191": "date of first performance",
+  "P1196": "manner of death",
+  "P1198": "unemployment rate",
+  "P1199": "mode of inheritance",
+  "P1200": "category for the water basin",
+  "P1201": "space tug",
+  "P1204": "Wikimedia portal's main topic",
+  "P1215": "apparent magnitude",
+  "P1249": "time of earliest written record",
+  "P1279": "inflation rate",
+  "P1282": "OpenStreetMap tag",
+  "P1283": "filmography",
+  "P1304": "central bank",
+  "P1313": "office held by head of government",
+  "P1346": "winner",
+  "P1360": "Monte Carlo Particle Number",
+  "P1403": "original combination",
+  "P1424": "topic has template",
+  "P1427": "start point",
+  "P1434": "takes place in fictional universe",
+  "P1454": "legal form",
+  "P1455": "list of works",
+  "P1457": "absolute magnitude",
+  "P1464": "category for people born here",
+  "P1465": "category for people who died here",
+  "P1472": "Commons Creator page",
+  "P1476": "title",
+  "P1477": "birth name",
+  "P1533": "family name identical to this given name",
+  "P1539": "female population",
+  "P1540": "male population",
+  "P1545": "series ordinal",
+  "P1546": "motto",
+  "P1549": "demonym",
+  "P1571": "codomain",
+  "P1588": "Statistics Indonesia area code",
+  "P1589": "lowest point",
+  "P1611": "NATO code for grade",
+  "P1612": "Commons Institution page",
+  "P1619": "date of official opening",
+  "P1622": "driving side",
+  "P1629": "Wikidata item of this property",
+  "P1630": "formatter URL",
+  "P1636": "date of baptism",
+  "P1639": "pendant of",
+  "P1654": "wing configuration",
+  "P1660": "has index case",
+  "P1671": "route number",
+  "P1677": "index case of",
+  "P1685": "Pokémon index",
+  "P1689": "central government debt as a percent of GDP",
+  "P1705": "native label",
+  "P1740": "category for films shot at this location",
+  "P1748": "NCI Thesaurus ID",
+  "P1752": "scale",
+  "P1753": "list related to category",
+  "P1754": "category related to list",
+  "P1762": "Hornbostel-Sachs classification",
+  "P1791": "category for people buried here",
+  "P1792": "category of associated people",
+  "P1793": "format as a regular expression",
+  "P1811": "list of episodes",
+  "P1824": "road number",
+  "P1830": "owner of",
+  "P1851": "input set",
+  "P1853": "blood type",
+  "P1881": "list of characters",
+  "P1897": "highest note",
+  "P1898": "lowest note",
+  "P1906": "office held by head of state",
+  "P1921": "formatter URI for RDF resource",
+  "P1922": "first line",
+  "P1931": "NIOSH Pocket Guide ID",
+  "P1945": "street key",
+  "P1971": "number of children",
+  "P1981": "FSK film rating",
+  "P1999": "UNESCO language status",
+  "P2009": "Exif model",
+  "P2017": "isomeric SMILES",
+  "P2021": "Erdős number",
+  "P2033": "category for pictures taken with this camera",
+  "P2046": "area",
+  "P2048": "height",
+  "P2051": "M sin i",
+  "P2098": "substitute/deputy/replacement of office/officeholder",
+  "P2114": "half-life",
+  "P2127": "International Nuclear Event Scale",
+  "P2131": "nominal GDP",
+  "P2132": "nominal GDP per capita",
+  "P2133": "total debt",
+  "P2135": "total exports",
+  "P2136": "total imports",
+  "P2139": "total revenue",
+  "P2211": "position angle",
+  "P2214": "parallax",
+  "P2216": "radial velocity",
+  "P2219": "real GDP growth rate",
+  "P2220": "household wealth",
+  "P2225": "discharge",
+  "P2226": "market capitalization",
+  "P2227": "metallicity",
+  "P2250": "life expectancy",
+  "P2258": "mobile country code",
+  "P2295": "net profit",
+  "P2299": "PPP GDP per capita",
+  "P2320": "aftershocks",
+  "P2322": "article ID",
+  "P2325": "mean anomaly",
+  "P2357": "Classification of Instructional Programs code",
+  "P2363": "NMHH film rating",
+  "P2364": "production code",
+  "P2370": "conversion to SI unit",
+  "P2371": "FAO risk status",
+  "P2374": "natural abundance",
+  "P2396": "image of function",
+  "P2411": "Artsy gene",
+  "P2462": "member of the deme",
+  "P2490": "page at OSTIS Belarus Wiki",
+  "P2517": "category for recipients of this award",
+  "P2583": "distance from Earth",
+  "P2597": "Gram staining",
+  "P2629": "BBFC rating",
+  "P2633": "geography of topic",
+  "P2667": "corresponding template",
+  "P2669": "discontinuation date",
+  "P2681": "is recto of",
+  "P2682": "is verso of",
+  "P2684": "Kijkwijzer rating",
+  "P2720": "embed URL template",
+  "P2744": "PASE name",
+  "P2754": "production date",
+  "P2756": "EIRIN film rating",
+  "P2803": "Wikidata time precision",
+  "P2820": "cardinality of this set",
+  "P2831": "totem",
+  "P2838": "professional name",
+  "P2859": "X-SAMPA code",
+  "P2873": "time in space",
+  "P2875": "property usage tracking category",
+  "P2893": "Skype username",
+  "P2913": "date depicted",
+  "P3037": "spatial reference system",
+  "P3096": "KML file",
+  "P3132": "last line",
+  "P3150": "birthday",
+  "P3156": "Australian Classification",
+  "P3195": "league points system",
+  "P3264": "radix",
+  "P3441": "FIFA country code",
+  "P3592": "saros cycle of eclipse",
+  "P3648": "NatureServe conservation status",
+  "P3709": "category for value different from Wikidata",
+  "P3713": "category for value not in Wikidata",
+  "P3734": "category for value same as Wikidata",
+  "P3744": "number of subscribers",
+  "P3764": "pole position",
+  "P3822": "rules for classification",
+  "P3871": "tributary orientation",
+  "P3872": "patronage",
+  "P3876": "category for alumni of educational institution",
+  "P3934": "face value",
+  "P3994": "racon signal",
+  "P3999": "date of official closure",
+  "P4010": "GDP (PPP)",
+  "P4091": "Irish Grid Reference",
+  "P4195": "category for employees of the organization",
+  "P4202": "WFD Chemical status",
+  "P4213": "Unicode code point",
+  "P4296": "stellar rotational velocity",
+  "P4506": "Formal Public Identifier",
+  "P4602": "date of burial or cremation",
+  "P4647": "location of first performance",
+  "P4661": "reservoir created",
+  "P4743": "animal breed",
+  "P4770": "hydrated form of",
+  "P4841": "total fertility rate",
+  "P4843": "development of anatomical structure",
+  "P4876": "number of records",
+  "P4884": "court",
+  "P4908": "season",
+  "P4951": "INCI name",
+  "P4998": "key press",
+  "P5027": "number of representations",
+  "P5053": "fastest lap",
+  "P5125": "Wikimedia outline",
+  "P5205": "stroke count",
+  "P5277": "grade of kanji",
+  "P5280": "radical",
+  "P5348": "angular diameter",
+  "P5427": "position of accent nucleus",
+  "P5428": "position of devoiced vowel",
+  "P5444": "model year",
+  "P5461": "model year code",
+  "P5471": "2022 Harmonized System Code",
+  "P5522": "Unicode block",
+  "P5703": "airline accounting code",
+  "P5817": "state of use",
+  "P5894": "tuition fee",
+  "P5982": "annual number of weddings",
+  "P5996": "category for films in this language",
+  "P6112": "category for members of a team",
+  "P6216": "copyright status",
+  "P6243": "digital representation of",
+  "P6257": "right ascension",
+  "P6258": "declination",
+  "P6259": "epoch",
+  "P6507": "taxon author citation",
+  "P6570": "number of words",
+  "P6657": "CHVRS Classification",
+  "P6658": "RCQ classification",
+  "P6695": "number of sentences",
+  "P6733": "National Taxonomy of Exempt Entities code",
+  "P6879": "effective temperature",
+  "P6889": "microarchitecture",
+  "P6938": "seconded by",
+  "P6939": "moved by",
+  "P6954": "online access status",
+  "P7015": "surface gravity",
+  "P7080": "specific absorption rate",
+  "P7087": "inverse label item",
+  "P7163": "typically sells",
+  "P7338": "regnal ordinal",
+  "P7377": "infix",
+  "P7479": "key col",
+  "P7561": "category for the interior of the item",
+  "P7582": "Wildlife Protection Act 1972 (India) schedule",
+  "P7584": "age estimated by a dating method",
+  "P7600": "primary note",
+  "P7601": "secondary note",
+  "P8093": "donations",
+  "P8225": "is metaclass for",
+  "P8247": "nominal share capital",
+  "P8464": "content partnership category",
+  "P8470": "order number",
+  "P8476": "BTI Governance Index",
+  "P8477": "BTI Status Index",
+  "P8480": "Ofsted inspection rating",
+  "P8498": "road number formatter",
+  "P8500": "Vietnamese middle name",
+  "P8596": "category for the exterior of the item",
+  "P8597": "axle track",
+  "P8620": "construction point",
+  "P8621": "turning radius",
+  "P8622": "hill size",
+  "P8625": "bibliography",
+  "P8628": "engine displacement",
+  "P8744": "economy of topic",
+  "P8751": "die axis",
+  "P8757": "maximum current",
+  "P8843": "poverty incidence",
+  "P8865": "mathematical inverse",
+  "P8874": "Hong Kong film rating",
+  "P8881": "ITRANS",
+  "P8889": "MTRCB rating",
+  "P8890": "power consumption index",
+  "P8891": "heating energy consumption index",
+  "P8901": "ELSPA rating",
+  "P8933": "category for the view from the item",
+  "P8963": "National Library at Kolkata romanization",
+  "P8967": "URL match replacement value",
+  "P8989": "category for the view of the item",
+  "P9028": "CCC classification",
+  "P9052": "date postally canceled",
+  "P9073": "applicable 'stated in' value",
+  "P9086": "BAMID film rating",
+  "P9241": "demographics of topic",
+  "P9311": "Jyutping transliteration",
+  "P9313": "Yale romanization",
+  "P9317": "Institute of Language in Education Scheme",
+  "P9323": "Cantonese Transliteration Scheme transliteration",
+  "P9373": "Ukrainian national romanization",
+  "P9382": "Unicode character name",
+  "P9396": "trade union membership rate",
+  "P9448": "introduced on",
+  "P9453": "ALA-LC romanization for Ukrainian",
+  "P9667": "date of resignation",
+  "P9687": "author given names",
+  "P9688": "author last names",
+  "P9733": "International Tables for Crystallography space group number",
+  "P9759": "bridge number",
+  "P9790": "Smithsonian trinomial format regex",
+  "P9798": "Classification of the Functions of Government",
+  "P9888": "NZTCS conservation status",
+  "P9905": "relevant date for copyright",
+  "P9946": "date of probate",
+  "P9974": "ITU radio emission designation",
+  "P9998": "excitation energy",
+  "P10113": "IMA Mineral Symbol",
+  "P10176": "type host",
+  "P10209": "number of triples",
+  "P10273": "Corruption Perceptions Index",
+  "P10280": "category for honorary citizens of entity",
+  "P10339": "semantic gender",
+  "P10374": "computational complexity",
+  "P10604": "type of a register in Germany",
+  "P10627": "web interface software",
+  "P10636": "number of conferences",
+  "P10640": "pole positions",
+  "P10643": "code name",
+  "P10648": "podium finishes",
+  "P10673": "debut date",
+  "P10676": "number of references",
+  "P10680": "franchisor",
+  "P10681": "government debt-to-GDP ratio",
+  "P10718": "CXSMILES",
+  "P10726": "class of non-item property value",
+  "P10768": "Similarweb ranking",
+  "P10777": "candidate position",
+  "P10823": "fastest laps",
+  "P10999": "web page title extract pattern",
+  "P11035": "crossing number",
+  "P11385": "camera lens",
+  "P11387": "image processor",
+  "P11590": "stamp perforation",
+  "P11593": "Inequality-adjusted Human Development Index",
+  "P11627": "Lighthouse Directory page",
+  "P11796": "time of periapsis",
+  "P11957": "Gottstein code",
+  "P11964": "tournament type",
+  "P12004": "towing capacity",
+  "P12020": "state of transmission",
+  "P12044": "chronological designation",
+  "P12050": "demo of",
+  "P12081": "WHO Aware Classification",
+  "P12095": "fonds",
+  "P12099": "parent form of an active substance",
+  "P12110": "Parpulov group",
+  "P12168": "Torino scale",
+  "P12221": "battery life",
+  "P12413": "date of application",
+  "P12417": "Environmental Performance Index",
+  "P12443": "has cabinet",
+  "P12446": "ISCED field",
+  "P12452": "appeals to",
+  "P12456": "phonographic copyright",
+  "P12463": "formatter URL for IIIF manifest",
+  "P12468": "PyPI trove classifier",
+  "P12469": "graduation rate",
+  "P12470": "normal graduation time",
+  "P12471": "multiplier of normal graduation time",
+  "P12503": "thesaurus's main topic",
+  "P12505": "topic's main thesaurus",
+  "P12549": "height of letters",
+  "P12563": "Imagehash difference hash",
+  "P12617": "creative director",
+  "P12692": "representation type",
+  "P12853": "ozone depletion potential",
+  "P12883": "Turkey neighborhood ID",
+  "P12889": "myfixguide.com ID",
+  "P13351": "model number",
+  "P13361": "number of goals scored in penalty shootouts",
+  "P13380": "OAI formatter",
+  "P13415": "Taiwanese Taigi Romanization System",
+  "P13464": "terminal speaker",
+  "P13504": "kigo of",
+  "P13612": "‎breed belongs to taxon",
+  "P13638": "‎settlement classification",
+  "P13828": "luminance",
+  "P13922": "Serbo-Croatian preferred project code"
+ },
+ "constraint": {
+  "P6": [
+   "single-best-value"
+  ],
+  "P19": [
+   "single-best-value"
+  ],
+  "P20": [
+   "single-best-value"
+  ],
+  "P22": [
+   "single-best-value"
+  ],
+  "P25": [
+   "single-best-value"
+  ],
+  "P30": [
+   "single-best-value"
+  ],
+  "P35": [
+   "single-best-value"
+  ],
+  "P36": [
+   "single-value"
+  ],
+  "P53": [
+   "single-value"
+  ],
+  "P59": [
+   "single-value"
+  ],
+  "P65": [
+   "single-value"
+  ],
+  "P78": [
+   "single-value"
+  ],
+  "P85": [
+   "single-value"
+  ],
+  "P141": [
+   "single-best-value"
+  ],
+  "P163": [
+   "single-best-value",
+   "single-value"
+  ],
+  "P194": [
+   "single-value"
+  ],
+  "P201": [
+   "single-value"
+  ],
+  "P208": [
+   "single-best-value"
+  ],
+  "P209": [
+   "single-value"
+  ],
+  "P215": [
+   "single-best-value"
+  ],
+  "P223": [
+   "single-value"
+  ],
+  "P225": [
+   "single-value"
+  ],
+  "P229": [
+   "single-value"
+  ],
+  "P230": [
+   "single-value"
+  ],
+  "P233": [
+   "single-best-value",
+   "single-value"
+  ],
+  "P238": [
+   "single-best-value",
+   "single-value"
+  ],
+  "P239": [
+   "single-best-value",
+   "single-value"
+  ],
+  "P240": [
+   "single-value"
+  ],
+  "P241": [
+   "single-value"
+  ],
+  "P274": [
+   "single-value"
+  ],
+  "P301": [
+   "single-best-value"
+  ],
+  "P373": [
+   "single-value"
+  ],
+  "P375": [
+   "single-value"
+  ],
+  "P376": [
+   "single-value"
+  ],
+  "P393": [
+   "single-value"
+  ],
+  "P397": [
+   "single-best-value"
+  ],
+  "P403": [
+   "single-best-value"
+  ],
+  "P418": [
+   "single-value"
+  ],
+  "P424": [
+   "single-value"
+  ],
+  "P461": [
+   "single-value"
+  ],
+  "P470": [
+   "single-value"
+  ],
+  "P474": [
+   "single-value"
+  ],
+  "P489": [
+   "single-value"
+  ],
+  "P504": [
+   "single-best-value"
+  ],
+  "P528": [
+   "single-value"
+  ],
+  "P532": [
+   "single-best-value"
+  ],
+  "P552": [
+   "single-best-value",
+   "single-value"
+  ],
+  "P555": [
+   "single-value"
+  ],
+  "P556": [
+   "single-value"
+  ],
+  "P561": [
+   "single-value"
+  ],
+  "P562": [
+   "single-value"
+  ],
+  "P564": [
+   "single-value"
+  ],
+  "P566": [
+   "single-value"
+  ],
+  "P569": [
+   "single-best-value"
+  ],
+  "P570": [
+   "single-best-value"
+  ],
+  "P571": [
+   "single-best-value"
+  ],
+  "P576": [
+   "single-best-value"
+  ],
+  "P580": [
+   "single-best-value"
+  ],
+  "P582": [
+   "single-best-value"
+  ],
+  "P585": [
+   "single-value"
+  ],
+  "P591": [
+   "single-value"
+  ],
+  "P593": [
+   "single-value"
+  ],
+  "P606": [
+   "single-best-value"
+  ],
+  "P613": [
+   "single-best-value"
+  ],
+  "P617": [
+   "single-value"
+  ],
+  "P619": [
+   "single-value"
+  ],
+  "P621": [
+   "single-value"
+  ],
+  "P690": [
+   "single-value"
+  ],
+  "P694": [
+   "single-value"
+  ],
+  "P708": [
+   "single-value"
+  ],
+  "P711": [
+   "single-value"
+  ],
+  "P712": [
+   "single-value"
+  ],
+  "P713": [
+   "single-value"
+  ],
+  "P729": [
+   "single-value"
+  ],
+  "P730": [
+   "single-value"
+  ],
+  "P744": [
+   "single-value"
+  ],
+  "P814": [
+   "single-value"
+  ],
+  "P831": [
+   "single-best-value"
+  ],
+  "P835": [
+   "single-value"
+  ],
+  "P852": [
+   "single-value"
+  ],
+  "P853": [
+   "single-value"
+  ],
+  "P877": [
+   "single-value"
+  ],
+  "P908": [
+   "single-value"
+  ],
+  "P910": [
+   "single-best-value"
+  ],
+  "P914": [
+   "single-value"
+  ],
+  "P916": [
+   "single-value"
+  ],
+  "P935": [
+   "single-value"
+  ],
+  "P944": [
+   "single-value"
+  ],
+  "P952": [
+   "single-value"
+  ],
+  "P993": [
+   "single-value"
+  ],
+  "P994": [
+   "single-value"
+  ],
+  "P995": [
+   "single-value"
+  ],
+  "P1028": [
+   "single-value"
+  ],
+  "P1033": [
+   "single-value"
+  ],
+  "P1046": [
+   "single-best-value"
+  ],
+  "P1079": [
+   "single-value"
+  ],
+  "P1081": [
+   "single-value"
+  ],
+  "P1082": [
+   "single-best-value",
+   "single-value"
+  ],
+  "P1083": [
+   "single-value"
+  ],
+  "P1086": [
+   "single-value"
+  ],
+  "P1087": [
+   "single-value"
+  ],
+  "P1088": [
+   "single-value"
+  ],
+  "P1090": [
+   "single-best-value"
+  ],
+  "P1092": [
+   "single-value"
+  ],
+  "P1098": [
+   "single-best-value"
+  ],
+  "P1109": [
+   "single-value"
+  ],
+  "P1113": [
+   "single-value"
+  ],
+  "P1122": [
+   "single-value"
+  ],
+  "P1125": [
+   "single-best-value"
+  ],
+  "P1128": [
+   "single-value"
+  ],
+  "P1145": [
+   "single-value"
+  ],
+  "P1148": [
+   "single-value"
+  ],
+  "P1151": [
+   "single-value"
+  ],
+  "P1174": [
+   "single-value"
+  ],
+  "P1183": [
+   "single-value"
+  ],
+  "P1191": [
+   "single-best-value"
+  ],
+  "P1196": [
+   "single-value"
+  ],
+  "P1198": [
+   "single-value"
+  ],
+  "P1199": [
+   "single-value"
+  ],
+  "P1200": [
+   "single-value"
+  ],
+  "P1201": [
+   "single-value"
+  ],
+  "P1204": [
+   "single-value"
+  ],
+  "P1215": [
+   "single-value"
+  ],
+  "P1249": [
+   "single-value"
+  ],
+  "P1279": [
+   "single-best-value",
+   "single-value"
+  ],
+  "P1282": [
+   "single-value"
+  ],
+  "P1283": [
+   "single-value"
+  ],
+  "P1304": [
+   "single-value"
+  ],
+  "P1313": [
+   "single-best-value"
+  ],
+  "P1346": [
+   "single-value"
+  ],
+  "P1360": [
+   "single-value"
+  ],
+  "P1403": [
+   "single-value"
+  ],
+  "P1424": [
+   "single-value"
+  ],
+  "P1427": [
+   "single-value"
+  ],
+  "P1434": [
+   "single-value"
+  ],
+  "P1454": [
+   "single-value"
+  ],
+  "P1455": [
+   "single-value"
+  ],
+  "P1457": [
+   "single-best-value"
+  ],
+  "P1464": [
+   "single-value"
+  ],
+  "P1465": [
+   "single-value"
+  ],
+  "P1472": [
+   "single-value"
+  ],
+  "P1476": [
+   "single-best-value"
+  ],
+  "P1477": [
+   "single-best-value"
+  ],
+  "P1533": [
+   "single-value"
+  ],
+  "P1539": [
+   "single-best-value",
+   "single-value"
+  ],
+  "P1540": [
+   "single-best-value",
+   "single-value"
+  ],
+  "P1545": [
+   "single-value"
+  ],
+  "P1546": [
+   "single-value"
+  ],
+  "P1549": [
+   "single-value"
+  ],
+  "P1571": [
+   "single-value"
+  ],
+  "P1588": [
+   "single-value"
+  ],
+  "P1589": [
+   "single-value"
+  ],
+  "P1611": [
+   "single-value"
+  ],
+  "P1612": [
+   "single-value"
+  ],
+  "P1619": [
+   "single-best-value"
+  ],
+  "P1622": [
+   "single-value"
+  ],
+  "P1629": [
+   "single-value"
+  ],
+  "P1630": [
+   "single-best-value"
+  ],
+  "P1636": [
+   "single-value"
+  ],
+  "P1639": [
+   "single-value"
+  ],
+  "P1654": [
+   "single-value"
+  ],
+  "P1660": [
+   "single-value"
+  ],
+  "P1671": [
+   "single-best-value",
+   "single-value"
+  ],
+  "P1677": [
+   "single-value"
+  ],
+  "P1685": [
+   "single-best-value"
+  ],
+  "P1689": [
+   "single-value"
+  ],
+  "P1705": [
+   "single-value"
+  ],
+  "P1740": [
+   "single-value"
+  ],
+  "P1748": [
+   "single-value"
+  ],
+  "P1752": [
+   "single-value"
+  ],
+  "P1753": [
+   "single-value"
+  ],
+  "P1754": [
+   "single-best-value"
+  ],
+  "P1762": [
+   "single-value"
+  ],
+  "P1791": [
+   "single-value"
+  ],
+  "P1792": [
+   "single-value"
+  ],
+  "P1793": [
+   "single-value"
+  ],
+  "P1811": [
+   "single-value"
+  ],
+  "P1824": [
+   "single-value"
+  ],
+  "P1830": [
+   "single-value"
+  ],
+  "P1851": [
+   "single-value"
+  ],
+  "P1853": [
+   "single-best-value"
+  ],
+  "P1881": [
+   "single-value"
+  ],
+  "P1897": [
+   "single-value"
+  ],
+  "P1898": [
+   "single-value"
+  ],
+  "P1906": [
+   "single-best-value"
+  ],
+  "P1921": [
+   "single-value"
+  ],
+  "P1922": [
+   "single-value"
+  ],
+  "P1931": [
+   "single-value"
+  ],
+  "P1945": [
+   "single-value"
+  ],
+  "P1971": [
+   "single-best-value"
+  ],
+  "P1981": [
+   "single-best-value"
+  ],
+  "P1999": [
+   "single-value"
+  ],
+  "P2009": [
+   "single-value"
+  ],
+  "P2017": [
+   "single-best-value"
+  ],
+  "P2021": [
+   "single-best-value"
+  ],
+  "P2033": [
+   "single-value"
+  ],
+  "P2046": [
+   "single-best-value"
+  ],
+  "P2048": [
+   "single-best-value"
+  ],
+  "P2051": [
+   "single-best-value"
+  ],
+  "P2098": [
+   "single-value"
+  ],
+  "P2114": [
+   "single-value"
+  ],
+  "P2127": [
+   "single-value"
+  ],
+  "P2131": [
+   "single-value"
+  ],
+  "P2132": [
+   "single-value"
+  ],
+  "P2133": [
+   "single-value"
+  ],
+  "P2135": [
+   "single-value"
+  ],
+  "P2136": [
+   "single-value"
+  ],
+  "P2139": [
+   "single-value"
+  ],
+  "P2211": [
+   "single-value"
+  ],
+  "P2214": [
+   "single-best-value"
+  ],
+  "P2216": [
+   "single-best-value"
+  ],
+  "P2219": [
+   "single-value"
+  ],
+  "P2220": [
+   "single-best-value",
+   "single-value"
+  ],
+  "P2225": [
+   "single-value"
+  ],
+  "P2226": [
+   "single-value"
+  ],
+  "P2227": [
+   "single-best-value"
+  ],
+  "P2250": [
+   "single-value"
+  ],
+  "P2258": [
+   "single-value"
+  ],
+  "P2295": [
+   "single-value"
+  ],
+  "P2299": [
+   "single-value"
+  ],
+  "P2320": [
+   "single-value"
+  ],
+  "P2322": [
+   "single-value"
+  ],
+  "P2325": [
+   "single-best-value"
+  ],
+  "P2357": [
+   "single-value"
+  ],
+  "P2363": [
+   "single-value"
+  ],
+  "P2364": [
+   "single-value"
+  ],
+  "P2370": [
+   "single-value"
+  ],
+  "P2371": [
+   "single-best-value"
+  ],
+  "P2374": [
+   "single-value"
+  ],
+  "P2396": [
+   "single-value"
+  ],
+  "P2411": [
+   "single-value"
+  ],
+  "P2462": [
+   "single-value"
+  ],
+  "P2490": [
+   "single-value"
+  ],
+  "P2517": [
+   "single-value"
+  ],
+  "P2583": [
+   "single-best-value"
+  ],
+  "P2597": [
+   "single-value"
+  ],
+  "P2629": [
+   "single-value"
+  ],
+  "P2633": [
+   "single-value"
+  ],
+  "P2667": [
+   "single-value"
+  ],
+  "P2669": [
+   "single-best-value"
+  ],
+  "P2681": [
+   "single-value"
+  ],
+  "P2682": [
+   "single-value"
+  ],
+  "P2684": [
+   "single-best-value"
+  ],
+  "P2720": [
+   "single-value"
+  ],
+  "P2744": [
+   "single-value"
+  ],
+  "P2754": [
+   "single-value"
+  ],
+  "P2756": [
+   "single-value"
+  ],
+  "P2803": [
+   "single-value"
+  ],
+  "P2820": [
+   "single-value"
+  ],
+  "P2831": [
+   "single-value"
+  ],
+  "P2838": [
+   "single-best-value"
+  ],
+  "P2859": [
+   "single-value"
+  ],
+  "P2873": [
+   "single-value"
+  ],
+  "P2875": [
+   "single-value"
+  ],
+  "P2893": [
+   "single-value"
+  ],
+  "P2913": [
+   "single-value"
+  ],
+  "P3037": [
+   "single-value"
+  ],
+  "P3096": [
+   "single-value"
+  ],
+  "P3132": [
+   "single-value"
+  ],
+  "P3150": [
+   "single-best-value"
+  ],
+  "P3156": [
+   "single-value"
+  ],
+  "P3195": [
+   "single-value"
+  ],
+  "P3264": [
+   "single-value"
+  ],
+  "P3441": [
+   "single-value"
+  ],
+  "P3592": [
+   "single-value"
+  ],
+  "P3648": [
+   "single-value"
+  ],
+  "P3709": [
+   "single-value"
+  ],
+  "P3713": [
+   "single-value"
+  ],
+  "P3734": [
+   "single-value"
+  ],
+  "P3744": [
+   "single-value"
+  ],
+  "P3764": [
+   "single-value"
+  ],
+  "P3822": [
+   "single-value"
+  ],
+  "P3871": [
+   "single-value"
+  ],
+  "P3872": [
+   "single-value"
+  ],
+  "P3876": [
+   "single-value"
+  ],
+  "P3934": [
+   "single-value"
+  ],
+  "P3994": [
+   "single-best-value"
+  ],
+  "P3999": [
+   "single-best-value"
+  ],
+  "P4010": [
+   "single-value"
+  ],
+  "P4091": [
+   "single-best-value"
+  ],
+  "P4195": [
+   "single-value"
+  ],
+  "P4202": [
+   "single-value"
+  ],
+  "P4213": [
+   "single-value"
+  ],
+  "P4296": [
+   "single-best-value"
+  ],
+  "P4506": [
+   "single-value"
+  ],
+  "P4602": [
+   "single-best-value"
+  ],
+  "P4647": [
+   "single-best-value"
+  ],
+  "P4661": [
+   "single-value"
+  ],
+  "P4743": [
+   "single-value"
+  ],
+  "P4770": [
+   "single-value"
+  ],
+  "P4841": [
+   "single-value"
+  ],
+  "P4843": [
+   "single-value"
+  ],
+  "P4876": [
+   "single-value"
+  ],
+  "P4884": [
+   "single-value"
+  ],
+  "P4908": [
+   "single-best-value"
+  ],
+  "P4951": [
+   "single-value"
+  ],
+  "P4998": [
+   "single-value"
+  ],
+  "P5027": [
+   "single-value"
+  ],
+  "P5053": [
+   "single-value"
+  ],
+  "P5125": [
+   "single-value"
+  ],
+  "P5205": [
+   "single-value"
+  ],
+  "P5277": [
+   "single-value"
+  ],
+  "P5280": [
+   "single-value"
+  ],
+  "P5348": [
+   "single-best-value"
+  ],
+  "P5427": [
+   "single-value"
+  ],
+  "P5428": [
+   "single-value"
+  ],
+  "P5444": [
+   "single-value"
+  ],
+  "P5461": [
+   "single-value"
+  ],
+  "P5471": [
+   "single-value"
+  ],
+  "P5522": [
+   "single-value"
+  ],
+  "P5703": [
+   "single-value"
+  ],
+  "P5817": [
+   "single-best-value",
+   "single-value"
+  ],
+  "P5894": [
+   "single-value"
+  ],
+  "P5982": [
+   "single-value"
+  ],
+  "P5996": [
+   "single-value"
+  ],
+  "P6112": [
+   "single-best-value"
+  ],
+  "P6216": [
+   "single-value"
+  ],
+  "P6243": [
+   "single-value"
+  ],
+  "P6257": [
+   "single-best-value"
+  ],
+  "P6258": [
+   "single-best-value"
+  ],
+  "P6259": [
+   "single-value"
+  ],
+  "P6507": [
+   "single-value"
+  ],
+  "P6570": [
+   "single-value"
+  ],
+  "P6657": [
+   "single-value"
+  ],
+  "P6658": [
+   "single-value"
+  ],
+  "P6695": [
+   "single-value"
+  ],
+  "P6733": [
+   "single-value"
+  ],
+  "P6879": [
+   "single-best-value"
+  ],
+  "P6889": [
+   "single-value"
+  ],
+  "P6938": [
+   "single-value"
+  ],
+  "P6939": [
+   "single-value"
+  ],
+  "P6954": [
+   "single-value"
+  ],
+  "P7015": [
+   "single-best-value"
+  ],
+  "P7080": [
+   "single-value"
+  ],
+  "P7087": [
+   "single-value"
+  ],
+  "P7163": [
+   "single-value"
+  ],
+  "P7338": [
+   "single-value"
+  ],
+  "P7377": [
+   "single-value"
+  ],
+  "P7479": [
+   "single-value"
+  ],
+  "P7561": [
+   "single-value"
+  ],
+  "P7582": [
+   "single-value"
+  ],
+  "P7584": [
+   "single-best-value"
+  ],
+  "P7600": [
+   "single-value"
+  ],
+  "P7601": [
+   "single-value"
+  ],
+  "P8093": [
+   "single-value"
+  ],
+  "P8225": [
+   "single-value"
+  ],
+  "P8247": [
+   "single-best-value"
+  ],
+  "P8464": [
+   "single-value"
+  ],
+  "P8470": [
+   "single-value"
+  ],
+  "P8476": [
+   "single-value"
+  ],
+  "P8477": [
+   "single-value"
+  ],
+  "P8480": [
+   "single-value"
+  ],
+  "P8498": [
+   "single-value"
+  ],
+  "P8500": [
+   "single-value"
+  ],
+  "P8596": [
+   "single-value"
+  ],
+  "P8597": [
+   "single-value"
+  ],
+  "P8620": [
+   "single-value"
+  ],
+  "P8621": [
+   "single-value"
+  ],
+  "P8622": [
+   "single-value"
+  ],
+  "P8625": [
+   "single-value"
+  ],
+  "P8628": [
+   "single-value"
+  ],
+  "P8744": [
+   "single-value"
+  ],
+  "P8751": [
+   "single-value"
+  ],
+  "P8757": [
+   "single-value"
+  ],
+  "P8843": [
+   "single-value"
+  ],
+  "P8865": [
+   "single-value"
+  ],
+  "P8874": [
+   "single-value"
+  ],
+  "P8881": [
+   "single-value"
+  ],
+  "P8889": [
+   "single-best-value",
+   "single-value"
+  ],
+  "P8890": [
+   "single-value"
+  ],
+  "P8891": [
+   "single-value"
+  ],
+  "P8901": [
+   "single-value"
+  ],
+  "P8933": [
+   "single-value"
+  ],
+  "P8963": [
+   "single-value"
+  ],
+  "P8967": [
+   "single-value"
+  ],
+  "P8989": [
+   "single-value"
+  ],
+  "P9028": [
+   "single-value"
+  ],
+  "P9052": [
+   "single-value"
+  ],
+  "P9073": [
+   "single-best-value"
+  ],
+  "P9086": [
+   "single-value"
+  ],
+  "P9241": [
+   "single-value"
+  ],
+  "P9311": [
+   "single-value"
+  ],
+  "P9313": [
+   "single-value"
+  ],
+  "P9317": [
+   "single-value"
+  ],
+  "P9323": [
+   "single-value"
+  ],
+  "P9373": [
+   "single-value"
+  ],
+  "P9382": [
+   "single-value"
+  ],
+  "P9396": [
+   "single-value"
+  ],
+  "P9448": [
+   "single-best-value"
+  ],
+  "P9453": [
+   "single-value"
+  ],
+  "P9667": [
+   "single-value"
+  ],
+  "P9687": [
+   "single-value"
+  ],
+  "P9688": [
+   "single-value"
+  ],
+  "P9733": [
+   "single-value"
+  ],
+  "P9759": [
+   "single-value"
+  ],
+  "P9790": [
+   "single-value"
+  ],
+  "P9798": [
+   "single-value"
+  ],
+  "P9888": [
+   "single-value"
+  ],
+  "P9905": [
+   "single-value"
+  ],
+  "P9946": [
+   "single-best-value"
+  ],
+  "P9974": [
+   "single-value"
+  ],
+  "P9998": [
+   "single-value"
+  ],
+  "P10113": [
+   "single-value"
+  ],
+  "P10176": [
+   "single-value"
+  ],
+  "P10209": [
+   "single-best-value"
+  ],
+  "P10273": [
+   "single-value"
+  ],
+  "P10280": [
+   "single-best-value"
+  ],
+  "P10339": [
+   "single-value"
+  ],
+  "P10374": [
+   "single-value"
+  ],
+  "P10604": [
+   "single-value"
+  ],
+  "P10627": [
+   "single-value"
+  ],
+  "P10636": [
+   "single-value"
+  ],
+  "P10640": [
+   "single-value"
+  ],
+  "P10643": [
+   "single-value"
+  ],
+  "P10648": [
+   "single-value"
+  ],
+  "P10673": [
+   "single-best-value"
+  ],
+  "P10676": [
+   "single-value"
+  ],
+  "P10680": [
+   "single-value"
+  ],
+  "P10681": [
+   "single-value"
+  ],
+  "P10718": [
+   "single-value"
+  ],
+  "P10726": [
+   "single-value"
+  ],
+  "P10768": [
+   "single-best-value"
+  ],
+  "P10777": [
+   "single-value"
+  ],
+  "P10823": [
+   "single-value"
+  ],
+  "P10999": [
+   "single-best-value"
+  ],
+  "P11035": [
+   "single-value"
+  ],
+  "P11385": [
+   "single-value"
+  ],
+  "P11387": [
+   "single-value"
+  ],
+  "P11590": [
+   "single-value"
+  ],
+  "P11593": [
+   "single-value"
+  ],
+  "P11627": [
+   "single-value"
+  ],
+  "P11796": [
+   "single-best-value"
+  ],
+  "P11957": [
+   "single-value"
+  ],
+  "P11964": [
+   "single-value"
+  ],
+  "P12004": [
+   "single-best-value"
+  ],
+  "P12020": [
+   "single-best-value"
+  ],
+  "P12044": [
+   "single-value"
+  ],
+  "P12050": [
+   "single-value"
+  ],
+  "P12081": [
+   "single-value"
+  ],
+  "P12095": [
+   "single-value"
+  ],
+  "P12099": [
+   "single-value"
+  ],
+  "P12110": [
+   "single-value"
+  ],
+  "P12168": [
+   "single-value"
+  ],
+  "P12221": [
+   "single-value"
+  ],
+  "P12413": [
+   "single-value"
+  ],
+  "P12417": [
+   "single-value"
+  ],
+  "P12443": [
+   "single-value"
+  ],
+  "P12446": [
+   "single-value"
+  ],
+  "P12452": [
+   "single-best-value"
+  ],
+  "P12456": [
+   "single-value"
+  ],
+  "P12463": [
+   "single-best-value"
+  ],
+  "P12468": [
+   "single-value"
+  ],
+  "P12469": [
+   "single-value"
+  ],
+  "P12470": [
+   "single-value"
+  ],
+  "P12471": [
+   "single-value"
+  ],
+  "P12503": [
+   "single-value"
+  ],
+  "P12505": [
+   "single-value"
+  ],
+  "P12549": [
+   "single-value"
+  ],
+  "P12563": [
+   "single-value"
+  ],
+  "P12617": [
+   "single-value"
+  ],
+  "P12692": [
+   "single-value"
+  ],
+  "P12853": [
+   "single-best-value"
+  ],
+  "P12883": [
+   "single-value"
+  ],
+  "P12889": [
+   "single-value"
+  ],
+  "P13351": [
+   "single-best-value"
+  ],
+  "P13361": [
+   "single-value"
+  ],
+  "P13380": [
+   "single-value"
+  ],
+  "P13415": [
+   "single-value"
+  ],
+  "P13464": [
+   "single-value"
+  ],
+  "P13504": [
+   "single-value"
+  ],
+  "P13612": [
+   "single-value"
+  ],
+  "P13638": [
+   "single-value"
+  ],
+  "P13828": [
+   "single-value"
+  ],
+  "P13922": [
+   "single-value"
+  ]
+ }
+}

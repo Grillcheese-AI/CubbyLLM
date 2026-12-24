@@ -15,6 +15,12 @@
   timing when its mean rate saturates), turned into spikes by a seeded inhomogeneous Bernoulli draw a sample, with an absolute refractory period
   (0.75 ms) and a relative one (decaying over 1 ms). The same waveform and seed give the same spikes, bit for bit.
 
+- **The fibres as a population** (``population``, order 0131 section 17; off by default): each class's fibres a channel
+  drawn as one binomial count a sample, dead-time corrected, so a channel can hold tens of fibres at little cost; the
+  output carries ``scale`` (6 / n) for the nucleus.
+- **The efferent reflex** (``reflex.py``, order 0131's second redo): off by default (``reflex=None``); given its
+  constants (a dict), it turns each channel's hair-cell output down in steady noise, before the nerve.
+
 Wired: STANDALONE (``cubbyllm.ear.cortex``).
 """
 from __future__ import annotations
@@ -118,6 +124,22 @@ def spikes(rate: np.ndarray, fs: int = FS, seed: int = 131, abs_ms: float = 0.75
     return out.T
 
 
+def population(rate: np.ndarray, channels: int, n: int, fs: int = FS, seed: int = 131, dead_ms: float = 1.75
+               ) -> tuple[np.ndarray, list[str]]:
+    """Order 0131, section 17: each channel's fibres as a population of ``n`` (the classes' shares 1:2:3, as
+    ``FIBRES``), one binomial count a sample per class at the class's rate corrected for dead time
+    (rate / (1 + rate × ``dead_ms``)). At the sample rate, so phase locking is kept. ``rate`` is ``rates``'s
+    per-fibre output; -> (channels × 3, samples) uint8 counts, and each row's class."""
+    per = sum(FIBRES)
+    first = np.cumsum((0,) + FIBRES[:-1])                     # each class's first row in a channel's block
+    rows = (np.arange(channels)[:, None] * per + first[None, :]).reshape(-1)
+    r = rate[rows].astype(np.float64)
+    p = np.clip(r / (1.0 + r * dead_ms / 1000.0) / fs, 0.0, 1.0)
+    counts = np.tile([n * k // per for k in FIBRES], channels)[:, None]
+    out = np.random.default_rng(seed).binomial(counts, p).astype(np.uint8)
+    return out, [c.name for c in CLASSES] * channels
+
+
 @dataclass
 class Cochlea:
     channels: int = 64
@@ -125,6 +147,8 @@ class Cochlea:
     hi: float = 7500.0
     fs: int = FS
     seed: int = 131
+    reflex: dict | None = None        # the efferent reflex's constants; None (the default): off, the cochlea as before
+    population: int | None = None     # section 17: fibres a channel drawn as a population; None: today's 6 fibres
 
     def __post_init__(self) -> None:
         self.cf = erb_space(self.lo, self.hi, self.channels)
@@ -136,10 +160,19 @@ class Cochlea:
         x = scaled(x)
         bm = basilar(x, self.cf, self.fs)
         ihc = hair_cell(bm, self.fs)
+        if self.reflex is not None:
+            from .reflex import apply
+            ihc = apply(ihc, self.fs, **self.reflex)
         r, names = rates(ihc, self.fs)
+        if self.population:                                     # the nucleus sees counts scaled by 6 / n
+            sp, names = population(r, self.channels, self.population, self.fs, self.seed)
+            return {"bm": bm.astype(np.float32), "ihc": ihc.astype(np.float32), "rate": r, "spikes": sp,
+                    "cf": self.cf, "classes": names, "channel": np.repeat(np.arange(self.channels), len(CLASSES)),
+                    "scale": self.per / self.population}
         return {"bm": bm.astype(np.float32), "ihc": ihc.astype(np.float32), "rate": r,
                 "spikes": spikes(r, self.fs, self.seed), "cf": self.cf, "classes": names,
                 "channel": np.repeat(np.arange(self.channels), self.per)}
 
 
-__all__ = ["CLASSES", "Cochlea", "FIBRES", "FS", "basilar", "erb_space", "hair_cell", "rates", "scaled", "spikes"]
+__all__ = ["CLASSES", "Cochlea", "FIBRES", "FS", "basilar", "erb_space", "hair_cell", "population", "rates", "scaled",
+           "spikes"]
