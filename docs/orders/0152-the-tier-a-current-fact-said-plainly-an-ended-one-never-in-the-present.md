@@ -1,5 +1,5 @@
 # 0152 — The tier: a current fact said plainly, an ended one never in the present
-status: open; taker: Code C, now
+status: in progress; taker: Code C (2026-12-23)
 written: 2026-12-23 by Cowork · follows: 0150 (which measured it), 0017 · hypothesis: H-F2 (its M3, temporal worlds)
 
 ## Why
