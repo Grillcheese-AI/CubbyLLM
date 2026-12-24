@@ -1,5 +1,5 @@
 # 0154 — The asked relation, in either language: the host places it from the store's own labels
-status: open; taker: Code C; the causes, the mechanism and the lines are put to Cowork before it is built
+status: in progress (Code C, 2026-12-24: the causes first, item 1); taker: Code C; the causes, the mechanism and the lines are put to Cowork before it is built
 written: 2026-12-24 by Cowork · follows: 0153 (accepted the same day), 0150, 0149 · hypothesis: H-E15 (the host places every entity; here, the relation)
 
 ## Why
