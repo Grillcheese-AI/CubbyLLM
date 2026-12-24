@@ -119,6 +119,15 @@ differs from the Build or the Acceptance above, the ruling holds.
 7. **A line added:** the walked entity is the placed subject, 300 of 300. The scorer reads it from the history file.
 8. **The other lines stay.** Their ceilings on 0153's set, for the record: French at most 92 of 120 (the seat writes
    no plan on 28 dates), English about 117.
+9. **Before the freeze, on the development reads of 2026-12-24** (Code C, at `016cf239`; 0153's spent set with both
+   flags: 200 of 240 right against 87, English 114 and French 86 of 120, 0 wrong; 0150's B classes unchanged on 150
+   of 150):
+   - **The lines are not moved,** up or down. They were written before these reads.
+   - **Ruling 7 reads "on every question that is walked":** a question with no plan has no walk. 210 of 210 on the
+     development read.
+   - **A scoring rule the order lacked, as in 0152:** a fact that changed on live Wikidata since the store was
+     written is counted apart, with both values, and is neither right nor wrong. One such on the development read.
+   - **The French ceiling on 0153's set is 91,** not 92 (29 dates have no plan).
 
 ## Constraints
 - Rules in `CLAUDE.md` hold (flag-gated, < 300 lines a file, `__wiring__`, tests pin the claim, 0 wrong spoken).
