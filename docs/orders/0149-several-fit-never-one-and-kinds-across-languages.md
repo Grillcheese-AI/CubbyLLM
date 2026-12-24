@@ -38,6 +38,21 @@ On the VM's side, so it holds whatever proposes the binding.
        lexicon (they widen, they never choose), and not an other-language wording.
      - When the candidates left hold the same value, the reply says it once and names every place. When they
        differ, it shows each with its place, or refuses.
+   - **Twins, as written before the build** (Cowork 19:34, Code A's wording; changed only with Cowork's yes):
+     - **Two tables are twins** when they share a key column (the twin's first column holds the bound key, its
+       kind the same as the bound table's), and either:
+       - **look-alike names:** the tokens of their file names (folder and extension aside) and sheets are the
+         same once years (4 digits), quarters (`t1`..`t4`, `q1`..`q4`), other numbers and a closed list of copy
+         and version words are set aside (`copy copie old ancien new nouveau v version final draft brouillon
+         backup bak archive`); or
+       - **the same signature:** the same multiset of column kinds.
+     - **A column's kind:** the kind most of its cells are typed (date, id, person, org, status, amount, number,
+       text), with text made email or phone when all its values have that shape.
+     - **In a twin that holds the key,** the candidate is its one column of the bound column's kind, when it has
+       exactly one. It's then a candidate like any other: one value, said once with both places; different values,
+       unseparated, all shown, or a refusal.
+     - **A twin that holds the key with no single column of that kind:** refuse (`twin_unmatched`).
+     - **Tables that aren't twins are left alone.**
 3. **"One side" on a disagreement stays a counted row,** as ruled on round 10. No change here.
 
 Tested on made-up tables. Nothing from Cedar Row or Paysages Laforêt is used: they stay held out.

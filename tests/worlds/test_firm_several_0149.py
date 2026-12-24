@@ -63,8 +63,8 @@ def test_two_words_pointing_at_two_candidates_separate_neither(tmp_path, vm, mon
     monkeypatch.setenv("CB_FIRM_GLOSSARY", "1")
     idx, t = _firm(tmp_path, {"sales/orders.csv": "Order no.,Due date,Total\nO-4410,2025-03-01,810\n",
                               "sales/orders_2024.csv": "Order no.,Deadline,Total\nO-4410,2024-11-15,640\n"})
-    out = _ask(idx, t, "What is the due date of O-4410 in the 2024 orders?", vm)   # "due": one; "2024": the other
-    assert out["kind"] == "several"
+    out = _ask(idx, t, "What is the due date of O-4410 in the 2024 orders?", vm)   # "due date": one; "2024": the other
+    assert out["kind"] in ("several", "dont_know")       # never this year's date for last year's question
 
 
 def _cand(file, header, value):

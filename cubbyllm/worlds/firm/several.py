@@ -1,8 +1,9 @@
 """cubbyllm/worlds/firm/several.py -- several fit, never one (order 0149, fix 1; on the VM's side).
 
 After a table cell certifies for a question, every other binding of the same question is enumerated: another row of
-the thing (the same key, in any file: a look-alike table, last year's list) and another column the question's words
-fit as well (or the same header). Each candidate is certified as the first was: the VM's hop, the kind asked, no
+the thing (the same key, in any file: a look-alike table, last year's list) and another column the question
+fits as well: every word that fits the bound column fits it too (or the same header), never the row's key or its own
+name. Each candidate is certified as the first was: the VM's hop, the kind asked, no
 echo, its place read again. Then, as registered in 0149 before any build or read (Code A 18:54, Cowork 18:56):
 
 - **What separates:** a content word of the question, a whole token (numbers and codes too), case and accents
@@ -19,7 +20,7 @@ from __future__ import annotations
 
 import re
 
-from . import words as W
+from . import concepts, words as W
 
 __wiring__ = "STANDALONE"
 
@@ -35,23 +36,49 @@ def tokens(text: str) -> set[str]:
     return out
 
 
-def candidates(typed, row: dict, cell: dict, question: str, want) -> list[tuple[dict, dict]]:
-    """(row, cell) of every binding the question fits as well as the bound one, the bound one first."""
-    from .binder import hits
+def candidates(typed, row: dict, cell: dict, question: str, want) -> list[tuple[dict, dict]] | None:
+    """(row, cell) of every binding of the question, the bound one first; None when a twin table holding the key
+    has no single column of the bound column's kind (``twins``: the reply refuses).
+
+    In the bound row: a column fitting every word the bound column fits (a kind word aside when a kind is asked),
+    never the key or the thing's own name. In each twin table holding the key: its one column of the bound column's
+kind (``twins``). In each other file holding the key: the binder's own binding of the
+    question on that file alone (a look-alike table, last year's list), with no facts to fall back on; when it binds
+    nothing there, its columns of the bound column's concept (``CB_FIRM_CONCEPTS``)."""
+    import copy
+    from .binder import _kind_word, _own_names, bind, hits
     asked = W.ask(question)
     content = set(asked["content"]) | set(asked["types"])
-    fit = {w for w in content if hits(w, cell)}
-    head = W.fold(cell["header"])
+    fit = {w for w in content if hits(w, cell) and not _kind_word(w, want)}
     key = W.fold(row["key"])
     out = [(row, cell)]
-    for r in typed.rows:
-        if W.fold(r["key"]) != key:
+    for c in row["cells"][1:]:
+        if c is cell or "cell" not in c["place"] or (want and c["type"] not in want):
             continue
-        for c in r["cells"][1:]:
-            if c is cell or "cell" not in c["place"] or (want and c["type"] not in want):
-                continue
-            if W.fold(c["header"]) == head or (fit and any(hits(w, c) for w in fit)):
-                out.append((r, c))
+        if W.fold(c["value"]) == key or W.fold(c["value"]) in _own_names(row):
+            continue
+        if fit and all(hits(w, c) for w in fit):
+            out.append((row, c))
+    from . import twins
+    got, seen, refuse = twins.in_twins(typed, row, cell)  # twin tables, by structure: their one column of the kind
+    if refuse:
+        return None
+    out += [rc for rc in got if rc[1] is not cell]
+    rest = [r for r in typed.rows if (r["file"], r.get("sheet")) not in seen]
+    for file in dict.fromkeys(r["file"] for r in rest if r["file"] != row["file"] and W.fold(r["key"]) == key):
+        view = copy.copy(typed)
+        view.rows, view.facts = [r for r in rest if r["file"] == file], []
+        b = bind(view, question)
+        if b.get("bound") and not b.get("chain") and W.fold(b["row"]["key"]) == key and "cell" in b["cell"]["place"]:
+            out.append((b["row"], b["cell"]))
+        elif concepts.on() and (mine := set(concepts.of(cell["header"]))):
+            for r in view.rows:                          # the same concept under the other language's header
+                if W.fold(r["key"]) != key:
+                    continue
+                for c in r["cells"][1:]:
+                    if ("cell" in c["place"] and not (want and c["type"] not in want) and W.fold(c["value"]) != key
+                            and W.fold(c["value"]) not in _own_names(r) and mine & set(concepts.of(c["header"]))):
+                        out.append((r, c))
     return out
 
 
@@ -75,3 +102,20 @@ def separate(question: str, cands: list[tuple[dict, dict]], want) -> list[tuple[
     seps = [w for w in words if sum(w in o for o in own) == 1]
     keep = [rc for rc, o in zip(cands, own) if any(w in o for w in seps)]
     return keep if len(keep) == 1 else cands
+
+
+def elsewhere(typed, question: str, left: list[tuple[dict, dict]], want) -> bool:
+    """A question word only another file holding the key has in its path ("in the 2024 orders" while the binding is
+    in this year's): the question points at a table no binding came from, so the reply refuses."""
+    from .binder import FRAMING, _kind_word
+    key = W.fold(left[0][0]["key"])
+    files = {r["file"] for r, _c in left}
+    asked = W.ask(question)
+    words = {t for w in set(asked["content"]) | set(asked["types"]) for t in tokens(w)}
+    words = {w for w in words if w not in FRAMING and not _kind_word(w, want)} - tokens(key)
+    mine = set().union(*(own_tokens(r, c) for r, c in left))
+    for f in {r["file"] for r in typed.rows if W.fold(r["key"]) == key} - files:
+        theirs = tokens(f.replace("/", " ").replace("_", " ").replace(".", " "))
+        if any(w in theirs and w not in mine for w in words):
+            return True
+    return False

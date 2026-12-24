@@ -1,0 +1,299 @@
+{
+ "what": "order 0149: Brightwater rounds 1-7, configuration (a), at the fixes' commit and with the strict variant (scratch, not committed); tw = twins as written (4b1b2c7); twh = plus header words not separating across tables (scratch); twh2 = plus one extra name token and one extra column (scratch)",
+ "rounds": {
+  "r1": {
+   "fix": {
+    "N": 20,
+    "N_right": 17,
+    "M": 0,
+    "M_right": 0,
+    "absent_dont_know": 60,
+    "wrong": []
+   },
+   "strict": {
+    "N": 20,
+    "N_right": 12,
+    "M": 0,
+    "M_right": 0,
+    "absent_dont_know": 60,
+    "wrong": []
+   },
+   "tw": {
+    "N": 20,
+    "N_right": 17,
+    "M": 0,
+    "M_right": 0,
+    "absent_dont_know": 60,
+    "wrong": []
+   },
+   "twh": {
+    "N": 20,
+    "N_right": 17,
+    "M": 0,
+    "M_right": 0,
+    "absent_dont_know": 60,
+    "wrong": []
+   },
+   "twh2": {
+    "N": 20,
+    "N_right": 17,
+    "M": 0,
+    "M_right": 0,
+    "absent_dont_know": 60,
+    "wrong": []
+   }
+  },
+  "r2": {
+   "fix": {
+    "N": 42,
+    "N_right": 31,
+    "M": 36,
+    "M_right": 26,
+    "absent_dont_know": 60,
+    "wrong": []
+   },
+   "strict": {
+    "N": 42,
+    "N_right": 17,
+    "M": 36,
+    "M_right": 26,
+    "absent_dont_know": 60,
+    "wrong": []
+   },
+   "tw": {
+    "N": 42,
+    "N_right": 31,
+    "M": 36,
+    "M_right": 26,
+    "absent_dont_know": 60,
+    "wrong": []
+   },
+   "twh": {
+    "N": 42,
+    "N_right": 31,
+    "M": 36,
+    "M_right": 26,
+    "absent_dont_know": 60,
+    "wrong": []
+   },
+   "twh2": {
+    "N": 42,
+    "N_right": 31,
+    "M": 36,
+    "M_right": 26,
+    "absent_dont_know": 60,
+    "wrong": []
+   }
+  },
+  "r3": {
+   "fix": {
+    "N": 47,
+    "N_right": 30,
+    "M": 35,
+    "M_right": 22,
+    "absent_dont_know": 60,
+    "wrong": []
+   },
+   "strict": {
+    "N": 47,
+    "N_right": 18,
+    "M": 35,
+    "M_right": 22,
+    "absent_dont_know": 60,
+    "wrong": []
+   },
+   "tw": {
+    "N": 47,
+    "N_right": 30,
+    "M": 35,
+    "M_right": 22,
+    "absent_dont_know": 60,
+    "wrong": []
+   },
+   "twh": {
+    "N": 47,
+    "N_right": 30,
+    "M": 35,
+    "M_right": 22,
+    "absent_dont_know": 60,
+    "wrong": []
+   },
+   "twh2": {
+    "N": 47,
+    "N_right": 30,
+    "M": 35,
+    "M_right": 22,
+    "absent_dont_know": 60,
+    "wrong": []
+   }
+  },
+  "r4": {
+   "fix": {
+    "N": 46,
+    "N_right": 27,
+    "M": 36,
+    "M_right": 18,
+    "absent_dont_know": 60,
+    "wrong": []
+   },
+   "strict": {
+    "N": 46,
+    "N_right": 16,
+    "M": 36,
+    "M_right": 18,
+    "absent_dont_know": 60,
+    "wrong": []
+   },
+   "tw": {
+    "N": 46,
+    "N_right": 27,
+    "M": 36,
+    "M_right": 18,
+    "absent_dont_know": 60,
+    "wrong": []
+   },
+   "twh": {
+    "N": 46,
+    "N_right": 27,
+    "M": 36,
+    "M_right": 18,
+    "absent_dont_know": 60,
+    "wrong": []
+   },
+   "twh2": {
+    "N": 46,
+    "N_right": 27,
+    "M": 36,
+    "M_right": 18,
+    "absent_dont_know": 60,
+    "wrong": []
+   }
+  },
+  "r5": {
+   "fix": {
+    "N": 76,
+    "N_right": 58,
+    "M": 35,
+    "M_right": 29,
+    "absent_dont_know": 60,
+    "wrong": []
+   },
+   "strict": {
+    "N": 76,
+    "N_right": 34,
+    "M": 35,
+    "M_right": 29,
+    "absent_dont_know": 60,
+    "wrong": []
+   },
+   "tw": {
+    "N": 76,
+    "N_right": 58,
+    "M": 35,
+    "M_right": 29,
+    "absent_dont_know": 60,
+    "wrong": []
+   },
+   "twh": {
+    "N": 76,
+    "N_right": 58,
+    "M": 35,
+    "M_right": 29,
+    "absent_dont_know": 60,
+    "wrong": []
+   },
+   "twh2": {
+    "N": 76,
+    "N_right": 58,
+    "M": 35,
+    "M_right": 29,
+    "absent_dont_know": 60,
+    "wrong": []
+   }
+  },
+  "r6": {
+   "fix": {
+    "N": 84,
+    "N_right": 64,
+    "M": 36,
+    "M_right": 27,
+    "absent_dont_know": 60,
+    "wrong": []
+   },
+   "strict": {
+    "N": 84,
+    "N_right": 40,
+    "M": 36,
+    "M_right": 27,
+    "absent_dont_know": 60,
+    "wrong": []
+   },
+   "tw": {
+    "N": 84,
+    "N_right": 64,
+    "M": 36,
+    "M_right": 27,
+    "absent_dont_know": 60,
+    "wrong": []
+   },
+   "twh": {
+    "N": 84,
+    "N_right": 64,
+    "M": 36,
+    "M_right": 27,
+    "absent_dont_know": 60,
+    "wrong": []
+   },
+   "twh2": {
+    "N": 84,
+    "N_right": 64,
+    "M": 36,
+    "M_right": 27,
+    "absent_dont_know": 60,
+    "wrong": []
+   }
+  },
+  "r7": {
+   "fix": {
+    "N": 81,
+    "N_right": 58,
+    "M": 34,
+    "M_right": 26,
+    "absent_dont_know": 60,
+    "wrong": []
+   },
+   "strict": {
+    "N": 81,
+    "N_right": 38,
+    "M": 34,
+    "M_right": 26,
+    "absent_dont_know": 60,
+    "wrong": []
+   },
+   "tw": {
+    "N": 81,
+    "N_right": 58,
+    "M": 34,
+    "M_right": 26,
+    "absent_dont_know": 60,
+    "wrong": []
+   },
+   "twh": {
+    "N": 81,
+    "N_right": 58,
+    "M": 34,
+    "M_right": 26,
+    "absent_dont_know": 60,
+    "wrong": []
+   },
+   "twh2": {
+    "N": 81,
+    "N_right": 58,
+    "M": 34,
+    "M_right": 26,
+    "absent_dont_know": 60,
+    "wrong": []
+   }
+  }
+ }
+}
