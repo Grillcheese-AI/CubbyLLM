@@ -1,0 +1,278 @@
+{
+ "what": "order 0147 item 4, a probe for Cowork's choice (not a read): for each short name, the store's items it labels or aliases, ranked by in-links (statements in the store whose value is the item, the store's pointing_at total); sitelinks (en, fr) and statement count beside",
+ "date": "2026-12-23",
+ "names": {
+  "Mozart": {
+   "items": 51,
+   "top4": [
+    {
+     "in_links": 1691,
+     "sitelinks": 2,
+     "statements": 529,
+     "id": "Q254",
+     "label": "Wolfgang Amadeus Mozart"
+    },
+    {
+     "in_links": 29,
+     "sitelinks": 0,
+     "statements": 9,
+     "id": "Q21285811",
+     "label": "Mozart"
+    },
+    {
+     "in_links": 19,
+     "sitelinks": 0,
+     "statements": 12,
+     "id": "Q18574758",
+     "label": "Mozart"
+    },
+    {
+     "in_links": 6,
+     "sitelinks": 2,
+     "statements": 33,
+     "id": "Q1321558",
+     "label": "Mozart, l'op�ra rock"
+    }
+   ],
+   "ratio_1st_2nd": 58.3
+  },
+  "Picasso": {
+   "items": 38,
+   "top4": [
+    {
+     "in_links": 3090,
+     "sitelinks": 2,
+     "statements": 775,
+     "id": "Q5593",
+     "label": "Pablo Picasso"
+    },
+    {
+     "in_links": 44,
+     "sitelinks": 0,
+     "statements": 10,
+     "id": "Q21431120",
+     "label": "Picasso"
+    },
+    {
+     "in_links": 6,
+     "sitelinks": 1,
+     "statements": 33,
+     "id": "Q7190531",
+     "label": "Picasso"
+    },
+    {
+     "in_links": 2,
+     "sitelinks": 2,
+     "statements": 42,
+     "id": "Q153031",
+     "label": null
+    }
+   ],
+   "ratio_1st_2nd": 70.2
+  },
+  "Paris": {
+   "items": 248,
+   "top4": [
+    {
+     "in_links": 157288,
+     "sitelinks": 2,
+     "statements": 644,
+     "id": "Q90",
+     "label": "Paris"
+    },
+    {
+     "in_links": 1018,
+     "sitelinks": 2,
+     "statements": 137,
+     "id": "Q483020",
+     "label": "Paris Saint-Germain FC"
+    },
+    {
+     "in_links": 380,
+     "sitelinks": 1,
+     "statements": 26,
+     "id": "Q18331346",
+     "label": "Paris"
+    },
+    {
+     "in_links": 174,
+     "sitelinks": 2,
+     "statements": 64,
+     "id": "Q830149",
+     "label": "Paris"
+    }
+   ],
+   "ratio_1st_2nd": 154.5
+  },
+  "Georgia": {
+   "items": 49,
+   "top4": [
+    {
+     "in_links": 34141,
+     "sitelinks": 2,
+     "statements": 754,
+     "id": "Q230",
+     "label": "Georgia"
+    },
+    {
+     "in_links": 6204,
+     "sitelinks": 2,
+     "statements": 455,
+     "id": "Q1428",
+     "label": "Georgia"
+    },
+    {
+     "in_links": 987,
+     "sitelinks": 1,
+     "statements": 26,
+     "id": "Q378694",
+     "label": "Georgia"
+    },
+    {
+     "in_links": 560,
+     "sitelinks": 2,
+     "statements": 40,
+     "id": "Q4962",
+     "label": "Georgia"
+    }
+   ],
+   "ratio_1st_2nd": 5.5
+  },
+  "Victoria": {
+   "items": 368,
+   "top4": [
+    {
+     "in_links": 25120,
+     "sitelinks": 2,
+     "statements": 591,
+     "id": "Q36687",
+     "label": "Victoria"
+    },
+    {
+     "in_links": 4727,
+     "sitelinks": 0,
+     "statements": 45,
+     "id": "Q590893",
+     "label": "Victoria"
+    },
+    {
+     "in_links": 2113,
+     "sitelinks": 2,
+     "statements": 160,
+     "id": "Q2132",
+     "label": "Victoria"
+    },
+    {
+     "in_links": 1087,
+     "sitelinks": 2,
+     "statements": 400,
+     "id": "Q9439",
+     "label": "Victoria"
+    }
+   ],
+   "ratio_1st_2nd": 5.3
+  },
+  "John Smith": {
+   "items": 402,
+   "top4": [
+    {
+     "in_links": 141,
+     "sitelinks": 2,
+     "statements": 86,
+     "id": "Q6258328",
+     "label": "John Smith"
+    },
+    {
+     "in_links": 84,
+     "sitelinks": 2,
+     "statements": 105,
+     "id": "Q34358",
+     "label": "The Doctor"
+    },
+    {
+     "in_links": 82,
+     "sitelinks": 2,
+     "statements": 47,
+     "id": "Q3182476",
+     "label": "John Smith"
+    },
+    {
+     "in_links": 62,
+     "sitelinks": 2,
+     "statements": 85,
+     "id": "Q11728002",
+     "label": "John Warwick Smith"
+    }
+   ],
+   "ratio_1st_2nd": 1.7
+  },
+  "Brueghel": {
+   "items": 7,
+   "top4": [
+    {
+     "in_links": 651,
+     "sitelinks": 2,
+     "statements": 360,
+     "id": "Q209050",
+     "label": "Jan Brueghel the Elder"
+    },
+    {
+     "in_links": 238,
+     "sitelinks": 2,
+     "statements": 332,
+     "id": "Q43270",
+     "label": "Pieter Brueghel the Elder"
+    },
+    {
+     "in_links": 9,
+     "sitelinks": 2,
+     "statements": 22,
+     "id": "Q831090",
+     "label": "Brueghel"
+    },
+    {
+     "in_links": 9,
+     "sitelinks": 0,
+     "statements": 11,
+     "id": "Q29946627",
+     "label": "Brueghel"
+    }
+   ],
+   "ratio_1st_2nd": 2.7
+  },
+  "Einstein": {
+   "items": 45,
+   "top4": [
+    {
+     "in_links": 551,
+     "sitelinks": 2,
+     "statements": 615,
+     "id": "Q937",
+     "label": "Albert Einstein"
+    },
+    {
+     "in_links": 102,
+     "sitelinks": 1,
+     "statements": 19,
+     "id": "Q16834800",
+     "label": "Einstein"
+    },
+    {
+     "in_links": 33,
+     "sitelinks": 1,
+     "statements": 19,
+     "id": "Q28739649",
+     "label": "Einstein"
+    },
+    {
+     "in_links": 13,
+     "sitelinks": 0,
+     "statements": 28,
+     "id": "Q1309274",
+     "label": "Einstein"
+    }
+   ],
+   "ratio_1st_2nd": 5.4
+  }
+ }
+}
