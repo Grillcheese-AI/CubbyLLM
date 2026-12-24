@@ -1,5 +1,5 @@
 # 0152 — The tier: a current fact said plainly, an ended one never in the present
-status: review; taker: Code C (2026-12-23). The acceptance read (2026-12-24) killed it on one line: 2 ended values said in the present, both namesakes of a current state
+status: closed as read, not passed (Cowork, 2026-12-24); taker: Code C (2026-12-23)
 written: 2026-12-23 by Cowork · follows: 0150 (which measured it), 0017 · hypothesis: H-F2 (its M3, temporal worlds)
 
 ## Why
@@ -173,4 +173,12 @@ is pinned by hash and read once, on the served preset with the flag on.
 - **The relations the build never saw, all refused.** Head of state: the seat seeds "head of state" as the name and
   plans "is the" (`plan_does_not_cover_question` 25, `unknown_relation` 4, `ambiguous_relation` 1, of 30). Head of government, in French: the plan is
   "cabinet" / "country" / "policy". That is the relation side, for its own order after 0153 (Cowork, 23:16).
+- **Cowork, 2026-12-24:** killed on the registered line (2 ended values said in the present, both certified). The
+  tier did what it was built to do: on the 38 ended questions whose name is one item's, 36 were said in the past,
+  2 were refused and none was said in the present. Both kills are a shared name placed on today's state by the
+  asked relation, with no ask-back. That is placement, and it goes into 0153 before its freeze. The tier is read
+  again on a fresh set once 0153 is frozen, under its own order.
+  - The set is spent. `CB_STATEMENT_TIME` stays off for users.
+  - The score file of the read is left as written. Its `changed_fact` on the Gambie row is wrong, as said above:
+    it is the right value of another item.
 
