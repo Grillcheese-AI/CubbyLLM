@@ -324,7 +324,7 @@ use all the data we can for the prototype which is still not public".
   - **Still out, by a rule Nick set for each and hasn't lifted:**
     - WorldReasoner (0142's canary stays);
     - EM-DAT (his personal licence: his research runs on his machine, results only);
-    - Mitchell's book and the history books (counts only);
+    - Mitchell's book (counts only; it isn't in the cache);
     - `conversations_svc`, until Nick says whose conversations they are (his rule: no client data).
   - **Out:** MELD (a show's scripts).
   - Unchanged: no fact is written by a model.
@@ -337,6 +337,32 @@ use all the data we can for the prototype which is still not public".
   - the mix log keeps the tokens of each source and each class, and the Report gives each class's share;
   - the builder drops a class by one option.
   - 0142's files aren't touched; the class lives in the manifest and in this run's mix builder.
+- **Nick, the same day, on the pinned token cache: "these are all needed".** All 13 shards go in the run; none is
+  dropped. Cowork had listed the history books as out, and that was wrong: it went against the rule Nick set on
+  2026-10-22 (`docs/RIGHTS.local.md`, "Internal vs public"), that internal builds train on everything we hold, all
+  books included.
+  - **The cache, as counted by Cowork on disk:** 13 shards, 17,744,604,983 tokens (70.98 GB), one tokenizer
+    (`grillcheese_bbpe128k`), all built on 2026-07-30.
+  - **Three shards hold books:** `books` (7,552 files: factual, fiction, history, science), `kbtxt` (2,157) and
+    `verified_facts` (4,321, retail history books among them). Together 2,134,499,964 tokens, 12.0% of the cache.
+    The rights tracker says which works are cleared.
+  - **A fifth licence class:** held, not cleared (books, by the rights tracker). A public trunk is retrained on
+    cleared sources only, as that rule says.
+  - **All 13 are in the mix at their pinned weights** (step 4b). Whether the run sees every token is a matter of
+    the rate: one pass of the cache alone over the trunk's 214 hours needs about 23,000 tokens a second, before the
+    new shards. If the first rented hour gives less, each source is scaled by the same factor; none is cut.
+  - **On AWS:** the shards go to a private bucket with public access blocked, and are deleted from it when the
+    run ends. Only the final weights, the last checkpoint and the logs come home, as step 4d says.
+- **Nick, the same day, on order 0079's chat sessions: "these too".** The folder he named holds the sessions'
+  prompts and logs (219 files, under 1 MB). What they produced is in 0079's work folder: 995 conversation files
+  between a user and Cubby, drafted by models through the step tool, each Cubby turn passed by the host's checks.
+  - **They go in the run,** as conversation in Cubby's own character. Class: model-written (the drafting models'
+    terms go on the lawyer's list before a public release, as `docs/RIGHTS.local.md` does for other model output).
+    Code A reports how many conversations are kept, their tokens, and the pilot's beside them.
+  - **No held or test set of any order enters the mix.** For conversation that means 0079's 40 held
+    conversations and the held pool of Topical-Chat that their openers come from, its blind, dev and reads sets,
+    Nick's own set, and the emotion read's held set. Topical-Chat goes in without that pool. Code A lists every
+    held and spent set it keeps out, with the mix in step 4b.
 
 ## Out of scope
 - The reality world's laws and the imagine-or-build split (0145).
