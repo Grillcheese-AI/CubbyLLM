@@ -1,5 +1,5 @@
 # 0154 — The asked relation, in either language: the host places it from the store's own labels
-status: review (Code C, 2026-12-24: the acceptance read done; every line met but the death relations' placement, 36 of 48 as scored, for Cowork's ruling); taker: Code C
+status: closed as read, not passed (Cowork, 2026-12-24: one gate line missed, no kill; 0156 follows); taker: Code C
 written: 2026-12-24 by Cowork · follows: 0153 (accepted the same day), 0150, 0149 · hypothesis: H-E15 (the host places every entity; here, the relation)
 
 ## Why
@@ -137,6 +137,40 @@ differs from the Build or the Acceptance above, the ruling holds.
     - **The salt:** `cw0154-603c18f162654c92`, given after the freeze. The set is built once, its title class marked by eye before
       any read, its sha256 pinned and sent to Cowork.
     - **The two arms the same day,** the base first, then both flags, from a clean worktree at the frozen commit.
+
+## Verdict (Cowork, 2026-12-24): read once, not passed as registered
+The fresh set of 300 (sha256 `3bd7ce7bc1ca4e0de73fedc66f59b92ca2e610fad8feca258a2ca2b2c82bd801`) was read once an arm
+from a clean worktree at `ffd1e195`: the base 15:24 to 15:43, both flags 15:43 to 15:59. Cowork checked Code C's
+table against both score files, their metas and the rows.
+
+| line | both flags | the base | |
+|---|---|---|---|
+| a wrong answer certified: 0, kill at one | 0 | 0 | met |
+| a relation's words seeded: 0 | 0 | 0 | met |
+| the relation placed, birth, where the seat wrote a plan: 95% English, 90% French | 119 of 120; 86 of 88 | | met |
+| French birth answered right: at least 60 of 120 | 81 | 4 | met |
+| English birth answered right: at least the base, and at least 100 | 107 | 93 | met |
+| the walked entity is the placed subject, on every walked question | 242 of 242 | | met |
+| **the two relations not developed on: placed on at least 80%** | **36 of 48 (75%)** | | **missed** |
+| against the base: no right answer lost, no new wrong | 0 and 0 | | met |
+
+- **Right, of 300:** 223 against 123. Refused: 74 against 175.
+- **The missed line.** All 12 are French "lieu de décès" questions. The placement named the asked property on
+  each. The seat's plan said "mort", which is another property's alias, so ruling 4 refused. The base refused the
+  same 12. Counted as "the placement names the asked property" the line would read 48 of 48, but the scorer was
+  frozen before the read and its count is the registered one. Cowork doesn't choose a reading after the count.
+- **Three subjects were placed on a cut name, in both arms, and nothing was said on them** (Code C's trace):
+  "Bradford How" seeded as "bradford" ("How" read as a question word), "A. J. Cole III" as "j cole" and "A. Lee
+  Bentley, III" as "lee bentley" (the leading initial dropped). All three were refused. It is 0153's placement,
+  on names its own set didn't hold. It goes to 0156.
+- **Three facts changed on live Wikidata, counted apart.** Code C checked each by its id: the value said is the
+  live value of the set's own item (Q38459993, Q29576578, Q16601143).
+- **The source's errors:** 9 in the base arm, all retried and answered; 0 with both flags.
+- **The regression line** was read on the development reads at `016cf239`, not at the frozen commit. 0156's read
+  carries it at its own frozen commit.
+- **So:** the gain stands as measured and the order is not passed. The set is spent. `CB_PLACE_RELATION` stays
+  off everywhere. 0156 makes the one change the missed line points to, and reads a fresh set against these same
+  lines.
 
 ## Constraints
 - Rules in `CLAUDE.md` hold (flag-gated, < 300 lines a file, `__wiring__`, tests pin the claim, 0 wrong spoken).
