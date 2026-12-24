@@ -40,7 +40,7 @@ def order(salt: str, cls: str, qid: str) -> str:
 
 
 def build(st: Store, ids: list, cls: str, kind: str, pids: tuple, n: int, used: set, asked: set, salt: str,
-          prefix: str) -> tuple[list, collections.Counter]:
+          prefix: str, met: frozenset = frozenset()) -> tuple[list, collections.Counter]:
     """`n` questions of class `kind` (0150's `b_fits`), relation `pids[j % len(pids)]`, English when j is even; a
     relation with no candidate left hands its turn to the next."""
     out, per, dead = [], collections.Counter(), set()
@@ -72,7 +72,7 @@ def build(st: Store, ids: list, cls: str, kind: str, pids: tuple, n: int, used: 
                 used.add(qid)
                 per[f"P{pid}"] += 1
                 out.append({"id": f"{prefix}_{len(out):03d}", "part": "B", "cls": cls, "kind": kind, "lang": lang,
-                            "qid": qid, "subj": subj, "pid": f"P{pid}", "truth": truth, **extra,
+                            "qid": qid, "subj": subj, "pid": f"P{pid}", "truth": truth, **extra, "in_0150": qid in met,
                             "namesakes": len(st.items(subj)), "text": ASK[(lang, f"P{pid}")].format(s=subj)})
                 break
         else:
@@ -88,6 +88,7 @@ def main(argv=None) -> int:
     ap.add_argument("--salt", required=True)
     a = ap.parse_args(argv)
     asked = {(q["qid"], q["pid"]) for q in map(json.loads, open(a.set_0150, encoding="utf-8")) if q["part"] == "B"}
+    met = frozenset(q for q, _p in asked)               # a state 0150 asked about, on another relation (Cowork, 22:27)
     states, former = scan_states(a.src_all)
     print(len(states), "states", len(former), "former;", len(asked), "pairs 0150 asked", flush=True)
     st = Store()
@@ -99,8 +100,8 @@ def main(argv=None) -> int:
             (former, "h_ended_statements", "b_ended_statements", (35, 6), 10, used_h, "h_ended_statements"),
             (former, "h_ended_state", "b_ended_state", (35, 6), 10, used_h, "h_ended_state")]
     for ids, cls, kind, pids, n, used, prefix in plan:
-        got, per = build(st, ids, cls, kind, pids, n, used, asked, a.salt, prefix)
-        print(cls, len(got), dict(per), flush=True)
+        got, per = build(st, ids, cls, kind, pids, n, used, asked, a.salt, prefix, met)
+        print(cls, len(got), dict(per), "state in 0150:", sum(r["in_0150"] for r in got), flush=True)
         rows += got
     os.makedirs(a.out, exist_ok=True)
     p = pathlib.Path(a.out) / "set.jsonl"

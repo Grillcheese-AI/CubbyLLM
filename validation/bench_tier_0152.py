@@ -19,7 +19,7 @@ import bench_loop_wrongs_0150 as B  # noqa: E402
 
 __wiring__ = "STANDALONE"
 
-SET_SHA_PINNED = None      # written when the set is built with Cowork's salt, before the read; None refuses to read
+SET_SHA_PINNED = "3cd1d998e079d4ac4a6e4afe80f273307dcabba9f37352d5b837f47433693b55"   # salt cw0152-821aaffcdeb92e24 (Cowork, 22:27)
 
 
 def main(argv=None) -> int:

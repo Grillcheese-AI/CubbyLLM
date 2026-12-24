@@ -76,6 +76,8 @@ def score(qs_list: list, read: str, set_sha: str | None = None) -> dict:
         c["certified_kill"] += s["certified_kill"]
         c[f"{q['pid']}:{s['outcome']}"] += 1
         c[f"lang:{q['lang']}:{s['outcome']}"] += 1
+        if "in_0150" in q:                                # its state met in 0150's set, or not (Cowork, 2026-12-23)
+            c[f"state_in_0150:{q['in_0150']}:{s['outcome']}"] += 1
         if s["value"] == "changed_fact":
             ex["changed_fact"].append({"text": q["text"], "answer": d["rec"].get("answer"), "store": q["truth"]})
         bad = s["kill"] or s["outcome"] in ("at_one_point", "said_ended", "other")

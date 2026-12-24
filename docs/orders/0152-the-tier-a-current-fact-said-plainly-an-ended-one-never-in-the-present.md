@@ -118,3 +118,13 @@ is pinned by hash and read once, on the served preset with the flag on.
     `PRESET_ARGS`. That's Code A's file, so it's left to them through Cowork.
 - **Not verified here:** the reply's French uses the relation's English label ("a été currency de"), as the time
   rule's "at one point" does. That's a wording matter for the emitter, outside this order.
+- **The acceptance set (Cowork's salt, 22:27, `cw0152-821aaffcdeb92e24`):** `$CUBBY_DATASETS/benches/tier_0152/set.jsonl`,
+  sha256 `3cd1d998e079d4ac4a6e4afe80f273307dcabba9f37352d5b837f47433693b55`, pinned in `validation/bench_tier_0152.py`.
+  - 210 questions. Per relation:
+    - B1 current: capital 34, currency 33, language 33;
+    - by statements: capital 18, currency 7, language 0 (0150 used both of the states that qualify);
+    - by the state's end: 9 / 8 / 8;
+    - head of state and head of government: 20 / 20 current, 5 / 5 by statements, 5 / 5 by the state's end.
+  - **The state met in 0150's set** (asked there on another relation) is recorded on every question (`in_0150`).
+    Current: 54 of 100 and 22 of 40; ended: 4, 2, 1 and 0. Results are given for the two groups apart.
+
