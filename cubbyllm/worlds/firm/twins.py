@@ -68,9 +68,11 @@ def are_twins(typed, a: tuple, b: tuple) -> bool:
     kb = next(iter(tb["kinds"].values()), None)
     if ka != kb:
         return False
-    if name_tokens(*a) == name_tokens(*b):
+    na, nb = name_tokens(*a), name_tokens(*b)          # the same, or one the other's plus exactly one (B, fitted)
+    if na == nb or (na and nb and (na <= nb or nb <= na) and len(na ^ nb) == 1):
         return True
-    return collections.Counter(ta["kinds"].values()) == collections.Counter(tb["kinds"].values())
+    ca, cb = collections.Counter(ta["kinds"].values()), collections.Counter(tb["kinds"].values())
+    return sum(((ca - cb) + (cb - ca)).values()) <= 1   # kinds differing by at most one column (B, fitted)
 
 
 def in_twins(typed, row: dict, cell: dict) -> tuple[list[tuple[dict, dict]], list[tuple], bool]:

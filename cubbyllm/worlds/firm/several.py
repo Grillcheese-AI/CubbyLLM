@@ -98,7 +98,8 @@ def separate(question: str, cands: list[tuple[dict, dict]], want) -> list[tuple[
     asked = W.ask(question)
     words = {t for w in set(asked["content"]) | set(asked["types"]) for t in tokens(w)}
     words = {w for w in words if w not in FRAMING and not _kind_word(w, want)}
-    own = [own_tokens(r, c) for r, c in cands]
+    spans = len({(r["file"], r.get("sheet")) for r, _c in cands}) > 1   # across tables, a header never separates
+    own = [own_tokens(r, c) - (tokens(c["header"]) if spans else set()) for r, c in cands]
     seps = [w for w in words if sum(w in o for o in own) == 1]
     keep = [rc for rc, o in zip(cands, own) if any(w in o for w in seps)]
     return keep if len(keep) == 1 else cands

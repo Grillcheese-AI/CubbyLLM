@@ -53,6 +53,12 @@ On the VM's side, so it holds whatever proposes the binding.
        unseparated, all shown, or a refusal.
      - **A twin that holds the key with no single column of that kind:** refuse (`twin_unmatched`).
      - **Tables that aren't twins are left alone.**
+     - **Changed after the measurement, on Cowork's yes (19:52):**
+       - **A:** between candidates from different tables, paths, sheets and row cells separate; headers don't
+         (the header word is what bound the attribute).
+       - **B, recorded as fitted to dev's twins:** names also look alike when one's tokens are the other's plus
+         exactly one; signatures also match when the kinds differ by at most one column. Read 1 can't judge B
+         (the same generator makes its twins); read 2's firm gets hand-written twins from Cowork.
 3. **"One side" on a disagreement stays a counted row,** as ruled on round 10. No change here.
 
 Tested on made-up tables. Nothing from Cedar Row or Paysages Laforêt is used: they stay held out.

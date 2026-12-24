@@ -38,8 +38,6 @@ def test_name_tokens_set_aside_years_quarters_numbers_and_copy_words():
     assert twins.name_tokens("orders.csv", None) != twins.name_tokens("orders_north.csv", None)
 
 
-@pytest.mark.xfail(reason="as written, the asked word in the bound header separates it from its twin (put to Cowork)",
-                   strict=True)
 def test_a_lookalike_twin_under_another_language_header_shows_both(tmp_path, vm):
     idx, t = _firm(tmp_path, {"sales/orders.csv": "Order no.,Due date,Total\nO-1,2025-03-01,810\n",
                               "sales/orders_2024.csv": "Order no.,Échéance,Montant\nO-1,2024-11-15,640\n"})
@@ -47,8 +45,6 @@ def test_a_lookalike_twin_under_another_language_header_shows_both(tmp_path, vm)
     assert out["kind"] == "several" and {v["value"] for v in out["values"]} == {"810", "640"}
 
 
-@pytest.mark.xfail(reason="as written, the asked word in the bound header separates it from its twin (put to Cowork)",
-                   strict=True)
 def test_a_same_signature_twin_with_one_value_is_said_once_with_both_places(tmp_path, vm):
     idx, t = _firm(tmp_path, {"sales/orders.csv": "Order no.,Due date,Total\nO-1,2025-03-01,810\n",
                               "sales/north.csv": "Order no.,Échéance,Montant\nO-1,2024-11-15,810\n"})
