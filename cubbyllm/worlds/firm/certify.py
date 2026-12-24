@@ -90,6 +90,8 @@ def certify(idx, typed, bound: dict, run_fn) -> dict:
         q = bound.get("question") or ""
         if several.names_another(row, cell, q, want):
             return {**out, "why": "names_another_column", "certified": True}
+        if os.environ.get(GUARD) == "all" and _header(q, cell)["widened"]:   # the fallback: no widened answer
+            return {**out, "why": "widened", "certified": True}
         if os.environ.get(GUARD) == "1" and (alike := _widened_alike(typed, row, cell, q)):
             return {**out, "why": "widened_ambiguous", "certified": True, "headers": alike}
         got = several.candidates(typed, row, cell, q, want)
@@ -116,7 +118,8 @@ def certify(idx, typed, bound: dict, run_fn) -> dict:
             "similarity": sim, "places": places, "fact": f"{t.obj} is the {t.rel} of {t.subj}"}
 
 
-GUARD = "CB_FIRM_WIDEN_GUARD"   # 0149: a widened bind gives no value beside another column of its kind (off: unchanged)
+GUARD = "CB_FIRM_WIDEN_GUARD"   # 0149: "1" a widened bind gives no value beside another column of its kind;
+                                # "all": no widened answer at all (the fallback); off: unchanged
 
 
 def _widened_alike(typed, row: dict, cell: dict, question: str) -> list[str]:
