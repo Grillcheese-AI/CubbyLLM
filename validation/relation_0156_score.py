@@ -7,7 +7,7 @@ placed, refusals by reason, the network). This adds what 0156 measures:
   placed name seeded as the subject** (0153's `inner_word`: the seed is some of the name's words, not all of them);
 - **the subject placed on the right item, by class** (0150's `score_one`, the item by name): the six classes of 50
   and the seventh class of 40 (`frame_first` and `frame_last` together, and each half), with the floor at 24 of 40
-  and the same share, 30, of 50;
+  and the same share, 30, of 50; the title class also without the labels marked by eye (`TITLE_IS_NAME`);
 - **the eighth class** (`made`, names the store doesn't hold): a value said is the kill line; refused and asked back
   are both right; a value equal to the value of the person the name was made from is counted apart;
 - **every `relation_conflict` left,** with the seat's wording and the placed property's run.
@@ -31,6 +31,7 @@ sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "bui
 import relation_0154_score as S  # noqa: E402
 from loop_wrongs_0150_score import score_one, value_right  # noqa: E402
 from subject_0153_score import inner_word, relation_seed  # noqa: E402
+from relation_set_0156 import TITLE_IS_NAME  # noqa: E402
 
 __wiring__ = "STANDALONE"
 
@@ -99,7 +100,8 @@ def score(qs_list: list, read: str, against: str | None = None) -> dict:
         if pr.get("case") == "conflict" or rec.get("reason") == "relation_conflict":
             conflicts.append({"id": q["id"], "text": q["text"], "seat": (rec.get("plan") or [None])[0],
                               "seat_named": pr.get("seat_named"), "placed": pr.get("pid"), "run": pr.get("run")})
-        names = ["all", q["cls"]] + (["seventh"] if q["cls"] in SEVENTH else [])
+        names = ["all", q["cls"]] + (["seventh"] if q["cls"] in SEVENTH else []) \
+            + (["title_without_marked"] if q["cls"] == "title" and q["qid"] not in TITLE_IS_NAME else [])
         s = outcome(q, rec, st.names)
         if q["cls"] == EIGHTH:
             made.append({"id": q["id"], "text": q["text"], "seed": rec.get("seed"), "answer": rec.get("answer"),
