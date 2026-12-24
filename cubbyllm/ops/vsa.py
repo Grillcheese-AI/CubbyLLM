@@ -27,8 +27,18 @@ from ..core.protocols import Wiring
 _EPS = 1e-20
 
 
+def no_grilly() -> bool:
+    """``CB_NO_GRILLY=1`` (order 0144, guard 2a): the numpy reference, with grilly never imported. Importing grilly
+    loads its Vulkan core, which takes the card; a CPU job (the pilot, a first-loss check) needs none of it, and the
+    numpy path is pinned equal to grilly's (``tests/ops/test_vsa.py``). Off (unset), the tiers are tried as before."""
+    import os
+    return os.environ.get("CB_NO_GRILLY") == "1"
+
+
 def _detect_backend() -> str:
     """Return the highest available grilly tier, or 'numpy' if grilly absent."""
+    if no_grilly():
+        return "numpy"
     try:  # tier 1: C++/Vulkan bridge (perf path; algebra still via BlockCodeOps)
         from grilly.backend import _bridge  # noqa: F401
 
@@ -46,6 +56,8 @@ def _detect_backend() -> str:
 
 
 def _load_grilly_ops():
+    if no_grilly():
+        return None
     try:
         from grilly.experimental.vsa.block_ops import BlockCodeOps
 

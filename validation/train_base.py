@@ -598,6 +598,12 @@ def make_fns(model: CubbyModel, vocab: int, dev):
         return loss
 
     def tok_loss_fn(x, y):
+        if fused:                                    # CB_FUSED_CE=1: the validation through the same fused loss (0144
+            ids = x.ids if isinstance(x, Tokens) else x      # guard 2a; unfused it held 18 GiB of logits on the pilot)
+            with torch.no_grad(), torch.autocast("cuda", dtype=torch.bfloat16, enabled=amp):
+                h = model.features(ids)
+            return fused_ce.token_losses(h * temp if temp != 1.0 else h, model.head._codes(), y,
+                                         dtype=torch.bfloat16 if amp else None)
         with torch.no_grad(), torch.autocast("cuda", dtype=torch.bfloat16, enabled=amp):
             logits = forward_batch(model, x)
             return F.cross_entropy(logits.float().reshape(-1, vocab), y.reshape(-1),

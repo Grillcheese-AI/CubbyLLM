@@ -15,7 +15,8 @@ else h's.
 The loss is the same function as ``F.cross_entropy(h @ W.T, y)`` (mean over the positions whose target is not
 ``ignore_index``); only the memory changes. Pure torch (no kernel to build), so every card runs it.
 
-Wired: WIRED (``validation/train_base.py`` with ``CB_FUSED_CE=1``; off by default, the full path unchanged).
+Wired: WIRED (``validation/train_base.py`` with ``CB_FUSED_CE=1``, its training loss and, since order 0144's guard 2a,
+its validation pass; off by default, the full path unchanged).
 """
 from __future__ import annotations
 
@@ -105,4 +106,25 @@ def chunked_cross_entropy(h, w, y, chunk: int = CHUNK, ignore_index: int = -100,
                             grad and h.requires_grad, grad and w.requires_grad)
 
 
-__all__ = ["CHUNK", "chunked_cross_entropy", "on"]
+
+def token_losses(h, w, y, chunk: int = CHUNK, ignore_index: int = -100, dtype=None):
+    """Each position's cross-entropy of ``h @ w.T`` against ``y`` (shape ``y``), the logits never stored beyond one
+    chunk: the validation pass's loss (order 0144, guard 2a). Unfused, the pilot's val held 8 x 2,048 x 128k logits
+    and their fp32 copy, 18.0 GiB against 6.8 in training. Without grad only; the same values as
+    ``F.cross_entropy(h @ w.T, y, reduction="none")`` (0 where ``y`` is ``ignore_index``)."""
+    import torch
+    dt = _dtype(h, dtype)
+    hf, yf = h.reshape(-1, h.shape[-1]), y.reshape(-1)
+    out = torch.empty(yf.shape[0], dtype=torch.float32, device=h.device)
+    with torch.no_grad(), torch.autocast(device_type=h.device.type, enabled=False):
+        wd = w.to(dt)
+        for i in range(0, hf.shape[0], int(chunk)):
+            logits = (hf[i:i + chunk].to(dt) @ wd.T).float()
+            yc = yf[i:i + chunk]
+            keep = yc != ignore_index
+            tgt = logits.gather(1, torch.where(keep, yc, torch.zeros_like(yc)).unsqueeze(1)).squeeze(1)
+            out[i:i + chunk] = torch.where(keep, torch.logsumexp(logits, 1) - tgt, torch.zeros_like(tgt))
+    return out.reshape(y.shape)
+
+
+__all__ = ["CHUNK", "chunked_cross_entropy", "on", "token_losses"]

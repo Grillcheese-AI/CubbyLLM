@@ -47,6 +47,15 @@ def build_model(meta: dict, dev, seed: int = 0, grad_checkpoint: bool = False) -
     bind = BindingHead()
     emb = HybridEmbedding(v, d)
     tied = bool(meta.get("tie_embed", False))
+    if tied:
+        # Order 0144, guard 2a: the shared table starts at rows of norm 1, not sqrt(d). h carries the input token's
+        # own row through the residual, so the tied head (1/sqrt(d)) scored that token at |e|^2/sqrt(d) = sqrt(d):
+        # it was the top logit at every position and the first loss was sqrt(d) (22.6 at d 512, 39 at d 1,536), not
+        # ln(V). Scaled, it scores 1/sqrt(d) and the first loss is ln(V) at every width (validation/logs/
+        # first_loss_0144_2026-12-24.json); in place, so no random draw moves. A loaded checkpoint replaces it; the
+        # separate-tables arm is untouched.
+        with torch.no_grad():
+            emb.core.weight.mul_(float(d) ** -0.5)
     head = (TopKRetrievalHead(emb.core.weight, learnable=True, tied_to=emb.core)
             if tied else TopKRetrievalHead(torch.randn(v, d) * 0.02, learnable=True))
     sp = spatial_link(meta)

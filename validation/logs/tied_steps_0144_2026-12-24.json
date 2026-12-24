@@ -1,0 +1,121 @@
+{
+ "order": "0144",
+ "guard": "2a",
+ "shape": "pilot (d 512, L 8)",
+ "S": 256,
+ "B": 4,
+ "steps": 60,
+ "shard": "books.u32 of the pinned cache",
+ "optimizer": "AdamW 0.9/0.95, wd 0.1 on matrices, warmup 10 to 6e-4, clip 1.0",
+ "script": "validation/tied_steps_0144.py; this run was its scratch copy before the build fix (arms then named tied / tied_scaled / untied)",
+ "arms": [
+  {
+   "arm": "tied_unscaled (as built before guard 2a)",
+   "held": [
+    [
+     0,
+     22.214
+    ],
+    [
+     20,
+     13.748
+    ],
+    [
+     40,
+     10.64
+    ],
+    [
+     60,
+     9.893
+    ]
+   ],
+   "train_first5": [
+    22.646,
+    21.798,
+    21.175,
+    19.659,
+    20.196
+   ],
+   "train_last5": [
+    9.954,
+    10.321,
+    9.219,
+    9.187,
+    9.357
+   ],
+   "seconds": 153.1
+  },
+  {
+   "arm": "tied (as built now: table x 1/sqrt(d))",
+   "held": [
+    [
+     0,
+     11.759
+    ],
+    [
+     20,
+     9.551
+    ],
+    [
+     40,
+     8.892
+    ],
+    [
+     60,
+     8.603
+    ]
+   ],
+   "train_first5": [
+    11.761,
+    11.758,
+    11.754,
+    11.749,
+    11.745
+   ],
+   "train_last5": [
+    7.909,
+    8.633,
+    7.71,
+    7.566,
+    7.769
+   ],
+   "seconds": 159.8
+  },
+  {
+   "arm": "untied",
+   "held": [
+    [
+     0,
+     11.874
+    ],
+    [
+     20,
+     9.272
+    ],
+    [
+     40,
+     8.741
+    ],
+    [
+     60,
+     8.618
+    ]
+   ],
+   "train_first5": [
+    11.883,
+    11.828,
+    11.774,
+    11.728,
+    11.699
+   ],
+   "train_last5": [
+    7.729,
+    8.546,
+    7.403,
+    7.3,
+    7.528
+   ],
+   "seconds": 176.5
+  }
+ ]
+}
