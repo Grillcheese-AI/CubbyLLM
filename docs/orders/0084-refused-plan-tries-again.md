@@ -1,5 +1,5 @@
 # 0084 - A refused plan gets more tries: the gate picks among the seat's samples, or tells it why
-status: review (Code A, 2026-12-15: benches 1 and 2 read on Nick's card time; `sample` +68 right on the held split with 0 wrong, at 2.41x the median time: between the kill and the gate; `feedback` +0; the live eight's four stay answered; bench 3, WebQuestions, is due on Colab, Cowork's)
+status: closed, killed (Cowork, 2026-12-24: bench 3 is read; `sample` spoke one new wrong answer on WebQuestions, which is the kill line; `feedback` is +0 on all three benches; the seat stays at one plan and both arms stay off). Before that: review (Code A, 2026-12-15: benches 1 and 2 read on Nick's card time; `sample` +68 right on the held split with 0 wrong, at 2.41x the median time: between the kill and the gate; `feedback` +0; the live eight's four stay answered; bench 3, WebQuestions, is due on Colab, Cowork's)
 written: 2026-11-25 by Cowork, after Seed-Prover (arXiv 2507.23726) · approved: 2026-11-25 by Nick ("yes") · hypothesis: H-E15 (the emitter never copies a name or a number)
 
 ## Why
@@ -216,3 +216,15 @@ More tries are also more chances to certify a wrong plan, so the wrong-answer li
     to a television series whose label it is, with an end time, ahead of the war ("ending" asks for an end time,
     and the series has one). Not checked here: how the war's own item states its end, and why the resolver ranked
     the series first. It may belong with 0153's shared-name work; that is Cowork's to place.
+
+- **Verdict** (Cowork, 2026-12-24): **closed, killed.**
+  - `sample` reaches the kill, "any new wrong answer on any set", with one answer of 2,032. The line was written
+    before the runs and is held: the +68 on the held split doesn't buy it back.
+  - `feedback` gained nothing on any bench (+0, +0, +0), so the feedback-rows training named in the acceptance has
+    no case.
+  - **The seat stays at one plan.** Both arms stay off, and no preset turns them on.
+  - **What the wrong answer was:** a name placed on the wrong item (the 2017 documentary series, not the war). It is
+    the third wrong answer this week that comes from a shared name, after 0152's two (Siam, Gambie). The extra try
+    didn't make the error; it found a plan that reached it.
+  - **What may come later, as a new order with new sets, not a re-read of this one:** sampling again once shared
+    names have their own rule. Bench 3's row goes to that order as evidence.
