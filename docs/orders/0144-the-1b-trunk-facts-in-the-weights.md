@@ -197,6 +197,13 @@ Nick, 2026-12-24: "now that our amazon aws quotas are increased we can finally t
     - **What its first three steps showed (Code A, 2026-12-24, `94de28af`): the tied head starts too sharp.** The
       first losses were 22.5, 19.6 and 18.4, against ln(128,000) = 11.76. The logits' spread at the start was about
       4.6, and a spread of 4.6 over a uniform target costs about 10.6 nats, which is the gap.
+      - **That explanation was Cowork's and it was wrong. The cause, measured by Code A the same day**
+        (`validation/first_loss_0144.py`, one forward on the CPU): the trunk is an identity at the start, so the
+        state is the input token's own row, and the shared table scores it against itself. The top logit is the
+        input token at 100% of positions, at 22.63 = √512. The other logits' spread is 1.07, about 0.6 nats.
+      - **It grows with the width:** √1,536 = 39.2 at the approved shape.
+      - The separate-tables arm starts at 11.85.
+      - **0143's tied arm has never been trained:** its bake-off didn't run. The pilot is its first training.
     - **Guard 2a, added before the pilot runs and before any rented hour:**
       - the cause is traced (how 0143's tied arm sets the shared table, and whether its own runs started the same);
       - the tied arm's start is fixed, with a test;
@@ -206,6 +213,15 @@ Nick, 2026-12-24: "now that our amazon aws quotas are increased we can finally t
     - **The validation pass goes through the same fused loss as training,** with a test that the two losses agree.
       Unfused, it held 18.0 GiB on the pilot's shape against 6.8 GiB in training.
     - **The pilot runs after both,** not before: a night on a start known to be wrong shows nothing.
+    - **The fix taken (Code A's proposal):** the shared table is scaled by 1/√d at build, in the tied arm only, with
+      no new random draw. The input token then scores about 1 at any width.
+      - Its cost: the trunk's input is √d smaller than in the separate-tables arm. So a 30-step check on real
+        tokens runs on the CPU for three arms (tied as it was, tied fixed, separate tables), before the pilot.
+      - Held back: keeping the input's scale by multiplying the embedding by √d on the way in. It is tried only if
+        the fixed tied arm learns slower than the separate-tables arm in that check or in the pilot.
+    - **The tied arm's place in the 1B is no longer taken for granted.** It rests on the pilot and on the pair of
+      runs in the small rented session (tied against separate tables). Code A counts a separate-tables shape near
+      the approved size, so that the other choice is ready if the pair says so.
   - **A step this order missed: the reads at home need base-v2 in grilly2.** Step 5 reads the 1B on the home card,
     and grilly2's cubby model has none of base-v2's four pieces. Code A ports them for inference, with a parity
     test against torch at d 512, L 8, and says before any long run if a piece looks hard on Vulkan. The work stays
