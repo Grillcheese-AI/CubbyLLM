@@ -213,6 +213,6 @@ More tries are also more chances to certify a wrong plan, so the wrong-answer li
     answer on any set" is reached for `sample` (it was +68 on the held split in bench 1). `feedback` adds nothing
     here (+0, as in benches 1 and 2). The verdict on the order is Cowork's.
   - **What the wrong answer shows** (found on the way, not fixed here): the name "vietnam war", lowercased, went
-    to a television series whose label it is, with an end time, ahead of the war. The resolver's choice is the
-    seat's plan's ("ending" asks for an end time, and the series has one; the war's item states its end as P582
-    too). It is the namesake class 0153 works on (the subject placed by the host); worth its row there.
+    to a television series whose label it is, with an end time, ahead of the war ("ending" asks for an end time,
+    and the series has one). Not checked here: how the war's own item states its end, and why the resolver ranked
+    the series first. It may belong with 0153's shared-name work; that is Cowork's to place.
