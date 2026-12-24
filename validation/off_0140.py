@@ -1,6 +1,5 @@
-"""Order 0140's "Off: byte-identical on 0104's development turns": the served brain (0118's: cubby-stack's ``cubby``
-preset and its flags, with the two it gained on 2026-12-15 that 0118's copy lacks, ``PRESET_NOW``; ``--web off``, no
-harness, ``CB_CLIENT_MODE`` unset) plays 0104's 40 development conversations
+"""Order 0140's "Off: byte-identical on 0104's development turns": the served brain (cubby-stack's ``cubby``
+preset and its flags, read from the stack at boot, ``served_preset``, order 0151; ``--web off``, no harness, ``CB_CLIENT_MODE`` unset) plays 0104's 40 development conversations
 (150 user turns) through the board's path (``post._board_turn``, ``use_ask``: the door 0140 put under the harness), in
 order on one boot; per turn the sha256 of what is said, of the certified part (0118's ``certified``), the kind and the
 route. ``compare`` counts the turns that differ between two plays.
@@ -21,7 +20,8 @@ data as they are, so only the code under test differs.
 Hashes only: no turn's text leaves the data root. Wired: STANDALONE (a measurement).
 
 Run it from a clean worktree checked out at a commit (Cowork, 2026-12-23): nothing written in master's tree
-may reach a run, booted or loaded. Point ``CUBBY_DATA`` at master's data root for the same lock and caches.
+may reach a run, booted or loaded. Point ``CUBBY_DATA`` at the folder that holds the data (master's
+``standin/data/out``), for the same lock and caches: the boot stops when it lacks them (order 0151).
 """
 from __future__ import annotations
 
@@ -62,8 +62,6 @@ def fresh_store(out: str) -> tuple:
     return ("--chat-store", str(p))
 
 
-# cubby-stack's stack.py since 2026-12-15 (orders 0135 and 0132): 0118's PRESET_ENV is its copy of 2026-12-10. Without
-# CB_PREMISE_CHECK the harness's boot check refuses to serve (a stated premise the store does not hold is answered).
 MIN_FREE_GB = 8
 
 
@@ -72,18 +70,14 @@ def free_gb() -> float:
     return psutil.virtual_memory().available / 2 ** 30
 
 
-PRESET_NOW = {"CB_PREMISE_CHECK": "1", "CB_NAP_WARMUP": "1"}
-
-
-def boot(before: str | None, extra: tuple = ()):
+def boot(before: str | None, extra: tuple = (), log=None):
     import talk_modes_0118 as T
-    os.environ.update(PRESET_NOW)
     if not before:
-        return T.brain_served(extra=extra)
+        return T.brain_served(extra=extra, log=log)
     files = _swapped(before)
     _git("checkout", before, "--", *files)
     try:
-        brain = T.brain_served(extra=extra)
+        brain = T.brain_served(extra=extra, log=log)
         for n in files:                                  # every swapped module in memory before the files go back
             importlib.import_module(n[:-3].replace("/", "."))
     finally:
@@ -102,7 +96,7 @@ def play(out: str, dev: str | None, before: str | None) -> None:
     convs = [json.loads(x) for x in open(dev or data_dir("chat_0079_dev/dev_set.jsonl"), encoding="utf-8")]
     with hold("code-a: 0140 off check" + (f" (before: {before})" if before else "")):
         t0 = time.perf_counter()
-        brain = boot(before, fresh_store(out))
+        brain = boot(before, fresh_store(out), log=out)
         n = T.instrument(brain)
         print(f"booted in {time.perf_counter() - t0:.0f}s", flush=True)
         with open(out, "w", encoding="utf-8") as f:
@@ -173,7 +167,7 @@ def client(out: str, log: str, dev: str | None, lookups: str = "", set_a: int = 
     stopped = None
     with hold("code-a: 0140 client mode (" + (f"lookup {lookups}" if lookups else "nothing out") + ")"):
         t0 = time.perf_counter()
-        brain = boot(None, fresh_store(out))
+        brain = boot(None, fresh_store(out), log=out)
         from cubby_serve import audit, client_mode, egress
         assert egress.installed() and brain.harness is not None
         if firm:
@@ -210,7 +204,7 @@ def client(out: str, log: str, dev: str | None, lookups: str = "", set_a: int = 
     res = {"what": "order 0140: client mode on the served brain, the board's path: " + (
                f"one lookup on ({lookups}), set A's first {set_a} questions, {plant} planted as the firm's text"
                if lookups else "nothing out (lookups off), 0104's development turns"),
-           "turns": len(texts), "guard_after_boot": boot_st, "guard_after_turns": st,
+           "booted": [brain.preset_record], "turns": len(texts), "guard_after_boot": boot_st, "guard_after_turns": st,
            "os_remote_sockets": sorted(set(remote)), "planted_outside_call": planted,
            "refusal_rows_after_planted": egress.stats()["refused"] - st["refused"],
            "lookup_rows": {"sent": len(sent), "refused": collections.Counter(r["verdict"] for r in rows if r["verdict"] != "sent"),
@@ -239,7 +233,8 @@ def compare(a: str, b: str, out: str, also: str | None = None) -> dict:
                    "the board's path: cubby_serve before 0140 vs now, the rest of the checkout and data the same",
            "turns": [len(A), len(B)], "compared": list(keys), "differ": len(diff) + abs(len(A) - len(B)),
            "differ_ids": diff, "kinds": {k: sum(1 for x in B if str(x["kind"]) == k) for k in sorted({str(x["kind"]) for x in B})},
-           "mean_t_s": [round(sum(x["t_s"] for x in Z) / max(len(Z), 1), 3) for Z in (A, B)]}
+           "mean_t_s": [round(sum(x["t_s"] for x in Z) / max(len(Z), 1), 3) for Z in (A, B)],
+           "booted": [__import__("served_preset").booted(p) for p in (a, b)]}             # order 0151
     if also:                                             # a second play of the same code: the noise between boots
         C = load(also)
         res["same_code_differ"] = sum(1 for x, y in zip(B, C) if not same(x, y)) + abs(len(B) - len(C))

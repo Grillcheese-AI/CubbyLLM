@@ -41,8 +41,7 @@ __wiring__ = "STANDALONE"
 ROOT = pathlib.Path(__file__).resolve().parents[1]
 sys.path[:0] = [str(ROOT), str(ROOT / "validation")]
 LOGS = ROOT / "validation" / "logs"
-PRESET_ENV = {"CB_OPENER_VIEW": "1", "CB_TALK_LINES": "1", "CB_CUBBY_RECORD": "1", "CB_CHAT_NO_LOOP": "1",
-              "CB_CHAT_ABILITIES": "1"}                  # cubby-stack's built-in "cubby" preset (stack.py)
+# the served preset's arguments and flags: read from cubby-stack at each boot (served_preset, order 0151)
 FLAGS = ("CB_WD_PARALLEL", "CB_WARM_BOOT")
 from exp_0092_rows import Counted, fresh_rows, searched  # noqa: E402 -- the questions; the fetch's count
 
@@ -51,10 +50,14 @@ def rows_file(arm: str) -> pathlib.Path:
     return LOGS / f"_exp_0092_{arm}.rows.jsonl"
 
 
-def boot(a, cache: pathlib.Path, extra: tuple = ()):
+def boot(a, cache: pathlib.Path, extra: tuple = (), log=None):
+    import served_preset
     for k in FLAGS:
         os.environ.pop(k, None)
-    os.environ.update(PRESET_ENV, CB_STAGE_TIMES="1")
+    served_preset.check_data_root()
+    before = served_preset.booted(log) if log else []
+    preset_args, flags, rec = served_preset.preset(before[0]["sha"] if before else None)
+    os.environ.update(flags, CB_STAGE_TIMES="1")
     if a.arm == "on":
         os.environ.update({k: "1" for k in FLAGS})
     if a.arm == "pair":                                  # the warm-up is a boot's: on for the one boot both loops share
@@ -63,15 +66,16 @@ def boot(a, cache: pathlib.Path, extra: tuple = ()):
     d = WikidataSource.__init__.__defaults__              # the source's cache folder: this run's own, empty
     WikidataSource.__init__.__defaults__ = (str(cache),) + d[1:]
     from cubby_serve import cli
-    from cubbyllm.local_paths import expand
-    models = expand("$CUBBY_MODELS")
-    argv = ["--cubby450m", f"{models}/base450m_cont/grilly", "--emitter-adapter", f"{models}/emitter/cubby450m_v12e_w_step_cont",
-            "--talk-adapter", f"{models}/base450m_cont/talk_v3a", "--ask", "--history", "", "--chat-store", "", "--no-board"]
+    argv = preset_args + ["--history", "", "--chat-store", "", "--no-board"]
     argv += (["--web", a.web] if a.web else []) + list(extra)   # extra: another read's arguments (0094: --world events)
     sap = cli.parser()
     t = time.perf_counter()
     args = sap.parse_args(argv)
     brain = cli.boot(args, sap)
+    brain.preset_record = rec
+    if log:
+        with open(served_preset.sidecar(log), "a", encoding="utf-8") as f:
+            f.write(json.dumps({"at": time.strftime("%Y-%m-%dT%H:%M:%S"), **rec}) + "\n")
     return brain, time.perf_counter() - t, args
 
 
@@ -94,7 +98,7 @@ def run_pair(a) -> None:
     counted = {s: Counted(lp.source.fetch) for s, lp in loops.items()}   # read from here: a wrapper around the
     for s, lp in loops.items():                          # fetch (the stage times') copies its attributes once
         lp.source.fetch = counted[s]
-    head = {"arm": "pair", "boot_s": round(boot_s, 2), "warm": getattr(brain, "warm", None), "card": device_name(),
+    head = {"arm": "pair", "booted": brain.preset_record, "boot_s": round(boot_s, 2), "warm": getattr(brain, "warm", None), "card": device_name(),
             "web": "off" if off.web is None else off.web.backend.name, "fresh_drawn_against": len(seen),
             "date": datetime.date.today().isoformat()}
     print(json.dumps(head), flush=True)
@@ -148,7 +152,7 @@ def run_arm(a) -> None:
     brain, boot_s, _args = boot(a, cache)
     loop = brain.ask_loop
     web = getattr(loop, "web", None)
-    head = {"arm": a.arm, "flags": {k: os.environ.get(k) for k in FLAGS}, "boot_s": round(boot_s, 2),
+    head = {"arm": a.arm, "booted": brain.preset_record, "flags": {k: os.environ.get(k) for k in FLAGS}, "boot_s": round(boot_s, 2),
             "web": getattr(getattr(web, "backend", None), "name", None) if web else "off", "card": device_name(),
             "fresh_drawn_against": len(seen), "date": datetime.date.today().isoformat()}
     print(json.dumps(head), flush=True)

@@ -71,14 +71,9 @@ def pick(per_half: int, seed: int) -> list[dict]:
 
 def boot():
     import talk_modes_0118 as T
-    from cubby_serve import cli
-    from cubbyllm.local_paths import value
-    os.environ.update(T.PRESET_ENV, CB_ASK_MEMORY="1", CB_ASK_MEMORY_WRITE="1")
     (OUT / "memory").mkdir(parents=True, exist_ok=True)
-    ap = cli.parser()
-    args = ap.parse_args([a.replace("{models}", str(value("CUBBY_MODELS"))) for a in T.PRESET_ARGS]
-                         + ["--web", "off", "--memory", str(OUT / "memory"), "--history", ""])
-    brain = cli.boot(args, ap)
+    brain = T.brain_served(extra=("--memory", str(OUT / "memory"), "--history", ""), log=OUT / "turns",
+                           env={"CB_ASK_MEMORY": "1", "CB_ASK_MEMORY_WRITE": "1"})
     return brain, T.instrument(brain)
 
 
@@ -153,9 +148,11 @@ def tomorrow(chunk: int) -> None:
 
 
 def read(out: str) -> dict:
+    import served_preset as P
     items = {json.loads(x)["id"]: json.loads(x) for x in open(OUT / "items.jsonl", encoding="utf-8")}
     t0, pr, t1 = _done(OUT / "today.jsonl"), _done(OUT / "practised.jsonl"), _done(OUT / "tomorrow.jsonl")
-    res = {"order": "0132", "step": 2, "hypothesis": "H-A22", "what": "practice in downtime on a replay of 0054's day",
+    res = {"booted": P.booted(OUT / "turns"),                                            # order 0151
+           "order": "0132", "step": 2, "hypothesis": "H-A22", "what": "practice in downtime on a replay of 0054's day",
            "date": time.strftime("%Y-%m-%d"), "items": len(items), "halves": {}}
     for h in ("dev", "gate"):
         ids = [i for i, it in items.items() if it["half"] == h and i in t0 and i in t1]

@@ -189,3 +189,4 @@ More tries are also more chances to certify a wrong plan, so the wrong-answer li
   - Bench 3 on Colab: whose notebook, and when.
   - Whether a gain of +11 points at 2.4x the time is worth a line of its own. Moving the 1.5x line after this
     read would move a line after seeing it, so that is Cowork's and Nick's.
+- **2026-12-23 (order 0151): which Cubby these numbers describe.** Bench 3 doesn't boot a preset: it loads its own seat (`SEAT`: `base450m_cont` with the `v12e` emitter). Since 2026-12-18 16:30 the served base is `base450m_entity_0109`, so bench 3 measures the earlier seat. It isn't changed here (0151's constraint).

@@ -107,7 +107,9 @@ def main(argv=None) -> None:
     a = ap.parse_args(argv)
     meta = {k: json.load(open(IN / f"{k}.json")) for k in ("draw", "prepare") if (IN / f"{k}.json").exists()}
     a_rows, b_rows = load("a"), load("b")
-    res = {"order": "0118", "sets": meta, "set_a": set_a(a_rows) if a_rows else None, "set_b": set_b(b_rows) if b_rows else None}
+    import served_preset
+    res = {"order": "0118", "sets": meta, "set_a": set_a(a_rows) if a_rows else None, "set_b": set_b(b_rows) if b_rows else None,
+           "booted": {w: served_preset.booted(IN / f"turns_{w}.jsonl") for w in ("a", "b")}}   # order 0151
     kill = []
     for name in ("set_a", "set_b"):
         r = res[name]

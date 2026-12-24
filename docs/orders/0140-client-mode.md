@@ -166,3 +166,4 @@ count was not run either (see below).
   - Should the other runners' `PRESET_ENV` follow the served preset (one copy, read from cubby-stack's
     `BUILTIN_PRESETS`), or stay pinned per order?
   - Should the board's real chat store be cleaned of test turns? Moved aside, not deleted; that's Nick's store.
+- **2026-12-23 (order 0151): which Cubby these numbers describe.** The off check and the client runs of 2026-12-16 booted 0118's copy with the two 2026-12-15 flags: the served seat and flags of that day. The firm run of 2026-12-23 booted the same, while the stack served `base450m_entity_0109` with `cubby450m_s0_entity`, so it describes the earlier seat.

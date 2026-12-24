@@ -218,3 +218,4 @@ boundary this Report named before the run, and is met against the talk seat's me
     answered turns.
 - **Questions:** for Cowork, which wording of the speed line to read (the amended one is missed by 0.3 ms, the
   original met); and Nick's call on the default mode, which stays unset.
+- **2026-12-23 (order 0151): which Cubby these numbers describe.** Sets A and B (2026-12-11) booted 0118's copy: `base450m_cont`, `v12e` and `talk_v3a` with seven flags, the seat and flags the stack served that day.

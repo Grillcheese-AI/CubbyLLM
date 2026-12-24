@@ -203,3 +203,4 @@ question. Under the kill line, **agreeing with a false premise is a wrong answer
   - The follow-up order's frames and fresh natural set (Cowork's).
   - Whether the loop should record the item of every fact it hands out (it would let guard 1 decide short names
     without the store's fallback).
+- **2026-12-23 (order 0151): which Cubby these numbers describe.** Every claims run (2026-12-23) booted 0118's copy of the preset: `base450m_cont` with the `v12e` emitter and `talk_v3a`, and the served flags. The stack had served `base450m_entity_0109` with `cubby450m_s0_entity` in both seats since 2026-12-18 16:30, so the numbers describe the earlier seat. Code C's dry run for 0150 gives the same two wrongs on the served one. 0147 reads the claim checks again on the served seat.

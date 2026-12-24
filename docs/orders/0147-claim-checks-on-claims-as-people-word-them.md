@@ -22,6 +22,12 @@ for, so you can see what it checked.
 4. **Present facts read as "at one point"** (twelve capitals), which costs a true claim its "yes."
 5. **Two French phrasings aren't read.**
 
+**Two things learned on 2026-12-23, before the build:**
+- **0017's lines were read on another seat.** Its bench booted the harness's copy of the preset (`base450m_cont`),
+  not the entity seat served since 2026-12-18 (0151's audit). This order's reads boot the stack's preset.
+- **Causes 3 and 4 are now measured (0150) and have their own orders,** Code C's: 0152 (the tier) and 0153 (the
+  subject). They are built beside this one. The Report says which of them were merged when the build froze.
+
 ## Build (Code A)
 Mechanisms only. No wording frame is added for a claim seen in a set (0139 and 0148 showed where that road ends).
 1. **The loop records the item of every fact it hands out:** the subject's item, the relation, the value's item, and
@@ -51,7 +57,8 @@ Mechanisms only. No wording frame is added for a claim seen in a set (0139 and 0
   - True claims confirmed: at least 9 of 15.
   - False and near claims corrected, with the store's value: at least 15 of 30.
   - English and French are reported apart; the lines are on all.
-- **Regression:** the store bench still passes every line of 0017.
+- **Regression:** 0017's store bench is read once on the served preset before any change, as the baseline, and
+  again after. It passes every line of 0017, and no line is lower than the baseline.
 - **The served preset** mounts the store and turns `CB_CLAIM_CHECK` on only when every line above is met. Until then
   the flag stays off, as now.
 

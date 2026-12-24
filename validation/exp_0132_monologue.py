@@ -131,11 +131,11 @@ def run(a) -> None:
     qs, convs = set_a(), dev_convs()
     cache = LOGS / f"_0132_cache_{a.arm}_{time.strftime('%Y%m%d_%H%M%S')}"
     cache.mkdir(parents=True)
-    brain, boot_s, _ = boot(argparse.Namespace(arm="off", web="off"), cache)
+    out = LOGS / f"_exp_0132_{a.arm}_{time.strftime('%Y-%m-%d')}.jsonl"
+    brain, boot_s, _ = boot(argparse.Namespace(arm="off", web="off"), cache, log=out)
     if a.arm == "on":
         os.environ["CB_MONOLOGUE"] = "1"                 # read at each turn (talk_turn.run)
     from system_eval.grade import verdict
-    out = LOGS / f"_exp_0132_{a.arm}_{time.strftime('%Y-%m-%d')}.jsonl"
     print(json.dumps({"arm": a.arm, "boot_s": round(boot_s, 1), "set_a": len(qs), "dev": len(convs)}), flush=True)
     with out.open("w", encoding="utf-8") as f:
         for q in qs[: a.first or None]:
@@ -168,7 +168,9 @@ def report(a) -> None:
     load = lambda arm: {(r["set"], r["id"]): r for r in map(json.loads, open(LOGS / f"_exp_0132_{arm}_{day}.jsonl",
                                                                               encoding="utf-8"))}
     off, on = load("off"), load("on")
-    out = {"order": "0132", "step": 3, "date": day, "set_a_sha": SET_A_SHA}
+    import served_preset
+    out = {"order": "0132", "step": 3, "date": day, "set_a_sha": SET_A_SHA,
+           "booted": {arm: served_preset.booted(LOGS / f"_exp_0132_{arm}_{day}.jsonl") for arm in ("off", "on")}}
     for s in ("a", "dev"):
         keys = [k for k in off if k[0] == s and k in on]
         same_said = sum(off[k]["said_sha"] == on[k]["said_sha"] for k in keys)

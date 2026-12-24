@@ -591,3 +591,4 @@ grilly2 as before, the runners unchanged. The first runs' folders were moved asi
   turns spend so little of the budget that halving it has nothing to cut, so the line would be another null.
   Choosing heavier turns to make it bind would choose the test after seeing it, so none were chosen. The line
   reopens, with a line written first, when a served change makes turns spend more (0017's checks, for one).
+- **2026-12-23 (order 0151): which Cubby these numbers describe.** The cold and the line reads (2026-12-14, and 2026-12-15 before 10:34) booted 0118's copy, the seat and flags the stack served those days (`CB_PREMISE_CHECK` and `CB_NAP_WARMUP` came later on 2026-12-15).

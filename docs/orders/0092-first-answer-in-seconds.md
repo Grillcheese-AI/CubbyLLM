@@ -327,3 +327,4 @@ kill is not hit.
      needs about 30 ms a step at 64 steps, or a cap near 32 tokens (25 words, under the sheet's 30). The decode step
      is question 2's grilly2 order. Keep `CB_TALK_CAP` (shorter, more passing replies) for the preset? That is
      Nick's call. `CB_TALK_EARLY` adds nothing at this length.
+- **2026-12-23 (order 0151): which Cubby these numbers describe.** `exp_0092_serving` (2026-12-03) booted `base450m_cont`, `v12e` and `talk_v3a` with the five flags the stack then served: the served seat and flags of that day.
