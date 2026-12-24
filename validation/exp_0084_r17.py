@@ -1,4 +1,4 @@
-# Order 0084 is closed, killed (2026-12-24): cubbyllm.reasoning.seat_retry (CB_SEAT_RETRY) left the code; 13ccddc1 is the last commit that has it, so run this script there.
+# Order 0084 is closed, killed (2026-12-24): cubbyllm.reasoning.seat_retry (CB_SEAT_RETRY) left the code; 13ccddc1 is the last commit that has it (and this script's test, tests/validation/test_exp_0084_r17.py), so run it there.
 """exp_0084_r17 -- order 0084's held-split bench: the gen-3 held split (seed 7, 600), the 450M programs seat as 0081's
 arm A read it (``CB_EMIT_TRIE=off``), and on every refusal the seat may try again under each ``CB_SEAT_RETRY`` arm.
 
