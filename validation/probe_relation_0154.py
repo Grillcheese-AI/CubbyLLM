@@ -1,13 +1,19 @@
-"""Order 0154, item 1 (the causes, before anything is built): where the asked relation could be placed from the
-question's own words, against the property table alone (Wikidata's labels and aliases, English and French, as data).
-
-For each question of a set: blank the subject's words (the set's `subj`, so this measures the relation alone, with the
-subject given), then take the longest run of the remaining words (up to 6) that the table names, skipping a run whose
-first or last word is a frame word (an article, a question word, a joint such as "of" / "de": the frame, never the
-relation). Every run of that length is kept: one property among them is "right" or "other", more than one is
-"several" (a refusal). Nothing here is wired; it is a probe, run by hand:
+"""Order 0154: where the asked relation could be placed from the question's own words, against the property table
+alone (Wikidata's labels and aliases, English and French, as data). Nothing here is wired; a probe, run by hand:
 
     python validation/probe_relation_0154.py <set.jsonl> [<set.jsonl> ...]
+
+The subject is given (the set's `subj`, found in the question), so this measures the relation alone.
+
+Version 2 (Cowork's rulings on the proposal, 2026-12-24):
+- **The frame comes from the placement:** the run is the longest run the table names that ENDS AT THE JOINT before
+  the subject ("of" / "de" ..., 0153's `place_subject.OF`). A question that puts no joint before its subject places
+  nothing ("form").
+- **One property, by the label first (ruling 2):** a run that is a property's label (either language) is that
+  property, whatever it is also an alias of; a run that is no label and exactly one property's alias is that
+  property; anything else is "several".
+- **A word left over stops it (ruling 3),** read two ways, both counted: (a) any word outside the subject, the run and
+  `plan_verify._FRAME_AND_JOINT`; (b) only a left-over digit or a word of some label or alias in the table.
 """
 from __future__ import annotations
 
@@ -16,60 +22,81 @@ import json
 import re
 import sys
 
-from cubbyllm.sources.wikidata_aliases import PROPERTY_TABLE, property_aliases
+from cubbyllm.reasoning.place_subject import OF
+from cubbyllm.reasoning.plan_verify import _FRAME_AND_JOINT
+from cubbyllm.reasoning.planner import normalize
+from cubbyllm.sources.wikidata_aliases import PROPERTY_TABLE
 
 __wiring__ = "STANDALONE"
-
-# the frame, never the relation: articles, question words, the verb, the joint before the subject
-EDGE = {"the", "a", "an", "of", "what", "which", "who", "where", "when", "is", "was",
-        "de", "du", "des", "d", "la", "le", "les", "l", "quel", "quelle", "est", "était"}
 
 
 def words(s: str) -> list[str]:
     return re.sub(r"[^\w]+", " ", s.lower()).split()     # accents kept: the table's keys keep them
 
 
-def place(pa, text: str, subj: str):
-    """(length, [(run, properties)]) of the longest runs the table names, or None."""
+def table():
+    t = json.loads(PROPERTY_TABLE.read_text(encoding="utf-8"))
+    label, by_label, by_alias, vocab = {}, collections.defaultdict(set), collections.defaultdict(set), set()
+    for pid, p in t["properties"].items():
+        label[pid] = p["label"].get("en")
+        for lang in ("en", "fr"):
+            if p["label"].get(lang):
+                by_label[normalize(p["label"][lang])].add(pid)
+            for a in p["aliases"].get(lang, []):
+                by_alias[normalize(a)].add(pid)
+        for text in [*(p["label"].values()), *(a for v in p["aliases"].values() for a in v)]:
+            vocab.update(words(text))
+    return t, label, by_label, by_alias, vocab
+
+
+def place(T, text: str, subj: str):
+    """{case, pid, run, left} for one question; case: form / none / label / alias / several."""
+    _, label, by_label, by_alias, vocab = T
     w, sw = words(text), words(subj)
-    for i in range(len(w) - len(sw) + 1):
-        if w[i:i + len(sw)] == sw:
-            w = w[:i] + ["\0"] * len(sw) + w[i + len(sw):]
-            break
-    for n in range(min(6, len(w)), 0, -1):
-        got = []
-        for i in range(len(w) - n + 1):
-            run = w[i:i + n]
-            if "\0" in run or run[0] in EDGE or run[-1] in EDGE:
-                continue
-            r = pa.relations(" ".join(run))
-            if r:
-                got.append((" ".join(run), r))
-        if got:
-            return n, got
-    return None
+    at = next((i for i in range(len(w) - len(sw) + 1) if w[i:i + len(sw)] == sw), None)
+    if at is None or at == 0 or w[at - 1] not in OF:
+        return {"case": "form"}
+    j = at - 1                                            # the joint; the run ends right before it
+    for n in range(min(6, j), 0, -1):
+        run = " ".join(w[j - n:j])
+        key = normalize(run)
+        lab, ali = by_label.get(key, set()), by_alias.get(key, set())
+        if not lab and not ali:
+            continue
+        if len(lab) == 1:
+            case, pid = "label", next(iter(lab))
+        elif not lab and len(ali) == 1:
+            case, pid = "alias", next(iter(ali))
+        else:
+            return {"case": "several", "run": run, "props": sorted(lab or ali)}
+        rest = w[:j - n] + w[at + len(sw):]               # outside the run, the joint and the subject
+        left_a = [x for x in rest if x not in _FRAME_AND_JOINT]
+        left_b = [x for x in left_a if x.isdigit() or x in vocab]
+        return {"case": case, "pid": pid, "run": run, "left_a": left_a, "left_b": left_b}
+    return {"case": "none"}
 
 
 def main(paths: list[str]) -> None:
-    pa = property_aliases()
-    table = json.loads(PROPERTY_TABLE.read_text(encoding="utf-8"))
-    label = {pid: p["label"].get("en") for pid, p in table["properties"].items()}
-    print(f"property table: {table.get('source')}, fetched {table.get('fetched')}, {table.get('n_properties')} properties")
+    T = table()
+    print(f"property table: {T[0].get('source')}, fetched {T[0].get('fetched')}, {T[0].get('n_properties')} properties")
     for path in paths:
         c, ex = collections.Counter(), {}
         for line in open(path, encoding="utf-8"):
             q = json.loads(line)
-            b = place(pa, q["text"], q["subj"])
-            props = {x for _, r in b[1] for x in r} if b else set()
-            k = "none" if not b else ("right" if props == {label[q["pid"]]} else ("several" if len(props) > 1 else "other"))
+            r = place(T, q["text"], q["subj"])
+            k = r["case"]
+            if k in ("label", "alias"):
+                k += ": right" if r["pid"] == q["pid"] else f": WRONG ({r['pid']})"
+                k += "; stops under (a)" if r["left_a"] else ""
+                k += "; stops under (b)" if r["left_b"] else ""
             c[(q["lang"], q["pid"], k)] += 1
-            if k != "right":
-                ex.setdefault((q["lang"], q["pid"], k), (q["text"], b))
+            ex.setdefault((q["lang"], q["pid"], k), (q["text"], r))
         print(f"== {path}")
         for key, v in sorted(c.items()):
-            print(f"  {v:3d} {key[0]} {key[1]} ({label[key[1]]}): {key[2]}")
-        for key, (t, b) in sorted(ex.items()):
-            print(f"  e.g. {key}: {t!r} -> {b}")
+            print(f"  {v:3d} {key[0]} {key[1]} ({T[1][key[1]]}): {key[2]}")
+        for key, (t, r) in sorted(ex.items()):
+            if not key[2].endswith("right") or "stops" in key[2]:
+                print(f"  e.g. {key}: {t!r} -> {r}")
 
 
 if __name__ == "__main__":

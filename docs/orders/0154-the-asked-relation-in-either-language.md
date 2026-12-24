@@ -243,6 +243,30 @@ differs from the Build or the Acceptance above, the ruling holds.
     coverage).
   - **A seed's line should read the walked entity, not only the record's seed.** I'd add "the walked entity is
     the placed subject: 240 of 240" (Jon Kolb's case). The scorer gets it from the history file.
+- **Ruling 2 counted before the build (Cowork asked first; no code yet).** `validation/probe_relation_0154.py`,
+  version 2: the run ends at the joint before the subject, and the label comes first. Log:
+  [`probe_relation_0154_v2_2026-12-24.txt`](../../validation/logs/probe_relation_0154_v2_2026-12-24.txt). The
+  subject is given.
+  - **By case:**
+    - **One label:** every question of 0150's, 0152's and 0153's sets.
+    - **One alias:** none on the sets. Among the extra wordings: "lieu de décès" and "date de décès" are aliases
+      of P20 and P570; "birth date" is P569's.
+    - **Several:** none.
+  - **Placed on the wrong property, by ruling 2 alone: 30, all on 0152's set.** French "Qui est le chef du
+    gouvernement de X ?" (P6): the run that ends at the joint is "gouvernement", the French label of P5054.
+    "chef du gouvernement" is no wording of P6 in the table.
+    - One more among the extra wordings: "Quel est le pays de naissance de X ?" places date of birth through
+      "naissance" (P569's alias).
+  - **Ruling 3 stops all 31 under both readings**, because "chef" and "pays" are left over. The readings part on
+    everything else:
+    - **(a) any word outside the subject, the run and `_FRAME_AND_JOINT`:** this stops **every** French question
+      of the sets ("était" is not in that frame set; "est" is). That is 240 of 240 French birth questions placing
+      nothing.
+    - **(b) only a leftover digit, or a word of some label or alias in the table (English or French):** this stops
+      the 31 wrong ones and none of the right ones.
+      - The residual check itself (`_residual_ok`) stops on digits and on the store's relation words, which are
+        English. With those words, "chef" and "pays" would not stop, so (b) reads the table's words in their
+        place.
 - **Found on the way:**
   - **The cached error bodies, by the day they were written** (file times in the shared Wikidata cache; Code A fixes
     and moves them):
