@@ -119,6 +119,12 @@ def kind_of(question: str) -> set[str] | None:
     return None
 
 
+def _quoted(question: str) -> set[str]:
+    """The folded words inside quotes (« », “ ”, " "), the question's own name for the attribute."""
+    spans = re.findall(r'[«“"]\s*([^»”"]+?)\s*[»”"]', question)
+    return {w for sp in spans for w in re.findall(r"[a-z0-9-]+", W.fold(sp))}
+
+
 def _named(f: str, name: str) -> bool:
     return len(name) >= 3 and re.search(r"(?<![\w-])" + re.escape(name) + r"(?![\w-])", f) is not None
 
@@ -130,6 +136,8 @@ def bind(typed, question: str) -> dict:
     want = kind_of(question)
     asked = W.ask(question)
     content = set(asked["content"]) | set(asked["types"])  # "paid" in "when was it paid": a column word
+    if quoted := _quoted(question):                     # 0149: a quoted span is the attribute, the rest is frame
+        content = {w for w in content if W.fold(w) in quoted or w in asked["codes"]}  # ("la valeur « stock »")
     own = [r for r in typed.rows if r["key"] and _named(f, W.fold(r["key"]))]
     keys = {W.fold(r["key"]) for r in own}               # a key inside a longer key named is no mention ("Surveyor")
     own = [r for r in own if not any(k != W.fold(r["key"]) and _named(k, W.fold(r["key"])) for k in keys)]

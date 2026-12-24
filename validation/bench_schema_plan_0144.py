@@ -126,7 +126,8 @@ def main(argv=None) -> int:
                          "cross": s["cross"], "refusal": s["refusal"], "got": score(s, out),
                          "why": out.get("why") if out["kind"] == "dont_know" else None,
                          "said": out.get("value"), "one_of_fitting": out["kind"] == "answer"
-                         and str(out.get("value")) in [str(v) for v in s.get("fitting") or ()], "at": [p.get("file", "") + "!" + str(p.get("cell")) for p in out.get("places", ())]})
+                         and str(out.get("value")) in [str(v) for v in s.get("fitting") or ()], "at": [p.get("file", "") + "!" + str(p.get("cell")) for p in out.get("places", ())],
+                         "header": out.get("header"), "widened": out.get("widened")})
     n_ans = sum(1 for s in samples if s["plan"])
     tally = collections.Counter(r["got"] for r in recs)
     by = lambda f: {k: dict(collections.Counter(r["got"] for r in recs if f(r) == k)) for k in sorted({f(r) for r in recs})}

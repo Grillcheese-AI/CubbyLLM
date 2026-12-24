@@ -86,6 +86,8 @@ def certify(idx, typed, bound: dict, run_fn) -> dict:
     if len(hops) == 1 and "cell" in cell["place"]:     # several fit, never one (0149): every binding that certifies
         from . import several
         q = bound.get("question") or ""
+        if several.names_another(row, cell, q, want):
+            return {**out, "why": "names_another_column", "certified": True}
         got = several.candidates(typed, row, cell, q, want)
         if got is None:                                  # a twin table with no single column of the kind
             return {**out, "why": "twin_unmatched", "certified": True}
@@ -101,11 +103,21 @@ def certify(idx, typed, bound: dict, run_fn) -> dict:
         if left[0][1] is not cell or len(left) > 1:      # one value: said once, every place named
             cell = left[0][1]
             return {**out, "kind": "answer", "why": None, "value": cell["value"], "type": cell["type"],
+                    **_header(q, cell),
                     "certified": True, "similarity": sim, "places": [c["place"] for _r, c in left],
                     "fact": f"{cell['value']} is the {cell['header'].lower()} of {left[0][0]['key']}"}
     places = [hc["place"] for _ht, _hr, hc in hops if hc is not cell] + [cell["place"]]
     return {**out, "kind": "answer", "why": None, "value": cell["value"], "type": cell["type"], "certified": True,
+            **_header(bound.get("question") or "", cell),
             "similarity": sim, "places": places, "fact": f"{t.obj} is the {t.rel} of {t.subj}"}
+
+
+def _header(question: str, cell: dict) -> dict:
+    """The header a reply answers from, and whether it was widened to (no word of the question is in it): a widened
+    reply names its header, so what it says is what the file says under that header (Cowork 19:52)."""
+    from . import several
+    head = several.tokens(cell["header"])
+    return {"header": cell["header"], "widened": not (head & several.tokens(question))}
 
 
 def _holds_alone(idx, r: dict, c: dict, question: str, want, run_fn) -> bool:

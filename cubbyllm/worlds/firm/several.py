@@ -50,6 +50,7 @@ kind (``twins``). In each other file holding the key: the binder's own binding o
     asked = W.ask(question)
     content = set(asked["content"]) | set(asked["types"])
     fit = {w for w in content if hits(w, cell) and not _kind_word(w, want)}
+    from . import twins
     key = W.fold(row["key"])
     out = [(row, cell)]
     for c in row["cells"][1:]:
@@ -57,9 +58,9 @@ kind (``twins``). In each other file holding the key: the binder's own binding o
             continue
         if W.fold(c["value"]) == key or W.fold(c["value"]) in _own_names(row):
             continue
-        if fit and all(hits(w, c) for w in fit):
-            out.append((row, c))
-    from . import twins
+        if fit and (all(hits(w, c) for w in fit)        # it fits every word the bound column fits, or it is of the
+                    or (twins.kind(typed, row, c) == twins.kind(typed, row, cell) and any(hits(w, c) for w in fit))):
+            out.append((row, c))                         # bound column's kind and fits one of them, as in a twin
     got, seen, refuse = twins.in_twins(typed, row, cell)  # twin tables, by structure: their one column of the kind
     if refuse:
         return None
@@ -120,3 +121,13 @@ def elsewhere(typed, question: str, left: list[tuple[dict, dict]], want) -> bool
         if any(w in theirs and w not in mine for w in words):
             return True
     return False
+
+
+def names_another(row: dict, cell: dict, question: str, want) -> bool:
+    """The question names another column of the row by its whole header, and that column's kind isn't the kind
+    asked ("Quand était le Adresse courriel de K-627 ?" bound to a date): the reply refuses (Cowork 19:52)."""
+    if not want:
+        return False
+    q = tokens(question)
+    return any(c is not cell and c["header"] != cell["header"] and (h := tokens(c["header"])) and h <= q
+               and c["type"] not in want for c in row["cells"][1:])   # the key names the thing, not an attribute

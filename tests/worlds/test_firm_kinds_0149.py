@@ -26,7 +26,7 @@ def test_an_email_column_never_takes_a_place_concept(tmp_path, monkeypatch):
                         "P-1,Orme et fils,contact@orme.test,12 rue des Pins\n")
     cells = {c["header"]: c for r in t.rows for c in r["cells"]}
     assert "locat" not in cells["Adresse électronique"]["asks"]
-    assert "locat" in cells["Adresse"]["asks"]
+    assert ("locat" in cells["Adresse"]["asks"]) == ("locat" not in concepts._shared())   # a shared ask-word: none
     b = binder.bind(t, "What is the location of P-1?")
     assert not b["bound"] or b["cell"]["value"] == "12 rue des Pins"
 
@@ -35,3 +35,9 @@ def test_with_no_place_column_a_location_question_refuses(tmp_path, monkeypatch)
     monkeypatch.setenv(concepts.FLAG, "1")
     t = _firm(tmp_path, "Code,Raison sociale,Adresse électronique\nP-1,Orme et fils,contact@orme.test\n")
     assert not binder.bind(t, "What is the location of P-1?")["bound"]
+
+
+def test_an_ask_word_under_two_concepts_widens_to_none(monkeypatch):
+    monkeypatch.setenv(concepts.FLAG, "1")
+    shared = concepts._shared()
+    assert shared and all(not (shared & asks) for _n, _h, asks, _s in concepts.table())

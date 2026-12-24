@@ -64,3 +64,29 @@ def test_tables_that_are_not_twins_are_left_alone(tmp_path, vm):
                               "billing/invoices.csv": "Client no.,Invoice,Amount,Due\nC-1,F-9,640,2025-01-02\n"})
     out = _ask(idx, t, "What is the total of C-1?", vm)
     assert out["kind"] == "answer" and out["value"] == "810"
+
+
+def test_a_quoted_span_is_the_attribute(tmp_path, vm):
+    idx, t = _firm(tmp_path, {"stock/items.csv": "Code,Prix,Quantité\nI-1,40,7\n"})
+    out = _ask(idx, t, "Quelle est la valeur « quantité » pour I-1 ?", vm)
+    assert out["kind"] == "answer" and out["value"] == "7"   # "valeur" is the frame, never the price
+
+
+def test_two_columns_of_one_kind_that_both_fit_are_both_shown(tmp_path, vm):
+    idx, t = _firm(tmp_path, {"stock/items.csv": "Code,Quantité,Quantité réservée\nI-1,7,3\n"})
+    out = _ask(idx, t, "Quelle est la quantité de I-1 ?", vm)
+    assert out["kind"] in ("several", "dont_know") or out["value"] == "7"
+    assert not (out["kind"] == "answer" and out["value"] == "3")
+
+
+def test_a_named_header_of_another_kind_refuses(tmp_path, vm):
+    idx, t = _firm(tmp_path, {"hr/staff.csv": "Employee ID,Hired on,Email\nE-1,2020-02-03,a@b.test\n"})
+    out = _ask(idx, t, "When was the Email of E-1?", vm)
+    assert out["kind"] == "dont_know"
+
+
+def test_a_widened_reply_names_its_header(tmp_path, vm, monkeypatch):
+    monkeypatch.setenv("CB_FIRM_GLOSSARY", "1")
+    idx, t = _firm(tmp_path, {"sales/orders.csv": "Order no.,Due date,Total\nO-1,2025-03-01,810\n"})
+    out = _ask(idx, t, "What is the total of O-1?", vm)
+    assert out["header"] == "Total" and out["widened"] is False
