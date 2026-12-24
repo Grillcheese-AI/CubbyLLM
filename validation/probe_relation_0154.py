@@ -14,6 +14,12 @@ Version 2 (Cowork's rulings on the proposal, 2026-12-24):
   property; anything else is "several".
 - **A word left over stops it (ruling 3),** read two ways, both counted: (a) any word outside the subject, the run and
   `plan_verify._FRAME_AND_JOINT`; (b) only a left-over digit or a word of some label or alias in the table.
+
+Version 3 (Cowork, 13:55): reading (b) is the rule; and **the word right before the run** has to be an article, a
+question word or the copula -- `_FRAME_AND_JOINT` less 0153's joints (`OF`) -- or the run starts the question ("c").
+A joint there ("chef DU gouvernement", "pays DE naissance") or any other word ("FORMER capital") stops it. Elided
+forms split as words do here: "l'ancienne" is "l" + "ancienne" (so the run's own neighbour is "ancienne"), and
+"d'" is "d", a joint. Each rule is counted on the wrong placements it stops and on the right ones it stops.
 """
 from __future__ import annotations
 
@@ -72,7 +78,9 @@ def place(T, text: str, subj: str):
         rest = w[:j - n] + w[at + len(sw):]               # outside the run, the joint and the subject
         left_a = [x for x in rest if x not in _FRAME_AND_JOINT]
         left_b = [x for x in left_a if x.isdigit() or x in vocab]
-        return {"case": case, "pid": pid, "run": run, "left_a": left_a, "left_b": left_b}
+        prev = w[j - n - 1] if j - n > 0 else None        # the word right before the run (None: it starts the question)
+        stop_c = prev is not None and (prev not in _FRAME_AND_JOINT or prev in OF)
+        return {"case": case, "pid": pid, "run": run, "left_a": left_a, "left_b": left_b, "prev": prev, "stop_c": stop_c}
     return {"case": "none"}
 
 
@@ -80,22 +88,27 @@ def main(paths: list[str]) -> None:
     T = table()
     print(f"property table: {T[0].get('source')}, fetched {T[0].get('fetched')}, {T[0].get('n_properties')} properties")
     for path in paths:
-        c, ex = collections.Counter(), {}
+        c, ex, rules = collections.Counter(), {}, collections.Counter()
         for line in open(path, encoding="utf-8"):
             q = json.loads(line)
             r = place(T, q["text"], q["subj"])
             k = r["case"]
             if k in ("label", "alias"):
-                k += ": right" if r["pid"] == q["pid"] else f": WRONG ({r['pid']})"
-                k += "; stops under (a)" if r["left_a"] else ""
-                k += "; stops under (b)" if r["left_b"] else ""
+                ok = r["pid"] == q["pid"]
+                b, cc = bool(r["left_b"]), r["stop_c"]
+                for name, hit in (("b", b), ("c", cc)):
+                    if hit:
+                        rules[(name, "right" if ok else "wrong")] += 1
+                k += (": right" if ok else f": WRONG ({r['pid']})") + (" -> placed" if not (b or cc) else
+                     " -> stopped by " + "+".join(x for x, h in (("b", b), ("c", cc)) if h))
             c[(q["lang"], q["pid"], k)] += 1
             ex.setdefault((q["lang"], q["pid"], k), (q["text"], r))
         print(f"== {path}")
         for key, v in sorted(c.items()):
             print(f"  {v:3d} {key[0]} {key[1]} ({T[1][key[1]]}): {key[2]}")
+        print("  by rule: " + ", ".join(f"{x} stops {v} {y}" for (x, y), v in sorted(rules.items())) if rules else "  by rule: none stop")
         for key, (t, r) in sorted(ex.items()):
-            if not key[2].endswith("right") or "stops" in key[2]:
+            if not key[2].endswith("right -> placed"):
                 print(f"  e.g. {key}: {t!r} -> {r}")
 
 

@@ -132,6 +132,13 @@ def build_serve(gguf: str | None, table: str | None, n_store: int, exe: str | No
             from .board.store_client import labels_fn
             slotted.index.labels = labels_fn()
             print(f"  subject placement: on, {'the store' if slotted.index.labels else 'no store on disk: runs only'}", flush=True)
+    from cubbyllm.reasoning import place_relation        # order 0154 (CB_PLACE_RELATION=1): the store confirms the relation
+    if place_relation.on():
+        from .board.store_client import relation_store
+        place_relation.STORE = relation_store()
+        n = len(place_relation.load()["label"])          # no table on disk: 0 properties, nothing placed
+        print(f"  relation placement: on, {n:,} properties, "
+              f"{'the store' if place_relation.STORE else 'no store on disk: places nothing'}", flush=True)
     return brain
 
 

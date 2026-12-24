@@ -87,11 +87,16 @@ WHICH HALF RUNS IN THE VM, AND WHY (read from cubelang/src, 2026-09-11)
 """
 from __future__ import annotations
 
+import contextvars
 from dataclasses import dataclass, field
 from typing import Iterable, Protocol, runtime_checkable
 
 from ..core.protocols import Wiring
 from .planner import QuestionPlan, normalize, of_prefixes, parse_fact, relation_matches, reused_relations
+
+# Order 0154 (CB_PLACE_RELATION=1): the tail the host placed this ask, (tail, relation, entity, the question's run) --
+# split_tail never re-cuts it and covers() reads the run as the relation's wording. Unset (None, the default): unchanged.
+PLACED: contextvars.ContextVar = contextvars.ContextVar("placed_relation", default=None)
 
 __wiring__ = Wiring.WIRED
 
@@ -383,6 +388,9 @@ def split_tail(tail: str, known: KnownRelations | None, question: str | None = N
     of anne of cleves' splits where the entity part is what the question says -- the longest
     such entity -- and only without a question at the last ' of ' (a relation with ' of ' in
     it being commoner than an entity with one)."""
+    pin = PLACED.get()
+    if pin is not None and normalize(tail) == pin[0]:           # order 0154: the placed tail is never re-cut
+        return pin[1], pin[2]
     if " of " not in tail:
         return tail, ""
     if known is not None:
@@ -566,6 +574,9 @@ def covers(question: str, plan: QuestionPlan, known: KnownRelations | None = Non
       on what is left exactly as before, so a dropped hop still fails. The entity may then sit
       between a relation's words. And a where-question's verbs of location ('found', 'located',
       'situated') are its frame, like its class noun (`_ASK_WORDS['place']`)."""
+    pin = PLACED.get()
+    if pin is not None and normalize(plan.tail) == pin[0]:      # order 0154: the question's own words for the placed
+        aliases = {**(aliases or {}), pin[1]: [*(aliases or {}).get(pin[1], []), pin[3]]}    # relation (off: no pin)
     q = normalize(question)
     rels = [r for r in plan.relations[1:] if r]                      # walk order, inner-most first
     # split the tail into its relation and the seed entity: the LONGEST known

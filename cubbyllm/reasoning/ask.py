@@ -34,6 +34,7 @@ from .ask_claims import (BACKWARD_CUES, FORWARD_CUES, _BEGIN, _CAUSAL_REL, _END,
                          _aliases, _cue, _learned, _mentions, branch_clarify, claim_check, parse_choose, talk_reply)
 from .ask_namesakes import after_walk, also, seed_for
 from . import uncertified as unc
+from . import place_relation                    # order 0154 (CB_PLACE_RELATION=1): the host places the relation
 from ..spatial.scene_ask import scene_ask
 from .ask_memory import AskMemory
 from .ask_recall import AskRecall
@@ -258,6 +259,12 @@ class AskLoop(AskDated, AskProfile, AskRelation, AskMemory, AskRecall):
                 ev.emit("answer", qid, answer=None, verified=False, reason=rec["reason"])
                 rec["wall_s"] = round(time.perf_counter() - t0, 3); self._keep(rec); return rec
             rels, seed = ep
+            if place_relation.on() and not (sa or ed or mem):    # off: the seat's plan as it was
+                rels = place_relation.apply(self, asked, rels, seed, rec)
+                if rels is None:                                 # the seat and the placement name two properties
+                    qid = ev.emit("question", text=question, source=getattr(self.source, "name", None))
+                    ev.emit("answer", qid, answer=None, verified=False, reason=rec["reason"])
+                    rec["wall_s"] = round(time.perf_counter() - t0, 3); self._keep(rec); return rec
             if mem:                                      # a remembered plan, already walked and certified (order 0083)
                 plan, learn, lr = mem["plan"], mem["learn"], mem["lr"]
             else:

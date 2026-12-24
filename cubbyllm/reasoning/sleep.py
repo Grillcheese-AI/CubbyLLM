@@ -55,6 +55,7 @@ ROUTES: dict[str, tuple[str, str]] = {
     "seed_is_relation": ("emitter_curriculum", "the plan's seed is a word of the relation it walks, not a name (order 0087)"),
     "name_left_over": ("emitter_curriculum", "a name the question holds is neither the plan's seed nor bound (order 0087)"),
     "unknown_relation": ("relation_wordings", "no held relation answers to the plan's wording"),
+    "relation_conflict": ("emitter_curriculum", "the plan's relation is another property than the one the question's words name (order 0154)"),
     "ambiguous_relation": ("clarify", "several held relations fit the wording"),
     "ambiguous_hop": ("clarify", "a multi-valued hop: the question needs a qualifier or a choice"),
     "time_mismatch": ("clarify", "the question's tense or year is not the time the fact holds (order 0012); the asker may mean another"),

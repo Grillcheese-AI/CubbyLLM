@@ -94,3 +94,25 @@ def labels_fn():
         return any(h.get("how") == "exact" for h in client.ask({"op": "name", "text": text}).get("hits") or [])
     return labels
 
+
+
+def relation_store():
+    """Order 0154 (CB_PLACE_RELATION=1): the placed subject's item and what it carries, on a pipe of its own.
+    ``items(text)`` -> the ids the store names by ``text`` exactly or with its punctuation folded (never a typo);
+    ``carries(qid, pid)`` -> the item holds a statement of the property. None when the store is not on disk."""
+    store, exe = value("CUBBY_WD_STORE"), value("CUBBY_WDSTORE_EXE")
+    if not store or not exe or not os.path.isdir(store) or not os.path.isfile(exe):
+        return None
+    client, held = StoreClient(exe, store), {}
+
+    class _Store:
+        def items(self, text: str) -> set:
+            hits = client.ask({"op": "name", "text": text}).get("hits") or []
+            return {h["id"] for h in hits if h.get("how") in ("exact", "folded") and h.get("id")}
+
+        def carries(self, qid: str, pid: str) -> bool:
+            if qid not in held:
+                got = client.ask({"op": "get", "id": qid})
+                held[qid] = {int(s["pid"]) for s in got.get("statements") or [] if s.get("pid") is not None}
+            return pid[1:].isdigit() and int(pid[1:]) in held[qid]
+    return _Store()

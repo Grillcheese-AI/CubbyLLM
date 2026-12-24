@@ -42,7 +42,8 @@ from loop_wrongs_0150_score import (day_of, live, norm, score, score_one, tier_o
 
 SET_SHA_PINNED = "f492a2d686ca33391923435b24217ad5a44afe9ba2570c6687052137becd54b5"   # registered 2026-12-23, before the read (order 0150, as amended)
 SET_SHA = None if os.environ.get("CB_0150_DRY") == "1" else SET_SHA_PINNED
-KEEP = ("kind", "answer", "verified", "reason", "tier", "seed", "plan", "refused", "reply", "clarify", "chose")
+KEEP = ("kind", "answer", "verified", "reason", "tier", "seed", "plan", "refused", "reply", "clarify", "chose",
+        "placed_relation")                               # order 0154: what the host placed for the relation, when on
 
 
 
@@ -62,6 +63,13 @@ def pause_files() -> list:
 # The served preset is read from cubby-stack through the stack's own code (order 0151, `served_preset`), never copied
 # here. 0150's two rows booted the same preset from a copy checked against the stack's file; their meta files hold it.
 NET = {"calls": 0, "failed": 0, "refused": 0}
+
+
+def net_now() -> dict:
+    """The network count now: every GET (`NET`), plus the API errors the source read at HTTP 200 (`wikidata.ERRORS`,
+    master's fix of 2026-12-24: Cowork asked every bench to count them, so a read says when the source erred)."""
+    from cubbyllm.sources import wikidata
+    return {**NET, "errors": sum(wikidata.ERRORS.values())}
 
 
 def boot_served(extra: tuple, log=None):
@@ -140,13 +148,14 @@ def run(set_path: str, out: str, row: str) -> None:
                 if free_gb() < MIN_FREE_GB:
                     print(f"free memory {free_gb():.1f} GB: stopped; rerun the same line to resume", flush=True)
                     return
-                t, net, tries = time.perf_counter(), dict(NET), 0
+                t, net, tries = time.perf_counter(), net_now(), 0
                 while True:                              # a turn the network failed: retried once, then "no answer"
-                    before = dict(NET)
+                    before = net_now()
                     p0 = dict(place_subject.TOTAL)
                     rec = post._board_turn(types.SimpleNamespace(), brain, r["text"], {"use_ask": True})
                     tries += 1
-                    failed = NET["failed"] > before["failed"] and rec.get("answer") is None
+                    now = net_now()                      # an API error counts as a failed call (retried once)
+                    failed = (now["failed"] > before["failed"] or now["errors"] > before["errors"]) and rec.get("answer") is None
                     if NET["refused"] > before["refused"] or not failed or tries == 2:
                         break
                     time.sleep(10)
@@ -155,7 +164,8 @@ def run(set_path: str, out: str, row: str) -> None:
                 if place_subject.on():                   # order 0153: what the host placed, and what it cost
                     got["placed"] = {**place_subject.LAST, **{f"turn_{k}": round(place_subject.TOTAL[k] - p0[k], 1)
                                                               for k in p0}}
-                d = {k: NET[k] - net[k] for k in NET}
+                now = net_now()
+                d = {k: now[k] - net[k] for k in now}
                 f.write(json.dumps({"id": r["id"], "text": r["text"], "rec": got, "keys": sorted(rec), "net": d,
                                     "tries": tries, "network": "no_answer" if failed else None,
                                     "t_s": round(time.perf_counter() - t, 2)}, ensure_ascii=False, default=str) + "\n")
