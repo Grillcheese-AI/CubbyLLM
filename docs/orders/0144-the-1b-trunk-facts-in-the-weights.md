@@ -311,3 +311,18 @@ carry to new wording.
     - The real line is unchanged: more N than the rule binder on the held-out firms, in English and in French
       each, with 0 wrong.
   - **Nothing was fixed after the read.**
+- **Row 2, the seat as mounted, read once on the test set** (Code A, 2026-12-23).
+  - **How:**
+    - `seat_plan_0144.py` at `1536683` in a clean worktree, under the card's lock: about 20 minutes, 600 samples,
+      prompts of about 1,240 tokens on average.
+    - The seat is the cubby preset's `base450m_entity_0109` with `emitter/cubby450m_s0_entity` in the talk role,
+      greedy, 48 tokens.
+    - It was asked for `file | key | column` or `refuse: <reason>`. Its answers were bound to a cell only if the
+      firm has that cell, then certified the same way as row 1's.
+    - Logs: [`schema_plan_0144_seat_answers_2026-12-23.jsonl`](../../validation/logs/schema_plan_0144_seat_answers_2026-12-23.jsonl),
+      [`schema_plan_0144_seat_test_2026-12-23.json`](../../validation/logs/schema_plan_0144_seat_test_2026-12-23.json).
+  - **Planned right: 0 of 425. Wrong: 0.** It never named a cell.
+    - Every answer is a form of "refuse", echoing the instruction ("refuse: no_thing | column.", "refuse | key |
+      column."). So its 175 "refused right" are refusals of everything, not a reading.
+  - **The seat can't plan over a handed schema,** as Code C's probe found it can't read a request (0145). The
+    planner row needs training: that is 0144's shard, on Nick's yes.

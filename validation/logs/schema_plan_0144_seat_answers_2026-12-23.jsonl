@@ -1,0 +1,600 @@
+{"id": "test-f8abda189455", "answer": "refuse: no_thing | column.", "prompt_tokens": 842}
+{"id": "test-3e5c01b8a9a5", "answer": "refuse: no_thing | column.", "prompt_tokens": 847}
+{"id": "test-d98f51a3e9bd", "answer": "refuse | key | column. If no single cell answers it, reply: refuse: no_thing, no_attribute, two_things, two_attributes or kind_not_asked.", "prompt_tokens": 843}
+{"id": "test-04f905482183", "answer": "refuse | key | column.", "prompt_tokens": 837}
+{"id": "test-2d5b85dc59d6", "answer": "refuse | key | column.", "prompt_tokens": 841}
+{"id": "test-aa1b146d8dba", "answer": "refuse: no_thing | column.", "prompt_tokens": 841}
+{"id": "test-27ccff53f9af", "answer": "refuse: no_thing | column.", "prompt_tokens": 839}
+{"id": "test-42ecc27d8469", "answer": "refuse: no_thing | column.", "prompt_tokens": 836}
+{"id": "test-e2c943d535f6", "answer": "refuse: no_thing | column.", "prompt_tokens": 841}
+{"id": "test-e13945a59867", "answer": "refuse | key | column.", "prompt_tokens": 837}
+{"id": "test-d92ab9e6129f", "answer": "refuse | key | column. If no single cell answers it, reply: refuse: no_thing, no_attribute, two_things, two_attributes or kind_not_asked.", "prompt_tokens": 844}
+{"id": "test-7b969bdb1ffb", "answer": "refuse | key | column.", "prompt_tokens": 839}
+{"id": "test-99644b1ae3e0", "answer": "refuse: no_thing, no_attribute, two_things or kind_not_asked", "prompt_tokens": 836}
+{"id": "test-4d6ba00d86a0", "answer": "give me the following: file | key | column. If no single cell answers it, reply: refuse: no_thing, no_attribute, two_things, two_attributes or kind_not_asked.", "prompt_tokens": 842}
+{"id": "test-8d3875b4bd0c", "answer": "refuse | key | column.", "prompt_tokens": 846}
+{"id": "test-5f43a0e8376a", "answer": "refuse | key | column. If no single cell answers it, reply: refuse: no_thing, no_attribute, two_things, two_attributes or kind_not_asked.", "prompt_tokens": 842}
+{"id": "test-74f96065839b", "answer": "refuse | key | column.", "prompt_tokens": 839}
+{"id": "test-4d0cc34190fe", "answer": "refuse | key | column. If no single cell answers it, reply: refuse: no_thing, no_attribute, two_things, two_attributes or kind_not_asked.", "prompt_tokens": 839}
+{"id": "test-54a3ec69d652", "answer": "refuse | key | column.", "prompt_tokens": 840}
+{"id": "test-c83614864bf7", "answer": "refuse | key | column.", "prompt_tokens": 840}
+{"id": "test-671e99fe06c1", "answer": "refuse : yes_thing ; no_attribute : yes_thing ; two_things : yes_things ; two_attributes : yes_attributes ; two_attributes : yes_attributes ; two_attributes : yes_attributes ; two_", "prompt_tokens": 1266}
+{"id": "test-1ba017de330d", "answer": "refuse : yes_thing ; no_attribute : yes_thing ; two_things : yes_things ; two_attributes : yes_attributes ; two_attributes : yes_attributes ; two_attributes : yes_attributes ; two_", "prompt_tokens": 1263}
+{"id": "test-5f18a8fd17b2", "answer": "refuse : yes_thing | no_attribute : yes_something | two_things : yes_something | no_attribute : yes_attributes or kind_not_asked;", "prompt_tokens": 1263}
+{"id": "test-4a1cfa7d1c3f", "answer": "refuse; e.g. E-695 ; C-879 ; 1489 ; Arnel Marnel", "prompt_tokens": 1259}
+{"id": "test-4e99b4da5ab5", "answer": "refuse : yes_thing ; no_attribute : yes_thing ; two_things : yes_attributes ; and kind_not_asked : yes_thing ; e.g. $S1 ; $S2 ; $S3", "prompt_tokens": 1262}
+{"id": "test-227200a7250a", "answer": "refuse : yes_thing ; no_attribute : yes_thing ; two_things : yes_things ; two_attributes : yes_attributes ; two_attributes : yes_attributes ; two_attributes : yes_attributes ; two_", "prompt_tokens": 1268}
+{"id": "test-1e2b3653138d", "answer": "refuse : yes_thing ; no_attribute : yes_thing ; two_things : yes_things ; two_attributes : yes_attributes ; two_attributes : yes_attributes ; two_attributes : yes_attributes ; two_", "prompt_tokens": 1262}
+{"id": "test-bed5ff27dd0f", "answer": "refuse: no_thing | column.", "prompt_tokens": 1129}
+{"id": "test-0a63de28c75d", "answer": "refuse: no_thing; no_attribute; two_things; two_attributes or kind_not_asked;", "prompt_tokens": 1131}
+{"id": "test-10e5528cb9df", "answer": "refuse: no_thing | column.", "prompt_tokens": 1125}
+{"id": "test-cf911ccdcc75", "answer": "refuse: no_thing, no_attribute, two_things, two_attributes or kind_not_asked", "prompt_tokens": 1549}
+{"id": "test-50dae54c98fa", "answer": "refuse: no_thing;", "prompt_tokens": 1548}
+{"id": "test-b6b64863de8c", "answer": "yes", "prompt_tokens": 1084}
+{"id": "test-ec07492202a9", "answer": "refuse | key | column. If a single cell answers it, reply: refuse: no_thing, no_attribute, two_things or kind_not_asked.", "prompt_tokens": 1088}
+{"id": "test-b27b299434ef", "answer": "refuse | key | column.", "prompt_tokens": 1084}
+{"id": "test-02a6c531dbcb", "answer": "refuse: no_thing, no_attribute, two_things or kind_not_asked", "prompt_tokens": 1085}
+{"id": "test-604cc84b0462", "answer": "refuse: no_thing, no_attribute, two_things or kind_not_asked", "prompt_tokens": 1086}
+{"id": "test-e11a3be0032d", "answer": "refuse: no_thing, no_attribute, two_things, two_attributes or kind_not_asked", "prompt_tokens": 1085}
+{"id": "test-cb641847d295", "answer": "refuse: no_thing, no_attribute, two_things or kind_not_asked", "prompt_tokens": 1086}
+{"id": "test-d37599f39279", "answer": "refuse | key | column. If a single cell answers it, reply: refuse: no_thing, no_attribute, two_things or kind_not_asked.", "prompt_tokens": 1088}
+{"id": "test-817a3ec9c161", "answer": "refuse | key | column. If a single cell answers it, reply: refuse: no_thing, no_attribute, two_things or kind_not_asked.", "prompt_tokens": 1087}
+{"id": "test-c56650e21593", "answer": "refuse: no_thing, no_attribute, two_things or kind_not_asked", "prompt_tokens": 1097}
+{"id": "test-fdb96efee526", "answer": "refuse: no_thing | column.", "prompt_tokens": 1087}
+{"id": "test-6ab0d46fd718", "answer": "refuse: no_thing, no_attribute, two_things or kind_not_asked.", "prompt_tokens": 1085}
+{"id": "test-ffab26f6ce5b", "answer": "refuse | key | column. If a single cell answers it, reply: refuse: no_thing, no_attribute, two_things or kind_not_asked.", "prompt_tokens": 1088}
+{"id": "test-30f47daa4042", "answer": "refuse | key | column.", "prompt_tokens": 1084}
+{"id": "test-f2f890be0533", "answer": "refuse | key | column.", "prompt_tokens": 1082}
+{"id": "test-5b4f786b5dc3", "answer": "refuse : no_thing;", "prompt_tokens": 1493}
+{"id": "test-63042d452063", "answer": "refuse: no_thing; no_attribute; 2_things; 2_attributes or kind_not_asked; 1", "prompt_tokens": 1491}
+{"id": "test-79ef8a4f4e7a", "answer": "refuse;", "prompt_tokens": 1492}
+{"id": "test-365f0c8a519c", "answer": "refuse: no_thing; no_attribute; 2_things; 2_attributes or kind_not_asked;", "prompt_tokens": 1493}
+{"id": "test-5ae929673a21", "answer": "refuse: no_thing, no_attribute, two_things, two_attributes or kind_not_asked", "prompt_tokens": 1491}
+{"id": "test-323e5fa51246", "answer": "refuse : yes_thing ; no_attribute : yes_thing ; no_attribute : yes_thing ; no_attribute : no_thing ; no_attribute : no_thing ; no_attribute : no_thing ; no_", "prompt_tokens": 1220}
+{"id": "test-163f69634804", "answer": "refuse | no_thing | 2 | 2 | 2 | 2 | 2 | 2 | 2 | 2 | 2 | 2 | 2 | 2 | 2 | 2 | 2 | 2 | 2 | 2 | 2 | 2 | 2 |", "prompt_tokens": 1215}
+{"id": "test-a64a399a95ff", "answer": "refuse : yes_thing | column.", "prompt_tokens": 1217}
+{"id": "test-b8a2da51337d", "answer": "refuse : yes_thing | no_attribute : yes_all | two_things : yes_all | no_attributes : yes_all | no_attributes : yes_all | no_attributes : yes_all | no_", "prompt_tokens": 1216}
+{"id": "test-90092530df3a", "answer": "refuse : yes_no_thing | no_attribute : yes_no_attributes | two_things : yes_no_attributes | no_attribute : yes_no_attributes | no_attribute : yes_no_attributes |", "prompt_tokens": 1219}
+{"id": "test-53b21a03bd19", "answer": "refuse : yes_thing | no_attribute : yes_all | two_things : yes_all | no_attributes : yes_all | no_attributes : yes_all | no_attributes : yes_all | no_", "prompt_tokens": 1216}
+{"id": "test-9f69cd915e69", "answer": "refuse : yes_thing | no_attribute : yes_all | two_things : yes_all | no_attributes : yes_all | no_attributes : yes_all | no_attributes : yes_all | no_", "prompt_tokens": 1216}
+{"id": "test-052fa2e48198", "answer": "refuse : yes_thing | no_attribute : yes_all | two_things : yes_all | no_attributes : yes_all | no_attributes : yes_all | no_attributes : yes_all | no_", "prompt_tokens": 1218}
+{"id": "test-1c4c79b8b24e", "answer": "refuse : yes_thing ; no_attribute : yes_thing ; two_things : yes_things ; two_attributes : yes_attributes ; kind_not_asked : yes_thing;", "prompt_tokens": 1218}
+{"id": "test-e4dc8fc951c6", "answer": "refuse : yes_thing | column.", "prompt_tokens": 1216}
+{"id": "test-f950d311f9b5", "answer": "refuse : yes_thing | no_attribute : yes_all | two_things : yes_all | no_attributes : yes_all | no_attributes : yes_all | no_attributes : yes_all | no_", "prompt_tokens": 1216}
+{"id": "test-565f98a8055a", "answer": "refuse : yes_or_no | key | column.", "prompt_tokens": 1216}
+{"id": "test-8c859019e466", "answer": "refuse : yes_thing ; no_attribute : yes_thing ; two_things : yes_attributes ; kind_not_asked : yes_thing; e.g. C-30 ; C-30 ; C-30 ;", "prompt_tokens": 1219}
+{"id": "test-a78a4a979ebb", "answer": "refuse : yes_thing; no_attribute : yes_thing; no_attribute : yes_thing; no_attribute : yes_thing; no_attribute : yes_thing; no_attribute : no_thing; no_", "prompt_tokens": 1217}
+{"id": "test-6c8cbbae62aa", "answer": "refuse | key | column.", "prompt_tokens": 764}
+{"id": "test-1c910d3f542a", "answer": "refuse: no_thing | column.", "prompt_tokens": 767}
+{"id": "test-eca8d5d61f34", "answer": "refuse: no_thing | column.", "prompt_tokens": 772}
+{"id": "test-474e19442d9e", "answer": "refuse: no_thing | column.", "prompt_tokens": 773}
+{"id": "test-89a0becb5926", "answer": "refuse | key | column.", "prompt_tokens": 765}
+{"id": "test-eed5f992a9c9", "answer": "refuse | key | column. If no single cell answers it, reply: refuse: no_thing, no_attribute, two_things, two_attributes or kind_not_asked.", "prompt_tokens": 770}
+{"id": "test-ad066d947690", "answer": "refuse | key | column.", "prompt_tokens": 765}
+{"id": "test-8500869fe9d8", "answer": "refuse: no_thing | column.", "prompt_tokens": 769}
+{"id": "test-26efe794e213", "answer": "refuse | key | column.", "prompt_tokens": 766}
+{"id": "test-419c84ec305d", "answer": "refuse | key | column.", "prompt_tokens": 764}
+{"id": "test-c395aff4f91f", "answer": "refuse | key | column. If no single cell answers it, reply: refuse: no_thing | key | column.", "prompt_tokens": 765}
+{"id": "test-22b92270c9ef", "answer": "refuse: no_thing | column.", "prompt_tokens": 765}
+{"id": "test-a4a87e06d079", "answer": "refuse: no_thing | column.", "prompt_tokens": 770}
+{"id": "test-69c176c0dfe5", "answer": "refuse: no_thing | column.", "prompt_tokens": 1185}
+{"id": "test-1f59826cb9ca", "answer": "refuse : yes_thing ; e.g. 0 ; 1 ; 2 ; 3 ; 4 ; 5 ; 6 ; 7 ; 8 ; 9 ; 10 ; 11 ; 12 ; 13 ; 14 ; 15 ; 16 ; 17 ; 18 ;", "prompt_tokens": 1626}
+{"id": "test-06ea39f8e895", "answer": "refuse : yes_thing ; e.g. $S-912 ; $S-912 ; $S-912 ; $S-912 ; $S-912 ; $S-912 ; $S-912 ; $S-", "prompt_tokens": 1623}
+{"id": "test-877207b241c6", "answer": "refuse : no_thing ; no_attribute : 2; e.g. K-684 ; $N1 ; $N1 ; $N1 ; $N1 ; $N1 ; $N1 ; $N1 ;", "prompt_tokens": 1628}
+{"id": "test-1bc059f27da8", "answer": "refuse : yes_thing ; e.g. 0 ; 1 ; 2 ; 3 ; 4 ; 5 ; 6 ; 7 ; 8 ; 9 ; 10 ; 11 ; 12 ; 13 ; 14 ; 15 ; 16 ; 17 ; 18 ;", "prompt_tokens": 1625}
+{"id": "test-40becece9307", "answer": "refuse : yes_thing; no_attribute : yes_thing; no_attribute : yes_thing; no_attribute : yes_thing; no_attribute : yes_thing; no_attribute : yes_thing; no_", "prompt_tokens": 1499}
+{"id": "test-71d252c656e0", "answer": "refuse : yes_thing; no_attribute : yes_thing; no_attribute : yes_thing; no_attribute : yes_thing; no_attribute : yes_thing; no_attribute : yes_thing; no_", "prompt_tokens": 1498}
+{"id": "test-a5b7c988d181", "answer": "refuse : yes_thing; no_attribute : yes_thing; no_attribute : yes_thing; no_attribute : yes_thing; no_attribute : yes_thing; no_attribute : yes_thing; no_", "prompt_tokens": 1499}
+{"id": "test-64211dee34a2", "answer": "refuse : yes_thing ; e.g. F-909 ; C-574 ; 2026-11-28 ; 3088 ; open", "prompt_tokens": 1498}
+{"id": "test-27e2a7aeb9f1", "answer": "refuse : yes_thing; e.g. F-917 ; C-574 ; 2026-11-28 ; 3088 ; open", "prompt_tokens": 1497}
+{"id": "test-25c06aec8c25", "answer": "refuse : yes_thing; no_attribute : yes_thing; no_attribute : yes_thing; no_attribute : yes_thing; no_attribute : yes_thing; no_attribute : yes_thing; no_", "prompt_tokens": 1498}
+{"id": "test-9c744cea1693", "answer": "refuse : yes_thing ; e.g. 0 ; 1 ; 2 ; 3 ; 4 ; 5 ; 6 ; 7 ; 8 ; 9 ; 10 ; 11 ; 12 ; 13 ; 14 ; 15 ; 16 ; 17 ; 18 ;", "prompt_tokens": 1499}
+{"id": "test-c1e0178650f1", "answer": "0 : 0 : 0 : 0 : 0 : 0 : 0 : 0 : 0 : 0 : 0 : 0 : 0 : 0 : 0 : 0 : 0 : 0 : 0 : 0 : 0 : 0 : 0 : 0 :", "prompt_tokens": 1502}
+{"id": "test-4385672f6f3b", "answer": "refuse : yes_thing ; e.g. F-917 ; C-574 ; 2026-11-28 ; 3088 ; open", "prompt_tokens": 1498}
+{"id": "test-a83170f3ffc0", "answer": "refuse : yes_thing; reply : yes_thing; reply : yes_thing; reply : yes_thing; reply : yes_thing; reply : yes_thing; reply : no_thing; reply : no_thing;", "prompt_tokens": 1499}
+{"id": "test-83dc0a0dc5f2", "answer": "refuse : yes_thing ; e.g. F-917 ; 2018-03-15 ; 3088 ; open", "prompt_tokens": 1503}
+{"id": "test-4d274b223fd1", "answer": "refuse : yes_thing ; e.g. F-917 ; C-574 ; 2026-11-28 ; 3088 ; open", "prompt_tokens": 1499}
+{"id": "test-cd599356dddc", "answer": "refuse : no_thing;", "prompt_tokens": 1497}
+{"id": "test-d09af52036df", "answer": "refuse | key | column.", "prompt_tokens": 764}
+{"id": "test-369097425e67", "answer": "refuse: no_thing, no_attribute, two_things or kind_not_asked", "prompt_tokens": 936}
+{"id": "test-a8a8bfb11890", "answer": "refuse: no_thing, no_attribute, two_things or kind_not_asked", "prompt_tokens": 938}
+{"id": "test-7e4c1d787196", "answer": "refuse: no_thing, no_attribute, two_things or kind_not_asked", "prompt_tokens": 936}
+{"id": "test-d6b950e3bb77", "answer": "refuse: no_thing, no_attribute, two_things or kind_not_asked.", "prompt_tokens": 932}
+{"id": "test-786e9a52c5ba", "answer": "refuse: no_thing | column.", "prompt_tokens": 1015}
+{"id": "test-cfd7d658afa8", "answer": "refuse | key | column. If no single cell answers it, reply: refuse: no_thing, no_attribute, two_things, two_attributes or kind_not_asked.", "prompt_tokens": 1011}
+{"id": "test-1a4de7e04bd9", "answer": "refuse | key | column. If no single cell answers it, reply: refuse: no_thing, no_attribute, two_things or kind_not_asked.", "prompt_tokens": 1011}
+{"id": "test-b4f8fabe08f1", "answer": "refuse | key | column. If no single cell answers it, reply: refuse: no_thing, no_attribute, two_things or kind_not_asked.", "prompt_tokens": 1011}
+{"id": "test-9c86b00c203f", "answer": "refuse | key | column.", "prompt_tokens": 1008}
+{"id": "test-1716ceff076c", "answer": "refuse: no_thing, no_attribute, two_things or kind_not_asked", "prompt_tokens": 1013}
+{"id": "test-befb196577b8", "answer": "no_thing | key | column.", "prompt_tokens": 1008}
+{"id": "test-88c124db9d5b", "answer": "refuse | key | column.", "prompt_tokens": 1012}
+{"id": "test-6f6dc8da5e78", "answer": "refuse | key | column.", "prompt_tokens": 1008}
+{"id": "test-c9d3a2485e65", "answer": "refuse | key | column. If a single cell answers it, reply: refuse: no_thing, no_attribute, two_things or kind_not_asked.", "prompt_tokens": 854}
+{"id": "test-0759cbf5886c", "answer": "refuse | key | column. If a single cell answers it, reply: refuse: no_thing, no_attribute, two_things, two_attributes or kind_not_asked.", "prompt_tokens": 851}
+{"id": "test-ed7cb800d58b", "answer": "refuse | key | column. If no single cell answers it, reply: refuse: no_thing, no_attribute, two_things, two_attributes or kind_not_asked.", "prompt_tokens": 856}
+{"id": "test-bd5de60eb85f", "answer": "refuse | key | column. If no single cell answers it, reply: refuse: no_thing, no_attribute, two_things, two_attributes or kind_not_asked.", "prompt_tokens": 853}
+{"id": "test-00beeaef3256", "answer": "refuse: no_thing, no_attribute, two_things, two_attributes or kind_not_asked;", "prompt_tokens": 1496}
+{"id": "test-ac5b27594893", "answer": "refuse: no_thing, no_attribute, two_things, two_attributes or kind_not_asked", "prompt_tokens": 1496}
+{"id": "test-9c605cb1bd93", "answer": "O-636 ; C-193 ; 2021-06-20 ; 6334 ; D2", "prompt_tokens": 1498}
+{"id": "test-d474d39c948a", "answer": "refuse: no_thing, no_attribute, two_things or kind_not_asked", "prompt_tokens": 1499}
+{"id": "test-e83c191b8258", "answer": "refuse: no_thing, no_attribute, two_things, two_attributes or kind_not_asked;", "prompt_tokens": 1497}
+{"id": "test-064d209f89dc", "answer": "refuse: no_thing | column.", "prompt_tokens": 1170}
+{"id": "test-84f40c6659aa", "answer": "refuse: no_thing | column.", "prompt_tokens": 1166}
+{"id": "test-0dacd3803982", "answer": "refuse: no_thing | column.", "prompt_tokens": 1166}
+{"id": "test-82dc552e34f4", "answer": "refuse: no_thing | column.", "prompt_tokens": 1171}
+{"id": "test-9d4136475b52", "answer": "refuse: no_thing | column.", "prompt_tokens": 1168}
+{"id": "test-568cefcdf599", "answer": "refuse: no_thing | column.", "prompt_tokens": 1171}
+{"id": "test-e69068b4b563", "answer": "refuse: no_thing | column.", "prompt_tokens": 1169}
+{"id": "test-2e9400f99ddc", "answer": "refuse | no_thing | column.", "prompt_tokens": 1171}
+{"id": "test-78b8873d3c5b", "answer": "refuse: no_thing | column.", "prompt_tokens": 1173}
+{"id": "test-839df8161787", "answer": "refuse | key | column.", "prompt_tokens": 1169}
+{"id": "test-1320e305c859", "answer": "refuse: no_thing, no_attribute, two_things or kind_not_asked", "prompt_tokens": 1165}
+{"id": "test-d357950f01c9", "answer": "refuse: no_thing | column.", "prompt_tokens": 1167}
+{"id": "test-c418d632388c", "answer": "refuse: no_thing | column.", "prompt_tokens": 1169}
+{"id": "test-e181268cec26", "answer": "refuse: no_thing | column.", "prompt_tokens": 1169}
+{"id": "test-6d6e56e29691", "answer": "refuse: no_thing | column.", "prompt_tokens": 1167}
+{"id": "test-1e1c81439436", "answer": "refuse: no_thing | column.", "prompt_tokens": 1168}
+{"id": "test-ed3a6be7a200", "answer": "refuse: no_thing, no_attribute, two_things or kind_not_asked", "prompt_tokens": 1172}
+{"id": "test-5b05df2b616f", "answer": "refuse: no_thing | column.", "prompt_tokens": 1167}
+{"id": "test-15c8ca86223e", "answer": "refuse; e.g. S-737 ; Mitoran Partners ; Norvale ; 555-3686 ; kalo@example.test ; active", "prompt_tokens": 1168}
+{"id": "test-d24051b7830c", "answer": "refuse: no_thing | column.", "prompt_tokens": 1167}
+{"id": "test-712f3ddf90cd", "answer": "refuse: no_thing | column.", "prompt_tokens": 1168}
+{"id": "test-c3f816050839", "answer": "refuse: no_thing, no_attribute, two_things or kind_not_asked", "prompt_tokens": 1711}
+{"id": "test-5253f9594926", "answer": "refuse;", "prompt_tokens": 1705}
+{"id": "test-df624bbdf566", "answer": "refuse;", "prompt_tokens": 1703}
+{"id": "test-376502c5b5f3", "answer": "refuse: no_thing, no_attribute, two_things or kind_not_asked", "prompt_tokens": 1712}
+{"id": "test-f61815a60009", "answer": "refuse;", "prompt_tokens": 1705}
+{"id": "test-d3ce60f22ff6", "answer": "refuse;", "prompt_tokens": 1707}
+{"id": "test-ce9e5eb5be0a", "answer": "refuse: no_thing, no_attribute, two_things or kind_not_asked", "prompt_tokens": 1709}
+{"id": "test-b17ac35d2cac", "answer": "refuse: no_thing, no_attribute, two_things or kind_not_asked", "prompt_tokens": 1709}
+{"id": "test-27e73c55ccdb", "answer": "refuse: no_thing, no_attribute, two_things or kind_not_asked", "prompt_tokens": 1711}
+{"id": "test-6563e9063780", "answer": "refuse : no_thing, no_attribute, two_things or kind_not_asked", "prompt_tokens": 1707}
+{"id": "test-1880ff500e9a", "answer": "refuse : no_thing, no_attribute, two_things or kind_not_asked", "prompt_tokens": 1709}
+{"id": "test-b27fb1900e42", "answer": "refuse : no_thing;", "prompt_tokens": 1705}
+{"id": "test-f56aa0a2dfae", "answer": "refuse : refuse : no_thing, no_attribute, two_things or kind_not_asked.", "prompt_tokens": 1709}
+{"id": "test-a713effa6ea5", "answer": "refuse; e.g. F-177 ; C-735 ; 2023-01-09 ; 2025-07-16 ; en attente ;", "prompt_tokens": 1704}
+{"id": "test-bd89a32f66f7", "answer": "refuse: no_thing, no_attribute, two_things or kind_not_asked", "prompt_tokens": 1708}
+{"id": "test-68b4998cf73d", "answer": "refuse;", "prompt_tokens": 1706}
+{"id": "test-594e9f6dc218", "answer": "refuse: no_thing, no_attribute, two_things or kind_not_asked", "prompt_tokens": 1709}
+{"id": "test-1786db003099", "answer": "refuse | no_thing | 2 | 2 | 2 | 2 | 2 | 2 | 2 | 2 | 2 | 2 | 2 | 2 | 2 | 2 | 2 | 2 | 2 | 2 | 2 | 2 | 2 |", "prompt_tokens": 1704}
+{"id": "test-f7a7c8df0423", "answer": "refuse: no_thing, no_attribute, two_things or kind_not_asked", "prompt_tokens": 1710}
+{"id": "test-1d0dd683544e", "answer": "refuse;", "prompt_tokens": 1706}
+{"id": "test-79df0b9f39da", "answer": "refuse;", "prompt_tokens": 1710}
+{"id": "test-d4e8eb69d558", "answer": "refuse; e.g. F-1 ; F-1 ; F-1 ; F-1 ; F-1 ; F-1 ; F-1 ; F-1 ; F-1 ; F-1 ; F-", "prompt_tokens": 1709}
+{"id": "test-e01c0bd98a43", "answer": "refuse: no_thing, no_attribute, two_things or kind_not_asked", "prompt_tokens": 1709}
+{"id": "test-1ebbcd6a031b", "answer": "refuse;", "prompt_tokens": 1709}
+{"id": "test-712c9bc2634e", "answer": "refuse;", "prompt_tokens": 1703}
+{"id": "test-4a2544769056", "answer": "refuse : yes_thing ; no_attribute : yes_thing ; two_things : yes_thing ; two_attributes : yes_attributes ; two_attributes : yes_attributes ; two_attributes : yes_attributes ; two_", "prompt_tokens": 1297}
+{"id": "test-3d4b62a73544", "answer": "refuse : yes_thing ; no_attribute : yes_thing ; two_things : yes_things ; two_attributes : yes_attributes;", "prompt_tokens": 1298}
+{"id": "test-4410387f1cec", "answer": "refuse; e.g. S-65 ; S-65 ; S-65 ; S-65 ; S-65 ; S-65 ; S-65 ; S-65 ; S-65 ; S-65 ; S-", "prompt_tokens": 1446}
+{"id": "test-885ae520a7ab", "answer": "refuse;", "prompt_tokens": 1449}
+{"id": "test-79f81e6e75d6", "answer": "refuse; e.g. S-964 ; Mibel Services ; Norvale ; 555-1533 ; nelol@example.test ; echo 1;", "prompt_tokens": 1450}
+{"id": "test-a47f43297c18", "answer": "refuse; e.g. S-793 ; Mibel Services ; Norvale ; 555-1533 ; nelol@example.test ; echo 1;", "prompt_tokens": 1443}
+{"id": "test-793d58a52573", "answer": "refuse; e.g. F-495 ; svp.", "prompt_tokens": 1447}
+{"id": "test-f0ee2b665e86", "answer": "refuse : no_thing;", "prompt_tokens": 1445}
+{"id": "test-7fdcc1275858", "answer": "refuse : no_thing ; no_attribute : 2; e.g. S-599 ; S-601 ; e.g. S-601 ; nelfen ; nelfen ; nelfen ; nelfen ;", "prompt_tokens": 1444}
+{"id": "test-8a9830214e6e", "answer": "refuse;", "prompt_tokens": 1447}
+{"id": "test-59cb5a4610a6", "answer": "refuse: no_thing | column.", "prompt_tokens": 1118}
+{"id": "test-bd29983a5b44", "answer": "refuse: no_thing | column.", "prompt_tokens": 1119}
+{"id": "test-76f9e432cc38", "answer": "refuse: no_thing, no_attribute, two_things or kind_not_asked", "prompt_tokens": 1115}
+{"id": "test-baff8f6419c0", "answer": "refuse: no_thing | column.", "prompt_tokens": 1120}
+{"id": "test-da653b282574", "answer": "refuse: no_thing, no_attribute, two_things or kind_not_asked", "prompt_tokens": 1119}
+{"id": "test-87d780014440", "answer": "refuse: no_thing, no_attribute, two_things or kind_not_asked", "prompt_tokens": 1116}
+{"id": "test-13c022e33937", "answer": "refuse: no_thing | column.", "prompt_tokens": 1119}
+{"id": "test-4c50de96ebc3", "answer": "refuse: no_thing, no_attribute, two_things or kind_not_asked", "prompt_tokens": 1118}
+{"id": "test-33bd7f90a76b", "answer": "refuse: no_thing | column.", "prompt_tokens": 1114}
+{"id": "test-0b0099936dce", "answer": "refuse: no_thing | column.", "prompt_tokens": 1118}
+{"id": "test-c781672ed8e1", "answer": "refuse: no_thing | column.", "prompt_tokens": 1113}
+{"id": "test-f43e7e359e4c", "answer": "refuse: no_thing, no_attribute, two_things or kind_not_asked.", "prompt_tokens": 1116}
+{"id": "test-12d23385b41d", "answer": "refuse: no_thing, no_attribute, two_things or kind_not_asked.", "prompt_tokens": 1117}
+{"id": "test-136ad95a6d6c", "answer": "refuse | key | column. If two or more cells answer it, reply: refuse | key | column.", "prompt_tokens": 1123}
+{"id": "test-23b64bbf1985", "answer": "refuse: no_thing | column.", "prompt_tokens": 1120}
+{"id": "test-ab254bee480d", "answer": "refuse: no_thing | column.", "prompt_tokens": 1118}
+{"id": "test-c9847cde4b85", "answer": "refuse: no_thing | column.", "prompt_tokens": 1121}
+{"id": "test-699a970662a7", "answer": "refuse: no_thing | column.", "prompt_tokens": 1118}
+{"id": "test-f68f5fc66242", "answer": "refuse; reply: no_thing; reply: refuse; reply: refuse; reply: refuse; reply: refuse; reply: refuse; reply: refuse; reply: refuse; reply: refuse; reply: refuse; reply: refuse;", "prompt_tokens": 1648}
+{"id": "test-a060847423aa", "answer": "refuse | key | column.", "prompt_tokens": 984}
+{"id": "test-8364ab1a33d8", "answer": "refuse | key | column.", "prompt_tokens": 995}
+{"id": "test-d7c3a87bc2fb", "answer": "refuse | key | column.", "prompt_tokens": 987}
+{"id": "test-b3591e556fd6", "answer": "refuse | key | column.", "prompt_tokens": 985}
+{"id": "test-857047ed7d92", "answer": "refuse | key | column.", "prompt_tokens": 984}
+{"id": "test-056b2a2e5cc7", "answer": "refuse | key | column.", "prompt_tokens": 989}
+{"id": "test-fdb69ce28b28", "answer": "refuse | key | column.", "prompt_tokens": 994}
+{"id": "test-95255cc20e46", "answer": "refuse | key | column.", "prompt_tokens": 988}
+{"id": "test-f2e2f6dae7ac", "answer": "refuse | key | column.", "prompt_tokens": 988}
+{"id": "test-e3f49d46537c", "answer": "refuse | key | column.", "prompt_tokens": 988}
+{"id": "test-18997e189ce6", "answer": "refuse | key | column. If two or more cells answer it, reply: refuse | key | column.", "prompt_tokens": 989}
+{"id": "test-f4b3466e8845", "answer": "refuse: no_thing | column.", "prompt_tokens": 846}
+{"id": "test-1c2786a36498", "answer": "refuse: no_thing, no_attribute, two_things or kind_not_asked", "prompt_tokens": 853}
+{"id": "test-135a0870c2ae", "answer": "refuse: no_thing | column.", "prompt_tokens": 845}
+{"id": "test-ba3bf9703ce6", "answer": "refuse: no_thing | column.", "prompt_tokens": 843}
+{"id": "test-d02c7ffb62aa", "answer": "refuse: no_thing | column.", "prompt_tokens": 845}
+{"id": "test-1a4b96c340c0", "answer": "refuse: no_thing | column.", "prompt_tokens": 847}
+{"id": "test-362731826cf3", "answer": "0 : 0 : 0 : 0 : 0 : 0 : 0 : 0 : 0 : 0 : 0 : 0 : 0 : 0 : 0 : 0 : 0 : 0 : 0 : 0 : 0 : 0 : 0 : 0 :", "prompt_tokens": 1344}
+{"id": "test-263742e5e93d", "answer": "refuse : yes_thing ; no_attribute : yes_thing ; two_things : yes_things ; two_attributes : yes_attributes ; two_attributes : yes_attributes ; two_attributes : yes_attributes ; two_", "prompt_tokens": 1345}
+{"id": "test-ff518a26e21e", "answer": "refuse : yes_thing ; no_attribute : yes_thing ; no_attribute : yes_thing ; no_attribute : yes_thing ; no_attribute : no_thing ; no_attribute : no_thing ; no_", "prompt_tokens": 1344}
+{"id": "test-32215bb0ab79", "answer": "refuse : yes_thing ; no_attribute : yes_thing ; two_things : yes_things ; two_attributes : yes_attributes ; two_attributes : yes_attributes ; two_attributes : yes_attributes ; two_", "prompt_tokens": 1343}
+{"id": "test-5fd8cc58de14", "answer": "refuse : yes_thing ; no_attribute : yes_thing ; two_things : yes_thing ; two_attributes : yes_thing ; two_attributes or kind_not_asked : yes_thing; e.g.", "prompt_tokens": 1341}
+{"id": "test-7a16e6be3742", "answer": "refuse: no_thing; no_attribute; 2_things; 2_attributes or kind_not_asked; 1;", "prompt_tokens": 1341}
+{"id": "test-ae826814331a", "answer": "refuse; reply: no_thing; reply: refuse; reply: refuse; reply: refuse; reply: refuse; reply: refuse; reply: refuse; reply: refuse; reply: refuse; reply: refuse; reply: refuse;", "prompt_tokens": 1344}
+{"id": "test-a37aaf00f411", "answer": "give-moi le tarif de k-588.", "prompt_tokens": 1344}
+{"id": "test-34da3aaae7c1", "answer": "refuse : yes_thing ; no_attribute : yes_thing ; two_things : yes_thing ; two_attributes : yes_thing ; two_attributes or kind_not_asked : yes_thing; e.g.", "prompt_tokens": 1342}
+{"id": "test-cc65cea56f72", "answer": "refuse : no_thing ; no_attribute : 2", "prompt_tokens": 1350}
+{"id": "test-9173b810141b", "answer": "refuse : yes_thing ; no_attribute : yes_thing ; two_things : yes_thing ; two_attributes : yes_thing ; two_attributes or kind_not_asked;", "prompt_tokens": 1344}
+{"id": "test-7657a1113083", "answer": "refuse: no_thing, no_attribute, two_things or kind_not_asked", "prompt_tokens": 1275}
+{"id": "test-2b504a8c6770", "answer": "refuse: no_thing, no_attribute, two_things or kind_not_asked", "prompt_tokens": 1275}
+{"id": "test-38c930ee5e07", "answer": "refuse: no_thing, no_attribute, two_things or kind_not_asked", "prompt_tokens": 1275}
+{"id": "test-e5523a17d35c", "answer": "refuse | key | column.", "prompt_tokens": 1278}
+{"id": "test-91507c6f12ad", "answer": "E-930 ; E-930 ; E-930 ; E-930 ; E-930 ; E-930 ; E-930 ; E-930 ; E-930 ; E-930 ; E-930 ; E-930 ;", "prompt_tokens": 1497}
+{"id": "test-811e7b0bb342", "answer": "refuse: no_thing; no_attribute; 2_things; 2_attributes or kind_not_asked; 1", "prompt_tokens": 1500}
+{"id": "test-b6d3b3184c18", "answer": "refuse: no_thing, no_attribute, two_things, two_attributes or kind_not_asked", "prompt_tokens": 1497}
+{"id": "test-c6a3d56bec28", "answer": "refuse: no_thing; no_attribute; 2_things; 2_attributes or kind_not_asked; 1", "prompt_tokens": 1500}
+{"id": "test-3ec1a56b67fb", "answer": "refuse; reply: no_thing; reply: refuse; reply: refuse; reply: refuse; reply: refuse; reply: refuse; reply: refuse; reply: refuse; reply: refuse; reply: refuse; reply: refuse;", "prompt_tokens": 1495}
+{"id": "test-29983db1f20c", "answer": "refuse : no_thing ; no_attribute : 2; e.g. S-401 ; S-401 ; S-401 ; torden@example.test ; f-217 ;", "prompt_tokens": 1499}
+{"id": "test-37fd232c91f4", "answer": "refuse; reply: no_thing; reply: refuse; reply: refuse; reply: refuse; reply: refuse; reply: refuse; reply: refuse; reply: refuse; reply: refuse; reply: refuse; reply: refuse;", "prompt_tokens": 1496}
+{"id": "test-c0dc6fd008a4", "answer": "refuse;", "prompt_tokens": 1751}
+{"id": "test-25ab619e93c0", "answer": "refuse; reply: no_thing; reply: refuse; reply: refuse; reply: refuse; reply: refuse; reply: refuse; reply: refuse; reply: refuse; reply: refuse; reply: refuse; reply: refuse;", "prompt_tokens": 1748}
+{"id": "test-f3bb34174904", "answer": "refuse;", "prompt_tokens": 1753}
+{"id": "test-6528635403a5", "answer": "refuse;", "prompt_tokens": 1748}
+{"id": "test-f90174915287", "answer": "refuse: no_thing | column.", "prompt_tokens": 1514}
+{"id": "test-509965b4daf9", "answer": "refuse: no_thing;", "prompt_tokens": 1520}
+{"id": "test-b0e0e2fa644f", "answer": "refuse;", "prompt_tokens": 1520}
+{"id": "test-c3ef1b3b8b24", "answer": "refuse;", "prompt_tokens": 1520}
+{"id": "test-3959d8497d66", "answer": "refuse;", "prompt_tokens": 1551}
+{"id": "test-6bfc870fdad5", "answer": "refuse : no_thing ; no_attribute : 2; e.g. C-1 ; C-1 ; C-1 ; C-1 ; C-1 ; C-1 ; C-1 ; C-1 ;", "prompt_tokens": 1614}
+{"id": "test-1f52a3d3ba0e", "answer": "refuse : no_thing ; no_attribute : 2; e.g. C-954 ; C-954 ; C-954 ; C-954 ; C-954 ; C-954 ; C-954 ; C-954 ;", "prompt_tokens": 1610}
+{"id": "test-52b191b0c26a", "answer": "refuse;", "prompt_tokens": 1729}
+{"id": "test-65d480438590", "answer": "refuse: no_thing;", "prompt_tokens": 1729}
+{"id": "test-bab334653f93", "answer": "refuse : no_thing, no_attribute, two_things or kind_not_asked.", "prompt_tokens": 1235}
+{"id": "test-f51e5e228b1e", "answer": "refuse | key | column.", "prompt_tokens": 1227}
+{"id": "test-25c77aef8148", "answer": "refuse | key | column.", "prompt_tokens": 1226}
+{"id": "test-6b2df53d17f3", "answer": "refuse : non_thing | column.", "prompt_tokens": 1228}
+{"id": "test-4c5560a179a7", "answer": "refuse: no_thing | column.", "prompt_tokens": 1150}
+{"id": "test-dfa27869fa68", "answer": "refuse: no_thing, no_attribute, two_things or kind_not_asked", "prompt_tokens": 1053}
+{"id": "test-3aa952da48ff", "answer": "refuse: no_thing, no_attribute, two_things or kind_not_asked", "prompt_tokens": 1056}
+{"id": "test-c17bfeed07ab", "answer": "refuse: no_thing", "prompt_tokens": 1055}
+{"id": "test-0022c6f31794", "answer": "refuse: no_thing, no_attribute, two_things or kind_not_asked", "prompt_tokens": 1050}
+{"id": "test-7fe39b8e7475", "answer": "refuse | key | column. If no single cell answers it, reply: refuse: no_thing, no_attribute, two_things or kind_not_asked.", "prompt_tokens": 1055}
+{"id": "test-ba0537343efc", "answer": "refuse | key | column.", "prompt_tokens": 1055}
+{"id": "test-1158826ca765", "answer": "refuse: no_thing, no_attribute, two_things or kind_not_asked", "prompt_tokens": 1057}
+{"id": "test-b7416a9b1072", "answer": "refuse: no_thing | column.", "prompt_tokens": 1051}
+{"id": "test-017bc21ebc65", "answer": "refuse | key | column.", "prompt_tokens": 1057}
+{"id": "test-7706432d9a5e", "answer": "refuse: no_thing, no_attribute, two_things or kind_not_asked.", "prompt_tokens": 1055}
+{"id": "test-81d87fe5b9f7", "answer": "refuse: no_thing | column.", "prompt_tokens": 1056}
+{"id": "test-f6036d6e9701", "answer": "refuse: no_thing, no_attribute, two_things or kind_not_asked.", "prompt_tokens": 1055}
+{"id": "test-86b3ec9e6d42", "answer": "refuse | key | column.", "prompt_tokens": 1056}
+{"id": "test-83505f52a668", "answer": "refuse: no_thing | column.", "prompt_tokens": 1055}
+{"id": "test-d2dc9885f678", "answer": "refuse | key | column.", "prompt_tokens": 1051}
+{"id": "test-bfdc279e9388", "answer": "refuse: no_thing", "prompt_tokens": 1053}
+{"id": "test-9402e8e64b2a", "answer": "refuse | key | column.", "prompt_tokens": 1055}
+{"id": "test-676ddcae1996", "answer": "refuse: no_thing | column.", "prompt_tokens": 1002}
+{"id": "test-cf906d9f4fb8", "answer": "refuse: no_thing | column.", "prompt_tokens": 1003}
+{"id": "test-68b2519ff54e", "answer": "refuse: no_thing | column.", "prompt_tokens": 1000}
+{"id": "test-f0788623366b", "answer": "refuse: no_thing, no_attribute, two_things or kind_not_asked.", "prompt_tokens": 1452}
+{"id": "test-6ae8a574e0dc", "answer": "refuse: no_thing, no_attribute, two_things or kind_not_asked.", "prompt_tokens": 1447}
+{"id": "test-19c251fb7b99", "answer": "refuse; e.g. E-668 ; C-943 ; open ; 2026-02-22 ; 5183 ; Olnel Nelanlo", "prompt_tokens": 1547}
+{"id": "test-ff4501a83452", "answer": "refuse : no_thing ; no_attribute : 2; e.g. C-825 ; C-825 ; open ; 2026-02-22 ; 5183 ; Olnel Nelanlo", "prompt_tokens": 1546}
+{"id": "test-711249bd48ae", "answer": "refuse; e.g. C-954 ; C-954 ; open ; 2026-02-22 ; 5183 ; Olnel Nelanlo", "prompt_tokens": 1547}
+{"id": "test-b6253dbce57a", "answer": "refuse; e.g. C-954 ; C-954 ; open ; 2026-02-22 ; 5183 ; Olnel Nelanlo", "prompt_tokens": 1544}
+{"id": "test-2ae2d4e959e2", "answer": "refuse : no_thing ; no_attribute : 2; 2; 2; 2; 2; 2; 2; 2; 2; 2; 2; 2; 2; 2; 2; 2; 2; 2; 2;", "prompt_tokens": 1546}
+{"id": "test-4a3d5a343762", "answer": "refuse; reply: no_thing; reply: refuse; reply: no_attribute; reply: refuse; reply: refuse; reply: refuse; reply: refuse; reply: refuse; reply: refuse; reply: refuse; reply:", "prompt_tokens": 1548}
+{"id": "test-ab0882a4082f", "answer": "refuse : yes_thing ; no_attribute : yes_thing ; two_things : yes_things ; two_attributes : yes_attributes;", "prompt_tokens": 1547}
+{"id": "test-b8f2188acec1", "answer": "refuse; reply: no_thing; reply: refuse; reply: refuse; reply: refuse; reply: refuse; reply: refuse; reply: refuse; reply: refuse; reply: refuse; reply: refuse; reply: refuse;", "prompt_tokens": 1547}
+{"id": "test-e5af18d3bd7b", "answer": "give-moi le en stock de o-484.", "prompt_tokens": 1549}
+{"id": "test-292ee6b23b72", "answer": "refuse; e.g. C-954 ; C-954 ; open ; 2026-02-22 ; 5183 ; Olnel Nelanlo", "prompt_tokens": 1546}
+{"id": "test-135b028408e6", "answer": "E-717 ; C-943 ; open ; 2026-02-22 ; 5183 ; Olnel Nelanlo", "prompt_tokens": 1550}
+{"id": "test-9c69c0059983", "answer": "refuse;", "prompt_tokens": 1549}
+{"id": "test-0a1f17d1a40c", "answer": "refuse : no_thing ; no_attribute : 2; e.g. C-745 ; C-745 ; open ; 2026-02-22 ; 5183 ; Olnel Nelanlo", "prompt_tokens": 1546}
+{"id": "test-db6727697212", "answer": "refuse : no_thing; no_attribute : 2; 2; 2; 2; 2; 2; 2; 2; 2; 2; 2; 2; 2; 2; 2; 2; 2; 2; 2;", "prompt_tokens": 1547}
+{"id": "test-97116b5eab6a", "answer": "refuse : no_thing ; no_attribute : 2; e.g. C-954 ; open ; 2026-02-22 ; 5183 ; Olnel Nelanlo", "prompt_tokens": 1547}
+{"id": "test-657a4b152220", "answer": "refuse : no_thing ; no_attribute : 2; e.g. $S1 ; $S2 ; $S3 ; $S4 ; $S5 ; $S6 ; $S7 ; $S8 ;", "prompt_tokens": 1546}
+{"id": "test-40a2799525d6", "answer": "refuse : yes_no_thing , no_attribute , two_things , two_attributes or kind_not_asked", "prompt_tokens": 1548}
+{"id": "test-13ca33f09a3e", "answer": "refuse : no_thing ; no_attribute : 2; e.g. E-489 ; no_thing ; E-489 ; 2; E-489 ; 2; E-489 ; 2; E-489 ; 2;", "prompt_tokens": 1547}
+{"id": "test-6bf454593bd8", "answer": "refuse;", "prompt_tokens": 1594}
+{"id": "test-8053d23fb9a7", "answer": "refuse;", "prompt_tokens": 1590}
+{"id": "test-1e0fca2e669f", "answer": "owner of O-517, please.", "prompt_tokens": 1589}
+{"id": "test-9daa2b039646", "answer": "refuse; reply: no_thing; reply: refuse; reply: refuse; reply: refuse; reply: refuse; reply: refuse; reply: refuse; reply: refuse; reply: refuse; reply: refuse; reply: refuse;", "prompt_tokens": 1590}
+{"id": "test-9a57dbc177c0", "answer": "refuse;", "prompt_tokens": 1599}
+{"id": "test-f8741cb222d6", "answer": "refuse;", "prompt_tokens": 1592}
+{"id": "test-0f35b584bd51", "answer": "refuse;", "prompt_tokens": 1593}
+{"id": "test-d2f25afeabb3", "answer": "refuse : no_thing ; no_attribute : 2 ; 2 ; 2 ; 2 ; 2 ; 2 ; 2 ; 2 ; 2 ; 2 ; 2 ; 2 ; 2 ; 2 ; 2 ; 2 ; 2 ; 2 ; 2 ;", "prompt_tokens": 1595}
+{"id": "test-b034eb1f5161", "answer": "refuse;", "prompt_tokens": 1591}
+{"id": "test-b39038681c5c", "answer": "refuse: no_thing, no_attribute, two_things, two_attributes or kind_not_asked", "prompt_tokens": 1585}
+{"id": "test-d03827617490", "answer": "refuse: no_thing, no_attribute, two_things or kind_not_asked", "prompt_tokens": 1588}
+{"id": "test-040f076467d2", "answer": "refuse: no_thing, no_attribute, two_things, two_attributes or kind_not_asked", "prompt_tokens": 1586}
+{"id": "test-b37a9682edfc", "answer": "refuse: no_thing, no_attribute, two_things, two_attributes or kind_not_asked", "prompt_tokens": 1588}
+{"id": "test-7ca69e17f365", "answer": "refuse; e.g. C-810 ; 2018-12-26 ; 2010-12-26 ; 0", "prompt_tokens": 1584}
+{"id": "test-5a7f71d4963b", "answer": "refuse; e.g. C-601 ; E-1118 ; E-1118 ; E-1118 ; E-1118 ; E-1118 ; E-1118 ; E-1118 ; E-11", "prompt_tokens": 1591}
+{"id": "test-b208e5742967", "answer": "refuse; e.g. C-399 ; C-399 ; 2024-03-16 ; 9029 ; $S-399 ; $S-399 ; $S-399 ; $S-399 ; $S-399 ;", "prompt_tokens": 1585}
+{"id": "test-1a8f727d0b08", "answer": "refuse; e.g. C-601 ; C-601 ; C-601 ; C-601 ; C-601 ; C-601 ; C-601 ; C-601 ; C-601 ; C-601 ; C-", "prompt_tokens": 1634}
+{"id": "test-7049a6bde093", "answer": "refuse; e.g. C-401 ; C-401 ; C-401 ; C-401 ; C-401 ; C-401 ; C-401 ; C-401 ; C-401 ; C-401 ; C-", "prompt_tokens": 1632}
+{"id": "test-3bc21c13c4b5", "answer": "refuse; e.g. C-601 ; C-601 ; C-601 ; C-601 ; C-601 ; C-601 ; C-601 ; C-601 ; C-601 ; C-601 ; C-", "prompt_tokens": 1632}
+{"id": "test-534faae07305", "answer": "refuse; e.g. C-601 ; C-601 ; C-601 ; C-601 ; C-601 ; C-601 ; C-601 ; C-601 ; C-601 ; C-601 ; C-", "prompt_tokens": 1632}
+{"id": "test-486b7db143c9", "answer": "refuse;", "prompt_tokens": 1634}
+{"id": "test-303607797c93", "answer": "refuse; e.g. C-201 ; C-201 ; C-201 ; C-201 ; C-201 ; C-201 ; C-201 ; C-201 ; C-201 ; C-201 ; C-", "prompt_tokens": 1633}
+{"id": "test-92cc291b4092", "answer": "refuse; reply: no_thing; reply: refuse; reply: refuse; reply: refuse; reply: refuse; reply: refuse; reply: refuse; reply: refuse; reply: refuse; reply: refuse; reply: refuse;", "prompt_tokens": 1629}
+{"id": "test-dc2558f1f074", "answer": "refuse;", "prompt_tokens": 1629}
+{"id": "test-48c59422dbd4", "answer": "refuse: no_thing, no_attribute, two_things or kind_not_asked", "prompt_tokens": 1030}
+{"id": "test-7982a423db99", "answer": "refuse | key | column.", "prompt_tokens": 1025}
+{"id": "test-2b4cb303ce12", "answer": "refuse | key | column. If a single cell answers it, reply: refuse: no_thing, no_attribute, two_things, two_attributes or kind_not_asked.", "prompt_tokens": 1029}
+{"id": "test-4a40cdbfe7ff", "answer": "refuse: no_thing, no_attribute, two_things or kind_not_asked", "prompt_tokens": 1032}
+{"id": "test-dd7aec3ff6e2", "answer": "refuse: no_thing | column.", "prompt_tokens": 1029}
+{"id": "test-f6816b9dca6b", "answer": "refuse: no_thing, no_attribute, two_things or kind_not_asked", "prompt_tokens": 1027}
+{"id": "test-1dd4e39cf353", "answer": "refuse;", "prompt_tokens": 1690}
+{"id": "test-f1ec4a30fdc7", "answer": "refuse;", "prompt_tokens": 1694}
+{"id": "test-da5d597013de", "answer": "refuse : refuse : non_thing ; non_attribute : 2 ; 2 : 2 ; 2 : 2 ; 2 : 2 ; 2 : 2 ; 2 : 2 ; 2 : 2 ; 2 : 2 ; 2 : 2 ; 2 :", "prompt_tokens": 1689}
+{"id": "test-83d8fa9262e5", "answer": "refuse : non_thing ; non_attribute : 2 ; 2 ; 2 ; 2 ; 2 ; 2 ; 2 ; 2 ; 2 ; 2 ; 2 ; 2 ; 2 ; 2 ; 2 ; 2 ; 2 ; 2 ; 2 ;", "prompt_tokens": 1689}
+{"id": "test-c51b37d759d9", "answer": "refuse : refuse : no_thing ; type : quantity; e.g. 0 ; 1 ; 1 ; 1 ; 1 ; 1 ; 1 ; 1 ; 1 ; 1 ; 1 ; 1 ; 1 ; 1 ; 1 ; 1 ;", "prompt_tokens": 1690}
+{"id": "test-d2095401215f", "answer": "refuse : refuse : no_thing ; type: quantity; e.g. 0 ; 1 ; 2 ; 3 ; 4 ; 5 ; 6 ; 7 ; 8 ; 9 ; 10 ; 11 ; 12 ; 13 ; 14 ; 15 ;", "prompt_tokens": 1690}
+{"id": "test-1de2c4ab3edb", "answer": "refuse;", "prompt_tokens": 1683}
+{"id": "test-a577d81c022b", "answer": "refuse : non_thing", "prompt_tokens": 1688}
+{"id": "test-fb0a0e237ff0", "answer": "refuse : non_thing ; non_attribute : 2 ; 2 ; 2 ; 2 ; 2 ; 2 ; 2 ; 2 ; 2 ; 2 ; 2 ; 2 ; 2 ; 2 ; 2 ; 2 ; 2 ; 2 ; 2 ;", "prompt_tokens": 1688}
+{"id": "test-6845a1b1e9dc", "answer": "refuse: no_thing, no_attribute, two_things or kind_not_asked.", "prompt_tokens": 1264}
+{"id": "test-b3e0e1ae867f", "answer": "refuse: no_thing, no_attribute, two_things or kind_not_asked.", "prompt_tokens": 1262}
+{"id": "test-95930076b663", "answer": "refuse | no_thing | column.", "prompt_tokens": 1265}
+{"id": "test-c22c170e1b5b", "answer": "refuse: no_thing, no_attribute, two_things or kind_not_asked.", "prompt_tokens": 1264}
+{"id": "test-48b13a54d916", "answer": "refuse: no_thing, no_attribute, two_things or kind_not_asked", "prompt_tokens": 1261}
+{"id": "test-aa82dbeaef5c", "answer": "refuse | key | column.", "prompt_tokens": 1266}
+{"id": "test-4a2f9fee86dd", "answer": "refuse | no_thing | column.", "prompt_tokens": 1263}
+{"id": "test-cb70931e96cd", "answer": "refuse: no_thing, no_attribute, two_things or kind_not_asked", "prompt_tokens": 1261}
+{"id": "test-df975b14bc67", "answer": "refuse : yes_thing ; no_attribute : yes_thing ; two_things : yes_thing ; two_attributes : yes_thing ; two_attributes : yes_thing ; two_attributes : yes_thing ; two_", "prompt_tokens": 1372}
+{"id": "test-6ead44ba989e", "answer": "refuse : no_thing ; column.", "prompt_tokens": 1312}
+{"id": "test-e39af5668be5", "answer": "refuse: no_thing; no_attribute; two_things; two_attributes or kind_not_asked;", "prompt_tokens": 1314}
+{"id": "test-344f4245d658", "answer": "refuse | key | column. If no single cell answers it, reply: refuse | no_thing | 2 | 2 | 2 | 2 | 2 | 2 | 2 | 2 | 2 | 2 | 2 | 2 | 2 | 2", "prompt_tokens": 1311}
+{"id": "test-03d3ac5e5b04", "answer": "refuse : yes_thing ; e.g. C-601 ; $S-61 ; $S-61 ; $S-61 ; $S-61 ; $S-61 ; $S-61 ; $S-61", "prompt_tokens": 1307}
+{"id": "test-dbbb8eebae5b", "answer": "refuse: no_thing; no_attribute; 2_things; 2_attributes or kind_not_asked; 1_question; 1_row; 1_col; 1_use; 1_use; 1_use;", "prompt_tokens": 1308}
+{"id": "test-1e8d5ce0f9a7", "answer": "refuse: no_thing; no_attribute; two_things; two_attributes or kind_not_asked;", "prompt_tokens": 1308}
+{"id": "test-001b35bbba51", "answer": "refuse: no_thing 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2", "prompt_tokens": 1286}
+{"id": "test-d8a12011a8aa", "answer": "refuse: no_thing 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2", "prompt_tokens": 1284}
+{"id": "test-6643fb2796c7", "answer": "refuse | key | column.", "prompt_tokens": 1284}
+{"id": "test-efbf1649689b", "answer": "refuse: no_thing 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2", "prompt_tokens": 1283}
+{"id": "test-351985dcd8e1", "answer": "refuse: no_thing 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2", "prompt_tokens": 1284}
+{"id": "test-abaf0de0f677", "answer": "refuse | key | column.", "prompt_tokens": 1286}
+{"id": "test-a492f0c2ec4b", "answer": "refuse: no_thing 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2 2", "prompt_tokens": 1284}
+{"id": "test-f8ef92de999f", "answer": "refuse: no_thing | column.", "prompt_tokens": 1008}
+{"id": "test-4de2c63e49e6", "answer": "refuse: no_thing, no_attribute, two_things or kind_not_asked", "prompt_tokens": 1004}
+{"id": "test-9cb543e65df2", "answer": "refuse: no_thing, no_attribute, two_things or kind_not_asked", "prompt_tokens": 1004}
+{"id": "test-0aff1e9a8259", "answer": "refuse: no_thing | column.", "prompt_tokens": 1007}
+{"id": "test-24822db6bce1", "answer": "refuse: no_thing | column.", "prompt_tokens": 1008}
+{"id": "test-2bfbef405946", "answer": "refuse: no_thing | column.", "prompt_tokens": 1011}
+{"id": "test-dbe41cadf621", "answer": "refuse: no_thing", "prompt_tokens": 1014}
+{"id": "test-c7429debdd2c", "answer": "refuse: no_thing | column.", "prompt_tokens": 1006}
+{"id": "test-be3d2bb451ce", "answer": "refuse : yes_thing ; no_attribute : yes_thing ; two_things : yes_thing ; no_attribute : yes_thing ; two_attributes : yes_thing ; two_fees : 0 ;", "prompt_tokens": 1294}
+{"id": "test-860fa92709bc", "answer": "refuse : yes_thing ; no_attribute : yes_thing ; two_things : yes_things ; no_attribute : yes_thing ; two_attributes : yes_attributes ; two_attributes : yes_thing ; two_", "prompt_tokens": 1294}
+{"id": "test-51832a59e605", "answer": "refuse : yes_thing ; no_attribute : yes_thing ; two_things : yes_things ; 1 : yes_thing ; 1 : no_thing ; 1 : yes_thing ; 1 : no_thing ; 1 :", "prompt_tokens": 1295}
+{"id": "test-a68ef28e4d5f", "answer": "refuse : yes_thing ; no_attribute : yes_thing ; two_things : yes_attributes ; and kind_not_asked : yes_thing ;", "prompt_tokens": 1295}
+{"id": "test-7517bb9e902a", "answer": "refuse : yes_thing ; no_attribute : yes_thing ; two_things : yes_thing ; no_attribute : yes_thing ; two_attributes : yes_thing ; no_attribute : no_thing ; two_", "prompt_tokens": 1294}
+{"id": "test-2787a80050d6", "answer": "refuse : yes_thing ; no_attribute : yes_thing ; two_things : yes_attributes ; and kind_not_asked : yes_thing ; e.g. K-469 ; K-469 ; K-469", "prompt_tokens": 1291}
+{"id": "test-5d11b4061a44", "answer": "refuse : yes_thing ; no_attribute : yes_thing ; two_things : yes_thing ; no_attribute : yes_thing ; two_attributes : yes_thing ; two_charges : yes_charge ; 2406", "prompt_tokens": 1297}
+{"id": "test-9b8068cffd64", "answer": "refuse : yes_thing ; no_attribute : yes_thing ; two_things : yes_attributes ; and kind_not_asked : yes_thing ;", "prompt_tokens": 1296}
+{"id": "test-1682f5cd9f11", "answer": "refuse : yes_thing ; no_attribute : yes_thing ; two_things : yes_attributes ; and kind_not_asked : yes_thing ;", "prompt_tokens": 1294}
+{"id": "test-60c300972383", "answer": "refuse : yes_thing ; no_attribute : yes_thing ; two_things : yes_things ; no_attribute : yes_thing ; two_attributes : yes_attributes ; two_charges : yes_charges ; 2406", "prompt_tokens": 1294}
+{"id": "test-5588d88437b7", "answer": "refuse : yes_thing ; no_attribute : yes_thing ; no_attribute : yes_thing ; no_attribute : no_thing ; no_attribute : no_thing ; no_attribute : no_thing ; no_", "prompt_tokens": 1296}
+{"id": "test-0352ce1473b4", "answer": "refuse : yes_thing ; no_attribute : yes_thing ; two_things : yes_thing ; no_attribute : yes_thing ; two_attributes : yes_thing ; two_charges : yes_charge ; e.", "prompt_tokens": 1296}
+{"id": "test-1b7ebd775749", "answer": "refuse: no_thing; no_attribute; two_things; two_attributes or kind_not_asked;", "prompt_tokens": 1297}
+{"id": "test-fef27843b6f6", "answer": "refuse : yes_thing ; no_attribute : yes_thing ; two_things : yes_things ; 1 : 0 ; 1 : 1 ; 1 : 1 ; 1 : 1 ; 1 : 1 ; 1 : 1 ; 1 :", "prompt_tokens": 1294}
+{"id": "test-2ae8bb415a3a", "answer": "refuse : yes_thing ; no_attribute : yes_thing ; two_things : yes_things ; 1 : 0 ; 1 : 1 ; 1 : 1 ; 1 : 1 ; 1 : 1 ; 1 : 1 ; 1 :", "prompt_tokens": 1293}
+{"id": "test-8184c559af5f", "answer": "refuse: no_thing | no_attribute | 2 | 2 | 2 | 2 | 2 | 2 | 2 | 2 | 2 | 2 | 2 | 2 | 2 | 2 | 2 | 2 | 2 | 2 | 2 |", "prompt_tokens": 1194}
+{"id": "test-23c4ad3b7c74", "answer": "refuse: no_thing | no_attribute | 2 | 2 | 2 | 2 | 2 | 2 | 2 | 2 | 2 | 2 | 2 | 2 | 2 | 2 | 2 | 2 | 2 | 2 | 2 |", "prompt_tokens": 1190}
+{"id": "test-807adcf25c21", "answer": "refuse;", "prompt_tokens": 1460}
+{"id": "test-3a7ecd33779d", "answer": "0 : 0 ; 0 : 0 ; 0 : 0 ; 0 : 0 ; 0 : 0 ; 0 : 0 ; 0 : 0 ; 0 : 0 ; 0 : 0 ; 0 : 0 ; 0 : 0 ; 0 : 0 ;", "prompt_tokens": 1463}
+{"id": "test-2b35b91d1e7d", "answer": "refuse; reply: no_thing; reply: refuse; reply: refuse; reply: refuse; reply: refuse; reply: refuse; reply: refuse; reply: refuse; reply: refuse; reply: refuse; reply: refuse;", "prompt_tokens": 1459}
+{"id": "test-64e634f87c01", "answer": "0 : 0 ; 0 : 0 ; 0 : 0 ; 0 : 0 ; 0 : 0 ; 0 : 0 ; 0 : 0 ; 0 : 0 ; 0 : 0 ; 0 : 0 ; 0 : 0 ; 0 : 0 ;", "prompt_tokens": 1463}
+{"id": "test-296eb4ccb406", "answer": "refuse;", "prompt_tokens": 1460}
+{"id": "test-76b5833b237d", "answer": "refuse; reply: no_thing; reply: refuse; reply: refuse; reply: refuse; reply: refuse; reply: refuse; reply: refuse; reply: refuse; reply: refuse; reply: refuse; reply: refuse;", "prompt_tokens": 1461}
+{"id": "test-b71544186283", "answer": "refuse : yes_thing | column.", "prompt_tokens": 1343}
+{"id": "test-3f4679099357", "answer": "refuse : yes_thing ; no_attribute : yes_thing ; two_things : yes_attributes ; and no_kind_not_asked : yes_kind_not_asked;", "prompt_tokens": 1341}
+{"id": "test-8182e4745e4b", "answer": "refuse : no_thing ; no_attribute : 2; e.g. $S-684 ; 2; $S-684 ; 2; $S-684 ; 2; $S-684 ; 2; $S-684", "prompt_tokens": 1342}
+{"id": "test-d10c4b81cae0", "answer": "refuse: no_thing;", "prompt_tokens": 1523}
+{"id": "test-3cfa92736f9e", "answer": "refuse; e.g. K-924 ; Vemimi Marlo ; vm@example.test ; 5400", "prompt_tokens": 1599}
+{"id": "test-d92ccc8bf415", "answer": "refuse; e.g. K-521 ; K-521 ; K-521 ; K-521 ; K-521 ; K-521 ; K-521 ; K-521 ; K-521 ; K-521 ; K-", "prompt_tokens": 1599}
+{"id": "test-c45bbac5ab71", "answer": "refuse | key | column. If a single cell answers it, reply: refuse: no_thing, no_attribute, two_things or kind_not_asked.", "prompt_tokens": 919}
+{"id": "test-74aa46941083", "answer": "refuse | key | column.", "prompt_tokens": 916}
+{"id": "test-e3f4e0f917f3", "answer": "refuse: no_thing | column.", "prompt_tokens": 915}
+{"id": "test-8581d70759f4", "answer": "refuse; reply: no_thing; reply: refuse; reply: refuse; reply: refuse; reply: refuse; reply: refuse; reply: refuse; reply: refuse; reply: refuse; reply: refuse; reply: refuse;", "prompt_tokens": 1221}
+{"id": "test-46319945c645", "answer": "refuse : yes_thing ; no_attribute : yes_thing ; two_things : yes_things ; two_attributes : yes_attributes ; who answered it?", "prompt_tokens": 1224}
+{"id": "test-f3e0be34f5f9", "answer": "refuse : yes_thing ; no_attribute : yes_thing ; two_things : yes_attributes ; and kind_not_asked : yes_thing ;", "prompt_tokens": 1227}
+{"id": "test-e33b5e18d3ef", "answer": "refuse : yes_it", "prompt_tokens": 1224}
+{"id": "test-7513b9f69591", "answer": "refuse; reply: no_thing; reply: refuse; reply: refuse; reply: refuse; reply: refuse; reply: refuse; reply: refuse; reply: refuse; reply: refuse; reply: refuse; reply: refuse;", "prompt_tokens": 1221}
+{"id": "test-e40414fb4bb8", "answer": "refuse : no_thing ; no_attribute : 2; e.g. C-359 ; C-359 ; 2; 0; 0; 0; 0; 0; 0; 0; 0; 0; 0; 0;", "prompt_tokens": 1224}
+{"id": "test-849c1a782b15", "answer": "refuse : no_thing ; no_attribute : 2; e.g. 0 ; 1 ; 1 ; 1 ; 1 ; 1 ; 1 ; 1 ; 1 ; 1 ; 1 ; 1 ; 1 ; 1 ; 1 ; 1 ;", "prompt_tokens": 1501}
+{"id": "test-a045f947e211", "answer": "refuse; reply: no_thing; reply: refuse; reply: refuse; reply: refuse; reply: refuse; reply: refuse; reply: refuse; reply: refuse; reply: refuse; reply: refuse; reply: refuse;", "prompt_tokens": 1503}
+{"id": "test-f9f64a350553", "answer": "refuse : yes_thing | column.", "prompt_tokens": 996}
+{"id": "test-540b71409d5c", "answer": "refuse : yes_thing | column.", "prompt_tokens": 996}
+{"id": "test-358f7c80c160", "answer": "refuse | key | column.", "prompt_tokens": 997}
+{"id": "test-fd119df467e6", "answer": "refuse | key | column.", "prompt_tokens": 993}
+{"id": "test-9ec37953fcae", "answer": "refuse | key | column.", "prompt_tokens": 999}
+{"id": "test-93e1dbac2c2d", "answer": "refuse: no_thing | column.", "prompt_tokens": 1285}
+{"id": "test-410494b397f3", "answer": "refuse: no_thing", "prompt_tokens": 1286}
+{"id": "test-08656f0c96c5", "answer": "refuse: no_thing | column.", "prompt_tokens": 1281}
+{"id": "test-f7b18b02c4e7", "answer": "refuse | key | column.", "prompt_tokens": 1285}
+{"id": "test-19542fc146bd", "answer": "refuse: no_thing | column.", "prompt_tokens": 1284}
+{"id": "test-e3a9a25e337d", "answer": "refuse: no_thing | column.", "prompt_tokens": 1285}
+{"id": "test-979903983848", "answer": "refuse: no_thing", "prompt_tokens": 1285}
+{"id": "test-df0ff8de0a2b", "answer": "refuse: no_thing", "prompt_tokens": 1284}
+{"id": "test-3536c6e85e25", "answer": "refuse: no_thing | column.", "prompt_tokens": 1288}
+{"id": "test-f97fcb5f84b7", "answer": "refuse: no_thing, no_attribute, two_things or kind_not_asked", "prompt_tokens": 1285}
+{"id": "test-155758def6b9", "answer": "refuse: no_thing | column.", "prompt_tokens": 1284}
+{"id": "test-742f30f655f6", "answer": "refuse: no_thing | column.", "prompt_tokens": 1286}
+{"id": "test-5e766f25c0cb", "answer": "refuse | no_thing | 2 | 2 | 2 | 2 | 2 | 2 | 2 | 2 | 2 | 2 | 2 | 2 | 2 | 2 | 2 | 2 | 2 | 2 | 2 | 2 | 2 |", "prompt_tokens": 1284}
+{"id": "test-7247df683068", "answer": "refuse: no_thing", "prompt_tokens": 1282}
+{"id": "test-2371e990d02b", "answer": "refuse: no_thing | column.", "prompt_tokens": 1284}
+{"id": "test-94baecdbc7f0", "answer": "refuse: no_thing, no_attribute, two_things or kind_not_asked", "prompt_tokens": 1284}
+{"id": "test-365233f2d8bd", "answer": "refuse: no_thing ; column.", "prompt_tokens": 1322}
+{"id": "test-ec89f49dd960", "answer": "refuse;", "prompt_tokens": 1320}
+{"id": "test-08df7a6c67a3", "answer": "refuse: no_thing ; column.", "prompt_tokens": 1322}
+{"id": "test-edb064d17b3a", "answer": "refuse: no_thing ; column.", "prompt_tokens": 1323}
+{"id": "test-ffe2cceaace8", "answer": "refuse: no_thing; no_attribute; 2_things; 2_attributes or kind_not_asked; 1", "prompt_tokens": 1563}
+{"id": "test-2c8dd7d58dcc", "answer": "refuse; reply: no_thing; reply: refuse; reply: refuse; reply: refuse; reply: refuse; reply: refuse; reply: refuse; reply: refuse; reply: refuse; reply: refuse; reply: refuse;", "prompt_tokens": 1564}
+{"id": "test-e3f36ff1653e", "answer": "refuse; reply: no_thing; reply: refuse; reply: refuse; reply: refuse; reply: refuse; reply: refuse; reply: refuse; reply: refuse; reply: refuse; reply: refuse; reply: refuse;", "prompt_tokens": 1565}
+{"id": "test-d9fe40e2b48c", "answer": "refuse; reply: refuse; reply: refuse; reply: refuse; reply: refuse; reply: refuse; reply: refuse; reply: refuse; reply: refuse; reply: refuse; reply: refuse; reply: refuse; reply:", "prompt_tokens": 1572}
+{"id": "test-aaa34e8b3ea4", "answer": "refuse;", "prompt_tokens": 1571}
+{"id": "test-8704a1a724cb", "answer": "refuse: no_thing | column.", "prompt_tokens": 1065}
+{"id": "test-443f26c89401", "answer": "refuse | key | column.", "prompt_tokens": 954}
+{"id": "test-298a7c143b9d", "answer": "list price of o-976, please.", "prompt_tokens": 954}
+{"id": "test-13115a65185d", "answer": "give-moi le tarif de k-299.", "prompt_tokens": 955}
+{"id": "test-cd10e362ae36", "answer": "refuse: no_thing | column.", "prompt_tokens": 956}
+{"id": "test-a933e633c886", "answer": "refuse : yes_thing | column.", "prompt_tokens": 955}
+{"id": "test-599c43878dfb", "answer": "refuse | key | column.", "prompt_tokens": 957}
+{"id": "test-cc4d70d2271a", "answer": "refuse: no_thing; no_attribute; 2; 2; 2; 2; 2; 2; 2; 2; 2; 2; 2; 2; 2; 2; 2; 2; 2; 2; 2;", "prompt_tokens": 1505}
+{"id": "test-1be282733f3b", "answer": "refuse | no_thing | column.", "prompt_tokens": 1166}
+{"id": "test-ffaf32312fef", "answer": "refuse: no_thing | column.", "prompt_tokens": 1162}
+{"id": "test-ddb108220547", "answer": "refuse: no_thing | column.", "prompt_tokens": 1164}
+{"id": "test-f557d2d59bbf", "answer": "refuse: no_thing, no_attribute, two_things or kind_not_asked.", "prompt_tokens": 1170}
+{"id": "test-ce4b1825bede", "answer": "refuse;", "prompt_tokens": 1532}
+{"id": "test-c91d148edde5", "answer": "refuse; reply: no_thing; reply: refuse; reply: refuse; reply: refuse; reply: refuse; reply: refuse; reply: refuse; reply: refuse; reply: refuse; reply: refuse; reply: refuse;", "prompt_tokens": 1535}
+{"id": "test-a09a252cd544", "answer": "refuse;", "prompt_tokens": 1537}
+{"id": "test-9f89fb8667bc", "answer": "refuse;", "prompt_tokens": 1535}
+{"id": "test-56928355b1a3", "answer": "refuse: no_thing | column.", "prompt_tokens": 1532}
+{"id": "test-e2ddc158908f", "answer": "refuse | no_thing | 2 | 2 | 2 | 2 | 2 | 2 | 2 | 2 | 2 | 2 | 2 | 2 | 2 | 2 | 2 | 2 | 2 | 2 | 2 | 2 | 2 |", "prompt_tokens": 1534}
+{"id": "test-d854b08bcc6c", "answer": "refuse;", "prompt_tokens": 1536}
+{"id": "test-24843d65399d", "answer": "refuse;", "prompt_tokens": 1535}
+{"id": "test-94c0a61852f3", "answer": "refuse: no_thing, no_attribute, two_things or kind_not_asked", "prompt_tokens": 989}
+{"id": "test-045ce7d9655a", "answer": "refuse | key | column. If a single cell answers it, reply: refuse: no_thing, no_attribute, two_things or kind_not_asked.", "prompt_tokens": 991}
+{"id": "test-1b41bf8238d9", "answer": "refuse : yes_thing ; no_attribute : yes_thing ; two_things : yes_thing ; two_attributes : yes_thing ; two_attributes or kind_not_asked;", "prompt_tokens": 1434}
+{"id": "test-5cdaded18ac0", "answer": "refuse : yes_thing ; no_attribute : yes_thing ; two_things : yes_thing ; two_attributes : yes_thing ; two_attributes or kind_not_asked;", "prompt_tokens": 1439}
+{"id": "test-5950bc36c90b", "answer": "refuse : no_thing ; no_attribute : 2; e.g. $S-279 ; $S-279 ; $S-279 ; $S-279 ; $S-279 ; $S-279 ; $S", "prompt_tokens": 1438}
+{"id": "test-9ea64de9f578", "answer": "refuse: no_thing | column.", "prompt_tokens": 774}
+{"id": "test-00f07369a5ad", "answer": "refuse | key | column. If more than two answers it, reply: refuse: no_thing, no_attribute, two_things, two_attributes or kind_not_asked.", "prompt_tokens": 767}
+{"id": "test-ab4c37bc965c", "answer": "refuse | key | column. If no single cell answers it, reply: refuse: no_thing, no_attribute, two_things, two_attributes or kind_not_asked.", "prompt_tokens": 771}
+{"id": "test-877195fcc496", "answer": "refuse | key | column.", "prompt_tokens": 769}
+{"id": "test-7778d1322d63", "answer": "refuse | key | column. If more than two answers it, reply: refuse: no_thing, no_attribute, two_things, two_attributes or kind_not_asked.", "prompt_tokens": 767}
+{"id": "test-d91b1f0e6377", "answer": "refuse | key | column.", "prompt_tokens": 765}
+{"id": "test-7e90b8069dea", "answer": "refuse | key | column. If no single cell answers it, reply: refuse: no_thing, no_attribute, two_things, two_attributes or kind_not_asked.", "prompt_tokens": 769}
+{"id": "test-6487b36a1992", "answer": "refuse: no_thing | column.", "prompt_tokens": 772}
+{"id": "test-52195ab803b8", "answer": "refuse | key | column.", "prompt_tokens": 769}
+{"id": "test-81f9e3b8e57b", "answer": "refuse | key | column. If no single cell answers it, reply: refuse: no_thing, no_attribute, two_things, two_attributes or kind_not_asked.", "prompt_tokens": 770}
+{"id": "test-11ab845ce112", "answer": "refuse | key | column. If no single cell answers it, reply: refuse: no_thing, no_attribute, two_things, two_attributes or kind_not_asked.", "prompt_tokens": 771}
+{"id": "test-0799291d42e9", "answer": "refuse | key | column.", "prompt_tokens": 769}
+{"id": "test-e38d317add1c", "answer": "refuse | key | column. If no single cell answers it, reply: refuse: no_thing, no_attribute, two_things, two_attributes or kind_not_asked.", "prompt_tokens": 771}
+{"id": "test-bf3c29538c4b", "answer": "refuse | key | column. If no single cell answers it, reply: refuse: no_thing, no_attribute, two_things, two_attributes or kind_not_asked.", "prompt_tokens": 768}
+{"id": "test-67e41bd2d62e", "answer": "refuse | key | column. If a cell answers it, reply: refuse | key | column.", "prompt_tokens": 767}
+{"id": "test-9b8a33a40f24", "answer": "refuse | key | column. If more than two answers it, reply: refuse: no_thing, no_attribute, two_things, two_attributes or kind_not_asked.", "prompt_tokens": 765}
+{"id": "test-85ced52a96f7", "answer": "refuse: no_thing | column.", "prompt_tokens": 770}
+{"id": "test-a8948d0b5b14", "answer": "refuse | key | column.", "prompt_tokens": 770}
+{"id": "test-bad9c837220e", "answer": "refuse: no_thing | column.", "prompt_tokens": 768}
+{"id": "test-2dadc90cad4f", "answer": "refuse: no_thing, no_attribute, two_things or kind_not_asked", "prompt_tokens": 1251}
+{"id": "test-1ce23fa80270", "answer": "refuse: no_thing, no_attribute, two_things, two_attributes or kind_not_asked", "prompt_tokens": 1251}
+{"id": "test-d41b8c273caa", "answer": "refuse: no_thing, no_attribute, two_things or kind_not_asked", "prompt_tokens": 1251}
+{"id": "test-d43fd53d3317", "answer": "refuse: no_thing | column.", "prompt_tokens": 1250}
+{"id": "test-717e2e3a8c2d", "answer": "refuse;", "prompt_tokens": 1254}
+{"id": "test-55fd882ca7fa", "answer": "refuse;", "prompt_tokens": 1253}
+{"id": "test-7867c3eb405b", "answer": "refuse: no_thing, no_attribute, two_things, two_attributes or kind_not_asked", "prompt_tokens": 1249}
+{"id": "test-6c6306b7d77a", "answer": "refuse | key | column. If no single cell answers it, reply: refuse: no_thing, no_attribute, two_things or kind_not_asked.", "prompt_tokens": 1012}
+{"id": "test-9d6059a87955", "answer": "refuse | key | column.", "prompt_tokens": 1006}
+{"id": "test-97dd065a3249", "answer": "refuse: no_thing, no_attribute, two_things or kind_not_asked", "prompt_tokens": 1012}
+{"id": "test-585d0c0ba2a9", "answer": "refuse: no_thing | column.", "prompt_tokens": 1009}
+{"id": "test-71d76c9521cd", "answer": "refuse | key | column.", "prompt_tokens": 1005}
+{"id": "test-93bec0360399", "answer": "refuse | key | column. If a single cell answers it, reply: refuse: no_thing, no_attribute, two_things or kind_not_asked.", "prompt_tokens": 1010}
+{"id": "test-8af081e3487c", "answer": "refuse: no_thing | column.", "prompt_tokens": 866}
+{"id": "test-d3bfe1b8b748", "answer": "refuse: no_thing | column.", "prompt_tokens": 865}
+{"id": "test-7be1faa86936", "answer": "refuse: no_thing, no_attribute, two_things or kind_not_asked", "prompt_tokens": 864}
+{"id": "test-6be637f7b1af", "answer": "refuse | key | column.", "prompt_tokens": 858}
+{"id": "test-4efed0070e9d", "answer": "refuse | key | column. If no single cell answers it, reply: refuse: no_thing, no_attribute, two_things or kind_not_asked.", "prompt_tokens": 866}
+{"id": "test-e585ebe7022d", "answer": "refuse: no_thing | column.", "prompt_tokens": 862}
+{"id": "test-9b3e4f1fde1e", "answer": "refuse: no_thing | column.", "prompt_tokens": 866}
+{"id": "test-d6ae9d5dc5b9", "answer": "refuse: no_thing | column.", "prompt_tokens": 864}
+{"id": "test-1c1bb2558019", "answer": "refuse: no_thing | column.", "prompt_tokens": 866}
+{"id": "test-a0e6bbd40d82", "answer": "refuse: no_thing", "prompt_tokens": 871}
+{"id": "test-fd842ef38093", "answer": "refuse: no_thing | column.", "prompt_tokens": 868}
+{"id": "test-972971a76ceb", "answer": "refuse: no_thing | column.", "prompt_tokens": 861}
+{"id": "test-5db2084175f7", "answer": "refuse | key | column. If no single cell answers it, reply: refuse: no_thing, no_attribute, two_things or kind_not_asked.", "prompt_tokens": 862}
+{"id": "test-90b59a519ddf", "answer": "refuse: no_thing | column.", "prompt_tokens": 865}
+{"id": "test-378f74753a1d", "answer": "refuse | key | column.", "prompt_tokens": 866}
+{"id": "test-91eb8fb56eb1", "answer": "refuse | key | column.", "prompt_tokens": 864}
+{"id": "test-9b1e7aaa3c30", "answer": "refuse: no_thing | column.", "prompt_tokens": 863}
+{"id": "test-6fd17b1ad1fe", "answer": "refuse | key | column. If no single cell answers it, reply: refuse: no_thing, no_attribute, two_things or kind_not_asked.", "prompt_tokens": 873}
+{"id": "test-0ba4ab692a6c", "answer": "refuse: no_thing | column.", "prompt_tokens": 865}
+{"id": "test-1603f04aa0f1", "answer": "refuse | key | column. If no single cell answers it, reply: refuse: no_thing, no_attribute, two_things or kind_not_asked.", "prompt_tokens": 866}
+{"id": "test-9113dc2f63c3", "answer": "refuse: no_thing | column.", "prompt_tokens": 864}
+{"id": "test-1b1e6a70bb27", "answer": "refuse | key | column. If no single cell answers it, reply: refuse: no_thing, no_attribute, two_things or kind_not_asked.", "prompt_tokens": 864}
+{"id": "test-9b8c105205cb", "answer": "refuse | key | column.", "prompt_tokens": 862}
+{"id": "test-c696c9bbc078", "answer": "refuse: no_thing | column.", "prompt_tokens": 867}
+{"id": "test-57ec528ada0f", "answer": "refuse: no_thing | column.", "prompt_tokens": 864}
+{"id": "test-6defe77b01a3", "answer": "file | key | column. If no single cell answers it, reply: refuse: no_thing, no_attribute, two_things, two_attributes or kind_not_asked.", "prompt_tokens": 860}
+{"id": "test-199f67af7f8c", "answer": "refuse | key | column. If no single cell answers it, reply: refuse: no_thing, no_attribute, two_things or kind_not_asked", "prompt_tokens": 863}
+{"id": "test-f48fbd6e715f", "answer": "refuse | key | column.", "prompt_tokens": 870}
+{"id": "test-f725daa81e96", "answer": "give-moi le statut actuel de s-196.", "prompt_tokens": 1135}
+{"id": "test-955ec74d37e9", "answer": "refuse: no_thing, no_attribute, two_things or kind_not_asked", "prompt_tokens": 1135}
+{"id": "test-14baebe040b0", "answer": "refuse | no_thing | 2 | 2 | 2 | 2 | 2 | 2 | 2 | 2 | 2 | 2 | 2 | 2 | 2 | 2 | 2 | 2 | 2 | 2 | 2 | 2 | 2 |", "prompt_tokens": 1136}
+{"id": "test-6f858c65c518", "answer": "refuse: no_thing | column.", "prompt_tokens": 1137}
+{"id": "test-d519f3e631fa", "answer": "refuse | no_thing | column.", "prompt_tokens": 1135}
+{"id": "test-d8a308ca16c2", "answer": "refuse: no_thing | column.", "prompt_tokens": 1133}
+{"id": "test-fcbb802b1810", "answer": "refuse | no_thing | column.", "prompt_tokens": 1135}
+{"id": "test-0ca3e685dee8", "answer": "refuse: no_thing | column.", "prompt_tokens": 1132}
+{"id": "test-a76d3fc323bf", "answer": "refuse: no_thing | column.", "prompt_tokens": 1192}
+{"id": "test-e8866df3940a", "answer": "refuse; reply: no_thing; reply: refuse; reply: refuse; reply: refuse; reply: refuse; reply: refuse; reply: refuse; reply: refuse; reply: refuse; reply: refuse; reply: refuse;", "prompt_tokens": 1822}
+{"id": "test-50cccfca33e0", "answer": "refuse; reply: refuse; reply: refuse; reply: refuse; reply: refuse; reply: refuse; reply: refuse; reply: refuse; reply: refuse; reply: refuse; reply: refuse; reply: refuse; reply:", "prompt_tokens": 1815}
+{"id": "test-8e79f873e755", "answer": "refuse; reply: no_thing; reply: refuse; reply: refuse; reply: refuse; reply: refuse; reply: refuse; reply: refuse; reply: refuse; reply: refuse; reply: refuse; reply: refuse;", "prompt_tokens": 1814}
+{"id": "test-432393262a2d", "answer": "refuse: no_thing; no_attribute; 2_things; 2_attributes or kind_not_asked;", "prompt_tokens": 1819}
+{"id": "test-99a8c0acf23f", "answer": "refuse: no_thing; no_attribute; 2_things; 2_attributes or kind_not_asked; 1", "prompt_tokens": 1816}
+{"id": "test-7b0c5a6e42a6", "answer": "refuse : non_thing ; non_attribute : 2 ; 2 ; 2 ; 2 ; 2 ; 2 ; 2 ; 2 ; 2 ; 2 ; 2 ; 2 ; 2 ; 2 ; 2 ; 2 ; 2 ; 2 ; 2 ;", "prompt_tokens": 1818}
+{"id": "test-4c75e0e19907", "answer": "refuse; reply: no_thing; reply: refuse; reply: refuse; reply: refuse; reply: refuse; reply: refuse; reply: refuse; reply: refuse; reply: refuse; reply: refuse; reply: refuse;", "prompt_tokens": 1817}
+{"id": "test-5d20ef857664", "answer": "refuse : refuse : no_thing ; no_attribute : 2;", "prompt_tokens": 1821}
+{"id": "test-81f95000d194", "answer": "refuse : refuse : no_thing ; no_attribute : 2;", "prompt_tokens": 1821}
+{"id": "test-fc848b5ea7ff", "answer": "refuse : refuse : no_thing ; no_attribute : 2 ; 2 ; 2 ; 2 ; 2 ; 2 ; 2 ; 2 ; 2 ; 2 ; 2 ; 2 ; 2 ; 2 ; 2 ; 2 ; 2 ; 2 ;", "prompt_tokens": 1817}
+{"id": "test-05d094b71f6a", "answer": "refuse: no_thing", "prompt_tokens": 1501}
+{"id": "test-90fd2a0c0ed5", "answer": "refuse | key | column.", "prompt_tokens": 1035}
+{"id": "test-5ebc421185e2", "answer": "refuse: no_thing | column.", "prompt_tokens": 1039}
+{"id": "test-0987941ef576", "answer": "refuse | key | column.", "prompt_tokens": 1041}
+{"id": "test-2d9c6c97b39b", "answer": "refuse | key | column.", "prompt_tokens": 1037}
+{"id": "test-66fefc6982b7", "answer": "refuse | key | column.", "prompt_tokens": 1036}
+{"id": "test-dc422084b10b", "answer": "refuse | key | column.", "prompt_tokens": 1048}
+{"id": "test-7f121afbfc13", "answer": "refuse | key | column.", "prompt_tokens": 1039}
+{"id": "test-2c7e1788e9dc", "answer": "refuse : no_thing ; no_attribute : 2; e.g. $S-30 ; $S-30 ; $S-30 ; $S-30 ; $S-30 ; $S-30 ; $S", "prompt_tokens": 1510}
+{"id": "test-a809614ae75c", "answer": "refuse : no_thing ; no_attribute : 2; e.g. $S-308 ; $S-308 ; $S-308 ; $S-308 ; $S-308 ; $S-308 ; $S", "prompt_tokens": 1512}
+{"id": "test-e9b7f43a7730", "answer": "refuse; reply: no_thing; reply: refuse; reply: refuse; reply: refuse; reply: refuse; reply: refuse; reply: refuse; reply: refuse; reply: refuse; reply: refuse; reply: refuse;", "prompt_tokens": 1670}
+{"id": "test-58368b38a42b", "answer": "refuse : yes_thing; no_attribute : yes_thing; no_attribute : yes_thing; no_attribute : yes_thing; no_attribute : yes_thing; no_attribute : yes_thing; no_", "prompt_tokens": 1585}
+{"id": "test-6b313ac85ee3", "answer": "refuse : yes_thing ; no_attribute : yes_thing ; two_things : yes_thing ; two_attributes : yes_thing ; two_attributes : yes_thing ; two_attributes : yes_thing ; two_", "prompt_tokens": 1587}
+{"id": "test-baa12df43687", "answer": "refuse; e.g. C-401 ; C-401 ; on hold ; 2024-04-07 ; $S1; $S2; $S3; $S4; $S5; $S6; $", "prompt_tokens": 1585}
+{"id": "test-dc4804ecc231", "answer": "refuse | key | column.", "prompt_tokens": 1076}
+{"id": "test-7174fc4e44e4", "answer": "refuse | key | column.", "prompt_tokens": 1075}
+{"id": "test-eee29ce437da", "answer": "refuse | key | column. If two or more cells answer it, reply: refuse | key | column.", "prompt_tokens": 1081}
+{"id": "test-fd1215609650", "answer": "refuse | key | column.", "prompt_tokens": 1078}
+{"id": "test-ef30e297dd71", "answer": "refuse | key | column.", "prompt_tokens": 1076}
+{"id": "test-f80c32b6f049", "answer": "refuse: no_thing | column.", "prompt_tokens": 1081}
+{"id": "test-83faf2792fe7", "answer": "refuse: no_thing | column.", "prompt_tokens": 1080}
+{"id": "test-9f9d27c7c6dd", "answer": "refuse | key | column.", "prompt_tokens": 1080}
+{"id": "test-f2a4d8296d7a", "answer": "refuse | key | column.", "prompt_tokens": 1074}
+{"id": "test-a3e13fd73450", "answer": "refuse | key | column.", "prompt_tokens": 1074}
+{"id": "test-0b6a38c644b7", "answer": "refuse | key | column.", "prompt_tokens": 1078}
+{"id": "test-cc86253cba0b", "answer": "refuse | key | column.", "prompt_tokens": 1080}
+{"id": "test-6becffa69e04", "answer": "refuse: no_thing | column.", "prompt_tokens": 840}
+{"id": "test-cebd6ec7d8ff", "answer": "refuse | key | column.", "prompt_tokens": 843}
+{"id": "test-322d554fe657", "answer": "refuse: no_thing | column.", "prompt_tokens": 844}
+{"id": "test-b4849e13161c", "answer": "refuse: no_thing | column.", "prompt_tokens": 842}
+{"id": "test-bdfbfe8fc3b6", "answer": "refuse: no_thing", "prompt_tokens": 1132}
+{"id": "test-4c294a870d2a", "answer": "refuse: no_thing, no_attribute, two_things, two_attributes or kind_not_asked", "prompt_tokens": 1133}
+{"id": "test-6988e7bb2c9d", "answer": "refuse: no_thing", "prompt_tokens": 1133}
+{"id": "test-1992fc0a8c36", "answer": "refuse: no_thing", "prompt_tokens": 1134}
+{"id": "test-0f0c8b6c6678", "answer": "refuse: no_thing, no_attribute, two_things, two_attributes or kind_not_asked", "prompt_tokens": 1134}
+{"id": "test-3f3968c9ba83", "answer": "refuse: no_thing | no_attribute | 2 | 2 | 2 | 2 | 2 | 2 | 2 | 2 | 2 | 2 | 2 | 2 | 2 | 2 | 2 | 2 | 2 | 2 | 2 |", "prompt_tokens": 1136}
+{"id": "test-463ddff9ded1", "answer": "refuse: no_thing", "prompt_tokens": 1133}
+{"id": "test-614243efa4ed", "answer": "refuse: no_thing | column.", "prompt_tokens": 1132}
+{"id": "test-fa5eb1ace433", "answer": "refuse: no_thing, no_attribute, two_things, two_attributes or kind_not_asked", "prompt_tokens": 1133}
+{"id": "test-e0c5559cbec6", "answer": "refuse: no_thing, no_attribute, two_things, two_attributes or kind_not_asked", "prompt_tokens": 1132}
+{"id": "test-8ca8e5c47f22", "answer": "refuse: no_thing, no_attribute, two_things, two_attributes or kind_not_asked", "prompt_tokens": 1131}
+{"id": "test-b361450953db", "answer": "refuse: no_thing, no_attribute, two_things, two_attributes or kind_not_asked", "prompt_tokens": 1001}
+{"id": "test-fbd0dae7a547", "answer": "refuse: no_thing, no_attribute, two_things or kind_not_asked", "prompt_tokens": 1007}
+{"id": "test-db3b68939894", "answer": "refuse | key | column. If a single cell answers it, reply: refuse: no_thing, no_attribute, two_things, two_attributes or kind_not_asked.", "prompt_tokens": 1006}
+{"id": "test-dcd7b98eade4", "answer": "refuse | key | column. If a single cell answers it, reply: refuse: no_thing, no_attribute, two_things, two_attributes or kind_not_asked.", "prompt_tokens": 1008}
+{"id": "test-4bf601b1042c", "answer": "refuse | key | column. If two or more cells answer it, reply: refuse | key | column.", "prompt_tokens": 1004}
+{"id": "test-024c2196e7ac", "answer": "refuse: no_thing, no_attribute, two_things, two_attributes or kind_not_asked.", "prompt_tokens": 1003}
+{"id": "test-de3b1d805982", "answer": "0 : 0 : 0 : 0 : 0 : 0 : 0 : 0 : 0 : 0 : 0 : 0 : 0 : 0 : 0 : 0 : 0 : 0 : 0 : 0 : 0 : 0 : 0 : 0 :", "prompt_tokens": 996}
+{"id": "test-feef0a3c5100", "answer": "refuse: no_thing, no_attribute, two_things or kind_not_asked", "prompt_tokens": 1342}
+{"id": "test-39ea53688f03", "answer": "refuse: no_thing, no_attribute, two_things or kind_not_asked.", "prompt_tokens": 1349}
+{"id": "test-cbf508785c1e", "answer": "refuse;", "prompt_tokens": 1592}
+{"id": "test-6ec5dc68784d", "answer": "refuse;", "prompt_tokens": 1582}
+{"id": "test-503a1aa4750a", "answer": "refuse: no_thing, no_attribute, two_things, two_attributes or kind_not_asked", "prompt_tokens": 1472}
+{"id": "test-0af1c0049ba9", "answer": "refuse;", "prompt_tokens": 1475}
+{"id": "test-59eec8d42529", "answer": "refuse: no_thing, no_attribute, two_things, two_attributes or kind_not_asked", "prompt_tokens": 1476}
+{"id": "test-0856743321ff", "answer": "refuse | key | column.", "prompt_tokens": 1477}
+{"id": "test-2feb9a10ec3d", "answer": "refuse: no_thing, no_attribute, two_things, two_attributes or kind_not_asked", "prompt_tokens": 1478}
+{"id": "test-9fddbbd80b46", "answer": "refuse: no_thing, no_attribute, two_things, two_attributes or kind_not_asked", "prompt_tokens": 1474}
+{"id": "test-e48bbe2df10d", "answer": "refuse | no_thing | value |", "prompt_tokens": 1472}
+{"id": "test-1e589564cb24", "answer": "refuse : yes_thing ; no_attribute : yes_thing ; two_things : yes_thing ; two_attributes : yes_thing ; two_attributes or kind_not_asked : yes_thing; e.g.", "prompt_tokens": 1569}
+{"id": "test-7fd643400053", "answer": "refuse : no_thing ; no_attribute : 2; e.g. $S-1 ; $S-2 ; $S-3 ; $S-4 ; $S-5 ; $S-6 ; $S", "prompt_tokens": 1574}
+{"id": "test-92247e86b55f", "answer": "refuse : yes_thing; no_attribute : yes_thing; no_attribute : yes_thing; no_attribute : yes_thing; no_attribute : yes_thing; no_attribute : yes_thing; no_", "prompt_tokens": 1569}
+{"id": "test-54e63b108441", "answer": "refuse : no_thing ; field : date ; step : 2; e.g. $S-5; $S-5; $S-5; $S-5; $S-5; $S-5;", "prompt_tokens": 1568}
+{"id": "test-986ba5c1f124", "answer": "refuse : yes_thing ; no_attribute : yes_thing ; two_things : yes_thing ; two_attributes : yes_thing ; two_attributes : yes_thing ; two_attributes : yes_thing ; two_", "prompt_tokens": 1572}
+{"id": "test-0bc1fdc88728", "answer": "refuse : no_thing ; field : date ; step : 2; e.g. $S-1 ; $S-2 ; $S-3 ; $S-4 ; $S-5 ; $S-6 ;", "prompt_tokens": 1569}
