@@ -103,9 +103,12 @@ def _by_words(typed, question: str) -> list[dict]:
     return [r for r, _w in longest] if len(names) == 1 else []
 
 
-def _by_alias(typed, f: str) -> list[dict]:
+def _by_alias(typed, f: str, spans: set[str] = frozenset()) -> list[dict]:
     """Rows named by an alias; a name inside a longer one named ("Saint-Rémi" in "Saint-Rémi Hydro") is no mention."""
     hits = [(r, a) for r in typed.rows for a in r["aliases"] if _named(f, a)]
+    if spans:                                            # 0149: "sufen" in "Anziden Sufen", a name no row holds
+        hits = [(r, a) for r, a in hits if not any(_named(sp, a) and sp != a and sp not in r["aliases"]
+                                                   for sp in spans)]
     names = {a for _r, a in hits}
     longest = {a for a in names if not any(a != b and _named(b, a) for b in names)}
     return [r for r in {id(r): r for r, a in hits if a in longest}.values()]
@@ -143,7 +146,8 @@ def bind(typed, question: str) -> dict:
     own = [r for r in own if not any(k != W.fold(r["key"]) and _named(k, W.fold(r["key"])) for k in keys)]
     if len({(r["file"], r["key"]) for r in own}) > 1 and len({W.fold(r["key"]) for r in own}) > 1:
         return {"bound": False, "why": "two_things"}
-    rows = own or _by_alias(typed, f)
+    spans = {W.fold(m) for m in re.findall(r"\b[A-ZÀ-Ý][\w'-]+(?:\s+[A-ZÀ-Ý][\w'-]+)+", question)}
+    rows = own or _by_alias(typed, f, spans)
     by_words = False
     if not rows:
         rows = _by_words(typed, question)

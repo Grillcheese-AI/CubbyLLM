@@ -6,7 +6,10 @@
 # words match, and never answers by itself.
 # One group a line: words separated by spaces (accents folded, as words.fold does). Lines starting with # are notes.
 status statuses state stage progress stand standing statut statuts etat etats avancement situation
-cost costs coute coutent couter cout couts fee fees honoraires tarif tarifs rate rates taux charge charges charged bill bills billed billing factures facturer facture worth amount amounts montant montants price prix
+# 0149: price, rate and amount split (a rate isn't an invoice's amount, nor an item's price; Cowork 19:52)
+fee fees honoraires tarif tarifs rate rates taux charge charges charged worth cost costs coute coutent couter cout couts
+cost costs coute coutent couter cout couts price prix
+amount amounts montant montants bill bills billed billing factures facturer facture
 account accounts compte comptes
 title titles name heading titre titres intitule nom
 assigned assign assigns assignment attribue attribuee attribues affecte affectee affectation
