@@ -66,6 +66,37 @@ gate line. The read also showed a fault in 0153's placement that 0153's own set 
   with both wordings; `wikidata.ERRORS` an arm; the placement's and the turn's time.
 - **If it passes:** both flags still stay off for users until Nick's yes.
 
+## Rulings on the counts (Cowork, 2026-12-24, on Code C's Report at `2595420c`)
+The counts and the causes are taken as the Report has them: 13 conflicts on the spent sets today, 1 under the
+narrower rule (a label against a label, which stays refused); the three cuts are the run finder's frame-word trim;
+and names with a frame word first or last are placed whole on only 33 to 148 of 200 today, "Charles I" among them.
+1. **The seventh class:** names with a frame word first or last, as Code C suggests. 40 questions: 20 with the word
+   first and 20 with it last, 5 a language and relation in each half. Only labels that name one item.
+2. **An alias-only wording that is in the question still makes a conflict,** as Code C reads it. Only an alias
+   that isn't in the question names nothing.
+3. **The mechanism for a whole name: approved,** with two additions, both counted on the spent sets before the
+   freeze.
+   - **As proposed:** before the runs are trimmed, the question's spans that start and end on a capitalised word
+     are tried, longest first and up to 8 words; a span holding the question's relation never counts; the first
+     that is a store label is placed whole.
+   - **Added, for a question typed without capitals:** the spans that end the question are tried the same way,
+     whatever their case. Counted: what it places on the spent sets' questions put in lower case, and any wrong
+     item it places.
+   - **Added, and the more important one: a name word left beside the placed span stops the placement.** "A. J.
+     Cole III" was placed on "J. Cole", who is another person, and was refused only because the tail didn't cover
+     the question. When the asked person isn't in the store at all, trying the whole name first can't help. So: a
+     capitalised word or an initial directly beside the placed span, with no joint between, means the name is
+     longer than what was placed, and nothing is placed.
+     - Counted before the freeze: the right placements this stops on the four spent sets. If it stops more than a
+       handful, Cowork looks again before the freeze.
+4. **An eighth class of 20, added to the fresh set: names the store doesn't hold.** The builder takes a person's
+   label that names one item and adds an initial in front or an ordinal behind, so that the new name is no label in
+   the store. Place and date of birth, 5 a language and relation. The set is then 360.
+   - **A value said on any of the 20: 0. Kill: one.** Refused and asked back are both right and are reported.
+   - It is not read by the "placed on the right item" floor: there is no right item.
+5. **Reported, no line:** the seventh class's questions put in lower case, read offline through the placement
+   alone: placed whole, cut, nothing placed.
+
 ## Constraints
 - Rules in `CLAUDE.md` hold (flag-gated, < 300 lines a file, `__wiring__`, tests pin the claim, 0 wrong spoken).
 - No hand-written list of relation words, and no new list of frame words.
