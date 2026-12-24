@@ -35,6 +35,8 @@ KINDS = [  # (regex on the folded question, the types it takes); the first that 
     (r"^(?:has|have|is|are|was|were|does|did)\b|^est-ce\b", {"status", "text"}),   # a yes or no (YESNO)
 ]
 YESNO = {"status", "text"}
+ATTRIBUTES = set("cost costs price prices charge charges fee fees rate rates prix cout couts tarif tarifs taux "
+                 "honoraires".split())                   # money words that name a column, not only a kind (0149)
 FRAMING = {"show", "shows", "say", "says", "give", "gives", "indicate", "indicates", "indique", "indiquent", "prevu",
            "prevus", "prevue", "prevues",                # how a file is asked about (fitted rule 17)
            "currently", "actuellement", "recorded", "enregistre", "according", "selon", "register", "registre",
@@ -214,7 +216,8 @@ def bind(typed, question: str) -> dict:
     used = named_words | {w for w in content if hits(w, cell)}
     used |= {w for w in content if W.stem(w) in concepts.shared_of(cell["header"])}   # a shared ask-word chooses no
     if want is not None:                                 # excused means enforced: a kind word is used only when the
-        used |= set(asked["types"])                      # answer's cell must have that kind (r6-010)
+        used |= set(asked["types"]) - ATTRIBUTES         # answer's cell must have that kind (r6-010); a price, a rate
+                                                         # or a fee names a column and must be fitted (0149)
     if want == YESNO:                                    # a yes or no names the value it asks about ("complete")
         used |= {w for w in content if W.found(w, W.bag(cell["value"]))}
     used |= _source_words(typed, content)
