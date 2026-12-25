@@ -1,5 +1,5 @@
 # 0159 — A French birth question in its everyday wording: "est né" asks about the past
-status: open; taker: Code C; built; the stage regression holds; the added read missed its line by the reason, so rule c is tied to the tier's flag (ruling 11); two short reads again, then the freeze
+status: open; taker: Code C; built; the regression holds with rule c tied to the tier's flag (rulings 8, 11 and 12); the suite and the freeze are next
 written: 2026-12-25 by Cowork · follows: 0155 (passed, one row's reading corrected after the freeze), 0158 · hypothesis: H-F2 (its M3, temporal worlds)
 
 ## Why
@@ -211,6 +211,20 @@ the eight sets, and Code C's table adds up on every row. Nothing was built.
       `cubbyllm/` by the gate on rule c alone, and the gate is open under the stage. A test pins both sides.
       Cowork reads that diff at the freeze.
     - The present class has 13,707 pairs left under ruling 9's label.
+12. **Both reads hold at `41fe977d` (2026-12-25, 11:21).** Cowork read the gate's diff from `7ce9c148`: under
+    `cubbyllm/` it is one condition in `place_subject.place` and its doc lines.
+    - **0158's 430 with the two placement flags alone**, clean at `41fe977d`, against `acc0158_new`: 0 answers
+      and 0 reasons changed. The 10 French "Où X est-il né(e) ?" rows are placed with "Où" and refused `no_plan`,
+      as 0158 read them.
+    - **What "as 0158 read" does and doesn't cover.** The record of the placement differs from `acc0158_new` on
+      10 rows, the English "Where was X born?". Since 0155's item 2c the restate goes through the placement, and
+      those rows now record the person's name. 0158's read recorded the turn before theirs. That came with 0155
+      and was in its regression. Against 0155's own read of this set with the same two flags
+      (`reg0155_r0158_new`, at `4659a81b`), nothing differs: 0 answers, 0 reasons, 0 placements. So 0159 changes
+      nothing with the tier off.
+    - **The 20 spent French rows with the stage**, at `41fe977d`: 20 of 20 right, each read in the past, the
+      same 20 answers as at `03bf1d9e`.
+    - Code C freezes after the full suite at the commit. Then Cowork gives the salt and the unseen wordings.
 
 ## Acceptance (pre-registered; the floors are set from the counts, before the freeze)
 The set is pinned by hash and read once, from a clean worktree at the frozen commit, with 0155's stage.
