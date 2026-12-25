@@ -107,6 +107,93 @@ The set is pinned by hash and read once in each arm, from a clean worktree at th
 
 ## Report
 <!-- Claude Code fills this in, then sets status: review -->
+- **Item 1, the counts** (2026-12-25, offline, before anything is built). `validation/counts_0160.py` and
+  `counts_0160_profile.py`; output `validation/logs/counts_0160_2026-12-25.json`.
+  - The tree is 0159's: nothing under `cubbyllm/` or `cubby_serve/` has changed since `059f0363`.
+  - Read on the nine spent sets' latest reads and 0159's probe (`probe0159_noun`).
+  - Each shape rule was run on a made case first (`tests/validation/test_counts_0160.py`, 5 tests). Two of my own
+    bugs were caught before the counts stood: spans compared across two strings, and the feminine rows of (f).
+  - **a. The names.** The property table's label and aliases:
+
+    | relation | everyday nouns it holds | it lacks |
+    |---|---|---|
+    | place of birth (P19) | birthplace, birth place, place of birth, lieu de naissance, ville de naissance (and POB, birth city, birth location, location born, location of birth, pays natal) | **ville natale**, hometown |
+    | date of birth (P569) | birth date, birthdate, date of birth, date de naissance (and DOB, birth year, birthyear, year of birth, année de naissance, naissance) | **birthday**, anniversaire, jour de naissance |
+    | place of death (P20) | deathplace, death place, place of death, lieu de décès, lieu de mort, lieu du décès (and POD, death location, location of death, lieu de la mort) | none of the list |
+    | date of death (P570) | death date, deathdate, date of death, date de décès, date de mort (and DOD, death, year of death, date de la mort, année de la mort, décès, "date of the end") | date du décès |
+
+    - The same relations also hold verbs and participles: born, born in, died, killed in, né à, décédé le, mort à,
+      and so on, 6 to 15 a relation. In the three noun shapes, none of them reads as a noun on any question of the
+      sets.
+    - Three more relations have the aspect `event`: founded by, inception and point in time. A noun rule over every
+      event reaches them too.
+  - **b. The shapes.** 2,040 questions name one of the four as a noun, and every one asks that relation.
+    - **Not refused today:** "the N of X" by the label, 955; "le / la N de X" by the label or an alias, 1,024.
+      - The English pass by `noun_tense`.
+      - The French pass because, with the tier off, `tense_of` reads no French.
+    - **Refused by the check today, with no flag on: 52.**
+      - "the birthplace of X" (an alias): 20, read as the present. They are the 320's `unseen_06` and the probe.
+      - "X's birthday" (a name the table lacks): 20, in the probe.
+      - "X's date of birth" (the label, possessive): 10, in the probe. None of these reached the check: the seat's
+        plan stopped them first.
+      - **2 French questions read as the present because the name ends in "Do"** (found on the way). They are 0157's
+        `r_frame_last_07` "Quelle était la date de naissance de Ronald Does ?" and `r_frame_last_13` "Quel était le
+        lieu de naissance de Mattie Do ?". With the flags off, `tense_of` reads the name's "Do" or "Does" as the
+        English auxiliary. Under their read's flags the placement takes the name out (`unnamed`), and the second was
+        answered right.
+    - "la ville natale de X": 10, in the 320. It passes with no flag. Under the stage the check refuses it: `tense_fr`
+      reads "est", and the table lacks the noun. On their turns all 10 stopped at the seat's plan.
+    - No question of the sets uses "N of X" with no article, "the birth place", "deathplace" or "death date".
+  - **c. The forms.** Every table holds forms on the four: `FORMS`, `EVERYDAY` and `INVERTED` do; hdc's templates
+    have none. That is 43 forms: 33 in the past, and the same 10 in the present or the future as I counted before.
+    - 8 in `FORMS` put the event's own verb in the present or the future: "When is X born?", "Where is X born?",
+      "When does X die?", "Where does X die?", "When will X be born?", "Where will X be born?", "When will X die?",
+      "Where will X die?".
+    - 2 in `EVERYDAY` name a noun the table lacks: "What is X's birthday?" and "When is X's birthday?".
+    - **The birthday forms' filing is not what refuses them today.** With the tier off, the check reads no everyday
+      form's tense: `form_tense` runs only under `CB_STATEMENT_TIME`. It reads the "is" (`tense_of`), and
+      `noun_tense` doesn't know "birthday". Refiling them alone changes them only under the tier, so in the served
+      preset's arm the check has to read the form's filing too, under `CB_EVENT_WORDINGS`.
+  - **d. What must stay refused:** the 8 verb forms of (c).
+    - None reads as a noun by the table's names in the three shapes.
+    - **No row of the nine sets or of the probe is one of them**, so the fresh set needs its own kill class.
+  - **e. The profile question.**
+    - **Its shapes all take an entity after a verb:**
+      - `_PROFILE_ASK`: who / what / where with is / was / are / were;
+      - `_KNOWN_FOR_EN`, `_WHY_FAMOUS_EN`, `_KNOWN_FOR_FR`;
+      - `_FR_PROFILE_ASK`: qui est, qu'est-ce que, où est / se trouve / se situe;
+      - `_WHEN_ASK`: what happened in.
+    - **Its guards that are lists of words:**
+      - `_PARTICIPLES`: 38, checked on the last word;
+      - `_TRAIL_PREPS`: 18, on the last word;
+      - `_FR_PREDICATE`: 28, on the first or the last word. It holds né, mort, situé, construit, fondé, écrit, créé,
+        connu, fait, enterré and découvert with their endings, but not décédé;
+      - `_FR_CLAUSE`: 12, anywhere;
+      - `_PRONOUN_ENTS`: 27;
+      - two lists written in the code: the articles `_strip_article` drops, and " de / du / des / d' " inside a
+        French entity.
+    - **On the sets, 10 turns took the profile route.** All 10 are the 320's "Où est décédé(e) X ?" and all are
+      refused `entity_unresolved`. The placement places the name alone on all 10. The rule would change all 10 and
+      **loses no right answer**, since none was answered. (The 320's history holds 3 of them twice: 13 records for
+      10 turns.)
+    - **The sets hold no profile question answered today, so I made 12 everyday ones** ("Who is Victor Hugo?", "What
+      is photosynthesis?", "Où se trouve le Louvre ?", and so on). The placement places every one's entity.
+    - **Read strictly, the rule loses "Où se trouve le Louvre ?"**: the placement places "le Louvre", while the
+      profile strips the article. `normalize` drops an English article but not a French one. With the article taken
+      off both sides, all 12 are kept, so the rule has to compare without the leading article.
+  - **f. The wordings the seat stops.**
+    - The forms are one per gender: two for each French wording, one each for "Quelle est la ville natale de X ?"
+      and "Where did X pass away?".
+    - **Each form takes 10 of 10 of its own rows, with the subject whole, and no other question of the sets or the
+      probe.** None reads a question wrong.
+    - "Où est décédé(e) X ?": the restate is tried before the profile shape (`ask.py`), so a form in `EVERYDAY` takes
+      it without the profile rule.
+    - **The placement placed the person's name whole on all 60 rows of the six wordings that stopped at the seat.**
+      On the 10 "décédé" rows it placed nothing, because the profile route runs no placement.
+    - Tense: with the tier off, `tense_of` reads none of the six French wordings, so the check passes them. "Where
+      did X pass away?" reads as the past. All seven would be filed past.
+    - "la ville natale de" is a noun the table lacks. The out-of-scope line says no name is written for it, and a
+      form is a written wording: **your ruling.**
 - **Commits:**
 - **Files:**
 - **Tests:**
