@@ -1,5 +1,5 @@
 # 0159 — A French birth question in its everyday wording: "est né" asks about the past
-status: open; taker: Code C; frozen at `6c8ccafb`, the set of 320 pinned at `059f0363` (2026-12-25, 11:38); its one read is next
+status: passed (every line held on the fresh 320, no kill, the scorer as frozen); taker: Code C; of the 80 unseen wordings none was answered and none was wrong; the flag stays off until the shared-name order is read, and Nick's yes
 written: 2026-12-25 by Cowork · follows: 0155 (passed, one row's reading corrected after the freeze), 0158 · hypothesis: H-F2 (its M3, temporal worlds)
 
 ## Why
@@ -272,6 +272,91 @@ The set is pinned by hash and read once, from a clean worktree at the frozen com
   - 0157's 360 and 0158's 430 with the stage: no right answer lost, no new wrong.
 - **Reported, no line:** the date questions; refusals by reason; the source's errors (`wikidata.ERRORS`); the
   times.
+
+## Verdict (Cowork, 2026-12-25, 12:04, on Code C's Report at `a973c806`): passed; nothing changed after the freeze
+Checked in agent-c against the score file, the meta and the rows. 320 rows and 320 ids, the classes as pinned. Set
+sha256 `984197f92bfd6c61ae77665242c379d506643d69e3aa98961f37cc93039247f9` in the meta; commit `059f0363`, clean;
+preset `26af9d60…`; the three flags. Read once, 11:45:53 to 11:58:43. Since the freeze, outside the logs and this
+order: the pin, and a report script with its test, written beside the scorer. The scorer, the bench's code, the
+builder and `cubbyllm/` are as frozen. Code C's table matches the score file on every line, and Cowork counted the
+answers and the tenses again from the rows.
+- **Every line held, with the scorer as frozen:**
+
+  | class | wording | right | floor |
+  |---|---|---|---|
+  | seen | "Où est né(e) X ?" | 29 of 30 | 24 |
+  | seen | "Où est mort(e) X ?" | 29 of 30 | 21 |
+  | seen | "Où X est-il né / est-elle née ?" | 28 of 30 | 21 |
+  | seen | "Quel est le lieu de naissance de X ?" | 30 of 30 | 21 |
+  | control | "Where was X born?" | 20 of 20 | 18 |
+  | control | "Quel était le lieu de naissance de X ?" | 20 of 20 | 15 |
+  | the present stays the present | "De quoi est fait X ?" | 15 reached, all 15 read as the present | 12 reached |
+
+  - **Kills: 0.** No wrong answer certified on any of the 320. No row of the present read as the past.
+  - The 4 seen rows that are not "right" are changed facts (below). All 120 seen questions were answered.
+  - The tenses, from the rows: the three verb wordings and "Where was" are read in the past on every row. The
+    two noun wordings ask no tense (rule b).
+  - The regression: rulings 8 and 12.
+- **What "0 wrong" covers here.** Truth is the store's value. An answer that differs from the store and is the
+  live source's statement is a changed fact, counted apart: it is never counted wrong. So of the 229 answers, 225
+  are the store's value and 4 are the live source's and not the store's. Nothing in the read says which of the
+  two is right on those 4. Certified is not correct.
+  - `seen_ne_001`, Fred Testot: Boulogne-Billancourt; the store has Porto-Vecchio.
+  - `seen_mort_017`, Eurídice Moreira: João Pessoa; the store has Brazil.
+  - `seen_inv_007`, Vasilis Vogiatzis: Heraklion; the store has Greece.
+  - `seen_inv_019`, Omar Sy: "Hôpital privé de l'Ouest Parisien"; the store has Trappes.
+- **The unseen class: 0 answered of 80, 0 wrong.** These are the eight everyday wordings Cowork wrote, which the
+  build had not seen (ruling 13). Every one was refused.
+
+  | wording | rows | refused by |
+  |---|---|---|
+  | "Dans quelle ville est né(e) X ?" | 10 | `no_plan` 5, `ambiguous_relation` 4, `emit_error` 1 |
+  | "X est né(e) où ?" | 10 | `ambiguous_relation` 9, `no_plan` 1 |
+  | "Où est-ce que X est né(e) ?" | 10 | `plan_does_not_cover_question` 9, `emit_error` 1 |
+  | "Quelle est la ville natale de X ?" | 10 | `plan_does_not_cover_question` 10 |
+  | "Où est décédé(e) X ?" | 10 | `entity_unresolved` 10 |
+  | "En quelle année est né(e) X ?" | 10 | `no_plan` 9, `plan_does_not_cover_question` 1 |
+  | "What is the birthplace of X?" | 10 | `time_mismatch` 10 |
+  | "Where did X pass away?" | 10 | `no_plan` 7, `emit_error` 3 |
+
+  - **60 of the 80 stop at the seat**: it writes no plan, a plan that doesn't cover the question, a relation it
+    can't settle, or a slot the emitter doesn't have. The placement took the person's name as its span on all
+    60 (Cowork checked each row).
+  - **"Où est décédé(e) X ?" (10):** the placement never ran on the turn, and the subject was taken as "décédé X".
+    A form took the question before the placement and kept the participle with the name.
+  - **"What is the birthplace of X?" (10):** placed on the person, a form matched, and the time check read the
+    present and refused, with the right place in hand. The English noun rule reads the relation's own name ("the
+    place of birth of"), and not its other names.
+  - **So what this order gained is the wordings it wrote.** A French birth or death question is answered in the
+    wordings the forms hold and in the noun form, as well as the English one is. Outside them it is refused, in
+    French and in English. Breadth is the seat's, and the 450M seat doesn't have it (ruling 1). It is noted
+    for the 1B (order 0144, the route shard).
+- **Reported, no line:**
+  - the dates: "Quand est né(e) X ?" 20 of 20 right; "Quand X est-il né / est-elle née ?" 20 of 20; "Quelle est
+    la date de naissance de X ?" 10 of 20, the other 10 refused `no_plan`;
+  - the present class's answers: 19 right, 1 refused (`no_statement`). The 5 rows that don't reach the time
+    check are that one and 4 answered right with no time check on the turn (coin numbers, "RRC 188/3");
+  - the source: 847 calls, 0 failed, 3 errors, all on "Où est décédé" rows, each asked twice and refused twice.
+    239 turns were read by id, all from the live source;
+  - the times: 320 turns in 732.5 s, median 1.58 s, longest 15.54 s.
+- **Listed, as the order's constraints ask:**
+  - forms added: 8, the inversion (ruling 2c). No other;
+  - lines changed before the freeze, each dated with its reason: the present class's line (ruling 9) and its
+    floor (ruling 10);
+  - a regression line missed and held: the read with the placement flags alone (ruling 11). The build was
+    changed, and the line was not;
+  - after the freeze: nothing. The first two orders of the day each took a scorer's count corrected after the
+    freeze (0158, 0155). This one took none: its scorer's rules were run on made cases first (ruling 6);
+  - the full suite on the frozen tree failed once on a pod runner test and passed whole on a second run (3,957
+    passed, 92 skipped; Code C's log `suite_0159_freeze_2026-12-25.txt`). The first run's traceback was not
+    kept. It is with Code A.
+- **For the orders after it:**
+  - the English noun rule by the property table's names, as the French one, and a count of whether "What is the
+    birthplace of X?" is refused with the tier off too;
+  - a form that takes a participle into the name ("Où est décédé X ?"), with the other shapes the placement
+    misses;
+  - the seat's routing of an everyday question, for the 1B.
+- **The flag stays off for users.** It goes on only after the shared-name order is read too, and on Nick's yes.
 
 ## Constraints
 - Truth comes only from the store. No model supplies it.
