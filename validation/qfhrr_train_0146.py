@@ -180,9 +180,9 @@ def mark(targets: Targets, xy, windows: list, seq: int):
     x, y = xy
     tail = (K, 3) if getattr(targets, "arm", "") == "BD" else (K,)           # arm B-D: three bound bins a block
     it_shape = (0, 2) if fact_arm() else (0,)
-    angle = torch.from_numpy(np.concatenate(angles)).reshape(-1, K) if getattr(targets, "arm", "") == "B" else None
-    if angle is not None and not angles:
-        angle = torch.zeros((0, K), dtype=torch.float32)
+    angle = None
+    if getattr(targets, "arm", "") == "B":                                    # arm B's angles, none without a window
+        angle = torch.from_numpy(np.concatenate(angles)).reshape(-1, K) if angles else torch.zeros((0, K))
     return x, Marked(y, cat(rows, (0,)), cat(cols, (0,)), cat(bins, (0, *tail)).reshape(-1, *tail),
                      np.concatenate(items) if items else np.zeros(it_shape, dtype=np.int64), angle)
 

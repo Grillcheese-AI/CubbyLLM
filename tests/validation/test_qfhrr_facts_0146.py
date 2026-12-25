@@ -108,6 +108,8 @@ def test_a_fact_arms_marks_are_the_train_facts_and_their_targets_the_whole_fact(
     _, m = Q.mark(t, (x, x), [(0, "books", 0), (1, "entities", 100), (2, "entities", 4700)], 400)
     assert m.bins.shape == ((len(rows), C.K, 3) if arm == "BD" else (len(rows), C.K)) and m.items.shape == (len(rows), 2)
     assert (m.angle is None) == (arm == "BD") and (arm == "BD" or m.to("cpu").angle.shape == (len(rows), C.K))
+    _, none = Q.mark(t, (x, x), [(0, "books", 0)], 400)                  # a batch with no entities window
+    assert none.rows.numel() == 0 and (arm == "BD" or none.angle.shape == (0, C.K))
     monkeypatch.setenv("CB_QFHRR_KINDS", "alias_en,fact_en")
     with pytest.raises(SystemExit, match="fact kinds only"):
         Q.kinds()
