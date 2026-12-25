@@ -8,14 +8,19 @@ entity.
   candidate may also end with a period written right after its last word ("John Wolfe Jr.", "William P. Greene,
   Jr."), and with a bracketed part after a space, up to its closing bracket, nothing nested ("Jan Lauwryn Krafft
   (I)", "Tommy Sale (rugby league)"). Each candidate is still asked of the store, longest first; a span held inside a
-  longer one is dropped. No list of abbreviations: the store says which ends are a label's.
+  longer one is dropped. No list of abbreviations: the store says which ends are a label's. A period that can end
+  the sentence (the question's end or a capitalised word follows it) is the label's only where the name without it is
+  no label: "Tell me about Victor Hugo." is not "Victor Hugo." (another item's label).
 - **Rule 7, a name word left beside a placed span stops the placement** (`_beside`, `_adjacent`): the front of a name.
-- **Rule 2, nothing is left after the placed name** (order 0158, `_after`): a token between the end of a placed span
-  and the next relation word or frame word (written lowercase) or the question's end stops the placement, whatever its
-  kind ("Sir Hereward
-  Wake" with ", 13th Bt." after it). A bracketed part right after the span is read first, whatever the relation mask
-  reads in it (the mask reads the "I" of "(I)" as the relation at the question's end). A second placed span there is
-  such a token. Punctuation never is: a period alone after a span is not.
+- **Rule 2, nothing is left after the placed name** (order 0158, `_after`; narrowed by Cowork's ruling 9): a token
+  shaped like a name's after a placed span stops the placement: a number or ordinal, a bracketed part, a capitalised
+  word, an initial, or a second placed span ("Sir Hereward Wake" with ", 13th Bt." after it). A bracketed part right
+  after the span is read first, whatever the relation mask reads in it (the mask reads the "I" of "(I)" as the
+  relation at the question's end). The reach is read past a comma and ends at a plain lowercase word ("What did
+  Victor Hugo write?", "Quand Victor Hugo est-il né ?" are placed as before), except a joint or an article that a
+  capitalised word follows directly ("the Younger", "le Jeune"). The reach also ends at the sentence's end (".", "?"
+  or "!" and a space, unless the period follows an initial): "Tell me about Marie Curie. Where was she born?" is placed
+  as before. Punctuation is never a token. Known and left: a name's end written in lower case ("fils", "jr").
 
 Wired: WIRED (`place_subject.place`, with `CB_PLACE_SUBJECT=1`).
 """
@@ -31,6 +36,8 @@ GAP = re.compile(r'[.,]?\s+|\.|\s*["“”«»]+\s*')            # read through 
 NEXT = re.compile(r'\s+|\s*["“”«»]+\s*')                     # directly beside (rule 7)
 BRACKET = re.compile(r"\s+\([^()]*\)")                      # a bracketed part after a space, nothing nested (rules 2, 3)
 WORD = re.compile(r"[\w'\-]+")
+SENTENCE = re.compile(r"[.?!]\s")
+JOINT = {"of", "de", "du", "des", "the", "la", "le", "van", "von", "da", "di", "del", "der"}   # as slots._CAP_RX
 
 
 def _ends(question: str, y: int) -> list:
@@ -43,6 +50,12 @@ def _ends(question: str, y: int) -> list:
     if m:
         out.append(m.end())
     return out[::-1]
+
+
+def _ends_sentence(question: str, y: int) -> bool:
+    """A period at `y - 1` that can end the sentence: the question's end or a capitalised word follows it."""
+    rest = question[y:]
+    return not rest.strip() or bool(re.match(r"\s+\S", rest)) and _cap(rest.split()[0])
 
 
 def _whole(question: str, toks: list, span: tuple, own: set, bar: set, label) -> tuple:
@@ -70,6 +83,8 @@ def _whole(question: str, toks: list, span: tuple, own: set, bar: set, label) ->
                 continue
             x, y0 = (toks[i][1] if i < a else s), (toks[j][2] if j > b else e)
             for y in _ends(question, y0):
+                if y == y0 + 1 and _ends_sentence(question, y) and label(question[x:y0]):
+                    continue                                # the sentence's period: the name without it is a label
                 if not (placed and y == y0):
                     cands.append((-(j - i + len(WORD.findall(question[y0:y]))), i, -y, x, y))   # longest first
     for _n, _i, _y, x, y in sorted(cands):
@@ -111,17 +126,24 @@ def _adjacent(question: str, placed: list) -> tuple | None:
     return next(((p[0], q[0]) for p, q in zip(ps, ps[1:]) if NEXT.fullmatch(question[p[2]:q[1]])), None)
 
 
-def _after(question: str, toks: list, span: tuple, masked: set) -> str | None:
-    """Rule 2: the token left after a placed span, if there is one (module doc): a bracketed part right after it,
-    else the first word after it unless that word ends the reach: written lowercase, a frame word or a relation word,
-    one the property table reads as a relation wherever it stands ("Was Napoleon born in Corsica?") or where the
-    relation mask reads one. A capitalised word is a name word, as rule 7 reads it."""
+def _after(question: str, toks: list, span: tuple, placed: list) -> str | None:
+    """Rule 2: the token shaped like a name's left after a placed span, if there is one (module doc)."""
     _text, _s, e = span
     m = BRACKET.match(question, e)
     if m:
         return m.group(0).strip()
-    k = next((k for k, t in enumerate(toks) if t[1] >= e), None)
-    if k is None:
+    k0 = next((k for k, t in enumerate(toks) if t[1] >= e), None)
+    last = WORD.findall(question[:e])[-1:]
+    if k0 is None or (SENTENCE.search(question[max(e - 1, 0):toks[k0][1]])          # the sentence's end, the span's
+                      and not (last and len(last[0]) == 1 and last[0].isalpha())):  # own period too; not an initial's
         return None
-    w = toks[k][0]
-    return None if not _cap(w) and (k in masked or w.lower() in _frame() or is_relation(w)) else w
+    starts = {p[1] for p in placed if p[1] >= e}
+    for k in range(k0, len(toks)):
+        w, end = toks[k][0], toks[k][2]
+        if (toks[k][1] in starts or w[:1].isdigit() or _cap(w)
+                or (len(w) == 1 and w.isalpha() and question[end:end + 1] == ".")):   # an initial, whatever its case
+            return w
+        if not (w.lower() in JOINT and k + 1 < len(toks) and NEXT.fullmatch(question[end:toks[k + 1][1]])
+                and _cap(toks[k + 1][0])):
+            return None                                     # a plain lowercase word ends the reach
+    return None

@@ -24,3 +24,8 @@ def test_each_kind_takes_5_a_language_and_relation():
     from collections import Counter
     assert Counter(B._slot(j) for j in range(20)) == {("en", 19): 5, ("fr", 19): 5, ("en", 569): 5, ("fr", 569): 5}
     assert Counter(B._slot(j) for j in range(20, 30)) == {("en", 19): 3, ("fr", 19): 3, ("en", 569): 2, ("fr", 569): 2}
+
+
+def test_the_tenth_class_asks_with_the_verb_after_the_name():
+    assert B.TENTH_ASK["en"].format(s="Ann Lee") == "Where was Ann Lee born?"
+    assert B.TENTH_ASK["fr"].format(s="Ann Lee") == "Où Ann Lee est-il né ?"

@@ -38,7 +38,7 @@ person, and "A. Lee Bentley, III" lost "A" and "III":
 
 Order 0158 (the same flag; Cowork's rulings on its counts), because 0157's read left "(I)" of "Jan Lauwryn Krafft
 (I)" and ", 13th Bt." after "Sir Hereward Wake", and the store's labels ending in "Jr." or a bracketed part were never
-placed whole: **2. nothing is left after the placed name**, and **3. a label is matched with its own end**. Rules 2,
+placed whole: **2. nothing is left after the placed name** (a token shaped like a name's: ruling 9), and **3. a label is matched with its own end**. Rules 2,
 3, 6 and 7 are `place_span`'s. **3b. a placed name's words are not the question's grammar** (`unnamed`).
 
 `labels(text) -> bool`: the store's exact label-or-alias lookup, handed in by the server (`cubby_serve.build`: a
@@ -204,7 +204,7 @@ def place(question: str, index_spans: list, labels=None) -> list:
                   if not any(q != p and q[1] <= p[1] and p[2] <= q[2] for q in longer)]   # none held in another
     stop = next(((p[0], w) for p in placed for w in [_beside(question, toks, p)] if w), None)   # rule 7
     stop = stop or _adjacent(question, placed)
-    stop = stop or next(((p[0], w) for p in placed for w in [_after(question, toks, p, masked)] if w), None)  # rule 2
+    stop = stop or next(((p[0], w) for p in placed for w in [_after(question, toks, p, placed)] if w), None)  # rule 2
     if stop is not None:
         how, placed = f"{how}+stopped", []
     elif not placed:

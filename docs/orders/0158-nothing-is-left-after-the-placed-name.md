@@ -1,5 +1,5 @@
 # 0158 — Nothing is left after the placed name
-status: open; taker: Code C; built and frozen at `d06c5003`, the freeze lifted for ruling 9 (rule 2 made narrower); no salt given yet
+status: in progress (Code C, 2026-12-25); taker: Code C; rulings 9 and 10 built (two guards beyond ruling 9's words, put to Cowork), the development read again
 written: 2026-12-25 by Cowork · follows: 0157 (read, not passed), 0156, 0153 · hypothesis: H-E15 (the host places every entity)
 
 ## Why
@@ -325,4 +325,41 @@ all 1,200 whole.
     with rule 2 off too.
 - **Questions:**
   - Rule 2's refusal of a verb after the name ("What did X write?") is the order's rule as written. Should it stand
-    for the read, with these shapes left to an order of their own?
+    for the read, with these shapes left to an order of their own? (Answered: ruling 9, rule 2 made narrower.)
+- **Rulings 9 and 10, as built** (Code C, 2026-12-25; the freeze at `d06c5003` lifted for them):
+  - **Rule 2, narrowed** (`place_span._after`):
+    - a token shaped like a name's stops the placement: a number or ordinal, a bracketed part, a capitalised word,
+      an initial (a single letter with its period, whatever its case), or the start of a second placed span;
+    - the reach is read past a comma and ends at a plain lowercase word;
+    - a joint or an article (`slots._CAP_RX`'s: of, de, du, des, the, la, le, van, von, da, di, del, der) that a
+      capitalised word follows directly doesn't end it.
+  - **Two guards beyond the ruling's words, put to Cowork before the freeze:**
+    - **Rule 2's reach also ends at the sentence's end:** a ".", "?" or "!" and a space between the span and the
+      next word. A period after an initial is not one.
+      - Without it, "Tell me about Marie Curie. Where was she born?" and "I like Paris. Is it big?" are stopped on
+        "Where" and "Is". Both were placed before this order.
+    - **Rule 3 takes a period that can end the sentence only where the name without it is no store label.** A
+      period that can end the sentence is one with the question's end or a capitalised word after it.
+      - The store holds "Victor Hugo." as the label of another item (Q56734848; Victor Hugo is Q535).
+      - At `d06c5003`, "Tell me about Victor Hugo." and "What was the place of birth of Victor Hugo." were placed
+        on "Victor Hugo.", the other item.
+      - "John Wolfe Jr." is still placed whole at a sentence's end: "John Wolfe Jr" is no label.
+  - **Counted (offline, the real store):**
+    - On the six spent sets (1,860) against the tree before 0158, exactly the six listed rows change.
+    - Against `d06c5003`, 8 rows change: the 8 made names whose trace's `how` had gained "+whole". The initial "M"
+      no longer lengthens to "M.", because the period can end a sentence and "M" is a label. Placement and stop are
+      unchanged. Without the two guards, 0 rows change against `d06c5003`.
+    - Cowork's four shapes are placed as before this order, and so are "Tell me about Victor Hugo.", "Tell me about
+      Marie Curie. Where was she born?", "I like Paris. Is it big?" and "Qui était Victor Hugo ? Où est-il né ?".
+    - One shape changes against both: "Where was Victor Hugo, the Younger, born?" is stopped on "Younger", as the
+      ruling reads it. Before this order, and at `d06c5003`, "Victor Hugo" and "Younger" were both placed.
+  - **The tenth class** (`relation_set_0158.build_tenth`, `verb_after`): 20 place-of-birth questions, the two
+    languages in turn, on plain two-word labels that name one item.
+    - The templates are the ruling's words: "Where was X born?" and "Où X est-il né ?" (masculine for every
+      label).
+    - `relation_0156_score.score(..., tenth=)` keeps it out of 0154's lines, "with_item" and every floor; the row
+      "all" and the added line read it.
+    - `relation_0158_score.tenth` reports by language: placed, stopped, answered right, refused, certified wrong.
+  - **Seen on the way, for the tenth class's French half:** 0153's trim keeps a capitalised French question word
+    that starts the question in the run ("Où Victor Hugo"; `_CAP_STOP` is English). So the French half will mostly
+    be placed as "Où X", with rule 2 on or off. It reads that too.

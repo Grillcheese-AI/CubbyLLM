@@ -85,11 +85,12 @@ def times(read: str) -> dict:
             "placement_ms": {"median": q(ms, .5), "p90": q(ms, .9), "worst": q(ms, 1)}}
 
 
-def score(qs_list: list, read: str, against: str | None = None, ninth: tuple = ()) -> dict:
+def score(qs_list: list, read: str, against: str | None = None, ninth: tuple = (), tenth: tuple = ()) -> dict:
     """`ninth` (order 0158): classes kept out of 0154's lines, read together as the row "ninth" with the seventh
-    class's floor, and the row "with_item" (the questions that have a right item, the made names left out)."""
+    class's floor, and the row "with_item" (the questions that have a right item, the made names left out). `tenth`
+    (ruling 10): classes kept out of 0154's lines, out of "with_item" and of every floor, read as their own rows."""
     from loop_wrongs_0150 import Store
-    apart = SEVENTH + (EIGHTH,) + tuple(ninth)
+    apart = SEVENTH + (EIGHTH,) + tuple(ninth) + tuple(tenth)
     as_0154 = [q for q in qs_list if q["cls"] not in apart]
     rep = {"as_0154": S.score(as_0154, read, against)}
     qs, st = {q["id"]: q for q in qs_list}, Store()
@@ -105,7 +106,7 @@ def score(qs_list: list, read: str, against: str | None = None, ninth: tuple = (
                               "seat_named": pr.get("seat_named"), "placed": pr.get("pid"), "run": pr.get("run")})
         names = ["all", q["cls"]] + (["seventh"] if q["cls"] in SEVENTH else []) \
             + (["title_without_marked"] if q["cls"] == "title" and q["qid"] not in TITLE_IS_NAME else []) \
-            + (["ninth"] if q["cls"] in ninth else []) + (["with_item"] if ninth and q["qid"] else [])
+            + (["ninth"] if q["cls"] in ninth else []) + (["with_item"] if ninth and q["qid"] and q["cls"] not in tenth else [])
         s = outcome(q, rec, st.names)
         if q["cls"] == EIGHTH:
             made.append({"id": q["id"], "text": q["text"], "seed": rec.get("seed"), "answer": rec.get("answer"),
