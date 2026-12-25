@@ -137,6 +137,58 @@ The set is pinned by hash and read once, from a clean worktree at the frozen com
     first, and the tier can only say "at one point", even for a capital that holds today: Tonga ("Nukualofa") and
     Costa Rica ("San Jose Costa Rica"), on 0152's read. That is the served chain (wikikg before the live source),
     which is Nick's.
+- **Build item 2c, counted (Code C, 2026-12-24; offline, nothing built)**
+  ([`counts_0155c_2026-12-24.json`](../../validation/logs/counts_0155c_2026-12-24.json), `validation/counts_0155c.py`).
+  - **How:** every everyday-restate row of 0150's B (150) and 0152's set (150 of 210). On each row, 0153's and 0154's
+    placements are run on the question offline (as in 0157's counts). Where both place on one item and one property,
+    the item's statements are read by id: the live cache first, with each statement's rank and dates and the
+    item's end (`statement_time.read`), else the store. The id read's tier is counted as standing (no end), ended
+    or undated (store).
+  - **Today's read is not the same stage on the two sets:**
+    - B: 0156's regression read (both place flags, no tier);
+    - 0152: 0152's read (the tier, no placement).
+    - No read of B has the tier on, so on B the id read's part can't be separated from the tier's (see the last
+      point).
+  - **Placed on one item and one property:** B 48 of 150, 0152 51 of 150. The rest are names the store gives no
+    single item (102 and 99; most are `b_current`, 92 and 87). On these, nothing changes until the shared-name
+    order. Siam and Gambie are among them.
+  - **The value, by id, beside today's answer:** no other value on any of the 99. B: 26 the same value, 22
+    refused today. 0152: 49 the same value, 2 refused today.
+  - **The tier those statements carry, by today's verdict:**
+
+    | today (verdict, tier) | by id | B | 0152 |
+    |---|---|---|---|
+    | wrong, certified, plain | one statement, ended | **12** | 0 |
+    | right, at one point | one statement, ended | 6 | 0 |
+    | right, ended | one or several, all ended | 0 | 35 |
+    | right, plain | standing (one, or one beside ended ones) | 6 | 11 |
+    | right, plain | **two standing** | 0 | 2 |
+    | at one point (B: "other") | one standing | 1 | 0 |
+    | right, at one point | the store, undated | 1 | 1 |
+    | refused | several, all ended | 20 | 1 |
+    | refused | one standing beside an ended one | 1 | 0 |
+    | refused | the store, undated | 1 | 1 |
+
+  - **What this says:**
+    - **B's certified wrongs:** 12 of the 14 are placed. On each, the statement read by id is the value said,
+      and it carries an end. So under the tier it would be said in the past, not plainly. The other 2 are shared
+      names.
+    - **The hedge on a capital that holds:** 1 row, B's "capitale de province de Buenos Aires" (La Plata). It is
+      "at one point" today and one standing statement by id. 0152's Tonga and Costa Rica rows are shared names,
+      so the id read doesn't reach them.
+    - **Two standing values, both right today:** 0152's "langue officielle de Kirghizistan" (Russian and Kyrgyz;
+      today "Kyrgyz"). Greece's capital has Athens twice: one value, two statements. A walk on the id read could
+      ask which of the two languages rather than answer. That is a refusal, not a wrong, but it is a right answer
+      lost.
+    - **Rows refused today that the id read reaches:** 22 on B and 2 on 0152. On B, 20 of the 22 hold several
+      statements, all ended (Taungoo's five capitals, Polish–Lithuanian Commonwealth's three); on 0152, 1 of the 2
+      (Kalmar's five). The count doesn't say what the
+      tier makes of several ended values; only a read does.
+    - **The store, undated:** 4 rows (Yemen Republic, Pagan, Kakatiya, Damagaram). The live cache doesn't hold the
+      item. Online, the live source would be read first.
+  - **To separate the id read from the tier on B,** one read of B's 150 is needed with the tier and both place
+    flags, before and after 0157. That read is 0155's own stage plus 0157, so it can wait for 0157's read. The count
+    alone shows that the id read never gives another value than today's on these 99 rows.
 - **Commits:**
 - **Files:**
 - **Tests:**
