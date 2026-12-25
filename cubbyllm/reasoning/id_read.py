@@ -141,6 +141,10 @@ def walker(loop, learn, rec: dict):
             lr.result.answer, lr.result.verified, lr.result.reason = None, False, "no_statement"
         if store.times and getattr(loop.world, "times", None) is not None:
             loop.world.times.update(store.times)          # the source's dates, where the loop's checks read them
+        index = getattr(loop.world, "index", None)        # the relations the source stated, declared where the record
+        for r in getattr(getattr(store, "index", None), "_reused", None) or ():   # splits the facts ('date of birth')
+            if hasattr(index, "declare_relation"):
+                index.declare_relation(r)
         rec["id_read"] = got
         return lr
     return run

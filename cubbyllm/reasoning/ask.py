@@ -253,7 +253,7 @@ class AskLoop(AskDated, AskProfile, AskRelation, AskMemory, AskRecall):
                 ep, rec["restated"] = ([ed[1]], ed[2]), ed[0]
             if mem:
                 ep = mem["rels"], mem["seed"]
-            if not (sa or ed or mem) and id_read.stopped(asked):   # order 0157 (CB_PLACE_SUBJECT): rule 7 stopped the name
+            if ep and ep[1] and not (sa or ed or mem) and id_read.stopped(asked):   # 0157: rule 7 stopped the seat's seed
                 ep, rec["reason"] = None, "placement_stopped"
             if not ep or not ep[0] or not ep[1]:
                 rec["reason"] = rec["reason"] or "no_plan"

@@ -18,7 +18,7 @@ from cubbyllm.reasoning import id_read  # noqa: E402
 from cubbyllm.reasoning import place_relation as PR  # noqa: E402
 from cubbyllm.reasoning import place_subject as PS  # noqa: E402
 from cubbyllm.reasoning import plan_verify as V  # noqa: E402
-from cubbyllm.reasoning.planner import normalize  # noqa: E402
+from cubbyllm.reasoning.planner import Triple, normalize  # noqa: E402
 from test_ask import FakeEmitter  # noqa: E402
 from test_place_relation import TABLE, Store  # noqa: E402
 from test_place_relation_loop import exact_vm  # noqa: E402
@@ -60,7 +60,7 @@ class IdStore(Store):
 
 
 def ask(q, seed, rels, live, monkeypatch, flags=("CB_PLACE_SUBJECT", "CB_PLACE_RELATION"), store=None, last=None,
-        world=WIKIKG):
+        world=WIKIKG, **kw):
     for f in ("CB_PLACE_SUBJECT", "CB_PLACE_RELATION"):
         monkeypatch.delenv(f, raising=False)
     for f in flags:
@@ -70,7 +70,7 @@ def ask(q, seed, rels, live, monkeypatch, flags=("CB_PLACE_SUBJECT", "CB_PLACE_R
     monkeypatch.setattr(PR, "_TABLE", PR.load(TABLE7))
     monkeypatch.setattr(PS, "LAST", dict(last or {}))
     loop = AskLoop(FakeEmitter({q: (seed, rels)}), world=LookupStore(world), source=live, lexicon=False,
-                   run_fn=exact_vm(), everyday=False)
+                   run_fn=exact_vm(), everyday=False, **kw)
     try:
         return loop.ask(q)
     finally:
@@ -148,3 +148,30 @@ def test_a_stopped_placement_walks_nothing(monkeypatch):
     assert rec["answer"] is None and rec["reason"] == "placement_stopped" and live.asked == [], rec
     off = ask(q, "m", ["place of birth"], live, monkeypatch, flags=(), last=last)
     assert off["reason"] != "placement_stopped" and live.asked                    # off: the seat's seed is walked
+
+
+def test_a_stop_where_the_seat_wrote_no_plan_keeps_its_reason(monkeypatch):
+    q = "What was the place of birth of M. Gunjan Walia?"
+    last = {"question": q, "placed": [], "how": "runs+stopped", "stopped": ["Gunjan Walia", "M"]}
+    rec = ask(q, "", [], Live({}, {}), monkeypatch, flags=("CB_PLACE_SUBJECT",), last=last)
+    assert rec["answer"] is None and rec["reason"] == "no_plan", rec       # nothing to stop: the emitter's gap, as today
+
+
+def test_the_record_splits_a_fact_read_by_id_on_the_relation_the_source_stated(monkeypatch, tmp_path):
+    """The history's learned facts keep the source's relation ('date of birth', not 'date'), as when the walk learns
+    into the loop's world: the bench's fetched facts and the changed-fact count read it."""
+    q = "What was the date of birth of A. Austin Tate?"
+    store = IdStore({"a austin tate": {"Q1"}}, {"Q1": {"P569"}})
+    day = {"rank": "normal", "mainsnak": {"datavalue": {"type": "time", "value": {"time": "+1950-01-01T00:00:00Z"}}}}
+
+    class Typed(Live):
+        def facts(self, entity, relations=None, via=None):
+            self.asked.append(entity)
+            return [Triple(obj="1950-01-01", rel="date of birth", subj="A. Austin Tate")]
+    rec = ask(q, "A. Austin Tate", ["date of birth"], Typed({"Q1": {"P569": [day]}}, {}), monkeypatch, store=store,
+              last={"question": q, "placed": ["A. Austin Tate"], "how": "runs"},
+              world=["1999 is the date of the founding", "2001 is the date of the treaty"], history_path=str(tmp_path / "h.jsonl"))
+    assert rec["verified"] and rec["id_read"]["source"] == "live", rec
+    import json
+    line = json.loads((tmp_path / "h.jsonl").read_text(encoding="utf-8").splitlines()[-1])
+    assert [x["rel"] for x in line["learned"] if x["status"] == "accepted"] == ["date of birth"]
