@@ -248,3 +248,8 @@ def test_the_whole_session_runs_on_a_tiny_shape(tmp_path):
     dev = json.loads((remote / "runs" / "q_c03_s0" / "read_dev.json").read_text(encoding="utf-8"))
     tied = json.loads((remote / "runs" / "q_read_tied" / "read_dev.json").read_text(encoding="utf-8"))
     assert dev["arm"] == "C" and tied["arm"] == "control" and dev["mentions_sha"] == tied["mentions_sha"]
+    ctl = json.loads((remote / "runs" / "q_ctl_s0" / "read_dev.json").read_text(encoding="utf-8"))
+    assert dev["seen"]["from"] == "own" and tied["seen"]["from"] == "k0144_q_fc_s0_final.pt"   # Cowork, 07:13
+    assert ctl["seen"]["from"] == "k0144_q_c03_s0_final.pt" and ctl["seen"]["sha"] == dev["seen"]["sha"]
+    assert q["trained"] == q["done"] and set(q["seen_sha"]) == set(q["done"]) and not q.get("seen_differs")
+    assert len(set(q["seen_sha"].values())) == 1 and not q.get("seen_fallback")      # one seed, one shape: one seen

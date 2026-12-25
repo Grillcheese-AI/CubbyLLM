@@ -64,6 +64,9 @@ def test_mark_keeps_the_batch_and_adds_the_rows_of_the_entities_windows(tmp_path
     x2, m = Q.mark(t, (x, y), [(0, "books", 100), (1, "entities", 100), (2, "entities", 900)], 64)
     assert x2 is x and m.y is y and set(m.rows.tolist()) == {1, 2}
     assert m.bins.shape == (len(m.rows), K)
+    items = np.concatenate([t.marked(100, 64)[2], t.marked(900, 64)[2]])      # the marks' items, row by row
+    assert np.array_equal(m.items, items) and np.array_equal(np.asarray(t.codes)[items], m.bins.numpy())
+    assert m.to("cpu").items is m.items
     _, empty = Q.mark(t, (x, y), [(0, "books", 100)], 64)
     assert empty.rows.numel() == 0 and empty.bins.shape == (0, K)
 
@@ -104,6 +107,29 @@ def test_arm_f_takes_the_heads_loss_alone_and_a_step_without_marks_still_has_a_g
     z.backward()
 
 
+def test_the_runs_count_takes_each_trained_marks_items_and_a_resume_takes_it_back(monkeypatch):
+    monkeypatch.setattr(Q, "_COUNT", np.zeros(50, dtype=np.uint32))
+    model, h = _Model("C"), torch.randn(2, 10, 12)
+    marks = Q.Marked(torch.zeros(2, 10), torch.tensor([0, 1, 1]), torch.tensor([2, 0, 9]),
+                     torch.randint(0, 128, (3, K)), np.array([3, 7, 7]))
+    Q.head_loss(model, h, marks)
+    Q.head_loss(model, h, marks)
+    assert Q._COUNT[3] == 2 and Q._COUNT[7] == 4 and Q._COUNT.sum() == 6     # a repeat in a batch counts twice
+    ck = Q.extra()
+    assert list(ck[Q.SEEN_KEY]["items"]) == [3, 7] and np.array_equal(Q.seen_of(ck), Q._COUNT)
+    assert Q.stats()["seen_items"] == 2
+    monkeypatch.setattr(Q, "_COUNT", np.zeros(50, dtype=np.uint32))
+    Q.restored(ck)
+    assert Q._COUNT[7] == 4 and Q.seen_of({}) is None
+    Q.restored({})                                                           # a checkpoint without one: unchanged
+    assert Q._COUNT.sum() == 6
+    monkeypatch.setattr(Q, "_COUNT", np.zeros(51, dtype=np.uint32))
+    with pytest.raises(SystemExit):
+        Q.restored(ck)
+    monkeypatch.setattr(Q, "_COUNT", None)
+    assert Q.extra() == {} and "seen_items" not in Q.stats()
+
+
 # ── with the trainer ─────────────────────────────────────────────────────────────────────────────────────────────
 def _cache(tmp: pathlib.Path) -> pathlib.Path:
     rng = np.random.default_rng(0)
@@ -136,8 +162,12 @@ def test_a_joint_run_logs_its_marks_and_arm_f_leaves_the_trunk_as_the_control_le
     tg = _targets(tmp_path / "t", 20000, every=3)
     ctl = _run(tmp_path / "ctl", cache, CB_NAME="ctl")
     assert ctl.returncode == 0, ctl.stdout[-2000:] + ctl.stderr[-2000:]
-    joint = _run(tmp_path / "joint", cache, CB_NAME="joint", CB_QFHRR_HEAD="C", CB_QFHRR_TARGETS=str(tg))
-    assert joint.returncode == 0, joint.stdout[-2000:] + joint.stderr[-2000:]
+    head = {"CB_NAME": "joint", "CB_QFHRR_HEAD": "C", "CB_QFHRR_TARGETS": str(tg)}
+    leg = _run(tmp_path / "joint", cache, **head, CB_STEPS="6")              # 6 steps, then resumed to 10
+    assert leg.returncode == 0, leg.stdout[-2000:] + leg.stderr[-2000:]
+    joint = _run(tmp_path / "joint", cache, **head)
+    assert joint.returncode == 0 and "resumed" in joint.stdout, joint.stdout[-2000:] + joint.stderr[-2000:]
+    _the_count_is_the_trained_marks_across_the_resume(tmp_path, cache, tg)
     lines = [json.loads(x) for x in open(tmp_path / "joint" / "drive" / "joint_metrics.jsonl") if '"qfhrr"' in x]
     assert lines and sum(r["qfhrr"]["marks"] for r in lines) > 0
     assert all(np.isfinite(r["loss"]) for r in lines)
@@ -152,6 +182,24 @@ def test_a_joint_run_logs_its_marks_and_arm_f_leaves_the_trunk_as_the_control_le
     assert all(torch.equal(p, s) for p, s in zip(a["params"], b["params"]))        # the trunk, tensor for tensor
     assert os.path.exists(tmp_path / "f" / "drive")
     _read_reads_the_joint_run(tmp_path, cache, tg)
+
+
+def _the_count_is_the_trained_marks_across_the_resume(tmp_path, cache, tg):
+    """The final checkpoint's count is the items of every micro-batch the two legs trained, replayed from the
+    sampler: none the prefetch built past the last step, and the first leg's carried through the resume."""
+    import test_base_hw_0108 as H
+    tb = H._tb()
+    ck = torch.load(next((tmp_path / "joint" / "drive").rglob("joint_final.pt")), map_location="cpu",
+                    weights_only=False)
+    corpus = tb.Corpus(str(cache), 16, 200, 0)
+    corpus.qfhrr = Q.Targets(tg)
+    want = np.zeros(50, dtype=np.int64)
+    for step in range(1, ck["step"] + 1):                     # micro 2 x accum 2 x 16 tokens = 64 a step
+        for m in range(2):
+            _, mk = corpus.batch(step, m, 2, "decay" if step > ck["sched"]["decay_start"] else "stable")
+            np.add.at(want, mk.items, 1)
+    got = Q.seen_of(ck)
+    assert ck["step"] == 10 and want.sum() > 0 and np.array_equal(got, want), (got, want)
 
 
 def _read_reads_the_joint_run(tmp_path, cache, tg):
@@ -177,6 +225,9 @@ def _read_reads_the_joint_run(tmp_path, cache, tg):
     assert out["by_group"]["line/all"]["mentions"] == len(sel) and out["arm"] == "C"
     import read_0146_bpc as B
     ctl, _ = R.load(str(sorted((tmp_path / "ctl" / "drive").rglob("*.pt"))[-1]), torch.device("cpu"))
+    own, rec = R.seen_for(model, None, np.ones(50, np.uint8), 50)
+    lent, rec2 = R.seen_for(ctl, str(ck), np.ones(50, np.uint8), 50)          # the control by the joint run's
+    assert rec["from"] == "own" and rec2["from"] == ck.name and np.array_equal(own, lent) and own.sum() > 0
     a, b = (B.heldout_bpc(m, meta, str(cache), 32, 2, torch.device("cpu")) for m in (ctl, model))
     assert a["tokens"] == b["tokens"] == 2 * 32 * 2 and np.isfinite(a["bpc"]) and np.isfinite(b["bpc"])
     assert model.qfhrr is not None                                  # set aside for the loss, then put back

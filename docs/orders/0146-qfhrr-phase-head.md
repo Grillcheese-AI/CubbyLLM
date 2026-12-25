@@ -385,10 +385,16 @@ class QFHRRJEPALoss(nn.Module):
 
 ## Report
 <!-- Claude Code fills this in, then sets status: review -->
-Items 2 to 4 are built; item 3's build and the home timing of a read come next. Nothing here has run on a card.
+Items 2 to 4 are built and item 3 is built at home. Nothing here has run on a card; the session's runs are the order's measurements.
 - **Commits:**
   - `3d237337`: item 2, the two heads and the loss.
-  - The next commit: items 3 and 4, the trainer's hook, the read and the kit's phase.
+  - `e9ae5223`: items 3 and 4, the trainer's hook, the read and the kit's phase. The full suite at it: `9ce49568`.
+  - `9c1d8e05`: the shard item 3 indexes is the pair's (c3's fixed copy and 0109's have the same sha256).
+  - `f77fd7a4`: the read's cleanup through an inverted index of the pool.
+  - `d1d80c90`: the plan's block up to 2 h 30 min.
+  - `d1304345`: arm B's margins at the build's fact pool.
+  - `9bf97c31`: item 3 built; the count before any run.
+  - The next commit: the run's count of each item in its checkpoints, the read by it (Cowork 07:13 and 07:24), and the kit's seen sources.
 - **Files:**
   - **Item 3, the targets:**
     - `validation/builders/qfhrr_spans_0146.py`: each mention's span in 0109's doc, mirroring `entity_lines_0109`.
@@ -397,30 +403,64 @@ Items 2 to 4 are built; item 3's build and the home timing of a read come next. 
       - the split: 0109's tail only, 1 in 8 dev by a seeded hash, the rest held out;
       - T2's pool, the shared-text flag on the read's mentions;
       - arm B's pool (the items in a stated fact) and the line's mentions by split and language, in `meta.json`.
-  - **The hook:** `validation/qfhrr_train_0146.py`, behind `CB_QFHRR_HEAD` with `CB_QFHRR_TARGETS`, `CB_QFHRR_KINDS`, `CB_QFHRR_FREEZE`. It holds a batch's marks, the joint loss, arm F's freeze and trunk load, and the logged marks.
-    - `validation/train_base.py` grows by 22 lines to call it (it was already over 300 lines).
+    - The staging of 0144's drop remaps these files (`validation/pod/stage_drop_0144.py`, 0144's ruling 7): the drop takes 5,066 passages out of `entities`.
+  - **The hook:** `validation/qfhrr_train_0146.py`, behind `CB_QFHRR_HEAD` with `CB_QFHRR_TARGETS`, `CB_QFHRR_KINDS`, `CB_QFHRR_FREEZE`.
+    - It holds a batch's marks, the joint loss, arm F's freeze and trunk load, and the logged marks.
+    - **The run's count of each item** (the line's "seen", Cowork 07:13): how many times a trained micro-batch's marks target the item.
+      - It is kept on the main thread, so a micro-batch the prefetch built but no step trained isn't counted.
+      - It rides in every checkpoint (key `qfhrr_seen`, the items counted and their counts) and a resume takes it back. So it is exact across a resume, where a file written at log windows would miss the steps between its last write and a checkpoint.
+    - `validation/train_base.py` grows by 22 lines for the hook, and by 7 more for the count: `_q_extra`, the two in-loop saves, the restore. It was already over 300 lines. The in-loop `extra` is built every step, so the count is added only where a checkpoint is saved.
     - `cubbyllm/model/assembly.py` yields `model.qfhrr`'s parameters last; absent, nothing changes.
   - **The read:**
-    - `validation/read_0146.py`: the concept and confidence picks on dev and held-out. Every run reads the same mentions, and their hash is recorded.
+    - `validation/read_0146.py`: the concept and confidence picks on dev and held-out.
+      - **Seen** is the run's own count, from the checkpoint read. A run with no head takes another run's (`--seen-from`); with neither, the build's, said in the record. The record keeps the seen's source, items, marks and the hash of its bitmap.
+      - **The draw** (Cowork 07:13): a split's mentions in one order seeded 146, then the first 20,000 on the run's line, 1,000 on shared texts and 1,000 unseen. Runs with the same seen read the same mentions; their hash is recorded.
+      - The cleanup goes through an inverted index of the pool (`PoolIndex`). It gives the brute force's picks, ties included, at 0.36 s a mention on one CPU thread at 27M items, where the brute force takes 7.2 s.
     - `validation/read_0146_lines.py`: the gates and kills, the floors of 200, the token line, and the by-seed reading of "Amended 2026-12-25".
+      - The lines by the build's seen are reported beside (`by_build_seen`).
+      - So is the line's share by the run's count (`by_count`, Cowork 07:24, no line of its own): the 1,000 most counted items' mentions apart, the rest by count (1, 2-3, 4-7, 8-31, 32-255, 256+), each by kind.
     - `validation/read_0146_bpc.py`: held-out bpc over the trainer's validation windows, total bits over total characters.
   - **Item 4, the kit:**
     - `validation/pod/kit_0146_qfhrr.py`: the `qfhrr` phase, after `pair`.
-    - The plan's `qfhrr_0146` block: 16 runs and a read of the pair's tied arm, in the approved order.
+      - Each run is read once its seen source has trained. A control's source is its seed's first joint run; `q_read_tied`'s is `q_fp_pair` (the plan's `seen_from`). So a control is read after that run.
+      - The kit keeps each run's seen hash. When two runs of one seed and shape, each with its own count, differ, it says so (`seen_differs`).
+    - The plan's `qfhrr_0146` block: 16 runs and a read of the pair's tied arm, in the approved order, up to 2 h 30 min.
     - `docs/RUNKIT_0144.md`: the inputs name item 3's folder `qfhrr_targets`.
   - **Arm B, before it is built:**
     - `validation/exp_0146_bundle.py`: a perfect head's ceiling.
     - `validation/exp_0146_margins.py`: the margins at the pool's size, from the exact order statistics of the random scores.
+    - Arm B's plan will rebuild item 3 with each fact row's property (Cowork 07:13), every existing file checked byte for byte.
+  - **The count before any run:** `validation/count_0146_lines.py`.
 - **Tests:**
   - `tests/builders/test_qfhrr_spans_0146.py` (2) and `test_qfhrr_targets_0146.py` (6).
-  - `tests/validation/test_qfhrr_train_0146.py` (7: the marks change no token; a joint run logs its marks; arm F leaves every trunk tensor as the control left it; the read loads the joint run's head with its trunk and reads every held-out mention; the bpc).
-  - `test_read_0146.py` (6), `test_margins_0146.py` (3: the drawn top-1 meets a full enumeration at a pool of 20,001).
-  - `test_kit_0144.py` (the smoke runs the 0146 block at a tiny shape).
+  - `tests/validation/test_qfhrr_train_0146.py` (8):
+    - the marks change no token, and carry their items;
+    - the count takes each trained mark's item, a repeat twice, and a resume takes it back;
+    - a joint run of 6 steps, resumed to 10, ends with the count of every micro-batch the two legs trained, replayed from the sampler;
+    - arm F leaves every trunk tensor as the control left it;
+    - the read loads the joint run's head with its trunk, reads every held-out mention, and takes its own count, while the control takes the joint run's;
+    - the bpc.
+  - `test_read_0146.py` (8):
+    - the draw is the first of each group in one seeded order;
+    - a read's seen is its own count, else the named run's, else the build's, and is refused when it has two;
+    - the line's shares by count and kind partition the line;
+    - the pool index gives the cleanup's answer.
+  - `test_margins_0146.py` (3: the drawn top-1 meets a full enumeration at a pool of 20,001), `test_count_0146.py` (4).
+  - `test_kit_0144.py`: the smoke runs the 0146 block at a tiny shape. The control is read by arm C's count and the tied read by arm F's, with one seen hash for the seed.
 - **Measured:**
   - `validation/logs/exp_0146_bundle_2026-12-25.json`: the ceiling Cowork checked.
+  - `validation/logs/exp_0146_margins_2026-12-25.json`: arm B's margins at the build's fact pool (25,733,951 items). The 99th percentile was registered from it.
+  - `validation/logs/qfhrr_targets_0146_2026-12-25.json`: item 3, built at home on the CPU in 1 h 38 min, peak 5.51 GB.
+    - 143,105,004 mentions on 1,229,972,192 tokens; every doc equals 0109's.
+    - A pool of 26,941,316 items. Dev and held-out: 281,170 and 281,212 mentions.
+  - `validation/logs/count_0146_held_2026-12-25.json`: the line before any run (held-out, a run estimated at 16.3% of 160M tokens). It is 98.5% fact values, mostly common ones; the order's "what a pass means" rests on it.
+  - The read's time, measured at home under the card lock at 27M random codes: the pool index in 53 s and 10.5 GB, then 0.36 s a mention on one CPU thread. About 1 ms a mention is expected on the box.
 - **Not verified here:**
   - Every run, the box's speed, and the read's time on the card.
 - **Found on the way:**
   - A window's marks were looked up with a Python list against the 150M positions. numpy copies the whole array for that: 92 ms a lookup at 30M rows. It is now cast to the array's dtype.
   - `CubbyModel` has no `eval()`: the read calls none.
-- **Questions:** none yet.
+  - **The English head is left out of training,** by `CB_QFHRR_KINDS`' default. At a doc's first token the state has read nothing of the entity.
+    - The build's `pool.seen` counted it all the same: 26.8M items, against 14.1M by the trained kinds.
+    - A run reads about 3% of the shard. That is why the line's seen is the run's own.
+- **Questions:** none.

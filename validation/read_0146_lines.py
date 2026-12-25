@@ -61,7 +61,14 @@ def verdict(rate, n, gate, kill, floor=0) -> str:
     return "gate met" if rate >= gate else ("killed" if rate < kill else "between the gate and the kill")
 
 
-def lines(sel, tg, seen, pool, got, picks, meta) -> dict:
+COUNT_BINS = ((1, 1), (2, 3), (4, 7), (8, 31), (32, 255), (256, None))
+TOP = 1000                                         # the run's most counted items, read apart (Cowork, 07:24)
+
+
+def lines(sel, tg, seen, pool, got, picks, meta, by_count: bool = False) -> dict:
+    """The groups, the concept line, the confidence line and arm U's numbers. ``seen`` is one number an item, a count
+    or a 0/1. ``by_count`` adds the line's shares beside it, with no line of their own: its ``TOP`` most counted items'
+    mentions apart, the rest by the run's count of the item (1, 2-3, 4-7, 8-31, 32-255, 256+), each by kind."""
     m_all = np.arange(len(sel))
     item = np.asarray(tg["item"])[sel]
     lang = np.where(np.asarray(tg["kind"])[sel] % 2 == 0, "en", "fr")
@@ -81,6 +88,8 @@ def lines(sel, tg, seen, pool, got, picks, meta) -> dict:
             out["by_group"][f"{g}/{lg}"] = {"mentions": int(k.sum()), "token_right": _rate(tok[k]),
                                             "top1": _rate(top1[k]) if has_head else None,
                                             "block_agreement": _rate(agree[k]) if has_head else None}
+    if by_count:
+        out["by_count"] = _by_count(np.asarray(seen), item, np.asarray(tg["kind"])[sel], line, tok, top1, has_head)
     if not has_head:
         return out
     gate_set = line & tok
@@ -103,6 +112,27 @@ def lines(sel, tg, seen, pool, got, picks, meta) -> dict:
     return out
 
 
+def _by_count(count, item, kind, line, tok, top1, has_head) -> dict:
+    from cubbyllm.model.heads.qfhrr_codes import KINDS
+    top = np.zeros(len(count), bool)
+    top[np.argsort(-count.astype(np.int64), kind="stable")[:TOP]] = True
+    top &= count > 0
+    c, is_top = count[item], top[item]
+    groups = {f"top_{TOP}": line & is_top}
+    for lo, hi in COUNT_BINS:
+        name = str(lo) if hi == lo else f"{lo}+" if hi is None else f"{lo}-{hi}"
+        groups[name] = line & ~is_top & (c >= lo) & ((c <= hi) if hi is not None else True)
+    out = {"top_min_count": int(count[top].min()) if top.any() else None}
+    for g, mask in groups.items():
+        out[g] = {}
+        for kn, k in [(n, kind == j) for j, n in enumerate(KINDS)] + [("all", np.ones(len(kind), bool))]:
+            m = mask & k
+            out[g][kn] = {"mentions": int(m.sum()), "token_right": _rate(tok[m]),
+                          "top1": _rate(top1[m]) if has_head else None,
+                          "top1_where_token_right": _rate(top1[m & tok]) if has_head else None}
+    return out
+
+
 def token_line(run: dict, ctl: dict, other_ctl: dict | None = None) -> dict:
     """A run's held-out bpc (``read_0146_bpc``'s record) against its seed's control; the controls' spread beside."""
     d = round(run["bpc"] - ctl["bpc"], 5)
@@ -122,4 +152,4 @@ def by_seed(v0: str, v1: str) -> str:
     return "between: Cowork rules"
 
 
-__all__ = ["auroc", "by_seed", "lines", "token_line", "verdict"]
+__all__ = ["COUNT_BINS", "TOP", "auroc", "by_seed", "lines", "token_line", "verdict"]

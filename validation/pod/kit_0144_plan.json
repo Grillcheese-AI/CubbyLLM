@@ -61,7 +61,7 @@
    {"name": "q_fc_s1", "seed": 1, "env": {"CB_QFHRR_HEAD": "C", "CB_QFHRR_FREEZE": "1", "CB_INIT_FROM": "<q_ctl_s1's final checkpoint>"}},
    {"name": "q_fp_pair", "seed": 0, "shape": {"CB_D": "768", "CB_L": "12", "CB_HEADS": "12", "CB_KV_HEADS": "3", "CB_TIE_EMBED": "1"}, "env": {"CB_QFHRR_HEAD": "P", "CB_QFHRR_FREEZE": "1", "CB_INIT_FROM": "<the pair's tied arm's final checkpoint>"}, "_": "arm F on the pair's tied trunk (d 768, L 12)"},
    {"name": "q_fc_pair", "seed": 0, "shape": {"CB_D": "768", "CB_L": "12", "CB_HEADS": "12", "CB_KV_HEADS": "3", "CB_TIE_EMBED": "1"}, "env": {"CB_QFHRR_HEAD": "C", "CB_QFHRR_FREEZE": "1", "CB_INIT_FROM": "<the pair's tied arm's final checkpoint>"}},
-   {"name": "q_read_tied", "read_only": "<the pair's tied arm's final checkpoint>", "_": "the control's read (the token head alone) on the pair's tied arm"},
+   {"name": "q_read_tied", "read_only": "<the pair's tied arm's final checkpoint>", "seen_from": "q_fp_pair", "_": "the control's read (the token head alone) on the pair's tied arm"},
    {"name": "q_u_s0", "seed": 0, "env": {"CB_QFHRR_HEAD": "P", "CB_QFHRR_LAMBDA": "<lambda_u>", "CB_QFHRR_UNIF": "0.05"}, "_": "arm U"},
    {"name": "q_u_s1", "seed": 1, "env": {"CB_QFHRR_HEAD": "P", "CB_QFHRR_LAMBDA": "<lambda_u>", "CB_QFHRR_UNIF": "0.05"}}
   ],
@@ -69,7 +69,7 @@
   "read": {
    "after": "each run, on its final checkpoint, and the control's read (the token head alone) on the pair's tied arm's final checkpoint",
    "bpc": "validation/read_0146_bpc.py: the trainer's validation windows (8 a shard), the same for every run",
-   "mentions": "validation/read_0146.py on dev and on held-out, at most 20,000 mentions each, drawn once with seed 146: every run reads the same mentions of each split, and the record carries their hash",
+   "mentions": "validation/read_0146.py on dev and on held-out (Cowork, 07:13): a split's mentions in one order seeded 146, then the first 20,000 on the run's line, the first 1,000 on shared texts and the first 1,000 unseen. Seen is the run's own count of each item, from its checkpoint: a control takes its seed's first joint run's, q_read_tied takes q_fp_pair's. Runs of a seed and shape share their mentions; the record carries their hash and the seen's",
    "lines": "validation/read_0146_lines.py; by seed: met when both seeds meet a gate, killed when both are under its kill, else Cowork rules",
    "time": "<the home timing of one read, stated before the launch>",
    "home": "every final checkpoint comes home; a read not made on the box is made at home with the same script and says so"

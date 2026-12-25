@@ -83,6 +83,21 @@ def test_the_lines_count_each_group_and_say_each_verdict():
     assert few["concept"]["verdict"] == "not read: Cowork rules"         # under 200 mentions
     ctl = RL.lines(np.arange(n), tg, seen, pool, {**got, "bins": {}, "conf": {}}, {}, {})
     assert ctl["arm"] == "control" and "concept" not in ctl and ctl["by_group"]["line/all"]["token_right"] == 1.0
+    count = np.arange(50, dtype=np.uint32) * 7                  # item 0 unseen, item 49 the most counted
+    RL.TOP, keep = 5, RL.TOP
+    try:
+        bc = RL.lines(np.arange(n), tg, count, pool, got, picks, {"qfhrr": {"arm": "C"}}, by_count=True)["by_count"]
+    finally:
+        RL.TOP = keep
+    on_line = (tg["shared"] == 0) & (count[item] > 0)
+    top = on_line & (item >= 45)
+    assert bc["top_min_count"] == 45 * 7 and bc["top_5"]["all"]["mentions"] == int(top.sum())
+    assert sum(g["all"]["mentions"] for g in bc.values() if isinstance(g, dict)) == int(on_line.sum())
+    assert bc["8-31"]["all"]["mentions"] == int((on_line & ~top & (count[item] >= 8) & (count[item] <= 31)).sum())
+    for g in ("top_5", "32-255"):
+        assert sum(bc[g][k]["mentions"] for k in bc[g] if k != "all") == bc[g]["all"]["mentions"]
+        k = on_line & (top if g == "top_5" else ~top & (count[item] >= 32) & (count[item] <= 255))
+        assert abs(bc[g]["all"]["top1"] - right[k].mean()) < 1e-4
 
 
 def test_the_token_line_and_the_seeds_read_as_the_order_registers():
@@ -94,11 +109,55 @@ def test_the_token_line_and_the_seeds_read_as_the_order_registers():
     assert RL.by_seed("gate met", "killed") == RL.by_seed("not read: Cowork rules", "gate met") == "between: Cowork rules"
 
 
-def test_every_read_draws_the_same_mentions_of_a_split():
-    split = np.random.default_rng(3).integers(0, 3, 50_000).astype(np.uint8)
-    a, b = R.mentions(split, "dev", 1000), R.mentions(split.copy(), "dev", 1000)
-    assert np.array_equal(a, b) and len(a) == 1000 and (split[a] == 1).all()
-    assert np.array_equal(R.mentions(split, "held", 10**6), np.flatnonzero(split == 2))
+def test_a_read_draws_the_first_of_each_group_in_one_seeded_order():
+    rng = np.random.default_rng(3)
+    split = rng.integers(0, 3, 50_000).astype(np.uint8)
+    shared = rng.random(50_000) < 0.3
+    line = ~shared & (rng.random(50_000) < 0.6)
+    unseen = ~shared & ~line
+    groups, most = {"line": line, "shared": shared, "unseen": unseen}, {"line": 700, "shared": 50, "unseen": 20}
+    a = R.mentions(split, "dev", groups, most)
+    assert np.array_equal(a, R.mentions(split.copy(), "dev", {k: v.copy() for k, v in groups.items()}, most))
+    order = np.random.default_rng(146).permutation(np.flatnonzero(split == 1))
+    want = np.sort(np.concatenate([order[groups[g][order]][:most[g]] for g in groups]))
+    assert np.array_equal(a, want) and (split[a] == 1).all()
+    assert [int(groups[g][a].sum()) for g in groups] == [700, 50, 20]
+    every = R.mentions(split, "held", groups, {g: 10**6 for g in groups})
+    assert np.array_equal(every, np.flatnonzero(split == 2))
+
+
+class _Loaded:
+    def __init__(self, count):
+        self.qfhrr_seen = count
+
+
+def test_a_reads_seen_is_its_own_count_else_the_named_runs_else_the_builds(tmp_path):
+    import qfhrr_train_0146 as Q
+    pool_seen = np.zeros(20, np.uint8)
+    pool_seen[[1, 2, 3]] = 1
+    own = np.zeros(20, np.uint32)
+    own[[2, 5]] = [3, 1]
+    count, rec = R.seen_for(_Loaded(own), None, pool_seen, 20)
+    assert np.array_equal(count, own) and rec["from"] == "own" and rec["items"] == 2 and rec["marks"] == 4
+    other = np.zeros(20, np.uint32)
+    other[[2, 5]] = [9, 9]                           # the same items, other counts: the same hash
+    path = tmp_path / "other_final.pt"
+    Q._COUNT, keep = other, Q._COUNT
+    try:
+        torch.save({"step": 1, **Q.extra()}, path)
+    finally:
+        Q._COUNT = keep
+    got, rec2 = R.seen_for(_Loaded(None), str(path), pool_seen, 20)
+    assert np.array_equal(got, other) and rec2["from"] == "other_final.pt" and rec2["sha"] == rec["sha"]
+    build, rec3 = R.seen_for(_Loaded(None), None, pool_seen, 20)
+    assert np.array_equal(build, pool_seen) and rec3["from"] == "build" and rec3["sha"] != rec["sha"]
+    with pytest.raises(SystemExit):
+        R.seen_for(_Loaded(own), str(path), pool_seen, 20)          # a count of its own and another's
+    with pytest.raises(SystemExit):
+        R.seen_for(_Loaded(None), None, pool_seen, 21)              # another pool
+    torch.save({"step": 1}, tmp_path / "none.pt")
+    with pytest.raises(SystemExit):
+        R.seen_for(_Loaded(None), str(tmp_path / "none.pt"), pool_seen, 20)
 
 
 def test_the_pool_index_gives_the_cleanups_answer_ties_included():

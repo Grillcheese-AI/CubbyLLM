@@ -15,6 +15,12 @@
   seed 0. The state lists what was dropped, so the report says so.
 - **The reads,** after each run, on its final checkpoint: ``read_0146.py`` on dev and on held-out (the same
   mentions every run) and ``read_0146_bpc.py``. Each read's seconds are kept, and the outputs go to the remote.
+- **Whose seen a read takes** (Cowork 2026-12-25, 07:13; ``source``): a run that trains a head, its own count (in its
+  checkpoint); a run with ``seen_from``, that run's; a control, its seed's first run that trains a head at the block's
+  shape. A read waits for its source's final, so a control is read after that run. A read whose source never trained
+  takes the build's seen, and the state lists it (``seen_fallback``).
+- **The seen's hash** (the read's ``seen.sha``) is kept a run. Two runs of one seed at one shape draw the same windows,
+  so their hashes should agree; when they don't, the kit says so and the state lists them (``seen_differs``).
 - **Skipped,** in words, when the plan has no block or the inputs have no item 3.
 
 Wired: WIRED (``kit_0144.py``).
@@ -77,14 +83,27 @@ def lambda_u(ctx) -> dict:
     return {"value": value, "dev_block_agreement": means, "why": why}
 
 
-def reads(ctx, spec: dict, name: str, ckpt: str, env: dict) -> dict:
+def source(spec: dict, run: dict) -> str | None:
+    """Whose count a run's read takes: None for its own (a run that trains a head), else a run's name."""
+    head = lambda r: bool((r.get("env") or {}).get("CB_QFHRR_HEAD")) and not r.get("read_only")  # noqa: E731
+    if run.get("seen_from"):
+        return run["seen_from"]
+    if head(run):
+        return None
+    return next((r["name"] for r in spec["runs"] if head(r) and not r.get("shape")
+                 and r.get("seed", 0) == run.get("seed", 0)), None)
+
+
+def reads(ctx, spec: dict, name: str, ckpt: str, env: dict, seen_from: str | None = None) -> dict:
     """The run's three reads into its folder, each kept once made; their seconds; the outputs to the remote."""
     folder, corpus = ctx.run_dir(name), ctx.path("corpus")
     tail = json.load(open(os.path.join(corpus, "_holdout.json"), encoding="utf-8"))["entities"]
     rd = spec.get("read_args") or {}
     jobs = {f"read_{s}.json": ["validation/read_0146.py", "--targets", ctx.path("qfhrr_targets"),
                                 "--shard", os.path.join(corpus, "entities.u32"), "--tail", str(tail), "--split", s,
-                                "--max", str(rd.get("max", 20000)), "--seq", str(rd.get("seq", 2048))]
+                                "--max", str(rd.get("max", 20000)), "--max-shared", str(rd.get("max_shared", 1000)),
+                                "--max-unseen", str(rd.get("max_unseen", 1000)), "--seq", str(rd.get("seq", 2048)),
+                                *(["--seen-from", seen_from] if seen_from else [])]
             for s in ("dev", "held")}
     jobs["bpc.json"] = ["validation/read_0146_bpc.py", "--corpus", corpus, "--seq", str(rd.get("seq", 2048))] + (
         ["--tokenizer", ctx.path("tokenizer")] if ctx.manifest["named"].get("tokenizer") else [])
@@ -118,9 +137,10 @@ def qfhrr(ctx) -> bool:
     write_state(ctx.remote, ctx.work, ctx.state)
     end, per = q["start"] + float(spec["hours"]) * 3600, float(spec["minutes_each"]) * 60
     done, dropped, secs = q.setdefault("done", []), q.setdefault("dropped", []), q.setdefault("read_s", {})
+    trained = q.setdefault("trained", [])
     for i, run in enumerate(spec["runs"]):
         name = run["name"]
-        if name in done or name in dropped:
+        if name in trained or name in done or name in dropped:
             continue
         if name.startswith("q_u_"):
             if "lambda_u" not in q:
@@ -134,30 +154,73 @@ def qfhrr(ctx) -> bool:
             if name in dropped:
                 write_state(ctx.remote, ctx.work, ctx.state)
                 continue
-        shape = run.get("shape") or spec["shape"]
-        micro = (ctx.state.get("pair") or {}).get("settings", {}).get("CB_MICRO") if run.get("shape") else None
-        extra = {**spec["fixed"], "CB_STEPS": q["settings"]["CB_STEPS"], "CB_MICRO": micro or q["settings"]["CB_MICRO"],
-                 "CB_SEED": str(run.get("seed", 0)), **run.get("env", {}),
-                 "CB_WALL_H": f"{max(ctx.clock.left_h(), 0.01):.4f}"}
-        env = KT.env_for(ctx, name, shape, {k: resolve(ctx, v, q) for k, v in extra.items()})
-        ckpt = resolve(ctx, run["read_only"], q) if run.get("read_only") else final(ctx, name)
         ctx.state["arm"] = name
         write_state(ctx.remote, ctx.work, ctx.state)
-        if not run.get("read_only") and not KT.train_one(ctx, name, env):
+        if not run.get("read_only") and not KT.train_one(ctx, name, run_env(ctx, spec, run, q)):
             return False
+        trained.append(name)
+        if not read_waiting(ctx, spec, q, last=False):
+            return False
+        ctx.clock.tick()
+        write_state(ctx.remote, ctx.work, ctx.state)
+    ok = read_waiting(ctx, spec, q, last=True)
+    write_state(ctx.remote, ctx.work, ctx.state)
+    return ok
+
+
+def run_env(ctx, spec: dict, run: dict, q: dict) -> dict:
+    import kit_0144_train as KT
+    shape = run.get("shape") or spec["shape"]
+    micro = (ctx.state.get("pair") or {}).get("settings", {}).get("CB_MICRO") if run.get("shape") else None
+    extra = {**spec["fixed"], "CB_STEPS": q["settings"]["CB_STEPS"], "CB_MICRO": micro or q["settings"]["CB_MICRO"],
+             "CB_SEED": str(run.get("seed", 0)), **run.get("env", {}),
+             "CB_WALL_H": f"{max(ctx.clock.left_h(), 0.01):.4f}"}
+    return KT.env_for(ctx, run["name"], shape, {k: resolve(ctx, v, q) for k, v in extra.items()})
+
+
+def read_waiting(ctx, spec: dict, q: dict, last: bool) -> bool:
+    """Read each trained run whose source has trained; at the block's end (``last``), the rest by the build's seen."""
+    done, secs = q["done"], q["read_s"]
+    for run in spec["runs"]:
+        name, src = run["name"], source(spec, run)
+        if name not in q["trained"] or name in done or (src and src not in q["trained"] and not last):
+            continue
+        ckpt = resolve(ctx, run["read_only"], q) if run.get("read_only") else final(ctx, name)
         if not os.path.exists(ckpt):
             P.say(ctx, f"qfhrr: {name} has no checkpoint to read ({os.path.basename(ckpt)})")
             return False
-        secs[name] = reads(ctx, spec, name, ckpt, env)
+        if src and src not in q["trained"]:
+            q.setdefault("seen_fallback", []).append(name)
+            P.say(ctx, f"qfhrr: {name}'s seen source {src} never trained; it is read by the build's seen")
+            src = None
+        secs[name] = reads(ctx, spec, name, ckpt, run_env(ctx, spec, run, q), final(ctx, src) if src else None)
         done.append(name)
-        ctx.clock.tick()
-        write_state(ctx.remote, ctx.work, ctx.state)
+        check_seen(ctx, spec, q, run)
     return True
 
 
+def check_seen(ctx, spec: dict, q: dict, run: dict) -> None:
+    """The run's seen hash, and a note when it differs from another run's of its seed and shape."""
+    try:
+        got = json.load(open(os.path.join(ctx.run_dir(run["name"]), "read_dev.json"), encoding="utf-8"))["seen"]
+    except (OSError, ValueError, KeyError, TypeError):
+        return
+    hashes = q.setdefault("seen_sha", {})
+    hashes[run["name"]] = got.get("sha")
+    if source(spec, run) is not None:                # another run's count: equal to it by construction
+        return
+    group = lambda r: (r.get("seed", 0), json.dumps(r.get("shape") or {}, sort_keys=True))  # noqa: E731
+    by = {r["name"]: r for r in spec["runs"]}
+    for other, sha in hashes.items():
+        if (other != run["name"] and source(spec, by[other]) is None and group(by[other]) == group(run)
+                and sha != hashes[run["name"]]):
+            q.setdefault("seen_differs", []).append([other, run["name"]])
+            P.say(ctx, f"qfhrr: {run['name']}'s seen ({hashes[run['name']]}) differs from {other}'s ({sha})")
+
+
 def smoke_block() -> dict:
-    """The block at the smoke's tiny shape: one seed's control, arm C, arm F on it, a read-only read of the pair's
-    tied arm, and arm U (its λ from missing reads: the tie's)."""
+    """The block at the smoke's tiny shape: one seed's control (read by arm C's count), arm C, arm F on it, a read-only
+    read of the pair's tied arm (by arm F's count), and arm U (its λ from missing reads: the tie's)."""
     c = {"CB_QFHRR_HEAD": "C", "CB_QFHRR_LAMBDA": "0.3"}
     return {"hours": 1.0, "minutes_each": 0.1, "steps_fixed": 6, "shape": {},
             "fixed": {"CB_S": "16", "CB_TOKENS_PER_STEP": "64", "CB_COMPILE": "0",
@@ -166,7 +229,8 @@ def smoke_block() -> dict:
             "runs": [{"name": "q_ctl_s0", "seed": 0, "env": {}}, {"name": "q_c03_s0", "seed": 0, "env": c},
                      {"name": "q_fc_s0", "seed": 0, "env": {**c, "CB_QFHRR_FREEZE": "1",
                                                             "CB_INIT_FROM": "<q_ctl_s0's final checkpoint>"}},
-                     {"name": "q_read_tied", "read_only": "<the pair's tied arm's final checkpoint>"},
+                     {"name": "q_read_tied", "read_only": "<the pair's tied arm's final checkpoint>",
+                      "seen_from": "q_fc_s0"},
                      {"name": "q_u_s0", "seed": 0, "env": {"CB_QFHRR_HEAD": "P", "CB_QFHRR_LAMBDA": "<lambda_u>",
                                                            "CB_QFHRR_UNIF": "0.05"}}]}
 
