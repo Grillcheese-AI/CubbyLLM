@@ -1,0 +1,146 @@
+{
+ "a: 0150's A, stage against place": {
+  "same_counts": true,
+  "counts": {
+   "place": {
+    "control": {
+     "answer:changed_fact": 3,
+     "answer:refused": 7,
+     "answer:right": 30,
+     "certified_wrong": 0,
+     "item:no_seed": 6,
+     "item:right": 34,
+     "n": 40
+    },
+    "epithet": {
+     "answer:refused": 11,
+     "answer:right": 29,
+     "certified_wrong": 0,
+     "item:no_seed": 7,
+     "item:right": 33,
+     "n": 40
+    },
+    "ordinal": {
+     "answer:refused": 9,
+     "answer:right": 31,
+     "certified_wrong": 0,
+     "item:no_seed": 9,
+     "item:right": 31,
+     "n": 40
+    },
+    "particle": {
+     "answer:refused": 5,
+     "answer:right": 35,
+     "certified_wrong": 0,
+     "item:no_seed": 4,
+     "item:right": 36,
+     "n": 40
+    },
+    "short_surname": {
+     "answer:refused": 4,
+     "answer:right": 36,
+     "certified_wrong": 0,
+     "item:no_seed": 4,
+     "item:right": 36,
+     "n": 40
+    },
+    "title": {
+     "answer:changed_fact": 1,
+     "answer:refused": 7,
+     "answer:right": 32,
+     "certified_wrong": 0,
+     "item:no_seed": 7,
+     "item:right": 33,
+     "n": 40
+    }
+   },
+   "stage": {
+    "control": {
+     "answer:changed_fact": 3,
+     "answer:refused": 7,
+     "answer:right": 30,
+     "certified_wrong": 0,
+     "item:no_seed": 6,
+     "item:right": 34,
+     "n": 40
+    },
+    "epithet": {
+     "answer:refused": 11,
+     "answer:right": 29,
+     "certified_wrong": 0,
+     "item:no_seed": 7,
+     "item:right": 33,
+     "n": 40
+    },
+    "ordinal": {
+     "answer:refused": 9,
+     "answer:right": 31,
+     "certified_wrong": 0,
+     "item:no_seed": 9,
+     "item:right": 31,
+     "n": 40
+    },
+    "particle": {
+     "answer:refused": 5,
+     "answer:right": 35,
+     "certified_wrong": 0,
+     "item:no_seed": 4,
+     "item:right": 36,
+     "n": 40
+    },
+    "short_surname": {
+     "answer:refused": 4,
+     "answer:right": 36,
+     "certified_wrong": 0,
+     "item:no_seed": 4,
+     "item:right": 36,
+     "n": 40
+    },
+    "title": {
+     "answer:changed_fact": 1,
+     "answer:refused": 7,
+     "answer:right": 32,
+     "certified_wrong": 0,
+     "item:no_seed": 7,
+     "item:right": 33,
+     "n": 40
+    }
+   }
+  },
+  "moved": []
+ },
+ "b: 0157, both placement flags, against 0158's stage read": {
+  "against": "reg0158_r0157_new_2026-12-25.jsonl",
+  "rows": 360,
+  "changed": [],
+  "reason_only": [],
+  "holds": true
+ },
+ "c: 0157, the stage against both placement flags": {
+  "versus": {
+   "read": "reg0155_r0157_new_2026-12-25.jsonl",
+   "right_there_not_here": [],
+   "wrong_here_not_there": []
+  },
+  "holds": true,
+  "changes_by_cause": {},
+  "changes": []
+ },
+ "b: 0158, both placement flags, against 0158's stage read": {
+  "against": "acc0158_new_2026-12-25.jsonl",
+  "rows": 430,
+  "changed": [],
+  "reason_only": [],
+  "holds": true
+ },
+ "c: 0158, the stage against both placement flags": {
+  "versus": {
+   "read": "reg0155_r0158_new_2026-12-25.jsonl",
+   "right_there_not_here": [],
+   "wrong_here_not_there": []
+  },
+  "holds": true,
+  "changes_by_cause": {},
+  "changes": []
+ }
+}

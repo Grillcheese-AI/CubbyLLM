@@ -592,6 +592,24 @@ The set is pinned by hash and read once, from a clean worktree at the frozen com
     `acc0158_new`: no row changes.
   - The same two sets with the stage (`bench_tier_0155 --dev --arm stage`), against those reads: no new wrong answer,
     no right answer refused; every row that changes, with its reason.
+- **The regression at the freeze, read (Cowork's ruling 8):** from a clean worktree at `4659a81b`, 06:42 to 08:07,
+  one read at a time ([`regression_0155_2026-12-25.json`](../../validation/logs/regression_0155_2026-12-25.json),
+  `validation/regression_0155.py`). Every line holds.
+  - **0150's A classes, stage against `place`:** the same counts in every class, and 0 of 240 rows moved. No
+    certified wrong in either read; changed facts 3 in control and 1 in title, in both.
+  - **0157's 360 with both placement flags:** 0 rows changed against `reg0158_r0157_new`, 0158's stage on this set.
+    - Against `acc0157_new`, the read first named, 3 rows moved, all refused -> right: `r_title_d07` (Winchester),
+      `r_frame_last_13` (Los Angeles), `r_frame_last_16` (Brussels).
+    - They are 0158's: its reads of this set at `569cc425`, `173754b0` and `71ba3358` give the same three answers,
+      and 0158's Verdict lists them. `acc0157_new` predates 0158; Cowork corrected the comparison (07:24).
+  - **0158's 430 with both placement flags:** 0 rows changed against `acc0158_new`.
+  - **The same two sets with the stage, against those reads:** no new wrong answer, no right answer refused, and no
+    row changed at all (its answer, reason or tier) on either set. None of their questions asks a fact the tier,
+    2c or 2d reads differently.
+  - Logs: `reg0155_{l0150_place,l0150_stage,r0157_new,r0158_new,r0157_stage,r0158_stage}_2026-12-25` (`.jsonl`,
+    `.meta.json`: `4659a81b`, each with its arm's flags, the earlier reads' logs its only untracked files). The
+    histories are kept beside them, not committed: sha256 `61f04136…5a60`, `11aab9c4…8cfc`, `87295276…6f75`,
+    `c17b051d…8734`, `72d37134…2e83`, `2299a098…0638`.
 - **Why 0150's B is scored with 0152's scorer:** 0150's `tier_of` maps a tier it doesn't know to "plain", so the
   stage's `ended` reads as said in the present. On the development read that is 36 ended values given in the past
   (19 by statements, 17 by the state's end) counted as wrongs. 0152's scorer reads `ended` as the past.

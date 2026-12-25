@@ -2,9 +2,10 @@
 `reg0155_*` made from a clean worktree at the frozen commit:
 - **a. 0150's A classes:** the stage against the bench's `place` arm (both placement flags, the tier's off): the
   same counts by class (0150's scorer: the answer's outcome, the item, a wrong certified).
-- **b. 0157's 360 and 0158's 430 with both placement flags** (their benches' `new` arm) against `acc0157_new` and
-  `acc0158_new`: no row changes (its answer, or answered against refused). A refusal whose reason alone changed is
-  listed apart.
+- **b. 0157's 360 and 0158's 430 with both placement flags** (their benches' `new` arm) against 0158's stage on each
+  set, `reg0158_r0157_new` and `acc0158_new` (both at `71ba3358`; Cowork 07:24: `acc0157_new` predates 0158, whose
+  Verdict lists the three rows that moved since): no row changes (its answer, or answered against refused). A
+  refusal whose reason alone changed is listed apart.
 - **c. the same two sets with the stage** against b's reads: no new wrong answer and no question answered right
   that is refused now (`relation_0156_score.versus`, the sets' own verdicts); every row that changes, with its cause
   (`moves_0155.cause`).
@@ -30,7 +31,7 @@ sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "bui
 __wiring__ = "STANDALONE"
 
 LOGS = pathlib.Path(__file__).resolve().parent / "logs"
-BENCHES = "E:/datasets/benches"
+BENCHES = "$CUBBY_DATASETS/benches"
 T = "2026-12-25"
 SETS = {"0150": f"{BENCHES}/loop_wrongs_0150/set.jsonl", "0157": f"{BENCHES}/relation_0157/acceptance/set.jsonl",
         "0158": f"{BENCHES}/relation_0158/acceptance/set.jsonl"}
@@ -49,7 +50,8 @@ def rows(path: pathlib.Path) -> dict:
 
 
 def qset(set_id: str) -> dict:
-    return {q["id"]: q for q in map(json.loads, open(SETS[set_id], encoding="utf-8"))}
+    from cubbyllm.local_paths import expand
+    return {q["id"]: q for q in map(json.loads, open(expand(SETS[set_id]), encoding="utf-8"))}
 
 
 def part_a(d: pathlib.Path, names) -> dict | None:
@@ -82,7 +84,7 @@ def part_a(d: pathlib.Path, names) -> dict | None:
 
 
 def part_b(d: pathlib.Path, set_id: str) -> dict | None:
-    old = LOGS / {"0157": "acc0157_new_2026-12-24.jsonl", "0158": "acc0158_new_2026-12-25.jsonl"}[set_id]
+    old = LOGS / {"0157": "reg0158_r0157_new_2026-12-25.jsonl", "0158": "acc0158_new_2026-12-25.jsonl"}[set_id]
     new = d / f"reg0155_r{set_id}_new_{T}.jsonl"
     if not new.exists() or len(rows(new)) < len(qset(set_id)):
         return None
@@ -137,7 +139,7 @@ def main(argv=None) -> int:
         out["a: 0150's A, stage against place"] = part_a(d, names)
     for s in ("0157", "0158"):
         if a.part in (None, "b"):
-            out[f"b: {s}, both placement flags, against the acceptance read"] = part_b(d, s)
+            out[f"b: {s}, both placement flags, against 0158's stage read"] = part_b(d, s)
         if a.part in (None, "c"):
             out[f"c: {s}, the stage against both placement flags"] = part_c(d, s, names)
     pathlib.Path(a.out).write_text(json.dumps(out, indent=1, ensure_ascii=False) + "\n", encoding="utf-8")
