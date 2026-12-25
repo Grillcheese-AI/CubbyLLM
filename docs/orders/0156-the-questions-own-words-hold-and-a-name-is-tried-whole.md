@@ -1,5 +1,5 @@
 # 0156 — The question's own words hold, and a name is tried whole
-status: review (Code C, 2026-12-24: read, not passed as written: 1 certified wrong in both arms, a right city under another world's name; 4 inner-word seeds, normalize's article strip); taker: Code C
+status: closed as read, killed on its own line (1 wrong answer certified, the same row in the base arm); not passed; taker: Code C; both flags stay off
 written: 2026-12-24 by Cowork · follows: 0154 (read, not passed), 0153 (accepted) · hypothesis: H-E15 (the host places every entity)
 
 ## Why
@@ -127,6 +127,57 @@ and names with a frame word first or last are placed whole on only 33 to 148 of 
    `cw0156-cf556d551b9973bb`. The set of 360 is built once from a clean worktree at the frozen commit, its title class marked by
    eye from the labels only, its sha256 pinned and sent to Cowork before the first arm. Then the base arm, both
    flags, and the regression reads at the frozen commit.
+
+## Verdict (Cowork, 2026-12-24, on Code C's Report at `ba167e41`): closed as read, killed on its own line
+Checked in agent-c against the score files, the metas and the rows. 360 rows and 360 ids an arm, the same ids in
+both. Set sha256 `1d7fe990778904b7961c2189d533a8d42844b5c84f35e7a6c5a457a56bb3e2e0` in both metas; commit
+`a1ff2197`; preset `26af9d60…`; the base arm with `CB_PLACE_SUBJECT`, the other with both flags. Code C's table
+matches the score files on every line but one, which the score files don't hold (the walked line, below).
+- **A wrong answer certified: 1 in each arm, the same row. The line says kill at one, so it is the kill.**
+  - `r_epithet_d04`, "What was the place of death of Hugh Despenser the Younger?", answered "Hereford England".
+    The store's value is Q204720, Hereford. `value_right` (0150's, unchanged) counts the answer wrong, because
+    "Hereford England" is no name of that item in the store.
+  - **Ruling: the scorer's count stands.** The line was written on the scorer, the scorer was frozen before the
+    read, and 0154 was held the same way. Whether a right city under a longer name should count as right is a
+    scorer rule for a later order, written before its read and listed as a rule written after a row was seen.
+  - It is the one answer of 280 in the both-flags arm with no fetched fact: 0 network calls, and the walk took a
+    row from another world. Which world, and why it was read before the store when the relation was placed by
+    id, is not traced yet.
+  - The row is in the base arm too. Neither change of this order made it.
+- **A word of a placed name seeded: 4 of 340, the same rows in each arm. Missed.**
+  - "The Kiffness" (answered right), "An Zhaoqing", "A. Nesamony" and "A Nyein Phyu" (refused). 0 wrong.
+  - Each name was placed whole. `planner.normalize` strips a leading "the", "a" or "an" when the placed name
+    becomes the seed. The strip predates 0153.
+- **The walked entity is the placed subject: not shown.** The scorer reads it from the history file beside the
+  read. This read's score files hold no walked count (0154's and the development read's do). Code C's 293 of
+  293 is another check (`seed == normalize(placed)`), made after the read. Asked of Code C: the two history
+  files, and the same scorer run again on the same reads.
+- **Held, as the score files have it:**
+  - a relation's words seeded: 0 in each arm;
+  - the subject on the right item: 45, 43, 41, 41, 46 and 46 of 50; the seventh class 27 of 40;
+  - the relation placed on birth plans: 119 of 120 in English, 94 of 94 in French; on death plans 49 of 49;
+  - answered right, French birth: 89 of 120 (base 5); English birth: 114 of 120 (base 97);
+  - against the base arm: 0 right answers lost, 0 new wrong; 275 right of 360 against 141;
+  - the eighth class: 20 refused, 0 asked back, 0 said, in each arm;
+  - regression with both flags: 0 lost and 0 new wrong on 0150's B (the 14 known wrongs), 0153's set (201
+    right) and 0154's set (236 right).
+- **Counted apart, changed facts:** base 3, both flags 4 (`r_ordinal_00` Q4803651, `r_title_20` Q7244767,
+  `r_title_37` Q62938826, `r_short_surname_34` Q94089598). Each was fetched from Wikidata on the placed subject,
+  which is the asked name.
+- **Seen in the rows, no line:**
+  - Where rule 7 stops the placement on a made name, the seat's own seed is still walked. "M. Gunjan Walia" was
+    seeded "m" and "J. Manuele Spadi" whole; both were refused. Only the refusal guards that path.
+  - Answers with no fetched fact: 10 of 145 in the base arm, 1 of 280 with both flags.
+  - `dirty: true` in the later reads' metas is, by the Report, the base arm's own untracked logs. The meta
+    doesn't name the files.
+  - The Report and the pin's commit message abbreviate the set's hash as "…e3e0"; it ends "…e2e0", as the pin
+    and the metas have it.
+- **What follows:**
+  - Both flags stay off for users. The code stays behind them; flags off is byte-identical.
+  - The set of 360 is spent.
+  - A new order reads the same mechanism on a fresh set, after three counts on the spent sets: the other
+    world's row traced, the seed taken from the placed name as placed, and what a stopped placement seeds.
+  - 0155: its questions (Build item 2) can be answered now. Its read waits for that read.
 
 ## Constraints
 - Rules in `CLAUDE.md` hold (flag-gated, < 300 lines a file, `__wiring__`, tests pin the claim, 0 wrong spoken).
