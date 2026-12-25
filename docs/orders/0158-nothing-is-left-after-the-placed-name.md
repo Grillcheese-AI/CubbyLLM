@@ -110,6 +110,87 @@ part of the name was seeded as the subject on 2 of 340 questions. Both were refu
 
 ## Report
 <!-- Claude Code fills this in, then sets status: review -->
+- **Item 1, the counts (Code C, 2026-12-25; offline, nothing built)**
+  ([`counts_0158_2026-12-25.json`](../../validation/logs/counts_0158_2026-12-25.json), `validation/counts_0158.py`;
+  [`counts_0158e_2026-12-25.json`](../../validation/logs/counts_0158e_2026-12-25.json), `validation/counts_0158e.py`).
+  - **The placement:** as frozen in 0157, on the six sets (1,860 questions). It matches the reads' own record on
+    every row the reads kept.
+  - **Every template ends the question with the written name,** so the tokens after the span are the name's own
+    words.
+
+  | set | questions | placed | stopped by rule 7 | a token after the span | a token before it, not stopped |
+  |---|---|---|---|---|---|
+  | 0150's | 390 | 390 | 0 | 0 | 0 |
+  | 0152's | 210 | 210 | 0 | 0 | 0 |
+  | 0153's | 240 | 240 | 0 | 0 | 0 |
+  | 0154's | 300 | 300 | 0 | 0 | 0 |
+  | 0156's | 360 | 350 | 10 | 0 | 0 |
+  | 0157's | 360 | 350 | 10 | 1, and 1 unseen | 0 |
+
+  - **a. The tokens after the span: one row, and one a rule can't see.**
+    - `r_title_d07`, "…de Sir Hereward Wake, 13th Bt. ?": the span is "Sir Hereward Wake", followed by "13th" (a
+      number or ordinal) and "Bt" (a second placed span). Refused, `plan_does_not_cover_question`, seed "bt".
+    - `r_frame_last_16`, "…of Jan Lauwryn Krafft (I)?": the bracketed "I" is a word the relation mask reads as
+      the relation at the question's end (as `_bar` notes for "charles i"). A rule that reads only up to the next
+      relation word doesn't see it.
+      - So rule 2 must read a bracketed part even where the mask reads its word, or the mask must leave out a run
+        that ends the question, as `_bar` does for rule 6.
+      - Refused today, `retrieval_exhausted`.
+    - No punctuation is left alone after a span, and on no row does a lowercase frame word end the reach with the
+      name going on past it.
+  - **b. Right placements the rule stops:**
+    - none among the tokens it reads;
+    - one if the bracket is read: Krafft (the span is one of the item's names). It is refused today, so no
+      answered row is stopped.
+  - **c. The store's people with a page** (1,971,781 English labels, 1,656,219 French), and 200 of each kind and
+    language asked whole:
+
+    | the label ends in | English | French | placed whole today | what else | the store holds the whole label |
+    |---|---|---|---|---|---|
+    | a number or ordinal | 5,481 (5,340 roman) | 3,799 (3,681 roman) | 200 / 200 | — | 200 / 200 |
+    | an abbreviation with a period | 7,622 | 3,415 | 0 / 0 | the end left (", Jr.") 97 / 81, all but the last period 57 / 70, stopped by rule 7 43 / 48, several spans 2 / 0, nothing 1 / 1 | 200 / 200 |
+    | a bracketed part | 791 | 806 | 0 / 0 | several spans 109 / 58, the end left 89 / 139, stopped by rule 7 2 / 3 | 200 / 200 |
+
+    - **Numbers and ordinals** are placed whole already ("Leo Linbeck III", "John I").
+    - **The abbreviation** fails on its period: "John Wolfe Jr." is placed as "John Wolfe Jr", and "William P.
+      Greene, Jr." as "William P. Greene". The lengthen step reads ", " between words but asks the store for
+      "…Jr" without its period, which the store doesn't hold. Where an initial stands before the part placed,
+      rule 7 stops it instead ("Donald C. Clark Sr.").
+    - **The bracketed part** is never read. "Tommy Sale (rugby league)" leaves the bracket. "Hilarion (Alfeyev)"
+      is placed as two spans, "Hilarion" and "Alfeyev".
+    - **Proposed for rule 3** (no list): in the lengthen step (`_whole`), a candidate's end may also take a period
+      written right after its last word, and a bracketed part after a space (up to its closing bracket, with
+      nothing nested). Each candidate is still asked of the store, longest first.
+      - The store holds all 1,200 sampled labels whole, with their end part.
+      - A span held inside a longer one is dropped as now, so the second span of "Hilarion (Alfeyev)" goes.
+      - Where the store doesn't hold the longer span, rule 2 stops the placement.
+      - A period alone left after a span is not a token here. Yours to rule; no spent row has one.
+  - **d. The front:** on no row of the six sets does a word of the written name stand before the placed span
+    without rule 7 stopping it (10 stopped on 0156's set and 10 on 0157's, as read). The front needs nothing
+    beyond rule 7.
+  - **e. A reader of the question's form taking a word inside the placed span:** 5 questions. A reader counts when
+    its reading changes once the span is replaced by a neutral name.
+    - **`question_forms.tense_of`, 4 questions:**
+      - `r_frame_last_13`, "Mattie Do" (French): reads "do" as the present tense; refused `time_mismatch`.
+      - `r_frame_last_07`, "Ronald Does" (French): reads the present. With `CB_STATEMENT_TIME=1` this overrides
+        the French "était" (past). Refused `no_plan`, before the time check.
+      - `r_epithet_35`, "Robert Were Fox the Elder" (French): reads the past; answered right.
+      - `r_frame_last_14`, "What was the date of birth of Will Or?": "will" is read before "was", so the reading
+        is the future. The time check takes the form's past, and the row is right. But `ask_memory`'s snapshot
+        check reads `tense_of` alone, so a time-sensitive relation asked of a "Will" would be refused as asked in
+        the future.
+    - **the everyday restate, 1 question:** 0152's `b_current_080`, "The Gambia": its seed is "Gambia", because
+      the restate drops the name's article. Refused, `retrieval_exhausted`. The restate runs before any
+      placement, so this one is 0155's item 2c, not 3b.
+    - **Apart:** a tense word inside the span that did not decide, 1 ("Do Muoi": the English "was" came first).
+    - **More than the one row, so 3b is built.** At the entry of `tense_of` and `strip_as_of`, under
+      `CB_PLACE_SUBJECT`, the question is read with this turn's placed spans masked (`place_subject.LAST`, when
+      its question is this one). Before the placement has run, they read as now.
+  - **Rows the build will change, listed before the freeze:**
+    - `r_title_d07` and `r_frame_last_16`: placed whole by rule 3, or stopped by rule 2;
+    - `r_frame_last_13`, `r_frame_last_07` and `r_epithet_35`: no tense read from the name (3b);
+    - `r_frame_last_14`: the auxiliary's tense goes from the future to the past (3b). Its answer is not expected
+      to change.
 - **Commits:**
 - **Files:**
 - **Tests:**
