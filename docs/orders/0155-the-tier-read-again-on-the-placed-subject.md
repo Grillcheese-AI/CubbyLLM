@@ -225,6 +225,28 @@ The counts (`counts_0155g`, `counts_0155h`) are taken as Code C's note of 05:10 
        only where its tail ends with that same name.
    - **The 21 right answers are on names several items share, walked by name.** That gain is the subject flag's,
      from 0153 on. Whether a shared name may be answered that way is the shared-name question, and it is Nick's.
+8. **The regression at the freeze (06:20, on Code C's note of 06:12).** "With the flags on as with them off" was
+   written when the tier's flag was the only one. The placement has since passed on its own (0153, 0158), so:
+   - **0150's A classes:** the stage against the placement alone (both placement flags, the tier's flag off, the
+     bench's `place` arm): the same counts. That reads what this order adds: the tier, 2c, 2d and 2e.
+   - **0157's 360 and 0158's 430 with both placement flags,** against `acc0157_new` and `acc0158_new`: no row
+     changes. That reads 2e and the build on the stage 0158 passed.
+   - **The same two sets with the stage,** against their both-placement-flags reads above: no new wrong answer,
+     and no question answered right that is refused now. Rows that change are listed, each with its reason. That
+     reads the tier on questions it was not built for, before the three flags are ever on together.
+   - Each from a clean worktree at the frozen commit.
+9. **The development reads, as Code C reports them** (`moves_0155_2026-12-25.json`; Cowork read its counts and
+   compared 0152's two stage reads row by row):
+   - **0152's set, read again at `badb41ad`:** 1 of 210 rows moved against the first stage read, the Afghanistan
+     row, from a wrong answer certified to refused (`retrieval_exhausted`).
+   - **0150's B (150) against 0158's regression read:** 68 rows moved, none to a wrong value. The 14 ended values
+     said in the present are all given in the past now (12 by 2c, 2 by the tier); 22 said "at one point" are
+     said plainly; 9 refusals are answered where the rank and the dates break the tie.
+   - **0153's set:** 0 of 240 moved.
+   - **0152's set against 0152's own read:** 59 moved; the subject flag moved 33 of them.
+   - **Siam and Gambie are still said in the present.** They are shared names, and no line of the fresh set can
+     read them.
+   - These are development reads on spent sets. They decide nothing; the fresh set does.
 
 ## Acceptance (pre-registered; 0152's lines, unchanged, read on the line classes)
 The set is pinned by hash and read once, from a clean worktree at the frozen commit.

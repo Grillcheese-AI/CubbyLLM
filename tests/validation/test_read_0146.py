@@ -99,3 +99,18 @@ def test_every_read_draws_the_same_mentions_of_a_split():
     a, b = R.mentions(split, "dev", 1000), R.mentions(split.copy(), "dev", 1000)
     assert np.array_equal(a, b) and len(a) == 1000 and (split[a] == 1).all()
     assert np.array_equal(R.mentions(split, "held", 10**6), np.flatnonzero(split == 2))
+
+
+def test_the_pool_index_gives_the_cleanups_answer_ties_included():
+    rng = np.random.default_rng(5)
+    pool = torch.from_numpy(rng.integers(0, 128, (3000, 80), dtype=np.uint8))
+    pool[2999] = pool[1234]                                         # a twin: a query on it ties
+    pool[:500, 7] = 3                                               # a crowded bin in one block
+    idx = R.PoolIndex(pool, torch.device("cpu"))
+    queries = [pool[i].numpy().copy() for i in (0, 1234, 2500)]
+    for q, keep in zip(queries, (80, 80, 25)):
+        q[keep:] = rng.integers(0, 128, 80 - keep)
+    queries += [rng.integers(0, 128, 80).astype(np.uint8), np.full(80, 127, np.uint8)]
+    for q in queries:
+        assert idx.best(q) == R.cleanup(q, pool, torch.device("cpu"), chunk=700)
+    assert idx.best(queries[1])[0] == -1 and idx.best(queries[0]) == (0, 80)

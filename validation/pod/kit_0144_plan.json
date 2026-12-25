@@ -38,7 +38,7 @@
  },
  "qfhrr_0146": {
   "_about": "Order 0146's runs in the session's 2 hours, after the pair. Approved by Cowork 2026-12-25 02:44 with four changes (the order's 'Amended 2026-12-25'). The kit's phase that runs them is built next; nothing here runs yet.",
-  "hours": 2.33,
+  "hours": 2.5,
   "shape": {"CB_D": "512", "CB_L": "8", "CB_HEADS": "8", "CB_KV_HEADS": "2", "CB_TIE_EMBED": "1"},
   "_shape": "0143's v2_tied arm (d 512, L 8, 8 heads over 2, tied, FFN x3); the rest is the plan's base (anchors every 3 at 2,048, conv 4, silu gate, fused CE).",
   "fixed": {"CB_S": "2048", "CB_TOKENS_PER_STEP": "131072", "CB_LR": "6e-4", "CB_WARMUP": "200", "CB_DECAY_FRAC": "0.2", "CB_COMPILE": "0", "CB_EVAL_START": "1", "CB_QFHRR_TARGETS": "<the box's copy of item 3's folder>"},
@@ -74,7 +74,7 @@
    "time": "<the home timing of one read, stated before the launch>",
    "home": "every final checkpoint comes home; a read not made on the box is made at home with the same script and says so"
   },
-  "_hours": "Up to 2 h 20 min with the two added runs and the reads. Past it, q_u_s1 is dropped first, then q_u_s0, and the report says so.",
+  "_hours": "Up to 2 h 30 min with the two added runs and the reads (Cowork, 06:23: the reads keep 20,000 mentions a split, about 27 min for the block by Code A's estimate). Past it, q_u_s1 is dropped first, then q_u_s0, and the report says so.",
   "lambda_u": "the better of 0.1 and 0.3 by the mean of the two seeds' block agreement on dev (q_p01_s*, q_p03_s*); a tie takes 0.3. Nothing is chosen on the held-out split.",
   "inputs": "item 3's folder goes up with the corpus (inputs/, deleted after the session like the rest)"
  }

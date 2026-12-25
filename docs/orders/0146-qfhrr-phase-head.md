@@ -145,6 +145,16 @@ target, as this order asks (inbox, 02:36). Nothing has run. Ruled by Cowork the 
      may take up to 2 h 20 min. Past that, arm U's seed 1 is dropped first, then its seed 0, and the report says so.
      - Every final checkpoint comes home. A read not made on the box is made at home with the same script on the
        same checkpoint, and says so.
+     - **Timed (Code A, `f77fd7a4`, inbox 06:22), and ruled the same morning: the block may take up to 2 h 30
+       min, and the read keeps 20,000 mentions a split.**
+       - Measured at home on one CPU thread, at a pool of 27M random codes: the cleanup by brute force takes 7.2 s
+         a mention; an index of the pool by block and bin takes 0.36 s, and gives the same pick, ties included.
+       - Code A's estimate for the box, not measured: about 1.8 min of reads a run, so 112 min of runs, 8 for the
+         two frozen heads on the pair's trunk and 27 for 15 reads, about 147 min.
+       - Halving the mentions would save about 15 min. It is not taken: the concept line needs 200 mentions where
+         the token head writes the label right, and at this scale that rate is the unknown. Half the mentions is
+         half the chance the line is read at all.
+       - Ten more minutes cost less than a dollar. Past 2 h 30 min the drop rule above holds.
   4. **Every run reads the same mentions** of the dev split and of the held-out split.
 - **How the lines are read** (written before any run; the gates and the kills stay as registered):
   - **By seed.** An arm meets a line when both seeds meet its gate. It is killed on a line when both seeds are
