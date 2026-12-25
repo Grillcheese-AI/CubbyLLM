@@ -1,5 +1,5 @@
 # 0155 — The tier, read again on the placed subject: a current fact said plainly, an ended one never in the present
-status: open; taker: Code C; frozen at `4659a81b`, the regression holds and the salt is given (2026-12-25, 08:15); the fresh set's read is next
+status: review (Code C, 2026-12-25); taker: Code C; the fresh set read once at `da55ef70`: every line holds except the current class's wrong value, 1 as scored (`b_current_028`), which waits on Cowork's ruling (Questions 1)
 written: 2026-12-24 by Cowork · follows: 0152 (closed as read, not passed), 0153 (accepted), 0154, 0147 · hypothesis: H-F2 (its M3, temporal worlds)
 
 ## Why
