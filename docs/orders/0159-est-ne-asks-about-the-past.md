@@ -324,9 +324,11 @@ answers and the tenses again from the rows.
     60 (Cowork checked each row).
   - **"Où est décédé(e) X ?" (10):** the placement never ran on the turn, and the subject was taken as "décédé X".
     A form took the question before the placement and kept the participle with the name.
-  - **"What is the birthplace of X?" (10):** placed on the person, a form matched, and the time check read the
-    present and refused, with the right place in hand. The English noun rule reads the relation's own name ("the
-    place of birth of"), and not its other names.
+  - **"What is the birthplace of X?" (10):** placed on the person; the seat named the relation, and the
+    relation's placement put "the birthplace" on P19. The time check then read the present from "is" and
+    refused, with the right place in hand. The English noun rule reads the relation's own name ("the place of
+    birth of"), and not its other names. (Corrected 12:21: this line first said "a form matched". No form reads
+    the wording; Code C's report had counted the plan's relation under that name.)
   - **So what this order gained is the wordings it wrote.** A French birth or death question is answered in the
     wordings the forms hold and in the noun form, as well as the English one is. Outside them it is refused, in
     French and in English. Breadth is the seat's, and the 450M seat doesn't have it (ruling 1). It is noted

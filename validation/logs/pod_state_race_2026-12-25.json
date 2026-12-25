@@ -1,0 +1,97 @@
+{
+ "what": "the pod runner's state writes (validation/pod/pod_remote.py write_state on a FolderRemote) against other processes reading the remote's pod_state.json, as test_pod_runner's poller does; validation/pod/exp_state_race.py",
+ "why": "Cowork 2026-12-25 11:34: test_pod_runner's resume test failed once in Code C's full suite at 6c8ccafb (whose poller already retries a PermissionError, 00b78b8f) and passed 3 of 3 alone; is the race the test's, or can the runner lose or half-write its state",
+ "where": "Nick's machine, Windows 11, NTFS, Python 3.12; CPU only, no card; Code A, 2026-12-25 11:3x-12:02; the first run beside Code C's full suite, the others with the machine quiet",
+ "runs": {
+  "tight_readers_no_retry": {
+   "line": "exp_state_race.py <dir> 3000 (two readers, no pause; the code before the fix)",
+   "writes": 3000,
+   "seconds": 17.6,
+   "writer_errors": {
+    "PermissionError": 2280
+   },
+   "seen": [
+    {
+     "ok": 60428,
+     "missing": 15540,
+     "ValueError": 0,
+     "PermissionError": 7010
+    },
+    {
+     "ok": 60397,
+     "missing": 14764,
+     "ValueError": 0,
+     "PermissionError": 7019
+    }
+   ]
+  },
+  "tight_readers_retry": {
+   "line": "exp_state_race.py <dir> 300 (two readers, no pause; with _replace)",
+   "writes": 300,
+   "seconds": 125.2,
+   "writer_errors": {
+    "PermissionError": 5
+   },
+   "last_step_on_the_remote": 299,
+   "seen": [
+    {
+     "ok": 627498,
+     "missing": 21426,
+     "ValueError": 0,
+     "PermissionError": 3780
+    },
+    {
+     "ok": 628522,
+     "missing": 20249,
+     "ValueError": 0,
+     "PermissionError": 3753
+    }
+   ]
+  },
+  "test_cadence_no_retry": {
+   "line": "exp_state_race.py <dir> 3000 --readers 1 --every 0.25 --no-retry",
+   "writes": 3000,
+   "seconds": 15.0,
+   "writer_errors": {
+    "PermissionError": 2
+   },
+   "last_step_on_the_remote": 2999,
+   "seen": [
+    {
+     "ok": 48,
+     "missing": 4,
+     "ValueError": 0,
+     "PermissionError": 12
+    }
+   ]
+  },
+  "test_cadence_retry": {
+   "line": "exp_state_race.py <dir> 3000 --readers 1 --every 0.25",
+   "writes": 3000,
+   "seconds": 14.7,
+   "writer_errors": {},
+   "last_step_on_the_remote": 2999,
+   "seen": [
+    {
+     "ok": 50,
+     "missing": 4,
+     "ValueError": 0,
+     "PermissionError": 9
+    }
+   ]
+  }
+ },
+ "reading": [
+  "No reader ever saw half a file: ValueError 0 in every run, over 1,376,943 reads that found the file. A write is whole: a .part (or .tmp) renamed over the name.",
+  "The race is the runner's own on Windows: os.replace over the remote's pod_state.json fails (PermissionError, winerror 5) while another process has it open. At the test's cadence (one read every 0.25 s) that is 2 writes in 3,000 before the fix, 0 after. A refused write inside run_pod.py's phase loop ends the runner, which is the likeliest cause of the one failure; one inside the uploader's watcher is retried on its next pass.",
+  "With two readers reading without a pause (the file open nearly all the time), the retry's ~4 s still loses 5 writes in 300: that load is not one any reader of the state puts on it.",
+  "On the rented box (Linux, an S3 remote) neither case arises: a rename doesn't wait on readers, and S3's object is put whole."
+ ],
+ "tests": "tests/validation/test_pod_remote.py (4: two threads writing at once each land whole; a held reader delays the write and it lands whole -- checked by hand, the same case raises PermissionError before the fix; a reader that never lets go fails it in words with the old file whole; what a kill mid-write leaves is never read); with test_pod_runner.py, the kit's and the guards': 50 passed in 6 min 39 s under the card lock, 12:03-12:10 (before the lock); 51 passed in 6 min 3 s, 12:12-12:18 (with it)",
+ "two_writers": {
+  "what": "the runner's main thread and its watcher thread both call write_state; they overlap only when the watcher's last upload outlasts w.join(timeout=600) (pod_train.py, kit_0144_train.py), and then share one pod_state.json.tmp, so one can rename the other's half-written file and upload it",
+  "before_the_lock": "two threads, 150 writes each (tests/validation/test_pod_remote.py::test_two_threads_writing_the_state_at_once_each_land_whole): failed, 30+ PermissionError on Windows (on Linux it would be a FileNotFoundError, and a half file can reach the remote)",
+  "after_the_lock": "4 passed, three runs (_STATE_LOCK serialises write_state within a process)",
+  "what_remains": "a dump racing the other thread's change to the same dict can raise RuntimeError; it fails that write in words before the rename, so the old state stays whole"
+ }
+}

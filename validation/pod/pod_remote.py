@@ -10,6 +10,12 @@ metrics, the state file. Three remotes with one face:
 checked by sha256 when the manifest knows it; both resume (a partial download is resumed by huggingface_hub, a
 retried upload is a retry). The state file ``pod_state.json`` is small JSON: ``read_state`` / ``write_state``.
 
+**A write is whole or not there:** each file goes to ``<name>.part`` (``.tmp`` for the local state) and is renamed
+over its name, so a kill leaves the old file or the new one, never half of one (S3's object is put whole). On Windows
+a rename over a file another process has open fails; ``_replace`` retries it for up to about 4 s. On Linux, the box's,
+the rename doesn't wait on readers. One process writes its state one writer at a time (``_STATE_LOCK``): the runner's
+main thread and its watcher overlap when the watcher's last upload outlasts the join's 600 s.
+
 Wired: WIRED (``run_pod.py``, ``pod_phases.py``).
 """
 from __future__ import annotations
@@ -43,6 +49,18 @@ def redact(text: str) -> str:
     return re.sub(r"hf_[A-Za-z0-9]{20,}", "<HF_TOKEN>", out)
 
 
+def _replace(src: str, dst: str, tries: int = 20) -> None:
+    """``os.replace``, retried while Windows refuses it (``dst`` open in another process: a reader of the state)."""
+    for k in range(tries):
+        try:
+            os.replace(src, dst)
+            return
+        except PermissionError:
+            if k == tries - 1:
+                raise
+            time.sleep(0.02 * (k + 1))
+
+
 class FolderRemote:
     """A folder standing in for the repo."""
     kind = "folder"
@@ -61,7 +79,7 @@ class FolderRemote:
         dst = os.path.join(self.root, rel)
         os.makedirs(os.path.dirname(dst) or ".", exist_ok=True)
         shutil.copyfile(local, dst + ".part")
-        os.replace(dst + ".part", dst)
+        _replace(dst + ".part", dst)
 
     def get(self, rel: str, local: str) -> str:
         src = os.path.join(self.root, rel)
@@ -69,7 +87,7 @@ class FolderRemote:
             raise FileNotFoundError(rel)
         os.makedirs(os.path.dirname(local) or ".", exist_ok=True)
         shutil.copyfile(src, local + ".part")
-        os.replace(local + ".part", local)
+        _replace(local + ".part", local)
         return local
 
     def listing(self) -> list[str]:
@@ -180,7 +198,7 @@ class S3Remote:
             if "404" in str(e) or "Not Found" in str(e) or "NoSuchKey" in str(e):
                 raise FileNotFoundError(rel) from None
             raise
-        os.replace(local + ".part", local)
+        _replace(local + ".part", local)
         return local
 
 
@@ -224,14 +242,18 @@ def read_state(remote, local_dir: str) -> dict:
     return {"phase": None, "done": [], "arm": None, "last_step_uploaded": {}, "preemptions": 0, "card": None}
 
 
+_STATE_LOCK = threading.Lock()
+
+
 def write_state(remote, local_dir: str, state: dict) -> None:
     local = os.path.join(local_dir, STATE)
     os.makedirs(local_dir, exist_ok=True)
-    state["updated"] = time.strftime("%F %T")
-    with open(local + ".tmp", "w", encoding="utf-8") as f:
-        json.dump(state, f, indent=1)
-    os.replace(local + ".tmp", local)
-    remote.put(local, STATE)
+    with _STATE_LOCK:                                # two writers would share the .tmp: one renames the other's half
+        state["updated"] = time.strftime("%F %T")
+        with open(local + ".tmp", "w", encoding="utf-8") as f:
+            json.dump(state, f, indent=1)
+        _replace(local + ".tmp", local)
+        remote.put(local, STATE)
 
 
 class Uploader:
