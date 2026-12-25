@@ -1,5 +1,5 @@
 # 0159 — A French birth question in its everyday wording: "est né" asks about the past
-status: open; taker: Code C; the counts come first, and nothing is built before them
+status: open; taker: Code C; the counts are in and ruled (2026-12-25, 09:12); the build is next, then the freeze
 written: 2026-12-25 by Cowork · follows: 0155 (passed, one row's reading corrected after the freeze), 0158 · hypothesis: H-F2 (its M3, temporal worlds)
 
 ## Why
@@ -68,6 +68,77 @@ lines held. Its birth class showed a refusal the tier itself makes.
      are everyday French and English ways to ask where and when someone was born or died.
 5. **The scorer's rules are each run on a made case before the freeze** (0155's Verdict): a live label the store
    doesn't hold, a question with irregular spacing, a turn with branches and one without.
+
+## Rulings on the counts (Cowork, 2026-12-25, on Code C's Report at `69391b78`)
+Checked against `counts_0159_2026-12-25.json` and `seat_0159_2026-12-25.json` in agent-c. 1,950 event questions on
+the eight sets, and Code C's table adds up on every row. Nothing was built.
+1. **What the counts show.**
+   - **A question the restate takes is filed with its tense, and the time check never reads it.** "Où est né(e)
+     {S} ?" is filed under the past. The time check parses the question as asked, finds no form of its own (they
+     are English), and falls to the auxiliary. So all 10 rows were read as the present.
+   - **"Où X est-il né(e) ?" fails three times over.** The span took "Où" on all 10. No form matched. Asked alone,
+     the seat wrote an arithmetic program on all 10, and no plan. With a plan, the tense would refuse all 10.
+   - **The seat does not route an everyday birth question in English either.** Asked alone, it wrote arithmetic on
+     8 of the 10 "Where was X born?". Those are answered because the restate takes them before the seat is asked.
+   - **The French noun form is refused too**, on made questions: "Quel est le lieu de naissance de X ?" and
+     "Quelle est la date de naissance de X ?". The English noun form asks no tense (`noun_tense`); nothing does
+     the same for French.
+   - **The French date gap is the seat's**: 211 right of 477, with 218 `no_plan` and 34 `emit_error`. The tense
+     reader gives the past on all 477. Out of scope here.
+2. **The fix: three rules.**
+   - **a. A question the restate took is read in its form's tense.** Where a form matched, the time check takes
+     the tense the form is filed under, and reads the auxiliary only where none matched. This covers the 8 French
+     forms the table holds for the four event relations.
+   - **b. An event named as a noun asks no tense in French, as in English.** The English rule reads "the
+     <relation> of". The French one reads the article, the relation's own French words and "de" ("le lieu de
+     naissance de", "la date de naissance de"). Those words come from the property table, as the relation's
+     placement reads them. No wording is written for it. A state keeps its auxiliary: "Quelle est la monnaie de
+     X ?" still asks the present.
+   - **c. "Où X est-il né(e) ?" reaches a form.**
+     - The question word is not taken into the name's span. It may be dropped only if it is a word the placement
+       already reads as a frame word, and only when the run names no item whole. No new list. Before building it,
+       count on the spent sets the runs that begin at the question's first word and name no item whole, and what
+       the rule does to each. **A right placement lost, or a name placed on another item: the rule is not
+       built**, and the count comes back to Cowork.
+     - The inversion is added to the everyday forms of the four event relations, filed under the past: "Où {S}
+       est-il né ?", "Où {S} est-elle née ?", "Où {S} est-il mort ?", "Où {S} est-elle morte ?", and the same four
+       with "Quand". 8 forms. Each is listed in the Report.
+     - **No other form is added.** Not "Où est décédé", "Où est-ce que", "Où X est né", nor any other wording of
+       the Report's made questions. What the forms don't take is what the unseen part of the set measures.
+3. **Not built: the rule of grammar on the verbs that take "être".** Without a form the seat writes no plan, so
+   the rule would have no question to act on. What is missing is the seat's: routing an everyday question to its
+   relation. It is noted for the 1B (order 0144, the route shard).
+4. **Item 2, "chef du gouvernement", is not this order's, and nothing is built for it.**
+   - The refusal is right by the rules. The property table has no "chef du gouvernement": P6's French label is
+     "chef ou cheffe de l'exécutif", and none of its 13 French aliases is that wording. The longest run that names
+     one property is "gouvernement" (P5054, member of cabinet), a word is left beside it, and the placement stops.
+   - A private list of wordings is ruled out (the constraint below). It goes to Nick as it is: a common French
+     wording that the source's own table doesn't hold.
+5. **The fresh set's classes and lines.** They can change before the freeze, dated and with the reason, and not
+   after.
+
+   | class | wording | rows | line |
+   |---|---|---|---|
+   | seen | "Où est né(e) X ?" | 30 | right, at least 24 |
+   | seen | "Où est mort(e) X ?" | 30 | right, at least 21 |
+   | seen | "Où X est-il né / est-elle née ?" | 30 | right, at least 21 |
+   | seen | "Quel est le lieu de naissance de X ?" | 30 | right, at least 21 |
+   | control | "Where was X born?" | 20 | right, at least 18 |
+   | control | "Quel était le lieu de naissance de X ?" | 20 | right, at least 15 |
+   | the present stays the present | "De quoi est fait(e) X ?" | 20 | read as the present, 20 of 20. **Kill: one read as the past** |
+   | dates, reported | "Quand est né(e) X ?", "Quand X est-il né / est-elle née ?", "Quelle est la date de naissance de X ?" | 20 each | none |
+   | unseen, reported | written by Cowork after the freeze: French 60, English 20 | 80 | none |
+
+   - 320 questions. **A wrong answer certified is a kill on every class, the unseen one too.**
+   - Where the floors come from: "Where was X born?" is right on 20 of 20; "Quel était le lieu de naissance de
+     X ?" on 369 of 418 and "Quel était le lieu de décès de X ?" on 49 of 60, across the sets; the 10 refused "Où
+     est né(e)" rows each had the right place in hand.
+   - "né" or "née", "mort" or "morte", by the item's sex or gender where the store has it, as 0155's builder did.
+   - If the store gives fewer than 20 one-item pairs for "De quoi est fait(e) X ?", the class takes what there
+     is, and Code C says how many before the freeze. Its line reads the tense, not the answer.
+6. **Before the freeze:** development reads on the 20 spent French rows and the regression of the Acceptance; the
+   scorer's rules each run on a made case (item 5 of the build); the full suite. Then the freeze, Cowork's salt
+   and the unseen wordings, the pin, and the one read.
 
 ## Acceptance (pre-registered; the floors are set from the counts, before the freeze)
 The set is pinned by hash and read once, from a clean worktree at the frozen commit, with 0155's stage.
