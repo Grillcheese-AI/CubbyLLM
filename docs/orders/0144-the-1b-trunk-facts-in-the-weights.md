@@ -438,6 +438,9 @@ the ceiling is empty.
      inputs, sha256-checked, or what 0045's runner already does);
    - the inputs are deleted from the bucket when the session's weights are home, and a lifecycle rule on the
      prefix expires them as a backstop. The corpus holds works that are held and not cleared.
+   - **Both are in the sheet (Code A, `dc4315f0`):** the code goes up as a `git archive` of one commit with its
+     sha256, so the box needs no GitHub credential; `inputs/` expires after 14 days, and Nick removes it by
+     hand once the weights are home and checked. The role cannot delete.
 4. **The mix: option (b),** each of `entities`, `plans` and `convs` held to 2 passes and the rest given to the 13.
    - **The two new licence classes are taken:** "agreement" (NVIDIA's training-only terms) and "unstated". All
      stay in: Nick said the 13 go in, and the prototype's weights are not public.
@@ -451,6 +454,9 @@ the ceiling is empty.
      fewer. The run's purpose includes holding a conversation.
    - **Open in the manifest:** `math` stands at a share of 0. Code A says why, and what share of the mix is
      maths in all, `unified`'s maths files counted.
+     - **Answered (Code A, `dc4315f0`), and taken: `math` stays at 0.** Nick gave its 5% to `plans` in 0115.
+       Under (b) maths is 9.4% of the mix: 7.4 inside `unified` (four files, 33.8% of that shard) and 2.1 in
+       `plans`.
    - **Two shares wait on Nick:** `commonsense` (0142's shard, whose files are not committed) and `route` (its
      taker is not named).
    - The numbers are fixed at step 4b proper: after step 4a's rate, the two inventories and the small session.
