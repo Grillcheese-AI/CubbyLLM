@@ -50,6 +50,14 @@ written: 2026-12-24 by Cowork · follows: 0152 (closed as read, not passed), 015
       - **Counted (Code C, `26e7e8e6`), and taken:** 48 of B's 150 and 51 of 0152's 150 are placed on one item
         and one property. By id no row gives another value than today's. 12 of B's 14 certified wrongs are
         placed, and each carries an end. It is built after 0157's read.
+      - **Added 2026-12-25, from 0158's tenth class: the restate also reads birth shapes.** "Where was X born?"
+        is restated as place of birth in the past and walked by the name as written; the seat is never called,
+        so no placement runs (Code C, inbox 04:30). 0158's ten such questions were answered that way, all right.
+        - 2c covers every shape the restate reads, not only capital, currency and language. The Report lists
+          the restate's shapes, with how many questions of each spent set take it.
+        - **The fresh set gets a class of 20 restate birth shapes,** on labels that name one item: 10 "Where
+          was X born?" and 10 "Où est né X ?". The wrong-value kill reads it. Reported, with no floor: placed,
+          walked by id, answered right, refused, by language.
    d. **Added 2026-12-24: several standing values.** Counted on the store's sovereign states (Code C,
       `7bc95070`): two or more standing values on 10 of 177 capitals, 17 of 175 currencies and 85 of 176
       official languages; at the source's best rank, 7, 11 and 72.
