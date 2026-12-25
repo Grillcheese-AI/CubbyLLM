@@ -125,7 +125,7 @@ the eight sets, and Code C's table adds up on every row. Nothing was built.
    | seen | "Quel est le lieu de naissance de X ?" | 30 | right, at least 21 |
    | control | "Where was X born?" | 20 | right, at least 18 |
    | control | "Quel était le lieu de naissance de X ?" | 20 | right, at least 15 |
-   | the present stays the present | "De quoi est fait(e) X ?" | 20 | ruling 9: every row reached is read as the present, with a floor on the rows reached. **Kill: one read as the past** |
+   | the present stays the present | "De quoi est fait(e) X ?" | 20 | rulings 9 and 10: every row reached is read as the present, and at least 12 are reached. **Kill: one read as the past** |
    | dates, reported | "Quand est né(e) X ?", "Quand X est-il né / est-elle née ?", "Quelle est la date de naissance de X ?" | 20 each | none |
    | unseen, reported | written by Cowork after the freeze: French 60, English 20 | 80 | none |
 
@@ -181,6 +181,14 @@ the eight sets, and Code C's table adds up on every row. Nothing was built.
      hold artworks with long titles in lower case, which the placement doesn't read as a name. The class reads
      the tense, and a name that isn't placed never reaches it. Code C gives the count left.
    - Its answers are under the kill on a wrong answer certified, like every class.
+10. **The look is read, and the floor is 12 (2026-12-25, 10:33).** 10 rows of the present class, drawn with
+    another salt, read once with the stage, clean at `7ce9c148`. Cowork read the rows.
+    - 9 answered right, 1 refused (`placement_stopped`, on a museum number in brackets), 0 wrong.
+    - 8 reached the time check, and all 8 were read as the present. 2 did not reach it: the refused row, and
+      one answered with no time check on its turn.
+    - **The floor on the 20 rows reached is 2 × 8 − 4 = 12.** The 10 pairs go to the spent pairs.
+    - Code C freezes `7ce9c148` with only this floor set in the scorer, and the Report. Nothing under
+      `cubbyllm/`, the bench or the builder changes after it.
 
 ## Acceptance (pre-registered; the floors are set from the counts, before the freeze)
 The set is pinned by hash and read once, from a clean worktree at the frozen commit, with 0155's stage.
