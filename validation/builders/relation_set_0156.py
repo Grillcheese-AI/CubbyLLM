@@ -46,7 +46,9 @@ ORDINALS = ("II", "III")
 # with a surname, as a royal's style may read).
 # Order 0157 (Code C, 2026-12-24, on the set built with cw0157-875f5bd0cedf3946): none of its 50 marked; every title
 # word is a title held (Sir, Prince, Princess, Queen, Reine, Empress, Saint, Sultan).
-TITLE_IS_NAME = {"Q6678907": "Lord Allan Jay Velasco"}
+# Order 0158 (Code C, 2026-12-25, on the set built with cw0158-bb0ba5cf8e4f2190): 2 of its 50, from the labels:
+# "Prince Raj" (Prince Raj Paswan, an Indian politician) and "Sultan Sosnaliyev": the title word is the given name.
+TITLE_IS_NAME = {"Q6678907": "Lord Allan Jay Velasco", "Q72192354": "Prince Raj", "Q4429490": "Sultan Sosnaliyev"}
 FRAME_CLASSES = ("frame_first", "frame_last")
 
 

@@ -28,7 +28,7 @@ from bench_relation_0154 import ARMS  # noqa: E402
 
 __wiring__ = "STANDALONE"
 
-SET_SHA_PINNED = ""  # pinned after the freeze, when the set is built with Cowork's salt
+SET_SHA_PINNED = "ba1986bd8e09b655b4e7f0fae03183832aaf1affbd7bea9ac38444f42b822a6a"  # built 2026-12-25 with cw0158-bb0ba5cf8e4f2190
 
 
 def main(argv=None) -> int:
