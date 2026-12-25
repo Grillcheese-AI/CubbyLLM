@@ -11,13 +11,13 @@ remote, a build check first, and a stop by the clock.
 
 | | |
 |---|---|
-| **The ceiling** | `session_ceiling_usd` in the plan. While it is `null` the kit refuses to start. The session's hours are the ceiling over `usd_per_hour` |
+| **The ceiling** | `session_ceiling_usd` in the plan. While it is `null` the kit refuses to start. The session's hours are the ceiling over `usd_per_hour`. Cowork's plan needs at least 9.5 hours, about $32 at that price |
 | **The price** | `usd_per_hour` is 3.3631, from two third-party trackers. Confirm it on AWS's own page for the region the quota is in |
 | **The budget** | the alarms at 50, 80 and 100% of the ceiling (below). They are an account setting, so Nick creates them |
 | **The box** | on demand only (Nick: no spot), in a region where the account has g7e quota |
 | **The go** | Nick's word in the inbox, naming the ceiling |
 
-## Once, at home: the bucket, the role, the budget
+## Once, at home: the bucket, the role, the budget, the code, the lifecycle
 
 1. **A private S3 bucket** in the box's region. Block all public access, keep versioning off. Use one prefix per
    session, e.g. `s3://<bucket>/0144-s1`.
@@ -40,6 +40,21 @@ remote, a build check first, and a stop by the clock.
 4. **The inputs:** the corpus that step 4b's manifest names, and the tokenizer, staged with 0045's manifest
    (`pod_inputs.json`: each file's sha256 and the commit the box checks out). Upload it under `inputs/` in the prefix.
    This waits on step 4b's mix being approved.
+   - Order 0146's item 3 folder goes in the same manifest, named `qfhrr_targets`. Its positions index the corpus's
+     `entities.u32`, so that shard must be 0109's, byte for byte. Without the folder, the `qfhrr` phase is skipped.
+5. **The code, without GitHub.** The box holds no GitHub credential, and it does not need the repo to be public. It
+   takes the code from the bucket, through the role it already has:
+   - Write the archive with `python validation/pod/kit_0144_checks.py code <the manifest's commit> <folder>`. It is
+     `git archive` of that one commit, without `validation/logs` (623 of the tree's 708 MB). It comes to about 37 MB,
+     with a `.sha256` beside it.
+   - Run the two `aws s3 cp` lines it prints. They put both files under `code/` in the prefix.
+6. **The lifecycle rule, the backstop for the inputs:**
+   - Write it with `python validation/pod/kit_0144_checks.py lifecycle 0144-s1 <folder> [days]`.
+   - Under the prefix, `inputs/` expires 14 days after upload by default.
+   - An upload left half done anywhere under the prefix is aborted after a day.
+   - Weights, checkpoints and logs never expire. They leave S3 by hand, after they are home (below).
+   - `put-bucket-lifecycle-configuration` **replaces the bucket's whole lifecycle**. Run the `get-...` line it
+     prints first. If the bucket already has rules, add them to the file before the `put`.
 
 ## The launch (Nick)
 
@@ -49,9 +64,11 @@ remote, a build check first, and a stop by the clock.
   state lives on S3, so the hard stop then also ends the root volume's charge.
 - **Disk:** put the work folder on the instance's own NVMe (`lsblk`; mount it if the image has not).
 
-On the box:
+On the box (the role reads the prefix; no other account is used):
 ```
-git clone <this repo> ~/CubbyLLM && cd ~/CubbyLLM && git checkout <the manifest's commit>
+mkdir -p ~/CubbyLLM && cd ~/CubbyLLM
+aws s3 cp s3://<bucket>/0144-s1/code/ . --recursive && sha256sum -c code-*.tar.gz.sha256   # must print OK
+tar xzf code-*.tar.gz && gzip -dc code-*.tar.gz | git get-tar-commit-id                   # must print the commit
 python validation/pod/kit_0144_checks.py build                     # the build check alone; exit 0 = passed
 tmux new -s kit 'python validation/pod/kit_0144.py --work <nvme>/kit --remote s3://<bucket>/0144-s1 --until rate \
     2>&1 | tee -a <nvme>/kit/kit.out'
@@ -71,6 +88,7 @@ tmux new -s kit 'python validation/pod/kit_0144.py --work <nvme>/kit --remote s3
 | `kernels` | Runs the Triton kernel tests on this card; a failing kernel is turned off for the run |
 | `rate` | Benches each rate shape for tokens a second and the largest micro-batch under 92% of the card. Then, at the approved shape, it hard-kills a 60-step run at its first slot and runs it again: it must resume, every loss finite, the last losses under the first |
 | `pair` | Trains both arms with **one** set of settings, written once to the state: `CB_STEPS`, `CB_MICRO`, seed, tokens a step, S, the schedule, the corpus. A batch is a function of (seed, step, micro, phase), so the arms read the same batches and the same held-out (`5b10f642`). Slots go to S3 as they land, and the stable phase's end goes to S3 the moment it is written |
+| `qfhrr` | Order 0146's block (`qfhrr_0146` in the plan; `kit_0146_qfhrr.py`): a bench sizes `CB_STEPS` for the block's minutes a run, then the runs in the approved order, each read after it (dev, held-out, bpc). Past the block's hours, arm U's seed 1 is dropped, then its seed 0 |
 | `done` | Uploads every log and the state, then runs the plan's `stop_command` |
 
 - **The stop by the clock:** before each phase the kit reads the hours the ceiling has left. That is `used_h` in the
@@ -84,10 +102,17 @@ tmux new -s kit 'python validation/pod/kit_0144.py --work <nvme>/kit --remote s3
 Only the final weights, the stable-phase end, the last checkpoint and the logs, all from S3. The pair's reads run at
 home on those weights (the facts at 30, 60 and 100 exposures, on unseen wordings and against never-shown facts).
 
-## Open for Cowork
+**Then the inputs leave the bucket** (Cowork, 2026-12-25):
+- Once every file that came home matches its sha256, Nick runs `aws s3 rm s3://<bucket>/0144-s1/inputs/ --recursive`
+  with his own credentials. The box's role cannot delete.
+- The copies at home are the originals and stay.
+- The lifecycle rule is only the backstop, if this step is forgotten.
+- The weights stay on S3 until Cowork has read them at home.
 
-- **The pair's shape:** the plan proposes d 768, L 12, 12 heads over 3: tied 182.5M against separate 280.8M, the same
-  84.2M trunk. d 1,024, L 12 (280.5M against 411.5M) is the larger choice.
-- **`hours_each`:** `null` splits the hours left after `rate` evenly between the arms. Set it to leave room for 0146's
-  arms.
-- **The corpus:** step 4b's mix, with the development facts at 30, 60 and 100 exposures.
+## Ruled by Cowork (2026-12-25 01:18)
+
+- **The pair's shape:** d 768, L 12, 12 heads over 3: tied 182.5M against separate 280.8M, the same 84.2M trunk.
+- **`hours_each`: 3.0**, for a session of at least 9.5 hours: rate 1, the pair 6, 0146's arms 2, the reserve 0.5.
+  If Nick's ceiling gives fewer, the three scale in proportion, and Cowork is told before the launch.
+- **The corpus:** step 4b's mix, option (b) (`validation/builders/mix_0144.json`), with the development facts at 30,
+  60 and 100 exposures.

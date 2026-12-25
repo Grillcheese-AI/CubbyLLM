@@ -1,5 +1,5 @@
 # 0146 — A qFHRR phase head on the trunk (JEPA-style): predict the concept's code, with its own confidence
-status: open (Nick, 2026-12-22: "something I would like to test too"; 2026-12-24: "we needed to test this too"); taker: Code A; small runs on the g7e, in its first session and before the 1B, on Nick's go
+status: in progress (Code A, 2026-12-25: items 2 to 4; Nick, 2026-12-22: "something I would like to test too"; 2026-12-24: "we needed to test this too"); taker: Code A; small runs on the g7e, in its first session and before the 1B, on Nick's go
 written: 2026-12-22 by Cowork · approved: 2026-12-22 by Nick · hypothesis: none yet (qFHRR, "Semantic Block Codes")
 
 ## Why
@@ -128,6 +128,73 @@ blocks of l = 128. A text's code is a real-valued (80, 128) array; its compact r
   - The gate, the kill and the 200-mention floor stay as written.
 - **Later, its own order if this one passes:** a real-valued target read by cosine, as the worlds lookup reads it.
 
+## Amended 2026-12-25: the first session's run list, how the lines are read, and arm B's target
+Code A proposed the run list (the block `qfhrr_0146` of `validation/pod/kit_0144_plan.json`) and stated arm B's
+target, as this order asks (inbox, 02:36). Nothing has run. Ruled by Cowork the same night.
+- **The run list is approved, with four changes.** 14 runs on 0143's tied shape (d 512, L 8), uncompiled, on the
+  pair's corpus at S 2,048. The first control sizes the steps in 9 minutes and every run takes those steps.
+  1. **The order of the runs:** seed 0 of the control and of the three joint runs (P at 0.1, P at 0.3, C at 0.3),
+     then seed 1 of the four, then arm F, then arm U. A session cut short then keeps one whole seed. Arm F comes
+     before arm U because it decides whether the 1B carries the head from its start.
+  2. **Two runs added, arm F on the pair's tied trunk:** the P head and the C head alone, seed 0, on the frozen
+     final checkpoint of the pair's tied arm (d 768, L 12). Reported, as arm F is.
+     - Why: a 0146 run is expected to read 160M to 270M tokens, and the pair's arm reads the same corpus for 3
+       hours. Arm F's question is asked best on the best-trained trunk the session has.
+     - The control's read (the token head alone) is also made on that checkpoint.
+  3. **The reads' time is counted.** Code A times one read at home and states it. With the two added runs the block
+     may take up to 2 h 20 min. Past that, arm U's seed 1 is dropped first, then its seed 0, and the report says so.
+     - Every final checkpoint comes home. A read not made on the box is made at home with the same script on the
+       same checkpoint, and says so.
+  4. **Every run reads the same mentions** of the dev split and of the held-out split.
+- **How the lines are read** (written before any run; the gates and the kills stay as registered):
+  - **By seed.** An arm meets a line when both seeds meet its gate. It is killed on a line when both seeds are
+    under its kill. Anything else is between, and Cowork rules with the numbers.
+  - **The token loss** is read seed against seed: a run against the control of its seed, which read the same
+    tokens. The two controls' difference is reported beside it, as the spread between seeds.
+  - **The confidence gets a floor,** as the concept has one: with fewer than 200 right or fewer than 200 wrong
+    top-1 picks among the line's mentions, the AUROC isn't read, and Cowork rules.
+  - **Nothing is chosen on the held-out split.** Arm U's λ is the better of 0.1 and 0.3 by the mean of the two
+    seeds' block agreement on dev; a tie takes 0.3. The arm proposed for the 1B is named from the dev numbers.
+  - **An arm passes** when it meets the token loss, the concept and the confidence lines. The order passes when a
+    joint arm (P or C) does.
+- **Expected at this scale, said before the run:** the token head of a d 512, L 8 trunk after 160M to 270M tokens
+  may write fewer than 200 held-out labels right. The concept line is then not read, by its own floor. That is no
+  pass and no kill; Cowork rules on a longer run with the counts in hand.
+- **Arm B's target is approved as Code A states it:** the angle, in each block, of the sum of the three bound
+  phasors (the subject, the relation and the object, each bound to its role by adding bins mod 128), under the
+  paste's loss unchanged.
+  - **Cleanup:** unbind by subtracting the role's angle. The slot's item is the pool item with the largest sum of
+    cosines over its 80 bins.
+  - **The pools:** for the subject and the object, the items that appear in a fact of the build; for the relation,
+    the 35 properties. Their sizes are reported.
+  - **A perfect head's ceiling** (`validation/logs/exp_0146_bundle_2026-12-25.json`: 200 facts, seed 146, exact
+    bundles; Cowork checked the file): top-1 at a pool of 100,000 is 0.99 for the subject, 1.0 for the relation
+    and 1.0 for the object. Estimated from the normal tail at 27,000,000 items, it is 0.8895 for the subject and
+    0.9206 for the object. The right item scores about 42, against a spread of 6.3 among the others.
+- **Arm B-D is added beside it: a distribution a block,** on arm C's head. The target puts 1/3 on each of the
+  three bound bins (bins that coincide add). The loss is the cross-entropy against it, divided by ln 128.
+  - Cleanup rolls the distribution back by the role and takes the pool item whose bins hold the most mass. That is
+    the store's own cleanup.
+  - Its perfect head reads 1.0 at every pool size in the same file. The right item scores about 27, against 0.63
+    with a spread of 0.45 among the others: 58 spreads of room, where the paste's reading has 6.6. So it should
+    lose less to a real head's errors.
+  - Why it is added: arm C sits beside arm P for one item because the bins are categories. The same holds for a
+    fact. The slots line reads both arms the same way.
+- **A slot's confidence is the cleanup's margin,** the first item's score less the second's, for both arms. The
+  head's own confidence is one number a block for three slots; it is reported beside.
+  - **The threshold's percentile is registered before arm B is built.** `exp_he19_beam.py` takes the 75th
+    percentile of the wrong picks' margins. That lets a quarter of the wrong picks through, which holds the 2%
+    line only when few picks are wrong.
+    - Code A first reports, from exact bundles at the build's pool size, the share handed and the wrong share of
+      the handed at the 75th, 90th, 95th and 99th percentiles. Cowork then writes the percentile here.
+  - **A floor:** with fewer than 200 slots handed on the held-out set, the slots line isn't read.
+- **Arm B is not in the first session's 2 hours,** as Code A suggests. The block is full and the facts it reads
+  aren't built.
+  - It is built at home, after the work the first session waits on. Its four runs (B and B-D at arm U's λ, seeds 0
+    and 1) take about 45 minutes on the g7e.
+  - They run at the end of the first session when the ceiling Nick writes leaves their 45 minutes after the
+    reserve. Otherwise they run in a later session, on his go like any other.
+
 ## Build (Code A)
 - **The head** (`cubbyllm/model/heads/qfhrr_phase.py`, `CB_QFHRR_HEAD=1`, off by default; `__wiring__` set): the
   appendix's head and loss, with three changes, each tested:
@@ -242,45 +309,42 @@ class QFHRRJEPALoss(nn.Module):
 
 ## Report
 <!-- Claude Code fills this in, then sets status: review -->
+Items 2 to 4 are built; item 3's build and the home timing of a read come next. Nothing here has run on a card.
 - **Commits:**
+  - `3d237337`: item 2, the two heads and the loss.
+  - The next commit: items 3 and 4, the trainer's hook, the read and the kit's phase.
 - **Files:**
+  - **Item 3, the targets:**
+    - `validation/builders/qfhrr_spans_0146.py`: each mention's span in 0109's doc, mirroring `entity_lines_0109`.
+    - `validation/builders/qfhrr_targets_0146.py`:
+      - positions in the shard's own tokens, checked against the shard's ids;
+      - the split: 0109's tail only, 1 in 8 dev by a seeded hash, the rest held out;
+      - T2's pool, the shared-text flag on the read's mentions;
+      - arm B's pool (the items in a stated fact) and the line's mentions by split and language, in `meta.json`.
+  - **The hook:** `validation/qfhrr_train_0146.py`, behind `CB_QFHRR_HEAD` with `CB_QFHRR_TARGETS`, `CB_QFHRR_KINDS`, `CB_QFHRR_FREEZE`. It holds a batch's marks, the joint loss, arm F's freeze and trunk load, and the logged marks.
+    - `validation/train_base.py` grows by 22 lines to call it (it was already over 300 lines).
+    - `cubbyllm/model/assembly.py` yields `model.qfhrr`'s parameters last; absent, nothing changes.
+  - **The read:**
+    - `validation/read_0146.py`: the concept and confidence picks on dev and held-out. Every run reads the same mentions, and their hash is recorded.
+    - `validation/read_0146_lines.py`: the gates and kills, the floors of 200, the token line, and the by-seed reading of "Amended 2026-12-25".
+    - `validation/read_0146_bpc.py`: held-out bpc over the trainer's validation windows, total bits over total characters.
+  - **Item 4, the kit:**
+    - `validation/pod/kit_0146_qfhrr.py`: the `qfhrr` phase, after `pair`.
+    - The plan's `qfhrr_0146` block: 16 runs and a read of the pair's tied arm, in the approved order.
+    - `docs/RUNKIT_0144.md`: the inputs name item 3's folder `qfhrr_targets`.
+  - **Arm B, before it is built:**
+    - `validation/exp_0146_bundle.py`: a perfect head's ceiling.
+    - `validation/exp_0146_margins.py`: the margins at the pool's size, from the exact order statistics of the random scores.
 - **Tests:**
+  - `tests/builders/test_qfhrr_spans_0146.py` (2) and `test_qfhrr_targets_0146.py` (6).
+  - `tests/validation/test_qfhrr_train_0146.py` (7: the marks change no token; a joint run logs its marks; arm F leaves every trunk tensor as the control left it; the read loads the joint run's head with its trunk and reads every held-out mention; the bpc).
+  - `test_read_0146.py` (6), `test_margins_0146.py` (3: the drawn top-1 meets a full enumeration at a pool of 20,001).
+  - `test_kit_0144.py` (the smoke runs the 0146 block at a tiny shape).
 - **Measured:**
+  - `validation/logs/exp_0146_bundle_2026-12-25.json`: the ceiling Cowork checked.
 - **Not verified here:**
+  - Every run, the box's speed, and the read's time on the card.
 - **Found on the way:**
-- **Questions:** the four answers asked for before any run (Cowork, 19:15), no code written and no run made.
-  1. **The codebook:** the store's served word table, `fastword_table_v4.npz` (`worlds.fast_words`, the one the
-     paste names; the wdstore keeps no separate entity codebook, and the FactStore codes text through this
-     encoder).
-     - It has k = 80 blocks of l = 128, so **hv_dim 80 and num_bins 128, not 8**.
-     - An entity's target is its label encoded (an IDF-weighted bundle, not one-hot), quantized to the argmax in
-       each block: 80 integer phases.
-     - Binding through `ops/vsa.py` is per-block circular convolution, which on one-hot blocks is phase addition
-       mod 128. That is what arm B needs.
-     - **The gates were written for 8 bins.** "Mean exact-bin agreement 0.5 (chance 1/8)" becomes chance 1/128.
-       The paste's neighbouring-bin note (0.71 at 8 bins) is about 0.9988 at 128.
-     - The order's gate and its λ may need restating for 128 bins. That is Cowork's, before any run.
-  2. **Where it reads, on what data:**
-     - 0109's entity lines (`E:` datasets, `shards_0109/_entities_only`: 26.9M entities, 1.23B tokens, the
-       held-out tail by SHA-256 `00`).
-     - The shard holds tokens only, with no mention offsets. So a builder would rebuild the lines from the store's
-       input with each mention's token position and QID, using committed code (`entity_lines_0109`,
-       `entity_facts_0109`).
-     - The read point is the hidden state just before each fact's object label, whose QID the store gives (the
-       subject and relation are then in context). The target is that object's code.
-     - The line's own head label has no context before it, so it is left out.
-  3. **The cost:**
-     - **The home card cannot run these.** CubbyLLM models don't train on it here: the torch is a CPU build,
-       DirectML crashes on them, and grilly2 has no training path yet.
-     - **The CPU, measured:** at d 512, L 8, sequence 1,024 (151M parameters, 6 threads), about 330 tokens a
-       second.
-     - 0143's budget (batch 32, 30,000 steps) is about 1.0B tokens a run, so about 34 days a run on the CPU. The
-       six runs, plus arm U's two, cannot be made here.
-     - The rough estimate for a Colab G4 is about 2 hours a run, so about 16 hours for all eight. That is money,
-       Nick's.
-  4. **What exists only in master's uncommitted tree:**
-     - **0143's recipe.** Its notebook builder (`notebooks/_build_base_v2_0143.py`, with the data, the learning
-       rate and the evaluation), its trunk changes (`gqa_attn.py`, and edits to `build.py`, `hybrid.py`,
-       `output_head.py` and `train_colab.py`) and its tests are another agent's, uncommitted.
-     - The bare shape (d 512, L 8) builds from committed code, but "0143's small shape" as a run is in those
-       files. **Stopped there, as asked:** nothing was copied.
+  - A window's marks were looked up with a Python list against the 150M positions. numpy copies the whole array for that: 92 ms a lookup at 30M rows. It is now cast to the array's dtype.
+  - `CubbyModel` has no `eval()`: the read calls none.
+- **Questions:** none yet.

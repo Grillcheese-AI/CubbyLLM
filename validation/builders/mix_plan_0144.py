@@ -173,3 +173,52 @@ out["for_cowork"] = [
  "The 13 were never screened against the eval sets above (unified holds maths and instruction sets; GSM8K's test could "
  "be in them). A screen of the new shards is built in; one of the 13 would be its own job."]
 json.dump(out, open(sys.argv[1], "w", encoding="utf-8"), indent=1, ensure_ascii=False)
+
+# Cowork's rulings (2026-12-25 01:18) and unified's files measured (validation/logs/unified_tokens_0144_2026-12-25.json)
+U_TOK = json.load(open("validation/logs/unified_tokens_0144_2026-12-25.json", encoding="utf-8"))["files"]
+U_SUM = sum(v["tokens_est"] for v in U_TOK.values())
+MATHS = ["nemotron_cc_math_v1_4plus_mind", "openbmb_ultradata_math_ultradata_math_l1",
+         "openbmb_ultradata_math_ultradata_math_l2_preview", "openbmb_ultradata_math_ultradata_math_l3_conversation_synthetic"]
+for f in out["unified_files"]:
+    k = next(k for k in U_TOK if k.replace("ultradata_math_ultradata_math", "ultradata_math").startswith(f["file"]))
+    f["tokens_est"], f["fraction_of_unified"] = U_TOK[k]["tokens_est"], round(U_TOK[k]["tokens_est"] / U_SUM, 4)
+f_maths = sum(U_TOK[k]["tokens_est"] for k in MATHS) / U_SUM
+share = {s["name"]: s for s in out["sources"]}
+out["maths"] = {"unified_fraction": round(f_maths, 4), "unified_maths_tokens_est": int(f_maths * T["unified"]),
+                "why_math_is_0": "order 0115, Nick's 'a': the 450M's continuation gave math's 5% to plans (TinyGSM's "
+                                 "plans as the emitter's step rows); this manifest carried 0109's shares forward",
+                "note": "0109's math shard is Nemotron-CC-Math 4plus; unified's is its MIND rewrite (4plus_mind): the "
+                        "same pages, rewritten as dialogues, can be in both"}
+for o in ("a", "b"):
+    u, p = share["unified"][o]["share"] * f_maths, share["plans"][o]["share"]
+    out["maths"][o] = {"in_unified": round(u, 4), "plans": round(p, 4), "math": share["math"][o]["share"],
+                       "total": round(u + p + share["math"][o]["share"], 4)}
+out["ruled"] = {"by": "Cowork, 2026-12-25 01:18", "option": "b",
+                "classes": "agreement and unstated are taken; everything in them stays in",
+                "unified": "not tokenized again for this run", "dolly": "stays out (0077's test set)",
+                "facts": "8% as the planning number; K is fixed after the small session's sweep",
+                "conversation_new": "1% until the inventory; up to 2% if it holds enough at 2 passes or fewer",
+                "waiting_on_nick": ["commonsense (0142's files)", "route (the route shard's taker)"],
+                "screen_of_the_13": "its own job before the long run's corpus is uploaded; sized first"}
+out["_about"] = out["_about"].replace("PROPOSED by Code A (2026-12-25) for Cowork's approval. Nothing is built from it "
+                                      "before that.", "proposed by Code A (2026-12-25); option (b) approved by Cowork "
+                                      "(2026-12-25 01:18, see 'ruled').")
+CONV = json.load(open("validation/logs/conv_inventory_0144_2026-12-25.json", encoding="utf-8"))
+CRE = json.load(open("validation/logs/creative_inventory_0144_2026-12-25.json", encoding="utf-8"))["by_tier_kind_lang"]
+sure = sum(CRE.get(f"before_1929|creative|{l}", {}).get("tokens", 0) for l in ("en", "fr"))
+wide = sure + sum(CRE.get(f"pg_us_public|creative|{l}", {}).get("tokens", 0) for l in ("en", "fr"))
+out["inventories"] = {
+    "conversation_new": {"tokens_in": CONV["in_tokens"], "by_class": CONV["in_by_class"],
+                         "share_at_2_passes": round(2 * CONV["in_tokens"] / B, 4),
+                         "passes_at_1pct": round(0.01 * B / CONV["in_tokens"], 2),
+                         "log": "validation/logs/conv_inventory_0144_2026-12-25.json"},
+    "creative": {"before_1929_en_fr": sure, "with_pg_us_public_en_fr": wide,
+                 "share_at_2_passes": {"before_1929": round(2 * sure / B, 4), "with_pg_us_public": round(2 * wide / B, 4)},
+                 "passes_at_3pct": {"before_1929": round(0.03 * B / sure, 2), "with_pg_us_public": round(0.03 * B / wide, 2)},
+                 "already_in_books": "the domains folder's fiction, poetry, drama and unclassified Gutenberg books are in "
+                                     "the pinned books shard (corpus_manifest), without a world line; a creative shard "
+                                     "of them reads the same text again",
+                 "log": "validation/logs/creative_inventory_0144_2026-12-25.json"}}
+json.dump(out, open(sys.argv[1], "w", encoding="utf-8"), indent=1, ensure_ascii=False)
+print("maths", out["maths"]["a"], out["maths"]["b"])
+print("inventories", json.dumps(out["inventories"], indent=1)[:900])

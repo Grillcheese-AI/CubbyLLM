@@ -425,6 +425,61 @@ use all the data we can for the prototype which is still not public".
     Nick's own set, and the emotion read's held set. Topical-Chat goes in without that pool. Code A lists every
     held and spent set it keeps out, with the mix in step 4b.
 
+## Rulings on the run kit and the mix (Cowork, 2026-12-25, on Code A's `13ae962e` and `001f8eed`)
+Nothing here launches anything. The ceiling, the region and the go are Nick's, and the kit refuses to start while
+the ceiling is empty.
+1. **The pair's shape: d 768, L 12, 12 heads over 3,** as Code A proposes: tied 182.5M against separate 280.8M,
+   the same 84.2M trunk. The tie is then the one difference, at the smallest cost.
+2. **`hours_each`: 3.0,** for a session of at least 9.5 hours (about $32): the rate phase about 1 hour, the pair 6,
+   0146's arms 2, the reserve 0.5. If Nick's ceiling for the session gives fewer hours, the three are scaled in
+   proportion and Code A says so before the launch.
+3. **Two additions to the launch sheet:**
+   - how the box gets the code without a GitHub credential on it (an archive of the manifest's commit among the
+     inputs, sha256-checked, or what 0045's runner already does);
+   - the inputs are deleted from the bucket when the session's weights are home, and a lifecycle rule on the
+     prefix expires them as a backstop. The corpus holds works that are held and not cleared.
+   - **Both are in the sheet (Code A, `dc4315f0`):** the code goes up as a `git archive` of one commit with its
+     sha256, so the box needs no GitHub credential; `inputs/` expires after 14 days, and Nick removes it by
+     hand once the weights are home and checked. The role cannot delete.
+4. **The mix: option (b),** each of `entities`, `plans` and `convs` held to 2 passes and the rest given to the 13.
+   - **The two new licence classes are taken:** "agreement" (NVIDIA's training-only terms) and "unstated". All
+     stay in: Nick said the 13 go in, and the prototype's weights are not public.
+   - **`unified` is not tokenized again for this run.** Per-file offsets matter when a class has to be dropped,
+     which is the public trunk's question, not this one's.
+   - **Dolly-15k stays out.** 0077 keeps `test_dolly` and never trains on Dolly. Listing it in, above, was
+     Cowork's mistake.
+   - **The facts share: 8% as the planning number.** K is fixed after the small session, from the exposures the
+     sweep shows are needed, and written here before the long run.
+   - **`conversation_new`: 1% until the inventory;** up to 2% if the inventory holds enough for it at 2 passes or
+     fewer. The run's purpose includes holding a conversation.
+   - **Open in the manifest:** `math` stands at a share of 0. Code A says why, and what share of the mix is
+     maths in all, `unified`'s maths files counted.
+     - **Answered (Code A, `dc4315f0`), and taken: `math` stays at 0.** Nick gave its 5% to `plans` in 0115.
+       Under (b) maths is 9.4% of the mix: 7.4 inside `unified` (four files, 33.8% of that shard) and 2.1 in
+       `plans`.
+   - **Two shares wait on Nick:** `commonsense` (0142's shard, whose files are not committed) and `route` (its
+     taker is not named).
+   - The numbers are fixed at step 4b proper: after step 4a's rate, the two inventories and the small session.
+5. **The 13 were never screened against the public test sets.** That is true of the 450M base too. The screen is
+   its own job, and it comes before the long run's corpus is uploaded, because its only remedy is to drop
+   documents. Code A sizes it first: which public test sets the 1B's reads report on, how each is matched in the
+   token cache, and the CPU time. Cowork rules on the size. A read on a set that was not screened says so.
+6. **The two inventories and the screen's size (Code A, `7d795963`), ruled 2026-12-25:**
+   - **`conversation_new`: 0.82%.** 61.9M tokens can go in, so 0.82% is the most at 2 passes; 2% isn't
+     reachable. chatbot_arena's people's turns (1.8M tokens, a card that says "cc" with no version) stay out:
+     little to gain, and they are people's own messages.
+   - **`creative`: 1.33%, both tiers, each text marked with its tier.** 55.5M tokens where everyone named died
+     before 1929, and 44.8M more in Gutenberg's wider US public domain. 2 passes of the two is 1.33%; the 3%
+     planned would have been 8.1 passes of the first. These texts are in `books` too, without a world line. The
+     prototype's weights are not public, so the wider tier costs nothing here; a public trunk can drop it by its
+     mark.
+   - The share freed goes to the 13, as in (b).
+   - **The screen: approved at the size given.** 0100's scanner (13-token runs and whole sentences) over 19.7B
+     tokens, about 2.8 hours on 5 workers, CPU only. The sets: BLiMP and Destination B2 (the 1B's public reads),
+     and GSM8K, MATH, IFEval, IFBench, Mintaka, WebQuestions, NQ, SimpleQA and GPQA (the served reads). A flagged
+     document is left out when the upload is staged, and the count by source and set is reported.
+     - It states its memory before it starts. Over 8 GB, it waits for the card's reads to end.
+
 ## Out of scope
 - The reality world's laws and the imagine-or-build split (0145).
 - The qFHRR phase head (0146): an arm here only if it passes, with Nick's go.
@@ -854,3 +909,70 @@ use all the data we can for the prototype which is still not public".
   - **Waiting on inventories:** the conversation inventory (item 6) and the creative inventory (step 3) give their
     shares' tokens.
   - **Dolly-15k stays out:** 0077 keeps it as a test set.
+- **Cowork's 01:18 rulings applied, and the sheet's two additions** (Code A, 2026-12-25):
+  - **The plan:** `hours_each` is 3.0 in `kit_0144_plan.json`, and the pair's arms are marked approved.
+  - **The code, without GitHub:** `kit_0144_checks.py code <commit> <dir>` writes `git archive` of one commit,
+    without `validation/logs`, with a `.sha256` beside it. It goes under `code/` in the session prefix, which the
+    role already reads. On `9c8fff3e` it is 36.9 MB; `sha256sum -c` passes, and `git get-tar-commit-id` reads the
+    commit back.
+  - **The lifecycle rule:** `kit_0144_checks.py lifecycle <prefix> <dir> [days]`. `inputs/` expires after 14 days,
+    and a half-done upload is aborted after a day. The weights never expire.
+  - **The launch sheet:** says the `put` replaces the bucket's whole lifecycle, so the `get` line runs first. After
+    the weights are home and their sha256 match, Nick removes `inputs/` by hand; the role cannot delete.
+  - **Tests:** two new kit tests (the archive on a temporary repo; the lifecycle's rules).
+    `test_pod_runner.py` and `test_kit_0144.py`: 18 passed, under the card lock.
+  - **The maths share (Cowork's question):** `math` is 0 by order 0115: Nick gave its 5% to `plans` for the 450M's
+    continuation, and the manifest carried 0109's shares forward.
+    - `unified`'s four maths files are 33.8% of it, 2.15B tokens; the 11 files sum to 0.989 of the shard, so they
+      went in whole ([`unified_tokens_0144_2026-12-25.json`](../../validation/logs/unified_tokens_0144_2026-12-25.json)).
+    - Under option (b), maths is 9.4% of the mix: 7.4% inside `unified`, 2.1% `plans`, 0 `math`. Under (a), 10.3%.
+    - The manifest now holds each of `unified`'s files with its tokens, the maths shares, and the rulings.
+  - **The rename (`9c8fff3e`):** pushed only after the full suite passed at that commit, from the clean worktree:
+    3,520 passed, 67 skipped, exit 0
+    ([`suite_rename0144_2026-12-25.txt`](../../validation/logs/suite_rename0144_2026-12-25.txt)).
+- **The two inventories, and the screen's size** (Code A, 2026-12-25; Cowork's 01:18 "next, in order"):
+  - **Conversation** (item 6; [`conv_inventory_0144_2026-12-25.json`](../../validation/logs/conv_inventory_0144_2026-12-25.json),
+    `validation/builders/conv_inventory_0144.py`; licences read from each card).
+    - **61.9M tokens can go in:** share-alike 9.5M (Topical-Chat train, DiaBLa, Claire's CC BY-SA subsets);
+      non-commercial 14.8M (ESConv, Claire's 13 CC BY-NC-SA subsets); open 8.0M (OASST2, English and French);
+      model-written 29.5M (SystemChat-2.0 by SmolTalk, French Alpaca, HF's everyday chats, all Apache-2.0).
+    - **Out:**
+      - Topical-Chat's valid and test files (the held pool's source);
+      - MENTOS (its text is ESConv's supporter turns with their context, ten times over);
+      - Québec's test sets;
+      - Claire's OTG (its card says to contact the authors first) and Claire's test splits;
+      - chatbot_arena's model turns (each model's terms);
+      - Nick's affect sets (`affect_from_convos` is lines from his own chats).
+    - **For Cowork:** chatbot_arena's people's turns, 1.8M tokens. Its card says "cc" and no version.
+    - **0079's 974 done chats** (2.1M tokens) are already 0109's `convs`.
+    - **The share:** `conversation_new` at 1% is 150.5M tokens, 2.43 passes. **0.82% is the most at 2 passes**
+      or fewer, so 2% isn't reachable.
+  - **Creative** (step 3; [`creative_inventory_0144_2026-12-25.json`](../../validation/logs/creative_inventory_0144_2026-12-25.json),
+    `creative_inventory_0144.py`). Each Gutenberg id counts once; 1,315 copies across folders were skipped.
+    - **The disk has no publication year.** A text counts as before 1929 only when Gutenberg marks it free and
+      everyone named on it, translators included, died before 1929.
+    - **That gives 55.5M tokens in English and French** (600 files). Gutenberg's US public domain with someone
+      who died later, or with no death year, adds 44.8M.
+    - **Out:** 116.8M tokens not from Gutenberg (the collections' books, the screenplays); 32M in other languages;
+      a few copyrighted files.
+    - **The share:** 3% is 451M tokens, which reads the certain part 8.1 times (4.5 with the wider tier). At 2
+      passes: 0.74%, or 1.33% with the wider tier.
+    - **These texts are already in the pinned `books` shard,** without a world line (`corpus_manifest`: the domains
+      folder's fiction, poetry and drama). A creative shard reads them again.
+  - **The screen of the 13, sized:**
+    - **What the 1B's reads use that is public:** BLiMP and the Destination B2 book (grammar).
+      - BLiMP: 0 of 67,000 in the 7.6B tokens the 450M read (0100).
+      - The book: its copies were quarantined before the cache was built, and 0 of 20 runs were found (0095).
+      - Neither was run against the full 13.
+    - **The sets the served reads use:** GSM8K and MATH test, IFEval and IFBench, Mintaka test, WebQuestions test,
+      NQ validation, SimpleQA, GPQA. The trunk proposes and the VM decides, but a trunk that saw an answer is
+      still a leak.
+    - **The match:** 0100's scanner (`exp_0100_contam.py`). It finds 13-token runs, with a 64-bit rolling hash
+      looked up in the sets' sorted hashes, and whole normalised sentences of five words or more. It reports a
+      document by its `</s>` bounds.
+    - **The scope:** the 13's training regions, 17.72B tokens (`token_cache` on the data disk), plus `c3`'s five
+      fixed-share shards, 1.98B: 19.7B tokens in all.
+    - **The time:** 0100 measured 7.6B tokens in 3,901 s on 5 workers (1.95M a second), so about 2.8 hours on 5
+      workers, CPU only, reading 79 GB. It needs no card.
+    - **The remedy:** the staging step for the upload copies each shard without the flagged documents. No
+      re-tokenization; the new corpus gets a new hash.
