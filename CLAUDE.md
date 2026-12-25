@@ -28,7 +28,7 @@ and lifecycle are in `docs/orders/README.md`. In short:
    what is missing and sets it back to `open`.
 
 `blocked` is valid at any step, with the reason. If an order's argument turns out wrong while building it, **stop and
-say so in the report**: the reasoning is the deliverable, not the diff. The live queue: `python tools/queue.py`
+say so in the report**: the reasoning is the deliverable, not the diff. The live queue: `python tools/order_queue.py`
 (`--for code-a`, `--for code-b`, `--for code-c`); `/start-order` and `/finish-order` (`.claude/commands/`) walk an order's two ends.
 
 ### Three Claude Code sessions (Nick, 2026-11-13; Code C 2026-12-11)
@@ -73,7 +73,7 @@ optional episodic read (`CB_MEM_EVERY`), a 128k byte-level BPE vocabulary, a top
 
 | What | Where |
 |---|---|
-| the queue: what is open, in progress, in review, waiting | `python tools/queue.py`; each order's `status:` line |
+| the queue: what is open, in progress, in review, waiting | `python tools/order_queue.py`; each order's `status:` line |
 | every claim, its evidence and its status | `docs/hypotheses/INDEX.md`, then the group's file; the rules for using them (held-out discipline) are section 0 of `CUBBYLLM_HYPOTHESES.md` |
 | the measured results, in one place | `docs/RESULTS.md`; every number links its `validation/logs/` file |
 | what Cubby serves (base and adapters) | cubby-stack's built-in `cubby` preset; an adapter serves only after its order's gate and Cowork's yes (Nick's when it is served to the public) |

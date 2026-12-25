@@ -1,7 +1,7 @@
 Start or resume a CubbyLLM work order cleanly.
 
 Steps:
-1. Run `python tools/queue.py --for code-a` (or `--for code-b` if in the `agent-b` worktree) to see active, review, and ready-to-claim orders.
+1. Run `python tools/order_queue.py --for code-a` (or `--for code-b` if in the `agent-b` worktree) to see active, review, and ready-to-claim orders.
 2. Read `docs/inbox.local.md` (active notes only; do not load archive files unless a specific older note is referenced).
 3. Verify git branch and clean working tree (`git status`, `git branch --show-current`):
    - Code A must be on `master`.
