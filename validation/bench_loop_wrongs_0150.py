@@ -44,7 +44,8 @@ from loop_wrongs_0150_score import (day_of, live, norm, score, score_one, tier_o
 SET_SHA_PINNED = "f492a2d686ca33391923435b24217ad5a44afe9ba2570c6687052137becd54b5"   # registered 2026-12-23, before the read (order 0150, as amended)
 SET_SHA = None if os.environ.get("CB_0150_DRY") == "1" else SET_SHA_PINNED
 KEEP = ("kind", "answer", "verified", "reason", "tier", "seed", "plan", "refused", "reply", "clarify", "chose",
-        "placed_relation", "id_read")                    # 0154: the relation placed, when on; 0157: the read by id
+        "placed_relation", "id_read",                    # 0154: the relation placed, when on; 0157: the read by id
+        "branches")                                      # 0155 2d: each value said together, certified as its branch
 
 
 
