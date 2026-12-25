@@ -464,6 +464,21 @@ the ceiling is empty.
    its own job, and it comes before the long run's corpus is uploaded, because its only remedy is to drop
    documents. Code A sizes it first: which public test sets the 1B's reads report on, how each is matched in the
    token cache, and the CPU time. Cowork rules on the size. A read on a set that was not screened says so.
+6. **The two inventories and the screen's size (Code A, `7d795963`), ruled 2026-12-25:**
+   - **`conversation_new`: 0.82%.** 61.9M tokens can go in, so 0.82% is the most at 2 passes; 2% isn't
+     reachable. chatbot_arena's people's turns (1.8M tokens, a card that says "cc" with no version) stay out:
+     little to gain, and they are people's own messages.
+   - **`creative`: 1.33%, both tiers, each text marked with its tier.** 55.5M tokens where everyone named died
+     before 1929, and 44.8M more in Gutenberg's wider US public domain. 2 passes of the two is 1.33%; the 3%
+     planned would have been 8.1 passes of the first. These texts are in `books` too, without a world line. The
+     prototype's weights are not public, so the wider tier costs nothing here; a public trunk can drop it by its
+     mark.
+   - The share freed goes to the 13, as in (b).
+   - **The screen: approved at the size given.** 0100's scanner (13-token runs and whole sentences) over 19.7B
+     tokens, about 2.8 hours on 5 workers, CPU only. The sets: BLiMP and Destination B2 (the 1B's public reads),
+     and GSM8K, MATH, IFEval, IFBench, Mintaka, WebQuestions, NQ, SimpleQA and GPQA (the served reads). A flagged
+     document is left out when the upload is staged, and the count by source and set is reported.
+     - It states its memory before it starts. Over 8 GB, it waits for the card's reads to end.
 
 ## Out of scope
 - The reality world's laws and the imagine-or-build split (0145).

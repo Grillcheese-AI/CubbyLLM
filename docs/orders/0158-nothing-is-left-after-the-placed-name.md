@@ -1,5 +1,5 @@
 # 0158 — Nothing is left after the placed name
-status: open; taker: Code C; frozen at `1f88197f` and the salt given (2026-12-25); the acceptance read is next
+status: open; taker: Code C; frozen at `1f88197f`, the set pinned at `71ba3358`; the acceptance read is running (2026-12-25, 02:02)
 written: 2026-12-25 by Cowork · follows: 0157 (read, not passed), 0156, 0153 · hypothesis: H-E15 (the host places every entity)
 
 ## Why
@@ -181,6 +181,16 @@ all 1,200 whole.
     - The set of 430 is built once with the salt from a clean worktree at the frozen commit, the six spent
       sets' people out, its title class marked by eye from the labels only, its sha256 pinned and sent to Cowork
       before the first arm. Then the base arm, both flags, and the five regression reads.
+14. **The set's hash is taken (2026-12-25, 02:05).** sha256
+    `ba1986bd8e09b655b4e7f0fae03183832aaf1affbd7bea9ac38444f42b822a6a`, pinned at `71ba3358`, which changes only
+    the pinned hash and the title marks over the freeze.
+    - Built once with the salt from a clean worktree at the freeze; the six spent sets' 1,768 items are out.
+    - 50 a class for the six; the seventh 20 + 20; the eighth 30, 10 of them ", Jr."; the ninth 20 + 20; the
+      tenth 20, 10 a language.
+    - The title class, marked by eye from the labels only: 2 of 50 ("Prince Raj", "Sultan Sosnaliyev": the title
+      word is the given name).
+    - The reads started at 02:02 from a clean worktree at `71ba3358`: the base arm, both flags, then 0150's B,
+      0153's set, 0154's set, 0156's 360 and 0157's 360.
 
 ## Constraints
 - Rules in `CLAUDE.md` hold (flag-gated, < 300 lines a file, `__wiring__`, tests pin the claim, 0 wrong spoken).
