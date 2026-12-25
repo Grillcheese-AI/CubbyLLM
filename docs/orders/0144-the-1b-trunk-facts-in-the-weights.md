@@ -498,6 +498,11 @@ the ceiling is empty.
      it, fixed it with a test and ran the screen again.
    - **At staging:** the drop list is applied by its positions. The manifest records the list's sha256 and the
      passages and tokens left out by source.
+     - It applies at every staging, the small session's too.
+     - **The drop shifts positions in `entities`, which 0146's targets index** (5,066 passages, 559,524 tokens).
+       Approved as Code A proposes (inbox, 05:31): the targets are remapped by the same list; a mention inside a
+       dropped passage is left out and counted; the held-out tail is untouched, so the dev and held-out mentions
+       are the same ones. The manifest also records the sha256 of the staged shard and of the remapped targets.
 
 ## Out of scope
 - The reality world's laws and the imagine-or-build split (0145).

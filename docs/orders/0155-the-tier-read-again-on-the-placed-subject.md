@@ -166,6 +166,34 @@ The counts (`counts_0155g`, `counts_0155h`) are taken as Code C's note of 05:10 
    - **Added:** a value said that stands in the live source and not in the store makes the row a changed fact,
      counted apart with both sets of values, as the earlier scorers count one. A value that stands in neither is
      a wrong value, and the kill reads it.
+6. **The fresh set (05:40, on Code C's count of 05:31): the one-item rule stays; the spent pairs are left out,
+   not the spent items; a current class is as large as the rule gives, and its floors become rates.**
+   - **Counted:** leaving out every item of the spent sets leaves 24 of the 179 sovereign states. With the
+     one-item rule and the spent pairs out, the current pairs are 54 on capital, currency and official language
+     (8 English, 46 French) and 74 on the two head relations (11 and 63). The ended classes have room.
+   - **The current line class** is every pair the rule gives, about 54. Said plainly or "as of" with the store's
+     value: at least 80% of its rows. Said "at one point": at most 2%, rounded down. A wrong value: 0, kill.
+   - The head relations stay 40 current and 20 ended, reported. The ended line class stays 50. A class that
+     can't fill is read on what it has at the same rates, and the Report says its size.
+   - Leaving out the pairs is 0152's own rule. A state can come back with another relation.
+   - **What the read can then say:** its lines read names that name one item. In English that is few states: 13
+     current pairs in all, before anything is left out. An English question on a state mostly carries a shared
+     name, and it waits for the shared-name order.
+7. **A new wrong answer certified on a shared name, on 0152's spent set with the stage (Code C, 05:33).** "Who is
+   the head of state of Republic of Afghanistan?" was answered "Hibatullah Akhundzada".
+   - The name names 5 items, so the subject placement abstains. The relation placement gives the plan "head of
+     state", and the walk by name lands on today's Afghanistan. 0152's read refused it as `unknown_relation`.
+   - **So with `CB_PLACE_RELATION` a shared name can be answered where it was refused before.** No placement read
+     saw it: their sets hold names that name one item, and 0152's set was not among their regression sets.
+   - It is why the one-item rule stays on the line classes. The row goes to the shared-name order, with Siam
+     and Gambie.
+   - **Counted before a rule:** on every spent read with the stage, the rows where the relation is placed and the
+     subject is not on one item. How many answer now and were refused with the relation flag off; of those, how
+     many right and how many wrong.
+   - **The rule Cowork expects to write on that count (2e):** where the subject isn't placed on one item, the
+     relation placement changes nothing, and the turn runs as with the flag off. It is 2c's own sentence, "where
+     the name is shared, nothing changes until the shared-name order", held on the seat's path too.
+   - If 2e is built, the regression adds 0157's 360 and 0158's 430 with both placement flags: no row changes.
 
 ## Acceptance (pre-registered; 0152's lines, unchanged, read on the line classes)
 The set is pinned by hash and read once, from a clean worktree at the frozen commit.
