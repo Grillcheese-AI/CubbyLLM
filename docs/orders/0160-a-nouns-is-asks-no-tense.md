@@ -279,6 +279,78 @@ The set is pinned by hash and read once in each arm, from a clean worktree at th
       did X pass away?" reads as the past. All seven would be filed past.
     - "la ville natale de" is a noun the table lacks. The out-of-scope line says no name is written for it, and a
       form is a written wording: **your ruling.**
+- **Item 2, the build** (`020e5144`, all behind `CB_EVENT_WORDINGS`, off by default; off, the forms and the check
+  are as before, pinned in `tests/reasoning/test_event_wordings_0160.py`, 8 tests).
+  - **The forms, one by one, with their filing.** Nine wordings, as ruling 3 says, written once a gender where
+    French agrees: 14 new form strings. The two birthday forms are moved, not new: 11 wordings in all.
+
+    | relation | form | filing |
+    |---|---|---|
+    | place of birth | "Dans quelle ville est né {S} ?" / "… est née {S} ?" | past |
+    | place of birth | "{S} est né où ?" / "{S} est née où ?" | past |
+    | place of birth | "Où est-ce que {S} est né ?" / "… est née ?" | past |
+    | place of birth | "Quelle est la ville natale de {S} ?" | noun |
+    | place of birth | "What is {S}'s place of birth?" | noun |
+    | date of birth | "En quelle année est né {S} ?" / "… est née {S} ?" | past |
+    | date of birth | "What is {S}'s date of birth?" | noun |
+    | date of birth | "What is {S}'s birthday?", "When is {S}'s birthday?" | noun (moved from present) |
+    | place of death | "Où est décédé {S} ?" / "Où est décédée {S} ?" | past |
+    | place of death | "Where did {S} pass away?" | past |
+
+    No other form is added or moved; the 8 verb forms keep their present and future filing.
+  - **The check reads the matched form's filing** under the flag, as rule a does under the tier
+    (`statement_time.form_tense`). A noun filing passes the check, as a noun read by `noun_tense` does.
+  - **The noun rule** (`event_wordings.noun`): the relation's English label or alias from the property table, in
+    "the N of X" or "X's N". "Born in", "died" and the other verbs among the table's names never read as a noun:
+    the rule needs the article or the possessive (pinned on a made case).
+  - **A name is not an auxiliary** (`event_wordings.not_names`, in `tense_of`): a capitalised auxiliary-shaped word
+    after the first is read as a name's word, only in a question written with case. Count: 5 of 2,816 on the nine
+    sets, all a name's word (`counts_0160_aux_2026-12-25.json`).
+  - **The profile question** (`event_wordings.profile`, with `CB_PLACE_SUBJECT`): kept only when its entity is a
+    placed span, both compared without a leading article in either language. The 12 made questions keep their
+    path; "Où est décédé(e) X ?" goes to the form. With the flag alone the form comes first, since `ask.py` tries
+    the everyday restate before the profile shape.
+  - **Hooks:** one each in `everyday.py`, `statement_time.py`, `question_forms.py` and `ask.py`. `ask.py` stays at
+    308 lines (two lines edited in place, none added).
+- **Item 3, the harness and the development reads** (`b6ae8248`, `0900863b`, `35fba097`).
+  - `validation/bench_0160.py` (the two arms; `--flag-off`; each turn's time read kept), `builders/event_set_0160.py`
+    (ruling 7's 369), `builders/dev_0160.py` (the 150 spent rows), `validation/score_0160.py` (each rule on a made
+    case: `tests/validation/test_score_0160.py`, 7), `validation/regression_0160.py` (`test_regression_0160.py`, 2),
+    `validation/dev_read_0160.py`.
+  - **The development reads**, from a clean worktree at `b6ae8248` under the lock, 12:57:51-13:03:42
+    (`dev0160_{served,stage}_2026-12-25.jsonl`, `.score0160.json`, and `dev0160_2026-12-25.json`).
+    - No kill in either arm.
+    - The stage: 143 of 150 right; the other 7 are Madiha Kotb's 3, not judged (no one-item truth), and 4 live
+      values not the store's (Fred Testot, as on 0159's read; Kengo Kotani; Andy Currier twice).
+    - The served arm: 128 right, 2 live values not the store's, 3 not judged. All 17 refusals are first asks of a name the walk can't find without 0158's
+      placement: 10 "What is the birthplace of X?" (the seed lowercased; the turn learns the facts live and
+      refuses), 6 form rows (the fetch brings nothing), and Andy Currier's 1 misparse. All are right in the stage.
+    - On first asks with a form (100 rows): served 92 right, stage 98.
+    - The served birthday and date-of-birth rows are second asks of the same people, so the dev read gives no
+      served first-ask rate on them.
+- **Item 4, Cowork's fault and its fix** (`237abd6f`; ruling 11, 13:21).
+  - **The fault (Cowork, 13:09):** `noun()` took every English name of the relation, and "born" is one. So "Victor
+    Hugo's born where?" read as a noun, and the check passed the event's own verb in the present.
+  - **The fix, from the table alone** (`event_wordings.split`):
+    - the event's own nouns are the names that hold a word of their relation's label, or are its initials;
+    - their words of 4 letters or more are the event's noun words;
+    - a name is a noun when it holds one; otherwise it is a verb (born, born in/at/on, died, died in/on, killed in,
+      dead).
+    - `noun()` reads only nouns.
+    - `contracted()` reads "'s" before a verb as "is", so `noun_tense` gives the present.
+  - **The count** (`counts_0160_noun_2026-12-25.json`), the rule as built against the fix, with every event
+    relation: **no question differs** on the 2,040, the 320, the 206, the 150, or the nine sets with the probe
+    (2,856). So the flag-on regression reads at `35fba097` and the development reads stand.
+  - **Made cases**, refused with the flag, with the tier and without:
+    - "Victor Hugo's born where?" by `contracted`;
+    - "Where's Victor Hugo born?" by its everyday form's filing;
+    - "Where Is Victor Hugo born?" by `FORMS`' own form, the present (the capital "Is" is taken out by the auxiliary
+      rule, which that path never reaches).
+  - **Ruling 11:** the kill class gains "Where's X born?" and "X's born where?", 3 rows each, on people whose place
+    and date of birth the store holds: 30 rows in the class, 375 in the set (`2b5c80c5`). The scorer's kill rule is
+    pinned on a made case of each.
+  - **The builder's dry run** (a throwaway salt, into the scratchpad, never read): every class full, 295 people for
+    295 rows, 2 min 13 s.
 - **Commits:**
 - **Files:**
 - **Tests:**
