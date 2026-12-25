@@ -1,0 +1,110 @@
+# 0158 — Nothing is left after the placed name
+status: open; taker: Code C; the counts are put to Cowork before it is built
+written: 2026-12-25 by Cowork · follows: 0157 (read, not passed), 0156, 0153 · hypothesis: H-E15 (the host places every entity)
+
+## Why
+0157 was read once on a fresh set of 360. With both flags it answered 272 right against the base arm's 138, with
+0 wrong certified, 0 right answers lost, and no answer from a source without ids. One gate line was missed: a
+part of the name was seeded as the subject on 2 of 340 questions. Both were refused.
+- "Sir Hereward Wake, 13th Bt." was placed as two spans, "Sir Hereward Wake" and "Bt", and the seat seeded "bt".
+- "Jan Lauwryn Krafft (I)" was placed without "(I)".
+- **Every fresh read has shown a new shape of the same fault.** 3 names were cut on 0154's set (a question word, a
+  leading initial), 4 on 0156's (a leading article) and 2 on 0157's (what follows the name). None was answered
+  wrong. Each time the refusal came further down, at the seat or at the walk, and not from the placement.
+- **Rule 7 guards a name only in part.** It stops the placement when a capitalised word or an initial stands
+  directly beside the placed span. It doesn't read a number or a part in brackets, and it reads only the token
+  right beside the span.
+- **This is the third follow-up on the same line.** If the next fresh read shows yet another shape, the line
+  itself goes to Nick with the rows of the four reads, before any fifth read.
+- **What it brings:** Cubby takes the whole name a person wrote, or says it doesn't know that name. It never
+  answers about a piece of it. A conventional model reads a piece of a name as readily as the whole, and can't
+  tell that it did.
+
+## Build (Code C)
+1. **First the counts, written here before anything is built.** Offline, on the six spent sets (0150's, 0152's,
+   0153's, 0154's, 0156's and 0157's), with the placement as frozen in 0157:
+   a. the questions where a token stands between the end of the placed span and the next relation word, frame
+      word or the question's end: how many, the token by kind (a number or ordinal, an abbreviation, a bracketed
+      part, a capitalised word, another word), and what the turn did;
+   b. the right placements that a rule "any such token stops the placement" would stop, row by row;
+   c. on the store's people with a page: how many labels end in a number or ordinal, an abbreviation with a
+      period, or a bracketed part; and how many of those the placement places whole today (200 of each kind is
+      enough);
+   d. the same as a, for a token standing directly before the span that rule 7 doesn't stop: how many, by kind.
+      It says whether the front of a name needs anything.
+2. **Nothing is left after the placed name (under `CB_PLACE_SUBJECT`).** A token between the end of the placed
+   span and the next relation word, frame word or the question's end stops the placement, whatever its kind. The
+   turn is refused as `placement_stopped`, as in 0157.
+   - A second placed span there is such a token.
+   - Rule 7 stays as it is for the front.
+3. **A label is matched with its own end (under `CB_PLACE_SUBJECT`).** The lengthen step reads a label's last
+   number, abbreviation or bracketed part as part of the label, so that such a name is placed whole and answered,
+   not only stopped.
+   - How it is done is Code C's, on count c. No list of abbreviations.
+4. **Development on spent sets only,** 0157's 360 among them. Rules written after a row was seen are counted and
+   listed; rules 2 and 3 are the first two.
+5. **The fresh set, from 0156's builder with one class added, with a new salt Cowork gives after the freeze:**
+   400 questions.
+   - 360 built as 0157's: 300 as in 0154, the seventh class of 40, the eighth class of 20 made names.
+   - **A ninth class of 40: names whose label ends in a number or ordinal, an abbreviation with a period, or a
+     bracketed part,** sized by count c. Place and date of birth, 10 a language and relation. Only labels that
+     name one item.
+   - The six spent sets' people are out.
+   - Read twice the same day from a clean worktree at the frozen commit: the base arm (`CB_PLACE_SUBJECT` alone),
+     then both flags. The history files are beside the reads when they are scored.
+
+## Acceptance (pre-registered; 0157's lines unchanged, read on 380 with the ninth class)
+- **Tests:** flags off byte-identical; "Sir Hereward Wake, 13th Bt." and "Jan Lauwryn Krafft (I)" are placed whole
+  or stopped, never in part; a number, an abbreviation, a bracketed part and a second span after the placed span
+  each stop it; a name with nothing after it is placed as before.
+- **A wrong answer certified: 0, on all 380. Kill: one.** `value_right` (0150's) is not changed.
+- **A value said on any of the 20 made names: 0. Kill: one.** Refused and asked back are both right.
+- **An answer on a placed question whose walked fact carries no id: 0, on all 400.**
+- **A relation's words seeded as the subject: 0 of 380.**
+- **A word of a placed name seeded as the subject: 0 of 380.**
+- **The subject placed on the right item:** no class under 30 of its 50 questions; the seventh class and the
+  ninth class not under 24 of 40.
+- **The relation placed,** on the birth questions where the seat wrote a plan: at least 95% in English and 90% in
+  French.
+- **The two relations not developed on:** the relation placed on at least 80% of the questions where the seat
+  wrote a plan, as 0154's scorer counts it.
+- **Answered right, French birth:** at least 60 of 120. **English birth:** at least the base arm's count, and at
+  least 100 of 120. Both on the 300 built as in 0154.
+- **The walked entity is the placed subject,** on every question that is walked, as 0154's scorer counts it from
+  the history file beside the read.
+- **Against the base arm:** no right answer lost, no new wrong.
+- **Regression, at the frozen commit, with both flags:** 0150's B, 0153's set, 0154's set, 0156's 360 and
+  0157's 360, read again. No new wrong answer, and no question answered right before that is refused now.
+  - Rows that counts a and b show will change are listed in the Report before the freeze, each with its reason.
+    A listed row may change. 0157's two rows are the first.
+- **Counted apart:** a fact that changed on live Wikidata since the store was written, with both values and the
+  item's id.
+- **Reported, no line:** the placements the new rule stops, by the kind of token; refusals by reason and
+  language; the answers that came from the store; `wikidata.ERRORS` an arm; the times; the meta's dirty files;
+  and what refused 0157's `r_frame_last_13` as `time_mismatch`.
+- **If it passes:** both flags still stay off for users until Nick's yes.
+
+## Constraints
+- Rules in `CLAUDE.md` hold (flag-gated, < 300 lines a file, `__wiring__`, tests pin the claim, 0 wrong spoken).
+- No hand-written list of relation words, frame words or abbreviations.
+- No model and no translation in the placement.
+- 0043's "nothing is ranked" holds. The set keeps only labels that name one item.
+- No rule is fitted on 0157's 360 beyond what this order names; it is a development set now.
+
+## Out of scope
+- **The served preset's world chain with the flags off** (wikikg read before the live source): Nick's.
+- **The front of a name, beyond rule 7,** unless count d shows a need. Then it is ruled before the freeze.
+- Shared names: their own order, after Nick's word.
+- The seat's French (`no_plan` on French dates): the seats' order for the 1B, and 0145.
+- The past-or-present tier: 0155. Its read waits for this one, and `CB_PLACE_RELATION` is part of its stage only
+  if this order is accepted.
+
+## Report
+<!-- Claude Code fills this in, then sets status: review -->
+- **Commits:**
+- **Files:**
+- **Tests:**
+- **Measured:** <against each acceptance line>
+- **Not verified here:**
+- **Found on the way:**
+- **Questions:**

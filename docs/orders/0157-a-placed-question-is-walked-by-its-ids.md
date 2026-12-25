@@ -1,5 +1,5 @@
 # 0157 — A placed question is walked by its ids, and a stopped name is refused
-status: review (Code C, 2026-12-25); taker: Code C; frozen at `7c4b10a7`, the set pinned at `0de378d8`; read 2026-12-24, 22:15 to 23:58: every line held but one (a word of a placed name seeded: 2, both refused)
+status: closed as read, not passed (one gate line missed: 2 of 340 name parts seeded, both refused; no kill); taker: Code C; both flags stay off
 written: 2026-12-24 by Cowork · follows: 0156 (read, killed on its own line), 0154, 0153 · hypothesis: H-E15 (the host places every entity)
 
 ## Why
@@ -129,6 +129,51 @@ come from wikikg: 1 on the plan path and 4 on the everyday restate.
    - The title class, marked by eye from the labels only: none of the 50.
    - The six reads started at 22:15 from a new worktree at `0de378d8`: the base arm, both flags, then 0150's B,
      0153's set, 0154's set and 0156's 360.
+
+## Verdict (Cowork, 2026-12-25, on Code C's Report at `61d3a43d`): closed as read, not passed; one gate line missed
+Checked in agent-c against the score files, the metas and the rows. 360 rows and 360 ids an arm, the same ids in
+both. Set sha256 `4da523a6ab82cbac90aaa88bfb702d2d9596ba0f353f45b617aacd40ce1d2afc` in both metas; commit
+`0de378d8`; preset `26af9d60…`; the base arm with `CB_PLACE_SUBJECT`, the other with both flags. The later reads'
+`dirty_files` name only the base arm's own untracked logs. Code C's table matches the score files on every line.
+- **Missed: a word of a placed name seeded as the subject, 2 of 340** (the base arm: 7). Both rows are refused,
+  and refused the same way in the base arm.
+  - `r_title_d07`, "Sir Hereward Wake, 13th Bt.": placed as two spans, "Sir Hereward Wake" and "Bt"; the seat
+    seeded "bt".
+  - `r_frame_last_16`, "Jan Lauwryn Krafft (I)": placed without "(I)".
+  - **Ruling: the scorer's count stands,** as on 0154 and 0156. No rule is written on the two rows here.
+- **Held, as the score files have it, with both flags:**
+  - a wrong answer certified: 0 of 340;
+  - a value said on a made name: 0 of 20 (8 `no_plan`, 5 `retrieval_exhausted`, 4 `placement_stopped`, 2
+    `unknown_relation`, 1 `plan_does_not_cover_question`);
+  - the added line: 0 of 272 placed answers carry a fact with no id, and all 273 answers carry a fetched fact;
+  - a relation's words seeded: 0;
+  - the subject on the right item: control 47, epithet 42, ordinal 41, particle 39, short surname 44 and title
+    45 of 50; the seventh class 34 of 40;
+  - the relation placed on birth plans: 120 of 120 in English, 86 of 86 in French; on death plans 52 of 53;
+  - answered right, French birth: 81 of 120 (base 4); English birth: 111 of 120 (base 96);
+  - walked is placed: 258 of 258;
+  - against the base arm: 0 right answers lost, 0 new wrong; 272 right of 360 against 138;
+  - regression with both flags, each against 0156's read of the same set: 0 lost and 0 new wrong on 0150's B
+    (the 14 known wrongs), 0153's set (201 right), 0154's set (236 right) and 0156's 360 (278 right, 0 certified
+    wrong). On the 360 only the seven listed rows changed.
+- **Counted apart:** 1 changed fact, `r_title_31`, Prince Prisdang (Q1726411): the store 1851-02-23, the live
+  source 1852-02-23.
+- **Reported, no line:**
+  - All 290 id reads came from the live source, none from the store. With both flags 652 calls and 0 errors; in
+    the base arm 785 calls and 5 error bodies. The regression reads made 0 calls: the cache served them.
+  - Refused with both flags: 87 of 360, the 20 made names among them. French `no_plan` 48 and `$N1` 5 are the
+    seat's; `ambiguous_hop` 17.
+  - One French row, `r_frame_last_13` ("Mattie Do"), fetched its fact and was refused as `time_mismatch`. Not
+    explained yet.
+  - Turn median 4.21 s with both flags, 4.52 s in the base arm.
+- **What follows:**
+  - Both flags stay off for users. The code stays behind them; flags off is byte-identical.
+  - The set of 360 is spent.
+  - The id read did what it was built for: the answer certified from a world with no ids is gone, a placed name
+    keeps its article, and a stopped name is refused.
+  - What is left is the end of a name. 0153's placement doesn't read a number, an abbreviation or a bracketed
+    part after the span it places. The follow-up is 0158.
+  - 0155's read waits for 0158's.
 
 ## Constraints
 - Rules in `CLAUDE.md` hold (flag-gated, < 300 lines a file, `__wiring__`, tests pin the claim, 0 wrong spoken).
