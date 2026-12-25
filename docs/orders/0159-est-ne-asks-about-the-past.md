@@ -1,5 +1,5 @@
 # 0159 — A French birth question in its everyday wording: "est né" asks about the past
-status: in progress (Code C, 2026-12-25); taker: Code C; the counts are ruled (09:12); building the three rules, the span count of 3c first
+status: open; taker: Code C; built (`cd5b0692`, `03bf1d9e`); the regression holds on three reads; a look at the present class and one more read, then the freeze
 written: 2026-12-25 by Cowork · follows: 0155 (passed, one row's reading corrected after the freeze), 0158 · hypothesis: H-F2 (its M3, temporal worlds)
 
 ## Why
@@ -125,7 +125,7 @@ the eight sets, and Code C's table adds up on every row. Nothing was built.
    | seen | "Quel est le lieu de naissance de X ?" | 30 | right, at least 21 |
    | control | "Where was X born?" | 20 | right, at least 18 |
    | control | "Quel était le lieu de naissance de X ?" | 20 | right, at least 15 |
-   | the present stays the present | "De quoi est fait(e) X ?" | 20 | read as the present, 20 of 20. **Kill: one read as the past** |
+   | the present stays the present | "De quoi est fait(e) X ?" | 20 | ruling 9: every row reached is read as the present, with a floor on the rows reached. **Kill: one read as the past** |
    | dates, reported | "Quand est né(e) X ?", "Quand X est-il né / est-elle née ?", "Quelle est la date de naissance de X ?" | 20 each | none |
    | unseen, reported | written by Cowork after the freeze: French 60, English 20 | 80 | none |
 
@@ -139,6 +139,48 @@ the eight sets, and Code C's table adds up on every row. Nothing was built.
 6. **Before the freeze:** development reads on the 20 spent French rows and the regression of the Acceptance; the
    scorer's rules each run on a made case (item 5 of the build); the full suite. Then the freeze, Cowork's salt
    and the unseen wordings, the pin, and the one read.
+7. **The span count holds, and the build is taken (2026-12-25, 09:40; `cd5b0692`, `03bf1d9e`).**
+   - **The count, before the rule was built:** 2,496 questions on the spent sets. 10 runs begin at a frame word,
+     all "Où". None names an item whole. With the word out, all 10 are on the row's own item. No right placement
+     is lost, and no name lands on another item (`span_count_0159_2026-12-25.json`; Cowork read it).
+   - **Cowork read the diff under `cubbyllm/`.** Rules a and b and the 8 forms run only under
+     `CB_STATEMENT_TIME`. Rule c runs only under `CB_PLACE_SUBJECT`, and only where a store lookup is given. The
+     noun rule reads the property table's French label and aliases. No wording is written but the 8 forms.
+   - **The development read on the 20 spent French rows:** clean at `03bf1d9e`, with the stage. 20 of 20 right.
+     Each was placed on the person, read by id, and read in the past by the time check. Cowork read the rows.
+   - **One read is added to the regression.** Rule c also runs with the tier off, and 0158 was read before it
+     existed. So 0158's 430 is read with the two placement flags alone and compared with `acc0158_new`: no row
+     changes on the answer and the reason.
+   - Where a wording's `m` and `f` differ, the set draws only people whose sex the store states once. `m` is the
+     masculine.
+   - "De quoi est fait X ?" is written with "fait" on every row: the store gives no grammatical gender, and the
+     forms hold both. Its line reads the tense.
+   - The bench keeps the tense each time check took (`time_read`), by a wrapper in `validation/`. Nothing in
+     `cubbyllm` changes for it.
+8. **The regression holds on its three reads (2026-12-25, 10:22).** Clean at `03bf1d9e`, the three flags, each
+   set's hash. Cowork compared each read row by row with 0155's stage read of the same set, on the answer and the
+   reason.
+   - **0155's 206:** 10 rows changed, the French birth rows, from refused (`time_mismatch`) to answered. Each
+     says the place the first read had in hand. No other row changed. 0155's two kills: 0 and 0. The time check
+     read the present on 84 rows and the past on 20, the birth rows; 102 rows don't reach it.
+   - **0157's 360:** 0 rows changed.
+   - **0158's 430:** 10 rows changed, the French "Où X est-il né(e) ?" rows, from `no_plan` to answered, all
+     right. No other row changed.
+   - Still to read before the freeze: 0158's 430 with the two placement flags alone (ruling 7).
+9. **The present class's line is restated before the freeze (2026-12-25, 10:22).** The reason: a turn that never
+   reaches the time check reads no tense, so "20 of 20 read as the present" can fall short where the tense has
+   no part. Code C raised it before any row of the class was read.
+   - **The kill is unchanged: one row read as the past.**
+   - **The line:** every row that reaches the time check is read as the present. The rows that don't reach it
+     are counted and reported.
+   - **A floor on the rows that reach it**, so the kill has rows to read. It is set from a look: 10 rows of the
+     class drawn with another salt, read once with the stage, then added to the spent pairs. The floor on the 20
+     is twice the look's count of rows reached, less 4, and not under 5. If fewer than 5 of the 10 reach the
+     check, the class is not frozen as it is, and Code C says what stops the rows.
+   - **The class draws labels that begin with a capital letter and have at most four words.** Its 71,374 pairs
+     hold artworks with long titles in lower case, which the placement doesn't read as a name. The class reads
+     the tense, and a name that isn't placed never reaches it. Code C gives the count left.
+   - Its answers are under the kill on a wrong answer certified, like every class.
 
 ## Acceptance (pre-registered; the floors are set from the counts, before the freeze)
 The set is pinned by hash and read once, from a clean worktree at the frozen commit, with 0155's stage.
