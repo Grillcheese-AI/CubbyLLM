@@ -397,7 +397,7 @@ The set is pinned by hash and read once in each arm, from a clean worktree at th
   - **The builder's dry run** (a throwaway salt, into the scratchpad, never read): every class full, 295 people for
     295 rows, 2 min 13 s.
 - **The freeze** (2026-12-25, 13:55): `79d56548`, master merged in. The full suite at it: 4,041 passed, 59 skipped,
-  9 min 40 s, with no other session's run on the machine noted. The code under test is the fix (`237abd6f`); nothing
+  9 min 40 s. The code under test is the fix (`237abd6f`); nothing
   under `cubbyllm/` changes after it. The pin (the set's hash in `bench_0160.SET_SHA_PINNED`) is the one commit after.
 - **Commits:**
 - **Files:**
