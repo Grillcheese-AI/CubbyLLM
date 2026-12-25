@@ -152,6 +152,30 @@ Read against `counts_0160_2026-12-25.json` in agent-c. Nothing was built.
      first). So "Où est décédé(e) X ?" keeps its line in the served arm too.
    - **The controls' lines are ruling 7's floors.** The Acceptance's sentence is rewritten to say so. Cowork may
      change a floor after the development reads, before the freeze, dated and with the reason.
+10. **The development reads, and a fault found in review (2026-12-25, 13:10).**
+    - **Two reads on 150 spent rows**, clean at `b6ae8248`: the probe's 40, 0159's 80 unseen and its 30 "Où est
+      né(e)" rows. Cowork read the metas and counted the outcomes. No wrong answer certified in either arm.
+      - **The served preset with the flag alone:** 132 answered, 18 refused.
+      - **The stage with the flag:** 150 answered.
+    - **Rows with a form, asked for the first time** (100 rows, Code C's count): the served arm 92 right, 2
+      changed facts, 6 refused; the stage 98 right, 2 changed facts. The 6 are names the walk by name can't find
+      (Thomás Grob, Yutaka Ohashi, Iván Domínguez, Tiémoko Konaté, Adolf Láng, Cyrille Besset). The stage reads
+      them by id.
+    - **"What is the birthplace of X?"**: the stage 18 right and 2 changed facts of 20. The served arm 9 of 20,
+      each a second ask answered from a fact an earlier turn of the read had learned. The fresh set asks each
+      person once.
+    - **The served arm's birthday and date-of-birth rows were second asks too** (27 right, 3 not judged). They
+      don't show its first-ask rate. The fresh set does.
+    - **The floors of ruling 7 are not changed.** None is shown unmeetable. The thinnest: the served arm's "X est
+      né(e) où ?" and "Where did X pass away?", 8 of 10 each against 11 of 15.
+    - **A fault in the build, found by Cowork reading `020e5144`: the possessive shape reads a verb as a noun.**
+      The table's names for place of birth hold "born", so "X's N" matches "Victor Hugo's born where?", where
+      "'s" is "is". The check would then read no tense on the event's own verb in the present, against ruling 3
+      and Nick's rule. It is fixed in the rule before the freeze, with no word written, and three made cases are
+      pinned as the present: that one, "Where's Victor Hugo born?" and "Where Is Victor Hugo born?".
+    - **The regression's four reads run at `35fba097`, before that fix.** They stand if a count shows the fix
+      changes the noun rule's answer on no question of their sets. Otherwise the two reads with the flag on run
+      again.
 
 ## Acceptance (pre-registered; the classes and floors are set from the counts, before the freeze)
 The set is pinned by hash and read once in each arm, from a clean worktree at the frozen commit.
