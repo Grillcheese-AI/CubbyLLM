@@ -613,4 +613,7 @@ The set is pinned by hash and read once, from a clean worktree at the frozen com
 - **Measured:** <against each acceptance line>
 - **Not verified here:**
 - **Found on the way:**
+  - The pod runner's test (order 0045's) raced on Windows: its poller read `pod_state.json` while the runner's local
+    copy held it, and the full suite failed once on it. It is fixed in the test (`00b78b8f`), not in the runner.
+  - 0150's scorer reads a tier it doesn't know as plain (above). It is left as it is: 0150's reads were scored with it.
 - **Questions:**
