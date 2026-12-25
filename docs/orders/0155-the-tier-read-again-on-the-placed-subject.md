@@ -166,6 +166,47 @@ The counts (`counts_0155g`, `counts_0155h`) are taken as Code C's note of 05:10 
    - **Added:** a value said that stands in the live source and not in the store makes the row a changed fact,
      counted apart with both sets of values, as the earlier scorers count one. A value that stands in neither is
      a wrong value, and the kill reads it.
+6. **The fresh set (05:40, on Code C's count of 05:31): the one-item rule stays; the spent pairs are left out,
+   not the spent items; a current class is as large as the rule gives, and its floors become rates.**
+   - **Counted:** leaving out every item of the spent sets leaves 24 of the 179 sovereign states. With the
+     one-item rule and the spent pairs out, the current pairs are 54 on capital, currency and official language
+     (8 English, 46 French) and 74 on the two head relations (11 and 63). The ended classes have room.
+   - **The current line class** is every pair the rule gives, about 54. Said plainly or "as of" with the store's
+     value: at least 80% of its rows. Said "at one point": at most 2%, rounded down. A wrong value: 0, kill.
+   - The head relations stay 40 current and 20 ended, reported. The ended line class stays 50. A class that
+     can't fill is read on what it has at the same rates, and the Report says its size.
+   - Leaving out the pairs is 0152's own rule. A state can come back with another relation.
+   - **What the read can then say:** its lines read names that name one item. In English that is few states: 13
+     current pairs in all, before anything is left out. An English question on a state mostly carries a shared
+     name, and it waits for the shared-name order.
+7. **A new wrong answer certified on a shared name, on 0152's spent set with the stage (Code C, 05:33).** "Who is
+   the head of state of Republic of Afghanistan?" was answered "Hibatullah Akhundzada".
+   - The name names 5 items in the store, none of them today's Afghanistan. 0152's read refused the question as
+     `unknown_relation`. It is why the one-item rule stays on the line classes.
+   - **Cowork's first reading was wrong, and stood here for 20 minutes (`ecd482c8`):** that the relation flag had
+     answered it. Code C counted (`counts_0155j`, inbox 05:42), and the count says otherwise.
+   - **The relation flag is not the cause.** At a name not placed on one item, `place_relation.apply` returns the
+     seat's relations unchanged. On the reads of 0154, 0156, 0157 and 0158, the relation flag answers 0 such rows
+     that the subject flag alone refused.
+   - **The subject flag moved the row, and the walk made it wrong.** 0152's seat seeded "head of state" and
+     refused. With `CB_PLACE_SUBJECT` the seat is offered the name whole, and the walk runs.
+     - On 0152's set with the stage, 23 such rows answer that 0152's read refused: 21 right, 1 changed fact
+       (Chile), and this wrong one.
+     - **The wrong one, as Code C traced it in the turn's history:** hop 0's paraphrase tier (`TripleIndex.hop`)
+       serves the facts of the entity at every " of " split of the tail, so "republic of afghanistan" was cut to
+       "afghanistan". The fact it served had been learned 4½ minutes earlier in the same session, from a question
+       on today's Afghanistan. Nothing was fetched on the turn, so the answer depends on the order of the read.
+     - The path predates both flags. Over every read whose history is kept, it answered once: this row.
+     - Cowork reads the row's history when the development logs land.
+   - **2e, ruled: under `CB_PLACE_SUBJECT`, hop 0's paraphrase tier never serves a split that cuts inside a name
+     placed whole.** It is 0153's rule 4, "a word inside a placed name is never offered on its own", carried from
+     the seat to the walk.
+     - Built once the count over the three development reads is in, and only if it changes no right turn.
+       Otherwise Code C stops and tells Cowork.
+     - Then 0152's development read is run again. The other two stand on the count.
+     - The regression adds 0157's 360 and 0158's 430 with both placement flags: no row changes.
+   - **The 21 right answers are on names several items share, walked by name.** That gain is the subject flag's,
+     from 0153 on. Whether a shared name may be answered that way is the shared-name question, and it is Nick's.
 
 ## Acceptance (pre-registered; 0152's lines, unchanged, read on the line classes)
 The set is pinned by hash and read once, from a clean worktree at the frozen commit.

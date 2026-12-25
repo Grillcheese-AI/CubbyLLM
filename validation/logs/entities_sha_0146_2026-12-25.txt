@@ -1,0 +1,6 @@
+order 0146 (item 3's positions index the entity shard the pair trains on): full sha256 of both copies, 2026-12-25
+0109's entities shard ($CUBBY_DATASETS/shards_0109/_entities_only/entities.u32):
+  601dccfb62469164c73b54102c7e2834ff3e5e72d939f09bd398398a8c9f651c  4,919,888,768 bytes
+c3's fixed share, the copy the pair's corpus is staged from (token_cache_c3_fixed/entities.u32):
+  601dccfb62469164c73b54102c7e2834ff3e5e72d939f09bd398398a8c9f651c  4,919,888,768 bytes
+equal: yes
