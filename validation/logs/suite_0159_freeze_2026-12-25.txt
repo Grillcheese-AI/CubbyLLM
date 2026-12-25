@@ -1,0 +1,11 @@
+order 0159: the full suite on the frozen tree (6c8ccafb's code; the checkout at d0b7e8a1, docs only beyond it), python -m pytest tests
+
+run 1, 514.56 s, ended by 11:31 (OMP_NUM_THREADS=6), the last lines kept (tail -4; its traceback was not kept):
+FAILED tests/validation/test_pod_runner.py::test_every_phase_runs_and_writes_its_outputs_then_a_kill_mid_arm_resumes_from_the_remote
+1 failed, 3956 passed, 92 skipped, 73 warnings in 514.56s (0:08:34)
+
+the failing test alone afterwards, 3 runs: 6 passed (the module), 1 passed, 1 passed
+
+run 2, 11:35 to 11:45 (OMP_NUM_THREADS=3, beside the set's build), the whole output kept; its last line:
+3957 passed, 92 skipped, 73 warnings in 579.46s (0:09:39)
+FAILED or ERROR lines in run 2: 0
