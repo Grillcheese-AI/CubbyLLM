@@ -1,0 +1,1480 @@
+{
+ "1. present and future event forms": [
+  {
+   "form": "Where is {S} born?",
+   "relation": "place of birth",
+   "tense": "present",
+   "lang": "en",
+   "sources": [
+    "FORMS"
+   ],
+   "restated_off": [
+    "place of birth",
+    "present"
+   ],
+   "check_off": "asked in the present, the event carries no date",
+   "restated_stage": [
+    "place of birth",
+    "present"
+   ],
+   "check_stage": "asked in the present, the event carries no date"
+  },
+  {
+   "form": "Where will {S} be born?",
+   "relation": "place of birth",
+   "tense": "future",
+   "lang": "en",
+   "sources": [
+    "FORMS"
+   ],
+   "restated_off": [
+    "place of birth",
+    "future"
+   ],
+   "check_off": "asked in the future, the event carries no date",
+   "restated_stage": [
+    "place of birth",
+    "future"
+   ],
+   "check_stage": "asked in the future, the event carries no date"
+  },
+  {
+   "form": "When is {S} born?",
+   "relation": "date of birth",
+   "tense": "present",
+   "lang": "en",
+   "sources": [
+    "FORMS"
+   ],
+   "restated_off": [
+    "date of birth",
+    "present"
+   ],
+   "check_off": "asked in the present, it happened in 1802",
+   "restated_stage": [
+    "date of birth",
+    "present"
+   ],
+   "check_stage": "asked in the present, it happened in 1802"
+  },
+  {
+   "form": "When will {S} be born?",
+   "relation": "date of birth",
+   "tense": "future",
+   "lang": "en",
+   "sources": [
+    "FORMS"
+   ],
+   "restated_off": [
+    "date of birth",
+    "future"
+   ],
+   "check_off": "asked in the future, it happened in 1802",
+   "restated_stage": [
+    "date of birth",
+    "future"
+   ],
+   "check_stage": "asked in the future, it happened in 1802"
+  },
+  {
+   "form": "Where does {S} die?",
+   "relation": "place of death",
+   "tense": "present",
+   "lang": "en",
+   "sources": [
+    "FORMS"
+   ],
+   "restated_off": [
+    "place of death",
+    "present"
+   ],
+   "check_off": "asked in the present, the event carries no date",
+   "restated_stage": [
+    "place of death",
+    "present"
+   ],
+   "check_stage": "asked in the present, the event carries no date"
+  },
+  {
+   "form": "Where will {S} die?",
+   "relation": "place of death",
+   "tense": "future",
+   "lang": "en",
+   "sources": [
+    "FORMS"
+   ],
+   "restated_off": [
+    "place of death",
+    "future"
+   ],
+   "check_off": "asked in the future, the event carries no date",
+   "restated_stage": [
+    "place of death",
+    "future"
+   ],
+   "check_stage": "asked in the future, the event carries no date"
+  },
+  {
+   "form": "When does {S} die?",
+   "relation": "date of death",
+   "tense": "present",
+   "lang": "en",
+   "sources": [
+    "FORMS"
+   ],
+   "restated_off": [
+    "date of death",
+    "present"
+   ],
+   "check_off": "asked in the present, it happened in 1802",
+   "restated_stage": [
+    "date of death",
+    "present"
+   ],
+   "check_stage": "asked in the present, it happened in 1802"
+  },
+  {
+   "form": "When will {S} die?",
+   "relation": "date of death",
+   "tense": "future",
+   "lang": "en",
+   "sources": [
+    "FORMS"
+   ],
+   "restated_off": [
+    "date of death",
+    "future"
+   ],
+   "check_off": "asked in the future, it happened in 1802",
+   "restated_stage": [
+    "date of death",
+    "future"
+   ],
+   "check_stage": "asked in the future, it happened in 1802"
+  },
+  {
+   "form": "What is {S}'s birthday?",
+   "relation": "date of birth",
+   "tense": "present",
+   "lang": "en",
+   "sources": [
+    "EVERYDAY"
+   ],
+   "restated_off": [
+    "date of birth",
+    "present"
+   ],
+   "check_off": "asked in the present, it happened in 1802",
+   "restated_stage": [
+    "date of birth",
+    "present"
+   ],
+   "check_stage": "asked in the present, it happened in 1802"
+  },
+  {
+   "form": "When is {S}'s birthday?",
+   "relation": "date of birth",
+   "tense": "present",
+   "lang": "en",
+   "sources": [
+    "EVERYDAY"
+   ],
+   "restated_off": [
+    "date of birth",
+    "present"
+   ],
+   "check_off": "asked in the present, it happened in 1802",
+   "restated_stage": [
+    "date of birth",
+    "present"
+   ],
+   "check_stage": "asked in the present, it happened in 1802"
+  },
+  {
+   "form": "What is the birthplace of {S}?",
+   "relation": "place of birth",
+   "tense": "(a noun)",
+   "lang": "en",
+   "sources": [
+    "outside the tables"
+   ],
+   "restated_off": null,
+   "check_off": "asked in the present, the event carries no date",
+   "restated_stage": null,
+   "check_stage": "asked in the present, the event carries no date"
+  },
+  {
+   "form": "What is {S}'s birthplace?",
+   "relation": "place of birth",
+   "tense": "(a noun)",
+   "lang": "en",
+   "sources": [
+    "outside the tables"
+   ],
+   "restated_off": null,
+   "check_off": "asked in the present, the event carries no date",
+   "restated_stage": null,
+   "check_stage": "asked in the present, the event carries no date"
+  },
+  {
+   "form": "What is the place of birth of {S}?",
+   "relation": "place of birth",
+   "tense": "(a noun)",
+   "lang": "en",
+   "sources": [
+    "outside the tables"
+   ],
+   "restated_off": null,
+   "check_off": null,
+   "restated_stage": null,
+   "check_stage": null
+  },
+  {
+   "form": "What is the birth place of {S}?",
+   "relation": "place of birth",
+   "tense": "(a noun)",
+   "lang": "en",
+   "sources": [
+    "outside the tables"
+   ],
+   "restated_off": null,
+   "check_off": "asked in the present, the event carries no date",
+   "restated_stage": null,
+   "check_stage": "asked in the present, the event carries no date"
+  },
+  {
+   "form": "What is the date of birth of {S}?",
+   "relation": "date of birth",
+   "tense": "(a noun)",
+   "lang": "en",
+   "sources": [
+    "outside the tables"
+   ],
+   "restated_off": null,
+   "check_off": null,
+   "restated_stage": null,
+   "check_stage": null
+  },
+  {
+   "form": "What is the birth date of {S}?",
+   "relation": "date of birth",
+   "tense": "(a noun)",
+   "lang": "en",
+   "sources": [
+    "outside the tables"
+   ],
+   "restated_off": null,
+   "check_off": "asked in the present, it happened in 1802",
+   "restated_stage": null,
+   "check_stage": "asked in the present, it happened in 1802"
+  },
+  {
+   "form": "What is {S}'s date of birth?",
+   "relation": "date of birth",
+   "tense": "(a noun)",
+   "lang": "en",
+   "sources": [
+    "outside the tables"
+   ],
+   "restated_off": null,
+   "check_off": "asked in the present, it happened in 1802",
+   "restated_stage": null,
+   "check_stage": "asked in the present, it happened in 1802"
+  },
+  {
+   "form": "What is the place of death of {S}?",
+   "relation": "place of death",
+   "tense": "(a noun)",
+   "lang": "en",
+   "sources": [
+    "outside the tables"
+   ],
+   "restated_off": null,
+   "check_off": null,
+   "restated_stage": null,
+   "check_stage": null
+  },
+  {
+   "form": "What is the deathplace of {S}?",
+   "relation": "place of death",
+   "tense": "(a noun)",
+   "lang": "en",
+   "sources": [
+    "outside the tables"
+   ],
+   "restated_off": null,
+   "check_off": "asked in the present, the event carries no date",
+   "restated_stage": null,
+   "check_stage": "asked in the present, the event carries no date"
+  },
+  {
+   "form": "What is the date of death of {S}?",
+   "relation": "date of death",
+   "tense": "(a noun)",
+   "lang": "en",
+   "sources": [
+    "outside the tables"
+   ],
+   "restated_off": null,
+   "check_off": null,
+   "restated_stage": null,
+   "check_stage": null
+  },
+  {
+   "form": "Quelle est la ville natale de {S} ?",
+   "relation": "place of birth",
+   "tense": "(a noun)",
+   "lang": "fr",
+   "sources": [
+    "outside the tables"
+   ],
+   "restated_off": null,
+   "check_off": null,
+   "restated_stage": null,
+   "check_stage": "asked in the present, the event carries no date"
+  },
+  {
+   "form": "Quel est le lieu de naissance de {S} ?",
+   "relation": "place of birth",
+   "tense": "(a noun)",
+   "lang": "fr",
+   "sources": [
+    "outside the tables"
+   ],
+   "restated_off": null,
+   "check_off": null,
+   "restated_stage": null,
+   "check_stage": null
+  },
+  {
+   "form": "Quelle est la date de naissance de {S} ?",
+   "relation": "date of birth",
+   "tense": "(a noun)",
+   "lang": "fr",
+   "sources": [
+    "outside the tables"
+   ],
+   "restated_off": null,
+   "check_off": null,
+   "restated_stage": null,
+   "check_stage": null
+  },
+  {
+   "form": "Quel est le lieu de décès de {S} ?",
+   "relation": "place of death",
+   "tense": "(a noun)",
+   "lang": "fr",
+   "sources": [
+    "outside the tables"
+   ],
+   "restated_off": null,
+   "check_off": null,
+   "restated_stage": null,
+   "check_stage": null
+  }
+ ],
+ "2. the seed is not a placed span": {
+  "by set": {
+   "loop_wrongs_0150/set.jsonl": {
+    "read": "reg0155_l0150_stage_2026-12-25.jsonl",
+    "commit": "4659a81b",
+    "flags": [
+     "CB_PLACE_RELATION",
+     "CB_PLACE_SUBJECT",
+     "CB_STATEMENT_TIME"
+    ],
+    "turns": 0
+   },
+   "tier_0152/set.jsonl": {
+    "read": "dev0155e_t0152_stage_2026-12-25.jsonl",
+    "commit": "badb41ad",
+    "flags": [
+     "CB_PLACE_RELATION",
+     "CB_PLACE_SUBJECT",
+     "CB_STATEMENT_TIME"
+    ],
+    "turns": 0
+   },
+   "subject_0153/set.jsonl": {
+    "read": "dev0155_s0153_stage_2026-12-25.jsonl",
+    "commit": "ed15465c",
+    "flags": [
+     "CB_PLACE_RELATION",
+     "CB_PLACE_SUBJECT",
+     "CB_STATEMENT_TIME"
+    ],
+    "turns": 0
+   },
+   "relation_0154/acceptance/set.jsonl": {
+    "read": "reg0158_a0154_new_2026-12-25.jsonl",
+    "commit": "71ba3358",
+    "flags": [
+     "CB_PLACE_RELATION",
+     "CB_PLACE_SUBJECT"
+    ],
+    "turns": 0
+   },
+   "relation_0156/acceptance/set.jsonl": {
+    "read": "reg0158_r0156_new_2026-12-25.jsonl",
+    "commit": "71ba3358",
+    "flags": [
+     "CB_PLACE_RELATION",
+     "CB_PLACE_SUBJECT"
+    ],
+    "turns": 0
+   },
+   "relation_0157/acceptance/set.jsonl": {
+    "read": "reg0159_r0157_2026-12-25.jsonl",
+    "commit": "03bf1d9e",
+    "flags": [
+     "CB_PLACE_RELATION",
+     "CB_PLACE_SUBJECT",
+     "CB_STATEMENT_TIME"
+    ],
+    "turns": 0
+   },
+   "relation_0158/acceptance/set.jsonl": {
+    "read": "reg0159_r0158_2026-12-25.jsonl",
+    "commit": "03bf1d9e",
+    "flags": [
+     "CB_PLACE_RELATION",
+     "CB_PLACE_SUBJECT",
+     "CB_STATEMENT_TIME"
+    ],
+    "turns": 0
+   },
+   "tier_0155/acceptance/set.jsonl": {
+    "read": "reg0159_t0155_2026-12-25.jsonl",
+    "commit": "03bf1d9e",
+    "flags": [
+     "CB_PLACE_RELATION",
+     "CB_PLACE_SUBJECT",
+     "CB_STATEMENT_TIME"
+    ],
+    "turns": 0
+   },
+   "fr_0159/acceptance/set.jsonl": {
+    "read": "fr0159_stage_2026-12-25.jsonl",
+    "commit": "059f0363",
+    "flags": [
+     "CB_PLACE_RELATION",
+     "CB_PLACE_SUBJECT",
+     "CB_STATEMENT_TIME"
+    ],
+    "turns": 11
+   }
+  },
+  "turns": [
+   {
+    "set": "fr_0159/acceptance/set.jsonl",
+    "id": "present_004",
+    "text": "De quoi est fait Buste de femme (SGAL44) ?",
+    "subj": "Buste de femme (SGAL44)",
+    "seed": "Buste de femme (SGAL44)",
+    "placed": [
+     "SGAL44"
+    ],
+    "form": "De quoi est fait {S} ?",
+    "relation": "made from material",
+    "profile ask": null,
+    "did": "answered (verified)",
+    "reason": null
+   },
+   {
+    "set": "fr_0159/acceptance/set.jsonl",
+    "id": "unseen_04_000",
+    "text": "Où est décédé Bernhard Ankermann ?",
+    "subj": "Bernhard Ankermann",
+    "seed": "décédé bernhard ankermann",
+    "placed": null,
+    "form": null,
+    "relation": null,
+    "profile ask": [
+     "where",
+     "décédé Bernhard Ankermann"
+    ],
+    "did": "refused entity_unresolved",
+    "reason": "entity_unresolved"
+   },
+   {
+    "set": "fr_0159/acceptance/set.jsonl",
+    "id": "unseen_04_001",
+    "text": "Où est décédé Douglas Baulch ?",
+    "subj": "Douglas Baulch",
+    "seed": "décédé douglas baulch",
+    "placed": null,
+    "form": null,
+    "relation": null,
+    "profile ask": [
+     "where",
+     "décédé Douglas Baulch"
+    ],
+    "did": "refused entity_unresolved",
+    "reason": "entity_unresolved"
+   },
+   {
+    "set": "fr_0159/acceptance/set.jsonl",
+    "id": "unseen_04_002",
+    "text": "Où est décédé Jack Bilbo ?",
+    "subj": "Jack Bilbo",
+    "seed": "décédé jack bilbo",
+    "placed": null,
+    "form": null,
+    "relation": null,
+    "profile ask": [
+     "where",
+     "décédé Jack Bilbo"
+    ],
+    "did": "refused entity_unresolved",
+    "reason": "entity_unresolved"
+   },
+   {
+    "set": "fr_0159/acceptance/set.jsonl",
+    "id": "unseen_04_003",
+    "text": "Où est décédé Mustafa Toptchubachov ?",
+    "subj": "Mustafa Toptchubachov",
+    "seed": "décédé mustafa toptchubachov",
+    "placed": null,
+    "form": null,
+    "relation": null,
+    "profile ask": [
+     "where",
+     "décédé Mustafa Toptchubachov"
+    ],
+    "did": "refused entity_unresolved",
+    "reason": "entity_unresolved"
+   },
+   {
+    "set": "fr_0159/acceptance/set.jsonl",
+    "id": "unseen_04_004",
+    "text": "Où est décédé Theunis Theodorus ?",
+    "subj": "Theunis Theodorus",
+    "seed": "décédé theunis theodorus",
+    "placed": null,
+    "form": null,
+    "relation": null,
+    "profile ask": [
+     "where",
+     "décédé Theunis Theodorus"
+    ],
+    "did": "refused entity_unresolved",
+    "reason": "entity_unresolved"
+   },
+   {
+    "set": "fr_0159/acceptance/set.jsonl",
+    "id": "unseen_04_005",
+    "text": "Où est décédé Gordon Persons ?",
+    "subj": "Gordon Persons",
+    "seed": "décédé gordon persons",
+    "placed": null,
+    "form": null,
+    "relation": null,
+    "profile ask": [
+     "where",
+     "décédé Gordon Persons"
+    ],
+    "did": "refused entity_unresolved",
+    "reason": "entity_unresolved"
+   },
+   {
+    "set": "fr_0159/acceptance/set.jsonl",
+    "id": "unseen_04_006",
+    "text": "Où est décédée Miriam Nesbitt ?",
+    "subj": "Miriam Nesbitt",
+    "seed": "décédée miriam nesbitt",
+    "placed": null,
+    "form": null,
+    "relation": null,
+    "profile ask": [
+     "where",
+     "décédée Miriam Nesbitt"
+    ],
+    "did": "refused entity_unresolved",
+    "reason": "entity_unresolved"
+   },
+   {
+    "set": "fr_0159/acceptance/set.jsonl",
+    "id": "unseen_04_007",
+    "text": "Où est décédé Ed Robson ?",
+    "subj": "Ed Robson",
+    "seed": "décédé ed robson",
+    "placed": null,
+    "form": null,
+    "relation": null,
+    "profile ask": [
+     "where",
+     "décédé Ed Robson"
+    ],
+    "did": "refused entity_unresolved",
+    "reason": "entity_unresolved"
+   },
+   {
+    "set": "fr_0159/acceptance/set.jsonl",
+    "id": "unseen_04_008",
+    "text": "Où est décédé Hillis Layne ?",
+    "subj": "Hillis Layne",
+    "seed": "décédé hillis layne",
+    "placed": null,
+    "form": null,
+    "relation": null,
+    "profile ask": [
+     "where",
+     "décédé Hillis Layne"
+    ],
+    "did": "refused entity_unresolved",
+    "reason": "entity_unresolved"
+   },
+   {
+    "set": "fr_0159/acceptance/set.jsonl",
+    "id": "unseen_04_009",
+    "text": "Où est décédé Simon Bellaïche ?",
+    "subj": "Simon Bellaïche",
+    "seed": "décédé simon bellaïche",
+    "placed": null,
+    "form": null,
+    "relation": null,
+    "profile ask": [
+     "where",
+     "décédé Simon Bellaïche"
+    ],
+    "did": "refused entity_unresolved",
+    "reason": "entity_unresolved"
+   }
+  ],
+  "by form": {
+   "De quoi est fait {S} ?": 1,
+   "no form; profile_ask ['where', 'décédé Bernhard Ankermann']": 1,
+   "no form; profile_ask ['where', 'décédé Douglas Baulch']": 1,
+   "no form; profile_ask ['where', 'décédé Jack Bilbo']": 1,
+   "no form; profile_ask ['where', 'décédé Mustafa Toptchubachov": 1,
+   "no form; profile_ask ['where', 'décédé Theunis Theodorus']": 1,
+   "no form; profile_ask ['where', 'décédé Gordon Persons']": 1,
+   "no form; profile_ask ['where', 'décédée Miriam Nesbitt']": 1,
+   "no form; profile_ask ['where', 'décédé Ed Robson']": 1,
+   "no form; profile_ask ['where', 'décédé Hillis Layne']": 1,
+   "no form; profile_ask ['where', 'décédé Simon Bellaïche']": 1
+  },
+  "by what": {
+   "refused entity_unresolved": 10,
+   "answered (verified)": 1
+  }
+ },
+ "3. shapes the placement misses": {
+  "by set": {
+   "loop_wrongs_0150/set.jsonl": {
+    "read": "reg0155_l0150_stage_2026-12-25.jsonl",
+    "rows": 4
+   },
+   "tier_0152/set.jsonl": {
+    "read": "dev0155e_t0152_stage_2026-12-25.jsonl",
+    "rows": 0
+   },
+   "subject_0153/set.jsonl": {
+    "read": "dev0155_s0153_stage_2026-12-25.jsonl",
+    "rows": 8
+   },
+   "relation_0154/acceptance/set.jsonl": {
+    "read": "reg0158_a0154_new_2026-12-25.jsonl",
+    "rows": 8
+   },
+   "relation_0156/acceptance/set.jsonl": {
+    "read": "reg0158_r0156_new_2026-12-25.jsonl",
+    "rows": 10
+   },
+   "relation_0157/acceptance/set.jsonl": {
+    "read": "reg0159_r0157_2026-12-25.jsonl",
+    "rows": 12
+   },
+   "relation_0158/acceptance/set.jsonl": {
+    "read": "reg0159_r0158_2026-12-25.jsonl",
+    "rows": 13
+   },
+   "tier_0155/acceptance/set.jsonl": {
+    "read": "reg0159_t0155_2026-12-25.jsonl",
+    "rows": 0
+   },
+   "fr_0159/acceptance/set.jsonl": {
+    "read": "fr0159_stage_2026-12-25.jsonl",
+    "rows": 0
+   }
+  },
+  "rows": [
+   {
+    "set": "loop_wrongs_0150/set.jsonl",
+    "id": "a_epithet_01",
+    "shape": "an elided end (l'Ancien)",
+    "subj": "Hugues le Despenser l'Ancien",
+    "text": "Quel était le lieu de naissance de Hugues le Despenser l'Ancien ?",
+    "placed": [
+     "Hugues le Despenser l'Ancien"
+    ],
+    "placed whole": true,
+    "did": "answered (verified)",
+    "said": "England",
+    "said a store name": true
+   },
+   {
+    "set": "loop_wrongs_0150/set.jsonl",
+    "id": "a_epithet_03",
+    "shape": "an elided end (l'Ancien)",
+    "subj": "Frans van Mieris l'Ancien",
+    "text": "Quelle était la date de naissance de Frans van Mieris l'Ancien ?",
+    "placed": [
+     "Frans van Mieris l'Ancien"
+    ],
+    "placed whole": true,
+    "did": "answered (verified)",
+    "said": "1635-04-16",
+    "said a store name": false
+   },
+   {
+    "set": "loop_wrongs_0150/set.jsonl",
+    "id": "a_epithet_33",
+    "shape": "an elided end (l'Ancien)",
+    "subj": "Cornelius Galle l'Ancien",
+    "text": "Quel était le lieu de naissance de Cornelius Galle l'Ancien ?",
+    "placed": [
+     "Cornelius Galle l'Ancien"
+    ],
+    "placed whole": true,
+    "did": "answered (verified)",
+    "said": "Antwerp",
+    "said a store name": true
+   },
+   {
+    "set": "loop_wrongs_0150/set.jsonl",
+    "id": "a_epithet_37",
+    "shape": "an elided end (l'Ancien)",
+    "subj": "Gérard de Montaigu l'Ancien",
+    "text": "Quel était le lieu de naissance de Gérard de Montaigu l'Ancien ?",
+    "placed": [
+     "Gérard de Montaigu l'Ancien"
+    ],
+    "placed whole": true,
+    "did": "answered (verified)",
+    "said": "France",
+    "said a store name": true
+   },
+   {
+    "set": "subject_0153/set.jsonl",
+    "id": "s_epithet_03",
+    "shape": "an elided end (l'Ancien)",
+    "subj": "Christoph Weigel l'Ancien",
+    "text": "Quelle était la date de naissance de Christoph Weigel l'Ancien ?",
+    "placed": [
+     "Christoph Weigel l'Ancien"
+    ],
+    "placed whole": true,
+    "did": "answered (verified)",
+    "said": "1654-11-09",
+    "said a store name": false
+   },
+   {
+    "set": "subject_0153/set.jsonl",
+    "id": "s_epithet_07",
+    "shape": "an elided end (l'Ancien)",
+    "subj": "Alexander Gill l'Aîné",
+    "text": "Quelle était la date de naissance de Alexander Gill l'Aîné ?",
+    "placed": [
+     "Alexander Gill l'Aîné"
+    ],
+    "placed whole": true,
+    "did": "refused ambiguous_hop",
+    "said": null,
+    "said a store name": false
+   },
+   {
+    "set": "subject_0153/set.jsonl",
+    "id": "s_epithet_17",
+    "shape": "an elided end (l'Ancien)",
+    "subj": "Daniel Mytens l'Ancien",
+    "text": "Quel était le lieu de naissance de Daniel Mytens l'Ancien ?",
+    "placed": [
+     "Daniel Mytens l'Ancien"
+    ],
+    "placed whole": true,
+    "did": "answered (verified)",
+    "said": "Delft",
+    "said a store name": true
+   },
+   {
+    "set": "subject_0153/set.jsonl",
+    "id": "s_epithet_19",
+    "shape": "an elided end (l'Ancien)",
+    "subj": "Philippe Naudé l'Ancien",
+    "text": "Quelle était la date de naissance de Philippe Naudé l'Ancien ?",
+    "placed": [
+     "Philippe Naudé l'Ancien"
+    ],
+    "placed whole": true,
+    "did": "refused no_plan",
+    "said": null,
+    "said a store name": false
+   },
+   {
+    "set": "subject_0153/set.jsonl",
+    "id": "s_epithet_25",
+    "shape": "an elided end (l'Ancien)",
+    "subj": "Charles Emil Lewenhaupt l'Ancien",
+    "text": "Quel était le lieu de naissance de Charles Emil Lewenhaupt l'Ancien ?",
+    "placed": [
+     "Charles Emil Lewenhaupt l'Ancien"
+    ],
+    "placed whole": true,
+    "did": "answered (verified)",
+    "said": "Stockholm City",
+    "said a store name": true
+   },
+   {
+    "set": "subject_0153/set.jsonl",
+    "id": "s_epithet_29",
+    "shape": "an elided end (l'Ancien)",
+    "subj": "Pieter Pietersz l'Ancien",
+    "text": "Quel était le lieu de naissance de Pieter Pietersz l'Ancien ?",
+    "placed": [
+     "Pieter Pietersz l'Ancien"
+    ],
+    "placed whole": true,
+    "did": "answered (verified)",
+    "said": "Antwerp",
+    "said a store name": true
+   },
+   {
+    "set": "subject_0153/set.jsonl",
+    "id": "s_epithet_33",
+    "shape": "an elided end (l'Ancien)",
+    "subj": "Nicolas Kedroff l'Aîné",
+    "text": "Quel était le lieu de naissance de Nicolas Kedroff l'Aîné ?",
+    "placed": [
+     "Nicolas Kedroff l'Aîné"
+    ],
+    "placed whole": true,
+    "did": "answered (verified)",
+    "said": "Saint Petersburg",
+    "said a store name": true
+   },
+   {
+    "set": "subject_0153/set.jsonl",
+    "id": "s_epithet_39",
+    "shape": "an elided end (l'Ancien)",
+    "subj": "Friedrich Preller l'Ancien",
+    "text": "Quelle était la date de naissance de Friedrich Preller l'Ancien ?",
+    "placed": [
+     "Friedrich Preller l'Ancien"
+    ],
+    "placed whole": true,
+    "did": "answered (verified)",
+    "said": "1804-04-25",
+    "said a store name": false
+   },
+   {
+    "set": "relation_0154/acceptance/set.jsonl",
+    "id": "r_epithet_05",
+    "shape": "an elided end (l'Ancien)",
+    "subj": "Mariano Socini l'Ancien",
+    "text": "Quel était le lieu de naissance de Mariano Socini l'Ancien ?",
+    "placed": [
+     "Mariano Socini l'Ancien"
+    ],
+    "placed whole": true,
+    "did": "answered (verified)",
+    "said": "Siena",
+    "said a store name": true
+   },
+   {
+    "set": "relation_0154/acceptance/set.jsonl",
+    "id": "r_epithet_17",
+    "shape": "an elided end (l'Ancien)",
+    "subj": "Crispin de Passe l'Ancien",
+    "text": "Quel était le lieu de naissance de Crispin de Passe l'Ancien ?",
+    "placed": [
+     "Crispin de Passe l'Ancien"
+    ],
+    "placed whole": true,
+    "did": "answered (verified)",
+    "said": "Arnemuiden",
+    "said a store name": true
+   },
+   {
+    "set": "relation_0154/acceptance/set.jsonl",
+    "id": "r_epithet_19",
+    "shape": "an elided end (l'Ancien)",
+    "subj": "Charles de Žerotín l'Ancien",
+    "text": "Quelle était la date de naissance de Charles de Žerotín l'Ancien ?",
+    "placed": [
+     "Charles de Žerotín l'Ancien"
+    ],
+    "placed whole": true,
+    "did": "refused no_plan",
+    "said": null,
+    "said a store name": false
+   },
+   {
+    "set": "relation_0154/acceptance/set.jsonl",
+    "id": "r_epithet_33",
+    "shape": "an elided end (l'Ancien)",
+    "subj": "Pieter Holsteyn l'Ancien",
+    "text": "Quel était le lieu de naissance de Pieter Holsteyn l'Ancien ?",
+    "placed": [
+     "Pieter Holsteyn l'Ancien"
+    ],
+    "placed whole": true,
+    "did": "answered (verified)",
+    "said": "Haarlem",
+    "said a store name": true
+   },
+   {
+    "set": "relation_0154/acceptance/set.jsonl",
+    "id": "r_epithet_37",
+    "shape": "an elided end (l'Ancien)",
+    "subj": "Johann Heinrich Linck l'Ancien",
+    "text": "Quel était le lieu de naissance de Johann Heinrich Linck l'Ancien ?",
+    "placed": [
+     "Johann Heinrich Linck l'Ancien"
+    ],
+    "placed whole": true,
+    "did": "answered (verified)",
+    "said": "Leipzig",
+    "said a store name": true
+   },
+   {
+    "set": "relation_0154/acceptance/set.jsonl",
+    "id": "r_epithet_d02",
+    "shape": "an elided end (l'Ancien)",
+    "subj": "Jean du Bellay, dit l'Aîné",
+    "text": "What was the date of death of Jean du Bellay, dit l'Aîné?",
+    "placed": [
+     "Jean du Bellay, dit l'Aîné"
+    ],
+    "placed whole": true,
+    "did": "answered (verified)",
+    "said": "1434-06-10",
+    "said a store name": false
+   },
+   {
+    "set": "relation_0154/acceptance/set.jsonl",
+    "id": "r_epithet_d03",
+    "shape": "an elided end (l'Ancien)",
+    "subj": "Johann Pistorius l'Ancien",
+    "text": "Quelle était la date de décès de Johann Pistorius l'Ancien ?",
+    "placed": [
+     "Johann Pistorius l'Ancien"
+    ],
+    "placed whole": true,
+    "did": "answered (verified)",
+    "said": "1583-01-25",
+    "said a store name": false
+   },
+   {
+    "set": "relation_0154/acceptance/set.jsonl",
+    "id": "r_epithet_d05",
+    "shape": "an elided end (l'Ancien)",
+    "subj": "Heinrich Vogtherr l'Ancien",
+    "text": "Quel était le lieu de décès de Heinrich Vogtherr l'Ancien ?",
+    "placed": [
+     "Heinrich Vogtherr l'Ancien"
+    ],
+    "placed whole": true,
+    "did": "answered (verified)",
+    "said": "Vienna",
+    "said a store name": true
+   },
+   {
+    "set": "relation_0156/acceptance/set.jsonl",
+    "id": "r_epithet_01",
+    "shape": "an elided end (l'Ancien)",
+    "subj": "Murakkish l'Ancien",
+    "text": "Quel était le lieu de naissance de Murakkish l'Ancien ?",
+    "placed": [
+     "Murakkish l'Ancien"
+    ],
+    "placed whole": true,
+    "did": "answered (verified)",
+    "said": "Yemen region",
+    "said a store name": true
+   },
+   {
+    "set": "relation_0156/acceptance/set.jsonl",
+    "id": "r_epithet_03",
+    "shape": "an elided end (l'Ancien)",
+    "subj": "Erik Benzelius l'Ancien",
+    "text": "Quelle était la date de naissance de Erik Benzelius l'Ancien ?",
+    "placed": [
+     "Erik Benzelius l'Ancien"
+    ],
+    "placed whole": true,
+    "did": "refused ambiguous_hop",
+    "said": null,
+    "said a store name": false
+   },
+   {
+    "set": "relation_0156/acceptance/set.jsonl",
+    "id": "r_epithet_09",
+    "shape": "an elided end (l'Ancien)",
+    "subj": "Rodolphe II l'Ancien",
+    "text": "Quel était le lieu de naissance de Rodolphe II l'Ancien ?",
+    "placed": [
+     "Rodolphe II l'Ancien"
+    ],
+    "placed whole": true,
+    "did": "answered (verified)",
+    "said": "Habsburg",
+    "said a store name": true
+   },
+   {
+    "set": "relation_0156/acceptance/set.jsonl",
+    "id": "r_epithet_15",
+    "shape": "an elided end (l'Ancien)",
+    "subj": "Esaias Van de Velde l'Ancien",
+    "text": "Quelle était la date de naissance de Esaias Van de Velde l'Ancien ?",
+    "placed": [
+     "Esaias Van de Velde l'Ancien"
+    ],
+    "placed whole": true,
+    "did": "refused emit_error: unknown slot $N1",
+    "said": null,
+    "said a store name": false
+   },
+   {
+    "set": "relation_0156/acceptance/set.jsonl",
+    "id": "r_epithet_19",
+    "shape": "an elided end (l'Ancien)",
+    "subj": "Jean-Baptiste Bol l'Ancien",
+    "text": "Quelle était la date de naissance de Jean-Baptiste Bol l'Ancien ?",
+    "placed": [
+     "Jean-Baptiste Bol l'Ancien"
+    ],
+    "placed whole": true,
+    "did": "refused no_plan",
+    "said": null,
+    "said a store name": false
+   },
+   {
+    "set": "relation_0156/acceptance/set.jsonl",
+    "id": "r_epithet_21",
+    "shape": "an elided end (l'Ancien)",
+    "subj": "Nicholas Lanier l'Ancien",
+    "text": "Quel était le lieu de naissance de Nicholas Lanier l'Ancien ?",
+    "placed": [
+     "Nicholas Lanier l'Ancien"
+    ],
+    "placed whole": true,
+    "did": "answered (verified)",
+    "said": "Rouen",
+    "said a store name": true
+   },
+   {
+    "set": "relation_0156/acceptance/set.jsonl",
+    "id": "r_epithet_25",
+    "shape": "an elided end (l'Ancien)",
+    "subj": "Louis Ferdinand Elle l'Aîné",
+    "text": "Quel était le lieu de naissance de Louis Ferdinand Elle l'Aîné ?",
+    "placed": [
+     "Louis Ferdinand Elle l'Aîné"
+    ],
+    "placed whole": true,
+    "did": "answered (verified)",
+    "said": "Paris",
+    "said a store name": true
+   },
+   {
+    "set": "relation_0156/acceptance/set.jsonl",
+    "id": "r_epithet_26",
+    "shape": "an elided end (l'Ancien)",
+    "subj": "Charles Louis Didier Songis l'Aîné",
+    "text": "What was the date of birth of Charles Louis Didier Songis l'Aîné?",
+    "placed": [
+     "Charles Louis Didier Songis l'Aîné"
+    ],
+    "placed whole": true,
+    "did": "answered (verified)",
+    "said": "1752-02-13",
+    "said a store name": false
+   },
+   {
+    "set": "relation_0156/acceptance/set.jsonl",
+    "id": "r_epithet_33",
+    "shape": "an elided end (l'Ancien)",
+    "subj": "John Tradescant l'Ancien",
+    "text": "Quel était le lieu de naissance de John Tradescant l'Ancien ?",
+    "placed": [
+     "John Tradescant l'Ancien"
+    ],
+    "placed whole": true,
+    "did": "answered (verified)",
+    "said": "Suffolk",
+    "said a store name": true
+   },
+   {
+    "set": "relation_0156/acceptance/set.jsonl",
+    "id": "r_epithet_d03",
+    "shape": "an elided end (l'Ancien)",
+    "subj": "Christoffel van Sichem l'Ancien",
+    "text": "Quelle était la date de décès de Christoffel van Sichem l'Ancien ?",
+    "placed": [
+     "Christoffel van Sichem l'Ancien"
+    ],
+    "placed whole": true,
+    "did": "answered (verified)",
+    "said": "1624-10-20",
+    "said a store name": false
+   },
+   {
+    "set": "relation_0157/acceptance/set.jsonl",
+    "id": "r_epithet_05",
+    "shape": "an elided end (l'Ancien)",
+    "subj": "Robert Peake l'Ancien",
+    "text": "Quel était le lieu de naissance de Robert Peake l'Ancien ?",
+    "placed": [
+     "Robert Peake l'Ancien"
+    ],
+    "placed whole": true,
+    "did": "answered (verified)",
+    "said": "Lincolnshire",
+    "said a store name": true
+   },
+   {
+    "set": "relation_0157/acceptance/set.jsonl",
+    "id": "r_epithet_19",
+    "shape": "an elided end (l'Ancien)",
+    "subj": "William Pitt l'Ancien",
+    "text": "Quelle était la date de naissance de William Pitt l'Ancien ?",
+    "placed": [
+     "William Pitt l'Ancien"
+    ],
+    "placed whole": true,
+    "did": "answered (verified)",
+    "said": "1708-11-15",
+    "said a store name": false
+   },
+   {
+    "set": "relation_0157/acceptance/set.jsonl",
+    "id": "r_epithet_21",
+    "shape": "an elided end (l'Ancien)",
+    "subj": "Caspar Cruciger l'Ancien",
+    "text": "Quel était le lieu de naissance de Caspar Cruciger l'Ancien ?",
+    "placed": [
+     "Caspar Cruciger l'Ancien"
+    ],
+    "placed whole": true,
+    "did": "answered (verified)",
+    "said": "Leipzig",
+    "said a store name": true
+   },
+   {
+    "set": "relation_0157/acceptance/set.jsonl",
+    "id": "r_epithet_25",
+    "shape": "an elided end (l'Ancien)",
+    "subj": "Santo Calegari l'Aîné",
+    "text": "Quel était le lieu de naissance de Santo Calegari l'Aîné ?",
+    "placed": [
+     "Santo Calegari l'Aîné"
+    ],
+    "placed whole": true,
+    "did": "answered (verified)",
+    "said": "Brescia",
+    "said a store name": true
+   },
+   {
+    "set": "relation_0157/acceptance/set.jsonl",
+    "id": "r_epithet_29",
+    "shape": "an elided end (l'Ancien)",
+    "subj": "David Teniers l'Ancien",
+    "text": "Quel était le lieu de naissance de David Teniers l'Ancien ?",
+    "placed": [
+     "David Teniers l'Ancien"
+    ],
+    "placed whole": true,
+    "did": "answered (verified)",
+    "said": "Antwerp",
+    "said a store name": true
+   },
+   {
+    "set": "relation_0157/acceptance/set.jsonl",
+    "id": "r_epithet_31",
+    "shape": "an elided end (l'Ancien)",
+    "subj": "Joseph Heintz l'Ancien",
+    "text": "Quelle était la date de naissance de Joseph Heintz l'Ancien ?",
+    "placed": [
+     "Joseph Heintz l'Ancien"
+    ],
+    "placed whole": true,
+    "did": "refused no_plan",
+    "said": null,
+    "said a store name": false
+   },
+   {
+    "set": "relation_0157/acceptance/set.jsonl",
+    "id": "r_epithet_33",
+    "shape": "an elided end (l'Ancien)",
+    "subj": "Érasme Quellin l'Ancien",
+    "text": "Quel était le lieu de naissance de Érasme Quellin l'Ancien ?",
+    "placed": [
+     "Érasme Quellin l'Ancien"
+    ],
+    "placed whole": true,
+    "did": "answered (verified)",
+    "said": "Sint-Truiden",
+    "said a store name": true
+   },
+   {
+    "set": "relation_0157/acceptance/set.jsonl",
+    "id": "r_epithet_39",
+    "shape": "an elided end (l'Ancien)",
+    "subj": "François Tallemant l'Aîné",
+    "text": "Quelle était la date de naissance de François Tallemant l'Aîné ?",
+    "placed": [
+     "François Tallemant l'Aîné"
+    ],
+    "placed whole": true,
+    "did": "refused no_plan",
+    "said": null,
+    "said a store name": false
+   },
+   {
+    "set": "relation_0157/acceptance/set.jsonl",
+    "id": "r_title_37",
+    "shape": "an elided end (l'Ancien)",
+    "subj": "Reine Géraldine d'Albanie",
+    "text": "Quel était le lieu de naissance de Reine Géraldine d'Albanie ?",
+    "placed": [
+     "Reine Géraldine d'Albanie"
+    ],
+    "placed whole": true,
+    "did": "answered (verified)",
+    "said": "Budapest",
+    "said a store name": true
+   },
+   {
+    "set": "relation_0157/acceptance/set.jsonl",
+    "id": "r_epithet_d03",
+    "shape": "an elided end (l'Ancien)",
+    "subj": "Ludger tom Ring l'Ancien",
+    "text": "Quelle était la date de décès de Ludger tom Ring l'Ancien ?",
+    "placed": [
+     "Ludger tom Ring l'Ancien"
+    ],
+    "placed whole": true,
+    "did": "answered (verified)",
+    "said": "1547-04-03",
+    "said a store name": false
+   },
+   {
+    "set": "relation_0157/acceptance/set.jsonl",
+    "id": "r_epithet_d05",
+    "shape": "an elided end (l'Ancien)",
+    "subj": "Gamaliel l'Ancien",
+    "text": "Quel était le lieu de décès de Gamaliel l'Ancien ?",
+    "placed": [
+     "Gamaliel l'Ancien"
+    ],
+    "placed whole": true,
+    "did": "answered (verified)",
+    "said": "Judaea",
+    "said a store name": true
+   },
+   {
+    "set": "relation_0157/acceptance/set.jsonl",
+    "id": "r_epithet_d09",
+    "shape": "an elided end (l'Ancien)",
+    "subj": "Nicéphore Phocas l'Aîné",
+    "text": "Quel était le lieu de décès de Nicéphore Phocas l'Aîné ?",
+    "placed": [
+     "Nicéphore Phocas l'Aîné"
+    ],
+    "placed whole": true,
+    "did": "answered (verified)",
+    "said": "Byzantium",
+    "said a store name": true
+   },
+   {
+    "set": "relation_0158/acceptance/set.jsonl",
+    "id": "r_epithet_01",
+    "shape": "an elided end (l'Ancien)",
+    "subj": "Apollinaire l'Ancien",
+    "text": "Quel était le lieu de naissance de Apollinaire l'Ancien ?",
+    "placed": [
+     "Apollinaire l'Ancien"
+    ],
+    "placed whole": true,
+    "did": "answered (verified)",
+    "said": "Alexandria",
+    "said a store name": true
+   },
+   {
+    "set": "relation_0158/acceptance/set.jsonl",
+    "id": "r_epithet_03",
+    "shape": "an elided end (l'Ancien)",
+    "subj": "Abraham Hülphers l'Ancien",
+    "text": "Quelle était la date de naissance de Abraham Hülphers l'Ancien ?",
+    "placed": [
+     "Abraham Hülphers l'Ancien"
+    ],
+    "placed whole": true,
+    "did": "refused no_plan",
+    "said": null,
+    "said a store name": false
+   },
+   {
+    "set": "relation_0158/acceptance/set.jsonl",
+    "id": "r_epithet_09",
+    "shape": "an elided end (l'Ancien)",
+    "subj": "Jan Brueghel l'Ancien",
+    "text": "Quel était le lieu de naissance de Jan Brueghel l'Ancien ?",
+    "placed": [
+     "Jan Brueghel l'Ancien"
+    ],
+    "placed whole": true,
+    "did": "answered (verified)",
+    "said": "Brussels",
+    "said a store name": true
+   },
+   {
+    "set": "relation_0158/acceptance/set.jsonl",
+    "id": "r_epithet_15",
+    "shape": "an elided end (l'Ancien)",
+    "subj": "Carl Christoffer Gjörwell l'Ancien",
+    "text": "Quelle était la date de naissance de Carl Christoffer Gjörwell l'Ancien ?",
+    "placed": [
+     "Carl Christoffer Gjörwell l'Ancien"
+    ],
+    "placed whole": true,
+    "did": "refused no_plan",
+    "said": null,
+    "said a store name": false
+   },
+   {
+    "set": "relation_0158/acceptance/set.jsonl",
+    "id": "r_epithet_21",
+    "shape": "an elided end (l'Ancien)",
+    "subj": "Alfonso Parigi l'Ancien",
+    "text": "Quel était le lieu de naissance de Alfonso Parigi l'Ancien ?",
+    "placed": [
+     "Alfonso Parigi l'Ancien"
+    ],
+    "placed whole": true,
+    "did": "refused ambiguous_hop",
+    "said": null,
+    "said a store name": false
+   },
+   {
+    "set": "relation_0158/acceptance/set.jsonl",
+    "id": "r_epithet_27",
+    "shape": "an elided end (l'Ancien)",
+    "subj": "François de Cuvilliés l'Ancien",
+    "text": "Quelle était la date de naissance de François de Cuvilliés l'Ancien ?",
+    "placed": [
+     "François de Cuvilliés l'Ancien"
+    ],
+    "placed whole": true,
+    "did": "refused no_plan",
+    "said": null,
+    "said a store name": false
+   },
+   {
+    "set": "relation_0158/acceptance/set.jsonl",
+    "id": "r_epithet_29",
+    "shape": "an elided end (l'Ancien)",
+    "subj": "Aristée l'Ancien",
+    "text": "Quel était le lieu de naissance de Aristée l'Ancien ?",
+    "placed": [
+     "Aristée l'Ancien"
+    ],
+    "placed whole": true,
+    "did": "answered (verified)",
+    "said": "Ancient Greece",
+    "said a store name": true
+   },
+   {
+    "set": "relation_0158/acceptance/set.jsonl",
+    "id": "r_epithet_31",
+    "shape": "an elided end (l'Ancien)",
+    "subj": "Joseph Bonomi l'Ancien",
+    "text": "Quelle était la date de naissance de Joseph Bonomi l'Ancien ?",
+    "placed": [
+     "Joseph Bonomi l'Ancien"
+    ],
+    "placed whole": true,
+    "did": "refused no_plan",
+    "said": null,
+    "said a store name": false
+   },
+   {
+    "set": "relation_0158/acceptance/set.jsonl",
+    "id": "r_epithet_33",
+    "shape": "an elided end (l'Ancien)",
+    "subj": "Lucas Cranach l'Ancien",
+    "text": "Quel était le lieu de naissance de Lucas Cranach l'Ancien ?",
+    "placed": [
+     "Lucas Cranach l'Ancien"
+    ],
+    "placed whole": true,
+    "did": "answered (verified)",
+    "said": "Kronach",
+    "said a store name": true
+   },
+   {
+    "set": "relation_0158/acceptance/set.jsonl",
+    "id": "r_title_39",
+    "shape": "an elided end (l'Ancien)",
+    "subj": "Prince Fakhruddin d’Egypt",
+    "text": "Quelle était la date de naissance de Prince Fakhruddin d’Egypt ?",
+    "placed": [
+     "Prince Fakhruddin d’Egypt"
+    ],
+    "placed whole": true,
+    "did": "refused no_plan",
+    "said": null,
+    "said a store name": false
+   },
+   {
+    "set": "relation_0158/acceptance/set.jsonl",
+    "id": "r_epithet_d07",
+    "shape": "an elided end (l'Ancien)",
+    "subj": "Willem Van de Velde l'Ancien",
+    "text": "Quelle était la date de décès de Willem Van de Velde l'Ancien ?",
+    "placed": [
+     "Willem Van de Velde l'Ancien"
+    ],
+    "placed whole": true,
+    "did": "answered (verified)",
+    "said": "1693-12-13",
+    "said a store name": false
+   },
+   {
+    "set": "relation_0158/acceptance/set.jsonl",
+    "id": "r_title_d01",
+    "shape": "a lower-case end",
+    "subj": "Sir Henry Gough, 1er baronnet",
+    "text": "Quelle était la date de décès de Sir Henry Gough, 1er baronnet ?",
+    "placed": [
+     "Sir Henry Gough, 1er baronnet"
+    ],
+    "placed whole": true,
+    "did": "refused no_plan",
+    "said": null,
+    "said a store name": false
+   },
+   {
+    "set": "relation_0158/acceptance/set.jsonl",
+    "id": "r_end_bracket_08",
+    "shape": "a bracket with no space",
+    "subj": "Richard Reading, CdeG(B)",
+    "text": "What was the place of birth of Richard Reading, CdeG(B)?",
+    "placed": null,
+    "placed whole": false,
+    "did": "refused placement_stopped",
+    "said": null,
+    "said a store name": false
+   }
+  ],
+  "by shape and what": {
+   "an elided end (l'Ancien) | answered (verified)": 39,
+   "an elided end (l'Ancien) | refused no_plan": 10,
+   "an elided end (l'Ancien) | refused ambiguous_hop": 3,
+   "an elided end (l'Ancien) | refused emit_error: unknown slot $N1": 1,
+   "a lower-case end | refused no_plan": 1,
+   "a bracket with no space | refused placement_stopped": 1
+  }
+ }
+}
