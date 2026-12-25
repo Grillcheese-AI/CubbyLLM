@@ -1,5 +1,5 @@
 # 0155 — The tier, read again on the placed subject: a current fact said plainly, an ended one never in the present
-status: open; taker: Code C; item 2's a and b are answered and 2c is counted (2026-12-24); 0157 was read and not passed (2026-12-25), so the read waits for 0158's; 2c and 2d may be built and developed on spent sets meanwhile
+status: open; taker: Code C; 0158 passed (2026-12-25), so the stage includes `CB_PLACE_RELATION`; next: build 2c and 2d, develop on spent sets, freeze, then Cowork's salt
 written: 2026-12-24 by Cowork · follows: 0152 (closed as read, not passed), 0153 (accepted), 0154, 0147 · hypothesis: H-F2 (its M3, temporal worlds)
 
 ## Why
@@ -87,6 +87,13 @@ written: 2026-12-24 by Cowork · follows: 0152 (closed as read, not passed), 015
      the order that reads them again on a fresh set, 0157. Build item 2's questions can be answered now.
    - **2026-12-25:** 0157 was read and closed, not passed: one gate line missed (2 of 340 name parts seeded,
      both refused), no kill. Its follow-up is 0158. This order's read waits for 0158's read.
+   - **2026-12-25, later:** 0158 was read and passed: every line held on its fresh 430, one count by its scorer
+     corrected after the freeze and listed in its Verdict. **The stage is the served preset with
+     `CB_STATEMENT_TIME`, `CB_PLACE_SUBJECT` and `CB_PLACE_RELATION`.** This order's read no longer waits.
+     - Items 2c and 2d are built, developed on spent sets, and frozen. Cowork gives the salt after the freeze.
+     - The fresh set also leaves out the items of 0154's, 0156's, 0157's and 0158's sets.
+     - **Added to the build, from 0158's read:** a turn where no placement runs writes no placement trace. Today
+       the record keeps the previous turn's. A test pins it.
 4. **Development on spent sets only:** 0150's, 0152's and 0153's.
 5. **The fresh set, from the sampler, with a new salt Cowork gives after the freeze.** 0150's, 0152's and 0153's
    items are excluded.
