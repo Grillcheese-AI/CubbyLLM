@@ -1,0 +1,14 @@
+order 0146: the full suite before the push of 881b43dc (the run's count in checkpoints; train_base.py's
+entry changed, so the full suite first, Cowork 16:19) and of bc7ea72a + 19460362 (arm B and arm B-D)
+date: 2026-12-25, 08:11-08:21, Code A, on Nick's machine
+where: a clean git worktree detached at 19460362; CUBBY_DATA at master's standin/data/out
+how: python -m pytest tests -p no:cacheprovider (the suite took the card lock itself); CB_NO_GRILLY=1,
+     OMP_NUM_THREADS=1; torch 2.4.1 CPU build (Triton and flex tests skip); item 3's rebuild ran beside
+     it on the CPU (4 threads), so the time is not a clean timing
+result: 3593 passed, 69 skipped, 73 warnings in 568.13s (0:09:28); exit 0
+
+before it, under the card lock (0146's trainer tests: test_qfhrr_train_0146, test_read_0146_slots,
+test_kit_0144, test_read_0146, test_qfhrr_facts_0146, test_kit_0146_facts):
+- at bc7ea72a: 2 failed, 44 passed. Arm B's run stopped at its first batch with no entities window
+  (np.concatenate on an empty list), in the end-to-end test and in the kit's smoke; arm B-D's ran.
+- at 19460362 (the fix, and a test of a batch with no entities window): 46 passed in 110 s.
