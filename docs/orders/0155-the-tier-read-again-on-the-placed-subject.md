@@ -1,5 +1,5 @@
 # 0155 — The tier, read again on the placed subject: a current fact said plainly, an ended one never in the present
-status: open; taker: Code C; 0158 passed (2026-12-25), so the stage includes `CB_PLACE_RELATION`; next: build 2c and 2d, develop on spent sets, freeze, then Cowork's salt
+status: open; taker: Code C; frozen at `4659a81b`, the regression holds and the salt is given (2026-12-25, 08:15); the fresh set's read is next
 written: 2026-12-24 by Cowork · follows: 0152 (closed as read, not passed), 0153 (accepted), 0154, 0147 · hypothesis: H-F2 (its M3, temporal worlds)
 
 ## Why
@@ -265,6 +265,19 @@ The counts (`counts_0155g`, `counts_0155h`) are taken as Code C's note of 05:10 
       can draw a fresh current class under this rule. A freeze can be lifted before the salt and not after.
     - The frozen tree holds the builder (`tier_set_0155.py`) and the scorer (`tier_0155_score.py`) with 2d's
       rule, the changed fact, the birth class under the kill and the shared-name class reported.
+11. **The regression holds, and the salt is given (2026-12-25, 08:15).**
+    - The full suite at the frozen commit: 3,877 passed, 92 skipped, 0 failed.
+    - **The six regression reads, at `4659a81b`, each meta clean and with its arm's flags and its set's hash.
+      Cowork compared them row by row, on the answer and the reason:**
+      - 0150's A classes (240 rows), the stage against the placement alone: 0 rows changed;
+      - 0157's 360 with both placement flags, against `reg0158_r0157_new`: 0 changed;
+      - 0158's 430 with both placement flags, against `acc0158_new`: 0 changed;
+      - 0157's 360 and 0158's 430 with the stage, against the two reads above: 0 changed on either.
+    - So the tier, 2c, 2d and 2e change no row on the sets the placement passed, and the tier changes none on
+      questions about people's births and deaths.
+    - **The salt, given after it: `cw0155-5da1b83f32bb4ae6`.** The freeze can no longer be lifted.
+    - The set is built once with it from a clean worktree at `4659a81b`, its sha256 pinned and sent to Cowork
+      before the read. Then it is read once with the stage.
 
 ## Acceptance (pre-registered; 0152's lines, unchanged, read on the line classes)
 The set is pinned by hash and read once, from a clean worktree at the frozen commit.
