@@ -203,5 +203,22 @@ out["ruled"] = {"by": "Cowork, 2026-12-25 01:18", "option": "b",
 out["_about"] = out["_about"].replace("PROPOSED by Code A (2026-12-25) for Cowork's approval. Nothing is built from it "
                                       "before that.", "proposed by Code A (2026-12-25); option (b) approved by Cowork "
                                       "(2026-12-25 01:18, see 'ruled').")
+CONV = json.load(open("validation/logs/conv_inventory_0144_2026-12-25.json", encoding="utf-8"))
+CRE = json.load(open("validation/logs/creative_inventory_0144_2026-12-25.json", encoding="utf-8"))["by_tier_kind_lang"]
+sure = sum(CRE.get(f"before_1929|creative|{l}", {}).get("tokens", 0) for l in ("en", "fr"))
+wide = sure + sum(CRE.get(f"pg_us_public|creative|{l}", {}).get("tokens", 0) for l in ("en", "fr"))
+out["inventories"] = {
+    "conversation_new": {"tokens_in": CONV["in_tokens"], "by_class": CONV["in_by_class"],
+                         "share_at_2_passes": round(2 * CONV["in_tokens"] / B, 4),
+                         "passes_at_1pct": round(0.01 * B / CONV["in_tokens"], 2),
+                         "log": "validation/logs/conv_inventory_0144_2026-12-25.json"},
+    "creative": {"before_1929_en_fr": sure, "with_pg_us_public_en_fr": wide,
+                 "share_at_2_passes": {"before_1929": round(2 * sure / B, 4), "with_pg_us_public": round(2 * wide / B, 4)},
+                 "passes_at_3pct": {"before_1929": round(0.03 * B / sure, 2), "with_pg_us_public": round(0.03 * B / wide, 2)},
+                 "already_in_books": "the domains folder's fiction, poetry, drama and unclassified Gutenberg books are in "
+                                     "the pinned books shard (corpus_manifest), without a world line; a creative shard "
+                                     "of them reads the same text again",
+                 "log": "validation/logs/creative_inventory_0144_2026-12-25.json"}}
 json.dump(out, open(sys.argv[1], "w", encoding="utf-8"), indent=1, ensure_ascii=False)
 print("maths", out["maths"]["a"], out["maths"]["b"])
+print("inventories", json.dumps(out["inventories"], indent=1)[:900])

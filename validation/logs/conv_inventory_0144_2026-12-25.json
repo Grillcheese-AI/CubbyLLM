@@ -1,0 +1,323 @@
+{
+ "tokenizer": "grillcheese_bbpe128k",
+ "note": "    python validation/builders/conv_inventory_0144.py validation/logs/conv_inventory_0144_<date>.json <tokenizer.json>",
+ "sets": [
+  {
+   "set": "topical_chat train",
+   "files": 1,
+   "written_by": "people",
+   "licence": "CDLA-Sharing-1.0 (its LICENSE)",
+   "verdict": "in: share-alike",
+   "records": 8628,
+   "kept": 8628,
+   "tokens": 7976962
+  },
+  {
+   "set": "topical_chat valid and test",
+   "files": 4,
+   "written_by": "people",
+   "licence": "CDLA-Sharing-1.0",
+   "verdict": "out: the held pool's source (0010, 0079)",
+   "records": 2156,
+   "kept": 2156,
+   "tokens": 1987651
+  },
+  {
+   "set": "diabla",
+   "files": 1,
+   "written_by": "people (EN-FR chats, each side machine-translated)",
+   "licence": "CC BY-SA 4.0 (its card, 0097)",
+   "verdict": "in: share-alike, less 0097's held turns",
+   "records": 144,
+   "kept": 144,
+   "tokens": 1430501
+  },
+  {
+   "set": "esconv",
+   "files": 1,
+   "written_by": "people (crowd)",
+   "licence": "CC BY-NC 4.0 (its LICENSE)",
+   "verdict": "in: non-commercial",
+   "records": 1300,
+   "kept": 1300,
+   "tokens": 883007
+  },
+  {
+   "set": "mentos (all splits)",
+   "files": 3,
+   "written_by": "people (ESConv's supporter turns with their context) plus annotations",
+   "licence": "CC BY-NC 4.0 (ESConv's)",
+   "verdict": "out: its text is ESConv's, counted above",
+   "records": 12917,
+   "kept": 12917,
+   "tokens": 8786907
+  },
+  {
+   "set": "0079 drafted chats (done)",
+   "files": 995,
+   "written_by": "models, through the step tool; each Cubby turn passed the host's checks",
+   "licence": "model-written (the drafting models' terms: the lawyer's list)",
+   "verdict": "in already: 0109's convs shard (its held one in twenty out)",
+   "records": 995,
+   "kept": 974,
+   "tokens": 2096088
+  },
+  {
+   "set": "quebec (QFrCoRE, QFrCoRT)",
+   "files": 2,
+   "written_by": "people",
+   "licence": "CC BY-NC 4.0 (its README)",
+   "verdict": "out: test sets",
+   "records": 4804,
+   "kept": 4804,
+   "tokens": 826384
+  },
+  {
+   "set": "oasst2 train",
+   "files": 1,
+   "written_by": "people (prompts and replies)",
+   "licence": "Apache-2.0",
+   "verdict": "in: open (English and French), less 0077's test_real (OASST1) and 0097's held turns, by text",
+   "records": 128575,
+   "kept": 128575,
+   "tokens": 7984262
+  },
+  {
+   "set": "everyday conversations",
+   "files": 1,
+   "written_by": "a model (Llama-3.1-70B-Instruct)",
+   "licence": "Apache-2.0 (HuggingFaceTB/everyday-conversations-llama3.1-2k)",
+   "verdict": "in: model-written",
+   "records": 2260,
+   "kept": 2260,
+   "tokens": 351152
+  },
+  {
+   "set": "systemchats",
+   "files": 1,
+   "written_by": "models (SystemChat-2.0, via SmolTalk's systemchats-30k)",
+   "licence": "Apache-2.0 (QuixiAI/SystemChat-2.0; SmolTalk points to it)",
+   "verdict": "in: model-written",
+   "records": 34133,
+   "kept": 34133,
+   "tokens": 19528892
+  },
+  {
+   "set": "french_alpaca",
+   "files": 1,
+   "written_by": "a model (GPT-3.5-turbo)",
+   "licence": "Apache-2.0 (jpacifico/French-Alpaca-dataset-Instruct-110K)",
+   "verdict": "in: model-written (instructions, not chat)",
+   "records": 110368,
+   "kept": 110368,
+   "tokens": 9667426
+  },
+  {
+   "set": "chatbot_arena, the people's turns",
+   "files": 1,
+   "written_by": "people (13k users)",
+   "licence": "CC, no version given (lmsys/chatbot_arena_conversations)",
+   "verdict": "Cowork's call: a CC licence of no stated kind",
+   "records": 33000,
+   "kept": 33000,
+   "tokens": 1825549
+  },
+  {
+   "set": "chatbot_arena, whole",
+   "files": 1,
+   "written_by": "people and 20 models",
+   "licence": "CC; the models' turns under each model's terms (its card)",
+   "verdict": "out: the models' turns",
+   "records": 33000,
+   "kept": 33000,
+   "tokens": 8591872
+  },
+  {
+   "set": "Nick's affect sets (0019)",
+   "files": 3,
+   "written_by": "Nick's chats' own lines (affect_from_convos), and model-written sentences",
+   "licence": "Nick's own",
+   "verdict": "out: affect_from_convos is his chats (the conversations_svc rule); the rest are not conversations",
+   "records": 4404,
+   "kept": 4404,
+   "tokens": 457633
+  },
+  {
+   "set": "claire CFPP",
+   "files": 1,
+   "written_by": "people (transcribed speech)",
+   "licence": "CC BY-NC-SA 3.0",
+   "verdict": "in: non-commercial",
+   "records": 42,
+   "kept": 42,
+   "tokens": 1055566
+  },
+  {
+   "set": "claire CID",
+   "files": 1,
+   "written_by": "people (transcribed speech)",
+   "licence": "CC BY-NC-SA 4.0",
+   "verdict": "in: non-commercial",
+   "records": 8,
+   "kept": 8,
+   "tokens": 218483
+  },
+  {
+   "set": "claire CLAPI",
+   "files": 1,
+   "written_by": "people (transcribed speech)",
+   "licence": "CC BY-NC-SA 4.0",
+   "verdict": "in: non-commercial",
+   "records": 14,
+   "kept": 14,
+   "tokens": 277492
+  },
+  {
+   "set": "claire ESLO_assistance",
+   "files": 1,
+   "written_by": "people (transcribed speech)",
+   "licence": "CC BY-NC-SA 4.0",
+   "verdict": "in: non-commercial",
+   "records": 139,
+   "kept": 139,
+   "tokens": 177194
+  },
+  {
+   "set": "claire ESLO_free",
+   "files": 1,
+   "written_by": "people (transcribed speech)",
+   "licence": "CC BY-NC-SA 4.0",
+   "verdict": "in: non-commercial",
+   "records": 95,
+   "kept": 95,
+   "tokens": 894843
+  },
+  {
+   "set": "claire ESLO_interview",
+   "files": 1,
+   "written_by": "people (transcribed speech)",
+   "licence": "CC BY-NC-SA 4.0",
+   "verdict": "in: non-commercial",
+   "records": 392,
+   "kept": 392,
+   "tokens": 6850623
+  },
+  {
+   "set": "claire LINAGORA_free",
+   "files": 1,
+   "written_by": "people (transcribed speech)",
+   "licence": "CC BY-SA 4.0",
+   "verdict": "in: share-alike",
+   "records": 4,
+   "kept": 4,
+   "tokens": 48297
+  },
+  {
+   "set": "claire OFROM",
+   "files": 1,
+   "written_by": "people (transcribed speech)",
+   "licence": "CC BY-NC-SA 3.0",
+   "verdict": "in: non-commercial",
+   "records": 137,
+   "kept": 137,
+   "tokens": 874949
+  },
+  {
+   "set": "claire ORFEO_coralrom",
+   "files": 1,
+   "written_by": "people (transcribed speech)",
+   "licence": "CC BY-NC-SA 4.0",
+   "verdict": "in: non-commercial",
+   "records": 152,
+   "kept": 152,
+   "tokens": 332128
+  },
+  {
+   "set": "claire ORFEO_crfp",
+   "files": 1,
+   "written_by": "people (transcribed speech)",
+   "licence": "CC BY-NC-SA 4.0",
+   "verdict": "in: non-commercial",
+   "records": 124,
+   "kept": 124,
+   "tokens": 527601
+  },
+  {
+   "set": "claire ORFEO_valibel_interview",
+   "files": 1,
+   "written_by": "people (transcribed speech)",
+   "licence": "CC BY-NC-SA 4.0",
+   "verdict": "in: non-commercial",
+   "records": 67,
+   "kept": 67,
+   "tokens": 639835
+  },
+  {
+   "set": "claire OTG",
+   "files": 1,
+   "written_by": "people (transcribed speech)",
+   "licence": "CC BY-SA 3.0, contact before usage",
+   "verdict": "out: contact before usage",
+   "records": 314,
+   "kept": 314,
+   "tokens": 53530
+  },
+  {
+   "set": "claire PFC_free",
+   "files": 1,
+   "written_by": "people (transcribed speech)",
+   "licence": "CC BY-NC-SA 4.0",
+   "verdict": "in: non-commercial",
+   "records": 146,
+   "kept": 146,
+   "tokens": 407773
+  },
+  {
+   "set": "claire PFC_guided",
+   "files": 1,
+   "written_by": "people (transcribed speech)",
+   "licence": "CC BY-NC-SA 4.0",
+   "verdict": "in: non-commercial",
+   "records": 173,
+   "kept": 173,
+   "tokens": 465644
+  },
+  {
+   "set": "claire ParisStories",
+   "files": 1,
+   "written_by": "people (transcribed speech)",
+   "licence": "CC BY-SA 4.0",
+   "verdict": "in: share-alike",
+   "records": 41,
+   "kept": 41,
+   "tokens": 31582
+  },
+  {
+   "set": "claire TCOF_adults",
+   "files": 1,
+   "written_by": "people (transcribed speech)",
+   "licence": "CC BY-NC-SA 2.0",
+   "verdict": "in: non-commercial",
+   "records": 237,
+   "kept": 237,
+   "tokens": 1237434
+  },
+  {
+   "set": "claire test splits",
+   "files": 6,
+   "written_by": "people",
+   "licence": "per subset",
+   "verdict": "out: test splits",
+   "records": 42,
+   "kept": 42,
+   "tokens": 209128
+  }
+ ],
+ "in_tokens": 61861646,
+ "in_by_class": {
+  "share-alike": 9487342,
+  "non-commercial": 14842572,
+  "open": 7984262,
+  "model-written": 29547470
+ }
+}

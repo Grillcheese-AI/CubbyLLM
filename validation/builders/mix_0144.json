@@ -764,5 +764,33 @@
    "route (the route shard's taker)"
   ],
   "screen_of_the_13": "its own job before the long run's corpus is uploaded; sized first"
+ },
+ "inventories": {
+  "conversation_new": {
+   "tokens_in": 61861646,
+   "by_class": {
+    "share-alike": 9487342,
+    "non-commercial": 14842572,
+    "open": 7984262,
+    "model-written": 29547470
+   },
+   "share_at_2_passes": 0.0082,
+   "passes_at_1pct": 2.43,
+   "log": "validation/logs/conv_inventory_0144_2026-12-25.json"
+  },
+  "creative": {
+   "before_1929_en_fr": 55466698,
+   "with_pg_us_public_en_fr": 100206192,
+   "share_at_2_passes": {
+    "before_1929": 0.0074,
+    "with_pg_us_public": 0.0133
+   },
+   "passes_at_3pct": {
+    "before_1929": 8.14,
+    "with_pg_us_public": 4.51
+   },
+   "already_in_books": "the domains folder's fiction, poetry, drama and unclassified Gutenberg books are in the pinned books shard (corpus_manifest), without a world line; a creative shard of them reads the same text again",
+   "log": "validation/logs/creative_inventory_0144_2026-12-25.json"
+  }
  }
 }

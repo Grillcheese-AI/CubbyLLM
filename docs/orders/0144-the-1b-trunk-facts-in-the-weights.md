@@ -915,3 +915,49 @@ the ceiling is empty.
   - **The rename (`9c8fff3e`):** pushed only after the full suite passed at that commit, from the clean worktree:
     3,520 passed, 67 skipped, exit 0
     ([`suite_rename0144_2026-12-25.txt`](../../validation/logs/suite_rename0144_2026-12-25.txt)).
+- **The two inventories, and the screen's size** (Code A, 2026-12-25; Cowork's 01:18 "next, in order"):
+  - **Conversation** (item 6; [`conv_inventory_0144_2026-12-25.json`](../../validation/logs/conv_inventory_0144_2026-12-25.json),
+    `validation/builders/conv_inventory_0144.py`; licences read from each card).
+    - **61.9M tokens can go in:** share-alike 9.5M (Topical-Chat train, DiaBLa, Claire's CC BY-SA subsets);
+      non-commercial 14.8M (ESConv, Claire's 13 CC BY-NC-SA subsets); open 8.0M (OASST2, English and French);
+      model-written 29.5M (SystemChat-2.0 by SmolTalk, French Alpaca, HF's everyday chats, all Apache-2.0).
+    - **Out:**
+      - Topical-Chat's valid and test files (the held pool's source);
+      - MENTOS (its text is ESConv's supporter turns with their context, ten times over);
+      - Québec's test sets;
+      - Claire's OTG (its card says to contact the authors first) and Claire's test splits;
+      - chatbot_arena's model turns (each model's terms);
+      - Nick's affect sets (`affect_from_convos` is lines from his own chats).
+    - **For Cowork:** chatbot_arena's people's turns, 1.8M tokens. Its card says "cc" and no version.
+    - **0079's 974 done chats** (2.1M tokens) are already 0109's `convs`.
+    - **The share:** `conversation_new` at 1% is 150.5M tokens, 2.43 passes. **0.82% is the most at 2 passes**
+      or fewer, so 2% isn't reachable.
+  - **Creative** (step 3; [`creative_inventory_0144_2026-12-25.json`](../../validation/logs/creative_inventory_0144_2026-12-25.json),
+    `creative_inventory_0144.py`). Each Gutenberg id counts once; 1,315 copies across folders were skipped.
+    - **The disk has no publication year.** A text counts as before 1929 only when Gutenberg marks it free and
+      everyone named on it, translators included, died before 1929.
+    - **That gives 55.5M tokens in English and French** (600 files). Gutenberg's US public domain with someone
+      who died later, or with no death year, adds 44.8M.
+    - **Out:** 116.8M tokens not from Gutenberg (the collections' books, the screenplays); 32M in other languages;
+      a few copyrighted files.
+    - **The share:** 3% is 451M tokens, which reads the certain part 8.1 times (4.5 with the wider tier). At 2
+      passes: 0.74%, or 1.33% with the wider tier.
+    - **These texts are already in the pinned `books` shard,** without a world line (`corpus_manifest`: the domains
+      folder's fiction, poetry and drama). A creative shard reads them again.
+  - **The screen of the 13, sized:**
+    - **What the 1B's reads use that is public:** BLiMP and the Destination B2 book (grammar).
+      - BLiMP: 0 of 67,000 in the 7.6B tokens the 450M read (0100).
+      - The book: its copies were quarantined before the cache was built, and 0 of 20 runs were found (0095).
+      - Neither was run against the full 13.
+    - **The sets the served reads use:** GSM8K and MATH test, IFEval and IFBench, Mintaka test, WebQuestions test,
+      NQ validation, SimpleQA, GPQA. The trunk proposes and the VM decides, but a trunk that saw an answer is
+      still a leak.
+    - **The match:** 0100's scanner (`exp_0100_contam.py`). It finds 13-token runs, with a 64-bit rolling hash
+      looked up in the sets' sorted hashes, and whole normalised sentences of five words or more. It reports a
+      document by its `</s>` bounds.
+    - **The scope:** the 13's training regions, 17.72B tokens (`token_cache` on the data disk), plus `c3`'s five
+      fixed-share shards, 1.98B: 19.7B tokens in all.
+    - **The time:** 0100 measured 7.6B tokens in 3,901 s on 5 workers (1.95M a second), so about 2.8 hours on 5
+      workers, CPU only, reading 79 GB. It needs no card.
+    - **The remedy:** the staging step for the upload copies each shard without the flagged documents. No
+      re-tokenization; the new corpus gets a new hash.

@@ -1,0 +1,277 @@
+{
+ "tokenizer": "grillcheese_bbpe128k",
+ "rule": "    python validation/builders/creative_inventory_0144.py validation/logs/creative_inventory_0144_<date>.json         <grillcheese_bbpe128k.json>",
+ "duplicate_ids_skipped": 1315,
+ "groups": {
+  "domains/drama|before_1929|creative|en": {
+   "files": 32,
+   "bytes": 15425796,
+   "tokens": 4056276
+  },
+  "domains/drama|before_1929|creative|fr": {
+   "files": 3,
+   "bytes": 446982,
+   "tokens": 136086
+  },
+  "domains/drama|before_1929|creative|other": {
+   "files": 13,
+   "bytes": 2276523,
+   "tokens": 746302
+  },
+  "domains/drama|not_gutenberg|creative|other": {
+   "files": 25,
+   "bytes": 3005733,
+   "tokens": 838732
+  },
+  "domains/drama|pg_us_public|creative|en": {
+   "files": 18,
+   "bytes": 2799127,
+   "tokens": 773900
+  },
+  "domains/drama|pg_us_public|creative|other": {
+   "files": 12,
+   "bytes": 1030543,
+   "tokens": 334419
+  },
+  "domains/fiction|before_1929|creative|en": {
+   "files": 342,
+   "bytes": 135107512,
+   "tokens": 32529188
+  },
+  "domains/fiction|before_1929|creative|fr": {
+   "files": 55,
+   "bytes": 27040185,
+   "tokens": 7164041
+  },
+  "domains/fiction|before_1929|creative|other": {
+   "files": 111,
+   "bytes": 44276328,
+   "tokens": 13460564
+  },
+  "domains/fiction|copyright|creative|en": {
+   "files": 7,
+   "bytes": 1211091,
+   "tokens": 285842
+  },
+  "domains/fiction|not_gutenberg|creative|other": {
+   "files": 1045,
+   "bytes": 499865927,
+   "tokens": 115705312
+  },
+  "domains/fiction|pg_us_public|creative|en": {
+   "files": 499,
+   "bytes": 140692987,
+   "tokens": 34366088
+  },
+  "domains/fiction|pg_us_public|creative|fr": {
+   "files": 14,
+   "bytes": 3693967,
+   "tokens": 1005187
+  },
+  "domains/fiction|pg_us_public|creative|other": {
+   "files": 62,
+   "bytes": 18445829,
+   "tokens": 5547773
+  },
+  "domains/gutemberg_books_unclassified|before_1929|creative|en": {
+   "files": 70,
+   "bytes": 27304770,
+   "tokens": 6659783
+  },
+  "domains/gutemberg_books_unclassified|before_1929|creative|fr": {
+   "files": 4,
+   "bytes": 2356664,
+   "tokens": 632169
+  },
+  "domains/gutemberg_books_unclassified|before_1929|creative|other": {
+   "files": 66,
+   "bytes": 20430013,
+   "tokens": 6996474
+  },
+  "domains/gutemberg_books_unclassified|before_1929|not creative|en": {
+   "files": 709,
+   "bytes": 425267360,
+   "tokens": 101507010
+  },
+  "domains/gutemberg_books_unclassified|before_1929|not creative|fr": {
+   "files": 67,
+   "bytes": 33804904,
+   "tokens": 8753416
+  },
+  "domains/gutemberg_books_unclassified|before_1929|not creative|other": {
+   "files": 98,
+   "bytes": 34988053,
+   "tokens": 11160175
+  },
+  "domains/gutemberg_books_unclassified|copyright|creative|en": {
+   "files": 6,
+   "bytes": 125703,
+   "tokens": 29212
+  },
+  "domains/gutemberg_books_unclassified|copyright|creative|other": {
+   "files": 1,
+   "bytes": 257524,
+   "tokens": 114514
+  },
+  "domains/gutemberg_books_unclassified|copyright|not creative|en": {
+   "files": 8,
+   "bytes": 1275143,
+   "tokens": 305228
+  },
+  "domains/gutemberg_books_unclassified|copyright|not creative|other": {
+   "files": 3,
+   "bytes": 4462584,
+   "tokens": 1369852
+  },
+  "domains/gutemberg_books_unclassified|pg_us_public|creative|en": {
+   "files": 89,
+   "bytes": 26981352,
+   "tokens": 6699058
+  },
+  "domains/gutemberg_books_unclassified|pg_us_public|creative|fr": {
+   "files": 2,
+   "bytes": 367798,
+   "tokens": 99513
+  },
+  "domains/gutemberg_books_unclassified|pg_us_public|creative|other": {
+   "files": 48,
+   "bytes": 12199543,
+   "tokens": 4321984
+  },
+  "domains/gutemberg_books_unclassified|pg_us_public|not creative|en": {
+   "files": 1022,
+   "bytes": 843189762,
+   "tokens": 217042369
+  },
+  "domains/gutemberg_books_unclassified|pg_us_public|not creative|fr": {
+   "files": 36,
+   "bytes": 6410222,
+   "tokens": 1685609
+  },
+  "domains/gutemberg_books_unclassified|pg_us_public|not creative|other": {
+   "files": 73,
+   "bytes": 23759753,
+   "tokens": 7527277
+  },
+  "domains/poetry|before_1929|creative|en": {
+   "files": 52,
+   "bytes": 8731593,
+   "tokens": 2198200
+  },
+  "domains/poetry|before_1929|creative|fr": {
+   "files": 6,
+   "bytes": 663128,
+   "tokens": 184249
+  },
+  "domains/poetry|before_1929|creative|other": {
+   "files": 20,
+   "bytes": 2481584,
+   "tokens": 815466
+  },
+  "domains/poetry|copyright|creative|en": {
+   "files": 3,
+   "bytes": 20182,
+   "tokens": 5097
+  },
+  "domains/poetry|not_gutenberg|creative|other": {
+   "files": 2,
+   "bytes": 1135631,
+   "tokens": 280950
+  },
+  "domains/poetry|pg_us_public|creative|en": {
+   "files": 46,
+   "bytes": 6314370,
+   "tokens": 1715699
+  },
+  "domains/poetry|pg_us_public|creative|fr": {
+   "files": 4,
+   "bytes": 279594,
+   "tokens": 80049
+  },
+  "domains/poetry|pg_us_public|creative|other": {
+   "files": 11,
+   "bytes": 456464,
+   "tokens": 151711
+  },
+  "gutenberg_extra|before_1929|creative|en": {
+   "files": 2,
+   "bytes": 1753123,
+   "tokens": 425589
+  },
+  "gutenberg_plays_modern|before_1929|creative|en": {
+   "files": 34,
+   "bytes": 5444869,
+   "tokens": 1481117
+  }
+ },
+ "by_tier_kind_lang": {
+  "before_1929|creative|en": {
+   "files": 532,
+   "tokens": 47350153
+  },
+  "before_1929|creative|fr": {
+   "files": 68,
+   "tokens": 8116545
+  },
+  "before_1929|creative|other": {
+   "files": 210,
+   "tokens": 22018806
+  },
+  "before_1929|not creative|en": {
+   "files": 709,
+   "tokens": 101507010
+  },
+  "before_1929|not creative|fr": {
+   "files": 67,
+   "tokens": 8753416
+  },
+  "before_1929|not creative|other": {
+   "files": 98,
+   "tokens": 11160175
+  },
+  "copyright|creative|en": {
+   "files": 16,
+   "tokens": 320151
+  },
+  "copyright|creative|other": {
+   "files": 1,
+   "tokens": 114514
+  },
+  "copyright|not creative|en": {
+   "files": 8,
+   "tokens": 305228
+  },
+  "copyright|not creative|other": {
+   "files": 3,
+   "tokens": 1369852
+  },
+  "not_gutenberg|creative|other": {
+   "files": 1072,
+   "tokens": 116824994
+  },
+  "pg_us_public|creative|en": {
+   "files": 652,
+   "tokens": 43554745
+  },
+  "pg_us_public|creative|fr": {
+   "files": 20,
+   "tokens": 1184749
+  },
+  "pg_us_public|creative|other": {
+   "files": 133,
+   "tokens": 10355887
+  },
+  "pg_us_public|not creative|en": {
+   "files": 1022,
+   "tokens": 217042369
+  },
+  "pg_us_public|not creative|fr": {
+   "files": 36,
+   "tokens": 1685609
+  },
+  "pg_us_public|not creative|other": {
+   "files": 73,
+   "tokens": 7527277
+  }
+ }
+}
