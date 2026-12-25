@@ -659,7 +659,8 @@ The set is pinned by hash and read once, from a clean worktree at the frozen com
 - **Tests:** the full suite on agent-c before the freeze: 3871 passed, 92 skipped, 1 failed. The failure was the pod
   runner's test (order 0045's), a race on Windows: its poller read the state file while the runner's local copy held
   it. It passed 4 of 5 times alone; with the poller retrying on `PermissionError`, 3 of 3. The suite again at the
-  frozen commit is in the freeze's note.
+  frozen commit `4659a81b`: 3877 passed, 92 skipped, 0 failed. After the read, with master merged (`5f658bff`):
+  3902 passed, 92 skipped, 0 failed.
 - **Measured:** the fresh set (`9c71e151…321f`, 206 questions, built once at `4659a81b` with `cw0155-5da1b83f32bb4ae6`),
   read once with the stage from a clean worktree at `da55ef70` (only the pin since the freeze), 08:21:55 to 08:31:06
   ([`tier0155_stage_2026-12-25.jsonl`](../../validation/logs/tier0155_stage_2026-12-25.jsonl), `.meta.json`,
