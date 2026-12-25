@@ -103,6 +103,77 @@ The set is pinned by hash and read once, from a clean worktree at the frozen com
 
 ## Report
 <!-- Claude Code fills this in, then sets status: review -->
+- **The counts (items 1 and 2), 2026-12-25, nothing built** (`validation/counts_0159.py` ->
+  [`counts_0159_2026-12-25.json`](../../validation/logs/counts_0159_2026-12-25.json); the seat's text for 1c:
+  `validation/seat_0159.py` -> [`seat_0159_2026-12-25.json`](../../validation/logs/seat_0159_2026-12-25.json)). These
+  come from the reads already made, each set's latest stage read: 0154's and 0156's sets have none, so their latest
+  read with both place flags and the tier off is used. The tree is 0155's frozen one. The tense is read as the stage's
+  time check reads it: the turn's placed names out, then `question_forms.Forms`, then the auxiliary.
+  - **a. 1,950 event questions across the eight sets, by wording:**
+
+    | lang | wording | tense read | rows | outcome |
+    |---|---|---|---|---|
+    | en | What was the date / place of birth / death of X? | none (the noun's "is") | 955 | 860 right, 8 changed facts, 87 refused |
+    | en | Where was X born? | past | 20 | 20 right |
+    | fr | Quel était le lieu de naissance / décès de X ? | past | 478 | 418 right, 8 changed facts, 52 refused |
+    | fr | Quelle était la date de naissance / décès de X ? | past | 477 | 211 right, 1 changed fact, 265 refused (218 `no_plan`, 34 `emit_error`) |
+    | fr | Où est né(e) X ? (0155) | **present** | 10 | 10 `time_mismatch` |
+    | fr | Où X est-il né / est-elle née ? (0158) | **present** | 10 | 10 `no_plan` |
+
+    Cowork's table holds: 10, 10 and 20 of 20. No row with "était" is read as anything but the past. The French date
+    gap is not the tense reader's: it reads all 477 as the past, and the refusals are the seat's (`no_plan`,
+    `emit_error`). On 0158's 430 that is 46 of 87: 39 `no_plan`, 5 `emit_error`, 1 `ambiguous_hop`, 1 plan not
+    covering the question.
+  - **b. The 10 `time_mismatch` rows** were all placed, restated and read by id (2c). The reader gives "present"
+    ("est", `statement_time.TENSE_FR`). The everyday form matched is "Où est né {S} ?" on 8 and "Où est née {S} ?"
+    on 2. Both are filed under **past** in `everyday.EVERYDAY`, and `render(place of birth, X, past)` gives the
+    question back. The time check never sees that tense. It parses the question, not the restate, with
+    `question_forms.Forms` (English forms only: `FORMS` and the hdc templates), finds no form, and falls to the
+    auxiliary. With the tier off, the French auxiliary is not read, the tense is none, and nothing is refused.
+  - **c. The 10 `no_plan` rows** (0158's French `verb_after`):
+    - the placement took the question word into the name's span on all 10 ("Où Pierre Karleskind", `how: runs`);
+    - no form matched, everyday or the time check's;
+    - asked alone, the seat writes an arithmetic program on all 10 (`create s0 : quantity; assign s0 = 1; add s0,
+      1;`): no SEED, no hop, so no plan. On "Where was X born?" the seat is never asked, because the restate takes it.
+      Asked alone, it writes the same arithmetic on 8 of those 10;
+    - once a plan was had, the time check would refuse all 10. With the true name out, the reader reads "est-il" as
+      the present: "asked in the present, the event carries no date".
+  - **d. Date questions with "est":** the sets hold none, since every French date question there uses "était". On
+    made questions, the time check dates the event by its value (1802), so all of these are refused: "asked in the
+    present, it happened in 1802".
+    - "Quand est né / née / mort X ?" matches an everyday form filed under past, and the reader reads the present.
+    - "Quand X est-il né ?" and "Quand est décédé X ?" match no form, and the reader reads the present.
+    - **The French noun form is read as the present too:** "Quelle est la date de naissance de X ?", and "Quel est
+      le lieu de naissance de X ?" (undated: "the event carries no date"). `noun_tense` knows the English "the date
+      of birth of" only, so "What is the date of birth of X?" asks no tense. Neither candidate in item 3 reaches this
+      shape: there is no participle and no form.
+  - **e. The present passive:** the sets hold none. The everyday forms hold two, "De quoi est fait(e) {S} ?" (made
+    from material, a state, filed present; the reader gives the present). "Où est situé X ?" is in no form; the
+    reader gives the present, and the time check treats location as a state. So the acceptance line's present
+    passive class has no row in the spent sets yet; the fresh set has to bring it.
+  - **f. English, the present read on an event:** none of the 955 + 20 rows. The forms hold 16 English wordings
+    filed present or future on the time check's event relations. All are refused by design ("Where is X born?",
+    "When does X die?", "Who founds X?"). Two of them are everyday wordings: "What is X's birthday?" and "When is X's
+    birthday?" (date of birth, filed present). The time check refuses them in English with the tier off too: "asked
+    in the present, it happened in 1802".
+  - **g. The everyday forms for the four event relations:**
+    - in French, past only: "Où est né / née {S} ?", "Où est mort / morte {S} ?", "Quand est né / née {S} ?",
+      "Quand est mort / morte {S} ?". There is no French form in present or future, and none in the time check's
+      `Forms`;
+    - in English, the past, present and future of `FORMS` and the everyday additions;
+    - on made questions, a form takes "Où est né(e) X ?", "Où est mort X ?" and "Quand est né X ?";
+    - none takes "Où X est-il né ?", "Où X est-elle née ?", "Où X est-il mort ?", "Où est décédé X ?", "Quand X
+      est-il né ?", "Où est-ce que X est né ?", "Où X est né ?", "Quel était / est le lieu de naissance de X ?" or
+      "Quelle était la date de naissance de X ?". The "Quel était" wordings go to the seat.
+  - **2. The 24 "chef du gouvernement" rows** (13 `h_current`, 5 `h_ended_state`, 4 `h_ended_statements`, 2
+    `s_shared`):
+    - the seat wrote "chef du gouvernement" on 23 and "chef du gouvernement de" on 1;
+    - the relation's placement **stopped** on all 24. The longest run naming one property is "gouvernement": P5054
+      (member of cabinet), whose French label that is. "du" stands before it and "chef" is left beside it, so the
+      walk refused `unknown_relation`;
+    - the property table names no property by "chef du gouvernement". P6's French label is "chef ou cheffe de
+      l'exécutif", and its French aliases are "Premier ministre", "bourgmestre", "chef de l'exécutif" (and its
+      feminine forms) and "maire".
 - **Commits:**
 - **Files:**
 - **Tests:**
