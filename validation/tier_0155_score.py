@@ -11,7 +11,8 @@ the order registered before the freeze:
 - **Reported, no line** (item 5 and Cowork's 2026-12-25 additions):
   - `s_shared`: asked back; answered, on the row's item or another; refused. An ended value said in the present
     is listed with its row.
-  - `p_current` (Palau's shape): said plainly with the store's value, n of those found.
+  - `p_current`: the current rows the builder marks `palau` (another value carries an end and no start), said
+    plainly with the store's value, n of those found. Counted again under their own class.
   - `r_birth` (the restate's birth shapes): placed, walked by id, answered right, refused, by language. The
     wrong-value kill reads it.
 - **Every line twice:** over all rows of a class, and over the rows whose label names one item (`namesakes` 1).
@@ -133,7 +134,8 @@ def score(qs_list: list, read: str, set_sha: str | None = None) -> dict:
         s = score_row(q, d["rec"], st, src)
         one = (q.get("namesakes") or 1) == 1
         for row in [q["cls"] if s["item"] == "right" else q["cls"] + ":subject_not_placed"] + \
-                   ([q["cls"] + ":one_item"] if one and s["item"] == "right" else []):
+                   ([q["cls"] + ":one_item"] if one and s["item"] == "right" else []) + \
+                   (["p_current"] if q.get("palau") and s["item"] == "right" else []):
             c = out[row]
             c["n"] += 1
             for k in ("tier", "value", "outcome"):

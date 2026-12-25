@@ -344,6 +344,89 @@ The set is pinned by hash and read once, from a clean worktree at the frozen com
     - on capital, the exception and the 4 separated states are said with their values;
     - the 2 conflicts are refused, as today's `ambiguous_hop`.
     - The tier's present reach wasn't counted: the constraint already sorts every row here.
+- **Item 2c, counted before the build (Code C, 2026-12-25, `548a5c27`)**
+  ([`counts_0155f_2026-12-25.json`](../../validation/logs/counts_0155f_2026-12-25.json), `validation/counts_0155f.py`).
+  - **The restate's shapes on the spent sets.** The restate holds 489 forms over 277 relations; 7 of them occur in
+    the spent sets, on 310 questions:
+
+    | form | 0150 | 0152 | 0158 |
+    |---|---|---|---|
+    | What is the capital of {S}? | 34 | 35 | |
+    | Quelle est la capitale de {S} ? | 21 | 26 | |
+    | What is the currency of {S}? | 20 | 20 | |
+    | Quelle est la monnaie de {S} ? | 32 | 28 | |
+    | What is the official language of {S}? | 22 | 21 | |
+    | Quelle est la langue officielle de {S} ? | 21 | 20 | |
+    | Where was {S} born? | | | 10 |
+
+    0153's, 0154's, 0156's and 0157's sets hold none: they ask "What was the place of birth of X?" and "Quel était
+    le lieu de naissance de X ?", which the restate doesn't read. 0158's French birth rows put the verb after the
+    name ("Où X est-il né ?"), which it doesn't read either.
+  - **Placed on one item and one property:** 48 of 0150's 150, 51 of 0152's 150, 0158's 10. The other 201 are
+    names several items share; there the restate's own walk runs as before.
+  - **By id, beside today's answer:** no other value on any row.
+    - 0150: 26 the same value; 20 several values where today refused; 2 an answer where today refused (Nouvelle-Zélande's
+      currency, Yemen Republic's capital).
+    - 0152: 34 the same value; 15 the same value among several; 1 several where today refused (Kalmar); 1 an answer
+      where today refused (Kakatiya).
+    - 0158: the 10 birth rows, the same value.
+- **Item 2c, built (`1126f16a`):** `cubbyllm/reasoning/restate_place.py`. Under both place flags, the restate's
+  subject goes through the name index (`place_subject.place`), and its relation through `place_relation.apply` on
+  "What is the {relation} of {name}?". A stopped placement is refused `placement_stopped`. Both placed: the
+  plan is the placed name and property, and the walk is 0157's read by id. Either abstains: the restate's own plan.
+  `ask.py` changes 2 lines (still 308).
+- **Item 2d, counted (`a460521a`, `ed15465c`).**
+  - **The edge ends** ([`counts_0155g_2026-12-25.json`](../../validation/logs/counts_0155g_2026-12-25.json)):
+    the five relations on 179 sovereign and 2,655 former states, in the store and the live cache (168 and 222 of
+    them cached).
+    - 0 statements end in 2026 at year or month precision.
+    - 11 ends are stated as unknown: on 9 another value stands; 1 holds no one value (Kano); 1 asks (Ikikoku).
+    - 22 ends are stated as none, and the tier says them in the present. Before ruling 1, the sampler filed 16
+      of them as ended statements. The ended classes draw from former states only, so these 16 sovereign states
+      were left out of both classes: a coverage gap, not a false wrong. The 4 spent rows on such pairs were
+      current-class rows (0150 Lebanon; 0152 Uruguay, Liechtenstein, Somalia).
+  - **The constraint, read live** ([`counts_0155h_2026-12-25.json`](../../validation/logs/counts_0155h_2026-12-25.json)):
+    - capital: single best value live (single value in the store's dump), 15 exceptions, 6 separators;
+    - currency and official language: neither constraint.
+    - Over the sovereign states with several standing values:
+
+      | | after the rank, one value | several, said together | not cached |
+      |---|---|---|---|
+      | capital | 4 (Kiribati, Montenegro, Benin, Spain) | 5 (South Africa 3; Bolivia, Yemen, Sri Lanka, Palestine 2) | 1 (Azerbaijan) |
+      | currency | 6 | 11 | |
+      | official language | 15 | 68 | 2 |
+
+    - The column "built" in the file is the build at `a460521a`, before ruling 3. There South Africa reads
+      "one": single best value read as today's tier, so two standing values are a conflict, refused as
+      `ambiguous_hop`. It was never said as one value. The column "read as single" is the build after ruling 3.
+    - 3 official languages hold more than 12 values (Mali 13, Zimbabwe 16, Taiwan 22): refused under the
+      12-branch budget (ruling 4).
+  - **Ruling 1's reach** ([`counts_0155i_2026-12-25.json`](../../validation/logs/counts_0155i_2026-12-25.json)):
+    the old and new `ended()` on every dev-set row the live cache holds (0150 273 of 390, 0152 189 of 210, 0153
+    210 of 240): 0 statements read differently.
+- **Item 2d, built (`a460521a`):** `cubbyllm/reasoning/several_values.py`, on 0157's read by id, under all three
+  flags. The rank first (`statement_time.pick`); then the property's own constraint, read from its item in the
+  live source. Neither single-value nor single-best-value: several. Either one: several only for an exception
+  (P2303), or where each standing best statement carries a separator that isn't a time (P4155 minus P580, P582,
+  P585); else one value, and a conflict is refused `ambiguous_hop`. A constraint that can't be read: one value.
+  In `pipeline._walk`, at the last hop, the standing values are raised as several; `pipeline.answer` says each
+  verified branch, in the source's order, under the walk's 12-branch budget. `pipeline.py` 615 to 619 lines (the
+  reason is in the commit).
+- **The rulings before the freeze, as built (`ed15465c`):**
+  1. An end is read at its own precision (`statement_time.at_precision`: year as "YYYY-00-00", month as
+     "YYYY-MM-00"), and it has ended when its first day is not after today. Unknown and BCE ends are ended. Tests
+     pin the three precisions (`tests/reasoning/test_end_precision_0155.py`).
+  2. The sampler reads an end stated as none as no end (`loop_wrongs_0150.b_kind`;
+     `tests/builders/test_b_kind_novalue_0155.py`).
+  3. Single best value is read like single value, after the rank (`several_values`).
+  4. The budget stays at 12 branches.
+  5. The scorer (`validation/tier_0155_score.py`, `e8ec56f3`): several values said are right when the row's value
+     is among them and every one stands in the store. A value standing live and not in the store makes a changed
+     fact, counted apart with both sets of values; a value standing in neither is wrong. The values said are the
+     walk's certified branches (the bench keeps `branches` from this commit on). One value said: 0152's scoring,
+     unchanged.
+- **The trace (`b85229d5`):** a turn where no placement runs writes no placement trace (0158's read had kept the
+  previous turn's). A test pins it.
 - **Commits:**
 - **Files:**
 - **Tests:**
