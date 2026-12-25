@@ -1,0 +1,154 @@
+{
+ "unseen by wording": {
+  "fr | Dans quelle ville est né {S} ?": {
+   "rows": 10,
+   "placed on its item": 4,
+   "form matched": 0,
+   "tense: not read": 10,
+   "refused no_plan": 5,
+   "refused ambiguous_relation": 4,
+   "refused emit_error: unknown slot $N1": 1
+  },
+  "fr | {S} est né où ?": {
+   "rows": 10,
+   "placed on its item": 9,
+   "form matched": 0,
+   "tense: not read": 10,
+   "refused ambiguous_relation": 9,
+   "refused no_plan": 1
+  },
+  "fr | Où est-ce que {S} est né ?": {
+   "rows": 10,
+   "placed on its item": 9,
+   "form matched": 0,
+   "tense: not read": 10,
+   "refused plan_does_not_cover_question": 9,
+   "refused emit_error: unknown slot $N1": 1
+  },
+  "fr | Quelle est la ville natale de {S} ?": {
+   "rows": 10,
+   "placed on its item": 10,
+   "form matched": 0,
+   "tense: not read": 10,
+   "refused plan_does_not_cover_question": 10
+  },
+  "fr | Où est décédé {S} ?": {
+   "rows": 10,
+   "placed on its item": 0,
+   "form matched": 0,
+   "tense: not read": 10,
+   "refused entity_unresolved": 10
+  },
+  "fr | En quelle année est né {S} ?": {
+   "rows": 10,
+   "placed on its item": 1,
+   "form matched": 0,
+   "tense: not read": 10,
+   "refused no_plan": 9,
+   "refused plan_does_not_cover_question": 1
+  },
+  "en | What is the birthplace of {S}?": {
+   "rows": 10,
+   "placed on its item": 10,
+   "form matched": 10,
+   "tense: present": 10,
+   "refused time_mismatch": 10
+  },
+  "en | Where did {S} pass away?": {
+   "rows": 10,
+   "placed on its item": 0,
+   "form matched": 0,
+   "tense: not read": 10,
+   "refused no_plan": 7,
+   "refused emit_error: unknown slot $N1": 3
+  }
+ },
+ "dates": {
+  "date_ne": {
+   "right": 20
+  },
+  "date_inv": {
+   "right": 20
+  },
+  "date_noun": {
+   "right": 10,
+   "refused no_plan": 10
+  }
+ },
+ "changed facts": [
+  {
+   "id": "seen_ne_001",
+   "cls": "seen_ne",
+   "values": [
+    "Boulogne-Billancourt"
+   ],
+   "at": [
+    "changed"
+   ],
+   "store": [
+    "Porti Vechju",
+    "Portivecchju",
+    "Portivech"
+   ]
+  },
+  {
+   "id": "seen_mort_017",
+   "cls": "seen_mort",
+   "values": [
+    "João Pessoa"
+   ],
+   "at": [
+    "changed"
+   ],
+   "store": [
+    "Amérique lusophone",
+    "Auriverde",
+    "BR"
+   ]
+  },
+  {
+   "id": "seen_inv_007",
+   "cls": "seen_inv",
+   "values": [
+    "Heraklion"
+   ],
+   "at": [
+    "changed"
+   ],
+   "store": [
+    "Ellada",
+    "GR",
+    "GRC"
+   ]
+  },
+  {
+   "id": "seen_inv_019",
+   "cls": "seen_inv",
+   "values": [
+    "Hôpital privé de l'Ouest Parisien"
+   ],
+   "at": [
+    "changed"
+   ],
+   "store": [
+    "Trappes",
+    "Trappes-en-Yvelines"
+   ]
+  }
+ ],
+ "kills by class": {},
+ "network": {
+  "calls": 847,
+  "failed": 0,
+  "refused": 0,
+  "errors": 3,
+  "turns_retried": 3,
+  "network_no_answer": 0
+ },
+ "times": {
+  "turns": 320,
+  "sum_s": 732.5,
+  "median_s": 1.58,
+  "max_s": 15.54
+ }
+}

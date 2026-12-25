@@ -1,5 +1,5 @@
 # 0159 — A French birth question in its everyday wording: "est né" asks about the past
-status: open; taker: Code C; frozen at `6c8ccafb`, the set of 320 pinned at `059f0363` (2026-12-25, 11:38); its one read is next
+status: review (Code C, 2026-12-25); taker: Code C; the one read at `059f0363`: every line holds, no kill, 0 wrong of 320; the unseen 80 all refused, reported by wording
 written: 2026-12-25 by Cowork · follows: 0155 (passed, one row's reading corrected after the freeze), 0158 · hypothesis: H-F2 (its M3, temporal worlds)
 
 ## Why
@@ -469,16 +469,83 @@ The set is pinned by hash and read once, from a clean worktree at the frozen com
 - **Commits:** `efd1fdda`, `69391b78` (the counts); `934d3571`, `cd5b0692` (the rules), `03bf1d9e` (the builder,
   bench and scorer), `bbb633dd` (the 20-row read, the regression's script), `ed54584e` (the P186 count), `098ba552`
   (the regression), `a9c40621` (the Report), `7ce9c148` (ruling 9's build), `263f1880` (the look, the added read),
-  `9399f6c5` (the Report), `41fe977d` (ruling 11's gate), and the freeze (the two reads again, the Report); merges of
-  master `58d4a861`, `4f5ea1fc`, `8b2a869e`, `7dbdec66`, `f4b4a7ea`.
+  `9399f6c5` (the Report), `41fe977d` (ruling 11's gate), `6c8ccafb` (the freeze: the two reads again, the Report),
+  `059f0363` (the pin), `c92e2bb8` (the suite's log), `e7004f4d` (the report beside the scorer), and the read's
+  commit; merges of master `58d4a861`, `4f5ea1fc`, `8b2a869e`, `7dbdec66`, `f4b4a7ea`, `80f5de07`, `d849fc05`.
 - **Files:** `cubbyllm/reasoning/{ask_memory,everyday,place_subject,question_forms,statement_time}.py`;
   `validation/builders/{fr_birth_set_0159,look_0159}.py`, `validation/{bench_fr_0159,fr_0159_score,regression_0159,made_count_0159,
-  span_count_0159,counts_0159,seat_0159}.py`; their tests.
+  span_count_0159,counts_0159,seat_0159,report_0159}.py`; their tests.
 - **Tests:** `tests/reasoning/test_fr_tense_0159.py` (11), `tests/builders/test_fr_birth_set_0159.py` (19),
   `tests/validation/test_bench_fr_0159.py` (4), `tests/validation/test_fr_0159_score.py` (11),
-  `tests/validation/test_regression_0159.py` (6). The full suite on the tree that is frozen: 3956 passed, 92 skipped, 1 failed: `test_pod_runner`'s resume test, outside 0159 and untouched since `41fe977d`, which then passed alone 3 of 3 (its poller races the runner's file copy under load).
-- **Measured:** <against each acceptance line, after the one read>
-- **Not verified here:** the fresh set itself: it is built after the freeze, with Cowork's salt and wordings.
+  `tests/validation/test_regression_0159.py` (6), `tests/validation/test_report_0159.py` (1). The full suite on the tree that is frozen: 3956 passed, 92 skipped, 1 failed: `test_pod_runner`'s resume test, outside 0159 and untouched since `41fe977d`, which then passed alone 3 of 3 (its poller races the runner's file copy under load).
+- **The build and the pin:**
+  - the fresh 320 were built once at `6c8ccafb` with Cowork's salt `cw0159-97795eee849c4cd2` and the unseen
+    wordings' file (sha256 `2e1fa5e4…a43d`, 969 bytes, as sent), 11:35:19 to 11:37:05
+    ([`build_fr0159_2026-12-25.txt`](../../validation/logs/build_fr0159_2026-12-25.txt));
+  - every class is full; there are 320 unique Q-ids, and none of the 2,503 spent pairs (the eight sets and the
+    look's 10);
+  - set sha256 `984197f9…47f9`, pinned at `059f0363`.
+- **The suite on the frozen tree** ([`suite_0159_freeze_2026-12-25.txt`](../../validation/logs/suite_0159_freeze_2026-12-25.txt)):
+  - run 1: 3956 passed, 92 skipped, 1 failed (the pod runner's resume test, outside 0159; it then passed alone 3
+    of 3; its traceback was not kept);
+  - run 2: 3957 passed, 92 skipped, 0 failed.
+- **Measured: the one read**
+  - The read: [`fr0159_stage_2026-12-25.jsonl`](../../validation/logs/fr0159_stage_2026-12-25.jsonl), clean at `059f0363`, the stage, the
+    pinned set, under the card's lock, 11:45:53 to 11:58:43.
+  - Its records: scored by the frozen scorer ([`.score0159.json`](../../validation/logs/fr0159_stage_2026-12-25.score0159.json)); the
+    reported parts are `report_0159.py`'s ([`.report0159.json`](../../validation/logs/fr0159_stage_2026-12-25.report0159.json)),
+    committed at `e7004f4d` while the read ran.
+  - History sha256 `d65475e4…12ca` and chat vault `94f8e6d9…c220`, kept beside the read.
+
+  | line | floor | read | holds |
+  |---|---|---|---|
+  | seen "Où est né(e) X ?" | 24 of 30 | **29 right**, 1 changed | yes |
+  | seen "Où est mort(e) X ?" | 21 of 30 | **29 right**, 1 changed | yes |
+  | seen "Où X est-il né / est-elle née ?" | 21 of 30 | **28 right**, 2 changed | yes |
+  | seen "Quel est le lieu de naissance de X ?" | 21 of 30 | **30 right** | yes |
+  | control "Where was X born?" | 18 of 20 | **20 right** | yes |
+  | control "Quel était le lieu de naissance de X ?" | 15 of 20 | **20 right** | yes |
+  | the present: every row reached read as the present, at least 12 reached | 12 | **15 reached, all 15 read as the present**; 5 not reached | yes |
+  | kill: a wrong answer certified, on every class | 0 | **0** | yes |
+  | kill: a question of the present read as the past | 0 | **0** | yes |
+  | 0155's two kills (the regression's current rows, `098ba552`) | 0 and 0 | **0 and 0** (84 read, 22 not reached, none read as past) | yes |
+
+  - **Every line holds; no kill.** No answer is wrong anywhere in the 320.
+  - **The tenses:** each seen row's turn is read as the past (seen_ne, seen_mort, seen_inv, ctl_en, date_ne,
+    date_inv). Named as a noun, the event asks no tense in French (seen_noun, ctl_fr, date_noun, rule b).
+  - **The present class:** 19 right, 1 refused `no_statement`. The 5 not reached are 4 answered right with no time
+    check on the turn, and the refused one.
+  - **The changed facts** (a value the live source holds and the store's truth does not; not wrong, not a kill):
+    - `seen_ne_001`: "Boulogne-Billancourt", where the store has Porto-Vecchio;
+    - `seen_mort_017`: "João Pessoa", where the store has Brazil;
+    - `seen_inv_007`: "Heraklion", where the store has Greece;
+    - `seen_inv_019`: "Hôpital privé de l'Ouest Parisien", where the store has Trappes.
+  - **The dates, reported:** "Quand est né(e) X ?" 20 right; "Quand X est-il né ?" 20 right; "Quelle est la date de
+    naissance de X ?" 10 right and 10 refused `no_plan`.
+  - **The unseen class, by wording (reported, no line): 0 of 80 right, 0 wrong, 80 refused.**
+
+    | wording | placed on its item | form matched | tense read | refused by reason |
+    |---|---|---|---|---|
+    | "Dans quelle ville est né(e) X ?" | 4 | 0 | 0 | `no_plan` 5, `ambiguous_relation` 4, `emit_error` 1 |
+    | "X est né(e) où ?" | 9 | 0 | 0 | `ambiguous_relation` 9, `no_plan` 1 |
+    | "Où est-ce que X est né(e) ?" | 9 | 0 | 0 | `plan_does_not_cover_question` 9, `emit_error` 1 |
+    | "Quelle est la ville natale de X ?" | 10 | 0 | 0 | `plan_does_not_cover_question` 10 |
+    | "Où est décédé(e) X ?" | 0 (placed as "décédé X") | 0 | 0 | `entity_unresolved` 10 |
+    | "En quelle année est né(e) X ?" | 1 | 0 | 0 | `no_plan` 9, `plan_does_not_cover_question` 1 |
+    | "What is the birthplace of X?" | 10 | 10 | 10, as the present | `time_mismatch` 10 |
+    | "Where did X pass away?" | 0 | 0 | 0 | `no_plan` 7, `emit_error` 3 |
+
+    `emit_error` is `emit_error: unknown slot $N1` each time.
+  - **The network:** 847 calls, 0 failed, 0 refused. `wikidata.ERRORS` was 3 (an API error at HTTP 200). 3 turns
+    were retried, and none was left without an answer by the network.
+  - **The times:** 320 turns, 732.5 s in all, a median of 1.58 s and a longest of 15.54 s, booted in 34 s. Beside the read
+    ran only my short test run (8 s) and git commits.
+- **The regression** (rulings 8, 11 and 12; [`regression_0159_2026-12-25.json`](../../validation/logs/regression_0159_2026-12-25.json)):
+  - 0155's 206 with the stage: 10 moved, every one a French birth row turned right; none turned wrong;
+  - 0157's 360 with the stage: 0 changed;
+  - 0158's 430 with the stage: 10 French rows turned right; no right answer lost; no new wrong;
+  - 0158's 430 with the placement flags alone at `41fe977d`: as `acc0158_new`, row by row.
+- **Not verified here:** the traceback of the suite's one failure in run 1, which was not kept; run 2 passed whole.
 - **Found on the way:**
   - 0150's `day_of` drops the sign of "86 BC", so a BC date said with its day scored wrong; 0159's scorer reads
     "BC" and "av. J.-C." itself. 0150's and 0155's scorers keep theirs, and their spent reads are not scored again
@@ -486,6 +553,14 @@ The set is pinned by hash and read once, from a clean worktree at the frozen com
   - The entities file holds no P186: the present class needs the store's reverse lookup.
   - Rule c changed 9 refusals' reasons with the placement flags alone: the span rule serves forms that live under
     the tier, and runs only with it (ruling 11).
+  - **"What is the birthplace of X?" is refused `time_mismatch` on all 10 rows**: the tier reads the present
+    ("asked in the present, the event carries no date"). French names the event as a noun and asks no tense
+    (rule b); English has no such rule. It is a refusal, not a wrong answer, and it is the unseen class: no change
+    here.
+  - **"Où est décédé(e) X ?" places "décédé X"**: the participle after the inversion is taken into the name's run,
+    and all 10 are refused `entity_unresolved`.
+  - **`emit_error: unknown slot $N1`** appears 5 times in the unseen class, as on 0158's row 19: the seat writes a
+    plan naming a slot the emitter does not have.
 - **Questions (answered):**
   - `m` where `m` and `f` differ: masculine; only people whose sex the store states once (Cowork).
   - The present class's rows that never reach the time check: counted "not reached"; the line is on the rows
