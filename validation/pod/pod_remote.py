@@ -1,7 +1,8 @@
 """pod_remote -- where a run's truth lives between pods (order 0045): the inputs, the newest checkpoint slot, the
-metrics, the state file. Two remotes with one face:
+metrics, the state file. Three remotes with one face:
 
 - ``FolderRemote``: a local folder (the smoke test, or a mounted volume);
+- ``S3Remote``: ``s3://<bucket>/<prefix>`` (order 0144), credentials from boto3's chain (the instance's role);
 - ``HfRemote``: a private Hugging Face dataset repo named by ``CB_POD_REPO``, the token from ``HF_TOKEN`` (never
   written anywhere; redacted from what this module prints).
 
@@ -125,11 +126,72 @@ class HfRemote:
         return local
 
 
+class S3Remote:
+    """``s3://<bucket>/<prefix>`` (order 0144's rented box). Credentials come from boto3's own chain -- on EC2 the
+    instance's role -- and are never read, passed or printed here. ``client`` is for the tests (a fake)."""
+    kind = "s3"
+
+    def __init__(self, url: str, client=None) -> None:
+        bucket, _, prefix = url[len("s3://"):].partition("/")
+        if not bucket:
+            raise SystemExit(f"not an S3 location: {url!r} (s3://<bucket>/<prefix>)")
+        self.bucket, self.prefix = bucket, prefix.strip("/")
+        if client is None:
+            import boto3
+            client = boto3.client("s3")
+        self.s3 = client
+
+    def _key(self, rel: str) -> str:
+        return f"{self.prefix}/{rel}" if self.prefix else rel
+
+    def name(self) -> str:
+        return f"s3://{self.bucket}/{self.prefix}"
+
+    def listing(self) -> list[str]:
+        out, token, head = [], None, (self.prefix + "/") if self.prefix else ""
+        while True:
+            kw = dict(Bucket=self.bucket, Prefix=head, **({"ContinuationToken": token} if token else {}))
+            page = self.s3.list_objects_v2(**kw)
+            out += [o["Key"][len(head):] for o in page.get("Contents", [])]
+            if not page.get("IsTruncated"):
+                return sorted(out)
+            token = page.get("NextContinuationToken")
+
+    def exists(self, rel: str) -> bool:
+        key = self._key(rel)
+        page = self.s3.list_objects_v2(Bucket=self.bucket, Prefix=key, MaxKeys=1)
+        return any(o["Key"] == key for o in page.get("Contents", []))
+
+    def put(self, local: str, rel: str) -> None:
+        for attempt in range(3):
+            try:
+                self.s3.upload_file(local, self.bucket, self._key(rel))   # multipart past 8 MB, by boto3's transfer
+                return
+            except Exception as e:                   # noqa: BLE001 -- a retry, then the error
+                if attempt == 2:
+                    raise RuntimeError(f"upload of {rel} to {self.name()} failed: {e}") from None
+                time.sleep(5 * (attempt + 1))
+
+    def get(self, rel: str, local: str) -> str:
+        os.makedirs(os.path.dirname(local) or ".", exist_ok=True)
+        try:
+            self.s3.download_file(self.bucket, self._key(rel), local + ".part")
+        except Exception as e:                       # noqa: BLE001 -- a missing key reads as one
+            if "404" in str(e) or "Not Found" in str(e) or "NoSuchKey" in str(e):
+                raise FileNotFoundError(rel) from None
+            raise
+        os.replace(local + ".part", local)
+        return local
+
+
 def open_remote(spec: str | None):
-    """``folder:<path>`` or a bare path -> FolderRemote; ``hf:<repo>`` or ``CB_POD_REPO`` -> HfRemote."""
+    """``folder:<path>`` or a bare path -> FolderRemote; ``hf:<repo>`` or ``CB_POD_REPO`` -> HfRemote;
+    ``s3://<bucket>/<prefix>`` -> S3Remote (order 0144)."""
     spec = spec or (f"hf:{os.environ['CB_POD_REPO']}" if os.environ.get("CB_POD_REPO") else None)
     if not spec:
         raise SystemExit("no remote: set CB_POD_REPO (a private dataset repo) or pass --remote folder:<dir>")
+    if spec.startswith("s3://"):
+        return S3Remote(spec)
     if spec.startswith("hf:"):
         return HfRemote(spec[3:])
     return FolderRemote(spec[7:] if spec.startswith("folder:") else spec)
@@ -205,4 +267,4 @@ class Uploader:
         self._t.join(timeout=60)
 
 
-__all__ = ["FolderRemote", "HfRemote", "Uploader", "fetch", "open_remote", "read_state", "redact", "sha256", "write_state"]
+__all__ = ["FolderRemote", "HfRemote", "S3Remote", "Uploader", "fetch", "open_remote", "read_state", "redact", "sha256", "write_state"]

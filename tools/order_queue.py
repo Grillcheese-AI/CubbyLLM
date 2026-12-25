@@ -1,10 +1,10 @@
-"""tools/queue.py -- live work-order queue view from docs/orders/0*.md.
+"""tools/order_queue.py -- live work-order queue view from docs/orders/0*.md.
 
 Replaces hand-maintained queue snapshots in CLAUDE.md and ad-hoc `grep -H "^status:"` scans.
 Supports both the current line-2 `status: ...` format and optional YAML frontmatter
 (`status`, `assignee`, `depends_on`, `updated`).
 
-    python tools/queue.py [--for code-a|code-b|code-c|cowork|all] [--all] [--json]
+    python tools/order_queue.py [--for code-a|code-b|code-c|cowork|all] [--all] [--json]
 
 Wired: STANDALONE (maintenance / session-start CLI).
 """

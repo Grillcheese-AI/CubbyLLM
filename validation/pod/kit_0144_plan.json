@@ -1,0 +1,39 @@
+{
+ "_about": "Order 0144's first small rented session: what kit_0144.py runs. Cowork approves the values; the ceiling and the launch are Nick's. A restarted box keeps the plan its session started with (pod_state.json).",
+ "session_ceiling_usd": null,
+ "_session_ceiling_usd": "Nick's: the kit refuses to start while it is null. The hard stop is scheduled at ceiling / usd_per_hour hours.",
+ "usd_per_hour": 3.3631,
+ "_usd_per_hour": "g7e.2xlarge on-demand in us-east-1, us-east-2 and us-west-2, from two third-party trackers (one dated 2026-12-19); confirm on AWS's own page for the quota's region before the launch.",
+ "reserve_h": 0.5,
+ "stop_command": "sudo shutdown -h now",
+ "base": {"CB_WINDOW": "512", "CB_ATTN_EVERY": "3", "CB_ANCHOR_EVERY": "3", "CB_ANCHOR_WINDOW": "2048",
+          "CB_CONV": "4", "CB_OUT_GATE": "silu", "CB_HIGHWAY": "off", "CB_FFN_MULT": "3", "CB_FUSED_CE": "1",
+          "CB_NO_FLEX": "1", "CB_CKPT_MIN": "30", "CB_EVAL": "250", "CB_GEN": "0", "CB_STABLE_END": "1",
+          "CB_WALL_H": "10000"},
+ "_base": "base-v2 as 0143 built it. CB_NO_FLEX=1: the reference attention, as on Colab's G4 (the same card, 99 KB of shared memory a block); the rate phase benches flex on as its own shape and records whether it runs.",
+ "fixed": {"CB_SEED": "0", "CB_S": "2048", "CB_TOKENS_PER_STEP": "131072", "CB_LR": "6e-4", "CB_WARMUP": "300",
+           "CB_DECAY_FRAC": "0.2"},
+ "_fixed": "The pair's shared settings, with CB_STEPS and CB_MICRO the kit decides once (kit_0144_train.pair_settings).",
+ "rate": {
+  "shapes": {
+   "approved": {"CB_D": "1536", "CB_L": "30", "CB_HEADS": "24", "CB_KV_HEADS": "6", "CB_TIE_EMBED": "1"},
+   "fallback": {"CB_D": "1280", "CB_L": "27", "CB_HEADS": "20", "CB_KV_HEADS": "5", "CB_TIE_EMBED": "1"},
+   "approved_s1024": {"CB_D": "1536", "CB_L": "30", "CB_HEADS": "24", "CB_KV_HEADS": "6", "CB_TIE_EMBED": "1",
+                      "CB_S": "1024"},
+   "approved_flex": {"CB_D": "1536", "CB_L": "30", "CB_HEADS": "24", "CB_KV_HEADS": "6", "CB_TIE_EMBED": "1",
+                     "CB_NO_FLEX": "0"}
+  },
+  "_shapes": "The approved shape (0144, Cowork 2026-12-24 11:58) and the ~700M fallback (13:04), at S 2,048; the approved shape at S 1,024 (the S condition); flex on, recorded if it runs. The first shape must bench; a later one may fail and is recorded.",
+  "resume": {"steps": 60, "warmup": 10, "ckpt_min": 2},
+  "_resume": "At the first shape: killed once its first slot is whole, run again to step 60; it must resume, every loss finite, the last losses under the first."
+ },
+ "pair": {
+  "hours_each": null,
+  "_hours_each": "Proposed by Code A, for Cowork: null splits what the clock has left after the rate phase between the arms. Set it to leave room for 0146's arms in the same session.",
+  "arms": {
+   "tied": {"CB_D": "768", "CB_L": "12", "CB_HEADS": "12", "CB_KV_HEADS": "3", "CB_TIE_EMBED": "1"},
+   "separate": {"CB_D": "768", "CB_L": "12", "CB_HEADS": "12", "CB_KV_HEADS": "3"}
+  },
+  "_arms": "Proposed by Code A, for Cowork: the same trunk (d 768, L 12, 84.2M non-embedding), tied 182.5M against separate 280.8M, so the tie is the one difference. The corpus (the manifest's 'corpus') carries the development facts at 30, 60 and 100 exposures: step 4b's mix."
+ }
+}

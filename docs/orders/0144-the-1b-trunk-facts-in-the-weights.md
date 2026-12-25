@@ -789,3 +789,68 @@ use all the data we can for the prototype which is still not public".
     fix the test's resumed run sizes itself to 893,127 steps; with it, to end at once.
   - **Not measured:** the served brain's night beside the pilot. No brain server was up, and the stack's config
     sets no `CB_NAPS`.
+  - **Needle recall at 1,024 and 2,048** (the guard's last item; Code A, 2026-12-25 00:33 to 00:39; log
+    [`needle_pilot0144_2026-12-25.json`](../../validation/logs/needle_pilot0144_2026-12-25.json),
+    `validation/exp_needle_forward.py` on the pilot's final checkpoint). 8 trials a cell, the true answer against 7
+    distractors (chance 12.5%), depths 0, 50 and 100%:
+    - trained: 0.0 / 25.0 / 12.5% at 1,024 tokens and 12.5 / 12.5 / 12.5% at 2,048;
+    - the shuffled-needle control: 0.0 / 12.5 / 0.0% and 12.5 / 12.5 / 12.5%.
+    - **At chance, as expected at 11M tokens:** the same reading as the copy loss (11.78, near ln V). One token
+      (`3092`) wins 16 of 48 trials in the trained model and 14 of 48 in the control: the head's prior, not a
+      recall. Not a gate at this size; a watch line for the rented run, with the copy loss.
+- **The run kit and launch sheet for the first small rented session** (Code A, 2026-12-25; Cowork's 00:29 item 1;
+  `docs/RUNKIT_0144.md`, `validation/pod/kit_0144.py`, `kit_0144_checks.py`, `kit_0144_train.py`,
+  `kit_0144_plan.json`). Nothing is launched; the ceiling in the plan is `null` until Nick writes it, and the kit
+  refuses to start without it.
+  - **Built on 0045's pod runner:** its state file, its sha256-checked fetch, its kernel tests and its slot uploader.
+    `pod_remote.py` gains an S3 remote: credentials from boto3's chain (the instance's role), no key anywhere.
+  - **The build check first:** the driver at R570+, a torch built for CUDA 12.8+ naming `sm_120`, capability 12.0,
+    at least 90 GiB, and one bf16 matmul on the card. Any failure ends the session in words, before anything is
+    fetched. `python validation/pod/kit_0144_checks.py build` runs it alone on the box.
+  - **The stop, by the clock, outside the trainer:** the session's hours are the ceiling over the price.
+    - A box counts from its boot, so its launch and setup are billed too. The hours are carried across boxes in
+      the state, written at least every 5 minutes.
+    - No phase starts once the hours are spent, less a 30-minute reserve for the last upload.
+    - Each arm's trainer gets the hours left, less the later arms' share, as its wall limit.
+    - An OS shutdown at the ceiling is scheduled at the start: the stop if the kit itself hangs.
+  - **The budget's alarms at 50, 80 and 100%:** `kit_0144_checks.py budget <ceiling> <folder>` writes the two files
+    and the `aws budgets create-budget` line for Nick. The shape is from AWS's API pages: `FilterExpression` and
+    `Metrics`, not the deprecated `CostTypes`. Those pages don't list the `RECORD_TYPE` values that leave credits
+    out, so the sheet checks the budget's actual against the bill after the first hour.
+  - **Step 4a (`--until rate`):** benches the approved shape at S 2,048 and S 1,024, the fallback, and flex on.
+    Then a 60-step resume check at the approved shape: a hard kill at its first slot, then a rerun. It must resume,
+    every loss finite, the last losses under the first.
+  - **The pair:** one set of settings, written once (`CB_STEPS` from the slower arm's rate, the smaller micro, seed,
+    tokens a step, S, schedule, corpus). It refuses to start if the arms differ on any of them. The stable phase's
+    end goes to S3 as soon as it is written.
+  - **Proposed for Cowork, in the plan:**
+    - the pair at d 768, L 12: tied 182.5M against separate 280.8M, the same 84.2M trunk;
+    - `hours_each` left `null`, so the arms split the hours left; set it to leave room for 0146's arms.
+  - **Tests:** `tests/validation/test_kit_0144.py`, 10 tests.
+    - The build check's six refusals.
+    - The clock across a restart and a new box; the stop at a spent ceiling.
+    - The budget's files.
+    - The S3 remote on a fake client, listing past a page.
+    - The pair's shared settings.
+    - The whole session on a tiny CPU shape: every phase, the resume check passing, both arms' finals and
+      stable-phase ends on the remote, the same schedule at every step.
+- **Step 4b's mix, proposed for Cowork** (Code A, 2026-12-25; Cowork's 00:29 item 2;
+  [`validation/builders/mix_0144.json`](../../validation/builders/mix_0144.json), written by `mix_plan_0144.py`).
+  Every source is listed with its tokens, licence class, world line and share. Shares are shown at the size rule's
+  15.05B tokens; step 4a's rate replaces that budget.
+  - **Licences, read from each card:** open (ODC-By, CC BY 4.0, Apache-2.0, CC0); share-alike (Wikipedia, Wikibooks,
+    FactSense); held, not cleared (the three book shards, and Infini-News's article text); model-written.
+  - **Two classes the order doesn't have:**
+    - "agreement": NVIDIA's training-only terms (CC-v2, CC-Math, Pretraining-Code, and 0109's `math`);
+    - "unstated": no licence on the card (`nemotron_qa`, TWTEval, `pretrain_ext`).
+  - **`unified` holds seven classes in one shard,** with no per-file offsets. To drop a class from it, `unified`
+    must be re-tokenized by file.
+  - **Option (a), the order's:** the pinned weights scaled to make room for the new shards. At 15B tokens that reads
+    `entities` 3.2 times, `plans` 4.2 times and `convs` 7.4 times. **Option (b):** each of those held to 2 passes,
+    with the rest given to the 13.
+  - **The facts share at 8%:** about 1.0M facts, so K is about 166,000 entities. A fact sentence is 9.7 tokens in
+    English and 12.1 in French, measured on the pilot's 6,052 facts with stand-in subject labels.
+  - **Kept out:** every held and spent set of 25 orders' groups, by name and rule.
+  - **Waiting on inventories:** the conversation inventory (item 6) and the creative inventory (step 3) give their
+    shares' tokens.
+  - **Dolly-15k stays out:** 0077 keeps it as a test set.

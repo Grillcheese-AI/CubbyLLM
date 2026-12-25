@@ -46,10 +46,19 @@ def test_free_it_takes_the_lock_and_finish_releases_it(monkeypatch):
 
 
 def test_the_tools_folder_is_never_on_the_path_so_queue_stays_the_standard_librarys():
-    """``tools/queue.py`` would shadow the standard library's ``queue`` in every spawned worker (a process pool inherits
-    the path): the 8 fact-store tests broke on it at 18e296b6. The conftest loads the lock's module from its file."""
+    """``tools/queue.py`` (now ``order_queue.py``) shadowed the standard library's ``queue`` in every spawned worker (a
+    process pool inherits the path): the 8 fact-store tests broke on it at 18e296b6. The conftest loads the lock's module
+    from its file."""
     import queue
     import sys
     tools = pathlib.Path(__file__).resolve().parent.parent / "tools"
     assert all(pathlib.Path(p).resolve() != tools for p in sys.path if p)
     assert pathlib.Path(queue.__file__).resolve().parent != tools
+
+
+def test_no_module_in_tools_is_named_like_the_standard_librarys():
+    """The second guard: even on the path, nothing in ``tools/`` could shadow the standard library (order 0144)."""
+    import sys
+    tools = pathlib.Path(__file__).resolve().parent.parent / "tools"
+    clash = sorted(p.stem for p in tools.glob("*.py") if p.stem in sys.stdlib_module_names)
+    assert clash == [], f"tools/ holds modules named like the standard library's: {clash}"

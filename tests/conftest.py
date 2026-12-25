@@ -24,8 +24,9 @@ import pytest  # noqa: E402
 
 import importlib.util  # noqa: E402
 
-# tools/ is never put on sys.path: it holds a `queue.py`, which would shadow the standard library's in every spawned
-# worker (process pools inherit the path). The lock's module is loaded from its file and registered by name instead.
+# tools/ is never put on sys.path: a module there named like one of the standard library's (it held a `queue.py`
+# until order 0144 renamed it) would shadow it in every spawned worker, since process pools inherit the path. The
+# lock's module is loaded from its file and registered by name instead.
 _spec = importlib.util.spec_from_file_location("suite_lock", ROOT / "tools" / "suite_lock.py")
 suite_lock = sys.modules["suite_lock"] = importlib.util.module_from_spec(_spec)
 _spec.loader.exec_module(suite_lock)

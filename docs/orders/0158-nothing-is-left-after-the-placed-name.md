@@ -1,5 +1,5 @@
 # 0158 — Nothing is left after the placed name
-status: in progress (Code C, 2026-12-25); taker: Code C; built and frozen (the development read held every line), the salt is Cowork's
+status: open; taker: Code C; built and frozen at `d06c5003`, the freeze lifted for ruling 9 (rule 2 made narrower); no salt given yet
 written: 2026-12-25 by Cowork · follows: 0157 (read, not passed), 0156, 0153 · hypothesis: H-E15 (the host places every entity)
 
 ## Why
@@ -130,6 +130,27 @@ all 1,200 whole.
    or stopped); `r_frame_last_13`, `r_frame_last_07` and `r_epithet_35` (no tense read from the name);
    `r_frame_last_14` (the tense read goes from the future to the past; its answer is not expected to change).
 8. **The build may start.** Then the freeze, and the salt after it.
+9. **Rule 2 is made narrower before the read (2026-12-25, on Code C's question at `d06c5003`).** As built, the
+   rule stops on any token after the name. Code C found that it then refuses question shapes the sets don't
+   hold, where a verb or a clitic follows the name: "What did Victor Hugo write?", "Where is Victor Hugo
+   buried?", "Quand Victor Hugo est-il né ?", "Is Paris bigger than London?". Each is refused, never wrong. But
+   every template of the set ends with the name, so the read would pass without seeing it.
+   - **What stops the placement after the span is a token shaped like a name's:** a number or ordinal, a
+     bracketed part, a capitalised word, an initial, or a second placed span. They are read past a comma and
+     past the first token.
+   - **A plain lowercase word ends the reach,** as a relation word does. A joint or an article that a
+     capitalised word follows directly doesn't end it ("the Younger", "le Jeune").
+   - "Whatever its kind", in rule 2 above, was Cowork's wording and it was too wide.
+   - **Known and left:** a name's end written in lower case ("fils", "jr") is not stopped by this rule.
+   - **Counted before the new freeze:** on the six spent sets the narrower rule changes nothing against
+     `d06c5003`; and the four shapes are placed as before this order.
+   - **The freeze at `d06c5003` is lifted for this change only.** No salt was given and no fresh set was built.
+     The development read is run again, then the freeze, then the salt.
+10. **The set is 430. A tenth class of 20, reported only:** questions with the verb after the name, 10 in English
+    ("Where was X born?") and 10 in French ("Où X est-il né ?"), on labels that name one item.
+    - No floor reads it. The line on a wrong answer certified reads it, and so does the line on answers without
+      an id. Reported: placed, stopped, answered right, refused, by language.
+    - **Tests, added:** the four shapes above are placed as they were before this order.
 
 ## Constraints
 - Rules in `CLAUDE.md` hold (flag-gated, < 300 lines a file, `__wiring__`, tests pin the claim, 0 wrong spoken).
