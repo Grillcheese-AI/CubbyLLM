@@ -353,6 +353,31 @@ The set is pinned by hash and read once, from a clean worktree at the frozen com
       the inversion forms. No right answer lost, no new wrong.
     - Logs `reg0159_{t0155,r0157,r0158}_2026-12-25` (`.jsonl`, `.meta.json`: `03bf1d9e`). The histories are kept
       beside them, not committed: sha256 `bc26bdc6…2a15`, `c2ba2d40…2fcb`, `141461af…d8c3`.
+- **Ruling 9 and the added read, before the freeze (2026-12-25)** (`7ce9c148`, `263f1880`):
+  - **Built:** the present class draws labels that begin with a capital letter and have at most four words
+    (`present_label`): **13,707** of the 71,374 pairs
+    ([`made_count_0159b_2026-12-25.json`](../../validation/logs/made_count_0159b_2026-12-25.json)). The scorer's
+    present line follows ruling 9. `look_0159.py` draws the look. `regression_0159` gains 0158 with the placement
+    flags alone. A test pins that a turn answers the same with the tense wrapper and without it.
+  - **The look** ([`look0159_present_2026-12-25.jsonl`](../../validation/logs/look0159_present_2026-12-25.jsonl),
+    clean at `7ce9c148`, the stage, 10:31 to 10:32; salt `look0159-1f70c8fd0e95`, set sha256 `6157506a…c91c`,
+    history `24d52a5c…8671`): **9 right, 1 refused, 0 wrong.** The refused row, "Ciseau (fragment)
+    (D2004.0001.51)", was `placement_stopped`. 8 reach the time check, all read as the present. "RRC 477/1" was
+    answered right with no time check on its turn. **The floor on the 20: 2 × 8 − 4 = 12** (`PRESENT_FLOOR`, pinned
+    by a test). The look's set goes to the fresh build's `--spent`.
+  - **0158's 430 with the two placement flags alone**
+    ([`reg0159_r0158_place_2026-12-25.jsonl`](../../validation/logs/reg0159_r0158_place_2026-12-25.jsonl), clean at
+    `7ce9c148`, `bench_relation_0158 --arm new`, 10:32 to 10:50; history `c1d80332…40c2`) against `acc0158_new`:
+    **0 answers changed; 9 refusals changed reason, so ruling 7's line does not hold.**
+    - All 9 are French `r_verb_after` rows: 8 went from `no_plan` to `plan_does_not_cover_question`, and
+      `r_verb_after_19` to `emit_error: unknown slot $N1`. `r_verb_after_13` is still `no_plan`.
+    - **The cause is rule c.** With the tier off, the 8 inversion forms are not in the table. The span now places
+      "Pierre Karleskind" where it placed "Où Pierre Karleskind", and the seat writes a plan that doesn't cover the
+      question (`['et lieu', 'qui']`).
+    - **Not frozen.** Two ways, Cowork's to rule:
+      - a (Code C's pick): rule c only where `CB_STATEMENT_TIME` is on too, with the forms it serves, then 0158 read
+        again with the placement flags alone;
+      - b: the line read on the answer, a reason-only change listed.
 - **Commits:** `efd1fdda`, `69391b78` (the counts); `934d3571`, `cd5b0692` (the rules), `03bf1d9e` (the builder,
   bench and scorer), `bbb633dd` (the 20-row read, the regression's script), `ed54584e` (the P186 count), `098ba552`
   (the regression); merges of master `58d4a861`, `4f5ea1fc`, `8b2a869e`.
@@ -368,6 +393,8 @@ The set is pinned by hash and read once, from a clean worktree at the frozen com
   - 0150's `day_of` drops the sign of "86 BC", so a BC date said with its day scored wrong; 0159's scorer reads
     "BC" and "av. J.-C." itself. 0150's and 0155's scorers keep theirs, and their spent reads are not scored again.
   - The entities file holds no P186: the present class needs the store's reverse lookup.
+  - Rule c changes 9 refusals' reasons with the placement flags alone (above): the span rule serves forms that
+    live under the tier.
 - **Questions:**
   - Where `m` and `f` differ, the builder draws only people whose sex the store states once, as the seen classes do.
     Cowork's 09:27 note calls `m` "masculine or unknown". Keep it, or take `m` for an unknown sex (one line)?
