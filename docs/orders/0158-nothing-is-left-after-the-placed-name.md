@@ -105,6 +105,11 @@ all 1,200 whole.
    for, and no set so far was built to show it.
 2. **Rule 2, the mask: brackets are read first.** A bracketed part right after the placed span is a token of the
    name, whatever the relation mask reads in it. The mask is not otherwise changed.
+   - **As built (Code C, `569cc425`), and approved 2026-12-25:** the rule's reach also ends at any lowercase
+     word the property table reads as a relation, wherever it stands. Without it "Was Napoleon born in
+     Corsica?" would stop on "born". A capitalised word never ends the reach, as rule 7 reads a name word.
+   - Offline on the six spent sets, 14 rows change against the frozen tree: the six listed in ruling 7, and 8
+     made names that are stopped as before, with only their trace changed.
 3. **Rule 3's form: approved as proposed.** In the lengthen step a candidate's end may also take a period written
    right after its last word, and a bracketed part after a space, up to its closing bracket, with nothing
    nested. Each candidate is still asked of the store, longest first. A span held inside a longer one is dropped.
