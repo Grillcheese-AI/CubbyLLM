@@ -181,19 +181,32 @@ The counts (`counts_0155g`, `counts_0155h`) are taken as Code C's note of 05:10 
      name, and it waits for the shared-name order.
 7. **A new wrong answer certified on a shared name, on 0152's spent set with the stage (Code C, 05:33).** "Who is
    the head of state of Republic of Afghanistan?" was answered "Hibatullah Akhundzada".
-   - The name names 5 items, so the subject placement abstains. The relation placement gives the plan "head of
-     state", and the walk by name lands on today's Afghanistan. 0152's read refused it as `unknown_relation`.
-   - **So with `CB_PLACE_RELATION` a shared name can be answered where it was refused before.** No placement read
-     saw it: their sets hold names that name one item, and 0152's set was not among their regression sets.
-   - It is why the one-item rule stays on the line classes. The row goes to the shared-name order, with Siam
-     and Gambie.
-   - **Counted before a rule:** on every spent read with the stage, the rows where the relation is placed and the
-     subject is not on one item. How many answer now and were refused with the relation flag off; of those, how
-     many right and how many wrong.
-   - **The rule Cowork expects to write on that count (2e):** where the subject isn't placed on one item, the
-     relation placement changes nothing, and the turn runs as with the flag off. It is 2c's own sentence, "where
-     the name is shared, nothing changes until the shared-name order", held on the seat's path too.
-   - If 2e is built, the regression adds 0157's 360 and 0158's 430 with both placement flags: no row changes.
+   - The name names 5 items in the store, none of them today's Afghanistan. 0152's read refused the question as
+     `unknown_relation`. It is why the one-item rule stays on the line classes.
+   - **Cowork's first reading was wrong, and stood here for 20 minutes (`ecd482c8`):** that the relation flag had
+     answered it. Code C counted (`counts_0155j`, inbox 05:42), and the count says otherwise.
+   - **The relation flag is not the cause.** At a name not placed on one item, `place_relation.apply` returns the
+     seat's relations unchanged. On the reads of 0154, 0156, 0157 and 0158, the relation flag answers 0 such rows
+     that the subject flag alone refused.
+   - **The subject flag moved the row, and the walk made it wrong.** 0152's seat seeded "head of state" and
+     refused. With `CB_PLACE_SUBJECT` the seat is offered the name whole, and the walk runs.
+     - On 0152's set with the stage, 23 such rows answer that 0152's read refused: 21 right, 1 changed fact
+       (Chile), and this wrong one.
+     - **The wrong one, as Code C traced it in the turn's history:** hop 0's paraphrase tier (`TripleIndex.hop`)
+       serves the facts of the entity at every " of " split of the tail, so "republic of afghanistan" was cut to
+       "afghanistan". The fact it served had been learned 4½ minutes earlier in the same session, from a question
+       on today's Afghanistan. Nothing was fetched on the turn, so the answer depends on the order of the read.
+     - The path predates both flags. Over every read whose history is kept, it answered once: this row.
+     - Cowork reads the row's history when the development logs land.
+   - **2e, ruled: under `CB_PLACE_SUBJECT`, hop 0's paraphrase tier never serves a split that cuts inside a name
+     placed whole.** It is 0153's rule 4, "a word inside a placed name is never offered on its own", carried from
+     the seat to the walk.
+     - Built once the count over the three development reads is in, and only if it changes no right turn.
+       Otherwise Code C stops and tells Cowork.
+     - Then 0152's development read is run again. The other two stand on the count.
+     - The regression adds 0157's 360 and 0158's 430 with both placement flags: no row changes.
+   - **The 21 right answers are on names several items share, walked by name.** That gain is the subject flag's,
+     from 0153 on. Whether a shared name may be answered that way is the shared-name question, and it is Nick's.
 
 ## Acceptance (pre-registered; 0152's lines, unchanged, read on the line classes)
 The set is pinned by hash and read once, from a clean worktree at the frozen commit.
