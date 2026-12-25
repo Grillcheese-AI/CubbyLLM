@@ -223,7 +223,7 @@ def test_the_whole_session_runs_on_a_tiny_shape(tmp_path):
     p = kit(tmp_path, "--ceiling", "1")
     assert p.returncode == 0, (p.stdout + p.stderr)[-3000:]
     st, remote = state_of(tmp_path), tmp_path / "remote"
-    assert st["done"] == ["build", "fetch", "kernels", "rate", "pair", "done"]
+    assert st["done"] == ["build", "fetch", "kernels", "rate", "pair", "qfhrr", "done"]
     assert st["os_stop"]["cmd"].startswith("sudo shutdown -h +") and st["os_stop"]["minutes"] in (59, 60)
     r = st["rate"]
     assert {"approved", "fallback"} <= set(r) and r["resume"]["passed"], r["resume"]
@@ -239,3 +239,12 @@ def test_the_whole_session_runs_on_a_tiny_shape(tmp_path):
             encoding="utf-8").splitlines() if x.strip()]
         phases[arm] = [(x["step"], x.get("lr")) for x in rows if "loss" in x]
     assert phases["tied"] == phases["separate"] and len(phases["tied"]) == 8
+    q = st["qfhrr"]                                             # order 0146's block, at the smoke's shape
+    assert q["done"] == ["q_ctl_s0", "q_c03_s0", "q_fc_s0", "q_read_tied", "q_u_s0"] and not q["dropped"]
+    assert q["settings"]["CB_STEPS"] == "6" and q["lambda_u"]["value"] == 0.3
+    for name in q["done"]:
+        for out in ("read_dev.json", "read_held.json", "bpc.json"):
+            assert (remote / "runs" / name / out).exists(), (name, out)
+    dev = json.loads((remote / "runs" / "q_c03_s0" / "read_dev.json").read_text(encoding="utf-8"))
+    tied = json.loads((remote / "runs" / "q_read_tied" / "read_dev.json").read_text(encoding="utf-8"))
+    assert dev["arm"] == "C" and tied["arm"] == "control" and dev["mentions_sha"] == tied["mentions_sha"]

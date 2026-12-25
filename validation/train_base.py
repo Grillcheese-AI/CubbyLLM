@@ -262,6 +262,13 @@ def _shares():
     return mix_shares
 
 
+def _qfhrr():
+    """Order 0146's hook (``qfhrr_train_0146``): with ``CB_QFHRR_HEAD`` off only its ``on()`` is called."""
+    _shares()
+    import qfhrr_train_0146
+    return qfhrr_train_0146
+
+
 class Corpus:
     """Memmapped ``<source>.u32`` shards; the tail of each is validation. A shard with a
     ``<source>.pos.i16`` beside it carries a place per token (the spatial shard); windows
@@ -369,13 +376,15 @@ class Corpus:
         rng = np.random.default_rng([self.seed, int(step), int(micro)])
         picks = rng.choice(len(self.names), size=b, p=self.probs[phase])
         ids = np.empty((b, self.seq + 1), dtype=np.int64)
-        pos = []
+        pos, wins = [], []
         for j, k in enumerate(picks):
             name = self.names[k]
             i = int(rng.integers(0, self.train_len[name] - self.seq - 1))
             ids[j], w = self._window(name, i)
             pos.append(w)
-        return self._pack(ids, pos)
+            wins.append((j, name, (i // self.align[name]) * self.align[name] if name in self.align else i))
+        xy = self._pack(ids, pos)                   # order 0146: the head's marks only with CB_QFHRR_HEAD on
+        return xy if getattr(self, "qfhrr", None) is None else _qfhrr().mark(self.qfhrr, xy, wins, self.seq)
 
     def val_batch(self, name: str, n: int):
         """``n`` fixed, evenly spaced windows from ``name``'s held-out tail."""
@@ -576,17 +585,22 @@ def make_fns(model: CubbyModel, vocab: int, dev):
     if fused_ce.on():
         print("  loss: " + ("chunked cross-entropy, the logits never stored (CB_FUSED_CE=1)" if fused else
                             "CB_FUSED_CE=1 asked, but the model has a link or a fixed head: the full loss"), flush=True)
+    qon = getattr(model, "qfhrr", None) is not None     # order 0146: attached only with CB_QFHRR_HEAD on
+    if qon and not fused:
+        raise SystemExit("CB_QFHRR_HEAD reads the hidden state on the fused path: set CB_FUSED_CE=1")
 
     def loss_fn(x, y):
         taps.clear()
+        y, marks = (y.y, y) if qon and isinstance(y, _qfhrr().Marked) else (y, None)
         if fused:                                    # CB_FUSED_CE=1 (order 0050 2a): the same loss, the logits never
             ids = x.ids if isinstance(x, Tokens) else x                      # stored (no link: the head is plain h W^T)
             with torch.autocast("cuda", dtype=torch.bfloat16, enabled=amp):
-                h = model.features(ids)
+                h = hq = model.features(ids)
             if temp != 1.0:                          # (h t) W^T = (h W^T) t: the head's own logits
                 h = h * temp
-            return fused_ce.chunked_cross_entropy(h, model.head._codes(), y,      # the matmuls in bf16, as
-                                                  dtype=torch.bfloat16 if amp else None)  # the full head runs
+            ce = fused_ce.chunked_cross_entropy(h, model.head._codes(), y,      # the matmuls in bf16, as
+                                                dtype=torch.bfloat16 if amp else None)  # the full head runs
+            return ce if marks is None else _qfhrr().combine(model, ce, hq, marks)
         with torch.autocast("cuda", dtype=torch.bfloat16, enabled=amp):
             logits = forward_batch(model, x)
         loss = F.cross_entropy(logits.float().reshape(-1, vocab), y.reshape(-1))
@@ -611,7 +625,7 @@ def make_fns(model: CubbyModel, vocab: int, dev):
             return F.cross_entropy(logits.float().reshape(-1, vocab), y.reshape(-1),
                                    reduction="none").reshape(y.shape)
 
-    if COMPILE and dev.type == "cuda":
+    if COMPILE and dev.type == "cuda" and not qon:   # 0146's marks change in count batch by batch: not compiled
         return torch.compile(loss_fn), torch.compile(tok_loss_fn)
     return loss_fn, tok_loss_fn
 
@@ -739,6 +753,8 @@ def init_from(path, model, dev, meta) -> dict:
     (0: the gate half open, so ``o`` learns at full rate; growth's -4 kept the small trunk's read
     shut, 2026-10-20). The link's tensors come last in ``model.parameters()``."""
     ck = torch.load(path, map_location=dev, weights_only=False)
+    if getattr(model, "qfhrr", None) is not None and "qfhrr" not in ck["meta"]:    # order 0146, arm F: the trunk
+        return _qfhrr().init_trunk(path, ck, model, meta)                           # loads, the head keeps its init
     added = (model.spatial is not None and "spatial" not in ck["meta"]
              and ck["meta"] == {k: v for k, v in meta.items() if k != "spatial"})
     if not added and model.spatial is not None and model.spatial.copy_path is not None:
@@ -993,6 +1009,9 @@ def train(dev):
           f" decay {DECAY_FRAC:.0%} | mix {MIX} | hours {HOURS} wall {WALL_H}")
 
     model = build_model(meta, dev, SEED)
+    if _qfhrr().on():                                # order 0146: the head, its targets, arm F's freeze
+        corpus.qfhrr = _qfhrr().attach(model, meta, dev)
+        print(f"  qfhrr head: {meta['qfhrr']}", flush=True)
     peak = train_only(model)                         # CB_LR, or the part's own peak with the rest frozen
     opt = make_opt(model, peak, dev)
     n_params = sum(p.numel() for p in params_of(model))
@@ -1145,8 +1164,11 @@ def train(dev):
                 print(f"  step {step:6d} {phase:6s} loss {tot:6.3f}  lr {lr:.2e}  gnorm {gn:5.2f}"
                       f"  {tps:8,.0f} tok/s  MFU {100*tps*fpt/pk:4.1f}%  {tokens_seen/1e9:6.3f}B tok"
                       f"  {el:5.2f} h  eta {eta:5.2f} h", flush=True)
+                qs = _qfhrr().stats() if getattr(corpus, "qfhrr", None) is not None else None
+                if qs:
+                    print("    qfhrr " + "  ".join(f"{k} {v:.4f}" for k, v in qs.items()), flush=True)
                 log({"step": step, "loss": tot, "lr": lr, "gnorm": gn, "tok_s": tps,
-                     "tokens": tokens_seen, "hours": hours_before + el, "phase": phase})
+                     "tokens": tokens_seen, "hours": hours_before + el, "phase": phase, **({"qfhrr": qs} if qs else {})})
                 win_t, win_steps = now, 0
             if step % EVAL_EVERY == 0 or step == sched["steps"] or step == HALT_AT:
                 ev = evaluate(corpus, tok_loss_fn, dev, corpus.probs["stable"])

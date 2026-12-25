@@ -1,5 +1,5 @@
 # 0146 — A qFHRR phase head on the trunk (JEPA-style): predict the concept's code, with its own confidence
-status: open (Nick, 2026-12-22: "something I would like to test too"; 2026-12-24: "we needed to test this too"); taker: Code A; small runs on the g7e, in its first session and before the 1B, on Nick's go
+status: in progress (Code A, 2026-12-25: items 2 to 4; Nick, 2026-12-22: "something I would like to test too"; 2026-12-24: "we needed to test this too"); taker: Code A; small runs on the g7e, in its first session and before the 1B, on Nick's go
 written: 2026-12-22 by Cowork · approved: 2026-12-22 by Nick · hypothesis: none yet (qFHRR, "Semantic Block Codes")
 
 ## Why
@@ -309,10 +309,42 @@ class QFHRRJEPALoss(nn.Module):
 
 ## Report
 <!-- Claude Code fills this in, then sets status: review -->
+Items 2 to 4 are built; item 3's build and the home timing of a read come next. Nothing here has run on a card.
 - **Commits:**
+  - `3d237337`: item 2, the two heads and the loss.
+  - The next commit: items 3 and 4, the trainer's hook, the read and the kit's phase.
 - **Files:**
+  - **Item 3, the targets:**
+    - `validation/builders/qfhrr_spans_0146.py`: each mention's span in 0109's doc, mirroring `entity_lines_0109`.
+    - `validation/builders/qfhrr_targets_0146.py`:
+      - positions in the shard's own tokens, checked against the shard's ids;
+      - the split: 0109's tail only, 1 in 8 dev by a seeded hash, the rest held out;
+      - T2's pool, the shared-text flag on the read's mentions;
+      - arm B's pool (the items in a stated fact) and the line's mentions by split and language, in `meta.json`.
+  - **The hook:** `validation/qfhrr_train_0146.py`, behind `CB_QFHRR_HEAD` with `CB_QFHRR_TARGETS`, `CB_QFHRR_KINDS`, `CB_QFHRR_FREEZE`. It holds a batch's marks, the joint loss, arm F's freeze and trunk load, and the logged marks.
+    - `validation/train_base.py` grows by 22 lines to call it (it was already over 300 lines).
+    - `cubbyllm/model/assembly.py` yields `model.qfhrr`'s parameters last; absent, nothing changes.
+  - **The read:**
+    - `validation/read_0146.py`: the concept and confidence picks on dev and held-out. Every run reads the same mentions, and their hash is recorded.
+    - `validation/read_0146_lines.py`: the gates and kills, the floors of 200, the token line, and the by-seed reading of "Amended 2026-12-25".
+    - `validation/read_0146_bpc.py`: held-out bpc over the trainer's validation windows, total bits over total characters.
+  - **Item 4, the kit:**
+    - `validation/pod/kit_0146_qfhrr.py`: the `qfhrr` phase, after `pair`.
+    - The plan's `qfhrr_0146` block: 16 runs and a read of the pair's tied arm, in the approved order.
+    - `docs/RUNKIT_0144.md`: the inputs name item 3's folder `qfhrr_targets`.
+  - **Arm B, before it is built:**
+    - `validation/exp_0146_bundle.py`: a perfect head's ceiling.
+    - `validation/exp_0146_margins.py`: the margins at the pool's size, from the exact order statistics of the random scores.
 - **Tests:**
+  - `tests/builders/test_qfhrr_spans_0146.py` (2) and `test_qfhrr_targets_0146.py` (6).
+  - `tests/validation/test_qfhrr_train_0146.py` (7: the marks change no token; a joint run logs its marks; arm F leaves every trunk tensor as the control left it; the read loads the joint run's head with its trunk and reads every held-out mention; the bpc).
+  - `test_read_0146.py` (6), `test_margins_0146.py` (3: the drawn top-1 meets a full enumeration at a pool of 20,001).
+  - `test_kit_0144.py` (the smoke runs the 0146 block at a tiny shape).
 - **Measured:**
+  - `validation/logs/exp_0146_bundle_2026-12-25.json`: the ceiling Cowork checked.
 - **Not verified here:**
+  - Every run, the box's speed, and the read's time on the card.
 - **Found on the way:**
-- **Questions:**
+  - A window's marks were looked up with a Python list against the 150M positions. numpy copies the whole array for that: 92 ms a lookup at 30M rows. It is now cast to the array's dtype.
+  - `CubbyModel` has no `eval()`: the read calls none.
+- **Questions:** none yet.

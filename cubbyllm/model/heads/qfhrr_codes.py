@@ -22,6 +22,7 @@ import numpy as np
 __wiring__ = "STANDALONE"
 
 K, L = 80, 128          # the fast-word table's blocks and bins (fast_words.FastWordEncoder.build's defaults)
+KINDS = ("head_en", "head_fr", "alias_en", "alias_fr", "fact_en", "fact_fr")   # a mention's kind (item 3's targets)
 
 
 def entity_bins(qid: str, k: int = K, l: int = L) -> np.ndarray:  # noqa: E741
@@ -61,4 +62,4 @@ class Cleanup:
         return (int(top[0]) if len(top) == 1 else -1), best
 
 
-__all__ = ["Cleanup", "K", "L", "entity_bins", "pool_codes"]
+__all__ = ["Cleanup", "K", "KINDS", "L", "entity_bins", "pool_codes"]

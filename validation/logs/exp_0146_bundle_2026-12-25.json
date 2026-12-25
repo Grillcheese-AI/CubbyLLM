@@ -1,0 +1,118 @@
+{
+ "order": "0146",
+ "what": "arm B's ceiling: a slot's cleanup after unbinding, a perfect head",
+ "blocks": 80,
+ "bins": 128,
+ "relations": 35,
+ "queries": 200,
+ "seed": 146,
+ "pools": {
+  "10000": {
+   "subject": {
+    "P": {
+     "top1": 0.995,
+     "true_mean": 42.041,
+     "random_mean": 0.0,
+     "random_sd": 6.325
+    },
+    "D": {
+     "top1": 1.0,
+     "true_mean": 27.063,
+     "random_mean": 0.625,
+     "random_sd": 0.455
+    }
+   },
+   "relation": {
+    "P": {
+     "top1": 1.0,
+     "true_mean": 41.847,
+     "random_mean": 0.128,
+     "random_sd": 6.338
+    },
+    "D": {
+     "top1": 1.0,
+     "true_mean": 27.128,
+     "random_mean": 0.639,
+     "random_sd": 0.462
+    }
+   },
+   "object": {
+    "P": {
+     "top1": 1.0,
+     "true_mean": 42.059,
+     "random_mean": 0.003,
+     "random_sd": 6.322
+    },
+    "D": {
+     "top1": 1.0,
+     "true_mean": 27.142,
+     "random_mean": 0.623,
+     "random_sd": 0.455
+    }
+   }
+  },
+  "100000": {
+   "subject": {
+    "P": {
+     "top1": 0.99,
+     "true_mean": 41.438,
+     "random_mean": -0.003,
+     "random_sd": 6.325,
+     "top1_est": {
+      "1000000": 0.9607,
+      "27000000": 0.8895
+     }
+    },
+    "D": {
+     "top1": 1.0,
+     "true_mean": 27.065,
+     "random_mean": 0.625,
+     "random_sd": 0.455,
+     "top1_est": {
+      "1000000": 1.0,
+      "27000000": 1.0
+     }
+    }
+   },
+   "relation": {
+    "P": {
+     "top1": 1.0,
+     "true_mean": 41.679,
+     "random_mean": 0.019,
+     "random_sd": 6.346
+    },
+    "D": {
+     "top1": 1.0,
+     "true_mean": 27.058,
+     "random_mean": 0.633,
+     "random_sd": 0.454
+    }
+   },
+   "object": {
+    "P": {
+     "top1": 1.0,
+     "true_mean": 42.533,
+     "random_mean": -0.004,
+     "random_sd": 6.325,
+     "top1_est": {
+      "1000000": 0.9899,
+      "27000000": 0.9206
+     }
+    },
+    "D": {
+     "top1": 1.0,
+     "true_mean": 27.077,
+     "random_mean": 0.625,
+     "random_sd": 0.454,
+     "top1_est": {
+      "1000000": 1.0,
+      "27000000": 1.0
+     }
+    }
+   }
+  }
+ },
+ "seconds": 32,
+ "date": "2026-12-25",
+ "note": "P: the angle of the summed phasors, cleaned up by cosine; D: 1/3 on each bound bin, by the mass"
+}

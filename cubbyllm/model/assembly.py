@@ -67,6 +67,7 @@ class CubbyModel:
         The context source is EXCLUDED (offline-pretrained + frozen, per H0b). A
         FIXED VSA codebook head contributes nothing (no grads); a learnable head
         contributes its codebook. Only ``requires_grad`` params are yielded.
+        Order 0146's head (``model.qfhrr``, only with ``CB_QFHRR_HEAD``) comes last; absent, nothing changes.
         """
         comps = (
             self.embedding,
@@ -74,6 +75,7 @@ class CubbyModel:
             getattr(self.memory, "generator", None),
             self.head,
             self.spatial,
+            getattr(self, "qfhrr", None),
         )
         for comp in comps:
             if comp is None or not hasattr(comp, "parameters"):

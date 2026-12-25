@@ -225,7 +225,8 @@ def smoke_plan(plan: dict) -> dict:
             "fixed": {"CB_SEED": "0", "CB_S": "16", "CB_TOKENS_PER_STEP": "64"},
             "rate": {"shapes": {"approved": {"CB_L": "4"}, "fallback": {"CB_L": "2"}},
                      "resume": {"steps": 40, "warmup": 2, "ckpt_min": 0}},
-            "pair": {"steps": 8, "arms": {"tied": {"CB_L": "4", "CB_TIE_EMBED": "1"}, "separate": {"CB_L": "4"}}}}
+            "pair": {"steps": 8, "arms": {"tied": {"CB_L": "4", "CB_TIE_EMBED": "1"}, "separate": {"CB_L": "4"}}},
+            "qfhrr_0146": __import__("kit_0146_qfhrr").smoke_block()}
 
 
 def smoke_inputs(work: str, remote) -> dict:
@@ -236,7 +237,7 @@ def smoke_inputs(work: str, remote) -> dict:
     corpus = os.path.join(folder, "corpus")
     os.makedirs(corpus, exist_ok=True)
     rng, sizes, holds = np.random.default_rng(0), {}, {}
-    for i, name in enumerate(("books", "wikipedia")):
+    for i, name in enumerate(("books", "wikipedia", "entities")):
         n = 20000 + 100 * i
         ids = np.tile(np.arange(1, 13, dtype=np.uint32), n // 12 + 1)[:n]
         noise = rng.random(n) < 0.1
@@ -245,12 +246,14 @@ def smoke_inputs(work: str, remote) -> dict:
         sizes[name], holds[name] = n - 400, 400
     json.dump(sizes, open(os.path.join(corpus, "_sizes.json"), "w"))
     json.dump(holds, open(os.path.join(corpus, "_holdout.json"), "w"))
+    __import__("kit_0146_qfhrr").smoke_targets(os.path.join(folder, "qfhrr"), sizes["entities"] + 400, 400)
     files = {}
     for d, _ds, fs in os.walk(folder):
         for f in sorted(fs):
             rel = os.path.relpath(os.path.join(d, f), folder).replace(os.sep, "/")
             files[rel] = {"bytes": os.path.getsize(os.path.join(d, f)), "sha256": sha256(os.path.join(d, f))}
-    man = {"commit": "smoke", "built": time.strftime("%F %T"), "files": files, "named": {"corpus": "corpus"}}
+    man = {"commit": "smoke", "built": time.strftime("%F %T"), "files": files,
+           "named": {"corpus": "corpus", "qfhrr_targets": "qfhrr"}}
     json.dump(man, open(os.path.join(folder, "pod_inputs.json"), "w", encoding="utf-8"), indent=1)
     for rel in list(files) + ["pod_inputs.json"]:
         remote.put(os.path.join(folder, rel), f"inputs/{rel}")

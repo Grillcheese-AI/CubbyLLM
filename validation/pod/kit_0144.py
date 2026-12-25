@@ -15,6 +15,8 @@ Phases, each recorded in ``pod_state.json`` on the remote (a restarted box picks
           fallback; then a hard kill and a resume at the approved shape (no NaN, the loss falling).
   pair    the tied and the separate-tables arms, the same CB_STEPS, seed, micro, tokens a step, S and corpus
           (``5b10f642``: so the same batches and the same held-out); every slot to S3 as it lands.
+  qfhrr   order 0146's block (``kit_0146_qfhrr``): its runs in the approved order, each read after it; skipped in
+          words when the plan has no block or the inputs no item 3.
   done    every log and output to the remote; the plan's stop command.
 The clock (``Clock``) is read between phases and given to the trainer as its wall limit, so a session at its ceiling
 saves, uploads and stops; the OS shutdown is the stop if the kit itself hangs.
@@ -37,12 +39,13 @@ for p in (HERE, os.path.dirname(HERE), os.path.dirname(os.path.dirname(HERE))):
 
 import kit_0144_checks as K  # noqa: E402
 import kit_0144_train as KT  # noqa: E402
+import kit_0146_qfhrr as KQ  # noqa: E402
 import pod_phases as P  # noqa: E402
 from pod_remote import fetch, open_remote, read_state, write_state  # noqa: E402
 
 __wiring__ = "STANDALONE"
 
-PHASES = ("build", "fetch", "kernels", "rate", "pair", "done")
+PHASES = ("build", "fetch", "kernels", "rate", "pair", "qfhrr", "done")
 MANIFEST = "pod_inputs.json"
 
 
@@ -117,7 +120,7 @@ def done(ctx) -> None:
 
 def phase_fn(name: str):
     return {"build": build, "fetch": P.fetch_inputs, "kernels": P.kernels, "rate": KT.rate, "pair": KT.pair,
-            "done": done}[name]
+            "qfhrr": KQ.qfhrr, "done": done}[name]
 
 
 def load_manifest(a, remote) -> dict:

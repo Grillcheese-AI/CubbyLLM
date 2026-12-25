@@ -40,6 +40,8 @@ remote, a build check first, and a stop by the clock.
 4. **The inputs:** the corpus that step 4b's manifest names, and the tokenizer, staged with 0045's manifest
    (`pod_inputs.json`: each file's sha256 and the commit the box checks out). Upload it under `inputs/` in the prefix.
    This waits on step 4b's mix being approved.
+   - Order 0146's item 3 folder goes in the same manifest, named `qfhrr_targets`. Its positions index the corpus's
+     `entities.u32`, so that shard must be 0109's, byte for byte. Without the folder, the `qfhrr` phase is skipped.
 5. **The code, without GitHub.** The box holds no GitHub credential, and it does not need the repo to be public. It
    takes the code from the bucket, through the role it already has:
    - Write the archive with `python validation/pod/kit_0144_checks.py code <the manifest's commit> <folder>`. It is
@@ -86,6 +88,7 @@ tmux new -s kit 'python validation/pod/kit_0144.py --work <nvme>/kit --remote s3
 | `kernels` | Runs the Triton kernel tests on this card; a failing kernel is turned off for the run |
 | `rate` | Benches each rate shape for tokens a second and the largest micro-batch under 92% of the card. Then, at the approved shape, it hard-kills a 60-step run at its first slot and runs it again: it must resume, every loss finite, the last losses under the first |
 | `pair` | Trains both arms with **one** set of settings, written once to the state: `CB_STEPS`, `CB_MICRO`, seed, tokens a step, S, the schedule, the corpus. A batch is a function of (seed, step, micro, phase), so the arms read the same batches and the same held-out (`5b10f642`). Slots go to S3 as they land, and the stable phase's end goes to S3 the moment it is written |
+| `qfhrr` | Order 0146's block (`qfhrr_0146` in the plan; `kit_0146_qfhrr.py`): a bench sizes `CB_STEPS` for the block's minutes a run, then the runs in the approved order, each read after it (dev, held-out, bpc). Past the block's hours, arm U's seed 1 is dropped, then its seed 0 |
 | `done` | Uploads every log and the state, then runs the plan's `stop_command` |
 
 - **The stop by the clock:** before each phase the kit reads the hours the ceiling has left. That is `used_h` in the

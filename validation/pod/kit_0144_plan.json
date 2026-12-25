@@ -35,5 +35,47 @@
    "separate": {"CB_D": "768", "CB_L": "12", "CB_HEADS": "12", "CB_KV_HEADS": "3"}
   },
   "_arms": "Approved by Cowork (2026-12-25 01:18), as Code A proposed: the same trunk (d 768, L 12, 84.2M non-embedding), tied 182.5M against separate 280.8M, so the tie is the one difference. The corpus (the manifest's 'corpus') carries the development facts at 30, 60 and 100 exposures: step 4b's mix."
+ },
+ "qfhrr_0146": {
+  "_about": "Order 0146's runs in the session's 2 hours, after the pair. Approved by Cowork 2026-12-25 02:44 with four changes (the order's 'Amended 2026-12-25'). The kit's phase that runs them is built next; nothing here runs yet.",
+  "hours": 2.33,
+  "shape": {"CB_D": "512", "CB_L": "8", "CB_HEADS": "8", "CB_KV_HEADS": "2", "CB_TIE_EMBED": "1"},
+  "_shape": "0143's v2_tied arm (d 512, L 8, 8 heads over 2, tied, FFN x3); the rest is the plan's base (anchors every 3 at 2,048, conv 4, silu gate, fused CE).",
+  "fixed": {"CB_S": "2048", "CB_TOKENS_PER_STEP": "131072", "CB_LR": "6e-4", "CB_WARMUP": "200", "CB_DECAY_FRAC": "0.2", "CB_COMPILE": "0", "CB_EVAL_START": "1", "CB_QFHRR_TARGETS": "<the box's copy of item 3's folder>"},
+  "_fixed": "Every run uncompiled: the head's marks change in count batch by batch, so a joint run can't be compiled, and the control runs the same way for the same speed. The compiled base-v2 pilot on CUDA is the pair's. The corpus is the pair's.",
+  "steps": "decided once by the qfhrr phase (kit_0146_qfhrr.settings): the trainer's bench at the block's shape, then CB_STEPS = minutes_each at the bench's rate, with the bench's micro (a run on the pair's tied trunk takes the pair's micro). Every run takes those steps, so every arm reads the same tokens a seed.",
+  "minutes_each": 9,
+  "_minutes_each": "2 h over 10 full runs (9 min each, about 1 min of start each) and 4 frozen-trunk runs (a third of the cost, 3 min each) = 112 min, 8 min kept. At an expected 300k to 500k tokens a second, a run reads 160M to 270M tokens (1,250 to 2,050 steps): a toy-scale read.",
+  "runs": [
+   {"name": "q_ctl_s0", "seed": 0, "env": {}, "_": "the control (no head); sizes the steps"},
+   {"name": "q_p01_s0", "seed": 0, "env": {"CB_QFHRR_HEAD": "P", "CB_QFHRR_LAMBDA": "0.1"}},
+   {"name": "q_p03_s0", "seed": 0, "env": {"CB_QFHRR_HEAD": "P", "CB_QFHRR_LAMBDA": "0.3"}},
+   {"name": "q_c03_s0", "seed": 0, "env": {"CB_QFHRR_HEAD": "C", "CB_QFHRR_LAMBDA": "0.3"}},
+   {"name": "q_ctl_s1", "seed": 1, "env": {}},
+   {"name": "q_p01_s1", "seed": 1, "env": {"CB_QFHRR_HEAD": "P", "CB_QFHRR_LAMBDA": "0.1"}},
+   {"name": "q_p03_s1", "seed": 1, "env": {"CB_QFHRR_HEAD": "P", "CB_QFHRR_LAMBDA": "0.3"}},
+   {"name": "q_c03_s1", "seed": 1, "env": {"CB_QFHRR_HEAD": "C", "CB_QFHRR_LAMBDA": "0.3"}},
+   {"name": "q_fp_s0", "seed": 0, "env": {"CB_QFHRR_HEAD": "P", "CB_QFHRR_FREEZE": "1", "CB_INIT_FROM": "<q_ctl_s0's final checkpoint>"}, "_": "arm F: the head alone on the frozen control"},
+   {"name": "q_fc_s0", "seed": 0, "env": {"CB_QFHRR_HEAD": "C", "CB_QFHRR_FREEZE": "1", "CB_INIT_FROM": "<q_ctl_s0's final checkpoint>"}},
+   {"name": "q_fp_s1", "seed": 1, "env": {"CB_QFHRR_HEAD": "P", "CB_QFHRR_FREEZE": "1", "CB_INIT_FROM": "<q_ctl_s1's final checkpoint>"}},
+   {"name": "q_fc_s1", "seed": 1, "env": {"CB_QFHRR_HEAD": "C", "CB_QFHRR_FREEZE": "1", "CB_INIT_FROM": "<q_ctl_s1's final checkpoint>"}},
+   {"name": "q_fp_pair", "seed": 0, "shape": {"CB_D": "768", "CB_L": "12", "CB_HEADS": "12", "CB_KV_HEADS": "3", "CB_TIE_EMBED": "1"}, "env": {"CB_QFHRR_HEAD": "P", "CB_QFHRR_FREEZE": "1", "CB_INIT_FROM": "<the pair's tied arm's final checkpoint>"}, "_": "arm F on the pair's tied trunk (d 768, L 12)"},
+   {"name": "q_fc_pair", "seed": 0, "shape": {"CB_D": "768", "CB_L": "12", "CB_HEADS": "12", "CB_KV_HEADS": "3", "CB_TIE_EMBED": "1"}, "env": {"CB_QFHRR_HEAD": "C", "CB_QFHRR_FREEZE": "1", "CB_INIT_FROM": "<the pair's tied arm's final checkpoint>"}},
+   {"name": "q_read_tied", "read_only": "<the pair's tied arm's final checkpoint>", "_": "the control's read (the token head alone) on the pair's tied arm"},
+   {"name": "q_u_s0", "seed": 0, "env": {"CB_QFHRR_HEAD": "P", "CB_QFHRR_LAMBDA": "<lambda_u>", "CB_QFHRR_UNIF": "0.05"}, "_": "arm U"},
+   {"name": "q_u_s1", "seed": 1, "env": {"CB_QFHRR_HEAD": "P", "CB_QFHRR_LAMBDA": "<lambda_u>", "CB_QFHRR_UNIF": "0.05"}}
+  ],
+  "_runs": "In this order, one at a time: seed 0 of the control and the three joint runs, then seed 1 of the four, then arm F, then arm U, so a session cut short keeps one whole seed. A run without 'shape' takes the block's shape. Arm F's runs take the same CB_STEPS; a frozen trunk's step costs about a third of a full one. Arm B and B-D aren't here (their four runs, about 45 min, go at the session's end only if Nick's ceiling leaves them after the reserve).",
+  "read": {
+   "after": "each run, on its final checkpoint, and the control's read (the token head alone) on the pair's tied arm's final checkpoint",
+   "bpc": "validation/read_0146_bpc.py: the trainer's validation windows (8 a shard), the same for every run",
+   "mentions": "validation/read_0146.py on dev and on held-out, at most 20,000 mentions each, drawn once with seed 146: every run reads the same mentions of each split, and the record carries their hash",
+   "lines": "validation/read_0146_lines.py; by seed: met when both seeds meet a gate, killed when both are under its kill, else Cowork rules",
+   "time": "<the home timing of one read, stated before the launch>",
+   "home": "every final checkpoint comes home; a read not made on the box is made at home with the same script and says so"
+  },
+  "_hours": "Up to 2 h 20 min with the two added runs and the reads. Past it, q_u_s1 is dropped first, then q_u_s0, and the report says so.",
+  "lambda_u": "the better of 0.1 and 0.3 by the mean of the two seeds' block agreement on dev (q_p01_s*, q_p03_s*); a tie takes 0.3. Nothing is chosen on the held-out split.",
+  "inputs": "item 3's folder goes up with the corpus (inputs/, deleted after the session like the rest)"
  }
 }
