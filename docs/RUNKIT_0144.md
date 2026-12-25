@@ -88,7 +88,7 @@ tmux new -s kit 'python validation/pod/kit_0144.py --work <nvme>/kit --remote s3
 
 | Phase | |
 |---|---|
-| `self` | The self-check, a few seconds, on every box. It checks that `sudo` asks no password, sees the stop scheduled (`/run/systemd/shutdown/scheduled`), cancels it and schedules it again. It also puts a small object under the prefix (`checks/`) and reads it back, and writes the state and reads it back. Any failure ends the session |
+| `self` | The self-check, a few seconds, on every box. It checks that `sudo` asks no password, sees the stop scheduled (`/run/systemd/shutdown/scheduled`, or `shutdown --show` where the image keeps it elsewhere; it fails only when neither shows it), cancels it and schedules it again. It also puts a small object under the prefix (`checks/`) and reads it back, and writes the state and reads it back. Any failure ends the session |
 | `build` | Checks the driver (R570+), CUDA (12.8+), compute capability 12.0, `sm_120`, at least 90 GiB, and a bf16 matmul on the card. Any failure ends the session |
 | `fetch` | Fetches the manifest's inputs (sha256-checked) and the newest slot of an arm under way |
 | `kernels` | Runs the Triton kernel tests on this card; a failing kernel is turned off for the run |
