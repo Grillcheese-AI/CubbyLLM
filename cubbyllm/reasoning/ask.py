@@ -200,7 +200,7 @@ class AskLoop(AskDated, AskProfile, AskRelation, AskMemory, AskRecall):
                      "learned": [], "entities": [], "aliased": [], "snapped": None, "trace": [], "wall_s": 0.0}
         with self._lock:
             self.calls["asked"] += 1
-            from . import ask_self, fact_items, hop_values, id_read, web_report_answer   # 0079 item 6; 0093; 0017; 0147; 0157
+            from . import ask_self, fact_items, hop_values, id_read, restate_place, web_report_answer   # 0079; 0093; 0017; 0147; 0157; 0155
             got = ask_self.answer(self, question, t0) if ask_self.on() and ask_self.about(question) else \
                 web_report_answer.before(self, question, t0)
             if got is not None:
@@ -249,8 +249,8 @@ class AskLoop(AskDated, AskProfile, AskRelation, AskMemory, AskRecall):
                 ep = None; rec["reason"] = f"emit_error: {str(e)[:120]}"
             if sa:
                 ep, rec["scene_shape"] = ([sa[1]], sa[2]), sa[0]
-            if ed:
-                ep, rec["restated"] = ([ed[1]], ed[2]), ed[0]
+            if ed:                                       # 0155 2c (both place flags): its name and relation placed
+                ep, ed = restate_place.plan(self, asked, ed, rec); rec["restated"] = ed[0]
             if mem:
                 ep = mem["rels"], mem["seed"]
             if ep and ep[1] and not (sa or ed or mem) and id_read.stopped(asked):   # 0157: rule 7 stopped the seat's seed
