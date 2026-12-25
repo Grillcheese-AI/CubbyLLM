@@ -250,6 +250,11 @@ Nick, 2026-12-24: "now that our amazon aws quotas are increased we can finally t
           tables; that is the rented pair.
         - Not read from it: the `_copy` validation stays near ln(V) = 11.76 (12.02, 11.81, 11.78). Asked of
           Code A what it measures and whether that is expected at this size.
+        - **Answered by Code A (00:30) and taken:** the probe is 1,024 random token ids and then the same
+          again, with the loss read on the repeat. Near ln(V) is expected at the pilot's 11.2M tokens: the 450M
+          base stood at 12.49 at 11.8M tokens and first went under 11.5 at 80M.
+        - **A watch line for the rented run, added before it:** if the copy probe has not gone under 11.5 by
+          200M tokens, the run is paused at the next checkpoint and Cowork rules before more hours are spent.
   - **A step this order missed: the reads at home need base-v2 in grilly2.** Step 5 reads the 1B on the home card,
     and grilly2's cubby model has none of base-v2's four pieces. Code A ports them for inference, with a parity
     test against torch at d 512, L 8, and says before any long run if a piece looks hard on Vulkan. The work stays
