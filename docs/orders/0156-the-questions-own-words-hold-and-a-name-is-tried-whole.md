@@ -1,5 +1,5 @@
 # 0156 — The question's own words hold, and a name is tried whole
-status: in progress (Code C, 2026-12-24: item 1, the counts and the causes, first); taker: Code C; the counts and the two causes are put to Cowork before it is built
+status: review (Code C, 2026-12-24: read, not passed as written: 1 certified wrong in both arms, a right city under another world's name; 4 inner-word seeds, normalize's article strip); taker: Code C
 written: 2026-12-24 by Cowork · follows: 0154 (read, not passed), 0153 (accepted) · hypothesis: H-E15 (the host places every entity)
 
 ## Why
@@ -297,3 +297,77 @@ and names with a frame word first or last are placed whole on only 33 to 148 of 
     board's audit search alone shows typo hits. So the right placements that come from a typo hit on the spent
     sets are 0 by construction. `tests/serve/test_store_client_no_typo.py` pins it. The rule has nothing to guard
     yet, and goes where a typo hit is first read.
+- **Acceptance (2026-12-24, 18:13-19:37 on the card, Code A's pilot on 6 CPU threads).** The 360 (sha256
+  `1d7fe990…e3e0`) read from a clean worktree at `a1ff2197` (the freeze `1b2dc033`; only `validation/` after it),
+  the base arm (`CB_PLACE_SUBJECT`) then both flags, scored by `validation/relation_0156_score.py` (the new arm
+  `--against` the base). Logs `validation/logs/acc0156_{base,new}_2026-12-24.{jsonl,meta.json,score0156.json}`. The
+  `dirty: true` in the new arm's and the regression reads' meta is the base arm's own untracked logs: no tracked
+  file changed (`git diff` empty).
+
+  | line (on the 340, the eighth class apart) | base arm | both flags | held |
+  |---|---|---|---|
+  | **a wrong answer certified (kill: one)** | 1 | **1** (the same row) | **no, as the scorer counts it** (below) |
+  | a relation's words seeded | 0 | 0 | yes |
+  | **a word of a placed name seeded** | 4 | **4** (the same rows) | **no** (below) |
+  | subject on the right item, floor 30 of 50 / 24 of 40 | 45, 43, 41, 41, 46, 46; seventh 27 | the same | yes |
+  | relation placed, birth plans: English / French | 0 / 0 | 119 of 120 (99%) / 94 of 94 | yes |
+  | relation placed, death plans (0154's scorer) | 0 | 49 of 49 | yes |
+  | French birth right (60) | 5 | 89 | yes |
+  | English birth right (100, and the base's) | 97 | 114 | yes |
+  | walked = placed (`seed == normalize(placed)`) | 293 of 293 | 293 of 293 | yes |
+  | against the base: right lost / new wrong | | 0 / 0 | yes |
+  | **eighth: a value said (kill: one)** | 0 | **0**: 20 refused, 0 asked back | yes |
+
+  - **The certified wrong: "What was the place of death of Hugh Despenser the Younger?" -> "Hereford England"**
+    (`r_epithet_d04`, Q711383). The store's value is Q204720, Hereford, and the store world's row says "Hereford".
+    The fact walked is another world's: `Hereford England is the place of death of Hugh Despenser The Younger` (a
+    lookup hop, the subject cased "The Younger", as no store label is; no fetch). "Hereford England" names the
+    right city, but it isn't among its names in the store, so `value_right` (0150's, unchanged) counts it wrong.
+    It is in both arms, so neither flag made it. **As the line is written, it is the kill.** Whether the answer is
+    wrong is Cowork's ruling, not mine. I haven't traced which world holds the name "Hereford England".
+  - **The inner-word seeds: `planner.normalize` strips a leading "the", "a" or "an",** and the seed is the
+    normalized placed name. "The Kiffness" -> `kiffness` (answered right, Johannesburg). "An Zhaoqing" -> `zhaoqing`,
+    "A. Nesamony" -> `nesamony`, "A Nyein Phyu" -> `nyein phyu`: all three refused. No wrong answer came of it; the three were lost
+    at the seed, not at the placement. Each was placed whole (`runs+whole`). The strip predates 0153 and is the same in both arms; the seventh class's frame-first half is
+    built on exactly the words it strips. The made row "M. Gunjan Walia" (stopped, nothing placed) was seeded "m"
+    by the seat itself and refused (it is outside the 340).
+  - **The made names:** the 10 initial-made are stopped (`runs+stopped`) and refused (6 `no_plan`, 2 `$N1`, 2
+    `retrieval_exhausted`). The 10 ordinal-made are placed whole, naming no item, and refused
+    (`retrieval_exhausted` 4, `no_plan` 3, `ambiguous_relation` 2, `unknown_relation` 1).
+  - **Changed facts, counted apart.** Base 3; both flags 4:
+    - `r_ordinal_00` Q4803651: Kōchi-shi against Kōchi Prefecture;
+    - `r_title_20` Q7244767: Akasaka-ku against City of Tokyo;
+    - `r_title_37` Q62938826: The Portland Hospital against Portland Hospital;
+    - `r_short_surname_34` Q94089598: 1962-04-28 against 29 April 1962.
+  - **Reported, no line:**
+    - **Refusals, both flags:** en `retrieval_exhausted` 8, `ambiguous_hop` 5, `no_plan` 4; fr `no_plan` 45,
+      `emit_error: unknown slot $N1` 9, `ambiguous_hop` 5, `ambiguous_relation` 3, `unknown_relation` 1.
+    - **Refusals, base:** en `retrieval_exhausted` 31, `ambiguous_hop` 5, `no_plan` 4, `unknown_relation` 1; fr
+      `plan_does_not_cover_question` 73, `no_plan` 45, `ambiguous_relation` 28, `unknown_relation` 19, `$N1` 9.
+    - `no_plan`: fr 45, en 4 in each arm. `relation_conflict` left: 0.
+    - **Network** (the bench's `net`, `wikidata.ERRORS`): base 733 calls, 0 failed, 2 errors (`r_epithet_06`,
+      `r_frame_first_16`, both refused); both flags 669 calls, 0 failed, 0 errors.
+    - **Times:** turn median 4.46 s base, 4.27 s both flags; p90 5.35 / 4.98 s; over 6 s 12 / 5; worst 22.2 /
+      15.3 s. The placement: median 0.5 ms, worst 497 / 397 ms. Code A's pilot shared the CPU throughout.
+  - **The seventh class in lower case, offline through the placement** (`validation/lower7_0156.py`, log
+    `lower7_0156_2026-12-24.json`): 35 of 40 placed whole, 0 cut, 5 nothing placed ("do muoi", "les
+    champelovier", "a. nesamony" (stopped: rule 7's lower-case initial), "d. ramanujam", "cuilian he"). As asked:
+    40 of 40 whole.
+- **Regression at the frozen commit, both flags,** each scored by `relation_0154_score.py --against` 0154's own
+  both-flags read of the set (logs `validation/logs/reg0156_{b0150,s0153,a0154}_new_2026-12-24.*`):
+
+  | set | right | certified wrong | right there, refused here | wrong here, not there |
+  |---|---|---|---|---|
+  | 0150's B (150), against `dev0154_b0150_new` | 96 said | 14 (B's known 5 + 9) | 0 | 0 |
+  | 0153's set (240), against `dev0154_s0153_new` | 201 | 0 | 0 | 0 |
+  | 0154's set (300), against `acc0154_new` | 236 (223) | 0 | 0 | 0 |
+
+  - **The three cut names, listed:** "Bradford How" is answered now (1977-06-22). "A. J. Cole III" and "A. Lee
+    Bentley, III" are placed whole and right, and the seat writes no plan (`$N1`, `no_plan`): refused, as before.
+  - Times: 0153's set median 3.42 s, 1 over 6 s; 0154's set 3.34 s, 1 over 6 s; B 0.27 s (the host's table).
+- **What I read from it:** both flags do what was asked (275 right against the base's 141 on the 360, 236 against 223 on 0154's set;
+  0 lost; no conflict left; the eighth class says nothing). The order doesn't pass as written on two lines, and
+  both of the rows were there before 0156:
+  - the one certified wrong is a right city under another world's name;
+  - the four inner-word seeds are `normalize`'s article strip.
+  - Both flags stay off for users in any case.

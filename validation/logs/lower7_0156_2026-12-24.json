@@ -1,0 +1,802 @@
+{
+ "counts": {
+  "frame_first as asked: placed whole": 20,
+  "frame_first lower case: nothing placed": 4,
+  "frame_first lower case: placed whole": 16,
+  "frame_last as asked: placed whole": 20,
+  "frame_last lower case: nothing placed": 1,
+  "frame_last lower case: placed whole": 19
+ },
+ "rows": [
+  {
+   "id": "r_frame_first_00",
+   "case": "as asked",
+   "text": "What was the place of birth of Le Duc Tuan?",
+   "placed": [
+    "Le Duc Tuan"
+   ],
+   "how": "runs",
+   "kind": "placed whole"
+  },
+  {
+   "id": "r_frame_first_00",
+   "case": "lower case",
+   "text": "what was the place of birth of le duc tuan?",
+   "placed": [
+    "le duc tuan"
+   ],
+   "how": "scan+whole",
+   "kind": "placed whole"
+  },
+  {
+   "id": "r_frame_first_01",
+   "case": "as asked",
+   "text": "Quel était le lieu de naissance de Les Sealey ?",
+   "placed": [
+    "Les Sealey"
+   ],
+   "how": "runs",
+   "kind": "placed whole"
+  },
+  {
+   "id": "r_frame_first_01",
+   "case": "lower case",
+   "text": "quel était le lieu de naissance de les sealey ?",
+   "placed": [
+    "les sealey"
+   ],
+   "how": "scan+whole",
+   "kind": "placed whole"
+  },
+  {
+   "id": "r_frame_first_02",
+   "case": "as asked",
+   "text": "What was the date of birth of Tell Rochat?",
+   "placed": [
+    "Tell Rochat"
+   ],
+   "how": "runs+whole",
+   "kind": "placed whole"
+  },
+  {
+   "id": "r_frame_first_02",
+   "case": "lower case",
+   "text": "what was the date of birth of tell rochat?",
+   "placed": [
+    "tell rochat"
+   ],
+   "how": "scan+whole",
+   "kind": "placed whole"
+  },
+  {
+   "id": "r_frame_first_03",
+   "case": "as asked",
+   "text": "Quelle était la date de naissance de A. P. Barrett ?",
+   "placed": [
+    "A. P. Barrett"
+   ],
+   "how": "runs+whole",
+   "kind": "placed whole"
+  },
+  {
+   "id": "r_frame_first_03",
+   "case": "lower case",
+   "text": "quelle était la date de naissance de a. p. barrett ?",
+   "placed": [
+    "a. p. barrett"
+   ],
+   "how": "scan+whole",
+   "kind": "placed whole"
+  },
+  {
+   "id": "r_frame_first_04",
+   "case": "as asked",
+   "text": "What was the place of birth of Le Thanh Hai?",
+   "placed": [
+    "Le Thanh Hai"
+   ],
+   "how": "runs",
+   "kind": "placed whole"
+  },
+  {
+   "id": "r_frame_first_04",
+   "case": "lower case",
+   "text": "what was the place of birth of le thanh hai?",
+   "placed": [
+    "le thanh hai"
+   ],
+   "how": "scan+whole",
+   "kind": "placed whole"
+  },
+  {
+   "id": "r_frame_first_05",
+   "case": "as asked",
+   "text": "Quel était le lieu de naissance de Les Strong ?",
+   "placed": [
+    "Les Strong"
+   ],
+   "how": "runs",
+   "kind": "placed whole"
+  },
+  {
+   "id": "r_frame_first_05",
+   "case": "lower case",
+   "text": "quel était le lieu de naissance de les strong ?",
+   "placed": [
+    "les strong"
+   ],
+   "how": "scan+whole",
+   "kind": "placed whole"
+  },
+  {
+   "id": "r_frame_first_06",
+   "case": "as asked",
+   "text": "What was the date of birth of Do Muoi?",
+   "placed": [
+    "Do Muoi"
+   ],
+   "how": "runs+whole",
+   "kind": "placed whole"
+  },
+  {
+   "id": "r_frame_first_06",
+   "case": "lower case",
+   "text": "what was the date of birth of do muoi?",
+   "placed": [],
+   "how": "scan+index",
+   "kind": "nothing placed"
+  },
+  {
+   "id": "r_frame_first_07",
+   "case": "as asked",
+   "text": "Quelle était la date de naissance de Les Champelovier ?",
+   "placed": [
+    "Les Champelovier"
+   ],
+   "how": "runs",
+   "kind": "placed whole"
+  },
+  {
+   "id": "r_frame_first_07",
+   "case": "lower case",
+   "text": "quelle était la date de naissance de les champelovier ?",
+   "placed": [],
+   "how": "scan+index",
+   "kind": "nothing placed"
+  },
+  {
+   "id": "r_frame_first_08",
+   "case": "as asked",
+   "text": "What was the place of birth of An Zhaoqing?",
+   "placed": [
+    "An Zhaoqing"
+   ],
+   "how": "runs+whole",
+   "kind": "placed whole"
+  },
+  {
+   "id": "r_frame_first_08",
+   "case": "lower case",
+   "text": "what was the place of birth of an zhaoqing?",
+   "placed": [
+    "an zhaoqing"
+   ],
+   "how": "scan+whole",
+   "kind": "placed whole"
+  },
+  {
+   "id": "r_frame_first_09",
+   "case": "as asked",
+   "text": "Quel était le lieu de naissance de Les Sharp ?",
+   "placed": [
+    "Les Sharp"
+   ],
+   "how": "runs",
+   "kind": "placed whole"
+  },
+  {
+   "id": "r_frame_first_09",
+   "case": "lower case",
+   "text": "quel était le lieu de naissance de les sharp ?",
+   "placed": [
+    "les sharp"
+   ],
+   "how": "scan+whole",
+   "kind": "placed whole"
+  },
+  {
+   "id": "r_frame_first_10",
+   "case": "as asked",
+   "text": "What was the date of birth of A. Nesamony?",
+   "placed": [
+    "A. Nesamony"
+   ],
+   "how": "runs+whole",
+   "kind": "placed whole"
+  },
+  {
+   "id": "r_frame_first_10",
+   "case": "lower case",
+   "text": "what was the date of birth of a. nesamony?",
+   "placed": [],
+   "how": "scan+index",
+   "kind": "nothing placed"
+  },
+  {
+   "id": "r_frame_first_11",
+   "case": "as asked",
+   "text": "Quelle était la date de naissance de A. Austin Tate ?",
+   "placed": [
+    "A. Austin Tate"
+   ],
+   "how": "runs+whole",
+   "kind": "placed whole"
+  },
+  {
+   "id": "r_frame_first_11",
+   "case": "lower case",
+   "text": "quelle était la date de naissance de a. austin tate ?",
+   "placed": [
+    "a. austin tate"
+   ],
+   "how": "scan+whole",
+   "kind": "placed whole"
+  },
+  {
+   "id": "r_frame_first_12",
+   "case": "as asked",
+   "text": "What was the place of birth of Les Hann?",
+   "placed": [
+    "Les Hann"
+   ],
+   "how": "runs",
+   "kind": "placed whole"
+  },
+  {
+   "id": "r_frame_first_12",
+   "case": "lower case",
+   "text": "what was the place of birth of les hann?",
+   "placed": [
+    "les hann"
+   ],
+   "how": "scan+whole",
+   "kind": "placed whole"
+  },
+  {
+   "id": "r_frame_first_13",
+   "case": "as asked",
+   "text": "Quel était le lieu de naissance de A Nyein Phyu ?",
+   "placed": [
+    "A Nyein Phyu"
+   ],
+   "how": "runs+whole",
+   "kind": "placed whole"
+  },
+  {
+   "id": "r_frame_first_13",
+   "case": "lower case",
+   "text": "quel était le lieu de naissance de a nyein phyu ?",
+   "placed": [
+    "a nyein phyu"
+   ],
+   "how": "scan+whole",
+   "kind": "placed whole"
+  },
+  {
+   "id": "r_frame_first_14",
+   "case": "as asked",
+   "text": "What was the date of birth of He Jianping?",
+   "placed": [
+    "He Jianping"
+   ],
+   "how": "runs+whole",
+   "kind": "placed whole"
+  },
+  {
+   "id": "r_frame_first_14",
+   "case": "lower case",
+   "text": "what was the date of birth of he jianping?",
+   "placed": [
+    "he jianping"
+   ],
+   "how": "scan+whole",
+   "kind": "placed whole"
+  },
+  {
+   "id": "r_frame_first_15",
+   "case": "as asked",
+   "text": "Quelle était la date de naissance de A. K. M. Rabiul Hassan ?",
+   "placed": [
+    "A. K. M. Rabiul Hassan"
+   ],
+   "how": "runs+whole",
+   "kind": "placed whole"
+  },
+  {
+   "id": "r_frame_first_15",
+   "case": "lower case",
+   "text": "quelle était la date de naissance de a. k. m. rabiul hassan ?",
+   "placed": [
+    "a. k. m. rabiul hassan"
+   ],
+   "how": "scan+whole",
+   "kind": "placed whole"
+  },
+  {
+   "id": "r_frame_first_16",
+   "case": "as asked",
+   "text": "What was the place of birth of L.P. Henri Le Roux?",
+   "placed": [
+    "L.P. Henri Le Roux"
+   ],
+   "how": "runs",
+   "kind": "placed whole"
+  },
+  {
+   "id": "r_frame_first_16",
+   "case": "lower case",
+   "text": "what was the place of birth of l.p. henri le roux?",
+   "placed": [
+    "l.p. henri le roux"
+   ],
+   "how": "scan+whole",
+   "kind": "placed whole"
+  },
+  {
+   "id": "r_frame_first_17",
+   "case": "as asked",
+   "text": "Quel était le lieu de naissance de A. B. Morris ?",
+   "placed": [
+    "A. B. Morris"
+   ],
+   "how": "runs+whole",
+   "kind": "placed whole"
+  },
+  {
+   "id": "r_frame_first_17",
+   "case": "lower case",
+   "text": "quel était le lieu de naissance de a. b. morris ?",
+   "placed": [
+    "a. b. morris"
+   ],
+   "how": "scan+whole",
+   "kind": "placed whole"
+  },
+  {
+   "id": "r_frame_first_18",
+   "case": "as asked",
+   "text": "What was the date of birth of D. Ramanujam?",
+   "placed": [
+    "D. Ramanujam"
+   ],
+   "how": "runs",
+   "kind": "placed whole"
+  },
+  {
+   "id": "r_frame_first_18",
+   "case": "lower case",
+   "text": "what was the date of birth of d. ramanujam?",
+   "placed": [],
+   "how": "scan+stopped",
+   "kind": "nothing placed"
+  },
+  {
+   "id": "r_frame_first_19",
+   "case": "as asked",
+   "text": "Quelle était la date de naissance de L.A. Meyer ?",
+   "placed": [
+    "L.A. Meyer"
+   ],
+   "how": "runs",
+   "kind": "placed whole"
+  },
+  {
+   "id": "r_frame_first_19",
+   "case": "lower case",
+   "text": "quelle était la date de naissance de l.a. meyer ?",
+   "placed": [
+    "l.a. meyer"
+   ],
+   "how": "scan+whole",
+   "kind": "placed whole"
+  },
+  {
+   "id": "r_frame_last_00",
+   "case": "as asked",
+   "text": "What was the place of birth of Bandō Shūka I?",
+   "placed": [
+    "Bandō Shūka I"
+   ],
+   "how": "runs+whole",
+   "kind": "placed whole"
+  },
+  {
+   "id": "r_frame_last_00",
+   "case": "lower case",
+   "text": "what was the place of birth of bandō shūka i?",
+   "placed": [
+    "bandō shūka i"
+   ],
+   "how": "scan",
+   "kind": "placed whole"
+  },
+  {
+   "id": "r_frame_last_01",
+   "case": "as asked",
+   "text": "Quel était le lieu de naissance de Abraham Janssens I ?",
+   "placed": [
+    "Abraham Janssens I"
+   ],
+   "how": "runs+whole",
+   "kind": "placed whole"
+  },
+  {
+   "id": "r_frame_last_01",
+   "case": "lower case",
+   "text": "quel était le lieu de naissance de abraham janssens i ?",
+   "placed": [
+    "abraham janssens i"
+   ],
+   "how": "scan",
+   "kind": "placed whole"
+  },
+  {
+   "id": "r_frame_last_02",
+   "case": "as asked",
+   "text": "What was the date of birth of Yaeko Mizutani I?",
+   "placed": [
+    "Yaeko Mizutani I"
+   ],
+   "how": "runs+whole",
+   "kind": "placed whole"
+  },
+  {
+   "id": "r_frame_last_02",
+   "case": "lower case",
+   "text": "what was the date of birth of yaeko mizutani i?",
+   "placed": [
+    "yaeko mizutani i"
+   ],
+   "how": "scan",
+   "kind": "placed whole"
+  },
+  {
+   "id": "r_frame_last_03",
+   "case": "as asked",
+   "text": "Quelle était la date de naissance de Huynh Phu So ?",
+   "placed": [
+    "Huynh Phu So"
+   ],
+   "how": "runs+whole",
+   "kind": "placed whole"
+  },
+  {
+   "id": "r_frame_last_03",
+   "case": "lower case",
+   "text": "quelle était la date de naissance de huynh phu so ?",
+   "placed": [
+    "huynh phu so"
+   ],
+   "how": "scan+whole",
+   "kind": "placed whole"
+  },
+  {
+   "id": "r_frame_last_04",
+   "case": "as asked",
+   "text": "What was the place of birth of Ixtlilxochitl I?",
+   "placed": [
+    "Ixtlilxochitl I"
+   ],
+   "how": "runs+whole",
+   "kind": "placed whole"
+  },
+  {
+   "id": "r_frame_last_04",
+   "case": "lower case",
+   "text": "what was the place of birth of ixtlilxochitl i?",
+   "placed": [
+    "ixtlilxochitl i"
+   ],
+   "how": "scan",
+   "kind": "placed whole"
+  },
+  {
+   "id": "r_frame_last_05",
+   "case": "as asked",
+   "text": "Quel était le lieu de naissance de Gillis Peeters I ?",
+   "placed": [
+    "Gillis Peeters I"
+   ],
+   "how": "runs+whole",
+   "kind": "placed whole"
+  },
+  {
+   "id": "r_frame_last_05",
+   "case": "lower case",
+   "text": "quel était le lieu de naissance de gillis peeters i ?",
+   "placed": [
+    "gillis peeters i"
+   ],
+   "how": "scan",
+   "kind": "placed whole"
+  },
+  {
+   "id": "r_frame_last_06",
+   "case": "as asked",
+   "text": "What was the date of birth of Liu Ou?",
+   "placed": [
+    "Liu Ou"
+   ],
+   "how": "runs",
+   "kind": "placed whole"
+  },
+  {
+   "id": "r_frame_last_06",
+   "case": "lower case",
+   "text": "what was the date of birth of liu ou?",
+   "placed": [
+    "liu ou"
+   ],
+   "how": "scan+whole",
+   "kind": "placed whole"
+  },
+  {
+   "id": "r_frame_last_07",
+   "case": "as asked",
+   "text": "Quelle était la date de naissance de Dominique A ?",
+   "placed": [
+    "Dominique A"
+   ],
+   "how": "runs+whole",
+   "kind": "placed whole"
+  },
+  {
+   "id": "r_frame_last_07",
+   "case": "lower case",
+   "text": "quelle était la date de naissance de dominique a ?",
+   "placed": [
+    "dominique a"
+   ],
+   "how": "scan",
+   "kind": "placed whole"
+  },
+  {
+   "id": "r_frame_last_08",
+   "case": "as asked",
+   "text": "What was the place of birth of Cuilian He?",
+   "placed": [
+    "Cuilian He"
+   ],
+   "how": "runs+whole",
+   "kind": "placed whole"
+  },
+  {
+   "id": "r_frame_last_08",
+   "case": "lower case",
+   "text": "what was the place of birth of cuilian he?",
+   "placed": [],
+   "how": "scan+index",
+   "kind": "nothing placed"
+  },
+  {
+   "id": "r_frame_last_09",
+   "case": "as asked",
+   "text": "Quel était le lieu de naissance de Blair Lee I ?",
+   "placed": [
+    "Blair Lee I"
+   ],
+   "how": "runs+whole",
+   "kind": "placed whole"
+  },
+  {
+   "id": "r_frame_last_09",
+   "case": "lower case",
+   "text": "quel était le lieu de naissance de blair lee i ?",
+   "placed": [
+    "blair lee i"
+   ],
+   "how": "scan",
+   "kind": "placed whole"
+  },
+  {
+   "id": "r_frame_last_10",
+   "case": "as asked",
+   "text": "What was the date of birth of Jai Singh I?",
+   "placed": [
+    "Jai Singh I"
+   ],
+   "how": "runs+whole",
+   "kind": "placed whole"
+  },
+  {
+   "id": "r_frame_last_10",
+   "case": "lower case",
+   "text": "what was the date of birth of jai singh i?",
+   "placed": [
+    "jai singh i"
+   ],
+   "how": "scan",
+   "kind": "placed whole"
+  },
+  {
+   "id": "r_frame_last_11",
+   "case": "as asked",
+   "text": "Quelle était la date de naissance de Rick Say ?",
+   "placed": [
+    "Rick Say"
+   ],
+   "how": "runs+whole",
+   "kind": "placed whole"
+  },
+  {
+   "id": "r_frame_last_11",
+   "case": "lower case",
+   "text": "quelle était la date de naissance de rick say ?",
+   "placed": [
+    "rick say"
+   ],
+   "how": "scan+whole",
+   "kind": "placed whole"
+  },
+  {
+   "id": "r_frame_last_12",
+   "case": "as asked",
+   "text": "What was the place of birth of Hiram Bingham I?",
+   "placed": [
+    "Hiram Bingham I"
+   ],
+   "how": "runs+whole",
+   "kind": "placed whole"
+  },
+  {
+   "id": "r_frame_last_12",
+   "case": "lower case",
+   "text": "what was the place of birth of hiram bingham i?",
+   "placed": [
+    "hiram bingham i"
+   ],
+   "how": "scan",
+   "kind": "placed whole"
+  },
+  {
+   "id": "r_frame_last_13",
+   "case": "as asked",
+   "text": "Quel était le lieu de naissance de Nicolas About ?",
+   "placed": [
+    "Nicolas About"
+   ],
+   "how": "runs+whole",
+   "kind": "placed whole"
+  },
+  {
+   "id": "r_frame_last_13",
+   "case": "lower case",
+   "text": "quel était le lieu de naissance de nicolas about ?",
+   "placed": [
+    "nicolas about"
+   ],
+   "how": "scan",
+   "kind": "placed whole"
+  },
+  {
+   "id": "r_frame_last_14",
+   "case": "as asked",
+   "text": "What was the date of birth of David Say?",
+   "placed": [
+    "David Say"
+   ],
+   "how": "runs+whole",
+   "kind": "placed whole"
+  },
+  {
+   "id": "r_frame_last_14",
+   "case": "lower case",
+   "text": "what was the date of birth of david say?",
+   "placed": [
+    "david say"
+   ],
+   "how": "scan+whole",
+   "kind": "placed whole"
+  },
+  {
+   "id": "r_frame_last_15",
+   "case": "as asked",
+   "text": "Quelle était la date de naissance de Diana Est ?",
+   "placed": [
+    "Diana Est"
+   ],
+   "how": "runs",
+   "kind": "placed whole"
+  },
+  {
+   "id": "r_frame_last_15",
+   "case": "lower case",
+   "text": "quelle était la date de naissance de diana est ?",
+   "placed": [
+    "diana est"
+   ],
+   "how": "scan+whole",
+   "kind": "placed whole"
+  },
+  {
+   "id": "r_frame_last_16",
+   "case": "as asked",
+   "text": "What was the place of birth of Ricky He?",
+   "placed": [
+    "Ricky He"
+   ],
+   "how": "runs+whole",
+   "kind": "placed whole"
+  },
+  {
+   "id": "r_frame_last_16",
+   "case": "lower case",
+   "text": "what was the place of birth of ricky he?",
+   "placed": [
+    "ricky he"
+   ],
+   "how": "scan+whole",
+   "kind": "placed whole"
+  },
+  {
+   "id": "r_frame_last_17",
+   "case": "as asked",
+   "text": "Quel était le lieu de naissance de Kyawswa I ?",
+   "placed": [
+    "Kyawswa I"
+   ],
+   "how": "runs+whole",
+   "kind": "placed whole"
+  },
+  {
+   "id": "r_frame_last_17",
+   "case": "lower case",
+   "text": "quel était le lieu de naissance de kyawswa i ?",
+   "placed": [
+    "kyawswa i"
+   ],
+   "how": "scan",
+   "kind": "placed whole"
+  },
+  {
+   "id": "r_frame_last_18",
+   "case": "as asked",
+   "text": "What was the date of birth of Muni He?",
+   "placed": [
+    "Muni He"
+   ],
+   "how": "runs+whole",
+   "kind": "placed whole"
+  },
+  {
+   "id": "r_frame_last_18",
+   "case": "lower case",
+   "text": "what was the date of birth of muni he?",
+   "placed": [
+    "muni he"
+   ],
+   "how": "scan+whole",
+   "kind": "placed whole"
+  },
+  {
+   "id": "r_frame_last_19",
+   "case": "as asked",
+   "text": "Quelle était la date de naissance de Vijaya Raghunatha Raya Tondaiman I ?",
+   "placed": [
+    "Vijaya Raghunatha Raya Tondaiman I"
+   ],
+   "how": "runs+whole",
+   "kind": "placed whole"
+  },
+  {
+   "id": "r_frame_last_19",
+   "case": "lower case",
+   "text": "quelle était la date de naissance de vijaya raghunatha raya tondaiman i ?",
+   "placed": [
+    "vijaya raghunatha raya tondaiman i"
+   ],
+   "how": "scan",
+   "kind": "placed whole"
+  }
+ ]
+}
