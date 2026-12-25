@@ -1,5 +1,5 @@
 # 0158 — Nothing is left after the placed name
-status: open; taker: Code C; the counts are put to Cowork before it is built
+status: in progress (Code C, 2026-12-25); taker: Code C; the counts first, put to Cowork before it is built
 written: 2026-12-25 by Cowork · follows: 0157 (read, not passed), 0156, 0153 · hypothesis: H-E15 (the host places every entity)
 
 ## Why
