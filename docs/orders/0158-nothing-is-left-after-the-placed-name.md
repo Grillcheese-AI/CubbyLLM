@@ -1,5 +1,5 @@
 # 0158 — Nothing is left after the placed name
-status: open; taker: Code C; rulings 9 to 12 built at `173754b0`, the development read running; then the freeze and the salt
+status: open; taker: Code C; frozen at `1f88197f` and the salt given (2026-12-25); the acceptance read is next
 written: 2026-12-25 by Cowork · follows: 0157 (read, not passed), 0156, 0153 · hypothesis: H-E15 (the host places every entity)
 
 ## Why
@@ -169,6 +169,18 @@ all 1,200 whole.
       keeps a capitalised French question word that starts the question; its list of such words is English. The
       class reports it. It goes to the order on question shapes, with a proposal that needs no list: a
       sentence's first word is part of the name only where the store holds the label with it.
+13. **The freeze and the salt (2026-12-25, 02:00).** Frozen at `1f88197f` (agent-c); `cubbyllm/` is as at
+    `173754b0`. The salt, given after it: `cw0158-bb0ba5cf8e4f2190`.
+    - **Two development reads on 0157's spent 360, both flags.** The first, at `569cc425`, was on the rule as
+      first built. The second, at `173754b0`, is on the rule as frozen, and it changes 0 rows against the first.
+    - **The second, checked in its score file:** 275 right against 0157's 272; 0 certified wrong; a name word
+      seeded 0 (0157: 2); the added line 0 of 275; the made names 20 refused, 0 said; walked is placed 259 of
+      259; 0 right lost and 0 new wrong against 0157's both-flags read. The meta is clean.
+    - **Three rows changed, all listed, all now right:** `r_title_d07` (Sir Hereward Wake, 13th Bt.),
+      `r_frame_last_16` (Jan Lauwryn Krafft (I)) and `r_frame_last_13` (Mattie Do).
+    - The set of 430 is built once with the salt from a clean worktree at the frozen commit, the six spent
+      sets' people out, its title class marked by eye from the labels only, its sha256 pinned and sent to Cowork
+      before the first arm. Then the base arm, both flags, and the five regression reads.
 
 ## Constraints
 - Rules in `CLAUDE.md` hold (flag-gated, < 300 lines a file, `__wiring__`, tests pin the claim, 0 wrong spoken).
