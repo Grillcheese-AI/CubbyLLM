@@ -1,5 +1,5 @@
 # 0158 — Nothing is left after the placed name
-status: in progress (Code C, 2026-12-25); taker: Code C; the counts are ruled on (2026-12-25), the build started
+status: in progress (Code C, 2026-12-25); taker: Code C; built and frozen (the development read held every line), the salt is Cowork's
 written: 2026-12-25 by Cowork · follows: 0157 (read, not passed), 0156, 0153 · hypothesis: H-E15 (the host places every entity)
 
 ## Why
@@ -229,10 +229,79 @@ all 1,200 whole.
     - `r_frame_last_13`, `r_frame_last_07` and `r_epithet_35`: no tense read from the name (3b);
     - `r_frame_last_14`: the auxiliary's tense goes from the future to the past (3b). Its answer is not expected
       to change.
-- **Commits:**
+- **Commits:** `bfdc542d` (the counts), `569cc425` (the build), and the freeze.
 - **Files:**
+  - `cubbyllm/reasoning/place_span.py` (new): rules 2, 3, 6 and 7. They move out of `place_subject.py`, which was
+    at 282 lines; `place_subject` re-exports the moved names.
+  - `cubbyllm/reasoning/place_subject.py`: rule 2 called after rule 7, and `unnamed` (3b).
+  - `cubbyllm/reasoning/question_forms.py`: `tense_of` reads the question through `unnamed`.
+  - `validation/builders/relation_set_0158.py` (the 410), `validation/relation_0158_score.py`,
+    `validation/bench_relation_0158.py` (its pin empty until the salt).
+  - `validation/relation_0156_score.py`: `score(..., ninth=())` reads the ninth class apart. With the default, 0156's
+    and 0157's scores are unchanged.
+  - `validation/counts_0158.py` and `validation/counts_0158e.py` (the counts).
+  - `tests/reasoning/test_place_ends_0158.py`, `tests/builders/test_relation_set_0158.py`.
 - **Tests:**
+  - `tests/reasoning/test_place_ends_0158.py` covers:
+    - 0157's two names, placed whole where the store holds them and stopped where it doesn't, never placed in part;
+    - a number, an abbreviation, a bracketed part, the made ", Jr." and a second span after the placed span: each
+      stops it;
+    - "William P. Greene, Jr.", "Tommy Sale (rugby league)" and "Hilarion (Alfeyev)" placed whole, the last as one
+      span;
+    - a period alone is no token;
+    - a name with nothing after it placed as before, including "Where was John Smith born?" and "… in 1769?";
+    - "Mattie Do", "Ronald Does" and "Will Or" read no tense from the name with the flag, and as asked without it,
+      or where the host placed nothing on the question.
+  - `test_relation_set_0158.py` pins the ninth class's reading of a label's end and its 5 a language and relation.
+  - Full suite on the build: 3,751 passed, 92 skipped.
+- **The build, against the frozen tree (offline, on the six spent sets, 1,860 questions):** 14 rows change.
+  - The six listed before the build:
+    - `r_title_d07` and `r_frame_last_16` are placed whole;
+    - `r_frame_last_07`, `r_frame_last_13`, `r_frame_last_14` and `r_epithet_35` read no tense from the name.
+  - 8 made names (0156's `r_made_08`, `_13`, `_15`, `_16`, `_18`; 0157's `r_made_00`, `_02`, `_15`) are still stopped
+    by the same initial. Only their trace's `how` gains "+whole": the initial "M" lengthens to the store label "M.".
+- **The development read** (Code C, 2026-12-25, 00:51 to 01:06):
+  - 0157's 360 with both flags, from a clean worktree at `569cc425` under the card's lock; meta clean.
+  - Against `acc0157_new`
+    ([`dev0158_r0157_new_2026-12-25.score0158.json`](../../validation/logs/dev0158_r0157_new_2026-12-25.score0158.json)):
+
+    | | 0157's read | this read |
+    |---|---|---|
+    | right (340 with an item) | 272 | 275 |
+    | certified wrong | 0 | 0 |
+    | a word of a placed name seeded | 2 | 0 |
+    | a relation's words seeded | 0 | 0 |
+    | added line: an answer with no id | 0 of 272 | 0 of 275 |
+    | made names: a value said | 0 of 20 | 0 of 20 |
+    | right there, refused here / wrong here, not there | — | 0 / 0 |
+
+  - **3 rows changed, all listed, all now right:**
+    - `r_title_d07`, Sir Hereward Wake, 13th Bt.: Winchester (was `plan_does_not_cover_question`);
+    - `r_frame_last_13`, Mattie Do: Los Angeles (was `time_mismatch`);
+    - `r_frame_last_16`, Jan Lauwryn Krafft (I): Brussels (was `retrieval_exhausted`).
+  - "Ronald Does" stays `no_plan`, which the seat refuses before any tense is read.
+  - **0154's lines on its 300:** 241 right, the relation placed 259 of 259 where the seat wrote a plan, and the
+    walked entity is the placed one 259 of 259.
+  - **The floors:** the lowest class has 39 of 50; the seventh class has 34 of 40.
+  - **The rest:**
+    - all 292 id reads live, 0 store answers, 6 calls with 0 errors;
+    - turn median 2.47 s;
+    - history sha256 `0e900f66…6427` (kept beside the read, not committed).
 - **Measured:** <against each acceptance line>
-- **Not verified here:**
+- **Not verified here:** the store fallback of the id read (no turn needed it). The fresh read is the measure.
 - **Found on the way:**
+  - **Rule 2 refuses question shapes the sets don't hold, where a verb or a clitic follows the name.** Tried
+    offline on the store's labels (refused as `placement_stopped`, never answered wrong):
+    - "Quand Victor Hugo est-il né ?" (on "est-il": a French inversion);
+    - "What did Victor Hugo write?" (on "write");
+    - "Where is Victor Hugo buried?" (on "buried");
+    - "Is Paris bigger than London?" (on "bigger").
+  - **The verb is read where the property table reads it** as a relation, wherever it stands: "When did Victor Hugo
+    die?", "Who did Victor Hugo marry?" and "Victor Hugo was born where?" are placed as before.
+  - Every template of the six sets and of the 410 ends with the name, so no read here measures these shapes.
+  - In "Quand Victor Hugo est-il né ?" the run placed is "Quand Victor Hugo": a capitalised French question word
+    that starts the question stays in the run. This is 0153's trim, which reads `_CAP_STOP` (English); it is there
+    with rule 2 off too.
 - **Questions:**
+  - Rule 2's refusal of a verb after the name ("What did X write?") is the order's rule as written. Should it stand
+    for the read, with these shapes left to an order of their own?
