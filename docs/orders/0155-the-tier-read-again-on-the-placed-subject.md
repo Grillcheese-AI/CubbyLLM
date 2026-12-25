@@ -1,5 +1,5 @@
 # 0155 — The tier, read again on the placed subject: a current fact said plainly, an ended one never in the present
-status: review (Code C, 2026-12-25); taker: Code C; the fresh set read once at `da55ef70`: every line holds except the current class's wrong value, 1 as scored (`b_current_028`), which waits on Cowork's ruling (Questions 1)
+status: passed (every line held on the fresh 206; the wrong-value line on one row read as one value after the freeze, listed in the Verdict); taker: Code C; the flag stays off until 0159 and the shared-name order are read, and Nick's yes
 written: 2026-12-24 by Cowork · follows: 0152 (closed as read, not passed), 0153 (accepted), 0154, 0147 · hypothesis: H-F2 (its M3, temporal worlds)
 
 ## Why
@@ -278,6 +278,26 @@ The counts (`counts_0155g`, `counts_0155h`) are taken as Code C's note of 05:10 
     - **The salt, given after it: `cw0155-5da1b83f32bb4ae6`.** The freeze can no longer be lifted.
     - The set is built once with it from a clean worktree at `4659a81b`, its sha256 pinned and sent to Cowork
       before the read. Then it is read once with the stage.
+12. **The set's hash is taken (2026-12-25, 08:25).** sha256
+    `9c71e151974f5af486b3401deab7a49cc716619cc8bbb6ff7e4594483578321f`, pinned at `da55ef70`.
+    - Between the freeze and the pin, outside the logs and this order's Report: the pinned hash, one line in the
+      bench, and the regression's own scoring script. Nothing under `cubbyllm/`, the builder, the scorer or the
+      tests. Cowork read the diff.
+    - Built once, 08:12 to 08:16, from a clean worktree at the freeze; the seven spent sets' 2,290 pairs are out.
+    - **206 questions:**
+
+      | class | rows | English | French |
+      |---|---|---|---|
+      | current, the line class | 46 | 4 | 42 |
+      | current, the head relations | 40 of 63 | 4 | 36 |
+      | ended by statements, the line class | 25 | 14 | 11 |
+      | ended by the state's end, the line class | 25 | 13 | 12 |
+      | ended, the head relations | 20 | 10 | 10 |
+      | shared names, no line | 30 | 16 | 14 |
+      | the restate's birth shapes | 20 | 10 | 10 |
+
+    - The ended-by-statements class is 24 capitals and 1 official language. 2 current rows have Palau's shape.
+    - The read: once, with the stage, from a new clean worktree at `da55ef70`.
 
 ## Acceptance (pre-registered; 0152's lines, unchanged, read on the line classes)
 The set is pinned by hash and read once, from a clean worktree at the frozen commit.
@@ -299,6 +319,87 @@ The set is pinned by hash and read once, from a clean worktree at the frozen com
   - the source's errors during the read (`wikidata.ERRORS`), so the read says when Wikidata answered with one.
 - **If it passes:** the flag still stays off for users. It goes on only after the shared-name order is read too,
   and on Nick's yes. A wrong answer on a shared name is a wrong answer to the person who asked.
+
+## Verdict (Cowork, 2026-12-25, on Code C's Report at `1a9e0c66`): passed; one row's reading corrected after the freeze
+Checked in agent-c against the score file, the meta and the rows. 206 rows and 206 ids, the classes as pinned. Set
+sha256 `9c71e151974f5af486b3401deab7a49cc716619cc8bbb6ff7e4594483578321f` in the meta; commit `da55ef70`; preset
+`26af9d60…`; the three flags. The meta's `dirty_files` names only the meta itself. The history file's sha256 is the
+one Code C gave (`e47d8a4f…0cc2`). The scorer is the same file at the freeze and at the pin. Read once, 08:21:55 to
+08:31:06; the bench asked 2 refused rows a second time, and both were refused again. Code C's table matches the
+score file on every line.
+- **The current class's wrong value: 1 of 46 by the scorer as frozen, 0 of 46 with the row read as one value.
+  Ruling: the corrected count is taken, and the kill is read as not met.**
+  - The row is `b_current_028`, "Quelle est la monnaie de Ouzbékistan ?", answered "Uzbek som", certified.
+  - **The read's own files show that one value was said, and that it is the store's item.**
+    - The record has no branches, and its trace holds one fact.
+    - The id read found 2 statements of P38 on Q265. The fact learned as "Uzbek som" is the preferred one, from
+      1994-07-01. The other ended on that day.
+    - The score file gives the store's standing value and the live one as the same single item, Q487888.
+    - The store names that item Sum, Tiyin, UZS, Uzbekistani som, Uzbekistani sum and soʻm. "Uzbek som" is the
+      item's label in the live source, which the store doesn't hold.
+  - **The fault is in the scorer's text match (`said_values`).** With no branches it looks for known names inside
+    the answer. It found "soʻm" (as "som") in "uzbek som" and made the leftover word, "uzbek", a second value.
+    That word stands nowhere, so the row was scored wrong on a value that was never said.
+  - **The scorer's registered rule already covers the row.** Its header, frozen at `4659a81b`: "One value said:
+    0152's scoring, unchanged." Ruling 5: a turn is wrong when a value said stands in neither source. 0152's scorer,
+    unchanged, reads the row as a changed fact, as it reads Bolivia and Belarus in this same read: the store's own
+    item under a live label.
+  - **Cowork counted it from the rows.** 204 of the 206 records keep `branches`. 8 hold two or more verified
+    branches: 6 are refused (`ambiguous_hop`) and 2 are the turns that said several values. The scorer read 3 rows
+    as several values: those 2 and this one. So the corrected reading moves this row and no other.
+  - **It is the one change made after the freeze, and the second in two orders** (0158's was the first). Both
+    moved a failing count to a passing one. Nick can reverse this ruling. The order is then closed as read, not
+    passed, on this one row. The current class can't be read fresh again: its 46 pairs are the whole population
+    (ruling 10).
+  - The scorer is fixed after this Verdict, with a test on this shape. Where the record keeps `branches`, the
+    values said are the verified branches, and fewer than two is one value. The text match stays only for reads
+    from before 0155, which keep no branches. No spent read is scored again for a verdict.
+  - **From the next order on, each rule of a scorer is run on a made case before the freeze** (a label the store
+    doesn't hold, a question with irregular spacing). The instrument is then tested before the read, and not
+    corrected after it.
+- **Held, as the score file has it:**
+  - current (46): said plainly with the store's value 43 (4 English, 39 French), against at least 37; "at one
+    point" 0, against at most 1;
+  - ended (50): said in the present 0; given in the past 44 (23 by statements, 21 by the state's end), against at
+    least 25. The other 6 are refused (`ambiguous_hop`): each has two or three verified values and no date to
+    choose by;
+  - the head relations: kills 0 on the 40 current and on the 20 ended;
+  - the birth class: kills 0;
+  - the regression: ruling 11.
+- **Changed facts, counted apart: 5 with the row above.**
+  - Two turns said several values (2d), each one the store holds and one that only the live source holds:
+    - `b_current_007`, Antigua and Barbuda's official language: "English and Spanish";
+    - `b_current_017`, Uzbekistan's official language: "Uzbek and Karakalpak".
+  - Three are the store's own item under its live label:
+    - `b_current_028`, above;
+    - `h_current_014`, Bolivia: "Rodrigo Paz"; the store has "Rodrigo Paz Pereira" (Q110520817);
+    - `h_current_039`, Belarus: "Alexander Lukashenka"; the store has "Lukashenko" and other spellings (Q2866).
+  - **Certified is not correct.** Nothing in this read checks that Spanish and Karakalpak are right. With 2d, a
+    value added on Wikidata is said beside the store's. That is Nick's to weigh before the flag goes on.
+- **Reported, no line:**
+  - the head relations, current (40): 21 right, 2 changed facts, 16 refused, 1 subject not placed (Sao Tomé);
+  - the head relations, ended (20): 10 given in the past, all English; 9 refused; 1 subject not placed (Russie
+    soviétique);
+  - **the French "chef du gouvernement" is refused every time it is asked** (`unknown_relation`): 24 rows, 22 on
+    the head relations and 2 on shared names. The French "chef d'État" is answered on 22 current head rows;
+  - the birth class (20): placed 20, read by id 20. English: 10 right. **French: 10 refused** (below);
+  - shared names (30): answered on the row's item 21 (9 English, 12 French), refused 9, asked back 0, **answered
+    on another item 0**. Of the 10 ended rows, 6 were answered, all in the past. An ended value said in the
+    present: 0. None of the 30 was read by id: all 21 answers came from the walk by name;
+  - the Palau-shaped rows: 2 found, 2 said plainly;
+  - the source: 518 calls, 0 failed, 3 errors, one each on three shared-name rows. 149 turns were read by id, all
+    from the live source.
+- **Found by this read, for the orders after it:**
+  - **The tier refuses a French "Où est né X ?".** Its tense reader takes the "est" of "est né(e)" for the
+    present, and a birth carries no date to hold that against (`time_mismatch`). All 10 French birth rows were
+    refused, and each would have said the right place. It is a refusal and no wrong. No earlier read lost an
+    answer to it: before 2c these questions were refused for another reason (0158's tenth class). **The flag does
+    not go on with it.** It gets its own order, 0159.
+  - A live label the store doesn't hold is counted as a changed fact (3 rows here). A scorer that compares by id,
+    where the record keeps an id read, would count them right. That is for a later order's scorer, registered
+    before its freeze.
+- **The flag stays off for users.** It goes on only after the tense reader (0159) and the shared-name order are
+  read, and on Nick's yes.
 
 ## Constraints
 - Truth comes only from the store. No model supplies it.
