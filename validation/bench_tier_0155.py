@@ -30,7 +30,7 @@ __wiring__ = "STANDALONE"
 
 FLAGS = ("CB_STATEMENT_TIME", "CB_PLACE_SUBJECT", "CB_PLACE_RELATION")
 ARMS = {"tier": {"CB_STATEMENT_TIME": "1"}, "place": {f: "1" for f in FLAGS[1:]}, "stage": {f: "1" for f in FLAGS}}
-SET_SHA_PINNED = ""                                      # pinned after the freeze, from the set built with the salt
+SET_SHA_PINNED = "9c71e151974f5af486b3401deab7a49cc716619cc8bbb6ff7e4594483578321f"  # built 2026-12-25 with cw0155-5da1b83f32bb4ae6
 
 
 def main(argv=None) -> int:
