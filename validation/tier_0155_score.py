@@ -3,8 +3,9 @@ spent set, against the store, with 0152's pre-registered lines unchanged (`tier_
 the order registered before the freeze:
 
 - **Several values said** (item 2d; Cowork's rulings 2026-12-25): the values are the walk's certified branches
-  (`branches`, kept by the bench from 0155 on), else the answer's text matched against the values the store and the
-  live cache know for the item. The turn is right when the row's value is among those said and every value said
+  (`branches`, kept by the bench from 0155 on; fewer than two is one value), and only for a read from before 0155 the
+  answer's text matched against the values the store and the live cache know for the item (fixed after the freeze,
+  Cowork 08:49: the text match had split one value, `b_current_028`). The turn is right when the row's value is among those said and every value said
   stands in the store. A value said that stands in the live source and not in the store makes the row a changed
   fact, counted apart with both sets of values. A value that stands in neither is wrong, and the kill line reads it.
   One value said: 0152's scoring, unchanged.
@@ -60,14 +61,17 @@ def standing(st, src, qid: str, pid: str) -> tuple[dict, dict]:
 
 
 def said_values(rec: dict, known: list) -> list:
-    """The values said: the certified branches when the walk said several together, else the answer matched against
-    `known` (names), longest first; a leftover of words no known value covers is one value of its own."""
+    """The values said. A record that keeps ``branches`` (the bench from 0155 on) says them itself: its verified
+    branches, and fewer than two is one value, the answer (Cowork 2026-12-25 08:49, after the fresh read's
+    `b_current_028`: "Uzbek som", one value, had been split at the store's name "soʻm"). Only a read from before 0155
+    has its answer matched against `known` (names), longest first, a leftover of words no known value covers being
+    one value of its own."""
     ans = rec.get("answer")
     if ans is None:
         return []
-    br = [b.get("answer") for b in rec.get("branches") or [] if b.get("status") == "verified" and b.get("answer")]
-    if len(br) > 1:
-        return br
+    if "branches" in rec:
+        br = [b.get("answer") for b in rec.get("branches") or [] if b.get("status") == "verified" and b.get("answer")]
+        return br if len(br) > 1 else [ans]
     text = f" {norm(ans)} "
     if norm(ans) in {norm(n) for n in known}:
         return [ans]

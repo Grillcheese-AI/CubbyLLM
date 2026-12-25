@@ -1,6 +1,10 @@
 """Order 0155's scorer, its 2d rule registered before the freeze: several values said are right when the row's value is
 among them and every one stands in the store; a value standing in the live source only makes a changed fact; a value
-standing in neither is wrong. One value said: 0152's scoring. A value whose name holds "and" is one value."""
+standing in neither is wrong. One value said: 0152's scoring. A value whose name holds "and" is one value.
+
+After the freeze (Cowork 2026-12-25 08:49), and the made cases every scorer rule now gets before a freeze: a record that
+keeps ``branches`` says its values itself, so a label the store doesn't hold, with a store name inside it, is one value
+(the fresh read's `b_current_028`, "Uzbek som" against "soʻm"); the text match is only for reads from before 0155."""
 from __future__ import annotations
 
 import pathlib
@@ -40,8 +44,12 @@ Q = {"id": "b_current_000", "cls": "b_current", "kind": "b_current", "qid": "Q9"
      "truth": {"id": "Q2", "names": ["Libreville"]}, "text": "What is the capital of Gabon?"}
 
 
-def rec(answer, branches=None):
-    return {"answer": answer, "verified": True, "seed": "Gabon", "branches": branches}
+OLD = object()                                              # a read from before 0155: the record keeps no branches
+
+
+def rec(answer, branches=OLD):
+    r = {"answer": answer, "verified": True, "seed": "Gabon"}
+    return r if branches is OLD else dict(r, branches=branches)
 
 
 def test_several_in_the_store_with_the_rows_value_are_right():
@@ -75,3 +83,29 @@ def test_one_value_is_scored_as_0152():
     assert "several" not in s and s["value"] is True and s["outcome"] == "now"
     s = S.score_row(Q, rec("Port-Gentil"), Store(["Q2"]), Live(["Q2"]))
     assert "several" not in s and s["value"] is False and s["kill"]
+
+
+UZ = {"Q487888": ["Sum", "Tiyin", "UZS", "Uzbekistani som", "Uzbekistani sum", "soʻm"]}
+
+
+def test_a_label_the_store_doesnt_hold_is_one_value_when_branches_are_kept():
+    """`b_current_028`: no branches, one fact, the store's own item under its live label."""
+    assert S.said_values(rec("Uzbek som", None), UZ["Q487888"]) == ["Uzbek som"]
+    assert S.said_values(rec("Uzbek som", []), UZ["Q487888"]) == ["Uzbek som"]
+    assert S.said_values(rec("Uzbek som"), UZ["Q487888"]) == ["som", "uzbek"]          # a read before 0155: as before
+
+
+def test_one_verified_branch_is_one_value():
+    br = [{"status": "verified", "answer": "Owendo"}, {"status": "refused", "answer": "Libreville"}]
+    assert S.said_values(rec("Owendo", br), NAMES["Q1"] + NAMES["Q2"]) == ["Owendo"]
+
+
+def test_one_value_with_branches_kept_is_scored_as_0152():
+    s = S.score_row(Q, rec("Owendo and Libreville", None), Store(["Q1", "Q2"]), Live(["Q1", "Q2"]))
+    assert "several" not in s                                # the walk said one value: its text is not split
+
+
+def test_irregular_spacing_and_case_in_the_answer():
+    assert S.said_values(rec("  Uzbek   som ", None), UZ["Q487888"]) == ["  Uzbek   som "]
+    got = S.said_values(rec("  OWENDO   and  libreville "), NAMES["Q1"] + NAMES["Q2"])
+    assert sorted(got) == ["libreville", "owendo"]
