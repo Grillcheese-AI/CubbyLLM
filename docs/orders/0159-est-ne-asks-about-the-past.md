@@ -139,7 +139,7 @@ the eight sets, and Code C's table adds up on every row. Nothing was built.
 6. **Before the freeze:** development reads on the 20 spent French rows and the regression of the Acceptance; the
    scorer's rules each run on a made case (item 5 of the build); the full suite. Then the freeze, Cowork's salt
    and the unseen wordings, the pin, and the one read.
-7. **The span count holds, and the build is taken (2026-12-25, 09:45; `cd5b0692`, `03bf1d9e`).**
+7. **The span count holds, and the build is taken (2026-12-25, 09:40; `cd5b0692`, `03bf1d9e`).**
    - **The count, before the rule was built:** 2,496 questions on the spent sets. 10 runs begin at a frame word,
      all "Où". None names an item whole. With the word out, all 10 are on the row's own item. No right placement
      is lost, and no name lands on another item (`span_count_0159_2026-12-25.json`; Cowork read it).
