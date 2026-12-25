@@ -32,6 +32,10 @@ part of the name was seeded as the subject on 2 of 340 questions. Both were refu
       enough);
    d. the same as a, for a token standing directly before the span that rule 7 doesn't stop: how many, by kind.
       It says whether the front of a name needs anything.
+   e. **Added 2026-12-25:** the questions where a reader of the question's form takes a word inside the placed
+      span: how many, which reader, and what it read. 0157's `r_frame_last_13` is one: `question_forms.tense_of`
+      read the "Do" of "Mattie Do" as the English auxiliary, set the present tense, and the birthplace was
+      refused as `time_mismatch`.
 2. **Nothing is left after the placed name (under `CB_PLACE_SUBJECT`).** A token between the end of the placed
    span and the next relation word, frame word or the question's end stops the placement, whatever its kind. The
    turn is refused as `placement_stopped`, as in 0157.
@@ -41,6 +45,10 @@ part of the name was seeded as the subject on 2 of 340 questions. Both were refu
    number, abbreviation or bracketed part as part of the label, so that such a name is placed whole and answered,
    not only stopped.
    - How it is done is Code C's, on count c. No list of abbreviations.
+3b. **Added 2026-12-25: a placed name's words are not the question's grammar (under `CB_PLACE_SUBJECT`).** A
+   reader of the question's form (its tense, its question word) doesn't read inside a placed span. Built only
+   if count e shows more than the one row, or if Code C finds it is one line at the reader's entry; either way
+   the count comes first.
 4. **Development on spent sets only,** 0157's 360 among them. Rules written after a row was seen are counted and
    listed; rules 2 and 3 are the first two.
 5. **The fresh set, from 0156's builder with one class added, with a new salt Cowork gives after the freeze:**
@@ -57,6 +65,7 @@ part of the name was seeded as the subject on 2 of 340 questions. Both were refu
 - **Tests:** flags off byte-identical; "Sir Hereward Wake, 13th Bt." and "Jan Lauwryn Krafft (I)" are placed whole
   or stopped, never in part; a number, an abbreviation, a bracketed part and a second span after the placed span
   each stop it; a name with nothing after it is placed as before.
+  - If 3b is built: "Mattie Do" in a French question reads no tense from the name.
 - **A wrong answer certified: 0, on all 380. Kill: one.** `value_right` (0150's) is not changed.
 - **A value said on any of the 20 made names: 0. Kill: one.** Refused and asked back are both right.
 - **An answer on a placed question whose walked fact carries no id: 0, on all 400.**
