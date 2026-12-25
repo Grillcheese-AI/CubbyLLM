@@ -94,7 +94,7 @@ def play(out: str, dev: str | None, before: str | None) -> None:
     from cubbyllm.card_lock import hold
     from cubbyllm.local_paths import data_dir
     convs = [json.loads(x) for x in open(dev or data_dir("chat_0079_dev/dev_set.jsonl"), encoding="utf-8")]
-    with hold("code-a: 0140 off check" + (f" (before: {before})" if before else "")):
+    with hold("0140 off check" + (f" (before: {before})" if before else "")):
         t0 = time.perf_counter()
         brain = boot(before, fresh_store(out), log=out)
         n = T.instrument(brain)
@@ -165,7 +165,7 @@ def client(out: str, log: str, dev: str | None, lookups: str = "", set_a: int = 
         W.WikidataSource.__init__.__defaults__ = (str(cache),) + W.WikidataSource.__init__.__defaults__[1:]
     since = datetime.datetime.now(datetime.timezone.utc).isoformat(timespec="seconds")
     stopped = None
-    with hold("code-a: 0140 client mode (" + (f"lookup {lookups}" if lookups else "nothing out") + ")"):
+    with hold("0140 client mode (" + (f"lookup {lookups}" if lookups else "nothing out") + ")"):
         t0 = time.perf_counter()
         brain = boot(None, fresh_store(out), log=out)
         from cubby_serve import audit, client_mode, egress
