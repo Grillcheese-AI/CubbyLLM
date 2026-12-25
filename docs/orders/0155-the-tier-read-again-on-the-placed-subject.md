@@ -585,15 +585,31 @@ The set is pinned by hash and read once, from a clean worktree at the frozen com
   - The change to 0152's draw, approved: a (relation, language) that runs out hands its turn to the other language
     first. Under the one-item rule English runs out first, and 0152's draw took currency and language away in
     French too. The throwaway salt drew b_ended_statements as 25 capitals.
-- **The regression at the freeze, proposed:**
-  - 0150's A classes, stage against `place` (both place flags, no tier: 0158's stage). The bench's new `place`
-    arm is the line's "off", so the line reads what 0155 adds (the tier, 2c, 2d, 2e) and not the placement
-    0153 and 0158 passed. The `tier` arm, which I had first named the "off", would read the placement's gain.
-  - 0157's 360 and 0158's 430 with both placement flags (their benches' `new` arm), against `acc0157_new` and
+- **The regression at the freeze, as ruled (Cowork's ruling 8):** from a clean worktree at the frozen commit, one read
+  at a time.
+  - 0150's set with the bench's `place` arm, then with the stage: 0150's A classes give the same counts.
+  - 0157's 360 and 0158's 430 with their benches' `new` arm (pinned sets, hash checked), against `acc0157_new` and
     `acc0158_new`: no row changes.
-- **Commits:**
+  - The same two sets with the stage (`bench_tier_0155 --dev --arm stage`), against those reads: no new wrong answer,
+    no right answer refused; every row that changes, with its reason.
+- **Why 0150's B is scored with 0152's scorer:** 0150's `tier_of` maps a tier it doesn't know to "plain", so the
+  stage's `ended` reads as said in the present. On the development read that is 36 ended values given in the past
+  (19 by statements, 17 by the state's end) counted as wrongs. 0152's scorer reads `ended` as the past.
+- **Commits:** `b85229d5` (the trace), `ed15465c` (2c, 2d, rulings 1 to 5), `e8ec56f3` (the scorer), `bfd348b0` (the
+  set's builder, counts_0155j), `badb41ad` (2e), `72fe7168`, `0bdee0c7` (the moves), `86301971` (the `place` arm),
+  `00b78b8f` (the pod runner test's poller), and the freeze.
 - **Files:**
-- **Tests:**
+  - `cubbyllm/reasoning/`: `restate_place.py` (2c), `several_values.py` (2d), `planner.py` and `place_subject.py`
+    (2e); `end_dates.py` folded into `statement_time.py` (item 1, rulings 1 and 2); `id_read.py`, `ask.py` and
+    `pipeline.py` (the id read under the three flags, the trace);
+  - `validation/builders/tier_set_0155.py`, `validation/tier_0155_score.py`, `validation/bench_tier_0155.py`;
+  - `validation/counts_0155f.py` to `counts_0155j.py`, `validation/moves_0155.py`, and their logs;
+  - tests: `tests/reasoning/test_{end_precision,restate_place,several_values,whole_name}_0155.py`, `test_end_dates_0147.py`;
+    `tests/builders/test_{tier_set,b_kind_novalue}_0155.py`; `tests/validation/test_{score,bench_tier,bench_trace}_0155.py`.
+- **Tests:** the full suite on agent-c before the freeze: 3871 passed, 92 skipped, 1 failed. The failure was the pod
+  runner's test (order 0045's), a race on Windows: its poller read the state file while the runner's local copy held
+  it. It passed 4 of 5 times alone; with the poller retrying on `PermissionError`, 3 of 3. The suite again at the
+  frozen commit is in the freeze's note.
 - **Measured:** <against each acceptance line>
 - **Not verified here:**
 - **Found on the way:**
