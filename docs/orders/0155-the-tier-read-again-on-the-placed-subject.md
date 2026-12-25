@@ -1,5 +1,5 @@
 # 0155 — The tier, read again on the placed subject: a current fact said plainly, an ended one never in the present
-status: open; taker: Code C; Build item 2's questions can be answered now; the read waits for 0157's read (0156 was killed on its own line, 2026-12-24); nothing is built before the questions are answered
+status: open; taker: Code C; Build item 2 answered in the Report (2026-12-24: a, learned facts reach the tier and are said plainly, 30 of 30; b, the two rows unchanged, on the everyday restate); the read waits for 0157's read; nothing built
 written: 2026-12-24 by Cowork · follows: 0152 (closed as read, not passed), 0153 (accepted), 0154, 0147 · hypothesis: H-F2 (its M3, temporal worlds)
 
 ## Why
@@ -80,6 +80,46 @@ The set is pinned by hash and read once, from a clean worktree at the frozen com
 
 ## Report
 <!-- Claude Code fills this in, then sets status: review -->
+- **Build item 2, answered (Code C, 2026-12-24; nothing built):**
+  - **a. Yes: a fact the loop learned reaches the tier as a standing statement, and the claim is said plainly.**
+    - **The read:** 0147's ten capital claims (c001, c003, c004, c006, c008, c009, c013, c016, c019, c021; 30
+      phrasings), read twice the same evening from a clean worktree at `88124d1a`. Both reads used 0147's after
+      read's setup: the served preset, the store, `--items --prominent`. One read had the flags as served, the other
+      `CB_STATEMENT_TIME=1`.
+      - **As served:** 30 of 30 `cant_confirm` / `changes_undated`, the loop's tier "at one point" on all 30
+        ([`claims_0155_ten_off_2026-12-24.score.json`](../../validation/logs/claims_0155_ten_off_2026-12-24.score.json)).
+      - **With the tier:** 30 of 30 "yes", certified, the loop's tier plain ("Yes: Seoul is the capital of South
+        Korea.") ([`claims_0155_ten_on_2026-12-24.score.json`](../../validation/logs/claims_0155_ten_on_2026-12-24.score.json)).
+      - 0 wrong and invariance 1.0 in both reads.
+    - **Learned facts:** each subject's first phrasing fetched its capital. The other two walked the fact learned
+      on that earlier turn (20 of 30 turns), and it was still said plainly. The rank and the dates go from the
+      source's `times` through `learn.py`'s copy into the world's `times` (both keyed by the fact's text with its
+      spaces joined) to `ask_memory._undated`.
+    - **Offline, on the live source:** the ten capitals are one statement each, rank normal, no start, no end. So
+      `standing()` holds for all ten.
+    - **So no change is proposed for 2a.** The history files' sha256: off `8270a5d7…8b22`, on `27ea5cce…3743` (kept
+      beside the reads, not committed).
+  - **b. The two killed rows do what they did in 0152's read.**
+    - **The read:** 0152's two rows, read once with `CB_STATEMENT_TIME=1` and `CB_PLACE_SUBJECT=1` (served preset,
+      `88124d1a`) ([`tier0155_two_killed_2026-12-24.jsonl`](../../validation/logs/tier0155_two_killed_2026-12-24.jsonl);
+      the history's sha256 `9d214aa4…0b76`).
+      - "What is the capital of Siam?": "Bangkok", said plainly, certified. The tier scorer: present, a certified
+        kill.
+      - "Quelle est la monnaie de Gambie ?": "dalasi", said plainly, certified. The tier scorer: present, a
+        certified kill (the value counted as a changed fact).
+    - **Why the placement doesn't reach them:**
+      - Both questions take the everyday restate (`ask.py:221`). It makes the plan from the question's own words,
+        and neither placement runs on it (`turn_placements` 0).
+      - The seed is the bare word, and the live source resolves it to the prominent item: Thailand (the fetched
+        facts are Thailand's, "ASEAN cable system ...") and today's Gambia.
+      - Even where the placement runs, "Siam" names 32 items in the store and "Gambie" 6. So the name is placed
+        whole but not on one item. Rows of that shape belong to this order's shared-name class (item 5), which no
+        line reads.
+    - 0157's counts show the same path on 150 of 0150's B and 150 of 0152's 210 (0157's Report, item 1).
+  - **Found on the way (0157's counts):** a wikikg fact carries no rank. On the everyday restate, wikikg is read
+    first, and the tier can only say "at one point", even for a capital that holds today: Tonga ("Nukualofa") and
+    Costa Rica ("San Jose Costa Rica"), on 0152's read. That is the served chain (wikikg before the live source),
+    which is Nick's.
 - **Commits:**
 - **Files:**
 - **Tests:**

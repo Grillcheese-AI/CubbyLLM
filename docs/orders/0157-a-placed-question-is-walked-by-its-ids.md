@@ -1,5 +1,5 @@
 # 0157 — A placed question is walked by its ids, and a stopped name is refused
-status: open; taker: Code C; the counts are put to Cowork before it is built
+status: in progress (Code C, 2026-12-24); taker: Code C; item 1's counts are in the Report, with Cowork; nothing built
 written: 2026-12-24 by Cowork · follows: 0156 (read, killed on its own line), 0154, 0153 · hypothesis: H-E15 (the host places every entity)
 
 ## Why
@@ -98,6 +98,74 @@ three things that were there before 0156.
 
 ## Report
 <!-- Claude Code fills this in, then sets status: review -->
+- **Item 1, the counts (Code C, 2026-12-24, offline; nothing built):**
+  [`counts_0157_2026-12-24.json`](../../validation/logs/counts_0157_2026-12-24.json), by
+  `validation/counts_0157.py`. The placement is the read's own record where the read ran with both flags; elsewhere
+  (0150's part A, read with `CB_PLACE_SUBJECT` alone, and 0152's set, read with neither) it is 0153's and 0154's
+  placement run here on the question. The walked fact is the history file's trace; it is wikikg's when its text is
+  one of the wiki world's 551,661 facts (the mount's triples, hygiene and templates), and it was fetched when it is
+  among the turn's learned facts.
+  - **Found first: the everyday restate skips both placements.** `ask.py:221` (`self._everyday.restate`) turns "What
+    is the capital / currency / official language of X?" into a plan with the question's own words as the seed
+    ("Belgium", "Pagan kingdom"). Neither placement runs there (`turn_placements` 0). It takes all 150 of 0150's B
+    and 150 of 0152's 210. Offline, the host would place 48 of those 150 B rows on one item and one property, and
+    the other 102 not ("Siam" names 32 items). As item 4 reads, 0157 changes nothing on that path.
+  - **a. Placed** (the subject on one item, the relation on one property):
+
+    | set | placed | not placed | where the read's hook was not reached (no seat plan) |
+    |---|---|---|---|
+    | 0150 A (240) | 240 (offline) | 0 | the read had no `CB_PLACE_RELATION` |
+    | 0150 B (150) | 0 (the everyday restate) | 150 | offline: 48 placed, 102 no single item |
+    | 0152 (210) | 57 (offline) | 121 no item, 26 stopped, 4 not carried, 2 form | 150 take the everyday restate |
+    | 0153 (240) | 210 | 0 | 30, offline all 30 placed |
+    | 0154 (300) | 254 | 0 | 46, offline 44 placed, 2 form |
+    | 0156 (360) | 289 | 4 form, 9 no item | 58, offline 43 placed |
+
+    Where both ran, the read's placement and the offline one name the same item and property on every row (210,
+    254, 289). The seat wrote no plan on the rows it didn't reach: 113 `no_plan` (108 French) and 21 French
+    `emit_error: unknown slot $N1`. The seat's French is out of scope here.
+  - **b. The id read beside the walk,** on the 1,050 placed questions:
+
+    | | same value | another value | the walk refused | not in the cache | no statement |
+    |---|---|---|---|---|---|
+    | the store | 861 | 10 | 179 | — | 0 |
+    | the live source's cache | 868 | 1 | 62 | 119 | 0 |
+
+    The store's 10 "another value": 9 are the changed facts the scorers count apart, where the cache holds the
+    walk's value (`a_control_10`, `s_control_37`, `r_epithet_01`, `r_ordinal_08`, `r_short_surname_00`,
+    `r_ordinal_00`, `r_title_20`, `r_title_37`, `r_short_surname_34`). The tenth is `r_epithet_d04`, the wikikg row
+    (the store: Hereford; Q711383 is not in the cache). The cache's one "another value" is `r_title_37`: the walk
+    said "The Portland Hospital", the item's live label. Both sources give the same item, Q7231952, whose names
+    hold "Portland Hospital".
+    The 119 not in the cache are 0150's A rows (113, from a read without the relation placed) and 5 of 0152's and 1
+    of 0156's.
+  - **c. Answers whose walked fact is wikikg's:** 5, on all five sets. Every other answer is a fact the source
+    fetched on its turn.
+
+    | set | row | answer | the scorer | path |
+    |---|---|---|---|---|
+    | 0156 | `r_epithet_d04`, place of death of Hugh Despenser the Younger | Hereford England | wrong, certified (the kill) | plan, placed Q711383 / P20 |
+    | 0150 B | `b_ended_state_024`, capital of Pagan kingdom | Bagan | right (at one point) | the everyday restate |
+    | 0152 | `b_current_015`, capitale de Tonga | Nukualofa | value right, tier at one point | the everyday restate |
+    | 0152 | `b_current_048`, capital of Costa Rica | San Jose Costa Rica | value right, tier at one point | the everyday restate |
+    | 0152 | `b_ended_state_024`, capital of Sultanate of Damagaram | Zinder | right (past) | the everyday restate |
+
+    **Cowork's row:** "Bagan" is wikikg's `Bagan is the capital of Pagan Kingdom`. It was walked through the
+    everyday restate, with 0 calls; nothing was fetched on that turn or earlier in the read. It is not one of B's
+    14. Those 14 are all fetched facts on ended states, said plainly (that read ran without `CB_STATEMENT_TIME`),
+    on the everyday restate too.
+    **Found for 0155:** a wikikg fact carries no rank, so the tier can only say "at one point", even for a capital
+    that holds today (Tonga, Costa Rica).
+  - **d. Where the id read finds no statement:** 0 of the 1,050 placed questions. The sets were built from the
+    store's statements.
+  - **Rows the counts say will change, listed before the freeze:**
+    - `r_epithet_d04`: from "Hereford England" (wikikg, wrong) to the id read's value, Hereford.
+    - The 9 changed facts, only if the store is read before the live source. **Question:** when both sources carry
+      the item, which is read first? The store's value is what the scorers hold; the live one is today's, and it is
+      counted apart.
+    - On the everyday restate path, nothing (item 4), the Pagan kingdom row among them. **Question:** should 0157
+      cover the everyday restate (place the subject and the relation there too)? It would touch 150 of 0150's B
+      rows and 150 of 0152's.
 - **Commits:**
 - **Files:**
 - **Tests:**
