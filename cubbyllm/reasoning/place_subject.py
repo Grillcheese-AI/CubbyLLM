@@ -272,7 +272,8 @@ def place(question: str, index_spans: list, labels=None) -> list:
         placed = [x for x in index_spans if not is_relation(x[0]) and not all(w.lower() in frame for w in x[0].split())]
     LAST.clear()
     LAST.update(calls=calls[0], ms=round(1000 * (time.perf_counter() - t0), 1), capped=calls[0] >= CAP,
-                placed=[p[0] for p in placed], how=how, **({"stopped": list(stop)} if stop else {}))
+                placed=[p[0] for p in placed], how=how, question=question,    # the question: order 0157's turn check
+                **({"stopped": list(stop)} if stop else {}))
     TOTAL["placements"] += 1
     TOTAL["calls"] += calls[0]
     TOTAL["ms"] += LAST["ms"]

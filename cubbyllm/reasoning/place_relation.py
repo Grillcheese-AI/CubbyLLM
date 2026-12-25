@@ -40,6 +40,7 @@ import threading
 import time
 
 from ..core.protocols import Wiring
+from .id_read import fold
 from .place_subject import OF
 from .plan_verify import _FRAME_AND_JOINT, PLACED
 from .planner import normalize
@@ -122,7 +123,7 @@ def place(question: str, seed: str, store=None, table: dict | None = None) -> di
     """{"case": placed / form / none / several / stopped / no_item / not_carried, ...} for one question and its placed
     subject. Placed: {"pid", "label" (English, normalized), "run", "qid"}. Nothing here asks the network."""
     t = table if table is not None else load()
-    w, sw = normalize(question).split(), normalize(seed).split()
+    w, sw = normalize(question).split(), fold(seed).split()    # the seed as placed, its article kept (order 0157)
     at = next((i for i in range(1, len(w) - len(sw) + 1) if sw and w[i:i + len(sw)] == sw), None)
     if at is None or w[at - 1] not in OF:
         return {"case": "form"}
@@ -165,7 +166,7 @@ def apply(loop, question: str, rels: list, seed: str, rec: dict) -> list | None:
             got["seat_wording"] = rels[0]
             rels = [got["label"]]
             words = frozenset(load()["wordings"].get(got["pid"], ())) | {rels[0]}
-            PLACED.set((normalize(seed), rels[0], got["run"], words))
+            PLACED.set((fold(seed), rels[0], got["run"], words))     # the tail's entity as placed (order 0157)
             _ITEM.pin = (normalize(seed), got["qid"])
             _hook(loop.source)
     ms = round(1000 * (time.perf_counter() - t0), 1)

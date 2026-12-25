@@ -99,7 +99,10 @@ def labels_fn():
 def relation_store():
     """Order 0154 (CB_PLACE_RELATION=1): the placed subject's item and what it carries, on a pipe of its own.
     ``items(text)`` -> the ids the store names by ``text`` exactly or with its punctuation folded (never a typo);
-    ``carries(qid, pid)`` -> the item holds a statement of the property. None when the store is not on disk."""
+    ``carries(qid, pid)`` -> the item holds a statement of the property. ``statements(qid, pid)`` (order 0157: the read
+    by id when the live source can't be read) -> the item's statements of the property, deprecated ones left out:
+    ``{"id", "label"}`` for an item (its English label, else ``mul``, as the live source names one), ``{"time",
+    "precision"}`` for a date. None when the store is not on disk."""
     store, exe = value("CUBBY_WD_STORE"), value("CUBBY_WDSTORE_EXE")
     if not store or not exe or not os.path.isdir(store) or not os.path.isfile(exe):
         return None
@@ -115,4 +118,22 @@ def relation_store():
                 got = client.ask({"op": "get", "id": qid})
                 held[qid] = {int(s["pid"]) for s in got.get("statements") or [] if s.get("pid") is not None}
             return pid[1:].isdigit() and int(pid[1:]) in held[qid]
+
+        def statements(self, qid: str, pid: str) -> list:
+            got, out = client.ask({"op": "get", "id": qid, "nodes": True}) or {}, []
+            for st in got.get("statements") or []:
+                v = st.get("value") or {}
+                if str(st.get("pid")) != pid[1:] or st.get("rank") == 0:
+                    continue
+                if "entity" in v and (lab := _label(v["entity"])):
+                    out.append({"id": v["entity"], "label": lab})
+                elif "typed" in v and v["typed"][1:] == ["xsd:dateTime"]:
+                    node = (got.get("nodes") or {}).get(st.get("value_node") or "") or {}
+                    ts = v["typed"][0] if v["typed"][0][:1] in "+-" else "+" + v["typed"][0]
+                    out.append({"time": ts, "precision": int(node.get("wikibase:timePrecision") or 11)})
+            return out
+
+    def _label(qid: str) -> str | None:
+        names = (client.ask({"op": "get", "id": qid}) or {}).get("names") or []
+        return next((t for want in ("en", "mul") for lang, rank, t in names if lang == want and rank == 0), None)
     return _Store()

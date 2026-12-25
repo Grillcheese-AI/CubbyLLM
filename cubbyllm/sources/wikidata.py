@@ -30,7 +30,7 @@ from .wikidata_resolve import WikiResolve
 from .wikidata_namesakes import WikiNamesakes  # noqa: E402 -- order 0043: a shared name decided by the relation
 from .wikidata_units import quantity_text  # noqa: E402 -- order 0047: a quantity with its unit
 from .wikidata_ledger import WikiLedger  # noqa: E402 -- the files beside the cache, the choice ledger's key
-from .wikidata_times import WikiTimes  # noqa: E402 -- a statement's time qualifiers
+from .wikidata_times import WikiTimes, time_obj  # noqa: E402 -- a statement's time qualifiers; a time as said
 from . import wikidata_parallel as par  # noqa: E402 -- order 0092 (CB_WD_PARALLEL): no pause, calls in flight together
 from ..reasoning.ask_budget import over as _over_budget  # noqa: E402 -- order 0092 (CB_ASK_BUDGET): past it, a miss
 from ..reasoning.heldout import on as heldout_on  # noqa: E402
@@ -98,6 +98,7 @@ class WikidataSource(WikiResolve, WikiNamesakes, WikiLedger, WikiTimes):
 
     # -- transport, cached ---------------------------------------------------------------
     def _get(self, params: dict) -> dict | None:
+        self.miss = None                                   # order 0157: why a call came back empty (None: it was read)
         params = dict(params, format="json")
         key = hashlib.sha256(urllib.parse.urlencode(sorted(params.items())).encode()).hexdigest()[:24]
         path = self.cache / f"{key}.json" if self.cache else None
@@ -111,6 +112,7 @@ class WikidataSource(WikiResolve, WikiNamesakes, WikiLedger, WikiTimes):
                     return got
                 path.replace(path.with_suffix(".error"))   # an error body an older run cached: aside, and a miss
         if self.offline or _over_budget():                 # past an ask's budget (0092): a miss, as offline
+            self.miss = "offline" if self.offline else "over_budget"
             return None
         if self.fetch is None:
             raise RuntimeError("an online WikidataSource needs fetch= (cubby_serve.sources.http.wikidata()): "
@@ -118,17 +120,17 @@ class WikidataSource(WikiResolve, WikiNamesakes, WikiLedger, WikiTimes):
         url = f"{API}?{urllib.parse.urlencode(params)}"
         with par.CALLS:                                    # its workers count too (order 0092)
             self.calls += 1
-        data = None
+        data, why = None, "failed"
         for attempt in range(2):                           # one retry (2026-10-24, live: a label call failed once,
             try:                                           #   and "where was stephen g. breyer born?" lost its fact)
                 data = json.loads(self.fetch(url).decode("utf-8"))
             except Exception:                              # noqa: BLE001 -- a source that fails returns nothing
-                data = None
+                data, why = None, "failed"
             if _api_error(data):                           # the API's error at HTTP 200: a failed call, like the above
                 code = str((data.get("error") or {}).get("code"))
                 with par.CALLS:
                     (MISSING if code in ANSWERS else ERRORS)[code] += 1
-                data = None
+                data, why = None, None if code in ANSWERS else "error_body"
                 if code in ANSWERS:
                     break
             if data is not None:
@@ -136,6 +138,7 @@ class WikidataSource(WikiResolve, WikiNamesakes, WikiLedger, WikiTimes):
             if attempt == 0:
                 time.sleep(RETRY_S)
         if data is None:
+            self.miss = why                                # a failed call or an error body; None: the API's answer
             return None
         if path:                                           # whole or not at all: a temp file renamed into place
             tmp = path.with_suffix(".part")
@@ -264,14 +267,8 @@ class WikidataSource(WikiResolve, WikiNamesakes, WikiLedger, WikiTimes):
                     obj = labels.get(v["id"])
                     if obj:                          # the claim points at an ITEM: a walk through this fact asks about it, not about its name
                         self._link(f"{obj} is the {rel} of {subj}", v["id"])
-                elif t == "time":
-                    ts, prec = v.get("time", ""), v.get("precision", 11)
-                    obj = ts[1:5] if prec <= 9 else ts[1:11]
-                    if ts.startswith("-"):
-                        # A negative year is BEFORE the era. The fact TEXT is what gets spoken, so it
-                        # says so: "2560 BC", not "2560". Day precision on a BCE date is noise -- the
-                        # year is the claim. (self.times keeps the signed ISO for the machine side.)
-                        obj = (ts[1:5].lstrip("0") or "0") + " BC"
+                elif t == "time":                    # the day, the year, or "2560 BC" (self.times keeps the signed ISO)
+                    obj = time_obj(v.get("time", ""), v.get("precision", 11))
                 elif t == "quantity":                # with its unit, or not served (order 0047; CB_HELDOUT_FIXES=0 off)
                     obj = quantity_text(self, p, v) if heldout_on() else v.get("amount", "").lstrip("+")
                 elif t == "string":

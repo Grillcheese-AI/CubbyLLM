@@ -200,7 +200,7 @@ class AskLoop(AskDated, AskProfile, AskRelation, AskMemory, AskRecall):
                      "learned": [], "entities": [], "aliased": [], "snapped": None, "trace": [], "wall_s": 0.0}
         with self._lock:
             self.calls["asked"] += 1
-            from . import ask_self, fact_items, hop_values, web_report_answer   # 0079 item 6; 0093; 0017; 0147
+            from . import ask_self, fact_items, hop_values, id_read, web_report_answer   # 0079 item 6; 0093; 0017; 0147; 0157
             got = ask_self.answer(self, question, t0) if ask_self.on() and ask_self.about(question) else \
                 web_report_answer.before(self, question, t0)
             if got is not None:
@@ -244,7 +244,7 @@ class AskLoop(AskDated, AskProfile, AskRelation, AskMemory, AskRecall):
                     rec = self.profile(question, pp[0], pp[1], t0, how="the emitter's program (ASK role)", item=item, asker=asker)
                     self._keep(rec)
                     return rec
-                ep = emitted_plan(program, normalize)
+                ep = emitted_plan(program, id_read.seed_norm(asked, normalize))   # 0157: a placed name as placed
             except Exception as e:                       # noqa: BLE001 -- the proposer failed; the loop has nothing to dispose
                 ep = None; rec["reason"] = f"emit_error: {str(e)[:120]}"
             if sa:
@@ -253,6 +253,8 @@ class AskLoop(AskDated, AskProfile, AskRelation, AskMemory, AskRecall):
                 ep, rec["restated"] = ([ed[1]], ed[2]), ed[0]
             if mem:
                 ep = mem["rels"], mem["seed"]
+            if not (sa or ed or mem) and id_read.stopped(asked):   # order 0157 (CB_PLACE_SUBJECT): rule 7 stopped the name
+                ep, rec["reason"] = None, "placement_stopped"
             if not ep or not ep[0] or not ep[1]:
                 rec["reason"] = rec["reason"] or "no_plan"
                 qid = ev.emit("question", text=question, source=getattr(self.source, "name", None))
@@ -270,7 +272,8 @@ class AskLoop(AskDated, AskProfile, AskRelation, AskMemory, AskRecall):
             else:
                 plan, _source, learn, one_item = self._walk_setup(question, sa[0] if sa else ed[0] if ed else question,
                                                                   rels, seed, item, choose, rec)
-                if self.loci is not None:                # the trunk reads first; a miss is looked up once (order 0007)
+                learn = id_read.walker(self, learn, rec) if id_read.placed(rec) else learn   # order 0157: by its ids
+                if self.loci is not None and not id_read.placed(rec):                # the trunk reads first; a miss is looked up once (order 0007)
                     from .loci_reader import through_loci
                     if through_loci(self, rec, rels, seed, learn) is not None:
                         rec["wall_s"] = round(time.perf_counter() - t0, 3)

@@ -63,6 +63,8 @@ ROUTES: dict[str, tuple[str, str]] = {
     "contested": ("latent_audit", "a bulk pass holds two values of the fact's relation (order 0013); never said until one is settled"),
     "time_undated": ("clarify", "a year asked of a value that changes over its subject's life, which no witness dates (order 0012)"),
     "retrieval_exhausted": ("source_gaps", "no fact reached the next hop, even after the fetch"),
+    "no_statement": ("source_gaps", "the placed item holds no statement of the placed property, read by its id (order 0157)"),
+    "placement_stopped": ("entity_resolution", "a name word beside the placed name stopped its placement; not walked (order 0157)"),
     "latent_only": ("latent_audit", "only the latent tier had a chain; held back, never spoken"),
     "attributed_only": ("latent_audit", "one source alone stated the chain's fact; a second was sought (order 0012)"),
     "answer_type_mismatch": ("vm_review", "the walk ended on the wrong kind of answer"),
