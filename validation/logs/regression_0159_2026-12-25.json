@@ -361,5 +361,67 @@
     ]
    }
   ]
+ },
+ "0158's set, the placement flags alone, against acc0158_new": {
+  "against": "acc0158_new_2026-12-25.jsonl",
+  "rows": 430,
+  "changed": [],
+  "reason_only": [
+   {
+    "id": "r_verb_after_01",
+    "text": "Où Pierre Karleskind est-il né ?",
+    "was": "no_plan",
+    "now": "plan_does_not_cover_question"
+   },
+   {
+    "id": "r_verb_after_03",
+    "text": "Où Adolf Fischhof est-il né ?",
+    "was": "no_plan",
+    "now": "plan_does_not_cover_question"
+   },
+   {
+    "id": "r_verb_after_05",
+    "text": "Où André Léo est-elle née ?",
+    "was": "no_plan",
+    "now": "plan_does_not_cover_question"
+   },
+   {
+    "id": "r_verb_after_07",
+    "text": "Où Sergueï Grinkov est-il né ?",
+    "was": "no_plan",
+    "now": "plan_does_not_cover_question"
+   },
+   {
+    "id": "r_verb_after_09",
+    "text": "Où Bertie Crewe est-il né ?",
+    "was": "no_plan",
+    "now": "plan_does_not_cover_question"
+   },
+   {
+    "id": "r_verb_after_11",
+    "text": "Où Bilel Khefifi est-il né ?",
+    "was": "no_plan",
+    "now": "plan_does_not_cover_question"
+   },
+   {
+    "id": "r_verb_after_15",
+    "text": "Où Gerry Cooney est-il né ?",
+    "was": "no_plan",
+    "now": "plan_does_not_cover_question"
+   },
+   {
+    "id": "r_verb_after_17",
+    "text": "Où Rui Horta est-il né ?",
+    "was": "no_plan",
+    "now": "plan_does_not_cover_question"
+   },
+   {
+    "id": "r_verb_after_19",
+    "text": "Où Jean Charbonniaud est-il né ?",
+    "was": "no_plan",
+    "now": "emit_error: unknown slot $N1"
+   }
+  ],
+  "holds": false
  }
 }

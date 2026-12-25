@@ -36,7 +36,7 @@ from loop_wrongs_0150_score import MONTHS, day_of, live, norm, value_right  # no
 __wiring__ = "STANDALONE"
 
 FLOORS = {"seen_ne": 24, "seen_mort": 21, "seen_inv": 21, "seen_noun": 21, "ctl_en": 18, "ctl_fr": 15}
-PRESENT_FLOOR = None                         # ruling 9: twice the look's rows reached, less 4, not under 5; set before the freeze
+PRESENT_FLOOR = 12   # ruling 9: twice the look's rows reached (8 of 10, look0159_present_2026-12-25), less 4, not under 5
 PRESENT, REPORTED = "present", ("date_ne", "date_inv", "date_noun", "unseen")
 CURRENT = ("b_current", "h_current")          # the regression's current rows (0155's 206; s_shared current by kind)
 BC = re.compile(r"av\.?\s*J\.?-?\s*C|\bBCE?\b")

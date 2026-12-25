@@ -78,7 +78,12 @@ def test_a_date_row_scores_by_the_date_rule():
     assert s["outcome"] == "wrong" and s["certified_wrong"]
 
 
-def test_the_present_class_line_and_its_kill():
+def test_the_floor_is_the_looks():
+    assert S.PRESENT_FLOOR == 12                     # ruling 9: 8 of the look's 10 reached the check; 2 x 8 - 4
+
+
+def test_the_present_class_line_and_its_kill(monkeypatch):
+    monkeypatch.setattr(S, "PRESENT_FLOOR", None)
     qs = [row("present", id=f"present_{i:03d}", truth={"id": "Q677", "names": ["fer"]}) for i in range(3)]
     reads = {"present_000": {"rec": rec("fer", time_read=[{"kind": "state", "tense": "present", "why": None}])},
              "present_001": {"rec": rec(None, reason="no_plan", time_read=[])},
