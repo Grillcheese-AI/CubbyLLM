@@ -1,0 +1,112 @@
+{
+ "order": "0146",
+ "what": "arm B: a slot's cleanup margin at the build's pool size, a perfect head",
+ "pool": 25733951,
+ "queries": 300,
+ "draws": 200,
+ "seed": 146,
+ "blocks": 80,
+ "bins": 128,
+ "relations": 35,
+ "grid_P": 0.001,
+ "percentiles": [
+  75,
+  90,
+  95,
+  99
+ ],
+ "slots": {
+  "P/subject": {
+   "top1": 0.937988,
+   "p_wrong_mean": 0.06201234910636908,
+   "thresholds": {
+    "75": {
+     "margin": 1.4221,
+     "handed": 0.911776,
+     "wrong_of_handed": 0.017006998721773556
+    },
+    "90": {
+     "margin": 2.3085,
+     "handed": 0.874392,
+     "wrong_of_handed": 0.007092537016440102
+    },
+    "95": {
+     "margin": 2.941,
+     "handed": 0.84814,
+     "wrong_of_handed": 0.003669108294668836
+    },
+    "99": {
+     "margin": 4.493,
+     "handed": 0.765053,
+     "wrong_of_handed": 0.0008201239266861134
+    }
+   },
+   "check": {
+    "pool": 20002,
+    "enumerated_top1": 0.9967,
+    "predicted_top1": 0.9987
+   }
+  },
+  "P/object": {
+   "top1": 0.931671,
+   "p_wrong_mean": 0.06832938721615903,
+   "thresholds": {
+    "75": {
+     "margin": 1.445,
+     "handed": 0.90616,
+     "wrong_of_handed": 0.018894293907510257
+    },
+    "90": {
+     "margin": 2.3034,
+     "handed": 0.858959,
+     "wrong_of_handed": 0.007954940743174205
+    },
+    "95": {
+     "margin": 3.008,
+     "handed": 0.819552,
+     "wrong_of_handed": 0.004181291875881873
+    },
+    "99": {
+     "margin": 4.4186,
+     "handed": 0.731875,
+     "wrong_of_handed": 0.0009348629946801746
+    }
+   },
+   "check": {
+    "pool": 20002,
+    "enumerated_top1": 0.9933,
+    "predicted_top1": 0.9976
+   }
+  },
+  "D/subject": {
+   "top1": 1.0,
+   "p_wrong_mean": 0.0,
+   "thresholds": null,
+   "check": {
+    "pool": 20002,
+    "enumerated_top1": 1.0,
+    "predicted_top1": 1.0
+   }
+  },
+  "D/object": {
+   "top1": 1.0,
+   "p_wrong_mean": 0.0,
+   "thresholds": null,
+   "check": {
+    "pool": 20002,
+    "enumerated_top1": 1.0,
+    "predicted_top1": 1.0
+   }
+  },
+  "P/relation": {
+   "top1": 1.0,
+   "margin_min_right": 11.3023
+  },
+  "D/relation": {
+   "top1": 1.0,
+   "margin_min_right": 24.3333
+  }
+ },
+ "seconds": 225,
+ "date": "2026-12-25"
+}
