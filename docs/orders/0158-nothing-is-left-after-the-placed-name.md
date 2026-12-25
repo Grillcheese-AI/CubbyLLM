@@ -486,11 +486,18 @@ table matches the score files on every line.
 
     | | placed | stopped | right | refused | certified wrong |
     |---|---|---|---|---|---|
-    | English, "Where was X born?" | 10 | 0 | 10 | 0 | 0 |
+    | English, "Where was X born?" | **0: the placement did not run** | 0 | 10 | 0 | 0 |
     | French, "Où X est-il né ?" | 10 | 0 | 0 | 10 (`no_plan`) | 0 |
 
     - All 10 French rows are placed as "Où X" (0153's trim keeps the capitalised French question word, as foreseen).
       The seat wrote no plan on any of them.
+    - **Corrected (Code C, 2026-12-25 04:30, on Cowork's check):** the English half was first counted as 10 placed.
+      `relation_0158_score.tenth` read `bool(p.get("placed"))`, and these rows carry the previous turn's trace
+      (`turn_placements` 0). The everyday restate (`everyday.EverydayForms.restate`) reads "Where was X born?" as
+      place of birth and hands the loop the seed as written. The seat is not called, so neither is the name index
+      or the placement. The answers are right, each with a live fact. The fix (no trace on a turn with no
+      placement; `tenth` reads `turn_placements`) is in 0155's build. No other row of either arm carries a stale
+      trace: the 21 stopped rows each had their own placement (`turn_placements` 1).
   - **The placements stopped, by kind of token (both arms the same):** after the span, a capitalised word 2
     ("Yap", "CdeG"); after the span, an abbreviation 10 (the ", Jr." names); before the span, an initial 9 (rule 7).
   - **The answers from the store:** none. All 323 id reads were of the live source. The id read refused nothing
