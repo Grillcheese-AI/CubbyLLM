@@ -241,6 +241,15 @@ Nick, 2026-12-24: "now that our amazon aws quotas are increased we can finally t
         approved shape has three.
       - **The pilot runs tonight:** the tied arm as fixed, 8 hours on the CPU without the card
         (`CB_NO_GRILLY=1`), checkpoints every 20 minutes, a resume tried in the first half hour.
+      - **Guard 2, taken (Cowork, 2026-12-25, on Code A's `c29c50b8`; checked in
+        `pilot0144_metrics_2026-12-24.jsonl`):** 681 steps, exit 0, no NaN or inf in the 73 logged steps.
+        - The mix's validation loss fell: 6.953 at step 250, 6.042 at 500, 5.708 at 681.
+        - The phases changed where sized: 6e-4 from step 300 to 540, then down to 2.2e-6 at 680.
+        - The resume held after a hard kill at step 33.
+        - So the tied backbone, as fixed, trains on real tokens. It says nothing yet on tied against separate
+          tables; that is the rented pair.
+        - Not read from it: the `_copy` validation stays near ln(V) = 11.76 (12.02, 11.81, 11.78). Asked of
+          Code A what it measures and whether that is expected at this size.
   - **A step this order missed: the reads at home need base-v2 in grilly2.** Step 5 reads the 1B on the home card,
     and grilly2's cubby model has none of base-v2's four pieces. Code A ports them for inference, with a parity
     test against torch at d 512, L 8, and says before any long run if a piece looks hard on Vulkan. The work stays
