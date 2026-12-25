@@ -96,6 +96,12 @@ tmux new -s kit 'python validation/pod/kit_0144.py --work <nvme>/kit --remote s3
 - Each arm's trainer gets what is left, less the later arms' share, as its wall limit. At the limit it saves, uploads
   and stops.
 - The OS shutdown scheduled at `build` is the stop if the kit itself hangs.
+- **A kit that ends on a failure stops the box 5 minutes later.** That covers an exception, a failed check, a phase
+  that did not finish, and uploads failing for 20 minutes or the upload thread dying. Before the stop it writes why
+  in the state on S3 (`ended`, and the last 20 in `ends`) and sends the logs up. If you are at the box,
+  `sudo shutdown -c` keeps it. Ctrl-C only records. A kit that can't start (no plan, no remote) stops the box too.
+  The next box prints the last end before its first phase.
+- **`--until` is not an end:** after `rate` the box waits, paid, for the next line or the ceiling's stop.
 
 ## What comes home
 

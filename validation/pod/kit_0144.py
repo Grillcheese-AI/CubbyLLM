@@ -23,6 +23,12 @@ Phases, each recorded in ``pod_state.json`` on the remote (a restarted box picks
 The clock (``Clock``) is read between phases and given to the trainer as its wall limit, so a session at its ceiling
 saves, uploads and stops; the OS shutdown is the stop if the kit itself hangs.
 
+**A kit that ends before ``done``** (an exception, a failed check, a phase that did not finish, the watcher's verdict)
+writes why in ``state['ended']`` (and ``state['ends']``, the last 20), sends the state and the logs up, and stops the
+box ``FAIL_STOP_MIN`` minutes later (``sudo shutdown -c`` keeps it, for someone at the box); Ctrl-C only records.
+One that can't start (no plan, no remote) stops the box too. The next box says the last end before its first phase.
+``--until`` is not an end: the box waits, paid, for the next line or the ceiling's stop.
+
 Wired: STANDALONE (the rented box's entry point).
 """
 from __future__ import annotations
@@ -33,6 +39,7 @@ import os
 import subprocess
 import sys
 import time
+import traceback
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 for p in (HERE, os.path.dirname(HERE), os.path.dirname(os.path.dirname(HERE))):
@@ -44,12 +51,13 @@ import kit_0144_train as KT  # noqa: E402
 import kit_0146_facts as KF  # noqa: E402
 import kit_0146_qfhrr as KQ  # noqa: E402
 import pod_phases as P  # noqa: E402
-from pod_remote import fetch, open_remote, read_state, write_state  # noqa: E402
+from pod_remote import STATE_LOCK, fetch, open_remote, read_state, redact, write_state  # noqa: E402
 
 __wiring__ = "STANDALONE"
 
 PHASES = ("build", "fetch", "kernels", "rate", "pair", "qfhrr", "facts", "done")
 MANIFEST = "pod_inputs.json"
+FAIL_STOP_MIN = 5                                    # a box whose kit ended on a failure stops this long after
 
 
 class Ctx:
@@ -121,6 +129,39 @@ def done(ctx) -> None:
         subprocess.run(stop, shell=True, check=False)
 
 
+def no_stop(smoke: bool) -> bool:
+    return smoke or bool(os.environ.get("CB_KIT_NO_SHUTDOWN"))
+
+
+def _say(ctx, text: str) -> None:
+    try:
+        P.say(ctx, text)
+    except Exception:                                # noqa: BLE001 -- (a full disk) printed at least
+        print(text, flush=True)
+
+
+def ended(ctx, phase, why: str, stop: bool = True) -> None:
+    """The kit ends before ``done``: the box's stop scheduled, then why in the state, the state and the logs up (in the
+    stop's minutes). Each step is tried alone and none raises: a remote or a disk that fails still gets the box stopped."""
+    cmd = ["sudo", "shutdown", "-h", f"+{FAIL_STOP_MIN}"]
+    rec = {"phase": phase, "why": redact(why.strip())[-3000:], "at": time.strftime("%F %T"),
+           "stop": " ".join(cmd) if stop else None}
+    with STATE_LOCK:
+        ctx.state["ended"] = rec
+        ctx.state["ends"] = (ctx.state.get("ends") or [])[-19:] + [rec]
+    _say(ctx, f"ended in phase {phase}:\n{rec['why']}")
+    steps = (("the stop", lambda: stop and K.schedule_os_stop(FAIL_STOP_MIN, dry=no_stop(ctx.smoke))),   # first: a hung
+             ("the state", lambda: (ctx.clock.tick(), write_state(ctx.remote, ctx.work, ctx.state))),   # upload can't hold it
+             ("the logs", lambda: [ctx.remote.put(os.path.join(ctx.logs, f), f"logs/{f}") for f in sorted(os.listdir(ctx.logs))]))
+    for what, step in steps:
+        try:
+            step()
+        except Exception as e:                       # noqa: BLE001 -- said; the steps after it still run
+            _say(ctx, f"ended: {what} failed: {e}")
+    if stop:
+        _say(ctx, f"the box stops in {FAIL_STOP_MIN} minutes ({rec['stop']}); `sudo shutdown -c` keeps it")
+
+
 def phase_fn(name: str):
     return {"build": build, "fetch": P.fetch_inputs, "kernels": P.kernels, "rate": KT.rate, "pair": KT.pair,
             "qfhrr": KQ.qfhrr, "facts": KF.facts, "done": done}[name]
@@ -135,6 +176,27 @@ def load_manifest(a, remote) -> dict:
 
 
 def main(argv=None) -> int:
+    a = args(argv)
+    ctx = None
+    try:
+        ctx = start(a)
+        return phases(ctx, a)
+    except KeyboardInterrupt:
+        if ctx is not None:
+            ended(ctx, ctx.state.get("phase"), "stopped by hand (Ctrl-C)", stop=False)
+        raise
+    except BaseException:                            # SystemExit too: a failed check or guard ends the session
+        why = traceback.format_exc()
+        if ctx is not None:
+            ended(ctx, ctx.state.get("phase"), why)
+        else:
+            print(f"{redact(why)}\nthe kit could not start; the box stops in {FAIL_STOP_MIN} minutes "
+                  "(`sudo shutdown -c` keeps it)", flush=True)
+            K.schedule_os_stop(FAIL_STOP_MIN, dry=no_stop(a.smoke))
+        raise
+
+
+def args(argv):
     ap = argparse.ArgumentParser()
     ap.add_argument("--plan", default=os.path.join(HERE, "kit_0144_plan.json"))
     ap.add_argument("--work", required=True, help="the local NVMe folder: inputs/, runs/, logs/")
@@ -144,7 +206,11 @@ def main(argv=None) -> int:
     ap.add_argument("--ceiling", type=float, default=None, help="(smoke, tests) the session's ceiling in dollars")
     ap.add_argument("--card", default="", help="(tests) a JSON build record standing in for the real box")
     ap.add_argument("--kernel-tests", nargs="*", default=None, help="(tests) the kernel test files to run")
-    a = ap.parse_args(argv)
+    return ap.parse_args(argv)
+
+
+def start(a) -> Ctx:
+    """The plan, the remote, the manifest, the state and the clock; the last box's end, said."""
     os.makedirs(a.work, exist_ok=True)
     plan = load_plan(a.plan, a.smoke, a.ceiling)
     remote = open_remote(a.remote)
@@ -161,6 +227,14 @@ def main(argv=None) -> int:
         state["restarts"] = state.get("restarts", 0) + 1
     P.say(ctx, f"work {a.work}; remote {remote.kind} {remote.name()}; ceiling ${plan['session_ceiling_usd']} = "
                f"{clock.hours:.1f} h, {clock.used_h():.2f} h used; {'SMOKE; ' if a.smoke else ''}done: {state['done']}")
+    last = state.pop("ended", None)                  # kept in state['ends']
+    if last:
+        P.say(ctx, f"the last box ended in phase {last['phase']} at {last['at']}:\n{last['why']}")
+    return ctx
+
+
+def phases(ctx, a) -> int:
+    state, clock, remote = ctx.state, ctx.clock, ctx.remote
     for name in PHASES:
         again = name in ("build", "fetch")               # a new box checks its own build and fills its own disk
         if name in state["done"] and not again:
@@ -180,6 +254,8 @@ def main(argv=None) -> int:
             if clock.left_h() <= 0:
                 done(ctx)
                 return 4
+            ended(ctx, name, f"phase {name} did not finish (an arm's trainer stopped before its final, or a run "
+                             f"to read has no checkpoint); the logs say why; rerun to resume")
             return 3
         if name not in state["done"]:
             state["done"].append(name)
