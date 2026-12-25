@@ -814,7 +814,7 @@
  "tenth": {
   "en": {
    "n": 10,
-   "placed": 10,
+   "placed": 0,
    "stopped": 0,
    "answered_right": 10,
    "refused": 0,

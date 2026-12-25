@@ -36,14 +36,21 @@ NINTH = ("end_abbr", "end_bracket")
 TENTH = ("verb_after",)
 
 
+def own(rec: dict) -> dict:
+    """The turn's own placement record (order 0155): where the turn ran none (``turn_placements`` 0: the everyday
+    restate), the record an older bench copied is an earlier turn's, and nothing is read from it."""
+    import ast
+    p = rec.get("placed") or {}
+    p = ast.literal_eval(p) if isinstance(p, str) else p
+    return {} if p.get("turn_placements") == 0 else p
+
+
 def stopped(qs: dict, read: str) -> dict:
     """The placements stopped, by what stopped them: the word beside (rule 7) or left after (rule 2), by its kind."""
-    import ast
     import re
     out = collections.Counter()
     for d in map(json.loads, open(read, encoding="utf-8")):
-        p = (d["rec"].get("placed") if d["id"] in qs else None) or {}
-        p = ast.literal_eval(p) if isinstance(p, str) else p
+        p = own(d["rec"]) if d["id"] in qs else {}
         if not p.get("stopped"):
             continue
         span, word = p["stopped"]
@@ -60,15 +67,13 @@ def stopped(qs: dict, read: str) -> dict:
 
 def tenth(qs: dict, read: str) -> dict:
     """The tenth class by language: placed, stopped, answered right, refused, a wrong answer certified."""
-    import ast
     from loop_wrongs_0150 import Store
     st, out = Store(), collections.defaultdict(collections.Counter)
     for d in map(json.loads, open(read, encoding="utf-8")):
         q = qs.get(d["id"])
         if not q or q["cls"] not in TENTH:
             continue
-        p = d["rec"].get("placed") or {}
-        p = ast.literal_eval(p) if isinstance(p, str) else p
+        p = own(d["rec"])
         s, c = S6.outcome(q, d["rec"], st.names), out[q["lang"]]
         c["n"] += 1
         c["placed"] += bool(p.get("placed"))

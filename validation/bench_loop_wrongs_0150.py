@@ -125,6 +125,13 @@ def fetched(rec: dict) -> list:
     return [[x.get("fact"), x.get("source")] for x in rec.get("learned") or [] if x.get("rel") in plan]
 
 
+def placement_trace(place_subject, p0: dict) -> dict:
+    """This turn's placement: its record and cost (order 0153), or, where no placement ran on the turn, its cost alone
+    (order 0155): ``LAST`` then still holds an earlier turn's record (the everyday restate runs none)."""
+    turn = {f"turn_{k}": round(place_subject.TOTAL[k] - p0[k], 1) for k in p0}
+    return {**place_subject.LAST, **turn} if turn.get("turn_placements") else turn
+
+
 def run(set_path: str, out: str, row: str) -> None:
     import types
     import talk_modes_0118 as T
@@ -181,8 +188,7 @@ def run(set_path: str, out: str, row: str) -> None:
                 got = {k: rec.get(k) for k in KEEP if k in rec}
                 got["fetched"] = fetched(rec)
                 if place_subject.on():                   # order 0153: what the host placed, and what it cost
-                    got["placed"] = {**place_subject.LAST, **{f"turn_{k}": round(place_subject.TOTAL[k] - p0[k], 1)
-                                                              for k in p0}}
+                    got["placed"] = placement_trace(place_subject, p0)
                 now = net_now()
                 d = {k: now[k] - net[k] for k in now}
                 f.write(json.dumps({"id": r["id"], "text": r["text"], "rec": got, "keys": sorted(rec), "net": d,

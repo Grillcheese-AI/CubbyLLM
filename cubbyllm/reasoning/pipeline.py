@@ -10,7 +10,7 @@ from __future__ import annotations
 from dataclasses import dataclass, field, replace
 
 from ..core.protocols import Wiring
-from . import cover_names, end_dates, simlog, statement_time
+from . import cover_names, simlog, statement_time
 from .answer_values import narrow as _narrow, said as _said, several as _several, wanted as _wanted
 from .plan_verify import answer_type_mismatch, verify_plan
 from .planner import (QuestionPlan, Triple, accepts, normalize, parse_fact,
@@ -136,11 +136,11 @@ def _latest_dated(cands, times):
     end is a value still standing, and a value dated at a point is that point's value."""
     if not times:
         return None
-    stamped, ends_only = [], end_dates.on()       # 0147 (b), CB_STATEMENT_TIME=1: an end alone is an ended value
+    stamped, ends_only = [], statement_time.on()   # 0147 (b), CB_STATEMENT_TIME=1: an end alone is an ended value
     for f, t in cands:
         w = times.get(" ".join(str(f).split())) or times.get(normalize(str(f))) or {}
         when = w.get("point") or w.get("start")
-        over = end_dates.ended(w) if ends_only else bool(w.get("end"))
+        over = statement_time.ended(w) if ends_only else bool(w.get("end"))
         if not when and not (ends_only and over):
             return None                                   # one undated candidate and the set is unordered
         stamped.append((when or "", f, t, over))

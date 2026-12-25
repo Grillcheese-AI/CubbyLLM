@@ -24,8 +24,8 @@ Two same-worded statements (Belarus's three "Belarusian ruble"s, 1992-2000, 2000
 text. The standing one keeps the text's dates (`merge`): the last-read one won before, and the present ruble was
 refused as ended in 2000.
 
-Wired: WIRED (`sources.wikidata.WikidataSource.facts`, `pipeline._walk`, `ask_memory.AskMemory._checked`,
-`question_forms.tense_of`).
+Wired: WIRED (`sources.wikidata.WikidataSource.facts`, `pipeline._walk`, `pipeline._latest_dated`,
+`ask_memory.AskMemory._checked`, `question_forms.tense_of`).
 """
 from __future__ import annotations
 
@@ -104,14 +104,20 @@ def standing(when: dict | None) -> bool:
     return bool(when) and "rank" in when and not when.get("end")
 
 
+def today() -> str:
+    return time.strftime("%Y-%m-%d")
+
+
 def ended(when: dict | None) -> bool:
-    """A fact whose statement, or whose subject, has ended before today."""
+    """A fact whose statement, or whose subject, has ended before today. Also the hop's tie-break's (`pipeline.
+    _latest_dated`): a value whose source gave only an end has ended, it is not undated (order 0147 (b), c018: Koror
+    as Palau's capital carries an end and no start; folded in from `end_dates`, order 0155)."""
     end = str((when or {}).get("end") or "")
     if not end:
         return False
     if end == "?" or end.startswith("-"):
         return True
-    today = time.strftime("%Y-%m-%d")
+    today = globals()["today"]()
     y, md = end[:4], end[5:10].replace("-00", "")
     return y < today[:4] or (y == today[:4] and bool(md) and len(md) == 5 and md < today[5:10])
 
