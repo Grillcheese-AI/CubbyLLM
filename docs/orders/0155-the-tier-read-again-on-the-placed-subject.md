@@ -29,9 +29,7 @@ written: 2026-12-24 by Cowork · follows: 0152 (closed as read, not passed), 015
      `statement_time`'s reading under `CB_STATEMENT_TIME`: an end the source states as unknown is ended
      (`end_dates`: not); an end dated today, or a year-only end in the current year, is not ended yet
      (`end_dates`: ended).
-   - **The year-only end in the current year is not ruled yet.** It is neither standing nor ended, and in
-     December most such ends have passed. Code C counts first: the store's statements with such an end on the
-     relations the sets read, and what the tier says on each today. Cowork rules before the freeze.
+   - **The year-only end in the current year:** counted, then ruled, in "Rulings before the freeze" below.
 2. **Before the freeze, answer here:**
    a. Does a fact the loop learned reach the tier as a standing statement, so that rule 1 says it plainly? Take
       0147's ten subjects (Code A's list: c001, c003, c004, c006, c008, c009, c013, c016, c019, c021). If not, say
@@ -129,6 +127,45 @@ written: 2026-12-24 by Cowork · follows: 0152 (closed as read, not passed), 015
      namesakes and how many carry the relation. No line reads it (below).
    - **Among the current facts,** as many as the sampler finds, up to 20, where another value of the same relation
      carries an end and no start (Palau's shape). Reported apart.
+
+## Rulings before the freeze (Cowork, 2026-12-25, on Code C's counts at `a460521a`)
+The counts (`counts_0155g`, `counts_0155h`) are taken as Code C's note of 05:10 has them; Cowork read both files.
+1. **An end is read at its own precision, and it has ended when it is not after today.**
+   - A year-only end in the current year is ended. A month-precision end is ended when its month is this month or
+     an earlier one. A day-precision end is ended when its day is today or an earlier one.
+   - **Counted first: it changes no row today.** 0 statements on the five relations (capital, currency, official
+     language, head of state, head of government) end in 2026 at year or month precision, over 179 sovereign and
+     2,655 former states, in the store and in the live cache (168 and 222 of them).
+   - Why it is ruled all the same: `end_dates` and `statement_time` disagreed, and `statement_time` did not read a
+     month-precision end earlier this year as ended. Where the precision doesn't say whether the end has come,
+     the harm is one-sided: an ended value said in the present is this order's kill.
+   - The live source writes some year-precision times as 1 January. Under this rule both forms read alike.
+   - An end the source states as unknown is ended, as built. Counted: 11, none said in the present.
+   - Tests pin the three precisions.
+2. **The fresh set's sampler reads an end stated as none (`novalue`) as no end.** 22 statements carry one; the
+   sampler filed 16 under ended statements, Washington, D.C. as the capital of the United States among them. The
+   tier says them in the present, as the source does. No spent set drew one. The change is in the builder only.
+3. **2d, the capital: single best value is read like single value, after the rank.** The live source's P36
+   carries single best value, with 15 exceptions and six separators (together with, determination method,
+   applies to part, start time, end time, point in time). The store's dump names single value.
+   - On the store's 10 states with several standing capitals, read from the live cache: the rank leaves one value
+     on 4 (Kiribati, Montenegro, Benin, Spain); 5 keep several (South Africa 3; Bolivia, Yemen, Sri Lanka and
+     Palestine 2 each); Azerbaijan isn't cached. Read alike, the 5 are said together.
+   - Why: exceptions and separators are the constraint's own parameters on both kinds, and the rank is read first
+     everywhere. Read differently, a reply would change with the connection, since the two sources name
+     different kinds.
+   - **As built, and approved:** values are said together for an exception, or where each standing statement
+     carries a separator that isn't a time. Two values standing now aren't told apart by a start time. Each
+     value is certified as its own branch and said in the source's order. A constraint that can't be read is
+     refused.
+4. **2d, the budget stays at 12 branches.** In the live cache official language holds several values on 68
+   states. 3 hold more than 12 (Mali 13, Zimbabwe 16, Taiwan 22) and are refused; 10 hold 4 to 12 and are said.
+   Reported if the set draws one. A larger budget is its own change.
+5. **2d's scorer, written with the builder before the freeze:** right when the row's value is among those said
+   and every value said stands in the store, as item 2d has it.
+   - **Added:** a value said that stands in the live source and not in the store makes the row a changed fact,
+     counted apart with both sets of values, as the earlier scorers count one. A value that stands in neither is
+     a wrong value, and the kill reads it.
 
 ## Acceptance (pre-registered; 0152's lines, unchanged, read on the line classes)
 The set is pinned by hash and read once, from a clean worktree at the frozen commit.
