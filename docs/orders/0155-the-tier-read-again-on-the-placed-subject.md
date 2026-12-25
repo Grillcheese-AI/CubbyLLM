@@ -486,6 +486,89 @@ The set is pinned by hash and read once, from a clean worktree at the frozen com
      unchanged.
 - **The trace (`b85229d5`):** a turn where no placement runs writes no placement trace (0158's read had kept the
   previous turn's). A test pins it.
+- **The development reads (Code C, 2026-12-25), on the spent sets only,** with the stage (all three flags), from a
+  clean worktree at `ed15465c`, 05:23 to 05:54. Logs: `dev0155_t0152_stage`, `dev0155_l0150_stage` and
+  `dev0155_s0153_stage` (`_2026-12-25.jsonl` with `.meta.json`). The histories are kept beside them, not committed:
+  sha256 `e84d720a…922a`, `17c61542…a054` and `91d70b9b…d2ad`.
+  - **Each read against the set's earlier read, every moved row traced**
+    ([`moves_0155_2026-12-25.json`](../../validation/logs/moves_0155_2026-12-25.json), `validation/moves_0155.py`;
+    the state rows by 0152's tier scorer, the people by 0150's):
+    - **0150's B (150), against 0158's regression read** (both place flags, no tier, `71ba3358`): 68 moved, none
+      to a wrong.
+      - 2c 35: 12 certified wrongs now said in the past; 14 refusals now in the past; 7 in the past in both;
+        1 refusal and 1 "at one point" now said plainly.
+      - The tier 33: 22 current values from "at one point" to plain; 2 certified wrongs now in the past; 9
+        refusals answered where the rank and dates break the tie (Latvia, Sweden, Poland, Monaco, Tanzania,
+        Tajikistan, Slovenia, Belarus, Han dynasty).
+      - Under 0152's scorer: b_current plain 84 (52 before), "at one point" 0 (23), kills 0. Ended, in the past
+        19 and 17, kills 0 (5 and 9 certified before).
+      - 0150's own scorer reads the stage's "ended" as plain (`tier_of` predates the tier). It would count these
+        36 ended values as wrongs. 0152's scorer is the one that reads them.
+    - **0150's A (240), against 0150's served read** (no flag, 2026-12-23): the subject placement's gain, as in
+      0153 and 0158. 0 certified wrongs; changed facts: 1 in the title class, 3 in the control class.
+    - **0153's set (240), against 0158's regression read:** 0 rows moved.
+    - **0152's set (210), against 0152's read** (`CB_STATEMENT_TIME` alone, `25c3bd10`): 59 moved.
+      - The subject flag, 33: 0152's seat seeded "head of state" and refused. With the name offered whole, 19 head
+        rows answer plainly and right, 1 is in the past, 1 is a changed fact (Chile, Kast, live), 11 are still
+        refused, and 1 is the wrong below.
+      - By id 6 (head relations, both placed): refusals now in the past. 2c 3: 1 refusal now plain, 1 now in the
+        past, 1 in the past in both reads.
+      - The live cache 1: Honduras. 0152's read fetched nothing; this one read the item from the cache.
+      - 16 refused in both, another reason: the French head of government, `plan_does_not_cover_question` ->
+        `unknown_relation`.
+      - **0152's two killed rows, Siam and Gambie, are said in the present as in 0152's read.** Both are names
+        several items share (32 and 6), so the placement abstains. They are the shared-name order's. The fresh
+        set's lines read only names that name one item.
+  - **One new certified wrong, on a shared name:** "Who is the head of state of Republic of Afghanistan?" was
+    answered "Hibatullah Akhundzada". **It depended on the order of the read.**
+    - Row 7, "Quelle est la monnaie de Afghanistan ?", fetched and learned 300 facts of today's Afghanistan, 4 min
+      27 s before. On this turn nothing was fetched and no call was made.
+    - The name names 5 items in the store, none of them today's Afghanistan. Only Q1415128 (1973 to 1978) carries
+      head of state.
+    - Hop 0's paraphrase tier (`TripleIndex.hop`) reads the tail at every " of " split. "head of state of republic
+      of afghanistan" was read as "head of state of republic" of "afghanistan", and the learned fact served it.
+    - **The relation flag is not the cause** ([`counts_0155j_2026-12-25.json`](../../validation/logs/counts_0155j_2026-12-25.json),
+      `validation/counts_0155j.py`). At a name not on one item, `place_relation.apply` returns the seat's relations
+      unchanged. On 0154's, 0156's, 0157's and 0158's own pairs of reads (one commit, the relation flag alone apart),
+      it answers 0 such rows that were refused without it. The subject flag moved the row, and the walk made it
+      wrong. The path predates both flags.
+    - Over every read whose history is kept (0156 to 0158, both arms; the three development reads), a non-exact
+      hop 0 on a part of a placed name answered once: this row.
+- **Item 2e, built (`badb41ad`; Cowork's ruling 7):** under `CB_PLACE_SUBJECT`, hop 0 never serves a split of the
+  tail that cuts inside a name placed whole. 0153's rule 4, carried from the seat to the walk.
+  - `planner.tail_splits` calls `place_subject.uncut`. So the index's paraphrase tier, the hdc store's lookup and
+    `planner.accepts` (the search tier) read the same splits. Filtered in the index alone, the search tier would
+    still have accepted the learned fact.
+  - The names are the latest placement's. A turn that ran none keeps an earlier turn's, which can only matter
+    where its tail ends with that same name. `planner.py` 293 -> 298 lines. Off, the splits are unchanged.
+  - **Counted before the build:** the turns 2e can reach are those whose seed is a placed name holding " of ":
+    18, 23 and 10 on the three development reads, 8 and 13 on 0157's and 0158's both-flags reads. Every right one
+    took hop 0 by the exact tier, which 2e doesn't touch. The 6 refused are `retrieval_exhausted`, and 2e only
+    removes candidates. So it changes no right turn.
+  - **0152's development read again, at `badb41ad`** (`dev0155e_t0152_stage_2026-12-25`, history sha256
+    `a73101c5…04e6`): 1 of 210 moved against the first, the Afghanistan row. It went from a certified wrong to
+    refused (`retrieval_exhausted`).
+  - `tests/reasoning/test_whole_name_0155.py` (4): the row's shape, with the part's fact learned; off, and nothing
+    placed, unchanged; a name the tail doesn't end with; an article inside the name.
+- **Ruling 4, counted again on the fuller cache** (`counts_0155i`): 0 statements read otherwise, on 351 of 0150's
+  rows, 203 of 0152's and 210 of 0153's.
+- **The fresh set's builder** (`validation/builders/tier_set_0155.py`, `bfd348b0`; rulings 6 and 7), run once with a
+  throwaway salt for the sizes only:
+  - b_current 46 (every pair the rule gives, the same rows whatever the salt); h_current 40 of 63;
+    b_ended_statements 25, b_ended_state 25, h_ended_statements 10, h_ended_state 10; s_shared 30 (20 current,
+    10 ended, each with its namesakes and how many carry the relation); r_birth 20.
+  - Palau's shape is marked on 3 current rows and reported as p_current.
+  - Ruling 6's first count (54 and 74) was mine, a pair counted once per language. Every pair with an English
+    one-item label also has a French one.
+  - The change to 0152's draw, approved: a (relation, language) that runs out hands its turn to the other language
+    first. Under the one-item rule English runs out first, and 0152's draw took currency and language away in
+    French too. The throwaway salt drew b_ended_statements as 25 capitals.
+- **The regression at the freeze, proposed:**
+  - 0150's A classes, stage against `place` (both place flags, no tier: 0158's stage). The bench's new `place`
+    arm is the line's "off", so the line reads what 0155 adds (the tier, 2c, 2d, 2e) and not the placement
+    0153 and 0158 passed. The `tier` arm, which I had first named the "off", would read the placement's gain.
+  - 0157's 360 and 0158's 430 with both placement flags (their benches' `new` arm), against `acc0157_new` and
+    `acc0158_new`: no row changes.
 - **Commits:**
 - **Files:**
 - **Tests:**

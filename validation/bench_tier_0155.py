@@ -2,7 +2,9 @@
 (`bench_tier_0152`: 0150's served read, live Wikidata, the card's lock, PAUSE-CARD between turns), with the stage's
 flags and the fresh set pinned.
 
-    --arm tier    CB_STATEMENT_TIME=1 alone (0152's stage: the regression's "off")
+    --arm tier    CB_STATEMENT_TIME=1 alone (0152's stage)
+    --arm place   CB_PLACE_SUBJECT=1 and CB_PLACE_RELATION=1, no tier (0158's stage: the regression's "off", so the
+                  line reads what 0155 adds -- the tier, 2c, 2d, 2e -- and not the placement 0153 and 0158 passed)
     --arm stage   CB_STATEMENT_TIME=1, CB_PLACE_SUBJECT=1 and CB_PLACE_RELATION=1 (0155's stage)
 
 The fresh set is pinned by its hash (`SET_SHA_PINNED`, after the freeze and Cowork's salt) and read once an arm,
@@ -27,7 +29,7 @@ import bench_loop_wrongs_0150 as B  # noqa: E402
 __wiring__ = "STANDALONE"
 
 FLAGS = ("CB_STATEMENT_TIME", "CB_PLACE_SUBJECT", "CB_PLACE_RELATION")
-ARMS = {"tier": {"CB_STATEMENT_TIME": "1"}, "stage": {f: "1" for f in FLAGS}}
+ARMS = {"tier": {"CB_STATEMENT_TIME": "1"}, "place": {f: "1" for f in FLAGS[1:]}, "stage": {f: "1" for f in FLAGS}}
 SET_SHA_PINNED = ""                                      # pinned after the freeze, from the set built with the salt
 
 
