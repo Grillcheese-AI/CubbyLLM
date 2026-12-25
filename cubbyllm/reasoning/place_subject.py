@@ -36,11 +36,17 @@ person, and "A. Lee Bentley, III" lost "A" and "III":
    and "ii"), means the name is longer than what was placed: nothing is placed, and the index is not offered either.
    When the asked person isn't in the store, trying the whole name can't help ("Q. Bradford How"); this does.
 
+Order 0158 (the same flag; Cowork's rulings on its counts), because 0157's read left "(I)" of "Jan Lauwryn Krafft
+(I)" and ", 13th Bt." after "Sir Hereward Wake", and the store's labels ending in "Jr." or a bracketed part were never
+placed whole: **2. nothing is left after the placed name**, and **3. a label is matched with its own end**. Rules 2,
+3, 6 and 7 are `place_span`'s. **3b. a placed name's words are not the question's grammar** (`unnamed`).
+
 `labels(text) -> bool`: the store's exact label-or-alias lookup, handed in by the server (`cubby_serve.build`: a
 pipe to `wdstore serve` of its own). `cubbyllm` opens nothing. Without it (no store on disk), the runs are still
 kept whole, and a lowercase name stays unplaced. `LAST` holds the last placement's cost for the bench.
 
-Wired: WIRED (`slots.NameIndex.spans`, with `CB_PLACE_SUBJECT=1`; `cubby_serve.build.slot_index` hands `labels`).
+Wired: WIRED (`slots.NameIndex.spans`, with `CB_PLACE_SUBJECT=1`; `cubby_serve.build.slot_index` hands `labels`;
+`unnamed` by `question_forms.tense_of`).
 """
 from __future__ import annotations
 
@@ -111,10 +117,6 @@ def first_relation(toks: list) -> set:
     return out
 
 
-GAP = re.compile(r'[.,]?\s+|\.|\s*["“”«»]+\s*')            # read through between two words of a name (rule 6)
-NEXT = re.compile(r'\s+|\s*["“”«»]+\s*')                     # directly beside (rule 7)
-
-
 def _cap(tok: str) -> bool:
     """A capitalised word: its first letter, or the first after an elided article ("l'Ancien", "d'Aigrefeuille")."""
     return tok[:1].isupper() or (len(tok) > 2 and tok[1] == "'" and tok[2:3].isupper())
@@ -124,69 +126,6 @@ def _span(toks: list, s: int, e: int) -> tuple:
     """The positions of the tokens a span runs over (its first and its last)."""
     a = next((k for k, t in enumerate(toks) if t[1] <= s < t[2]), None)
     return a, next((k for k, t in enumerate(toks) if t[1] < e <= t[2]), None)
-
-
-def _whole(question: str, toks: list, span: tuple, own: set, bar: set, label) -> tuple:
-    """Rule 6: a placed span lengthened to the longest span holding it that is a store label (none: as placed). A
-    longer span starts and ends on a capitalised word and holds no word of the question's own relation (`own`), or it
-    ends the question, whatever its case, and holds no word the table reads as a relation (`bar`: a lowercase span
-    can't tell a name's first word from a relation's, "gouvernement de lituanie"). It never starts with a joint
-    ("of Belgium" is a store label), and only " ", ". ", ", " or a nickname's quotes lie between two of its words."""
-    text, s, e = span
-    a, b = _span(toks, s, e)
-    if a is None or b is None:
-        return span
-    n, cands = len(toks), []
-    for i in range(max(0, b - MAX_WORDS + 1), a + 1):
-        gaps = (question[toks[k - 1][2]:toks[k][1]] for k in range(i + 1, a + 1))
-        if toks[i][0].lower() in OF or not all(GAP.fullmatch(g) for g in gaps):
-            continue
-        for j in range(b, min(n, i + MAX_WORDS)):
-            if j > b and not GAP.fullmatch(question[toks[j - 1][2]:toks[j][1]]):
-                break
-            if (i, j) == (a, b):
-                continue
-            words = set(range(i, j + 1))
-            if (_cap(toks[i][0]) and _cap(toks[j][0]) and not own & words) or (j == n - 1 and not bar & words):
-                cands.append((j - i, i, j))
-    for _n, i, j in sorted(cands, key=lambda c: (-c[0], c[1])):
-        x, y = (toks[i][1] if i < a else s), (toks[j][2] if j > b else e)
-        if not is_relation(question[x:y]) and label(question[x:y]):
-            return (question[x:y], x, y)
-    return span
-
-
-def _bar(toks: list, masked: set) -> set:
-    """The relation mask, less a masked run that ends the question: the mask reads a name's last word as a relation
-    there ("i" of "charles i", "jeune" of "le jeune")."""
-    out, k = set(masked), len(toks) - 1
-    while k in out:
-        out.discard(k); k -= 1
-    return out
-
-
-def _beside(question: str, toks: list, span: tuple) -> str | None:
-    """Rule 7: the name word directly beside a placed span, if there is one."""
-    _text, s, e = span
-    a, b = _span(toks, s, e)
-    if a is None or b is None:
-        return None
-    frame = _frame()
-    if a > 0 and s == toks[a][1]:                           # (a span that starts inside a word, after "d'", has none)
-        w, gap = toks[a - 1][0], question[toks[a - 1][2]:s]
-        if len(w) == 1 and w.isalpha() and GAP.fullmatch(gap) and gap.startswith("."):
-            return w                                        # an initial, whatever its case ("n. alice hirose")
-        if NEXT.fullmatch(gap) and _cap(w) and not (a - 1 == 0 and w.lower() in frame):
-            return w
-    if b + 1 < len(toks) and NEXT.fullmatch(question[e:toks[b + 1][1]]) and _cap(toks[b + 1][0]):
-        return toks[b + 1][0]
-    return None
-
-
-def _adjacent(question: str, placed: list) -> tuple | None:
-    """Rule 7 in a question typed without capitals: two placed spans with only a space (or quotes) between."""
-    ps = sorted(placed, key=lambda p: p[1])
-    return next(((p[0], q[0]) for p, q in zip(ps, ps[1:]) if NEXT.fullmatch(question[p[2]:q[1]])), None)
 
 
 def _widen(question: str, toks: list, masked: set, run: tuple, label) -> tuple:
@@ -256,7 +195,8 @@ def place(question: str, index_spans: list, labels=None) -> list:
             if tail and all(toks.index(t) in masked for t in tail[1:]) and toks.index(tail[-1]) in masked \
                     and label(question[s:tail[-1][2]]):
                 placed[k] = (question[s:tail[-1][2]], s, tail[-1][2])
-    if placed and labels is not None:                          # rule 6: each placed span lengthened to the whole name
+    from .place_span import _adjacent, _after, _bar, _beside, _whole
+    if placed and labels is not None:                          # rules 6 and 3: each placed span lengthened to the whole name
         own, bar = first_relation(toks), _bar(toks, masked)
         longer = [_whole(question, toks, p, own, bar, label) for p in placed]
         how += "+whole" if longer != placed else ""
@@ -264,6 +204,7 @@ def place(question: str, index_spans: list, labels=None) -> list:
                   if not any(q != p and q[1] <= p[1] and p[2] <= q[2] for q in longer)]   # none held in another
     stop = next(((p[0], w) for p in placed for w in [_beside(question, toks, p)] if w), None)   # rule 7
     stop = stop or _adjacent(question, placed)
+    stop = stop or next(((p[0], w) for p in placed for w in [_after(question, toks, p, masked)] if w), None)  # rule 2
     if stop is not None:
         how, placed = f"{how}+stopped", []
     elif not placed:
@@ -278,3 +219,21 @@ def place(question: str, index_spans: list, labels=None) -> list:
     TOTAL["calls"] += calls[0]
     TOTAL["ms"] += LAST["ms"]
     return sorted(placed, key=lambda p: p[1])
+
+
+def unnamed(question: str) -> str:
+    """Order 0158's 3b: the question with this turn's placed names taken out, for a reader of its form
+    (`question_forms.tense_of`): a name's word is not the question's grammar ("Mattie Do" asks no present, "Will Or"
+    no future). Only where the host placed the names on this question (`LAST`, its question this one or this one
+    without its year phrase); with the flag off, before the placement, or on the index's spans, as asked."""
+    if not on() or not question or not LAST.get("placed") or "+index" in LAST.get("how", ""):
+        return question
+    from .ask_words import strip_as_of
+    if LAST.get("question") not in (question, strip_as_of(question)[0]):
+        return question
+    for name in sorted(LAST["placed"], key=len, reverse=True):
+        question = question.replace(name, " ")
+    return question
+
+
+from .place_span import GAP, NEXT, _adjacent, _bar, _beside, _whole  # noqa: E402,F401  rules 6, 7 (moved, order 0158)

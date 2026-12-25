@@ -85,9 +85,12 @@ def times(read: str) -> dict:
             "placement_ms": {"median": q(ms, .5), "p90": q(ms, .9), "worst": q(ms, 1)}}
 
 
-def score(qs_list: list, read: str, against: str | None = None) -> dict:
+def score(qs_list: list, read: str, against: str | None = None, ninth: tuple = ()) -> dict:
+    """`ninth` (order 0158): classes kept out of 0154's lines, read together as the row "ninth" with the seventh
+    class's floor, and the row "with_item" (the questions that have a right item, the made names left out)."""
     from loop_wrongs_0150 import Store
-    as_0154 = [q for q in qs_list if q["cls"] not in SEVENTH + (EIGHTH,)]
+    apart = SEVENTH + (EIGHTH,) + tuple(ninth)
+    as_0154 = [q for q in qs_list if q["cls"] not in apart]
     rep = {"as_0154": S.score(as_0154, read, against)}
     qs, st = {q["id"]: q for q in qs_list}, Store()
     rows, conflicts, made = collections.defaultdict(collections.Counter), [], []
@@ -101,7 +104,8 @@ def score(qs_list: list, read: str, against: str | None = None) -> dict:
             conflicts.append({"id": q["id"], "text": q["text"], "seat": (rec.get("plan") or [None])[0],
                               "seat_named": pr.get("seat_named"), "placed": pr.get("pid"), "run": pr.get("run")})
         names = ["all", q["cls"]] + (["seventh"] if q["cls"] in SEVENTH else []) \
-            + (["title_without_marked"] if q["cls"] == "title" and q["qid"] not in TITLE_IS_NAME else [])
+            + (["title_without_marked"] if q["cls"] == "title" and q["qid"] not in TITLE_IS_NAME else []) \
+            + (["ninth"] if q["cls"] in ninth else []) + (["with_item"] if ninth and q["qid"] else [])
         s = outcome(q, rec, st.names)
         if q["cls"] == EIGHTH:
             made.append({"id": q["id"], "text": q["text"], "seed": rec.get("seed"), "answer": rec.get("answer"),
@@ -117,7 +121,7 @@ def score(qs_list: list, read: str, against: str | None = None) -> dict:
             if d.get("network") == "no_answer":
                 c["network_no_answer"] += 1
     floors = {}
-    for cls in sorted({q["cls"] for q in qs_list if q["cls"] not in SEVENTH + (EIGHTH,)} | {"seventh"}):
+    for cls in sorted({q["cls"] for q in qs_list if q["cls"] not in apart} | {"seventh"} | ({"ninth"} if ninth else set())):
         c = rows.get(cls, collections.Counter())
         need = round(FLOOR * c["n"])
         floors[cls] = {"item_right": c["item:right"], "of": c["n"], "floor": need, "held": c["item:right"] >= need}

@@ -101,6 +101,8 @@ def load_csv(path: str, forms=None) -> dict:
 
 
 def tense_of(question: str) -> str | None:
+    from .place_subject import unnamed                 # order 0158 (CB_PLACE_SUBJECT=1): a placed name is not its grammar
+    question = unnamed(question)
     for rx, tense in _TENSE_OF:
         if rx.search(question):
             return tense
