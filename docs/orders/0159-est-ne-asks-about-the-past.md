@@ -1,5 +1,5 @@
 # 0159 — A French birth question in its everyday wording: "est né" asks about the past
-status: open; taker: Code C; built; the regression holds with rule c tied to the tier's flag (rulings 8, 11 and 12); the suite and the freeze are next
+status: open; taker: Code C; frozen at `6c8ccafb` (2026-12-25, 11:31); the salt and the unseen wordings are given; the build, the pin and the one read are next
 written: 2026-12-25 by Cowork · follows: 0155 (passed, one row's reading corrected after the freeze), 0158 · hypothesis: H-F2 (its M3, temporal worlds)
 
 ## Why
@@ -225,6 +225,27 @@ the eight sets, and Code C's table adds up on every row. Nothing was built.
     - **The 20 spent French rows with the stage**, at `41fe977d`: 20 of 20 right, each read in the past, the
       same 20 answers as at `03bf1d9e`.
     - Code C freezes after the full suite at the commit. Then Cowork gives the salt and the unseen wordings.
+13. **The freeze is taken, and the salt is given (2026-12-25, 11:34).**
+    - **Frozen at `6c8ccafb`.** Cowork read the diffs. From `41fe977d` to it, outside the logs, only this order
+      changes. Under `cubbyllm/` it differs from `03bf1d9e`, where the three stage reads ran, by ruling 11's gate
+      alone.
+    - **The full suite on the frozen tree: 3,956 passed, 92 skipped, 1 failed** (Code C's note). The failure is
+      a pod runner test of order 0045's (a kill in mid-arm resumes from the remote). It is outside this order.
+      Run alone it passed 3 of 3. It goes to Code A, whose kit it is, before any rented session.
+    - **The build leaves out 2,503 spent pairs:** 2,493 from the eight sets, and the look's 10.
+    - **The salt: `cw0159-97795eee849c4cd2`.** The freeze can no longer be lifted.
+    - **The unseen wordings, given with it.** 10 rows each, 80 in all. The file is one line of JSON, sha256
+      `2e1fa5e44ac0a5f6e95b06d1912d793a7ec992acd4c534ae28266480639aa43d`.
+      - French, place of birth: "Dans quelle ville est né(e) X ?", "X est né(e) où ?", "Où est-ce que X est
+        né(e) ?", "Quelle est la ville natale de X ?";
+      - French, place of death: "Où est décédé(e) X ?";
+      - French, date of birth: "En quelle année est né(e) X ?";
+      - English: "What is the birthplace of X?" (place of birth), "Where did X pass away?" (place of death).
+    - Cowork wrote them at 09:27 and kept them off the machine until now. Two are among the made questions of
+      Code C's counts ("Où est décédé", "Où est-ce que"). Ruling 2 kept forms for them out of the build, so the
+      build has seen none of the eight.
+    - The set is built once with the salt from a clean worktree at `6c8ccafb`. Its sha256 is pinned and sent to
+      Cowork before the read. Then it is read once with the stage.
 
 ## Acceptance (pre-registered; the floors are set from the counts, before the freeze)
 The set is pinned by hash and read once, from a clean worktree at the frozen commit, with 0155's stage.
