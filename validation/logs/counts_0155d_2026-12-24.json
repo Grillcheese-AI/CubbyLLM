@@ -1,0 +1,532 @@
+{
+ "capital": {
+  "counts": {
+   "former state: read": 259,
+   "former state: two or more standing": 2,
+   "former state: two or more standing, best rank": 2,
+   "other: read": 506,
+   "other: two or more standing": 161,
+   "other: two or more standing, best rank": 161,
+   "sovereign state: read": 177,
+   "sovereign state: two or more standing": 10,
+   "sovereign state: two or more standing, best rank": 7
+  },
+  "examples": {
+   "other": [
+    {
+     "item": "Q5813",
+     "label": "Canary Islands",
+     "values": [
+      "Las Palmas de Gran Canaria",
+      "Santa Cruz de Tenerife"
+     ]
+    },
+    {
+     "item": "Q6799",
+     "label": "Neunkirchen",
+     "values": [
+      "Neunkirchen",
+      "Ottweiler"
+     ]
+    },
+    {
+     "item": "Q13353",
+     "label": "Montserrat",
+     "values": [
+      "Brades",
+      "Plymouth"
+     ]
+    },
+    {
+     "item": "Q61157",
+     "label": "Mississippi County",
+     "values": [
+      "Blytheville",
+      "Osceola"
+     ]
+    },
+    {
+     "item": "Q334841",
+     "label": "Nakhon Pathom",
+     "values": [
+      "Nakhon Pathom",
+      "Thanon Khat"
+     ]
+    },
+    {
+     "item": "Q368526",
+     "label": "Yauco",
+     "values": [
+      "Yauco",
+      "Yauco barrio-pueblo"
+     ]
+    },
+    {
+     "item": "Q490251",
+     "label": "Tallahatchie County",
+     "values": [
+      "Charleston",
+      "Sumner"
+     ]
+    },
+    {
+     "item": "Q542633",
+     "label": "Almoster",
+     "values": [
+      "Reus",
+      "Reus"
+     ]
+    }
+   ],
+   "sovereign state": [
+    {
+     "item": "Q258",
+     "label": "South Africa",
+     "values": [
+      "Bloemfontein",
+      "Cape Town",
+      "Pretoria"
+     ]
+    },
+    {
+     "item": "Q710",
+     "label": "Kiribati",
+     "values": [
+      "South Tarawa",
+      "Tarawa"
+     ]
+    },
+    {
+     "item": "Q750",
+     "label": "Bolivia",
+     "values": [
+      "La Paz",
+      "Sucre"
+     ]
+    },
+    {
+     "item": "Q805",
+     "label": "Yemen",
+     "values": [
+      "Aden",
+      "Sanaa"
+     ]
+    },
+    {
+     "item": "Q236",
+     "label": "Montenegro",
+     "values": [
+      "Cetinje",
+      "Podgorica"
+     ]
+    },
+    {
+     "item": "Q854",
+     "label": "Sri Lanka",
+     "values": [
+      "Colombo",
+      "Sri Jayawardenepura Kotte"
+     ]
+    },
+    {
+     "item": "Q219060",
+     "label": "Palestine",
+     "values": [
+      "East Jerusalem",
+      "Ramallah"
+     ]
+    }
+   ],
+   "former state": [
+    {
+     "item": "Q4212707",
+     "label": "Kaan kingdom",
+     "values": [
+      "Calakmul",
+      "Dzibanche"
+     ]
+    },
+    {
+     "item": "Q3446232",
+     "label": "Tanjungpura Kingdom",
+     "values": [
+      "Muara Pawan",
+      "Simpang Hilir",
+      "Sukadana"
+     ]
+    }
+   ]
+  }
+ },
+ "currency": {
+  "counts": {
+   "former state: read": 127,
+   "former state: two or more standing": 1,
+   "former state: two or more standing, best rank": 1,
+   "other: read": 128,
+   "other: two or more standing": 43,
+   "other: two or more standing, best rank": 43,
+   "sovereign state: read": 175,
+   "sovereign state: two or more standing": 17,
+   "sovereign state: two or more standing, best rank": 11
+  },
+  "examples": {
+   "other": [
+    {
+     "item": "Q43448",
+     "label": "British Indian Ocean Territory",
+     "values": [
+      "United States dollar",
+      "pound sterling"
+     ]
+    },
+    {
+     "item": "Q81011",
+     "label": "Upper Silesia",
+     "values": [
+      "Czech koruna",
+      "złoty"
+     ]
+    },
+    {
+     "item": "Q146165",
+     "label": "Nordic Council",
+     "values": [
+      "Danish krone",
+      "Icelandic króna",
+      "Norwegian krone",
+      "Swedish krona",
+      "euro"
+     ]
+    },
+    {
+     "item": "Q751025",
+     "label": "economy of Cuba",
+     "values": [
+      "Cuban peso",
+      "convertible peso"
+     ]
+    },
+    {
+     "item": "Q1123960",
+     "label": "Conch Republic",
+     "values": [
+      "Conch Dollar",
+      "United States dollar"
+     ]
+    },
+    {
+     "item": "Q34234153",
+     "label": "Liberapay",
+     "values": [
+      "United States dollar",
+      "euro"
+     ]
+    },
+    {
+     "item": "Q785",
+     "label": "Jersey",
+     "values": [
+      "Jersey pound",
+      "pound sterling"
+     ]
+    },
+    {
+     "item": "Q40362",
+     "label": "Sahrawi Arab Democratic Republic",
+     "values": [
+      "Algerian dinar",
+      "Mauritanian ouguiya",
+      "Moroccan dirham",
+      "Sahrawi peseta"
+     ]
+    }
+   ],
+   "sovereign state": [
+    {
+     "item": "Q672",
+     "label": "Tuvalu",
+     "values": [
+      "Australian dollar",
+      "Tuvaluan dollar"
+     ]
+    },
+    {
+     "item": "Q710",
+     "label": "Kiribati",
+     "values": [
+      "Australian dollar",
+      "Kiribati dollar"
+     ]
+    },
+    {
+     "item": "Q574",
+     "label": "Timor-Leste",
+     "values": [
+      "East Timor centavo coins",
+      "United States dollar"
+     ]
+    },
+    {
+     "item": "Q756617",
+     "label": "Kingdom of Denmark",
+     "values": [
+      "Danish krone",
+      "Faroese króna"
+     ]
+    },
+    {
+     "item": "Q792",
+     "label": "El Salvador",
+     "values": [
+      "United States dollar",
+      "bitcoin"
+     ]
+    },
+    {
+     "item": "Q804",
+     "label": "Panama",
+     "values": [
+      "Panamanian balboa",
+      "United States dollar"
+     ]
+    },
+    {
+     "item": "Q954",
+     "label": "Zimbabwe",
+     "values": [
+      "Australian dollar",
+      "CNY",
+      "Indian rupee",
+      "United States dollar",
+      "Zimbabwean dollar",
+      "euro",
+      "pound sterling",
+      "rand",
+      "yen"
+     ]
+    },
+    {
+     "item": "Q1013",
+     "label": "Lesotho",
+     "values": [
+      "loti",
+      "rand"
+     ]
+    }
+   ],
+   "former state": [
+    {
+     "item": "Q131686238",
+     "label": "Caboloan",
+     "values": [
+      "barter",
+      "silver"
+     ]
+    }
+   ]
+  }
+ },
+ "official language": {
+  "counts": {
+   "former state: read": 207,
+   "former state: two or more standing": 3,
+   "former state: two or more standing, best rank": 3,
+   "other: read": 3343,
+   "other: two or more standing": 3199,
+   "other: two or more standing, best rank": 3199,
+   "sovereign state: read": 176,
+   "sovereign state: two or more standing": 85,
+   "sovereign state: two or more standing, best rank": 72
+  },
+  "examples": {
+   "sovereign state": [
+    {
+     "item": "Q31",
+     "label": "Belgium",
+     "values": [
+      "Dutch",
+      "French",
+      "German"
+     ]
+    },
+    {
+     "item": "Q45",
+     "label": "Portugal",
+     "values": [
+      "Mirandese",
+      "Portuguese"
+     ]
+    },
+    {
+     "item": "Q233",
+     "label": "Malta",
+     "values": [
+      "English",
+      "Maltese"
+     ]
+    },
+    {
+     "item": "Q686",
+     "label": "Vanuatu",
+     "values": [
+      "Bislama",
+      "English",
+      "French"
+     ]
+    },
+    {
+     "item": "Q912",
+     "label": "Mali",
+     "values": [
+      "Bambara",
+      "Bobo",
+      "Bozo",
+      "Dogon",
+      "Fula",
+      "Hassaniya Arabic",
+      "Kassonke",
+      "Maninka",
+      "Minyanka",
+      "Senufo",
+      "Songhay",
+      "Soninke",
+      "Tamasheq"
+     ]
+    },
+    {
+     "item": "Q1044",
+     "label": "Sierra Leone",
+     "values": [
+      "English",
+      "Krio"
+     ]
+    },
+    {
+     "item": "Q1049",
+     "label": "Sudan",
+     "values": [
+      "Arabic",
+      "English"
+     ]
+    },
+    {
+     "item": "Q258",
+     "label": "South Africa",
+     "values": [
+      "Afrikaans",
+      "English",
+      "Northern Sotho",
+      "Sesotho",
+      "South African Sign Language",
+      "Southern Ndebele",
+      "Swazi",
+      "Tsonga",
+      "Tswana",
+      "Venda",
+      "Xhosa",
+      "Zulu"
+     ]
+    }
+   ],
+   "other": [
+    {
+     "item": "Q749",
+     "label": "Groningen",
+     "values": [
+      "Dutch",
+      "Gronings"
+     ]
+    },
+    {
+     "item": "Q1183",
+     "label": "Puerto Rico",
+     "values": [
+      "English",
+      "Spanish"
+     ]
+    },
+    {
+     "item": "Q1757",
+     "label": "Helsinki",
+     "values": [
+      "Finnish",
+      "Swedish"
+     ]
+    },
+    {
+     "item": "Q1866",
+     "label": "Bangka Belitung Islands",
+     "values": [
+      "Bangka",
+      "Hakka Chinese",
+      "Indonesian"
+     ]
+    },
+    {
+     "item": "Q1890",
+     "label": "Bengkulu",
+     "values": [
+      "Bengkulu",
+      "Indonesian"
+     ]
+    },
+    {
+     "item": "Q2073",
+     "label": "Komi Republic",
+     "values": [
+      "Komi",
+      "Russian"
+     ]
+    },
+    {
+     "item": "Q3751",
+     "label": "Praia",
+     "values": [
+      "Cape Verdean Creole",
+      "Portuguese"
+     ]
+    },
+    {
+     "item": "Q3752",
+     "label": "Maykop",
+     "values": [
+      "Adyghe",
+      "Russian"
+     ]
+    }
+   ],
+   "former state": [
+    {
+     "item": "Q65079691",
+     "label": "Western Togoland",
+     "values": [
+      "English",
+      "French"
+     ]
+    },
+    {
+     "item": "Q2641492",
+     "label": "Triveneto",
+     "values": [
+      "Croatian",
+      "German",
+      "Italian",
+      "Ladin",
+      "Slovene",
+      "Venetian"
+     ]
+    },
+    {
+     "item": "Q19752216",
+     "label": null,
+     "values": [
+      "Indonesian",
+      "Malay",
+      "Sanggau"
+     ]
+    }
+   ]
+  }
+ }
+}

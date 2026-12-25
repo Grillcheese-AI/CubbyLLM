@@ -189,6 +189,29 @@ The set is pinned by hash and read once, from a clean worktree at the frozen com
   - **To separate the id read from the tier on B,** one read of B's 150 is needed with the tier and both place
     flags, before and after 0157. That read is 0155's own stage plus 0157, so it can wait for 0157's read. The count
     alone shows that the id read never gives another value than today's on these 99 rows.
+- **Two standing values, the class counted (Code C, 2026-12-24, offline, on the store; Cowork 21:39)**
+  ([`counts_0155d_2026-12-24.json`](../../validation/logs/counts_0155d_2026-12-24.json), `validation/counts_0155d.py`).
+  - **Standing,** as 0157's id read reads the live source: a statement not deprecated, with no end time of its own,
+    on an item with no end of its own (P576, P582). Counted two ways: over every statement not deprecated, which is
+    what the id read hands the walk, and over the best rank only.
+  - **Sovereign states, all read on the store:**
+
+    | | read | two or more standing values | of those, at the best rank |
+    |---|---|---|---|
+    | capital | 177 | 10 | 7 |
+    | currency | 175 | 17 | 11 |
+    | official language | 176 | 85 | 72 |
+
+    - Capital: South Africa (Pretoria, Cape Town, Bloemfontein), Bolivia, Sri Lanka, Montenegro, Yemen, Kiribati.
+    - Currency: Panama, El Salvador (the dollar and bitcoin), Tuvalu, Kiribati, Timor-Leste, the Kingdom of
+      Denmark.
+    - Official language: Belgium, Malta, Vanuatu, Sierra Leone, Mali (13).
+    - Where the best rank keeps one value (3 capitals, 6 currencies, 13 languages), the source marks one statement
+      preferred. Kyrgyzstan is one: Kyrgyz is preferred, Russian is normal.
+  - **The other kinds, a lower bound:** the store's input keeps the best-rank values only (Kyrgyzstan: Kyrgyz
+    alone), so only the items with two or more best-rank values were read. Former states: 2, 1 and 3. Other items
+    (regions, cities, territories): 161, 43 and 3,199. Items of these kinds with one best-rank value and other
+    standing ones are not found here.
 - **Commits:**
 - **Files:**
 - **Tests:**
