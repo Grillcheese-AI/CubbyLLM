@@ -25,6 +25,13 @@ written: 2026-12-24 by Cowork · follows: 0152 (closed as read, not passed), 015
 ## Build (Code C)
 0152's mechanism stands as built. This order reads it again at today's stage.
 1. **Merge master:** `94de28af` (the end-only value), and fold `reasoning/end_dates.py` into `statement_time`.
+   - **Done (Code C, `b85229d5`).** The two modules read three ends differently, and the fold takes
+     `statement_time`'s reading under `CB_STATEMENT_TIME`: an end the source states as unknown is ended
+     (`end_dates`: not); an end dated today, or a year-only end in the current year, is not ended yet
+     (`end_dates`: ended).
+   - **The year-only end in the current year is not ruled yet.** It is neither standing nor ended, and in
+     December most such ends have passed. Code C counts first: the store's statements with such an end on the
+     relations the sets read, and what the tier says on each today. Cowork rules before the freeze.
 2. **Before the freeze, answer here:**
    a. Does a fact the loop learned reach the tier as a standing statement, so that rule 1 says it plainly? Take
       0147's ten subjects (Code A's list: c001, c003, c004, c006, c008, c009, c013, c016, c019, c021). If not, say
@@ -58,6 +65,18 @@ written: 2026-12-24 by Cowork · follows: 0152 (closed as read, not passed), 015
         - **The fresh set gets a class of 20 restate birth shapes,** on labels that name one item: 10 "Where
           was X born?" and 10 "Où est né X ?". The wrong-value kill reads it. Reported, with no floor: placed,
           walked by id, answered right, refused, by language.
+        - **Counted (Code C, `counts_0155f`, inbox 04:42), and taken:** the restate holds 489 forms over 277
+          relations. 7 forms occur in the spent sets, on 310 questions: 150 of 0150's B, 150 of 0152's and 0158's
+          10. Placed on one item and one property: 48, 51 and 10. The other 201 are names several items share
+          ("Belgium" is one), and there the restate's own walk runs as today.
+          - By id no row gives another value than today's, the 10 birth rows among them.
+          - 3 rows answer where today refused: `b_current_055`, `b_ended_statements_014` and 0152's
+            `b_ended_state_018`. On 21 more, today refused and the id read holds several standing values: 2d's
+            rows.
+        - **2c's design, approved before the build:** under both flags the restate's plan takes the placed name
+          as its seed. A stopped placement is refused as `placement_stopped`. The relation is placed on the
+          restate's own wording, and where it places, the walk is the read by id. Where either abstains, the
+          restate's own walk runs as today.
    d. **Added 2026-12-24: several standing values.** Counted on the store's sovereign states (Code C,
       `7bc95070`): two or more standing values on 10 of 177 capitals, 17 of 175 currencies and 85 of 176
       official languages; at the source's best rank, 7, 11 and 72.

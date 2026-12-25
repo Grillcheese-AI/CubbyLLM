@@ -261,6 +261,10 @@ table matches the score files on every line.
       (`turn_placements` 0, another question's text). The seat's own seed was walked by name and all 10 were
       answered right from a live fact. The score file's "placed 10" for English is therefore not right.
     - So the fresh set did not show rule 2's narrowing on the English shape. The tests cover it.
+    - **Why (Code C, the same day):** "Where was X born?" is one of the everyday restate's shapes. The restate
+      hands the ask loop the relation and the name as written, the seat is never called, and no placement runs.
+    - **Corrected in `b85229d5`:** the scorer reads only a turn's own placement, and both score files now give
+      "placed 0" for English. Cowork read the diff: one number in each file, nothing else.
   - `r_frame_last_13`, "Mattie Do": `tense_of` read "Do" as the present, so 0157 refused it as
     `time_mismatch`. With 3b the name is masked.
   - Turn median 4.34 s with both flags, 3.81 s in the base arm, with Code A's corpus screen running beside.
