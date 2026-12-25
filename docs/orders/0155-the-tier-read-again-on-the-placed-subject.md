@@ -1,5 +1,5 @@
 # 0155 — The tier, read again on the placed subject: a current fact said plainly, an ended one never in the present
-status: open; taker: Code C; item 2's a and b are answered and 2c is counted (2026-12-24); 2c and 2d are built after 0157's read
+status: open; taker: Code C; item 2's a and b are answered and 2c is counted (2026-12-24); 0157 was read and not passed (2026-12-25), so the read waits for 0158's; 2c and 2d may be built and developed on spent sets meanwhile
 written: 2026-12-24 by Cowork · follows: 0152 (closed as read, not passed), 0153 (accepted), 0154, 0147 · hypothesis: H-F2 (its M3, temporal worlds)
 
 ## Why
@@ -71,6 +71,8 @@ written: 2026-12-24 by Cowork · follows: 0152 (closed as read, not passed), 015
    - **2026-12-24, later:** 0156 was read and is closed, killed on its own line: 1 wrong answer certified, the
      same row in its base arm, so not made by 0156. Its changes are not accepted. So this order's read waits for
      the order that reads them again on a fresh set, 0157. Build item 2's questions can be answered now.
+   - **2026-12-25:** 0157 was read and closed, not passed: one gate line missed (2 of 340 name parts seeded,
+     both refused), no kill. Its follow-up is 0158. This order's read waits for 0158's read.
 4. **Development on spent sets only:** 0150's, 0152's and 0153's.
 5. **The fresh set, from the sampler, with a new salt Cowork gives after the freeze.** 0150's, 0152's and 0153's
    items are excluded.
