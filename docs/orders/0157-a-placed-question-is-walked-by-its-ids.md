@@ -1,5 +1,5 @@
 # 0157 — A placed question is walked by its ids, and a stopped name is refused
-status: open; taker: Code C; the counts are ruled on (2026-12-24), the build may start
+status: open; taker: Code C; frozen at `7c4b10a7` and the salt given (2026-12-24); the acceptance read is next
 written: 2026-12-24 by Cowork · follows: 0156 (read, killed on its own line), 0154, 0153 · hypothesis: H-E15 (the host places every entity)
 
 ## Why
@@ -105,6 +105,22 @@ come from wikikg: 1 on the plan path and 4 on the everyday restate.
    that lose an article at the seed (4 were seeded stripped on the 360); the 2 made names whose seed was walked.
    No changed fact changes, by ruling 1.
 5. **The build may start.** Then the freeze, and the salt after it.
+6. **The freeze and the salt (2026-12-24, 22:10).** Frozen at `7c4b10a7` (agent-c); the code is `9d9a0e22`'s.
+   The salt, given after it: `cw0157-875f5bd0cedf3946`.
+   - **Two development reads on 0156's spent 360, both flags, before the freeze.** The first (`c11cdcfe`) showed
+     two build faults, both fixed in `9d9a0e22`: a fact read by id was recorded with its relation split, so the
+     bench scored a changed fact as wrong; and `placement_stopped` also relabelled rows where the seat wrote no
+     plan.
+   - **The second (`9d9a0e22`), checked in its score file:** 278 right against 0156's 275; 0 certified wrong;
+     4 changed facts; 0 right lost and 0 new wrong against 0156's both-flags read; the added line 0 of 282; a
+     name word seeded 0; the seventh class 30 of 40; the made names 20 refused, 0 said; walked is placed 263 of
+     263. All 293 id reads came from the live source.
+   - Seven rows changed, as listed in ruling 4: `r_epithet_d04` is "Hereford"; "The Kiffness" keeps its article;
+     "An Zhaoqing" and "A Nyein Phyu" are answered; "A. Nesamony" is refused as `ambiguous_hop`; the two made
+     names whose seed was walked are `placement_stopped`.
+   - The set of 360 is built once with the salt from a clean worktree at the frozen commit, the five spent sets'
+     people out, its title class marked by eye from the labels only, its sha256 pinned and sent to Cowork before
+     the first arm. Then the base arm, both flags, and the four regression reads.
 
 ## Constraints
 - Rules in `CLAUDE.md` hold (flag-gated, < 300 lines a file, `__wiring__`, tests pin the claim, 0 wrong spoken).
