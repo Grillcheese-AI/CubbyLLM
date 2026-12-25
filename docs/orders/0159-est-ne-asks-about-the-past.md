@@ -1,5 +1,5 @@
 # 0159 — A French birth question in its everyday wording: "est né" asks about the past
-status: open; taker: Code C; the counts are in and ruled (2026-12-25, 09:12); the build is next, then the freeze
+status: open; taker: Code C; built (`cd5b0692`, `03bf1d9e`), 20 of 20 on the spent French rows; the regression runs, then the freeze
 written: 2026-12-25 by Cowork · follows: 0155 (passed, one row's reading corrected after the freeze), 0158 · hypothesis: H-F2 (its M3, temporal worlds)
 
 ## Why
@@ -139,6 +139,24 @@ the eight sets, and Code C's table adds up on every row. Nothing was built.
 6. **Before the freeze:** development reads on the 20 spent French rows and the regression of the Acceptance; the
    scorer's rules each run on a made case (item 5 of the build); the full suite. Then the freeze, Cowork's salt
    and the unseen wordings, the pin, and the one read.
+7. **The span count holds, and the build is taken (2026-12-25, 09:45; `cd5b0692`, `03bf1d9e`).**
+   - **The count, before the rule was built:** 2,496 questions on the spent sets. 10 runs begin at a frame word,
+     all "Où". None names an item whole. With the word out, all 10 are on the row's own item. No right placement
+     is lost, and no name lands on another item (`span_count_0159_2026-12-25.json`; Cowork read it).
+   - **Cowork read the diff under `cubbyllm/`.** Rules a and b and the 8 forms run only under
+     `CB_STATEMENT_TIME`. Rule c runs only under `CB_PLACE_SUBJECT`, and only where a store lookup is given. The
+     noun rule reads the property table's French label and aliases. No wording is written but the 8 forms.
+   - **The development read on the 20 spent French rows:** clean at `03bf1d9e`, with the stage. 20 of 20 right.
+     Each was placed on the person, read by id, and read in the past by the time check. Cowork read the rows.
+   - **One read is added to the regression.** Rule c also runs with the tier off, and 0158 was read before it
+     existed. So 0158's 430 is read with the two placement flags alone and compared with `acc0158_new`: no row
+     changes on the answer and the reason.
+   - Where a wording's `m` and `f` differ, the set draws only people whose sex the store states once. `m` is the
+     masculine.
+   - "De quoi est fait X ?" is written with "fait" on every row: the store gives no grammatical gender, and the
+     forms hold both. Its line reads the tense.
+   - The bench keeps the tense each time check took (`time_read`), by a wrapper in `validation/`. Nothing in
+     `cubbyllm` changes for it.
 
 ## Acceptance (pre-registered; the floors are set from the counts, before the freeze)
 The set is pinned by hash and read once, from a clean worktree at the frozen commit, with 0155's stage.
