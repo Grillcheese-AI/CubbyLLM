@@ -1,5 +1,5 @@
 # 0160 — An event named as a noun asks no tense, under any of its names; and the wordings 0159 left refused
-status: open; taker: Code C; the counts are in and ruled (2026-12-25, 12:46); the build is next, then the freeze
+status: in progress (Code C, 2026-12-25); taker: Code C; the counts are in and ruled (12:46); the build, then the freeze
 written: 2026-12-25 by Cowork · follows: 0159 (passed), 0155 · hypothesis: H-F2 (its M3, temporal worlds)
 
 ## Why
