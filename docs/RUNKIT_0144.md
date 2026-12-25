@@ -75,15 +75,21 @@ tmux new -s kit 'python validation/pod/kit_0144.py --work <nvme>/kit --remote s3
 ```
 - **The first run stops after `rate`** (step 4a, about an hour). Cowork reads `runs/rate.json` on S3: the tokens a
   second and the largest micro-batch at the approved shape (S 2,048 and S 1,024), at the fallback, and with flex
-  on; and the resume check. The pair goes on its word: the same line without `--until`.
+  on; and the resume check. The pair goes on its word: the same line without `--until`, within the box's
+  30-minute wait (below), or on a new box after it.
 - **A restarted box** (a failure, or the next day) runs the same line. It fetches the plan, the state and the newest
   checkpoint slot from S3. It also checks its own build again and gets only the hours the ceiling has left.
 
 ## What the kit does
 
+**The kit's first act**, before the remote or any check, is the box's own stop. It runs `sudo -n true`, then
+`sudo shutdown -h +<the ceiling's whole hours>`, then the exact minutes left once the state is read. A box where
+`sudo` asks for a password starts no work and says so in the state on S3; stop it by hand.
+
 | Phase | |
 |---|---|
-| `build` | Checks the driver (R570+), CUDA (12.8+), compute capability 12.0, `sm_120`, at least 90 GiB, and a bf16 matmul on the card. Any failure ends the session. Then it schedules `sudo shutdown -h +<minutes left in the ceiling>` |
+| `self` | The self-check, a few seconds, on every box. It checks that `sudo` asks no password, sees the stop scheduled (`/run/systemd/shutdown/scheduled`), cancels it and schedules it again. It also puts a small object under the prefix (`checks/`) and reads it back, and writes the state and reads it back. Any failure ends the session |
+| `build` | Checks the driver (R570+), CUDA (12.8+), compute capability 12.0, `sm_120`, at least 90 GiB, and a bf16 matmul on the card. Any failure ends the session |
 | `fetch` | Fetches the manifest's inputs (sha256-checked) and the newest slot of an arm under way |
 | `kernels` | Runs the Triton kernel tests on this card; a failing kernel is turned off for the run |
 | `rate` | Benches each rate shape for tokens a second and the largest micro-batch under 92% of the card. Then, at the approved shape, it hard-kills a 60-step run at its first slot and runs it again: it must resume, every loss finite, the last losses under the first |
@@ -95,13 +101,18 @@ tmux new -s kit 'python validation/pod/kit_0144.py --work <nvme>/kit --remote s3
   state, carried across boxes, less a 30-minute reserve for the last upload.
 - Each arm's trainer gets what is left, less the later arms' share, as its wall limit. At the limit it saves, uploads
   and stops.
-- The OS shutdown scheduled at `build` is the stop if the kit itself hangs.
+- The OS shutdown scheduled by the kit's first act is the stop if the kit itself hangs or is killed.
 - **A kit that ends on a failure stops the box 5 minutes later.** That covers an exception, a failed check, a phase
   that did not finish, and uploads failing for 20 minutes or the upload thread dying. Before the stop it writes why
   in the state on S3 (`ended`, and the last 20 in `ends`) and sends the logs up. If you are at the box,
   `sudo shutdown -c` keeps it. Ctrl-C only records. A kit that can't start (no plan, no remote) stops the box too.
   The next box prints the last end before its first phase.
-- **`--until` is not an end:** after `rate` the box waits, paid, for the next line or the ceiling's stop.
+- **`--until` is a wait, capped at 30 minutes** (`until_wait_min` in the plan). After `rate` the box stops 30
+  minutes later unless the next line starts on it first; that line schedules the ceiling's stop again. A box after the
+  cap records "no next line" as an end, and resumes from S3.
+- **What failed uploads can lose is bounded.** The watcher ends the trainer after 20 minutes of failed uploads. A slot
+  lands every 30 minutes (`CB_CKPT_MIN` 30 in the plan's `base`). So at most 20 + 30 = 50 minutes of training
+  are lost, plus the 5 minutes before the stop. Terminate stays: what never reached S3 is gone with the box.
 
 ## What comes home
 

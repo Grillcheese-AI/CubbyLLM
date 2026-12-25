@@ -50,13 +50,14 @@ def test_a_failed_build_leaves_why_on_the_remote_stops_the_box_and_the_next_box_
     st = state_of(tmp_path)
     e = st["ended"]
     assert e["phase"] == "build" and "the build check failed" in e["why"] and e["stop"] == "sudo shutdown -h +5"
-    assert st["ends"] == [e] and "os_stop" not in st                  # the ceiling's stop was never scheduled
+    assert st["ends"] == [e] and st["os_stop"]["minutes"] > 0 and st["done"] == ["self"]   # the ceiling's stop first
     assert "the build check failed" in (tmp_path / "remote" / "logs" / "run_pod.log").read_text(encoding="utf-8")
     p = kit(tmp_path, "--ceiling", "1", "--card", json.dumps(GOOD), "--until", "build")
     assert p.returncode == 0, (p.stdout + p.stderr)[-2000:]
-    assert "the last box ended in phase build at " + e["at"] in p.stdout
+    assert "the last box ended in phase build at " + e["at"] in p.stdout and "the box waits" in p.stdout
     st = state_of(tmp_path)
-    assert "ended" not in st and st["ends"] == [e] and st["done"] == ["build"]
+    assert "ended" not in st and st["ends"] == [e] and st["done"] == ["self", "build"]
+    assert st["waiting"]["after"] == "build" and 0 < st["waiting"]["minutes"] <= 30   # --until: a wait, capped
 
 
 def test_a_kit_that_cannot_start_stops_the_box(tmp_path):
@@ -155,3 +156,95 @@ def test_a_watcher_that_uploads_resets_its_failures_and_leaves_no_verdict(tmp_pa
     assert w.verdict is None and ctx.state["last_step_uploaded"]["a"]["step"] == 4
     PT.checked(w, "a")                                                  # no verdict: nothing raised
     assert os.path.exists(tmp_path / "remote" / "runs" / "a" / "x_slot0.pt")
+
+
+# -- the box's own stops (kit_0144_stop; Cowork, 2026-12-25 12:39) --
+
+import kit_0144_stop as S  # noqa: E402
+
+
+class _Run:
+    """``subprocess.run`` on a box: sudo answers ``sudo_rc``; shutdown keeps systemd's record of a pending stop."""
+
+    def __init__(self, scheduled, sudo_rc=0, cancels=True):
+        self.scheduled, self.sudo_rc, self.cancels, self.calls = scheduled, sudo_rc, cancels, []
+
+    def __call__(self, cmd, **kw):
+        self.calls.append(" ".join(cmd))
+        if cmd[:3] == ["sudo", "shutdown", "-c"] and self.cancels and os.path.exists(self.scheduled):
+            os.remove(self.scheduled)
+        elif cmd[:3] == ["sudo", "shutdown", "-h"]:
+            open(self.scheduled, "w").write(cmd[3])
+        return types.SimpleNamespace(returncode=self.sudo_rc if cmd[:2] == ["sudo", "-n"] else 0)
+
+
+def test_the_first_stop_is_the_ceilings_whole_hours_and_a_box_without_sudo_refuses(monkeypatch):
+    monkeypatch.delenv("CB_KIT_NO_SHUTDOWN", raising=False)
+    got = []
+    monkeypatch.setattr(S.K, "schedule_os_stop", lambda minutes, dry: got.append((minutes, dry)))
+    plan = {"session_ceiling_usd": 10.0, "usd_per_hour": 2.0}
+    assert S.first_stop(plan, smoke=False, run=_Run("x", sudo_rc=0)) is None and got == [(300, False)]
+    why = S.first_stop(plan, smoke=False, run=_Run("x", sudo_rc=1))
+    assert "can't schedule its own stop" in why and "no work starts" in why and got == [(300, False)]
+    assert S.first_stop(plan, smoke=True) is None and got == [(300, False)]          # the smoke only says it
+
+
+def test_a_box_without_sudo_starts_no_work_and_says_so_on_the_remote(tmp_path, monkeypatch):
+    monkeypatch.delenv("CB_KIT_NO_SHUTDOWN", raising=False)
+    plan = json.loads((POD / "kit_0144_plan.json").read_text(encoding="utf-8"))
+    plan["session_ceiling_usd"] = 10.0
+    (tmp_path / "plan.json").write_text(json.dumps(plan), encoding="utf-8")
+    monkeypatch.setattr(S, "sudo_ok", lambda run=None: False)
+    got = []
+    monkeypatch.setattr(S.K, "schedule_os_stop", lambda minutes, dry: got.append(minutes))
+    argv = ["--plan", str(tmp_path / "plan.json"), "--work", str(tmp_path / "work"), "--remote", f"folder:{tmp_path / 'remote'}"]
+    with pytest.raises(S.Refused, match="can't schedule its own stop"):
+        KIT_M.main(argv)
+    st = state_of(tmp_path)
+    assert st["ended"]["phase"] == "stop" and st["ended"]["stop"] is None and len(st["ends"]) == 1
+    assert got == [] and st["done"] == [] and not (tmp_path / "work" / "inputs" / "pod_inputs.json").exists()
+
+
+def test_the_stop_is_seen_scheduled_cancelled_and_scheduled_again(tmp_path):
+    f = str(tmp_path / "scheduled")
+    open(f, "w").write("+60")
+    run = _Run(f)
+    assert S.stop_check(55, run, f) == [] and open(f).read() == "+55"
+    assert run.calls == ["sudo shutdown -c", "sudo shutdown -h +55"]
+    os.remove(f)
+    assert any("isn't scheduled" in b for b in S.stop_check(55, _Run(f), f))       # a box whose stop never took
+    open(f, "w").write("+60")
+    assert any("didn't cancel" in b for b in S.stop_check(55, _Run(f, cancels=False), f))
+
+
+class _Odd(FolderRemote):
+    def get(self, rel, local):
+        open(local, "w", encoding="utf-8").write("something else")
+        return local
+
+
+def test_the_self_check_fails_in_words_when_the_prefix_gives_back_another_object(tmp_path):
+    ctx = _ctx(tmp_path, remote=_Odd(str(tmp_path / "remote")))
+    with pytest.raises(SystemExit, match="the object read back from checks/self_.* differs"):
+        S.self_check(ctx)
+    ctx = _ctx(tmp_path, remote=FolderRemote(str(tmp_path / "remote2")))
+    S.self_check(ctx)                                                   # the smoke: the remote and the state pass
+    assert ctx.state["self_check"]["nonce"]
+
+
+def test_until_is_a_capped_wait_and_a_box_past_the_cap_records_no_next_line(tmp_path, monkeypatch):
+    got = []
+    monkeypatch.setattr(S.K, "schedule_os_stop", lambda minutes, dry: got.append(minutes) or ["sudo", "shutdown", "-h", f"+{minutes}"])
+    ctx = _ctx(tmp_path, remote=FolderRemote(str(tmp_path / "remote")))
+    ctx.plan, ctx.clock.os_stop_minutes = {"until_wait_min": 30}, lambda: 500
+    S.wait_after(ctx, "rate")
+    w = state_of(tmp_path)["waiting"]
+    assert got == [30] and w["after"] == "rate" and w["minutes"] == 30 and w["stop"] == "sudo shutdown -h +30"
+    st = dict(ctx.state)
+    assert "came within" in S.waited(st, now=w["deadline"] - 1) and "waiting" not in st and not st.get("ends")
+    st = dict(ctx.state)
+    assert "no next line within 30 minutes" in S.waited(st, now=w["deadline"] + 1)
+    assert st["ends"][-1]["phase"] == "rate" and "no next line" in st["ends"][-1]["why"]
+    ctx.clock.os_stop_minutes = lambda: 12                              # the ceiling's stop comes sooner: it wins
+    S.wait_after(ctx, "rate")
+    assert got[-1] == 12
