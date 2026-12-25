@@ -139,6 +139,38 @@ def cleanup(bins: np.ndarray, pool_codes, dev, chunk: int = 2_000_000) -> tuple[
     return (where if ties == 1 else -1), best
 
 
+class PoolIndex:
+    """The pool's codes by block and bin, for the same answer as ``cleanup`` at about 1/128 of its work.
+
+    A query's agreement is 80 gathers of the items that share its bin in a block (about P/128 each) and one scatter of
+    ones. ``cleanup`` compares the query with every code, 7.2 s a mention on one CPU thread at 27M items. Built once a
+    read: 80 x P int32 on the device (8.6 GB at 27M)."""
+
+    def __init__(self, pool_codes, dev):
+        import torch
+        codes = torch.as_tensor(np.asarray(pool_codes)).to(dev)
+        self.n, k = codes.shape
+        self.perm = torch.empty((k, self.n), dtype=torch.int32, device=dev)
+        self.off, cap = [], 0
+        for b in range(k):
+            col = codes[:, b].to(torch.int16)
+            self.perm[b] = torch.argsort(col, stable=True).to(torch.int32)
+            cnt = torch.bincount(col.long(), minlength=256)
+            self.off.append([0] + torch.cumsum(cnt, 0).tolist())
+            cap += int(cnt.max())
+        self.count = torch.zeros(self.n, dtype=torch.int32, device=dev)
+        self.ones = torch.ones(cap, dtype=torch.int32, device=dev)
+
+    def best(self, bins) -> tuple[int, int]:
+        """(the pool index agreeing on most blocks, how many), or (-1, how many) on a tie, as ``cleanup``."""
+        import torch
+        idx = torch.cat([self.perm[b, self.off[b][v]:self.off[b][v + 1]] for b, v in enumerate(int(x) for x in bins)])
+        self.count.zero_()
+        self.count.index_add_(0, idx.long(), self.ones[:len(idx)])
+        m, where = (int(x) for x in torch.max(self.count, 0))
+        return (where if int((self.count == m).sum()) == 1 else -1), m
+
+
 def main(argv=None) -> int:
     import torch
     from read_0146_lines import lines
@@ -161,19 +193,24 @@ def main(argv=None) -> int:
     t0 = len(shard) - a.tail
     sel = mentions(np.asarray(tg["split"]), a.split, a.max)
     model, meta = load(a.ckpt, dev)
+    t1 = time.time()
     got = read(model, meta, tg, shard, t0, sel, a.seq, a.batch, dev)
-    pool_dev = torch.from_numpy(np.asarray(pool)).to(dev) if got["bins"] else None
-    picks = {m: cleanup(b, pool_dev, dev) for m, b in got["bins"].items()}
+    t2 = time.time()
+    index = PoolIndex(pool, dev) if got["bins"] else None
+    t3 = time.time()
+    picks = {m: index.best(b) for m, b in got["bins"].items()}
+    parts = {"load": round(t1 - t), "forward": round(t2 - t1), "index": round(t3 - t2), "cleanup": round(time.time() - t3)}
     rec = lines(sel, tg, seen, pool, got, picks, meta)
     rec |= {"order": "0146", "ckpt": pathlib.Path(a.ckpt).name, "split": a.split, "mentions": int(len(sel)),
             "mentions_sha": hashlib.sha256(sel.astype(np.int64).tobytes()).hexdigest()[:16],
-            "pool": int(len(pool)), "seq": a.seq, "seconds": round(time.time() - t), "date": time.strftime("%Y-%m-%d")}
+            "pool": int(len(pool)), "seq": a.seq, "seconds": round(time.time() - t), "seconds_by_part": parts,
+            "date": time.strftime("%Y-%m-%d")}
     pathlib.Path(a.out).write_text(json.dumps(rec, indent=1) + "\n", encoding="utf-8")
     print(json.dumps({k: v for k, v in rec.items() if k != "by_group"}), flush=True)
     return 0
 
 
-__all__ = ["FILES", "cleanup", "load", "mentions", "read", "targets", "windows_for"]
+__all__ = ["FILES", "PoolIndex", "cleanup", "load", "mentions", "read", "targets", "windows_for"]
 
 if __name__ == "__main__":
     raise SystemExit(main())
