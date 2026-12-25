@@ -56,9 +56,28 @@ def tense_fr(question: str) -> str | None:
     return None
 
 
-def _signed(ts: str) -> str:
-    """A Wikidata time ("+1797-05-12T00:00:00Z") as the source keeps it: a BCE time keeps its minus."""
-    return ("-" if ts.startswith("-") else "") + ts[1:11]
+def _signed(ts: str, precision=None) -> str:
+    """A Wikidata time ("+1797-05-12T00:00:00Z") as the source keeps it: a BCE time keeps its minus. Given its
+    precision, written at it (order 0155's ruling 4): a year as "1797-00-00", a month as "1797-05-00", whatever digits
+    the source wrote below it (it writes some year-only times as 1 January)."""
+    return ("-" if ts.startswith("-") else "") + at_precision(ts[1:11], precision)
+
+
+def at_precision(day: str, precision) -> str:
+    """A "YYYY-MM-DD" end written at its precision: 9 (a year) or coarser "YYYY-00-00", 10 (a month) "YYYY-MM-00"."""
+    if precision is None or not day[:4].isdigit():
+        return day
+    p = int(precision)
+    return day[:4] + "-00-00" if p <= 9 else day[:7] + "-00" if p == 10 else day
+
+
+def _end_precision(st: dict):
+    """The precision of the statement's own end time (its end qualifier's), None when it gives none."""
+    for q in (st.get("qualifiers") or {}).get(END_QUALIFIER, []):
+        v = (q.get("datavalue") or {}).get("value") or {}
+        if v.get("time"):
+            return v.get("precision")
+    return None
 
 
 def item_end(claims: dict) -> str | None:
@@ -71,9 +90,10 @@ def item_end(claims: dict) -> str | None:
             snak = st.get("mainsnak") or {}
             if snak.get("snaktype") == "somevalue":
                 return "?"
-            t = str(((snak.get("datavalue") or {}).get("value") or {}).get("time") or "")
+            v = (snak.get("datavalue") or {}).get("value") or {}
+            t = str(v.get("time") or "")
             if t[:1] in "+-" and len(t) >= 5:
-                return _signed(t)
+                return _signed(t, v.get("precision"))
     return None
 
 
@@ -81,6 +101,9 @@ def read(st: dict, when: dict, end_of_item: str | None) -> dict:
     """The statement's dates (`when`, its time qualifiers) with its rank, and the item's end when it has none of its
     own. An end qualifier stated as unknown is "?"."""
     out = dict(when, rank=st.get("rank") or "normal")
+    if out.get("end") and out["end"] != "?":             # the end at its own precision (ruling 4)
+        sign, day = ("-", out["end"][1:]) if out["end"].startswith("-") else ("", out["end"])
+        out["end"] = sign + at_precision(day, _end_precision(st))
     if "end" not in out and any(q.get("snaktype") == "somevalue" for q in (st.get("qualifiers") or {}).get(END_QUALIFIER, [])):
         out["end"] = "?"
     if "end" not in out and end_of_item:
@@ -109,17 +132,18 @@ def today() -> str:
 
 
 def ended(when: dict | None) -> bool:
-    """A fact whose statement, or whose subject, has ended before today. Also the hop's tie-break's (`pipeline.
-    _latest_dated`): a value whose source gave only an end has ended, it is not undated (order 0147 (b), c018: Koror
-    as Palau's capital carries an end and no start; folded in from `end_dates`, order 0155)."""
+    """A fact whose statement, or whose subject, has ended: its end is not after today, read at its own precision
+    (order 0155's ruling 4): a year has ended in its own year, a month in its own month, a day on that day. So the
+    end's first day is today or earlier ("2026-00-00": 1 January). An end stated as unknown ("?") has ended. Also the
+    hop's tie-break's (`pipeline._latest_dated`): a value whose source gave only an end has ended, it is not undated
+    (order 0147 (b), c018: Koror as Palau's capital carries an end and no start; folded in from `end_dates`, 0155)."""
     end = str((when or {}).get("end") or "")
     if not end:
         return False
     if end == "?" or end.startswith("-"):
         return True
-    today = globals()["today"]()
-    y, md = end[:4], end[5:10].replace("-00", "")
-    return y < today[:4] or (y == today[:4] and bool(md) and len(md) == 5 and md < today[5:10])
+    y, m, d = end[:4], end[5:7] or "00", end[8:10] or "00"
+    return f"{y}-{m if m != '00' else '01'}-{d if d != '00' else '01'}" <= globals()["today"]()
 
 
 def asked_now(question: str, tense: str | None, year) -> bool:

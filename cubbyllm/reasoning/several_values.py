@@ -11,11 +11,12 @@ statements read from the live source with their ranks and dates. Asked now:
    the source (`constraint`), tells a property that holds several values from one that holds one:
    - **neither the single-value constraint (Q19474404) nor the single-best-value one (Q52060874):** the property
      holds several. Every standing value at the best rank is said, in the source's order. Nothing is asked back.
-   - **the single-value constraint:** the property holds one. Two standing values are said together only when the
-     item is one of the constraint's exceptions (P2303), or when each standing statement carries one of its
-     separators (P4155) that is not a time: a time qualifier doesn't tell apart two statements standing now.
-     Otherwise they are a conflict, refused as today.
-   - **the single-best-value constraint:** as today (`SINGLE_BEST_AS_TODAY`).
+   - **the single-value or the single-best-value constraint:** the property holds one. Two standing values are said
+     together only when the item is one of the constraint's exceptions (P2303), or when each standing statement
+     carries one of its separators (P4155) that is not a time: a time qualifier doesn't tell apart two statements
+     standing now. Otherwise they are a conflict, refused as today. The two constraints are read alike after the
+     rank (Cowork's ruling, 2026-12-25): the live source's capital carries single best value and the store's single
+     value, so reading them apart would change a reply with the connection.
    - **the constraint can't be read:** a conflict, refused as today.
 3. **Each value said is certified** as its own branch of the hop (`pipeline._explore`), within the walk's own
    budget of branches. Every branch certified: said together (`say`). A branch not certified, or more values than
@@ -38,7 +39,6 @@ __wiring__ = Wiring.WIRED
 SINGLE, SINGLE_BEST = "Q19474404", "Q52060874"
 CONSTRAINT, EXCEPTION, SEPARATOR = "P2302", "P2303", "P4155"
 TIME_QUALIFIERS = ("P580", "P582", "P585")             # start, end, point in time: they part statements in time only
-SINGLE_BEST_AS_TODAY = True                             # 2d's text: the single-best-value constraint is as today
 # The id read's verdict for the walk it runs: "several" (said together) or "one"; None outside it
 HOLDS: contextvars.ContextVar[str | None] = contextvars.ContextVar("several_values_holds", default=None)
 
@@ -83,8 +83,6 @@ def verdict(c: dict | None, qid: str, statements: list, end_of_item=None) -> str
         return "one"
     if c["kind"] is None:
         return "several"
-    if c["kind"] == "single best value" and SINGLE_BEST_AS_TODAY:
-        return "one"
     if qid in c["exceptions"]:
         return "several"
     seps = set(c["separators"]) - set(TIME_QUALIFIERS)

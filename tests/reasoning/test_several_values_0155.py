@@ -1,8 +1,8 @@
 """Order 0155's item 2d through the ask loop: under CB_PLACE_SUBJECT=1, CB_PLACE_RELATION=1 and CB_STATEMENT_TIME=1,
 a placed question read by id whose property holds several standing values at the best rank says them all, in the
 source's order; a property whose constraint holds one value (or can't be read) keeps today's refusal, unless the item
-is one of the constraint's exceptions or each statement carries a separator that is not a time; the rank is read
-first. Any flag off: today's refusal."""
+is one of the constraint's exceptions or each statement carries a separator that is not a time (single value and single
+best value alike); the rank is read first. Any flag off: today's refusal."""
 from __future__ import annotations
 
 import pathlib
@@ -93,8 +93,11 @@ def test_off_the_refusal_is_todays(monkeypatch):
     assert S.HOLDS.get() is None
 
 
-def test_single_best_value_is_as_today():
+def test_single_best_value_is_read_as_single_value_after_the_rank():
     c = {"kind": "single best value", "exceptions": ["Q2"], "separators": ["P459"]}
-    assert S.verdict(c, "Q2", [st("Q10"), st("Q11")]) == "one"
+    assert S.verdict(c, "Q2", [st("Q10"), st("Q11")]) == "several"                # an exception
+    assert S.verdict(c, "Q3", [st("Q10"), st("Q11")]) == "one"                     # a conflict
+    by = {"P459": [{"datavalue": {"value": {"id": "Q1"}}}]}
+    assert S.verdict(c, "Q3", [st("Q10", quals=by), st("Q11", quals=by)]) == "several"
     assert S.verdict(None, "Q2", [st("Q10"), st("Q11")]) == "one"
     assert S.verdict({"kind": None, "exceptions": [], "separators": []}, "Q2", []) == "several"

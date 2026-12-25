@@ -7,6 +7,9 @@ with its own exceptions and separators. So each state's verdict is read twice: a
 today: `SINGLE_BEST_AS_TODAY`) and with single best value read as single value after the rank (its exceptions and
 its separators applying).
 
+Run at `a460521a`, before Cowork's ruling (2026-12-25 05:12) to read the two alike: the flag it toggles has left
+`several_values` since, so at a later commit both columns read single best value as single value.
+
     python validation/counts_0155h.py --out validation/logs/counts_0155h_<date>.json
 
 Wired: STANDALONE (validation).

@@ -212,9 +212,10 @@ def build_a(st: Store, cand: dict) -> list:
 
 def b_kind(st: Store, qid: str, pid: int) -> dict:
     """A state's statements on a relation, as B reads them: truthy, ended (an end time), current (best, not ended);
-    dissolved (a truthy dissolution date, P576)."""
+    dissolved (a truthy dissolution date, P576). An end stated as none ("novalue") is no end (order 0155, Cowork's
+    ruling 1, 2026-12-25: Washington, D.C. as the US capital carries one; it was read as ended)."""
     ss = st.truthy(qid, pid)
-    ended = [s for s in ss if any(q[0] == END for q in s.get("hot_qualifiers", []))]
+    ended = [s for s in ss if any(q[0] == END and q[1] != "novalue" for q in s.get("hot_qualifiers", []))]
     best = [s for s in ss if s.get("best")]
     return {"ss": ss, "best": best, "now": [s for s in best if s not in ended], "all_ended": bool(ss) and len(ended) == len(ss),
             "ended_any": bool(ended), "dissolved": bool(st.truthy(qid, 576))}
