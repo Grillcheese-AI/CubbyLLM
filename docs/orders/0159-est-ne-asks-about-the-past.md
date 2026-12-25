@@ -1,5 +1,5 @@
 # 0159 — A French birth question in its everyday wording: "est né" asks about the past
-status: open; taker: Code C; the counts come first, and nothing is built before them
+status: in progress (Code C, 2026-12-25); taker: Code C; the counts (items 1 and 2) first, nothing built before them
 written: 2026-12-25 by Cowork · follows: 0155 (passed, one row's reading corrected after the freeze), 0158 · hypothesis: H-F2 (its M3, temporal worlds)
 
 ## Why
