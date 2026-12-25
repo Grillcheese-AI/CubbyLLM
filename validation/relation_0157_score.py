@@ -36,19 +36,20 @@ def key(fact) -> str:
 
 
 def history(read: str) -> dict:
-    """question -> its history entries, in order (the file beside the read)."""
+    """question -> its history entries, in order (the file beside the read). Keyed with its spacing collapsed, as the
+    host writes the question (order 0158: a label with a double space, "Andrea Ghilini  (Ghini Malpighi)")."""
     h = pathlib.Path(read).with_suffix(".history.jsonl")
     if not h.exists():
         raise SystemExit(f"no history file beside the read ({h.name}): the added line is counted from it")
     out = collections.defaultdict(list)
     for line in open(h, encoding="utf-8"):
         d = json.loads(line)
-        out[d.get("question")].append(d)
+        out[key(d.get("question"))].append(d)
     return out
 
 
 def entry(hist: dict, text: str, rec: dict) -> dict | None:
-    hs = hist.get(text) or []
+    hs = hist.get(key(text)) or []
     return next((h for h in reversed(hs) if h.get("answer") == rec.get("answer")), hs[-1] if hs else None)
 
 

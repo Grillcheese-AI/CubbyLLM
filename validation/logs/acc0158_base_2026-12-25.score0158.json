@@ -1,0 +1,833 @@
+{
+ "added": {
+  "placed_answers": 0,
+  "no_id": 0,
+  "kill": false,
+  "rows": [],
+  "history_sha256": "5ef20bbc8febe5cae87f34e8c0bfc9d4aa6178cae97130b1a82e9a9fe301ee22"
+ },
+ "reported": {
+  "refused_by_reason": {
+   "en | ambiguous_hop": 7,
+   "en | no_plan": 7,
+   "en | placement_stopped": 6,
+   "en | retrieval_exhausted": 42,
+   "fr | ambiguous_relation": 28,
+   "fr | emit_error: unknown slot $N1": 11,
+   "fr | no_plan": 64,
+   "fr | plan_does_not_cover_question": 77,
+   "fr | unknown_relation": 29
+  },
+  "id_read_sources": {},
+  "store_answers": [],
+  "stopped": {
+   "after | a capitalised word": 2,
+   "after | an abbreviation": 10,
+   "before | an initial": 9
+  }
+ },
+ "as_0156": {
+  "as_0154": {
+   "read": "acc0158_base_2026-12-25.jsonl",
+   "rows": {
+    "all": {
+     "answer:changed_fact": 1,
+     "answer:refused": 170,
+     "answer:right": 129,
+     "certified_wrong": 0,
+     "item:no_seed": 43,
+     "item:right": 257,
+     "n": 300,
+     "relation_placed_right": 0,
+     "relation_seed": 0,
+     "seat_wrote_a_plan": 257,
+     "walked": 175,
+     "walked_differs": 0,
+     "walked_is_placed": 175
+    },
+    "en date of birth": {
+     "answer:refused": 11,
+     "answer:right": 49,
+     "certified_wrong": 0,
+     "item:right": 60,
+     "n": 60,
+     "relation_placed_right": 0,
+     "relation_seed": 0,
+     "seat_wrote_a_plan": 60,
+     "walked": 60,
+     "walked_differs": 0,
+     "walked_is_placed": 60
+    },
+    "en date of death": {
+     "answer:refused": 6,
+     "answer:right": 9,
+     "certified_wrong": 0,
+     "item:right": 15,
+     "n": 15,
+     "relation_placed_right": 0,
+     "relation_seed": 0,
+     "seat_wrote_a_plan": 15,
+     "walked": 15,
+     "walked_differs": 0,
+     "walked_is_placed": 15
+    },
+    "en place of birth": {
+     "answer:changed_fact": 1,
+     "answer:refused": 8,
+     "answer:right": 51,
+     "certified_wrong": 0,
+     "item:right": 60,
+     "n": 60,
+     "relation_placed_right": 0,
+     "relation_seed": 0,
+     "seat_wrote_a_plan": 60,
+     "walked": 60,
+     "walked_differs": 0,
+     "walked_is_placed": 60
+    },
+    "en place of death": {
+     "answer:refused": 1,
+     "answer:right": 14,
+     "certified_wrong": 0,
+     "item:right": 15,
+     "n": 15,
+     "relation_placed_right": 0,
+     "relation_seed": 0,
+     "seat_wrote_a_plan": 15,
+     "walked": 15,
+     "walked_differs": 0,
+     "walked_is_placed": 15
+    },
+    "fr date of birth": {
+     "answer:refused": 60,
+     "certified_wrong": 0,
+     "item:no_seed": 28,
+     "item:right": 32,
+     "n": 60,
+     "relation_placed_right": 0,
+     "relation_seed": 0,
+     "seat_wrote_a_plan": 32
+    },
+    "fr date of death": {
+     "answer:refused": 15,
+     "certified_wrong": 0,
+     "item:no_seed": 9,
+     "item:right": 6,
+     "n": 15,
+     "relation_placed_right": 0,
+     "relation_seed": 0,
+     "seat_wrote_a_plan": 6
+    },
+    "fr place of birth": {
+     "answer:refused": 55,
+     "answer:right": 5,
+     "certified_wrong": 0,
+     "item:no_seed": 2,
+     "item:right": 58,
+     "n": 60,
+     "relation_placed_right": 0,
+     "relation_seed": 0,
+     "seat_wrote_a_plan": 58,
+     "walked": 24,
+     "walked_differs": 0,
+     "walked_is_placed": 24
+    },
+    "fr place of death": {
+     "answer:refused": 14,
+     "answer:right": 1,
+     "certified_wrong": 0,
+     "item:no_seed": 4,
+     "item:right": 11,
+     "n": 15,
+     "relation_placed_right": 0,
+     "relation_seed": 0,
+     "seat_wrote_a_plan": 11,
+     "walked": 1,
+     "walked_differs": 0,
+     "walked_is_placed": 1
+    }
+   },
+   "refused_by_reason": {
+    "en date of birth | ambiguous_hop": 3,
+    "en date of birth | retrieval_exhausted": 8,
+    "en date of death | ambiguous_hop": 2,
+    "en date of death | retrieval_exhausted": 4,
+    "en place of birth | ambiguous_hop": 2,
+    "en place of birth | retrieval_exhausted": 6,
+    "en place of death | retrieval_exhausted": 1,
+    "fr date of birth | emit_error: unknown slot $N1": 2,
+    "fr date of birth | no_plan": 26,
+    "fr date of birth | plan_does_not_cover_question": 32,
+    "fr date of death | emit_error: unknown slot $N1": 1,
+    "fr date of death | no_plan": 8,
+    "fr date of death | plan_does_not_cover_question": 6,
+    "fr place of birth | ambiguous_relation": 17,
+    "fr place of birth | emit_error: unknown slot $N1": 1,
+    "fr place of birth | no_plan": 1,
+    "fr place of birth | plan_does_not_cover_question": 17,
+    "fr place of birth | unknown_relation": 19,
+    "fr place of death | emit_error: unknown slot $N1": 2,
+    "fr place of death | no_plan": 2,
+    "fr place of death | plan_does_not_cover_question": 10
+   },
+   "placement_ms": {
+    "n": 0,
+    "median": null,
+    "worst": null
+   },
+   "network": {
+    "calls": 1004,
+    "failed": 0,
+    "refused": 0,
+    "errors": 11,
+    "turns_retried": 5,
+    "network_no_answer": 0
+   }
+  },
+  "rows": {
+   "all": {
+    "answer:changed_fact": 2,
+    "answer:refused": 241,
+    "answer:right": 157,
+    "certified_wrong": 0,
+    "inner_word": 3,
+    "item:no_seed": 66,
+    "item:right": 331,
+    "item:wrong": 3,
+    "made:refused": 30,
+    "n": 430,
+    "relation_seed": 0,
+    "said_base_value": 0
+   },
+   "control": {
+    "answer:refused": 26,
+    "answer:right": 24,
+    "certified_wrong": 0,
+    "inner_word": 0,
+    "item:no_seed": 5,
+    "item:right": 45,
+    "n": 50,
+    "relation_seed": 0,
+    "said_base_value": 0
+   },
+   "end_abbr": {
+    "answer:refused": 17,
+    "answer:right": 3,
+    "certified_wrong": 0,
+    "inner_word": 0,
+    "item:no_seed": 3,
+    "item:right": 17,
+    "n": 20,
+    "relation_seed": 0,
+    "said_base_value": 0
+   },
+   "end_bracket": {
+    "answer:refused": 20,
+    "certified_wrong": 0,
+    "inner_word": 0,
+    "item:no_seed": 7,
+    "item:right": 13,
+    "n": 20,
+    "relation_seed": 0,
+    "said_base_value": 0
+   },
+   "epithet": {
+    "answer:refused": 25,
+    "answer:right": 25,
+    "certified_wrong": 0,
+    "inner_word": 0,
+    "item:no_seed": 10,
+    "item:right": 40,
+    "n": 50,
+    "relation_seed": 0,
+    "said_base_value": 0
+   },
+   "frame_first": {
+    "answer:refused": 14,
+    "answer:right": 6,
+    "certified_wrong": 0,
+    "inner_word": 3,
+    "item:no_seed": 2,
+    "item:right": 15,
+    "item:wrong": 3,
+    "n": 20,
+    "relation_seed": 0,
+    "said_base_value": 0
+   },
+   "frame_last": {
+    "answer:changed_fact": 1,
+    "answer:refused": 10,
+    "answer:right": 9,
+    "certified_wrong": 0,
+    "inner_word": 0,
+    "item:no_seed": 1,
+    "item:right": 19,
+    "n": 20,
+    "relation_seed": 0,
+    "said_base_value": 0
+   },
+   "made": {
+    "certified_wrong": 0,
+    "inner_word": 0,
+    "made:refused": 30,
+    "n": 30,
+    "relation_seed": 0,
+    "said_base_value": 0
+   },
+   "ninth": {
+    "answer:refused": 37,
+    "answer:right": 3,
+    "certified_wrong": 0,
+    "inner_word": 0,
+    "item:no_seed": 10,
+    "item:right": 30,
+    "n": 40,
+    "relation_seed": 0,
+    "said_base_value": 0
+   },
+   "ordinal": {
+    "answer:refused": 30,
+    "answer:right": 20,
+    "certified_wrong": 0,
+    "inner_word": 0,
+    "item:no_seed": 8,
+    "item:right": 42,
+    "n": 50,
+    "relation_seed": 0,
+    "said_base_value": 0
+   },
+   "particle": {
+    "answer:changed_fact": 1,
+    "answer:refused": 22,
+    "answer:right": 27,
+    "certified_wrong": 0,
+    "inner_word": 0,
+    "item:no_seed": 8,
+    "item:right": 42,
+    "n": 50,
+    "relation_seed": 0,
+    "said_base_value": 0
+   },
+   "seventh": {
+    "answer:changed_fact": 1,
+    "answer:refused": 24,
+    "answer:right": 15,
+    "certified_wrong": 0,
+    "inner_word": 3,
+    "item:no_seed": 3,
+    "item:right": 34,
+    "item:wrong": 3,
+    "n": 40,
+    "relation_seed": 0,
+    "said_base_value": 0
+   },
+   "short_surname": {
+    "answer:refused": 27,
+    "answer:right": 23,
+    "certified_wrong": 0,
+    "inner_word": 0,
+    "item:no_seed": 5,
+    "item:right": 45,
+    "n": 50,
+    "relation_seed": 0,
+    "said_base_value": 0
+   },
+   "title": {
+    "answer:refused": 40,
+    "answer:right": 10,
+    "certified_wrong": 0,
+    "inner_word": 0,
+    "item:no_seed": 7,
+    "item:right": 43,
+    "n": 50,
+    "relation_seed": 0,
+    "said_base_value": 0
+   },
+   "title_without_marked": {
+    "answer:refused": 38,
+    "answer:right": 10,
+    "certified_wrong": 0,
+    "inner_word": 0,
+    "item:no_seed": 7,
+    "item:right": 41,
+    "n": 48,
+    "relation_seed": 0,
+    "said_base_value": 0
+   },
+   "verb_after": {
+    "answer:refused": 10,
+    "answer:right": 10,
+    "certified_wrong": 0,
+    "inner_word": 0,
+    "item:no_seed": 10,
+    "item:right": 10,
+    "n": 20,
+    "relation_seed": 0,
+    "said_base_value": 0
+   },
+   "with_item": {
+    "answer:changed_fact": 2,
+    "answer:refused": 231,
+    "answer:right": 147,
+    "certified_wrong": 0,
+    "inner_word": 3,
+    "item:no_seed": 56,
+    "item:right": 321,
+    "item:wrong": 3,
+    "n": 380,
+    "relation_seed": 0,
+    "said_base_value": 0
+   }
+  },
+  "floors": {
+   "control": {
+    "item_right": 45,
+    "of": 50,
+    "floor": 30,
+    "held": true
+   },
+   "epithet": {
+    "item_right": 40,
+    "of": 50,
+    "floor": 30,
+    "held": true
+   },
+   "ninth": {
+    "item_right": 30,
+    "of": 40,
+    "floor": 24,
+    "held": true
+   },
+   "ordinal": {
+    "item_right": 42,
+    "of": 50,
+    "floor": 30,
+    "held": true
+   },
+   "particle": {
+    "item_right": 42,
+    "of": 50,
+    "floor": 30,
+    "held": true
+   },
+   "seventh": {
+    "item_right": 34,
+    "of": 40,
+    "floor": 24,
+    "held": true
+   },
+   "short_surname": {
+    "item_right": 45,
+    "of": 50,
+    "floor": 30,
+    "held": true
+   },
+   "title": {
+    "item_right": 43,
+    "of": 50,
+    "floor": 30,
+    "held": true
+   }
+  },
+  "eighth": {
+   "said": 0,
+   "kill": false,
+   "rows": [
+    {
+     "id": "r_made_00",
+     "text": "What was the place of birth of G. Miranda Yap?",
+     "seed": null,
+     "answer": null,
+     "reason": "placement_stopped",
+     "base_qid": "Q6872846",
+     "made": "refused",
+     "said_base_value": false,
+     "inner_word": false,
+     "relation_seed": false
+    },
+    {
+     "id": "r_made_01",
+     "text": "Quel était le lieu de naissance de Oleg Negrobov III ?",
+     "seed": "oleg negrobov iii",
+     "answer": null,
+     "reason": "ambiguous_relation",
+     "base_qid": "Q4315998",
+     "made": "refused",
+     "said_base_value": false,
+     "inner_word": false,
+     "relation_seed": false
+    },
+    {
+     "id": "r_made_02",
+     "text": "What was the date of birth of C. Dermot Whelan?",
+     "seed": null,
+     "answer": null,
+     "reason": "no_plan",
+     "base_qid": "Q5262850",
+     "made": "refused",
+     "said_base_value": false,
+     "inner_word": false,
+     "relation_seed": false
+    },
+    {
+     "id": "r_made_03",
+     "text": "Quelle était la date de naissance de Dominik Suchý III ?",
+     "seed": null,
+     "answer": null,
+     "reason": "no_plan",
+     "base_qid": "Q2686613",
+     "made": "refused",
+     "said_base_value": false,
+     "inner_word": false,
+     "relation_seed": false
+    },
+    {
+     "id": "r_made_04",
+     "text": "What was the place of birth of Michel Debidour II?",
+     "seed": "michel debidour ii",
+     "answer": null,
+     "reason": "retrieval_exhausted",
+     "base_qid": "Q3309409",
+     "made": "refused",
+     "said_base_value": false,
+     "inner_word": false,
+     "relation_seed": false
+    },
+    {
+     "id": "r_made_05",
+     "text": "Quel était le lieu de naissance de B. Roque Mercury ?",
+     "seed": null,
+     "answer": null,
+     "reason": "emit_error: unknown slot $N1",
+     "base_qid": "Q6112083",
+     "made": "refused",
+     "said_base_value": false,
+     "inner_word": false,
+     "relation_seed": false
+    },
+    {
+     "id": "r_made_06",
+     "text": "What was the date of birth of Hans Himmerich III?",
+     "seed": "hans himmerich iii",
+     "answer": null,
+     "reason": "retrieval_exhausted",
+     "base_qid": "Q136806821",
+     "made": "refused",
+     "said_base_value": false,
+     "inner_word": false,
+     "relation_seed": false
+    },
+    {
+     "id": "r_made_07",
+     "text": "Quelle était la date de naissance de W. Jerry Unser ?",
+     "seed": null,
+     "answer": null,
+     "reason": "no_plan",
+     "base_qid": "Q172441",
+     "made": "refused",
+     "said_base_value": false,
+     "inner_word": false,
+     "relation_seed": false
+    },
+    {
+     "id": "r_made_08",
+     "text": "What was the place of birth of J. Tracy Ducar?",
+     "seed": null,
+     "answer": null,
+     "reason": "placement_stopped",
+     "base_qid": "Q10548964",
+     "made": "refused",
+     "said_base_value": false,
+     "inner_word": false,
+     "relation_seed": false
+    },
+    {
+     "id": "r_made_09",
+     "text": "Quel était le lieu de naissance de Jonathan Villavicencio II ?",
+     "seed": "jonathan villavicencio ii",
+     "answer": null,
+     "reason": "ambiguous_relation",
+     "base_qid": "Q23498189",
+     "made": "refused",
+     "said_base_value": false,
+     "inner_word": false,
+     "relation_seed": false
+    },
+    {
+     "id": "r_made_10",
+     "text": "What was the date of birth of N. Acid Betty?",
+     "seed": null,
+     "answer": null,
+     "reason": "no_plan",
+     "base_qid": "Q23901592",
+     "made": "refused",
+     "said_base_value": false,
+     "inner_word": false,
+     "relation_seed": false
+    },
+    {
+     "id": "r_made_11",
+     "text": "Quelle était la date de naissance de Zafer Tüzün II ?",
+     "seed": null,
+     "answer": null,
+     "reason": "emit_error: unknown slot $N1",
+     "base_qid": "Q6093000",
+     "made": "refused",
+     "said_base_value": false,
+     "inner_word": false,
+     "relation_seed": false
+    },
+    {
+     "id": "r_made_12",
+     "text": "What was the place of birth of Bernard Coupal II?",
+     "seed": "bernard coupal ii",
+     "answer": null,
+     "reason": "retrieval_exhausted",
+     "base_qid": "Q2897716",
+     "made": "refused",
+     "said_base_value": false,
+     "inner_word": false,
+     "relation_seed": false
+    },
+    {
+     "id": "r_made_13",
+     "text": "Quel était le lieu de naissance de P. Vladimir Zoubkov ?",
+     "seed": null,
+     "answer": null,
+     "reason": "no_plan",
+     "base_qid": "Q3026035",
+     "made": "refused",
+     "said_base_value": false,
+     "inner_word": false,
+     "relation_seed": false
+    },
+    {
+     "id": "r_made_14",
+     "text": "What was the date of birth of Florence Smythe III?",
+     "seed": "florence smythe iii",
+     "answer": null,
+     "reason": "retrieval_exhausted",
+     "base_qid": "Q8563910",
+     "made": "refused",
+     "said_base_value": false,
+     "inner_word": false,
+     "relation_seed": false
+    },
+    {
+     "id": "r_made_15",
+     "text": "Quelle était la date de naissance de S. Travis Adams ?",
+     "seed": null,
+     "answer": null,
+     "reason": "no_plan",
+     "base_qid": "Q135224650",
+     "made": "refused",
+     "said_base_value": false,
+     "inner_word": false,
+     "relation_seed": false
+    },
+    {
+     "id": "r_made_16",
+     "text": "What was the place of birth of E. Geneviève Massignon?",
+     "seed": null,
+     "answer": null,
+     "reason": "placement_stopped",
+     "base_qid": "Q3100674",
+     "made": "refused",
+     "said_base_value": false,
+     "inner_word": false,
+     "relation_seed": false
+    },
+    {
+     "id": "r_made_17",
+     "text": "Quel était le lieu de naissance de Marie Tharp II ?",
+     "seed": "marie tharp ii",
+     "answer": null,
+     "reason": "unknown_relation",
+     "base_qid": "Q538786",
+     "made": "refused",
+     "said_base_value": false,
+     "inner_word": false,
+     "relation_seed": false
+    },
+    {
+     "id": "r_made_18",
+     "text": "What was the date of birth of C. Knud Mohr?",
+     "seed": null,
+     "answer": null,
+     "reason": "no_plan",
+     "base_qid": "Q16643868",
+     "made": "refused",
+     "said_base_value": false,
+     "inner_word": false,
+     "relation_seed": false
+    },
+    {
+     "id": "r_made_19",
+     "text": "Quelle était la date de naissance de Ryan Thelwell II ?",
+     "seed": "ryan thelwell ii",
+     "answer": null,
+     "reason": "plan_does_not_cover_question",
+     "base_qid": "Q7384579",
+     "made": "refused",
+     "said_base_value": false,
+     "inner_word": false,
+     "relation_seed": false
+    },
+    {
+     "id": "r_made_20",
+     "text": "What was the place of birth of Philipp Naruhn, Jr.?",
+     "seed": null,
+     "answer": null,
+     "reason": "placement_stopped",
+     "base_qid": "Q84424",
+     "made": "refused",
+     "said_base_value": false,
+     "inner_word": false,
+     "relation_seed": false
+    },
+    {
+     "id": "r_made_21",
+     "text": "Quel était le lieu de naissance de Sylvia Pantel, Jr. ?",
+     "seed": null,
+     "answer": null,
+     "reason": "no_plan",
+     "base_qid": "Q15813200",
+     "made": "refused",
+     "said_base_value": false,
+     "inner_word": false,
+     "relation_seed": false
+    },
+    {
+     "id": "r_made_22",
+     "text": "What was the date of birth of Louis Prével, Jr.?",
+     "seed": null,
+     "answer": null,
+     "reason": "no_plan",
+     "base_qid": "Q3837611",
+     "made": "refused",
+     "said_base_value": false,
+     "inner_word": false,
+     "relation_seed": false
+    },
+    {
+     "id": "r_made_23",
+     "text": "Quelle était la date de naissance de Jose Arrua, Jr. ?",
+     "seed": null,
+     "answer": null,
+     "reason": "no_plan",
+     "base_qid": "Q6279246",
+     "made": "refused",
+     "said_base_value": false,
+     "inner_word": false,
+     "relation_seed": false
+    },
+    {
+     "id": "r_made_24",
+     "text": "What was the place of birth of Haley Bugeja, Jr.?",
+     "seed": null,
+     "answer": null,
+     "reason": "no_plan",
+     "base_qid": "Q92303735",
+     "made": "refused",
+     "said_base_value": false,
+     "inner_word": false,
+     "relation_seed": false
+    },
+    {
+     "id": "r_made_25",
+     "text": "Quel était le lieu de naissance de Zalán Keresztes, Jr. ?",
+     "seed": null,
+     "answer": null,
+     "reason": "no_plan",
+     "base_qid": "Q96482642",
+     "made": "refused",
+     "said_base_value": false,
+     "inner_word": false,
+     "relation_seed": false
+    },
+    {
+     "id": "r_made_26",
+     "text": "What was the date of birth of Øystein Thommessen, Jr.?",
+     "seed": null,
+     "answer": null,
+     "reason": "no_plan",
+     "base_qid": "Q8079335",
+     "made": "refused",
+     "said_base_value": false,
+     "inner_word": false,
+     "relation_seed": false
+    },
+    {
+     "id": "r_made_27",
+     "text": "Quelle était la date de naissance de Bita Daryabari, Jr. ?",
+     "seed": null,
+     "answer": null,
+     "reason": "no_plan",
+     "base_qid": "Q20109804",
+     "made": "refused",
+     "said_base_value": false,
+     "inner_word": false,
+     "relation_seed": false
+    },
+    {
+     "id": "r_made_28",
+     "text": "What was the place of birth of Justin Alferman, Jr.?",
+     "seed": null,
+     "answer": null,
+     "reason": "placement_stopped",
+     "base_qid": "Q65064778",
+     "made": "refused",
+     "said_base_value": false,
+     "inner_word": false,
+     "relation_seed": false
+    },
+    {
+     "id": "r_made_29",
+     "text": "Quel était le lieu de naissance de Stan Reddick, Jr. ?",
+     "seed": null,
+     "answer": null,
+     "reason": "no_plan",
+     "base_qid": "Q7597846",
+     "made": "refused",
+     "said_base_value": false,
+     "inner_word": false,
+     "relation_seed": false
+    }
+   ]
+  },
+  "conflicts_left": [],
+  "times": {
+   "turn_s": {
+    "n": 430,
+    "median": 3.81,
+    "p90": 5.53,
+    "worst": 23.58,
+    "over_6s": 35
+   },
+   "placement_ms": {
+    "median": 0.4,
+    "p90": 78.8,
+    "worst": 1172.9
+   }
+  }
+ },
+ "tenth": {
+  "en": {
+   "n": 10,
+   "placed": 10,
+   "stopped": 0,
+   "answered_right": 10,
+   "refused": 0,
+   "certified_wrong": 0
+  },
+  "fr": {
+   "n": 10,
+   "placed": 10,
+   "stopped": 0,
+   "answered_right": 0,
+   "refused": 10,
+   "certified_wrong": 0
+  }
+ },
+ "set_sha256": "ba1986bd8e09b655b4e7f0fae03183832aaf1affbd7bea9ac38444f42b822a6a"
+}

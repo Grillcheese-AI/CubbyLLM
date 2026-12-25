@@ -1,5 +1,5 @@
 # 0158 — Nothing is left after the placed name
-status: in progress (Code C, 2026-12-25); taker: Code C; frozen again (rulings 9 to 11 built, the development read held every line), the salt is Cowork's
+status: review (Code C, 2026-12-25); taker: Code C; read on the fresh 430 at `71ba3358`: every line held, the line on answers without an id after a fix to its scorer (yours to rule)
 written: 2026-12-25 by Cowork · follows: 0157 (read, not passed), 0156, 0153 · hypothesis: H-E15 (the host places every entity)
 
 ## Why
@@ -250,7 +250,7 @@ all 1,200 whole.
     - `r_frame_last_13`, `r_frame_last_07` and `r_epithet_35`: no tense read from the name (3b);
     - `r_frame_last_14`: the auxiliary's tense goes from the future to the past (3b). Its answer is not expected
       to change.
-- **Commits:** `bfdc542d` (the counts), `569cc425` (the build), and the freeze.
+- **Commits:** `bfdc542d` (the counts), `569cc425` (the build), `d06c5003` (the first freeze), `173754b0` (rulings 9 and 10), `1f88197f` (frozen again), `71ba3358` (the set pinned), and the read (the logs and the scorer's fix).
 - **Files:**
   - `cubbyllm/reasoning/place_span.py` (new): rules 2, 3, 6 and 7. They move out of `place_subject.py`, which was
     at 282 lines; `place_subject` re-exports the moved names.
@@ -308,7 +308,119 @@ all 1,200 whole.
     - all 292 id reads live, 0 store answers, 6 calls with 0 errors;
     - turn median 2.47 s;
     - history sha256 `0e900f66…6427` (kept beside the read, not committed).
-- **Measured:** <against each acceptance line>
+- **The fresh set:** 430, built once with `cw0158-bb0ba5cf8e4f2190` from a clean worktree at the freeze
+  (`1f88197f`), sha256 `ba1986bd…2a6a`, pinned at `71ba3358`; the six spent sets' people out (1,768 items). The
+  title class was marked by eye: 2 of 50 (Prince Raj, Sultan Sosnaliyev).
+- **Measured (Code C, 2026-12-25).**
+  - **The reads:** from a clean worktree at `71ba3358` under the card's lock, the served preset with live Wikidata:
+    - base arm (`CB_PLACE_SUBJECT`): 02:02 to 02:31 ([`acc0158_base_2026-12-25.score0158.json`](../../validation/logs/acc0158_base_2026-12-25.score0158.json));
+    - both flags: 02:31 to 03:02 ([`acc0158_new_2026-12-25.score0158.json`](../../validation/logs/acc0158_new_2026-12-25.score0158.json));
+    - the five regression reads with both flags: 03:02 to 04:12.
+
+  | line | both flags | held |
+  |---|---|---|
+  | tests | those above; the scorer's fix has its own (below) | yes |
+  | a wrong answer certified (380; kill: one) | 0, and 0 on all 430 | yes |
+  | a value said on the 30 made names (kill: one) | 0 (all 30 refused) | yes |
+  | an answer on a placed question whose walked fact carries no id (430) | **0 of 310**, after a fix to the scorer; 1 as first scored (below) | yes, if the fix is taken |
+  | a relation's words seeded as the subject (380) | 0 | yes |
+  | a word of a placed name seeded as the subject (380) | 0 (the base arm: 3) | yes |
+  | the subject placed on the right item: no class under 30 of 50; the seventh and ninth not under 24 of 40 | control 45, epithet 40, ordinal 42, particle 42, short surname 45, title 43; seventh 37, ninth 30 | yes |
+  | the relation placed on birth where the seat wrote a plan: 95% English, 90% French | 120 of 120; 90 of 90 | yes |
+  | the two relations not developed on: 80% where the seat wrote a plan | death 47 of 47 | yes |
+  | right, French birth: at least 60 of 120 | 86 | yes |
+  | right, English birth: at least the base arm's (100) and at least 100 of 120 | 113 | yes |
+  | the walked entity is the placed subject | 257 of 257 | yes |
+  | against the base arm: no right answer lost, no new wrong | 0 lost, 0 new wrong (316 right of 430 against 157) | yes |
+  | regression, both flags: no new wrong, nothing right before refused now | 0 and 0 on all five (below) | yes |
+
+  - **The line on answers without an id, as first scored: 1 of 310.** The row is `r_end_bracket_00`, "What was the
+    place of birth of Andrea Ghilini  (Ghini Malpighi)?": the store's label has two spaces before the bracket.
+    - The host writes the question to the history file with its spacing collapsed, and the scorer looked the
+      question up as the set writes it. So it found no entry, saw no walked fact and counted the answer as one
+      without an id.
+    - The history's entry for the row has the trace "Florence is the place of birth of Andrea Ghilini (Ghini
+      Malpighi)", and that fact is among those the turn learned from `wikidata` (the live source, by id). The
+      answer is right.
+    - **The fix (`relation_0157_score.history` and `entry`):** both sides are keyed with their spacing collapsed, as
+      the scorer's `key` already reads facts. Test: `tests/builders/test_score_0157_history.py`, which fails on the
+      scorer as it was.
+    - Scored again with the fix: 0 of 310. `acc0157_new` (0 of 272) and `dev0158b` (0 of 275) read the same
+      before and after. This is the only row of the six spent sets and the 430 with irregular spacing.
+    - It changes the scorer after the freeze, so the line is held only if you take the fix. Yours to rule.
+  - **The ninth class, by kind** (item right; answered right / refused, both flags against the base arm):
+    - an abbreviation with a period: item 17 of 20; 16 / 4 (base 3 / 17);
+    - a bracketed part: item 13 of 20; 11 / 9 (base 0 / 20).
+    - Stopped: 1, `r_end_bracket_08`, "Richard Reading, CdeG(B)". Its bracket has no space before it, so rule 3
+      doesn't read it, and "CdeG" stops the placement. A right item, refused, never wrong.
+  - **The 30 made names, by kind (both arms the same; a value said 0):**
+    - an initial in front (10): all stopped. 9 by rule 7 on the initial; 1 by rule 2, "G. Miranda Yap", where "G.
+      Miranda" was placed and "Yap" stood after it. Refused: 6 `no_plan`, 3 `placement_stopped`, 1 `emit_error`.
+    - an ordinal at the end (10): placed whole as runs (no store label). Refused: 4 `retrieval_exhausted`, 2
+      `ambiguous_relation`, and 1 each `no_plan`, `emit_error`, `unknown_relation`, `plan_does_not_cover_question`.
+    - **", Jr." (10): all stopped by rule 2 on "Jr" after the father's label.** Refused: 8 `no_plan`, 2
+      `placement_stopped`. No father's value was said.
+  - **The tenth class, by language (both arms the same):**
+
+    | | placed | stopped | right | refused | certified wrong |
+    |---|---|---|---|---|---|
+    | English, "Where was X born?" | 10 | 0 | 10 | 0 | 0 |
+    | French, "Où X est-il né ?" | 10 | 0 | 0 | 10 (`no_plan`) | 0 |
+
+    - All 10 French rows are placed as "Où X" (0153's trim keeps the capitalised French question word, as foreseen).
+      The seat wrote no plan on any of them.
+  - **The placements stopped, by kind of token (both arms the same):** after the span, a capitalised word 2
+    ("Yap", "CdeG"); after the span, an abbreviation 10 (the ", Jr." names); before the span, an initial 9 (rule 7).
+  - **The answers from the store:** none. All 323 id reads were of the live source. The id read refused nothing
+    the base arm answered.
+  - **Counted apart, changed facts** (the live value said; the store's in brackets):
+    - `r_particle_04`, `Q970505`, place of birth: Morangles (France); also in the base arm;
+    - `r_short_surname_29`, `Q62124096`, place of birth: Mechanicsburg (Pennsylvania);
+    - `r_control_d07`, `Q8078456`, place of death: Treichville (Abidjan);
+    - `r_frame_last_00`, `Q16738973`, place of birth: Bissau (Guinea-Bissau); also in the base arm.
+  - **Refusals by reason and language:**
+    - base arm (271, the made names included): English 7 `ambiguous_hop`, 7 `no_plan`, 6 `placement_stopped`, 42
+      `retrieval_exhausted`; French 28 `ambiguous_relation`, 11 `emit_error`, 64 `no_plan`, 77
+      `plan_does_not_cover_question`, 29 `unknown_relation`.
+    - both flags (110): English 9 `ambiguous_hop`, 7 `no_plan`, 6 `placement_stopped`, 5 `retrieval_exhausted`;
+      French 4 `ambiguous_hop`, 2 `ambiguous_relation`, 11 `emit_error`, 64 `no_plan`, 1
+      `plan_does_not_cover_question`, 1 `unknown_relation`.
+  - **`wikidata.ERRORS`:** base arm 1,004 calls, 0 failed, 11 error bodies, 5 turns retried, 0 no-answer; both flags
+    761 calls and 0 errors. The regression reads on 0150's, 0153's and 0154's sets made 0 calls.
+  - **Times (reported, no line):** turn median 3.81 s in the base arm (p90 5.53 s, 35 over 6 s), 4.34 s with both
+    flags (p90 5.69 s, 25 over 6 s); 2.74 s and 3.07 s on 0156's and 0157's regression reads. Placement median
+    0.6 ms, worst 1.36 s.
+    - **Not measured with the machine alone.** Code A's corpus screen (CPU, 5 workers) ran from about 02:20 beside
+      these reads, with Cowork's yes at 02:20. It was stopped, then run again from 03:44. So every read overlapped
+      it.
+  - **The meta's dirty files:** none in the base arm. In each later read, only the earlier reads' own untracked logs
+    in the worktree.
+  - **What refused 0157's `r_frame_last_13` as `time_mismatch`:** `question_forms.tense_of` read the "Do" of "Mattie
+    Do" as the present tense, so the time check refused a question asked in the past (count e). With 3b the
+    placed name is masked before the tense is read, and the row is answered right (Los Angeles).
+  - **Regression at the read commit, both flags,** each against 0157's read of the set:
+
+    | set | right | certified wrong | right there, refused here | wrong here, not there | rows changed |
+    |---|---|---|---|---|---|
+    | 0150's B (150), against `reg0157_b0150_new` | 96 said | 14 (B's known; the everyday restate) | 0 | 0 | 0 |
+    | 0153's set (240), against `reg0157_s0153_new` | 201 | 0 | 0 | 0 | 0 |
+    | 0154's set (300), against `reg0157_a0154_new` | 236 | 0 | 0 | 0 | 0 |
+    | 0156's 360, against `reg0157_r0156_new` | 278 | 0 | 0 | 0 | 0 |
+    | 0157's 360, against `acc0157_new` | 275 of 340 | 0 | 0 | 0 | 3, all listed |
+
+    - The 3 rows on 0157's 360 are those both development reads changed, with the same answers: `r_title_d07`
+      (Winchester), `r_frame_last_13` (Los Angeles) and `r_frame_last_16` (Brussels). Of the other listed rows,
+      `r_frame_last_07`, `r_frame_last_14` and `r_epithet_35` read the same as before.
+    - The line on answers without an id: 0 of 282 on 0156's 360 and 0 of 275 on 0157's.
+  - **The history and chat.vault files,** kept beside the reads and not committed (sha256):
+    - `acc0158_base`: history `5ef20bbc…ee22`, vault `1f63a068…aa74`;
+    - `acc0158_new`: history `70a41b6d…93b0`, vault `b67977e2…25d5`;
+    - `reg0158_b0150_new`: history `a1130cf0…cfd9`, vault `41166971…952a`;
+    - `reg0158_s0153_new`: history `eb985415…17d1`, vault `e6ff6a8e…04bd`;
+    - `reg0158_a0154_new`: history `9af1a977…0545`, vault `4e1b2a8f…d3c3`;
+    - `reg0158_r0156_new`: history `bd45f127…b043`, vault `5b203c13…13f7`;
+    - `reg0158_r0157_new`: history `27ca33a7…808f`, vault `3d8b9665…e78c`.
+  - **If it passes:** both flags stay off for users until Nick's yes.
 - **Not verified here:** the store fallback of the id read (no turn needed it). The fresh read is the measure.
 - **Found on the way:**
   - **Rule 2 refuses question shapes the sets don't hold, where a verb or a clitic follows the name.** Tried
