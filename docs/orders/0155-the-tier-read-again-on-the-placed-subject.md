@@ -206,7 +206,7 @@ The set is pinned by hash and read once, from a clean worktree at the frozen com
     - Currency: Panama, El Salvador (the dollar and bitcoin), Tuvalu, Kiribati, Timor-Leste, the Kingdom of
       Denmark.
     - Official language: Belgium, Malta, Vanuatu, Sierra Leone, Mali (13).
-    - Where the best rank keeps one value (3 capitals, 6 currencies, 13 languages), the source marks one statement
+    - Where the best rank holds fewer than two (3 capitals, 6 currencies, 13 languages), the source marks a statement
       preferred. Kyrgyzstan is one: Kyrgyz is preferred, Russian is normal.
   - **The other kinds, a lower bound:** the store's input keeps the best-rank values only (Kyrgyzstan: Kyrgyz
     alone), so only the items with two or more best-rank values were read. Former states: 2, 1 and 3. Other items
