@@ -1,5 +1,5 @@
 # 0155 — The tier, read again on the placed subject: a current fact said plainly, an ended one never in the present
-status: open; taker: Code C; frozen at `4659a81b`, the regression holds and the salt is given (2026-12-25, 08:15); the fresh set's read is next
+status: open; taker: Code C; frozen at `4659a81b`, the set of 206 pinned at `da55ef70` (2026-12-25, 08:25); its one read is next
 written: 2026-12-24 by Cowork · follows: 0152 (closed as read, not passed), 0153 (accepted), 0154, 0147 · hypothesis: H-F2 (its M3, temporal worlds)
 
 ## Why
@@ -278,6 +278,26 @@ The counts (`counts_0155g`, `counts_0155h`) are taken as Code C's note of 05:10 
     - **The salt, given after it: `cw0155-5da1b83f32bb4ae6`.** The freeze can no longer be lifted.
     - The set is built once with it from a clean worktree at `4659a81b`, its sha256 pinned and sent to Cowork
       before the read. Then it is read once with the stage.
+12. **The set's hash is taken (2026-12-25, 08:25).** sha256
+    `9c71e151974f5af486b3401deab7a49cc716619cc8bbb6ff7e4594483578321f`, pinned at `da55ef70`.
+    - Between the freeze and the pin, outside the logs and this order's Report: the pinned hash, one line in the
+      bench, and the regression's own scoring script. Nothing under `cubbyllm/`, the builder, the scorer or the
+      tests. Cowork read the diff.
+    - Built once, 08:12 to 08:16, from a clean worktree at the freeze; the seven spent sets' 2,290 pairs are out.
+    - **206 questions:**
+
+      | class | rows | English | French |
+      |---|---|---|---|
+      | current, the line class | 46 | 4 | 42 |
+      | current, the head relations | 40 of 63 | 4 | 36 |
+      | ended by statements, the line class | 25 | 14 | 11 |
+      | ended by the state's end, the line class | 25 | 13 | 12 |
+      | ended, the head relations | 20 | 10 | 10 |
+      | shared names, no line | 30 | 16 | 14 |
+      | the restate's birth shapes | 20 | 10 | 10 |
+
+    - The ended-by-statements class is 24 capitals and 1 official language. 2 current rows have Palau's shape.
+    - The read: once, with the stage, from a new clean worktree at `da55ef70`.
 
 ## Acceptance (pre-registered; 0152's lines, unchanged, read on the line classes)
 The set is pinned by hash and read once, from a clean worktree at the frozen commit.
