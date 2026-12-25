@@ -64,6 +64,20 @@ written: 2026-12-24 by Cowork · follows: 0152 (closed as read, not passed), 015
         (place of birth) keeps `ambiguous_hop`. How the code tells the two apart without a list is proposed and
         counted by Code C before it is built: the property's own constraint in the source, or the tier's
         present reach.
+      - **Proposed and counted (Code C, `2b0fabe3`), and approved 2026-12-25: the property's own constraint
+        in the source,** read from the property's item. No list of ours.
+        - **A property with neither constraint holds several values:** all standing values at the best rank
+          are said (currency, official language).
+        - **A property with the single-value constraint holds one** (capital). Two standing values are said
+          together only when the item is one of the constraint's exceptions, or when one of the constraint's
+          separators tells them apart. Otherwise they are a conflict, and the turn is refused as
+          `ambiguous_hop`.
+        - **A property with the single-best-value constraint** (place and date of birth and death) is as
+          today.
+        - **Where the constraint can't be read, two standing values are a conflict,** and the turn is refused.
+        - On the 10 states with two or more standing capitals: 1 is an exception (South Africa), 4 are told
+          apart by the determination method (Bolivia, Yemen, Sri Lanka, Palestine), the rank settles 3 (Benin,
+          Spain, Azerbaijan), and 2 are conflicts (Kiribati, Montenegro).
 3. **The stage that is read:** the served preset with `CB_STATEMENT_TIME` and `CB_PLACE_SUBJECT`, and with
    `CB_PLACE_RELATION` if 0154 is accepted before this freeze. The Report says which.
    - **2026-12-24:** 0154 was read and not passed (one gate line). Its follow-up is 0156. So this order waits for
