@@ -1,0 +1,714 @@
+{
+ "_about": "Order 0144, step 4b: the mix, PROPOSED by Code A (2026-12-25) for Cowork's approval. Nothing is built from it before that. Shares are of the stable phase's draw; the decay phase's mix is decided with it. Tokens seen and passes are at the size rule's 15.05B tokens; the real budget is the rate step 4a measures times the hours, and every share scales with it. Two options: (a) as the order says, the pinned weights scaled to make room for the new shards; (b) the same, with each fixed-share shard held to at most 2 passes and the freed share given to the 13.",
+ "budget_tokens_example": 15050000000,
+ "classes": {
+  "open": "open licences, public domain, CC0",
+  "share-alike": "CC BY-SA and the like",
+  "non-commercial": "NC licences",
+  "model-written": "written by a model, under its own licence",
+  "held-not-cleared": "held, not cleared (the books, by the rights tracker)",
+  "agreement": "PROPOSED sixth class: a training-only data agreement (NVIDIA's)",
+  "unstated": "PROPOSED seventh class: no licence on the card",
+  "own": "made by our own generators"
+ },
+ "share_by_class": {
+  "a": {
+   "open": 0.4849,
+   "mixed (unified)": 0.1792,
+   "share-alike": 0.085,
+   "model-written": 0.0687,
+   "held-not-cleared": 0.0661,
+   "unstated": 0.0456,
+   "agreement": 0.0354,
+   "own": 0.01,
+   "as 0142 sets them": 0.01,
+   "mixed": 0.01,
+   "as 0120's sources": 0.005
+  },
+  "b": {
+   "open": 0.4172,
+   "mixed (unified)": 0.2185,
+   "share-alike": 0.1036,
+   "held-not-cleared": 0.0806,
+   "unstated": 0.0556,
+   "model-written": 0.0462,
+   "agreement": 0.0432,
+   "own": 0.01,
+   "as 0142 sets them": 0.01,
+   "mixed": 0.01,
+   "as 0120's sources": 0.005
+  }
+ },
+ "sources": [
+  {
+   "name": "unified",
+   "group": "the 13 (pinned cache e03c991e)",
+   "tokens_train": 6424274403,
+   "class": "mixed",
+   "licence": "11 files, 7 classes in one shard: see unified_files",
+   "world": "web",
+   "draw": "the base mix within the 13's share (size x train_base.QUALITY)",
+   "quality": 1.0,
+   "a": {
+    "share": 0.1792,
+    "tokens_seen_at_15B": 2696989296,
+    "passes": 0.42
+   },
+   "b": {
+    "share": 0.21852,
+    "tokens_seen_at_15B": 3288664034,
+    "passes": 0.51
+   }
+  },
+  {
+   "name": "wiki_full",
+   "group": "the 13 (pinned cache e03c991e)",
+   "tokens_train": 3042756203,
+   "class": "share-alike",
+   "licence": "CC BY-SA 3.0 / GFDL (wikimedia/wikipedia card)",
+   "world": "reality",
+   "draw": "the base mix within the 13's share (size x train_base.QUALITY)",
+   "quality": 0.75,
+   "a": {
+    "share": 0.06366,
+    "tokens_seen_at_15B": 958039818,
+    "passes": 0.31
+   },
+   "b": {
+    "share": 0.07762,
+    "tokens_seen_at_15B": 1168217871,
+    "passes": 0.38
+   }
+  },
+  {
+   "name": "fineweb_edu",
+   "group": "the 13 (pinned cache e03c991e)",
+   "tokens_train": 1936323258,
+   "class": "open",
+   "licence": "ODC-By (HuggingFaceFW/fineweb-edu card)",
+   "world": "web",
+   "draw": "the base mix within the 13's share (size x train_base.QUALITY)",
+   "quality": 2.0,
+   "a": {
+    "share": 0.10803,
+    "tokens_seen_at_15B": 1625784570,
+    "passes": 0.84
+   },
+   "b": {
+    "share": 0.13172,
+    "tokens_seen_at_15B": 1982454751,
+    "passes": 1.02
+   }
+  },
+  {
+   "name": "nemotron_qa",
+   "group": "the 13 (pinned cache e03c991e)",
+   "tokens_train": 1634686250,
+   "class": "unstated",
+   "licence": "fineinstructions-pretraining/nemotron_qa_1T_exp: no licence on the card",
+   "world": "web",
+   "draw": "the base mix within the 13's share (size x train_base.QUALITY)",
+   "quality": 1.0,
+   "a": {
+    "share": 0.0456,
+    "tokens_seen_at_15B": 686261364,
+    "passes": 0.42
+   },
+   "b": {
+    "share": 0.0556,
+    "tokens_seen_at_15B": 836815730,
+    "passes": 0.51
+   }
+  },
+  {
+   "name": "nemotron_code",
+   "group": "the 13 (pinned cache e03c991e)",
+   "tokens_train": 1269326808,
+   "class": "agreement",
+   "licence": "NVIDIA Open Data License Agreement: training only; part model-written",
+   "world": "web",
+   "draw": "the base mix within the 13's share (size x train_base.QUALITY)",
+   "quality": 1.0,
+   "a": {
+    "share": 0.03541,
+    "tokens_seen_at_15B": 532878983,
+    "passes": 0.42
+   },
+   "b": {
+    "share": 0.04318,
+    "tokens_seen_at_15B": 649783797,
+    "passes": 0.51
+   }
+  },
+  {
+   "name": "books",
+   "group": "the 13 (pinned cache e03c991e)",
+   "tokens_train": 968395234,
+   "class": "held-not-cleared",
+   "licence": "the rights tracker says which works are cleared; fiction split out for its world",
+   "world": "reality|fiction",
+   "draw": "the base mix within the 13's share (size x train_base.QUALITY)",
+   "quality": 1.5,
+   "a": {
+    "share": 0.04052,
+    "tokens_seen_at_15B": 609816319,
+    "passes": 0.63
+   },
+   "b": {
+    "share": 0.04941,
+    "tokens_seen_at_15B": 743599909,
+    "passes": 0.77
+   }
+  },
+  {
+   "name": "verified_facts",
+   "group": "the 13 (pinned cache e03c991e)",
+   "tokens_train": 822772286,
+   "class": "held-not-cleared",
+   "licence": "retail history books among them (the rights tracker)",
+   "world": "reality",
+   "draw": "the base mix within the 13's share (size x train_base.QUALITY)",
+   "quality": 0.5,
+   "a": {
+    "share": 0.01148,
+    "tokens_seen_at_15B": 172704955,
+    "passes": 0.21
+   },
+   "b": {
+    "share": 0.01399,
+    "tokens_seen_at_15B": 210593559,
+    "passes": 0.26
+   }
+  },
+  {
+   "name": "nemotron_legal",
+   "group": "the 13 (pinned cache e03c991e)",
+   "tokens_train": 722676124,
+   "class": "open",
+   "licence": "CC BY 4.0 (nvidia/Nemotron-Pretraining-Legal-v1); part model-written",
+   "world": "reality",
+   "draw": "the base mix within the 13's share (size x train_base.QUALITY)",
+   "quality": 0.5,
+   "a": {
+    "share": 0.01008,
+    "tokens_seen_at_15B": 151694156,
+    "passes": 0.21
+   },
+   "b": {
+    "share": 0.01229,
+    "tokens_seen_at_15B": 184973339,
+    "passes": 0.26
+   }
+  },
+  {
+   "name": "wikibooks",
+   "group": "the 13 (pinned cache e03c991e)",
+   "tokens_train": 427523143,
+   "class": "share-alike",
+   "licence": "CC BY-SA (Wikibooks)",
+   "world": "reality",
+   "draw": "the base mix within the 13's share (size x train_base.QUALITY)",
+   "quality": 1.5,
+   "a": {
+    "share": 0.01789,
+    "tokens_seen_at_15B": 269219199,
+    "passes": 0.63
+   },
+   "b": {
+    "share": 0.02181,
+    "tokens_seen_at_15B": 328281428,
+    "passes": 0.77
+   }
+  },
+  {
+   "name": "kbtxt",
+   "group": "the 13 (pinned cache e03c991e)",
+   "tokens_train": 337332444,
+   "class": "held-not-cleared",
+   "licence": "knowledge-base textbooks (the rights tracker)",
+   "world": "reality",
+   "draw": "the base mix within the 13's share (size x train_base.QUALITY)",
+   "quality": 1.5,
+   "a": {
+    "share": 0.01411,
+    "tokens_seen_at_15B": 212424454,
+    "passes": 0.63
+   },
+   "b": {
+    "share": 0.01721,
+    "tokens_seen_at_15B": 259026858,
+    "passes": 0.77
+   }
+  },
+  {
+   "name": "wikipedia",
+   "group": "the 13 (pinned cache e03c991e)",
+   "tokens_train": 123395015,
+   "class": "share-alike",
+   "licence": "CC BY-SA 3.0 / GFDL",
+   "world": "reality",
+   "draw": "the base mix within the 13's share (size x train_base.QUALITY)",
+   "quality": 1.0,
+   "a": {
+    "share": 0.00344,
+    "tokens_seen_at_15B": 51802742,
+    "passes": 0.42
+   },
+   "b": {
+    "share": 0.0042,
+    "tokens_seen_at_15B": 63167405,
+    "passes": 0.51
+   }
+  },
+  {
+   "name": "arxiv",
+   "group": "the 13 (pinned cache e03c991e)",
+   "tokens_train": 11640440,
+   "class": "open",
+   "licence": "arXiv abstracts: arXiv's metadata is CC0 (to confirm on arXiv's own page)",
+   "world": "reality",
+   "draw": "the base mix within the 13's share (size x train_base.QUALITY)",
+   "quality": 1.0,
+   "a": {
+    "share": 0.00032,
+    "tokens_seen_at_15B": 4886799,
+    "passes": 0.42
+   },
+   "b": {
+    "share": 0.0004,
+    "tokens_seen_at_15B": 5958882,
+    "passes": 0.51
+   }
+  },
+  {
+   "name": "pretrain_ext",
+   "group": "the 13 (pinned cache e03c991e)",
+   "tokens_train": 846185,
+   "class": "unstated",
+   "licence": "origin not recorded in the corpus manifest ('small clean'); 0.85M tokens",
+   "world": "web",
+   "draw": "the base mix within the 13's share (size x train_base.QUALITY)",
+   "quality": 1.0,
+   "a": {
+    "share": 2e-05,
+    "tokens_seen_at_15B": 355238,
+    "passes": 0.42
+   },
+   "b": {
+    "share": 3e-05,
+    "tokens_seen_at_15B": 433172,
+    "passes": 0.51
+   }
+  },
+  {
+   "name": "entities",
+   "group": "0109 / 0115 (token_cache_c3)",
+   "tokens_train": 1225140899,
+   "class": "open",
+   "licence": "Wikidata, CC0 (0109's entity lines)",
+   "world": "reality",
+   "draw": "a fixed share (CB_SHARE_JSON)",
+   "a": {
+    "share": 0.2565,
+    "tokens_seen_at_15B": 3860325000,
+    "passes": 3.15
+   },
+   "b": {
+    "share": 0.16281,
+    "tokens_seen_at_15B": 2450281798,
+    "passes": 2.0
+   }
+  },
+  {
+   "name": "math",
+   "group": "0109 / 0115 (token_cache_c3)",
+   "tokens_train": 300753142,
+   "class": "agreement",
+   "licence": "nvidia/Nemotron-CC-Math-v1 4plus: NVIDIA data agreement, training only",
+   "world": "web",
+   "draw": "a fixed share (CB_SHARE_JSON)",
+   "a": {
+    "share": 0.0,
+    "tokens_seen_at_15B": 0,
+    "passes": 0.0
+   },
+   "b": {
+    "share": 0.0,
+    "tokens_seen_at_15B": 0,
+    "passes": 0.0
+   }
+  },
+  {
+   "name": "plans",
+   "group": "0109 / 0115 (token_cache_c3)",
+   "tokens_train": 154033970,
+   "class": "model-written",
+   "licence": "TinyGSM, MIT, through the VM (0115)",
+   "world": "web",
+   "draw": "a fixed share (CB_SHARE_JSON)",
+   "a": {
+    "share": 0.04275,
+    "tokens_seen_at_15B": 643387500,
+    "passes": 4.18
+   },
+   "b": {
+    "share": 0.02047,
+    "tokens_seen_at_15B": 308067940,
+    "passes": 2.0
+   }
+  },
+  {
+   "name": "chat",
+   "group": "0109 / 0115 (token_cache_c3)",
+   "tokens_train": 303032449,
+   "class": "model-written",
+   "licence": "nvidia/Nemotron-SFT-Instruction-Following-Chat-v3: CC BY 4.0 / ODC-By (shard_0109's docstring)",
+   "world": "web",
+   "draw": "a fixed share (CB_SHARE_JSON)",
+   "a": {
+    "share": 0.02565,
+    "tokens_seen_at_15B": 386032500,
+    "passes": 1.27
+   },
+   "b": {
+    "share": 0.02565,
+    "tokens_seen_at_15B": 386032500,
+    "passes": 1.27
+   }
+  },
+  {
+   "name": "convs",
+   "group": "0109 / 0115 (token_cache_c3)",
+   "tokens_train": 698511,
+   "class": "model-written",
+   "licence": "0079's drafted chats (the drafting models' terms: the lawyer's list)",
+   "world": "web",
+   "draw": "a fixed share (CB_SHARE_JSON)",
+   "a": {
+    "share": 0.00034,
+    "tokens_seen_at_15B": 5147100,
+    "passes": 7.37
+   },
+   "b": {
+    "share": 9e-05,
+    "tokens_seen_at_15B": 1397022,
+    "passes": 2.0
+   }
+  },
+  {
+   "name": "facts",
+   "group": "new in 0144",
+   "tokens_train": null,
+   "class": "open",
+   "licence": "Wikidata CC0; frames may be model-written, values never (Nick, 2026-11-10)",
+   "world": "reality",
+   "draw": "a fixed share",
+   "a": {
+    "share": 0.08
+   },
+   "b": {
+    "share": 0.08
+   },
+   "note": "8% of 15.05B = 1.20B tokens; at about 12 tokens an exposure (measured: 9.7 EN, 12.1 FR a sentence) and 100 exposures, about 1.0M facts, so K is about 166,000 entities at 6.05 facts each"
+  },
+  {
+   "name": "creative",
+   "group": "new in 0144",
+   "tokens_train": null,
+   "class": "open",
+   "licence": "public domain, published before 1929 (Gutenberg's licence text kept)",
+   "world": "fiction",
+   "draw": "a fixed share",
+   "a": {
+    "share": 0.03
+   },
+   "b": {
+    "share": 0.03
+   },
+   "note": "inventory to come (0144 step 3): the books shard's fiction, the 78 Gutenberg plays, gutenberg_extra"
+  },
+  {
+   "name": "schema_plan",
+   "group": "new in 0144",
+   "tokens_train": null,
+   "class": "own",
+   "licence": "Code A's generator, dev-side families, trades and wordings only",
+   "world": "web",
+   "draw": "a fixed share",
+   "a": {
+    "share": 0.005
+   },
+   "b": {
+    "share": 0.005
+   },
+   "note": "with request_reading: at most 1% together"
+  },
+  {
+   "name": "request_reading",
+   "group": "new in 0144",
+   "tokens_train": null,
+   "class": "own",
+   "licence": "Code C's generator (0145), dev-side families F1-F4, F6, I1, I2, I4, A1 only",
+   "world": "web",
+   "draw": "a fixed share",
+   "a": {
+    "share": 0.005
+   },
+   "b": {
+    "share": 0.005
+   },
+   "note": "with schema_plan: at most 1%"
+  },
+  {
+   "name": "route",
+   "group": "new in 0144",
+   "tokens_train": null,
+   "class": "as 0120's sources",
+   "licence": "0120's rule-labelled train rows; its held sets never",
+   "world": "web",
+   "draw": "a fixed share",
+   "a": {
+    "share": 0.005
+   },
+   "b": {
+    "share": 0.005
+   },
+   "note": "at most 1% (0144 item 7)"
+  },
+  {
+   "name": "commonsense",
+   "group": "new in 0144",
+   "tokens_train": null,
+   "class": "as 0142 sets them",
+   "licence": "0142's shard (not built here; its allowlist and canary filter)",
+   "world": "reality",
+   "draw": "a fixed share",
+   "a": {
+    "share": 0.01
+   },
+   "b": {
+    "share": 0.01
+   },
+   "note": "0142's share; 1% proposed"
+  },
+  {
+   "name": "conversation_new",
+   "group": "new in 0144",
+   "tokens_train": null,
+   "class": "mixed",
+   "licence": "Topical-Chat without its held pool, DiaBLa (CC BY-SA 4.0), ESConv (CC BY-NC 4.0), MENTOS (non-commercial); inventory to come (0144 item 6)",
+   "world": "web",
+   "draw": "a fixed share",
+   "a": {
+    "share": 0.01
+   },
+   "b": {
+    "share": 0.01
+   },
+   "note": "1% proposed until the inventory gives the tokens"
+  }
+ ],
+ "unified_files": [
+  {
+   "file": "allenai_c4_realnewslike",
+   "class": "open",
+   "licence": "ODC-By"
+  },
+  {
+   "file": "arnavl_twteval_pretraining_processed",
+   "class": "unstated",
+   "licence": "no card, no licence"
+  },
+  {
+   "file": "infini_news_2017_2026_enfr",
+   "class": "held-not-cleared",
+   "licence": "article text 'subject to publishers' copyright'; CC BY 4.0 covers the metadata only"
+  },
+  {
+   "file": "microsoft_orca_agentinstruct_1m_v1",
+   "class": "model-written",
+   "licence": "CDLA-Permissive-2.0"
+  },
+  {
+   "file": "nemotron_cc_math_v1_4plus_mind",
+   "class": "agreement",
+   "licence": "NVIDIA Open Data License Agreement, training only"
+  },
+  {
+   "file": "nemotron_cc_v2_high_quality",
+   "class": "agreement",
+   "licence": "NVIDIA Data Agreement for Model Training, training only"
+  },
+  {
+   "file": "nemotron_personas_usa",
+   "class": "model-written",
+   "licence": "CC BY 4.0"
+  },
+  {
+   "file": "openbmb_factnet_factsense_enfr",
+   "class": "share-alike",
+   "licence": "CC BY-SA (its README)"
+  },
+  {
+   "file": "openbmb_ultradata_math_l1",
+   "class": "open",
+   "licence": "Apache-2.0"
+  },
+  {
+   "file": "openbmb_ultradata_math_l2_preview",
+   "class": "open",
+   "licence": "Apache-2.0"
+  },
+  {
+   "file": "openbmb_ultradata_math_l3_conversation_synthetic",
+   "class": "model-written",
+   "licence": "Apache-2.0"
+  }
+ ],
+ "unified_note": "unified is one shard of 11 files with no per-file offsets (the cache keeps none), so a class inside it can't be dropped by an option: that needs unified re-tokenized by file (6.42B tokens).",
+ "kept_out": [
+  {
+   "order": "0010",
+   "what": "Topical-Chat's held pool (13,861 user lines: valid and test minus train), and the 300 held-out turns",
+   "state": "held"
+  },
+  {
+   "order": "0018",
+   "what": "held-out entities and shapes; WebQuestions, NQ dev and test, GPQA, SEA-HELM",
+   "state": "held"
+  },
+  {
+   "order": "0028",
+   "what": "the plugin routing phrasings (v2, v3)",
+   "state": "spent"
+  },
+  {
+   "order": "0046/0047",
+   "what": "the 2,650 dev questions and Mintaka's test split (spent); R0's test split (held, unread)",
+   "state": "spent / held"
+  },
+  {
+   "order": "0049",
+   "what": "the stream's held maths problems (hash ad968cc8de05bf69)",
+   "state": "held"
+  },
+  {
+   "order": "0050/0068",
+   "what": "the 13 sources' held-out tails (_holdout.json: the 1B's base gate); heldout.npz, heldout_b.npz",
+   "state": "held"
+  },
+  {
+   "order": "0054, 0057, 0059, 0101",
+   "what": "the benchmarks' test splits (CANARD, Mintaka and others)",
+   "state": "held"
+  },
+  {
+   "order": "0067",
+   "what": "IFEval and IFBench (spent); asked_test, real_none_test, real_rule_test, real_asked_test, a seeded quarter of the structure phrases (held)",
+   "state": "spent / held"
+  },
+  {
+   "order": "0069/0070",
+   "what": "seed 2 and the fresh EL rows; the guard-test half",
+   "state": "spent"
+  },
+  {
+   "order": "0074",
+   "what": "long_rows_0074's dev, test, test_long, test_longer (seed 74)",
+   "state": "held"
+  },
+  {
+   "order": "0077",
+   "what": "test_real (OASST1, seed 77) and test_dolly: 0077 says Dolly is never trained on",
+   "state": "held"
+  },
+  {
+   "order": "0078/0086/0115/0121",
+   "what": "GSM8K test and dev, v12e val 329, the 236 program-first held-out, H-E18's 815, H-E8/H-E9 tests, MATH test; GSM-Symbolic and its canary; 0115's plans tail",
+   "state": "held"
+  },
+  {
+   "order": "0079",
+   "what": "the 40 held conversations (blind set and openers), the perspective set, Nick's held cards (one in five), the emotion read's held set, ground_sft's and gen-3's held splits, the dev set (0104)",
+   "state": "held"
+  },
+  {
+   "order": "0094/0097",
+   "what": "the 128 titles a test names; the routing set's 400 held turns",
+   "state": "held"
+  },
+  {
+   "order": "0106",
+   "what": "the short-input set (CLINC150 and its test)",
+   "state": "spent"
+  },
+  {
+   "order": "0109",
+   "what": "the entities' held-out tail (about 105,689 whole entities) and the era probe's 1,000",
+   "state": "held"
+  },
+  {
+   "order": "0110/0112/0113",
+   "what": "the held videos and questions; GoEmotions' test",
+   "state": "held"
+  },
+  {
+   "order": "0120",
+   "what": "the held sets of every route item (mixed 300)",
+   "state": "held"
+  },
+  {
+   "order": "0131",
+   "what": "Nick's held readings, the pangram tests",
+   "state": "held / spent"
+  },
+  {
+   "order": "0135",
+   "what": "the 60 premise questions",
+   "state": "spent"
+  },
+  {
+   "order": "0139/0148/0149",
+   "what": "every firm round (Brightwater, Cedar Row, Paysages Laforêt) and the schema-plan fresh test splits (seeds 3 and 4); no word of theirs in any shard",
+   "state": "spent"
+  },
+  {
+   "order": "0142",
+   "what": "commonsense's held-out tail; WorldReasoner's canary at 0",
+   "state": "held"
+  },
+  {
+   "order": "0144",
+   "what": "the facts' 5% unknown, the last two frames of each property and language, ended statements; the schema test (Q3, Q6, the second half of trades and wordings); the request-reading test (300)",
+   "state": "held"
+  },
+  {
+   "order": "0145",
+   "what": "the 150-request test set, the test's families, its half of the nouns, its unit forms, the spent sets",
+   "state": "held / spent"
+  },
+  {
+   "order": "0150-0158",
+   "what": "every person-question set (0150, 0152-0154, 0156, 0157 spent; 0155's and 0158's held)",
+   "state": "spent / held"
+  }
+ ],
+ "kept_out_rule": "No held or spent set enters a shard. The new shards draw only their dev sides. The pinned 13 were built before most of these sets and were never screened for them; that is listed below.",
+ "still_out_by_rule": [
+  "WorldReasoner (0142's canary)",
+  "EM-DAT (Nick's personal licence)",
+  "Mitchell's book",
+  "conversations_svc (until Nick says whose they are)",
+  "MELD (a show's scripts)",
+  "the unclassed conversation sets with no licence found: chatbot_arena, Claire FR's subsets, FineInstructions chat, SystemChat, everyday"
+ ],
+ "for_cowork": [
+  "nemotron_qa (FineInstructions) and, inside unified, TWTEval state no licence; Infini-News's article text is the publishers'. All are in the 13 Nick said go in, so they are classed and kept, not dropped. Say if you read 'all 13' otherwise.",
+  "Two classes beyond the order's five: 'agreement' (NVIDIA's training-only terms: CC-v2, CC-Math, Pretraining-Code; 0109's math) and 'unstated'.",
+  "unified holds 7 classes in one shard and no per-file offsets. Dropping one needs unified re-tokenized by file (6.42B tokens, CPU hours at home). It could be done in the same pass that writes the world lines.",
+  "Dolly-15k: 0144 lists it among the share-alike sets that go in; 0077 keeps test_dolly and says Dolly is never trained on. As it stands, Dolly stays out.",
+  "Option (a) has entities read 3.2 times, plans 4.2 times and convs 7.4 times at 15B tokens. Option (b) holds each to 2 passes and gives the rest to the 13 (0.51 passes of the 13 instead of 0.42).",
+  "The facts share: 8% gives about 1.0M facts, so K is about 166,000 entities. The tokens an exposure are measured on the pilot's 6,052 facts with stand-in subject labels; the build measures them again.",
+  "The 13 were never screened against the eval sets above (unified holds maths and instruction sets; GSM8K's test could be in them). A screen of the new shards is built in; one of the 13 would be its own job."
+ ]
+}

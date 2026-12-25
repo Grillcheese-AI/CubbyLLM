@@ -834,3 +834,23 @@ use all the data we can for the prototype which is still not public".
     - The pair's shared settings.
     - The whole session on a tiny CPU shape: every phase, the resume check passing, both arms' finals and
       stable-phase ends on the remote, the same schedule at every step.
+- **Step 4b's mix, proposed for Cowork** (Code A, 2026-12-25; Cowork's 00:29 item 2;
+  [`validation/builders/mix_0144.json`](../../validation/builders/mix_0144.json), written by `mix_plan_0144.py`).
+  Every source is listed with its tokens, licence class, world line and share. Shares are shown at the size rule's
+  15.05B tokens; step 4a's rate replaces that budget.
+  - **Licences, read from each card:** open (ODC-By, CC BY 4.0, Apache-2.0, CC0); share-alike (Wikipedia, Wikibooks,
+    FactSense); held, not cleared (the three book shards, and Infini-News's article text); model-written.
+  - **Two classes the order doesn't have:**
+    - "agreement": NVIDIA's training-only terms (CC-v2, CC-Math, Pretraining-Code, and 0109's `math`);
+    - "unstated": no licence on the card (`nemotron_qa`, TWTEval, `pretrain_ext`).
+  - **`unified` holds seven classes in one shard,** with no per-file offsets. To drop a class from it, `unified`
+    must be re-tokenized by file.
+  - **Option (a), the order's:** the pinned weights scaled to make room for the new shards. At 15B tokens that reads
+    `entities` 3.2 times, `plans` 4.2 times and `convs` 7.4 times. **Option (b):** each of those held to 2 passes,
+    with the rest given to the 13.
+  - **The facts share at 8%:** about 1.0M facts, so K is about 166,000 entities. A fact sentence is 9.7 tokens in
+    English and 12.1 in French, measured on the pilot's 6,052 facts with stand-in subject labels.
+  - **Kept out:** every held and spent set of 25 orders' groups, by name and rule.
+  - **Waiting on inventories:** the conversation inventory (item 6) and the creative inventory (step 3) give their
+    shares' tokens.
+  - **Dolly-15k stays out:** 0077 keeps it as a test set.
