@@ -16,9 +16,16 @@ most context before it: at least half a window less the label's length.
 
 **The lines** (``read_0146_lines.py``) follow the order's "Amended 2026-12-24, second" and "The target is T2". The
 line reads the mentions of seen items whose text names one item; the rest are counted apart.
+- **Seen is the run's own** (Cowork 2026-12-25, 07:13): the count of each item its trained marks targeted, from the
+  checkpoint read. A run with no head takes another run's (``--seen-from``: a control its seed's first joint run, the
+  pair's tied trunk ``q_fp_pair``). With neither, the build's ``pool.seen``, and the record says so. The lines by the
+  build's seen are reported beside (``by_build_seen``), and the line by the run's count (``by_count``).
+- **The draw:** the split's mentions in one order, seeded 146; the first ``--max`` on the line, the first
+  ``--max-shared`` on shared texts and the first ``--max-unseen`` unseen.
 
   python validation/read_0146.py --ckpt <final.pt> --targets <item 3's folder> --shard <0109's entities.u32>
-         --tail <its held-out tokens> --split dev|held --out <json> [--max 20000] [--seq 2048] [--batch 8]
+         --tail <its held-out tokens> --split dev|held --out <json> [--max 20000] [--max-shared 1000]
+         [--max-unseen 1000] [--seq 2048] [--batch 8] [--seen-from <another run's final.pt>]
 
 Wired: STANDALONE (order 0146's read).
 """
@@ -42,14 +49,16 @@ def load(path: str, dev):
     """A checkpoint with or without the head: the trunk from its meta, the head from ``meta['qfhrr']``."""
     import torch
     import train_base as tb
-    from cubbyllm.model.heads.qfhrr_phase import BinHead, PhaseHead, PhaseLoss
+    from cubbyllm.model.heads.qfhrr_phase import BIN_ARMS, BinHead, PhaseHead, PhaseLoss
+    from qfhrr_train_0146 import seen_of
     ck = torch.load(path, map_location="cpu", weights_only=False)
     q = ck["meta"].get("qfhrr")
     model = tb.build_model({k: v for k, v in ck["meta"].items() if k != "qfhrr"}, dev)
     if q:
         d = int(ck["meta"]["D"])
-        model.qfhrr = (BinHead(d) if q["arm"] == "C" else PhaseHead(d)).to(dev)
-        model.qfhrr_loss = None if q["arm"] == "C" else PhaseLoss(q.get("unif") or 0.0, q.get("conf") or 0.1)
+        on_bins = q["arm"] in BIN_ARMS                                   # arm C, and arm B-D
+        model.qfhrr = (BinHead(d) if on_bins else PhaseHead(d)).to(dev)
+        model.qfhrr_loss = None if on_bins else PhaseLoss(q.get("unif") or 0.0, q.get("conf") or 0.1)
     params = list(model.parameters())
     if len(params) != len(ck["params"]):
         raise SystemExit(f"{path}: {len(ck['params'])} tensors, the model has {len(params)}")
@@ -58,6 +67,7 @@ def load(path: str, dev):
             p.copy_(s.to(p.device))
         for p, s in zip(model.context_source.parameters(), ck["router"]):
             p.copy_(s.to(p.device))
+    model.qfhrr_seen = seen_of(ck)                    # the run's count of each item, when its checkpoint has one
     return model, ck["meta"]
 
 
@@ -117,11 +127,33 @@ def read(model, meta, targets: dict, shard, t0: int, sel: np.ndarray, seq: int, 
     return {k: dict(v) for k, v in out.items()}
 
 
-def mentions(split: np.ndarray, which: str, most: int) -> np.ndarray:
-    """The mentions a read reads: every row of the split, or ``most`` of them drawn once with seed 146. Every run's
-    read draws the same rows (the order's "Amended 2026-12-25", change 4)."""
+def mentions(split: np.ndarray, which: str, groups: dict, most: dict) -> np.ndarray:
+    """The mentions a read reads: the split's rows in one order, seeded 146, then the first ``most[g]`` of each group
+    ``g`` (a bool a row) in that order. The same seen gives every run the same rows."""
     sel = np.flatnonzero(split == (1 if which == "dev" else 2))
-    return np.sort(np.random.default_rng(146).choice(sel, most, replace=False)) if len(sel) > most else sel
+    order = np.random.default_rng(146).permutation(sel)
+    return np.sort(np.concatenate([order[groups[g][order]][:most[g]] for g in groups]))
+
+
+def seen_for(model, path, pool_seen: np.ndarray, n: int) -> tuple[np.ndarray, dict]:
+    """The read's seen: the checkpoint's own count, else ``path``'s (another run's final), else the build's."""
+    import torch
+    from qfhrr_train_0146 import seen_of
+    own = getattr(model, "qfhrr_seen", None)
+    if own is not None and path:
+        raise SystemExit("--seen-from: this checkpoint has a count of its own")
+    count, came = own, "own"
+    if count is None and path:
+        count, came = seen_of(torch.load(path, map_location="cpu", weights_only=False, mmap=True)), pathlib.Path(path).name
+        if count is None:
+            raise SystemExit(f"--seen-from {path}: that checkpoint has no count")
+    if count is None:
+        count, came = pool_seen.astype(np.uint32), "build"
+    if len(count) != n:
+        raise SystemExit(f"the seen counts {len(count)} items, the pool has {n}")
+    bits = np.packbits(count > 0).tobytes()
+    return count, {"from": came, "items": int(np.count_nonzero(count)), "marks": int(count.sum()),
+                   "sha": hashlib.sha256(bits).hexdigest()[:16]}
 
 
 def cleanup(bins: np.ndarray, pool_codes, dev, chunk: int = 2_000_000) -> tuple[int, int]:
@@ -179,9 +211,12 @@ def main(argv=None) -> int:
         ap.add_argument(k, required=True)
     ap.add_argument("--tail", type=int, required=True, help="the shard's held-out tokens (its _holdout.json entry)")
     ap.add_argument("--split", choices=["dev", "held"], required=True)
-    ap.add_argument("--max", type=int, default=20000)
+    ap.add_argument("--max", type=int, default=20000, help="the line's mentions")
+    ap.add_argument("--max-shared", type=int, default=1000)
+    ap.add_argument("--max-unseen", type=int, default=1000)
     ap.add_argument("--seq", type=int, default=2048)
     ap.add_argument("--batch", type=int, default=8)
+    ap.add_argument("--seen-from", help="a run with no count of its own: another run's final checkpoint, whose is used")
     a = ap.parse_args(argv)
     dev = torch.device("cuda" if torch.cuda.is_available() else "cpu")
     t = time.time()
@@ -191,8 +226,13 @@ def main(argv=None) -> int:
     seen = np.fromfile(f / "pool.seen.u8", dtype=np.uint8)
     shard = np.memmap(a.shard, dtype=np.uint32, mode="r")
     t0 = len(shard) - a.tail
-    sel = mentions(np.asarray(tg["split"]), a.split, a.max)
     model, meta = load(a.ckpt, dev)
+    count, seen_rec = seen_for(model, a.seen_from, seen, len(pool))
+    item, shared = np.asarray(tg["item"]), np.asarray(tg["shared"]).astype(bool)
+    unseen = ~shared & (count[item] == 0)
+    groups = {"line": ~shared & ~unseen, "shared": shared, "unseen": unseen}
+    sel = mentions(np.asarray(tg["split"]), a.split, groups,
+                   {"line": a.max, "shared": a.max_shared, "unseen": a.max_unseen})
     t1 = time.time()
     got = read(model, meta, tg, shard, t0, sel, a.seq, a.batch, dev)
     t2 = time.time()
@@ -200,7 +240,9 @@ def main(argv=None) -> int:
     t3 = time.time()
     picks = {m: index.best(b) for m, b in got["bins"].items()}
     parts = {"load": round(t1 - t), "forward": round(t2 - t1), "index": round(t3 - t2), "cleanup": round(time.time() - t3)}
-    rec = lines(sel, tg, seen, pool, got, picks, meta)
+    rec = lines(sel, tg, count, pool, got, picks, meta, by_count=True)
+    rec["seen"] = seen_rec | {"not_in_build_seen": int(np.count_nonzero((count > 0) & (seen == 0)))}
+    rec["by_build_seen"] = lines(sel, tg, seen, pool, got, picks, meta)["by_group"]
     rec |= {"order": "0146", "ckpt": pathlib.Path(a.ckpt).name, "split": a.split, "mentions": int(len(sel)),
             "mentions_sha": hashlib.sha256(sel.astype(np.int64).tobytes()).hexdigest()[:16],
             "pool": int(len(pool)), "seq": a.seq, "seconds": round(time.time() - t), "seconds_by_part": parts,

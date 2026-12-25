@@ -1,0 +1,77 @@
+{
+ "what": "order 0146 item 3: the targets build's meta.json, as written, and every output file's sha256",
+ "built": "CPU, 5 tokenizer threads, 5,899 s, peak 5.51 GB (main and children), 2026-12-25 05:25-07:04",
+ "inputs": {
+  "store": "$CUBBY_DATASETS/wikidata_0109/entities_all.jsonl",
+  "shard_dir": "$CUBBY_DATASETS/shards_0109",
+  "shard": "$CUBBY_DATASETS/shards_0109/_entities_only/entities.u32 (sha256 601dccfb...651c)"
+ },
+ "meta": {
+  "order": "0146",
+  "item": 3,
+  "date": "2026-12-25",
+  "entities": 26950407,
+  "with_a_doc": 26949940,
+  "mentions": 143105005,
+  "fact_pool": 25733951,
+  "docs": 26949940,
+  "doc_differs": 0,
+  "not_aligned": 0,
+  "no_token_before": 1,
+  "kept": 143105004,
+  "tokens": 1229972192,
+  "pool": 26941316,
+  "seen": 26844258,
+  "shared_label_mentions": 273610,
+  "line_mentions": {
+   "dev/en": 48285,
+   "dev/fr": 29971,
+   "held/en": 48537,
+   "held/fr": 29829
+  },
+  "kinds": [
+   "head_en",
+   "head_fr",
+   "alias_en",
+   "alias_fr",
+   "fact_en",
+   "fact_fr"
+  ],
+  "by_kind_and_split": {
+   "head_en/train": 25958692,
+   "head_en/dev": 51216,
+   "head_en/held": 51100,
+   "head_fr/train": 11006588,
+   "head_fr/dev": 21731,
+   "head_fr/held": 21533,
+   "alias_en/train": 8107504,
+   "alias_en/dev": 15904,
+   "alias_en/held": 15965,
+   "alias_fr/train": 2074266,
+   "alias_fr/dev": 3928,
+   "alias_fr/held": 4206,
+   "fact_en/train": 64219289,
+   "fact_en/dev": 126854,
+   "fact_en/held": 126987,
+   "fact_fr/train": 31176283,
+   "fact_fr/dev": 61537,
+   "fact_fr/held": 61421
+  },
+  "split_rule": "0109's tail (bucket 00) is never trained on; in it, SHA-256 of 0146:split:<QID> 0-7 dev, else held",
+  "target": "T2: the seeded bins of e:<QID> (qfhrr_codes.entity_bins)",
+  "seconds": 5894
+ },
+ "sha256": {
+  "entities.qfhrr.item.i32": "f06b33de2ad9ce9843a22352a56f99ff84ca35861768b5a1fd6903b544171770",
+  "entities.qfhrr.kind.u8": "21876e1f86bce24f438c298d749c9798318b2e05b556d7d22ca40392ba07c24a",
+  "entities.qfhrr.lab.u64": "ce020389c695781477aae7df2ea222b496e967563ce57f930de14b12df129e2d",
+  "entities.qfhrr.len.u8": "52ce2afe9df044b643ca10100a8f8e6997b08399b50fd1a6a287e68003ec9137",
+  "entities.qfhrr.pos.u32": "e9b1bb0582e22bdc717254f51e18bd52bcc4524b13a689b9617ad05213327e61",
+  "entities.qfhrr.shared.u8": "23f3728b5e32495f4e1a8d7429ae5c629a28b03cc81166bc30f6280fcfde73e6",
+  "entities.qfhrr.split.u8": "2ec061bb50e062ded979510606a7c387334cc9d2190b6aa30e9f4f48671c9790",
+  "pool.codes.u8": "b692666bcf0dad9e968b0d214316ffe2f4442d6ab8be48b51439a96551856f80",
+  "pool.qid.u32": "45507353c8c5982fba915c87db28de66ec96833d86c62f687b2a696d85fcab05",
+  "pool.seen.u8": "968e53149b21b9ad25a77261abb56b3174cb4b300a10fb8f7df7b8b942475b7b",
+  "meta.json": "a7a037d2e5b75b84db18b073e9db07e4bbf189d7a72487ec9efcd59df0cad46d"
+ }
+}

@@ -1,5 +1,5 @@
 # 0155 — The tier, read again on the placed subject: a current fact said plainly, an ended one never in the present
-status: review (Code C, 2026-12-25); taker: Code C; the fresh set read once at `da55ef70`: every line holds except the current class's wrong value, 1 as scored (`b_current_028`), which waits on Cowork's ruling (Questions 1)
+status: open; taker: Code C; frozen at `4659a81b`, the regression holds and the salt is given (2026-12-25, 08:15); the fresh set's read is next
 written: 2026-12-24 by Cowork · follows: 0152 (closed as read, not passed), 0153 (accepted), 0154, 0147 · hypothesis: H-F2 (its M3, temporal worlds)
 
 ## Why
@@ -235,6 +235,15 @@ The counts (`counts_0155g`, `counts_0155h`) are taken as Code C's note of 05:10 
      and no question answered right that is refused now. Rows that change are listed, each with its reason. That
      reads the tier on questions it was not built for, before the three flags are ever on together.
    - Each from a clean worktree at the frozen commit.
+   - **Corrected 07:30, after the first three reads and before the salt: 0157's set is read against
+     `reg0158_r0157_new`, 0158's stage on that set.** `acc0157_new` above was Cowork's slip: it is a read from
+     before 0158, and 0158 moved three of its rows, each listed in 0158's Verdict (`r_title_d07`,
+     `r_frame_last_13`, `r_frame_last_16`).
+     - Code C read it as written and reported the three (inbox 07:21): refused before, right now, the same
+       three answers as in each of 0158's reads of the set. Against `reg0158_r0157_new`: 0 of 360 moved.
+     - 0158's set stays against `acc0158_new`, which is at 0158's pin.
+     - It names the read the line always meant, "the stage 0158 passed". No row is excused by it that 0158's
+       Verdict didn't already list.
 9. **The development reads, as Code C reports them** (`moves_0155_2026-12-25.json`; Cowork read its counts and
    compared 0152's two stage reads row by row):
    - **0152's set, read again at `badb41ad`:** 1 of 210 rows moved against the first stage read, the Afghanistan
@@ -247,6 +256,28 @@ The counts (`counts_0155g`, `counts_0155h`) are taken as Code C's note of 05:10 
    - **Siam and Gambie are still said in the present.** They are shared names, and no line of the fresh set can
      read them.
    - These are development reads on spent sets. They decide nothing; the fresh set does.
+10. **The freeze, and when the salt is given (06:40, on Code C's note of 06:32).** Frozen at `4659a81b`
+    (agent-c), after merging master. Taken once the full suite's count at that commit is in.
+    - The suite before the freeze: 3,871 passed, 92 skipped, 1 failed. The failure was order 0045's pod runner
+      test, a Windows race on a state file; fixed in the test (`00b78b8f`).
+    - **The salt comes after the regression reads, and only if they hold.** The current line class is every pair
+      the one-item rule gives: 46, the same rows whatever the salt. Once read they are spent, and no later order
+      can draw a fresh current class under this rule. A freeze can be lifted before the salt and not after.
+    - The frozen tree holds the builder (`tier_set_0155.py`) and the scorer (`tier_0155_score.py`) with 2d's
+      rule, the changed fact, the birth class under the kill and the shared-name class reported.
+11. **The regression holds, and the salt is given (2026-12-25, 08:15).**
+    - The full suite at the frozen commit: 3,877 passed, 92 skipped, 0 failed.
+    - **The six regression reads, at `4659a81b`, each meta clean and with its arm's flags and its set's hash.
+      Cowork compared them row by row, on the answer and the reason:**
+      - 0150's A classes (240 rows), the stage against the placement alone: 0 rows changed;
+      - 0157's 360 with both placement flags, against `reg0158_r0157_new`: 0 changed;
+      - 0158's 430 with both placement flags, against `acc0158_new`: 0 changed;
+      - 0157's 360 and 0158's 430 with the stage, against the two reads above: 0 changed on either.
+    - So the tier, 2c, 2d and 2e change no row on the sets the placement passed, and the tier changes none on
+      questions about people's births and deaths.
+    - **The salt, given after it: `cw0155-5da1b83f32bb4ae6`.** The freeze can no longer be lifted.
+    - The set is built once with it from a clean worktree at `4659a81b`, its sha256 pinned and sent to Cowork
+      before the read. Then it is read once with the stage.
 
 ## Acceptance (pre-registered; 0152's lines, unchanged, read on the line classes)
 The set is pinned by hash and read once, from a clean worktree at the frozen commit.

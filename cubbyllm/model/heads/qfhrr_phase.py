@@ -15,8 +15,14 @@ From the hidden state just before an entity mention, predict that entity's code 
   items on a third bin): 128 logits a block, the mean cross-entropy over the 80 blocks divided by ln 128 (1.0 at a
   uniform start, as the cosine loss is at a random angle); a block's confidence is its top probability.
 
+- **Arm B and arm B-D, a fact's slots** (Cowork, 2026-12-25 07:35): the same two heads, the target a whole fact
+  (``qfhrr_codes.fact_angle`` and ``fact_bins``). Arm B's loss takes the bundle's angle where arm P's takes a bin's
+  (``target_angle``); its calibration target is the angle's nearest bin. Arm B-D's cross-entropy is against 1/3 at
+  each of a block's three bound bins (a target of shape ``[..., K, 3]``), over ln 128.
+
 ``CB_QFHRR_HEAD``: off (unset or 0) builds no head, so the trainer's outputs are unchanged; ``P`` or ``1`` arm P,
-``C`` arm C. ``CB_QFHRR_LAMBDA`` (default 0.3), ``CB_QFHRR_UNIF`` (default 0), ``CB_QFHRR_CONF`` (default 0.1).
+``C`` arm C, ``B`` arm B, ``BD`` arm B-D. ``CB_QFHRR_LAMBDA`` (default 0.3), ``CB_QFHRR_UNIF`` (default 0),
+``CB_QFHRR_CONF`` (default 0.1).
 
 Wired: STANDALONE (the trainer's hook, behind ``CB_QFHRR_HEAD``, comes with order 0146's targets, item 3).
 """
@@ -32,6 +38,8 @@ import torch.nn.functional as F
 from .qfhrr_codes import K, L
 
 __wiring__ = "STANDALONE"
+BIN_ARMS = ("C", "BD")                 # the arms on the bin head
+FACT_ARMS = ("B", "BD")                # the arms whose target is a whole fact
 
 
 def _mlp(in_dim: int, out_dim: int, hidden_dim: int | None) -> nn.Sequential:
@@ -75,8 +83,9 @@ class PhaseLoss(nn.Module):
         super().__init__()
         self.uniformity_weight, self.conf_weight, self.num_bins = uniformity_weight, conf_weight, num_bins
 
-    def forward(self, pred_phasor, target_bins, dim_mag=None):
-        target_angle = target_bins.to(torch.float32) * (2.0 * math.pi / self.num_bins)
+    def forward(self, pred_phasor, target_bins, dim_mag=None, target_angle=None):
+        if target_angle is None:                                          # arm P: the bin's angle
+            target_angle = target_bins.to(torch.float32) * (2.0 * math.pi / self.num_bins)
         target_phasor = torch.stack([torch.cos(target_angle), torch.sin(target_angle)], dim=-1)
         cos_sim = (pred_phasor * target_phasor).sum(dim=-1)              # [B, D]
         phase_loss = (1.0 - cos_sim).mean()
@@ -110,11 +119,18 @@ class BinHead(nn.Module):
         return self.net(h).view(-1, self.hv_dim, self.num_bins)          # [B, hv_dim, num_bins]
 
     def loss(self, logits: torch.Tensor, target_bins: torch.Tensor):
-        ce = F.cross_entropy(logits.float().reshape(-1, self.num_bins), target_bins.long().reshape(-1))
+        """One bin a block ``[B, hv_dim]``, or arm B-D's three ``[B, hv_dim, 3]`` with 1/3 on each."""
+        if target_bins.dim() == logits.dim():                             # arm B-D: a soft target, bins that coincide add
+            logp = logits.float().log_softmax(dim=-1)
+            ce = -logp.gather(-1, target_bins.long()).mean()
+        else:
+            ce = F.cross_entropy(logits.float().reshape(-1, self.num_bins), target_bins.long().reshape(-1))
         total = ce / math.log(self.num_bins)
         with torch.no_grad():
             p = logits.float().softmax(dim=-1)
-            agree = (p.argmax(dim=-1) == target_bins.long()).float().mean()
+            top = p.argmax(dim=-1, keepdim=True)
+            t = target_bins.long() if target_bins.dim() == logits.dim() else target_bins.long().unsqueeze(-1)
+            agree = (top == t).any(dim=-1).float().mean()
         return total, {"total": total.detach(), "block_agreement": agree, "top_prob": p.max(dim=-1).values.mean()}
 
     @torch.no_grad()
@@ -126,9 +142,9 @@ class BinHead(nn.Module):
 
 
 def arm() -> str:
-    """``CB_QFHRR_HEAD``: "" (off), "P" (the paste's head) or "C" (one of 128 a block)."""
+    """``CB_QFHRR_HEAD``: "" (off), "P" (the paste's head), "C" (one of 128 a block), "B" or "BD" (a fact's slots)."""
     v = (os.environ.get("CB_QFHRR_HEAD") or "0").strip().upper()
-    return "" if v in ("", "0", "OFF") else "P" if v in ("1", "P") else "C" if v == "C" else ""
+    return "" if v in ("", "0", "OFF") else "P" if v in ("1", "P") else v if v in ("C", "B", "BD") else ""
 
 
 def head_from_env(in_dim: int):
@@ -137,11 +153,11 @@ def head_from_env(in_dim: int):
     if not which:
         return None, 0.0, None
     lam = float(os.environ.get("CB_QFHRR_LAMBDA") or 0.3)
-    if which == "C":
+    if which in BIN_ARMS:
         return BinHead(in_dim), lam, None
     loss = PhaseLoss(uniformity_weight=float(os.environ.get("CB_QFHRR_UNIF") or 0.0),
                      conf_weight=float(os.environ.get("CB_QFHRR_CONF") or 0.1))
     return PhaseHead(in_dim), lam, loss
 
 
-__all__ = ["BinHead", "PhaseHead", "PhaseLoss", "arm", "head_from_env"]
+__all__ = ["BIN_ARMS", "BinHead", "FACT_ARMS", "PhaseHead", "PhaseLoss", "arm", "head_from_env"]

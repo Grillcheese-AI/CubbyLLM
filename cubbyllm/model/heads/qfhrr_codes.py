@@ -11,6 +11,12 @@ labels, so it was not taken.
 nothing. So cleanup compares by equality: it picks the pool item whose bins equal the predicted bins on the most
 blocks, and a tie is wrong (``-1``), so a guess between two items is never read as a pick.
 
+**A fact's codes** (arm B, Cowork 2026-12-25 07:35): a relation's code is the seeded bins of ``"p:P<pid>"`` and the
+three role keys those of ``"role:s"``, ``"role:r"`` and ``"role:o"``. Binding adds the bins mod 128, as the store's
+circular convolution does on one-hot blocks (``exp_0146_bundle.py``'s ceiling). Arm B's target is each block's angle
+of the sum of the three bound phasors (``fact_angle``); arm B-D's, 1/3 at each bound bin (``fact_bins``). Unbinding
+subtracts the role (``unbind``).
+
 Wired: STANDALONE (order 0146's head reads it in ``qfhrr_phase.py``; the trainer's hook comes with the targets).
 """
 from __future__ import annotations
@@ -25,10 +31,44 @@ K, L = 80, 128          # the fast-word table's blocks and bins (fast_words.Fast
 KINDS = ("head_en", "head_fr", "alias_en", "alias_fr", "fact_en", "fact_fr")   # a mention's kind (item 3's targets)
 
 
+def seeded_bins(text: str, k: int = K, l: int = L) -> np.ndarray:  # noqa: E741
+    """The seeded bin a block for a namespaced text: BLAKE2b, then the seed's ``integers(0, l, k)``."""
+    digest = hashlib.blake2b(text.encode("utf-8"), digest_size=8).digest()
+    return np.random.default_rng(int.from_bytes(digest, "little") % (2**63)).integers(0, l, size=k).astype(np.uint8)
+
+
 def entity_bins(qid: str, k: int = K, l: int = L) -> np.ndarray:  # noqa: E741
     """T2: the seeded bin a block for ``"e:<QID>"`` -- the count's ``e_code``, bit for bit."""
-    digest = hashlib.blake2b(f"e:{qid}".encode("utf-8"), digest_size=8).digest()
-    return np.random.default_rng(int.from_bytes(digest, "little") % (2**63)).integers(0, l, size=k).astype(np.uint8)
+    return seeded_bins(f"e:{qid}", k, l)
+
+
+ROLES = {r: seeded_bins(f"role:{r}") for r in "sro"}          # subject, relation, object
+
+
+def relation_bins(pid: int) -> np.ndarray:
+    """A relation's code: the seeded bins of ``"p:P<pid>"``."""
+    return seeded_bins(f"p:P{int(pid)}")
+
+
+def bind(bins, role: str) -> np.ndarray:
+    """``bins`` bound to a role: each block's bin plus the role's, mod L."""
+    return ((np.asarray(bins, dtype=np.int64) + ROLES[role]) % L).astype(np.uint8)
+
+
+def unbind(angle, role: str) -> np.ndarray:
+    """An angle a block with the role taken off (arm B's read): the role's angle subtracted, mod 2 pi."""
+    return (np.asarray(angle, dtype=np.float64) - ROLES[role] * (2 * np.pi / L)) % (2 * np.pi)
+
+
+def fact_bins(s, r, o) -> np.ndarray:
+    """(..., K, 3) uint8: each slot's bound bins (arm B-D's target puts 1/3 on each; coinciding bins add)."""
+    return np.stack([bind(s, "s"), bind(r, "r"), bind(o, "o")], axis=-1)
+
+
+def fact_angle(s, r, o) -> np.ndarray:
+    """(..., K) float32: each block's angle of the sum of the three bound phasors, in [0, 2 pi) (arm B's target)."""
+    th = fact_bins(s, r, o).astype(np.float64) * (2 * np.pi / L)
+    return (np.arctan2(np.sin(th).sum(-1), np.cos(th).sum(-1)) % (2 * np.pi)).astype(np.float32)
 
 
 def pool_codes(qids) -> np.ndarray:
@@ -62,4 +102,5 @@ class Cleanup:
         return (int(top[0]) if len(top) == 1 else -1), best
 
 
-__all__ = ["Cleanup", "K", "KINDS", "L", "entity_bins", "pool_codes"]
+__all__ = ["Cleanup", "K", "KINDS", "L", "ROLES", "bind", "entity_bins", "fact_angle", "fact_bins", "pool_codes",
+           "relation_bins", "seeded_bins", "unbind"]

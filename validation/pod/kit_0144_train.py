@@ -226,7 +226,8 @@ def smoke_plan(plan: dict) -> dict:
             "rate": {"shapes": {"approved": {"CB_L": "4"}, "fallback": {"CB_L": "2"}},
                      "resume": {"steps": 40, "warmup": 2, "ckpt_min": 0}},
             "pair": {"steps": 8, "arms": {"tied": {"CB_L": "4", "CB_TIE_EMBED": "1"}, "separate": {"CB_L": "4"}}},
-            "qfhrr_0146": __import__("kit_0146_qfhrr").smoke_block()}
+            "qfhrr_0146": __import__("kit_0146_qfhrr").smoke_block(),
+            "qfhrr_0146_b": __import__("kit_0146_facts").smoke_block()}
 
 
 def smoke_inputs(work: str, remote) -> dict:

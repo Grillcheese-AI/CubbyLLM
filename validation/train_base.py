@@ -269,6 +269,11 @@ def _qfhrr():
     return qfhrr_train_0146
 
 
+def _q_extra(corpus) -> dict:
+    """A checkpoint's part from order 0146's hook (the run's count of each item); empty with the head off."""
+    return _qfhrr().extra() if getattr(corpus, "qfhrr", None) is not None else {}
+
+
 class Corpus:
     """Memmapped ``<source>.u32`` shards; the tail of each is validation. A shard with a
     ``<source>.pos.i16`` beside it carries a place per token (the spatial shard); windows
@@ -1035,6 +1040,8 @@ def train(dev):
     path = RESUME_FROM or ck.latest()
     if path:
         c = restore(path, model, opt, dev, meta)
+        if getattr(corpus, "qfhrr", None) is not None:   # order 0146: the run's count of each item, as it was saved
+            _qfhrr().restored(c)
         start, tokens_seen = c["step"], c.get("tokens_seen", 0)
         hours_before = c.get("train_hours", 0.0)
         sched = dict(c["sched"])
@@ -1205,11 +1212,11 @@ def train(dev):
             extra = {"tokens_seen": tokens_seen,
                      "train_hours": hours_before + (now - t_start) / 3600}
             if STABLE_END and not stable_saved and step >= sched["decay_start"]:
-                ck.save(payload(model, opt, step, meta, sched, extra), tag="stable_end")
+                ck.save(payload(model, opt, step, meta, sched, extra | _q_extra(corpus)), tag="stable_end")
                 stable_saved = True
                 last_ckpt = now
             elif (now - last_ckpt) / 60 >= CKPT_MIN:
-                ck.save(payload(model, opt, step, meta, sched, extra))
+                ck.save(payload(model, opt, step, meta, sched, extra | _q_extra(corpus)))
                 last_ckpt, last_saved = now, step
             if (now - t_start) / 3600 >= WALL_H:
                 print(f"  wall limit {WALL_H} h reached at step {step}; saving and stopping."
@@ -1225,7 +1232,7 @@ def train(dev):
         mlog.close()
         return
     extra = {"tokens_seen": tokens_seen,
-             "train_hours": hours_before + (time.perf_counter() - t_start) / 3600}
+             "train_hours": hours_before + (time.perf_counter() - t_start) / 3600} | _q_extra(corpus)
     if step != last_saved:
         ck.save(payload(model, opt, step, meta, sched, extra))
     if step >= sched["steps"]:
