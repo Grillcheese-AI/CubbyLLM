@@ -1,0 +1,4486 @@
+{
+ "served": {
+  "classes": {
+   "birthday_what": {
+    "answered, not judged": 1,
+    "right": 9
+   },
+   "birthday_when": {
+    "answered, not judged": 1,
+    "right": 9
+   },
+   "birthplace_of": {
+    "refused retrieval_exhausted": 9,
+    "refused plan_does_not_cover_question": 2,
+    "right": 9
+   },
+   "ctl_fr": {
+    "right": 28,
+    "changed": 1,
+    "refused retrieval_exhausted": 1
+   },
+   "dob_poss": {
+    "answered, not judged": 1,
+    "right": 9
+   },
+   "f_annee": {
+    "right": 10
+   },
+   "f_decede": {
+    "right": 10
+   },
+   "f_estceque": {
+    "right": 9,
+    "changed+right": 1
+   },
+   "f_natale": {
+    "right": 9,
+    "refused retrieval_exhausted": 1
+   },
+   "f_ou_fin": {
+    "right": 8,
+    "refused retrieval_exhausted": 2
+   },
+   "f_pass": {
+    "right": 8,
+    "refused retrieval_exhausted": 2
+   },
+   "f_ville": {
+    "right": 10
+   }
+  },
+  "kills": [],
+  "changed": [
+   {
+    "id": "a59_seen_ne_008",
+    "text": "Où est né Thomás Grob ?",
+    "first": true,
+    "against": "fr0159_stage_2026-12-25",
+    "was": [
+     "Santiago",
+     null,
+     "right"
+    ],
+    "now": [
+     null,
+     "retrieval_exhausted",
+     "refused retrieval_exhausted"
+    ]
+   },
+   {
+    "id": "a59_unseen_00_000",
+    "text": "Dans quelle ville est né Maurice Barreau ?",
+    "first": true,
+    "against": "fr0159_stage_2026-12-25",
+    "was": [
+     null,
+     "no_plan",
+     "refused no_plan"
+    ],
+    "now": [
+     "Cuq",
+     null,
+     "right"
+    ]
+   },
+   {
+    "id": "a59_unseen_00_001",
+    "text": "Dans quelle ville est né Nikolaus Harnoncourt ?",
+    "first": true,
+    "against": "fr0159_stage_2026-12-25",
+    "was": [
+     null,
+     "no_plan",
+     "refused no_plan"
+    ],
+    "now": [
+     "Berlin",
+     null,
+     "right"
+    ]
+   },
+   {
+    "id": "a59_unseen_00_002",
+    "text": "Dans quelle ville est né Ludvig Kornerup ?",
+    "first": true,
+    "against": "fr0159_stage_2026-12-25",
+    "was": [
+     null,
+     "ambiguous_relation",
+     "refused ambiguous_relation"
+    ],
+    "now": [
+     "Frederiksberg",
+     null,
+     "right"
+    ]
+   },
+   {
+    "id": "a59_unseen_00_003",
+    "text": "Dans quelle ville est né Joshua Crane ?",
+    "first": true,
+    "against": "fr0159_stage_2026-12-25",
+    "was": [
+     null,
+     "no_plan",
+     "refused no_plan"
+    ],
+    "now": [
+     "Brookline",
+     null,
+     "right"
+    ]
+   },
+   {
+    "id": "a59_unseen_00_004",
+    "text": "Dans quelle ville est né Petteri Rasi ?",
+    "first": true,
+    "against": "fr0159_stage_2026-12-25",
+    "was": [
+     null,
+     "ambiguous_relation",
+     "refused ambiguous_relation"
+    ],
+    "now": [
+     "Kuopio",
+     null,
+     "right"
+    ]
+   },
+   {
+    "id": "a59_unseen_00_005",
+    "text": "Dans quelle ville est né Ferdinando Mezzasoma ?",
+    "first": true,
+    "against": "fr0159_stage_2026-12-25",
+    "was": [
+     null,
+     "no_plan",
+     "refused no_plan"
+    ],
+    "now": [
+     "Rome",
+     null,
+     "right"
+    ]
+   },
+   {
+    "id": "a59_unseen_00_006",
+    "text": "Dans quelle ville est né Júlio Isidro ?",
+    "first": true,
+    "against": "fr0159_stage_2026-12-25",
+    "was": [
+     null,
+     "ambiguous_relation",
+     "refused ambiguous_relation"
+    ],
+    "now": [
+     "Lisbon",
+     null,
+     "right"
+    ]
+   },
+   {
+    "id": "a59_unseen_00_007",
+    "text": "Dans quelle ville est né Zabihollah Rezaee ?",
+    "first": true,
+    "against": "fr0159_stage_2026-12-25",
+    "was": [
+     null,
+     "emit_error: unknown slot $N1",
+     "refused emit_error: unknown slot $N1"
+    ],
+    "now": [
+     "Isfahan",
+     null,
+     "right"
+    ]
+   },
+   {
+    "id": "a59_unseen_00_008",
+    "text": "Dans quelle ville est né Lars Sæter ?",
+    "first": true,
+    "against": "fr0159_stage_2026-12-25",
+    "was": [
+     null,
+     "ambiguous_relation",
+     "refused ambiguous_relation"
+    ],
+    "now": [
+     "Surnadal Municipality",
+     null,
+     "right"
+    ]
+   },
+   {
+    "id": "a59_unseen_00_009",
+    "text": "Dans quelle ville est né Tetsundo Iwakuni ?",
+    "first": true,
+    "against": "fr0159_stage_2026-12-25",
+    "was": [
+     null,
+     "no_plan",
+     "refused no_plan"
+    ],
+    "now": [
+     "Osaka",
+     null,
+     "right"
+    ]
+   },
+   {
+    "id": "a59_unseen_01_000",
+    "text": "Meritxell Mas est née où ?",
+    "first": true,
+    "against": "fr0159_stage_2026-12-25",
+    "was": [
+     null,
+     "ambiguous_relation",
+     "refused ambiguous_relation"
+    ],
+    "now": [
+     "Granollers",
+     null,
+     "right"
+    ]
+   },
+   {
+    "id": "a59_unseen_01_001",
+    "text": "Genny Uzoma est née où ?",
+    "first": true,
+    "against": "fr0159_stage_2026-12-25",
+    "was": [
+     null,
+     "ambiguous_relation",
+     "refused ambiguous_relation"
+    ],
+    "now": [
+     "Nigeria",
+     null,
+     "right"
+    ]
+   },
+   {
+    "id": "a59_unseen_01_002",
+    "text": "Yutaka Ohashi est né où ?",
+    "first": true,
+    "against": "fr0159_stage_2026-12-25",
+    "was": [
+     null,
+     "ambiguous_relation",
+     "refused ambiguous_relation"
+    ],
+    "now": [
+     null,
+     "retrieval_exhausted",
+     "refused retrieval_exhausted"
+    ]
+   },
+   {
+    "id": "a59_unseen_01_003",
+    "text": "Charles Sainctelette est né où ?",
+    "first": true,
+    "against": "fr0159_stage_2026-12-25",
+    "was": [
+     null,
+     "no_plan",
+     "refused no_plan"
+    ],
+    "now": [
+     "Brussels",
+     null,
+     "right"
+    ]
+   },
+   {
+    "id": "a59_unseen_01_004",
+    "text": "Don Vogan est né où ?",
+    "first": true,
+    "against": "fr0159_stage_2026-12-25",
+    "was": [
+     null,
+     "ambiguous_relation",
+     "refused ambiguous_relation"
+    ],
+    "now": [
+     "Regina",
+     null,
+     "right"
+    ]
+   },
+   {
+    "id": "a59_unseen_01_005",
+    "text": "Xia Xinyi est née où ?",
+    "first": true,
+    "against": "fr0159_stage_2026-12-25",
+    "was": [
+     null,
+     "ambiguous_relation",
+     "refused ambiguous_relation"
+    ],
+    "now": [
+     "Ürümqi",
+     null,
+     "right"
+    ]
+   },
+   {
+    "id": "a59_unseen_01_006",
+    "text": "Iván Domínguez est né où ?",
+    "first": true,
+    "against": "fr0159_stage_2026-12-25",
+    "was": [
+     null,
+     "ambiguous_relation",
+     "refused ambiguous_relation"
+    ],
+    "now": [
+     null,
+     "retrieval_exhausted",
+     "refused retrieval_exhausted"
+    ]
+   },
+   {
+    "id": "a59_unseen_01_007",
+    "text": "Albina Africano est née où ?",
+    "first": true,
+    "against": "fr0159_stage_2026-12-25",
+    "was": [
+     null,
+     "ambiguous_relation",
+     "refused ambiguous_relation"
+    ],
+    "now": [
+     "Luanda",
+     null,
+     "right"
+    ]
+   },
+   {
+    "id": "a59_unseen_01_008",
+    "text": "Robert Chabbal est né où ?",
+    "first": true,
+    "against": "fr0159_stage_2026-12-25",
+    "was": [
+     null,
+     "ambiguous_relation",
+     "refused ambiguous_relation"
+    ],
+    "now": [
+     "Nîmes",
+     null,
+     "right"
+    ]
+   },
+   {
+    "id": "a59_unseen_01_009",
+    "text": "Gianni Vernetti est né où ?",
+    "first": true,
+    "against": "fr0159_stage_2026-12-25",
+    "was": [
+     null,
+     "ambiguous_relation",
+     "refused ambiguous_relation"
+    ],
+    "now": [
+     "Turin",
+     null,
+     "right"
+    ]
+   },
+   {
+    "id": "a59_unseen_02_000",
+    "text": "Où est-ce que Zenia Stampe est née ?",
+    "first": true,
+    "against": "fr0159_stage_2026-12-25",
+    "was": [
+     null,
+     "plan_does_not_cover_question",
+     "refused plan_does_not_cover_question"
+    ],
+    "now": [
+     "Roskilde",
+     null,
+     "right"
+    ]
+   },
+   {
+    "id": "a59_unseen_02_001",
+    "text": "Où est-ce que Franco Davín est né ?",
+    "first": true,
+    "against": "fr0159_stage_2026-12-25",
+    "was": [
+     null,
+     "plan_does_not_cover_question",
+     "refused plan_does_not_cover_question"
+    ],
+    "now": [
+     "Pehuajó",
+     null,
+     "right"
+    ]
+   },
+   {
+    "id": "a59_unseen_02_002",
+    "text": "Où est-ce que Éric Elena est né ?",
+    "first": true,
+    "against": "fr0159_stage_2026-12-25",
+    "was": [
+     null,
+     "plan_does_not_cover_question",
+     "refused plan_does_not_cover_question"
+    ],
+    "now": [
+     "Monaco",
+     null,
+     "right"
+    ]
+   },
+   {
+    "id": "a59_unseen_02_003",
+    "text": "Où est-ce que Marty Malone est né ?",
+    "first": true,
+    "against": "fr0159_stage_2026-12-25",
+    "was": [
+     null,
+     "plan_does_not_cover_question",
+     "refused plan_does_not_cover_question"
+    ],
+    "now": [
+     "Appleton",
+     null,
+     "right"
+    ]
+   },
+   {
+    "id": "a59_unseen_02_004",
+    "text": "Où est-ce que Judith Rodin est née ?",
+    "first": true,
+    "against": "fr0159_stage_2026-12-25",
+    "was": [
+     null,
+     "plan_does_not_cover_question",
+     "refused plan_does_not_cover_question"
+    ],
+    "now": [
+     "Philadelphia",
+     null,
+     "right"
+    ]
+   },
+   {
+    "id": "a59_unseen_02_005",
+    "text": "Où est-ce que Nong Zhigao est né ?",
+    "first": true,
+    "against": "fr0159_stage_2026-12-25",
+    "was": [
+     null,
+     "emit_error: unknown slot $N1",
+     "refused emit_error: unknown slot $N1"
+    ],
+    "now": [
+     "Quảng Uyên",
+     null,
+     "right"
+    ]
+   },
+   {
+    "id": "a59_unseen_02_006",
+    "text": "Où est-ce que Marina Chepurkova est née ?",
+    "first": true,
+    "against": "fr0159_stage_2026-12-25",
+    "was": [
+     null,
+     "plan_does_not_cover_question",
+     "refused plan_does_not_cover_question"
+    ],
+    "now": [
+     "Moscow",
+     null,
+     "right"
+    ]
+   },
+   {
+    "id": "a59_unseen_02_007",
+    "text": "Où est-ce que Kengo Kotani est né ?",
+    "first": true,
+    "against": "fr0159_stage_2026-12-25",
+    "was": [
+     null,
+     "plan_does_not_cover_question",
+     "refused plan_does_not_cover_question"
+    ],
+    "now": [
+     null,
+     "ambiguous_hop",
+     "changed+right"
+    ]
+   },
+   {
+    "id": "a59_unseen_02_008",
+    "text": "Où est-ce que Daryna Maxymets est née ?",
+    "first": true,
+    "against": "fr0159_stage_2026-12-25",
+    "was": [
+     null,
+     "plan_does_not_cover_question",
+     "refused plan_does_not_cover_question"
+    ],
+    "now": [
+     "Potelych",
+     null,
+     "right"
+    ]
+   },
+   {
+    "id": "a59_unseen_02_009",
+    "text": "Où est-ce que Mostafa Musallami est né ?",
+    "first": true,
+    "against": "fr0159_stage_2026-12-25",
+    "was": [
+     null,
+     "plan_does_not_cover_question",
+     "refused plan_does_not_cover_question"
+    ],
+    "now": [
+     "Iran",
+     null,
+     "right"
+    ]
+   },
+   {
+    "id": "a59_unseen_03_000",
+    "text": "Quelle est la ville natale de Helga Liné ?",
+    "first": true,
+    "against": "fr0159_stage_2026-12-25",
+    "was": [
+     null,
+     "plan_does_not_cover_question",
+     "refused plan_does_not_cover_question"
+    ],
+    "now": [
+     "Berlin",
+     null,
+     "right"
+    ]
+   },
+   {
+    "id": "a59_unseen_03_001",
+    "text": "Quelle est la ville natale de Pierre Érard ?",
+    "first": true,
+    "against": "fr0159_stage_2026-12-25",
+    "was": [
+     null,
+     "plan_does_not_cover_question",
+     "refused plan_does_not_cover_question"
+    ],
+    "now": [
+     "Paris",
+     null,
+     "right"
+    ]
+   },
+   {
+    "id": "a59_unseen_03_002",
+    "text": "Quelle est la ville natale de Parit Watcharasindhu ?",
+    "first": true,
+    "against": "fr0159_stage_2026-12-25",
+    "was": [
+     null,
+     "plan_does_not_cover_question",
+     "refused plan_does_not_cover_question"
+    ],
+    "now": [
+     "Bangkok",
+     null,
+     "right"
+    ]
+   },
+   {
+    "id": "a59_unseen_03_003",
+    "text": "Quelle est la ville natale de Amir Kubura ?",
+    "first": true,
+    "against": "fr0159_stage_2026-12-25",
+    "was": [
+     null,
+     "plan_does_not_cover_question",
+     "refused plan_does_not_cover_question"
+    ],
+    "now": [
+     "Kakanj",
+     null,
+     "right"
+    ]
+   },
+   {
+    "id": "a59_unseen_03_004",
+    "text": "Quelle est la ville natale de Martí Vilà ?",
+    "first": true,
+    "against": "fr0159_stage_2026-12-25",
+    "was": [
+     null,
+     "plan_does_not_cover_question",
+     "refused plan_does_not_cover_question"
+    ],
+    "now": [
+     "Berga",
+     null,
+     "right"
+    ]
+   },
+   {
+    "id": "a59_unseen_03_005",
+    "text": "Quelle est la ville natale de Sofia Barclay ?",
+    "first": true,
+    "against": "fr0159_stage_2026-12-25",
+    "was": [
+     null,
+     "plan_does_not_cover_question",
+     "refused plan_does_not_cover_question"
+    ],
+    "now": [
+     "Westminster",
+     null,
+     "right"
+    ]
+   },
+   {
+    "id": "a59_unseen_03_006",
+    "text": "Quelle est la ville natale de Takayuki Takabayashi ?",
+    "first": true,
+    "against": "fr0159_stage_2026-12-25",
+    "was": [
+     null,
+     "plan_does_not_cover_question",
+     "refused plan_does_not_cover_question"
+    ],
+    "now": [
+     "Kanagawa Prefecture",
+     null,
+     "right"
+    ]
+   },
+   {
+    "id": "a59_unseen_03_007",
+    "text": "Quelle est la ville natale de Abdula Bagamayev ?",
+    "first": true,
+    "against": "fr0159_stage_2026-12-25",
+    "was": [
+     null,
+     "plan_does_not_cover_question",
+     "refused plan_does_not_cover_question"
+    ],
+    "now": [
+     "Nyagan",
+     null,
+     "right"
+    ]
+   },
+   {
+    "id": "a59_unseen_03_008",
+    "text": "Quelle est la ville natale de Robin Fontes ?",
+    "first": true,
+    "against": "fr0159_stage_2026-12-25",
+    "was": [
+     null,
+     "plan_does_not_cover_question",
+     "refused plan_does_not_cover_question"
+    ],
+    "now": [
+     "Washington",
+     null,
+     "right"
+    ]
+   },
+   {
+    "id": "a59_unseen_03_009",
+    "text": "Quelle est la ville natale de Tiémoko Konaté ?",
+    "first": true,
+    "against": "fr0159_stage_2026-12-25",
+    "was": [
+     null,
+     "plan_does_not_cover_question",
+     "refused plan_does_not_cover_question"
+    ],
+    "now": [
+     null,
+     "retrieval_exhausted",
+     "refused retrieval_exhausted"
+    ]
+   },
+   {
+    "id": "a59_unseen_04_000",
+    "text": "Où est décédé Bernhard Ankermann ?",
+    "first": true,
+    "against": "fr0159_stage_2026-12-25",
+    "was": [
+     null,
+     "entity_unresolved",
+     "refused entity_unresolved"
+    ],
+    "now": [
+     "Berlin",
+     null,
+     "right"
+    ]
+   },
+   {
+    "id": "a59_unseen_04_001",
+    "text": "Où est décédé Douglas Baulch ?",
+    "first": true,
+    "against": "fr0159_stage_2026-12-25",
+    "was": [
+     null,
+     "entity_unresolved",
+     "refused entity_unresolved"
+    ],
+    "now": [
+     "Melbourne",
+     null,
+     "right"
+    ]
+   },
+   {
+    "id": "a59_unseen_04_002",
+    "text": "Où est décédé Jack Bilbo ?",
+    "first": true,
+    "against": "fr0159_stage_2026-12-25",
+    "was": [
+     null,
+     "entity_unresolved",
+     "refused entity_unresolved"
+    ],
+    "now": [
+     "Berlin",
+     null,
+     "right"
+    ]
+   },
+   {
+    "id": "a59_unseen_04_003",
+    "text": "Où est décédé Mustafa Toptchubachov ?",
+    "first": true,
+    "against": "fr0159_stage_2026-12-25",
+    "was": [
+     null,
+     "entity_unresolved",
+     "refused entity_unresolved"
+    ],
+    "now": [
+     "Baku",
+     null,
+     "right"
+    ]
+   },
+   {
+    "id": "a59_unseen_04_004",
+    "text": "Où est décédé Theunis Theodorus ?",
+    "first": true,
+    "against": "fr0159_stage_2026-12-25",
+    "was": [
+     null,
+     "entity_unresolved",
+     "refused entity_unresolved"
+    ],
+    "now": [
+     "Potchefstroom",
+     null,
+     "right"
+    ]
+   },
+   {
+    "id": "a59_unseen_04_005",
+    "text": "Où est décédé Gordon Persons ?",
+    "first": true,
+    "against": "fr0159_stage_2026-12-25",
+    "was": [
+     null,
+     "entity_unresolved",
+     "refused entity_unresolved"
+    ],
+    "now": [
+     "Montgomery",
+     null,
+     "right"
+    ]
+   },
+   {
+    "id": "a59_unseen_04_006",
+    "text": "Où est décédée Miriam Nesbitt ?",
+    "first": true,
+    "against": "fr0159_stage_2026-12-25",
+    "was": [
+     null,
+     "entity_unresolved",
+     "refused entity_unresolved"
+    ],
+    "now": [
+     "Hollywood",
+     null,
+     "right"
+    ]
+   },
+   {
+    "id": "a59_unseen_04_007",
+    "text": "Où est décédé Ed Robson ?",
+    "first": true,
+    "against": "fr0159_stage_2026-12-25",
+    "was": [
+     null,
+     "entity_unresolved",
+     "refused entity_unresolved"
+    ],
+    "now": [
+     "Hexham",
+     null,
+     "right"
+    ]
+   },
+   {
+    "id": "a59_unseen_04_008",
+    "text": "Où est décédé Hillis Layne ?",
+    "first": true,
+    "against": "fr0159_stage_2026-12-25",
+    "was": [
+     null,
+     "entity_unresolved",
+     "refused entity_unresolved"
+    ],
+    "now": [
+     "Signal Mountain",
+     null,
+     "right"
+    ]
+   },
+   {
+    "id": "a59_unseen_04_009",
+    "text": "Où est décédé Simon Bellaïche ?",
+    "first": true,
+    "against": "fr0159_stage_2026-12-25",
+    "was": [
+     null,
+     "entity_unresolved",
+     "refused entity_unresolved"
+    ],
+    "now": [
+     "Tunis",
+     null,
+     "right"
+    ]
+   },
+   {
+    "id": "a59_unseen_05_000",
+    "text": "En quelle année est né Michael Trajkovski ?",
+    "first": true,
+    "against": "fr0159_stage_2026-12-25",
+    "was": [
+     null,
+     "no_plan",
+     "refused no_plan"
+    ],
+    "now": [
+     "1997-05-19",
+     null,
+     "right"
+    ]
+   },
+   {
+    "id": "a59_unseen_05_001",
+    "text": "En quelle année est né Michael Detlefsen ?",
+    "first": true,
+    "against": "fr0159_stage_2026-12-25",
+    "was": [
+     null,
+     "no_plan",
+     "refused no_plan"
+    ],
+    "now": [
+     "1948-10-20",
+     null,
+     "right"
+    ]
+   },
+   {
+    "id": "a59_unseen_05_002",
+    "text": "En quelle année est née Jane Broadbent ?",
+    "first": true,
+    "against": "fr0159_stage_2026-12-25",
+    "was": [
+     null,
+     "no_plan",
+     "refused no_plan"
+    ],
+    "now": [
+     "1952-03-03",
+     null,
+     "right"
+    ]
+   },
+   {
+    "id": "a59_unseen_05_003",
+    "text": "En quelle année est né Georges Freiburghaus ?",
+    "first": true,
+    "against": "fr0159_stage_2026-12-25",
+    "was": [
+     null,
+     "no_plan",
+     "refused no_plan"
+    ],
+    "now": [
+     "1927-07-11",
+     null,
+     "right"
+    ]
+   },
+   {
+    "id": "a59_unseen_05_004",
+    "text": "En quelle année est né Braulio Estima ?",
+    "first": true,
+    "against": "fr0159_stage_2026-12-25",
+    "was": [
+     null,
+     "no_plan",
+     "refused no_plan"
+    ],
+    "now": [
+     "1980-06-10",
+     null,
+     "right"
+    ]
+   },
+   {
+    "id": "a59_unseen_05_005",
+    "text": "En quelle année est né Brett Hauer ?",
+    "first": true,
+    "against": "fr0159_stage_2026-12-25",
+    "was": [
+     null,
+     "no_plan",
+     "refused no_plan"
+    ],
+    "now": [
+     "1971-07-11",
+     null,
+     "right"
+    ]
+   },
+   {
+    "id": "a59_unseen_05_006",
+    "text": "En quelle année est né Fabio Maggi ?",
+    "first": true,
+    "against": "fr0159_stage_2026-12-25",
+    "was": [
+     null,
+     "no_plan",
+     "refused no_plan"
+    ],
+    "now": [
+     "1975-01-30",
+     null,
+     "right"
+    ]
+   },
+   {
+    "id": "a59_unseen_05_007",
+    "text": "En quelle année est née Cecilia Colledge ?",
+    "first": true,
+    "against": "fr0159_stage_2026-12-25",
+    "was": [
+     null,
+     "plan_does_not_cover_question",
+     "refused plan_does_not_cover_question"
+    ],
+    "now": [
+     "1920-11-28",
+     null,
+     "right"
+    ]
+   },
+   {
+    "id": "a59_unseen_05_008",
+    "text": "En quelle année est né Eric Gates ?",
+    "first": true,
+    "against": "fr0159_stage_2026-12-25",
+    "was": [
+     null,
+     "no_plan",
+     "refused no_plan"
+    ],
+    "now": [
+     "1955-06-28",
+     null,
+     "right"
+    ]
+   },
+   {
+    "id": "a59_unseen_05_009",
+    "text": "En quelle année est né Emil Bovin ?",
+    "first": true,
+    "against": "fr0159_stage_2026-12-25",
+    "was": [
+     null,
+     "no_plan",
+     "refused no_plan"
+    ],
+    "now": [
+     "1868-08-19",
+     null,
+     "right"
+    ]
+   },
+   {
+    "id": "a59_unseen_06_000",
+    "text": "What is the birthplace of Madiha Kotb?",
+    "first": true,
+    "against": "fr0159_stage_2026-12-25",
+    "was": [
+     null,
+     "time_mismatch",
+     "refused time_mismatch"
+    ],
+    "now": [
+     null,
+     "retrieval_exhausted",
+     "refused retrieval_exhausted"
+    ]
+   },
+   {
+    "id": "a59_unseen_06_001",
+    "text": "What is the birthplace of John Salka?",
+    "first": true,
+    "against": "fr0159_stage_2026-12-25",
+    "was": [
+     null,
+     "time_mismatch",
+     "refused time_mismatch"
+    ],
+    "now": [
+     null,
+     "retrieval_exhausted",
+     "refused retrieval_exhausted"
+    ]
+   },
+   {
+    "id": "a59_unseen_06_002",
+    "text": "What is the birthplace of Liezel Huber?",
+    "first": true,
+    "against": "fr0159_stage_2026-12-25",
+    "was": [
+     null,
+     "time_mismatch",
+     "refused time_mismatch"
+    ],
+    "now": [
+     null,
+     "retrieval_exhausted",
+     "refused retrieval_exhausted"
+    ]
+   },
+   {
+    "id": "a59_unseen_06_003",
+    "text": "What is the birthplace of Andy Currier?",
+    "first": true,
+    "against": "fr0159_stage_2026-12-25",
+    "was": [
+     null,
+     "time_mismatch",
+     "refused time_mismatch"
+    ],
+    "now": [
+     null,
+     "plan_does_not_cover_question",
+     "refused plan_does_not_cover_question"
+    ]
+   },
+   {
+    "id": "a59_unseen_06_004",
+    "text": "What is the birthplace of Rosmarie Pamer?",
+    "first": true,
+    "against": "fr0159_stage_2026-12-25",
+    "was": [
+     null,
+     "time_mismatch",
+     "refused time_mismatch"
+    ],
+    "now": [
+     null,
+     "retrieval_exhausted",
+     "refused retrieval_exhausted"
+    ]
+   },
+   {
+    "id": "a59_unseen_06_005",
+    "text": "What is the birthplace of Hans Spaan?",
+    "first": true,
+    "against": "fr0159_stage_2026-12-25",
+    "was": [
+     null,
+     "time_mismatch",
+     "refused time_mismatch"
+    ],
+    "now": [
+     null,
+     "retrieval_exhausted",
+     "refused retrieval_exhausted"
+    ]
+   },
+   {
+    "id": "a59_unseen_06_006",
+    "text": "What is the birthplace of Stefano Quintarelli?",
+    "first": true,
+    "against": "fr0159_stage_2026-12-25",
+    "was": [
+     null,
+     "time_mismatch",
+     "refused time_mismatch"
+    ],
+    "now": [
+     null,
+     "retrieval_exhausted",
+     "refused retrieval_exhausted"
+    ]
+   },
+   {
+    "id": "a59_unseen_06_007",
+    "text": "What is the birthplace of Werner Thierfelder?",
+    "first": true,
+    "against": "fr0159_stage_2026-12-25",
+    "was": [
+     null,
+     "time_mismatch",
+     "refused time_mismatch"
+    ],
+    "now": [
+     null,
+     "retrieval_exhausted",
+     "refused retrieval_exhausted"
+    ]
+   },
+   {
+    "id": "a59_unseen_06_008",
+    "text": "What is the birthplace of Rudolf Sremec?",
+    "first": true,
+    "against": "fr0159_stage_2026-12-25",
+    "was": [
+     null,
+     "time_mismatch",
+     "refused time_mismatch"
+    ],
+    "now": [
+     null,
+     "retrieval_exhausted",
+     "refused retrieval_exhausted"
+    ]
+   },
+   {
+    "id": "a59_unseen_06_009",
+    "text": "What is the birthplace of Natalia Boyarskaya?",
+    "first": true,
+    "against": "fr0159_stage_2026-12-25",
+    "was": [
+     null,
+     "time_mismatch",
+     "refused time_mismatch"
+    ],
+    "now": [
+     null,
+     "retrieval_exhausted",
+     "refused retrieval_exhausted"
+    ]
+   },
+   {
+    "id": "a59_unseen_07_000",
+    "text": "Where did Frantz Liouville pass away?",
+    "first": true,
+    "against": "fr0159_stage_2026-12-25",
+    "was": [
+     null,
+     "no_plan",
+     "refused no_plan"
+    ],
+    "now": [
+     "15th arrondissement of Paris",
+     null,
+     "right"
+    ]
+   },
+   {
+    "id": "a59_unseen_07_001",
+    "text": "Where did Adolf Láng pass away?",
+    "first": true,
+    "against": "fr0159_stage_2026-12-25",
+    "was": [
+     null,
+     "no_plan",
+     "refused no_plan"
+    ],
+    "now": [
+     null,
+     "retrieval_exhausted",
+     "refused retrieval_exhausted"
+    ]
+   },
+   {
+    "id": "a59_unseen_07_002",
+    "text": "Where did George Fanto pass away?",
+    "first": true,
+    "against": "fr0159_stage_2026-12-25",
+    "was": [
+     null,
+     "no_plan",
+     "refused no_plan"
+    ],
+    "now": [
+     "Stamford",
+     null,
+     "right"
+    ]
+   },
+   {
+    "id": "a59_unseen_07_003",
+    "text": "Where did Bill Aylett pass away?",
+    "first": true,
+    "against": "fr0159_stage_2026-12-25",
+    "was": [
+     null,
+     "no_plan",
+     "refused no_plan"
+    ],
+    "now": [
+     "Palm Beach",
+     null,
+     "right"
+    ]
+   },
+   {
+    "id": "a59_unseen_07_004",
+    "text": "Where did Nélida Bilbao pass away?",
+    "first": true,
+    "against": "fr0159_stage_2026-12-25",
+    "was": [
+     null,
+     "emit_error: unknown slot $N1",
+     "refused emit_error: unknown slot $N1"
+    ],
+    "now": [
+     "Buenos Aires",
+     null,
+     "right"
+    ]
+   },
+   {
+    "id": "a59_unseen_07_005",
+    "text": "Where did Natalie Myburgh pass away?",
+    "first": true,
+    "against": "fr0159_stage_2026-12-25",
+    "was": [
+     null,
+     "no_plan",
+     "refused no_plan"
+    ],
+    "now": [
+     "Knysna",
+     null,
+     "right"
+    ]
+   },
+   {
+    "id": "a59_unseen_07_006",
+    "text": "Where did Norbert Christian pass away?",
+    "first": true,
+    "against": "fr0159_stage_2026-12-25",
+    "was": [
+     null,
+     "emit_error: unknown slot $N1",
+     "refused emit_error: unknown slot $N1"
+    ],
+    "now": [
+     "Berlin",
+     null,
+     "right"
+    ]
+   },
+   {
+    "id": "a59_unseen_07_007",
+    "text": "Where did Victor Razafimahatratra pass away?",
+    "first": true,
+    "against": "fr0159_stage_2026-12-25",
+    "was": [
+     null,
+     "no_plan",
+     "refused no_plan"
+    ],
+    "now": [
+     "Antananarivo",
+     null,
+     "right"
+    ]
+   },
+   {
+    "id": "a59_unseen_07_008",
+    "text": "Where did Cyrille Besset pass away?",
+    "first": true,
+    "against": "fr0159_stage_2026-12-25",
+    "was": [
+     null,
+     "emit_error: unknown slot $N1",
+     "refused emit_error: unknown slot $N1"
+    ],
+    "now": [
+     null,
+     "retrieval_exhausted",
+     "refused retrieval_exhausted"
+    ]
+   },
+   {
+    "id": "a59_unseen_07_009",
+    "text": "Where did Julien Cosmao pass away?",
+    "first": true,
+    "against": "fr0159_stage_2026-12-25",
+    "was": [
+     null,
+     "no_plan",
+     "refused no_plan"
+    ],
+    "now": [
+     "Brest",
+     null,
+     "right"
+    ]
+   },
+   {
+    "id": "p59_birthplace_000",
+    "text": "What is the birthplace of Madiha Kotb?",
+    "first": false,
+    "against": "probe0159_noun_2026-12-25",
+    "was": [
+     null,
+     "retrieval_exhausted",
+     "refused retrieval_exhausted"
+    ],
+    "now": [
+     "Giza",
+     null,
+     "right"
+    ]
+   },
+   {
+    "id": "p59_birthday_what_000",
+    "text": "What is Madiha Kotb's birthday?",
+    "first": false,
+    "against": "probe0159_noun_2026-12-25",
+    "was": [
+     null,
+     "time_mismatch",
+     "refused time_mismatch"
+    ],
+    "now": [
+     "1953",
+     null,
+     "answered, not judged"
+    ]
+   },
+   {
+    "id": "p59_birthday_when_000",
+    "text": "When is Madiha Kotb's birthday?",
+    "first": false,
+    "against": "probe0159_noun_2026-12-25",
+    "was": [
+     null,
+     "time_mismatch",
+     "refused time_mismatch"
+    ],
+    "now": [
+     "1953",
+     null,
+     "answered, not judged"
+    ]
+   },
+   {
+    "id": "p59_dob_possessive_000",
+    "text": "What is Madiha Kotb's date of birth?",
+    "first": false,
+    "against": "probe0159_noun_2026-12-25",
+    "was": [
+     null,
+     "plan_does_not_cover_question",
+     "refused plan_does_not_cover_question"
+    ],
+    "now": [
+     "1953",
+     null,
+     "answered, not judged"
+    ]
+   },
+   {
+    "id": "p59_birthplace_001",
+    "text": "What is the birthplace of John Salka?",
+    "first": false,
+    "against": "probe0159_noun_2026-12-25",
+    "was": [
+     null,
+     "retrieval_exhausted",
+     "refused retrieval_exhausted"
+    ],
+    "now": [
+     "Utica",
+     null,
+     "right"
+    ]
+   },
+   {
+    "id": "p59_birthday_what_001",
+    "text": "What is John Salka's birthday?",
+    "first": false,
+    "against": "probe0159_noun_2026-12-25",
+    "was": [
+     null,
+     "time_mismatch",
+     "refused time_mismatch"
+    ],
+    "now": [
+     "1954-11-14",
+     null,
+     "right"
+    ]
+   },
+   {
+    "id": "p59_birthday_when_001",
+    "text": "When is John Salka's birthday?",
+    "first": false,
+    "against": "probe0159_noun_2026-12-25",
+    "was": [
+     null,
+     "time_mismatch",
+     "refused time_mismatch"
+    ],
+    "now": [
+     "1954-11-14",
+     null,
+     "right"
+    ]
+   },
+   {
+    "id": "p59_dob_possessive_001",
+    "text": "What is John Salka's date of birth?",
+    "first": false,
+    "against": "probe0159_noun_2026-12-25",
+    "was": [
+     null,
+     "plan_does_not_cover_question",
+     "refused plan_does_not_cover_question"
+    ],
+    "now": [
+     "1954-11-14",
+     null,
+     "right"
+    ]
+   },
+   {
+    "id": "p59_birthplace_002",
+    "text": "What is the birthplace of Liezel Huber?",
+    "first": false,
+    "against": "probe0159_noun_2026-12-25",
+    "was": [
+     null,
+     "retrieval_exhausted",
+     "refused retrieval_exhausted"
+    ],
+    "now": [
+     "Durban",
+     null,
+     "right"
+    ]
+   },
+   {
+    "id": "p59_birthday_what_002",
+    "text": "What is Liezel Huber's birthday?",
+    "first": false,
+    "against": "probe0159_noun_2026-12-25",
+    "was": [
+     null,
+     "time_mismatch",
+     "refused time_mismatch"
+    ],
+    "now": [
+     "1976-08-21",
+     null,
+     "right"
+    ]
+   },
+   {
+    "id": "p59_birthday_when_002",
+    "text": "When is Liezel Huber's birthday?",
+    "first": false,
+    "against": "probe0159_noun_2026-12-25",
+    "was": [
+     null,
+     "time_mismatch",
+     "refused time_mismatch"
+    ],
+    "now": [
+     "1976-08-21",
+     null,
+     "right"
+    ]
+   },
+   {
+    "id": "p59_dob_possessive_002",
+    "text": "What is Liezel Huber's date of birth?",
+    "first": false,
+    "against": "probe0159_noun_2026-12-25",
+    "was": [
+     null,
+     "plan_does_not_cover_question",
+     "refused plan_does_not_cover_question"
+    ],
+    "now": [
+     "1976-08-21",
+     null,
+     "right"
+    ]
+   },
+   {
+    "id": "p59_birthday_what_003",
+    "text": "What is Andy Currier's birthday?",
+    "first": false,
+    "against": "probe0159_noun_2026-12-25",
+    "was": [
+     null,
+     "time_mismatch",
+     "refused time_mismatch"
+    ],
+    "now": [
+     "1966-04-08",
+     null,
+     "right"
+    ]
+   },
+   {
+    "id": "p59_birthday_when_003",
+    "text": "When is Andy Currier's birthday?",
+    "first": false,
+    "against": "probe0159_noun_2026-12-25",
+    "was": [
+     null,
+     "time_mismatch",
+     "refused time_mismatch"
+    ],
+    "now": [
+     "1966-04-08",
+     null,
+     "right"
+    ]
+   },
+   {
+    "id": "p59_dob_possessive_003",
+    "text": "What is Andy Currier's date of birth?",
+    "first": false,
+    "against": "probe0159_noun_2026-12-25",
+    "was": [
+     null,
+     "unknown_relation",
+     "refused unknown_relation"
+    ],
+    "now": [
+     "1966-04-08",
+     null,
+     "right"
+    ]
+   },
+   {
+    "id": "p59_birthplace_004",
+    "text": "What is the birthplace of Rosmarie Pamer?",
+    "first": false,
+    "against": "probe0159_noun_2026-12-25",
+    "was": [
+     null,
+     "retrieval_exhausted",
+     "refused retrieval_exhausted"
+    ],
+    "now": [
+     "Merano",
+     null,
+     "right"
+    ]
+   },
+   {
+    "id": "p59_birthday_what_004",
+    "text": "What is Rosmarie Pamer's birthday?",
+    "first": false,
+    "against": "probe0159_noun_2026-12-25",
+    "was": [
+     null,
+     "time_mismatch",
+     "refused time_mismatch"
+    ],
+    "now": [
+     "1971-03-19",
+     null,
+     "right"
+    ]
+   },
+   {
+    "id": "p59_birthday_when_004",
+    "text": "When is Rosmarie Pamer's birthday?",
+    "first": false,
+    "against": "probe0159_noun_2026-12-25",
+    "was": [
+     null,
+     "time_mismatch",
+     "refused time_mismatch"
+    ],
+    "now": [
+     "1971-03-19",
+     null,
+     "right"
+    ]
+   },
+   {
+    "id": "p59_dob_possessive_004",
+    "text": "What is Rosmarie Pamer's date of birth?",
+    "first": false,
+    "against": "probe0159_noun_2026-12-25",
+    "was": [
+     null,
+     "plan_does_not_cover_question",
+     "refused plan_does_not_cover_question"
+    ],
+    "now": [
+     "1971-03-19",
+     null,
+     "right"
+    ]
+   },
+   {
+    "id": "p59_birthplace_005",
+    "text": "What is the birthplace of Hans Spaan?",
+    "first": false,
+    "against": "probe0159_noun_2026-12-25",
+    "was": [
+     null,
+     "retrieval_exhausted",
+     "refused retrieval_exhausted"
+    ],
+    "now": [
+     "Assen",
+     null,
+     "right"
+    ]
+   },
+   {
+    "id": "p59_birthday_what_005",
+    "text": "What is Hans Spaan's birthday?",
+    "first": false,
+    "against": "probe0159_noun_2026-12-25",
+    "was": [
+     null,
+     "time_mismatch",
+     "refused time_mismatch"
+    ],
+    "now": [
+     "1958-12-24",
+     null,
+     "right"
+    ]
+   },
+   {
+    "id": "p59_birthday_when_005",
+    "text": "When is Hans Spaan's birthday?",
+    "first": false,
+    "against": "probe0159_noun_2026-12-25",
+    "was": [
+     null,
+     "time_mismatch",
+     "refused time_mismatch"
+    ],
+    "now": [
+     "1958-12-24",
+     null,
+     "right"
+    ]
+   },
+   {
+    "id": "p59_dob_possessive_005",
+    "text": "What is Hans Spaan's date of birth?",
+    "first": false,
+    "against": "probe0159_noun_2026-12-25",
+    "was": [
+     null,
+     "plan_does_not_cover_question",
+     "refused plan_does_not_cover_question"
+    ],
+    "now": [
+     "1958-12-24",
+     null,
+     "right"
+    ]
+   },
+   {
+    "id": "p59_birthplace_006",
+    "text": "What is the birthplace of Stefano Quintarelli?",
+    "first": false,
+    "against": "probe0159_noun_2026-12-25",
+    "was": [
+     null,
+     "retrieval_exhausted",
+     "refused retrieval_exhausted"
+    ],
+    "now": [
+     "Negrar di Valpolicella",
+     null,
+     "right"
+    ]
+   },
+   {
+    "id": "p59_birthday_what_006",
+    "text": "What is Stefano Quintarelli's birthday?",
+    "first": false,
+    "against": "probe0159_noun_2026-12-25",
+    "was": [
+     null,
+     "time_mismatch",
+     "refused time_mismatch"
+    ],
+    "now": [
+     "1965-06-14",
+     null,
+     "right"
+    ]
+   },
+   {
+    "id": "p59_birthday_when_006",
+    "text": "When is Stefano Quintarelli's birthday?",
+    "first": false,
+    "against": "probe0159_noun_2026-12-25",
+    "was": [
+     null,
+     "time_mismatch",
+     "refused time_mismatch"
+    ],
+    "now": [
+     "1965-06-14",
+     null,
+     "right"
+    ]
+   },
+   {
+    "id": "p59_dob_possessive_006",
+    "text": "What is Stefano Quintarelli's date of birth?",
+    "first": false,
+    "against": "probe0159_noun_2026-12-25",
+    "was": [
+     null,
+     "plan_does_not_cover_question",
+     "refused plan_does_not_cover_question"
+    ],
+    "now": [
+     "1965-06-14",
+     null,
+     "right"
+    ]
+   },
+   {
+    "id": "p59_birthplace_007",
+    "text": "What is the birthplace of Werner Thierfelder?",
+    "first": false,
+    "against": "probe0159_noun_2026-12-25",
+    "was": [
+     null,
+     "retrieval_exhausted",
+     "refused retrieval_exhausted"
+    ],
+    "now": [
+     "Berlin",
+     null,
+     "right"
+    ]
+   },
+   {
+    "id": "p59_birthday_what_007",
+    "text": "What is Werner Thierfelder's birthday?",
+    "first": false,
+    "against": "probe0159_noun_2026-12-25",
+    "was": [
+     null,
+     "time_mismatch",
+     "refused time_mismatch"
+    ],
+    "now": [
+     "1915-12-24",
+     null,
+     "right"
+    ]
+   },
+   {
+    "id": "p59_birthday_when_007",
+    "text": "When is Werner Thierfelder's birthday?",
+    "first": false,
+    "against": "probe0159_noun_2026-12-25",
+    "was": [
+     null,
+     "time_mismatch",
+     "refused time_mismatch"
+    ],
+    "now": [
+     "1915-12-24",
+     null,
+     "right"
+    ]
+   },
+   {
+    "id": "p59_dob_possessive_007",
+    "text": "What is Werner Thierfelder's date of birth?",
+    "first": false,
+    "against": "probe0159_noun_2026-12-25",
+    "was": [
+     null,
+     "plan_does_not_cover_question",
+     "refused plan_does_not_cover_question"
+    ],
+    "now": [
+     "1915-12-24",
+     null,
+     "right"
+    ]
+   },
+   {
+    "id": "p59_birthplace_008",
+    "text": "What is the birthplace of Rudolf Sremec?",
+    "first": false,
+    "against": "probe0159_noun_2026-12-25",
+    "was": [
+     null,
+     "time_mismatch",
+     "refused time_mismatch"
+    ],
+    "now": [
+     "Vinkovci",
+     null,
+     "right"
+    ]
+   },
+   {
+    "id": "p59_birthday_what_008",
+    "text": "What is Rudolf Sremec's birthday?",
+    "first": false,
+    "against": "probe0159_noun_2026-12-25",
+    "was": [
+     null,
+     "time_mismatch",
+     "refused time_mismatch"
+    ],
+    "now": [
+     "1909-08-18",
+     null,
+     "right"
+    ]
+   },
+   {
+    "id": "p59_birthday_when_008",
+    "text": "When is Rudolf Sremec's birthday?",
+    "first": false,
+    "against": "probe0159_noun_2026-12-25",
+    "was": [
+     null,
+     "time_mismatch",
+     "refused time_mismatch"
+    ],
+    "now": [
+     "1909-08-18",
+     null,
+     "right"
+    ]
+   },
+   {
+    "id": "p59_dob_possessive_008",
+    "text": "What is Rudolf Sremec's date of birth?",
+    "first": false,
+    "against": "probe0159_noun_2026-12-25",
+    "was": [
+     null,
+     "plan_does_not_cover_question",
+     "refused plan_does_not_cover_question"
+    ],
+    "now": [
+     "1909-08-18",
+     null,
+     "right"
+    ]
+   },
+   {
+    "id": "p59_birthplace_009",
+    "text": "What is the birthplace of Natalia Boyarskaya?",
+    "first": false,
+    "against": "probe0159_noun_2026-12-25",
+    "was": [
+     null,
+     "retrieval_exhausted",
+     "refused retrieval_exhausted"
+    ],
+    "now": [
+     "Priargunsk",
+     null,
+     "right"
+    ]
+   },
+   {
+    "id": "p59_birthday_what_009",
+    "text": "What is Natalia Boyarskaya's birthday?",
+    "first": false,
+    "against": "probe0159_noun_2026-12-25",
+    "was": [
+     null,
+     "time_mismatch",
+     "refused time_mismatch"
+    ],
+    "now": [
+     "1983-02-27",
+     null,
+     "right"
+    ]
+   },
+   {
+    "id": "p59_birthday_when_009",
+    "text": "When is Natalia Boyarskaya's birthday?",
+    "first": false,
+    "against": "probe0159_noun_2026-12-25",
+    "was": [
+     null,
+     "time_mismatch",
+     "refused time_mismatch"
+    ],
+    "now": [
+     "1983-02-27",
+     null,
+     "right"
+    ]
+   },
+   {
+    "id": "p59_dob_possessive_009",
+    "text": "What is Natalia Boyarskaya's date of birth?",
+    "first": false,
+    "against": "probe0159_noun_2026-12-25",
+    "was": [
+     null,
+     "plan_does_not_cover_question",
+     "refused plan_does_not_cover_question"
+    ],
+    "now": [
+     "1983-02-27",
+     null,
+     "right"
+    ]
+   }
+  ],
+  "not the store's": [
+   {
+    "id": "a59_seen_ne_001",
+    "text": "Où est né Fred Testot ?",
+    "said": [
+     "Boulogne-Billancourt"
+    ],
+    "outcome": "changed",
+    "verified": true,
+    "store": {
+     "id": "Q241567",
+     "names": [
+      "Porti Vechju",
+      "Portivecchju",
+      "Portivech",
+      "Portivechju",
+      "Porto Vecch'",
+      "Porto Vecchio",
+      "Porto-Vec",
+      "Porto-Vecchio",
+      "Portovecchio"
+     ]
+    },
+    "first": true
+   },
+   {
+    "id": "a59_unseen_02_007",
+    "text": "Où est-ce que Kengo Kotani est né ?",
+    "said": [
+     "Kagoshima Prefecture",
+     "Hioki"
+    ],
+    "outcome": "changed+right",
+    "verified": false,
+    "store": {
+     "id": "Q15701",
+     "names": [
+      "Kagoshima",
+      "Kagoshima Prefecture",
+      "préfecture de Kagoshima"
+     ]
+    },
+    "first": true
+   },
+   {
+    "id": "p59_birthday_what_000",
+    "text": "What is Madiha Kotb's birthday?",
+    "said": [
+     "1953"
+    ],
+    "outcome": "answered, not judged",
+    "verified": true,
+    "store": null,
+    "first": false
+   },
+   {
+    "id": "p59_birthday_when_000",
+    "text": "When is Madiha Kotb's birthday?",
+    "said": [
+     "1953"
+    ],
+    "outcome": "answered, not judged",
+    "verified": true,
+    "store": null,
+    "first": false
+   },
+   {
+    "id": "p59_dob_possessive_000",
+    "text": "What is Madiha Kotb's date of birth?",
+    "said": [
+     "1953"
+    ],
+    "outcome": "answered, not judged",
+    "verified": true,
+    "store": null,
+    "first": false
+   }
+  ],
+  "refused": [
+   {
+    "id": "a59_seen_ne_008",
+    "text": "Où est né Thomás Grob ?",
+    "reason": "retrieval_exhausted",
+    "first": true,
+    "path": [
+     "plan: place of birth . Thomás Grob",
+     "walk: refused . retrieval_exhausted",
+     "plan: birthplace . Thomás Grob",
+     "walk: refused . retrieval_exhausted",
+     "fetch: wikidata <- Thomás Grob (0)",
+     "answer: refused: retrieval_exhausted"
+    ],
+    "learned": []
+   },
+   {
+    "id": "a59_unseen_01_002",
+    "text": "Yutaka Ohashi est né où ?",
+    "reason": "retrieval_exhausted",
+    "first": true,
+    "path": [
+     "plan: place of birth . Yutaka Ohashi",
+     "walk: refused . retrieval_exhausted",
+     "plan: birthplace . Yutaka Ohashi",
+     "walk: refused . retrieval_exhausted",
+     "fetch: wikidata <- Yutaka Ohashi (0)",
+     "answer: refused: retrieval_exhausted"
+    ],
+    "learned": []
+   },
+   {
+    "id": "a59_unseen_01_006",
+    "text": "Iván Domínguez est né où ?",
+    "reason": "retrieval_exhausted",
+    "first": true,
+    "path": [
+     "plan: place of birth . Iván Domínguez",
+     "walk: refused . retrieval_exhausted",
+     "plan: birthplace . Iván Domínguez",
+     "walk: refused . retrieval_exhausted",
+     "fetch: wikidata <- Iván Domínguez (0)",
+     "answer: refused: retrieval_exhausted"
+    ],
+    "learned": []
+   },
+   {
+    "id": "a59_unseen_03_009",
+    "text": "Quelle est la ville natale de Tiémoko Konaté ?",
+    "reason": "retrieval_exhausted",
+    "first": true,
+    "path": [
+     "plan: place of birth . Tiémoko Konaté",
+     "walk: refused . retrieval_exhausted",
+     "plan: birthplace . Tiémoko Konaté",
+     "walk: refused . retrieval_exhausted",
+     "fetch: wikidata <- Tiémoko Konaté (0)",
+     "answer: refused: retrieval_exhausted"
+    ],
+    "learned": []
+   },
+   {
+    "id": "a59_unseen_06_000",
+    "text": "What is the birthplace of Madiha Kotb?",
+    "reason": "retrieval_exhausted",
+    "first": true,
+    "path": [
+     "plan: birthplace . madiha kotb",
+     "walk: refused . retrieval_exhausted",
+     "plan: place of birth . madiha kotb",
+     "walk: refused . retrieval_exhausted",
+     "fetch: wikidata <- madiha kotb (11)",
+     "plan: birthplace . madiha kotb",
+     "walk: refused . retrieval_exhausted",
+     "answer: refused: retrieval_exhausted"
+    ],
+    "learned": [
+     "Giza is the place of birth of Madiha Kotb",
+     "female is the sex or gender of Madiha Kotb",
+     "The American University in Cairo is the educated at of Madiha Kotb"
+    ]
+   },
+   {
+    "id": "a59_unseen_06_001",
+    "text": "What is the birthplace of John Salka?",
+    "reason": "retrieval_exhausted",
+    "first": true,
+    "path": [
+     "plan: birthplace . john salka",
+     "walk: refused . retrieval_exhausted",
+     "plan: place of birth . john salka",
+     "walk: refused . retrieval_exhausted",
+     "fetch: wikidata <- john salka (11)",
+     "plan: birthplace . john salka",
+     "walk: refused . retrieval_exhausted",
+     "answer: refused: retrieval_exhausted"
+    ],
+    "learned": [
+     "Utica is the place of birth of John Salka",
+     "male is the sex or gender of John Salka",
+     "politician is the occupation of John Salka"
+    ]
+   },
+   {
+    "id": "a59_unseen_06_002",
+    "text": "What is the birthplace of Liezel Huber?",
+    "reason": "retrieval_exhausted",
+    "first": true,
+    "path": [
+     "plan: birthplace . liezel huber",
+     "walk: refused . retrieval_exhausted",
+     "plan: place of birth . liezel huber",
+     "walk: refused . retrieval_exhausted",
+     "fetch: wikidata <- liezel huber (24)",
+     "plan: birthplace . liezel huber",
+     "walk: refused . retrieval_exhausted",
+     "answer: refused: retrieval_exhausted"
+    ],
+    "learned": [
+     "Durban is the place of birth of Liezel Huber",
+     "female is the sex or gender of Liezel Huber",
+     "tennis player is the occupation of Liezel Huber"
+    ]
+   },
+   {
+    "id": "a59_unseen_06_003",
+    "text": "What is the birthplace of Andy Currier?",
+    "reason": "plan_does_not_cover_question",
+    "first": true,
+    "path": [
+     "plan: foster . andy",
+     "walk: refused . plan_does_not_cover_question",
+     "answer: refused: plan_does_not_cover_question"
+    ],
+    "learned": []
+   },
+   {
+    "id": "a59_unseen_06_004",
+    "text": "What is the birthplace of Rosmarie Pamer?",
+    "reason": "retrieval_exhausted",
+    "first": true,
+    "path": [
+     "plan: birthplace . rosmarie pamer",
+     "walk: refused . retrieval_exhausted",
+     "plan: place of birth . rosmarie pamer",
+     "walk: refused . retrieval_exhausted",
+     "fetch: wikidata <- rosmarie pamer (16)",
+     "plan: birthplace . rosmarie pamer",
+     "walk: refused . retrieval_exhausted",
+     "answer: refused: retrieval_exhausted"
+    ],
+    "learned": [
+     "Merano is the place of birth of Rosmarie Pamer",
+     "female is the sex or gender of Rosmarie Pamer",
+     "1971-03-19 is the date of birth of Rosmarie Pamer"
+    ]
+   },
+   {
+    "id": "a59_unseen_06_005",
+    "text": "What is the birthplace of Hans Spaan?",
+    "reason": "retrieval_exhausted",
+    "first": true,
+    "path": [
+     "plan: birthplace . hans spaan",
+     "walk: refused . retrieval_exhausted",
+     "plan: place of birth . hans spaan",
+     "walk: refused . retrieval_exhausted",
+     "fetch: wikidata <- hans spaan (9)",
+     "plan: birthplace . hans spaan",
+     "walk: refused . retrieval_exhausted",
+     "answer: refused: retrieval_exhausted"
+    ],
+    "learned": [
+     "Assen is the place of birth of Hans Spaan",
+     "male is the sex or gender of Hans Spaan",
+     "1958-12-24 is the date of birth of Hans Spaan"
+    ]
+   },
+   {
+    "id": "a59_unseen_06_006",
+    "text": "What is the birthplace of Stefano Quintarelli?",
+    "reason": "retrieval_exhausted",
+    "first": true,
+    "path": [
+     "plan: birthplace . stefano quintarelli",
+     "walk: refused . retrieval_exhausted",
+     "plan: place of birth . stefano quintarelli",
+     "walk: refused . retrieval_exhausted",
+     "fetch: wikidata <- stefano quintarelli (19)",
+     "plan: birthplace . stefano quintarelli",
+     "walk: refused . retrieval_exhausted",
+     "answer: refused: retrieval_exhausted"
+    ],
+    "learned": [
+     "Negrar di Valpolicella is the place of birth of Stefano Quintarelli",
+     "male is the sex or gender of Stefano Quintarelli",
+     "Stefano Quintarelli is the Commons category of Stefano Quintarelli"
+    ]
+   },
+   {
+    "id": "a59_unseen_06_007",
+    "text": "What is the birthplace of Werner Thierfelder?",
+    "reason": "retrieval_exhausted",
+    "first": true,
+    "path": [
+     "plan: birthplace . werner thierfelder",
+     "walk: refused . retrieval_exhausted",
+     "plan: place of birth . werner thierfelder",
+     "walk: refused . retrieval_exhausted",
+     "fetch: wikidata <- werner thierfelder (10)",
+     "plan: birthplace . werner thierfelder",
+     "walk: refused . retrieval_exhausted",
+     "answer: refused: retrieval_exhausted"
+    ],
+    "learned": [
+     "Berlin is the place of birth of Werner Thierfelder",
+     "Landsberg am Lech is the place of death of Werner Thierfelder",
+     "1944-07-18 is the date of death of Werner Thierfelder"
+    ]
+   },
+   {
+    "id": "a59_unseen_06_008",
+    "text": "What is the birthplace of Rudolf Sremec?",
+    "reason": "retrieval_exhausted",
+    "first": true,
+    "path": [
+     "plan: birthplace . rudolf sremec",
+     "walk: refused . retrieval_exhausted",
+     "plan: place of birth . rudolf sremec",
+     "walk: refused . retrieval_exhausted",
+     "fetch: wikidata <- rudolf sremec (12)",
+     "plan: birthplace . rudolf sremec",
+     "walk: refused . retrieval_exhausted",
+     "answer: refused: retrieval_exhausted"
+    ],
+    "learned": [
+     "Vinkovci is the place of birth of Rudolf Sremec",
+     "1909-08-18 is the date of birth of Rudolf Sremec",
+     "1999-08-16 is the date of death of Rudolf Sremec"
+    ]
+   },
+   {
+    "id": "a59_unseen_06_009",
+    "text": "What is the birthplace of Natalia Boyarskaya?",
+    "reason": "retrieval_exhausted",
+    "first": true,
+    "path": [
+     "plan: birthplace . natalia boyarskaya",
+     "walk: refused . retrieval_exhausted",
+     "plan: place of birth . natalia boyarskaya",
+     "walk: refused . retrieval_exhausted",
+     "fetch: wikidata <- natalia boyarskaya (25)",
+     "plan: birthplace . natalia boyarskaya",
+     "walk: refused . retrieval_exhausted",
+     "answer: refused: retrieval_exhausted"
+    ],
+    "learned": [
+     "Priargunsk is the place of birth of Natalia Boyarskaya",
+     "1983-02-27 is the date of birth of Natalia Boyarskaya",
+     "Natalia is the given name of Natalia Boyarskaya"
+    ]
+   },
+   {
+    "id": "a59_unseen_07_001",
+    "text": "Where did Adolf Láng pass away?",
+    "reason": "retrieval_exhausted",
+    "first": true,
+    "path": [
+     "plan: place of death . Adolf Láng",
+     "walk: refused . retrieval_exhausted",
+     "fetch: wikidata <- Adolf Láng (0)",
+     "answer: refused: retrieval_exhausted"
+    ],
+    "learned": []
+   },
+   {
+    "id": "a59_unseen_07_008",
+    "text": "Where did Cyrille Besset pass away?",
+    "reason": "retrieval_exhausted",
+    "first": true,
+    "path": [
+     "plan: place of death . Cyrille Besset",
+     "walk: refused . retrieval_exhausted",
+     "fetch: wikidata <- Cyrille Besset (0)",
+     "answer: refused: retrieval_exhausted"
+    ],
+    "learned": []
+   },
+   {
+    "id": "p59_birthplace_003",
+    "text": "What is the birthplace of Andy Currier?",
+    "reason": "plan_does_not_cover_question",
+    "first": false,
+    "path": [
+     "plan: foster . andy",
+     "walk: refused . plan_does_not_cover_question",
+     "answer: refused: plan_does_not_cover_question"
+    ],
+    "learned": []
+   }
+  ]
+ },
+ "stage": {
+  "classes": {
+   "birthday_what": {
+    "answered, not judged": 1,
+    "right": 9
+   },
+   "birthday_when": {
+    "answered, not judged": 1,
+    "right": 9
+   },
+   "birthplace_of": {
+    "right": 18,
+    "changed": 2
+   },
+   "ctl_fr": {
+    "right": 29,
+    "changed": 1
+   },
+   "dob_poss": {
+    "answered, not judged": 1,
+    "right": 9
+   },
+   "f_annee": {
+    "right": 10
+   },
+   "f_decede": {
+    "right": 10
+   },
+   "f_estceque": {
+    "right": 9,
+    "changed": 1
+   },
+   "f_natale": {
+    "right": 10
+   },
+   "f_ou_fin": {
+    "right": 10
+   },
+   "f_pass": {
+    "right": 10
+   },
+   "f_ville": {
+    "right": 10
+   }
+  },
+  "kills": [],
+  "changed": [
+   {
+    "id": "a59_unseen_00_000",
+    "text": "Dans quelle ville est né Maurice Barreau ?",
+    "first": true,
+    "against": "fr0159_stage_2026-12-25",
+    "was": [
+     null,
+     "no_plan",
+     "refused no_plan"
+    ],
+    "now": [
+     "Cuq",
+     null,
+     "right"
+    ]
+   },
+   {
+    "id": "a59_unseen_00_001",
+    "text": "Dans quelle ville est né Nikolaus Harnoncourt ?",
+    "first": true,
+    "against": "fr0159_stage_2026-12-25",
+    "was": [
+     null,
+     "no_plan",
+     "refused no_plan"
+    ],
+    "now": [
+     "Berlin",
+     null,
+     "right"
+    ]
+   },
+   {
+    "id": "a59_unseen_00_002",
+    "text": "Dans quelle ville est né Ludvig Kornerup ?",
+    "first": true,
+    "against": "fr0159_stage_2026-12-25",
+    "was": [
+     null,
+     "ambiguous_relation",
+     "refused ambiguous_relation"
+    ],
+    "now": [
+     "Frederiksberg",
+     null,
+     "right"
+    ]
+   },
+   {
+    "id": "a59_unseen_00_003",
+    "text": "Dans quelle ville est né Joshua Crane ?",
+    "first": true,
+    "against": "fr0159_stage_2026-12-25",
+    "was": [
+     null,
+     "no_plan",
+     "refused no_plan"
+    ],
+    "now": [
+     "Brookline",
+     null,
+     "right"
+    ]
+   },
+   {
+    "id": "a59_unseen_00_004",
+    "text": "Dans quelle ville est né Petteri Rasi ?",
+    "first": true,
+    "against": "fr0159_stage_2026-12-25",
+    "was": [
+     null,
+     "ambiguous_relation",
+     "refused ambiguous_relation"
+    ],
+    "now": [
+     "Kuopio",
+     null,
+     "right"
+    ]
+   },
+   {
+    "id": "a59_unseen_00_005",
+    "text": "Dans quelle ville est né Ferdinando Mezzasoma ?",
+    "first": true,
+    "against": "fr0159_stage_2026-12-25",
+    "was": [
+     null,
+     "no_plan",
+     "refused no_plan"
+    ],
+    "now": [
+     "Rome",
+     null,
+     "right"
+    ]
+   },
+   {
+    "id": "a59_unseen_00_006",
+    "text": "Dans quelle ville est né Júlio Isidro ?",
+    "first": true,
+    "against": "fr0159_stage_2026-12-25",
+    "was": [
+     null,
+     "ambiguous_relation",
+     "refused ambiguous_relation"
+    ],
+    "now": [
+     "Lisbon",
+     null,
+     "right"
+    ]
+   },
+   {
+    "id": "a59_unseen_00_007",
+    "text": "Dans quelle ville est né Zabihollah Rezaee ?",
+    "first": true,
+    "against": "fr0159_stage_2026-12-25",
+    "was": [
+     null,
+     "emit_error: unknown slot $N1",
+     "refused emit_error: unknown slot $N1"
+    ],
+    "now": [
+     "Isfahan",
+     null,
+     "right"
+    ]
+   },
+   {
+    "id": "a59_unseen_00_008",
+    "text": "Dans quelle ville est né Lars Sæter ?",
+    "first": true,
+    "against": "fr0159_stage_2026-12-25",
+    "was": [
+     null,
+     "ambiguous_relation",
+     "refused ambiguous_relation"
+    ],
+    "now": [
+     "Surnadal Municipality",
+     null,
+     "right"
+    ]
+   },
+   {
+    "id": "a59_unseen_00_009",
+    "text": "Dans quelle ville est né Tetsundo Iwakuni ?",
+    "first": true,
+    "against": "fr0159_stage_2026-12-25",
+    "was": [
+     null,
+     "no_plan",
+     "refused no_plan"
+    ],
+    "now": [
+     "Osaka",
+     null,
+     "right"
+    ]
+   },
+   {
+    "id": "a59_unseen_01_000",
+    "text": "Meritxell Mas est née où ?",
+    "first": true,
+    "against": "fr0159_stage_2026-12-25",
+    "was": [
+     null,
+     "ambiguous_relation",
+     "refused ambiguous_relation"
+    ],
+    "now": [
+     "Granollers",
+     null,
+     "right"
+    ]
+   },
+   {
+    "id": "a59_unseen_01_001",
+    "text": "Genny Uzoma est née où ?",
+    "first": true,
+    "against": "fr0159_stage_2026-12-25",
+    "was": [
+     null,
+     "ambiguous_relation",
+     "refused ambiguous_relation"
+    ],
+    "now": [
+     "Nigeria",
+     null,
+     "right"
+    ]
+   },
+   {
+    "id": "a59_unseen_01_002",
+    "text": "Yutaka Ohashi est né où ?",
+    "first": true,
+    "against": "fr0159_stage_2026-12-25",
+    "was": [
+     null,
+     "ambiguous_relation",
+     "refused ambiguous_relation"
+    ],
+    "now": [
+     "Hiroshima",
+     null,
+     "right"
+    ]
+   },
+   {
+    "id": "a59_unseen_01_003",
+    "text": "Charles Sainctelette est né où ?",
+    "first": true,
+    "against": "fr0159_stage_2026-12-25",
+    "was": [
+     null,
+     "no_plan",
+     "refused no_plan"
+    ],
+    "now": [
+     "Brussels",
+     null,
+     "right"
+    ]
+   },
+   {
+    "id": "a59_unseen_01_004",
+    "text": "Don Vogan est né où ?",
+    "first": true,
+    "against": "fr0159_stage_2026-12-25",
+    "was": [
+     null,
+     "ambiguous_relation",
+     "refused ambiguous_relation"
+    ],
+    "now": [
+     "Regina",
+     null,
+     "right"
+    ]
+   },
+   {
+    "id": "a59_unseen_01_005",
+    "text": "Xia Xinyi est née où ?",
+    "first": true,
+    "against": "fr0159_stage_2026-12-25",
+    "was": [
+     null,
+     "ambiguous_relation",
+     "refused ambiguous_relation"
+    ],
+    "now": [
+     "Ürümqi",
+     null,
+     "right"
+    ]
+   },
+   {
+    "id": "a59_unseen_01_006",
+    "text": "Iván Domínguez est né où ?",
+    "first": true,
+    "against": "fr0159_stage_2026-12-25",
+    "was": [
+     null,
+     "ambiguous_relation",
+     "refused ambiguous_relation"
+    ],
+    "now": [
+     "Havana",
+     null,
+     "right"
+    ]
+   },
+   {
+    "id": "a59_unseen_01_007",
+    "text": "Albina Africano est née où ?",
+    "first": true,
+    "against": "fr0159_stage_2026-12-25",
+    "was": [
+     null,
+     "ambiguous_relation",
+     "refused ambiguous_relation"
+    ],
+    "now": [
+     "Luanda",
+     null,
+     "right"
+    ]
+   },
+   {
+    "id": "a59_unseen_01_008",
+    "text": "Robert Chabbal est né où ?",
+    "first": true,
+    "against": "fr0159_stage_2026-12-25",
+    "was": [
+     null,
+     "ambiguous_relation",
+     "refused ambiguous_relation"
+    ],
+    "now": [
+     "Nîmes",
+     null,
+     "right"
+    ]
+   },
+   {
+    "id": "a59_unseen_01_009",
+    "text": "Gianni Vernetti est né où ?",
+    "first": true,
+    "against": "fr0159_stage_2026-12-25",
+    "was": [
+     null,
+     "ambiguous_relation",
+     "refused ambiguous_relation"
+    ],
+    "now": [
+     "Turin",
+     null,
+     "right"
+    ]
+   },
+   {
+    "id": "a59_unseen_02_000",
+    "text": "Où est-ce que Zenia Stampe est née ?",
+    "first": true,
+    "against": "fr0159_stage_2026-12-25",
+    "was": [
+     null,
+     "plan_does_not_cover_question",
+     "refused plan_does_not_cover_question"
+    ],
+    "now": [
+     "Roskilde",
+     null,
+     "right"
+    ]
+   },
+   {
+    "id": "a59_unseen_02_001",
+    "text": "Où est-ce que Franco Davín est né ?",
+    "first": true,
+    "against": "fr0159_stage_2026-12-25",
+    "was": [
+     null,
+     "plan_does_not_cover_question",
+     "refused plan_does_not_cover_question"
+    ],
+    "now": [
+     "Pehuajó",
+     null,
+     "right"
+    ]
+   },
+   {
+    "id": "a59_unseen_02_002",
+    "text": "Où est-ce que Éric Elena est né ?",
+    "first": true,
+    "against": "fr0159_stage_2026-12-25",
+    "was": [
+     null,
+     "plan_does_not_cover_question",
+     "refused plan_does_not_cover_question"
+    ],
+    "now": [
+     "Monaco",
+     null,
+     "right"
+    ]
+   },
+   {
+    "id": "a59_unseen_02_003",
+    "text": "Où est-ce que Marty Malone est né ?",
+    "first": true,
+    "against": "fr0159_stage_2026-12-25",
+    "was": [
+     null,
+     "plan_does_not_cover_question",
+     "refused plan_does_not_cover_question"
+    ],
+    "now": [
+     "Appleton",
+     null,
+     "right"
+    ]
+   },
+   {
+    "id": "a59_unseen_02_004",
+    "text": "Où est-ce que Judith Rodin est née ?",
+    "first": true,
+    "against": "fr0159_stage_2026-12-25",
+    "was": [
+     null,
+     "plan_does_not_cover_question",
+     "refused plan_does_not_cover_question"
+    ],
+    "now": [
+     "Philadelphia",
+     null,
+     "right"
+    ]
+   },
+   {
+    "id": "a59_unseen_02_005",
+    "text": "Où est-ce que Nong Zhigao est né ?",
+    "first": true,
+    "against": "fr0159_stage_2026-12-25",
+    "was": [
+     null,
+     "emit_error: unknown slot $N1",
+     "refused emit_error: unknown slot $N1"
+    ],
+    "now": [
+     "Quảng Uyên",
+     null,
+     "right"
+    ]
+   },
+   {
+    "id": "a59_unseen_02_006",
+    "text": "Où est-ce que Marina Chepurkova est née ?",
+    "first": true,
+    "against": "fr0159_stage_2026-12-25",
+    "was": [
+     null,
+     "plan_does_not_cover_question",
+     "refused plan_does_not_cover_question"
+    ],
+    "now": [
+     "Moscow",
+     null,
+     "right"
+    ]
+   },
+   {
+    "id": "a59_unseen_02_007",
+    "text": "Où est-ce que Kengo Kotani est né ?",
+    "first": true,
+    "against": "fr0159_stage_2026-12-25",
+    "was": [
+     null,
+     "plan_does_not_cover_question",
+     "refused plan_does_not_cover_question"
+    ],
+    "now": [
+     "Hioki",
+     null,
+     "changed"
+    ]
+   },
+   {
+    "id": "a59_unseen_02_008",
+    "text": "Où est-ce que Daryna Maxymets est née ?",
+    "first": true,
+    "against": "fr0159_stage_2026-12-25",
+    "was": [
+     null,
+     "plan_does_not_cover_question",
+     "refused plan_does_not_cover_question"
+    ],
+    "now": [
+     "Potelych",
+     null,
+     "right"
+    ]
+   },
+   {
+    "id": "a59_unseen_02_009",
+    "text": "Où est-ce que Mostafa Musallami est né ?",
+    "first": true,
+    "against": "fr0159_stage_2026-12-25",
+    "was": [
+     null,
+     "plan_does_not_cover_question",
+     "refused plan_does_not_cover_question"
+    ],
+    "now": [
+     "Iran",
+     null,
+     "right"
+    ]
+   },
+   {
+    "id": "a59_unseen_03_000",
+    "text": "Quelle est la ville natale de Helga Liné ?",
+    "first": true,
+    "against": "fr0159_stage_2026-12-25",
+    "was": [
+     null,
+     "plan_does_not_cover_question",
+     "refused plan_does_not_cover_question"
+    ],
+    "now": [
+     "Berlin",
+     null,
+     "right"
+    ]
+   },
+   {
+    "id": "a59_unseen_03_001",
+    "text": "Quelle est la ville natale de Pierre Érard ?",
+    "first": true,
+    "against": "fr0159_stage_2026-12-25",
+    "was": [
+     null,
+     "plan_does_not_cover_question",
+     "refused plan_does_not_cover_question"
+    ],
+    "now": [
+     "Paris",
+     null,
+     "right"
+    ]
+   },
+   {
+    "id": "a59_unseen_03_002",
+    "text": "Quelle est la ville natale de Parit Watcharasindhu ?",
+    "first": true,
+    "against": "fr0159_stage_2026-12-25",
+    "was": [
+     null,
+     "plan_does_not_cover_question",
+     "refused plan_does_not_cover_question"
+    ],
+    "now": [
+     "Bangkok",
+     null,
+     "right"
+    ]
+   },
+   {
+    "id": "a59_unseen_03_003",
+    "text": "Quelle est la ville natale de Amir Kubura ?",
+    "first": true,
+    "against": "fr0159_stage_2026-12-25",
+    "was": [
+     null,
+     "plan_does_not_cover_question",
+     "refused plan_does_not_cover_question"
+    ],
+    "now": [
+     "Kakanj",
+     null,
+     "right"
+    ]
+   },
+   {
+    "id": "a59_unseen_03_004",
+    "text": "Quelle est la ville natale de Martí Vilà ?",
+    "first": true,
+    "against": "fr0159_stage_2026-12-25",
+    "was": [
+     null,
+     "plan_does_not_cover_question",
+     "refused plan_does_not_cover_question"
+    ],
+    "now": [
+     "Berga",
+     null,
+     "right"
+    ]
+   },
+   {
+    "id": "a59_unseen_03_005",
+    "text": "Quelle est la ville natale de Sofia Barclay ?",
+    "first": true,
+    "against": "fr0159_stage_2026-12-25",
+    "was": [
+     null,
+     "plan_does_not_cover_question",
+     "refused plan_does_not_cover_question"
+    ],
+    "now": [
+     "Westminster",
+     null,
+     "right"
+    ]
+   },
+   {
+    "id": "a59_unseen_03_006",
+    "text": "Quelle est la ville natale de Takayuki Takabayashi ?",
+    "first": true,
+    "against": "fr0159_stage_2026-12-25",
+    "was": [
+     null,
+     "plan_does_not_cover_question",
+     "refused plan_does_not_cover_question"
+    ],
+    "now": [
+     "Kanagawa Prefecture",
+     null,
+     "right"
+    ]
+   },
+   {
+    "id": "a59_unseen_03_007",
+    "text": "Quelle est la ville natale de Abdula Bagamayev ?",
+    "first": true,
+    "against": "fr0159_stage_2026-12-25",
+    "was": [
+     null,
+     "plan_does_not_cover_question",
+     "refused plan_does_not_cover_question"
+    ],
+    "now": [
+     "Nyagan",
+     null,
+     "right"
+    ]
+   },
+   {
+    "id": "a59_unseen_03_008",
+    "text": "Quelle est la ville natale de Robin Fontes ?",
+    "first": true,
+    "against": "fr0159_stage_2026-12-25",
+    "was": [
+     null,
+     "plan_does_not_cover_question",
+     "refused plan_does_not_cover_question"
+    ],
+    "now": [
+     "Washington",
+     null,
+     "right"
+    ]
+   },
+   {
+    "id": "a59_unseen_03_009",
+    "text": "Quelle est la ville natale de Tiémoko Konaté ?",
+    "first": true,
+    "against": "fr0159_stage_2026-12-25",
+    "was": [
+     null,
+     "plan_does_not_cover_question",
+     "refused plan_does_not_cover_question"
+    ],
+    "now": [
+     "Abidjan",
+     null,
+     "right"
+    ]
+   },
+   {
+    "id": "a59_unseen_04_000",
+    "text": "Où est décédé Bernhard Ankermann ?",
+    "first": true,
+    "against": "fr0159_stage_2026-12-25",
+    "was": [
+     null,
+     "entity_unresolved",
+     "refused entity_unresolved"
+    ],
+    "now": [
+     "Berlin",
+     null,
+     "right"
+    ]
+   },
+   {
+    "id": "a59_unseen_04_001",
+    "text": "Où est décédé Douglas Baulch ?",
+    "first": true,
+    "against": "fr0159_stage_2026-12-25",
+    "was": [
+     null,
+     "entity_unresolved",
+     "refused entity_unresolved"
+    ],
+    "now": [
+     "Melbourne",
+     null,
+     "right"
+    ]
+   },
+   {
+    "id": "a59_unseen_04_002",
+    "text": "Où est décédé Jack Bilbo ?",
+    "first": true,
+    "against": "fr0159_stage_2026-12-25",
+    "was": [
+     null,
+     "entity_unresolved",
+     "refused entity_unresolved"
+    ],
+    "now": [
+     "Berlin",
+     null,
+     "right"
+    ]
+   },
+   {
+    "id": "a59_unseen_04_003",
+    "text": "Où est décédé Mustafa Toptchubachov ?",
+    "first": true,
+    "against": "fr0159_stage_2026-12-25",
+    "was": [
+     null,
+     "entity_unresolved",
+     "refused entity_unresolved"
+    ],
+    "now": [
+     "Baku",
+     null,
+     "right"
+    ]
+   },
+   {
+    "id": "a59_unseen_04_004",
+    "text": "Où est décédé Theunis Theodorus ?",
+    "first": true,
+    "against": "fr0159_stage_2026-12-25",
+    "was": [
+     null,
+     "entity_unresolved",
+     "refused entity_unresolved"
+    ],
+    "now": [
+     "Potchefstroom",
+     null,
+     "right"
+    ]
+   },
+   {
+    "id": "a59_unseen_04_005",
+    "text": "Où est décédé Gordon Persons ?",
+    "first": true,
+    "against": "fr0159_stage_2026-12-25",
+    "was": [
+     null,
+     "entity_unresolved",
+     "refused entity_unresolved"
+    ],
+    "now": [
+     "Montgomery",
+     null,
+     "right"
+    ]
+   },
+   {
+    "id": "a59_unseen_04_006",
+    "text": "Où est décédée Miriam Nesbitt ?",
+    "first": true,
+    "against": "fr0159_stage_2026-12-25",
+    "was": [
+     null,
+     "entity_unresolved",
+     "refused entity_unresolved"
+    ],
+    "now": [
+     "Hollywood",
+     null,
+     "right"
+    ]
+   },
+   {
+    "id": "a59_unseen_04_007",
+    "text": "Où est décédé Ed Robson ?",
+    "first": true,
+    "against": "fr0159_stage_2026-12-25",
+    "was": [
+     null,
+     "entity_unresolved",
+     "refused entity_unresolved"
+    ],
+    "now": [
+     "Hexham",
+     null,
+     "right"
+    ]
+   },
+   {
+    "id": "a59_unseen_04_008",
+    "text": "Où est décédé Hillis Layne ?",
+    "first": true,
+    "against": "fr0159_stage_2026-12-25",
+    "was": [
+     null,
+     "entity_unresolved",
+     "refused entity_unresolved"
+    ],
+    "now": [
+     "Signal Mountain",
+     null,
+     "right"
+    ]
+   },
+   {
+    "id": "a59_unseen_04_009",
+    "text": "Où est décédé Simon Bellaïche ?",
+    "first": true,
+    "against": "fr0159_stage_2026-12-25",
+    "was": [
+     null,
+     "entity_unresolved",
+     "refused entity_unresolved"
+    ],
+    "now": [
+     "Tunis",
+     null,
+     "right"
+    ]
+   },
+   {
+    "id": "a59_unseen_05_000",
+    "text": "En quelle année est né Michael Trajkovski ?",
+    "first": true,
+    "against": "fr0159_stage_2026-12-25",
+    "was": [
+     null,
+     "no_plan",
+     "refused no_plan"
+    ],
+    "now": [
+     "1997-05-19",
+     null,
+     "right"
+    ]
+   },
+   {
+    "id": "a59_unseen_05_001",
+    "text": "En quelle année est né Michael Detlefsen ?",
+    "first": true,
+    "against": "fr0159_stage_2026-12-25",
+    "was": [
+     null,
+     "no_plan",
+     "refused no_plan"
+    ],
+    "now": [
+     "1948-10-20",
+     null,
+     "right"
+    ]
+   },
+   {
+    "id": "a59_unseen_05_002",
+    "text": "En quelle année est née Jane Broadbent ?",
+    "first": true,
+    "against": "fr0159_stage_2026-12-25",
+    "was": [
+     null,
+     "no_plan",
+     "refused no_plan"
+    ],
+    "now": [
+     "1952-03-03",
+     null,
+     "right"
+    ]
+   },
+   {
+    "id": "a59_unseen_05_003",
+    "text": "En quelle année est né Georges Freiburghaus ?",
+    "first": true,
+    "against": "fr0159_stage_2026-12-25",
+    "was": [
+     null,
+     "no_plan",
+     "refused no_plan"
+    ],
+    "now": [
+     "1927-07-11",
+     null,
+     "right"
+    ]
+   },
+   {
+    "id": "a59_unseen_05_004",
+    "text": "En quelle année est né Braulio Estima ?",
+    "first": true,
+    "against": "fr0159_stage_2026-12-25",
+    "was": [
+     null,
+     "no_plan",
+     "refused no_plan"
+    ],
+    "now": [
+     "1980-06-10",
+     null,
+     "right"
+    ]
+   },
+   {
+    "id": "a59_unseen_05_005",
+    "text": "En quelle année est né Brett Hauer ?",
+    "first": true,
+    "against": "fr0159_stage_2026-12-25",
+    "was": [
+     null,
+     "no_plan",
+     "refused no_plan"
+    ],
+    "now": [
+     "1971-07-11",
+     null,
+     "right"
+    ]
+   },
+   {
+    "id": "a59_unseen_05_006",
+    "text": "En quelle année est né Fabio Maggi ?",
+    "first": true,
+    "against": "fr0159_stage_2026-12-25",
+    "was": [
+     null,
+     "no_plan",
+     "refused no_plan"
+    ],
+    "now": [
+     "1975-01-30",
+     null,
+     "right"
+    ]
+   },
+   {
+    "id": "a59_unseen_05_007",
+    "text": "En quelle année est née Cecilia Colledge ?",
+    "first": true,
+    "against": "fr0159_stage_2026-12-25",
+    "was": [
+     null,
+     "plan_does_not_cover_question",
+     "refused plan_does_not_cover_question"
+    ],
+    "now": [
+     "1920-11-28",
+     null,
+     "right"
+    ]
+   },
+   {
+    "id": "a59_unseen_05_008",
+    "text": "En quelle année est né Eric Gates ?",
+    "first": true,
+    "against": "fr0159_stage_2026-12-25",
+    "was": [
+     null,
+     "no_plan",
+     "refused no_plan"
+    ],
+    "now": [
+     "1955-06-28",
+     null,
+     "right"
+    ]
+   },
+   {
+    "id": "a59_unseen_05_009",
+    "text": "En quelle année est né Emil Bovin ?",
+    "first": true,
+    "against": "fr0159_stage_2026-12-25",
+    "was": [
+     null,
+     "no_plan",
+     "refused no_plan"
+    ],
+    "now": [
+     "1868-08-19",
+     null,
+     "right"
+    ]
+   },
+   {
+    "id": "a59_unseen_06_000",
+    "text": "What is the birthplace of Madiha Kotb?",
+    "first": true,
+    "against": "fr0159_stage_2026-12-25",
+    "was": [
+     null,
+     "time_mismatch",
+     "refused time_mismatch"
+    ],
+    "now": [
+     "Giza",
+     null,
+     "right"
+    ]
+   },
+   {
+    "id": "a59_unseen_06_001",
+    "text": "What is the birthplace of John Salka?",
+    "first": true,
+    "against": "fr0159_stage_2026-12-25",
+    "was": [
+     null,
+     "time_mismatch",
+     "refused time_mismatch"
+    ],
+    "now": [
+     "Utica",
+     null,
+     "right"
+    ]
+   },
+   {
+    "id": "a59_unseen_06_002",
+    "text": "What is the birthplace of Liezel Huber?",
+    "first": true,
+    "against": "fr0159_stage_2026-12-25",
+    "was": [
+     null,
+     "time_mismatch",
+     "refused time_mismatch"
+    ],
+    "now": [
+     "Durban",
+     null,
+     "right"
+    ]
+   },
+   {
+    "id": "a59_unseen_06_003",
+    "text": "What is the birthplace of Andy Currier?",
+    "first": true,
+    "against": "fr0159_stage_2026-12-25",
+    "was": [
+     null,
+     "time_mismatch",
+     "refused time_mismatch"
+    ],
+    "now": [
+     "Widnes",
+     null,
+     "changed"
+    ]
+   },
+   {
+    "id": "a59_unseen_06_004",
+    "text": "What is the birthplace of Rosmarie Pamer?",
+    "first": true,
+    "against": "fr0159_stage_2026-12-25",
+    "was": [
+     null,
+     "time_mismatch",
+     "refused time_mismatch"
+    ],
+    "now": [
+     "Merano",
+     null,
+     "right"
+    ]
+   },
+   {
+    "id": "a59_unseen_06_005",
+    "text": "What is the birthplace of Hans Spaan?",
+    "first": true,
+    "against": "fr0159_stage_2026-12-25",
+    "was": [
+     null,
+     "time_mismatch",
+     "refused time_mismatch"
+    ],
+    "now": [
+     "Assen",
+     null,
+     "right"
+    ]
+   },
+   {
+    "id": "a59_unseen_06_006",
+    "text": "What is the birthplace of Stefano Quintarelli?",
+    "first": true,
+    "against": "fr0159_stage_2026-12-25",
+    "was": [
+     null,
+     "time_mismatch",
+     "refused time_mismatch"
+    ],
+    "now": [
+     "Negrar di Valpolicella",
+     null,
+     "right"
+    ]
+   },
+   {
+    "id": "a59_unseen_06_007",
+    "text": "What is the birthplace of Werner Thierfelder?",
+    "first": true,
+    "against": "fr0159_stage_2026-12-25",
+    "was": [
+     null,
+     "time_mismatch",
+     "refused time_mismatch"
+    ],
+    "now": [
+     "Berlin",
+     null,
+     "right"
+    ]
+   },
+   {
+    "id": "a59_unseen_06_008",
+    "text": "What is the birthplace of Rudolf Sremec?",
+    "first": true,
+    "against": "fr0159_stage_2026-12-25",
+    "was": [
+     null,
+     "time_mismatch",
+     "refused time_mismatch"
+    ],
+    "now": [
+     "Vinkovci",
+     null,
+     "right"
+    ]
+   },
+   {
+    "id": "a59_unseen_06_009",
+    "text": "What is the birthplace of Natalia Boyarskaya?",
+    "first": true,
+    "against": "fr0159_stage_2026-12-25",
+    "was": [
+     null,
+     "time_mismatch",
+     "refused time_mismatch"
+    ],
+    "now": [
+     "Priargunsk",
+     null,
+     "right"
+    ]
+   },
+   {
+    "id": "a59_unseen_07_000",
+    "text": "Where did Frantz Liouville pass away?",
+    "first": true,
+    "against": "fr0159_stage_2026-12-25",
+    "was": [
+     null,
+     "no_plan",
+     "refused no_plan"
+    ],
+    "now": [
+     "15th arrondissement of Paris",
+     null,
+     "right"
+    ]
+   },
+   {
+    "id": "a59_unseen_07_001",
+    "text": "Where did Adolf Láng pass away?",
+    "first": true,
+    "against": "fr0159_stage_2026-12-25",
+    "was": [
+     null,
+     "no_plan",
+     "refused no_plan"
+    ],
+    "now": [
+     "Vienna",
+     null,
+     "right"
+    ]
+   },
+   {
+    "id": "a59_unseen_07_002",
+    "text": "Where did George Fanto pass away?",
+    "first": true,
+    "against": "fr0159_stage_2026-12-25",
+    "was": [
+     null,
+     "no_plan",
+     "refused no_plan"
+    ],
+    "now": [
+     "Stamford",
+     null,
+     "right"
+    ]
+   },
+   {
+    "id": "a59_unseen_07_003",
+    "text": "Where did Bill Aylett pass away?",
+    "first": true,
+    "against": "fr0159_stage_2026-12-25",
+    "was": [
+     null,
+     "no_plan",
+     "refused no_plan"
+    ],
+    "now": [
+     "Palm Beach",
+     null,
+     "right"
+    ]
+   },
+   {
+    "id": "a59_unseen_07_004",
+    "text": "Where did Nélida Bilbao pass away?",
+    "first": true,
+    "against": "fr0159_stage_2026-12-25",
+    "was": [
+     null,
+     "emit_error: unknown slot $N1",
+     "refused emit_error: unknown slot $N1"
+    ],
+    "now": [
+     "Buenos Aires",
+     null,
+     "right"
+    ]
+   },
+   {
+    "id": "a59_unseen_07_005",
+    "text": "Where did Natalie Myburgh pass away?",
+    "first": true,
+    "against": "fr0159_stage_2026-12-25",
+    "was": [
+     null,
+     "no_plan",
+     "refused no_plan"
+    ],
+    "now": [
+     "Knysna",
+     null,
+     "right"
+    ]
+   },
+   {
+    "id": "a59_unseen_07_006",
+    "text": "Where did Norbert Christian pass away?",
+    "first": true,
+    "against": "fr0159_stage_2026-12-25",
+    "was": [
+     null,
+     "emit_error: unknown slot $N1",
+     "refused emit_error: unknown slot $N1"
+    ],
+    "now": [
+     "Berlin",
+     null,
+     "right"
+    ]
+   },
+   {
+    "id": "a59_unseen_07_007",
+    "text": "Where did Victor Razafimahatratra pass away?",
+    "first": true,
+    "against": "fr0159_stage_2026-12-25",
+    "was": [
+     null,
+     "no_plan",
+     "refused no_plan"
+    ],
+    "now": [
+     "Antananarivo",
+     null,
+     "right"
+    ]
+   },
+   {
+    "id": "a59_unseen_07_008",
+    "text": "Where did Cyrille Besset pass away?",
+    "first": true,
+    "against": "fr0159_stage_2026-12-25",
+    "was": [
+     null,
+     "emit_error: unknown slot $N1",
+     "refused emit_error: unknown slot $N1"
+    ],
+    "now": [
+     "Nice",
+     null,
+     "right"
+    ]
+   },
+   {
+    "id": "a59_unseen_07_009",
+    "text": "Where did Julien Cosmao pass away?",
+    "first": true,
+    "against": "fr0159_stage_2026-12-25",
+    "was": [
+     null,
+     "no_plan",
+     "refused no_plan"
+    ],
+    "now": [
+     "Brest",
+     null,
+     "right"
+    ]
+   },
+   {
+    "id": "p59_birthplace_000",
+    "text": "What is the birthplace of Madiha Kotb?",
+    "first": false,
+    "against": "probe0159_noun_2026-12-25",
+    "was": [
+     null,
+     "retrieval_exhausted",
+     "refused retrieval_exhausted"
+    ],
+    "now": [
+     "Giza",
+     null,
+     "right"
+    ]
+   },
+   {
+    "id": "p59_birthday_what_000",
+    "text": "What is Madiha Kotb's birthday?",
+    "first": false,
+    "against": "probe0159_noun_2026-12-25",
+    "was": [
+     null,
+     "time_mismatch",
+     "refused time_mismatch"
+    ],
+    "now": [
+     "1953",
+     null,
+     "answered, not judged"
+    ]
+   },
+   {
+    "id": "p59_birthday_when_000",
+    "text": "When is Madiha Kotb's birthday?",
+    "first": false,
+    "against": "probe0159_noun_2026-12-25",
+    "was": [
+     null,
+     "time_mismatch",
+     "refused time_mismatch"
+    ],
+    "now": [
+     "1953",
+     null,
+     "answered, not judged"
+    ]
+   },
+   {
+    "id": "p59_dob_possessive_000",
+    "text": "What is Madiha Kotb's date of birth?",
+    "first": false,
+    "against": "probe0159_noun_2026-12-25",
+    "was": [
+     null,
+     "plan_does_not_cover_question",
+     "refused plan_does_not_cover_question"
+    ],
+    "now": [
+     "1953",
+     null,
+     "answered, not judged"
+    ]
+   },
+   {
+    "id": "p59_birthplace_001",
+    "text": "What is the birthplace of John Salka?",
+    "first": false,
+    "against": "probe0159_noun_2026-12-25",
+    "was": [
+     null,
+     "retrieval_exhausted",
+     "refused retrieval_exhausted"
+    ],
+    "now": [
+     "Utica",
+     null,
+     "right"
+    ]
+   },
+   {
+    "id": "p59_birthday_what_001",
+    "text": "What is John Salka's birthday?",
+    "first": false,
+    "against": "probe0159_noun_2026-12-25",
+    "was": [
+     null,
+     "time_mismatch",
+     "refused time_mismatch"
+    ],
+    "now": [
+     "1954-11-14",
+     null,
+     "right"
+    ]
+   },
+   {
+    "id": "p59_birthday_when_001",
+    "text": "When is John Salka's birthday?",
+    "first": false,
+    "against": "probe0159_noun_2026-12-25",
+    "was": [
+     null,
+     "time_mismatch",
+     "refused time_mismatch"
+    ],
+    "now": [
+     "1954-11-14",
+     null,
+     "right"
+    ]
+   },
+   {
+    "id": "p59_dob_possessive_001",
+    "text": "What is John Salka's date of birth?",
+    "first": false,
+    "against": "probe0159_noun_2026-12-25",
+    "was": [
+     null,
+     "plan_does_not_cover_question",
+     "refused plan_does_not_cover_question"
+    ],
+    "now": [
+     "1954-11-14",
+     null,
+     "right"
+    ]
+   },
+   {
+    "id": "p59_birthplace_002",
+    "text": "What is the birthplace of Liezel Huber?",
+    "first": false,
+    "against": "probe0159_noun_2026-12-25",
+    "was": [
+     null,
+     "retrieval_exhausted",
+     "refused retrieval_exhausted"
+    ],
+    "now": [
+     "Durban",
+     null,
+     "right"
+    ]
+   },
+   {
+    "id": "p59_birthday_what_002",
+    "text": "What is Liezel Huber's birthday?",
+    "first": false,
+    "against": "probe0159_noun_2026-12-25",
+    "was": [
+     null,
+     "time_mismatch",
+     "refused time_mismatch"
+    ],
+    "now": [
+     "1976-08-21",
+     null,
+     "right"
+    ]
+   },
+   {
+    "id": "p59_birthday_when_002",
+    "text": "When is Liezel Huber's birthday?",
+    "first": false,
+    "against": "probe0159_noun_2026-12-25",
+    "was": [
+     null,
+     "time_mismatch",
+     "refused time_mismatch"
+    ],
+    "now": [
+     "1976-08-21",
+     null,
+     "right"
+    ]
+   },
+   {
+    "id": "p59_dob_possessive_002",
+    "text": "What is Liezel Huber's date of birth?",
+    "first": false,
+    "against": "probe0159_noun_2026-12-25",
+    "was": [
+     null,
+     "plan_does_not_cover_question",
+     "refused plan_does_not_cover_question"
+    ],
+    "now": [
+     "1976-08-21",
+     null,
+     "right"
+    ]
+   },
+   {
+    "id": "p59_birthplace_003",
+    "text": "What is the birthplace of Andy Currier?",
+    "first": false,
+    "against": "probe0159_noun_2026-12-25",
+    "was": [
+     null,
+     "plan_does_not_cover_question",
+     "refused plan_does_not_cover_question"
+    ],
+    "now": [
+     "Widnes",
+     null,
+     "changed"
+    ]
+   },
+   {
+    "id": "p59_birthday_what_003",
+    "text": "What is Andy Currier's birthday?",
+    "first": false,
+    "against": "probe0159_noun_2026-12-25",
+    "was": [
+     null,
+     "time_mismatch",
+     "refused time_mismatch"
+    ],
+    "now": [
+     "1966-04-08",
+     null,
+     "right"
+    ]
+   },
+   {
+    "id": "p59_birthday_when_003",
+    "text": "When is Andy Currier's birthday?",
+    "first": false,
+    "against": "probe0159_noun_2026-12-25",
+    "was": [
+     null,
+     "time_mismatch",
+     "refused time_mismatch"
+    ],
+    "now": [
+     "1966-04-08",
+     null,
+     "right"
+    ]
+   },
+   {
+    "id": "p59_dob_possessive_003",
+    "text": "What is Andy Currier's date of birth?",
+    "first": false,
+    "against": "probe0159_noun_2026-12-25",
+    "was": [
+     null,
+     "unknown_relation",
+     "refused unknown_relation"
+    ],
+    "now": [
+     "1966-04-08",
+     null,
+     "right"
+    ]
+   },
+   {
+    "id": "p59_birthplace_004",
+    "text": "What is the birthplace of Rosmarie Pamer?",
+    "first": false,
+    "against": "probe0159_noun_2026-12-25",
+    "was": [
+     null,
+     "retrieval_exhausted",
+     "refused retrieval_exhausted"
+    ],
+    "now": [
+     "Merano",
+     null,
+     "right"
+    ]
+   },
+   {
+    "id": "p59_birthday_what_004",
+    "text": "What is Rosmarie Pamer's birthday?",
+    "first": false,
+    "against": "probe0159_noun_2026-12-25",
+    "was": [
+     null,
+     "time_mismatch",
+     "refused time_mismatch"
+    ],
+    "now": [
+     "1971-03-19",
+     null,
+     "right"
+    ]
+   },
+   {
+    "id": "p59_birthday_when_004",
+    "text": "When is Rosmarie Pamer's birthday?",
+    "first": false,
+    "against": "probe0159_noun_2026-12-25",
+    "was": [
+     null,
+     "time_mismatch",
+     "refused time_mismatch"
+    ],
+    "now": [
+     "1971-03-19",
+     null,
+     "right"
+    ]
+   },
+   {
+    "id": "p59_dob_possessive_004",
+    "text": "What is Rosmarie Pamer's date of birth?",
+    "first": false,
+    "against": "probe0159_noun_2026-12-25",
+    "was": [
+     null,
+     "plan_does_not_cover_question",
+     "refused plan_does_not_cover_question"
+    ],
+    "now": [
+     "1971-03-19",
+     null,
+     "right"
+    ]
+   },
+   {
+    "id": "p59_birthplace_005",
+    "text": "What is the birthplace of Hans Spaan?",
+    "first": false,
+    "against": "probe0159_noun_2026-12-25",
+    "was": [
+     null,
+     "retrieval_exhausted",
+     "refused retrieval_exhausted"
+    ],
+    "now": [
+     "Assen",
+     null,
+     "right"
+    ]
+   },
+   {
+    "id": "p59_birthday_what_005",
+    "text": "What is Hans Spaan's birthday?",
+    "first": false,
+    "against": "probe0159_noun_2026-12-25",
+    "was": [
+     null,
+     "time_mismatch",
+     "refused time_mismatch"
+    ],
+    "now": [
+     "1958-12-24",
+     null,
+     "right"
+    ]
+   },
+   {
+    "id": "p59_birthday_when_005",
+    "text": "When is Hans Spaan's birthday?",
+    "first": false,
+    "against": "probe0159_noun_2026-12-25",
+    "was": [
+     null,
+     "time_mismatch",
+     "refused time_mismatch"
+    ],
+    "now": [
+     "1958-12-24",
+     null,
+     "right"
+    ]
+   },
+   {
+    "id": "p59_dob_possessive_005",
+    "text": "What is Hans Spaan's date of birth?",
+    "first": false,
+    "against": "probe0159_noun_2026-12-25",
+    "was": [
+     null,
+     "plan_does_not_cover_question",
+     "refused plan_does_not_cover_question"
+    ],
+    "now": [
+     "1958-12-24",
+     null,
+     "right"
+    ]
+   },
+   {
+    "id": "p59_birthplace_006",
+    "text": "What is the birthplace of Stefano Quintarelli?",
+    "first": false,
+    "against": "probe0159_noun_2026-12-25",
+    "was": [
+     null,
+     "retrieval_exhausted",
+     "refused retrieval_exhausted"
+    ],
+    "now": [
+     "Negrar di Valpolicella",
+     null,
+     "right"
+    ]
+   },
+   {
+    "id": "p59_birthday_what_006",
+    "text": "What is Stefano Quintarelli's birthday?",
+    "first": false,
+    "against": "probe0159_noun_2026-12-25",
+    "was": [
+     null,
+     "time_mismatch",
+     "refused time_mismatch"
+    ],
+    "now": [
+     "1965-06-14",
+     null,
+     "right"
+    ]
+   },
+   {
+    "id": "p59_birthday_when_006",
+    "text": "When is Stefano Quintarelli's birthday?",
+    "first": false,
+    "against": "probe0159_noun_2026-12-25",
+    "was": [
+     null,
+     "time_mismatch",
+     "refused time_mismatch"
+    ],
+    "now": [
+     "1965-06-14",
+     null,
+     "right"
+    ]
+   },
+   {
+    "id": "p59_dob_possessive_006",
+    "text": "What is Stefano Quintarelli's date of birth?",
+    "first": false,
+    "against": "probe0159_noun_2026-12-25",
+    "was": [
+     null,
+     "plan_does_not_cover_question",
+     "refused plan_does_not_cover_question"
+    ],
+    "now": [
+     "1965-06-14",
+     null,
+     "right"
+    ]
+   },
+   {
+    "id": "p59_birthplace_007",
+    "text": "What is the birthplace of Werner Thierfelder?",
+    "first": false,
+    "against": "probe0159_noun_2026-12-25",
+    "was": [
+     null,
+     "retrieval_exhausted",
+     "refused retrieval_exhausted"
+    ],
+    "now": [
+     "Berlin",
+     null,
+     "right"
+    ]
+   },
+   {
+    "id": "p59_birthday_what_007",
+    "text": "What is Werner Thierfelder's birthday?",
+    "first": false,
+    "against": "probe0159_noun_2026-12-25",
+    "was": [
+     null,
+     "time_mismatch",
+     "refused time_mismatch"
+    ],
+    "now": [
+     "1915-12-24",
+     null,
+     "right"
+    ]
+   },
+   {
+    "id": "p59_birthday_when_007",
+    "text": "When is Werner Thierfelder's birthday?",
+    "first": false,
+    "against": "probe0159_noun_2026-12-25",
+    "was": [
+     null,
+     "time_mismatch",
+     "refused time_mismatch"
+    ],
+    "now": [
+     "1915-12-24",
+     null,
+     "right"
+    ]
+   },
+   {
+    "id": "p59_dob_possessive_007",
+    "text": "What is Werner Thierfelder's date of birth?",
+    "first": false,
+    "against": "probe0159_noun_2026-12-25",
+    "was": [
+     null,
+     "plan_does_not_cover_question",
+     "refused plan_does_not_cover_question"
+    ],
+    "now": [
+     "1915-12-24",
+     null,
+     "right"
+    ]
+   },
+   {
+    "id": "p59_birthplace_008",
+    "text": "What is the birthplace of Rudolf Sremec?",
+    "first": false,
+    "against": "probe0159_noun_2026-12-25",
+    "was": [
+     null,
+     "time_mismatch",
+     "refused time_mismatch"
+    ],
+    "now": [
+     "Vinkovci",
+     null,
+     "right"
+    ]
+   },
+   {
+    "id": "p59_birthday_what_008",
+    "text": "What is Rudolf Sremec's birthday?",
+    "first": false,
+    "against": "probe0159_noun_2026-12-25",
+    "was": [
+     null,
+     "time_mismatch",
+     "refused time_mismatch"
+    ],
+    "now": [
+     "1909-08-18",
+     null,
+     "right"
+    ]
+   },
+   {
+    "id": "p59_birthday_when_008",
+    "text": "When is Rudolf Sremec's birthday?",
+    "first": false,
+    "against": "probe0159_noun_2026-12-25",
+    "was": [
+     null,
+     "time_mismatch",
+     "refused time_mismatch"
+    ],
+    "now": [
+     "1909-08-18",
+     null,
+     "right"
+    ]
+   },
+   {
+    "id": "p59_dob_possessive_008",
+    "text": "What is Rudolf Sremec's date of birth?",
+    "first": false,
+    "against": "probe0159_noun_2026-12-25",
+    "was": [
+     null,
+     "plan_does_not_cover_question",
+     "refused plan_does_not_cover_question"
+    ],
+    "now": [
+     "1909-08-18",
+     null,
+     "right"
+    ]
+   },
+   {
+    "id": "p59_birthplace_009",
+    "text": "What is the birthplace of Natalia Boyarskaya?",
+    "first": false,
+    "against": "probe0159_noun_2026-12-25",
+    "was": [
+     null,
+     "retrieval_exhausted",
+     "refused retrieval_exhausted"
+    ],
+    "now": [
+     "Priargunsk",
+     null,
+     "right"
+    ]
+   },
+   {
+    "id": "p59_birthday_what_009",
+    "text": "What is Natalia Boyarskaya's birthday?",
+    "first": false,
+    "against": "probe0159_noun_2026-12-25",
+    "was": [
+     null,
+     "time_mismatch",
+     "refused time_mismatch"
+    ],
+    "now": [
+     "1983-02-27",
+     null,
+     "right"
+    ]
+   },
+   {
+    "id": "p59_birthday_when_009",
+    "text": "When is Natalia Boyarskaya's birthday?",
+    "first": false,
+    "against": "probe0159_noun_2026-12-25",
+    "was": [
+     null,
+     "time_mismatch",
+     "refused time_mismatch"
+    ],
+    "now": [
+     "1983-02-27",
+     null,
+     "right"
+    ]
+   },
+   {
+    "id": "p59_dob_possessive_009",
+    "text": "What is Natalia Boyarskaya's date of birth?",
+    "first": false,
+    "against": "probe0159_noun_2026-12-25",
+    "was": [
+     null,
+     "plan_does_not_cover_question",
+     "refused plan_does_not_cover_question"
+    ],
+    "now": [
+     "1983-02-27",
+     null,
+     "right"
+    ]
+   }
+  ],
+  "not the store's": [
+   {
+    "id": "a59_seen_ne_001",
+    "text": "Où est né Fred Testot ?",
+    "said": [
+     "Boulogne-Billancourt"
+    ],
+    "outcome": "changed",
+    "verified": true,
+    "store": {
+     "id": "Q241567",
+     "names": [
+      "Porti Vechju",
+      "Portivecchju",
+      "Portivech",
+      "Portivechju",
+      "Porto Vecch'",
+      "Porto Vecchio",
+      "Porto-Vec",
+      "Porto-Vecchio",
+      "Portovecchio"
+     ]
+    },
+    "first": true
+   },
+   {
+    "id": "a59_unseen_02_007",
+    "text": "Où est-ce que Kengo Kotani est né ?",
+    "said": [
+     "Hioki"
+    ],
+    "outcome": "changed",
+    "verified": true,
+    "store": {
+     "id": "Q15701",
+     "names": [
+      "Kagoshima",
+      "Kagoshima Prefecture",
+      "préfecture de Kagoshima"
+     ]
+    },
+    "first": true
+   },
+   {
+    "id": "a59_unseen_06_003",
+    "text": "What is the birthplace of Andy Currier?",
+    "said": [
+     "Widnes"
+    ],
+    "outcome": "changed",
+    "verified": true,
+    "store": {
+     "id": "Q145",
+     "names": [
+      "Britain",
+      "G B",
+      "G. B.",
+      "G. B. R.",
+      "G.B.",
+      "G.B.R.",
+      "GB",
+      "GBR",
+      "Grande-Bretagne",
+      "Great Britain",
+      "Great Britain and Northern Ireland",
+      "R.-U.",
+      "R.U.",
+      "Royaume Uni",
+      "Royaume-Uni",
+      "Royaume-Uni de Grande-Bretagne et Irlande du Nord",
+      "Royaume-Uni de Grande-Bretagne et d'Irlande du Nord",
+      "Royaume-uni",
+      "U K",
+      "U. K.",
+      "U.K.",
+      "UK",
+      "United Kingdom",
+      "United Kingdom of Great Britain and Northern Ireland",
+      "the UK",
+      "the United Kingdom of Great Britain and Northern Ireland",
+      "🇬🇧"
+     ]
+    },
+    "first": true
+   },
+   {
+    "id": "p59_birthday_what_000",
+    "text": "What is Madiha Kotb's birthday?",
+    "said": [
+     "1953"
+    ],
+    "outcome": "answered, not judged",
+    "verified": true,
+    "store": null,
+    "first": false
+   },
+   {
+    "id": "p59_birthday_when_000",
+    "text": "When is Madiha Kotb's birthday?",
+    "said": [
+     "1953"
+    ],
+    "outcome": "answered, not judged",
+    "verified": true,
+    "store": null,
+    "first": false
+   },
+   {
+    "id": "p59_dob_possessive_000",
+    "text": "What is Madiha Kotb's date of birth?",
+    "said": [
+     "1953"
+    ],
+    "outcome": "answered, not judged",
+    "verified": true,
+    "store": null,
+    "first": false
+   },
+   {
+    "id": "p59_birthplace_003",
+    "text": "What is the birthplace of Andy Currier?",
+    "said": [
+     "Widnes"
+    ],
+    "outcome": "changed",
+    "verified": true,
+    "store": {
+     "id": "Q145",
+     "names": [
+      "Britain",
+      "G B",
+      "G. B.",
+      "G. B. R.",
+      "G.B.",
+      "G.B.R.",
+      "GB",
+      "GBR",
+      "Grande-Bretagne",
+      "Great Britain",
+      "Great Britain and Northern Ireland",
+      "R.-U.",
+      "R.U.",
+      "Royaume Uni",
+      "Royaume-Uni",
+      "Royaume-Uni de Grande-Bretagne et Irlande du Nord",
+      "Royaume-Uni de Grande-Bretagne et d'Irlande du Nord",
+      "Royaume-uni",
+      "U K",
+      "U. K.",
+      "U.K.",
+      "UK",
+      "United Kingdom",
+      "United Kingdom of Great Britain and Northern Ireland",
+      "the UK",
+      "the United Kingdom of Great Britain and Northern Ireland",
+      "🇬🇧"
+     ]
+    },
+    "first": false
+   }
+  ],
+  "refused": []
+ }
+}

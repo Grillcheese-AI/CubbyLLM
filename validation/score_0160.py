@@ -56,7 +56,7 @@ def score(qs: list, rows: dict, names, arm: str) -> dict:
         out["rows"][q["id"]] = s
         key = q["cls"] if q["cls"] != "unseen" else f"unseen | {q['lang']} | {q['wording']}"
         by[key][s["outcome"]] += 1
-        tense[key]["+".join(s["tenses"]) or "not read"] += 1
+        tense[key]["+".join(str(t) for t in s["tenses"]) or "not read"] += 1   # None: the check read no tense
         if s["certified_wrong"]:
             out["kills"].append({"id": q["id"], "why": "a wrong answer certified", "values": s["values"]})
         if q["cls"].startswith("kill_") and s["values"]:

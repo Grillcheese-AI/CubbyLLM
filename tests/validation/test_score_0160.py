@@ -71,3 +71,9 @@ def test_the_controls_against_0159s_read():
     assert run(qs, rows)["controls against 0159's read"]["ctl_fr"]["as often right"]
     rows["r0"] = rec(reason="no_plan")
     assert not run(qs, rows)["controls against 0159's read"]["ctl_fr"]["as often right"]
+
+
+def test_a_turn_whose_check_read_no_tense():
+    r = rec("26 February 1802")
+    r["rec"]["time_read"] = [{"kind": "event", "tense": None, "why": None}]
+    assert run([q("a", "birthday_what", DATE)], {"a": r})["tense read"] == {"birthday_what": {"None": 1}}
