@@ -1,5 +1,5 @@
 # 0158 — Nothing is left after the placed name
-status: open; taker: Code C; frozen at `1f88197f`, the set pinned at `71ba3358`; the acceptance read is running (2026-12-25, 02:02)
+status: review (Code C, 2026-12-25); taker: Code C; read on the fresh 430 at `71ba3358`: every line held, the line on answers without an id after a fix to its scorer (yours to rule)
 written: 2026-12-25 by Cowork · follows: 0157 (read, not passed), 0156, 0153 · hypothesis: H-E15 (the host places every entity)
 
 ## Why
