@@ -1,0 +1,92 @@
+{
+ "ckpt": "$CUBBY_DATA_ROOT/cubby_pilot_0144\\pilot0144_final.pt",
+ "meta": {
+  "kind": "cubby_base",
+  "D": 512,
+  "L": 8,
+  "heads": 8,
+  "window": 512,
+  "attn_every": 3,
+  "ctx": 32,
+  "slots": 8,
+  "gen_basis": 16,
+  "gen_rank": 8,
+  "vocab": 128000,
+  "vocab_real": 127996,
+  "mem_every": 0,
+  "tied": false,
+  "causal_ctx": true,
+  "ffn_mult": 3,
+  "conv": 4,
+  "out_gate": "silu",
+  "kv_heads": 2,
+  "anchor_every": 3,
+  "anchor_window": 2048,
+  "tie_embed": true
+ },
+ "lengths": [
+  1024,
+  2048
+ ],
+ "depths": [
+  0.0,
+  0.5,
+  1.0
+ ],
+ "trials": 8,
+ "distract": 7,
+ "filler": [
+  "books",
+  "wikipedia",
+  "fineweb_edu"
+ ],
+ "trained": {
+  "rows": {
+   "1024": [
+    0.0,
+    0.25,
+    0.125
+   ],
+   "2048": [
+    0.125,
+    0.125,
+    0.125
+   ]
+  },
+  "winners": {
+   "10428": 8,
+   "8814": 1,
+   "27384": 8,
+   "47213": 2,
+   "5573": 9,
+   "3092": 16,
+   "60517": 2,
+   "91650": 2
+  }
+ },
+ "shuffled": {
+  "rows": {
+   "1024": [
+    0.0,
+    0.125,
+    0.0
+   ],
+   "2048": [
+    0.125,
+    0.125,
+    0.125
+   ]
+  },
+  "winners": {
+   "3092": 14,
+   "60517": 2,
+   "47213": 4,
+   "5573": 5,
+   "10428": 14,
+   "27384": 2,
+   "8814": 5,
+   "91650": 2
+  }
+ },
+ "wall_s": 330.6
+}
