@@ -116,7 +116,10 @@ def noun_tense(question: str, relation: str, tense: str | None) -> str | None:
     the check on always, Nick, and the host's own grammar for an event was refused). A state keeps its auxiliary:
     "What is the currency of Germany?" asks what it is now."""
     words = r"\s+".join(re.escape(w) for w in (relation or "").split())
-    return None if words and re.search(rf"\bthe\s+{words}\s+of\b", question or "", re.I) else tense
+    if words and re.search(rf"\bthe\s+{words}\s+of\b", question or "", re.I):
+        return None
+    from . import statement_time                       # order 0159 (CB_STATEMENT_TIME=1): the French noun form too
+    return None if statement_time.on() and statement_time.noun_fr(question, relation) else tense
 
 
 def _pattern(form: str) -> re.Pattern:

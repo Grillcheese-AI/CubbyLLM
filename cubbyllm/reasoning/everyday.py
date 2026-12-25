@@ -145,6 +145,12 @@ EVERYDAY: dict[str, tuple[str, dict[str, list[str]]]] = {
                                      "past": ["What was {S} made of?", "What was {S} made from?"]}),
     "child": ("state", {"present": ["Who are {S}'s children?", "Who are the children of {S}?"]}),
 }
+# Order 0159 (Cowork's ruling 2c; with CB_STATEMENT_TIME=1 only, so off the table is as before): the French inverted
+# order of the four event questions, filed under the past ("est né" is the passé composé of "naître"). These 8, no other.
+INVERTED = {"place of birth": ("event", {"past": ["Où {S} est-il né ?", "Où {S} est-elle née ?"]}),
+            "place of death": ("event", {"past": ["Où {S} est-il mort ?", "Où {S} est-elle morte ?"]}),
+            "date of birth": ("event", {"past": ["Quand {S} est-il né ?", "Quand {S} est-elle née ?"]}),
+            "date of death": ("event", {"past": ["Quand {S} est-il mort ?", "Quand {S} est-elle morte ?"]})}
 DATES = set(DATED) | {"end time", "start time"}
 # Left to the model: a relation whose value changes over a life or a term (the hdc world's TIME_SENSITIVE, by label),
 # and one that holds many values the worlds often keep only one of. Measured on WebQuestions (2026-10-24), the table
@@ -195,6 +201,9 @@ def everyday_forms(templates: str | None = None) -> dict:
     hdc template that words another relation the same way (the csv words `capital of` as "What is the capital of X?")."""
     forms = {k: (kind, {t: list(v) for t, v in by.items()}) for k, (kind, by) in FORMS.items()}
     _merge(forms, EVERYDAY)
+    from . import statement_time
+    if statement_time.on():                              # order 0159: the inversion (INVERTED)
+        _merge(forms, INVERTED)
     if templates is None:
         from cubbyllm.local_paths import expand
         templates = HDC_TEMPLATES or expand("$CUBBY_DATASETS/hdc/relation_template_mapping.csv")

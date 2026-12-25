@@ -1,0 +1,249 @@
+{
+ "counts": {
+  "questions": 2496,
+  "a run from the first word, a frame word (Où): named whole False": 10,
+  "now on the row's item": 10
+ },
+ "rows": [
+  {
+   "set": "0158",
+   "id": "r_verb_after_01",
+   "text": "Où Pierre Karleskind est-il né ?",
+   "before": [
+    "Où Pierre Karleskind"
+   ],
+   "how_before": "runs",
+   "after": [
+    "Pierre Karleskind"
+   ],
+   "how_after": "runs",
+   "items": {
+    "Pierre Karleskind": [
+     "Q63248655"
+    ],
+    "Où Pierre Karleskind": []
+   },
+   "qid": "Q63248655",
+   "verdict": "now on the row's item",
+   "run": "Où Pierre Karleskind",
+   "first": "Où",
+   "named_whole": false
+  },
+  {
+   "set": "0158",
+   "id": "r_verb_after_03",
+   "text": "Où Adolf Fischhof est-il né ?",
+   "before": [
+    "Où Adolf Fischhof"
+   ],
+   "how_before": "runs",
+   "after": [
+    "Adolf Fischhof"
+   ],
+   "how_after": "runs",
+   "items": {
+    "Où Adolf Fischhof": [],
+    "Adolf Fischhof": [
+     "Q330317"
+    ]
+   },
+   "qid": "Q330317",
+   "verdict": "now on the row's item",
+   "run": "Où Adolf Fischhof",
+   "first": "Où",
+   "named_whole": false
+  },
+  {
+   "set": "0158",
+   "id": "r_verb_after_05",
+   "text": "Où André Léo est-elle née ?",
+   "before": [
+    "Où André Léo"
+   ],
+   "how_before": "runs",
+   "after": [
+    "André Léo"
+   ],
+   "how_after": "runs",
+   "items": {
+    "André Léo": [
+     "Q458559"
+    ],
+    "Où André Léo": []
+   },
+   "qid": "Q458559",
+   "verdict": "now on the row's item",
+   "run": "Où André Léo",
+   "first": "Où",
+   "named_whole": false
+  },
+  {
+   "set": "0158",
+   "id": "r_verb_after_07",
+   "text": "Où Sergueï Grinkov est-il né ?",
+   "before": [
+    "Où Sergueï Grinkov"
+   ],
+   "how_before": "runs",
+   "after": [
+    "Sergueï Grinkov"
+   ],
+   "how_after": "runs",
+   "items": {
+    "Sergueï Grinkov": [
+     "Q465258"
+    ],
+    "Où Sergueï Grinkov": []
+   },
+   "qid": "Q465258",
+   "verdict": "now on the row's item",
+   "run": "Où Sergueï Grinkov",
+   "first": "Où",
+   "named_whole": false
+  },
+  {
+   "set": "0158",
+   "id": "r_verb_after_09",
+   "text": "Où Bertie Crewe est-il né ?",
+   "before": [
+    "Où Bertie Crewe"
+   ],
+   "how_before": "runs",
+   "after": [
+    "Bertie Crewe"
+   ],
+   "how_after": "runs",
+   "items": {
+    "Bertie Crewe": [
+     "Q828184"
+    ],
+    "Où Bertie Crewe": []
+   },
+   "qid": "Q828184",
+   "verdict": "now on the row's item",
+   "run": "Où Bertie Crewe",
+   "first": "Où",
+   "named_whole": false
+  },
+  {
+   "set": "0158",
+   "id": "r_verb_after_11",
+   "text": "Où Bilel Khefifi est-il né ?",
+   "before": [
+    "Où Bilel Khefifi"
+   ],
+   "how_before": "runs",
+   "after": [
+    "Bilel Khefifi"
+   ],
+   "how_after": "runs",
+   "items": {
+    "Bilel Khefifi": [
+     "Q46621714"
+    ],
+    "Où Bilel Khefifi": []
+   },
+   "qid": "Q46621714",
+   "verdict": "now on the row's item",
+   "run": "Où Bilel Khefifi",
+   "first": "Où",
+   "named_whole": false
+  },
+  {
+   "set": "0158",
+   "id": "r_verb_after_13",
+   "text": "Où Vicente Sasot est-il né ?",
+   "before": [
+    "Où Vicente Sasot"
+   ],
+   "how_before": "runs",
+   "after": [
+    "Vicente Sasot"
+   ],
+   "how_after": "runs",
+   "items": {
+    "Vicente Sasot": [
+     "Q461440"
+    ],
+    "Où Vicente Sasot": []
+   },
+   "qid": "Q461440",
+   "verdict": "now on the row's item",
+   "run": "Où Vicente Sasot",
+   "first": "Où",
+   "named_whole": false
+  },
+  {
+   "set": "0158",
+   "id": "r_verb_after_15",
+   "text": "Où Gerry Cooney est-il né ?",
+   "before": [
+    "Où Gerry Cooney"
+   ],
+   "how_before": "runs",
+   "after": [
+    "Gerry Cooney"
+   ],
+   "how_after": "runs",
+   "items": {
+    "Gerry Cooney": [
+     "Q734244"
+    ],
+    "Où Gerry Cooney": []
+   },
+   "qid": "Q734244",
+   "verdict": "now on the row's item",
+   "run": "Où Gerry Cooney",
+   "first": "Où",
+   "named_whole": false
+  },
+  {
+   "set": "0158",
+   "id": "r_verb_after_17",
+   "text": "Où Rui Horta est-il né ?",
+   "before": [
+    "Où Rui Horta"
+   ],
+   "how_before": "runs",
+   "after": [
+    "Rui Horta"
+   ],
+   "how_after": "runs",
+   "items": {
+    "Rui Horta": [
+     "Q3452976"
+    ],
+    "Où Rui Horta": []
+   },
+   "qid": "Q3452976",
+   "verdict": "now on the row's item",
+   "run": "Où Rui Horta",
+   "first": "Où",
+   "named_whole": false
+  },
+  {
+   "set": "0158",
+   "id": "r_verb_after_19",
+   "text": "Où Jean Charbonniaud est-il né ?",
+   "before": [
+    "Où Jean Charbonniaud"
+   ],
+   "how_before": "runs",
+   "after": [
+    "Jean Charbonniaud"
+   ],
+   "how_after": "runs",
+   "items": {
+    "Où Jean Charbonniaud": [],
+    "Jean Charbonniaud": [
+     "Q3171232"
+    ]
+   },
+   "qid": "Q3171232",
+   "verdict": "now on the row's item",
+   "run": "Où Jean Charbonniaud",
+   "first": "Où",
+   "named_whole": false
+  }
+ ]
+}

@@ -275,7 +275,8 @@ class AskMemory:
         times = getattr(self.world, "times", None) or {}
         when = times.get(" ".join(h.fact.split())) or times.get(normalize(h.fact))
         kind = self._forms.aspect(h.triple.rel)
-        tense = p[2] if p else tense_of(question)
+        from . import statement_time                   # order 0159 (CB_STATEMENT_TIME=1): the restate's form's tense
+        tense = p[2] if p else statement_time.form_tense(self, question) or tense_of(question)
         if p is None and kind == "event":                # "What is the date of birth of X?": the noun's "is", no tense
             tense = noun_tense(question, h.triple.rel, tense)
         return time_check(kind, tense, int(year) if year else None, when, h.triple.obj, time.localtime().tm_year)

@@ -41,6 +41,11 @@ Order 0158 (the same flag; Cowork's rulings on its counts), because 0157's read 
 placed whole: **2. nothing is left after the placed name** (a token shaped like a name's: ruling 9), and **3. a label is matched with its own end**. Rules 2,
 3, 6 and 7 are `place_span`'s. **3b. a placed name's words are not the question's grammar** (`unnamed`).
 
+Order 0159 (the same flag; Cowork's ruling 2c), because 0158's "Où Pierre Karleskind est-il né ?" was placed as "Où
+Pierre Karleskind" on all 10 such rows: **a run from the question's first word loses that word** when it is a frame word
+the placement already reads (`_frame`) and the store holds no item by the whole run (`_ask_word_out`). Counted on the
+eight spent sets before it was built (`validation/span_count_0159.py`): 10 runs, each then on the row's own item.
+
 `labels(text) -> bool`: the store's exact label-or-alias lookup, handed in by the server (`cubby_serve.build`: a
 pipe to `wdstore serve` of its own). `cubbyllm` opens nothing. Without it (no store on disk), the runs are still
 kept whole, and a lowercase name stays unplaced. `LAST` holds the last placement's cost for the bench.
@@ -147,6 +152,20 @@ def _widen(question: str, toks: list, masked: set, run: tuple, label) -> tuple:
     return run
 
 
+def _ask_word_out(question: str, runs: list, label) -> list:
+    """Order 0159's rule: the first run, when it starts the question with a frame word and the store has no item by
+    the whole run, without that word ("Où Pierre Karleskind" -> "Pierre Karleskind"; "Le Corbusier" stays whole)."""
+    if not runs or runs[0][1] != 0 or len(runs[0][0].split()) < 2:
+        return runs
+    text = runs[0][0]
+    first = text.split()[0]
+    if first.lower() not in _frame() or label(text):
+        return runs
+    rest = text[len(first):].lstrip()
+    s = question.index(rest, len(first))
+    return [(rest, s, s + len(rest))] + runs[1:]
+
+
 def place(question: str, index_spans: list, labels=None) -> list:
     """[(text, start, end)] the slot table offers as names (module doc). Records its cost on `LAST`."""
     from .slots import NameIndex
@@ -159,7 +178,7 @@ def place(question: str, index_spans: list, labels=None) -> list:
         return bool(labels(text))
 
     raw = NameIndex([]); raw.raw = True                  # the runs alone, as NameIndex reads them
-    runs = raw.spans(question)
+    runs = _ask_word_out(question, raw.spans(question), label) if labels is not None else raw.spans(question)
     placed: list = []
     how = "runs" if runs else "scan" if labels is not None else "none"
     toks = _toks(question)

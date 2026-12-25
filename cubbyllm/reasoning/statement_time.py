@@ -24,12 +24,21 @@ Two same-worded statements (Belarus's three "Belarusian ruble"s, 1992-2000, 2000
 text. The standing one keeps the text's dates (`merge`): the last-read one won before, and the present ruble was
 refused as ended in 2000.
 
+Order 0159 (the same flag; Cowork's rulings 2a and 2b), because "Où est né X ?" was refused as asked in the present
+(0155's ten French births: the time check parsed the question with English forms and fell to "est"):
+- **a question the restate took is read in its form's tense** (`form_tense`): "Où est né {S} ?" is filed under the
+  past. The auxiliary is read only where no everyday form matched;
+- **an event named as a noun asks no tense in French** (`noun_fr`), as "the <relation> of" in English: the article,
+  one of the relation's own French wordings in the property table, and "de" ("la date de naissance de"). A state
+  keeps its auxiliary ("Quelle est la monnaie de X ?" asks the present).
+
 Wired: WIRED (`sources.wikidata.WikidataSource.facts`, `pipeline._walk`, `pipeline._latest_dated`,
-`ask_memory.AskMemory._checked`, `question_forms.tense_of`).
+`ask_memory.AskMemory._checked` and `_time_check`, `question_forms.tense_of` and `noun_tense`).
 """
 from __future__ import annotations
 
 import contextvars
+import json
 import os
 import re
 import time
@@ -54,6 +63,40 @@ def tense_fr(question: str) -> str | None:
         if rx.search(question or ""):
             return tense
     return None
+
+
+def form_tense(loop, question: str) -> str | None:
+    """Order 0159's 2a: the tense the everyday form the question matches is filed under (the restate's own match), for
+    the time check; None off, with no everyday table, or where no form matched (the auxiliary is read then)."""
+    ev = getattr(loop, "_everyday", None)
+    if not on() or ev is None:
+        return None
+    m = ev.parse(question or "")
+    return m[2] if m else None
+
+
+_FR_WORDS: dict | None = None
+
+
+def noun_fr(question: str, relation: str) -> bool:
+    """Order 0159's 2b: the question names the event as a noun in French, "<article> <wording> de", the wording one of
+    the relation's own French ones in the property table (its label and aliases, normalized as the relation's
+    placement reads them): "Quelle est la date de naissance de X ?". No wording is written here."""
+    from .planner import normalize
+    global _FR_WORDS
+    if _FR_WORDS is None:
+        from ..sources.wikidata_aliases import PROPERTY_TABLE
+        d = json.loads(PROPERTY_TABLE.read_text(encoding="utf-8")) if PROPERTY_TABLE.exists() else {"properties": {}}
+        out: dict = {}
+        for prop in d["properties"].values():
+            lab = prop.get("label") or {}
+            fr = [lab.get("fr")] + list((prop.get("aliases") or {}).get("fr") or [])
+            if lab.get("en"):
+                out.setdefault(normalize(lab["en"]), set()).update(normalize(w) for w in fr if w)
+        _FR_WORDS = out
+    q = normalize(question or "")
+    return any(w and re.search(rf"\b(?:le|la|les|l)\s+{re.escape(w)}\s+(?:de|du|des|d)\b", q)
+               for w in _FR_WORDS.get(normalize(relation or ""), ()))
 
 
 def _signed(ts: str, precision=None) -> str:
