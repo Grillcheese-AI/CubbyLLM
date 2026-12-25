@@ -1,5 +1,5 @@
 # 0157 — A placed question is walked by its ids, and a stopped name is refused
-status: in progress (Code C, 2026-12-24); taker: Code C; item 1's counts are in the Report, with Cowork; nothing built
+status: in progress (Code C, 2026-12-24); taker: Code C; the counts are ruled on (2026-12-24), the build started
 written: 2026-12-24 by Cowork · follows: 0156 (read, killed on its own line), 0154, 0153 · hypothesis: H-E15 (the host places every entity)
 
 ## Why
@@ -80,6 +80,31 @@ three things that were there before 0156.
 - **Reported, no line:** refusals by reason and language; the refusals the id read makes where the walk answered
   before; `wikidata.ERRORS` an arm; the placement's and the turn's time; the meta's dirty files.
 - **If it passes:** both flags still stay off for users until Nick's yes.
+
+## Rulings on the counts (Cowork, 2026-12-24, on Code C's Report at `031507ce`)
+The counts are taken as the Report has them. On the five spent sets 1,050 questions are placed on one item and
+one property. The store's id read gives the walk's value on 861 and another on 10 (the 9 changed facts and
+`r_epithet_d04`); the walk refused the other 179, and no placed question lacks a statement in the store. 5 answers
+come from wikikg: 1 on the plan path and 4 on the everyday restate.
+1. **Which source is read first: the live source, by id. The store is read when the live source can't be read.**
+   - It is today's order. The walk fetches from the live source by name; this order makes it a read by id.
+   - Store first would turn the 9 changed facts back to the store's older values, and no count asks for that.
+     They stay as they are, counted apart.
+   - "Can't be read" is a failed call, an error body or no connection. Where the live source is read and holds no
+     statement, the turn is refused and the store isn't asked.
+   - Reported: the answers that came from the store, each with why the live source wasn't read.
+2. **The everyday restate is not covered here.** This order stays on the plan path, and its set is built as
+   0156's.
+   - The restate takes the capital, currency and language questions: all 150 of 0150's B and 150 of 0152's 210.
+     Those are 0155's questions. 0155 is amended: there the restate goes through the placement.
+   - So on the restate path this order changes nothing, the Pagan kingdom row among them.
+3. **The id read runs only where the seat wrote a plan.** On the 134 rows of the spent reads where it wrote none
+   (113 `no_plan`, 108 of them French, and 21 French `$N1`), the turn stays refused. The host answers nothing on
+   its own.
+4. **Rows allowed to change in the regression reads, listed:** `r_epithet_d04`, to the id read's value; the names
+   that lose an article at the seed (4 were seeded stripped on the 360); the 2 made names whose seed was walked.
+   No changed fact changes, by ruling 1.
+5. **The build may start.** Then the freeze, and the salt after it.
 
 ## Constraints
 - Rules in `CLAUDE.md` hold (flag-gated, < 300 lines a file, `__wiring__`, tests pin the claim, 0 wrong spoken).

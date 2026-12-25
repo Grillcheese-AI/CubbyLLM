@@ -1,5 +1,5 @@
 # 0155 — The tier, read again on the placed subject: a current fact said plainly, an ended one never in the present
-status: open; taker: Code C; Build item 2 answered in the Report (2026-12-24: a, learned facts reach the tier and are said plainly, 30 of 30; b, the two rows unchanged, on the everyday restate); the read waits for 0157's read; nothing built
+status: open; taker: Code C; item 2's a and b are answered (2026-12-24); item 2c is counted before it is built; the read waits for 0157's read
 written: 2026-12-24 by Cowork · follows: 0152 (closed as read, not passed), 0153 (accepted), 0154, 0147 · hypothesis: H-F2 (its M3, temporal worlds)
 
 ## Why
@@ -30,6 +30,23 @@ written: 2026-12-24 by Cowork · follows: 0152 (closed as read, not passed), 015
       0147's ten subjects (Code A's list: c001, c003, c004, c006, c008, c009, c013, c016, c019, c021). If not, say
       where it stops, and propose the change.
    b. On 0152's spent set with 0153's placement on: what the two killed rows do now.
+   - **Answered, 2026-12-24 (Code C, `031507ce`; the two claim logs checked by Cowork):**
+     - **a. Yes.** As served, the ten capitals are `cant_confirm` on 30 of 30 phrasings. With `CB_STATEMENT_TIME`
+       they are "yes", certified and said plainly, on 30 of 30. Nothing to change.
+     - **b. Unchanged.** With `CB_PLACE_SUBJECT` and the tier on, "Siam" still gives Bangkok and "Gambie" the
+       dalasi, plainly and certified. Both questions take the everyday restate, which runs neither placement,
+       and both names are shared (32 and 6 items).
+   c. **Added 2026-12-24, on 0157's counts: the everyday restate goes through the placement.** `ask.py`'s restate
+      turns "What is the capital / currency / official language of X?" into a plan seeded with the question's
+      own words, and neither placement runs. It takes all 150 of 0150's B and 150 of 0152's 210.
+      - Under the flags, the restate's subject and relation are placed as on any other question.
+      - Where both are placed on one item and one property, the walk is 0157's read by id, if 0157 is accepted.
+        A wikikg fact carries no rank, so today the tier can only say "at one point" for a capital that holds
+        (Tonga, Costa Rica). The id read carries the rank.
+      - Where the name is shared, nothing changes until the shared-name order. Offline, 48 of B's 150 are placed
+        on one item and one property, and 102 aren't.
+      - Counted first, offline, on 0150's B and 0152's set: what the placed restate gives beside today's answer,
+        row by row. The count comes to Cowork before anything is built.
 3. **The stage that is read:** the served preset with `CB_STATEMENT_TIME` and `CB_PLACE_SUBJECT`, and with
    `CB_PLACE_RELATION` if 0154 is accepted before this freeze. The Report says which.
    - **2026-12-24:** 0154 was read and not passed (one gate line). Its follow-up is 0156. So this order waits for

@@ -112,7 +112,7 @@ def run(claims: str, out: str, until_pause: pathlib.Path) -> None:
     if not todo:
         return
     hist = pathlib.Path(out).with_suffix(".history.jsonl")
-    with hold("code-a: 0017 claims bench"):
+    with hold("0017 claims bench"):
         t0 = time.perf_counter()
         brain = boot(None, fresh_store(out) + ("--history", str(hist)), log=out)
         T.instrument(brain)

@@ -67,7 +67,7 @@ def main(argv=None) -> int:
         print(line, flush=True)
         with open(log, "a", encoding="utf-8") as f:
             f.write(line + "\n")
-    with contextlib.nullcontext() if a.dry else hold("code-a: 0084 bench 3 (WebQuestions, three arms, overnight)"):
+    with contextlib.nullcontext() if a.dry else hold("0084 bench 3 (WebQuestions, three arms, overnight)"):
         say(f"start: {json.dumps({arm: done(out / arm) for arm in ARMS})} done of {a.n}; until {a.until}")
         while True:
             have = {arm: done(out / arm) for arm in ARMS}
