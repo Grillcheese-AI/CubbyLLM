@@ -173,6 +173,14 @@ The counts (`counts_0155g`, `counts_0155h`) are taken as Code C's note of 05:10 
      (8 English, 46 French) and 74 on the two head relations (11 and 63). The ended classes have room.
    - **The current line class** is every pair the rule gives, about 54. Said plainly or "as of" with the store's
      value: at least 80% of its rows. Said "at one point": at most 2%, rounded down. A wrong value: 0, kill.
+     - **Corrected 06:10, before the freeze: the class is 46 pairs, and the head relations have 63.** The 54 and
+       74 above counted a pair once a language; every pair with an English one-item label has a French one too
+       (Code C, inbox 06:04, built with a throwaway salt for the sizes only).
+     - **The lines on the 46, as counts:** said plainly or "as of" with the store's value on at least 37; said
+       "at one point" on at most 1; a wrong value 0, kill. "At most 2%, rounded down" would be 0 of 46, a kill in
+       all but name, which this line never was. One row is the count nearest to 2 in 100.
+     - The class holds the same 46 rows whatever the salt. The salt orders them and draws the other classes.
+     - Approved in the draw: a relation and language that runs out hands its turn to the other language first.
    - The head relations stay 40 current and 20 ended, reported. The ended line class stays 50. A class that
      can't fill is read on what it has at the same rates, and the Report says its size.
    - Leaving out the pairs is 0152's own rule. A state can come back with another relation.
@@ -197,7 +205,10 @@ The counts (`counts_0155g`, `counts_0155h`) are taken as Code C's note of 05:10 
        "afghanistan". The fact it served had been learned 4½ minutes earlier in the same session, from a question
        on today's Afghanistan. Nothing was fetched on the turn, so the answer depends on the order of the read.
      - The path predates both flags. Over every read whose history is kept, it answered once: this row.
-     - Cowork reads the row's history when the development logs land.
+     - **Cowork read it** (`dev0155_t0152_stage_2026-12-25`, at `ed15465c`, the three flags, the meta clean). Row
+       203, `h_ended_state_002`: no fact fetched, 0 calls, the relation's case `no_item` with 5 items. Its history
+       entry learned nothing; its plan node reads "head of state of republic . afghanistan" and hop 0 is
+       `lookup_paraphrase`. Line 8, 4 min 27 s earlier, learned 300 facts on "Afghanistan" from `wikidata`.
    - **2e, ruled: under `CB_PLACE_SUBJECT`, hop 0's paraphrase tier never serves a split that cuts inside a name
      placed whole.** It is 0153's rule 4, "a word inside a placed name is never offered on its own", carried from
      the seat to the walk.
@@ -205,6 +216,13 @@ The counts (`counts_0155g`, `counts_0155h`) are taken as Code C's note of 05:10 
        Otherwise Code C stops and tells Cowork.
      - Then 0152's development read is run again. The other two stand on the count.
      - The regression adds 0157's 360 and 0158's 430 with both placement flags: no row changes.
+     - **Built (Code C, `badb41ad`), on the count** (`counts_0155j`): the turns 2e can reach are those whose seed
+       is a placed name holding " of ": 18, 23 and 10 on the three development reads, 8 and 13 on 0157's and
+       0158's both-flags reads. Every right one took hop 0 by the exact tier, which 2e doesn't touch. So it
+       changes no right turn.
+     - It sits in `planner.tail_splits`, since the search tier and the hdc store's lookup read the same splits.
+     - Known: the names are the latest placement's. A turn that ran none keeps an earlier turn's, which matters
+       only where its tail ends with that same name.
    - **The 21 right answers are on names several items share, walked by name.** That gain is the subject flag's,
      from 0153 on. Whether a shared name may be answered that way is the shared-name question, and it is Nick's.
 
