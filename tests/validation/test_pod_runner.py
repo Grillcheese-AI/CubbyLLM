@@ -28,7 +28,7 @@ def state_of(remote):
     p = pathlib.Path(remote) / "pod_state.json"
     try:
         return json.loads(p.read_text(encoding="utf-8")) if p.exists() else {}
-    except ValueError:
+    except (ValueError, PermissionError):          # half-written, or held by the runner's copy on Windows: poll again
         return {}
 
 
