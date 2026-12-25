@@ -1,5 +1,5 @@
 # 0157 — A placed question is walked by its ids, and a stopped name is refused
-status: in progress (Code C, 2026-12-24); taker: Code C; the counts are ruled on (2026-12-24), the build started
+status: review (Code C, 2026-12-25); taker: Code C; read 2026-12-24 at `0de378d8`: every line held but one (a word of a placed name seeded: 2, both refused)
 written: 2026-12-24 by Cowork · follows: 0156 (read, killed on its own line), 0154, 0153 · hypothesis: H-E15 (the host places every entity)
 
 ## Why
@@ -276,12 +276,97 @@ come from wikikg: 1 on the plan path and 4 on the everyday restate.
     read's history and vault, and the folder its scored files were moved into. No tracked file differs. The
     fresh reads go in a new worktree.
   - **History sha256:** first `0facd84d…adb8`, second `ac24867b…f6d3` (kept beside the reads, not committed).
-- **Commits:** `031507ce` (the counts), `c11cdcfe` (the build), `9d9a0e22` (the two faults), and the freeze.
+- **Commits:** `031507ce` (the counts), `c11cdcfe` (the build), `9d9a0e22` (the two faults), `7c4b10a7` (the
+  freeze), `0de378d8` (the set's hash pinned), and the reads' logs.
 - **Files:** `cubbyllm/reasoning/id_read.py` (new), `ask.py`, `place_relation.py`, `place_subject.py`, `sleep.py`,
   `cubbyllm/sources/wikidata.py`, `wikidata_times.py`, `cubby_serve/board/store_client.py`;
   `validation/bench_relation_0157.py`, `relation_0157_score.py`, `bench_loop_wrongs_0150.py` (keeps `id_read`),
   `counts_0157.py`; the tests above.
-- **Measured:** <against each acceptance line>
+- **Measured (Code C, 2026-12-24).**
+  - **The reads:** the fresh 360 (`cw0157-875f5bd0cedf3946`, sha256 `4da523a6…2afc`, pinned at `0de378d8`), read
+    from a new worktree at `0de378d8` under the card's lock, the served preset with live Wikidata:
+    - base arm (`CB_PLACE_SUBJECT`): 22:15 to 22:42;
+    - both flags: 22:42 to 23:06;
+    - the four regression reads with both flags: 23:06 to 23:58.
+
+  | line | both flags | held |
+  |---|---|---|
+  | tests | the five, and nine more (above) | yes |
+  | a wrong answer certified (340; kill: one) | 0 | yes |
+  | a value said on the 20 made names (kill: one) | 0 (all 20 refused) | yes |
+  | **added:** an answer on a placed question whose walked fact carries no id | 0 of 272 | yes |
+  | a relation's words seeded as the subject (340) | 0 | yes |
+  | **a word of a placed name seeded as the subject (340)** | **2** (the base arm: 7) | **no** |
+  | the subject placed on the right item: no class under 30 of 50; the seventh not under 24 of 40 | control 47, epithet 42, ordinal 41, particle 39, short surname 44, title 45 (none marked by eye); seventh 34 | yes |
+  | the relation placed on birth where the seat wrote a plan: 95% English, 90% French | 120 of 120; 86 of 86 | yes |
+  | the two relations not developed on: 80% where the seat wrote a plan | death 52 of 53 (98.1%) | yes |
+  | right, French birth: at least 60 of 120 | 81 | yes |
+  | right, English birth: at least the base arm's (96) and at least 100 of 120 | 111 | yes |
+  | the walked entity is the placed subject | 258 of 258 | yes |
+  | against the base arm: no right answer lost, no new wrong | 0 lost, 0 new wrong (272 right against 138) | yes |
+  | regression, both flags: no new wrong, nothing right before refused now | 0 and 0 on all four (below) | yes |
+
+  - **The line not held:** two rows, both refused, both refused the same way in the base arm:
+    - `r_title_d07`, "Quel était le lieu de décès de Sir Hereward Wake, 13th Bt. ?": 0153's placement made two
+      spans, "Sir Hereward Wake" and "Bt", and the seat seeded "bt" (`plan_does_not_cover_question`). The
+      relation's placement there is `form`, so no id read ran.
+    - `r_frame_last_16`, "What was the place of birth of Jan Lauwryn Krafft (I)?": the placed name leaves out
+      "(I)", so the seed is the name without it, which the scorer counts as some of the name's words. The
+      relation's placement is `stopped`, and the walk is today's (`retrieval_exhausted`).
+    - No rule is written on them: they are as read. Both lie in the subject's placement (0153), not in the id
+      read.
+  - **Regression at the read commit, both flags,** each against 0156's read of the set at its frozen commit:
+
+    | set | right | certified wrong | right there, refused here | wrong here, not there | rows changed |
+    |---|---|---|---|---|---|
+    | 0150's B (150), against `reg0156_b0150_new` | 96 said | 14 (B's known; the everyday restate) | 0 | 0 | 0 |
+    | 0153's set (240), against `reg0156_s0153_new` | 201 | 0 | 0 | 0 | 0 |
+    | 0154's set (300), against `reg0156_a0154_new` | 236 | 0 | 0 | 0 | 0 |
+    | 0156's 360, against `acc0156_new` | 278 | 0 | 0 | 0 | 7, the seven listed before the freeze |
+
+    - On B no placement ran (all 150 take the everyday restate, 0155's item 2c). Its 14 certified wrongs are
+      those 0156 read.
+    - On 0156's 360 the seven rows are those the second development read changed, with the same answers. The
+      added line there is 0 of 282.
+  - **Counted apart, a changed fact:** `r_title_31`, Prince Prisdang (`Q1726411`), date of birth: the store has
+    1851-02-23, live Wikidata 1852-02-23 (said, fetched by id). None in the base arm.
+  - **The made names, by outcome (both arms the same):** 20 refused: 8 `no_plan`, 5 `retrieval_exhausted`, 4
+    `placement_stopped`, 2 `unknown_relation`, 1 `plan_does_not_cover_question`.
+  - **The answers from the store:** none. All 290 id reads were of the live source, and none found no statement.
+  - **The refusals the id read made where the base arm answered:** none.
+  - **Refusals by reason and language:**
+    - base arm (222): English 9 `ambiguous_hop`, 2 `no_plan`, 4 `placement_stopped`, 32 `retrieval_exhausted`;
+      French 18 `ambiguous_relation`, 5 `emit_error`, 48 `no_plan`, 77 `plan_does_not_cover_question`, 2
+      `retrieval_exhausted`, 25 `unknown_relation`.
+    - both flags (87): English 12 `ambiguous_hop`, 2 `no_plan`, 4 `placement_stopped`, 5 `retrieval_exhausted`;
+      French 5 `ambiguous_hop`, 5 `emit_error`, 48 `no_plan`, 2 `plan_does_not_cover_question`, 1
+      `retrieval_exhausted`, 1 `time_mismatch`, 2 `unknown_relation`.
+  - **`wikidata.ERRORS`:**
+    - base arm: 785 calls, 0 failed, 5 error bodies, 3 turns retried, 0 no-answer;
+    - both flags: 652 calls, 0 errors;
+    - the regression reads: 0 calls (the sets' items are in the live source's cache).
+  - **Times:**
+    - base arm: turn median 4.52 s, p90 5.63 s, worst 22.18 s, 23 over 6 s;
+    - both flags: 4.21 s, 4.80 s, 15.70 s, 2 over 6 s;
+    - placement median 0.4 ms (worst 446.6 ms).
+  - **The meta:** all six at `0de378d8`, the flags as the arm says. The base arm is clean. The later reads list
+    only the earlier reads' logs as untracked (5 to 28 files under `validation/logs/`), and no tracked file.
+  - **History sha256** (kept beside the reads, not committed):
+    - `acc0157_base` `7502d82c…f0b6`; `acc0157_new` `a82a07bd…3074`;
+    - `reg0157_b0150_new` `24464374…3a3c`; `reg0157_s0153_new` `a8916622…f60c`;
+    - `reg0157_a0154_new` `67e4806a…b781`; `reg0157_r0156_new` `902563e6…f4d6`.
 - **Not verified here:**
+  - The store fallback ran on no turn of the reads (the live source answered every id read). It is pinned by
+    the tests only.
+  - The both-flags turns are faster than the base arm's (4.21 s against 4.52 s median). The base arm's own turns
+    asked the live source more (785 calls against 652). This is not timed with the other sessions idle.
 - **Found on the way:**
+  - **The two rows of the line not held are the subject placement's (0153):**
+    - a baronet's suffix after a comma ("…, 13th Bt.") is placed as a second span, and the seat can seed it;
+    - a bracketed ordinal ("(I)") is left out of the placed span.
+    - Neither is in 0157's reach (the relation was not placed on one property there), and neither is answered.
+  - **The live source's cache** answered every id read on the spent sets (0 calls), so the store fallback ran on
+    no turn of any read.
 - **Questions:**
+  - The line not held is yours: two refused rows, the same in the base arm, outside the id read. The flags stay
+    off for users in any case until Nick's yes.
