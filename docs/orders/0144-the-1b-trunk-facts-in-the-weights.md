@@ -976,3 +976,44 @@ the ceiling is empty.
       workers, CPU only, reading 79 GB. It needs no card.
     - **The remedy:** the staging step for the upload copies each shard without the flagged documents. No
       re-tokenization; the new corpus gets a new hash.
+- **The screen of the corpus: done** (Code A, 2026-12-25 03:44 to 05:12. Log `validation/logs/screen_0144_2026-12-25.json`; drop list `screen_0144_drop_2026-12-25.json.gz`):
+  - **Scanned:** every training token the run reads, 19.40B. That is the 13's training regions (17.72B) and c3's four fixed shares that (b) reads (1.69B). No passage was cut.
+    - 5 workers, CPU only: 5,251 s at 3.7M tokens a second, peak 3.11 GB.
+  - **To leave out at staging:** 278,900 passages, 41.6M tokens, **0.214% of the corpus**.
+    - `unified`: 30.7M tokens, 0.48% of it, almost all MATH's.
+    - c3's `plans`: 1.40M, 0.91%.
+    - `fineweb_edu`: 3.28M. `wiki_full`: 2.70M. Every other source is under 0.8M.
+  - **How they matched** (Cowork, 03:50): 15,307 passages by a whole sentence; 263,593 by 13-token runs only, 257,928 of those for MATH.
+
+    | Set | Items | By a sentence | By runs | Either | Share | Passages: sentence / runs only | Top 10's share |
+    |---|---:|---:|---:|---:|---:|---:|---:|
+    | BLiMP | 67,000 | 0 | 0 | 0 | 0.0% | 0 / 0 | |
+    | QFrBLiMP | 1,761 | 1 | 1 | 2 | 0.1% | 1 / 1 | 1.00 |
+    | MultiBLiMP-fr | 2,548 | 151 | 370 | 512 | 20.1% | 100 / 894 | 0.87 |
+    | the B2 book | 806 | 8 | 4 | 12 | 1.5% | 19 / 3 | 0.91 |
+    | GSM8K (test and dev) | 1,648 | 89 | 58 | 143 | 8.7% | 10,330 / 171 | 0.74 |
+    | MATH test | 5,000 | 647 | 2,768 | 3,018 | 60.4% | 3,610 / 257,928 | 0.22 |
+    | IFEval | 541 | 48 | 72 | 102 | 18.9% | 927 / 3,511 | 0.46 |
+    | IFBench | 300 | 3 | 14 | 16 | 5.3% | 175 / 786 | 0.99 |
+    | WebQuestions test | 2,032 | 9 | 0 | 9 | 0.4% | 9 / 0 | 1.00 |
+    | NQ validation | 3,610 | 2 | 3 | 5 | 0.1% | 68 / 11 | 1.00 |
+    | SimpleQA | 4,326 | 2 | 120 | 122 | 2.8% | 2 / 802 | 0.79 |
+    | Mintaka test (en, fr) | 4,000 | 53 | 16 | 68 | 1.7% | 68 / 119 | 0.85 |
+
+    - "Items": an item counts once in "Either". "Top 10's share": the share of a set's (item, passage) pairs held by its 10 most-found items.
+  - **What the counts say:**
+    - **MATH: 3,018 of 5,000 items flagged, nearly all by runs.** Of its passages, 239,301 are in `unified`'s maths files. A 13-token run of LaTeX (a fraction, a boxed answer, a set's notation) recurs across maths texts, and the hits are spread: the top 10 items hold 22%, though one item alone is in 23,505 passages.
+      - 647 items match by a whole sentence. That is a leak by any reading.
+      - Whatever the runs are, the remedy is the same and cheap: 30.7M of `unified`'s 2.15B maths tokens, 1.4% of them.
+    - **GSM8K: 143 items, 10,330 passages by a sentence, 9,980 of them in `plans`** (TinyGSM's synthetic problems). The four most-found items are each in 1,504 to 2,110 passages: a short question sentence that many generated problems share. `plans` loses 0.91%.
+    - **IFEval: 102 items, 4,035 passages in c3's `chat`.** One item is in 3,099 passages: a prompt's instruction clause that chat data repeats.
+    - **MultiBLiMP-fr: 512 items, 20%, 982 of its passages in `wiki_full`.** Its sentences are short, so a 13-token run or a 5-word sentence of one is common French.
+    - BLiMP: 0 of 67,000 again (0100 found 0 in the 450M's 7.6B tokens). The other sets: 6% of items or less.
+  - **After the drop,** no item has a match of either kind left in the corpus, so no read needs to leave items out. That holds only for what this match sees: exact runs and sentences, not paraphrase or translation.
+  - **Not screened:** GPQA. It isn't on disk, its terms are accepted per account, and no read in the repo uses it. A read on it says so.
+  - **The first run was stopped** at 1,167 of 2,437 blocks. Its main process compared the uint64 window hashes as float64, which named near-neighbour items and cost 20 s a block on `unified`.
+    - The passages it flagged were right; its counts by item were not, and none is used.
+    - The fix casts the query to the table's dtype (`screen_0144.items_of`, with a test of two hashes 1 apart).
+  - **The match kinds were added after the run,** from its own scratch, by `screen_0144.py --kinds-into`. It checks the scratch's stamp (a hash of the 93,572 items) and that every block is done.
+    - The run's own fields are unchanged.
+    - The per-source totals equal the drop list's, passage for passage.
