@@ -1,0 +1,347 @@
+full suite at e9ae5223 (0146 items 3 and 4: the trainer's hook), from the clean worktree, CUBBY_DATA at master's data root, 1 thread (the corpus screen holds 5), CB_NO_GRILLY=1, 2026-12-25 from 04:20; other sessions' load not controlled
+......................................s................................. [  2%]
+........................................................................ [  4%]
+........................................................................ [  6%]
+........................................................................ [  8%]
+........................................................................ [ 10%]
+........................................................................ [ 12%]
+........................................................................ [ 14%]
+........................................................................ [ 16%]
+........................................................................ [ 18%]
+.................s............................................s......... [ 20%]
+........................................................................ [ 22%]
+.....................ss....s..s...ss........s...s......s..s............. [ 24%]
+........................s............................................... [ 26%]
+........................................................................ [ 28%]
+........................................................................ [ 30%]
+........................................................................ [ 32%]
+........................................................................ [ 34%]
+........................................................................ [ 36%]
+........................................................................ [ 38%]
+........................................................................ [ 40%]
+........................................................................ [ 42%]
+...............................................sss................s..... [ 44%]
+........................................................................ [ 46%]
+........................................................................ [ 48%]
+......................................................................s. [ 50%]
+........................................................................ [ 52%]
+................................................................s....... [ 54%]
+........................................................................ [ 56%]
+........................................................................ [ 58%]
+........................................................................ [ 60%]
+........................................................................ [ 62%]
+........................................................................ [ 64%]
+........................................................................ [ 66%]
+........................................................................ [ 68%]
+..........ss.................s....ss...........ss....................... [ 70%]
+........................................................................ [ 72%]
+.......................................................................s [ 74%]
+........................................................................ [ 76%]
+...................s.................................................... [ 78%]
+................................................................ss...... [ 80%]
+........................................................................ [ 82%]
+........................................................................ [ 84%]
+.................................................................s...... [ 86%]
+....................................ssss................................ [ 88%]
+........................................................................ [ 90%]
+........................................................................ [ 92%]
+................................................s..............sss...... [ 94%]
+........................................................................ [ 96%]
+........................................................................ [ 98%]
+.....................................................................    [100%]
+============================== warnings summary ===============================
+tests\affect\test_afferent.py:19
+  $CUBBY_REPO\validation\logs\_bisect_0139\wt_pilot0144\tests\affect\test_afferent.py:19: DeprecationWarning: afferent moved to cubbyllm.affect.afferent (order 0031)
+    from afferent import Afferent, behavioural, drives, stated  # noqa: E402
+
+tests\affect\test_afferent.py:20
+  $CUBBY_REPO\validation\logs\_bisect_0139\wt_pilot0144\tests\affect\test_afferent.py:20: DeprecationWarning: neurochem moved to cubbyllm.affect.neurochem (order 0031)
+    from neurochem import Neurochemistry  # noqa: E402
+
+tests\affect\test_choosing.py:19
+  $CUBBY_REPO\validation\logs\_bisect_0139\wt_pilot0144\tests\affect\test_choosing.py:19: DeprecationWarning: choosing moved to cubbyllm.affect.choosing (order 0031)
+    from choosing import Option, breadth, choose, gains, neutral, weigh  # noqa: E402
+
+tests\affect\test_ear.py:8
+  $CUBBY_REPO\validation\logs\_bisect_0139\wt_pilot0144\tests\affect\test_ear.py:8: DeprecationWarning: ear moved to cubbyllm.affect.ear (order 0031)
+    from ear import Ear, aimed, features, from_pairs  # noqa: E402
+
+tests\affect\test_neurochem.py:14
+  $CUBBY_REPO\validation\logs\_bisect_0139\wt_pilot0144\tests\affect\test_neurochem.py:14: DeprecationWarning: identity moved to validation.sft.identity (order 0031)
+    import identity as idn  # noqa: E402
+
+tests\affect\test_neurochem.py:16
+  $CUBBY_REPO\validation\logs\_bisect_0139\wt_pilot0144\tests\affect\test_neurochem.py:16: DeprecationWarning: worlds moved to cubbyllm.worlds.base (order 0031)
+    from worlds import FactStore, route_world  # noqa: E402
+
+tests\affect\test_perception.py:15
+  $CUBBY_REPO\validation\logs\_bisect_0139\wt_pilot0144\tests\affect\test_perception.py:15: DeprecationWarning: chat moved to cubbyllm.speech.chat (order 0031)
+    import chat  # noqa: E402
+
+tests\affect\test_perception.py:17
+  $CUBBY_REPO\validation\logs\_bisect_0139\wt_pilot0144\tests\affect\test_perception.py:17: DeprecationWarning: perception moved to cubbyllm.affect.perception (order 0031)
+    import perception as pc  # noqa: E402
+
+tests\affect\test_saying.py:21
+  $CUBBY_REPO\validation\logs\_bisect_0139\wt_pilot0144\tests\affect\test_saying.py:21: DeprecationWarning: saying moved to cubbyllm.affect.saying (order 0031)
+    import saying  # noqa: E402
+
+tests\brain\test_serve.py:21
+  $CUBBY_REPO\validation\logs\_bisect_0139\wt_pilot0144\tests\brain\test_serve.py:21: DeprecationWarning: serve moved to cubbyllm.brain (order 0031); build_serve to cubby_serve.build
+    import serve as sv  # noqa: E402
+
+tests\bridges\test_possibility.py:17
+  $CUBBY_REPO\validation\logs\_bisect_0139\wt_pilot0144\tests\bridges\test_possibility.py:17: DeprecationWarning: capsules moved to cubbyllm.worlds.capsules (order 0031)
+    from capsules import CapsuleStore                  # noqa: E402
+
+tests\builders\test_build_chat_sft.py:17
+  $CUBBY_REPO\validation\logs\_bisect_0139\wt_pilot0144\tests\builders\test_build_chat_sft.py:17: DeprecationWarning: build_chat_sft moved to validation.sft.build_chat_sft (order 0031)
+    import build_chat_sft as b  # noqa: E402
+
+tests\builders\test_build_emitter_sft.py:15
+  $CUBBY_REPO\validation\logs\_bisect_0139\wt_pilot0144\tests\builders\test_build_emitter_sft.py:15: DeprecationWarning: build_emitter_sft moved to validation.sft.build_emitter_sft (order 0031)
+    import build_emitter_sft as b  # noqa: E402
+
+tests\builders\test_build_program_first.py:20
+  $CUBBY_REPO\validation\logs\_bisect_0139\wt_pilot0144\tests\builders\test_build_program_first.py:20: DeprecationWarning: build_program_first moved to validation.sft.build_program_first (order 0031)
+    import build_program_first as b  # noqa: E402
+
+standin\pacpaths.py:35
+  $CUBBY_REPO\validation\logs\_bisect_0139\wt_pilot0144\standin\tests\..\pacpaths.py:35: DeprecationWarning: feeling moved to cubbyllm.affect.feeling (order 0031)
+    from feeling import PLUTCHIK_JSON  # noqa: E402,F401 -- one definition, with the feeling it names
+
+standin\pacman.py:48
+  $CUBBY_REPO\validation\logs\_bisect_0139\wt_pilot0144\standin\tests\..\pacman.py:48: DeprecationWarning: grounding moved to cubbyllm.speech.grounding (order 0031)
+    from grounding import (MAX_RUN, _CONCEPT_WORD, _ENTITIES, _Safe, _WORDS,  # noqa: E402,F401
+
+standin\coach.py:97
+  $CUBBY_REPO\validation\logs\_bisect_0139\wt_pilot0144\standin\tests\..\coach.py:97: DeprecationWarning: lexicon moved to cubbyllm.affect.word_affect (order 0031)
+    from lexicon import AffectLexicon, Eligibility  # noqa: E402
+
+tests\builders\test_hdc_sft.py:19
+  $CUBBY_REPO\validation\logs\_bisect_0139\wt_pilot0144\tests\builders\test_hdc_sft.py:19: DeprecationWarning: build_hdc_sft moved to validation.sft.build_hdc_sft (order 0031)
+    from build_hdc_sft import Templates, clause, load_names, parse_rows, rename, sentence  # noqa: E402
+
+tests\builders\test_hf_rows.py:16
+  $CUBBY_REPO\validation\logs\_bisect_0139\wt_pilot0144\tests\builders\test_hf_rows.py:16: DeprecationWarning: hf_rows moved to validation.sft.hf_rows (order 0031)
+    import hf_rows  # noqa: E402
+
+tests\builders\test_import_tinygsm.py:17
+  $CUBBY_REPO\validation\logs\_bisect_0139\wt_pilot0144\tests\builders\test_import_tinygsm.py:17: DeprecationWarning: import_tinygsm moved to validation.sft.import_tinygsm (order 0031)
+    import import_tinygsm as tg  # noqa: E402
+
+tests\cortex\test_cortex.py:17
+  $CUBBY_REPO\validation\logs\_bisect_0139\wt_pilot0144\tests\cortex\test_cortex.py:17: DeprecationWarning: cortex moved to cubbyllm.cortex (order 0031)
+    from cortex import SensoryCortex  # noqa: E402
+
+tests\plugins\test_plugins.py:29
+  $CUBBY_REPO\validation\logs\_bisect_0139\wt_pilot0144\tests\plugins\test_plugins.py:29: DeprecationWarning: plugins_guard moved to cubbyllm.plugins.guard (order 0031)
+    import plugins_guard as guard  # noqa: E402
+
+tests\plugins\test_plugins.py:30
+  $CUBBY_REPO\validation\logs\_bisect_0139\wt_pilot0144\tests\plugins\test_plugins.py:30: DeprecationWarning: plugins_index moved to cubbyllm.plugins.index (order 0031)
+    from plugins_index import discover  # noqa: E402
+
+tests\plugins\test_plugins.py:31
+  $CUBBY_REPO\validation\logs\_bisect_0139\wt_pilot0144\tests\plugins\test_plugins.py:31: DeprecationWarning: plugins_load moved to cubbyllm.plugins.load (order 0031)
+    from plugins_load import Loader  # noqa: E402
+
+tests\plugins\test_plugins_route.py:24
+  $CUBBY_REPO\validation\logs\_bisect_0139\wt_pilot0144\tests\plugins\test_plugins_route.py:24: DeprecationWarning: plugins_route moved to cubbyllm.plugins.route (order 0031)
+    import plugins_route as route  # noqa: E402
+
+tests\reasoning\test_ask.py:25
+  $CUBBY_REPO\validation\logs\_bisect_0139\wt_pilot0144\tests\reasoning\test_ask.py:25: DeprecationWarning: ask moved to cubbyllm.reasoning.ask (order 0031)
+    from ask import AskLoop, grounded_prose, profile_ask  # noqa: E402
+
+tests\worlds\test_books.py:26
+  $CUBBY_REPO\validation\logs\_bisect_0139\wt_pilot0144\tests\worlds\test_books.py:26: DeprecationWarning: book_frames moved to cubbyllm.worlds.book_frames (order 0031)
+    import book_frames as bf  # noqa: E402
+
+tests\worlds\test_books.py:27
+  $CUBBY_REPO\validation\logs\_bisect_0139\wt_pilot0144\tests\worlds\test_books.py:27: DeprecationWarning: book_source moved to cubbyllm.worlds.book_source (order 0031)
+    from book_source import BookSource, credited, independent  # noqa: E402
+
+tests\worlds\test_books.py:28
+  $CUBBY_REPO\validation\logs\_bisect_0139\wt_pilot0144\tests\worlds\test_books.py:28: DeprecationWarning: books moved to cubbyllm.worlds.books (order 0031)
+    from books import BookIndex, Mentions, common_words, discover, meta, paragraphs  # noqa: E402
+
+tests\worlds\test_books.py:35
+  $CUBBY_REPO\validation\logs\_bisect_0139\wt_pilot0144\tests\worlds\test_books.py:35: DeprecationWarning: question_forms moved to cubbyllm.reasoning.question_forms (order 0031)
+    from question_forms import TemplateEmitter  # noqa: E402
+
+tests\reasoning\test_context_graph.py:19
+  $CUBBY_REPO\validation\logs\_bisect_0139\wt_pilot0144\tests\reasoning\test_context_graph.py:19: DeprecationWarning: context_graph moved to cubbyllm.reasoning.context_graph (order 0031)
+    from context_graph import ContextGraph  # noqa: E402
+
+tests\reasoning\test_context_graph.py:20
+  $CUBBY_REPO\validation\logs\_bisect_0139\wt_pilot0144\tests\reasoning\test_context_graph.py:20: DeprecationWarning: history_graph moved to cubbyllm.worlds.history_graph (order 0031)
+    from history_graph import HistoryGraph, parse_time  # noqa: E402
+
+tests\reasoning\test_context_graph.py:21
+  $CUBBY_REPO\validation\logs\_bisect_0139\wt_pilot0144\tests\reasoning\test_context_graph.py:21: DeprecationWarning: history_lookup moved to cubbyllm.worlds.history_lookup (order 0031)
+    from history_lookup import HistoryLookup  # noqa: E402
+
+tests\serve\test_board_review.py:22
+  $CUBBY_REPO\validation\logs\_bisect_0139\wt_pilot0144\tests\serve\test_board_review.py:22: DeprecationWarning: board_api moved to cubby_serve.board.api (order 0031)
+    import board_api  # noqa: E402
+
+tests\serve\test_board_review.py:23
+  $CUBBY_REPO\validation\logs\_bisect_0139\wt_pilot0144\tests\serve\test_board_review.py:23: DeprecationWarning: board_data moved to cubby_serve.board.data (order 0031)
+    import board_data as bd  # noqa: E402
+
+tests\serve\test_harness.py:20
+  $CUBBY_REPO\validation\logs\_bisect_0139\wt_pilot0144\tests\serve\test_harness.py:20: DeprecationWarning: vault moved to cubbyllm.speech.vault (order 0031)
+    import vault  # noqa: E402
+
+tests\serve\test_harness.py:21
+  $CUBBY_REPO\validation\logs\_bisect_0139\wt_pilot0144\tests\serve\test_harness.py:21: DeprecationWarning: ledger moved to cubby_serve.ledger (order 0031)
+    from ledger import Ledger  # noqa: E402
+
+tests\serve\test_harness.py:22
+  $CUBBY_REPO\validation\logs\_bisect_0139\wt_pilot0144\tests\serve\test_harness.py:22: DeprecationWarning: harness moved to cubby_serve.harness (order 0031)
+    from harness import (GRANTS, NEVER_LIVE, Budget, Exhausted, Fact, Generations, Harness, Preflight, Refused,  # noqa: E402
+
+tests\serve\test_harness_wiring.py:23
+  $CUBBY_REPO\validation\logs\_bisect_0139\wt_pilot0144\tests\serve\test_harness_wiring.py:23: DeprecationWarning: harness_wiring moved to cubby_serve.harness_wiring (order 0031)
+    from harness_wiring import GatedStore, GatedWorlds, boot_serve, derive_packs, uninstall_vm_door, wire  # noqa: E402
+
+tests\sources\test_news_archive.py:18
+  $CUBBY_REPO\validation\logs\_bisect_0139\wt_pilot0144\tests\sources\test_news_archive.py:18: DeprecationWarning: news_archive moved to cubbyllm.sources.news.archive (order 0031)
+    import news_archive as na  # noqa: E402
+
+tests\sources\test_news_archive.py:19
+  $CUBBY_REPO\validation\logs\_bisect_0139\wt_pilot0144\tests\sources\test_news_archive.py:19: DeprecationWarning: robots_rules moved to cubbyllm.sources.robots (order 0031)
+    from robots_rules import ai_named, disallowed_all, refuses  # noqa: E402
+
+tests\sources\test_news_backfill.py:22
+  $CUBBY_REPO\validation\logs\_bisect_0139\wt_pilot0144\tests\sources\test_news_backfill.py:22: DeprecationWarning: news_backfill moved to cubbyllm.sources.news.backfill (order 0031)
+    import news_backfill as nb  # noqa: E402
+
+tests\sources\test_news_events.py:17
+  $CUBBY_REPO\validation\logs\_bisect_0139\wt_pilot0144\tests\sources\test_news_events.py:17: DeprecationWarning: news_events moved to cubbyllm.sources.news.events (order 0031)
+    import news_events as ne  # noqa: E402
+
+tests\sources\test_news_gdelt.py:20
+  $CUBBY_REPO\validation\logs\_bisect_0139\wt_pilot0144\tests\sources\test_news_gdelt.py:20: DeprecationWarning: news_gdelt moved to cubbyllm.sources.news.gdelt (order 0031)
+    import news_gdelt as g  # noqa: E402
+
+tests\sources\test_news_globalvoices.py:19
+  $CUBBY_REPO\validation\logs\_bisect_0139\wt_pilot0144\tests\sources\test_news_globalvoices.py:19: DeprecationWarning: news_globalvoices moved to cubbyllm.sources.news.globalvoices (order 0031)
+    import news_globalvoices as gv  # noqa: E402
+
+tests\sources\test_news_reply.py:18
+  $CUBBY_REPO\validation\logs\_bisect_0139\wt_pilot0144\tests\sources\test_news_reply.py:18: DeprecationWarning: news_reply moved to cubbyllm.sources.news.reply (order 0031)
+    import news_reply as nr  # noqa: E402
+
+tests\sources\test_news_source.py:17
+  $CUBBY_REPO\validation\logs\_bisect_0139\wt_pilot0144\tests\sources\test_news_source.py:17: DeprecationWarning: news_source moved to cubbyllm.sources.news.source (order 0031)
+    from news_source import NewsSource  # noqa: E402
+
+tests\sources\test_news_trigger.py:18
+  $CUBBY_REPO\validation\logs\_bisect_0139\wt_pilot0144\tests\sources\test_news_trigger.py:18: DeprecationWarning: news_trigger moved to cubbyllm.sources.news.trigger (order 0031)
+    import news_trigger as nt  # noqa: E402
+
+tests\sources\test_property_aliases.py:21
+  $CUBBY_REPO\validation\logs\_bisect_0139\wt_pilot0144\tests\sources\test_property_aliases.py:21: DeprecationWarning: sources moved to cubbyllm.sources.wikidata (order 0031)
+    from sources import PropertyAliases, WikidataSource  # noqa: E402
+
+tests\sources\test_web_source.py:29
+  $CUBBY_REPO\validation\logs\_bisect_0139\wt_pilot0144\tests\sources\test_web_source.py:29: DeprecationWarning: web_source moved to cubbyllm.sources.web (order 0031)
+    from web_source import Hit, WebSource, frame_facts, jsonld_facts, site_of  # noqa: E402
+
+tests\speech\test_audience.py:30
+  $CUBBY_REPO\validation\logs\_bisect_0139\wt_pilot0144\tests\speech\test_audience.py:30: DeprecationWarning: audience moved to cubbyllm.speech.audience (order 0031)
+    import audience as A  # noqa: E402
+
+tests\speech\test_explicit_gate.py:18
+  $CUBBY_REPO\validation\logs\_bisect_0139\wt_pilot0144\tests\speech\test_explicit_gate.py:18: DeprecationWarning: explicit_gate moved to cubbyllm.speech.explicit_gate (order 0031)
+    from explicit_gate import GATED, ILLEGAL, explicit, minor, reply  # noqa: E402
+
+tests\worlds\test_book_reader.py:17
+  $CUBBY_REPO\validation\logs\_bisect_0139\wt_pilot0144\tests\worlds\test_book_reader.py:17: DeprecationWarning: book_reader moved to cubbyllm.worlds.book_reader (order 0031)
+    import book_reader as br  # noqa: E402
+
+tests\worlds\test_book_reader.py:18
+  $CUBBY_REPO\validation\logs\_bisect_0139\wt_pilot0144\tests\worlds\test_book_reader.py:18: DeprecationWarning: build_reader_sft moved to validation.sft.build_reader_sft (order 0031)
+    import build_reader_sft as rs  # noqa: E402
+
+tests\worlds\test_encyclopedia.py:24
+  $CUBBY_REPO\validation\logs\_bisect_0139\wt_pilot0144\tests\worlds\test_encyclopedia.py:24: DeprecationWarning: encyclopedia moved to cubbyllm.worlds.encyclopedia (order 0031)
+    from encyclopedia import EncyclopediaSource, entries, given_names, headword, read_entry, surname  # noqa: E402
+
+tests\worlds\test_hdc_store.py:23
+  $CUBBY_REPO\validation\logs\_bisect_0139\wt_pilot0144\tests\worlds\test_hdc_store.py:23: DeprecationWarning: hdc_store moved to cubbyllm.worlds.hdc_store (order 0031)
+    from hdc_store import HdcWorld, Stores  # noqa: E402
+
+tests\worlds\test_hdc_store.py:24
+  $CUBBY_REPO\validation\logs\_bisect_0139\wt_pilot0144\tests\worlds\test_hdc_store.py:24: DeprecationWarning: hdc_world moved to cubbyllm.worlds.hdc_world (order 0031)
+    from hdc_world import write_world  # noqa: E402
+
+tests\worlds\test_persons_list.py:20
+  $CUBBY_REPO\validation\logs\_bisect_0139\wt_pilot0144\tests\worlds\test_persons_list.py:20: DeprecationWarning: worlds_fiction moved to cubbyllm.worlds.fiction (order 0031)
+    from worlds_fiction import persons_facts  # noqa: E402
+
+tests\worlds\test_self_source.py:17
+  $CUBBY_REPO\validation\logs\_bisect_0139\wt_pilot0144\tests\worlds\test_self_source.py:17: DeprecationWarning: self_source moved to cubbyllm.worlds.self_source (order 0031)
+    from self_source import LOOP, SelfSource  # noqa: E402
+
+tests\worlds\test_time_rule.py:22
+  $CUBBY_REPO\validation\logs\_bisect_0139\wt_pilot0144\tests\worlds\test_time_rule.py:22: DeprecationWarning: time_rule moved to cubbyllm.worlds.time_rule (order 0031)
+    from time_rule import at_one_point, changes, undated  # noqa: E402
+
+tests\worlds\test_wikikg.py:12
+  $CUBBY_REPO\validation\logs\_bisect_0139\wt_pilot0144\tests\worlds\test_wikikg.py:12: DeprecationWarning: wikikg moved to cubbyllm.worlds.wikikg (order 0031)
+    import wikikg as wk  # noqa: E402
+
+tests\worlds\test_wikitext.py:17
+  $CUBBY_REPO\validation\logs\_bisect_0139\wt_pilot0144\tests\worlds\test_wikitext.py:17: DeprecationWarning: wikitext moved to cubbyllm.worlds.wikitext (order 0031)
+    from wikitext import WikiTextSource, read_frames  # noqa: E402
+
+tests\worlds\test_worlds.py:21
+  $CUBBY_REPO\validation\logs\_bisect_0139\wt_pilot0144\tests\worlds\test_worlds.py:21: DeprecationWarning: worlds_adapters moved to cubbyllm.worlds.adapters (order 0031)
+    import worlds_adapters as wa  # noqa: E402
+
+tests\worlds\test_worlds.py:23
+  $CUBBY_REPO\validation\logs\_bisect_0139\wt_pilot0144\tests\worlds\test_worlds.py:23: DeprecationWarning: worlds_ingest moved to cubbyllm.worlds.ingest (order 0031)
+    import worlds_ingest as wi  # noqa: E402
+
+tests\worlds\test_worlds.py:24
+  $CUBBY_REPO\validation\logs\_bisect_0139\wt_pilot0144\tests\worlds\test_worlds.py:24: DeprecationWarning: worlds_manifest moved to cubbyllm.worlds.manifest (order 0031)
+    import worlds_manifest as wm  # noqa: E402
+
+tests/affect/test_ear.py::test_a_lexicon_carries_a_contrast_to_words_never_taught
+  $CUBBY_REPO\validation\logs\_bisect_0139\wt_pilot0144\tests\affect\test_ear.py:64: DeprecationWarning: ear_lexicon moved to cubbyllm.affect.ear_lexicon (order 0031)
+    from ear_lexicon import Lexicon
+
+tests/brain/test_serve.py::test_live_api_surface_turn_state_worlds
+  $CUBBY_REPO\validation\logs\_bisect_0139\wt_pilot0144\tests\brain\test_serve.py:293: DeprecationWarning: serve_api moved to cubby_serve.api (order 0031)
+    from serve_api import serve_http
+
+tests/model/backbone/test_hybrid_memory.py::test_grad_checkpoint_with_memory_flows_grads_to_memory_params
+  $CUBBY_REPO\<venv>\Lib\site-packages\torch\utils\checkpoint.py:1399: FutureWarning: `torch.cpu.amp.autocast(args...)` is deprecated. Please use `torch.amp.autocast('cpu', args...)` instead.
+    with device_autocast_ctx, torch.cpu.amp.autocast(**cpu_autocast_kwargs), recompute_context:  # type: ignore[attr-defined]
+
+tests/plugins/test_plugins.py::test_an_adapter_of_another_layout_or_base_is_refused_and_unloading_restores_the_role
+  $CUBBY_REPO\validation\logs\_bisect_0139\wt_pilot0144\cubbyllm\emit\seats_450m.py:180: UserWarning: adapter test_an_adapter_of_another_lay0/talk records no base hash; loading it on test_an_adapter_of_another_lay0/export unchecked
+    check_base(meta, self.base_hash, short_name(self.export_dir), short_name(adapter_dir))
+
+tests/plugins/test_plugins_check.py::test_the_board_and_the_record_say_what_declined
+  $CUBBY_REPO\validation\logs\_bisect_0139\wt_pilot0144\tests\plugins\test_plugins_check.py:135: DeprecationWarning: plugins_serve moved to cubby_serve.plugins (order 0031)
+    from plugins_serve import board_get, on_question
+
+tests/plugins/test_plugins_route.py::test_question_encoder
+  $CUBBY_REPO\validation\logs\_bisect_0139\wt_pilot0144\tests\plugins\test_plugins_route.py:86: DeprecationWarning: question_encoder moved to cubbyllm.plugins.question_encoder (order 0031)
+    from question_encoder import QuestionEncoder
+
+tests/reasoning/test_loci_reader.py::test_the_scene_is_the_shards_own_layout
+  $CUBBY_REPO\validation\logs\_bisect_0139\wt_pilot0144\tests\reasoning\test_loci_reader.py:100: DeprecationWarning: loci_reader moved to cubbyllm.reasoning.loci_reader (order 0031)
+    import loci_reader as lr
+
+tests/worlds/test_persons_list.py::test_the_world_answers_as_stated_and_refuses_what_it_would_infer
+  $CUBBY_REPO\validation\logs\_bisect_0139\wt_pilot0144\tests\worlds\test_persons_list.py:68: DeprecationWarning: plugins_world moved to cubbyllm.plugins.world (order 0031)
+    from plugins_world import FictionWorld
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+3557 passed, 69 skipped, 73 warnings in 769.85s (0:12:49)
+exit 0
