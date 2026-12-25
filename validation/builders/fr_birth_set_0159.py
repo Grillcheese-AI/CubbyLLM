@@ -4,7 +4,7 @@ Cowork's salt and the unseen wordings Cowork writes then.
 - **People under the one-item rule:** humans with a sitelink whose first label is two plain words (0155's draw), the
   label naming one item (`Store.items(label) == {qid}`), the asked relation's one best value. A person is asked once.
 - **Every spent pair is left out:** a (Q-id, property) any of the eight spent sets asked (0150, 0152, 0153, 0154, 0156,
-  0157, 0158 and 0155's 206), their made names' sources too.
+  0157, 0158 and 0155's 206), their made names' sources too, and the look's 10 (`look_0159.py`, ruling 9).
 - **The classes, in the salted order:**
 
   | class | wording | rows | relation |
@@ -21,8 +21,10 @@ Cowork's salt and the unseen wordings Cowork writes then.
 
 - **The present class's items** come from the store's reverse lookup (`pointing_at`, at most 100,000 hits a
   value) on 32 common materials: the entities file keeps a fixed set of properties and P186 is not one of them. Its
-  label is the item's French label, under the same one-item rule. The wording is "fait" on every row: the store
-  does not say a noun's grammatical gender, and the time check's forms hold "fait" and "faite" alike.
+  label is the item's French label, under the same one-item rule, and it begins with a capital letter and has at
+  most four words (ruling 9: the pool holds artworks with long titles in lower case, which the placement doesn't
+  read as a name, so they never reach the time check the class reads). The wording is "fait" on every row: the
+  store does not say a noun's grammatical gender, and the time check's forms hold "fait" and "faite" alike.
 - Each row keeps its truth (the one best value) and every value the store holds for the relation (`held`).
 - "né" or "née", "mort" or "morte", "il" or "elle" by the item's sex (P21), as 0155's builder did: a wording with
   two forms draws only people whose sex the store states once.
@@ -32,7 +34,7 @@ Cowork's salt and the unseen wordings Cowork writes then.
   once and no other `{...}`, the same where nothing agrees (then the item's sex is not asked). An entry that breaks
   a rule stops the build, with its number. A row keeps its entry's `m` as its `wording` (the scorer's key).
 
-    python -I validation/builders/fr_birth_set_0159.py <entities_all.jsonl> <out dir> --salt <salt> --spent <8 sets>
+    python -I validation/builders/fr_birth_set_0159.py <entities_all.jsonl> <out dir> --salt <salt> --spent <8 sets + the look>
         [--unseen <wordings.json>]
 
 Wired: STANDALONE (validation).
@@ -99,6 +101,11 @@ def read_unseen(path: str) -> list:
     return out
 
 
+def present_label(label: str) -> bool:
+    """Ruling 9: the present class's label begins with a capital letter and has at most four words."""
+    return label[:1].isupper() and len(label.split()) <= 4
+
+
 def held(st, qid: str, pid: int) -> list:
     """Every value the store holds for the relation, its best one and the others (the scorer's "another value held")."""
     return [v for v in (L.value_of(st, qid, x) for x in st.truthy(qid, pid)) if v]
@@ -115,7 +122,7 @@ def draw(st, pool: list, cls: str, n: int, pid: int, lang: str, asks: dict, salt
         if qid in used or (qid, f"P{pid}") in spent:
             continue
         label = label or st.label(qid, lang)                # the present class's pool carries no label
-        if not label:
+        if not label or (pid == 186 and not present_label(label)):
             continue
         form = "*" if "*" in asks else FORM.get(sex(st, qid))
         if form is None:
@@ -167,7 +174,7 @@ def main(argv=None) -> int:
     ap.add_argument("src_all")
     ap.add_argument("out")
     ap.add_argument("--salt", required=True)
-    ap.add_argument("--spent", nargs="+", required=True, help="the eight spent sets: their pairs are out")
+    ap.add_argument("--spent", nargs="+", required=True, help="the eight spent sets and the look's: their pairs are out")
     ap.add_argument("--unseen", default=None, help="Cowork's unseen wordings (read_unseen)")
     a = ap.parse_args(argv)
     sys.stdout.reconfigure(encoding="utf-8")               # run with -I, which ignores PYTHONIOENCODING

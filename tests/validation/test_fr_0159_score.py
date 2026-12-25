@@ -86,8 +86,26 @@ def test_the_present_class_line_and_its_kill():
                                         time_read=[{"kind": "state", "tense": "past", "why": "x"}])}}
     out = S.score(qs, reads, names)
     assert out["classes"]["present: tense"] == {"read as the present": 1, "not reached": 1, "read as the past": 1}
-    assert out["lines"]["present"] == {"read as the present": 1, "of": 3, "held": False}
+    assert out["lines"]["present"] == {"reached": 2, "read as the present": 1, "not reached": 1, "floor": None,
+                                       "held": False}
     assert [k["id"] for k in out["kills"]] == ["present_002"]
+
+
+def test_ruling_9_every_row_reached_read_as_the_present_and_the_floor_on_the_rows_reached(monkeypatch):
+    now = {"kind": "state", "tense": "present", "why": None}
+    qs = [row("present", id=f"present_{i:03d}", truth={"id": "Q677", "names": ["fer"]}) for i in range(4)]
+    reads = {"present_000": {"rec": rec("fer", time_read=[now])}, "present_001": {"rec": rec("fer", time_read=[now])},
+             "present_002": {"rec": rec(None, reason="no_plan", time_read=[])},
+             "present_003": {"rec": rec(None, reason="time_mismatch", time_read=[{**now, "tense": None}])}}
+    monkeypatch.setattr(S, "PRESENT_FLOOR", 2)
+    line = S.score(qs[:3], reads, names)["lines"]["present"]
+    assert line["held"] and line["reached"] == 2 and line["not reached"] == 1    # not reached: counted, no fault
+    monkeypatch.setattr(S, "PRESENT_FLOOR", 3)
+    assert not S.score(qs[:3], reads, names)["lines"]["present"]["held"]           # under the floor
+    monkeypatch.setattr(S, "PRESENT_FLOOR", 2)
+    out = S.score(qs, reads, names)                                               # a row reached, read with no tense
+    assert not out["lines"]["present"]["held"] and out["kills"] == []
+    assert "present: tense" not in S.score([row("seen_ne")], {"seen_ne_000": {"rec": rec("Paris")}}, names)["classes"]
 
 
 def test_the_floors_and_a_certified_wrong_is_a_kill_on_every_class():

@@ -129,8 +129,25 @@ def test_the_present_pool_is_the_reverse_lookup_on_p186_only():
     pool = F.made_pool(st)
     assert pool == [("Q20", None), ("Q21", None)]                    # Q22 points at iron by another relation
     got = F.draw(st, pool, "present", 20, 186, "fr", F.CLASSES["present"][3], "s", set(), set())
-    assert sorted(r["text"] for r in got) == ["De quoi est fait Le Penseur ?", "De quoi est fait tour Eiffel ?"]
-    assert {r["qid"]: r["truth"]["id"] for r in got} == {"Q20": "Q677", "Q21": "Q34095"}
+    assert [r["text"] for r in got] == ["De quoi est fait Le Penseur ?"]   # "tour Eiffel": no capital (ruling 9)
+    assert {r["qid"]: r["truth"]["id"] for r in got} == {"Q21": "Q34095"}
+
+
+def test_ruling_9s_label_a_capital_and_at_most_four_words():
+    assert F.present_label("Le Penseur") and F.present_label("La Joconde de Vinci")
+    assert not F.present_label("tour Eiffel") and not F.present_label("")
+    assert not F.present_label("Saint Sébastien et saint Roch")                     # five words
+    assert F.present_label("Tour Eiffel")
+
+
+def test_the_look_draws_the_class_with_its_own_salt_and_ids():
+    import look_0159 as K
+    st = FakeStore()
+    st.LABELS = {**st.LABELS, "Q20": "Tour Eiffel"}
+    rows = K.look(st, "look-salt", set())
+    assert sorted(r["id"] for r in rows) == ["look_present_000", "look_present_001"]
+    assert {r["cls"] for r in rows} == {"present"} and {r["pid"] for r in rows} == {"P186"}
+    assert K.look(st, "look-salt", {("Q20", "P186")})[0]["qid"] == "Q21"            # a spent pair stays out
 
 
 def test_ruling_5s_classes():

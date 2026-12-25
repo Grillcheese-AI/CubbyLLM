@@ -7,6 +7,10 @@ clean worktree with 0155's stage (`bench_fr_0159 --dev`), compared row by row on
 - **0157's 360 and 0158's 430** against 0155's stage reads of them (`reg0155_r0157_stage`, `reg0155_r0158_stage`):
   no right answer lost, no new wrong (`relation_0156_score.versus`, the sets' own verdicts); every row that
   changes, with its cause (`moves_0155.cause`).
+- **0158's 430 with the two placement flags alone** (ruling 7: rule c runs under `CB_PLACE_SUBJECT` with the tier
+  off too, and 0158 was read before it existed), read with 0158's bench (`bench_relation_0158 --arm new`, the set's
+  pinned hash) against `acc0158_new`: no row changes on the answer and the reason (a refusal whose reason alone
+  changed is listed apart, and breaks the line too).
 
     python validation/regression_0159.py --dir <the worktree's validation/logs> --out <json>
 
@@ -94,6 +98,24 @@ def part_relation(d: pathlib.Path, set_id: str, names) -> dict | None:
             "changes_by_cause": dict(changes), "changes": listed}
 
 
+def part_place_0158(d: pathlib.Path) -> dict | None:
+    new, old = d / f"reg0159_r0158_place_{T}.jsonl", LOGS / f"acc0158_new_{T}.jsonl"
+    qs, _path = _set("0158")
+    if not new.exists() or len(rows(new)) < len(qs):
+        return None
+    ro, rn = rows(old), rows(new)
+    changed, reason_only = [], []
+    for i, (text, r) in rn.items():
+        b = ro[i][1]
+        if b.get("answer") != r.get("answer"):
+            changed.append({"id": i, "text": text, "was": [b.get("answer"), b.get("reason")],
+                            "now": [r.get("answer"), r.get("reason")]})
+        elif b.get("reason") != r.get("reason"):
+            reason_only.append({"id": i, "text": text, "was": b.get("reason"), "now": r.get("reason")})
+    return {"against": old.name, "rows": len(rn), "changed": changed, "reason_only": reason_only,
+            "holds": not changed and not reason_only}
+
+
 def main(argv=None) -> int:
     from loop_wrongs_0150 import Store
     ap = argparse.ArgumentParser()
@@ -105,6 +127,7 @@ def main(argv=None) -> int:
     out = {"0155's 206 against its one read": part_0155(d, names)}
     for s in ("0157", "0158"):
         out[f"{s}'s set against 0155's stage read"] = part_relation(d, s, names)
+    out["0158's set, the placement flags alone, against acc0158_new"] = part_place_0158(d)
     pathlib.Path(a.out).write_text(json.dumps(out, indent=1, ensure_ascii=False) + "\n", encoding="utf-8")
     for k, v in out.items():
         if v is None:

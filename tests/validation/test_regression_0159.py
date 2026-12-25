@@ -87,3 +87,21 @@ def test_0155s_kills_and_a_current_row_read_as_the_past_break_the_line(made):
 def test_a_read_not_all_there_is_skipped(made):
     new, _ = made
     assert run(new, {"r_birth_001": rec("Paris")}) is None
+
+
+def test_0158_with_the_placement_flags_alone_no_row_may_change(tmp_path, monkeypatch):
+    logs, new = tmp_path / "logs", tmp_path / "new"
+    logs.mkdir(), new.mkdir()
+    monkeypatch.setattr(R, "LOGS", logs)
+    monkeypatch.setattr(R, "_set", lambda s: ({"a": {}, "b": {}}, None))
+    write(logs / f"acc0158_new_{R.T}.jsonl", {"a": rec("Paris"), "b": rec(None, "no_plan")})
+    write(new / f"reg0159_r0158_place_{R.T}.jsonl", {"a": rec("Paris"), "b": rec(None, "no_plan")})
+    assert R.part_place_0158(new)["holds"]
+    write(new / f"reg0159_r0158_place_{R.T}.jsonl", {"a": rec("Paris"), "b": rec(None, "unknown_relation")})
+    out = R.part_place_0158(new)
+    assert not out["holds"] and [x["id"] for x in out["reason_only"]] == ["b"]
+    write(new / f"reg0159_r0158_place_{R.T}.jsonl", {"a": rec("Lyon"), "b": rec(None, "no_plan")})
+    out = R.part_place_0158(new)
+    assert not out["holds"] and [x["id"] for x in out["changed"]] == ["a"]
+    write(new / f"reg0159_r0158_place_{R.T}.jsonl", {"a": rec("Paris")})
+    assert R.part_place_0158(new) is None

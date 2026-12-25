@@ -4,7 +4,9 @@ freeze how many one-item pairs the store gives"; under 20, the class takes what 
 The pool is the builder's (`fr_birth_set_0159.made_pool`: the store's reverse lookup on P186 for its 32 materials).
 An item is a pair when, as the builder draws: it has a French (or mul) label; that label names it alone in the
 store; its P186 has one best statement, an item with names. Each item is fetched once and not kept (the builder's
-client caches every item it reads). Spent pairs are counted too (none of the eight sets asked P186).
+client caches every item it reads). Spent pairs are counted too (none of the eight sets asked P186). Ruling 9
+(10:22): the pairs whose label begins with a capital letter and has at most four words, the class's draw from then
+on (`fr_birth_set_0159.present_label`), are counted apart.
 
     python validation/made_count_0159.py --out validation/logs/made_count_0159_<date>.json [--limit N] [--spent ...]
 
@@ -60,6 +62,7 @@ def count(st, pool: list, spent: set, every: int = 20000) -> dict:
         if alone and v:
             c["pairs"] += 1
             c["pairs spent"] += (qid, "P186") in spent
+            c["pairs, ruling 9's label"] += F.present_label(lab)
         if i % every == 0:
             print(i, "of", len(pool), dict(c), f"{time.time() - t0:.0f}s", flush=True)
     return {"pool": len(pool), **dict(c), "best statements (3 = 3+)": dict(sorted(by_best.items())),

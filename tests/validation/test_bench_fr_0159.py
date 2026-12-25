@@ -57,3 +57,48 @@ def test_each_turn_keeps_its_own_time_reads(monkeypatch, fresh):
     b = post._board_turn(None, None, "Où X ?", {})
     assert a["time_read"] == [{"kind": "event", "tense": "present", "why": "asked in the present, the event carries no date"}]
     assert b["time_read"] == [] and b["reason"] == "no_plan"
+
+
+QUESTIONS = [("Où est né Victor Hugo ?", "place of birth", "Besançon"),
+             ("Où Victor Hugo est-il né ?", "place of birth", "Besançon"),
+             ("Where is Victor Hugo born?", "place of birth", "Besançon"),
+             ("When was Victor Hugo born?", "date of birth", "1802-02-26"),
+             ("Quelle est la date de naissance de Victor Hugo ?", "date of birth", "1802-02-26"),
+             ("Quelle est la monnaie de Victor Hugo ?", "currency", "franc")]
+
+
+def test_a_turn_answers_the_same_with_the_wrapper_and_without(monkeypatch, tmp_path, fresh):
+    """Cowork 09:40: the wrapper records the time check's calls and changes no answer. A made board turn runs the
+    loop's own time check (`AskMemory._time_check`, the stage's tier on) on walked facts; with the wrapper, each
+    record is the same but for its `time_read`, which holds the call the turn made."""
+    import json as _json
+    from types import SimpleNamespace as NS
+    from cubby_serve import post
+    from cubbyllm.reasoning import statement_time
+    from cubbyllm.reasoning.ask_memory import AskMemory
+    from cubbyllm.reasoning.everyday import EverydayForms, everyday_forms
+    from cubbyllm.reasoning.planner import Triple
+    from cubbyllm.sources import wikidata_aliases
+    monkeypatch.setenv("CB_STATEMENT_TIME", "1")
+    table = {"properties": {"P19": {"label": {"en": "place of birth", "fr": "lieu de naissance"}},
+                            "P569": {"label": {"en": "date of birth", "fr": "date de naissance"}},
+                            "P38": {"label": {"en": "currency", "fr": "monnaie"}}}}
+    (tmp_path / "props.json").write_text(_json.dumps(table), encoding="utf-8")
+    monkeypatch.setattr(wikidata_aliases, "PROPERTY_TABLE", tmp_path / "props.json")
+    monkeypatch.setattr(statement_time, "_FR_WORDS", None)
+
+    class Loop(AskMemory):
+        def __init__(self):
+            self._forms, self.world, self._everyday = None, NS(times={}), EverydayForms(everyday_forms(templates=""))
+
+    def turn(_h, _brain, text, req):
+        h = NS(triple=Triple(req["value"], req["rel"], "victor hugo"), fact=f"{req['value']} is the {req['rel']}")
+        why = Loop()._time_check(text, NS(result=NS(trace=[h])))
+        return {"answer": None if why else req["value"], "reason": "time_mismatch" if why else None, "why": why}
+    monkeypatch.setattr(post, "_board_turn", turn)
+    plain = [post._board_turn(None, None, q, {"rel": r, "value": v}) for q, r, v in QUESTIONS]
+    F.record_time_reads()
+    wrapped = [post._board_turn(None, None, q, {"rel": r, "value": v}) for q, r, v in QUESTIONS]
+    assert [{k: v for k, v in w.items() if k != "time_read"} for w in wrapped] == plain
+    assert all(len(w["time_read"]) == 1 and w["time_read"][0]["why"] == w["why"] for w in wrapped)
+    assert {w["reason"] for w in plain} == {None, "time_mismatch"}       # the made turns hold both outcomes

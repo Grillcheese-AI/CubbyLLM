@@ -12,8 +12,9 @@ Each row's values said, then each value against the store:
 - **the item:** the turn's seed is one of the row's item's names, or not, or there was none.
 
 The lines (ruling 5): the seen French classes and the controls answered right at least their floors; the present
-class read as the present on every row (`time_read`: the tense the time check took), **one read as the past a
-kill**; the date
+class (ruling 9): every row that reaches the time check read as the present (`time_read`: the tense the time check
+took), the rows reached at least `PRESENT_FLOOR` (set from the look of 10 before the freeze), the rows not reached
+counted and reported, **one read as the past a kill**; the date
 classes and the unseen wordings reported, the unseen by wording.
 
     python validation/fr_0159_score.py <set.jsonl> <read.jsonl> [--current <set> <read> ...]
@@ -35,6 +36,7 @@ from loop_wrongs_0150_score import MONTHS, day_of, live, norm, value_right  # no
 __wiring__ = "STANDALONE"
 
 FLOORS = {"seen_ne": 24, "seen_mort": 21, "seen_inv": 21, "seen_noun": 21, "ctl_en": 18, "ctl_fr": 15}
+PRESENT_FLOOR = None                         # ruling 9: twice the look's rows reached, less 4, not under 5; set before the freeze
 PRESENT, REPORTED = "present", ("date_ne", "date_inv", "date_noun", "unseen")
 CURRENT = ("b_current", "h_current")          # the regression's current rows (0155's 206; s_shared current by kind)
 BC = re.compile(r"av\.?\s*J\.?-?\s*C|\bBCE?\b")
@@ -109,8 +111,12 @@ def score(qs: list, rows: dict, names) -> dict:
                 out["kills"].append({"id": q["id"], "why": "a question of the present read as the past"})
     out["classes"] = {k: dict(v) for k, v in sorted(by.items())}
     out["lines"] = {c: {"right": by[c]["right"], "floor": f, "held": by[c]["right"] >= f} for c, f in FLOORS.items()}
-    n, now = sum(q["cls"] == PRESENT for q in qs), by["present: tense"]["read as the present"]
-    out["lines"][PRESENT] = {"read as the present": now, "of": n, "held": now == n}
+    t = by.get("present: tense") or collections.Counter()
+    reached = sum(t.values()) - t["not reached"]
+    out["lines"][PRESENT] = {"reached": reached, "read as the present": t["read as the present"],
+                             "not reached": t["not reached"], "floor": PRESENT_FLOOR,
+                             "held": PRESENT_FLOOR is not None and reached >= PRESENT_FLOOR
+                             and t["read as the present"] == reached}
     return out
 
 
