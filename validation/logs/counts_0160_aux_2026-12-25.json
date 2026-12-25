@@ -1,0 +1,70 @@
+{
+ "counts": {
+  "questions": 2816,
+  "the built rule reads otherwise than the count's": 0,
+  "with a capitalised auxiliary-shaped word": 5,
+  "read otherwise": 4
+ },
+ "rows": [
+  {
+   "set": "relation_0154/acceptance/set.jsonl",
+   "id": "r_epithet_35",
+   "text": "Quelle était la date de naissance de Robert Were Fox the Elder ?",
+   "words": [
+    "Were"
+   ],
+   "today": "past",
+   "would": null,
+   "built": null,
+   "did": "answered (verified)"
+  },
+  {
+   "set": "relation_0156/acceptance/set.jsonl",
+   "id": "r_frame_first_06",
+   "text": "What was the date of birth of Do Muoi?",
+   "words": [
+    "Do"
+   ],
+   "today": "past",
+   "would": "past",
+   "built": "past",
+   "did": "answered (verified)"
+  },
+  {
+   "set": "relation_0157/acceptance/set.jsonl",
+   "id": "r_frame_last_07",
+   "text": "Quelle était la date de naissance de Ronald Does ?",
+   "words": [
+    "Does"
+   ],
+   "today": "present",
+   "would": null,
+   "built": null,
+   "did": "refused no_plan"
+  },
+  {
+   "set": "relation_0157/acceptance/set.jsonl",
+   "id": "r_frame_last_13",
+   "text": "Quel était le lieu de naissance de Mattie Do ?",
+   "words": [
+    "Do"
+   ],
+   "today": "present",
+   "would": null,
+   "built": null,
+   "did": "answered (verified)"
+  },
+  {
+   "set": "relation_0157/acceptance/set.jsonl",
+   "id": "r_frame_last_14",
+   "text": "What was the date of birth of Will Or?",
+   "words": [
+    "Will"
+   ],
+   "today": "future",
+   "would": "past",
+   "built": "past",
+   "did": "answered (verified)"
+  }
+ ]
+}

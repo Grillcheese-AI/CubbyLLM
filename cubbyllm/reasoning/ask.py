@@ -200,7 +200,7 @@ class AskLoop(AskDated, AskProfile, AskRelation, AskMemory, AskRecall):
                      "learned": [], "entities": [], "aliased": [], "snapped": None, "trace": [], "wall_s": 0.0}
         with self._lock:
             self.calls["asked"] += 1
-            from . import ask_self, fact_items, hop_values, id_read, restate_place, web_report_answer   # 0079; 0093; 0017; 0147; 0157; 0155
+            from . import ask_self, event_wordings, fact_items, hop_values, id_read, restate_place, web_report_answer   # 0079; 0160; 0093; 0017; 0147; 0157; 0155
             got = ask_self.answer(self, question, t0) if ask_self.on() and ask_self.about(question) else \
                 web_report_answer.before(self, question, t0)
             if got is not None:
@@ -220,7 +220,7 @@ class AskLoop(AskDated, AskProfile, AskRelation, AskMemory, AskRecall):
             sa = scene_ask(question, self.scene) if self.scene is not None else None
             ed = None if sa or self._everyday is None else self._everyday.restate(question)   # (restated, relation, seed)
             pa = None if sa or ed or (self._forms is not None and self._forms.parse(question)) else \
-                profile_ask(question, self._is_relation)   # the host reads the shape off the question (gen 2 cannot emit it yet)
+                event_wordings.profile(self, question, profile_ask(question, self._is_relation))   # the shape off the question; 0160: a placed name
             if pa:
                 rec = self.profile(question, pa[0], pa[1], t0, how="the question's shape (who / what / where / when)", item=item, asker=asker)
                 self._keep(rec)

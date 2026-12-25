@@ -204,6 +204,8 @@ def everyday_forms(templates: str | None = None) -> dict:
     from . import statement_time
     if statement_time.on():                              # order 0159: the inversion (INVERTED)
         _merge(forms, INVERTED)
+    from . import event_wordings                          # order 0160 (CB_EVENT_WORDINGS=1): its 11 forms; off, as is
+    event_wordings.merge(forms)
     if templates is None:
         from cubbyllm.local_paths import expand
         templates = HDC_TEMPLATES or expand("$CUBBY_DATASETS/hdc/relation_template_mapping.csv")

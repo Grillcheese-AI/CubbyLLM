@@ -67,9 +67,11 @@ def tense_fr(question: str) -> str | None:
 
 def form_tense(loop, question: str) -> str | None:
     """Order 0159's 2a: the tense the everyday form the question matches is filed under (the restate's own match), for
-    the time check; None off, with no everyday table, or where no form matched (the auxiliary is read then)."""
+    the time check; None off, with no everyday table, or where no form matched (the auxiliary is read then). Order
+    0160: with CB_EVENT_WORDINGS=1 too, the tier off (a noun's filing, `event_wordings.NOUN`, asks no tense)."""
+    from . import event_wordings
     ev = getattr(loop, "_everyday", None)
-    if not on() or ev is None:
+    if not (on() or event_wordings.on()) or ev is None:
         return None
     m = ev.parse(question or "")
     return m[2] if m else None
