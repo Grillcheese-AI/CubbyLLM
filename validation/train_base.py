@@ -1127,7 +1127,9 @@ def train(dev):
                         measure_from = (step, now)
                     elif measure_from and step >= measure_from[0] + 30:
                         sps = (now - measure_from[1]) / (step - measure_from[0])
-                        left = HOURS * 3600 * (1 - OVERHEAD) - (now - t_start)
+                        # the budget is the whole run's: a session resumed before the run was sized has
+                        # CB_HOURS less the hours earlier sessions trained (order 0144)
+                        left = HOURS * 3600 * (1 - OVERHEAD) - hours_before * 3600 - (now - t_start)
                         sched["steps"] = step + max(1, int(left / sps))
                         sched["decay_start"] = max(step, int(sched["steps"] * (1 - DECAY_FRAC)))
                         sched["sized"] = True
