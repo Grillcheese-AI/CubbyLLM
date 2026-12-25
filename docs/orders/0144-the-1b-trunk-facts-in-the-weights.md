@@ -479,6 +479,25 @@ the ceiling is empty.
      and GSM8K, MATH, IFEval, IFBench, Mintaka, WebQuestions, NQ, SimpleQA and GPQA (the served reads). A flagged
      document is left out when the upload is staged, and the count by source and set is reported.
      - It states its memory before it starts. Over 8 GB, it waits for the card's reads to end.
+7. **The screen's result (Code A, `1fb59470`), ruled 2026-12-25: every flagged passage is left out at staging.**
+   - **Scanned:** all 19,404,853,622 training tokens, none cut: the 13's regions and c3's chat, convs, entities
+     and plans. 5 workers, 5,251 s, peak 3.11 GB. Cowork read the log
+     (`validation/logs/screen_0144_2026-12-25.json`); its totals by source add up to the drop.
+   - **The drop:** 278,900 passages, 41,602,730 tokens, 0.214% of the corpus. `unified` carries 30.7M of them
+     (0.48% of it), nearly all MATH's; `plans` 1.40M (0.91% of it).
+   - **By match:** 15,307 passages by a whole sentence; 263,593 by 13-token runs only, 257,928 of those MATH's.
+   - **Items flagged:** MATH 3,018 of 5,000 (647 by a whole sentence); MultiBLiMP-fr 512 of 2,548; GSM8K 143 of
+     1,648; SimpleQA 122 of 4,326; IFEval 102 of 541; Mintaka 68 of 4,000; IFBench 16 of 300; the B2 book 12 of
+     806; WebQuestions 9 of 2,032; NQ 5 of 3,610; QFrBLiMP 2 of 1,761; BLiMP 0 of 67,000.
+   - **Why all of it, the runs-only matches too:** it costs 0.214%, and it buys a plain statement. After the
+     drop no item of these sets has a 13-token run or a whole sentence left in the corpus. Keeping MATH's LaTeX
+     runs would save 0.2% and need a judgment row by row.
+   - **What it doesn't say:** paraphrase isn't screened. GPQA isn't screened: it isn't on disk and no read uses
+     it. A read on these sets says "screened for exact runs and sentences".
+   - **The first run's counts are used nowhere.** A float comparison inflated its counts by item; Code A stopped
+     it, fixed it with a test and ran the screen again.
+   - **At staging:** the drop list is applied by its positions. The manifest records the list's sha256 and the
+     passages and tokens left out by source.
 
 ## Out of scope
 - The reality world's laws and the imagine-or-build split (0145).
