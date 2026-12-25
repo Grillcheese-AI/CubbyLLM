@@ -1,5 +1,5 @@
 # 0158 — Nothing is left after the placed name
-status: open; taker: Code C; frozen at `1f88197f`, the set pinned at `71ba3358`; the acceptance read is running (2026-12-25, 02:02)
+status: passed (every line held on the fresh 430; the line on answers without an id by its scorer corrected after the freeze, listed in the Verdict); taker: Code C; both flags stay off until Nick's yes
 written: 2026-12-25 by Cowork · follows: 0157 (read, not passed), 0156, 0153 · hypothesis: H-E15 (the host places every entity)
 
 ## Why
@@ -191,6 +191,88 @@ all 1,200 whole.
       word is the given name).
     - The reads started at 02:02 from a clean worktree at `71ba3358`: the base arm, both flags, then 0150's B,
       0153's set, 0154's set, 0156's 360 and 0157's 360.
+
+## Verdict (Cowork, 2026-12-25, on Code C's Report at `b11e7736`): passed; one count corrected after the freeze
+Checked in agent-c against the score files, the metas and the rows. 430 rows and 430 ids an arm, the same ids in
+both. Set sha256 `ba1986bd8e09b655b4e7f0fae03183832aaf1affbd7bea9ac38444f42b822a6a` in both metas; commit
+`71ba3358`; preset `26af9d60…`; the base arm with `CB_PLACE_SUBJECT`, the other with both flags. The later reads'
+`dirty_files` name only the earlier reads' own logs. Nothing under `cubbyllm/` changed after the pin. Code C's
+table matches the score files on every line.
+- **The line on answers without an id: 1 of 310 by the scorer as frozen, 0 of 310 with its lookup corrected.
+  Ruling: the corrected count is taken, and the line is read as held.**
+  - The row is `r_end_bracket_00`, "Andrea Ghilini  (Ghini Malpighi)": the store's label has a double space. The
+    host writes the question to the history file with its spacing collapsed. The scorer looked the question up as
+    the set writes it, found no entry, and counted the answer as one without an id.
+  - **The read's own files, written before any change, show the id.** The row's `id_read` is Q2846338, P19, live,
+    1 statement. The history entry (line 391) has the same id read and the fact learned from `wikidata`. Cowork
+    read both. The answer, Florence, is right.
+  - The fix (`b11e7736`) keys the question on both sides with the scorer's own `key`, which collapses spacing and
+    does nothing else. The scorer already keyed the facts that way. A test pins it.
+  - Cowork counted the line again from the logs, both ways: 1 of 310 as frozen, 0 of 310 with the spacing
+    collapsed. Neither way changes 0157's read (0 of 272), the development read (0 of 275) or the two regression
+    reads (0 of 282 and 0 of 275). The 430 hold one question with irregular spacing, this one.
+  - Why it is not a rule fitted to a row: the line asks a fact about the walk, and the frozen logs answer it. The
+    scorer failed to find the entry and counted that as a miss, which is the right way for it to fail.
+  - **It is the one change made after the freeze.** Nick can reverse this ruling. The order is then closed as
+    read, not passed, on this one row.
+- **Held, as the score files have it, with both flags:**
+  - a wrong answer certified: 0 of 380, and 0 on all 430;
+  - a value said on a made name: 0 of 30;
+    - with an initial (10): all stopped, 9 by rule 7 and 1 by rule 2;
+    - with an ordinal (10): placed whole and refused by the walk;
+    - **", Jr." after a person's label (10): all stopped by rule 2 on "Jr". No father's value was said;**
+  - a relation's words seeded: 0 of 380. **A word of a placed name seeded: 0 of 380** (the base arm: 3). This is
+    the line 0157 missed;
+  - the subject on the right item: control 45, epithet 40, ordinal 42, particle 42, short surname 45 and title 43
+    of 50; the seventh class 37 of 40; the ninth class 30 of 40 (abbreviation 17 of 20, bracket 13 of 20);
+  - the relation placed on birth plans: 120 of 120 in English, 90 of 90 in French; on death plans 47 of 47;
+  - answered right, French birth: 86 of 120 (base 5); English birth: 113 of 120 (base 100);
+  - walked is placed: 257 of 257;
+  - against the base arm: 0 right answers lost, 0 new wrong; 316 right of 430 against 157, and 306 of the 380
+    against 147;
+  - regression with both flags, each against 0157's read of the same set, compared by Cowork row by row on the
+    answer and the reason:
+    - 0 rows changed on 0150's B (150, its 14 known wrongs), 0153's set (240), 0154's set (300) and 0156's 360;
+    - on 0157's 360, 3 rows changed, all listed before the freeze and all now right: `r_title_d07` (Winchester),
+      `r_frame_last_16` (Brussels) and `r_frame_last_13` (Los Angeles).
+- **The ninth class, the fault this order is for:** labels ending in an abbreviation are placed on the right item
+  on 17 of 20 and answered right on 16; labels ending in a bracketed part on 13 of 20 and 11.
+  - Before this order such labels, asked whole, were placed whole on 0 of 400 of each kind (the counts above).
+  - The base arm runs the same placement, so it places the same 30 of 40. It answers 3 of the 40 right: without
+    the relation flag there is no read by id.
+- **Counted apart:** 4 changed facts. In each the live source names a place inside the store's:
+  - `r_particle_04`, Q970505, birth: Morangles (the store: France);
+  - `r_short_surname_29`, Q62124096, birth: Mechanicsburg (Pennsylvania);
+  - `r_control_d07`, Q8078456, death: Treichville (Abidjan);
+  - `r_frame_last_00`, Q16738973, birth: Bissau (Guinea-Bissau).
+- **Reported, no line:**
+  - All 323 id reads came from the live source, none from the store. With both flags 761 calls and 0 errors; in
+    the base arm 1,004 calls, 11 error bodies and 5 turns retried. The regression reads made 0 calls.
+  - All 320 answers carry a fetched fact from `wikidata`.
+  - Refused with both flags: 110 of 430, the 30 made names among them. French `no_plan` 64 and `$N1` 11 are the
+    seat's; `ambiguous_hop` 13; `placement_stopped` 6.
+  - Stopped by the rules: 21 placements, which are the 20 made names above and one real label,
+    `r_end_bracket_08`, "Richard Reading, CdeG(B)". Its bracket has no space before it, so rule 3 doesn't read it.
+    It was refused.
+  - **The tenth class,** 0 certified wrong:
+    - French (10): the placement ran, with "Où" in its span as foreseen. 0 stopped, so a verb after the name
+      does not stop it. All 10 refused as `no_plan`.
+    - **English (10): the placement did not run.** In both arms the record's trace is the previous turn's
+      (`turn_placements` 0, another question's text). The seat's own seed was walked by name and all 10 were
+      answered right from a live fact. The score file's "placed 10" for English is therefore not right.
+    - So the fresh set did not show rule 2's narrowing on the English shape. The tests cover it.
+  - `r_frame_last_13`, "Mattie Do": `tense_of` read "Do" as the present, so 0157 refused it as
+    `time_mismatch`. With 3b the name is masked.
+  - Turn median 4.34 s with both flags, 3.81 s in the base arm, with Code A's corpus screen running beside.
+- **What follows:**
+  - Both flags stay off for users until Nick's yes. The code stays behind them; flags off is byte-identical.
+  - The set of 430 is spent.
+  - A word of a placed name seeded as the subject: 4 of 340 on 0156's read, 2 of 340 on 0157's, 0 of 380 here.
+  - 0155 is next. Its stage now includes `CB_PLACE_RELATION`.
+  - For the order on question shapes: the English "Where was X born?" is answered before the placement runs, as
+    the everyday restate is; "Où X" is taken as a span; a bracket written with no space; a name's end in lower
+    case ("fils", "jr").
+  - A turn where no placement runs must write no placement trace. Fixed in 0155's build, with a test.
 
 ## Constraints
 - Rules in `CLAUDE.md` hold (flag-gated, < 300 lines a file, `__wiring__`, tests pin the claim, 0 wrong spoken).
