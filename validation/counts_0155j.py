@@ -9,8 +9,9 @@ Two kinds of comparison:
 - **the stage's development reads** (all three flags), against the nearest read of the same set with the relation
   flag off, named per set; the commits differ, so a row that moves there may have moved by code between them.
 
-- **the cause traced (Afghanistan):** every answered turn whose hop 0 was served by the paraphrase tier
-  (`TripleIndex.hop`: the facts of the entity at some " of " split of the tail) on a fact whose subject is a strict
+- **the cause traced (Afghanistan):** every answered turn whose hop 0 was served by a tier other than the exact
+  one (the paraphrase tier of `TripleIndex.hop`, the facts of the entity at some " of " split of the tail, or the
+  search tier, which `planner.accepts` admits at the same splits) on a fact whose subject is a strict
   part of a name the subject placement placed whole ("afghanistan" of "Republic of Afghanistan"), from each read's
   history (the graph's hop and fact nodes), over every read kept with the subject flag.
 
@@ -107,18 +108,18 @@ def inside(set_id: str, read_rows: dict, history: pathlib.Path, qs: dict, names)
         if d is None or h.get("answer") is None:
             continue
         nodes = (h.get("graph") or {}).get("nodes") or []
-        para = [n for n in nodes if n.get("kind") == "hop" and n.get("hop") == 0 and n.get("how") == "lookup_paraphrase"]
+        para = [n for n in nodes if n.get("kind") == "hop" and n.get("hop") == 0 and n.get("how") != "lookup"]
         facts = [n for n in nodes if n.get("kind") == "fact"]
         placed = [fold(p) for p in (((d["rec"].get("placed") or {}).get("placed")) or [])]
         c["answered"] += 1
         if not para or not facts:
             continue
-        c["hop 0 by paraphrase"] += 1
+        c[f"hop 0 by {para[0].get('how')}"] += 1
         subj = fold(facts[0].get("subj") or "")
         part = [p for p in placed if subj != p and f" {subj} " in f" {p} "]
         if part:
             v = verdict(set_id, qs[d["id"]], d["rec"], names)
-            c["hop 0 by paraphrase on a part of a placed name"] += 1
+            c[f"hop 0 by {para[0].get('how')} on a part of a placed name"] += 1
             c[f"... {v}"] += 1
             rows.append({"id": d["id"], "text": d["text"], "placed": part[0], "fact": facts[0].get("label"),
                          "answer": h.get("answer"), "verdict": v, "certified": bool(h.get("verified"))})

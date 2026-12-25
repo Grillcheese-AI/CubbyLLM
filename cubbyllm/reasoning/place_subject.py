@@ -236,4 +236,25 @@ def unnamed(question: str) -> str:
     return question
 
 
+def uncut(tail: str, splits: list) -> list:
+    """Order 0155 item 2e (Cowork's ruling 7): hop 0 never serves a split of the tail that cuts inside a name placed
+    whole. 0153's rule 4 ("a word inside a placed name is never offered on its own"), carried from the seat to the
+    walk. `planner.tail_splits` calls it, so the index's paraphrase tier, the hdc store's and `planner.accepts` (the
+    search tier) all read the same splits.
+
+    0152's spent set, with the stage: "Who is the head of state of Republic of Afghanistan?" was placed whole, and
+    the tail "head of state of republic of afghanistan" was read as "head of state of republic" of "afghanistan".
+    A fact of today's Afghanistan, learned on an earlier turn, was then said: a certified wrong. Here a split whose
+    entity is a strict part of a placed name the tail ends with is dropped; the others are kept as they were.
+
+    The names are the latest placement's (``LAST``). A turn that ran none keeps an earlier turn's, which can only
+    matter where this tail ends with that same name, placed whole there."""
+    from .planner import normalize
+    t = normalize(tail)
+    whole = [n for n in map(normalize, LAST.get("placed") or []) if " of " in n and t.endswith(" " + n)]
+    if not whole:
+        return splits
+    return [(r, e) for r, e in splits if not any(e != n and n.endswith(" " + e) for n in whole)]
+
+
 from .place_span import GAP, NEXT, _adjacent, _bar, _beside, _whole  # noqa: E402,F401  rules 6, 7 (moved, order 0158)

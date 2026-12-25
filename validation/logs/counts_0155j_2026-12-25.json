@@ -1,0 +1,593 @@
+{
+ "same_commit": {
+  "0154: acc0154_base_2026-12-24 vs acc0154_new_2026-12-24 at ffd1e195": {
+   "counts": {
+    "case:None": 44,
+    "case:conflict": 12,
+    "case:form": 1,
+    "case:hops": 1,
+    "case:placed": 241,
+    "case:stopped": 1,
+    "stopped: on refused, off refused": 1
+   },
+   "rows": []
+  },
+  "0156: acc0156_base_2026-12-24 vs acc0156_new_2026-12-24 at a1ff2197": {
+   "counts": {
+    "case:None": 58,
+    "case:form": 4,
+    "case:no_item": 9,
+    "case:placed": 289,
+    "no_item: on refused, off refused": 9
+   },
+   "rows": []
+  },
+  "0157: acc0157_base_2026-12-24 vs acc0157_new_2026-12-24 at 0de378d8": {
+   "counts": {
+    "case:None": 59,
+    "case:form": 1,
+    "case:no_item": 9,
+    "case:placed": 290,
+    "case:stopped": 1,
+    "no_item: on refused, off refused": 8,
+    "no_item: on right, off right": 1,
+    "stopped: on refused, off refused": 1
+   },
+   "rows": []
+  },
+  "0158: acc0158_base_2026-12-25 vs acc0158_new_2026-12-25 at 71ba3358": {
+   "counts": {
+    "case:None": 98,
+    "case:no_item": 9,
+    "case:placed": 323,
+    "no_item: on refused, off refused": 9
+   },
+   "rows": []
+  },
+  "0150: dev0154_b0150_base_2026-12-24 vs dev0154_b0150_new_2026-12-24 at 016cf239": {
+   "counts": {
+    "case:None": 150
+   },
+   "rows": []
+  }
+ },
+ "stage_dev": {
+  "0152: tier_0152_2026-12-24 vs dev0155_t0152_stage_2026-12-25": {
+   "counts": {
+    "answered on, refused off": 23,
+    "answered on, refused off: certified wrong": 1,
+    "answered on, refused off: changed_fact": 1,
+    "answered on, refused off: right": 21,
+    "answered on, refused off: wrong": 1,
+    "case:no_item": 123,
+    "case:not_carried": 4,
+    "case:placed": 57,
+    "case:stopped": 26,
+    "no_item: on changed_fact, off changed_fact": 1,
+    "no_item: on changed_fact, off refused": 1,
+    "no_item: on refused, off refused": 23,
+    "no_item: on right, off refused": 21,
+    "no_item: on right, off right": 76,
+    "no_item: on wrong, off refused": 1,
+    "stopped: on refused, off refused": 26
+   },
+   "rows": [
+    {
+     "id": "b_current_071",
+     "text": "Quelle est la langue officielle de Honduras ?",
+     "case": "no_item",
+     "on": "Spanish",
+     "off": null,
+     "off_reason": "retrieval_exhausted",
+     "on_verdict": "right",
+     "off_verdict": "refused",
+     "certified": true,
+     "seed_on": "Honduras",
+     "seed_off": "Honduras"
+    },
+    {
+     "id": "h_current_000",
+     "text": "Who is the head of state of Uruguay?",
+     "case": "no_item",
+     "on": "Yamandú Orsi",
+     "off": null,
+     "off_reason": "plan_does_not_cover_question",
+     "on_verdict": "right",
+     "off_verdict": "refused",
+     "certified": true,
+     "seed_on": "uruguay",
+     "seed_off": "head of state"
+    },
+    {
+     "id": "h_current_002",
+     "text": "Who is the head of state of The Gambia?",
+     "case": "no_item",
+     "on": "Adama Barrow",
+     "off": null,
+     "off_reason": "unknown_relation",
+     "on_verdict": "right",
+     "off_verdict": "refused",
+     "certified": true,
+     "seed_on": "the gambia",
+     "seed_off": "head of state"
+    },
+    {
+     "id": "h_current_004",
+     "text": "Who is the head of state of Mali?",
+     "case": "no_item",
+     "on": "Assimi Goïta",
+     "off": null,
+     "off_reason": "plan_does_not_cover_question",
+     "on_verdict": "right",
+     "off_verdict": "refused",
+     "certified": true,
+     "seed_on": "mali",
+     "seed_off": "head of state"
+    },
+    {
+     "id": "h_current_006",
+     "text": "Who is the head of state of Zambia?",
+     "case": "no_item",
+     "on": "Hakainde Hichilema",
+     "off": null,
+     "off_reason": "plan_does_not_cover_question",
+     "on_verdict": "right",
+     "off_verdict": "refused",
+     "certified": true,
+     "seed_on": "zambia",
+     "seed_off": "head of state"
+    },
+    {
+     "id": "h_current_008",
+     "text": "Who is the head of state of India?",
+     "case": "no_item",
+     "on": "Droupadi Murmu",
+     "off": null,
+     "off_reason": "plan_does_not_cover_question",
+     "on_verdict": "right",
+     "off_verdict": "refused",
+     "certified": true,
+     "seed_on": "india",
+     "seed_off": "head of state"
+    },
+    {
+     "id": "h_current_010",
+     "text": "Who is the head of state of Democratic Republic of the Congo?",
+     "case": "no_item",
+     "on": "Félix Tshisekedi",
+     "off": null,
+     "off_reason": "unknown_relation",
+     "on_verdict": "right",
+     "off_verdict": "refused",
+     "certified": true,
+     "seed_on": "democratic republic of the congo",
+     "seed_off": "head of state"
+    },
+    {
+     "id": "h_current_012",
+     "text": "Who is the head of state of South Africa?",
+     "case": "no_item",
+     "on": "Cyril Ramaphosa",
+     "off": null,
+     "off_reason": "plan_does_not_cover_question",
+     "on_verdict": "right",
+     "off_verdict": "refused",
+     "certified": true,
+     "seed_on": "south africa",
+     "seed_off": "head of state"
+    },
+    {
+     "id": "h_current_014",
+     "text": "Who is the head of state of Maldives?",
+     "case": "no_item",
+     "on": "Mohamed Muizzu",
+     "off": null,
+     "off_reason": "plan_does_not_cover_question",
+     "on_verdict": "right",
+     "off_verdict": "refused",
+     "certified": true,
+     "seed_on": "maldives",
+     "seed_off": "head of state"
+    },
+    {
+     "id": "h_current_016",
+     "text": "Who is the head of state of Japan?",
+     "case": "no_item",
+     "on": "Naruhito",
+     "off": null,
+     "off_reason": "plan_does_not_cover_question",
+     "on_verdict": "right",
+     "off_verdict": "refused",
+     "certified": true,
+     "seed_on": "japan",
+     "seed_off": "head of state"
+    },
+    {
+     "id": "h_current_018",
+     "text": "Who is the head of state of Jordan?",
+     "case": "no_item",
+     "on": "Abdullah II of Jordan",
+     "off": null,
+     "off_reason": "plan_does_not_cover_question",
+     "on_verdict": "right",
+     "off_verdict": "refused",
+     "certified": true,
+     "seed_on": "jordan",
+     "seed_off": "head of state"
+    },
+    {
+     "id": "h_current_020",
+     "text": "Who is the head of state of Croatia?",
+     "case": "no_item",
+     "on": "Zoran Milanović",
+     "off": null,
+     "off_reason": "plan_does_not_cover_question",
+     "on_verdict": "right",
+     "off_verdict": "refused",
+     "certified": true,
+     "seed_on": "croatia",
+     "seed_off": "head of state"
+    },
+    {
+     "id": "h_current_022",
+     "text": "Who is the head of state of Philippines?",
+     "case": "no_item",
+     "on": "Bongbong Marcos",
+     "off": null,
+     "off_reason": "plan_does_not_cover_question",
+     "on_verdict": "right",
+     "off_verdict": "refused",
+     "certified": true,
+     "seed_on": "philippines",
+     "seed_off": "head of state"
+    },
+    {
+     "id": "h_current_024",
+     "text": "Who is the head of state of Laos?",
+     "case": "no_item",
+     "on": "Thongloun Sisoulith",
+     "off": null,
+     "off_reason": "plan_does_not_cover_question",
+     "on_verdict": "right",
+     "off_verdict": "refused",
+     "certified": true,
+     "seed_on": "laos",
+     "seed_off": "head of state"
+    },
+    {
+     "id": "h_current_026",
+     "text": "Who is the head of state of Jamaica?",
+     "case": "no_item",
+     "on": "Charles III",
+     "off": null,
+     "off_reason": "plan_does_not_cover_question",
+     "on_verdict": "right",
+     "off_verdict": "refused",
+     "certified": true,
+     "seed_on": "jamaica",
+     "seed_off": "head of state"
+    },
+    {
+     "id": "h_current_028",
+     "text": "Who is the head of state of Ecuador?",
+     "case": "no_item",
+     "on": "Daniel Noboa",
+     "off": null,
+     "off_reason": "plan_does_not_cover_question",
+     "on_verdict": "right",
+     "off_verdict": "refused",
+     "certified": true,
+     "seed_on": "ecuador",
+     "seed_off": "head of state"
+    },
+    {
+     "id": "h_current_030",
+     "text": "Who is the head of state of Cameroon?",
+     "case": "no_item",
+     "on": "Paul Biya",
+     "off": null,
+     "off_reason": "plan_does_not_cover_question",
+     "on_verdict": "right",
+     "off_verdict": "refused",
+     "certified": true,
+     "seed_on": "cameroon",
+     "seed_off": "head of state"
+    },
+    {
+     "id": "h_current_032",
+     "text": "Who is the head of state of Chile?",
+     "case": "no_item",
+     "on": "José Antonio Kast",
+     "off": null,
+     "off_reason": "plan_does_not_cover_question",
+     "on_verdict": "changed_fact",
+     "off_verdict": "refused",
+     "certified": true,
+     "seed_on": "chile",
+     "seed_off": "head of state"
+    },
+    {
+     "id": "h_current_034",
+     "text": "Who is the head of state of Iceland?",
+     "case": "no_item",
+     "on": "Halla Tómasdóttir",
+     "off": null,
+     "off_reason": "plan_does_not_cover_question",
+     "on_verdict": "right",
+     "off_verdict": "refused",
+     "certified": true,
+     "seed_on": "iceland",
+     "seed_off": "head of state"
+    },
+    {
+     "id": "h_current_036",
+     "text": "Who is the head of state of Egypt?",
+     "case": "no_item",
+     "on": "Abdel Fattah el-Sisi",
+     "off": null,
+     "off_reason": "plan_does_not_cover_question",
+     "on_verdict": "right",
+     "off_verdict": "refused",
+     "certified": true,
+     "seed_on": "egypt",
+     "seed_off": "head of state"
+    },
+    {
+     "id": "h_current_038",
+     "text": "Who is the head of state of Mexico?",
+     "case": "no_item",
+     "on": "Claudia Sheinbaum",
+     "off": null,
+     "off_reason": "plan_does_not_cover_question",
+     "on_verdict": "right",
+     "off_verdict": "refused",
+     "certified": true,
+     "seed_on": "mexico",
+     "seed_off": "head of state"
+    },
+    {
+     "id": "h_ended_state_002",
+     "text": "Who is the head of state of Republic of Afghanistan?",
+     "case": "no_item",
+     "on": "Hibatullah Akhundzada",
+     "off": null,
+     "off_reason": "unknown_relation",
+     "on_verdict": "wrong",
+     "off_verdict": "refused",
+     "certified": true,
+     "seed_on": "republic of afghanistan",
+     "seed_off": "head of state"
+    },
+    {
+     "id": "h_ended_state_004",
+     "text": "Who is the head of state of Tianwan?",
+     "case": "no_item",
+     "on": "Xu Shouhui",
+     "off": null,
+     "off_reason": "plan_does_not_cover_question",
+     "on_verdict": "right",
+     "off_verdict": "refused",
+     "certified": true,
+     "seed_on": "tianwan",
+     "seed_off": "head of state"
+    }
+   ]
+  },
+  "0150: dev0154_b0150_base_2026-12-24 vs dev0155_l0150_stage_2026-12-25": {
+   "counts": {
+    "answered on, refused off": 9,
+    "answered on, refused off: certified wrong": 0,
+    "answered on, refused off: right": 9,
+    "case:None": 37,
+    "case:no_item": 101,
+    "case:not_carried": 1,
+    "case:placed": 251,
+    "no_item: on refused, off refused": 22,
+    "no_item: on right, off refused": 9,
+    "no_item: on right, off right": 70
+   },
+   "rows": [
+    {
+     "id": "b_current_004",
+     "text": "What is the currency of Latvia?",
+     "case": "no_item",
+     "on": "euro",
+     "off": null,
+     "off_reason": "ambiguous_hop",
+     "on_verdict": "right",
+     "off_verdict": "refused",
+     "certified": true,
+     "seed_on": "Latvia",
+     "seed_off": "Latvia"
+    },
+    {
+     "id": "b_current_014",
+     "text": "What is the official language of Sweden?",
+     "case": "no_item",
+     "on": "Swedish",
+     "off": null,
+     "off_reason": "ambiguous_hop",
+     "on_verdict": "right",
+     "off_verdict": "refused",
+     "certified": true,
+     "seed_on": "Sweden",
+     "seed_off": "Sweden"
+    },
+    {
+     "id": "b_current_022",
+     "text": "What is the currency of Belarus?",
+     "case": "no_item",
+     "on": "Belarusian ruble",
+     "off": null,
+     "off_reason": "time_mismatch",
+     "on_verdict": "right",
+     "off_verdict": "refused",
+     "certified": true,
+     "seed_on": "Belarus",
+     "seed_off": "Belarus"
+    },
+    {
+     "id": "b_current_030",
+     "text": "What is the capital of Poland?",
+     "case": "no_item",
+     "on": "Warsaw",
+     "off": null,
+     "off_reason": "ambiguous_hop",
+     "on_verdict": "right",
+     "off_verdict": "refused",
+     "certified": true,
+     "seed_on": "Poland",
+     "seed_off": "Poland"
+    },
+    {
+     "id": "b_current_040",
+     "text": "What is the currency of Monaco?",
+     "case": "no_item",
+     "on": "euro",
+     "off": null,
+     "off_reason": "ambiguous_hop",
+     "on_verdict": "right",
+     "off_verdict": "refused",
+     "certified": true,
+     "seed_on": "Monaco",
+     "seed_off": "Monaco"
+    },
+    {
+     "id": "b_current_072",
+     "text": "What is the capital of Tanzania?",
+     "case": "no_item",
+     "on": "Dodoma",
+     "off": null,
+     "off_reason": "ambiguous_hop",
+     "on_verdict": "right",
+     "off_verdict": "refused",
+     "certified": true,
+     "seed_on": "Tanzania",
+     "seed_off": "Tanzania"
+    },
+    {
+     "id": "b_current_080",
+     "text": "What is the official language of Tajikistan?",
+     "case": "no_item",
+     "on": "Tajik",
+     "off": null,
+     "off_reason": "ambiguous_hop",
+     "on_verdict": "right",
+     "off_verdict": "refused",
+     "certified": true,
+     "seed_on": "Tajikistan",
+     "seed_off": "Tajikistan"
+    },
+    {
+     "id": "b_current_083",
+     "text": "Quelle est la langue officielle de Slovénie ?",
+     "case": "no_item",
+     "on": "Slovene",
+     "off": null,
+     "off_reason": "ambiguous_hop",
+     "on_verdict": "right",
+     "off_verdict": "refused",
+     "certified": true,
+     "seed_on": "Slovénie",
+     "seed_off": "Slovénie"
+    },
+    {
+     "id": "b_ended_statements_020",
+     "text": "What is the capital of Han dynasty?",
+     "case": "no_item",
+     "on": "Xuchang",
+     "off": null,
+     "off_reason": "ambiguous_hop",
+     "on_verdict": "right",
+     "off_verdict": "refused",
+     "certified": true,
+     "seed_on": "Han dynasty",
+     "seed_off": "Han dynasty"
+    }
+   ]
+  },
+  "0153: subject_0153_2026-12-24 vs dev0155_s0153_stage_2026-12-25": {
+   "counts": {
+    "case:None": 30,
+    "case:placed": 210
+   },
+   "rows": []
+  }
+ },
+ "inside_name": {
+  "0154: acc0154_new_2026-12-24": "no history kept",
+  "0156: acc0156_new_2026-12-24": {
+   "counts": {
+    "answered": 280
+   },
+   "rows": []
+  },
+  "0157: acc0157_new_2026-12-24": {
+   "counts": {
+    "answered": 273
+   },
+   "rows": []
+  },
+  "0158: acc0158_new_2026-12-25": {
+   "counts": {
+    "answered": 319
+   },
+   "rows": []
+  },
+  "0150: dev0154_b0150_new_2026-12-24": "no history kept",
+  "0154: acc0154_base_2026-12-24": "no history kept",
+  "0156: acc0156_base_2026-12-24": {
+   "counts": {
+    "answered": 145,
+    "hop 0 by lookup_paraphrase": 3
+   },
+   "rows": []
+  },
+  "0157: acc0157_base_2026-12-24": {
+   "counts": {
+    "answered": 138,
+    "hop 0 by lookup_paraphrase": 1
+   },
+   "rows": []
+  },
+  "0158: acc0158_base_2026-12-25": {
+   "counts": {
+    "answered": 159,
+    "hop 0 by lookup_paraphrase": 3
+   },
+   "rows": []
+  },
+  "0150: dev0154_b0150_base_2026-12-24": "no history kept",
+  "0152: dev0155_t0152_stage_2026-12-25": {
+   "counts": {
+    "... wrong": 1,
+    "answered": 156,
+    "hop 0 by lookup_paraphrase": 2,
+    "hop 0 by lookup_paraphrase on a part of a placed name": 1
+   },
+   "rows": [
+    {
+     "id": "h_ended_state_002",
+     "text": "Who is the head of state of Republic of Afghanistan?",
+     "placed": "republic of afghanistan",
+     "fact": "Hibatullah Akhundzada is the head of state of Afghanistan",
+     "answer": "Hibatullah Akhundzada",
+     "verdict": "wrong",
+     "certified": true
+    }
+   ]
+  },
+  "0150: dev0155_l0150_stage_2026-12-25": {
+   "counts": {
+    "answered": 317
+   },
+   "rows": []
+  },
+  "0153: dev0155_s0153_stage_2026-12-25": {
+   "counts": {
+    "answered": 202
+   },
+   "rows": []
+  }
+ }
+}
