@@ -1,5 +1,5 @@
 # 0160 — An event named as a noun asks no tense, under any of its names; and the wordings 0159 left refused
-status: in progress (Code C, 2026-12-25); taker: Code C; the counts are in and ruled (12:46); the build, then the freeze
+status: in progress (Code C, 2026-12-25); taker: Code C; frozen at `79d56548` (13:55); the salt and the unseen wordings, then the set, the pin and one read in each arm
 written: 2026-12-25 by Cowork · follows: 0159 (passed), 0155 · hypothesis: H-F2 (its M3, temporal worlds)
 
 ## Why
@@ -396,6 +396,9 @@ The set is pinned by hash and read once in each arm, from a clean worktree at th
     pinned on a made case of each.
   - **The builder's dry run** (a throwaway salt, into the scratchpad, never read): every class full, 295 people for
     295 rows, 2 min 13 s.
+- **The freeze** (2026-12-25, 13:55): `79d56548`, master merged in. The full suite at it: 4,041 passed, 59 skipped,
+  9 min 40 s, with no other session's run on the machine noted. The code under test is the fix (`237abd6f`); nothing
+  under `cubbyllm/` changes after it. The pin (the set's hash in `bench_0160.SET_SHA_PINNED`) is the one commit after.
 - **Commits:**
 - **Files:**
 - **Tests:**
