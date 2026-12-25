@@ -1,0 +1,15 @@
+{
+ "materials": 32,
+ "pool": 537499,
+ "no French label": 359723,
+ "label names it alone": 105621,
+ "one best value": 119394,
+ "pairs": 71374,
+ "pairs spent": 0,
+ "best statements (3 = 3+)": {
+  "1": 292138,
+  "2": 205915,
+  "3": 39446
+ },
+ "seconds": 949
+}
