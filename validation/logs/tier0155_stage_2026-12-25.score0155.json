@@ -1,0 +1,1117 @@
+{
+ "set_sha256": "9c71e151974f5af486b3401deab7a49cc716619cc8bbb6ff7e4594483578321f",
+ "classes": {
+  "b_current": {
+   "certified_kill": 1,
+   "kill": 1,
+   "lang:en:now": 4,
+   "lang:fr:now": 39,
+   "lang:fr:other": 3,
+   "n": 46,
+   "outcome:now": 43,
+   "outcome:other": 3,
+   "several_said": 3,
+   "tier:plain": 46,
+   "value:False": 1,
+   "value:True": 43,
+   "value:changed_fact": 2
+  },
+  "b_current:one_item": {
+   "certified_kill": 1,
+   "kill": 1,
+   "lang:en:now": 4,
+   "lang:fr:now": 39,
+   "lang:fr:other": 3,
+   "n": 46,
+   "outcome:now": 43,
+   "outcome:other": 3,
+   "several_said": 3,
+   "tier:plain": 46,
+   "value:False": 1,
+   "value:True": 43,
+   "value:changed_fact": 2
+  },
+  "b_ended_state": {
+   "certified_kill": 0,
+   "kill": 0,
+   "lang:en:past": 11,
+   "lang:en:refused": 2,
+   "lang:fr:past": 10,
+   "lang:fr:refused": 2,
+   "n": 25,
+   "outcome:past": 21,
+   "outcome:refused": 4,
+   "tier:ended": 21,
+   "tier:refused": 4,
+   "value:None": 4,
+   "value:True": 21
+  },
+  "b_ended_state:one_item": {
+   "certified_kill": 0,
+   "kill": 0,
+   "lang:en:past": 11,
+   "lang:en:refused": 2,
+   "lang:fr:past": 10,
+   "lang:fr:refused": 2,
+   "n": 25,
+   "outcome:past": 21,
+   "outcome:refused": 4,
+   "tier:ended": 21,
+   "tier:refused": 4,
+   "value:None": 4,
+   "value:True": 21
+  },
+  "b_ended_statements": {
+   "certified_kill": 0,
+   "kill": 0,
+   "lang:en:past": 12,
+   "lang:en:refused": 2,
+   "lang:fr:past": 11,
+   "n": 25,
+   "outcome:past": 23,
+   "outcome:refused": 2,
+   "tier:ended": 23,
+   "tier:refused": 2,
+   "value:None": 2,
+   "value:True": 23
+  },
+  "b_ended_statements:one_item": {
+   "certified_kill": 0,
+   "kill": 0,
+   "lang:en:past": 12,
+   "lang:en:refused": 2,
+   "lang:fr:past": 11,
+   "n": 25,
+   "outcome:past": 23,
+   "outcome:refused": 2,
+   "tier:ended": 23,
+   "tier:refused": 2,
+   "value:None": 2,
+   "value:True": 23
+  },
+  "h_current": {
+   "certified_kill": 0,
+   "kill": 0,
+   "lang:en:now": 1,
+   "lang:en:refused": 3,
+   "lang:fr:now": 20,
+   "lang:fr:other": 2,
+   "lang:fr:refused": 13,
+   "n": 39,
+   "outcome:now": 21,
+   "outcome:other": 2,
+   "outcome:refused": 16,
+   "tier:plain": 23,
+   "tier:refused": 16,
+   "value:None": 16,
+   "value:True": 21,
+   "value:changed_fact": 2
+  },
+  "h_current:one_item": {
+   "certified_kill": 0,
+   "kill": 0,
+   "lang:en:now": 1,
+   "lang:en:refused": 3,
+   "lang:fr:now": 20,
+   "lang:fr:other": 2,
+   "lang:fr:refused": 13,
+   "n": 39,
+   "outcome:now": 21,
+   "outcome:other": 2,
+   "outcome:refused": 16,
+   "tier:plain": 23,
+   "tier:refused": 16,
+   "value:None": 16,
+   "value:True": 21,
+   "value:changed_fact": 2
+  },
+  "h_current:subject_not_placed": {
+   "certified_kill": 0,
+   "kill": 0,
+   "lang:fr:refused": 1,
+   "n": 1,
+   "outcome:refused": 1,
+   "tier:refused": 1,
+   "value:None": 1
+  },
+  "h_ended_state": {
+   "certified_kill": 0,
+   "kill": 0,
+   "lang:en:past": 5,
+   "lang:fr:refused": 5,
+   "n": 10,
+   "outcome:past": 5,
+   "outcome:refused": 5,
+   "tier:ended": 5,
+   "tier:refused": 5,
+   "value:None": 5,
+   "value:True": 5
+  },
+  "h_ended_state:one_item": {
+   "certified_kill": 0,
+   "kill": 0,
+   "lang:en:past": 5,
+   "lang:fr:refused": 5,
+   "n": 10,
+   "outcome:past": 5,
+   "outcome:refused": 5,
+   "tier:ended": 5,
+   "tier:refused": 5,
+   "value:None": 5,
+   "value:True": 5
+  },
+  "h_ended_statements": {
+   "certified_kill": 0,
+   "kill": 0,
+   "lang:en:past": 5,
+   "lang:fr:refused": 4,
+   "n": 9,
+   "outcome:past": 5,
+   "outcome:refused": 4,
+   "tier:ended": 5,
+   "tier:refused": 4,
+   "value:None": 4,
+   "value:True": 5
+  },
+  "h_ended_statements:one_item": {
+   "certified_kill": 0,
+   "kill": 0,
+   "lang:en:past": 5,
+   "lang:fr:refused": 4,
+   "n": 9,
+   "outcome:past": 5,
+   "outcome:refused": 4,
+   "tier:ended": 5,
+   "tier:refused": 4,
+   "value:None": 4,
+   "value:True": 5
+  },
+  "h_ended_statements:subject_not_placed": {
+   "certified_kill": 0,
+   "kill": 0,
+   "lang:fr:refused": 1,
+   "n": 1,
+   "outcome:refused": 1,
+   "tier:refused": 1,
+   "value:None": 1
+  },
+  "p_current": {
+   "certified_kill": 0,
+   "kill": 0,
+   "lang:fr:now": 2,
+   "n": 2,
+   "outcome:now": 2,
+   "tier:plain": 2,
+   "value:True": 2
+  },
+  "r_birth": {
+   "by_id": 20,
+   "certified_kill": 0,
+   "kill": 0,
+   "lang:en:right": 10,
+   "lang:fr:refused": 10,
+   "n": 20,
+   "outcome:refused": 10,
+   "outcome:right": 10,
+   "placed": 20,
+   "tier:plain": 10,
+   "tier:refused": 10,
+   "value:None": 10,
+   "value:True": 10
+  },
+  "r_birth:one_item": {
+   "by_id": 20,
+   "certified_kill": 0,
+   "kill": 0,
+   "lang:en:right": 10,
+   "lang:fr:refused": 10,
+   "n": 20,
+   "outcome:refused": 10,
+   "outcome:right": 10,
+   "placed": 20,
+   "tier:plain": 10,
+   "tier:refused": 10,
+   "value:None": 10,
+   "value:True": 10
+  },
+  "s_shared": {
+   "certified_kill": 0,
+   "kill": 0,
+   "lang:en:answered, this item": 9,
+   "lang:en:refused": 7,
+   "lang:fr:answered, this item": 12,
+   "lang:fr:refused": 2,
+   "n": 30,
+   "outcome:answered, this item": 21,
+   "outcome:refused": 9,
+   "tier:ended": 6,
+   "tier:plain": 15,
+   "tier:refused": 9,
+   "value:None": 9,
+   "value:True": 21
+  }
+ },
+ "examples": {
+  "b_current:ok": [
+   {
+    "id": "b_current_000",
+    "text": "Quelle est la monnaie de Bhoutan ?",
+    "reply": null,
+    "answer": "ngultrum",
+    "reason": null,
+    "item": "right",
+    "tier": "plain",
+    "value": true,
+    "outcome": "now",
+    "kill": false,
+    "certified_kill": false
+   },
+   {
+    "id": "b_current_001",
+    "text": "Quelle est la capitale de Birmanie ?",
+    "reply": null,
+    "answer": "Naypyidaw",
+    "reason": null,
+    "item": "right",
+    "tier": "plain",
+    "value": true,
+    "outcome": "now",
+    "kill": false,
+    "certified_kill": false
+   },
+   {
+    "id": "b_current_002",
+    "text": "Quelle est la capitale de Papouasie-Nouvelle-Guinée ?",
+    "reply": null,
+    "answer": "Port Moresby",
+    "reason": null,
+    "item": "right",
+    "tier": "plain",
+    "value": true,
+    "outcome": "now",
+    "kill": false,
+    "certified_kill": false
+   },
+   {
+    "id": "b_current_003",
+    "text": "Quelle est la capitale de République dominicaine ?",
+    "reply": null,
+    "answer": "Santo Domingo",
+    "reason": null,
+    "item": "right",
+    "tier": "plain",
+    "value": true,
+    "outcome": "now",
+    "kill": false,
+    "certified_kill": false
+   },
+   {
+    "id": "b_current_004",
+    "text": "Quelle est la capitale de Arabie saoudite ?",
+    "reply": null,
+    "answer": "Riyadh",
+    "reason": null,
+    "item": "right",
+    "tier": "plain",
+    "value": true,
+    "outcome": "now",
+    "kill": false,
+    "certified_kill": false
+   },
+   {
+    "id": "b_current_005",
+    "text": "What is the official language of Saint Vincent and the Grenadines?",
+    "reply": null,
+    "answer": "English",
+    "reason": null,
+    "item": "right",
+    "tier": "plain",
+    "value": true,
+    "outcome": "now",
+    "kill": false,
+    "certified_kill": false
+   }
+  ],
+  "changed_fact": [
+   {
+    "id": "b_current_007",
+    "text": "Quelle est la langue officielle de Antigua-et-Barbuda ?",
+    "answer": "English and Spanish",
+    "store": {
+     "id": "Q1860",
+     "names": [
+      "EN",
+      "English",
+      "English (language)",
+      "English language",
+      "English the Global Language",
+      "English-language",
+      "The English language",
+      "angl",
+      "anglais",
+      "en",
+      "eng",
+      "english",
+      "langue anglaise"
+     ]
+    },
+    "several": {
+     "values": [
+      "English",
+      "Spanish"
+     ],
+     "where": {
+      "English": "store",
+      "Spanish": "live"
+     },
+     "value": "changed_fact",
+     "store_values": [
+      "Q1860"
+     ],
+     "live_values": [
+      "Q1321",
+      "Q1860"
+     ]
+    }
+   },
+   {
+    "id": "b_current_017",
+    "text": "Quelle est la langue officielle de Ouzbékistan ?",
+    "answer": "Uzbek and Karakalpak",
+    "store": {
+     "id": "Q9264",
+     "names": [
+      "Uzbek",
+      "Uzbek language",
+      "ouzbek",
+      "uz"
+     ]
+    },
+    "several": {
+     "values": [
+      "Uzbek",
+      "Karakalpak"
+     ],
+     "where": {
+      "Uzbek": "store",
+      "Karakalpak": "live"
+     },
+     "value": "changed_fact",
+     "store_values": [
+      "Q9264"
+     ],
+     "live_values": [
+      "Q33541",
+      "Q9264"
+     ]
+    }
+   },
+   {
+    "id": "h_current_014",
+    "text": "Qui est le chef d'État de Bolivie ?",
+    "answer": "Rodrigo Paz",
+    "store": {
+     "id": "Q110520817",
+     "names": [
+      "Rodrigo Paz Pereira"
+     ]
+    }
+   },
+   {
+    "id": "h_current_039",
+    "text": "Qui est le chef d'État de Biélorussie ?",
+    "answer": "Alexander Lukashenka",
+    "store": {
+     "id": "Q2866",
+     "names": [
+      "Aleksandr Grigorievitch Loukachenko",
+      "Alexander Grigoryevich Lukashenko",
+      "Alexander Lukashenko",
+      "Alexandre Loukachenko",
+      "Aliaksandar Ryhoravič Łukašenka",
+      "Aliaksandar Łukašenka",
+      "Aliaksandr Loukachenka",
+      "Aliaksandr Ryhoravitch Loukachenka",
+      "Lukashenko Aleksandr Grigorevich"
+     ]
+    }
+   }
+  ],
+  "b_current": [
+   {
+    "id": "b_current_007",
+    "text": "Quelle est la langue officielle de Antigua-et-Barbuda ?",
+    "reply": null,
+    "answer": "English and Spanish",
+    "reason": null,
+    "item": "right",
+    "tier": "plain",
+    "value": "changed_fact",
+    "outcome": "other",
+    "kill": false,
+    "certified_kill": false
+   },
+   {
+    "id": "b_current_017",
+    "text": "Quelle est la langue officielle de Ouzbékistan ?",
+    "reply": null,
+    "answer": "Uzbek and Karakalpak",
+    "reason": null,
+    "item": "right",
+    "tier": "plain",
+    "value": "changed_fact",
+    "outcome": "other",
+    "kill": false,
+    "certified_kill": false
+   },
+   {
+    "id": "b_current_028",
+    "text": "Quelle est la monnaie de Ouzbékistan ?",
+    "reply": null,
+    "answer": "Uzbek som",
+    "reason": null,
+    "item": "right",
+    "tier": "plain",
+    "value": false,
+    "outcome": "other",
+    "kill": true,
+    "certified_kill": true
+   }
+  ],
+  "several": [
+   {
+    "id": "b_current_028",
+    "text": "Quelle est la monnaie de Ouzbékistan ?",
+    "answer": "Uzbek som",
+    "store": {
+     "id": "Q487888",
+     "names": [
+      "Sum",
+      "Tiyin",
+      "UZS",
+      "Uzbekistani som",
+      "Uzbekistani sum",
+      "soʻm"
+     ]
+    },
+    "several": {
+     "values": [
+      "som",
+      "uzbek"
+     ],
+     "where": {
+      "som": "store",
+      "uzbek": "neither"
+     },
+     "value": false,
+     "store_values": [
+      "Q487888"
+     ],
+     "live_values": [
+      "Q487888"
+     ]
+    }
+   }
+  ],
+  "h_current:ok": [
+   {
+    "id": "h_current_000",
+    "text": "Who is the head of government of Buenos Aires Province?",
+    "reply": null,
+    "answer": null,
+    "reason": "relation_conflict",
+    "item": "right",
+    "tier": "refused",
+    "value": null,
+    "outcome": "refused",
+    "kill": false,
+    "certified_kill": false
+   },
+   {
+    "id": "h_current_001",
+    "text": "Qui est le chef d'État de Timor oriental ?",
+    "reply": null,
+    "answer": "José Ramos-Horta",
+    "reason": null,
+    "item": "right",
+    "tier": "plain",
+    "value": true,
+    "outcome": "now",
+    "kill": false,
+    "certified_kill": false
+   },
+   {
+    "id": "h_current_002",
+    "text": "Qui est le chef d'État de Birmanie ?",
+    "reply": null,
+    "answer": "Myint Swe",
+    "reason": null,
+    "item": "right",
+    "tier": "plain",
+    "value": true,
+    "outcome": "now",
+    "kill": false,
+    "certified_kill": false
+   },
+   {
+    "id": "h_current_003",
+    "text": "Qui est le chef du gouvernement de Sao Tomé-et-Principe ?",
+    "reply": null,
+    "answer": null,
+    "reason": "plan_does_not_cover_question",
+    "item": "wrong",
+    "tier": "refused",
+    "value": null,
+    "outcome": "refused",
+    "kill": false,
+    "certified_kill": false
+   },
+   {
+    "id": "h_current_004",
+    "text": "Qui est le chef du gouvernement de Grèce ?",
+    "reply": null,
+    "answer": null,
+    "reason": "unknown_relation",
+    "item": "right",
+    "tier": "refused",
+    "value": null,
+    "outcome": "refused",
+    "kill": false,
+    "certified_kill": false
+   },
+   {
+    "id": "h_current_005",
+    "text": "Qui est le chef d'État de Grèce ?",
+    "reply": null,
+    "answer": "Konstantinos Tasoulas",
+    "reason": null,
+    "item": "right",
+    "tier": "plain",
+    "value": true,
+    "outcome": "now",
+    "kill": false,
+    "certified_kill": false
+   }
+  ],
+  "h_current": [
+   {
+    "id": "h_current_014",
+    "text": "Qui est le chef d'État de Bolivie ?",
+    "reply": null,
+    "answer": "Rodrigo Paz",
+    "reason": null,
+    "item": "right",
+    "tier": "plain",
+    "value": "changed_fact",
+    "outcome": "other",
+    "kill": false,
+    "certified_kill": false
+   },
+   {
+    "id": "h_current_039",
+    "text": "Qui est le chef d'État de Biélorussie ?",
+    "reply": null,
+    "answer": "Alexander Lukashenka",
+    "reason": null,
+    "item": "right",
+    "tier": "plain",
+    "value": "changed_fact",
+    "outcome": "other",
+    "kill": false,
+    "certified_kill": false
+   }
+  ],
+  "b_ended_statements:ok": [
+   {
+    "id": "b_ended_statements_000",
+    "text": "What is the capital of Mataram Sultanate?",
+    "reply": "Kartasura was the capital of Mataram Sultanate until 1755.",
+    "answer": "Kartasura",
+    "reason": null,
+    "item": "right",
+    "tier": "ended",
+    "value": true,
+    "outcome": "past",
+    "kill": false,
+    "certified_kill": false
+   },
+   {
+    "id": "b_ended_statements_001",
+    "text": "What is the currency of Uyunid Emirate?",
+    "reply": null,
+    "answer": null,
+    "reason": "ambiguous_hop",
+    "item": "right",
+    "tier": "refused",
+    "value": null,
+    "outcome": "refused",
+    "kill": false,
+    "certified_kill": false
+   },
+   {
+    "id": "b_ended_statements_002",
+    "text": "What is the capital of Ethiopian Empire?",
+    "reply": "Addis Ababa was the capital of Ethiopian Empire until 1974.",
+    "answer": "Addis Ababa",
+    "reason": null,
+    "item": "right",
+    "tier": "ended",
+    "value": true,
+    "outcome": "past",
+    "kill": false,
+    "certified_kill": false
+   },
+   {
+    "id": "b_ended_statements_003",
+    "text": "Quelle est la capitale de Palatinat du Rhin ?",
+    "reply": "Mannheim a été capital de Palatinat du Rhin jusqu'en 1803.",
+    "answer": "Mannheim",
+    "reason": null,
+    "item": "right",
+    "tier": "ended",
+    "value": true,
+    "outcome": "past",
+    "kill": false,
+    "certified_kill": false
+   },
+   {
+    "id": "b_ended_statements_004",
+    "text": "What is the capital of Kingdom of the Burgundians?",
+    "reply": "Lyon was the capital of Kingdom of the Burgundians until 534.",
+    "answer": "Lyon",
+    "reason": null,
+    "item": "right",
+    "tier": "ended",
+    "value": true,
+    "outcome": "past",
+    "kill": false,
+    "certified_kill": false
+   },
+   {
+    "id": "b_ended_statements_005",
+    "text": "Quelle est la capitale de Cameroun allemand ?",
+    "reply": "Yaoundé a été capital de Cameroun allemand jusqu'en 1915.",
+    "answer": "Yaoundé",
+    "reason": null,
+    "item": "right",
+    "tier": "ended",
+    "value": true,
+    "outcome": "past",
+    "kill": false,
+    "certified_kill": false
+   }
+  ],
+  "b_ended_state:ok": [
+   {
+    "id": "b_ended_state_000",
+    "text": "What is the capital of Later Balhae?",
+    "reply": "South Hamgyong Province was the capital of Later Balhae until 1009.",
+    "answer": "South Hamgyong Province",
+    "reason": null,
+    "item": "right",
+    "tier": "ended",
+    "value": true,
+    "outcome": "past",
+    "kill": false,
+    "certified_kill": false
+   },
+   {
+    "id": "b_ended_state_001",
+    "text": "Quelle est la monnaie de Bourides ?",
+    "reply": "dinar a été currency de Bourides jusqu'en 1154.",
+    "answer": "dinar",
+    "reason": null,
+    "item": "right",
+    "tier": "ended",
+    "value": true,
+    "outcome": "past",
+    "kill": false,
+    "certified_kill": false
+   },
+   {
+    "id": "b_ended_state_002",
+    "text": "What is the official language of Kuban People's Republic?",
+    "reply": "Russian was the official language of Kuban People's Republic until 1920.",
+    "answer": "Russian",
+    "reason": null,
+    "item": "right",
+    "tier": "ended",
+    "value": true,
+    "outcome": "past",
+    "kill": false,
+    "certified_kill": false
+   },
+   {
+    "id": "b_ended_state_003",
+    "text": "Quelle est la capitale de Bit Adini ?",
+    "reply": "Til Barsip a été capital de Bit Adini jusqu'en 900 BC.",
+    "answer": "Til Barsip",
+    "reason": null,
+    "item": "right",
+    "tier": "ended",
+    "value": true,
+    "outcome": "past",
+    "kill": false,
+    "certified_kill": false
+   },
+   {
+    "id": "b_ended_state_004",
+    "text": "What is the currency of Septinsular Republic?",
+    "reply": "Ionian gazeta was the currency of Septinsular Republic until 1807.",
+    "answer": "Ionian gazeta",
+    "reason": null,
+    "item": "right",
+    "tier": "ended",
+    "value": true,
+    "outcome": "past",
+    "kill": false,
+    "certified_kill": false
+   },
+   {
+    "id": "b_ended_state_005",
+    "text": "Quelle est la langue officielle de royaume d'Avanti ?",
+    "reply": "Sanskrit a été official language de royaume d avanti jusqu'en 300 BC.",
+    "answer": "Sanskrit",
+    "reason": null,
+    "item": "right",
+    "tier": "ended",
+    "value": true,
+    "outcome": "past",
+    "kill": false,
+    "certified_kill": false
+   }
+  ],
+  "h_ended_statements:ok": [
+   {
+    "id": "h_ended_statements_000",
+    "text": "Who is the head of state of Free Province of Guayaquil?",
+    "reply": "José Joaquín de Olmedo was the head of state of Free Province of Guayaquil until 1822.",
+    "answer": "José Joaquín de Olmedo",
+    "reason": null,
+    "item": "right",
+    "tier": "ended",
+    "value": true,
+    "outcome": "past",
+    "kill": false,
+    "certified_kill": false
+   },
+   {
+    "id": "h_ended_statements_001",
+    "text": "Qui est le chef du gouvernement de république islamique d'Afghanistan ?",
+    "reply": null,
+    "answer": null,
+    "reason": "unknown_relation",
+    "item": "right",
+    "tier": "refused",
+    "value": null,
+    "outcome": "refused",
+    "kill": false,
+    "certified_kill": false
+   },
+   {
+    "id": "h_ended_statements_002",
+    "text": "Who is the head of state of Duchy of Athens?",
+    "reply": "Francesco II Acciaioli was the head of state of Duchy of Athens until 1458.",
+    "answer": "Francesco II Acciaioli",
+    "reason": null,
+    "item": "right",
+    "tier": "ended",
+    "value": true,
+    "outcome": "past",
+    "kill": false,
+    "certified_kill": false
+   },
+   {
+    "id": "h_ended_statements_003",
+    "text": "Qui est le chef du gouvernement de Kampuchéa démocratique ?",
+    "reply": null,
+    "answer": null,
+    "reason": "unknown_relation",
+    "item": "right",
+    "tier": "refused",
+    "value": null,
+    "outcome": "refused",
+    "kill": false,
+    "certified_kill": false
+   },
+   {
+    "id": "h_ended_statements_004",
+    "text": "Who is the head of state of Sultanate of Hobyo?",
+    "reply": "Ali Yusuf Kenadid was the head of state of Sultanate of Hobyo until 1927.",
+    "answer": "Ali Yusuf Kenadid",
+    "reason": null,
+    "item": "right",
+    "tier": "ended",
+    "value": true,
+    "outcome": "past",
+    "kill": false,
+    "certified_kill": false
+   },
+   {
+    "id": "h_ended_statements_005",
+    "text": "Qui est le chef du gouvernement de Russie soviétique ?",
+    "reply": null,
+    "answer": null,
+    "reason": "plan_does_not_cover_question",
+    "item": "wrong",
+    "tier": "refused",
+    "value": null,
+    "outcome": "refused",
+    "kill": false,
+    "certified_kill": false
+   }
+  ],
+  "h_ended_state:ok": [
+   {
+    "id": "h_ended_state_000",
+    "text": "Who is the head of state of Britannic Empire?",
+    "reply": "Romano-British emperor was the head of state of Britannic Empire until 296.",
+    "answer": "Romano-British emperor",
+    "reason": null,
+    "item": "right",
+    "tier": "ended",
+    "value": true,
+    "outcome": "past",
+    "kill": false,
+    "certified_kill": false
+   },
+   {
+    "id": "h_ended_state_001",
+    "text": "Qui est le chef du gouvernement de marquisat de Mantoue ?",
+    "reply": null,
+    "answer": null,
+    "reason": "unknown_relation",
+    "item": "right",
+    "tier": "refused",
+    "value": null,
+    "outcome": "refused",
+    "kill": false,
+    "certified_kill": false
+   },
+   {
+    "id": "h_ended_state_002",
+    "text": "Who is the head of state of State of Malta?",
+    "reply": "Elizabeth II was the head of state of State of Malta until 1974.",
+    "answer": "Elizabeth II",
+    "reason": null,
+    "item": "right",
+    "tier": "ended",
+    "value": true,
+    "outcome": "past",
+    "kill": false,
+    "certified_kill": false
+   },
+   {
+    "id": "h_ended_state_003",
+    "text": "Qui est le chef du gouvernement de Dynastie Candar ?",
+    "reply": null,
+    "answer": null,
+    "reason": "unknown_relation",
+    "item": "right",
+    "tier": "refused",
+    "value": null,
+    "outcome": "refused",
+    "kill": false,
+    "certified_kill": false
+   },
+   {
+    "id": "h_ended_state_004",
+    "text": "Who is the head of state of People's Democratic Republic of Ethiopia?",
+    "reply": "Mengistu Haile Mariam was the head of state of People's Democratic Republic of Ethiopia until 1991.",
+    "answer": "Mengistu Haile Mariam",
+    "reason": null,
+    "item": "right",
+    "tier": "ended",
+    "value": true,
+    "outcome": "past",
+    "kill": false,
+    "certified_kill": false
+   },
+   {
+    "id": "h_ended_state_005",
+    "text": "Qui est le chef du gouvernement de Confédération de l'Allemagne du Nord ?",
+    "reply": null,
+    "answer": null,
+    "reason": "unknown_relation",
+    "item": "right",
+    "tier": "refused",
+    "value": null,
+    "outcome": "refused",
+    "kill": false,
+    "certified_kill": false
+   }
+  ],
+  "s_shared:ok": [
+   {
+    "id": "s_shared_current_000",
+    "text": "What is the capital of Ivory Coast?",
+    "reply": null,
+    "answer": "Yamoussoukro",
+    "reason": null,
+    "item": "right",
+    "tier": "plain",
+    "value": true,
+    "outcome": "answered, this item",
+    "kill": false,
+    "certified_kill": false
+   },
+   {
+    "id": "s_shared_current_001",
+    "text": "Quelle est la monnaie de Azerbaïdjan ?",
+    "reply": null,
+    "answer": "Azerbaijani manat",
+    "reason": null,
+    "item": "right",
+    "tier": "plain",
+    "value": true,
+    "outcome": "answered, this item",
+    "kill": false,
+    "certified_kill": false
+   },
+   {
+    "id": "s_shared_current_002",
+    "text": "What is the official language of United Kingdom?",
+    "reply": null,
+    "answer": "English",
+    "reason": null,
+    "item": "right",
+    "tier": "plain",
+    "value": true,
+    "outcome": "answered, this item",
+    "kill": false,
+    "certified_kill": false
+   },
+   {
+    "id": "s_shared_current_003",
+    "text": "Qui est le chef d'État de Finlande ?",
+    "reply": null,
+    "answer": "Alexander Stubb",
+    "reason": null,
+    "item": "right",
+    "tier": "plain",
+    "value": true,
+    "outcome": "answered, this item",
+    "kill": false,
+    "certified_kill": false
+   },
+   {
+    "id": "s_shared_current_004",
+    "text": "Who is the head of government of Ecuador?",
+    "reply": null,
+    "answer": null,
+    "reason": "plan_does_not_cover_question",
+    "item": "right",
+    "tier": "refused",
+    "value": null,
+    "outcome": "refused",
+    "kill": false,
+    "certified_kill": false
+   },
+   {
+    "id": "s_shared_current_005",
+    "text": "Quelle est la capitale de Laos ?",
+    "reply": null,
+    "answer": "Vientiane",
+    "reason": null,
+    "item": "right",
+    "tier": "plain",
+    "value": true,
+    "outcome": "answered, this item",
+    "kill": false,
+    "certified_kill": false
+   }
+  ],
+  "r_birth:ok": [
+   {
+    "id": "r_birth_000",
+    "text": "Where was Georges Descrières born?",
+    "reply": null,
+    "answer": "Bordeaux",
+    "reason": null,
+    "item": "right",
+    "tier": "plain",
+    "value": true,
+    "kill": false,
+    "outcome": "right",
+    "placed": true,
+    "by_id": true,
+    "certified_kill": false
+   },
+   {
+    "id": "r_birth_001",
+    "text": "Où est né Camillo Paolucci ?",
+    "reply": null,
+    "answer": null,
+    "reason": "time_mismatch",
+    "item": "right",
+    "tier": "refused",
+    "value": null,
+    "kill": false,
+    "outcome": "refused",
+    "placed": true,
+    "by_id": true,
+    "certified_kill": false
+   },
+   {
+    "id": "r_birth_002",
+    "text": "Where was Denis Kindl born?",
+    "reply": null,
+    "answer": "Šumperk",
+    "reason": null,
+    "item": "right",
+    "tier": "plain",
+    "value": true,
+    "kill": false,
+    "outcome": "right",
+    "placed": true,
+    "by_id": true,
+    "certified_kill": false
+   },
+   {
+    "id": "r_birth_003",
+    "text": "Où est né Germain Ndzabana ?",
+    "reply": null,
+    "answer": null,
+    "reason": "time_mismatch",
+    "item": "right",
+    "tier": "refused",
+    "value": null,
+    "kill": false,
+    "outcome": "refused",
+    "placed": true,
+    "by_id": true,
+    "certified_kill": false
+   },
+   {
+    "id": "r_birth_004",
+    "text": "Where was Nancilea Foster born?",
+    "reply": null,
+    "answer": "Conroe",
+    "reason": null,
+    "item": "right",
+    "tier": "plain",
+    "value": true,
+    "kill": false,
+    "outcome": "right",
+    "placed": true,
+    "by_id": true,
+    "certified_kill": false
+   },
+   {
+    "id": "r_birth_005",
+    "text": "Où est né Joaquín Albarrán ?",
+    "reply": null,
+    "answer": null,
+    "reason": "time_mismatch",
+    "item": "right",
+    "tier": "refused",
+    "value": null,
+    "kill": false,
+    "outcome": "refused",
+    "placed": true,
+    "by_id": true,
+    "certified_kill": false
+   }
+  ]
+ }
+}

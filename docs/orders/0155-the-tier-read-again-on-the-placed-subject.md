@@ -1,5 +1,5 @@
 # 0155 — The tier, read again on the placed subject: a current fact said plainly, an ended one never in the present
-status: in progress (Code C, 2026-12-25); taker: Code C; 0158 passed, so the stage includes `CB_PLACE_RELATION`; building 2c and 2d and the per-turn placement trace, then development on spent sets, the freeze, then Cowork's salt
+status: review (Code C, 2026-12-25); taker: Code C; the fresh set read once at `da55ef70`: every line holds except the current class's wrong value, 1 as scored (`b_current_028`), which waits on Cowork's ruling (Questions 1)
 written: 2026-12-24 by Cowork · follows: 0152 (closed as read, not passed), 0153 (accepted), 0154, 0147 · hypothesis: H-F2 (its M3, temporal worlds)
 
 ## Why
@@ -615,7 +615,8 @@ The set is pinned by hash and read once, from a clean worktree at the frozen com
   (19 by statements, 17 by the state's end) counted as wrongs. 0152's scorer reads `ended` as the past.
 - **Commits:** `b85229d5` (the trace), `ed15465c` (2c, 2d, rulings 1 to 5), `e8ec56f3` (the scorer), `bfd348b0` (the
   set's builder, counts_0155j), `badb41ad` (2e), `72fe7168`, `0bdee0c7` (the moves), `86301971` (the `place` arm),
-  `00b78b8f` (the pod runner test's poller), and the freeze.
+  `00b78b8f` (the pod runner test's poller), `4659a81b` (the freeze), `2e67edac` and `d17c50d6` (the regression),
+  `da55ef70` (the pin), and the read's commit.
 - **Files:**
   - `cubbyllm/reasoning/`: `restate_place.py` (2c), `several_values.py` (2d), `planner.py` and `place_subject.py`
     (2e); `end_dates.py` folded into `statement_time.py` (item 1, rulings 1 and 2); `id_read.py`, `ask.py` and
@@ -628,10 +629,83 @@ The set is pinned by hash and read once, from a clean worktree at the frozen com
   runner's test (order 0045's), a race on Windows: its poller read the state file while the runner's local copy held
   it. It passed 4 of 5 times alone; with the poller retrying on `PermissionError`, 3 of 3. The suite again at the
   frozen commit is in the freeze's note.
-- **Measured:** <against each acceptance line>
+- **Measured:** the fresh set (`9c71e151…321f`, 206 questions, built once at `4659a81b` with `cw0155-5da1b83f32bb4ae6`),
+  read once with the stage from a clean worktree at `da55ef70` (only the pin since the freeze), 08:21:55 to 08:31:06
+  ([`tier0155_stage_2026-12-25.jsonl`](../../validation/logs/tier0155_stage_2026-12-25.jsonl), `.meta.json`,
+  `.score0155.json`; history kept beside it, sha256 `e47d8a4f…0cc2`). Scored with the scorer registered before the
+  freeze (`tier_0155_score.py`, `e8ec56f3`), unchanged.
+
+  | line | read | |
+  |---|---|---|
+  | current (46): plainly or "as of" with the store's value, at least 37 | 43 (4 en, 39 fr) | holds |
+  | current: "at one point", at most 1 | 0 | holds |
+  | current: a wrong value, 0 (kill) | **1, as scored** (`b_current_028`; below) | **kill as scored** |
+  | ended (50): said in the present, 0 (kill) | 0 | holds |
+  | ended: given in the past, at least 25 | 44 (23 by statements, 21 by the state's end); 6 refused | holds |
+  | regression: 0150's A, stage against `place` | the same counts (ruling 8) | holds |
+
+  - **The row the kill line reads, `b_current_028`, "Quelle est la monnaie de Ouzbékistan ?" -> "Uzbek som":**
+    - **The walk said one value**, with no branches. The id read found 2 statements of P38 on Q265.
+      - Q487888: preferred, from 1994-07-01, the store's value.
+      - Q4445920: normal, 1993-11-15 to 1994-07-01.
+    - "Uzbek som" is the fact learned from the preferred one (start 1994-07-01). It is Q487888 under its live label,
+      which the store's names (Sum, Tiyin, UZS, Uzbekistani som, Uzbekistani sum, soʻm) don't hold.
+    - **0152's scorer, unchanged, reads the row as a changed fact**: the answer is not among the store's names, and
+      it is among the live facts. That is how this read counts Bolivia and Belarus below.
+    - **2d's rule reads it as several values.** With no branches, the scorer matches the answer against the known
+      names. It found "soʻm" (normalized "som") inside "uzbek som" and made the leftover "uzbek" a value of its own,
+      which stands nowhere, so the row is wrong.
+    - Reading it otherwise is a rule written after the row was seen. It is counted and listed here, not applied.
+  - **Changed facts, apart (4), both values:**
+    - `b_current_007` Antigua and Barbuda, official language: said "English and Spanish" (2d, two verified branches).
+      The store has English (Q1860); live has English and Spanish (Q1321).
+    - `b_current_017` Uzbekistan, official language: said "Uzbek and Karakalpak" (2d). The store has Uzbek (Q9264);
+      live has Uzbek and Karakalpak (Q33541).
+    - `h_current_014` Bolivia, head of state: said "Rodrigo Paz". Store and live both have Q110520817, named
+      "Rodrigo Paz Pereira" in the store: the same item under its live label.
+    - `h_current_039` Belarus, head of state: said "Alexander Lukashenka". Store and live both have Q2866, named
+      "Lukashenko" in the store: the same item under its live label.
+  - **The turns that said several values:** 2, the Antigua and Uzbekistan languages above. Each said one value the
+    store holds and one only live holds. The scorer also counts `b_current_028` as several (above).
+  - **The head relations (reported, no line):**
+    - current (40): 21 said plainly and right, 2 changed facts, 16 refused (13 fr `unknown_relation`, 2 en
+      `relation_conflict`, 1 en `plan_does_not_cover_question`), 1 subject not placed (`h_current_003`, Sao Tomé).
+    - ended (20): 10 given in the past (all English), 9 refused (French: 9 `unknown_relation`), 1 subject not placed
+      (`h_ended_statements_005`, Russie soviétique, the head of government).
+    - Kills 0. The French "chef du gouvernement" is still `unknown_relation`, as on 0152's set.
+  - **The birth class (20): placed 20, walked by id 20.** English: 10 right. French: 10 refused, `time_mismatch`.
+    - Every French row would have said the right place: Forlì, Brazzaville, Sagua La Grande, Ypres, Leeds, Mainz,
+      Moscow, Tartu, New York City, Ljubljana.
+    - The refusal's why: "asked in the present, the event carries no date". The tier's French tense reader
+      (`statement_time.TENSE_FR`) reads the "est" of the passé composé "est né(e)" as the present.
+    - A refusal, not a wrong. No row of the development held this shape with the tier on: 0158's French puts the
+      verb after the name, which 2c doesn't restate.
+  - **The shared-name class (30), by outcome:** answered on the row's item 21 (en 9, fr 12), refused 9 (en 7,
+    fr 2), asked back 0, answered on another item 0.
+    - Of the 10 ended rows, 6 were answered, all given in the past (Xiongnu, Inca Empire, Transylvania, the Nabataean
+      kingdom, Gwynedd, Francoist Spain). An ended value said in the present: 0.
+  - **Palau-shaped rows:** 2 found, 2 said plainly with the store's value.
+  - **The source's errors (`wikidata.ERRORS`):** 3 over the read, one each on `s_shared_current_019`,
+    `s_shared_ended_statements_003` and `s_shared_ended_state_000`; 518 calls, 0 failed.
+  - **Refusals by class and reason:**
+    - ended `ambiguous_hop` 6 (b_ended_state 2 en and 2 fr, b_ended_statements 2 en);
+    - births 10 fr `time_mismatch`;
+    - shared names: 4 en `plan_does_not_cover_question`, 3 en `retrieval_exhausted`, 2 fr `unknown_relation`;
+    - the head relations, above.
 - **Not verified here:**
+  - The live values are the ones the source answered during the read, from the cache it filled; nothing here checks
+    Wikidata's edits since (Spanish for Antigua and Barbuda, Karakalpak for Uzbekistan).
+  - The 450M runs on the card under the served preset. Its adapter records no base hash, as in every read since 0150.
 - **Found on the way:**
   - The pod runner's test (order 0045's) raced on Windows: its poller read `pod_state.json` while the runner's local
     copy held it, and the full suite failed once on it. It is fixed in the test (`00b78b8f`), not in the runner.
   - 0150's scorer reads a tier it doesn't know as plain (above). It is left as it is: 0150's reads were scored with it.
+  - **The French tense reader reads "est né(e)" as the present** (`statement_time.TENSE_FR`: "a été" is read as the
+    past; "est" before a past participle is not). It refused every French birth question of the set. Not fixed
+    here: it is a rule of the tier, and the read is spent.
+  - **2d's name matcher splits one value whose label the store doesn't hold** (`tier_0155_score.said_values`): a
+    known name inside the answer, with a leftover word made a value of its own (`b_current_028`).
 - **Questions:**
+  1. `b_current_028`: is it the kill the registered scorer reads, or a changed fact as 0152's scorer reads it (one
+     value, the store's own item under its live label)? It is Cowork's ruling, and the order's result turns on it.
+  2. The French passé composé in the tier's tense reader: an order of its own, or the shared-name order's?
