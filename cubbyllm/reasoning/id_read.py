@@ -23,7 +23,7 @@ nothing else. The order's rulings:
    the name, the seat's own seed is not walked (``placement_stopped``).
 
 Wired: WIRED (``AskLoop._ask``: ``seed_norm`` where the seat's plan is read, ``stopped`` after it, ``walker`` around
-the walk).
+the walk; ``walker`` sets ``several_values``'s verdict for the walk it runs, order 0155's item 2d).
 """
 from __future__ import annotations
 
@@ -122,6 +122,7 @@ def walker(loop, learn, rec: dict):
     the one source that read the item. Records ``rec["id_read"]``: the source, why the live one wasn't read, how many
     statements the property has there."""
     from cubbyllm.worlds.base import FactStore
+    from . import several_values
     from .planner import normalize
     pr = rec["placed_relation"]
     qid, pid, rel, key = pr["qid"], pr["pid"], pr["label"], normalize(rec.get("seed") or "")
@@ -136,7 +137,11 @@ def walker(loop, learn, rec: dict):
             got = {"qid": qid, "pid": pid, "source": "store", "why": why, "statements": len(rows)}
             src = _Only(loop.source, key, rows, "wikidata store")
         store = FactStore(name="id_read")
-        lr = learn(src=src, store=store)
+        token = several_values.prepare(loop.source, qid, pid, sts)    # 0155 2d: several standing values said
+        try:
+            lr = learn(src=src, store=store)
+        finally:
+            several_values.done(token)
         if not got["statements"]:
             lr.result.answer, lr.result.verified, lr.result.reason = None, False, "no_statement"
         if store.times and getattr(loop.world, "times", None) is not None:

@@ -1,0 +1,1474 @@
+{
+ "constraints": {
+  "capital": {
+   "kind": "single best value",
+   "exceptions": [
+    "Q106996869",
+    "Q106997093",
+    "Q142",
+    "Q16207",
+    "Q16223",
+    "Q172107",
+    "Q179876",
+    "Q193619",
+    "Q258",
+    "Q3462133",
+    "Q39",
+    "Q41",
+    "Q486538",
+    "Q498116",
+    "Q5813"
+   ],
+   "separators": [
+    "P1706",
+    "P459",
+    "P518",
+    "P580",
+    "P582",
+    "P585"
+   ]
+  },
+  "currency": {
+   "kind": null,
+   "exceptions": [],
+   "separators": []
+  },
+  "official language": {
+   "kind": null,
+   "exceptions": [],
+   "separators": []
+  }
+ },
+ "states": {
+  "capital": [
+   {
+    "item": "Q258",
+    "label": "South Africa",
+    "store": "an exception of the constraint",
+    "values now": 3,
+    "names": [
+     "Pretoria",
+     "Bloemfontein",
+     "Cape Town"
+    ],
+    "built": "one",
+    "single best read as single": "several"
+   },
+   {
+    "item": "Q710",
+    "label": "Kiribati",
+    "store": "a conflict",
+    "values now": 1,
+    "names": [
+     "South Tarawa"
+    ],
+    "built": "one value after the rank",
+    "single best read as single": "one value after the rank"
+   },
+   {
+    "item": "Q236",
+    "label": "Montenegro",
+    "store": "a conflict",
+    "values now": 1,
+    "names": [
+     "Podgorica"
+    ],
+    "built": "one value after the rank",
+    "single best read as single": "one value after the rank"
+   },
+   {
+    "item": "Q962",
+    "label": "Benin",
+    "store": "a conflict",
+    "values now": 1,
+    "names": [
+     "Porto-Novo"
+    ],
+    "built": "one value after the rank",
+    "single best read as single": "one value after the rank"
+   },
+   {
+    "item": "Q29",
+    "label": "Spain",
+    "store": "a conflict",
+    "values now": 1,
+    "names": [
+     "Madrid"
+    ],
+    "built": "one value after the rank",
+    "single best read as single": "one value after the rank"
+   },
+   {
+    "item": "Q227",
+    "label": "Azerbaijan",
+    "store": "a conflict",
+    "live": "not cached"
+   },
+   {
+    "item": "Q750",
+    "label": "Bolivia",
+    "store": "separated by a qualifier",
+    "values now": 2,
+    "names": [
+     "Sucre",
+     "La Paz"
+    ],
+    "built": "one",
+    "single best read as single": "several"
+   },
+   {
+    "item": "Q805",
+    "label": "Yemen",
+    "store": "separated by a qualifier",
+    "values now": 2,
+    "names": [
+     "Sanaa",
+     "Aden"
+    ],
+    "built": "one",
+    "single best read as single": "several"
+   },
+   {
+    "item": "Q854",
+    "label": "Sri Lanka",
+    "store": "separated by a qualifier",
+    "values now": 2,
+    "names": [
+     "Sri Jayawardenepura Kotte",
+     "Colombo"
+    ],
+    "built": "one",
+    "single best read as single": "several"
+   },
+   {
+    "item": "Q219060",
+    "label": "Palestine",
+    "store": "separated by a qualifier",
+    "values now": 2,
+    "names": [
+     "East Jerusalem",
+     "Ramallah"
+    ],
+    "built": "one",
+    "single best read as single": "several"
+   }
+  ],
+  "currency": [
+   {
+    "item": "Q298",
+    "label": "Chile",
+    "store": "several values (no constraint)",
+    "values now": 1,
+    "names": [
+     "Chilean peso"
+    ],
+    "built": "one value after the rank",
+    "single best read as single": "one value after the rank"
+   },
+   {
+    "item": "Q672",
+    "label": "Tuvalu",
+    "store": "several values (no constraint)",
+    "values now": 2,
+    "names": [
+     "Tuvaluan dollar",
+     "Australian dollar"
+    ],
+    "built": "several",
+    "single best read as single": "several"
+   },
+   {
+    "item": "Q710",
+    "label": "Kiribati",
+    "store": "several values (no constraint)",
+    "values now": 2,
+    "names": [
+     "Kiribati dollar",
+     "Australian dollar"
+    ],
+    "built": "several",
+    "single best read as single": "several"
+   },
+   {
+    "item": "Q27",
+    "label": "Ireland",
+    "store": "several values (no constraint)",
+    "values now": 1,
+    "names": [
+     "euro"
+    ],
+    "built": "one value after the rank",
+    "single best read as single": "one value after the rank"
+   },
+   {
+    "item": "Q229",
+    "label": "Cyprus",
+    "store": "several values (no constraint)",
+    "values now": 1,
+    "names": [
+     "euro"
+    ],
+    "built": "one value after the rank",
+    "single best read as single": "one value after the rank"
+   },
+   {
+    "item": "Q574",
+    "label": "Timor-Leste",
+    "store": "several values (no constraint)",
+    "values now": 2,
+    "names": [
+     "United States dollar",
+     "East Timor centavo coins"
+    ],
+    "built": "several",
+    "single best read as single": "several"
+   },
+   {
+    "item": "Q219060",
+    "label": "Palestine",
+    "store": "several values (no constraint)",
+    "values now": 1,
+    "names": [
+     "new shekel"
+    ],
+    "built": "one value after the rank",
+    "single best read as single": "one value after the rank"
+   },
+   {
+    "item": "Q756617",
+    "label": "Kingdom of Denmark",
+    "store": "several values (no constraint)",
+    "values now": 2,
+    "names": [
+     "Danish krone",
+     "Faroese króna"
+    ],
+    "built": "several",
+    "single best read as single": "several"
+   },
+   {
+    "item": "Q1014",
+    "label": "Liberia",
+    "store": "several values (no constraint)",
+    "values now": 1,
+    "names": [
+     "Liberian dollar"
+    ],
+    "built": "one value after the rank",
+    "single best read as single": "one value after the rank"
+   },
+   {
+    "item": "Q37",
+    "label": "Lithuania",
+    "store": "several values (no constraint)",
+    "values now": 1,
+    "names": [
+     "euro"
+    ],
+    "built": "one value after the rank",
+    "single best read as single": "one value after the rank"
+   },
+   {
+    "item": "Q792",
+    "label": "El Salvador",
+    "store": "several values (no constraint)",
+    "values now": 2,
+    "names": [
+     "United States dollar",
+     "bitcoin"
+    ],
+    "built": "several",
+    "single best read as single": "several"
+   },
+   {
+    "item": "Q804",
+    "label": "Panama",
+    "store": "several values (no constraint)",
+    "values now": 2,
+    "names": [
+     "Panamanian balboa",
+     "United States dollar"
+    ],
+    "built": "several",
+    "single best read as single": "several"
+   },
+   {
+    "item": "Q954",
+    "label": "Zimbabwe",
+    "store": "several values (no constraint)",
+    "values now": 10,
+    "names": [
+     "United States dollar",
+     "Zimbabwe Gold",
+     "pound sterling",
+     "Australian dollar",
+     "euro",
+     "rand",
+     "yen",
+     "CNY",
+     "Indian rupee",
+     "Zimbabwean dollar"
+    ],
+    "built": "several",
+    "single best read as single": "several"
+   },
+   {
+    "item": "Q1013",
+    "label": "Lesotho",
+    "store": "several values (no constraint)",
+    "values now": 2,
+    "names": [
+     "loti",
+     "rand"
+    ],
+    "built": "several",
+    "single best read as single": "several"
+   },
+   {
+    "item": "Q142",
+    "label": "France",
+    "store": "several values (no constraint)",
+    "values now": 2,
+    "names": [
+     "euro",
+     "CFP Franc"
+    ],
+    "built": "several",
+    "single best read as single": "several"
+   },
+   {
+    "item": "Q709",
+    "label": "Marshall Islands",
+    "store": "several values (no constraint)",
+    "values now": 2,
+    "names": [
+     "United States dollar",
+     "SOV"
+    ],
+    "built": "several",
+    "single best read as single": "several"
+   },
+   {
+    "item": "Q29999",
+    "label": "Kingdom of the Netherlands",
+    "store": "several values (no constraint)",
+    "values now": 4,
+    "names": [
+     "euro",
+     "Aruban florin",
+     "Caribbean guilder",
+     "United States dollar"
+    ],
+    "built": "several",
+    "single best read as single": "several"
+   }
+  ],
+  "official language": [
+   {
+    "item": "Q31",
+    "label": "Belgium",
+    "store": "several values (no constraint)",
+    "values now": 3,
+    "names": [
+     "Dutch",
+     "French",
+     "German"
+    ],
+    "built": "several",
+    "single best read as single": "several"
+   },
+   {
+    "item": "Q45",
+    "label": "Portugal",
+    "store": "several values (no constraint)",
+    "values now": 1,
+    "names": [
+     "Portuguese"
+    ],
+    "built": "one value after the rank",
+    "single best read as single": "one value after the rank"
+   },
+   {
+    "item": "Q148",
+    "label": "People's Republic of China",
+    "store": "several values (no constraint)",
+    "values now": 1,
+    "names": [
+     "Putonghua"
+    ],
+    "built": "one value after the rank",
+    "single best read as single": "one value after the rank"
+   },
+   {
+    "item": "Q155",
+    "label": "Brazil",
+    "store": "several values (no constraint)",
+    "values now": 1,
+    "names": [
+     "Portuguese"
+    ],
+    "built": "one value after the rank",
+    "single best read as single": "one value after the rank"
+   },
+   {
+    "item": "Q233",
+    "label": "Malta",
+    "store": "several values (no constraint)",
+    "values now": 2,
+    "names": [
+     "Maltese",
+     "English"
+    ],
+    "built": "several",
+    "single best read as single": "several"
+   },
+   {
+    "item": "Q686",
+    "label": "Vanuatu",
+    "store": "several values (no constraint)",
+    "values now": 3,
+    "names": [
+     "Bislama",
+     "French",
+     "English"
+    ],
+    "built": "several",
+    "single best read as single": "several"
+   },
+   {
+    "item": "Q863",
+    "label": "Tajikistan",
+    "store": "several values (no constraint)",
+    "values now": 1,
+    "names": [
+     "Tajik"
+    ],
+    "built": "one value after the rank",
+    "single best read as single": "one value after the rank"
+   },
+   {
+    "item": "Q912",
+    "label": "Mali",
+    "store": "several values (no constraint)",
+    "values now": 13,
+    "names": [
+     "Bambara",
+     "Bobo",
+     "Bozo",
+     "Dogon",
+     "Fula",
+     "Hassaniya Arabic",
+     "Kassonke",
+     "Maninka",
+     "Minyanka",
+     "Senufo",
+     "Songhay",
+     "Soninke",
+     "Tamasheq"
+    ],
+    "built": "several",
+    "single best read as single": "several"
+   },
+   {
+    "item": "Q1044",
+    "label": "Sierra Leone",
+    "store": "several values (no constraint)",
+    "values now": 2,
+    "names": [
+     "English",
+     "Krio"
+    ],
+    "built": "several",
+    "single best read as single": "several"
+   },
+   {
+    "item": "Q1049",
+    "label": "Sudan",
+    "store": "several values (no constraint)",
+    "values now": 2,
+    "names": [
+     "Arabic",
+     "English"
+    ],
+    "built": "several",
+    "single best read as single": "several"
+   },
+   {
+    "item": "Q30",
+    "label": "United States",
+    "store": "several values (no constraint)",
+    "values now": 5,
+    "names": [
+     "Hawaiian",
+     "Spanish",
+     "Samoan",
+     "Chamorro",
+     "Carolinian"
+    ],
+    "built": "several",
+    "single best read as single": "several"
+   },
+   {
+    "item": "Q258",
+    "label": "South Africa",
+    "store": "several values (no constraint)",
+    "values now": 12,
+    "names": [
+     "English",
+     "Afrikaans",
+     "Southern Ndebele",
+     "Northern Sotho",
+     "Sesotho",
+     "Swazi",
+     "Tsonga",
+     "Tswana",
+     "Venda",
+     "Xhosa",
+     "Zulu",
+     "South African Sign Language"
+    ],
+    "built": "several",
+    "single best read as single": "several"
+   },
+   {
+    "item": "Q262",
+    "label": "Algeria",
+    "store": "several values (no constraint)",
+    "values now": 2,
+    "names": [
+     "Arabic",
+     "Standard Algerian Berber"
+    ],
+    "built": "several",
+    "single best read as single": "several"
+   },
+   {
+    "item": "Q664",
+    "label": "New Zealand",
+    "store": "several values (no constraint)",
+    "values now": 3,
+    "names": [
+     "Māori",
+     "New Zealand Sign Language",
+     "English"
+    ],
+    "built": "several",
+    "single best read as single": "several"
+   },
+   {
+    "item": "Q668",
+    "label": "India",
+    "store": "several values (no constraint)",
+    "values now": 2,
+    "names": [
+     "Hindi",
+     "English"
+    ],
+    "built": "several",
+    "single best read as single": "several"
+   },
+   {
+    "item": "Q672",
+    "label": "Tuvalu",
+    "store": "several values (no constraint)",
+    "values now": 2,
+    "names": [
+     "Tuvaluan",
+     "English"
+    ],
+    "built": "several",
+    "single best read as single": "several"
+   },
+   {
+    "item": "Q695",
+    "label": "Palau",
+    "store": "several values (no constraint)",
+    "values now": 3,
+    "names": [
+     "English",
+     "Palauan",
+     "Japanese"
+    ],
+    "built": "several",
+    "single best read as single": "several"
+   },
+   {
+    "item": "Q710",
+    "label": "Kiribati",
+    "store": "several values (no constraint)",
+    "values now": 2,
+    "names": [
+     "English",
+     "Gilbertese"
+    ],
+    "built": "several",
+    "single best read as single": "several"
+   },
+   {
+    "item": "Q717",
+    "label": "Venezuela",
+    "store": "several values (no constraint)",
+    "values now": 2,
+    "names": [
+     "Spanish",
+     "Venezuelan Sign Language"
+    ],
+    "built": "several",
+    "single best read as single": "several"
+   },
+   {
+    "item": "Q929",
+    "label": "Central African Republic",
+    "store": "several values (no constraint)",
+    "values now": 2,
+    "names": [
+     "French",
+     "Sango"
+    ],
+    "built": "several",
+    "single best read as single": "several"
+   },
+   {
+    "item": "Q1006",
+    "label": "Guinea",
+    "store": "several values (no constraint)",
+    "values now": 2,
+    "names": [
+     "French",
+     "languages of Guinea"
+    ],
+    "built": "several",
+    "single best read as single": "several"
+   },
+   {
+    "item": "Q1027",
+    "label": "Mauritius",
+    "store": "several values (no constraint)",
+    "values now": 3,
+    "names": [
+     null,
+     "English",
+     "French"
+    ],
+    "built": "several",
+    "single best read as single": "several"
+   },
+   {
+    "item": "Q1036",
+    "label": "Uganda",
+    "store": "several values (no constraint)",
+    "values now": 2,
+    "names": [
+     "English",
+     "Swahili"
+    ],
+    "built": "several",
+    "single best read as single": "several"
+   },
+   {
+    "item": "Q27",
+    "label": "Ireland",
+    "store": "several values (no constraint)",
+    "values now": 2,
+    "names": [
+     "Irish",
+     "English"
+    ],
+    "built": "several",
+    "single best read as single": "several"
+   },
+   {
+    "item": "Q145",
+    "label": "United Kingdom",
+    "store": "several values (no constraint)",
+    "values now": 1,
+    "names": [
+     "English"
+    ],
+    "built": "one value after the rank",
+    "single best read as single": "one value after the rank"
+   },
+   {
+    "item": "Q221",
+    "label": "North Macedonia",
+    "store": "several values (no constraint)",
+    "values now": 2,
+    "names": [
+     "Macedonian",
+     "Albanian"
+    ],
+    "built": "several",
+    "single best read as single": "several"
+   },
+   {
+    "item": "Q229",
+    "label": "Cyprus",
+    "store": "several values (no constraint)",
+    "values now": 2,
+    "names": [
+     "Modern Greek",
+     "Turkish"
+    ],
+    "built": "several",
+    "single best read as single": "several"
+   },
+   {
+    "item": "Q574",
+    "label": "Timor-Leste",
+    "store": "several values (no constraint)",
+    "values now": 2,
+    "names": [
+     "Portuguese",
+     "Tetum"
+    ],
+    "built": "several",
+    "single best read as single": "several"
+   },
+   {
+    "item": "Q691",
+    "label": "Papua New Guinea",
+    "store": "several values (no constraint)",
+    "values now": 4,
+    "names": [
+     "English",
+     "Tok Pisin",
+     "Hiri Motu",
+     "Papua New Guinean Sign Language"
+    ],
+    "built": "several",
+    "single best read as single": "several"
+   },
+   {
+    "item": "Q697",
+    "label": "Nauru",
+    "store": "several values (no constraint)",
+    "values now": 2,
+    "names": [
+     "Nauruan",
+     "English"
+    ],
+    "built": "several",
+    "single best read as single": "several"
+   },
+   {
+    "item": "Q712",
+    "label": "Fiji",
+    "store": "several values (no constraint)",
+    "values now": 3,
+    "names": [
+     "English",
+     "Fijian",
+     "Fiji Hindi"
+    ],
+    "built": "several",
+    "single best read as single": "several"
+   },
+   {
+    "item": "Q736",
+    "label": "Ecuador",
+    "store": "several values (no constraint)",
+    "values now": 3,
+    "names": [
+     "Spanish",
+     "Northern Quichua",
+     "Shuar"
+    ],
+    "built": "several",
+    "single best read as single": "several"
+   },
+   {
+    "item": "Q750",
+    "label": "Bolivia",
+    "store": "several values (no constraint)",
+    "values now": 4,
+    "names": [
+     "Spanish",
+     "Aymara",
+     "Quechua",
+     "Guarani"
+    ],
+    "built": "several",
+    "single best read as single": "several"
+   },
+   {
+    "item": "Q843",
+    "label": "Pakistan",
+    "store": "several values (no constraint)",
+    "values now": 2,
+    "names": [
+     "English",
+     "Urdu"
+    ],
+    "built": "several",
+    "single best read as single": "several"
+   },
+   {
+    "item": "Q889",
+    "label": "Afghanistan",
+    "store": "several values (no constraint)",
+    "values now": 9,
+    "names": [
+     "Pashto",
+     "Dari",
+     "Balochi",
+     "Nuristani",
+     "Pamir",
+     "Pashayi",
+     "Uzbek",
+     "Arabic",
+     "Turkmen"
+    ],
+    "built": "several",
+    "single best read as single": "several"
+   },
+   {
+    "item": "Q928",
+    "label": "Philippines",
+    "store": "several values (no constraint)",
+    "values now": 3,
+    "names": [
+     "Filipino",
+     "English",
+     "Taglish"
+    ],
+    "built": "several",
+    "single best read as single": "several"
+   },
+   {
+    "item": "Q1037",
+    "label": "Rwanda",
+    "store": "several values (no constraint)",
+    "values now": 4,
+    "names": [
+     "Kinyarwanda",
+     "English",
+     "French",
+     "Swahili"
+    ],
+    "built": "several",
+    "single best read as single": "several"
+   },
+   {
+    "item": "Q114",
+    "label": "Kenya",
+    "store": "several values (no constraint)",
+    "values now": 2,
+    "names": [
+     "Swahili",
+     "English"
+    ],
+    "built": "several",
+    "single best read as single": "several"
+   },
+   {
+    "item": "Q159",
+    "label": "Russia",
+    "store": "several values (no constraint)",
+    "values now": 1,
+    "names": [
+     "Russian"
+    ],
+    "built": "one value after the rank",
+    "single best read as single": "one value after the rank"
+   },
+   {
+    "item": "Q236",
+    "label": "Montenegro",
+    "store": "several values (no constraint)",
+    "values now": 1,
+    "names": [
+     "Montenegrin"
+    ],
+    "built": "one value after the rank",
+    "single best read as single": "one value after the rank"
+   },
+   {
+    "item": "Q334",
+    "label": "Singapore",
+    "store": "several values (no constraint)",
+    "values now": 4,
+    "names": [
+     "English",
+     "Malay",
+     "Standard Chinese",
+     "Tamil"
+    ],
+    "built": "several",
+    "single best read as single": "several"
+   },
+   {
+    "item": "Q408",
+    "label": "Australia",
+    "store": "several values (no constraint)",
+    "values now": 1,
+    "names": [
+     "English"
+    ],
+    "built": "one value after the rank",
+    "single best read as single": "one value after the rank"
+   },
+   {
+    "item": "Q769",
+    "label": "Grenada",
+    "store": "several values (no constraint)",
+    "values now": 2,
+    "names": [
+     "English",
+     "Grenadian Creole English"
+    ],
+    "built": "several",
+    "single best read as single": "several"
+   },
+   {
+    "item": "Q796",
+    "label": "Iraq",
+    "store": "several values (no constraint)",
+    "values now": 2,
+    "names": [
+     "Arabic",
+     "Kurdish"
+    ],
+    "built": "several",
+    "single best read as single": "several"
+   },
+   {
+    "item": "Q813",
+    "label": "Kyrgyzstan",
+    "store": "several values (no constraint)",
+    "values now": 1,
+    "names": [
+     "Kyrgyz"
+    ],
+    "built": "one value after the rank",
+    "single best read as single": "one value after the rank"
+   },
+   {
+    "item": "Q854",
+    "label": "Sri Lanka",
+    "store": "several values (no constraint)",
+    "values now": 2,
+    "names": [
+     "Sinhala",
+     "Tamil"
+    ],
+    "built": "several",
+    "single best read as single": "several"
+   },
+   {
+    "item": "Q921",
+    "label": "Brunei",
+    "store": "several values (no constraint)",
+    "values now": 2,
+    "names": [
+     "Malay",
+     "British English"
+    ],
+    "built": "several",
+    "single best read as single": "several"
+   },
+   {
+    "item": "Q1011",
+    "label": "Cape Verde",
+    "store": "several values (no constraint)",
+    "values now": 2,
+    "names": [
+     "Portuguese",
+     "Cape Verdean Creole"
+    ],
+    "built": "several",
+    "single best read as single": "several"
+   },
+   {
+    "item": "Q1041",
+    "label": "Senegal",
+    "store": "several values (no constraint)",
+    "values now": 4,
+    "names": [
+     "French",
+     "Wolof",
+     "Badyara",
+     "Balanta"
+    ],
+    "built": "several",
+    "single best read as single": "several"
+   },
+   {
+    "item": "Q756617",
+    "label": "Kingdom of Denmark",
+    "store": "several values (no constraint)",
+    "values now": 3,
+    "names": [
+     "Danish",
+     "Faroese",
+     "Greenlandic"
+    ],
+    "built": "several",
+    "single best read as single": "several"
+   },
+   {
+    "item": "Q33",
+    "label": "Finland",
+    "store": "several values (no constraint)",
+    "values now": 2,
+    "names": [
+     "Finnish",
+     "Swedish"
+    ],
+    "built": "several",
+    "single best read as single": "several"
+   },
+   {
+    "item": "Q244",
+    "label": "Barbados",
+    "store": "several values (no constraint)",
+    "values now": 2,
+    "names": [
+     "English",
+     "Bajan Creole"
+    ],
+    "built": "several",
+    "single best read as single": "several"
+   },
+   {
+    "item": "Q419",
+    "label": "Peru",
+    "store": "several values (no constraint)",
+    "values now": 3,
+    "names": [
+     "Spanish",
+     "Aymara",
+     "Quechua"
+    ],
+    "built": "several",
+    "single best read as single": "several"
+   },
+   {
+    "item": "Q683",
+    "label": "Samoa",
+    "store": "several values (no constraint)",
+    "values now": 2,
+    "names": [
+     "English",
+     "Samoan"
+    ],
+    "built": "several",
+    "single best read as single": "several"
+   },
+   {
+    "item": "Q977",
+    "label": "Djibouti",
+    "store": "several values (no constraint)",
+    "values now": 2,
+    "names": [
+     "French",
+     "Arabic"
+    ],
+    "built": "several",
+    "single best read as single": "several"
+   },
+   {
+    "item": "Q1009",
+    "label": "Cameroon",
+    "store": "several values (no constraint)",
+    "values now": 2,
+    "names": [
+     "French",
+     "English"
+    ],
+    "built": "several",
+    "single best read as single": "several"
+   },
+   {
+    "item": "Q1045",
+    "label": "Somalia",
+    "store": "several values (no constraint)",
+    "values now": 2,
+    "names": [
+     "Somali",
+     "Arabic"
+    ],
+    "built": "several",
+    "single best read as single": "several"
+   },
+   {
+    "item": "Q20",
+    "label": "Norway",
+    "store": "several values (no constraint)",
+    "values now": 4,
+    "names": [
+     "Bokmål",
+     "Sámi",
+     "Nynorsk",
+     "Norwegian"
+    ],
+    "built": "several",
+    "single best read as single": "several"
+   },
+   {
+    "item": "Q34",
+    "label": "Sweden",
+    "store": "several values (no constraint)",
+    "values now": 1,
+    "names": [
+     "Swedish"
+    ],
+    "built": "one value after the rank",
+    "single best read as single": "one value after the rank"
+   },
+   {
+    "item": "Q41",
+    "label": "Greece",
+    "store": "several values (no constraint)",
+    "values now": 1,
+    "names": [
+     "Greek"
+    ],
+    "built": "one value after the rank",
+    "single best read as single": "one value after the rank"
+   },
+   {
+    "item": "Q215",
+    "label": "Slovenia",
+    "store": "several values (no constraint)",
+    "values now": 1,
+    "names": [
+     "Slovene"
+    ],
+    "built": "one value after the rank",
+    "single best read as single": "one value after the rank"
+   },
+   {
+    "item": "Q237",
+    "label": "Vatican City",
+    "store": "several values (no constraint)",
+    "values now": 2,
+    "names": [
+     "Italian",
+     "Latin"
+    ],
+    "built": "several",
+    "single best read as single": "several"
+   },
+   {
+    "item": "Q678",
+    "label": "Tonga",
+    "store": "several values (no constraint)",
+    "values now": 2,
+    "names": [
+     "Tongan",
+     "English"
+    ],
+    "built": "several",
+    "single best read as single": "several"
+   },
+   {
+    "item": "Q924",
+    "label": "Tanzania",
+    "store": "several values (no constraint)",
+    "values now": 2,
+    "names": [
+     "Swahili",
+     "English"
+    ],
+    "built": "several",
+    "single best read as single": "several"
+   },
+   {
+    "item": "Q954",
+    "label": "Zimbabwe",
+    "store": "several values (no constraint)",
+    "values now": 16,
+    "names": [
+     "English",
+     "Shona",
+     "Northern Ndebele",
+     "Chewa",
+     "Barwe",
+     "Kalanga",
+     "Khoisan",
+     "Ndau",
+     "Tsonga",
+     "Zimbabwe Sign Language",
+     "Sesotho",
+     "Tonga",
+     "Tswana",
+     "Venda",
+     "Xhosa",
+     "Nambya"
+    ],
+    "built": "several",
+    "single best read as single": "several"
+   },
+   {
+    "item": "Q967",
+    "label": "Burundi",
+    "store": "several values (no constraint)",
+    "values now": 3,
+    "names": [
+     "Kirundi",
+     "French",
+     "English"
+    ],
+    "built": "several",
+    "single best read as single": "several"
+   },
+   {
+    "item": "Q970",
+    "label": "Comoros",
+    "store": "several values (no constraint)",
+    "values now": 3,
+    "names": [
+     "Comorian",
+     "Arabic",
+     "French"
+    ],
+    "built": "several",
+    "single best read as single": "several"
+   },
+   {
+    "item": "Q983",
+    "label": "Equatorial Guinea",
+    "store": "several values (no constraint)",
+    "values now": 3,
+    "names": [
+     "Spanish",
+     "French",
+     "Portuguese"
+    ],
+    "built": "several",
+    "single best read as single": "several"
+   },
+   {
+    "item": "Q1013",
+    "label": "Lesotho",
+    "store": "several values (no constraint)",
+    "values now": 2,
+    "names": [
+     "English",
+     "Sesotho"
+    ],
+    "built": "several",
+    "single best read as single": "several"
+   },
+   {
+    "item": "Q1016",
+    "label": "Libya",
+    "store": "several values (no constraint)",
+    "values now": 1,
+    "names": [
+     "Arabic"
+    ],
+    "built": "one value after the rank",
+    "single best read as single": "one value after the rank"
+   },
+   {
+    "item": "Q16",
+    "label": "Canada",
+    "store": "several values (no constraint)",
+    "values now": 2,
+    "names": [
+     "English",
+     "French"
+    ],
+    "built": "several",
+    "single best read as single": "several"
+   },
+   {
+    "item": "Q29",
+    "label": "Spain",
+    "store": "several values (no constraint)",
+    "values now": 1,
+    "names": [
+     "Spanish"
+    ],
+    "built": "one value after the rank",
+    "single best read as single": "one value after the rank"
+   },
+   {
+    "item": "Q36",
+    "label": "Poland",
+    "store": "several values (no constraint)",
+    "values now": 1,
+    "names": [
+     "Polish"
+    ],
+    "built": "one value after the rank",
+    "single best read as single": "one value after the rank"
+   },
+   {
+    "item": "Q39",
+    "label": "Switzerland",
+    "store": "several values (no constraint)",
+    "values now": 4,
+    "names": [
+     "German",
+     "Italian",
+     "French",
+     "Romansh"
+    ],
+    "built": "several",
+    "single best read as single": "several"
+   },
+   {
+    "item": "Q96",
+    "label": "Mexico",
+    "store": "several values (no constraint)",
+    "values now": 3,
+    "names": [
+     "Spanish",
+     "Nahuatl",
+     "Yucatec Maya"
+    ],
+    "built": "several",
+    "single best read as single": "several"
+   },
+   {
+    "item": "Q184",
+    "label": "Belarus",
+    "store": "several values (no constraint)",
+    "values now": 2,
+    "names": [
+     "Belarusian",
+     "Russian"
+    ],
+    "built": "several",
+    "single best read as single": "several"
+   },
+   {
+    "item": "Q225",
+    "label": "Bosnia and Herzegovina",
+    "store": "several values (no constraint)",
+    "values now": 3,
+    "names": [
+     "Bosnian",
+     "Croatian",
+     "Serbian"
+    ],
+    "built": "several",
+    "single best read as single": "several"
+   },
+   {
+    "item": "Q227",
+    "label": "Azerbaijan",
+    "store": "several values (no constraint)",
+    "live": "not cached"
+   },
+   {
+    "item": "Q232",
+    "label": "Kazakhstan",
+    "store": "several values (no constraint)",
+    "values now": 2,
+    "names": [
+     "Kazakh",
+     "Russian"
+    ],
+    "built": "several",
+    "single best read as single": "several"
+   },
+   {
+    "item": "Q657",
+    "label": "Chad",
+    "store": "several values (no constraint)",
+    "live": "not cached"
+   },
+   {
+    "item": "Q709",
+    "label": "Marshall Islands",
+    "store": "several values (no constraint)",
+    "values now": 2,
+    "names": [
+     "English",
+     "Marshallese"
+    ],
+    "built": "several",
+    "single best read as single": "several"
+   },
+   {
+    "item": "Q766",
+    "label": "Jamaica",
+    "store": "several values (no constraint)",
+    "values now": 2,
+    "names": [
+     "English",
+     "Jamaican Patois"
+    ],
+    "built": "several",
+    "single best read as single": "several"
+   },
+   {
+    "item": "Q865",
+    "label": "Taiwan",
+    "store": "several values (no constraint)",
+    "values now": 22,
+    "names": [
+     "Standard Taiwanese Mandarin",
+     "Taiwanese Hakka",
+     "Taiwanese Hokkien",
+     "Amis",
+     "Paiwan",
+     "Kinmen dialect",
+     "Wuqiu dialect",
+     "Matsu dialect",
+     "Taiwanese Sign Language",
+     "Saisiyat",
+     "Puyuma",
+     "Atayal",
+     "Tsou",
+     "Bunun",
+     "Rukai",
+     "Truku",
+     "Seediq",
+     "Sakizaya",
+     "Yami",
+     "Kavalan",
+     "Kanakanavu",
+     "Saaroa"
+    ],
+    "built": "several",
+    "single best read as single": "several"
+   },
+   {
+    "item": "Q1020",
+    "label": "Malawi",
+    "store": "several values (no constraint)",
+    "values now": 3,
+    "names": [
+     "English",
+     "Chewa",
+     "Tumbuka"
+    ],
+    "built": "several",
+    "single best read as single": "several"
+   },
+   {
+    "item": "Q1042",
+    "label": "Seychelles",
+    "store": "several values (no constraint)",
+    "values now": 3,
+    "names": [
+     "French",
+     "English",
+     "Seychellois Creole"
+    ],
+    "built": "several",
+    "single best read as single": "several"
+   }
+  ]
+ },
+ "tally": {
+  "capital": {
+   "built one; read as single several": 5,
+   "built one value after the rank; read as single one value after the rank": 4,
+   "built not cached; read as single -": 1
+  },
+  "currency": {
+   "built one value after the rank; read as single one value after the rank": 6,
+   "built several; read as single several": 11
+  },
+  "official language": {
+   "built several; read as single several": 68,
+   "built one value after the rank; read as single one value after the rank": 15,
+   "built not cached; read as single -": 2
+  }
+ }
+}

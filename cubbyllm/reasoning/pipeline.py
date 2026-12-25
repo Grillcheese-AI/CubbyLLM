@@ -10,7 +10,7 @@ from __future__ import annotations
 from dataclasses import dataclass, field, replace
 
 from ..core.protocols import Wiring
-from . import cover_names, simlog, statement_time
+from . import cover_names, several_values, simlog, statement_time
 from .answer_values import narrow as _narrow, said as _said, several as _several, wanted as _wanted
 from .plan_verify import answer_type_mismatch, verify_plan
 from .planner import (QuestionPlan, Triple, accepts, normalize, parse_fact,
@@ -89,11 +89,11 @@ def _exact_tail(plan: QuestionPlan, t: Triple) -> bool:
 
 class _Ambiguous(Exception):
     """The walk found several facts with different objects for one hop (see `_walk`)."""
-    def __init__(self, hop: int, objects: list[str], facts: list[str], cands=None, narrowed: bool = False) -> None:
+    def __init__(self, hop: int, objects: list[str], facts: list[str], cands=None, narrowed: bool | str = False) -> None:
         super().__init__(f"hop {hop}: {len(objects)} candidate objects")
         self.hop, self.objects, self.facts = hop, objects, facts
         self.cands = list(cands or [])             # [(fact, triple)], for the branches
-        self.narrowed = narrowed                   # narrowed to the class the question names (answer_values)
+        self.narrowed = narrowed                   # the class the question names (answer_values); "several": 0155 2d
 
 
 _AS_OF = __import__("re").compile(r"\b(?:in|as of|during|by|back in)\s+(1[0-9]{3}|2[0-9]{3})\b", __import__("re").I)
@@ -236,6 +236,9 @@ def _walk(plan: QuestionPlan, retrieve, tau_ret: float, top_k: int,
                     picked = statement_time.pick(cands, times)
                 if picked is None:
                     picked = _latest_dated(cands, times)
+                if picked is None and hop == plan.n_hop - 1 and (kept := several_values.kept(cands, times)):
+                    raise _Ambiguous(hop, sorted({normalize(t.obj) for _f, t in kept}), [f for f, _t in kept],
+                                     kept, narrowed="several")    # 0155 2d: the property holds several values
                 if picked is None and want and hop == plan.n_hop - 1:
                     # where the walk would refuse: the class the question names for its answer
                     # (answer_values, CB_ANSWER_CLASS=1) keeps that class's values; on, it never
@@ -526,7 +529,8 @@ def answer(question: str, retrieve, run_fn, tau_vm: float, tau_ret: float,
                                               as_of, choose, chunk, branch, want=want)
                 branches = _public(explored)
                 live = _converged(explored, overflow, closed_world)
-                every = _several(explored, overflow) if live is None and amb.narrowed else None
+                every = (several_values.say(explored, overflow) if amb.narrowed == "several" else
+                         _several(explored, overflow)) if live is None and amb.narrowed else None
                 if every:                                # each value of the class asked, certified: said together
                     for b in every:
                         assert all(h.similarity is not None and h.similarity >= tau_vm for h in b["_trace"])
