@@ -1,11 +1,13 @@
 """Order 0160: the fresh set (Cowork's ruling 7, 2026-12-25), from the store only, built once after the freeze with
-Cowork's salt and the 8 unseen wordings Cowork writes then. 369 questions.
+Cowork's salt and the 8 unseen wordings Cowork writes then. 375 questions (ruling 7's 369, and ruling 11's two
+kill wordings, 2026-12-25 13:21).
 
 - **People under the one-item rule**, as 0159's (`fr_birth_set_0159.draw`): humans with a sitelink whose label names
   one item, the asked relation's one best value; a person is asked once; "né" or "née" by the store's one sex.
 - **Every spent pair is left out** (`--spent`): the eight sets, 0159's look, its 320, its dev rows and its probe.
-- **The kill class** (`kill_*`, the event's own verb in the present or the future, 3 rows a form): people whose place
-  and date of the event the store both holds (`KILL_BOTH`), so a refusal there is the tense's and not a missing fact's.
+- **The kill class** (`kill_*`, the event's own verb in the present or the future, 3 rows a form: the 8 verb forms,
+  and ruling 11's "Where's X born?" and "X's born where?"): people whose place and date of the event the store both
+  holds (`KILL_BOTH`), so a refusal there is the tense's and not a missing fact's.
 - **The classes, in the salted order:**
 
   | class | wording | rows | relation |
@@ -16,7 +18,7 @@ Cowork's salt and the 8 unseen wordings Cowork writes then. 369 questions.
   | f_ville, f_ou_fin, f_estceque, f_natale | the four P19 forms of ruling 5 | 15 each | P19 |
   | f_annee | "En quelle année est né(e) X ?" | 15 | P569 |
   | f_decede, f_pass | "Où est décédé(e) X ?", "Where did X pass away?" | 15 each | P20 |
-  | kill_* | the 8 verb forms | 3 each | P19, P569, P20, P570 |
+  | kill_* | the 8 verb forms; "Where's X born?", "X's born where?" | 3 each | P19, P569, P20, P570 |
   | ctl_en, ctl_fr | "Where was X born?", "Où est né(e) X ?" | 20 each | P19 |
   | unseen | Cowork's wordings (`--unseen`, `fr_birth_set_0159.read_unseen`) | 10 each | its relation |
 
@@ -67,6 +69,8 @@ CLASSES = {   # class -> (rows, pid, language, {form: template})
     "kill_where_will_born": (3, 19, "en", A("Where will {S} be born?")),
     "kill_when_will_die": (3, 570, "en", A("When will {S} die?")),
     "kill_where_will_die": (3, 20, "en", A("Where will {S} die?")),
+    "kill_where_s_born": (3, 19, "en", A("Where's {S} born?")),         # ruling 11 (Cowork, 2026-12-25 13:21)
+    "kill_s_born_where": (3, 19, "en", A("{S}'s born where?")),
     "ctl_en": (20, 19, "en", A("Where was {S} born?")),
     "ctl_fr": (20, 19, "fr", G("Où est né {S} ?", "Où est née {S} ?")),
 }

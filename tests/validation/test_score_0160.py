@@ -48,6 +48,13 @@ def test_the_kill_class_answered_at_all_is_a_kill_refused_is_not():
         "answered": 1, "floor": 0, "held": False}
 
 
+def test_ruling_11s_two_kill_wordings():
+    out = run([q("a", "kill_where_s_born", PLACE), q("b", "kill_s_born_where", PLACE), q("c", "kill_s_born_where", PLACE)],
+              {"a": rec("Besançon", verified=False), "b": rec("Besançon"), "c": rec(reason="time_mismatch")})
+    assert [k["id"] for k in out["kills"]] == ["a", "b"]            # answered at all, verified or not, is the kill
+    assert out["lines"]["kill class answered"]["answered"] == 2
+
+
 def test_the_floors_by_arm():
     qs = [q(f"r{i}", "birthplace_of", PLACE) for i in range(20)]
     rows = {f"r{i}": rec("Besançon" if i < 14 else None, reason=None if i < 14 else "no_plan") for i in range(20)}

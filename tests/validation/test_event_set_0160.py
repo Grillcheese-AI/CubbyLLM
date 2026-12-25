@@ -1,5 +1,5 @@
 """Order 0160's fresh set: ruling 7's classes and rows, each form class asking the form as built, the kill class the
-8 verb forms, and the bench's two arms."""
+8 verb forms and ruling 11's two, and the bench's two arms."""
 import os
 import sys
 
@@ -14,8 +14,8 @@ from cubbyllm.reasoning.question_forms import FORMS  # noqa: E402
 
 def test_ruling_7s_rows():
     n = {c: v[0] for c, v in E.CLASSES.items()}
-    assert sum(n.values()) + 8 * 10 == 369
-    assert sum(v for c, v in n.items() if c.startswith("kill_")) == 24 and sum(v for c, v in n.items() if c.startswith("f_")) == 105
+    assert sum(n.values()) + 8 * 10 == 375
+    assert sum(v for c, v in n.items() if c.startswith("kill_")) == 30 and sum(v for c, v in n.items() if c.startswith("f_")) == 105
 
 
 def test_each_form_class_asks_a_built_form_and_the_kill_class_the_verb_forms():
@@ -24,7 +24,8 @@ def test_each_form_class_asks_a_built_form_and_the_kill_class_the_verb_forms():
     assert asked == built
     verbs = {f for rel in ("place of birth", "date of birth", "place of death", "date of death")
              for t in ("present", "future") for f in FORMS[rel][1].get(t, [])}
-    assert {t for c, (_n, _p, _l, a) in E.CLASSES.items() if c.startswith("kill_") for t in a.values()} == verbs
+    kill = {t for c, (_n, _p, _l, a) in E.CLASSES.items() if c.startswith("kill_") for t in a.values()}
+    assert kill == verbs | {"Where's {S} born?", "{S}'s born where?"}
     assert set(E.KILL_BOTH) == {19, 569, 20, 570}
 
 
