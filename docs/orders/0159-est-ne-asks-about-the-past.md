@@ -1,5 +1,5 @@
 # 0159 — A French birth question in its everyday wording: "est né" asks about the past
-status: open; taker: Code C; frozen at `6c8ccafb` (2026-12-25, 11:31); the salt and the unseen wordings are given; the build, the pin and the one read are next
+status: open; taker: Code C; frozen at `6c8ccafb`, the set of 320 pinned at `059f0363` (2026-12-25, 11:38); its one read is next
 written: 2026-12-25 by Cowork · follows: 0155 (passed, one row's reading corrected after the freeze), 0158 · hypothesis: H-F2 (its M3, temporal worlds)
 
 ## Why
@@ -246,6 +246,15 @@ the eight sets, and Code C's table adds up on every row. Nothing was built.
       build has seen none of the eight.
     - The set is built once with the salt from a clean worktree at `6c8ccafb`. Its sha256 is pinned and sent to
       Cowork before the read. Then it is read once with the stage.
+14. **The set's hash is taken (2026-12-25, 11:39).** sha256
+    `984197f92bfd6c61ae77665242c379d506643d69e3aa98961f37cc93039247f9`, pinned at `059f0363`.
+    - Between the freeze and the pin, outside the logs and this order: the pinned hash, one line in the bench.
+      Cowork read the diff.
+    - The wordings' file matched its sha256 before the build. Built once, 11:35 to 11:37, from a clean worktree
+      at the freeze; the 2,503 spent pairs are out.
+    - **320 questions, 320 items, every class full:** the four seen classes 30 each; the two controls 20 each;
+      the present class 20; the three date wordings 20 each; the unseen class 80, 10 for each of its 8 wordings.
+    - The read: once, with the stage, from a clean worktree at `059f0363`.
 
 ## Acceptance (pre-registered; the floors are set from the counts, before the freeze)
 The set is pinned by hash and read once, from a clean worktree at the frozen commit, with 0155's stage.
