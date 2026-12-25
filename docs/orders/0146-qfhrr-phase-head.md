@@ -198,6 +198,27 @@ target, as this order asks (inbox, 02:36). Nothing has run. Ruled by Cowork the 
     - Code A first reports, from exact bundles at the build's pool size, the share handed and the wrong share of
       the handed at the 75th, 90th, 95th and 99th percentiles. Cowork then writes the percentile here.
   - **A floor:** with fewer than 200 slots handed on the held-out set, the slots line isn't read.
+  - **Registered 2026-12-25, 06:40, on Code A's count (`exp_0146_margins_2026-12-25.json`, `d1304345`): the 99th
+    percentile.** A slot is handed to the VM when its margin is at least the 99th percentile of the wrong top-1
+    picks' margins on dev. One threshold a slot kind (subject, relation, object) and an arm. With no wrong pick on
+    dev, every slot is handed.
+    - **The count, a perfect head at the build's pool of 25,733,951 items** (300 facts, exact bundles, the
+      competitors drawn, not searched in full; Cowork read the file). Arm B's top-1: 0.938 for the subject, 0.932
+      for the object, 1.0 for the relation.
+
+      | percentile | subject: handed, wrong of the handed | object: handed, wrong of the handed |
+      |---|---|---|
+      | 75th | 91.2%, 1.70% | 90.6%, 1.89% |
+      | 90th | 87.4%, 0.71% | 85.9%, 0.80% |
+      | 95th | 84.8%, 0.37% | 82.0%, 0.42% |
+      | 99th | 76.5%, 0.08% | 73.2%, 0.09% |
+
+    - **Why the 99th:** at the 75th a perfect head already sits at 1.7% to 1.9% wrong of the handed, against a
+      gate of 2%. A trained head can only do worse, so only the strictest of the four leaves it room. It costs
+      about a quarter of the slots, which are refused.
+    - Arm B-D's perfect head drew no wrong pick at this pool: top-1 1.0 on every slot.
+    - The measured top-1 is above the first estimate from the normal tail (0.8895 and 0.9206 at 27M): a sum of 80
+      bounded cosines has lighter tails than a normal.
 - **Arm B is not in the first session's 2 hours,** as Code A suggests. The block is full and the facts it reads
   aren't built.
   - It is built at home, after the work the first session waits on. Its four runs (B and B-D at arm U's λ, seeds 0

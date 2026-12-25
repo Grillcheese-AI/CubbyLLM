@@ -247,6 +247,15 @@ The counts (`counts_0155g`, `counts_0155h`) are taken as Code C's note of 05:10 
    - **Siam and Gambie are still said in the present.** They are shared names, and no line of the fresh set can
      read them.
    - These are development reads on spent sets. They decide nothing; the fresh set does.
+10. **The freeze, and when the salt is given (06:40, on Code C's note of 06:32).** Frozen at `4659a81b`
+    (agent-c), after merging master. Taken once the full suite's count at that commit is in.
+    - The suite before the freeze: 3,871 passed, 92 skipped, 1 failed. The failure was order 0045's pod runner
+      test, a Windows race on a state file; fixed in the test (`00b78b8f`).
+    - **The salt comes after the regression reads, and only if they hold.** The current line class is every pair
+      the one-item rule gives: 46, the same rows whatever the salt. Once read they are spent, and no later order
+      can draw a fresh current class under this rule. A freeze can be lifted before the salt and not after.
+    - The frozen tree holds the builder (`tier_set_0155.py`) and the scorer (`tier_0155_score.py`) with 2d's
+      rule, the changed fact, the birth class under the kill and the shared-name class reported.
 
 ## Acceptance (pre-registered; 0152's lines, unchanged, read on the line classes)
 The set is pinned by hash and read once, from a clean worktree at the frozen commit.
