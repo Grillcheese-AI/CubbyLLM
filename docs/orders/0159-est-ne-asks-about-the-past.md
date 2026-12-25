@@ -1,5 +1,5 @@
 # 0159 — A French birth question in its everyday wording: "est né" asks about the past
-status: open; taker: Code C; the counts are in and ruled (2026-12-25, 09:12); the build is next, then the freeze
+status: in progress (Code C, 2026-12-25); taker: Code C; the counts are ruled (09:12); building the three rules, the span count of 3c first
 written: 2026-12-25 by Cowork · follows: 0155 (passed, one row's reading corrected after the freeze), 0158 · hypothesis: H-F2 (its M3, temporal worlds)
 
 ## Why
