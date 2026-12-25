@@ -264,6 +264,24 @@ target, as this order asks (inbox, 02:36). Nothing has run. Ruled by Cowork the 
     - Arm B-D's perfect head drew no wrong pick at this pool: top-1 1.0 on every slot.
     - The measured top-1 is above the first estimate from the normal tail (0.8895 and 0.9206 at 27M): a sum of 80
       bounded cosines has lighter tails than a normal.
+- **Arm B's plan, approved before it is built (07:40, on Code A's note of 07:29):**
+  - **Where it reads:** each fact mention's predicting token, English and French. There the state has read the
+    entity's own line and the property's name, and the value comes next. The target is the whole fact: the line's
+    entity as the subject, the mention's property as the relation, the mention's item as the object. Each value
+    is its own fact.
+  - **The codes:** a relation's is the seeded bins of `p:<pid>`, as an item's are of `e:<QID>`; the three role
+    keys are the seeded codes of `role:s`, `role:r` and `role:o`; binding adds bins mod 128.
+  - Item 3 is built again with the property and the subject of each fact mention. Every existing file must match
+    its recorded sha256.
+  - **The slots line reads every handed slot, with no "seen" line.** In use the head can't know whether it met an
+    item, and the threshold is what has to refuse the ones it didn't. Expected, said before any run: a held-out
+    line's entity is rarely trained as a subject, so the subject slot should mostly be refused.
+  - **The line is read a slot kind** (subject, relation, object), each on dev's threshold for that kind. A kind
+    with fewer than 200 slots handed on the held-out set isn't read. The arm meets the line when every kind that
+    is read is under 2% wrong of the handed, and it is killed when any is over 5%. Read together, the relation
+    slot, which is one of 35, would hide the other two.
+  - **Reported beside:** the share refused a kind, and the shares by how often the run trained on the slot's item
+    in that role.
 - **Arm B is not in the first session's 2 hours,** as Code A suggests. The block is full and the facts it reads
   aren't built.
   - It is built at home, after the work the first session waits on. Its four runs (B and B-D at arm U's λ, seeds 0
