@@ -229,6 +229,34 @@ The set is pinned by hash and read once, from a clean worktree at the frozen com
     alone), so only the items with two or more best-rank values were read. Former states: 2, 1 and 3. Other items
     (regions, cities, territories): 161, 43 and 3,199. Items of these kinds with one best-rank value and other
     standing ones are not found here.
+- **Item 2d's question, proposed and counted (Code C, 2026-12-25; offline, on the store, nothing built)**
+  ([`counts_0155e_2026-12-24.json`](../../validation/logs/counts_0155e_2026-12-24.json), `validation/counts_0155e.py`).
+  - **Proposed: the property's own constraint in the source**, not the tier's reach.
+    - A property with Wikidata's single-value constraint (Q19474404) or single-best-value constraint (Q52060874)
+      holds one value. Two standing values are then a conflict, unless:
+      - the item is one of the constraint's own exceptions (P2303);
+      - the statements carry one of its separators (P4155);
+      - for single-best-value, only one of them is at the best rank.
+    - A property with neither constraint holds several values together.
+    - It is read from the property's item, as the source states it: no list of ours.
+  - **The constraints, on the store:**
+    - capital (P36): single value, with 9 exceptions (France, South Africa, Switzerland, Greece, …) and 6
+      separators (applies to part, determination method, start and end time, point in time, together with);
+    - currency (P38) and official language (P37): neither constraint;
+    - place and date of birth and death (P19, P20, P569, P570): single best value.
+  - **Counted on the sovereign states with two or more standing values** (2d's count):
+
+    | | states | verdict |
+    |---|---|---|
+    | capital | 10 | 1 an exception (South Africa); 4 separated by the determination method (Bolivia, Yemen, Sri Lanka, Palestine); 5 left, of which the source's rank settles 3 (Benin: Porto-Novo preferred over Cotonou; Spain: Madrid; Azerbaijan: Baku); **2 conflicts** (Kiribati: South Tarawa and Tarawa; Montenegro: Podgorica and Cetinje, neither qualified) |
+    | currency | 17 | several values (no constraint): all said, as 2d rules (11 after the rank) |
+    | official language | 85 | several values (no constraint): all said (72 after the rank) |
+
+  - **So, with 2d's rank first:**
+    - several values are said on currency and language;
+    - on capital, the exception and the 4 separated states are said with their values;
+    - the 2 conflicts are refused, as today's `ambiguous_hop`.
+    - The tier's present reach wasn't counted: the constraint already sorts every row here.
 - **Commits:**
 - **Files:**
 - **Tests:**
