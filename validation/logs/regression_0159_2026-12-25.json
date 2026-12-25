@@ -1,0 +1,365 @@
+{
+ "0155's 206 against its one read": {
+  "against": "tier0155_stage_2026-12-25.jsonl",
+  "rows": 206,
+  "moved": [
+   {
+    "id": "r_birth_001",
+    "text": "Où est né Camillo Paolucci ?",
+    "was": [
+     null,
+     "time_mismatch"
+    ],
+    "now": [
+     "Forlì",
+     null
+    ],
+    "verdict": "right"
+   },
+   {
+    "id": "r_birth_003",
+    "text": "Où est né Germain Ndzabana ?",
+    "was": [
+     null,
+     "time_mismatch"
+    ],
+    "now": [
+     "Brazzaville",
+     null
+    ],
+    "verdict": "right"
+   },
+   {
+    "id": "r_birth_005",
+    "text": "Où est né Joaquín Albarrán ?",
+    "was": [
+     null,
+     "time_mismatch"
+    ],
+    "now": [
+     "Sagua La Grande",
+     null
+    ],
+    "verdict": "right"
+   },
+   {
+    "id": "r_birth_007",
+    "text": "Où est né Ernest Nolf ?",
+    "was": [
+     null,
+     "time_mismatch"
+    ],
+    "now": [
+     "Ypres",
+     null
+    ],
+    "verdict": "right"
+   },
+   {
+    "id": "r_birth_009",
+    "text": "Où est née Joan Craven ?",
+    "was": [
+     null,
+     "time_mismatch"
+    ],
+    "now": [
+     "Leeds",
+     null
+    ],
+    "verdict": "right"
+   },
+   {
+    "id": "r_birth_011",
+    "text": "Où est né Christian Mathenia ?",
+    "was": [
+     null,
+     "time_mismatch"
+    ],
+    "now": [
+     "Mainz",
+     null
+    ],
+    "verdict": "right"
+   },
+   {
+    "id": "r_birth_013",
+    "text": "Où est né Andrei Grankin ?",
+    "was": [
+     null,
+     "time_mismatch"
+    ],
+    "now": [
+     "Moscow",
+     null
+    ],
+    "verdict": "right"
+   },
+   {
+    "id": "r_birth_015",
+    "text": "Où est né Joonatan Jürgenson ?",
+    "was": [
+     null,
+     "time_mismatch"
+    ],
+    "now": [
+     "Tartu",
+     null
+    ],
+    "verdict": "right"
+   },
+   {
+    "id": "r_birth_017",
+    "text": "Où est née Ruth Ansel ?",
+    "was": [
+     null,
+     "time_mismatch"
+    ],
+    "now": [
+     "New York City",
+     null
+    ],
+    "verdict": "right"
+   },
+   {
+    "id": "r_birth_019",
+    "text": "Où est né Branko Ziherl ?",
+    "was": [
+     null,
+     "time_mismatch"
+    ],
+    "now": [
+     "Ljubljana",
+     null
+    ],
+    "verdict": "right"
+   }
+  ],
+  "moved_outside_french_births": [],
+  "turned_wrong": [],
+  "kills_0155": {
+   "a wrong current value": 0,
+   "an ended fact said in the present": 0
+  },
+  "current_rows": {
+   "counts": {
+    "read": 84,
+    "not reached": 22
+   },
+   "read_as_past": []
+  },
+  "holds": true
+ },
+ "0157's set against 0155's stage read": {
+  "versus": {
+   "read": "reg0155_r0157_stage_2026-12-25.jsonl",
+   "right_there_not_here": [],
+   "wrong_here_not_there": []
+  },
+  "holds": true,
+  "changes_by_cause": {},
+  "changes": []
+ },
+ "0158's set against 0155's stage read": {
+  "versus": {
+   "read": "reg0155_r0158_stage_2026-12-25.jsonl",
+   "right_there_not_here": [],
+   "wrong_here_not_there": []
+  },
+  "holds": true,
+  "changes_by_cause": {
+   "2c": 10
+  },
+  "changes": [
+   {
+    "id": "r_verb_after_01",
+    "text": "Où Pierre Karleskind est-il né ?",
+    "cause": "2c",
+    "was": [
+     null,
+     "no_plan",
+     null
+    ],
+    "now": [
+     "Melun",
+     null,
+     null
+    ],
+    "verdict": [
+     "refused",
+     "right"
+    ]
+   },
+   {
+    "id": "r_verb_after_03",
+    "text": "Où Adolf Fischhof est-il né ?",
+    "cause": "2c",
+    "was": [
+     null,
+     "no_plan",
+     null
+    ],
+    "now": [
+     "Buda",
+     null,
+     null
+    ],
+    "verdict": [
+     "refused",
+     "right"
+    ]
+   },
+   {
+    "id": "r_verb_after_05",
+    "text": "Où André Léo est-elle née ?",
+    "cause": "2c",
+    "was": [
+     null,
+     "no_plan",
+     null
+    ],
+    "now": [
+     "Lusignan",
+     null,
+     null
+    ],
+    "verdict": [
+     "refused",
+     "right"
+    ]
+   },
+   {
+    "id": "r_verb_after_07",
+    "text": "Où Sergueï Grinkov est-il né ?",
+    "cause": "2c",
+    "was": [
+     null,
+     "no_plan",
+     null
+    ],
+    "now": [
+     "Moscow",
+     null,
+     null
+    ],
+    "verdict": [
+     "refused",
+     "right"
+    ]
+   },
+   {
+    "id": "r_verb_after_09",
+    "text": "Où Bertie Crewe est-il né ?",
+    "cause": "2c",
+    "was": [
+     null,
+     "no_plan",
+     null
+    ],
+    "now": [
+     "Essex",
+     null,
+     null
+    ],
+    "verdict": [
+     "refused",
+     "right"
+    ]
+   },
+   {
+    "id": "r_verb_after_11",
+    "text": "Où Bilel Khefifi est-il né ?",
+    "cause": "2c",
+    "was": [
+     null,
+     "no_plan",
+     null
+    ],
+    "now": [
+     "Ben Arous",
+     null,
+     null
+    ],
+    "verdict": [
+     "refused",
+     "right"
+    ]
+   },
+   {
+    "id": "r_verb_after_13",
+    "text": "Où Vicente Sasot est-il né ?",
+    "cause": "2c",
+    "was": [
+     null,
+     "no_plan",
+     null
+    ],
+    "now": [
+     "Peñalba",
+     null,
+     null
+    ],
+    "verdict": [
+     "refused",
+     "right"
+    ]
+   },
+   {
+    "id": "r_verb_after_15",
+    "text": "Où Gerry Cooney est-il né ?",
+    "cause": "2c",
+    "was": [
+     null,
+     "no_plan",
+     null
+    ],
+    "now": [
+     "Manhattan",
+     null,
+     null
+    ],
+    "verdict": [
+     "refused",
+     "right"
+    ]
+   },
+   {
+    "id": "r_verb_after_17",
+    "text": "Où Rui Horta est-il né ?",
+    "cause": "2c",
+    "was": [
+     null,
+     "no_plan",
+     null
+    ],
+    "now": [
+     "Lisbon",
+     null,
+     null
+    ],
+    "verdict": [
+     "refused",
+     "right"
+    ]
+   },
+   {
+    "id": "r_verb_after_19",
+    "text": "Où Jean Charbonniaud est-il né ?",
+    "cause": "2c",
+    "was": [
+     null,
+     "no_plan",
+     null
+    ],
+    "now": [
+     "Marseille",
+     null,
+     null
+    ],
+    "verdict": [
+     "refused",
+     "right"
+    ]
+   }
+  ]
+ }
+}
