@@ -1,5 +1,5 @@
 # 0157 — A placed question is walked by its ids, and a stopped name is refused
-status: open; taker: Code C; frozen at `7c4b10a7` and the salt given (2026-12-24); the acceptance read is next
+status: open; taker: Code C; frozen at `7c4b10a7`, the set pinned at `0de378d8`; the acceptance read is running (2026-12-24, 22:15)
 written: 2026-12-24 by Cowork · follows: 0156 (read, killed on its own line), 0154, 0153 · hypothesis: H-E15 (the host places every entity)
 
 ## Why
@@ -121,6 +121,14 @@ come from wikikg: 1 on the plan path and 4 on the everyday restate.
    - The set of 360 is built once with the salt from a clean worktree at the frozen commit, the five spent sets'
      people out, its title class marked by eye from the labels only, its sha256 pinned and sent to Cowork before
      the first arm. Then the base arm, both flags, and the four regression reads.
+7. **The set's hash is taken (2026-12-24, 22:20).** sha256
+   `4da523a6ab82cbac90aaa88bfb702d2d9596ba0f353f45b617aacd40ce1d2afc`, pinned at `0de378d8`, which changes only
+   the pinned hash and one comment over the freeze.
+   - Built once with the salt from a clean worktree at the freeze; the five spent sets' 1,408 items are out.
+   - 50 a class for the six classes, 20 + 20 for the seventh, 20 made; 180 English and 180 French.
+   - The title class, marked by eye from the labels only: none of the 50.
+   - The six reads started at 22:15 from a new worktree at `0de378d8`: the base arm, both flags, then 0150's B,
+     0153's set, 0154's set and 0156's 360.
 
 ## Constraints
 - Rules in `CLAUDE.md` hold (flag-gated, < 300 lines a file, `__wiring__`, tests pin the claim, 0 wrong spoken).

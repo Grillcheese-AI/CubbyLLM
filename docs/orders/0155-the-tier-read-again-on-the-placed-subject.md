@@ -1,5 +1,5 @@
 # 0155 — The tier, read again on the placed subject: a current fact said plainly, an ended one never in the present
-status: open; taker: Code C; item 2's a and b are answered (2026-12-24); item 2c is counted before it is built; the read waits for 0157's read
+status: open; taker: Code C; item 2's a and b are answered and 2c is counted (2026-12-24); 2c and 2d are built after 0157's read
 written: 2026-12-24 by Cowork · follows: 0152 (closed as read, not passed), 0153 (accepted), 0154, 0147 · hypothesis: H-F2 (its M3, temporal worlds)
 
 ## Why
@@ -47,6 +47,23 @@ written: 2026-12-24 by Cowork · follows: 0152 (closed as read, not passed), 015
         on one item and one property, and 102 aren't.
       - Counted first, offline, on 0150's B and 0152's set: what the placed restate gives beside today's answer,
         row by row. The count comes to Cowork before anything is built.
+      - **Counted (Code C, `26e7e8e6`), and taken:** 48 of B's 150 and 51 of 0152's 150 are placed on one item
+        and one property. By id no row gives another value than today's. 12 of B's 14 certified wrongs are
+        placed, and each carries an end. It is built after 0157's read.
+   d. **Added 2026-12-24: several standing values.** Counted on the store's sovereign states (Code C,
+      `7bc95070`): two or more standing values on 10 of 177 capitals, 17 of 175 currencies and 85 of 176
+      official languages; at the source's best rank, 7, 11 and 72.
+      - **The source's rank is read first.** Where it marks statements preferred, only those stand. The rank is
+        the source's data, not a ranking of ours (Kyrgyzstan: Kyrgyz is preferred, Russian is normal).
+      - **Where several values still stand, all are said,** in the source's order. Nothing is asked back.
+        Naming every standing value ranks nothing.
+      - **The scorer, written before the freeze:** the turn is right when the row's value is among those said
+        and every value said stands in the store. A value said that doesn't stand is a wrong value, and the kill
+        line reads it.
+      - **Only where the id read applies,** on this tier's path. A relation where two values are a conflict
+        (place of birth) keeps `ambiguous_hop`. How the code tells the two apart without a list is proposed and
+        counted by Code C before it is built: the property's own constraint in the source, or the tier's
+        present reach.
 3. **The stage that is read:** the served preset with `CB_STATEMENT_TIME` and `CB_PLACE_SUBJECT`, and with
    `CB_PLACE_RELATION` if 0154 is accepted before this freeze. The Report says which.
    - **2026-12-24:** 0154 was read and not passed (one gate line). Its follow-up is 0156. So this order waits for
