@@ -191,9 +191,96 @@ come from wikikg: 1 on the plan path and 4 on the everyday restate.
     - On the everyday restate path, nothing (item 4), the Pagan kingdom row among them. **Question:** should 0157
       cover the everyday restate (place the subject and the relation there too)? It would touch 150 of 0150's B
       rows and 150 of 0152's.
-- **Commits:**
-- **Files:**
-- **Tests:**
+- **Items 2 and 3, built (Code C, 2026-12-24, `c11cdcfe`; not frozen):** `cubbyllm/reasoning/id_read.py`, under
+  `CB_PLACE_SUBJECT=1` and `CB_PLACE_RELATION=1` both.
+  - **Where it runs:** where the relation's placement is `placed`, which is only after the seat wrote a plan
+    (ruling 3). There the walk is the read by id, and nothing else.
+    - **The live source first.** Its claims for the placed item are read once. With statements of the placed
+      property, the walk runs on an empty first world with the live source alone, pinned on the item (0154's
+      `_hook`). No fallback, no books, and no loci read. A turn the memory answered is never placed (ruling 3). So
+      wikikg, the memory and the books can't answer it or end it.
+    - **Read, with no statement of the property:** refused, `no_statement`. The store is not asked (ruling 1).
+    - **The live source can't be read:** a failed call, an error body, offline, or over the ask's budget.
+      `WikidataSource.miss` now says which; "no such entity" is the API's answer, not a miss. Then the store's
+      statements of the property, by id (`store_client.statements`: rank not deprecated, its own labels, dates
+      with their precision). If there are none, the turn is refused. `rec["id_read"]` gives
+      `{qid, pid, source, why, statements}`.
+  - **The seed is the placed name as placed** (`id_read.seed_norm`): "the gambia", "a austin tate" keep the article
+    or the initial. So `place_relation` looks up the name's own item, and `PLACED` keys the tail by it. This holds
+    only when `place_subject.LAST` is this turn's question (`LAST["question"]` is new).
+  - **Item 3:** where rule 7 stopped the placement, the seat's seed is not walked: `placement_stopped`. This is
+    under `CB_PLACE_SUBJECT` alone, as the order says.
+  - **Off (either flag):** `seed_norm` is `normalize` itself and nothing else runs. The two new reasons are routed:
+    `no_statement` to source gaps, `placement_stopped` to entity resolution (`sleep.ROUTES`).
+  - **Also:** `wikidata_times.time_obj`, the time rendering moved out of `WikidataSource.facts` unchanged, so the
+    store's dates read as the live source's. The bench keeps `rec["id_read"]`. `bench_relation_0157.py` (the set's
+    hash is pinned after the freeze). `relation_0157_score.py` is 0156's scorer unchanged, plus the added line,
+    counted from the history file. On 0156's read it finds 1 of 279 placed answers with no id, `r_epithet_d04`, as
+    count c did.
+  - **Files over 300 lines that grow:** `ask.py` 305 → 308 (the three hook points: the seed's normalizer, the stop,
+    the walk) and `sleep.py` 598 → 600 (the routing table lists every reason; `test_sleep.py` pins it). The reason
+    is in the commit message.
+- **Tests:** `tests/reasoning/test_id_read_0157.py` (12) and `tests/sources/test_wikidata_miss_0157.py` (9).
+  - The order's five:
+    - off, nothing runs and the answer is today's;
+    - the id read answers where wikikg holds another wording ("Hereford" vs "Hereford England");
+    - no statement is refused, and neither wikikg nor the source's facts are read;
+    - "A. Austin Tate" keeps its initial and is walked on its own item (Q1, not "austin tate"'s Q2);
+    - a stopped placement walks nothing, and off, the seat's seed is walked.
+  - Added:
+    - the relation flag alone is today's walk;
+    - the store answers on a failed call, an error body or offline, and says why;
+    - the store with no statement refuses;
+    - `miss` on each failure, and not on "no such entity";
+    - `time_obj` on five dates (BC, year, day).
+    - from `9d9a0e22`: the history's facts read by id keep the source's relation (this test fails without the
+      fix), and a stop where the seat wrote no plan keeps `no_plan`.
+  - The suite at `9d9a0e22`: 3,737 passed, 92 skipped. At `c11cdcfe` the one failure, the two unrouted reasons, was
+    fixed in the same commit.
+- **Development reads (items 5; 0156's spent 360, both flags, the served preset, the card's lock):**
+
+  | | 0156's both-flags read | first (`c11cdcfe`) | second (`9d9a0e22`) |
+  |---|---|---|---|
+  | added line: placed answers with a fact without an id | 1 of 279 | 0 of 282 | **0 of 282** |
+  | right / refused / wrong / changed fact | 275 / 60 / 1 / 4 | 278 / 58 / 1 / 3 | **278 / 58 / 0 / 4** |
+  | certified wrong | 1 (`r_epithet_d04`) | 1 (Debbie Pain, fault 1) | **0** |
+  | a word of a placed name seeded / a relation's words seeded | 5 / 0 | 0 / 0 | **0 / 0** |
+  | the seventh class on the right item | 27 of 40 | 30 of 40 | **30 of 40** |
+  | the made names: a value said | 0 | 0 | **0** |
+  | against 0156: right lost / new wrong | | 0 / 1 | **0 / 0** |
+  | id reads: live / store / no statement | | 293 / 0 / 0 | **293 / 0 / 0** |
+
+  - **The rows that changed in the second read (7), all listed before the freeze:**
+    - `r_epithet_d04`: "Hereford England" (wikikg, certified wrong) → "Hereford" (by id, right).
+    - `r_control_00`: the seed keeps its article ("the kiffness"). Same answer; the item is now right.
+    - Initial or article kept, now walked on the name's own item: `r_frame_first_08` An Zhaoqing (refused →
+      Shenyang, right) and `r_frame_first_13` A Nyein Phyu (refused → Yangon, right). `r_frame_first_10`
+      A. Nesamony: still refused (`retrieval_exhausted` → `ambiguous_hop`: two dates of birth by id).
+    - The two made names whose seed was walked (ruling 4) are now `placement_stopped`: `r_made_08` (seed "m")
+      and `r_made_16` (seed "j manuele spadi"). Refused both ways.
+  - **The two faults the first read showed, fixed in `9d9a0e22`:**
+    1. A fact read by id was learned into the scratch first world. Its index declared the source's relation and
+       the loop's world's didn't, so the history split "1962-04-28 is the date of birth of Debbie Pain" as
+       "date" | "birth of …" (the served world reuses "date"). The bench's fetched list was then empty, and the
+       live date (the store has the 29th) was scored a certified wrong instead of a changed fact. Now the
+       relations the source stated are declared on the loop's world, as when the walk learns there.
+    2. `placement_stopped` also relabelled the rows where the seat wrote no plan (seven of the ten made names:
+       `no_plan`, `emit_error`). Now it applies only where there is a seed to stop.
+  - **Rules written after a row was seen (item 5):** rules 2 and 3, and the narrowing of rule 3 to a seed (fault
+    2). That one changes no answer.
+  - **Network:** 15 and 0 live calls, no failures, no errors, none refused. On a spent set, the live source's
+    cache held 0156's items, so the id reads were served from it.
+  - **Times (the second read):** the turn's median is 3.34 s (p90 3.63 s, worst 16.15 s), against 0156's 4.27 s
+    median. The placement's median is 0.5 ms.
+  - **The meta:** the first read was clean. The second is marked dirty by three untracked files only: the first
+    read's history and vault, and the folder its scored files were moved into. No tracked file differs. The
+    fresh reads go in a new worktree.
+  - **History sha256:** first `0facd84d…adb8`, second `ac24867b…f6d3` (kept beside the reads, not committed).
+- **Commits:** `031507ce` (the counts), `c11cdcfe` (the build), `9d9a0e22` (the two faults), and the freeze.
+- **Files:** `cubbyllm/reasoning/id_read.py` (new), `ask.py`, `place_relation.py`, `place_subject.py`, `sleep.py`,
+  `cubbyllm/sources/wikidata.py`, `wikidata_times.py`, `cubby_serve/board/store_client.py`;
+  `validation/bench_relation_0157.py`, `relation_0157_score.py`, `bench_loop_wrongs_0150.py` (keeps `id_read`),
+  `counts_0157.py`; the tests above.
 - **Measured:** <against each acceptance line>
 - **Not verified here:**
 - **Found on the way:**

@@ -4,7 +4,8 @@
 - **the added line, counted from the history file beside the read:** an answer on a placed question (the relation's
   placement case "placed") whose walked fact carries no id -- a fact of the trace that is not among the facts that
   turn learned from a source that reads by id (the live source, ``wikidata``, or the store, ``wikidata store``:
-  `cubbyllm.reasoning.id_read`). 0 on all 360; one is the kill. A read without its history file is not scored.
+  `cubbyllm.reasoning.id_read`). 0 on all 360: a gate line of the order (the ``kill`` key marks one, no more). A read
+  without its history file is not scored.
 - **reported, no line:** the answers the store gave, each with why the live source wasn't read; the refusals the id
   read made where the other arm's walk answered (`--against`); refusals by reason and language; the id read's
   sources and how many placed questions found no statement.
