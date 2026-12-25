@@ -1,4 +1,5 @@
-"""kit_0144_checks -- the rented session's three guards (order 0144): the build check, the clock's stop, the budget.
+"""kit_0144_checks -- the rented session's three guards (order 0144): the build check, the clock's stop, the budget;
+and the two home-side files for the bucket (the code archive, the lifecycle rule).
 
 1. **The build check, first** (the outside review, item 1): the driver at R570 or higher, a torch built for CUDA 12.8
    or later that names compute capability 12.0 (``sm_120``), a card of at least 90 GiB, and one bf16 matmul run on it
@@ -151,9 +152,62 @@ def budget_files(ceiling_usd: float, out_dir: str, name: str = "cubby-0144") -> 
     return paths
 
 
+REPO = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+CODE_LEFT_OUT = ("validation/logs",)   # 623 of the tree's 708 MB; nothing on the box reads them
+
+
+def code_files(commit: str, out_dir: str, repo: str = REPO) -> dict:
+    """The code for the box with no GitHub credential on it (Cowork, 2026-12-25 01:18): ``git archive`` of one
+    commit, the logs left out, with its sha256. It goes to S3 under ``code/``, which the instance role already
+    reads, so the box needs no account anywhere but its own role. The commit is resolved here and kept in the
+    archive's header (``git get-tar-commit-id`` reads it back on the box)."""
+    sha = subprocess.run(["git", "rev-parse", "--verify", f"{commit}^{{commit}}"], cwd=repo, capture_output=True,
+                         text=True, check=True).stdout.strip()
+    os.makedirs(out_dir, exist_ok=True)
+    name = f"code-{sha[:12]}.tar.gz"
+    path = os.path.join(out_dir, name)
+    spec = ["."] + [f":(exclude){p}" for p in CODE_LEFT_OUT]
+    subprocess.run(["git", "archive", "--format=tar.gz", "-o", os.path.abspath(path), sha, "--", *spec], cwd=repo,
+                   check=True)
+    import hashlib
+    h = hashlib.sha256()
+    with open(path, "rb") as f:
+        for block in iter(lambda: f.read(1 << 20), b""):
+            h.update(block)
+    with open(path + ".sha256", "w", encoding="utf-8", newline="\n") as f:
+        f.write(f"{h.hexdigest()}  {name}\n")                       # the format ``sha256sum -c`` reads
+    return {"commit": sha, "archive": path, "sha256": h.hexdigest(), "bytes": os.path.getsize(path),
+            "upload": f"aws s3 cp {path} s3://<bucket>/<prefix>/code/ && "
+                      f"aws s3 cp {path}.sha256 s3://<bucket>/<prefix>/code/"}
+
+
+def lifecycle_files(prefix: str, out_dir: str, days: int = 14) -> dict:
+    """The bucket's backstop (Cowork, 2026-12-25 01:18): the session's inputs expire ``days`` after upload, and any
+    upload left half done is aborted after a day. The weights are not expired: they leave S3 by hand, once they are
+    home and their sha256 matches. ``put-bucket-lifecycle-configuration`` replaces the bucket's whole lifecycle, so
+    a bucket that already has rules gets them merged in first (the sheet says how)."""
+    prefix = prefix.strip("/")
+    if not prefix or int(days) < 1:
+        raise ValueError("a session prefix and a positive number of days")
+    rules = {"Rules": [
+        {"ID": f"{prefix}-inputs-expire", "Filter": {"Prefix": f"{prefix}/inputs/"}, "Status": "Enabled",
+         "Expiration": {"Days": int(days)}},
+        {"ID": f"{prefix}-abort-partial-uploads", "Filter": {"Prefix": f"{prefix}/"}, "Status": "Enabled",
+         "AbortIncompleteMultipartUpload": {"DaysAfterInitiation": 1}}]}
+    os.makedirs(out_dir, exist_ok=True)
+    path = os.path.join(out_dir, f"lifecycle_{prefix}.json")
+    json.dump(rules, open(path, "w", encoding="utf-8"), indent=1)
+    return {"lifecycle": path, "rules": rules,
+            "check": "aws s3api get-bucket-lifecycle-configuration --bucket <bucket>",
+            "command": f"aws s3api put-bucket-lifecycle-configuration --bucket <bucket> --lifecycle-configuration "
+                       f"file://{path}"}
+
+
 def main(argv=None) -> int:
     """``build``: the box's build and what is wrong with it (the launch sheet's first line on the box);
-    ``budget <ceiling> <dir>``: the budget's two files and its command, for Nick (at home)."""
+    ``budget <ceiling> <dir>``: the budget's two files and its command, for Nick (at home);
+    ``code <commit> <dir>``: the code archive and its sha256, for S3 (at home);
+    ``lifecycle <prefix> <dir> [days]``: the bucket's lifecycle rule and its command (at home)."""
     import sys
     args = list(sys.argv[1:] if argv is None else argv)
     if args[:1] == ["build"]:
@@ -166,11 +220,22 @@ def main(argv=None) -> int:
         paths = budget_files(float(args[1]), args[2])
         print(f"wrote {paths['budget']} and {paths['alarms']}; fill in the address, then:\n  {paths['command']}")
         return 0
+    if args[:1] == ["code"] and len(args) == 3:
+        c = code_files(args[1], args[2])
+        print(f"wrote {c['archive']} ({c['bytes'] / 1e6:.1f} MB, commit {c['commit'][:12]}, sha256 {c['sha256'][:16]}..)"
+              f"\nupload:\n  {c['upload']}")
+        return 0
+    if args[:1] == ["lifecycle"] and len(args) in (3, 4):
+        lc = lifecycle_files(args[1], args[2], *(int(x) for x in args[3:]))
+        print(f"wrote {lc['lifecycle']}; first see whether the bucket has rules already:\n  {lc['check']}\n"
+              f"then (it replaces the bucket's whole lifecycle):\n  {lc['command']}")
+        return 0
     print(main.__doc__)
     return 2
 
 
-__all__ = ["ALARMS", "Clock", "boot", "budget_files", "build_failures", "build_info", "main", "schedule_os_stop"]
+__all__ = ["ALARMS", "CODE_LEFT_OUT", "Clock", "boot", "budget_files", "build_failures", "build_info", "code_files",
+           "lifecycle_files", "main", "schedule_os_stop"]
 
 if __name__ == "__main__":
     raise SystemExit(main())

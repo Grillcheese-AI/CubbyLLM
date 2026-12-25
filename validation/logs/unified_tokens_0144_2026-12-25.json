@@ -1,0 +1,55 @@
+{
+ "what": "order 0144, step 4b: each of unified's 11 files, its tokens in grillcheese_bbpe128k, estimated from its first 3,000 lines' tokens a byte times its size (the text field). The sum against the shard's _sizes.json tells whether the files went in whole.",
+ "date": "2026-12-25",
+ "by": "Code A",
+ "sample_lines": 3000,
+ "files": {
+  "allenai_c4_realnewslike": {
+   "tokens_est": 425030270,
+   "bytes": 2187537442
+  },
+  "arnavl_twteval_pretraining_processed": {
+   "tokens_est": 1209102,
+   "bytes": 12090602
+  },
+  "infini_news_2017_2026_enfr": {
+   "tokens_est": 680167316,
+   "bytes": 3120140829
+  },
+  "microsoft_orca_agentinstruct_1m_v1": {
+   "tokens_est": 987736700,
+   "bytes": 5172427516
+  },
+  "nemotron_cc_math_v1_4plus_mind": {
+   "tokens_est": 529278787,
+   "bytes": 2250234162
+  },
+  "nemotron_cc_v2_high_quality": {
+   "tokens_est": 855984794,
+   "bytes": 4412156211
+  },
+  "nemotron_personas_usa": {
+   "tokens_est": 911141196,
+   "bytes": 5156204327
+  },
+  "openbmb_factnet_factsense_enfr": {
+   "tokens_est": 342578776,
+   "bytes": 1642130278
+  },
+  "openbmb_ultradata_math_ultradata_math_l1": {
+   "tokens_est": 475133137,
+   "bytes": 2183691738
+  },
+  "openbmb_ultradata_math_ultradata_math_l2_preview": {
+   "tokens_est": 582573987,
+   "bytes": 2240587780
+  },
+  "openbmb_ultradata_math_ultradata_math_l3_conversation_synthetic": {
+   "tokens_est": 560233065,
+   "bytes": 2225278593
+  }
+ },
+ "sum_est": 6351067130,
+ "shard_tokens_train": 6424274403,
+ "sum_over_shard": 0.9886
+}

@@ -28,12 +28,12 @@
   "_resume": "At the first shape: killed once its first slot is whole, run again to step 60; it must resume, every loss finite, the last losses under the first."
  },
  "pair": {
-  "hours_each": null,
-  "_hours_each": "Proposed by Code A, for Cowork: null splits what the clock has left after the rate phase between the arms. Set it to leave room for 0146's arms in the same session.",
+  "hours_each": 3.0,
+  "_hours_each": "Cowork, 2026-12-25 01:18: 3.0 h an arm, for a session of at least 9.5 h (rate 1, the pair 6, 0146's arms 2, the reserve 0.5). If Nick's ceiling gives fewer hours, the three scale in proportion, and Cowork is told before the launch.",
   "arms": {
    "tied": {"CB_D": "768", "CB_L": "12", "CB_HEADS": "12", "CB_KV_HEADS": "3", "CB_TIE_EMBED": "1"},
    "separate": {"CB_D": "768", "CB_L": "12", "CB_HEADS": "12", "CB_KV_HEADS": "3"}
   },
-  "_arms": "Proposed by Code A, for Cowork: the same trunk (d 768, L 12, 84.2M non-embedding), tied 182.5M against separate 280.8M, so the tie is the one difference. The corpus (the manifest's 'corpus') carries the development facts at 30, 60 and 100 exposures: step 4b's mix."
+  "_arms": "Approved by Cowork (2026-12-25 01:18), as Code A proposed: the same trunk (d 768, L 12, 84.2M non-embedding), tied 182.5M against separate 280.8M, so the tie is the one difference. The corpus (the manifest's 'corpus') carries the development facts at 30, 60 and 100 exposures: step 4b's mix."
  }
 }

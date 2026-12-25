@@ -888,3 +888,24 @@ the ceiling is empty.
   - **Waiting on inventories:** the conversation inventory (item 6) and the creative inventory (step 3) give their
     shares' tokens.
   - **Dolly-15k stays out:** 0077 keeps it as a test set.
+- **Cowork's 01:18 rulings applied, and the sheet's two additions** (Code A, 2026-12-25):
+  - **The plan:** `hours_each` is 3.0 in `kit_0144_plan.json`, and the pair's arms are marked approved.
+  - **The code, without GitHub:** `kit_0144_checks.py code <commit> <dir>` writes `git archive` of one commit,
+    without `validation/logs`, with a `.sha256` beside it. It goes under `code/` in the session prefix, which the
+    role already reads. On `9c8fff3e` it is 36.9 MB; `sha256sum -c` passes, and `git get-tar-commit-id` reads the
+    commit back.
+  - **The lifecycle rule:** `kit_0144_checks.py lifecycle <prefix> <dir> [days]`. `inputs/` expires after 14 days,
+    and a half-done upload is aborted after a day. The weights never expire.
+  - **The launch sheet:** says the `put` replaces the bucket's whole lifecycle, so the `get` line runs first. After
+    the weights are home and their sha256 match, Nick removes `inputs/` by hand; the role cannot delete.
+  - **Tests:** two new kit tests (the archive on a temporary repo; the lifecycle's rules).
+    `test_pod_runner.py` and `test_kit_0144.py`: 18 passed, under the card lock.
+  - **The maths share (Cowork's question):** `math` is 0 by order 0115: Nick gave its 5% to `plans` for the 450M's
+    continuation, and the manifest carried 0109's shares forward.
+    - `unified`'s four maths files are 33.8% of it, 2.15B tokens; the 11 files sum to 0.989 of the shard, so they
+      went in whole ([`unified_tokens_0144_2026-12-25.json`](../../validation/logs/unified_tokens_0144_2026-12-25.json)).
+    - Under option (b), maths is 9.4% of the mix: 7.4% inside `unified`, 2.1% `plans`, 0 `math`. Under (a), 10.3%.
+    - The manifest now holds each of `unified`'s files with its tokens, the maths shares, and the rulings.
+  - **The rename (`9c8fff3e`):** pushed only after the full suite passed at that commit, from the clean worktree:
+    3,520 passed, 67 skipped, exit 0
+    ([`suite_rename0144_2026-12-25.txt`](../../validation/logs/suite_rename0144_2026-12-25.txt)).

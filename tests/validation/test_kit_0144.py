@@ -73,6 +73,45 @@ def test_the_budget_has_three_alarms_and_names_no_account_or_address(tmp_path):
     assert "<account id>" in paths["command"] and all(a["Subscribers"][0]["Address"] == "<your address>" for a in alarms)
 
 
+def test_the_code_archive_is_one_commit_without_the_logs_and_its_sha256_checks(tmp_path):
+    """The box gets the code from S3, not GitHub: one commit's tree, the logs left out, the commit in the header."""
+    import hashlib
+    import tarfile
+    repo = tmp_path / "repo"
+    (repo / "validation" / "logs").mkdir(parents=True)
+    (repo / "validation" / "logs" / "big.json").write_text("{}")
+    (repo / "validation" / "run.py").write_text("print(1)\n")
+    (repo / "tracked_later.py").write_text("x = 1\n")
+    git = ["git", "-c", "user.name=t", "-c", "user.email=t@t", "-c", "commit.gpgsign=false"]
+    subprocess.run(["git", "init", "-q", str(repo)], check=True)
+    subprocess.run(git + ["-C", str(repo), "add", "validation"], check=True)
+    subprocess.run(git + ["-C", str(repo), "commit", "-q", "-m", "one"], check=True)
+    subprocess.run(git + ["-C", str(repo), "add", "tracked_later.py"], check=True)   # in the index, not the commit
+    c = K.code_files("HEAD", str(tmp_path / "out"), repo=str(repo))
+    with tarfile.open(c["archive"]) as t:
+        names = [m.name for m in t.getmembers() if m.isfile()]
+        assert t.pax_headers.get("comment") == c["commit"]                         # git get-tar-commit-id's field
+    assert names == ["validation/run.py"]
+    digest = hashlib.sha256(pathlib.Path(c["archive"]).read_bytes()).hexdigest()
+    line = pathlib.Path(c["archive"] + ".sha256").read_text(encoding="utf-8")
+    assert digest == c["sha256"] and line == f"{digest}  {pathlib.Path(c['archive']).name}\n"
+    assert "s3://<bucket>/<prefix>/code/" in c["upload"]
+
+
+def test_the_lifecycle_expires_the_inputs_never_the_weights_and_aborts_partial_uploads(tmp_path):
+    lc = K.lifecycle_files("/0144-s1/", str(tmp_path), days=14)
+    rules = json.loads(pathlib.Path(lc["lifecycle"]).read_text(encoding="utf-8"))["Rules"]
+    expire = [r for r in rules if "Expiration" in r]
+    assert [(r["Filter"]["Prefix"], r["Expiration"]["Days"]) for r in expire] == [("0144-s1/inputs/", 14)]
+    abort = [r for r in rules if "AbortIncompleteMultipartUpload" in r]
+    assert [(r["Filter"]["Prefix"], r["AbortIncompleteMultipartUpload"]["DaysAfterInitiation"]) for r in abort] == \
+        [("0144-s1/", 1)]
+    assert {r["Status"] for r in rules} == {"Enabled"} and len({r["ID"] for r in rules}) == 2
+    assert "get-bucket-lifecycle-configuration" in lc["check"] and "<bucket>" in lc["command"]
+    with pytest.raises(ValueError):
+        K.lifecycle_files("", str(tmp_path))
+
+
 class FakeS3:
     """A bucket in a dict, paged two keys at a time, a missing key raising as botocore's 404 does."""
 

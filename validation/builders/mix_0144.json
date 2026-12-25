@@ -1,5 +1,5 @@
 {
- "_about": "Order 0144, step 4b: the mix, PROPOSED by Code A (2026-12-25) for Cowork's approval. Nothing is built from it before that. Shares are of the stable phase's draw; the decay phase's mix is decided with it. Tokens seen and passes are at the size rule's 15.05B tokens; the real budget is the rate step 4a measures times the hours, and every share scales with it. Two options: (a) as the order says, the pinned weights scaled to make room for the new shards; (b) the same, with each fixed-share shard held to at most 2 passes and the freed share given to the 13.",
+ "_about": "Order 0144, step 4b: the mix, proposed by Code A (2026-12-25); option (b) approved by Cowork (2026-12-25 01:18, see 'ruled'). Shares are of the stable phase's draw; the decay phase's mix is decided with it. Tokens seen and passes are at the size rule's 15.05B tokens; the real budget is the rate step 4a measures times the hours, and every share scales with it. Two options: (a) as the order says, the pinned weights scaled to make room for the new shards; (b) the same, with each fixed-share shard held to at most 2 passes and the freed share given to the 13.",
  "budget_tokens_example": 15050000000,
  "classes": {
   "open": "open licences, public domain, CC0",
@@ -512,57 +512,79 @@
   {
    "file": "allenai_c4_realnewslike",
    "class": "open",
-   "licence": "ODC-By"
+   "licence": "ODC-By",
+   "tokens_est": 425030270,
+   "fraction_of_unified": 0.0669
   },
   {
    "file": "arnavl_twteval_pretraining_processed",
    "class": "unstated",
-   "licence": "no card, no licence"
+   "licence": "no card, no licence",
+   "tokens_est": 1209102,
+   "fraction_of_unified": 0.0002
   },
   {
    "file": "infini_news_2017_2026_enfr",
    "class": "held-not-cleared",
-   "licence": "article text 'subject to publishers' copyright'; CC BY 4.0 covers the metadata only"
+   "licence": "article text 'subject to publishers' copyright'; CC BY 4.0 covers the metadata only",
+   "tokens_est": 680167316,
+   "fraction_of_unified": 0.1071
   },
   {
    "file": "microsoft_orca_agentinstruct_1m_v1",
    "class": "model-written",
-   "licence": "CDLA-Permissive-2.0"
+   "licence": "CDLA-Permissive-2.0",
+   "tokens_est": 987736700,
+   "fraction_of_unified": 0.1555
   },
   {
    "file": "nemotron_cc_math_v1_4plus_mind",
    "class": "agreement",
-   "licence": "NVIDIA Open Data License Agreement, training only"
+   "licence": "NVIDIA Open Data License Agreement, training only",
+   "tokens_est": 529278787,
+   "fraction_of_unified": 0.0833
   },
   {
    "file": "nemotron_cc_v2_high_quality",
    "class": "agreement",
-   "licence": "NVIDIA Data Agreement for Model Training, training only"
+   "licence": "NVIDIA Data Agreement for Model Training, training only",
+   "tokens_est": 855984794,
+   "fraction_of_unified": 0.1348
   },
   {
    "file": "nemotron_personas_usa",
    "class": "model-written",
-   "licence": "CC BY 4.0"
+   "licence": "CC BY 4.0",
+   "tokens_est": 911141196,
+   "fraction_of_unified": 0.1435
   },
   {
    "file": "openbmb_factnet_factsense_enfr",
    "class": "share-alike",
-   "licence": "CC BY-SA (its README)"
+   "licence": "CC BY-SA (its README)",
+   "tokens_est": 342578776,
+   "fraction_of_unified": 0.0539
   },
   {
    "file": "openbmb_ultradata_math_l1",
    "class": "open",
-   "licence": "Apache-2.0"
+   "licence": "Apache-2.0",
+   "tokens_est": 475133137,
+   "fraction_of_unified": 0.0748
   },
   {
    "file": "openbmb_ultradata_math_l2_preview",
    "class": "open",
-   "licence": "Apache-2.0"
+   "licence": "Apache-2.0",
+   "tokens_est": 582573987,
+   "fraction_of_unified": 0.0917
   },
   {
    "file": "openbmb_ultradata_math_l3_conversation_synthetic",
    "class": "model-written",
-   "licence": "Apache-2.0"
+   "licence": "Apache-2.0",
+   "tokens_est": 560233065,
+   "fraction_of_unified": 0.0882
   }
  ],
  "unified_note": "unified is one shard of 11 files with no per-file offsets (the cache keeps none), so a class inside it can't be dropped by an option: that needs unified re-tokenized by file (6.42B tokens).",
@@ -710,5 +732,37 @@
   "Option (a) has entities read 3.2 times, plans 4.2 times and convs 7.4 times at 15B tokens. Option (b) holds each to 2 passes and gives the rest to the 13 (0.51 passes of the 13 instead of 0.42).",
   "The facts share: 8% gives about 1.0M facts, so K is about 166,000 entities. The tokens an exposure are measured on the pilot's 6,052 facts with stand-in subject labels; the build measures them again.",
   "The 13 were never screened against the eval sets above (unified holds maths and instruction sets; GSM8K's test could be in them). A screen of the new shards is built in; one of the 13 would be its own job."
- ]
+ ],
+ "maths": {
+  "unified_fraction": 0.3381,
+  "unified_maths_tokens_est": 2171969469,
+  "why_math_is_0": "order 0115, Nick's 'a': the 450M's continuation gave math's 5% to plans (TinyGSM's plans as the emitter's step rows); this manifest carried 0109's shares forward",
+  "note": "0109's math shard is Nemotron-CC-Math 4plus; unified's is its MIND rewrite (4plus_mind): the same pages, rewritten as dialogues, can be in both",
+  "a": {
+   "in_unified": 0.0606,
+   "plans": 0.0428,
+   "math": 0.0,
+   "total": 0.1033
+  },
+  "b": {
+   "in_unified": 0.0739,
+   "plans": 0.0205,
+   "math": 0.0,
+   "total": 0.0943
+  }
+ },
+ "ruled": {
+  "by": "Cowork, 2026-12-25 01:18",
+  "option": "b",
+  "classes": "agreement and unstated are taken; everything in them stays in",
+  "unified": "not tokenized again for this run",
+  "dolly": "stays out (0077's test set)",
+  "facts": "8% as the planning number; K is fixed after the small session's sweep",
+  "conversation_new": "1% until the inventory; up to 2% if it holds enough at 2 passes or fewer",
+  "waiting_on_nick": [
+   "commonsense (0142's files)",
+   "route (the route shard's taker)"
+  ],
+  "screen_of_the_13": "its own job before the long run's corpus is uploaded; sized first"
+ }
 }
