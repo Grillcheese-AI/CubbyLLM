@@ -6,6 +6,8 @@
  "_usd_per_hour": "g7e.2xlarge on-demand in us-east-1, us-east-2 and us-west-2, from two third-party trackers (one dated 2026-12-19); confirm on AWS's own page for the quota's region before the launch.",
  "reserve_h": 0.5,
  "stop_command": "sudo shutdown -h now",
+ "until_wait_min": 30,
+ "_until_wait_min": "Cowork 2026-12-25 12:39: after --until (rate), the box waits this long for the next line, then stops; a new box resumes from S3.",
  "base": {"CB_WINDOW": "512", "CB_ATTN_EVERY": "3", "CB_ANCHOR_EVERY": "3", "CB_ANCHOR_WINDOW": "2048",
           "CB_CONV": "4", "CB_OUT_GATE": "silu", "CB_HIGHWAY": "off", "CB_FFN_MULT": "3", "CB_FUSED_CE": "1",
           "CB_NO_FLEX": "1", "CB_CKPT_MIN": "30", "CB_EVAL": "250", "CB_GEN": "0", "CB_STABLE_END": "1",

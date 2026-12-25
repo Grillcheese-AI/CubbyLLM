@@ -205,7 +205,7 @@ def test_a_wrong_build_ends_the_session_before_anything_is_fetched(tmp_path):
     p = kit(tmp_path, "--ceiling", "1", "--card", json.dumps(dict(GOOD, driver="550.54.15", cuda="12.4")))
     assert p.returncode != 0 and "the build check failed" in p.stdout + p.stderr
     st = state_of(tmp_path)
-    assert len(st["build"]["failures"]) == 2 and st["done"] == [] and "os_stop" not in st
+    assert len(st["build"]["failures"]) == 2 and st["done"] == ["self"] and st["os_stop"]["minutes"] > 0   # stop first
 
 
 def test_a_spent_ceiling_starts_no_phase_and_sends_the_outputs_up(tmp_path):
@@ -214,7 +214,7 @@ def test_a_spent_ceiling_starts_no_phase_and_sends_the_outputs_up(tmp_path):
     p = kit(tmp_path, "--ceiling", "1")
     assert p.returncode == 4, p.stdout[-2000:]
     st = state_of(tmp_path)
-    assert st["done"] == [] and st.get("finished") and "rate" not in st and "os_stop" not in st
+    assert st["done"] == [] and st.get("finished") and "rate" not in st and st["os_stop"]["minutes"] == 1
     assert (tmp_path / "remote" / "logs").is_dir()
 
 
@@ -223,7 +223,7 @@ def test_the_whole_session_runs_on_a_tiny_shape(tmp_path):
     p = kit(tmp_path, "--ceiling", "1")
     assert p.returncode == 0, (p.stdout + p.stderr)[-3000:]
     st, remote = state_of(tmp_path), tmp_path / "remote"
-    assert st["done"] == ["build", "fetch", "kernels", "rate", "pair", "qfhrr", "facts", "done"]
+    assert st["done"] == ["self", "build", "fetch", "kernels", "rate", "pair", "qfhrr", "facts", "done"]
     assert st["os_stop"]["cmd"].startswith("sudo shutdown -h +") and st["os_stop"]["minutes"] in (59, 60)
     r = st["rate"]
     assert {"approved", "fallback"} <= set(r) and r["resume"]["passed"], r["resume"]

@@ -5,10 +5,15 @@
         --remote s3://<bucket>/0144 [--until build|rate|pair]
     python validation/pod/kit_0144.py --smoke --work <tmp>/work --remote folder:<tmp>/remote --ceiling 1   # CPU, minutes
 
+The kit's first act, before the remote or any check, is the box's own stop (``kit_0144_stop``): ``sudo -n true``,
+then an OS shutdown at the ceiling's hours, outside the kit and the trainer (exact once the state says what is used).
+A box that can't schedule it starts no work.
+
 Phases, each recorded in ``pod_state.json`` on the remote (a restarted box picks up where the last one stopped):
-  build   the build check, before anything else (``kit_0144_checks``): driver R570+, a CUDA 12.8 torch naming sm_120,
-          96 GB, a bf16 matmul; any failure ends the session at once, in words. Then the hard stop is scheduled: an OS
-          shutdown at the ceiling's hours, outside the kit and the trainer.
+  self    the self-check, seconds, on every box: sudo, the stop scheduled, cancelled and again, an object put under
+          the prefix and read back, the state written and read back.
+  build   the build check (``kit_0144_checks``): driver R570+, a CUDA 12.8 torch naming sm_120, 96 GB, a bf16 matmul;
+          any failure ends the session at once, in words.
   fetch   the inputs the manifest names, sha256-checked; the newest checkpoint slot of an arm under way.
   kernels the Triton kernel tests on this card; a failing kernel is turned off for the run (0045's phase).
   rate    step 4a: tokens a second and the largest micro-batch under 92% of the card, at the approved shape and the
@@ -27,7 +32,8 @@ saves, uploads and stops; the OS shutdown is the stop if the kit itself hangs.
 writes why in ``state['ended']`` (and ``state['ends']``, the last 20), sends the state and the logs up, and stops the
 box ``FAIL_STOP_MIN`` minutes later (``sudo shutdown -c`` keeps it, for someone at the box); Ctrl-C only records.
 One that can't start (no plan, no remote) stops the box too. The next box says the last end before its first phase.
-``--until`` is not an end: the box waits, paid, for the next line or the ceiling's stop.
+``--until`` is a wait, capped at the plan's ``until_wait_min`` (30): then the box stops, and the next box records
+"no next line" as an end (``kit_0144_stop.wait_after``).
 
 Wired: STANDALONE (the rented box's entry point).
 """
@@ -49,13 +55,14 @@ for p in (HERE, os.path.dirname(HERE), os.path.dirname(os.path.dirname(HERE))):
 import kit_0144_checks as K  # noqa: E402
 import kit_0144_train as KT  # noqa: E402
 import kit_0146_facts as KF  # noqa: E402
+import kit_0144_stop as S  # noqa: E402
 import kit_0146_qfhrr as KQ  # noqa: E402
 import pod_phases as P  # noqa: E402
 from pod_remote import STATE_LOCK, fetch, open_remote, read_state, redact, write_state  # noqa: E402
 
 __wiring__ = "STANDALONE"
 
-PHASES = ("build", "fetch", "kernels", "rate", "pair", "qfhrr", "facts", "done")
+PHASES = ("self", "build", "fetch", "kernels", "rate", "pair", "qfhrr", "facts", "done")
 MANIFEST = "pod_inputs.json"
 FAIL_STOP_MIN = 5                                    # a box whose kit ended on a failure stops this long after
 
@@ -108,11 +115,6 @@ def build(ctx) -> None:
             raise SystemExit("the build check failed; nothing is built on this box:\n  - " + "\n  - ".join(bad))
         P.say(ctx, f"build: driver {info['driver']}, torch {info['torch']} (CUDA {info['cuda']}), "
                    f"capability {info['capability']}, {info['gib']} GiB, bf16 matmul ran")
-    minutes = ctx.clock.os_stop_minutes()
-    cmd = K.schedule_os_stop(minutes, dry=ctx.smoke or bool(os.environ.get("CB_KIT_NO_SHUTDOWN")))
-    ctx.state["os_stop"] = {"cmd": " ".join(cmd), "minutes": minutes, "at": time.strftime("%F %T")}
-    P.say(ctx, f"the hard stop: {' '.join(cmd)} ({minutes} minutes: the ceiling's "
-               f"{ctx.clock.hours:.1f} h less {ctx.clock.used_h():.2f} h used)")
 
 
 def done(ctx) -> None:
@@ -127,10 +129,6 @@ def done(ctx) -> None:
     if stop and not ctx.smoke:
         P.say(ctx, f"stopping the box: {stop}")
         subprocess.run(stop, shell=True, check=False)
-
-
-def no_stop(smoke: bool) -> bool:
-    return smoke or bool(os.environ.get("CB_KIT_NO_SHUTDOWN"))
 
 
 def _say(ctx, text: str) -> None:
@@ -150,7 +148,7 @@ def ended(ctx, phase, why: str, stop: bool = True) -> None:
         ctx.state["ended"] = rec
         ctx.state["ends"] = (ctx.state.get("ends") or [])[-19:] + [rec]
     _say(ctx, f"ended in phase {phase}:\n{rec['why']}")
-    steps = (("the stop", lambda: stop and K.schedule_os_stop(FAIL_STOP_MIN, dry=no_stop(ctx.smoke))),   # first: a hung
+    steps = (("the stop", lambda: stop and K.schedule_os_stop(FAIL_STOP_MIN, dry=S.dry(ctx.smoke))),   # first: a hung
              ("the state", lambda: (ctx.clock.tick(), write_state(ctx.remote, ctx.work, ctx.state))),   # upload can't hold it
              ("the logs", lambda: [ctx.remote.put(os.path.join(ctx.logs, f), f"logs/{f}") for f in sorted(os.listdir(ctx.logs))]))
     for what, step in steps:
@@ -163,7 +161,7 @@ def ended(ctx, phase, why: str, stop: bool = True) -> None:
 
 
 def phase_fn(name: str):
-    return {"build": build, "fetch": P.fetch_inputs, "kernels": P.kernels, "rate": KT.rate, "pair": KT.pair,
+    return {"self": S.self_check, "build": build, "fetch": P.fetch_inputs, "kernels": P.kernels, "rate": KT.rate, "pair": KT.pair,
             "qfhrr": KQ.qfhrr, "facts": KF.facts, "done": done}[name]
 
 
@@ -181,6 +179,8 @@ def main(argv=None) -> int:
     try:
         ctx = start(a)
         return phases(ctx, a)
+    except S.Refused:                                # it said why itself; no stop can be scheduled
+        raise
     except KeyboardInterrupt:
         if ctx is not None:
             ended(ctx, ctx.state.get("phase"), "stopped by hand (Ctrl-C)", stop=False)
@@ -192,7 +192,7 @@ def main(argv=None) -> int:
         else:
             print(f"{redact(why)}\nthe kit could not start; the box stops in {FAIL_STOP_MIN} minutes "
                   "(`sudo shutdown -c` keeps it)", flush=True)
-            K.schedule_os_stop(FAIL_STOP_MIN, dry=no_stop(a.smoke))
+            K.schedule_os_stop(FAIL_STOP_MIN, dry=S.dry(a.smoke))
         raise
 
 
@@ -210,11 +210,12 @@ def args(argv):
 
 
 def start(a) -> Ctx:
-    """The plan, the remote, the manifest, the state and the clock; the last box's end, said."""
+    """The plan; the box's first stop; the remote, the state and the clock; the exact stop; the last box's end and
+    wait, said; the manifest."""
     os.makedirs(a.work, exist_ok=True)
     plan = load_plan(a.plan, a.smoke, a.ceiling)
+    refused = S.first_stop(plan, a.smoke)            # before the remote or any check: a kit killed now still stops
     remote = open_remote(a.remote)
-    manifest = load_manifest(a, remote)
     state = read_state(remote, a.work)
     state.setdefault("plan", plan)                       # written once: a restarted box keeps the plan it started with
     if state["plan"] != plan:
@@ -222,21 +223,29 @@ def start(a) -> Ctx:
     plan = state["plan"]
     clock = K.Clock(state, plan["session_ceiling_usd"], plan["usd_per_hour"], plan.get("reserve_h", 0.5),
                     booted=(f"smoke-{os.getpid()}", time.time()) if a.smoke else None)   # a smoke counts from its start
-    ctx = Ctx(a, remote, manifest, state, plan, clock)
+    ctx = Ctx(a, remote, {}, state, plan, clock)
+    if refused:
+        ended(ctx, "stop", refused, stop=False)
+        raise S.Refused(refused)
+    S.exact_stop(ctx)
     if state.get("phase") and state["phase"] not in state["done"]:
         state["restarts"] = state.get("restarts", 0) + 1
     P.say(ctx, f"work {a.work}; remote {remote.kind} {remote.name()}; ceiling ${plan['session_ceiling_usd']} = "
                f"{clock.hours:.1f} h, {clock.used_h():.2f} h used; {'SMOKE; ' if a.smoke else ''}done: {state['done']}")
+    said = S.waited(state)                           # the last --until's wait: cleared, or past its cap an end
+    if said:
+        P.say(ctx, said)
     last = state.pop("ended", None)                  # kept in state['ends']
     if last:
         P.say(ctx, f"the last box ended in phase {last['phase']} at {last['at']}:\n{last['why']}")
+    ctx.manifest = load_manifest(a, remote)
     return ctx
 
 
 def phases(ctx, a) -> int:
     state, clock, remote = ctx.state, ctx.clock, ctx.remote
     for name in PHASES:
-        again = name in ("build", "fetch")               # a new box checks its own build and fills its own disk
+        again = name in ("self", "build", "fetch")       # a new box checks itself and its build, and fills its disk
         if name in state["done"] and not again:
             continue
         if name != "done" and clock.left_h() <= 0:
@@ -261,7 +270,7 @@ def phases(ctx, a) -> int:
             state["done"].append(name)
         write_state(remote, a.work, state)
         if a.until and name == a.until:
-            P.say(ctx, f"stopped after {name} (--until); rerun without it to go on")
+            S.wait_after(ctx, name)
             break
     return 0
 

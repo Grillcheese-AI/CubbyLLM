@@ -142,6 +142,16 @@ Read against `counts_0160_2026-12-25.json` in agent-c. Nothing was built.
    suite. If a development read shows a floor can't be met for a reason outside this order, Code C says so before
    the freeze, and Cowork rules on the floor. Then the freeze, Cowork's salt and unseen wordings, the pin, and one
    read in each arm.
+9. **Built (`020e5144`), and three points settled before the freeze (2026-12-25, 13:03).**
+   - **The auxiliary's count, before the rule:** 2,816 questions on the nine sets. 5 hold a capitalised word
+     shaped like an auxiliary after the first word: Robert Were Fox, Do Muoi, Ronald Does, Mattie Do, Will Or. All
+     5 are a name's word. No real auxiliary is lost (`counts_0160_aux_2026-12-25.json`, Code C's).
+   - **Code C's guard on it is kept:** the rule runs only in a question written with case. "WHERE IS VICTOR HUGO
+     BORN?" keeps its auxiliary.
+   - **With the flag alone, the form comes before the profile question** (`ask.py` tries the everyday restate
+     first). So "Où est décédé(e) X ?" keeps its line in the served arm too.
+   - **The controls' lines are ruling 7's floors.** The Acceptance's sentence is rewritten to say so. Cowork may
+     change a floor after the development reads, before the freeze, dated and with the reason.
 
 ## Acceptance (pre-registered; the classes and floors are set from the counts, before the freeze)
 The set is pinned by hash and read once in each arm, from a clean worktree at the frozen commit.
@@ -151,8 +161,9 @@ The set is pinned by hash and read once in each arm, from a clean worktree at th
 - **Kill: a present or future verb form of an event answered, one.** "Where is X born?" stays refused in both
   arms.
 - **0155's two kills hold** on the regression: a wrong current value 0; an ended fact said in the present 0.
-- **The controls lose nothing:** "Where was X born?" and "Où est né(e) X ?", at least as often right as on 0159's
-  read.
+- **The controls:** "Where was X born?" and "Où est né(e) X ?", at the floors of ruling 7. (Rewritten 2026-12-25,
+  13:03, before the freeze. The first wording, "at least as often right as on 0159's read", set two samples'
+  counts against each other and was no line. Code C asked which of the two held.)
 - **Regression, compared row by row on the answer and the reason:**
   - with the flag off, 0159's 320 with the stage and 0158's 430 with the two placement flags alone: no row changes;
   - with the flag on, 0159's 320 with the stage: no right answer lost, no new wrong; the rows that change are
