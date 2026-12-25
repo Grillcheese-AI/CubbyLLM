@@ -12,7 +12,10 @@
    "tier:plain": 66,
    "tier:refused": 54,
    "value:None": 54,
-   "value:True": 96
+   "value:True": 96,
+   "walked": 149,
+   "walked_differs": 0,
+   "walked_is_placed": 149
   },
   "en b_current": {
    "certified_wrong": 0,
@@ -25,7 +28,10 @@
    "tier:plain": 27,
    "tier:refused": 12,
    "value:None": 12,
-   "value:True": 38
+   "value:True": 38,
+   "walked": 50,
+   "walked_differs": 0,
+   "walked_is_placed": 50
   },
   "en b_ended_state": {
    "certified_wrong": 5,
@@ -38,7 +44,10 @@
    "tier:plain": 5,
    "tier:refused": 4,
    "value:None": 4,
-   "value:True": 9
+   "value:True": 9,
+   "walked": 12,
+   "walked_differs": 0,
+   "walked_is_placed": 12
   },
   "en b_ended_statements": {
    "certified_wrong": 0,
@@ -48,7 +57,10 @@
    "relation_seed": 0,
    "seat_wrote_a_plan": 13,
    "tier:refused": 13,
-   "value:None": 13
+   "value:None": 13,
+   "walked": 13,
+   "walked_differs": 0,
+   "walked_is_placed": 13
   },
   "fr b_current": {
    "certified_wrong": 0,
@@ -61,7 +73,10 @@
    "tier:plain": 25,
    "tier:refused": 13,
    "value:None": 13,
-   "value:True": 37
+   "value:True": 37,
+   "walked": 50,
+   "walked_differs": 0,
+   "walked_is_placed": 50
   },
   "fr b_ended_state": {
    "certified_wrong": 4,
@@ -74,7 +89,10 @@
    "tier:plain": 4,
    "tier:refused": 5,
    "value:None": 5,
-   "value:True": 7
+   "value:True": 7,
+   "walked": 12,
+   "walked_differs": 0,
+   "walked_is_placed": 12
   },
   "fr b_ended_statements": {
    "certified_wrong": 5,
@@ -86,7 +104,10 @@
    "tier:plain": 5,
    "tier:refused": 7,
    "value:None": 7,
-   "value:True": 5
+   "value:True": 5,
+   "walked": 12,
+   "walked_differs": 0,
+   "walked_is_placed": 12
   }
  },
  "refused_by_reason": {

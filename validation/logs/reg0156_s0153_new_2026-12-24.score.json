@@ -12,7 +12,10 @@
    "placement:placed": 210,
    "relation_placed_right": 210,
    "relation_seed": 0,
-   "seat_wrote_a_plan": 210
+   "seat_wrote_a_plan": 210,
+   "walked": 210,
+   "walked_differs": 0,
+   "walked_is_placed": 210
   },
   "en date of birth": {
    "answer:refused": 4,
@@ -24,7 +27,10 @@
    "placement:placed": 59,
    "relation_placed_right": 59,
    "relation_seed": 0,
-   "seat_wrote_a_plan": 59
+   "seat_wrote_a_plan": 59,
+   "walked": 59,
+   "walked_differs": 0,
+   "walked_is_placed": 59
   },
   "en place of birth": {
    "answer:refused": 1,
@@ -35,7 +41,10 @@
    "placement:placed": 60,
    "relation_placed_right": 60,
    "relation_seed": 0,
-   "seat_wrote_a_plan": 60
+   "seat_wrote_a_plan": 60,
+   "walked": 60,
+   "walked_differs": 0,
+   "walked_is_placed": 60
   },
   "fr date of birth": {
    "answer:refused": 31,
@@ -47,7 +56,10 @@
    "placement:placed": 31,
    "relation_placed_right": 31,
    "relation_seed": 0,
-   "seat_wrote_a_plan": 31
+   "seat_wrote_a_plan": 31,
+   "walked": 31,
+   "walked_differs": 0,
+   "walked_is_placed": 31
   },
   "fr place of birth": {
    "answer:changed_fact": 1,
@@ -59,7 +71,10 @@
    "placement:placed": 60,
    "relation_placed_right": 60,
    "relation_seed": 0,
-   "seat_wrote_a_plan": 60
+   "seat_wrote_a_plan": 60,
+   "walked": 60,
+   "walked_differs": 0,
+   "walked_is_placed": 60
   }
  },
  "refused_by_reason": {

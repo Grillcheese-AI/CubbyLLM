@@ -141,9 +141,10 @@ def run(set_path: str, out: str, row: str) -> None:
     if not data_dir("wikidata_cache").is_dir():          # one (master's root, not its data root): stop before boot
         raise SystemExit(f"CUBBY_DATA holds no wikidata_cache ({data_dir()}): point it at master's data root")
     import subprocess
+    status = subprocess.run(["git", "status", "--porcelain"], cwd=ROOT, capture_output=True, text=True).stdout.splitlines()
     meta = {"row": row, "preset": __import__("served_preset").record(), "python": os.path.basename(os.path.dirname(os.path.dirname(sys.executable))), "version": sys.version, "set_sha256": SET_SHA,
             "commit": subprocess.run(["git", "rev-parse", "HEAD"], cwd=ROOT, capture_output=True, text=True).stdout.strip(),
-            "dirty": bool(subprocess.run(["git", "status", "--porcelain"], cwd=ROOT, capture_output=True, text=True).stdout.strip()),
+            "dirty": bool(status), "dirty_files": status,     # Cowork 20:07: which files, an earlier read's logs or code
             "flags": {k: v for k, v in sorted(os.environ.items()) if k.startswith("CB_")}, "started": time.strftime("%Y-%m-%d %H:%M:%S")}
     pathlib.Path(out).with_suffix(".meta.json").write_text(json.dumps(meta, indent=1) + "\n", encoding="utf-8")
     done = {json.loads(x)["id"] for x in open(out, encoding="utf-8")} if os.path.exists(out) else set()

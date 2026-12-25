@@ -363,7 +363,7 @@ matches the score files on every line but one, which the score files don't hold 
     sets are 0 by construction. `tests/serve/test_store_client_no_typo.py` pins it. The rule has nothing to guard
     yet, and goes where a typo hit is first read.
 - **Acceptance (2026-12-24, 18:13-19:37 on the card, Code A's pilot on 6 CPU threads).** The 360 (sha256
-  `1d7fe990…e3e0`) read from a clean worktree at `a1ff2197` (the freeze `1b2dc033`; only `validation/` after it),
+  `1d7fe990…e2e0`) read from a clean worktree at `a1ff2197` (the freeze `1b2dc033`; only `validation/` after it),
   the base arm (`CB_PLACE_SUBJECT`) then both flags, scored by `validation/relation_0156_score.py` (the new arm
   `--against` the base). Logs `validation/logs/acc0156_{base,new}_2026-12-24.{jsonl,meta.json,score0156.json}`. The
   `dirty: true` in the new arm's and the regression reads' meta is the base arm's own untracked logs: no tracked
@@ -436,3 +436,57 @@ matches the score files on every line but one, which the score files don't hold 
   - the one certified wrong is a right city under another world's name;
   - the four inner-word seeds are `normalize`'s article strip.
   - Both flags stay off for users in any case.
+- **Cowork's five asks after the verdict (20:07), all offline.**
+  1. **The walked line.** The history files were kept, in the frozen worktree. Put beside the reads, they make
+     the frozen scorers count the line; nothing else in the score files changes. Scores recommitted.
+     - **Counts:** both flags 262 of 262 walked = placed; base 168 of 171. The base's 3 walked a relation word
+       into the entity, all refused ("nazianzus the elder", "birth of emmy the great", "birth of pierre le gros
+       the younger").
+     - **Regression reads:** 149/149, 210/210, 254/254.
+     - **The history files** (2-8 MB each, not committed, as no read's was), sha256:
+       - `acc0156_base` `45360f15…e7a9`; `acc0156_new` `bf08a4ed…9bbf`;
+       - `reg0156_a0154_new` `dabcdc24…53d8`; `reg0156_b0150_new` `2be5ec82…489e`; `reg0156_s0153_new` `f49f74f5…d654`;
+       - `dev0156_acc0154_new` `9b1013cc…c456`.
+  2. **The "Hereford England" row is wikikg's** (the wiki world, `$CUBBY_DATA/wikikg/triplets.parquet`, the Hub's
+     `AutomatedScientist/wikikg-trajectories`, MIT).
+     - The triple is `HughDespenserTheYounger DIED_IN HerefordEngland`; the world splits the CamelCase into the
+       template fact.
+     - **Size:** 365,923 triples (121,041 subjects, 2,902 relations), built into 551,661 facts with the inverses
+       (the boot log).
+     - **Why it came before the store:** the bench's `served` row mounts no store world for the walk
+       (`CB_WD_STORE` off, as in the served preset). With `--ask` the walk's world is the wiki world, which
+       `cli.py` mounts by default, then the live source. The store serves only the two placements. The relation
+       placed by id (P20) is checked against the store, but the walk goes by the wording, and wikikg's rows carry
+       no ids. A hit there ends the walk before the live source is asked.
+     - **With both flags off the path is the same:** neither flag touches the world chain.
+     - **The base arm's 10 answers with no fetched fact:** 9 came from live Wikidata, learned on the turn. The
+       bench's `fetched()` keeps only facts whose relation is the seat's own wording ("lieu de naissance", "birth
+       date"), not the learned fact's ("place of birth"), so it missed them. The tenth is the Hereford row, from
+       wikikg in both arms.
+  3. **The seed from the placed name** (`validation/seeds_0156.py`, log `seeds_0156_2026-12-24.json`).
+     - **How many:** on the 1,140 spent questions and the 360, 12 placed names lose a leading article at the seed
+       (0152: 2, 0154: 2, the 360: 8).
+     - **As placed, each names its own item.** "The Gambia" names Q1005 and one other; the other 11 name only
+       their own.
+     - **Stripped (the store's lookup, exact or folded):**
+       - "The Gambia" -> `gambia` still holds Q1005, among 7;
+       - 7 name nothing ("j cole iii" and "lee bentley iii", 0154's two, among them; "kiffness", "p barrett",
+         "nesamony", "nyein phyu", "k m rabiul hassan");
+       - 3 name another item only: `zhaoqing` 9 items, `austin tate` Q15994776, `b morris` Q4964812.
+     - **In the reads:** of the 8 in the 360, 4 were seeded (1 right, 3 refused) and 4 got no plan from the seat;
+       0154's two got no plan either.
+     - **Where a fix goes:** the seed is made at `ask.py:247` (`emitted_plan(program, normalize)`). The walk's
+       lookups key by `normalize` too (the wiki index, `Stores._Index.about`), so keeping the article at the
+       seed alone doesn't reach the item there. Handing the walk the placed item's id, when the store names one
+       item by the name as placed, would.
+     - Not built.
+  4. **A stopped placement's seed.**
+     - **On the 1,140 spent questions,** rule 7 stops none.
+     - **On the 360** it stops the 10 initial-made names. The seat seeded 8 of them nothing (6 `no_plan`, 2
+       `$N1`). It seeded "m" for "M. Gunjan Walia" and walked "m", and seeded "j manuele spadi" and walked the
+       whole made name; both were refused (`retrieval_exhausted`), the same in both arms.
+     - "A stopped placement refuses without walking" would change those 2 walks to refusals and nothing else on
+       these sets. Not built.
+  5. **The bench's meta names the dirty files** (`dirty_files`, the porcelain lines; `dirty` kept). The set's
+     hash ends "…e2e0": the Report is corrected. The commit messages of `a1ff2197` and `ba167e41` keep "…e3e0";
+     history is not rewritten.
