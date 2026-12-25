@@ -1,5 +1,5 @@
 # 0158 — Nothing is left after the placed name
-status: open; taker: Code C; built and frozen at `d06c5003`, the freeze lifted for ruling 9 (rule 2 made narrower); no salt given yet
+status: open; taker: Code C; rulings 9 to 12 built at `173754b0`, the development read running; then the freeze and the salt
 written: 2026-12-25 by Cowork · follows: 0157 (read, not passed), 0156, 0153 · hypothesis: H-E15 (the host places every entity)
 
 ## Why
@@ -151,6 +151,24 @@ all 1,200 whole.
     - No floor reads it. The line on a wrong answer certified reads it, and so does the line on answers without
       an id. Reported: placed, stopped, answered right, refused, by language.
     - **Tests, added:** the four shapes above are placed as they were before this order.
+11. **Two guards Code C built beyond ruling 9's words (`173754b0`), approved 2026-12-25 before the freeze:**
+    - **Rule 2's reach also ends at the sentence's end** (". ", "? " or "! "; an initial's period is not one).
+      Without it "Tell me about Marie Curie. Where was she born?" was stopped on "Where".
+    - **Rule 3 takes a period that can end the sentence only where the name without it is no store label.** This
+      one is about a wrong item, not a refusal. The store holds "Victor Hugo." as another item's label
+      (Q56734848; Victor Hugo is Q535). At `d06c5003`, under ruling 3 as Cowork approved it, "What was the place
+      of birth of Victor Hugo." was placed on that other item. "John Wolfe Jr." is still placed whole: "John
+      Wolfe Jr" is no label.
+    - **Counted offline on the six spent sets:** against the tree before this order, exactly the six listed rows
+      change. Against `d06c5003`, 8 made names lose a mark in their trace; placement and stop are unchanged.
+    - "Where was Victor Hugo, the Younger, born?" is now stopped on "Younger". That is the rule doing its work.
+12. **The tenth class, two points (2026-12-25):**
+    - **The French template follows the item's sex** as the store states it (P21): "est-il né" or "est-elle
+      née". A label whose item states neither is passed over.
+    - **Known, and not this order's:** in "Où X est-il né ?" the placement takes "Où X" as its span. 0153's trim
+      keeps a capitalised French question word that starts the question; its list of such words is English. The
+      class reports it. It goes to the order on question shapes, with a proposal that needs no list: a
+      sentence's first word is part of the name only where the store holds the label with it.
 
 ## Constraints
 - Rules in `CLAUDE.md` hold (flag-gated, < 300 lines a file, `__wiring__`, tests pin the claim, 0 wrong spoken).
