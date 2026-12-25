@@ -29,3 +29,16 @@ def test_each_kind_takes_5_a_language_and_relation():
 def test_the_tenth_class_asks_with_the_verb_after_the_name():
     assert B.TENTH_ASK["en"].format(s="Ann Lee") == "Where was Ann Lee born?"
     assert B.TENTH_ASK["fr"].format(s="Ann Lee") == "Où Ann Lee est-il né ?"
+
+
+def test_the_french_template_follows_the_item_s_sex():
+    class St:
+        def __init__(self, *vals):
+            self.vals = vals
+
+        def truthy(self, qid, pid):
+            return [{"value": {"entity": v}} for v in self.vals] if pid == 21 else []
+    assert B.sex(St("Q6581097"), "Q1") == "fr" and B.sex(St("Q6581072"), "Q1") == "fr_f"
+    assert B.sex(St(), "Q1") is None and B.sex(St("Q48270"), "Q1") is None                 # neither: passed over
+    assert B.sex(St("Q6581097", "Q6581072"), "Q1") is None
+    assert B.TENTH_ASK["fr_f"].format(s="Ann Lee") == "Où Ann Lee est-elle née ?"

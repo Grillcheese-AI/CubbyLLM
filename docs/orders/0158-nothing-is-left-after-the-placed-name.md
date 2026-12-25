@@ -1,5 +1,5 @@
 # 0158 — Nothing is left after the placed name
-status: in progress (Code C, 2026-12-25); taker: Code C; rulings 9 and 10 built (two guards beyond ruling 9's words, put to Cowork), the development read again
+status: in progress (Code C, 2026-12-25); taker: Code C; frozen again (rulings 9 to 11 built, the development read held every line), the salt is Cowork's
 written: 2026-12-25 by Cowork · follows: 0157 (read, not passed), 0156, 0153 · hypothesis: H-E15 (the host places every entity)
 
 ## Why
@@ -363,3 +363,27 @@ all 1,200 whole.
   - **Seen on the way, for the tenth class's French half:** 0153's trim keeps a capitalised French question word
     that starts the question in the run ("Où Victor Hugo"; `_CAP_STOP` is English). So the French half will mostly
     be placed as "Où X", with rule 2 on or off. It reads that too.
+  - **Ruling 11 (Cowork, 01:39): yes to both guards; the French template follows the item's sex.**
+    - The template is "est-il né" or "est-elle née", as the store's P21 reads it (male Q6581097, female
+      Q6581072).
+    - A French label whose item states neither, or both, is passed over (`relation_set_0158.sex`).
+    - Dry-built again with a throwaway salt: 430, the tenth class's French half gendered. Nothing was read on it,
+      and it is set aside.
+  - **The development read again** (Code C, 2026-12-25, 01:36 to 01:53):
+    - 0157's 360 with both flags, from a clean worktree at `173754b0` (the code at the freeze), under the card's
+      lock; meta clean.
+    - Against `acc0157_new`
+      ([`dev0158b_r0157_new_2026-12-25.score0158.json`](../../validation/logs/dev0158b_r0157_new_2026-12-25.score0158.json)):
+      - right 275 of 340 (272 at 0157), certified wrong 0 of 360;
+      - a word of a placed name seeded 0, a relation's words 0;
+      - the added line 0 of 275, made names said 0 of 20;
+      - right there and refused here 0, new wrong 0.
+    - **The same 3 rows changed, all listed, all now right:** `r_title_d07`, `r_frame_last_13` and
+      `r_frame_last_16`.
+    - Against the first development read (`569cc425`): 0 rows changed.
+    - **0154's lines on its 300:** as the first read.
+    - **Floors:** the lowest class has 39 of 50; the seventh class has 34 of 40.
+    - **The rest:**
+      - 292 id reads, all live;
+      - turn median 2.91 s, against 2.47 s for the first read (the same 3 rows; the card alone both times);
+      - history sha256 `f74521d5…c868`, kept beside the read, not committed.

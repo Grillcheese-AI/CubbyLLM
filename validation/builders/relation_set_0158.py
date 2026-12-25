@@ -7,7 +7,8 @@ of 20 made names), and
   part (`end_bracket`), as `counts_0158.end_kind` reads a label's end; 5 a language and relation of each kind (place
   and date of birth), each label naming one item;
 - **a tenth class of 20, reported only** (`verb_after`, ruling 10): the verb after the name, 10 "Where was X born?" and
-  10 "Où X est-il né ?" (the ruling's words), on plain two-word labels that name one item.
+  10 "Où X est-il né ?" or "Où X est-elle née ?" as the item's sex in the store (P21) reads (ruling 11; a French label
+  whose item states neither male nor female is passed over), on plain two-word labels that name one item.
 The spent sets' people are out. The salt is Cowork's, given after the freeze.
 
     python -I validation/builders/relation_set_0158.py <entities_all.jsonl> <out dir> --salt <salt> --spent <set> ...
@@ -33,7 +34,8 @@ from counts_0158 import end_kind  # noqa: E402
 __wiring__ = "STANDALONE"
 
 NINTH = {"an abbreviation with a period": "end_abbr", "a bracketed part": "end_bracket"}
-TENTH_ASK = {"en": "Where was {s} born?", "fr": "Où {s} est-il né ?"}         # ruling 10: the verb after the name
+TENTH_ASK = {"en": "Where was {s} born?", "fr": "Où {s} est-il né ?", "fr_f": "Où {s} est-elle née ?"}   # rulings 10, 11
+SEX = {"Q6581097": "fr", "Q6581072": "fr_f"}                               # P21: male, female
 SLOTS = [(lang, pid) for pid in (19, 569) for lang in ("en", "fr")]       # j % 4: 5 a language and relation in 20
 
 
@@ -107,6 +109,12 @@ def build_jr(st, cand: dict, used: set) -> list:
     return out
 
 
+def sex(st, qid: str) -> str | None:
+    """The French template the item's sex (P21) reads: "fr" (male), "fr_f" (female), None if it states neither or both."""
+    forms = {SEX.get((x.get("value") or {}).get("entity")) for x in st.truthy(qid, 21)}
+    return next(iter(forms)) if len(forms) == 1 and None not in forms else None
+
+
 def build_tenth(st, cand: dict, used: set) -> list:
     """Ruling 10's tenth class: place of birth, the verb after the name, the two languages in turn (r_verb_after_00-19)."""
     out, cls = [], "verb_after"
@@ -116,10 +124,11 @@ def build_tenth(st, cand: dict, used: set) -> list:
         for qid, label in pools[lang]:
             if qid in used:
                 continue
-            truth = L.a_fits(st, cls, qid, label, 19)
+            form = lang if lang == "en" else sex(st, qid)
+            truth = form and L.a_fits(st, cls, qid, label, 19)
             if truth:
                 used.add(qid)
-                out.append({**R6._row(st, cls, j, lang, qid, label, 19, truth), "text": TENTH_ASK[lang].format(s=label)})
+                out.append({**R6._row(st, cls, j, lang, qid, label, 19, truth), "text": TENTH_ASK[form].format(s=label)})
                 break
         else:
             raise SystemExit(f"{cls}: the candidates ran out at question {j}")
