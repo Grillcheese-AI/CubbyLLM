@@ -756,3 +756,22 @@ use all the data we can for the prototype which is still not public".
   and the corpus the same for both arms.** Pinned by `tests/validation/test_pair_batches_0144.py`: two corpora with
   one seed draw the same windows with a tied and a separate model built between the draws; two real trainer runs of
   the two arms at `CB_STEPS=10` log the same phase at every step.
+- **Guard 2, the CPU pilot: met** (Code A, 2026-12-24 16:10 to 12-25 00:10; log
+  [`pilot0144_2026-12-24.json`](../../validation/logs/pilot0144_2026-12-24.json), every logged step in
+  [`pilot0144_metrics_2026-12-24.jsonl`](../../validation/logs/pilot0144_metrics_2026-12-24.jsonl)). The pilot shape
+  (d 512, L 8, tied, 90.6M) from `5b10f642`, `CB_NO_GRILLY=1` (grilly never imported) and `CB_CARD_LOCK=0`.
+  - **The resume:** a hard kill at step 33 and a restart from the step-30 checkpoint; step 31 carried on (loss
+    11.526 at learning rate 6.2e-5, after 11.493 at 6.0e-5), on the same batches.
+  - **Sized at step 70:** 39.9 s a step, 681 steps; the warm-up ends at 300 and the decay starts after 544, as
+    sized (logged at 310 and 550, one log line every 10 steps). Train loss: 11.76 at step 1, 9.94 at 50, 7.97 at 100,
+    6.91 at 300, 6.19 at 500, 5.89 at 680.
+  - **Validation (mix):** 6.953 at step 250, 6.042 at 500, **5.708 at 681**. Facts 5.41, 4.73, 4.32; books 7.22,
+    6.67, 6.45.
+  - **No NaN or inf loss.** Peak memory 6.71 GiB private in both sessions, the checkpoint saves included. 204 to
+    452 tok/s, median 404, the slowest windows holding a validation. The final checkpoint is 362,605,938 bytes;
+    the resume and stable-end checkpoints are 1.09 GB.
+  - **Found on the way:** a session resumed before the run was sized got a fresh `CB_HOURS` budget. It is fixed in
+    the trainer (the budget less `hours_before`), pinned by `tests/validation/test_hours_resume_0144.py`. Without the
+    fix the test's resumed run sizes itself to 893,127 steps; with it, to end at once.
+  - **Not measured:** the served brain's night beside the pilot. No brain server was up, and the stack's config
+    sets no `CB_NAPS`.

@@ -1,0 +1,95 @@
+{
+ "order": "0144",
+ "guard": "2 (the CPU pilot)",
+ "commit": "5b10f642",
+ "shape": {
+  "d": 512,
+  "L": 8,
+  "heads": 8,
+  "kv_heads": 2,
+  "tie_embed": true,
+  "params_trainable": "90.6M"
+ },
+ "flags": "CB_NO_GRILLY=1 CB_CARD_LOCK=0 CB_FUSED_CE=1 CB_S=2048 CB_TOKENS_PER_STEP=16384 CB_MICRO=1 CB_CKPT_MIN=20 CB_HOURS=8 (7.6 after the resume)",
+ "sessions": [
+  {
+   "start": "2026-12-24 16:10",
+   "end": "16:31 (hard kill at step 33)",
+   "checkpoint": "step 30 at 16:30:31, 1,087,566,140 bytes",
+   "peak_private_gib": 6.71
+  },
+  {
+   "start": "16:31",
+   "resumed_at_step": 30,
+   "end": "2026-12-25 00:09:56",
+   "exit": 0,
+   "peak_private_gib": 6.71
+  }
+ ],
+ "resume": {
+  "step_30_loss": 11.493,
+  "step_31_loss": 11.526,
+  "lr_30": 6e-05,
+  "lr_31": 6.2e-05
+ },
+ "sized": {
+  "at_step": 70,
+  "s_per_step": 39.93,
+  "steps": 681,
+  "warmup_to": 300,
+  "decay_from": 544
+ },
+ "phases_logged": {
+  "warm": 1,
+  "stable": 310,
+  "decay": 550
+ },
+ "train_loss": {
+  "1": 11.76,
+  "50": 9.942,
+  "100": 7.973,
+  "200": 7.672,
+  "300": 6.905,
+  "400": 6.643,
+  "500": 6.19,
+  "600": 6.143,
+  "680": 5.886
+ },
+ "val": {
+  "250": {
+   "mix": 6.9527,
+   "books": 7.22,
+   "wikipedia": 7.79,
+   "facts": 5.41,
+   "arxiv": 8.06
+  },
+  "500": {
+   "mix": 6.0416,
+   "books": 6.67,
+   "wikipedia": 7.14,
+   "facts": 4.73,
+   "arxiv": 7.53
+  },
+  "681": {
+   "mix": 5.708,
+   "books": 6.45,
+   "wikipedia": 6.93,
+   "facts": 4.32,
+   "arxiv": 7.27
+  }
+ },
+ "nan_or_inf_losses": 0,
+ "tok_s": {
+  "min": 204,
+  "median": 404,
+  "max": 452
+ },
+ "grilly": "attempts: none | loaded: False",
+ "checkpoints_bytes": {
+  "final": 362605938,
+  "latest": 1087566332,
+  "stable_end": 1087567600
+ },
+ "served_brain_night": "none ran: no brain server was up and the stack's config sets no CB_NAPS",
+ "machine": "shared: Code C's registered reads ran on the card 18:13-19:37, 21:09-22:05 and 22:15-23:58"
+}
