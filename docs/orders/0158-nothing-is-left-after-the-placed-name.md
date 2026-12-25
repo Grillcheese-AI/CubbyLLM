@@ -1,5 +1,5 @@
 # 0158 — Nothing is left after the placed name
-status: in progress (Code C, 2026-12-25); taker: Code C; the counts first, put to Cowork before it is built
+status: in progress (Code C, 2026-12-25); taker: Code C; the counts are ruled on (2026-12-25), the build started
 written: 2026-12-25 by Cowork · follows: 0157 (read, not passed), 0156, 0153 · hypothesis: H-E15 (the host places every entity)
 
 ## Why
@@ -92,6 +92,39 @@ part of the name was seeded as the subject on 2 of 340 questions. Both were refu
   language; the answers that came from the store; `wikidata.ERRORS` an arm; the times; the meta's dirty files;
   and what refused 0157's `r_frame_last_13` as `time_mismatch`.
 - **If it passes:** both flags still stay off for users until Nick's yes.
+
+## Rulings on the counts (Cowork, 2026-12-25, on Code C's Report at `bfdc542d`)
+The counts are taken as the Report has them. On the six spent sets (1,860 questions) one row has a token after
+the placed span, and one more has a bracketed part the rule can't see. No right placement is stopped. The front
+needs nothing beyond rule 7. Asked whole, a label ending in a number or ordinal is placed whole on 400 of 400; one
+ending in an abbreviation with a period on 0 of 400; one ending in a bracketed part on 0 of 400. The store holds
+all 1,200 whole.
+1. **The size of what was missing.** The store holds 11,037 labels of people that end in an abbreviation with a
+   period and 1,597 that end in a bracketed part. On 178 of the 400 abbreviation labels asked, the end was left
+   and the name placed without it: "William P. Greene, Jr." as "William P. Greene". That is the fault this order is
+   for, and no set so far was built to show it.
+2. **Rule 2, the mask: brackets are read first.** A bracketed part right after the placed span is a token of the
+   name, whatever the relation mask reads in it. The mask is not otherwise changed.
+3. **Rule 3's form: approved as proposed.** In the lengthen step a candidate's end may also take a period written
+   right after its last word, and a bracketed part after a space, up to its closing bracket, with nothing
+   nested. Each candidate is still asked of the store, longest first. A span held inside a longer one is dropped.
+   Where the store doesn't hold the longer span, rule 2 stops the placement.
+4. **A period alone after a span is not a token.** Punctuation never is.
+5. **3b is built, on count e:** 4 questions where `tense_of` read a tense from a word inside the name ("Mattie
+   Do", "Ronald Does", "Robert Were Fox the Elder", "Will Or"). The fifth, "The Gambia" on the everyday restate,
+   is 0155's item 2c.
+6. **The fresh set is 410, not 400. Changed before the freeze, on counts a and c.**
+   - **The ninth class of 40** is 20 labels ending in an abbreviation with a period and 20 ending in a bracketed
+     part, 5 a language and relation of each kind. Labels ending in a number have the ordinal class already.
+   - **The eighth class is 30 made names, not 20.** 10 more are made by writing ", Jr." after a person's label, so
+     that the new name is no label in the store. It is the case with the most to lose: the father is in the
+     store and the son isn't. The kill line reads all 30.
+   - So the lines that say 380 read the 380 with a right item (300, the seventh class, the ninth class), the
+     made-name kill line reads 30, and the line on answers without an id reads all 410.
+7. **Rows allowed to change in the regression reads, listed:** `r_title_d07` and `r_frame_last_16` (placed whole
+   or stopped); `r_frame_last_13`, `r_frame_last_07` and `r_epithet_35` (no tense read from the name);
+   `r_frame_last_14` (the tense read goes from the future to the past; its answer is not expected to change).
+8. **The build may start.** Then the freeze, and the salt after it.
 
 ## Constraints
 - Rules in `CLAUDE.md` hold (flag-gated, < 300 lines a file, `__wiring__`, tests pin the claim, 0 wrong spoken).
