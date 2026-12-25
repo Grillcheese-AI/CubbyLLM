@@ -27,7 +27,7 @@ from bench_tier_0155 import ARMS, FLAGS  # noqa: E402
 
 __wiring__ = "STANDALONE"
 
-SET_SHA_PINNED = ""                                        # pinned after the freeze and Cowork's salt
+SET_SHA_PINNED = "984197f92bfd6c61ae77665242c379d506643d69e3aa98961f37cc93039247f9"   # built at 6c8ccafb, Cowork's salt cw0159-97795eee849c4cd2
 READ: list = []
 
 

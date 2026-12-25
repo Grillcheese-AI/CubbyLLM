@@ -1,0 +1,21 @@
+order 0159: the fresh set, built once at 6c8ccafb from a clean worktree, 11:35:19 to 11:37:05; salt cw0159-97795eee849c4cd2; unseen wordings sha256 2e1fa5e44ac0a5f6e95b06d1912d793a7ec992acd4c534ae28266480639aa43d (969 bytes); --spent: the eight sets and the look
+{'en': 1367652, 'fr': 1174387} people; 537499 items made of a material; 2503 spent pairs
+seen_ne: 30 of 30
+seen_mort: 30 of 30
+seen_inv: 30 of 30
+seen_noun: 30 of 30
+ctl_en: 20 of 20
+ctl_fr: 20 of 20
+present: 20 of 20
+date_ne: 20 of 20
+date_inv: 20 of 20
+date_noun: 20 of 20
+unseen_00: 10 of 10
+unseen_01: 10 of 10
+unseen_02: 10 of 10
+unseen_03: 10 of 10
+unseen_04: 10 of 10
+unseen_05: 10 of 10
+unseen_06: 10 of 10
+unseen_07: 10 of 10
+320 questions {'seen_ne': 30, 'seen_mort': 30, 'seen_inv': 30, 'seen_noun': 30, 'ctl_en': 20, 'ctl_fr': 20, 'present': 20, 'date_ne': 20, 'date_inv': 20, 'date_noun': 20, 'unseen': 80} $CUBBY_DATASETS\benches\fr_0159\acceptance\set.jsonl sha256 984197f92bfd6c61ae77665242c379d506643d69e3aa98961f37cc93039247f9
