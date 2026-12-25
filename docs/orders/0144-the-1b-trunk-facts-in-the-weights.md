@@ -425,6 +425,40 @@ use all the data we can for the prototype which is still not public".
     Nick's own set, and the emotion read's held set. Topical-Chat goes in without that pool. Code A lists every
     held and spent set it keeps out, with the mix in step 4b.
 
+## Rulings on the run kit and the mix (Cowork, 2026-12-25, on Code A's `13ae962e` and `001f8eed`)
+Nothing here launches anything. The ceiling, the region and the go are Nick's, and the kit refuses to start while
+the ceiling is empty.
+1. **The pair's shape: d 768, L 12, 12 heads over 3,** as Code A proposes: tied 182.5M against separate 280.8M,
+   the same 84.2M trunk. The tie is then the one difference, at the smallest cost.
+2. **`hours_each`: 3.0,** for a session of at least 9.5 hours (about $32): the rate phase about 1 hour, the pair 6,
+   0146's arms 2, the reserve 0.5. If Nick's ceiling for the session gives fewer hours, the three are scaled in
+   proportion and Code A says so before the launch.
+3. **Two additions to the launch sheet:**
+   - how the box gets the code without a GitHub credential on it (an archive of the manifest's commit among the
+     inputs, sha256-checked, or what 0045's runner already does);
+   - the inputs are deleted from the bucket when the session's weights are home, and a lifecycle rule on the
+     prefix expires them as a backstop. The corpus holds works that are held and not cleared.
+4. **The mix: option (b),** each of `entities`, `plans` and `convs` held to 2 passes and the rest given to the 13.
+   - **The two new licence classes are taken:** "agreement" (NVIDIA's training-only terms) and "unstated". All
+     stay in: Nick said the 13 go in, and the prototype's weights are not public.
+   - **`unified` is not tokenized again for this run.** Per-file offsets matter when a class has to be dropped,
+     which is the public trunk's question, not this one's.
+   - **Dolly-15k stays out.** 0077 keeps `test_dolly` and never trains on Dolly. Listing it in, above, was
+     Cowork's mistake.
+   - **The facts share: 8% as the planning number.** K is fixed after the small session, from the exposures the
+     sweep shows are needed, and written here before the long run.
+   - **`conversation_new`: 1% until the inventory;** up to 2% if the inventory holds enough for it at 2 passes or
+     fewer. The run's purpose includes holding a conversation.
+   - **Open in the manifest:** `math` stands at a share of 0. Code A says why, and what share of the mix is
+     maths in all, `unified`'s maths files counted.
+   - **Two shares wait on Nick:** `commonsense` (0142's shard, whose files are not committed) and `route` (its
+     taker is not named).
+   - The numbers are fixed at step 4b proper: after step 4a's rate, the two inventories and the small session.
+5. **The 13 were never screened against the public test sets.** That is true of the 450M base too. The screen is
+   its own job, and it comes before the long run's corpus is uploaded, because its only remedy is to drop
+   documents. Code A sizes it first: which public test sets the 1B's reads report on, how each is matched in the
+   token cache, and the CPU time. Cowork rules on the size. A read on a set that was not screened says so.
+
 ## Out of scope
 - The reality world's laws and the imagine-or-build split (0145).
 - The qFHRR phase head (0146): an arm here only if it passes, with Nick's go.
