@@ -41,10 +41,12 @@ Order 0158 (the same flag; Cowork's rulings on its counts), because 0157's read 
 placed whole: **2. nothing is left after the placed name** (a token shaped like a name's: ruling 9), and **3. a label is matched with its own end**. Rules 2,
 3, 6 and 7 are `place_span`'s. **3b. a placed name's words are not the question's grammar** (`unnamed`).
 
-Order 0159 (the same flag; Cowork's ruling 2c), because 0158's "Où Pierre Karleskind est-il né ?" was placed as "Où
+Order 0159 (the same flag, with `CB_STATEMENT_TIME=1` too: ruling 11; Cowork's ruling 2c), because 0158's "Où Pierre Karleskind est-il né ?" was placed as "Où
 Pierre Karleskind" on all 10 such rows: **a run from the question's first word loses that word** when it is a frame word
 the placement already reads (`_frame`) and the store holds no item by the whole run (`_ask_word_out`). Counted on the
 eight spent sets before it was built (`validation/span_count_0159.py`): 10 runs, each then on the row's own item.
+It runs only with the tier on (ruling 11): it serves the tier's inversion forms, and without them 0158's 430 lost
+no "Où" but moved 9 refusals to other reasons (`reg0159_r0158_place_2026-12-25`).
 
 `labels(text) -> bool`: the store's exact label-or-alias lookup, handed in by the server (`cubby_serve.build`: a
 pipe to `wdstore serve` of its own). `cubbyllm` opens nothing. Without it (no store on disk), the runs are still
@@ -178,7 +180,9 @@ def place(question: str, index_spans: list, labels=None) -> list:
         return bool(labels(text))
 
     raw = NameIndex([]); raw.raw = True                  # the runs alone, as NameIndex reads them
-    runs = _ask_word_out(question, raw.spans(question), label) if labels is not None else raw.spans(question)
+    from . import statement_time                       # order 0159, ruling 11: rule c only with the tier's forms
+    runs = _ask_word_out(question, raw.spans(question), label) if labels is not None and statement_time.on() \
+        else raw.spans(question)
     placed: list = []
     how = "runs" if runs else "scan" if labels is not None else "none"
     toks = _toks(question)

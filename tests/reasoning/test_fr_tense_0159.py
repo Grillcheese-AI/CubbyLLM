@@ -114,7 +114,8 @@ def names(q, store):
 
 @pytest.fixture
 def place(monkeypatch):
-    monkeypatch.setenv("CB_PLACE_SUBJECT", "1")
+    monkeypatch.setenv("CB_PLACE_SUBJECT", "1")                 # the stage: rule c runs with the tier on (ruling 11)
+    monkeypatch.setenv("CB_STATEMENT_TIME", "1")
     monkeypatch.setattr(P, "_REL", Rel())
 
 
@@ -134,6 +135,18 @@ def test_the_span_rule_needs_a_frame_word_first_and_a_store(place):
     assert P._ask_word_out("Où Victor Hugo est-il né ?", [("Où Victor Hugo", 0, 14)], lambda t: False) == \
         [("Victor Hugo", 3, 14)]
     assert names("Où Victor Hugo est-il né ?", None) == ["Où Victor Hugo"]                # no store: as before
+
+
+def test_ruling_11_the_three_flags_lose_ou_the_two_placement_flags_keep_it(monkeypatch):
+    """With the stage's three flags the run loses "Où"; with the two placement flags alone it keeps it, as 0158
+    read it (`71ba3358`, `acc0158_new`)."""
+    monkeypatch.setattr(P, "_REL", Rel())
+    for f in ("CB_PLACE_SUBJECT", "CB_PLACE_RELATION", "CB_STATEMENT_TIME"):
+        monkeypatch.setenv(f, "1")
+    assert names("Où Victor Hugo est-il né ?", store("victor hugo")) == ["Victor Hugo"]
+    monkeypatch.delenv("CB_STATEMENT_TIME")
+    assert names("Où Victor Hugo est-il né ?", store("victor hugo")) == ["Où Victor Hugo"]
+    assert names("Quand Victor Hugo est-elle morte ?", store("victor hugo")) == ["Quand Victor Hugo"]
 
 
 def test_the_span_rule_is_off_with_the_flag(monkeypatch):
