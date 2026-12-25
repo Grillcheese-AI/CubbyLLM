@@ -10,11 +10,10 @@ metrics, the state file. Three remotes with one face:
 checked by sha256 when the manifest knows it; both resume (a partial download is resumed by huggingface_hub, a
 retried upload is a retry). The state file ``pod_state.json`` is small JSON: ``read_state`` / ``write_state``.
 
-**A write is whole or not there:** each file goes to ``<name>.part`` (``.tmp`` for the local state) and is renamed
-over its name, so a kill leaves the old file or the new one, never half of one (S3's object is put whole). On Windows
-a rename over a file another process has open fails; ``_replace`` retries it for up to about 4 s. On Linux, the box's,
-the rename doesn't wait on readers. One process writes its state one writer at a time (``_STATE_LOCK``): the runner's
-main thread and its watcher overlap when the watcher's last upload outlasts the join's 600 s.
+**A write is whole or not there:** a file goes to ``<name>.part`` (``.tmp`` locally) and is renamed over its name, so
+a kill leaves the old file or the new one (an S3 object is put whole). Windows refuses a rename over a file another
+process has open: ``_replace`` retries it for about 4 s. A process writes its state one writer at a time, and the
+watcher changes the state only under ``STATE_LOCK``; the dump is retried past a change from outside the lock.
 
 Wired: WIRED (``run_pod.py``, ``pod_phases.py``).
 """
@@ -49,16 +48,20 @@ def redact(text: str) -> str:
     return re.sub(r"hf_[A-Za-z0-9]{20,}", "<HF_TOKEN>", out)
 
 
-def _replace(src: str, dst: str, tries: int = 20) -> None:
-    """``os.replace``, retried while Windows refuses it (``dst`` open in another process: a reader of the state)."""
+def _retried(fn, exc, tries: int, wait: float):
+    """``fn()``, retried while it raises ``exc``, ``wait * k`` seconds before the k-th retry."""
     for k in range(tries):
         try:
-            os.replace(src, dst)
-            return
-        except PermissionError:
+            return fn()
+        except exc:
             if k == tries - 1:
                 raise
-            time.sleep(0.02 * (k + 1))
+            time.sleep(wait * (k + 1))
+
+
+def _replace(src: str, dst: str, tries: int = 20) -> None:
+    """``os.replace``, retried while Windows refuses it (``dst`` open in another process: a reader of the state)."""
+    _retried(lambda: os.replace(src, dst), PermissionError, tries, 0.02)
 
 
 class FolderRemote:
@@ -242,16 +245,18 @@ def read_state(remote, local_dir: str) -> dict:
     return {"phase": None, "done": [], "arm": None, "last_step_uploaded": {}, "preemptions": 0, "card": None}
 
 
-_STATE_LOCK = threading.Lock()
+STATE_LOCK = threading.RLock()                       # every change to the state from the watcher's thread, and the write
 
 
 def write_state(remote, local_dir: str, state: dict) -> None:
     local = os.path.join(local_dir, STATE)
     os.makedirs(local_dir, exist_ok=True)
-    with _STATE_LOCK:                                # two writers would share the .tmp: one renames the other's half
+    with STATE_LOCK:                                # two writers would share the .tmp: one renames the other's half
         state["updated"] = time.strftime("%F %T")
+        # a dict that changes size during the dump raises: the main thread, past a timed-out join, changes it unlocked
+        text = _retried(lambda: json.dumps(state, indent=1), RuntimeError, 50, 0.001)
         with open(local + ".tmp", "w", encoding="utf-8") as f:
-            json.dump(state, f, indent=1)
+            f.write(text)
         _replace(local + ".tmp", local)
         remote.put(local, STATE)
 
@@ -289,4 +294,5 @@ class Uploader:
         self._t.join(timeout=60)
 
 
-__all__ = ["FolderRemote", "HfRemote", "S3Remote", "Uploader", "fetch", "open_remote", "read_state", "redact", "sha256", "write_state"]
+__all__ = ["FolderRemote", "HfRemote", "S3Remote", "Uploader", "fetch", "open_remote", "read_state", "redact", "sha256",
+           "STATE_LOCK", "write_state"]

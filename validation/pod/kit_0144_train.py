@@ -25,8 +25,8 @@ import sys
 import time
 
 import pod_phases as P
-from pod_remote import sha256, write_state
-from pod_train import Watcher
+from pod_remote import STATE_LOCK, sha256, write_state
+from pod_train import Watcher, checked
 
 __wiring__ = "WIRED"
 
@@ -150,13 +150,14 @@ class KitWatcher(Watcher):
     every_state_s = 300.0                            # the clock reaches the remote at least this often
 
     def once(self) -> None:
-        self.ctx.clock.tick()
+        with STATE_LOCK:
+            self.ctx.clock.tick()
         super().once()
         if time.time() - getattr(self, "_wrote", 0.0) >= self.every_state_s:
             write_state(self.ctx.remote, self.ctx.work, self.ctx.state)
             self._wrote = time.time()
         pt = os.path.join(self.ctx.run_dir(self.arm), f"k0144_{self.arm}_stable_end.pt")
-        done = self.ctx.state.setdefault("stable_end_uploaded", {})
+        done = self.ctx.state.get("stable_end_uploaded") or {}
         try:
             side = json.load(open(pt + ".json", encoding="utf-8"))
         except (OSError, ValueError):
@@ -165,7 +166,8 @@ class KitWatcher(Watcher):
             return
         for f in (pt, pt + ".json"):
             self.ctx.remote.put(f, f"runs/{self.arm}/{os.path.basename(f)}")
-        done[self.arm] = {"step": side["step"], "at": time.strftime("%F %T")}
+        with STATE_LOCK:
+            self.ctx.state.setdefault("stable_end_uploaded", {})[self.arm] = {"step": side["step"], "at": time.strftime("%F %T")}
         write_state(self.ctx.remote, self.ctx.work, self.ctx.state)
         P.say(self.ctx, f"uploaded {self.arm}'s stable-phase end (step {side['step']})")
 
@@ -181,6 +183,7 @@ def train_one(ctx, arm: str, env: dict) -> bool:
     finally:
         w.stop.set()
         w.join(timeout=600)
+    checked(w, arm)
     if not os.path.exists(final):
         P.say(ctx, f"{arm}: the trainer stopped before its final (the clock, or a failure); rerun resumes from the newest slot")
         return False

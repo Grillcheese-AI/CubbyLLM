@@ -19,7 +19,7 @@ import threading
 import time
 
 from pod_phases import REPO, base_env, run, say
-from pod_remote import write_state
+from pod_remote import STATE_LOCK, write_state
 
 __wiring__ = "WIRED"
 
@@ -29,12 +29,18 @@ TALK = dict(epochs="1", batch="32", lr="2e-4", rank="16", alpha="32", max_len="1
 
 
 class Watcher(threading.Thread):
-    """Uploads a new checkpoint slot as soon as its sidecar says it is whole; the metrics and the logs with it."""
+    """Uploads a new checkpoint slot as soon as its sidecar says it is whole; the metrics and the logs with it. It
+    changes the state only under ``STATE_LOCK``. A failed pass is said, counted in ``state['watcher']`` and retried;
+    uploads failing ``give_up_s`` on end, or the thread dying, end the trainer and leave ``verdict``, which the arm's
+    runner raises (``checked``): a run that can't save its slots trains for nothing, so the kit stops the box."""
+
+    give_up_s = 1200.0
 
     def __init__(self, ctx, arm: str, every_s: float) -> None:
         super().__init__(daemon=True)
         self.ctx, self.arm, self.every_s, self.stop = ctx, arm, every_s, threading.Event()
         self.seen = (ctx.state.get("last_step_uploaded") or {}).get(arm, {}).get("step", -1)
+        self.verdict, self.failing_since = None, None
 
     def slots(self) -> list[tuple[int, str]]:
         out = []
@@ -61,21 +67,49 @@ class Watcher(threading.Thread):
             for lg in glob.glob(os.path.join(self.ctx.logs, f"train_{self.arm}*.log")):
                 self.ctx.remote.put(lg, "logs/" + os.path.basename(lg))
             self.seen = step
-            self.ctx.state.setdefault("last_step_uploaded", {})[self.arm] = {
-                "step": step, "files": [rel + os.path.basename(f) for f in files], "at": time.strftime("%F %T")}
+            with STATE_LOCK:
+                self.ctx.state.setdefault("last_step_uploaded", {})[self.arm] = {
+                    "step": step, "files": [rel + os.path.basename(f) for f in files], "at": time.strftime("%F %T")}
             write_state(self.ctx.remote, self.ctx.work, self.ctx.state)
             say(self.ctx, f"uploaded {self.arm} step {step}")
 
+    def failed(self, e: Exception, final: bool = False) -> None:
+        now = time.time()
+        self.failing_since = self.failing_since or now
+        with STATE_LOCK:
+            w = self.ctx.state.setdefault("watcher", {}).setdefault(self.arm, {"failed_passes": 0})
+            w.update(failed_passes=w["failed_passes"] + 1, last_error=str(e)[-500:], at=time.strftime("%F %T"))
+        say(self.ctx, f"{'final upload pass' if final else 'upload'} failed: {e}")
+        if not final and now - self.failing_since >= self.give_up_s:     # (the final pass: the runner uploads the final)
+            self.end(f"uploads failed for {(now - self.failing_since) / 60:.0f} min: {e}")
+
+    def end(self, why: str) -> None:
+        self.verdict = self.verdict or why
+        child = getattr(self.ctx, "child", None)
+        if child is not None and child.poll() is None:
+            child.terminate()
+
     def run(self) -> None:
-        while not self.stop.wait(self.every_s):
+        try:
+            while not self.stop.wait(self.every_s):
+                try:
+                    self.once()
+                    self.failing_since = None
+                except Exception as e:               # noqa: BLE001 -- the training goes on; the next pass retries
+                    self.failed(e)
             try:
                 self.once()
-            except Exception as e:                   # noqa: BLE001 -- the training goes on; the next pass retries
-                say(self.ctx, f"upload failed, retrying next pass: {e}")
-        try:
-            self.once()
-        except Exception as e:                       # noqa: BLE001
-            say(self.ctx, f"final upload pass failed: {e}")
+            except Exception as e:                   # noqa: BLE001
+                self.failed(e, final=True)
+        except BaseException as e:                   # the thread dies (a failing say, a disk full): the trainer ends
+            self.end(f"the watcher died: {e!r}")
+            raise
+
+
+def checked(w: Watcher, arm: str) -> None:
+    """After the trainer: the watcher's verdict ends the arm in words (the kit records it and stops the box)."""
+    if w.verdict:
+        raise SystemExit(f"{arm}: {w.verdict}")
 
 
 def grow_step0(ctx, env: dict) -> str:
@@ -123,6 +157,7 @@ def train_arm(ctx, arm: str) -> bool:
     finally:
         w.stop.set()
         w.join(timeout=600)
+    checked(w, arm)
     if not os.path.exists(final):
         say(ctx, f"{arm}: the trainer stopped before its final; rerun resumes from the newest slot")
         return False
