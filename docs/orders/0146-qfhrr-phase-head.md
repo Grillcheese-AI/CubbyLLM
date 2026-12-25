@@ -156,6 +156,18 @@ target, as this order asks (inbox, 02:36). Nothing has run. Ruled by Cowork the 
          half the chance the line is read at all.
        - Ten more minutes cost less than a dollar. Past 2 h 30 min the drop rule above holds.
   4. **Every run reads the same mentions** of the dev split and of the held-out split.
+     - **Amended 07:20, on item 3's build (Code A, inbox 07:07; `qfhrr_targets_0146_2026-12-25.json`):**
+       - **"Seen" is the run's own.** The line reads the items the run trained on, from a bitmap the hook writes.
+         The build's seen (its whole train split) is reported beside. A run reads about 3% of the shard, so a
+         quarter to a third of the build-seen line is items the run never trained on.
+         - A control has no head. It reads by its seed's first joint run's bitmap. The kit records each run's
+           bitmap hash and says so if two arms of a seed differ.
+         - The control's read on the pair's tied trunk reads by the bitmap of the P head trained on that trunk.
+       - **The read draws from the line, not from every mention.** A split's mentions are put in one seeded
+         order (seed 146). A run reads the first 20,000 on its line, the first 1,000 on shared texts and the
+         first 1,000 on items it never saw. Of all held-out mentions only 28% are on the line, so 20,000 drawn
+         from every mention would leave about 5,600 for it.
+       - So the arms of a seed read the same mentions, and two seeds mostly the same.
 - **How the lines are read** (written before any run; the gates and the kills stay as registered):
   - **By seed.** An arm meets a line when both seeds meet its gate. It is killed on a line when both seeds are
     under its kill. Anything else is between, and Cowork rules with the numbers.
@@ -167,6 +179,19 @@ target, as this order asks (inbox, 02:36). Nothing has run. Ruled by Cowork the 
     seeds' block agreement on dev; a tie takes 0.3. The arm proposed for the 1B is named from the dev numbers.
   - **An arm passes** when it meets the token loss, the concept and the confidence lines. The order passes when a
     joint arm (P or C) does.
+- **Open before any run: which mentions the concept line reads (07:20).** Item 3 has three kinds of mention, and
+  they are not the same task.
+  - **Head** (26% of the held-out mentions): the label that opens an entity's line. Nothing before it says which
+    entity comes, in English at least.
+  - **Alias** (7%): a name after "aka"; the entity itself again.
+  - **Fact** (67%): a fact's value, which is another item ("occupation: physicist").
+  - A seeded code can only be memorised, item by item. An entity's own code is met once or twice in a pass of the
+    shard; a common value's code is met many times. And a label several items share is set apart, which may
+    take the common values out of the line and leave it the rare ones.
+  - **Counted first (Code A, CPU, from item 3's files):** on the held-out split, for the line, the shared texts
+    and the unseen, by kind: the mentions, and how many times their item is a target in the train split (1, 2 to
+    3, 4 to 7, 8 to 31, 32 to 255, 256 and more).
+  - Cowork then rules on the line's mentions, here, before the first run. The gate and the kill don't move.
 - **Expected at this scale, said before the run:** the token head of a d 512, L 8 trunk after 160M to 270M tokens
   may write fewer than 200 held-out labels right. The concept line is then not read, by its own floor. That is no
   pass and no kill; Cowork rules on a longer run with the counts in hand.
