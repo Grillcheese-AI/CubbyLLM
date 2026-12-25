@@ -44,6 +44,8 @@ ORDINALS = ("II", "III")
 # 0153 and 0154: the title class's labels whose title word is a name, not a title held. Reported with and without
 # them; none removed. "Lord Allan" is a given name. Left unmarked, in doubt: "Princess Elizabeth Olowu" (a title
 # with a surname, as a royal's style may read).
+# Order 0157 (Code C, 2026-12-24, on the set built with cw0157-875f5bd0cedf3946): none of its 50 marked; every title
+# word is a title held (Sir, Prince, Princess, Queen, Reine, Empress, Saint, Sultan).
 TITLE_IS_NAME = {"Q6678907": "Lord Allan Jay Velasco"}
 FRAME_CLASSES = ("frame_first", "frame_last")
 
