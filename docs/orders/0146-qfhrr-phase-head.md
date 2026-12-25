@@ -192,6 +192,26 @@ target, as this order asks (inbox, 02:36). Nothing has run. Ruled by Cowork the 
     and the unseen, by kind: the mentions, and how many times their item is a target in the train split (1, 2 to
     3, 4 to 7, 8 to 31, 32 to 255, 256 and more).
   - Cowork then rules on the line's mentions, here, before the first run. The gate and the kill don't move.
+  - **Counted (Code A, `count_0146_held_2026-12-25.json`, `9bf97c31`; Cowork read the file) and ruled, 07:30.**
+    The run's line is estimated at `entities`' 16.3% of 160M tokens: 2.48M marks on 481,000 items.
+    - **The line is 98.5% fact values:** 58,851 of its 59,778 held-out mentions. Their 10 most frequent items hold
+      12% of them, the 100 most frequent 35%, the 1,000 most frequent 61%. 47% are values the run met 256 times
+      or more.
+    - The entity's own code (head and alias) is on the line 927 times. A held-out line's entity is trained only
+      where it is a value in a train line, and a run reads about 3% of the shard.
+    - The shared texts are common values too. Setting them apart takes nothing out of the line.
+    - A run trains on every kind but the English head, as built: nothing says which entity opens a line.
+  - **Ruled: the gate and the kill read the whole line, as registered.** What that reads is said here, before
+    the run: whether the head writes the codes of common values from context where the trunk writes their label.
+    That is closer to a classifier of values than to a memory of items.
+  - **Read beside it, with no line:** the same share by how often the run trained on the item (1, 2 to 3, 4 to
+    7, 8 to 31, 32 to 255, 256 and more), by kind, and with the 1,000 most frequent items' mentions apart. The
+    count rides in the run's checkpoints.
+    - The mentions whose item the run met 1 to 7 times are the one read of item-by-item memory: about 9,300
+      fact mentions and most of the 927 others.
+    - No gate reads them: nothing measured says what a seeded code needs to be learned.
+  - **So a pass says less than it sounds.** The verdict gives both reads. If the head is proposed as an arm of
+    the 1B, Nick sees both before his go.
 - **Expected at this scale, said before the run:** the token head of a d 512, L 8 trunk after 160M to 270M tokens
   may write fewer than 200 held-out labels right. The concept line is then not read, by its own floor. That is no
   pass and no kill; Cowork rules on a longer run with the counts in hand.

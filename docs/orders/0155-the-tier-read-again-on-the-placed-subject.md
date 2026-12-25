@@ -235,6 +235,15 @@ The counts (`counts_0155g`, `counts_0155h`) are taken as Code C's note of 05:10 
      and no question answered right that is refused now. Rows that change are listed, each with its reason. That
      reads the tier on questions it was not built for, before the three flags are ever on together.
    - Each from a clean worktree at the frozen commit.
+   - **Corrected 07:30, after the first three reads and before the salt: 0157's set is read against
+     `reg0158_r0157_new`, 0158's stage on that set.** `acc0157_new` above was Cowork's slip: it is a read from
+     before 0158, and 0158 moved three of its rows, each listed in 0158's Verdict (`r_title_d07`,
+     `r_frame_last_13`, `r_frame_last_16`).
+     - Code C read it as written and reported the three (inbox 07:21): refused before, right now, the same
+       three answers as in each of 0158's reads of the set. Against `reg0158_r0157_new`: 0 of 360 moved.
+     - 0158's set stays against `acc0158_new`, which is at 0158's pin.
+     - It names the read the line always meant, "the stage 0158 passed". No row is excused by it that 0158's
+       Verdict didn't already list.
 9. **The development reads, as Code C reports them** (`moves_0155_2026-12-25.json`; Cowork read its counts and
    compared 0152's two stage reads row by row):
    - **0152's set, read again at `badb41ad`:** 1 of 210 rows moved against the first stage read, the Afghanistan
