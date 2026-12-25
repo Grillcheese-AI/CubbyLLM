@@ -1,5 +1,5 @@
 # 0159 — A French birth question in its everyday wording: "est né" asks about the past
-status: in progress (Code C, 2026-12-25); taker: Code C; built (`cd5b0692`, `03bf1d9e`); the regression holds on three reads; ruling 9 first, then the look of 10 and 0158 with the placement flags alone, then the freeze
+status: open; taker: Code C; built; the stage regression holds; the added read missed its line by the reason, so rule c is tied to the tier's flag (ruling 11); two short reads again, then the freeze
 written: 2026-12-25 by Cowork · follows: 0155 (passed, one row's reading corrected after the freeze), 0158 · hypothesis: H-F2 (its M3, temporal worlds)
 
 ## Why
@@ -125,7 +125,7 @@ the eight sets, and Code C's table adds up on every row. Nothing was built.
    | seen | "Quel est le lieu de naissance de X ?" | 30 | right, at least 21 |
    | control | "Where was X born?" | 20 | right, at least 18 |
    | control | "Quel était le lieu de naissance de X ?" | 20 | right, at least 15 |
-   | the present stays the present | "De quoi est fait(e) X ?" | 20 | ruling 9: every row reached is read as the present, with a floor on the rows reached. **Kill: one read as the past** |
+   | the present stays the present | "De quoi est fait(e) X ?" | 20 | rulings 9 and 10: every row reached is read as the present, and at least 12 are reached. **Kill: one read as the past** |
    | dates, reported | "Quand est né(e) X ?", "Quand X est-il né / est-elle née ?", "Quelle est la date de naissance de X ?" | 20 each | none |
    | unseen, reported | written by Cowork after the freeze: French 60, English 20 | 80 | none |
 
@@ -181,6 +181,36 @@ the eight sets, and Code C's table adds up on every row. Nothing was built.
      hold artworks with long titles in lower case, which the placement doesn't read as a name. The class reads
      the tense, and a name that isn't placed never reaches it. Code C gives the count left.
    - Its answers are under the kill on a wrong answer certified, like every class.
+10. **The look is read, and the floor is 12 (2026-12-25, 10:33).** 10 rows of the present class, drawn with
+    another salt, read once with the stage, clean at `7ce9c148`. Cowork read the rows.
+    - 9 answered right, 1 refused (`placement_stopped`, on a museum number in brackets), 0 wrong.
+    - 8 reached the time check, and all 8 were read as the present. 2 did not reach it: the refused row, and
+      one answered with no time check on its turn.
+    - **The floor on the 20 rows reached is 2 × 8 − 4 = 12.** The 10 pairs go to the spent pairs.
+    - Code C freezes `7ce9c148` with only this floor set in the scorer, and the Report. Nothing under
+      `cubbyllm/`, the bench or the builder changes after it.
+11. **The added read misses its line by the reason, and rule c is tied to the tier's flag (2026-12-25, 10:57).**
+    - **The read:** 0158's 430 with the two placement flags alone, clean at `7ce9c148`, against `acc0158_new`.
+      0 answers changed. **9 refusals changed reason**, all French "Où X est-il né(e) ?" rows: 8 from `no_plan`
+      to `plan_does_not_cover_question`, and 1 to `emit_error: unknown slot $N1`. Cowork compared the rows. The
+      line was "no row changes on the answer and the reason". It is not met.
+    - **The cause:** with the tier off, the 8 inversion forms are not in the table. Rule c places the name
+      without "Où", no form takes the question, and the seat writes a plan that covers nothing ("et lieu",
+      "qui").
+    - **Ruling: rule c runs only where `CB_STATEMENT_TIME` is on too.** It exists to bring this wording to its
+      forms, and the forms are the tier's. Without them it answers nothing and moves 9 refusals to other
+      reasons, one of them an emitter error. With the placement flags alone, the placement is then what 0158
+      read, and 0158's verdict stands on what was read.
+    - **The line is not read again on the answer alone.** That would change a line after its read.
+    - **Read again at the new commit, before the freeze:**
+      - 0158's 430 with the two placement flags alone, against `acc0158_new`: no row changes on the answer and
+        the reason;
+      - the 20 spent French rows with the stage: 20 of 20 right, as in ruling 7.
+    - **The three stage reads of ruling 8 are not repeated.** They are at `03bf1d9e`. Nothing under `cubbyllm/`
+      changed from there to `7ce9c148` (Cowork read the diff's file list). The freeze then differs under
+      `cubbyllm/` by the gate on rule c alone, and the gate is open under the stage. A test pins both sides.
+      Cowork reads that diff at the freeze.
+    - The present class has 13,707 pairs left under ruling 9's label.
 
 ## Acceptance (pre-registered; the floors are set from the counts, before the freeze)
 The set is pinned by hash and read once, from a clean worktree at the frozen commit, with 0155's stage.
