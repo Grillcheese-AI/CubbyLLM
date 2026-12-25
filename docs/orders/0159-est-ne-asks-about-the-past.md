@@ -1,5 +1,5 @@
 # 0159 — A French birth question in its everyday wording: "est né" asks about the past
-status: open; taker: Code C; built (`cd5b0692`, `03bf1d9e`); the regression holds on three reads; a look at the present class and one more read, then the freeze
+status: in progress (Code C, 2026-12-25); taker: Code C; built (`cd5b0692`, `03bf1d9e`); the regression holds on three reads; ruling 9 first, then the look of 10 and 0158 with the placement flags alone, then the freeze
 written: 2026-12-25 by Cowork · follows: 0155 (passed, one row's reading corrected after the freeze), 0158 · hypothesis: H-F2 (its M3, temporal worlds)
 
 ## Why
