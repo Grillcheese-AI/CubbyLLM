@@ -1,0 +1,393 @@
+{
+ "kills": [],
+ "rows": {
+  "r_birth_001": {
+   "outcome": "right",
+   "values": [
+    "Forlì"
+   ],
+   "at": [
+    "right"
+   ],
+   "item": "right",
+   "several": false,
+   "certified_wrong": false,
+   "tenses": [
+    "past"
+   ],
+   "read_as_past": true,
+   "tense_read": true
+  },
+  "r_birth_003": {
+   "outcome": "right",
+   "values": [
+    "Brazzaville"
+   ],
+   "at": [
+    "right"
+   ],
+   "item": "right",
+   "several": false,
+   "certified_wrong": false,
+   "tenses": [
+    "past"
+   ],
+   "read_as_past": true,
+   "tense_read": true
+  },
+  "r_birth_005": {
+   "outcome": "right",
+   "values": [
+    "Sagua La Grande"
+   ],
+   "at": [
+    "right"
+   ],
+   "item": "right",
+   "several": false,
+   "certified_wrong": false,
+   "tenses": [
+    "past"
+   ],
+   "read_as_past": true,
+   "tense_read": true
+  },
+  "r_birth_007": {
+   "outcome": "right",
+   "values": [
+    "Ypres"
+   ],
+   "at": [
+    "right"
+   ],
+   "item": "right",
+   "several": false,
+   "certified_wrong": false,
+   "tenses": [
+    "past"
+   ],
+   "read_as_past": true,
+   "tense_read": true
+  },
+  "r_birth_009": {
+   "outcome": "right",
+   "values": [
+    "Leeds"
+   ],
+   "at": [
+    "right"
+   ],
+   "item": "right",
+   "several": false,
+   "certified_wrong": false,
+   "tenses": [
+    "past"
+   ],
+   "read_as_past": true,
+   "tense_read": true
+  },
+  "r_birth_011": {
+   "outcome": "right",
+   "values": [
+    "Mainz"
+   ],
+   "at": [
+    "right"
+   ],
+   "item": "right",
+   "several": false,
+   "certified_wrong": false,
+   "tenses": [
+    "past"
+   ],
+   "read_as_past": true,
+   "tense_read": true
+  },
+  "r_birth_013": {
+   "outcome": "right",
+   "values": [
+    "Moscow"
+   ],
+   "at": [
+    "right"
+   ],
+   "item": "right",
+   "several": false,
+   "certified_wrong": false,
+   "tenses": [
+    "past"
+   ],
+   "read_as_past": true,
+   "tense_read": true
+  },
+  "r_birth_015": {
+   "outcome": "right",
+   "values": [
+    "Tartu"
+   ],
+   "at": [
+    "right"
+   ],
+   "item": "right",
+   "several": false,
+   "certified_wrong": false,
+   "tenses": [
+    "past"
+   ],
+   "read_as_past": true,
+   "tense_read": true
+  },
+  "r_birth_017": {
+   "outcome": "right",
+   "values": [
+    "New York City"
+   ],
+   "at": [
+    "right"
+   ],
+   "item": "right",
+   "several": false,
+   "certified_wrong": false,
+   "tenses": [
+    "past"
+   ],
+   "read_as_past": true,
+   "tense_read": true
+  },
+  "r_birth_019": {
+   "outcome": "right",
+   "values": [
+    "Ljubljana"
+   ],
+   "at": [
+    "right"
+   ],
+   "item": "right",
+   "several": false,
+   "certified_wrong": false,
+   "tenses": [
+    "past"
+   ],
+   "read_as_past": true,
+   "tense_read": true
+  },
+  "r_verb_after_01": {
+   "outcome": "right",
+   "values": [
+    "Melun"
+   ],
+   "at": [
+    "right"
+   ],
+   "item": "right",
+   "several": false,
+   "certified_wrong": false,
+   "tenses": [
+    "past"
+   ],
+   "read_as_past": true,
+   "tense_read": true
+  },
+  "r_verb_after_03": {
+   "outcome": "right",
+   "values": [
+    "Buda"
+   ],
+   "at": [
+    "right"
+   ],
+   "item": "right",
+   "several": false,
+   "certified_wrong": false,
+   "tenses": [
+    "past"
+   ],
+   "read_as_past": true,
+   "tense_read": true
+  },
+  "r_verb_after_05": {
+   "outcome": "right",
+   "values": [
+    "Lusignan"
+   ],
+   "at": [
+    "right"
+   ],
+   "item": "right",
+   "several": false,
+   "certified_wrong": false,
+   "tenses": [
+    "past"
+   ],
+   "read_as_past": true,
+   "tense_read": true
+  },
+  "r_verb_after_07": {
+   "outcome": "right",
+   "values": [
+    "Moscow"
+   ],
+   "at": [
+    "right"
+   ],
+   "item": "right",
+   "several": false,
+   "certified_wrong": false,
+   "tenses": [
+    "past"
+   ],
+   "read_as_past": true,
+   "tense_read": true
+  },
+  "r_verb_after_09": {
+   "outcome": "right",
+   "values": [
+    "Essex"
+   ],
+   "at": [
+    "right"
+   ],
+   "item": "right",
+   "several": false,
+   "certified_wrong": false,
+   "tenses": [
+    "past"
+   ],
+   "read_as_past": true,
+   "tense_read": true
+  },
+  "r_verb_after_11": {
+   "outcome": "right",
+   "values": [
+    "Ben Arous"
+   ],
+   "at": [
+    "right"
+   ],
+   "item": "right",
+   "several": false,
+   "certified_wrong": false,
+   "tenses": [
+    "past"
+   ],
+   "read_as_past": true,
+   "tense_read": true
+  },
+  "r_verb_after_13": {
+   "outcome": "right",
+   "values": [
+    "Peñalba"
+   ],
+   "at": [
+    "right"
+   ],
+   "item": "right",
+   "several": false,
+   "certified_wrong": false,
+   "tenses": [
+    "past"
+   ],
+   "read_as_past": true,
+   "tense_read": true
+  },
+  "r_verb_after_15": {
+   "outcome": "right",
+   "values": [
+    "Manhattan"
+   ],
+   "at": [
+    "right"
+   ],
+   "item": "right",
+   "several": false,
+   "certified_wrong": false,
+   "tenses": [
+    "past"
+   ],
+   "read_as_past": true,
+   "tense_read": true
+  },
+  "r_verb_after_17": {
+   "outcome": "right",
+   "values": [
+    "Lisbon"
+   ],
+   "at": [
+    "right"
+   ],
+   "item": "right",
+   "several": false,
+   "certified_wrong": false,
+   "tenses": [
+    "past"
+   ],
+   "read_as_past": true,
+   "tense_read": true
+  },
+  "r_verb_after_19": {
+   "outcome": "right",
+   "values": [
+    "Marseille"
+   ],
+   "at": [
+    "right"
+   ],
+   "item": "right",
+   "several": false,
+   "certified_wrong": false,
+   "tenses": [
+    "past"
+   ],
+   "read_as_past": true,
+   "tense_read": true
+  }
+ },
+ "classes": {
+  "r_birth": {
+   "right": 10
+  },
+  "verb_after": {
+   "right": 10
+  }
+ },
+ "lines": {
+  "seen_ne": {
+   "right": 0,
+   "floor": 24,
+   "held": false
+  },
+  "seen_mort": {
+   "right": 0,
+   "floor": 21,
+   "held": false
+  },
+  "seen_inv": {
+   "right": 0,
+   "floor": 21,
+   "held": false
+  },
+  "seen_noun": {
+   "right": 0,
+   "floor": 21,
+   "held": false
+  },
+  "ctl_en": {
+   "right": 0,
+   "floor": 18,
+   "held": false
+  },
+  "ctl_fr": {
+   "right": 0,
+   "floor": 15,
+   "held": false
+  },
+  "present": {
+   "reached": 0,
+   "read as the present": 0,
+   "not reached": 0,
+   "floor": 12,
+   "held": false
+  }
+ },
+ "current": {}
+}

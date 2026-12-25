@@ -408,27 +408,41 @@ The set is pinned by hash and read once, from a clean worktree at the frozen com
       - a (Code C's pick): rule c only where `CB_STATEMENT_TIME` is on too, with the forms it serves, then 0158 read
         again with the placement flags alone;
       - b: the line read on the answer, a reason-only change listed.
+- **Ruling 11, built and read again (2026-12-25)** (`41fe977d`): rule c runs only where `CB_STATEMENT_TIME` is on
+  too (the gate in `place_subject.place`; the one change under `cubbyllm/` since `7ce9c148`).
+  `test_ruling_11_the_three_flags_lose_ou_the_two_placement_flags_keep_it` pins both sides: with the three flags,
+  "Où Victor Hugo est-il né ?" places "Victor Hugo"; with the two placement flags alone, "Où Victor Hugo", as 0158
+  read it. Both reads ran clean at `41fe977d`, under the card's lock:
+  - **0158's 430 with the two placement flags alone**
+    ([`reg0159_r0158_place11_2026-12-25.jsonl`](../../validation/logs/reg0159_r0158_place11_2026-12-25.jsonl),
+    `bench_relation_0158 --arm new`, the pinned set `ba1986bd…`, 10:59 to 11:16; history `17641c97…2165`) against
+    `acc0158_new`: **all 430 rows as there, 0 answers and 0 reasons changed. The line holds.**
+  - **The 20 spent French rows with the stage**
+    ([`dev0159_fr20b_2026-12-25.jsonl`](../../validation/logs/dev0159_fr20b_2026-12-25.jsonl), 11:16 to 11:17;
+    history `c7fa7a96…ec0d`): **20 of 20 right**, every one read as the past; the 20 answers are the ones the first
+    read gave at `03bf1d9e`.
+  - The stage's three regression reads (ruling 8) stand at `03bf1d9e`: the gate is open under the stage.
 - **Commits:** `efd1fdda`, `69391b78` (the counts); `934d3571`, `cd5b0692` (the rules), `03bf1d9e` (the builder,
   bench and scorer), `bbb633dd` (the 20-row read, the regression's script), `ed54584e` (the P186 count), `098ba552`
-  (the regression); merges of master `58d4a861`, `4f5ea1fc`, `8b2a869e`.
+  (the regression), `a9c40621` (the Report), `7ce9c148` (ruling 9's build), `263f1880` (the look, the added read),
+  `9399f6c5` (the Report), `41fe977d` (ruling 11's gate), and the freeze (the two reads again, the Report); merges of
+  master `58d4a861`, `4f5ea1fc`, `8b2a869e`, `7dbdec66`, `f4b4a7ea`.
 - **Files:** `cubbyllm/reasoning/{ask_memory,everyday,place_subject,question_forms,statement_time}.py`;
-  `validation/builders/fr_birth_set_0159.py`, `validation/{bench_fr_0159,fr_0159_score,regression_0159,made_count_0159,
+  `validation/builders/{fr_birth_set_0159,look_0159}.py`, `validation/{bench_fr_0159,fr_0159_score,regression_0159,made_count_0159,
   span_count_0159,counts_0159,seat_0159}.py`; their tests.
-- **Tests:** `tests/reasoning/test_fr_tense_0159.py` (10), `tests/builders/test_fr_birth_set_0159.py` (17),
-  `tests/validation/test_bench_fr_0159.py` (3), `tests/validation/test_fr_0159_score.py` (9),
-  `tests/validation/test_regression_0159.py` (5). The full suite at `098ba552`: 3950 passed, 92 skipped.
+- **Tests:** `tests/reasoning/test_fr_tense_0159.py` (11), `tests/builders/test_fr_birth_set_0159.py` (19),
+  `tests/validation/test_bench_fr_0159.py` (4), `tests/validation/test_fr_0159_score.py` (11),
+  `tests/validation/test_regression_0159.py` (6). The full suite on the tree that is frozen: 3956 passed, 92 skipped, 1 failed: `test_pod_runner`'s resume test, outside 0159 and untouched since `41fe977d`, which then passed alone 3 of 3 (its poller races the runner's file copy under load).
 - **Measured:** <against each acceptance line, after the one read>
 - **Not verified here:** the fresh set itself: it is built after the freeze, with Cowork's salt and wordings.
 - **Found on the way:**
   - 0150's `day_of` drops the sign of "86 BC", so a BC date said with its day scored wrong; 0159's scorer reads
-    "BC" and "av. J.-C." itself. 0150's and 0155's scorers keep theirs, and their spent reads are not scored again.
+    "BC" and "av. J.-C." itself. 0150's and 0155's scorers keep theirs, and their spent reads are not scored again
+    (Cowork: leave `day_of` as it is).
   - The entities file holds no P186: the present class needs the store's reverse lookup.
-  - Rule c changes 9 refusals' reasons with the placement flags alone (above): the span rule serves forms that
-    live under the tier.
-- **Questions:**
-  - Where `m` and `f` differ, the builder draws only people whose sex the store states once, as the seen classes do.
-    Cowork's 09:27 note calls `m` "masculine or unknown". Keep it, or take `m` for an unknown sex (one line)?
-  - The present class's line, "read as the present, 20 of 20": a row whose turn never reaches the time check (no
-    plan, a title not placed) is neither present nor past. The scorer counts it "not reached", and the line then
-    falls short with no kill. Is that the intended count? The pool holds artworks with long titles ("saint Sébastien,
-    saint Antoine Abbé, saint Je…"), and no read has yet asked "De quoi est fait X ?".
+  - Rule c changed 9 refusals' reasons with the placement flags alone: the span rule serves forms that live under
+    the tier, and runs only with it (ruling 11).
+- **Questions (answered):**
+  - `m` where `m` and `f` differ: masculine; only people whose sex the store states once (Cowork).
+  - The present class's rows that never reach the time check: counted "not reached"; the line is on the rows
+    reached, with a floor from the look (rulings 9 and 10).
