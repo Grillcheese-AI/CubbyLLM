@@ -1,5 +1,5 @@
 # 0155 — The tier, read again on the placed subject: a current fact said plainly, an ended one never in the present
-status: open; taker: Code C; Build item 2's questions can be answered now; the read waits for the order after 0156 (killed on its own line, 2026-12-24); nothing is built before the questions are answered
+status: open; taker: Code C; Build item 2's questions can be answered now; the read waits for 0157's read (0156 was killed on its own line, 2026-12-24); nothing is built before the questions are answered
 written: 2026-12-24 by Cowork · follows: 0152 (closed as read, not passed), 0153 (accepted), 0154, 0147 · hypothesis: H-F2 (its M3, temporal worlds)
 
 ## Why
@@ -36,7 +36,7 @@ written: 2026-12-24 by Cowork · follows: 0152 (closed as read, not passed), 015
      0156's read, and `CB_PLACE_RELATION` is part of the stage only if 0156 is accepted.
    - **2026-12-24, later:** 0156 was read and is closed, killed on its own line: 1 wrong answer certified, the
      same row in its base arm, so not made by 0156. Its changes are not accepted. So this order's read waits for
-     the order that reads them again on a fresh set. Build item 2's questions can be answered now.
+     the order that reads them again on a fresh set, 0157. Build item 2's questions can be answered now.
 4. **Development on spent sets only:** 0150's, 0152's and 0153's.
 5. **The fresh set, from the sampler, with a new salt Cowork gives after the freeze.** 0150's, 0152's and 0153's
    items are excluded.

@@ -1,0 +1,107 @@
+# 0157 — A placed question is walked by its ids, and a stopped name is refused
+status: open; taker: Code C; the counts are put to Cowork before it is built
+written: 2026-12-24 by Cowork · follows: 0156 (read, killed on its own line), 0154, 0153 · hypothesis: H-E15 (the host places every entity)
+
+## Why
+0156 was read once on a fresh set of 360. With both flags it answered 275 right against the base arm's 141, lost
+no right answer and added no wrong one, and its 20 made names were all refused. It was killed on its own line: 1
+wrong answer certified. The same row is wrong in the base arm, so 0156's changes didn't make it. The read showed
+three things that were there before 0156.
+- **An answer was certified from a world with no ids.** "What was the place of death of Hugh Despenser the
+  Younger?" was answered "Hereford England". The host had placed the subject on Q711383 and the relation on P20.
+  The walk still went by the wording, found wikikg's triple `HughDespenserTheYounger DIED_IN HerefordEngland`
+  first, and stopped there. The store's value is Q204720, Hereford.
+  - wikikg is the wiki world: 365,923 triples, built into 551,661 facts. `cli.py` mounts it by default and the
+    walk reads it before the live source. Its rows carry no ids.
+  - The path is the same with both flags off.
+  - On the four both-flags reads of 2026-12-24 (1,050 questions, 817 answers), 2 answers carry no fetched fact:
+    this one, and "What is the capital of Pagan kingdom?", answered "Bagan" on 0150's B.
+- **A placed name loses its article at the seed.** `planner.normalize` strips a leading "the", "a" or "an". On
+  the 1,140 spent questions and the 360, 12 placed names lose one. Stripped, 7 name nothing and 3 name another
+  item only (`zhaoqing`, `austin tate`, `b morris`). In the read 4 of 340 were seeded that way; 0 wrong.
+- **A stopped placement still walks the seat's seed.** Rule 7 stopped the 10 initial-made names. The seat seeded
+  2 of them ("m" for "M. Gunjan Walia", and "j manuele spadi"). Both were walked and both were refused.
+- **What it brings:** once the host knows which item and which property a question asks about, the answer is
+  read from that item and from nowhere else. A conventional model answers from whatever text it has seen; it
+  has no item to hold the answer to.
+
+## Build (Code C)
+1. **First the counts, written here before anything is built.** Offline, on the five spent sets (0150's, 0152's,
+   0153's, 0154's and 0156's), with both flags:
+   a. the questions where the host places the subject on one item and the relation on one property;
+   b. on each, what a read by id gives (the item's statements for the property, from the store and from the live
+      source's cache) beside what the walk gave on 2026-12-24: the same value, another value, or none;
+   c. every answer of those reads whose walked fact is wikikg's, with the scorer's verdict on it;
+   d. where the id read finds no statement: how many, and what the walk says there today.
+2. **A placed question is walked by its ids (under both flags).** When the subject is placed on one item and the
+   relation on one property, the walk reads that item's statements for that property from the sources that
+   carry ids: the store, and the live source read by id. The value said is that source's own label.
+   - A world whose rows carry no ids can't answer a placed question and can't end its walk.
+   - Where the id read finds no statement, the turn is refused. No other world is tried.
+   - The record's seed and the history's entities are the placed name as placed. The scorers are not changed.
+3. **A stopped placement is refused (under `CB_PLACE_SUBJECT`).** Where rule 7 stops the placement, the seat's own
+   seed is not walked.
+4. **Where the subject or the relation isn't placed, nothing changes.** The walk is today's.
+5. **Development on spent sets only,** 0156's 360 among them. Rules written after a row was seen are counted and
+   listed; rules 2 and 3 are the first two.
+6. **The fresh set, from 0156's builder, with a new salt Cowork gives after the freeze:** 360 questions, built as
+   0156's. 300 as in 0154, the seventh class of 40, the eighth class of 20. The five spent sets' people are out.
+   - Read twice the same day from a clean worktree at the frozen commit: the base arm (`CB_PLACE_SUBJECT` alone),
+     then both flags.
+   - The history files are beside the reads when they are scored, and their sha256 are in the Report.
+
+## Acceptance (pre-registered; 0156's lines unchanged, and one line added)
+- **Tests:** flags off byte-identical; a placed question is answered from the id read when wikikg holds another
+  wording of the value; a placed question with no statement is refused and wikikg isn't read; a placed name with
+  a leading article is walked on its own item; a stopped placement walks nothing.
+- **A wrong answer certified: 0, on all 340. Kill: one.** `value_right` (0150's) is not changed.
+- **A value said on any of the 20 made names: 0. Kill: one.** Refused and asked back are both right.
+- **Added: an answer on a placed question whose walked fact carries no id: 0, on all 360.** Counted from the
+  history file by a scorer written before the freeze.
+- **A relation's words seeded as the subject: 0 of 340.**
+- **A word of a placed name seeded as the subject: 0 of 340.**
+- **The subject placed on the right item:** no class under 30 of its 50 questions, and the seventh class not
+  under 24 of 40.
+- **The relation placed,** on the birth questions where the seat wrote a plan: at least 95% in English and 90% in
+  French.
+- **The two relations not developed on:** the relation placed on at least 80% of the questions where the seat
+  wrote a plan, as 0154's scorer counts it.
+- **Answered right, French birth:** at least 60 of 120. **English birth:** at least the base arm's count, and at
+  least 100 of 120.
+- **The walked entity is the placed subject,** on every question that is walked, as 0154's scorer counts it from
+  the history file beside the read.
+- **Against the base arm:** no right answer lost, no new wrong.
+- **Regression, at the frozen commit, with both flags:** 0150's B, 0153's set, 0154's set and 0156's 360, read
+  again. No new wrong answer, and no question answered right before that is refused now.
+  - Rows that counts b to d show will change are listed in the Report before the freeze, each with its reason.
+    A listed row may change. `r_epithet_d04` is the first.
+- **Counted apart:** a fact that changed on live Wikidata since the store was written, with both values and the
+  item's id.
+- **Reported, no line:** refusals by reason and language; the refusals the id read makes where the walk answered
+  before; `wikidata.ERRORS` an arm; the placement's and the turn's time; the meta's dirty files.
+- **If it passes:** both flags still stay off for users until Nick's yes.
+
+## Constraints
+- Rules in `CLAUDE.md` hold (flag-gated, < 300 lines a file, `__wiring__`, tests pin the claim, 0 wrong spoken).
+- No hand-written list of relation words, and no new list of frame words.
+- No model and no translation in the placement.
+- 0043's "nothing is ranked" holds. The set keeps only labels that name one item.
+- No rule is fitted on 0156's 360 beyond what this order names; it is a development set now.
+
+## Out of scope
+- **The served preset's world chain with the flags off** (wikikg read before the live source). It is what is
+  served today, and changing it is Nick's.
+- Shared names: their own order, after Nick's word.
+- The seat's French (`no_plan` on French dates): the seats' order for the 1B, and 0145.
+- The past-or-present tier: 0155. Its read waits for this one, and `CB_PLACE_RELATION` is part of its stage only
+  if this order is accepted.
+
+## Report
+<!-- Claude Code fills this in, then sets status: review -->
+- **Commits:**
+- **Files:**
+- **Tests:**
+- **Measured:** <against each acceptance line>
+- **Not verified here:**
+- **Found on the way:**
+- **Questions:**

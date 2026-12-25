@@ -178,6 +178,28 @@ matches the score files on every line but one, which the score files don't hold 
   - A new order reads the same mechanism on a fresh set, after three counts on the spent sets: the other
     world's row traced, the seed taken from the placed name as placed, and what a stopped placement seeds.
   - 0155: its questions (Build item 2) can be answered now. Its read waits for that read.
+- **Completed the same evening, on Code C's answers at `88124d1a` (offline, no new read):**
+  - **The walked line holds.** The history files were kept in the frozen worktree. Beside the reads, the frozen
+    scorer counts 262 of 262 with both flags, on the 300 built as in 0154. The score files change in nothing
+    else. So two lines are missed: the kill line and the article strip.
+    - In the base arm 168 of 171: 3 walks took a relation word into the entity, and all 3 were refused.
+    - Regression reads: 149 of 149, 210 of 210, 254 of 254.
+  - **The row is wikikg's:** the triple `HughDespenserTheYounger DIED_IN HerefordEngland`. wikikg is the wiki
+    world, 365,923 triples built into 551,661 facts; its rows carry no ids.
+    - The served row mounts no store world for the walk. `--ask` walks the wiki world first, then the live
+      source, and a hit ends the walk. The placed P20 is checked against the store, but the walk goes by the
+      wording.
+    - With both flags off the path is the same.
+    - The base arm's other 9 answers with no fetched fact came from live Wikidata, learned on the turn; the
+      bench's `fetched()` matched the seat's wording and missed them.
+  - **The article strip:** on the 1,140 spent questions and the 360, 12 placed names lose a leading article at
+    the seed. Stripped, 1 still names its item, 7 name nothing and 3 name another item only (`zhaoqing`,
+    `austin tate`, `b morris`). Keeping the article at the seed doesn't reach the item, because the walk's
+    indexes strip it too; the placed item's id would.
+  - **Stopped placements:** none on the 1,140; the 10 initial-made names on the 360. The seat seeded 2 of them,
+    both were walked, and both were refused.
+  - The meta now names its dirty files, and the Report's hash is corrected.
+  - **The follow-up is 0157.**
 
 ## Constraints
 - Rules in `CLAUDE.md` hold (flag-gated, < 300 lines a file, `__wiring__`, tests pin the claim, 0 wrong spoken).
