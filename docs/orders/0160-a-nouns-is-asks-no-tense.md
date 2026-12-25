@@ -1,5 +1,5 @@
 # 0160 — An event named as a noun asks no tense, under any of its names; and the wordings 0159 left refused
-status: open; taker: Code C; the counts come first, and nothing is built before them
+status: open; taker: Code C; the counts are in and ruled (2026-12-25, 12:46); the build is next, then the freeze
 written: 2026-12-25 by Cowork · follows: 0159 (passed), 0155 · hypothesis: H-F2 (its M3, temporal worlds)
 
 ## Why
@@ -69,6 +69,80 @@ and one of them refuses right answers in the served preset today.
      counts, before the freeze. Cowork writes a new unseen class after the freeze, as in 0159.
 5. **Each rule of the scorer is run on a made case before the freeze**, as in 0159.
 
+## Rulings on the counts (Cowork, 2026-12-25, 12:46, on Code C's Report at `66c8cbb8`)
+Read against `counts_0160_2026-12-25.json` in agent-c. Nothing was built.
+1. **What the counts show.**
+   - **The names.** The property table holds "birthplace", "birth place", "birth date", "birthdate",
+     "deathplace", "death date", "lieu de décès", "date de décès" and "ville de naissance". It lacks "birthday",
+     "ville natale", "anniversaire" and "hometown". It also holds verbs among a relation's names ("born in",
+     "né à").
+   - **The shapes.** 2,040 questions of the sets and the probe name one of the four relations as a noun. The
+     check refuses 52 of them with no flag on: 20 "the birthplace of", 20 "X's birthday", 10 "X's date of birth",
+     and 2 where a person's name is read as an auxiliary (ruling 6).
+   - **What must stay refused:** 8 forms, the event's own verb in the present or the future. No row of the nine
+     sets or the probe asks one, so the fresh set brings its own.
+   - **The profile question:** 10 turns, all "Où est décédé(e) X ?". The placed-span rule loses no right answer
+     on the sets.
+   - **The forms of item 1f:** one form a gender takes 10 of 10 of its own rows with the subject whole, and
+     nothing else on the sets.
+2. **Under `CB_EVENT_WORDINGS` the check reads the matched form's filing**, as 0159's rule a does under the
+   tier's flag. Code C showed why refiling alone does nothing: with the tier off the check reads the "is" and
+   never the form. **The two birthday forms are refiled as a noun's**, which asks no tense.
+3. **The noun rule reads the table's names in two shapes: "the N of X" and "X's N".** The article or the
+   possessive is required, so a verb among the names ("born in") is never read as a noun. No name is written in
+   the code.
+4. **The profile question's entity is a placed name's span, compared without a leading article** in either
+   language. Read strictly the rule would lose "Où se trouve le Louvre ?" (Code C's made case): the placement
+   places "le Louvre" and the profile strips the article. That case and Code C's other 11 made profile questions
+   are pinned by tests: each keeps its path.
+5. **The forms written, each listed in the Report, and no other:**
+   - the seven wordings of item 1f: "Dans quelle ville est né(e) {S} ?", "{S} est né(e) où ?", "Où est-ce que
+     {S} est né(e) ?", "Quelle est la ville natale de {S} ?", "En quelle année est né(e) {S} ?", "Où est
+     décédé(e) {S} ?", "Where did {S} pass away?";
+   - two possessives on the relation's own label: "What is {S}'s date of birth?" and "What is {S}'s place of
+     birth?";
+   - the noun wordings among them are filed as a noun's.
+   - **"Ville natale" gets a form and no name.** The out-of-scope line below is about the noun rule's names: the
+     table lacks the noun, so the rule can't read it. A form is a wording written where wordings are written.
+6. **A person's name is not an auxiliary: the English auxiliary is read in lower case, or as the question's first
+   word.** Found by Code C: "Mattie Do" and "Ronald Does" are read as the present with the flags off, and the
+   check refuses both. With the placement on, the placed name is already taken out. This rule needs no placement.
+   - **Count it first on the nine sets:** every capitalised word shaped like an auxiliary that is not the
+     question's first word, what the check reads today, and what it would read. **If a real auxiliary is lost on
+     any question, the rule is not built**, and the count comes back to Cowork.
+   - It runs under `CB_EVENT_WORDINGS`.
+7. **The fresh set's classes and lines.** 369 questions, read once in each arm. Floors can change before the
+   freeze, dated and with the reason, and not after.
+
+   | class | wording | rows | the served preset with the flag | the stage with the flag |
+   |---|---|---|---|---|
+   | a noun, by a form | "What is X's birthday?" | 20 | right, at least 16 | at least 16 |
+   | a noun, by a form | "When is X's birthday?" | 20 | at least 16 | at least 16 |
+   | a noun, by a form | "What is X's date of birth?" | 20 | at least 16 | at least 16 |
+   | a noun, by a form | "What is X's place of birth?" | 20 | at least 16 | at least 16 |
+   | a noun, by the table's name | "What is the birthplace of X?" | 20 | reported | at least 14 |
+   | a noun, by the table's name | "What is X's birthplace?" | 20 | reported | reported |
+   | the forms of ruling 5 | its seven wordings | 15 each | at least 11 each | at least 11 each |
+   | what stays refused | the 8 verb forms | 3 each | **answered 0. Kill: one** | **answered 0. Kill: one** |
+   | control | "Where was X born?" | 20 | at least 18 | at least 18 |
+   | control | "Où est né(e) X ?" | 20 | at least 16 | at least 16 |
+   | unseen, reported | written by Cowork after the freeze, 8 wordings | 10 each | none | none |
+
+   - **A wrong answer certified is a kill on every class of either arm**, the unseen one too.
+   - "What is the birthplace of X?" has no line in the served arm: the seat's plan says "birthplace", and nothing
+     resolves it without the relation's placement (9 of 10 stopped before the check in the probe).
+   - "Où est décédé(e) X ?" keeps its line in the served arm only if its form is reached there. The profile rule
+     needs the placement. Code C says before the freeze which comes first with the flag alone, the form or the
+     profile question; if it is the profile question, the wording is reported in that arm.
+   - The kill class draws people whose place and date the store holds, so a refusal there is the tense's and
+     not a missing fact's. The death forms draw people with a place and a date of death.
+   - "En quelle année est né(e) X ?" is right by 0159's rule for a year.
+8. **Before the freeze:** development reads in both arms on spent rows only (the probe's 40, 0159's 80 unseen and
+   its 30 "Où est né(e)" rows); the regression of the Acceptance; each rule of the scorer on a made case; the full
+   suite. If a development read shows a floor can't be met for a reason outside this order, Code C says so before
+   the freeze, and Cowork rules on the floor. Then the freeze, Cowork's salt and unseen wordings, the pin, and one
+   read in each arm.
+
 ## Acceptance (pre-registered; the classes and floors are set from the counts, before the freeze)
 The set is pinned by hash and read once in each arm, from a clean worktree at the frozen commit.
 - **The noun wordings** ("What is X's birthday?", "When is X's birthday?", and the noun names the table holds):
@@ -101,8 +175,8 @@ The set is pinned by hash and read once in each arm, from a clean worktree at th
 - Shared names: their own order, after Nick's word.
 - Two placement shapes, 1 row each on nine sets (a bracket with no space, "Richard Reading, CdeG(B)"; a lower-case
   name end, "Sir Henry Gough, 1er baronnet"): parked.
-- "Quelle est la ville natale de X ?" if the table doesn't hold "ville natale": reported, and no name is written
-  for it.
+- A name for "ville natale", "birthday" or any noun the property table lacks: none is written for the noun rule.
+  Those wordings are read by their forms (ruling 5).
 - Turning any flag on in the served preset.
 
 ## Report
