@@ -164,18 +164,27 @@ import kit_0144_stop as S  # noqa: E402
 
 
 class _Run:
-    """``subprocess.run`` on a box: sudo answers ``sudo_rc``; shutdown keeps systemd's record of a pending stop."""
+    """``subprocess.run`` on a box: sudo answers ``sudo_rc``; shutdown keeps systemd's record of a pending stop, in
+    ``scheduled`` or (``file=False``: an image that keeps it elsewhere) only in what ``shutdown --show`` says."""
 
-    def __init__(self, scheduled, sudo_rc=0, cancels=True):
-        self.scheduled, self.sudo_rc, self.cancels, self.calls = scheduled, sudo_rc, cancels, []
+    def __init__(self, scheduled, sudo_rc=0, cancels=True, file=True, show=True):
+        self.scheduled, self.sudo_rc, self.cancels, self.file, self.show, self.calls = scheduled, sudo_rc, cancels, file, show, []
+        self.pending = file and os.path.exists(scheduled)
 
     def __call__(self, cmd, **kw):
         self.calls.append(" ".join(cmd))
-        if cmd[:3] == ["sudo", "shutdown", "-c"] and self.cancels and os.path.exists(self.scheduled):
-            os.remove(self.scheduled)
+        if cmd[-2:] == ["shutdown", "--show"]:
+            said = "Shutdown scheduled for Thu 2026-12-25 14:00:00 UTC" if self.pending else "No scheduled shutdown."
+            return types.SimpleNamespace(returncode=0 if self.show else 1, stdout=said if self.show else "", stderr="")
+        if cmd[:3] == ["sudo", "shutdown", "-c"] and self.cancels:
+            self.pending = False
+            if os.path.exists(self.scheduled):
+                os.remove(self.scheduled)
         elif cmd[:3] == ["sudo", "shutdown", "-h"]:
-            open(self.scheduled, "w").write(cmd[3])
-        return types.SimpleNamespace(returncode=self.sudo_rc if cmd[:2] == ["sudo", "-n"] else 0)
+            self.pending = True
+            if self.file:
+                open(self.scheduled, "w").write(cmd[3])
+        return types.SimpleNamespace(returncode=self.sudo_rc if cmd[:2] == ["sudo", "-n"] else 0, stdout="", stderr="")
 
 
 def test_the_first_stop_is_the_ceilings_whole_hours_and_a_box_without_sudo_refuses(monkeypatch):
@@ -209,12 +218,28 @@ def test_the_stop_is_seen_scheduled_cancelled_and_scheduled_again(tmp_path):
     f = str(tmp_path / "scheduled")
     open(f, "w").write("+60")
     run = _Run(f)
-    assert S.stop_check(55, run, f) == [] and open(f).read() == "+55"
+    assert S.stop_check(55, run, f) == ([], f) and open(f).read() == "+55"
     assert run.calls == ["sudo shutdown -c", "sudo shutdown -h +55"]
     os.remove(f)
-    assert any("isn't scheduled" in b for b in S.stop_check(55, _Run(f), f))       # a box whose stop never took
+    bad, how = S.stop_check(55, _Run(f, show=False), f)                 # a box whose stop never took, shown nowhere
+    assert how == "" and "isn't scheduled" in bad[0] and "`shutdown --show` doesn't show it" in bad[0]
     open(f, "w").write("+60")
-    assert any("didn't cancel" in b for b in S.stop_check(55, _Run(f, cancels=False), f))
+    assert any("didn't cancel" in b for b in S.stop_check(55, _Run(f, cancels=False), f)[0])
+
+
+def test_an_image_that_keeps_the_stop_elsewhere_is_seen_by_shutdown_show(tmp_path):
+    f = str(tmp_path / "scheduled")                                     # never written on this image
+    run = _Run(f, file=False)
+    run.pending = True                                                  # the first stop took
+    assert S.stop_check(55, run, f) == ([], "`shutdown --show`") and not os.path.exists(f)
+    assert run.calls.count("sudo -n shutdown --show") == 3              # seen, cancelled, seen again
+    run = _Run(f, file=False, cancels=False)
+    run.pending = True
+    bad, how = S.stop_check(55, run, f)
+    assert how == "`shutdown --show`" and "didn't cancel the stop (`shutdown --show` still shows it)" in bad[0]
+    run = _Run(f, file=False, show=False)                               # an old systemd: no --show, no file
+    run.pending = True
+    assert "isn't scheduled" in S.stop_check(55, run, f)[0][0]
 
 
 class _Odd(FolderRemote):

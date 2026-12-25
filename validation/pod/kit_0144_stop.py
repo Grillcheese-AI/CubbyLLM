@@ -4,8 +4,9 @@
   ``shutdown -h +<the ceiling's whole hours>``; once the state is read, the exact minutes the ceiling has left. A box
   that can't schedule its own stop starts no work (the kit says so in the state, ``Refused``).
 - ``self_check``: the first phase on every box, seconds. Sudo with no password; the ceiling's stop seen scheduled,
-  cancelled, and scheduled again (systemd's ``/run/systemd/shutdown/scheduled``); a small object put under the prefix
-  and read back; the state written and read back. A failure ends the session by the kit's end (``kit_0144.ended``).
+  cancelled, and scheduled again (systemd's ``/run/systemd/shutdown/scheduled``, or where the image keeps it elsewhere
+  ``shutdown --show``'s answer: it fails only when neither shows the stop); a small object put under the prefix and
+  read back; the state written and read back. A failure ends the session by the kit's end (``kit_0144.ended``).
 - ``wait_after``: ``--until`` is a wait, capped. The box stops ``until_wait_min`` minutes later (the plan's; 30
   by default), and ``state['waiting']`` says so on the remote before the stop. The next line on this box schedules
   the ceiling's stop again (replacing the wait's) and clears it; a box after the cap turns it into an end, "no next line".
@@ -68,28 +69,42 @@ def exact_stop(ctx) -> None:
                f"{ctx.clock.used_h():.2f} h used)")
 
 
-def stop_check(minutes: int, run=subprocess.run, scheduled: str = SCHEDULED) -> list[str]:
-    """The ceiling's stop seen scheduled, cancelled, and scheduled again; what failed, in words."""
+def shown(run=subprocess.run) -> bool:
+    """``shutdown --show`` (systemd 250+) says a stop is pending."""
+    try:
+        r = run(["sudo", "-n", "shutdown", "--show"], capture_output=True, text=True, timeout=30)
+    except (OSError, subprocess.SubprocessError):
+        return False
+    said = f"{r.stdout or ''} {r.stderr or ''}".lower()
+    return r.returncode == 0 and "scheduled" in said and "no scheduled" not in said
+
+
+def stop_check(minutes: int, run=subprocess.run, scheduled: str = SCHEDULED) -> tuple[list[str], str]:
+    """The ceiling's stop seen scheduled, cancelled, and scheduled again: what failed, in words, and how it was seen
+    (systemd's file, else ``shutdown --show``)."""
+    how = scheduled if os.path.exists(scheduled) else ("`shutdown --show`" if shown(run) else None)
+    if how is None:
+        return [f"the ceiling's stop isn't scheduled: {scheduled} is missing and `shutdown --show` doesn't show it"], ""
+    seen = (lambda: os.path.exists(scheduled)) if how == scheduled else (lambda: shown(run))
     bad = []
-    if not os.path.exists(scheduled):
-        bad.append(f"the ceiling's stop isn't scheduled: {scheduled} is missing")
     run(["sudo", "shutdown", "-c"], capture_output=True, timeout=60)
-    if os.path.exists(scheduled):
-        bad.append("`sudo shutdown -c` didn't cancel the stop")
+    if seen():
+        bad.append(f"`sudo shutdown -c` didn't cancel the stop ({how} still shows it)")
     run(["sudo", "shutdown", "-h", f"+{int(minutes)}"], capture_output=True, timeout=60)
-    if not os.path.exists(scheduled):
-        bad.append(f"the ceiling's stop could not be scheduled again (+{int(minutes)})")
-    return bad
+    if not seen():
+        bad.append(f"the ceiling's stop could not be scheduled again (+{int(minutes)}; {how} doesn't show it)")
+    return bad, how
 
 
 def self_check(ctx, run=subprocess.run, scheduled: str = SCHEDULED) -> None:
-    bad, nonce = [], f"{os.getpid()}-{time.time():.6f}"
+    bad, nonce, how = [], f"{os.getpid()}-{time.time():.6f}", ""
     if dry(ctx.smoke):
         P.say(ctx, "self-check: the smoke skips sudo and the stop")
     elif not sudo_ok(run):
         bad.append("sudo asks for a password: the box can't stop itself")
     else:
-        bad += stop_check(ctx.clock.os_stop_minutes(), run, scheduled)
+        failed, how = stop_check(ctx.clock.os_stop_minutes(), run, scheduled)
+        bad += failed
     d = os.path.join(ctx.work, "_self_check")
     os.makedirs(d, exist_ok=True)
     put, got, rel = os.path.join(d, "put.txt"), os.path.join(d, "got.txt"), f"checks/self_{nonce}.txt"
@@ -112,7 +127,8 @@ def self_check(ctx, run=subprocess.run, scheduled: str = SCHEDULED) -> None:
     if bad:
         raise SystemExit("the self-check failed; nothing runs on this box:\n  - " + "\n  - ".join(bad))
     P.say(ctx, "self-check: " + ("the remote and the state" if dry(ctx.smoke) else
-                                 "sudo, the stop scheduled, cancelled and again, the remote and the state") + " pass")
+                                 f"sudo, the stop scheduled, cancelled and again (seen by {how}), the remote and the "
+                                 f"state") + " pass")
 
 
 def wait_after(ctx, name: str) -> None:

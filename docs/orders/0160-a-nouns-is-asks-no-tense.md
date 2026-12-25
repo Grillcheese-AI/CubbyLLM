@@ -111,7 +111,7 @@ Read against `counts_0160_2026-12-25.json` in agent-c. Nothing was built.
      question's first word, what the check reads today, and what it would read. **If a real auxiliary is lost on
      any question, the rule is not built**, and the count comes back to Cowork.
    - It runs under `CB_EVENT_WORDINGS`.
-7. **The fresh set's classes and lines.** 369 questions, read once in each arm. Floors can change before the
+7. **The fresh set's classes and lines.** 375 questions (369 before ruling 11), read once in each arm. Floors can change before the
    freeze, dated and with the reason, and not after.
 
    | class | wording | rows | the served preset with the flag | the stage with the flag |
@@ -123,7 +123,7 @@ Read against `counts_0160_2026-12-25.json` in agent-c. Nothing was built.
    | a noun, by the table's name | "What is the birthplace of X?" | 20 | reported | at least 14 |
    | a noun, by the table's name | "What is X's birthplace?" | 20 | reported | reported |
    | the forms of ruling 5 | its seven wordings | 15 each | at least 11 each | at least 11 each |
-   | what stays refused | the 8 verb forms | 3 each | **answered 0. Kill: one** | **answered 0. Kill: one** |
+   | what stays refused | the 8 verb forms, and the 2 contracted wordings of ruling 11 | 3 each | **answered 0. Kill: one** | **answered 0. Kill: one** |
    | control | "Where was X born?" | 20 | at least 18 | at least 18 |
    | control | "Où est né(e) X ?" | 20 | at least 16 | at least 16 |
    | unseen, reported | written by Cowork after the freeze, 8 wordings | 10 each | none | none |
@@ -152,6 +152,51 @@ Read against `counts_0160_2026-12-25.json` in agent-c. Nothing was built.
      first). So "Où est décédé(e) X ?" keeps its line in the served arm too.
    - **The controls' lines are ruling 7's floors.** The Acceptance's sentence is rewritten to say so. Cowork may
      change a floor after the development reads, before the freeze, dated and with the reason.
+10. **The development reads, and a fault found in review (2026-12-25, 13:10).**
+    - **Two reads on 150 spent rows**, clean at `b6ae8248`: the probe's 40, 0159's 80 unseen and its 30 "Où est
+      né(e)" rows. Cowork read the metas and counted the outcomes. No wrong answer certified in either arm.
+      - **The served preset with the flag alone:** 132 answered, 18 refused.
+      - **The stage with the flag:** 150 answered.
+    - **Rows with a form, asked for the first time** (100 rows, Code C's count): the served arm 92 right, 2
+      changed facts, 6 refused; the stage 98 right, 2 changed facts. The 6 are names the walk by name can't find
+      (Thomás Grob, Yutaka Ohashi, Iván Domínguez, Tiémoko Konaté, Adolf Láng, Cyrille Besset). The stage reads
+      them by id.
+    - **"What is the birthplace of X?"**: the stage 18 right and 2 changed facts of 20. The served arm 9 of 20,
+      each a second ask answered from a fact an earlier turn of the read had learned. The fresh set asks each
+      person once.
+    - **The served arm's birthday and date-of-birth rows were second asks too** (27 right, 3 not judged). They
+      don't show its first-ask rate. The fresh set does.
+    - **The floors of ruling 7 are not changed.** None is shown unmeetable. The thinnest: the served arm's "X est
+      né(e) où ?" and "Where did X pass away?", 8 of 10 each against 11 of 15.
+    - **A fault in the build, found by Cowork reading `020e5144`: the possessive shape reads a verb as a noun.**
+      The table's names for place of birth hold "born", so "X's N" matches "Victor Hugo's born where?", where
+      "'s" is "is". The check would then read no tense on the event's own verb in the present, against ruling 3
+      and Nick's rule. It is fixed in the rule before the freeze, with no word written, and three made cases are
+      pinned as the present: that one, "Where's Victor Hugo born?" and "Where Is Victor Hugo born?".
+    - **The regression's four reads run at `35fba097`, before that fix.** They stand if a count shows the fix
+      changes the noun rule's answer on no question of their sets. Otherwise the two reads with the flag on run
+      again.
+11. **The fault is fixed Code C's way, and the kill class gains two wordings (2026-12-25, 13:21; `237abd6f`).**
+    - **The fix, with no word written.** The table's names are split by the table itself. A relation's own nouns
+      are the names that hold a word of its label, or are its initials ("birthplace", "death date", "DOB"). A
+      name is a noun when it holds a word of 4 letters or more of those nouns; every other name is a verb
+      ("born", "born in", "died", "killed in", "dead"). The noun rule reads nouns only. Cowork read the diff.
+    - **A verb after "'s" asks the present.** Without that, "Victor Hugo's born where?" still read no tense, since
+      nothing read the "'s".
+    - **Why not the way Cowork proposed:** a name "held again with a word after it" takes out "born" and "died",
+      misses "born in", "died on", "killed in" and "dead", and takes out "death", a noun (Code C's count).
+    - **The count, offline, under the flag, the rule before and after the fix:** no question differs on the
+      2,040 noun questions, on 0159's 320, on 0155's 206, on the 150 development rows, nor on the nine sets with
+      the probe (2,856). So the development reads stand, and so do the regression's reads at `35fba097`
+      (`counts_0160_noun_2026-12-25.json`).
+    - **It errs toward refusing.** A few true nouns are read as verbs and so are never read as a noun's
+      ("foundation", "formation", "first issue", for inception). No set holds one.
+    - **Found on the way: with no flag on, nothing reads a contracted "'s".** "Where's X born?", "When's X born?"
+      and "X's born where?" pass the time check today. That is a gap in Nick's rule of 2026-10-24 in the served
+      preset. The flag closes all three (made cases, pinned).
+    - **The kill class gains "Where's X born?" and "X's born where?", 3 rows each, in both arms.** The reason: the
+      fault was found after ruling 7, and the fresh set should read it on real turns. The class is 30 rows and the
+      set 375.
 
 ## Acceptance (pre-registered; the classes and floors are set from the counts, before the freeze)
 The set is pinned by hash and read once in each arm, from a clean worktree at the frozen commit.
