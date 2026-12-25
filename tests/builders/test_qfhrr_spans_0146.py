@@ -54,3 +54,14 @@ def test_the_french_spans_move_by_the_english_line_and_its_newline(monkeypatch):
     assert fr_spans and all(s > len(en) for s, _ in fr_spans)
     assert all(doc[s:e] == L.line(ENTS[0], "fr")[s - len(en) - 1:e - len(en) - 1] for s, e in fr_spans)
     assert Q.doc_spans(ENTS[3]) == ("", [])
+
+
+def test_each_mention_carries_its_facts_property_in_0109s_order(monkeypatch):
+    monkeypatch.setattr(L, "LABELS", dict(LAB))
+    doc, sp, props = Q.doc_spans_props(ENTS[0])
+    assert (doc, sp) == Q.doc_spans(ENTS[0]) and len(props) == len(sp)
+    en = [p for (_, _, _, k), p in zip(sp, props) if k % 2 == 0]
+    occ, cit, born = (Q.PROP_INDEX[p] for p in (106, 27, 19))
+    assert en == [Q.NO_PROP] * 4 + [occ, occ, cit, cit, born]       # head and aliases off a fact
+    assert all((p == Q.NO_PROP) == (k < 4) for (_, _, _, k), p in zip(sp, props))
+    assert Q.doc_spans_props(ENTS[3]) == ("", [], [])

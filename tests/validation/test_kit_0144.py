@@ -223,7 +223,7 @@ def test_the_whole_session_runs_on_a_tiny_shape(tmp_path):
     p = kit(tmp_path, "--ceiling", "1")
     assert p.returncode == 0, (p.stdout + p.stderr)[-3000:]
     st, remote = state_of(tmp_path), tmp_path / "remote"
-    assert st["done"] == ["build", "fetch", "kernels", "rate", "pair", "qfhrr", "done"]
+    assert st["done"] == ["build", "fetch", "kernels", "rate", "pair", "qfhrr", "facts", "done"]
     assert st["os_stop"]["cmd"].startswith("sudo shutdown -h +") and st["os_stop"]["minutes"] in (59, 60)
     r = st["rate"]
     assert {"approved", "fallback"} <= set(r) and r["resume"]["passed"], r["resume"]
@@ -253,3 +253,10 @@ def test_the_whole_session_runs_on_a_tiny_shape(tmp_path):
     assert ctl["seen"]["from"] == "k0144_q_c03_s0_final.pt" and ctl["seen"]["sha"] == dev["seen"]["sha"]
     assert q["trained"] == q["done"] and set(q["seen_sha"]) == set(q["done"]) and not q.get("seen_differs")
     assert len(set(q["seen_sha"].values())) == 1 and not q.get("seen_fallback")      # one seed, one shape: one seen
+    f = st["facts"]                                             # arm B's block, on the smoke's go (Cowork, 07:35)
+    assert f["done"] == ["q_b_s0", "q_bd_s0"] and not f["dropped"] and "skipped" not in f
+    assert f["settings"] == q["settings"] and f["lambda_u"] == q["lambda_u"]
+    for name, arm in zip(f["done"], ("B", "BD")):
+        slots = json.loads((remote / "runs" / name / "slots.json").read_text(encoding="utf-8"))
+        assert slots["arm"] == arm and set(slots["held"]) == {"subject", "relation", "object"}, slots
+        assert (remote / "runs" / name / "bpc.json").exists()

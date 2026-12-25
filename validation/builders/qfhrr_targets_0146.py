@@ -26,6 +26,11 @@ a mention, by position; ``lab`` hashes the mention's case-folded text, ``shared`
 by, set for dev and held-out mentions only, the ones the read sets apart), ``pool.{qid.u32, codes.u8, seen.u8}``,
 ``meta.json``. The kinds are ``qfhrr_codes.KINDS``.
 
+Arm B's two (Cowork, 2026-12-25 07:35; the files above unchanged by them): ``entities.qfhrr.prop.u8``, a fact
+mention's property as its index in 0109's order (``qfhrr_spans_0146.NO_PROP`` off a fact), and
+``entities.qfhrr.subj.i32``, the doc's own entity as a pool index (-1 when none of its mentions was kept). A fact
+mention is then the fact (subject, property, value).
+
   python validation/builders/qfhrr_targets_0146.py <entities_all.jsonl> <0109's shard dir> <out dir> --tokenizer <json>
          [--limit N]   (the store's first N lines only: a timing, a memory read; the positions check is skipped)
 
@@ -83,7 +88,7 @@ def pass_spans(src: str, tmp: pathlib.Path, limit: int) -> dict:
             break
         ent = json.loads(raw)
         n["entities"] += 1
-        doc, sp = S.doc_spans(ent)
+        doc, sp, props = S.doc_spans_props(ent)
         if not doc:
             continue
         n["with_a_doc"] += 1
@@ -95,7 +100,8 @@ def pass_spans(src: str, tmp: pathlib.Path, limit: int) -> dict:
             pool[stated] = 1
         h = L.key(ent["id"])
         files[h[:2]].write(json.dumps({"h": h, "id": ent["id"], "d": doc_hash(doc),
-                                       "sp": [[s, e, int(q[1:]), k] for s, e, q, k in sp]}) + "\n")
+                                       "sp": [[s, e, int(q[1:]), k, pr]
+                                              for (s, e, q, k), pr in zip(sp, props)]}) + "\n")
     for f in files.values():
         f.close()
     n["fact_pool"] = int(pool.sum())
@@ -113,7 +119,7 @@ def pass_positions(shard_dir: pathlib.Path, tmp: pathlib.Path, out: pathlib.Path
     import numpy as np
     eos = tk.token_to_id("</s>")
     shard = np.memmap(shard_path or shard_dir / "entities.u32", dtype=np.uint32, mode="r") if check else None
-    names = ("pos.u32", "qid.u32", "kind.u8", "len.u8", "split.u8", "lab.u64")
+    names = ("pos.u32", "qid.u32", "kind.u8", "len.u8", "split.u8", "lab.u64", "prop.u8", "subj.u32")
     w = {k: open(out / f"entities.qfhrr.{k}", "wb") for k in names}
     n = {"docs": 0, "doc_differs": 0, "not_aligned": 0, "no_token_before": 0, "kept": 0, "tokens": 0}
     at = 0
@@ -133,7 +139,8 @@ def pass_positions(shard_dir: pathlib.Path, tmp: pathlib.Path, out: pathlib.Path
                 else:
                     ends = [e for _, e in offs]
                     sp = split_of(b, r["id"])
-                    for s, e, q, k in m["sp"]:
+                    subj = int(r["id"][1:])
+                    for s, e, q, k, pr in m["sp"]:
                         i = first_token(offs, ends, r["doc"], s)
                         if i is None:
                             n["not_aligned"] += 1
@@ -143,11 +150,12 @@ def pass_positions(shard_dir: pathlib.Path, tmp: pathlib.Path, out: pathlib.Path
                             continue
                         j = max(bisect.bisect_right(ends, e - 1), i)
                         lab = int.from_bytes(hashlib.blake2b(r["doc"][s:e].casefold().encode(), digest_size=8).digest(), "little")
-                        for k2, v in zip(names, (at + i - 1, q, k, min(j - i + 1, 255), sp, lab)):
+                        for k2, v in zip(names, (at + i - 1, q, k, min(j - i + 1, 255), sp, lab, pr, subj)):
                             cols[k2].append(v)
                         n["kept"] += 1
                 at += len(ids) + 1
-            for k, dt in zip(names, (np.uint32, np.uint32, np.uint8, np.uint8, np.uint8, np.uint64)):
+            dts = (np.uint32, np.uint32, np.uint8, np.uint8, np.uint8, np.uint64, np.uint8, np.uint32)
+            for k, dt in zip(names, dts):
                 np.asarray(cols[k], dtype=dt).tofile(w[k])
         print(f"  bucket {b}: {n['docs']:,} docs, {n['kept']:,} mentions, {at:,} tokens", flush=True)
     for f in w.values():
@@ -186,7 +194,14 @@ def pass_pool(out: pathlib.Path) -> dict:
         for c in range(0, len(pool), 1_000_000):
             np.stack([entity_bins(f"Q{x}") for x in pool[c:c + 1_000_000].tolist()]).tofile(f)
     os.replace(out / "entities.qfhrr.qid.u32", out / "_entities.qfhrr.qid.u32")     # the item file replaces it
-    return {"pool": int(len(pool)), "seen": int(seen.sum()), "shared_label_mentions": int(shared.sum())}
+    del q, split
+    sq = np.fromfile(out / "entities.qfhrr.subj.u32", dtype=np.uint32)            # arm B's subject, a pool index
+    subj = np.minimum(np.searchsorted(pool, sq), len(pool) - 1).astype(np.int32)
+    subj[pool[subj] != sq] = -1
+    subj.tofile(out / "entities.qfhrr.subj.i32")
+    os.replace(out / "entities.qfhrr.subj.u32", out / "_entities.qfhrr.subj.u32")
+    return {"pool": int(len(pool)), "seen": int(seen.sum()), "shared_label_mentions": int(shared.sum()),
+            "subject_not_in_pool": int((subj < 0).sum())}
 
 
 def main(argv=None) -> int:
@@ -228,7 +243,8 @@ def main(argv=None) -> int:
             "by_kind_and_split": {f"{S.KINDS[k]}/{('train', 'dev', 'held')[s]}": int(((kind == k) & (split == s)).sum())
                                   for k in range(len(S.KINDS)) for s in range(3)},
             "split_rule": "0109's tail (bucket 00) is never trained on; in it, SHA-256 of 0146:split:<QID> 0-7 dev, else held",
-            "target": "T2: the seeded bins of e:<QID> (qfhrr_codes.entity_bins)", "seconds": round(time.time() - t)}
+            "target": "T2: the seeded bins of e:<QID> (qfhrr_codes.entity_bins)",
+            "props": F.ORDER, "fact_rows": int((kind >= 4).sum()), "seconds": round(time.time() - t)}
     (out / "meta.json").write_text(json.dumps(meta, indent=1) + "\n", encoding="utf-8")
     print(json.dumps(meta), flush=True)
     return 0

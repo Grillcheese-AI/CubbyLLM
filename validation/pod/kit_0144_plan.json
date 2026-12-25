@@ -65,7 +65,7 @@
    {"name": "q_u_s0", "seed": 0, "env": {"CB_QFHRR_HEAD": "P", "CB_QFHRR_LAMBDA": "<lambda_u>", "CB_QFHRR_UNIF": "0.05"}, "_": "arm U"},
    {"name": "q_u_s1", "seed": 1, "env": {"CB_QFHRR_HEAD": "P", "CB_QFHRR_LAMBDA": "<lambda_u>", "CB_QFHRR_UNIF": "0.05"}}
   ],
-  "_runs": "In this order, one at a time: seed 0 of the control and the three joint runs, then seed 1 of the four, then arm F, then arm U, so a session cut short keeps one whole seed. A run without 'shape' takes the block's shape. Arm F's runs take the same CB_STEPS; a frozen trunk's step costs about a third of a full one. Arm B and B-D aren't here (their four runs, about 45 min, go at the session's end only if Nick's ceiling leaves them after the reserve).",
+  "_runs": "In this order, one at a time: seed 0 of the control and the three joint runs, then seed 1 of the four, then arm F, then arm U, so a session cut short keeps one whole seed. A run without 'shape' takes the block's shape. Arm F's runs take the same CB_STEPS; a frozen trunk's step costs about a third of a full one. Arm B and B-D are the qfhrr_0146_b block (their four runs, about 45 min, at the session's end on Nick's go when the ceiling leaves them after the reserve).",
   "read": {
    "after": "each run, on its final checkpoint, and the control's read (the token head alone) on the pair's tied arm's final checkpoint",
    "bpc": "validation/read_0146_bpc.py: the trainer's validation windows (8 a shard), the same for every run",
@@ -77,5 +77,25 @@
   "_hours": "Up to 2 h 30 min with the two added runs and the reads (Cowork, 06:23: the reads keep 20,000 mentions a split, about 27 min for the block by Code A's estimate). Past it, q_u_s1 is dropped first, then q_u_s0, and the report says so.",
   "lambda_u": "the better of 0.1 and 0.3 by the mean of the two seeds' block agreement on dev (q_p01_s*, q_p03_s*); a tie takes 0.3. Nothing is chosen on the held-out split.",
   "inputs": "item 3's folder goes up with the corpus (inputs/, deleted after the session like the rest)"
+ },
+ "qfhrr_0146_b": {
+  "_about": "Order 0146's arm B and arm B-D (Cowork, 2026-12-25 07:35, in 0146 at 1386b0db): the target of each fact mention is the whole fact. The kit's facts phase (kit_0146_facts) runs it after the qfhrr block when the ceiling leaves its minutes after the reserve, else a later session does. Either way it runs only on Nick's go for that session.",
+  "go": null,
+  "_go": "Nick's, for this session, with the date (e.g. 'Nick, 2026-12-27'). With none the block is skipped and the state says so.",
+  "minutes": 45,
+  "_minutes": "4 runs of 9 min at the qfhrr block's steps, and their reads (the slots read on the card, about 2 min a run by Code A's estimate; and the bpc read).",
+  "shape": {"CB_D": "512", "CB_L": "8", "CB_HEADS": "8", "CB_KV_HEADS": "2", "CB_TIE_EMBED": "1"},
+  "fixed": {"CB_S": "2048", "CB_TOKENS_PER_STEP": "131072", "CB_LR": "6e-4", "CB_WARMUP": "200", "CB_DECAY_FRAC": "0.2", "CB_COMPILE": "0", "CB_EVAL_START": "1", "CB_QFHRR_TARGETS": "<the box's copy of item 3's folder>"},
+  "minutes_each": 9,
+  "steps": "the qfhrr phase's (its CB_STEPS and micro, in the state) in the first session; a later session's plan names steps_fixed, or the trainer's bench decides them as for the qfhrr block",
+  "runs": [
+   {"name": "q_b_s0", "seed": 0, "env": {"CB_QFHRR_HEAD": "B", "CB_QFHRR_LAMBDA": "<lambda_u>"}},
+   {"name": "q_bd_s0", "seed": 0, "env": {"CB_QFHRR_HEAD": "BD", "CB_QFHRR_LAMBDA": "<lambda_u>"}},
+   {"name": "q_b_s1", "seed": 1, "env": {"CB_QFHRR_HEAD": "B", "CB_QFHRR_LAMBDA": "<lambda_u>"}},
+   {"name": "q_bd_s1", "seed": 1, "env": {"CB_QFHRR_HEAD": "BD", "CB_QFHRR_LAMBDA": "<lambda_u>"}}
+  ],
+  "_runs": "Seed 0 of both arms, then seed 1, so a session cut short keeps one whole seed. Arm U's lambda is the qfhrr phase's; a later session's plan writes it in place of <lambda_u>. Before each run, a run that doesn't fit the clock is dropped with every run after it.",
+  "read": "validation/read_0146_slots.py on dev and held-out in one call: 20,000 fact mentions a split in one order seeded 146; each slot (subject, relation, object) unbound and cleaned up against the fact pool or the 35 relations; dev's 99th percentile of the wrong picks' margins a slot kind; on held-out, the share of the handed slots that are wrong a slot kind, a kind with fewer than 200 handed unread; met when every kind read is under 2%, killed when any is over 5%; beside, by the run's count of the slot's item in its role. And validation/read_0146_bpc.py.",
+  "inputs": "item 3's folder rebuilt for arm B (entities.qfhrr.prop.u8 and subj.i32 beside the files the qfhrr block reads, which are byte-identical): the same inputs folder"
  }
 }

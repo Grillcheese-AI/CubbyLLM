@@ -49,15 +49,16 @@ def load(path: str, dev):
     """A checkpoint with or without the head: the trunk from its meta, the head from ``meta['qfhrr']``."""
     import torch
     import train_base as tb
-    from cubbyllm.model.heads.qfhrr_phase import BinHead, PhaseHead, PhaseLoss
+    from cubbyllm.model.heads.qfhrr_phase import BIN_ARMS, BinHead, PhaseHead, PhaseLoss
     from qfhrr_train_0146 import seen_of
     ck = torch.load(path, map_location="cpu", weights_only=False)
     q = ck["meta"].get("qfhrr")
     model = tb.build_model({k: v for k, v in ck["meta"].items() if k != "qfhrr"}, dev)
     if q:
         d = int(ck["meta"]["D"])
-        model.qfhrr = (BinHead(d) if q["arm"] == "C" else PhaseHead(d)).to(dev)
-        model.qfhrr_loss = None if q["arm"] == "C" else PhaseLoss(q.get("unif") or 0.0, q.get("conf") or 0.1)
+        on_bins = q["arm"] in BIN_ARMS                                   # arm C, and arm B-D
+        model.qfhrr = (BinHead(d) if on_bins else PhaseHead(d)).to(dev)
+        model.qfhrr_loss = None if on_bins else PhaseLoss(q.get("unif") or 0.0, q.get("conf") or 0.1)
     params = list(model.parameters())
     if len(params) != len(ck["params"]):
         raise SystemExit(f"{path}: {len(ck['params'])} tensors, the model has {len(params)}")

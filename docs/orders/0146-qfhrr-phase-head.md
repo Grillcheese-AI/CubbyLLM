@@ -412,7 +412,8 @@ Items 2 to 4 are built and item 3 is built at home. Nothing here has run on a ca
   - `d1d80c90`: the plan's block up to 2 h 30 min.
   - `d1304345`: arm B's margins at the build's fact pool.
   - `9bf97c31`: item 3 built; the count before any run.
-  - The next commit: the run's count of each item in its checkpoints, the read by it (Cowork 07:13 and 07:24), and the kit's seen sources.
+  - `881b43dc`: the run's count of each item in its checkpoints, the read by it (Cowork 07:13 and 07:24), and the kit's seen sources.
+  - The next commit: arm B and arm B-D (Cowork 07:35), built; item 3's rebuild for them is running at home, and its log follows.
 - **Files:**
   - **Item 3, the targets:**
     - `validation/builders/qfhrr_spans_0146.py`: each mention's span in 0109's doc, mirroring `entity_lines_0109`.
@@ -444,10 +445,29 @@ Items 2 to 4 are built and item 3 is built at home. Nothing here has run on a ca
       - The kit keeps each run's seen hash. When two runs of one seed and shape, each with its own count, differ, it says so (`seen_differs`).
     - The plan's `qfhrr_0146` block: 16 runs and a read of the pair's tied arm, in the approved order, up to 2 h 30 min.
     - `docs/RUNKIT_0144.md`: the inputs name item 3's folder `qfhrr_targets`.
-  - **Arm B, before it is built:**
+  - **Arm B, before it was built:**
     - `validation/exp_0146_bundle.py`: a perfect head's ceiling.
     - `validation/exp_0146_margins.py`: the margins at the pool's size, from the exact order statistics of the random scores.
-    - Arm B's plan will rebuild item 3 with each fact row's property (Cowork 07:13), every existing file checked byte for byte.
+  - **Arm B and arm B-D** (Cowork 07:35): the target of each fact mention is the whole fact.
+    - **Item 3's two more files** (`qfhrr_spans_0146.doc_spans_props`, `qfhrr_targets_0146`):
+      - `entities.qfhrr.prop.u8`: a fact mention's property, as its index in 0109's order (255 off a fact);
+      - `entities.qfhrr.subj.i32`: the doc's own entity, as a pool index (-1 when none of its mentions was kept);
+      - `meta.json` names the order (`props`). The files the qfhrr block reads are unchanged, checked byte for byte against their logged sha256s.
+    - **The codes** (`cubbyllm/model/heads/qfhrr_codes.py`):
+      - a relation's code is the seeded bins of `p:P<pid>`, the role keys those of `role:s`, `role:r`, `role:o`;
+      - binding adds bins mod 128; `fact_angle` is each block's angle of the sum of the three bound phasors, `fact_bins` the three bound bins;
+      - an item's code is unchanged, pinned by a test.
+    - **The heads** (`qfhrr_phase.py`): `CB_QFHRR_HEAD=B` is the paste's head, its loss taking the bundle's angle where arm P's takes a bin's (arm P's path is unchanged). `BD` is arm C's head against 1/3 at each bound bin, over ln 128.
+    - **The hook:** `validation/qfhrr_facts_0146.py`, called by `qfhrr_train_0146.py` for the fact arms.
+      - The marks are the train fact mentions with a property and a subject in the pool; a fact arm refuses other kinds.
+      - The count is kept a role: the object's in `qfhrr_seen`, the subject's in `qfhrr_seen_subj`, both in every checkpoint.
+    - **The read:** `validation/read_0146_slots.py`, both splits in one call.
+      - Each slot is unbound by its role and scored against every candidate: the fact pool (every subject and object of a fact row) or the 35 relations.
+      - A candidate's score is the sum over the 80 blocks of a table at its bins: arm B's, the cosine of the unbound angle to each bin; arm B-D's, the probability of each bound bin. It runs as one `embedding_bag` over the candidates' codes on the card, 128 queries at a time.
+      - Then dev's 99th percentile of the wrong picks' margins, a slot kind; held-out's wrong share among the handed, a kind with fewer than 200 handed unread; met under 2% on every kind read, killed over 5% on any. Beside it, `by_count` by the run's count of the slot's item in its role.
+    - **The kit:** `validation/pod/kit_0146_facts.py`, the `facts` phase after `qfhrr`, and the plan's `qfhrr_0146_b` block (B and B-D at arm U's λ, seeds 0 and 1, 45 min).
+      - It runs only on the block's `go`, Nick's for the session; with none it is skipped in words. It needs item 3 rebuilt.
+      - It starts when the clock leaves its minutes after the reserve, else a later session runs it. Its steps and λ are the qfhrr phase's; a later session's plan names them.
   - **The count before any run:** `validation/count_0146_lines.py`.
 - **Tests:**
   - `tests/builders/test_qfhrr_spans_0146.py` (2) and `test_qfhrr_targets_0146.py` (6).
@@ -464,7 +484,12 @@ Items 2 to 4 are built and item 3 is built at home. Nothing here has run on a ca
     - the line's shares by count and kind partition the line;
     - the pool index gives the cleanup's answer.
   - `test_margins_0146.py` (3: the drawn top-1 meets a full enumeration at a pool of 20,001), `test_count_0146.py` (4).
-  - `test_kit_0144.py`: the smoke runs the 0146 block at a tiny shape. The control is read by arm C's count and the tied read by arm F's, with one seen hash for the seed.
+  - `test_kit_0144.py`: the smoke runs the 0146 block at a tiny shape. The control is read by arm C's count and the tied read by arm F's, with one seen hash for the seed. Then the arm B block: B and B-D trained and read by the slots read.
+  - Arm B:
+    - `test_qfhrr_spans_0146.py` (+1): each mention carries its fact's property in 0109's order. `test_qfhrr_targets_0146.py`: the property and subject files, and the subject's pool index.
+    - `tests/validation/test_qfhrr_facts_0146.py` (7): an item's code is unchanged; a bundle unbinds to each slot by its cosine score against 1,000 other codes; arm B's loss takes the angle and arm P's is unchanged; arm B-D's target is 1/3 at each bound bin; a fact arm's marks and targets, both arms; the loss reaches the head and the count is kept a role across a checkpoint.
+    - `test_read_0146_slots.py` (8): the cleanup is the top sum of the table, a tie wrong; from the exact target each slot cleans up to its own item, both arms; the threshold; the line's floor, meet and kill; `by_count`; a run of each arm trains on its facts and reads end to end (the trainer, under the card lock).
+    - `test_kit_0146_facts.py` (3): the block waits for its go and for item 3 rebuilt; for its minutes after the reserve; for arm U's λ, unless its plan names one.
 - **Measured:**
   - `validation/logs/exp_0146_bundle_2026-12-25.json`: the ceiling Cowork checked.
   - `validation/logs/exp_0146_margins_2026-12-25.json`: arm B's margins at the build's fact pool (25,733,951 items). The 99th percentile was registered from it.
@@ -475,10 +500,13 @@ Items 2 to 4 are built and item 3 is built at home. Nothing here has run on a ca
   - The read's time, measured at home under the card lock at 27M random codes: the pool index in 53 s and 10.5 GB, then 0.36 s a mention on one CPU thread. About 1 ms a mention is expected on the box.
 - **Not verified here:**
   - Every run, the box's speed, and the read's time on the card.
+  - The slots read's time on the card: about 2 min a run is my estimate (20,000 mentions a split, two slots against 25.7M candidates), not a measurement.
 - **Found on the way:**
   - A window's marks were looked up with a Python list against the 150M positions. numpy copies the whole array for that: 92 ms a lookup at 30M rows. It is now cast to the array's dtype.
   - `CubbyModel` has no `eval()`: the read calls none.
   - **The English head is left out of training,** by `CB_QFHRR_KINDS`' default. At a doc's first token the state has read nothing of the entity.
     - The build's `pool.seen` counted it all the same: 26.8M items, against 14.1M by the trained kinds.
     - A run reads about 3% of the shard. That is why the line's seen is the run's own.
+  - **A phase-only bundle doesn't unbind to its slot's exact bins.** The angle of a sum of three phasors, less one role, lands near none of the three bins. So arm B's read scores every candidate by the cosine of each block, as the ceiling did, not by bins that agree. Against 1,000 other codes, each slot's own code wins (a test).
+  - The read's fact pool is every subject and object of a kept fact row. The spans pass's 25,733,951 counts every stated fact, kept or not. The rebuild's log gives the read's number.
 - **Questions:** none.

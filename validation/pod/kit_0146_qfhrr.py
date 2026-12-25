@@ -236,7 +236,8 @@ def smoke_block() -> dict:
 
 
 def smoke_targets(folder: str, n_tokens: int, tail: int) -> None:
-    """Item 3's files for the smoke's entities shard: a mention every 7 tokens, the tail's split dev and held-out."""
+    """Item 3's files for the smoke's entities shard: a mention every 7 tokens, the tail's split dev and held-out, with
+    arm B's two (a fact mention's property of four, and its subject)."""
     import numpy as np
     from cubbyllm.model.heads.qfhrr_codes import entity_bins
     os.makedirs(folder, exist_ok=True)
@@ -247,11 +248,13 @@ def smoke_targets(folder: str, n_tokens: int, tail: int) -> None:
     arrays = {"pos.u32": pos, "item.i32": rng.integers(0, 50, len(pos)).astype(np.int32),
               "kind.u8": rng.integers(0, 6, len(pos)).astype(np.uint8), "len.u8": np.ones(len(pos), np.uint8),
               "split.u8": split, "shared.u8": np.zeros(len(pos), np.uint8)}
+    arrays["prop.u8"] = np.where(arrays["kind.u8"] >= 4, rng.integers(0, 4, len(pos)), 255).astype(np.uint8)
+    arrays["subj.i32"] = rng.integers(0, 50, len(pos)).astype(np.int32)
     for name, a in arrays.items():
         a.tofile(os.path.join(folder, f"entities.qfhrr.{name}"))
     np.stack([entity_bins(f"Q{i}") for i in range(50)]).tofile(os.path.join(folder, "pool.codes.u8"))
     np.ones(50, np.uint8).tofile(os.path.join(folder, "pool.seen.u8"))
-    json.dump({"date": "smoke", "pool": 50, "kept": int(len(pos)), "target": "T2"},
+    json.dump({"date": "smoke", "pool": 50, "kept": int(len(pos)), "target": "T2", "props": [31, 106, 27, 19]},
               open(os.path.join(folder, "meta.json"), "w", encoding="utf-8"))
 
 
