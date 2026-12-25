@@ -413,7 +413,8 @@ Items 2 to 4 are built and item 3 is built at home. Nothing here has run on a ca
   - `d1304345`: arm B's margins at the build's fact pool.
   - `9bf97c31`: item 3 built; the count before any run.
   - `881b43dc`: the run's count of each item in its checkpoints, the read by it (Cowork 07:13 and 07:24), and the kit's seen sources.
-  - The next commit: arm B and arm B-D (Cowork 07:35), built; item 3's rebuild for them is running at home, and its log follows.
+  - `bc7ea72a`, `19460362`: arm B and arm B-D (Cowork 07:35), and the fix of an arm B batch with no entities window. The full suite at it: `c58a4f41`.
+  - The next commit: item 3 rebuilt for arm B, its log.
 - **Files:**
   - **Item 3, the targets:**
     - `validation/builders/qfhrr_spans_0146.py`: each mention's span in 0109's doc, mirroring `entity_lines_0109`.
@@ -496,6 +497,11 @@ Items 2 to 4 are built and item 3 is built at home. Nothing here has run on a ca
   - `validation/logs/qfhrr_targets_0146_2026-12-25.json`: item 3, built at home on the CPU in 1 h 38 min, peak 5.51 GB.
     - 143,105,004 mentions on 1,229,972,192 tokens; every doc equals 0109's.
     - A pool of 26,941,316 items. Dev and held-out: 281,170 and 281,212 mentions.
+  - `validation/logs/qfhrr_targets_0146_b_2026-12-25.json`: item 3 rebuilt for arm B, at home on the CPU in 1 h 54 min, peak 5.46 GB.
+    - The ten files the qfhrr block reads are byte-identical to the first build, as is every key of its meta.
+    - 95,772,371 fact mentions, each with a property (one of 35), and no subject outside the pool.
+    - Arm B's read: 188,391 dev and 188,408 held-out fact mentions, about 50,000 subjects in each split. The fact pool is 25,733,951, the spans pass's count.
+  - `validation/logs/suite_0146_armb_2026-12-25.txt`: the full suite before the push, 3,593 passed.
   - `validation/logs/count_0146_held_2026-12-25.json`: the line before any run (held-out, a run estimated at 16.3% of 160M tokens). It is 98.5% fact values, mostly common ones; the order's "what a pass means" rests on it.
   - The read's time, measured at home under the card lock at 27M random codes: the pool index in 53 s and 10.5 GB, then 0.36 s a mention on one CPU thread. About 1 ms a mention is expected on the box.
 - **Not verified here:**
@@ -508,5 +514,5 @@ Items 2 to 4 are built and item 3 is built at home. Nothing here has run on a ca
     - The build's `pool.seen` counted it all the same: 26.8M items, against 14.1M by the trained kinds.
     - A run reads about 3% of the shard. That is why the line's seen is the run's own.
   - **A phase-only bundle doesn't unbind to its slot's exact bins.** The angle of a sum of three phasors, less one role, lands near none of the three bins. So arm B's read scores every candidate by the cosine of each block, as the ceiling did, not by bins that agree. Against 1,000 other codes, each slot's own code wins (a test).
-  - The read's fact pool is every subject and object of a kept fact row. The spans pass's 25,733,951 counts every stated fact, kept or not. The rebuild's log gives the read's number.
+  - The read's fact pool is every subject and object of a kept fact row. Every mention was kept, so it equals the spans pass's 25,733,951.
 - **Questions:** none.
