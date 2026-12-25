@@ -121,8 +121,8 @@ def noun_tense(question: str, relation: str, tense: str | None) -> str | None:
         return None
     from . import event_wordings, statement_time       # 0159 (CB_STATEMENT_TIME=1): the French noun form too; 0160
     if statement_time.on() and statement_time.noun_fr(question, relation) or event_wordings.noun(question, relation):
-        return None                                    # (CB_EVENT_WORDINGS=1): the table's names, "the N of", "X's N"
-    return tense
+        return None                                    # (CB_EVENT_WORDINGS=1): the table's nouns, "the N of", "X's N";
+    return "present" if event_wordings.contracted(question, relation) else tense   # "X's born where?": 's is "is"
 
 
 def _pattern(form: str) -> re.Pattern:

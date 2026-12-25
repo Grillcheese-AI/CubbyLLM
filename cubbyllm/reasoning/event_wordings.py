@@ -9,9 +9,12 @@ as before (each function returns what it was handed, or False).
   does under the tier's. `NOUN` asks no tense: `question_forms.time_check` reads only the present, the future and the
   past.
 - **The noun rule by the table's names** (`noun`, read by `question_forms.noun_tense`): the question names the event
-  by one of the relation's English names in the property table (its label and aliases) in "the N of X" or "X's N".
-  The article or the possessive is required, so a verb among the names ("born in") is never read as a noun. No name
-  is written here.
+  by one of the relation's English nouns in the property table in "the N of X" or "X's N". The table's names are
+  split by the table itself (`split`): the event's nouns are the names that hold a word of their relation's own label
+  or are its initials ("birthplace", "death date", "dob", "inception date"); a name is a noun when it holds a word of
+  those (4 letters or more: "release date", "year"), else it is a verb ("born", "born in", "died", "killed in",
+  "dead"), never read as a noun. **A verb after "'s" asks the present** (`contracted`): "Victor Hugo's born where?" has the
+  "is" of "Where is X born?" (Cowork, 2026-12-25, 13:09). No name is written here.
 - **A person's name is not an auxiliary** (`not_names`, read by `question_forms.tense_of`): a word shaped like an
   English auxiliary is read in lower case, or as the question's first word ("Quel était le lieu de naissance de
   Mattie Do ?" asks no English present). Only in a question written with case (a lower-case word after its first):
@@ -48,6 +51,7 @@ _AUX = re.compile(r"\b(?:will|shall|was|were|did|had|is|are|does|do|has|have)\b"
 _WORD = re.compile(r"[\w']+")
 _ARTICLE = re.compile(r"^(?:the|a|an|le|la|les|l|un|une|des)\s+")
 _NAMES: dict | None = None
+_VOCAB: set | None = None
 
 
 def on() -> bool:
@@ -68,8 +72,8 @@ def merge(forms: dict) -> dict:
 
 
 def _names() -> dict:
-    """normalized English label -> the relation's English names in the property table (label and aliases)."""
-    global _NAMES
+    """normalized English label -> (the label, the relation's English names in the property table: label and aliases)."""
+    global _NAMES, _VOCAB
     if _NAMES is None:
         from ..sources.wikidata_aliases import PROPERTY_TABLE
         d = json.loads(PROPERTY_TABLE.read_text(encoding="utf-8")) if PROPERTY_TABLE.exists() else {"properties": {}}
@@ -78,23 +82,64 @@ def _names() -> dict:
         for prop in d["properties"].values():
             en = (prop.get("label") or {}).get("en")
             if en:
-                out.setdefault(normalize(en), set()).update(
+                out.setdefault(normalize(en), (en.lower(), set()))[1].update(
                     w.lower() for w in [en] + list((prop.get("aliases") or {}).get("en") or []) if w)
-        _NAMES = out
+        _NAMES, _VOCAB = out, None
     return _NAMES
 
 
+def _own(relation: str) -> tuple:
+    """(the names that hold a word of the relation's own label or are its initials, all its English names)."""
+    from .planner import normalize
+    label, names = _names().get(normalize(relation or ""), ("", set()))
+    words = re.findall(r"[a-z]+", label)
+    initials, stems = "".join(w[0] for w in words), [w for w in words if len(w) > 3]
+    return {n for n in names if n.replace(" ", "") == initials or any(w in n for w in stems)}, names
+
+
+def _vocab() -> set:
+    """The event's noun words: the words of 4 letters or more of every event relation's own nouns (`_own`)."""
+    global _VOCAB
+    _names()
+    if _VOCAB is None:
+        from .question_forms import FORMS
+        _VOCAB = {w for rel, (kind, _f) in FORMS.items() if kind == "event" for n in _own(rel)[0]
+                  for w in re.findall(r"[a-z]+", n) if len(w) > 3}
+    return _VOCAB
+
+
+def split(relation: str) -> tuple:
+    """(nouns, verbs): the relation's English names split by the table itself. A noun is one of its own nouns or holds
+    an event's noun word (`_vocab`); every other name is a verb."""
+    own, names = _own(relation)
+    nouns = own | {n for n in names if any(w in n for w in _vocab())}
+    return nouns, names - nouns
+
+
+def _plain(question: str) -> str:
+    return " ".join(question.lower().replace("’", "'").split())
+
+
+def _rx(name: str) -> str:
+    return r"\s+".join(map(re.escape, name.split()))
+
+
 def noun(question: str, relation: str) -> bool:
-    """Does the question name `relation` as a noun by one of its names: "the N of X" or "X's N"? False off."""
+    """Does the question name `relation` as a noun by one of its nouns: "the N of X" or "X's N"? False off."""
     if not on() or not question or not relation:
         return False
-    from .planner import normalize
-    q = " ".join(question.lower().replace("’", "'").split())
-    for w in _names().get(normalize(relation), ()):
-        n = r"\s+".join(map(re.escape, w.split()))
-        if re.search(rf"\bthe\s+{n}\s+of\b", q) or re.search(rf"'s\s+{n}\b", q):
-            return True
-    return False
+    q = _plain(question)
+    return any(re.search(rf"\bthe\s+{_rx(w)}\s+of\b", q) or re.search(rf"'s\s+{_rx(w)}\b", q)
+               for w in split(relation)[0])
+
+
+def contracted(question: str, relation: str) -> bool:
+    """Does an "'s" stand before one of the relation's verbs ("Victor Hugo's born where?")? It is "is" then, and the
+    question asks the event's own verb in the present. False off."""
+    if not on() or not question or not relation:
+        return False
+    q = _plain(question)
+    return any(re.search(rf"'s\s+{_rx(w)}\b", q) for w in split(relation)[1])
 
 
 def not_names(question: str) -> str:
