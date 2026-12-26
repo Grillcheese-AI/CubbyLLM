@@ -36,8 +36,9 @@ current token's tap last), with no
 with no ``ffn_norm``. ``config.json`` gains ``highway`` and ``ffn_hidden_mingru`` (the trimmed SwiGLU width on those
 layers), and ``conv`` / ``out_gate`` when set. With ``highway`` off and the conv or the output gate (0108's arm 3)
 the layer keeps both norms (``mixer_norm``, ``ffn_norm``) and its projection has no o rows (g, v, retention[, s]);
-``config.json`` then says ``highway`` off with ``conv`` / ``out_gate``. grilly2 does not read these yet (its gate kernel is a later order): its loader refuses the unknown names
-rather than misreading them. Without ``highway`` the export is unchanged.
+``config.json`` then says ``highway`` off with ``conv`` / ``out_gate``. grilly2 reads that form, base-v2's (order 0144's
+port, grilly2's branch ``code-a/0144-base-v2``); the gated highway's o rows it does not, and its loader refuses
+those names rather than misreading them. Without ``highway`` the export is unchanged.
 
 base-v2 (order 0144) adds three things, each absent from the config at its default so an older export is unchanged:
 - grouped-query attention: ``mixer.qkv.weight`` keeps its name, its rows the queries then the keys and values at
@@ -46,6 +47,10 @@ base-v2 (order 0144) adds three things, each absent from the config at its defau
   ``window``;
 - the tied head: ``lm_head.weight`` is the embedding's table times the head's 1/sqrt(d), the scale folded in so
   the head stays a plain linear projection.
+
+A run with order 0146's qFHRR head (``meta["qfhrr"]``) saved the head's tensors after the trunk's. The head is that
+order's read, not the text path grilly2 serves, so the export carries the trunk alone: its tensors load by position,
+every shape checked, and ``config.json``'s ``source`` says how many tensors were left out (``load_trunk``).
 """
 from __future__ import annotations
 
@@ -60,7 +65,29 @@ sys.path.insert(0, os.path.dirname(HERE))
 
 import torch  # noqa: E402
 
-from train_base import load_base  # noqa: E402
+from train_base import build_model, load_base, params_of  # noqa: E402
+
+
+def load_trunk(path: str):
+    """(the checkpoint's trunk as a CubbyModel on the CPU, what was left out or None). A checkpoint without 0146's
+    head goes through ``load_base`` unchanged; with it (the head's tensors last, as ``model.parameters()`` yields
+    them), the trunk's tensors load by position and every shape must match."""
+    ck = torch.load(path, map_location="cpu", weights_only=False)
+    if "qfhrr" not in ck["meta"]:
+        del ck                     # a grown 1.8B checkpoint is 7 GB; don't hold it twice
+        return load_base(path, "cpu"), None
+    model = build_model(ck["meta"], torch.device("cpu"))
+    trunk, saved = params_of(model), ck["params"]
+    head = saved[len(trunk):]
+    if not head or any(p.shape != s.shape for p, s in zip(trunk, saved)):
+        raise SystemExit(f"checkpoint {path}: its first {len(trunk)} tensors are not this trunk's, or no head follows")
+    with torch.no_grad():
+        for p, s in zip(trunk, saved):
+            p.copy_(s)
+        for p, s in zip(model.context_source.parameters(), ck["router"]):
+            p.copy_(s)
+    return model, {"qfhrr_head": {"tensors": len(head), "parameters": int(sum(t.numel() for t in head)),
+                                  "why": "order 0146's read, not the text path grilly2 serves"}}
 
 
 def named_tensors(model) -> dict:
@@ -181,14 +208,14 @@ def main() -> None:
     from safetensors.torch import save_file
 
     ck = torch.load(args.ckpt, map_location="cpu", weights_only=False)
-    meta, step, tokens = ck["meta"], ck.get("step"), ck.get("tokens")
+    meta, step, tokens = ck["meta"], ck.get("step"), ck.get("tokens", ck.get("tokens_seen"))
     del ck                         # a grown 1.8B checkpoint is 7 GB; don't hold it twice
-    model = load_base(args.ckpt, "cpu")
+    model, left_out = load_trunk(args.ckpt)
     link = spatial_export(meta, model) if meta.get("spatial") else None     # refuses an unported variant first
     tensors = named_tensors(model)
     cfg = grilly_config(meta, model)
     cfg["source"] = {"checkpoint": os.path.basename(args.ckpt), "step": step,
-                     "tokens": tokens, "meta": meta}
+                     "tokens": tokens, "meta": meta, **({"left_out": left_out} if left_out else {})}
     os.makedirs(args.out, exist_ok=True)
     save_file(tensors, os.path.join(args.out, "model.safetensors"))
     with open(os.path.join(args.out, "config.json"), "w", encoding="utf-8") as f:
@@ -201,7 +228,8 @@ def main() -> None:
         import shutil
         shutil.copyfile(args.tokenizer, os.path.join(args.out, "tokenizer.json"))
     n = sum(t.numel() for t in tensors.values())
-    print(f"wrote {len(tensors)} tensors, {n / 1e6:.1f}M parameters -> {args.out}")
+    print(f"wrote {len(tensors)} tensors, {n / 1e6:.1f}M parameters -> {args.out}"
+          + (f"; left out: {left_out}" if left_out else ""))
 
 
 if __name__ == "__main__":
