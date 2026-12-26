@@ -1,5 +1,5 @@
 # 0165 — A wording the planner reads must not end in an unknown slot
-status: open; taker: Code A; next: the cause, on the rows already read
+status: in progress (Code A, 2026-12-26); taker: Code A; next: the cause, on the rows already read
 written: 2026-12-26 by Cowork · follows: 0164 (found on the way, and in 0162's and 0163's reads) · hypothesis: none (the planner's emit step)
 
 ## Why
