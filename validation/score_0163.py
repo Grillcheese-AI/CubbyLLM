@@ -133,6 +133,9 @@ def doubt_side(q: dict, rec: dict) -> list:
     vals = F.said(rec) or []
     if rec.get("id_read"):                              # placed by id: the wiki subject is the side in doubt
         both = {norm(v) for v in vals if any(F.same(v, h) for h in store)}
+        both |= {norm(x) for h in store for x in [h.get("date"), *(h.get("names") or [])] if x}   # a value both sides
+        #   hold, as the by-name branch skips it (corrected after the freeze, Cowork 07:44: `doubt_001`, the store's
+        #   26 August 1797, which the wiki world holds too; listed in the Report)
         return [w for w in q.get("wiki") or [] if norm(w) not in both and
                 (any(norm(v) == norm(w) for v in vals) or in_reply(reply, w, lang))]
     out = []                                            # by name: the store's item is the side in doubt

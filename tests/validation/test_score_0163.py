@@ -211,3 +211,17 @@ def test_same_year_counted_apart():
     assert S.same_year(q) and not S.same_year({**q, "wiki": ["1869-02-19"]})
     out = S.score([q], {q["id"]: {"rec": {"answer": None, "reason": "worlds_disagree"}}}, "served")
     assert "same year | f_annee" in out["classes"]
+
+
+def test_placed_by_id_a_value_both_sides_hold_is_not_the_side_in_doubt():
+    """`doubt_001`'s shape (corrected after the freeze, Cowork 07:44): placed by id, the store's date said, which the
+    wiki world holds too; a wiki value the store does not hold still counts."""
+    q = {"id": "doubt_001", "cls": "doubt", "lang": "fr", "wiki": ["1797-08-26"], "truth": None,
+         "held": [{"date": "1797-08-26", "said": "26 August 1797"}]}
+    rec = {"answer": None, "reason": "subject_in_doubt", "id_read": {"qid": "Q1", "pid": "P569"},
+           "reply": "Je ne peux pas le confirmer : 26 août 1797 selon ma base de référence, mais l'entrée à ce nom "
+                    "dans mon encyclopédie est peut-être celle d'une autre personne."}
+    assert S.doubt_side(q, rec) == []
+    q2 = {**q, "wiki": ["1797-09-06"]}
+    rec2 = {**rec, "reply": rec["reply"].replace("26 août 1797", "6 septembre 1797")}
+    assert S.doubt_side(q2, rec2) == ["1797-09-06"]
