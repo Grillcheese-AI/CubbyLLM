@@ -239,7 +239,7 @@ Some questions end the turn with `emit_error: unknown slot $N1` instead of an an
       languages);
     - each on a store that holds the fact, and on one that doesn't;
     - all 28 refuse with the number's word, and no `$` appears anywhere in the record;
-    - **corrected 2026-12-26 16:35 (Code A):** the first commit (`7c45e5e7`) said 12 wordings and 24 cases. Item 0's
+    - **corrected 2026-12-26 16:20 (Code A):** the first commit (`7c45e5e7`) said 12 wordings and 24 cases. Item 0's
       list has two "/" pairs (the date and the place, of birth and of death, in French), and the test had
       collapsed each pair to one wording. The 14 are the templates of the 69 slot rows, read off their bench rows.
     - a written-out name refuses as written out.
@@ -255,6 +255,18 @@ Some questions end the turn with `emit_error: unknown slot $N1` instead of an an
     - `task_answer` differs only in `vm_error`.
   - **One test pinned the old text:** `test_slot_refusal_turn.py` (the 0120 crash case, `$E6, $E7, $E8`). It now
     pins the name's word.
+- **The set's builder** (Cowork 16:18; `validation/builders/slot_set_0165.py`, on the local branch
+  `code-a/0165-slot`, which is master with agent-c merged in for the freeze). No set has been drawn.
+  - **The wordings:** the 14 of item 0, with French feminine forms where the template agrees with the sex.
+  - **The pool:** 0163's corrected census, the rows whose worlds are the same, on the wording's property.
+  - **The draw:** 5 subjects a wording, in the salted order keyed by the wording, through `worlds_set_0163.draw`:
+    - an unspent pair;
+    - a name that names the item alone in the store, with one best value, which is the truth;
+    - a form the item's sex lets it take.
+  - **Spent:** every pair and every subject of a spent set is out (by default every `set.jsonl` under the benches
+    folder), and a subject is drawn once.
+  - **Tests:** `tests/validation/test_slot_set_0165.py`, 7 pass on a made store (17 with 0163's and 0164's builder
+    tests).
 - **Commits** (so far): `e678689e` (claimed), `4f3a75cb` (item 0), `38213691`, `bb82be00`, `f52c8c83`,
   `461b8aff` (probe (a)); `588fdeb4`, `be280576`, `cf755a56`, `ff976c0c` (probe (b)); `2ff7f0f8`, `c5e8a8d8`,
   `1aaeafbd`, `9cbfe263` (probe (c), the 380); item 2's commit (below the amendment).
