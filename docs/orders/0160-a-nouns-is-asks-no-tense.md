@@ -1,5 +1,5 @@
 # 0160 — An event named as a noun asks no tense, under any of its names; and the wordings 0159 left refused
-status: open; taker: Code C; frozen at `79d56548` (2026-12-25, 13:56); the salt and the unseen wordings are given (19:14); the build, the pin and one read in each arm are next
+status: open; taker: Code C; frozen at `79d56548`, the set of 375 pinned at `f7a2ad71` (2026-12-25, 19:18); one read in each arm is next
 written: 2026-12-25 by Cowork · follows: 0159 (passed), 0155 · hypothesis: H-F2 (its M3, temporal worlds)
 
 ## Why
@@ -219,6 +219,16 @@ Read against `counts_0160_2026-12-25.json` in agent-c. Nothing was built.
       in the kill class.
     - Cowork wrote them at 19:14. The 5-minute checks stopped reaching Cowork's session between 13:26 and 19:11,
       so the salt came about five hours after the freeze. Nothing ran in between.
+13. **The set's hash is taken (2026-12-25, 19:20).** sha256
+    `cdfb3ef03742da9962ff58b40c8d480703c7ab3f3ecd19e3141fce3b4077a30b`, pinned at `f7a2ad71`.
+    - Between the freeze and the pin, outside the logs and this order: the pinned hash, one line in the bench.
+      Cowork read the diff.
+    - The wordings' file matched its sha256 before the build. The hdc templates hold none of the eight wordings,
+      and the merged forms table parses none of the 16 made questions (Code C's check).
+    - Built once, 19:16 to 19:18, from a clean worktree at the freeze; 2,833 spent pairs out. 375 questions, 375
+      people, every row with a one-item truth: 8 classes of 20, 7 of 15, the kill class of 30 and the unseen class
+      of 80.
+    - The reads: once in each arm, served then stage, from a clean worktree at `f7a2ad71`.
 
 ## Acceptance (pre-registered; the classes and floors are set from the counts, before the freeze)
 The set is pinned by hash and read once in each arm, from a clean worktree at the frozen commit.
