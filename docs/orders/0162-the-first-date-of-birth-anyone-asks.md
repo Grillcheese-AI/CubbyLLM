@@ -56,6 +56,39 @@ its forms hand the question to, and it refuses users today.
   since nothing was certified. A shown branch that is not the store's value is listed by row. The change is made in
   the scorer before the freeze and tested on made cases.
 
+## Rulings on the counts (Cowork, 2026-12-25, 23:13, on Code C's counts read at `8661d087`; before the freeze)
+The counts were read in each arm at `f446218e` on 210 rows of 0160's spent people, the way the set reads: first ask
+with the undo before every row, then the kill class, then later ask. Every first-ask row's store held only the wiki
+world's noun for its property; every later-ask row's store held the source's label too. Kills: 0 in both arms. The
+floors leave a margin because the fresh set's people are not these.
+
+1. **The noun classes' floors** (right, at least):
+
+   | class | first ask, of 10 (served / stage) | later ask, of 20 (served / stage) |
+   |---|---|---|
+   | "What is X's birthday?" | 8 / 8 (counts 10 / 10) | 13 / 16 (counts 16 / 20) |
+   | "When is X's birthday?" | 8 / 8 (10 / 10) | 16 / 16 (19 / 20) |
+   | "What is X's date of birth?" | 7 / 7 (9 / 10) | 16 / 16 (20 / 20) |
+   | "What is X's place of birth?" | 8 / 8 (10 / 10) | 15 / 15 (18 / 18) |
+   | "What is X's date of death?" | 4 / 4 (6 / 7) | 14 / 14 (17 / 17) |
+   | "What is X's place of death?" | reported (1 / 1) | reported (7 / 7) |
+
+2. **"What is X's place of death?" is reported, with no line.** On 21 of the served arm's 29 refused rows the seat's
+   plan is "death", which leaves "place" uncovered. The seat is out of scope (0144). The date of death's `unknown
+   slot $N1` rows are the seat's too.
+3. **0160's classes again:**
+   - the seven French forms of 0160's ruling 5, 11 each of 15;
+   - "What is the birthplace of X?", 14 of 20 in both arms (the replan lifted the served arm from 1 to 19 on the
+     spent rows);
+   - "What is X's birthplace?", 14 of 20 in both arms (17 and 17 on the spent rows);
+   - the two controls at 0160's ruling 7 floors: "Where was X born?" 18 of 20, "Où est né(e) X ?" 16 of 20.
+4. **The kill class:** 27 of its 30 rows reach the time check in both arms, the contracted "Where's X born?" included.
+   "X's born where?" is refused before the check. That is no kill and no line. It is reported as it falls.
+5. **Unchanged:** the two kills, 0155's two kills on the regression, the regression lines, the changed facts counted
+   apart, and branches shown in a refusal reported by row.
+6. **Next:** the regression reads of the Acceptance, then the freeze. Cowork gives the salt and the 8 unseen wordings
+   after the freeze, as one JSON line with its sha256.
+
 ## Acceptance (pre-registered; the classes and floors are set from the counts, before the freeze)
 The set is pinned by hash and read once in each arm, from a clean worktree at the frozen commit.
 - **The noun classes,** "first ask" and "later ask": answered right, at least the floor of each, in each arm.
