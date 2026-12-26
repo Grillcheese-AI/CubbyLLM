@@ -47,7 +47,7 @@ def test_the_classes_draw_their_sizes_once_a_subject_and_leave_out_the_spent():
     assert {k: len(v) for k, v in by.items()} == {"agree_P19": 5, "agree_P20": 5, "disagree_P19": 5, "doubt": 4}
     subjects = [r["subj"] for r in got]
     assert len(subjects) == len(set(subjects)) and "P3" not in [r["subj"] for r in by["agree_P19"] + by["disagree_P19"]]
-    assert all(r["block"] == "first" and r["truth"] == {"id": "Q100", "names": ["Hagerstown"]}
+    assert all(r["block"] == "first" and r["truth"] == {"id": "Q100", "names": ["Hagerstown"], "containers": []}
                for r in by["agree_P19"] + by["disagree_P19"])
     assert all(r["truth"] is None for r in by["doubt"])
     assert all(r["wiki"] == ["Elsewhere"] for r in got)

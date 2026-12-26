@@ -103,3 +103,45 @@ def test_the_lines():
     out = S.score(qs, rows, "served")
     assert out["lines"]["disagree"][S.BOTH] == 1 and out["lines"]["agree"]["right"] == 1
     assert out["lines"]["kills"] == 0 and out["times_s"] == 3.0
+
+
+# the place rule (2b on the scorer's side), written after the counts read (06:00): a place its containers follow
+
+PISA = {"id": "Q13375", "names": ["Pisa", "Pise"], "containers": ["Italy", "Tuscany", "Province of Pisa"]}
+
+
+@pytest.mark.parametrize("said,right", [("Pisa Italy", True), ("Pisa Tuscany Italy", True), ("Pisa", True),
+                                        ("Pisa Spain", False), ("Pisa Italy Rome", False), ("Italy", False)])
+def test_a_place_said_with_its_containers_after_it(said, right):
+    q = {**WISSLER, "cls": "agree_P19", "truth": PISA, "wiki": [said]}
+    assert (S.score_row(q, {"answer": said, "verified": True})["outcome"] == "right") is right
+
+
+def test_the_place_rule_takes_a_spelling_split_and_needs_the_containers():
+    mck = {"id": "Q1", "names": ["McKeesport"], "containers": ["Pennsylvania", "United States"]}
+    assert S.place_right("Mc Keesport Pennsylvania", mck)
+    assert not S.place_right("Pisa Italy", {**PISA, "containers": []})
+    assert not S.place_right("1870-09-18", {"date": "1870-09-18", "said": "18 September 1870"})
+
+
+def test_a_disagree_refusal_may_show_the_stores_place_with_its_containers():
+    q = {**WISSLER, "truth": {**WISSLER["truth"], "containers": ["Maryland"]}}
+    s = S.score_row(q, refusal(["Cambridge City Indiana", "Hagerstown Maryland"],
+                               LINE.replace("Hagerstown", "Hagerstown Maryland")))
+    assert s["outcome"] == S.BOTH
+
+
+def test_the_wiki_value_as_the_census_kept_it_raw():                 # written after the counts read (06:05)
+    q = {**WISSLER, "cls": "disagree_P569", "wiki": ["EdnaTexas"],
+         "truth": {"date": "1935-07-06", "said": "6 July 1935"}, "held": []}
+    reply = "My sources disagree: Edna Texas according to my encyclopedia graph, 6 July 1935 according to my reference database."
+    assert S.score_row(q, refusal(["Edna Texas", "6 July 1935"], reply))["outcome"] == S.BOTH
+
+
+def test_a_store_name_inside_the_wiki_value_shown_is_not_the_side_in_doubt():   # (06:05)
+    q = {**DOUBT, "wiki": ["Devonshire Street London"], "held": [{"id": "Q84", "names": ["London", "Augusta"]}]}
+    rec = refusal(["Devonshire Street London"], "I can't confirm this one: Devonshire Street London according to my "
+                  "encyclopedia graph, but ...", reason="subject_in_doubt")
+    assert S.score_row(q, rec)["side_in_doubt_shown"] == []
+    rec2 = {**rec, "reply": rec["reply"] + " London."}
+    assert S.score_row(q, rec2)["side_in_doubt_shown"] == ["London"]

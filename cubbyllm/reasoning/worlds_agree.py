@@ -63,13 +63,16 @@ def _worlds(world) -> list:
 
 def held(world, subject: str, table: dict, learned: frozenset = frozenset()) -> dict:
     """{property id: [(value, world name)]} the name-keyed worlds hold for the subject's name. A fact the turn
-    learned from the store's own source (`learned`) is named as the store's world, not the world it was written to."""
+    learned from the store's own source (`learned`) is no world's claim: it is left out (counts read, 05:52: the live
+    source's "Dargaz" beside the dump's "Kabud Gonbad Rural District" read as the store disagreeing with itself)."""
     from .place_relation import one
     out: dict[str, list] = {}
     for w in _worlds(world):
         for fact, t in w.index.about(subject):
+            if " ".join(str(fact).split()) in learned:
+                continue
             pid = one(t.rel, table)
-            pair = (t.obj, STORE_WORLD if " ".join(str(fact).split()) in learned else getattr(w, "name", "world"))
+            pair = (t.obj, getattr(w, "name", "world"))
             if pid and pair not in out.setdefault(pid, []):
                 out[pid].append(pair)
     return out
@@ -112,11 +115,13 @@ def check(loop, question: str, lr, rec: dict) -> bool:
     if not pid or not _single(pid):
         return False
     subject = h.triple.subj
-    theirs = held(loop.world, subject, table, _learned(lr))
+    learned = _learned(lr)
+    theirs = held(loop.world, subject, table, learned)
     mine = theirs.get(pid) or []
     items = [placed["qid"]] if placed.get("qid") else sorted(STORE.items(subject))
     cands = [(q, vals) for q in items if (vals := R.store_values(STORE, q, pid))]
-    note = {"pid": pid, "subject": subject, "items": [q for q, _ in cands], "outcome": "nothing to compare"}
+    note = {"pid": pid, "subject": subject, "items": [q for q, _ in cands], "outcome": "nothing to compare",
+            "learned from the store's source, set aside": sorted(learned)}
     rec["worlds_agree"] = note
     if not mine or not cands:
         return False

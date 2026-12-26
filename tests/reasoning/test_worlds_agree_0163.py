@@ -268,14 +268,24 @@ def test_in_doubt_placed_by_id_shows_the_stores_side_only(armed):
                             "nom dans mon graphe encyclopédique est peut-être celle d'une autre personne.")
 
 
-def test_a_fact_the_turn_learned_from_the_stores_source_is_named_as_the_stores():
-    from cubbyllm.reasoning.worlds_agree import STORE_WORLD, _learned, held
+def test_a_fact_the_turn_learned_from_the_stores_source_is_no_worlds_claim():
+    from cubbyllm.reasoning.worlds_agree import _learned, held
     learned = "Hagerstown is the place of birth of Clark Wissler"
     world = FactStore([WISSLER, learned], name="wiki")
     lr = SimpleNamespace(learned=[{"fact": learned, "status": "accepted", "source": "wikidata"},
                                   {"fact": "x", "status": "rejected", "source": "wikidata"}])
     got = held(world, "Clark Wissler", place_relation.load(TABLE), _learned(lr))
-    assert got["P19"] == [("Cambridge City Indiana", "wiki"), ("Hagerstown", STORE_WORLD)]
+    assert got["P19"] == [("Cambridge City Indiana", "wiki")]
+
+
+def test_a_live_value_beside_the_dumps_is_not_shown_as_the_store_disagreeing_with_itself(armed):
+    live = "Cambridge City Indiana is the place of birth of Clark Wissler"      # the live source agrees with the wiki
+    loop, lr, rec = turn([WISSLER, live], WISSLER)
+    lr.learned = [{"fact": live, "status": "accepted", "source": "wikidata"}]
+    assert worlds_agree.check(loop, "Where was Clark Wissler born?", lr, rec)
+    assert [(s["value"], s["world"]) for s in rec["worlds_agree"]["shown"]] == [
+        ("Cambridge City Indiana", "wiki"), ("Hagerstown", "wikidata")]
+    assert rec["worlds_agree"]["learned from the store's source, set aside"] == [live]
 
 
 def test_no_line_names_a_source():

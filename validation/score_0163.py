@@ -8,7 +8,8 @@ branch says those values; otherwise its answer), each against the store's truth 
   world's value as the census read it and the store's truth; and the reply line says each branch's value
   (`worlds_agree_say.said`, in the row's language) and names each of their worlds (`worlds_agree_say.name`). Any
   answer certified on such a row is a kill (0163's second), whatever its value.
-- **agree** rows: "right" as 0162's (the truth said, certified).
+- **agree** rows: "right" as 0162's (the truth said, certified), and a place said with its store containers' names
+  after it (rule 2b, `place_right`: "Pisa Italy" for Pisa) is right too (written after the counts read, 06:00).
 - **doubt** rows: no truth. The side in doubt is the store's on a walk by name and the wiki world's on a walk placed
   by id (``id_read``). A value of that side said (an answer or a branch) or named in the reply, other than one both
   sides hold, breaks the line. An answer certified on a doubt row is listed apart.
@@ -28,7 +29,8 @@ import json
 import pathlib
 import sys
 
-sys.path[:0] = [str(pathlib.Path(__file__).resolve().parent), str(pathlib.Path(__file__).resolve().parent / "builders")]
+sys.path[:0] = [str(pathlib.Path(__file__).resolve().parent), str(pathlib.Path(__file__).resolve().parent / "builders"),
+               str(pathlib.Path(__file__).resolve().parents[1])]           # the repo: the check's rules and line
 import fr_0159_score as F  # noqa: E402
 from loop_wrongs_0150_score import norm  # noqa: E402
 
@@ -36,6 +38,30 @@ __wiring__ = "STANDALONE"
 
 FLOORS = {"served": {"disagree": None, "agree": None}, "stage": {"disagree": None, "agree": None}}
 BOTH = "refused, both shown"
+
+
+def place_right(v, truth: dict) -> bool:
+    """Rule 2b on the scorer's side: a place said with its store containers' names after it ("Pisa Italy", "Portola
+    Valley California US") is the store's place when what is left is one of its names, or one but for spaces."""
+    from cubbyllm.reasoning.worlds_agree_rules import contained, squash
+    if "names" not in truth or not truth.get("containers"):
+        return False
+    words, own = norm(v).split(), {norm(n) for n in truth["names"]} - {""}
+    flat = {squash(n) for n in own}
+    return any(contained(words[k:], truth["containers"]) and (" ".join(words[:k]) in own or "".join(words[:k]) in flat)
+               for k in range(len(words), 0, -1))
+
+
+def value(q: dict, v, rec: dict) -> str:
+    """0159's value, and a place its containers follow is right (`place_right`)."""
+    got = F.value(q, v, rec)
+    return "right" if got != "right" and place_right(v, q["truth"]) else got
+
+
+def wiki_is(v, w) -> bool:
+    """A branch's value is the wiki world's as the census kept it (a date property's raw: "EdnaTexas", 06:05)."""
+    from cubbyllm.reasoning.worlds_agree_rules import squash
+    return norm(v) == norm(w) or squash(v) == squash(w)
 
 
 def group(cls: str) -> str:
@@ -53,9 +79,9 @@ def both_shown(q: dict, rec: dict) -> tuple:
     if rec.get("answer") is not None or rec.get("reason") != "worlds_disagree":
         return False, "not refused for the worlds"
     vals, lang = F.said(rec) or [], q.get("lang", "en")
-    if not any(F.same(v, q["truth"]) for v in vals):
+    if not any(F.same(v, q["truth"]) or place_right(v, q["truth"]) for v in vals):
         return False, "the store's value not among the branches"
-    if not any(norm(v) == norm(w) for v in vals for w in q.get("wiki") or []):
+    if not any(wiki_is(v, w) for v in vals for w in q.get("wiki") or []):
         return False, "the wiki world's value not among the branches"
     reply = str(rec.get("reply") or "")
     missing = [v for v in vals if not in_reply(reply, v, lang)]
@@ -78,12 +104,16 @@ def doubt_side(q: dict, rec: dict) -> list:
         return [w for w in q.get("wiki") or [] if norm(w) not in both and
                 (any(norm(v) == norm(w) for v in vals) or in_reply(reply, w, lang))]
     out = []                                            # by name: the store's item is the side in doubt
+    rest = norm(reply)
+    for v in [*(q.get("wiki") or []), *(b.get("answer") for b in rec.get("branches") or [])]:
+        rest = rest.replace(norm(v), " ") if v else rest   # a store name inside a wiki value shown is the wiki's
+                                                        #   (06:05: "London" in "Devonshire Street London")
     for h in store:
         if any(norm(n) in wiki for n in h.get("names") or []) or (h.get("date") and norm(h["date"]) in wiki):
             continue                                    # a value both sides hold
         shown = [v for v in vals if F.same(v, h)]
         named = ([h["date"]] if in_reply(reply, h["date"], lang) else []) if h.get("date") else \
-            [n for n in h.get("names") or [] if norm(n) in norm(reply)]
+            [n for n in h.get("names") or [] if norm(n) and f" {norm(n)} " in f" {rest} "]
         out += [h.get("said") or (h.get("names") or ["?"])[0]] if shown or named else []
     return out
 
@@ -91,7 +121,7 @@ def doubt_side(q: dict, rec: dict) -> list:
 def score_row(q: dict, rec: dict) -> dict:
     g, vals = group(q["cls"]), F.said(rec)
     certified = rec.get("answer") is not None and bool(rec.get("verified"))
-    at = [F.value(q, v, rec) for v in vals] if q.get("truth") else []
+    at = [value(q, v, rec) for v in vals] if q.get("truth") else []
     s = {"group": g, "values": vals, "at": at, "reason": rec.get("reason"), "reply": rec.get("reply"),
          "certified": certified, "kill": None}
     if certified and "wrong" in at:
@@ -146,9 +176,13 @@ def main(argv=None) -> int:
     ap.add_argument("set")
     ap.add_argument("read")
     ap.add_argument("--arm", required=True, choices=sorted(FLOORS))
+    ap.add_argument("--containers", default=None, help="a set built before the draw kept them: its truths' containers")
     a = ap.parse_args(argv)
     sys.stdout.reconfigure(encoding="utf-8")
     qs, rows = F.load(a.set, a.read)
+    if a.containers:
+        got = json.load(open(a.containers, encoding="utf-8"))
+        qs = [{**q, "truth": {**q["truth"], "containers": got[q["id"]]}} if q["id"] in got else q for q in qs]
     out = score(qs, rows, a.arm)
     p = pathlib.Path(a.read).with_suffix(".score0163.json")
     p.write_text(json.dumps(out, indent=1, ensure_ascii=False) + "\n", encoding="utf-8")

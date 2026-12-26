@@ -7,7 +7,7 @@ census (item 0b) and the replay of the check on its rows, each row asked as a fi
 
 Every row's subject is the census's: the name the wiki world keys, and the store item the census read under it.
 A disagree or agree row's name names that item alone in the store and its property has one best value there
-(`loop_wrongs_0150.a_fits`): that value is the row's truth. A doubt row keeps the census's item and the values the
+(`loop_wrongs_0150.a_fits`): that value is the row's truth, an item's with its containers' names (`in_store`). A doubt row keeps the census's item and the values the
 replay showed; it has no truth (the line is that none shows a value from the side in doubt).
 
 **The wordings** are those 0162's set holds for the row's property (`WORDINGS`: its six noun classes and 0160's
@@ -67,6 +67,15 @@ def ask(st, r: dict, pid: str, salt: str, cls: str, unseen: list) -> dict | None
     return None
 
 
+def in_store(st, qid: str) -> list:
+    """The names of an item's containers in the store (`worlds_agree_rules.containers`: its P131 chain and their P17)."""
+    from cubbyllm.reasoning.worlds_agree_rules import containers
+    try:
+        return sorted(set(containers(st, qid)[0]))
+    except Exception:                                    # a test's made store: no statements to read
+        return []
+
+
 def draw(st, rows: list, cls: str, n: int, salt: str, spent: set, used: set, unseen: list, truth: bool,
          ordered: bool = False) -> list:
     """`n` rows of the class in the salted order (`ordered`: in the order given, already salted)."""
@@ -80,6 +89,8 @@ def draw(st, rows: list, cls: str, n: int, salt: str, spent: set, used: set, uns
         got = F.L.a_fits(st, "r_birth", r["qid"], r["subject"], int(pid[1:])) if truth else None
         if truth and not got:
             continue
+        if got and "id" in got:                          # the scorer's place rule (2b): the truth's containers' names
+            got = {**got, "containers": in_store(st, got["id"])}
         w = ask(st, r, pid, salt, cls, unseen)
         if w is None:
             continue
@@ -126,7 +137,15 @@ def main(argv=None) -> int:
     ap.add_argument("--spent", nargs="*", default=[])
     ap.add_argument("--unseen", default=None)
     ap.add_argument("--sizes", nargs=3, type=int, default=[10, 10, 10], help="agree and disagree per property, doubt")
+    ap.add_argument("--containers-of", default=None, help="a set built before `in_store`: write its truths' containers")
     a = ap.parse_args(argv)
+    if a.containers_of:
+        st = F.L.Store()
+        qs = [json.loads(x) for x in open(a.containers_of, encoding="utf-8")]
+        got = {q["id"]: in_store(st, q["truth"]["id"]) for q in qs if (q.get("truth") or {}).get("id")}
+        pathlib.Path(a.out).write_text(json.dumps(got, indent=1, ensure_ascii=False) + "\n", encoding="utf-8")
+        print(len(got), "rows' containers", a.out)
+        return 0
     sys.stdout.reconfigure(encoding="utf-8")
     census = [json.loads(x) for x in open(a.census, encoding="utf-8")]
     replay = [json.loads(x) for x in open(a.replay, encoding="utf-8")]
