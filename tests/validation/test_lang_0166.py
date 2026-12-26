@@ -76,3 +76,12 @@ def test_the_shown_values_are_named():
            "branches": [{"answer": "Arcahaie"}], "worlds_agree": {"shown": [{"value": "Saint-Domingue"}]},
            "clarify": {"choices": [{"label": "X", "detail": "d"}]}}
     assert set(L.shown_names(rec)) == {"Arcahaie", "Saint-Domingue", "X", "d"}
+
+
+def test_the_readers_path_is_counted_as_the_reader_takes_it():
+    import count_names_0166 as N
+    assert N.path_of("Where did Nélida Bilbao pass away?", []) == "no name"
+    assert N.path_of("What birth date do you have for Rene Robert Cavelier Sieur De La Salle?",
+                     ["rene robert cavelier sieur de la salle"]) == "rest"
+    assert N.path_of("Et Châtillon ?", ["Châtillon"]) == "lone"
+    assert N.path_of("Châtillon ?", ["Châtillon"]) == "whole"
