@@ -192,6 +192,15 @@ Progress so far (Code A, 2026-12-23). Item 4 waits on Nick (Cowork 22:03), and t
     French corrections are 10 of 22 (baseline 8), and every other count is at or above the baseline.
   - (a) closed the six `value_unresolved` splits and (b) closed c018. The tier says the ten capitals plainly.
   - It's a development read: the freeze and the acceptance read are still to come.
+- **The new freeze (Cowork, 2026-12-26 07:09): `42990744`**, the head of the local branch `code-a/0147-tier`
+  (master at `6358bef3` with `agent-c` at `2f1380d6`). Nothing of 0147 changes after it.
+  - **The reads run with four flags:** `CB_CLAIM_CHECK`, `CB_FACT_ITEMS`, `CB_CLAIM_PROMINENT` and
+    `CB_STATEMENT_TIME`. Not `CB_PLACE_SUBJECT`: 0153's placement is another order's change, and it would mix two
+    causes in one regression.
+  - **The regression read at the freeze** is declared before it runs. It is 0017's store bench again, from a clean
+    worktree at `42990744`, after Code C's reads. Any row that differs from the development read is listed.
+  - **The acceptance read:** Cowork's fresh set (60 claims, three phrasings each, English and French), its truth
+    checked on live Wikidata, given with its sha256, read once.
 - **A void first run, kept:** [`claims_0147_baseline_void_store_2026-12-23.score.json`](../../validation/logs/claims_0147_baseline_void_store_2026-12-23.score.json).
   It ran in CubbyLLM's own environment, not the stack's Python, and 276 of 600 turns failed with `emit_error: No
   module named 'grilly.infer'`. It measured the Python, not the loop (Cowork, 22:03). The reader now stops a bench
