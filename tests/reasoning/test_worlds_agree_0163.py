@@ -94,9 +94,9 @@ def turn(facts, answered, placed=None):
     return SimpleNamespace(world=world), lr, rec
 
 
-def run(facts, answered, placed=None):
+def run(facts, answered, placed=None, question="What is the birthplace of Clark Wissler?"):
     loop, lr, rec = turn(facts, answered, placed)
-    return worlds_agree.check(loop, "q", lr, rec), rec
+    return worlds_agree.check(loop, question, lr, rec), rec
 
 
 WISSLER = "Cambridge City Indiana is the birthplace of Clark Wissler"
@@ -117,6 +117,8 @@ def test_disagreeing_on_a_single_valued_property_refuses_and_shows_both(armed):
     assert [(s["value"], s["world"], s["kind"]) for s in rec["worlds_agree"]["shown"]] == [
         ("Cambridge City Indiana", "wiki", "side by side"), ("Hagerstown", "wikidata", "the store's")]
     assert "worlds_agree" not in for_user(rec)                # the worlds are the audit view's, never a user's
+    assert rec["reply"] == ("My sources disagree: Cambridge City Indiana according to my encyclopedia graph, "
+                            "Hagerstown according to my reference database.")
 
 
 def test_a_multi_valued_property_is_unchanged(armed):
@@ -213,3 +215,68 @@ def test_on_the_check_is_the_first_a_walked_answer_passes(armed, monkeypatch):
     calls = []
     _checked(rec, lr, loop, monkeypatch, calls)
     assert rec["reason"] == "worlds_disagree" and calls == []
+
+
+# item 1b: the reply line, in both languages; 2c amended: the placed side only
+
+
+def test_the_line_in_french():
+    from cubbyllm.reasoning.worlds_agree_say import line
+    assert line("worlds_disagree", [("Cambridge City Indiana", "wiki"), ("Hagerstown", "wikidata")], [], "fr") == (
+        "Mes sources ne concordent pas : Cambridge City Indiana selon mon graphe encyclopédique, "
+        "Hagerstown selon ma base de référence.")
+
+
+def test_a_french_question_gets_the_french_line(armed):
+    refused, rec = run([WISSLER], WISSLER, question="Dans quelle ville est né Clark Wissler ?")
+    assert refused and rec["reply"].startswith("Mes sources ne concordent pas : Cambridge City Indiana selon ")
+
+
+def test_a_wiki_date_is_said_as_a_date_and_kept_as_written(armed):
+    f = "1870-09-19 is the birth date of Clark Wissler"
+    refused, rec = run([f], f, question="When was Clark Wissler born?")
+    assert rec["refused"]["verified_answers"] == ["1870-09-19", "18 September 1870"]
+    assert rec["reply"] == ("My sources disagree: 19 September 1870 according to my encyclopedia graph, "
+                            "18 September 1870 according to my reference database.")
+
+
+@pytest.mark.parametrize("value,lang,said", [("1901-01-01", "fr", "1er janvier 1901"), ("-427", "en", "427 BC"),
+                                              ("-427", "fr", "427 av. J.-C."), ("1972-03", "en", "March 1972"),
+                                              ("Paris", "fr", "Paris")])
+def test_dates_said_in_the_line(value, lang, said):
+    from cubbyllm.reasoning.worlds_agree_say import said as say
+    assert say(value, lang) == said
+
+
+def test_in_doubt_by_name_the_line_shows_the_wiki_side_and_says_the_other_may_be_another_person(armed):
+    refused, rec = run([WISSLER, "1871-01-01 is the birth date of Clark Wissler"], WISSLER)
+    assert rec["reply"] == ("I can't confirm this one: Cambridge City Indiana according to my encyclopedia graph, but "
+                            "the entry under that name in my reference database may be another person.")
+    assert "Hagerstown" not in rec["reply"]
+
+
+def test_in_doubt_placed_by_id_shows_the_stores_side_only(armed):
+    refused, rec = run([WISSLER, "1871-01-01 is the birth date of Clark Wissler"],
+                       "Hagerstown is the place of birth of Clark Wissler", placed={"qid": "Q1", "pid": "P19"},
+                       question="Où est né Clark Wissler ?")
+    assert refused and rec["reason"] == "subject_in_doubt"
+    assert [b["answer"] for b in rec["branches"]] == ["Hagerstown"] and "Cambridge" not in rec["reply"]
+    assert rec["reply"] == ("Je ne peux pas le confirmer : Hagerstown selon ma base de référence, mais l'entrée à ce "
+                            "nom dans mon graphe encyclopédique est peut-être celle d'une autre personne.")
+
+
+def test_a_fact_the_turn_learned_from_the_stores_source_is_named_as_the_stores():
+    from cubbyllm.reasoning.worlds_agree import STORE_WORLD, _learned, held
+    learned = "Hagerstown is the place of birth of Clark Wissler"
+    world = FactStore([WISSLER, learned], name="wiki")
+    lr = SimpleNamespace(learned=[{"fact": learned, "status": "accepted", "source": "wikidata"},
+                                  {"fact": "x", "status": "rejected", "source": "wikidata"}])
+    got = held(world, "Clark Wissler", place_relation.load(TABLE), _learned(lr))
+    assert got["P19"] == [("Cambridge City Indiana", "wiki"), ("Hagerstown", STORE_WORLD)]
+
+
+def test_no_line_names_a_source():
+    from cubbyllm.reasoning.worlds_agree_say import DISPLAY, OTHER
+    from cubbyllm.speech.audience import SOURCE_NAMES
+    names = [n.lower() for d in [*DISPLAY.values(), OTHER] for n in d.values()]
+    assert not [(n, s) for n in names for s in SOURCE_NAMES if s in n]

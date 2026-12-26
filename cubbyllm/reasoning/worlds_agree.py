@@ -21,8 +21,9 @@ is said (`AskMemory._checked`):
    - ``worlds_disagree``: each world's value, the world's and the store's;
    - ``subject_in_doubt`` (2c): the store item and the world's subject disagree on another identifying property
      (`worlds_agree_rules.doubt`), or a name the store gives several items holding values that conflict with no
-     item left once those in doubt are set aside: only the name-keyed world's values are shown, never the store's,
-     which may be another person's.
+     item left once those in doubt are set aside. Only the side placed as the asked subject is shown (2c amended,
+     05:02): the name-keyed world's values, or the store's where the walk was placed by id. Never the side in doubt.
+   The reply line says so in the question's language (item 1b, `worlds_agree_say.line`).
    Each value's world is kept in ``rec["worlds_agree"]``, a provenance field: the audit view shows it, a user's
    copy of the record drops it (`speech.audience.PROVENANCE_FIELDS`), and no reply names a world.
 
@@ -60,14 +61,15 @@ def _worlds(world) -> list:
     return out
 
 
-def held(world, subject: str, table: dict) -> dict:
-    """{property id: [(value, world name)]} the name-keyed worlds hold for the subject's name."""
+def held(world, subject: str, table: dict, learned: frozenset = frozenset()) -> dict:
+    """{property id: [(value, world name)]} the name-keyed worlds hold for the subject's name. A fact the turn
+    learned from the store's own source (`learned`) is named as the store's world, not the world it was written to."""
     from .place_relation import one
     out: dict[str, list] = {}
     for w in _worlds(world):
-        for _fact, t in w.index.about(subject):
+        for fact, t in w.index.about(subject):
             pid = one(t.rel, table)
-            pair = (t.obj, getattr(w, "name", "world"))
+            pair = (t.obj, STORE_WORLD if " ".join(str(fact).split()) in learned else getattr(w, "name", "world"))
             if pid and pair not in out.setdefault(pid, []):
                 out[pid].append(pair)
     return out
@@ -88,6 +90,16 @@ def _said(v: dict) -> str:
     return v["said"] if "date" in v else _label(v["id"])
 
 
+def _learned(lr) -> frozenset:
+    """This turn's facts learned from the store's own source (Wikidata, live), as the world keys them."""
+    out = set()
+    for p in getattr(lr, "learned", None) or []:
+        get = p.get if isinstance(p, dict) else (lambda k, p=p: getattr(p, k, None))
+        if get("status") == "accepted" and str(get("source") or "").lower() == STORE_WORLD and get("fact"):
+            out.add(" ".join(str(get("fact")).split()))
+    return frozenset(out)
+
+
 def check(loop, question: str, lr, rec: dict) -> bool:
     """True when the turn was refused here (``rec`` updated); False: the answer stands (the module doc's steps)."""
     from .place_relation import load, one
@@ -100,7 +112,7 @@ def check(loop, question: str, lr, rec: dict) -> bool:
     if not pid or not _single(pid):
         return False
     subject = h.triple.subj
-    theirs = held(loop.world, subject, table)
+    theirs = held(loop.world, subject, table, _learned(lr))
     mine = theirs.get(pid) or []
     items = [placed["qid"]] if placed.get("qid") else sorted(STORE.items(subject))
     cands = [(q, vals) for q in items if (vals := R.store_values(STORE, q, pid))]
@@ -126,15 +138,21 @@ def check(loop, question: str, lr, rec: dict) -> bool:
         q, vals = one_item
         shown = [(v, w, kinds[q][v]) for v, w in mine if kinds[q][v] not in R.AGREE]
         shown += [(_said(s), STORE_WORLD, "the store's") for s in vals]
-        reason = "worlds_disagree"
+        reason, other = "worlds_disagree", []
+    elif placed.get("qid"):                                  # 2c amended: placed by id, the store's side only
+        shown, reason = [(_said(s), STORE_WORLD, "the store's") for s in cands[0][1]], "subject_in_doubt"
+        other = sorted({w for _v, w in mine if w != STORE_WORLD})
     else:                                                    # 2c: the name-keyed world's values only
-        shown, reason = [(v, w, None) for v, w in mine], "subject_in_doubt"
+        shown, reason, other = [(v, w, None) for v, w in mine], "subject_in_doubt", [STORE_WORLD]
     note.update(outcome=reason, shown=[{"value": v, "world": w, "kind": k} for v, w, k in shown])
     hop, values = len(trace) - 1, [v for v, _w, _k in shown]
     why = "the worlds disagree on it" if one_item else "the name may not place the subject"
     refused = {"answer": lr.result.answer, "pid": pid, "verified_answers": values, "why": why}
+    from cubbyllm.speech.identity import guess_lang
+    from .worlds_agree_say import line                       # item 1b: the person sees it
     rec.update(answer=None, verified=False, reason=reason, refused=refused,
-               branches=[{"via": [{"hop": hop, "object": v}], "status": "verified", "answer": v} for v in values])
+               branches=[{"via": [{"hop": hop, "object": v}], "status": "verified", "answer": v} for v in values],
+               reply=line(reason, [(v, w) for v, w, _k in shown], other, guess_lang(question or "")))
     return True
 
 

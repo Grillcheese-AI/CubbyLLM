@@ -73,7 +73,8 @@ def census(rows: list, ww, log) -> dict:
         rec = {"answer": lr.result.answer, "verified": True}
         out = decided(ww, lr, rec)
         by[r["pid"]][out] += 1
-        keep.append({"pid": r["pid"], "subject": r["subject"], "wiki": r["wiki"][0], "decided": out,
+        keep.append({"pid": r["pid"], "subject": r["subject"], "qid": r.get("qid"), "census": r.get("outcome"),
+                     "wiki": r["wiki"][0], "decided": out,
                      "shown": (rec.get("worlds_agree") or {}).get("shown"), "doubt": (rec.get("worlds_agree") or {}).get("doubt")})
         if log and i % 500 == 0:
             log(f"census {i} rows, {time.strftime('%H:%M:%S')}")
