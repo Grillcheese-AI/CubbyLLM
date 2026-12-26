@@ -63,6 +63,13 @@ def pinned(path: str, dev: bool) -> str:
     return got
 
 
+def holder(a) -> str:
+    """The card lock's label: this order, the arm, the set and the flag (Cowork, 13:03: the lock and the card notes
+    agree; before, every read's lock said 0150's label)."""
+    where = "/".join(pathlib.Path(a.set).parts[-3:-1])
+    return f"code-c: 0164 ({a.arm}, {where}, {FLAG} {'off' if a.flag_off else 'on'}{', agree' if a.worlds_agree else ''})"
+
+
 def main(argv=None) -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--arm", required=True, choices=sorted(P.ARMS))
@@ -80,7 +87,8 @@ def main(argv=None) -> int:
     blocks = any(r.get("block") for r in B.check_set(a.set))
     meta = {"flag": FLAG, "flag_on": not a.flag_off, "worlds_agree": a.worlds_agree}
     B.run(a.set, a.out, "served", before_row=P.FirstAsk() if blocks else None,
-          meta_extra={"first_ask": {"undo": "reset_0162.Mark", "kept": KEPT}, **meta} if blocks else meta)
+          meta_extra={"first_ask": {"undo": "reset_0162.Mark", "kept": KEPT}, **meta} if blocks else meta,
+          holder=holder(a))
     return 0
 
 

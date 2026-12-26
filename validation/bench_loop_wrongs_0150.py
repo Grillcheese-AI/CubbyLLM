@@ -133,9 +133,11 @@ def placement_trace(place_subject, p0: dict) -> dict:
     return {**place_subject.LAST, **turn} if turn.get("turn_placements") else turn
 
 
-def run(set_path: str, out: str, row: str, before_row=None, meta_extra: dict | None = None) -> None:
+def run(set_path: str, out: str, row: str, before_row=None, meta_extra: dict | None = None,
+        holder: str | None = None) -> None:
     """`before_row(r, brain)`, if given, runs before each row's turn; what it returns goes on the row as `before`
-    (order 0162's first-ask undo). `meta_extra` goes into the read's meta. Neither given: the read as it was."""
+    (order 0162's first-ask undo). `meta_extra` goes into the read's meta. `holder`: the card lock's label (order
+    0164: a later bench names its own read; default 0150's). None given: the read as it was."""
     import types
     import talk_modes_0118 as T
     from off_0140 import MIN_FREE_GB, free_gb, fresh_store
@@ -164,7 +166,7 @@ def run(set_path: str, out: str, row: str, before_row=None, meta_extra: dict | N
     if not todo:
         return
     hist = pathlib.Path(out).with_suffix(".history.jsonl")
-    with hold(f"code-c: 0150 loop wrongs ({row})"):
+    with hold(holder or f"code-c: 0150 loop wrongs ({row})"):
         t0 = time.perf_counter()
         brain = boot_served(fresh_store(out) + ("--history", str(hist)), log=out)
         T.instrument(brain)
