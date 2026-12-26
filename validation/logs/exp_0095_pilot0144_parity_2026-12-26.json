@@ -1,0 +1,1 @@
+{"set": "blimp", "arms": ["pilot0144_grilly", "pilot0144_torch"], "items": 1340, "only_one": 0, "max_margin_diff": 0.001, "verdict_differs": 0, "right": {"pilot0144_grilly": 750, "pilot0144_torch": 750}}

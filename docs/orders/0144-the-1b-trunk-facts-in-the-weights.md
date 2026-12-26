@@ -1378,6 +1378,16 @@ is written here before the port's bench gives the real figure.
     - Only arm T runs on the 450M: the route seat's LoRA was never trained. The 1B is read on the same rows and sets.
     - Two first tries (02:37, 02:47) stopped at once, before any row, on two settings of mine for a worktree away
       from the stack (`CUBBY_DATA`, `CUBBY_STACK`); both are in the run's wrapper now.
+  - **Item 6, 0095's grammar read on another trunk: parity** (`75ac4309`, `0ae638d8`; 03:57, under the lock, from a
+    clean worktree; log
+    [`exp_0095_pilot0144_parity_2026-12-26.json`](../../validation/logs/exp_0095_pilot0144_parity_2026-12-26.json)):
+    - The CPU pilot's final checkpoint, read two ways on BLiMP (20 a phenomenon, 1,340 pairs):
+      - through grilly2, from its base-v2 export (`export_base.py`, 5 s; the read, 7 s);
+      - in torch, from the checkpoint (`--arm ckpt`, 25 s).
+    - **The two agree:** 750 right in each (0.56; chance is 0.5, and the pilot is small). The largest margin
+      difference is 0.001, and no pair's verdict differs.
+    - The torch arm's first run stopped in 3 s on `.eval()`, which a CubbyModel doesn't have (fixed in `0ae638d8`,
+      with a test on a real tiny model).
   - **Item 5, the world-leak set: built to the screen, and short of 200** (Cowork 01:37 and 01:49; Code A,
     2026-12-26):
     - **The candidates** (`validation/builders/world_leak_0144.py candidates`, `world_leak_works_0144.py`; log
