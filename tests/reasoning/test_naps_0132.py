@@ -51,7 +51,8 @@ def test_a_lock_whose_process_is_gone_is_taken_over_and_set_aside(lock):
     lock.write_text(json.dumps({"holder": "crashed", "pid": int(dead.stdout), "since": 0}), encoding="utf-8")
     assert C.held_by(lock) is None
     assert C.take("nap", lock) and C.held_by(lock)["pid"] == os.getpid()
-    assert json.loads((lock.parent / "card.lock.stale").read_text())["holder"] == "crashed"
+    aside = list(lock.parent.glob("card.lock.stale_crashed_*"))           # its own name (Cowork, 2026-12-26)
+    assert len(aside) == 1 and json.loads(aside[0].read_text())["holder"] == "crashed"
 
 
 # -- naps ------------------------------------------------------------------------------------------------------------
