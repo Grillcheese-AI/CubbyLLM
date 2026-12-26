@@ -270,6 +270,22 @@ Some questions end the turn with `emit_error: unknown slot $N1` instead of an an
     folder), and a subject is drawn once.
   - **Tests:** `tests/validation/test_slot_set_0165.py`, 7 pass on a made store (17 with 0163's and 0164's builder
     tests).
+- **The read's tools** (on `code-a/0165-slot`). Their tests are `tests/validation/test_read_0165.py`: 6 pass, 13
+  with the builder's.
+  - **`validation/bench_0165.py`** reads in 0162's served and stage arms. Item 2 is in both, since it has no flag.
+    0163's and 0164's flags are on only where a set's latest read had them. The lock is labelled `code-a: 0165`.
+    0165's set is read only once its hash is pinned.
+  - **`validation/score_0165.py`** scores each row as 0163's scorer scores an agree row: the store's truth, and a
+    place said with its containers counts as right. It adds the order's kills: a wrong answer certified, a reason
+    that names a slot, and a row not read.
+  - **`validation/regression_0165.py`** compares a set's read with its latest read, each by the set's own scorer.
+    It lists every right answer lost, every new wrong, and every change by cause. The cause is "item 2" when the
+    old reason was a refusal naming a slot and the new one is its word; otherwise it is "other".
+  - **The regression's latest reads, and the flags each was read with:**
+    - 0162's dev set (210): `reg0164_on_d0162served`, with `CB_WIKI_DATES` on;
+    - 0163's acceptance (142): `reg0164off_w0163served_again`, with `CB_WORLDS_AGREE` on;
+    - 0164's acceptance (68): `acc0164_served`, with `CB_WIKI_DATES` on.
+    - All three also had `CB_EVENT_WORDINGS` and `CB_FIRST_ASK`, through 0162's served arm.
 - **Commits** (so far): `e678689e` (claimed), `4f3a75cb` (item 0), `38213691`, `bb82be00`, `f52c8c83`,
   `461b8aff` (probe (a)); `588fdeb4`, `be280576`, `cf755a56`, `ff976c0c` (probe (b)); `2ff7f0f8`, `c5e8a8d8`,
   `1aaeafbd`, `9cbfe263` (probe (c), the 380); item 2's commit (below the amendment).
