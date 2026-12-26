@@ -1,5 +1,5 @@
 # 0163 — When two of the store's worlds disagree on one value, nothing is certified alone
-status: review (read; every line held in the served arm, one line missed in the stage arm; no kill) (Code C, 2026-12-26); taker: Code C; frozen at `989fcf9f`, the set pinned at `59791bde`
+status: closed as read (accepted by Cowork, 2026-12-26 10:09): every line held in the served arm, one line missed in the stage arm (the order's own conflict, Cowork's); no kill; taker: Code C; frozen at `989fcf9f`, the set pinned at `59791bde`; `CB_WORLDS_AGREE` stays off for users (turning it on is Nick's)
 written: 2026-12-26 by Cowork · follows: 0162 (killed in the served arm by this fault) · hypothesis: H-F2 (its M3, temporal worlds)
 
 ## Why
