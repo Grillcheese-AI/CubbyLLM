@@ -1,5 +1,5 @@
 # 0160 — An event named as a noun asks no tense, under any of its names; and the wordings 0159 left refused
-status: open; taker: Code C; frozen at `79d56548`, the set of 375 pinned at `f7a2ad71` (2026-12-25, 19:18); one read in each arm is next
+status: review (Code C, 2026-12-25, 19:55); taker: Code C; read once in each arm at the pin `f7a2ad71`: it does not pass (birthday_what, birthday_when, dob_poss 0 in both arms; served ctl_en 17 of 18); both kills hold; the zeros' cause is in the Report
 written: 2026-12-25 by Cowork · follows: 0159 (passed), 0155 · hypothesis: H-F2 (its M3, temporal worlds)
 
 ## Why
