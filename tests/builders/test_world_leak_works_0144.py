@@ -12,8 +12,13 @@ import world_leak_works_0144 as W  # noqa: E402
 
 
 class Store:
-    def __init__(self, names, claims, labels, who=None):
+    def __init__(self, names, claims, labels, who=None, aliases=None):
         self.names, self.claims, self.lab, self.who, self.asked = names, claims, labels, who or {}, []
+        self.aliases = aliases or {}
+
+    def get(self, q):
+        return {"names": [(lg, 0, t) for (i, lg), t in self.lab.items() if i == q and t]
+                + [("en", 1, t) for t in self.aliases.get(q, [])]}
 
     def ask(self, r):
         self.asked.append(r)
@@ -60,3 +65,41 @@ def test_gaps_fall_in_bands_and_the_window_never_passes_1000(tmp_path):
     import pytest
     with pytest.raises(SystemExit):
         W.candidates(str(tmp_path / "c.jsonl"), window=3000)
+
+
+# The one pass of 04:37 (Cowork): made cases written before it was applied to the catalog.
+
+def test_the_part_before_a_comma_is_the_last_form():
+    assert W.titles("Frankenstein, or the Modern Prometheus") == ["Frankenstein, or the Modern Prometheus",
+                                                                  "Frankenstein"]
+    assert W.titles("Frankenstein, or the Modern Prometheus", comma=False) == ["Frankenstein, or the Modern Prometheus"]
+    assert W.titles("The Adventures of Tom Sawyer, Complete")[-1] == "Adventures of Tom Sawyer"   # nothing new
+
+
+def test_a_translation_s_item_leads_to_its_work():
+    st = Store({"The Three Musketeers": ["Q50"]}, {("Q50", 629): ["Q51"], ("Q51", 50): ["Q7"]},
+               {("Q7", "en"): "Alexandre Dumas"})
+    why = __import__("collections").Counter()
+    assert W.match(st, {"title": "The Three Musketeers", "authors": "Dumas, Alexandre, 1802-1870"}, why) == "Q51"
+    assert why["translation"] == 1
+    st.claims[("Q50", 50)] = ["Q7"]                                   # the edition names its author too: still the work
+    assert W.match(st, {"title": "The Three Musketeers", "authors": "Dumas, Alexandre"}) == "Q51"
+
+
+def test_an_author_s_other_label_counts_only_after_the_rest():
+    claims = {("Q60", 50): ["Q8"], ("Q61", 50): ["Q9"]}
+    labels = {("Q8", "en"): "Fyodor Dostoevsky", ("Q9", "en"): "Somebody Dostoyevsky"}
+    st = Store({"Crime and Punishment": ["Q60", "Q61"]}, claims, labels, aliases={"Q8": ["Fyodor Dostoyevsky"]})
+    w = {"title": "Crime and Punishment", "authors": "Dostoyevsky, Fyodor, 1821-1881"}
+    assert W.match(st, w) == "Q61"                     # an earlier rule's hit wins, though Q60 comes first
+    del st.claims[("Q61", 50)]
+    why = __import__("collections").Counter()
+    assert W.match(st, w, why) == "Q60" and why["author_alias"] == 1
+    st.aliases.clear()
+    assert W.match(st, w) is None
+
+
+def test_an_old_match_does_not_move():
+    st = Store({"Emma, a Novel": ["Q70"], "Emma": ["Q71"]}, {("Q70", 50): ["Q7"], ("Q71", 50): ["Q7"]},
+               {("Q7", "en"): "Jane Austen"})
+    assert W.match(st, {"title": "Emma, a Novel", "authors": "Austen, Jane"}) == "Q70"

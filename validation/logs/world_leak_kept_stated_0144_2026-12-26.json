@@ -1,0 +1,17 @@
+{
+ "order": "0144",
+ "what": "item 5: the screen's kept facts (stricter names, full shards, window 1,000) by the statement rule (counts only)",
+ "screen_log": "world_leak_scan_0144_w1000_2026-12-26.json",
+ "stated_log": "world_leak_stated_0144_2026-12-26.json",
+ "candidate_facts": 367,
+ "candidate_facts_stated": 247,
+ "kept_rows": 98,
+ "kept_facts": 61,
+ "kept_facts_stated": 41,
+ "kept_facts_not_stated": 20,
+ "stated_by_property": {"father": 7, "mother": 5, "child": 7, "spouse": 5, "sibling": 2, "relative": 1, "residence": 14},
+ "stated_by_lang": {"en": 40, "fr": 1},
+ "stated_works": 12,
+ "fresh_sample_after_the_rule": {"seed": "0144-stated-1", "read": 15, "state_the_fact": 8,
+   "another_pairs_word": 4, "the_word_without_this_relation": 3}
+}
