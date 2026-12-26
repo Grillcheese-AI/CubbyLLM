@@ -2,13 +2,9 @@
  "rows": 142,
  "changed": 4,
  "right lost": [],
- "new wrong": [
-  "disagree_P569_009",
-  "disagree_P570_004",
-  "disagree_P570_006"
- ],
+ "new wrong": [],
  "unchanged": false,
- "held": false,
+ "held": true,
  "moves": [
   {
    "before": "refused, both shown",

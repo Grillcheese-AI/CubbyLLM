@@ -3,8 +3,11 @@
 (0162's sets by `score_0162.py`, 0163's by `score_0163.py`).
 
 The line (0164's Acceptance): with the flag off, **no row changes**; with it on, **no right answer lost and no new
-wrong**, every change listed by cause. A row's change is its scorer's outcome moving, or a kill that was not there
-before (0162's ``certified_wrong``, 0163's ``kill``). Its cause:
+wrong**, every change listed by cause. A row's change is its scorer's outcome moving, or a new wrong. **A wrong** is
+0164's own (its second kill line): a certified value that is not the store's value, i.e. 0162's ``certified_wrong``,
+or a certified row with a value its scorer reads as "wrong" against the store. Not 0163's kill on a row built as
+"disagree", which is 0163's rule for its premise (corrected after the flag-on reads of 0163's set, Cowork 14:59: the
+first comparer counted that kill as a wrong, and listed 3 right answers as new wrong). Its cause:
 - **the rule:** the row's subject has a triple of a time relation the rule left out (the read's own log of them,
   ``<read>.wiki_rejected.jsonl``, subjects compared as words: "JackieStewart" is "Jackie Stewart");
 - **not the rule:** anything else (the live source answering otherwise, the network, a walk taking another hop),
@@ -35,8 +38,9 @@ def words(name) -> str:
     return re.sub(r"[^0-9a-z]", "", str(name or "").lower())
 
 
-def is_kill(row: dict) -> bool:
-    return bool(row.get("certified_wrong")) or row.get("kill") is not None
+def is_wrong(row: dict) -> bool:
+    """0164's wrong: a certified value off the store's (0162's flag, or certified with a value at "wrong")."""
+    return bool(row.get("certified_wrong")) or (bool(row.get("certified")) and "wrong" in (row.get("at") or []))
 
 
 def compare(before: dict, after: dict, rec_before: dict, rec_after: dict, subj: dict, rejected: set) -> dict:
@@ -47,7 +51,7 @@ def compare(before: dict, after: dict, rec_before: dict, rec_after: dict, subj: 
     for i in sorted(set(before) | set(after)):
         sb, sa = before.get(i) or {}, after.get(i) or {}
         b, a = sb.get("outcome"), sa.get("outcome")
-        wrong = is_kill(sa) and not is_kill(sb)
+        wrong = is_wrong(sa) and not is_wrong(sb)
         if b == a and not wrong:
             continue
         cause = "the rule" if words(subj.get(i)) in rejected else "not the rule"
