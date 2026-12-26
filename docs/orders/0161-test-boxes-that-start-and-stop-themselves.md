@@ -1,5 +1,5 @@
 # 0161 — Test boxes that start and stop themselves: the AWS side of the run kit, set up and tested
-status: open; taker: Code M (the Claude Code session on Nick's Mac, which set up AWS); Code A merges its branch; one g7e for everything (ruling 1)
+status: open; taker: Code M (the Claude Code session on Nick's Mac, which set up AWS); Code A merges its branch; one g7e for everything (ruling 1); the first session's ceiling $40, Nick's go once 5a and 5b pass (ruling 2)
 written: 2026-12-25 by Cowork, on Nick's word ("lets give it instruction to setup the server and tests") · follows: 0144 (the run kit), 0045 (the pod runner)
 
 ## Why
@@ -93,6 +93,14 @@ minutes; a new box resumes from S3 (`docs/RUNKIT_0144.md`, Code A's `11ad1470`, 
    kill run on the g7e at the start of the first session, inside its ceiling. So nothing is launched before Nick's
    ceiling and go. The start-up script schedules the stop before anything else, so a box broken before the kit
    starts still ends itself.
+2. **Nick's go for the first session (2026-12-25, 19:26).** Cowork asked: "Shall I write $40 as the first
+   session's ceiling, as your go for when Code M's setup passes its offline tests?" Nick: "yes".
+   - **The ceiling is $40,** about 11.9 hours at the plan's price. Code A writes it in `kit_0144_plan.json`.
+   - **The go holds once 5a and 5b pass and Cowork has read them.** Then the first session runs as 5c lists, on one
+     g7e: the self-check, the kill, then the session's blocks.
+   - **Before the launch, confirm the hourly price on AWS's own page for us-east-1.** The plan's 3.3631 is from two
+     third-party trackers. If it differs, say so: the hours are the ceiling over the price.
+   - Not in this go: 0146's arm B (`qfhrr_0146_b.go` stays null), and any session after the first.
 
 ## Report
 <!-- Code M fills this in, then sets status: review -->
