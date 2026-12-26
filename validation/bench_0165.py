@@ -31,7 +31,7 @@ from event_set_0162 import KEPT  # noqa: E402
 
 __wiring__ = "STANDALONE"
 
-SET_SHA_PINNED = ""   # 0165's set, drawn with Cowork's salt after the freeze
+SET_SHA_PINNED = "1455aa6352435a012dcd6f8c730fed5e95d8d5bdd4dd6b7bc0d9c79e5bef94f2"   # 0165 acceptance, Cowork's salt, 17:12
 
 
 def holder(a) -> str:
