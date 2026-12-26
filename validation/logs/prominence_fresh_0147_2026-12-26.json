@@ -1,0 +1,484 @@
+{
+ "what": "order 0147: item 4's rule, condition by condition, on the fresh set's asked-back names (a probe)",
+ "rows": "claims_0147_fresh_2026-12-26.jsonl",
+ "rule": {
+  "ratio": 20,
+  "floor": 100,
+  "max": 400
+ },
+ "fails": {
+  "not_in_loop_namesakes": 3,
+  "floor": 8,
+  "ratio": 4
+ },
+ "claims": [
+  {
+   "claim": "en_t07",
+   "lang": "en",
+   "loop_namesakes": 18,
+   "too_many": false,
+   "candidates": 23,
+   "ratio": 65.59,
+   "taken": "Q5879",
+   "fails": "not_in_loop_namesakes",
+   "top4": [
+    {
+     "id": "Q5879",
+     "in_links": 2099,
+     "in_loop_namesakes": false
+    },
+    {
+     "id": "Q36955661",
+     "in_links": 32,
+     "in_loop_namesakes": true
+    },
+    {
+     "id": "Q362713",
+     "in_links": 5,
+     "in_loop_namesakes": false
+    },
+    {
+     "id": "Q135676212",
+     "in_links": 3,
+     "in_loop_namesakes": true
+    }
+   ]
+  },
+  {
+   "claim": "en_f07",
+   "lang": "en",
+   "loop_namesakes": 18,
+   "too_many": false,
+   "candidates": 23,
+   "ratio": 65.59,
+   "taken": "Q5879",
+   "fails": "not_in_loop_namesakes",
+   "top4": [
+    {
+     "id": "Q5879",
+     "in_links": 2099,
+     "in_loop_namesakes": false
+    },
+    {
+     "id": "Q36955661",
+     "in_links": 32,
+     "in_loop_namesakes": true
+    },
+    {
+     "id": "Q362713",
+     "in_links": 5,
+     "in_loop_namesakes": false
+    },
+    {
+     "id": "Q135676212",
+     "in_links": 3,
+     "in_loop_namesakes": true
+    }
+   ]
+  },
+  {
+   "claim": "en_n07",
+   "lang": "en",
+   "loop_namesakes": 18,
+   "too_many": false,
+   "candidates": 23,
+   "ratio": 65.59,
+   "taken": "Q5879",
+   "fails": "not_in_loop_namesakes",
+   "top4": [
+    {
+     "id": "Q5879",
+     "in_links": 2099,
+     "in_loop_namesakes": false
+    },
+    {
+     "id": "Q36955661",
+     "in_links": 32,
+     "in_loop_namesakes": true
+    },
+    {
+     "id": "Q362713",
+     "in_links": 5,
+     "in_loop_namesakes": false
+    },
+    {
+     "id": "Q135676212",
+     "in_links": 3,
+     "in_loop_namesakes": true
+    }
+   ]
+  },
+  {
+   "claim": "en_u09",
+   "lang": "en",
+   "loop_namesakes": 5,
+   "too_many": false,
+   "candidates": 6,
+   "ratio": null,
+   "fails": "floor",
+   "top4": [
+    {
+     "id": "Q118192",
+     "in_links": 11,
+     "in_loop_namesakes": true
+    },
+    {
+     "id": "Q130302163",
+     "in_links": 0,
+     "in_loop_namesakes": true
+    },
+    {
+     "id": "Q511037",
+     "in_links": 0,
+     "in_loop_namesakes": true
+    },
+    {
+     "id": "Q7241770",
+     "in_links": 0,
+     "in_loop_namesakes": false
+    }
+   ]
+  },
+  {
+   "claim": "en_u12",
+   "lang": "en",
+   "loop_namesakes": 22,
+   "too_many": false,
+   "candidates": 26,
+   "ratio": 6.25,
+   "fails": "ratio",
+   "top4": [
+    {
+     "id": "Q45792",
+     "in_links": 175,
+     "in_loop_namesakes": true
+    },
+    {
+     "id": "Q1428601",
+     "in_links": 28,
+     "in_loop_namesakes": true
+    },
+    {
+     "id": "Q2864960",
+     "in_links": 13,
+     "in_loop_namesakes": true
+    },
+    {
+     "id": "Q63882115",
+     "in_links": 6,
+     "in_loop_namesakes": true
+    }
+   ]
+  },
+  {
+   "claim": "en_u33",
+   "lang": "en",
+   "loop_namesakes": 7,
+   "too_many": false,
+   "candidates": 11,
+   "ratio": 10.1,
+   "fails": "ratio",
+   "top4": [
+    {
+     "id": "Q3266236",
+     "in_links": 101,
+     "in_loop_namesakes": true
+    },
+    {
+     "id": "Q1131724",
+     "in_links": 10,
+     "in_loop_namesakes": false
+    },
+    {
+     "id": "Q282514",
+     "in_links": 3,
+     "in_loop_namesakes": false
+    },
+    {
+     "id": "Q20736160",
+     "in_links": 2,
+     "in_loop_namesakes": false
+    }
+   ]
+  },
+  {
+   "claim": "en_u34",
+   "lang": "en",
+   "loop_namesakes": 8,
+   "too_many": false,
+   "candidates": 10,
+   "ratio": 11.67,
+   "fails": "floor",
+   "top4": [
+    {
+     "id": "Q1046049",
+     "in_links": 35,
+     "in_loop_namesakes": true
+    },
+    {
+     "id": "Q51159329",
+     "in_links": 3,
+     "in_loop_namesakes": true
+    },
+    {
+     "id": "Q12255650",
+     "in_links": 2,
+     "in_loop_namesakes": true
+    },
+    {
+     "id": "Q4212947",
+     "in_links": 2,
+     "in_loop_namesakes": true
+    }
+   ]
+  },
+  {
+   "claim": "en_u39",
+   "lang": "en",
+   "loop_namesakes": 6,
+   "too_many": false,
+   "candidates": 8,
+   "ratio": 4.25,
+   "fails": "floor",
+   "top4": [
+    {
+     "id": "Q1428628",
+     "in_links": 17,
+     "in_loop_namesakes": true
+    },
+    {
+     "id": "Q3259032",
+     "in_links": 4,
+     "in_loop_namesakes": true
+    },
+    {
+     "id": "Q111974877",
+     "in_links": 3,
+     "in_loop_namesakes": true
+    },
+    {
+     "id": "Q1218364",
+     "in_links": 2,
+     "in_loop_namesakes": false
+    }
+   ]
+  },
+  {
+   "claim": "fr_t05",
+   "lang": "fr",
+   "loop_namesakes": 21,
+   "too_many": false,
+   "candidates": 23,
+   "ratio": 13.33,
+   "fails": "floor",
+   "top4": [
+    {
+     "id": "Q193417",
+     "in_links": 40,
+     "in_loop_namesakes": true
+    },
+    {
+     "id": "Q370643",
+     "in_links": 3,
+     "in_loop_namesakes": false
+    },
+    {
+     "id": "Q43535177",
+     "in_links": 2,
+     "in_loop_namesakes": true
+    },
+    {
+     "id": "Q742219",
+     "in_links": 2,
+     "in_loop_namesakes": true
+    }
+   ]
+  },
+  {
+   "claim": "fr_f05",
+   "lang": "fr",
+   "loop_namesakes": 11,
+   "too_many": false,
+   "candidates": 16,
+   "ratio": 12.0,
+   "fails": "floor",
+   "top4": [
+    {
+     "id": "Q192649",
+     "in_links": 24,
+     "in_loop_namesakes": true
+    },
+    {
+     "id": "Q1304008",
+     "in_links": 2,
+     "in_loop_namesakes": true
+    },
+    {
+     "id": "Q123193042",
+     "in_links": 1,
+     "in_loop_namesakes": true
+    },
+    {
+     "id": "Q3226681",
+     "in_links": 1,
+     "in_loop_namesakes": true
+    }
+   ]
+  },
+  {
+   "claim": "fr_n05",
+   "lang": "fr",
+   "loop_namesakes": 2,
+   "too_many": false,
+   "candidates": 5,
+   "ratio": 16.19,
+   "fails": "ratio",
+   "top4": [
+    {
+     "id": "Q1008",
+     "in_links": 17675,
+     "in_loop_namesakes": true
+    },
+    {
+     "id": "Q39074482",
+     "in_links": 1092,
+     "in_loop_namesakes": false
+    },
+    {
+     "id": "Q120669634",
+     "in_links": 0,
+     "in_loop_namesakes": true
+    },
+    {
+     "id": "Q37790802",
+     "in_links": 0,
+     "in_loop_namesakes": false
+    }
+   ]
+  },
+  {
+   "claim": "fr_u02",
+   "lang": "fr",
+   "loop_namesakes": 18,
+   "too_many": false,
+   "candidates": 24,
+   "ratio": 2.47,
+   "fails": "ratio",
+   "top4": [
+    {
+     "id": "Q122634",
+     "in_links": 106,
+     "in_loop_namesakes": true
+    },
+    {
+     "id": "Q40028",
+     "in_links": 43,
+     "in_loop_namesakes": true
+    },
+    {
+     "id": "Q27266011",
+     "in_links": 36,
+     "in_loop_namesakes": true
+    },
+    {
+     "id": "Q19090",
+     "in_links": 31,
+     "in_loop_namesakes": true
+    }
+   ]
+  },
+  {
+   "claim": "fr_u11",
+   "lang": "fr",
+   "loop_namesakes": 9,
+   "too_many": false,
+   "candidates": 15,
+   "ratio": 2.64,
+   "fails": "floor",
+   "top4": [
+    {
+     "id": "Q461606",
+     "in_links": 66,
+     "in_loop_namesakes": true
+    },
+    {
+     "id": "Q47461256",
+     "in_links": 25,
+     "in_loop_namesakes": false
+    },
+    {
+     "id": "Q2422779",
+     "in_links": 3,
+     "in_loop_namesakes": true
+    },
+    {
+     "id": "Q705232",
+     "in_links": 2,
+     "in_loop_namesakes": true
+    }
+   ]
+  },
+  {
+   "claim": "fr_u17",
+   "lang": "fr",
+   "loop_namesakes": 10,
+   "too_many": false,
+   "candidates": 15,
+   "ratio": 2.2,
+   "fails": "floor",
+   "top4": [
+    {
+     "id": "Q599351",
+     "in_links": 11,
+     "in_loop_namesakes": true
+    },
+    {
+     "id": "Q64825258",
+     "in_links": 5,
+     "in_loop_namesakes": true
+    },
+    {
+     "id": "Q19844525",
+     "in_links": 2,
+     "in_loop_namesakes": true
+    },
+    {
+     "id": "Q62027853",
+     "in_links": 2,
+     "in_loop_namesakes": true
+    }
+   ]
+  },
+  {
+   "claim": "fr_u18",
+   "lang": "fr",
+   "loop_namesakes": 20,
+   "too_many": false,
+   "candidates": 27,
+   "ratio": 2.54,
+   "fails": "floor",
+   "top4": [
+    {
+     "id": "Q1750634",
+     "in_links": 33,
+     "in_loop_namesakes": true
+    },
+    {
+     "id": "Q617085",
+     "in_links": 13,
+     "in_loop_namesakes": true
+    },
+    {
+     "id": "Q27699441",
+     "in_links": 6,
+     "in_loop_namesakes": true
+    },
+    {
+     "id": "Q107124521",
+     "in_links": 4,
+     "in_loop_namesakes": true
+    }
+   ]
+  }
+ ]
+}

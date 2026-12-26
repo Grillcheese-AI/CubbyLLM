@@ -345,3 +345,30 @@ freeze, twice the same.
 - Item 4's rule on the 15 names: probed (CPU only, off the card) for the next order.
 - The French ask-backs in English (19 of 21): a reply-language fault, the family of 0163's « De La »; its own
   order, by Cowork.
+
+## Item 4's rule on the 15 asked-back names (Code A, 2026-12-26 15:14; CPU only, off the card)
+The probe Cowork asked for in the Verdict. It asks each of the rule's conditions apart, on the store world built as
+the board builds it, with the freeze's code (`42990744`). Log:
+[`prominence_fresh_0147_2026-12-26.json`](../../validation/logs/prominence_fresh_0147_2026-12-26.json) (claim ids,
+counts and Q-ids, no name), made by `validation/probe_prominence_0147.py`. The names stay in a local file.
+
+| the first condition that fails | unknown (9) | true (2) | false (2) | near (2) | all |
+|---|---|---|---|---|---|
+| floor: the top item has under 100 in-links | 6 | 1 | 1 | 0 | 8 |
+| ratio: under 20 times the runner-up | 3 | 0 | 0 | 1 | 4 |
+| the top item isn't one of the loop's namesakes | 0 | 1 | 1 | 1 | 3 |
+
+- **12 of the 15 are the rule's own guards working.** The subjects are obscure (top items with 11 to 66 in-links),
+  or two items are close (ratios 2.5 to 16.2).
+  - The closest one is `fr_n05`: 17,675 in-links against 1,092, a ratio of 16.2 under the 20.
+  - All 9 unknown claims are here. So the unknown line (6 of 15) can't be moved by this rule as written; only a
+    lower floor or ratio would move it, and that is a choice of how sure to be before taking a namesake.
+- **3 are a fault: one subject, its true, false and near claims (`en_t07`, `en_f07`, `en_n07`).**
+  - The top item (Q5879, 2,099 in-links, 65.6 times the runner-up) passes the floor and the ratio, but it carries
+    the name only as an **alias**, while 18 other items carry it as their **label**.
+  - The loop's namesakes are the label tier when there is one (`wd_store_world._tiers`, `_named_rows`). The rule
+    ranks candidates over both tiers. So it picks an item the loop can't walk, and asks back.
+  - Ranked inside the label tier, the top item has 32 in-links, under the floor: asked back too.
+  - **A fix** would let the rule's pick join the loop's namesakes when it is an alias item that passes the floor
+    and the ratio. That would take these 3, moving true to 9 of 15 and adding a false and a near to the corrected.
+    Not built: that is the next order's, if Cowork writes one.
