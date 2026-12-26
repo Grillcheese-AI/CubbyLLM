@@ -49,7 +49,7 @@ def chain(st, qid: str, depth: int = 12) -> set:
     """The items above one in the store's P131 chain."""
     out, todo = set(), [qid]
     for _ in range(depth):
-        nxt = [c for q in todo for s in st.truthy(q, 131) if (c := (s.get("value") or {}).get("entity")) and c not in out]
+        nxt = [c for q in todo for s in st.truthy(q, 131) if (c := C.entity(s)) and c not in out]
         out.update(nxt)
         todo = nxt
     return out
@@ -102,7 +102,7 @@ def in_doubt(st, qid: str, subject_facts: dict, what: str) -> str:
             if wiki and store:
                 return "agrees" if any(C.compare(w, store) in ("same", "coarser") for w in wiki) else "in doubt"
         else:
-            ids = [(s.get("value") or {}).get("entity") for s in st.truthy(qid, int(pid[1:]))]
+            ids = [C.entity(s) for s in st.truthy(qid, int(pid[1:]))]
             ids = [i for i in ids if i]
             if wiki and ids:
                 names = [{"id": i, "names": st.names(i)} for i in ids]
@@ -113,8 +113,9 @@ def in_doubt(st, qid: str, subject_facts: dict, what: str) -> str:
     return "not both held"
 
 
-def read(rows: list, st, facts: dict, log=None) -> dict:
-    """The rows by property: each place row's kind, and the subject in doubt on every row of the four properties."""
+def read(rows: list, st, facts: dict, log=None, kept: list | None = None) -> dict:
+    """The rows by property: each place row's kind, and the subject in doubt on every row of the four properties.
+    `kept`, if given, gets each row read with its kind and its subject's line."""
     single, out, n = {}, collections.defaultdict(collections.Counter), 0
     for r in rows:
         pid = r["pid"]
@@ -122,7 +123,7 @@ def read(rows: list, st, facts: dict, log=None) -> dict:
             single[pid] = bool(C.constraints(st, pid))
         if not single[pid]:
             continue
-        ids = [(s.get("value") or {}).get("entity") for s in st.truthy(r["qid"], int(pid[1:]))]
+        ids = [C.entity(s) for s in st.truthy(r["qid"], int(pid[1:]))]
         ids = [i for i in ids if i]
         what = "place" if ids and all(is_place(st, i) for i in ids) else "date" if pid in ("P569", "P570") else None
         if what is None:
@@ -130,9 +131,13 @@ def read(rows: list, st, facts: dict, log=None) -> dict:
         n += 1
         c = out[pid]
         c[f"rows ({what})"] += 1
-        if what == "place":
-            c[worst_kind([kind(st, w, ids, r["outcome"], c) for w in r["wiki"]])] += 1
-        c[f"subject {in_doubt(st, r['qid'], facts.get(r['subject'], {}), what)}"] += 1
+        k = worst_kind([kind(st, w, ids, r["outcome"], c) for w in r["wiki"]]) if what == "place" else None
+        if k:
+            c[k] += 1
+        doubt = in_doubt(st, r["qid"], facts.get(r["subject"], {}), what)
+        c[f"subject {doubt}"] += 1
+        if kept is not None:
+            kept.append({**r, "kind": k, "subject": r["subject"], "subject_line": doubt})
         if log and n % 200 == 0:
             log(f"{n} rows, {time.strftime('%H:%M:%S')}")
     return {p: dict(v) for p, v in sorted(out.items(), key=lambda x: -sum(x[1].values()))}
@@ -158,8 +163,11 @@ def main(argv=None) -> int:
     t0 = time.time()
     rows = [json.loads(x) for x in open(a.rows, encoding="utf-8") if x.strip()]
     facts = wiki_facts(hygiene(load_triples(TRIPLETS))[0], decamel)
+    kept = []
     res = {"rows file": a.rows, "rows": len(rows),
-           "by property": read(rows, C.Exact(Store()), facts, log=lambda s: print(s, flush=True))}
+           "by property": read(rows, C.Exact(Store()), facts, log=lambda s: print(s, flush=True), kept=kept)}
+    pathlib.Path(a.out).with_suffix(".rows.jsonl").write_text(
+        "".join(json.dumps(x, ensure_ascii=False) + "\n" for x in kept), encoding="utf-8")
     res["minutes"] = round((time.time() - t0) / 60, 1)
     pathlib.Path(a.out).write_text(json.dumps(res, indent=1, ensure_ascii=False) + "\n", encoding="utf-8")
     print(json.dumps(res, ensure_ascii=False))

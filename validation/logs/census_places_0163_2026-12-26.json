@@ -1,0 +1,62 @@
+{
+ "rows file": "validation/logs/census_0163_2026-12-26.rows.jsonl",
+ "rows": 10959,
+ "by property": {
+  "P19": {
+   "rows (place)": 876,
+   "unresolved": 131,
+   "subject agrees": 477,
+   "resolved a leading run": 243,
+   "side by side": 443,
+   "subject not both held": 350,
+   "resolved whole": 578,
+   "subject in doubt": 49,
+   "the store's name, then another place": 58,
+   "more words": 29,
+   "nested": 215
+  },
+  "P20": {
+   "rows (place)": 443,
+   "unresolved": 47,
+   "subject agrees": 241,
+   "resolved whole": 245,
+   "nested": 112,
+   "resolved a leading run": 140,
+   "side by side": 242,
+   "subject not both held": 180,
+   "more words": 19,
+   "the store's name, then another place": 23,
+   "subject in doubt": 22
+  },
+  "P569": {
+   "rows (date)": 162,
+   "subject in doubt": 23,
+   "subject not both held": 64,
+   "subject agrees": 75
+  },
+  "P36": {
+   "rows (place)": 84,
+   "the store's name, then another place": 35,
+   "subject not both held": 84,
+   "resolved whole": 36,
+   "nested": 27,
+   "resolved a leading run": 22,
+   "side by side": 18,
+   "unresolved": 3,
+   "more words": 1
+  },
+  "P570": {
+   "rows (date)": 126,
+   "subject in doubt": 22,
+   "subject not both held": 51,
+   "subject agrees": 53
+  },
+  "P4647": {
+   "rows (place)": 1,
+   "resolved whole": 1,
+   "side by side": 1,
+   "subject not both held": 1
+  }
+ },
+ "minutes": 3.6
+}

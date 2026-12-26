@@ -63,5 +63,17 @@ def test_the_read_keeps_one_value_place_rows_and_the_dates():
                 "S1": [{"pid": 19, "value": {"entity": "Q1"}}, {"pid": 27, "value": {"entity": "Q30"}}]})
     rows = [{"pid": "P19", "qid": "S1", "subject": "Clark Wissler", "wiki": ["Cambridge City"], "outcome": "differ"},
             {"pid": "P27", "qid": "S1", "subject": "Clark Wissler", "wiki": ["Canada"], "outcome": "differ"}]
-    out = P.read(rows, st, {"Clark Wissler": {"BORN_ON": ["1870-09-18"]}})
+    kept = []
+    out = P.read(rows, st, {"Clark Wissler": {"BORN_ON": ["1870-09-18"]}}, kept=kept)
     assert out == {"P19": {"rows (place)": 1, "side by side": 1, "resolved whole": 1, "subject not both held": 1}}
+    assert [(k["pid"], k["kind"], k["subject_line"]) for k in kept] == [("P19", "side by side", "not both held")]
+
+
+def test_a_bare_string_value_is_no_item():
+    class Some(Store):
+        def truthy(self, qid, pid):
+            return [{"pid": 131, "value": "somevalue"}] if (qid, pid) == ("Q1", 131) else super().truthy(qid, pid)
+    st = Some()
+    assert P.chain(st, "Q1") == set() and P.nested(st, "Q1", "Q1")
+    assert P.C.entity({"value": "novalue"}) is None and P.C.entity({"value": {"entity": "Q3"}}) == "Q3"
+    assert P.C.store_values(st, "Q1", 131, "wikibase-item") == []

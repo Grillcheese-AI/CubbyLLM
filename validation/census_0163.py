@@ -98,6 +98,12 @@ def compare(wiki: str, store: list) -> str:
     return "differ"
 
 
+def entity(s: dict) -> str | None:
+    """A statement's item value; None for a date, a string, or "somevalue" / "novalue" (a bare string)."""
+    v = s.get("value")
+    return v.get("entity") if isinstance(v, dict) else None
+
+
 def contained(rest: str, names: list) -> bool:
     """Whether the words left after the store's name are, whole, a run of its containers' names (each as `norm`)."""
     words, cut = rest.split(), [n.split() for n in {norm(x) for x in names} - {""}]
@@ -113,7 +119,7 @@ def containers(st, qid: str, depth: int = 8) -> tuple:
         nxt = []
         for q in todo:
             for s in st.truthy(q, 131) + st.truthy(q, 17):
-                c = (s.get("value") or {}).get("entity")
+                c = entity(s)
                 if c and c not in seen:
                     seen.add(c)
                     out += st.names(c)
@@ -144,7 +150,7 @@ def settle(st, wiki: str, store: list) -> str:
 
 def constraints(st, pid: str) -> list:
     """The P2302 constraints of `CONSTRAINTS` a property carries in the store (truthy statements)."""
-    return sorted({CONSTRAINTS[e] for s in st.truthy(pid, 2302) if (e := (s.get("value") or {}).get("entity")) in CONSTRAINTS})
+    return sorted({CONSTRAINTS[e] for s in st.truthy(pid, 2302) if (e := entity(s)) in CONSTRAINTS})
 
 
 class Exact:
@@ -170,7 +176,7 @@ def store_values(st, qid: str, pid: int, datatype: str) -> list:
     from cubbyllm.worlds.wd_store_values import say_time
     out = []
     for s in st.truthy(qid, pid):
-        v = s.get("value") or {}
+        v = s.get("value") if isinstance(s.get("value"), dict) else {}
         if datatype == "wikibase-item" and "entity" in v:
             out.append({"id": v["entity"], "names": st.names(v["entity"])})
         elif datatype == "time" and "typed" in v:
