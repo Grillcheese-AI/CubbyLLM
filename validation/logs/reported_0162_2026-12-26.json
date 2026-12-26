@@ -1,0 +1,155 @@
+{
+ "served": {
+  "rows": 475,
+  "changed": [
+   "f_ou_fin_002",
+   "f_ou_fin_011"
+  ],
+  "source": {
+   "calls": 1238,
+   "failed": 0,
+   "refused": 0,
+   "errors": 10,
+   "rows_retried": 0,
+   "no_answer_for_the_network": 0
+  },
+  "times": {
+   "turns_min": 20.3,
+   "turn_mean_s": 2.56,
+   "turn_max_s": 14.06,
+   "undo": {
+    "n": 60,
+    "mean_s": 1.51,
+    "max_s": 1.817
+   },
+   "mark_s": [
+    12.836
+   ]
+  },
+  "wiki_world_answers": [
+   {
+    "id": "birthplace_of_006",
+    "answer": "Cambridge City Indiana",
+    "outcome": "wrong"
+   }
+  ],
+  "chat_route": {
+   "rows": {
+    "Tell me {S}'s birthday.": 2,
+    "Could you give me {S}'s place of birth?": 10
+   },
+   "a value in the reply": []
+  },
+  "elision": {
+   "rows": 16,
+   "outcomes": {
+    "refused plan_does_not_cover_question": 12,
+    "refused unknown_relation": 4
+   },
+   "the same wordings' other rows": {
+    "refused plan_does_not_cover_question": 18,
+    "refused unknown_relation": 6
+   }
+  }
+ },
+ "stage": {
+  "rows": 475,
+  "changed": [
+   "birthplace_of_011",
+   "f_ou_fin_002",
+   "f_ou_fin_011",
+   "f_ville_009",
+   "later_pob_poss_008",
+   "later_pod_poss_007"
+  ],
+  "source": {
+   "calls": 473,
+   "failed": 0,
+   "refused": 0,
+   "errors": 0,
+   "rows_retried": 0,
+   "no_answer_for_the_network": 0
+  },
+  "times": {
+   "turns_min": 16.6,
+   "turn_mean_s": 2.1,
+   "turn_max_s": 14.46,
+   "undo": {
+    "n": 60,
+    "mean_s": 1.68,
+    "max_s": 2.583
+   },
+   "mark_s": [
+    12.37,
+    14.326
+   ]
+  },
+  "wiki_world_answers": [],
+  "chat_route": {
+   "rows": {
+    "Tell me {S}'s birthday.": 2,
+    "Could you give me {S}'s place of birth?": 10
+   },
+   "a value in the reply": []
+  },
+  "elision": {
+   "rows": 16,
+   "outcomes": {
+    "right": 9,
+    "refused unknown_relation": 4,
+    "refused plan_does_not_cover_question": 2,
+    "refused relation_conflict": 1
+   },
+   "the same wordings' other rows": {
+    "right": 10,
+    "refused unknown_relation": 6,
+    "refused plan_does_not_cover_question": 8
+   }
+  }
+ },
+ "diagnostic turn": {
+  "row": "birthplace_of_006",
+  "text": "What is the birthplace of Clark Wissler?",
+  "never scored": true,
+  "flag off": {
+   "net": {
+    "calls": 0,
+    "failed": 0,
+    "refused": 0,
+    "errors": 0
+   },
+   "plan": [
+    "birthplace"
+   ],
+   "aliased": [],
+   "seed": "clark wissler",
+   "answer": "Cambridge City Indiana",
+   "verified": true,
+   "reason": null,
+   "trace": [
+    "Cambridge City Indiana is the birthplace of Clark Wissler"
+   ],
+   "learned": []
+  },
+  "flag on (the served read)": {
+   "net": {
+    "calls": 0,
+    "failed": 0,
+    "refused": 0,
+    "errors": 0
+   },
+   "plan": [
+    "birthplace"
+   ],
+   "aliased": [],
+   "seed": "clark wissler",
+   "answer": "Cambridge City Indiana",
+   "verified": true,
+   "reason": null,
+   "trace": [
+    "Cambridge City Indiana is the birthplace of Clark Wissler"
+   ],
+   "learned": []
+  }
+ }
+}
