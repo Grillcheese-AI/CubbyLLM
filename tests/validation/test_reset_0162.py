@@ -111,7 +111,7 @@ def test_the_source_s_links_are_kept_as_a_boot_would_read_them():
 CV = contextvars.ContextVar("cv_0162", default=None)
 
 
-def test_an_added_attribute_a_rebound_global_a_cell_and_a_context_variable_are_put_back(monkeypatch):
+def test_an_added_attribute_a_rebound_or_new_global_a_cell_and_a_context_variable_are_put_back(monkeypatch):
     import types as T
     mod = T.ModuleType("cubbyllm._reset_probe_0162"); mod.TABLE = None; mod.CV = CV
     monkeypatch.setitem(sys.modules, mod.__name__, mod)
@@ -128,8 +128,10 @@ def test_an_added_attribute_a_rebound_global_a_cell_and_a_context_variable_are_p
     m = R.Mark()
     m.close()
     t.a.append(2); t.b = 3; mod.TABLE = {"loaded": 1}; box["n"] = 5; CV.set("later")
+    mod.LATER = {"set": "after the mark"}; Thing.seen = ["x"]                # first set after the mark
     m.undo()
     assert t.a == [1] and not hasattr(t, "b") and mod.TABLE is None and box == {"n": 0} and CV.get() == "mark"
+    assert not hasattr(mod, "LATER") and not hasattr(Thing, "seen") and mod.counter is counter
 
 
 def test_a_module_first_imported_after_the_mark_goes_back_to_its_import_state(tmp_path, monkeypatch):

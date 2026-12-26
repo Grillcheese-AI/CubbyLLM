@@ -35,6 +35,9 @@ __wiring__ = "STANDALONE"
 
 OWN = ("cubbyllm", "cubby_serve")
 KEEP = {("WikidataSource", "links"), ("WikidataSource", "_links_dirty"), ("WikidataSource", "choices")}
+# left out: the board's view cache, rebuilt every 5 s by its own thread (`board.api.start_refresh`, the served
+# preset's --board) and read only by the board's GET handlers, never by a turn
+OUT = {("cubby_serve.board.api", "_cache"), ("cubby_serve.board.api", "_refreshing")}
 NP_MAX = 1 << 16                    # a numpy array up to this many items is state (a mood); bigger is a table
 SCALAR = (str, bytes, int, float, bool, complex, type(None), range)
 PLAIN = {"str", "int", "float", "bool", "str | None", "int | None", "float | None"}
@@ -43,7 +46,8 @@ _PLAIN_FROZEN: dict = {}
 
 
 def _own(o) -> bool:
-    m = o.__name__ if isinstance(o, types.ModuleType) else getattr(type(o), "__module__", "") or ""
+    m = o.__name__ if isinstance(o, types.ModuleType) else o.__module__ if isinstance(o, type) else \
+        getattr(type(o), "__module__", "") or ""                 # a class is its own module's, not builtins'
     return m.split(".")[0] in OWN
 
 
@@ -63,6 +67,15 @@ def _inert(v) -> bool:
     if type(v) is tuple and len(v) <= 4:
         return all(isinstance(x, SCALAR) or _plain_frozen(x) for x in v)
     return _plain_frozen(v)
+
+
+def _data(o) -> dict:
+    """A module's or an own class's data: what the undo puts back, and what it takes away when it came later."""
+    if isinstance(o, types.ModuleType):
+        return {k: v for k, v in vars(o).items() if not k.startswith("__") and (o.__name__, k) not in OUT
+                and not isinstance(v, (types.ModuleType, type, types.FunctionType, types.BuiltinFunctionType))}
+    return {k: v for k, v in vars(o).items() if not k.startswith("__") and not isinstance(
+        v, (types.FunctionType, staticmethod, classmethod, property, type))}
 
 
 def _slots(t) -> list:
@@ -89,9 +102,8 @@ def _walk(roots, modules: bool, save: bool, seen: set | None = None):
                 items.append((kind, o, saved, label))
         t = type(o)
         if isinstance(o, types.ModuleType):
-            data = {k: v for k, v in vars(o).items() if not k.startswith("__") and not isinstance(
-                v, (types.ModuleType, type, types.FunctionType, types.BuiltinFunctionType))}
-            add("module", data if save else None, len(data))
+            data = _data(o)
+            add("module " + o.__name__, data if save else None, len(data))
             for k, v in data.items():
                 if isinstance(v, contextvars.ContextVar):
                     add("contextvar", (v, v.get(_MISS)) if save else None, 1)
@@ -121,8 +133,7 @@ def _walk(roots, modules: bool, save: bool, seen: set | None = None):
                 add("ndarray", o.copy() if save else None, int(o.size))
         elif isinstance(o, type):
             if _own(o):
-                data = {k: v for k, v in vars(o).items() if not k.startswith("__") and not isinstance(
-                    v, (types.FunctionType, staticmethod, classmethod, property, type))}
+                data = _data(o)
                 add("class", data if save else None, len(data))
                 todo += [(v, f"{o.__name__}.{k}") for k, v in data.items()]
         elif isinstance(o, types.FunctionType):
@@ -201,16 +212,25 @@ class Mark:
     def __init__(self, *roots, modules: bool = True) -> None:
         t0 = time.perf_counter()
         self.seen: set = set()
-        self.items, self.census = _walk(roots, modules, save=True, seen=self.seen)
         self.adopted: list = []
+        self._lock, self._pending = threading.RLock(), []     # another thread's import during the walk: after it
         self._watch = _Watch(self) if modules else None
         if self._watch is not None:
-            sys.meta_path.insert(0, self._watch)
+            sys.meta_path.insert(0, self._watch)              # first, so nothing imported during the walk is missed
+        self.items, self.census = _walk(roots, modules, save=True, seen=self.seen)
+        with self._lock:
+            pending, self._pending = self._pending, None
+            for m in pending:
+                self.adopt(m)
         self.seconds = round(time.perf_counter() - t0, 3)
 
     def adopt(self, module) -> None:
-        items, cen = _walk([module], False, save=True, seen=self.seen)
-        self.items += items; self.census += cen; self.adopted.append(module.__name__)
+        with self._lock:
+            if self._pending is not None:
+                self._pending.append(module)
+                return
+            items, cen = _walk([module], False, save=True, seen=self.seen)
+            self.items += items; self.census += cen; self.adopted.append(module.__name__)
 
     def close(self) -> None:
         if self._watch is not None and self._watch in sys.meta_path:
@@ -218,9 +238,15 @@ class Mark:
 
     def undo(self) -> dict:
         """Everything back as at the mark. -> {"seconds", "changed": {label: n containers whose size had moved}}."""
+        with self._lock:
+            return self._undo()
+
+    def _undo(self) -> dict:
         t0, changed = time.perf_counter(), collections.Counter()
         for kind, o, saved, label in self.items:
-            if kind in ("module", "class"):
+            if kind.startswith("module") or kind == "class":
+                for k in _data(o).keys() - saved.keys():      # first set after the mark: a fresh boot has none
+                    delattr(o, k); changed[label + "." + k] += 1
                 for k, v in saved.items():
                     if vars(o).get(k, _MISS) is not v:
                         setattr(o, k, v); changed[label + "." + k] += 1
