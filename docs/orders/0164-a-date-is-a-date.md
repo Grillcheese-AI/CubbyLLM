@@ -38,6 +38,11 @@ Barr's date of birth, "Ahn Doohee" as Kim Ku's date of death.
      classes 30 / 16 / 40. The kept class is drawn from subjects the store holds under one item, so truth exists on
      every row. "Answered as today" is scored as answered right against the store's value; the regression line
      (0162's and 0163's sets, flag off and on) covers "nothing answered stops being answered".
+   - **Amended again** (Cowork, 2026-12-26, 10:57, before any read, on Code C's 10:52 note): the rejected class with
+     one store item takes 12 for acceptance (only 22 subjects have a single best day-precision store date; no new
+     truth rule is added for this order). The kept class is drawn only from subjects whose wiki date is the store's
+     at the store's precision (0163's `same`): a kept row where the worlds disagree would be 0163's fault, not this
+     one's. The counts set is rebuilt with the same salt before any read; the rows already drawn stay out.
 1. **At load, a triple of a time relation whose value does not parse is not loaded.** It goes to a rejected log with
    its reason. The parser is the walk's own normalization; no list of values or subjects is written.
 2. **Behind one new flag,** named by Code C and off for users. The served preset does not change.

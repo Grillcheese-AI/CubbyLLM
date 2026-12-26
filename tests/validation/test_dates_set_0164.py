@@ -1,6 +1,7 @@
 """Order 0164's class draw on a made store (`validation/builders/dates_set_0164.py`): the rejected subjects split by
-whether the store holds them under one item, the kept drawn from subjects whose every wiki date parses and the store
-holds, each class its size, a subject once, the spent left out, the salt moving the draw."""
+whether the store holds them under one item, the kept drawn from subjects whose every wiki date parses, the store
+holds, and is the store's at its precision (10:57), each class its size, a subject once, the spent left out, a set's
+kept rows left out with the rejected drawn as before, the salt moving the draw."""
 from __future__ import annotations
 
 import pathlib
@@ -48,13 +49,15 @@ def count(n=40):
 
 
 TRIPLES = ([(f"P{k}", "BORN_ON", "1900-05-01") for k in range(100, 160)]
-           + [(f"P{k}", "DIED_ON", "1950-05-02") for k in range(100, 160)]
-           + [("P0", "BORN_ON", "1900-05-01"), ("P200", "BORN_ON", "1900-05-01"), ("P200", "BORN_ON", "Date19000501")])
+           + [(f"P{k}", "DIED_ON", "1900-05-02") for k in range(100, 160)]
+           + [("P0", "BORN_ON", "1900-05-01"), ("P200", "BORN_ON", "1900-05-01"), ("P200", "BORN_ON", "Date19000501")]
+           + [(f"P{k}", "BORN_ON", "1873-02-25") for k in range(300, 340)]      # the worlds disagree on the day
+           + [(f"P{k}", "BORN_ON", "1900") for k in range(400, 440)])           # coarser than the store's day
 
 
-def draw(salt="s", spent=frozenset(), used=None, sizes=(10, 5, 10, 10)):
+def draw(salt="s", spent=frozenset(), used=None, sizes=(10, 5, 10, 10), out_kept=frozenset()):
     st = Store()
-    return D.build(st, st, count(), TRIPLES, salt, set(spent), set() if used is None else used, sizes)
+    return D.build(st, st, count(), TRIPLES, salt, set(spent), set() if used is None else used, sizes, out_kept)
 
 
 def test_the_classes_their_sizes_and_their_truths():
@@ -71,6 +74,7 @@ def test_the_classes_their_sizes_and_their_truths():
     assert len(subjects) == len(set(subjects))
     kept = {r["subj"] for c in ("kept_P569", "kept_P570") for r in by[c]}
     assert not kept & {"P0", "P200"}                  # a rejected subject, and one with a value that does not parse
+    assert all(100 <= int(s[1:]) < 160 for s in kept)  # the store's day each; never a disagreement or a coarser date
     assert "Shared" not in subjects and "P999" not in subjects
     assert {r["wording_class"] for r in got} <= {c for p in D.PIDS for c, _l, _a in D.W.WORDINGS[p]}
 
@@ -88,3 +92,12 @@ def test_the_salt_moves_the_draw():
     a, b = draw("one"), draw("two")
     assert [r["subj"] for r in a] != [r["subj"] for r in b]
     assert [r["subj"] for r in draw("one")] == [r["subj"] for r in a]
+
+
+def test_a_sets_kept_rows_stay_out_and_the_rejected_draw_as_before():
+    first = draw("s")
+    kept = {r["subj"] for r in first if r["cls"].startswith("kept_")}
+    again = draw("s", out_kept=kept)
+    assert [r["subj"] for r in again if r["cls"].startswith("rejected_")] == \
+        [r["subj"] for r in first if r["cls"].startswith("rejected_")]
+    assert not {r["subj"] for r in again if r["cls"].startswith("kept_")} & kept
