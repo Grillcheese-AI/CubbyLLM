@@ -1,5 +1,5 @@
 # 0166 — The reply speaks the question's language, whatever the name in it
-status: open; taker: the first free session (Code C after 0164); next: the count, on rows already read
+status: in progress (Code C, 2026-12-26, 15:16); taker: Code C; next: the count, on rows already read, reported before anything is built
 written: 2026-12-26 by Cowork · follows: 0147 and 0163 (found on the way) · hypothesis: none (the reply's language)
 
 ## Why
