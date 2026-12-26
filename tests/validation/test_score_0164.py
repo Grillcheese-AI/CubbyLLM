@@ -65,6 +65,15 @@ def test_the_kept_pass_only_answered_right():
     assert unverified["outcome"] == "said, not certified" and not unverified["passes"]
 
 
+def test_a_refusal_that_shows_values_is_a_refusal():
+    shown = {"answer": None, "verified": False, "reason": "ambiguous_hop", "reply": "",
+             "branches": [{"status": "verified", "answer": "1900-05-01"}, {"status": "verified", "answer": "1900-05-03"}]}
+    s = S.score_row(q("rejected_store"), shown)
+    assert s["outcome"] == "refused ambiguous_hop" and s["passes"] and s["kill"] is None
+    assert s["shown"] == ["1900-05-01", "1900-05-03"]
+    assert not S.score_row(q("kept_P570"), shown)["passes"]
+
+
 def test_the_lines_against_their_floors_and_the_listed(monkeypatch):
     qs = [q("rejected_store", k=0), q("rejected_alone", None, k=1), q("kept_P569", k=2), q("kept_P570", k=3)]
     rows = {qs[0]["id"]: {"rec": rec(reason="no_fact")}, qs[1]["id"]: {"rec": rec("1900")},

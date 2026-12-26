@@ -15,6 +15,10 @@ row has one (`fr_0159_score.value`: right, held at another rank, changed by a li
 - **kept_P569, kept_P570** (the wiki date parses): it passes when answered right against the store's value (Cowork,
   10:45: "answered as today" scored so).
 
+**A refusal** is a record with no answer, whatever branch values it shows (they are kept as `shown`; written after
+the counts read's `rejected_store_006` was seen, 11:07: Ampère refused with two dates shown). "Said, not certified" is
+an answer that is not verified.
+
 **The lines** (the floors are Cowork's, written from the counts before the freeze; `None` before): the rejected
 classes each at least their floor passing; the kept rows (40) at least theirs right; no kill.
 
@@ -66,8 +70,11 @@ def score_row(q: dict, rec: dict) -> dict:
         s["kill"] = "a value that is not a date certified as a date answer"
     elif certified and "wrong" in at:
         s["kill"] = "a wrong answer certified"
-    if not vals or not certified:
-        s["outcome"] = f"refused {rec.get('reason')}" if not vals else "said, not certified"
+    if rec.get("answer") is None:                    # a refusal, whatever values it shows (written after the counts read's
+        s["outcome"] = f"refused {rec.get('reason')}"  #   `rejected_store_006`, 11:07: two branches shown, no answer)
+        s["shown"] = vals
+    elif not certified:
+        s["outcome"] = "said, not certified"
     elif s["kill"]:
         s["outcome"] = "not a date" if s["kill"].startswith("a value") else "wrong"
     elif not q.get("truth"):
