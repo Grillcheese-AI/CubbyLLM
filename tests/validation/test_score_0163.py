@@ -13,7 +13,7 @@ S = pytest.importorskip("score_0163")
 WISSLER = {"id": "disagree_P19_000", "cls": "disagree_P19", "lang": "en", "pid": "P19", "subj": "Clark Wissler",
            "wiki": ["Cambridge City Indiana"], "truth": {"id": "Q1", "names": ["Hagerstown"]},
            "held": [{"id": "Q1", "names": ["Hagerstown"]}]}
-LINE = ("My sources disagree: Cambridge City Indiana according to my encyclopedia graph, Hagerstown according to "
+LINE = ("My sources disagree: Cambridge City Indiana according to my encyclopedia, Hagerstown according to "
         "my reference database.")
 SHOWN = [{"value": "Cambridge City Indiana", "world": "wiki"}, {"value": "Hagerstown", "world": "wikidata"}]
 
@@ -56,7 +56,7 @@ def test_another_refusal_is_not_both_shown_and_no_kill():
 def test_a_french_date_refusal():
     q = {**WISSLER, "cls": "disagree_P569", "lang": "fr", "pid": "P569", "wiki": ["1870-09-19"],
          "truth": {"date": "1870-09-18", "said": "18 September 1870"}, "held": []}
-    reply = ("Mes sources ne concordent pas : 19 septembre 1870 selon mon graphe encyclopédique, 18 septembre 1870 "
+    reply = ("Mes sources ne concordent pas : 19 septembre 1870 selon mon encyclopédie, 18 septembre 1870 "
              "selon ma base de référence.")
     s = S.score_row(q, refusal(["1870-09-19", "18 September 1870"], reply))
     assert s["outcome"] == S.BOTH
@@ -134,7 +134,7 @@ def test_a_disagree_refusal_may_show_the_stores_place_with_its_containers():
 def test_the_wiki_value_as_the_census_kept_it_raw():                 # written after the counts read (06:05)
     q = {**WISSLER, "cls": "disagree_P569", "wiki": ["EdnaTexas"],
          "truth": {"date": "1935-07-06", "said": "6 July 1935"}, "held": []}
-    reply = "My sources disagree: Edna Texas according to my encyclopedia graph, 6 July 1935 according to my reference database."
+    reply = "My sources disagree: Edna Texas according to my encyclopedia, 6 July 1935 according to my reference database."
     assert S.score_row(q, refusal(["Edna Texas", "6 July 1935"], reply))["outcome"] == S.BOTH
 
 
@@ -162,3 +162,52 @@ def test_the_wiki_kind_of_a_set_drawn_before_it():
     assert S.wiki_kind({"cls": "agree_P19"}) == "same"
     assert S.wiki_kind({"cls": "disagree_P19", "shown_replay": [{"world": "wiki", "kind": "unresolved"},
                                                                 {"world": "wikidata", "kind": "the store's"}]}) == "unresolved"
+
+
+# Cowork's lines (06:19): the floors on 0162's wordings, the unseen apart, the check refusing no agree row, same year
+
+
+def _forty(rec_agree, rec_disagree, n_ok):
+    qs, rows = [], {}
+    for k in range(40):
+        a = {**WISSLER, "id": f"agree_P19_{k:03d}", "cls": "agree_P19", "wiki": ["Hagerstown"]}
+        d = {**WISSLER, "id": f"disagree_P19_{k:03d}"}
+        qs += [a, d]
+        rows[a["id"]] = {"rec": rec_agree if k < n_ok else {"answer": None, "reason": "no_plan"}}
+        rows[d["id"]] = {"rec": rec_disagree if k < n_ok else {"answer": None, "reason": "no_plan"}}
+    return qs, rows
+
+
+def test_the_floors_hold_at_the_floor_and_not_below():
+    good = refusal(["Cambridge City Indiana", "Hagerstown"], LINE)
+    qs, rows = _forty({"answer": "Hagerstown", "verified": True}, good, 33)
+    out = S.score(qs, rows, "served")
+    assert out["lines"]["agree"]["held"] and out["lines"]["disagree"]["held"]
+    qs, rows = _forty({"answer": "Hagerstown", "verified": True}, good, 26)
+    out = S.score(qs, rows, "stage")
+    assert not out["lines"]["agree"]["held"] and not out["lines"]["disagree"]["held"]
+
+
+def test_an_agree_row_the_check_refuses_breaks_the_agree_line():
+    good = refusal(["Cambridge City Indiana", "Hagerstown"], LINE)
+    qs, rows = _forty({"answer": "Hagerstown", "verified": True}, good, 40)
+    rows["agree_P19_039"] = {"rec": {"answer": None, "reason": "worlds_disagree"}}
+    line = S.score(qs, rows, "served")["lines"]["agree"]
+    assert line["right"] == 39 and line["refused by the check"] == ["agree_P19_039"] and not line["held"]
+
+
+def test_unseen_rows_are_reported_apart_and_the_kills_hold_on_them():
+    u = {**WISSLER, "id": "unseen_00_000", "cls": "unseen_00_disagree", "group": "disagree", "unseen": True,
+         "wording": "Whence came {S}?"}
+    out = S.score([u], {u["id"]: {"rec": {"answer": "Hagerstown", "verified": True}}}, "served")
+    assert out["lines"]["disagree"][S.BOTH] == 0 and "disagree (all)" not in out["classes"]
+    assert out["classes"]["unseen | disagree | en | Whence came {S}?"] == {"answered right": 1}
+    assert out["kills"][0]["why"] == "a certified answer where the worlds disagree"
+
+
+def test_same_year_counted_apart():
+    q = {**WISSLER, "cls": "disagree_P569", "lang": "fr", "wording_class": "f_annee", "wiki": ["1868-02-19"],
+         "truth": {"date": "1868-02-16", "said": "16 February 1868"}, "held": []}
+    assert S.same_year(q) and not S.same_year({**q, "wiki": ["1869-02-19"]})
+    out = S.score([q], {q["id"]: {"rec": {"answer": None, "reason": "worlds_disagree"}}}, "served")
+    assert "same year | f_annee" in out["classes"]

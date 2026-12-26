@@ -5,11 +5,12 @@ English and French, under ``CB_WORLDS_AGREE=1`` (only `worlds_agree.check` calls
   {world B}." / « Mes sources ne concordent pas : {A} selon {monde A}, {B} selon {monde B}. » Every value shown, each
   with its world, in the order the record shows them.
 - ``subject_in_doubt`` (2c amended: the side placed as the asked subject only, and the reply says the other world's
-  entry may be another person; the wording is proposed here for Cowork's approval): "I can't confirm this one: {A}
+  entry may be another person; the wording approved by Cowork, 06:19): "I can't confirm this one: {A}
   according to {world A}, but the entry under that name in {world B} may be another person." / « Je ne peux pas le
   confirmer : {A} selon {monde A}, mais l'entrée à ce nom dans {monde B} est peut-être celle d'une autre personne. »
 - **A world's name** is its own ``display`` ({"en", "fr"}) when it carries one. No world does today, so `DISPLAY`
-  holds the names proposed for Cowork's approval, by world name. None is a source's name (the reply never names a
+  holds them by world name, as Cowork approved them (2026-12-26, 06:19: the wiki world "my encyclopedia", not
+  "graph": a person reading the chat shouldn't need the word). None is a source's name (the reply never names a
   source: `speech.audience.SOURCE_NAMES`, the mouth's guard). A world in neither is "another of my sources".
 - **A date** a world writes as ISO ("1870-09-18") or the store says ("18 September 1870", "86 BC") is said in the
   line's language ("18 September 1870", « 18 septembre 1870 »); the record keeps each value as its world holds it.
@@ -23,7 +24,7 @@ from .worlds_agree_rules import ISO, MONTHS, SAID, as_date
 
 __wiring__ = "WIRED"
 
-DISPLAY = {"wiki": {"en": "my encyclopedia graph", "fr": "mon graphe encyclopédique"},
+DISPLAY = {"wiki": {"en": "my encyclopedia", "fr": "mon encyclopédie"},
            "wikidata": {"en": "my reference database", "fr": "ma base de référence"}}
 OTHER = {"en": "another of my sources", "fr": "une autre de mes sources"}
 MOIS = ("janvier", "février", "mars", "avril", "mai", "juin", "juillet", "août", "septembre", "octobre", "novembre",

@@ -68,12 +68,35 @@ def test_a_shared_name_is_never_an_agree_or_disagree_row_and_no_kill_wording():
     assert not [c for p in W.WORDINGS for c, _l, _a in W.WORDINGS[p] if c.startswith("kill_")]
 
 
-def test_unseen_wordings_join_their_propertys():
-    unseen = [{"lang": "en", "relation": "place of birth", "rows": 1, "m": "Whence came {S}?", "f": "Whence came {S}?"}]
-    assert ("unseen_00", "en", {"*": "Whence came {S}?"}) in W.wordings("P19", unseen)
-    assert not [w for w in W.wordings("P570", unseen) if w[0].startswith("unseen")]
+def test_an_unseen_wording_and_its_gendered_form():
+    e = {"lang": "fr", "relation": "place of birth", "rows": 1, "m": "Où naquit {S} ?", "f": "Où naquit {S} ?"}
+    assert W.unseen_wording(0, e) == ("unseen_00", "fr", {"*": "Où naquit {S} ?"})
+    e2 = {**e, "m": "Il est né où, {S} ?", "f": "Elle est née où, {S} ?"}
+    assert W.unseen_wording(3, e2)[2] == {"m": "Il est né où, {S} ?", "f": "Elle est née où, {S} ?"}
 
 
 def test_every_property_has_wordings_from_0162s_set():
     assert {p: bool(v) for p, v in W.WORDINGS.items()} == {"P19": True, "P20": True, "P569": True, "P570": True}
     assert ("dod_poss", "en", {"*": "What is {S}'s date of death?"}) in W.WORDINGS["P570"]
+
+
+def test_unseen_rows_come_beyond_the_classes_and_alternate_or_keep_their_class(tmp_path):
+    census = rows("P19", outcome="same", n=60)
+    replay = [dict(r, subject=f"D{k}", qid=f"Q{k}", wiki="Elsewhere") for k, r in enumerate(rows("P19", "worlds_disagree", n=60))]
+    st = Store()
+    st.items = lambda label: {f"Q{label[1:]}"} if label[:1] in "PD" else set()
+    unseen = [{"lang": "en", "relation": "place of birth", "rows": 4, "m": "Whence came {S}?", "f": "Whence came {S}?",
+               "class": None},
+              {"lang": "en", "relation": "place of birth", "rows": 2, "m": "Birth town of {S}?", "f": "Birth town of {S}?",
+               "class": "disagree"}]
+    got = W.build(st, census, replay, "salt", set(), unseen, sizes=(5, 5, 0))
+    main = [r for r in got if not r.get("unseen")]
+    extra = [r for r in got if r.get("unseen")]
+    assert len(main) == 10 and all(r["wording_class"] in {c for c, _l, _a in W.WORDINGS["P19"]} for r in main)
+    assert [r["group"] for r in extra] == ["agree", "disagree", "agree", "disagree", "disagree", "disagree"]
+    assert [r["wording"] for r in extra] == ["Whence came {S}?"] * 4 + ["Birth town of {S}?"] * 2
+    assert len({r["subj"] for r in got}) == len(got)
+    f = tmp_path / "u.json"
+    f.write_text('[{"lang": "en", "relation": "place of birth", "rows": 1, "m": "X {S}?", "f": "X {S}?", "class": "x"}]')
+    with pytest.raises(SystemExit):
+        W.read_unseen(str(f))

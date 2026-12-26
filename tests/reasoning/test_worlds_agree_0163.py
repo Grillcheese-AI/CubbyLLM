@@ -117,7 +117,7 @@ def test_disagreeing_on_a_single_valued_property_refuses_and_shows_both(armed):
     assert [(s["value"], s["world"], s["kind"]) for s in rec["worlds_agree"]["shown"]] == [
         ("Cambridge City Indiana", "wiki", "side by side"), ("Hagerstown", "wikidata", "the store's")]
     assert "worlds_agree" not in for_user(rec)                # the worlds are the audit view's, never a user's
-    assert rec["reply"] == ("My sources disagree: Cambridge City Indiana according to my encyclopedia graph, "
+    assert rec["reply"] == ("My sources disagree: Cambridge City Indiana according to my encyclopedia, "
                             "Hagerstown according to my reference database.")
 
 
@@ -223,7 +223,7 @@ def test_on_the_check_is_the_first_a_walked_answer_passes(armed, monkeypatch):
 def test_the_line_in_french():
     from cubbyllm.reasoning.worlds_agree_say import line
     assert line("worlds_disagree", [("Cambridge City Indiana", "wiki"), ("Hagerstown", "wikidata")], [], "fr") == (
-        "Mes sources ne concordent pas : Cambridge City Indiana selon mon graphe encyclopédique, "
+        "Mes sources ne concordent pas : Cambridge City Indiana selon mon encyclopédie, "
         "Hagerstown selon ma base de référence.")
 
 
@@ -236,7 +236,7 @@ def test_a_wiki_date_is_said_as_a_date_and_kept_as_written(armed):
     f = "1870-09-19 is the birth date of Clark Wissler"
     refused, rec = run([f], f, question="When was Clark Wissler born?")
     assert rec["refused"]["verified_answers"] == ["1870-09-19", "18 September 1870"]
-    assert rec["reply"] == ("My sources disagree: 19 September 1870 according to my encyclopedia graph, "
+    assert rec["reply"] == ("My sources disagree: 19 September 1870 according to my encyclopedia, "
                             "18 September 1870 according to my reference database.")
 
 
@@ -253,7 +253,7 @@ def test_dates_said_in_the_line(value, lang, said):
 
 def test_in_doubt_by_name_the_line_shows_the_wiki_side_and_says_the_other_may_be_another_person(armed):
     refused, rec = run([WISSLER, "1871-01-01 is the birth date of Clark Wissler"], WISSLER)
-    assert rec["reply"] == ("I can't confirm this one: Cambridge City Indiana according to my encyclopedia graph, but "
+    assert rec["reply"] == ("I can't confirm this one: Cambridge City Indiana according to my encyclopedia, but "
                             "the entry under that name in my reference database may be another person.")
     assert "Hagerstown" not in rec["reply"]
 
@@ -265,7 +265,7 @@ def test_in_doubt_placed_by_id_shows_the_stores_side_only(armed):
     assert refused and rec["reason"] == "subject_in_doubt"
     assert [b["answer"] for b in rec["branches"]] == ["Hagerstown"] and "Cambridge" not in rec["reply"]
     assert rec["reply"] == ("Je ne peux pas le confirmer : Hagerstown selon ma base de référence, mais l'entrée à ce "
-                            "nom dans mon graphe encyclopédique est peut-être celle d'une autre personne.")
+                            "nom dans mon encyclopédie est peut-être celle d'une autre personne.")
 
 
 def test_a_fact_the_turn_learned_from_the_stores_source_is_no_worlds_claim():
@@ -299,5 +299,5 @@ def test_a_french_date_line_says_the_stores_date_in_french(armed):
     f = "1870-09-19 is the birth date of Clark Wissler"
     refused, rec = run([f], f, question="Quand est né Clark Wissler ?")
     assert rec["refused"]["verified_answers"] == ["1870-09-19", "18 September 1870"]      # the record as each holds it
-    assert rec["reply"] == ("Mes sources ne concordent pas : 19 septembre 1870 selon mon graphe encyclopédique, "
+    assert rec["reply"] == ("Mes sources ne concordent pas : 19 septembre 1870 selon mon encyclopédie, "
                             "18 septembre 1870 selon ma base de référence.")

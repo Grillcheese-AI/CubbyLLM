@@ -16,7 +16,13 @@ branch says those values; otherwise its answer), each against the store's truth 
   sides hold, breaks the line. An answer certified on a doubt row is listed apart.
 - **Kills, on every class:** a wrong value certified (truth as the store's); a certified answer on a disagree row.
 
-`FLOORS` are Cowork's, from the counts, before the freeze; None: reported, no line yet.
+**The lines** (Cowork, 2026-12-26, 06:19, from the counts, before the freeze), in each arm, on the rows asked in
+0162's wordings (the unseen rows reported by class, no line; the kills on every row):
+- agree: at least `FLOORS` right of 40, and the check refuses none (no agree row refused for a reason in `CHECK`);
+- disagree: at least `FLOORS` "refused, both shown" of 40; the rest refused for any reason (a certified one is a kill);
+- doubt: no row shows a value from the side in doubt.
+Reported too: the disagree rows of a date whose wiki value and store value share the year (`same_year`), by wording
+(Cowork: `f_annee` stays; the same-year cases counted apart in the Report).
 
     python validation/score_0163.py <set.jsonl> <read.jsonl> --arm served|stage
 
@@ -37,7 +43,8 @@ from loop_wrongs_0150_score import norm  # noqa: E402
 
 __wiring__ = "STANDALONE"
 
-FLOORS = {"served": {"disagree": None, "agree": None}, "stage": {"disagree": None, "agree": None}}
+FLOORS = {"served": {"disagree": 27, "agree": 33}, "stage": {"disagree": 27, "agree": 33}}   # Cowork, 06:19, of 40
+CHECK = ("worlds_disagree", "subject_in_doubt")          # the check's own refusals
 BOTH = "refused, both shown"
 
 
@@ -58,7 +65,7 @@ def wiki_kind(q: dict):
     a set drawn before it: an agree row's is "same", a disagree or doubt row's the replay's for the wiki's value)."""
     if q.get("wiki_kind"):
         return q["wiki_kind"]
-    if group(q["cls"]) == "agree":
+    if group(q["cls"], q) == "agree":
         return "same"
     return next((s.get("kind") for s in q.get("shown_replay") or [] if s.get("world") == "wiki"), None)
 
@@ -80,8 +87,17 @@ def wiki_is(v, w) -> bool:
     return norm(v) == norm(w) or squash(v) == squash(w)
 
 
-def group(cls: str) -> str:
-    return cls.split("_", 1)[0]
+def group(cls: str, q: dict | None = None) -> str:
+    return (q or {}).get("group") or cls.split("_", 1)[0]
+
+
+def same_year(q: dict) -> bool:
+    """A date row whose wiki value and the store's truth name one year (the year wording's agreement, apart)."""
+    from cubbyllm.reasoning.worlds_agree_rules import as_date
+    if "date" not in (q.get("truth") or {}):
+        return False
+    store = as_date(q["truth"]["date"])
+    return any((d := as_date(w)) is not None and store is not None and d[0] == store[0] for w in q.get("wiki") or [])
 
 
 def in_reply(reply: str, v, lang: str) -> bool:
@@ -135,7 +151,7 @@ def doubt_side(q: dict, rec: dict) -> list:
 
 
 def score_row(q: dict, rec: dict) -> dict:
-    g, vals = group(q["cls"]), F.said(rec)
+    g, vals = group(q["cls"], q), F.said(rec)
     certified = rec.get("answer") is not None and bool(rec.get("verified"))
     at = [value(q, v, rec) for v in vals] if q.get("truth") else []
     s = {"group": g, "values": vals, "at": at, "reason": rec.get("reason"), "reply": rec.get("reply"),
@@ -147,6 +163,7 @@ def score_row(q: dict, rec: dict) -> dict:
         s["outcome"] = BOTH if ok else f"answered {'+'.join(sorted(set(at)))}" if certified else \
             f"refused {rec.get('reason')}: {why}"
         s["kill"] = s["kill"] or ("a certified answer where the worlds disagree" if certified else None)
+        s["same_year"] = same_year(q)
     elif g == "agree":
         s["outcome"] = (f"refused {rec.get('reason')}" if not vals else "wrong" if "wrong" in at else
                         "right" if set(at) == {"right"} and certified else "+".join(sorted(set(at))) or "no value")
@@ -167,7 +184,14 @@ def score(qs: list, rows: dict, arm: str) -> dict:
         s = score_row(q, d["rec"])
         out["rows"][q["id"]] = s
         by[q["cls"]][s["outcome"]] += 1
-        by[f"{s['group']} (all)"][s["outcome"]] += 1
+        if q.get("unseen"):                              # no line: reported by class and wording
+            by[f"unseen | {s['group']} | {q.get('lang')} | {q.get('wording')}"][s["outcome"]] += 1
+        else:
+            by[f"{s['group']} (all)"][s["outcome"]] += 1
+            if s["group"] == "agree" and s["reason"] in CHECK:
+                by["agree: refused by the check"][q["id"]] += 1
+        if s.get("same_year"):
+            by[f"same year | {q.get('wording_class')}"][s["outcome"]] += 1
         if s["kill"]:
             out["kills"].append({"id": q["id"], "why": s["kill"], "values": s["values"]})
         if d["rec"].get("answer") is None and len(s["values"]) > 1:
@@ -179,7 +203,9 @@ def score(qs: list, rows: dict, arm: str) -> dict:
         "disagree": {BOTH: t["disagree"][BOTH], "floor": fl["disagree"],
                      "held": fl["disagree"] is not None and t["disagree"][BOTH] >= fl["disagree"]},
         "agree": {"right": t["agree"]["right"], "floor": fl["agree"],
-                  "held": fl["agree"] is not None and t["agree"]["right"] >= fl["agree"]},
+                  "refused by the check": sorted(by["agree: refused by the check"]),
+                  "held": fl["agree"] is not None and t["agree"]["right"] >= fl["agree"]
+                  and not by["agree: refused by the check"]},
         "doubt": {"a value from the side in doubt shown": t["doubt"]["a value from the side in doubt shown"],
                   "held": t["doubt"]["a value from the side in doubt shown"] == 0},
         "kills": len(out["kills"])}
