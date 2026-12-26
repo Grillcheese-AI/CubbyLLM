@@ -1,0 +1,85 @@
+{
+ "rows": 475,
+ "changed": 1,
+ "right lost": [
+  "birthplace_of_006"
+ ],
+ "new wrong": [],
+ "held": false,
+ "moves": [
+  {
+   "before": "right",
+   "after": "shown in a refusal",
+   "cause": "the check",
+   "rows": 1
+  }
+ ],
+ "changes": [
+  {
+   "id": "birthplace_of_006",
+   "before": "right",
+   "after": "shown in a refusal",
+   "cause": "the check",
+   "reason_before": null,
+   "reason_after": "worlds_disagree",
+   "check": {
+    "pid": "P19",
+    "subject": "Clark Wissler",
+    "items": [
+     "Q1074998"
+    ],
+    "outcome": "worlds_disagree",
+    "learned from the store's source, set aside": [
+     "1870 is the date of birth of Clark Wissler",
+     "1870-09-18 is the date of birth of Clark Wissler",
+     "1947 is the date of death of Clark Wissler",
+     "1947-08-25 is the date of death of Clark Wissler",
+     "American Academy of Arts and Sciences is the member of of Clark Wissler",
+     "American Philosophical Society is the member of of Clark Wissler",
+     "Clark David Wissler is the name in native language of Clark Wissler",
+     "Clark Wissler is the Commons category of Clark Wissler",
+     "Clark is the given name of Clark Wissler",
+     "Columbia University is the educated at of Clark Wissler",
+     "English is the languages spoken, written or signed of Clark Wissler",
+     "English is the writing language of Clark Wissler",
+     "Hagerstown is the place of birth of Clark Wissler",
+     "Indiana Authors and Their Books 1819-1916 is the described by source of Clark Wissler",
+     "Indiana University is the educated at of Clark Wissler",
+     "National Academy of Sciences is the member of of Clark Wissler",
+     "New York City is the place of death of Clark Wissler",
+     "Teachers College is the educated at of Clark Wissler",
+     "United States is the country of citizenship of Clark Wissler",
+     "Wissler is the family name of Clark Wissler",
+     "anthropologist is the occupation of Clark Wissler",
+     "anthropology is the field of work of Clark Wissler",
+     "curator is the occupation of Clark Wissler",
+     "male is the sex or gender of Clark Wissler",
+     "psychologist is the occupation of Clark Wissler",
+     "writer is the occupation of Clark Wissler"
+    ],
+    "kinds": {
+     "Q1074998": {
+      "Cambridge City Indiana": "side by side"
+     }
+    },
+    "doubt": {
+     "Q1074998": "agrees"
+    },
+    "shown": [
+     {
+      "value": "Cambridge City Indiana",
+      "world": "wiki",
+      "kind": "side by side"
+     },
+     {
+      "value": "Hagerstown",
+      "world": "wikidata",
+      "kind": "the store's"
+     }
+    ]
+   }
+  }
+ ],
+ "before": "acc0162_stage_2026-12-26.jsonl",
+ "after": "reg0163_on_a0162stage_2026-12-26.jsonl"
+}

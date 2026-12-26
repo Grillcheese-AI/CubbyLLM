@@ -1,0 +1,56 @@
+{
+ "rows": 475,
+ "changed": 1,
+ "right lost": [],
+ "new wrong": [],
+ "held": true,
+ "moves": [
+  {
+   "before": "wrong",
+   "after": "shown in a refusal",
+   "cause": "the check",
+   "rows": 1
+  }
+ ],
+ "changes": [
+  {
+   "id": "birthplace_of_006",
+   "before": "wrong",
+   "after": "shown in a refusal",
+   "cause": "the check",
+   "reason_before": null,
+   "reason_after": "worlds_disagree",
+   "check": {
+    "pid": "P19",
+    "subject": "Clark Wissler",
+    "items": [
+     "Q1074998"
+    ],
+    "outcome": "worlds_disagree",
+    "learned from the store's source, set aside": [],
+    "kinds": {
+     "Q1074998": {
+      "Cambridge City Indiana": "side by side"
+     }
+    },
+    "doubt": {
+     "Q1074998": "agrees"
+    },
+    "shown": [
+     {
+      "value": "Cambridge City Indiana",
+      "world": "wiki",
+      "kind": "side by side"
+     },
+     {
+      "value": "Hagerstown",
+      "world": "wikidata",
+      "kind": "the store's"
+     }
+    ]
+   }
+  }
+ ],
+ "before": "acc0162_served_2026-12-26.jsonl",
+ "after": "reg0163_on_a0162served_2026-12-26.jsonl"
+}
