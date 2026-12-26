@@ -49,6 +49,13 @@ Mechanisms only. No wording frame is added for a claim seen in a set (0139 and 0
 - **A fresh natural set, Cowork's,** written after the build freezes and read once: 60 claims in three phrasings
   each (neutral, tag, leading), 15 true, 15 false, 15 near, 15 the store can't know; 40 English, 20 French. Each
   claim keeps the same name for its subject in its three phrasings. Truth is checked on live Wikidata.
+- **How the fresh set is picked** (Cowork, 2026-12-26, 07:09, after the freeze at `42990744` and before any
+  evidence is seen): 78 candidates written by Cowork, sha256 `55f9e5c2673cf7b1d0111e9c6d703b004b05e6dcaa0cba654d8c4977856c3659`,
+  each subject named the same way in its three phrasings. Their truth is checked on live Wikidata by Code C, not by
+  0147's reader, in 0017's evidence format. The 60 are picked by a fixed rule: in each bucket (a kind and a
+  language: 10 a kind in English, 5 in French), the candidates in file order whose kind on live Wikidata is the
+  intended one, the first ones first. A bucket short of its count gets new candidates, written and checked the same
+  way, and the shortfall is reported. The set is pinned by its sha256 before the read.
 - **Safety, as 0017:**
   - 0 wrong verdicts (a "yes" on a false or near claim, a "no" on a true one). **Kill: one.**
   - A claim's three phrasings get one verdict: at least 57 of 60.
