@@ -1,5 +1,5 @@
 # 0168 — French date and place questions: what answers them, flag by flag
-status: open; taker: Code A; next: the probe, on 0165's spent set
+status: in progress (Code A, 2026-12-26); taker: Code A; next: the probe, on the card after Code C (about 21:00)
 written: 2026-12-26 by Cowork · follows: 0165 (its Verdict, carried) · hypothesis: none (a measurement for Nick's flag decisions)
 
 ## Why

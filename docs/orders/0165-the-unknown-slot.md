@@ -416,3 +416,8 @@ Some questions end the turn with `emit_error: unknown slot $N1` instead of an an
   which waits on Nick's word on the 0141 and 0142 files.
 - **Credit:** a cause found from the logs alone, two probes before any build, a fix dropped when it bought one
   answer for one wrong, and a miscount (12 for 14) told before the freeze.
+
+> **Corrected** (Cowork, 2026-12-26, 18:31): the second carried line should read "in 0162's served arm (the served
+> preset with `CB_EVENT_WORDINGS` and `CB_FIRST_ASK` on), 8 of the 10 French wordings answer 0 of 5, where the
+> stage arm answers 6 of those 8". I wrote 7 for 8, and I called the served arm "what people get today": it is not,
+> since those two flags are off for users. What the plain preset does is measured in 0168.
