@@ -1,0 +1,194 @@
+{
+ "order": "0144",
+ "item": 3,
+ "run_tokens": 1940142857,
+ "hours": 3.0,
+ "gflop_a_token": 1.12,
+ "mfu": 0.4,
+ "margin": 1.25,
+ "keep_small": 200000000,
+ "session_tokens_if_summed": 5820428571,
+ "staged_train_tokens": 2303051546,
+ "staged_train_gb": 9.21,
+ "full_train_tokens": 19705606764,
+ "full_train_gb": 78.82,
+ "fracs": {
+  "unified": 0.082492,
+  "wiki_full": 0.061866,
+  "fineweb_edu": 0.164975,
+  "nemotron_qa": 0.082487,
+  "nemotron_code": 0.0825,
+  "books": 0.123739,
+  "verified_facts": 0.041236,
+  "nemotron_legal": 0.041243,
+  "wikibooks": 0.12372,
+  "kbtxt": 0.123728,
+  "wikipedia": 1.0,
+  "arxiv": 1.0,
+  "pretrain_ext": 1.0,
+  "entities": 0.322284,
+  "math": 0.0,
+  "plans": 1.0,
+  "chat": 0.205278,
+  "convs": 1.0,
+  "facts": 1.0,
+  "creative": 1.0,
+  "schema_plan": 1.0,
+  "request_reading": 1.0,
+  "route": 1.0,
+  "commonsense": 1.0,
+  "conversation_new": 1.0
+ },
+ "table": [
+  {
+   "shard": "unified",
+   "frac": 0.0825,
+   "staged_tokens": 529950021,
+   "passes": 0.8
+  },
+  {
+   "shard": "wiki_full",
+   "frac": 0.0619,
+   "staged_tokens": 188242360,
+   "passes": 0.8
+  },
+  {
+   "shard": "fineweb_edu",
+   "frac": 0.165,
+   "staged_tokens": 319444521,
+   "passes": 0.8
+  },
+  {
+   "shard": "nemotron_qa",
+   "frac": 0.0825,
+   "staged_tokens": 134839928,
+   "passes": 0.8
+  },
+  {
+   "shard": "nemotron_code",
+   "frac": 0.0825,
+   "staged_tokens": 104719210,
+   "passes": 0.8
+  },
+  {
+   "shard": "books",
+   "frac": 0.1237,
+   "staged_tokens": 119828073,
+   "passes": 0.8
+  },
+  {
+   "shard": "verified_facts",
+   "frac": 0.0412,
+   "staged_tokens": 33928248,
+   "passes": 0.8
+  },
+  {
+   "shard": "nemotron_legal",
+   "frac": 0.0412,
+   "staged_tokens": 29805444,
+   "passes": 0.8
+  },
+  {
+   "shard": "wikibooks",
+   "frac": 0.1237,
+   "staged_tokens": 52893144,
+   "passes": 0.8
+  },
+  {
+   "shard": "kbtxt",
+   "frac": 0.1237,
+   "staged_tokens": 41737323,
+   "passes": 0.8
+  },
+  {
+   "shard": "wikipedia",
+   "frac": 1.0,
+   "staged_tokens": 123395015,
+   "passes": 0.066
+  },
+  {
+   "shard": "arxiv",
+   "frac": 1.0,
+   "staged_tokens": 11640440,
+   "passes": 0.067
+  },
+  {
+   "shard": "pretrain_ext",
+   "frac": 1.0,
+   "staged_tokens": 846185,
+   "passes": 0.069
+  },
+  {
+   "shard": "entities",
+   "frac": 0.3223,
+   "staged_tokens": 394843323,
+   "passes": 0.8
+  },
+  {
+   "shard": "math",
+   "frac": 0.0,
+   "staged_tokens": 0,
+   "passes": 0.0
+  },
+  {
+   "shard": "plans",
+   "frac": 1.0,
+   "staged_tokens": 154033970,
+   "passes": 0.258
+  },
+  {
+   "shard": "chat",
+   "frac": 0.2053,
+   "staged_tokens": 62205830,
+   "passes": 0.8
+  },
+  {
+   "shard": "convs",
+   "frac": 1.0,
+   "staged_tokens": 698511,
+   "passes": 0.25
+  },
+  {
+   "shard": "facts",
+   "frac": 1.0,
+   "staged_tokens": null,
+   "passes": null
+  },
+  {
+   "shard": "creative",
+   "frac": 1.0,
+   "staged_tokens": null,
+   "passes": null
+  },
+  {
+   "shard": "schema_plan",
+   "frac": 1.0,
+   "staged_tokens": null,
+   "passes": null
+  },
+  {
+   "shard": "request_reading",
+   "frac": 1.0,
+   "staged_tokens": null,
+   "passes": null
+  },
+  {
+   "shard": "route",
+   "frac": 1.0,
+   "staged_tokens": null,
+   "passes": null
+  },
+  {
+   "shard": "commonsense",
+   "frac": 1.0,
+   "staged_tokens": null,
+   "passes": null
+  },
+  {
+   "shard": "conversation_new",
+   "frac": 1.0,
+   "staged_tokens": null,
+   "passes": null
+  }
+ ]
+}

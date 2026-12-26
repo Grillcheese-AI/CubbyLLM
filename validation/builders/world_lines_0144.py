@@ -31,7 +31,7 @@ WORLDS = {  # approved (Cowork, 2026-12-25 22:25); the order fixes: Wikipedia, e
     #         reality; novels, plays, poems -> fiction; unified's general web -> web. kbtxt -> web: it mixes both
     "wiki_full": "reality", "wikipedia": "reality", "wikibooks": "reality", "kbtxt": "web",
     "verified_facts": "reality", "arxiv": "reality", "nemotron_legal": "reality",
-    "facts": "reality", "entity_lines": "reality", "commonsense": "reality",
+    "facts": "reality", "dev_facts": "reality", "entity_lines": "reality", "commonsense": "reality",
     "unified": "web", "fineweb_edu": "web", "nemotron_qa": "web", "pretrain_ext": "web",
     "nemotron_code": "web", "chat": "web", "convs": "web", "math": "web", "plans": "web",
     "books_fiction": "fiction", "books_other": "reality", "creative": "fiction"}

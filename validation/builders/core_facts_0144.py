@@ -21,6 +21,10 @@ out) to ``validation/logs/``; the facts go to a local file. Frames, exposures an
 build's.
 
     python validation/builders/core_facts_0144.py --pilot 1000
+    python validation/builders/core_facts_0144.py --entities <draw.txt> --pilot 23000 --out <facts.local.jsonl>
+
+``--entities`` walks a list in its order instead of the ranking (the development facts' draw, ``dev_facts_0144``);
+its report is ``core_facts_0144_dev_<date>.json``.
 """
 from __future__ import annotations
 
@@ -155,7 +159,7 @@ def facts(st: Store, q: str, kind: str, why: collections.Counter) -> list[dict]:
     e = st.get(q)
     nodes = e.get("nodes", {})
     out: list[dict] = []
-    gone, own = R.gone(e), (st.labels([q], "en")[q], st.labels([q], "fr")[q])
+    gone, own = R.gone(e), R.own_labels(e, st, q)
     for pid in PROPS[kind]:
         if pid == R.HEAD_OF_STATE and not R.sovereign(st, q):    # "the head of state of Andorra la Vella"
             why["p35_not_a_state_dropped"] += 1
@@ -225,7 +229,8 @@ def facts(st: Store, q: str, kind: str, why: collections.Counter) -> list[dict]:
                             break
                 when = when or ({"how": "past"} if gone else {"how": "as_of", "date": DUMP_YEAR})
                 why[f"dated_{when['how']}"] += 1
-            out.append({"q": q, "kind": kind, "pid": pid, "rel_en": meta.get("en"), "rel_fr": meta.get("fr"),
+            out.append({"q": q, "kind": kind, "pid": pid, "subject_en": own[0], "subject_fr": own[1],
+                        "rel_en": meta.get("en"), "rel_fr": meta.get("fr"),
                         "value_id": _ent(s) or None, "value_en": said, "value_fr": said_fr, "when": when,
                         "ended": id(s) in ended, "moved": id(s) in moved})                # ended facts go to the held-out new-wording set too
     return out
@@ -235,6 +240,8 @@ def main(argv=None) -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--pilot", type=int, default=1000)
     ap.add_argument("--counts", default=None, help="wikipedias_per_item.npy (default: beside the store)")
+    ap.add_argument("--entities", default=None, help="Q-ids, one a line, walked in that order (dev_facts_0144's draw)")
+    ap.add_argument("--out", default=None, help="the facts' local file (default: the pilot's)")
     a = ap.parse_args(argv)
     import numpy as np
     from cubbyllm.local_paths import value
@@ -248,7 +255,9 @@ def main(argv=None) -> int:
     roots_path = os.path.normpath(store) + ".roots.sqlite"
     roots = Roots(roots_path) if os.path.exists(roots_path) else None
     why, kinds, per, absent, rows = collections.Counter(), collections.Counter(), [], 0, []
-    for i in np.argsort(wp)[::-1]:
+    walk = ([int(t.strip()[1:]) for t in open(a.entities, encoding="utf-8") if t.strip()] if a.entities
+            else np.argsort(wp)[::-1])
+    for i in walk:
         if len(per) >= a.pilot:
             break
         q = f"Q{int(i)}"
@@ -269,16 +278,17 @@ def main(argv=None) -> int:
         if len(st._e) > 200_000:
             st._e.clear()
     day = datetime.date.today().isoformat()
-    (ROOT / "validation" / "core_facts_0144_pilot.local.jsonl").write_text(
+    tag = "dev" if a.entities else "pilot"
+    pathlib.Path(a.out or ROOT / "validation" / "core_facts_0144_pilot.local.jsonl").write_text(
         "".join(json.dumps(r, ensure_ascii=False) + "\n" for r in rows), encoding="utf-8")
     rep = {"entities": len(per), "top_items_absent_from_store": absent, "by_kind": dict(kinds),
            "facts": len(rows), "facts_per_entity": {"mean": round(sum(per) / max(1, len(per)), 2),
                                                     "hist": dict(sorted(collections.Counter(per).items()))},
            "by_kind_facts": dict(collections.Counter(r["kind"] for r in rows)), "rules": dict(why),
-           "wikipedias_min_kept": int(wp[int(rows[-1]["q"][1:])]) if rows else None,
+           "wikipedias_min_kept": min(int(wp[int(r["q"][1:])]) for r in rows) if rows else None,
            "counts_source": json.loads(pathlib.Path(counts).with_suffix(".json").read_text(encoding="utf-8")),
            "store_dump": "2025-12-29", "sample": rows[:: max(1, len(rows) // 12)][:12]}
-    out = ROOT / "validation" / "logs" / f"core_facts_0144_pilot_{day}.json"
+    out = ROOT / "validation" / "logs" / f"core_facts_0144_{tag}_{day}.json"
     out.write_text(json.dumps(rep, indent=1, ensure_ascii=False) + "\n", encoding="utf-8")
     print(json.dumps({k: rep[k] for k in ("entities", "by_kind", "facts", "facts_per_entity", "rules")},
                      ensure_ascii=False))

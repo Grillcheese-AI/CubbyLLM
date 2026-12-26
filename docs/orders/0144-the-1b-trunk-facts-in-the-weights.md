@@ -54,8 +54,9 @@ gravity on Earth: that half is 0145).
      build; plus the two held-out frames for every shown fact.
    - **Filters:** 0142's (the WorldReasoner canary, third-party model names, the licence allowlist).
    - FactSense's English and French sentences for the same statements stay in `unified`, as natural wording.
-   - **The small session's development facts** (Code A, proposed 2026-12-25 for Cowork's ruling; nothing is built
-     before it):
+   - **The small session's development facts** (Code A, proposed 2026-12-25; **approved (Cowork, 22:43)**, with one
+     test added: no held or test set of any order in the documents' text; built by
+     `validation/builders/dev_facts_0144.py`):
      - **Which entities:** 21,500, drawn by a seeded hash of the item id (seed 144) from the top 200,000 of the
        sitelinks ranking, so they are about as well known as the main set's. The long run trains a new model from
        scratch on its own corpus, so these entities may also be in its main set: what the small session shows
@@ -84,6 +85,12 @@ gravity on Earth: that half is 0145).
        - The exposures are fixed, not the share: a slower card raises the share, and a faster one lowers it.
        - Entities lower in the ranking may hold fewer facts. The build reports its own counts, and the share at the
          measured rate.
+       - **Measured (Code A, 2026-12-25; kept as approved, Cowork 23:19):** the drawn entities hold **3.13 facts
+         each**, not the pilot's 6.05. The build has 70,314 facts (about 23,400 a tier), 3.89M mentions and 54.3M
+         tokens, **3.7% of an arm at 30% MFU**. The exposures stay at 30, 60 and 100.
+       - **Realized exposures:** the trainer draws random windows, so each fact's exposures in training are about
+         Poisson around its tier. They are rebuilt after the run from the trainer's seed and counted. The read
+         reports by the planned tier, and by the realized count with no line.
 3. **World lines and creative text:**
    - **Every document starts with one plain-text line naming its world, fixed by source here before the build:**
      `world: reality` (Wikipedia, entity lines, the facts shard, news, papers), `world: fiction` (novels, plays,
