@@ -73,7 +73,7 @@ def ran(monkeypatch):
     monkeypatch.setattr(X.B, "check_set", lambda path: [{"id": "r"}])
     monkeypatch.setattr(X.B, "run", lambda *a, **k: got.update(row=a[2], keep=X.B.KEEP, meta=k.get("meta_extra"),
                                                                 holder=k.get("holder")))
-    monkeypatch.setattr(X, "arm_env", lambda arm, off: got.update(env=(arm, off)) or {"CB_REPLY_LANG": "1"})
+    monkeypatch.setattr(X, "arm_env", lambda arm, out, off: got.update(env=(arm, off)) or {"CB_REPLY_LANG": "1"})
     return got
 
 
@@ -83,6 +83,17 @@ def test_each_row_keeps_the_language_and_the_names(ran):
     assert ran["keep"] == (*before, "lang", "dont_know", "entities") + (() if "worlds_agree" in before else ("worlds_agree",))
     assert ran["env"] == ("served", False) and ran["row"] == "served" and ran["meta"]["flag_on"] is True
     assert ran["holder"] == "code-c: 0166 (served, fr_0159/acceptance, CB_REPLY_LANG on)"
+
+
+@pytest.mark.parametrize("off", [False, True])
+def test_stage_agree_is_the_stage_arm_with_the_check_and_the_read_s_own_dates_log(off):
+    env = X.arm_env("stage_agree", "logs/cnt0166_x.jsonl", off)
+    assert env == {**X.P.ARMS["stage"], "CB_WORLDS_AGREE": "1",
+                   "CB_WIKI_DATES": str(X.pathlib.Path("logs/cnt0166_x.wiki_rejected.jsonl")),
+                   **({} if off else {"CB_REPLY_LANG": "1"})}
+    assert {k: v for k, v in X.os.environ.items() if k in env} == env and ("CB_REPLY_LANG" in X.os.environ) != off
+    assert X.arm_env("stage", "o.jsonl", off).keys().isdisjoint({"CB_WORLDS_AGREE", "CB_WIKI_DATES"})
+    assert "CB_WORLDS_AGREE" not in X.os.environ and "CB_WIKI_DATES" not in X.os.environ
 
 
 def test_like_reads_its_row_and_names_itself(ran, earlier, monkeypatch):

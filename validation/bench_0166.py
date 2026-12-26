@@ -1,7 +1,9 @@
 """validation/bench_0166.py -- order 0166's reads, with ``CB_REPLY_LANG`` (the reply speaks the question's language).
 
 Two ways to set a read's flags:
-- ``--arm served|stage``: 0162's arm, as `bench_0162` reads it, then this order's flag (the counts and the acceptance);
+- ``--arm served|stage|stage_agree``: 0162's arm, as `bench_0162` reads it, then this order's flag (the counts and
+  the acceptance). ``stage_agree`` is the stage arm with 0163's ``CB_WORLDS_AGREE`` and 0164's ``CB_WIKI_DATES``
+  (the flags of the latest stage read of 0163's set, `reg0164_on_w0163stage`): a disagreement needs the check;
 - ``--like <read.jsonl>``: an earlier read's own flags, every ``CB_`` variable its meta records and no other, then
   this order's flag (the regression row by row against that read). Its set's hash is checked against that read's.
   The flags that name a file (0164's ``CB_WIKI_DATES``, the rejected log) name this read's own.
@@ -13,7 +15,7 @@ Two ways to set a read's flags:
 The acceptance set's hash is pinned after it is built with Cowork's salt (`SET_SHA_PINNED`); ``--dev`` reads a spent or
 counts set, its hash recorded, not checked.
 
-    python validation/bench_0166.py (--arm served|stage | --like <read.jsonl>) --set <set.jsonl> --out <read.jsonl>
+    python validation/bench_0166.py (--arm served|stage|stage_agree | --like <read.jsonl>) --set <set.jsonl> --out <read.jsonl>
         [--dev] [--flag-off]
 
 Wired: STANDALONE (validation).
@@ -39,6 +41,8 @@ SET_SHA_PINNED = None                               # 0166's acceptance: pinned 
 FLAG = "CB_REPLY_LANG"
 KEEP_MORE = ("lang", "dont_know", "entities", "worlds_agree")
 FILE_FLAGS = {"CB_WIKI_DATES": ".wiki_rejected.jsonl"}  # a flag whose value is the read's own log: this read's
+AGREE = {"CB_WORLDS_AGREE": "1", "CB_WIKI_DATES": None}   # stage_agree: the stage arm and these (None: the read's log)
+ARMS = (*sorted(P.ARMS), "stage_agree")
 
 
 def meta_of(read: str) -> dict:
@@ -61,10 +65,16 @@ def like_env(read: str, out: str, flag_off: bool = False) -> dict:
     return flags
 
 
-def arm_env(arm: str, flag_off: bool = False) -> dict:
-    """0162's arm (every other stage flag unset), then this order's flag unless `flag_off`."""
-    os.environ.pop(FLAG, None)
-    env = P.arm_env(arm)
+def arm_env(arm: str, out: str, flag_off: bool = False) -> dict:
+    """0162's arm (every other stage flag unset; `stage_agree`: the stage arm and `AGREE`), then this order's flag
+    unless `flag_off`."""
+    for k in (FLAG, *AGREE):
+        os.environ.pop(k, None)
+    env = P.arm_env("stage" if arm == "stage_agree" else arm)
+    if arm == "stage_agree":
+        more = {k: v or str(pathlib.Path(out).with_suffix(FILE_FLAGS[k])) for k, v in AGREE.items()}
+        os.environ.update(more)
+        env = {**env, **more}
     if not flag_off:
         os.environ[FLAG] = "1"
         env = {**env, FLAG: "1"}
@@ -93,7 +103,7 @@ def holder(a) -> str:
 def main(argv=None) -> int:
     ap = argparse.ArgumentParser()
     how = ap.add_mutually_exclusive_group(required=True)
-    how.add_argument("--arm", choices=sorted(P.ARMS))
+    how.add_argument("--arm", choices=ARMS)
     how.add_argument("--like", help="an earlier read (.jsonl): its flags, its set's hash")
     ap.add_argument("--set", required=True)
     ap.add_argument("--out", required=True)
@@ -102,7 +112,7 @@ def main(argv=None) -> int:
     a = ap.parse_args(argv)
     B.SET_SHA = pinned(a.set, a.dev, a.like)
     B.KEEP = tuple(dict.fromkeys((*B.KEEP, *KEEP_MORE)))
-    env = like_env(a.like, a.out, a.flag_off) if a.like else arm_env(a.arm, a.flag_off)
+    env = like_env(a.like, a.out, a.flag_off) if a.like else arm_env(a.arm, a.out, a.flag_off)
     row = (meta_of(a.like).get("row") if a.like else None) or "served"
     R.record_time_reads()
     blocks = any(r.get("block") for r in B.check_set(a.set))
