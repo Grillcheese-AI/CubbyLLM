@@ -1298,6 +1298,22 @@ is written here before the port's bench gives the real figure.
     - CPU: `test_dev_facts_0144` (13), `test_dev_facts_fill_0144` (4), `test_core_facts_rules_0144` (6),
       `test_frames_0144`, `test_articles_0144`.
     - Under the card's lock: `test_read_0144_facts` (7), `test_exposures_0144` (4) and `test_stage_sizes_0144` (3).
+  - **What the read can say, by kind** (Cowork 01:00): of the shown entities' 63,805 facts, 32,550 are said and
+    31,255 are left out (no sayable frame). Left out by kind: taxon 6,401 of 6,990 (92%), event 1,350 of 1,609
+    (84%), organisation 3,117 of 4,833 and place 7,491 of 11,613 (65% each), other 8,730 of 15,132 (58%), work 3,259
+    of 6,291 (52%), person 907 of 17,337 (5%). Persons are half of what is said (16,430), so the overall rows lean on
+    them. Taxa (589) and events (259) are too few to read by tier (about 200 and 90 a tier). 41 said facts have no
+    held-out question.
+  - **The null read, item 2** (Code A, 2026-12-26 01:30, the CPU pilot's final checkpoint, which never saw a dev
+    fact; a seeded sample of 4,000 facts, 13,477 questions, 185 s on 6 threads under the card's lock; log
+    [`read_0144_facts_pilot_null_2026-12-26.json`](../../validation/logs/read_0144_facts_pilot_null_2026-12-26.json)):
+    exact 0.0 in every row. AUROC 0.503 English and 0.513 French over all; by tier 0.496 to 0.521, about 2,000
+    questions a row against about 620 never-shown (one standard deviation is about 0.013). The noise band is ±0.03.
+    - **A fix it showed:** a kind's row first read against the never-shown of every kind. That put taxa at 0.29 and
+      organisations at 0.62 on a model that never saw a fact: it measured how hard a kind's answers are, not
+      exposure. A kind's row and the ended row now read against the never-shown of the same kind (or ended). Person,
+      place, organisation and work then sit at 0.46 to 0.53. Taxa and events stay noisy, with few never-shown in the
+      sample, and the sample holds no never-shown ended fact.
   - **Item 3, staging for the longest run** (Cowork 23:19): `validation/pod/stage_sizes_0144.py` and
     `make_base_cache.py --fracs`.
     - Each shard's share × the longest run's tokens (the pair's arm at 40% MFU: 1.94B) × 1.25, as evenly spaced 1M
