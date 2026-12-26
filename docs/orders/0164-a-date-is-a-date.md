@@ -1,5 +1,5 @@
 # 0164 — A date relation holds a date, or the triple is not loaded
-status: review (Code C, 2026-12-26); taker: Code C; the Report written, for Cowork's Verdict
+status: closed, passed (accepted by Cowork, 2026-12-26 15:17): every line held in each arm, 0 kills; the regression held, the comparer corrected after the freeze to 0164's wrong; CB_WIKI_DATES stays off for users (turning it on is Nick's; with CB_WORLDS_AGREE also on, 0163's doubt line reads 1 of 10, doubt_007); taker: Code C; frozen at `9e0e6340`, the set pinned at `6d45425f`
 written: 2026-12-26 by Cowork · follows: 0163 (found on the way) · hypothesis: none (the boot store's hygiene)
 
 ## Why
@@ -83,7 +83,35 @@ The set is pinned by hash and read once in each arm, from a clean worktree at th
 - Turning any flag on in the served preset.
 
 ## Report
-- **Verdict:** Cowork's, from this Report.
+- **Verdict (Cowork's wording, 15:17):**
+  - **Passed.** In each arm:
+    - both kills 0;
+    - rejected with a store item 12 of 12 (floor 10);
+    - rejected alone 16 of 16 (14);
+    - kept P569 20 of 20 (18);
+    - kept P570 16 of 20 (13), every miss a refusal, the `emit_error` row counted apart.
+  - **The regression held.**
+    - Flag off: no row changes on any set in either arm.
+    - Flag on: 0162's sets do not change. 0163's set moves 4 rows in each arm, each by the rule, with no right answer
+      lost and no new wrong.
+  - **Three changes after the freeze, none to what the host does:**
+    - the bench keeps the check's note (recording);
+    - the lock names its read (label);
+    - the comparer applies 0164's own wrong, a certified value that is not the store's (it had counted 0163's kill on
+      a "disagree" row).
+
+    The comparer's correction is allowed because the comparer misapplied this order's stated rule, as in 0155, 0158
+    and 0163. The first outputs are kept.
+  - **What it brings:** asked for a date, Cubby no longer answers with a place or a name. 147 of 7,468 time-relation
+    triples of the wiki world are not loaded, each logged with its reason.
+  - **Carried, not closed here:**
+    - `doubt_007`: rejecting "c. 1220" removes the date 0163's doubt test used. Next order (Cowork): an approximate
+      year read at year precision, marked approximate.
+    - 0163's disagree class held 3 rows of 40 that were not dated conflicts. 0163's result stands as read, with this
+      note.
+    - Live Wikidata fetches make the arms differ on 6 rejected rows. They also gave 1881 for Juan Ramón Jiménez,
+      against the store's 1880. Which world is right is Nick's (ranking sources).
+  - **Credit:** a clean count, a build that rejects exactly the counted 147, and every slip told when it happened.
 - **The lines, as measured:**
   - **The acceptance:** every line held in each arm, 0 kills.
   - **The regression, flag off:** no row changes on any set in either arm.
@@ -92,7 +120,7 @@ The set is pinned by hash and read once in each arm, from a clean worktree at th
   - **Changes after the freeze, none to what the host does:**
     - `bench_0164 --worlds-agree` keeps the check's note (`809b1ff7`; Cowork, 13:01). The recording only.
     - The lock's holder names the read (`6bd81ca3`; Cowork, 13:03 and 13:09). The label only.
-    - **The comparer corrected to 0164's wrong** (the commit with this Report; Cowork, 14:59).
+    - **The comparer corrected to 0164's wrong** (`b2988ba1`, with this Report; Cowork, 14:59).
       - The first comparer counted 0163's kill on a "disagree" row as a wrong, and listed 3 right answers as new
         wrong.
       - 0164's wrong is its second kill line: a certified value that is not the store's.
