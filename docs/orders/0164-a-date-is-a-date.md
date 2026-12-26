@@ -1,5 +1,5 @@
 # 0164 — A date relation holds a date, or the triple is not loaded
-status: in progress (Code C, 2026-12-26, 10:28); taker: Code C; the floors set (Cowork, 11:15) and the scorer frozen; waiting on Cowork's salt for the acceptance set
+status: in progress (Code C, 2026-12-26, 10:28); taker: Code C; frozen at `9e0e6340`; the acceptance set built and pinned; its reads next
 written: 2026-12-26 by Cowork · follows: 0163 (found on the way) · hypothesis: none (the boot store's hygiene)
 
 ## Why

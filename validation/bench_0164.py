@@ -31,7 +31,7 @@ from event_set_0162 import KEPT  # noqa: E402
 
 __wiring__ = "STANDALONE"
 
-SET_SHA_PINNED = ""                  # 0164's set, pinned once it is built at the freeze with Cowork's salt
+SET_SHA_PINNED = "8a40259df5d4853b5d34b1eaffda7597ac889148a0303134e8574ac222e2599b"   # 0164 acceptance, Cowork's salt, 11:21
 FLAG, AGREE = "CB_WIKI_DATES", "CB_WORLDS_AGREE"
 
 
