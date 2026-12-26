@@ -36,6 +36,30 @@ def kind(question: str) -> str:
     return "numbered" if NUMBERED.search(question) else "plain"
 
 
+_FRAME = {"quel", "quelle", "quand", "où", "dans", "what", "where", "when", "who", "do", "did", "is", "was", "est"}
+_NEXT = re.compile(r"^[ \-]*(?:[A-Z][\w'\-]*\.?|[IVX]{2,4}\b)")
+_PREV = re.compile(r"(?:[A-Z][\w'\-]*\.?|[IVX]{2,4})[ \-]*$")
+
+
+def shape(question: str, spans: list) -> str:
+    """How the table holds the subject (a heuristic on the text): ``none`` (no $E), ``split`` (two or more $E),
+    ``possessive`` (one $E ending in 's), ``fragment`` (one $E with a capitalised word or an initial right beside
+    it, not a frame word), else ``whole``."""
+    ents = [x for x in spans if x[0].startswith("$E")]
+    if not ents:
+        return "none"
+    if len({x[0] for x in ents}) > 1:
+        return "split"
+    text = ents[0][1]
+    if text.endswith("'s"):
+        return "possessive"
+    at = question.find(text)
+    before, after = question[:at], question[at + len(text):]
+    nxt, prv = _NEXT.match(after), _PREV.search(before)
+    near = [m.group(0).strip(" -.").lower() for m in (nxt, prv) if m]
+    return "fragment" if any(w and w not in _FRAME for w in near) else "whole"
+
+
 def table(question: str, index, env: dict) -> dict:
     """The slot table under ``env``'s flags (set for the call, then restored)."""
     from cubbyllm.reasoning.slots import NUM_IN_TEXT_RX, extract
@@ -49,7 +73,8 @@ def table(question: str, index, env: dict) -> dict:
     ents = [s for s in t.spans if s.kind == "E"]
     inside = [m.group(0) for m in NUM_IN_TEXT_RX.finditer(question)
               if any(s.start <= m.start() < s.end for s in ents)]
-    return {"spans": [[s.id, s.text] for s in t.spans], "annotated": t.annotate(),
+    spans = [[s.id, s.text] for s in t.spans]
+    return {"spans": spans, "shape": shape(question, spans), "annotated": t.annotate(),
             "has_N": any(s.kind == "N" for s in t.spans), "numbers_inside_E": inside}
 
 
@@ -88,7 +113,8 @@ def main(argv=None) -> int:
         summ[k] = {"questions": len(rs), **{f: {"with_an_N_slot": sum(r[f]["has_N"] for r in rs),
                                                 "a_number_inside_an_E_slot": sum(bool(r[f]["numbers_inside_E"]) for r in rs),
                                                 "no_E_slot": sum(not any(s[0].startswith("$E") for s in r[f]["spans"]) for r in rs),
-                                                "two_or_more_E_slots": sum(sum(s[0].startswith("$E") for s in r[f]["spans"]) > 1 for r in rs)}
+                                                "two_or_more_E_slots": sum(sum(s[0].startswith("$E") for s in r[f]["spans"]) > 1 for r in rs),
+                                                "shape": dict(sorted(__import__("collections").Counter(r[f]["shape"] for r in rs).items()))}
                                             for f in FLAGS}}
     pathlib.Path(a.summary).write_text(json.dumps(summ, ensure_ascii=False, indent=1), encoding="utf-8")
     print(json.dumps(summ, indent=1))

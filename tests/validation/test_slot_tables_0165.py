@@ -28,3 +28,12 @@ def test_a_number_outside_the_name_is_an_N_slot_and_the_kinds(monkeypatch):
     assert got["has_N"] and not got["numbers_inside_E"] and ["$N1", "1900"] in got["spans"]
     assert P.kind("Quelle était la date de naissance de A. J. Cole III ?") == "numbered"
     assert P.kind("What is Danny Kay's date of death?") == "plain"
+
+
+def test_the_shape_of_the_subject_in_the_table():
+    assert P.shape("What is Danny Kay's date of death?", [["$E1", "Danny"]]) == "fragment"
+    assert P.shape("What is Anthony Marreco's date of death?", [["$E1", "Anthony Marreco's"]]) == "possessive"
+    assert P.shape("Quelle était la date de naissance de Cao Xueqin ?", [["$E1", "Cao Xueqin"]]) == "whole"
+    assert P.shape("Quelle était la date de naissance de Man Singh II ?", [["$E1", "II"]]) == "fragment"
+    assert P.shape("Quel était le lieu de naissance de A. B. Morris ?", [["$E1", "B"], ["$E2", "Morris"]]) == "split"
+    assert P.shape("Où est-il né ?", []) == "none"
