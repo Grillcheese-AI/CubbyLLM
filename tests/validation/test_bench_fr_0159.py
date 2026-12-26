@@ -24,7 +24,9 @@ def fresh(monkeypatch):
 def test_the_stage_flags_only_and_the_record_kept(tmp_path, monkeypatch, fresh):
     s = tmp_path / "set.jsonl"
     s.write_text("{}\n", encoding="utf-8")
-    monkeypatch.setenv("CB_STATEMENT_TIME", "0")
+    for f in F.FLAGS:                                           # main sets every stage flag: each is monkeypatch's
+        monkeypatch.setenv(f, "0")                              # (setenv, which always records), so all go back after
+                                                                # the test; they leaked into the reasoning tests
     seen = {}
 
     def run(*_a, **_k):
