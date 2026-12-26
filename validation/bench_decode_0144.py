@@ -9,6 +9,11 @@ d, L and heads, with attention on every third layer and ``ffn_mult`` 3, on rando
 So it is an estimate, not the size rule's figure; that comes after the port. The 450M's own config runs beside them,
 on random weights too, as the same-day control against 0071's 22.35 ms.
 
+Once grilly2 has base-v2 (the port, on grilly2's local branch ``code-a/0144-base-v2``, run with its ``python`` on
+``PYTHONPATH``), the ``approved_v2`` and ``fallback_v2`` shapes build base-v2 itself, with GQA, the anchors at 2,048
+and 0108's MinGRU. Those are the size rule's figures, read against Cowork's line in 0144 (``77e733c8``). Each
+shape's ``kind`` in the log says which it is: ``stand-in``, ``control`` or ``base-v2 (the port)``.
+
 The method is 0071's (``validation/bench_logits_hook.py``):
 - greedy, batch 1, no EOS;
 - a step = (t(1 + N) - t(1)) / N, so the prompt's pass cancels;
@@ -46,9 +51,20 @@ SHAPES = {
     "base450m": {"hidden_size": 1024, "num_hidden_layers": 32, "num_attention_heads": 4, "ffn_mult": 2,
                  "gen_layers": 32},
 }
+#: base-v2 itself, once grilly2 has it (the port, grilly2's ``code-a/0144-base-v2``): GQA, the three anchors at
+#: 2,048, 0108's MinGRU (conv 4, the SiLU gate, the SwiGLU trimmed by d/3 on those layers); the head separate here
+#: (the export writes the tied table as lm_head), so the matmuls are base-v2's exactly
+V2 = {"anchor_every": 3, "anchor_window": 2048, "conv": 4, "out_gate": "silu", "ffn_mult": 3}
+SHAPES["approved_v2"] = {**SHAPES["approved"], **V2, "num_key_value_heads": 6, "ffn_hidden_mingru": 4096}
+SHAPES["fallback_v2"] = {**SHAPES["fallback"], **V2, "num_key_value_heads": 5, "ffn_hidden_mingru": 3413}
 #: base-v2's counts for the shapes it stands in for (order 0144's shape and fallback, counted on build_model)
 BASE_V2 = {"approved": {"total": 1_035_041_296, "non_embedding": 838_433_296, "kv_heads": 6},
            "fallback": {"total": 688_018_192, "non_embedding": 524_178_192, "kv_heads": 5}}
+BASE_V2["approved_v2"], BASE_V2["fallback_v2"] = BASE_V2["approved"], BASE_V2["fallback"]
+
+
+def kind(shape: str) -> str:
+    return "control" if shape == "base450m" else "base-v2 (the port)" if shape.endswith("_v2") else "stand-in"
 
 
 class Paused(Exception):
@@ -81,16 +97,20 @@ def count(model) -> int:
     return sum(int(p.numel()) for p in model.parameters())
 
 
-def header(g) -> dict:
+def header(g, real: bool) -> dict:
     g2 = Path(g.__file__).resolve().parents[2]
     head = subprocess.run(["git", "-C", str(g2), "log", "-1", "--format=%h %s"], capture_output=True,
                           text=True).stdout.strip()
-    return {"order": "0144", "what": "decode ms a token on the home card, grilly2's present Cubby model as a "
-            "stand-in for base-v2 at the approved shape and the fallback, random weights",
+    what = ("decode ms a token on the home card, base-v2 in grilly2 (the port) at the approved shape and the "
+            "fallback, random weights" if real else "decode ms a token on the home card, grilly2's present Cubby "
+            "model as a stand-in for base-v2 at the approved shape and the fallback, random weights")
+    return {"order": "0144", "what": what,
             "method": "greedy, batch 1, no EOS; (t(1+N) - t(1)) / N; median over rounds, prompts interleaved; "
             "float32, then int8 weight-only in place (every Linear, the head included)",
-            "stand_in": "full KV heads, one 512 window, MinGRU without conv or output gate, separate head: "
-            "matmul weights 4.2% over base-v2's trunk, same head, same layer count",
+            "stand_in": "the stand-in shapes: full KV heads, one 512 window, MinGRU without conv or output gate, "
+            "separate head: matmul weights 4.2% over base-v2's trunk, same head, same layer count",
+            "line": "Cowork, 0144 (77e733c8): the approved 1B, float32, batch 1, prompt 1,024, at most 1.5 times "
+            "the 450M's on the same day; int8 meeting it makes int8 the serving path",
             "control": "0071's 22.35 ms (the 450M's real export, prompt 32, 64 new, 2026-11-12)",
             "grilly2": head, "machine": platform.platform(), "date": time.strftime("%F %T"), "shapes": {}}
 
@@ -113,7 +133,7 @@ def main() -> int:
     built = time.perf_counter() - t
     vocab = fields["vocab_size"]
     prompts = {int(n): g.tensor([[(i * 7919) % vocab for i in range(int(n))]]) for n in a.prompts.split(",")}
-    res = {"config": fields, "params": count(model), "build_s": round(built, 1), "new_tokens": a.new,
+    res = {"kind": kind(a.shape), "config": fields, "params": count(model), "build_s": round(built, 1), "new_tokens": a.new,
            "rounds": a.rounds, "prompt_tokens": sorted(prompts), "base_v2": BASE_V2.get(a.shape)}
     code = 0
     try:
@@ -126,7 +146,7 @@ def main() -> int:
     except Paused as e:
         res["paused"], code = str(e), 2
     out = Path(a.out)
-    doc = json.loads(out.read_text(encoding="utf-8")) if out.exists() else header(g)
+    doc = json.loads(out.read_text(encoding="utf-8")) if out.exists() else header(g, a.shape.endswith("_v2"))
     doc["shapes"][a.shape] = res
     out.write_text(json.dumps(doc, indent=1), encoding="utf-8")
     print(json.dumps({a.shape: {k: res[k]["step_ms_median"] for k in ("float32", "int8") if k in res}}, indent=1))
