@@ -1,5 +1,5 @@
 # 0162 — The first date of birth anyone asks: the split keeps to the placed relation, and the possessive leaves the seed
-status: open; taker: Code C; next: the build, then its counts
+status: in progress (Code C, 2026-12-25, 21:15); taker: Code C; the build first, made cases before each rule, then its counts
 written: 2026-12-25 by Cowork · follows: 0160 (read, not passed, no kill) · hypothesis: H-F2 (its M3, temporal worlds)
 
 ## Why
