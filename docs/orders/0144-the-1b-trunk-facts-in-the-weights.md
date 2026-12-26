@@ -1533,6 +1533,10 @@ is written here before the port's bench gives the real figure.
       - 40 English, 1 French; 38 before 1929, 3 Gutenberg's US public domain.
       - By property: residence 14; parent and child 19 (father 5, mother 2, child 12, as the drawn row reads the
         pair); spouse 5; sibling 2; relative 1.
+      - **The set screened again as its own candidates**, with the 41 and the 20 together (log
+        [`world_leak_scan_0144_frozen_2026-12-26.json`](../../validation/logs/world_leak_scan_0144_frozen_2026-12-26.json)):
+        **0 leaked, all 61 kept.** No reality-tagged source names any of them together: the full cache's shards,
+        the dev facts, the entities and the reality books.
   - **Fictional entities in the reality shards, and the dev facts redrawn** (Cowork 2026-12-26 01:37; Code A,
     01:45; `validation/builders/fiction_in_reality_0144.py`, log
     [`fiction_in_reality_0144_2026-12-26.json`](../../validation/logs/fiction_in_reality_0144_2026-12-26.json)):
