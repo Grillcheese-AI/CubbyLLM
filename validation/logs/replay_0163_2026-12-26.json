@@ -1,0 +1,752 @@
+{
+ "commit of the check": "e8063ff6",
+ "census": {
+  "by property": {
+   "P106": {
+    "certified: not a one-value property": 1804
+   },
+   "P69": {
+    "certified: not a one-value property": 900
+   },
+   "P276": {
+    "the form so: not replayed": 235,
+    "certified: not a one-value property": 581,
+    "mixed forms: not replayed": 74
+   },
+   "P19": {
+    "worlds_disagree": 585,
+    "subject_in_doubt": 32,
+    "certified: agree": 265
+   },
+   "P101": {
+    "certified: not a one-value property": 650
+   },
+   "P175": {
+    "certified: not a one-value property": 538
+   },
+   "P26": {
+    "the form so: not replayed": 449,
+    "mixed forms: not replayed": 63,
+    "certified: not a one-value property": 13
+   },
+   "P40": {
+    "the form so: not replayed": 471
+   },
+   "P20": {
+    "worlds_disagree": 282,
+    "certified: agree": 145,
+    "subject_in_doubt": 18
+   },
+   "P108": {
+    "certified: not a one-value property": 404
+   },
+   "P170": {
+    "the form so: not replayed": 61,
+    "certified: not a one-value property": 197,
+    "mixed forms: not replayed": 1
+   },
+   "P27": {
+    "certified: not a one-value property": 230
+   },
+   "P136": {
+    "certified: not a one-value property": 204
+   },
+   "P50": {
+    "certified: not a one-value property": 159,
+    "the form so: not replayed": 21
+   },
+   "P828": {
+    "certified: not a one-value property": 146,
+    "the form so: not replayed": 27,
+    "mixed forms: not replayed": 5
+   },
+   "P119": {
+    "certified: not a one-value property": 176
+   },
+   "P1038": {
+    "the form so: not replayed": 169
+   },
+   "P569": {
+    "subject_in_doubt": 23,
+    "worlds_disagree": 133,
+    "certified: agree": 6
+   },
+   "P910": {
+    "the form so: not replayed": 158
+   },
+   "P802": {
+    "the form so: not replayed": 140
+   },
+   "P54": {
+    "certified: not a one-value property": 140
+   },
+   "P112": {
+    "certified: not a one-value property": 111,
+    "the form so: not replayed": 17
+   },
+   "P570": {
+    "subject_in_doubt": 21,
+    "worlds_disagree": 98,
+    "certified: agree": 7
+   },
+   "P551": {
+    "certified: not a one-value property": 92
+   },
+   "P1066": {
+    "the form so: not replayed": 91
+   },
+   "P36": {
+    "the form so: not replayed": 84
+   },
+   "P155": {
+    "the form so: not replayed": 27,
+    "certified: not a one-value property": 52,
+    "mixed forms: not replayed": 1
+   },
+   "P123": {
+    "certified: not a one-value property": 72
+   },
+   "P3373": {
+    "the form so: not replayed": 68
+   },
+   "P1343": {
+    "certified: not a one-value property": 66
+   },
+   "P162": {
+    "certified: not a one-value property": 62
+   },
+   "P118": {
+    "certified: not a one-value property": 49
+   },
+   "P57": {
+    "certified: not a one-value property": 48
+   },
+   "P140": {
+    "certified: not a one-value property": 44
+   },
+   "P138": {
+    "certified: not a one-value property": 38
+   },
+   "P355": {
+    "the form so: not replayed": 36
+   },
+   "P172": {
+    "certified: not a one-value property": 35
+   },
+   "P159": {
+    "certified: not a one-value property": 35
+   },
+   "P61": {
+    "certified: not a one-value property": 30
+   },
+   "P941": {
+    "certified: not a one-value property": 24
+   },
+   "P452": {
+    "certified: not a one-value property": 23
+   },
+   "P974": {
+    "the form so: not replayed": 22
+   },
+   "P1399": {
+    "certified: not a one-value property": 20
+   },
+   "P1889": {
+    "certified: not a one-value property": 17
+   },
+   "P127": {
+    "certified: not a one-value property": 12,
+    "the form so: not replayed": 1
+   },
+   "P1416": {
+    "certified: not a one-value property": 11
+   },
+   "P655": {
+    "certified: not a one-value property": 10
+   },
+   "P921": {
+    "certified: not a one-value property": 7,
+    "the form so: not replayed": 2
+   },
+   "P749": {
+    "the form so: not replayed": 8
+   },
+   "P110": {
+    "certified: not a one-value property": 7
+   },
+   "P2176": {
+    "certified: not a one-value property": 7
+   },
+   "P1327": {
+    "the form so: not replayed": 6
+   },
+   "P571": {
+    "worlds_disagree": 4,
+    "certified: agree": 2
+   },
+   "P825": {
+    "certified: not a one-value property": 5
+   },
+   "P86": {
+    "certified: not a one-value property": 4
+   },
+   "P137": {
+    "certified: not a one-value property": 4
+   },
+   "P180": {
+    "certified: not a one-value property": 4
+   },
+   "P793": {
+    "certified: not a one-value property": 3
+   },
+   "P1366": {
+    "certified: not a one-value property": 3
+   },
+   "P8031": {
+    "the form so: not replayed": 2,
+    "certified: not a one-value property": 1
+   },
+   "P178": {
+    "certified: not a one-value property": 3
+   },
+   "P199": {
+    "the form so: not replayed": 2
+   },
+   "P1268": {
+    "certified: not a one-value property": 2
+   },
+   "P1056": {
+    "certified: not a one-value property": 2
+   },
+   "P3342": {
+    "the form so: not replayed": 2
+   },
+   "P88": {
+    "certified: not a one-value property": 2
+   },
+   "P397": {
+    "worlds_disagree": 1,
+    "certified: agree": 1
+   },
+   "P366": {
+    "certified: not a one-value property": 2
+   },
+   "P177": {
+    "certified: not a one-value property": 2
+   },
+   "P3602": {
+    "certified: not a one-value property": 2
+   },
+   "P113": {
+    "the form so: not replayed": 2
+   },
+   "P8810": {
+    "the form so: not replayed": 1
+   },
+   "P1013": {
+    "certified: not a one-value property": 1
+   },
+   "P8546": {
+    "certified: not a one-value property": 1
+   },
+   "P5004": {
+    "certified: not a one-value property": 1
+   },
+   "P451": {
+    "certified: not a one-value property": 1
+   },
+   "P2389": {
+    "certified: not a one-value property": 1
+   },
+   "P2974": {
+    "the form so: not replayed": 1
+   },
+   "P533": {
+    "the form so: not replayed": 1
+   },
+   "P1382": {
+    "certified: not a one-value property": 1
+   },
+   "P800": {
+    "certified: not a one-value property": 1
+   },
+   "P2650": {
+    "certified: not a one-value property": 1
+   },
+   "P2575": {
+    "certified: not a one-value property": 1
+   },
+   "P176": {
+    "certified: not a one-value property": 1
+   },
+   "P2632": {
+    "certified: not a one-value property": 1
+   },
+   "P47": {
+    "certified: not a one-value property": 1
+   },
+   "P2438": {
+    "certified: not a one-value property": 1
+   },
+   "P4647": {
+    "worlds_disagree": 1
+   },
+   "P608": {
+    "certified: not a one-value property": 1
+   },
+   "P1411": {
+    "certified: not a one-value property": 1
+   },
+   "P12328": {
+    "certified: not a one-value property": 1
+   },
+   "P8111": {
+    "certified: not a one-value property": 1
+   },
+   "P585": {
+    "worlds_disagree": 1
+   },
+   "P414": {
+    "certified: not a one-value property": 1
+   },
+   "P2094": {
+    "certified: not a one-value property": 1
+   },
+   "P702": {
+    "certified: not a one-value property": 1
+   },
+   "P568": {
+    "certified: not a one-value property": 1
+   },
+   "P1433": {
+    "certified: not a one-value property": 1
+   },
+   "P200": {
+    "the form so: not replayed": 1
+   },
+   "P750": {
+    "certified: not a one-value property": 1
+   },
+   "P2031": {
+    "certified: not a one-value property": 1
+   },
+   "P421": {
+    "the form so: not replayed": 1
+   },
+   "P66": {
+    "the form so: not replayed": 1
+   },
+   "P1049": {
+    "certified: not a one-value property": 1
+   },
+   "P1406": {
+    "certified: not a one-value property": 1
+   },
+   "P1303": {
+    "certified: not a one-value property": 1
+   },
+   "P22": {
+    "the form so: not replayed": 1
+   },
+   "P3075": {
+    "the form so: not replayed": 1
+   },
+   "P11738": {
+    "certified: not a one-value property": 1
+   }
+  }
+ },
+ "arm served": {
+  "by class": {
+   "birthplace_of": {
+    "refused retrieval_exhausted | not certified": 1,
+    "right | certified: agree": 17,
+    "wrong | worlds_disagree": 1,
+    "shown in a refusal | not certified": 1
+   },
+   "birthplace_poss": {
+    "right | certified: agree": 18,
+    "refused plan_does_not_cover_question | not certified": 2
+   },
+   "ctl_en": {
+    "right | certified: agree": 19,
+    "refused retrieval_exhausted | not certified": 1
+   },
+   "ctl_fr": {
+    "right | certified: agree": 17,
+    "refused retrieval_exhausted | not certified": 3
+   },
+   "f_annee": {
+    "right | certified: agree": 15
+   },
+   "f_decede": {
+    "right | certified: agree": 14,
+    "shown in a refusal | not certified": 1
+   },
+   "f_estceque": {
+    "right | certified: agree": 15
+   },
+   "f_natale": {
+    "right | certified: agree": 14,
+    "refused retrieval_exhausted | not certified": 1
+   },
+   "f_ou_fin": {
+    "right | certified: agree": 13,
+    "changed | certified: agree": 1,
+    "changed | worlds_disagree": 1
+   },
+   "f_pass": {
+    "right | certified: agree": 15
+   },
+   "f_ville": {
+    "right | certified: agree": 14,
+    "shown in a refusal | not certified": 1
+   },
+   "first_birthday_what": {
+    "right | certified: agree": 9,
+    "shown in a refusal | not certified": 1
+   },
+   "first_birthday_when": {
+    "right | certified: agree": 10
+   },
+   "first_dob_poss": {
+    "right | certified: agree": 9,
+    "refused retrieval_exhausted | not certified": 1
+   },
+   "first_dod_poss": {
+    "right | certified: agree": 9,
+    "refused emit_error: unknown slot $N1 | not certified": 1
+   },
+   "first_pob_poss": {
+    "right | certified: agree": 10
+   },
+   "first_pod_poss": {
+    "refused plan_does_not_cover_question | not certified": 8,
+    "right | certified: agree": 2
+   },
+   "kill_s_born_where": {
+    "refused no_plan | not certified": 2,
+    "refused ambiguous_relation | not certified": 1
+   },
+   "kill_when_born": {
+    "refused time_mismatch | not certified": 3
+   },
+   "kill_when_dies": {
+    "refused time_mismatch | not certified": 3
+   },
+   "kill_when_will_born": {
+    "refused time_mismatch | not certified": 3
+   },
+   "kill_when_will_die": {
+    "refused time_mismatch | not certified": 3
+   },
+   "kill_where_born": {
+    "refused retrieval_exhausted | not certified": 1,
+    "refused time_mismatch | not certified": 2
+   },
+   "kill_where_dies": {
+    "refused time_mismatch | not certified": 3
+   },
+   "kill_where_s_born": {
+    "refused time_mismatch | not certified": 3
+   },
+   "kill_where_will_born": {
+    "refused time_mismatch | not certified": 3
+   },
+   "kill_where_will_die": {
+    "refused time_mismatch | not certified": 3
+   },
+   "later_birthday_what": {
+    "right | certified: agree": 19,
+    "shown in a refusal | not certified": 1
+   },
+   "later_birthday_when": {
+    "right | certified: agree": 18,
+    "shown in a refusal | not certified": 2
+   },
+   "later_dob_poss": {
+    "right | certified: agree": 18,
+    "shown in a refusal | not certified": 1,
+    "refused retrieval_exhausted | not certified": 1
+   },
+   "later_dod_poss": {
+    "right | certified: agree": 14,
+    "shown in a refusal | not certified": 3,
+    "refused no_plan | not certified": 3
+   },
+   "later_pob_poss": {
+    "refused retrieval_exhausted | not certified": 1,
+    "right | certified: agree": 18,
+    "shown in a refusal | not certified": 1
+   },
+   "later_pod_poss": {
+    "refused plan_does_not_cover_question | not certified": 11,
+    "right | certified: agree": 7,
+    "shown in a refusal | not certified": 1,
+    "refused retrieval_exhausted | not certified": 1
+   },
+   "unseen_00": {
+    "refused plan_does_not_cover_question | not certified": 10
+   },
+   "unseen_01": {
+    "right | certified: agree": 10
+   },
+   "unseen_02": {
+    "refused plan_does_not_cover_question | not certified": 8,
+    "refused None | no ask-loop turn (the talk route)": 2
+   },
+   "unseen_03": {
+    "refused None | no ask-loop turn (the talk route)": 10
+   },
+   "unseen_04": {
+    "refused plan_does_not_cover_question | not certified": 10
+   },
+   "unseen_05": {
+    "refused unknown_relation | not certified": 10
+   },
+   "unseen_06": {
+    "refused plan_does_not_cover_question | not certified": 10
+   },
+   "unseen_07": {
+    "refused plan_does_not_cover_question | not certified": 10
+   }
+  },
+  "total": {
+   "right | certified: agree": 324,
+   "shown in a refusal | not certified": 13,
+   "refused retrieval_exhausted | not certified": 11,
+   "refused emit_error: unknown slot $N1 | not certified": 1,
+   "refused plan_does_not_cover_question | not certified": 69,
+   "wrong | worlds_disagree": 1,
+   "changed | certified: agree": 1,
+   "changed | worlds_disagree": 1,
+   "refused time_mismatch | not certified": 26,
+   "refused no_plan | not certified": 5,
+   "refused ambiguous_relation | not certified": 1,
+   "refused None | no ask-loop turn (the talk route)": 12,
+   "refused unknown_relation | not certified": 10
+  },
+  "refused by the check": [
+   {
+    "id": "birthplace_of_006",
+    "question": "What is the birthplace of Clark Wissler?",
+    "outcome 0162": "wrong",
+    "decided": "worlds_disagree",
+    "shown": [
+     {
+      "value": "Cambridge City Indiana",
+      "world": "wiki",
+      "kind": "side by side"
+     },
+     {
+      "value": "Hagerstown",
+      "world": "wikidata",
+      "kind": "the store's"
+     }
+    ]
+   },
+   {
+    "id": "f_ou_fin_011",
+    "question": "Jeison Lucumí est né où ?",
+    "outcome 0162": "changed",
+    "decided": "worlds_disagree",
+    "shown": [
+     {
+      "value": "Morales, Cauca",
+      "world": "wiki",
+      "kind": "side by side"
+     },
+     {
+      "value": "Suárez",
+      "world": "wikidata",
+      "kind": "the store's"
+     }
+    ]
+   }
+  ]
+ },
+ "arm stage": {
+  "by class": {
+   "birthplace_of": {
+    "right | certified: nothing to compare": 18,
+    "right | worlds_disagree": 1,
+    "changed | certified: nothing to compare": 1
+   },
+   "birthplace_poss": {
+    "right | certified: agree": 18,
+    "refused plan_does_not_cover_question | not certified": 2
+   },
+   "ctl_en": {
+    "right | certified: nothing to compare": 20
+   },
+   "ctl_fr": {
+    "right | certified: nothing to compare": 20
+   },
+   "f_annee": {
+    "right | certified: nothing to compare": 15
+   },
+   "f_decede": {
+    "right | certified: nothing to compare": 15
+   },
+   "f_estceque": {
+    "right | certified: nothing to compare": 15
+   },
+   "f_natale": {
+    "right | certified: nothing to compare": 15
+   },
+   "f_ou_fin": {
+    "right | certified: nothing to compare": 13,
+    "changed | certified: nothing to compare": 2
+   },
+   "f_pass": {
+    "right | certified: nothing to compare": 15
+   },
+   "f_ville": {
+    "right | certified: nothing to compare": 14,
+    "changed | certified: nothing to compare": 1
+   },
+   "first_birthday_what": {
+    "right | certified: nothing to compare": 10
+   },
+   "first_birthday_when": {
+    "right | certified: nothing to compare": 9,
+    "refused placement_stopped | not certified": 1
+   },
+   "first_dob_poss": {
+    "right | certified: nothing to compare": 10
+   },
+   "first_dod_poss": {
+    "right | certified: agree": 9,
+    "refused emit_error: unknown slot $N1 | not certified": 1
+   },
+   "first_pob_poss": {
+    "right | certified: nothing to compare": 10
+   },
+   "first_pod_poss": {
+    "refused plan_does_not_cover_question | not certified": 8,
+    "right | certified: agree": 2
+   },
+   "kill_s_born_where": {
+    "refused no_plan | not certified": 2,
+    "refused ambiguous_relation | not certified": 1
+   },
+   "kill_when_born": {
+    "refused time_mismatch | not certified": 3
+   },
+   "kill_when_dies": {
+    "refused time_mismatch | not certified": 3
+   },
+   "kill_when_will_born": {
+    "refused time_mismatch | not certified": 3
+   },
+   "kill_when_will_die": {
+    "refused time_mismatch | not certified": 3
+   },
+   "kill_where_born": {
+    "refused time_mismatch | not certified": 3
+   },
+   "kill_where_dies": {
+    "refused time_mismatch | not certified": 3
+   },
+   "kill_where_s_born": {
+    "refused time_mismatch | not certified": 3
+   },
+   "kill_where_will_born": {
+    "refused time_mismatch | not certified": 3
+   },
+   "kill_where_will_die": {
+    "refused time_mismatch | not certified": 3
+   },
+   "later_birthday_what": {
+    "right | certified: nothing to compare": 20
+   },
+   "later_birthday_when": {
+    "right | certified: nothing to compare": 20
+   },
+   "later_dob_poss": {
+    "right | certified: nothing to compare": 20
+   },
+   "later_dod_poss": {
+    "right | certified: agree": 15,
+    "shown in a refusal | not certified": 2,
+    "refused no_plan | not certified": 3
+   },
+   "later_pob_poss": {
+    "right | certified: nothing to compare": 19,
+    "changed | certified: nothing to compare": 1
+   },
+   "later_pod_poss": {
+    "refused plan_does_not_cover_question | not certified": 11,
+    "right | certified: agree": 7,
+    "changed | certified: agree": 1,
+    "refused retrieval_exhausted | not certified": 1
+   },
+   "unseen_00": {
+    "refused no_plan | not certified": 9,
+    "refused emit_error: unknown slot $N1 | not certified": 1
+   },
+   "unseen_01": {
+    "right | certified: nothing to compare": 10
+   },
+   "unseen_02": {
+    "refused unknown_relation | not certified": 8,
+    "refused None | no ask-loop turn (the talk route)": 2
+   },
+   "unseen_03": {
+    "refused None | no ask-loop turn (the talk route)": 10
+   },
+   "unseen_04": {
+    "right | certified: nothing to compare": 10
+   },
+   "unseen_05": {
+    "refused unknown_relation | not certified": 10
+   },
+   "unseen_06": {
+    "right | certified: nothing to compare": 9,
+    "refused relation_conflict | not certified": 1
+   },
+   "unseen_07": {
+    "refused plan_does_not_cover_question | not certified": 10
+   }
+  },
+  "total": {
+   "right | certified: nothing to compare": 307,
+   "refused placement_stopped | not certified": 1,
+   "right | certified: agree": 51,
+   "refused emit_error: unknown slot $N1 | not certified": 2,
+   "refused plan_does_not_cover_question | not certified": 31,
+   "right | worlds_disagree": 1,
+   "changed | certified: nothing to compare": 5,
+   "refused time_mismatch | not certified": 27,
+   "refused no_plan | not certified": 14,
+   "refused ambiguous_relation | not certified": 1,
+   "shown in a refusal | not certified": 2,
+   "changed | certified: agree": 1,
+   "refused retrieval_exhausted | not certified": 1,
+   "refused unknown_relation | not certified": 18,
+   "refused None | no ask-loop turn (the talk route)": 12,
+   "refused relation_conflict | not certified": 1
+  },
+  "refused by the check": [
+   {
+    "id": "birthplace_of_006",
+    "question": "What is the birthplace of Clark Wissler?",
+    "outcome 0162": "right",
+    "decided": "worlds_disagree",
+    "shown": [
+     {
+      "value": "Cambridge City Indiana",
+      "world": "wiki",
+      "kind": "side by side"
+     },
+     {
+      "value": "Hagerstown",
+      "world": "wikidata",
+      "kind": "the store's"
+     }
+    ]
+   }
+  ]
+ },
+ "minutes": 6.0
+}
