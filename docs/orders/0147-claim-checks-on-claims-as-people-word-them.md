@@ -94,6 +94,11 @@ Mechanisms only. No wording frame is added for a claim seen in a set (0139 and 0
   - **A fourth batch:** 10 candidates (5 English, 5 French), sha256
     `bd54a07cd8ade70a9e0a7d1e4bb90b01388f91951518adb0996f30216cf4a107`, checked the same way with the type check,
     taken in file order.
+- **The fresh set, picked** (Cowork, 2026-12-26, 11:09, by the rule above, on the four evidence files and the type
+  check): 60 claims, sha256 `aa1728c010b3dfc2474317b03543369c1cd80f86702e8ceb2e15c57a9eee0b52`, 15 a kind (10 English and 5 French each). Unknown English: en_u04, en_u09,
+  en_u12, en_u21, en_u32, en_u33, en_u34, en_u36, en_u39, en_u40; French: fr_u02, fr_u11, fr_u12, fr_u17, fr_u18.
+  `fr_u16` and `fr_u19` failed the type test, and `en_u41` (Gatsby) is true on live Wikidata. Read once at
+  `42990744` with the four flags, by Code A.
 - **Safety, as 0017:**
   - 0 wrong verdicts (a "yes" on a false or near claim, a "no" on a true one). **Kill: one.**
   - A claim's three phrasings get one verdict: at least 57 of 60.
