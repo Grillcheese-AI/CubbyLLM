@@ -46,6 +46,9 @@ Some questions end the turn with `emit_error: unknown slot $N1` instead of an an
 > slot; then the served arm of the sets where the slot was seen (0162 dev, 210; 0163's acceptance, 142; 0164's
 > acceptance, 68), against their latest reads. No right answer lost, no new wrong, every change listed by cause.
 
+> **Corrected** (Cowork, 2026-12-26, 16:28, before the freeze): the failing wordings are 14, not 12 (two French
+> pairs had been counted as one each); the set is 5 subjects in each, 70 rows, read once in each arm.
+
 ## Constraints
 - Truth comes only from the store. No wording list grows in this order: the fix is in the binding, not in matching
   more phrasings.
