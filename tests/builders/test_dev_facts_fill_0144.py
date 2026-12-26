@@ -87,3 +87,13 @@ def test_held_sets_sharing_a_basename_are_each_checked(tmp_path, built):
     meta = json.loads((tmp_path / "w" / "dev_facts_meta.json").read_text(encoding="utf-8"))
     assert meta["held_sets_checked"] == ["one/set.jsonl", "two/set.jsonl"]
     assert meta["left_out"]["left_out_held_set_text"] >= 1          # the first file's line: not overwritten
+
+
+def test_a_dropped_entity_is_never_drawn_and_the_next_takes_its_place():
+    from test_dev_facts_0144 import N_SHOWN, _rows
+    rows = _rows()
+    b = D.build(rows, None, None, N_ENT, N_SHOWN, drop=frozenset({"Q1000", "Q1003"}))
+    assert b["counts"]["left_out_dropped_entities"] == 2
+    assert "Q1000" not in b["plan"] and "Q1003" not in b["plan"] and len(b["plan"]) == N_ENT
+    assert f"Q{1000 + N_ENT}" in b["plan"] and f"Q{1000 + N_ENT + 1}" in b["plan"]   # the tail's first two moved up
+    assert not {"Q1000", "Q1003"} & {q for q, _lang in b["tail"]}

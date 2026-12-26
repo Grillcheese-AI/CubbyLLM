@@ -1314,6 +1314,36 @@ is written here before the port's bench gives the real figure.
       exposure. A kind's row and the ended row now read against the never-shown of the same kind (or ended). Person,
       place, organisation and work then sit at 0.46 to 0.53. Taxa and events stay noisy, with few never-shown in the
       sample, and the sample holds no never-shown ended fact.
+  - **Fictional entities in the reality shards, and the dev facts redrawn** (Cowork 2026-12-26 01:37; Code A,
+    02:10; `validation/builders/fiction_in_reality_0144.py`, log
+    [`fiction_in_reality_0144_2026-12-26.json`](../../validation/logs/fiction_in_reality_0144_2026-12-26.json)):
+    - **The rule:** an item is fictional when a P31 class is "fictional entity" (Q14897293) or under it by
+      subclass of: the store's own closure, 10,121 classes. It's a character when that class also reaches
+      "fictional character" (Q95074): 6,111 of them.
+    - **What the shards held:**
+      | | entities | fictional | of which characters |
+      |---|---|---|---|
+      | dev facts: tiers and never-shown | 21,500 | 268 (1.2%) | 154 |
+      | dev facts: the held-out tail's | 3,079 | 34 | 20 |
+      | the facts shard's pool (the top 200,000; 44,206 in the store) | 44,206 | 557 (1.3%) | 253 |
+      | 0109's entity lines (an English or French page) | 39,568 fictional items | 39,501 | 23,724 |
+      The store lacks most of the top 200,000 by Wikipedias (155,000 not found), so no shard built from the store
+      holds them; the pool's row counts the 44,206 it has. 67 entity-line items came back with no class from the
+      store's brief, so they're uncounted.
+    - **The dev facts, redrawn** (`dev_facts_0144.py build --drop`, the 302 left out before the tiers are drawn, so
+      the next entities in the draw's order take their places; log
+      [`dev_facts_0144_redrawn_2026-12-26.json`](../../validation/logs/dev_facts_0144_redrawn_2026-12-26.json); all
+      checks passed):
+      - 0 fictional entities in the plan or the tail.
+      - 32,608 shown facts said (was 32,509); 3,915 never-shown facts read (was 3,803).
+      - By tier: 30 gets 3,678 in both languages, 3,882 English only, 3,176 French only. 60 gets 3,948 / 3,731 /
+        3,319, and 100 gets 3,809 / 3,784 / 3,281.
+      - The default article: person/en 812 covered (+9,557 facts, 46.8 slips); person/fr 911 (+9,006, 69.3).
+      - The shard: 26,573,129 tokens and 537,225 documents. The held-out tail: 28,830 documents, 1,436,133 tokens,
+        1,445 entities, 5,144 facts. 122,998 questions. Left out: 40 for held text, 72 namesakes, 81 tail facts.
+      - The null read above was on the first build's questions. It is read again on these.
+    - **The main shards wait for a rule** (Cowork's): the facts shard is unbuilt (557 in its pool), and the entity
+      lines are built (39,501).
   - **Item 3, staging for the longest run** (Cowork 23:19): `validation/pod/stage_sizes_0144.py` and
     `make_base_cache.py --fracs`.
     - Each shard's share × the longest run's tokens (the pair's arm at 40% MFU: 1.94B) × 1.25, as evenly spaced 1M

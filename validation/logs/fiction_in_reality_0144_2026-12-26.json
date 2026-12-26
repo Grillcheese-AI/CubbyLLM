@@ -1,0 +1,43 @@
+{
+ "order": "0144",
+ "date": "2026-12-26",
+ "classes": {
+  "fictional": 10121,
+  "characters": 6111
+ },
+ "dev_facts": {
+  "tiers_and_never": {
+   "entities": 21500,
+   "fictional": 268,
+   "of_which_characters": 154
+  },
+  "shown": {
+   "entities": 19500,
+   "fictional": 230,
+   "of_which_characters": 138
+  },
+  "never": {
+   "entities": 2000,
+   "fictional": 38,
+   "of_which_characters": 16
+  },
+  "tail": {
+   "entities": 3079,
+   "fictional": 34,
+   "of_which_characters": 20
+  }
+ },
+ "facts_pool_top200k": {
+  "entities": 199192,
+  "in_store": 44206,
+  "fictional": 557,
+  "of_which_characters": 253
+ },
+ "entity_lines": {
+  "fictional_items": 152367,
+  "with_any_wikipedia": 65081,
+  "entities": 39568,
+  "fictional": 39501,
+  "of_which_characters": 23724
+ }
+}

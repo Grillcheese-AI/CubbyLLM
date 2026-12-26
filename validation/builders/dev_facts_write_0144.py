@@ -123,7 +123,9 @@ def run(a) -> int:
     grams = {named[p]: g for p, g in C.held_grams(list(a.eval)).items()}
     every = set().union(*grams.values()) if grams else set()
     built = D.build(rows, arts, OTHERS, getattr(a, "n_ent", D.N_ENT), getattr(a, "n_shown", D.N_SHOWN),
-                    banned=(lambda s: bool(C.grams_of(s, line=True) & every)) if every else None)
+                    banned=(lambda s: bool(C.grams_of(s, line=True) & every)) if every else None,
+                    drop=frozenset(t.strip() for t in open(a.drop, encoding="utf-8") if t.strip())
+                    if getattr(a, "drop", None) else frozenset())
     tk = Tokenizer.from_file(a.tokenizer)
     eos = tk.token_to_id("</s>")
     work = pathlib.Path(a.work)

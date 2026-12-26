@@ -186,8 +186,12 @@ def questions(by: dict, plan: dict, expo: dict, trained: set, arts, skip=frozens
 
 
 def build(rows, arts, others=None, n_ent: int = N_ENT, n_shown: int = N_SHOWN, seed: int = SEED,
-          banned=None) -> dict:
+          banned=None, drop=frozenset()) -> dict:
+    """``drop``: entities left out before the tiers are drawn (fictional ones, `fiction_in_reality_0144`: the shard
+    is tagged reality), so the next in the draw's order take their places."""
     by, n = entities(rows, others)
+    n["left_out_dropped_entities"] = sum(q in drop for q in by)
+    by = {q: fs for q, fs in by.items() if q not in drop}
     arts, art_rep = G.with_defaults(by, arts)
     plan = assign(by, n_ent, n_shown)
     per, expo, n2, out = lines_of(by, plan, arts, banned)
@@ -226,6 +230,7 @@ def main(argv=None) -> int:
     b.add_argument("--eval", nargs="*", default=[], help="held and test sets whose text no line may share")
     b.add_argument("--n-ent", type=int, default=N_ENT)
     b.add_argument("--n-shown", type=int, default=N_SHOWN)
+    b.add_argument("--drop", default=None, help="Q-ids left out, one a line (fiction_in_reality_0144 --drop-out)")
     a = ap.parse_args(argv)
     import dev_facts_write_0144 as W
     if a.cmd == "labels":
