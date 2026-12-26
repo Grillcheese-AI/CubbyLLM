@@ -120,6 +120,16 @@ The set is pinned by hash and read once in each arm, from a clean worktree at th
 
 ## Report
 <!-- Claude Code fills this in, then sets status: review -->
+- **The regression** (2026-12-25, 23:34 to 00:50; `5f22e9ed`): nine reads at `59364636`, from a clean worktree.
+  - Each read is set beside the latest read of its set before this order.
+  - Results: `validation/logs/regression_0162_2026-12-25.json`.
+  - Flag off: 0 rows change on 0160's 375 in each arm, on the 320 and on the 430.
+  - Flag on: 0 right lost and 0 new wrong on all five; 0155's two kills stay at 0.
+- **The freeze** (2026-12-26, 01:09): `84b42fd9`, master merged in. The full suite at it: 4,131 passed, 61 skipped,
+  9 min 56 s.
+  - The code under test is the regression's build (`59364636`): nothing under `cubbyllm/` or `cubby_serve/` changed
+    after it.
+  - The pin (the set's hash in `bench_0162.SET_SHA_PINNED`) is the one commit after.
 - **Commits:**
 - **Files:**
 - **Tests:**
