@@ -149,13 +149,73 @@ Some questions end the turn with `emit_error: unknown slot $N1` instead of an an
     - **(iii) Item 2 alone, no flag.** The slot becomes a refusal of its own, and nothing that is answered changes.
     - **`CB_EMIT_TRIE` alone does not reach this.** It narrows only the relation and seed literals inside a lookup,
       so it can't stop the seat from choosing the sum.
+- **The 380 `no_plan` questions** (Cowork 15:17; the card 15:21 to 15:32; the seat alone, flags off). Counts:
+  [`seat_programs_no_plan_0165_2026-12-26.json`](../../validation/logs/seat_programs_no_plan_0165_2026-12-26.json).
+  - **254 of the 380 get the same sum.** That is 34 of the 60 numbered names and 220 of the 320 plain ones.
+  - **None of the 380 tables holds a `$N`.** The sums pass the check because their operands exist: a literal (`assign
+    s0 = 1; div s0, $E1;` 71 times, `add s0, 1;` 54), `$E1` twice, or a bare `$N` with no digit, which
+    `SlotTable.check` doesn't read as a slot.
+  - So way (i)'s condition (a sum, no `$N`) reaches these 254 as well as the 69.
+- **Probe (c), way (i) on the 69** (Cowork 15:17: yes). Made with `validation/reask_0165.py`:
+  - the 69 through Code C's served-loop harness (`bench_loop_wrongs_0150.run`, at the freeze `42990744`): the
+    served preset, the Wikidata store mounted, a fresh chat store, under the card's lock;
+  - each question with its own bench row (its item and the store's truth, from the sets the reads used);
+  - way (i) put on the served seat after boot: a sum over a table without `$N` is asked again under the lookup
+    family's own head;
+  - each turn scored by the read's own `score_one`; a row with no truth (`made`, `rejected_alone`) is right only
+    when refused.
+  - **The first run (15:37 to 15:43) is kept as run:**
+    [`reask_0165_quote_2026-12-26.json`](../../validation/logs/reask_0165_quote_2026-12-26.json).
+    - **Its prefix was wrong:** it ended on the seed's opening quote. bbpe writes ` "$` as one token, so the seat had
+      never seen a lone quote before a slot, and it bound words from the question instead.
+    - **How it was seen:** the rows' plans read `['e1']` and `['il né']`, and the programs `SEED, "born"; HOP1, "e1"`.
+    - **Its counts:** 93 of 93 re-asked programs bound a word, every one refused, 0 certified wrong.
+  - **The second run (15:45 to 15:54), with the head ending at `bind frame, SEED,`, is the one the ruling rests on:**
+    [`reask_0165_2026-12-26.json`](../../validation/logs/reask_0165_2026-12-26.json).
+
+  | | numbered (22) off | numbered `CB_FIRST_ASK` | plain (47) off | plain `CB_FIRST_ASK` |
+  |---|---|---|---|---|
+  | asked again (a sum, no `$N`) | 12 | 12 | 31 | 38 |
+  | seed: the whole subject | 0 | 8 | 15 | 35 |
+  | seed: a fragment of the name | 12 | 4 | 16 | 3 |
+  | the loop's item right (`score_one`) | 0 | 7 | 15 | 34 |
+  | answered right | 0 | 0 | 0 | 1 |
+  | **certified wrong** | 0 | 0 | 0 | **1** |
+  | refused | 12 | 12 | 31 | 36 |
+  | a turn ended in the slot (all 69 rows) | 0 | 0 | 0 | 0 |
+
+  - **A fragment bound to another person, certified: 0.** Every fragment-seeded turn was refused, in both runs.
+  - **The certified wrong is a kill, and way (i) reached it.** "What is X's date of death?" on a `rejected_alone`
+    row of `dates_0164/counts` (no item in the store under the name; expected: a refusal).
+    - Under `CB_FIRST_ASK`, the re-asked lookup seeded the whole name with the asked relation. It certified a
+      place, given as the date of death.
+    - The value is the one the bench row lists as `wiki_kind: rejected`, the wiki world's value that 0164's rule
+      rejects. The freeze predates that rule.
+    - Without way (i) the turn ended in the slot, so way (i) is what exposed it.
+  - **What way (i) brings: 1 right answer of 69, under `CB_FIRST_ASK`.** The slot is gone, and the subject is
+    right on 41 of the 50 re-asked turns. But the later gates refuse:
+    - **French:** the seat writes the English relation ("date of death"). The coverage check refuses it
+      (`plan_does_not_cover_question`: 19 with the asked relation, 6 with another), or reads it as
+      `ambiguous_relation` (9).
+    - **English:** `time_mismatch` 9 and `ambiguous_hop` 1 under `CB_FIRST_ASK`; `retrieval_exhausted` 8 with
+      flags off.
+  - **What this says for item 1 (Cowork's to rule):**
+    - Way (i) stops the slot, and binds no other person.
+    - But it opens one certified wrong where 0164's rule is absent. That rule is in 0164's branch; it isn't at the
+      freeze.
+    - And it answers one question of 69, because the next faults are downstream: the French coverage check, and the
+      time gate.
+    - The order's fallback, (iii), is item 2 alone: no flag, and nothing answered changes.
 - **Commits** (so far): `e678689e` (claimed), `4f3a75cb` (item 0), `38213691`, `bb82be00`, `f52c8c83`,
-  `461b8aff` (probe (a)); `588fdeb4`, `be280576`, `cf755a56` (probe (b)'s script); this Report's probe (b) commit.
-- **Files:** `validation/slot_rows_0165.py`, `validation/slot_tables_0165.py`, `validation/seat_programs_0165.py`, and
-  their tests in `tests/validation/`.
+  `461b8aff` (probe (a)); `588fdeb4`, `be280576`, `cf755a56`, `ff976c0c` (probe (b)); `2ff7f0f8`, `c5e8a8d8`,
+  `1aaeafbd` and this Report's commit (probe (c), the 380).
+- **Files:** `validation/slot_rows_0165.py`, `validation/slot_tables_0165.py`, `validation/seat_programs_0165.py`,
+  `validation/reask_0165.py`, and their tests in `tests/validation/`.
 - **Tests:** `test_slot_rows_0165.py` (1), `test_slot_tables_0165.py` (3), `test_seat_programs_0165.py` (4, a made
   seat: a refused program read off `.last`, the flags restored, master's `PAUSE-CARD`, the two kinds summed apart).
-- **Measured:** items 0, (a) and (b) above, each with its log.
+- **Tests (probe (c)):** `test_reask_0165.py` (5, a made seat: a sum asked again under the head, a lookup or a sum
+  with its number left as it was, a second program still refused, the bound seed named, a row with no truth).
+- **Measured:** items 0, (a), (b), the 380 and (c) above, each with its log.
 - **Not verified here:**
 - **Found on the way:**
 - **Questions:**

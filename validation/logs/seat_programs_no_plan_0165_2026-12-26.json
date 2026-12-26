@@ -1,0 +1,85 @@
+{
+ "what": "order 0165: the seat's program for the questions that ended in no_plan",
+ "questions": 380,
+ "of": 380,
+ "flags": [
+  "off"
+ ],
+ "numbered": {
+  "questions": 60,
+  "off": {
+   "refused": 0,
+   "family": {
+    "arithmetic": 34,
+    "lookup": 26
+   },
+   "family_by_e_spans": {
+    "1 E": {
+     "arithmetic": 18,
+     "lookup": 6
+    },
+    "2 E": {
+     "arithmetic": 12,
+     "lookup": 18
+    },
+    "3 E": {
+     "arithmetic": 3,
+     "lookup": 1
+    },
+    "4 E": {
+     "arithmetic": 1,
+     "lookup": 1
+    }
+   },
+   "missing": {
+    "none": 60
+   },
+   "reasons": {
+    "ok": 60
+   },
+   "lines_naming_missing": {}
+  }
+ },
+ "plain": {
+  "questions": 320,
+  "off": {
+   "refused": 5,
+   "family": {
+    "arithmetic": 220,
+    "lookup": 96,
+    "other": 4
+   },
+   "family_by_e_spans": {
+    "1 E": {
+     "arithmetic": 208,
+     "lookup": 40
+    },
+    "2 E": {
+     "lookup": 45,
+     "arithmetic": 11
+    },
+    "3 E": {
+     "other": 4,
+     "lookup": 11,
+     "arithmetic": 1
+    }
+   },
+   "missing": {
+    "none": 315,
+    "$N1": 5
+   },
+   "reasons": {
+    "ok": 315,
+    "unknown slot $N1": 5
+   },
+   "lines_naming_missing": {
+    "create s0 : quantity;   # step 0: $E1 + $N1": 3,
+    "add s0, $N1;": 3,
+    "create s0 : quantity;   # step 0: $E1 * $N1": 1,
+    "mul s0, $N1;": 1,
+    "create s0 : quantity;   # step 0: 1 / $N1": 1,
+    "div s0, $N1;": 1
+   }
+  }
+ }
+}

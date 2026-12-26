@@ -101,6 +101,13 @@ def seed_bound(e: dict, q: dict) -> str:
     return "the whole subject" if normalize(span) == normalize(q.get("subj") or "") else "a fragment"
 
 
+def no_truth(q: dict, rec: dict) -> dict:
+    """A bench row with no truth (``made``, ``rejected_alone``: the store holds no value under the name): a refusal is
+    right, anything said is wrong, and certified when verified."""
+    said = rec.get("answer") is not None
+    return {"item": "no item", "answer": "wrong" if said else "refused", "certified_wrong": said and bool(rec.get("verified"))}
+
+
 def bench_rows(texts: set) -> list:
     """Each question's first bench row (sets in name order), its id made unique and its set kept."""
     from cubbyllm.local_paths import expand
@@ -132,7 +139,7 @@ def score_rows(rows: list, reads: list) -> dict:
         for line in open(read, encoding="utf-8"):
             d = json.loads(line)
             q, es = qs[d["id"]], emits.get(d["id"], [])
-            s = score_one(q, d["rec"], st.names)
+            s = no_truth(q, d["rec"]) if q.get("truth") is None else score_one(q, d["rec"], st.names)
             way = "not reached" if not es else "re-asked" if any(e.get("reasked") for e in es) else "as before"
             two = [e.get("second_family") for e in es if e.get("reasked")]
             for k in (kind(q["text"]), "all"):
@@ -144,6 +151,9 @@ def score_rows(rows: list, reads: list) -> dict:
                 b["certified_wrong"] += bool(s.get("certified_wrong"))
                 b["certified_wrong_on_another_item"] += bool(s.get("certified_wrong")) and s["item"] == "wrong"
                 b["slot_in_reason"] += "unknown slot" in str(d["rec"].get("reason") or "")
+                b[f"{way}:reason:{d['rec'].get('reason') or 'answered'}"] += 1
+                if s.get("certified_wrong"):
+                    b[f"certified_wrong:{q['cls']}:{way}"] += 1
                 for f2 in two:
                     b[f"re-asked program:{f2}"] += 1
                 if way == "re-asked":

@@ -71,3 +71,9 @@ def test_the_seed_is_named_by_the_slot_the_program_bound():
     assert P.seed_bound({**e, "second": P.HEAD + ' "born";'}, {"subj": "Danny Kay"}) == "a word"
     assert P.seed_bound({**e, "second": "use vsa;"}, {"subj": "Danny Kay"}) == "nothing"
     assert not P.HEAD.endswith('"')
+
+
+def test_a_row_with_no_truth_is_right_only_when_refused():
+    assert P.no_truth({"truth": None}, {"answer": None}) == {"item": "no item", "answer": "refused", "certified_wrong": False}
+    got = P.no_truth({"truth": None}, {"answer": "Monkton", "verified": True})
+    assert got["answer"] == "wrong" and got["certified_wrong"]
