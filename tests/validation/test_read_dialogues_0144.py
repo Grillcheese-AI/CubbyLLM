@@ -85,8 +85,13 @@ def test_the_seat_row_shows_every_earlier_exchange_and_span_cuts_it():
     assert len(s.contexts[5]["turns"]) == 3
 
 
+SERVED_FLAGS = {"CB_OPENER_VIEW": "1", "CB_TALK_LINES": "1", "CB_CUBBY_RECORD": "1", "CB_CHAT_NO_LOOP": "1",
+                "CB_CHAT_ABILITIES": "1", "CB_TALK_CHECKED": "1", "CB_TALK_CAP": "1", "CB_PREMISE_CHECK": "1",
+                "CB_NAP_WARMUP": "1"}    # the test's own: the read takes the preset's from cubby-stack at run time
+
+
 def test_the_served_row_goes_through_the_chat_turn_with_its_own_history(monkeypatch):
-    for k, v in R.PRESET_ENV.items():
+    for k, v in SERVED_FLAGS.items():
         monkeypatch.setenv(k, v)
     d = B.build(1)
     s = Seat()
@@ -113,11 +118,13 @@ def test_a_seat_run_resumes_and_plays_in_chunks(tmp_path, monkeypatch):
     (tmp_path / "set.jsonl").write_text("".join(json.dumps(r) + "\n" for r in rows), encoding="utf-8")
     seats = []
     monkeypatch.setattr(R, "load_seat", lambda *a: seats.append(Seat()) or seats[-1])
-    for k in R.PRESET_ENV:
+    monkeypatch.setattr(R, "preset_env", lambda: (dict(SERVED_FLAGS), "f" * 64))
+    for k in SERVED_FLAGS:
         monkeypatch.setenv(k, "0")                               # restored after: main sets the preset's
     args = ["--set", str(tmp_path / "set.jsonl"), "--export", "x", "--adapter", "y", "--replies-out",
             str(tmp_path / "r.jsonl"), "--out", str(tmp_path / "log.json")]
     assert R.main(args + ["--first", "2"]) == 0 and json.loads((tmp_path / "log.json").read_text())["missing"] == 1
+    assert json.loads((tmp_path / "log.json").read_text())["preset_sha"] == "f" * 64
     assert R.main(args) == 0 and json.loads((tmp_path / "log.json").read_text())["dialogues"] == 3
     assert len((tmp_path / "r.jsonl").read_text().splitlines()) == 3 and len(seats) == 2
     assert R.main(args) == 0 and len(seats) == 2                 # nothing left: no seat loaded

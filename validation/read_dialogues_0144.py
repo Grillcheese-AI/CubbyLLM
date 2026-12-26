@@ -9,8 +9,9 @@ The dialogues are `validation/builders/dialogues_0144.py`'s (``{id, turns: [6], 
 - **rule kept:** replies 2 to 6 by `exp_if_follow.check` (one sentence, a word not used, French), by rule kind: the
   share of the 250 replies, and the share of dialogues that keep it in all five.
 
-Two rows on the 450M (Cowork, 2026-12-26 01:19), both under the served preset's flags (``PRESET_ENV``, copied from
-cubby-stack's built-in ``cubby`` preset on 2026-12-26), on the talk seat the preset serves (``Cubby450mTalk`` on
+Two rows on the 450M (Cowork, 2026-12-26 01:19), both under the served preset's flags (read at run time from
+cubby-stack's built-in ``cubby`` preset by `served_preset.record`, its hash in the log), on the talk seat the preset
+serves (``Cubby450mTalk`` on
 ``Cubby450mTrunk``, grilly2):
 - **the seat** (``--row seat``, the baseline): `seat_replies`, greedy, one draft a turn; every earlier exchange goes in
   ``context["turns"]`` and `talk.talk_prompt` renders them, as the 1B will be read. ``--span N`` keeps the last N.
@@ -42,9 +43,14 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 import exp_if_follow as IF                                                    # noqa: E402  (the rule checkers)
 
-PRESET_ENV = {"CB_OPENER_VIEW": "1", "CB_TALK_LINES": "1", "CB_CUBBY_RECORD": "1", "CB_CHAT_NO_LOOP": "1",
-              "CB_CHAT_ABILITIES": "1", "CB_TALK_CHECKED": "1", "CB_TALK_CAP": "1", "CB_PREMISE_CHECK": "1",
-              "CB_NAP_WARMUP": "1"}
+
+
+def preset_env() -> tuple[dict, str]:
+    """The served preset's flags and its hash, from cubby-stack (`served_preset`, the one place for them)."""
+    import served_preset
+    rec = served_preset.record()
+    return dict(rec["env"]), rec["sha"]
+
 DIGITS = re.compile(r"\d(?:[\d,.\u00a0\u202f ]*\d)?")
 
 
@@ -164,7 +170,8 @@ def main(argv=None) -> int:
     else:
         if not (a.export and a.adapter and a.replies_out):
             ap.error("without --replies: --export, --adapter and --replies-out")
-        os.environ.update(PRESET_ENV)
+        flags, preset_sha = preset_env()
+        os.environ.update(flags)
         reps = ({r["id"]: r["replies"] for r in map(json.loads, open(a.replies_out, encoding="utf-8")) if r}
                 if os.path.exists(a.replies_out) else {})
         todo = [d for d in rows if d["id"] not in reps][: a.first or None]
@@ -176,6 +183,7 @@ def main(argv=None) -> int:
             reps.update(got)
             print(f"{d['id']} done ({len(reps)} of {len(rows)})", flush=True)
     res = {"set": os.path.basename(a.set), "tag": a.tag, "row": None if a.replies else a.row,
+           "preset_sha": None if a.replies else preset_sha,
            "span": a.span if a.row == "seat" else "history_turns", "seed": a.seed if a.row == "served" else None,
            "seat": {"export": os.path.basename(os.path.normpath(a.export)) if a.export else None,
                     "adapter": os.path.basename(os.path.normpath(a.adapter)) if a.adapter else None},
