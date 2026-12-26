@@ -177,8 +177,11 @@ def main(argv=None) -> int:
         state["id"] = r["id"]
         return None
 
+    import inspect
+    named = {"holder": f"code-a: 0165 probe (c), way (i), {a.flag}"} \
+        if "holder" in inspect.signature(B.run).parameters else {}   # a freeze from before 0164 has no holder
     B.run(str(set_path), a.out, "store", before_row=before, meta_extra={"probe_flag": a.flag, "order": "0165 (c)"},
-          holder=f"code-a: 0165 probe (c), way (i), {a.flag}")
+          **named)
     for e in log:
         emits.write(json.dumps({"id": state.get("id"), **e}, ensure_ascii=False) + "\n")
     emits.close()
