@@ -3,9 +3,10 @@ works matched to Wikidata, their fictional characters with no English or French 
 birthplace facts on them, kept when the work's own text names the subject and the value within ``WINDOW``
 characters.
 
-- **A work's item:** the store's ``name`` hits on the catalog title's first part (to a ``;`` or ``:``), the first
-  whose P50 labels hold one of the catalog authors' surnames (folded).
-- **A character:** ``who P1441 <work>``, kept when it is fictional (``--items``, `entity_worlds_0144`'s file: P31
+- **A work's item:** the store's ``name`` hits on the catalog title's forms (`titles`: its first part, to a ``;`` or
+  ``:``, then without a volume or "Complete", then without a leading article), the first whose author (P50, else
+  P170) has a label, English or French, holding one of the catalog authors' surnames (folded).
+- **A character:** ``who P1441 <work>``, and the work's own P674 (characters), kept when it is fictional (``--items``, `entity_worlds_0144`'s file: P31
   under "fictional entity"). One with an English or French page stays: the screen reads Wikipedia, and its facts
   leave when the page names them together.
 - **Names:** every label and alias (3 characters or more) in English, French and ``mul`` of the subject and the
@@ -19,6 +20,7 @@ from __future__ import annotations
 import collections
 import json
 import os
+import re
 import unicodedata
 
 __wiring__ = "STANDALONE"
@@ -48,16 +50,54 @@ def works(ds: str, cat: dict) -> list[dict]:
     return out
 
 
+VOLUME = re.compile(r"[\s,(]+[-\u2014\u2013]?\s*(?:volume|vol\.|tome|book|livre|part|partie)\s+(?:\d+|[ivxlc]+)\b.*$",
+                    re.I)
+COMPLETE = re.compile(r"[\s,(]+(?:the\s+)?complete\b.*$", re.I)
+ARTICLE = re.compile(r"^(?:the|an?|les?|la|un|une)\s+|^l\u2019|^l'", re.I)
+
+
+def titles(raw: str) -> list[str]:
+    """A catalog title's forms to look up, in order: its first part (to a ``;`` or ``:``, as before), then without a
+    volume or "Complete", then without a leading article (Cowork 03:43: better matching first)."""
+    head = raw.split("\n")[0].split(";")[0].split(":")[0].strip()
+    out = []
+    for t in (head, COMPLETE.sub("", VOLUME.sub("", head))):
+        for u in (t, ARTICLE.sub("", t)):
+            u = u.strip(" ,.-\u2014\u2013")
+            if len(u) >= 2 and u not in out:
+                out.append(u)
+    return out
+
+
 def match(st, w: dict) -> str | None:
-    title = w["title"].split("\n")[0].split(";")[0].split(":")[0].strip()
+    """The first item a title form names whose author (P50, else P170) carries a catalog author's surname, in English,
+    French or ``mul``; every hit the store has for the form, in id order."""
     surnames = {fold(a.split(",")[0]).strip() for a in w["authors"].split(";") if a.strip()} - {""}
-    if not title or not surnames:
+    if not surnames:
         return None
-    for h in (st.ask({"op": "name", "text": title}) or {}).get("hits", [])[:8]:
-        q = h["id"] if isinstance(h, dict) else h[0]
-        if any(s in fold(a or "") for a in st.labels(st.items(q, 50), "en").values() for s in surnames):
-            return q
+    for title in titles(w["title"]):
+        for h in (st.ask({"op": "name", "text": title}) or {}).get("hits", [])[:200]:
+            q = h["id"] if isinstance(h, dict) else h[0]
+            by = st.items(q, 50) or st.items(q, 170)
+            if any(s in fold(lab or "") for lg in ("en", "fr") for lab in st.labels(by, lg).values() for s in surnames):
+                return q
     return None
+
+
+MAX_WINDOW, BANDS = 1000, (500, 750, 1000)        # Cowork 03:43: "up to 1,000 characters at most, never 3,000"
+
+
+def band(g: int | None) -> str:
+    """A gap's band for the counts: a name absent, within 500, 750 or 1,000 characters, or farther."""
+    return "a_name_absent" if g is None else next((f"within_{b}" for b in BANDS if g <= b), "farther")
+
+
+def characters(st, wq: str) -> tuple[list[str], set[str]]:
+    """A work's characters: ``who P1441 <work>`` (present in the work), then the work's own P674 (characters) not
+    among them; the second set says which came only from P674."""
+    who = [c for c, *_ in (st.ask({"op": "who", "pid": 1441, "value": wq, "limit": 2000}) or {}).get("hits", [])]
+    extra = [c for c in st.items(wq, 674) if c not in who]
+    return who + extra, set(extra)
 
 
 def all_names(got: dict) -> dict:
@@ -84,6 +124,9 @@ def candidates(out: str, items_path: str | None = None, log: str | None = None, 
     import world_leak_0144 as L
     from cubbyllm.local_paths import value
     from cubby_serve.board.store_client import StoreClient
+    window = L.WINDOW if window is None else window
+    if not 0 < window <= MAX_WINDOW:
+        raise SystemExit(f"--window {window}: at most {MAX_WINDOW} characters (Cowork, 2026-12-26 03:43)")
     store = value("CUBBY_WD_STORE")
     wp = np.load(os.path.join(os.path.dirname(os.path.normpath(store)), "wikidata_sitelinks",
                               "wikipedias_per_item.npy"))
@@ -91,7 +134,6 @@ def candidates(out: str, items_path: str | None = None, log: str | None = None, 
     items = {t.strip() for t in open(items_path, encoding="utf-8") if t.strip()} if items_path else None
     cat = CI.catalog(os.path.join(value("CUBBY_WORLDS"), "_catalog", "pg_catalog.csv"))
     n, rows = collections.Counter(), []
-    window = L.WINDOW if window is None else window          # Cowork's 300 characters; wider only to count a yield
     for w in works(value("CUBBY_DATASETS"), cat):
         n["works"] += 1
         wq = match(st, w)
@@ -99,12 +141,14 @@ def candidates(out: str, items_path: str | None = None, log: str | None = None, 
             continue
         n["works_matched"] += 1
         text = None
-        for c, *_ in (st.ask({"op": "who", "pid": 1441, "value": wq, "limit": 2000}) or {}).get("hits", []):
+        chars, only_674 = characters(st, wq)
+        for c in chars:
             got = st.get(c)
             if items is not None and c not in items:
                 n["present_not_fictional"] += 1
                 continue
             n["characters"] += 1
+            n["characters_from_p674_only"] += c in only_674
             n["characters_with_a_page"] += FR.en_or_fr(got.get("sitelinks"))   # kept: the screen reads their pages
             sn = all_names(got)
             for s in got.get("statements", []):
@@ -122,9 +166,7 @@ def candidates(out: str, items_path: str | None = None, log: str | None = None, 
                 b = L.spans(text, [t for ts in vn.values() for t in ts if len(t) >= 3])   # language's label
                 if not L.near(a, b, window):
                     n["facts_not_in_the_work"] += 1
-                    g = L.gap(a, b)                     # how far: for a wider window's yield (counts only)
-                    n["not_in_the_work_" + ("a_name_absent" if g is None else "within_1000" if g <= 1000 else
-                                            "within_3000" if g <= 3000 else "farther")] += 1
+                    n["not_in_the_work_" + band(L.gap(a, b))] += 1      # how far: the yield a window would add
                     continue
                 rows.append({"id": f"leak:{c}:{s['pid']}:{v['entity']}", "work": w["gid"], "work_q": wq,
                              "lang": w["lang"], "tier": w["tier"], "subject_q": c, "subject": subj, "pid": s["pid"],

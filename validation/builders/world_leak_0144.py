@@ -134,7 +134,7 @@ def main(argv=None) -> int:
     c.add_argument("--out", required=True)
     c.add_argument("--items", default=None, help="the fictional Q-ids (entity_worlds_0144 --items)")
     c.add_argument("--log", default=None)
-    c.add_argument("--window", type=int, default=WINDOW, help="characters; wider only to count a yield")
+    c.add_argument("--window", type=int, default=WINDOW, help="characters, at most 1,000 (Cowork 03:43)")
     p = sub.add_parser("pick")
     p.add_argument("--kept", required=True)
     p.add_argument("--n", type=int, default=N)
