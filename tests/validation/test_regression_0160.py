@@ -9,6 +9,9 @@ sys.path[:0] = [os.path.join(os.path.dirname(__file__), "..", "..", "validation"
 import regression_0160 as R  # noqa: E402
 
 from cubbyllm.reasoning.everyday import EverydayForms  # noqa: E402
+import pytest  # noqa: E402
+from cubbyllm.sources.wikidata_aliases import PROPERTY_TABLE  # noqa: E402
+needs_property_table = pytest.mark.skipif(not PROPERTY_TABLE.exists(), reason="needs the built Wikidata property table")
 
 
 def write(path, recs):
@@ -27,6 +30,7 @@ def test_no_row_changes_and_a_reason_alone_breaks_it(tmp_path):
     assert R.unchanged(moved, old, 3) is None                       # not all read yet
 
 
+@needs_property_table
 def test_a_right_lost_and_a_new_wrong_with_their_causes():
     with R.stage_on():
         ev = EverydayForms()

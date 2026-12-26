@@ -25,6 +25,9 @@ from test_place_relation_loop import Counting, exact_vm  # noqa: E402
 from test_search_learn import LookupStore  # noqa: E402
 
 from ask import AskLoop  # noqa: E402
+import pytest  # noqa: E402
+from cubbyllm.sources.wikidata_aliases import PROPERTY_TABLE  # noqa: E402
+needs_property_table = pytest.mark.skipif(not PROPERTY_TABLE.exists(), reason="needs the built Wikidata property table")
 
 ASKS = {"What is the birthplace of Zuiho Yamaguchi?": ("Zuiho Yamaguchi", ["birthplace"]),
         "What is the place of birth of Zuiho Yamaguchi?": ("Zuiho Yamaguchi", ["place of birth"])}
@@ -63,6 +66,7 @@ def test_off_a_held_birthplace_is_asked_again_after_the_fetch_and_refused(monkey
     assert rec["plan"] == ["birthplace"]
 
 
+@needs_property_table
 def test_on_a_held_birthplace_is_read_as_its_property_after_the_fetch(monkeypatch):
     rec = ask("What is the birthplace of Zuiho Yamaguchi?", monkeypatch, True, BOTH)
     assert rec["verified"] and rec["answer"] == "Wajima", rec

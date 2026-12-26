@@ -215,7 +215,7 @@ lines holds in both arms, and no floor lacks its rows.
     regression script); `5f22e9ed` (the regression).
   - **The freeze and the acceptance:** `15b3a8af` (the freeze); `17466c24` (the pin); `567dec6b` (the acceptance);
     `5fa4b998` (the resumed rows apart).
-  - **Master merges:** `1ec1930a`, `6cf0f816`, `82e37776`, `f23031a8`, `84b42fd9`, and the merge after the Verdict.
+  - **Master merges:** `1ec1930a`, `6cf0f816`, `82e37776`, `f23031a8`, `84b42fd9`, `34712130` (after the Verdict).
   - **Cowork's, on master:** `ac537813` (the rulings on the counts); `ee40ffae` (first ask defined).
 - **Files:**
   - `cubbyllm/reasoning/first_ask.py` (new, 149 lines): `CB_FIRST_ASK`, off by default.
@@ -246,8 +246,14 @@ lines holds in both arms, and no floor lacks its rows.
       the mark.
     - `test_bench_0162.py` (4), `test_event_set_0162.py` (6),
     `test_score_0162.py` (7), `test_regression_0162.py` (3), `test_reported_0162.py` (3).
-  - The full suite at the freeze: 4,131 passed, 61 skipped, 0 failed. At the merge after the Verdict: the next
-    commit.
+  - The full suite at the freeze: 4,131 passed, 61 skipped, 0 failed.
+  - At the merge after the Verdict (`34712130`, with 0163's census script on it and the four marks below): 4,170
+    passed, 61 skipped, 1 failed, 11 min 54 s, with `CUBBY_DATA` set as at the freeze.
+    - The failure is master's: `test_served_preset_0151::test_no_copy_of_the_preset_stays_in_validation` finds
+      `PRESET_ENV` copied in `validation/read_dialogues_0144.py` (0144, `9ad3dbdf`). Not changed here.
+    - Run first without `CUBBY_DATA`, four tests of 0160 and 0162 failed instead of skipping: they read the
+      built property table. They now carry the repo's `needs_property_table` mark: without it they skip, with it
+      they pass.
 - **Measured** (`validation/logs/acc0162_<arm>_2026-12-26.score0162.json`, `reported_0162_2026-12-26.json`,
   `regression_0162_2026-12-25.json`):
   - **The noun classes at their floors, in each arm: held.**

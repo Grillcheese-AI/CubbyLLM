@@ -8,6 +8,9 @@ sys.path[:0] = [os.path.join(os.path.dirname(__file__), "..", "..", "validation"
                 os.path.join(os.path.dirname(__file__), "..", "..", "validation", "builders")]
 import bench_0162 as B  # noqa: E402
 import event_set_0162 as S  # noqa: E402
+import pytest  # noqa: E402
+from cubbyllm.sources.wikidata_aliases import PROPERTY_TABLE  # noqa: E402
+needs_property_table = pytest.mark.skipif(not PROPERTY_TABLE.exists(), reason="needs the built Wikidata property table")
 
 
 def test_the_classes():
@@ -58,6 +61,7 @@ class FakeMark:
         return {"seconds": 0.1}
 
 
+@needs_property_table
 def test_the_undo_before_every_first_ask_row_and_after_the_block(monkeypatch):
     import reset_0162
     monkeypatch.setattr(reset_0162, "Mark", FakeMark)
@@ -75,6 +79,7 @@ def test_the_undo_before_every_first_ask_row_and_after_the_block(monkeypatch):
     assert got[4]["held"] == ["birthplace", "place of birth"]               # the table's P19 names, not P569's
 
 
+@needs_property_table
 def test_the_hook_reads_its_own_table_and_leaves_the_brain_s_unloaded(monkeypatch):
     import reset_0162
     from cubbyllm.reasoning import place_relation as PR
