@@ -123,7 +123,6 @@ def load_ckpt(path: str, tokenizer: str, threads: int = 6):
     from export_base import load_trunk
     torch.set_num_threads(threads)
     model, _left_out = load_trunk(path)
-    model.eval()
     tk = Tokenizer.from_file(tokenizer)
 
     def logprobs(x, y):

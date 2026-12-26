@@ -97,3 +97,27 @@ def test_another_trunk_needs_a_label_so_the_450ms_rows_keep_their_names(monkeypa
         monkeypatch.setattr(sys, "argv", ["exp_0095_b2.py", *argv])
         with pytest.raises(SystemExit):
             E.main()
+
+
+def test_the_torch_arm_reads_a_cubby_model(monkeypatch, tmp_path):
+    """``load_ckpt`` on the trunk ``export_base.load_trunk`` returns (a CubbyModel, no ``eval``: it has no modes):
+    log p of each next token, from the model's own forward."""
+    import torch
+    from tokenizers import Tokenizer, models
+    import export_base
+    from cubbyllm.model.build import build_model
+    meta = {"ctx": 6, "slots": 3, "gen_basis": 3, "gen_rank": 2, "attn_every": 3, "anchor_every": 3,
+            "highway": "off", "conv": 4, "out_gate": "silu", "ffn_mult": 3, "tie_embed": True, "mem_every": 0,
+            "D": 16, "L": 7, "heads": 4, "kv_heads": 2, "window": 4, "anchor_window": 8, "vocab": 40,
+            "vocab_real": 40}
+    torch.manual_seed(0)
+    m = build_model(meta, "cpu")
+    monkeypatch.setattr(export_base, "load_trunk", lambda path: (m, None))
+    Tokenizer(models.WordLevel({"</s>": 1, "[UNK]": 0}, unk_token="[UNK]")).save(str(tmp_path / "tk.json"))
+    logprobs, _enc, sep, dev = E.load_ckpt("x.pt", str(tmp_path / "tk.json"), threads=1)
+    x = np.array([[1, 5, 9, 3, 7]], np.int64)
+    y = np.array([[5, 9, 3, 7, 2]], np.int64)
+    with torch.no_grad():
+        want = torch.log_softmax(m.forward(torch.from_numpy(x)).float(), -1)[0, np.arange(5), y[0]].double().numpy()
+    assert sep == 1 and dev == "cpu (torch)"
+    np.testing.assert_allclose(logprobs(x, y)[0], want, rtol=1e-6)
