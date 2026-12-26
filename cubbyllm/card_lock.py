@@ -6,7 +6,7 @@ starts on the card and releases it after (``hold``); a nap or the night that fin
 
 The lock is a file created exclusively at ``$CUBBY_CARD_LOCK``, else ``$CUBBY_DATA/card.lock``. It holds the holder's
 name, process id and start time (JSON). A lock whose process is gone is stale and is taken over (its holder died
-without releasing). Liveness is read with psutil when present (never ``os.kill``, which ends a process on Windows);
+without releasing); it is set aside under its own name (``stale_name``), never over an earlier one. Liveness is read with psutil when present (never ``os.kill``, which ends a process on Windows);
 without psutil a lock is never judged stale.
 
 This never preempts a job: a holder keeps the card until it releases it. A nap that holds the lock is stopped by a turn
@@ -71,6 +71,28 @@ def held_by(where: pathlib.Path | None = None) -> dict | None:
     return got if isinstance(got, dict) and _alive(got.get("pid", -1)) else None
 
 
+def stale_name(p: pathlib.Path) -> pathlib.Path:
+    """Where a stale lock is set aside: ``card.lock.stale_<session>_<order>_<date>`` from its own holder and start
+    (Cowork, 2026-12-26: "code-c: 0150 loop wrongs" started on the 26th is ``card.lock.stale_code-c_0150_2026-12-26``),
+    with ``_2``, ``_3``... when that name is taken. Never the plain ``card.lock.stale``, which an older one may hold."""
+    import re
+    try:
+        got = json.loads(p.read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        got = {}
+    holder = str(got.get("holder") or "unknown") if isinstance(got, dict) else "unknown"
+    who = re.sub(r"[^\w.-]+", "-", holder.split(":", 1)[0].strip()).strip("-") or "unknown"
+    order = re.search(r"\b(\d{4})\b", holder)
+    since = got.get("since") if isinstance(got, dict) else None
+    day = time.strftime("%Y-%m-%d", time.localtime(since if isinstance(since, (int, float)) else time.time()))
+    base = f"{p.name}.stale_{who}" + (f"_{order.group(1)}" if order else "") + f"_{day}"
+    out, n = p.with_name(base), 1
+    while out.exists():
+        n += 1
+        out = p.with_name(f"{base}_{n}")
+    return out
+
+
 def take(holder: str, where: pathlib.Path | None = None) -> bool:
     """Take the card for ``holder``; False when another live job holds it. A stale lock is moved aside and taken."""
     p = where or path()
@@ -83,7 +105,7 @@ def take(holder: str, where: pathlib.Path | None = None) -> bool:
             if held_by(p) is not None:
                 return False
             try:                                    # stale: its process is gone; set it aside, then try once more
-                os.replace(p, p.with_name(p.name + ".stale"))
+                os.rename(p, stale_name(p))         # rename, not replace: an earlier stale lock is never overwritten
             except OSError:
                 return False
             continue
