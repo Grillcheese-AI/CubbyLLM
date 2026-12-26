@@ -241,6 +241,9 @@ def test_a_wiki_date_is_said_as_a_date_and_kept_as_written(armed):
 
 
 @pytest.mark.parametrize("value,lang,said", [("1901-01-01", "fr", "1er janvier 1901"), ("-427", "en", "427 BC"),
+                                              ("18 September 1870", "fr", "18 septembre 1870"),
+                                              ("86 BC", "fr", "86 av. J.-C."), ("May 1968", "en", "May 1968"),
+                                              ("Victoria 1", "fr", "Victoria 1"),
                                               ("-427", "fr", "427 av. J.-C."), ("1972-03", "en", "March 1972"),
                                               ("Paris", "fr", "Paris")])
 def test_dates_said_in_the_line(value, lang, said):
@@ -280,3 +283,11 @@ def test_no_line_names_a_source():
     from cubbyllm.speech.audience import SOURCE_NAMES
     names = [n.lower() for d in [*DISPLAY.values(), OTHER] for n in d.values()]
     assert not [(n, s) for n in names for s in SOURCE_NAMES if s in n]
+
+
+def test_a_french_date_line_says_the_stores_date_in_french(armed):
+    f = "1870-09-19 is the birth date of Clark Wissler"
+    refused, rec = run([f], f, question="Quand est né Clark Wissler ?")
+    assert rec["refused"]["verified_answers"] == ["1870-09-19", "18 September 1870"]      # the record as each holds it
+    assert rec["reply"] == ("Mes sources ne concordent pas : 19 septembre 1870 selon mon graphe encyclopédique, "
+                            "18 septembre 1870 selon ma base de référence.")

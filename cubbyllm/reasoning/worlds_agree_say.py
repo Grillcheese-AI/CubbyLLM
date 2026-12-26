@@ -11,15 +11,15 @@ English and French, under ``CB_WORLDS_AGREE=1`` (only `worlds_agree.check` calls
 - **A world's name** is its own ``display`` ({"en", "fr"}) when it carries one. No world does today, so `DISPLAY`
   holds the names proposed for Cowork's approval, by world name. None is a source's name (the reply never names a
   source: `speech.audience.SOURCE_NAMES`, the mouth's guard). A world in neither is "another of my sources".
-- **A date a world writes as ISO** ("1870-09-18") is said as the store says one ("18 September 1870"); the record
-  keeps the value as the world holds it.
+- **A date** a world writes as ISO ("1870-09-18") or the store says ("18 September 1870", "86 BC") is said in the
+  line's language ("18 September 1870", « 18 septembre 1870 »); the record keeps each value as its world holds it.
 - **The language** is the question's (`speech.identity.guess_lang`, the brain's own guess).
 
 Wired: WIRED (`worlds_agree.check`).
 """
 from __future__ import annotations
 
-from .worlds_agree_rules import ISO, MONTHS
+from .worlds_agree_rules import ISO, MONTHS, SAID, as_date
 
 __wiring__ = "WIRED"
 
@@ -38,21 +38,20 @@ def name(world, lang: str) -> str:
 
 
 def said(value, lang: str) -> str:
-    """A value as the line says it: an ISO date as a date is said, anything else as it is."""
-    m = ISO.match(str(value).strip())
-    if not m:
+    """A value as the line says it: a date (ISO, or said in English) in the line's language, anything else as it is."""
+    text = str(value).strip()
+    got = as_date(text) if ISO.match(text) or SAID.match(text) else None
+    if got is None:
         return str(value)
-    y = int(m.group(1))
+    y, mo, d = got
     year = f"{-y} BC" if y < 0 and lang != "fr" else f"{-y} av. J.-C." if y < 0 else str(y)
-    if not m.group(2):
+    if not mo:
         return year
-    mo = int(m.group(2))
     if not 1 <= mo <= 12:
         return str(value)
     month = MOIS[mo - 1] if lang == "fr" else MONTHS[mo - 1]
-    if not m.group(3):
+    if not d:
         return f"{month} {year}"
-    d = int(m.group(3))
     return f"{'1er' if lang == 'fr' and d == 1 else d} {month} {year}"
 
 

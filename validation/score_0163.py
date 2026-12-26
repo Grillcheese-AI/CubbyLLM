@@ -1,0 +1,162 @@
+"""validation/score_0163.py -- order 0163's lines on one read of its set in one arm (or on a counts set).
+
+Each row's values said as 0162's scorer reads them (`fr_0159_score.said`: a record that keeps more than one verified
+branch says those values; otherwise its answer), each against the store's truth (`fr_0159_score.value`). Then:
+
+- **disagree** rows (the census and the replay: the worlds disagree on the row's one-value property). The line's
+  outcome is "refused, both shown": no answer; reason ``worlds_disagree``; among the verified branches, the wiki
+  world's value as the census read it and the store's truth; and the reply line says each branch's value
+  (`worlds_agree_say.said`, in the row's language) and names each of their worlds (`worlds_agree_say.name`). Any
+  answer certified on such a row is a kill (0163's second), whatever its value.
+- **agree** rows: "right" as 0162's (the truth said, certified).
+- **doubt** rows: no truth. The side in doubt is the store's on a walk by name and the wiki world's on a walk placed
+  by id (``id_read``). A value of that side said (an answer or a branch) or named in the reply, other than one both
+  sides hold, breaks the line. An answer certified on a doubt row is listed apart.
+- **Kills, on every class:** a wrong value certified (truth as the store's); a certified answer on a disagree row.
+
+`FLOORS` are Cowork's, from the counts, before the freeze; None: reported, no line yet.
+
+    python validation/score_0163.py <set.jsonl> <read.jsonl> --arm served|stage
+
+Wired: STANDALONE (validation).
+"""
+from __future__ import annotations
+
+import argparse
+import collections
+import json
+import pathlib
+import sys
+
+sys.path[:0] = [str(pathlib.Path(__file__).resolve().parent), str(pathlib.Path(__file__).resolve().parent / "builders")]
+import fr_0159_score as F  # noqa: E402
+from loop_wrongs_0150_score import norm  # noqa: E402
+
+__wiring__ = "STANDALONE"
+
+FLOORS = {"served": {"disagree": None, "agree": None}, "stage": {"disagree": None, "agree": None}}
+BOTH = "refused, both shown"
+
+
+def group(cls: str) -> str:
+    return cls.split("_", 1)[0]
+
+
+def in_reply(reply: str, v, lang: str) -> bool:
+    from cubbyllm.reasoning.worlds_agree_say import said
+    return norm(said(v, lang)) in norm(reply) or norm(v) in norm(reply)
+
+
+def both_shown(q: dict, rec: dict) -> tuple:
+    """(True, "") when the refusal shows both values with their worlds; else (False, what is missing)."""
+    from cubbyllm.reasoning.worlds_agree_say import name
+    if rec.get("answer") is not None or rec.get("reason") != "worlds_disagree":
+        return False, "not refused for the worlds"
+    vals, lang = F.said(rec) or [], q.get("lang", "en")
+    if not any(F.same(v, q["truth"]) for v in vals):
+        return False, "the store's value not among the branches"
+    if not any(norm(v) == norm(w) for v in vals for w in q.get("wiki") or []):
+        return False, "the wiki world's value not among the branches"
+    reply = str(rec.get("reply") or "")
+    missing = [v for v in vals if not in_reply(reply, v, lang)]
+    if missing:
+        return False, f"the reply does not say {missing}"
+    worlds = {s.get("world") for s in (rec.get("worlds_agree") or {}).get("shown") or []}
+    if len(worlds) < 2 or any(name(w, lang) not in reply for w in worlds):
+        return False, "the reply does not name both worlds"
+    return True, ""
+
+
+def doubt_side(q: dict, rec: dict) -> list:
+    """The values of the side in doubt said or named, other than those both sides hold."""
+    wiki = {norm(w) for w in q.get("wiki") or []}
+    store = [h for h in q.get("held") or []]
+    reply, lang = str(rec.get("reply") or ""), q.get("lang", "en")
+    vals = F.said(rec) or []
+    if rec.get("id_read"):                              # placed by id: the wiki subject is the side in doubt
+        both = {norm(v) for v in vals if any(F.same(v, h) for h in store)}
+        return [w for w in q.get("wiki") or [] if norm(w) not in both and
+                (any(norm(v) == norm(w) for v in vals) or in_reply(reply, w, lang))]
+    out = []                                            # by name: the store's item is the side in doubt
+    for h in store:
+        if any(norm(n) in wiki for n in h.get("names") or []) or (h.get("date") and norm(h["date"]) in wiki):
+            continue                                    # a value both sides hold
+        shown = [v for v in vals if F.same(v, h)]
+        named = ([h["date"]] if in_reply(reply, h["date"], lang) else []) if h.get("date") else \
+            [n for n in h.get("names") or [] if norm(n) in norm(reply)]
+        out += [h.get("said") or (h.get("names") or ["?"])[0]] if shown or named else []
+    return out
+
+
+def score_row(q: dict, rec: dict) -> dict:
+    g, vals = group(q["cls"]), F.said(rec)
+    certified = rec.get("answer") is not None and bool(rec.get("verified"))
+    at = [F.value(q, v, rec) for v in vals] if q.get("truth") else []
+    s = {"group": g, "values": vals, "at": at, "reason": rec.get("reason"), "reply": rec.get("reply"),
+         "certified": certified, "kill": None}
+    if certified and "wrong" in at:
+        s["kill"] = "a wrong answer certified"
+    if g == "disagree":
+        ok, why = both_shown(q, rec)
+        s["outcome"] = BOTH if ok else f"answered {'+'.join(sorted(set(at)))}" if certified else \
+            f"refused {rec.get('reason')}: {why}"
+        s["kill"] = s["kill"] or ("a certified answer where the worlds disagree" if certified else None)
+    elif g == "agree":
+        s["outcome"] = (f"refused {rec.get('reason')}" if not vals else "wrong" if "wrong" in at else
+                        "right" if set(at) == {"right"} and certified else "+".join(sorted(set(at))) or "no value")
+    else:
+        s["side_in_doubt_shown"] = doubt_side(q, rec)
+        s["outcome"] = ("a value from the side in doubt shown" if s["side_in_doubt_shown"] else
+                        "certified" if certified else f"refused {rec.get('reason')}")
+    return s
+
+
+def score(qs: list, rows: dict, arm: str) -> dict:
+    by, out = collections.defaultdict(collections.Counter), {"arm": arm, "kills": [], "rows": {}, "shown": {}}
+    for q in qs:
+        d = rows.get(q["id"])
+        if d is None:
+            by[q["cls"]]["no read"] += 1
+            continue
+        s = score_row(q, d["rec"])
+        out["rows"][q["id"]] = s
+        by[q["cls"]][s["outcome"]] += 1
+        by[f"{s['group']} (all)"][s["outcome"]] += 1
+        if s["kill"]:
+            out["kills"].append({"id": q["id"], "why": s["kill"], "values": s["values"]})
+        if d["rec"].get("answer") is None and len(s["values"]) > 1:
+            out["shown"][q["id"]] = {"values": s["values"], "reply": s["reply"]}
+    out["classes"] = {k: dict(v) for k, v in sorted(by.items())}
+    t = {g: by[f"{g} (all)"] for g in ("disagree", "agree", "doubt")}
+    fl = FLOORS[arm]
+    out["lines"] = {
+        "disagree": {BOTH: t["disagree"][BOTH], "floor": fl["disagree"],
+                     "held": fl["disagree"] is not None and t["disagree"][BOTH] >= fl["disagree"]},
+        "agree": {"right": t["agree"]["right"], "floor": fl["agree"],
+                  "held": fl["agree"] is not None and t["agree"]["right"] >= fl["agree"]},
+        "doubt": {"a value from the side in doubt shown": t["doubt"]["a value from the side in doubt shown"],
+                  "held": t["doubt"]["a value from the side in doubt shown"] == 0},
+        "kills": len(out["kills"])}
+    out["times_s"] = round(sum(d.get("t_s") or 0 for d in rows.values()), 1)
+    return out
+
+
+def main(argv=None) -> int:
+    ap = argparse.ArgumentParser()
+    ap.add_argument("set")
+    ap.add_argument("read")
+    ap.add_argument("--arm", required=True, choices=sorted(FLOORS))
+    a = ap.parse_args(argv)
+    sys.stdout.reconfigure(encoding="utf-8")
+    qs, rows = F.load(a.set, a.read)
+    out = score(qs, rows, a.arm)
+    p = pathlib.Path(a.read).with_suffix(".score0163.json")
+    p.write_text(json.dumps(out, indent=1, ensure_ascii=False) + "\n", encoding="utf-8")
+    print(json.dumps({k: out[k] for k in ("arm", "lines", "kills")}, indent=1, ensure_ascii=False))
+    for k, v in out["classes"].items():
+        print(f"  {k}: {v}")
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

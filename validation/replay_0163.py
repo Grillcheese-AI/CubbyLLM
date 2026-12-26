@@ -23,6 +23,7 @@ import argparse
 import collections
 import json
 import pathlib
+import subprocess
 import sys
 import time
 from types import SimpleNamespace
@@ -130,7 +131,9 @@ def main() -> int:
         raise SystemExit("no store on disk")
     ww = wiki_world()
     log(f"wiki world: {len(ww):,} facts, {time.time() - t0:.0f} s")
-    res = {"commit of the check": "e8063ff6"}
+    head = subprocess.run(["git", "rev-parse", "--short", "HEAD"], capture_output=True, text=True).stdout.strip()
+    dirty = subprocess.run(["git", "status", "--porcelain", "cubbyllm"], capture_output=True, text=True).stdout.strip()
+    res = {"commit of the check": head + (" (cubbyllm/ changed since)" if dirty else "")}
     if a.census:
         res["census"] = census([json.loads(x) for x in open(a.census, encoding="utf-8")], ww, log)
     for name, read, history, score in a.arm:
