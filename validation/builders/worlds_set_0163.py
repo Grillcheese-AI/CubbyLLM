@@ -99,6 +99,8 @@ def draw(st, rows: list, cls: str, n: int, salt: str, spent: set, used: set, uns
                     "qid": r.get("qid"), "subj": r["subject"], "pid": pid,
                     "wiki": [r["wiki"]] if isinstance(r.get("wiki"), str) else list(r.get("wiki") or []),   # the replay
                                                                                     # keeps one value, the census a list
+                    "wiki_kind": r.get("outcome") or next((s.get("kind") for s in r.get("shown") or []
+                                                           if s.get("world") == "wiki"), None),
                     "truth": got, "held": F.held(st, r["qid"], int(pid[1:])) if r.get("qid") else [],
                     "shown_replay": r.get("shown"), "namesakes": 1, **w})
     print(f"{cls}: {len(out)} of {n}", flush=True)

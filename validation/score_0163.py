@@ -10,6 +10,7 @@ branch says those values; otherwise its answer), each against the store's truth 
   answer certified on such a row is a kill (0163's second), whatever its value.
 - **agree** rows: "right" as 0162's (the truth said, certified), and a place said with its store containers' names
   after it (rule 2b, `place_right`: "Pisa Italy" for Pisa) is right too (written after the counts read, 06:00).
+  A place nested with the store's (2b) is "nested", counted apart, neither right nor wrong, never a kill.
 - **doubt** rows: no truth. The side in doubt is the store's on a walk by name and the wiki world's on a walk placed
   by id (``id_read``). A value of that side said (an answer or a branch) or named in the reply, other than one both
   sides hold, breaks the line. An answer certified on a doubt row is listed apart.
@@ -52,10 +53,25 @@ def place_right(v, truth: dict) -> bool:
                for k in range(len(words), 0, -1))
 
 
+def wiki_kind(q: dict):
+    """The wiki value's kind against the store's, as the census and its replay read it (the draw's ``wiki_kind``;
+    a set drawn before it: an agree row's is "same", a disagree or doubt row's the replay's for the wiki's value)."""
+    if q.get("wiki_kind"):
+        return q["wiki_kind"]
+    if group(q["cls"]) == "agree":
+        return "same"
+    return next((s.get("kind") for s in q.get("shown_replay") or [] if s.get("world") == "wiki"), None)
+
+
 def value(q: dict, v, rec: dict) -> str:
-    """0159's value, and a place its containers follow is right (`place_right`)."""
+    """0159's value; a place its containers follow is right (`place_right`); the wiki's value where it lies inside
+    the store's, or the store's inside it (2b), is "nested": neither right nor wrong, never a kill."""
     got = F.value(q, v, rec)
-    return "right" if got != "right" and place_right(v, q["truth"]) else got
+    if got != "right" and place_right(v, q["truth"]):
+        return "right"
+    if got == "wrong" and wiki_kind(q) == "nested" and any(wiki_is(v, w) for w in q.get("wiki") or []):
+        return "nested"
+    return got
 
 
 def wiki_is(v, w) -> bool:

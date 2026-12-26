@@ -145,3 +145,20 @@ def test_a_store_name_inside_the_wiki_value_shown_is_not_the_side_in_doubt():   
     assert S.score_row(q, rec)["side_in_doubt_shown"] == []
     rec2 = {**rec, "reply": rec["reply"] + " London."}
     assert S.score_row(q, rec2)["side_in_doubt_shown"] == ["London"]
+
+
+def test_a_nested_place_is_counted_apart_never_right_never_a_kill():          # item 2b's scorer rule
+    q = {**WISSLER, "cls": "agree_P19", "wiki": ["Manhattan"], "wiki_kind": "nested",
+         "truth": {"id": "Q60", "names": ["New York City"], "containers": ["New York", "United States"]}}
+    s = S.score_row(q, {"answer": "Manhattan", "verified": True})
+    assert s["outcome"] == "nested" and s["kill"] is None
+    s = S.score_row({**q, "wiki_kind": "side by side"}, {"answer": "Manhattan", "verified": True})
+    assert s["outcome"] == "wrong" and s["kill"] == "a wrong answer certified"
+    s = S.score_row(q, {"answer": "Brooklyn", "verified": True})                  # not the wiki's value: wrong
+    assert s["kill"] == "a wrong answer certified"
+
+
+def test_the_wiki_kind_of_a_set_drawn_before_it():
+    assert S.wiki_kind({"cls": "agree_P19"}) == "same"
+    assert S.wiki_kind({"cls": "disagree_P19", "shown_replay": [{"world": "wiki", "kind": "unresolved"},
+                                                                {"world": "wikidata", "kind": "the store's"}]}) == "unresolved"
