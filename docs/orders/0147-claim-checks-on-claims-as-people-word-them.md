@@ -139,7 +139,23 @@ Progress so far (Code A, 2026-12-23). Item 4 waits on Nick (Cowork 22:03), and t
      - **Test** (`tests/reasoning/test_learned_items_0147.py`, a stub source): a claim asked three times gets
        "yes" three times. Without the fix, all three are `value_unresolved`. A false claim gets "no" three times;
        a source that resolves no item records nothing; off, nothing is kept.
-  2. **(b) The pin lost on a repeat** (c018): the cause first, on a live repro; not built yet.
+  2. **(b) The pin lost on a repeat** (c018), fixed under the tier's flag (`94de28af`; Cowork, 2026-12-24 13:37).
+     - **The repro** (13:28, under the lock, a clean worktree at `fc51af4`) split c018 as the after read did.
+       The pin held on every turn. The repeats walked the first world's two capitals: Ngerulmud, with only a
+       start (2006-10-07), and Koror, with only an end (2006-10-06).
+     - **The cause** is in the walk, not in 0147's files. The hop's tie-break (`pipeline._latest_dated`) counted
+       a value with no point and no start as undated, before the rule that drops ended values. So Koror left the
+       set unordered, and the hop refused.
+     - **The fix** (`reasoning/end_dates.py`, read under `CB_STATEMENT_TIME`, 0152's flag): an end that has come
+       makes a value ended, whatever it lacks. A value with no point, no start and no end still leaves the set
+       unordered. Off, the walk is byte-identical.
+     - Test: `tests/reasoning/test_end_dates_0147.py`. Code C's 0155 folded the module into `statement_time` on
+       `agent-c` (`b85229d5`), not yet on master.
+  3. **The 28 true turns lost to the tier:** 10 subjects (c001, c003, c004, c006, c008, c009, c013, c016, c019,
+     c021). Each capital is one statement with no date, so the tier's rule 1 calls it current.
+     - Code C's 0155 item 2a, a development read on these 30 phrasings (`031507ce`): as served, 30 of 30 are
+       `cant_confirm`. With `CB_STATEMENT_TIME`, 30 of 30 are "yes", certified and said plainly.
+     - 0155 has passed. Its code is on `agent-c`, not yet on master.
 - **A void first run, kept:** [`claims_0147_baseline_void_store_2026-12-23.score.json`](../../validation/logs/claims_0147_baseline_void_store_2026-12-23.score.json).
   It ran in CubbyLLM's own environment, not the stack's Python, and 276 of 600 turns failed with `emit_error: No
   module named 'grilly.infer'`. It measured the Python, not the loop (Cowork, 22:03). The reader now stops a bench
