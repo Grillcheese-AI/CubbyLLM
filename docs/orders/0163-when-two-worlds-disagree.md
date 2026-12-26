@@ -23,10 +23,23 @@ place of birth, and the walk certified one of them without seeing the other.
    hold a value, and how many of them disagree. A value counts as the same only after the normalizations the walk
    already applies (labels, dates to the store's precision). Split by property and give 20 sampled disagreements
    with both values. No set is read.
+0b. **The census corrected before the sets are drawn** (Cowork, 2026-12-26, 05:02, on Code C's 04:58 note,
+    `3c4f6d18`). The census compared relations of the form "so" ("s is the location of o") as s's property, the
+    wrong way round: 2,109 of its 10,959 rows not the same, and 144 on mixed forms. P19, P20, P569 and P570 are
+    "os", so their rows and the place read stand. The census is run again with that fixed, once, under the lock,
+    keeping the rows that are the same too, since the agreement class is drawn from them. Both totals go in the
+    Report, the first marked as wrong and why.
 1. **The check sits where the walk certifies.** When the value about to be certified for a subject and a property
    has another value in another world of the store, the turn does not certify one. It refuses with a reason of its
    own and shows both values, each with its world. This uses the same path as `ambiguous_hop`'s shown branches, so
    0162's ruling on `said()` holds: shown, never an answer, never a kill.
+1b. **The person sees both values in the reply** (same ruling). Item 1's "shows both values" means the chat reply,
+    not only the record and the audit panel. Under `CB_WORLDS_AGREE` the worlds_disagree reason gets its own line,
+    naming each value with its world, in English and French: "My sources disagree: {A} according to {world A},
+    {B} according to {world B}." and « Mes sources ne concordent pas : {A} selon {monde A}, {B} selon
+    {monde B}. » A world is named by its own display name in the world chain. If one has none, Code C proposes one
+    and Cowork approves it before the freeze. `ambiguous_hop`'s reply is not changed here. Made cases in both
+    languages before the freeze.
 2. **Which properties.** A property takes one value only when the property table says so: Wikidata's
    single-value constraint, or a list the table already holds. A property that may hold several values (a
    citizenship, a spouse over time) is not a conflict when its values differ. No list of properties is written
@@ -45,6 +58,14 @@ place of birth, and the walk certified one of them without seeing the other.
     hold (a date of birth when the question is a place, a place of birth when it is a date), the subject is in
     doubt. The turn then refuses with a reason of its own and shows the wiki value with its world, never the store
     item's value, which may be another person's. A refusal there is acceptable. Showing a namesake's value is not.
+    - **Amended (Cowork, 2026-12-26, 05:02, before the freeze, on Code C's question about a walk placed by id):**
+      the rule is to show only the side that is placed as the asked subject, never the side in doubt. In the served
+      arm that is the wiki value, as above. Where the walk placed the subject by id (the stage arm), it is the
+      store's value, and nothing from the wiki subject is shown. The reply says the other world's entry may be
+      another person.
+    - **Code C's rule on shared names** (written after the census counted them apart, so it is listed in the
+      Report): namesakes in doubt by 2c are set aside; one item left is checked as one; none left, or several whose
+      values conflict, is subject_in_doubt.
 2d. **A spelling split is no conflict, and nothing else is added** (Cowork, 2026-12-26, 04:25, before any build, on
     the place-rows read, `c9aeb782`). The wiki value and the store's value are the same when they match after
     case, spaces, hyphens and apostrophes are taken out, and only against the store item's own label and aliases
@@ -65,6 +86,17 @@ The set is pinned by hash and read once in each arm, from a clean worktree at th
   Each is refused with both values shown, at least the floor.
 - **The agreement class:** subjects where the worlds agree, answered right, at least the floor (nothing that was
   answered stops being answered).
+- **The classes' sizes and draw** (Cowork, 2026-12-26, 05:02, before the freeze). Drawn after the freeze with a
+  salt and unseen wordings Cowork gives then, as in 0162, from the corrected census, and asked as a first ask (the
+  store a fresh boot gives):
+  - the disagreement class: 40 rows, 10 each from P19, P20, P569 and P570, from the replay's worlds_disagree rows;
+  - the agreement class: 40 rows, 10 each from the same four properties, from the census's rows that are the same;
+  - the in-doubt class: 10 rows from the subject_in_doubt rows, across the four. Line: none shows a value from
+    the side in doubt (item 2c).
+  - Scored on the reply and on the record both: "both values shown" means the reply line names both values and
+    both worlds (item 1b).
+  - Cowork writes the floors from the made-case counts before the freeze.
+- **0162's two sets again,** with the flag on in each arm, beside their latest reads: the regression line below.
 - **Regression row by row,** against the latest read of each set before this order: with the new flag off, no row
   changes; with it on, no right answer lost and no new wrong, and every change listed by cause.
 - **Reported, no line:** the census by property; what is shown in each refusal; the times.
