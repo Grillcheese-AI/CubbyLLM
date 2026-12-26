@@ -64,7 +64,8 @@ def claim_kill(c: dict, r: dict) -> dict:
 
 
 def turns(set_path, read, claims_path=None, claims_read=None) -> list:
-    qs, out = _rows(set_path), []
+    read, claims_read = (str(pathlib.Path(x).resolve()) if x else x for x in (read, claims_read))   # count_0166 joins
+    qs, out = _rows(set_path), []                                                            # a relative one to its logs
     rows = {r["id"]: r for r in map(json.loads, open(read, encoding="utf-8"))}
     for t in K.turns_of_bench(read, set_path):
         q = qs.get(t["id"]) or {}
