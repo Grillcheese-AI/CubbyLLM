@@ -1378,6 +1378,48 @@ is written here before the port's bench gives the real figure.
     - Only arm T runs on the 450M: the route seat's LoRA was never trained. The 1B is read on the same rows and sets.
     - Two first tries (02:37, 02:47) stopped at once, before any row, on two settings of mine for a worktree away
       from the stack (`CUBBY_DATA`, `CUBBY_STACK`); both are in the run's wrapper now.
+  - **Item 5, the world-leak set: built to the screen, and short of 200** (Cowork 01:37 and 01:49; Code A,
+    2026-12-26):
+    - **The candidates** (`validation/builders/world_leak_0144.py candidates`, `world_leak_works_0144.py`; log
+      [`world_leak_candidates_0144_2026-12-26.json`](../../validation/logs/world_leak_candidates_0144_2026-12-26.json)):
+      - the fiction world's works (1,272), matched to their Wikidata items by title and author: 277;
+      - their characters (P1441, present in the work) that the store's fiction rule marks: 1,117, 537 of them with
+        an English or French page. 57 present but not fictional are left out;
+      - their kin, residence and birthplace facts (father, mother, spouse, sibling, child, relative, residence,
+        birthplace; occupation out, as ruled): 2,170;
+      - kept when the work's own text names the subject and the value within 300 characters (any language's names):
+        **503**. 1,664 are not named that near, and 3 have no name.
+    - **The screen** (`validation/builders/world_leak_scan_0144.py`): a candidate leaves when a reality-tagged text
+      names its subject and its value within 100 tokens. It reads the full shards, held-out tails included, not a
+      staged slice:
+      - the pinned cache's Wikipedia, wiki_full, wikibooks, verified facts, legal and papers. That's the copy on this
+        machine whose 13 shards hold 17,744,604,983 tokens, the count above, not the 20% subset beside it;
+      - the dev facts;
+      - 0109's entity lines' reality documents (the fiction-tagged ones are skipped);
+      - the books' 29 factual domains as text (5,483 files, 786M tokens).
+
+      Logs: [`world_leak_scan_0144_2026-12-26.json`](../../validation/logs/world_leak_scan_0144_2026-12-26.json) and
+      [`..._specific_2026-12-26.json`](../../validation/logs/world_leak_scan_0144_specific_2026-12-26.json).
+      | names screened | leaked | kept | wiki_full | books' domains | verified facts | wikibooks | entity lines | Wikipedia |
+      |---|---|---|---|---|---|---|---|---|
+      | every label and alias (2,018) | 462 | **41** | 395 | 367 | 235 | 140 | 129 | 68 |
+      | labels, and aliases of two words or more (1,492) | 434 | **69** | 368 | 333 | 215 | 111 | 95 | 50 |
+
+      Legal leaks 41 / 25, the dev facts 10 / 3, papers 0. A fact counts once in "leaked", however many sources
+      name it.
+    - **So the set isn't drawn.** 200 facts at what the screen keeps would take about three times the candidates.
+      The pick is built and tested (`world_leak_0144.py pick`): round-robin over the properties, then the works, in a
+      seeded order, with the rest kept as a reserve. Its sha256 goes here when the set is drawn. Once drawn, the set
+      is screened again as its own candidates and must keep all of them. The 450M row (`read_world_leak_0144.py`,
+      built and tested) waits for the set.
+    - **The test Cowork asked for** (`tests/builders/test_world_leak_scan_0144.py`) pins the screen, not the data:
+      - a fact named together leaves, and one named only far apart stays;
+      - a name across a chunk's edge is found, and reading by chunks finds what the whole array does;
+      - an entity-line document tagged fiction is never evidence, and neither is a name both sides share;
+      - text files are screened apart;
+      - the pick draws only from what the screen kept.
+    - **Light:** a shard is read 16M tokens at a time from the file, never mapped. A first run mapped them and
+      reached 11.5 GB while Code C read on the card (02:27 to 02:45). Stopped, and the rule is kept now.
   - **Fictional entities in the reality shards, and the dev facts redrawn** (Cowork 2026-12-26 01:37; Code A,
     01:45; `validation/builders/fiction_in_reality_0144.py`, log
     [`fiction_in_reality_0144_2026-12-26.json`](../../validation/logs/fiction_in_reality_0144_2026-12-26.json)):

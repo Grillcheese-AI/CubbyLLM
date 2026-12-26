@@ -1,0 +1,141 @@
+"""world_leak_works_0144 -- the world-leak set's candidates (order 0144, item 5; `world_leak_0144` step 1 to 4):
+works matched to Wikidata, their fictional characters with no English or French page, the kin, residence and
+birthplace facts on them, kept when the work's own text names the subject and the value within ``WINDOW``
+characters.
+
+- **A work's item:** the store's ``name`` hits on the catalog title's first part (to a ``;`` or ``:``), the first
+  whose P50 labels hold one of the catalog authors' surnames (folded).
+- **A character:** ``who P1441 <work>``, kept when it is fictional (``--items``, `entity_worlds_0144`'s file: P31
+  under "fictional entity"). One with an English or French page stays: the screen reads Wikipedia, and its facts
+  leave when the page names them together.
+- **Names:** every label and alias (3 characters or more) in English, French and ``mul`` of the subject and the
+  value: the work's text is searched with all of them (a French novel's characters often have only English
+  labels), and so is every reality text.
+
+Wired: STANDALONE (`world_leak_0144 candidates` calls it).
+"""
+from __future__ import annotations
+
+import collections
+import json
+import os
+import unicodedata
+
+__wiring__ = "STANDALONE"
+
+
+def fold(s: str) -> str:
+    return "".join(c for c in unicodedata.normalize("NFKD", s or "") if not unicodedata.combining(c)).lower()
+
+
+def works(ds: str, cat: dict) -> list[dict]:
+    """The inventory's creative Gutenberg texts in English or French (`creative_inventory_0144`), once each."""
+    import creative_inventory_0144 as CI
+    seen, out = set(), []
+    for rel, creative in CI.FOLDERS:
+        root = os.path.join(ds, *rel.split("/"))
+        for f in sorted(os.listdir(root)) if os.path.isdir(root) else []:
+            if not f.endswith(".txt"):
+                continue
+            d = CI.describe(creative, os.path.join(root, f), cat)
+            if d["id"] is None or d["id"] in seen or not d["creative"] or d["lang"] not in ("en", "fr") \
+                    or d["tier"] not in ("before_1929", "pg_us_public"):
+                continue
+            seen.add(d["id"])
+            r = cat.get(d["id"], {})
+            out.append({"gid": d["id"], "path": os.path.join(root, f), "lang": d["lang"], "tier": d["tier"],
+                        "title": r.get("Title", ""), "authors": r.get("Authors", "")})
+    return out
+
+
+def match(st, w: dict) -> str | None:
+    title = w["title"].split("\n")[0].split(";")[0].split(":")[0].strip()
+    surnames = {fold(a.split(",")[0]).strip() for a in w["authors"].split(";") if a.strip()} - {""}
+    if not title or not surnames:
+        return None
+    for h in (st.ask({"op": "name", "text": title}) or {}).get("hits", [])[:8]:
+        q = h["id"] if isinstance(h, dict) else h[0]
+        if any(s in fold(a or "") for a in st.labels(st.items(q, 50), "en").values() for s in surnames):
+            return q
+    return None
+
+
+def all_names(got: dict) -> dict:
+    """{lang: [label and aliases]} in en, fr and mul."""
+    out = collections.defaultdict(list)
+    for lg, kind, t in got.get("names", []):
+        if lg in ("en", "fr", "mul") and kind in (0, 1) and t not in out[lg]:
+            out[lg].append(t)
+    return dict(out)
+
+
+def label(names: dict, lang: str) -> str | None:
+    for lg in (lang, "mul", "en"):
+        if names.get(lg):
+            return names[lg][0]
+    return None
+
+
+def candidates(out: str, items_path: str | None = None, log: str | None = None, window: int | None = None) -> int:
+    import numpy as np
+    import core_facts_0144 as CF
+    import creative_inventory_0144 as CI
+    import fiction_in_reality_0144 as FR
+    import world_leak_0144 as L
+    from cubbyllm.local_paths import value
+    from cubby_serve.board.store_client import StoreClient
+    store = value("CUBBY_WD_STORE")
+    wp = np.load(os.path.join(os.path.dirname(os.path.normpath(store)), "wikidata_sitelinks",
+                              "wikipedias_per_item.npy"))
+    st = CF.Store(StoreClient(value("CUBBY_WDSTORE_EXE"), store).ask, wp)
+    items = {t.strip() for t in open(items_path, encoding="utf-8") if t.strip()} if items_path else None
+    cat = CI.catalog(os.path.join(value("CUBBY_WORLDS"), "_catalog", "pg_catalog.csv"))
+    n, rows = collections.Counter(), []
+    window = L.WINDOW if window is None else window          # Cowork's 300 characters; wider only to count a yield
+    for w in works(value("CUBBY_DATASETS"), cat):
+        n["works"] += 1
+        wq = match(st, w)
+        if not wq:
+            continue
+        n["works_matched"] += 1
+        text = None
+        for c, *_ in (st.ask({"op": "who", "pid": 1441, "value": wq, "limit": 2000}) or {}).get("hits", []):
+            got = st.get(c)
+            if items is not None and c not in items:
+                n["present_not_fictional"] += 1
+                continue
+            n["characters"] += 1
+            n["characters_with_a_page"] += FR.en_or_fr(got.get("sitelinks"))   # kept: the screen reads their pages
+            sn = all_names(got)
+            for s in got.get("statements", []):
+                v = s.get("value")
+                if s.get("pid") not in L.PIDS or not s.get("best") or not isinstance(v, dict) or "entity" not in v:
+                    continue
+                n["facts"] += 1
+                vn = all_names(st.get(v["entity"]))
+                subj, val = label(sn, w["lang"]), label(vn, w["lang"])
+                if not subj or not val:
+                    n["facts_unnamed"] += 1
+                    continue
+                text = open(w["path"], encoding="utf-8", errors="replace").read() if text is None else text
+                a = L.spans(text, [t for ts in sn.values() for t in ts if len(t) >= 3])   # a name is a name: any
+                b = L.spans(text, [t for ts in vn.values() for t in ts if len(t) >= 3])   # language's label
+                if not L.near(a, b, window):
+                    n["facts_not_in_the_work"] += 1
+                    g = L.gap(a, b)                     # how far: for a wider window's yield (counts only)
+                    n["not_in_the_work_" + ("a_name_absent" if g is None else "within_1000" if g <= 1000 else
+                                            "within_3000" if g <= 3000 else "farther")] += 1
+                    continue
+                rows.append({"id": f"leak:{c}:{s['pid']}:{v['entity']}", "work": w["gid"], "work_q": wq,
+                             "lang": w["lang"], "tier": w["tier"], "subject_q": c, "subject": subj, "pid": s["pid"],
+                             "value_q": v["entity"], "value": val, "names": {"subject": sn, "value": vn},
+                             "gap": L.gap(a, b)})
+    with open(out, "w", encoding="utf-8") as f:
+        f.writelines(json.dumps(r, ensure_ascii=False) + "\n" for r in rows)
+    n["candidates"] = len(rows)
+    print(json.dumps(dict(n)))
+    if log:
+        with open(log, "w", encoding="utf-8") as f:
+            json.dump({"order": "0144", "what": "the world-leak set's candidates (counts)", "window": window, **n},
+                      f, indent=1)
+    return 0

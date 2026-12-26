@@ -1,0 +1,15 @@
+{
+ "order": "0144",
+ "what": "the world-leak set's candidates (counts)",
+ "works": 1272,
+ "works_matched": 277,
+ "characters": 1117,
+ "characters_with_a_page": 537,
+ "facts": 2170,
+ "facts_not_in_the_work": 1664,
+ "present_not_fictional": 57,
+ "facts_unnamed": 3,
+ "candidates": 503,
+ "candidates_sha256": "42ad1c9f3d2d822633848110b89c1bd9c4eefc9cfbb23fafc6470a7b060c53a6",
+ "note": "the run's own printed line (2026-12-26, before --log existed); the file has 503 rows"
+}

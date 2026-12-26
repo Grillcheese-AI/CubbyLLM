@@ -1,0 +1,56 @@
+{
+ "candidates": 503,
+ "names": 2018,
+ "window_tokens": 100,
+ "specific": false,
+ "by_source": {
+  "wikipedia": {
+   "tokens": 125395015,
+   "leaks": 68
+  },
+  "arxiv": {
+   "tokens": 12253094,
+   "leaks": 0
+  },
+  "wikibooks": {
+   "tokens": 429523143,
+   "leaks": 140
+  },
+  "verified_facts": {
+   "tokens": 824772286,
+   "leaks": 235
+  },
+  "nemotron_legal": {
+   "tokens": 724676124,
+   "leaks": 41
+  },
+  "wiki_full": {
+   "tokens": 3044756203,
+   "leaks": 395
+  },
+  "dev_facts": {
+   "tokens": 26573129,
+   "leaks": 10
+  },
+  "entities": {
+   "tokens": 1229972192,
+   "leaks": 129
+  },
+  "books_reality": {
+   "files": 5483,
+   "tokens": 786470391,
+   "leaks": 367
+  }
+ },
+ "leaked": 462,
+ "kept": 41,
+ "kept_by_property": {
+  "3373": 9,
+  "551": 9,
+  "26": 8,
+  "22": 3,
+  "25": 3,
+  "19": 2,
+  "40": 7
+ }
+}
