@@ -110,7 +110,8 @@ def say(fact: dict, text: str, lang: str, arts: dict | None = None) -> tuple[str
     starts_s = t.startswith("{s}")
     if arts is not None:
         import sys
-        sys.path.insert(0, str(PATH.parent))
+        if str(PATH.parent) not in sys.path:      # once: the dev build says a fact a million times
+            sys.path.insert(0, str(PATH.parent))
         from frames_articles_0144 import apply
         got = apply(t, s, o, bool(fact.get("value_id")) and fact["pid"] not in DATE_PIDS, lang, arts)
         if got is None:

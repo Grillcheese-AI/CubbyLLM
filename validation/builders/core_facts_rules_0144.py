@@ -72,4 +72,12 @@ def not_own_label(pid: int, said: str | None, label: str | None) -> str | None:
     return said
 
 
-__all__ = ["gone", "not_own_label", "say_both", "settle", "sovereign"]
+def own_labels(e: dict, st, q: str) -> tuple:
+    """The entity's own (English, French) labels: its ``names`` (kind 0), ``mul`` for either language, then the
+    store's labels op (which holds them for items that are some fact's value, not for most entities)."""
+    n = {x[0]: x[2] for x in e.get("names", []) if len(x) > 2 and x[1] == 0}
+    return (n.get("en") or n.get("mul") or st.labels([q], "en")[q],
+            n.get("fr") or n.get("mul") or st.labels([q], "fr")[q])
+
+
+__all__ = ["gone", "not_own_label", "own_labels", "say_both", "settle", "sovereign"]

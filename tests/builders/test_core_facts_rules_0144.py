@@ -70,6 +70,16 @@ def test_a_taxon_name_that_is_the_subjects_own_label_is_no_fact():
     assert R.not_own_label(26, "Yaśodharā", "Yaśodharā") == "Yaśodharā"   # only the taxon name
 
 
+def test_the_subjects_own_labels_come_from_its_names_before_the_stores_lookup():
+    class St:
+        def labels(self, qs, lang):
+            return {q: f"looked-up {lang}" for q in qs}
+    e = {"names": [["en", 0, "Watermelon"], ["fr", 1, "melon d'eau"], ["mul", 0, "Citrullus lanatus"]]}
+    assert R.own_labels(e, St(), "Q1") == ("Watermelon", "Citrullus lanatus")   # fr's alias is no label: mul
+    assert R.own_labels({"names": [["de", 0, "Wassermelone"]]}, St(), "Q1") == ("looked-up en", "looked-up fr")
+    assert R.own_labels({}, St(), "Q1") == ("looked-up en", "looked-up fr")
+
+
 def _stmt(pid, value, **kw):
     return {"pid": pid, "best": True, "value": value, "hot_qualifiers": [], **kw}
 

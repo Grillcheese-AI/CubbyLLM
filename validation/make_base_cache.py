@@ -76,6 +76,7 @@ def main():
     ap.add_argument("--src", required=True, help="dir of <source>.u32 shards")
     ap.add_argument("--dst", required=True)
     ap.add_argument("--frac", type=float, default=0.35)
+    ap.add_argument("--fracs", default="", help="a JSON file {shard: frac} (stage_sizes_0144); others take --frac")
     ap.add_argument("--val-tokens", type=int, default=2_000_000)
     ap.add_argument("--keep-small", type=int, default=200_000_000)
     ap.add_argument("--run-tokens", type=float, default=3.2e9)
@@ -92,20 +93,22 @@ def main():
         with open(os.path.join(d, "_subset.json"), encoding="utf-8") as f:
             prev.append(json.load(f)["shards"])
     hold_map, sizes, record = {}, {}, {}
+    fracs = json.load(open(a.fracs, encoding="utf-8"))["fracs"] if a.fracs else {}
     for p in sorted(glob.glob(os.path.join(a.src, "*.u32"))):
         name = os.path.splitext(os.path.basename(p))[0]
         src = np.memmap(p, dtype=np.uint32, mode="r")
         n = len(src)
         hold = holdout(n, a.val_tokens)
         train = n - hold
+        frac = float(fracs.get(name, a.frac))
         out = os.path.join(a.dst, name + ".u32")
         note = ""
-        if n <= a.keep_small or a.frac >= 1.0:
+        if n <= a.keep_small or frac >= 1.0:
             starts, blk = [0], train
             if a.exclude_frac or prev:
                 note = "  (whole again: no unseen blocks)"
         else:
-            k = max(1, int(np.ceil(a.frac * train / BLOCK)))
+            k = max(1, int(np.ceil(frac * train / BLOCK)))
             used = [s for f in a.exclude_frac for s in spread(train, f)]
             for p in prev:                             # a whole-shard record covers every block
                 r = p.get(name, {"starts": [], "block": BLOCK})
@@ -117,7 +120,7 @@ def main():
                 if len(starts) < k:
                     note += f"  <-- wanted {k:,}: this shard has run out of unseen blocks"
             else:
-                starts = spread(train, a.frac)
+                starts = spread(train, frac)
             blk = BLOCK
         record[name] = {"starts": starts, "block": blk}
         want = len(starts) * blk + hold
@@ -148,7 +151,8 @@ def write_meta(a, hold_map: dict, sizes: dict, record: dict) -> None:
         json.dump({k: n - hold_map[k] for k, (n, kept) in sizes.items()}, f, indent=1)
     # which blocks this subset took, so a later subset can avoid them (--exclude-dir)
     with open(os.path.join(a.dst, "_subset.json"), "w", encoding="utf-8") as f:
-        json.dump({"frac": a.frac, "exclude_frac": a.exclude_frac, "exclude_dir": a.exclude_dir,
+        json.dump({"frac": a.frac, "fracs": os.path.basename(a.fracs) or None, "exclude_frac": a.exclude_frac,
+                   "exclude_dir": a.exclude_dir,
                    "shards": record}, f)
 
 
