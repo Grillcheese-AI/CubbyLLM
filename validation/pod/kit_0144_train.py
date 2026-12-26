@@ -221,14 +221,25 @@ def pair(ctx):
     return True
 
 
+#: base-v2 at the smoke's size (order 0144): four heads over one, as the approved shape's 24 over 6; L 7, so the plan's
+#: attention every 3rd layer gives three attention layers and its anchor every 3rd of those one anchor (layer 6)
+SMOKE_V2 = {"CB_HEADS": "4", "CB_KV_HEADS": "1", "CB_L": "7"}
+
+
 def smoke_plan(plan: dict) -> dict:
-    """The plan at the smoke's tiny shape, on the CPU: the same phases and the same rules, seconds a phase."""
+    """The plan at the smoke's tiny shape, on the CPU: the same phases and the same rules, seconds a phase. The base is
+    the plan's own (base-v2: GQA, the anchors, the conv, the gate, the trimmed SwiGLU, the fused loss) with TINY's
+    sizes over it, the anchor's window between the window and S, so the smoke trains and resumes the trunk the box
+    will, not the older one (until 2026-12-25 it replaced the base with TINY's and trained neither)."""
     tiny = {k: v for k, v in P.TINY.items() if k not in ("CB_STEPS", "CB_MICRO", "CB_SEED", "CB_S", "CB_TOKENS_PER_STEP")}
-    return {**plan, "usd_per_hour": 1.0, "reserve_h": 0.0, "base": {**tiny, "CB_FUSED_CE": "1", "CB_COMPILE": "0"},
+    base = {**plan["base"], **tiny, "CB_ATTN_EVERY": plan["base"].get("CB_ATTN_EVERY", tiny["CB_ATTN_EVERY"]),
+            "CB_ANCHOR_WINDOW": "8", "CB_HEADS": SMOKE_V2["CB_HEADS"], "CB_COMPILE": "0"}
+    one = {k: v for k, v in SMOKE_V2.items() if k != "CB_HEADS"}
+    return {**plan, "usd_per_hour": 1.0, "reserve_h": 0.0, "base": base,
             "fixed": {"CB_SEED": "0", "CB_S": "16", "CB_TOKENS_PER_STEP": "64"},
-            "rate": {"shapes": {"approved": {"CB_L": "4"}, "fallback": {"CB_L": "2"}},
+            "rate": {"shapes": {"approved": {**one, "CB_TIE_EMBED": "1"}, "fallback": {**one, "CB_L": "4", "CB_TIE_EMBED": "1"}},
                      "resume": {"steps": 40, "warmup": 2, "ckpt_min": 0}},
-            "pair": {"steps": 8, "arms": {"tied": {"CB_L": "4", "CB_TIE_EMBED": "1"}, "separate": {"CB_L": "4"}}},
+            "pair": {"steps": 8, "arms": {"tied": {**one, "CB_TIE_EMBED": "1"}, "separate": dict(one)}},
             "qfhrr_0146": __import__("kit_0146_qfhrr").smoke_block(),
             "qfhrr_0146_b": __import__("kit_0146_facts").smoke_block()}
 
@@ -264,4 +275,4 @@ def smoke_inputs(work: str, remote) -> dict:
     return man
 
 
-__all__ = ["KitWatcher", "SAME", "env_for", "pair", "pair_settings", "rate", "resume_check", "smoke_inputs", "smoke_plan"]
+__all__ = ["KitWatcher", "SAME", "SMOKE_V2", "env_for", "pair", "pair_settings", "rate", "resume_check", "smoke_inputs", "smoke_plan"]

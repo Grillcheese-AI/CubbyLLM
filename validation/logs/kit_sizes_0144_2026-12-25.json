@@ -1,0 +1,294 @@
+{
+ "order": "0144",
+ "what": "the kit's checkpoints on the box, from the plan (meta-device counts)",
+ "plan": "validation/pod/kit_0144_plan.json",
+ "box": {
+  "instance": "g7e.2xlarge",
+  "nvme_tb": 1.9,
+  "network_gbps": 50,
+  "memory_gib": 64,
+  "source": "https://aws.amazon.com/ec2/instance-types/g7e/ (read 2026-12-25)"
+ },
+ "shapes": [
+  {
+   "CB_D": "1536",
+   "CB_L": "30",
+   "CB_HEADS": "24",
+   "CB_KV_HEADS": "6",
+   "CB_TIE_EMBED": "1",
+   "params": 1035041296,
+   "bytes": 4140165184,
+   "router": 99144,
+   "tie_embed": true
+  },
+  {
+   "CB_D": "768",
+   "CB_L": "12",
+   "CB_HEADS": "12",
+   "CB_KV_HEADS": "3",
+   "CB_TIE_EMBED": "1",
+   "params": 182470672,
+   "bytes": 729882688,
+   "router": 49992,
+   "tie_embed": true
+  },
+  {
+   "CB_D": "768",
+   "CB_L": "12",
+   "CB_HEADS": "12",
+   "CB_KV_HEADS": "3",
+   "CB_TIE_EMBED": null,
+   "params": 280774672,
+   "bytes": 1123098688,
+   "router": 49992,
+   "tie_embed": false
+  },
+  {
+   "CB_D": "512",
+   "CB_L": "8",
+   "CB_HEADS": "8",
+   "CB_KV_HEADS": "2",
+   "CB_TIE_EMBED": "1",
+   "params": 90612240,
+   "bytes": 362448960,
+   "router": 33608,
+   "tie_embed": true
+  }
+ ],
+ "runs": [
+  {
+   "run": "resume_approved",
+   "params": 1035041296,
+   "frozen": false,
+   "slot_gb": 12.42,
+   "final_gb": 4.14,
+   "on_disk_gb": 45.54,
+   "slot_window_min": 4,
+   "upload_mb_s_needed": 51.8
+  },
+  {
+   "run": "tied",
+   "params": 182470672,
+   "frozen": false,
+   "slot_gb": 2.19,
+   "final_gb": 0.73,
+   "on_disk_gb": 12.41,
+   "slot_window_min": 60.0,
+   "upload_mb_s_needed": 0.6
+  },
+  {
+   "run": "separate",
+   "params": 280774672,
+   "frozen": false,
+   "slot_gb": 3.37,
+   "final_gb": 1.12,
+   "on_disk_gb": 19.09,
+   "slot_window_min": 60.0,
+   "upload_mb_s_needed": 0.9
+  },
+  {
+   "run": "q_ctl_s0",
+   "params": 90612240,
+   "frozen": false,
+   "slot_gb": 1.09,
+   "final_gb": 0.36,
+   "on_disk_gb": 6.16,
+   "slot_window_min": 60.0,
+   "upload_mb_s_needed": 0.3
+  },
+  {
+   "run": "q_p01_s0",
+   "params": 90612240,
+   "frozen": false,
+   "slot_gb": 1.09,
+   "final_gb": 0.36,
+   "on_disk_gb": 6.16,
+   "slot_window_min": 60.0,
+   "upload_mb_s_needed": 0.3
+  },
+  {
+   "run": "q_p03_s0",
+   "params": 90612240,
+   "frozen": false,
+   "slot_gb": 1.09,
+   "final_gb": 0.36,
+   "on_disk_gb": 6.16,
+   "slot_window_min": 60.0,
+   "upload_mb_s_needed": 0.3
+  },
+  {
+   "run": "q_c03_s0",
+   "params": 90612240,
+   "frozen": false,
+   "slot_gb": 1.09,
+   "final_gb": 0.36,
+   "on_disk_gb": 6.16,
+   "slot_window_min": 60.0,
+   "upload_mb_s_needed": 0.3
+  },
+  {
+   "run": "q_ctl_s1",
+   "params": 90612240,
+   "frozen": false,
+   "slot_gb": 1.09,
+   "final_gb": 0.36,
+   "on_disk_gb": 6.16,
+   "slot_window_min": 60.0,
+   "upload_mb_s_needed": 0.3
+  },
+  {
+   "run": "q_p01_s1",
+   "params": 90612240,
+   "frozen": false,
+   "slot_gb": 1.09,
+   "final_gb": 0.36,
+   "on_disk_gb": 6.16,
+   "slot_window_min": 60.0,
+   "upload_mb_s_needed": 0.3
+  },
+  {
+   "run": "q_p03_s1",
+   "params": 90612240,
+   "frozen": false,
+   "slot_gb": 1.09,
+   "final_gb": 0.36,
+   "on_disk_gb": 6.16,
+   "slot_window_min": 60.0,
+   "upload_mb_s_needed": 0.3
+  },
+  {
+   "run": "q_c03_s1",
+   "params": 90612240,
+   "frozen": false,
+   "slot_gb": 1.09,
+   "final_gb": 0.36,
+   "on_disk_gb": 6.16,
+   "slot_window_min": 60.0,
+   "upload_mb_s_needed": 0.3
+  },
+  {
+   "run": "q_fp_s0",
+   "params": 90612240,
+   "frozen": true,
+   "slot_gb": 0.36,
+   "final_gb": 0.36,
+   "on_disk_gb": 2.54,
+   "slot_window_min": 60.0,
+   "upload_mb_s_needed": 0.1
+  },
+  {
+   "run": "q_fc_s0",
+   "params": 90612240,
+   "frozen": true,
+   "slot_gb": 0.36,
+   "final_gb": 0.36,
+   "on_disk_gb": 2.54,
+   "slot_window_min": 60.0,
+   "upload_mb_s_needed": 0.1
+  },
+  {
+   "run": "q_fp_s1",
+   "params": 90612240,
+   "frozen": true,
+   "slot_gb": 0.36,
+   "final_gb": 0.36,
+   "on_disk_gb": 2.54,
+   "slot_window_min": 60.0,
+   "upload_mb_s_needed": 0.1
+  },
+  {
+   "run": "q_fc_s1",
+   "params": 90612240,
+   "frozen": true,
+   "slot_gb": 0.36,
+   "final_gb": 0.36,
+   "on_disk_gb": 2.54,
+   "slot_window_min": 60.0,
+   "upload_mb_s_needed": 0.1
+  },
+  {
+   "run": "q_fp_pair",
+   "params": 182470672,
+   "frozen": true,
+   "slot_gb": 0.73,
+   "final_gb": 0.73,
+   "on_disk_gb": 5.11,
+   "slot_window_min": 60.0,
+   "upload_mb_s_needed": 0.2
+  },
+  {
+   "run": "q_fc_pair",
+   "params": 182470672,
+   "frozen": true,
+   "slot_gb": 0.73,
+   "final_gb": 0.73,
+   "on_disk_gb": 5.11,
+   "slot_window_min": 60.0,
+   "upload_mb_s_needed": 0.2
+  },
+  {
+   "run": "q_u_s0",
+   "params": 90612240,
+   "frozen": false,
+   "slot_gb": 1.09,
+   "final_gb": 0.36,
+   "on_disk_gb": 6.16,
+   "slot_window_min": 60.0,
+   "upload_mb_s_needed": 0.3
+  },
+  {
+   "run": "q_u_s1",
+   "params": 90612240,
+   "frozen": false,
+   "slot_gb": 1.09,
+   "final_gb": 0.36,
+   "on_disk_gb": 6.16,
+   "slot_window_min": 60.0,
+   "upload_mb_s_needed": 0.3
+  },
+  {
+   "run": "q_b_s0",
+   "params": 90612240,
+   "frozen": false,
+   "slot_gb": 1.09,
+   "final_gb": 0.36,
+   "on_disk_gb": 6.16,
+   "slot_window_min": 60.0,
+   "upload_mb_s_needed": 0.3
+  },
+  {
+   "run": "q_bd_s0",
+   "params": 90612240,
+   "frozen": false,
+   "slot_gb": 1.09,
+   "final_gb": 0.36,
+   "on_disk_gb": 6.16,
+   "slot_window_min": 60.0,
+   "upload_mb_s_needed": 0.3
+  },
+  {
+   "run": "q_b_s1",
+   "params": 90612240,
+   "frozen": false,
+   "slot_gb": 1.09,
+   "final_gb": 0.36,
+   "on_disk_gb": 6.16,
+   "slot_window_min": 60.0,
+   "upload_mb_s_needed": 0.3
+  },
+  {
+   "run": "q_bd_s1",
+   "params": 90612240,
+   "frozen": false,
+   "slot_gb": 1.09,
+   "final_gb": 0.36,
+   "on_disk_gb": 6.16,
+   "slot_window_min": 60.0,
+   "upload_mb_s_needed": 0.3
+  }
+ ],
+ "session_on_disk_gb": 183.7,
+ "session_peak_gb": 196.1,
+ "line_rate_s_for_largest_slot": 2.0,
+ "kit_disk_check": "pod_phases.fetch_inputs: free >= 1.2 x the inputs + 100 GiB (DISK_SPARE_GB)"
+}

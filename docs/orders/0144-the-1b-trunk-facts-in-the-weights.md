@@ -1153,3 +1153,39 @@ is written here before the port's bench gives the real figure.
   - **What it says:** the fused step takes 5.3 ms a token off the 1B in float32 (17%) and 6.5 ms in int8 (26%).
     In int8 the 1B decodes faster than the 450M does in float32 today. It does not re-judge the line; the line was
     read at 21:15 and is met.
+- **A trained checkpoint into grilly2** (Code A, 2026-12-25, `6070b889`; Cowork's 21:40): the trainer's own file
+  goes through `export_base.py`, into grilly2 by the seat's loader, held to the torch model's logits.
+  `tests/model/test_export_ckpt_0144.py` gives the largest logit difference, prompt / decode against the forward:
+  - the tied arm, resume form: 3.7e-6 / 1.7e-6;
+  - the separate arm, final form: 2.4e-5 / 2.6e-5;
+  - a run with 0146's head: 4.8e-6 / 8.4e-6, with the head's tensors left out and named in `config.json`'s
+    `source.left_out`;
+  - and a head checkpoint whose trunk does not match is refused.
+  - Found on the way, both fixed: a 0146 checkpoint could not be exported (`load_base` refuses its parameter
+    count, so `export_base.load_trunk` loads the trunk by position, every shape checked). And `source.tokens` was
+    always empty: the exporter read `tokens`, and the trainer writes `tokens_seen`.
+- **The kit at the approved shape, offline** (Code A, 2026-12-25; Cowork's 21:52. Log
+  [`kit_sizes_0144_2026-12-25.json`](../../validation/logs/kit_sizes_0144_2026-12-25.json), from
+  `validation/pod/kit_0144_sizes.py`, which counts each run of the plan on the trainer's own model, on the meta
+  device):
+  - **The checkpoint at the approved shape:** 1,035,041,296 trained parameters (`params_of`), plus the frozen
+    router's 99,144 saved beside them. A slot (fp32 weights and AdamW's two moments) is 12.42 GB; a final (no
+    optimizer) is 4.14 GB. The 1B trains only in the rate phase's resume check this session. The pair's arms are
+    2.19 GB (tied) and 3.37 GB (separate) a slot, and the qFHRR block's runs (d 512, L 8) are 1.09 GB.
+  - **The upload against the slot:** the kit assumes no throughput. A slot is rewritten two slots after it lands,
+    so its upload has 2 x `CB_CKPT_MIN`. At the plan's 30 minutes, the largest slot that lands this session
+    (separate, 3.37 GB) needs 0.9 MB/s. The 1B's 12.42 GB in the long run would need 3.5 MB/s. At the box's 50 Gbps
+    line rate, 12.42 GB is about 2 s. In the resume check (2-minute slots), the 1B's slot needs 51.8 MB/s to be up
+    before it is rewritten. If it is slower, the copy on S3 can be torn, but nothing reads it: a new box fetches
+    slots only for the arm under way (`state["arm"]`), which the pair sets and the resume check does not.
+  - **The box's disk:** the g7e.2xlarge has one 1.9 TB NVMe (AWS's G7e page, read 2026-12-25). The session's
+    checkpoints, none deleted, come to at most 183.7 GB (196.1 GB while a save is written). The kit's disk check
+    keeps a 100 GiB spare (`pod_phases.DISK_SPARE_GB`) above 1.2 times the inputs, which is less than the session
+    writes. On this box that cannot bind: it would take inputs of about 1.4 TB.
+  - **The micro-batch** stays the box's to bench (the rate phase).
+  - **The smoke now trains base-v2** (`kit_0144_train.smoke_plan`). Until now the smoke replaced the plan's base
+    with the older tiny trunk, so it trained neither GQA, the anchors, the conv nor the gate. It now takes the
+    plan's base with tiny sizes over it: 4 heads over 1, L 7, with one anchor (layer 6), tied in the approved shape
+    and the tied arm. The resume, the pair and the qFHRR block run end to end on it (`test_kit_0144*`,
+    `test_kit_0146_facts`, `test_pair_batches_0144`, `test_pod_remote`, `test_stage_drop_0144`: 40 passed, under
+    the card's lock).
