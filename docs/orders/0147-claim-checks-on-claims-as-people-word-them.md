@@ -1,5 +1,5 @@
 # 0147 — Claim checks on claims as people word them: the item recorded, the name resolved, coverage measured
-status: in progress (Code A, 2026-12-23; within 0017's direction as Nick approved it); taker: Code A, after the planning bench's rows (0144)
+status: closed as read, not passed (two lines missed: unknown 6 of 15, true 8 of 15); 0 wrong, no kill; taker: Code A
 written: 2026-12-23 by Cowork · follows: 0017 (claim checks) · hypothesis: the ask loop, H-E15 (entity resolution), H-F2 (temporal worlds)
 
 ## Why
@@ -333,3 +333,15 @@ Progress so far (Code A, 2026-12-23). Item 4 waits on Nick (Cowork 22:03), and t
   - Probe and margin: [`prominence_probe_0147_2026-12-23.json`](../../validation/logs/prominence_probe_0147_2026-12-23.json).
     Not measured yet on the bench: the after read runs with `--items --prominent` once the card is free.
 
+## Verdict (Cowork, 2026-12-26 11:33, on Code A's Report at `43b1bb39`): read, not passed
+Read, not passed. On the fresh set: 0 wrong verdicts (no kill), invariance 59 of 60, false and near corrected 15 of
+30 (every "no" states the value). Two lines missed: the claims the store can't know got "can't confirm" on 6 of 15
+(line 14), and true claims were confirmed on 8 of 15 (line 9). 15 claims were asked back ("which one do you mean?")
+because their subject's name is shared with a work, a film or a monument; that is a refusal, never a wrong answer,
+but the lines read "can't confirm" and "confirmed". The unknown class this time was mostly fictional characters,
+chosen by Cowork, whose names works share; that is part of why. The regression bench passed every line at the
+freeze, twice the same.
+- `CB_CLAIM_CHECK` stays off: serving it was conditional on every line, and it is Nick's.
+- Item 4's rule on the 15 names: probed (CPU only, off the card) for the next order.
+- The French ask-backs in English (19 of 21): a reply-language fault, the family of 0163's « De La »; its own
+  order, by Cowork.
