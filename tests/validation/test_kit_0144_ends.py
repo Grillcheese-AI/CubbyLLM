@@ -61,7 +61,10 @@ def test_a_failed_build_leaves_why_on_the_remote_stops_the_box_and_the_next_box_
 
 
 def test_a_kit_that_cannot_start_stops_the_box(tmp_path):
-    p = kit(tmp_path)                                                   # no ceiling: the plan's is Nick's, null
+    plan = json.loads((POD / "kit_0144_plan.json").read_text(encoding="utf-8"))
+    plan["session_ceiling_usd"] = None                                  # its own plan: no ceiling, whatever Nick's is
+    (tmp_path / "plan.json").write_text(json.dumps(plan), encoding="utf-8")
+    p = kit(tmp_path, "--plan", str(tmp_path / "plan.json"))
     assert p.returncode != 0
     assert "the kit could not start; the box stops in 5 minutes" in p.stdout and "the plan has no" in p.stdout
 

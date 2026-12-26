@@ -1,0 +1,219 @@
+{
+ "order": "0144",
+ "what": "decode ms a token on the home card, grilly2's present Cubby model as a stand-in for base-v2 at the approved shape and the fallback, random weights",
+ "method": "greedy, batch 1, no EOS; (t(1+N) - t(1)) / N; median over rounds, prompts interleaved; float32, then int8 weight-only in place (every Linear, the head included)",
+ "stand_in": "full KV heads, one 512 window, MinGRU without conv or output gate, separate head: matmul weights 4.2% over base-v2's trunk, same head, same layer count",
+ "control": "0071's 22.35 ms (the 450M's real export, prompt 32, 64 new, 2026-11-12)",
+ "grilly2": "066a5f5 0.2.0",
+ "machine": "Windows-11-10.0.26340-SP0",
+ "date": "2026-12-25 19:53:35",
+ "shapes": {
+  "base450m": {
+   "config": {
+    "vocab_size": 128000,
+    "vocab_real": 127996,
+    "window": 512,
+    "attn_every": 3,
+    "hidden_size": 1024,
+    "num_hidden_layers": 32,
+    "num_attention_heads": 4,
+    "ffn_mult": 2,
+    "gen_layers": 32
+   },
+   "params": 576279384,
+   "build_s": 4.0,
+   "new_tokens": 64,
+   "rounds": 5,
+   "prompt_tokens": [
+    32,
+    1024
+   ],
+   "base_v2": null,
+   "float32": {
+    "step_ms_each_round": {
+     "32": [
+      21.92391718745057,
+      22.019417187493673,
+      22.45111874981376,
+      22.279303125060324,
+      21.943364062508408
+     ],
+     "1024": [
+      22.126407812720572,
+      22.85960781250651,
+      22.33979531274599,
+      22.35156406254646,
+      22.377839062528437
+     ]
+    },
+    "step_ms_median": {
+     "32": 22.019417187493673,
+     "1024": 22.35156406254646
+    }
+   },
+   "int8_quantize_s": 0.1,
+   "int8": {
+    "step_ms_each_round": {
+     "32": [
+      14.64399999986199,
+      14.242725000030987,
+      13.807279687398477,
+      14.398678124962316,
+      14.965853125204376
+     ],
+     "1024": [
+      14.58950781261592,
+      14.321003124905474,
+      14.688510937730825,
+      14.095557812424886,
+      13.954934375078665
+     ]
+    },
+    "step_ms_median": {
+     "32": 14.398678124962316,
+     "1024": 14.321003124905474
+    }
+   }
+  },
+  "approved": {
+   "config": {
+    "vocab_size": 128000,
+    "vocab_real": 127996,
+    "window": 512,
+    "attn_every": 3,
+    "hidden_size": 1536,
+    "num_hidden_layers": 30,
+    "num_attention_heads": 24,
+    "ffn_mult": 3
+   },
+   "params": 1266976856,
+   "build_s": 7.6,
+   "new_tokens": 64,
+   "rounds": 5,
+   "prompt_tokens": [
+    32,
+    1024
+   ],
+   "base_v2": {
+    "total": 1035041296,
+    "non_embedding": 838433296,
+    "kv_heads": 6
+   },
+   "float32": {
+    "step_ms_each_round": {
+     "32": [
+      24.874360937474194,
+      25.658395312802895,
+      25.13634062484016,
+      25.180517187436635,
+      25.010018750208474
+     ],
+     "1024": [
+      25.123189062469464,
+      25.754954687499776,
+      26.18719843735562,
+      25.36334999990686,
+      25.69761562494932
+     ]
+    },
+    "step_ms_median": {
+     "32": 25.13634062484016,
+     "1024": 25.69761562494932
+    }
+   },
+   "int8_quantize_s": 0.1,
+   "int8": {
+    "step_ms_each_round": {
+     "32": [
+      16.1566562499047,
+      15.993410937426233,
+      16.088509375094873,
+      15.400187500063112,
+      15.235942187473484
+     ],
+     "1024": [
+      16.701429687373093,
+      15.991754687547655,
+      15.694028124926263,
+      15.40665468746738,
+      15.395896874906612
+     ]
+    },
+    "step_ms_median": {
+     "32": 15.993410937426233,
+     "1024": 15.694028124926263
+    }
+   }
+  },
+  "fallback": {
+   "config": {
+    "vocab_size": 128000,
+    "vocab_real": 127996,
+    "window": 512,
+    "attn_every": 3,
+    "hidden_size": 1280,
+    "num_hidden_layers": 27,
+    "num_attention_heads": 20,
+    "ffn_mult": 3
+   },
+   "params": 873960536,
+   "build_s": 5.3,
+   "new_tokens": 64,
+   "rounds": 5,
+   "prompt_tokens": [
+    32,
+    1024
+   ],
+   "base_v2": {
+    "total": 688018192,
+    "non_embedding": 524178192,
+    "kv_heads": 5
+   },
+   "float32": {
+    "step_ms_each_round": {
+     "32": [
+      18.449984374910855,
+      18.55039218753518,
+      18.678150000141613,
+      18.37256406247434,
+      18.47482656239663
+     ],
+     "1024": [
+      18.653104687473387,
+      18.640179687508862,
+      18.54242812510165,
+      18.529814062503647,
+      18.634618749956644
+     ]
+    },
+    "step_ms_median": {
+     "32": 18.47482656239663,
+     "1024": 18.634618749956644
+    }
+   },
+   "int8_quantize_s": 0.1,
+   "int8": {
+    "step_ms_each_round": {
+     "32": [
+      14.650826562501607,
+      14.096565625095536,
+      13.252976562398544,
+      13.301321875132999,
+      13.323660937658133
+     ],
+     "1024": [
+      14.355787499880535,
+      13.413871874945471,
+      13.446968750031374,
+      13.443975000200226,
+      13.400254687667257
+     ]
+    },
+    "step_ms_median": {
+     "32": 13.323660937658133,
+     "1024": 13.443975000200226
+    }
+   }
+  }
+ }
+}
