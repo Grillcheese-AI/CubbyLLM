@@ -113,6 +113,9 @@ The set is pinned by hash and read once in each arm, from a clean worktree at th
   - 0162's year wording (`f_annee`) stays in the disagree class. When the dates differ by day within one year it
     refuses and shows both dates, though the year asked agrees: a cost in answers, counted apart in the Report.
     Comparing at the precision asked is a later order.
+- **The freeze** (Cowork, 2026-12-26, 06:34): taken at `989fcf9f` on `agent-c`. Salt `cw0163-a34ff44472c835be`. Cowork's unseen
+  wordings, nine entries in 0159's format (one JSON line, UTF-8, no newline), sha256 `82232764a9dac4b30d511f1c51cd2759195c1c7385f4092f9165b529b3a4cff2`. The frozen
+  tree was grepped for each first: none is in it.
 - **0162's two sets again,** with the flag on in each arm, beside their latest reads: the regression line below.
 - **Regression row by row,** against the latest read of each set before this order: with the new flag off, no row
   changes; with it on, no right answer lost and no new wrong, and every change listed by cause.
