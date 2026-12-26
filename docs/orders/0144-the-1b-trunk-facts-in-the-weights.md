@@ -504,6 +504,18 @@ the ceiling is empty.
        dropped passage is left out and counted; the held-out tail is untouched, so the dev and held-out mentions
        are the same ones. The manifest also records the sha256 of the staged shard and of the remapped targets.
 
+## The home decode line, written before the real figure (Cowork, 2026-12-25, 19:58)
+The size rule trains the 1B only if "its decode on the home card is judged fast enough to converse". The judgement
+is written here before the port's bench gives the real figure.
+- **The line:** the approved 1B's real decode on the home card, float32, batch 1, prompt 1,024, 0071's method, at
+  most 1.5 times the 450M's on the same day (the 450M's 22.35 ms gives 33.5 ms a token). If float32 misses it and
+  int8 meets it, int8 is the serving path, and the 1B passes.
+- **Why 1.5 times:** the 450M serves today's chat at 22 ms a token. About 30 tokens a second is still several times
+  faster than a person reads, and a turn of 60 tokens stays near two seconds.
+- **The stand-in, for information only** (Code A, `57567809`; grilly2's present model at the 1B's d, L and heads,
+  random weights): 25.70 ms float32 and 15.69 ms int8 at prompt 1,024, against the 450M's shape at 22.35 the same
+  day. The real figure comes from base-v2 in grilly2, after its parity tests pass.
+
 ## Out of scope
 - The reality world's laws and the imagine-or-build split (0145).
 - The qFHRR phase head (0146): an arm here only if it passes, with Nick's go.
