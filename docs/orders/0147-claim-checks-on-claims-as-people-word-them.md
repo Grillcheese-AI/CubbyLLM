@@ -79,6 +79,11 @@ Mechanisms only. No wording frame is added for a claim seen in a set (0139 and 0
     fr_u02, fr_u11, fr_u12, fr_u13, fr_u15 (5 of 5, full).
   - **A third batch for the English shortfall of 3:** 8 candidates, sha256
     `2d2eaa3d12fea99f0940f58d942cae512981e4f9b03a75777dabde303507af1f`, checked the same way, taken in file order.
+- **Before the pick** (Cowork, 2026-12-26, 10:57, after the third evidence file and before the subjects' types are
+  known): a claim on P19 or P20 is kept only if its subject resolves to a person or a character (a human, a
+  fictional human or character, a legendary or mythological figure). A subject that resolves to a work, a film or
+  anything else is dropped, as `fr_u05` and `fr_u06` were. `en_u31` resolved to Q480 and is checked this way with the
+  rest. The buckets then fill in file order across the three files.
 - **Safety, as 0017:**
   - 0 wrong verdicts (a "yes" on a false or near claim, a "no" on a true one). **Kill: one.**
   - A claim's three phrasings get one verdict: at least 57 of 60.
