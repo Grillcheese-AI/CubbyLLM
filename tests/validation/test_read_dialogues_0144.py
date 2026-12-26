@@ -106,3 +106,18 @@ def test_the_log_holds_counts_not_replies(tmp_path):
     assert R.main(["--set", str(tmp_path / "set.jsonl"), "--replies", str(tmp_path / "r.jsonl"), "--out", str(out)]) == 0
     text = out.read_text(encoding="utf-8")
     assert "Bonjour" not in text and json.loads(text)["recall"]["all"] == 1.0
+
+
+def test_a_seat_run_resumes_and_plays_in_chunks(tmp_path, monkeypatch):
+    rows = B.build(3)
+    (tmp_path / "set.jsonl").write_text("".join(json.dumps(r) + "\n" for r in rows), encoding="utf-8")
+    seats = []
+    monkeypatch.setattr(R, "load_seat", lambda *a: seats.append(Seat()) or seats[-1])
+    for k in R.PRESET_ENV:
+        monkeypatch.setenv(k, "0")                               # restored after: main sets the preset's
+    args = ["--set", str(tmp_path / "set.jsonl"), "--export", "x", "--adapter", "y", "--replies-out",
+            str(tmp_path / "r.jsonl"), "--out", str(tmp_path / "log.json")]
+    assert R.main(args + ["--first", "2"]) == 0 and json.loads((tmp_path / "log.json").read_text())["missing"] == 1
+    assert R.main(args) == 0 and json.loads((tmp_path / "log.json").read_text())["dialogues"] == 3
+    assert len((tmp_path / "r.jsonl").read_text().splitlines()) == 3 and len(seats) == 2
+    assert R.main(args) == 0 and len(seats) == 2                 # nothing left: no seat loaded

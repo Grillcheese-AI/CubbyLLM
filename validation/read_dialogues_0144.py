@@ -20,7 +20,8 @@ cubby-stack's built-in ``cubby`` preset on 2026-12-26), on the talk seat the pre
 
   python validation/read_dialogues_0144.py --set <set.jsonl> --replies <replies.jsonl> [--out <log.json>]
   <grilly2's python> validation/read_dialogues_0144.py --set <set.jsonl> --row seat|served --export <450M export>
-      --adapter <talk adapter> [--tokenizer <tokenizer.json>] [--span N] --replies-out <replies.jsonl> [--out <log>]
+      --adapter <talk adapter> [--tokenizer <tokenizer.json>] [--span N] --replies-out <replies.jsonl> [--first N]
+      [--out <log>]      # resumes: dialogues already in --replies-out are skipped; --first N plays N more at most
 -> a log of counts and rates only (no reply text): validation/logs/dialogues_0144_<tag>_<date>.json
 
 Wired: STANDALONE (a measurement).
@@ -153,6 +154,7 @@ def main(argv=None) -> int:
     ap.add_argument("--seed", type=int, default=0, help="--row served: the draws' seeds")
     ap.add_argument("--max-new", type=int, default=160)
     ap.add_argument("--replies-out", default=None)
+    ap.add_argument("--first", type=int, default=0, help="play at most N more dialogues (chunks on the home card)")
     ap.add_argument("--tag", default="450m")
     ap.add_argument("--out", default=None)
     a = ap.parse_args(argv)
@@ -163,10 +165,16 @@ def main(argv=None) -> int:
         if not (a.export and a.adapter and a.replies_out):
             ap.error("without --replies: --export, --adapter and --replies-out")
         os.environ.update(PRESET_ENV)
-        seat = load_seat(a.export, a.tokenizer or os.path.join(a.export, "tokenizer.json"), a.adapter)
-        reps = (seat_replies(rows, seat, a.span, a.max_new) if a.row == "seat" else served_replies(rows, seat, a.seed))
-        with open(a.replies_out, "w", encoding="utf-8") as f:
-            f.writelines(json.dumps({"id": k, "replies": v}, ensure_ascii=False) + "\n" for k, v in reps.items())
+        reps = ({r["id"]: r["replies"] for r in map(json.loads, open(a.replies_out, encoding="utf-8")) if r}
+                if os.path.exists(a.replies_out) else {})
+        todo = [d for d in rows if d["id"] not in reps][: a.first or None]
+        seat = load_seat(a.export, a.tokenizer or os.path.join(a.export, "tokenizer.json"), a.adapter) if todo else None
+        for d in todo:                                   # one dialogue at a time, written as it ends
+            got = seat_replies([d], seat, a.span, a.max_new) if a.row == "seat" else served_replies([d], seat, a.seed)
+            with open(a.replies_out, "a", encoding="utf-8") as f:
+                f.writelines(json.dumps({"id": k, "replies": v}, ensure_ascii=False) + "\n" for k, v in got.items())
+            reps.update(got)
+            print(f"{d['id']} done ({len(reps)} of {len(rows)})", flush=True)
     res = {"set": os.path.basename(a.set), "tag": a.tag, "row": None if a.replies else a.row,
            "span": a.span if a.row == "seat" else "history_turns", "seed": a.seed if a.row == "served" else None,
            "seat": {"export": os.path.basename(os.path.normpath(a.export)) if a.export else None,
