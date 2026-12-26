@@ -1325,6 +1325,37 @@ is written here before the port's bench gives the real figure.
       exposure. A kind's row and the ended row now read against the never-shown of the same kind (or ended). Person,
       place, organisation and work then sit at 0.46 to 0.53. Taxa and events stay noisy, with few never-shown in the
       sample, and the sample holds no never-shown ended fact.
+  - **Item 4a, the six-turn dialogues: the 450M's baseline** (Cowork, 2026-12-26 01:19; `9ad3dbdf`, `f9fadaa9`):
+    - **The set:** 50 dialogues of six turns (`validation/builders/dialogues_0144.py`, seed 144), held under the
+      benches and never in any mix. sha256 `227ad2ad60d4a574561876db31d994f8a6fa22c8557f82dc7062d533e0d30355`.
+      - Turn 1 states a slot (17 names, 17 numbers, 16 places) and turn 2 sets a rule (one sentence, a forbidden
+        word, or French).
+      - Turns 3 to 5 ask other things, and turn 6 asks for the slot.
+    - **The scores** (`validation/read_dialogues_0144.py`):
+      - **recall:** turn 6 gives the slot;
+      - **repeats:** a reply's 4-grams already said earlier in the dialogue;
+      - **rule kept:** replies 2 to 6, by `exp_if_follow`'s checks, as a share of replies and of the dialogues that
+        keep it in all five.
+    - **The seat** (the baseline): the preset's talk seat (`base450m_entity_0109`, `cubby450m_s0_entity`) with every
+      earlier turn rendered by `talk.talk_prompt`, greedy, one draft. Log:
+      [`dialogues_0144_450m_seat_2026-12-26.json`](../../validation/logs/dialogues_0144_450m_seat_2026-12-26.json).
+      - recall 0.18 (names 0.12, numbers 0.29, places 0.13);
+      - repeated 4-grams 0.21 a reply;
+      - rule kept in 0.648 of replies, and in all five replies of 0.56 of the dialogues. By rule, replies then
+        dialogues: forbidden word 0.95 / 0.82, one sentence 0.89 / 0.78, French 0.013 / 0.
+    - **As served** (reported with no line): the full chat turn under the preset's env, as a person gets it today
+      (`history_turns = 1`, four drafts at 0.7 under `CB_TALK_CHECKED`, seed 0). Log:
+      [`dialogues_0144_450m_served_2026-12-26.json`](../../validation/logs/dialogues_0144_450m_served_2026-12-26.json).
+      - **recall 0.0.** That follows from the window: the slot is said at turn 1, and turn 6 sees only turn 5's
+        exchange;
+      - repeated 4-grams 0.03;
+      - rule kept in 0.596 of replies, all five in 0.40 of the dialogues. Forbidden word 0.98 / 0.88, one sentence
+        0.72 / 0.28, French 0.013 / 0. The rule is said at turn 2, so it's out of the window from turn 4 on too.
+    - **What it says for the 1B:** French on request is never kept, at either row: 1 reply in 75. The slot comes back
+      0.18 of the time with the whole dialogue in view. Repeats are a fifth of the seat's 4-grams.
+    - The read took about 35 minutes of card under the lock (the seat 9, the served 23, in chunks of ten),
+      with notes in B's and C's inboxes. The replies stay local (`replies_450m_{seat,served}.local.jsonl` beside the
+      set).
   - **Fictional entities in the reality shards, and the dev facts redrawn** (Cowork 2026-12-26 01:37; Code A,
     01:45; `validation/builders/fiction_in_reality_0144.py`, log
     [`fiction_in_reality_0144_2026-12-26.json`](../../validation/logs/fiction_in_reality_0144_2026-12-26.json)):

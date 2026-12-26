@@ -1,0 +1,40 @@
+{
+ "set": "set.jsonl",
+ "tag": "450m_seat",
+ "row": "seat",
+ "span": null,
+ "seed": null,
+ "seat": {
+  "export": "base450m_entity_0109",
+  "adapter": "cubby450m_s0_entity"
+ },
+ "dialogues": 50,
+ "missing": 0,
+ "recall": {
+  "all": 0.18,
+  "n": 50,
+  "name": 0.1176,
+  "number": 0.2941,
+  "place": 0.125
+ },
+ "repeated_4grams": {
+  "mean": 0.2108,
+  "n": 50
+ },
+ "rule_kept": {
+  "replies": 0.648,
+  "dialogues_all_five": 0.56,
+  "forbid": {
+   "replies": 0.9529,
+   "dialogues_all_five": 0.8235
+  },
+  "french": {
+   "replies": 0.0133,
+   "dialogues_all_five": 0.0
+  },
+  "one_sentence": {
+   "replies": 0.8889,
+   "dialogues_all_five": 0.7778
+  }
+ }
+}

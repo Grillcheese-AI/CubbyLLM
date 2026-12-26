@@ -1,0 +1,40 @@
+{
+ "set": "set.jsonl",
+ "tag": "450m_served",
+ "row": "served",
+ "span": "history_turns",
+ "seed": 0,
+ "seat": {
+  "export": "base450m_entity_0109",
+  "adapter": "cubby450m_s0_entity"
+ },
+ "dialogues": 50,
+ "missing": 0,
+ "recall": {
+  "all": 0.0,
+  "n": 50,
+  "name": 0.0,
+  "number": 0.0,
+  "place": 0.0
+ },
+ "repeated_4grams": {
+  "mean": 0.0311,
+  "n": 50
+ },
+ "rule_kept": {
+  "replies": 0.596,
+  "dialogues_all_five": 0.4,
+  "forbid": {
+   "replies": 0.9765,
+   "dialogues_all_five": 0.8824
+  },
+  "french": {
+   "replies": 0.0133,
+   "dialogues_all_five": 0.0
+  },
+  "one_sentence": {
+   "replies": 0.7222,
+   "dialogues_all_five": 0.2778
+  }
+ }
+}
