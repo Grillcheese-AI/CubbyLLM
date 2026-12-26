@@ -1,0 +1,31 @@
+{
+ "order": "0144",
+ "what": "kbtxt's fiction, by a signal calibrated on books' split (fiction against factual_books, history, general_science, religion, political_science, philosophy, psychology, health, art, reference)",
+ "window_bytes": 65536,
+ "calibration": {
+  "fiction": 396,
+  "factual": 394,
+  "precision": 0.903,
+  "recall": 0.891,
+  "accuracy": 0.897
+ },
+ "root": {
+  "files": 2157,
+  "fiction_files": 840,
+  "too_short": 45,
+  "bytes": 1499300244,
+  "fiction_bytes": 360122273,
+  "fiction_share_of_bytes": 0.24,
+  "fiction_tokens_est": 81505469
+ },
+ "subfolders": {
+  "files": 565,
+  "fiction_files": 405,
+  "too_short": 12,
+  "bytes": 368669552,
+  "fiction_bytes": 271413956,
+  "fiction_share_of_bytes": 0.736,
+  "fiction_tokens_est": 61428363
+ },
+ "in_the_shard": "the root's files: the order counts kbtxt at 2,157 files; whether the subfolders' files are in the shard is not settled here"
+}

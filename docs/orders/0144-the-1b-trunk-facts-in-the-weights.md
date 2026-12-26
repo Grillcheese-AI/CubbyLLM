@@ -54,6 +54,36 @@ gravity on Earth: that half is 0145).
      build; plus the two held-out frames for every shown fact.
    - **Filters:** 0142's (the WorldReasoner canary, third-party model names, the licence allowlist).
    - FactSense's English and French sentences for the same statements stay in `unified`, as natural wording.
+   - **The small session's development facts** (Code A, proposed 2026-12-25 for Cowork's ruling; nothing is built
+     before it):
+     - **Which entities:** 21,500, drawn by a seeded hash of the item id (seed 144) from the top 200,000 of the
+       sitelinks ranking, so they are about as well known as the main set's. The long run trains a new model from
+       scratch on its own corpus, so these entities may also be in its main set: what the small session shows
+       reaches no read of the long run.
+     - **Three tiers of 6,500 entities**, at 30, 60 and 100 exposures a fact. There are about 39,300 facts a tier, at
+       the pilot's 6.05 facts an entity. Each tier splits:
+       - half shown in English and French;
+       - a quarter in English only and a quarter in French only, for the read "shown in one language, asked in the
+         other". An entity with a fact lacking a French label goes to English only.
+     - **2,000 entities never shown** (about 12,100 facts), the read's unknown side.
+     - **Wordings:** the training frames cycle over a fact's exposures; the 2 held-out frames a property a language
+       are the read's.
+     - **Its tokens:** about 15 a mention.
+       - A worded fact averages 12.3 tokens in English and 14.2 in French (the frames sample,
+         `validation/logs/frames_0144_sample_2026-12-24.md`).
+       - The separator and the document's world line and end add about 1.8, at one entity a document.
+       - The three tiers make 7.47M mentions, so about 112M tokens.
+     - **The share at the pair's tokens:**
+       - **The pair's tokens:** 3 hours an arm at the plan's rate. That rate is not measured yet.
+         - The 450M trained at 68,026 tok/s, 36.9% MFU, on this card
+           (`validation/logs/_spatial_run4_train_head.log`).
+         - The pair's trunk costs about 1.12 GFLOP a token, the same for both arms: the separate table's lookup is no
+           matmul.
+         - At 25%, 30% and 35% MFU, an arm reads 1.21B, 1.45B or 1.69B tokens.
+       - **The share:** 9.3%, 7.7% or 6.6%, against the 8% planning number.
+       - The exposures are fixed, not the share: a slower card raises the share, and a faster one lowers it.
+       - Entities lower in the ranking may hold fewer facts. The build reports its own counts, and the share at the
+         measured rate.
 3. **World lines and creative text:**
    - **Every document starts with one plain-text line naming its world, fixed by source here before the build:**
      `world: reality` (Wikipedia, entity lines, the facts shard, news, papers), `world: fiction` (novels, plays,
@@ -523,6 +553,18 @@ is written here before the port's bench gives the real figure.
   the port at CubbyLLM `0ba9b7df` and grilly2 `c7ae6f5`.
 - **If int8 is the serving path,** the trained trunk's int8 output is checked against its float32 on the trunk's
   own evaluations before anything is served from it.
+- **The line's read (Cowork, 2026-12-25, 21:22, on Code A's `323d7196`): met.** At prompt 1,024 the approved 1B
+  (base-v2 in grilly2) decodes at 31.97 ms a token in float32 and 24.48 in int8. The line
+  is 33.57, from the same day's control at 22.38 (0071 measured 22.35). It passes in float32, so float32 can serve.
+  Cowork checked the medians in the log. The read ran on a quiet machine from a clean worktree at CubbyLLM
+  `0ba9b7df` and grilly2 `c7ae6f5`. The two void reads (20:00 and 20:57) are in the log with their reasons; neither
+  is judged. The size rule's decode condition is met, so the trunk trained is the approved 1B, not the ~700M
+  fallback (25.09 ms float32).
+  - Corrected 21:51, same day: the line first gave 1,231,741,016 parameters. That is the count of grilly2's
+    graph, which holds the tied table twice, once as the head (128,000 x 1,536). The trained model has
+    1,035,041,296 (corrected again 22:18: Code A's count by `params_of` on the meta device, the order's own table
+    and the log's `base_v2.total`; 1,035,133,016 also counted the frozen router and a difference in the bench's
+    random-init config).
 
 ## Out of scope
 - The reality world's laws and the imagine-or-build split (0145).
@@ -1086,3 +1128,96 @@ is written here before the port's bench gives the real figure.
   - **Not measured here:** base-v2's own extra ops (the conv's taps, the gate, the GQA repeat) and its anchors'
     2,048-token rings. The real figure comes from the port (`code-a/0144-base-v2` in grilly2, local), after parity at
     d 512, L 8.
+- **Item 6's speed on the home card: base-v2 itself, the line's read** (Code A, 2026-12-25 21:15-21:18, under the
+  card's lock. Log [`decode_base_v2_0144_2026-12-25.json`](../../validation/logs/decode_base_v2_0144_2026-12-25.json)):
+  - **What ran:** base-v2 ported to grilly2, at the approved shape and the fallback, on random weights. The port is
+    grilly2 `c7ae6f5`, on the local branch `code-a/0144-base-v2`; the bench is CubbyLLM `0ba9b7df`, from a clean
+    worktree. The control is the 450M's own shape. The port has GQA, the three anchors at 2,048 and 0108's MinGRU
+    (conv 4, the SiLU gate, the trimmed SwiGLU). The head is written untied, as the export writes the tied table,
+    so the parameter count shows it twice: 1,231.7M and 851.9M here, for 1,035M and 688M.
+  - **Parity before it:** the logits match CubbyLLM's own torch model through the export. At d 512, L 8 the
+    largest difference was 4.46e-3, against a bound of 1.36e-2; decode against the forward, 6.6e-4. Breaking any
+    piece fails it (`tests/model/test_export_grilly_v2.py`, `0ba9b7df`).
+  - **Method:** 0071's, as the stand-in's: greedy, batch 1, no EOS, (t(65) − t(1)) / 64, the median of 5 rounds,
+    prompts of 32 and 1,024 interleaved, float32 then int8 weight-only.
+  - **Quiet:** Code B and Code C were warned at 21:14. No other session's job ran, polled every 5 seconds from
+    21:15:51 to 21:18:23. The control gave 22.38 ms, against 0071's 22.35.
+  - **ms a token** (prompt 32 / prompt 1,024; ratio to the control's float32 at 1,024):
+
+    | shape | float32 | int8 |
+    |---|---|---|
+    | the approved 1B (d 1,536, L 30) | **31.78 / 31.97 (1.43)** | **24.28 / 24.48 (1.09)** |
+    | the ~700M fallback (d 1,280, L 27) | 24.62 / 25.09 (1.12) | 20.72 / 20.44 (0.91) |
+    | the 450M's shape (the control) | 21.97 / 22.38 (1.00) | 15.14 / 14.91 (0.67) |
+
+  - **Against the line** (1.5 times the control's float32 at prompt 1,024 = 33.57 ms): **the 1B passes in
+    float32, at 31.97 ms (1.43), and in int8, at 24.48 ms.** Its int8 against the control's int8 is 1.64,
+    reported and not judged. Rounds spread by at most 1.5 ms within an arm.
+  - **The two void reads,** kept in the same log with their reasons:
+    - 20:00, beside Code B's reserve read and a test suite: control 25.50; the 1B 37.57 float32, 28.31 int8.
+    - 20:57, beside Code C's suite (20:57:30 to 21:04:05): control 23.28; the 1B 33.64, 26.30.
+  - **Against the stand-in:** base-v2 costs 1.43 times the control, where the stand-in cost 1.15. Its extra small
+    ops on the 20 MinGRU layers (the conv's step, the gate, the projection's narrows) each add a dispatch, on a
+    card where decode speed follows dispatches. The lever, fusing the conv step and splitting the projection once,
+    comes next on the same branch, parity first. It reports beside this figure and does not re-judge it.
+- **The lever: the MinGRU step as one fused kernel, read beside the line's figure** (Code A, 2026-12-25 21:35-21:38,
+  under the card's lock. Log [`decode_base_v2_fused_0144_2026-12-25.json`](../../validation/logs/decode_base_v2_fused_0144_2026-12-25.json)):
+  - **What changed:** grilly2 `ec840b7`, on `c7ae6f5`'s port, on the local branch.
+    - The conv, the recurrence and the gate run as one `_C.fused` kernel, the graph `grilly.compile` builds, with
+      its node list built once per layer.
+    - The past values are a list per layer, so the shift copies nothing, and the taps are read once.
+    - The step is the projection, four reads and that kernel, where it was about 33 ops.
+    - The 450M's own path is unchanged.
+  - **Parity before it:** CubbyLLM's export test through the port (`2d89cf28`) gives the same largest differences
+    as the op-by-op step, to the digits printed (d 512, L 8: decode against the forward 6.60e-4). grilly2's tests
+    pass: 9 for base-v2 (two new: selected rows, and later tokens reuse the step's kernel) and the 450M's 31.
+  - **Quiet:** warned at 21:34, after Code C's seat diagnostic. Nothing else ran from 21:35:54 to 21:38:12. The
+    control gave 22.38 ms, as at 21:15.
+  - **ms a token** (prompt 32 / prompt 1,024; ratio to the control's float32 at 1,024), with the line's read
+    beside it:
+
+    | shape | float32, fused | float32, line's read | int8, fused | int8, line's read |
+    |---|---|---|---|---|
+    | the approved 1B | **26.17 / 26.65 (1.19)** | 31.78 / 31.97 (1.43) | **18.28 / 18.02 (0.81)** | 24.28 / 24.48 (1.09) |
+    | the ~700M fallback | 19.93 / 19.76 (0.88) | 24.62 / 25.09 (1.12) | 15.33 / 15.49 (0.69) | 20.72 / 20.44 (0.91) |
+    | the 450M's shape (control) | 22.46 / 22.38 (1.00) | 21.97 / 22.38 (1.00) | 15.06 / 14.74 | 15.14 / 14.91 |
+
+  - **What it says:** the fused step takes 5.3 ms a token off the 1B in float32 (17%) and 6.5 ms in int8 (26%).
+    In int8 the 1B decodes faster than the 450M does in float32 today. It does not re-judge the line; the line was
+    read at 21:15 and is met.
+- **A trained checkpoint into grilly2** (Code A, 2026-12-25, `6070b889`; Cowork's 21:40): the trainer's own file
+  goes through `export_base.py`, into grilly2 by the seat's loader, held to the torch model's logits.
+  `tests/model/test_export_ckpt_0144.py` gives the largest logit difference, prompt / decode against the forward:
+  - the tied arm, resume form: 3.7e-6 / 1.7e-6;
+  - the separate arm, final form: 2.4e-5 / 2.6e-5;
+  - a run with 0146's head: 4.8e-6 / 8.4e-6, with the head's tensors left out and named in `config.json`'s
+    `source.left_out`;
+  - and a head checkpoint whose trunk does not match is refused.
+  - Found on the way, both fixed: a 0146 checkpoint could not be exported (`load_base` refuses its parameter
+    count, so `export_base.load_trunk` loads the trunk by position, every shape checked). And `source.tokens` was
+    always empty: the exporter read `tokens`, and the trainer writes `tokens_seen`.
+- **The kit at the approved shape, offline** (Code A, 2026-12-25; Cowork's 21:52. Log
+  [`kit_sizes_0144_2026-12-25.json`](../../validation/logs/kit_sizes_0144_2026-12-25.json), from
+  `validation/pod/kit_0144_sizes.py`, which counts each run of the plan on the trainer's own model, on the meta
+  device):
+  - **The checkpoint at the approved shape:** 1,035,041,296 trained parameters (`params_of`), plus the frozen
+    router's 99,144 saved beside them. A slot (fp32 weights and AdamW's two moments) is 12.42 GB; a final (no
+    optimizer) is 4.14 GB. The 1B trains only in the rate phase's resume check this session. The pair's arms are
+    2.19 GB (tied) and 3.37 GB (separate) a slot, and the qFHRR block's runs (d 512, L 8) are 1.09 GB.
+  - **The upload against the slot:** the kit assumes no throughput. A slot is rewritten two slots after it lands,
+    so its upload has 2 x `CB_CKPT_MIN`. At the plan's 30 minutes, the largest slot that lands this session
+    (separate, 3.37 GB) needs 0.9 MB/s. The 1B's 12.42 GB in the long run would need 3.5 MB/s. At the box's 50 Gbps
+    line rate, 12.42 GB is about 2 s. In the resume check (2-minute slots), the 1B's slot needs 51.8 MB/s to be up
+    before it is rewritten. If it is slower, the copy on S3 can be torn, but nothing reads it: a new box fetches
+    slots only for the arm under way (`state["arm"]`), which the pair sets and the resume check does not.
+  - **The box's disk:** the g7e.2xlarge has one 1.9 TB NVMe (AWS's G7e page, read 2026-12-25). The session's
+    checkpoints, none deleted, come to at most 183.7 GB (196.1 GB while a save is written). The kit's disk check
+    keeps a 100 GiB spare (`pod_phases.DISK_SPARE_GB`) above 1.2 times the inputs, which is less than the session
+    writes. On this box that cannot bind: it would take inputs of about 1.4 TB.
+  - **The micro-batch** stays the box's to bench (the rate phase).
+  - **The smoke now trains base-v2** (`kit_0144_train.smoke_plan`). Until now the smoke replaced the plan's base
+    with the older tiny trunk, so it trained neither GQA, the anchors, the conv nor the gate. It now takes the
+    plan's base with tiny sizes over it: 4 heads over 1, L 7, with one anchor (layer 6), tied in the approved shape
+    and the tied arm. The resume, the pair and the qFHRR block run end to end on it (`test_kit_0144*`,
+    `test_kit_0146_facts`, `test_pair_batches_0144`, `test_pod_remote`, `test_stage_drop_0144`: 40 passed, under
+    the card's lock).

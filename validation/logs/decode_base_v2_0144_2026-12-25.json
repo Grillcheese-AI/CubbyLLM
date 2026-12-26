@@ -1,0 +1,314 @@
+{
+ "order": "0144",
+ "what": "decode ms a token on the home card, grilly2's present Cubby model as a stand-in for base-v2 at the approved shape and the fallback, random weights",
+ "method": "greedy, batch 1, no EOS; (t(1+N) - t(1)) / N; median over rounds, prompts interleaved; float32, then int8 weight-only in place (every Linear, the head included)",
+ "stand_in": "the stand-in shapes: full KV heads, one 512 window, MinGRU without conv or output gate, separate head: matmul weights 4.2% over base-v2's trunk, same head, same layer count",
+ "line": "Cowork, 0144 (77e733c8): the approved 1B, float32, batch 1, prompt 1,024, at most 1.5 times the 450M's on the same day; int8 meeting it makes int8 the serving path",
+ "control": "0071's 22.35 ms (the 450M's real export, prompt 32, 64 new, 2026-11-12)",
+ "grilly2": "c7ae6f5 cubby: base-v2 (CubbyLLM's order 0144): grouped-query attention, anchor layers, and order 0108's MinGRU with a conv and an output gate",
+ "machine": "Windows-11-10.0.26340-SP0",
+ "date": "2026-12-25 21:16:28",
+ "shapes": {
+  "base450m": {
+   "kind": "control",
+   "config": {
+    "vocab_size": 128000,
+    "vocab_real": 127996,
+    "window": 512,
+    "attn_every": 3,
+    "hidden_size": 1024,
+    "num_hidden_layers": 32,
+    "num_attention_heads": 4,
+    "ffn_mult": 2,
+    "gen_layers": 32
+   },
+   "params": 576279384,
+   "build_s": 4.0,
+   "new_tokens": 64,
+   "rounds": 5,
+   "prompt_tokens": [
+    32,
+    1024
+   ],
+   "base_v2": null,
+   "float32": {
+    "step_ms_each_round": {
+     "32": [
+      21.876076562421076,
+      22.43500624945227,
+      21.972712499973568,
+      21.806728124829533,
+      22.397806249955465
+     ],
+     "1024": [
+      22.48761562486834,
+      22.38309218773793,
+      22.131164062557218,
+      23.088989062671317,
+      22.065862500312505
+     ]
+    },
+    "step_ms_median": {
+     "32": 21.972712499973568,
+     "1024": 22.38309218773793
+    }
+   },
+   "int8_quantize_s": 0.1,
+   "int8": {
+    "step_ms_each_round": {
+     "32": [
+      15.348328125128319,
+      15.715057812030864,
+      15.10990468750606,
+      15.114120312773593,
+      15.13930312512457
+     ],
+     "1024": [
+      14.797887499753415,
+      14.93011406273581,
+      14.911107812167756,
+      14.705985937780497,
+      15.434292187364917
+     ]
+    },
+    "step_ms_median": {
+     "32": 15.13930312512457,
+     "1024": 14.911107812167756
+    }
+   }
+  },
+  "approved_v2": {
+   "kind": "base-v2 (the port)",
+   "config": {
+    "vocab_size": 128000,
+    "vocab_real": 127996,
+    "window": 512,
+    "attn_every": 3,
+    "hidden_size": 1536,
+    "num_hidden_layers": 30,
+    "num_attention_heads": 24,
+    "ffn_mult": 3,
+    "anchor_every": 3,
+    "anchor_window": 2048,
+    "conv": 4,
+    "out_gate": "silu",
+    "num_key_value_heads": 6,
+    "ffn_hidden_mingru": 4096
+   },
+   "params": 1231741016,
+   "build_s": 7.4,
+   "new_tokens": 64,
+   "rounds": 5,
+   "prompt_tokens": [
+    32,
+    1024
+   ],
+   "base_v2": {
+    "total": 1035041296,
+    "non_embedding": 838433296,
+    "kv_heads": 6
+   },
+   "float32": {
+    "step_ms_each_round": {
+     "32": [
+      31.791746875114768,
+      31.661910937600624,
+      31.497824999860313,
+      31.781585937551426,
+      32.12937812486416
+     ],
+     "1024": [
+      32.17238906245257,
+      31.84203906221228,
+      31.878729687832674,
+      31.965204687821824,
+      32.40220468751431
+     ]
+    },
+    "step_ms_median": {
+     "32": 31.781585937551426,
+     "1024": 31.965204687821824
+    }
+   },
+   "int8_quantize_s": 0.1,
+   "int8": {
+    "step_ms_each_round": {
+     "32": [
+      24.18987968712827,
+      24.23324999972465,
+      24.284164062464697,
+      24.91771718723612,
+      25.668481250249897
+     ],
+     "1024": [
+      25.703010937377258,
+      25.014946874307498,
+      24.475442187849694,
+      24.430699999811623,
+      24.199303124987637
+     ]
+    },
+    "step_ms_median": {
+     "32": 24.284164062464697,
+     "1024": 24.475442187849694
+    }
+   }
+  },
+  "fallback_v2": {
+   "kind": "base-v2 (the port)",
+   "config": {
+    "vocab_size": 128000,
+    "vocab_real": 127996,
+    "window": 512,
+    "attn_every": 3,
+    "hidden_size": 1280,
+    "num_hidden_layers": 27,
+    "num_attention_heads": 20,
+    "ffn_mult": 3,
+    "anchor_every": 3,
+    "anchor_window": 2048,
+    "conv": 4,
+    "out_gate": "silu",
+    "num_key_value_heads": 5,
+    "ffn_hidden_mingru": 3413
+   },
+   "params": 851934296,
+   "build_s": 5.4,
+   "new_tokens": 64,
+   "rounds": 5,
+   "prompt_tokens": [
+    32,
+    1024
+   ],
+   "base_v2": {
+    "total": 688018192,
+    "non_embedding": 524178192,
+    "kv_heads": 5
+   },
+   "float32": {
+    "step_ms_each_round": {
+     "32": [
+      24.621249999654538,
+      24.742699999933393,
+      24.65479687498373,
+      24.621253124678333,
+      24.612189062736434
+     ],
+     "1024": [
+      24.796539062208467,
+      25.270903124692268,
+      24.84406406256312,
+      25.087121875003504,
+      25.085084374950384
+     ]
+    },
+    "step_ms_median": {
+     "32": 24.621253124678333,
+     "1024": 25.085084374950384
+    }
+   },
+   "int8_quantize_s": 0.1,
+   "int8": {
+    "step_ms_each_round": {
+     "32": [
+      20.78468125046129,
+      20.950389062363683,
+      20.237253124378185,
+      20.213424999383278,
+      20.719884375012043
+     ],
+     "1024": [
+      20.988482812754228,
+      20.368498437619564,
+      20.61915781268908,
+      20.36577812532414,
+      20.437262499399367
+     ]
+    },
+    "step_ms_median": {
+     "32": 20.719884375012043,
+     "1024": 20.437262499399367
+    }
+   }
+  }
+ },
+ "read": {
+  "_added": "after the run, by Code A (2026-12-25 21:20): the conditions and the two void reads; the measured fields above are unchanged",
+  "code": "CubbyLLM 0ba9b7df from a clean worktree; grilly2 c7ae6f5 (local branch code-a/0144-base-v2)",
+  "quiet": "Code B and Code C warned at 21:14; no other session's job seen, polled every 5 s from 21:15:51 to 21:18:23",
+  "line": "Cowork, 0144 (77e733c8, acaea29b): the 1B at most 1.5 times the 450M's float32 at prompt 1,024 the same day, by its float32 or its int8; this read is the line's, the two below are void",
+  "void_reads": {
+   "2026-12-25 20:00": {
+    "why": "Code B's reserve read (three CPU workers, 19:56-20:53) and another session's pytest ran beside it",
+    "medians": {
+     "base450m": {
+      "float32": {
+       "32": 25.098112500018033,
+       "1024": 25.502990624772792
+      },
+      "int8": {
+       "32": 18.018100000062987,
+       "1024": 18.024560937419665
+      }
+     },
+     "approved_v2": {
+      "float32": {
+       "32": 36.35180937499172,
+       "1024": 37.57142187487261
+      },
+      "int8": {
+       "32": 28.364290624949717,
+       "1024": 28.310259375075475
+      }
+     },
+     "fallback_v2": {
+      "float32": {
+       "32": 32.07284375002928,
+       "1024": 30.08613437486929
+      },
+      "int8": {
+       "32": 24.208439062476828,
+       "1024": 23.93295156230124
+      }
+     }
+    }
+   },
+   "2026-12-25 20:57": {
+    "why": "Code C's suite ran from 20:57:30 to 21:04:05, beside it",
+    "medians": {
+     "base450m": {
+      "float32": {
+       "32": 23.632437500054948,
+       "1024": 23.276210937638098
+      },
+      "int8": {
+       "32": 15.462617187495198,
+       "1024": 15.33329687481455
+      }
+     },
+     "approved_v2": {
+      "float32": {
+       "32": 33.66752656211247,
+       "1024": 33.63503437503823
+      },
+      "int8": {
+       "32": 26.29778281243489,
+       "1024": 26.298809375020937
+      }
+     },
+     "fallback_v2": {
+      "float32": {
+       "32": 26.3953640624095,
+       "1024": 26.72897499996907
+      },
+      "int8": {
+       "32": 22.25031406214839,
+       "1024": 21.960909375138726
+      }
+     }
+    }
+   }
+  }
+ },
+ "_corrected": "2026-12-25 21:30, Code A, on Cowork's 21:22 note: this log is base-v2's port in grilly2 at c7ae6f5 (the approved shape and the fallback, kind 'base-v2 (the port)'), with the 450M's shape as the control; it holds no stand-in shape. The header's 'what' and 'stand_in' fields above were written by the bench for the first shape it ran (the control) and describe the stand-in read (decode_standin_0144_2026-12-25.json); they are wrong here and left as written. The measured fields are unchanged. The bench now writes them from the kinds the log holds."
+}

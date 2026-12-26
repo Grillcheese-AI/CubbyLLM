@@ -45,9 +45,13 @@ from cubbyllm.ops import grilly_seats  # noqa: E402
 __wiring__ = "STANDALONE"
 
 COMMON = {"vocab_size": 128000, "vocab_real": 127996, "window": 512, "attn_every": 3}
+#: gen_layers: the generator's layer table has a row a layer, as build_model makes it (only row 0 is read, so the
+#: timing is the same without; the logs of 2026-12-25 left it at 1 and counted 29 x 256 fewer for the 1B)
 SHAPES = {
-    "approved": {"hidden_size": 1536, "num_hidden_layers": 30, "num_attention_heads": 24, "ffn_mult": 3},
-    "fallback": {"hidden_size": 1280, "num_hidden_layers": 27, "num_attention_heads": 20, "ffn_mult": 3},
+    "approved": {"hidden_size": 1536, "num_hidden_layers": 30, "num_attention_heads": 24, "ffn_mult": 3,
+                 "gen_layers": 30},
+    "fallback": {"hidden_size": 1280, "num_hidden_layers": 27, "num_attention_heads": 20, "ffn_mult": 3,
+                 "gen_layers": 27},
     "base450m": {"hidden_size": 1024, "num_hidden_layers": 32, "num_attention_heads": 4, "ffn_mult": 2,
                  "gen_layers": 32},
 }
@@ -97,18 +101,32 @@ def count(model) -> int:
     return sum(int(p.numel()) for p in model.parameters())
 
 
-def header(g, real: bool) -> dict:
+STAND_IN = ("the stand-in shapes: full KV heads, one 512 window, MinGRU without conv or output gate, separate "
+            "head: matmul weights 4.2% over base-v2's trunk, same head, same layer count")
+
+
+def describe(doc: dict) -> None:
+    """``what`` and ``stand_in`` from the kinds the log holds, rewritten at each write, so they don't depend on
+    which shape ran first (the 21:15 read's header named the stand-in because the control ran first)."""
+    kinds = {r.get("kind", "stand-in") for r in doc["shapes"].values()}
+    built = [w for k, w in (("base-v2 (the port)", "base-v2 in grilly2 (the port)"),
+                            ("stand-in", "grilly2's present Cubby model as a stand-in for base-v2")) if k in kinds]
+    doc["what"] = ("decode ms a token on the home card, random weights: " + " and ".join(built)
+                   + " at the approved shape and the fallback, the 450M's shape as the control" if built else
+                   "decode ms a token on the home card, random weights: the 450M's shape alone (the control)")
+    if "stand-in" in kinds:
+        doc["stand_in"] = STAND_IN
+    else:
+        doc.pop("stand_in", None)
+
+
+def header(g) -> dict:
     g2 = Path(g.__file__).resolve().parents[2]
     head = subprocess.run(["git", "-C", str(g2), "log", "-1", "--format=%h %s"], capture_output=True,
                           text=True).stdout.strip()
-    what = ("decode ms a token on the home card, base-v2 in grilly2 (the port) at the approved shape and the "
-            "fallback, random weights" if real else "decode ms a token on the home card, grilly2's present Cubby "
-            "model as a stand-in for base-v2 at the approved shape and the fallback, random weights")
-    return {"order": "0144", "what": what,
+    return {"order": "0144", "what": "",
             "method": "greedy, batch 1, no EOS; (t(1+N) - t(1)) / N; median over rounds, prompts interleaved; "
             "float32, then int8 weight-only in place (every Linear, the head included)",
-            "stand_in": "the stand-in shapes: full KV heads, one 512 window, MinGRU without conv or output gate, "
-            "separate head: matmul weights 4.2% over base-v2's trunk, same head, same layer count",
             "line": "Cowork, 0144 (77e733c8): the approved 1B, float32, batch 1, prompt 1,024, at most 1.5 times "
             "the 450M's on the same day; int8 meeting it makes int8 the serving path",
             "control": "0071's 22.35 ms (the 450M's real export, prompt 32, 64 new, 2026-11-12)",
@@ -146,8 +164,9 @@ def main() -> int:
     except Paused as e:
         res["paused"], code = str(e), 2
     out = Path(a.out)
-    doc = json.loads(out.read_text(encoding="utf-8")) if out.exists() else header(g, a.shape.endswith("_v2"))
+    doc = json.loads(out.read_text(encoding="utf-8")) if out.exists() else header(g)
     doc["shapes"][a.shape] = res
+    describe(doc)
     out.write_text(json.dumps(doc, indent=1), encoding="utf-8")
     print(json.dumps({a.shape: {k: res[k]["step_ms_median"] for k in ("float32", "int8") if k in res}}, indent=1))
     return code

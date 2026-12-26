@@ -1,0 +1,240 @@
+{
+ "order": "0144",
+ "what": "decode ms a token on the home card, random weights: base-v2 in grilly2 (the port) at the approved shape and the fallback, the 450M's shape as the control",
+ "method": "greedy, batch 1, no EOS; (t(1+N) - t(1)) / N; median over rounds, prompts interleaved; float32, then int8 weight-only in place (every Linear, the head included)",
+ "line": "Cowork, 0144 (77e733c8): the approved 1B, float32, batch 1, prompt 1,024, at most 1.5 times the 450M's on the same day; int8 meeting it makes int8 the serving path",
+ "control": "0071's 22.35 ms (the 450M's real export, prompt 32, 64 new, 2026-11-12)",
+ "grilly2": "ec840b7 cubby_v2: the MinGRU decode step's conv, recurrence and gate as one fused kernel (CubbyLLM's order 0144, the lever)",
+ "machine": "Windows-11-10.0.26340-SP0",
+ "date": "2026-12-25 21:36:31",
+ "shapes": {
+  "base450m": {
+   "kind": "control",
+   "config": {
+    "vocab_size": 128000,
+    "vocab_real": 127996,
+    "window": 512,
+    "attn_every": 3,
+    "hidden_size": 1024,
+    "num_hidden_layers": 32,
+    "num_attention_heads": 4,
+    "ffn_mult": 2,
+    "gen_layers": 32
+   },
+   "params": 576279384,
+   "build_s": 3.9,
+   "new_tokens": 64,
+   "rounds": 5,
+   "prompt_tokens": [
+    32,
+    1024
+   ],
+   "base_v2": null,
+   "float32": {
+    "step_ms_each_round": {
+     "32": [
+      22.237212499931047,
+      23.052970312619436,
+      22.461556250163994,
+      22.79166249991249,
+      22.27641874969777
+     ],
+     "1024": [
+      23.05257031275687,
+      22.32863593735601,
+      22.38057812473926,
+      22.583128125006624,
+      22.075874999700318
+     ]
+    },
+    "step_ms_median": {
+     "32": 22.461556250163994,
+     "1024": 22.38057812473926
+    }
+   },
+   "int8_quantize_s": 0.1,
+   "int8": {
+    "step_ms_each_round": {
+     "32": [
+      15.384967187856091,
+      15.316337499371002,
+      15.059173437293794,
+      14.34913749972111,
+      14.327495312500105
+     ],
+     "1024": [
+      14.992534375323885,
+      15.01918281246617,
+      14.530862500123476,
+      14.458556250247057,
+      14.73924843730856
+     ]
+    },
+    "step_ms_median": {
+     "32": 15.059173437293794,
+     "1024": 14.73924843730856
+    }
+   }
+  },
+  "approved_v2": {
+   "kind": "base-v2 (the port)",
+   "config": {
+    "vocab_size": 128000,
+    "vocab_real": 127996,
+    "window": 512,
+    "attn_every": 3,
+    "hidden_size": 1536,
+    "num_hidden_layers": 30,
+    "num_attention_heads": 24,
+    "ffn_mult": 3,
+    "anchor_every": 3,
+    "anchor_window": 2048,
+    "conv": 4,
+    "out_gate": "silu",
+    "num_key_value_heads": 6,
+    "ffn_hidden_mingru": 4096
+   },
+   "params": 1231741016,
+   "build_s": 7.2,
+   "new_tokens": 64,
+   "rounds": 5,
+   "prompt_tokens": [
+    32,
+    1024
+   ],
+   "base_v2": {
+    "total": 1035041296,
+    "non_embedding": 838433296,
+    "kv_heads": 6
+   },
+   "float32": {
+    "step_ms_each_round": {
+     "32": [
+      26.186360937572317,
+      26.18847499934418,
+      26.025765625036,
+      26.090587500220863,
+      26.170095312409103
+     ],
+     "1024": [
+      26.920401563074847,
+      26.702039062911354,
+      26.638939062650024,
+      26.654118750229827,
+      26.357098437529203
+     ]
+    },
+    "step_ms_median": {
+     "32": 26.170095312409103,
+     "1024": 26.654118750229827
+    }
+   },
+   "int8_quantize_s": 0.1,
+   "int8": {
+    "step_ms_each_round": {
+     "32": [
+      18.517035937748005,
+      18.276050000167743,
+      18.06486718760425,
+      18.484923437881662,
+      17.83735781282303
+     ],
+     "1024": [
+      18.469345312496444,
+      18.019676562289533,
+      17.832375000125467,
+      18.13542656282152,
+      17.77482343777592
+     ]
+    },
+    "step_ms_median": {
+     "32": 18.276050000167743,
+     "1024": 18.019676562289533
+    }
+   }
+  },
+  "fallback_v2": {
+   "kind": "base-v2 (the port)",
+   "config": {
+    "vocab_size": 128000,
+    "vocab_real": 127996,
+    "window": 512,
+    "attn_every": 3,
+    "hidden_size": 1280,
+    "num_hidden_layers": 27,
+    "num_attention_heads": 20,
+    "ffn_mult": 3,
+    "anchor_every": 3,
+    "anchor_window": 2048,
+    "conv": 4,
+    "out_gate": "silu",
+    "num_key_value_heads": 5,
+    "ffn_hidden_mingru": 3413
+   },
+   "params": 851934296,
+   "build_s": 5.3,
+   "new_tokens": 64,
+   "rounds": 5,
+   "prompt_tokens": [
+    32,
+    1024
+   ],
+   "base_v2": {
+    "total": 688018192,
+    "non_embedding": 524178192,
+    "kv_heads": 5
+   },
+   "float32": {
+    "step_ms_each_round": {
+     "32": [
+      20.121007812576863,
+      20.14010312495884,
+      19.930059374928533,
+      19.355535937393142,
+      19.34669687443602
+     ],
+     "1024": [
+      20.399260937210784,
+      20.17023593725753,
+      19.489373437409085,
+      19.559132812901225,
+      19.7558671875413
+     ]
+    },
+    "step_ms_median": {
+     "32": 19.930059374928533,
+     "1024": 19.7558671875413
+    }
+   },
+   "int8_quantize_s": 0.1,
+   "int8": {
+    "step_ms_each_round": {
+     "32": [
+      15.26293593678929,
+      15.289478124941525,
+      15.39233593712197,
+      15.40938437483419,
+      15.334335937950527
+     ],
+     "1024": [
+      15.288253124708717,
+      15.520095312695048,
+      15.488071875552123,
+      15.917967187306203,
+      15.343970312642341
+     ]
+    },
+    "step_ms_median": {
+     "32": 15.334335937950527,
+     "1024": 15.488071875552123
+    }
+   }
+  }
+ },
+ "read": {
+  "_added": "after the run, by Code A (2026-12-25 21:40); the measured fields above are unchanged",
+  "code": "CubbyLLM 2d89cf28 from a clean worktree; grilly2 ec840b7 (local branch code-a/0144-base-v2): the MinGRU decode step's conv, recurrence and gate as one fused kernel, on c7ae6f5's port",
+  "quiet": "Code B and Code C warned at 21:34, after Code C's seat diagnostic; no other session's job seen, polled every 5 s from 21:35:54 to 21:38:12",
+  "beside": "the line's read (decode_base_v2_0144_2026-12-25.json, c7ae6f5, 21:15): it does not re-judge the line"
+ }
+}

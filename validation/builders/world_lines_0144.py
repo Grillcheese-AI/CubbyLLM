@@ -11,8 +11,12 @@ each document ended by ``</s>``) is rewritten with the line's ids at the start o
   occurs exactly once per document, and no other world's line occurs at all. The build runs it on each shard it
   writes and stops on a failure.
 
-**The mapping is proposed, not approved** (Code A, 2026-12-24, in the inbox for Cowork): until Cowork's yes, no shard
-is rewritten at size.
+**The mapping is approved** (Cowork, 2026-12-25 22:25, as it applies 0144's own rule), with ``kbtxt`` sent to web: it
+holds fiction (about 24% of its bytes, 840 of its 2,157 files, by a signal calibrated on ``books``' split at 0.90
+precision and 0.89 recall; ``validation/builders/kbtxt_fiction_0144.py``, log
+``validation/logs/kbtxt_fiction_0144_2026-12-25.json``). A split by that signal would call about a tenth of its fiction
+real, so the shard goes whole to web, the world of sources that mix both. ``commonsense`` (0142's shard) applies only
+once Nick has ruled on 0142's files; until then no shard of 0142's is built or staged.
 
 Wired: STANDALONE (the 0144 shard build; nothing in ``cubbyllm/`` imports it).
 """
@@ -23,9 +27,9 @@ import numpy as np
 __wiring__ = "STANDALONE"
 
 LINES = {w: f"world: {w}\n" for w in ("reality", "fiction", "web")}
-WORLDS = {  # proposed (Code A, 2026-12-24); the order fixes: Wikipedia, entity lines, facts, news, papers -> reality;
-    #         novels, plays, poems -> fiction; unified's general web -> web
-    "wiki_full": "reality", "wikipedia": "reality", "wikibooks": "reality", "kbtxt": "reality",
+WORLDS = {  # approved (Cowork, 2026-12-25 22:25); the order fixes: Wikipedia, entity lines, facts, news, papers ->
+    #         reality; novels, plays, poems -> fiction; unified's general web -> web. kbtxt -> web: it mixes both
+    "wiki_full": "reality", "wikipedia": "reality", "wikibooks": "reality", "kbtxt": "web",
     "verified_facts": "reality", "arxiv": "reality", "nemotron_legal": "reality",
     "facts": "reality", "entity_lines": "reality", "commonsense": "reality",
     "unified": "web", "fineweb_edu": "web", "nemotron_qa": "web", "pretrain_ext": "web",
