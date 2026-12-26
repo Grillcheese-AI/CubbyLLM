@@ -147,6 +147,15 @@ def pick(kept: list[dict], n: int = N, seed: int = SEED) -> list[dict]:
     return out
 
 
+def split_stated(kept: list[dict]) -> tuple[list[dict], list[dict]]:
+    """The rows the set may draw (their work states the fact: `world_leak_words_0144`), and the facts no edition
+    states, kept and read apart (Cowork, 04:13). A row with no ``stated`` mark predates the rule and counts as
+    stated."""
+    said = [f for f in kept if f.get("stated", True)]
+    keys = {fact_key(f) for f in said}
+    return said, [f for f in kept if fact_key(f) not in keys]
+
+
 def main(argv=None) -> int:
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     sub = ap.add_subparsers(dest="cmd", required=True)
@@ -155,6 +164,10 @@ def main(argv=None) -> int:
     c.add_argument("--items", default=None, help="the fictional Q-ids (entity_worlds_0144 --items)")
     c.add_argument("--log", default=None)
     c.add_argument("--window", type=int, default=WINDOW, help="characters, at most 1,000 (Cowork 03:43)")
+    m = sub.add_parser("stated", help="mark a candidates file by the statement rule (world_leak_words_0144)")
+    m.add_argument("--candidates", required=True)
+    m.add_argument("--out", required=True)
+    m.add_argument("--log", default=None)
     p = sub.add_parser("pick")
     p.add_argument("--kept", required=True)
     p.add_argument("--n", type=int, default=N)
@@ -165,10 +178,15 @@ def main(argv=None) -> int:
     if a.cmd == "candidates":
         import world_leak_works_0144 as WW
         return WW.candidates(a.out, a.items, a.log, a.window)
+    if a.cmd == "stated":
+        import world_leak_works_0144 as WW
+        return WW.annotate(a.candidates, a.out, a.log)
     from cubbyllm.local_paths import value
     kept = [json.loads(t) for t in open(a.kept, encoding="utf-8") if t.strip()]
-    order = pick(kept, len(kept))                  # the whole kept list in the pick's order: the set, then a reserve
+    said, apart = split_stated(kept)
+    order = pick(said, len(said))                  # the whole stated list in the pick's order: the set, then a reserve
     chosen, reserve = order[:a.n], order[a.n:]
+    apart = pick(apart, len(apart))
     qs = [q for f in chosen for q in questions(f)]
     out = a.set or os.path.join(value("CUBBY_DATASETS"), "benches", "world_leak_0144", "set.jsonl")
     os.makedirs(os.path.dirname(out), exist_ok=True)
@@ -179,7 +197,12 @@ def main(argv=None) -> int:
     # the reserve: a fact the screen of the staged shards finds is replaced by the next one here
     with open(os.path.join(os.path.dirname(out), "reserve.jsonl"), "w", encoding="utf-8") as f:
         f.writelines(json.dumps(x, ensure_ascii=False) + "\n" for x in reserve)
+    with open(os.path.join(os.path.dirname(out), "unstated.jsonl"), "w", encoding="utf-8") as f:   # read apart
+        f.writelines(json.dumps(x, ensure_ascii=False) + "\n" for x in apart)
+    with open(os.path.join(os.path.dirname(out), "questions_unstated.jsonl"), "w", encoding="utf-8") as f:
+        f.writelines(json.dumps(q, ensure_ascii=False) + "\n" for x in apart for q in questions(x))
     counts = {"kept": len(kept), "facts": len(chosen), "reserve": len(reserve), "questions": len(qs),
+              "unstated_facts": len(apart),
               "by_property": dict(collections.Counter(PIDS[f["pid"]] for f in chosen)),
               "by_lang": dict(collections.Counter(f["lang"] for f in chosen)),
               "by_tier": dict(collections.Counter(f["tier"] for f in chosen)),

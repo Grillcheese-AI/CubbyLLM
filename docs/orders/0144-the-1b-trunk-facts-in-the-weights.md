@@ -1459,6 +1459,34 @@ is written here before the port's bench gives the real figure.
       - The sample's passages stay local; the counts are the reading's.
     - **Next:** the screen on the 634 rows, then the count of facts kept. Under 100, it goes to Cowork before any
       draw.
+    - **The statement rule, written before it was applied** (Cowork, 04:13: "a candidate counts only if the work
+      states the relation near its names, within the same 1,000-character window"):
+      `validation/builders/world_leak_words_0144.py`.
+      - **The rule:** the work names the subject and the value within 1,000 characters of each other, and a word
+        of the fact's relation lies within 80 characters of one of those two names. The word is matched whole,
+        with case ignored.
+      - **The words** (`WORDS`), English, then French:
+        | relation | for | English | French |
+        |---|---|---|---|
+        | parent | father, mother, child | father, mother, son, daughter, child, children, sire, papa, mamma, parent, offspring, begot, begat | père, mère, fils, fille, enfant, maman |
+        | spouse | spouse | wife, husband, married, marry, marriage, wedded, wedding, wed, spouse, bride, bridegroom, widow, widower, consort | femme, épouse, époux, mari, marié, mariée, mariage, épousa, épouser, épousé, épousée, veuve, veuf |
+        | sibling | sibling | brother, sister, brethren, twin | frère, sœur (also soeur), jumeau, jumelle |
+        | kin | relative | uncle, aunt, nephew, niece, cousin, grandfather, grandmother, grandson, granddaughter, grandsire, grandchild, kinsman, kinswoman, kin, relation, relative, and the -in-law forms | oncle, tante, neveu, nièce, cousine, grand-père, grand-mère, petit-fils, petite-fille, beau-frère, belle-sœur, beau-père, belle-mère, gendre, bru, parente |
+        | dwelling | residence | lived, lives, live, living, dwelt, dwell, dwelling, resided, reside, residence, abode, home, house, settled | habite, habitait, habiter, habitant, demeure, demeurait, vivait, vivaient, résidait, résidence, domicile, logeait, maison |
+        | birth | birthplace | born, birth, native, birthplace, nativity | né, née, naquit, naissance, natal, natale, natif |
+        The plural forms are listed too (in the code).
+      - **The made cases** (`tests/builders/test_world_leak_words_0144.py`, 7):
+        - a stated pair is kept ("Old Priam's son, Democoon");
+        - names side by side are dropped ("Enter King Duncan, Malcolm, Donalbain");
+        - a word of another relation is no statement ("brother" for a spouse);
+        - French words count, and case is ignored;
+        - the word must be near a name, and the names within the window;
+        - a residence and a birthplace need their own words.
+      - **A word of another pair in the window: kept** (Code A's call). "Priam came with his son Hector, and Paris
+        stood by" passes for Priam and Paris: the rule can't tell whose son is meant without parsing. The fresh
+        seeded 15 after the filter counts how often that lets an unstated fact in.
+      - **The facts no edition states** are kept and read apart: `unstated.jsonl` and `questions_unstated.jsonl`,
+        beside the set. A row stated in any edition makes the fact the set's (`split_stated`).
   - **Fictional entities in the reality shards, and the dev facts redrawn** (Cowork 2026-12-26 01:37; Code A,
     01:45; `validation/builders/fiction_in_reality_0144.py`, log
     [`fiction_in_reality_0144_2026-12-26.json`](../../validation/logs/fiction_in_reality_0144_2026-12-26.json)):

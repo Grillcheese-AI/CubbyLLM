@@ -61,3 +61,15 @@ def test_a_fact_is_drawn_once_however_it_is_written():
             f(4, "Q5", 551, "Q6"), f(5, "Q5", 551, "Q6", work=3)]          # one fact in two editions
     assert len({L.fact_key(r) for r in rows}) == 3 and len(L.pick(rows, n=10)) == 3
     assert L.fact_key(f(0, "Q3", 25, "Q7")) != L.fact_key(rows[2])        # a mother is another fact
+
+
+def test_the_set_draws_only_stated_facts_and_keeps_the_rest_apart():
+    def f(i, s, v, stated, work=1):
+        return {"id": f"leak:{s}:26:{v}:{i}", "subject_q": s, "pid": 26, "value_q": v, "work": work,
+                "stated": stated}
+    rows = [f(0, "Q1", "Q2", False), f(1, "Q1", "Q2", True, work=2),     # one edition states it: the set's
+            f(2, "Q3", "Q4", False), f(3, "Q4", "Q3", False),             # no edition states it: apart, once
+            {k: v for k, v in f(4, "Q5", "Q6", False).items() if k != "stated"}]   # unmarked: stated
+    said, apart = L.split_stated(rows)
+    assert [r["id"] for r in said] == [rows[1]["id"], rows[4]["id"]]
+    assert len(L.pick(apart, 10)) == 1 and {r["subject_q"] for r in apart} == {"Q3", "Q4"}
