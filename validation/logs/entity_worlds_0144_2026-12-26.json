@@ -1,0 +1,17 @@
+{
+ "order": "0144",
+ "what": "0109's entity lines: a world a document, the reality spans cut from fiction",
+ "rule": "P31 in the store's closure under Q14897293 (fictional entity)",
+ "classes": 10121,
+ "checked": 2108,
+ "checked_same": 2108,
+ "checked_cut": 2000,
+ "docs": 26949940,
+ "fiction_with_reality": 5961,
+ "reality_spans_cut": 8969,
+ "tokens_cut": 37218,
+ "fiction": 104328,
+ "fiction_held_out": 403,
+ "fiction_characters": 70033,
+ "fictional_items_in_the_store": 152367
+}

@@ -101,6 +101,17 @@ gravity on Earth: that half is 0145).
    - **Every document starts with one plain-text line naming its world, fixed by source here before the build:**
      `world: reality` (Wikipedia, entity lines, the facts shard, news, papers), `world: fiction` (novels, plays,
      poems), `world: web` (unified's general web, whose sources mix both). No new tokens; the tokenizer stays.
+   - **Fictional entities in the reality shards built from Wikidata** (approved, Cowork, 2026-12-26 01:49; beside
+     `WORLDS` in `validation/builders/world_lines_0144.py`):
+     - **The rule:** an item is fictional when a P31 class is "fictional entity" (Q14897293) or under it by subclass
+       of. That is the store's own closure, 10,121 classes.
+     - **The dev facts and the facts shard:** they leave fictional items out (`--drop`, so the next entities take
+       their places). The dev facts were redrawn without their 302 (`3dd9a148`).
+     - **0109's entity lines:** they keep them, but each fictional entity's document is tagged `world: fiction` and
+       loses every `reality:<Era>` span at staging (`entity_worlds_0144.py`; `world_lines_0144.insert_by_doc`).
+       104,328 of the 26,949,940 documents are fiction (70,033 characters; 403 in the held-out tail). 5,961 of them
+       carried a reality span: 8,969 spans, 37,218 tokens, cut. Log:
+       [`entity_worlds_0144_2026-12-26.json`](../../validation/logs/entity_worlds_0144_2026-12-26.json).
    - **Creative text:** public-domain fiction, plays and poems only (published before 1929; the 78 Gutenberg plays in
      the manifest and the fiction already held; Code A inventories what is on disk and reports it), tagged fiction.
    - The router sets the line when serving: that is later work. Here the trunk only learns to read it.
@@ -1315,7 +1326,7 @@ is written here before the port's bench gives the real figure.
       place, organisation and work then sit at 0.46 to 0.53. Taxa and events stay noisy, with few never-shown in the
       sample, and the sample holds no never-shown ended fact.
   - **Fictional entities in the reality shards, and the dev facts redrawn** (Cowork 2026-12-26 01:37; Code A,
-    02:10; `validation/builders/fiction_in_reality_0144.py`, log
+    01:45; `validation/builders/fiction_in_reality_0144.py`, log
     [`fiction_in_reality_0144_2026-12-26.json`](../../validation/logs/fiction_in_reality_0144_2026-12-26.json)):
     - **The rule:** an item is fictional when a P31 class is "fictional entity" (Q14897293) or under it by
       subclass of: the store's own closure, 10,121 classes. It's a character when that class also reaches
@@ -1326,10 +1337,11 @@ is written here before the port's bench gives the real figure.
       | dev facts: tiers and never-shown | 21,500 | 268 (1.2%) | 154 |
       | dev facts: the held-out tail's | 3,079 | 34 | 20 |
       | the facts shard's pool (the top 200,000; 44,206 in the store) | 44,206 | 557 (1.3%) | 253 |
-      | 0109's entity lines (an English or French page) | 39,568 fictional items | 39,501 | 23,724 |
+      | 0109's entity lines (every entity with an English or French label and description) | 26,949,940 | 104,328 | 70,033 |
       The store lacks most of the top 200,000 by Wikipedias (155,000 not found), so no shard built from the store
-      holds them; the pool's row counts the 44,206 it has. 67 entity-line items came back with no class from the
-      store's brief, so they're uncounted.
+      holds them; the pool's row counts the 44,206 it has. The entity-line row is corrected: a first count took only
+      the items with an English or French page (39,501), but 0109's lines hold every entity with a label and a
+      description, page or not. The row now comes from the shard's own documents (`entity_worlds_0144`).
     - **The dev facts, redrawn** (`dev_facts_0144.py build --drop`, the 302 left out before the tiers are drawn, so
       the next entities in the draw's order take their places; log
       [`dev_facts_0144_redrawn_2026-12-26.json`](../../validation/logs/dev_facts_0144_redrawn_2026-12-26.json); all
@@ -1342,8 +1354,18 @@ is written here before the port's bench gives the real figure.
       - The shard: 26,573,129 tokens and 537,225 documents. The held-out tail: 28,830 documents, 1,436,133 tokens,
         1,445 entities, 5,144 facts. 122,998 questions. Left out: 40 for held text, 72 namesakes, 81 tail facts.
       - The null read above was on the first build's questions. It is read again on these.
-    - **The main shards wait for a rule** (Cowork's): the facts shard is unbuilt (557 in its pool), and the entity
-      lines are built (39,501).
+    - **The main shards' rule** (Cowork, 01:49): the facts shard drops them (`core_facts_0144.py --drop`, the store's
+      152,367 fictional items, so the next in the ranking take their places). 0109's entity lines are tagged fiction
+      by document, with their reality spans cut at staging (step 3 above).
+      - `entity_worlds_0144.py` rebuilds the shard's document order from 0109's buckets. It's checked: the documents'
+        count, and 2,108 re-encoded against the shard's tokens (every 250,000th, and 2,000 cut ones), all identical.
+      - A span is whole tokens, so the cut drops the span's tokens, and the ids left are the cut text's own. That's
+        checked on every cut document. Positions move by `world_lines_0144.move`, so order 0146's targets can follow.
+      - **Rehearsed** on the shard's first 1,200,000 documents (4,642 fiction, 407 spans), staged and checked with the
+        decoder. Every document starts with its own world's line, no line occurs elsewhere, no fiction document holds
+        `reality:`, and every kept token is where `move` says. It took 6.2 s, so the whole shard takes about 2.5
+        minutes.
+      - The staging itself is item 3's run.
   - **Item 3, staging for the longest run** (Cowork 23:19): `validation/pod/stage_sizes_0144.py` and
     `make_base_cache.py --fracs`.
     - Each shard's share × the longest run's tokens (the pair's arm at 40% MFU: 1.94B) × 1.25, as evenly spaced 1M
