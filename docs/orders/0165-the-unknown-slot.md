@@ -68,6 +68,33 @@ Some questions end the turn with `emit_error: unknown slot $N1` instead of an an
   read off a log. Two probes would show it; neither is a read of a set:
   - (a) the host's slot table for the 69 questions, annotated with the served slot index (CPU, no model);
   - (b) the seat's program for each, emitted alone (the card, a few minutes).
+- **Probe (a), the host's slot table** (Cowork 11:51: now). Made with the served index (373,453 names, built as
+  `cubby_serve.build` builds it) on agent-c's code (the clean tier worktree at `42990744`), CPU only, no model.
+  Each of the 69 questions was annotated by `slots.extract` with the span flags off and with `CB_FIRST_ASK=1`.
+  `CB_PLACE_SUBJECT` needs the store mounted and wasn't probed. Counts:
+  [`slot_tables_0165_2026-12-26.json`](../../validation/logs/slot_tables_0165_2026-12-26.json), made by
+  `validation/slot_tables_0165.py`; the questions stay in a local file.
+
+  | | numbered (22) off | numbered `CB_FIRST_ASK` | plain (47) off | plain `CB_FIRST_ASK` |
+  |---|---|---|---|---|
+  | a `$N` slot in the table | 2 | 2 | 0 | 0 |
+  | the subject whole in one `$E` | 1 | 9 | 15 | 36 |
+  | one `$E` on a fragment of the name | 6 | 0 | 13 | 0 |
+  | one `$E` with the possessive 's | 0 | 0 | 7 | 0 |
+  | the name split over two or more `$E` | 15 | 13 | 12 | 11 |
+
+  - **No number in the question:** 67 of 69 tables have no `$N`, so `$N1` binds to nothing the question holds.
+    - The 2 that do are bracketed years ("Francis Burdett (1743-1794)", "John Riley (hockey sur glace, 1919)").
+      With flags off their years are `$N1` and `$N2`.
+    - When a flag places the whole bracketed name as one `$E`, the years go inside it. `extract` gives a number
+      inside a name no `$N`, which is how those rows lost theirs.
+  - **The seat names `$N1` on clean tables too.** With `CB_FIRST_ASK`, 45 of the 69 hold the subject whole, and
+    such questions still end in the slot (for example "Quelle était la date de décès de [E1: José Sazatornil] ?").
+    So the cause isn't the placement of `$E`: the seat writes `$N1` for a slot the question never had.
+  - **The placement is a second fault, beside it.** It doesn't cause the slot, but it fails often on French
+    initials ("A. [E1: J]. [E2: Cole III]"), ordinals ("II" and "IV" are names in the index, while "4th" is
+    neither a name nor a number) and titles. It also took "date of birth" as an `$E`, in one English question.
+  - **What `$N1` was meant for** needs probe (b), the seat's programs, after Code C's regression.
 - **Commits:**
 - **Files:**
 - **Tests:**

@@ -1,0 +1,55 @@
+{
+ "what": "order 0165 probe (a): the host's slot table for the questions that ended in 'unknown slot'",
+ "code": "wt_0147",
+ "index_names": 373453,
+ "questions": 69,
+ "numbered": {
+  "questions": 22,
+  "off": {
+   "with_an_N_slot": 2,
+   "a_number_inside_an_E_slot": 1,
+   "no_E_slot": 0,
+   "two_or_more_E_slots": 15,
+   "shape": {
+    "fragment": 6,
+    "split": 15,
+    "whole": 1
+   }
+  },
+  "first_ask": {
+   "with_an_N_slot": 2,
+   "a_number_inside_an_E_slot": 1,
+   "no_E_slot": 0,
+   "two_or_more_E_slots": 13,
+   "shape": {
+    "split": 13,
+    "whole": 9
+   }
+  }
+ },
+ "plain": {
+  "questions": 47,
+  "off": {
+   "with_an_N_slot": 0,
+   "a_number_inside_an_E_slot": 0,
+   "no_E_slot": 0,
+   "two_or_more_E_slots": 12,
+   "shape": {
+    "fragment": 13,
+    "possessive": 7,
+    "split": 12,
+    "whole": 15
+   }
+  },
+  "first_ask": {
+   "with_an_N_slot": 0,
+   "a_number_inside_an_E_slot": 0,
+   "no_E_slot": 0,
+   "two_or_more_E_slots": 11,
+   "shape": {
+    "split": 11,
+    "whole": 36
+   }
+  }
+ }
+}
