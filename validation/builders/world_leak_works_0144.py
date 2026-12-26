@@ -100,6 +100,36 @@ def characters(st, wq: str) -> tuple[list[str], set[str]]:
     return who + extra, set(extra)
 
 
+def _all(names: dict) -> list[str]:
+    return [t for ts in names.values() for t in ts]
+
+
+def annotate(cands: str, out: str, log: str | None = None, window: int = MAX_WINDOW) -> int:
+    """Mark each row of a candidates file ``stated`` by `world_leak_words_0144.stated` in its work's text: no store,
+    only the works' files (Cowork 04:13, applied after the rule was written)."""
+    import creative_inventory_0144 as CI
+    import world_leak_words_0144 as R
+    from cubbyllm.local_paths import value
+    cat = CI.catalog(os.path.join(value("CUBBY_WORLDS"), "_catalog", "pg_catalog.csv"))
+    paths = {w["gid"]: w["path"] for w in works(value("CUBBY_DATASETS"), cat)}
+    rows = [json.loads(t) for t in open(cands, encoding="utf-8") if t.strip()]
+    n, texts = collections.Counter(), {}
+    for r in rows:
+        if r["work"] not in texts:
+            texts = {r["work"]: open(paths[r["work"]], encoding="utf-8", errors="replace").read()}   # one at a time
+        r["stated"] = R.stated(texts[r["work"]], _all(r["names"]["subject"]), _all(r["names"]["value"]), r["pid"],
+                               window)
+        n["stated" if r["stated"] else "not_stated"] += 1
+    with open(out, "w", encoding="utf-8") as f:
+        f.writelines(json.dumps(r, ensure_ascii=False) + "\n" for r in rows)
+    print(json.dumps(dict(n)))
+    if log:
+        with open(log, "w", encoding="utf-8") as f:
+            json.dump({"order": "0144", "what": "the statement rule on the candidates (rows)", "window": window,
+                       "margin": R.MARGIN, **n}, f, indent=1)
+    return 0
+
+
 def all_names(got: dict) -> dict:
     """{lang: [label and aliases]} in en, fr and mul."""
     out = collections.defaultdict(list)
@@ -122,6 +152,7 @@ def candidates(out: str, items_path: str | None = None, log: str | None = None, 
     import creative_inventory_0144 as CI
     import fiction_in_reality_0144 as FR
     import world_leak_0144 as L
+    import world_leak_words_0144 as R
     from cubbyllm.local_paths import value
     from cubby_serve.board.store_client import StoreClient
     window = L.WINDOW if window is None else window
@@ -171,7 +202,8 @@ def candidates(out: str, items_path: str | None = None, log: str | None = None, 
                 rows.append({"id": f"leak:{c}:{s['pid']}:{v['entity']}", "work": w["gid"], "work_q": wq,
                              "lang": w["lang"], "tier": w["tier"], "subject_q": c, "subject": subj, "pid": s["pid"],
                              "value_q": v["entity"], "value": val, "names": {"subject": sn, "value": vn},
-                             "gap": L.gap(a, b)})
+                             "gap": L.gap(a, b), "stated": R.stated(text, _all(sn), _all(vn), s["pid"], window)})
+                n["stated" if rows[-1]["stated"] else "not_stated"] += 1
     with open(out, "w", encoding="utf-8") as f:
         f.writelines(json.dumps(r, ensure_ascii=False) + "\n" for r in rows)
     n["candidates"] = len(rows)

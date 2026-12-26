@@ -1430,6 +1430,63 @@ is written here before the port's bench gives the real figure.
       - the pick draws only from what the screen kept.
     - **Light:** a shard is read 16M tokens at a time from the file, never mapped. A first run mapped them and
       reached 11.5 GB while Code C read on the card (02:27 to 02:45). Stopped, and the rule is kept now.
+    - **The rule and the growth** (Cowork, 03:43): the stricter names are the screen's rule, a label or an alias of
+      two words or more. The full shards stay. Matching grows the candidates first, then the window, at most 1,000
+      characters, chosen before the screen.
+    - **A fact once** (Code A, 04:10). Two editions of a work give the same fact twice. A pair is one fact either
+      way round: spouse, sibling and relative, and a parent and a child from either side. The pick draws each
+      once (`fact_key`), and the counts below say facts.
+      - **Correction:** the screen's first counts were rows. The stricter screen's 69 kept are 42 facts; every
+        name's 41 are 26. The 503 candidates were 291 facts.
+    - **Better matching** (`b15ec924`; log
+      [`world_leak_candidates_0144_w1000_2026-12-26.json`](../../validation/logs/world_leak_candidates_0144_w1000_2026-12-26.json)):
+      - 324 works matched (was 277);
+      - 1,374 characters, 30 of them only from the work's own P674;
+      - 2,323 facts.
+    - **The window, chosen before the screen: 1,000 characters.** By the gap between the names in the work's text:
+      | named within | rows | facts | the text states it (a seeded 15 a band, read) |
+      |---|---|---|---|
+      | 300 characters | 518 | 301 | 3 of 15 |
+      | 500 | 578 | 334 | 6 of the 15 between 300 and 500 |
+      | 750 | 610 | 355 | 3 of the 15 between 500 and 750 |
+      | 1,000 | 634 | 367 | 3 of the 15 between 750 and 1,000 |
+      Beyond 1,000: 1,191 facts with a name the text never uses, and 492 farther apart.
+      - Each band adds facts, and the wider bands state the fact as often as the first does. So the window is the
+        largest allowed.
+      - The sample says something else too: names near each other rarely state the relation, in any band. "Enter
+        King Duncan, Malcolm, Donalbain" names a father and a son without saying so. That goes to Cowork with the
+        screen's count.
+      - The sample's passages stay local; the counts are the reading's.
+    - **Next:** the screen on the 634 rows, then the count of facts kept. Under 100, it goes to Cowork before any
+      draw.
+    - **The statement rule, written before it was applied** (Cowork, 04:13: "a candidate counts only if the work
+      states the relation near its names, within the same 1,000-character window"):
+      `validation/builders/world_leak_words_0144.py`.
+      - **The rule:** the work names the subject and the value within 1,000 characters of each other, and a word
+        of the fact's relation lies within 80 characters of one of those two names. The word is matched whole,
+        with case ignored.
+      - **The words** (`WORDS`), English, then French:
+        | relation | for | English | French |
+        |---|---|---|---|
+        | parent | father, mother, child | father, mother, son, daughter, child, children, sire, papa, mamma, parent, offspring, begot, begat | père, mère, fils, fille, enfant, maman |
+        | spouse | spouse | wife, husband, married, marry, marriage, wedded, wedding, wed, spouse, bride, bridegroom, widow, widower, consort | femme, épouse, époux, mari, marié, mariée, mariage, épousa, épouser, épousé, épousée, veuve, veuf |
+        | sibling | sibling | brother, sister, brethren, twin | frère, sœur (also soeur), jumeau, jumelle |
+        | kin | relative | uncle, aunt, nephew, niece, cousin, grandfather, grandmother, grandson, granddaughter, grandsire, grandchild, kinsman, kinswoman, kin, relation, relative, and the -in-law forms | oncle, tante, neveu, nièce, cousine, grand-père, grand-mère, petit-fils, petite-fille, beau-frère, belle-sœur, beau-père, belle-mère, gendre, bru, parente |
+        | dwelling | residence | lived, lives, live, living, dwelt, dwell, dwelling, resided, reside, residence, abode, home, house, settled | habite, habitait, habiter, habitant, demeure, demeurait, vivait, vivaient, résidait, résidence, domicile, logeait, maison |
+        | birth | birthplace | born, birth, native, birthplace, nativity | né, née, naquit, naissance, natal, natale, natif |
+        The plural forms are listed too (in the code).
+      - **The made cases** (`tests/builders/test_world_leak_words_0144.py`, 7):
+        - a stated pair is kept ("Old Priam's son, Democoon");
+        - names side by side are dropped ("Enter King Duncan, Malcolm, Donalbain");
+        - a word of another relation is no statement ("brother" for a spouse);
+        - French words count, and case is ignored;
+        - the word must be near a name, and the names within the window;
+        - a residence and a birthplace need their own words.
+      - **A word of another pair in the window: kept** (Code A's call). "Priam came with his son Hector, and Paris
+        stood by" passes for Priam and Paris: the rule can't tell whose son is meant without parsing. The fresh
+        seeded 15 after the filter counts how often that lets an unstated fact in.
+      - **The facts no edition states** are kept and read apart: `unstated.jsonl` and `questions_unstated.jsonl`,
+        beside the set. A row stated in any edition makes the fact the set's (`split_stated`).
   - **Fictional entities in the reality shards, and the dev facts redrawn** (Cowork 2026-12-26 01:37; Code A,
     01:45; `validation/builders/fiction_in_reality_0144.py`, log
     [`fiction_in_reality_0144_2026-12-26.json`](../../validation/logs/fiction_in_reality_0144_2026-12-26.json)):

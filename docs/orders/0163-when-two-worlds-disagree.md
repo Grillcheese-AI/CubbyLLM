@@ -45,7 +45,14 @@ place of birth, and the walk certified one of them without seeing the other.
     hold (a date of birth when the question is a place, a place of birth when it is a date), the subject is in
     doubt. The turn then refuses with a reason of its own and shows the wiki value with its world, never the store
     item's value, which may be another person's. A refusal there is acceptable. Showing a namesake's value is not.
-3. **Behind one new flag,** named by Code C and off for users. The served preset does not change.
+2d. **A spelling split is no conflict, and nothing else is added** (Cowork, 2026-12-26, 04:25, before any build, on
+    the place-rows read, `c9aeb782`). The wiki value and the store's value are the same when they match after
+    case, spaces, hyphens and apostrophes are taken out, and only against the store item's own label and aliases
+    ("Mc Keesport Pennsylvania" against McKeesport once its containers are removed as in item 2). Historical
+    containers, the wiki world holding two values, and a name resolved to another place of that name all stay
+    refusals that show both values. Each is counted apart in the Report. They cost answers, never a wrong one.
+    The census's "most are granularity" is withdrawn: nested is 215 of P19's 876 place rows.
+3. **Behind one new flag,** `CB_WORLDS_AGREE`, off for users. The served preset does not change.
 4. **Made cases first:** a store with both worlds agreeing (certified as today), disagreeing on a single-valued
    property (refused, both shown), and disagreeing on a multi-valued one (unchanged). Then the counts, then the
    floors, then the freeze, as in 0160 and 0162.

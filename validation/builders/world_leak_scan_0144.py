@@ -235,10 +235,15 @@ def main(argv=None) -> int:
     kept = [c for i, c in enumerate(cands) if i not in gone]
     with open(a.kept, "w", encoding="utf-8") as f:
         f.writelines(json.dumps(c, ensure_ascii=False) + "\n" for c in kept)
-    out.update(leaked=len(gone), kept=len(kept), kept_by_property=dict(collections.Counter(c["pid"] for c in kept)))
+    import sys
+    sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+    from world_leak_0144 import fact_key
+    out.update(leaked=len(gone), kept=len(kept), candidate_facts=len({fact_key(c) for c in cands}),
+               kept_facts=len({fact_key(c) for c in kept}),
+               kept_by_property=dict(collections.Counter(c["pid"] for c in kept)))
     if a.log:
         json.dump(out, open(a.log, "w", encoding="utf-8"), indent=1)
-    print(json.dumps({k: out[k] for k in ("candidates", "names", "leaked", "kept")}))
+    print(json.dumps({k: out[k] for k in ("candidates", "names", "leaked", "kept", "candidate_facts", "kept_facts")}))
     return 0
 
 
