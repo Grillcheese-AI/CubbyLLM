@@ -68,10 +68,16 @@ def test_no_name_and_the_first_word_the_only_strong_cue():
     assert RL.caps_out("Où est né Nélida Bilbao ?") == "est né ?" and RL.read("Où est né Nélida Bilbao ?", []) == "fr"
     assert RL.caps_out("Where was Désiré Dihau born?") == "was born ?" and RL.read("Where was Désiré Dihau born?", []) == "en"
     assert RL.read("When did Nélida Bilbao die?", []) == "en"
-    assert RL.read("Où Nélida Bilbao ?", []) == "fr"                                  # under two words: read whole
-    assert RL.read("Who Désiré Dihau?", []) == "fr"            # (read whole, so wrong: the rule's limit, told to Cowork)
-    assert RL.read("Who wrote Les Misérables?", []) == "fr"    # (one word left: read whole, wrong, as today)
-    assert RL.read("Et Châtillon ?", []) == "fr" and RL.read("And La Jolla?", []) == "fr"   # (no name: read whole)
+
+
+
+def test_no_name_and_under_two_words_left_the_first_word_back():
+    """Cowork's amendment (16:06), written after these four short forms were seen (read whole, all four read fr)."""
+    assert RL.read("Who Désiré Dihau?", []) == "en" and RL.read("Who wrote Les Misérables?", []) == "en"
+    assert RL.read("Et Châtillon ?", []) == "fr" and RL.read("And La Jolla?", []) == "en"     # a lone function word
+    for q in ("Où Nélida Bilbao ?", "Qui Désiré Dihau ?", "Quand Victor Hugo ?", "Pourquoi Napoléon ?"):
+        assert RL.read(q, []) == "fr", q
+    assert RL.read("Châtillon ?", []) == guess_lang("Châtillon ?")          # the name first and alone: as read whole
 
 
 def test_no_name_and_capitalized_words_that_are_no_name():

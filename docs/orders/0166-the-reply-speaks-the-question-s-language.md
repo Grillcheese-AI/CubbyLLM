@@ -26,6 +26,10 @@ Two reads today answered in the wrong language:
   English and French questions with names from the other language.
 - **Regression row by row,** against the latest read of each set before this order: no right answer lost, no new
   wrong, every change listed by cause.
+  > **Amended** (Cowork, 2026-12-26, 16:06, before the freeze): the regression is read on the acceptance sets of
+  > 0158 to 0164 and 0147's fresh claims, each in its latest read's arm with only the new flag added, and pinned by a
+  > made case on made worlds: with the flag on, a record differs from its flag-off twin only in `reply`, `clarify`,
+  > `lang`, `dont_know` and its stamps. Every changed reply is listed by cause.
 - **If it passes:** the flag stays off for users. Turning it on is Nick's.
 
 ## Constraints

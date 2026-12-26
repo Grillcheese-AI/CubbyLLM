@@ -17,8 +17,9 @@ and every reply kind reads that field:
 - else (nothing left, or one word of neither): the whole question, as today.
 
 **When the placement found no name** (Cowork, 2026-12-26, 15:58; written after the count's 7 rows were seen, and
-checked on the same 467 no-name questions, 467 right): the question with every capitalized word taken out; if fewer
-than two words are left, the whole question.
+checked on the same 467 no-name questions, 467 right): the question with every capitalized word taken out. If fewer
+than two words are left (Cowork, 16:06; written after four short forms were seen, 4 of 4, still 467 of 467): the
+question's first word put back, and a lone function word of one language ("Et", "And") gives that language.
 
 **Off** (the default): no ``lang`` on a record, no line added, every line as it was.
 
@@ -103,12 +104,21 @@ def caps_out(text: str) -> str:
     return " ".join(w for w in re.findall(r"[^\W_]+|[^\w\s]+", str(text or "")) if not w[:1].isupper())
 
 
+def _short(question: str, rest: str) -> str:
+    """Under two words left, no name found: the question's first word back; a lone function word, its language."""
+    from .identity import guess_lang
+    first = (_words(question) or [""])[0]
+    if first.lower() in LONE:
+        return LONE[first.lower()]
+    return guess_lang(f"{first} {rest}") if first else guess_lang(question or "")
+
+
 def read(question: str, names) -> str:
     """The question's language, its names taken out (the module's docstring gives the fallbacks)."""
     from .identity import guess_lang
-    if not names:                                # no name found: its capitalized words out, else the whole question
+    if not names:                                # no name found: its capitalized words out (module docstring)
         rest = caps_out(question)
-        return guess_lang(rest) if len(_words(rest)) >= 2 else guess_lang(question or "")
+        return guess_lang(rest) if len(_words(rest)) >= 2 else _short(question, rest)
     rest = drop_names(question, names)
     words = _words(rest)
     if len(words) >= 2:

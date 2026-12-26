@@ -13,7 +13,8 @@ The reader's path:
 - ``whole``: nothing or one other word was left: the whole question was read, as today;
 - ``no name``: the placement found no name. Before Cowork's rule (15:58) the whole question was read, as today
   (`count_names_0166_2026-12-26.json`); under it, the question without its capitalized words, or the whole question
-  when fewer than two words are left (`count_names_0166_rule_2026-12-26.json`).
+  when fewer than two words are left (`count_names_0166_rule_2026-12-26.json`); with the short-form amendment (16:06),
+  under two words left, the first word put back (`count_names_0166_short_2026-12-26.json`).
 
     python validation/count_names_0166.py --out validation/logs/count_names_0166_<date>.json
 
