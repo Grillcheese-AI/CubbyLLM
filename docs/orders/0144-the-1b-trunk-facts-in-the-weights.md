@@ -532,7 +532,9 @@ is written here before the port's bench gives the real figure.
   fallback (25.09 ms float32).
   - Corrected 21:51, same day: the line first gave 1,231,741,016 parameters. That is the count of grilly2's
     graph, which holds the tied table twice, once as the head (128,000 x 1,536). The trained model has
-    1,035,133,016.
+    1,035,041,296 (corrected again 22:18: Code A's count by `params_of` on the meta device, the order's own table
+    and the log's `base_v2.total`; 1,035,133,016 also counted the frozen router and a difference in the bench's
+    random-init config).
 
 ## Out of scope
 - The reality world's laws and the imagine-or-build split (0145).
