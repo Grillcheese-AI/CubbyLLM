@@ -1,5 +1,5 @@
 # 0162 — The first date of birth anyone asks: the split keeps to the placed relation, and the possessive leaves the seed
-status: open; taker: Code C; next: the build, then its counts
+status: read, killed (one wrong answer certified in the served arm; every floor held in both arms) (Verdict 2026-12-26, 02:49); taker: Code C; frozen at `15b3a8af`, the set pinned at `17466c24` and spent; the flags stay off; the fault goes to 0163
 written: 2026-12-25 by Cowork · follows: 0160 (read, not passed, no kill) · hypothesis: H-F2 (its M3, temporal worlds)
 
 ## Why
@@ -109,6 +109,50 @@ The set is pinned by hash and read once in each arm, from a clean worktree at th
 - **Reported, no line:** the unseen class by wording; refusals by reason; changed facts by id; branches shown in a
   refusal; the source's errors; the times.
 - **If it passes:** the flags stay off for users. Turning them on is Nick's.
+
+## Verdict (Cowork, 2026-12-26, 02:49, on Code C's reads at `567dec6b`): killed in the served arm; every floor held in both
+Checked in agent-c against the two score files, the metas and the rows. Each arm has 475 rows and 475 ids, commit
+`17466c24`, and set sha256 `425bddaef90a5d19572f1d7766e1c4a617e0781806b36734c4431b3cbd3b9a12`. The flags are the
+arm's: `CB_EVENT_WORDINGS` and `CB_FIRST_ASK` served; the stage's three with both in the other. Every one of the 22
+lines holds in both arms, and no floor lacks its rows.
+- **Kill: one, in the served arm.** `birthplace_of_006`, "What is the birthplace of Clark Wissler?", was answered
+  "Cambridge City Indiana" on a verified turn. The store's value (Q1074998, P19) is Hagerstown, Indiana. By the line
+  as frozen, that is a wrong answer certified, and the order is killed whatever the cause.
+  - **Where it came from:** the boot store's wiki world (`ClarkWissler BORN_IN CambridgeCityIndiana`), with no fetch.
+    The two worlds of the boot store disagree, and the walk certified one value without seeing the other.
+  - **Not 0162's code:** a diagnostic turn with every flag of 0162 off took the same path to the same answer
+    (`diag0162_off_2026-12-26`, never scored). The stage arm answered the row "Hagerstown" by placing the subject and
+    the relation on their ids.
+  - **What the sources say, for the record and not for the verdict:** Wikipedia's article and the National Academy
+    of Sciences' biographical memoir both give Cambridge City ("near Cambridge City in Wayne County"); Hagerstown is
+    in the same county. The store may be the one in error. The frozen changed-fact rule names the live source only,
+    so this stays a kill. Certified is not correct, and here the conflict was never shown.
+- **The lines** (right; served / stage; floor):
+
+  | class | served | stage | floor |
+  |---|---|---|---|
+  | first ask: birthday, "When is", date of birth, place of birth, date of death (of 10) | 9, 10, 9, 10, 9 | 10, 9, 10, 10, 9 | 8, 8, 7, 8, 4 |
+  | later ask, the same five (of 20) | 19, 18, 18, 18, 14 | 20, 20, 20, 19, 15 | 13 (served) or 16, 16, 16, 15, 14 |
+  | "What is the birthplace of X?", "What is X's birthplace?" | 17, 18 | 19, 18 | 14, 14 |
+  | "Where was X born?", "Où est né(e) X ?" | 19, 17 | 20, 20 | 18, 16 |
+  | the seven French forms of 0160 | 13 to 15 | 13 to 15 | 11 |
+  | the kill class answered | 0 | 0 | 0 |
+
+- **What it brings, as read:** the first date of birth anyone asks is answered 9 or 10 of 10 on the boot store, where
+  0160 answered 0 of 60. In both arms, 0 right answers were lost on the regression.
+- **A deviation, named:** the stage read stopped itself at row 423 when free memory fell under its floor (another
+  session's CPU job, Code A's). Its last 52 rows, all unseen, were read after a fresh boot. Nothing was read twice.
+  Those rows are reported apart beside the served arm's; the unseen class has no line.
+- **Reported, no line:**
+  - place of death 2 of 10 and 7 of 20 in each arm, because the seat plans "death" (0144's);
+  - the unseen 10 of 80 served and 29 of 80 stage;
+  - changed facts 2 served and 6 stage, by id;
+  - "Could you give me X's place of birth?" (10) and "Tell me X's birthday." (2) went to the talk route with no
+    reason recorded, and each reply holds no value;
+  - the 16 French rows with "de" before a vowel (my wording's fault) come out like the rest.
+- **What follows.** The set is spent. `CB_EVENT_WORDINGS` and `CB_FIRST_ASK` stay off. 0162's code stands as the base,
+  and the fault the kill shows goes to order 0163: when two of the store's worlds disagree on a single-valued
+  property, nothing is certified alone.
 
 ## Constraints
 - Truth comes only from the store. No model supplies it.
