@@ -22,6 +22,10 @@ split either, because the subject it placed was "Vincent Fago's" and the store h
    21:40, on item 4): the question's capitalised run "Manu Bonmariage" is the span, not the index's "Manu" inside it
    (the served arm slotted "[E1: Manu] Bonmariage", "[E1: Vytautas] Kasiulis"). Only when every span it meets lies
    inside it; a run that crosses a span's edge is dropped, as before. Written after rows were seen: counted and listed.
+4. **The replan reads a held label as its property** (`replan`, read by ``learn.search_and_learn``'s replan after a
+   fetch; Cowork, 2026-12-25 22:03): the plan said "birthplace", held, the fetch brought "place of birth", and the
+   replan went back to "birthplace" untranslated (held) and asked for it again; now a held label the table names
+   is translated like an unheld one. Written after rows were seen: counted and listed.
 
 Wired: WIRED (``plan_verify.split_tail``, ``learn.resolve_siblings``, ``slots.NameIndex.spans`` (rules 2 and 3),
 ``place_relation.apply``).
@@ -104,6 +108,31 @@ def run_over(spans: list, s: int, e: int) -> list | None:
     if not met or any(not (s <= a and b <= e) or (a, b) == (s, e) for _, a, b in met):
         return None
     return [t for t in spans if t not in met]
+
+
+def replan(plan, labels: list, unheld: list, known, aliases: dict, resolve) -> tuple:
+    """Rule 4: on the replan after a fetch, a held label the property table names as a property is read as that
+    property, the same as an unheld one: translated once more against what the store holds now. ``resolve(plan, [r],
+    aliases)`` is ``learn.resolve_relations`` with the turn's resolvers. An ambiguity, or a translation into the label
+    itself, leaves the plan and the aliases as they were. -> (plan, [(label, translated)]); off: (plan, [])."""
+    if not on():
+        return plan, []
+    from .place_relation import load, one
+    from .planner import normalize
+    t, out = load(), []
+    for r in labels:
+        if not r or r in unheld or r not in known or one(r, t) is None:
+            continue
+        if normalize(r) not in {normalize(x) for x in plan.relations if x} and \
+                not plan.tail.lower().startswith(r.lower() + " of "):    # hop 0's relation is in the tail
+            continue
+        al = {k: list(v) for k, v in aliases.items()}
+        p2, got, amb = resolve(plan, [r], al)
+        got = [x for x in got if normalize(x[0]) != normalize(x[1])]
+        if amb is None and got:
+            plan, out = p2, out + got
+            aliases.update(al)
+    return plan, out
 
 
 def possessive(text: str, end: int, labels=None) -> tuple:

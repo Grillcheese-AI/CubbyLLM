@@ -745,6 +745,11 @@ def learn_and_answer(question: str, retrieve, run_fn, *, store, known, source: S
                 if again:
                     plan = plan2; out.plan = plan
                     out.aliased.extend(x for x in again if x not in out.aliased)
+            from . import first_ask                      # order 0162 (CB_FIRST_ASK=1): a held label the table names, too
+            plan, more = first_ask.replan(plan, labels, unheld, known, aliases, lambda p, rs, al: resolve_relations(
+                p, rs, [source] + list(resolvers or []), known, al, question=question))
+            if more:
+                out.plan = plan; again = again + more; out.aliased.extend(x for x in more if x not in out.aliased)
             replan(plan, "the fetched facts: the proposed wording, translated to what the store holds now", again)
         out.result = walk()
     if out.result.reason == "attributed_only" and spoken.get("res") is not None:
