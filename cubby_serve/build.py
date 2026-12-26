@@ -124,6 +124,8 @@ def build_serve(gguf: str | None, table: str | None, n_store: int, exe: str | No
         ww = wiki_world(path=None if wiki == "auto" else wiki)
         brain.worlds["wiki"] = ww
         print(f"  wiki world: {len(ww):,} facts, {len(ww.index):,} indexed, {time.perf_counter() - t0:.0f}s", flush=True)
+        if hasattr(ww, "rejected"):                      # order 0164 (CB_WIKI_DATES): a time relation holds a date
+            print(f"  wiki dates: {len(ww.rejected):,} triples of a time relation not loaded (no date)", flush=True)
     if slotted is not None:
         slotted.index = slot_index(*brain.worlds.values())
         print(f"  slot index: {len(slotted.index):,} names the host knows, plus a question's own capitalised runs", flush=True)
