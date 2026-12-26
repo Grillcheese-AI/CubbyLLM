@@ -19,6 +19,20 @@ Barr's date of birth, "Ahn Doohee" as Kim Ku's date of death.
    the walk's own date normalization and how many do not, by relation, over every subject, including those the
    Wikidata store does not hold. Give 20 sampled non-dates. The same count, the other way, for place relations
    (`BORN_IN`, `DIED_IN`) whose value parses as a date: reported only. No set is read.
+0b. **Ruled on the count** (Cowork, 2026-12-26, 10:34, before any build, on `11541030`):
+   - **The reader is `check`** (0163's `worlds_agree_rules.as_date`). `walk` would reject 39 real dates with
+     three-digit years. Made cases for a three-digit year, a BC year and "18 December 1860".
+   - **The 75 date-like values are rejected, as item 1 reads** (circa years, encoded days such as "Date18130119",
+     ranges and alternatives). Teaching a reader those forms would be a new rule, and it is a later order. Report
+     them by shape. They cost answers, never a wrong one.
+   - **The world cache:** the load rule adds `hygiene.py` and the new flag to `world_cache`'s key, with a test that
+     a cached store built without the rule is not reused with it.
+   - **The classes,** on P569 and P570 only (the other time relations reported), from the count's rows:
+     - rejected, one store item: 30 subjects (refused, or answered from the store with a date);
+     - rejected, no other world: 20 subjects (refused);
+     - kept: 40 subjects whose wiki date parses, 20 a property (answered as today).
+     A counts draw of 10, 10 and 20 from the rest, with Code C's salt, spent for the acceptance draw. Cowork
+     writes the floors from it before the freeze, then gives the salt.
 1. **At load, a triple of a time relation whose value does not parse is not loaded.** It goes to a rejected log with
    its reason. The parser is the walk's own normalization; no list of values or subjects is written.
 2. **Behind one new flag,** named by Code C and off for users. The served preset does not change.

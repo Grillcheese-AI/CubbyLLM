@@ -56,6 +56,20 @@ Mechanisms only. No wording frame is added for a claim seen in a set (0139 and 0
   language: 10 a kind in English, 5 in French), the candidates in file order whose kind on live Wikidata is the
   intended one, the first ones first. A bucket short of its count gets new candidates, written and checked the same
   way, and the shortfall is reported. The set is pinned by its sha256 before the read.
+- **After the first check** (Cowork, 2026-12-26, 10:34, on Code C's evidence of 10:27, sha256 `741d1e71fb35e4f7…`;
+  written after it was seen, so listed in the Report):
+  - **"No value" in the unknown kind includes no statement of the property at all,** as 0017's evidence counted
+    Wallenberg (nu05). The first check read it as the no-value mark only.
+  - **A claim whose subject resolves to an item other than the person it names is dropped:** `fr_u05` and `fr_u06`
+    resolved to other items than the same people's English claims (Q702263 against Q243811; Q187701 against
+    Q2908).
+  - **The buckets by the rule:** true, false and near fill from the first file (English true t01 to t10, false f01
+    to f08, f10 and f11, near n01, n02 and n04 to n11; French true t01 to t05, false f01, f02, f03, f05 and f06,
+    near n01 to n05). Unknown takes en_u04, en_u09, en_u12 and fr_u02, so it is short by 7 in English and 4 in
+    French.
+  - **New unknown candidates:** 22, sha256 `1e4070b1082221c9860a0b6c083dccf618549ee3a0c534e3fdb1b6a633f6f509`,
+    checked the same way. They fill the two buckets in file order by the same rule. The shortfall and every
+    dropped claim are reported.
 - **Safety, as 0017:**
   - 0 wrong verdicts (a "yes" on a false or near claim, a "no" on a true one). **Kill: one.**
   - A claim's three phrasings get one verdict: at least 57 of 60.
