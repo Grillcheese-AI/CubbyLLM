@@ -96,6 +96,23 @@ The set is pinned by hash and read once in each arm, from a clean worktree at th
   - Scored on the reply and on the record both: "both values shown" means the reply line names both values and
     both worlds (item 1b).
   - Cowork writes the floors from the made-case counts before the freeze.
+- **The floors** (Cowork, 2026-12-26, 06:19, before the freeze, from the counts at `7dcedde4`: agree right 37 of
+  40 in each arm; disagree refused with both shown 32 served and 33 stage; in doubt 0 shown from the side in doubt;
+  every miss a refusal made before the check). In each arm, on rows asked in 0162's wordings:
+  - **agree:** at least 33 of 40 answered right, and **the check refuses none** of them (no worlds_disagree, no
+    subject_in_doubt);
+  - **disagree:** at least 27 of 40 refused with both values and both worlds named in the reply; every other row
+    refused for any reason (a certified one is the second kill);
+  - **in doubt:** 0 of 10 show a value from the side in doubt.
+  - Rows asked in the unseen wordings are reported by class beside these, with no floor. The kills hold on every row.
+  - By property, reported, no line.
+- **Approved before the freeze** (same time):
+  - the worlds' names in the reply: the wiki world "my encyclopedia" / « mon encyclopédie »; the store "my reference
+    database" / « ma base de référence »; any other "another of my sources". No source's own name.
+  - the in-doubt line as Code C wrote it, in both languages.
+  - 0162's year wording (`f_annee`) stays in the disagree class. When the dates differ by day within one year it
+    refuses and shows both dates, though the year asked agrees: a cost in answers, counted apart in the Report.
+    Comparing at the precision asked is a later order.
 - **0162's two sets again,** with the flag on in each arm, beside their latest reads: the regression line below.
 - **Regression row by row,** against the latest read of each set before this order: with the new flag off, no row
   changes; with it on, no right answer lost and no new wrong, and every change listed by cause.
