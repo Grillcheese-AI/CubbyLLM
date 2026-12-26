@@ -58,7 +58,7 @@ def test_the_bench_will_not_read_an_unpinned_set_and_names_its_lock():
     B = pytest.importorskip("bench_0165")
     with pytest.raises(SystemExit, match="not pinned"):
         B.main(["--arm", "served", "--set", "x/0165/set.jsonl", "--out", "o.jsonl"])
-    a = SimpleNamespace(set="E:/b/dates_0164/acceptance/set.jsonl", arm="served", wiki_dates=True, worlds_agree=False)
+    a = SimpleNamespace(set="benches/dates_0164/acceptance/set.jsonl", arm="served", wiki_dates=True, worlds_agree=False)
     assert B.holder(a) == "code-a: 0165 (served, dates_0164/acceptance, CB_WIKI_DATES)"
 
 
