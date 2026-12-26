@@ -37,7 +37,10 @@ from event_set_0162 import KEPT  # noqa: E402
 
 __wiring__ = "STANDALONE"
 
-SET_SHA_PINNED = None                               # 0166's acceptance: pinned once built with Cowork's salt
+SET_SHA_PINNED = "29d740b27d23c0e71318a9772c7eba2515eea06291ad20c014b13cea64d8d0ba"   # 0166's acceptance set
+CLAIMS_SHA_PINNED = "b12e580f9e671dfe813d0e50d3cc5169af0896f8a03ac71c5f68a84fb7386685"  # its claims (claims_0017
+# reads them; the chain checks this hash before). Both built by lang_set_0166 with Cowork's salt cw0166-ac91fc057bf62441
+# (16:53, after the freeze at 08e7d189); lang_set_0166_acceptance_2026-12-26.log.
 FLAG = "CB_REPLY_LANG"
 KEEP_MORE = ("lang", "dont_know", "entities", "worlds_agree")
 FILE_FLAGS = {"CB_WIKI_DATES": ".wiki_rejected.jsonl"}  # a flag whose value is the read's own log: this read's
