@@ -75,9 +75,9 @@ def test_the_tables_merge_each_languages_labels(tmp_path):
 
 def test_held_sets_sharing_a_basename_are_each_checked(tmp_path, built):
     import dev_facts_checks_0144 as C
-    assert C.names(["E:/d/rel/acc/set.jsonl", "E:/d/sub/acc/set.jsonl", "E:/d/x/z.json"]) == {
-        "E:/d/rel/acc/set.jsonl": "rel/acc/set.jsonl", "E:/d/sub/acc/set.jsonl": "sub/acc/set.jsonl",
-        "E:/d/x/z.json": "z.json"}
+    assert C.names(["root/d/rel/acc/set.jsonl", "root/d/sub/acc/set.jsonl", "root/d/x/z.json"]) == {
+        "root/d/rel/acc/set.jsonl": "rel/acc/set.jsonl", "root/d/sub/acc/set.jsonl": "sub/acc/set.jsonl",
+        "root/d/x/z.json": "z.json"}
     line = max(_lines(built), key=len)
     for d, text in (("one", line), ("two", "nothing in this one shares a run of words")):
         (tmp_path / d).mkdir()
