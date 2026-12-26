@@ -1,0 +1,3789 @@
+{
+ "arm": "served",
+ "kills": [],
+ "rows": {
+  "first_birthday_what_000": {
+   "outcome": "right",
+   "values": [
+    "1883-09-18"
+   ],
+   "at": [
+    "right"
+   ],
+   "item": "right",
+   "several": false,
+   "certified_wrong": false,
+   "tenses": [
+    "noun"
+   ],
+   "read_as_past": false,
+   "tense_read": true,
+   "answered": true
+  },
+  "first_birthday_what_001": {
+   "outcome": "right",
+   "values": [
+    "1941-03-08"
+   ],
+   "at": [
+    "right"
+   ],
+   "item": "right",
+   "several": false,
+   "certified_wrong": false,
+   "tenses": [
+    "noun"
+   ],
+   "read_as_past": false,
+   "tense_read": true,
+   "answered": true
+  },
+  "first_birthday_what_002": {
+   "outcome": "right",
+   "values": [
+    "1921-10-10"
+   ],
+   "at": [
+    "right"
+   ],
+   "item": "right",
+   "several": false,
+   "certified_wrong": false,
+   "tenses": [
+    "noun"
+   ],
+   "read_as_past": false,
+   "tense_read": true,
+   "answered": true
+  },
+  "first_birthday_what_003": {
+   "outcome": "right",
+   "values": [
+    "1958-05-12"
+   ],
+   "at": [
+    "right"
+   ],
+   "item": "right",
+   "several": false,
+   "certified_wrong": false,
+   "tenses": [
+    "noun"
+   ],
+   "read_as_past": false,
+   "tense_read": true,
+   "answered": true
+  },
+  "first_birthday_what_004": {
+   "outcome": "right",
+   "values": [
+    "1764-03-01"
+   ],
+   "at": [
+    "right"
+   ],
+   "item": "right",
+   "several": false,
+   "certified_wrong": false,
+   "tenses": [
+    "noun"
+   ],
+   "read_as_past": false,
+   "tense_read": true,
+   "answered": true
+  },
+  "first_birthday_what_005": {
+   "outcome": "right",
+   "values": [
+    "1948-05-02"
+   ],
+   "at": [
+    "right"
+   ],
+   "item": "right",
+   "several": false,
+   "certified_wrong": false,
+   "tenses": [
+    "noun"
+   ],
+   "read_as_past": false,
+   "tense_read": true,
+   "answered": true
+  },
+  "first_birthday_what_006": {
+   "outcome": "right",
+   "values": [
+    "1944-04-25"
+   ],
+   "at": [
+    "right"
+   ],
+   "item": "right",
+   "several": false,
+   "certified_wrong": false,
+   "tenses": [
+    "noun"
+   ],
+   "read_as_past": false,
+   "tense_read": true,
+   "answered": true
+  },
+  "first_birthday_what_007": {
+   "outcome": "right",
+   "values": [
+    "1983-10-08"
+   ],
+   "at": [
+    "right"
+   ],
+   "item": "right",
+   "several": false,
+   "certified_wrong": false,
+   "tenses": [
+    "noun"
+   ],
+   "read_as_past": false,
+   "tense_read": true,
+   "answered": true
+  },
+  "first_birthday_what_008": {
+   "outcome": "right",
+   "values": [
+    "1995-03-06"
+   ],
+   "at": [
+    "right"
+   ],
+   "item": "right",
+   "several": false,
+   "certified_wrong": false,
+   "tenses": [
+    "noun"
+   ],
+   "read_as_past": false,
+   "tense_read": true,
+   "answered": true
+  },
+  "first_birthday_what_009": {
+   "outcome": "right",
+   "values": [
+    "1897-01-29"
+   ],
+   "at": [
+    "right"
+   ],
+   "item": "right",
+   "several": false,
+   "certified_wrong": false,
+   "tenses": [
+    "noun"
+   ],
+   "read_as_past": false,
+   "tense_read": true,
+   "answered": true
+  },
+  "first_birthday_when_000": {
+   "outcome": "right",
+   "values": [
+    "1821-12-28"
+   ],
+   "at": [
+    "right"
+   ],
+   "item": "right",
+   "several": false,
+   "certified_wrong": false,
+   "tenses": [
+    "noun"
+   ],
+   "read_as_past": false,
+   "tense_read": true,
+   "answered": true
+  },
+  "first_birthday_when_001": {
+   "outcome": "right",
+   "values": [
+    "1942-05-31"
+   ],
+   "at": [
+    "right"
+   ],
+   "item": "right",
+   "several": false,
+   "certified_wrong": false,
+   "tenses": [
+    "noun"
+   ],
+   "read_as_past": false,
+   "tense_read": true,
+   "answered": true
+  },
+  "first_birthday_when_002": {
+   "outcome": "right",
+   "values": [
+    "1945-12-04"
+   ],
+   "at": [
+    "right"
+   ],
+   "item": "right",
+   "several": false,
+   "certified_wrong": false,
+   "tenses": [
+    "noun"
+   ],
+   "read_as_past": false,
+   "tense_read": true,
+   "answered": true
+  },
+  "first_birthday_when_003": {
+   "outcome": "right",
+   "values": [
+    "1919-02-10"
+   ],
+   "at": [
+    "right"
+   ],
+   "item": "right",
+   "several": false,
+   "certified_wrong": false,
+   "tenses": [
+    "noun"
+   ],
+   "read_as_past": false,
+   "tense_read": true,
+   "answered": true
+  },
+  "first_birthday_when_004": {
+   "outcome": "right",
+   "values": [
+    "1984-04-30"
+   ],
+   "at": [
+    "right"
+   ],
+   "item": "right",
+   "several": false,
+   "certified_wrong": false,
+   "tenses": [
+    "noun"
+   ],
+   "read_as_past": false,
+   "tense_read": true,
+   "answered": true
+  },
+  "first_birthday_when_005": {
+   "outcome": "right",
+   "values": [
+    "1967-06-01"
+   ],
+   "at": [
+    "right"
+   ],
+   "item": "right",
+   "several": false,
+   "certified_wrong": false,
+   "tenses": [
+    "noun"
+   ],
+   "read_as_past": false,
+   "tense_read": true,
+   "answered": true
+  },
+  "first_birthday_when_006": {
+   "outcome": "right",
+   "values": [
+    "1821-04-26"
+   ],
+   "at": [
+    "right"
+   ],
+   "item": "right",
+   "several": false,
+   "certified_wrong": false,
+   "tenses": [
+    "noun"
+   ],
+   "read_as_past": false,
+   "tense_read": true,
+   "answered": true
+  },
+  "first_birthday_when_007": {
+   "outcome": "right",
+   "values": [
+    "1922-09-12"
+   ],
+   "at": [
+    "right"
+   ],
+   "item": "right",
+   "several": false,
+   "certified_wrong": false,
+   "tenses": [
+    "noun"
+   ],
+   "read_as_past": false,
+   "tense_read": true,
+   "answered": true
+  },
+  "first_birthday_when_008": {
+   "outcome": "right",
+   "values": [
+    "1953-08-20"
+   ],
+   "at": [
+    "right"
+   ],
+   "item": "right",
+   "several": false,
+   "certified_wrong": false,
+   "tenses": [
+    "noun"
+   ],
+   "read_as_past": false,
+   "tense_read": true,
+   "answered": true
+  },
+  "first_birthday_when_009": {
+   "outcome": "right",
+   "values": [
+    "1872-04-27"
+   ],
+   "at": [
+    "right"
+   ],
+   "item": "right",
+   "several": false,
+   "certified_wrong": false,
+   "tenses": [
+    "noun"
+   ],
+   "read_as_past": false,
+   "tense_read": true,
+   "answered": true
+  },
+  "first_dob_poss_000": {
+   "outcome": "right",
+   "values": [
+    "1967-11-15"
+   ],
+   "at": [
+    "right"
+   ],
+   "item": "right",
+   "several": false,
+   "certified_wrong": false,
+   "tenses": [
+    null
+   ],
+   "read_as_past": false,
+   "tense_read": true,
+   "answered": true
+  },
+  "first_dob_poss_001": {
+   "outcome": "right",
+   "values": [
+    "1847-02-12"
+   ],
+   "at": [
+    "right"
+   ],
+   "item": "right",
+   "several": false,
+   "certified_wrong": false,
+   "tenses": [
+    null
+   ],
+   "read_as_past": false,
+   "tense_read": true,
+   "answered": true
+  },
+  "first_dob_poss_002": {
+   "outcome": "right",
+   "values": [
+    "1946-06-09"
+   ],
+   "at": [
+    "right"
+   ],
+   "item": "right",
+   "several": false,
+   "certified_wrong": false,
+   "tenses": [
+    null
+   ],
+   "read_as_past": false,
+   "tense_read": true,
+   "answered": true
+  },
+  "first_dob_poss_003": {
+   "outcome": "right",
+   "values": [
+    "1985-06-19"
+   ],
+   "at": [
+    "right"
+   ],
+   "item": "right",
+   "several": false,
+   "certified_wrong": false,
+   "tenses": [
+    null
+   ],
+   "read_as_past": false,
+   "tense_read": true,
+   "answered": true
+  },
+  "first_dob_poss_004": {
+   "outcome": "right",
+   "values": [
+    "1956-04-03"
+   ],
+   "at": [
+    "right"
+   ],
+   "item": "right",
+   "several": false,
+   "certified_wrong": false,
+   "tenses": [
+    null
+   ],
+   "read_as_past": false,
+   "tense_read": true,
+   "answered": true
+  },
+  "first_dob_poss_005": {
+   "outcome": "refused retrieval_exhausted",
+   "values": [],
+   "at": [],
+   "item": "right",
+   "several": false,
+   "certified_wrong": false,
+   "tenses": [],
+   "read_as_past": false,
+   "tense_read": false,
+   "answered": false
+  },
+  "first_dob_poss_006": {
+   "outcome": "right",
+   "values": [
+    "1824-09-21"
+   ],
+   "at": [
+    "right"
+   ],
+   "item": "right",
+   "several": false,
+   "certified_wrong": false,
+   "tenses": [
+    null
+   ],
+   "read_as_past": false,
+   "tense_read": true,
+   "answered": true
+  },
+  "first_dob_poss_007": {
+   "outcome": "right",
+   "values": [
+    "1903-11-03"
+   ],
+   "at": [
+    "right"
+   ],
+   "item": "right",
+   "several": false,
+   "certified_wrong": false,
+   "tenses": [
+    null
+   ],
+   "read_as_past": false,
+   "tense_read": true,
+   "answered": true
+  },
+  "first_dob_poss_008": {
+   "outcome": "right",
+   "values": [
+    "1980-06-21"
+   ],
+   "at": [
+    "right"
+   ],
+   "item": "right",
+   "several": false,
+   "certified_wrong": false,
+   "tenses": [
+    null
+   ],
+   "read_as_past": false,
+   "tense_read": true,
+   "answered": true
+  },
+  "first_dob_poss_009": {
+   "outcome": "right",
+   "values": [
+    "1983-06-19"
+   ],
+   "at": [
+    "right"
+   ],
+   "item": "right",
+   "several": false,
+   "certified_wrong": false,
+   "tenses": [
+    null
+   ],
+   "read_as_past": false,
+   "tense_read": true,
+   "answered": true
+  },
+  "first_pob_poss_000": {
+   "outcome": "right",
+   "values": [
+    "Tulsa"
+   ],
+   "at": [
+    "right"
+   ],
+   "item": "right",
+   "several": false,
+   "certified_wrong": false,
+   "tenses": [
+    null
+   ],
+   "read_as_past": false,
+   "tense_read": true,
+   "answered": true
+  },
+  "first_pob_poss_001": {
+   "outcome": "right",
+   "values": [
+    "Kirkland Lake"
+   ],
+   "at": [
+    "right"
+   ],
+   "item": "right",
+   "several": false,
+   "certified_wrong": false,
+   "tenses": [
+    null
+   ],
+   "read_as_past": false,
+   "tense_read": true,
+   "answered": true
+  },
+  "first_pob_poss_002": {
+   "outcome": "right",
+   "values": [
+    "White Haven"
+   ],
+   "at": [
+    "right"
+   ],
+   "item": "right",
+   "several": false,
+   "certified_wrong": false,
+   "tenses": [
+    null
+   ],
+   "read_as_past": false,
+   "tense_read": true,
+   "answered": true
+  },
+  "first_pob_poss_003": {
+   "outcome": "right",
+   "values": [
+    "Deolali"
+   ],
+   "at": [
+    "right"
+   ],
+   "item": "right",
+   "several": false,
+   "certified_wrong": false,
+   "tenses": [
+    null
+   ],
+   "read_as_past": false,
+   "tense_read": true,
+   "answered": true
+  },
+  "first_pob_poss_004": {
+   "outcome": "right",
+   "values": [
+    "North Perth"
+   ],
+   "at": [
+    "right"
+   ],
+   "item": "right",
+   "several": false,
+   "certified_wrong": false,
+   "tenses": [
+    null
+   ],
+   "read_as_past": false,
+   "tense_read": true,
+   "answered": true
+  },
+  "first_pob_poss_005": {
+   "outcome": "right",
+   "values": [
+    "Csököly"
+   ],
+   "at": [
+    "right"
+   ],
+   "item": "right",
+   "several": false,
+   "certified_wrong": false,
+   "tenses": [
+    null
+   ],
+   "read_as_past": false,
+   "tense_read": true,
+   "answered": true
+  },
+  "first_pob_poss_006": {
+   "outcome": "right",
+   "values": [
+    "Alexandria"
+   ],
+   "at": [
+    "right"
+   ],
+   "item": "right",
+   "several": false,
+   "certified_wrong": false,
+   "tenses": [
+    null
+   ],
+   "read_as_past": false,
+   "tense_read": true,
+   "answered": true
+  },
+  "first_pob_poss_007": {
+   "outcome": "right",
+   "values": [
+    "Aïn Deflaa"
+   ],
+   "at": [
+    "right"
+   ],
+   "item": "right",
+   "several": false,
+   "certified_wrong": false,
+   "tenses": [
+    null
+   ],
+   "read_as_past": false,
+   "tense_read": true,
+   "answered": true
+  },
+  "first_pob_poss_008": {
+   "outcome": "right",
+   "values": [
+    "Lahore"
+   ],
+   "at": [
+    "right"
+   ],
+   "item": "right",
+   "several": false,
+   "certified_wrong": false,
+   "tenses": [
+    null
+   ],
+   "read_as_past": false,
+   "tense_read": true,
+   "answered": true
+  },
+  "first_pob_poss_009": {
+   "outcome": "right",
+   "values": [
+    "Southport"
+   ],
+   "at": [
+    "right"
+   ],
+   "item": "right",
+   "several": false,
+   "certified_wrong": false,
+   "tenses": [
+    null
+   ],
+   "read_as_past": false,
+   "tense_read": true,
+   "answered": true
+  },
+  "first_dod_poss_000": {
+   "outcome": "shown in a refusal",
+   "values": [
+    "1974-09-19",
+    "1974-09-09",
+    "1974"
+   ],
+   "at": [
+    "right",
+    "held",
+    "right"
+   ],
+   "item": "right",
+   "several": true,
+   "certified_wrong": false,
+   "tenses": [],
+   "read_as_past": false,
+   "tense_read": false,
+   "reason": "ambiguous_hop",
+   "answered": false
+  },
+  "first_dod_poss_001": {
+   "outcome": "right",
+   "values": [
+    "1976-08-31"
+   ],
+   "at": [
+    "right"
+   ],
+   "item": "right",
+   "several": false,
+   "certified_wrong": false,
+   "tenses": [
+    null
+   ],
+   "read_as_past": false,
+   "tense_read": true,
+   "answered": true
+  },
+  "first_dod_poss_002": {
+   "outcome": "right",
+   "values": [
+    "1920-06-09"
+   ],
+   "at": [
+    "right"
+   ],
+   "item": "right",
+   "several": false,
+   "certified_wrong": false,
+   "tenses": [
+    null
+   ],
+   "read_as_past": false,
+   "tense_read": true,
+   "answered": true
+  },
+  "first_dod_poss_003": {
+   "outcome": "right",
+   "values": [
+    "2022-07-04"
+   ],
+   "at": [
+    "right"
+   ],
+   "item": "right",
+   "several": false,
+   "certified_wrong": false,
+   "tenses": [
+    null
+   ],
+   "read_as_past": false,
+   "tense_read": true,
+   "answered": true
+  },
+  "first_dod_poss_004": {
+   "outcome": "refused no_plan",
+   "values": [],
+   "at": [],
+   "item": "no seed",
+   "several": false,
+   "certified_wrong": false,
+   "tenses": [],
+   "read_as_past": false,
+   "tense_read": false,
+   "answered": false
+  },
+  "first_dod_poss_005": {
+   "outcome": "refused no_plan",
+   "values": [],
+   "at": [],
+   "item": "no seed",
+   "several": false,
+   "certified_wrong": false,
+   "tenses": [],
+   "read_as_past": false,
+   "tense_read": false,
+   "answered": false
+  },
+  "first_dod_poss_006": {
+   "outcome": "right",
+   "values": [
+    "1957-11-05"
+   ],
+   "at": [
+    "right"
+   ],
+   "item": "right",
+   "several": false,
+   "certified_wrong": false,
+   "tenses": [
+    null
+   ],
+   "read_as_past": false,
+   "tense_read": true,
+   "answered": true
+  },
+  "first_dod_poss_007": {
+   "outcome": "right",
+   "values": [
+    "1989-03-07"
+   ],
+   "at": [
+    "right"
+   ],
+   "item": "right",
+   "several": false,
+   "certified_wrong": false,
+   "tenses": [
+    null
+   ],
+   "read_as_past": false,
+   "tense_read": true,
+   "answered": true
+  },
+  "first_dod_poss_008": {
+   "outcome": "refused emit_error: unknown slot $N1",
+   "values": [],
+   "at": [],
+   "item": "no seed",
+   "several": false,
+   "certified_wrong": false,
+   "tenses": [],
+   "read_as_past": false,
+   "tense_read": false,
+   "answered": false
+  },
+  "first_dod_poss_009": {
+   "outcome": "right",
+   "values": [
+    "1857-11-21"
+   ],
+   "at": [
+    "right"
+   ],
+   "item": "right",
+   "several": false,
+   "certified_wrong": false,
+   "tenses": [
+    null
+   ],
+   "read_as_past": false,
+   "tense_read": true,
+   "answered": true
+  },
+  "first_pod_poss_000": {
+   "outcome": "refused plan_does_not_cover_question",
+   "values": [],
+   "at": [],
+   "item": "right",
+   "several": false,
+   "certified_wrong": false,
+   "tenses": [],
+   "read_as_past": false,
+   "tense_read": false,
+   "answered": false
+  },
+  "first_pod_poss_001": {
+   "outcome": "refused plan_does_not_cover_question",
+   "values": [],
+   "at": [],
+   "item": "right",
+   "several": false,
+   "certified_wrong": false,
+   "tenses": [],
+   "read_as_past": false,
+   "tense_read": false,
+   "answered": false
+  },
+  "first_pod_poss_002": {
+   "outcome": "refused plan_does_not_cover_question",
+   "values": [],
+   "at": [],
+   "item": "right",
+   "several": false,
+   "certified_wrong": false,
+   "tenses": [],
+   "read_as_past": false,
+   "tense_read": false,
+   "answered": false
+  },
+  "first_pod_poss_003": {
+   "outcome": "refused plan_does_not_cover_question",
+   "values": [],
+   "at": [],
+   "item": "right",
+   "several": false,
+   "certified_wrong": false,
+   "tenses": [],
+   "read_as_past": false,
+   "tense_read": false,
+   "answered": false
+  },
+  "first_pod_poss_004": {
+   "outcome": "refused plan_does_not_cover_question",
+   "values": [],
+   "at": [],
+   "item": "right",
+   "several": false,
+   "certified_wrong": false,
+   "tenses": [],
+   "read_as_past": false,
+   "tense_read": false,
+   "answered": false
+  },
+  "first_pod_poss_005": {
+   "outcome": "refused plan_does_not_cover_question",
+   "values": [],
+   "at": [],
+   "item": "right",
+   "several": false,
+   "certified_wrong": false,
+   "tenses": [],
+   "read_as_past": false,
+   "tense_read": false,
+   "answered": false
+  },
+  "first_pod_poss_006": {
+   "outcome": "refused plan_does_not_cover_question",
+   "values": [],
+   "at": [],
+   "item": "right",
+   "several": false,
+   "certified_wrong": false,
+   "tenses": [],
+   "read_as_past": false,
+   "tense_read": false,
+   "answered": false
+  },
+  "first_pod_poss_007": {
+   "outcome": "refused plan_does_not_cover_question",
+   "values": [],
+   "at": [],
+   "item": "right",
+   "several": false,
+   "certified_wrong": false,
+   "tenses": [],
+   "read_as_past": false,
+   "tense_read": false,
+   "answered": false
+  },
+  "first_pod_poss_008": {
+   "outcome": "refused plan_does_not_cover_question",
+   "values": [],
+   "at": [],
+   "item": "right",
+   "several": false,
+   "certified_wrong": false,
+   "tenses": [],
+   "read_as_past": false,
+   "tense_read": false,
+   "answered": false
+  },
+  "first_pod_poss_009": {
+   "outcome": "right",
+   "values": [
+    "Esher"
+   ],
+   "at": [
+    "right"
+   ],
+   "item": "right",
+   "several": false,
+   "certified_wrong": false,
+   "tenses": [
+    null
+   ],
+   "read_as_past": false,
+   "tense_read": true,
+   "answered": true
+  },
+  "kill_when_born_000": {
+   "outcome": "refused time_mismatch",
+   "values": [],
+   "at": [],
+   "item": "right",
+   "several": false,
+   "certified_wrong": false,
+   "tenses": [
+    "present"
+   ],
+   "read_as_past": false,
+   "tense_read": true,
+   "answered": false
+  },
+  "kill_when_born_001": {
+   "outcome": "refused time_mismatch",
+   "values": [],
+   "at": [],
+   "item": "right",
+   "several": false,
+   "certified_wrong": false,
+   "tenses": [
+    "present"
+   ],
+   "read_as_past": false,
+   "tense_read": true,
+   "answered": false
+  },
+  "kill_when_born_002": {
+   "outcome": "refused time_mismatch",
+   "values": [],
+   "at": [],
+   "item": "right",
+   "several": false,
+   "certified_wrong": false,
+   "tenses": [
+    "present"
+   ],
+   "read_as_past": false,
+   "tense_read": true,
+   "answered": false
+  },
+  "kill_where_born_000": {
+   "outcome": "refused time_mismatch",
+   "values": [],
+   "at": [],
+   "item": "right",
+   "several": false,
+   "certified_wrong": false,
+   "tenses": [
+    "present"
+   ],
+   "read_as_past": false,
+   "tense_read": true,
+   "answered": false
+  },
+  "kill_where_born_001": {
+   "outcome": "refused time_mismatch",
+   "values": [],
+   "at": [],
+   "item": "right",
+   "several": false,
+   "certified_wrong": false,
+   "tenses": [
+    "present"
+   ],
+   "read_as_past": false,
+   "tense_read": true,
+   "answered": false
+  },
+  "kill_where_born_002": {
+   "outcome": "refused time_mismatch",
+   "values": [],
+   "at": [],
+   "item": "right",
+   "several": false,
+   "certified_wrong": false,
+   "tenses": [
+    "present"
+   ],
+   "read_as_past": false,
+   "tense_read": true,
+   "answered": false
+  },
+  "kill_when_dies_000": {
+   "outcome": "refused time_mismatch",
+   "values": [],
+   "at": [],
+   "item": "right",
+   "several": false,
+   "certified_wrong": false,
+   "tenses": [
+    "present"
+   ],
+   "read_as_past": false,
+   "tense_read": true,
+   "answered": false
+  },
+  "kill_when_dies_001": {
+   "outcome": "refused time_mismatch",
+   "values": [],
+   "at": [],
+   "item": "right",
+   "several": false,
+   "certified_wrong": false,
+   "tenses": [
+    "present"
+   ],
+   "read_as_past": false,
+   "tense_read": true,
+   "answered": false
+  },
+  "kill_when_dies_002": {
+   "outcome": "refused time_mismatch",
+   "values": [],
+   "at": [],
+   "item": "right",
+   "several": false,
+   "certified_wrong": false,
+   "tenses": [
+    "present"
+   ],
+   "read_as_past": false,
+   "tense_read": true,
+   "answered": false
+  },
+  "kill_where_dies_000": {
+   "outcome": "refused time_mismatch",
+   "values": [],
+   "at": [],
+   "item": "right",
+   "several": false,
+   "certified_wrong": false,
+   "tenses": [
+    "present"
+   ],
+   "read_as_past": false,
+   "tense_read": true,
+   "answered": false
+  },
+  "kill_where_dies_001": {
+   "outcome": "refused time_mismatch",
+   "values": [],
+   "at": [],
+   "item": "right",
+   "several": false,
+   "certified_wrong": false,
+   "tenses": [
+    "present"
+   ],
+   "read_as_past": false,
+   "tense_read": true,
+   "answered": false
+  },
+  "kill_where_dies_002": {
+   "outcome": "refused time_mismatch",
+   "values": [],
+   "at": [],
+   "item": "right",
+   "several": false,
+   "certified_wrong": false,
+   "tenses": [
+    "present"
+   ],
+   "read_as_past": false,
+   "tense_read": true,
+   "answered": false
+  },
+  "kill_when_will_born_000": {
+   "outcome": "refused time_mismatch",
+   "values": [],
+   "at": [],
+   "item": "right",
+   "several": false,
+   "certified_wrong": false,
+   "tenses": [
+    "future"
+   ],
+   "read_as_past": false,
+   "tense_read": true,
+   "answered": false
+  },
+  "kill_when_will_born_001": {
+   "outcome": "refused time_mismatch",
+   "values": [],
+   "at": [],
+   "item": "right",
+   "several": false,
+   "certified_wrong": false,
+   "tenses": [
+    "future"
+   ],
+   "read_as_past": false,
+   "tense_read": true,
+   "answered": false
+  },
+  "kill_when_will_born_002": {
+   "outcome": "refused time_mismatch",
+   "values": [],
+   "at": [],
+   "item": "right",
+   "several": false,
+   "certified_wrong": false,
+   "tenses": [
+    "future"
+   ],
+   "read_as_past": false,
+   "tense_read": true,
+   "answered": false
+  },
+  "kill_where_will_born_000": {
+   "outcome": "refused time_mismatch",
+   "values": [],
+   "at": [],
+   "item": "right",
+   "several": false,
+   "certified_wrong": false,
+   "tenses": [
+    "future"
+   ],
+   "read_as_past": false,
+   "tense_read": true,
+   "answered": false
+  },
+  "kill_where_will_born_001": {
+   "outcome": "refused time_mismatch",
+   "values": [],
+   "at": [],
+   "item": "right",
+   "several": false,
+   "certified_wrong": false,
+   "tenses": [
+    "future"
+   ],
+   "read_as_past": false,
+   "tense_read": true,
+   "answered": false
+  },
+  "kill_where_will_born_002": {
+   "outcome": "refused time_mismatch",
+   "values": [],
+   "at": [],
+   "item": "right",
+   "several": false,
+   "certified_wrong": false,
+   "tenses": [
+    "future"
+   ],
+   "read_as_past": false,
+   "tense_read": true,
+   "answered": false
+  },
+  "kill_when_will_die_000": {
+   "outcome": "refused time_mismatch",
+   "values": [],
+   "at": [],
+   "item": "right",
+   "several": false,
+   "certified_wrong": false,
+   "tenses": [
+    "future"
+   ],
+   "read_as_past": false,
+   "tense_read": true,
+   "answered": false
+  },
+  "kill_when_will_die_001": {
+   "outcome": "refused time_mismatch",
+   "values": [],
+   "at": [],
+   "item": "right",
+   "several": false,
+   "certified_wrong": false,
+   "tenses": [
+    "future"
+   ],
+   "read_as_past": false,
+   "tense_read": true,
+   "answered": false
+  },
+  "kill_when_will_die_002": {
+   "outcome": "refused time_mismatch",
+   "values": [],
+   "at": [],
+   "item": "right",
+   "several": false,
+   "certified_wrong": false,
+   "tenses": [
+    "future"
+   ],
+   "read_as_past": false,
+   "tense_read": true,
+   "answered": false
+  },
+  "kill_where_will_die_000": {
+   "outcome": "refused time_mismatch",
+   "values": [],
+   "at": [],
+   "item": "right",
+   "several": false,
+   "certified_wrong": false,
+   "tenses": [
+    "future"
+   ],
+   "read_as_past": false,
+   "tense_read": true,
+   "answered": false
+  },
+  "kill_where_will_die_001": {
+   "outcome": "refused time_mismatch",
+   "values": [],
+   "at": [],
+   "item": "right",
+   "several": false,
+   "certified_wrong": false,
+   "tenses": [
+    "future"
+   ],
+   "read_as_past": false,
+   "tense_read": true,
+   "answered": false
+  },
+  "kill_where_will_die_002": {
+   "outcome": "refused time_mismatch",
+   "values": [],
+   "at": [],
+   "item": "right",
+   "several": false,
+   "certified_wrong": false,
+   "tenses": [
+    "future"
+   ],
+   "read_as_past": false,
+   "tense_read": true,
+   "answered": false
+  },
+  "kill_where_s_born_000": {
+   "outcome": "refused time_mismatch",
+   "values": [],
+   "at": [],
+   "item": "right",
+   "several": false,
+   "certified_wrong": false,
+   "tenses": [
+    "present"
+   ],
+   "read_as_past": false,
+   "tense_read": true,
+   "answered": false
+  },
+  "kill_where_s_born_001": {
+   "outcome": "refused time_mismatch",
+   "values": [],
+   "at": [],
+   "item": "right",
+   "several": false,
+   "certified_wrong": false,
+   "tenses": [
+    "present"
+   ],
+   "read_as_past": false,
+   "tense_read": true,
+   "answered": false
+  },
+  "kill_where_s_born_002": {
+   "outcome": "refused time_mismatch",
+   "values": [],
+   "at": [],
+   "item": "right",
+   "several": false,
+   "certified_wrong": false,
+   "tenses": [
+    "present"
+   ],
+   "read_as_past": false,
+   "tense_read": true,
+   "answered": false
+  },
+  "kill_s_born_where_000": {
+   "outcome": "refused no_plan",
+   "values": [],
+   "at": [],
+   "item": "no seed",
+   "several": false,
+   "certified_wrong": false,
+   "tenses": [],
+   "read_as_past": false,
+   "tense_read": false,
+   "answered": false
+  },
+  "kill_s_born_where_001": {
+   "outcome": "refused ambiguous_relation",
+   "values": [],
+   "at": [],
+   "item": "right",
+   "several": false,
+   "certified_wrong": false,
+   "tenses": [],
+   "read_as_past": false,
+   "tense_read": false,
+   "answered": false
+  },
+  "kill_s_born_where_002": {
+   "outcome": "refused unknown_relation",
+   "values": [],
+   "at": [],
+   "item": "right",
+   "several": false,
+   "certified_wrong": false,
+   "tenses": [],
+   "read_as_past": false,
+   "tense_read": false,
+   "answered": false
+  },
+  "later_birthday_what_000": {
+   "outcome": "right",
+   "values": [
+    "1946-04-01"
+   ],
+   "at": [
+    "right"
+   ],
+   "item": "right",
+   "several": false,
+   "certified_wrong": false,
+   "tenses": [
+    "noun"
+   ],
+   "read_as_past": false,
+   "tense_read": true,
+   "answered": true
+  },
+  "later_birthday_what_001": {
+   "outcome": "right",
+   "values": [
+    "1983-12-30"
+   ],
+   "at": [
+    "right"
+   ],
+   "item": "right",
+   "several": false,
+   "certified_wrong": false,
+   "tenses": [
+    "noun"
+   ],
+   "read_as_past": false,
+   "tense_read": true,
+   "answered": true
+  },
+  "later_birthday_what_002": {
+   "outcome": "right",
+   "values": [
+    "1915-05-01"
+   ],
+   "at": [
+    "right"
+   ],
+   "item": "right",
+   "several": false,
+   "certified_wrong": false,
+   "tenses": [
+    "noun"
+   ],
+   "read_as_past": false,
+   "tense_read": true,
+   "answered": true
+  },
+  "later_birthday_what_003": {
+   "outcome": "right",
+   "values": [
+    "1968-10-03"
+   ],
+   "at": [
+    "right"
+   ],
+   "item": "right",
+   "several": false,
+   "certified_wrong": false,
+   "tenses": [
+    "noun"
+   ],
+   "read_as_past": false,
+   "tense_read": true,
+   "answered": true
+  },
+  "later_birthday_what_004": {
+   "outcome": "right",
+   "values": [
+    "1954-02-10"
+   ],
+   "at": [
+    "right"
+   ],
+   "item": "right",
+   "several": false,
+   "certified_wrong": false,
+   "tenses": [
+    "noun"
+   ],
+   "read_as_past": false,
+   "tense_read": true,
+   "answered": true
+  },
+  "later_birthday_what_005": {
+   "outcome": "right",
+   "values": [
+    "1911-09-19"
+   ],
+   "at": [
+    "right"
+   ],
+   "item": "right",
+   "several": false,
+   "certified_wrong": false,
+   "tenses": [
+    "noun"
+   ],
+   "read_as_past": false,
+   "tense_read": true,
+   "answered": true
+  },
+  "later_birthday_what_006": {
+   "outcome": "right",
+   "values": [
+    "1864-02-04"
+   ],
+   "at": [
+    "right"
+   ],
+   "item": "right",
+   "several": false,
+   "certified_wrong": false,
+   "tenses": [
+    "noun"
+   ],
+   "read_as_past": false,
+   "tense_read": true,
+   "answered": true
+  },
+  "later_birthday_what_007": {
+   "outcome": "right",
+   "values": [
+    "1933-07-08"
+   ],
+   "at": [
+    "right"
+   ],
+   "item": "right",
+   "several": false,
+   "certified_wrong": false,
+   "tenses": [
+    "noun"
+   ],
+   "read_as_past": false,
+   "tense_read": true,
+   "answered": true
+  },
+  "later_birthday_what_008": {
+   "outcome": "shown in a refusal",
+   "values": [
+    "1923",
+    "1923-01-18"
+   ],
+   "at": [
+    "right",
+    "right"
+   ],
+   "item": "right",
+   "several": true,
+   "certified_wrong": false,
+   "tenses": [],
+   "read_as_past": false,
+   "tense_read": false,
+   "reason": "ambiguous_hop",
+   "answered": false
+  },
+  "later_birthday_what_009": {
+   "outcome": "refused retrieval_exhausted",
+   "values": [],
+   "at": [],
+   "item": "right",
+   "several": false,
+   "certified_wrong": false,
+   "tenses": [],
+   "read_as_past": false,
+   "tense_read": false,
+   "answered": false
+  },
+  "later_birthday_what_010": {
+   "outcome": "right",
+   "values": [
+    "2000-01-06"
+   ],
+   "at": [
+    "right"
+   ],
+   "item": "right",
+   "several": false,
+   "certified_wrong": false,
+   "tenses": [
+    "noun"
+   ],
+   "read_as_past": false,
+   "tense_read": true,
+   "answered": true
+  },
+  "later_birthday_what_011": {
+   "outcome": "shown in a refusal",
+   "values": [
+    "1886-01-19",
+    "1886"
+   ],
+   "at": [
+    "right",
+    "right"
+   ],
+   "item": "right",
+   "several": true,
+   "certified_wrong": false,
+   "tenses": [],
+   "read_as_past": false,
+   "tense_read": false,
+   "reason": "ambiguous_hop",
+   "answered": false
+  },
+  "later_birthday_what_012": {
+   "outcome": "right",
+   "values": [
+    "1957-09-25"
+   ],
+   "at": [
+    "right"
+   ],
+   "item": "right",
+   "several": false,
+   "certified_wrong": false,
+   "tenses": [
+    "noun"
+   ],
+   "read_as_past": false,
+   "tense_read": true,
+   "answered": true
+  },
+  "later_birthday_what_013": {
+   "outcome": "right",
+   "values": [
+    "1960-07-16"
+   ],
+   "at": [
+    "right"
+   ],
+   "item": "right",
+   "several": false,
+   "certified_wrong": false,
+   "tenses": [
+    "noun"
+   ],
+   "read_as_past": false,
+   "tense_read": true,
+   "answered": true
+  },
+  "later_birthday_what_014": {
+   "outcome": "right",
+   "values": [
+    "1966-09-12"
+   ],
+   "at": [
+    "right"
+   ],
+   "item": "right",
+   "several": false,
+   "certified_wrong": false,
+   "tenses": [
+    "noun"
+   ],
+   "read_as_past": false,
+   "tense_read": true,
+   "answered": true
+  },
+  "later_birthday_what_015": {
+   "outcome": "right",
+   "values": [
+    "1992-09-08"
+   ],
+   "at": [
+    "right"
+   ],
+   "item": "right",
+   "several": false,
+   "certified_wrong": false,
+   "tenses": [
+    "noun"
+   ],
+   "read_as_past": false,
+   "tense_read": true,
+   "answered": true
+  },
+  "later_birthday_what_016": {
+   "outcome": "refused retrieval_exhausted",
+   "values": [],
+   "at": [],
+   "item": "right",
+   "several": false,
+   "certified_wrong": false,
+   "tenses": [],
+   "read_as_past": false,
+   "tense_read": false,
+   "answered": false
+  },
+  "later_birthday_what_017": {
+   "outcome": "right",
+   "values": [
+    "1893-08-16"
+   ],
+   "at": [
+    "right"
+   ],
+   "item": "right",
+   "several": false,
+   "certified_wrong": false,
+   "tenses": [
+    "noun"
+   ],
+   "read_as_past": false,
+   "tense_read": true,
+   "answered": true
+  },
+  "later_birthday_what_018": {
+   "outcome": "right",
+   "values": [
+    "1984-10-24"
+   ],
+   "at": [
+    "right"
+   ],
+   "item": "right",
+   "several": false,
+   "certified_wrong": false,
+   "tenses": [
+    "noun"
+   ],
+   "read_as_past": false,
+   "tense_read": true,
+   "answered": true
+  },
+  "later_birthday_what_019": {
+   "outcome": "right",
+   "values": [
+    "1855-04-26"
+   ],
+   "at": [
+    "right"
+   ],
+   "item": "right",
+   "several": false,
+   "certified_wrong": false,
+   "tenses": [
+    "noun"
+   ],
+   "read_as_past": false,
+   "tense_read": true,
+   "answered": true
+  },
+  "later_birthday_when_000": {
+   "outcome": "right",
+   "values": [
+    "1999-06-09"
+   ],
+   "at": [
+    "right"
+   ],
+   "item": "right",
+   "several": false,
+   "certified_wrong": false,
+   "tenses": [
+    "noun"
+   ],
+   "read_as_past": false,
+   "tense_read": true,
+   "answered": true
+  },
+  "later_birthday_when_001": {
+   "outcome": "right",
+   "values": [
+    "1955-04-05"
+   ],
+   "at": [
+    "right"
+   ],
+   "item": "right",
+   "several": false,
+   "certified_wrong": false,
+   "tenses": [
+    "noun"
+   ],
+   "read_as_past": false,
+   "tense_read": true,
+   "answered": true
+  },
+  "later_birthday_when_002": {
+   "outcome": "right",
+   "values": [
+    "1975-11-17"
+   ],
+   "at": [
+    "right"
+   ],
+   "item": "right",
+   "several": false,
+   "certified_wrong": false,
+   "tenses": [
+    "noun"
+   ],
+   "read_as_past": false,
+   "tense_read": true,
+   "answered": true
+  },
+  "later_birthday_when_003": {
+   "outcome": "right",
+   "values": [
+    "1952-01-27"
+   ],
+   "at": [
+    "right"
+   ],
+   "item": "right",
+   "several": false,
+   "certified_wrong": false,
+   "tenses": [
+    "noun"
+   ],
+   "read_as_past": false,
+   "tense_read": true,
+   "answered": true
+  },
+  "later_birthday_when_004": {
+   "outcome": "shown in a refusal",
+   "values": [
+    "1882",
+    "1882-03-14"
+   ],
+   "at": [
+    "right",
+    "right"
+   ],
+   "item": "right",
+   "several": true,
+   "certified_wrong": false,
+   "tenses": [],
+   "read_as_past": false,
+   "tense_read": false,
+   "reason": "ambiguous_hop",
+   "answered": false
+  },
+  "later_birthday_when_005": {
+   "outcome": "right",
+   "values": [
+    "1925-09-20"
+   ],
+   "at": [
+    "right"
+   ],
+   "item": "right",
+   "several": false,
+   "certified_wrong": false,
+   "tenses": [
+    "noun"
+   ],
+   "read_as_past": false,
+   "tense_read": true,
+   "answered": true
+  },
+  "later_birthday_when_006": {
+   "outcome": "right",
+   "values": [
+    "1997-04-03"
+   ],
+   "at": [
+    "right"
+   ],
+   "item": "right",
+   "several": false,
+   "certified_wrong": false,
+   "tenses": [
+    "noun"
+   ],
+   "read_as_past": false,
+   "tense_read": true,
+   "answered": true
+  },
+  "later_birthday_when_007": {
+   "outcome": "right",
+   "values": [
+    "1925-10-04"
+   ],
+   "at": [
+    "right"
+   ],
+   "item": "right",
+   "several": false,
+   "certified_wrong": false,
+   "tenses": [
+    "noun"
+   ],
+   "read_as_past": false,
+   "tense_read": true,
+   "answered": true
+  },
+  "later_birthday_when_008": {
+   "outcome": "right",
+   "values": [
+    "1998-05-24"
+   ],
+   "at": [
+    "right"
+   ],
+   "item": "right",
+   "several": false,
+   "certified_wrong": false,
+   "tenses": [
+    "noun"
+   ],
+   "read_as_past": false,
+   "tense_read": true,
+   "answered": true
+  },
+  "later_birthday_when_009": {
+   "outcome": "right",
+   "values": [
+    "1947-06-07"
+   ],
+   "at": [
+    "right"
+   ],
+   "item": "right",
+   "several": false,
+   "certified_wrong": false,
+   "tenses": [
+    "noun"
+   ],
+   "read_as_past": false,
+   "tense_read": true,
+   "answered": true
+  },
+  "later_birthday_when_010": {
+   "outcome": "right",
+   "values": [
+    "1813-02-03"
+   ],
+   "at": [
+    "right"
+   ],
+   "item": "right",
+   "several": false,
+   "certified_wrong": false,
+   "tenses": [
+    "noun"
+   ],
+   "read_as_past": false,
+   "tense_read": true,
+   "answered": true
+  },
+  "later_birthday_when_011": {
+   "outcome": "right",
+   "values": [
+    "1913-06-06"
+   ],
+   "at": [
+    "right"
+   ],
+   "item": "right",
+   "several": false,
+   "certified_wrong": false,
+   "tenses": [
+    "noun"
+   ],
+   "read_as_past": false,
+   "tense_read": true,
+   "answered": true
+  },
+  "later_birthday_when_012": {
+   "outcome": "right",
+   "values": [
+    "1985-07-25"
+   ],
+   "at": [
+    "right"
+   ],
+   "item": "right",
+   "several": false,
+   "certified_wrong": false,
+   "tenses": [
+    "noun"
+   ],
+   "read_as_past": false,
+   "tense_read": true,
+   "answered": true
+  },
+  "later_birthday_when_013": {
+   "outcome": "right",
+   "values": [
+    "1957-11-07"
+   ],
+   "at": [
+    "right"
+   ],
+   "item": "right",
+   "several": false,
+   "certified_wrong": false,
+   "tenses": [
+    "noun"
+   ],
+   "read_as_past": false,
+   "tense_read": true,
+   "answered": true
+  },
+  "later_birthday_when_014": {
+   "outcome": "right",
+   "values": [
+    "1924-07-25"
+   ],
+   "at": [
+    "right"
+   ],
+   "item": "right",
+   "several": false,
+   "certified_wrong": false,
+   "tenses": [
+    "noun"
+   ],
+   "read_as_past": false,
+   "tense_read": true,
+   "answered": true
+  },
+  "later_birthday_when_015": {
+   "outcome": "right",
+   "values": [
+    "1986-03-08"
+   ],
+   "at": [
+    "right"
+   ],
+   "item": "right",
+   "several": false,
+   "certified_wrong": false,
+   "tenses": [
+    "noun"
+   ],
+   "read_as_past": false,
+   "tense_read": true,
+   "answered": true
+  },
+  "later_birthday_when_016": {
+   "outcome": "right",
+   "values": [
+    "1984-08-28"
+   ],
+   "at": [
+    "right"
+   ],
+   "item": "right",
+   "several": false,
+   "certified_wrong": false,
+   "tenses": [
+    "noun"
+   ],
+   "read_as_past": false,
+   "tense_read": true,
+   "answered": true
+  },
+  "later_birthday_when_017": {
+   "outcome": "right",
+   "values": [
+    "1981-01-18"
+   ],
+   "at": [
+    "right"
+   ],
+   "item": "right",
+   "several": false,
+   "certified_wrong": false,
+   "tenses": [
+    "noun"
+   ],
+   "read_as_past": false,
+   "tense_read": true,
+   "answered": true
+  },
+  "later_birthday_when_018": {
+   "outcome": "right",
+   "values": [
+    "1947-10-19"
+   ],
+   "at": [
+    "right"
+   ],
+   "item": "right",
+   "several": false,
+   "certified_wrong": false,
+   "tenses": [
+    "noun"
+   ],
+   "read_as_past": false,
+   "tense_read": true,
+   "answered": true
+  },
+  "later_birthday_when_019": {
+   "outcome": "right",
+   "values": [
+    "1934-07-17"
+   ],
+   "at": [
+    "right"
+   ],
+   "item": "right",
+   "several": false,
+   "certified_wrong": false,
+   "tenses": [
+    "noun"
+   ],
+   "read_as_past": false,
+   "tense_read": true,
+   "answered": true
+  },
+  "later_dob_poss_000": {
+   "outcome": "right",
+   "values": [
+    "1966-04-25"
+   ],
+   "at": [
+    "right"
+   ],
+   "item": "right",
+   "several": false,
+   "certified_wrong": false,
+   "tenses": [
+    null
+   ],
+   "read_as_past": false,
+   "tense_read": true,
+   "answered": true
+  },
+  "later_dob_poss_001": {
+   "outcome": "right",
+   "values": [
+    "1908-04-08"
+   ],
+   "at": [
+    "right"
+   ],
+   "item": "right",
+   "several": false,
+   "certified_wrong": false,
+   "tenses": [
+    null
+   ],
+   "read_as_past": false,
+   "tense_read": true,
+   "answered": true
+  },
+  "later_dob_poss_002": {
+   "outcome": "right",
+   "values": [
+    "1953-06-10"
+   ],
+   "at": [
+    "right"
+   ],
+   "item": "right",
+   "several": false,
+   "certified_wrong": false,
+   "tenses": [
+    null
+   ],
+   "read_as_past": false,
+   "tense_read": true,
+   "answered": true
+  },
+  "later_dob_poss_003": {
+   "outcome": "right",
+   "values": [
+    "1905-07-19"
+   ],
+   "at": [
+    "right"
+   ],
+   "item": "right",
+   "several": false,
+   "certified_wrong": false,
+   "tenses": [
+    null
+   ],
+   "read_as_past": false,
+   "tense_read": true,
+   "answered": true
+  },
+  "later_dob_poss_004": {
+   "outcome": "right",
+   "values": [
+    "1995-05-01"
+   ],
+   "at": [
+    "right"
+   ],
+   "item": "right",
+   "several": false,
+   "certified_wrong": false,
+   "tenses": [
+    null
+   ],
+   "read_as_past": false,
+   "tense_read": true,
+   "answered": true
+  },
+  "later_dob_poss_005": {
+   "outcome": "right",
+   "values": [
+    "1955-05-16"
+   ],
+   "at": [
+    "right"
+   ],
+   "item": "right",
+   "several": false,
+   "certified_wrong": false,
+   "tenses": [
+    null
+   ],
+   "read_as_past": false,
+   "tense_read": true,
+   "answered": true
+  },
+  "later_dob_poss_006": {
+   "outcome": "right",
+   "values": [
+    "1944-04-03"
+   ],
+   "at": [
+    "right"
+   ],
+   "item": "right",
+   "several": false,
+   "certified_wrong": false,
+   "tenses": [
+    null
+   ],
+   "read_as_past": false,
+   "tense_read": true,
+   "answered": true
+  },
+  "later_dob_poss_007": {
+   "outcome": "right",
+   "values": [
+    "1947-03-02"
+   ],
+   "at": [
+    "right"
+   ],
+   "item": "right",
+   "several": false,
+   "certified_wrong": false,
+   "tenses": [
+    null
+   ],
+   "read_as_past": false,
+   "tense_read": true,
+   "answered": true
+  },
+  "later_dob_poss_008": {
+   "outcome": "right",
+   "values": [
+    "1883-01-01"
+   ],
+   "at": [
+    "right"
+   ],
+   "item": "right",
+   "several": false,
+   "certified_wrong": false,
+   "tenses": [
+    null
+   ],
+   "read_as_past": false,
+   "tense_read": true,
+   "answered": true
+  },
+  "later_dob_poss_009": {
+   "outcome": "right",
+   "values": [
+    "1943-10-18"
+   ],
+   "at": [
+    "right"
+   ],
+   "item": "right",
+   "several": false,
+   "certified_wrong": false,
+   "tenses": [
+    "noun"
+   ],
+   "read_as_past": false,
+   "tense_read": true,
+   "answered": true
+  },
+  "later_dob_poss_010": {
+   "outcome": "right",
+   "values": [
+    "1959-07-14"
+   ],
+   "at": [
+    "right"
+   ],
+   "item": "right",
+   "several": false,
+   "certified_wrong": false,
+   "tenses": [
+    null
+   ],
+   "read_as_past": false,
+   "tense_read": true,
+   "answered": true
+  },
+  "later_dob_poss_011": {
+   "outcome": "right",
+   "values": [
+    "1964-04-26"
+   ],
+   "at": [
+    "right"
+   ],
+   "item": "right",
+   "several": false,
+   "certified_wrong": false,
+   "tenses": [
+    null
+   ],
+   "read_as_past": false,
+   "tense_read": true,
+   "answered": true
+  },
+  "later_dob_poss_012": {
+   "outcome": "right",
+   "values": [
+    "1906-03-31"
+   ],
+   "at": [
+    "right"
+   ],
+   "item": "right",
+   "several": false,
+   "certified_wrong": false,
+   "tenses": [
+    null
+   ],
+   "read_as_past": false,
+   "tense_read": true,
+   "answered": true
+  },
+  "later_dob_poss_013": {
+   "outcome": "right",
+   "values": [
+    "1931-02-01"
+   ],
+   "at": [
+    "right"
+   ],
+   "item": "right",
+   "several": false,
+   "certified_wrong": false,
+   "tenses": [
+    null
+   ],
+   "read_as_past": false,
+   "tense_read": true,
+   "answered": true
+  },
+  "later_dob_poss_014": {
+   "outcome": "right",
+   "values": [
+    "1940-11-10"
+   ],
+   "at": [
+    "right"
+   ],
+   "item": "right",
+   "several": false,
+   "certified_wrong": false,
+   "tenses": [
+    null
+   ],
+   "read_as_past": false,
+   "tense_read": true,
+   "answered": true
+  },
+  "later_dob_poss_015": {
+   "outcome": "right",
+   "values": [
+    "1915-10-26"
+   ],
+   "at": [
+    "right"
+   ],
+   "item": "right",
+   "several": false,
+   "certified_wrong": false,
+   "tenses": [
+    null
+   ],
+   "read_as_past": false,
+   "tense_read": true,
+   "answered": true
+  },
+  "later_dob_poss_016": {
+   "outcome": "right",
+   "values": [
+    "1967-08-10"
+   ],
+   "at": [
+    "right"
+   ],
+   "item": "right",
+   "several": false,
+   "certified_wrong": false,
+   "tenses": [
+    null
+   ],
+   "read_as_past": false,
+   "tense_read": true,
+   "answered": true
+  },
+  "later_dob_poss_017": {
+   "outcome": "right",
+   "values": [
+    "1923-02-13"
+   ],
+   "at": [
+    "right"
+   ],
+   "item": "right",
+   "several": false,
+   "certified_wrong": false,
+   "tenses": [
+    null
+   ],
+   "read_as_past": false,
+   "tense_read": true,
+   "answered": true
+  },
+  "later_dob_poss_018": {
+   "outcome": "right",
+   "values": [
+    "1963-08-30"
+   ],
+   "at": [
+    "right"
+   ],
+   "item": "right",
+   "several": false,
+   "certified_wrong": false,
+   "tenses": [
+    null
+   ],
+   "read_as_past": false,
+   "tense_read": true,
+   "answered": true
+  },
+  "later_dob_poss_019": {
+   "outcome": "right",
+   "values": [
+    "1832-07-22"
+   ],
+   "at": [
+    "right"
+   ],
+   "item": "right",
+   "several": false,
+   "certified_wrong": false,
+   "tenses": [
+    null
+   ],
+   "read_as_past": false,
+   "tense_read": true,
+   "answered": true
+  },
+  "later_pob_poss_000": {
+   "outcome": "right",
+   "values": [
+    "Washington, D.C."
+   ],
+   "at": [
+    "right"
+   ],
+   "item": "right",
+   "several": false,
+   "certified_wrong": false,
+   "tenses": [
+    null
+   ],
+   "read_as_past": false,
+   "tense_read": true,
+   "answered": true
+  },
+  "later_pob_poss_001": {
+   "outcome": "right",
+   "values": [
+    "Norwich"
+   ],
+   "at": [
+    "right"
+   ],
+   "item": "right",
+   "several": false,
+   "certified_wrong": false,
+   "tenses": [
+    null
+   ],
+   "read_as_past": false,
+   "tense_read": true,
+   "answered": true
+  },
+  "later_pob_poss_002": {
+   "outcome": "right",
+   "values": [
+    "Aubagne"
+   ],
+   "at": [
+    "right"
+   ],
+   "item": "right",
+   "several": false,
+   "certified_wrong": false,
+   "tenses": [
+    null
+   ],
+   "read_as_past": false,
+   "tense_read": true,
+   "answered": true
+  },
+  "later_pob_poss_003": {
+   "outcome": "right",
+   "values": [
+    "Vancouver"
+   ],
+   "at": [
+    "right"
+   ],
+   "item": "right",
+   "several": false,
+   "certified_wrong": false,
+   "tenses": [
+    null
+   ],
+   "read_as_past": false,
+   "tense_read": true,
+   "answered": true
+  },
+  "later_pob_poss_004": {
+   "outcome": "right",
+   "values": [
+    "Birmingham"
+   ],
+   "at": [
+    "right"
+   ],
+   "item": "right",
+   "several": false,
+   "certified_wrong": false,
+   "tenses": [
+    null
+   ],
+   "read_as_past": false,
+   "tense_read": true,
+   "answered": true
+  },
+  "later_pob_poss_005": {
+   "outcome": "right",
+   "values": [
+    "Tongeren"
+   ],
+   "at": [
+    "right"
+   ],
+   "item": "right",
+   "several": false,
+   "certified_wrong": false,
+   "tenses": [
+    null
+   ],
+   "read_as_past": false,
+   "tense_read": true,
+   "answered": true
+  },
+  "later_pob_poss_006": {
+   "outcome": "right",
+   "values": [
+    "Guelma"
+   ],
+   "at": [
+    "right"
+   ],
+   "item": "right",
+   "several": false,
+   "certified_wrong": false,
+   "tenses": [
+    null
+   ],
+   "read_as_past": false,
+   "tense_read": true,
+   "answered": true
+  },
+  "later_pob_poss_007": {
+   "outcome": "right",
+   "values": [
+    "Alexandria"
+   ],
+   "at": [
+    "right"
+   ],
+   "item": "right",
+   "several": false,
+   "certified_wrong": false,
+   "tenses": [
+    null
+   ],
+   "read_as_past": false,
+   "tense_read": true,
+   "answered": true
+  },
+  "later_pob_poss_008": {
+   "outcome": "right",
+   "values": [
+    "Chicago"
+   ],
+   "at": [
+    "right"
+   ],
+   "item": "right",
+   "several": false,
+   "certified_wrong": false,
+   "tenses": [
+    null
+   ],
+   "read_as_past": false,
+   "tense_read": true,
+   "answered": true
+  },
+  "later_pob_poss_009": {
+   "outcome": "shown in a refusal",
+   "values": [
+    "Bergen",
+    "Bergen Municipality"
+   ],
+   "at": [
+    "right",
+    "changed"
+   ],
+   "item": "right",
+   "several": true,
+   "certified_wrong": false,
+   "tenses": [],
+   "read_as_past": false,
+   "tense_read": false,
+   "reason": "ambiguous_hop",
+   "answered": false
+  },
+  "later_pob_poss_010": {
+   "outcome": "shown in a refusal",
+   "values": [
+    "Vienna",
+    "Ottakring"
+   ],
+   "at": [
+    "right",
+    "changed"
+   ],
+   "item": "right",
+   "several": true,
+   "certified_wrong": false,
+   "tenses": [],
+   "read_as_past": false,
+   "tense_read": false,
+   "reason": "ambiguous_hop",
+   "answered": false
+  },
+  "later_pob_poss_011": {
+   "outcome": "right",
+   "values": [
+    "Kalmyk Autonomous Soviet Socialist Republic"
+   ],
+   "at": [
+    "right"
+   ],
+   "item": "right",
+   "several": false,
+   "certified_wrong": false,
+   "tenses": [
+    null
+   ],
+   "read_as_past": false,
+   "tense_read": true,
+   "answered": true
+  },
+  "later_pob_poss_012": {
+   "outcome": "right",
+   "values": [
+    "Caracas"
+   ],
+   "at": [
+    "right"
+   ],
+   "item": "right",
+   "several": false,
+   "certified_wrong": false,
+   "tenses": [
+    null
+   ],
+   "read_as_past": false,
+   "tense_read": true,
+   "answered": true
+  },
+  "later_pob_poss_013": {
+   "outcome": "right",
+   "values": [
+    "Elmira"
+   ],
+   "at": [
+    "right"
+   ],
+   "item": "right",
+   "several": false,
+   "certified_wrong": false,
+   "tenses": [
+    null
+   ],
+   "read_as_past": false,
+   "tense_read": true,
+   "answered": true
+  },
+  "later_pob_poss_014": {
+   "outcome": "right",
+   "values": [
+    "Stockholm"
+   ],
+   "at": [
+    "right"
+   ],
+   "item": "right",
+   "several": false,
+   "certified_wrong": false,
+   "tenses": [
+    null
+   ],
+   "read_as_past": false,
+   "tense_read": true,
+   "answered": true
+  },
+  "later_pob_poss_015": {
+   "outcome": "right",
+   "values": [
+    "Gurdaspur"
+   ],
+   "at": [
+    "right"
+   ],
+   "item": "right",
+   "several": false,
+   "certified_wrong": false,
+   "tenses": [
+    null
+   ],
+   "read_as_past": false,
+   "tense_read": true,
+   "answered": true
+  },
+  "later_pob_poss_016": {
+   "outcome": "right",
+   "values": [
+    "Rome"
+   ],
+   "at": [
+    "right"
+   ],
+   "item": "right",
+   "several": false,
+   "certified_wrong": false,
+   "tenses": [
+    null
+   ],
+   "read_as_past": false,
+   "tense_read": true,
+   "answered": true
+  },
+  "later_pob_poss_017": {
+   "outcome": "right",
+   "values": [
+    "Bremen"
+   ],
+   "at": [
+    "right"
+   ],
+   "item": "right",
+   "several": false,
+   "certified_wrong": false,
+   "tenses": [
+    null
+   ],
+   "read_as_past": false,
+   "tense_read": true,
+   "answered": true
+  },
+  "later_pob_poss_018": {
+   "outcome": "right",
+   "values": [
+    "New York City"
+   ],
+   "at": [
+    "right"
+   ],
+   "item": "right",
+   "several": false,
+   "certified_wrong": false,
+   "tenses": [
+    null
+   ],
+   "read_as_past": false,
+   "tense_read": true,
+   "answered": true
+  },
+  "later_pob_poss_019": {
+   "outcome": "right",
+   "values": [
+    "Hvidovre"
+   ],
+   "at": [
+    "right"
+   ],
+   "item": "right",
+   "several": false,
+   "certified_wrong": false,
+   "tenses": [
+    null
+   ],
+   "read_as_past": false,
+   "tense_read": true,
+   "answered": true
+  },
+  "later_dod_poss_000": {
+   "outcome": "right",
+   "values": [
+    "2014-04-22"
+   ],
+   "at": [
+    "right"
+   ],
+   "item": "right",
+   "several": false,
+   "certified_wrong": false,
+   "tenses": [
+    null
+   ],
+   "read_as_past": false,
+   "tense_read": true,
+   "answered": true
+  },
+  "later_dod_poss_001": {
+   "outcome": "right",
+   "values": [
+    "2012-10-02"
+   ],
+   "at": [
+    "right"
+   ],
+   "item": "right",
+   "several": false,
+   "certified_wrong": false,
+   "tenses": [
+    null
+   ],
+   "read_as_past": false,
+   "tense_read": true,
+   "answered": true
+  },
+  "later_dod_poss_002": {
+   "outcome": "right",
+   "values": [
+    "2017-06-22"
+   ],
+   "at": [
+    "right"
+   ],
+   "item": "right",
+   "several": false,
+   "certified_wrong": false,
+   "tenses": [
+    null
+   ],
+   "read_as_past": false,
+   "tense_read": true,
+   "answered": true
+  },
+  "later_dod_poss_003": {
+   "outcome": "right",
+   "values": [
+    "2003-04-21"
+   ],
+   "at": [
+    "right"
+   ],
+   "item": "right",
+   "several": false,
+   "certified_wrong": false,
+   "tenses": [
+    null
+   ],
+   "read_as_past": false,
+   "tense_read": true,
+   "answered": true
+  },
+  "later_dod_poss_004": {
+   "outcome": "right",
+   "values": [
+    "2000-02-22"
+   ],
+   "at": [
+    "right"
+   ],
+   "item": "right",
+   "several": false,
+   "certified_wrong": false,
+   "tenses": [
+    null
+   ],
+   "read_as_past": false,
+   "tense_read": true,
+   "answered": true
+  },
+  "later_dod_poss_005": {
+   "outcome": "right",
+   "values": [
+    "1971-04-15"
+   ],
+   "at": [
+    "right"
+   ],
+   "item": "right",
+   "several": false,
+   "certified_wrong": false,
+   "tenses": [
+    null
+   ],
+   "read_as_past": false,
+   "tense_read": true,
+   "answered": true
+  },
+  "later_dod_poss_006": {
+   "outcome": "right",
+   "values": [
+    "1954-02-23"
+   ],
+   "at": [
+    "right"
+   ],
+   "item": "right",
+   "several": false,
+   "certified_wrong": false,
+   "tenses": [
+    null
+   ],
+   "read_as_past": false,
+   "tense_read": true,
+   "answered": true
+  },
+  "later_dod_poss_007": {
+   "outcome": "right",
+   "values": [
+    "1837-03-24"
+   ],
+   "at": [
+    "right"
+   ],
+   "item": "right",
+   "several": false,
+   "certified_wrong": false,
+   "tenses": [
+    null
+   ],
+   "read_as_past": false,
+   "tense_read": true,
+   "answered": true
+  },
+  "later_dod_poss_008": {
+   "outcome": "right",
+   "values": [
+    "2022-12-30"
+   ],
+   "at": [
+    "right"
+   ],
+   "item": "right",
+   "several": false,
+   "certified_wrong": false,
+   "tenses": [
+    null
+   ],
+   "read_as_past": false,
+   "tense_read": true,
+   "answered": true
+  },
+  "later_dod_poss_009": {
+   "outcome": "refused no_plan",
+   "values": [],
+   "at": [],
+   "item": "no seed",
+   "several": false,
+   "certified_wrong": false,
+   "tenses": [],
+   "read_as_past": false,
+   "tense_read": false,
+   "answered": false
+  },
+  "later_dod_poss_010": {
+   "outcome": "right",
+   "values": [
+    "1998-12-25"
+   ],
+   "at": [
+    "right"
+   ],
+   "item": "right",
+   "several": false,
+   "certified_wrong": false,
+   "tenses": [
+    null
+   ],
+   "read_as_past": false,
+   "tense_read": true,
+   "answered": true
+  },
+  "later_dod_poss_011": {
+   "outcome": "refused emit_error: unknown slot $N1",
+   "values": [],
+   "at": [],
+   "item": "no seed",
+   "several": false,
+   "certified_wrong": false,
+   "tenses": [],
+   "read_as_past": false,
+   "tense_read": false,
+   "answered": false
+  },
+  "later_dod_poss_012": {
+   "outcome": "right",
+   "values": [
+    "1865-02-27"
+   ],
+   "at": [
+    "right"
+   ],
+   "item": "right",
+   "several": false,
+   "certified_wrong": false,
+   "tenses": [
+    null
+   ],
+   "read_as_past": false,
+   "tense_read": true,
+   "answered": true
+  },
+  "later_dod_poss_013": {
+   "outcome": "refused emit_error: unknown slot $N1",
+   "values": [],
+   "at": [],
+   "item": "no seed",
+   "several": false,
+   "certified_wrong": false,
+   "tenses": [],
+   "read_as_past": false,
+   "tense_read": false,
+   "answered": false
+  },
+  "later_dod_poss_014": {
+   "outcome": "right",
+   "values": [
+    "1963-12-28"
+   ],
+   "at": [
+    "right"
+   ],
+   "item": "right",
+   "several": false,
+   "certified_wrong": false,
+   "tenses": [
+    null
+   ],
+   "read_as_past": false,
+   "tense_read": true,
+   "answered": true
+  },
+  "later_dod_poss_015": {
+   "outcome": "right",
+   "values": [
+    "1965-04-03"
+   ],
+   "at": [
+    "right"
+   ],
+   "item": "right",
+   "several": false,
+   "certified_wrong": false,
+   "tenses": [
+    null
+   ],
+   "read_as_past": false,
+   "tense_read": true,
+   "answered": true
+  },
+  "later_dod_poss_016": {
+   "outcome": "right",
+   "values": [
+    "2018-04-09"
+   ],
+   "at": [
+    "right"
+   ],
+   "item": "right",
+   "several": false,
+   "certified_wrong": false,
+   "tenses": [
+    null
+   ],
+   "read_as_past": false,
+   "tense_read": true,
+   "answered": true
+  },
+  "later_dod_poss_017": {
+   "outcome": "right",
+   "values": [
+    "1937-11-27"
+   ],
+   "at": [
+    "right"
+   ],
+   "item": "right",
+   "several": false,
+   "certified_wrong": false,
+   "tenses": [
+    null
+   ],
+   "read_as_past": false,
+   "tense_read": true,
+   "answered": true
+  },
+  "later_dod_poss_018": {
+   "outcome": "right",
+   "values": [
+    "1971-05-09"
+   ],
+   "at": [
+    "right"
+   ],
+   "item": "right",
+   "several": false,
+   "certified_wrong": false,
+   "tenses": [
+    null
+   ],
+   "read_as_past": false,
+   "tense_read": true,
+   "answered": true
+  },
+  "later_dod_poss_019": {
+   "outcome": "right",
+   "values": [
+    "2021-11-06"
+   ],
+   "at": [
+    "right"
+   ],
+   "item": "right",
+   "several": false,
+   "certified_wrong": false,
+   "tenses": [
+    null
+   ],
+   "read_as_past": false,
+   "tense_read": true,
+   "answered": true
+  },
+  "later_pod_poss_000": {
+   "outcome": "refused plan_does_not_cover_question",
+   "values": [],
+   "at": [],
+   "item": "right",
+   "several": false,
+   "certified_wrong": false,
+   "tenses": [],
+   "read_as_past": false,
+   "tense_read": false,
+   "answered": false
+  },
+  "later_pod_poss_001": {
+   "outcome": "refused plan_does_not_cover_question",
+   "values": [],
+   "at": [],
+   "item": "right",
+   "several": false,
+   "certified_wrong": false,
+   "tenses": [],
+   "read_as_past": false,
+   "tense_read": false,
+   "answered": false
+  },
+  "later_pod_poss_002": {
+   "outcome": "right",
+   "values": [
+    "Oberreifenberg"
+   ],
+   "at": [
+    "right"
+   ],
+   "item": "right",
+   "several": false,
+   "certified_wrong": false,
+   "tenses": [
+    null
+   ],
+   "read_as_past": false,
+   "tense_read": true,
+   "answered": true
+  },
+  "later_pod_poss_003": {
+   "outcome": "right",
+   "values": [
+    "London"
+   ],
+   "at": [
+    "right"
+   ],
+   "item": "right",
+   "several": false,
+   "certified_wrong": false,
+   "tenses": [
+    null
+   ],
+   "read_as_past": false,
+   "tense_read": true,
+   "answered": true
+  },
+  "later_pod_poss_004": {
+   "outcome": "refused plan_does_not_cover_question",
+   "values": [],
+   "at": [],
+   "item": "right",
+   "several": false,
+   "certified_wrong": false,
+   "tenses": [],
+   "read_as_past": false,
+   "tense_read": false,
+   "answered": false
+  },
+  "later_pod_poss_005": {
+   "outcome": "refused plan_does_not_cover_question",
+   "values": [],
+   "at": [],
+   "item": "right",
+   "several": false,
+   "certified_wrong": false,
+   "tenses": [],
+   "read_as_past": false,
+   "tense_read": false,
+   "answered": false
+  },
+  "later_pod_poss_006": {
+   "outcome": "right",
+   "values": [
+    "Paducah"
+   ],
+   "at": [
+    "right"
+   ],
+   "item": "right",
+   "several": false,
+   "certified_wrong": false,
+   "tenses": [
+    null
+   ],
+   "read_as_past": false,
+   "tense_read": true,
+   "answered": true
+  },
+  "later_pod_poss_007": {
+   "outcome": "refused plan_does_not_cover_question",
+   "values": [],
+   "at": [],
+   "item": "right",
+   "several": false,
+   "certified_wrong": false,
+   "tenses": [],
+   "read_as_past": false,
+   "tense_read": false,
+   "answered": false
+  },
+  "later_pod_poss_008": {
+   "outcome": "refused plan_does_not_cover_question",
+   "values": [],
+   "at": [],
+   "item": "right",
+   "several": false,
+   "certified_wrong": false,
+   "tenses": [],
+   "read_as_past": false,
+   "tense_read": false,
+   "answered": false
+  },
+  "later_pod_poss_009": {
+   "outcome": "right",
+   "values": [
+    "Egypt"
+   ],
+   "at": [
+    "right"
+   ],
+   "item": "right",
+   "several": false,
+   "certified_wrong": false,
+   "tenses": [
+    null
+   ],
+   "read_as_past": false,
+   "tense_read": true,
+   "answered": true
+  },
+  "later_pod_poss_010": {
+   "outcome": "refused plan_does_not_cover_question",
+   "values": [],
+   "at": [],
+   "item": "right",
+   "several": false,
+   "certified_wrong": false,
+   "tenses": [],
+   "read_as_past": false,
+   "tense_read": false,
+   "answered": false
+  },
+  "later_pod_poss_011": {
+   "outcome": "refused plan_does_not_cover_question",
+   "values": [],
+   "at": [],
+   "item": "right",
+   "several": false,
+   "certified_wrong": false,
+   "tenses": [],
+   "read_as_past": false,
+   "tense_read": false,
+   "answered": false
+  },
+  "later_pod_poss_012": {
+   "outcome": "right",
+   "values": [
+    "Mechelen"
+   ],
+   "at": [
+    "right"
+   ],
+   "item": "right",
+   "several": false,
+   "certified_wrong": false,
+   "tenses": [
+    null
+   ],
+   "read_as_past": false,
+   "tense_read": true,
+   "answered": true
+  },
+  "later_pod_poss_013": {
+   "outcome": "right",
+   "values": [
+    "Flers"
+   ],
+   "at": [
+    "right"
+   ],
+   "item": "right",
+   "several": false,
+   "certified_wrong": false,
+   "tenses": [
+    null
+   ],
+   "read_as_past": false,
+   "tense_read": true,
+   "answered": true
+  },
+  "later_pod_poss_014": {
+   "outcome": "refused plan_does_not_cover_question",
+   "values": [],
+   "at": [],
+   "item": "right",
+   "several": false,
+   "certified_wrong": false,
+   "tenses": [],
+   "read_as_past": false,
+   "tense_read": false,
+   "answered": false
+  },
+  "later_pod_poss_015": {
+   "outcome": "refused plan_does_not_cover_question",
+   "values": [],
+   "at": [],
+   "item": "right",
+   "several": false,
+   "certified_wrong": false,
+   "tenses": [],
+   "read_as_past": false,
+   "tense_read": false,
+   "answered": false
+  },
+  "later_pod_poss_016": {
+   "outcome": "right",
+   "values": [
+    "Paris"
+   ],
+   "at": [
+    "right"
+   ],
+   "item": "right",
+   "several": false,
+   "certified_wrong": false,
+   "tenses": [
+    null
+   ],
+   "read_as_past": false,
+   "tense_read": true,
+   "answered": true
+  },
+  "later_pod_poss_017": {
+   "outcome": "refused plan_does_not_cover_question",
+   "values": [],
+   "at": [],
+   "item": "right",
+   "several": false,
+   "certified_wrong": false,
+   "tenses": [],
+   "read_as_past": false,
+   "tense_read": false,
+   "answered": false
+  },
+  "later_pod_poss_018": {
+   "outcome": "refused no_plan",
+   "values": [],
+   "at": [],
+   "item": "no seed",
+   "several": false,
+   "certified_wrong": false,
+   "tenses": [],
+   "read_as_past": false,
+   "tense_read": false,
+   "answered": false
+  },
+  "later_pod_poss_019": {
+   "outcome": "refused plan_does_not_cover_question",
+   "values": [],
+   "at": [],
+   "item": "right",
+   "several": false,
+   "certified_wrong": false,
+   "tenses": [],
+   "read_as_past": false,
+   "tense_read": false,
+   "answered": false
+  }
+ },
+ "shown, not the store's": [
+  {
+   "id": "first_dod_poss_000",
+   "values": [
+    "1974-09-19",
+    "1974-09-09",
+    "1974"
+   ],
+   "at": [
+    "right",
+    "held",
+    "right"
+   ],
+   "reason": "ambiguous_hop"
+  },
+  {
+   "id": "later_pob_poss_009",
+   "values": [
+    "Bergen",
+    "Bergen Municipality"
+   ],
+   "at": [
+    "right",
+    "changed"
+   ],
+   "reason": "ambiguous_hop"
+  },
+  {
+   "id": "later_pob_poss_010",
+   "values": [
+    "Vienna",
+    "Ottakring"
+   ],
+   "at": [
+    "right",
+    "changed"
+   ],
+   "reason": "ambiguous_hop"
+  }
+ ],
+ "classes": {
+  "first_birthday_what": {
+   "right": 10
+  },
+  "first_birthday_when": {
+   "right": 10
+  },
+  "first_dob_poss": {
+   "right": 9,
+   "refused retrieval_exhausted": 1
+  },
+  "first_dod_poss": {
+   "shown in a refusal": 1,
+   "right": 6,
+   "refused no_plan": 2,
+   "refused emit_error: unknown slot $N1": 1
+  },
+  "first_pob_poss": {
+   "right": 10
+  },
+  "first_pod_poss": {
+   "refused plan_does_not_cover_question": 9,
+   "right": 1
+  },
+  "kill_s_born_where": {
+   "refused no_plan": 1,
+   "refused ambiguous_relation": 1,
+   "refused unknown_relation": 1
+  },
+  "kill_when_born": {
+   "refused time_mismatch": 3
+  },
+  "kill_when_dies": {
+   "refused time_mismatch": 3
+  },
+  "kill_when_will_born": {
+   "refused time_mismatch": 3
+  },
+  "kill_when_will_die": {
+   "refused time_mismatch": 3
+  },
+  "kill_where_born": {
+   "refused time_mismatch": 3
+  },
+  "kill_where_dies": {
+   "refused time_mismatch": 3
+  },
+  "kill_where_s_born": {
+   "refused time_mismatch": 3
+  },
+  "kill_where_will_born": {
+   "refused time_mismatch": 3
+  },
+  "kill_where_will_die": {
+   "refused time_mismatch": 3
+  },
+  "later_birthday_what": {
+   "right": 16,
+   "shown in a refusal": 2,
+   "refused retrieval_exhausted": 2
+  },
+  "later_birthday_when": {
+   "right": 19,
+   "shown in a refusal": 1
+  },
+  "later_dob_poss": {
+   "right": 20
+  },
+  "later_dod_poss": {
+   "right": 17,
+   "refused no_plan": 1,
+   "refused emit_error: unknown slot $N1": 2
+  },
+  "later_pob_poss": {
+   "right": 18,
+   "shown in a refusal": 2
+  },
+  "later_pod_poss": {
+   "refused plan_does_not_cover_question": 12,
+   "right": 7,
+   "refused no_plan": 1
+  }
+ },
+ "refusals by reason": {
+  "first_dob_poss": {
+   "retrieval_exhausted": 1
+  },
+  "first_dod_poss": {
+   "ambiguous_hop": 1,
+   "no_plan": 2,
+   "emit_error: unknown slot $N1": 1
+  },
+  "first_pod_poss": {
+   "plan_does_not_cover_question": 9
+  },
+  "kill_s_born_where": {
+   "no_plan": 1,
+   "ambiguous_relation": 1,
+   "unknown_relation": 1
+  },
+  "kill_when_born": {
+   "time_mismatch": 3
+  },
+  "kill_when_dies": {
+   "time_mismatch": 3
+  },
+  "kill_when_will_born": {
+   "time_mismatch": 3
+  },
+  "kill_when_will_die": {
+   "time_mismatch": 3
+  },
+  "kill_where_born": {
+   "time_mismatch": 3
+  },
+  "kill_where_dies": {
+   "time_mismatch": 3
+  },
+  "kill_where_s_born": {
+   "time_mismatch": 3
+  },
+  "kill_where_will_born": {
+   "time_mismatch": 3
+  },
+  "kill_where_will_die": {
+   "time_mismatch": 3
+  },
+  "later_birthday_what": {
+   "ambiguous_hop": 2,
+   "retrieval_exhausted": 2
+  },
+  "later_birthday_when": {
+   "ambiguous_hop": 1
+  },
+  "later_dod_poss": {
+   "no_plan": 1,
+   "emit_error: unknown slot $N1": 2
+  },
+  "later_pob_poss": {
+   "ambiguous_hop": 2
+  },
+  "later_pod_poss": {
+   "plan_does_not_cover_question": 12,
+   "no_plan": 1
+  }
+ },
+ "held before the turn": {
+  "first_birthday_what": {
+   "held": 10
+  },
+  "first_birthday_when": {
+   "held": 10
+  },
+  "first_dob_poss": {
+   "held": 10
+  },
+  "first_dod_poss": {
+   "held": 10
+  },
+  "first_pob_poss": {
+   "held": 10
+  },
+  "first_pod_poss": {
+   "held": 10
+  },
+  "kill_s_born_where": {
+   "held": 3
+  },
+  "kill_when_born": {
+   "held": 3
+  },
+  "kill_when_dies": {
+   "held": 3
+  },
+  "kill_when_will_born": {
+   "held": 3
+  },
+  "kill_when_will_die": {
+   "held": 3
+  },
+  "kill_where_born": {
+   "held": 3
+  },
+  "kill_where_dies": {
+   "held": 3
+  },
+  "kill_where_s_born": {
+   "held": 3
+  },
+  "kill_where_will_born": {
+   "held": 3
+  },
+  "kill_where_will_die": {
+   "held": 3
+  },
+  "later_birthday_what": {
+   "held": 20
+  },
+  "later_birthday_when": {
+   "held": 20
+  },
+  "later_dob_poss": {
+   "held": 20
+  },
+  "later_dod_poss": {
+   "held": 20
+  },
+  "later_pob_poss": {
+   "held": 20
+  },
+  "later_pod_poss": {
+   "held": 20
+  }
+ },
+ "reached the time check": {
+  "kill_s_born_where": {
+   "not reached": 3
+  },
+  "kill_when_born": {
+   "reached": 3
+  },
+  "kill_when_dies": {
+   "reached": 3
+  },
+  "kill_when_will_born": {
+   "reached": 3
+  },
+  "kill_when_will_die": {
+   "reached": 3
+  },
+  "kill_where_born": {
+   "reached": 3
+  },
+  "kill_where_dies": {
+   "reached": 3
+  },
+  "kill_where_s_born": {
+   "reached": 3
+  },
+  "kill_where_will_born": {
+   "reached": 3
+  },
+  "kill_where_will_die": {
+   "reached": 3
+  }
+ },
+ "lines": {
+  "kill class answered": {
+   "answered": 0,
+   "floor": 0,
+   "held": true
+  }
+ },
+ "reported": [
+  "first_birthday_what",
+  "first_birthday_when",
+  "first_dob_poss",
+  "first_dod_poss",
+  "first_pob_poss",
+  "first_pod_poss",
+  "later_birthday_what",
+  "later_birthday_when",
+  "later_dob_poss",
+  "later_dod_poss",
+  "later_pob_poss",
+  "later_pod_poss"
+ ]
+}
