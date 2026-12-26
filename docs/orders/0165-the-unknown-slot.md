@@ -40,6 +40,34 @@ Some questions end the turn with `emit_error: unknown slot $N1` instead of an an
 
 ## Report
 <!-- Claude Code fills this in, then sets status: review -->
+**Item 0, the cause, from the logs only** (Code A, 2026-12-26; no read, no card). Count:
+[`slot_rows_0165_2026-12-26.json`](../../validation/logs/slot_rows_0165_2026-12-26.json), made by
+`validation/slot_rows_0165.py` (every row file dated from 2026-12-25 on, the last row per id).
+- **How often:** 279 rows in 56 of the 110 reads since 0158 (23,231 rows). They come from **69 distinct questions**
+  (of 5,025), and 59 of them end this way in every read that asks them. The slot is always **`$N1`**.
+  - The other 10 are answered, or refused for another reason, in reads with other flags on. Those flags send the
+    question to another path before the seat.
+- **Where it fails:** one point. The question is one that no rule's shape reads (the relation route, the profile
+  shapes, the everyday restater, recall), so it goes to the 450M seat (`ask.py`: `self.emitter.emit`). The seat's
+  program names `$N1`. The host's slot table for the question holds no number span, so `slots.check` refuses
+  ("unknown slot $N1"). The refusal is caught at `ask.py:249` as `emit_error: unknown slot $N1`, and the turn ends
+  there.
+- **The wordings and relations it reaches:** date of birth, date of death, place of birth and place of death, in
+  both languages. It is not only `dod_poss`.
+  - **English:** "What is X's date of death?", "What was X's date of death?", "Where did X pass away?", "Do you know
+    X's date of birth?".
+  - **French:** "Quelle était la date de naissance / de décès de X ?", "Quel était le lieu de naissance / de décès
+    de X ?", "Quand est décédé X ?", "Quelle est la date de décès de X ?", "Quelle date de naissance donnes-tu pour
+    X ?", "Dans quelle ville est né X ?", "Où est-ce que X est né ?", "Où X est-il né ?".
+- **One fault or several: one point, at least two kinds of question.**
+  - **22 of the 69 names hold a number or an ordinal:** "III", a year in brackets as in "(1743-1794)", "4th
+    Baronet". The seat may be writing `$N1` for a number it sees inside a name the host placed whole as `$E1`.
+  - **The other 47 are plain names** on a date or place relation.
+- **What the logs can't show:** neither the emitted program nor the slot table is recorded. `rec.plan` and
+  `rec.seed` are None, and the history keeps only the refusal. So "where `$N1` should have been bound" can't be
+  read off a log. Two probes would show it; neither is a read of a set:
+  - (a) the host's slot table for the 69 questions, annotated with the served slot index (CPU, no model);
+  - (b) the seat's program for each, emitted alone (the card, a few minutes).
 - **Commits:**
 - **Files:**
 - **Tests:**

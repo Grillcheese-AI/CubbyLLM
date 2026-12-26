@@ -1,0 +1,455 @@
+{
+ "what": "order 0165 item 0: rows of every read dated 2026-12-25 on that ended in 'emit_error: unknown slot'",
+ "reads": 110,
+ "rows": 23231,
+ "slot_rows": 279,
+ "reads_with_slot_rows": 56,
+ "questions": 5025,
+ "slot_questions": 69,
+ "slot_in_every_read": 59,
+ "slot_questions_with_a_digit_or_ordinal": 22,
+ "by_read": [
+  {
+   "file": "acc0158_base_2026-12-25.jsonl",
+   "rows": 430,
+   "slot_rows": 11
+  },
+  {
+   "file": "acc0158_new_2026-12-25.jsonl",
+   "rows": 430,
+   "slot_rows": 11
+  },
+  {
+   "file": "acc0160_served_2026-12-25.jsonl",
+   "rows": 375,
+   "slot_rows": 3
+  },
+  {
+   "file": "acc0160_stage_2026-12-25.jsonl",
+   "rows": 375,
+   "slot_rows": 4
+  },
+  {
+   "file": "acc0162_served_2026-12-26.jsonl",
+   "rows": 475,
+   "slot_rows": 1
+  },
+  {
+   "file": "acc0162_stage_2026-12-26.jsonl",
+   "rows": 475,
+   "slot_rows": 2
+  },
+  {
+   "file": "acc0163_served_2026-12-26.jsonl",
+   "rows": 142,
+   "slot_rows": 3
+  },
+  {
+   "file": "acc0163_stage_2026-12-26.jsonl",
+   "rows": 142,
+   "slot_rows": 3
+  },
+  {
+   "file": "acc0164_served_2026-12-26.jsonl",
+   "rows": 68,
+   "slot_rows": 1
+  },
+  {
+   "file": "cnt0162_served_2026-12-25.jsonl",
+   "rows": 375,
+   "slot_rows": 3
+  },
+  {
+   "file": "cnt0162_stage_2026-12-25.jsonl",
+   "rows": 375,
+   "slot_rows": 3
+  },
+  {
+   "file": "cnt0162r_served_2026-12-25.jsonl",
+   "rows": 375,
+   "slot_rows": 3
+  },
+  {
+   "file": "cnt0162r_stage_2026-12-25.jsonl",
+   "rows": 375,
+   "slot_rows": 3
+  },
+  {
+   "file": "cnt0163_served_2026-12-26.jsonl",
+   "rows": 90,
+   "slot_rows": 2
+  },
+  {
+   "file": "cnt0163_stage_2026-12-26.jsonl",
+   "rows": 90,
+   "slot_rows": 2
+  },
+  {
+   "file": "cnt0164_served_2026-12-26.jsonl",
+   "rows": 35,
+   "slot_rows": 4
+  },
+  {
+   "file": "cnt0164_stage_2026-12-26.jsonl",
+   "rows": 35,
+   "slot_rows": 4
+  },
+  {
+   "file": "dev0155_l0150_stage_2026-12-25.jsonl",
+   "rows": 390,
+   "slot_rows": 6
+  },
+  {
+   "file": "dev0155_s0153_stage_2026-12-25.jsonl",
+   "rows": 240,
+   "slot_rows": 1
+  },
+  {
+   "file": "dev0158_r0157_new_2026-12-25.jsonl",
+   "rows": 360,
+   "slot_rows": 5
+  },
+  {
+   "file": "dev0158b_r0157_new_2026-12-25.jsonl",
+   "rows": 360,
+   "slot_rows": 5
+  },
+  {
+   "file": "dev0162_served_2026-12-25.jsonl",
+   "rows": 210,
+   "slot_rows": 3
+  },
+  {
+   "file": "dev0162_stage_2026-12-25.jsonl",
+   "rows": 210,
+   "slot_rows": 3
+  },
+  {
+   "file": "fr0159_stage_2026-12-25.jsonl",
+   "rows": 320,
+   "slot_rows": 5
+  },
+  {
+   "file": "reg0155_l0150_place_2026-12-25.jsonl",
+   "rows": 390,
+   "slot_rows": 6
+  },
+  {
+   "file": "reg0155_l0150_stage_2026-12-25.jsonl",
+   "rows": 390,
+   "slot_rows": 6
+  },
+  {
+   "file": "reg0155_r0157_new_2026-12-25.jsonl",
+   "rows": 360,
+   "slot_rows": 5
+  },
+  {
+   "file": "reg0155_r0157_stage_2026-12-25.jsonl",
+   "rows": 360,
+   "slot_rows": 5
+  },
+  {
+   "file": "reg0155_r0158_new_2026-12-25.jsonl",
+   "rows": 430,
+   "slot_rows": 11
+  },
+  {
+   "file": "reg0155_r0158_stage_2026-12-25.jsonl",
+   "rows": 430,
+   "slot_rows": 11
+  },
+  {
+   "file": "reg0158_a0154_new_2026-12-25.jsonl",
+   "rows": 300,
+   "slot_rows": 11
+  },
+  {
+   "file": "reg0158_r0156_new_2026-12-25.jsonl",
+   "rows": 360,
+   "slot_rows": 9
+  },
+  {
+   "file": "reg0158_r0157_new_2026-12-25.jsonl",
+   "rows": 360,
+   "slot_rows": 5
+  },
+  {
+   "file": "reg0158_s0153_new_2026-12-25.jsonl",
+   "rows": 240,
+   "slot_rows": 1
+  },
+  {
+   "file": "reg0159_r0157_2026-12-25.jsonl",
+   "rows": 360,
+   "slot_rows": 5
+  },
+  {
+   "file": "reg0159_r0158_2026-12-25.jsonl",
+   "rows": 430,
+   "slot_rows": 11
+  },
+  {
+   "file": "reg0159_r0158_place11_2026-12-25.jsonl",
+   "rows": 430,
+   "slot_rows": 11
+  },
+  {
+   "file": "reg0159_r0158_place_2026-12-25.jsonl",
+   "rows": 430,
+   "slot_rows": 12
+  },
+  {
+   "file": "reg0160_off_a0159_2026-12-25.jsonl",
+   "rows": 320,
+   "slot_rows": 5
+  },
+  {
+   "file": "reg0160_off_r0158_2026-12-25.jsonl",
+   "rows": 430,
+   "slot_rows": 11
+  },
+  {
+   "file": "reg0162_off_a0159_2026-12-25.jsonl",
+   "rows": 320,
+   "slot_rows": 5
+  },
+  {
+   "file": "reg0162_off_a0160served_2026-12-25.jsonl",
+   "rows": 375,
+   "slot_rows": 3
+  },
+  {
+   "file": "reg0162_off_a0160stage_2026-12-25.jsonl",
+   "rows": 375,
+   "slot_rows": 4
+  },
+  {
+   "file": "reg0162_off_r0158_2026-12-25.jsonl",
+   "rows": 430,
+   "slot_rows": 11
+  },
+  {
+   "file": "reg0162_on_a0159_2026-12-25.jsonl",
+   "rows": 320,
+   "slot_rows": 5
+  },
+  {
+   "file": "reg0162_on_a0160served_2026-12-25.jsonl",
+   "rows": 375,
+   "slot_rows": 3
+  },
+  {
+   "file": "reg0162_on_a0160stage_2026-12-25.jsonl",
+   "rows": 375,
+   "slot_rows": 3
+  },
+  {
+   "file": "reg0162_on_r0158_2026-12-25.jsonl",
+   "rows": 430,
+   "slot_rows": 11
+  },
+  {
+   "file": "reg0163_on_a0162served_2026-12-26.jsonl",
+   "rows": 475,
+   "slot_rows": 1
+  },
+  {
+   "file": "reg0163_on_a0162stage_2026-12-26.jsonl",
+   "rows": 475,
+   "slot_rows": 2
+  },
+  {
+   "file": "reg0163_on_d0162served_2026-12-26.jsonl",
+   "rows": 210,
+   "slot_rows": 3
+  },
+  {
+   "file": "reg0163_on_d0162stage_2026-12-26.jsonl",
+   "rows": 210,
+   "slot_rows": 3
+  },
+  {
+   "file": "reg0163off_a0162served_2026-12-26.jsonl",
+   "rows": 475,
+   "slot_rows": 1
+  },
+  {
+   "file": "reg0163off_a0162stage_2026-12-26.jsonl",
+   "rows": 475,
+   "slot_rows": 2
+  },
+  {
+   "file": "reg0163off_d0162served_2026-12-26.jsonl",
+   "rows": 210,
+   "slot_rows": 3
+  },
+  {
+   "file": "reg0163off_d0162stage_2026-12-26.jsonl",
+   "rows": 210,
+   "slot_rows": 3
+  }
+ ],
+ "by_family_and_slot": [
+  {
+   "family": "r_ordinal",
+   "slot": "$N1",
+   "rows": 42
+  },
+  {
+   "family": "r_end_bracket",
+   "slot": "$N1",
+   "rows": 30
+  },
+  {
+   "family": "r_made",
+   "slot": "$N1",
+   "rows": 22
+  },
+  {
+   "family": "r_title",
+   "slot": "$N1",
+   "rows": 12
+  },
+  {
+   "family": "unseen_05",
+   "slot": "$N1",
+   "rows": 12
+  },
+  {
+   "family": "first_dod_poss",
+   "slot": "$N1",
+   "rows": 12
+  },
+  {
+   "family": "a_ordinal",
+   "slot": "$N1",
+   "rows": 12
+  },
+  {
+   "family": "later_dod_poss",
+   "slot": "$N1",
+   "rows": 12
+  },
+  {
+   "family": "unseen_07",
+   "slot": "$N1",
+   "rows": 12
+  },
+  {
+   "family": "r_ordinal_d09",
+   "slot": "$N1",
+   "rows": 11
+  },
+  {
+   "family": "r_epithet_d01",
+   "slot": "$N1",
+   "rows": 10
+  },
+  {
+   "family": "r_particle_d09",
+   "slot": "$N1",
+   "rows": 10
+  },
+  {
+   "family": "unseen_01",
+   "slot": "$N1",
+   "rows": 10
+  },
+  {
+   "family": "unseen_04",
+   "slot": "$N1",
+   "rows": 10
+  },
+  {
+   "family": "r_frame_first",
+   "slot": "$N1",
+   "rows": 8
+  },
+  {
+   "family": "unseen_00",
+   "slot": "$N1",
+   "rows": 7
+  },
+  {
+   "family": "kept_P570",
+   "slot": "$N1",
+   "rows": 7
+  },
+  {
+   "family": "unseen_06",
+   "slot": "$N1",
+   "rows": 6
+  },
+  {
+   "family": "a_title",
+   "slot": "$N1",
+   "rows": 6
+  },
+  {
+   "family": "r_control",
+   "slot": "$N1",
+   "rows": 6
+  },
+  {
+   "family": "disagree_P570",
+   "slot": "$N1",
+   "rows": 4
+  },
+  {
+   "family": "unseen_02",
+   "slot": "$N1",
+   "rows": 4
+  },
+  {
+   "family": "rejected_alone",
+   "slot": "$N1",
+   "rows": 2
+  },
+  {
+   "family": "s_control",
+   "slot": "$N1",
+   "rows": 2
+  },
+  {
+   "family": "r_epithet",
+   "slot": "$N1",
+   "rows": 2
+  },
+  {
+   "family": "r_particle",
+   "slot": "$N1",
+   "rows": 2
+  },
+  {
+   "family": "r_title_d09",
+   "slot": "$N1",
+   "rows": 1
+  },
+  {
+   "family": "r_short_surname_d03",
+   "slot": "$N1",
+   "rows": 1
+  },
+  {
+   "family": "r_short_surname_d07",
+   "slot": "$N1",
+   "rows": 1
+  },
+  {
+   "family": "r_control_d05",
+   "slot": "$N1",
+   "rows": 1
+  },
+  {
+   "family": "r_control_d09",
+   "slot": "$N1",
+   "rows": 1
+  },
+  {
+   "family": "r_verb_after",
+   "slot": "$N1",
+   "rows": 1
+  }
+ ]
+}
