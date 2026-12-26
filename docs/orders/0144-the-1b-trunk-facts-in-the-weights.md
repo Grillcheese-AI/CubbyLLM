@@ -1086,3 +1086,35 @@ is written here before the port's bench gives the real figure.
   - **Not measured here:** base-v2's own extra ops (the conv's taps, the gate, the GQA repeat) and its anchors'
     2,048-token rings. The real figure comes from the port (`code-a/0144-base-v2` in grilly2, local), after parity at
     d 512, L 8.
+- **Item 6's speed on the home card: base-v2 itself, the line's read** (Code A, 2026-12-25 21:15-21:18, under the
+  card's lock. Log [`decode_base_v2_0144_2026-12-25.json`](../../validation/logs/decode_base_v2_0144_2026-12-25.json)):
+  - **What ran:** base-v2 ported to grilly2, at the approved shape and the fallback, on random weights. The port is
+    grilly2 `c7ae6f5`, on the local branch `code-a/0144-base-v2`; the bench is CubbyLLM `0ba9b7df`, from a clean
+    worktree. The control is the 450M's own shape. The port has GQA, the three anchors at 2,048 and 0108's MinGRU
+    (conv 4, the SiLU gate, the trimmed SwiGLU). The head is written untied, as the export writes the tied table,
+    so the parameter count shows it twice: 1,231.7M and 851.9M here, for 1,035M and 688M.
+  - **Parity before it:** the logits match CubbyLLM's own torch model through the export. At d 512, L 8 the
+    largest difference was 4.46e-3, against a bound of 1.36e-2; decode against the forward, 6.6e-4. Breaking any
+    piece fails it (`tests/model/test_export_grilly_v2.py`, `0ba9b7df`).
+  - **Method:** 0071's, as the stand-in's: greedy, batch 1, no EOS, (t(65) − t(1)) / 64, the median of 5 rounds,
+    prompts of 32 and 1,024 interleaved, float32 then int8 weight-only.
+  - **Quiet:** Code B and Code C were warned at 21:14. No other session's job ran, polled every 5 seconds from
+    21:15:51 to 21:18:23. The control gave 22.38 ms, against 0071's 22.35.
+  - **ms a token** (prompt 32 / prompt 1,024; ratio to the control's float32 at 1,024):
+
+    | shape | float32 | int8 |
+    |---|---|---|
+    | the approved 1B (d 1,536, L 30) | **31.78 / 31.97 (1.43)** | **24.28 / 24.48 (1.09)** |
+    | the ~700M fallback (d 1,280, L 27) | 24.62 / 25.09 (1.12) | 20.72 / 20.44 (0.91) |
+    | the 450M's shape (the control) | 21.97 / 22.38 (1.00) | 15.14 / 14.91 (0.67) |
+
+  - **Against the line** (1.5 times the control's float32 at prompt 1,024 = 33.57 ms): **the 1B passes in
+    float32, at 31.97 ms (1.43), and in int8, at 24.48 ms.** Its int8 against the control's int8 is 1.64,
+    reported and not judged. Rounds spread by at most 1.5 ms within an arm.
+  - **The two void reads,** kept in the same log with their reasons:
+    - 20:00, beside Code B's reserve read and a test suite: control 25.50; the 1B 37.57 float32, 28.31 int8.
+    - 20:57, beside Code C's suite (20:57:30 to 21:04:05): control 23.28; the 1B 33.64, 26.30.
+  - **Against the stand-in:** base-v2 costs 1.43 times the control, where the stand-in cost 1.15. Its extra small
+    ops on the 20 MinGRU layers (the conv's step, the gate, the projection's narrows) each add a dispatch, on a
+    card where decode speed follows dispatches. The lever, fusing the conv step and splitting the projection once,
+    comes next on the same branch, parity first. It reports beside this figure and does not re-judge it.
