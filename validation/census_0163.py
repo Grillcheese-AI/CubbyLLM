@@ -5,6 +5,10 @@ a value for one subject and one property, how many agree. Reported before anythi
 - **Its relation to a property:** the noun the world loads the relation as (`wikikg_relations.relation_entry`), read
   against the property table by `place_relation.one` (a label first, else a single alias), as a placement would. A
   relation whose noun names no single property is left out, and counted.
+- **The reading** (item 0b, Cowork 05:02): a relation of the form "os" ("o is the noun of s") is s's property, one of
+  the form "so" ("s is the noun of o") o's, as the walk reads the fact. The first run (`census_0163_2026-12-26`) read
+  every relation as s's: wrong on the form "so", 2,109 rows not the same and 144 on mixed forms.
+- **The rows file** keeps every compared row, the same ones too (0b: the agreement class is drawn from them).
 - **The subject:** the de-camel-cased name, looked up in the store's name index (`op: name`), its exact and folded
   hits as the placement keeps them (`store_client.relation_store`). The items that carry the property (truthy
   statements) are kept. One item: compared. Several: a shared name, counted apart (shared names
@@ -201,8 +205,10 @@ def relations(triples, table: dict) -> dict:
 
 def census(triples, rel: dict, props: dict, st, decamel, limit=None, log=None) -> dict:
     by = collections.defaultdict(lambda: collections.defaultdict(list))     # pid -> subject -> [wiki values]
+    from cubbyllm.worlds.wikikg_relations import relation_entry
     for s, r, o in triples:
-        if r in rel:
+        if r in rel:                                     # 0b: "s is the noun of o" (form so) is o's property, s its value
+            s, o = (o, s) if relation_entry(r)[2] == "so" else (s, o)
             by[rel[r]][s].append((r, decamel(o) if props[rel[r]]["datatype"] == "wikibase-item" else o))
     res, rows = {}, []
     for pid in sorted(by, key=lambda p: -len(by[p])):
@@ -228,10 +234,9 @@ def census(triples, rel: dict, props: dict, st, decamel, limit=None, log=None) -
             out = worst([settle(st, v, sv) for _, v in vals])
             c[out] += 1
             c["several wiki values"] += len({v for _, v in vals}) > 1
-            if out != "same":
-                rows.append({"pid": pid, "subject": name, "qid": items[0], "relations": sorted({r for r, _ in vals}),
-                             "wiki": sorted({v for _, v in vals}), "store": [x.get("said") or x["names"][:3] for x in sv],
-                             "outcome": out})
+            rows.append({"pid": pid, "subject": name, "qid": items[0], "relations": sorted({r for r, _ in vals}),  # 0b:
+                         "wiki": sorted({v for _, v in vals}), "store": [x.get("said") or x["names"][:3] for x in sv],
+                         "outcome": out})                # every compared row, the same ones too
         if log:
             log(f"{pid} {n} subjects, {time.strftime('%H:%M:%S')}")
         compared = sum(c[k] for k in WORST)
@@ -260,15 +265,17 @@ def main(argv=None) -> int:
     rel = relations(triples, load())
     out = census(triples, rel, props, Exact(Store()), decamel, a.limit, log=lambda s: print(s, flush=True))
     rows = out.pop("rows")
-    pick = random.Random(a.seed).sample(rows, min(20, len(rows)))
+    differ = [r for r in rows if r["outcome"] != "same"]
+    pick = random.Random(a.seed).sample(differ, min(20, len(differ)))
     tot = collections.Counter()
     for p in out["properties"].values():
         tot.update({k: v for k, v in p.items() if isinstance(v, int)})
     res = {"triples": len(raw), "after hygiene": len(triples), "hygiene": mended,
            "relations named one property": len(rel), "properties": len(out["properties"]),
            "limit": a.limit, "seed": a.seed, "minutes": round((time.time() - t0) / 60, 1), "totals": dict(tot),
-           "by property": out["properties"], "not the same, every row": len(rows), "sampled": pick,
-           "not the same, by property": dict(collections.Counter(r["pid"] for r in rows).most_common())}
+           "by property": out["properties"], "not the same, every row": sum(r["outcome"] != "same" for r in rows),
+           "rows kept (the same too)": len(rows), "sampled": pick,
+           "not the same, by property": dict(collections.Counter(r["pid"] for r in rows if r["outcome"] != "same").most_common())}
     pathlib.Path(a.out).write_text(json.dumps(res, indent=1, ensure_ascii=False) + "\n", encoding="utf-8")
     pathlib.Path(a.out).with_suffix(".rows.jsonl").write_text(
         "".join(json.dumps(r, ensure_ascii=False) + "\n" for r in rows), encoding="utf-8")

@@ -72,6 +72,16 @@ def test_the_census_counts_one_item_shared_names_and_none():
                             "wiki": ["Cambridge City Indiana"], "store": [["Hagerstown"]], "outcome": "differ"}]
 
 
+def test_a_relation_of_the_form_so_is_its_objects_property_and_the_same_rows_are_kept():
+    """0b: "Hagerstown is the location of Clark Wissler" (LOCATION_OF, form so) is a fact about Clark Wissler."""
+    st = Store({"Clark Wissler": ["Q1"], "Hagerstown": ["Q9"]}, {"Q1": [{"pid": 276, "value": {"entity": "Q2"}}]})
+    props = {"P276": {"label": {"en": "location"}, "datatype": "wikibase-item"}}
+    from cubbyllm.worlds.wikikg import decamel
+    out = C.census([("Hagerstown", "LOCATION_OF", "ClarkWissler")], {"LOCATION_OF": "P276"}, props, st, decamel)
+    assert out["properties"]["P276"]["same"] == 1
+    assert [(r["subject"], r["wiki"], r["outcome"]) for r in out["rows"]] == [("Clark Wissler", ["Hagerstown"], "same")]
+
+
 def test_a_datatype_the_census_does_not_compare_spends_no_lookup():
     class Never(Store):
         def items(self, text):
