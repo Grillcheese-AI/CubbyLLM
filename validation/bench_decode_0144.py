@@ -87,7 +87,7 @@ def measure(g, model, prompts: dict, rounds: int, new: int, label: str) -> dict:
         run(g, model, p, 4)
     steps = {k: [] for k in prompts}
     for r in range(rounds):
-        if (ROOT / "PAUSE-CARD").exists():
+        if __import__("cubbyllm.card_lock", fromlist=["pause_path"]).pause_path(ROOT).exists():   # master's, from a worktree
             raise Paused(f"PAUSE-CARD after {r} rounds of {label}")
         for k, p in prompts.items():
             one, full = run(g, model, p, 1), run(g, model, p, 1 + new)

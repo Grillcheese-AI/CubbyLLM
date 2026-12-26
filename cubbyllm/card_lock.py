@@ -12,6 +12,9 @@ without psutil a lock is never judged stale.
 This never preempts a job: a holder keeps the card until it releases it. A nap that holds the lock is stopped by a turn
 through its own stop flag (`reasoning/naps.py`), not here.
 
+``pause_path`` (2026-12-26): ``PAUSE-CARD``, Nick taking the card back, lives at the root of master's checkout. A job run
+from a worktree reads it there, not at the worktree's own root (where it would never be).
+
 Wired: WIRED (`reasoning/naps.py` takes it for a nap and the night; experiments take it with ``hold``).
 """
 from __future__ import annotations
@@ -29,6 +32,21 @@ def path() -> pathlib.Path:
     from .local_paths import data_dir, value
     got = value("CUBBY_CARD_LOCK")
     return pathlib.Path(got) if got else data_dir("card.lock")
+
+
+def pause_path(root: "str | pathlib.Path | None" = None) -> pathlib.Path:
+    """``PAUSE-CARD`` at the root of master's checkout, from master or from a ``git worktree`` of it: a worktree's
+    ``.git`` is a file, ``gitdir: <master>/.git/worktrees/<name>``. ``root``: the checkout (default: this package's)."""
+    root = pathlib.Path(root) if root is not None else pathlib.Path(__file__).resolve().parents[1]
+    git = root / ".git"
+    if git.is_file():
+        text = git.read_text(encoding="utf-8", errors="replace").strip()
+        if text.startswith("gitdir:"):
+            gd = pathlib.Path(text.split(":", 1)[1].strip())
+            gd = gd if gd.is_absolute() else (root / gd).resolve()
+            if gd.parent.name == "worktrees" and gd.parent.parent.name == ".git":
+                root = gd.parent.parent.parent
+    return root / "PAUSE-CARD"
 
 
 def _alive(pid: int) -> bool:

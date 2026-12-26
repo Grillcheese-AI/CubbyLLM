@@ -52,7 +52,7 @@ def main(argv=None) -> int:
     ap.add_argument("--sha256", required=True)
     ap.add_argument("--out", required=True)
     ap.add_argument("--limit", type=int, default=None)
-    ap.add_argument("--pause", default=str(ROOT / "PAUSE-CARD"), help="master's PAUSE-CARD (a worktree passes it)")
+    ap.add_argument("--pause", default=str(__import__("cubbyllm.card_lock", fromlist=["pause_path"]).pause_path(ROOT)), help="master's PAUSE-CARD (found from a worktree too)")
     a = ap.parse_args(argv)
     raw = pathlib.Path(a.set).read_bytes()
     if hashlib.sha256(raw).hexdigest() != a.sha256:
