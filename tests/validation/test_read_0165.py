@@ -54,10 +54,16 @@ def test_every_turn_answered_or_refused_without_a_slot_holds_the_line():
     assert out["classes"]["refused by reason"] == {"time_mismatch": 1}
 
 
-def test_the_bench_will_not_read_an_unpinned_set_and_names_its_lock():
+def test_the_bench_reads_only_the_pinned_set_and_names_its_lock(tmp_path, monkeypatch):
     B = pytest.importorskip("bench_0165")
+    monkeypatch.setattr(B, "SET_SHA_PINNED", "")
     with pytest.raises(SystemExit, match="not pinned"):
         B.main(["--arm", "served", "--set", "x/0165/set.jsonl", "--out", "o.jsonl"])
+    other = tmp_path / "set.jsonl"
+    other.write_text("{}\n", encoding="utf-8")
+    monkeypatch.setattr(B, "SET_SHA_PINNED", "0" * 64)
+    with pytest.raises(SystemExit, match="not the pinned one"):
+        B.main(["--arm", "served", "--set", str(other), "--out", str(tmp_path / "o.jsonl")])
     a = SimpleNamespace(set="benches/dates_0164/acceptance/set.jsonl", arm="served", wiki_dates=True, worlds_agree=False)
     assert B.holder(a) == "code-a: 0165 (served, dates_0164/acceptance, CB_WIKI_DATES)"
 
