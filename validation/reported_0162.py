@@ -10,9 +10,12 @@ files (which hold the lines, the kills, the classes, the unseen by wording and t
   whether a reply holds a year or the truth's name;
 - **the elision rows** (Cowork, 01:25): the French unseen rows whose "de" stands before a vowel or "h", beside the
   same wordings' other rows;
-- **the diagnostic turn** (Cowork, 01:49; never scored): one row read flag off, its path beside the flag-on one.
+- **the diagnostic turn** (Cowork, 01:49; never scored): one row read flag off, its path beside the flag-on one;
+- **the resumed rows** (Cowork, 02:43): the stage read stopped at its free-memory floor and was resumed from `--resumed`
+  after a fresh boot; those rows by outcome in each arm, the served arm's met a store that held the properties.
 
-    python validation/reported_0162.py <set.jsonl> --logs validation/logs --diag <diag read.jsonl> --row <id> --out <json>
+    python validation/reported_0162.py <set.jsonl> --logs validation/logs --diag <diag read.jsonl> --row <id>
+        --resumed <first id read after the boot> --out <json>
 
 Wired: STANDALONE (validation).
 """
@@ -83,6 +86,16 @@ def arm(qs: dict, rows: list, hist: dict, outcome) -> dict:
     }
 
 
+def resumed(qs: dict, reads: dict, first: str, outcome) -> dict:
+    """The stage read's rows from `first` on (its order), by outcome in each arm, and the rows whose outcome differs."""
+    ids = [r["id"] for r in reads["stage"]]
+    ids = ids[ids.index(first):]
+    by = {n: {r["id"]: outcome(qs[r["id"]], r["rec"]) for r in rows if r["id"] in set(ids)} for n, rows in reads.items()}
+    return {"from": first, "rows": len(ids), **{n: dict(collections.Counter(v.values())) for n, v in by.items()},
+            "differ": [{"id": i, "served": by["served"][i], "stage": by["stage"][i]} for i in ids
+                       if by["served"][i] != by["stage"][i]]}
+
+
 def main(argv=None) -> int:
     import score_0162 as S
     from loop_wrongs_0150 import Store
@@ -91,6 +104,7 @@ def main(argv=None) -> int:
     ap.add_argument("--logs", required=True)
     ap.add_argument("--diag", required=True, help="the diagnostic read (one row, flag off)")
     ap.add_argument("--row", required=True)
+    ap.add_argument("--resumed", default=None, help="the stage read's first row after its resume")
     ap.add_argument("--out", required=True)
     a = ap.parse_args(argv)
     sys.stdout.reconfigure(encoding="utf-8")
@@ -110,6 +124,9 @@ def main(argv=None) -> int:
         "flag off": {"net": d_row["net"], **{k: (history(diag).get(text) or {}).get(k) for k in PATH}},
         "flag on (the served read)": {"net": o_row["net"], **{k: (history(on).get(text) or {}).get(k) for k in PATH}},
     }
+    if a.resumed:
+        res["the resumed rows"] = resumed(qs, {n: jsonl(logs / f"acc0162_{n}_{T}.jsonl") for n in ("served", "stage")},
+                                          a.resumed, outcome)
     pathlib.Path(a.out).write_text(json.dumps(res, indent=1, ensure_ascii=False) + "\n", encoding="utf-8")
     print(json.dumps(res, indent=1, ensure_ascii=False)[:4000])
     return 0

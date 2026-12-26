@@ -45,3 +45,12 @@ def test_a_value_in_a_chat_reply_is_named():
     rows = [row("unseen_02_000", "Tell me X's birthday.", {"kind": "chat", "reply": "X was born in 1950."})]
     out = R.arm(qs, rows, {}, lambda q, rec: "refused None")
     assert out["chat_route"]["a value in the reply"] == ["unseen_02_000"]
+
+
+def test_the_resumed_rows_by_arm():
+    qs = {i: {} for i in ("a", "b", "c")}
+    reads = {"stage": [row(i, i, {"o": o}) for i, o in (("a", "x"), ("b", "right"), ("c", "refused"))],
+             "served": [row(i, i, {"o": o}) for i, o in (("a", "x"), ("b", "refused"), ("c", "refused"))]}
+    out = R.resumed(qs, reads, "b", lambda q, rec: rec["o"])
+    assert out["rows"] == 2 and out["stage"] == {"right": 1, "refused": 1} and out["served"] == {"refused": 2}
+    assert out["differ"] == [{"id": "b", "served": "refused", "stage": "right"}]

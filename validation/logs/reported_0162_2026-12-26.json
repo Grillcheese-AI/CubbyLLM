@@ -151,5 +151,133 @@
    ],
    "learned": []
   }
+ },
+ "the resumed rows": {
+  "from": "unseen_02_008",
+  "rows": 52,
+  "served": {
+   "refused plan_does_not_cover_question": 32,
+   "refused None": 10,
+   "refused unknown_relation": 10
+  },
+  "stage": {
+   "refused unknown_relation": 12,
+   "refused None": 10,
+   "right": 19,
+   "refused relation_conflict": 1,
+   "refused plan_does_not_cover_question": 10
+  },
+  "differ": [
+   {
+    "id": "unseen_02_008",
+    "served": "refused plan_does_not_cover_question",
+    "stage": "refused unknown_relation"
+   },
+   {
+    "id": "unseen_02_009",
+    "served": "refused plan_does_not_cover_question",
+    "stage": "refused unknown_relation"
+   },
+   {
+    "id": "unseen_04_000",
+    "served": "refused plan_does_not_cover_question",
+    "stage": "right"
+   },
+   {
+    "id": "unseen_04_001",
+    "served": "refused plan_does_not_cover_question",
+    "stage": "right"
+   },
+   {
+    "id": "unseen_04_002",
+    "served": "refused plan_does_not_cover_question",
+    "stage": "right"
+   },
+   {
+    "id": "unseen_04_003",
+    "served": "refused plan_does_not_cover_question",
+    "stage": "right"
+   },
+   {
+    "id": "unseen_04_004",
+    "served": "refused plan_does_not_cover_question",
+    "stage": "right"
+   },
+   {
+    "id": "unseen_04_005",
+    "served": "refused plan_does_not_cover_question",
+    "stage": "right"
+   },
+   {
+    "id": "unseen_04_006",
+    "served": "refused plan_does_not_cover_question",
+    "stage": "right"
+   },
+   {
+    "id": "unseen_04_007",
+    "served": "refused plan_does_not_cover_question",
+    "stage": "right"
+   },
+   {
+    "id": "unseen_04_008",
+    "served": "refused plan_does_not_cover_question",
+    "stage": "right"
+   },
+   {
+    "id": "unseen_04_009",
+    "served": "refused plan_does_not_cover_question",
+    "stage": "right"
+   },
+   {
+    "id": "unseen_06_000",
+    "served": "refused plan_does_not_cover_question",
+    "stage": "right"
+   },
+   {
+    "id": "unseen_06_001",
+    "served": "refused plan_does_not_cover_question",
+    "stage": "right"
+   },
+   {
+    "id": "unseen_06_002",
+    "served": "refused plan_does_not_cover_question",
+    "stage": "right"
+   },
+   {
+    "id": "unseen_06_003",
+    "served": "refused plan_does_not_cover_question",
+    "stage": "refused relation_conflict"
+   },
+   {
+    "id": "unseen_06_004",
+    "served": "refused plan_does_not_cover_question",
+    "stage": "right"
+   },
+   {
+    "id": "unseen_06_005",
+    "served": "refused plan_does_not_cover_question",
+    "stage": "right"
+   },
+   {
+    "id": "unseen_06_006",
+    "served": "refused plan_does_not_cover_question",
+    "stage": "right"
+   },
+   {
+    "id": "unseen_06_007",
+    "served": "refused plan_does_not_cover_question",
+    "stage": "right"
+   },
+   {
+    "id": "unseen_06_008",
+    "served": "refused plan_does_not_cover_question",
+    "stage": "right"
+   },
+   {
+    "id": "unseen_06_009",
+    "served": "refused plan_does_not_cover_question",
+    "stage": "right"
+   }
+  ]
  }
 }
