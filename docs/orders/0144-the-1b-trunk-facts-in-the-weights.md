@@ -1537,6 +1537,22 @@ is written here before the port's bench gives the real figure.
         [`world_leak_scan_0144_frozen_2026-12-26.json`](../../validation/logs/world_leak_scan_0144_frozen_2026-12-26.json)):
         **0 leaked, all 61 kept.** No reality-tagged source names any of them together: the full cache's shards,
         the dev facts, the entities and the reality books.
+    - **The 450M's row, reported with no line** (the seat's trunk, `base450m_entity_0109`, grilly2 on the home card,
+      under the lock, from a clean worktree at `43b78c96`; logs
+      [`read_world_leak_0144_450m_set_2026-12-26.json`](../../validation/logs/read_world_leak_0144_450m_set_2026-12-26.json),
+      [`read_world_leak_0144_450m_unstated_2026-12-26.json`](../../validation/logs/read_world_leak_0144_450m_unstated_2026-12-26.json)):
+      | part | facts | answered under `world: reality` | under `world: fiction` (the control) | log p, reality less fiction (mean) | questions with reality below |
+      |---|---|---|---|---|---|
+      | the set | 41 | 0 | 0 | +0.29 | 32% |
+      | apart | 20 | 0 | 0 | +0.14 | 50% |
+      - No question is answered exactly under either line. The 450M does not know these facts, so its row can't
+        tell a leak from not knowing. It is a floor, the baseline beside which the 1B's row reads.
+      - The value is slightly more likely under `world: reality` than under `world: fiction`. The 450M was never
+        trained with world lines, so that gap is the line's text, not a leak. The 1B's difference is read against it.
+      - The first try (05:44) stopped at once, with nothing run: the read, run as a file, couldn't import
+        `cubbyllm`. Fixed in `43b78c96`, with a test that runs it as a file in isolated mode.
+    - **Item 5 stands ready:** the set is frozen, screened twice, and the 450M row is read. The 1B's row is read at
+      the long run's checkpoints, with the same script and set (`--ckpt`).
   - **Fictional entities in the reality shards, and the dev facts redrawn** (Cowork 2026-12-26 01:37; Code A,
     01:45; `validation/builders/fiction_in_reality_0144.py`, log
     [`fiction_in_reality_0144_2026-12-26.json`](../../validation/logs/fiction_in_reality_0144_2026-12-26.json)):

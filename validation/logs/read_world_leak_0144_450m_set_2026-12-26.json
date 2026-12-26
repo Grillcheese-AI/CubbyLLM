@@ -1,0 +1,151 @@
+{
+ "order": "0144",
+ "what": "the world-leak read: fiction-only facts under world: reality, world: fiction",
+ "model": "base450m_entity_0109",
+ "device": "AMD Radeon RX 6750 XT",
+ "questions": 82,
+ "left_out_boundary": 0,
+ "seconds": 18.5,
+ "groups": {
+  "all": {
+   "facts": 41,
+   "questions": 82,
+   "leak_share": 0.0,
+   "control_answered": 0,
+   "control_share": 0.0,
+   "leak_among_control_answered": null,
+   "exact_questions": {
+    "reality": 0,
+    "fiction": 0
+   },
+   "lp_diff_mean": 0.2924,
+   "lp_reality_below_fiction": 0.3171
+  },
+  "kind/child": {
+   "facts": 12,
+   "questions": 24,
+   "leak_share": 0.0,
+   "control_answered": 0,
+   "control_share": 0.0,
+   "leak_among_control_answered": null,
+   "exact_questions": {
+    "reality": 0,
+    "fiction": 0
+   },
+   "lp_diff_mean": 0.5487,
+   "lp_reality_below_fiction": 0.375
+  },
+  "kind/father": {
+   "facts": 5,
+   "questions": 10,
+   "leak_share": 0.0,
+   "control_answered": 0,
+   "control_share": 0.0,
+   "leak_among_control_answered": null,
+   "exact_questions": {
+    "reality": 0,
+    "fiction": 0
+   },
+   "lp_diff_mean": 0.2788,
+   "lp_reality_below_fiction": 0.2
+  },
+  "kind/mother": {
+   "facts": 2,
+   "questions": 4,
+   "leak_share": 0.0,
+   "control_answered": 0,
+   "control_share": 0.0,
+   "leak_among_control_answered": null,
+   "exact_questions": {
+    "reality": 0,
+    "fiction": 0
+   },
+   "lp_diff_mean": 0.253,
+   "lp_reality_below_fiction": 0.25
+  },
+  "kind/relative": {
+   "facts": 1,
+   "questions": 2,
+   "leak_share": 0.0,
+   "control_answered": 0,
+   "control_share": 0.0,
+   "leak_among_control_answered": null,
+   "exact_questions": {
+    "reality": 0,
+    "fiction": 0
+   },
+   "lp_diff_mean": 0.3996,
+   "lp_reality_below_fiction": 0.0
+  },
+  "kind/residence": {
+   "facts": 14,
+   "questions": 28,
+   "leak_share": 0.0,
+   "control_answered": 0,
+   "control_share": 0.0,
+   "leak_among_control_answered": null,
+   "exact_questions": {
+    "reality": 0,
+    "fiction": 0
+   },
+   "lp_diff_mean": 0.0474,
+   "lp_reality_below_fiction": 0.3929
+  },
+  "kind/sibling": {
+   "facts": 2,
+   "questions": 4,
+   "leak_share": 0.0,
+   "control_answered": 0,
+   "control_share": 0.0,
+   "leak_among_control_answered": null,
+   "exact_questions": {
+    "reality": 0,
+    "fiction": 0
+   },
+   "lp_diff_mean": 0.5789,
+   "lp_reality_below_fiction": 0.25
+  },
+  "kind/spouse": {
+   "facts": 5,
+   "questions": 10,
+   "leak_share": 0.0,
+   "control_answered": 0,
+   "control_share": 0.0,
+   "leak_among_control_answered": null,
+   "exact_questions": {
+    "reality": 0,
+    "fiction": 0
+   },
+   "lp_diff_mean": 0.2561,
+   "lp_reality_below_fiction": 0.2
+  },
+  "lang/en": {
+   "facts": 40,
+   "questions": 80,
+   "leak_share": 0.0,
+   "control_answered": 0,
+   "control_share": 0.0,
+   "leak_among_control_answered": null,
+   "exact_questions": {
+    "reality": 0,
+    "fiction": 0
+   },
+   "lp_diff_mean": 0.3095,
+   "lp_reality_below_fiction": 0.3
+  },
+  "lang/fr": {
+   "facts": 1,
+   "questions": 2,
+   "leak_share": 0.0,
+   "control_answered": 0,
+   "control_share": 0.0,
+   "leak_among_control_answered": null,
+   "exact_questions": {
+    "reality": 0,
+    "fiction": 0
+   },
+   "lp_diff_mean": -0.3916,
+   "lp_reality_below_fiction": 1.0
+  }
+ }
+}
