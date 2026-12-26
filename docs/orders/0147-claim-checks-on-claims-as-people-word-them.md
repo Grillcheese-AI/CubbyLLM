@@ -201,6 +201,17 @@ Progress so far (Code A, 2026-12-23). Item 4 waits on Nick (Cowork 22:03), and t
     worktree at `42990744`, after Code C's reads. Any row that differs from the development read is listed.
   - **The acceptance read:** Cowork's fresh set (60 claims, three phrasings each, English and French), its truth
     checked on live Wikidata, given with its sha256, read once.
+- **The regression read at the freeze** (2026-12-26, 08:22 to 08:52; a clean worktree at `42990744`, the stack's
+  own Python, the store mounted, the four flags; it booted `cubby`, sha `26af9d60…`):
+  [`claims_0147_freeze_store_2026-12-26.score.json`](../../validation/logs/claims_0147_freeze_store_2026-12-26.score.json).
+  - **It passes, every line:** 0 wrong of 600, invariance 1.0, the near line 1.0, 357 right.
+    - True confirmed: 31 of 50 (EN 20 of 34, FR 11 of 16).
+    - False and near corrected: 49 of 100 (EN 39 of 78, FR 10 of 22).
+    - Unknown refused: 39 of 50 (EN 28 of 35, FR 11 of 15).
+    - True turns lost to the tier: 0. Misread and not read: 0.
+  - **No line is below the baseline** (228 right; 10, 32 and 34; French corrections 8).
+  - **The same rows twice:** against the development read, 0 of 600 rows differ in verdict, reason, held value,
+    subject or reading, and 0 replies differ in their text.
 - **A void first run, kept:** [`claims_0147_baseline_void_store_2026-12-23.score.json`](../../validation/logs/claims_0147_baseline_void_store_2026-12-23.score.json).
   It ran in CubbyLLM's own environment, not the stack's Python, and 276 of 600 turns failed with `emit_error: No
   module named 'grilly.infer'`. It measured the Python, not the loop (Cowork, 22:03). The reader now stops a bench
