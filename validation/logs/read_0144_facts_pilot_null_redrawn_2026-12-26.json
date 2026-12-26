@@ -1,0 +1,198 @@
+{
+ "order": "0144",
+ "what": "the facts read: exact on held-out wordings, AUROC shown against never-shown",
+ "ckpt": "pilot0144_final.pt",
+ "questions": "dev_facts_questions.local.jsonl",
+ "sample_facts": 4000,
+ "read": 13447,
+ "left_out_boundary": 0,
+ "left_out_head": null,
+ "seconds": 173.9,
+ "realized": null,
+ "groups": {
+  "all": {
+   "n": 12043,
+   "exact": 0.0001,
+   "auroc": {
+    "en": 0.5037,
+    "fr": 0.4936
+   }
+  },
+  "cross/en": {
+   "n": 1270,
+   "exact": 0.0,
+   "auroc": {
+    "en": 0.4612
+   }
+  },
+  "cross/fr": {
+   "n": 1281,
+   "exact": 0.0,
+   "auroc": {
+    "fr": 0.5104
+   }
+  },
+  "ended": {
+   "n": 84,
+   "exact": 0.0,
+   "auroc": {
+    "en": 0.4234,
+    "fr": 0.383
+   }
+  },
+  "kind/event": {
+   "n": 94,
+   "exact": 0.0,
+   "auroc": {
+    "en": 0.5081,
+    "fr": 0.5991
+   }
+  },
+  "kind/organisation": {
+   "n": 551,
+   "exact": 0.0,
+   "auroc": {
+    "en": 0.6253,
+    "fr": 0.4799
+   }
+  },
+  "kind/other": {
+   "n": 1887,
+   "exact": 0.0,
+   "auroc": {
+    "en": 0.5057,
+    "fr": 0.5095
+   }
+  },
+  "kind/person": {
+   "n": 6966,
+   "exact": 0.0001,
+   "auroc": {
+    "en": 0.4986,
+    "fr": 0.4883
+   }
+  },
+  "kind/place": {
+   "n": 1254,
+   "exact": 0.0,
+   "auroc": {
+    "en": 0.5017,
+    "fr": 0.5047
+   }
+  },
+  "kind/taxon": {
+   "n": 175,
+   "exact": 0.0,
+   "auroc": {
+    "en": 0.5878,
+    "fr": 0.5235
+   }
+  },
+  "kind/work": {
+   "n": 1116,
+   "exact": 0.0,
+   "auroc": {
+    "en": 0.4745,
+    "fr": 0.5145
+   }
+  },
+  "lang/en": {
+   "n": 6280,
+   "exact": 0.0002,
+   "auroc": {
+    "en": 0.5037
+   }
+  },
+  "lang/fr": {
+   "n": 5763,
+   "exact": 0.0,
+   "auroc": {
+    "fr": 0.4936
+   }
+  },
+  "same/en": {
+   "n": 5010,
+   "exact": 0.0002,
+   "auroc": {
+    "en": 0.5145
+   }
+  },
+  "same/fr": {
+   "n": 4482,
+   "exact": 0.0,
+   "auroc": {
+    "fr": 0.4888
+   }
+  },
+  "tier/100": {
+   "n": 4044,
+   "exact": 0.0,
+   "auroc": {
+    "en": 0.4996,
+    "fr": 0.5039
+   }
+  },
+  "tier/30": {
+   "n": 4039,
+   "exact": 0.0,
+   "auroc": {
+    "en": 0.5138,
+    "fr": 0.4943
+   }
+  },
+  "tier/60": {
+   "n": 3960,
+   "exact": 0.0003,
+   "auroc": {
+    "en": 0.4975,
+    "fr": 0.4824
+   }
+  },
+  "tier_lang/100/en": {
+   "n": 2114,
+   "exact": 0.0,
+   "auroc": {
+    "en": 0.4996
+   }
+  },
+  "tier_lang/100/fr": {
+   "n": 1930,
+   "exact": 0.0,
+   "auroc": {
+    "fr": 0.5039
+   }
+  },
+  "tier_lang/30/en": {
+   "n": 2118,
+   "exact": 0.0,
+   "auroc": {
+    "en": 0.5138
+   }
+  },
+  "tier_lang/30/fr": {
+   "n": 1921,
+   "exact": 0.0,
+   "auroc": {
+    "fr": 0.4943
+   }
+  },
+  "tier_lang/60/en": {
+   "n": 2048,
+   "exact": 0.0005,
+   "auroc": {
+    "en": 0.4975
+   }
+  },
+  "tier_lang/60/fr": {
+   "n": 1912,
+   "exact": 0.0,
+   "auroc": {
+    "fr": 0.4824
+   }
+  },
+  "never_shown": {
+   "en": 734,
+   "fr": 670
+  }
+ }
+}

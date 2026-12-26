@@ -1,0 +1,45 @@
+{
+ "order": "0144",
+ "read": "route to talk (0120's route rows)",
+ "tag": "450m",
+ "rows": 1529,
+ "arms": {
+  "T": {
+   "facts": {
+    "n": 300,
+    "to_talk": 6,
+    "share": 0.02
+   },
+   "math": {
+    "n": 300,
+    "to_talk": 115,
+    "share": 0.3833
+   },
+   "memory": {
+    "n": 300,
+    "to_talk": 0,
+    "share": 0.0
+   },
+   "plans": {
+    "n": 329,
+    "to_talk": 20,
+    "share": 0.0608
+   },
+   "talk": {
+    "n": 300,
+    "to_talk": 88,
+    "share": 0.2933
+   },
+   "maths": {
+    "n": 629,
+    "to_talk": 135,
+    "share": 0.2146
+   },
+   "facts_and_maths": {
+    "n": 929,
+    "to_talk": 141,
+    "share": 0.1518
+   }
+  }
+ }
+}

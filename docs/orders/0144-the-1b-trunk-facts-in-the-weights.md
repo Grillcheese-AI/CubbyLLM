@@ -1325,6 +1325,14 @@ is written here before the port's bench gives the real figure.
       exposure. A kind's row and the ended row now read against the never-shown of the same kind (or ended). Person,
       place, organisation and work then sit at 0.46 to 0.53. Taxa and events stay noisy, with few never-shown in the
       sample, and the sample holds no never-shown ended fact.
+    - **Read again on the redrawn questions** (Cowork 01:49; 02:47, same checkpoint, sample and settings, 13,447
+      questions, 174 s; log
+      [`read_0144_facts_pilot_null_redrawn_2026-12-26.json`](../../validation/logs/read_0144_facts_pilot_null_redrawn_2026-12-26.json)):
+      - exact 0.0001: one question in 12,043 (a person, tier 60, English) is right, token for token, on a model
+        that never saw a dev fact;
+      - AUROC 0.504 English and 0.494 French over all, and 0.482 to 0.514 by tier, against 734 and 670 never-shown;
+      - by kind, person, place, work and other sit at 0.47 to 0.51. Organisations (0.63 English) and taxa (0.59)
+        stay noisy, with few never-shown. Ended facts now have never-shown in the sample: 0.42 and 0.38 on 84.
   - **Item 4a, the six-turn dialogues: the 450M's baseline** (Cowork, 2026-12-26 01:19; `9ad3dbdf`, `f9fadaa9`):
     - **The set:** 50 dialogues of six turns (`validation/builders/dialogues_0144.py`, seed 144), held under the
       benches and never in any mix. sha256 `227ad2ad60d4a574561876db31d994f8a6fa22c8557f82dc7062d533e0d30355`.
@@ -1356,6 +1364,20 @@ is written here before the port's bench gives the real figure.
     - The read took about 35 minutes of card under the lock (the seat 9, the served 23, in chunks of ten),
       with notes in B's and C's inboxes. The replies stay local (`replies_450m_{seat,served}.local.jsonl` beside the
       set).
+  - **Item 4b, the route count: the 450M's baseline** (`0ae1b51d`; 02:50, under the lock: 0120's route read, arm T,
+    on the served harness from a clean worktree, 87 s with the boot; `validation/route_talk_0144.py`, log
+    [`route_talk_0144_450m_2026-12-26.json`](../../validation/logs/route_talk_0144_450m_2026-12-26.json)):
+    - Of 0120's held requests, the ones the thalamus routes to plain talk (`talk`), so no program runs them:
+      | held set | requests | to talk | share |
+      |---|---|---|---|
+      | facts | 300 | 6 | 0.02 |
+      | maths: arithmetic | 300 | 115 | 0.38 |
+      | maths: word problems (plans) | 329 | 20 | 0.06 |
+      | facts and maths | 929 | 141 | 0.15 |
+    - Beside them, as read (not counted in the line): memory 0 of 300, talk 88 of 300.
+    - Only arm T runs on the 450M: the route seat's LoRA was never trained. The 1B is read on the same rows and sets.
+    - Two first tries (02:37, 02:47) stopped at once, before any row, on two settings of mine for a worktree away
+      from the stack (`CUBBY_DATA`, `CUBBY_STACK`); both are in the run's wrapper now.
   - **Fictional entities in the reality shards, and the dev facts redrawn** (Cowork 2026-12-26 01:37; Code A,
     01:45; `validation/builders/fiction_in_reality_0144.py`, log
     [`fiction_in_reality_0144_2026-12-26.json`](../../validation/logs/fiction_in_reality_0144_2026-12-26.json)):
@@ -1384,7 +1406,7 @@ is written here before the port's bench gives the real figure.
       - The default article: person/en 812 covered (+9,557 facts, 46.8 slips); person/fr 911 (+9,006, 69.3).
       - The shard: 26,573,129 tokens and 537,225 documents. The held-out tail: 28,830 documents, 1,436,133 tokens,
         1,445 entities, 5,144 facts. 122,998 questions. Left out: 40 for held text, 72 namesakes, 81 tail facts.
-      - The null read above was on the first build's questions. It is read again on these.
+      - The null read above was on the first build's questions; it was read again on these (its last bullet).
     - **The main shards' rule** (Cowork, 01:49): the facts shard drops them (`core_facts_0144.py --drop`, the store's
       152,367 fictional items, so the next in the ranking take their places). 0109's entity lines are tagged fiction
       by document, with their reality spans cut at staging (step 3 above).
