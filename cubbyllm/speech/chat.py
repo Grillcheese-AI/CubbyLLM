@@ -247,6 +247,7 @@ class CubbyChat(ChatState):
         from cubbyllm.bridges import cubelang_client as cc
         t0 = time.perf_counter()
         register = derived(self.state)["register"]
+        offered = [" ".join(c.split()) for c in offered]   # as _escape gives each back (a no-break space, a double space)
         src = render_talk_program(offered)
         asked = cc.run_program_proto(src, fn="think", args=[user_text, register], exe=self.exe)
         if not asked.get("suspended"):

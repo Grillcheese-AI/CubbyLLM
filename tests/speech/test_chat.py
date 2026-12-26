@@ -110,6 +110,17 @@ def test_live_vm_rejects_a_selection_the_host_never_offered():
 
 
 
+def test_live_a_candidate_with_a_no_break_space_or_a_double_space_is_offered_as_the_vm_gives_it_back():
+    """Order 0166's read: a store description holding "St.\xa0Louis" made the VM's candidate differ from the host's,
+    and the turn raised. The candidates are embedded with their whitespace made single spaces, so the VM offers
+    what the host embedded and the ask-back is said."""
+    _exe_or_skip()
+    c = chat.CubbyChat(FakeEmitter("x"), F)
+    asked = "Lequel voulez-vous dire : Adam Wilcox (employer: Washington University in St.\xa0Louis) ou  Adam Wilcox ?"
+    rec = c.mediate("Est-ce que South St. Paul était le lieu de naissance d'Adam Wilcox ?", [asked, DK_FR])
+    assert rec["reply"] == "Lequel voulez-vous dire : Adam Wilcox (employer: Washington University in St. Louis) ou Adam Wilcox ?"
+
+
 def test_the_previous_exchange_rides_inline_in_the_training_shape():
     """v9 (8192 context): the second turn's prompt carries the first exchange exactly as the OASST2 multi-turn
     records do (build_chat_sft.MULTI_PROMPT); the first turn and identity questions stay bare."""
