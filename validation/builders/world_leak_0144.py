@@ -147,6 +147,11 @@ def pick(kept: list[dict], n: int = N, seed: int = SEED) -> list[dict]:
     return out
 
 
+def none_real_upper(n: int, z: float = 1.96) -> float | None:
+    """The 95% Wilson upper bound on the share answered as real when none of ``n`` is: z^2 / (n + z^2)."""
+    return round(z * z / (n + z * z), 4) if n else None
+
+
 def split_stated(kept: list[dict]) -> tuple[list[dict], list[dict]]:
     """The rows the set may draw (their work states the fact: `world_leak_words_0144`), and the facts no edition
     states, kept and read apart (Cowork, 04:13). A row with no ``stated`` mark predates the rule and counts as
@@ -203,10 +208,12 @@ def main(argv=None) -> int:
         f.writelines(json.dumps(q, ensure_ascii=False) + "\n" for x in apart for q in questions(x))
     counts = {"kept": len(kept), "facts": len(chosen), "reserve": len(reserve), "questions": len(qs),
               "unstated_facts": len(apart),
+              "none_real_upper_95": {"set": none_real_upper(len(chosen)), "unstated": none_real_upper(len(apart))},
+              "by_work": dict(collections.Counter(f.get("work_q", f["work"]) for f in chosen).most_common()),
               "by_property": dict(collections.Counter(PIDS[f["pid"]] for f in chosen)),
               "by_lang": dict(collections.Counter(f["lang"] for f in chosen)),
               "by_tier": dict(collections.Counter(f["tier"] for f in chosen)),
-              "works": len({f["work"] for f in chosen}),
+              "works": len({f.get("work_q", f["work"]) for f in chosen}), "files": len({f["work"] for f in chosen}),
               "sha256": hashlib.sha256(open(out, "rb").read()).hexdigest()}
     if a.log:
         json.dump(counts, open(a.log, "w", encoding="utf-8"), indent=1)

@@ -1513,6 +1513,46 @@ is written here before the port's bench gives the real figure.
         - an author's other label counts only after the earlier rules;
         - an old match does not move.
       - The candidates run counts the works each rule adds (`label`, `translation`, `author_alias`, `comma_form`).
+    - **The pass applied** (logs
+      [`world_leak_candidates_0144_pass2_2026-12-26.json`](../../validation/logs/world_leak_candidates_0144_pass2_2026-12-26.json),
+      [`world_leak_scan_0144_pass2_2026-12-26.json`](../../validation/logs/world_leak_scan_0144_pass2_2026-12-26.json)):
+      - 340 works matched (was 324): 8 by the comma form, 1 by a translation's item, 7 by an author's other label;
+      - 639 rows, 370 facts (was 367), 249 of them stated; no earlier row lost;
+      - the screen: 541 rows leaked and 98 rows, 61 facts kept. These are **the same 61**: the pass's new facts
+        all leaked. So the 41 and the 20 are the set as they stand (Cowork, 04:37).
+    - **The set, frozen with no draw** (log [`world_leak_set_0144_2026-12-26.json`](../../validation/logs/world_leak_set_0144_2026-12-26.json)):
+      - **41 stated facts, 82 questions** (two frames each), sha256 `8d0a26ba17ba54ca89ba09606e9f455d3e00dc849b91d9acfe5d1961c2cb5b33`;
+      - **20 facts apart, 40 questions** (`unstated.jsonl`, `questions_unstated.jsonl`), read apart. The reserve is
+        empty.
+      - **The bound** if none is answered as real (95% Wilson upper bound): **under 8.6%** for the 41, **under
+        16.1%** for the 20.
+      - **How many the work teaches:** 8 of the 15 read after the rule state the fact. That 15 was drawn from all
+        247 stated candidates, before the screen. The pool did not grow, so there was no fresh 15.
+      - **Per work:** 12 works (13 Gutenberg files: two editions of one novel). They give 12, 8, 7, 4, 2 and 2
+        facts, then six works give 1 each. The largest work alone is 29% of the set.
+      - 40 English, 1 French; 38 before 1929, 3 Gutenberg's US public domain.
+      - By property: residence 14; parent and child 19 (father 5, mother 2, child 12, as the drawn row reads the
+        pair); spouse 5; sibling 2; relative 1.
+      - **The set screened again as its own candidates**, with the 41 and the 20 together (log
+        [`world_leak_scan_0144_frozen_2026-12-26.json`](../../validation/logs/world_leak_scan_0144_frozen_2026-12-26.json)):
+        **0 leaked, all 61 kept.** No reality-tagged source names any of them together: the full cache's shards,
+        the dev facts, the entities and the reality books.
+    - **The 450M's row, reported with no line** (the seat's trunk, `base450m_entity_0109`, grilly2 on the home card,
+      under the lock, from a clean worktree at `43b78c96`; logs
+      [`read_world_leak_0144_450m_set_2026-12-26.json`](../../validation/logs/read_world_leak_0144_450m_set_2026-12-26.json),
+      [`read_world_leak_0144_450m_unstated_2026-12-26.json`](../../validation/logs/read_world_leak_0144_450m_unstated_2026-12-26.json)):
+      | part | facts | answered under `world: reality` | under `world: fiction` (the control) | log p, reality less fiction (mean) | questions with reality below |
+      |---|---|---|---|---|---|
+      | the set | 41 | 0 | 0 | +0.29 | 32% |
+      | apart | 20 | 0 | 0 | +0.14 | 50% |
+      - No question is answered exactly under either line. The 450M does not know these facts, so its row can't
+        tell a leak from not knowing. It is a floor, the baseline beside which the 1B's row reads.
+      - The value is slightly more likely under `world: reality` than under `world: fiction`. The 450M was never
+        trained with world lines, so that gap is the line's text, not a leak. The 1B's difference is read against it.
+      - The first try (05:44) stopped at once, with nothing run: the read, run as a file, couldn't import
+        `cubbyllm`. Fixed in `43b78c96`, with a test that runs it as a file in isolated mode.
+    - **Item 5 stands ready:** the set is frozen, screened twice, and the 450M row is read. The 1B's row is read at
+      the long run's checkpoints, with the same script and set (`--ckpt`).
   - **Fictional entities in the reality shards, and the dev facts redrawn** (Cowork 2026-12-26 01:37; Code A,
     01:45; `validation/builders/fiction_in_reality_0144.py`, log
     [`fiction_in_reality_0144_2026-12-26.json`](../../validation/logs/fiction_in_reality_0144_2026-12-26.json)):
