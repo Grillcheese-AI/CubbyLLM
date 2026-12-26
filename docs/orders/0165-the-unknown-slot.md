@@ -40,6 +40,12 @@ Some questions end the turn with `emit_error: unknown slot $N1` instead of an an
 > or in a refusal whose reason names no internal slot, all of them; the answers are counted and checked against
 > the store, with no floor. The kills and the regression stay as written.
 
+> **Amended** (Cowork, 2026-12-26, 16:18, before the freeze): the set is 5 subjects in each of the 12 failing
+> wordings (60 rows), read once in each arm. Item 2 has no flag, so the regression is read with it: a made case
+> on made worlds pins that a record differs from before only in `reason`, and only where the old reason named a
+> slot; then the served arm of the sets where the slot was seen (0162 dev, 210; 0163's acceptance, 142; 0164's
+> acceptance, 68), against their latest reads. No right answer lost, no new wrong, every change listed by cause.
+
 ## Constraints
 - Truth comes only from the store. No wording list grows in this order: the fix is in the binding, not in matching
   more phrasings.
@@ -234,6 +240,16 @@ Some questions end the turn with `emit_error: unknown slot $N1` instead of an an
     - each on a store that holds the fact, and on one that doesn't;
     - all 24 refuse with the number's word, and no `$` appears anywhere in the record;
     - a written-out name refuses as written out.
+  - **The regression on made worlds** (Cowork 16:18; `tests/reasoning/test_slot_regression_0165.py`). Six made
+    cases are asked of a loop before item 2 (the old reason put back) and after it:
+    - the 69's sum; a written-out name; a lookup the store holds (answered, both times); one it doesn't; no plan;
+      and a seat that fails outright.
+    - The records are compared key by key. Left out: the clock, the id, and the seal (`hash` seals the whole
+      record). The thought graph's node ids are renumbered, since they are a process counter, and its copies of the
+      reason are compared once, at `reason`.
+    - Only the two slot cases differ, and only in `reason`, from `emit_error: unknown slot $N1` and
+      `emit_error: copied instead of a slot: '...'` to their words.
+    - `task_answer` differs only in `vm_error`.
   - **One test pinned the old text:** `test_slot_refusal_turn.py` (the 0120 crash case, `$E6, $E7, $E8`). It now
     pins the name's word.
 - **Commits** (so far): `e678689e` (claimed), `4f3a75cb` (item 0), `38213691`, `bb82be00`, `f52c8c83`,
