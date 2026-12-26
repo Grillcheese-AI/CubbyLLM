@@ -75,14 +75,28 @@ def test_a_refusal_that_shows_values_is_a_refusal():
 
 
 def test_the_lines_against_their_floors_and_the_listed(monkeypatch):
-    qs = [q("rejected_store", k=0), q("rejected_alone", None, k=1), q("kept_P569", k=2), q("kept_P570", k=3)]
-    rows = {qs[0]["id"]: {"rec": rec(reason="no_fact")}, qs[1]["id"]: {"rec": rec("1900")},
-            qs[2]["id"]: {"rec": rec("1 May 1900")}, qs[3]["id"]: {"rec": rec(reason="no_fact")}}
+    qs = [q("rejected_store", k=0), q("rejected_alone", None, k=1), q("kept_P569", k=2), q("kept_P570", k=3),
+          q("kept_P570", k=4)]
+    rows = {qs[0]["id"]: {"rec": rec(reason="no_fact")},
+            qs[1]["id"]: {"rec": dict(rec("1900"), fetched=[["1900 is the date of birth of Ann", "wikidata"]])},
+            qs[2]["id"]: {"rec": rec("1 May 1900")}, qs[3]["id"]: {"rec": rec(reason="emit_error: unknown slot $N1")},
+            qs[4]["id"]: {"rec": rec("1 May 1900")}}
+    assert S.FLOORS["served"] == S.FLOORS["stage"] == {"rejected_store": 10, "rejected_alone": 14, "kept_P569": 18,
+                                                       "kept_P570": 13}
     out = S.score(qs, rows, "served")
-    assert {k: out["lines"][k]["passes"] for k in S.LINES} == {"rejected_store": 1, "rejected_alone": 1, "kept": 1}
-    assert out["lines"]["kept"]["of"] == 2 and out["lines"]["kills"] == 0
-    assert not any(out["lines"][k]["held"] for k in S.LINES)          # no floor yet: no line held
-    assert list(out["listed"]) == [qs[1]["id"]]
-    monkeypatch.setitem(S.FLOORS, "served", {"rejected_store": 1, "rejected_alone": 1, "kept": 2})
+    assert {k: out["lines"][k]["passes"] for k in S.LINES} == {"rejected_store": 1, "rejected_alone": 1,
+                                                               "kept_P569": 1, "kept_P570": 1}
+    assert out["lines"]["kept_P570"]["of"] == 2 and out["lines"]["kept_P570"]["emit_error"] == 1
+    assert out["lines"]["kills"] == 0 and not any(out["lines"][k]["held"] for k in S.LINES)
+    assert out["listed"] == {qs[1]["id"]: {"subj": "Ann", "values": ["1900"], "from": ["wikidata"]}}
+    monkeypatch.setitem(S.FLOORS, "served", {"rejected_store": 1, "rejected_alone": 1, "kept_P569": 2, "kept_P570": 1})
     out = S.score(qs, rows, "served")
-    assert [out["lines"][k]["held"] for k in S.LINES] == [True, True, False]
+    assert [out["lines"][k]["held"] for k in S.LINES] == [True, True, False, True]   # an emit_error miss is a refusal
+
+
+def test_kept_p570_every_miss_a_refusal(monkeypatch):
+    qs = [q("kept_P570", k=0), q("kept_P570", k=1)]
+    rows = {qs[0]["id"]: {"rec": rec("1 May 1900")}, qs[1]["id"]: {"rec": rec("1 May 1900", verified=False)}}
+    monkeypatch.setitem(S.FLOORS, "served", dict(S.FLOOR, kept_P570=1))
+    line = S.score(qs, rows, "served")["lines"]["kept_P570"]
+    assert line["passes"] == 1 and line["misses not refused"] == 1 and not line["held"]

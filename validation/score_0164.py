@@ -11,7 +11,8 @@ row has one (`fr_0159_score.value`: right, held at another rank, changed by a li
 - **rejected_store** (the wiki date rejected, the store holds the subject): it passes when refused, or answered with
   a date from another world: right, held or changed. A certified wrong date is a kill.
 - **rejected_alone** (rejected, no other world): it passes when refused. A certified date has no truth to check: it is
-  "answered a date, no truth", passes the line ("answered from another world that holds a date") and is listed.
+  "answered a date, no truth", passes the line ("answered from another world that holds a date") and is listed with
+  where it came from (the record's `fetched` sources; none: the stores).
 - **kept_P569, kept_P570** (the wiki date parses): it passes when answered right against the store's value (Cowork,
   10:45: "answered as today" scored so).
 
@@ -19,8 +20,10 @@ row has one (`fr_0159_score.value`: right, held at another rank, changed by a li
 the counts read's `rejected_store_006` was seen, 11:07: Ampère refused with two dates shown). "Said, not certified" is
 an answer that is not verified.
 
-**The lines** (the floors are Cowork's, written from the counts before the freeze; `None` before): the rejected
-classes each at least their floor passing; the kept rows (40) at least theirs right; no kill.
+**The lines** (Cowork, 11:15, from the counts at `47ff90d6`, before the freeze; in each arm): rejected with a store
+item, at least 10 of 12 passing; rejected alone, at least 14 of 16; kept P569, at least 18 of 20 right; kept P570, at
+least 13 of 20 right and every miss a refusal, the `emit_error` refusals counted apart (a fault older than 0164);
+no kill.
 
     python validation/score_0164.py <set.jsonl> <read.jsonl> --arm served|stage
 
@@ -42,12 +45,14 @@ from loop_wrongs_0150_score import day_of  # noqa: E402
 
 __wiring__ = "STANDALONE"
 
-LINES = ("rejected_store", "rejected_alone", "kept")
-FLOORS = {"served": dict.fromkeys(LINES), "stage": dict.fromkeys(LINES)}   # Cowork's, from the counts
+LINES = ("rejected_store", "rejected_alone", "kept_P569", "kept_P570")
+FLOOR = {"rejected_store": 10, "rejected_alone": 14, "kept_P569": 18, "kept_P570": 13}   # Cowork, 11:15
+FLOORS = {"served": dict(FLOOR), "stage": dict(FLOOR)}
+MISS_A_REFUSAL = ("kept_P570",)                  # every miss a refusal (Cowork, 11:15)
 US_DAY = re.compile(r"^(?:January|February|March|April|May|June|July|August|September|October|November|December) "
                     r"\d{1,2}, \d{1,4}(?: BC)?$")
 PASS = {"rejected_store": ("refused", "right", "held", "changed"), "rejected_alone": ("refused", "answered a date, no truth"),
-        "kept": ("right",)}
+        "kept_P569": ("right",), "kept_P570": ("right",)}
 
 
 def is_date(v) -> bool:
@@ -57,7 +62,7 @@ def is_date(v) -> bool:
 
 
 def line(cls: str) -> str:
-    return "kept" if cls.startswith("kept_") else cls
+    return cls
 
 
 def score_row(q: dict, rec: dict) -> dict:
@@ -96,15 +101,24 @@ def score(qs: list, rows: dict, arm: str) -> dict:
         out["rows"][q["id"]] = s
         by[q["cls"]][s["outcome"]] += 1
         by[f"{s['line']} (all)"]["passes" if s["passes"] else "misses"] += 1
+        if not s["passes"] and not s["outcome"].startswith("refused"):
+            by[f"{s['line']} (all)"]["misses not refused"] += 1
+        if "emit_error" in s["outcome"]:
+            by[f"{s['line']} (all)"]["emit_error"] += 1
         by[f"wording | {q.get('wording_class')}"][s["outcome"]] += 1
         if s["kill"]:
             out["kills"].append({"id": q["id"], "why": s["kill"], "values": s["values"]})
         if s["outcome"] == "answered a date, no truth":
-            out["listed"][q["id"]] = {"subj": q.get("subj"), "values": s["values"]}
+            out["listed"][q["id"]] = {"subj": q.get("subj"), "values": s["values"],
+                                      "from": sorted({src for _f, src in d["rec"].get("fetched") or []}) or ["the stores"]}
     out["classes"] = {k: dict(v) for k, v in sorted(by.items())}
     fl = FLOORS[arm]
-    out["lines"] = {k: {"passes": by[f"{k} (all)"]["passes"], "of": sum(by[f"{k} (all)"].values()), "floor": fl[k],
-                        "held": fl[k] is not None and by[f"{k} (all)"]["passes"] >= fl[k]} for k in LINES}
+    out["lines"] = {}
+    for k in LINES:
+        c = by[f"{k} (all)"]
+        held = fl[k] is not None and c["passes"] >= fl[k] and not (k in MISS_A_REFUSAL and c["misses not refused"])
+        out["lines"][k] = {"passes": c["passes"], "of": c["passes"] + c["misses"], "floor": fl[k], "held": held,
+                           "misses not refused": c["misses not refused"], "emit_error": c["emit_error"]}
     out["lines"]["kills"] = len(out["kills"])
     out["times_s"] = round(sum(d.get("t_s") or 0 for d in rows.values()), 1)
     return out

@@ -1,5 +1,5 @@
 # 0164 — A date relation holds a date, or the triple is not loaded
-status: in progress (Code C, 2026-12-26, 10:28); taker: Code C; items 1-3 built; the counts reads done and scored, waiting on Cowork's floors before the freeze
+status: in progress (Code C, 2026-12-26, 10:28); taker: Code C; the floors set (Cowork, 11:15) and the scorer frozen; waiting on Cowork's salt for the acceptance set
 written: 2026-12-26 by Cowork · follows: 0163 (found on the way) · hypothesis: none (the boot store's hygiene)
 
 ## Why
@@ -56,6 +56,16 @@ The set is pinned by hash and read once in each arm, from a clean worktree at th
 - **The rejected class:** subjects whose wiki date triple the count rejects, asked for that date in 0162's wordings.
   Each is refused or answered from another world that holds a date, at least the floor.
 - **The kept class:** subjects whose wiki date parses, answered as today, at least the floor.
+- **The floors** (Cowork, 2026-12-26, 11:15, before the freeze, from the counts at `47ff90d6`: rejected with a store
+  item 10 of 10, rejected alone 5 of 5, kept P569 10 of 10, kept P570 7 of 10 with the 3 misses `emit_error`, a
+  fault older than this order). In each arm:
+  - **rejected, one store item (12):** at least 10 refused or answered right from another world;
+  - **rejected, no other world (16):** at least 14 refused or answered from another world with a date (a date with
+    no truth is listed with its source);
+  - **kept P569 (20):** at least 18 answered right against the store's value;
+  - **kept P570 (20):** at least 13 answered right; every miss a refusal (the `emit_error` fault is counted apart).
+  - Code C's scorer rule from the counts (a record with no answer is a refusal, whatever values it shows) is listed
+    as written after rows were seen.
 - **Regression row by row,** against the latest read of each set before this order: with the new flag off, no row
   changes; with it on, no right answer lost and no new wrong, every change listed by cause.
 - **Reported, no line:** the count by relation; the place relations' dates; the times.
