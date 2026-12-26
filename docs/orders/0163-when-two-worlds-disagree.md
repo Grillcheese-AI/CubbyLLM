@@ -31,6 +31,10 @@ place of birth, and the walk certified one of them without seeing the other.
    single-value constraint, or a list the table already holds. A property that may hold several values (a
    citizenship, a spouse over time) is not a conflict when its values differ. No list of properties is written
    here.
+   - **Amended (Cowork, 2026-12-26, 03:30, before any build, on Code C's census note):** the single-best-value
+     constraint (Q52060874) counts as one value too. P19, P20, P569 and P570 carry it and not Q19474404. Read as
+     first written, this item would have left the kill's own property unchecked. Both constraints come from the
+     store's own property entities.
 3. **Behind one new flag,** named by Code C and off for users. The served preset does not change.
 4. **Made cases first:** a store with both worlds agreeing (certified as today), disagreeing on a single-valued
    property (refused, both shown), and disagreeing on a multi-valued one (unchanged). Then the counts, then the
