@@ -5,20 +5,26 @@ a value for one subject and one property, how many agree. Reported before anythi
 - **Its relation to a property:** the noun the world loads the relation as (`wikikg_relations.relation_entry`), read
   against the property table by `place_relation.one` (a label first, else a single alias), as a placement would. A
   relation whose noun names no single property is left out, and counted.
-- **The subject:** the de-camel-cased name, looked up in the store's name index (`op: name`). The items that carry
-  the property (truthy statements) are kept. One item: compared. Several: a shared name, counted apart (shared names
+- **The subject:** the de-camel-cased name, looked up in the store's name index (`op: name`), its exact and folded
+  hits as the placement keeps them (`store_client.relation_store`). The items that carry the property (truthy
+  statements) are kept. One item: compared. Several: a shared name, counted apart (shared names
   are their own order). None: the store holds no value under that name, counted.
 - **The comparison** (`compare`), per value the wiki world holds, against every truthy store value:
   - an item: `same` when the wiki value's words equal one of the item's EN, FR or mul labels or aliases (the
     scorer's `norm`). `more words` when they begin with one of them and go on ("Indianapolis Indiana US" against
-    "Indianapolis"): the scorer would count that as a different value, so it is counted apart. Else `differ`;
+    "Indianapolis"). Those words are the same place when they name the store item's own containers, its P131 chain
+    or its P17, by the store (Cowork, 03:25: `contained`): then `same`. When the words left are, whole, the store's
+    name of another place (an item with P131 or P17 that is no container: "Springfield Illinois" against a
+    Springfield in Missouri): `differ`. Else it stays `more words`, counted apart. Else `differ`;
   - a date, at the store's precision as the walk says it (`wd_store_values.say_time`: the year, the month, or the
     day; a Julian date as its year): `same` or `differ` at that precision, or `coarser` when the wiki world gives
     fewer parts than the store says (and whether the parts it gives agree);
   - any other datatype: `not compared`.
   A subject's outcome is its worst value's: differ, then more words, then coarser, then same.
+- **The constraints** each compared property carries in the store (truthy P2302 values): the single-value
+  constraint (Q19474404) and the single-best-value constraint (Q52060874), for item 2.
 
-    python validation/census_0163.py --out validation/logs/census_0163_<date>.json [--limit N] [--seed 0163]
+    python validation/census_0163.py --out validation/logs/census_0163_<date>.json [--limit N] [--seed 163]
 
 Wired: STANDALONE (validation).
 """
@@ -38,6 +44,7 @@ sys.path[:0] = [str(pathlib.Path(__file__).resolve().parent), str(pathlib.Path(_
 __wiring__ = "STANDALONE"
 
 WORST = ("differ", "more words", "coarser", "same")
+CONSTRAINTS = {"Q19474404": "single value", "Q52060874": "single best value"}
 ISO = re.compile(r"^(-?\d{1,4})(?:-(\d{2}))?(?:-(\d{2}))?$")
 SAID = re.compile(r"^(?:(?:(\d{1,2}) )?([A-Z][a-z]+) )?(\d{1,4})( BC)?$")
 MONTHS = ("January", "February", "March", "April", "May", "June", "July", "August", "September", "October",
@@ -91,6 +98,69 @@ def compare(wiki: str, store: list) -> str:
     return "differ"
 
 
+def contained(rest: str, names: list) -> bool:
+    """Whether the words left after the store's name are, whole, a run of its containers' names (each as `norm`)."""
+    words, cut = rest.split(), [n.split() for n in {norm(x) for x in names} - {""}]
+    def at(i: int) -> bool:
+        return i == len(words) or any(words[i:i + len(c)] == c and at(i + len(c)) for c in cut)
+    return bool(words) and at(0)
+
+
+def containers(st, qid: str, depth: int = 8) -> tuple:
+    """(names, ids) of an item's P131 chain and the P17 of each item in it, by the store."""
+    out, seen, todo = [], {qid}, [qid]
+    for _ in range(depth):
+        nxt = []
+        for q in todo:
+            for s in st.truthy(q, 131) + st.truthy(q, 17):
+                c = (s.get("value") or {}).get("entity")
+                if c and c not in seen:
+                    seen.add(c)
+                    out += st.names(c)
+                    if s["pid"] == 131:
+                        nxt.append(c)
+        todo = nxt
+    return out, seen - {qid}
+
+
+def settle(st, wiki: str, store: list) -> str:
+    """`compare`, then a `more words` read against the containers of each store value whose name it begins with."""
+    out = compare(wiki, store)
+    if out != "more words":
+        return out
+    v, rests = norm(wiki), []
+    for s in store:
+        for n in {norm(x) for x in s["names"]} - {""}:
+            if v.startswith(n + " ") and s.get("id"):
+                names, ids = containers(st, s["id"])
+                if contained(v[len(n) + 1:], names):
+                    return "same"
+                rests.append((v[len(n) + 1:], ids))
+    for rest, ids in rests:
+        if any(st.truthy(q, 131) or st.truthy(q, 17) for q in st.items(rest) - ids):
+            return "differ"
+    return out
+
+
+def constraints(st, pid: str) -> list:
+    """The P2302 constraints of `CONSTRAINTS` a property carries in the store (truthy statements)."""
+    return sorted({CONSTRAINTS[e] for s in st.truthy(pid, 2302) if (e := (s.get("value") or {}).get("entity")) in CONSTRAINTS})
+
+
+class Exact:
+    """The store, its name lookups kept to exact and folded hits (as `store_client.relation_store().items`)."""
+
+    def __init__(self, st):
+        self.st = st
+
+    def items(self, text: str) -> set:
+        hits = (self.st.ask({"op": "name", "text": text}) or {}).get("hits") or []
+        return {h["id"] for h in hits if h.get("how") in ("exact", "folded") and h.get("id")}
+
+    def __getattr__(self, k):
+        return getattr(self.st, k)
+
+
 def worst(outcomes: list) -> str:
     return min(outcomes, key=WORST.index)
 
@@ -128,16 +198,15 @@ def census(triples, rel: dict, props: dict, st, decamel, limit=None, log=None) -
     for s, r, o in triples:
         if r in rel:
             by[rel[r]][s].append((r, decamel(o) if props[rel[r]]["datatype"] == "wikibase-item" else o))
-    res, rows, n = {}, [], 0
+    res, rows = {}, []
     for pid in sorted(by, key=lambda p: -len(by[p])):
-        dt, c = props[pid]["datatype"], collections.Counter()
-        for subj, vals in by[pid].items():
+        dt, c, n = props[pid]["datatype"], collections.Counter(), 0
+        if dt not in ("wikibase-item", "time"):
+            c["not compared (datatype)"] = len(by[pid])
+        for subj, vals in by[pid].items() if not c else ():
             if limit is not None and n >= limit:
                 break
             n += 1
-            if dt not in ("wikibase-item", "time"):
-                c["not compared (datatype)"] += 1
-                continue
             name = decamel(subj)
             items = [q for q in sorted(st.items(name)) if st.truthy(q, int(pid[1:]))]
             if not items:
@@ -150,17 +219,18 @@ def census(triples, rel: dict, props: dict, st, decamel, limit=None, log=None) -
             if not sv:
                 c["not compared (store value)"] += 1
                 continue
-            out = worst([compare(v, sv) for _, v in vals])
+            out = worst([settle(st, v, sv) for _, v in vals])
             c[out] += 1
             c["several wiki values"] += len({v for _, v in vals}) > 1
             if out != "same":
                 rows.append({"pid": pid, "subject": name, "qid": items[0], "relations": sorted({r for r, _ in vals}),
                              "wiki": sorted({v for _, v in vals}), "store": [x.get("said") or x["names"][:3] for x in sv],
                              "outcome": out})
-            if log and n % 2000 == 0:
-                log(f"{n} subjects, {time.strftime('%H:%M:%S')}")
+        if log:
+            log(f"{pid} {n} subjects, {time.strftime('%H:%M:%S')}")
         compared = sum(c[k] for k in WORST)
         res[pid] = {"label": props[pid]["label"].get("en"), "datatype": dt,
+                    "constraints": constraints(st, pid) if compared else None,
                     "relations": sorted({r for r, p in rel.items() if p == pid}), "subjects": len(by[pid]),
                     "both hold one item's value": compared, **dict(c)}
     return {"properties": res, "rows": rows}
@@ -169,7 +239,7 @@ def census(triples, rel: dict, props: dict, st, decamel, limit=None, log=None) -
 def main(argv=None) -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--out", required=True)
-    ap.add_argument("--limit", type=int, default=None, help="subjects in all (a pilot)")
+    ap.add_argument("--limit", type=int, default=None, help="subjects a property (a pilot)")
     ap.add_argument("--seed", type=int, default=163)
     a = ap.parse_args(argv)
     sys.stdout.reconfigure(encoding="utf-8")
@@ -182,7 +252,7 @@ def main(argv=None) -> int:
     triples, mended = hygiene(raw)
     props = json.loads(PROPERTY_TABLE.read_text(encoding="utf-8"))["properties"]
     rel = relations(triples, load())
-    out = census(triples, rel, props, Store(), decamel, a.limit, log=lambda s: print(s, flush=True))
+    out = census(triples, rel, props, Exact(Store()), decamel, a.limit, log=lambda s: print(s, flush=True))
     rows = out.pop("rows")
     pick = random.Random(a.seed).sample(rows, min(20, len(rows)))
     tot = collections.Counter()

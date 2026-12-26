@@ -70,3 +70,54 @@ def test_the_census_counts_one_item_shared_names_and_none():
     assert p["shared name"] == 1 and p["the store holds no value under the name"] == 1
     assert out["rows"] == [{"pid": "P19", "subject": "Clark Wissler", "qid": "Q1", "relations": ["BORN_IN"],
                             "wiki": ["Cambridge City Indiana"], "store": [["Hagerstown"]], "outcome": "differ"}]
+
+
+def test_a_datatype_the_census_does_not_compare_spends_no_lookup():
+    class Never(Store):
+        def items(self, text):
+            raise AssertionError("looked up")
+    props = {"P1107": {"label": {"en": "proportion"}, "datatype": "quantity"}}
+    from cubbyllm.worlds.wikikg import decamel
+    out = C.census([("A", "SHARE", "0.5"), ("B", "SHARE", "0.2")], {"SHARE": "P1107"}, props, Never({}, {}), decamel, limit=1)
+    assert out["properties"]["P1107"]["not compared (datatype)"] == 2 and out["rows"] == []
+
+
+class Places(Store):
+    """Indianapolis in Marion County in Indiana in the US; a Springfield in Missouri; Illinois a place too."""
+    N = {"Q6346": ["Indianapolis"], "Q1": ["Marion County"], "Q1415": ["Indiana", "IN"], "Q30": ["United States", "US"],
+         "Q2": ["Springfield"], "Q1581": ["Missouri"], "Q1204": ["Illinois"]}
+
+    def __init__(self):
+        super().__init__({"illinois": ["Q1204"], "indiana": ["Q1415"]},          # folded, as the index
+                         {"Q6346": [{"pid": 131, "value": {"entity": "Q1"}}], "Q1": [{"pid": 131, "value": {"entity": "Q1415"}}],
+                          "Q1415": [{"pid": 17, "value": {"entity": "Q30"}}], "Q2": [{"pid": 131, "value": {"entity": "Q1581"}}],
+                          "Q1581": [{"pid": 17, "value": {"entity": "Q30"}}], "Q1204": [{"pid": 17, "value": {"entity": "Q30"}}]})
+
+    def names(self, qid):
+        return self.N.get(qid, [])
+
+
+def test_more_words_are_the_same_place_only_when_they_are_its_containers():
+    st, indy, spring = Places(), [{"id": "Q6346", "names": ["Indianapolis"]}], [{"id": "Q2", "names": ["Springfield"]}]
+    assert C.settle(st, "Indianapolis Indiana US", indy) == "same"             # its P131 chain and P17
+    assert C.settle(st, "Indianapolis Marion County Indiana", indy) == "same"
+    assert C.settle(st, "Springfield Illinois", spring) == "differ"           # another place, by the store
+    assert C.settle(st, "Springfield Missouri", spring) == "same"
+    assert C.settle(st, "Indianapolis Speedway", indy) == "more words"        # the store confirms nothing
+    assert C.settle(st, "Indianapolis", indy) == "same"
+    assert C.contained("indiana us", ["Indiana", "US"]) and not C.contained("indiana usa", ["Indiana", "US"])
+    assert not C.contained("", ["Indiana"])
+
+
+def test_the_constraints_a_property_carries():
+    st = Store({}, {"P19": [{"pid": 2302, "value": {"entity": "Q52060874"}}, {"pid": 2302, "value": {"entity": "Q21502838"}}],
+                    "P1": [{"pid": 2302, "value": {"entity": "Q19474404"}}, {"pid": 2302, "value": {"entity": "Q52060874"}}]})
+    assert C.constraints(st, "P19") == ["single best value"]
+    assert C.constraints(st, "P1") == ["single best value", "single value"] and C.constraints(st, "P27") == []
+
+
+def test_exact_keeps_exact_and_folded_hits():
+    class Raw:
+        def ask(self, req):
+            return {"hits": [{"id": "Q1", "how": "exact"}, {"id": "Q2", "how": "folded"}, {"id": "Q3", "how": "prefix"}]}
+    assert C.Exact(Raw()).items("x") == {"Q1", "Q2"}
