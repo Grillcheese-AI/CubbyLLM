@@ -156,6 +156,35 @@ Progress so far (Code A, 2026-12-23). Item 4 waits on Nick (Cowork 22:03), and t
      - Code C's 0155 item 2a, a development read on these 30 phrasings (`031507ce`): as served, 30 of 30 are
        `cant_confirm`. With `CB_STATEMENT_TIME`, 30 of 30 are "yes", certified and said plainly.
      - 0155 has passed. Its code is on `agent-c`, not yet on master.
+- **The tier's branch** (Cowork, 2026-12-26 06:07). Master's checkout holds 0141's and 0142's uncommitted files,
+  which wait on Nick, so `agent-c` isn't merged into master yet.
+  - Instead, a local branch `code-a/0147-tier`, in its own worktree, is master at `6358bef3` with `origin/agent-c`
+    (`2f1380d6`) merged: **0 conflicts**, merge `42990744`, not pushed.
+  - **The full suite on it:** 4,219 passed, 111 skipped, 0 failed (9.6 min, under the suite's lock).
+- **A development read on the branch, never scored as acceptance** (2026-12-26, 06:22 to 06:54; the worktree at
+  `42990744`, the stack's own Python, the store mounted). It booted `cubby` (sha `26af9d60…`), as the baseline did.
+  - **The four flags** (Cowork, 06:07): `CB_CLAIM_CHECK`, `CB_FACT_ITEMS` and `CB_CLAIM_PROMINENT`, set by the
+    bench's switches, and `CB_STATEMENT_TIME=1` from the environment. Not `CB_PLACE_SUBJECT`.
+  - The boot record holds only the preset's own flags. The tier's effect shows in the turns lost to it: 28 → 0.
+  - Log: [`claims_0147_dev_tier_store_2026-12-26.score.json`](../../validation/logs/claims_0147_dev_tier_store_2026-12-26.score.json),
+    with the turns and the boot record beside it.
+
+  | | baseline | after (the freeze) | development (the branch) |
+  |---|---|---|---|
+  | wrong of 600 | 0 | 0 | **0** |
+  | invariance | 1.0 | 0.965 | **1.0** (no claim splits) |
+  | the near line | 1.0 | 1.0 | **1.0** |
+  | right | 228 | 301 | **357** |
+  | true confirmed | 10 of 50 | 16 of 50 | **31 of 50** (EN 20 of 34, FR 11 of 16) |
+  | false and near corrected | 32 of 100 | 43 of 100 | **49 of 100** (EN 39 of 78, **FR 10 of 22**) |
+  | unknown, can't confirm | 34 of 50 | 39 of 50 | **39 of 50** (EN 28 of 35, FR 11 of 15) |
+  | true turns lost to the tier | 6 | 28 | **0** |
+  | misread, not read | 0, 0 | 0, 0 | 0, 0 |
+
+  - **Every regression line is met on this read.** It passes 0017's lines, and no line is below the baseline:
+    French corrections are 10 of 22 (baseline 8), and every other count is at or above the baseline.
+  - (a) closed the six `value_unresolved` splits and (b) closed c018. The tier says the ten capitals plainly.
+  - It's a development read: the freeze and the acceptance read are still to come.
 - **A void first run, kept:** [`claims_0147_baseline_void_store_2026-12-23.score.json`](../../validation/logs/claims_0147_baseline_void_store_2026-12-23.score.json).
   It ran in CubbyLLM's own environment, not the stack's Python, and 276 of 600 turns failed with `emit_error: No
   module named 'grilly.infer'`. It measured the Python, not the loop (Cowork, 22:03). The reader now stops a bench
