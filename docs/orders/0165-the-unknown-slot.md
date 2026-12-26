@@ -1,5 +1,5 @@
 # 0165 — A wording the planner reads must not end in an unknown slot
-status: in progress (Code A, 2026-12-26); taker: Code A; next: the cause, on the rows already read
+status: review (Code A, 2026-12-26); taker: Code A; next: Cowork reads the Report (the set and the regression read)
 written: 2026-12-26 by Cowork · follows: 0164 (found on the way, and in 0162's and 0163's reads) · hypothesis: none (the planner's emit step)
 
 ## Why
@@ -303,6 +303,67 @@ Some questions end the turn with `emit_error: unknown slot $N1` instead of an an
     pool's 4,168 subjects, 0166 alone removed 33.
   - **Pinned:** `SET_SHA_PINNED` `1455aa63...94f2` in `bench_0165` (`271092a4`). The meta is
     [`slot_set_0165_acceptance_2026-12-26.meta.json`](../../validation/logs/slot_set_0165_acceptance_2026-12-26.meta.json).
+- **The read** (17:13 to 18:09 on the card, under the lock, from the worktree at `7b18fbb2`: the freeze, plus the
+  pin and its test fix; the tree clean).
+  - **The set, 70 rows in each arm: the line holds in both.** Every turn ends in an answer, or in a refusal whose
+    reason names no slot.
+
+    | arm | read | a slot in the reason | kills | answered right | refused |
+    |---|---|---|---|---|---|
+    | served | 70 of 70 | 0 | 0 | 24 | 46 |
+    | stage | 70 of 70 | 0 | 0 | 48 | 22 |
+
+    - The answers are checked against the store, with no floor. No wrong answer was certified in either arm.
+    - **Item 2's word** (`plan_wants_a_number_not_in_the_question`) is the reason on 2 rows in each arm. Those
+      rows are the 69's fault, met again: the seat's sum.
+    - **The other refusals:**
+      - served: `plan_does_not_cover_question` 24, `no_plan` 17, `unknown_relation` 3;
+      - stage: `no_plan` 19, `plan_does_not_cover_question` 1.
+    - **Answered right, by wording** (of 5 each):
+
+    | wording | served | stage |
+    |---|---|---|
+    | `en_dod_is` | 4 | 4 |
+    | `en_dod_was` | 5 | 5 |
+    | `en_pass_away` | 5 | 5 |
+    | `en_dob_know` | 0 | 0 |
+    | `fr_dob_etait` | 0 | 3 |
+    | `fr_dod_etait` | 0 | 4 |
+    | `fr_pob_etait` | 0 | 5 |
+    | `fr_pod_etait` | 0 | 5 |
+    | `fr_quand_decede` | 0 | 0 |
+    | `fr_dod_est` | 0 | 2 |
+    | `fr_dob_donnes` | 0 | 0 |
+    | `fr_ville` | 5 | 5 |
+    | `fr_estceque` | 5 | 5 |
+    | `fr_inv` | 0 | 5 |
+
+    - Three wordings answer none in either arm: "Do you know X's date of birth?", "Quand est décédé X ?" and
+      "Quelle date de naissance donnes-tu pour X ?". They are left as found: this order changes no plan.
+    - Logs: [`acc0165_served_2026-12-26.score0165.json`](../../validation/logs/acc0165_served_2026-12-26.score0165.json),
+      [`acc0165_stage_2026-12-26.score0165.json`](../../validation/logs/acc0165_stage_2026-12-26.score0165.json),
+      and their reads.
+  - **The regression, served, each set against its latest read, both scored by the freeze's scorer.** It holds on
+    all three: no right answer lost, no new wrong, every row read.
+
+    | set | rows | rows changed | cause | kills before / after |
+    |---|---|---|---|---|
+    | 0162's dev set | 210 | 3 | item 2: 3 | 0 / 0 |
+    | 0163's acceptance | 142 | 3 | item 2: 3 | 0 / 0 |
+    | 0164's acceptance | 68 | 1 | item 2: 1 | 0 / 0 |
+
+    - **All 7 changes** go from `emit_error: unknown slot $N1` to `plan_wants_a_number_not_in_the_question`, the
+      row refused both times. They are the slot rows item 0 counted in those reads: 0162 dev 3, 0163 3, 0164 1.
+    - **Nothing else changed,** in outcome or in reason.
+    - Logs: [`reg0165_d0162_2026-12-26.regression.json`](../../validation/logs/reg0165_d0162_2026-12-26.regression.json),
+      [`reg0165_w0163_2026-12-26.regression.json`](../../validation/logs/reg0165_w0163_2026-12-26.regression.json),
+      [`reg0165_a0164_2026-12-26.regression.json`](../../validation/logs/reg0165_a0164_2026-12-26.regression.json),
+      and their reads and scores.
+    - Two of these reads' metas held my absolute out path in `CB_WIKI_DATES`'s value. The local-path guard caught
+      it, and `tools/scrub_local_paths.py --write` rewrote it to `$CUBBY_REPO`.
+  - **What only Cowork can do:** merge `code-a/0165-slot`. Its tools (the builder, the bench, the scorer and the
+    comparer) are on that branch only, and it holds agent-c, which stays out of master until Nick rules on 0141 and
+    0142. Item 2 itself is on master (`7c45e5e7`).
 - **Commits** (so far): `e678689e` (claimed), `4f3a75cb` (item 0), `38213691`, `bb82be00`, `f52c8c83`,
   `461b8aff` (probe (a)); `588fdeb4`, `be280576`, `cf755a56`, `ff976c0c` (probe (b)); `2ff7f0f8`, `c5e8a8d8`,
   `1aaeafbd`, `9cbfe263` (probe (c), the 380); item 2's commit (below the amendment).
@@ -317,8 +378,8 @@ Some questions end the turn with `emit_error: unknown slot $N1` instead of an an
 - **Tests (item 2):** `test_slot_refusal_0165.py`, 31 pass (27 before the correction). With `tests/reasoning`, `tests/records`, system_eval,
   the guards and 0165's probe tests: 757 passed, 6 skipped. `tests/brain/test_serve.py` and `test_talk_mode_0118.py`:
   50 passed. The full suite has not run: it is a card job.
-- **Measured:** items 0, (a), (b), the 380 and (c) above, each with its log. Item 2 has no read yet: the set is drawn
-  after the freeze.
+- **Measured:** items 0, (a), (b), the 380 and (c) above, each with its log. Item 2's read: the set in both arms and
+  the regression on three sets, above.
 - **Not verified here:**
 - **Found on the way:**
   - **A bare `$N` passes the slot check.** `SlotTable.check` reads only slots with a digit (`$N1`), so a sum such as

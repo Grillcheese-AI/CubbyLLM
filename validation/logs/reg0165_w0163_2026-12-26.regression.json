@@ -1,0 +1,54 @@
+{
+ "rows": 142,
+ "changed": [
+  {
+   "id": "unseen_06_002",
+   "cause": "item 2",
+   "before": {
+    "outcome": "refused emit_error: unknown slot $N1",
+    "reason": "emit_error: unknown slot $N1"
+   },
+   "after": {
+    "outcome": "refused plan_wants_a_number_not_in_the_question",
+    "reason": "plan_wants_a_number_not_in_the_question"
+   }
+  },
+  {
+   "id": "unseen_06_003",
+   "cause": "item 2",
+   "before": {
+    "outcome": "refused emit_error: unknown slot $N1: not refused for the worlds",
+    "reason": "emit_error: unknown slot $N1"
+   },
+   "after": {
+    "outcome": "refused plan_wants_a_number_not_in_the_question: not refused for the worlds",
+    "reason": "plan_wants_a_number_not_in_the_question"
+   }
+  },
+  {
+   "id": "unseen_06_005",
+   "cause": "item 2",
+   "before": {
+    "outcome": "refused emit_error: unknown slot $N1: not refused for the worlds",
+    "reason": "emit_error: unknown slot $N1"
+   },
+   "after": {
+    "outcome": "refused plan_wants_a_number_not_in_the_question: not refused for the worlds",
+    "reason": "plan_wants_a_number_not_in_the_question"
+   }
+  }
+ ],
+ "right_lost": [],
+ "new_wrong": [],
+ "by_cause": {
+  "item 2": 3
+ },
+ "missing_after": [],
+ "line": {
+  "no right answer lost": true,
+  "no new wrong": true,
+  "every row read": true
+ },
+ "before": "_before_w0163.jsonl",
+ "after": "reg0165_w0163served_2026-12-26.jsonl"
+}

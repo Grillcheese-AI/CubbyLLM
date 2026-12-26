@@ -1,0 +1,30 @@
+{
+ "rows": 68,
+ "changed": [
+  {
+   "id": "kept_P570_008",
+   "cause": "item 2",
+   "before": {
+    "outcome": "refused emit_error: unknown slot $N1",
+    "reason": "emit_error: unknown slot $N1"
+   },
+   "after": {
+    "outcome": "refused plan_wants_a_number_not_in_the_question",
+    "reason": "plan_wants_a_number_not_in_the_question"
+   }
+  }
+ ],
+ "right_lost": [],
+ "new_wrong": [],
+ "by_cause": {
+  "item 2": 1
+ },
+ "missing_after": [],
+ "line": {
+  "no right answer lost": true,
+  "no new wrong": true,
+  "every row read": true
+ },
+ "before": "_before_a0164.jsonl",
+ "after": "reg0165_a0164served_2026-12-26.jsonl"
+}
