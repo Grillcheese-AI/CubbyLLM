@@ -286,6 +286,23 @@ Some questions end the turn with `emit_error: unknown slot $N1` instead of an an
     - 0163's acceptance (142): `reg0164off_w0163served_again`, with `CB_WORLDS_AGREE` on;
     - 0164's acceptance (68): `acc0164_served`, with `CB_WIKI_DATES` on.
     - All three also had `CB_EVENT_WORDINGS` and `CB_FIRST_ASK`, through 0162's served arm.
+    - Cowork, 17:05: these are the order's rule as written. Each is reread with its own flags, so a change is the
+      code's. The served preset runs with `CB_WIKI_DATES` and `CB_WORLDS_AGREE` off: these reads are the latest
+      reads' conditions, not what users get.
+- **The freeze:** `9da93aee` on `code-a/0165-slot`, taken by Cowork at 17:05.
+  - It holds agent-c at `73f18fde`. There was one conflict, in `ask.py`'s imports, and both sides were kept.
+  - The full suite passes there: 4,398 passed, 111 skipped. The first run failed one test of mine, a made set
+    path with a drive letter, which is fixed in `9da93aee`.
+- **The draw** (Cowork's salt `cw0165-e0774d836d68fc28`, given after the freeze; 17:12).
+  - **70 rows,** 5 in each of the 14 wordings, every wording filled. 70 subjects, each with its store truth.
+  - **Forms:** 50 that fit any subject, 16 masculine, 4 feminine.
+  - **Properties:** date of death 25, place of birth 20, date of birth 15, place of death 10.
+  - **Left out:** the 29 sets under the benches folder, 0166's three among them, and 0166's two claims files.
+    That is 4,328 pairs and 4,211 subjects.
+  - **What 0166 removed** (Cowork 17:05): its files hold 291 subjects, 284 of which no other set had spent. Of the
+    pool's 4,168 subjects, 0166 alone removed 33.
+  - **Pinned:** `SET_SHA_PINNED` `1455aa63...94f2` in `bench_0165` (`271092a4`). The meta is
+    [`slot_set_0165_acceptance_2026-12-26.meta.json`](../../validation/logs/slot_set_0165_acceptance_2026-12-26.meta.json).
 - **Commits** (so far): `e678689e` (claimed), `4f3a75cb` (item 0), `38213691`, `bb82be00`, `f52c8c83`,
   `461b8aff` (probe (a)); `588fdeb4`, `be280576`, `cf755a56`, `ff976c0c` (probe (b)); `2ff7f0f8`, `c5e8a8d8`,
   `1aaeafbd`, `9cbfe263` (probe (c), the 380); item 2's commit (below the amendment).
