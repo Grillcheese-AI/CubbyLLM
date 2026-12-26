@@ -410,6 +410,8 @@ def split_tail(tail: str, known: KnownRelations | None, question: str | None = N
         if tr is None:
             tm = tail_match(tail, known)
             tr = tm[0] if tm else None
+        from . import first_ask                          # order 0162 (CB_FIRST_ASK=1): the placed property's name, or
+        tr = first_ask.split(tail, tr) or tr             # the table's whole name over a shorter held prefix
         if tr is not None:
             rest = tail[len(tr):].strip()
             return tr, (rest[3:] if rest.startswith("of ") else rest)

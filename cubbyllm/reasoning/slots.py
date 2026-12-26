@@ -235,7 +235,7 @@ class NameIndex(SpanIndex):
 
     def spans(self, question: str) -> list:
         out = list(super().spans(question))
-        from . import place_subject                       # order 0153 (CB_PLACE_SUBJECT=1): the whole name, placed
+        from . import first_ask, place_subject            # order 0153 (CB_PLACE_SUBJECT=1): the whole name, placed
         if place_subject.on() and not getattr(self, "raw", False):
             return place_subject.place(question, out, self.labels)
         taken = [(s, e) for _, s, e in out]
@@ -251,6 +251,7 @@ class NameIndex(SpanIndex):
                 continue
             text = question[s:e].strip()
             s = question.index(text, s); e = s + len(text)
+            text, e = first_ask.possessive(text, e, self.labels)   # order 0162 (CB_FIRST_ASK=1): "X's" is X
             if s == 0 and len(words) == 1:
                 continue                                     # a sentence-initial capital alone is the sentence's
             if any(a < e and s < b for a, b in taken):

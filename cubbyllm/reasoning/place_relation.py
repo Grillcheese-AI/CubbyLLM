@@ -158,6 +158,8 @@ def apply(loop, question: str, rels: list, seed: str, rec: dict) -> list | None:
     PLACED.set(None)
     _ITEM.pin = None
     got = place(question, seed) if len(rels) == 1 and rels[0] else {"case": "hops" if rels else "no_plan"}
+    from . import first_ask
+    first_ask.pin(got, seed)                              # order 0162 (CB_FIRST_ASK=1): the placed property, item or not
     if got["case"] == "placed":
         seat = seat_names(rels[0], question, load())
         if seat and got["pid"] not in seat:

@@ -180,6 +180,9 @@ def place(question: str, index_spans: list, labels=None) -> list:
         return bool(labels(text))
 
     raw = NameIndex([]); raw.raw = True                  # the runs alone, as NameIndex reads them
+    from . import first_ask
+    if first_ask.on():                                   # order 0162: a possessive kept only on a label held whole
+        raw.labels = label
     from . import statement_time                       # order 0159, ruling 11: rule c only with the tier's forms
     runs = _ask_word_out(question, raw.spans(question), label) if labels is not None and statement_time.on() \
         else raw.spans(question)

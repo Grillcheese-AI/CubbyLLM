@@ -1,0 +1,105 @@
+"""first_ask -- the first date of birth anyone asks (order 0162, ``CB_FIRST_ASK=1``; off: nothing here runs, and the
+tail's split, the siblings lever, the question's name runs and the relation placement are as before).
+
+0160's read refused its first 60 date-of-birth rows in both arms. Each was restated rightly as "What is the date of
+birth of X?". On a store that held no date of birth yet, the walk found nothing. The siblings lever then split the
+tail at its longest HELD prefix, "date" (P585's alias), turned it into P585's "occurred on", and fetched "birth of X":
+0 results. Once the store held one date of birth, the same question was answered. The placement could not pin the
+split either, because the subject it placed was "Vincent Fago's" and the store has no item by that name.
+
+1. **The split keeps to the placed relation** (`split`, read by ``plan_verify.split_tail``; `sibling_ok`, read by
+   ``learn.resolve_siblings``). When the relation is placed on a property (``place_relation.apply``: placed, or the
+   item not found or not carrying it; `pin`), the tail splits only into that property's own label and aliases, and
+   the siblings lever never leaves that property. Placed or not, a held prefix shorter than a name the property
+   table gives the whole span does not win over that name: "date" | "birth of X" loses to "date of birth" | "X";
+   "date" | "battle of hastings" stays (no property is named "date of battle"). The property table is the only
+   source of names (``place_relation.load``; ruling 2's ``one``: a label first, else a single property's alias).
+2. **The possessive leaves the seed** (`possessive`, read by ``slots.NameIndex.spans`` on the question's capitalised
+   runs, which the subject placement reads too): "Zuiho Yamaguchi's" is "Zuiho Yamaguchi", "Charles Dickens'" is
+   "Charles Dickens". A name that ends in "s" keeps its own "s", and a run the store holds whole as a label
+   ("McDonald's", when the server hands the label lookup in) is kept whole.
+
+Wired: WIRED (``plan_verify.split_tail``, ``learn.resolve_siblings``, ``slots.NameIndex.spans``,
+``place_relation.apply``).
+"""
+from __future__ import annotations
+
+import contextvars
+import os
+import re
+
+from ..core.protocols import Wiring
+
+__wiring__ = Wiring.WIRED
+
+PIN: contextvars.ContextVar = contextvars.ContextVar("first_ask_pin", default=None)   # (seed folded, pid, wordings)
+PLACED_CASES = ("placed", "no_item", "not_carried")          # the relation is placed; the item may not be
+_POSS = re.compile(r"(?:['\u2019][sS]|(?<=[sS])['\u2019])$")   # "X's" / "X’s"; "Dickens'" (after an s only)
+
+
+def on() -> bool:
+    return os.environ.get("CB_FIRST_ASK") == "1"
+
+
+def pin(got: dict, seed: str) -> None:
+    """``place_relation.apply``'s hook: this ask's placed property, kept for the split and the siblings lever (cleared
+    on every ask; set only when the relation is placed, the item found or not)."""
+    PIN.set(None)
+    if not on() or got.get("case") not in PLACED_CASES or not got.get("pid"):
+        return
+    from .id_read import fold
+    from .place_relation import load
+    PIN.set((fold(seed), got["pid"], frozenset(load()["wordings"].get(got["pid"], ()))))
+
+
+def _pinned(tail: str):
+    """The pin, when it is this tail's: the tail ends with the placed seed (a stale pin of another ask is not)."""
+    p = PIN.get()
+    if p is None or not p[0]:
+        return None
+    from .id_read import fold
+    return p if fold(tail).endswith(" " + p[0]) else None
+
+
+def split(tail: str, held: str | None) -> str | None:
+    """The tail's relation when the table's names decide it (rule 1), else None and `held` stands. `held` is the
+    prefix the store's relations gave (``tail_relation`` or ``tail_match``), or None. Off: None."""
+    if not on() or " of " not in tail:
+        return None
+    from .place_relation import load, one
+    from .planner import normalize, of_prefixes
+    pre = of_prefixes(tail)                                  # longest first
+    p = _pinned(tail)
+    if p is not None:
+        own = next((x for x in pre if normalize(x) in p[2]), None)
+        if own is not None:
+            return own
+    if held is None:
+        return None
+    t = load()
+    whole = next((x for x in pre if one(x, t) is not None), None)
+    return whole if whole is not None and len(whole) > len(held) else None
+
+
+def sibling_ok(relation: str) -> bool:
+    """May the siblings lever translate this hop's relation? Not when a relation is placed and this is none of the
+    placed property's names (rule 1). Off, or nothing placed: True."""
+    p = PIN.get() if on() else None
+    if p is None:
+        return True
+    from .planner import normalize
+    return normalize(relation) in p[2]
+
+
+def possessive(text: str, end: int, labels=None) -> tuple:
+    """(text, end) with a possessive's "'s" or "'" taken off a capitalised run (rule 2). Off, no possessive, or a
+    label the store holds whole: as given."""
+    if not on():
+        return text, end
+    m = _POSS.search(text)
+    if m is None:
+        return text, end
+    if labels is not None and labels(text):
+        return text, end
+    base = text[:m.start()].rstrip()
+    return (base, end - (len(text) - len(base))) if base else (text, end)

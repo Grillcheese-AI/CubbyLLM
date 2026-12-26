@@ -330,8 +330,9 @@ def resolve_siblings(plan: QuestionPlan, source, known, aliases: dict[str, list[
         return plan, []
     labels, ent = _plan_labels(plan, known, question)
     rels = list(plan.relations); tail = plan.tail; rewrote: list[tuple[str, str]] = []
+    from . import first_ask
     for hop, r in enumerate(labels):
-        if r not in known:
+        if r not in known or not first_ask.sibling_ok(r):    # order 0162 (CB_FIRST_ASK=1): never off the placed property
             continue
         props = [normalize(l) for x in resolvers for l in x.relations(r)]
         if r in props:
