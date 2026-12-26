@@ -1,5 +1,5 @@
 # 0164 — A date relation holds a date, or the triple is not loaded
-status: open; taker: Code C, after 0163's read; next: the count
+status: in progress (Code C, 2026-12-26, 10:30); taker: Code C; the count first, reported before anything is built
 written: 2026-12-26 by Cowork · follows: 0163 (found on the way) · hypothesis: none (the boot store's hygiene)
 
 ## Why
