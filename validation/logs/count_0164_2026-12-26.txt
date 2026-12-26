@@ -1,0 +1,48 @@
+{
+ "triples": 365923,
+ "after hygiene": 361626,
+ "time relations": {
+  "ARCHIVE_OF": "P2960",
+  "BEGAN": "P580",
+  "BORN_ON": "P569",
+  "CAREER_START": "P2031",
+  "COMPLETED": "P571",
+  "CREATED": "P571",
+  "DATE_OF": "P585",
+  "DIED_ON": "P570",
+  "FOUNDATION_OF": "P571",
+  "FOUNDED_ON": "P571",
+  "INITIATED": "P571",
+  "JOINED": "P580",
+  "OCCURRED_ON": "P585",
+  "STARTED_IN": "P580"
+ },
+ "totals": {
+  "triples": 7468,
+  "walk: date": 7274,
+  "class: date": 7320,
+  "check: date": 7321,
+  "non-date, date-like": 75,
+  "non-date, the store holds the subject: several": 19,
+  "non-date, no date in it": 72,
+  "non-date, the store holds the subject: one": 90,
+  "non-date, the store holds the subject: none": 38
+ },
+ "minutes": 0.1
+}
+BORN_ON P569 {'triples': 4364, 'walk: date': 4277, 'class: date': 4290, 'check: date': 4291, 'impossible day': 0, 'non-date, date-like': 51, 'non-date, the store holds the subject: several': 12, 'non-date, no date in it': 22, 'non-date, the store holds the subject: one': 51, 'non-date, the store holds the subject: none': 10}
+DIED_ON P570 {'triples': 3065, 'walk: date': 2980, 'class: date': 3013, 'check: date': 3013, 'impossible day': 0, 'non-date, date-like': 22, 'non-date, the store holds the subject: several': 7, 'non-date, no date in it': 30, 'non-date, the store holds the subject: none': 15, 'non-date, the store holds the subject: one': 30}
+FOUNDED_ON P571 {'triples': 22, 'walk: date': 16, 'class: date': 16, 'check: date': 16, 'impossible day': 0, 'non-date, no date in it': 6, 'non-date, the store holds the subject: none': 2, 'non-date, the store holds the subject: one': 4}
+FOUNDATION_OF P571 {'triples': 4, 'walk: date': 0, 'class: date': 0, 'check: date': 0, 'non-date, no date in it': 4, 'non-date, the store holds the subject: none': 4, 'impossible day': 0}
+DATE_OF P585 {'triples': 2, 'walk: date': 0, 'class: date': 0, 'check: date': 0, 'non-date, no date in it': 2, 'non-date, the store holds the subject: one': 2, 'impossible day': 0}
+OCCURRED_ON P585 {'triples': 2, 'walk: date': 1, 'class: date': 1, 'check: date': 1, 'non-date, no date in it': 1, 'non-date, the store holds the subject: one': 1, 'impossible day': 0}
+INITIATED P571 {'triples': 2, 'walk: date': 0, 'class: date': 0, 'check: date': 0, 'non-date, date-like': 1, 'non-date, the store holds the subject: one': 1, 'impossible day': 0, 'non-date, no date in it': 1, 'non-date, the store holds the subject: none': 1}
+BEGAN P580 {'triples': 1, 'walk: date': 0, 'class: date': 0, 'check: date': 0, 'non-date, no date in it': 1, 'non-date, the store holds the subject: none': 1, 'impossible day': 0}
+ARCHIVE_OF P2960 {'triples': 1, 'walk: date': 0, 'class: date': 0, 'check: date': 0, 'non-date, no date in it': 1, 'non-date, the store holds the subject: none': 1, 'impossible day': 0}
+COMPLETED P571 {'triples': 1, 'walk: date': 0, 'class: date': 0, 'check: date': 0, 'non-date, no date in it': 1, 'non-date, the store holds the subject: none': 1, 'impossible day': 0}
+CAREER_START P2031 {'triples': 1, 'walk: date': 0, 'class: date': 0, 'check: date': 0, 'non-date, no date in it': 1, 'non-date, the store holds the subject: one': 1, 'impossible day': 0}
+CREATED P571 {'triples': 1, 'walk: date': 0, 'class: date': 0, 'check: date': 0, 'non-date, no date in it': 1, 'non-date, the store holds the subject: none': 1, 'impossible day': 0}
+STARTED_IN P580 {'triples': 1, 'walk: date': 0, 'class: date': 0, 'check: date': 0, 'non-date, date-like': 1, 'non-date, the store holds the subject: none': 1, 'impossible day': 0}
+JOINED P580 {'triples': 1, 'walk: date': 0, 'class: date': 0, 'check: date': 0, 'non-date, no date in it': 1, 'non-date, the store holds the subject: none': 1, 'impossible day': 0}
+place BORN_IN {'pid': 'P19', 'triples': 3964, 'walk: parses as a date': 0, 'class: parses as a date': 0, 'check: parses as a date': 0}
+place DIED_IN {'pid': 'P20', 'triples': 1678, 'walk: parses as a date': 0, 'class: parses as a date': 0, 'check: parses as a date': 0}
