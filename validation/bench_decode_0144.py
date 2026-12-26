@@ -45,9 +45,13 @@ from cubbyllm.ops import grilly_seats  # noqa: E402
 __wiring__ = "STANDALONE"
 
 COMMON = {"vocab_size": 128000, "vocab_real": 127996, "window": 512, "attn_every": 3}
+#: gen_layers: the generator's layer table has a row a layer, as build_model makes it (only row 0 is read, so the
+#: timing is the same without; the logs of 2026-12-25 left it at 1 and counted 29 x 256 fewer for the 1B)
 SHAPES = {
-    "approved": {"hidden_size": 1536, "num_hidden_layers": 30, "num_attention_heads": 24, "ffn_mult": 3},
-    "fallback": {"hidden_size": 1280, "num_hidden_layers": 27, "num_attention_heads": 20, "ffn_mult": 3},
+    "approved": {"hidden_size": 1536, "num_hidden_layers": 30, "num_attention_heads": 24, "ffn_mult": 3,
+                 "gen_layers": 30},
+    "fallback": {"hidden_size": 1280, "num_hidden_layers": 27, "num_attention_heads": 20, "ffn_mult": 3,
+                 "gen_layers": 27},
     "base450m": {"hidden_size": 1024, "num_hidden_layers": 32, "num_attention_heads": 4, "ffn_mult": 2,
                  "gen_layers": 32},
 }
