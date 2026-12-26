@@ -91,10 +91,11 @@ def _when(w: dict | None, lang: str) -> str:
             "until": f"Until {d}, "}[how]
 
 
-def say(fact: dict, text: str, lang: str, arts: dict | None = None) -> tuple[str, str, str] | None:
+def say(fact: dict, text: str, lang: str, arts: dict | None = None,
+        bare_subject: bool = False) -> tuple[str, str, str] | None:
     """(the sentence, its prompt up to the value, the value) for ``fact`` in frame ``text``. ``arts``: the counted
     article table (``articles_0144``); with it, labels take their articles, and None means the frame needs one the
-    table does not cover (``frames_articles_0144``)."""
+    table does not cover (``frames_articles_0144``). ``bare_subject``: an uncovered subject takes no article."""
     fr = lang == "fr"
     s = fact["subject_fr"] if fr and fact.get("subject_fr") else fact["subject_en"]   # no French label: the English
     o = fact["value_fr"] if fr else fact["value_en"]
@@ -113,7 +114,7 @@ def say(fact: dict, text: str, lang: str, arts: dict | None = None) -> tuple[str
         if str(PATH.parent) not in sys.path:      # once: the dev build says a fact a million times
             sys.path.insert(0, str(PATH.parent))
         from frames_articles_0144 import apply
-        got = apply(t, s, o, bool(fact.get("value_id")) and fact["pid"] not in DATE_PIDS, lang, arts)
+        got = apply(t, s, o, bool(fact.get("value_id")) and fact["pid"] not in DATE_PIDS, lang, arts, bare_subject)
         if got is None:
             return None
         t, o = got

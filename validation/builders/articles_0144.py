@@ -126,11 +126,14 @@ def main(argv=None) -> int:
     ap.add_argument("--text", required=True)
     ap.add_argument("--text-fr", required=True)
     ap.add_argument("--gb", type=float, default=2.0)
+    ap.add_argument("--langs", default="en,fr", help="the languages to count (one a process: run them side by side)")
     ap.add_argument("--out", default=str(pathlib.Path(__file__).with_name("articles_0144.local.json")))
     a = ap.parse_args(argv)
     labels = json.loads(pathlib.Path(a.labels).read_text(encoding="utf-8"))
     table, rep = {}, {}
     for lang, path in (("en", a.text), ("fr", a.text_fr)):
+        if lang not in a.langs.split(","):
+            continue
         t0 = time.time()
         bares = sorted({bare(x, lang) for x in labels[lang] if x})
         art, gender = count(_lines(path, a.gb), bares, lang)

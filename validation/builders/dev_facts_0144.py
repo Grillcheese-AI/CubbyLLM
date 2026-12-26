@@ -1,12 +1,12 @@
 """dev_facts_0144 -- order 0144, step 2: the small session's development facts (approved, Cowork 2026-12-25 22:43).
 
   python validation/builders/dev_facts_0144.py draw --out <draw.txt>
-  python validation/builders/core_facts_0144.py --entities <draw.txt> --pilot 23000 --out <facts.local.jsonl>
+  python validation/builders/core_facts_0144.py --entities <draw.txt> --pilot 26000 --out <facts.local.jsonl>
   python validation/builders/dev_facts_0144.py labels --facts <facts.local.jsonl> --out <labels.json>
   python validation/builders/articles_0144.py --labels <labels.json> --text <wiki_en.txt> --text-fr <wiki_fr.txt> \
-      --out <articles_dev.local.json>
+      --gb 8 [--langs en|fr] --out <articles_dev.local.json>       (all the text; one language a process)
   python validation/builders/dev_facts_0144.py build --facts <facts.local.jsonl> --tokenizer <tokenizer.json> \
-      --work <folder> --articles <articles_dev.local.json> [--eval <file> ...]
+      --work <folder> --articles <table.local.json> [<table>...] [--eval <file> ...]   (tables merged)
 
 - **draw:** the top 200,000 of the sitelinks ranking, ordered by SHA-256 of ``0144:dev:144:<Q>``, without 0109's
   held entities (SHA-256 of ``0109:entity:<Q>`` starts ``00``). The facts builder walks it by the main set's rules.
@@ -25,6 +25,8 @@
     held-out frames (``read_0144_facts.py`` reads them). A question whose sentence is also a trained line is left
     out and counted, and so is a never-shown fact a namesake's shown fact says word for word.
   - The checks (``dev_facts_checks_0144``) run on the written text and stop the build on a failure.
+  - ``dev_facts_fill_0144``: an uncovered subject of a class measured to take no article (persons; Latin taxon names)
+    takes none, counted; the shard's held-out tail holds only the entities past the first 21,500.
 - Writes ``dev_facts.u32`` (each document ended by ``</s>``). The world line is added at staging
   (``world_lines_0144``, source ``dev_facts``). Also ``dev_facts_questions.local.jsonl`` and ``dev_facts_meta.json``
   (counts only).
@@ -44,6 +46,7 @@ import sys
 
 HERE = pathlib.Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
+import dev_facts_fill_0144 as G  # noqa: E402
 import frames_0144 as F  # noqa: E402
 
 __wiring__ = "STANDALONE"
@@ -72,7 +75,7 @@ def said(f: dict, text: str, lang: str, arts) -> tuple[str, str, str] | None:
     """(sentence, the sentence up to the value with its separator, value), or None when it can't be said."""
     if not f.get(f"value_{lang}") or not (f.get("subject_en") or lang == "fr" and f.get("subject_fr")):
         return None                                  # no label to say it with (a French one falls back to English)
-    got = F.say(f, text, lang, arts)
+    got = F.say(f, text, lang, arts, G.bare_subject(f, lang, arts))
     if got is None:
         return None
     sentence, _p, value = got
@@ -185,8 +188,10 @@ def questions(by: dict, plan: dict, expo: dict, trained: set, arts, skip=frozens
 def build(rows, arts, others=None, n_ent: int = N_ENT, n_shown: int = N_SHOWN, seed: int = SEED,
           banned=None) -> dict:
     by, n = entities(rows, others)
+    arts, art_rep = G.with_defaults(by, arts)
     plan = assign(by, n_ent, n_shown)
     per, expo, n2, out = lines_of(by, plan, arts, banned)
+    G.added(per, by, arts, art_rep)
     trained = {s for fs in per.values() for _k, _e, ss in fs for s in ss}
     qs, n3 = questions(by, plan, expo, trained, arts, out)
     never = {}                                       # a never-shown fact -> its training sentences
@@ -199,8 +204,10 @@ def build(rows, arts, others=None, n_ent: int = N_ENT, n_shown: int = N_SHOWN, s
     n3["never_shown_said_by_a_namesake"] = len(same)
     qs = [q for q in qs if q["fact"] not in same]
     never = set().union(*(ss for key, ss in never.items() if key not in same)) if never else set()
+    avoid = trained | never | {q["sentence"] for q in qs}
+    tail, n4 = G.tail_per(by, list(by)[n_ent:], arts, said, avoid, banned)
     return {"by": by, "plan": plan, "per": per, "expo": expo, "units": units(per, seed), "questions": qs,
-            "never_train_sentences": never, "counts": n + n2 + n3}
+            "never_train_sentences": never, "tail": tail, "default_article": art_rep, "counts": n + n2 + n3 + n4}
 
 
 def main(argv=None) -> int:
@@ -215,7 +222,7 @@ def main(argv=None) -> int:
     b = sub.add_parser("build")
     for k in ("--facts", "--tokenizer", "--work"):
         b.add_argument(k, required=True)
-    b.add_argument("--articles", default=None, help="the dev labels' counted table (articles_0144.py --out)")
+    b.add_argument("--articles", nargs="*", default=[], help="counted tables (articles_0144.py --out), merged")
     b.add_argument("--eval", nargs="*", default=[], help="held and test sets whose text no line may share")
     b.add_argument("--n-ent", type=int, default=N_ENT)
     b.add_argument("--n-shown", type=int, default=N_SHOWN)
@@ -223,7 +230,7 @@ def main(argv=None) -> int:
     import dev_facts_write_0144 as W
     if a.cmd == "labels":
         rows = (json.loads(t) for t in open(a.facts, encoding="utf-8") if t.strip())
-        got = W.labels(rows, N_ENT)
+        got = W.labels(rows, 10 ** 9)                # every entity's: the held-out tail's too
         pathlib.Path(a.out).write_text(json.dumps(got, ensure_ascii=False) + "\n", encoding="utf-8")
         print(json.dumps({lang: len(v) for lang, v in got.items()}))
         return 0

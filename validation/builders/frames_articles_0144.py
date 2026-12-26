@@ -8,11 +8,16 @@ class's counted gender. A label after a colon needs no article.
 ``apply`` returns the frame with the subject in place and the value's words, or None when the frame needs an article
 the table does not cover (an uncovered label): the shard then uses another frame, never a wrong sentence.
 
+``bare_subject`` (Cowork, 2026-12-25 23:49, ruling 4 amended): an uncovered subject takes no article when its class
+(``subject_class``: a person, or a taxon named in Latin, "Genus species") was measured to take none at least 99% of
+the time on the covered subjects in that language. The caller measures and decides; a value never takes a default.
+
 Wired: STANDALONE (``frames_0144.say`` calls it when given a table).
 """
 from __future__ import annotations
 
 import pathlib
+import re
 import sys
 
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
@@ -21,6 +26,14 @@ from articles_0144 import bare  # noqa: E402
 __wiring__ = "STANDALONE"
 
 VOWEL = "aeiouyéèêàâîôûœ"                           # an h is mostly aspirated in names: de Hambourg
+LATIN = re.compile(r"^[A-Z][a-z]+(?: [a-z][a-z-]+){1,2}$")   # "Genus species" or "Genus species subspecies"
+
+
+def subject_class(kind: str, label: str) -> str | None:
+    """The subject's class for a default article: "person", "latin" (a taxon named in Latin), or None."""
+    if kind == "person":
+        return "person"
+    return "latin" if kind == "taxon" and LATIN.match(label or "") else None
 
 
 def form(label: str, lang: str, arts: dict):
@@ -57,9 +70,11 @@ def _o_mode(t: str, lang: str, entity: bool) -> str:
     return "plain"
 
 
-def apply(t: str, s: str, o: str, entity: bool, lang: str, arts: dict):
+def apply(t: str, s: str, o: str, entity: bool, lang: str, arts: dict, bare_subject: bool = False):
     """``(frame with the subject in place, the value's words)`` or None (an article the table does not cover)."""
     fs = form(s, lang, arts)
+    if fs is None and bare_subject:                  # an uncovered subject whose class takes none (measured)
+        fs = ("none", bare(s, lang), None)
     if fs is None:
         return None
     mode = _o_mode(t, lang, entity)

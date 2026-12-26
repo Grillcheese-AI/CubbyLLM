@@ -89,7 +89,7 @@ def main(argv=None) -> int:
     corpus = T.Corpus(a.cache, T.SEQ, T.VAL_TOKENS, T.SEED)
     meta = json.load(open(os.path.join(a.work, "dev_facts_meta.json"), encoding="utf-8"))
     n_line = len(line_ids(Tokenizer.from_file(a.tokenizer), "reality"))
-    want = int(meta["tokens"]) + n_line * int(meta["documents"])
+    want = int(meta["shard"]["tokens"]) + n_line * int(meta["shard"]["documents"])   # the tier documents and the tail
     if a.shard in corpus.align or len(corpus.arrays[a.shard]) != want:    # whole, unaligned, one line a document
         raise SystemExit(f"{a.shard}: {len(corpus.arrays[a.shard]):,} tokens staged, {want:,} expected "
                          f"(or aligned): not the build's shard with its world lines")

@@ -29,13 +29,14 @@ import dev_facts_write_0144 as W  # noqa: E402
 import frames_0144 as F  # noqa: E402
 
 PIDS = (17, 36, 19, 31)
-N_ENT, N_SHOWN = 30, 24
+N_ENT, N_SHOWN, TAIL = 30, 24, 6
 
 
-def _rows(no_fr=(5, 11)):
-    """N_ENT entities, 2 to 4 facts each; the entities in ``no_fr`` hold a fact with no French label."""
+def _rows(no_fr=(5, 11), n=N_ENT + TAIL):
+    """``n`` entities, 2 to 4 facts each; the entities in ``no_fr`` hold a fact with no French label. Those past
+    N_ENT are the held-out tail's."""
     rows = []
-    for i in range(N_ENT):
+    for i in range(n):
         for k, pid in enumerate(PIDS[:2 + i % 3]):
             fr = None if (i in no_fr and k == 0) else f"Valeur{i}x{k}"
             rows.append({"q": f"Q{1000 + i}", "kind": "place", "pid": pid, "subject_en": f"Ent{i}",
@@ -110,7 +111,7 @@ def test_the_questions(built):
 
 
 def test_a_namesakes_fact_is_not_read_as_never_shown():
-    rows = _rows()
+    rows = _rows(n=N_ENT)
     twin = [dict(r, q="Q2029") for r in rows if r["q"] == "Q1000"]    # the last (never-shown) entity: Ent0's twin
     rows = [r for r in rows if r["q"] != "Q1029"] + twin
     b = D.build(rows, None, None, N_ENT, N_SHOWN)
@@ -173,18 +174,27 @@ def _char_tokenizer(path, chars):
     return {i: c for c, i in vocab.items()}, tk.token_to_id("</s>")
 
 
+def _chars(built) -> set:
+    tail = [s for fs in built["tail"].values() for _k, _e, ss in fs for s in ss]
+    return set("".join(D.document(built["per"], *u) for u in built["units"])) | set("".join(tail)) | set(
+        "world: reality\n")
+
+
 def test_the_written_shard_and_questions(tmp_path, built):
     docs = [D.document(built["per"], *u) for u in built["units"]]
-    inv, eos = _char_tokenizer(tmp_path / "tk.json", set("".join(docs)))
+    inv, eos = _char_tokenizer(tmp_path / "tk.json", _chars(built))
     (tmp_path / "facts.jsonl").write_text("".join(json.dumps(r) + "\n" for r in _rows()), encoding="utf-8")
     a = argparse.Namespace(facts=str(tmp_path / "facts.jsonl"), tokenizer=str(tmp_path / "tk.json"),
                            work=str(tmp_path / "w"), articles=None, eval=[], n_ent=N_ENT, n_shown=N_SHOWN)
     assert W.run(a) == 0
     ids = np.fromfile(tmp_path / "w" / "dev_facts.u32", dtype=np.uint32)
     got = "".join("\x00" if i == eos else inv[int(i)] for i in ids).split("\x00")
-    assert got[-1] == "" and got[:-1] == docs
+    assert got[-1] == "" and got[:len(docs)] == docs
+    tail = {(q, lang): {s for _k, _e, ss in fs for s in ss} for (q, lang), fs in built["tail"].items()}
+    assert all(any(set(d.split("\n")) <= v for v in tail.values()) for d in got[len(docs):-1])
     meta = json.loads((tmp_path / "w" / "dev_facts_meta.json").read_text(encoding="utf-8"))
-    assert meta["checks"] == "passed" and meta["documents"] == len(docs) and meta["tokens"] == len(ids)
+    assert meta["checks"] == "passed" and meta["documents"] == len(docs) and meta["shard"]["tokens"] == len(ids)
+    assert meta["shard"]["documents"] == len(got) - 1 and meta["held_out_tail"]["documents"] == len(got) - 1 - len(docs)
     assert meta["entities"] == N_ENT and not (tmp_path / "w" / "dev_facts.u32.tmp").exists()
     qs = [json.loads(t) for t in open(tmp_path / "w" / "dev_facts_questions.local.jsonl", encoding="utf-8")]
     assert qs == built["questions"]
@@ -217,8 +227,7 @@ def test_a_fact_sharing_a_held_sets_text_is_left_out(built):
 
 
 def _args(tmp_path, built, eval_=()):
-    docs = [D.document(built["per"], *u) for u in built["units"]]
-    _char_tokenizer(tmp_path / "tk.json", set("".join(docs)))
+    _char_tokenizer(tmp_path / "tk.json", _chars(built))
     (tmp_path / "facts.jsonl").write_text("".join(json.dumps(r) + "\n" for r in _rows()), encoding="utf-8")
     return argparse.Namespace(facts=str(tmp_path / "facts.jsonl"), tokenizer=str(tmp_path / "tk.json"),
                               work=str(tmp_path / "w"), articles=None, eval=list(eval_), n_ent=N_ENT,

@@ -86,8 +86,14 @@ gravity on Earth: that half is 0145).
        - Entities lower in the ranking may hold fewer facts. The build reports its own counts, and the share at the
          measured rate.
        - **Measured (Code A, 2026-12-25; kept as approved, Cowork 23:19):** the drawn entities hold **3.13 facts
-         each**, not the pilot's 6.05. The build has 70,314 facts (about 23,400 a tier), 3.89M mentions and 54.3M
-         tokens, **3.7% of an arm at 30% MFU**. The exposures stay at 30, 60 and 100.
+         each**, not the pilot's 6.05: 70,314 facts. The exposures stay at 30, 60 and 100.
+       - **Built (Code A, 2026-12-26; log
+         [`dev_facts_0144_2026-12-26.json`](../../validation/logs/dev_facts_0144_2026-12-26.json)):** with the
+         article table (ruling 4, amended), **32,509 shown facts are said** (about 10,800 a tier) and 3,803 never
+         shown are read. That is 1.86M mentions and 25.0M tokens, plus a held-out tail of 1.43M, **1.8% of an arm at
+         30% MFU**. The 3.7% above was a trial without the table.
+       - **The held-out tail (Cowork 23:49):** the trainer never trains a shard's last min(2M, 5%) tokens, so the
+         shard ends with documents of entities past the first 21,500, never asked and in no tier.
        - **Realized exposures:** the trainer draws random windows, so each fact's exposures in training are about
          Poisson around its tier. They are rebuilt after the run from the trainer's seed and counted. The read
          reports by the planned tier, and by the realized count with no line.
@@ -752,6 +758,10 @@ is written here before the port's bench gives the real figure.
 
   - A frame that needs an article for an undecided label is not used for that fact (`frames_articles_0144.py`).
     P31 says "is a country" / "est un pays" with the class's article.
+  - **Ruling 4 amended (Cowork, 2026-12-25 23:49):** a wrong value, never. A grammar slip is allowed only where its
+    rate is measured on covered subjects and is under 1%, counted and reported (rate × facts added), never on a
+    value. Applied in `dev_facts_fill_0144.py`: an uncovered subject takes no article only for a class and language
+    measured at 99% or more over at least 30 covered subjects (persons; a taxon's Latin name was measured too).
 - **The shape** (Code A, 2026-12-24 11:55; Cowork approved it as proposed, 11:58): base-v2 at d 1,536, L 30.
   - 24 query heads of 64 over 6 key-value heads, attention on every third layer (layers 0, 3, ..., 27).
   - 3 anchors with a 2,048-token window: the 3rd, 6th and 9th attention layers, which are layers 6, 15 and 24. The
@@ -1228,3 +1238,69 @@ is written here before the port's bench gives the real figure.
     and the tied arm. The resume, the pair and the qFHRR block run end to end on it (`test_kit_0144*`,
     `test_kit_0146_facts`, `test_pair_batches_0144`, `test_pod_remote`, `test_stage_drop_0144`: 40 passed, under
     the card's lock).
+- **The small session's development facts, built** (Code A, 2026-12-25 to 12-26; step 2, approved by Cowork at
+  22:43, with the rulings of 23:19 and 23:49. Log
+  [`dev_facts_0144_2026-12-26.json`](../../validation/logs/dev_facts_0144_2026-12-26.json), counts only; the shard,
+  the questions and the tables are local):
+  - **The draw and the facts.** The top 200,000 by Wikipedias, less 0109's 808 held entities, in the seeded hash's
+    order (seed 144). The facts were built by the main set's rules for the first 26,000 drawn entities: 24,579 hold a
+    fact, 3.13 an entity. The first 21,500 make the tiers and the never-shown; the rest fill the held-out tail.
+  - **A bug fixed on the way:** the facts builder never stored the subject's label, and the store's labels op misses
+    most entities' own labels, so `not_own_label` did nothing for them. `own_labels` reads the label from the
+    entity's names. On the pilot's 6,052 facts it drops none (its 30 taxon names are not their entities' common-name
+    labels), and no pilot read rests on them.
+  - **The article table,** counted over all the Wikipedia text (7.25 GB English, 6.77 GB French; ruling 4's cap was
+    not reached): 54.1% of English labels covered, 40.8% of French.
+    - With the table, a sentence needs its subject's article. Before the default, an uncovered subject left about 76%
+      of each language's facts with no frame on 2 GB of text.
+    - **The default (ruling 4 amended):**
+
+      | class / language | covered | no article | applied | facts added | expected slips |
+      |---|---|---|---|---|---|
+      | person / en | 815 | 99.51% | yes | 9,565 | 46.9 |
+      | person / fr | 913 | 99.23% | yes | 9,225 | 71.0 |
+      | Latin taxon / en | 70 | 95.71% | no | | |
+      | Latin taxon / fr | 84 | 91.67% | no | | |
+
+  - **What is said:**
+
+    | tier | both languages | English only | French only |
+    |---|---|---|---|
+    | 30 | 3,881 | 3,660 | 3,306 |
+    | 60 | 3,980 | 3,724 | 3,130 |
+    | 100 | 3,794 | 3,770 | 3,264 |
+
+    plus 3,803 never-shown facts read. A fact shown in both languages whose French label is missing is counted as
+    English only. 31,255 shown facts had no sayable frame and are left out (counted, not read).
+  - **The shard:** 26.4M tokens.
+    - The tiers' 510,795 documents: 1.86M mentions at 13.45 tokens each.
+    - Then the held-out tail: 28,688 documents of 1,601 tail entities' 5,681 facts, 1.43M tokens. That covers
+      min(2M, 5% of the shard with its world lines), whichever way staging sizes the held-out.
+    - The world line is added at staging (`world_lines_0144`, source `dev_facts` -> reality).
+  - **The questions:** 122,164, in the 2 held-out frames of each property and language:
+    - shown, same language: 45,523 English and 41,427 French;
+    - shown, the other language: 11,495 and 11,622;
+    - never shown: 6,398 and 5,699.
+  - **The checks, all passed, on the written text:** no held-out frame, no never-shown fact's sentence and no tail
+    line among the tier lines; the exposures as counted; the canary at 0; no other model named; no line sharing a held
+    or test set's n-gram (58 files: the entity benches, 0120's held routes, 0135, the schema-plan reads,
+    AA-Omniscience, WebQuestions and NQ, the firm, request and claims sets).
+    - **A bug fixed on the way:** the held sets were keyed by their file name, and many are `set.jsonl`, so all but
+      one of each name went unchecked (35 of the 58 files were checked; `07577bdf` had it). Each is now named by its
+      path's shortest unique ending, and a test pins that two files of one name are both checked.
+    - Left out on the way: 41 facts whose line shared a held set's n-gram (a WebQuestions test answer is an entity's
+      name), 68 never-shown facts a namesake's shown fact says word for word, and 113 tail facts.
+    - 0018's held entities were never built (that order is open), so there is no list to leave out.
+  - **Realized exposures** (Cowork 23:19): `validation/exposures_0144.py` rebuilds every window the trainer drew,
+    from its seed (`Corpus.batch`'s own generator; no trainer change), and counts each fact's exposures from the
+    lines' token spans (`dev_facts_lines.npz`). The read groups by it with `--realized`, with no line.
+  - **Tests:**
+    - CPU: `test_dev_facts_0144` (13), `test_dev_facts_fill_0144` (4), `test_core_facts_rules_0144` (6),
+      `test_frames_0144`, `test_articles_0144`.
+    - Under the card's lock: `test_read_0144_facts` (7), `test_exposures_0144` (4) and `test_stage_sizes_0144` (3).
+  - **Item 3, staging for the longest run** (Cowork 23:19): `validation/pod/stage_sizes_0144.py` and
+    `make_base_cache.py --fracs`.
+    - Each shard's share × the longest run's tokens (the pair's arm at 40% MFU: 1.94B) × 1.25, as evenly spaced 1M
+      blocks. The tails and `_sizes.json` are kept.
+    - **9.21 GB of training tokens staged, against 78.82 GB in full**
+      ([`stage_sizes_0144_2026-12-25.json`](../../validation/logs/stage_sizes_0144_2026-12-25.json)). G: stays Nick's.
