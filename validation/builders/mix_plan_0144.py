@@ -32,7 +32,7 @@ LIC = {
  "verified_facts": ("held-not-cleared", "retail history books among them (the rights tracker)", "reality"),
  "nemotron_legal": ("open", "CC BY 4.0 (nvidia/Nemotron-Pretraining-Legal-v1); part model-written", "reality"),
  "wikibooks": ("share-alike", "CC BY-SA (Wikibooks)", "reality"),
- "kbtxt": ("held-not-cleared", "knowledge-base textbooks (the rights tracker)", "reality"),
+ "kbtxt": ("held-not-cleared", "knowledge-base textbooks (the rights tracker)", "web"),  # holds fiction (kbtxt_fiction_0144)
  "wikipedia": ("share-alike", "CC BY-SA 3.0 / GFDL", "reality"),
  "arxiv": ("open", "arXiv abstracts: arXiv's metadata is CC0 (to confirm on arXiv's own page)", "reality"),
  "pretrain_ext": ("unstated", "origin not recorded in the corpus manifest ('small clean'); 0.85M tokens", "web"),

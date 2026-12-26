@@ -54,6 +54,36 @@ gravity on Earth: that half is 0145).
      build; plus the two held-out frames for every shown fact.
    - **Filters:** 0142's (the WorldReasoner canary, third-party model names, the licence allowlist).
    - FactSense's English and French sentences for the same statements stay in `unified`, as natural wording.
+   - **The small session's development facts** (Code A, proposed 2026-12-25 for Cowork's ruling; nothing is built
+     before it):
+     - **Which entities:** 21,500, drawn by a seeded hash of the item id (seed 144) from the top 200,000 of the
+       sitelinks ranking, so they are about as well known as the main set's. The long run trains a new model from
+       scratch on its own corpus, so these entities may also be in its main set: what the small session shows
+       reaches no read of the long run.
+     - **Three tiers of 6,500 entities**, at 30, 60 and 100 exposures a fact. There are about 39,300 facts a tier, at
+       the pilot's 6.05 facts an entity. Each tier splits:
+       - half shown in English and French;
+       - a quarter in English only and a quarter in French only, for the read "shown in one language, asked in the
+         other". An entity with a fact lacking a French label goes to English only.
+     - **2,000 entities never shown** (about 12,100 facts), the read's unknown side.
+     - **Wordings:** the training frames cycle over a fact's exposures; the 2 held-out frames a property a language
+       are the read's.
+     - **Its tokens:** about 15 a mention.
+       - A worded fact averages 12.3 tokens in English and 14.2 in French (the frames sample,
+         `validation/logs/frames_0144_sample_2026-12-24.md`).
+       - The separator and the document's world line and end add about 1.8, at one entity a document.
+       - The three tiers make 7.47M mentions, so about 112M tokens.
+     - **The share at the pair's tokens:**
+       - **The pair's tokens:** 3 hours an arm at the plan's rate. That rate is not measured yet.
+         - The 450M trained at 68,026 tok/s, 36.9% MFU, on this card
+           (`validation/logs/_spatial_run4_train_head.log`).
+         - The pair's trunk costs about 1.12 GFLOP a token, the same for both arms: the separate table's lookup is no
+           matmul.
+         - At 25%, 30% and 35% MFU, an arm reads 1.21B, 1.45B or 1.69B tokens.
+       - **The share:** 9.3%, 7.7% or 6.6%, against the 8% planning number.
+       - The exposures are fixed, not the share: a slower card raises the share, and a faster one lowers it.
+       - Entities lower in the ranking may hold fewer facts. The build reports its own counts, and the share at the
+         measured rate.
 3. **World lines and creative text:**
    - **Every document starts with one plain-text line naming its world, fixed by source here before the build:**
      `world: reality` (Wikipedia, entity lines, the facts shard, news, papers), `world: fiction` (novels, plays,
