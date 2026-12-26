@@ -89,6 +89,12 @@ floors leave a margin because the fresh set's people are not these.
 6. **Next:** the regression reads of the Acceptance, then the freeze. Cowork gives the salt and the 8 unseen wordings
    after the freeze, as one JSON line with its sha256.
 
+7. **The freeze is taken** (Cowork, 2026-12-26, 01:13): `15b3a8af` on `84b42fd9`, 4,131 passed and 61 skipped; the
+   code under test equals the regression's `59364636`. The regression held on every line (`5f22e9ed`). The salt
+   `cw0162-cb8021b6008295e1` and the 8 unseen wordings were given after the freeze, as one JSON line whose sha256
+   (taken without its newline) is `a526c0925dd28434196b6313795f14f2e2fe438103c891d1e129fdbaa7081247`. The frozen tree
+   holds no form for any of them; its hits are generic wrappers, the property table's labels and comments.
+
 ## Acceptance (pre-registered; the classes and floors are set from the counts, before the freeze)
 The set is pinned by hash and read once in each arm, from a clean worktree at the frozen commit.
 - **The noun classes,** "first ask" and "later ask": answered right, at least the floor of each, in each arm.
