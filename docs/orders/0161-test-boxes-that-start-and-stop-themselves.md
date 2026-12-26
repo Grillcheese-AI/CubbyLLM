@@ -1,5 +1,5 @@
 # 0161 — Test boxes that start and stop themselves: the AWS side of the run kit, set up and tested
-status: open; taker: Code M (the Claude Code session on Nick's Mac, which set up AWS); Code A merges its branch
+status: open; taker: Code M (the Claude Code session on Nick's Mac, which set up AWS); Code A merges its branch; one g7e for everything (ruling 1)
 written: 2026-12-25 by Cowork, on Nick's word ("lets give it instruction to setup the server and tests") · follows: 0144 (the run kit), 0045 (the pod runner)
 
 ## Why
@@ -28,22 +28,26 @@ minutes; a new box resumes from S3 (`docs/RUNKIT_0144.md`, Code A's `11ad1470`, 
    public access blocked; the instance role limited to the session's prefix (RUNKIT's policy); the lifecycle rule;
    the monthly cost budget with its alarms at 50, 80 and 100%. The alarms' address comes from Nick and stays in a
    `*.local.*` file. Reuse what you already made where it matches; say what you changed.
-2. **The launch templates.**
-   - **GPU:** g7e.2xlarge, on demand (no spot, Nick's rule), a deep-learning image that passes the kit's build check
-     (driver R570 or higher, a torch built for CUDA 12.8), the instance role, shutdown behaviour `terminate`, IMDSv2
-     required, no SSH key and no inbound rule, the tags `project=cubby` and `order=<order>`.
-   - **CPU:** the same, on a small CPU type, for the self-check alone.
-   - **The start-up script** (user data): fetch the code archive from the prefix through the role, check its sha256
-     and its commit, mount the instance's NVMe, and start the kit with the plan block and `--until` the launcher
-     passes. Nothing secret in it, and no key on the box.
+2. **One launch template: one g7e.2xlarge, and everything runs on it** (Nick, 2026-12-25: the 8 vCPUs in us-east-1
+   hold one g7e.2xlarge). On demand (no spot, Nick's rule), a deep-learning image that passes the kit's build check
+   (driver R570 or higher, a torch built for CUDA 12.8), the instance role, shutdown behaviour `terminate`, IMDSv2
+   required, no SSH key and no inbound rule, the tags `project=cubby` and `order=<order>`.
+   - **The start-up script** (user data). **Its first line schedules the box's stop** at the session's ceiling,
+     before it fetches anything: a box whose start-up fails before the kit runs must not sit idle and paid. Then
+     it fetches the code archive from the prefix through the role, checks its sha256 and its commit, mounts the
+     instance's NVMe, and starts the kit with the plan blocks and `--until` the launcher passes. Nothing secret in
+     it, and no key on the box.
+   - **The box is not kept up between sessions.** Idle it costs the hourly price. The launcher ends it when its
+     queue is done and starts a new one for the next work; the state on S3 carries over.
 3. **The launcher, at home:** `validation/pod/launch_0161.py`, using a named profile and no key.
-   - `up --block <name> --until <phase>`: refuses while the plan's `session_ceiling_usd` is null, while a box with
-     the tag is up, or for a type outside the template. Prints the box and its ceiling's stop time.
+   - `up --blocks <names> --until <phase>`: one box runs the blocks given, in order. Refuses while the plan's
+     `session_ceiling_usd` is null, while a box with the tag is up, or for a type outside the template. Prints the
+     box and its ceiling's stop time.
    - `watch`: reads the state on S3 (phase, the self-check's lines, `waiting`, `ended`) until the box ends.
    - `down`: terminates the tagged boxes.
    - `sweep`: lists every tagged instance, volume and network interface, and terminates or deletes what is older
      than its ceiling's hours or whose state on S3 says it ended. Run at the start of every `up`.
-4. **The launcher's identity, as narrow as it can be:** start instances only from those two templates and only with
+4. **The launcher's identity, as narrow as it can be:** start instances only from that template and only with
    the tag; terminate and stop only tagged instances; pass only the instance role; read the session prefix; read
    the budget. Nothing else. Write it as a policy file in the repo with placeholders, and apply it once with Nick's
    sign-in. **A budget action at 100%** takes away the launcher's right to start instances (check AWS's documentation
@@ -52,27 +56,26 @@ minutes; a new box resumes from S3 (`docs/RUNKIT_0144.md`, Code A's `11ad1470`, 
    a. offline: the launcher's refusals and `sweep`'s choices, with AWS stubbed;
    b. the permissions, with IAM's policy simulator: the identity can't start outside the templates, can't terminate
       an untagged instance, can't read outside the prefix. No real attempt;
-   c. **the CPU self-check box:** `up` on the CPU template with `--until self`. The self-check runs on the real image,
-      the box stops and terminates itself, its end is on S3, and `sweep` then finds nothing;
-   d. **a kill:** start the CPU box again and end the launcher; `sweep` finds the box and ends it;
-   e. **the GPU box: only after Nick writes the ceiling in the plan and gives his go.** Then the first small session
-      (RUNKIT: `--until rate`), launched by `up`.
+   c. **the first session, on the one g7e, only after Nick writes its ceiling in the plan and gives his go.** In
+      this order: the self-check alone (`--until self`), then a kill (end the launcher; `sweep` finds the box and
+      ends it), then a new box for the session's blocks (RUNKIT: `--until rate`, then the small pair and 0146's arms
+      on Cowork's word). The self-check and the kill take minutes of the same ceiling.
 6. **RUNKIT rewritten** for the launcher: what Nick still does once, and the commands, for him and for Cowork.
 
 ## Acceptance (pre-registered)
-- **The CPU self-check box (5c):** the self-check passes on the real image, naming which way it saw the stop; the
-  box terminates itself; its end is recorded on S3; afterwards no tagged instance, volume or interface is left.
-- **The kill (5d):** `sweep` ends the box, and nothing tagged is left.
-- **The CPU tests cost under $1 in all**, by the bill once it shows them.
+- **The self-check (5c):** it passes on the real image, naming which way it saw the stop; the box terminates
+  itself; its end is recorded on S3; afterwards no tagged instance, volume or interface is left.
+- **The kill (5c):** `sweep` ends the box, and nothing tagged is left.
+- **The self-check and the kill together cost under $3**, by the bill once it shows them.
 - **The refusals (5a) and the permissions (5b)** hold on every case listed.
 - **No key, no account id, no bucket name and no address in the repo.** They live in `*.local.*` files or the
   profile.
-- **Kill:** a tagged box left running after a test, or any launch of a GPU box before Nick's go.
+- **Kill:** a tagged box left running after a test, or any launch before Nick's go.
 
 ## Constraints
-- Nick's word of 2026-12-25 is taken as the go for the CPU test boxes of 5c and 5d only. Any GPU box waits on the
-  ceiling in the plan and Nick's go.
-- On demand only. us-east-1, where the g7e quota is: one g7e.2xlarge at a time.
+- Nothing is launched before Nick writes the ceiling in the plan and gives his go. Until then the build is offline
+  (5a, 5b) and the account side (1, 2, 4), which runs no instance.
+- On demand only. us-east-1, where the g7e quota is: one g7e.2xlarge, and everything runs on it.
 - No access key on disk, in the repo or on a box. The box holds no AWS key and no GitHub credential.
 - Delete nothing this order didn't create. Weights, checkpoints and logs are never deleted by automation; they
   leave S3 by hand once they are home (RUNKIT).
@@ -80,11 +83,16 @@ minutes; a new box resumes from S3 (`docs/RUNKIT_0144.md`, Code A's `11ad1470`, 
 
 ## Out of scope
 - The training, the mix and staging the corpus for upload (0144, Code A's).
-- Any GPU session before Nick's go.
+- Any session before Nick's go.
 - Spot instances.
 
 ## Rulings
 <!-- Cowork answers Code M's notes here, dated -->
+1. **One box for everything (2026-12-25, 19:21).** Nick: "as we have only 8vcpu in east1 we can get one
+   g7e.2xlarge and run everything on it". The CPU template and the CPU test boxes are out; the self-check and the
+   kill run on the g7e at the start of the first session, inside its ceiling. So nothing is launched before Nick's
+   ceiling and go. The start-up script schedules the stop before anything else, so a box broken before the kit
+   starts still ends itself.
 
 ## Report
 <!-- Code M fills this in, then sets status: review -->
