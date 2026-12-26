@@ -242,7 +242,9 @@ def main(argv=None) -> int:
     ap.add_argument("--counts", default=None, help="wikipedias_per_item.npy (default: beside the store)")
     ap.add_argument("--entities", default=None, help="Q-ids, one a line, walked in that order (dev_facts_0144's draw)")
     ap.add_argument("--out", default=None, help="the facts' local file (default: the pilot's)")
+    ap.add_argument("--drop", default=None, help="Q-ids left out: the fictional (entity_worlds_0144 --items; 01:49)")
     a = ap.parse_args(argv)
+    drop = set(open(a.drop, encoding="utf-8").read().split()) if a.drop else set()
     import numpy as np
     from cubbyllm.local_paths import value
     from cubby_serve.board.store_client import StoreClient
@@ -252,8 +254,7 @@ def main(argv=None) -> int:
                                       "wikipedias_per_item.npy")
     wp = np.load(counts)
     st = Store(StoreClient(value("CUBBY_WDSTORE_EXE"), store).ask, wp)
-    roots_path = os.path.normpath(store) + ".roots.sqlite"
-    roots = Roots(roots_path) if os.path.exists(roots_path) else None
+    roots = Roots(rp) if os.path.exists(rp := os.path.normpath(store) + ".roots.sqlite") else None
     why, kinds, per, absent, rows = collections.Counter(), collections.Counter(), [], 0, []
     walk = ([int(t.strip()[1:]) for t in open(a.entities, encoding="utf-8") if t.strip()] if a.entities
             else np.argsort(wp)[::-1])
@@ -261,8 +262,9 @@ def main(argv=None) -> int:
         if len(per) >= a.pilot:
             break
         q = f"Q{int(i)}"
-        if not st.get(q).get("found"):
-            absent += 1
+        if q in drop or not st.get(q).get("found"):              # the next in the walk takes a dropped one's place
+            why["skipped_fictional"] += q in drop
+            absent += q not in drop
             continue
         if q in INTERNAL or set(st.items(q, 31)) & INTERNAL:
             why["skipped_wikimedia_internal"] += 1
@@ -277,8 +279,7 @@ def main(argv=None) -> int:
         rows += got
         if len(st._e) > 200_000:
             st._e.clear()
-    day = datetime.date.today().isoformat()
-    tag = "dev" if a.entities else "pilot"
+    day, tag = datetime.date.today().isoformat(), "dev" if a.entities else "pilot"
     pathlib.Path(a.out or ROOT / "validation" / "core_facts_0144_pilot.local.jsonl").write_text(
         "".join(json.dumps(r, ensure_ascii=False) + "\n" for r in rows), encoding="utf-8")
     rep = {"entities": len(per), "top_items_absent_from_store": absent, "by_kind": dict(kinds),

@@ -16,8 +16,12 @@ import collections
 import json
 import os
 import pathlib
+import sys
 
 import numpy as np
+
+sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
+import dev_facts_fill_0144 as G  # noqa: E402
 
 __wiring__ = "STANDALONE"
 
@@ -73,6 +77,40 @@ def span(out: dict, pairs, enc, at: int, doc: int, fid: dict, lang: str) -> None
         out["lang"].append(0 if lang == "en" else 1)
 
 
+def tail_of(w, built: dict, tk, eos: int, tokens: int, docs: int, val=None) -> tuple:
+    """Write the held-out tail after the tier documents until ``G.enough``; its lines, tokens and documents."""
+    import dev_facts_0144 as D
+    from world_lines_0144 import line_ids
+    n_line, lines, t_tok, t_docs = len(line_ids(tk, "reality")), collections.Counter(), 0, 0
+    gen = G.tail_units(built["tail"], D.SEED)
+    while not G.enough(t_tok, tokens + t_tok, docs + t_docs, n_line, val or G.VAL_TOKENS):
+        u = next(gen, None)
+        if u is None:
+            raise SystemExit("no tail entities: the facts file needs entities past --n-ent")
+        text = D.document(built["tail"], *u)
+        ids = tk.encode(text, add_special_tokens=False).ids + [eos]
+        np.asarray(ids, dtype=np.uint32).tofile(w)
+        lines.update(text.split("\n"))
+        t_tok, t_docs = t_tok + len(ids), t_docs + 1
+    return lines, t_tok, t_docs
+
+
+def tables(paths) -> list:
+    return [paths] if isinstance(paths, str) else list(paths or [])
+
+
+def merged(paths) -> dict | None:
+    """The counted tables as one (each language's labels; a label in two keeps the first table's row)."""
+    out = None
+    for p in tables(paths):
+        t = json.load(open(p, encoding="utf-8"))
+        out = out or {"en": {}, "fr": {}}
+        for lang in ("en", "fr"):
+            for k, v in (t.get(lang) or {}).items():
+                out[lang].setdefault(k, v)
+    return out
+
+
 def run(a) -> int:
     from tokenizers import Tokenizer
 
@@ -80,11 +118,14 @@ def run(a) -> int:
     import dev_facts_checks_0144 as C
     from shard_0109 import OTHERS
     rows = [json.loads(t) for t in open(a.facts, encoding="utf-8") if t.strip()]
-    arts = json.load(open(a.articles, encoding="utf-8")) if a.articles and os.path.exists(a.articles) else None
-    grams = {os.path.basename(p): g for p, g in C.held_grams(list(a.eval)).items()}   # names only: no local path
+    arts = merged(a.articles)
+    named = C.names(list(a.eval))                     # each file's shortest unique ending: no local path
+    grams = {named[p]: g for p, g in C.held_grams(list(a.eval)).items()}
     every = set().union(*grams.values()) if grams else set()
     built = D.build(rows, arts, OTHERS, getattr(a, "n_ent", D.N_ENT), getattr(a, "n_shown", D.N_SHOWN),
-                    banned=(lambda s: bool(C.grams_of(s, line=True) & every)) if every else None)
+                    banned=(lambda s: bool(C.grams_of(s, line=True) & every)) if every else None,
+                    drop=frozenset(t.strip() for t in open(a.drop, encoding="utf-8") if t.strip())
+                    if getattr(a, "drop", None) else frozenset())
     tk = Tokenizer.from_file(a.tokenizer)
     eos = tk.token_to_id("</s>")
     work = pathlib.Path(a.work)
@@ -107,10 +148,16 @@ def run(a) -> int:
             np.asarray(ids, dtype=np.uint32).tofile(w)
             tokens += len(ids)
             docs += len(texts)
-    fail = C.check(lines, built, grams, OTHERS)
+        tail, tail_tokens, tail_docs = tail_of(w, built, tk, eos, tokens, docs, getattr(a, "val_tokens", None))
+    fail = C.check(lines, built, grams, OTHERS, tail)
     meta = {"order": "0144", "what": "the small session's development facts (step 2; Cowork 2026-12-25 22:43)",
-            "checks": fail or "passed", "held_sets_checked": [os.path.basename(p) for p in a.eval],
-            "articles": os.path.basename(a.articles) if arts is not None else None,
+            "checks": fail or "passed", "held_sets_checked": [named[p] for p in a.eval],
+            "articles": [os.path.basename(p) for p in tables(a.articles)] or None,
+            "default_article": built.get("default_article"),
+            "held_out_tail": {"documents": tail_docs, "tokens": tail_tokens, "distinct_lines": len(tail),
+                              "covers": "min(val_tokens, 5% of the shard with its world lines)",
+                              "val_tokens": getattr(a, "val_tokens", None) or G.VAL_TOKENS},
+            "shard": {"tokens": tokens + tail_tokens, "documents": docs + tail_docs},
             **counts(built, tokens, docs, lines)}
     (work / "dev_facts_meta.json").write_text(json.dumps(meta, indent=1) + "\n", encoding="utf-8")
     if fail:

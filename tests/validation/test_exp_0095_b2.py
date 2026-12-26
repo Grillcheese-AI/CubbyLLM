@@ -75,3 +75,25 @@ def test_the_trained_on_search_counts_exact_token_runs_across_chunks(tmp_path):
     path = tmp_path / "s.u32"
     arr.tofile(path)
     assert T.scan(str(path), [run, [7, 8, 9, 6], [11]], chunk=1024) == [3, 0, int(np.count_nonzero(arr == 11))]
+
+
+def test_parity_compares_two_arms_rows_item_by_item(tmp_path, monkeypatch):
+    monkeypatch.setattr(E, "LOGS", tmp_path)                 # BLiMP's rows sit under LOGS
+    rows = {"grilly": [(1, True, 0.5), (2, False, -0.2), (3, True, 1.0)],
+            "torch": [(1, True, 0.5004), (2, True, 0.1), (4, True, 2.0)]}
+    for arm, rs in rows.items():
+        with E.rows_path("blimp", None, arm).open("w", encoding="utf-8") as f:
+            f.write(json.dumps({"head": {"arm": arm}}) + "\n")
+            f.writelines(json.dumps({"id": i, "right": r, "margin": m}) + "\n" for i, r, m in rs)
+    got = E.parity("blimp", None, ["grilly", "torch"])
+    assert got["items"] == 2 and got["only_one"] == 2 and got["verdict_differs"] == 1
+    assert got["max_margin_diff"] == 0.3 and got["right"] == {"grilly": 1, "torch": 2}
+
+
+def test_another_trunk_needs_a_label_so_the_450ms_rows_keep_their_names(monkeypatch, capsys):
+    import pytest
+    for argv in (["--run", "--set", "blimp", "--export", "x"], ["--run", "--set", "blimp", "--arm", "ckpt"],
+                 ["--run", "--set", "blimp", "--arm", "ckpt", "--label", "p"]):
+        monkeypatch.setattr(sys, "argv", ["exp_0095_b2.py", *argv])
+        with pytest.raises(SystemExit):
+            E.main()

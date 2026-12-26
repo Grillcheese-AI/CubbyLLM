@@ -19,6 +19,13 @@ rows under its label, and its commit, weights' SHA-256 and parameter count in th
   <grilly2's python> validation/exp_0095_b2.py --run --set blimp --arm talk
   <python> validation/exp_0095_b2.py --report --items <_b2_test/items.jsonl>
 
+Order 0144 item 6, another trunk on the same read: ``--export <dir> --label <name>`` reads the base (or talk) arm on
+any export of `validation/export_base.py` (base-v2 included, on grilly2's port), its tokenizer the export's
+``tokenizer.json`` unless ``--tokenizer``; ``--arm ckpt --ckpt <train_base.py checkpoint> --tokenizer <json> --label``
+reads the same trunk in torch on the CPU (`export_base.load_trunk`), the parity row; ``--parity A,B`` compares two
+arms' rows of one set item by item (the largest margin difference, the items whose verdict differs). Without these
+flags the read is as it was.
+
 Per-item rows: the book's beside its items (off-repo: ``results_<arm>.jsonl``); BLiMP's in ``validation/logs/
 _exp_0095_blimp_<arm>.rows.jsonl`` (untracked). ``--report`` -> ``validation/logs/exp_0095_b2_<date>.json``: counts and
 scores only (``exp_0095_stats``).
@@ -83,14 +90,14 @@ def judge(item: dict, scores: dict) -> dict:
             "margin": round(tot[0] - max(tot[1:]), 3)}
 
 
-def load(arm: str, adapter: str | None = None):
+def load(arm: str, adapter: str | None = None, export: str | None = None, tokenizer: str | None = None):
     """The 450M on grilly2 (the export the preset serves), with the talk adapter's pair copied in for ``talk``
     (the served talk_v3a, or ``adapter``: another talk adapter's dir, e.g. a curve arm's)."""
     from safetensors.numpy import load_file
     from tokenizers import Tokenizer
     from cubbyllm.local_paths import expand
     from cubbyllm.ops import grilly_seats as ops
-    export = expand("$CUBBY_MODELS/base450m_cont/grilly")
+    export = export or expand("$CUBBY_MODELS/base450m_cont/grilly")
     model, _cfg = ops.load_export(export)
     g = ops.grilly()
     from grilly.nn import functional as GF
@@ -100,13 +107,42 @@ def load(arm: str, adapter: str | None = None):
         wrapped = ops.wrap_lora(model, meta["rank"], meta["alpha"], meta["targets"])
         t = load_file(str(d / "talk_lora.safetensors"))
         ops.copy_pair(wrapped, {p: (t[f"{p}.lora_A.weight"], t[f"{p}.lora_B.weight"]) for p in wrapped}, g)
-    tk = Tokenizer.from_file(str(pathlib.Path(export) / "tokenizer.json"))
+    tk = Tokenizer.from_file(tokenizer or str(pathlib.Path(export) / "tokenizer.json"))
 
     def logprobs(x, y):
         with g.no_grad():
             lp = GF.log_softmax(model(g.from_numpy(x)).logits, -1)
             return lp.gather(-1, g.from_numpy(np.ascontiguousarray(y)).unsqueeze(-1)).numpy()[..., 0].astype(np.float64)
     return logprobs, (lambda s: tk.encode(s).ids), tk.token_to_id("</s>"), ops.device_name(g)
+
+
+def load_ckpt(path: str, tokenizer: str, threads: int = 6):
+    """A trainer checkpoint read in torch on the CPU, the same logprobs contract: the parity row for its export."""
+    import torch
+    from tokenizers import Tokenizer
+    from export_base import load_trunk
+    torch.set_num_threads(threads)
+    model, _left_out = load_trunk(path)
+    model.eval()
+    tk = Tokenizer.from_file(tokenizer)
+
+    def logprobs(x, y):
+        with torch.no_grad():
+            lp = torch.log_softmax(model.forward(torch.from_numpy(x)).float(), -1)
+            return lp.gather(-1, torch.from_numpy(y).unsqueeze(-1))[..., 0].double().numpy()
+    return logprobs, (lambda s: tk.encode(s).ids), tk.token_to_id("</s>"), "cpu (torch)"
+
+
+def parity(which: str, items: str | None, arms: list[str]) -> dict:
+    """Two arms' rows of one set, item by item: how far the margins are apart and where the verdicts differ."""
+    a, b = ({r["id"]: r for r in map(json.loads, rows_path(which, items, arm).open(encoding="utf-8")) if "id" in r}
+            for arm in arms)
+    both = sorted(set(a) & set(b))
+    diff = [abs(a[i]["margin"] - b[i]["margin"]) for i in both]
+    return {"set": which, "arms": arms, "items": len(both), "only_one": len(set(a) ^ set(b)),
+            "max_margin_diff": round(max(diff), 4) if diff else None,
+            "verdict_differs": sum(a[i]["right"] != b[i]["right"] for i in both),
+            "right": {arms[0]: sum(a[i]["right"] for i in both), arms[1]: sum(b[i]["right"] for i in both)}}
 
 
 def load_lfm(threads: int = 6):
@@ -166,7 +202,8 @@ def run(a) -> None:
         logprobs, encode, sep, dev, meta = load_hf(a.repo, a.revision)
         arm = a.label
     else:
-        logprobs, encode, sep, dev = load_lfm() if a.arm == "lfm" else load(a.arm, a.adapter)
+        logprobs, encode, sep, dev = (load_lfm() if a.arm == "lfm" else load_ckpt(a.ckpt, a.tokenizer)
+                                      if a.arm == "ckpt" else load(a.arm, a.adapter, a.export, a.tokenizer))
         arm = a.label or arm
     load_s = time.perf_counter() - t
     sents = [s for it in items for s in it["sentences"]]
@@ -199,7 +236,11 @@ def main() -> None:
     ap.add_argument("--report", action="store_true")
     ap.add_argument("--set", choices=["b2", "blimp"], default="b2")
     ap.add_argument("--items", default=None, help="the book's items.jsonl (b2); BLiMP's default is the datasets'")
-    ap.add_argument("--arm", choices=["base", "talk", "lfm", "hf"], default="base")
+    ap.add_argument("--arm", choices=["base", "talk", "lfm", "hf", "ckpt"], default="base")
+    ap.add_argument("--export", help="base/talk: another export's dir (with --label); default the 450M's")
+    ap.add_argument("--ckpt", help="ckpt: a train_base.py checkpoint, read in torch (with --tokenizer, --label)")
+    ap.add_argument("--tokenizer", help="ckpt: the tokenizer; base/talk: instead of the export's")
+    ap.add_argument("--parity", help="A,B: two arms' rows of --set compared item by item")
     ap.add_argument("--repo", help="hf: the Hugging Face repository")
     ap.add_argument("--revision", help="hf: the commit (as fetched)")
     ap.add_argument("--label", help="hf: the rows' name, e.g. pythia410m_step4000; talk with --adapter: its name")
@@ -211,12 +252,18 @@ def main() -> None:
     if a.report:
         from exp_0095_stats import report
         return report(a.items)
+    if a.parity:
+        return print(json.dumps(parity(a.set, a.items, a.parity.split(","))))
     if not a.run:
         ap.error("--run or --report")
     if a.arm == "hf" and not (a.repo and a.revision and a.label):
         ap.error("--arm hf needs --repo, --revision and --label")
     if a.adapter and not (a.arm == "talk" and a.label):
         ap.error("--adapter goes with --arm talk and a --label")
+    if (a.export or a.arm == "ckpt") and not a.label:
+        ap.error("--export and --arm ckpt need a --label (the 450M's rows keep their names)")
+    if a.arm == "ckpt" and not (a.ckpt and a.tokenizer):
+        ap.error("--arm ckpt needs --ckpt and --tokenizer")
     run(a)
 
 

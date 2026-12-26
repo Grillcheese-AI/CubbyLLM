@@ -95,12 +95,15 @@ def realized_bin(n: int) -> str:
 
 
 def summarize(qs: list[dict], got: list[tuple[bool, float]], realized: dict | None = None) -> dict:
-    """exact over the shown questions, AUROC of shown against never-shown within each language, by group."""
+    """exact over the shown questions, AUROC of shown against never-shown within each language, by group. A kind's
+    row and the ended row read against the never-shown of that kind (ended), not all: on a model that never saw a
+    fact, all-kind pools put taxa at 0.29 and organisations at 0.62 (the pilot's null read, 2026-12-26)."""
     groups: dict = collections.defaultdict(lambda: {"exact": [], "lp": []})
     unknown: dict = collections.defaultdict(list)
     for q, (ex, lp) in zip(qs, got):
         if not q["shown"]:
-            unknown[q["lang"]].append(lp)
+            for pool in ((), ("kind", q["kind"])) + ((("ended",),) if q.get("ended") else ()):
+                unknown[(q["lang"],) + pool].append(lp)
             continue
         cross = q["lang"] not in q["shown"]
         for key in (("all",), ("tier", q["tier"]), ("lang", q["lang"]), ("tier_lang", q["tier"], q["lang"]),
@@ -115,11 +118,12 @@ def summarize(qs: list[dict], got: list[tuple[bool, float]], realized: dict | No
         by_lang = collections.defaultdict(list)
         for lang, lp in g["lp"]:
             by_lang[lang].append(lp)
-        aucs = {lang: auroc(v, unknown[lang]) for lang, v in by_lang.items()}
+        pool = key if key[0] in ("kind", "ended") else ()
+        aucs = {lang: auroc(v, unknown[(lang,) + pool]) for lang, v in by_lang.items()}
         res["/".join(str(x) for x in key)] = {
             "n": len(g["exact"]), "exact": round(sum(g["exact"]) / len(g["exact"]), 4),
             "auroc": {lang: (None if a is None else round(a, 4)) for lang, a in sorted(aucs.items())}}
-    res["never_shown"] = {lang: len(v) for lang, v in sorted(unknown.items())}
+    res["never_shown"] = {k[0]: len(v) for k, v in sorted(unknown.items()) if len(k) == 1}
     return res
 
 

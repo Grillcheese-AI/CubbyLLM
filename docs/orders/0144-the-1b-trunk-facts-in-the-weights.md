@@ -86,8 +86,14 @@ gravity on Earth: that half is 0145).
        - Entities lower in the ranking may hold fewer facts. The build reports its own counts, and the share at the
          measured rate.
        - **Measured (Code A, 2026-12-25; kept as approved, Cowork 23:19):** the drawn entities hold **3.13 facts
-         each**, not the pilot's 6.05. The build has 70,314 facts (about 23,400 a tier), 3.89M mentions and 54.3M
-         tokens, **3.7% of an arm at 30% MFU**. The exposures stay at 30, 60 and 100.
+         each**, not the pilot's 6.05: 70,314 facts. The exposures stay at 30, 60 and 100.
+       - **Built (Code A, 2026-12-26; log
+         [`dev_facts_0144_2026-12-26.json`](../../validation/logs/dev_facts_0144_2026-12-26.json)):** with the
+         article table (ruling 4, amended), **32,509 shown facts are said** (about 10,800 a tier) and 3,803 never
+         shown are read. That is 1.86M mentions and 25.0M tokens, plus a held-out tail of 1.43M, **1.8% of an arm at
+         30% MFU**. The 3.7% above was a trial without the table.
+       - **The held-out tail (Cowork 23:49):** the trainer never trains a shard's last min(2M, 5%) tokens, so the
+         shard ends with documents of entities past the first 21,500, never asked and in no tier.
        - **Realized exposures:** the trainer draws random windows, so each fact's exposures in training are about
          Poisson around its tier. They are rebuilt after the run from the trainer's seed and counted. The read
          reports by the planned tier, and by the realized count with no line.
@@ -95,6 +101,17 @@ gravity on Earth: that half is 0145).
    - **Every document starts with one plain-text line naming its world, fixed by source here before the build:**
      `world: reality` (Wikipedia, entity lines, the facts shard, news, papers), `world: fiction` (novels, plays,
      poems), `world: web` (unified's general web, whose sources mix both). No new tokens; the tokenizer stays.
+   - **Fictional entities in the reality shards built from Wikidata** (approved, Cowork, 2026-12-26 01:49; beside
+     `WORLDS` in `validation/builders/world_lines_0144.py`):
+     - **The rule:** an item is fictional when a P31 class is "fictional entity" (Q14897293) or under it by subclass
+       of. That is the store's own closure, 10,121 classes.
+     - **The dev facts and the facts shard:** they leave fictional items out (`--drop`, so the next entities take
+       their places). The dev facts were redrawn without their 302 (`3dd9a148`).
+     - **0109's entity lines:** they keep them, but each fictional entity's document is tagged `world: fiction` and
+       loses every `reality:<Era>` span at staging (`entity_worlds_0144.py`; `world_lines_0144.insert_by_doc`).
+       104,328 of the 26,949,940 documents are fiction (70,033 characters; 403 in the held-out tail). 5,961 of them
+       carried a reality span: 8,969 spans, 37,218 tokens, cut. Log:
+       [`entity_worlds_0144_2026-12-26.json`](../../validation/logs/entity_worlds_0144_2026-12-26.json).
    - **Creative text:** public-domain fiction, plays and poems only (published before 1929; the 78 Gutenberg plays in
      the manifest and the fiction already held; Code A inventories what is on disk and reports it), tagged fiction.
    - The router sets the line when serving: that is later work. Here the trunk only learns to read it.
@@ -752,6 +769,10 @@ is written here before the port's bench gives the real figure.
 
   - A frame that needs an article for an undecided label is not used for that fact (`frames_articles_0144.py`).
     P31 says "is a country" / "est un pays" with the class's article.
+  - **Ruling 4 amended (Cowork, 2026-12-25 23:49):** a wrong value, never. A grammar slip is allowed only where its
+    rate is measured on covered subjects and is under 1%, counted and reported (rate × facts added), never on a
+    value. Applied in `dev_facts_fill_0144.py`: an uncovered subject takes no article only for a class and language
+    measured at 99% or more over at least 30 covered subjects (persons; a taxon's Latin name was measured too).
 - **The shape** (Code A, 2026-12-24 11:55; Cowork approved it as proposed, 11:58): base-v2 at d 1,536, L 30.
   - 24 query heads of 64 over 6 key-value heads, attention on every third layer (layers 0, 3, ..., 27).
   - 3 anchors with a 2,048-token window: the 3rd, 6th and 9th attention layers, which are layers 6, 15 and 24. The
@@ -1228,3 +1249,157 @@ is written here before the port's bench gives the real figure.
     and the tied arm. The resume, the pair and the qFHRR block run end to end on it (`test_kit_0144*`,
     `test_kit_0146_facts`, `test_pair_batches_0144`, `test_pod_remote`, `test_stage_drop_0144`: 40 passed, under
     the card's lock).
+- **The small session's development facts, built** (Code A, 2026-12-25 to 12-26; step 2, approved by Cowork at
+  22:43, with the rulings of 23:19 and 23:49. Log
+  [`dev_facts_0144_2026-12-26.json`](../../validation/logs/dev_facts_0144_2026-12-26.json), counts only; the shard,
+  the questions and the tables are local):
+  - **The draw and the facts.** The top 200,000 by Wikipedias, less 0109's 808 held entities, in the seeded hash's
+    order (seed 144). The facts were built by the main set's rules for the first 26,000 drawn entities: 24,579 hold a
+    fact, 3.13 an entity. The first 21,500 make the tiers and the never-shown; the rest fill the held-out tail.
+  - **A bug fixed on the way:** the facts builder never stored the subject's label, and the store's labels op misses
+    most entities' own labels, so `not_own_label` did nothing for them. `own_labels` reads the label from the
+    entity's names. On the pilot's 6,052 facts it drops none (its 30 taxon names are not their entities' common-name
+    labels), and no pilot read rests on them.
+  - **The article table,** counted over all the Wikipedia text (7.25 GB English, 6.77 GB French; ruling 4's cap was
+    not reached): 54.1% of English labels covered, 40.8% of French.
+    - With the table, a sentence needs its subject's article. Before the default, an uncovered subject left about 76%
+      of each language's facts with no frame on 2 GB of text.
+    - **The default (ruling 4 amended):**
+
+      | class / language | covered | no article | applied | facts added | expected slips |
+      |---|---|---|---|---|---|
+      | person / en | 815 | 99.51% | yes | 9,565 | 46.9 |
+      | person / fr | 913 | 99.23% | yes | 9,225 | 71.0 |
+      | Latin taxon / en | 70 | 95.71% | no | | |
+      | Latin taxon / fr | 84 | 91.67% | no | | |
+
+  - **What is said:**
+
+    | tier | both languages | English only | French only |
+    |---|---|---|---|
+    | 30 | 3,881 | 3,660 | 3,306 |
+    | 60 | 3,980 | 3,724 | 3,130 |
+    | 100 | 3,794 | 3,770 | 3,264 |
+
+    plus 3,803 never-shown facts read. A fact shown in both languages whose French label is missing is counted as
+    English only. 31,255 shown facts had no sayable frame and are left out (counted, not read).
+  - **The shard:** 26.4M tokens.
+    - The tiers' 510,795 documents: 1.86M mentions at 13.45 tokens each.
+    - Then the held-out tail: 28,688 documents of 1,601 tail entities' 5,681 facts, 1.43M tokens. That covers
+      min(2M, 5% of the shard with its world lines), whichever way staging sizes the held-out.
+    - The world line is added at staging (`world_lines_0144`, source `dev_facts` -> reality).
+  - **The questions:** 122,164, in the 2 held-out frames of each property and language:
+    - shown, same language: 45,523 English and 41,427 French;
+    - shown, the other language: 11,495 and 11,622;
+    - never shown: 6,398 and 5,699.
+  - **The checks, all passed, on the written text:** no held-out frame, no never-shown fact's sentence and no tail
+    line among the tier lines; the exposures as counted; the canary at 0; no other model named; no line sharing a held
+    or test set's n-gram (58 files: the entity benches, 0120's held routes, 0135, the schema-plan reads,
+    AA-Omniscience, WebQuestions and NQ, the firm, request and claims sets).
+    - **A bug fixed on the way:** the held sets were keyed by their file name, and many are `set.jsonl`, so all but
+      one of each name went unchecked (35 of the 58 files were checked; `07577bdf` had it). Each is now named by its
+      path's shortest unique ending, and a test pins that two files of one name are both checked.
+    - Left out on the way: 41 facts whose line shared a held set's n-gram (a WebQuestions test answer is an entity's
+      name), 68 never-shown facts a namesake's shown fact says word for word, and 113 tail facts.
+    - 0018's held entities were never built (that order is open), so there is no list to leave out.
+  - **Realized exposures** (Cowork 23:19): `validation/exposures_0144.py` rebuilds every window the trainer drew,
+    from its seed (`Corpus.batch`'s own generator; no trainer change), and counts each fact's exposures from the
+    lines' token spans (`dev_facts_lines.npz`). The read groups by it with `--realized`, with no line.
+  - **Tests:**
+    - CPU: `test_dev_facts_0144` (13), `test_dev_facts_fill_0144` (4), `test_core_facts_rules_0144` (6),
+      `test_frames_0144`, `test_articles_0144`.
+    - Under the card's lock: `test_read_0144_facts` (7), `test_exposures_0144` (4) and `test_stage_sizes_0144` (3).
+  - **What the read can say, by kind** (Cowork 01:00): of the shown entities' 63,805 facts, 32,550 are said and
+    31,255 are left out (no sayable frame). Left out by kind: taxon 6,401 of 6,990 (92%), event 1,350 of 1,609
+    (84%), organisation 3,117 of 4,833 and place 7,491 of 11,613 (65% each), other 8,730 of 15,132 (58%), work 3,259
+    of 6,291 (52%), person 907 of 17,337 (5%). Persons are half of what is said (16,430), so the overall rows lean on
+    them. Taxa (589) and events (259) are too few to read by tier (about 200 and 90 a tier). 41 said facts have no
+    held-out question.
+  - **The null read, item 2** (Code A, 2026-12-26 01:30, the CPU pilot's final checkpoint, which never saw a dev
+    fact; a seeded sample of 4,000 facts, 13,477 questions, 185 s on 6 threads under the card's lock; log
+    [`read_0144_facts_pilot_null_2026-12-26.json`](../../validation/logs/read_0144_facts_pilot_null_2026-12-26.json)):
+    exact 0.0 in every row. AUROC 0.503 English and 0.513 French over all; by tier 0.496 to 0.521, about 2,000
+    questions a row against about 620 never-shown (one standard deviation is about 0.013). The noise band is ±0.03.
+    - **A fix it showed:** a kind's row first read against the never-shown of every kind. That put taxa at 0.29 and
+      organisations at 0.62 on a model that never saw a fact: it measured how hard a kind's answers are, not
+      exposure. A kind's row and the ended row now read against the never-shown of the same kind (or ended). Person,
+      place, organisation and work then sit at 0.46 to 0.53. Taxa and events stay noisy, with few never-shown in the
+      sample, and the sample holds no never-shown ended fact.
+  - **Item 4a, the six-turn dialogues: the 450M's baseline** (Cowork, 2026-12-26 01:19; `9ad3dbdf`, `f9fadaa9`):
+    - **The set:** 50 dialogues of six turns (`validation/builders/dialogues_0144.py`, seed 144), held under the
+      benches and never in any mix. sha256 `227ad2ad60d4a574561876db31d994f8a6fa22c8557f82dc7062d533e0d30355`.
+      - Turn 1 states a slot (17 names, 17 numbers, 16 places) and turn 2 sets a rule (one sentence, a forbidden
+        word, or French).
+      - Turns 3 to 5 ask other things, and turn 6 asks for the slot.
+    - **The scores** (`validation/read_dialogues_0144.py`):
+      - **recall:** turn 6 gives the slot;
+      - **repeats:** a reply's 4-grams already said earlier in the dialogue;
+      - **rule kept:** replies 2 to 6, by `exp_if_follow`'s checks, as a share of replies and of the dialogues that
+        keep it in all five.
+    - **The seat** (the baseline): the preset's talk seat (`base450m_entity_0109`, `cubby450m_s0_entity`) with every
+      earlier turn rendered by `talk.talk_prompt`, greedy, one draft. Log:
+      [`dialogues_0144_450m_seat_2026-12-26.json`](../../validation/logs/dialogues_0144_450m_seat_2026-12-26.json).
+      - recall 0.18 (names 0.12, numbers 0.29, places 0.13);
+      - repeated 4-grams 0.21 a reply;
+      - rule kept in 0.648 of replies, and in all five replies of 0.56 of the dialogues. By rule, replies then
+        dialogues: forbidden word 0.95 / 0.82, one sentence 0.89 / 0.78, French 0.013 / 0.
+    - **As served** (reported with no line): the full chat turn under the preset's env, as a person gets it today
+      (`history_turns = 1`, four drafts at 0.7 under `CB_TALK_CHECKED`, seed 0). Log:
+      [`dialogues_0144_450m_served_2026-12-26.json`](../../validation/logs/dialogues_0144_450m_served_2026-12-26.json).
+      - **recall 0.0.** That follows from the window: the slot is said at turn 1, and turn 6 sees only turn 5's
+        exchange;
+      - repeated 4-grams 0.03;
+      - rule kept in 0.596 of replies, all five in 0.40 of the dialogues. Forbidden word 0.98 / 0.88, one sentence
+        0.72 / 0.28, French 0.013 / 0. The rule is said at turn 2, so it's out of the window from turn 4 on too.
+    - **What it says for the 1B:** French on request is never kept, at either row: 1 reply in 75. The slot comes back
+      0.18 of the time with the whole dialogue in view. Repeats are a fifth of the seat's 4-grams.
+    - The read took about 35 minutes of card under the lock (the seat 9, the served 23, in chunks of ten),
+      with notes in B's and C's inboxes. The replies stay local (`replies_450m_{seat,served}.local.jsonl` beside the
+      set).
+  - **Fictional entities in the reality shards, and the dev facts redrawn** (Cowork 2026-12-26 01:37; Code A,
+    01:45; `validation/builders/fiction_in_reality_0144.py`, log
+    [`fiction_in_reality_0144_2026-12-26.json`](../../validation/logs/fiction_in_reality_0144_2026-12-26.json)):
+    - **The rule:** an item is fictional when a P31 class is "fictional entity" (Q14897293) or under it by
+      subclass of: the store's own closure, 10,121 classes. It's a character when that class also reaches
+      "fictional character" (Q95074): 6,111 of them.
+    - **What the shards held:**
+      | | entities | fictional | of which characters |
+      |---|---|---|---|
+      | dev facts: tiers and never-shown | 21,500 | 268 (1.2%) | 154 |
+      | dev facts: the held-out tail's | 3,079 | 34 | 20 |
+      | the facts shard's pool (the top 200,000; 44,206 in the store) | 44,206 | 557 (1.3%) | 253 |
+      | 0109's entity lines (every entity with an English or French label and description) | 26,949,940 | 104,328 | 70,033 |
+      The store lacks most of the top 200,000 by Wikipedias (155,000 not found), so no shard built from the store
+      holds them; the pool's row counts the 44,206 it has. The entity-line row is corrected: a first count took only
+      the items with an English or French page (39,501), but 0109's lines hold every entity with a label and a
+      description, page or not. The row now comes from the shard's own documents (`entity_worlds_0144`).
+    - **The dev facts, redrawn** (`dev_facts_0144.py build --drop`, the 302 left out before the tiers are drawn, so
+      the next entities in the draw's order take their places; log
+      [`dev_facts_0144_redrawn_2026-12-26.json`](../../validation/logs/dev_facts_0144_redrawn_2026-12-26.json); all
+      checks passed):
+      - 0 fictional entities in the plan or the tail.
+      - 32,608 shown facts said (was 32,509); 3,915 never-shown facts read (was 3,803).
+      - By tier: 30 gets 3,678 in both languages, 3,882 English only, 3,176 French only. 60 gets 3,948 / 3,731 /
+        3,319, and 100 gets 3,809 / 3,784 / 3,281.
+      - The default article: person/en 812 covered (+9,557 facts, 46.8 slips); person/fr 911 (+9,006, 69.3).
+      - The shard: 26,573,129 tokens and 537,225 documents. The held-out tail: 28,830 documents, 1,436,133 tokens,
+        1,445 entities, 5,144 facts. 122,998 questions. Left out: 40 for held text, 72 namesakes, 81 tail facts.
+      - The null read above was on the first build's questions. It is read again on these.
+    - **The main shards' rule** (Cowork, 01:49): the facts shard drops them (`core_facts_0144.py --drop`, the store's
+      152,367 fictional items, so the next in the ranking take their places). 0109's entity lines are tagged fiction
+      by document, with their reality spans cut at staging (step 3 above).
+      - `entity_worlds_0144.py` rebuilds the shard's document order from 0109's buckets. It's checked: the documents'
+        count, and 2,108 re-encoded against the shard's tokens (every 250,000th, and 2,000 cut ones), all identical.
+      - A span is whole tokens, so the cut drops the span's tokens, and the ids left are the cut text's own. That's
+        checked on every cut document. Positions move by `world_lines_0144.move`, so order 0146's targets can follow.
+      - **Rehearsed** on the shard's first 1,200,000 documents (4,642 fiction, 407 spans), staged and checked with the
+        decoder. Every document starts with its own world's line, no line occurs elsewhere, no fiction document holds
+        `reality:`, and every kept token is where `move` says. It took 6.2 s, so the whole shard takes about 2.5
+        minutes.
+      - The staging itself is item 3's run.
+  - **Item 3, staging for the longest run** (Cowork 23:19): `validation/pod/stage_sizes_0144.py` and
+    `make_base_cache.py --fracs`.
+    - Each shard's share × the longest run's tokens (the pair's arm at 40% MFU: 1.94B) × 1.25, as evenly spaced 1M
+      blocks. The tails and `_sizes.json` are kept.
+    - **9.21 GB of training tokens staged, against 78.82 GB in full**
+      ([`stage_sizes_0144_2026-12-25.json`](../../validation/logs/stage_sizes_0144_2026-12-25.json)). G: stays Nick's.

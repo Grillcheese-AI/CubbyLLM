@@ -107,6 +107,17 @@ def test_the_groups_keep_cross_language_apart_and_read_auroc_within_a_language()
     assert g["never_shown"] == {"en": 1, "fr": 1}
 
 
+def test_a_kinds_row_reads_against_the_never_shown_of_that_kind():
+    qs = [{"shown": ["en"], "lang": "en", "tier": 30, "kind": "taxon"},
+          {"shown": ["en"], "lang": "en", "tier": 30, "kind": "place"},
+          {"shown": [], "lang": "en", "tier": None, "kind": "taxon"},
+          {"shown": [], "lang": "en", "tier": None, "kind": "place"}]
+    got = [(False, -9.0), (False, -2.0), (False, -10.0), (False, -1.0)]   # taxa's answers are long: all far down
+    g = R.summarize(qs, got)
+    assert g["kind/taxon"]["auroc"] == {"en": 1.0} and g["kind/place"]["auroc"] == {"en": 0.0}
+    assert g["all"]["auroc"] == {"en": 0.5} and g["never_shown"] == {"en": 2}
+
+
 def test_the_realized_groups_bin_each_facts_drawn_count():
     qs = [{"fact": "Q1:0", "shown": ["en", "fr"], "lang": "en", "tier": 30, "kind": "place"},
           {"fact": "Q2:0", "shown": ["en"], "lang": "en", "tier": 100, "kind": "place"},

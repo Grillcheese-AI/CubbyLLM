@@ -115,3 +115,37 @@ def test_the_builder_applies_the_rules(monkeypatch):
     assert born["value_id"] == "Qcity" and born["value_en"] == "Salzburg" and born["moved"]
     assert C.facts(st, "Qandorra_la_vella", "place", why) == [] and why["p35_not_a_state_dropped"] == 1
     assert why["place_moved_up_p131"] == 1
+
+
+def test_a_dropped_entity_is_skipped_and_the_next_takes_its_place(tmp_path, monkeypatch):
+    """The fictional ones leave the facts shard (Cowork, 2026-12-26 01:49): ``--drop`` skips them, counted."""
+    import json
+    import numpy as np
+    import cubbyllm.local_paths as lp
+    import cubby_serve.board.store_client as sc
+
+    class St:
+        _e: dict = {}
+
+        def get(self, q):
+            return {"found": True}
+
+        def items(self, q, pid):
+            return []
+    monkeypatch.setattr(lp, "value", lambda k: str(tmp_path / k))
+    monkeypatch.setattr(sc, "StoreClient", lambda exe, store: type("S", (), {"ask": None})())
+    monkeypatch.setattr(C, "Store", lambda ask, wp: St())
+    monkeypatch.setattr(C, "kind_of", lambda st, q, roots: "other")
+    monkeypatch.setattr(C, "facts", lambda st, q, k, why: [{"q": q, "kind": k}])
+    monkeypatch.setattr(C, "ROOT", tmp_path)
+    (tmp_path / "validation" / "logs").mkdir(parents=True)
+    np.save(tmp_path / "wp.npy", np.full(5, 40))
+    (tmp_path / "wp.json").write_text("{}", encoding="utf-8")
+    (tmp_path / "walk.txt").write_text("Q1\nQ2\nQ3\nQ4\n", encoding="utf-8")
+    (tmp_path / "drop.txt").write_text("Q2\n", encoding="utf-8")
+    out = tmp_path / "facts.jsonl"
+    assert C.main(["--entities", str(tmp_path / "walk.txt"), "--drop", str(tmp_path / "drop.txt"), "--pilot", "2",
+                   "--counts", str(tmp_path / "wp.npy"), "--out", str(out)]) == 0
+    assert [json.loads(t)["q"] for t in out.read_text(encoding="utf-8").split("\n") if t] == ["Q1", "Q3"]
+    rep = json.loads(next((tmp_path / "validation" / "logs").glob("core_facts_0144_dev_*.json")).read_text("utf-8"))
+    assert rep["rules"]["skipped_fictional"] == 1 and rep["top_items_absent_from_store"] == 0
