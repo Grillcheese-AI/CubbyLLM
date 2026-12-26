@@ -48,3 +48,11 @@ def test_asked_back_claims_once_each_in_order():
             {"claim": "b", "verdict": "no", "want_subj": "B", "lang": "en"},
             {"claim": "c", "verdict": "which", "want_subj": "C", "lang": "fr"}]
     assert P.asked_back(rows) == [("a", "A", "en"), ("c", "C", "fr")]
+
+
+def test_the_committed_log_holds_no_name_and_no_label():
+    g = {"claim": "en_n3", "name": "Some Name", "lang": "en", "loop_namesakes": 2, "too_many": False, "candidates": 3,
+         "top4": [{"id": "Q1", "in_links": 900, "label": "Some Name", "in_loop_namesakes": True}], "fails": "ratio"}
+    out = P.bare(g)
+    assert "name" not in out and out["top4"] == [{"id": "Q1", "in_links": 900, "in_loop_namesakes": True}]
+    assert out["fails"] == "ratio" and g["name"] == "Some Name"           # the local record keeps it

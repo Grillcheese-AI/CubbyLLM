@@ -1,0 +1,152 @@
+{
+ "what": "order 0165 probe (b): the seat's program for the questions that ended in 'unknown slot'",
+ "questions": 69,
+ "of": 69,
+ "numbered": {
+  "questions": 22,
+  "off": {
+   "refused": 0,
+   "family": {
+    "arithmetic": 14,
+    "lookup": 8
+   },
+   "family_by_e_spans": {
+    "1 E": {
+     "arithmetic": 6,
+     "lookup": 1
+    },
+    "2 E": {
+     "lookup": 7,
+     "arithmetic": 6
+    },
+    "3 E": {
+     "arithmetic": 2
+    }
+   },
+   "missing": {
+    "none": 22
+   },
+   "reasons": {
+    "ok": 22
+   },
+   "lines_naming_missing": {}
+  },
+  "first_ask": {
+   "refused": 8,
+   "family": {
+    "arithmetic": 14,
+    "lookup": 8
+   },
+   "family_by_e_spans": {
+    "1 E": {
+     "arithmetic": 9
+    },
+    "2 E": {
+     "lookup": 8,
+     "arithmetic": 5
+    }
+   },
+   "missing": {
+    "none": 14,
+    "$N1": 8
+   },
+   "reasons": {
+    "ok": 14,
+    "unknown slot $N1": 8
+   },
+   "lines_naming_missing": {
+    "create s0 : quantity;   # step 0: $E1 + $N1": 7,
+    "add s0, $N1;": 7,
+    "create s0 : quantity;   # step 0: $E1 - $N1": 1,
+    "sub s0, $N1;": 1
+   }
+  }
+ },
+ "plain": {
+  "questions": 47,
+  "off": {
+   "refused": 24,
+   "family": {
+    "arithmetic": 31,
+    "lookup": 16
+   },
+   "family_by_e_spans": {
+    "1 E": {
+     "arithmetic": 28,
+     "lookup": 7
+    },
+    "2 E": {
+     "lookup": 8,
+     "arithmetic": 1
+    },
+    "3 E": {
+     "lookup": 1,
+     "arithmetic": 1
+    },
+    "5 E": {
+     "arithmetic": 1
+    }
+   },
+   "missing": {
+    "$N1": 24,
+    "none": 23
+   },
+   "reasons": {
+    "unknown slot $N1": 24,
+    "ok": 23
+   },
+   "lines_naming_missing": {
+    "create s0 : quantity;   # step 0: $E1 - $N1": 8,
+    "sub s0, $N1;": 8,
+    "create s0 : quantity;   # step 0: $E1 + $N1": 7,
+    "add s0, $N1;": 7,
+    "create s0 : quantity;   # step 0: $E1 * $N1": 5,
+    "mul s0, $N1;": 5,
+    "assign s0 = $N1;": 4,
+    "create s0 : quantity;   # step 0: $N1 - $E1": 2
+   }
+  },
+  "first_ask": {
+   "refused": 34,
+   "family": {
+    "arithmetic": 38,
+    "lookup": 9
+   },
+   "family_by_e_spans": {
+    "1 E": {
+     "arithmetic": 35,
+     "lookup": 1
+    },
+    "2 E": {
+     "lookup": 7,
+     "arithmetic": 1
+    },
+    "3 E": {
+     "lookup": 1,
+     "arithmetic": 1
+    },
+    "4 E": {
+     "arithmetic": 1
+    }
+   },
+   "missing": {
+    "$N1": 34,
+    "none": 13
+   },
+   "reasons": {
+    "unknown slot $N1": 34,
+    "ok": 13
+   },
+   "lines_naming_missing": {
+    "create s0 : quantity;   # step 0: $E1 - $N1": 15,
+    "sub s0, $N1;": 15,
+    "create s0 : quantity;   # step 0: $E1 + $N1": 10,
+    "add s0, $N1;": 10,
+    "create s0 : quantity;   # step 0: $E1 * $N1": 5,
+    "mul s0, $N1;": 5,
+    "assign s0 = $N1;": 4,
+    "create s0 : quantity;   # step 0: $N1 - $E1": 2
+   }
+  }
+ }
+}

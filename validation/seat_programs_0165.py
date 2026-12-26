@@ -7,11 +7,12 @@ question asked as the loop asks it (``strip_as_of``, ``max_new_tokens`` 300, gre
 loop, no disposer, no reply. Under the card's lock; stopped between questions by ``PAUSE-CARD`` at master's root.
 
 For each: the annotated prompt, the raw program, the check's reason, and the program's lines that name the missing
-slot. ``--questions``: the local file of ``slot_rows_0165.py --texts``; the output holds the questions (a local
+slot; the summary counts the programs' family (arithmetic, lookup, other) by the number of E spans. ``--from``
+rebuilds the summary from ``--out``, off the card. ``--questions``: the local file of ``slot_rows_0165.py --texts``; the output holds the questions (a local
 file); ``--summary`` writes the counts alone.
 
     python validation/seat_programs_0165.py --questions <slot_rows.local.json> --out <programs.local.json> \
-        --summary <log> [--code <a clean worktree>]
+        --summary <log> [--code <a clean worktree>] [--from]
 """
 from __future__ import annotations
 
@@ -68,6 +69,35 @@ def one(seat, question: str, env: dict, max_new: int = 300) -> dict:
             "lines_naming_missing": lines_naming(raw, missing)}
 
 
+def family(raw: str) -> str:
+    """``arithmetic`` (``create s0 : quantity; assign s0 = ...``), ``lookup`` (``use program ...``) or ``other``."""
+    ops = [ln.split()[0] for ln in raw.splitlines() if ln.strip() and not ln.strip().startswith("#")]
+    return "arithmetic" if ops[:2] == ["create", "assign"] else "lookup" if ops[:1] == ["use"] else "other"
+
+
+def e_spans(annotated: str) -> int:
+    return len(re.findall(r"\[E\d+: ", annotated))
+
+
+def summary(rows: list, of: int) -> dict:
+    summ = {"what": "order 0165 probe (b): the seat's program for the questions that ended in 'unknown slot'",
+            "questions": len(rows), "of": of}
+    for k in ("numbered", "plain"):
+        rs = [r for r in rows if r["kind"] == k]
+        summ[k] = {"questions": len(rs), **{f: {
+            "refused": sum(not r[f]["ok"] for r in rs),
+            "family": dict(collections.Counter(family(r[f]["raw"]) for r in rs)),
+            "family_by_e_spans": {f"{n} E": dict(collections.Counter(family(r[f]["raw"]) for r in rs
+                                                                     if e_spans(r[f]["annotated"]) == n))
+                                  for n in sorted({e_spans(r[f]["annotated"]) for r in rs})},
+            "missing": dict(collections.Counter(", ".join(r[f]["missing"]) or "none" for r in rs)),
+            "reasons": dict(collections.Counter(r[f]["reason"] or "ok" for r in rs).most_common(6)),
+            "lines_naming_missing": dict(collections.Counter(re.sub(r'"[^"]*"', '"…"', ln)
+                                                             for r in rs for ln in r[f]["lines_naming_missing"]).most_common(8))}
+            for f in FLAGS}}
+    return summ
+
+
 def main(argv=None) -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--questions", required=True)
@@ -76,7 +106,14 @@ def main(argv=None) -> int:
     ap.add_argument("--code")
     ap.add_argument("--export", default="$CUBBY_MODELS/base450m_entity_0109")
     ap.add_argument("--adapter", default="$CUBBY_MODELS/emitter/cubby450m_s0_entity")
+    ap.add_argument("--from", dest="from_out", action="store_true", help="rebuild --summary from --out (no card)")
     a = ap.parse_args(argv)
+    if a.from_out:
+        rows = json.load(open(a.out, encoding="utf-8"))["rows"]
+        summ = summary(rows, len(rows))
+        pathlib.Path(a.summary).write_text(json.dumps(summ, ensure_ascii=False, indent=1), encoding="utf-8")
+        print(json.dumps(summ, ensure_ascii=False, indent=1))
+        return 0
     if a.code:
         sys.path.insert(0, os.path.abspath(a.code))
     from cubbyllm.card_lock import hold
@@ -99,17 +136,7 @@ def main(argv=None) -> int:
             rows.append({"question": q, "kind": kind(q), **{f: one(seat, q, env) for f, env in FLAGS.items()}})
             print(len(rows), rows[-1]["off"]["reason"][:60], flush=True)
     pathlib.Path(a.out).write_text(json.dumps({"rows": rows}, ensure_ascii=False, indent=1), encoding="utf-8")
-    summ = {"what": "order 0165 probe (b): the seat's program for the questions that ended in 'unknown slot'",
-            "questions": len(rows), "of": len(qs)}
-    for k in ("numbered", "plain"):
-        rs = [r for r in rows if r["kind"] == k]
-        summ[k] = {"questions": len(rs), **{f: {
-            "refused": sum(not r[f]["ok"] for r in rs),
-            "missing": dict(collections.Counter(", ".join(r[f]["missing"]) or "none" for r in rs)),
-            "reasons": dict(collections.Counter(r[f]["reason"] or "ok" for r in rs).most_common(6)),
-            "lines_naming_missing": dict(collections.Counter(re.sub(r'"[^"]*"', '"…"', ln)
-                                                             for r in rs for ln in r[f]["lines_naming_missing"]).most_common(8))}
-            for f in FLAGS}}
+    summ = summary(rows, len(qs))
     pathlib.Path(a.summary).write_text(json.dumps(summ, ensure_ascii=False, indent=1), encoding="utf-8")
     print(json.dumps(summ, ensure_ascii=False, indent=1))
     return 0

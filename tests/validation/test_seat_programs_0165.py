@@ -51,3 +51,15 @@ def test_pause_is_masters_with_or_without_card_locks_helper(tmp_path, monkeypatc
     import cubbyllm.card_lock as cl
     monkeypatch.delattr(cl, "pause_path")                 # a --code checkout from before the helper
     assert P._pause(wt) == master / "PAUSE-CARD"
+
+
+def test_family_and_the_summary_keep_the_kinds_apart():
+    assert P.family(PROGRAM.replace("create frame: person;", "use program public;")) == "lookup"
+    arith = "create s0 : quantity;   # step 0: $E1 - $N1\nassign s0 = $E1;\nsub s0, $N1;\n"
+    assert P.family(arith) == "arithmetic" and P.family("ask x;") == "other"
+    one = {"annotated": "x [E1: A B] y", "raw": arith, "ok": False, "reason": "unknown slot $N1", "missing": ["$N1"],
+           "lines_naming_missing": ["sub s0, $N1;"]}
+    rows = [{"question": "q", "kind": "plain", "off": one, "first_ask": one}]
+    s = P.summary(rows, 1)
+    assert s["plain"]["off"]["family"] == {"arithmetic": 1} and s["numbered"]["questions"] == 0
+    assert s["plain"]["first_ask"]["family_by_e_spans"] == {"1 E": {"arithmetic": 1}}

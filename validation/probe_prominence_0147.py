@@ -9,7 +9,10 @@ store's). This probe asks each condition apart, on the store world built as the 
 (``cubby_serve.wd_world.build``): CPU only (the ``wdstore`` process), no model, no card.
 
     python validation/probe_prominence_0147.py --rows validation/logs/claims_0147_fresh_2026-12-26.jsonl \
-        --out validation/logs/prominence_fresh_0147_<date>.json
+        --out validation/logs/prominence_fresh_0147_<date>.json --local <names.local.json> [--code <the freeze>]
+
+``--out`` (committed) keeps each claim's conditions and counts, no name and no label; ``--local`` keeps them too.
+``--code``: the checkout whose code is probed (the read's freeze), ahead of this one on the path.
 """
 from __future__ import annotations
 
@@ -63,11 +66,23 @@ def probe(world, name: str, lang: str) -> dict:
     return {**out, "fails": None if taken in by else "not_in_loop_namesakes"}
 
 
+def bare(g: dict) -> dict:
+    """``g`` without the names: the subject and the candidates' labels go only to the local file."""
+    out = {k: v for k, v in g.items() if k not in ("name", "top4")}
+    if "top4" in g:
+        out["top4"] = [{k: v for k, v in t.items() if k != "label"} for t in g["top4"]]
+    return out
+
+
 def main(argv=None) -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--rows", required=True)
     ap.add_argument("--out", required=True)
+    ap.add_argument("--local", required=True, help="the names and labels too (never committed)")
+    ap.add_argument("--code")
     a = ap.parse_args(argv)
+    if a.code:
+        sys.path.insert(0, str(pathlib.Path(a.code).resolve()))
     from cubby_serve import wd_world
     from cubbyllm.reasoning import claim_prominent as P
     rows = [json.loads(x) for x in open(a.rows, encoding="utf-8")]
@@ -78,8 +93,10 @@ def main(argv=None) -> int:
         fails[str(g["fails"])] = fails.get(str(g["fails"]), 0) + 1
     rep = {"what": "order 0147: item 4's rule, condition by condition, on the fresh set's asked-back names (a probe)",
            "rows": pathlib.Path(a.rows).name, "rule": {"ratio": P.RATIO, "floor": P.FLOOR, "max": P.CANDIDATES_MAX},
-           "fails": fails, "names": got}
-    pathlib.Path(a.out).write_text(json.dumps(rep, ensure_ascii=False, indent=1), encoding="utf-8")
+           "fails": fails}
+    pathlib.Path(a.local).write_text(json.dumps({**rep, "names": got}, ensure_ascii=False, indent=1), encoding="utf-8")
+    pathlib.Path(a.out).write_text(json.dumps({**rep, "claims": [bare(g) for g in got]}, ensure_ascii=False, indent=1),
+                                   encoding="utf-8")
     print(json.dumps(fails))
     return 0
 
