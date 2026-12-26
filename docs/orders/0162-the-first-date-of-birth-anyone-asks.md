@@ -5,7 +5,7 @@ written: 2026-12-25 by Cowork · follows: 0160 (read, not passed, no kill) · hy
 ## Why
 0160 was read once in each arm on a fresh 375 and missed three lines in both, with no kill. The cause is in the path
 its forms hand the question to, and it refuses users today.
-- **The first date of birth asked on a store that holds none is refused.** 0160's 60 date-of-birth rows were the
+- **The first date of birth asked on a store that does not hold the source's label is refused.** 0160's 60 date-of-birth rows were the
   set's first. Each was restated rightly as "What is the date of birth of X?" and its relation was placed on P569.
   The walk found nothing, and the siblings lever then split the tail at its longest held prefix, "date", which is
   P585's alias, and fetched "birth of X": 0 results, 60 of 60, in both arms. Once the store held one date of birth,
@@ -43,6 +43,12 @@ its forms hand the question to, and it refuses users today.
    - 0160's classes again, the controls, and the kill class, with the contracted forms placed so that they reach
      the time check;
    - an unseen class, reported.
+   - **"First ask" means the store a fresh boot gives** (Cowork, 2026-12-25, 22:49, before the freeze, on Code C's
+     22:48 finding). The undo returns to it before each first-ask row. That store already holds the wiki world's
+     statements of these properties under its own nouns: "birth date" (4,754), "birthplace" (3,968), "death date"
+     (3,299) and "place of death" (1,683). It does not hold the source's labels "date of birth", "place of birth" and
+     "date of death". It is the leanest store a person can meet, since the served preset does not change. Each row
+     records the labels its store held before its turn. The Why above was worded "holds none" until this change.
 
 ## Ruling in advance (Cowork, 2026-12-25, on Code C's question 2 of 0160)
 - **`said()` and a refusal's branches.** The branches a refusal shows are what the person sees, so the scorer keeps

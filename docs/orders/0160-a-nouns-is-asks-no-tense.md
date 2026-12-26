@@ -282,6 +282,9 @@ score files on every line.
   restated question was answered after it (the French "En quelle année" rows, 13 and 15 of 15). The dev reads began
   with French rows, so they never met it. The fault is in the path 0160 hands its question to, not in 0160's own
   code, and it is a user's real case: the first date of birth anyone asks.
+  - Corrected 22:49, same day (Code C's finding at 22:48): the store was not empty of dates of birth. The boot
+    store holds the wiki world's 4,754 `BORN_ON` statements under "birth date", an alias of P569. It did not hold
+    the source's own label, "date of birth", and that is the prefix the split missed.
 - **The served arm's "Where was X born?" at 17 of 20:** two refused `retrieval_exhausted` (a walk by name) and one
   `ambiguous_hop` between Vienna and Ottakring.
 - **The unseen class, reported:** in the stage arm "Quelle est la ville de naissance de {S} ?" 10 of 10 and "Quelle
