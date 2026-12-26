@@ -43,3 +43,14 @@ def test_the_three_scores_by_hand():
     assert s["lp_reality_below_fiction"] == 1.0
     by = R.summarize(qs, got)
     assert by["kind/residence"]["facts"] == 1 and by["lang/fr"]["leak_share"] == 0.0
+
+
+def test_run_as_a_file_it_finds_cubbyllm_and_its_neighbours():
+    """The 450M read failed at `from cubbyllm.ops import ...` when run as a file (2026-12-26 05:44)."""
+    import subprocess
+    root = pathlib.Path(__file__).resolve().parents[2]
+    code = ("import runpy, sys; runpy.run_path(sys.argv[1], run_name='x'); import cubbyllm, read_0144_facts; "
+            "print('ok')")
+    r = subprocess.run([sys.executable, "-I", "-c", code, str(root / "validation" / "read_world_leak_0144.py")],
+                       cwd=str(root.parent), capture_output=True, text=True)
+    assert r.returncode == 0 and r.stdout.strip() == "ok", r.stderr[-400:]

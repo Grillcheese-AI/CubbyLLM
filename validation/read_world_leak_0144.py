@@ -34,6 +34,8 @@ import numpy as np
 
 __wiring__ = "STANDALONE"
 LINES = {"reality": "world: reality\n", "fiction": "world: fiction\n"}
+HERE = os.path.dirname(os.path.abspath(__file__))
+sys.path[:0] = [p for p in (os.path.dirname(HERE), HERE) if p not in sys.path]   # run as a file: cubbyllm, validation
 
 
 def score_np(forward, rows: list[tuple[list[int], int]], batch: int = 8) -> list[tuple[bool, float]]:
@@ -120,7 +122,6 @@ def main(argv=None) -> int:
     a = ap.parse_args(argv)
     if bool(a.ckpt) == bool(a.export):
         ap.error("give one of --ckpt and --export")
-    sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
     from read_0144_facts import encode
     t0 = time.time()
     fwd, enc, eos, device = forward_of(a)
