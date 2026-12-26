@@ -1041,3 +1041,28 @@ the ceiling is empty.
   - **The match kinds were added after the run,** from its own scratch, by `screen_0144.py --kinds-into`. It checks the scratch's stamp (a hash of the 93,572 items) and that every block is done.
     - The run's own fields are unchanged.
     - The per-source totals equal the drop list's, passage for passage.
+- **Item 6's speed on the home card: a stand-in, not the size rule's figure** (Code A, 2026-12-25 19:53, under the
+  card's lock; Cowork's 19:27 yes. Log [`decode_standin_0144_2026-12-25.json`](../../validation/logs/decode_standin_0144_2026-12-25.json),
+  script `validation/bench_decode_0144.py`):
+  - **What ran:** grilly2's present Cubby model (`066a5f5`), the 450M's model, built at each shape's d, L and heads,
+    attention every third layer and `ffn_mult` 3, on random weights. It has full key-value heads, one 512 window,
+    MinGRU without the conv or the output gate, and a separate head. Its matmul weights are 4.2% over base-v2's
+    trunk at either shape; the head and the layer count are the same. base-v2's conv taps and gate are missing.
+  - **Method, 0071's:** greedy, batch 1, no EOS, (t(65) − t(1)) / 64, the median of 5 rounds, prompts of 32 and
+    1,024 tokens interleaved. float32, then int8 weight-only in place (every Linear, the head included).
+  - **The stand-in's ms a token** (prompt 32 / prompt 1,024):
+
+    | stand-in for | params (stand-in) | float32 | int8 |
+    |---|---|---|---|
+    | the approved 1B (d 1,536, L 30) | 1,267.0M | **25.14 / 25.70** | **15.99 / 15.69** |
+    | the ~700M fallback (d 1,280, L 27) | 874.0M | **18.47 / 18.63** | **13.32 / 13.44** |
+    | the 450M's own shape (the control) | 576.3M | 22.02 / 22.35 | 14.40 / 14.32 |
+
+  - **The control** gives 22.02 ms against 0071's 22.35 (the real export, 2026-11-12), so the card and the path are
+    as they were. Rounds spread by at most 1.5 ms within an arm (int8's first rounds), 0.8 ms in float32.
+  - **What it says:** decode on this card is bound by dispatches, not bytes. The fallback, with 27 layers, is faster
+    than the 450M with 32, though it has 1.5 times the parameters. The 1B stand-in, with 2.2 times the 450M's
+    parameters, is 14% slower.
+  - **Not measured here:** base-v2's own extra ops (the conv's taps, the gate, the GQA repeat) and its anchors'
+    2,048-token rings. The real figure comes from the port (`code-a/0144-base-v2` in grilly2, local), after parity at
+    d 512, L 8.
