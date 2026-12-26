@@ -1,5 +1,5 @@
 # 0166 — The reply speaks the question's language, whatever the name in it
-status: in progress (Code C, 2026-12-26, 15:16); taker: Code C; the count reported (15:24), waiting on Cowork before anything is built
+status: in progress (Code C, 2026-12-26, 15:16); taker: Code C; the count reported (15:24); built on Cowork's ruling (15:28): the reader and the French twins, off by default (15:52); next: the no-name count, then the counts draw and the floors before the freeze
 written: 2026-12-26 by Cowork · follows: 0147 and 0163 (found on the way) · hypothesis: none (the reply's language)
 
 ## Why

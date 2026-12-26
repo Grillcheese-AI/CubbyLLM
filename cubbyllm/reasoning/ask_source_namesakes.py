@@ -51,7 +51,8 @@ def after_walk(loop, rec: dict, seed: str, learn=None) -> bool:
         rec["namesakes"] = {"rule": "one fits (source)" + (" (label over alias)" if d.get("label") else ""),
                             "item": d["fit"][0], "others": others, "kinds": d["kinds"], "how": d["how"], "cues": d["cues"],
                             "among": d.get("each")}
-        line = also_line(others)
+        from ..speech.reply_lang import of               # order 0166 (CB_REPLY_LANG=1): the record's `lang`
+        line = also_line(others, of(rec))
         if line:
             rec["namesakes"]["also"] = line          # said once the loop's checks have shaped the reply (`also`)
         return True
@@ -93,7 +94,9 @@ def each(loop, rec: dict, seed: str, d: dict, learn) -> bool:
             return lr
         lr = walk()
         ok = bool(lr.result.verified)
-        one = {"answer": lr.result.answer if ok else None, "verified": ok, "reason": None if ok else lr.result.reason}
+        from ..speech.reply_lang import of               # order 0166 (CB_REPLY_LANG=1): the turn's `lang`, here too
+        one = {"answer": lr.result.answer if ok else None, "verified": ok, "reason": None if ok else lr.result.reason,
+               **({"lang": of(rec)} if of(rec) else {})}
         if hasattr(loop, "_checked"):
             loop._checked(question, lr, one, again=walk)
         ok = bool(one["verified"])
@@ -114,7 +117,9 @@ def each(loop, rec: dict, seed: str, d: dict, learn) -> bool:
         rec.update(answer=a["answer"], reply=f"{a['said']}.", verified=True, reason=None, trace=a["trace"],
                    namesakes={"rule": "agree (source)", **base})
     else:
-        said = "; ".join(f"{a['label']}: {a['said'] if a['verified'] else 'I do not know'}" for a in answers)
+        from ..speech.reply_lang import line, of         # order 0166 (CB_REPLY_LANG=1); off: English, as it was
+        no = line("dont_know_item", of(rec))
+        said = "; ".join(f"{a['label']}: {a['said'] if a['verified'] else no}" for a in answers)
         rec.update(answer=said, reply=f"{said}.", verified=True, reason=None, trace=[f for a in good for f in a["trace"]],
                    namesakes={"rule": "several fit (source)", **base})
     rec.pop("clarify", None), rec.pop("candidates", None), rec.pop("refused", None)

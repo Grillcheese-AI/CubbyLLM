@@ -154,10 +154,11 @@ def check(loop, question: str, lr, rec: dict) -> bool:
     why = "the worlds disagree on it" if one_item else "the name may not place the subject"
     refused = {"answer": lr.result.answer, "pid": pid, "verified_answers": values, "why": why}
     from cubbyllm.speech.identity import guess_lang
+    from cubbyllm.speech.reply_lang import of                # order 0166 (CB_REPLY_LANG=1): the record's one `lang`
     from .worlds_agree_say import line                       # item 1b: the person sees it
     rec.update(answer=None, verified=False, reason=reason, refused=refused,
                branches=[{"via": [{"hop": hop, "object": v}], "status": "verified", "answer": v} for v in values],
-               reply=line(reason, [(v, w) for v, w, _k in shown], other, guess_lang(question or "")))
+               reply=line(reason, [(v, w) for v, w, _k in shown], other, of(rec, question) or guess_lang(question or "")))
     return True
 
 

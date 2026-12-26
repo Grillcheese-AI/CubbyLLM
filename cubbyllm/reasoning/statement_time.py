@@ -251,7 +251,9 @@ def say_ended(loop, question: str, lr, rec: dict) -> bool:
         return False
     i = question.lower().find(h.triple.subj.lower())                # the subject as the asker wrote it
     subj = question[i:i + len(h.triple.subj)] if i >= 0 else h.triple.subj
-    lang = "fr" if tense_fr(question) and not re.search(r"\b(is|are|was|were|what|who|which)\b", question, re.I) else "en"
+    from ..speech.reply_lang import of                  # order 0166 (CB_REPLY_LANG=1): the record's one `lang`
+    lang = of(rec, question) or ("fr" if tense_fr(question) and not re.search(r"\b(is|are|was|were|what|who|which)\b",
+                                                                          question, re.I) else "en")
     rec["ended"] = {"end": w["end"], "with": w.get("ended_with", "statement")}
     if w["end"] == "?":
         ask = "Cela a pris fin. De quelle époque parlez-vous ?" if lang == "fr" else "That has ended. Which time do you mean?"

@@ -140,7 +140,9 @@ def check(loop, question: str, lr, rec: dict) -> bool:
         for q, lab in path:
             facts.append(f"{lab} is the located in the administrative territorial entity of {subj}")
             subj = lab
-        rec.update(answer=path[-1][1], reply=f"{path[-1][1]}, where {value} is.", trace=list(rec.get("trace") or []) + facts,
+        from ..speech.reply_lang import line, of          # order 0166 (CB_REPLY_LANG=1); off: the English line
+        rec.update(answer=path[-1][1], reply=line("class", of(rec, question)).format(x=path[-1][1], v=value),
+                   trace=list(rec.get("trace") or []) + facts,
                    class_walk={"from": value, "path": [q for q, _l in path], "class": cw[0]})
         return False
     rec.update(answer=None, verified=False, reason="class_mismatch",
