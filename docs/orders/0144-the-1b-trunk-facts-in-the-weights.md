@@ -1125,3 +1125,28 @@ is written here before the port's bench gives the real figure.
     ops on the 20 MinGRU layers (the conv's step, the gate, the projection's narrows) each add a dispatch, on a
     card where decode speed follows dispatches. The lever, fusing the conv step and splitting the projection once,
     comes next on the same branch, parity first. It reports beside this figure and does not re-judge it.
+- **The lever: the MinGRU step as one fused kernel, read beside the line's figure** (Code A, 2026-12-25 21:35-21:38,
+  under the card's lock. Log [`decode_base_v2_fused_0144_2026-12-25.json`](../../validation/logs/decode_base_v2_fused_0144_2026-12-25.json)):
+  - **What changed:** grilly2 `ec840b7`, on `c7ae6f5`'s port, on the local branch.
+    - The conv, the recurrence and the gate run as one `_C.fused` kernel, the graph `grilly.compile` builds, with
+      its node list built once per layer.
+    - The past values are a list per layer, so the shift copies nothing, and the taps are read once.
+    - The step is the projection, four reads and that kernel, where it was about 33 ops.
+    - The 450M's own path is unchanged.
+  - **Parity before it:** CubbyLLM's export test through the port (`2d89cf28`) gives the same largest differences
+    as the op-by-op step, to the digits printed (d 512, L 8: decode against the forward 6.60e-4). grilly2's tests
+    pass: 9 for base-v2 (two new: selected rows, and later tokens reuse the step's kernel) and the 450M's 31.
+  - **Quiet:** warned at 21:34, after Code C's seat diagnostic. Nothing else ran from 21:35:54 to 21:38:12. The
+    control gave 22.38 ms, as at 21:15.
+  - **ms a token** (prompt 32 / prompt 1,024; ratio to the control's float32 at 1,024), with the line's read
+    beside it:
+
+    | shape | float32, fused | float32, line's read | int8, fused | int8, line's read |
+    |---|---|---|---|---|
+    | the approved 1B | **26.17 / 26.65 (1.19)** | 31.78 / 31.97 (1.43) | **18.28 / 18.02 (0.81)** | 24.28 / 24.48 (1.09) |
+    | the ~700M fallback | 19.93 / 19.76 (0.88) | 24.62 / 25.09 (1.12) | 15.33 / 15.49 (0.69) | 20.72 / 20.44 (0.91) |
+    | the 450M's shape (control) | 22.46 / 22.38 (1.00) | 21.97 / 22.38 (1.00) | 15.06 / 14.74 | 15.14 / 14.91 |
+
+  - **What it says:** the fused step takes 5.3 ms a token off the 1B in float32 (17%) and 6.5 ms in int8 (26%).
+    In int8 the 1B decodes faster than the 450M does in float32 today. It does not re-judge the line; the line was
+    read at 21:15 and is met.
