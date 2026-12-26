@@ -56,12 +56,13 @@ COMPLETE = re.compile(r"[\s,(]+(?:the\s+)?complete\b.*$", re.I)
 ARTICLE = re.compile(r"^(?:the|an?|les?|la|un|une)\s+|^l\u2019|^l'", re.I)
 
 
-def titles(raw: str) -> list[str]:
+def titles(raw: str, comma: bool = True) -> list[str]:
     """A catalog title's forms to look up, in order: its first part (to a ``;`` or ``:``, as before), then without a
-    volume or "Complete", then without a leading article (Cowork 03:43: better matching first)."""
+    volume or "Complete", then without a leading article (Cowork 03:43: better matching first); last, the part
+    before a comma, a subtitle cut (the one pass of 04:37: tried only after the others)."""
     head = raw.split("\n")[0].split(";")[0].split(":")[0].strip()
     out = []
-    for t in (head, COMPLETE.sub("", VOLUME.sub("", head))):
+    for t in (head, COMPLETE.sub("", VOLUME.sub("", head))) + ((head.split(",")[0],) if comma else ()):
         for u in (t, ARTICLE.sub("", t)):
             u = u.strip(" ,.-\u2014\u2013")
             if len(u) >= 2 and u not in out:
@@ -69,18 +70,34 @@ def titles(raw: str) -> list[str]:
     return out
 
 
-def match(st, w: dict) -> str | None:
-    """The first item a title form names whose author (P50, else P170) carries a catalog author's surname, in English,
-    French or ``mul``; every hit the store has for the form, in id order."""
+def by_author(st, q: str, surnames: set[str], aliases: bool = False) -> bool:
+    """Does ``q``'s author (P50, else P170) carry a catalog author's surname: in its English or French label, or,
+    with ``aliases``, in any of its labels and aliases in English, French or ``mul`` (its other labels)."""
+    by = st.items(q, 50) or st.items(q, 170)
+    if not aliases:
+        return any(s in fold(lab or "") for lg in ("en", "fr") for lab in st.labels(by, lg).values() for s in surnames)
+    return any(s in fold(t) for a in by for ts in all_names(st.get(a)).values() for t in ts for s in surnames)
+
+
+def match(st, w: dict, why: collections.Counter | None = None) -> str | None:
+    """The first item a title form names whose author carries a catalog author's surname; every hit the store has
+    for the form, in id order. The one pass of 04:37 is tried only where the earlier rules found nothing: a hit's
+    edition-or-translation link (P629) leads to its work, then an author's other labels count. A hit that is an
+    edition stands for its work under every rule (the characters hang on the work)."""
     surnames = {fold(a.split(",")[0]).strip() for a in w["authors"].split(";") if a.strip()} - {""}
     if not surnames:
         return None
-    for title in titles(w["title"]):
-        for h in (st.ask({"op": "name", "text": title}) or {}).get("hits", [])[:200]:
-            q = h["id"] if isinstance(h, dict) else h[0]
-            by = st.items(q, 50) or st.items(q, 170)
-            if any(s in fold(lab or "") for lg in ("en", "fr") for lab in st.labels(by, lg).values() for s in surnames):
-                return q
+    old = titles(w["title"], comma=False)
+    hits = {t: [h["id"] if isinstance(h, dict) else h[0]
+                for h in (st.ask({"op": "name", "text": t}) or {}).get("hits", [])[:200]] for t in titles(w["title"])}
+    for rule, editions, aliases in (("label", False, False), ("translation", True, False), ("author_alias", True, True)):
+        for t, qs in hits.items():
+            for q in qs:
+                if any(by_author(st, c, surnames, aliases) for c in [q] + (st.items(q, 629) if editions else [])):
+                    if why is not None:
+                        why[rule] += 1
+                        why["comma_form"] += t not in old
+                    return (st.items(q, 629) or [q])[0]
     return None
 
 
@@ -167,7 +184,7 @@ def candidates(out: str, items_path: str | None = None, log: str | None = None, 
     n, rows = collections.Counter(), []
     for w in works(value("CUBBY_DATASETS"), cat):
         n["works"] += 1
-        wq = match(st, w)
+        wq = match(st, w, n)
         if not wq:
             continue
         n["works_matched"] += 1

@@ -1496,8 +1496,23 @@ is written here before the port's bench gives the real figure.
       - **A fresh seeded 15 after the rule:** 8 state the fact (was 3, 6, 3 and 3 of 15 a band). Of the other 7,
         4 have another pair's word (one of them also a namesake: the elder of two who share a name), and 3 a word
         without this relation ("abode", "house", "the marriage" objected to).
-    - **Under 100: no draw** (Cowork, 03:43 and 04:13). The count went to Cowork at 04:35. Neither the window nor
+    - **Under 100: no draw** (Cowork, 03:43 and 04:13). The count went to Cowork at 04:32. Neither the window nor
       the rule changes. The shards are already the full cache, so the way to grow is more works matched.
+    - **Cowork's ruling** (04:37): (a), with one pass of (b), and no (c). The world leak is reported, not judged, so
+      it needs an honest interval, not 100 facts. No hand list. Every fact that passes is the set, with no draw.
+    - **The one pass of title forms, written before it was applied** (`world_leak_works_0144.match`). Each new rule
+      is tried only where the earlier ones found nothing, so no earlier match moves:
+      - **a subtitle after a comma:** the part before the first comma, as the last title form;
+      - **a translated title:** a hit that is an edition or translation (P629) leads to its work, where the
+        characters are. This applies under every rule: an edition matched before gave no characters.
+      - **the author's other labels:** the author's aliases in English, French and `mul` count, so a
+        transliterated surname matches ("Dostoyevsky" in the catalog, "Dostoevsky" as the label).
+      - Made cases (`tests/builders/test_world_leak_works_0144.py`, 4 new):
+        - the comma form comes last, and adds nothing where the title has no subtitle;
+        - a translation's item leads to its work, also when the edition names the author;
+        - an author's other label counts only after the earlier rules;
+        - an old match does not move.
+      - The candidates run counts the works each rule adds (`label`, `translation`, `author_alias`, `comma_form`).
   - **Fictional entities in the reality shards, and the dev facts redrawn** (Cowork 2026-12-26 01:37; Code A,
     01:45; `validation/builders/fiction_in_reality_0144.py`, log
     [`fiction_in_reality_0144_2026-12-26.json`](../../validation/logs/fiction_in_reality_0144_2026-12-26.json)):
