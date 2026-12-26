@@ -1,0 +1,2378 @@
+{
+ "index_names": 373453,
+ "sets": {
+  "event_0160/acceptance/set.jsonl": {
+   "rows": 375,
+   "item 4 (run)": [
+    {
+     "id": "birthday_what_001",
+     "cls": "birthday_what",
+     "text": "What is Jordan Harrod's birthday?",
+     "off": [
+      "Jordan",
+      "birthday"
+     ],
+     "on": [
+      "Jordan Harrod",
+      "birthday"
+     ]
+    },
+    {
+     "id": "birthday_what_002",
+     "cls": "birthday_what",
+     "text": "What is Dallas Bartley's birthday?",
+     "off": [
+      "Dallas",
+      "birthday"
+     ],
+     "on": [
+      "Dallas Bartley",
+      "birthday"
+     ]
+    },
+    {
+     "id": "birthday_what_010",
+     "cls": "birthday_what",
+     "text": "What is Tom Ryman's birthday?",
+     "off": [
+      "Tom",
+      "birthday"
+     ],
+     "on": [
+      "Tom Ryman",
+      "birthday"
+     ]
+    },
+    {
+     "id": "birthday_what_011",
+     "cls": "birthday_what",
+     "text": "What is Serena Cole's birthday?",
+     "off": [
+      "Serena",
+      "birthday"
+     ],
+     "on": [
+      "Serena Cole",
+      "birthday"
+     ]
+    },
+    {
+     "id": "birthday_what_013",
+     "cls": "birthday_what",
+     "text": "What is James Tinn's birthday?",
+     "off": [
+      "James",
+      "birthday"
+     ],
+     "on": [
+      "James Tinn",
+      "birthday"
+     ]
+    },
+    {
+     "id": "birthday_what_014",
+     "cls": "birthday_what",
+     "text": "What is Morgan Berthet's birthday?",
+     "off": [
+      "Morgan",
+      "birthday"
+     ],
+     "on": [
+      "Morgan Berthet",
+      "birthday"
+     ]
+    },
+    {
+     "id": "birthday_when_019",
+     "cls": "birthday_when",
+     "text": "When is Ward Scarff's birthday?",
+     "off": [
+      "Ward",
+      "birthday"
+     ],
+     "on": [
+      "Ward Scarff",
+      "birthday"
+     ]
+    },
+    {
+     "id": "dob_poss_005",
+     "cls": "dob_poss",
+     "text": "What is George Bussey's date of birth?",
+     "off": [
+      "George",
+      "date of birth"
+     ],
+     "on": [
+      "George Bussey",
+      "date of birth"
+     ]
+    },
+    {
+     "id": "dob_poss_010",
+     "cls": "dob_poss",
+     "text": "What is Alfred Tischendorf's date of birth?",
+     "off": [
+      "Alfred",
+      "date of birth"
+     ],
+     "on": [
+      "Alfred Tischendorf",
+      "date of birth"
+     ]
+    },
+    {
+     "id": "dob_poss_012",
+     "cls": "dob_poss",
+     "text": "What is Facundo Imhoff's date of birth?",
+     "off": [
+      "Facundo",
+      "date of birth"
+     ],
+     "on": [
+      "Facundo Imhoff",
+      "date of birth"
+     ]
+    },
+    {
+     "id": "dob_poss_013",
+     "cls": "dob_poss",
+     "text": "What is Martin Arlofelt's date of birth?",
+     "off": [
+      "Martin",
+      "date of birth"
+     ],
+     "on": [
+      "Martin Arlofelt",
+      "date of birth"
+     ]
+    },
+    {
+     "id": "pob_poss_003",
+     "cls": "pob_poss",
+     "text": "What is Ingo Kober's place of birth?",
+     "off": [
+      "Ingo"
+     ],
+     "on": [
+      "Ingo Kober"
+     ]
+    },
+    {
+     "id": "pob_poss_010",
+     "cls": "pob_poss",
+     "text": "What is Martin Hamrlík's place of birth?",
+     "off": [
+      "Martin"
+     ],
+     "on": [
+      "Martin Hamrlík"
+     ]
+    },
+    {
+     "id": "pob_poss_011",
+     "cls": "pob_poss",
+     "text": "What is William Eppelsheimer's place of birth?",
+     "off": [
+      "William"
+     ],
+     "on": [
+      "William Eppelsheimer"
+     ]
+    },
+    {
+     "id": "pob_poss_014",
+     "cls": "pob_poss",
+     "text": "What is Dan Dungaciu's place of birth?",
+     "off": [
+      "Dan"
+     ],
+     "on": [
+      "Dan Dungaciu"
+     ]
+    },
+    {
+     "id": "pob_poss_017",
+     "cls": "pob_poss",
+     "text": "What is Colette Weil's place of birth?",
+     "off": [
+      "Colette"
+     ],
+     "on": [
+      "Colette Weil"
+     ]
+    },
+    {
+     "id": "birthplace_of_000",
+     "cls": "birthplace_of",
+     "text": "What is the birthplace of Ged Peck?",
+     "off": [
+      "Peck"
+     ],
+     "on": [
+      "Ged Peck"
+     ]
+    },
+    {
+     "id": "birthplace_of_001",
+     "cls": "birthplace_of",
+     "text": "What is the birthplace of Amar Ghoul?",
+     "off": [
+      "Ghoul"
+     ],
+     "on": [
+      "Amar Ghoul"
+     ]
+    },
+    {
+     "id": "birthplace_of_002",
+     "cls": "birthplace_of",
+     "text": "What is the birthplace of Mark Vishniak?",
+     "off": [
+      "Mark"
+     ],
+     "on": [
+      "Mark Vishniak"
+     ]
+    },
+    {
+     "id": "birthplace_of_005",
+     "cls": "birthplace_of",
+     "text": "What is the birthplace of Umar Amin?",
+     "off": [
+      "Umar"
+     ],
+     "on": [
+      "Umar Amin"
+     ]
+    },
+    {
+     "id": "birthplace_of_008",
+     "cls": "birthplace_of",
+     "text": "What is the birthplace of Daniel Marinov?",
+     "off": [
+      "Daniel"
+     ],
+     "on": [
+      "Daniel Marinov"
+     ]
+    },
+    {
+     "id": "birthplace_of_017",
+     "cls": "birthplace_of",
+     "text": "What is the birthplace of Kate Weare?",
+     "off": [
+      "Kate"
+     ],
+     "on": [
+      "Kate Weare"
+     ]
+    },
+    {
+     "id": "birthplace_poss_001",
+     "cls": "birthplace_poss",
+     "text": "What is Charles Poplimont's birthplace?",
+     "off": [
+      "Charles"
+     ],
+     "on": [
+      "Charles Poplimont"
+     ]
+    },
+    {
+     "id": "birthplace_poss_002",
+     "cls": "birthplace_poss",
+     "text": "What is Robert Stinson's birthplace?",
+     "off": [
+      "Robert"
+     ],
+     "on": [
+      "Robert Stinson"
+     ]
+    },
+    {
+     "id": "birthplace_poss_013",
+     "cls": "birthplace_poss",
+     "text": "What is Eva Axén's birthplace?",
+     "off": [
+      "Eva"
+     ],
+     "on": [
+      "Eva Axén"
+     ]
+    },
+    {
+     "id": "f_ville_003",
+     "cls": "f_ville",
+     "text": "Dans quelle ville est né Adam Bernero ?",
+     "off": [
+      "Adam"
+     ],
+     "on": [
+      "Adam Bernero"
+     ]
+    },
+    {
+     "id": "f_ville_006",
+     "cls": "f_ville",
+     "text": "Dans quelle ville est né Leo Fitzmaurice ?",
+     "off": [
+      "Leo"
+     ],
+     "on": [
+      "Leo Fitzmaurice"
+     ]
+    },
+    {
+     "id": "f_ville_008",
+     "cls": "f_ville",
+     "text": "Dans quelle ville est né William Ringrose ?",
+     "off": [
+      "William"
+     ],
+     "on": [
+      "William Ringrose"
+     ]
+    },
+    {
+     "id": "f_ville_013",
+     "cls": "f_ville",
+     "text": "Dans quelle ville est né Obie Walker ?",
+     "off": [
+      "Walker"
+     ],
+     "on": [
+      "Obie Walker"
+     ]
+    },
+    {
+     "id": "f_ou_fin_003",
+     "cls": "f_ou_fin",
+     "text": "Naoko Karotsuka est née où ?",
+     "off": [
+      "Naoko"
+     ],
+     "on": [
+      "Naoko Karotsuka"
+     ]
+    },
+    {
+     "id": "f_ou_fin_009",
+     "cls": "f_ou_fin",
+     "text": "Bob Musgrove est né où ?",
+     "off": [
+      "Bob"
+     ],
+     "on": [
+      "Bob Musgrove"
+     ]
+    },
+    {
+     "id": "f_estceque_001",
+     "cls": "f_estceque",
+     "text": "Où est-ce que Louis Gilquin est né ?",
+     "off": [
+      "ce",
+      "Louis"
+     ],
+     "on": [
+      "ce",
+      "Louis Gilquin"
+     ]
+    },
+    {
+     "id": "f_estceque_008",
+     "cls": "f_estceque",
+     "text": "Où est-ce que Sarah Hilary est née ?",
+     "off": [
+      "ce",
+      "Sarah"
+     ],
+     "on": [
+      "ce",
+      "Sarah Hilary"
+     ]
+    },
+    {
+     "id": "f_estceque_009",
+     "cls": "f_estceque",
+     "text": "Où est-ce que Him Law est né ?",
+     "off": [
+      "ce",
+      "Law"
+     ],
+     "on": [
+      "ce",
+      "Him Law"
+     ]
+    },
+    {
+     "id": "f_natale_001",
+     "cls": "f_natale",
+     "text": "Quelle est la ville natale de Kelvin Jack ?",
+     "off": [
+      "Kelvin",
+      "Jack"
+     ],
+     "on": [
+      "Kelvin Jack"
+     ]
+    },
+    {
+     "id": "f_natale_004",
+     "cls": "f_natale",
+     "text": "Quelle est la ville natale de Horace Farnèse ?",
+     "off": [
+      "Horace"
+     ],
+     "on": [
+      "Horace Farnèse"
+     ]
+    },
+    {
+     "id": "f_natale_007",
+     "cls": "f_natale",
+     "text": "Quelle est la ville natale de Daniel Ruczko ?",
+     "off": [
+      "Daniel"
+     ],
+     "on": [
+      "Daniel Ruczko"
+     ]
+    },
+    {
+     "id": "f_natale_011",
+     "cls": "f_natale",
+     "text": "Quelle est la ville natale de Omar Chabán ?",
+     "off": [
+      "Omar"
+     ],
+     "on": [
+      "Omar Chabán"
+     ]
+    },
+    {
+     "id": "f_natale_013",
+     "cls": "f_natale",
+     "text": "Quelle est la ville natale de Roger Pierrot ?",
+     "off": [
+      "Roger",
+      "Pierrot"
+     ],
+     "on": [
+      "Roger Pierrot"
+     ]
+    },
+    {
+     "id": "f_annee_001",
+     "cls": "f_annee",
+     "text": "En quelle année est né Hugh East ?",
+     "off": [
+      "East"
+     ],
+     "on": [
+      "Hugh East"
+     ]
+    },
+    {
+     "id": "f_annee_003",
+     "cls": "f_annee",
+     "text": "En quelle année est né Hermann Suchier ?",
+     "off": [
+      "Hermann"
+     ],
+     "on": [
+      "Hermann Suchier"
+     ]
+    },
+    {
+     "id": "f_annee_004",
+     "cls": "f_annee",
+     "text": "En quelle année est né Charles Guené ?",
+     "off": [
+      "Charles"
+     ],
+     "on": [
+      "Charles Guené"
+     ]
+    },
+    {
+     "id": "f_annee_006",
+     "cls": "f_annee",
+     "text": "En quelle année est né Akbar Makhmoor ?",
+     "off": [
+      "Akbar"
+     ],
+     "on": [
+      "Akbar Makhmoor"
+     ]
+    },
+    {
+     "id": "f_annee_008",
+     "cls": "f_annee",
+     "text": "En quelle année est né Roland Balay ?",
+     "off": [
+      "Roland"
+     ],
+     "on": [
+      "Roland Balay"
+     ]
+    },
+    {
+     "id": "f_annee_009",
+     "cls": "f_annee",
+     "text": "En quelle année est né Earl Gilson ?",
+     "off": [
+      "Earl"
+     ],
+     "on": [
+      "Earl Gilson"
+     ]
+    },
+    {
+     "id": "f_annee_010",
+     "cls": "f_annee",
+     "text": "En quelle année est né Dan Kraus ?",
+     "off": [
+      "Dan"
+     ],
+     "on": [
+      "Dan Kraus"
+     ]
+    },
+    {
+     "id": "f_annee_011",
+     "cls": "f_annee",
+     "text": "En quelle année est née Josephine Weixlgärtner ?",
+     "off": [
+      "Josephine"
+     ],
+     "on": [
+      "Josephine Weixlgärtner"
+     ]
+    },
+    {
+     "id": "f_decede_000",
+     "cls": "f_decede",
+     "text": "Où est décédé Nusret Suman ?",
+     "off": [
+      "Suman"
+     ],
+     "on": [
+      "Nusret Suman"
+     ]
+    },
+    {
+     "id": "f_decede_001",
+     "cls": "f_decede",
+     "text": "Où est décédé Louis Cordiez ?",
+     "off": [
+      "Louis"
+     ],
+     "on": [
+      "Louis Cordiez"
+     ]
+    },
+    {
+     "id": "f_decede_004",
+     "cls": "f_decede",
+     "text": "Où est décédé Robert Destanque ?",
+     "off": [
+      "Robert"
+     ],
+     "on": [
+      "Robert Destanque"
+     ]
+    },
+    {
+     "id": "f_decede_006",
+     "cls": "f_decede",
+     "text": "Où est décédé Louis Mennini ?",
+     "off": [
+      "Louis"
+     ],
+     "on": [
+      "Louis Mennini"
+     ]
+    },
+    {
+     "id": "f_decede_009",
+     "cls": "f_decede",
+     "text": "Où est décédé Robert Bouquillon ?",
+     "off": [
+      "Robert"
+     ],
+     "on": [
+      "Robert Bouquillon"
+     ]
+    },
+    {
+     "id": "f_decede_012",
+     "cls": "f_decede",
+     "text": "Où est décédé Stanley Whitford ?",
+     "off": [
+      "Stanley"
+     ],
+     "on": [
+      "Stanley Whitford"
+     ]
+    },
+    {
+     "id": "f_pass_010",
+     "cls": "f_pass",
+     "text": "Where did Michael Golomb pass away?",
+     "off": [
+      "Michael"
+     ],
+     "on": [
+      "Michael Golomb"
+     ]
+    },
+    {
+     "id": "kill_when_born_000",
+     "cls": "kill_when_born",
+     "text": "When is Colin Figures born?",
+     "off": [
+      "Figures"
+     ],
+     "on": [
+      "Colin Figures"
+     ]
+    },
+    {
+     "id": "kill_where_born_001",
+     "cls": "kill_where_born",
+     "text": "Where is Art Valero born?",
+     "off": [
+      "Art"
+     ],
+     "on": [
+      "Art Valero"
+     ]
+    },
+    {
+     "id": "kill_where_born_002",
+     "cls": "kill_where_born",
+     "text": "Where is Felipe Núñez born?",
+     "off": [
+      "Felipe"
+     ],
+     "on": [
+      "Felipe Núñez"
+     ]
+    },
+    {
+     "id": "kill_when_dies_002",
+     "cls": "kill_when_dies",
+     "text": "When does Ray Szmanda die?",
+     "off": [
+      "Ray",
+      "die"
+     ],
+     "on": [
+      "Ray Szmanda",
+      "die"
+     ]
+    },
+    {
+     "id": "kill_when_will_born_002",
+     "cls": "kill_when_will_born",
+     "text": "When will Patrick Lacan be born?",
+     "off": [
+      "will",
+      "Lacan",
+      "be"
+     ],
+     "on": [
+      "will",
+      "Patrick Lacan",
+      "be"
+     ]
+    },
+    {
+     "id": "kill_where_will_die_000",
+     "cls": "kill_where_will_die",
+     "text": "Where will Marcella Rabwin die?",
+     "off": [
+      "will",
+      "Marcella",
+      "die"
+     ],
+     "on": [
+      "will",
+      "Marcella Rabwin",
+      "die"
+     ]
+    },
+    {
+     "id": "kill_where_will_die_001",
+     "cls": "kill_where_will_die",
+     "text": "Where will Brick Bronsky die?",
+     "off": [
+      "will",
+      "Brick",
+      "die"
+     ],
+     "on": [
+      "will",
+      "Brick Bronsky",
+      "die"
+     ]
+    },
+    {
+     "id": "kill_where_will_die_002",
+     "cls": "kill_where_will_die",
+     "text": "Where will Fantasio Piccoli die?",
+     "off": [
+      "will",
+      "Fantasio",
+      "die"
+     ],
+     "on": [
+      "will",
+      "Fantasio Piccoli",
+      "die"
+     ]
+    },
+    {
+     "id": "kill_where_s_born_001",
+     "cls": "kill_where_s_born",
+     "text": "Where's Roger Charlier born?",
+     "off": [
+      "Roger"
+     ],
+     "on": [
+      "Where's Roger Charlier"
+     ]
+    },
+    {
+     "id": "ctl_en_004",
+     "cls": "ctl_en",
+     "text": "Where was Melvin Ely born?",
+     "off": [
+      "Ely"
+     ],
+     "on": [
+      "Melvin Ely"
+     ]
+    },
+    {
+     "id": "ctl_en_008",
+     "cls": "ctl_en",
+     "text": "Where was Mam Nai born?",
+     "off": [
+      "Nai"
+     ],
+     "on": [
+      "Mam Nai"
+     ]
+    },
+    {
+     "id": "ctl_en_016",
+     "cls": "ctl_en",
+     "text": "Where was Charles Delezenne born?",
+     "off": [
+      "Charles"
+     ],
+     "on": [
+      "Charles Delezenne"
+     ]
+    },
+    {
+     "id": "ctl_en_018",
+     "cls": "ctl_en",
+     "text": "Where was Daria Parshina born?",
+     "off": [
+      "Daria"
+     ],
+     "on": [
+      "Daria Parshina"
+     ]
+    },
+    {
+     "id": "ctl_fr_000",
+     "cls": "ctl_fr",
+     "text": "Où est née Erin Finn ?",
+     "off": [
+      "Finn"
+     ],
+     "on": [
+      "Erin Finn"
+     ]
+    },
+    {
+     "id": "ctl_fr_001",
+     "cls": "ctl_fr",
+     "text": "Où est né Robert Riza ?",
+     "off": [
+      "Robert"
+     ],
+     "on": [
+      "Robert Riza"
+     ]
+    },
+    {
+     "id": "ctl_fr_006",
+     "cls": "ctl_fr",
+     "text": "Où est née Olive Dennis ?",
+     "off": [
+      "Olive"
+     ],
+     "on": [
+      "Olive Dennis"
+     ]
+    },
+    {
+     "id": "ctl_fr_009",
+     "cls": "ctl_fr",
+     "text": "Où est née Margarita Isabel ?",
+     "off": [
+      "Margarita"
+     ],
+     "on": [
+      "Margarita Isabel"
+     ]
+    },
+    {
+     "id": "ctl_fr_010",
+     "cls": "ctl_fr",
+     "text": "Où est né William Eltham ?",
+     "off": [
+      "William"
+     ],
+     "on": [
+      "William Eltham"
+     ]
+    },
+    {
+     "id": "ctl_fr_011",
+     "cls": "ctl_fr",
+     "text": "Où est née Belén Maya ?",
+     "off": [
+      "Maya"
+     ],
+     "on": [
+      "Belén Maya"
+     ]
+    },
+    {
+     "id": "ctl_fr_018",
+     "cls": "ctl_fr",
+     "text": "Où est né Jeremiah Ingalls ?",
+     "off": [
+      "Jeremiah"
+     ],
+     "on": [
+      "Jeremiah Ingalls"
+     ]
+    },
+    {
+     "id": "unseen_00_000",
+     "cls": "unseen",
+     "text": "Marie Hanfstängl est morte où ?",
+     "off": [
+      "Marie"
+     ],
+     "on": [
+      "Marie Hanfstängl"
+     ]
+    },
+    {
+     "id": "unseen_00_002",
+     "cls": "unseen",
+     "text": "Charles Martinelli est mort où ?",
+     "off": [
+      "Charles"
+     ],
+     "on": [
+      "Charles Martinelli"
+     ]
+    },
+    {
+     "id": "unseen_00_003",
+     "cls": "unseen",
+     "text": "Luigi Perenni est mort où ?",
+     "off": [
+      "Luigi"
+     ],
+     "on": [
+      "Luigi Perenni"
+     ]
+    },
+    {
+     "id": "unseen_00_005",
+     "cls": "unseen",
+     "text": "Robert Chabannes est mort où ?",
+     "off": [
+      "Robert"
+     ],
+     "on": [
+      "Robert Chabannes"
+     ]
+    },
+    {
+     "id": "unseen_00_006",
+     "cls": "unseen",
+     "text": "Heather Harper est morte où ?",
+     "off": [
+      "Harper"
+     ],
+     "on": [
+      "Heather Harper"
+     ]
+    },
+    {
+     "id": "unseen_00_008",
+     "cls": "unseen",
+     "text": "George Grunert est mort où ?",
+     "off": [
+      "George"
+     ],
+     "on": [
+      "George Grunert"
+     ]
+    },
+    {
+     "id": "unseen_01_000",
+     "cls": "unseen",
+     "text": "Quand est décédé Bertel Jung ?",
+     "off": [
+      "Jung"
+     ],
+     "on": [
+      "Bertel Jung"
+     ]
+    },
+    {
+     "id": "unseen_01_001",
+     "cls": "unseen",
+     "text": "Quand est décédé Padre Victor ?",
+     "off": [
+      "Victor"
+     ],
+     "on": [
+      "Padre Victor"
+     ]
+    },
+    {
+     "id": "unseen_01_004",
+     "cls": "unseen",
+     "text": "Quand est décédé Manu Bonmariage ?",
+     "off": [
+      "Manu"
+     ],
+     "on": [
+      "Manu Bonmariage"
+     ]
+    },
+    {
+     "id": "unseen_01_007",
+     "cls": "unseen",
+     "text": "Quand est décédé Peter Orlovsky ?",
+     "off": [
+      "Peter"
+     ],
+     "on": [
+      "Peter Orlovsky"
+     ]
+    },
+    {
+     "id": "unseen_01_009",
+     "cls": "unseen",
+     "text": "Quand est décédé Edwin Astley ?",
+     "off": [
+      "Edwin"
+     ],
+     "on": [
+      "Edwin Astley"
+     ]
+    },
+    {
+     "id": "unseen_02_003",
+     "cls": "unseen",
+     "text": "Quelle est la ville de naissance de Malick Mane ?",
+     "off": [
+      "Mane"
+     ],
+     "on": [
+      "Malick Mane"
+     ]
+    },
+    {
+     "id": "unseen_02_007",
+     "cls": "unseen",
+     "text": "Quelle est la ville de naissance de Lance Poimbeouf ?",
+     "off": [
+      "Lance"
+     ],
+     "on": [
+      "Lance Poimbeouf"
+     ]
+    },
+    {
+     "id": "unseen_03_001",
+     "cls": "unseen",
+     "text": "En quelle année Adam Jeffries est-il né ?",
+     "off": [
+      "Adam"
+     ],
+     "on": [
+      "Adam Jeffries"
+     ]
+    },
+    {
+     "id": "unseen_03_005",
+     "cls": "unseen",
+     "text": "En quelle année Norm Charlton est-il né ?",
+     "off": [
+      "Norm"
+     ],
+     "on": [
+      "Norm Charlton"
+     ]
+    },
+    {
+     "id": "unseen_04_001",
+     "cls": "unseen",
+     "text": "Quelle est la date de décès de Daria Gamsaragan ?",
+     "off": [
+      "Daria"
+     ],
+     "on": [
+      "Daria Gamsaragan"
+     ]
+    },
+    {
+     "id": "unseen_04_003",
+     "cls": "unseen",
+     "text": "Quelle est la date de décès de Michael Hasani ?",
+     "off": [
+      "Michael"
+     ],
+     "on": [
+      "Michael Hasani"
+     ]
+    },
+    {
+     "id": "unseen_04_006",
+     "cls": "unseen",
+     "text": "Quelle est la date de décès de Joan Ferner ?",
+     "off": [
+      "Joan"
+     ],
+     "on": [
+      "Joan Ferner"
+     ]
+    },
+    {
+     "id": "unseen_05_000",
+     "cls": "unseen",
+     "text": "What was Cal Collins's date of death?",
+     "off": [
+      "Cal"
+     ],
+     "on": [
+      "Cal Collins"
+     ]
+    },
+    {
+     "id": "unseen_05_007",
+     "cls": "unseen",
+     "text": "What was Danny Kay's date of death?",
+     "off": [
+      "Danny"
+     ],
+     "on": [
+      "Danny Kay"
+     ]
+    },
+    {
+     "id": "unseen_07_001",
+     "cls": "unseen",
+     "text": "On what date was Vytautas Kasiulis born?",
+     "off": [
+      "Vytautas"
+     ],
+     "on": [
+      "Vytautas Kasiulis"
+     ]
+    },
+    {
+     "id": "unseen_07_007",
+     "cls": "unseen",
+     "text": "On what date was Olivia Falk born?",
+     "off": [
+      "Olivia"
+     ],
+     "on": [
+      "Olivia Falk"
+     ]
+    },
+    {
+     "id": "unseen_07_009",
+     "cls": "unseen",
+     "text": "On what date was Joan Rodker born?",
+     "off": [
+      "Joan"
+     ],
+     "on": [
+      "Joan Rodker"
+     ]
+    }
+   ],
+   "item 2 (possessive alone)": [
+    {
+     "id": "birthday_what_000",
+     "cls": "birthday_what",
+     "text": "What is Vincent Fago's birthday?",
+     "off": [
+      "Vincent Fago's",
+      "birthday"
+     ],
+     "on": [
+      "Vincent Fago",
+      "birthday"
+     ]
+    },
+    {
+     "id": "birthday_what_003",
+     "cls": "birthday_what",
+     "text": "What is Emma Krogh's birthday?",
+     "off": [
+      "Emma Krogh's",
+      "birthday"
+     ],
+     "on": [
+      "Emma Krogh",
+      "birthday"
+     ]
+    },
+    {
+     "id": "birthday_what_004",
+     "cls": "birthday_what",
+     "text": "What is Mathias Fredriksson's birthday?",
+     "off": [
+      "Mathias Fredriksson's",
+      "birthday"
+     ],
+     "on": [
+      "Mathias Fredriksson",
+      "birthday"
+     ]
+    },
+    {
+     "id": "birthday_what_005",
+     "cls": "birthday_what",
+     "text": "What is Manuel Jordão's birthday?",
+     "off": [
+      "Manuel Jordão's",
+      "birthday"
+     ],
+     "on": [
+      "Manuel Jordão",
+      "birthday"
+     ]
+    },
+    {
+     "id": "birthday_what_006",
+     "cls": "birthday_what",
+     "text": "What is Scott Drew's birthday?",
+     "off": [
+      "Scott Drew's",
+      "birthday"
+     ],
+     "on": [
+      "Scott Drew",
+      "birthday"
+     ]
+    },
+    {
+     "id": "birthday_what_007",
+     "cls": "birthday_what",
+     "text": "What is Grégoire Balland's birthday?",
+     "off": [
+      "Grégoire Balland's",
+      "birthday"
+     ],
+     "on": [
+      "Grégoire Balland",
+      "birthday"
+     ]
+    },
+    {
+     "id": "birthday_what_008",
+     "cls": "birthday_what",
+     "text": "What is Kyle Krone's birthday?",
+     "off": [
+      "Kyle Krone's",
+      "birthday"
+     ],
+     "on": [
+      "Kyle Krone",
+      "birthday"
+     ]
+    },
+    {
+     "id": "birthday_what_009",
+     "cls": "birthday_what",
+     "text": "What is Cory Parr's birthday?",
+     "off": [
+      "Cory Parr's",
+      "birthday"
+     ],
+     "on": [
+      "Cory Parr",
+      "birthday"
+     ]
+    },
+    {
+     "id": "birthday_what_012",
+     "cls": "birthday_what",
+     "text": "What is Dee Doocey's birthday?",
+     "off": [
+      "Dee Doocey's",
+      "birthday"
+     ],
+     "on": [
+      "Dee Doocey",
+      "birthday"
+     ]
+    },
+    {
+     "id": "birthday_what_015",
+     "cls": "birthday_what",
+     "text": "What is Anita Shapira's birthday?",
+     "off": [
+      "Anita Shapira's",
+      "birthday"
+     ],
+     "on": [
+      "Anita Shapira",
+      "birthday"
+     ]
+    },
+    {
+     "id": "birthday_what_016",
+     "cls": "birthday_what",
+     "text": "What is Vasile Ursu's birthday?",
+     "off": [
+      "Vasile Ursu's",
+      "birthday"
+     ],
+     "on": [
+      "Vasile Ursu",
+      "birthday"
+     ]
+    },
+    {
+     "id": "birthday_what_017",
+     "cls": "birthday_what",
+     "text": "What is Fedor Serbinenko's birthday?",
+     "off": [
+      "Fedor Serbinenko's",
+      "birthday"
+     ],
+     "on": [
+      "Fedor Serbinenko",
+      "birthday"
+     ]
+    },
+    {
+     "id": "birthday_what_018",
+     "cls": "birthday_what",
+     "text": "What is Said Bayazid's birthday?",
+     "off": [
+      "Said Bayazid's",
+      "birthday"
+     ],
+     "on": [
+      "Said Bayazid",
+      "birthday"
+     ]
+    },
+    {
+     "id": "birthday_what_019",
+     "cls": "birthday_what",
+     "text": "What is Ömer Bolat's birthday?",
+     "off": [
+      "Bolat's",
+      "birthday"
+     ],
+     "on": [
+      "Bolat",
+      "birthday"
+     ]
+    },
+    {
+     "id": "birthday_when_000",
+     "cls": "birthday_when",
+     "text": "When is Sam Sexton's birthday?",
+     "off": [
+      "Sam Sexton's",
+      "birthday"
+     ],
+     "on": [
+      "Sam Sexton",
+      "birthday"
+     ]
+    },
+    {
+     "id": "birthday_when_001",
+     "cls": "birthday_when",
+     "text": "When is Jason Pawley's birthday?",
+     "off": [
+      "Jason Pawley's",
+      "birthday"
+     ],
+     "on": [
+      "Jason Pawley",
+      "birthday"
+     ]
+    },
+    {
+     "id": "birthday_when_002",
+     "cls": "birthday_when",
+     "text": "When is Karel Dessain's birthday?",
+     "off": [
+      "Karel Dessain's",
+      "birthday"
+     ],
+     "on": [
+      "Karel Dessain",
+      "birthday"
+     ]
+    },
+    {
+     "id": "birthday_when_003",
+     "cls": "birthday_when",
+     "text": "When is Claude Sintes's birthday?",
+     "off": [
+      "Claude Sintes's",
+      "birthday"
+     ],
+     "on": [
+      "Claude Sintes",
+      "birthday"
+     ]
+    },
+    {
+     "id": "birthday_when_004",
+     "cls": "birthday_when",
+     "text": "When is Athanasios Petrakos's birthday?",
+     "off": [
+      "Athanasios Petrakos's",
+      "birthday"
+     ],
+     "on": [
+      "Athanasios Petrakos",
+      "birthday"
+     ]
+    },
+    {
+     "id": "birthday_when_005",
+     "cls": "birthday_when",
+     "text": "When is Solène Debiès's birthday?",
+     "off": [
+      "Solène Debiès's",
+      "birthday"
+     ],
+     "on": [
+      "Solène Debiès",
+      "birthday"
+     ]
+    },
+    {
+     "id": "birthday_when_006",
+     "cls": "birthday_when",
+     "text": "When is Gari Uranga's birthday?",
+     "off": [
+      "Gari Uranga's",
+      "birthday"
+     ],
+     "on": [
+      "Gari Uranga",
+      "birthday"
+     ]
+    },
+    {
+     "id": "birthday_when_007",
+     "cls": "birthday_when",
+     "text": "When is Ari Hoogenboom's birthday?",
+     "off": [
+      "Ari Hoogenboom's",
+      "birthday"
+     ],
+     "on": [
+      "Ari Hoogenboom",
+      "birthday"
+     ]
+    },
+    {
+     "id": "birthday_when_008",
+     "cls": "birthday_when",
+     "text": "When is Malcolm Moffatt's birthday?",
+     "off": [
+      "Malcolm Moffatt's",
+      "birthday"
+     ],
+     "on": [
+      "Malcolm Moffatt",
+      "birthday"
+     ]
+    },
+    {
+     "id": "birthday_when_009",
+     "cls": "birthday_when",
+     "text": "When is Balwant Gargi's birthday?",
+     "off": [
+      "Balwant Gargi's",
+      "birthday"
+     ],
+     "on": [
+      "Balwant Gargi",
+      "birthday"
+     ]
+    },
+    {
+     "id": "birthday_when_010",
+     "cls": "birthday_when",
+     "text": "When is Raoul Charlemagne's birthday?",
+     "off": [
+      "Raoul Charlemagne's",
+      "birthday"
+     ],
+     "on": [
+      "Raoul Charlemagne",
+      "birthday"
+     ]
+    },
+    {
+     "id": "birthday_when_011",
+     "cls": "birthday_when",
+     "text": "When is Jamaluddin Pohan's birthday?",
+     "off": [
+      "Jamaluddin Pohan's",
+      "birthday"
+     ],
+     "on": [
+      "Jamaluddin Pohan",
+      "birthday"
+     ]
+    },
+    {
+     "id": "birthday_when_012",
+     "cls": "birthday_when",
+     "text": "When is Jerzy Snoppek's birthday?",
+     "off": [
+      "Jerzy Snoppek's",
+      "birthday"
+     ],
+     "on": [
+      "Jerzy Snoppek",
+      "birthday"
+     ]
+    },
+    {
+     "id": "birthday_when_013",
+     "cls": "birthday_when",
+     "text": "When is Biagio Pelligra's birthday?",
+     "off": [
+      "Biagio Pelligra's",
+      "birthday"
+     ],
+     "on": [
+      "Biagio Pelligra",
+      "birthday"
+     ]
+    },
+    {
+     "id": "birthday_when_014",
+     "cls": "birthday_when",
+     "text": "When is Einar Sæter's birthday?",
+     "off": [
+      "Einar Sæter's",
+      "birthday"
+     ],
+     "on": [
+      "Einar Sæter",
+      "birthday"
+     ]
+    },
+    {
+     "id": "birthday_when_015",
+     "cls": "birthday_when",
+     "text": "When is Buckam Singh's birthday?",
+     "off": [
+      "Buckam Singh's",
+      "birthday"
+     ],
+     "on": [
+      "Buckam Singh",
+      "birthday"
+     ]
+    },
+    {
+     "id": "birthday_when_016",
+     "cls": "birthday_when",
+     "text": "When is Roberto Viaux's birthday?",
+     "off": [
+      "Roberto Viaux's",
+      "birthday"
+     ],
+     "on": [
+      "Roberto Viaux",
+      "birthday"
+     ]
+    },
+    {
+     "id": "birthday_when_017",
+     "cls": "birthday_when",
+     "text": "When is Zurab Nasaraya's birthday?",
+     "off": [
+      "Zurab Nasaraya's",
+      "birthday"
+     ],
+     "on": [
+      "Zurab Nasaraya",
+      "birthday"
+     ]
+    },
+    {
+     "id": "birthday_when_018",
+     "cls": "birthday_when",
+     "text": "When is Mohamed Rabbae's birthday?",
+     "off": [
+      "Mohamed Rabbae's",
+      "birthday"
+     ],
+     "on": [
+      "Mohamed Rabbae",
+      "birthday"
+     ]
+    },
+    {
+     "id": "dob_poss_000",
+     "cls": "dob_poss",
+     "text": "What is Tim Berni's date of birth?",
+     "off": [
+      "Tim Berni's",
+      "date of birth"
+     ],
+     "on": [
+      "Tim Berni",
+      "date of birth"
+     ]
+    },
+    {
+     "id": "dob_poss_001",
+     "cls": "dob_poss",
+     "text": "What is Carmelo Sigona's date of birth?",
+     "off": [
+      "Carmelo Sigona's",
+      "date of birth"
+     ],
+     "on": [
+      "Carmelo Sigona",
+      "date of birth"
+     ]
+    },
+    {
+     "id": "dob_poss_002",
+     "cls": "dob_poss",
+     "text": "What is Kay Stisi's date of birth?",
+     "off": [
+      "Kay Stisi's",
+      "date of birth"
+     ],
+     "on": [
+      "Kay Stisi",
+      "date of birth"
+     ]
+    },
+    {
+     "id": "dob_poss_003",
+     "cls": "dob_poss",
+     "text": "What is Richard Limo's date of birth?",
+     "off": [
+      "Richard Limo's",
+      "date of birth"
+     ],
+     "on": [
+      "Richard Limo",
+      "date of birth"
+     ]
+    },
+    {
+     "id": "dob_poss_004",
+     "cls": "dob_poss",
+     "text": "What is Beth Liebling's date of birth?",
+     "off": [
+      "Beth Liebling's",
+      "date of birth"
+     ],
+     "on": [
+      "Beth Liebling",
+      "date of birth"
+     ]
+    },
+    {
+     "id": "dob_poss_006",
+     "cls": "dob_poss",
+     "text": "What is Gudbrand Skatteboe's date of birth?",
+     "off": [
+      "Gudbrand Skatteboe's",
+      "date of birth"
+     ],
+     "on": [
+      "Gudbrand Skatteboe",
+      "date of birth"
+     ]
+    },
+    {
+     "id": "dob_poss_007",
+     "cls": "dob_poss",
+     "text": "What is Eileen Seigh's date of birth?",
+     "off": [
+      "Eileen Seigh's",
+      "date of birth"
+     ],
+     "on": [
+      "Eileen Seigh",
+      "date of birth"
+     ]
+    },
+    {
+     "id": "dob_poss_008",
+     "cls": "dob_poss",
+     "text": "What is Sid Haig's date of birth?",
+     "off": [
+      "Sid Haig's",
+      "date of birth"
+     ],
+     "on": [
+      "Sid Haig",
+      "date of birth"
+     ]
+    },
+    {
+     "id": "dob_poss_009",
+     "cls": "dob_poss",
+     "text": "What is Bill Heggie's date of birth?",
+     "off": [
+      "Bill Heggie's",
+      "date of birth"
+     ],
+     "on": [
+      "Bill Heggie",
+      "date of birth"
+     ]
+    },
+    {
+     "id": "dob_poss_011",
+     "cls": "dob_poss",
+     "text": "What is Youssouf Benamara's date of birth?",
+     "off": [
+      "Youssouf Benamara's",
+      "date of birth"
+     ],
+     "on": [
+      "Youssouf Benamara",
+      "date of birth"
+     ]
+    },
+    {
+     "id": "dob_poss_014",
+     "cls": "dob_poss",
+     "text": "What is Paul Zaeske's date of birth?",
+     "off": [
+      "Paul Zaeske's",
+      "date of birth"
+     ],
+     "on": [
+      "Paul Zaeske",
+      "date of birth"
+     ]
+    },
+    {
+     "id": "dob_poss_015",
+     "cls": "dob_poss",
+     "text": "What is Kris Gopalakrishnan's date of birth?",
+     "off": [
+      "Kris Gopalakrishnan's",
+      "date of birth"
+     ],
+     "on": [
+      "Kris Gopalakrishnan",
+      "date of birth"
+     ]
+    },
+    {
+     "id": "dob_poss_016",
+     "cls": "dob_poss",
+     "text": "What is Dzmitry Nabokau's date of birth?",
+     "off": [
+      "Dzmitry Nabokau's",
+      "date of birth"
+     ],
+     "on": [
+      "Dzmitry Nabokau",
+      "date of birth"
+     ]
+    },
+    {
+     "id": "dob_poss_017",
+     "cls": "dob_poss",
+     "text": "What is Chris Tranchell's date of birth?",
+     "off": [
+      "Chris Tranchell's",
+      "date of birth"
+     ],
+     "on": [
+      "Chris Tranchell",
+      "date of birth"
+     ]
+    },
+    {
+     "id": "dob_poss_018",
+     "cls": "dob_poss",
+     "text": "What is Zuhair Ramadan's date of birth?",
+     "off": [
+      "Zuhair Ramadan's",
+      "date of birth"
+     ],
+     "on": [
+      "Zuhair Ramadan",
+      "date of birth"
+     ]
+    },
+    {
+     "id": "dob_poss_019",
+     "cls": "dob_poss",
+     "text": "What is Lucien Lièvre's date of birth?",
+     "off": [
+      "Lucien Lièvre's",
+      "date of birth"
+     ],
+     "on": [
+      "Lucien Lièvre",
+      "date of birth"
+     ]
+    },
+    {
+     "id": "pob_poss_000",
+     "cls": "pob_poss",
+     "text": "What is José Urquidy's place of birth?",
+     "off": [
+      "José Urquidy's"
+     ],
+     "on": [
+      "José Urquidy"
+     ]
+    },
+    {
+     "id": "pob_poss_001",
+     "cls": "pob_poss",
+     "text": "What is Eugène Anquetil's place of birth?",
+     "off": [
+      "Eugène Anquetil's"
+     ],
+     "on": [
+      "Eugène Anquetil"
+     ]
+    },
+    {
+     "id": "pob_poss_002",
+     "cls": "pob_poss",
+     "text": "What is Toussaint Loua's place of birth?",
+     "off": [
+      "Toussaint Loua's"
+     ],
+     "on": [
+      "Toussaint Loua"
+     ]
+    },
+    {
+     "id": "pob_poss_004",
+     "cls": "pob_poss",
+     "text": "What is Clive Middlemass's place of birth?",
+     "off": [
+      "Clive Middlemass's"
+     ],
+     "on": [
+      "Clive Middlemass"
+     ]
+    },
+    {
+     "id": "pob_poss_005",
+     "cls": "pob_poss",
+     "text": "What is Tehseen Fawad's place of birth?",
+     "off": [
+      "Tehseen Fawad's"
+     ],
+     "on": [
+      "Tehseen Fawad"
+     ]
+    },
+    {
+     "id": "pob_poss_006",
+     "cls": "pob_poss",
+     "text": "What is Vladislav Badiarov's place of birth?",
+     "off": [
+      "Vladislav Badiarov's"
+     ],
+     "on": [
+      "Vladislav Badiarov"
+     ]
+    },
+    {
+     "id": "pob_poss_007",
+     "cls": "pob_poss",
+     "text": "What is Enric Gallego's place of birth?",
+     "off": [
+      "Enric Gallego's"
+     ],
+     "on": [
+      "Enric Gallego"
+     ]
+    },
+    {
+     "id": "pob_poss_008",
+     "cls": "pob_poss",
+     "text": "What is Philippe Capdenat's place of birth?",
+     "off": [
+      "Philippe Capdenat's"
+     ],
+     "on": [
+      "Philippe Capdenat"
+     ]
+    },
+    {
+     "id": "pob_poss_009",
+     "cls": "pob_poss",
+     "text": "What is Fini Henriques's place of birth?",
+     "off": [
+      "Fini Henriques's"
+     ],
+     "on": [
+      "Fini Henriques"
+     ]
+    },
+    {
+     "id": "pob_poss_012",
+     "cls": "pob_poss",
+     "text": "What is Giuseppe Capogrossi's place of birth?",
+     "off": [
+      "Giuseppe Capogrossi's"
+     ],
+     "on": [
+      "Giuseppe Capogrossi"
+     ]
+    },
+    {
+     "id": "pob_poss_013",
+     "cls": "pob_poss",
+     "text": "What is Maximilian Schlichter's place of birth?",
+     "off": [
+      "Maximilian Schlichter's"
+     ],
+     "on": [
+      "Maximilian Schlichter"
+     ]
+    },
+    {
+     "id": "pob_poss_015",
+     "cls": "pob_poss",
+     "text": "What is Joe Antolick's place of birth?",
+     "off": [
+      "Joe Antolick's"
+     ],
+     "on": [
+      "Joe Antolick"
+     ]
+    },
+    {
+     "id": "pob_poss_016",
+     "cls": "pob_poss",
+     "text": "What is Christopher Aninzo's place of birth?",
+     "off": [
+      "Christopher Aninzo's"
+     ],
+     "on": [
+      "Christopher Aninzo"
+     ]
+    },
+    {
+     "id": "pob_poss_018",
+     "cls": "pob_poss",
+     "text": "What is Rudolf Sieverts's place of birth?",
+     "off": [
+      "Rudolf Sieverts's"
+     ],
+     "on": [
+      "Rudolf Sieverts"
+     ]
+    },
+    {
+     "id": "pob_poss_019",
+     "cls": "pob_poss",
+     "text": "What is Morten Qvale's place of birth?",
+     "off": [
+      "Morten Qvale's"
+     ],
+     "on": [
+      "Morten Qvale"
+     ]
+    },
+    {
+     "id": "birthplace_poss_000",
+     "cls": "birthplace_poss",
+     "text": "What is Zuiho Yamaguchi's birthplace?",
+     "off": [
+      "Zuiho Yamaguchi's"
+     ],
+     "on": [
+      "Zuiho Yamaguchi"
+     ]
+    },
+    {
+     "id": "birthplace_poss_003",
+     "cls": "birthplace_poss",
+     "text": "What is Wolfgang Martini's birthplace?",
+     "off": [
+      "Wolfgang Martini's"
+     ],
+     "on": [
+      "Wolfgang Martini"
+     ]
+    },
+    {
+     "id": "birthplace_poss_004",
+     "cls": "birthplace_poss",
+     "text": "What is Ricardo Colombi's birthplace?",
+     "off": [
+      "Ricardo Colombi's"
+     ],
+     "on": [
+      "Ricardo Colombi"
+     ]
+    },
+    {
+     "id": "birthplace_poss_005",
+     "cls": "birthplace_poss",
+     "text": "What is Merih Demiral's birthplace?",
+     "off": [
+      "Merih Demiral's"
+     ],
+     "on": [
+      "Merih Demiral"
+     ]
+    },
+    {
+     "id": "birthplace_poss_006",
+     "cls": "birthplace_poss",
+     "text": "What is Patrick Kaddu's birthplace?",
+     "off": [
+      "Patrick Kaddu's"
+     ],
+     "on": [
+      "Patrick Kaddu"
+     ]
+    },
+    {
+     "id": "birthplace_poss_007",
+     "cls": "birthplace_poss",
+     "text": "What is Khursheed Jabeen's birthplace?",
+     "off": [
+      "Khursheed Jabeen's"
+     ],
+     "on": [
+      "Khursheed Jabeen"
+     ]
+    },
+    {
+     "id": "birthplace_poss_008",
+     "cls": "birthplace_poss",
+     "text": "What is Jarl Andstén's birthplace?",
+     "off": [
+      "Jarl Andstén's"
+     ],
+     "on": [
+      "Jarl Andstén"
+     ]
+    },
+    {
+     "id": "birthplace_poss_009",
+     "cls": "birthplace_poss",
+     "text": "What is Yuri Matiyasevich's birthplace?",
+     "off": [
+      "Yuri Matiyasevich's"
+     ],
+     "on": [
+      "Yuri Matiyasevich"
+     ]
+    },
+    {
+     "id": "birthplace_poss_010",
+     "cls": "birthplace_poss",
+     "text": "What is Ezequiel Manzano's birthplace?",
+     "off": [
+      "Ezequiel Manzano's"
+     ],
+     "on": [
+      "Ezequiel Manzano"
+     ]
+    },
+    {
+     "id": "birthplace_poss_011",
+     "cls": "birthplace_poss",
+     "text": "What is Stephen Ahialey's birthplace?",
+     "off": [
+      "Stephen Ahialey's"
+     ],
+     "on": [
+      "Stephen Ahialey"
+     ]
+    },
+    {
+     "id": "birthplace_poss_012",
+     "cls": "birthplace_poss",
+     "text": "What is Judson Philips's birthplace?",
+     "off": [
+      "Judson Philips's"
+     ],
+     "on": [
+      "Judson Philips"
+     ]
+    },
+    {
+     "id": "birthplace_poss_014",
+     "cls": "birthplace_poss",
+     "text": "What is Simon Gempeler's birthplace?",
+     "off": [
+      "Simon Gempeler's"
+     ],
+     "on": [
+      "Simon Gempeler"
+     ]
+    },
+    {
+     "id": "birthplace_poss_015",
+     "cls": "birthplace_poss",
+     "text": "What is Herman Bendell's birthplace?",
+     "off": [
+      "Herman Bendell's"
+     ],
+     "on": [
+      "Herman Bendell"
+     ]
+    },
+    {
+     "id": "birthplace_poss_016",
+     "cls": "birthplace_poss",
+     "text": "What is Ibn Juljul's birthplace?",
+     "off": [
+      "Ibn Juljul's"
+     ],
+     "on": [
+      "Ibn Juljul"
+     ]
+    },
+    {
+     "id": "birthplace_poss_017",
+     "cls": "birthplace_poss",
+     "text": "What is Charris Rozemalen's birthplace?",
+     "off": [
+      "Charris Rozemalen's"
+     ],
+     "on": [
+      "Charris Rozemalen"
+     ]
+    },
+    {
+     "id": "birthplace_poss_018",
+     "cls": "birthplace_poss",
+     "text": "What is Eljon Sota's birthplace?",
+     "off": [
+      "Eljon Sota's"
+     ],
+     "on": [
+      "Eljon Sota"
+     ]
+    },
+    {
+     "id": "birthplace_poss_019",
+     "cls": "birthplace_poss",
+     "text": "What is Rodrigue Neti's birthplace?",
+     "off": [
+      "Rodrigue Neti's"
+     ],
+     "on": [
+      "Rodrigue Neti"
+     ]
+    },
+    {
+     "id": "kill_s_born_where_000",
+     "cls": "kill_s_born_where",
+     "text": "Savitree Suttichanond's born where?",
+     "off": [
+      "Savitree Suttichanond's"
+     ],
+     "on": [
+      "Savitree Suttichanond"
+     ]
+    },
+    {
+     "id": "kill_s_born_where_001",
+     "cls": "kill_s_born_where",
+     "text": "Angelika Grieser's born where?",
+     "off": [
+      "Angelika Grieser's"
+     ],
+     "on": [
+      "Angelika Grieser"
+     ]
+    },
+    {
+     "id": "kill_s_born_where_002",
+     "cls": "kill_s_born_where",
+     "text": "Franz Stofel's born where?",
+     "off": [
+      "Franz Stofel's"
+     ],
+     "on": [
+      "Franz Stofel"
+     ]
+    },
+    {
+     "id": "unseen_05_001",
+     "cls": "unseen",
+     "text": "What was Annabelle Sreberny's date of death?",
+     "off": [
+      "Annabelle Sreberny's"
+     ],
+     "on": [
+      "Annabelle Sreberny"
+     ]
+    },
+    {
+     "id": "unseen_05_002",
+     "cls": "unseen",
+     "text": "What was Hachisuka Narimasa's date of death?",
+     "off": [
+      "Hachisuka Narimasa's"
+     ],
+     "on": [
+      "Hachisuka Narimasa"
+     ]
+    },
+    {
+     "id": "unseen_05_003",
+     "cls": "unseen",
+     "text": "What was Lucien Chauvet's date of death?",
+     "off": [
+      "Lucien Chauvet's"
+     ],
+     "on": [
+      "Lucien Chauvet"
+     ]
+    },
+    {
+     "id": "unseen_05_004",
+     "cls": "unseen",
+     "text": "What was Ace Brigode's date of death?",
+     "off": [
+      "Ace Brigode's"
+     ],
+     "on": [
+      "Ace Brigode"
+     ]
+    },
+    {
+     "id": "unseen_05_005",
+     "cls": "unseen",
+     "text": "What was Sigrid Hedman's date of death?",
+     "off": [
+      "Sigrid Hedman's"
+     ],
+     "on": [
+      "Sigrid Hedman"
+     ]
+    },
+    {
+     "id": "unseen_05_006",
+     "cls": "unseen",
+     "text": "What was Baccar Touzani's date of death?",
+     "off": [
+      "Baccar Touzani's"
+     ],
+     "on": [
+      "Baccar Touzani"
+     ]
+    },
+    {
+     "id": "unseen_05_008",
+     "cls": "unseen",
+     "text": "What was Henry Samman's date of death?",
+     "off": [
+      "Henry Samman's"
+     ],
+     "on": [
+      "Henry Samman"
+     ]
+    },
+    {
+     "id": "unseen_05_009",
+     "cls": "unseen",
+     "text": "What was Antonio Cafiero's date of death?",
+     "off": [
+      "Antonio Cafiero's"
+     ],
+     "on": [
+      "Antonio Cafiero"
+     ]
+    },
+    {
+     "id": "unseen_06_000",
+     "cls": "unseen",
+     "text": "What was Jereton Mariere's birthplace?",
+     "off": [
+      "Jereton Mariere's"
+     ],
+     "on": [
+      "Jereton Mariere"
+     ]
+    },
+    {
+     "id": "unseen_06_001",
+     "cls": "unseen",
+     "text": "What was Sushan Bhari's birthplace?",
+     "off": [
+      "Sushan Bhari's"
+     ],
+     "on": [
+      "Sushan Bhari"
+     ]
+    },
+    {
+     "id": "unseen_06_002",
+     "cls": "unseen",
+     "text": "What was Antoine Darnay's birthplace?",
+     "off": [
+      "Antoine Darnay's"
+     ],
+     "on": [
+      "Antoine Darnay"
+     ]
+    },
+    {
+     "id": "unseen_06_003",
+     "cls": "unseen",
+     "text": "What was Serhiy Chapko's birthplace?",
+     "off": [
+      "Serhiy Chapko's"
+     ],
+     "on": [
+      "Serhiy Chapko"
+     ]
+    },
+    {
+     "id": "unseen_06_004",
+     "cls": "unseen",
+     "text": "What was Rona Tong's birthplace?",
+     "off": [
+      "Rona Tong's"
+     ],
+     "on": [
+      "Rona Tong"
+     ]
+    },
+    {
+     "id": "unseen_06_005",
+     "cls": "unseen",
+     "text": "What was Teddy Lehman's birthplace?",
+     "off": [
+      "Teddy Lehman's"
+     ],
+     "on": [
+      "Teddy Lehman"
+     ]
+    },
+    {
+     "id": "unseen_06_006",
+     "cls": "unseen",
+     "text": "What was Dora Boothby's birthplace?",
+     "off": [
+      "Dora Boothby's"
+     ],
+     "on": [
+      "Dora Boothby"
+     ]
+    },
+    {
+     "id": "unseen_06_007",
+     "cls": "unseen",
+     "text": "What was Dagobert Banzio's birthplace?",
+     "off": [
+      "Dagobert Banzio's"
+     ],
+     "on": [
+      "Dagobert Banzio"
+     ]
+    },
+    {
+     "id": "unseen_06_008",
+     "cls": "unseen",
+     "text": "What was Hisae Imai's birthplace?",
+     "off": [
+      "Hisae Imai's"
+     ],
+     "on": [
+      "Hisae Imai"
+     ]
+    },
+    {
+     "id": "unseen_06_009",
+     "cls": "unseen",
+     "text": "What was Félix Castillo's birthplace?",
+     "off": [
+      "Félix Castillo's"
+     ],
+     "on": [
+      "Félix Castillo"
+     ]
+    }
+   ],
+   "by class": {
+    "birthday_what | possessive": 14,
+    "birthday_what | run over a shorter name": 6,
+    "birthday_when | possessive": 19,
+    "birthday_when | run over a shorter name": 1,
+    "birthplace_of | run over a shorter name": 6,
+    "birthplace_poss | possessive": 17,
+    "birthplace_poss | run over a shorter name": 3,
+    "ctl_en | run over a shorter name": 4,
+    "ctl_fr | run over a shorter name": 7,
+    "dob_poss | possessive": 16,
+    "dob_poss | run over a shorter name": 4,
+    "f_annee | run over a shorter name": 8,
+    "f_decede | run over a shorter name": 6,
+    "f_estceque | run over a shorter name": 3,
+    "f_natale | run over a shorter name": 5,
+    "f_ou_fin | run over a shorter name": 2,
+    "f_pass | run over a shorter name": 1,
+    "f_ville | run over a shorter name": 4,
+    "kill_s_born_where | possessive": 3,
+    "kill_when_born | run over a shorter name": 1,
+    "kill_when_dies | run over a shorter name": 1,
+    "kill_when_will_born | run over a shorter name": 1,
+    "kill_where_born | run over a shorter name": 2,
+    "kill_where_s_born | run over a shorter name": 1,
+    "kill_where_will_die | run over a shorter name": 3,
+    "pob_poss | possessive": 15,
+    "pob_poss | run over a shorter name": 5,
+    "unseen | possessive": 18,
+    "unseen | run over a shorter name": 23
+   }
+  }
+ }
+}
