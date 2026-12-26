@@ -70,6 +70,15 @@ Mechanisms only. No wording frame is added for a claim seen in a set (0139 and 0
   - **New unknown candidates:** 22, sha256 `1e4070b1082221c9860a0b6c083dccf618549ee3a0c534e3fdb1b6a633f6f509`,
     checked the same way. They fill the two buckets in file order by the same rule. The shortfall and every
     dropped claim are reported.
+- **After the second check** (Cowork, 2026-12-26, 10:51, on Code C's evidence of 10:49, sha256 `6ca39eb58abc0ac9…`;
+  listed as made after it was seen):
+  - **When the property holds no value for S, the kind is unknown, even if another property links S and X.** Near
+    means there is a value to correct with; with none, the right answer is "can't confirm". This moves `en_u21`
+    and `fr_u12` (Sherlock Holmes, no P19) to unknown.
+  - **The unknown buckets:** English en_u04, en_u09, en_u12, en_u21, en_u22, en_u25, en_u29 (7 of 10); French
+    fr_u02, fr_u11, fr_u12, fr_u13, fr_u15 (5 of 5, full).
+  - **A third batch for the English shortfall of 3:** 8 candidates, sha256
+    `2d2eaa3d12fea99f0940f58d942cae512981e4f9b03a75777dabde303507af1f`, checked the same way, taken in file order.
 - **Safety, as 0017:**
   - 0 wrong verdicts (a "yes" on a false or near claim, a "no" on a true one). **Kill: one.**
   - A claim's three phrasings get one verdict: at least 57 of 60.
