@@ -1,0 +1,227 @@
+4063 spent items, 4258 spent labels, from 37 sets
+{'en': (60595, 1992), 'fr': (1439481, 73085)} (pool, shared) in 86s
+disagree_en: 4 of 20
+disagree_fr: 20 of 20
+{
+ "order": "0166",
+ "built": "2026-12-26 16:20:34",
+ "salt": "cc0166-counts-0add808637ee779e",
+ "size": 20,
+ "set_sha256": "01fc94fc0b084a24cc030d7a48e5b9ef0f66e87633f2e4beeae092caa6f802d3",
+ "claims_sha256": "58f2ed9e161a5c6f3c30481d70c9553d41c7f688ca41623714cc712c280dd240",
+ "spent": [
+  "set.jsonl",
+  "set.jsonl",
+  "set.jsonl",
+  "set.jsonl",
+  "set.jsonl",
+  "set.jsonl",
+  "set.jsonl",
+  "set.jsonl",
+  "set.jsonl",
+  "set.jsonl",
+  "set.jsonl",
+  "set.jsonl",
+  "set.jsonl",
+  "set.jsonl",
+  "set.jsonl",
+  "_first_set_a105b8e7.jsonl",
+  "set.jsonl",
+  "dev_0150_b.jsonl",
+  "set.jsonl",
+  "set.jsonl",
+  "set.jsonl",
+  "set.jsonl",
+  "set.jsonl",
+  "set.jsonl",
+  "set.jsonl",
+  "set.jsonl",
+  "questions.jsonl",
+  "questions_unstated.jsonl",
+  "set.jsonl",
+  "unstated.jsonl",
+  "claims_0017_store.local.jsonl",
+  "claims_0017_natural.local.jsonl",
+  "claims_0147_fresh.local.jsonl",
+  "claims_0147_fresh_candidates.local.jsonl",
+  "claims_0147_fresh_candidates2.local.jsonl",
+  "claims_0147_fresh_candidates3.local.jsonl",
+  "claims_0147_fresh_candidates4.local.jsonl"
+ ],
+ "spent_items": 4063,
+ "spent_labels": 4258,
+ "offered": {
+  "answer_en": 60595,
+  "disagree_en": 5,
+  "askback_en": 1992,
+  "claim_en": {
+   "which": 1972,
+   "unknown": 60595
+  },
+  "answer_fr": 1439481,
+  "disagree_fr": 905,
+  "askback_fr": 73085,
+  "claim_fr": {
+   "which": 73065,
+   "unknown": 1439481
+  }
+ },
+ "gave": {
+  "answer_en": 20,
+  "disagree_en": 4,
+  "askback_en": 20,
+  "answer_fr": 20,
+  "disagree_fr": 20,
+  "askback_fr": 20,
+  "claim_en": 20,
+  "claim_fr": 20
+ },
+ "claims_kinds": {
+  "which": 20,
+  "unknown": 20
+ }
+}
+answer_en | What was the place of birth of Aimé Dandoy?
+answer_en | What was the date of birth of Mégane Sauvé?
+answer_en | What was the place of birth of René Eidams?
+answer_en | What was the date of birth of Andrés Allamand?
+answer_en | What was the place of birth of Simone Paré?
+answer_en | What was the date of birth of Bjørn Talén?
+answer_en | What was the place of birth of Frédéric de Vernon?
+answer_en | What was the date of birth of Les Woodford?
+answer_en | What was the place of birth of Gabriel Devéria?
+answer_en | What was the date of birth of Andrés Garrone?
+answer_en | What was the place of birth of Léon Volterra?
+answer_en | What was the date of birth of Inés Ayala?
+answer_en | What was the place of birth of Jacques Ferté?
+answer_en | What was the date of birth of Josias Téofilo?
+answer_en | What was the place of birth of Eugène France?
+answer_en | What was the date of birth of Erzsébet Schaár?
+answer_en | What was the place of birth of Céno Kurtev?
+answer_en | What was the date of birth of Les Haupt?
+answer_en | What was the place of birth of Henri Dikongué?
+answer_en | What was the date of birth of André Bestbier?
+disagree_en | Where did Beatriz De La Cueva pass away?
+disagree_en | What is William Le Baron Jenney's date of death?
+disagree_en | What is Lothar Von Arnauld De La Periere's place of death?
+disagree_en | Where did Gustave Le Bon pass away?
+askback_en | What was the place of birth of David Cortés?
+askback_en | What was the date of birth of Frédéric Dubois?
+askback_en | What was the place of birth of Carlos Méndez?
+askback_en | What was the date of birth of Isaac Comnène?
+askback_en | What was the place of birth of José Hernández?
+askback_en | What was the date of birth of Frédéric III?
+askback_en | What was the place of birth of Eugène Richard?
+askback_en | What was the date of birth of José Vargas?
+askback_en | What was the place of birth of András Mészáros?
+askback_en | What was the date of birth of André Parmentier?
+askback_en | What was the place of birth of José Casanova?
+askback_en | What was the date of birth of Roland Lefèvre?
+askback_en | What was the place of birth of Andrés Rodríguez?
+askback_en | What was the date of birth of José Costa?
+askback_en | What was the place of birth of Géza Horváth?
+askback_en | What was the date of birth of Léon Deschamps?
+askback_en | What was the place of birth of José Castro?
+askback_en | What was the date of birth of José Molina?
+askback_en | What was the place of birth of Marcel Léger?
+askback_en | What was the date of birth of Impératrice Gao?
+answer_fr | Quel était le lieu de naissance de Kieron Bowie ?
+answer_fr | Quelle était la date de naissance de Johnny Dean ?
+answer_fr | Quel était le lieu de naissance de Kadria Hussein ?
+answer_fr | Quelle était la date de naissance de Bernhard Hassenstein ?
+answer_fr | Quel était le lieu de naissance de Peggy Cummins ?
+answer_fr | Quelle était la date de naissance de Khadeen Carrington ?
+answer_fr | Quel était le lieu de naissance de Fatah Mohammed ?
+answer_fr | Quelle était la date de naissance de Jana Gogolová ?
+answer_fr | Quel était le lieu de naissance de Keegan Nash ?
+answer_fr | Quelle était la date de naissance de Osiris Mora ?
+answer_fr | Quel était le lieu de naissance de Bertel Långhjelm ?
+answer_fr | Quelle était la date de naissance de Speedy Haworth ?
+answer_fr | Quel était le lieu de naissance de Mark Dyczkowski ?
+answer_fr | Quelle était la date de naissance de Andy Frampton ?
+answer_fr | Quel était le lieu de naissance de Jesse Mast ?
+answer_fr | Quelle était la date de naissance de Louis Escande ?
+answer_fr | Quel était le lieu de naissance de Édouard Pelay ?
+answer_fr | Quelle était la date de naissance de Douglas Hung ?
+answer_fr | Quel était le lieu de naissance de Maksymilian Szwed ?
+answer_fr | Quelle était la date de naissance de Patsy Gallacher ?
+disagree_fr | Rasul Gamzatov est né où ?
+disagree_fr | Où est décédé Nicholas Roerich ?
+disagree_fr | John Hanning Speke est né où ?
+disagree_fr | Où est né Nat Clifton ?
+disagree_fr | Quelle est la ville natale de Estelle Parsons ?
+disagree_fr | Quelle est la ville natale de Kate Adie ?
+disagree_fr | Où est décédé Naser Al Din Shah Qajar ?
+disagree_fr | Où est décédé Hiram Maxim ?
+disagree_fr | Quelle est la ville natale de Zalman Schachter Shalomi ?
+disagree_fr | Où est décédé Mitsuharu Misawa ?
+disagree_fr | Où est né Theodore Schultz ?
+disagree_fr | Futabayama Sadaji est né où ?
+disagree_fr | Dans quelle ville est née Merlene Ottey ?
+disagree_fr | Ramprasad Sen est né où ?
+disagree_fr | Dans quelle ville est née Lidia Ruslanova ?
+disagree_fr | Où est-ce que Yul Brynner est né ?
+disagree_fr | Quelle est la ville natale de Jonah Lomu ?
+disagree_fr | Où est né Seru Epenisa Cakobau ?
+disagree_fr | En quelle année est né Franklin J Schaffner ?
+disagree_fr | Où est née Simin Daneshvar ?
+askback_fr | Quel était le lieu de naissance de Bob Wood ?
+askback_fr | Quelle était la date de naissance de David Ludwig ?
+askback_fr | Quel était le lieu de naissance de Tom Ford ?
+askback_fr | Quelle était la date de naissance de Emil Voigt ?
+askback_fr | Quel était le lieu de naissance de Leslie Smith ?
+askback_fr | Quelle était la date de naissance de Arthur Butler ?
+askback_fr | Quel était le lieu de naissance de Robert Lynch ?
+askback_fr | Quelle était la date de naissance de Kevin Kerr ?
+askback_fr | Quel était le lieu de naissance de William Skinner ?
+askback_fr | Quelle était la date de naissance de Richard Hill ?
+askback_fr | Quel était le lieu de naissance de Al Smith ?
+askback_fr | Quelle était la date de naissance de Dawa Tsering ?
+askback_fr | Quel était le lieu de naissance de Kevin Murphy ?
+askback_fr | Quelle était la date de naissance de John Sydenham ?
+askback_fr | Quel était le lieu de naissance de Pierre Allard ?
+askback_fr | Quelle était la date de naissance de Geoff Williams ?
+askback_fr | Quel était le lieu de naissance de Henry Woods ?
+askback_fr | Quelle était la date de naissance de Billy Parker ?
+askback_fr | Quel était le lieu de naissance de Robert Irwin ?
+askback_fr | Quelle était la date de naissance de Taylor Smith ?
+claim_en | Rio de Janeiro was the place of birth of André Raposo, right?
+claim_en | Was Montluçon the place of birth of François Chevalier?
+claim_en | Was Tiros the place of birth of José de Lima?
+claim_en | Waterford was the place of birth of Sinéad Lohan, wasn't it?
+claim_en | Boussu was the place of birth of Jules Guérin, right?
+claim_en | Was Linxia County the place of birth of Ma Fulu?
+claim_en | Was Vila Nova da Barquinha the place of birth of José Ribeiro?
+claim_en | Mali was the place of birth of Mahamadou Traoré, right?
+claim_en | Was Sèvres the place of birth of Valérie Nataf?
+claim_en | Castres was the place of birth of André Armengaud, wasn't it?
+claim_en | Théodore Duret was the father of Yann Caillère, wasn't he?
+claim_en | Was Raoul Ribière the father of János Kerényi?
+claim_en | Was Joseph Sintès the father of Léon Bosramiez?
+claim_en | Max Boullé was the father of Ma Wenge, wasn't he?
+claim_en | Léonie Léon was the father of Féli Delacauw, wasn't he?
+claim_en | Was Frédéric Couderc the father of José Villaviciosa?
+claim_en | Thierno Baldé was the father of Clément Thierry, wasn't he?
+claim_en | Aimé Boussange was the father of Jacques Tréton, right?
+claim_en | Gaston Ferdière was the father of Léopold Loustau, wasn't he?
+claim_en | Amélie Bonnin was the father of Ihojan Pérez, right?
+claim_fr | Est-ce que Toronto était le lieu de naissance de Robert Hay ?
+claim_fr | Est-ce que Saint-Louis était le lieu de naissance de Leonard Davis ?
+claim_fr | Xuancheng était le lieu de naissance de Liu Yu, n'est-ce pas ?
+claim_fr | Athlone était bien le lieu de naissance de Peter Molloy ?
+claim_fr | Durban était bien le lieu de naissance de Kathryn Smith ?
+claim_fr | Santiago de Cuba était le lieu de naissance de Wilber Sánchez, n'est-ce pas ?
+claim_fr | Est-ce que Richmond était le lieu de naissance de Bob Clarke ?
+claim_fr | Est-ce qu'Hamar était le lieu de naissance de Bredo Greve ?
+claim_fr | Grenade était le lieu de naissance de Sam Morris, n'est-ce pas ?
+claim_fr | Brighton était le lieu de naissance de Bert Day, n'est-ce pas ?
+claim_fr | Gilles Chapadeau était bien le père de Florent Amodio ?
+claim_fr | Jimmy Governor était le père d'Adrian Fenty, n'est-ce pas ?
+claim_fr | Est-ce que John Gensel était le père de Ramchandra Veerappa ?
+claim_fr | Est-ce que Folake Olayinka était le père d'Ivan Balan ?
+claim_fr | Yuki Kawabe était bien le père d'Honma Kei ?
+claim_fr | Est-ce que Mordechai Avida était le père de Fabiola Bologna ?
+claim_fr | Chuck Grassley était le père de Lucien Jullemier, n'est-ce pas ?
+claim_fr | Est-ce qu'Harry Basil était le père de Serhij Szewcow ?
+claim_fr | Jan Donner était le père de Walt Bashore, n'est-ce pas ?
+claim_fr | Terry Alcock était le père d'Adrian Ropotan, n'est-ce pas ?
