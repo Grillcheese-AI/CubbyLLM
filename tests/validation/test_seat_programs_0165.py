@@ -40,3 +40,14 @@ def test_the_flags_are_restored_after_the_call(monkeypatch):
     P.one(SlotEmitter(Seat(), NameIndex([])), "Where did Ann Lee pass away?", {"CB_FIRST_ASK": "1"})
     import os
     assert "CB_FIRST_ASK" not in os.environ
+
+
+def test_pause_is_masters_with_or_without_card_locks_helper(tmp_path, monkeypatch):
+    master, wt = tmp_path / "m", tmp_path / "wt"
+    (master / ".git" / "worktrees" / "wt").mkdir(parents=True)
+    wt.mkdir()
+    (wt / ".git").write_text(f"gitdir: {master / '.git' / 'worktrees' / 'wt'}", encoding="utf-8")
+    assert P._pause(wt) == master / "PAUSE-CARD"
+    import cubbyllm.card_lock as cl
+    monkeypatch.delattr(cl, "pause_path")                 # a --code checkout from before the helper
+    assert P._pause(wt) == master / "PAUSE-CARD"

@@ -30,6 +30,18 @@ FLAGS = {"off": {}, "first_ask": {"CB_FIRST_ASK": "1"}}
 SLOT_RX = re.compile(r"\$[ENRKS]\d+")
 
 
+def _pause(root: pathlib.Path) -> pathlib.Path:
+    """``card_lock.pause_path``, or its rule when ``--code`` is a checkout from before it (the frozen tier branch)."""
+    try:
+        from cubbyllm.card_lock import pause_path
+        return pause_path(root)
+    except ImportError:
+        git = root / ".git"
+        text = git.read_text(encoding="utf-8").strip() if git.is_file() else ""
+        gd = pathlib.Path(text.split(":", 1)[1].strip()) if text.startswith("gitdir:") else None
+        return (gd.parent.parent.parent if gd and gd.parent.name == "worktrees" else root) / "PAUSE-CARD"
+
+
 def lines_naming(program: str, slots: list) -> list:
     return [ln.strip() for ln in program.splitlines() if any(s in SLOT_RX.findall(ln) for s in slots)]
 
@@ -73,8 +85,7 @@ def main(argv=None) -> int:
     from cubbyllm.reasoning.slots import SlotEmitter
     from slot_tables_0165 import index_as_served, kind
     qs = sorted(json.load(open(a.questions, encoding="utf-8"))["by_question"])
-    from cubbyllm.card_lock import pause_path
-    pause = pause_path(pathlib.Path(__file__).resolve().parents[1])   # master's, from a worktree too
+    pause = _pause(pathlib.Path(__file__).resolve().parents[1])         # master's, from a worktree too
     export, adapter = expand(a.export), expand(a.adapter)
     index = index_as_served()
     rows = []
