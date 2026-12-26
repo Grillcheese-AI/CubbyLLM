@@ -95,10 +95,67 @@ Some questions end the turn with `emit_error: unknown slot $N1` instead of an an
     initials ("A. [E1: J]. [E2: Cole III]"), ordinals ("II" and "IV" are names in the index, while "4th" is
     neither a name nor a number) and titles. It also took "date of birth" as an `$E`, in one English question.
   - **What `$N1` was meant for** needs probe (b), the seat's programs, after Code C's regression.
-- **Commits:**
-- **Files:**
-- **Tests:**
-- **Measured:**
+- **Probe (b), the seat's programs** (the card, 15:04 to 15:08 under the lock, after Code C's end note). The served
+  seat (`base450m_entity_0109` with the `cubby450m_s0_entity` adapter, greedy, 300 new tokens, as the loop asks)
+  over the served index, on agent-c's code at `42990744`. Each of the 69 was asked alone, through `SlotEmitter`, with
+  the span flags off and with `CB_FIRST_ASK=1`. A refused program was read off `SlotEmitter.last`. Counts:
+  [`seat_programs_0165_2026-12-26.json`](../../validation/logs/seat_programs_0165_2026-12-26.json), made by
+  `validation/seat_programs_0165.py`; the programs and questions stay in a local file.
+
+  | | numbered (22) off | numbered `CB_FIRST_ASK` | plain (47) off | plain `CB_FIRST_ASK` |
+  |---|---|---|---|---|
+  | refused: unknown slot `$N1` | 0 | 8 | 24 | 34 |
+  | an arithmetic program | 14 | 14 | 31 | 38 |
+  | a lookup program (`use program public; ... bind ...`) | 8 | 8 | 16 | 9 |
+
+  - **What `$N1` was for: the second operand of a one-step sum.** The program is
+    `create s0 : quantity; assign s0 = $E1; add|sub|mul s0, $N1;`, the seat's arithmetic family, written for a
+    question about a date or a place.
+    - It isn't a number the seat saw in the name. The 47 plain names hold none, and the program puts `$N1` beside
+      `$E1` as an operand.
+    - Every line that names the missing slot is one of these (`add` 17, `sub` 16, `mul` 5, `assign s0 = $N1` 4, under
+      `CB_FIRST_ASK`).
+  - **The whole name brings the sum; a split name brings a lookup.**
+    - With the subject whole in one `$E`, the seat writes arithmetic for 44 of 45 questions under `CB_FIRST_ASK`
+      (numbered 9 of 9, plain 35 of 36), and 34 of 42 with flags off.
+    - With the name split over two `$E`, it writes a lookup for 15 of 21 under `CB_FIRST_ASK`. But a split lookup
+      binds a fragment of the name as its subject.
+    - So on these names, the better placement gives the worse program.
+  - **One fault, in the seat, not in the binding.** The program is the wrong family. No binding of `$N1` turns it into
+    the lookup the question asks for, so there is no "answer the plan already meant" to recover.
+    - By item 1's own rule, the fix changes which plan is chosen, so it goes behind a new flag.
+    - Item 2 (a refusal of its own instead of the slot) changes no plan and needs no flag.
+  - **The reproduction is partial.** Here 42 of the 69 refuse under `CB_FIRST_ASK` (24 with flags off). In the reads,
+    all 69 ended in the slot (59 in every read).
+    - The reads ran with their own flags (0158 to 0164's placement flags and the store), so their slot tables differ
+      from this probe's.
+    - An arithmetic program whose operands the table does hold (`$E2`, or a bracketed year's `$N1`) passes the check.
+      It then ends as `no_plan` (`emitted_plan` finds no relation in it), not in the slot. 14 numbered programs with
+      flags off did exactly that.
+  - **Likely wider than the slot (PLAUSIBLE, not measured).** In the same reads, 380 of 4,245 questions end in
+    `no_plan` (332 in every read), against 69 in the slot. `no_plan` is what this sum becomes when its slots exist.
+    Whether those 380 are the same program needs their programs. That is about 10 minutes on the card, one flag set,
+    and wasn't run because it widens the probe.
+  - **For Cowork's ruling on item 1:** three ways. The first is my suggestion.
+    - **(i) The family is chosen by the host, behind a new flag, off for users.** When the program is arithmetic and
+      the table holds no `$N`, the sum has nothing to add, so the host asks the seat again under a prefix that opens
+      the lookup family. The prefix is the CotPlan head the seat writes itself (`use vsa; program CotPlan implements
+      ISolve { ... create frame: number; bind frame, SEED, "$E1"; bind frame, HOP1, "`), and `emit(prefix=...)`
+      already takes one. The seat still writes the relation, and with `CB_EMIT_TRIE=rel` that relation is one the
+      store holds.
+      - A probe (c) of it, on the 69, the two kinds apart, would take a few minutes on the card. It hasn't been run.
+    - **(ii) The seat's curriculum, in its own order (training).** `sleep.py` already maps `no_plan` to
+      `emitter_curriculum`.
+    - **(iii) Item 2 alone, no flag.** The slot becomes a refusal of its own, and nothing that is answered changes.
+    - **`CB_EMIT_TRIE` alone does not reach this.** It narrows only the relation and seed literals inside a lookup,
+      so it can't stop the seat from choosing the sum.
+- **Commits** (so far): `e678689e` (claimed), `4f3a75cb` (item 0), `38213691`, `bb82be00`, `f52c8c83`,
+  `461b8aff` (probe (a)); `588fdeb4`, `be280576`, `cf755a56` (probe (b)'s script); this Report's probe (b) commit.
+- **Files:** `validation/slot_rows_0165.py`, `validation/slot_tables_0165.py`, `validation/seat_programs_0165.py`, and
+  their tests in `tests/validation/`.
+- **Tests:** `test_slot_rows_0165.py` (1), `test_slot_tables_0165.py` (3), `test_seat_programs_0165.py` (4, a made
+  seat: a refused program read off `.last`, the flags restored, master's `PAUSE-CARD`, the two kinds summed apart).
+- **Measured:** items 0, (a) and (b) above, each with its log.
 - **Not verified here:**
 - **Found on the way:**
 - **Questions:**
