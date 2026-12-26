@@ -22,6 +22,7 @@ enc = lambda s: [V[w] for w in s.split()]  # noqa: E731
 def _cand(i, subj, val, pid=26, shared=()):
     names = {"subject": {"en": [subj, *shared]}, "value": {"en": [val, *shared]}}
     return {"id": f"leak:Q{i}:{pid}:Q{i + 100}", "work": i % 3, "pid": pid, "lang": "en", "tier": "before_1929",
+            "subject_q": f"Q{i}",
             "subject": subj, "value": val, "value_q": f"Q{i + 100}", "names": names}
 
 

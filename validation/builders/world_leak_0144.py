@@ -111,11 +111,31 @@ def questions(fact: dict) -> list[dict]:
     return out
 
 
+SYMMETRIC, PARENT, CHILD = {26, 3373, 1038}, {22, 25}, 40
+
+
+def fact_key(f: dict) -> tuple:
+    """One fact however it is written: a spouse, sibling or relative pair either way round, a parent and a child from
+    either side, any edition of the work (two editions give one id)."""
+    s, v, p = f["subject_q"], f["value_q"], f["pid"]
+    if p in SYMMETRIC:
+        return ("pair", p, *sorted((s, v)))
+    if p in PARENT:
+        return ("parent", v, s)
+    if p == CHILD:
+        return ("parent", s, v)
+    return ("of", p, s, v)
+
+
 def pick(kept: list[dict], n: int = N, seed: int = SEED) -> list[dict]:
-    """``n`` facts, round-robin over the properties, then the works, each list in a seeded hash's order."""
+    """``n`` facts, each once (`fact_key`), round-robin over the properties, then the works, in a seeded hash's
+    order."""
     key = lambda f: hashlib.sha256(f"0144:leak:{seed}:{f['id']}".encode()).hexdigest()   # noqa: E731
-    by = collections.defaultdict(lambda: collections.defaultdict(list))
+    by, seen = collections.defaultdict(lambda: collections.defaultdict(list)), set()
     for f in sorted(kept, key=key):
+        if fact_key(f) in seen:
+            continue
+        seen.add(fact_key(f))
         by[f["pid"]][f["work"]].append(f)
     queues = {p: collections.deque(f for w in sorted(ws, key=lambda w: key({"id": w})) for f in ws[w])
               for p, ws in by.items()}

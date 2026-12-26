@@ -25,7 +25,7 @@ def test_the_window_is_300_characters():
 
 def _fact(i, pid, work):
     return {"id": f"leak:Q{i}:{pid}:Q{i + 1000}", "pid": pid, "work": work, "lang": "en" if i % 2 else "fr",
-            "subject": f"Hero{i}", "value": f"Kin{i}", "value_q": f"Q{i + 1000}", "tier": "before_1929"}
+            "subject": f"Hero{i}", "value": f"Kin{i}", "subject_q": f"Q{i}", "value_q": f"Q{i + 1000}", "tier": "before_1929"}
 
 
 def test_the_pick_takes_the_properties_in_turn_and_repeats_nothing():
@@ -51,3 +51,13 @@ def test_each_question_has_an_unseen_frame_and_ends_on_the_value():
 def test_the_gap_is_the_fewest_characters_between_two_names():
     assert L.gap([0, 500], [320, 2000]) == 180 and L.gap([10], [3]) == 7 and L.gap([], [4]) is None
     assert L.gap([100], [0, 99, 400]) == 1 and L.near([100], [0, 99, 400]) and not L.near([0], [301])
+
+
+def test_a_fact_is_drawn_once_however_it_is_written():
+    def f(i, s, pid, v, work=1):
+        return {"id": f"leak:{s}:{pid}:{v}:{i}", "subject_q": s, "pid": pid, "value_q": v, "work": work}
+    rows = [f(0, "Q1", 3373, "Q2"), f(1, "Q2", 3373, "Q1"),              # siblings, either way round
+            f(2, "Q3", 22, "Q4"), f(3, "Q4", 40, "Q3", work=2),           # a father, and the same from the child
+            f(4, "Q5", 551, "Q6"), f(5, "Q5", 551, "Q6", work=3)]          # one fact in two editions
+    assert len({L.fact_key(r) for r in rows}) == 3 and len(L.pick(rows, n=10)) == 3
+    assert L.fact_key(f(0, "Q3", 25, "Q7")) != L.fact_key(rows[2])        # a mother is another fact
