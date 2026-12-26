@@ -82,3 +82,15 @@ def test_the_hook_reads_its_own_table_and_leaves_the_brain_s_unloaded(monkeypatc
     brain = types.SimpleNamespace(ask_loop=types.SimpleNamespace(known=types.SimpleNamespace(_rels={"date of death"})))
     assert B.FirstAsk()({"id": "0", "pid": "P570", "block": "first"}, brain)["held"] == ["date of death"]
     assert PR._TABLE is None
+
+
+def test_the_read_loop_never_rebinds_its_hook():
+    """The loop's retry already names a local `before` (the network count): the hook's name is never assigned in it."""
+    import ast
+    import inspect
+    import bench_loop_wrongs_0150 as L
+    fn = ast.parse(inspect.getsource(L.run)).body[0]
+    assert "before_row" in [a.arg for a in fn.args.args]
+    assigned = {t.id for n in ast.walk(fn) if isinstance(n, ast.Assign) for t in n.targets if isinstance(t, ast.Name)}
+    assert "before_row" not in assigned
+    assert "before_row=" in inspect.getsource(B.main)

@@ -133,8 +133,8 @@ def placement_trace(place_subject, p0: dict) -> dict:
     return {**place_subject.LAST, **turn} if turn.get("turn_placements") else turn
 
 
-def run(set_path: str, out: str, row: str, before=None, meta_extra: dict | None = None) -> None:
-    """`before(r, brain)`, if given, runs before each row's turn; what it returns goes on the row as `before`
+def run(set_path: str, out: str, row: str, before_row=None, meta_extra: dict | None = None) -> None:
+    """`before_row(r, brain)`, if given, runs before each row's turn; what it returns goes on the row as `before`
     (order 0162's first-ask undo). `meta_extra` goes into the read's meta. Neither given: the read as it was."""
     import types
     import talk_modes_0118 as T
@@ -178,7 +178,7 @@ def run(set_path: str, out: str, row: str, before=None, meta_extra: dict | None 
                 if free_gb() < MIN_FREE_GB:
                     print(f"free memory {free_gb():.1f} GB: stopped; rerun the same line to resume", flush=True)
                     return
-                pre = before(r, brain) if before is not None else None
+                pre = before_row(r, brain) if before_row is not None else None
                 t, net, tries = time.perf_counter(), net_now(), 0
                 while True:                              # a turn the network failed: retried once, then "no answer"
                     before = net_now()

@@ -48,7 +48,7 @@ def arm_env(arm: str, flag_off: bool = False) -> dict:
 
 
 class FirstAsk:
-    """`bench_loop_wrongs_0150.run`'s `before`: the mark at the first row, the undo around a first-ask block, and
+    """`bench_loop_wrongs_0150.run`'s `before_row`: the mark at the first row, the undo around a first-ask block, and
     each row's held labels for its property (read with a table of its own, so the brain's is not loaded early)."""
 
     def __init__(self) -> None:
@@ -97,7 +97,7 @@ def main(argv=None) -> int:
     arm_env(a.arm, a.flag_off)
     R.record_time_reads()
     blocks = any(r.get("block") for r in B.check_set(a.set))
-    B.run(a.set, a.out, "served", before=FirstAsk() if blocks else None,
+    B.run(a.set, a.out, "served", before_row=FirstAsk() if blocks else None,
           meta_extra={"first_ask": {"undo": "reset_0162.Mark", "kept": KEPT}} if blocks else None)
     return 0
 
