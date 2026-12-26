@@ -1,0 +1,23 @@
+{
+ "order": "0144",
+ "what": "the world-leak set's candidates (counts)",
+ "window": 1000,
+ "works": 1272,
+ "label": 332,
+ "comma_form": 8,
+ "works_matched": 340,
+ "characters": 1402,
+ "characters_from_p674_only": 33,
+ "characters_with_a_page": 748,
+ "facts": 2358,
+ "facts_not_in_the_work": 1713,
+ "not_in_the_work_a_name_absent": 1197,
+ "present_not_fictional": 93,
+ "not_in_the_work_farther": 516,
+ "stated": 448,
+ "not_stated": 191,
+ "author_alias": 7,
+ "facts_unnamed": 6,
+ "translation": 1,
+ "candidates": 639
+}

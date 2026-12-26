@@ -73,3 +73,7 @@ def test_the_set_draws_only_stated_facts_and_keeps_the_rest_apart():
     said, apart = L.split_stated(rows)
     assert [r["id"] for r in said] == [rows[1]["id"], rows[4]["id"]]
     assert len(L.pick(apart, 10)) == 1 and {r["subject_q"] for r in apart} == {"Q3", "Q4"}
+
+
+def test_the_bound_for_none_answered_as_real():
+    assert L.none_real_upper(41) == 0.0857 and L.none_real_upper(200) == 0.0188 and L.none_real_upper(0) is None

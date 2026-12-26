@@ -1,0 +1,45 @@
+{
+ "kept": 98,
+ "facts": 41,
+ "reserve": 0,
+ "questions": 82,
+ "unstated_facts": 20,
+ "none_real_upper_95": {
+  "set": 0.0857,
+  "unstated": 0.1611
+ },
+ "by_work": {
+  "Q523076": 12,
+  "Q170583": 8,
+  "Q1305319": 7,
+  "Q8275": 4,
+  "Q191838": 2,
+  "Q332387": 2,
+  "Q637200": 1,
+  "Q6511": 1,
+  "Q140527": 1,
+  "Q182961": 1,
+  "Q130924": 1,
+  "Q41542": 1
+ },
+ "by_property": {
+  "father": 5,
+  "mother": 2,
+  "spouse": 5,
+  "child": 12,
+  "residence": 14,
+  "relative": 1,
+  "sibling": 2
+ },
+ "by_lang": {
+  "en": 40,
+  "fr": 1
+ },
+ "by_tier": {
+  "before_1929": 38,
+  "pg_us_public": 3
+ },
+ "works": 12,
+ "files": 13,
+ "sha256": "8d0a26ba17ba54ca89ba09606e9f455d3e00dc849b91d9acfe5d1961c2cb5b33"
+}
