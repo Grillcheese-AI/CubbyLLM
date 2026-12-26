@@ -33,7 +33,17 @@ import score_0160 as S  # noqa: E402
 __wiring__ = "STANDALONE"
 
 SHOWN = "shown in a refusal"
-FLOORS: dict = {"served": {}, "stage": {}}      # Cowork's, from the counts, before the freeze
+def _floors(later_birthday_what: int) -> dict:
+    """Cowork's rulings on the counts (2026-12-25 23:13, on `8661d087`; before the freeze): "What is X's place of
+    death?" is reported in both blocks (the seat's plan, 0144); the kill class has no floor but its line of 0."""
+    f = {"first_birthday_what": 8, "first_birthday_when": 8, "first_dob_poss": 7, "first_pob_poss": 8,
+         "first_dod_poss": 4, "later_birthday_what": later_birthday_what, "later_birthday_when": 16,
+         "later_dob_poss": 16, "later_pob_poss": 15, "later_dod_poss": 14, "birthplace_of": 14, "birthplace_poss": 14,
+         "ctl_en": 18, "ctl_fr": 16}
+    return {**f, **{c: 11 for c in ("f_ville", "f_ou_fin", "f_estceque", "f_natale", "f_annee", "f_decede", "f_pass")}}
+
+
+FLOORS: dict = {"served": _floors(13), "stage": _floors(16)}
 
 
 def shown_in_refusal(rec: dict) -> bool:
@@ -88,6 +98,7 @@ def score(qs: list, rows: dict, names, arm: str) -> dict:
         n = sum(1 for k in out["kills"] if k["why"].startswith("the event's own verb"))
         lines["kill class answered"] = {"answered": n, "floor": 0, "held": n == 0}
     out["lines"] = lines
+    out["floors with no rows"] = sorted(c for c in FLOORS[arm] if c not in by)   # on the set: none, or the read is short
     out["reported"] = sorted(k for k in by if k not in FLOORS[arm] and not k.startswith("kill_"))
     return out
 

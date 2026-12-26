@@ -8,7 +8,7 @@ Cowork's salt and the 8 unseen wordings Cowork writes then; and `--dev`, the cou
   | block | classes | rows |
   |---|---|---|
   | first ask (`block` "first": the bench undoes the store to its boot mark before each row) | the six noun classes | 10 each |
-  | 0160's classes, in 0160's order | "What is the birthplace of X?"; the seven `f_*` forms; the kill class; the two controls | 20; 15 each; 10 forms x 3; 20 each |
+  | 0160's classes, in 0160's order | "What is the birthplace of X?", "What is X's birthplace?"; the seven `f_*` forms; the kill class; the two controls | 20 each; 15 each; 10 forms x 3; 20 each |
   | later ask (`block` "later", no undo: the store holds the properties by then) | the six noun classes | 20 each |
   | unseen | Cowork's wordings (`--unseen`) | 10 each |
 
@@ -55,7 +55,7 @@ NOUNS = {   # the six noun classes: (pid, wording)
 }
 FIRST = {f"first_{c}": (10, pid, "en", E.A(w)) for c, (pid, w) in NOUNS.items()}
 LATER = {f"later_{c}": (20, pid, "en", E.A(w)) for c, (pid, w) in NOUNS.items()}
-OLD = {c: v for c, v in E.CLASSES.items() if c == "birthplace_of" or c.startswith(("f_", "kill_", "ctl_"))}
+OLD = {c: v for c, v in E.CLASSES.items() if c.startswith(("birthplace_", "f_", "kill_", "ctl_"))}   # ruling 3, 23:13
 KILL = {c: v for c, v in OLD.items() if c.startswith("kill_")}
 ORDER = "first ask, 0160's classes in 0160's order, later ask, unseen"
 DEV_ORDER = "first ask, the kill class, later ask"

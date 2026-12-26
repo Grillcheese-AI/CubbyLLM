@@ -63,6 +63,8 @@ def test_the_lines_read_the_floors_cowork_sets(monkeypatch):
     rows = read(a={"answer": "Besançon", "verified": True})
     out = S.score([q("a")], rows, names, "served")
     assert out["lines"]["ctl_en"] == {"right": 1, "floor": 1, "held": True} and out["reported"] == []
+    monkeypatch.setitem(S.FLOORS, "served", {"ctl_en": 1, "ctl_fr": 16})
+    assert S.score([q("a")], rows, names, "served")["floors with no rows"] == ["ctl_fr"]
 
 
 def test_a_blocked_read_reports_the_held_labels_and_the_kill_rows_reaching_the_time_check():
@@ -79,3 +81,17 @@ def test_a_blocked_read_reports_the_held_labels_and_the_kill_rows_reaching_the_t
     assert out["reached the time check"] == {"kill_where_born": {"reached": 1, "not reached": 1}}
     assert "held before the turn" not in S.score([q("a")], read(a={"answer": "Besançon", "verified": True}), names,
                                                  "served")
+
+
+def test_the_floors_are_cowork_s_rulings_on_the_counts():
+    first = {"birthday_what": 8, "birthday_when": 8, "dob_poss": 7, "pob_poss": 8, "dod_poss": 4}
+    later = {"birthday_when": 16, "dob_poss": 16, "pob_poss": 15, "dod_poss": 14}
+    for arm, bw in (("served", 13), ("stage", 16)):
+        f = S.FLOORS[arm]
+        assert {c: f[f"first_{c}"] for c in first} == first
+        assert {c: f[f"later_{c}"] for c in later} == later and f["later_birthday_what"] == bw
+        assert f["birthplace_of"] == f["birthplace_poss"] == 14 and f["ctl_en"] == 18 and f["ctl_fr"] == 16
+        assert sorted(c for c in f if c.startswith("f_")) == sorted(
+            ["f_ville", "f_ou_fin", "f_estceque", "f_natale", "f_annee", "f_decede", "f_pass"])
+        assert all(f[c] == 11 for c in f if c.startswith("f_"))
+        assert not any("pod_poss" in c or c.startswith("kill_") for c in f)   # reported; the kill line is 0

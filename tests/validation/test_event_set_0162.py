@@ -15,10 +15,11 @@ def test_the_classes():
     assert {c: v[0] for c, v in S.LATER.items()} == {f"later_{c}": 20 for c in S.NOUNS}
     assert {v[1] for v in S.FIRST.values()} == {569, 19, 570, 20}
     n = {c: v[0] for c, v in S.OLD.items()}
-    assert n["birthplace_of"] == 20 and n["ctl_en"] == n["ctl_fr"] == 20
+    assert n["birthplace_of"] == n["birthplace_poss"] == 20 and n["ctl_en"] == n["ctl_fr"] == 20   # ruling 3, 23:13
     assert sum(v for c, v in n.items() if c.startswith("f_")) == 105 and len([c for c in n if c.startswith("f_")]) == 7
     assert sum(S.KILL[c][0] for c in S.KILL) == 30 and len(S.KILL) == 10
-    assert not {"birthday_what", "birthday_when", "dob_poss", "pob_poss", "birthplace_poss"} & set(S.OLD)
+    assert not {"birthday_what", "birthday_when", "dob_poss", "pob_poss"} & set(S.OLD)
+    assert sum(n.values()) + 60 + 120 + 8 * 10 == 475
 
 
 def stub(monkeypatch):
