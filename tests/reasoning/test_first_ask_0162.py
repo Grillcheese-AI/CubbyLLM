@@ -117,3 +117,33 @@ def test_the_placement_places_the_name_without_its_possessive(monkeypatch):
         "Charles Dickens"]
     monkeypatch.delenv("CB_FIRST_ASK", raising=False)
     assert [p[0] for p in place_subject.place("What is Vincent Fago's birthday?", [], held.__contains__)] != ["Vincent Fago"]
+
+
+@pytest.mark.parametrize("question,index,off,on", [
+    ("Quand est décédé Manu Bonmariage ?", ["Manu"], ["Manu"], ["Manu Bonmariage"]),
+    ("On what date was Vytautas Kasiulis born?", ["Vytautas"], ["Vytautas"], ["Vytautas Kasiulis"]),
+    ("What was Lucien Chauvet's date of death?", ["Lucien"], ["Lucien"], ["Lucien Chauvet"]),       # possessive too
+    ("When was Will Smith born?", ["Will"], ["Will"], ["Will Smith"]),                    # a first name that is a word
+    ("What is Rose Byrne's date of birth?", ["Rose"], ["Rose"], ["Rose Byrne"]),
+    ("Where is the Gare de Lyon?", ["Gare de Lyon"], ["Gare de Lyon"], ["Gare de Lyon"]),   # the run is the index's
+    ("Where was Victor Hugo born?", ["Victor Hugo"], ["Victor Hugo"], ["Victor Hugo"]),
+    ("Where was Vytautas Kasiulis born?", ["kasiulis born"], ["Kasiulis born"], ["Kasiulis born"]),  # a crossing
+    ("Is paris bigger than Lyon?", ["paris"], ["paris", "Lyon"], ["paris", "Lyon"]),      # no run meets it: kept
+])
+def test_a_run_holding_a_shorter_index_name_wins_over_it(question, index, off, on, monkeypatch):
+    monkeypatch.delenv("CB_PLACE_SUBJECT", raising=False)
+    monkeypatch.delenv("CB_FIRST_ASK", raising=False)
+    idx = NameIndex(index)
+    assert [t for t, _, _ in idx.spans(question)] == off
+    monkeypatch.setenv("CB_FIRST_ASK", "1")
+    assert [t for t, _, _ in idx.spans(question)] == on
+
+
+def test_the_stage_placement_is_untouched_by_the_run_rule(monkeypatch):
+    monkeypatch.setenv("CB_PLACE_SUBJECT", "1")
+    monkeypatch.delenv("CB_STATEMENT_TIME", raising=False)
+    idx = NameIndex(["Manu"])
+    monkeypatch.delenv("CB_FIRST_ASK", raising=False)
+    off = idx.spans("Quand est décédé Manu Bonmariage ?")
+    monkeypatch.setenv("CB_FIRST_ASK", "1")
+    assert idx.spans("Quand est décédé Manu Bonmariage ?") == off

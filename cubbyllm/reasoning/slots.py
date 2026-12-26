@@ -255,7 +255,10 @@ class NameIndex(SpanIndex):
             if s == 0 and len(words) == 1:
                 continue                                     # a sentence-initial capital alone is the sentence's
             if any(a < e and s < b for a, b in taken):
-                continue
+                kept = first_ask.run_over(out, s, e)     # order 0162 (CB_FIRST_ASK=1): a run holding a shorter name wins
+                if kept is None:
+                    continue
+                out, taken = kept, [(a, b) for _, a, b in kept]
             out.append((text, s, e)); taken.append((s, e))
         out.sort(key=lambda t: t[1])
         return out

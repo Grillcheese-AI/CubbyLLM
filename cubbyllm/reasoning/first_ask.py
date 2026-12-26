@@ -18,8 +18,12 @@ split either, because the subject it placed was "Vincent Fago's" and the store h
    runs, which the subject placement reads too): "Zuiho Yamaguchi's" is "Zuiho Yamaguchi", "Charles Dickens'" is
    "Charles Dickens". A name that ends in "s" keeps its own "s", and a run the store holds whole as a label
    ("McDonald's", when the server hands the label lookup in) is kept whole.
+3. **A run holding a shorter name wins over it** (`run_over`, read by ``slots.NameIndex.spans``; Cowork, 2026-12-25
+   21:40, on item 4): the question's capitalised run "Manu Bonmariage" is the span, not the index's "Manu" inside it
+   (the served arm slotted "[E1: Manu] Bonmariage", "[E1: Vytautas] Kasiulis"). Only when every span it meets lies
+   inside it; a run that crosses a span's edge is dropped, as before. Written after rows were seen: counted and listed.
 
-Wired: WIRED (``plan_verify.split_tail``, ``learn.resolve_siblings``, ``slots.NameIndex.spans``,
+Wired: WIRED (``plan_verify.split_tail``, ``learn.resolve_siblings``, ``slots.NameIndex.spans`` (rules 2 and 3),
 ``place_relation.apply``).
 """
 from __future__ import annotations
@@ -89,6 +93,17 @@ def sibling_ok(relation: str) -> bool:
         return True
     from .planner import normalize
     return normalize(relation) in p[2]
+
+
+def run_over(spans: list, s: int, e: int) -> list | None:
+    """The spans without those the run [s, e) holds, when the run holds every span it meets and is longer than each
+    (rule 3); else None and the run is dropped, as before. Off: None."""
+    if not on():
+        return None
+    met = [t for t in spans if t[1] < e and s < t[2]]
+    if not met or any(not (s <= a and b <= e) or (a, b) == (s, e) for _, a, b in met):
+        return None
+    return [t for t in spans if t not in met]
 
 
 def possessive(text: str, end: int, labels=None) -> tuple:
