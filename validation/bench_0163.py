@@ -30,7 +30,7 @@ from event_set_0162 import KEPT  # noqa: E402
 
 __wiring__ = "STANDALONE"
 
-SET_SHA_PINNED = None   # 0163's set, built once at the freeze with Cowork's salt
+SET_SHA_PINNED = "1cdacfc33f795dc09e2761397683d68f1c12c7a4165ae558be197522ad88cffa"   # 0163's set, built once at the freeze (989fcf9f) with Cowork's salt
 FLAG = "CB_WORLDS_AGREE"
 ARMS = {arm: {**env, FLAG: "1"} for arm, env in P.ARMS.items()}
 
