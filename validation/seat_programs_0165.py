@@ -87,9 +87,9 @@ def main(argv=None) -> int:
     qs = sorted(json.load(open(a.questions, encoding="utf-8"))["by_question"])
     pause = _pause(pathlib.Path(__file__).resolve().parents[1])         # master's, from a worktree too
     export, adapter = expand(a.export), expand(a.adapter)
-    index = index_as_served()
     rows = []
-    with hold("code-a: 0165 probe (b), the seat's programs"):
+    with hold("code-a: 0165 probe (b), the seat's programs"):   # taken before the index: no job slips in between
+        index = index_as_served()
         trunk = Cubby450mTrunk(export, os.path.join(export, "tokenizer.json"), {"programs": adapter})
         seat = SlotEmitter(Cubby450mEmitter(trunk), index=index)
         for q in qs:
