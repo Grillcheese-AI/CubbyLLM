@@ -24,3 +24,9 @@ def test_every_answer_that_is_not_the_stores():
 def test_placed_and_changed():
     assert R.placed(QS, RECS) == {"en | w": 1}
     assert [x["id"] for x in R.changed(QS, SCORED)] == ["a"]
+
+
+def test_a_tense_of_none_is_written_none():
+    qs = [dict(QS[1], pid="P19")]
+    scored = {"b": dict(SCORED["b"], tenses=[None], item="right")}
+    assert R.by_wording(qs, RECS, scored)["en | w"]["tense: None"] == 1

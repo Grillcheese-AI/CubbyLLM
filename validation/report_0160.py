@@ -51,13 +51,19 @@ def changed(qs: list, scored: dict) -> list:
     return R.changed([q for q in qs if "at" in scored.get(q["id"], {})], scored)
 
 
+def by_wording(qs: list, recs: dict, scored: dict) -> dict:
+    """`report_0159.by_wording`, with a turn whose tense is None (a noun asks none) written "None", as the scorer does."""
+    tensed = {k: {**v, "tenses": [str(t) for t in v.get("tenses", [])]} for k, v in scored.items()}
+    return R.by_wording(qs, recs, tensed)
+
+
 def report(qs: list, lines: list, score: dict) -> dict:
     recs, scored = {d["id"]: d["rec"] for d in lines}, score["rows"]
     cls = {q["id"]: q["cls"] for q in qs}
     ts = [d["t_s"] for d in lines if isinstance(d.get("t_s"), (int, float))]
     return {"arm": score["arm"], "lines": score["lines"], "kills": score["kills"],
             "kills by class": dict(collections.Counter(cls[k["id"]] for k in score["kills"])),
-            "unseen by wording": R.by_wording(qs, recs, scored), "unseen placed (a span)": placed(qs, recs),
+            "unseen by wording": by_wording(qs, recs, scored), "unseen placed (a span)": placed(qs, recs),
             "not the store's": not_store(qs, recs, scored), "changed facts": changed(qs, scored),
             "network": R.network(lines),
             "times": {"turns": len(ts), "sum_s": round(sum(ts), 1), "median_s": round(statistics.median(ts), 2)

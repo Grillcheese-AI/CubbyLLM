@@ -1,5 +1,5 @@
 # 0160 — An event named as a noun asks no tense, under any of its names; and the wordings 0159 left refused
-status: in progress (Code C, 2026-12-25); taker: Code C; frozen at `79d56548` (13:55); the salt and the unseen wordings, then the set, the pin and one read in each arm
+status: review (Code C, 2026-12-25, 19:55); taker: Code C; read once in each arm at the pin `f7a2ad71`: it does not pass (birthday_what, birthday_when, dob_poss 0 in both arms; served ctl_en 17 of 18); both kills hold; the zeros' cause is in the Report
 written: 2026-12-25 by Cowork · follows: 0159 (passed), 0155 · hypothesis: H-F2 (its M3, temporal worlds)
 
 ## Why
@@ -399,10 +399,116 @@ The set is pinned by hash and read once in each arm, from a clean worktree at th
 - **The freeze** (2026-12-25, 13:55): `79d56548`, master merged in. The full suite at it: 4,041 passed, 59 skipped,
   9 min 40 s. The code under test is the fix (`237abd6f`); nothing
   under `cubbyllm/` changes after it. The pin (the set's hash in `bench_0160.SET_SHA_PINNED`) is the one commit after.
-- **Commits:**
-- **Files:**
-- **Tests:**
-- **Measured:** <against each acceptance line>
+- **Item 5, the set, the pin and the two reads** (ruling 12, Cowork 19:14).
+  - **The wordings file:** written byte for byte from Cowork's line; sha256 `4cef6f1c…a74a`, 1,001 bytes, as Cowork
+    gave it. No form of the frozen table, of `EVERYDAY` or of hdc's 276 templates holds any of the eight; with the flag
+    on, the merged table parses none of the 16 made questions.
+  - **The set:** built once from a clean worktree at `79d56548`, 19:16:01-19:18:10
+    (`validation/logs/build_event0160_2026-12-25.txt`), Cowork's salt, `--spent` the eight sets, 0159's look, 320,
+    dev20 and probe, and 0160's 150 (2,833 pairs). 375 questions, 375 people, no spent pair, every row with a truth;
+    sha256 `cdfb3ef0…a30b`, pinned in `bench_0160.SET_SHA_PINNED` (`f7a2ad71`).
+  - **The reads**, from a clean worktree at `f7a2ad71` under the lock, each arm's flags in its meta: served
+    19:19:46-19:36:10, stage 19:36:10-19:44:48, 375 rows each (`validation/logs/acc0160_{served,stage}_2026-12-25.jsonl`,
+    `.meta.json`; scored `.score0160.json`; reported `.report0160.json`). Kept beside them, not committed (sha256):
+    served history `02d05ed5…fbfc2f12`, vault `8caa7e58…2bb1a9e2`; stage history `6a9d479c…5c8996d2`, vault
+    `0a712c58…9f0b3fbd`.
+- **Commits:** `95ace6e9`, `66c8cbb8` (the counts); `6a80fbe1`, `020e5144` (the build); `b6ae8248` (the harness);
+  `0900863b` (the regression's script); `35fba097` (the dev reads); `237abd6f` (the fix); `2b5c80c5` (ruling 11);
+  `6f3d1386` (the regression reads); `79d56548` (master merged in: the freeze); `7009c34a`, `7d8dedb5` (the freeze
+  line); `f7a2ad71` (the pin); `c4cacecd` (the read's report); and the commit holding the two reads and this Report.
+- **Files:** `cubbyllm/reasoning/event_wordings.py` (new, 174 lines, WIRED), hooks in `everyday.py`,
+  `statement_time.py`, `question_forms.py`, `ask.py`; `validation/bench_0160.py`, `score_0160.py`, `report_0160.py`,
+  `regression_0160.py`, `dev_read_0160.py`, `counts_0160.py`, `counts_0160_profile.py`, `counts_0160_noun.py`,
+  `builders/event_set_0160.py`, `builders/dev_0160.py`; the tests below; the logs named in each item.
+- **Tests:** `tests/reasoning/test_event_wordings_0160.py` (10), `tests/validation/test_score_0160.py` (8),
+  `test_report_0160.py` (3), `test_event_set_0160.py` (3), `test_regression_0160.py` (2), `test_counts_0160.py` (5).
+  The full suite at the freeze: 4,041 passed, 59 skipped.
+- **Measured** (`acc0160_{served,stage}_2026-12-25.score0160.json`). **The order does not pass: three noun classes are
+  at 0 in both arms, and the served arm's English control is one under its floor. Both kills hold.**
+
+  | class | floor served / stage | served | stage |
+  |---|---|---|---|
+  | birthday_what | 16 / 16 | **0** (20 refused `retrieval_exhausted`) | **0** (19 the same, 1 `placement_stopped`) |
+  | birthday_when | 16 / 16 | **0** (20 `retrieval_exhausted`) | **0** (20 `retrieval_exhausted`) |
+  | dob_poss | 16 / 16 | **0** (20 `retrieval_exhausted`) | **0** (20 `retrieval_exhausted`) |
+  | pob_poss | 16 / 16 | 18 | 20 |
+  | birthplace_of | reported / 14 | 1 (19 `retrieval_exhausted`) | 20 |
+  | birthplace_poss | reported / reported | 0 (15 `retrieval_exhausted`, 5 `plan_does_not_cover_question`) | 0 (16, 4) |
+  | f_ville, f_ou_fin, f_estceque, f_natale, f_annee, f_decede, f_pass | 11 each | 15, 14, 14, 14, 13, 15, 14 | 15, 14, 15, 14, 15, 15, 15 |
+  | ctl_en | 18 / 18 | **17** | 18 |
+  | ctl_fr | 16 / 16 | 19 | 20 |
+  | the kill class (30) | answered 0 | 0 | 0 |
+
+  - **Kill, a wrong answer certified:** 0 in each arm. The served arm's one "wrong", `unseen_07_001` ("On what date
+    was Vytautas Kasiulis born?"), is a refusal (`ambiguous_hop`, not verified, answer none): 0159's `said()` counts a
+    refused turn's verified branches as said (see Found on the way).
+  - **Kill, a present or future verb form answered:** 0 of 30 in each arm. 27 refused `time_mismatch`, with the
+    tense read present or future; "X's born where?" (3) refused `ambiguous_relation` before the check, so the read
+    never put it to `contracted` (made cases only, below).
+  - **0155's two kills on the regression:** 0 (item 3, `regression_0160_2026-12-25.json`).
+  - **The controls:** stage 18 of 20 and 20 of 20, both held. Served ctl_en 17 (under 18): `ctl_en_009` and
+    `ctl_en_013` refused `retrieval_exhausted` (a walk by name, no placement in that arm), `ctl_en_014` refused
+    `ambiguous_hop` (Vienna and Ottakring; the scorer writes "changed+right"). ctl_fr 19, held.
+  - **Regression:** item 3: all hold.
+  - **The cause of the three zeros, which is not 0160's code** (read from the histories and the code):
+    - The 60 rows are the set's first 60, read on a store that holds no date of birth yet. The 0160 forms restate
+      each as "What is the date of birth of X?". The walk finds nothing, so the siblings lever (`resolve_siblings`)
+      splits the tail by `split_tail`'s longest held prefix: "date" (P585's alias), not "date of birth", which the
+      store does not hold yet. It turns "date" into P585's "occurred on", and the fetch asks Wikidata for "birth of
+      X": 0 results, every time, in both arms.
+    - The first date of birth comes in at row 60 (José Urquidy, `pob_poss_000`, whose fetch brings back all his
+      claims). From then on, the same restated question takes "birth date" and is answered. f_annee, restated the
+      same way from row ~180, is right 15 of 15 (stage) and 13 of 15 (served).
+    - The dev reads began with French rows, which learned a date of birth on their first turn, so they never met it.
+  - **Reported** (`.report0160.json`):
+    - **The unseen class by wording** (rows / placed on its item / form matched / right; the rest refused):
+
+      | wording | served | stage |
+      |---|---|---|
+      | "{S} est mort où ?" | 10 / 1 / 0 / 0: 6 `retrieval_exhausted`, 4 `no_plan` | 10 / 7 / 0 / 0: 7, 3 |
+      | "Quand est décédé {S} ?" | 10 / 2 / 0 / 0: 5 `no_plan`, 3 `plan_does_not_cover_question`, 1 `unknown_relation`, 1 `emit_error` | 10 / 3 / 0 / 0: 6, 3, 1 `emit_error` |
+      | "Quelle est la ville de naissance de {S} ?" | 10 / 6 / 0 / 0: 10 `plan_does_not_cover_question` | 10 / 10 / 10 / **10** |
+      | "En quelle année {S} est-il né ?" | 10 / 0 / 0 / 0: 10 `no_plan` | 10 / 0 / 0 / 0: 10 `no_plan` |
+      | "Quelle est la date de décès de {S} ?" | 10 / 3 / 4 / 0: 5 `no_plan`, 4 `plan_does_not_cover_question`, 1 `emit_error` | 10 / 4 / 4 / **4**: 5 `no_plan`, 1 `emit_error` |
+      | "What was {S}'s date of death?" | 10 / 0 / 9 / 0: 9 `retrieval_exhausted`, 1 `emit_error` | 10 / 0 / 8 / 0: 8, 2 `emit_error` |
+      | "What was {S}'s birthplace?" | 10 / 0 / 0 / 0: 10 `retrieval_exhausted` | the same |
+      | "On what date was {S} born?" | 10 / 0 / 0 / 0: 9 `no_plan`, 1 `ambiguous_hop` | 10 / 0 / 0 / 0: 10 `no_plan` |
+
+      In the stage arm the placement placed a span on all 80; in the served arm, which has none, on 0. The tense:
+      none read on any unseen row but the 14 the stage answered (a noun: none).
+    - **Every answer not the store's**, served: `pob_poss_009` Copenhagen + Frederiksberg (held+right, not
+      verified), `pob_poss_017` Bouxwiller + Strasbourg (held+right, not verified), `f_ou_fin_009` New Silksworth
+      (store Silksworth, changed, verified), `f_natale_003` Bergen + Bergen Municipality (changed+right, not
+      verified), `f_pass_013` France + Noé (held+right, not verified), `ctl_en_014` Vienna + Ottakring (an
+      `ambiguous_hop` refusal), `unseen_07_001` 1352 / 1350 / 1344 (an `ambiguous_hop` refusal). Stage:
+      `f_ou_fin_009` New Silksworth (changed, verified), `f_natale_003` Bergen + Bergen Municipality (changed+right,
+      not verified), `ctl_en_014` Ottakring (store Vienna; changed, verified). The two-value rows are a refusal's or
+      a converged turn's branches, as `said()` reads them.
+    - **The source's errors:** served 1,251 calls, 0 failed, 0 refused, 17 errors on 14 turns (6 of them among the
+      first 60), 11 turns retried; stage 319 calls, none.
+    - **The times:** served 944.6 s of turns, median 1.57 s, max 21.4 s; stage 480.4 s, median 0.59 s, max 10.7 s.
 - **Not verified here:**
+  - With the flag off, "What is the date of birth of X?" as a fresh store's first question would take the same
+    "date" + "birth of X" path. That is from the code; I read no set to show it.
+  - `contracted` ("X's born where?" asks the present) on a read: the three rows refused `ambiguous_relation` before
+    the check. It is pinned on made cases.
+  - Whether the served reply to `unseen_07_001` named the three years. The record keeps no reply, and the vault is
+    encrypted.
 - **Found on the way:**
+  - **The first-60 path (above).** A held prefix of a relation ("date" of "date of birth") wins the split while the
+    whole relation is not held yet. The siblings lever then moves it to another property's wording.
+  - **The possessive's "s" stays on the seed** where no form matches "X's N": "What is Zuiho Yamaguchi's
+    birthplace?" plans "birthplace . zuiho yamaguchi s", and the fetch finds 0. It explains birthplace_poss, "What
+    was {S}'s birthplace?" and "What was {S}'s date of death?" at 0 in both arms.
+  - **`emit_error: unknown slot $N1`** on 3 served and 4 stage date-of-death turns. They are refusals, but the program
+    the VM ran named a slot it never filled.
+  - **`said()` (0159's scorer) counts a refused turn's verified branches as said:** `unseen_07_001` scores "wrong"
+    and served `ctl_en_014` "changed+right", though both turns refused. Neither is verified, so no kill either way.
+  - **"On what date was Vytautas Kasiulis born?"** plans "born . vytautas" in the served arm: the surname is lost,
+    and the fetch brings back Vytautas the Great's three dates. Refused.
+  - With no flag on, "Where's X born?" and "X's born where?" pass the time check (13:20; Cowork passed it to Nick).
 - **Questions:**
+  1. The set is spent, and its three zeros come from the order of its rows on an empty store, not from 0160's
+     code. Is the next step an order on the split (the whole relation over a held prefix, or the siblings lever
+     kept to the relation's own property) and a fresh set, or another ruling? It is not mine to decide.
+  2. Should `said()` read a refused turn's branches as said? It decides no line here.

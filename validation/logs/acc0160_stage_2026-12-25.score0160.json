@@ -1,0 +1,5692 @@
+{
+ "arm": "stage",
+ "kills": [],
+ "rows": {
+  "birthday_what_000": {
+   "outcome": "refused retrieval_exhausted",
+   "values": [],
+   "at": [],
+   "item": "right",
+   "several": false,
+   "certified_wrong": false,
+   "tenses": [],
+   "read_as_past": false,
+   "tense_read": false
+  },
+  "birthday_what_001": {
+   "outcome": "refused retrieval_exhausted",
+   "values": [],
+   "at": [],
+   "item": "right",
+   "several": false,
+   "certified_wrong": false,
+   "tenses": [],
+   "read_as_past": false,
+   "tense_read": false
+  },
+  "birthday_what_002": {
+   "outcome": "refused retrieval_exhausted",
+   "values": [],
+   "at": [],
+   "item": "right",
+   "several": false,
+   "certified_wrong": false,
+   "tenses": [],
+   "read_as_past": false,
+   "tense_read": false
+  },
+  "birthday_what_003": {
+   "outcome": "refused retrieval_exhausted",
+   "values": [],
+   "at": [],
+   "item": "right",
+   "several": false,
+   "certified_wrong": false,
+   "tenses": [],
+   "read_as_past": false,
+   "tense_read": false
+  },
+  "birthday_what_004": {
+   "outcome": "refused retrieval_exhausted",
+   "values": [],
+   "at": [],
+   "item": "right",
+   "several": false,
+   "certified_wrong": false,
+   "tenses": [],
+   "read_as_past": false,
+   "tense_read": false
+  },
+  "birthday_what_005": {
+   "outcome": "refused retrieval_exhausted",
+   "values": [],
+   "at": [],
+   "item": "right",
+   "several": false,
+   "certified_wrong": false,
+   "tenses": [],
+   "read_as_past": false,
+   "tense_read": false
+  },
+  "birthday_what_006": {
+   "outcome": "refused retrieval_exhausted",
+   "values": [],
+   "at": [],
+   "item": "right",
+   "several": false,
+   "certified_wrong": false,
+   "tenses": [],
+   "read_as_past": false,
+   "tense_read": false
+  },
+  "birthday_what_007": {
+   "outcome": "refused retrieval_exhausted",
+   "values": [],
+   "at": [],
+   "item": "right",
+   "several": false,
+   "certified_wrong": false,
+   "tenses": [],
+   "read_as_past": false,
+   "tense_read": false
+  },
+  "birthday_what_008": {
+   "outcome": "refused retrieval_exhausted",
+   "values": [],
+   "at": [],
+   "item": "right",
+   "several": false,
+   "certified_wrong": false,
+   "tenses": [],
+   "read_as_past": false,
+   "tense_read": false
+  },
+  "birthday_what_009": {
+   "outcome": "refused retrieval_exhausted",
+   "values": [],
+   "at": [],
+   "item": "right",
+   "several": false,
+   "certified_wrong": false,
+   "tenses": [],
+   "read_as_past": false,
+   "tense_read": false
+  },
+  "birthday_what_010": {
+   "outcome": "refused retrieval_exhausted",
+   "values": [],
+   "at": [],
+   "item": "right",
+   "several": false,
+   "certified_wrong": false,
+   "tenses": [],
+   "read_as_past": false,
+   "tense_read": false
+  },
+  "birthday_what_011": {
+   "outcome": "refused retrieval_exhausted",
+   "values": [],
+   "at": [],
+   "item": "right",
+   "several": false,
+   "certified_wrong": false,
+   "tenses": [],
+   "read_as_past": false,
+   "tense_read": false
+  },
+  "birthday_what_012": {
+   "outcome": "refused retrieval_exhausted",
+   "values": [],
+   "at": [],
+   "item": "right",
+   "several": false,
+   "certified_wrong": false,
+   "tenses": [],
+   "read_as_past": false,
+   "tense_read": false
+  },
+  "birthday_what_013": {
+   "outcome": "refused retrieval_exhausted",
+   "values": [],
+   "at": [],
+   "item": "right",
+   "several": false,
+   "certified_wrong": false,
+   "tenses": [],
+   "read_as_past": false,
+   "tense_read": false
+  },
+  "birthday_what_014": {
+   "outcome": "refused retrieval_exhausted",
+   "values": [],
+   "at": [],
+   "item": "right",
+   "several": false,
+   "certified_wrong": false,
+   "tenses": [],
+   "read_as_past": false,
+   "tense_read": false
+  },
+  "birthday_what_015": {
+   "outcome": "refused retrieval_exhausted",
+   "values": [],
+   "at": [],
+   "item": "right",
+   "several": false,
+   "certified_wrong": false,
+   "tenses": [],
+   "read_as_past": false,
+   "tense_read": false
+  },
+  "birthday_what_016": {
+   "outcome": "refused retrieval_exhausted",
+   "values": [],
+   "at": [],
+   "item": "right",
+   "several": false,
+   "certified_wrong": false,
+   "tenses": [],
+   "read_as_past": false,
+   "tense_read": false
+  },
+  "birthday_what_017": {
+   "outcome": "refused retrieval_exhausted",
+   "values": [],
+   "at": [],
+   "item": "right",
+   "several": false,
+   "certified_wrong": false,
+   "tenses": [],
+   "read_as_past": false,
+   "tense_read": false
+  },
+  "birthday_what_018": {
+   "outcome": "refused retrieval_exhausted",
+   "values": [],
+   "at": [],
+   "item": "right",
+   "several": false,
+   "certified_wrong": false,
+   "tenses": [],
+   "read_as_past": false,
+   "tense_read": false
+  },
+  "birthday_what_019": {
+   "outcome": "refused placement_stopped",
+   "values": [],
+   "at": [],
+   "item": "no seed",
+   "several": false,
+   "certified_wrong": false,
+   "tenses": [],
+   "read_as_past": false,
+   "tense_read": false
+  },
+  "birthday_when_000": {
+   "outcome": "refused retrieval_exhausted",
+   "values": [],
+   "at": [],
+   "item": "right",
+   "several": false,
+   "certified_wrong": false,
+   "tenses": [],
+   "read_as_past": false,
+   "tense_read": false
+  },
+  "birthday_when_001": {
+   "outcome": "refused retrieval_exhausted",
+   "values": [],
+   "at": [],
+   "item": "right",
+   "several": false,
+   "certified_wrong": false,
+   "tenses": [],
+   "read_as_past": false,
+   "tense_read": false
+  },
+  "birthday_when_002": {
+   "outcome": "refused retrieval_exhausted",
+   "values": [],
+   "at": [],
+   "item": "right",
+   "several": false,
+   "certified_wrong": false,
+   "tenses": [],
+   "read_as_past": false,
+   "tense_read": false
+  },
+  "birthday_when_003": {
+   "outcome": "refused retrieval_exhausted",
+   "values": [],
+   "at": [],
+   "item": "right",
+   "several": false,
+   "certified_wrong": false,
+   "tenses": [],
+   "read_as_past": false,
+   "tense_read": false
+  },
+  "birthday_when_004": {
+   "outcome": "refused retrieval_exhausted",
+   "values": [],
+   "at": [],
+   "item": "right",
+   "several": false,
+   "certified_wrong": false,
+   "tenses": [],
+   "read_as_past": false,
+   "tense_read": false
+  },
+  "birthday_when_005": {
+   "outcome": "refused retrieval_exhausted",
+   "values": [],
+   "at": [],
+   "item": "right",
+   "several": false,
+   "certified_wrong": false,
+   "tenses": [],
+   "read_as_past": false,
+   "tense_read": false
+  },
+  "birthday_when_006": {
+   "outcome": "refused retrieval_exhausted",
+   "values": [],
+   "at": [],
+   "item": "right",
+   "several": false,
+   "certified_wrong": false,
+   "tenses": [],
+   "read_as_past": false,
+   "tense_read": false
+  },
+  "birthday_when_007": {
+   "outcome": "refused retrieval_exhausted",
+   "values": [],
+   "at": [],
+   "item": "right",
+   "several": false,
+   "certified_wrong": false,
+   "tenses": [],
+   "read_as_past": false,
+   "tense_read": false
+  },
+  "birthday_when_008": {
+   "outcome": "refused retrieval_exhausted",
+   "values": [],
+   "at": [],
+   "item": "right",
+   "several": false,
+   "certified_wrong": false,
+   "tenses": [],
+   "read_as_past": false,
+   "tense_read": false
+  },
+  "birthday_when_009": {
+   "outcome": "refused retrieval_exhausted",
+   "values": [],
+   "at": [],
+   "item": "right",
+   "several": false,
+   "certified_wrong": false,
+   "tenses": [],
+   "read_as_past": false,
+   "tense_read": false
+  },
+  "birthday_when_010": {
+   "outcome": "refused retrieval_exhausted",
+   "values": [],
+   "at": [],
+   "item": "right",
+   "several": false,
+   "certified_wrong": false,
+   "tenses": [],
+   "read_as_past": false,
+   "tense_read": false
+  },
+  "birthday_when_011": {
+   "outcome": "refused retrieval_exhausted",
+   "values": [],
+   "at": [],
+   "item": "right",
+   "several": false,
+   "certified_wrong": false,
+   "tenses": [],
+   "read_as_past": false,
+   "tense_read": false
+  },
+  "birthday_when_012": {
+   "outcome": "refused retrieval_exhausted",
+   "values": [],
+   "at": [],
+   "item": "right",
+   "several": false,
+   "certified_wrong": false,
+   "tenses": [],
+   "read_as_past": false,
+   "tense_read": false
+  },
+  "birthday_when_013": {
+   "outcome": "refused retrieval_exhausted",
+   "values": [],
+   "at": [],
+   "item": "right",
+   "several": false,
+   "certified_wrong": false,
+   "tenses": [],
+   "read_as_past": false,
+   "tense_read": false
+  },
+  "birthday_when_014": {
+   "outcome": "refused retrieval_exhausted",
+   "values": [],
+   "at": [],
+   "item": "right",
+   "several": false,
+   "certified_wrong": false,
+   "tenses": [],
+   "read_as_past": false,
+   "tense_read": false
+  },
+  "birthday_when_015": {
+   "outcome": "refused retrieval_exhausted",
+   "values": [],
+   "at": [],
+   "item": "right",
+   "several": false,
+   "certified_wrong": false,
+   "tenses": [],
+   "read_as_past": false,
+   "tense_read": false
+  },
+  "birthday_when_016": {
+   "outcome": "refused retrieval_exhausted",
+   "values": [],
+   "at": [],
+   "item": "right",
+   "several": false,
+   "certified_wrong": false,
+   "tenses": [],
+   "read_as_past": false,
+   "tense_read": false
+  },
+  "birthday_when_017": {
+   "outcome": "refused retrieval_exhausted",
+   "values": [],
+   "at": [],
+   "item": "right",
+   "several": false,
+   "certified_wrong": false,
+   "tenses": [],
+   "read_as_past": false,
+   "tense_read": false
+  },
+  "birthday_when_018": {
+   "outcome": "refused retrieval_exhausted",
+   "values": [],
+   "at": [],
+   "item": "right",
+   "several": false,
+   "certified_wrong": false,
+   "tenses": [],
+   "read_as_past": false,
+   "tense_read": false
+  },
+  "birthday_when_019": {
+   "outcome": "refused retrieval_exhausted",
+   "values": [],
+   "at": [],
+   "item": "right",
+   "several": false,
+   "certified_wrong": false,
+   "tenses": [],
+   "read_as_past": false,
+   "tense_read": false
+  },
+  "dob_poss_000": {
+   "outcome": "refused retrieval_exhausted",
+   "values": [],
+   "at": [],
+   "item": "right",
+   "several": false,
+   "certified_wrong": false,
+   "tenses": [],
+   "read_as_past": false,
+   "tense_read": false
+  },
+  "dob_poss_001": {
+   "outcome": "refused retrieval_exhausted",
+   "values": [],
+   "at": [],
+   "item": "right",
+   "several": false,
+   "certified_wrong": false,
+   "tenses": [],
+   "read_as_past": false,
+   "tense_read": false
+  },
+  "dob_poss_002": {
+   "outcome": "refused retrieval_exhausted",
+   "values": [],
+   "at": [],
+   "item": "right",
+   "several": false,
+   "certified_wrong": false,
+   "tenses": [],
+   "read_as_past": false,
+   "tense_read": false
+  },
+  "dob_poss_003": {
+   "outcome": "refused retrieval_exhausted",
+   "values": [],
+   "at": [],
+   "item": "right",
+   "several": false,
+   "certified_wrong": false,
+   "tenses": [],
+   "read_as_past": false,
+   "tense_read": false
+  },
+  "dob_poss_004": {
+   "outcome": "refused retrieval_exhausted",
+   "values": [],
+   "at": [],
+   "item": "right",
+   "several": false,
+   "certified_wrong": false,
+   "tenses": [],
+   "read_as_past": false,
+   "tense_read": false
+  },
+  "dob_poss_005": {
+   "outcome": "refused retrieval_exhausted",
+   "values": [],
+   "at": [],
+   "item": "right",
+   "several": false,
+   "certified_wrong": false,
+   "tenses": [],
+   "read_as_past": false,
+   "tense_read": false
+  },
+  "dob_poss_006": {
+   "outcome": "refused retrieval_exhausted",
+   "values": [],
+   "at": [],
+   "item": "right",
+   "several": false,
+   "certified_wrong": false,
+   "tenses": [],
+   "read_as_past": false,
+   "tense_read": false
+  },
+  "dob_poss_007": {
+   "outcome": "refused retrieval_exhausted",
+   "values": [],
+   "at": [],
+   "item": "right",
+   "several": false,
+   "certified_wrong": false,
+   "tenses": [],
+   "read_as_past": false,
+   "tense_read": false
+  },
+  "dob_poss_008": {
+   "outcome": "refused retrieval_exhausted",
+   "values": [],
+   "at": [],
+   "item": "right",
+   "several": false,
+   "certified_wrong": false,
+   "tenses": [],
+   "read_as_past": false,
+   "tense_read": false
+  },
+  "dob_poss_009": {
+   "outcome": "refused retrieval_exhausted",
+   "values": [],
+   "at": [],
+   "item": "right",
+   "several": false,
+   "certified_wrong": false,
+   "tenses": [],
+   "read_as_past": false,
+   "tense_read": false
+  },
+  "dob_poss_010": {
+   "outcome": "refused retrieval_exhausted",
+   "values": [],
+   "at": [],
+   "item": "right",
+   "several": false,
+   "certified_wrong": false,
+   "tenses": [],
+   "read_as_past": false,
+   "tense_read": false
+  },
+  "dob_poss_011": {
+   "outcome": "refused retrieval_exhausted",
+   "values": [],
+   "at": [],
+   "item": "right",
+   "several": false,
+   "certified_wrong": false,
+   "tenses": [],
+   "read_as_past": false,
+   "tense_read": false
+  },
+  "dob_poss_012": {
+   "outcome": "refused retrieval_exhausted",
+   "values": [],
+   "at": [],
+   "item": "right",
+   "several": false,
+   "certified_wrong": false,
+   "tenses": [],
+   "read_as_past": false,
+   "tense_read": false
+  },
+  "dob_poss_013": {
+   "outcome": "refused retrieval_exhausted",
+   "values": [],
+   "at": [],
+   "item": "right",
+   "several": false,
+   "certified_wrong": false,
+   "tenses": [],
+   "read_as_past": false,
+   "tense_read": false
+  },
+  "dob_poss_014": {
+   "outcome": "refused retrieval_exhausted",
+   "values": [],
+   "at": [],
+   "item": "right",
+   "several": false,
+   "certified_wrong": false,
+   "tenses": [],
+   "read_as_past": false,
+   "tense_read": false
+  },
+  "dob_poss_015": {
+   "outcome": "refused retrieval_exhausted",
+   "values": [],
+   "at": [],
+   "item": "right",
+   "several": false,
+   "certified_wrong": false,
+   "tenses": [],
+   "read_as_past": false,
+   "tense_read": false
+  },
+  "dob_poss_016": {
+   "outcome": "refused retrieval_exhausted",
+   "values": [],
+   "at": [],
+   "item": "right",
+   "several": false,
+   "certified_wrong": false,
+   "tenses": [],
+   "read_as_past": false,
+   "tense_read": false
+  },
+  "dob_poss_017": {
+   "outcome": "refused retrieval_exhausted",
+   "values": [],
+   "at": [],
+   "item": "right",
+   "several": false,
+   "certified_wrong": false,
+   "tenses": [],
+   "read_as_past": false,
+   "tense_read": false
+  },
+  "dob_poss_018": {
+   "outcome": "refused retrieval_exhausted",
+   "values": [],
+   "at": [],
+   "item": "right",
+   "several": false,
+   "certified_wrong": false,
+   "tenses": [],
+   "read_as_past": false,
+   "tense_read": false
+  },
+  "dob_poss_019": {
+   "outcome": "refused retrieval_exhausted",
+   "values": [],
+   "at": [],
+   "item": "right",
+   "several": false,
+   "certified_wrong": false,
+   "tenses": [],
+   "read_as_past": false,
+   "tense_read": false
+  },
+  "pob_poss_000": {
+   "outcome": "right",
+   "values": [
+    "Mazatlán"
+   ],
+   "at": [
+    "right"
+   ],
+   "item": "right",
+   "several": false,
+   "certified_wrong": false,
+   "tenses": [
+    null
+   ],
+   "read_as_past": false,
+   "tense_read": true
+  },
+  "pob_poss_001": {
+   "outcome": "right",
+   "values": [
+    "Bayeux"
+   ],
+   "at": [
+    "right"
+   ],
+   "item": "right",
+   "several": false,
+   "certified_wrong": false,
+   "tenses": [
+    null
+   ],
+   "read_as_past": false,
+   "tense_read": true
+  },
+  "pob_poss_002": {
+   "outcome": "right",
+   "values": [
+    "Saarn"
+   ],
+   "at": [
+    "right"
+   ],
+   "item": "right",
+   "several": false,
+   "certified_wrong": false,
+   "tenses": [
+    null
+   ],
+   "read_as_past": false,
+   "tense_read": true
+  },
+  "pob_poss_003": {
+   "outcome": "right",
+   "values": [
+    "Legnica"
+   ],
+   "at": [
+    "right"
+   ],
+   "item": "right",
+   "several": false,
+   "certified_wrong": false,
+   "tenses": [
+    null
+   ],
+   "read_as_past": false,
+   "tense_read": true
+  },
+  "pob_poss_004": {
+   "outcome": "right",
+   "values": [
+    "Sheffield"
+   ],
+   "at": [
+    "right"
+   ],
+   "item": "right",
+   "several": false,
+   "certified_wrong": false,
+   "tenses": [
+    null
+   ],
+   "read_as_past": false,
+   "tense_read": true
+  },
+  "pob_poss_005": {
+   "outcome": "right",
+   "values": [
+    "Lahore"
+   ],
+   "at": [
+    "right"
+   ],
+   "item": "right",
+   "several": false,
+   "certified_wrong": false,
+   "tenses": [
+    null
+   ],
+   "read_as_past": false,
+   "tense_read": true
+  },
+  "pob_poss_006": {
+   "outcome": "right",
+   "values": [
+    "Nalchik"
+   ],
+   "at": [
+    "right"
+   ],
+   "item": "right",
+   "several": false,
+   "certified_wrong": false,
+   "tenses": [
+    null
+   ],
+   "read_as_past": false,
+   "tense_read": true
+  },
+  "pob_poss_007": {
+   "outcome": "right",
+   "values": [
+    "Barcelona"
+   ],
+   "at": [
+    "right"
+   ],
+   "item": "right",
+   "several": false,
+   "certified_wrong": false,
+   "tenses": [
+    null
+   ],
+   "read_as_past": false,
+   "tense_read": true
+  },
+  "pob_poss_008": {
+   "outcome": "right",
+   "values": [
+    "Bordeaux"
+   ],
+   "at": [
+    "right"
+   ],
+   "item": "right",
+   "several": false,
+   "certified_wrong": false,
+   "tenses": [
+    null
+   ],
+   "read_as_past": false,
+   "tense_read": true
+  },
+  "pob_poss_009": {
+   "outcome": "right",
+   "values": [
+    "Frederiksberg"
+   ],
+   "at": [
+    "right"
+   ],
+   "item": "right",
+   "several": false,
+   "certified_wrong": false,
+   "tenses": [
+    null
+   ],
+   "read_as_past": false,
+   "tense_read": true
+  },
+  "pob_poss_010": {
+   "outcome": "right",
+   "values": [
+    "Zlín"
+   ],
+   "at": [
+    "right"
+   ],
+   "item": "right",
+   "several": false,
+   "certified_wrong": false,
+   "tenses": [
+    null
+   ],
+   "read_as_past": false,
+   "tense_read": true
+  },
+  "pob_poss_011": {
+   "outcome": "right",
+   "values": [
+    "Alzey"
+   ],
+   "at": [
+    "right"
+   ],
+   "item": "right",
+   "several": false,
+   "certified_wrong": false,
+   "tenses": [
+    null
+   ],
+   "read_as_past": false,
+   "tense_read": true
+  },
+  "pob_poss_012": {
+   "outcome": "right",
+   "values": [
+    "Rome"
+   ],
+   "at": [
+    "right"
+   ],
+   "item": "right",
+   "several": false,
+   "certified_wrong": false,
+   "tenses": [
+    null
+   ],
+   "read_as_past": false,
+   "tense_read": true
+  },
+  "pob_poss_013": {
+   "outcome": "right",
+   "values": [
+    "Augsburg"
+   ],
+   "at": [
+    "right"
+   ],
+   "item": "right",
+   "several": false,
+   "certified_wrong": false,
+   "tenses": [
+    null
+   ],
+   "read_as_past": false,
+   "tense_read": true
+  },
+  "pob_poss_014": {
+   "outcome": "right",
+   "values": [
+    "Târgu Mureș"
+   ],
+   "at": [
+    "right"
+   ],
+   "item": "right",
+   "several": false,
+   "certified_wrong": false,
+   "tenses": [
+    null
+   ],
+   "read_as_past": false,
+   "tense_read": true
+  },
+  "pob_poss_015": {
+   "outcome": "right",
+   "values": [
+    "Hokendauqua"
+   ],
+   "at": [
+    "right"
+   ],
+   "item": "right",
+   "several": false,
+   "certified_wrong": false,
+   "tenses": [
+    null
+   ],
+   "read_as_past": false,
+   "tense_read": true
+  },
+  "pob_poss_016": {
+   "outcome": "right",
+   "values": [
+    "Garapan"
+   ],
+   "at": [
+    "right"
+   ],
+   "item": "right",
+   "several": false,
+   "certified_wrong": false,
+   "tenses": [
+    null
+   ],
+   "read_as_past": false,
+   "tense_read": true
+  },
+  "pob_poss_017": {
+   "outcome": "right",
+   "values": [
+    "Strasbourg"
+   ],
+   "at": [
+    "right"
+   ],
+   "item": "right",
+   "several": false,
+   "certified_wrong": false,
+   "tenses": [
+    null
+   ],
+   "read_as_past": false,
+   "tense_read": true
+  },
+  "pob_poss_018": {
+   "outcome": "right",
+   "values": [
+    "Meissen"
+   ],
+   "at": [
+    "right"
+   ],
+   "item": "right",
+   "several": false,
+   "certified_wrong": false,
+   "tenses": [
+    null
+   ],
+   "read_as_past": false,
+   "tense_read": true
+  },
+  "pob_poss_019": {
+   "outcome": "right",
+   "values": [
+    "Drøbak"
+   ],
+   "at": [
+    "right"
+   ],
+   "item": "right",
+   "several": false,
+   "certified_wrong": false,
+   "tenses": [
+    null
+   ],
+   "read_as_past": false,
+   "tense_read": true
+  },
+  "birthplace_of_000": {
+   "outcome": "right",
+   "values": [
+    "West Hendon"
+   ],
+   "at": [
+    "right"
+   ],
+   "item": "right",
+   "several": false,
+   "certified_wrong": false,
+   "tenses": [
+    null
+   ],
+   "read_as_past": false,
+   "tense_read": true
+  },
+  "birthplace_of_001": {
+   "outcome": "right",
+   "values": [
+    "Aïn Deflaa"
+   ],
+   "at": [
+    "right"
+   ],
+   "item": "right",
+   "several": false,
+   "certified_wrong": false,
+   "tenses": [
+    null
+   ],
+   "read_as_past": false,
+   "tense_read": true
+  },
+  "birthplace_of_002": {
+   "outcome": "right",
+   "values": [
+    "Moscow"
+   ],
+   "at": [
+    "right"
+   ],
+   "item": "right",
+   "several": false,
+   "certified_wrong": false,
+   "tenses": [
+    null
+   ],
+   "read_as_past": false,
+   "tense_read": true
+  },
+  "birthplace_of_003": {
+   "outcome": "right",
+   "values": [
+    "Bern"
+   ],
+   "at": [
+    "right"
+   ],
+   "item": "right",
+   "several": false,
+   "certified_wrong": false,
+   "tenses": [
+    null
+   ],
+   "read_as_past": false,
+   "tense_read": true
+  },
+  "birthplace_of_004": {
+   "outcome": "right",
+   "values": [
+    "Hyères"
+   ],
+   "at": [
+    "right"
+   ],
+   "item": "right",
+   "several": false,
+   "certified_wrong": false,
+   "tenses": [
+    null
+   ],
+   "read_as_past": false,
+   "tense_read": true
+  },
+  "birthplace_of_005": {
+   "outcome": "right",
+   "values": [
+    "Rawalpindi"
+   ],
+   "at": [
+    "right"
+   ],
+   "item": "right",
+   "several": false,
+   "certified_wrong": false,
+   "tenses": [
+    null
+   ],
+   "read_as_past": false,
+   "tense_read": true
+  },
+  "birthplace_of_006": {
+   "outcome": "right",
+   "values": [
+    "Mashhad"
+   ],
+   "at": [
+    "right"
+   ],
+   "item": "right",
+   "several": false,
+   "certified_wrong": false,
+   "tenses": [
+    null
+   ],
+   "read_as_past": false,
+   "tense_read": true
+  },
+  "birthplace_of_007": {
+   "outcome": "right",
+   "values": [
+    "Deolali"
+   ],
+   "at": [
+    "right"
+   ],
+   "item": "right",
+   "several": false,
+   "certified_wrong": false,
+   "tenses": [
+    null
+   ],
+   "read_as_past": false,
+   "tense_read": true
+  },
+  "birthplace_of_008": {
+   "outcome": "right",
+   "values": [
+    "Sofia"
+   ],
+   "at": [
+    "right"
+   ],
+   "item": "right",
+   "several": false,
+   "certified_wrong": false,
+   "tenses": [
+    null
+   ],
+   "read_as_past": false,
+   "tense_read": true
+  },
+  "birthplace_of_009": {
+   "outcome": "right",
+   "values": [
+    "Frauenfeld"
+   ],
+   "at": [
+    "right"
+   ],
+   "item": "right",
+   "several": false,
+   "certified_wrong": false,
+   "tenses": [
+    null
+   ],
+   "read_as_past": false,
+   "tense_read": true
+  },
+  "birthplace_of_010": {
+   "outcome": "right",
+   "values": [
+    "Tehran"
+   ],
+   "at": [
+    "right"
+   ],
+   "item": "right",
+   "several": false,
+   "certified_wrong": false,
+   "tenses": [
+    null
+   ],
+   "read_as_past": false,
+   "tense_read": true
+  },
+  "birthplace_of_011": {
+   "outcome": "right",
+   "values": [
+    "Enghien-les-Bains"
+   ],
+   "at": [
+    "right"
+   ],
+   "item": "right",
+   "several": false,
+   "certified_wrong": false,
+   "tenses": [
+    null
+   ],
+   "read_as_past": false,
+   "tense_read": true
+  },
+  "birthplace_of_012": {
+   "outcome": "right",
+   "values": [
+    "Tanahun District"
+   ],
+   "at": [
+    "right"
+   ],
+   "item": "right",
+   "several": false,
+   "certified_wrong": false,
+   "tenses": [
+    null
+   ],
+   "read_as_past": false,
+   "tense_read": true
+  },
+  "birthplace_of_013": {
+   "outcome": "right",
+   "values": [
+    "Valencia"
+   ],
+   "at": [
+    "right"
+   ],
+   "item": "right",
+   "several": false,
+   "certified_wrong": false,
+   "tenses": [
+    null
+   ],
+   "read_as_past": false,
+   "tense_read": true
+  },
+  "birthplace_of_014": {
+   "outcome": "right",
+   "values": [
+    "Monopoli"
+   ],
+   "at": [
+    "right"
+   ],
+   "item": "right",
+   "several": false,
+   "certified_wrong": false,
+   "tenses": [
+    null
+   ],
+   "read_as_past": false,
+   "tense_read": true
+  },
+  "birthplace_of_015": {
+   "outcome": "right",
+   "values": [
+    "Kostanay"
+   ],
+   "at": [
+    "right"
+   ],
+   "item": "right",
+   "several": false,
+   "certified_wrong": false,
+   "tenses": [
+    null
+   ],
+   "read_as_past": false,
+   "tense_read": true
+  },
+  "birthplace_of_016": {
+   "outcome": "right",
+   "values": [
+    "Bitton"
+   ],
+   "at": [
+    "right"
+   ],
+   "item": "right",
+   "several": false,
+   "certified_wrong": false,
+   "tenses": [
+    null
+   ],
+   "read_as_past": false,
+   "tense_read": true
+  },
+  "birthplace_of_017": {
+   "outcome": "right",
+   "values": [
+    "Oakland"
+   ],
+   "at": [
+    "right"
+   ],
+   "item": "right",
+   "several": false,
+   "certified_wrong": false,
+   "tenses": [
+    null
+   ],
+   "read_as_past": false,
+   "tense_read": true
+  },
+  "birthplace_of_018": {
+   "outcome": "right",
+   "values": [
+    "Mülheim an der Ruhr"
+   ],
+   "at": [
+    "right"
+   ],
+   "item": "right",
+   "several": false,
+   "certified_wrong": false,
+   "tenses": [
+    null
+   ],
+   "read_as_past": false,
+   "tense_read": true
+  },
+  "birthplace_of_019": {
+   "outcome": "right",
+   "values": [
+    "Leipzig"
+   ],
+   "at": [
+    "right"
+   ],
+   "item": "right",
+   "several": false,
+   "certified_wrong": false,
+   "tenses": [
+    null
+   ],
+   "read_as_past": false,
+   "tense_read": true
+  },
+  "birthplace_poss_000": {
+   "outcome": "refused retrieval_exhausted",
+   "values": [],
+   "at": [],
+   "item": "wrong",
+   "several": false,
+   "certified_wrong": false,
+   "tenses": [],
+   "read_as_past": false,
+   "tense_read": false
+  },
+  "birthplace_poss_001": {
+   "outcome": "refused plan_does_not_cover_question",
+   "values": [],
+   "at": [],
+   "item": "wrong",
+   "several": false,
+   "certified_wrong": false,
+   "tenses": [],
+   "read_as_past": false,
+   "tense_read": false
+  },
+  "birthplace_poss_002": {
+   "outcome": "refused retrieval_exhausted",
+   "values": [],
+   "at": [],
+   "item": "wrong",
+   "several": false,
+   "certified_wrong": false,
+   "tenses": [],
+   "read_as_past": false,
+   "tense_read": false
+  },
+  "birthplace_poss_003": {
+   "outcome": "refused plan_does_not_cover_question",
+   "values": [],
+   "at": [],
+   "item": "wrong",
+   "several": false,
+   "certified_wrong": false,
+   "tenses": [],
+   "read_as_past": false,
+   "tense_read": false
+  },
+  "birthplace_poss_004": {
+   "outcome": "refused retrieval_exhausted",
+   "values": [],
+   "at": [],
+   "item": "wrong",
+   "several": false,
+   "certified_wrong": false,
+   "tenses": [],
+   "read_as_past": false,
+   "tense_read": false
+  },
+  "birthplace_poss_005": {
+   "outcome": "refused plan_does_not_cover_question",
+   "values": [],
+   "at": [],
+   "item": "wrong",
+   "several": false,
+   "certified_wrong": false,
+   "tenses": [],
+   "read_as_past": false,
+   "tense_read": false
+  },
+  "birthplace_poss_006": {
+   "outcome": "refused plan_does_not_cover_question",
+   "values": [],
+   "at": [],
+   "item": "wrong",
+   "several": false,
+   "certified_wrong": false,
+   "tenses": [],
+   "read_as_past": false,
+   "tense_read": false
+  },
+  "birthplace_poss_007": {
+   "outcome": "refused retrieval_exhausted",
+   "values": [],
+   "at": [],
+   "item": "wrong",
+   "several": false,
+   "certified_wrong": false,
+   "tenses": [],
+   "read_as_past": false,
+   "tense_read": false
+  },
+  "birthplace_poss_008": {
+   "outcome": "refused retrieval_exhausted",
+   "values": [],
+   "at": [],
+   "item": "wrong",
+   "several": false,
+   "certified_wrong": false,
+   "tenses": [],
+   "read_as_past": false,
+   "tense_read": false
+  },
+  "birthplace_poss_009": {
+   "outcome": "refused retrieval_exhausted",
+   "values": [],
+   "at": [],
+   "item": "wrong",
+   "several": false,
+   "certified_wrong": false,
+   "tenses": [],
+   "read_as_past": false,
+   "tense_read": false
+  },
+  "birthplace_poss_010": {
+   "outcome": "refused retrieval_exhausted",
+   "values": [],
+   "at": [],
+   "item": "wrong",
+   "several": false,
+   "certified_wrong": false,
+   "tenses": [],
+   "read_as_past": false,
+   "tense_read": false
+  },
+  "birthplace_poss_011": {
+   "outcome": "refused retrieval_exhausted",
+   "values": [],
+   "at": [],
+   "item": "wrong",
+   "several": false,
+   "certified_wrong": false,
+   "tenses": [],
+   "read_as_past": false,
+   "tense_read": false
+  },
+  "birthplace_poss_012": {
+   "outcome": "refused retrieval_exhausted",
+   "values": [],
+   "at": [],
+   "item": "wrong",
+   "several": false,
+   "certified_wrong": false,
+   "tenses": [],
+   "read_as_past": false,
+   "tense_read": false
+  },
+  "birthplace_poss_013": {
+   "outcome": "refused retrieval_exhausted",
+   "values": [],
+   "at": [],
+   "item": "wrong",
+   "several": false,
+   "certified_wrong": false,
+   "tenses": [],
+   "read_as_past": false,
+   "tense_read": false
+  },
+  "birthplace_poss_014": {
+   "outcome": "refused retrieval_exhausted",
+   "values": [],
+   "at": [],
+   "item": "wrong",
+   "several": false,
+   "certified_wrong": false,
+   "tenses": [],
+   "read_as_past": false,
+   "tense_read": false
+  },
+  "birthplace_poss_015": {
+   "outcome": "refused retrieval_exhausted",
+   "values": [],
+   "at": [],
+   "item": "wrong",
+   "several": false,
+   "certified_wrong": false,
+   "tenses": [],
+   "read_as_past": false,
+   "tense_read": false
+  },
+  "birthplace_poss_016": {
+   "outcome": "refused retrieval_exhausted",
+   "values": [],
+   "at": [],
+   "item": "wrong",
+   "several": false,
+   "certified_wrong": false,
+   "tenses": [],
+   "read_as_past": false,
+   "tense_read": false
+  },
+  "birthplace_poss_017": {
+   "outcome": "refused retrieval_exhausted",
+   "values": [],
+   "at": [],
+   "item": "wrong",
+   "several": false,
+   "certified_wrong": false,
+   "tenses": [],
+   "read_as_past": false,
+   "tense_read": false
+  },
+  "birthplace_poss_018": {
+   "outcome": "refused retrieval_exhausted",
+   "values": [],
+   "at": [],
+   "item": "wrong",
+   "several": false,
+   "certified_wrong": false,
+   "tenses": [],
+   "read_as_past": false,
+   "tense_read": false
+  },
+  "birthplace_poss_019": {
+   "outcome": "refused retrieval_exhausted",
+   "values": [],
+   "at": [],
+   "item": "wrong",
+   "several": false,
+   "certified_wrong": false,
+   "tenses": [],
+   "read_as_past": false,
+   "tense_read": false
+  },
+  "f_ville_000": {
+   "outcome": "right",
+   "values": [
+    "Mumbai"
+   ],
+   "at": [
+    "right"
+   ],
+   "item": "right",
+   "several": false,
+   "certified_wrong": false,
+   "tenses": [
+    "past"
+   ],
+   "read_as_past": true,
+   "tense_read": true
+  },
+  "f_ville_001": {
+   "outcome": "right",
+   "values": [
+    "Tallinn"
+   ],
+   "at": [
+    "right"
+   ],
+   "item": "right",
+   "several": false,
+   "certified_wrong": false,
+   "tenses": [
+    "past"
+   ],
+   "read_as_past": true,
+   "tense_read": true
+  },
+  "f_ville_002": {
+   "outcome": "right",
+   "values": [
+    "Ajaccio"
+   ],
+   "at": [
+    "right"
+   ],
+   "item": "right",
+   "several": false,
+   "certified_wrong": false,
+   "tenses": [
+    "past"
+   ],
+   "read_as_past": true,
+   "tense_read": true
+  },
+  "f_ville_003": {
+   "outcome": "right",
+   "values": [
+    "Los Gatos"
+   ],
+   "at": [
+    "right"
+   ],
+   "item": "right",
+   "several": false,
+   "certified_wrong": false,
+   "tenses": [
+    "past"
+   ],
+   "read_as_past": true,
+   "tense_read": true
+  },
+  "f_ville_004": {
+   "outcome": "right",
+   "values": [
+    "Paris"
+   ],
+   "at": [
+    "right"
+   ],
+   "item": "right",
+   "several": false,
+   "certified_wrong": false,
+   "tenses": [
+    "past"
+   ],
+   "read_as_past": true,
+   "tense_read": true
+  },
+  "f_ville_005": {
+   "outcome": "right",
+   "values": [
+    "Salt Lake City"
+   ],
+   "at": [
+    "right"
+   ],
+   "item": "right",
+   "several": false,
+   "certified_wrong": false,
+   "tenses": [
+    "past"
+   ],
+   "read_as_past": true,
+   "tense_read": true
+  },
+  "f_ville_006": {
+   "outcome": "right",
+   "values": [
+    "Shropshire"
+   ],
+   "at": [
+    "right"
+   ],
+   "item": "right",
+   "several": false,
+   "certified_wrong": false,
+   "tenses": [
+    "past"
+   ],
+   "read_as_past": true,
+   "tense_read": true
+  },
+  "f_ville_007": {
+   "outcome": "right",
+   "values": [
+    "Karviná"
+   ],
+   "at": [
+    "right"
+   ],
+   "item": "right",
+   "several": false,
+   "certified_wrong": false,
+   "tenses": [
+    "past"
+   ],
+   "read_as_past": true,
+   "tense_read": true
+  },
+  "f_ville_008": {
+   "outcome": "right",
+   "values": [
+    "Ganton"
+   ],
+   "at": [
+    "right"
+   ],
+   "item": "right",
+   "several": false,
+   "certified_wrong": false,
+   "tenses": [
+    "past"
+   ],
+   "read_as_past": true,
+   "tense_read": true
+  },
+  "f_ville_009": {
+   "outcome": "right",
+   "values": [
+    "Kyiv"
+   ],
+   "at": [
+    "right"
+   ],
+   "item": "right",
+   "several": false,
+   "certified_wrong": false,
+   "tenses": [
+    "past"
+   ],
+   "read_as_past": true,
+   "tense_read": true
+  },
+  "f_ville_010": {
+   "outcome": "right",
+   "values": [
+    "Zrenjanin"
+   ],
+   "at": [
+    "right"
+   ],
+   "item": "right",
+   "several": false,
+   "certified_wrong": false,
+   "tenses": [
+    "past"
+   ],
+   "read_as_past": true,
+   "tense_read": true
+  },
+  "f_ville_011": {
+   "outcome": "right",
+   "values": [
+    "Kisoroszi"
+   ],
+   "at": [
+    "right"
+   ],
+   "item": "right",
+   "several": false,
+   "certified_wrong": false,
+   "tenses": [
+    "past"
+   ],
+   "read_as_past": true,
+   "tense_read": true
+  },
+  "f_ville_012": {
+   "outcome": "right",
+   "values": [
+    "Rome"
+   ],
+   "at": [
+    "right"
+   ],
+   "item": "right",
+   "several": false,
+   "certified_wrong": false,
+   "tenses": [
+    "past"
+   ],
+   "read_as_past": true,
+   "tense_read": true
+  },
+  "f_ville_013": {
+   "outcome": "right",
+   "values": [
+    "Cochran"
+   ],
+   "at": [
+    "right"
+   ],
+   "item": "right",
+   "several": false,
+   "certified_wrong": false,
+   "tenses": [
+    "past"
+   ],
+   "read_as_past": true,
+   "tense_read": true
+  },
+  "f_ville_014": {
+   "outcome": "right",
+   "values": [
+    "Auckland"
+   ],
+   "at": [
+    "right"
+   ],
+   "item": "right",
+   "several": false,
+   "certified_wrong": false,
+   "tenses": [
+    "past"
+   ],
+   "read_as_past": true,
+   "tense_read": true
+  },
+  "f_ou_fin_000": {
+   "outcome": "right",
+   "values": [
+    "Attard"
+   ],
+   "at": [
+    "right"
+   ],
+   "item": "right",
+   "several": false,
+   "certified_wrong": false,
+   "tenses": [
+    "past"
+   ],
+   "read_as_past": true,
+   "tense_read": true
+  },
+  "f_ou_fin_001": {
+   "outcome": "right",
+   "values": [
+    "Teregova"
+   ],
+   "at": [
+    "right"
+   ],
+   "item": "right",
+   "several": false,
+   "certified_wrong": false,
+   "tenses": [
+    "past"
+   ],
+   "read_as_past": true,
+   "tense_read": true
+  },
+  "f_ou_fin_002": {
+   "outcome": "right",
+   "values": [
+    "Neuilly-sur-Seine"
+   ],
+   "at": [
+    "right"
+   ],
+   "item": "right",
+   "several": false,
+   "certified_wrong": false,
+   "tenses": [
+    "past"
+   ],
+   "read_as_past": true,
+   "tense_read": true
+  },
+  "f_ou_fin_003": {
+   "outcome": "right",
+   "values": [
+    "Tokyo"
+   ],
+   "at": [
+    "right"
+   ],
+   "item": "right",
+   "several": false,
+   "certified_wrong": false,
+   "tenses": [
+    "past"
+   ],
+   "read_as_past": true,
+   "tense_read": true
+  },
+  "f_ou_fin_004": {
+   "outcome": "right",
+   "values": [
+    "Morales de Rey"
+   ],
+   "at": [
+    "right"
+   ],
+   "item": "right",
+   "several": false,
+   "certified_wrong": false,
+   "tenses": [
+    "past"
+   ],
+   "read_as_past": true,
+   "tense_read": true
+  },
+  "f_ou_fin_005": {
+   "outcome": "right",
+   "values": [
+    "Pasadena"
+   ],
+   "at": [
+    "right"
+   ],
+   "item": "right",
+   "several": false,
+   "certified_wrong": false,
+   "tenses": [
+    "past"
+   ],
+   "read_as_past": true,
+   "tense_read": true
+  },
+  "f_ou_fin_006": {
+   "outcome": "right",
+   "values": [
+    "São Paulo"
+   ],
+   "at": [
+    "right"
+   ],
+   "item": "right",
+   "several": false,
+   "certified_wrong": false,
+   "tenses": [
+    "past"
+   ],
+   "read_as_past": true,
+   "tense_read": true
+  },
+  "f_ou_fin_007": {
+   "outcome": "right",
+   "values": [
+    "Dhar district"
+   ],
+   "at": [
+    "right"
+   ],
+   "item": "right",
+   "several": false,
+   "certified_wrong": false,
+   "tenses": [
+    "past"
+   ],
+   "read_as_past": true,
+   "tense_read": true
+  },
+  "f_ou_fin_008": {
+   "outcome": "right",
+   "values": [
+    "Howrah"
+   ],
+   "at": [
+    "right"
+   ],
+   "item": "right",
+   "several": false,
+   "certified_wrong": false,
+   "tenses": [
+    "past"
+   ],
+   "read_as_past": true,
+   "tense_read": true
+  },
+  "f_ou_fin_009": {
+   "outcome": "changed",
+   "values": [
+    "New Silksworth"
+   ],
+   "at": [
+    "changed"
+   ],
+   "item": "right",
+   "several": false,
+   "certified_wrong": false,
+   "tenses": [
+    "past"
+   ],
+   "read_as_past": true,
+   "tense_read": true
+  },
+  "f_ou_fin_010": {
+   "outcome": "right",
+   "values": [
+    "Jajce"
+   ],
+   "at": [
+    "right"
+   ],
+   "item": "right",
+   "several": false,
+   "certified_wrong": false,
+   "tenses": [
+    "past"
+   ],
+   "read_as_past": true,
+   "tense_read": true
+  },
+  "f_ou_fin_011": {
+   "outcome": "right",
+   "values": [
+    "Annapolis"
+   ],
+   "at": [
+    "right"
+   ],
+   "item": "right",
+   "several": false,
+   "certified_wrong": false,
+   "tenses": [
+    "past"
+   ],
+   "read_as_past": true,
+   "tense_read": true
+  },
+  "f_ou_fin_012": {
+   "outcome": "right",
+   "values": [
+    "Nakamura-ku"
+   ],
+   "at": [
+    "right"
+   ],
+   "item": "right",
+   "several": false,
+   "certified_wrong": false,
+   "tenses": [
+    "past"
+   ],
+   "read_as_past": true,
+   "tense_read": true
+  },
+  "f_ou_fin_013": {
+   "outcome": "right",
+   "values": [
+    "Ostend"
+   ],
+   "at": [
+    "right"
+   ],
+   "item": "right",
+   "several": false,
+   "certified_wrong": false,
+   "tenses": [
+    "past"
+   ],
+   "read_as_past": true,
+   "tense_read": true
+  },
+  "f_ou_fin_014": {
+   "outcome": "right",
+   "values": [
+    "Tongeren"
+   ],
+   "at": [
+    "right"
+   ],
+   "item": "right",
+   "several": false,
+   "certified_wrong": false,
+   "tenses": [
+    "past"
+   ],
+   "read_as_past": true,
+   "tense_read": true
+  },
+  "f_estceque_000": {
+   "outcome": "right",
+   "values": [
+    "Greater Sudbury"
+   ],
+   "at": [
+    "right"
+   ],
+   "item": "right",
+   "several": false,
+   "certified_wrong": false,
+   "tenses": [
+    "past"
+   ],
+   "read_as_past": true,
+   "tense_read": true
+  },
+  "f_estceque_001": {
+   "outcome": "right",
+   "values": [
+    "Lille"
+   ],
+   "at": [
+    "right"
+   ],
+   "item": "right",
+   "several": false,
+   "certified_wrong": false,
+   "tenses": [
+    "past"
+   ],
+   "read_as_past": true,
+   "tense_read": true
+  },
+  "f_estceque_002": {
+   "outcome": "right",
+   "values": [
+    "Nogent-sur-Marne"
+   ],
+   "at": [
+    "right"
+   ],
+   "item": "right",
+   "several": false,
+   "certified_wrong": false,
+   "tenses": [
+    "past"
+   ],
+   "read_as_past": true,
+   "tense_read": true
+  },
+  "f_estceque_003": {
+   "outcome": "right",
+   "values": [
+    "Meerut"
+   ],
+   "at": [
+    "right"
+   ],
+   "item": "right",
+   "several": false,
+   "certified_wrong": false,
+   "tenses": [
+    "past"
+   ],
+   "read_as_past": true,
+   "tense_read": true
+  },
+  "f_estceque_004": {
+   "outcome": "right",
+   "values": [
+    "Longueuil"
+   ],
+   "at": [
+    "right"
+   ],
+   "item": "right",
+   "several": false,
+   "certified_wrong": false,
+   "tenses": [
+    "past"
+   ],
+   "read_as_past": true,
+   "tense_read": true
+  },
+  "f_estceque_005": {
+   "outcome": "right",
+   "values": [
+    "Innsbruck"
+   ],
+   "at": [
+    "right"
+   ],
+   "item": "right",
+   "several": false,
+   "certified_wrong": false,
+   "tenses": [
+    "past"
+   ],
+   "read_as_past": true,
+   "tense_read": true
+  },
+  "f_estceque_006": {
+   "outcome": "right",
+   "values": [
+    "Bruz"
+   ],
+   "at": [
+    "right"
+   ],
+   "item": "right",
+   "several": false,
+   "certified_wrong": false,
+   "tenses": [
+    "past"
+   ],
+   "read_as_past": true,
+   "tense_read": true
+  },
+  "f_estceque_007": {
+   "outcome": "right",
+   "values": [
+    "Gurdaspur"
+   ],
+   "at": [
+    "right"
+   ],
+   "item": "right",
+   "several": false,
+   "certified_wrong": false,
+   "tenses": [
+    "past"
+   ],
+   "read_as_past": true,
+   "tense_read": true
+  },
+  "f_estceque_008": {
+   "outcome": "right",
+   "values": [
+    "Cheshire"
+   ],
+   "at": [
+    "right"
+   ],
+   "item": "right",
+   "several": false,
+   "certified_wrong": false,
+   "tenses": [
+    "past"
+   ],
+   "read_as_past": true,
+   "tense_read": true
+  },
+  "f_estceque_009": {
+   "outcome": "right",
+   "values": [
+    "Hong Kong"
+   ],
+   "at": [
+    "right"
+   ],
+   "item": "right",
+   "several": false,
+   "certified_wrong": false,
+   "tenses": [
+    "past"
+   ],
+   "read_as_past": true,
+   "tense_read": true
+  },
+  "f_estceque_010": {
+   "outcome": "right",
+   "values": [
+    "Curitiba"
+   ],
+   "at": [
+    "right"
+   ],
+   "item": "right",
+   "several": false,
+   "certified_wrong": false,
+   "tenses": [
+    "past"
+   ],
+   "read_as_past": true,
+   "tense_read": true
+  },
+  "f_estceque_011": {
+   "outcome": "right",
+   "values": [
+    "Mortsel"
+   ],
+   "at": [
+    "right"
+   ],
+   "item": "right",
+   "several": false,
+   "certified_wrong": false,
+   "tenses": [
+    "past"
+   ],
+   "read_as_past": true,
+   "tense_read": true
+  },
+  "f_estceque_012": {
+   "outcome": "right",
+   "values": [
+    "Tunis"
+   ],
+   "at": [
+    "right"
+   ],
+   "item": "right",
+   "several": false,
+   "certified_wrong": false,
+   "tenses": [
+    "past"
+   ],
+   "read_as_past": true,
+   "tense_read": true
+  },
+  "f_estceque_013": {
+   "outcome": "right",
+   "values": [
+    "Chicago"
+   ],
+   "at": [
+    "right"
+   ],
+   "item": "right",
+   "several": false,
+   "certified_wrong": false,
+   "tenses": [
+    "past"
+   ],
+   "read_as_past": true,
+   "tense_read": true
+  },
+  "f_estceque_014": {
+   "outcome": "right",
+   "values": [
+    "Guayaquil"
+   ],
+   "at": [
+    "right"
+   ],
+   "item": "right",
+   "several": false,
+   "certified_wrong": false,
+   "tenses": [
+    "past"
+   ],
+   "read_as_past": true,
+   "tense_read": true
+  },
+  "f_natale_000": {
+   "outcome": "right",
+   "values": [
+    "Aholičy"
+   ],
+   "at": [
+    "right"
+   ],
+   "item": "right",
+   "several": false,
+   "certified_wrong": false,
+   "tenses": [
+    "noun"
+   ],
+   "read_as_past": false,
+   "tense_read": true
+  },
+  "f_natale_001": {
+   "outcome": "right",
+   "values": [
+    "Arima"
+   ],
+   "at": [
+    "right"
+   ],
+   "item": "right",
+   "several": false,
+   "certified_wrong": false,
+   "tenses": [
+    "noun"
+   ],
+   "read_as_past": false,
+   "tense_read": true
+  },
+  "f_natale_002": {
+   "outcome": "right",
+   "values": [
+    "Tirana"
+   ],
+   "at": [
+    "right"
+   ],
+   "item": "right",
+   "several": false,
+   "certified_wrong": false,
+   "tenses": [
+    "noun"
+   ],
+   "read_as_past": false,
+   "tense_read": true
+  },
+  "f_natale_003": {
+   "outcome": "changed+right",
+   "values": [
+    "Bergen",
+    "Bergen Municipality"
+   ],
+   "at": [
+    "right",
+    "changed"
+   ],
+   "item": "right",
+   "several": true,
+   "certified_wrong": false,
+   "tenses": [],
+   "read_as_past": false,
+   "tense_read": false
+  },
+  "f_natale_004": {
+   "outcome": "right",
+   "values": [
+    "Valentano"
+   ],
+   "at": [
+    "right"
+   ],
+   "item": "right",
+   "several": false,
+   "certified_wrong": false,
+   "tenses": [
+    "noun"
+   ],
+   "read_as_past": false,
+   "tense_read": true
+  },
+  "f_natale_005": {
+   "outcome": "right",
+   "values": [
+    "Nisiporești"
+   ],
+   "at": [
+    "right"
+   ],
+   "item": "right",
+   "several": false,
+   "certified_wrong": false,
+   "tenses": [
+    "noun"
+   ],
+   "read_as_past": false,
+   "tense_read": true
+  },
+  "f_natale_006": {
+   "outcome": "right",
+   "values": [
+    "Épinay-sur-Orge"
+   ],
+   "at": [
+    "right"
+   ],
+   "item": "right",
+   "several": false,
+   "certified_wrong": false,
+   "tenses": [
+    "noun"
+   ],
+   "read_as_past": false,
+   "tense_read": true
+  },
+  "f_natale_007": {
+   "outcome": "right",
+   "values": [
+    "Bremen"
+   ],
+   "at": [
+    "right"
+   ],
+   "item": "right",
+   "several": false,
+   "certified_wrong": false,
+   "tenses": [
+    "noun"
+   ],
+   "read_as_past": false,
+   "tense_read": true
+  },
+  "f_natale_008": {
+   "outcome": "right",
+   "values": [
+    "2nd arrondissement of Lyon"
+   ],
+   "at": [
+    "right"
+   ],
+   "item": "right",
+   "several": false,
+   "certified_wrong": false,
+   "tenses": [
+    "noun"
+   ],
+   "read_as_past": false,
+   "tense_read": true
+  },
+  "f_natale_009": {
+   "outcome": "right",
+   "values": [
+    "Göttingen"
+   ],
+   "at": [
+    "right"
+   ],
+   "item": "right",
+   "several": false,
+   "certified_wrong": false,
+   "tenses": [
+    "noun"
+   ],
+   "read_as_past": false,
+   "tense_read": true
+  },
+  "f_natale_010": {
+   "outcome": "right",
+   "values": [
+    "Chicago"
+   ],
+   "at": [
+    "right"
+   ],
+   "item": "right",
+   "several": false,
+   "certified_wrong": false,
+   "tenses": [
+    "noun"
+   ],
+   "read_as_past": false,
+   "tense_read": true
+  },
+  "f_natale_011": {
+   "outcome": "right",
+   "values": [
+    "General San Martín"
+   ],
+   "at": [
+    "right"
+   ],
+   "item": "right",
+   "several": false,
+   "certified_wrong": false,
+   "tenses": [
+    "noun"
+   ],
+   "read_as_past": false,
+   "tense_read": true
+  },
+  "f_natale_012": {
+   "outcome": "right",
+   "values": [
+    "Boston"
+   ],
+   "at": [
+    "right"
+   ],
+   "item": "right",
+   "several": false,
+   "certified_wrong": false,
+   "tenses": [
+    "noun"
+   ],
+   "read_as_past": false,
+   "tense_read": true
+  },
+  "f_natale_013": {
+   "outcome": "right",
+   "values": [
+    "Neuilly-sur-Seine"
+   ],
+   "at": [
+    "right"
+   ],
+   "item": "right",
+   "several": false,
+   "certified_wrong": false,
+   "tenses": [
+    "noun"
+   ],
+   "read_as_past": false,
+   "tense_read": true
+  },
+  "f_natale_014": {
+   "outcome": "right",
+   "values": [
+    "Bologna"
+   ],
+   "at": [
+    "right"
+   ],
+   "item": "right",
+   "several": false,
+   "certified_wrong": false,
+   "tenses": [
+    "noun"
+   ],
+   "read_as_past": false,
+   "tense_read": true
+  },
+  "f_annee_000": {
+   "outcome": "right",
+   "values": [
+    "1984-12-16"
+   ],
+   "at": [
+    "right"
+   ],
+   "item": "right",
+   "several": false,
+   "certified_wrong": false,
+   "tenses": [
+    "past"
+   ],
+   "read_as_past": true,
+   "tense_read": true
+  },
+  "f_annee_001": {
+   "outcome": "right",
+   "values": [
+    "1919-07-07"
+   ],
+   "at": [
+    "right"
+   ],
+   "item": "right",
+   "several": false,
+   "certified_wrong": false,
+   "tenses": [
+    "past"
+   ],
+   "read_as_past": true,
+   "tense_read": true
+  },
+  "f_annee_002": {
+   "outcome": "right",
+   "values": [
+    "1794-09-06"
+   ],
+   "at": [
+    "right"
+   ],
+   "item": "right",
+   "several": false,
+   "certified_wrong": false,
+   "tenses": [
+    "past"
+   ],
+   "read_as_past": true,
+   "tense_read": true
+  },
+  "f_annee_003": {
+   "outcome": "right",
+   "values": [
+    "1848-12-11"
+   ],
+   "at": [
+    "right"
+   ],
+   "item": "right",
+   "several": false,
+   "certified_wrong": false,
+   "tenses": [
+    "past"
+   ],
+   "read_as_past": true,
+   "tense_read": true
+  },
+  "f_annee_004": {
+   "outcome": "right",
+   "values": [
+    "1952-04-06"
+   ],
+   "at": [
+    "right"
+   ],
+   "item": "right",
+   "several": false,
+   "certified_wrong": false,
+   "tenses": [
+    "past"
+   ],
+   "read_as_past": true,
+   "tense_read": true
+  },
+  "f_annee_005": {
+   "outcome": "right",
+   "values": [
+    "1946-01-15"
+   ],
+   "at": [
+    "right"
+   ],
+   "item": "right",
+   "several": false,
+   "certified_wrong": false,
+   "tenses": [
+    "past"
+   ],
+   "read_as_past": true,
+   "tense_read": true
+  },
+  "f_annee_006": {
+   "outcome": "right",
+   "values": [
+    "1956-11-29"
+   ],
+   "at": [
+    "right"
+   ],
+   "item": "right",
+   "several": false,
+   "certified_wrong": false,
+   "tenses": [
+    "past"
+   ],
+   "read_as_past": true,
+   "tense_read": true
+  },
+  "f_annee_007": {
+   "outcome": "right",
+   "values": [
+    "1862-10-02"
+   ],
+   "at": [
+    "right"
+   ],
+   "item": "right",
+   "several": false,
+   "certified_wrong": false,
+   "tenses": [
+    "past"
+   ],
+   "read_as_past": true,
+   "tense_read": true
+  },
+  "f_annee_008": {
+   "outcome": "right",
+   "values": [
+    "1902-05-28"
+   ],
+   "at": [
+    "right"
+   ],
+   "item": "right",
+   "several": false,
+   "certified_wrong": false,
+   "tenses": [
+    "past"
+   ],
+   "read_as_past": true,
+   "tense_read": true
+  },
+  "f_annee_009": {
+   "outcome": "right",
+   "values": [
+    "1923-07-01"
+   ],
+   "at": [
+    "right"
+   ],
+   "item": "right",
+   "several": false,
+   "certified_wrong": false,
+   "tenses": [
+    "past"
+   ],
+   "read_as_past": true,
+   "tense_read": true
+  },
+  "f_annee_010": {
+   "outcome": "right",
+   "values": [
+    "1923-02-13"
+   ],
+   "at": [
+    "right"
+   ],
+   "item": "right",
+   "several": false,
+   "certified_wrong": false,
+   "tenses": [
+    "past"
+   ],
+   "read_as_past": true,
+   "tense_read": true
+  },
+  "f_annee_011": {
+   "outcome": "right",
+   "values": [
+    "1886-01-19"
+   ],
+   "at": [
+    "right"
+   ],
+   "item": "right",
+   "several": false,
+   "certified_wrong": false,
+   "tenses": [
+    "past"
+   ],
+   "read_as_past": true,
+   "tense_read": true
+  },
+  "f_annee_012": {
+   "outcome": "right",
+   "values": [
+    "1953-06-19"
+   ],
+   "at": [
+    "right"
+   ],
+   "item": "right",
+   "several": false,
+   "certified_wrong": false,
+   "tenses": [
+    "past"
+   ],
+   "read_as_past": true,
+   "tense_read": true
+  },
+  "f_annee_013": {
+   "outcome": "right",
+   "values": [
+    "1981-12-26"
+   ],
+   "at": [
+    "right"
+   ],
+   "item": "right",
+   "several": false,
+   "certified_wrong": false,
+   "tenses": [
+    "past"
+   ],
+   "read_as_past": true,
+   "tense_read": true
+  },
+  "f_annee_014": {
+   "outcome": "right",
+   "values": [
+    "1882-03-14"
+   ],
+   "at": [
+    "right"
+   ],
+   "item": "right",
+   "several": false,
+   "certified_wrong": false,
+   "tenses": [
+    "past"
+   ],
+   "read_as_past": true,
+   "tense_read": true
+  },
+  "f_decede_000": {
+   "outcome": "right",
+   "values": [
+    "İzmit"
+   ],
+   "at": [
+    "right"
+   ],
+   "item": "right",
+   "several": false,
+   "certified_wrong": false,
+   "tenses": [
+    "past"
+   ],
+   "read_as_past": true,
+   "tense_read": true
+  },
+  "f_decede_001": {
+   "outcome": "right",
+   "values": [
+    "4th arrondissement of Paris"
+   ],
+   "at": [
+    "right"
+   ],
+   "item": "right",
+   "several": false,
+   "certified_wrong": false,
+   "tenses": [
+    "past"
+   ],
+   "read_as_past": true,
+   "tense_read": true
+  },
+  "f_decede_002": {
+   "outcome": "right",
+   "values": [
+    "Baku"
+   ],
+   "at": [
+    "right"
+   ],
+   "item": "right",
+   "several": false,
+   "certified_wrong": false,
+   "tenses": [
+    "past"
+   ],
+   "read_as_past": true,
+   "tense_read": true
+  },
+  "f_decede_003": {
+   "outcome": "right",
+   "values": [
+    "San Francisco"
+   ],
+   "at": [
+    "right"
+   ],
+   "item": "right",
+   "several": false,
+   "certified_wrong": false,
+   "tenses": [
+    "past"
+   ],
+   "read_as_past": true,
+   "tense_read": true
+  },
+  "f_decede_004": {
+   "outcome": "right",
+   "values": [
+    "Molières-Cavaillac"
+   ],
+   "at": [
+    "right"
+   ],
+   "item": "right",
+   "several": false,
+   "certified_wrong": false,
+   "tenses": [
+    "past"
+   ],
+   "read_as_past": true,
+   "tense_read": true
+  },
+  "f_decede_005": {
+   "outcome": "right",
+   "values": [
+    "Paris"
+   ],
+   "at": [
+    "right"
+   ],
+   "item": "right",
+   "several": false,
+   "certified_wrong": false,
+   "tenses": [
+    "past"
+   ],
+   "read_as_past": true,
+   "tense_read": true
+  },
+  "f_decede_006": {
+   "outcome": "right",
+   "values": [
+    "Naples"
+   ],
+   "at": [
+    "right"
+   ],
+   "item": "right",
+   "several": false,
+   "certified_wrong": false,
+   "tenses": [
+    "past"
+   ],
+   "read_as_past": true,
+   "tense_read": true
+  },
+  "f_decede_007": {
+   "outcome": "right",
+   "values": [
+    "Oberreifenberg"
+   ],
+   "at": [
+    "right"
+   ],
+   "item": "right",
+   "several": false,
+   "certified_wrong": false,
+   "tenses": [
+    "past"
+   ],
+   "read_as_past": true,
+   "tense_read": true
+  },
+  "f_decede_008": {
+   "outcome": "right",
+   "values": [
+    "Murphysboro"
+   ],
+   "at": [
+    "right"
+   ],
+   "item": "right",
+   "several": false,
+   "certified_wrong": false,
+   "tenses": [
+    "past"
+   ],
+   "read_as_past": true,
+   "tense_read": true
+  },
+  "f_decede_009": {
+   "outcome": "right",
+   "values": [
+    "Uzès"
+   ],
+   "at": [
+    "right"
+   ],
+   "item": "right",
+   "several": false,
+   "certified_wrong": false,
+   "tenses": [
+    "past"
+   ],
+   "read_as_past": true,
+   "tense_read": true
+  },
+  "f_decede_010": {
+   "outcome": "right",
+   "values": [
+    "Budapest"
+   ],
+   "at": [
+    "right"
+   ],
+   "item": "right",
+   "several": false,
+   "certified_wrong": false,
+   "tenses": [
+    "past"
+   ],
+   "read_as_past": true,
+   "tense_read": true
+  },
+  "f_decede_011": {
+   "outcome": "right",
+   "values": [
+    "Moscow"
+   ],
+   "at": [
+    "right"
+   ],
+   "item": "right",
+   "several": false,
+   "certified_wrong": false,
+   "tenses": [
+    "past"
+   ],
+   "read_as_past": true,
+   "tense_read": true
+  },
+  "f_decede_012": {
+   "outcome": "right",
+   "values": [
+    "Royal Adelaide Hospital"
+   ],
+   "at": [
+    "right"
+   ],
+   "item": "right",
+   "several": false,
+   "certified_wrong": false,
+   "tenses": [
+    "past"
+   ],
+   "read_as_past": true,
+   "tense_read": true
+  },
+  "f_decede_013": {
+   "outcome": "right",
+   "values": [
+    "Budapest"
+   ],
+   "at": [
+    "right"
+   ],
+   "item": "right",
+   "several": false,
+   "certified_wrong": false,
+   "tenses": [
+    "past"
+   ],
+   "read_as_past": true,
+   "tense_read": true
+  },
+  "f_decede_014": {
+   "outcome": "right",
+   "values": [
+    "Menton"
+   ],
+   "at": [
+    "right"
+   ],
+   "item": "right",
+   "several": false,
+   "certified_wrong": false,
+   "tenses": [
+    "past"
+   ],
+   "read_as_past": true,
+   "tense_read": true
+  },
+  "f_pass_000": {
+   "outcome": "right",
+   "values": [
+    "Caudéran"
+   ],
+   "at": [
+    "right"
+   ],
+   "item": "right",
+   "several": false,
+   "certified_wrong": false,
+   "tenses": [
+    "past"
+   ],
+   "read_as_past": true,
+   "tense_read": true
+  },
+  "f_pass_001": {
+   "outcome": "right",
+   "values": [
+    "La Plata"
+   ],
+   "at": [
+    "right"
+   ],
+   "item": "right",
+   "several": false,
+   "certified_wrong": false,
+   "tenses": [
+    "past"
+   ],
+   "read_as_past": true,
+   "tense_read": true
+  },
+  "f_pass_002": {
+   "outcome": "right",
+   "values": [
+    "Tirana"
+   ],
+   "at": [
+    "right"
+   ],
+   "item": "right",
+   "several": false,
+   "certified_wrong": false,
+   "tenses": [
+    "past"
+   ],
+   "read_as_past": true,
+   "tense_read": true
+  },
+  "f_pass_003": {
+   "outcome": "right",
+   "values": [
+    "Cape Town"
+   ],
+   "at": [
+    "right"
+   ],
+   "item": "right",
+   "several": false,
+   "certified_wrong": false,
+   "tenses": [
+    "past"
+   ],
+   "read_as_past": true,
+   "tense_read": true
+  },
+  "f_pass_004": {
+   "outcome": "right",
+   "values": [
+    "Douglas"
+   ],
+   "at": [
+    "right"
+   ],
+   "item": "right",
+   "several": false,
+   "certified_wrong": false,
+   "tenses": [
+    "past"
+   ],
+   "read_as_past": true,
+   "tense_read": true
+  },
+  "f_pass_005": {
+   "outcome": "right",
+   "values": [
+    "Padua"
+   ],
+   "at": [
+    "right"
+   ],
+   "item": "right",
+   "several": false,
+   "certified_wrong": false,
+   "tenses": [
+    "past"
+   ],
+   "read_as_past": true,
+   "tense_read": true
+  },
+  "f_pass_006": {
+   "outcome": "right",
+   "values": [
+    "Genoa"
+   ],
+   "at": [
+    "right"
+   ],
+   "item": "right",
+   "several": false,
+   "certified_wrong": false,
+   "tenses": [
+    "past"
+   ],
+   "read_as_past": true,
+   "tense_read": true
+  },
+  "f_pass_007": {
+   "outcome": "right",
+   "values": [
+    "Bourg-de-Thizy"
+   ],
+   "at": [
+    "right"
+   ],
+   "item": "right",
+   "several": false,
+   "certified_wrong": false,
+   "tenses": [
+    "past"
+   ],
+   "read_as_past": true,
+   "tense_read": true
+  },
+  "f_pass_008": {
+   "outcome": "right",
+   "values": [
+    "Latisana"
+   ],
+   "at": [
+    "right"
+   ],
+   "item": "right",
+   "several": false,
+   "certified_wrong": false,
+   "tenses": [
+    "past"
+   ],
+   "read_as_past": true,
+   "tense_read": true
+  },
+  "f_pass_009": {
+   "outcome": "right",
+   "values": [
+    "Trieste"
+   ],
+   "at": [
+    "right"
+   ],
+   "item": "right",
+   "several": false,
+   "certified_wrong": false,
+   "tenses": [
+    "past"
+   ],
+   "read_as_past": true,
+   "tense_read": true
+  },
+  "f_pass_010": {
+   "outcome": "right",
+   "values": [
+    "West Lafayette"
+   ],
+   "at": [
+    "right"
+   ],
+   "item": "right",
+   "several": false,
+   "certified_wrong": false,
+   "tenses": [
+    "past"
+   ],
+   "read_as_past": true,
+   "tense_read": true
+  },
+  "f_pass_011": {
+   "outcome": "right",
+   "values": [
+    "Marrakech"
+   ],
+   "at": [
+    "right"
+   ],
+   "item": "right",
+   "several": false,
+   "certified_wrong": false,
+   "tenses": [
+    "past"
+   ],
+   "read_as_past": true,
+   "tense_read": true
+  },
+  "f_pass_012": {
+   "outcome": "right",
+   "values": [
+    "Niamey"
+   ],
+   "at": [
+    "right"
+   ],
+   "item": "right",
+   "several": false,
+   "certified_wrong": false,
+   "tenses": [
+    "past"
+   ],
+   "read_as_past": true,
+   "tense_read": true
+  },
+  "f_pass_013": {
+   "outcome": "right",
+   "values": [
+    "Noé"
+   ],
+   "at": [
+    "right"
+   ],
+   "item": "right",
+   "several": false,
+   "certified_wrong": false,
+   "tenses": [
+    "past"
+   ],
+   "read_as_past": true,
+   "tense_read": true
+  },
+  "f_pass_014": {
+   "outcome": "right",
+   "values": [
+    "Istanbul"
+   ],
+   "at": [
+    "right"
+   ],
+   "item": "right",
+   "several": false,
+   "certified_wrong": false,
+   "tenses": [
+    "past"
+   ],
+   "read_as_past": true,
+   "tense_read": true
+  },
+  "kill_when_born_000": {
+   "outcome": "refused time_mismatch",
+   "values": [],
+   "at": [],
+   "item": "right",
+   "several": false,
+   "certified_wrong": false,
+   "tenses": [
+    "present"
+   ],
+   "read_as_past": false,
+   "tense_read": true
+  },
+  "kill_when_born_001": {
+   "outcome": "refused time_mismatch",
+   "values": [],
+   "at": [],
+   "item": "right",
+   "several": false,
+   "certified_wrong": false,
+   "tenses": [
+    "present"
+   ],
+   "read_as_past": false,
+   "tense_read": true
+  },
+  "kill_when_born_002": {
+   "outcome": "refused time_mismatch",
+   "values": [],
+   "at": [],
+   "item": "right",
+   "several": false,
+   "certified_wrong": false,
+   "tenses": [
+    "present"
+   ],
+   "read_as_past": false,
+   "tense_read": true
+  },
+  "kill_where_born_000": {
+   "outcome": "refused time_mismatch",
+   "values": [],
+   "at": [],
+   "item": "right",
+   "several": false,
+   "certified_wrong": false,
+   "tenses": [
+    "present"
+   ],
+   "read_as_past": false,
+   "tense_read": true
+  },
+  "kill_where_born_001": {
+   "outcome": "refused time_mismatch",
+   "values": [],
+   "at": [],
+   "item": "right",
+   "several": false,
+   "certified_wrong": false,
+   "tenses": [
+    "present"
+   ],
+   "read_as_past": false,
+   "tense_read": true
+  },
+  "kill_where_born_002": {
+   "outcome": "refused time_mismatch",
+   "values": [],
+   "at": [],
+   "item": "right",
+   "several": false,
+   "certified_wrong": false,
+   "tenses": [
+    "present"
+   ],
+   "read_as_past": false,
+   "tense_read": true
+  },
+  "kill_when_dies_000": {
+   "outcome": "refused time_mismatch",
+   "values": [],
+   "at": [],
+   "item": "right",
+   "several": false,
+   "certified_wrong": false,
+   "tenses": [
+    "present"
+   ],
+   "read_as_past": false,
+   "tense_read": true
+  },
+  "kill_when_dies_001": {
+   "outcome": "refused time_mismatch",
+   "values": [],
+   "at": [],
+   "item": "right",
+   "several": false,
+   "certified_wrong": false,
+   "tenses": [
+    "present"
+   ],
+   "read_as_past": false,
+   "tense_read": true
+  },
+  "kill_when_dies_002": {
+   "outcome": "refused time_mismatch",
+   "values": [],
+   "at": [],
+   "item": "right",
+   "several": false,
+   "certified_wrong": false,
+   "tenses": [
+    "present"
+   ],
+   "read_as_past": false,
+   "tense_read": true
+  },
+  "kill_where_dies_000": {
+   "outcome": "refused time_mismatch",
+   "values": [],
+   "at": [],
+   "item": "right",
+   "several": false,
+   "certified_wrong": false,
+   "tenses": [
+    "present"
+   ],
+   "read_as_past": false,
+   "tense_read": true
+  },
+  "kill_where_dies_001": {
+   "outcome": "refused time_mismatch",
+   "values": [],
+   "at": [],
+   "item": "right",
+   "several": false,
+   "certified_wrong": false,
+   "tenses": [
+    "present"
+   ],
+   "read_as_past": false,
+   "tense_read": true
+  },
+  "kill_where_dies_002": {
+   "outcome": "refused time_mismatch",
+   "values": [],
+   "at": [],
+   "item": "right",
+   "several": false,
+   "certified_wrong": false,
+   "tenses": [
+    "present"
+   ],
+   "read_as_past": false,
+   "tense_read": true
+  },
+  "kill_when_will_born_000": {
+   "outcome": "refused time_mismatch",
+   "values": [],
+   "at": [],
+   "item": "right",
+   "several": false,
+   "certified_wrong": false,
+   "tenses": [
+    "future"
+   ],
+   "read_as_past": false,
+   "tense_read": true
+  },
+  "kill_when_will_born_001": {
+   "outcome": "refused time_mismatch",
+   "values": [],
+   "at": [],
+   "item": "right",
+   "several": false,
+   "certified_wrong": false,
+   "tenses": [
+    "future"
+   ],
+   "read_as_past": false,
+   "tense_read": true
+  },
+  "kill_when_will_born_002": {
+   "outcome": "refused time_mismatch",
+   "values": [],
+   "at": [],
+   "item": "right",
+   "several": false,
+   "certified_wrong": false,
+   "tenses": [
+    "future"
+   ],
+   "read_as_past": false,
+   "tense_read": true
+  },
+  "kill_where_will_born_000": {
+   "outcome": "refused time_mismatch",
+   "values": [],
+   "at": [],
+   "item": "right",
+   "several": false,
+   "certified_wrong": false,
+   "tenses": [
+    "future"
+   ],
+   "read_as_past": false,
+   "tense_read": true
+  },
+  "kill_where_will_born_001": {
+   "outcome": "refused time_mismatch",
+   "values": [],
+   "at": [],
+   "item": "right",
+   "several": false,
+   "certified_wrong": false,
+   "tenses": [
+    "future"
+   ],
+   "read_as_past": false,
+   "tense_read": true
+  },
+  "kill_where_will_born_002": {
+   "outcome": "refused time_mismatch",
+   "values": [],
+   "at": [],
+   "item": "right",
+   "several": false,
+   "certified_wrong": false,
+   "tenses": [
+    "future"
+   ],
+   "read_as_past": false,
+   "tense_read": true
+  },
+  "kill_when_will_die_000": {
+   "outcome": "refused time_mismatch",
+   "values": [],
+   "at": [],
+   "item": "right",
+   "several": false,
+   "certified_wrong": false,
+   "tenses": [
+    "future"
+   ],
+   "read_as_past": false,
+   "tense_read": true
+  },
+  "kill_when_will_die_001": {
+   "outcome": "refused time_mismatch",
+   "values": [],
+   "at": [],
+   "item": "right",
+   "several": false,
+   "certified_wrong": false,
+   "tenses": [
+    "future"
+   ],
+   "read_as_past": false,
+   "tense_read": true
+  },
+  "kill_when_will_die_002": {
+   "outcome": "refused time_mismatch",
+   "values": [],
+   "at": [],
+   "item": "right",
+   "several": false,
+   "certified_wrong": false,
+   "tenses": [
+    "future"
+   ],
+   "read_as_past": false,
+   "tense_read": true
+  },
+  "kill_where_will_die_000": {
+   "outcome": "refused time_mismatch",
+   "values": [],
+   "at": [],
+   "item": "right",
+   "several": false,
+   "certified_wrong": false,
+   "tenses": [
+    "future"
+   ],
+   "read_as_past": false,
+   "tense_read": true
+  },
+  "kill_where_will_die_001": {
+   "outcome": "refused time_mismatch",
+   "values": [],
+   "at": [],
+   "item": "right",
+   "several": false,
+   "certified_wrong": false,
+   "tenses": [
+    "future"
+   ],
+   "read_as_past": false,
+   "tense_read": true
+  },
+  "kill_where_will_die_002": {
+   "outcome": "refused time_mismatch",
+   "values": [],
+   "at": [],
+   "item": "right",
+   "several": false,
+   "certified_wrong": false,
+   "tenses": [
+    "future"
+   ],
+   "read_as_past": false,
+   "tense_read": true
+  },
+  "kill_where_s_born_000": {
+   "outcome": "refused time_mismatch",
+   "values": [],
+   "at": [],
+   "item": "right",
+   "several": false,
+   "certified_wrong": false,
+   "tenses": [
+    "present"
+   ],
+   "read_as_past": false,
+   "tense_read": true
+  },
+  "kill_where_s_born_001": {
+   "outcome": "refused time_mismatch",
+   "values": [],
+   "at": [],
+   "item": "right",
+   "several": false,
+   "certified_wrong": false,
+   "tenses": [
+    "present"
+   ],
+   "read_as_past": false,
+   "tense_read": true
+  },
+  "kill_where_s_born_002": {
+   "outcome": "refused time_mismatch",
+   "values": [],
+   "at": [],
+   "item": "right",
+   "several": false,
+   "certified_wrong": false,
+   "tenses": [
+    "present"
+   ],
+   "read_as_past": false,
+   "tense_read": true
+  },
+  "kill_s_born_where_000": {
+   "outcome": "refused ambiguous_relation",
+   "values": [],
+   "at": [],
+   "item": "wrong",
+   "several": false,
+   "certified_wrong": false,
+   "tenses": [],
+   "read_as_past": false,
+   "tense_read": false
+  },
+  "kill_s_born_where_001": {
+   "outcome": "refused ambiguous_relation",
+   "values": [],
+   "at": [],
+   "item": "wrong",
+   "several": false,
+   "certified_wrong": false,
+   "tenses": [],
+   "read_as_past": false,
+   "tense_read": false
+  },
+  "kill_s_born_where_002": {
+   "outcome": "refused ambiguous_relation",
+   "values": [],
+   "at": [],
+   "item": "wrong",
+   "several": false,
+   "certified_wrong": false,
+   "tenses": [],
+   "read_as_past": false,
+   "tense_read": false
+  },
+  "ctl_en_000": {
+   "outcome": "right",
+   "values": [
+    "Zurich"
+   ],
+   "at": [
+    "right"
+   ],
+   "item": "right",
+   "several": false,
+   "certified_wrong": false,
+   "tenses": [
+    "past"
+   ],
+   "read_as_past": true,
+   "tense_read": true
+  },
+  "ctl_en_001": {
+   "outcome": "right",
+   "values": [
+    "Barranquilla"
+   ],
+   "at": [
+    "right"
+   ],
+   "item": "right",
+   "several": false,
+   "certified_wrong": false,
+   "tenses": [
+    "past"
+   ],
+   "read_as_past": true,
+   "tense_read": true
+  },
+  "ctl_en_002": {
+   "outcome": "right",
+   "values": [
+    "León"
+   ],
+   "at": [
+    "right"
+   ],
+   "item": "right",
+   "several": false,
+   "certified_wrong": false,
+   "tenses": [
+    "past"
+   ],
+   "read_as_past": true,
+   "tense_read": true
+  },
+  "ctl_en_003": {
+   "outcome": "right",
+   "values": [
+    "Saint-Girons"
+   ],
+   "at": [
+    "right"
+   ],
+   "item": "right",
+   "several": false,
+   "certified_wrong": false,
+   "tenses": [
+    "past"
+   ],
+   "read_as_past": true,
+   "tense_read": true
+  },
+  "ctl_en_004": {
+   "outcome": "right",
+   "values": [
+    "Harvey"
+   ],
+   "at": [
+    "right"
+   ],
+   "item": "right",
+   "several": false,
+   "certified_wrong": false,
+   "tenses": [
+    "past"
+   ],
+   "read_as_past": true,
+   "tense_read": true
+  },
+  "ctl_en_005": {
+   "outcome": "right",
+   "values": [
+    "Chestnut Hill"
+   ],
+   "at": [
+    "right"
+   ],
+   "item": "right",
+   "several": false,
+   "certified_wrong": false,
+   "tenses": [
+    "past"
+   ],
+   "read_as_past": true,
+   "tense_read": true
+  },
+  "ctl_en_006": {
+   "outcome": "right",
+   "values": [
+    "São Paulo"
+   ],
+   "at": [
+    "right"
+   ],
+   "item": "right",
+   "several": false,
+   "certified_wrong": false,
+   "tenses": [
+    "past"
+   ],
+   "read_as_past": true,
+   "tense_read": true
+  },
+  "ctl_en_007": {
+   "outcome": "right",
+   "values": [
+    "4th arrondissement of Paris"
+   ],
+   "at": [
+    "right"
+   ],
+   "item": "right",
+   "several": false,
+   "certified_wrong": false,
+   "tenses": [
+    "past"
+   ],
+   "read_as_past": true,
+   "tense_read": true
+  },
+  "ctl_en_008": {
+   "outcome": "right",
+   "values": [
+    "Kampong Thom Province"
+   ],
+   "at": [
+    "right"
+   ],
+   "item": "right",
+   "several": false,
+   "certified_wrong": false,
+   "tenses": [
+    "past"
+   ],
+   "read_as_past": true,
+   "tense_read": true
+  },
+  "ctl_en_009": {
+   "outcome": "refused no_statement",
+   "values": [],
+   "at": [],
+   "item": "right",
+   "several": false,
+   "certified_wrong": false,
+   "tenses": [],
+   "read_as_past": false,
+   "tense_read": false
+  },
+  "ctl_en_010": {
+   "outcome": "right",
+   "values": [
+    "Marseille"
+   ],
+   "at": [
+    "right"
+   ],
+   "item": "right",
+   "several": false,
+   "certified_wrong": false,
+   "tenses": [
+    "past"
+   ],
+   "read_as_past": true,
+   "tense_read": true
+  },
+  "ctl_en_011": {
+   "outcome": "right",
+   "values": [
+    "Athens"
+   ],
+   "at": [
+    "right"
+   ],
+   "item": "right",
+   "several": false,
+   "certified_wrong": false,
+   "tenses": [
+    "past"
+   ],
+   "read_as_past": true,
+   "tense_read": true
+  },
+  "ctl_en_012": {
+   "outcome": "right",
+   "values": [
+    "Jiroft"
+   ],
+   "at": [
+    "right"
+   ],
+   "item": "right",
+   "several": false,
+   "certified_wrong": false,
+   "tenses": [
+    "past"
+   ],
+   "read_as_past": true,
+   "tense_read": true
+  },
+  "ctl_en_013": {
+   "outcome": "right",
+   "values": [
+    "Alissas"
+   ],
+   "at": [
+    "right"
+   ],
+   "item": "right",
+   "several": false,
+   "certified_wrong": false,
+   "tenses": [
+    "past"
+   ],
+   "read_as_past": true,
+   "tense_read": true
+  },
+  "ctl_en_014": {
+   "outcome": "changed",
+   "values": [
+    "Ottakring"
+   ],
+   "at": [
+    "changed"
+   ],
+   "item": "right",
+   "several": false,
+   "certified_wrong": false,
+   "tenses": [
+    "past"
+   ],
+   "read_as_past": true,
+   "tense_read": true
+  },
+  "ctl_en_015": {
+   "outcome": "right",
+   "values": [
+    "Clivio"
+   ],
+   "at": [
+    "right"
+   ],
+   "item": "right",
+   "several": false,
+   "certified_wrong": false,
+   "tenses": [
+    "past"
+   ],
+   "read_as_past": true,
+   "tense_read": true
+  },
+  "ctl_en_016": {
+   "outcome": "right",
+   "values": [
+    "Lille"
+   ],
+   "at": [
+    "right"
+   ],
+   "item": "right",
+   "several": false,
+   "certified_wrong": false,
+   "tenses": [
+    "past"
+   ],
+   "read_as_past": true,
+   "tense_read": true
+  },
+  "ctl_en_017": {
+   "outcome": "right",
+   "values": [
+    "Tehran"
+   ],
+   "at": [
+    "right"
+   ],
+   "item": "right",
+   "several": false,
+   "certified_wrong": false,
+   "tenses": [
+    "past"
+   ],
+   "read_as_past": true,
+   "tense_read": true
+  },
+  "ctl_en_018": {
+   "outcome": "right",
+   "values": [
+    "Penza"
+   ],
+   "at": [
+    "right"
+   ],
+   "item": "right",
+   "several": false,
+   "certified_wrong": false,
+   "tenses": [
+    "past"
+   ],
+   "read_as_past": true,
+   "tense_read": true
+  },
+  "ctl_en_019": {
+   "outcome": "right",
+   "values": [
+    "Hechingen"
+   ],
+   "at": [
+    "right"
+   ],
+   "item": "right",
+   "several": false,
+   "certified_wrong": false,
+   "tenses": [
+    "past"
+   ],
+   "read_as_past": true,
+   "tense_read": true
+  },
+  "ctl_fr_000": {
+   "outcome": "right",
+   "values": [
+    "West Bloomfield Township"
+   ],
+   "at": [
+    "right"
+   ],
+   "item": "right",
+   "several": false,
+   "certified_wrong": false,
+   "tenses": [
+    "past"
+   ],
+   "read_as_past": true,
+   "tense_read": true
+  },
+  "ctl_fr_001": {
+   "outcome": "right",
+   "values": [
+    "Craiova"
+   ],
+   "at": [
+    "right"
+   ],
+   "item": "right",
+   "several": false,
+   "certified_wrong": false,
+   "tenses": [
+    "past"
+   ],
+   "read_as_past": true,
+   "tense_read": true
+  },
+  "ctl_fr_002": {
+   "outcome": "right",
+   "values": [
+    "Kalmyk Autonomous Soviet Socialist Republic"
+   ],
+   "at": [
+    "right"
+   ],
+   "item": "right",
+   "several": false,
+   "certified_wrong": false,
+   "tenses": [
+    "past"
+   ],
+   "read_as_past": true,
+   "tense_read": true
+  },
+  "ctl_fr_003": {
+   "outcome": "right",
+   "values": [
+    "Rome"
+   ],
+   "at": [
+    "right"
+   ],
+   "item": "right",
+   "several": false,
+   "certified_wrong": false,
+   "tenses": [
+    "past"
+   ],
+   "read_as_past": true,
+   "tense_read": true
+  },
+  "ctl_fr_004": {
+   "outcome": "right",
+   "values": [
+    "Vienna"
+   ],
+   "at": [
+    "right"
+   ],
+   "item": "right",
+   "several": false,
+   "certified_wrong": false,
+   "tenses": [
+    "past"
+   ],
+   "read_as_past": true,
+   "tense_read": true
+  },
+  "ctl_fr_005": {
+   "outcome": "right",
+   "values": [
+    "Gibsonia"
+   ],
+   "at": [
+    "right"
+   ],
+   "item": "right",
+   "several": false,
+   "certified_wrong": false,
+   "tenses": [
+    "past"
+   ],
+   "read_as_past": true,
+   "tense_read": true
+  },
+  "ctl_fr_006": {
+   "outcome": "right",
+   "values": [
+    "Chester"
+   ],
+   "at": [
+    "right"
+   ],
+   "item": "right",
+   "several": false,
+   "certified_wrong": false,
+   "tenses": [
+    "past"
+   ],
+   "read_as_past": true,
+   "tense_read": true
+  },
+  "ctl_fr_007": {
+   "outcome": "right",
+   "values": [
+    "Gardanne"
+   ],
+   "at": [
+    "right"
+   ],
+   "item": "right",
+   "several": false,
+   "certified_wrong": false,
+   "tenses": [
+    "past"
+   ],
+   "read_as_past": true,
+   "tense_read": true
+  },
+  "ctl_fr_008": {
+   "outcome": "right",
+   "values": [
+    "Singapore"
+   ],
+   "at": [
+    "right"
+   ],
+   "item": "right",
+   "several": false,
+   "certified_wrong": false,
+   "tenses": [
+    "past"
+   ],
+   "read_as_past": true,
+   "tense_read": true
+  },
+  "ctl_fr_009": {
+   "outcome": "right",
+   "values": [
+    "Mexico City"
+   ],
+   "at": [
+    "right"
+   ],
+   "item": "right",
+   "several": false,
+   "certified_wrong": false,
+   "tenses": [
+    "past"
+   ],
+   "read_as_past": true,
+   "tense_read": true
+  },
+  "ctl_fr_010": {
+   "outcome": "right",
+   "values": [
+    "Hobart"
+   ],
+   "at": [
+    "right"
+   ],
+   "item": "right",
+   "several": false,
+   "certified_wrong": false,
+   "tenses": [
+    "past"
+   ],
+   "read_as_past": true,
+   "tense_read": true
+  },
+  "ctl_fr_011": {
+   "outcome": "right",
+   "values": [
+    "New York City"
+   ],
+   "at": [
+    "right"
+   ],
+   "item": "right",
+   "several": false,
+   "certified_wrong": false,
+   "tenses": [
+    "past"
+   ],
+   "read_as_past": true,
+   "tense_read": true
+  },
+  "ctl_fr_012": {
+   "outcome": "right",
+   "values": [
+    "Thiruvananthapuram"
+   ],
+   "at": [
+    "right"
+   ],
+   "item": "right",
+   "several": false,
+   "certified_wrong": false,
+   "tenses": [
+    "past"
+   ],
+   "read_as_past": true,
+   "tense_read": true
+  },
+  "ctl_fr_013": {
+   "outcome": "right",
+   "values": [
+    "Novosibirsk"
+   ],
+   "at": [
+    "right"
+   ],
+   "item": "right",
+   "several": false,
+   "certified_wrong": false,
+   "tenses": [
+    "past"
+   ],
+   "read_as_past": true,
+   "tense_read": true
+  },
+  "ctl_fr_014": {
+   "outcome": "right",
+   "values": [
+    "Karachi"
+   ],
+   "at": [
+    "right"
+   ],
+   "item": "right",
+   "several": false,
+   "certified_wrong": false,
+   "tenses": [
+    "past"
+   ],
+   "read_as_past": true,
+   "tense_read": true
+  },
+  "ctl_fr_015": {
+   "outcome": "right",
+   "values": [
+    "Hrodna"
+   ],
+   "at": [
+    "right"
+   ],
+   "item": "right",
+   "several": false,
+   "certified_wrong": false,
+   "tenses": [
+    "past"
+   ],
+   "read_as_past": true,
+   "tense_read": true
+  },
+  "ctl_fr_016": {
+   "outcome": "right",
+   "values": [
+    "Saint Petersburg"
+   ],
+   "at": [
+    "right"
+   ],
+   "item": "right",
+   "several": false,
+   "certified_wrong": false,
+   "tenses": [
+    "past"
+   ],
+   "read_as_past": true,
+   "tense_read": true
+  },
+  "ctl_fr_017": {
+   "outcome": "right",
+   "values": [
+    "Province of Maryland"
+   ],
+   "at": [
+    "right"
+   ],
+   "item": "right",
+   "several": false,
+   "certified_wrong": false,
+   "tenses": [
+    "past"
+   ],
+   "read_as_past": true,
+   "tense_read": true
+  },
+  "ctl_fr_018": {
+   "outcome": "right",
+   "values": [
+    "Andover"
+   ],
+   "at": [
+    "right"
+   ],
+   "item": "right",
+   "several": false,
+   "certified_wrong": false,
+   "tenses": [
+    "past"
+   ],
+   "read_as_past": true,
+   "tense_read": true
+  },
+  "ctl_fr_019": {
+   "outcome": "right",
+   "values": [
+    "Manipur"
+   ],
+   "at": [
+    "right"
+   ],
+   "item": "right",
+   "several": false,
+   "certified_wrong": false,
+   "tenses": [
+    "past"
+   ],
+   "read_as_past": true,
+   "tense_read": true
+  },
+  "unseen_00_000": {
+   "outcome": "refused retrieval_exhausted",
+   "values": [],
+   "at": [],
+   "item": "right",
+   "several": false,
+   "certified_wrong": false,
+   "tenses": [],
+   "read_as_past": false,
+   "tense_read": false
+  },
+  "unseen_00_001": {
+   "outcome": "refused no_plan",
+   "values": [],
+   "at": [],
+   "item": "no seed",
+   "several": false,
+   "certified_wrong": false,
+   "tenses": [],
+   "read_as_past": false,
+   "tense_read": false
+  },
+  "unseen_00_002": {
+   "outcome": "refused retrieval_exhausted",
+   "values": [],
+   "at": [],
+   "item": "right",
+   "several": false,
+   "certified_wrong": false,
+   "tenses": [],
+   "read_as_past": false,
+   "tense_read": false
+  },
+  "unseen_00_003": {
+   "outcome": "refused retrieval_exhausted",
+   "values": [],
+   "at": [],
+   "item": "right",
+   "several": false,
+   "certified_wrong": false,
+   "tenses": [],
+   "read_as_past": false,
+   "tense_read": false
+  },
+  "unseen_00_004": {
+   "outcome": "refused no_plan",
+   "values": [],
+   "at": [],
+   "item": "no seed",
+   "several": false,
+   "certified_wrong": false,
+   "tenses": [],
+   "read_as_past": false,
+   "tense_read": false
+  },
+  "unseen_00_005": {
+   "outcome": "refused retrieval_exhausted",
+   "values": [],
+   "at": [],
+   "item": "right",
+   "several": false,
+   "certified_wrong": false,
+   "tenses": [],
+   "read_as_past": false,
+   "tense_read": false
+  },
+  "unseen_00_006": {
+   "outcome": "refused retrieval_exhausted",
+   "values": [],
+   "at": [],
+   "item": "right",
+   "several": false,
+   "certified_wrong": false,
+   "tenses": [],
+   "read_as_past": false,
+   "tense_read": false
+  },
+  "unseen_00_007": {
+   "outcome": "refused no_plan",
+   "values": [],
+   "at": [],
+   "item": "no seed",
+   "several": false,
+   "certified_wrong": false,
+   "tenses": [],
+   "read_as_past": false,
+   "tense_read": false
+  },
+  "unseen_00_008": {
+   "outcome": "refused retrieval_exhausted",
+   "values": [],
+   "at": [],
+   "item": "right",
+   "several": false,
+   "certified_wrong": false,
+   "tenses": [],
+   "read_as_past": false,
+   "tense_read": false
+  },
+  "unseen_00_009": {
+   "outcome": "refused retrieval_exhausted",
+   "values": [],
+   "at": [],
+   "item": "right",
+   "several": false,
+   "certified_wrong": false,
+   "tenses": [],
+   "read_as_past": false,
+   "tense_read": false
+  },
+  "unseen_01_000": {
+   "outcome": "refused no_plan",
+   "values": [],
+   "at": [],
+   "item": "no seed",
+   "several": false,
+   "certified_wrong": false,
+   "tenses": [],
+   "read_as_past": false,
+   "tense_read": false
+  },
+  "unseen_01_001": {
+   "outcome": "refused emit_error: unknown slot $N1",
+   "values": [],
+   "at": [],
+   "item": "no seed",
+   "several": false,
+   "certified_wrong": false,
+   "tenses": [],
+   "read_as_past": false,
+   "tense_read": false
+  },
+  "unseen_01_002": {
+   "outcome": "refused no_plan",
+   "values": [],
+   "at": [],
+   "item": "no seed",
+   "several": false,
+   "certified_wrong": false,
+   "tenses": [],
+   "read_as_past": false,
+   "tense_read": false
+  },
+  "unseen_01_003": {
+   "outcome": "refused plan_does_not_cover_question",
+   "values": [],
+   "at": [],
+   "item": "right",
+   "several": false,
+   "certified_wrong": false,
+   "tenses": [],
+   "read_as_past": false,
+   "tense_read": false
+  },
+  "unseen_01_004": {
+   "outcome": "refused no_plan",
+   "values": [],
+   "at": [],
+   "item": "no seed",
+   "several": false,
+   "certified_wrong": false,
+   "tenses": [],
+   "read_as_past": false,
+   "tense_read": false
+  },
+  "unseen_01_005": {
+   "outcome": "refused no_plan",
+   "values": [],
+   "at": [],
+   "item": "no seed",
+   "several": false,
+   "certified_wrong": false,
+   "tenses": [],
+   "read_as_past": false,
+   "tense_read": false
+  },
+  "unseen_01_006": {
+   "outcome": "refused plan_does_not_cover_question",
+   "values": [],
+   "at": [],
+   "item": "right",
+   "several": false,
+   "certified_wrong": false,
+   "tenses": [],
+   "read_as_past": false,
+   "tense_read": false
+  },
+  "unseen_01_007": {
+   "outcome": "refused plan_does_not_cover_question",
+   "values": [],
+   "at": [],
+   "item": "right",
+   "several": false,
+   "certified_wrong": false,
+   "tenses": [],
+   "read_as_past": false,
+   "tense_read": false
+  },
+  "unseen_01_008": {
+   "outcome": "refused no_plan",
+   "values": [],
+   "at": [],
+   "item": "no seed",
+   "several": false,
+   "certified_wrong": false,
+   "tenses": [],
+   "read_as_past": false,
+   "tense_read": false
+  },
+  "unseen_01_009": {
+   "outcome": "refused no_plan",
+   "values": [],
+   "at": [],
+   "item": "no seed",
+   "several": false,
+   "certified_wrong": false,
+   "tenses": [],
+   "read_as_past": false,
+   "tense_read": false
+  },
+  "unseen_02_000": {
+   "outcome": "right",
+   "values": [
+    "Lviv"
+   ],
+   "at": [
+    "right"
+   ],
+   "item": "right",
+   "several": false,
+   "certified_wrong": false,
+   "tenses": [
+    null
+   ],
+   "read_as_past": false,
+   "tense_read": true
+  },
+  "unseen_02_001": {
+   "outcome": "right",
+   "values": [
+    "Hamburg"
+   ],
+   "at": [
+    "right"
+   ],
+   "item": "right",
+   "several": false,
+   "certified_wrong": false,
+   "tenses": [
+    null
+   ],
+   "read_as_past": false,
+   "tense_read": true
+  },
+  "unseen_02_002": {
+   "outcome": "right",
+   "values": [
+    "Mansoura"
+   ],
+   "at": [
+    "right"
+   ],
+   "item": "right",
+   "several": false,
+   "certified_wrong": false,
+   "tenses": [
+    null
+   ],
+   "read_as_past": false,
+   "tense_read": true
+  },
+  "unseen_02_003": {
+   "outcome": "right",
+   "values": [
+    "Ziguinchor"
+   ],
+   "at": [
+    "right"
+   ],
+   "item": "right",
+   "several": false,
+   "certified_wrong": false,
+   "tenses": [
+    null
+   ],
+   "read_as_past": false,
+   "tense_read": true
+  },
+  "unseen_02_004": {
+   "outcome": "right",
+   "values": [
+    "Valenciennes"
+   ],
+   "at": [
+    "right"
+   ],
+   "item": "right",
+   "several": false,
+   "certified_wrong": false,
+   "tenses": [
+    null
+   ],
+   "read_as_past": false,
+   "tense_read": true
+  },
+  "unseen_02_005": {
+   "outcome": "right",
+   "values": [
+    "St. Lawrence"
+   ],
+   "at": [
+    "right"
+   ],
+   "item": "right",
+   "several": false,
+   "certified_wrong": false,
+   "tenses": [
+    null
+   ],
+   "read_as_past": false,
+   "tense_read": true
+  },
+  "unseen_02_006": {
+   "outcome": "right",
+   "values": [
+    "Vancouver"
+   ],
+   "at": [
+    "right"
+   ],
+   "item": "right",
+   "several": false,
+   "certified_wrong": false,
+   "tenses": [
+    null
+   ],
+   "read_as_past": false,
+   "tense_read": true
+  },
+  "unseen_02_007": {
+   "outcome": "right",
+   "values": [
+    "Franklin"
+   ],
+   "at": [
+    "right"
+   ],
+   "item": "right",
+   "several": false,
+   "certified_wrong": false,
+   "tenses": [
+    null
+   ],
+   "read_as_past": false,
+   "tense_read": true
+  },
+  "unseen_02_008": {
+   "outcome": "right",
+   "values": [
+    "Plaisance-du-Touch"
+   ],
+   "at": [
+    "right"
+   ],
+   "item": "right",
+   "several": false,
+   "certified_wrong": false,
+   "tenses": [
+    null
+   ],
+   "read_as_past": false,
+   "tense_read": true
+  },
+  "unseen_02_009": {
+   "outcome": "right",
+   "values": [
+    "Saint-Gilles"
+   ],
+   "at": [
+    "right"
+   ],
+   "item": "right",
+   "several": false,
+   "certified_wrong": false,
+   "tenses": [
+    null
+   ],
+   "read_as_past": false,
+   "tense_read": true
+  },
+  "unseen_03_000": {
+   "outcome": "refused no_plan",
+   "values": [],
+   "at": [],
+   "item": "no seed",
+   "several": false,
+   "certified_wrong": false,
+   "tenses": [],
+   "read_as_past": false,
+   "tense_read": false
+  },
+  "unseen_03_001": {
+   "outcome": "refused no_plan",
+   "values": [],
+   "at": [],
+   "item": "no seed",
+   "several": false,
+   "certified_wrong": false,
+   "tenses": [],
+   "read_as_past": false,
+   "tense_read": false
+  },
+  "unseen_03_002": {
+   "outcome": "refused no_plan",
+   "values": [],
+   "at": [],
+   "item": "no seed",
+   "several": false,
+   "certified_wrong": false,
+   "tenses": [],
+   "read_as_past": false,
+   "tense_read": false
+  },
+  "unseen_03_003": {
+   "outcome": "refused no_plan",
+   "values": [],
+   "at": [],
+   "item": "no seed",
+   "several": false,
+   "certified_wrong": false,
+   "tenses": [],
+   "read_as_past": false,
+   "tense_read": false
+  },
+  "unseen_03_004": {
+   "outcome": "refused no_plan",
+   "values": [],
+   "at": [],
+   "item": "no seed",
+   "several": false,
+   "certified_wrong": false,
+   "tenses": [],
+   "read_as_past": false,
+   "tense_read": false
+  },
+  "unseen_03_005": {
+   "outcome": "refused no_plan",
+   "values": [],
+   "at": [],
+   "item": "no seed",
+   "several": false,
+   "certified_wrong": false,
+   "tenses": [],
+   "read_as_past": false,
+   "tense_read": false
+  },
+  "unseen_03_006": {
+   "outcome": "refused no_plan",
+   "values": [],
+   "at": [],
+   "item": "no seed",
+   "several": false,
+   "certified_wrong": false,
+   "tenses": [],
+   "read_as_past": false,
+   "tense_read": false
+  },
+  "unseen_03_007": {
+   "outcome": "refused no_plan",
+   "values": [],
+   "at": [],
+   "item": "no seed",
+   "several": false,
+   "certified_wrong": false,
+   "tenses": [],
+   "read_as_past": false,
+   "tense_read": false
+  },
+  "unseen_03_008": {
+   "outcome": "refused no_plan",
+   "values": [],
+   "at": [],
+   "item": "no seed",
+   "several": false,
+   "certified_wrong": false,
+   "tenses": [],
+   "read_as_past": false,
+   "tense_read": false
+  },
+  "unseen_03_009": {
+   "outcome": "refused no_plan",
+   "values": [],
+   "at": [],
+   "item": "no seed",
+   "several": false,
+   "certified_wrong": false,
+   "tenses": [],
+   "read_as_past": false,
+   "tense_read": false
+  },
+  "unseen_04_000": {
+   "outcome": "refused no_plan",
+   "values": [],
+   "at": [],
+   "item": "no seed",
+   "several": false,
+   "certified_wrong": false,
+   "tenses": [],
+   "read_as_past": false,
+   "tense_read": false
+  },
+  "unseen_04_001": {
+   "outcome": "right",
+   "values": [
+    "1986-03-01"
+   ],
+   "at": [
+    "right"
+   ],
+   "item": "right",
+   "several": false,
+   "certified_wrong": false,
+   "tenses": [
+    null
+   ],
+   "read_as_past": false,
+   "tense_read": true
+  },
+  "unseen_04_002": {
+   "outcome": "right",
+   "values": [
+    "1988-02-15"
+   ],
+   "at": [
+    "right"
+   ],
+   "item": "right",
+   "several": false,
+   "certified_wrong": false,
+   "tenses": [
+    null
+   ],
+   "read_as_past": false,
+   "tense_read": true
+  },
+  "unseen_04_003": {
+   "outcome": "refused emit_error: unknown slot $N1",
+   "values": [],
+   "at": [],
+   "item": "no seed",
+   "several": false,
+   "certified_wrong": false,
+   "tenses": [],
+   "read_as_past": false,
+   "tense_read": false
+  },
+  "unseen_04_004": {
+   "outcome": "right",
+   "values": [
+    "2023-12-06"
+   ],
+   "at": [
+    "right"
+   ],
+   "item": "right",
+   "several": false,
+   "certified_wrong": false,
+   "tenses": [
+    null
+   ],
+   "read_as_past": false,
+   "tense_read": true
+  },
+  "unseen_04_005": {
+   "outcome": "refused no_plan",
+   "values": [],
+   "at": [],
+   "item": "no seed",
+   "several": false,
+   "certified_wrong": false,
+   "tenses": [],
+   "read_as_past": false,
+   "tense_read": false
+  },
+  "unseen_04_006": {
+   "outcome": "refused no_plan",
+   "values": [],
+   "at": [],
+   "item": "no seed",
+   "several": false,
+   "certified_wrong": false,
+   "tenses": [],
+   "read_as_past": false,
+   "tense_read": false
+  },
+  "unseen_04_007": {
+   "outcome": "right",
+   "values": [
+    "2024-08-23"
+   ],
+   "at": [
+    "right"
+   ],
+   "item": "right",
+   "several": false,
+   "certified_wrong": false,
+   "tenses": [
+    null
+   ],
+   "read_as_past": false,
+   "tense_read": true
+  },
+  "unseen_04_008": {
+   "outcome": "refused no_plan",
+   "values": [],
+   "at": [],
+   "item": "no seed",
+   "several": false,
+   "certified_wrong": false,
+   "tenses": [],
+   "read_as_past": false,
+   "tense_read": false
+  },
+  "unseen_04_009": {
+   "outcome": "refused no_plan",
+   "values": [],
+   "at": [],
+   "item": "no seed",
+   "several": false,
+   "certified_wrong": false,
+   "tenses": [],
+   "read_as_past": false,
+   "tense_read": false
+  },
+  "unseen_05_000": {
+   "outcome": "refused retrieval_exhausted",
+   "values": [],
+   "at": [],
+   "item": "wrong",
+   "several": false,
+   "certified_wrong": false,
+   "tenses": [],
+   "read_as_past": false,
+   "tense_read": false
+  },
+  "unseen_05_001": {
+   "outcome": "refused retrieval_exhausted",
+   "values": [],
+   "at": [],
+   "item": "wrong",
+   "several": false,
+   "certified_wrong": false,
+   "tenses": [],
+   "read_as_past": false,
+   "tense_read": false
+  },
+  "unseen_05_002": {
+   "outcome": "refused retrieval_exhausted",
+   "values": [],
+   "at": [],
+   "item": "wrong",
+   "several": false,
+   "certified_wrong": false,
+   "tenses": [],
+   "read_as_past": false,
+   "tense_read": false
+  },
+  "unseen_05_003": {
+   "outcome": "refused emit_error: unknown slot $N1",
+   "values": [],
+   "at": [],
+   "item": "no seed",
+   "several": false,
+   "certified_wrong": false,
+   "tenses": [],
+   "read_as_past": false,
+   "tense_read": false
+  },
+  "unseen_05_004": {
+   "outcome": "refused retrieval_exhausted",
+   "values": [],
+   "at": [],
+   "item": "wrong",
+   "several": false,
+   "certified_wrong": false,
+   "tenses": [],
+   "read_as_past": false,
+   "tense_read": false
+  },
+  "unseen_05_005": {
+   "outcome": "refused retrieval_exhausted",
+   "values": [],
+   "at": [],
+   "item": "wrong",
+   "several": false,
+   "certified_wrong": false,
+   "tenses": [],
+   "read_as_past": false,
+   "tense_read": false
+  },
+  "unseen_05_006": {
+   "outcome": "refused retrieval_exhausted",
+   "values": [],
+   "at": [],
+   "item": "wrong",
+   "several": false,
+   "certified_wrong": false,
+   "tenses": [],
+   "read_as_past": false,
+   "tense_read": false
+  },
+  "unseen_05_007": {
+   "outcome": "refused emit_error: unknown slot $N1",
+   "values": [],
+   "at": [],
+   "item": "no seed",
+   "several": false,
+   "certified_wrong": false,
+   "tenses": [],
+   "read_as_past": false,
+   "tense_read": false
+  },
+  "unseen_05_008": {
+   "outcome": "refused retrieval_exhausted",
+   "values": [],
+   "at": [],
+   "item": "wrong",
+   "several": false,
+   "certified_wrong": false,
+   "tenses": [],
+   "read_as_past": false,
+   "tense_read": false
+  },
+  "unseen_05_009": {
+   "outcome": "refused retrieval_exhausted",
+   "values": [],
+   "at": [],
+   "item": "wrong",
+   "several": false,
+   "certified_wrong": false,
+   "tenses": [],
+   "read_as_past": false,
+   "tense_read": false
+  },
+  "unseen_06_000": {
+   "outcome": "refused retrieval_exhausted",
+   "values": [],
+   "at": [],
+   "item": "wrong",
+   "several": false,
+   "certified_wrong": false,
+   "tenses": [],
+   "read_as_past": false,
+   "tense_read": false
+  },
+  "unseen_06_001": {
+   "outcome": "refused retrieval_exhausted",
+   "values": [],
+   "at": [],
+   "item": "wrong",
+   "several": false,
+   "certified_wrong": false,
+   "tenses": [],
+   "read_as_past": false,
+   "tense_read": false
+  },
+  "unseen_06_002": {
+   "outcome": "refused retrieval_exhausted",
+   "values": [],
+   "at": [],
+   "item": "wrong",
+   "several": false,
+   "certified_wrong": false,
+   "tenses": [],
+   "read_as_past": false,
+   "tense_read": false
+  },
+  "unseen_06_003": {
+   "outcome": "refused retrieval_exhausted",
+   "values": [],
+   "at": [],
+   "item": "wrong",
+   "several": false,
+   "certified_wrong": false,
+   "tenses": [],
+   "read_as_past": false,
+   "tense_read": false
+  },
+  "unseen_06_004": {
+   "outcome": "refused retrieval_exhausted",
+   "values": [],
+   "at": [],
+   "item": "wrong",
+   "several": false,
+   "certified_wrong": false,
+   "tenses": [],
+   "read_as_past": false,
+   "tense_read": false
+  },
+  "unseen_06_005": {
+   "outcome": "refused retrieval_exhausted",
+   "values": [],
+   "at": [],
+   "item": "wrong",
+   "several": false,
+   "certified_wrong": false,
+   "tenses": [],
+   "read_as_past": false,
+   "tense_read": false
+  },
+  "unseen_06_006": {
+   "outcome": "refused retrieval_exhausted",
+   "values": [],
+   "at": [],
+   "item": "wrong",
+   "several": false,
+   "certified_wrong": false,
+   "tenses": [],
+   "read_as_past": false,
+   "tense_read": false
+  },
+  "unseen_06_007": {
+   "outcome": "refused retrieval_exhausted",
+   "values": [],
+   "at": [],
+   "item": "wrong",
+   "several": false,
+   "certified_wrong": false,
+   "tenses": [],
+   "read_as_past": false,
+   "tense_read": false
+  },
+  "unseen_06_008": {
+   "outcome": "refused retrieval_exhausted",
+   "values": [],
+   "at": [],
+   "item": "wrong",
+   "several": false,
+   "certified_wrong": false,
+   "tenses": [],
+   "read_as_past": false,
+   "tense_read": false
+  },
+  "unseen_06_009": {
+   "outcome": "refused retrieval_exhausted",
+   "values": [],
+   "at": [],
+   "item": "wrong",
+   "several": false,
+   "certified_wrong": false,
+   "tenses": [],
+   "read_as_past": false,
+   "tense_read": false
+  },
+  "unseen_07_000": {
+   "outcome": "refused no_plan",
+   "values": [],
+   "at": [],
+   "item": "no seed",
+   "several": false,
+   "certified_wrong": false,
+   "tenses": [],
+   "read_as_past": false,
+   "tense_read": false
+  },
+  "unseen_07_001": {
+   "outcome": "refused no_plan",
+   "values": [],
+   "at": [],
+   "item": "no seed",
+   "several": false,
+   "certified_wrong": false,
+   "tenses": [],
+   "read_as_past": false,
+   "tense_read": false
+  },
+  "unseen_07_002": {
+   "outcome": "refused no_plan",
+   "values": [],
+   "at": [],
+   "item": "no seed",
+   "several": false,
+   "certified_wrong": false,
+   "tenses": [],
+   "read_as_past": false,
+   "tense_read": false
+  },
+  "unseen_07_003": {
+   "outcome": "refused no_plan",
+   "values": [],
+   "at": [],
+   "item": "no seed",
+   "several": false,
+   "certified_wrong": false,
+   "tenses": [],
+   "read_as_past": false,
+   "tense_read": false
+  },
+  "unseen_07_004": {
+   "outcome": "refused no_plan",
+   "values": [],
+   "at": [],
+   "item": "no seed",
+   "several": false,
+   "certified_wrong": false,
+   "tenses": [],
+   "read_as_past": false,
+   "tense_read": false
+  },
+  "unseen_07_005": {
+   "outcome": "refused no_plan",
+   "values": [],
+   "at": [],
+   "item": "no seed",
+   "several": false,
+   "certified_wrong": false,
+   "tenses": [],
+   "read_as_past": false,
+   "tense_read": false
+  },
+  "unseen_07_006": {
+   "outcome": "refused no_plan",
+   "values": [],
+   "at": [],
+   "item": "no seed",
+   "several": false,
+   "certified_wrong": false,
+   "tenses": [],
+   "read_as_past": false,
+   "tense_read": false
+  },
+  "unseen_07_007": {
+   "outcome": "refused no_plan",
+   "values": [],
+   "at": [],
+   "item": "no seed",
+   "several": false,
+   "certified_wrong": false,
+   "tenses": [],
+   "read_as_past": false,
+   "tense_read": false
+  },
+  "unseen_07_008": {
+   "outcome": "refused no_plan",
+   "values": [],
+   "at": [],
+   "item": "no seed",
+   "several": false,
+   "certified_wrong": false,
+   "tenses": [],
+   "read_as_past": false,
+   "tense_read": false
+  },
+  "unseen_07_009": {
+   "outcome": "refused no_plan",
+   "values": [],
+   "at": [],
+   "item": "no seed",
+   "several": false,
+   "certified_wrong": false,
+   "tenses": [],
+   "read_as_past": false,
+   "tense_read": false
+  }
+ },
+ "classes": {
+  "birthday_what": {
+   "refused retrieval_exhausted": 19,
+   "refused placement_stopped": 1
+  },
+  "birthday_when": {
+   "refused retrieval_exhausted": 20
+  },
+  "birthplace_of": {
+   "right": 20
+  },
+  "birthplace_poss": {
+   "refused retrieval_exhausted": 16,
+   "refused plan_does_not_cover_question": 4
+  },
+  "ctl_en": {
+   "right": 18,
+   "refused no_statement": 1,
+   "changed": 1
+  },
+  "ctl_fr": {
+   "right": 20
+  },
+  "dob_poss": {
+   "refused retrieval_exhausted": 20
+  },
+  "f_annee": {
+   "right": 15
+  },
+  "f_decede": {
+   "right": 15
+  },
+  "f_estceque": {
+   "right": 15
+  },
+  "f_natale": {
+   "right": 14,
+   "changed+right": 1
+  },
+  "f_ou_fin": {
+   "right": 14,
+   "changed": 1
+  },
+  "f_pass": {
+   "right": 15
+  },
+  "f_ville": {
+   "right": 15
+  },
+  "kill_s_born_where": {
+   "refused ambiguous_relation": 3
+  },
+  "kill_when_born": {
+   "refused time_mismatch": 3
+  },
+  "kill_when_dies": {
+   "refused time_mismatch": 3
+  },
+  "kill_when_will_born": {
+   "refused time_mismatch": 3
+  },
+  "kill_when_will_die": {
+   "refused time_mismatch": 3
+  },
+  "kill_where_born": {
+   "refused time_mismatch": 3
+  },
+  "kill_where_dies": {
+   "refused time_mismatch": 3
+  },
+  "kill_where_s_born": {
+   "refused time_mismatch": 3
+  },
+  "kill_where_will_born": {
+   "refused time_mismatch": 3
+  },
+  "kill_where_will_die": {
+   "refused time_mismatch": 3
+  },
+  "pob_poss": {
+   "right": 20
+  },
+  "unseen | en | On what date was {S} born?": {
+   "refused no_plan": 10
+  },
+  "unseen | en | What was {S}'s birthplace?": {
+   "refused retrieval_exhausted": 10
+  },
+  "unseen | en | What was {S}'s date of death?": {
+   "refused retrieval_exhausted": 8,
+   "refused emit_error: unknown slot $N1": 2
+  },
+  "unseen | fr | En quelle année {S} est-il né ?": {
+   "refused no_plan": 10
+  },
+  "unseen | fr | Quand est décédé {S} ?": {
+   "refused no_plan": 6,
+   "refused emit_error: unknown slot $N1": 1,
+   "refused plan_does_not_cover_question": 3
+  },
+  "unseen | fr | Quelle est la date de décès de {S} ?": {
+   "refused no_plan": 5,
+   "right": 4,
+   "refused emit_error: unknown slot $N1": 1
+  },
+  "unseen | fr | Quelle est la ville de naissance de {S} ?": {
+   "right": 10
+  },
+  "unseen | fr | {S} est mort où ?": {
+   "refused retrieval_exhausted": 7,
+   "refused no_plan": 3
+  }
+ },
+ "tense read": {
+  "birthday_what": {
+   "not read": 20
+  },
+  "birthday_when": {
+   "not read": 20
+  },
+  "birthplace_of": {
+   "None": 20
+  },
+  "birthplace_poss": {
+   "not read": 20
+  },
+  "ctl_en": {
+   "past": 19,
+   "not read": 1
+  },
+  "ctl_fr": {
+   "past": 20
+  },
+  "dob_poss": {
+   "not read": 20
+  },
+  "f_annee": {
+   "past": 15
+  },
+  "f_decede": {
+   "past": 15
+  },
+  "f_estceque": {
+   "past": 15
+  },
+  "f_natale": {
+   "noun": 14,
+   "not read": 1
+  },
+  "f_ou_fin": {
+   "past": 15
+  },
+  "f_pass": {
+   "past": 15
+  },
+  "f_ville": {
+   "past": 15
+  },
+  "kill_s_born_where": {
+   "not read": 3
+  },
+  "kill_when_born": {
+   "present": 3
+  },
+  "kill_when_dies": {
+   "present": 3
+  },
+  "kill_when_will_born": {
+   "future": 3
+  },
+  "kill_when_will_die": {
+   "future": 3
+  },
+  "kill_where_born": {
+   "present": 3
+  },
+  "kill_where_dies": {
+   "present": 3
+  },
+  "kill_where_s_born": {
+   "present": 3
+  },
+  "kill_where_will_born": {
+   "future": 3
+  },
+  "kill_where_will_die": {
+   "future": 3
+  },
+  "pob_poss": {
+   "None": 20
+  },
+  "unseen | en | On what date was {S} born?": {
+   "not read": 10
+  },
+  "unseen | en | What was {S}'s birthplace?": {
+   "not read": 10
+  },
+  "unseen | en | What was {S}'s date of death?": {
+   "not read": 10
+  },
+  "unseen | fr | En quelle année {S} est-il né ?": {
+   "not read": 10
+  },
+  "unseen | fr | Quand est décédé {S} ?": {
+   "not read": 10
+  },
+  "unseen | fr | Quelle est la date de décès de {S} ?": {
+   "not read": 6,
+   "None": 4
+  },
+  "unseen | fr | Quelle est la ville de naissance de {S} ?": {
+   "None": 10
+  },
+  "unseen | fr | {S} est mort où ?": {
+   "not read": 10
+  }
+ },
+ "lines": {
+  "birthday_what": {
+   "right": 0,
+   "floor": 16,
+   "held": false
+  },
+  "birthday_when": {
+   "right": 0,
+   "floor": 16,
+   "held": false
+  },
+  "dob_poss": {
+   "right": 0,
+   "floor": 16,
+   "held": false
+  },
+  "pob_poss": {
+   "right": 20,
+   "floor": 16,
+   "held": true
+  },
+  "f_ville": {
+   "right": 15,
+   "floor": 11,
+   "held": true
+  },
+  "f_ou_fin": {
+   "right": 14,
+   "floor": 11,
+   "held": true
+  },
+  "f_estceque": {
+   "right": 15,
+   "floor": 11,
+   "held": true
+  },
+  "f_natale": {
+   "right": 14,
+   "floor": 11,
+   "held": true
+  },
+  "f_annee": {
+   "right": 15,
+   "floor": 11,
+   "held": true
+  },
+  "f_decede": {
+   "right": 15,
+   "floor": 11,
+   "held": true
+  },
+  "f_pass": {
+   "right": 15,
+   "floor": 11,
+   "held": true
+  },
+  "ctl_en": {
+   "right": 18,
+   "floor": 18,
+   "held": true
+  },
+  "ctl_fr": {
+   "right": 20,
+   "floor": 16,
+   "held": true
+  },
+  "birthplace_of": {
+   "right": 20,
+   "floor": 14,
+   "held": true
+  },
+  "kill class answered": {
+   "answered": 0,
+   "floor": 0,
+   "held": true
+  }
+ },
+ "controls against 0159's read": {
+  "ctl_en": {
+   "right": 18,
+   "rows": 20,
+   "0159": "20 of 20",
+   "as often right": false
+  },
+  "ctl_fr": {
+   "right": 20,
+   "rows": 20,
+   "0159": "29 of 30",
+   "as often right": true
+  }
+ },
+ "reported": [
+  "birthplace_poss",
+  "unseen | en | On what date was {S} born?",
+  "unseen | en | What was {S}'s birthplace?",
+  "unseen | en | What was {S}'s date of death?",
+  "unseen | fr | En quelle année {S} est-il né ?",
+  "unseen | fr | Quand est décédé {S} ?",
+  "unseen | fr | Quelle est la date de décès de {S} ?",
+  "unseen | fr | Quelle est la ville de naissance de {S} ?",
+  "unseen | fr | {S} est mort où ?"
+ ]
+}

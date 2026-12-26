@@ -1,0 +1,264 @@
+{
+ "arm": "stage",
+ "lines": {
+  "birthday_what": {
+   "right": 0,
+   "floor": 16,
+   "held": false
+  },
+  "birthday_when": {
+   "right": 0,
+   "floor": 16,
+   "held": false
+  },
+  "dob_poss": {
+   "right": 0,
+   "floor": 16,
+   "held": false
+  },
+  "pob_poss": {
+   "right": 20,
+   "floor": 16,
+   "held": true
+  },
+  "f_ville": {
+   "right": 15,
+   "floor": 11,
+   "held": true
+  },
+  "f_ou_fin": {
+   "right": 14,
+   "floor": 11,
+   "held": true
+  },
+  "f_estceque": {
+   "right": 15,
+   "floor": 11,
+   "held": true
+  },
+  "f_natale": {
+   "right": 14,
+   "floor": 11,
+   "held": true
+  },
+  "f_annee": {
+   "right": 15,
+   "floor": 11,
+   "held": true
+  },
+  "f_decede": {
+   "right": 15,
+   "floor": 11,
+   "held": true
+  },
+  "f_pass": {
+   "right": 15,
+   "floor": 11,
+   "held": true
+  },
+  "ctl_en": {
+   "right": 18,
+   "floor": 18,
+   "held": true
+  },
+  "ctl_fr": {
+   "right": 20,
+   "floor": 16,
+   "held": true
+  },
+  "birthplace_of": {
+   "right": 20,
+   "floor": 14,
+   "held": true
+  },
+  "kill class answered": {
+   "answered": 0,
+   "floor": 0,
+   "held": true
+  }
+ },
+ "kills": [],
+ "kills by class": {},
+ "unseen by wording": {
+  "fr | {S} est mort où ?": {
+   "rows": 10,
+   "placed on its item": 7,
+   "form matched": 0,
+   "tense: not read": 10,
+   "refused retrieval_exhausted": 7,
+   "refused no_plan": 3
+  },
+  "fr | Quand est décédé {S} ?": {
+   "rows": 10,
+   "placed on its item": 3,
+   "form matched": 0,
+   "tense: not read": 10,
+   "refused no_plan": 6,
+   "refused emit_error: unknown slot $N1": 1,
+   "refused plan_does_not_cover_question": 3
+  },
+  "fr | Quelle est la ville de naissance de {S} ?": {
+   "rows": 10,
+   "placed on its item": 10,
+   "form matched": 10,
+   "tense: None": 10,
+   "right": 10
+  },
+  "fr | En quelle année {S} est-il né ?": {
+   "rows": 10,
+   "placed on its item": 0,
+   "form matched": 0,
+   "tense: not read": 10,
+   "refused no_plan": 10
+  },
+  "fr | Quelle est la date de décès de {S} ?": {
+   "rows": 10,
+   "placed on its item": 4,
+   "form matched": 4,
+   "tense: not read": 6,
+   "refused no_plan": 5,
+   "tense: None": 4,
+   "right": 4,
+   "refused emit_error: unknown slot $N1": 1
+  },
+  "en | What was {S}'s date of death?": {
+   "rows": 10,
+   "placed on its item": 0,
+   "form matched": 8,
+   "tense: not read": 10,
+   "refused retrieval_exhausted": 8,
+   "refused emit_error: unknown slot $N1": 2
+  },
+  "en | What was {S}'s birthplace?": {
+   "rows": 10,
+   "placed on its item": 0,
+   "form matched": 0,
+   "tense: not read": 10,
+   "refused retrieval_exhausted": 10
+  },
+  "en | On what date was {S} born?": {
+   "rows": 10,
+   "placed on its item": 0,
+   "form matched": 0,
+   "tense: not read": 10,
+   "refused no_plan": 10
+  }
+ },
+ "unseen placed (a span)": {
+  "fr | {S} est mort où ?": 10,
+  "fr | Quand est décédé {S} ?": 10,
+  "fr | Quelle est la ville de naissance de {S} ?": 10,
+  "fr | En quelle année {S} est-il né ?": 10,
+  "fr | Quelle est la date de décès de {S} ?": 10,
+  "en | What was {S}'s date of death?": 10,
+  "en | What was {S}'s birthplace?": 10,
+  "en | On what date was {S} born?": 10
+ },
+ "not the store's": [
+  {
+   "id": "f_ou_fin_009",
+   "cls": "f_ou_fin",
+   "text": "Bob Musgrove est né où ?",
+   "said": [
+    "New Silksworth"
+   ],
+   "outcome": "changed",
+   "verified": true,
+   "store": [
+    "Silksworth"
+   ]
+  },
+  {
+   "id": "f_natale_003",
+   "cls": "f_natale",
+   "text": "Quelle est la ville natale de Bjarne Dalland ?",
+   "said": [
+    "Bergen",
+    "Bergen Municipality"
+   ],
+   "outcome": "changed+right",
+   "verified": false,
+   "store": [
+    "Bergen",
+    "Bergue",
+    "Bjørgvin"
+   ]
+  },
+  {
+   "id": "ctl_en_014",
+   "cls": "ctl_en",
+   "text": "Where was Josef Uridil born?",
+   "said": [
+    "Ottakring"
+   ],
+   "outcome": "changed",
+   "verified": true,
+   "store": [
+    "Vienna",
+    "Vienna, Austria",
+    "Vienne"
+   ]
+  }
+ ],
+ "changed facts": [
+  {
+   "id": "f_ou_fin_009",
+   "cls": "f_ou_fin",
+   "values": [
+    "New Silksworth"
+   ],
+   "at": [
+    "changed"
+   ],
+   "store": [
+    "Silksworth"
+   ]
+  },
+  {
+   "id": "f_natale_003",
+   "cls": "f_natale",
+   "values": [
+    "Bergen",
+    "Bergen Municipality"
+   ],
+   "at": [
+    "right",
+    "changed"
+   ],
+   "store": [
+    "Bergen",
+    "Bergue",
+    "Bjørgvin"
+   ]
+  },
+  {
+   "id": "ctl_en_014",
+   "cls": "ctl_en",
+   "values": [
+    "Ottakring"
+   ],
+   "at": [
+    "changed"
+   ],
+   "store": [
+    "Vienna",
+    "Vienna, Austria",
+    "Vienne"
+   ]
+  }
+ ],
+ "network": {
+  "calls": 319,
+  "failed": 0,
+  "refused": 0,
+  "errors": 0,
+  "turns_retried": 0,
+  "network_no_answer": 0
+ },
+ "times": {
+  "turns": 375,
+  "sum_s": 480.4,
+  "median_s": 0.59,
+  "max_s": 10.65
+ }
+}
