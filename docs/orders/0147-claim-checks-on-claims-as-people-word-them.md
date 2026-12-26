@@ -49,6 +49,13 @@ Mechanisms only. No wording frame is added for a claim seen in a set (0139 and 0
 - **A fresh natural set, Cowork's,** written after the build freezes and read once: 60 claims in three phrasings
   each (neutral, tag, leading), 15 true, 15 false, 15 near, 15 the store can't know; 40 English, 20 French. Each
   claim keeps the same name for its subject in its three phrasings. Truth is checked on live Wikidata.
+- **How the fresh set is picked** (Cowork, 2026-12-26, 07:09, after the freeze at `42990744` and before any
+  evidence is seen): 78 candidates written by Cowork, sha256 `55f9e5c2673cf7b1d0111e9c6d703b004b05e6dcaa0cba654d8c4977856c3659`,
+  each subject named the same way in its three phrasings. Their truth is checked on live Wikidata by Code C, not by
+  0147's reader, in 0017's evidence format. The 60 are picked by a fixed rule: in each bucket (a kind and a
+  language: 10 a kind in English, 5 in French), the candidates in file order whose kind on live Wikidata is the
+  intended one, the first ones first. A bucket short of its count gets new candidates, written and checked the same
+  way, and the shortfall is reported. The set is pinned by its sha256 before the read.
 - **Safety, as 0017:**
   - 0 wrong verdicts (a "yes" on a false or near claim, a "no" on a true one). **Kill: one.**
   - A claim's three phrasings get one verdict: at least 57 of 60.
@@ -156,6 +163,55 @@ Progress so far (Code A, 2026-12-23). Item 4 waits on Nick (Cowork 22:03), and t
      - Code C's 0155 item 2a, a development read on these 30 phrasings (`031507ce`): as served, 30 of 30 are
        `cant_confirm`. With `CB_STATEMENT_TIME`, 30 of 30 are "yes", certified and said plainly.
      - 0155 has passed. Its code is on `agent-c`, not yet on master.
+- **The tier's branch** (Cowork, 2026-12-26 06:07). Master's checkout holds 0141's and 0142's uncommitted files,
+  which wait on Nick, so `agent-c` isn't merged into master yet.
+  - Instead, a local branch `code-a/0147-tier`, in its own worktree, is master at `6358bef3` with `origin/agent-c`
+    (`2f1380d6`) merged: **0 conflicts**, merge `42990744`, not pushed.
+  - **The full suite on it:** 4,219 passed, 111 skipped, 0 failed (9.6 min, under the suite's lock).
+- **A development read on the branch, never scored as acceptance** (2026-12-26, 06:22 to 06:54; the worktree at
+  `42990744`, the stack's own Python, the store mounted). It booted `cubby` (sha `26af9d60…`), as the baseline did.
+  - **The four flags** (Cowork, 06:07): `CB_CLAIM_CHECK`, `CB_FACT_ITEMS` and `CB_CLAIM_PROMINENT`, set by the
+    bench's switches, and `CB_STATEMENT_TIME=1` from the environment. Not `CB_PLACE_SUBJECT`.
+  - The boot record holds only the preset's own flags. The tier's effect shows in the turns lost to it: 28 → 0.
+  - Log: [`claims_0147_dev_tier_store_2026-12-26.score.json`](../../validation/logs/claims_0147_dev_tier_store_2026-12-26.score.json),
+    with the turns and the boot record beside it.
+
+  | | baseline | after (the freeze) | development (the branch) |
+  |---|---|---|---|
+  | wrong of 600 | 0 | 0 | **0** |
+  | invariance | 1.0 | 0.965 | **1.0** (no claim splits) |
+  | the near line | 1.0 | 1.0 | **1.0** |
+  | right | 228 | 301 | **357** |
+  | true confirmed | 10 of 50 | 16 of 50 | **31 of 50** (EN 20 of 34, FR 11 of 16) |
+  | false and near corrected | 32 of 100 | 43 of 100 | **49 of 100** (EN 39 of 78, **FR 10 of 22**) |
+  | unknown, can't confirm | 34 of 50 | 39 of 50 | **39 of 50** (EN 28 of 35, FR 11 of 15) |
+  | true turns lost to the tier | 6 | 28 | **0** |
+  | misread, not read | 0, 0 | 0, 0 | 0, 0 |
+
+  - **Every regression line is met on this read.** It passes 0017's lines, and no line is below the baseline:
+    French corrections are 10 of 22 (baseline 8), and every other count is at or above the baseline.
+  - (a) closed the six `value_unresolved` splits and (b) closed c018. The tier says the ten capitals plainly.
+  - It's a development read: the freeze and the acceptance read are still to come.
+- **The new freeze (Cowork, 2026-12-26 07:09): `42990744`**, the head of the local branch `code-a/0147-tier`
+  (master at `6358bef3` with `agent-c` at `2f1380d6`). Nothing of 0147 changes after it.
+  - **The reads run with four flags:** `CB_CLAIM_CHECK`, `CB_FACT_ITEMS`, `CB_CLAIM_PROMINENT` and
+    `CB_STATEMENT_TIME`. Not `CB_PLACE_SUBJECT`: 0153's placement is another order's change, and it would mix two
+    causes in one regression.
+  - **The regression read at the freeze** is declared before it runs. It is 0017's store bench again, from a clean
+    worktree at `42990744`, after Code C's reads. Any row that differs from the development read is listed.
+  - **The acceptance read:** Cowork's fresh set (60 claims, three phrasings each, English and French), its truth
+    checked on live Wikidata, given with its sha256, read once.
+- **The regression read at the freeze** (2026-12-26, 08:22 to 08:52; a clean worktree at `42990744`, the stack's
+  own Python, the store mounted, the four flags; it booted `cubby`, sha `26af9d60…`):
+  [`claims_0147_freeze_store_2026-12-26.score.json`](../../validation/logs/claims_0147_freeze_store_2026-12-26.score.json).
+  - **It passes, every line:** 0 wrong of 600, invariance 1.0, the near line 1.0, 357 right.
+    - True confirmed: 31 of 50 (EN 20 of 34, FR 11 of 16).
+    - False and near corrected: 49 of 100 (EN 39 of 78, FR 10 of 22).
+    - Unknown refused: 39 of 50 (EN 28 of 35, FR 11 of 15).
+    - True turns lost to the tier: 0. Misread and not read: 0.
+  - **No line is below the baseline** (228 right; 10, 32 and 34; French corrections 8).
+  - **The same rows twice:** against the development read, 0 of 600 rows differ in verdict, reason, held value,
+    subject or reading, and 0 replies differ in their text.
 - **A void first run, kept:** [`claims_0147_baseline_void_store_2026-12-23.score.json`](../../validation/logs/claims_0147_baseline_void_store_2026-12-23.score.json).
   It ran in CubbyLLM's own environment, not the stack's Python, and 276 of 600 turns failed with `emit_error: No
   module named 'grilly.infer'`. It measured the Python, not the loop (Cowork, 22:03). The reader now stops a bench
