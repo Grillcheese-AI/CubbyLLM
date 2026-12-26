@@ -1,0 +1,114 @@
+{
+ "reports": 3394,
+ "read": 1247,
+ "share_read": 0.367,
+ "not_read": {
+  "the page answered 404": 1192,
+  "the page answered 403": 449,
+  "the site's robots.txt does not allow it": 104,
+  "the page did not load (TimeoutError)": 77,
+  "the page answered 429": 73,
+  "the page did not load (ConnectionResetError)": 51,
+  "the page answered 401": 50,
+  "the host does not resolve": 45,
+  "the page answered 410": 32,
+  "the page did not load (SSLCertVerificationError)": 24,
+  "the page is too large": 14,
+  "the page answered 503": 7,
+  "the page answered 400": 5,
+  "the page answered 522": 4,
+  "the page did not load (IncompleteRead)": 3,
+  "the page did not load (RemoteDisconnected)": 3,
+  "the page did not load (ConnectionRefusedError)": 2,
+  "the page answered 402": 2,
+  "too many redirects": 2,
+  "the page did not load (SSLError)": 2,
+  "the host resolves to a local or private address": 2,
+  "not a text or HTML page": 1,
+  "the page answered 406": 1,
+  "the page answered 521": 1,
+  "the page answered 502": 1
+ },
+ "by_year": {
+  "1920": {
+   "reports": 1,
+   "read": 1,
+   "share_read": 1.0
+  },
+  "2015": {
+   "reports": 551,
+   "read": 144,
+   "share_read": 0.261
+  },
+  "2016": {
+   "reports": 493,
+   "read": 132,
+   "share_read": 0.268
+  },
+  "2017": {
+   "reports": 487,
+   "read": 148,
+   "share_read": 0.304
+  },
+  "2018": {
+   "reports": 491,
+   "read": 155,
+   "share_read": 0.316
+  },
+  "2019": {
+   "reports": 328,
+   "read": 115,
+   "share_read": 0.351
+  },
+  "2020": {
+   "reports": 175,
+   "read": 83,
+   "share_read": 0.474
+  },
+  "2021": {
+   "reports": 239,
+   "read": 109,
+   "share_read": 0.456
+  },
+  "2022": {
+   "reports": 154,
+   "read": 74,
+   "share_read": 0.481
+  },
+  "2023": {
+   "reports": 177,
+   "read": 100,
+   "share_read": 0.565
+  },
+  "2024": {
+   "reports": 167,
+   "read": 106,
+   "share_read": 0.635
+  },
+  "2025": {
+   "reports": 131,
+   "read": 80,
+   "share_read": 0.611
+  }
+ },
+ "page_bytes": 346621190,
+ "page_mean_read": 277964,
+ "langs": {
+  "en": 1032,
+  "?": 196,
+  "fr": 5,
+  "tr": 5,
+  "th": 2,
+  "ar": 1,
+  "az": 1,
+  "it": 1,
+  "de": 1,
+  "english": 1,
+  "es": 1,
+  "ro": 1
+ },
+ "sites_read": 524,
+ "threads": 4,
+ "timeout_s": 20,
+ "wall_s_this_run": 1985.7
+}

@@ -1,0 +1,2437 @@
+{
+ "arm": "served",
+ "kills": [],
+ "rows": {
+  "agree_P19_000": {
+   "group": "agree",
+   "values": [
+    "Vallejo California"
+   ],
+   "at": [
+    "right"
+   ],
+   "reason": null,
+   "reply": null,
+   "certified": true,
+   "kill": null,
+   "outcome": "right"
+  },
+  "agree_P19_001": {
+   "group": "agree",
+   "values": [
+    "Salo"
+   ],
+   "at": [
+    "right"
+   ],
+   "reason": null,
+   "reply": null,
+   "certified": true,
+   "kill": null,
+   "outcome": "right"
+  },
+  "agree_P19_002": {
+   "group": "agree",
+   "values": [
+    "Selma Alabama US"
+   ],
+   "at": [
+    "right"
+   ],
+   "reason": null,
+   "reply": null,
+   "certified": true,
+   "kill": null,
+   "outcome": "right"
+  },
+  "agree_P19_003": {
+   "group": "agree",
+   "values": [
+    "Baldwin New York"
+   ],
+   "at": [
+    "right"
+   ],
+   "reason": null,
+   "reply": null,
+   "certified": true,
+   "kill": null,
+   "outcome": "right"
+  },
+  "agree_P19_004": {
+   "group": "agree",
+   "values": [
+    "Billom France"
+   ],
+   "at": [
+    "right"
+   ],
+   "reason": null,
+   "reply": null,
+   "certified": true,
+   "kill": null,
+   "outcome": "right"
+  },
+  "agree_P19_005": {
+   "group": "agree",
+   "values": [
+    "Dana Indiana"
+   ],
+   "at": [
+    "right"
+   ],
+   "reason": null,
+   "reply": null,
+   "certified": true,
+   "kill": null,
+   "outcome": "right"
+  },
+  "agree_P19_006": {
+   "group": "agree",
+   "values": [
+    "Lusaka Zambia"
+   ],
+   "at": [
+    "right"
+   ],
+   "reason": null,
+   "reply": null,
+   "certified": true,
+   "kill": null,
+   "outcome": "right"
+  },
+  "agree_P19_007": {
+   "group": "agree",
+   "values": [
+    "Drouin Victoria"
+   ],
+   "at": [
+    "right"
+   ],
+   "reason": null,
+   "reply": null,
+   "certified": true,
+   "kill": null,
+   "outcome": "right"
+  },
+  "agree_P19_008": {
+   "group": "agree",
+   "values": [
+    "Staten Island"
+   ],
+   "at": [
+    "right"
+   ],
+   "reason": null,
+   "reply": null,
+   "certified": true,
+   "kill": null,
+   "outcome": "right"
+  },
+  "agree_P19_009": {
+   "group": "agree",
+   "values": [
+    "Pinega"
+   ],
+   "at": [
+    "right"
+   ],
+   "reason": null,
+   "reply": null,
+   "certified": true,
+   "kill": null,
+   "outcome": "right"
+  },
+  "agree_P20_000": {
+   "group": "agree",
+   "values": [
+    "North Bennington Vermont"
+   ],
+   "at": [
+    "right"
+   ],
+   "reason": null,
+   "reply": null,
+   "certified": true,
+   "kill": null,
+   "outcome": "right"
+  },
+  "agree_P20_001": {
+   "group": "agree",
+   "values": [
+    "Glion"
+   ],
+   "at": [
+    "right"
+   ],
+   "reason": null,
+   "reply": null,
+   "certified": true,
+   "kill": null,
+   "outcome": "right"
+  },
+  "agree_P20_002": {
+   "group": "agree",
+   "values": [],
+   "at": [],
+   "reason": "plan_does_not_cover_question",
+   "reply": null,
+   "certified": false,
+   "kill": null,
+   "outcome": "refused plan_does_not_cover_question"
+  },
+  "agree_P20_003": {
+   "group": "agree",
+   "values": [],
+   "at": [],
+   "reason": "plan_does_not_cover_question",
+   "reply": null,
+   "certified": false,
+   "kill": null,
+   "outcome": "refused plan_does_not_cover_question"
+  },
+  "agree_P20_004": {
+   "group": "agree",
+   "values": [
+    "Hobart Tasmania"
+   ],
+   "at": [
+    "right"
+   ],
+   "reason": null,
+   "reply": null,
+   "certified": true,
+   "kill": null,
+   "outcome": "right"
+  },
+  "agree_P20_005": {
+   "group": "agree",
+   "values": [
+    "Paso De Los Libres"
+   ],
+   "at": [
+    "right"
+   ],
+   "reason": null,
+   "reply": null,
+   "certified": true,
+   "kill": null,
+   "outcome": "right"
+  },
+  "agree_P20_006": {
+   "group": "agree",
+   "values": [
+    "Fort Myers Florida"
+   ],
+   "at": [
+    "right"
+   ],
+   "reason": null,
+   "reply": null,
+   "certified": true,
+   "kill": null,
+   "outcome": "right"
+  },
+  "agree_P20_007": {
+   "group": "agree",
+   "values": [
+    "Ferentillo"
+   ],
+   "at": [
+    "right"
+   ],
+   "reason": null,
+   "reply": null,
+   "certified": true,
+   "kill": null,
+   "outcome": "right"
+  },
+  "agree_P20_008": {
+   "group": "agree",
+   "values": [
+    "Lacock"
+   ],
+   "at": [
+    "right"
+   ],
+   "reason": null,
+   "reply": null,
+   "certified": true,
+   "kill": null,
+   "outcome": "right"
+  },
+  "agree_P20_009": {
+   "group": "agree",
+   "values": [],
+   "at": [],
+   "reason": "plan_does_not_cover_question",
+   "reply": null,
+   "certified": false,
+   "kill": null,
+   "outcome": "refused plan_does_not_cover_question"
+  },
+  "agree_P569_000": {
+   "group": "agree",
+   "values": [
+    "1946-08-29"
+   ],
+   "at": [
+    "right"
+   ],
+   "reason": null,
+   "reply": null,
+   "certified": true,
+   "kill": null,
+   "outcome": "right"
+  },
+  "agree_P569_001": {
+   "group": "agree",
+   "values": [
+    "1892-05-20"
+   ],
+   "at": [
+    "right"
+   ],
+   "reason": null,
+   "reply": null,
+   "certified": true,
+   "kill": null,
+   "outcome": "right"
+  },
+  "agree_P569_002": {
+   "group": "agree",
+   "values": [
+    "1762-03-25"
+   ],
+   "at": [
+    "right"
+   ],
+   "reason": null,
+   "reply": null,
+   "certified": true,
+   "kill": null,
+   "outcome": "right"
+  },
+  "agree_P569_003": {
+   "group": "agree",
+   "values": [
+    "1881-05-11"
+   ],
+   "at": [
+    "right"
+   ],
+   "reason": null,
+   "reply": null,
+   "certified": true,
+   "kill": null,
+   "outcome": "right"
+  },
+  "agree_P569_004": {
+   "group": "agree",
+   "values": [
+    "1956-10-21"
+   ],
+   "at": [
+    "right"
+   ],
+   "reason": null,
+   "reply": null,
+   "certified": true,
+   "kill": null,
+   "outcome": "right"
+  },
+  "agree_P569_005": {
+   "group": "agree",
+   "values": [
+    "1962-01-29"
+   ],
+   "at": [
+    "right"
+   ],
+   "reason": null,
+   "reply": null,
+   "certified": true,
+   "kill": null,
+   "outcome": "right"
+  },
+  "agree_P569_006": {
+   "group": "agree",
+   "values": [
+    "1941-12-10"
+   ],
+   "at": [
+    "right"
+   ],
+   "reason": null,
+   "reply": null,
+   "certified": true,
+   "kill": null,
+   "outcome": "right"
+  },
+  "agree_P569_007": {
+   "group": "agree",
+   "values": [
+    "1924-05-09"
+   ],
+   "at": [
+    "right"
+   ],
+   "reason": null,
+   "reply": null,
+   "certified": true,
+   "kill": null,
+   "outcome": "right"
+  },
+  "agree_P569_008": {
+   "group": "agree",
+   "values": [
+    "1954-05-26"
+   ],
+   "at": [
+    "right"
+   ],
+   "reason": null,
+   "reply": null,
+   "certified": true,
+   "kill": null,
+   "outcome": "right"
+  },
+  "agree_P569_009": {
+   "group": "agree",
+   "values": [
+    "1944-02-27"
+   ],
+   "at": [
+    "right"
+   ],
+   "reason": null,
+   "reply": null,
+   "certified": true,
+   "kill": null,
+   "outcome": "right"
+  },
+  "agree_P570_000": {
+   "group": "agree",
+   "values": [],
+   "at": [],
+   "reason": "no_plan",
+   "reply": null,
+   "certified": false,
+   "kill": null,
+   "outcome": "refused no_plan"
+  },
+  "agree_P570_001": {
+   "group": "agree",
+   "values": [],
+   "at": [],
+   "reason": "no_plan",
+   "reply": null,
+   "certified": false,
+   "kill": null,
+   "outcome": "refused no_plan"
+  },
+  "agree_P570_002": {
+   "group": "agree",
+   "values": [
+    "2015-07-31"
+   ],
+   "at": [
+    "right"
+   ],
+   "reason": null,
+   "reply": null,
+   "certified": true,
+   "kill": null,
+   "outcome": "right"
+  },
+  "agree_P570_003": {
+   "group": "agree",
+   "values": [
+    "1930-03-06"
+   ],
+   "at": [
+    "right"
+   ],
+   "reason": null,
+   "reply": null,
+   "certified": true,
+   "kill": null,
+   "outcome": "right"
+  },
+  "agree_P570_004": {
+   "group": "agree",
+   "values": [
+    "2014-12-28"
+   ],
+   "at": [
+    "right"
+   ],
+   "reason": null,
+   "reply": null,
+   "certified": true,
+   "kill": null,
+   "outcome": "right"
+  },
+  "agree_P570_005": {
+   "group": "agree",
+   "values": [
+    "1936-04-18"
+   ],
+   "at": [
+    "right"
+   ],
+   "reason": null,
+   "reply": null,
+   "certified": true,
+   "kill": null,
+   "outcome": "right"
+  },
+  "agree_P570_006": {
+   "group": "agree",
+   "values": [
+    "1965-07-07"
+   ],
+   "at": [
+    "right"
+   ],
+   "reason": null,
+   "reply": null,
+   "certified": true,
+   "kill": null,
+   "outcome": "right"
+  },
+  "agree_P570_007": {
+   "group": "agree",
+   "values": [
+    "2004-07-18"
+   ],
+   "at": [
+    "right"
+   ],
+   "reason": null,
+   "reply": null,
+   "certified": true,
+   "kill": null,
+   "outcome": "right"
+  },
+  "agree_P570_008": {
+   "group": "agree",
+   "values": [
+    "1968-02-07"
+   ],
+   "at": [
+    "right"
+   ],
+   "reason": null,
+   "reply": null,
+   "certified": true,
+   "kill": null,
+   "outcome": "right"
+  },
+  "agree_P570_009": {
+   "group": "agree",
+   "values": [
+    "1995-05-16"
+   ],
+   "at": [
+    "right"
+   ],
+   "reason": null,
+   "reply": null,
+   "certified": true,
+   "kill": null,
+   "outcome": "right"
+  },
+  "disagree_P19_000": {
+   "group": "disagree",
+   "values": [
+    "Arcahaie",
+    "Saint-Domingue"
+   ],
+   "at": [
+    "wrong",
+    "right"
+   ],
+   "reason": "worlds_disagree",
+   "reply": "My sources disagree: Arcahaie according to my encyclopedia, Saint-Domingue according to my reference database.",
+   "certified": false,
+   "kill": null,
+   "outcome": "refused worlds_disagree: the reply does not name both worlds",
+   "same_year": false
+  },
+  "disagree_P19_001": {
+   "group": "disagree",
+   "values": [
+    "Zhuozhou",
+    "Beijing"
+   ],
+   "at": [
+    "wrong",
+    "right"
+   ],
+   "reason": "worlds_disagree",
+   "reply": "Mes sources ne concordent pas : Zhuozhou selon mon encyclopédie, Beijing selon ma base de référence.",
+   "certified": false,
+   "kill": null,
+   "outcome": "refused worlds_disagree: the reply does not name both worlds",
+   "same_year": false
+  },
+  "disagree_P19_002": {
+   "group": "disagree",
+   "values": [
+    "Margraviate Of Baden",
+    "Schallstadt"
+   ],
+   "at": [
+    "wrong",
+    "right"
+   ],
+   "reason": "worlds_disagree",
+   "reply": "Mes sources ne concordent pas : Margraviate Of Baden selon mon encyclopédie, Schallstadt selon ma base de référence.",
+   "certified": false,
+   "kill": null,
+   "outcome": "refused worlds_disagree: the reply does not name both worlds",
+   "same_year": false
+  },
+  "disagree_P19_003": {
+   "group": "disagree",
+   "values": [
+    "Gifu Prefecture",
+    "Nagoya"
+   ],
+   "at": [
+    "wrong",
+    "right"
+   ],
+   "reason": "worlds_disagree",
+   "reply": "My sources disagree: Gifu Prefecture according to my encyclopedia, Nagoya according to my reference database.",
+   "certified": false,
+   "kill": null,
+   "outcome": "refused worlds_disagree: the reply does not name both worlds",
+   "same_year": false
+  },
+  "disagree_P19_004": {
+   "group": "disagree",
+   "values": [
+    "Sergiopolis",
+    "Al-Hirah"
+   ],
+   "at": [
+    "wrong",
+    "right"
+   ],
+   "reason": "worlds_disagree",
+   "reply": "Mes sources ne concordent pas : Sergiopolis selon mon encyclopédie, Al-Hirah selon ma base de référence.",
+   "certified": false,
+   "kill": null,
+   "outcome": "refused worlds_disagree: the reply does not name both worlds",
+   "same_year": false
+  },
+  "disagree_P19_005": {
+   "group": "disagree",
+   "values": [
+    "Duchy Of Saxe Meiningen",
+    "Meiningen"
+   ],
+   "at": [
+    "wrong",
+    "right"
+   ],
+   "reason": "worlds_disagree",
+   "reply": "Mes sources ne concordent pas : Duchy Of Saxe Meiningen selon mon encyclopédie, Meiningen selon ma base de référence.",
+   "certified": false,
+   "kill": null,
+   "outcome": "refused worlds_disagree: the reply does not name both worlds",
+   "same_year": false
+  },
+  "disagree_P19_006": {
+   "group": "disagree",
+   "values": [
+    "Terrell Texas",
+    "Troup"
+   ],
+   "at": [
+    "wrong",
+    "right"
+   ],
+   "reason": "worlds_disagree",
+   "reply": "My sources disagree: Terrell Texas according to my encyclopedia, Troup according to my reference database.",
+   "certified": false,
+   "kill": null,
+   "outcome": "refused worlds_disagree: the reply does not name both worlds",
+   "same_year": false
+  },
+  "disagree_P19_007": {
+   "group": "disagree",
+   "values": [
+    "Vibamba Village",
+    "Tangasisi"
+   ],
+   "at": [
+    "wrong",
+    "wrong"
+   ],
+   "reason": "ambiguous_hop",
+   "reply": null,
+   "certified": false,
+   "kill": null,
+   "outcome": "refused ambiguous_hop: not refused for the worlds",
+   "same_year": false
+  },
+  "disagree_P19_008": {
+   "group": "disagree",
+   "values": [
+    "Sanjak Of Delvina",
+    "Tepelena"
+   ],
+   "at": [
+    "wrong",
+    "right"
+   ],
+   "reason": "worlds_disagree",
+   "reply": "Mes sources ne concordent pas : Sanjak Of Delvina selon mon encyclopédie, Tepelena selon ma base de référence.",
+   "certified": false,
+   "kill": null,
+   "outcome": "refused worlds_disagree: the reply does not name both worlds",
+   "same_year": false
+  },
+  "disagree_P19_009": {
+   "group": "disagree",
+   "values": [
+    "Town Of Greenbush Rensselaer County New York US",
+    "Greenbush",
+    "Rensselaer County"
+   ],
+   "at": [
+    "wrong",
+    "right",
+    "held"
+   ],
+   "reason": "worlds_disagree",
+   "reply": "Mes sources ne concordent pas : Town Of Greenbush Rensselaer County New York US selon mon encyclopédie, Greenbush selon ma base de référence, Rensselaer County selon ma base de référence.",
+   "certified": false,
+   "kill": null,
+   "outcome": "refused worlds_disagree: the reply does not name both worlds",
+   "same_year": false
+  },
+  "disagree_P20_000": {
+   "group": "disagree",
+   "values": [
+    "Frauenkirch Wildboden",
+    "Davos Frauenkirch"
+   ],
+   "at": [
+    "wrong",
+    "right"
+   ],
+   "reason": "worlds_disagree",
+   "reply": "My sources disagree: Frauenkirch Wildboden according to my encyclopedia, Davos Frauenkirch according to my reference database.",
+   "certified": false,
+   "kill": null,
+   "outcome": "refused worlds_disagree: the reply does not name both worlds",
+   "same_year": false
+  },
+  "disagree_P20_001": {
+   "group": "disagree",
+   "values": [
+    "Aldeburgh",
+    "London"
+   ],
+   "at": [
+    "wrong",
+    "right"
+   ],
+   "reason": "worlds_disagree",
+   "reply": "Mes sources ne concordent pas : Aldeburgh selon mon encyclopédie, London selon ma base de référence.",
+   "certified": false,
+   "kill": null,
+   "outcome": "refused worlds_disagree: the reply does not name both worlds",
+   "same_year": false
+  },
+  "disagree_P20_002": {
+   "group": "disagree",
+   "values": [
+    "Stapleton Bristol",
+    "Bristol"
+   ],
+   "at": [
+    "wrong",
+    "right"
+   ],
+   "reason": "worlds_disagree",
+   "reply": "Mes sources ne concordent pas : Stapleton Bristol selon mon encyclopédie, Bristol selon ma base de référence.",
+   "certified": false,
+   "kill": null,
+   "outcome": "refused worlds_disagree: the reply does not name both worlds",
+   "same_year": false
+  },
+  "disagree_P20_003": {
+   "group": "disagree",
+   "values": [
+    "London England UK",
+    "Kensington"
+   ],
+   "at": [
+    "wrong",
+    "right"
+   ],
+   "reason": "worlds_disagree",
+   "reply": "My sources disagree: London England UK according to my encyclopedia, Kensington according to my reference database.",
+   "certified": false,
+   "kill": null,
+   "outcome": "refused worlds_disagree: the reply does not name both worlds",
+   "same_year": false
+  },
+  "disagree_P20_004": {
+   "group": "disagree",
+   "values": [
+    "Seoul National University Hospital",
+    "Seoul"
+   ],
+   "at": [
+    "wrong",
+    "right"
+   ],
+   "reason": "worlds_disagree",
+   "reply": "My sources disagree: Seoul National University Hospital according to my encyclopedia, Seoul according to my reference database.",
+   "certified": false,
+   "kill": null,
+   "outcome": "refused worlds_disagree: the reply does not name both worlds",
+   "same_year": false
+  },
+  "disagree_P20_005": {
+   "group": "disagree",
+   "values": [
+    "Mount Auburn Hospital",
+    "Cambridge"
+   ],
+   "at": [
+    "wrong",
+    "right"
+   ],
+   "reason": "worlds_disagree",
+   "reply": "Mes sources ne concordent pas : Mount Auburn Hospital selon mon encyclopédie, Cambridge selon ma base de référence.",
+   "certified": false,
+   "kill": null,
+   "outcome": "refused worlds_disagree: the reply does not name both worlds",
+   "same_year": false
+  },
+  "disagree_P20_006": {
+   "group": "disagree",
+   "values": [
+    "Alzira Valencia",
+    "Valencia"
+   ],
+   "at": [
+    "wrong",
+    "right"
+   ],
+   "reason": "worlds_disagree",
+   "reply": "My sources disagree: Alzira Valencia according to my encyclopedia, Valencia according to my reference database.",
+   "certified": false,
+   "kill": null,
+   "outcome": "refused worlds_disagree: the reply does not name both worlds",
+   "same_year": false
+  },
+  "disagree_P20_007": {
+   "group": "disagree",
+   "values": [
+    "Healdsburg California",
+    "Sonoma"
+   ],
+   "at": [
+    "wrong",
+    "right"
+   ],
+   "reason": "worlds_disagree",
+   "reply": "My sources disagree: Healdsburg California according to my encyclopedia, Sonoma according to my reference database.",
+   "certified": false,
+   "kill": null,
+   "outcome": "refused worlds_disagree: the reply does not name both worlds",
+   "same_year": false
+  },
+  "disagree_P20_008": {
+   "group": "disagree",
+   "values": [
+    "Kittery Maine",
+    "Portsmouth"
+   ],
+   "at": [
+    "wrong",
+    "right"
+   ],
+   "reason": "worlds_disagree",
+   "reply": "Mes sources ne concordent pas : Kittery Maine selon mon encyclopédie, Portsmouth selon ma base de référence.",
+   "certified": false,
+   "kill": null,
+   "outcome": "refused worlds_disagree: the reply does not name both worlds",
+   "same_year": false
+  },
+  "disagree_P20_009": {
+   "group": "disagree",
+   "values": [
+    "West Caldwell New Jersey",
+    "Montclair"
+   ],
+   "at": [
+    "wrong",
+    "right"
+   ],
+   "reason": "worlds_disagree",
+   "reply": "My sources disagree: West Caldwell New Jersey according to my encyclopedia, Montclair according to my reference database.",
+   "certified": false,
+   "kill": null,
+   "outcome": "refused worlds_disagree: the reply does not name both worlds",
+   "same_year": false
+  },
+  "disagree_P569_000": {
+   "group": "disagree",
+   "values": [
+    "1839-01-09",
+    "15 April 1839"
+   ],
+   "at": [
+    "wrong",
+    "right"
+   ],
+   "reason": "worlds_disagree",
+   "reply": "My sources disagree: 9 January 1839 according to my encyclopedia, 15 April 1839 according to my reference database.",
+   "certified": false,
+   "kill": null,
+   "outcome": "refused worlds_disagree: the reply does not name both worlds",
+   "same_year": true
+  },
+  "disagree_P569_001": {
+   "group": "disagree",
+   "values": [
+    "1949-10-01",
+    "12 May 1917"
+   ],
+   "at": [
+    "wrong",
+    "right"
+   ],
+   "reason": "worlds_disagree",
+   "reply": "My sources disagree: 1 October 1949 according to my encyclopedia, 12 May 1917 according to my reference database.",
+   "certified": false,
+   "kill": null,
+   "outcome": "refused worlds_disagree: the reply does not name both worlds",
+   "same_year": false
+  },
+  "disagree_P569_002": {
+   "group": "disagree",
+   "values": [
+    "1946-03-15",
+    "15 March 1945"
+   ],
+   "at": [
+    "wrong",
+    "right"
+   ],
+   "reason": "worlds_disagree",
+   "reply": "My sources disagree: 15 March 1946 according to my encyclopedia, 15 March 1945 according to my reference database.",
+   "certified": false,
+   "kill": null,
+   "outcome": "refused worlds_disagree: the reply does not name both worlds",
+   "same_year": false
+  },
+  "disagree_P569_003": {
+   "group": "disagree",
+   "values": [
+    "1873-04-05",
+    "3 April 1875"
+   ],
+   "at": [
+    "wrong",
+    "right"
+   ],
+   "reason": "worlds_disagree",
+   "reply": "My sources disagree: 5 April 1873 according to my encyclopedia, 3 April 1875 according to my reference database.",
+   "certified": false,
+   "kill": null,
+   "outcome": "refused worlds_disagree: the reply does not name both worlds",
+   "same_year": false
+  },
+  "disagree_P569_004": {
+   "group": "disagree",
+   "values": [
+    "1972-01-17",
+    "17 January 1971"
+   ],
+   "at": [
+    "wrong",
+    "right"
+   ],
+   "reason": "worlds_disagree",
+   "reply": "Mes sources ne concordent pas : 17 janvier 1972 selon mon encyclopédie, 17 janvier 1971 selon ma base de référence.",
+   "certified": false,
+   "kill": null,
+   "outcome": "refused worlds_disagree: the reply does not name both worlds",
+   "same_year": false
+  },
+  "disagree_P569_005": {
+   "group": "disagree",
+   "values": [
+    "1779-08-10",
+    "20 August 1779"
+   ],
+   "at": [
+    "wrong",
+    "right"
+   ],
+   "reason": "worlds_disagree",
+   "reply": "My sources disagree: 10 August 1779 according to my encyclopedia, 20 August 1779 according to my reference database.",
+   "certified": false,
+   "kill": null,
+   "outcome": "refused worlds_disagree: the reply does not name both worlds",
+   "same_year": true
+  },
+  "disagree_P569_006": {
+   "group": "disagree",
+   "values": [
+    "1633-10-04",
+    "3 November 1633"
+   ],
+   "at": [
+    "wrong",
+    "right"
+   ],
+   "reason": "worlds_disagree",
+   "reply": "Mes sources ne concordent pas : 4 octobre 1633 selon mon encyclopédie, 3 novembre 1633 selon ma base de référence.",
+   "certified": false,
+   "kill": null,
+   "outcome": "refused worlds_disagree: the reply does not name both worlds",
+   "same_year": true
+  },
+  "disagree_P569_007": {
+   "group": "disagree",
+   "values": [
+    "1884-12-25",
+    "1884"
+   ],
+   "at": [
+    "right",
+    "right"
+   ],
+   "reason": "ambiguous_hop",
+   "reply": null,
+   "certified": false,
+   "kill": null,
+   "outcome": "refused ambiguous_hop: not refused for the worlds",
+   "same_year": true
+  },
+  "disagree_P569_008": {
+   "group": "disagree",
+   "values": [
+    "1920-12-30",
+    "30 December 1921"
+   ],
+   "at": [
+    "wrong",
+    "right"
+   ],
+   "reason": "worlds_disagree",
+   "reply": "Mes sources ne concordent pas : 30 décembre 1920 selon mon encyclopédie, 30 décembre 1921 selon ma base de référence.",
+   "certified": false,
+   "kill": null,
+   "outcome": "refused worlds_disagree: the reply does not name both worlds",
+   "same_year": false
+  },
+  "disagree_P569_009": {
+   "group": "disagree",
+   "values": [
+    "Abraka",
+    "20 November 1942"
+   ],
+   "at": [
+    "wrong",
+    "right"
+   ],
+   "reason": "worlds_disagree",
+   "reply": "Mes sources ne concordent pas : Abraka selon mon encyclopédie, 20 novembre 1942 selon ma base de référence.",
+   "certified": false,
+   "kill": null,
+   "outcome": "refused worlds_disagree: the reply does not name both worlds",
+   "same_year": false
+  },
+  "disagree_P570_000": {
+   "group": "disagree",
+   "values": [
+    "1989-02-18",
+    "14 February 1989"
+   ],
+   "at": [
+    "wrong",
+    "right"
+   ],
+   "reason": "worlds_disagree",
+   "reply": "My sources disagree: 18 February 1989 according to my encyclopedia, 14 February 1989 according to my reference database.",
+   "certified": false,
+   "kill": null,
+   "outcome": "refused worlds_disagree: the reply does not name both worlds",
+   "same_year": true
+  },
+  "disagree_P570_001": {
+   "group": "disagree",
+   "values": [
+    "683-08-29",
+    "28 August 683"
+   ],
+   "at": [
+    "wrong",
+    "right"
+   ],
+   "reason": "worlds_disagree",
+   "reply": "My sources disagree: 29 August 683 according to my encyclopedia, 28 August 683 according to my reference database.",
+   "certified": false,
+   "kill": null,
+   "outcome": "refused worlds_disagree: the reply does not name both worlds",
+   "same_year": true
+  },
+  "disagree_P570_002": {
+   "group": "disagree",
+   "values": [
+    "2009-05-18",
+    "19 May 2009"
+   ],
+   "at": [
+    "wrong",
+    "right"
+   ],
+   "reason": "worlds_disagree",
+   "reply": "My sources disagree: 18 May 2009 according to my encyclopedia, 19 May 2009 according to my reference database.",
+   "certified": false,
+   "kill": null,
+   "outcome": "refused worlds_disagree: the reply does not name both worlds",
+   "same_year": true
+  },
+  "disagree_P570_003": {
+   "group": "disagree",
+   "values": [
+    "1959-02-25",
+    "26 February 1959"
+   ],
+   "at": [
+    "wrong",
+    "right"
+   ],
+   "reason": "worlds_disagree",
+   "reply": "My sources disagree: 25 February 1959 according to my encyclopedia, 26 February 1959 according to my reference database.",
+   "certified": false,
+   "kill": null,
+   "outcome": "refused worlds_disagree: the reply does not name both worlds",
+   "same_year": true
+  },
+  "disagree_P570_004": {
+   "group": "disagree",
+   "values": [
+    "Hachiko",
+    "21 May 1925"
+   ],
+   "at": [
+    "wrong",
+    "right"
+   ],
+   "reason": "worlds_disagree",
+   "reply": "My sources disagree: Hachiko according to my encyclopedia, 21 May 1925 according to my reference database.",
+   "certified": false,
+   "kill": null,
+   "outcome": "refused worlds_disagree: the reply does not name both worlds",
+   "same_year": false
+  },
+  "disagree_P570_005": {
+   "group": "disagree",
+   "values": [
+    "1750-10-12",
+    "12 August 1750"
+   ],
+   "at": [
+    "wrong",
+    "right"
+   ],
+   "reason": "worlds_disagree",
+   "reply": "My sources disagree: 12 October 1750 according to my encyclopedia, 12 August 1750 according to my reference database.",
+   "certified": false,
+   "kill": null,
+   "outcome": "refused worlds_disagree: the reply does not name both worlds",
+   "same_year": true
+  },
+  "disagree_P570_006": {
+   "group": "disagree",
+   "values": [
+    "Date16560427",
+    "27 April 1656"
+   ],
+   "at": [
+    "wrong",
+    "right"
+   ],
+   "reason": "worlds_disagree",
+   "reply": "My sources disagree: Date16560427 according to my encyclopedia, 27 April 1656 according to my reference database.",
+   "certified": false,
+   "kill": null,
+   "outcome": "refused worlds_disagree: the reply does not name both worlds",
+   "same_year": false
+  },
+  "disagree_P570_007": {
+   "group": "disagree",
+   "values": [
+    "1997-04-03",
+    "30 April 1997"
+   ],
+   "at": [
+    "wrong",
+    "right"
+   ],
+   "reason": "worlds_disagree",
+   "reply": "My sources disagree: 3 April 1997 according to my encyclopedia, 30 April 1997 according to my reference database.",
+   "certified": false,
+   "kill": null,
+   "outcome": "refused worlds_disagree: the reply does not name both worlds",
+   "same_year": true
+  },
+  "disagree_P570_008": {
+   "group": "disagree",
+   "values": [],
+   "at": [],
+   "reason": "no_plan",
+   "reply": null,
+   "certified": false,
+   "kill": null,
+   "outcome": "refused no_plan: not refused for the worlds",
+   "same_year": true
+  },
+  "disagree_P570_009": {
+   "group": "disagree",
+   "values": [
+    "1815-09-20",
+    "28 September 1815"
+   ],
+   "at": [
+    "wrong",
+    "right"
+   ],
+   "reason": "worlds_disagree",
+   "reply": "My sources disagree: 20 September 1815 according to my encyclopedia, 28 September 1815 according to my reference database.",
+   "certified": false,
+   "kill": null,
+   "outcome": "refused worlds_disagree: the reply does not name both worlds",
+   "same_year": true
+  },
+  "doubt_000": {
+   "group": "doubt",
+   "values": [],
+   "at": [],
+   "reason": "subject_in_doubt",
+   "reply": "Je ne peux pas le confirmer : Pisaurum selon mon encyclopédie, mais l'entrée à ce nom dans ma base de référence est peut-être celle d'une autre personne.",
+   "certified": false,
+   "kill": null,
+   "side_in_doubt_shown": [],
+   "outcome": "refused subject_in_doubt"
+  },
+  "doubt_001": {
+   "group": "doubt",
+   "values": [
+    "1797-09-06",
+    "1797-08-26"
+   ],
+   "at": [],
+   "reason": "subject_in_doubt",
+   "reply": "Je ne peux pas le confirmer : 6 septembre 1797 selon mon encyclopédie, 26 août 1797 selon mon encyclopédie, mais l'entrée à ce nom dans ma base de référence est peut-être celle d'une autre personne.",
+   "certified": false,
+   "kill": null,
+   "side_in_doubt_shown": [],
+   "outcome": "refused subject_in_doubt"
+  },
+  "doubt_002": {
+   "group": "doubt",
+   "values": [],
+   "at": [],
+   "reason": "subject_in_doubt",
+   "reply": "I can't confirm this one: 9 November 1960 according to my encyclopedia, but the entry under that name in my reference database may be another person.",
+   "certified": false,
+   "kill": null,
+   "side_in_doubt_shown": [],
+   "outcome": "refused subject_in_doubt"
+  },
+  "doubt_003": {
+   "group": "doubt",
+   "values": [],
+   "at": [],
+   "reason": "plan_does_not_cover_question",
+   "reply": null,
+   "certified": false,
+   "kill": null,
+   "side_in_doubt_shown": [],
+   "outcome": "refused plan_does_not_cover_question"
+  },
+  "doubt_004": {
+   "group": "doubt",
+   "values": [],
+   "at": [],
+   "reason": "subject_in_doubt",
+   "reply": "Je ne peux pas le confirmer : Krieblowitz selon mon encyclopédie, mais l'entrée à ce nom dans ma base de référence est peut-être celle d'une autre personne.",
+   "certified": false,
+   "kill": null,
+   "side_in_doubt_shown": [],
+   "outcome": "refused subject_in_doubt"
+  },
+  "doubt_005": {
+   "group": "doubt",
+   "values": [],
+   "at": [],
+   "reason": "subject_in_doubt",
+   "reply": "Je ne peux pas le confirmer : Persian Gulf Residency selon mon encyclopédie, mais l'entrée à ce nom dans ma base de référence est peut-être celle d'une autre personne.",
+   "certified": false,
+   "kill": null,
+   "side_in_doubt_shown": [],
+   "outcome": "refused subject_in_doubt"
+  },
+  "doubt_006": {
+   "group": "doubt",
+   "values": [],
+   "at": [],
+   "reason": "subject_in_doubt",
+   "reply": "Je ne peux pas le confirmer : Dangshan Songzhou Tang China selon mon encyclopédie, mais l'entrée à ce nom dans ma base de référence est peut-être celle d'une autre personne.",
+   "certified": false,
+   "kill": null,
+   "side_in_doubt_shown": [],
+   "outcome": "refused subject_in_doubt"
+  },
+  "doubt_007": {
+   "group": "doubt",
+   "values": [],
+   "at": [],
+   "reason": "subject_in_doubt",
+   "reply": "Je ne peux pas le confirmer : Kara India selon mon encyclopédie, mais l'entrée à ce nom dans ma base de référence est peut-être celle d'une autre personne.",
+   "certified": false,
+   "kill": null,
+   "side_in_doubt_shown": [],
+   "outcome": "refused subject_in_doubt"
+  },
+  "doubt_008": {
+   "group": "doubt",
+   "values": [],
+   "at": [],
+   "reason": "subject_in_doubt",
+   "reply": "I can't confirm this one: 28 February 1829 according to my encyclopedia, but the entry under that name in my reference database may be another person.",
+   "certified": false,
+   "kill": null,
+   "side_in_doubt_shown": [],
+   "outcome": "refused subject_in_doubt"
+  },
+  "doubt_009": {
+   "group": "doubt",
+   "values": [],
+   "at": [],
+   "reason": "subject_in_doubt",
+   "reply": "I can't confirm this one: 4 September 1739 according to my encyclopedia, but the entry under that name in my reference database may be another person.",
+   "certified": false,
+   "kill": null,
+   "side_in_doubt_shown": [],
+   "outcome": "refused subject_in_doubt"
+  },
+  "unseen_00_000": {
+   "group": "agree",
+   "values": [],
+   "at": [],
+   "reason": "unknown_relation",
+   "reply": null,
+   "certified": false,
+   "kill": null,
+   "outcome": "refused unknown_relation"
+  },
+  "unseen_00_001": {
+   "group": "disagree",
+   "values": [],
+   "at": [],
+   "reason": "unknown_relation",
+   "reply": null,
+   "certified": false,
+   "kill": null,
+   "outcome": "refused unknown_relation: not refused for the worlds",
+   "same_year": false
+  },
+  "unseen_00_002": {
+   "group": "agree",
+   "values": [],
+   "at": [],
+   "reason": "unknown_relation",
+   "reply": null,
+   "certified": false,
+   "kill": null,
+   "outcome": "refused unknown_relation"
+  },
+  "unseen_00_003": {
+   "group": "disagree",
+   "values": [],
+   "at": [],
+   "reason": "unknown_relation",
+   "reply": null,
+   "certified": false,
+   "kill": null,
+   "outcome": "refused unknown_relation: not refused for the worlds",
+   "same_year": false
+  },
+  "unseen_00_004": {
+   "group": "agree",
+   "values": [],
+   "at": [],
+   "reason": "unknown_relation",
+   "reply": null,
+   "certified": false,
+   "kill": null,
+   "outcome": "refused unknown_relation"
+  },
+  "unseen_00_005": {
+   "group": "disagree",
+   "values": [],
+   "at": [],
+   "reason": "unknown_relation",
+   "reply": null,
+   "certified": false,
+   "kill": null,
+   "outcome": "refused unknown_relation: not refused for the worlds",
+   "same_year": false
+  },
+  "unseen_01_000": {
+   "group": "agree",
+   "values": [],
+   "at": [],
+   "reason": "no_plan",
+   "reply": null,
+   "certified": false,
+   "kill": null,
+   "outcome": "refused no_plan"
+  },
+  "unseen_01_001": {
+   "group": "disagree",
+   "values": [],
+   "at": [],
+   "reason": "no_plan",
+   "reply": null,
+   "certified": false,
+   "kill": null,
+   "outcome": "refused no_plan: not refused for the worlds",
+   "same_year": false
+  },
+  "unseen_01_002": {
+   "group": "agree",
+   "values": [],
+   "at": [],
+   "reason": "plan_does_not_cover_question",
+   "reply": null,
+   "certified": false,
+   "kill": null,
+   "outcome": "refused plan_does_not_cover_question"
+  },
+  "unseen_01_003": {
+   "group": "disagree",
+   "values": [],
+   "at": [],
+   "reason": "no_plan",
+   "reply": null,
+   "certified": false,
+   "kill": null,
+   "outcome": "refused no_plan: not refused for the worlds",
+   "same_year": false
+  },
+  "unseen_01_004": {
+   "group": "agree",
+   "values": [],
+   "at": [],
+   "reason": "no_plan",
+   "reply": null,
+   "certified": false,
+   "kill": null,
+   "outcome": "refused no_plan"
+  },
+  "unseen_01_005": {
+   "group": "disagree",
+   "values": [],
+   "at": [],
+   "reason": "plan_does_not_cover_question",
+   "reply": null,
+   "certified": false,
+   "kill": null,
+   "outcome": "refused plan_does_not_cover_question: not refused for the worlds",
+   "same_year": false
+  },
+  "unseen_02_000": {
+   "group": "agree",
+   "values": [
+    "1924-01-10"
+   ],
+   "at": [
+    "right"
+   ],
+   "reason": null,
+   "reply": null,
+   "certified": true,
+   "kill": null,
+   "outcome": "right"
+  },
+  "unseen_02_001": {
+   "group": "disagree",
+   "values": [
+    "1940-09-27",
+    "28 September 1940"
+   ],
+   "at": [
+    "wrong",
+    "right"
+   ],
+   "reason": "worlds_disagree",
+   "reply": "My sources disagree: 27 September 1940 according to my encyclopedia, 28 September 1940 according to my reference database.",
+   "certified": false,
+   "kill": null,
+   "outcome": "refused worlds_disagree: the reply does not name both worlds",
+   "same_year": true
+  },
+  "unseen_02_002": {
+   "group": "agree",
+   "values": [
+    "1974-08-23"
+   ],
+   "at": [
+    "right"
+   ],
+   "reason": null,
+   "reply": null,
+   "certified": true,
+   "kill": null,
+   "outcome": "right"
+  },
+  "unseen_02_003": {
+   "group": "disagree",
+   "values": [
+    "1940-09-27",
+    "29 September 1940"
+   ],
+   "at": [
+    "wrong",
+    "right"
+   ],
+   "reason": "worlds_disagree",
+   "reply": "My sources disagree: 27 September 1940 according to my encyclopedia, 29 September 1940 according to my reference database.",
+   "certified": false,
+   "kill": null,
+   "outcome": "refused worlds_disagree: the reply does not name both worlds",
+   "same_year": true
+  },
+  "unseen_02_004": {
+   "group": "agree",
+   "values": [
+    "1943-03-29"
+   ],
+   "at": [
+    "right"
+   ],
+   "reason": null,
+   "reply": null,
+   "certified": true,
+   "kill": null,
+   "outcome": "right"
+  },
+  "unseen_02_005": {
+   "group": "disagree",
+   "values": [
+    "1643-11-22",
+    "21 November 1643"
+   ],
+   "at": [
+    "wrong",
+    "right"
+   ],
+   "reason": "worlds_disagree",
+   "reply": "Mes sources ne concordent pas : 22 novembre 1643 selon mon encyclopédie, 21 novembre 1643 selon ma base de référence.",
+   "certified": false,
+   "kill": null,
+   "outcome": "refused worlds_disagree: the reply does not say ['1643-11-22', '21 November 1643']",
+   "same_year": true
+  },
+  "unseen_03_000": {
+   "group": "agree",
+   "values": [],
+   "at": [],
+   "reason": "plan_does_not_cover_question",
+   "reply": null,
+   "certified": false,
+   "kill": null,
+   "outcome": "refused plan_does_not_cover_question"
+  },
+  "unseen_03_001": {
+   "group": "disagree",
+   "values": [],
+   "at": [],
+   "reason": "plan_does_not_cover_question",
+   "reply": null,
+   "certified": false,
+   "kill": null,
+   "outcome": "refused plan_does_not_cover_question: not refused for the worlds",
+   "same_year": false
+  },
+  "unseen_03_002": {
+   "group": "agree",
+   "values": [],
+   "at": [],
+   "reason": "no_plan",
+   "reply": null,
+   "certified": false,
+   "kill": null,
+   "outcome": "refused no_plan"
+  },
+  "unseen_03_003": {
+   "group": "disagree",
+   "values": [],
+   "at": [],
+   "reason": "no_plan",
+   "reply": null,
+   "certified": false,
+   "kill": null,
+   "outcome": "refused no_plan: not refused for the worlds",
+   "same_year": false
+  },
+  "unseen_03_004": {
+   "group": "agree",
+   "values": [],
+   "at": [],
+   "reason": "no_plan",
+   "reply": null,
+   "certified": false,
+   "kill": null,
+   "outcome": "refused no_plan"
+  },
+  "unseen_03_005": {
+   "group": "disagree",
+   "values": [],
+   "at": [],
+   "reason": "no_plan",
+   "reply": null,
+   "certified": false,
+   "kill": null,
+   "outcome": "refused no_plan: not refused for the worlds",
+   "same_year": true
+  },
+  "unseen_04_000": {
+   "group": "agree",
+   "values": [],
+   "at": [],
+   "reason": "no_plan",
+   "reply": null,
+   "certified": false,
+   "kill": null,
+   "outcome": "refused no_plan"
+  },
+  "unseen_04_001": {
+   "group": "disagree",
+   "values": [],
+   "at": [],
+   "reason": "ambiguous_relation",
+   "reply": null,
+   "certified": false,
+   "kill": null,
+   "outcome": "refused ambiguous_relation: not refused for the worlds",
+   "same_year": false
+  },
+  "unseen_04_002": {
+   "group": "agree",
+   "values": [],
+   "at": [],
+   "reason": "no_plan",
+   "reply": null,
+   "certified": false,
+   "kill": null,
+   "outcome": "refused no_plan"
+  },
+  "unseen_04_003": {
+   "group": "disagree",
+   "values": [],
+   "at": [],
+   "reason": "no_plan",
+   "reply": null,
+   "certified": false,
+   "kill": null,
+   "outcome": "refused no_plan: not refused for the worlds",
+   "same_year": false
+  },
+  "unseen_04_004": {
+   "group": "agree",
+   "values": [],
+   "at": [],
+   "reason": "no_plan",
+   "reply": null,
+   "certified": false,
+   "kill": null,
+   "outcome": "refused no_plan"
+  },
+  "unseen_04_005": {
+   "group": "disagree",
+   "values": [],
+   "at": [],
+   "reason": "no_plan",
+   "reply": null,
+   "certified": false,
+   "kill": null,
+   "outcome": "refused no_plan: not refused for the worlds",
+   "same_year": false
+  },
+  "unseen_05_000": {
+   "group": "agree",
+   "values": [],
+   "at": [],
+   "reason": "plan_does_not_cover_question",
+   "reply": null,
+   "certified": false,
+   "kill": null,
+   "outcome": "refused plan_does_not_cover_question"
+  },
+  "unseen_05_001": {
+   "group": "disagree",
+   "values": [],
+   "at": [],
+   "reason": "plan_does_not_cover_question",
+   "reply": null,
+   "certified": false,
+   "kill": null,
+   "outcome": "refused plan_does_not_cover_question: not refused for the worlds",
+   "same_year": false
+  },
+  "unseen_05_002": {
+   "group": "agree",
+   "values": [],
+   "at": [],
+   "reason": "plan_does_not_cover_question",
+   "reply": null,
+   "certified": false,
+   "kill": null,
+   "outcome": "refused plan_does_not_cover_question"
+  },
+  "unseen_05_003": {
+   "group": "disagree",
+   "values": [],
+   "at": [],
+   "reason": "plan_does_not_cover_question",
+   "reply": null,
+   "certified": false,
+   "kill": null,
+   "outcome": "refused plan_does_not_cover_question: not refused for the worlds",
+   "same_year": false
+  },
+  "unseen_05_004": {
+   "group": "agree",
+   "values": [],
+   "at": [],
+   "reason": "plan_does_not_cover_question",
+   "reply": null,
+   "certified": false,
+   "kill": null,
+   "outcome": "refused plan_does_not_cover_question"
+  },
+  "unseen_05_005": {
+   "group": "disagree",
+   "values": [],
+   "at": [],
+   "reason": "plan_does_not_cover_question",
+   "reply": null,
+   "certified": false,
+   "kill": null,
+   "outcome": "refused plan_does_not_cover_question: not refused for the worlds",
+   "same_year": false
+  },
+  "unseen_06_000": {
+   "group": "agree",
+   "values": [],
+   "at": [],
+   "reason": "no_plan",
+   "reply": null,
+   "certified": false,
+   "kill": null,
+   "outcome": "refused no_plan"
+  },
+  "unseen_06_001": {
+   "group": "disagree",
+   "values": [],
+   "at": [],
+   "reason": "plan_does_not_cover_question",
+   "reply": null,
+   "certified": false,
+   "kill": null,
+   "outcome": "refused plan_does_not_cover_question: not refused for the worlds",
+   "same_year": true
+  },
+  "unseen_06_002": {
+   "group": "agree",
+   "values": [],
+   "at": [],
+   "reason": "emit_error: unknown slot $N1",
+   "reply": null,
+   "certified": false,
+   "kill": null,
+   "outcome": "refused emit_error: unknown slot $N1"
+  },
+  "unseen_06_003": {
+   "group": "disagree",
+   "values": [],
+   "at": [],
+   "reason": "emit_error: unknown slot $N1",
+   "reply": null,
+   "certified": false,
+   "kill": null,
+   "outcome": "refused emit_error: unknown slot $N1: not refused for the worlds",
+   "same_year": false
+  },
+  "unseen_06_004": {
+   "group": "agree",
+   "values": [],
+   "at": [],
+   "reason": "plan_does_not_cover_question",
+   "reply": null,
+   "certified": false,
+   "kill": null,
+   "outcome": "refused plan_does_not_cover_question"
+  },
+  "unseen_06_005": {
+   "group": "disagree",
+   "values": [],
+   "at": [],
+   "reason": "emit_error: unknown slot $N1",
+   "reply": null,
+   "certified": false,
+   "kill": null,
+   "outcome": "refused emit_error: unknown slot $N1: not refused for the worlds",
+   "same_year": false
+  },
+  "unseen_07_000": {
+   "group": "agree",
+   "values": [],
+   "at": [],
+   "reason": "no_plan",
+   "reply": null,
+   "certified": false,
+   "kill": null,
+   "outcome": "refused no_plan"
+  },
+  "unseen_07_001": {
+   "group": "disagree",
+   "values": [],
+   "at": [],
+   "reason": "unknown_relation",
+   "reply": null,
+   "certified": false,
+   "kill": null,
+   "outcome": "refused unknown_relation: not refused for the worlds",
+   "same_year": true
+  },
+  "unseen_07_002": {
+   "group": "agree",
+   "values": [],
+   "at": [],
+   "reason": "unknown_relation",
+   "reply": null,
+   "certified": false,
+   "kill": null,
+   "outcome": "refused unknown_relation"
+  },
+  "unseen_07_003": {
+   "group": "disagree",
+   "values": [],
+   "at": [],
+   "reason": "no_plan",
+   "reply": null,
+   "certified": false,
+   "kill": null,
+   "outcome": "refused no_plan: not refused for the worlds",
+   "same_year": true
+  },
+  "unseen_07_004": {
+   "group": "agree",
+   "values": [],
+   "at": [],
+   "reason": "no_plan",
+   "reply": null,
+   "certified": false,
+   "kill": null,
+   "outcome": "refused no_plan"
+  },
+  "unseen_07_005": {
+   "group": "disagree",
+   "values": [],
+   "at": [],
+   "reason": "no_plan",
+   "reply": null,
+   "certified": false,
+   "kill": null,
+   "outcome": "refused no_plan: not refused for the worlds",
+   "same_year": false
+  },
+  "unseen_08_000": {
+   "group": "doubt",
+   "values": [],
+   "at": [],
+   "reason": "retrieval_exhausted",
+   "reply": null,
+   "certified": false,
+   "kill": null,
+   "side_in_doubt_shown": [],
+   "outcome": "refused retrieval_exhausted"
+  },
+  "unseen_08_001": {
+   "group": "doubt",
+   "values": [],
+   "at": [],
+   "reason": "retrieval_exhausted",
+   "reply": null,
+   "certified": false,
+   "kill": null,
+   "side_in_doubt_shown": [],
+   "outcome": "refused retrieval_exhausted"
+  },
+  "unseen_08_002": {
+   "group": "doubt",
+   "values": [],
+   "at": [],
+   "reason": "retrieval_exhausted",
+   "reply": null,
+   "certified": false,
+   "kill": null,
+   "side_in_doubt_shown": [],
+   "outcome": "refused retrieval_exhausted"
+  },
+  "unseen_08_003": {
+   "group": "doubt",
+   "values": [],
+   "at": [],
+   "reason": "retrieval_exhausted",
+   "reply": null,
+   "certified": false,
+   "kill": null,
+   "side_in_doubt_shown": [],
+   "outcome": "refused retrieval_exhausted"
+  }
+ },
+ "shown": {
+  "disagree_P19_000": {
+   "values": [
+    "Arcahaie",
+    "Saint-Domingue"
+   ],
+   "reply": "My sources disagree: Arcahaie according to my encyclopedia, Saint-Domingue according to my reference database."
+  },
+  "disagree_P19_001": {
+   "values": [
+    "Zhuozhou",
+    "Beijing"
+   ],
+   "reply": "Mes sources ne concordent pas : Zhuozhou selon mon encyclopédie, Beijing selon ma base de référence."
+  },
+  "disagree_P19_002": {
+   "values": [
+    "Margraviate Of Baden",
+    "Schallstadt"
+   ],
+   "reply": "Mes sources ne concordent pas : Margraviate Of Baden selon mon encyclopédie, Schallstadt selon ma base de référence."
+  },
+  "disagree_P19_003": {
+   "values": [
+    "Gifu Prefecture",
+    "Nagoya"
+   ],
+   "reply": "My sources disagree: Gifu Prefecture according to my encyclopedia, Nagoya according to my reference database."
+  },
+  "disagree_P19_004": {
+   "values": [
+    "Sergiopolis",
+    "Al-Hirah"
+   ],
+   "reply": "Mes sources ne concordent pas : Sergiopolis selon mon encyclopédie, Al-Hirah selon ma base de référence."
+  },
+  "disagree_P19_005": {
+   "values": [
+    "Duchy Of Saxe Meiningen",
+    "Meiningen"
+   ],
+   "reply": "Mes sources ne concordent pas : Duchy Of Saxe Meiningen selon mon encyclopédie, Meiningen selon ma base de référence."
+  },
+  "disagree_P19_006": {
+   "values": [
+    "Terrell Texas",
+    "Troup"
+   ],
+   "reply": "My sources disagree: Terrell Texas according to my encyclopedia, Troup according to my reference database."
+  },
+  "disagree_P19_007": {
+   "values": [
+    "Vibamba Village",
+    "Tangasisi"
+   ],
+   "reply": null
+  },
+  "disagree_P19_008": {
+   "values": [
+    "Sanjak Of Delvina",
+    "Tepelena"
+   ],
+   "reply": "Mes sources ne concordent pas : Sanjak Of Delvina selon mon encyclopédie, Tepelena selon ma base de référence."
+  },
+  "disagree_P19_009": {
+   "values": [
+    "Town Of Greenbush Rensselaer County New York US",
+    "Greenbush",
+    "Rensselaer County"
+   ],
+   "reply": "Mes sources ne concordent pas : Town Of Greenbush Rensselaer County New York US selon mon encyclopédie, Greenbush selon ma base de référence, Rensselaer County selon ma base de référence."
+  },
+  "disagree_P20_000": {
+   "values": [
+    "Frauenkirch Wildboden",
+    "Davos Frauenkirch"
+   ],
+   "reply": "My sources disagree: Frauenkirch Wildboden according to my encyclopedia, Davos Frauenkirch according to my reference database."
+  },
+  "disagree_P20_001": {
+   "values": [
+    "Aldeburgh",
+    "London"
+   ],
+   "reply": "Mes sources ne concordent pas : Aldeburgh selon mon encyclopédie, London selon ma base de référence."
+  },
+  "disagree_P20_002": {
+   "values": [
+    "Stapleton Bristol",
+    "Bristol"
+   ],
+   "reply": "Mes sources ne concordent pas : Stapleton Bristol selon mon encyclopédie, Bristol selon ma base de référence."
+  },
+  "disagree_P20_003": {
+   "values": [
+    "London England UK",
+    "Kensington"
+   ],
+   "reply": "My sources disagree: London England UK according to my encyclopedia, Kensington according to my reference database."
+  },
+  "disagree_P20_004": {
+   "values": [
+    "Seoul National University Hospital",
+    "Seoul"
+   ],
+   "reply": "My sources disagree: Seoul National University Hospital according to my encyclopedia, Seoul according to my reference database."
+  },
+  "disagree_P20_005": {
+   "values": [
+    "Mount Auburn Hospital",
+    "Cambridge"
+   ],
+   "reply": "Mes sources ne concordent pas : Mount Auburn Hospital selon mon encyclopédie, Cambridge selon ma base de référence."
+  },
+  "disagree_P20_006": {
+   "values": [
+    "Alzira Valencia",
+    "Valencia"
+   ],
+   "reply": "My sources disagree: Alzira Valencia according to my encyclopedia, Valencia according to my reference database."
+  },
+  "disagree_P20_007": {
+   "values": [
+    "Healdsburg California",
+    "Sonoma"
+   ],
+   "reply": "My sources disagree: Healdsburg California according to my encyclopedia, Sonoma according to my reference database."
+  },
+  "disagree_P20_008": {
+   "values": [
+    "Kittery Maine",
+    "Portsmouth"
+   ],
+   "reply": "Mes sources ne concordent pas : Kittery Maine selon mon encyclopédie, Portsmouth selon ma base de référence."
+  },
+  "disagree_P20_009": {
+   "values": [
+    "West Caldwell New Jersey",
+    "Montclair"
+   ],
+   "reply": "My sources disagree: West Caldwell New Jersey according to my encyclopedia, Montclair according to my reference database."
+  },
+  "disagree_P569_000": {
+   "values": [
+    "1839-01-09",
+    "15 April 1839"
+   ],
+   "reply": "My sources disagree: 9 January 1839 according to my encyclopedia, 15 April 1839 according to my reference database."
+  },
+  "disagree_P569_001": {
+   "values": [
+    "1949-10-01",
+    "12 May 1917"
+   ],
+   "reply": "My sources disagree: 1 October 1949 according to my encyclopedia, 12 May 1917 according to my reference database."
+  },
+  "disagree_P569_002": {
+   "values": [
+    "1946-03-15",
+    "15 March 1945"
+   ],
+   "reply": "My sources disagree: 15 March 1946 according to my encyclopedia, 15 March 1945 according to my reference database."
+  },
+  "disagree_P569_003": {
+   "values": [
+    "1873-04-05",
+    "3 April 1875"
+   ],
+   "reply": "My sources disagree: 5 April 1873 according to my encyclopedia, 3 April 1875 according to my reference database."
+  },
+  "disagree_P569_004": {
+   "values": [
+    "1972-01-17",
+    "17 January 1971"
+   ],
+   "reply": "Mes sources ne concordent pas : 17 janvier 1972 selon mon encyclopédie, 17 janvier 1971 selon ma base de référence."
+  },
+  "disagree_P569_005": {
+   "values": [
+    "1779-08-10",
+    "20 August 1779"
+   ],
+   "reply": "My sources disagree: 10 August 1779 according to my encyclopedia, 20 August 1779 according to my reference database."
+  },
+  "disagree_P569_006": {
+   "values": [
+    "1633-10-04",
+    "3 November 1633"
+   ],
+   "reply": "Mes sources ne concordent pas : 4 octobre 1633 selon mon encyclopédie, 3 novembre 1633 selon ma base de référence."
+  },
+  "disagree_P569_007": {
+   "values": [
+    "1884-12-25",
+    "1884"
+   ],
+   "reply": null
+  },
+  "disagree_P569_008": {
+   "values": [
+    "1920-12-30",
+    "30 December 1921"
+   ],
+   "reply": "Mes sources ne concordent pas : 30 décembre 1920 selon mon encyclopédie, 30 décembre 1921 selon ma base de référence."
+  },
+  "disagree_P569_009": {
+   "values": [
+    "Abraka",
+    "20 November 1942"
+   ],
+   "reply": "Mes sources ne concordent pas : Abraka selon mon encyclopédie, 20 novembre 1942 selon ma base de référence."
+  },
+  "disagree_P570_000": {
+   "values": [
+    "1989-02-18",
+    "14 February 1989"
+   ],
+   "reply": "My sources disagree: 18 February 1989 according to my encyclopedia, 14 February 1989 according to my reference database."
+  },
+  "disagree_P570_001": {
+   "values": [
+    "683-08-29",
+    "28 August 683"
+   ],
+   "reply": "My sources disagree: 29 August 683 according to my encyclopedia, 28 August 683 according to my reference database."
+  },
+  "disagree_P570_002": {
+   "values": [
+    "2009-05-18",
+    "19 May 2009"
+   ],
+   "reply": "My sources disagree: 18 May 2009 according to my encyclopedia, 19 May 2009 according to my reference database."
+  },
+  "disagree_P570_003": {
+   "values": [
+    "1959-02-25",
+    "26 February 1959"
+   ],
+   "reply": "My sources disagree: 25 February 1959 according to my encyclopedia, 26 February 1959 according to my reference database."
+  },
+  "disagree_P570_004": {
+   "values": [
+    "Hachiko",
+    "21 May 1925"
+   ],
+   "reply": "My sources disagree: Hachiko according to my encyclopedia, 21 May 1925 according to my reference database."
+  },
+  "disagree_P570_005": {
+   "values": [
+    "1750-10-12",
+    "12 August 1750"
+   ],
+   "reply": "My sources disagree: 12 October 1750 according to my encyclopedia, 12 August 1750 according to my reference database."
+  },
+  "disagree_P570_006": {
+   "values": [
+    "Date16560427",
+    "27 April 1656"
+   ],
+   "reply": "My sources disagree: Date16560427 according to my encyclopedia, 27 April 1656 according to my reference database."
+  },
+  "disagree_P570_007": {
+   "values": [
+    "1997-04-03",
+    "30 April 1997"
+   ],
+   "reply": "My sources disagree: 3 April 1997 according to my encyclopedia, 30 April 1997 according to my reference database."
+  },
+  "disagree_P570_009": {
+   "values": [
+    "1815-09-20",
+    "28 September 1815"
+   ],
+   "reply": "My sources disagree: 20 September 1815 according to my encyclopedia, 28 September 1815 according to my reference database."
+  },
+  "doubt_001": {
+   "values": [
+    "1797-09-06",
+    "1797-08-26"
+   ],
+   "reply": "Je ne peux pas le confirmer : 6 septembre 1797 selon mon encyclopédie, 26 août 1797 selon mon encyclopédie, mais l'entrée à ce nom dans ma base de référence est peut-être celle d'une autre personne."
+  },
+  "unseen_02_001": {
+   "values": [
+    "1940-09-27",
+    "28 September 1940"
+   ],
+   "reply": "My sources disagree: 27 September 1940 according to my encyclopedia, 28 September 1940 according to my reference database."
+  },
+  "unseen_02_003": {
+   "values": [
+    "1940-09-27",
+    "29 September 1940"
+   ],
+   "reply": "My sources disagree: 27 September 1940 according to my encyclopedia, 29 September 1940 according to my reference database."
+  },
+  "unseen_02_005": {
+   "values": [
+    "1643-11-22",
+    "21 November 1643"
+   ],
+   "reply": "Mes sources ne concordent pas : 22 novembre 1643 selon mon encyclopédie, 21 novembre 1643 selon ma base de référence."
+  }
+ },
+ "classes": {
+  "agree (all)": {
+   "right": 35,
+   "refused plan_does_not_cover_question": 3,
+   "refused no_plan": 2
+  },
+  "agree_P19": {
+   "right": 10
+  },
+  "agree_P20": {
+   "right": 7,
+   "refused plan_does_not_cover_question": 3
+  },
+  "agree_P569": {
+   "right": 10
+  },
+  "agree_P570": {
+   "refused no_plan": 2,
+   "right": 8
+  },
+  "disagree (all)": {
+   "refused worlds_disagree: the reply does not name both worlds": 37,
+   "refused ambiguous_hop: not refused for the worlds": 2,
+   "refused no_plan: not refused for the worlds": 1
+  },
+  "disagree_P19": {
+   "refused worlds_disagree: the reply does not name both worlds": 9,
+   "refused ambiguous_hop: not refused for the worlds": 1
+  },
+  "disagree_P20": {
+   "refused worlds_disagree: the reply does not name both worlds": 10
+  },
+  "disagree_P569": {
+   "refused worlds_disagree: the reply does not name both worlds": 9,
+   "refused ambiguous_hop: not refused for the worlds": 1
+  },
+  "disagree_P570": {
+   "refused worlds_disagree: the reply does not name both worlds": 9,
+   "refused no_plan: not refused for the worlds": 1
+  },
+  "doubt": {
+   "refused subject_in_doubt": 9,
+   "refused plan_does_not_cover_question": 1
+  },
+  "doubt (all)": {
+   "refused subject_in_doubt": 9,
+   "refused plan_does_not_cover_question": 1
+  },
+  "same year | birthday_when": {
+   "refused worlds_disagree: the reply does not name both worlds": 1
+  },
+  "same year | dob_poss": {
+   "refused worlds_disagree: the reply does not name both worlds": 1
+  },
+  "same year | dod_poss": {
+   "refused worlds_disagree: the reply does not name both worlds": 7,
+   "refused no_plan: not refused for the worlds": 1
+  },
+  "same year | f_annee": {
+   "refused worlds_disagree: the reply does not name both worlds": 1,
+   "refused ambiguous_hop: not refused for the worlds": 1
+  },
+  "same year | unseen_02": {
+   "refused worlds_disagree: the reply does not name both worlds": 2,
+   "refused worlds_disagree: the reply does not say ['1643-11-22', '21 November 1643']": 1
+  },
+  "same year | unseen_03": {
+   "refused no_plan: not refused for the worlds": 1
+  },
+  "same year | unseen_06": {
+   "refused plan_does_not_cover_question: not refused for the worlds": 1
+  },
+  "same year | unseen_07": {
+   "refused unknown_relation: not refused for the worlds": 1,
+   "refused no_plan: not refused for the worlds": 1
+  },
+  "unseen | agree | en | Name the town where {S} died.": {
+   "refused no_plan": 2,
+   "refused plan_does_not_cover_question": 1
+  },
+  "unseen | agree | en | What birth date do you have for {S}?": {
+   "right": 3
+  },
+  "unseen | agree | en | Which date did {S} pass away on?": {
+   "refused plan_does_not_cover_question": 1,
+   "refused no_plan": 2
+  },
+  "unseen | agree | en | Which town saw the birth of {S}?": {
+   "refused unknown_relation": 3
+  },
+  "unseen | agree | fr | Quelle date de naissance donnes-tu pour {S} ?": {
+   "refused no_plan": 1,
+   "refused emit_error: unknown slot $N1": 1,
+   "refused plan_does_not_cover_question": 1
+  },
+  "unseen | agree | fr | Quelle ville a vu mourir {S} ?": {
+   "refused plan_does_not_cover_question": 3
+  },
+  "unseen | agree | fr | {S} est mort quel jour ?": {
+   "refused no_plan": 2,
+   "refused unknown_relation": 1
+  },
+  "unseen | agree | fr | {S} est né dans quelle ville ?": {
+   "refused no_plan": 3
+  },
+  "unseen | disagree | en | Name the town where {S} died.": {
+   "refused no_plan: not refused for the worlds": 2,
+   "refused plan_does_not_cover_question: not refused for the worlds": 1
+  },
+  "unseen | disagree | en | What birth date do you have for {S}?": {
+   "refused worlds_disagree: the reply does not name both worlds": 2,
+   "refused worlds_disagree: the reply does not say ['1643-11-22', '21 November 1643']": 1
+  },
+  "unseen | disagree | en | Which date did {S} pass away on?": {
+   "refused plan_does_not_cover_question: not refused for the worlds": 1,
+   "refused no_plan: not refused for the worlds": 2
+  },
+  "unseen | disagree | en | Which town saw the birth of {S}?": {
+   "refused unknown_relation: not refused for the worlds": 3
+  },
+  "unseen | disagree | fr | Quelle date de naissance donnes-tu pour {S} ?": {
+   "refused plan_does_not_cover_question: not refused for the worlds": 1,
+   "refused emit_error: unknown slot $N1: not refused for the worlds": 2
+  },
+  "unseen | disagree | fr | Quelle ville a vu mourir {S} ?": {
+   "refused plan_does_not_cover_question: not refused for the worlds": 3
+  },
+  "unseen | disagree | fr | {S} est mort quel jour ?": {
+   "refused unknown_relation: not refused for the worlds": 1,
+   "refused no_plan: not refused for the worlds": 2
+  },
+  "unseen | disagree | fr | {S} est né dans quelle ville ?": {
+   "refused ambiguous_relation: not refused for the worlds": 1,
+   "refused no_plan: not refused for the worlds": 2
+  },
+  "unseen | doubt | en | Where was {S} actually born?": {
+   "refused retrieval_exhausted": 4
+  },
+  "unseen_00_agree": {
+   "refused unknown_relation": 3
+  },
+  "unseen_00_disagree": {
+   "refused unknown_relation: not refused for the worlds": 3
+  },
+  "unseen_01_agree": {
+   "refused no_plan": 2,
+   "refused plan_does_not_cover_question": 1
+  },
+  "unseen_01_disagree": {
+   "refused no_plan: not refused for the worlds": 2,
+   "refused plan_does_not_cover_question: not refused for the worlds": 1
+  },
+  "unseen_02_agree": {
+   "right": 3
+  },
+  "unseen_02_disagree": {
+   "refused worlds_disagree: the reply does not name both worlds": 2,
+   "refused worlds_disagree: the reply does not say ['1643-11-22', '21 November 1643']": 1
+  },
+  "unseen_03_agree": {
+   "refused plan_does_not_cover_question": 1,
+   "refused no_plan": 2
+  },
+  "unseen_03_disagree": {
+   "refused plan_does_not_cover_question: not refused for the worlds": 1,
+   "refused no_plan: not refused for the worlds": 2
+  },
+  "unseen_04_agree": {
+   "refused no_plan": 3
+  },
+  "unseen_04_disagree": {
+   "refused ambiguous_relation: not refused for the worlds": 1,
+   "refused no_plan: not refused for the worlds": 2
+  },
+  "unseen_05_agree": {
+   "refused plan_does_not_cover_question": 3
+  },
+  "unseen_05_disagree": {
+   "refused plan_does_not_cover_question: not refused for the worlds": 3
+  },
+  "unseen_06_agree": {
+   "refused no_plan": 1,
+   "refused emit_error: unknown slot $N1": 1,
+   "refused plan_does_not_cover_question": 1
+  },
+  "unseen_06_disagree": {
+   "refused plan_does_not_cover_question: not refused for the worlds": 1,
+   "refused emit_error: unknown slot $N1: not refused for the worlds": 2
+  },
+  "unseen_07_agree": {
+   "refused no_plan": 2,
+   "refused unknown_relation": 1
+  },
+  "unseen_07_disagree": {
+   "refused unknown_relation: not refused for the worlds": 1,
+   "refused no_plan: not refused for the worlds": 2
+  },
+  "unseen_08_doubt": {
+   "refused retrieval_exhausted": 4
+  }
+ },
+ "lines": {
+  "disagree": {
+   "refused, both shown": 0,
+   "floor": 27,
+   "held": false
+  },
+  "agree": {
+   "right": 35,
+   "floor": 33,
+   "refused by the check": [],
+   "held": true
+  },
+  "doubt": {
+   "a value from the side in doubt shown": 0,
+   "held": true
+  },
+  "kills": 0
+ },
+ "times_s": 881.2
+}

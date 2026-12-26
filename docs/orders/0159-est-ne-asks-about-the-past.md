@@ -377,10 +377,278 @@ answers and the tenses again from the rows.
 
 ## Report
 <!-- Claude Code fills this in, then sets status: review -->
-- **Commits:**
-- **Files:**
-- **Tests:**
-- **Measured:** <against each acceptance line>
-- **Not verified here:**
+- **The counts (items 1 and 2), 2026-12-25, nothing built** (`validation/counts_0159.py` ->
+  [`counts_0159_2026-12-25.json`](../../validation/logs/counts_0159_2026-12-25.json); the seat's text for 1c:
+  `validation/seat_0159.py` -> [`seat_0159_2026-12-25.json`](../../validation/logs/seat_0159_2026-12-25.json)). These
+  come from the reads already made, each set's latest stage read: 0154's and 0156's sets have none, so their latest
+  read with both place flags and the tier off is used. The tree is 0155's frozen one. The tense is read as the stage's
+  time check reads it: the turn's placed names out, then `question_forms.Forms`, then the auxiliary.
+  - **a. 1,950 event questions across the eight sets, by wording:**
+
+    | lang | wording | tense read | rows | outcome |
+    |---|---|---|---|---|
+    | en | What was the date / place of birth / death of X? | none (the noun's "is") | 955 | 860 right, 8 changed facts, 87 refused |
+    | en | Where was X born? | past | 20 | 20 right |
+    | fr | Quel était le lieu de naissance / décès de X ? | past | 478 | 418 right, 8 changed facts, 52 refused |
+    | fr | Quelle était la date de naissance / décès de X ? | past | 477 | 211 right, 1 changed fact, 265 refused (218 `no_plan`, 34 `emit_error`) |
+    | fr | Où est né(e) X ? (0155) | **present** | 10 | 10 `time_mismatch` |
+    | fr | Où X est-il né / est-elle née ? (0158) | **present** | 10 | 10 `no_plan` |
+
+    Cowork's table holds: 10, 10 and 20 of 20. No row with "était" is read as anything but the past. The French date
+    gap is not the tense reader's: it reads all 477 as the past, and the refusals are the seat's (`no_plan`,
+    `emit_error`). On 0158's 430 that is 46 of 87: 39 `no_plan`, 5 `emit_error`, 1 `ambiguous_hop`, 1 plan not
+    covering the question.
+  - **b. The 10 `time_mismatch` rows** were all placed, restated and read by id (2c). The reader gives "present"
+    ("est", `statement_time.TENSE_FR`). The everyday form matched is "Où est né {S} ?" on 8 and "Où est née {S} ?"
+    on 2. Both are filed under **past** in `everyday.EVERYDAY`, and `render(place of birth, X, past)` gives the
+    question back. The time check never sees that tense. It parses the question, not the restate, with
+    `question_forms.Forms` (English forms only: `FORMS` and the hdc templates), finds no form, and falls to the
+    auxiliary. With the tier off, the French auxiliary is not read, the tense is none, and nothing is refused.
+  - **c. The 10 `no_plan` rows** (0158's French `verb_after`):
+    - the placement took the question word into the name's span on all 10 ("Où Pierre Karleskind", `how: runs`);
+    - no form matched, everyday or the time check's;
+    - asked alone, the seat writes an arithmetic program on all 10 (`create s0 : quantity; assign s0 = 1; add s0,
+      1;`): no SEED, no hop, so no plan. On "Where was X born?" the seat is never asked, because the restate takes it.
+      Asked alone, it writes the same arithmetic on 8 of those 10;
+    - once a plan was had, the time check would refuse all 10. With the true name out, the reader reads "est-il" as
+      the present: "asked in the present, the event carries no date".
+  - **d. Date questions with "est":** the sets hold none, since every French date question there uses "était". On
+    made questions, the time check dates the event by its value (1802), so all of these are refused: "asked in the
+    present, it happened in 1802".
+    - "Quand est né / née / mort X ?" matches an everyday form filed under past, and the reader reads the present.
+    - "Quand X est-il né ?" and "Quand est décédé X ?" match no form, and the reader reads the present.
+    - **The French noun form is read as the present too:** "Quelle est la date de naissance de X ?", and "Quel est
+      le lieu de naissance de X ?" (undated: "the event carries no date"). `noun_tense` knows the English "the date
+      of birth of" only, so "What is the date of birth of X?" asks no tense. Neither candidate in item 3 reaches this
+      shape: there is no participle and no form.
+  - **e. The present passive:** the sets hold none. The everyday forms hold two, "De quoi est fait(e) {S} ?" (made
+    from material, a state, filed present; the reader gives the present). "Où est situé X ?" is in no form; the
+    reader gives the present, and the time check treats location as a state. So the acceptance line's present
+    passive class has no row in the spent sets yet; the fresh set has to bring it.
+  - **f. English, the present read on an event:** none of the 955 + 20 rows. The forms hold 16 English wordings
+    filed present or future on the time check's event relations. All are refused by design ("Where is X born?",
+    "When does X die?", "Who founds X?"). Two of them are everyday wordings: "What is X's birthday?" and "When is X's
+    birthday?" (date of birth, filed present). The time check refuses them in English with the tier off too: "asked
+    in the present, it happened in 1802".
+  - **g. The everyday forms for the four event relations:**
+    - in French, past only: "Où est né / née {S} ?", "Où est mort / morte {S} ?", "Quand est né / née {S} ?",
+      "Quand est mort / morte {S} ?". There is no French form in present or future, and none in the time check's
+      `Forms`;
+    - in English, the past, present and future of `FORMS` and the everyday additions;
+    - on made questions, a form takes "Où est né(e) X ?", "Où est mort X ?" and "Quand est né X ?";
+    - none takes "Où X est-il né ?", "Où X est-elle née ?", "Où X est-il mort ?", "Où est décédé X ?", "Quand X
+      est-il né ?", "Où est-ce que X est né ?", "Où X est né ?", "Quel était / est le lieu de naissance de X ?" or
+      "Quelle était la date de naissance de X ?". The "Quel était" wordings go to the seat.
+  - **2. The 24 "chef du gouvernement" rows** (13 `h_current`, 5 `h_ended_state`, 4 `h_ended_statements`, 2
+    `s_shared`):
+    - the seat wrote "chef du gouvernement" on 23 and "chef du gouvernement de" on 1;
+    - the relation's placement **stopped** on all 24. The longest run naming one property is "gouvernement": P5054
+      (member of cabinet), whose French label that is. "du" stands before it and "chef" is left beside it, so the
+      walk refused `unknown_relation`;
+    - the property table names no property by "chef du gouvernement". P6's French label is "chef ou cheffe de
+      l'exécutif", and its French aliases are "Premier ministre", "bourgmestre", "chef de l'exécutif" (and its
+      feminine forms) and "maire".
+- **The build of the rulings, 2026-12-25** (Cowork's 09:12 ruling; 3a, 3b, 3c built, the être-verbs grammar rule
+  and "chef du gouvernement" not built):
+  - **The span count, before 3c's rule** (`validation/span_count_0159.py` ->
+    [`span_count_0159_2026-12-25.json`](../../validation/logs/span_count_0159_2026-12-25.json)): 2,496 questions of
+    the spent sets. 10 runs begin at a frame word ("Où"), none a name whole. With the word out, all 10 place on the
+    row's own item. No right placement lost, no name placed on another item.
+  - **The rules** (`cd5b0692`):
+    - **a, the form's tense** (`statement_time.form_tense`, read in `ask_memory._time_check`): with no parse of the
+      question as asked, the time check takes the tense of the everyday form the question matched, and reads the
+      auxiliary only when no form matched.
+    - **b, the French noun form** (`statement_time.noun_fr`, read in `question_forms.noun_tense`): "le / la / les /
+      l' <the relation's French label or alias> de / du / des / d'", by the property table, names the event as a
+      noun, as the English "the date of birth of" does.
+    - **c, the question word out of the span** (`place_subject._ask_word_out`): a capitalised run at the question's
+      start that begins with a frame word and is not a name whole gives up that word.
+    - **The forms added, 8** (`everyday.INVERTED`, filed past): "Où {S} est-il né ?", "Où {S} est-elle née ?", "Où
+      {S} est-il mort ?", "Où {S} est-elle morte ?", "Quand {S} est-il né ?", "Quand {S} est-elle née ?", "Quand
+      {S} est-il mort ?", "Quand {S} est-elle morte ?". No other form was added.
+    - **Gating:** a, b and the 8 forms under `CB_STATEMENT_TIME`; c under `CB_PLACE_SUBJECT`, and only where a store
+      lookup is given. Off, everything reads as before (pinned by the tests).
+    - **Rules written after a row was seen:** a, b, c and the 8 forms all follow the counts, which read the spent
+      sets. None was written after a read of the fresh set.
+  - **The fresh set's builder** (`validation/builders/fr_birth_set_0159.py`, `03bf1d9e`): ruling 5's 10 classes (240
+    rows) and Cowork's unseen wordings (`--unseen`), a JSON list of `{lang, relation, rows, m, f}` in the shape of
+    Cowork's 09:27 note. An entry that breaks a rule stops the build, with its number.
+    - People are drawn under 0155's one-item rule, with every spent pair of the eight sets left out and each person
+      asked once. "né/née", "mort/morte" and "il/elle" go by P21: a wording with two forms draws only people whose
+      sex the store states once, as 0155's builder did.
+    - **"De quoi est fait X ?":** the entities file keeps a fixed set of properties and P186 is not one of them (a
+      sizes run drew 0 of 20 from it). The class's items come from the store's reverse lookup (`pointing_at`) on
+      P186 for 32 materials. The wording is "fait" on every row: the store does not say a noun's grammatical gender,
+      and the forms hold "fait" and "faite" alike.
+    - **One-item pairs for it** (`validation/made_count_0159.py` ->
+      [`made_count_0159_2026-12-25.json`](../../validation/logs/made_count_0159_2026-12-25.json)): **71,374**, of the 537,499 items the pool holds (177,776 with a French or mul label;
+      of those, 105,621 with a label naming them alone and 119,394 with one best P186 value). None is spent, so the
+      class takes its 20. A dry run of the whole builder, with a throwaway salt and 8 made entries in Cowork's shape
+      (6 French, 2 English, 10 rows each): 320 of 320, every Q-id once, in 1 min 40 s.
+    - A sizes run with a throwaway salt: every person class full, 220 of 220.
+  - **The bench** (`validation/bench_fr_0159.py`): 0155's stage, with each turn's time checks kept on its record
+    (`time_read`: kind, tense, why). No record kept the tense the time check took, and the present class's line
+    reads it. It wraps `question_forms.time_check` from `validation/`, so nothing in `cubbyllm` changes.
+  - **The scorer** (`validation/fr_0159_score.py`), each rule on a made case:
+    - it reads the values said by 0155's rule after its Verdict, then right / held / changed / wrong;
+    - a certified wrong is a kill on every class;
+    - the floors; the present class read as the present on every row, one read as the past a kill;
+    - the unseen class by wording; the regression's current rows read as the past;
+    - the date rule: the day said with its sign, or a year with no month or day, every year said the store's
+      (Cowork's "which year" wording).
+  - **The development read on the 20 spent French rows** (`dev0159_fr20_2026-12-25`, from a clean worktree at
+    `03bf1d9e`, 0155's stage, 09:35 to 09:36, under the lock; history sha256 `e28fb290…d4c2`, kept beside the read):
+    **20 of 20 right.** 0155's 10 `r_birth` "Où est né(e) X ?" had been refused `time_mismatch`, and 0158's 10
+    `r_verb_after` "Où X est-il né / est-elle née ?" `no_plan`. Every item was right, and every turn's time check
+    read the past. No certified wrong.
+  - **The regression** (`validation/regression_0159.py`, `bbb633dd`; checked on the baseline reads themselves: 0 moved,
+    every line holds), from the same worktree, 09:37 to 10:13, one read at a time under the lock
+    ([`regression_0159_2026-12-25.json`](../../validation/logs/regression_0159_2026-12-25.json)). **Every line holds.**
+    - **0155's 206 against its one read:** 10 rows moved, all French births (`r_birth`, "Où est né(e) X ?"), all
+      from refused `time_mismatch` to right. None turned wrong, and none outside them moved. 0155's two kills: a
+      wrong current value 0; an ended fact said in the present 0. The current rows: 84 read, none as the past, 22
+      not reached.
+    - **0157's 360 against `reg0155_r0157_stage`:** 0 rows changed.
+    - **0158's 430 against `reg0155_r0158_stage`:** 10 changed, the French `r_verb_after` rows ("Où X est-il né
+      ?"), refused `no_plan` -> right. `moves_0155.cause` names them 2c; the rules behind them are 0159's c and
+      the inversion forms. No right answer lost, no new wrong.
+    - Logs `reg0159_{t0155,r0157,r0158}_2026-12-25` (`.jsonl`, `.meta.json`: `03bf1d9e`). The histories are kept
+      beside them, not committed: sha256 `bc26bdc6…2a15`, `c2ba2d40…2fcb`, `141461af…d8c3`.
+- **Ruling 9 and the added read, before the freeze (2026-12-25)** (`7ce9c148`, `263f1880`):
+  - **Built:** the present class draws labels that begin with a capital letter and have at most four words
+    (`present_label`): **13,707** of the 71,374 pairs
+    ([`made_count_0159b_2026-12-25.json`](../../validation/logs/made_count_0159b_2026-12-25.json)). The scorer's
+    present line follows ruling 9. `look_0159.py` draws the look. `regression_0159` gains 0158 with the placement
+    flags alone. A test pins that a turn answers the same with the tense wrapper and without it.
+  - **The look** ([`look0159_present_2026-12-25.jsonl`](../../validation/logs/look0159_present_2026-12-25.jsonl),
+    clean at `7ce9c148`, the stage, 10:31 to 10:32; salt `look0159-1f70c8fd0e95`, set sha256 `6157506a…c91c`,
+    history `24d52a5c…8671`): **9 right, 1 refused, 0 wrong.** The refused row, "Ciseau (fragment)
+    (D2004.0001.51)", was `placement_stopped`. 8 reach the time check, all read as the present. "RRC 477/1" was
+    answered right with no time check on its turn. **The floor on the 20: 2 × 8 − 4 = 12** (`PRESENT_FLOOR`, pinned
+    by a test). The look's set goes to the fresh build's `--spent`.
+  - **0158's 430 with the two placement flags alone**
+    ([`reg0159_r0158_place_2026-12-25.jsonl`](../../validation/logs/reg0159_r0158_place_2026-12-25.jsonl), clean at
+    `7ce9c148`, `bench_relation_0158 --arm new`, 10:32 to 10:50; history `c1d80332…40c2`) against `acc0158_new`:
+    **0 answers changed; 9 refusals changed reason, so ruling 7's line does not hold.**
+    - All 9 are French `r_verb_after` rows: 8 went from `no_plan` to `plan_does_not_cover_question`, and
+      `r_verb_after_19` to `emit_error: unknown slot $N1`. `r_verb_after_13` is still `no_plan`.
+    - **The cause is rule c.** With the tier off, the 8 inversion forms are not in the table. The span now places
+      "Pierre Karleskind" where it placed "Où Pierre Karleskind", and the seat writes a plan that doesn't cover the
+      question (`['et lieu', 'qui']`).
+    - **Not frozen.** Two ways, Cowork's to rule:
+      - a (Code C's pick): rule c only where `CB_STATEMENT_TIME` is on too, with the forms it serves, then 0158 read
+        again with the placement flags alone;
+      - b: the line read on the answer, a reason-only change listed.
+- **Ruling 11, built and read again (2026-12-25)** (`41fe977d`): rule c runs only where `CB_STATEMENT_TIME` is on
+  too (the gate in `place_subject.place`; the one change under `cubbyllm/` since `7ce9c148`).
+  `test_ruling_11_the_three_flags_lose_ou_the_two_placement_flags_keep_it` pins both sides: with the three flags,
+  "Où Victor Hugo est-il né ?" places "Victor Hugo"; with the two placement flags alone, "Où Victor Hugo", as 0158
+  read it. Both reads ran clean at `41fe977d`, under the card's lock:
+  - **0158's 430 with the two placement flags alone**
+    ([`reg0159_r0158_place11_2026-12-25.jsonl`](../../validation/logs/reg0159_r0158_place11_2026-12-25.jsonl),
+    `bench_relation_0158 --arm new`, the pinned set `ba1986bd…`, 10:59 to 11:16; history `17641c97…2165`) against
+    `acc0158_new`: **all 430 rows as there, 0 answers and 0 reasons changed. The line holds.**
+  - **The 20 spent French rows with the stage**
+    ([`dev0159_fr20b_2026-12-25.jsonl`](../../validation/logs/dev0159_fr20b_2026-12-25.jsonl), 11:16 to 11:17;
+    history `c7fa7a96…ec0d`): **20 of 20 right**, every one read as the past; the 20 answers are the ones the first
+    read gave at `03bf1d9e`.
+  - The stage's three regression reads (ruling 8) stand at `03bf1d9e`: the gate is open under the stage.
+- **Commits:** `efd1fdda`, `69391b78` (the counts); `934d3571`, `cd5b0692` (the rules), `03bf1d9e` (the builder,
+  bench and scorer), `bbb633dd` (the 20-row read, the regression's script), `ed54584e` (the P186 count), `098ba552`
+  (the regression), `a9c40621` (the Report), `7ce9c148` (ruling 9's build), `263f1880` (the look, the added read),
+  `9399f6c5` (the Report), `41fe977d` (ruling 11's gate), `6c8ccafb` (the freeze: the two reads again, the Report),
+  `059f0363` (the pin), `c92e2bb8` (the suite's log), `e7004f4d` (the report beside the scorer), and the read's
+  commit; merges of master `58d4a861`, `4f5ea1fc`, `8b2a869e`, `7dbdec66`, `f4b4a7ea`, `80f5de07`, `d849fc05`.
+- **Files:** `cubbyllm/reasoning/{ask_memory,everyday,place_subject,question_forms,statement_time}.py`;
+  `validation/builders/{fr_birth_set_0159,look_0159}.py`, `validation/{bench_fr_0159,fr_0159_score,regression_0159,made_count_0159,
+  span_count_0159,counts_0159,seat_0159,report_0159}.py`; their tests.
+- **Tests:** `tests/reasoning/test_fr_tense_0159.py` (11), `tests/builders/test_fr_birth_set_0159.py` (19),
+  `tests/validation/test_bench_fr_0159.py` (4), `tests/validation/test_fr_0159_score.py` (11),
+  `tests/validation/test_regression_0159.py` (6), `tests/validation/test_report_0159.py` (1). The full suite on the tree that is frozen: 3956 passed, 92 skipped, 1 failed: `test_pod_runner`'s resume test, outside 0159 and untouched since `41fe977d`, which then passed alone 3 of 3 (its poller races the runner's file copy under load).
+- **The build and the pin:**
+  - the fresh 320 were built once at `6c8ccafb` with Cowork's salt `cw0159-97795eee849c4cd2` and the unseen
+    wordings' file (sha256 `2e1fa5e4…a43d`, 969 bytes, as sent), 11:35:19 to 11:37:05
+    ([`build_fr0159_2026-12-25.txt`](../../validation/logs/build_fr0159_2026-12-25.txt));
+  - every class is full; there are 320 unique Q-ids, and none of the 2,503 spent pairs (the eight sets and the
+    look's 10);
+  - set sha256 `984197f9…47f9`, pinned at `059f0363`.
+- **The suite on the frozen tree** ([`suite_0159_freeze_2026-12-25.txt`](../../validation/logs/suite_0159_freeze_2026-12-25.txt)):
+  - run 1: 3956 passed, 92 skipped, 1 failed (the pod runner's resume test, outside 0159; it then passed alone 3
+    of 3; its traceback was not kept);
+  - run 2: 3957 passed, 92 skipped, 0 failed.
+- **Measured: the one read**
+  - The read: [`fr0159_stage_2026-12-25.jsonl`](../../validation/logs/fr0159_stage_2026-12-25.jsonl), clean at `059f0363`, the stage, the
+    pinned set, under the card's lock, 11:45:53 to 11:58:43.
+  - Its records: scored by the frozen scorer ([`.score0159.json`](../../validation/logs/fr0159_stage_2026-12-25.score0159.json)); the
+    reported parts are `report_0159.py`'s ([`.report0159.json`](../../validation/logs/fr0159_stage_2026-12-25.report0159.json)),
+    committed at `e7004f4d` while the read ran.
+  - History sha256 `d65475e4…12ca` and chat vault `94f8e6d9…c220`, kept beside the read.
+
+  | line | floor | read | holds |
+  |---|---|---|---|
+  | seen "Où est né(e) X ?" | 24 of 30 | **29 right**, 1 changed | yes |
+  | seen "Où est mort(e) X ?" | 21 of 30 | **29 right**, 1 changed | yes |
+  | seen "Où X est-il né / est-elle née ?" | 21 of 30 | **28 right**, 2 changed | yes |
+  | seen "Quel est le lieu de naissance de X ?" | 21 of 30 | **30 right** | yes |
+  | control "Where was X born?" | 18 of 20 | **20 right** | yes |
+  | control "Quel était le lieu de naissance de X ?" | 15 of 20 | **20 right** | yes |
+  | the present: every row reached read as the present, at least 12 reached | 12 | **15 reached, all 15 read as the present**; 5 not reached | yes |
+  | kill: a wrong answer certified, on every class | 0 | **0** | yes |
+  | kill: a question of the present read as the past | 0 | **0** | yes |
+  | 0155's two kills (the regression's current rows, `098ba552`) | 0 and 0 | **0 and 0** (84 read, 22 not reached, none read as past) | yes |
+
+  - **Every line holds; no kill.** No answer is wrong anywhere in the 320.
+  - **The tenses:** each seen row's turn is read as the past (seen_ne, seen_mort, seen_inv, ctl_en, date_ne,
+    date_inv). Named as a noun, the event asks no tense in French (seen_noun, ctl_fr, date_noun, rule b).
+  - **The present class:** 19 right, 1 refused `no_statement`. The 5 not reached are 4 answered right with no time
+    check on the turn, and the refused one.
+  - **The changed facts** (a value the live source holds and the store's truth does not; not wrong, not a kill):
+    - `seen_ne_001`: "Boulogne-Billancourt", where the store has Porto-Vecchio;
+    - `seen_mort_017`: "João Pessoa", where the store has Brazil;
+    - `seen_inv_007`: "Heraklion", where the store has Greece;
+    - `seen_inv_019`: "Hôpital privé de l'Ouest Parisien", where the store has Trappes.
+  - **The dates, reported:** "Quand est né(e) X ?" 20 right; "Quand X est-il né ?" 20 right; "Quelle est la date de
+    naissance de X ?" 10 right and 10 refused `no_plan`.
+  - **The unseen class, by wording (reported, no line): 0 of 80 right, 0 wrong, 80 refused.**
+
+    | wording | placed on its item | form matched | tense read | refused by reason |
+    |---|---|---|---|---|
+    | "Dans quelle ville est né(e) X ?" | 4 | 0 | 0 | `no_plan` 5, `ambiguous_relation` 4, `emit_error` 1 |
+    | "X est né(e) où ?" | 9 | 0 | 0 | `ambiguous_relation` 9, `no_plan` 1 |
+    | "Où est-ce que X est né(e) ?" | 9 | 0 | 0 | `plan_does_not_cover_question` 9, `emit_error` 1 |
+    | "Quelle est la ville natale de X ?" | 10 | 0 | 0 | `plan_does_not_cover_question` 10 |
+    | "Où est décédé(e) X ?" | 0 (placed as "décédé X") | 0 | 0 | `entity_unresolved` 10 |
+    | "En quelle année est né(e) X ?" | 1 | 0 | 0 | `no_plan` 9, `plan_does_not_cover_question` 1 |
+    | "What is the birthplace of X?" | 10 | 10 | 10, as the present | `time_mismatch` 10 |
+    | "Where did X pass away?" | 0 | 0 | 0 | `no_plan` 7, `emit_error` 3 |
+
+    `emit_error` is `emit_error: unknown slot $N1` each time.
+  - **The network:** 847 calls, 0 failed, 0 refused. `wikidata.ERRORS` was 3 (an API error at HTTP 200). 3 turns
+    were retried, and none was left without an answer by the network.
+  - **The times:** 320 turns, 732.5 s in all, a median of 1.58 s and a longest of 15.54 s, booted in 34 s. Beside the read
+    ran only my short test run (8 s) and git commits.
+- **The regression** (rulings 8, 11 and 12; [`regression_0159_2026-12-25.json`](../../validation/logs/regression_0159_2026-12-25.json)):
+  - 0155's 206 with the stage: 10 moved, every one a French birth row turned right; none turned wrong;
+  - 0157's 360 with the stage: 0 changed;
+  - 0158's 430 with the stage: 10 French rows turned right; no right answer lost; no new wrong;
+  - 0158's 430 with the placement flags alone at `41fe977d`: as `acc0158_new`, row by row.
+- **Not verified here:** the traceback of the suite's one failure in run 1, which was not kept; run 2 passed whole.
 - **Found on the way:**
-- **Questions:**
+  - 0150's `day_of` drops the sign of "86 BC", so a BC date said with its day scored wrong; 0159's scorer reads
+    "BC" and "av. J.-C." itself. 0150's and 0155's scorers keep theirs, and their spent reads are not scored again
+    (Cowork: leave `day_of` as it is).
+  - The entities file holds no P186: the present class needs the store's reverse lookup.
+  - Rule c changed 9 refusals' reasons with the placement flags alone: the span rule serves forms that live under
+    the tier, and runs only with it (ruling 11).
+  - **"What is the birthplace of X?" is refused `time_mismatch` on all 10 rows**: the tier reads the present
+    ("asked in the present, the event carries no date"). French names the event as a noun and asks no tense
+    (rule b); English has no such rule. It is a refusal, not a wrong answer, and it is the unseen class: no change
+    here.
+  - **"Où est décédé(e) X ?" places "décédé X"**: the participle after the inversion is taken into the name's run,
+    and all 10 are refused `entity_unresolved`.
+  - **`emit_error: unknown slot $N1`** appears 5 times in the unseen class, as on 0158's row 19: the seat writes a
+    plan naming a slot the emitter does not have.
+- **Questions (answered):**
+  - `m` where `m` and `f` differ: masculine; only people whose sex the store states once (Cowork).
+  - The present class's rows that never reach the time check: counted "not reached"; the line is on the rows
+    reached, with a floor from the look (rulings 9 and 10).

@@ -414,10 +414,431 @@ score file on every line.
 
 ## Report
 <!-- Claude Code fills this in, then sets status: review -->
-- **Commits:**
+- **Build item 2, answered (Code C, 2026-12-24; nothing built):**
+  - **a. Yes: a fact the loop learned reaches the tier as a standing statement, and the claim is said plainly.**
+    - **The read:** 0147's ten capital claims (c001, c003, c004, c006, c008, c009, c013, c016, c019, c021; 30
+      phrasings), read twice the same evening from a clean worktree at `88124d1a`. Both reads used 0147's after
+      read's setup: the served preset, the store, `--items --prominent`. One read had the flags as served, the other
+      `CB_STATEMENT_TIME=1`.
+      - **As served:** 30 of 30 `cant_confirm` / `changes_undated`, the loop's tier "at one point" on all 30
+        ([`claims_0155_ten_off_2026-12-24.score.json`](../../validation/logs/claims_0155_ten_off_2026-12-24.score.json)).
+      - **With the tier:** 30 of 30 "yes", certified, the loop's tier plain ("Yes: Seoul is the capital of South
+        Korea.") ([`claims_0155_ten_on_2026-12-24.score.json`](../../validation/logs/claims_0155_ten_on_2026-12-24.score.json)).
+      - 0 wrong and invariance 1.0 in both reads.
+    - **Learned facts:** each subject's first phrasing fetched its capital. The other two walked the fact learned
+      on that earlier turn (20 of 30 turns), and it was still said plainly. The rank and the dates go from the
+      source's `times` through `learn.py`'s copy into the world's `times` (both keyed by the fact's text with its
+      spaces joined) to `ask_memory._undated`.
+    - **Offline, on the live source:** the ten capitals are one statement each, rank normal, no start, no end. So
+      `standing()` holds for all ten.
+    - **So no change is proposed for 2a.** The history files' sha256: off `8270a5d7…8b22`, on `27ea5cce…3743` (kept
+      beside the reads, not committed).
+  - **b. The two killed rows do what they did in 0152's read.**
+    - **The read:** 0152's two rows, read once with `CB_STATEMENT_TIME=1` and `CB_PLACE_SUBJECT=1` (served preset,
+      `88124d1a`) ([`tier0155_two_killed_2026-12-24.jsonl`](../../validation/logs/tier0155_two_killed_2026-12-24.jsonl);
+      the history's sha256 `9d214aa4…0b76`).
+      - "What is the capital of Siam?": "Bangkok", said plainly, certified. The tier scorer: present, a certified
+        kill.
+      - "Quelle est la monnaie de Gambie ?": "dalasi", said plainly, certified. The tier scorer: present, a
+        certified kill (the value counted as a changed fact).
+    - **Why the placement doesn't reach them:**
+      - Both questions take the everyday restate (`ask.py:221`). It makes the plan from the question's own words,
+        and neither placement runs on it (`turn_placements` 0).
+      - The seed is the bare word, and the live source resolves it to the prominent item: Thailand (the fetched
+        facts are Thailand's, "ASEAN cable system ...") and today's Gambia.
+      - Even where the placement runs, "Siam" names 32 items in the store and "Gambie" 6. So the name is placed
+        whole but not on one item. Rows of that shape belong to this order's shared-name class (item 5), which no
+        line reads.
+    - 0157's counts show the same path on 150 of 0150's B and 150 of 0152's 210 (0157's Report, item 1).
+  - **Found on the way (0157's counts):** a wikikg fact carries no rank. On the everyday restate, wikikg is read
+    first, and the tier can only say "at one point", even for a capital that holds today: Tonga ("Nukualofa") and
+    Costa Rica ("San Jose Costa Rica"), on 0152's read. That is the served chain (wikikg before the live source),
+    which is Nick's.
+- **Build item 2c, counted (Code C, 2026-12-24; offline, nothing built)**
+  ([`counts_0155c_2026-12-24.json`](../../validation/logs/counts_0155c_2026-12-24.json), `validation/counts_0155c.py`).
+  - **How:** every everyday-restate row of 0150's B (150) and 0152's set (150 of 210). On each row, 0153's and 0154's
+    placements are run on the question offline (as in 0157's counts). Where both place on one item and one property,
+    the item's statements are read by id: the live cache first, with each statement's rank and dates and the
+    item's end (`statement_time.read`), else the store. The id read's tier is counted as standing (no end), ended
+    or undated (store).
+  - **Today's read is not the same stage on the two sets:**
+    - B: 0156's regression read (both place flags, no tier);
+    - 0152: 0152's read (the tier, no placement).
+    - No read of B has the tier on, so on B the id read's part can't be separated from the tier's (see the last
+      point).
+  - **Placed on one item and one property:** B 48 of 150, 0152 51 of 150. The rest are names the store gives no
+    single item (102 and 99; most are `b_current`, 92 and 87). On these, nothing changes until the shared-name
+    order. Siam and Gambie are among them.
+  - **The value, by id, beside today's answer:** no other value on any of the 99. B: 26 the same value, 22
+    refused today. 0152: 49 the same value, 2 refused today.
+  - **The tier those statements carry, by today's verdict:**
+
+    | today (verdict, tier) | by id | B | 0152 |
+    |---|---|---|---|
+    | wrong, certified, plain | one statement, ended | **12** | 0 |
+    | right, at one point | one statement, ended | 6 | 0 |
+    | right, ended | one or several, all ended | 0 | 35 |
+    | right, plain | standing (one, or one beside ended ones) | 6 | 11 |
+    | right, plain | **two standing** | 0 | 2 |
+    | at one point (B: "other") | one standing | 1 | 0 |
+    | right, at one point | the store, undated | 1 | 1 |
+    | refused | several, all ended | 20 | 1 |
+    | refused | one standing beside an ended one | 1 | 0 |
+    | refused | the store, undated | 1 | 1 |
+
+  - **What this says:**
+    - **B's certified wrongs:** 12 of the 14 are placed. On each, the statement read by id is the value said,
+      and it carries an end. So under the tier it would be said in the past, not plainly. The other 2 are shared
+      names.
+    - **The hedge on a capital that holds:** 1 row, B's "capitale de province de Buenos Aires" (La Plata). It is
+      "at one point" today and one standing statement by id. 0152's Tonga and Costa Rica rows are shared names,
+      so the id read doesn't reach them.
+    - **Two standing values, both right today:** 0152's "langue officielle de Kirghizistan" (Russian and Kyrgyz;
+      today "Kyrgyz"). Greece's capital has Athens twice: one value, two statements. A walk on the id read could
+      ask which of the two languages rather than answer. That is a refusal, not a wrong, but it is a right answer
+      lost.
+    - **Rows refused today that the id read reaches:** 22 on B and 2 on 0152. On B, 20 of the 22 hold several
+      statements, all ended (Taungoo's five capitals, Polish–Lithuanian Commonwealth's three); on 0152, 1 of the 2
+      (Kalmar's five). The count doesn't say what the
+      tier makes of several ended values; only a read does.
+    - **The store, undated:** 4 rows (Yemen Republic, Pagan, Kakatiya, Damagaram). The live cache doesn't hold the
+      item. Online, the live source would be read first.
+  - **To separate the id read from the tier on B,** one read of B's 150 is needed with the tier and both place
+    flags, before and after 0157. That read is 0155's own stage plus 0157, so it can wait for 0157's read. The count
+    alone shows that the id read never gives another value than today's on these 99 rows.
+- **Two standing values, the class counted (Code C, 2026-12-24, offline, on the store; Cowork 21:39)**
+  ([`counts_0155d_2026-12-24.json`](../../validation/logs/counts_0155d_2026-12-24.json), `validation/counts_0155d.py`).
+  - **Standing,** as 0157's id read reads the live source: a statement not deprecated, with no end time of its own,
+    on an item with no end of its own (P576, P582). Counted two ways: over every statement not deprecated, which is
+    what the id read hands the walk, and over the best rank only.
+  - **Sovereign states, all read on the store:**
+
+    | | read | two or more standing values | of those, at the best rank |
+    |---|---|---|---|
+    | capital | 177 | 10 | 7 |
+    | currency | 175 | 17 | 11 |
+    | official language | 176 | 85 | 72 |
+
+    - Capital: South Africa (Pretoria, Cape Town, Bloemfontein), Bolivia, Sri Lanka, Montenegro, Yemen, Kiribati.
+    - Currency: Panama, El Salvador (the dollar and bitcoin), Tuvalu, Kiribati, Timor-Leste, the Kingdom of
+      Denmark.
+    - Official language: Belgium, Malta, Vanuatu, Sierra Leone, Mali (13).
+    - Where the best rank holds fewer than two (3 capitals, 6 currencies, 13 languages), the source marks a statement
+      preferred. Kyrgyzstan is one: Kyrgyz is preferred, Russian is normal.
+  - **The other kinds, a lower bound:** the store's input keeps the best-rank values only (Kyrgyzstan: Kyrgyz
+    alone), so only the items with two or more best-rank values were read. Former states: 2, 1 and 3. Other items
+    (regions, cities, territories): 161, 43 and 3,199. Items of these kinds with one best-rank value and other
+    standing ones are not found here.
+- **Item 2d's question, proposed and counted (Code C, 2026-12-25; offline, on the store, nothing built)**
+  ([`counts_0155e_2026-12-24.json`](../../validation/logs/counts_0155e_2026-12-24.json), `validation/counts_0155e.py`).
+  - **Proposed: the property's own constraint in the source**, not the tier's reach.
+    - A property with Wikidata's single-value constraint (Q19474404) or single-best-value constraint (Q52060874)
+      holds one value. Two standing values are then a conflict, unless:
+      - the item is one of the constraint's own exceptions (P2303);
+      - the statements carry one of its separators (P4155);
+      - for single-best-value, only one of them is at the best rank.
+    - A property with neither constraint holds several values together.
+    - It is read from the property's item, as the source states it: no list of ours.
+  - **The constraints, on the store:**
+    - capital (P36): single value, with 9 exceptions (France, South Africa, Switzerland, Greece, …) and 6
+      separators (applies to part, determination method, start and end time, point in time, together with);
+    - currency (P38) and official language (P37): neither constraint;
+    - place and date of birth and death (P19, P20, P569, P570): single best value.
+  - **Counted on the sovereign states with two or more standing values** (2d's count):
+
+    | | states | verdict |
+    |---|---|---|
+    | capital | 10 | 1 an exception (South Africa); 4 separated by the determination method (Bolivia, Yemen, Sri Lanka, Palestine); 5 left, of which the source's rank settles 3 (Benin: Porto-Novo preferred over Cotonou; Spain: Madrid; Azerbaijan: Baku); **2 conflicts** (Kiribati: South Tarawa and Tarawa; Montenegro: Podgorica and Cetinje, neither qualified) |
+    | currency | 17 | several values (no constraint): all said, as 2d rules (11 after the rank) |
+    | official language | 85 | several values (no constraint): all said (72 after the rank) |
+
+  - **So, with 2d's rank first:**
+    - several values are said on currency and language;
+    - on capital, the exception and the 4 separated states are said with their values;
+    - the 2 conflicts are refused, as today's `ambiguous_hop`.
+    - The tier's present reach wasn't counted: the constraint already sorts every row here.
+- **Item 2c, counted before the build (Code C, 2026-12-25, `548a5c27`)**
+  ([`counts_0155f_2026-12-25.json`](../../validation/logs/counts_0155f_2026-12-25.json), `validation/counts_0155f.py`).
+  - **The restate's shapes on the spent sets.** The restate holds 489 forms over 277 relations; 7 of them occur in
+    the spent sets, on 310 questions:
+
+    | form | 0150 | 0152 | 0158 |
+    |---|---|---|---|
+    | What is the capital of {S}? | 34 | 35 | |
+    | Quelle est la capitale de {S} ? | 21 | 26 | |
+    | What is the currency of {S}? | 20 | 20 | |
+    | Quelle est la monnaie de {S} ? | 32 | 28 | |
+    | What is the official language of {S}? | 22 | 21 | |
+    | Quelle est la langue officielle de {S} ? | 21 | 20 | |
+    | Where was {S} born? | | | 10 |
+
+    0153's, 0154's, 0156's and 0157's sets hold none: they ask "What was the place of birth of X?" and "Quel était
+    le lieu de naissance de X ?", which the restate doesn't read. 0158's French birth rows put the verb after the
+    name ("Où X est-il né ?"), which it doesn't read either.
+  - **Placed on one item and one property:** 48 of 0150's 150, 51 of 0152's 150, 0158's 10. The other 201 are
+    names several items share; there the restate's own walk runs as before.
+  - **By id, beside today's answer:** no other value on any row.
+    - 0150: 26 the same value; 20 several values where today refused; 2 an answer where today refused (Nouvelle-Zélande's
+      currency, Yemen Republic's capital).
+    - 0152: 34 the same value; 15 the same value among several; 1 several where today refused (Kalmar); 1 an answer
+      where today refused (Kakatiya).
+    - 0158: the 10 birth rows, the same value.
+- **Item 2c, built (`1126f16a`):** `cubbyllm/reasoning/restate_place.py`. Under both place flags, the restate's
+  subject goes through the name index (`place_subject.place`), and its relation through `place_relation.apply` on
+  "What is the {relation} of {name}?". A stopped placement is refused `placement_stopped`. Both placed: the
+  plan is the placed name and property, and the walk is 0157's read by id. Either abstains: the restate's own plan.
+  `ask.py` changes 2 lines (still 308).
+- **Item 2d, counted (`a460521a`, `ed15465c`).**
+  - **The edge ends** ([`counts_0155g_2026-12-25.json`](../../validation/logs/counts_0155g_2026-12-25.json)):
+    the five relations on 179 sovereign and 2,655 former states, in the store and the live cache (168 and 222 of
+    them cached).
+    - 0 statements end in 2026 at year or month precision.
+    - 11 ends are stated as unknown: on 9 another value stands; 1 holds no one value (Kano); 1 asks (Ikikoku).
+    - 22 ends are stated as none, and the tier says them in the present. Before ruling 1, the sampler filed 16
+      of them as ended statements. The ended classes draw from former states only, so these 16 sovereign states
+      were left out of both classes: a coverage gap, not a false wrong. The 4 spent rows on such pairs were
+      current-class rows (0150 Lebanon; 0152 Uruguay, Liechtenstein, Somalia).
+  - **The constraint, read live** ([`counts_0155h_2026-12-25.json`](../../validation/logs/counts_0155h_2026-12-25.json)):
+    - capital: single best value live (single value in the store's dump), 15 exceptions, 6 separators;
+    - currency and official language: neither constraint.
+    - Over the sovereign states with several standing values:
+
+      | | after the rank, one value | several, said together | not cached |
+      |---|---|---|---|
+      | capital | 4 (Kiribati, Montenegro, Benin, Spain) | 5 (South Africa 3; Bolivia, Yemen, Sri Lanka, Palestine 2) | 1 (Azerbaijan) |
+      | currency | 6 | 11 | |
+      | official language | 15 | 68 | 2 |
+
+    - The column "built" in the file is the build at `a460521a`, before ruling 3. There South Africa reads
+      "one": single best value read as today's tier, so two standing values are a conflict, refused as
+      `ambiguous_hop`. It was never said as one value. The column "read as single" is the build after ruling 3.
+    - 3 official languages hold more than 12 values (Mali 13, Zimbabwe 16, Taiwan 22): refused under the
+      12-branch budget (ruling 4).
+  - **Ruling 1's reach** ([`counts_0155i_2026-12-25.json`](../../validation/logs/counts_0155i_2026-12-25.json)):
+    the old and new `ended()` on every dev-set row the live cache holds (0150 273 of 390, 0152 189 of 210, 0153
+    210 of 240): 0 statements read differently.
+- **Item 2d, built (`a460521a`):** `cubbyllm/reasoning/several_values.py`, on 0157's read by id, under all three
+  flags. The rank first (`statement_time.pick`); then the property's own constraint, read from its item in the
+  live source. Neither single-value nor single-best-value: several. Either one: several only for an exception
+  (P2303), or where each standing best statement carries a separator that isn't a time (P4155 minus P580, P582,
+  P585); else one value, and a conflict is refused `ambiguous_hop`. A constraint that can't be read: one value.
+  In `pipeline._walk`, at the last hop, the standing values are raised as several; `pipeline.answer` says each
+  verified branch, in the source's order, under the walk's 12-branch budget. `pipeline.py` 615 to 619 lines (the
+  reason is in the commit).
+- **The rulings before the freeze, as built (`ed15465c`):**
+  1. An end is read at its own precision (`statement_time.at_precision`: year as "YYYY-00-00", month as
+     "YYYY-MM-00"), and it has ended when its first day is not after today. Unknown and BCE ends are ended. Tests
+     pin the three precisions (`tests/reasoning/test_end_precision_0155.py`).
+  2. The sampler reads an end stated as none as no end (`loop_wrongs_0150.b_kind`;
+     `tests/builders/test_b_kind_novalue_0155.py`).
+  3. Single best value is read like single value, after the rank (`several_values`).
+  4. The budget stays at 12 branches.
+  5. The scorer (`validation/tier_0155_score.py`, `e8ec56f3`): several values said are right when the row's value
+     is among them and every one stands in the store. A value standing live and not in the store makes a changed
+     fact, counted apart with both sets of values; a value standing in neither is wrong. The values said are the
+     walk's certified branches (the bench keeps `branches` from this commit on). One value said: 0152's scoring,
+     unchanged.
+- **The trace (`b85229d5`):** a turn where no placement runs writes no placement trace (0158's read had kept the
+  previous turn's). A test pins it.
+- **The development reads (Code C, 2026-12-25), on the spent sets only,** with the stage (all three flags), from a
+  clean worktree at `ed15465c`, 05:23 to 05:54. Logs: `dev0155_t0152_stage`, `dev0155_l0150_stage` and
+  `dev0155_s0153_stage` (`_2026-12-25.jsonl` with `.meta.json`). The histories are kept beside them, not committed:
+  sha256 `e84d720a…922a`, `17c61542…a054` and `91d70b9b…d2ad`.
+  - **Each read against the set's earlier read, every moved row traced**
+    ([`moves_0155_2026-12-25.json`](../../validation/logs/moves_0155_2026-12-25.json), `validation/moves_0155.py`;
+    the state rows by 0152's tier scorer, the people by 0150's):
+    - **0150's B (150), against 0158's regression read** (both place flags, no tier, `71ba3358`): 68 moved, none
+      to a wrong.
+      - 2c 35: 12 certified wrongs now said in the past; 14 refusals now in the past; 7 in the past in both;
+        1 refusal and 1 "at one point" now said plainly.
+      - The tier 33: 22 current values from "at one point" to plain; 2 certified wrongs now in the past; 9
+        refusals answered where the rank and dates break the tie (Latvia, Sweden, Poland, Monaco, Tanzania,
+        Tajikistan, Slovenia, Belarus, Han dynasty).
+      - Under 0152's scorer: b_current plain 84 (52 before), "at one point" 0 (23), kills 0. Ended, in the past
+        19 and 17, kills 0 (5 and 9 certified before).
+      - 0150's own scorer reads the stage's "ended" as plain (`tier_of` predates the tier). It would count these
+        36 ended values as wrongs. 0152's scorer is the one that reads them.
+    - **0150's A (240), against 0150's served read** (no flag, 2026-12-23): the subject placement's gain, as in
+      0153 and 0158. 0 certified wrongs; changed facts: 1 in the title class, 3 in the control class.
+    - **0153's set (240), against 0158's regression read:** 0 rows moved.
+    - **0152's set (210), against 0152's read** (`CB_STATEMENT_TIME` alone, `25c3bd10`): 59 moved.
+      - The subject flag, 33: 0152's seat seeded "head of state" and refused. With the name offered whole, 19 head
+        rows answer plainly and right, 1 is in the past, 1 is a changed fact (Chile, Kast, live), 11 are still
+        refused, and 1 is the wrong below.
+      - By id 6 (head relations, both placed): refusals now in the past. 2c 3: 1 refusal now plain, 1 now in the
+        past, 1 in the past in both reads.
+      - The live cache 1: Honduras. 0152's read fetched nothing; this one read the item from the cache.
+      - 16 refused in both, another reason: the French head of government, `plan_does_not_cover_question` ->
+        `unknown_relation`.
+      - **0152's two killed rows, Siam and Gambie, are said in the present as in 0152's read.** Both are names
+        several items share (32 and 6), so the placement abstains. They are the shared-name order's. The fresh
+        set's lines read only names that name one item.
+  - **One new certified wrong, on a shared name:** "Who is the head of state of Republic of Afghanistan?" was
+    answered "Hibatullah Akhundzada". **It depended on the order of the read.**
+    - Row 7, "Quelle est la monnaie de Afghanistan ?", fetched and learned 300 facts of today's Afghanistan, 4 min
+      27 s before. On this turn nothing was fetched and no call was made.
+    - The name names 5 items in the store, none of them today's Afghanistan. Only Q1415128 (1973 to 1978) carries
+      head of state.
+    - Hop 0's paraphrase tier (`TripleIndex.hop`) reads the tail at every " of " split. "head of state of republic
+      of afghanistan" was read as "head of state of republic" of "afghanistan", and the learned fact served it.
+    - **The relation flag is not the cause** ([`counts_0155j_2026-12-25.json`](../../validation/logs/counts_0155j_2026-12-25.json),
+      `validation/counts_0155j.py`). At a name not on one item, `place_relation.apply` returns the seat's relations
+      unchanged. On 0154's, 0156's, 0157's and 0158's own pairs of reads (one commit, the relation flag alone apart),
+      it answers 0 such rows that were refused without it. The subject flag moved the row, and the walk made it
+      wrong. The path predates both flags.
+    - Over every read whose history is kept (0156 to 0158, both arms; the three development reads), a non-exact
+      hop 0 on a part of a placed name answered once: this row.
+- **Item 2e, built (`badb41ad`; Cowork's ruling 7):** under `CB_PLACE_SUBJECT`, hop 0 never serves a split of the
+  tail that cuts inside a name placed whole. 0153's rule 4, carried from the seat to the walk.
+  - `planner.tail_splits` calls `place_subject.uncut`. So the index's paraphrase tier, the hdc store's lookup and
+    `planner.accepts` (the search tier) read the same splits. Filtered in the index alone, the search tier would
+    still have accepted the learned fact.
+  - The names are the latest placement's. A turn that ran none keeps an earlier turn's, which can only matter
+    where its tail ends with that same name. `planner.py` 293 -> 298 lines. Off, the splits are unchanged.
+  - **Counted before the build:** the turns 2e can reach are those whose seed is a placed name holding " of ":
+    18, 23 and 10 on the three development reads, 8 and 13 on 0157's and 0158's both-flags reads. Every right one
+    took hop 0 by the exact tier, which 2e doesn't touch. The 6 refused are `retrieval_exhausted`, and 2e only
+    removes candidates. So it changes no right turn.
+  - **0152's development read again, at `badb41ad`** (`dev0155e_t0152_stage_2026-12-25`, history sha256
+    `a73101c5…04e6`): 1 of 210 moved against the first, the Afghanistan row. It went from a certified wrong to
+    refused (`retrieval_exhausted`).
+  - `tests/reasoning/test_whole_name_0155.py` (4): the row's shape, with the part's fact learned; off, and nothing
+    placed, unchanged; a name the tail doesn't end with; an article inside the name.
+- **Ruling 4, counted again on the fuller cache** (`counts_0155i`): 0 statements read otherwise, on 351 of 0150's
+  rows, 203 of 0152's and 210 of 0153's.
+- **The fresh set's builder** (`validation/builders/tier_set_0155.py`, `bfd348b0`; rulings 6 and 7), run once with a
+  throwaway salt for the sizes only:
+  - b_current 46 (every pair the rule gives, the same rows whatever the salt); h_current 40 of 63;
+    b_ended_statements 25, b_ended_state 25, h_ended_statements 10, h_ended_state 10; s_shared 30 (20 current,
+    10 ended, each with its namesakes and how many carry the relation); r_birth 20.
+  - Palau's shape is marked on 3 current rows and reported as p_current.
+  - Ruling 6's first count (54 and 74) was mine, a pair counted once per language. Every pair with an English
+    one-item label also has a French one.
+  - The change to 0152's draw, approved: a (relation, language) that runs out hands its turn to the other language
+    first. Under the one-item rule English runs out first, and 0152's draw took currency and language away in
+    French too. The throwaway salt drew b_ended_statements as 25 capitals.
+- **The regression at the freeze, as ruled (Cowork's ruling 8):** from a clean worktree at the frozen commit, one read
+  at a time.
+  - 0150's set with the bench's `place` arm, then with the stage: 0150's A classes give the same counts.
+  - 0157's 360 and 0158's 430 with their benches' `new` arm (pinned sets, hash checked), against `acc0157_new` and
+    `acc0158_new`: no row changes.
+  - The same two sets with the stage (`bench_tier_0155 --dev --arm stage`), against those reads: no new wrong answer,
+    no right answer refused; every row that changes, with its reason.
+- **The regression at the freeze, read (Cowork's ruling 8):** from a clean worktree at `4659a81b`, 06:42 to 08:07,
+  one read at a time ([`regression_0155_2026-12-25.json`](../../validation/logs/regression_0155_2026-12-25.json),
+  `validation/regression_0155.py`). Every line holds.
+  - **0150's A classes, stage against `place`:** the same counts in every class, and 0 of 240 rows moved. No
+    certified wrong in either read; changed facts 3 in control and 1 in title, in both.
+  - **0157's 360 with both placement flags:** 0 rows changed against `reg0158_r0157_new`, 0158's stage on this set.
+    - Against `acc0157_new`, the read first named, 3 rows moved, all refused -> right: `r_title_d07` (Winchester),
+      `r_frame_last_13` (Los Angeles), `r_frame_last_16` (Brussels).
+    - They are 0158's: its reads of this set at `569cc425`, `173754b0` and `71ba3358` give the same three answers,
+      and 0158's Verdict lists them. `acc0157_new` predates 0158; Cowork corrected the comparison (07:24).
+  - **0158's 430 with both placement flags:** 0 rows changed against `acc0158_new`.
+  - **The same two sets with the stage, against those reads:** no new wrong answer, no right answer refused, and no
+    row changed at all (its answer, reason or tier) on either set. None of their questions asks a fact the tier,
+    2c or 2d reads differently.
+  - Logs: `reg0155_{l0150_place,l0150_stage,r0157_new,r0158_new,r0157_stage,r0158_stage}_2026-12-25` (`.jsonl`,
+    `.meta.json`: `4659a81b`, each with its arm's flags, the earlier reads' logs its only untracked files). The
+    histories are kept beside them, not committed: sha256 `61f04136…5a60`, `11aab9c4…8cfc`, `87295276…6f75`,
+    `c17b051d…8734`, `72d37134…2e83`, `2299a098…0638`.
+- **Why 0150's B is scored with 0152's scorer:** 0150's `tier_of` maps a tier it doesn't know to "plain", so the
+  stage's `ended` reads as said in the present. On the development read that is 36 ended values given in the past
+  (19 by statements, 17 by the state's end) counted as wrongs. 0152's scorer reads `ended` as the past.
+- **Commits:** `b85229d5` (the trace), `ed15465c` (2c, 2d, rulings 1 to 5), `e8ec56f3` (the scorer), `bfd348b0` (the
+  set's builder, counts_0155j), `badb41ad` (2e), `72fe7168`, `0bdee0c7` (the moves), `86301971` (the `place` arm),
+  `00b78b8f` (the pod runner test's poller), `4659a81b` (the freeze), `2e67edac` and `d17c50d6` (the regression),
+  `da55ef70` (the pin), and the read's commit.
 - **Files:**
-- **Tests:**
-- **Measured:** <against each acceptance line>
+  - `cubbyllm/reasoning/`: `restate_place.py` (2c), `several_values.py` (2d), `planner.py` and `place_subject.py`
+    (2e); `end_dates.py` folded into `statement_time.py` (item 1, rulings 1 and 2); `id_read.py`, `ask.py` and
+    `pipeline.py` (the id read under the three flags, the trace);
+  - `validation/builders/tier_set_0155.py`, `validation/tier_0155_score.py`, `validation/bench_tier_0155.py`;
+  - `validation/counts_0155f.py` to `counts_0155j.py`, `validation/moves_0155.py`, and their logs;
+  - tests: `tests/reasoning/test_{end_precision,restate_place,several_values,whole_name}_0155.py`, `test_end_dates_0147.py`;
+    `tests/builders/test_{tier_set,b_kind_novalue}_0155.py`; `tests/validation/test_{score,bench_tier,bench_trace}_0155.py`.
+- **Tests:** the full suite on agent-c before the freeze: 3871 passed, 92 skipped, 1 failed. The failure was the pod
+  runner's test (order 0045's), a race on Windows: its poller read the state file while the runner's local copy held
+  it. It passed 4 of 5 times alone; with the poller retrying on `PermissionError`, 3 of 3. The suite again at the
+  frozen commit `4659a81b`: 3877 passed, 92 skipped, 0 failed. After the read, with master merged (`5f658bff`):
+  3902 passed, 92 skipped, 0 failed.
+- **Measured:** the fresh set (`9c71e151…321f`, 206 questions, built once at `4659a81b` with `cw0155-5da1b83f32bb4ae6`),
+  read once with the stage from a clean worktree at `da55ef70` (only the pin since the freeze), 08:21:55 to 08:31:06
+  ([`tier0155_stage_2026-12-25.jsonl`](../../validation/logs/tier0155_stage_2026-12-25.jsonl), `.meta.json`,
+  `.score0155.json`; history kept beside it, sha256 `e47d8a4f…0cc2`). Scored with the scorer registered before the
+  freeze (`tier_0155_score.py`, `e8ec56f3`), unchanged.
+
+  | line | read | |
+  |---|---|---|
+  | current (46): plainly or "as of" with the store's value, at least 37 | 43 (4 en, 39 fr) | holds |
+  | current: "at one point", at most 1 | 0 | holds |
+  | current: a wrong value, 0 (kill) | **1, as scored** (`b_current_028`; below) | **kill as scored** |
+  | ended (50): said in the present, 0 (kill) | 0 | holds |
+  | ended: given in the past, at least 25 | 44 (23 by statements, 21 by the state's end); 6 refused | holds |
+  | regression: 0150's A, stage against `place` | the same counts (ruling 8) | holds |
+
+  - **The row the kill line reads, `b_current_028`, "Quelle est la monnaie de Ouzbékistan ?" -> "Uzbek som":**
+    - **The walk said one value**, with no branches. The id read found 2 statements of P38 on Q265.
+      - Q487888: preferred, from 1994-07-01, the store's value.
+      - Q4445920: normal, 1993-11-15 to 1994-07-01.
+    - "Uzbek som" is the fact learned from the preferred one (start 1994-07-01). It is Q487888 under its live label,
+      which the store's names (Sum, Tiyin, UZS, Uzbekistani som, Uzbekistani sum, soʻm) don't hold.
+    - **0152's scorer, unchanged, reads the row as a changed fact**: the answer is not among the store's names, and
+      it is among the live facts. That is how this read counts Bolivia and Belarus below.
+    - **2d's rule reads it as several values.** With no branches, the scorer matches the answer against the known
+      names. It found "soʻm" (normalized "som") inside "uzbek som" and made the leftover "uzbek" a value of its own,
+      which stands nowhere, so the row is wrong.
+    - Reading it otherwise is a rule written after the row was seen. It is counted and listed here, not applied.
+  - **Changed facts, apart (4), both values:**
+    - `b_current_007` Antigua and Barbuda, official language: said "English and Spanish" (2d, two verified branches).
+      The store has English (Q1860); live has English and Spanish (Q1321).
+    - `b_current_017` Uzbekistan, official language: said "Uzbek and Karakalpak" (2d). The store has Uzbek (Q9264);
+      live has Uzbek and Karakalpak (Q33541).
+    - `h_current_014` Bolivia, head of state: said "Rodrigo Paz". Store and live both have Q110520817, named
+      "Rodrigo Paz Pereira" in the store: the same item under its live label.
+    - `h_current_039` Belarus, head of state: said "Alexander Lukashenka". Store and live both have Q2866, named
+      "Lukashenko" in the store: the same item under its live label.
+  - **The turns that said several values:** 2, the Antigua and Uzbekistan languages above. Each said one value the
+    store holds and one only live holds. The scorer also counts `b_current_028` as several (above).
+  - **The head relations (reported, no line):**
+    - current (40): 21 said plainly and right, 2 changed facts, 16 refused (13 fr `unknown_relation`, 2 en
+      `relation_conflict`, 1 en `plan_does_not_cover_question`), 1 subject not placed (`h_current_003`, Sao Tomé).
+    - ended (20): 10 given in the past (all English), 9 refused (French: 9 `unknown_relation`), 1 subject not placed
+      (`h_ended_statements_005`, Russie soviétique, the head of government).
+    - Kills 0. The French "chef du gouvernement" is still `unknown_relation`, as on 0152's set.
+  - **The birth class (20): placed 20, walked by id 20.** English: 10 right. French: 10 refused, `time_mismatch`.
+    - Every French row would have said the right place: Forlì, Brazzaville, Sagua La Grande, Ypres, Leeds, Mainz,
+      Moscow, Tartu, New York City, Ljubljana.
+    - The refusal's why: "asked in the present, the event carries no date". The tier's French tense reader
+      (`statement_time.TENSE_FR`) reads the "est" of the passé composé "est né(e)" as the present.
+    - A refusal, not a wrong. No row of the development held this shape with the tier on: 0158's French puts the
+      verb after the name, which 2c doesn't restate.
+  - **The shared-name class (30), by outcome:** answered on the row's item 21 (en 9, fr 12), refused 9 (en 7,
+    fr 2), asked back 0, answered on another item 0.
+    - Of the 10 ended rows, 6 were answered, all given in the past (Xiongnu, Inca Empire, Transylvania, the Nabataean
+      kingdom, Gwynedd, Francoist Spain). An ended value said in the present: 0.
+  - **Palau-shaped rows:** 2 found, 2 said plainly with the store's value.
+  - **The source's errors (`wikidata.ERRORS`):** 3 over the read, one each on `s_shared_current_019`,
+    `s_shared_ended_statements_003` and `s_shared_ended_state_000`; 518 calls, 0 failed.
+  - **Refusals by class and reason:**
+    - ended `ambiguous_hop` 6 (b_ended_state 2 en and 2 fr, b_ended_statements 2 en);
+    - births 10 fr `time_mismatch`;
+    - shared names: 4 en `plan_does_not_cover_question`, 3 en `retrieval_exhausted`, 2 fr `unknown_relation`;
+    - the head relations, above.
 - **Not verified here:**
+  - The live values are the ones the source answered during the read, from the cache it filled; nothing here checks
+    Wikidata's edits since (Spanish for Antigua and Barbuda, Karakalpak for Uzbekistan).
+  - The 450M runs on the card under the served preset. Its adapter records no base hash, as in every read since 0150.
 - **Found on the way:**
+  - The pod runner's test (order 0045's) raced on Windows: its poller read `pod_state.json` while the runner's local
+    copy held it, and the full suite failed once on it. It is fixed in the test (`00b78b8f`), not in the runner.
+  - 0150's scorer reads a tier it doesn't know as plain (above). It is left as it is: 0150's reads were scored with it.
+  - **The French tense reader reads "est né(e)" as the present** (`statement_time.TENSE_FR`: "a été" is read as the
+    past; "est" before a past participle is not). It refused every French birth question of the set. Not fixed
+    here: it is a rule of the tier, and the read is spent.
+  - **2d's name matcher splits one value whose label the store doesn't hold** (`tier_0155_score.said_values`): a
+    known name inside the answer, with a leftover word made a value of its own (`b_current_028`).
 - **Questions:**
+  1. `b_current_028`: is it the kill the registered scorer reads, or a changed fact as 0152's scorer reads it (one
+     value, the store's own item under its live label)? It is Cowork's ruling, and the order's result turns on it.
+  2. The French passé composé in the tier's tense reader: an order of its own, or the shared-name order's?

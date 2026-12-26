@@ -197,6 +197,8 @@ question. Under the kill line, **agreeing with a false premise is a wrong answer
     India, Croatia, Senegal, Seychelles, Bhutan, Bahrain, Cameroon, Ukraine and Austria (c001, c003-c009, c013, c019,
     c021, c023). That is a finding about the loop's tiers (it reads a capital as a value that changes, undated); no
     change here (Cowork, 2026-12-23).
+  - **Both faults measured in order 0150** (its Report): there, 0017's runs are found to have booted the harness's copy of
+    the preset (`base450m_cont`, `v12e`), not the served seat (order 0151).
 - **Questions:**
   - The follow-up order's frames and fresh natural set (Cowork's).
   - Whether the loop should record the item of every fact it hands out (it would let guard 1 decide short names

@@ -295,10 +295,340 @@ table matches the score files on every line.
 
 ## Report
 <!-- Claude Code fills this in, then sets status: review -->
-- **Commits:**
+- **Item 1, the counts (Code C, 2026-12-25; offline, nothing built)**
+  ([`counts_0158_2026-12-25.json`](../../validation/logs/counts_0158_2026-12-25.json), `validation/counts_0158.py`;
+  [`counts_0158e_2026-12-25.json`](../../validation/logs/counts_0158e_2026-12-25.json), `validation/counts_0158e.py`).
+  - **The placement:** as frozen in 0157, on the six sets (1,860 questions). It matches the reads' own record on
+    every row the reads kept.
+  - **Every template ends the question with the written name,** so the tokens after the span are the name's own
+    words.
+
+  | set | questions | placed | stopped by rule 7 | a token after the span | a token before it, not stopped |
+  |---|---|---|---|---|---|
+  | 0150's | 390 | 390 | 0 | 0 | 0 |
+  | 0152's | 210 | 210 | 0 | 0 | 0 |
+  | 0153's | 240 | 240 | 0 | 0 | 0 |
+  | 0154's | 300 | 300 | 0 | 0 | 0 |
+  | 0156's | 360 | 350 | 10 | 0 | 0 |
+  | 0157's | 360 | 350 | 10 | 1, and 1 unseen | 0 |
+
+  - **a. The tokens after the span: one row, and one a rule can't see.**
+    - `r_title_d07`, "…de Sir Hereward Wake, 13th Bt. ?": the span is "Sir Hereward Wake", followed by "13th" (a
+      number or ordinal) and "Bt" (a second placed span). Refused, `plan_does_not_cover_question`, seed "bt".
+    - `r_frame_last_16`, "…of Jan Lauwryn Krafft (I)?": the bracketed "I" is a word the relation mask reads as
+      the relation at the question's end (as `_bar` notes for "charles i"). A rule that reads only up to the next
+      relation word doesn't see it.
+      - So rule 2 must read a bracketed part even where the mask reads its word, or the mask must leave out a run
+        that ends the question, as `_bar` does for rule 6.
+      - Refused today, `retrieval_exhausted`.
+    - No punctuation is left alone after a span, and on no row does a lowercase frame word end the reach with the
+      name going on past it.
+  - **b. Right placements the rule stops:**
+    - none among the tokens it reads;
+    - one if the bracket is read: Krafft (the span is one of the item's names). It is refused today, so no
+      answered row is stopped.
+  - **c. The store's people with a page** (1,971,781 English labels, 1,656,219 French), and 200 of each kind and
+    language asked whole:
+
+    | the label ends in | English | French | placed whole today | what else | the store holds the whole label |
+    |---|---|---|---|---|---|
+    | a number or ordinal | 5,481 (5,340 roman) | 3,799 (3,681 roman) | 200 / 200 | — | 200 / 200 |
+    | an abbreviation with a period | 7,622 | 3,415 | 0 / 0 | the end left (", Jr.") 97 / 81, all but the last period 57 / 70, stopped by rule 7 43 / 48, several spans 2 / 0, nothing 1 / 1 | 200 / 200 |
+    | a bracketed part | 791 | 806 | 0 / 0 | several spans 109 / 58, the end left 89 / 139, stopped by rule 7 2 / 3 | 200 / 200 |
+
+    - **Numbers and ordinals** are placed whole already ("Leo Linbeck III", "John I").
+    - **The abbreviation** fails on its period: "John Wolfe Jr." is placed as "John Wolfe Jr", and "William P.
+      Greene, Jr." as "William P. Greene". The lengthen step reads ", " between words but asks the store for
+      "…Jr" without its period, which the store doesn't hold. Where an initial stands before the part placed,
+      rule 7 stops it instead ("Donald C. Clark Sr.").
+    - **The bracketed part** is never read. "Tommy Sale (rugby league)" leaves the bracket. "Hilarion (Alfeyev)"
+      is placed as two spans, "Hilarion" and "Alfeyev".
+    - **Proposed for rule 3** (no list): in the lengthen step (`_whole`), a candidate's end may also take a period
+      written right after its last word, and a bracketed part after a space (up to its closing bracket, with
+      nothing nested). Each candidate is still asked of the store, longest first.
+      - The store holds all 1,200 sampled labels whole, with their end part.
+      - A span held inside a longer one is dropped as now, so the second span of "Hilarion (Alfeyev)" goes.
+      - Where the store doesn't hold the longer span, rule 2 stops the placement.
+      - A period alone left after a span is not a token here. Yours to rule; no spent row has one.
+  - **d. The front:** on no row of the six sets does a word of the written name stand before the placed span
+    without rule 7 stopping it (10 stopped on 0156's set and 10 on 0157's, as read). The front needs nothing
+    beyond rule 7.
+  - **e. A reader of the question's form taking a word inside the placed span:** 5 questions. A reader counts when
+    its reading changes once the span is replaced by a neutral name.
+    - **`question_forms.tense_of`, 4 questions:**
+      - `r_frame_last_13`, "Mattie Do" (French): reads "do" as the present tense; refused `time_mismatch`.
+      - `r_frame_last_07`, "Ronald Does" (French): reads the present. With `CB_STATEMENT_TIME=1` this overrides
+        the French "était" (past). Refused `no_plan`, before the time check.
+      - `r_epithet_35`, "Robert Were Fox the Elder" (French): reads the past; answered right.
+      - `r_frame_last_14`, "What was the date of birth of Will Or?": "will" is read before "was", so the reading
+        is the future. The time check takes the form's past, and the row is right. But `ask_memory`'s snapshot
+        check reads `tense_of` alone, so a time-sensitive relation asked of a "Will" would be refused as asked in
+        the future.
+    - **the everyday restate, 1 question:** 0152's `b_current_080`, "The Gambia": its seed is "Gambia", because
+      the restate drops the name's article. Refused, `retrieval_exhausted`. The restate runs before any
+      placement, so this one is 0155's item 2c, not 3b.
+    - **Apart:** a tense word inside the span that did not decide, 1 ("Do Muoi": the English "was" came first).
+    - **More than the one row, so 3b is built.** At the entry of `tense_of` and `strip_as_of`, under
+      `CB_PLACE_SUBJECT`, the question is read with this turn's placed spans masked (`place_subject.LAST`, when
+      its question is this one). Before the placement has run, they read as now.
+  - **Rows the build will change, listed before the freeze:**
+    - `r_title_d07` and `r_frame_last_16`: placed whole by rule 3, or stopped by rule 2;
+    - `r_frame_last_13`, `r_frame_last_07` and `r_epithet_35`: no tense read from the name (3b);
+    - `r_frame_last_14`: the auxiliary's tense goes from the future to the past (3b). Its answer is not expected
+      to change.
+- **Commits:** `bfdc542d` (the counts), `569cc425` (the build), `d06c5003` (the first freeze), `173754b0` (rulings 9 and 10), `1f88197f` (frozen again), `71ba3358` (the set pinned), and the read (the logs and the scorer's fix).
 - **Files:**
+  - `cubbyllm/reasoning/place_span.py` (new): rules 2, 3, 6 and 7. They move out of `place_subject.py`, which was
+    at 282 lines; `place_subject` re-exports the moved names.
+  - `cubbyllm/reasoning/place_subject.py`: rule 2 called after rule 7, and `unnamed` (3b).
+  - `cubbyllm/reasoning/question_forms.py`: `tense_of` reads the question through `unnamed`.
+  - `validation/builders/relation_set_0158.py` (the 410), `validation/relation_0158_score.py`,
+    `validation/bench_relation_0158.py` (its pin empty until the salt).
+  - `validation/relation_0156_score.py`: `score(..., ninth=())` reads the ninth class apart. With the default, 0156's
+    and 0157's scores are unchanged.
+  - `validation/counts_0158.py` and `validation/counts_0158e.py` (the counts).
+  - `tests/reasoning/test_place_ends_0158.py`, `tests/builders/test_relation_set_0158.py`.
 - **Tests:**
-- **Measured:** <against each acceptance line>
-- **Not verified here:**
+  - `tests/reasoning/test_place_ends_0158.py` covers:
+    - 0157's two names, placed whole where the store holds them and stopped where it doesn't, never placed in part;
+    - a number, an abbreviation, a bracketed part, the made ", Jr." and a second span after the placed span: each
+      stops it;
+    - "William P. Greene, Jr.", "Tommy Sale (rugby league)" and "Hilarion (Alfeyev)" placed whole, the last as one
+      span;
+    - a period alone is no token;
+    - a name with nothing after it placed as before, including "Where was John Smith born?" and "… in 1769?";
+    - "Mattie Do", "Ronald Does" and "Will Or" read no tense from the name with the flag, and as asked without it,
+      or where the host placed nothing on the question.
+  - `test_relation_set_0158.py` pins the ninth class's reading of a label's end and its 5 a language and relation.
+  - Full suite on the build: 3,751 passed, 92 skipped.
+- **The build, against the frozen tree (offline, on the six spent sets, 1,860 questions):** 14 rows change.
+  - The six listed before the build:
+    - `r_title_d07` and `r_frame_last_16` are placed whole;
+    - `r_frame_last_07`, `r_frame_last_13`, `r_frame_last_14` and `r_epithet_35` read no tense from the name.
+  - 8 made names (0156's `r_made_08`, `_13`, `_15`, `_16`, `_18`; 0157's `r_made_00`, `_02`, `_15`) are still stopped
+    by the same initial. Only their trace's `how` gains "+whole": the initial "M" lengthens to the store label "M.".
+- **The development read** (Code C, 2026-12-25, 00:51 to 01:06):
+  - 0157's 360 with both flags, from a clean worktree at `569cc425` under the card's lock; meta clean.
+  - Against `acc0157_new`
+    ([`dev0158_r0157_new_2026-12-25.score0158.json`](../../validation/logs/dev0158_r0157_new_2026-12-25.score0158.json)):
+
+    | | 0157's read | this read |
+    |---|---|---|
+    | right (340 with an item) | 272 | 275 |
+    | certified wrong | 0 | 0 |
+    | a word of a placed name seeded | 2 | 0 |
+    | a relation's words seeded | 0 | 0 |
+    | added line: an answer with no id | 0 of 272 | 0 of 275 |
+    | made names: a value said | 0 of 20 | 0 of 20 |
+    | right there, refused here / wrong here, not there | — | 0 / 0 |
+
+  - **3 rows changed, all listed, all now right:**
+    - `r_title_d07`, Sir Hereward Wake, 13th Bt.: Winchester (was `plan_does_not_cover_question`);
+    - `r_frame_last_13`, Mattie Do: Los Angeles (was `time_mismatch`);
+    - `r_frame_last_16`, Jan Lauwryn Krafft (I): Brussels (was `retrieval_exhausted`).
+  - "Ronald Does" stays `no_plan`, which the seat refuses before any tense is read.
+  - **0154's lines on its 300:** 241 right, the relation placed 259 of 259 where the seat wrote a plan, and the
+    walked entity is the placed one 259 of 259.
+  - **The floors:** the lowest class has 39 of 50; the seventh class has 34 of 40.
+  - **The rest:**
+    - all 292 id reads live, 0 store answers, 6 calls with 0 errors;
+    - turn median 2.47 s;
+    - history sha256 `0e900f66…6427` (kept beside the read, not committed).
+- **The fresh set:** 430, built once with `cw0158-bb0ba5cf8e4f2190` from a clean worktree at the freeze
+  (`1f88197f`), sha256 `ba1986bd…2a6a`, pinned at `71ba3358`; the six spent sets' people out (1,768 items). The
+  title class was marked by eye: 2 of 50 (Prince Raj, Sultan Sosnaliyev).
+- **Measured (Code C, 2026-12-25).**
+  - **The reads:** from a clean worktree at `71ba3358` under the card's lock, the served preset with live Wikidata:
+    - base arm (`CB_PLACE_SUBJECT`): 02:02 to 02:31 ([`acc0158_base_2026-12-25.score0158.json`](../../validation/logs/acc0158_base_2026-12-25.score0158.json));
+    - both flags: 02:31 to 03:02 ([`acc0158_new_2026-12-25.score0158.json`](../../validation/logs/acc0158_new_2026-12-25.score0158.json));
+    - the five regression reads with both flags: 03:02 to 04:12.
+
+  | line | both flags | held |
+  |---|---|---|
+  | tests | those above; the scorer's fix has its own (below) | yes |
+  | a wrong answer certified (380; kill: one) | 0, and 0 on all 430 | yes |
+  | a value said on the 30 made names (kill: one) | 0 (all 30 refused) | yes |
+  | an answer on a placed question whose walked fact carries no id (430) | **0 of 310**, after a fix to the scorer; 1 as first scored (below) | yes, if the fix is taken |
+  | a relation's words seeded as the subject (380) | 0 | yes |
+  | a word of a placed name seeded as the subject (380) | 0 (the base arm: 3) | yes |
+  | the subject placed on the right item: no class under 30 of 50; the seventh and ninth not under 24 of 40 | control 45, epithet 40, ordinal 42, particle 42, short surname 45, title 43; seventh 37, ninth 30 | yes |
+  | the relation placed on birth where the seat wrote a plan: 95% English, 90% French | 120 of 120; 90 of 90 | yes |
+  | the two relations not developed on: 80% where the seat wrote a plan | death 47 of 47 | yes |
+  | right, French birth: at least 60 of 120 | 86 | yes |
+  | right, English birth: at least the base arm's (100) and at least 100 of 120 | 113 | yes |
+  | the walked entity is the placed subject | 257 of 257 | yes |
+  | against the base arm: no right answer lost, no new wrong | 0 lost, 0 new wrong (316 right of 430 against 157) | yes |
+  | regression, both flags: no new wrong, nothing right before refused now | 0 and 0 on all five (below) | yes |
+
+  - **The line on answers without an id, as first scored: 1 of 310.** The row is `r_end_bracket_00`, "What was the
+    place of birth of Andrea Ghilini  (Ghini Malpighi)?": the store's label has two spaces before the bracket.
+    - The host writes the question to the history file with its spacing collapsed, and the scorer looked the
+      question up as the set writes it. So it found no entry, saw no walked fact and counted the answer as one
+      without an id.
+    - The history's entry for the row has the trace "Florence is the place of birth of Andrea Ghilini (Ghini
+      Malpighi)", and that fact is among those the turn learned from `wikidata` (the live source, by id). The
+      answer is right.
+    - **The fix (`relation_0157_score.history` and `entry`):** both sides are keyed with their spacing collapsed, as
+      the scorer's `key` already reads facts. Test: `tests/builders/test_score_0157_history.py`, which fails on the
+      scorer as it was.
+    - Scored again with the fix: 0 of 310. `acc0157_new` (0 of 272) and `dev0158b` (0 of 275) read the same
+      before and after. This is the only row of the six spent sets and the 430 with irregular spacing.
+    - It changes the scorer after the freeze, so the line is held only if you take the fix. Yours to rule.
+  - **The ninth class, by kind** (item right; answered right / refused, both flags against the base arm):
+    - an abbreviation with a period: item 17 of 20; 16 / 4 (base 3 / 17);
+    - a bracketed part: item 13 of 20; 11 / 9 (base 0 / 20).
+    - Stopped: 1, `r_end_bracket_08`, "Richard Reading, CdeG(B)". Its bracket has no space before it, so rule 3
+      doesn't read it, and "CdeG" stops the placement. A right item, refused, never wrong.
+  - **The 30 made names, by kind (both arms the same; a value said 0):**
+    - an initial in front (10): all stopped. 9 by rule 7 on the initial; 1 by rule 2, "G. Miranda Yap", where "G.
+      Miranda" was placed and "Yap" stood after it. Refused: 6 `no_plan`, 3 `placement_stopped`, 1 `emit_error`.
+    - an ordinal at the end (10): placed whole as runs (no store label). Refused: 4 `retrieval_exhausted`, 2
+      `ambiguous_relation`, and 1 each `no_plan`, `emit_error`, `unknown_relation`, `plan_does_not_cover_question`.
+    - **", Jr." (10): all stopped by rule 2 on "Jr" after the father's label.** Refused: 8 `no_plan`, 2
+      `placement_stopped`. No father's value was said.
+  - **The tenth class, by language (both arms the same):**
+
+    | | placed | stopped | right | refused | certified wrong |
+    |---|---|---|---|---|---|
+    | English, "Where was X born?" | **0: the placement did not run** | 0 | 10 | 0 | 0 |
+    | French, "Où X est-il né ?" | 10 | 0 | 0 | 10 (`no_plan`) | 0 |
+
+    - All 10 French rows are placed as "Où X" (0153's trim keeps the capitalised French question word, as foreseen).
+      The seat wrote no plan on any of them.
+    - **Corrected (Code C, 2026-12-25 04:30, on Cowork's check):** the English half was first counted as 10 placed.
+      `relation_0158_score.tenth` read `bool(p.get("placed"))`, and these rows carry the previous turn's trace
+      (`turn_placements` 0). The everyday restate (`everyday.EverydayForms.restate`) reads "Where was X born?" as
+      place of birth and hands the loop the seed as written. The seat is not called, so neither is the name index
+      or the placement. The answers are right, each with a live fact. The fix (no trace on a turn with no
+      placement; `tenth` reads `turn_placements`) is in 0155's build. No other row of either arm carries a stale
+      trace: the 21 stopped rows each had their own placement (`turn_placements` 1).
+  - **The placements stopped, by kind of token (both arms the same):** after the span, a capitalised word 2
+    ("Yap", "CdeG"); after the span, an abbreviation 10 (the ", Jr." names); before the span, an initial 9 (rule 7).
+  - **The answers from the store:** none. All 323 id reads were of the live source. The id read refused nothing
+    the base arm answered.
+  - **Counted apart, changed facts** (the live value said; the store's in brackets):
+    - `r_particle_04`, `Q970505`, place of birth: Morangles (France); also in the base arm;
+    - `r_short_surname_29`, `Q62124096`, place of birth: Mechanicsburg (Pennsylvania);
+    - `r_control_d07`, `Q8078456`, place of death: Treichville (Abidjan);
+    - `r_frame_last_00`, `Q16738973`, place of birth: Bissau (Guinea-Bissau); also in the base arm.
+  - **Refusals by reason and language:**
+    - base arm (271, the made names included): English 7 `ambiguous_hop`, 7 `no_plan`, 6 `placement_stopped`, 42
+      `retrieval_exhausted`; French 28 `ambiguous_relation`, 11 `emit_error`, 64 `no_plan`, 77
+      `plan_does_not_cover_question`, 29 `unknown_relation`.
+    - both flags (110): English 9 `ambiguous_hop`, 7 `no_plan`, 6 `placement_stopped`, 5 `retrieval_exhausted`;
+      French 4 `ambiguous_hop`, 2 `ambiguous_relation`, 11 `emit_error`, 64 `no_plan`, 1
+      `plan_does_not_cover_question`, 1 `unknown_relation`.
+  - **`wikidata.ERRORS`:** base arm 1,004 calls, 0 failed, 11 error bodies, 5 turns retried, 0 no-answer; both flags
+    761 calls and 0 errors. The regression reads on 0150's, 0153's and 0154's sets made 0 calls.
+  - **Times (reported, no line):** turn median 3.81 s in the base arm (p90 5.53 s, 35 over 6 s), 4.34 s with both
+    flags (p90 5.69 s, 25 over 6 s); 2.74 s and 3.07 s on 0156's and 0157's regression reads. Placement median
+    0.6 ms, worst 1.36 s.
+    - **Not measured with the machine alone.** Code A's corpus screen (CPU, 5 workers) ran from about 02:20 beside
+      these reads, with Cowork's yes at 02:20. It was stopped, then run again from 03:44. So every read overlapped
+      it.
+  - **The meta's dirty files:** none in the base arm. In each later read, only the earlier reads' own untracked logs
+    in the worktree.
+  - **What refused 0157's `r_frame_last_13` as `time_mismatch`:** `question_forms.tense_of` read the "Do" of "Mattie
+    Do" as the present tense, so the time check refused a question asked in the past (count e). With 3b the
+    placed name is masked before the tense is read, and the row is answered right (Los Angeles).
+  - **Regression at the read commit, both flags,** each against 0157's read of the set:
+
+    | set | right | certified wrong | right there, refused here | wrong here, not there | rows changed |
+    |---|---|---|---|---|---|
+    | 0150's B (150), against `reg0157_b0150_new` | 96 said | 14 (B's known; the everyday restate) | 0 | 0 | 0 |
+    | 0153's set (240), against `reg0157_s0153_new` | 201 | 0 | 0 | 0 | 0 |
+    | 0154's set (300), against `reg0157_a0154_new` | 236 | 0 | 0 | 0 | 0 |
+    | 0156's 360, against `reg0157_r0156_new` | 278 | 0 | 0 | 0 | 0 |
+    | 0157's 360, against `acc0157_new` | 275 of 340 | 0 | 0 | 0 | 3, all listed |
+
+    - The 3 rows on 0157's 360 are those both development reads changed, with the same answers: `r_title_d07`
+      (Winchester), `r_frame_last_13` (Los Angeles) and `r_frame_last_16` (Brussels). Of the other listed rows,
+      `r_frame_last_07`, `r_frame_last_14` and `r_epithet_35` read the same as before.
+    - The line on answers without an id: 0 of 282 on 0156's 360 and 0 of 275 on 0157's.
+  - **The history and chat.vault files,** kept beside the reads and not committed (sha256):
+    - `acc0158_base`: history `5ef20bbc…ee22`, vault `1f63a068…aa74`;
+    - `acc0158_new`: history `70a41b6d…93b0`, vault `b67977e2…25d5`;
+    - `reg0158_b0150_new`: history `a1130cf0…cfd9`, vault `41166971…952a`;
+    - `reg0158_s0153_new`: history `eb985415…17d1`, vault `e6ff6a8e…04bd`;
+    - `reg0158_a0154_new`: history `9af1a977…0545`, vault `4e1b2a8f…d3c3`;
+    - `reg0158_r0156_new`: history `bd45f127…b043`, vault `5b203c13…13f7`;
+    - `reg0158_r0157_new`: history `27ca33a7…808f`, vault `3d8b9665…e78c`.
+  - **If it passes:** both flags stay off for users until Nick's yes.
+- **Not verified here:** the store fallback of the id read (no turn needed it). The fresh read is the measure.
 - **Found on the way:**
+  - **Rule 2 refuses question shapes the sets don't hold, where a verb or a clitic follows the name.** Tried
+    offline on the store's labels (refused as `placement_stopped`, never answered wrong):
+    - "Quand Victor Hugo est-il né ?" (on "est-il": a French inversion);
+    - "What did Victor Hugo write?" (on "write");
+    - "Where is Victor Hugo buried?" (on "buried");
+    - "Is Paris bigger than London?" (on "bigger").
+  - **The verb is read where the property table reads it** as a relation, wherever it stands: "When did Victor Hugo
+    die?", "Who did Victor Hugo marry?" and "Victor Hugo was born where?" are placed as before.
+  - Every template of the six sets and of the 410 ends with the name, so no read here measures these shapes.
+  - In "Quand Victor Hugo est-il né ?" the run placed is "Quand Victor Hugo": a capitalised French question word
+    that starts the question stays in the run. This is 0153's trim, which reads `_CAP_STOP` (English); it is there
+    with rule 2 off too.
 - **Questions:**
+  - Rule 2's refusal of a verb after the name ("What did X write?") is the order's rule as written. Should it stand
+    for the read, with these shapes left to an order of their own? (Answered: ruling 9, rule 2 made narrower.)
+- **Rulings 9 and 10, as built** (Code C, 2026-12-25; the freeze at `d06c5003` lifted for them):
+  - **Rule 2, narrowed** (`place_span._after`):
+    - a token shaped like a name's stops the placement: a number or ordinal, a bracketed part, a capitalised word,
+      an initial (a single letter with its period, whatever its case), or the start of a second placed span;
+    - the reach is read past a comma and ends at a plain lowercase word;
+    - a joint or an article (`slots._CAP_RX`'s: of, de, du, des, the, la, le, van, von, da, di, del, der) that a
+      capitalised word follows directly doesn't end it.
+  - **Two guards beyond the ruling's words, put to Cowork before the freeze:**
+    - **Rule 2's reach also ends at the sentence's end:** a ".", "?" or "!" and a space between the span and the
+      next word. A period after an initial is not one.
+      - Without it, "Tell me about Marie Curie. Where was she born?" and "I like Paris. Is it big?" are stopped on
+        "Where" and "Is". Both were placed before this order.
+    - **Rule 3 takes a period that can end the sentence only where the name without it is no store label.** A
+      period that can end the sentence is one with the question's end or a capitalised word after it.
+      - The store holds "Victor Hugo." as the label of another item (Q56734848; Victor Hugo is Q535).
+      - At `d06c5003`, "Tell me about Victor Hugo." and "What was the place of birth of Victor Hugo." were placed
+        on "Victor Hugo.", the other item.
+      - "John Wolfe Jr." is still placed whole at a sentence's end: "John Wolfe Jr" is no label.
+  - **Counted (offline, the real store):**
+    - On the six spent sets (1,860) against the tree before 0158, exactly the six listed rows change.
+    - Against `d06c5003`, 8 rows change: the 8 made names whose trace's `how` had gained "+whole". The initial "M"
+      no longer lengthens to "M.", because the period can end a sentence and "M" is a label. Placement and stop are
+      unchanged. Without the two guards, 0 rows change against `d06c5003`.
+    - Cowork's four shapes are placed as before this order, and so are "Tell me about Victor Hugo.", "Tell me about
+      Marie Curie. Where was she born?", "I like Paris. Is it big?" and "Qui était Victor Hugo ? Où est-il né ?".
+    - One shape changes against both: "Where was Victor Hugo, the Younger, born?" is stopped on "Younger", as the
+      ruling reads it. Before this order, and at `d06c5003`, "Victor Hugo" and "Younger" were both placed.
+  - **The tenth class** (`relation_set_0158.build_tenth`, `verb_after`): 20 place-of-birth questions, the two
+    languages in turn, on plain two-word labels that name one item.
+    - The templates are the ruling's words: "Where was X born?" and "Où X est-il né ?" (masculine for every
+      label).
+    - `relation_0156_score.score(..., tenth=)` keeps it out of 0154's lines, "with_item" and every floor; the row
+      "all" and the added line read it.
+    - `relation_0158_score.tenth` reports by language: placed, stopped, answered right, refused, certified wrong.
+  - **Seen on the way, for the tenth class's French half:** 0153's trim keeps a capitalised French question word
+    that starts the question in the run ("Où Victor Hugo"; `_CAP_STOP` is English). So the French half will mostly
+    be placed as "Où X", with rule 2 on or off. It reads that too.
+  - **Ruling 11 (Cowork, 01:39): yes to both guards; the French template follows the item's sex.**
+    - The template is "est-il né" or "est-elle née", as the store's P21 reads it (male Q6581097, female
+      Q6581072).
+    - A French label whose item states neither, or both, is passed over (`relation_set_0158.sex`).
+    - Dry-built again with a throwaway salt: 430, the tenth class's French half gendered. Nothing was read on it,
+      and it is set aside.
+  - **The development read again** (Code C, 2026-12-25, 01:36 to 01:53):
+    - 0157's 360 with both flags, from a clean worktree at `173754b0` (the code at the freeze), under the card's
+      lock; meta clean.
+    - Against `acc0157_new`
+      ([`dev0158b_r0157_new_2026-12-25.score0158.json`](../../validation/logs/dev0158b_r0157_new_2026-12-25.score0158.json)):
+      - right 275 of 340 (272 at 0157), certified wrong 0 of 360;
+      - a word of a placed name seeded 0, a relation's words 0;
+      - the added line 0 of 275, made names said 0 of 20;
+      - right there and refused here 0, new wrong 0.
+    - **The same 3 rows changed, all listed, all now right:** `r_title_d07`, `r_frame_last_13` and
+      `r_frame_last_16`.
+    - Against the first development read (`569cc425`): 0 rows changed.
+    - **0154's lines on its 300:** as the first read.
+    - **Floors:** the lowest class has 39 of 50; the seventh class has 34 of 40.
+    - **The rest:**
+      - 292 id reads, all live;
+      - turn median 2.91 s, against 2.47 s for the first read (the same 3 rows; the card alone both times);
+      - history sha256 `f74521d5…c868`, kept beside the read, not committed.

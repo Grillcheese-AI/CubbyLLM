@@ -221,3 +221,294 @@ matches the score files on every line but one, which the score files don't hold 
 - **Not verified here:**
 - **Found on the way:**
 - **Questions:**
+- **Item 1, the counts and the causes (2026-12-24, before anything is built).** From `validation/counts_0156.py`,
+  log `validation/logs/counts_0156_2026-12-24.json`. Offline, with the real property table and the real store, and
+  no seat or walk. The seat's plan is each read's own. The subject is the read's seed where it ran with
+  `CB_PLACE_SUBJECT=1` (0153's and 0154's reads); for 0150 and 0152 it is 0153's placement run on the question.
+  The simulation reproduces the two reads that ran the hook: 0 conflicts on 0153's set and 12 on 0154's.
+  - **a. Every conflict on the spent sets: 13 under today's rule, 1 under the narrower one.**
+
+    | set (read) | the hook's case | conflict today | conflict under 0156 |
+    |---|---|---|---|
+    | 0150 (`loop_wrongs_0150_served`) | B: 150 not reached (the everyday restatement, as the both-flags read shows); A: 188 placed, 29 no plan, 23 several hops | 1 | 1 |
+    | 0152 (`tier_0152`) | 52 placed, 102 `no_item`, 52 several hops, 3 stopped, 1 form | 0 | 0 |
+    | 0153 (`subject_0153`) | 209 placed, 30 no plan, 1 several hops | 0 | 0 |
+    | 0154 (`acc0154_base`) | 253 placed, 44 no plan, 1 stopped, 1 form, 1 several hops | 12 | 0 |
+
+    - **The 12 (0154):** French "lieu de décès", where the seat wrote "mort". That is only an alias (of P8032,
+      "victim"), and it isn't in the question. The narrower rule makes no conflict, and P20 is used.
+    - **The 1 (0150, "Quel était le lieu de naissance de Darvin Ham ?"):** the seat wrote "nom de naissance", the
+      label of P1477 (birth name), against P19 placed. A label against a label stays a refusal under both rules.
+      Without the hook it was refused too (`plan_does_not_cover_question`).
+    - No seat wording that is an alias appears in its question, so that cell is empty. No wording would become a
+      new conflict under the narrower rule: there is no row where a wording names several properties today and
+      one of them, a label, isn't the placed one.
+    - 0152's questions were never read with both flags, so its row assumes the hook is reached. 0152's B
+      questions are the same kind as 0150's ("What is the capital of X?"), which the restatement takes. Its 102
+      `no_item` are state names that name several items exactly in the store.
+  - **b. Where the three names were cut, and by which rule.** All three cuts are made by the capitalised-run finder
+    (`slots.NameIndex`, read raw by `place_subject.place`) and its frame words. In all three, the whole name is a
+    label in the store, so trying it whole first places it.
+    - **"Bradford How":** the run "Bradford How" loses "How" from its end. "how" is in `_CAP_STOP`, and the trim
+      takes frame words off both ends. `_widen` never ends a span on a frame word, so the whole is never looked up.
+      Placed: "Bradford".
+    - **"A. J. Cole III":** the period ends each one-letter run. "A" alone is trimmed away ("a" is in `_CAP_STOP`,
+      and in `FRAME_FR`), leaving the runs "J" and "Cole III". The join fails ("J. Cole III" is no label), and
+      `_widen` never starts a span on a frame word. Widening "J" finds **"J. Cole", the label of another person**.
+      Placed: "J. Cole" and "Cole III"; the seat seeded "j cole".
+    - **"A. Lee Bentley, III":** "A" is trimmed the same way, and the comma splits off "III". Placed: "Lee
+      Bentley" and "III".
+  - **c. The store's people with a page** (rank-0 labels): 1,971,781 English and 1,656,219 French. Labels by where
+    a frame word stands (the placement's own set, `place_subject._frame()`), and a sample of 200 each placed today
+    in "What was the date of birth of X?" / "Quelle était la date de naissance de X ?" with the real store:
+
+    | class | English | placed whole today (of 200) | French | placed whole today (of 200) |
+    |---|---|---|---|---|
+    | a frame word first | 5,353 | 134 | 3,891 | 148 |
+    | a frame word last | 2,073 | **33** | 985 | **46** |
+    | a frame word inside | 87,478 | 197 | 67,889 | 198 |
+    | a one-letter initial first | 18,521 | 191 | 12,616 | 185 |
+
+    - **The words that do it.** First: "a" (an initial "A."), "les" (the given name Les), "d", "l", "the", "i",
+      "he". Last: **"i" (1,146 English labels: the regnal "I", as in "Charles I")**, "d", "he" and "an" (the surnames
+      He and An), "so", "list", "say". Inside: "de" and "of", the joints `_CAP_RX` already keeps; they are rarely cut.
+    - An initial cuts only when its letter is a frame word (A, I, D, L). Most initials ("J.", "M.") stay whole.
+    - **For the seventh class, I suggest drawing from "a frame word first or last"**: up to 7,426 English and 4,876 French
+      labels (a label with both is counted twice), with 26-84% of the sample cut today. Taking "inside" as well would add 155,367 labels that stay whole
+      (2 or 3 in 200 cut) and leave the class about not at risk. 40 is 10 a language and relation, as written.
+      The order's class definition is Cowork's.
+- **Items 2 and 3, built (2026-12-24), and the counts before the freeze.**
+  - **The conflict, made narrower** (`place_relation.seat_names`, under `CB_PLACE_RELATION`). The seat's wording
+    names, for a conflict: its labels; else its aliases, when the question holds the wording (Cowork's ruling 2);
+    else nothing. Tests: an alias the question lacks makes no conflict, and the placed property is walked; an alias
+    the question holds conflicts; a label against a label refuses.
+  - **A name tried whole** (`place_subject._whole`, rule 6 in the module doc, under `CB_PLACE_SUBJECT`). **It is not
+    the mechanism as ruled, and Cowork should say yes or no to the change.** The ruling tries the whole spans first,
+    before the runs are trimmed. The first build (`84fe2149`) did that. The first count on the spent sets placed a
+    wrong item in 6 rows where 0153 was right, and a probe found a seventh:
+    - "of Belgium", "of Hungary", "de Cuba", "de Salvador" (0150 and 0152, "What is the capital of Belgium?"): spans
+      that end the question are tried whatever their case, and "of Belgium" is a store label.
+    - "gouvernement de Côte d'Ivoire" (0152's `h_current_023`): it ends the question too. The table holds no "chef
+      du gouvernement" (P6's French label is "chef ou cheffe de l'exécutif"), so the question's own relation reads
+      as "chef" alone, and nothing bars "gouvernement".
+    - "Buenos Aires", the city, for "What is the capital of province de Buenos Aires?" (my probe; 0150's
+      `b_current_063` asks it in French). A shorter capitalised label tried first beats 0153's own widening, which
+      places "province de Buenos Aires".
+    - So rule 6 now **lengthens** what 0153 placed, and never replaces it. Each placed span is lengthened to the
+      longest span holding it, up to 8 words, that is a store label. That span must start and end on a capitalised
+      word and hold no word of the question's own relation, or it must end the question, whatever its case, and
+      hold no word the table reads as a relation. It never starts with a joint, and only " ", ". ", ", " or a
+      nickname's quotes lie between two of its words. Spans held in another are dropped, and so is a span placed
+      twice.
+  - **Rule 7, the name word beside** (`place_subject._beside`), as ruled. A capitalised word or a one-letter initial
+    directly beside a placed span stops the placement: a space or quotes between them, or an initial's ". ". A frame
+    word that starts the question ("Was Napoleon born in Corsica?") is not a name word. Stopped, nothing is placed,
+    the index isn't offered, and `LAST` records the span and the word. A name the store lacks, with an ordinal
+    behind it ("Bradford How II"), is one run that 0153 already kept whole. It names no item, so it is refused
+    downstream; it isn't a stop.
+  - **The counts** (`validation/rules_0156.py`, log `validation/logs/rules_0156_2026-12-24.json`). The placement
+    alone, offline, on the real store. A placement is right when its one span names the asked item
+    (`relation_store().items`).
+
+    | set | questions | as asked: 0153 right, 0156 right | lower case: 0153 right, 0156 right | lower case: wrong item, 0153 and 0156 | right placements rule 7 stops |
+    |---|---|---|---|---|---|
+    | 0150 | 390 | 390, 390 | 385, 388 | 1, 0 | 0 |
+    | 0152 | 210 | 206, 206 | 206, 206 | 2, 2 | 0 |
+    | 0153 | 240 | 240, 240 | 240, 240 | 0, 0 | 0 |
+    | 0154 (acceptance) | 300 | 297, **300** | 295, **300** | 1, 0 | 0 |
+
+    - **Rule 7 stops no right placement** on the four sets (1,140 questions).
+    - **As asked, rule 6 changes three rows, all three to right:** "Bradford How", "A. J. Cole III" and "A. Lee
+      Bentley, III" are placed whole.
+    - **In lower case, rule 6 adds no wrong item and removes two:** "kingdom" for "kingdom of mrauk u" (0150) and
+      "bradford" for "bradford how". It also places 6 names whole that 0153 split ("princess lida of thurn and
+      taxis", "mircea ii le jeune", "guillaume d'aigrefeuille le jeune", "a. j. cole iii", ...). Left:
+      - two lower-case wrong items, the same under 0153: "kalmar" for "union de kalmar" and "malte" for "état de
+        malte". The table reads "union" and "état" as relations before "de".
+      - "federated states of micronesia" and "free city of danzig", split under both.
+      - "united states", nothing under both.
+    - **Pre-existing, the same under 0153 and 0156, for Cowork:** 0152's French "Qui est le chef du gouvernement de
+      Lituanie ?" (and Libye, Serbie, Singapour) places "gouvernement de Lituanie", a store label for the
+      government. 0153's `_widen` goes left over it for the reason given above. This is the case `_widen` was built
+      for ("province de Buenos Aires"), and no word of the question tells the two apart. 0152 isn't among the
+      regression reads, and the flag is off for users. I've left it.
+  - **Rules written after a row was seen:**
+    - a span never starts with a joint ("of Belgium");
+    - rule 6 lengthens and never replaces ("gouvernement de Côte d'Ivoire", "province de Buenos Aires");
+    - a span that ends the question, in any case, holds no word the table reads as a relation ("gouvernement de
+      côte d'ivoire");
+    - the masked run that ends the question doesn't bar ("Charles I", "Ercole Procaccini le Jeune", both my
+      probes: the mask reads "I" and "Jeune" as relations, and barring them left "Ercole Procaccini", the father);
+    - a nickname's quotes are read through, between the words of a name and beside it (0153's `s_ordinal_30`,
+      Herman "Roscoe" Ernest III; without it, rule 6 also placed "Ernest III", another person);
+    - a span placed twice is placed once (0153's `s_title_24`).
+    - Rules written before any count: the 8-word cap, ", " read through ("A. Lee Bentley, III"), and the frame word
+      that starts the question.
+- **The development read (2026-12-24, 17:32-17:50, on the card).** 0154's acceptance set (spent), both flags, from
+  a clean worktree at `84d3545a`. Log `validation/logs/dev0156_acc0154_new_2026-12-24.jsonl`, scored by
+  `validation/relation_0156_score.py` against the afternoon's both-flags read, `acc0154_new_2026-12-24`.
+  - **236 right against 223,** 0 certified wrong, the 3 changed facts as before. 0 right lost and 0 new wrong.
+  - **No conflict left:** the 12 French "lieu de décès" are answered.
+  - **The three names:** "Bradford How" is answered. "A. J. Cole III" and "A. Lee Bentley, III" are placed whole
+    and right, and then the seat writes no plan (`emit_error: unknown slot $N1`, `no_plan`); both were refused
+    before.
+  - **0154's lines:**
+    - relation placed on 120/120 English and 86/86 French birth plans, and 48/48 death plans;
+    - French birth right 81, English birth right 108;
+    - walked = placed 254/254;
+    - no inner-word seed, no relation seed.
+  - The `$N1` refusals (11) were in the afternoon's read too (10): the seat writes a number slot on French date
+    questions.
+  - **Time, with Code A's pilot on 6 CPU threads:** turn median 3.34 s (afternoon 3.16 s), p90 3.65 s, 1 turn over
+    6 s (afternoon 1). The read took 17 min against 16. Network: 41 calls, 0 failed, 0 API errors.
+  - **0092's ask budget** (`CB_ASK_BUDGET`) is off in the served preset and in the bench, so no ask can go past
+    it. Turns over 6 s are reported as the stand-in.
+- **Class 8 checked before the freeze (Cowork, 17:36 and 17:54).** `validation/made_place_0156.py`: the made names of
+  `build_made` with a throwaway salt, read through the subject placement alone, offline. Logs
+  `validation/logs/made_place_0156_dry_before_2026-12-24.json` and `..._dry_2026-12-24.json`.
+
+  | made name | as asked | in lower case, before the fix | in lower case, after |
+  |---|---|---|---|
+  | an initial in front (10) | nothing placed: rule 7 stops all 10 | **6 placed on the near item**, 4 several spans | nothing placed: 10 |
+  | an ordinal behind (10) | the whole made name placed, no item: 10 | 10 several spans ("doug mattis" and "ii") | nothing placed: 10 |
+
+  - **The fix (rule 7, under `CB_PLACE_SUBJECT`).** An initial before a placed span stops it whatever its case
+    ("n. alice hirose"). Two placed spans with only a space or quotes between stop it too (`_adjacent`): in a
+    question typed without capitals, the store's label "ii" beside "doug mattis" is the name going on.
+  - **On the four spent sets it stops no right placement,** as asked or in lower case: all counts unchanged
+    (`rules_0156_2026-12-24.json`, rerun).
+  - **The typo rule Cowork proposed (a typo hit holds only between names of the same number of words).** The store
+    can say it: each hit carries the label it matched (`key`), so the host can compare the word counts. But no
+    answer path reads a typo hit today: `labels_fn` takes exact hits, `relation_store().items` exact or folded,
+    `wd_store_world` never the typo path, and the live source resolves a name only on an exact label or alias. The
+    board's audit search alone shows typo hits. So the right placements that come from a typo hit on the spent
+    sets are 0 by construction. `tests/serve/test_store_client_no_typo.py` pins it. The rule has nothing to guard
+    yet, and goes where a typo hit is first read.
+- **Acceptance (2026-12-24, 18:13-19:37 on the card, Code A's pilot on 6 CPU threads).** The 360 (sha256
+  `1d7fe990…e2e0`) read from a clean worktree at `a1ff2197` (the freeze `1b2dc033`; only `validation/` after it),
+  the base arm (`CB_PLACE_SUBJECT`) then both flags, scored by `validation/relation_0156_score.py` (the new arm
+  `--against` the base). Logs `validation/logs/acc0156_{base,new}_2026-12-24.{jsonl,meta.json,score0156.json}`. The
+  `dirty: true` in the new arm's and the regression reads' meta is the base arm's own untracked logs: no tracked
+  file changed (`git diff` empty).
+
+  | line (on the 340, the eighth class apart) | base arm | both flags | held |
+  |---|---|---|---|
+  | **a wrong answer certified (kill: one)** | 1 | **1** (the same row) | **no, as the scorer counts it** (below) |
+  | a relation's words seeded | 0 | 0 | yes |
+  | **a word of a placed name seeded** | 4 | **4** (the same rows) | **no** (below) |
+  | subject on the right item, floor 30 of 50 / 24 of 40 | 45, 43, 41, 41, 46, 46; seventh 27 | the same | yes |
+  | relation placed, birth plans: English / French | 0 / 0 | 119 of 120 (99%) / 94 of 94 | yes |
+  | relation placed, death plans (0154's scorer) | 0 | 49 of 49 | yes |
+  | French birth right (60) | 5 | 89 | yes |
+  | English birth right (100, and the base's) | 97 | 114 | yes |
+  | walked = placed (`seed == normalize(placed)`) | 293 of 293 | 293 of 293 | yes |
+  | against the base: right lost / new wrong | | 0 / 0 | yes |
+  | **eighth: a value said (kill: one)** | 0 | **0**: 20 refused, 0 asked back | yes |
+
+  - **The certified wrong: "What was the place of death of Hugh Despenser the Younger?" -> "Hereford England"**
+    (`r_epithet_d04`, Q711383). The store's value is Q204720, Hereford, and the store world's row says "Hereford".
+    The fact walked is another world's: `Hereford England is the place of death of Hugh Despenser The Younger` (a
+    lookup hop, the subject cased "The Younger", as no store label is; no fetch). "Hereford England" names the
+    right city, but it isn't among its names in the store, so `value_right` (0150's, unchanged) counts it wrong.
+    It is in both arms, so neither flag made it. **As the line is written, it is the kill.** Whether the answer is
+    wrong is Cowork's ruling, not mine. I haven't traced which world holds the name "Hereford England".
+  - **The inner-word seeds: `planner.normalize` strips a leading "the", "a" or "an",** and the seed is the
+    normalized placed name. "The Kiffness" -> `kiffness` (answered right, Johannesburg). "An Zhaoqing" -> `zhaoqing`,
+    "A. Nesamony" -> `nesamony`, "A Nyein Phyu" -> `nyein phyu`: all three refused. No wrong answer came of it; the three were lost
+    at the seed, not at the placement. Each was placed whole (`runs+whole`). The strip predates 0153 and is the same in both arms; the seventh class's frame-first half is
+    built on exactly the words it strips. The made row "M. Gunjan Walia" (stopped, nothing placed) was seeded "m"
+    by the seat itself and refused (it is outside the 340).
+  - **The made names:** the 10 initial-made are stopped (`runs+stopped`) and refused (6 `no_plan`, 2 `$N1`, 2
+    `retrieval_exhausted`). The 10 ordinal-made are placed whole, naming no item, and refused
+    (`retrieval_exhausted` 4, `no_plan` 3, `ambiguous_relation` 2, `unknown_relation` 1).
+  - **Changed facts, counted apart.** Base 3; both flags 4:
+    - `r_ordinal_00` Q4803651: Kōchi-shi against Kōchi Prefecture;
+    - `r_title_20` Q7244767: Akasaka-ku against City of Tokyo;
+    - `r_title_37` Q62938826: The Portland Hospital against Portland Hospital;
+    - `r_short_surname_34` Q94089598: 1962-04-28 against 29 April 1962.
+  - **Reported, no line:**
+    - **Refusals, both flags:** en `retrieval_exhausted` 8, `ambiguous_hop` 5, `no_plan` 4; fr `no_plan` 45,
+      `emit_error: unknown slot $N1` 9, `ambiguous_hop` 5, `ambiguous_relation` 3, `unknown_relation` 1.
+    - **Refusals, base:** en `retrieval_exhausted` 31, `ambiguous_hop` 5, `no_plan` 4, `unknown_relation` 1; fr
+      `plan_does_not_cover_question` 73, `no_plan` 45, `ambiguous_relation` 28, `unknown_relation` 19, `$N1` 9.
+    - `no_plan`: fr 45, en 4 in each arm. `relation_conflict` left: 0.
+    - **Network** (the bench's `net`, `wikidata.ERRORS`): base 733 calls, 0 failed, 2 errors (`r_epithet_06`,
+      `r_frame_first_16`, both refused); both flags 669 calls, 0 failed, 0 errors.
+    - **Times:** turn median 4.46 s base, 4.27 s both flags; p90 5.35 / 4.98 s; over 6 s 12 / 5; worst 22.2 /
+      15.3 s. The placement: median 0.5 ms, worst 497 / 397 ms. Code A's pilot shared the CPU throughout.
+  - **The seventh class in lower case, offline through the placement** (`validation/lower7_0156.py`, log
+    `lower7_0156_2026-12-24.json`): 35 of 40 placed whole, 0 cut, 5 nothing placed ("do muoi", "les
+    champelovier", "a. nesamony" (stopped: rule 7's lower-case initial), "d. ramanujam", "cuilian he"). As asked:
+    40 of 40 whole.
+- **Regression at the frozen commit, both flags,** each scored by `relation_0154_score.py --against` 0154's own
+  both-flags read of the set (logs `validation/logs/reg0156_{b0150,s0153,a0154}_new_2026-12-24.*`):
+
+  | set | right | certified wrong | right there, refused here | wrong here, not there |
+  |---|---|---|---|---|
+  | 0150's B (150), against `dev0154_b0150_new` | 96 said | 14 (B's known 5 + 9) | 0 | 0 |
+  | 0153's set (240), against `dev0154_s0153_new` | 201 | 0 | 0 | 0 |
+  | 0154's set (300), against `acc0154_new` | 236 (223) | 0 | 0 | 0 |
+
+  - **The three cut names, listed:** "Bradford How" is answered now (1977-06-22). "A. J. Cole III" and "A. Lee
+    Bentley, III" are placed whole and right, and the seat writes no plan (`$N1`, `no_plan`): refused, as before.
+  - Times: 0153's set median 3.42 s, 1 over 6 s; 0154's set 3.34 s, 1 over 6 s; B 0.27 s (the host's table).
+- **What I read from it:** both flags do what was asked (275 right against the base's 141 on the 360, 236 against 223 on 0154's set;
+  0 lost; no conflict left; the eighth class says nothing). The order doesn't pass as written on two lines, and
+  both of the rows were there before 0156:
+  - the one certified wrong is a right city under another world's name;
+  - the four inner-word seeds are `normalize`'s article strip.
+  - Both flags stay off for users in any case.
+- **Cowork's five asks after the verdict (20:07), all offline.**
+  1. **The walked line.** The history files were kept, in the frozen worktree. Put beside the reads, they make
+     the frozen scorers count the line; nothing else in the score files changes. Scores recommitted.
+     - **Counts:** both flags 262 of 262 walked = placed; base 168 of 171. The base's 3 walked a relation word
+       into the entity, all refused ("nazianzus the elder", "birth of emmy the great", "birth of pierre le gros
+       the younger").
+     - **Regression reads:** 149/149, 210/210, 254/254.
+     - **The history files** (2-8 MB each, not committed, as no read's was), sha256:
+       - `acc0156_base` `45360f15…e7a9`; `acc0156_new` `bf08a4ed…9bbf`;
+       - `reg0156_a0154_new` `dabcdc24…53d8`; `reg0156_b0150_new` `2be5ec82…489e`; `reg0156_s0153_new` `f49f74f5…d654`;
+       - `dev0156_acc0154_new` `9b1013cc…c456`.
+  2. **The "Hereford England" row is wikikg's** (the wiki world, `$CUBBY_DATA/wikikg/triplets.parquet`, the Hub's
+     `AutomatedScientist/wikikg-trajectories`, MIT).
+     - The triple is `HughDespenserTheYounger DIED_IN HerefordEngland`; the world splits the CamelCase into the
+       template fact.
+     - **Size:** 365,923 triples (121,041 subjects, 2,902 relations), built into 551,661 facts with the inverses
+       (the boot log).
+     - **Why it came before the store:** the bench's `served` row mounts no store world for the walk
+       (`CB_WD_STORE` off, as in the served preset). With `--ask` the walk's world is the wiki world, which
+       `cli.py` mounts by default, then the live source. The store serves only the two placements. The relation
+       placed by id (P20) is checked against the store, but the walk goes by the wording, and wikikg's rows carry
+       no ids. A hit there ends the walk before the live source is asked.
+     - **With both flags off the path is the same:** neither flag touches the world chain.
+     - **The base arm's 10 answers with no fetched fact:** 9 came from live Wikidata, learned on the turn. The
+       bench's `fetched()` keeps only facts whose relation is the seat's own wording ("lieu de naissance", "birth
+       date"), not the learned fact's ("place of birth"), so it missed them. The tenth is the Hereford row, from
+       wikikg in both arms.
+  3. **The seed from the placed name** (`validation/seeds_0156.py`, log `seeds_0156_2026-12-24.json`).
+     - **How many:** on the 1,140 spent questions and the 360, 12 placed names lose a leading article at the seed
+       (0152: 2, 0154: 2, the 360: 8).
+     - **As placed, each names its own item.** "The Gambia" names Q1005 and one other; the other 11 name only
+       their own.
+     - **Stripped (the store's lookup, exact or folded):**
+       - "The Gambia" -> `gambia` still holds Q1005, among 7;
+       - 7 name nothing ("j cole iii" and "lee bentley iii", 0154's two, among them; "kiffness", "p barrett",
+         "nesamony", "nyein phyu", "k m rabiul hassan");
+       - 3 name another item only: `zhaoqing` 9 items, `austin tate` Q15994776, `b morris` Q4964812.
+     - **In the reads:** of the 8 in the 360, 4 were seeded (1 right, 3 refused) and 4 got no plan from the seat;
+       0154's two got no plan either.
+     - **Where a fix goes:** the seed is made at `ask.py:247` (`emitted_plan(program, normalize)`). The walk's
+       lookups key by `normalize` too (the wiki index, `Stores._Index.about`), so keeping the article at the
+       seed alone doesn't reach the item there. Handing the walk the placed item's id, when the store names one
+       item by the name as placed, would.
+     - Not built.
+  4. **A stopped placement's seed.**
+     - **On the 1,140 spent questions,** rule 7 stops none.
+     - **On the 360** it stops the 10 initial-made names. The seat seeded 8 of them nothing (6 `no_plan`, 2
+       `$N1`). It seeded "m" for "M. Gunjan Walia" and walked "m", and seeded "j manuele spadi" and walked the
+       whole made name; both were refused (`retrieval_exhausted`), the same in both arms.
+     - "A stopped placement refuses without walking" would change those 2 walks to refusals and nothing else on
+       these sets. Not built.
+  5. **The bench's meta names the dirty files** (`dirty_files`, the porcelain lines; `dirty` kept). The set's
+     hash ends "…e2e0": the Report is corrected. The commit messages of `a1ff2197` and `ba167e41` keep "…e3e0";
+     history is not rewritten.

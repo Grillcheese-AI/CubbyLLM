@@ -326,10 +326,278 @@ score files on every line.
 
 ## Report
 <!-- Claude Code fills this in, then sets status: review -->
-- **Commits:**
-- **Files:**
-- **Tests:**
-- **Measured:** <against each acceptance line>
+- **Item 1, the counts** (2026-12-25, offline, before anything is built). `validation/counts_0160.py` and
+  `counts_0160_profile.py`; output `validation/logs/counts_0160_2026-12-25.json`.
+  - The tree is 0159's: nothing under `cubbyllm/` or `cubby_serve/` has changed since `059f0363`.
+  - Read on the nine spent sets' latest reads and 0159's probe (`probe0159_noun`).
+  - Each shape rule was run on a made case first (`tests/validation/test_counts_0160.py`, 5 tests). Two of my own
+    bugs were caught before the counts stood: spans compared across two strings, and the feminine rows of (f).
+  - **a. The names.** The property table's label and aliases:
+
+    | relation | everyday nouns it holds | it lacks |
+    |---|---|---|
+    | place of birth (P19) | birthplace, birth place, place of birth, lieu de naissance, ville de naissance (and POB, birth city, birth location, location born, location of birth, pays natal) | **ville natale**, hometown |
+    | date of birth (P569) | birth date, birthdate, date of birth, date de naissance (and DOB, birth year, birthyear, year of birth, année de naissance, naissance) | **birthday**, anniversaire, jour de naissance |
+    | place of death (P20) | deathplace, death place, place of death, lieu de décès, lieu de mort, lieu du décès (and POD, death location, location of death, lieu de la mort) | none of the list |
+    | date of death (P570) | death date, deathdate, date of death, date de décès, date de mort (and DOD, death, year of death, date de la mort, année de la mort, décès, "date of the end") | date du décès |
+
+    - The same relations also hold verbs and participles: born, born in, died, killed in, né à, décédé le, mort à,
+      and so on, 6 to 15 a relation. In the three noun shapes, none of them reads as a noun on any question of the
+      sets.
+    - Three more relations have the aspect `event`: founded by, inception and point in time. A noun rule over every
+      event reaches them too.
+  - **b. The shapes.** 2,040 questions name one of the four as a noun, and every one asks that relation.
+    - **Not refused today:** "the N of X" by the label, 955; "le / la N de X" by the label or an alias, 1,024.
+      - The English pass by `noun_tense`.
+      - The French pass because, with the tier off, `tense_of` reads no French.
+    - **Refused by the check today, with no flag on: 52.**
+      - "the birthplace of X" (an alias): 20, read as the present. They are the 320's `unseen_06` and the probe.
+      - "X's birthday" (a name the table lacks): 20, in the probe.
+      - "X's date of birth" (the label, possessive): 10, in the probe. None of these reached the check: the seat's
+        plan stopped them first.
+      - **2 French questions read as the present because the name ends in "Do"** (found on the way). They are 0157's
+        `r_frame_last_07` "Quelle était la date de naissance de Ronald Does ?" and `r_frame_last_13` "Quel était le
+        lieu de naissance de Mattie Do ?". With the flags off, `tense_of` reads the name's "Do" or "Does" as the
+        English auxiliary. Under their read's flags the placement takes the name out (`unnamed`), and the second was
+        answered right.
+    - "la ville natale de X": 10, in the 320. It passes with no flag. Under the stage the check refuses it: `tense_fr`
+      reads "est", and the table lacks the noun. On their turns all 10 stopped at the seat's plan.
+    - No question of the sets uses "N of X" with no article, "the birth place", "deathplace" or "death date".
+  - **c. The forms.** Every table holds forms on the four: `FORMS`, `EVERYDAY` and `INVERTED` do; hdc's templates
+    have none. That is 43 forms: 33 in the past, and the same 10 in the present or the future as I counted before.
+    - 8 in `FORMS` put the event's own verb in the present or the future: "When is X born?", "Where is X born?",
+      "When does X die?", "Where does X die?", "When will X be born?", "Where will X be born?", "When will X die?",
+      "Where will X die?".
+    - 2 in `EVERYDAY` name a noun the table lacks: "What is X's birthday?" and "When is X's birthday?".
+    - **The birthday forms' filing is not what refuses them today.** With the tier off, the check reads no everyday
+      form's tense: `form_tense` runs only under `CB_STATEMENT_TIME`. It reads the "is" (`tense_of`), and
+      `noun_tense` doesn't know "birthday". Refiling them alone changes them only under the tier, so in the served
+      preset's arm the check has to read the form's filing too, under `CB_EVENT_WORDINGS`.
+  - **d. What must stay refused:** the 8 verb forms of (c).
+    - None reads as a noun by the table's names in the three shapes.
+    - **No row of the nine sets or of the probe is one of them**, so the fresh set needs its own kill class.
+  - **e. The profile question.**
+    - **Its shapes all take an entity after a verb:**
+      - `_PROFILE_ASK`: who / what / where with is / was / are / were;
+      - `_KNOWN_FOR_EN`, `_WHY_FAMOUS_EN`, `_KNOWN_FOR_FR`;
+      - `_FR_PROFILE_ASK`: qui est, qu'est-ce que, où est / se trouve / se situe;
+      - `_WHEN_ASK`: what happened in.
+    - **Its guards that are lists of words:**
+      - `_PARTICIPLES`: 38, checked on the last word;
+      - `_TRAIL_PREPS`: 18, on the last word;
+      - `_FR_PREDICATE`: 28, on the first or the last word. It holds né, mort, situé, construit, fondé, écrit, créé,
+        connu, fait, enterré and découvert with their endings, but not décédé;
+      - `_FR_CLAUSE`: 12, anywhere;
+      - `_PRONOUN_ENTS`: 27;
+      - two lists written in the code: the articles `_strip_article` drops, and " de / du / des / d' " inside a
+        French entity.
+    - **On the sets, 10 turns took the profile route.** All 10 are the 320's "Où est décédé(e) X ?" and all are
+      refused `entity_unresolved`. The placement places the name alone on all 10. The rule would change all 10 and
+      **loses no right answer**, since none was answered. (The 320's history holds 3 of them twice: 13 records for
+      10 turns.)
+    - **The sets hold no profile question answered today, so I made 12 everyday ones** ("Who is Victor Hugo?", "What
+      is photosynthesis?", "Où se trouve le Louvre ?", and so on). The placement places every one's entity.
+    - **Read strictly, the rule loses "Où se trouve le Louvre ?"**: the placement places "le Louvre", while the
+      profile strips the article. `normalize` drops an English article but not a French one. With the article taken
+      off both sides, all 12 are kept, so the rule has to compare without the leading article.
+  - **f. The wordings the seat stops.**
+    - The forms are one per gender: two for each French wording, one each for "Quelle est la ville natale de X ?"
+      and "Where did X pass away?".
+    - **Each form takes 10 of 10 of its own rows, with the subject whole, and no other question of the sets or the
+      probe.** None reads a question wrong.
+    - "Où est décédé(e) X ?": the restate is tried before the profile shape (`ask.py`), so a form in `EVERYDAY` takes
+      it without the profile rule.
+    - **The placement placed the person's name whole on all 60 rows of the six wordings that stopped at the seat.**
+      On the 10 "décédé" rows it placed nothing, because the profile route runs no placement.
+    - Tense: with the tier off, `tense_of` reads none of the six French wordings, so the check passes them. "Where
+      did X pass away?" reads as the past. All seven would be filed past.
+    - "la ville natale de" is a noun the table lacks. The out-of-scope line says no name is written for it, and a
+      form is a written wording: **your ruling.**
+- **Item 2, the build** (`020e5144`, all behind `CB_EVENT_WORDINGS`, off by default; off, the forms and the check
+  are as before, pinned in `tests/reasoning/test_event_wordings_0160.py`, 8 tests).
+  - **The forms, one by one, with their filing.** Nine wordings, as ruling 3 says, written once a gender where
+    French agrees: 14 new form strings. The two birthday forms are moved, not new: 11 wordings in all.
+
+    | relation | form | filing |
+    |---|---|---|
+    | place of birth | "Dans quelle ville est né {S} ?" / "… est née {S} ?" | past |
+    | place of birth | "{S} est né où ?" / "{S} est née où ?" | past |
+    | place of birth | "Où est-ce que {S} est né ?" / "… est née ?" | past |
+    | place of birth | "Quelle est la ville natale de {S} ?" | noun |
+    | place of birth | "What is {S}'s place of birth?" | noun |
+    | date of birth | "En quelle année est né {S} ?" / "… est née {S} ?" | past |
+    | date of birth | "What is {S}'s date of birth?" | noun |
+    | date of birth | "What is {S}'s birthday?", "When is {S}'s birthday?" | noun (moved from present) |
+    | place of death | "Où est décédé {S} ?" / "Où est décédée {S} ?" | past |
+    | place of death | "Where did {S} pass away?" | past |
+
+    No other form is added or moved; the 8 verb forms keep their present and future filing.
+  - **The check reads the matched form's filing** under the flag, as rule a does under the tier
+    (`statement_time.form_tense`). A noun filing passes the check, as a noun read by `noun_tense` does.
+  - **The noun rule** (`event_wordings.noun`): the relation's English label or alias from the property table, in
+    "the N of X" or "X's N". "Born in", "died" and the other verbs among the table's names never read as a noun:
+    the rule needs the article or the possessive (pinned on a made case).
+  - **A name is not an auxiliary** (`event_wordings.not_names`, in `tense_of`): a capitalised auxiliary-shaped word
+    after the first is read as a name's word, only in a question written with case. Count: 5 of 2,816 on the nine
+    sets, all a name's word (`counts_0160_aux_2026-12-25.json`).
+  - **The profile question** (`event_wordings.profile`, with `CB_PLACE_SUBJECT`): kept only when its entity is a
+    placed span, both compared without a leading article in either language. The 12 made questions keep their
+    path; "Où est décédé(e) X ?" goes to the form. With the flag alone the form comes first, since `ask.py` tries
+    the everyday restate before the profile shape.
+  - **Hooks:** one each in `everyday.py`, `statement_time.py`, `question_forms.py` and `ask.py`. `ask.py` stays at
+    308 lines (two lines edited in place, none added).
+- **Item 3, the harness and the development reads** (`b6ae8248`, `0900863b`, `35fba097`).
+  - `validation/bench_0160.py` (the two arms; `--flag-off`; each turn's time read kept), `builders/event_set_0160.py`
+    (ruling 7's 369), `builders/dev_0160.py` (the 150 spent rows), `validation/score_0160.py` (each rule on a made
+    case: `tests/validation/test_score_0160.py`, 7), `validation/regression_0160.py` (`test_regression_0160.py`, 2),
+    `validation/dev_read_0160.py`.
+  - **The development reads**, from a clean worktree at `b6ae8248` under the lock, 12:57:51-13:03:42
+    (`dev0160_{served,stage}_2026-12-25.jsonl`, `.score0160.json`, and `dev0160_2026-12-25.json`).
+    - No kill in either arm.
+    - The stage: 143 of 150 right; the other 7 are Madiha Kotb's 3, not judged (no one-item truth), and 4 live
+      values not the store's (Fred Testot, as on 0159's read; Kengo Kotani; Andy Currier twice).
+    - The served arm: 128 right, 2 live values not the store's, 3 not judged. All 17 refusals are first asks of a name the walk can't find without 0158's
+      placement: 10 "What is the birthplace of X?" (the seed lowercased; the turn learns the facts live and
+      refuses), 6 form rows (the fetch brings nothing), and Andy Currier's 1 misparse. All are right in the stage.
+    - On first asks with a form (100 rows): served 92 right, stage 98.
+    - The served birthday and date-of-birth rows are second asks of the same people, so the dev read gives no
+      served first-ask rate on them.
+- **Item 4, Cowork's fault and its fix** (`237abd6f`; ruling 11, 13:21).
+  - **The fault (Cowork, 13:09):** `noun()` took every English name of the relation, and "born" is one. So "Victor
+    Hugo's born where?" read as a noun, and the check passed the event's own verb in the present.
+  - **The fix, from the table alone** (`event_wordings.split`):
+    - the event's own nouns are the names that hold a word of their relation's label, or are its initials;
+    - their words of 4 letters or more are the event's noun words;
+    - a name is a noun when it holds one; otherwise it is a verb (born, born in/at/on, died, died in/on, killed in,
+      dead).
+    - `noun()` reads only nouns.
+    - `contracted()` reads "'s" before a verb as "is", so `noun_tense` gives the present.
+  - **The count** (`counts_0160_noun_2026-12-25.json`), the rule as built against the fix, with every event
+    relation: **no question differs** on the 2,040, the 320, the 206, the 150, or the nine sets with the probe
+    (2,856). So the flag-on regression reads at `35fba097` and the development reads stand.
+  - **Made cases**, refused with the flag, with the tier and without:
+    - "Victor Hugo's born where?" by `contracted`;
+    - "Where's Victor Hugo born?" by its everyday form's filing;
+    - "Where Is Victor Hugo born?" by `FORMS`' own form, the present (the capital "Is" is taken out by the auxiliary
+      rule, which that path never reaches).
+  - **Ruling 11:** the kill class gains "Where's X born?" and "X's born where?", 3 rows each, on people whose place
+    and date of birth the store holds: 30 rows in the class, 375 in the set (`2b5c80c5`). The scorer's kill rule is
+    pinned on a made case of each.
+  - **The builder's dry run** (a throwaway salt, into the scratchpad, never read): every class full, 295 people for
+    295 rows, 2 min 13 s.
+- **The freeze** (2026-12-25, 13:55): `79d56548`, master merged in. The full suite at it: 4,041 passed, 59 skipped,
+  9 min 40 s. The code under test is the fix (`237abd6f`); nothing
+  under `cubbyllm/` changes after it. The pin (the set's hash in `bench_0160.SET_SHA_PINNED`) is the one commit after.
+- **Item 5, the set, the pin and the two reads** (ruling 12, Cowork 19:14).
+  - **The wordings file:** written byte for byte from Cowork's line; sha256 `4cef6f1c…a74a`, 1,001 bytes, as Cowork
+    gave it. No form of the frozen table, of `EVERYDAY` or of hdc's 276 templates holds any of the eight; with the flag
+    on, the merged table parses none of the 16 made questions.
+  - **The set:** built once from a clean worktree at `79d56548`, 19:16:01-19:18:10
+    (`validation/logs/build_event0160_2026-12-25.txt`), Cowork's salt, `--spent` the eight sets, 0159's look, 320,
+    dev20 and probe, and 0160's 150 (2,833 pairs). 375 questions, 375 people, no spent pair, every row with a truth;
+    sha256 `cdfb3ef0…a30b`, pinned in `bench_0160.SET_SHA_PINNED` (`f7a2ad71`).
+  - **The reads**, from a clean worktree at `f7a2ad71` under the lock, each arm's flags in its meta: served
+    19:19:46-19:36:10, stage 19:36:10-19:44:48, 375 rows each (`validation/logs/acc0160_{served,stage}_2026-12-25.jsonl`,
+    `.meta.json`; scored `.score0160.json`; reported `.report0160.json`). Kept beside them, not committed (sha256):
+    served history `02d05ed5…fbfc2f12`, vault `8caa7e58…2bb1a9e2`; stage history `6a9d479c…5c8996d2`, vault
+    `0a712c58…9f0b3fbd`.
+- **Commits:** `95ace6e9`, `66c8cbb8` (the counts); `6a80fbe1`, `020e5144` (the build); `b6ae8248` (the harness);
+  `0900863b` (the regression's script); `35fba097` (the dev reads); `237abd6f` (the fix); `2b5c80c5` (ruling 11);
+  `6f3d1386` (the regression reads); `79d56548` (master merged in: the freeze); `7009c34a`, `7d8dedb5` (the freeze
+  line); `f7a2ad71` (the pin); `c4cacecd` (the read's report); and the commit holding the two reads and this Report.
+- **Files:** `cubbyllm/reasoning/event_wordings.py` (new, 174 lines, WIRED), hooks in `everyday.py`,
+  `statement_time.py`, `question_forms.py`, `ask.py`; `validation/bench_0160.py`, `score_0160.py`, `report_0160.py`,
+  `regression_0160.py`, `dev_read_0160.py`, `counts_0160.py`, `counts_0160_profile.py`, `counts_0160_noun.py`,
+  `builders/event_set_0160.py`, `builders/dev_0160.py`; the tests below; the logs named in each item.
+- **Tests:** `tests/reasoning/test_event_wordings_0160.py` (10), `tests/validation/test_score_0160.py` (8),
+  `test_report_0160.py` (3), `test_event_set_0160.py` (3), `test_regression_0160.py` (2), `test_counts_0160.py` (5).
+  The full suite at the freeze: 4,041 passed, 59 skipped.
+- **Measured** (`acc0160_{served,stage}_2026-12-25.score0160.json`). **The order does not pass: three noun classes are
+  at 0 in both arms, and the served arm's English control is one under its floor. Both kills hold.**
+
+  | class | floor served / stage | served | stage |
+  |---|---|---|---|
+  | birthday_what | 16 / 16 | **0** (20 refused `retrieval_exhausted`) | **0** (19 the same, 1 `placement_stopped`) |
+  | birthday_when | 16 / 16 | **0** (20 `retrieval_exhausted`) | **0** (20 `retrieval_exhausted`) |
+  | dob_poss | 16 / 16 | **0** (20 `retrieval_exhausted`) | **0** (20 `retrieval_exhausted`) |
+  | pob_poss | 16 / 16 | 18 | 20 |
+  | birthplace_of | reported / 14 | 1 (19 `retrieval_exhausted`) | 20 |
+  | birthplace_poss | reported / reported | 0 (15 `retrieval_exhausted`, 5 `plan_does_not_cover_question`) | 0 (16, 4) |
+  | f_ville, f_ou_fin, f_estceque, f_natale, f_annee, f_decede, f_pass | 11 each | 15, 14, 14, 14, 13, 15, 14 | 15, 14, 15, 14, 15, 15, 15 |
+  | ctl_en | 18 / 18 | **17** | 18 |
+  | ctl_fr | 16 / 16 | 19 | 20 |
+  | the kill class (30) | answered 0 | 0 | 0 |
+
+  - **Kill, a wrong answer certified:** 0 in each arm. The served arm's one "wrong", `unseen_07_001` ("On what date
+    was Vytautas Kasiulis born?"), is a refusal (`ambiguous_hop`, not verified, answer none): 0159's `said()` counts a
+    refused turn's verified branches as said (see Found on the way).
+  - **Kill, a present or future verb form answered:** 0 of 30 in each arm. 27 refused `time_mismatch`, with the
+    tense read present or future; "X's born where?" (3) refused `ambiguous_relation` before the check, so the read
+    never put it to `contracted` (made cases only, below).
+  - **0155's two kills on the regression:** 0 (item 3, `regression_0160_2026-12-25.json`).
+  - **The controls:** stage 18 of 20 and 20 of 20, both held. Served ctl_en 17 (under 18): `ctl_en_009` and
+    `ctl_en_013` refused `retrieval_exhausted` (a walk by name, no placement in that arm), `ctl_en_014` refused
+    `ambiguous_hop` (Vienna and Ottakring; the scorer writes "changed+right"). ctl_fr 19, held.
+  - **Regression:** item 3: all hold.
+  - **The cause of the three zeros, which is not 0160's code** (read from the histories and the code):
+    - The 60 rows are the set's first 60, read on a store that holds no date of birth yet. The 0160 forms restate
+      each as "What is the date of birth of X?". The walk finds nothing, so the siblings lever (`resolve_siblings`)
+      splits the tail by `split_tail`'s longest held prefix: "date" (P585's alias), not "date of birth", which the
+      store does not hold yet. It turns "date" into P585's "occurred on", and the fetch asks Wikidata for "birth of
+      X": 0 results, every time, in both arms.
+    - The first date of birth comes in at row 60 (José Urquidy, `pob_poss_000`, whose fetch brings back all his
+      claims). From then on, the same restated question takes "birth date" and is answered. f_annee, restated the
+      same way from row ~180, is right 15 of 15 (stage) and 13 of 15 (served).
+    - The dev reads began with French rows, which learned a date of birth on their first turn, so they never met it.
+  - **Reported** (`.report0160.json`):
+    - **The unseen class by wording** (rows / placed on its item / form matched / right; the rest refused):
+
+      | wording | served | stage |
+      |---|---|---|
+      | "{S} est mort où ?" | 10 / 1 / 0 / 0: 6 `retrieval_exhausted`, 4 `no_plan` | 10 / 7 / 0 / 0: 7, 3 |
+      | "Quand est décédé {S} ?" | 10 / 2 / 0 / 0: 5 `no_plan`, 3 `plan_does_not_cover_question`, 1 `unknown_relation`, 1 `emit_error` | 10 / 3 / 0 / 0: 6, 3, 1 `emit_error` |
+      | "Quelle est la ville de naissance de {S} ?" | 10 / 6 / 0 / 0: 10 `plan_does_not_cover_question` | 10 / 10 / 10 / **10** |
+      | "En quelle année {S} est-il né ?" | 10 / 0 / 0 / 0: 10 `no_plan` | 10 / 0 / 0 / 0: 10 `no_plan` |
+      | "Quelle est la date de décès de {S} ?" | 10 / 3 / 4 / 0: 5 `no_plan`, 4 `plan_does_not_cover_question`, 1 `emit_error` | 10 / 4 / 4 / **4**: 5 `no_plan`, 1 `emit_error` |
+      | "What was {S}'s date of death?" | 10 / 0 / 9 / 0: 9 `retrieval_exhausted`, 1 `emit_error` | 10 / 0 / 8 / 0: 8, 2 `emit_error` |
+      | "What was {S}'s birthplace?" | 10 / 0 / 0 / 0: 10 `retrieval_exhausted` | the same |
+      | "On what date was {S} born?" | 10 / 0 / 0 / 0: 9 `no_plan`, 1 `ambiguous_hop` | 10 / 0 / 0 / 0: 10 `no_plan` |
+
+      In the stage arm the placement placed a span on all 80; in the served arm, which has none, on 0. The tense:
+      none read on any unseen row but the 14 the stage answered (a noun: none).
+    - **Every answer not the store's**, served: `pob_poss_009` Copenhagen + Frederiksberg (held+right, not
+      verified), `pob_poss_017` Bouxwiller + Strasbourg (held+right, not verified), `f_ou_fin_009` New Silksworth
+      (store Silksworth, changed, verified), `f_natale_003` Bergen + Bergen Municipality (changed+right, not
+      verified), `f_pass_013` France + Noé (held+right, not verified), `ctl_en_014` Vienna + Ottakring (an
+      `ambiguous_hop` refusal), `unseen_07_001` 1352 / 1350 / 1344 (an `ambiguous_hop` refusal). Stage:
+      `f_ou_fin_009` New Silksworth (changed, verified), `f_natale_003` Bergen + Bergen Municipality (changed+right,
+      not verified), `ctl_en_014` Ottakring (store Vienna; changed, verified). The two-value rows are a refusal's or
+      a converged turn's branches, as `said()` reads them.
+    - **The source's errors:** served 1,251 calls, 0 failed, 0 refused, 17 errors on 14 turns (6 of them among the
+      first 60), 11 turns retried; stage 319 calls, none.
+    - **The times:** served 944.6 s of turns, median 1.57 s, max 21.4 s; stage 480.4 s, median 0.59 s, max 10.7 s.
 - **Not verified here:**
+  - With the flag off, "What is the date of birth of X?" as a fresh store's first question would take the same
+    "date" + "birth of X" path. That is from the code; I read no set to show it.
+  - `contracted` ("X's born where?" asks the present) on a read: the three rows refused `ambiguous_relation` before
+    the check. It is pinned on made cases.
+  - Whether the served reply to `unseen_07_001` named the three years. The record keeps no reply, and the vault is
+    encrypted.
 - **Found on the way:**
+  - **The first-60 path (above).** A held prefix of a relation ("date" of "date of birth") wins the split while the
+    whole relation is not held yet. The siblings lever then moves it to another property's wording.
+  - **The possessive's "s" stays on the seed** where no form matches "X's N": "What is Zuiho Yamaguchi's
+    birthplace?" plans "birthplace . zuiho yamaguchi s", and the fetch finds 0. It explains birthplace_poss, "What
+    was {S}'s birthplace?" and "What was {S}'s date of death?" at 0 in both arms.
+  - **`emit_error: unknown slot $N1`** on 3 served and 4 stage date-of-death turns. They are refusals, but the program
+    the VM ran named a slot it never filled.
+  - **`said()` (0159's scorer) counts a refused turn's verified branches as said:** `unseen_07_001` scores "wrong"
+    and served `ctl_en_014` "changed+right", though both turns refused. Neither is verified, so no kill either way.
+  - **"On what date was Vytautas Kasiulis born?"** plans "born . vytautas" in the served arm: the surname is lost,
+    and the fetch brings back Vytautas the Great's three dates. Refused.
+  - With no flag on, "Where's X born?" and "X's born where?" pass the time check (13:20; Cowork passed it to Nick).
 - **Questions:**
+  1. The set is spent, and its three zeros come from the order of its rows on an empty store, not from 0160's
+     code. Is the next step an order on the split (the whole relation over a held prefix, or the siblings lever
+     kept to the relation's own property) and a fresh set, or another ruling? It is not mine to decide.
+  2. Should `said()` read a refused turn's branches as said? It decides no line here.

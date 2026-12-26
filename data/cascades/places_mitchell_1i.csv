@@ -1,0 +1,36 @@
+mitchell_name,seshat_region,brecke_region,pages2k_region,status,basis
+Albania,,4,Europe,partial,Seshat: no Polaris polity with this country's prefix. Brecke: east of 15 E. PAGES 2k: every Mitchell country is in Europe
+Austria,Central Europe,,Europe,partial,"Seshat: Polaris's polities with id prefix at_ are all Central Europe. Brecke: ambiguous: Vienna 16.4 E, the west of the country lies west of 15 E. PAGES 2k: every Mitchell country is in Europe"
+Austria-Hungary,Central Europe,,Europe,partial,Seshat: Polaris's Austrian (at_) and Hungarian (hu_) polities are all Central Europe. Brecke: ambiguous: spans 15 E widely. PAGES 2k: every Mitchell country is in Europe
+Belgium,,3,Europe,partial,Seshat: no Polaris polity with this country's prefix. Brecke: west of 15 E. PAGES 2k: every Mitchell country is in Europe
+Britain,Western Europe,3,Europe,one,Seshat: Polaris's polities with id prefix gb_ are all Western Europe. Brecke: west of 15 E. PAGES 2k: every Mitchell country is in Europe
+Bulgaria,Southeastern Europe,4,Europe,one,Seshat: Polaris's polities with id prefix bg_ are all Southeastern Europe. Brecke: east of 15 E. PAGES 2k: every Mitchell country is in Europe
+Czechoslovakia,Central Europe,,Europe,partial,Seshat: Polaris's polities with id prefix cz_ are all Central Europe. Brecke: ambiguous: spans 15 E (Prague 14.4 E). PAGES 2k: every Mitchell country is in Europe
+Denmark,,3,Europe,partial,Seshat: no Polaris polity with this country's prefix. Brecke: west of 15 E. PAGES 2k: every Mitchell country is in Europe
+East Germany,Central Europe,3,Europe,one,Seshat: Polaris's polities with id prefix de_ are all Central Europe. Brecke: west of 15 E (the Oder is near 14.5 E). PAGES 2k: every Mitchell country is in Europe
+England,Western Europe,3,Europe,one,Seshat: Polaris's polities with id prefix gb_ are all Western Europe. Brecke: west of 15 E. PAGES 2k: every Mitchell country is in Europe
+Finland,,4,Europe,partial,Seshat: no Polaris polity with this country's prefix. Brecke: east of 15 E. PAGES 2k: every Mitchell country is in Europe
+France,Western Europe,3,Europe,one,Seshat: Polaris's polities with id prefix fr_ are all Western Europe. Brecke: west of 15 E. PAGES 2k: every Mitchell country is in Europe
+Germany,Central Europe,,Europe,partial,Seshat: Polaris's polities with id prefix de_ are all Central Europe. Brecke: ambiguous: spans 15 E before 1945 (East Prussia). PAGES 2k: every Mitchell country is in Europe
+Great Britain,Western Europe,3,Europe,one,Seshat: Polaris's polities with id prefix gb_ are all Western Europe. Brecke: west of 15 E. PAGES 2k: every Mitchell country is in Europe
+Greece,Southeastern Europe,4,Europe,one,Seshat: Polaris's polities with id prefix gr_ are all Southeastern Europe. Brecke: east of 15 E. PAGES 2k: every Mitchell country is in Europe
+Hungary,Central Europe,4,Europe,one,Seshat: Polaris's polities with id prefix hu_ are all Central Europe. Brecke: east of 15 E. PAGES 2k: every Mitchell country is in Europe
+Ireland,,3,Europe,partial,Seshat: no Polaris polity with this country's prefix. Brecke: west of 15 E. PAGES 2k: every Mitchell country is in Europe
+Italy,Southern Europe,3,Europe,one,Seshat: Polaris's polities with id prefix it_ are all Southern Europe. Brecke: west of 15 E (Brecke names Sweden and Italy as 3). PAGES 2k: every Mitchell country is in Europe
+Netherlands,Western Europe,3,Europe,one,Seshat: Polaris's polities with id prefix nl_ are all Western Europe. Brecke: west of 15 E. PAGES 2k: every Mitchell country is in Europe
+Northern Ireland,Western Europe,3,Europe,one,Seshat: Polaris's polities with id prefix gb_ are all Western Europe; Northern Ireland is part of the UK. Brecke: west of 15 E. PAGES 2k: every Mitchell country is in Europe
+Norway,Northern Europe,,Europe,partial,Seshat: Polaris's polities with id prefix no_ are all Northern Europe. Brecke: ambiguous: spans 15 E (the north reaches 31 E). PAGES 2k: every Mitchell country is in Europe
+Poland,,4,Europe,partial,Seshat: no Polaris polity with this country's prefix. Brecke: east of 15 E. PAGES 2k: every Mitchell country is in Europe
+Portugal,Southern Europe,3,Europe,one,Seshat: Polaris's polities with id prefix pt_ are all Southern Europe. Brecke: west of 15 E. PAGES 2k: every Mitchell country is in Europe
+Romania,,4,Europe,partial,Seshat: no Polaris polity with this country's prefix. Brecke: east of 15 E. PAGES 2k: every Mitchell country is in Europe
+Russia,,4,Europe,partial,Seshat: Polaris's ru_ polities span three regions. Brecke: east of 15 E (Mitchell's series are European Russia). PAGES 2k: every Mitchell country is in Europe
+Scotland,Western Europe,3,Europe,one,Seshat: Polaris's polities with id prefix gb_ are all Western Europe. Brecke: west of 15 E. PAGES 2k: every Mitchell country is in Europe
+Serbia,,4,Europe,partial,Seshat: no Polaris polity with this country's prefix. Brecke: east of 15 E. PAGES 2k: every Mitchell country is in Europe
+Southern Ireland,,3,Europe,partial,Seshat: no Polaris polity with this country's prefix. Brecke: west of 15 E. PAGES 2k: every Mitchell country is in Europe
+Spain,Southern Europe,3,Europe,one,Seshat: Polaris's polities with id prefix es_ are all Southern Europe. Brecke: west of 15 E. PAGES 2k: every Mitchell country is in Europe
+Sweden,,3,Europe,partial,Seshat: no Polaris polity with this country's prefix. Brecke: west of 15 E (Brecke names Sweden and Italy as 3). PAGES 2k: every Mitchell country is in Europe
+Switzerland,,3,Europe,partial,Seshat: no Polaris polity with this country's prefix. Brecke: west of 15 E. PAGES 2k: every Mitchell country is in Europe
+UK,Western Europe,3,Europe,one,Seshat: Polaris's polities with id prefix gb_ are all Western Europe. Brecke: west of 15 E. PAGES 2k: every Mitchell country is in Europe
+United Kingdom,Western Europe,3,Europe,one,Seshat: Polaris's polities with id prefix gb_ are all Western Europe. Brecke: west of 15 E. PAGES 2k: every Mitchell country is in Europe
+West Germany,Central Europe,3,Europe,one,Seshat: Polaris's polities with id prefix de_ are all Central Europe. Brecke: west of 15 E. PAGES 2k: every Mitchell country is in Europe
+Yugoslavia,,4,Europe,partial,Seshat: no Polaris polity with this country's prefix. Brecke: east of 15 E. PAGES 2k: every Mitchell country is in Europe

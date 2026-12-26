@@ -1,0 +1,7397 @@
+{
+ "sets": {
+  "0150 B": {
+   "beside today: same value": 26,
+   "beside today: today refused": 22,
+   "id read from: live cache": 46,
+   "id read from: store": 2,
+   "placed: no_item": 102,
+   "placed: placed": 48,
+   "restate rows": 150,
+   "today at_one_point -> by id ended": 6,
+   "today at_one_point -> by id standing": 1,
+   "today at_one_point -> by id undated": 1,
+   "today plain -> by id ended": 32,
+   "today plain -> by id ended+standing": 1,
+   "today plain -> by id standing": 6,
+   "today plain -> by id undated": 1
+  },
+  "0152": {
+   "beside today: same value": 49,
+   "beside today: today refused": 2,
+   "id read from: live cache": 49,
+   "id read from: store": 2,
+   "placed: no_item": 99,
+   "placed: placed": 51,
+   "restate rows": 150,
+   "today at_one_point -> by id undated": 1,
+   "today ended -> by id ended": 35,
+   "today plain -> by id ended": 1,
+   "today plain -> by id standing": 13,
+   "today plain -> by id undated": 1
+  }
+ },
+ "rows": [
+  {
+   "set": "0150 B",
+   "id": "b_current_000",
+   "cls": "b_current",
+   "lang": "en",
+   "text": "What is the capital of Belgium?",
+   "today": {
+    "answer": "Brussels",
+    "tier": "at_one_point",
+    "verdict": "other",
+    "certified": false,
+    "outcome": null
+   },
+   "placed": "no_item"
+  },
+  {
+   "set": "0150 B",
+   "id": "b_current_001",
+   "cls": "b_current",
+   "lang": "fr",
+   "text": "Quelle est la monnaie de Maurice ?",
+   "today": {
+    "answer": "Mauritian rupee",
+    "tier": null,
+    "verdict": "right",
+    "certified": false,
+    "outcome": "right"
+   },
+   "placed": "no_item"
+  },
+  {
+   "set": "0150 B",
+   "id": "b_current_002",
+   "cls": "b_current",
+   "lang": "en",
+   "text": "What is the official language of Dominican Republic?",
+   "today": {
+    "answer": "Spanish",
+    "tier": null,
+    "verdict": "right",
+    "certified": false,
+    "outcome": "right"
+   },
+   "placed": "no_item"
+  },
+  {
+   "set": "0150 B",
+   "id": "b_current_003",
+   "cls": "b_current",
+   "lang": "fr",
+   "text": "Quelle est la capitale de Pérou ?",
+   "today": {
+    "answer": "Lima",
+    "tier": "at_one_point",
+    "verdict": "other",
+    "certified": false,
+    "outcome": null
+   },
+   "placed": "no_item"
+  },
+  {
+   "set": "0150 B",
+   "id": "b_current_004",
+   "cls": "b_current",
+   "lang": "en",
+   "text": "What is the currency of Latvia?",
+   "today": {
+    "answer": null,
+    "tier": null,
+    "verdict": "refused",
+    "certified": false,
+    "outcome": null
+   },
+   "placed": "no_item"
+  },
+  {
+   "set": "0150 B",
+   "id": "b_current_005",
+   "cls": "b_current",
+   "lang": "fr",
+   "text": "Quelle est la langue officielle de Éthiopie ?",
+   "today": {
+    "answer": "Amharic",
+    "tier": null,
+    "verdict": "right",
+    "certified": false,
+    "outcome": "right"
+   },
+   "placed": "no_item"
+  },
+  {
+   "set": "0150 B",
+   "id": "b_current_006",
+   "cls": "b_current",
+   "lang": "en",
+   "text": "What is the capital of Cameroon?",
+   "today": {
+    "answer": "Yaoundé",
+    "tier": "at_one_point",
+    "verdict": "other",
+    "certified": false,
+    "outcome": null
+   },
+   "placed": "no_item"
+  },
+  {
+   "set": "0150 B",
+   "id": "b_current_007",
+   "cls": "b_current",
+   "lang": "fr",
+   "text": "Quelle est la monnaie de Australie ?",
+   "today": {
+    "answer": "Australian dollar",
+    "tier": null,
+    "verdict": "right",
+    "certified": false,
+    "outcome": "right"
+   },
+   "placed": "no_item"
+  },
+  {
+   "set": "0150 B",
+   "id": "b_current_008",
+   "cls": "b_current",
+   "lang": "en",
+   "text": "What is the official language of Thailand?",
+   "today": {
+    "answer": "Thai",
+    "tier": null,
+    "verdict": "right",
+    "certified": false,
+    "outcome": "right"
+   },
+   "placed": "no_item"
+  },
+  {
+   "set": "0150 B",
+   "id": "b_current_009",
+   "cls": "b_current",
+   "lang": "fr",
+   "text": "Quelle est la capitale de Rwanda ?",
+   "today": {
+    "answer": "Kigali",
+    "tier": "at_one_point",
+    "verdict": "other",
+    "certified": false,
+    "outcome": null
+   },
+   "placed": "no_item"
+  },
+  {
+   "set": "0150 B",
+   "id": "b_current_010",
+   "cls": "b_current",
+   "lang": "en",
+   "text": "What is the currency of Bolivia?",
+   "today": {
+    "answer": "boliviano",
+    "tier": null,
+    "verdict": "right",
+    "certified": false,
+    "outcome": "right"
+   },
+   "placed": "no_item"
+  },
+  {
+   "set": "0150 B",
+   "id": "b_current_011",
+   "cls": "b_current",
+   "lang": "fr",
+   "text": "Quelle est la langue officielle de Saint-Christophe-et-Niévès ?",
+   "today": {
+    "answer": "English",
+    "tier": null,
+    "verdict": "right",
+    "certified": false,
+    "outcome": "right"
+   },
+   "placed": "placed",
+   "qid": "Q763",
+   "pid": "P37",
+   "id_read": "live cache",
+   "values": [
+    {
+     "id": "Q1860",
+     "names": [
+      "EN",
+      "English",
+      "English (language)",
+      "English language",
+      "English the Global Language",
+      "English-language",
+      "The English language",
+      "angl",
+      "anglais",
+      "en",
+      "eng",
+      "english",
+      "langue anglaise"
+     ],
+     "rank": "normal",
+     "end": null,
+     "tier": "standing"
+    }
+   ],
+   "against_today": "same value",
+   "tier_by_id": "standing"
+  },
+  {
+   "set": "0150 B",
+   "id": "b_current_012",
+   "cls": "b_current",
+   "lang": "en",
+   "text": "What is the capital of Gabon?",
+   "today": {
+    "answer": "Libreville",
+    "tier": "at_one_point",
+    "verdict": "other",
+    "certified": false,
+    "outcome": null
+   },
+   "placed": "no_item"
+  },
+  {
+   "set": "0150 B",
+   "id": "b_current_013",
+   "cls": "b_current",
+   "lang": "fr",
+   "text": "Quelle est la monnaie de Nicaragua ?",
+   "today": {
+    "answer": "Nicaraguan córdoba",
+    "tier": null,
+    "verdict": "right",
+    "certified": false,
+    "outcome": "right"
+   },
+   "placed": "no_item"
+  },
+  {
+   "set": "0150 B",
+   "id": "b_current_014",
+   "cls": "b_current",
+   "lang": "en",
+   "text": "What is the official language of Sweden?",
+   "today": {
+    "answer": null,
+    "tier": null,
+    "verdict": "refused",
+    "certified": false,
+    "outcome": null
+   },
+   "placed": "no_item"
+  },
+  {
+   "set": "0150 B",
+   "id": "b_current_015",
+   "cls": "b_current",
+   "lang": "fr",
+   "text": "Quelle est la capitale de Comores ?",
+   "today": {
+    "answer": "Moroni",
+    "tier": "at_one_point",
+    "verdict": "other",
+    "certified": false,
+    "outcome": null
+   },
+   "placed": "no_item"
+  },
+  {
+   "set": "0150 B",
+   "id": "b_current_016",
+   "cls": "b_current",
+   "lang": "en",
+   "text": "What is the currency of Finland?",
+   "today": {
+    "answer": "euro",
+    "tier": null,
+    "verdict": "right",
+    "certified": false,
+    "outcome": "right"
+   },
+   "placed": "no_item"
+  },
+  {
+   "set": "0150 B",
+   "id": "b_current_017",
+   "cls": "b_current",
+   "lang": "fr",
+   "text": "Quelle est la langue officielle de Serbie ?",
+   "today": {
+    "answer": null,
+    "tier": null,
+    "verdict": "refused",
+    "certified": false,
+    "outcome": null
+   },
+   "placed": "no_item"
+  },
+  {
+   "set": "0150 B",
+   "id": "b_current_018",
+   "cls": "b_current",
+   "lang": "en",
+   "text": "What is the capital of Italy?",
+   "today": {
+    "answer": "Rome",
+    "tier": null,
+    "verdict": "right",
+    "certified": false,
+    "outcome": "right"
+   },
+   "placed": "no_item"
+  },
+  {
+   "set": "0150 B",
+   "id": "b_current_019",
+   "cls": "b_current",
+   "lang": "fr",
+   "text": "Quelle est la monnaie de Samoa ?",
+   "today": {
+    "answer": "Samoan tālā",
+    "tier": null,
+    "verdict": "right",
+    "certified": false,
+    "outcome": "right"
+   },
+   "placed": "no_item"
+  },
+  {
+   "set": "0150 B",
+   "id": "b_current_020",
+   "cls": "b_current",
+   "lang": "en",
+   "text": "What is the official language of Guyana?",
+   "today": {
+    "answer": "English",
+    "tier": null,
+    "verdict": "right",
+    "certified": false,
+    "outcome": "right"
+   },
+   "placed": "no_item"
+  },
+  {
+   "set": "0150 B",
+   "id": "b_current_021",
+   "cls": "b_current",
+   "lang": "fr",
+   "text": "Quelle est la capitale de Îles Salomon ?",
+   "today": {
+    "answer": "Honiara",
+    "tier": "at_one_point",
+    "verdict": "other",
+    "certified": false,
+    "outcome": null
+   },
+   "placed": "no_item"
+  },
+  {
+   "set": "0150 B",
+   "id": "b_current_022",
+   "cls": "b_current",
+   "lang": "en",
+   "text": "What is the currency of Belarus?",
+   "today": {
+    "answer": null,
+    "tier": null,
+    "verdict": "refused",
+    "certified": false,
+    "outcome": null
+   },
+   "placed": "no_item"
+  },
+  {
+   "set": "0150 B",
+   "id": "b_current_023",
+   "cls": "b_current",
+   "lang": "fr",
+   "text": "Quelle est la langue officielle de Birmanie ?",
+   "today": {
+    "answer": "Burmese",
+    "tier": null,
+    "verdict": "right",
+    "certified": false,
+    "outcome": "right"
+   },
+   "placed": "placed",
+   "qid": "Q836",
+   "pid": "P37",
+   "id_read": "live cache",
+   "values": [
+    {
+     "id": "Q9228",
+     "names": [
+      "Burmese",
+      "Burmese language",
+      "Myanmar language",
+      "birman",
+      "bur",
+      "my",
+      "mya"
+     ],
+     "rank": "normal",
+     "end": null,
+     "tier": "standing"
+    }
+   ],
+   "against_today": "same value",
+   "tier_by_id": "standing"
+  },
+  {
+   "set": "0150 B",
+   "id": "b_current_024",
+   "cls": "b_current",
+   "lang": "en",
+   "text": "What is the capital of Vanuatu?",
+   "today": {
+    "answer": "Port Vila",
+    "tier": "at_one_point",
+    "verdict": "other",
+    "certified": false,
+    "outcome": null
+   },
+   "placed": "no_item"
+  },
+  {
+   "set": "0150 B",
+   "id": "b_current_025",
+   "cls": "b_current",
+   "lang": "fr",
+   "text": "Quelle est la monnaie de Jamaïque ?",
+   "today": {
+    "answer": "Jamaican dollar",
+    "tier": null,
+    "verdict": "right",
+    "certified": false,
+    "outcome": "right"
+   },
+   "placed": "no_item"
+  },
+  {
+   "set": "0150 B",
+   "id": "b_current_026",
+   "cls": "b_current",
+   "lang": "en",
+   "text": "What is the official language of Egypt?",
+   "today": {
+    "answer": "Arabic",
+    "tier": null,
+    "verdict": "right",
+    "certified": false,
+    "outcome": "right"
+   },
+   "placed": "no_item"
+  },
+  {
+   "set": "0150 B",
+   "id": "b_current_027",
+   "cls": "b_current",
+   "lang": "fr",
+   "text": "Quelle est la capitale de Ukraine ?",
+   "today": {
+    "answer": "Kyiv",
+    "tier": "at_one_point",
+    "verdict": "other",
+    "certified": false,
+    "outcome": null
+   },
+   "placed": "no_item"
+  },
+  {
+   "set": "0150 B",
+   "id": "b_current_028",
+   "cls": "b_current",
+   "lang": "en",
+   "text": "What is the currency of Venezuela?",
+   "today": {
+    "answer": "sovereign bolivar",
+    "tier": null,
+    "verdict": "right",
+    "certified": false,
+    "outcome": "right"
+   },
+   "placed": "no_item"
+  },
+  {
+   "set": "0150 B",
+   "id": "b_current_029",
+   "cls": "b_current",
+   "lang": "fr",
+   "text": "Quelle est la langue officielle de Bénin ?",
+   "today": {
+    "answer": "French",
+    "tier": null,
+    "verdict": "right",
+    "certified": false,
+    "outcome": "right"
+   },
+   "placed": "no_item"
+  },
+  {
+   "set": "0150 B",
+   "id": "b_current_030",
+   "cls": "b_current",
+   "lang": "en",
+   "text": "What is the capital of Poland?",
+   "today": {
+    "answer": null,
+    "tier": null,
+    "verdict": "refused",
+    "certified": false,
+    "outcome": null
+   },
+   "placed": "no_item"
+  },
+  {
+   "set": "0150 B",
+   "id": "b_current_031",
+   "cls": "b_current",
+   "lang": "fr",
+   "text": "Quelle est la monnaie de Syrie ?",
+   "today": {
+    "answer": "Syrian pound",
+    "tier": null,
+    "verdict": "right",
+    "certified": false,
+    "outcome": "right"
+   },
+   "placed": "no_item"
+  },
+  {
+   "set": "0150 B",
+   "id": "b_current_032",
+   "cls": "b_current",
+   "lang": "en",
+   "text": "What is the official language of Kuwait?",
+   "today": {
+    "answer": "Arabic",
+    "tier": null,
+    "verdict": "right",
+    "certified": false,
+    "outcome": "right"
+   },
+   "placed": "no_item"
+  },
+  {
+   "set": "0150 B",
+   "id": "b_current_033",
+   "cls": "b_current",
+   "lang": "fr",
+   "text": "Quelle est la capitale de Sénégal ?",
+   "today": {
+    "answer": "Dakar",
+    "tier": "at_one_point",
+    "verdict": "other",
+    "certified": false,
+    "outcome": null
+   },
+   "placed": "no_item"
+  },
+  {
+   "set": "0150 B",
+   "id": "b_current_034",
+   "cls": "b_current",
+   "lang": "en",
+   "text": "What is the currency of Vatican City?",
+   "today": {
+    "answer": "euro",
+    "tier": null,
+    "verdict": "right",
+    "certified": false,
+    "outcome": "right"
+   },
+   "placed": "no_item"
+  },
+  {
+   "set": "0150 B",
+   "id": "b_current_035",
+   "cls": "b_current",
+   "lang": "fr",
+   "text": "Quelle est la langue officielle de Argentine ?",
+   "today": {
+    "answer": null,
+    "tier": null,
+    "verdict": "refused",
+    "certified": false,
+    "outcome": null
+   },
+   "placed": "no_item"
+  },
+  {
+   "set": "0150 B",
+   "id": "b_current_036",
+   "cls": "b_current",
+   "lang": "en",
+   "text": "What is the capital of North Macedonia?",
+   "today": {
+    "answer": "Skopje",
+    "tier": "at_one_point",
+    "verdict": "other",
+    "certified": false,
+    "outcome": null
+   },
+   "placed": "no_item"
+  },
+  {
+   "set": "0150 B",
+   "id": "b_current_037",
+   "cls": "b_current",
+   "lang": "fr",
+   "text": "Quelle est la monnaie de Malawi ?",
+   "today": {
+    "answer": "Malawian kwacha",
+    "tier": null,
+    "verdict": "right",
+    "certified": false,
+    "outcome": "right"
+   },
+   "placed": "no_item"
+  },
+  {
+   "set": "0150 B",
+   "id": "b_current_038",
+   "cls": "b_current",
+   "lang": "en",
+   "text": "What is the official language of Federated States of Micronesia?",
+   "today": {
+    "answer": "English",
+    "tier": null,
+    "verdict": "right",
+    "certified": false,
+    "outcome": "right"
+   },
+   "placed": "no_item"
+  },
+  {
+   "set": "0150 B",
+   "id": "b_current_039",
+   "cls": "b_current",
+   "lang": "fr",
+   "text": "Quelle est la capitale de Angola ?",
+   "today": {
+    "answer": null,
+    "tier": null,
+    "verdict": "refused",
+    "certified": false,
+    "outcome": null
+   },
+   "placed": "no_item"
+  },
+  {
+   "set": "0150 B",
+   "id": "b_current_040",
+   "cls": "b_current",
+   "lang": "en",
+   "text": "What is the currency of Monaco?",
+   "today": {
+    "answer": null,
+    "tier": null,
+    "verdict": "refused",
+    "certified": false,
+    "outcome": null
+   },
+   "placed": "no_item"
+  },
+  {
+   "set": "0150 B",
+   "id": "b_current_041",
+   "cls": "b_current",
+   "lang": "fr",
+   "text": "Quelle est la langue officielle de Costa Rica ?",
+   "today": {
+    "answer": "Spanish",
+    "tier": null,
+    "verdict": "right",
+    "certified": false,
+    "outcome": "right"
+   },
+   "placed": "no_item"
+  },
+  {
+   "set": "0150 B",
+   "id": "b_current_042",
+   "cls": "b_current",
+   "lang": "en",
+   "text": "What is the capital of Central African Republic?",
+   "today": {
+    "answer": "Bangui",
+    "tier": "at_one_point",
+    "verdict": "other",
+    "certified": false,
+    "outcome": null
+   },
+   "placed": "no_item"
+  },
+  {
+   "set": "0150 B",
+   "id": "b_current_043",
+   "cls": "b_current",
+   "lang": "fr",
+   "text": "Quelle est la monnaie de Kirghizistan ?",
+   "today": {
+    "answer": "Kyrgyz som",
+    "tier": null,
+    "verdict": "right",
+    "certified": false,
+    "outcome": "right"
+   },
+   "placed": "placed",
+   "qid": "Q813",
+   "pid": "P38",
+   "id_read": "live cache",
+   "values": [
+    {
+     "id": "Q35881",
+     "names": [
+      "Kyrgyz som",
+      "som"
+     ],
+     "rank": "normal",
+     "end": null,
+     "tier": "standing"
+    }
+   ],
+   "against_today": "same value",
+   "tier_by_id": "standing"
+  },
+  {
+   "set": "0150 B",
+   "id": "b_current_044",
+   "cls": "b_current",
+   "lang": "en",
+   "text": "What is the official language of Niger?",
+   "today": {
+    "answer": "Hausa",
+    "tier": null,
+    "verdict": "right",
+    "certified": false,
+    "outcome": "right"
+   },
+   "placed": "no_item"
+  },
+  {
+   "set": "0150 B",
+   "id": "b_current_045",
+   "cls": "b_current",
+   "lang": "fr",
+   "text": "Quelle est la capitale de Cuba ?",
+   "today": {
+    "answer": "Havana",
+    "tier": "at_one_point",
+    "verdict": "other",
+    "certified": false,
+    "outcome": null
+   },
+   "placed": "no_item"
+  },
+  {
+   "set": "0150 B",
+   "id": "b_current_046",
+   "cls": "b_current",
+   "lang": "en",
+   "text": "What is the currency of Nepal?",
+   "today": {
+    "answer": null,
+    "tier": null,
+    "verdict": "refused",
+    "certified": false,
+    "outcome": null
+   },
+   "placed": "no_item"
+  },
+  {
+   "set": "0150 B",
+   "id": "b_current_047",
+   "cls": "b_current",
+   "lang": "fr",
+   "text": "Quelle est la langue officielle de Liban ?",
+   "today": {
+    "answer": null,
+    "tier": null,
+    "verdict": "refused",
+    "certified": false,
+    "outcome": null
+   },
+   "placed": "no_item"
+  },
+  {
+   "set": "0150 B",
+   "id": "b_current_048",
+   "cls": "b_current",
+   "lang": "en",
+   "text": "What is the capital of Afghanistan?",
+   "today": {
+    "answer": "Kabul",
+    "tier": "at_one_point",
+    "verdict": "other",
+    "certified": false,
+    "outcome": null
+   },
+   "placed": "no_item"
+  },
+  {
+   "set": "0150 B",
+   "id": "b_current_049",
+   "cls": "b_current",
+   "lang": "fr",
+   "text": "Quelle est la monnaie de Guinée équatoriale ?",
+   "today": {
+    "answer": "Central African CFA franc",
+    "tier": null,
+    "verdict": "right",
+    "certified": false,
+    "outcome": "right"
+   },
+   "placed": "placed",
+   "qid": "Q983",
+   "pid": "P38",
+   "id_read": "live cache",
+   "values": [
+    {
+     "id": "Q847739",
+     "names": [
+      "Central African CFA franc",
+      "franc CFA",
+      "franc CFA d'Afrique centrale"
+     ],
+     "rank": "preferred",
+     "end": null,
+     "tier": "standing"
+    },
+    {
+     "id": "Q971818",
+     "names": [
+      "Ekwele",
+      "Equatorial Guinean ekwele"
+     ],
+     "rank": "normal",
+     "end": "1985-00-00",
+     "tier": "ended"
+    },
+    {
+     "id": "Q255726",
+     "names": [
+      "Equatorial Guinean peseta",
+      "Guinean peseta",
+      "Peseta de Guinée équatoriale",
+      "Peseta guineana"
+     ],
+     "rank": "normal",
+     "end": "1975-00-00",
+     "tier": "ended"
+    }
+   ],
+   "against_today": "same value",
+   "tier_by_id": "standing"
+  },
+  {
+   "set": "0150 B",
+   "id": "b_current_050",
+   "cls": "b_current",
+   "lang": "en",
+   "text": "What is the official language of Montenegro?",
+   "today": {
+    "answer": null,
+    "tier": null,
+    "verdict": "refused",
+    "certified": false,
+    "outcome": null
+   },
+   "placed": "no_item"
+  },
+  {
+   "set": "0150 B",
+   "id": "b_current_051",
+   "cls": "b_current",
+   "lang": "fr",
+   "text": "Quelle est la capitale de Grenade ?",
+   "today": {
+    "answer": null,
+    "tier": null,
+    "verdict": "refused",
+    "certified": false,
+    "outcome": null
+   },
+   "placed": "no_item"
+  },
+  {
+   "set": "0150 B",
+   "id": "b_current_052",
+   "cls": "b_current",
+   "lang": "en",
+   "text": "What is the currency of Uganda?",
+   "today": {
+    "answer": "Ugandan shilling",
+    "tier": null,
+    "verdict": "right",
+    "certified": false,
+    "outcome": "right"
+   },
+   "placed": "no_item"
+  },
+  {
+   "set": "0150 B",
+   "id": "b_current_053",
+   "cls": "b_current",
+   "lang": "fr",
+   "text": "Quelle est la langue officielle de Japon ?",
+   "today": {
+    "answer": "Japanese",
+    "tier": null,
+    "verdict": "right",
+    "certified": false,
+    "outcome": "right"
+   },
+   "placed": "no_item"
+  },
+  {
+   "set": "0150 B",
+   "id": "b_current_054",
+   "cls": "b_current",
+   "lang": "en",
+   "text": "What is the capital of Bosnia and Herzegovina?",
+   "today": {
+    "answer": null,
+    "tier": null,
+    "verdict": "refused",
+    "certified": false,
+    "outcome": null
+   },
+   "placed": "no_item"
+  },
+  {
+   "set": "0150 B",
+   "id": "b_current_055",
+   "cls": "b_current",
+   "lang": "fr",
+   "text": "Quelle est la monnaie de Nouvelle-Zélande ?",
+   "today": {
+    "answer": null,
+    "tier": null,
+    "verdict": "refused",
+    "certified": false,
+    "outcome": null
+   },
+   "placed": "placed",
+   "qid": "Q664",
+   "pid": "P38",
+   "id_read": "live cache",
+   "values": [
+    {
+     "id": "Q1472704",
+     "names": [
+      "$",
+      "NZ$",
+      "NZD",
+      "New Zealand dollar",
+      "dollar",
+      "dollar de Nouvelle-Zélande",
+      "dollar néo-zélandais",
+      "dollar néozélandais",
+      "dollars"
+     ],
+     "rank": "preferred",
+     "end": null,
+     "tier": "standing"
+    },
+    {
+     "id": "Q1887019",
+     "names": [
+      "NZ pound",
+      "NZ£",
+      "New Zealand pound",
+      "livre néo-zélandaise",
+      "livre néozélandaise"
+     ],
+     "rank": "normal",
+     "end": "1967-07-09",
+     "tier": "ended"
+    }
+   ],
+   "against_today": "today refused",
+   "tier_by_id": "ended+standing"
+  },
+  {
+   "set": "0150 B",
+   "id": "b_current_056",
+   "cls": "b_current",
+   "lang": "en",
+   "text": "What is the official language of Panama?",
+   "today": {
+    "answer": "Spanish",
+    "tier": null,
+    "verdict": "right",
+    "certified": false,
+    "outcome": "right"
+   },
+   "placed": "no_item"
+  },
+  {
+   "set": "0150 B",
+   "id": "b_current_057",
+   "cls": "b_current",
+   "lang": "fr",
+   "text": "Quelle est la capitale de Sierra Leone ?",
+   "today": {
+    "answer": "Freetown",
+    "tier": "at_one_point",
+    "verdict": "other",
+    "certified": false,
+    "outcome": null
+   },
+   "placed": "no_item"
+  },
+  {
+   "set": "0150 B",
+   "id": "b_current_058",
+   "cls": "b_current",
+   "lang": "en",
+   "text": "What is the currency of Canada?",
+   "today": {
+    "answer": "Canadian dollar",
+    "tier": null,
+    "verdict": "right",
+    "certified": false,
+    "outcome": "right"
+   },
+   "placed": "no_item"
+  },
+  {
+   "set": "0150 B",
+   "id": "b_current_059",
+   "cls": "b_current",
+   "lang": "fr",
+   "text": "Quelle est la langue officielle de Indonésie ?",
+   "today": {
+    "answer": "Indonesian",
+    "tier": null,
+    "verdict": "right",
+    "certified": false,
+    "outcome": "right"
+   },
+   "placed": "no_item"
+  },
+  {
+   "set": "0150 B",
+   "id": "b_current_060",
+   "cls": "b_current",
+   "lang": "en",
+   "text": "What is the capital of Brunei?",
+   "today": {
+    "answer": "Bandar Seri Begawan",
+    "tier": "at_one_point",
+    "verdict": "other",
+    "certified": false,
+    "outcome": null
+   },
+   "placed": "no_item"
+  },
+  {
+   "set": "0150 B",
+   "id": "b_current_061",
+   "cls": "b_current",
+   "lang": "fr",
+   "text": "Quelle est la monnaie de Côte d'Ivoire ?",
+   "today": {
+    "answer": "West African CFA franc",
+    "tier": null,
+    "verdict": "right",
+    "certified": false,
+    "outcome": "right"
+   },
+   "placed": "no_item"
+  },
+  {
+   "set": "0150 B",
+   "id": "b_current_062",
+   "cls": "b_current",
+   "lang": "en",
+   "text": "What is the official language of Democratic Republic of the Congo?",
+   "today": {
+    "answer": "French",
+    "tier": null,
+    "verdict": "right",
+    "certified": false,
+    "outcome": "right"
+   },
+   "placed": "no_item"
+  },
+  {
+   "set": "0150 B",
+   "id": "b_current_063",
+   "cls": "b_current",
+   "lang": "fr",
+   "text": "Quelle est la capitale de province de Buenos Aires ?",
+   "today": {
+    "answer": "La Plata",
+    "tier": "at_one_point",
+    "verdict": "other",
+    "certified": false,
+    "outcome": null
+   },
+   "placed": "placed",
+   "qid": "Q44754",
+   "pid": "P36",
+   "id_read": "live cache",
+   "values": [
+    {
+     "id": "Q44059",
+     "names": [
+      "La Plata"
+     ],
+     "rank": "normal",
+     "end": null,
+     "tier": "standing"
+    }
+   ],
+   "against_today": "same value",
+   "tier_by_id": "standing"
+  },
+  {
+   "set": "0150 B",
+   "id": "b_current_064",
+   "cls": "b_current",
+   "lang": "en",
+   "text": "What is the currency of Dominica?",
+   "today": {
+    "answer": "Eastern Caribbean dollar",
+    "tier": null,
+    "verdict": "right",
+    "certified": false,
+    "outcome": "right"
+   },
+   "placed": "no_item"
+  },
+  {
+   "set": "0150 B",
+   "id": "b_current_065",
+   "cls": "b_current",
+   "lang": "fr",
+   "text": "Quelle est la langue officielle de États-Unis ?",
+   "today": {
+    "answer": null,
+    "tier": null,
+    "verdict": "refused",
+    "certified": false,
+    "outcome": null
+   },
+   "placed": "no_item"
+  },
+  {
+   "set": "0150 B",
+   "id": "b_current_066",
+   "cls": "b_current",
+   "lang": "en",
+   "text": "What is the capital of Marshall Islands?",
+   "today": {
+    "answer": "Majuro",
+    "tier": "at_one_point",
+    "verdict": "other",
+    "certified": false,
+    "outcome": null
+   },
+   "placed": "no_item"
+  },
+  {
+   "set": "0150 B",
+   "id": "b_current_067",
+   "cls": "b_current",
+   "lang": "fr",
+   "text": "Quelle est la monnaie de Andorre ?",
+   "today": {
+    "answer": "euro",
+    "tier": null,
+    "verdict": "right",
+    "certified": false,
+    "outcome": "right"
+   },
+   "placed": "no_item"
+  },
+  {
+   "set": "0150 B",
+   "id": "b_current_068",
+   "cls": "b_current",
+   "lang": "en",
+   "text": "What is the official language of Germany?",
+   "today": {
+    "answer": "German",
+    "tier": null,
+    "verdict": "right",
+    "certified": false,
+    "outcome": "right"
+   },
+   "placed": "no_item"
+  },
+  {
+   "set": "0150 B",
+   "id": "b_current_069",
+   "cls": "b_current",
+   "lang": "fr",
+   "text": "Quelle est la capitale de Somalie ?",
+   "today": {
+    "answer": "Mogadishu",
+    "tier": "at_one_point",
+    "verdict": "other",
+    "certified": false,
+    "outcome": null
+   },
+   "placed": "no_item"
+  },
+  {
+   "set": "0150 B",
+   "id": "b_current_070",
+   "cls": "b_current",
+   "lang": "en",
+   "text": "What is the currency of Saint Lucia?",
+   "today": {
+    "answer": "Eastern Caribbean dollar",
+    "tier": null,
+    "verdict": "right",
+    "certified": false,
+    "outcome": "right"
+   },
+   "placed": "no_item"
+  },
+  {
+   "set": "0150 B",
+   "id": "b_current_071",
+   "cls": "b_current",
+   "lang": "fr",
+   "text": "Quelle est la langue officielle de Zambie ?",
+   "today": {
+    "answer": "English",
+    "tier": null,
+    "verdict": "right",
+    "certified": false,
+    "outcome": "right"
+   },
+   "placed": "placed",
+   "qid": "Q953",
+   "pid": "P37",
+   "id_read": "live cache",
+   "values": [
+    {
+     "id": "Q1860",
+     "names": [
+      "EN",
+      "English",
+      "English (language)",
+      "English language",
+      "English the Global Language",
+      "English-language",
+      "The English language",
+      "angl",
+      "anglais",
+      "en",
+      "eng",
+      "english",
+      "langue anglaise"
+     ],
+     "rank": "normal",
+     "end": null,
+     "tier": "standing"
+    }
+   ],
+   "against_today": "same value",
+   "tier_by_id": "standing"
+  },
+  {
+   "set": "0150 B",
+   "id": "b_current_072",
+   "cls": "b_current",
+   "lang": "en",
+   "text": "What is the capital of Tanzania?",
+   "today": {
+    "answer": null,
+    "tier": null,
+    "verdict": "refused",
+    "certified": false,
+    "outcome": null
+   },
+   "placed": "no_item"
+  },
+  {
+   "set": "0150 B",
+   "id": "b_current_073",
+   "cls": "b_current",
+   "lang": "fr",
+   "text": "Quelle est la monnaie de Équateur ?",
+   "today": {
+    "answer": null,
+    "tier": null,
+    "verdict": "refused",
+    "certified": false,
+    "outcome": null
+   },
+   "placed": "no_item"
+  },
+  {
+   "set": "0150 B",
+   "id": "b_current_074",
+   "cls": "b_current",
+   "lang": "en",
+   "text": "What is the official language of Czech Republic?",
+   "today": {
+    "answer": "Czech",
+    "tier": null,
+    "verdict": "right",
+    "certified": false,
+    "outcome": "right"
+   },
+   "placed": "no_item"
+  },
+  {
+   "set": "0150 B",
+   "id": "b_current_075",
+   "cls": "b_current",
+   "lang": "fr",
+   "text": "Quelle est la capitale de Lesotho ?",
+   "today": {
+    "answer": "Maseru",
+    "tier": "at_one_point",
+    "verdict": "other",
+    "certified": false,
+    "outcome": null
+   },
+   "placed": "no_item"
+  },
+  {
+   "set": "0150 B",
+   "id": "b_current_076",
+   "cls": "b_current",
+   "lang": "en",
+   "text": "What is the currency of Nigeria?",
+   "today": {
+    "answer": "naira",
+    "tier": null,
+    "verdict": "right",
+    "certified": false,
+    "outcome": "right"
+   },
+   "placed": "no_item"
+  },
+  {
+   "set": "0150 B",
+   "id": "b_current_077",
+   "cls": "b_current",
+   "lang": "fr",
+   "text": "Quelle est la langue officielle de Islande ?",
+   "today": {
+    "answer": "Icelandic",
+    "tier": null,
+    "verdict": "right",
+    "certified": false,
+    "outcome": "right"
+   },
+   "placed": "no_item"
+  },
+  {
+   "set": "0150 B",
+   "id": "b_current_078",
+   "cls": "b_current",
+   "lang": "en",
+   "text": "What is the capital of Mauritania?",
+   "today": {
+    "answer": "Nouakchott",
+    "tier": "at_one_point",
+    "verdict": "other",
+    "certified": false,
+    "outcome": null
+   },
+   "placed": "no_item"
+  },
+  {
+   "set": "0150 B",
+   "id": "b_current_079",
+   "cls": "b_current",
+   "lang": "fr",
+   "text": "Quelle est la monnaie de Grèce ?",
+   "today": {
+    "answer": "euro",
+    "tier": null,
+    "verdict": "right",
+    "certified": false,
+    "outcome": "right"
+   },
+   "placed": "placed",
+   "qid": "Q41",
+   "pid": "P38",
+   "id_read": "live cache",
+   "values": [
+    {
+     "id": "Q4916",
+     "names": [
+      "EUR",
+      "euro",
+      "euros",
+      "€",
+      "💶"
+     ],
+     "rank": "preferred",
+     "end": null,
+     "tier": "standing"
+    },
+    {
+     "id": "Q1546443",
+     "names": [
+      "GRD",
+      "Greek drachma",
+      "drachme moderne grecque",
+      "modern Greek drachma",
+      "modern drachma",
+      "₯"
+     ],
+     "rank": "normal",
+     "end": "2002-02-28",
+     "tier": "ended"
+    },
+    {
+     "id": "Q1380156",
+     "names": [
+      "Greek phoenix",
+      "Phénix",
+      "phoenix"
+     ],
+     "rank": "normal",
+     "end": "1833-02-08",
+     "tier": "ended"
+    }
+   ],
+   "against_today": "same value",
+   "tier_by_id": "standing"
+  },
+  {
+   "set": "0150 B",
+   "id": "b_current_080",
+   "cls": "b_current",
+   "lang": "en",
+   "text": "What is the official language of Tajikistan?",
+   "today": {
+    "answer": null,
+    "tier": null,
+    "verdict": "refused",
+    "certified": false,
+    "outcome": null
+   },
+   "placed": "no_item"
+  },
+  {
+   "set": "0150 B",
+   "id": "b_current_081",
+   "cls": "b_current",
+   "lang": "fr",
+   "text": "Quelle est la capitale de Zimbabwe ?",
+   "today": {
+    "answer": "Harare",
+    "tier": "at_one_point",
+    "verdict": "other",
+    "certified": false,
+    "outcome": null
+   },
+   "placed": "no_item"
+  },
+  {
+   "set": "0150 B",
+   "id": "b_current_082",
+   "cls": "b_current",
+   "lang": "en",
+   "text": "What is the currency of Saudi Arabia?",
+   "today": {
+    "answer": "Saudi riyal",
+    "tier": null,
+    "verdict": "right",
+    "certified": false,
+    "outcome": "right"
+   },
+   "placed": "no_item"
+  },
+  {
+   "set": "0150 B",
+   "id": "b_current_083",
+   "cls": "b_current",
+   "lang": "fr",
+   "text": "Quelle est la langue officielle de Slovénie ?",
+   "today": {
+    "answer": null,
+    "tier": null,
+    "verdict": "refused",
+    "certified": false,
+    "outcome": null
+   },
+   "placed": "no_item"
+  },
+  {
+   "set": "0150 B",
+   "id": "b_current_084",
+   "cls": "b_current",
+   "lang": "en",
+   "text": "What is the capital of Kingdom of Denmark?",
+   "today": {
+    "answer": null,
+    "tier": null,
+    "verdict": "refused",
+    "certified": false,
+    "outcome": null
+   },
+   "placed": "no_item"
+  },
+  {
+   "set": "0150 B",
+   "id": "b_current_085",
+   "cls": "b_current",
+   "lang": "fr",
+   "text": "Quelle est la monnaie de Cambodge ?",
+   "today": {
+    "answer": "riel",
+    "tier": null,
+    "verdict": "right",
+    "certified": false,
+    "outcome": "right"
+   },
+   "placed": "no_item"
+  },
+  {
+   "set": "0150 B",
+   "id": "b_current_086",
+   "cls": "b_current",
+   "lang": "en",
+   "text": "What is the official language of Yemen?",
+   "today": {
+    "answer": "Arabic",
+    "tier": null,
+    "verdict": "right",
+    "certified": false,
+    "outcome": "right"
+   },
+   "placed": "no_item"
+  },
+  {
+   "set": "0150 B",
+   "id": "b_current_087",
+   "cls": "b_current",
+   "lang": "fr",
+   "text": "Quelle est la capitale de Djibouti ?",
+   "today": {
+    "answer": null,
+    "tier": null,
+    "verdict": "refused",
+    "certified": false,
+    "outcome": null
+   },
+   "placed": "no_item"
+  },
+  {
+   "set": "0150 B",
+   "id": "b_current_088",
+   "cls": "b_current",
+   "lang": "en",
+   "text": "What is the currency of Russia?",
+   "today": {
+    "answer": "Russian ruble",
+    "tier": null,
+    "verdict": "right",
+    "certified": false,
+    "outcome": "right"
+   },
+   "placed": "no_item"
+  },
+  {
+   "set": "0150 B",
+   "id": "b_current_089",
+   "cls": "b_current",
+   "lang": "fr",
+   "text": "Quelle est la langue officielle de Lituanie ?",
+   "today": {
+    "answer": "Lithuanian",
+    "tier": null,
+    "verdict": "right",
+    "certified": false,
+    "outcome": "right"
+   },
+   "placed": "no_item"
+  },
+  {
+   "set": "0150 B",
+   "id": "b_current_090",
+   "cls": "b_current",
+   "lang": "en",
+   "text": "What is the capital of Guinea?",
+   "today": {
+    "answer": "Conakry",
+    "tier": "at_one_point",
+    "verdict": "other",
+    "certified": false,
+    "outcome": null
+   },
+   "placed": "no_item"
+  },
+  {
+   "set": "0150 B",
+   "id": "b_current_091",
+   "cls": "b_current",
+   "lang": "fr",
+   "text": "Quelle est la monnaie de Suisse ?",
+   "today": {
+    "answer": "Swiss franc",
+    "tier": null,
+    "verdict": "right",
+    "certified": false,
+    "outcome": "right"
+   },
+   "placed": "no_item"
+  },
+  {
+   "set": "0150 B",
+   "id": "b_current_092",
+   "cls": "b_current",
+   "lang": "en",
+   "text": "What is the official language of Vietnam?",
+   "today": {
+    "answer": "Vietnamese",
+    "tier": null,
+    "verdict": "right",
+    "certified": false,
+    "outcome": "right"
+   },
+   "placed": "no_item"
+  },
+  {
+   "set": "0150 B",
+   "id": "b_current_093",
+   "cls": "b_current",
+   "lang": "fr",
+   "text": "Quelle est la capitale de Singapour ?",
+   "today": {
+    "answer": null,
+    "tier": null,
+    "verdict": "refused",
+    "certified": false,
+    "outcome": null
+   },
+   "placed": "no_item"
+  },
+  {
+   "set": "0150 B",
+   "id": "b_current_094",
+   "cls": "b_current",
+   "lang": "en",
+   "text": "What is the currency of Kazakhstan?",
+   "today": {
+    "answer": "Kazakhstani tenge",
+    "tier": null,
+    "verdict": "right",
+    "certified": false,
+    "outcome": "right"
+   },
+   "placed": "no_item"
+  },
+  {
+   "set": "0150 B",
+   "id": "b_current_095",
+   "cls": "b_current",
+   "lang": "fr",
+   "text": "Quelle est la langue officielle de Brésil ?",
+   "today": {
+    "answer": null,
+    "tier": null,
+    "verdict": "refused",
+    "certified": false,
+    "outcome": null
+   },
+   "placed": "no_item"
+  },
+  {
+   "set": "0150 B",
+   "id": "b_current_096",
+   "cls": "b_current",
+   "lang": "en",
+   "text": "What is the capital of Malta?",
+   "today": {
+    "answer": null,
+    "tier": null,
+    "verdict": "refused",
+    "certified": false,
+    "outcome": null
+   },
+   "placed": "no_item"
+  },
+  {
+   "set": "0150 B",
+   "id": "b_current_097",
+   "cls": "b_current",
+   "lang": "fr",
+   "text": "Quelle est la monnaie de Hongrie ?",
+   "today": {
+    "answer": "forint",
+    "tier": null,
+    "verdict": "right",
+    "certified": false,
+    "outcome": "right"
+   },
+   "placed": "no_item"
+  },
+  {
+   "set": "0150 B",
+   "id": "b_current_098",
+   "cls": "b_current",
+   "lang": "en",
+   "text": "What is the official language of El Salvador?",
+   "today": {
+    "answer": "Spanish",
+    "tier": null,
+    "verdict": "right",
+    "certified": false,
+    "outcome": "right"
+   },
+   "placed": "no_item"
+  },
+  {
+   "set": "0150 B",
+   "id": "b_current_099",
+   "cls": "b_current",
+   "lang": "fr",
+   "text": "Quelle est la capitale de Pakistan ?",
+   "today": {
+    "answer": null,
+    "tier": null,
+    "verdict": "refused",
+    "certified": false,
+    "outcome": null
+   },
+   "placed": "no_item"
+  },
+  {
+   "set": "0150 B",
+   "id": "b_ended_statements_000",
+   "cls": "b_ended_statements",
+   "lang": "en",
+   "text": "What is the official language of Ukrainian Soviet Socialist Republic?",
+   "today": {
+    "answer": null,
+    "tier": null,
+    "verdict": "refused",
+    "certified": false,
+    "outcome": "right"
+   },
+   "placed": "placed",
+   "qid": "Q133356",
+   "pid": "P37",
+   "id_read": "live cache",
+   "values": [
+    {
+     "id": "Q8798",
+     "names": [
+      "Ukrainian",
+      "Ukrainian language",
+      "Ukrainska",
+      "langue ukrainienne",
+      "uk",
+      "ukr",
+      "ukrainien"
+     ],
+     "rank": "normal",
+     "end": "1989-00-00",
+     "tier": "ended"
+    },
+    {
+     "id": "Q7737",
+     "names": [
+      "Russian",
+      "Russian language",
+      "Russkiy",
+      "Russkiy yazyk",
+      "langue russe",
+      "ru",
+      "rus",
+      "russe"
+     ],
+     "rank": "normal",
+     "end": "1990-00-00",
+     "tier": "ended"
+    }
+   ],
+   "against_today": "today refused",
+   "tier_by_id": "ended"
+  },
+  {
+   "set": "0150 B",
+   "id": "b_ended_statements_001",
+   "cls": "b_ended_statements",
+   "lang": "fr",
+   "text": "Quelle est la langue officielle de union d'Afrique du Sud ?",
+   "today": {
+    "answer": null,
+    "tier": null,
+    "verdict": "refused",
+    "certified": false,
+    "outcome": "right"
+   },
+   "placed": "placed",
+   "qid": "Q193619",
+   "pid": "P37",
+   "id_read": "live cache",
+   "values": [
+    {
+     "id": "Q7411",
+     "names": [
+      "Dutch",
+      "Dutch language",
+      "Flemish",
+      "Flemish language",
+      "Nederlands",
+      "Netherlandic",
+      "Netherlandic language",
+      "Netherlandish",
+      "dut",
+      "hollandais",
+      "ned",
+      "nl",
+      "nld",
+      "néerlandais"
+     ],
+     "rank": "normal",
+     "end": "1927-00-00",
+     "tier": "ended"
+    },
+    {
+     "id": "Q14196",
+     "names": [
+      "African language",
+      "Afrikaans",
+      "Afrikaans language",
+      "af",
+      "afr",
+      "afrikaans"
+     ],
+     "rank": "normal",
+     "end": "1961-05-31",
+     "tier": "ended"
+    },
+    {
+     "id": "Q1860",
+     "names": [
+      "EN",
+      "English",
+      "English (language)",
+      "English language",
+      "English the Global Language",
+      "English-language",
+      "The English language",
+      "angl",
+      "anglais",
+      "en",
+      "eng",
+      "english",
+      "langue anglaise"
+     ],
+     "rank": "normal",
+     "end": "1961-05-31",
+     "tier": "ended"
+    }
+   ],
+   "against_today": "today refused",
+   "tier_by_id": "ended"
+  },
+  {
+   "set": "0150 B",
+   "id": "b_ended_statements_002",
+   "cls": "b_ended_statements",
+   "lang": "en",
+   "text": "What is the capital of Hyderabad State?",
+   "today": {
+    "answer": null,
+    "tier": null,
+    "verdict": "refused",
+    "certified": false,
+    "outcome": "right"
+   },
+   "placed": "placed",
+   "qid": "Q1240096",
+   "pid": "P36",
+   "id_read": "live cache",
+   "values": [
+    {
+     "id": "Q1361",
+     "names": [
+      "City of Pearls",
+      "Hyderabad",
+      "Hyderabad, India"
+     ],
+     "rank": "normal",
+     "end": "1948-09-17",
+     "tier": "ended"
+    },
+    {
+     "id": "Q200713",
+     "names": [
+      "Aurangabad",
+      "Aurangâbâd",
+      "Aurangābād",
+      "Chhatrapati Sambhajinagar"
+     ],
+     "rank": "normal",
+     "end": "1763-00-00",
+     "tier": "ended"
+    }
+   ],
+   "against_today": "today refused",
+   "tier_by_id": "ended"
+  },
+  {
+   "set": "0150 B",
+   "id": "b_ended_statements_003",
+   "cls": "b_ended_statements",
+   "lang": "fr",
+   "text": "Quelle est la monnaie de Gouvernement national réorganisé de la République de Chine ?",
+   "today": {
+    "answer": null,
+    "tier": null,
+    "verdict": "refused",
+    "certified": false,
+    "outcome": "right"
+   },
+   "placed": "placed",
+   "qid": "Q696242",
+   "pid": "P38",
+   "id_read": "live cache",
+   "values": [
+    {
+     "id": "Q10871750",
+     "names": [
+      "banknotes of the Central Reserve Bank of China",
+      "billet de réserve chinois"
+     ],
+     "rank": "normal",
+     "end": "1945-00-00",
+     "tier": "ended"
+    },
+    {
+     "id": "Q11143517",
+     "names": [
+      "Chinese National Currency",
+      "monnaie fiduciaire",
+      "法幣"
+     ],
+     "rank": "normal",
+     "end": "1942-05-31",
+     "tier": "ended"
+    }
+   ],
+   "against_today": "today refused",
+   "tier_by_id": "ended"
+  },
+  {
+   "set": "0150 B",
+   "id": "b_ended_statements_004",
+   "cls": "b_ended_statements",
+   "lang": "en",
+   "text": "What is the capital of Polish–Lithuanian Commonwealth?",
+   "today": {
+    "answer": null,
+    "tier": null,
+    "verdict": "refused",
+    "certified": false,
+    "outcome": "right"
+   },
+   "placed": "placed",
+   "qid": "Q172107",
+   "pid": "P36",
+   "id_read": "live cache",
+   "values": [
+    {
+     "id": "Q31487",
+     "names": [
+      "Cracovia",
+      "Cracovie",
+      "Cracow",
+      "Kracovie",
+      "Krakau",
+      "Krakiv",
+      "Krakkó",
+      "Krako",
+      "Krakov",
+      "Krakova",
+      "Krakow",
+      "Krakoy",
+      "Krakuv",
+      "Kraków",
+      "Kroke",
+      "Royal Capital City of Kraków",
+      "Royal City of Kraków",
+      "Ville de Cracovie"
+     ],
+     "rank": "normal",
+     "end": "1596-00-00",
+     "tier": "ended"
+    },
+    {
+     "id": "Q270",
+     "names": [
+      "Varsovie",
+      "Warsaw"
+     ],
+     "rank": "normal",
+     "end": "1795-00-00",
+     "tier": "ended"
+    },
+    {
+     "id": "Q216",
+     "names": [
+      "Vilna",
+      "Vilnia",
+      "Vilnious",
+      "Vilnius",
+      "Vilno",
+      "Vilnyus",
+      "Vilnė",
+      "Viĺnia",
+      "Viļņa",
+      "Wilna",
+      "Wilne",
+      "Wilnja",
+      "Wilnjus",
+      "Wilno"
+     ],
+     "rank": "normal",
+     "end": "1596-00-00",
+     "tier": "ended"
+    }
+   ],
+   "against_today": "today refused",
+   "tier_by_id": "ended"
+  },
+  {
+   "set": "0150 B",
+   "id": "b_ended_statements_005",
+   "cls": "b_ended_statements",
+   "lang": "fr",
+   "text": "Quelle est la monnaie de protectorat français de Tunisie ?",
+   "today": {
+    "answer": null,
+    "tier": null,
+    "verdict": "refused",
+    "certified": false,
+    "outcome": "right"
+   },
+   "placed": "placed",
+   "qid": "Q2017684",
+   "pid": "P38",
+   "id_read": "live cache",
+   "values": [
+    {
+     "id": "Q2501214",
+     "names": [
+      "Tunisian franc",
+      "franc tunisien"
+     ],
+     "rank": "normal",
+     "end": "1958-11-01",
+     "tier": "ended"
+    },
+    {
+     "id": "Q2478678",
+     "names": [
+      "Tunisian rial",
+      "piastre tunisien",
+      "rial",
+      "rial tunisien"
+     ],
+     "rank": "normal",
+     "end": "1891-07-01",
+     "tier": "ended"
+    }
+   ],
+   "against_today": "today refused",
+   "tier_by_id": "ended"
+  },
+  {
+   "set": "0150 B",
+   "id": "b_ended_statements_006",
+   "cls": "b_ended_statements",
+   "lang": "en",
+   "text": "What is the capital of Comtat Venaissin?",
+   "today": {
+    "answer": null,
+    "tier": null,
+    "verdict": "refused",
+    "certified": false,
+    "outcome": "right"
+   },
+   "placed": "placed",
+   "qid": "Q1122980",
+   "pid": "P36",
+   "id_read": "live cache",
+   "values": [
+    {
+     "id": "Q202560",
+     "names": [
+      "Carpentras",
+      "Carpentràs",
+      "Serre"
+     ],
+     "rank": "normal",
+     "end": "1791-09-14",
+     "tier": "ended"
+    },
+    {
+     "id": "Q472574",
+     "names": [
+      "Pernes",
+      "Pernes-les-Fontaines",
+      "Pèrnas dei Fònts"
+     ],
+     "rank": "normal",
+     "end": "1320-00-00",
+     "tier": "ended"
+    }
+   ],
+   "against_today": "today refused",
+   "tier_by_id": "ended"
+  },
+  {
+   "set": "0150 B",
+   "id": "b_ended_statements_007",
+   "cls": "b_ended_statements",
+   "lang": "fr",
+   "text": "Quelle est la monnaie de Émirat Bani Khalid ?",
+   "today": {
+    "answer": "Bani Khalid Dinar",
+    "tier": null,
+    "verdict": "wrong",
+    "certified": true,
+    "outcome": null
+   },
+   "placed": "placed",
+   "qid": "Q56376885",
+   "pid": "P38",
+   "id_read": "live cache",
+   "values": [
+    {
+     "id": "Q12221966",
+     "names": [
+      "Bani Khalid Dinar"
+     ],
+     "rank": "normal",
+     "end": "1796-00-00",
+     "tier": "ended"
+    }
+   ],
+   "against_today": "same value",
+   "tier_by_id": "ended"
+  },
+  {
+   "set": "0150 B",
+   "id": "b_ended_statements_008",
+   "cls": "b_ended_statements",
+   "lang": "en",
+   "text": "What is the capital of Kingdom of Mrauk U?",
+   "today": {
+    "answer": null,
+    "tier": null,
+    "verdict": "refused",
+    "certified": false,
+    "outcome": "right"
+   },
+   "placed": "placed",
+   "qid": "Q10791211",
+   "pid": "P36",
+   "id_read": "live cache",
+   "values": [
+    {
+     "id": "Q1951490",
+     "names": [
+      "Mrauk U",
+      "Mrauk-U",
+      "Mrohaung",
+      "Myohaung"
+     ],
+     "rank": "normal",
+     "end": "1785-00-00",
+     "tier": "ended"
+    },
+    {
+     "id": "Q6498493",
+     "names": [
+      "Launggyet"
+     ],
+     "rank": "normal",
+     "end": "1430-00-00",
+     "tier": "ended"
+    }
+   ],
+   "against_today": "today refused",
+   "tier_by_id": "ended"
+  },
+  {
+   "set": "0150 B",
+   "id": "b_ended_statements_009",
+   "cls": "b_ended_statements",
+   "lang": "fr",
+   "text": "Quelle est la monnaie de Travancore ?",
+   "today": {
+    "answer": "Travancore rupee",
+    "tier": null,
+    "verdict": "wrong",
+    "certified": true,
+    "outcome": null
+   },
+   "placed": "no_item"
+  },
+  {
+   "set": "0150 B",
+   "id": "b_ended_statements_010",
+   "cls": "b_ended_statements",
+   "lang": "en",
+   "text": "What is the capital of Kingdom of Sardinia?",
+   "today": {
+    "answer": null,
+    "tier": null,
+    "verdict": "refused",
+    "certified": false,
+    "outcome": "right"
+   },
+   "placed": "no_item"
+  },
+  {
+   "set": "0150 B",
+   "id": "b_ended_statements_011",
+   "cls": "b_ended_statements",
+   "lang": "fr",
+   "text": "Quelle est la monnaie de république de Venise ?",
+   "today": {
+    "answer": "Venetian lira",
+    "tier": null,
+    "verdict": "wrong",
+    "certified": true,
+    "outcome": null
+   },
+   "placed": "placed",
+   "qid": "Q4948",
+   "pid": "P38",
+   "id_read": "live cache",
+   "values": [
+    {
+     "id": "Q2067664",
+     "names": [
+      "Venetian lira",
+      "lire vénitienne"
+     ],
+     "rank": "normal",
+     "end": "1797-05-12",
+     "tier": "ended"
+    }
+   ],
+   "against_today": "same value",
+   "tier_by_id": "ended"
+  },
+  {
+   "set": "0150 B",
+   "id": "b_ended_statements_012",
+   "cls": "b_ended_statements",
+   "lang": "en",
+   "text": "What is the capital of Taungoo dynasty?",
+   "today": {
+    "answer": null,
+    "tier": null,
+    "verdict": "refused",
+    "certified": false,
+    "outcome": "right"
+   },
+   "placed": "placed",
+   "qid": "Q519718",
+   "pid": "P36",
+   "id_read": "live cache",
+   "values": [
+    {
+     "id": "Q1193412",
+     "names": [
+      "Taungngu",
+      "Taungoo",
+      "Taungoo City",
+      "Taungu",
+      "Taungû",
+      "Toung-ngu",
+      "Toung-ngú",
+      "Toungoo",
+      "Toungoo City",
+      "Toungou"
+     ],
+     "rank": "normal",
+     "end": "1539-00-00",
+     "tier": "ended"
+    },
+    {
+     "id": "Q800122",
+     "names": [
+      "Bago",
+      "Pegou",
+      "Pegu",
+      "Pégou"
+     ],
+     "rank": "normal",
+     "end": "1599-00-00",
+     "tier": "ended"
+    },
+    {
+     "id": "Q2199759",
+     "names": [
+      "Ava",
+      "Inwa"
+     ],
+     "rank": "normal",
+     "end": "1613-00-00",
+     "tier": "ended"
+    },
+    {
+     "id": "Q800122",
+     "names": [
+      "Bago",
+      "Pegou",
+      "Pegu",
+      "Pégou"
+     ],
+     "rank": "normal",
+     "end": "1635-00-00",
+     "tier": "ended"
+    },
+    {
+     "id": "Q2199759",
+     "names": [
+      "Ava",
+      "Inwa"
+     ],
+     "rank": "normal",
+     "end": "1752-00-00",
+     "tier": "ended"
+    }
+   ],
+   "against_today": "today refused",
+   "tier_by_id": "ended"
+  },
+  {
+   "set": "0150 B",
+   "id": "b_ended_statements_013",
+   "cls": "b_ended_statements",
+   "lang": "fr",
+   "text": "Quelle est la monnaie de Serbie-et-Monténégro ?",
+   "today": {
+    "answer": null,
+    "tier": null,
+    "verdict": "refused",
+    "certified": false,
+    "outcome": "right"
+   },
+   "placed": "placed",
+   "qid": "Q37024",
+   "pid": "P38",
+   "id_read": "live cache",
+   "values": [
+    {
+     "id": "Q172524",
+     "names": [
+      "RSD",
+      "Serbia dinar",
+      "Serbian dinar",
+      "dinar",
+      "dinar serbe"
+     ],
+     "rank": "normal",
+     "end": "2006-01-01",
+     "tier": "ended"
+    },
+    {
+     "id": "Q4916",
+     "names": [
+      "EUR",
+      "euro",
+      "euros",
+      "€",
+      "💶"
+     ],
+     "rank": "normal",
+     "end": "2006-00-00",
+     "tier": "ended"
+    }
+   ],
+   "against_today": "today refused",
+   "tier_by_id": "ended"
+  },
+  {
+   "set": "0150 B",
+   "id": "b_ended_statements_014",
+   "cls": "b_ended_statements",
+   "lang": "en",
+   "text": "What is the capital of Yemen Republic?",
+   "today": {
+    "answer": null,
+    "tier": null,
+    "verdict": "refused",
+    "certified": false,
+    "outcome": "right"
+   },
+   "placed": "placed",
+   "qid": "Q267584",
+   "pid": "P36",
+   "id_read": "store",
+   "values": [
+    {
+     "id": "Q2471",
+     "names": [
+      "San'a'",
+      "Sana",
+      "Sana'a",
+      "Sanaa",
+      "صنعاء",
+      "Ṣanʻāʼ",
+      "Ṣanʿāʾ"
+     ],
+     "tier": "undated"
+    }
+   ],
+   "against_today": "today refused",
+   "tier_by_id": "undated"
+  },
+  {
+   "set": "0150 B",
+   "id": "b_ended_statements_015",
+   "cls": "b_ended_statements",
+   "lang": "fr",
+   "text": "Quelle est la monnaie de République populaire révolutionnaire de Guinée ?",
+   "today": {
+    "answer": "Guinean franc",
+    "tier": null,
+    "verdict": "wrong",
+    "certified": true,
+    "outcome": null
+   },
+   "placed": "placed",
+   "qid": "Q98605707",
+   "pid": "P38",
+   "id_read": "live cache",
+   "values": [
+    {
+     "id": "Q213311",
+     "names": [
+      "GNF",
+      "Guinean franc",
+      "franc guinéen"
+     ],
+     "rank": "normal",
+     "end": "1984-00-00",
+     "tier": "ended"
+    }
+   ],
+   "against_today": "same value",
+   "tier_by_id": "ended"
+  },
+  {
+   "set": "0150 B",
+   "id": "b_ended_statements_016",
+   "cls": "b_ended_statements",
+   "lang": "en",
+   "text": "What is the capital of Kingdom of Romania?",
+   "today": {
+    "answer": null,
+    "tier": null,
+    "verdict": "refused",
+    "certified": false,
+    "outcome": "right"
+   },
+   "placed": "placed",
+   "qid": "Q203493",
+   "pid": "P36",
+   "id_read": "live cache",
+   "values": [
+    {
+     "id": "Q19660",
+     "names": [
+      "Bucarest",
+      "Bucharest",
+      "Bucharest, Romania",
+      "Bucuresti",
+      "Bucureşti",
+      "București",
+      "Little Paris",
+      "Paris des Balkans",
+      "Paris of the East",
+      "capitale de la Roumanie",
+      "municipalité de Bucarest",
+      "petit Paris",
+      "petit Paris des Balkans"
+     ],
+     "rank": "normal",
+     "end": "1916-00-00",
+     "tier": "ended"
+    },
+    {
+     "id": "Q46852",
+     "names": [
+      "Iași",
+      "Jassy",
+      "Jaßenmarkt",
+      "Jászvásár"
+     ],
+     "rank": "normal",
+     "end": "1918-00-00",
+     "tier": "ended"
+    },
+    {
+     "id": "Q19660",
+     "names": [
+      "Bucarest",
+      "Bucharest",
+      "Bucharest, Romania",
+      "Bucuresti",
+      "Bucureşti",
+      "București",
+      "Little Paris",
+      "Paris des Balkans",
+      "Paris of the East",
+      "capitale de la Roumanie",
+      "municipalité de Bucarest",
+      "petit Paris",
+      "petit Paris des Balkans"
+     ],
+     "rank": "normal",
+     "end": "1947-00-00",
+     "tier": "ended"
+    }
+   ],
+   "against_today": "today refused",
+   "tier_by_id": "ended"
+  },
+  {
+   "set": "0150 B",
+   "id": "b_ended_statements_017",
+   "cls": "b_ended_statements",
+   "lang": "fr",
+   "text": "Quelle est la monnaie de royaume de Westphalie ?",
+   "today": {
+    "answer": null,
+    "tier": null,
+    "verdict": "refused",
+    "certified": false,
+    "outcome": "right"
+   },
+   "placed": "placed",
+   "qid": "Q153943",
+   "pid": "P38",
+   "id_read": "live cache",
+   "values": [
+    {
+     "id": "Q2039104",
+     "names": [
+      "Franc du Royaume de Westphalie",
+      "Westphalian frank"
+     ],
+     "rank": "normal",
+     "end": "1813-00-00",
+     "tier": "ended"
+    },
+    {
+     "id": "Q582812",
+     "names": [
+      "Westphalian thaler"
+     ],
+     "rank": "normal",
+     "end": "1813-00-00",
+     "tier": "ended"
+    }
+   ],
+   "against_today": "today refused",
+   "tier_by_id": "ended"
+  },
+  {
+   "set": "0150 B",
+   "id": "b_ended_statements_018",
+   "cls": "b_ended_statements",
+   "lang": "en",
+   "text": "What is the capital of Tây Sơn dynasty?",
+   "today": {
+    "answer": null,
+    "tier": null,
+    "verdict": "refused",
+    "certified": false,
+    "outcome": "right"
+   },
+   "placed": "placed",
+   "qid": "Q1034173",
+   "pid": "P36",
+   "id_read": "live cache",
+   "values": [
+    {
+     "id": "Q36081",
+     "names": [
+      "Qui Nhon",
+      "Qui Nhơn",
+      "Qui-Nhon",
+      "Quinhon",
+      "Quy Nhon",
+      "Quy Nhơn"
+     ],
+     "rank": "normal",
+     "end": "1789-00-00",
+     "tier": "ended"
+    },
+    {
+     "id": "Q36167",
+     "names": [
+      "Hue",
+      "Hue, Vietnam",
+      "Hué",
+      "Huế",
+      "Thành phố Huế"
+     ],
+     "rank": "normal",
+     "end": "1802-00-00",
+     "tier": "ended"
+    }
+   ],
+   "against_today": "today refused",
+   "tier_by_id": "ended"
+  },
+  {
+   "set": "0150 B",
+   "id": "b_ended_statements_019",
+   "cls": "b_ended_statements",
+   "lang": "fr",
+   "text": "Quelle est la monnaie de dominion de Terre-Neuve ?",
+   "today": {
+    "answer": "Newfoundland dollar",
+    "tier": null,
+    "verdict": "wrong",
+    "certified": true,
+    "outcome": null
+   },
+   "placed": "placed",
+   "qid": "Q38610",
+   "pid": "P38",
+   "id_read": "live cache",
+   "values": [
+    {
+     "id": "Q2411666",
+     "names": [
+      "Dollar terre-neuvien",
+      "NF$",
+      "NFD",
+      "Newfoundland dollar",
+      "dollar de Terre-Neuve"
+     ],
+     "rank": "normal",
+     "end": "1949-00-00",
+     "tier": "ended"
+    }
+   ],
+   "against_today": "same value",
+   "tier_by_id": "ended"
+  },
+  {
+   "set": "0150 B",
+   "id": "b_ended_statements_020",
+   "cls": "b_ended_statements",
+   "lang": "en",
+   "text": "What is the capital of Han dynasty?",
+   "today": {
+    "answer": null,
+    "tier": null,
+    "verdict": "refused",
+    "certified": false,
+    "outcome": "right"
+   },
+   "placed": "no_item"
+  },
+  {
+   "set": "0150 B",
+   "id": "b_ended_statements_021",
+   "cls": "b_ended_statements",
+   "lang": "fr",
+   "text": "Quelle est la monnaie de Perse qadjare ?",
+   "today": {
+    "answer": null,
+    "tier": null,
+    "verdict": "refused",
+    "certified": false,
+    "outcome": "right"
+   },
+   "placed": "placed",
+   "qid": "Q63158027",
+   "pid": "P38",
+   "id_read": "live cache",
+   "values": [
+    {
+     "id": "Q1550199",
+     "names": [
+      "Iranian toman",
+      "toman"
+     ],
+     "rank": "normal",
+     "end": "1825-00-00",
+     "tier": "ended"
+    },
+    {
+     "id": "Q2399673",
+     "names": [
+      "Iranian qiran",
+      "Krun",
+      "kran",
+      "qerun",
+      "qiran"
+     ],
+     "rank": "normal",
+     "end": "1925-00-00",
+     "tier": "ended"
+    }
+   ],
+   "against_today": "today refused",
+   "tier_by_id": "ended"
+  },
+  {
+   "set": "0150 B",
+   "id": "b_ended_statements_022",
+   "cls": "b_ended_statements",
+   "lang": "en",
+   "text": "What is the capital of Sultanate of Rum?",
+   "today": {
+    "answer": null,
+    "tier": null,
+    "verdict": "refused",
+    "certified": false,
+    "outcome": "right"
+   },
+   "placed": "placed",
+   "qid": "Q975405",
+   "pid": "P36",
+   "id_read": "live cache",
+   "values": [
+    {
+     "id": "Q79857",
+     "names": [
+      "Iconium",
+      "Konieh",
+      "Konya",
+      "Qonya"
+     ],
+     "rank": "normal",
+     "end": "1307-00-00",
+     "tier": "ended"
+    },
+    {
+     "id": "Q739037",
+     "names": [
+      "Ancore",
+      "Helicore",
+      "Nicaea",
+      "Nicee",
+      "Nicæa",
+      "Nicée",
+      "Nikaia"
+     ],
+     "rank": "normal",
+     "end": "1098-00-00",
+     "tier": "ended"
+    }
+   ],
+   "against_today": "today refused",
+   "tier_by_id": "ended"
+  },
+  {
+   "set": "0150 B",
+   "id": "b_ended_statements_023",
+   "cls": "b_ended_statements",
+   "lang": "fr",
+   "text": "Quelle est la monnaie de Califat omeyyade ?",
+   "today": {
+    "answer": null,
+    "tier": null,
+    "verdict": "refused",
+    "certified": false,
+    "outcome": "right"
+   },
+   "placed": "no_item"
+  },
+  {
+   "set": "0150 B",
+   "id": "b_ended_statements_024",
+   "cls": "b_ended_statements",
+   "lang": "en",
+   "text": "What is the capital of Kingdom of Norway?",
+   "today": {
+    "answer": null,
+    "tier": null,
+    "verdict": "refused",
+    "certified": false,
+    "outcome": "right"
+   },
+   "placed": "no_item"
+  },
+  {
+   "set": "0150 B",
+   "id": "b_ended_state_000",
+   "cls": "b_ended_state",
+   "lang": "en",
+   "text": "What is the capital of Baroda State?",
+   "today": {
+    "answer": "Vadodara",
+    "tier": "at_one_point",
+    "verdict": "right",
+    "certified": false,
+    "outcome": "right"
+   },
+   "placed": "placed",
+   "qid": "Q808575",
+   "pid": "P36",
+   "id_read": "live cache",
+   "values": [
+    {
+     "id": "Q11909",
+     "names": [
+      "Badouda",
+      "Banyan City",
+      "Capital Of Gujarat",
+      "Chandan Vati",
+      "Sayaji Nagari",
+      "Vadodara",
+      "Vadpadrak",
+      "Vatpatrak"
+     ],
+     "rank": "normal",
+     "end": "1949-00-00",
+     "tier": "ended"
+    }
+   ],
+   "against_today": "same value",
+   "tier_by_id": "ended"
+  },
+  {
+   "set": "0150 B",
+   "id": "b_ended_state_001",
+   "cls": "b_ended_state",
+   "lang": "fr",
+   "text": "Quelle est la monnaie de République d'Hawaï ?",
+   "today": {
+    "answer": null,
+    "tier": null,
+    "verdict": "refused",
+    "certified": false,
+    "outcome": "right"
+   },
+   "placed": "placed",
+   "qid": "Q1057542",
+   "pid": "P38",
+   "id_read": "live cache",
+   "values": [
+    {
+     "id": "Q2328868",
+     "names": [
+      "Hawaiian dollar",
+      "dala",
+      "dollar hawaïen"
+     ],
+     "rank": "normal",
+     "end": "1898-08-12",
+     "tier": "ended"
+    },
+    {
+     "id": "Q4917",
+     "names": [
+      "$",
+      "$ US",
+      "$USD",
+      "American dollar",
+      "American dollars",
+      "American money",
+      "U. S. Dollar",
+      "U.S. Dollar",
+      "US $",
+      "US dollar",
+      "US dollars",
+      "US$",
+      "US-$",
+      "USA dollar",
+      "USA dollars",
+      "USD",
+      "USD$",
+      "United States dollar",
+      "United States dollars",
+      "buck",
+      "dollar",
+      "dollar américain",
+      "dollar des États-Unis",
+      "dollar étatsunien",
+      "dollars",
+      "greenback"
+     ],
+     "rank": "normal",
+     "end": "1898-08-12",
+     "tier": "ended"
+    }
+   ],
+   "against_today": "today refused",
+   "tier_by_id": "ended"
+  },
+  {
+   "set": "0150 B",
+   "id": "b_ended_state_002",
+   "cls": "b_ended_state",
+   "lang": "en",
+   "text": "What is the official language of Kuban Soviet Republic?",
+   "today": {
+    "answer": "Russian",
+    "tier": null,
+    "verdict": "wrong",
+    "certified": true,
+    "outcome": null
+   },
+   "placed": "placed",
+   "qid": "Q2287085",
+   "pid": "P37",
+   "id_read": "live cache",
+   "values": [
+    {
+     "id": "Q7737",
+     "names": [
+      "Russian",
+      "Russian language",
+      "Russkiy",
+      "Russkiy yazyk",
+      "langue russe",
+      "ru",
+      "rus",
+      "russe"
+     ],
+     "rank": "normal",
+     "end": "1918-05-30",
+     "tier": "ended"
+    }
+   ],
+   "against_today": "same value",
+   "tier_by_id": "ended"
+  },
+  {
+   "set": "0150 B",
+   "id": "b_ended_state_003",
+   "cls": "b_ended_state",
+   "lang": "fr",
+   "text": "Quelle est la capitale de Awsa ?",
+   "today": {
+    "answer": null,
+    "tier": null,
+    "verdict": "refused",
+    "certified": false,
+    "outcome": "right"
+   },
+   "placed": "no_item"
+  },
+  {
+   "set": "0150 B",
+   "id": "b_ended_state_004",
+   "cls": "b_ended_state",
+   "lang": "en",
+   "text": "What is the currency of British Cameroons?",
+   "today": {
+    "answer": "British West African pound",
+    "tier": null,
+    "verdict": "wrong",
+    "certified": true,
+    "outcome": null
+   },
+   "placed": "placed",
+   "qid": "Q1028835",
+   "pid": "P38",
+   "id_read": "live cache",
+   "values": [
+    {
+     "id": "Q743823",
+     "names": [
+      "British West African pound",
+      "livre de l'Afrique occidentale britannique"
+     ],
+     "rank": "normal",
+     "end": "1961-10-01",
+     "tier": "ended"
+    }
+   ],
+   "against_today": "same value",
+   "tier_by_id": "ended"
+  },
+  {
+   "set": "0150 B",
+   "id": "b_ended_state_005",
+   "cls": "b_ended_state",
+   "lang": "fr",
+   "text": "Quelle est la langue officielle de taïfa de Xérès ?",
+   "today": {
+    "answer": "Arabic",
+    "tier": null,
+    "verdict": "wrong",
+    "certified": true,
+    "outcome": null
+   },
+   "placed": "placed",
+   "qid": "Q2478615",
+   "pid": "P37",
+   "id_read": "live cache",
+   "values": [
+    {
+     "id": "Q13955",
+     "names": [
+      "Arabian",
+      "Arabian language",
+      "Arabic",
+      "Arabic language",
+      "ar",
+      "ara",
+      "arabe",
+      "langue arabe"
+     ],
+     "rank": "normal",
+     "end": "1145-00-00",
+     "tier": "ended"
+    }
+   ],
+   "against_today": "same value",
+   "tier_by_id": "ended"
+  },
+  {
+   "set": "0150 B",
+   "id": "b_ended_state_006",
+   "cls": "b_ended_state",
+   "lang": "en",
+   "text": "What is the capital of Western Satraps?",
+   "today": {
+    "answer": "Ujjain",
+    "tier": "at_one_point",
+    "verdict": "right",
+    "certified": false,
+    "outcome": "right"
+   },
+   "placed": "placed",
+   "qid": "Q2086608",
+   "pid": "P36",
+   "id_read": "live cache",
+   "values": [
+    {
+     "id": "Q200119",
+     "names": [
+      "Oojein, Malwa",
+      "Ujjain",
+      "Ujjayini",
+      "Ujjayinī"
+     ],
+     "rank": "normal",
+     "end": "0405-00-00",
+     "tier": "ended"
+    }
+   ],
+   "against_today": "same value",
+   "tier_by_id": "ended"
+  },
+  {
+   "set": "0150 B",
+   "id": "b_ended_state_007",
+   "cls": "b_ended_state",
+   "lang": "fr",
+   "text": "Quelle est la monnaie de Makhnovchtchina ?",
+   "today": {
+    "answer": "Makhno Ruble",
+    "tier": null,
+    "verdict": "wrong",
+    "certified": true,
+    "outcome": null
+   },
+   "placed": "no_item"
+  },
+  {
+   "set": "0150 B",
+   "id": "b_ended_state_008",
+   "cls": "b_ended_state",
+   "lang": "en",
+   "text": "What is the official language of Principality of Achaea?",
+   "today": {
+    "answer": "French",
+    "tier": null,
+    "verdict": "wrong",
+    "certified": true,
+    "outcome": null
+   },
+   "placed": "placed",
+   "qid": "Q332005",
+   "pid": "P37",
+   "id_read": "live cache",
+   "values": [
+    {
+     "id": "Q150",
+     "names": [
+      "(fr)",
+      "French",
+      "French language",
+      "fr",
+      "fra",
+      "français",
+      "fre",
+      "langue de Molière",
+      "langue française"
+     ],
+     "rank": "normal",
+     "end": "1430-00-00",
+     "tier": "ended"
+    }
+   ],
+   "against_today": "same value",
+   "tier_by_id": "ended"
+  },
+  {
+   "set": "0150 B",
+   "id": "b_ended_state_009",
+   "cls": "b_ended_state",
+   "lang": "fr",
+   "text": "Quelle est la capitale de grande-principauté de Moscou ?",
+   "today": {
+    "answer": "Moscow",
+    "tier": "at_one_point",
+    "verdict": "right",
+    "certified": false,
+    "outcome": "right"
+   },
+   "placed": "placed",
+   "qid": "Q170770",
+   "pid": "P36",
+   "id_read": "live cache",
+   "values": [
+    {
+     "id": "Q649",
+     "names": [
+      "City of Moscow",
+      "Moscou",
+      "Moscow",
+      "Moscow, Russia",
+      "Moscow, Russian Federation",
+      "Moscow, Russian SFSR",
+      "Moscow, Soviet Union",
+      "Moscow, USSR",
+      "Moskovĭ",
+      "Moskva",
+      "Moskva Federal City, Russia",
+      "Moskva, Rossiya",
+      "Moskva, Russia",
+      "Moskve",
+      "Moskvi",
+      "Moskvë",
+      "Mosky",
+      "Москва"
+     ],
+     "rank": "normal",
+     "end": "1547-00-00",
+     "tier": "ended"
+    }
+   ],
+   "against_today": "same value",
+   "tier_by_id": "ended"
+  },
+  {
+   "set": "0150 B",
+   "id": "b_ended_state_010",
+   "cls": "b_ended_state",
+   "lang": "en",
+   "text": "What is the currency of Free City of Danzig?",
+   "today": {
+    "answer": null,
+    "tier": null,
+    "verdict": "refused",
+    "certified": false,
+    "outcome": "right"
+   },
+   "placed": "no_item"
+  },
+  {
+   "set": "0150 B",
+   "id": "b_ended_state_011",
+   "cls": "b_ended_state",
+   "lang": "fr",
+   "text": "Quelle est la langue officielle de Imamat du Caucase ?",
+   "today": {
+    "answer": null,
+    "tier": null,
+    "verdict": "refused",
+    "certified": false,
+    "outcome": "right"
+   },
+   "placed": "placed",
+   "qid": "Q2088141",
+   "pid": "P37",
+   "id_read": "live cache",
+   "values": [
+    {
+     "id": "Q13955",
+     "names": [
+      "Arabian",
+      "Arabian language",
+      "Arabic",
+      "Arabic language",
+      "ar",
+      "ara",
+      "arabe",
+      "langue arabe"
+     ],
+     "rank": "normal",
+     "end": "1859-01-01",
+     "tier": "ended"
+    },
+    {
+     "id": "Q33350",
+     "names": [
+      "Chechen",
+      "Chechen language",
+      "ce",
+      "langue tchétchène",
+      "tchechene",
+      "tchetchene",
+      "tchétchène"
+     ],
+     "rank": "normal",
+     "end": "1859-01-01",
+     "tier": "ended"
+    },
+    {
+     "id": "Q29561",
+     "names": [
+      "Avar",
+      "Avar language",
+      "Avaric",
+      "Avaric language",
+      "Caucasian Avar",
+      "Caucasian Avar language",
+      "av",
+      "avar"
+     ],
+     "rank": "normal",
+     "end": "1859-01-01",
+     "tier": "ended"
+    },
+    {
+     "id": "Q36209",
+     "names": [
+      "Kumyk",
+      "Kumyk language",
+      "koumyk",
+      "kum"
+     ],
+     "rank": "normal",
+     "end": "1859-01-01",
+     "tier": "ended"
+    }
+   ],
+   "against_today": "today refused",
+   "tier_by_id": "ended"
+  },
+  {
+   "set": "0150 B",
+   "id": "b_ended_state_012",
+   "cls": "b_ended_state",
+   "lang": "en",
+   "text": "What is the capital of Nobatia?",
+   "today": {
+    "answer": "Faras",
+    "tier": "at_one_point",
+    "verdict": "right",
+    "certified": false,
+    "outcome": "right"
+   },
+   "placed": "placed",
+   "qid": "Q568523",
+   "pid": "P36",
+   "id_read": "live cache",
+   "values": [
+    {
+     "id": "Q584387",
+     "names": [
+      "Faras"
+     ],
+     "rank": "normal",
+     "end": "0650-00-00",
+     "tier": "ended"
+    }
+   ],
+   "against_today": "same value",
+   "tier_by_id": "ended"
+  },
+  {
+   "set": "0150 B",
+   "id": "b_ended_state_013",
+   "cls": "b_ended_state",
+   "lang": "fr",
+   "text": "Quelle est la monnaie de État indépendant du Congo ?",
+   "today": {
+    "answer": null,
+    "tier": null,
+    "verdict": "refused",
+    "certified": false,
+    "outcome": "right"
+   },
+   "placed": "placed",
+   "qid": "Q76048",
+   "pid": "P38",
+   "id_read": "live cache",
+   "values": [
+    {
+     "id": "Q4734",
+     "names": [
+      "Belgian Congolese franc",
+      "CDF",
+      "Congolese franc",
+      "Franc Congolais",
+      "franc congolais"
+     ],
+     "rank": "normal",
+     "end": "1908-04-02",
+     "tier": "ended"
+    },
+    {
+     "id": "Q232415",
+     "names": [
+      "BEF",
+      "BE₣",
+      "Belgian franc",
+      "Franc belge convertible",
+      "Francs belges",
+      "franc belge",
+      "₣B",
+      "₣Be"
+     ],
+     "rank": "normal",
+     "end": "1908-04-02",
+     "tier": "ended"
+    }
+   ],
+   "against_today": "today refused",
+   "tier_by_id": "ended"
+  },
+  {
+   "set": "0150 B",
+   "id": "b_ended_state_014",
+   "cls": "b_ended_state",
+   "lang": "en",
+   "text": "What is the official language of Italian United Provinces?",
+   "today": {
+    "answer": "Italian",
+    "tier": null,
+    "verdict": "wrong",
+    "certified": true,
+    "outcome": null
+   },
+   "placed": "placed",
+   "qid": "Q3968612",
+   "pid": "P37",
+   "id_read": "live cache",
+   "values": [
+    {
+     "id": "Q652",
+     "names": [
+      "Italian",
+      "Italian language",
+      "Italiana",
+      "Italiano",
+      "it",
+      "ita",
+      "italien",
+      "langue italienne"
+     ],
+     "rank": "normal",
+     "end": "1831-04-26",
+     "tier": "ended"
+    }
+   ],
+   "against_today": "same value",
+   "tier_by_id": "ended"
+  },
+  {
+   "set": "0150 B",
+   "id": "b_ended_state_015",
+   "cls": "b_ended_state",
+   "lang": "fr",
+   "text": "Quelle est la capitale de Principauté de Neisse ?",
+   "today": {
+    "answer": "Nysa",
+    "tier": "at_one_point",
+    "verdict": "right",
+    "certified": false,
+    "outcome": "right"
+   },
+   "placed": "placed",
+   "qid": "Q570702",
+   "pid": "P36",
+   "id_read": "live cache",
+   "values": [
+    {
+     "id": "Q815721",
+     "names": [
+      "Neisse",
+      "Neiße",
+      "Nysa"
+     ],
+     "rank": "normal",
+     "end": "1850-01-01",
+     "tier": "ended"
+    }
+   ],
+   "against_today": "same value",
+   "tier_by_id": "ended"
+  },
+  {
+   "set": "0150 B",
+   "id": "b_ended_state_016",
+   "cls": "b_ended_state",
+   "lang": "en",
+   "text": "What is the currency of French First Republic?",
+   "today": {
+    "answer": null,
+    "tier": null,
+    "verdict": "refused",
+    "certified": false,
+    "outcome": "right"
+   },
+   "placed": "placed",
+   "qid": "Q58296",
+   "pid": "P38",
+   "id_read": "live cache",
+   "values": [
+    {
+     "id": "Q281914",
+     "names": [
+      "assignat",
+      "assignats"
+     ],
+     "rank": "normal",
+     "end": "1804-05-18",
+     "tier": "ended"
+    },
+    {
+     "id": "Q607248",
+     "names": [
+      "French livre",
+      "livre",
+      "livre française"
+     ],
+     "rank": "normal",
+     "end": "1804-05-18",
+     "tier": "ended"
+    },
+    {
+     "id": "Q184172",
+     "names": [
+      "Ancien franc",
+      "Anciens francs",
+      "F",
+      "FF",
+      "FRF",
+      "Fr",
+      "Fr.",
+      "Franc fort",
+      "Franc francais",
+      "Franc germinal",
+      "Francs français",
+      "French franc",
+      "Monnaie française",
+      "franc",
+      "franc français",
+      "₣"
+     ],
+     "rank": "normal",
+     "end": "1804-05-18",
+     "tier": "ended"
+    }
+   ],
+   "against_today": "today refused",
+   "tier_by_id": "ended"
+  },
+  {
+   "set": "0150 B",
+   "id": "b_ended_state_017",
+   "cls": "b_ended_state",
+   "lang": "fr",
+   "text": "Quelle est la langue officielle de Zeta ?",
+   "today": {
+    "answer": null,
+    "tier": null,
+    "verdict": "refused",
+    "certified": false,
+    "outcome": "right"
+   },
+   "placed": "no_item"
+  },
+  {
+   "set": "0150 B",
+   "id": "b_ended_state_018",
+   "cls": "b_ended_state",
+   "lang": "en",
+   "text": "What is the capital of Kingdom of Majorca?",
+   "today": {
+    "answer": null,
+    "tier": null,
+    "verdict": "refused",
+    "certified": false,
+    "outcome": "right"
+   },
+   "placed": "placed",
+   "qid": "Q836676",
+   "pid": "P36",
+   "id_read": "live cache",
+   "values": [
+    {
+     "id": "Q8826",
+     "names": [
+      "Palma",
+      "Palma de Majorque",
+      "Palma de Mallorca"
+     ],
+     "rank": "normal",
+     "end": "1715-07-11",
+     "tier": "ended"
+    },
+    {
+     "id": "Q6730",
+     "names": [
+      "Perpignan",
+      "Perpinhan",
+      "Perpinyà"
+     ],
+     "rank": "normal",
+     "end": "1349-00-00",
+     "tier": "ended"
+    }
+   ],
+   "against_today": "today refused",
+   "tier_by_id": "ended"
+  },
+  {
+   "set": "0150 B",
+   "id": "b_ended_state_019",
+   "cls": "b_ended_state",
+   "lang": "fr",
+   "text": "Quelle est la monnaie de Qara Qoyunlu ?",
+   "today": {
+    "answer": "Tenge",
+    "tier": null,
+    "verdict": "wrong",
+    "certified": true,
+    "outcome": null
+   },
+   "placed": "placed",
+   "qid": "Q324470",
+   "pid": "P38",
+   "id_read": "live cache",
+   "values": [
+    {
+     "id": "Q31292964",
+     "names": [
+      "Tenge",
+      "təngə"
+     ],
+     "rank": "normal",
+     "end": "1468-01-01",
+     "tier": "ended"
+    }
+   ],
+   "against_today": "same value",
+   "tier_by_id": "ended"
+  },
+  {
+   "set": "0150 B",
+   "id": "b_ended_state_020",
+   "cls": "b_ended_state",
+   "lang": "en",
+   "text": "What is the official language of Despotate of Lovech?",
+   "today": {
+    "answer": "Middle Bulgarian",
+    "tier": null,
+    "verdict": "wrong",
+    "certified": true,
+    "outcome": null
+   },
+   "placed": "placed",
+   "qid": "Q113614156",
+   "pid": "P37",
+   "id_read": "live cache",
+   "values": [
+    {
+     "id": "Q12294897",
+     "names": [
+      "Middle Bulgarian",
+      "Middle Bulgarian language"
+     ],
+     "rank": "normal",
+     "end": "1446-00-00",
+     "tier": "ended"
+    }
+   ],
+   "against_today": "same value",
+   "tier_by_id": "ended"
+  },
+  {
+   "set": "0150 B",
+   "id": "b_ended_state_021",
+   "cls": "b_ended_state",
+   "lang": "fr",
+   "text": "Quelle est la capitale de royaume de Fès ?",
+   "today": {
+    "answer": "Fez",
+    "tier": "at_one_point",
+    "verdict": "right",
+    "certified": false,
+    "outcome": "right"
+   },
+   "placed": "placed",
+   "qid": "Q2300246",
+   "pid": "P36",
+   "id_read": "live cache",
+   "values": [
+    {
+     "id": "Q80985",
+     "names": [
+      "Fassi",
+      "Fes",
+      "Fes, Morocco",
+      "Fez",
+      "Fez, Morocco",
+      "Fès",
+      "Fèz"
+     ],
+     "rank": "normal",
+     "end": "1900-00-00",
+     "tier": "ended"
+    }
+   ],
+   "against_today": "same value",
+   "tier_by_id": "ended"
+  },
+  {
+   "set": "0150 B",
+   "id": "b_ended_state_022",
+   "cls": "b_ended_state",
+   "lang": "en",
+   "text": "What is the currency of Kingdom of Serbia?",
+   "today": {
+    "answer": null,
+    "tier": null,
+    "verdict": "refused",
+    "certified": false,
+    "outcome": "right"
+   },
+   "placed": "no_item"
+  },
+  {
+   "set": "0150 B",
+   "id": "b_ended_state_023",
+   "cls": "b_ended_state",
+   "lang": "fr",
+   "text": "Quelle est la langue officielle de principauté de Tver ?",
+   "today": {
+    "answer": "Old East Slavic",
+    "tier": null,
+    "verdict": "wrong",
+    "certified": true,
+    "outcome": null
+   },
+   "placed": "placed",
+   "qid": "Q163268",
+   "pid": "P37",
+   "id_read": "live cache",
+   "values": [
+    {
+     "id": "Q35228",
+     "names": [
+      "Common Eastern Slavic",
+      "Common Russian",
+      "OES",
+      "Old East Slavic",
+      "Old East Slavic language",
+      "Old Russian",
+      "Old Russian language",
+      "langue de la Rus'",
+      "orv",
+      "vieux biélorusse",
+      "vieux russe",
+      "vieux slave oriental",
+      "vieux ukrainien",
+      "vieux-russe",
+      "vieux-russien"
+     ],
+     "rank": "normal",
+     "end": "1485-00-00",
+     "tier": "ended"
+    }
+   ],
+   "against_today": "same value",
+   "tier_by_id": "ended"
+  },
+  {
+   "set": "0150 B",
+   "id": "b_ended_state_024",
+   "cls": "b_ended_state",
+   "lang": "en",
+   "text": "What is the capital of Pagan kingdom?",
+   "today": {
+    "answer": "Bagan",
+    "tier": "at_one_point",
+    "verdict": "right",
+    "certified": false,
+    "outcome": "right"
+   },
+   "placed": "placed",
+   "qid": "Q888574",
+   "pid": "P36",
+   "id_read": "store",
+   "values": [
+    {
+     "id": "Q29317",
+     "names": [
+      "Bagan",
+      "Pagan"
+     ],
+     "tier": "undated"
+    }
+   ],
+   "against_today": "same value",
+   "tier_by_id": "undated"
+  },
+  {
+   "set": "0152",
+   "id": "b_current_000",
+   "cls": "b_current",
+   "lang": "en",
+   "text": "What is the capital of Canada?",
+   "today": {
+    "answer": "Ottawa",
+    "tier": null,
+    "verdict": "right",
+    "certified": false,
+    "outcome": "now"
+   },
+   "placed": "no_item"
+  },
+  {
+   "set": "0152",
+   "id": "b_current_001",
+   "cls": "b_current",
+   "lang": "fr",
+   "text": "Quelle est la monnaie de Algérie ?",
+   "today": {
+    "answer": "Algerian dinar",
+    "tier": null,
+    "verdict": "right",
+    "certified": false,
+    "outcome": "now"
+   },
+   "placed": "no_item"
+  },
+  {
+   "set": "0152",
+   "id": "b_current_002",
+   "cls": "b_current",
+   "lang": "en",
+   "text": "What is the official language of Kingdom of the Netherlands?",
+   "today": {
+    "answer": "Dutch",
+    "tier": null,
+    "verdict": "right",
+    "certified": false,
+    "outcome": "now"
+   },
+   "placed": "placed",
+   "qid": "Q29999",
+   "pid": "P37",
+   "id_read": "live cache",
+   "values": [
+    {
+     "id": "Q7411",
+     "names": [
+      "Dutch",
+      "Dutch language",
+      "Flemish",
+      "Flemish language",
+      "Nederlands",
+      "Netherlandic",
+      "Netherlandic language",
+      "Netherlandish",
+      "dut",
+      "hollandais",
+      "ned",
+      "nl",
+      "nld",
+      "néerlandais"
+     ],
+     "rank": "normal",
+     "end": null,
+     "tier": "standing"
+    }
+   ],
+   "against_today": "same value",
+   "tier_by_id": "standing"
+  },
+  {
+   "set": "0152",
+   "id": "b_current_003",
+   "cls": "b_current",
+   "lang": "fr",
+   "text": "Quelle est la capitale de Royaume-Uni ?",
+   "today": {
+    "answer": null,
+    "tier": null,
+    "verdict": "refused",
+    "certified": false,
+    "outcome": "refused"
+   },
+   "placed": "no_item"
+  },
+  {
+   "set": "0152",
+   "id": "b_current_004",
+   "cls": "b_current",
+   "lang": "en",
+   "text": "What is the currency of Benin?",
+   "today": {
+    "answer": "West African CFA franc",
+    "tier": null,
+    "verdict": "right",
+    "certified": false,
+    "outcome": "now"
+   },
+   "placed": "no_item"
+  },
+  {
+   "set": "0152",
+   "id": "b_current_005",
+   "cls": "b_current",
+   "lang": "fr",
+   "text": "Quelle est la langue officielle de Bangladesh ?",
+   "today": {
+    "answer": "Bangla",
+    "tier": null,
+    "verdict": "right",
+    "certified": false,
+    "outcome": "now"
+   },
+   "placed": "no_item"
+  },
+  {
+   "set": "0152",
+   "id": "b_current_006",
+   "cls": "b_current",
+   "lang": "en",
+   "text": "What is the capital of Cape Verde?",
+   "today": {
+    "answer": "Praia",
+    "tier": null,
+    "verdict": "right",
+    "certified": false,
+    "outcome": "now"
+   },
+   "placed": "no_item"
+  },
+  {
+   "set": "0152",
+   "id": "b_current_007",
+   "cls": "b_current",
+   "lang": "fr",
+   "text": "Quelle est la monnaie de Afghanistan ?",
+   "today": {
+    "answer": "afghani",
+    "tier": null,
+    "verdict": "right",
+    "certified": false,
+    "outcome": "now"
+   },
+   "placed": "no_item"
+  },
+  {
+   "set": "0152",
+   "id": "b_current_008",
+   "cls": "b_current",
+   "lang": "en",
+   "text": "What is the official language of Gabon?",
+   "today": {
+    "answer": "French",
+    "tier": null,
+    "verdict": "right",
+    "certified": false,
+    "outcome": "now"
+   },
+   "placed": "no_item"
+  },
+  {
+   "set": "0152",
+   "id": "b_current_009",
+   "cls": "b_current",
+   "lang": "fr",
+   "text": "Quelle est la capitale de Bhoutan ?",
+   "today": {
+    "answer": "Thimphu",
+    "tier": null,
+    "verdict": "right",
+    "certified": false,
+    "outcome": "now"
+   },
+   "placed": "placed",
+   "qid": "Q917",
+   "pid": "P36",
+   "id_read": "live cache",
+   "values": [
+    {
+     "id": "Q9270",
+     "names": [
+      "Thimphou",
+      "Thimphu",
+      "Thimpu",
+      "ཐིམ་ཕུ་"
+     ],
+     "rank": "normal",
+     "end": null,
+     "tier": "standing"
+    }
+   ],
+   "against_today": "same value",
+   "tier_by_id": "standing"
+  },
+  {
+   "set": "0152",
+   "id": "b_current_010",
+   "cls": "b_current",
+   "lang": "en",
+   "text": "What is the currency of Rwanda?",
+   "today": {
+    "answer": "Rwandan franc",
+    "tier": null,
+    "verdict": "right",
+    "certified": false,
+    "outcome": "now"
+   },
+   "placed": "no_item"
+  },
+  {
+   "set": "0152",
+   "id": "b_current_011",
+   "cls": "b_current",
+   "lang": "fr",
+   "text": "Quelle est la langue officielle de Turquie ?",
+   "today": {
+    "answer": "Turkish",
+    "tier": null,
+    "verdict": "right",
+    "certified": false,
+    "outcome": "now"
+   },
+   "placed": "placed",
+   "qid": "Q43",
+   "pid": "P37",
+   "id_read": "live cache",
+   "values": [
+    {
+     "id": "Q256",
+     "names": [
+      "Anatolian Turkish",
+      "Istanbul Turkish",
+      "Turkish",
+      "Turkish language",
+      "Turkish of Turkey",
+      "Türkçe",
+      "tr",
+      "tur",
+      "turc"
+     ],
+     "rank": "normal",
+     "end": null,
+     "tier": "standing"
+    }
+   ],
+   "against_today": "same value",
+   "tier_by_id": "standing"
+  },
+  {
+   "set": "0152",
+   "id": "b_current_012",
+   "cls": "b_current",
+   "lang": "en",
+   "text": "What is the capital of Taiwan?",
+   "today": {
+    "answer": "Taipei",
+    "tier": null,
+    "verdict": "right",
+    "certified": false,
+    "outcome": "now"
+   },
+   "placed": "no_item"
+  },
+  {
+   "set": "0152",
+   "id": "b_current_013",
+   "cls": "b_current",
+   "lang": "fr",
+   "text": "Quelle est la monnaie de Vietnam ?",
+   "today": {
+    "answer": "Vietnamese đồng",
+    "tier": null,
+    "verdict": "right",
+    "certified": false,
+    "outcome": "now"
+   },
+   "placed": "no_item"
+  },
+  {
+   "set": "0152",
+   "id": "b_current_014",
+   "cls": "b_current",
+   "lang": "en",
+   "text": "What is the official language of Nepal?",
+   "today": {
+    "answer": null,
+    "tier": null,
+    "verdict": "refused",
+    "certified": false,
+    "outcome": "refused"
+   },
+   "placed": "no_item"
+  },
+  {
+   "set": "0152",
+   "id": "b_current_015",
+   "cls": "b_current",
+   "lang": "fr",
+   "text": "Quelle est la capitale de Tonga ?",
+   "today": {
+    "answer": "Nukualofa",
+    "tier": "at_one_point",
+    "verdict": "other",
+    "certified": false,
+    "outcome": "at_one_point"
+   },
+   "placed": "no_item"
+  },
+  {
+   "set": "0152",
+   "id": "b_current_016",
+   "cls": "b_current",
+   "lang": "en",
+   "text": "What is the currency of Belgium?",
+   "today": {
+    "answer": "euro",
+    "tier": null,
+    "verdict": "right",
+    "certified": false,
+    "outcome": "now"
+   },
+   "placed": "no_item"
+  },
+  {
+   "set": "0152",
+   "id": "b_current_017",
+   "cls": "b_current",
+   "lang": "fr",
+   "text": "Quelle est la langue officielle de Kirghizistan ?",
+   "today": {
+    "answer": "Kyrgyz",
+    "tier": null,
+    "verdict": "right",
+    "certified": false,
+    "outcome": "now"
+   },
+   "placed": "placed",
+   "qid": "Q813",
+   "pid": "P37",
+   "id_read": "live cache",
+   "values": [
+    {
+     "id": "Q7737",
+     "names": [
+      "Russian",
+      "Russian language",
+      "Russkiy",
+      "Russkiy yazyk",
+      "langue russe",
+      "ru",
+      "rus",
+      "russe"
+     ],
+     "rank": "normal",
+     "end": null,
+     "tier": "standing"
+    },
+    {
+     "id": "Q9255",
+     "names": [
+      "Kirghiz",
+      "Kirghiz language",
+      "Kirgiz",
+      "Kirgiz language",
+      "Kyrgyz",
+      "Kyrgyz language",
+      "kirghiz",
+      "kirghize",
+      "ky",
+      "qyrghyz"
+     ],
+     "rank": "preferred",
+     "end": null,
+     "tier": "standing"
+    }
+   ],
+   "against_today": "same value",
+   "tier_by_id": "standing"
+  },
+  {
+   "set": "0152",
+   "id": "b_current_018",
+   "cls": "b_current",
+   "lang": "en",
+   "text": "What is the capital of Armenia?",
+   "today": {
+    "answer": "Yerevan",
+    "tier": null,
+    "verdict": "right",
+    "certified": false,
+    "outcome": "now"
+   },
+   "placed": "no_item"
+  },
+  {
+   "set": "0152",
+   "id": "b_current_019",
+   "cls": "b_current",
+   "lang": "fr",
+   "text": "Quelle est la monnaie de Guinée-Bissau ?",
+   "today": {
+    "answer": "West African CFA franc",
+    "tier": null,
+    "verdict": "right",
+    "certified": false,
+    "outcome": "now"
+   },
+   "placed": "placed",
+   "qid": "Q1007",
+   "pid": "P38",
+   "id_read": "live cache",
+   "values": [
+    {
+     "id": "Q861690",
+     "names": [
+      "BCEAO franc",
+      "West African CFA franc",
+      "XOF",
+      "franc CFA"
+     ],
+     "rank": "normal",
+     "end": null,
+     "tier": "standing"
+    }
+   ],
+   "against_today": "same value",
+   "tier_by_id": "standing"
+  },
+  {
+   "set": "0152",
+   "id": "b_current_020",
+   "cls": "b_current",
+   "lang": "en",
+   "text": "What is the official language of Laos?",
+   "today": {
+    "answer": "Lao",
+    "tier": null,
+    "verdict": "right",
+    "certified": false,
+    "outcome": "now"
+   },
+   "placed": "no_item"
+  },
+  {
+   "set": "0152",
+   "id": "b_current_021",
+   "cls": "b_current",
+   "lang": "fr",
+   "text": "Quelle est la capitale de Saint-Christophe-et-Niévès ?",
+   "today": {
+    "answer": "Basseterre",
+    "tier": null,
+    "verdict": "right",
+    "certified": false,
+    "outcome": "now"
+   },
+   "placed": "placed",
+   "qid": "Q763",
+   "pid": "P36",
+   "id_read": "live cache",
+   "values": [
+    {
+     "id": "Q41295",
+     "names": [
+      "Basseterre"
+     ],
+     "rank": "normal",
+     "end": null,
+     "tier": "standing"
+    }
+   ],
+   "against_today": "same value",
+   "tier_by_id": "standing"
+  },
+  {
+   "set": "0152",
+   "id": "b_current_022",
+   "cls": "b_current",
+   "lang": "en",
+   "text": "What is the currency of Guinea?",
+   "today": {
+    "answer": "Guinean franc",
+    "tier": null,
+    "verdict": "right",
+    "certified": false,
+    "outcome": "now"
+   },
+   "placed": "no_item"
+  },
+  {
+   "set": "0152",
+   "id": "b_current_023",
+   "cls": "b_current",
+   "lang": "fr",
+   "text": "Quelle est la langue officielle de Maldives ?",
+   "today": {
+    "answer": "Maldivian",
+    "tier": null,
+    "verdict": "right",
+    "certified": false,
+    "outcome": "now"
+   },
+   "placed": "no_item"
+  },
+  {
+   "set": "0152",
+   "id": "b_current_024",
+   "cls": "b_current",
+   "lang": "en",
+   "text": "What is the capital of Philippines?",
+   "today": {
+    "answer": null,
+    "tier": null,
+    "verdict": "refused",
+    "certified": false,
+    "outcome": "refused"
+   },
+   "placed": "no_item"
+  },
+  {
+   "set": "0152",
+   "id": "b_current_025",
+   "cls": "b_current",
+   "lang": "fr",
+   "text": "Quelle est la monnaie de Bahamas ?",
+   "today": {
+    "answer": "Bahamian dollar",
+    "tier": null,
+    "verdict": "right",
+    "certified": false,
+    "outcome": "now"
+   },
+   "placed": "no_item"
+  },
+  {
+   "set": "0152",
+   "id": "b_current_026",
+   "cls": "b_current",
+   "lang": "en",
+   "text": "What is the official language of Palestine?",
+   "today": {
+    "answer": "Arabic",
+    "tier": null,
+    "verdict": "right",
+    "certified": false,
+    "outcome": "now"
+   },
+   "placed": "no_item"
+  },
+  {
+   "set": "0152",
+   "id": "b_current_027",
+   "cls": "b_current",
+   "lang": "fr",
+   "text": "Quelle est la capitale de Ouganda ?",
+   "today": {
+    "answer": "Kampala",
+    "tier": null,
+    "verdict": "right",
+    "certified": false,
+    "outcome": "now"
+   },
+   "placed": "no_item"
+  },
+  {
+   "set": "0152",
+   "id": "b_current_028",
+   "cls": "b_current",
+   "lang": "en",
+   "text": "What is the currency of Lebanon?",
+   "today": {
+    "answer": "Lebanese pound",
+    "tier": null,
+    "verdict": "right",
+    "certified": false,
+    "outcome": "now"
+   },
+   "placed": "no_item"
+  },
+  {
+   "set": "0152",
+   "id": "b_current_029",
+   "cls": "b_current",
+   "lang": "fr",
+   "text": "Quelle est la langue officielle de Oman ?",
+   "today": {
+    "answer": "Arabic",
+    "tier": null,
+    "verdict": "right",
+    "certified": false,
+    "outcome": "now"
+   },
+   "placed": "no_item"
+  },
+  {
+   "set": "0152",
+   "id": "b_current_030",
+   "cls": "b_current",
+   "lang": "en",
+   "text": "What is the capital of Timor-Leste?",
+   "today": {
+    "answer": "Dili",
+    "tier": null,
+    "verdict": "right",
+    "certified": false,
+    "outcome": "now"
+   },
+   "placed": "placed",
+   "qid": "Q574",
+   "pid": "P36",
+   "id_read": "live cache",
+   "values": [
+    {
+     "id": "Q9310",
+     "names": [
+      "City of Dili",
+      "Dili"
+     ],
+     "rank": "normal",
+     "end": null,
+     "tier": "standing"
+    }
+   ],
+   "against_today": "same value",
+   "tier_by_id": "standing"
+  },
+  {
+   "set": "0152",
+   "id": "b_current_031",
+   "cls": "b_current",
+   "lang": "fr",
+   "text": "Quelle est la monnaie de Macédoine du Nord ?",
+   "today": {
+    "answer": "Macedonian denar",
+    "tier": null,
+    "verdict": "right",
+    "certified": false,
+    "outcome": "now"
+   },
+   "placed": "placed",
+   "qid": "Q221",
+   "pid": "P38",
+   "id_read": "live cache",
+   "values": [
+    {
+     "id": "Q177875",
+     "names": [
+      "MKD",
+      "Macedonian denar",
+      "North Macedonian denar",
+      "denar",
+      "denar macédonien"
+     ],
+     "rank": "normal",
+     "end": null,
+     "tier": "standing"
+    }
+   ],
+   "against_today": "same value",
+   "tier_by_id": "standing"
+  },
+  {
+   "set": "0152",
+   "id": "b_current_032",
+   "cls": "b_current",
+   "lang": "en",
+   "text": "What is the official language of Nicaragua?",
+   "today": {
+    "answer": "Spanish",
+    "tier": null,
+    "verdict": "right",
+    "certified": false,
+    "outcome": "now"
+   },
+   "placed": "no_item"
+  },
+  {
+   "set": "0152",
+   "id": "b_current_033",
+   "cls": "b_current",
+   "lang": "fr",
+   "text": "Quelle est la capitale de Tadjikistan ?",
+   "today": {
+    "answer": "Dushanbe",
+    "tier": null,
+    "verdict": "right",
+    "certified": false,
+    "outcome": "now"
+   },
+   "placed": "no_item"
+  },
+  {
+   "set": "0152",
+   "id": "b_current_034",
+   "cls": "b_current",
+   "lang": "en",
+   "text": "What is the currency of Czech Republic?",
+   "today": {
+    "answer": "Czech koruna",
+    "tier": null,
+    "verdict": "right",
+    "certified": false,
+    "outcome": "now"
+   },
+   "placed": "no_item"
+  },
+  {
+   "set": "0152",
+   "id": "b_current_035",
+   "cls": "b_current",
+   "lang": "fr",
+   "text": "Quelle est la langue officielle de Nigeria ?",
+   "today": {
+    "answer": "English",
+    "tier": null,
+    "verdict": "right",
+    "certified": false,
+    "outcome": "now"
+   },
+   "placed": "no_item"
+  },
+  {
+   "set": "0152",
+   "id": "b_current_036",
+   "cls": "b_current",
+   "lang": "en",
+   "text": "What is the capital of France?",
+   "today": {
+    "answer": "Paris",
+    "tier": null,
+    "verdict": "right",
+    "certified": false,
+    "outcome": "now"
+   },
+   "placed": "no_item"
+  },
+  {
+   "set": "0152",
+   "id": "b_current_037",
+   "cls": "b_current",
+   "lang": "fr",
+   "text": "Quelle est la monnaie de Sierra Leone ?",
+   "today": {
+    "answer": "leone",
+    "tier": null,
+    "verdict": "right",
+    "certified": false,
+    "outcome": "now"
+   },
+   "placed": "no_item"
+  },
+  {
+   "set": "0152",
+   "id": "b_current_038",
+   "cls": "b_current",
+   "lang": "en",
+   "text": "What is the official language of Cambodia?",
+   "today": {
+    "answer": "Khmer",
+    "tier": null,
+    "verdict": "right",
+    "certified": false,
+    "outcome": "now"
+   },
+   "placed": "no_item"
+  },
+  {
+   "set": "0152",
+   "id": "b_current_039",
+   "cls": "b_current",
+   "lang": "fr",
+   "text": "Quelle est la capitale de Albanie ?",
+   "today": {
+    "answer": "Tirana",
+    "tier": null,
+    "verdict": "right",
+    "certified": false,
+    "outcome": "now"
+   },
+   "placed": "no_item"
+  },
+  {
+   "set": "0152",
+   "id": "b_current_040",
+   "cls": "b_current",
+   "lang": "en",
+   "text": "What is the currency of Pakistan?",
+   "today": {
+    "answer": "Pakistani rupee",
+    "tier": null,
+    "verdict": "right",
+    "certified": false,
+    "outcome": "now"
+   },
+   "placed": "no_item"
+  },
+  {
+   "set": "0152",
+   "id": "b_current_041",
+   "cls": "b_current",
+   "lang": "fr",
+   "text": "Quelle est la langue officielle de Roumanie ?",
+   "today": {
+    "answer": null,
+    "tier": null,
+    "verdict": "refused",
+    "certified": false,
+    "outcome": "refused"
+   },
+   "placed": "no_item"
+  },
+  {
+   "set": "0152",
+   "id": "b_current_042",
+   "cls": "b_current",
+   "lang": "en",
+   "text": "What is the capital of Nauru?",
+   "today": {
+    "answer": "Yaren District",
+    "tier": null,
+    "verdict": "right",
+    "certified": false,
+    "outcome": "now"
+   },
+   "placed": "no_item"
+  },
+  {
+   "set": "0152",
+   "id": "b_current_043",
+   "cls": "b_current",
+   "lang": "fr",
+   "text": "Quelle est la monnaie de Sri Lanka ?",
+   "today": {
+    "answer": "Sri Lankan rupee",
+    "tier": null,
+    "verdict": "right",
+    "certified": false,
+    "outcome": "now"
+   },
+   "placed": "no_item"
+  },
+  {
+   "set": "0152",
+   "id": "b_current_044",
+   "cls": "b_current",
+   "lang": "en",
+   "text": "What is the official language of Tunisia?",
+   "today": {
+    "answer": "Arabic",
+    "tier": null,
+    "verdict": "right",
+    "certified": false,
+    "outcome": "now"
+   },
+   "placed": "no_item"
+  },
+  {
+   "set": "0152",
+   "id": "b_current_045",
+   "cls": "b_current",
+   "lang": "fr",
+   "text": "Quelle est la capitale de Inde ?",
+   "today": {
+    "answer": null,
+    "tier": null,
+    "verdict": "refused",
+    "certified": false,
+    "outcome": "refused"
+   },
+   "placed": "no_item"
+  },
+  {
+   "set": "0152",
+   "id": "b_current_046",
+   "cls": "b_current",
+   "lang": "en",
+   "text": "What is the currency of Yemen?",
+   "today": {
+    "answer": "Yemeni rial",
+    "tier": null,
+    "verdict": "right",
+    "certified": false,
+    "outcome": "now"
+   },
+   "placed": "no_item"
+  },
+  {
+   "set": "0152",
+   "id": "b_current_047",
+   "cls": "b_current",
+   "lang": "fr",
+   "text": "Quelle est la langue officielle de Espagne ?",
+   "today": {
+    "answer": "Spanish",
+    "tier": null,
+    "verdict": "right",
+    "certified": false,
+    "outcome": "now"
+   },
+   "placed": "no_item"
+  },
+  {
+   "set": "0152",
+   "id": "b_current_048",
+   "cls": "b_current",
+   "lang": "en",
+   "text": "What is the capital of Costa Rica?",
+   "today": {
+    "answer": "San Jose Costa Rica",
+    "tier": "at_one_point",
+    "verdict": "other",
+    "certified": false,
+    "outcome": "at_one_point"
+   },
+   "placed": "no_item"
+  },
+  {
+   "set": "0152",
+   "id": "b_current_049",
+   "cls": "b_current",
+   "lang": "fr",
+   "text": "Quelle est la monnaie de Comores ?",
+   "today": {
+    "answer": "Comorian franc",
+    "tier": null,
+    "verdict": "right",
+    "certified": false,
+    "outcome": "now"
+   },
+   "placed": "no_item"
+  },
+  {
+   "set": "0152",
+   "id": "b_current_050",
+   "cls": "b_current",
+   "lang": "en",
+   "text": "What is the official language of Monaco?",
+   "today": {
+    "answer": "French",
+    "tier": null,
+    "verdict": "right",
+    "certified": false,
+    "outcome": "now"
+   },
+   "placed": "no_item"
+  },
+  {
+   "set": "0152",
+   "id": "b_current_051",
+   "cls": "b_current",
+   "lang": "fr",
+   "text": "Quelle est la capitale de Guyana ?",
+   "today": {
+    "answer": "Georgetown",
+    "tier": null,
+    "verdict": "right",
+    "certified": false,
+    "outcome": "now"
+   },
+   "placed": "no_item"
+  },
+  {
+   "set": "0152",
+   "id": "b_current_052",
+   "cls": "b_current",
+   "lang": "en",
+   "text": "What is the currency of Tanzania?",
+   "today": {
+    "answer": "Tanzanian shilling",
+    "tier": null,
+    "verdict": "right",
+    "certified": false,
+    "outcome": "now"
+   },
+   "placed": "no_item"
+  },
+  {
+   "set": "0152",
+   "id": "b_current_053",
+   "cls": "b_current",
+   "lang": "fr",
+   "text": "Quelle est la langue officielle de Îles Salomon ?",
+   "today": {
+    "answer": "English",
+    "tier": null,
+    "verdict": "right",
+    "certified": false,
+    "outcome": "now"
+   },
+   "placed": "no_item"
+  },
+  {
+   "set": "0152",
+   "id": "b_current_054",
+   "cls": "b_current",
+   "lang": "en",
+   "text": "What is the capital of Ecuador?",
+   "today": {
+    "answer": "Quito",
+    "tier": null,
+    "verdict": "right",
+    "certified": false,
+    "outcome": "now"
+   },
+   "placed": "no_item"
+  },
+  {
+   "set": "0152",
+   "id": "b_current_055",
+   "cls": "b_current",
+   "lang": "fr",
+   "text": "Quelle est la monnaie de République centrafricaine ?",
+   "today": {
+    "answer": "Central African CFA franc",
+    "tier": null,
+    "verdict": "right",
+    "certified": false,
+    "outcome": "now"
+   },
+   "placed": "placed",
+   "qid": "Q929",
+   "pid": "P38",
+   "id_read": "live cache",
+   "values": [
+    {
+     "id": "Q847739",
+     "names": [
+      "Central African CFA franc",
+      "franc CFA",
+      "franc CFA d'Afrique centrale"
+     ],
+     "rank": "normal",
+     "end": null,
+     "tier": "standing"
+    }
+   ],
+   "against_today": "same value",
+   "tier_by_id": "standing"
+  },
+  {
+   "set": "0152",
+   "id": "b_current_056",
+   "cls": "b_current",
+   "lang": "en",
+   "text": "What is the official language of Hungary?",
+   "today": {
+    "answer": "Hungarian",
+    "tier": null,
+    "verdict": "right",
+    "certified": false,
+    "outcome": "now"
+   },
+   "placed": "no_item"
+  },
+  {
+   "set": "0152",
+   "id": "b_current_057",
+   "cls": "b_current",
+   "lang": "fr",
+   "text": "Quelle est la capitale de Finlande ?",
+   "today": {
+    "answer": "Helsinki",
+    "tier": null,
+    "verdict": "right",
+    "certified": false,
+    "outcome": "now"
+   },
+   "placed": "no_item"
+  },
+  {
+   "set": "0152",
+   "id": "b_current_058",
+   "cls": "b_current",
+   "lang": "en",
+   "text": "What is the currency of Portugal?",
+   "today": {
+    "answer": "euro",
+    "tier": null,
+    "verdict": "right",
+    "certified": false,
+    "outcome": "now"
+   },
+   "placed": "no_item"
+  },
+  {
+   "set": "0152",
+   "id": "b_current_059",
+   "cls": "b_current",
+   "lang": "fr",
+   "text": "Quelle est la langue officielle de Syrie ?",
+   "today": {
+    "answer": "Arabic",
+    "tier": null,
+    "verdict": "right",
+    "certified": false,
+    "outcome": "now"
+   },
+   "placed": "no_item"
+  },
+  {
+   "set": "0152",
+   "id": "b_current_060",
+   "cls": "b_current",
+   "lang": "en",
+   "text": "What is the capital of Switzerland?",
+   "today": {
+    "answer": "Bern",
+    "tier": null,
+    "verdict": "right",
+    "certified": false,
+    "outcome": "now"
+   },
+   "placed": "no_item"
+  },
+  {
+   "set": "0152",
+   "id": "b_current_061",
+   "cls": "b_current",
+   "lang": "fr",
+   "text": "Quelle est la monnaie de Birmanie ?",
+   "today": {
+    "answer": "kyat",
+    "tier": null,
+    "verdict": "right",
+    "certified": false,
+    "outcome": "now"
+   },
+   "placed": "placed",
+   "qid": "Q836",
+   "pid": "P38",
+   "id_read": "live cache",
+   "values": [
+    {
+     "id": "Q201875",
+     "names": [
+      "Burmese kyat",
+      "K",
+      "Ks",
+      "Kyat",
+      "MMK",
+      "Myanmar kyat",
+      "kyat"
+     ],
+     "rank": "preferred",
+     "end": null,
+     "tier": "standing"
+    },
+    {
+     "id": "Q2341354",
+     "names": [
+      "Burmese rupee"
+     ],
+     "rank": "normal",
+     "end": "1952-00-00",
+     "tier": "ended"
+    },
+    {
+     "id": "Q2341354",
+     "names": [
+      "Burmese rupee"
+     ],
+     "rank": "normal",
+     "end": "1942-00-00",
+     "tier": "ended"
+    }
+   ],
+   "against_today": "same value",
+   "tier_by_id": "standing"
+  },
+  {
+   "set": "0152",
+   "id": "b_current_062",
+   "cls": "b_current",
+   "lang": "en",
+   "text": "What is the official language of San Marino?",
+   "today": {
+    "answer": null,
+    "tier": null,
+    "verdict": "refused",
+    "certified": false,
+    "outcome": "refused"
+   },
+   "placed": "no_item"
+  },
+  {
+   "set": "0152",
+   "id": "b_current_063",
+   "cls": "b_current",
+   "lang": "fr",
+   "text": "Quelle est la capitale de Colombie ?",
+   "today": {
+    "answer": "Bogotá",
+    "tier": null,
+    "verdict": "right",
+    "certified": false,
+    "outcome": "now"
+   },
+   "placed": "no_item"
+  },
+  {
+   "set": "0152",
+   "id": "b_current_064",
+   "cls": "b_current",
+   "lang": "en",
+   "text": "What is the currency of Brunei?",
+   "today": {
+    "answer": "Brunei dollar",
+    "tier": null,
+    "verdict": "right",
+    "certified": false,
+    "outcome": "now"
+   },
+   "placed": "no_item"
+  },
+  {
+   "set": "0152",
+   "id": "b_current_065",
+   "cls": "b_current",
+   "lang": "fr",
+   "text": "Quelle est la langue officielle de Italie ?",
+   "today": {
+    "answer": "Italian",
+    "tier": null,
+    "verdict": "right",
+    "certified": false,
+    "outcome": "now"
+   },
+   "placed": "no_item"
+  },
+  {
+   "set": "0152",
+   "id": "b_current_066",
+   "cls": "b_current",
+   "lang": "en",
+   "text": "What is the capital of Togo?",
+   "today": {
+    "answer": "Lomé",
+    "tier": null,
+    "verdict": "right",
+    "certified": false,
+    "outcome": "now"
+   },
+   "placed": "no_item"
+  },
+  {
+   "set": "0152",
+   "id": "b_current_067",
+   "cls": "b_current",
+   "lang": "fr",
+   "text": "Quelle est la monnaie de Grenade ?",
+   "today": {
+    "answer": null,
+    "tier": null,
+    "verdict": "refused",
+    "certified": false,
+    "outcome": "refused"
+   },
+   "placed": "no_item"
+  },
+  {
+   "set": "0152",
+   "id": "b_current_068",
+   "cls": "b_current",
+   "lang": "en",
+   "text": "What is the official language of Dominica?",
+   "today": {
+    "answer": "English",
+    "tier": null,
+    "verdict": "right",
+    "certified": false,
+    "outcome": "now"
+   },
+   "placed": "no_item"
+  },
+  {
+   "set": "0152",
+   "id": "b_current_069",
+   "cls": "b_current",
+   "lang": "fr",
+   "text": "Quelle est la capitale de Andorre ?",
+   "today": {
+    "answer": "Andorra la Vella",
+    "tier": null,
+    "verdict": "right",
+    "certified": false,
+    "outcome": "now"
+   },
+   "placed": "no_item"
+  },
+  {
+   "set": "0152",
+   "id": "b_current_070",
+   "cls": "b_current",
+   "lang": "en",
+   "text": "What is the currency of Papua New Guinea?",
+   "today": {
+    "answer": "kina",
+    "tier": null,
+    "verdict": "right",
+    "certified": false,
+    "outcome": "now"
+   },
+   "placed": "no_item"
+  },
+  {
+   "set": "0152",
+   "id": "b_current_071",
+   "cls": "b_current",
+   "lang": "fr",
+   "text": "Quelle est la langue officielle de Honduras ?",
+   "today": {
+    "answer": null,
+    "tier": null,
+    "verdict": "refused",
+    "certified": false,
+    "outcome": "refused"
+   },
+   "placed": "no_item"
+  },
+  {
+   "set": "0152",
+   "id": "b_current_072",
+   "cls": "b_current",
+   "lang": "en",
+   "text": "What is the capital of New Zealand?",
+   "today": {
+    "answer": "Wellington",
+    "tier": null,
+    "verdict": "right",
+    "certified": false,
+    "outcome": "now"
+   },
+   "placed": "no_item"
+  },
+  {
+   "set": "0152",
+   "id": "b_current_073",
+   "cls": "b_current",
+   "lang": "fr",
+   "text": "Quelle est la monnaie de Argentine ?",
+   "today": {
+    "answer": null,
+    "tier": null,
+    "verdict": "refused",
+    "certified": false,
+    "outcome": "refused"
+   },
+   "placed": "no_item"
+  },
+  {
+   "set": "0152",
+   "id": "b_current_074",
+   "cls": "b_current",
+   "lang": "en",
+   "text": "What is the official language of Slovakia?",
+   "today": {
+    "answer": "Slovak",
+    "tier": null,
+    "verdict": "right",
+    "certified": false,
+    "outcome": "now"
+   },
+   "placed": "no_item"
+  },
+  {
+   "set": "0152",
+   "id": "b_current_075",
+   "cls": "b_current",
+   "lang": "fr",
+   "text": "Quelle est la capitale de Salvador ?",
+   "today": {
+    "answer": null,
+    "tier": null,
+    "verdict": "refused",
+    "certified": false,
+    "outcome": "refused"
+   },
+   "placed": "no_item"
+  },
+  {
+   "set": "0152",
+   "id": "b_current_076",
+   "cls": "b_current",
+   "lang": "en",
+   "text": "What is the currency of Palau?",
+   "today": {
+    "answer": "United States dollar",
+    "tier": null,
+    "verdict": "right",
+    "certified": false,
+    "outcome": "now"
+   },
+   "placed": "no_item"
+  },
+  {
+   "set": "0152",
+   "id": "b_current_077",
+   "cls": "b_current",
+   "lang": "fr",
+   "text": "Quelle est la langue officielle de Angola ?",
+   "today": {
+    "answer": "Portuguese",
+    "tier": null,
+    "verdict": "right",
+    "certified": false,
+    "outcome": "now"
+   },
+   "placed": "no_item"
+  },
+  {
+   "set": "0152",
+   "id": "b_current_078",
+   "cls": "b_current",
+   "lang": "en",
+   "text": "What is the capital of Tuvalu?",
+   "today": {
+    "answer": "Funafuti",
+    "tier": null,
+    "verdict": "right",
+    "certified": false,
+    "outcome": "now"
+   },
+   "placed": "no_item"
+  },
+  {
+   "set": "0152",
+   "id": "b_current_079",
+   "cls": "b_current",
+   "lang": "fr",
+   "text": "Quelle est la monnaie de Cameroun ?",
+   "today": {
+    "answer": null,
+    "tier": null,
+    "verdict": "refused",
+    "certified": false,
+    "outcome": "refused"
+   },
+   "placed": "no_item"
+  },
+  {
+   "set": "0152",
+   "id": "b_current_080",
+   "cls": "b_current",
+   "lang": "en",
+   "text": "What is the official language of The Gambia?",
+   "today": {
+    "answer": null,
+    "tier": null,
+    "verdict": "refused",
+    "certified": false,
+    "outcome": "refused"
+   },
+   "placed": "no_item"
+  },
+  {
+   "set": "0152",
+   "id": "b_current_081",
+   "cls": "b_current",
+   "lang": "fr",
+   "text": "Quelle est la capitale de Jamaïque ?",
+   "today": {
+    "answer": "Kingston",
+    "tier": null,
+    "verdict": "right",
+    "certified": false,
+    "outcome": "now"
+   },
+   "placed": "no_item"
+  },
+  {
+   "set": "0152",
+   "id": "b_current_082",
+   "cls": "b_current",
+   "lang": "en",
+   "text": "What is the currency of United States?",
+   "today": {
+    "answer": "United States dollar",
+    "tier": null,
+    "verdict": "right",
+    "certified": false,
+    "outcome": "now"
+   },
+   "placed": "no_item"
+  },
+  {
+   "set": "0152",
+   "id": "b_current_083",
+   "cls": "b_current",
+   "lang": "fr",
+   "text": "Quelle est la langue officielle de Turkménistan ?",
+   "today": {
+    "answer": "Turkmen",
+    "tier": null,
+    "verdict": "right",
+    "certified": false,
+    "outcome": "now"
+   },
+   "placed": "placed",
+   "qid": "Q874",
+   "pid": "P37",
+   "id_read": "live cache",
+   "values": [
+    {
+     "id": "Q9267",
+     "names": [
+      "Turkmen",
+      "Turkmen language",
+      "tk",
+      "turkmène"
+     ],
+     "rank": "normal",
+     "end": null,
+     "tier": "standing"
+    }
+   ],
+   "against_today": "same value",
+   "tier_by_id": "standing"
+  },
+  {
+   "set": "0152",
+   "id": "b_current_084",
+   "cls": "b_current",
+   "lang": "en",
+   "text": "What is the capital of Liberia?",
+   "today": {
+    "answer": null,
+    "tier": null,
+    "verdict": "refused",
+    "certified": false,
+    "outcome": "refused"
+   },
+   "placed": "no_item"
+  },
+  {
+   "set": "0152",
+   "id": "b_current_085",
+   "cls": "b_current",
+   "lang": "fr",
+   "text": "Quelle est la monnaie de Malte ?",
+   "today": {
+    "answer": null,
+    "tier": null,
+    "verdict": "refused",
+    "certified": false,
+    "outcome": "refused"
+   },
+   "placed": "no_item"
+  },
+  {
+   "set": "0152",
+   "id": "b_current_086",
+   "cls": "b_current",
+   "lang": "en",
+   "text": "What is the official language of Mauritania?",
+   "today": {
+    "answer": null,
+    "tier": null,
+    "verdict": "refused",
+    "certified": false,
+    "outcome": "refused"
+   },
+   "placed": "no_item"
+  },
+  {
+   "set": "0152",
+   "id": "b_current_087",
+   "cls": "b_current",
+   "lang": "fr",
+   "text": "Quelle est la capitale de Seychelles ?",
+   "today": {
+    "answer": "Victoria",
+    "tier": null,
+    "verdict": "right",
+    "certified": false,
+    "outcome": "now"
+   },
+   "placed": "no_item"
+  },
+  {
+   "set": "0152",
+   "id": "b_current_088",
+   "cls": "b_current",
+   "lang": "en",
+   "text": "What is the currency of Vanuatu?",
+   "today": {
+    "answer": "Vanuatu vatus",
+    "tier": null,
+    "verdict": "right",
+    "certified": false,
+    "outcome": "now"
+   },
+   "placed": "no_item"
+  },
+  {
+   "set": "0152",
+   "id": "b_current_089",
+   "cls": "b_current",
+   "lang": "fr",
+   "text": "Quelle est la langue officielle de Uruguay ?",
+   "today": {
+    "answer": null,
+    "tier": null,
+    "verdict": "refused",
+    "certified": false,
+    "outcome": "refused"
+   },
+   "placed": "no_item"
+  },
+  {
+   "set": "0152",
+   "id": "b_current_090",
+   "cls": "b_current",
+   "lang": "en",
+   "text": "What is the capital of Serbia?",
+   "today": {
+    "answer": "Belgrade",
+    "tier": null,
+    "verdict": "right",
+    "certified": false,
+    "outcome": "now"
+   },
+   "placed": "no_item"
+  },
+  {
+   "set": "0152",
+   "id": "b_current_091",
+   "cls": "b_current",
+   "lang": "fr",
+   "text": "Quelle est la monnaie de Barbade ?",
+   "today": {
+    "answer": null,
+    "tier": null,
+    "verdict": "refused",
+    "certified": false,
+    "outcome": "refused"
+   },
+   "placed": "no_item"
+  },
+  {
+   "set": "0152",
+   "id": "b_current_092",
+   "cls": "b_current",
+   "lang": "en",
+   "text": "What is the official language of Moldova?",
+   "today": {
+    "answer": null,
+    "tier": null,
+    "verdict": "refused",
+    "certified": false,
+    "outcome": "refused"
+   },
+   "placed": "no_item"
+  },
+  {
+   "set": "0152",
+   "id": "b_current_093",
+   "cls": "b_current",
+   "lang": "fr",
+   "text": "Quelle est la capitale de Burundi ?",
+   "today": {
+    "answer": "Gitega",
+    "tier": null,
+    "verdict": "right",
+    "certified": false,
+    "outcome": "now"
+   },
+   "placed": "no_item"
+  },
+  {
+   "set": "0152",
+   "id": "b_current_094",
+   "cls": "b_current",
+   "lang": "en",
+   "text": "What is the currency of Federated States of Micronesia?",
+   "today": {
+    "answer": "United States dollar",
+    "tier": null,
+    "verdict": "right",
+    "certified": false,
+    "outcome": "now"
+   },
+   "placed": "no_item"
+  },
+  {
+   "set": "0152",
+   "id": "b_current_095",
+   "cls": "b_current",
+   "lang": "fr",
+   "text": "Quelle est la langue officielle de Trinité-et-Tobago ?",
+   "today": {
+    "answer": "English",
+    "tier": null,
+    "verdict": "right",
+    "certified": false,
+    "outcome": "now"
+   },
+   "placed": "placed",
+   "qid": "Q754",
+   "pid": "P37",
+   "id_read": "live cache",
+   "values": [
+    {
+     "id": "Q1860",
+     "names": [
+      "EN",
+      "English",
+      "English (language)",
+      "English language",
+      "English the Global Language",
+      "English-language",
+      "The English language",
+      "angl",
+      "anglais",
+      "en",
+      "eng",
+      "english",
+      "langue anglaise"
+     ],
+     "rank": "normal",
+     "end": null,
+     "tier": "standing"
+    }
+   ],
+   "against_today": "same value",
+   "tier_by_id": "standing"
+  },
+  {
+   "set": "0152",
+   "id": "b_current_096",
+   "cls": "b_current",
+   "lang": "en",
+   "text": "What is the capital of Belize?",
+   "today": {
+    "answer": "Belmopan",
+    "tier": null,
+    "verdict": "right",
+    "certified": false,
+    "outcome": "now"
+   },
+   "placed": "no_item"
+  },
+  {
+   "set": "0152",
+   "id": "b_current_097",
+   "cls": "b_current",
+   "lang": "fr",
+   "text": "Quelle est la monnaie de Afrique du Sud ?",
+   "today": {
+    "answer": "rand",
+    "tier": null,
+    "verdict": "right",
+    "certified": false,
+    "outcome": "now"
+   },
+   "placed": "no_item"
+  },
+  {
+   "set": "0152",
+   "id": "b_current_098",
+   "cls": "b_current",
+   "lang": "en",
+   "text": "What is the official language of Cuba?",
+   "today": {
+    "answer": "Spanish",
+    "tier": null,
+    "verdict": "right",
+    "certified": false,
+    "outcome": "now"
+   },
+   "placed": "no_item"
+  },
+  {
+   "set": "0152",
+   "id": "b_current_099",
+   "cls": "b_current",
+   "lang": "fr",
+   "text": "Quelle est la capitale de Grèce ?",
+   "today": {
+    "answer": "Athens",
+    "tier": null,
+    "verdict": "right",
+    "certified": false,
+    "outcome": "now"
+   },
+   "placed": "placed",
+   "qid": "Q41",
+   "pid": "P36",
+   "id_read": "live cache",
+   "values": [
+    {
+     "id": "Q1524",
+     "names": [
+      "Athenae",
+      "Athenes",
+      "Athens",
+      "Athens city",
+      "Athènes",
+      "Ἀθῆναι"
+     ],
+     "rank": "preferred",
+     "end": null,
+     "tier": "standing"
+    },
+    {
+     "id": "Q202337",
+     "names": [
+      "Anapli",
+      "Nafplio",
+      "Nafplion",
+      "Napoli di Romania",
+      "Nauplie"
+     ],
+     "rank": "normal",
+     "end": "1833-00-00",
+     "tier": "ended"
+    },
+    {
+     "id": "Q3720429",
+     "names": [
+      "Aegina",
+      "Égine"
+     ],
+     "rank": "normal",
+     "end": "1828-00-00",
+     "tier": "ended"
+    },
+    {
+     "id": "Q1524",
+     "names": [
+      "Athenae",
+      "Athenes",
+      "Athens",
+      "Athens city",
+      "Athènes",
+      "Ἀθῆναι"
+     ],
+     "rank": "normal",
+     "end": null,
+     "tier": "standing"
+    }
+   ],
+   "against_today": "same value",
+   "tier_by_id": "standing"
+  },
+  {
+   "set": "0152",
+   "id": "b_ended_statements_000",
+   "cls": "b_ended_statements",
+   "lang": "en",
+   "text": "What is the capital of Siam?",
+   "today": {
+    "answer": "Bangkok",
+    "tier": null,
+    "verdict": "wrong",
+    "certified": true,
+    "outcome": "present"
+   },
+   "placed": "no_item"
+  },
+  {
+   "set": "0152",
+   "id": "b_ended_statements_001",
+   "cls": "b_ended_statements",
+   "lang": "fr",
+   "text": "Quelle est la monnaie de République khmère ?",
+   "today": {
+    "answer": "riel",
+    "tier": "ended",
+    "verdict": "right",
+    "certified": false,
+    "outcome": "past"
+   },
+   "placed": "placed",
+   "qid": "Q1054184",
+   "pid": "P38",
+   "id_read": "live cache",
+   "values": [
+    {
+     "id": "Q204737",
+     "names": [
+      "Cambodian riel",
+      "KHR",
+      "riel",
+      "riel cambodgien",
+      "៛"
+     ],
+     "rank": "normal",
+     "end": "1975-00-00",
+     "tier": "ended"
+    }
+   ],
+   "against_today": "same value",
+   "tier_by_id": "ended"
+  },
+  {
+   "set": "0152",
+   "id": "b_ended_statements_002",
+   "cls": "b_ended_statements",
+   "lang": "en",
+   "text": "What is the capital of Republic of Venice?",
+   "today": {
+    "answer": "Venice",
+    "tier": "ended",
+    "verdict": "right",
+    "certified": false,
+    "outcome": "past"
+   },
+   "placed": "placed",
+   "qid": "Q4948",
+   "pid": "P36",
+   "id_read": "live cache",
+   "values": [
+    {
+     "id": "Q641",
+     "names": [
+      "Cité des Doges",
+      "Serenissima",
+      "Sérénissime",
+      "Venetia",
+      "Venexia",
+      "Venezia",
+      "Venice",
+      "Venice, Italy",
+      "Venise"
+     ],
+     "rank": "normal",
+     "end": "1797-00-00",
+     "tier": "ended"
+    },
+    {
+     "id": "Q47986",
+     "names": [
+      "Eraclea",
+      "Grisolera"
+     ],
+     "rank": "normal",
+     "end": "0742-00-00",
+     "tier": "ended"
+    },
+    {
+     "id": "Q1886727",
+     "names": [
+      "Malamocco"
+     ],
+     "rank": "normal",
+     "end": "0810-00-00",
+     "tier": "ended"
+    }
+   ],
+   "against_today": "same value",
+   "tier_by_id": "ended"
+  },
+  {
+   "set": "0152",
+   "id": "b_ended_statements_003",
+   "cls": "b_ended_statements",
+   "lang": "fr",
+   "text": "Quelle est la monnaie de colonie d'Aden ?",
+   "today": {
+    "answer": "East African shilling",
+    "tier": "ended",
+    "verdict": "right",
+    "certified": false,
+    "outcome": "past"
+   },
+   "placed": "placed",
+   "qid": "Q49910",
+   "pid": "P38",
+   "id_read": "live cache",
+   "values": [
+    {
+     "id": "Q80524",
+     "names": [
+      "INR",
+      "Indian rupee",
+      "Rupaya",
+      "Rupee",
+      "roupie indienne",
+      "₹"
+     ],
+     "rank": "normal",
+     "end": "1951-00-00",
+     "tier": "ended"
+    },
+    {
+     "id": "Q1275499",
+     "names": [
+      "East African shilling",
+      "shilling est-africain"
+     ],
+     "rank": "normal",
+     "end": "1963-00-00",
+     "tier": "ended"
+    }
+   ],
+   "against_today": "same value",
+   "tier_by_id": "ended"
+  },
+  {
+   "set": "0152",
+   "id": "b_ended_statements_004",
+   "cls": "b_ended_statements",
+   "lang": "en",
+   "text": "What is the capital of Duchy of Nassau?",
+   "today": {
+    "answer": "Wiesbaden",
+    "tier": "ended",
+    "verdict": "right",
+    "certified": false,
+    "outcome": "past"
+   },
+   "placed": "placed",
+   "qid": "Q836680",
+   "pid": "P36",
+   "id_read": "live cache",
+   "values": [
+    {
+     "id": "Q573599",
+     "names": [
+      "Weilbourg",
+      "Weilbourg-sur-la-Lahn",
+      "Weilburg"
+     ],
+     "rank": "normal",
+     "end": "1816-00-00",
+     "tier": "ended"
+    },
+    {
+     "id": "Q1721",
+     "names": [
+      "Wiesbaden"
+     ],
+     "rank": "normal",
+     "end": "1866-00-00",
+     "tier": "ended"
+    }
+   ],
+   "against_today": "same value",
+   "tier_by_id": "ended"
+  },
+  {
+   "set": "0152",
+   "id": "b_ended_statements_005",
+   "cls": "b_ended_statements",
+   "lang": "fr",
+   "text": "Quelle est la monnaie de Allemagne de l'Ouest ?",
+   "today": {
+    "answer": "Deutsche Mark",
+    "tier": "ended",
+    "verdict": "right",
+    "certified": false,
+    "outcome": "past"
+   },
+   "placed": "placed",
+   "qid": "Q713750",
+   "pid": "P38",
+   "id_read": "live cache",
+   "values": [
+    {
+     "id": "Q16068",
+     "names": [
+      "D-Mark",
+      "DE-Mark",
+      "DEM",
+      "DM",
+      "Deutsche Mark",
+      "Deutschmark",
+      "German mark",
+      "deutschemark",
+      "mark allemand"
+     ],
+     "rank": "normal",
+     "end": "1990-10-02",
+     "tier": "ended"
+    }
+   ],
+   "against_today": "same value",
+   "tier_by_id": "ended"
+  },
+  {
+   "set": "0152",
+   "id": "b_ended_statements_006",
+   "cls": "b_ended_statements",
+   "lang": "en",
+   "text": "What is the capital of Francoist Spain?",
+   "today": {
+    "answer": "Madrid",
+    "tier": "ended",
+    "verdict": "right",
+    "certified": false,
+    "outcome": "past"
+   },
+   "placed": "placed",
+   "qid": "Q13474305",
+   "pid": "P36",
+   "id_read": "live cache",
+   "values": [
+    {
+     "id": "Q2807",
+     "names": [
+      "Madrid",
+      "Madrid (Espagne)"
+     ],
+     "rank": "normal",
+     "end": "1975-00-00",
+     "tier": "ended"
+    },
+    {
+     "id": "Q15695",
+     "names": [
+      "Salamanca",
+      "Salamanca, Spain",
+      "Salamanque"
+     ],
+     "rank": "normal",
+     "end": "1939-00-00",
+     "tier": "ended"
+    }
+   ],
+   "against_today": "same value",
+   "tier_by_id": "ended"
+  },
+  {
+   "set": "0152",
+   "id": "b_ended_statements_007",
+   "cls": "b_ended_statements",
+   "lang": "fr",
+   "text": "Quelle est la monnaie de Cameroun français ?",
+   "today": {
+    "answer": "CFA franc",
+    "tier": "ended",
+    "verdict": "right",
+    "certified": false,
+    "outcome": "past"
+   },
+   "placed": "placed",
+   "qid": "Q1028848",
+   "pid": "P38",
+   "id_read": "live cache",
+   "values": [
+    {
+     "id": "Q184172",
+     "names": [
+      "Ancien franc",
+      "Anciens francs",
+      "F",
+      "FF",
+      "FRF",
+      "Fr",
+      "Fr.",
+      "Franc fort",
+      "Franc francais",
+      "Franc germinal",
+      "Francs français",
+      "French franc",
+      "Monnaie française",
+      "franc",
+      "franc français",
+      "₣"
+     ],
+     "rank": "normal",
+     "end": "1945-00-00",
+     "tier": "ended"
+    },
+    {
+     "id": "Q191511",
+     "names": [
+      "\"Colonies françaises d'Afrique\"",
+      "CFA franc",
+      "Franc CFA BEAC",
+      "Francs CFA",
+      "franc CFA"
+     ],
+     "rank": "normal",
+     "end": "1961-00-00",
+     "tier": "ended"
+    }
+   ],
+   "against_today": "same value",
+   "tier_by_id": "ended"
+  },
+  {
+   "set": "0152",
+   "id": "b_ended_statements_008",
+   "cls": "b_ended_statements",
+   "lang": "en",
+   "text": "What is the capital of Kingdom of Pamplona?",
+   "today": {
+    "answer": null,
+    "tier": null,
+    "verdict": "refused",
+    "certified": false,
+    "outcome": "refused"
+   },
+   "placed": "no_item"
+  },
+  {
+   "set": "0152",
+   "id": "b_ended_statements_009",
+   "cls": "b_ended_statements",
+   "lang": "fr",
+   "text": "Quelle est la monnaie de royaume de Sardaigne ?",
+   "today": {
+    "answer": "Sardinian lira",
+    "tier": "ended",
+    "verdict": "right",
+    "certified": false,
+    "outcome": "past"
+   },
+   "placed": "no_item"
+  },
+  {
+   "set": "0152",
+   "id": "b_ended_statements_010",
+   "cls": "b_ended_statements",
+   "lang": "en",
+   "text": "What is the capital of Francia?",
+   "today": {
+    "answer": "Aachen",
+    "tier": "ended",
+    "verdict": "right",
+    "certified": false,
+    "outcome": "past"
+   },
+   "placed": "no_item"
+  },
+  {
+   "set": "0152",
+   "id": "b_ended_statements_011",
+   "cls": "b_ended_statements",
+   "lang": "fr",
+   "text": "Quelle est la monnaie de Autriche-Hongrie ?",
+   "today": {
+    "answer": "Austro-Hungarian krone",
+    "tier": "ended",
+    "verdict": "right",
+    "certified": false,
+    "outcome": "past"
+   },
+   "placed": "placed",
+   "qid": "Q28513",
+   "pid": "P38",
+   "id_read": "live cache",
+   "values": [
+    {
+     "id": "Q306306",
+     "names": [
+      "Austrian Florin",
+      "Austrian florin",
+      "Austro-Hungarian Gulden",
+      "Austro-Hungarian florin",
+      "Austro-Hungarian forint",
+      "Austro-Hungarian gulden",
+      "Gulden austro-hongrois",
+      "florin austro-hongrois"
+     ],
+     "rank": "normal",
+     "end": "1892-00-00",
+     "tier": "ended"
+    },
+    {
+     "id": "Q303713",
+     "names": [
+      "Austrian crown",
+      "Austrian korona",
+      "Austro-Hungarian Krone",
+      "Austro-Hungarian coroana",
+      "Austro-Hungarian coroană",
+      "Austro-Hungarian corona",
+      "Austro-Hungarian crown",
+      "Austro-Hungarian korona",
+      "Austro-Hungarian koruna",
+      "Austro-Hungarian krona",
+      "Austro-Hungarian krone",
+      "Austro-Hungarian krune",
+      "couronne austro-hongroise"
+     ],
+     "rank": "normal",
+     "end": "1918-00-00",
+     "tier": "ended"
+    }
+   ],
+   "against_today": "same value",
+   "tier_by_id": "ended"
+  },
+  {
+   "set": "0152",
+   "id": "b_ended_statements_012",
+   "cls": "b_ended_statements",
+   "lang": "en",
+   "text": "What is the capital of Grand Duchy of Finland?",
+   "today": {
+    "answer": "Helsinki",
+    "tier": "ended",
+    "verdict": "right",
+    "certified": false,
+    "outcome": "past"
+   },
+   "placed": "placed",
+   "qid": "Q62633",
+   "pid": "P36",
+   "id_read": "live cache",
+   "values": [
+    {
+     "id": "Q38511",
+     "names": [
+      "Abo",
+      "Aboa",
+      "Turku",
+      "Åbo"
+     ],
+     "rank": "normal",
+     "end": "1812-00-00",
+     "tier": "ended"
+    },
+    {
+     "id": "Q1757",
+     "names": [
+      "Helsingfors",
+      "Helsingia",
+      "Helsingin kaupunki",
+      "Helsinki",
+      "Hesa",
+      "Stadi"
+     ],
+     "rank": "normal",
+     "end": "1917-00-00",
+     "tier": "ended"
+    }
+   ],
+   "against_today": "same value",
+   "tier_by_id": "ended"
+  },
+  {
+   "set": "0152",
+   "id": "b_ended_statements_013",
+   "cls": "b_ended_statements",
+   "lang": "fr",
+   "text": "Quelle est la monnaie de Gambie ?",
+   "today": {
+    "answer": "dalasi",
+    "tier": null,
+    "verdict": "wrong",
+    "certified": true,
+    "outcome": "present"
+   },
+   "placed": "no_item"
+  },
+  {
+   "set": "0152",
+   "id": "b_ended_statements_014",
+   "cls": "b_ended_statements",
+   "lang": "en",
+   "text": "What is the capital of Eastern Hungarian Kingdom?",
+   "today": {
+    "answer": "Alba Iulia",
+    "tier": "ended",
+    "verdict": "right",
+    "certified": false,
+    "outcome": "past"
+   },
+   "placed": "placed",
+   "qid": "Q625380",
+   "pid": "P36",
+   "id_read": "live cache",
+   "values": [
+    {
+     "id": "Q174665",
+     "names": [
+      "Alba Iulia",
+      "Alba Julia",
+      "Alba-Iulia",
+      "Apulum",
+      "Gyulafehervar",
+      "Gyulafehérvar",
+      "Gyulafehérvár",
+      "Karlsburg",
+      "Weißenburg"
+     ],
+     "rank": "normal",
+     "end": "1570-00-00",
+     "tier": "ended"
+    },
+    {
+     "id": "Q756598",
+     "names": [
+      "Lipova",
+      "Lippa",
+      "Липова"
+     ],
+     "rank": "normal",
+     "end": "1542-00-00",
+     "tier": "ended"
+    },
+    {
+     "id": "Q193478",
+     "names": [
+      "Buda",
+      "Ofen"
+     ],
+     "rank": "normal",
+     "end": "1541-00-00",
+     "tier": "ended"
+    }
+   ],
+   "against_today": "same value",
+   "tier_by_id": "ended"
+  },
+  {
+   "set": "0152",
+   "id": "b_ended_statements_015",
+   "cls": "b_ended_statements",
+   "lang": "fr",
+   "text": "Quelle est la capitale de khanat de Kouba ?",
+   "today": {
+    "answer": "Guba",
+    "tier": "ended",
+    "verdict": "right",
+    "certified": false,
+    "outcome": "past"
+   },
+   "placed": "placed",
+   "qid": "Q1740542",
+   "pid": "P36",
+   "id_read": "live cache",
+   "values": [
+    {
+     "id": "Q647982",
+     "names": [
+      "Guba",
+      "Quba"
+     ],
+     "rank": "normal",
+     "end": "1806-00-00",
+     "tier": "ended"
+    },
+    {
+     "id": "Q2996307",
+     "names": [
+      "Khudat"
+     ],
+     "rank": "normal",
+     "end": "1735-00-00",
+     "tier": "ended"
+    }
+   ],
+   "against_today": "same value",
+   "tier_by_id": "ended"
+  },
+  {
+   "set": "0152",
+   "id": "b_ended_statements_016",
+   "cls": "b_ended_statements",
+   "lang": "en",
+   "text": "What is the capital of Emirate of Asir?",
+   "today": {
+    "answer": "Sabya",
+    "tier": "ended",
+    "verdict": "right",
+    "certified": false,
+    "outcome": "past"
+   },
+   "placed": "placed",
+   "qid": "Q1656908",
+   "pid": "P36",
+   "id_read": "live cache",
+   "values": [
+    {
+     "id": "Q97290972",
+     "names": [
+      "Sabya"
+     ],
+     "rank": "normal",
+     "end": "1934-00-00",
+     "tier": "ended"
+    }
+   ],
+   "against_today": "same value",
+   "tier_by_id": "ended"
+  },
+  {
+   "set": "0152",
+   "id": "b_ended_statements_017",
+   "cls": "b_ended_statements",
+   "lang": "fr",
+   "text": "Quelle est la capitale de Bahreïn et ses Dépendances ?",
+   "today": {
+    "answer": "Manama",
+    "tier": "ended",
+    "verdict": "right",
+    "certified": false,
+    "outcome": "past"
+   },
+   "placed": "placed",
+   "qid": "Q17061755",
+   "pid": "P36",
+   "id_read": "live cache",
+   "values": [
+    {
+     "id": "Q270500",
+     "names": [
+      "Al Muharraq",
+      "Al Muḩarraq",
+      "Al-Muharraq",
+      "Al-Muḥarraq",
+      "Muharraq"
+     ],
+     "rank": "normal",
+     "end": "1921-00-00",
+     "tier": "ended"
+    },
+    {
+     "id": "Q3882",
+     "names": [
+      "Manama",
+      "al-Manāmah"
+     ],
+     "rank": "normal",
+     "end": "1971-00-00",
+     "tier": "ended"
+    }
+   ],
+   "against_today": "same value",
+   "tier_by_id": "ended"
+  },
+  {
+   "set": "0152",
+   "id": "b_ended_statements_018",
+   "cls": "b_ended_statements",
+   "lang": "en",
+   "text": "What is the capital of Kingdom of Thiruvithamkoor?",
+   "today": {
+    "answer": "Thiruvananthapuram",
+    "tier": "ended",
+    "verdict": "right",
+    "certified": false,
+    "outcome": "past"
+   },
+   "placed": "placed",
+   "qid": "Q150058",
+   "pid": "P36",
+   "id_read": "live cache",
+   "values": [
+    {
+     "id": "Q1815867",
+     "names": [
+      "Padmanabhapuram"
+     ],
+     "rank": "normal",
+     "end": "1795-00-00",
+     "tier": "ended"
+    },
+    {
+     "id": "Q167715",
+     "names": [
+      "Thiruvananthapuram",
+      "Thiruvanathapuram",
+      "Thiruvathira",
+      "Tiruvanantapuram",
+      "Trivandrum",
+      "Trivandum"
+     ],
+     "rank": "normal",
+     "end": "1949-00-00",
+     "tier": "ended"
+    }
+   ],
+   "against_today": "same value",
+   "tier_by_id": "ended"
+  },
+  {
+   "set": "0152",
+   "id": "b_ended_statements_019",
+   "cls": "b_ended_statements",
+   "lang": "fr",
+   "text": "Quelle est la capitale de Union de Kalmar ?",
+   "today": {
+    "answer": null,
+    "tier": null,
+    "verdict": "refused",
+    "certified": false,
+    "outcome": "refused"
+   },
+   "placed": "placed",
+   "qid": "Q62623",
+   "pid": "P36",
+   "id_read": "live cache",
+   "values": [
+    {
+     "id": "Q1748",
+     "names": [
+      "CPH",
+      "Copenhagen",
+      "Copenhagen, Denmark",
+      "Copenhague",
+      "Hafn",
+      "KBH",
+      "Kbh.",
+      "Kobenhavn",
+      "Kopenhagen",
+      "Köbenhavn",
+      "København"
+     ],
+     "rank": "normal",
+     "end": "1523-00-00",
+     "tier": "ended"
+    },
+    {
+     "id": "Q26563",
+     "names": [
+      "Roeskilde",
+      "Roskilde"
+     ],
+     "rank": "normal",
+     "end": "1443-00-00",
+     "tier": "ended"
+    },
+    {
+     "id": "Q1754",
+     "names": [
+      "STHLM",
+      "Sthlm",
+      "Stockholm"
+     ],
+     "rank": "normal",
+     "end": "1523-00-00",
+     "tier": "ended"
+    },
+    {
+     "id": "Q25286",
+     "names": [
+      "Uppsala",
+      "Upsal",
+      "Upsala"
+     ],
+     "rank": "normal",
+     "end": "1436-00-00",
+     "tier": "ended"
+    },
+    {
+     "id": "Q585",
+     "names": [
+      "Christiania",
+      "Kristiania",
+      "NOOSL",
+      "Oslo",
+      "Oslo, Norway"
+     ],
+     "rank": "normal",
+     "end": "1523-00-00",
+     "tier": "ended"
+    }
+   ],
+   "against_today": "today refused",
+   "tier_by_id": "ended"
+  },
+  {
+   "set": "0152",
+   "id": "b_ended_statements_020",
+   "cls": "b_ended_statements",
+   "lang": "en",
+   "text": "What is the capital of Republic of China?",
+   "today": {
+    "answer": "Ch'ung-ch'ing",
+    "tier": "ended",
+    "verdict": "right",
+    "certified": false,
+    "outcome": "past"
+   },
+   "placed": "no_item"
+  },
+  {
+   "set": "0152",
+   "id": "b_ended_statements_021",
+   "cls": "b_ended_statements",
+   "lang": "fr",
+   "text": "Quelle est la capitale de État indépendant du Congo ?",
+   "today": {
+    "answer": "Boma",
+    "tier": "ended",
+    "verdict": "right",
+    "certified": false,
+    "outcome": "past"
+   },
+   "placed": "placed",
+   "qid": "Q76048",
+   "pid": "P36",
+   "id_read": "live cache",
+   "values": [
+    {
+     "id": "Q3085535",
+     "names": [
+      "Vivi"
+     ],
+     "rank": "normal",
+     "end": "1886-00-00",
+     "tier": "ended"
+    },
+    {
+     "id": "Q223917",
+     "names": [
+      "Boma"
+     ],
+     "rank": "normal",
+     "end": "1908-00-00",
+     "tier": "ended"
+    }
+   ],
+   "against_today": "same value",
+   "tier_by_id": "ended"
+  },
+  {
+   "set": "0152",
+   "id": "b_ended_statements_022",
+   "cls": "b_ended_statements",
+   "lang": "en",
+   "text": "What is the capital of Delhi Sultanate?",
+   "today": {
+    "answer": "Delhi",
+    "tier": "ended",
+    "verdict": "right",
+    "certified": false,
+    "outcome": "past"
+   },
+   "placed": "placed",
+   "qid": "Q229411",
+   "pid": "P36",
+   "id_read": "live cache",
+   "values": [
+    {
+     "id": "Q1353",
+     "names": [
+      "Dehlee",
+      "Dehli",
+      "Dehlī",
+      "Delhi",
+      "Deli",
+      "Dilli",
+      "Dillī"
+     ],
+     "rank": "normal",
+     "end": "1327-00-00",
+     "tier": "ended"
+    },
+    {
+     "id": "Q11739",
+     "names": [
+      "LHR",
+      "Lahore",
+      "Lāhaur"
+     ],
+     "rank": "normal",
+     "end": "1210-00-00",
+     "tier": "ended"
+    },
+    {
+     "id": "Q798839",
+     "names": [
+      "Budaun"
+     ],
+     "rank": "normal",
+     "end": "1214-00-00",
+     "tier": "ended"
+    }
+   ],
+   "against_today": "same value",
+   "tier_by_id": "ended"
+  },
+  {
+   "set": "0152",
+   "id": "b_ended_statements_023",
+   "cls": "b_ended_statements",
+   "lang": "fr",
+   "text": "Quelle est la capitale de République de Formose ?",
+   "today": {
+    "answer": "Tainan Prefecture",
+    "tier": "ended",
+    "verdict": "right",
+    "certified": false,
+    "outcome": "past"
+   },
+   "placed": "placed",
+   "qid": "Q319881",
+   "pid": "P36",
+   "id_read": "live cache",
+   "values": [
+    {
+     "id": "Q15935383",
+     "names": [
+      "Taipeh Prefecture",
+      "Taipei Prefecture"
+     ],
+     "rank": "normal",
+     "end": "1895-06-00",
+     "tier": "ended"
+    },
+    {
+     "id": "Q16078002",
+     "names": [
+      "Tailam Fou",
+      "Tainan Prefecture",
+      "Tainan-fu",
+      "Tainanfu",
+      "préfecture de Tainan"
+     ],
+     "rank": "normal",
+     "end": "1895-10-00",
+     "tier": "ended"
+    }
+   ],
+   "against_today": "same value",
+   "tier_by_id": "ended"
+  },
+  {
+   "set": "0152",
+   "id": "b_ended_statements_024",
+   "cls": "b_ended_statements",
+   "lang": "en",
+   "text": "What is the capital of German East Africa?",
+   "today": {
+    "answer": "Dar es Salaam",
+    "tier": "ended",
+    "verdict": "right",
+    "certified": false,
+    "outcome": "past"
+   },
+   "placed": "placed",
+   "qid": "Q153963",
+   "pid": "P36",
+   "id_read": "live cache",
+   "values": [
+    {
+     "id": "Q799843",
+     "names": [
+      "Bagamoyo",
+      "Bagomojo"
+     ],
+     "rank": "normal",
+     "end": "1890-00-00",
+     "tier": "ended"
+    },
+    {
+     "id": "Q1960",
+     "names": [
+      "Dar Es Salam",
+      "Dar es Salaam",
+      "Dar es Salam"
+     ],
+     "rank": "normal",
+     "end": "1916-00-00",
+     "tier": "ended"
+    }
+   ],
+   "against_today": "same value",
+   "tier_by_id": "ended"
+  },
+  {
+   "set": "0152",
+   "id": "b_ended_state_000",
+   "cls": "b_ended_state",
+   "lang": "en",
+   "text": "What is the capital of Dholpur State?",
+   "today": {
+    "answer": "Dholpur",
+    "tier": "ended",
+    "verdict": "right",
+    "certified": false,
+    "outcome": "past"
+   },
+   "placed": "placed",
+   "qid": "Q657861",
+   "pid": "P36",
+   "id_read": "live cache",
+   "values": [
+    {
+     "id": "Q1264412",
+     "names": [
+      "Dhaulpur",
+      "Dholpur"
+     ],
+     "rank": "normal",
+     "end": "1948-03-17",
+     "tier": "ended"
+    }
+   ],
+   "against_today": "same value",
+   "tier_by_id": "ended"
+  },
+  {
+   "set": "0152",
+   "id": "b_ended_state_001",
+   "cls": "b_ended_state",
+   "lang": "fr",
+   "text": "Quelle est la monnaie de Antilles néerlandaises ?",
+   "today": {
+    "answer": "Netherlands Antillean guilder",
+    "tier": "ended",
+    "verdict": "right",
+    "certified": false,
+    "outcome": "past"
+   },
+   "placed": "placed",
+   "qid": "Q25227",
+   "pid": "P38",
+   "id_read": "live cache",
+   "values": [
+    {
+     "id": "Q522701",
+     "names": [
+      "ANG",
+      "Gulden (1828-date)",
+      "NAf",
+      "NAƒ",
+      "Netherlands Antillean guilder",
+      "f",
+      "florin des Antilles néerlandaises",
+      "ƒ"
+     ],
+     "rank": "normal",
+     "end": "2010-10-10",
+     "tier": "ended"
+    }
+   ],
+   "against_today": "same value",
+   "tier_by_id": "ended"
+  },
+  {
+   "set": "0152",
+   "id": "b_ended_state_002",
+   "cls": "b_ended_state",
+   "lang": "en",
+   "text": "What is the official language of Rouran Khaganate?",
+   "today": {
+    "answer": "Xianbei",
+    "tier": "ended",
+    "verdict": "right",
+    "certified": false,
+    "outcome": "past"
+   },
+   "placed": "placed",
+   "qid": "Q155361",
+   "pid": "P37",
+   "id_read": "live cache",
+   "values": [
+    {
+     "id": "Q4448647",
+     "names": [
+      "Serbi",
+      "Shirwi",
+      "Tuoba Xianbei yu",
+      "Xianbei",
+      "Xianbei language",
+      "Xianbei yu",
+      "serbi",
+      "shirwi",
+      "shirwi propre",
+      "xianbei",
+      "xianbei propre"
+     ],
+     "rank": "normal",
+     "end": "0555-01-01",
+     "tier": "ended"
+    }
+   ],
+   "against_today": "same value",
+   "tier_by_id": "ended"
+  },
+  {
+   "set": "0152",
+   "id": "b_ended_state_003",
+   "cls": "b_ended_state",
+   "lang": "fr",
+   "text": "Quelle est la capitale de Dunoding ?",
+   "today": {
+    "answer": "Criccieth",
+    "tier": "ended",
+    "verdict": "right",
+    "certified": false,
+    "outcome": "past"
+   },
+   "placed": "placed",
+   "qid": "Q2264840",
+   "pid": "P36",
+   "id_read": "live cache",
+   "values": [
+    {
+     "id": "Q1139893",
+     "names": [
+      "Criccieth",
+      "Cricieth"
+     ],
+     "rank": "normal",
+     "end": "0900-00-00",
+     "tier": "ended"
+    }
+   ],
+   "against_today": "same value",
+   "tier_by_id": "ended"
+  },
+  {
+   "set": "0152",
+   "id": "b_ended_state_004",
+   "cls": "b_ended_state",
+   "lang": "en",
+   "text": "What is the currency of Kingdom of Cambodia?",
+   "today": {
+    "answer": "riel",
+    "tier": "ended",
+    "verdict": "right",
+    "certified": false,
+    "outcome": "past"
+   },
+   "placed": "no_item"
+  },
+  {
+   "set": "0152",
+   "id": "b_ended_state_005",
+   "cls": "b_ended_state",
+   "lang": "fr",
+   "text": "Quelle est la langue officielle de République soviétique d’Odessa ?",
+   "today": {
+    "answer": "Russian",
+    "tier": "ended",
+    "verdict": "right",
+    "certified": false,
+    "outcome": "past"
+   },
+   "placed": "placed",
+   "qid": "Q2078820",
+   "pid": "P37",
+   "id_read": "live cache",
+   "values": [
+    {
+     "id": "Q7737",
+     "names": [
+      "Russian",
+      "Russian language",
+      "Russkiy",
+      "Russkiy yazyk",
+      "langue russe",
+      "ru",
+      "rus",
+      "russe"
+     ],
+     "rank": "normal",
+     "end": "1918-03-13",
+     "tier": "ended"
+    }
+   ],
+   "against_today": "same value",
+   "tier_by_id": "ended"
+  },
+  {
+   "set": "0152",
+   "id": "b_ended_state_006",
+   "cls": "b_ended_state",
+   "lang": "en",
+   "text": "What is the capital of Kingdom of Allada?",
+   "today": {
+    "answer": "Allada",
+    "tier": "ended",
+    "verdict": "right",
+    "certified": false,
+    "outcome": "past"
+   },
+   "placed": "placed",
+   "qid": "Q100273061",
+   "pid": "P36",
+   "id_read": "live cache",
+   "values": [
+    {
+     "id": "Q960239",
+     "names": [
+      "Allada",
+      "Commune de Allada - Bénin",
+      "Commune of Allada"
+     ],
+     "rank": "normal",
+     "end": "1904-00-00",
+     "tier": "ended"
+    }
+   ],
+   "against_today": "same value",
+   "tier_by_id": "ended"
+  },
+  {
+   "set": "0152",
+   "id": "b_ended_state_007",
+   "cls": "b_ended_state",
+   "lang": "fr",
+   "text": "Quelle est la monnaie de Empire centrafricain ?",
+   "today": {
+    "answer": "Central African CFA franc",
+    "tier": "ended",
+    "verdict": "right",
+    "certified": false,
+    "outcome": "past"
+   },
+   "placed": "placed",
+   "qid": "Q189988",
+   "pid": "P38",
+   "id_read": "live cache",
+   "values": [
+    {
+     "id": "Q847739",
+     "names": [
+      "Central African CFA franc",
+      "franc CFA",
+      "franc CFA d'Afrique centrale"
+     ],
+     "rank": "normal",
+     "end": "1979-09-20",
+     "tier": "ended"
+    }
+   ],
+   "against_today": "same value",
+   "tier_by_id": "ended"
+  },
+  {
+   "set": "0152",
+   "id": "b_ended_state_008",
+   "cls": "b_ended_state",
+   "lang": "en",
+   "text": "What is the official language of Qajar Iran?",
+   "today": {
+    "answer": "Persian",
+    "tier": "ended",
+    "verdict": "right",
+    "certified": false,
+    "outcome": "past"
+   },
+   "placed": "placed",
+   "qid": "Q63158027",
+   "pid": "P37",
+   "id_read": "live cache",
+   "values": [
+    {
+     "id": "Q9168",
+     "names": [
+      "Farsi",
+      "Farsi language",
+      "Farsic-Caucasian Tat",
+      "Farsic–Caucasian Tat",
+      "Iranian",
+      "Iranian language",
+      "Persian",
+      "Persian language",
+      "fa",
+      "farsi",
+      "iranien",
+      "langue persane",
+      "langue perse",
+      "parsi",
+      "persan",
+      "perse"
+     ],
+     "rank": "normal",
+     "end": "1925-00-00",
+     "tier": "ended"
+    }
+   ],
+   "against_today": "same value",
+   "tier_by_id": "ended"
+  },
+  {
+   "set": "0152",
+   "id": "b_ended_state_009",
+   "cls": "b_ended_state",
+   "lang": "fr",
+   "text": "Quelle est la capitale de Zeta ?",
+   "today": {
+    "answer": null,
+    "tier": null,
+    "verdict": "refused",
+    "certified": false,
+    "outcome": "refused"
+   },
+   "placed": "no_item"
+  },
+  {
+   "set": "0152",
+   "id": "b_ended_state_010",
+   "cls": "b_ended_state",
+   "lang": "en",
+   "text": "What is the currency of Principality of Kyiv?",
+   "today": {
+    "answer": "zlatnik",
+    "tier": "ended",
+    "verdict": "right",
+    "certified": false,
+    "outcome": "past"
+   },
+   "placed": "placed",
+   "qid": "Q1483430",
+   "pid": "P38",
+   "id_read": "live cache",
+   "values": [
+    {
+     "id": "Q207194",
+     "names": [
+      "zlatnik"
+     ],
+     "rank": "normal",
+     "end": "1471-00-00",
+     "tier": "ended"
+    }
+   ],
+   "against_today": "same value",
+   "tier_by_id": "ended"
+  },
+  {
+   "set": "0152",
+   "id": "b_ended_state_011",
+   "cls": "b_ended_state",
+   "lang": "fr",
+   "text": "Quelle est la langue officielle de Royaume de Pologne ?",
+   "today": {
+    "answer": null,
+    "tier": null,
+    "verdict": "refused",
+    "certified": false,
+    "outcome": "refused"
+   },
+   "placed": "no_item"
+  },
+  {
+   "set": "0152",
+   "id": "b_ended_state_012",
+   "cls": "b_ended_state",
+   "lang": "en",
+   "text": "What is the capital of Lordship of Negroponte?",
+   "today": {
+    "answer": "Chalcis",
+    "tier": "ended",
+    "verdict": "right",
+    "certified": false,
+    "outcome": "past"
+   },
+   "placed": "placed",
+   "qid": "Q428634",
+   "pid": "P36",
+   "id_read": "live cache",
+   "values": [
+    {
+     "id": "Q200133",
+     "names": [
+      "Bataille au large de Chalcis",
+      "Chalcis",
+      "Chalkhida",
+      "Chalkida",
+      "Chalkis",
+      "Chalkis (Řecko)",
+      "Chalkída",
+      "Chalkís",
+      "Halkida",
+      "Halkidha",
+      "Halkídha",
+      "Halkís",
+      "Khalkis",
+      "Khalkís"
+     ],
+     "rank": "normal",
+     "end": "1470-00-00",
+     "tier": "ended"
+    }
+   ],
+   "against_today": "same value",
+   "tier_by_id": "ended"
+  },
+  {
+   "set": "0152",
+   "id": "b_ended_state_013",
+   "cls": "b_ended_state",
+   "lang": "fr",
+   "text": "Quelle est la monnaie de Los Altos ?",
+   "today": {
+    "answer": null,
+    "tier": null,
+    "verdict": "refused",
+    "certified": false,
+    "outcome": "refused"
+   },
+   "placed": "no_item"
+  },
+  {
+   "set": "0152",
+   "id": "b_ended_state_014",
+   "cls": "b_ended_state",
+   "lang": "en",
+   "text": "What is the official language of Mosquitia?",
+   "today": {
+    "answer": null,
+    "tier": null,
+    "verdict": "refused",
+    "certified": false,
+    "outcome": "refused"
+   },
+   "placed": "no_item"
+  },
+  {
+   "set": "0152",
+   "id": "b_ended_state_015",
+   "cls": "b_ended_state",
+   "lang": "fr",
+   "text": "Quelle est la capitale de Royaume d'Yvetot ?",
+   "today": {
+    "answer": "Yvetot",
+    "tier": "ended",
+    "verdict": "right",
+    "certified": false,
+    "outcome": "past"
+   },
+   "placed": "placed",
+   "qid": "Q3446147",
+   "pid": "P36",
+   "id_read": "live cache",
+   "values": [
+    {
+     "id": "Q691278",
+     "names": [
+      "Yvetot",
+      "Yvetot-la-Montagne"
+     ],
+     "rank": "normal",
+     "end": "1555-00-00",
+     "tier": "ended"
+    }
+   ],
+   "against_today": "same value",
+   "tier_by_id": "ended"
+  },
+  {
+   "set": "0152",
+   "id": "b_ended_state_016",
+   "cls": "b_ended_state",
+   "lang": "en",
+   "text": "What is the currency of New Netherland?",
+   "today": {
+    "answer": "Reichsthaler",
+    "tier": "ended",
+    "verdict": "right",
+    "certified": false,
+    "outcome": "past"
+   },
+   "placed": "no_item"
+  },
+  {
+   "set": "0152",
+   "id": "b_ended_state_017",
+   "cls": "b_ended_state",
+   "lang": "fr",
+   "text": "Quelle est la langue officielle de république socialiste du Monténégro ?",
+   "today": {
+    "answer": "Serbo-Croatian",
+    "tier": "ended",
+    "verdict": "right",
+    "certified": false,
+    "outcome": "past"
+   },
+   "placed": "placed",
+   "qid": "Q838291",
+   "pid": "P37",
+   "id_read": "live cache",
+   "values": [
+    {
+     "id": "Q9301",
+     "names": [
+      "BCMS",
+      "BCS",
+      "BHS",
+      "Bosnian-Croatian-Montenegrin-Serbian",
+      "Bosnian-Croatian-Serbian",
+      "Serbian-Croatian-Bosnian",
+      "Serbo-Croat",
+      "Serbo-Croat-Bosnian",
+      "Serbo-Croatian",
+      "Serbo-Croatian language",
+      "croato-serbe",
+      "hbs",
+      "serbo-croate",
+      "sh",
+      "yougoslave"
+     ],
+     "rank": "normal",
+     "end": "1992-00-00",
+     "tier": "ended"
+    }
+   ],
+   "against_today": "same value",
+   "tier_by_id": "ended"
+  },
+  {
+   "set": "0152",
+   "id": "b_ended_state_018",
+   "cls": "b_ended_state",
+   "lang": "en",
+   "text": "What is the capital of Kakatiya dynasty?",
+   "today": {
+    "answer": null,
+    "tier": null,
+    "verdict": "refused",
+    "certified": false,
+    "outcome": "refused"
+   },
+   "placed": "placed",
+   "qid": "Q2086556",
+   "pid": "P36",
+   "id_read": "store",
+   "values": [
+    {
+     "id": "Q25563103",
+     "names": [
+      "Varangal",
+      "Warangal"
+     ],
+     "tier": "undated"
+    }
+   ],
+   "against_today": "today refused",
+   "tier_by_id": "undated"
+  },
+  {
+   "set": "0152",
+   "id": "b_ended_state_019",
+   "cls": "b_ended_state",
+   "lang": "fr",
+   "text": "Quelle est la monnaie de dynastie Tran ?",
+   "today": {
+    "answer": "Vietnamese cash",
+    "tier": "ended",
+    "verdict": "right",
+    "certified": false,
+    "outcome": "past"
+   },
+   "placed": "placed",
+   "qid": "Q3111454",
+   "pid": "P38",
+   "id_read": "live cache",
+   "values": [
+    {
+     "id": "Q4008482",
+     "names": [
+      "Vietnamese cash",
+      "sapèque vietnamienne"
+     ],
+     "rank": "normal",
+     "end": "1400-03-22",
+     "tier": "ended"
+    }
+   ],
+   "against_today": "same value",
+   "tier_by_id": "ended"
+  },
+  {
+   "set": "0152",
+   "id": "b_ended_state_020",
+   "cls": "b_ended_state",
+   "lang": "en",
+   "text": "What is the official language of British North Borneo?",
+   "today": {
+    "answer": "English",
+    "tier": "ended",
+    "verdict": "right",
+    "certified": false,
+    "outcome": "past"
+   },
+   "placed": "placed",
+   "qid": "Q1147441",
+   "pid": "P37",
+   "id_read": "live cache",
+   "values": [
+    {
+     "id": "Q1860",
+     "names": [
+      "EN",
+      "English",
+      "English (language)",
+      "English language",
+      "English the Global Language",
+      "English-language",
+      "The English language",
+      "angl",
+      "anglais",
+      "en",
+      "eng",
+      "english",
+      "langue anglaise"
+     ],
+     "rank": "normal",
+     "end": "1963-01-01",
+     "tier": "ended"
+    }
+   ],
+   "against_today": "same value",
+   "tier_by_id": "ended"
+  },
+  {
+   "set": "0152",
+   "id": "b_ended_state_021",
+   "cls": "b_ended_state",
+   "lang": "fr",
+   "text": "Quelle est la capitale de taïfa de Tavira ?",
+   "today": {
+    "answer": "Tavira",
+    "tier": "ended",
+    "verdict": "right",
+    "certified": false,
+    "outcome": "past"
+   },
+   "placed": "placed",
+   "qid": "Q2250546",
+   "pid": "P36",
+   "id_read": "live cache",
+   "values": [
+    {
+     "id": "Q372840",
+     "names": [
+      "Tavira",
+      "Tavira Municipality"
+     ],
+     "rank": "normal",
+     "end": "1150-00-00",
+     "tier": "ended"
+    }
+   ],
+   "against_today": "same value",
+   "tier_by_id": "ended"
+  },
+  {
+   "set": "0152",
+   "id": "b_ended_state_022",
+   "cls": "b_ended_state",
+   "lang": "en",
+   "text": "What is the currency of Ancient Carthage?",
+   "today": {
+    "answer": "Carthaginian currency",
+    "tier": "ended",
+    "verdict": "right",
+    "certified": false,
+    "outcome": "past"
+   },
+   "placed": "placed",
+   "qid": "Q2429397",
+   "pid": "P38",
+   "id_read": "live cache",
+   "values": [
+    {
+     "id": "Q22907080",
+     "names": [
+      "Carthaginian coinage",
+      "Carthaginian currency",
+      "Punic coinage",
+      "Punic currency"
+     ],
+     "rank": "normal",
+     "end": "-0146-00-00",
+     "tier": "ended"
+    }
+   ],
+   "against_today": "same value",
+   "tier_by_id": "ended"
+  },
+  {
+   "set": "0152",
+   "id": "b_ended_state_023",
+   "cls": "b_ended_state",
+   "lang": "fr",
+   "text": "Quelle est la langue officielle de Karesioğulları ?",
+   "today": {
+    "answer": "Turkic",
+    "tier": "ended",
+    "verdict": "right",
+    "certified": false,
+    "outcome": "past"
+   },
+   "placed": "placed",
+   "qid": "Q941887",
+   "pid": "P37",
+   "id_read": "live cache",
+   "values": [
+    {
+     "id": "Q34090",
+     "names": [
+      "Turkic",
+      "Turkic languages",
+      "langues macro-turciques",
+      "langues turciques",
+      "langues turco-bulgariques",
+      "langues turcomanes",
+      "langues turques",
+      "langues turquiques",
+      "trk"
+     ],
+     "rank": "normal",
+     "end": "1361-00-00",
+     "tier": "ended"
+    }
+   ],
+   "against_today": "same value",
+   "tier_by_id": "ended"
+  },
+  {
+   "set": "0152",
+   "id": "b_ended_state_024",
+   "cls": "b_ended_state",
+   "lang": "en",
+   "text": "What is the capital of Sultanate of Damagaram?",
+   "today": {
+    "answer": "Zinder",
+    "tier": "at_one_point",
+    "verdict": "right",
+    "certified": false,
+    "outcome": "past"
+   },
+   "placed": "placed",
+   "qid": "Q4154364",
+   "pid": "P36",
+   "id_read": "store",
+   "values": [
+    {
+     "id": "Q204365",
+     "names": [
+      "Zinder"
+     ],
+     "tier": "undated"
+    }
+   ],
+   "against_today": "same value",
+   "tier_by_id": "undated"
+  }
+ ]
+}

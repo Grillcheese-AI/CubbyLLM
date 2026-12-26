@@ -1,0 +1,2014 @@
+{
+ "order": "0134",
+ "step": "1j",
+ "date": "2026-12-23",
+ "manifest_1i": "history_1i_manifest_2026-12-23.json",
+ "approved": "Cowork, 2026-12-23, 11:43 (Build 4n as written; bins from the learning part's tertiles)",
+ "splices": {
+  "A6": {
+   "segments": 87,
+   "series": 87,
+   "spliced": 0,
+   "refused": 0,
+   "split": 58
+  },
+  "B3": {
+   "segments": 39,
+   "series": 39,
+   "spliced": 0,
+   "refused": 4,
+   "split": 17
+  },
+  "C10": {
+   "segments": 55,
+   "series": 55,
+   "spliced": 0,
+   "refused": 0,
+   "split": 36
+  },
+  "C2": {
+   "segments": 599,
+   "series": 599,
+   "spliced": 0,
+   "refused": 10,
+   "split": 394
+  },
+  "H1": {
+   "segments": 117,
+   "series": 116,
+   "spliced": 1,
+   "refused": 10,
+   "split": 80
+  }
+ },
+ "mitchell_series": {
+  "pages": 897,
+  "after": 896
+ },
+ "floor": {
+  "learn_rows": 30,
+  "in_window": 5,
+  "counted_on": "coverage and A's events only"
+ },
+ "tests": {
+  "eruption->cold|short": {
+   "cut": 1800,
+   "learn_rows": 6950,
+   "learn_rows_in_window": 699,
+   "scored_rows": 1473,
+   "tried": true,
+   "b_places": 6,
+   "a_places": 3,
+   "bin_edges": [
+    0.0,
+    0.2
+   ]
+  },
+  "eruption->cold|long": {
+   "cut": 1800,
+   "learn_rows": 6950,
+   "learn_rows_in_window": 1789,
+   "scored_rows": 1491,
+   "tried": true,
+   "b_places": 6,
+   "a_places": 3,
+   "bin_edges": [
+    0.0,
+    0.2
+   ]
+  },
+  "eruption->war|short": {
+   "cut": 1800,
+   "learn_rows": 4046,
+   "learn_rows_in_window": 451,
+   "scored_rows": 2774,
+   "tried": true,
+   "b_places": 12,
+   "a_places": 3,
+   "bin_edges": [
+    0.0,
+    0.0
+   ]
+  },
+  "eruption->war|long": {
+   "cut": 1800,
+   "learn_rows": 4046,
+   "learn_rows_in_window": 1139,
+   "scored_rows": 2810,
+   "tried": true,
+   "b_places": 12,
+   "a_places": 3,
+   "bin_edges": [
+    0.0,
+    0.0
+   ]
+  },
+  "eruption->drought|short": {
+   "cut": 1800,
+   "learn_rows": 52033,
+   "learn_rows_in_window": 5613,
+   "scored_rows": 19695,
+   "tried": true,
+   "b_places": 39,
+   "a_places": 3,
+   "bin_edges": [
+    0.0,
+    0.2
+   ]
+  },
+  "eruption->drought|long": {
+   "cut": 1800,
+   "learn_rows": 52033,
+   "learn_rows_in_window": 14295,
+   "scored_rows": 19812,
+   "tried": true,
+   "b_places": 39,
+   "a_places": 3,
+   "bin_edges": [
+    0.0,
+    0.2
+   ]
+  },
+  "eruption->harvest|short": {
+   "cut": 1868,
+   "learn_rows": 30,
+   "learn_rows_in_window": 9,
+   "scored_rows": 67,
+   "tried": true,
+   "b_places": 26,
+   "a_places": 3,
+   "bin_edges": [
+    0.2738095238095238,
+    0.4
+   ]
+  },
+  "eruption->harvest|long": {
+   "cut": 1868,
+   "learn_rows": 30,
+   "learn_rows_in_window": 16,
+   "scored_rows": 82,
+   "tried": true,
+   "b_places": 26,
+   "a_places": 3,
+   "bin_edges": [
+    0.2738095238095238,
+    0.4
+   ]
+  },
+  "eruption->price|short": {
+   "cut": 1800,
+   "learn_rows": 497,
+   "learn_rows_in_window": 57,
+   "scored_rows": 236,
+   "tried": true,
+   "b_places": 21,
+   "a_places": 3,
+   "bin_edges": [
+    0.0,
+    0.1
+   ]
+  },
+  "eruption->price|long": {
+   "cut": 1800,
+   "learn_rows": 497,
+   "learn_rows_in_window": 144,
+   "scored_rows": 256,
+   "tried": true,
+   "b_places": 21,
+   "a_places": 3,
+   "bin_edges": [
+    0.0,
+    0.1
+   ]
+  },
+  "eruption->death|short": {
+   "cut": 1800,
+   "learn_rows": 277,
+   "learn_rows_in_window": 36,
+   "scored_rows": 154,
+   "tried": true,
+   "b_places": 22,
+   "a_places": 3,
+   "bin_edges": [
+    0.0,
+    0.2
+   ]
+  },
+  "eruption->death|long": {
+   "cut": 1800,
+   "learn_rows": 277,
+   "learn_rows_in_window": 94,
+   "scored_rows": 165,
+   "tried": true,
+   "b_places": 22,
+   "a_places": 3,
+   "bin_edges": [
+    0.0,
+    0.2
+   ]
+  },
+  "eruption->disputes|short": {
+   "cut": 1899,
+   "learn_rows": 0,
+   "learn_rows_in_window": 0,
+   "scored_rows": 0,
+   "tried": false,
+   "b_places": 9,
+   "a_places": 3,
+   "why": "under 30 testable learning rows or 5 in the window"
+  },
+  "eruption->disputes|long": {
+   "cut": 1899,
+   "learn_rows": 0,
+   "learn_rows_in_window": 0,
+   "scored_rows": 0,
+   "tried": false,
+   "b_places": 9,
+   "a_places": 3,
+   "why": "under 30 testable learning rows or 5 in the window"
+  },
+  "eruption->trade|short": {
+   "cut": 1846,
+   "learn_rows": 48,
+   "learn_rows_in_window": 12,
+   "scored_rows": 135,
+   "tried": true,
+   "b_places": 12,
+   "a_places": 3,
+   "bin_edges": [
+    0.2222222222222222,
+    0.4444444444444444
+   ]
+  },
+  "eruption->trade|long": {
+   "cut": 1846,
+   "learn_rows": 48,
+   "learn_rows_in_window": 20,
+   "scored_rows": 147,
+   "tried": true,
+   "b_places": 12,
+   "a_places": 3,
+   "bin_edges": [
+    0.2222222222222222,
+    0.4444444444444444
+   ]
+  },
+  "cold->eruption|short": {
+   "cut": 1800,
+   "learn_rows": 5361,
+   "learn_rows_in_window": 4227,
+   "scored_rows": 273,
+   "tried": true,
+   "b_places": 3,
+   "a_places": 7,
+   "bin_edges": [
+    0.0,
+    0.0
+   ]
+  },
+  "cold->eruption|long": {
+   "cut": 1800,
+   "learn_rows": 5337,
+   "learn_rows_in_window": 4980,
+   "scored_rows": 273,
+   "tried": true,
+   "b_places": 3,
+   "a_places": 7,
+   "bin_edges": [
+    0.0,
+    0.0
+   ]
+  },
+  "cold->war|short": {
+   "cut": 1800,
+   "learn_rows": 2470,
+   "learn_rows_in_window": 893,
+   "scored_rows": 2657,
+   "tried": true,
+   "b_places": 8,
+   "a_places": 7,
+   "bin_edges": [
+    0.0,
+    0.1
+   ]
+  },
+  "cold->war|long": {
+   "cut": 1800,
+   "learn_rows": 2470,
+   "learn_rows_in_window": 1471,
+   "scored_rows": 2669,
+   "tried": true,
+   "b_places": 8,
+   "a_places": 7,
+   "bin_edges": [
+    0.0,
+    0.1
+   ]
+  },
+  "cold->drought|short": {
+   "cut": 1800,
+   "learn_rows": 47289,
+   "learn_rows_in_window": 16715,
+   "scored_rows": 21436,
+   "tried": true,
+   "b_places": 39,
+   "a_places": 7,
+   "bin_edges": [
+    0.0,
+    0.2
+   ]
+  },
+  "cold->drought|long": {
+   "cut": 1800,
+   "learn_rows": 47081,
+   "learn_rows_in_window": 27147,
+   "scored_rows": 21477,
+   "tried": true,
+   "b_places": 39,
+   "a_places": 7,
+   "bin_edges": [
+    0.0,
+    0.2
+   ]
+  },
+  "cold->harvest|short": {
+   "cut": 1921,
+   "learn_rows": 190,
+   "learn_rows_in_window": 57,
+   "scored_rows": 527,
+   "tried": true,
+   "b_places": 25,
+   "a_places": 7,
+   "bin_edges": [
+    0.25,
+    0.5
+   ]
+  },
+  "cold->harvest|long": {
+   "cut": 1921,
+   "learn_rows": 190,
+   "learn_rows_in_window": 102,
+   "scored_rows": 527,
+   "tried": true,
+   "b_places": 25,
+   "a_places": 7,
+   "bin_edges": [
+    0.25,
+    0.5
+   ]
+  },
+  "cold->price|short": {
+   "cut": 1800,
+   "learn_rows": 497,
+   "learn_rows_in_window": 177,
+   "scored_rows": 532,
+   "tried": true,
+   "b_places": 21,
+   "a_places": 7,
+   "bin_edges": [
+    0.0,
+    0.1
+   ]
+  },
+  "cold->price|long": {
+   "cut": 1800,
+   "learn_rows": 497,
+   "learn_rows_in_window": 296,
+   "scored_rows": 532,
+   "tried": true,
+   "b_places": 21,
+   "a_places": 7,
+   "bin_edges": [
+    0.0,
+    0.1
+   ]
+  },
+  "cold->death|short": {
+   "cut": 1800,
+   "learn_rows": 277,
+   "learn_rows_in_window": 99,
+   "scored_rows": 470,
+   "tried": true,
+   "b_places": 22,
+   "a_places": 7,
+   "bin_edges": [
+    0.0,
+    0.2
+   ]
+  },
+  "cold->death|long": {
+   "cut": 1800,
+   "learn_rows": 277,
+   "learn_rows_in_window": 161,
+   "scored_rows": 470,
+   "tried": true,
+   "b_places": 22,
+   "a_places": 7,
+   "bin_edges": [
+    0.0,
+    0.2
+   ]
+  },
+  "cold->disputes|short": {
+   "cut": 1953,
+   "learn_rows": 3,
+   "learn_rows_in_window": 2,
+   "scored_rows": 76,
+   "tried": false,
+   "b_places": 9,
+   "a_places": 7,
+   "why": "under 30 testable learning rows or 5 in the window"
+  },
+  "cold->disputes|long": {
+   "cut": 1953,
+   "learn_rows": 3,
+   "learn_rows_in_window": 3,
+   "scored_rows": 76,
+   "tried": false,
+   "b_places": 9,
+   "a_places": 7,
+   "why": "under 30 testable learning rows or 5 in the window"
+  },
+  "cold->trade|short": {
+   "cut": 1890,
+   "learn_rows": 100,
+   "learn_rows_in_window": 18,
+   "scored_rows": 144,
+   "tried": true,
+   "b_places": 12,
+   "a_places": 7,
+   "bin_edges": [
+    0.1111111111111111,
+    0.4444444444444444
+   ]
+  },
+  "cold->trade|long": {
+   "cut": 1890,
+   "learn_rows": 100,
+   "learn_rows_in_window": 18,
+   "scored_rows": 144,
+   "tried": true,
+   "b_places": 12,
+   "a_places": 7,
+   "bin_edges": [
+    0.1111111111111111,
+    0.4444444444444444
+   ]
+  },
+  "war->eruption|short": {
+   "cut": 1800,
+   "learn_rows": 2694,
+   "learn_rows_in_window": 1434,
+   "scored_rows": 273,
+   "tried": true,
+   "b_places": 3,
+   "a_places": 12,
+   "bin_edges": [
+    0.0,
+    0.1
+   ]
+  },
+  "war->eruption|long": {
+   "cut": 1800,
+   "learn_rows": 2670,
+   "learn_rows_in_window": 1872,
+   "scored_rows": 273,
+   "tried": true,
+   "b_places": 3,
+   "a_places": 12,
+   "bin_edges": [
+    0.0,
+    0.1
+   ]
+  },
+  "war->cold|short": {
+   "cut": 1800,
+   "learn_rows": 1694,
+   "learn_rows_in_window": 651,
+   "scored_rows": 1186,
+   "tried": true,
+   "b_places": 4,
+   "a_places": 12,
+   "bin_edges": [
+    0.0,
+    0.2
+   ]
+  },
+  "war->cold|long": {
+   "cut": 1800,
+   "learn_rows": 1670,
+   "learn_rows_in_window": 957,
+   "scored_rows": 1182,
+   "tried": true,
+   "b_places": 4,
+   "a_places": 12,
+   "bin_edges": [
+    0.0,
+    0.2
+   ]
+  },
+  "war->drought|short": {
+   "cut": 1800,
+   "learn_rows": 24471,
+   "learn_rows_in_window": 9345,
+   "scored_rows": 10824,
+   "tried": true,
+   "b_places": 34,
+   "a_places": 12,
+   "bin_edges": [
+    0.0,
+    0.2
+   ]
+  },
+  "war->drought|long": {
+   "cut": 1800,
+   "learn_rows": 24247,
+   "learn_rows_in_window": 15040,
+   "scored_rows": 10886,
+   "tried": true,
+   "b_places": 34,
+   "a_places": 12,
+   "bin_edges": [
+    0.0,
+    0.2
+   ]
+  },
+  "war->harvest|short": {
+   "cut": 1921,
+   "learn_rows": 190,
+   "learn_rows_in_window": 71,
+   "scored_rows": 480,
+   "tried": true,
+   "b_places": 21,
+   "a_places": 12,
+   "bin_edges": [
+    0.25,
+    0.5
+   ]
+  },
+  "war->harvest|long": {
+   "cut": 1921,
+   "learn_rows": 190,
+   "learn_rows_in_window": 98,
+   "scored_rows": 480,
+   "tried": true,
+   "b_places": 21,
+   "a_places": 12,
+   "bin_edges": [
+    0.25,
+    0.5
+   ]
+  },
+  "war->price|short": {
+   "cut": 1800,
+   "learn_rows": 497,
+   "learn_rows_in_window": 276,
+   "scored_rows": 437,
+   "tried": true,
+   "b_places": 17,
+   "a_places": 12,
+   "bin_edges": [
+    0.0,
+    0.1
+   ]
+  },
+  "war->price|long": {
+   "cut": 1800,
+   "learn_rows": 497,
+   "learn_rows_in_window": 418,
+   "scored_rows": 437,
+   "tried": true,
+   "b_places": 17,
+   "a_places": 12,
+   "bin_edges": [
+    0.0,
+    0.1
+   ]
+  },
+  "war->death|short": {
+   "cut": 1800,
+   "learn_rows": 277,
+   "learn_rows_in_window": 166,
+   "scored_rows": 349,
+   "tried": true,
+   "b_places": 18,
+   "a_places": 12,
+   "bin_edges": [
+    0.0,
+    0.2
+   ]
+  },
+  "war->death|long": {
+   "cut": 1800,
+   "learn_rows": 277,
+   "learn_rows_in_window": 240,
+   "scored_rows": 349,
+   "tried": true,
+   "b_places": 18,
+   "a_places": 12,
+   "bin_edges": [
+    0.0,
+    0.2
+   ]
+  },
+  "war->disputes|short": {
+   "cut": 1954,
+   "learn_rows": 3,
+   "learn_rows_in_window": 0,
+   "scored_rows": 53,
+   "tried": false,
+   "b_places": 7,
+   "a_places": 12,
+   "why": "under 30 testable learning rows or 5 in the window"
+  },
+  "war->disputes|long": {
+   "cut": 1954,
+   "learn_rows": 3,
+   "learn_rows_in_window": 0,
+   "scored_rows": 53,
+   "tried": false,
+   "b_places": 7,
+   "a_places": 12,
+   "why": "under 30 testable learning rows or 5 in the window"
+  },
+  "war->trade|short": {
+   "cut": 1885,
+   "learn_rows": 84,
+   "learn_rows_in_window": 54,
+   "scored_rows": 84,
+   "tried": true,
+   "b_places": 8,
+   "a_places": 12,
+   "bin_edges": [
+    0.1111111111111111,
+    0.4444444444444444
+   ]
+  },
+  "war->trade|long": {
+   "cut": 1885,
+   "learn_rows": 84,
+   "learn_rows_in_window": 73,
+   "scored_rows": 84,
+   "tried": true,
+   "b_places": 8,
+   "a_places": 12,
+   "bin_edges": [
+    0.1111111111111111,
+    0.4444444444444444
+   ]
+  },
+  "drought->eruption|short": {
+   "cut": 1800,
+   "learn_rows": 5394,
+   "learn_rows_in_window": 5073,
+   "scored_rows": 273,
+   "tried": true,
+   "b_places": 3,
+   "a_places": 39,
+   "bin_edges": [
+    0.0,
+    0.0
+   ]
+  },
+  "drought->eruption|long": {
+   "cut": 1800,
+   "learn_rows": 5370,
+   "learn_rows_in_window": 5358,
+   "scored_rows": 273,
+   "tried": true,
+   "b_places": 3,
+   "a_places": 39,
+   "bin_edges": [
+    0.0,
+    0.0
+   ]
+  },
+  "drought->cold|short": {
+   "cut": 1800,
+   "learn_rows": 1783,
+   "learn_rows_in_window": 1555,
+   "scored_rows": 204,
+   "tried": true,
+   "b_places": 1,
+   "a_places": 39,
+   "bin_edges": [
+    0.0,
+    0.2
+   ]
+  },
+  "drought->cold|long": {
+   "cut": 1800,
+   "learn_rows": 1783,
+   "learn_rows_in_window": 1758,
+   "scored_rows": 204,
+   "tried": true,
+   "b_places": 1,
+   "a_places": 39,
+   "bin_edges": [
+    0.0,
+    0.2
+   ]
+  },
+  "drought->war|short": {
+   "cut": 1800,
+   "learn_rows": 894,
+   "learn_rows_in_window": 670,
+   "scored_rows": 1891,
+   "tried": true,
+   "b_places": 3,
+   "a_places": 39,
+   "bin_edges": [
+    0.1,
+    0.2
+   ]
+  },
+  "drought->war|long": {
+   "cut": 1800,
+   "learn_rows": 894,
+   "learn_rows_in_window": 843,
+   "scored_rows": 1891,
+   "tried": true,
+   "b_places": 3,
+   "a_places": 39,
+   "bin_edges": [
+    0.1,
+    0.2
+   ]
+  },
+  "drought->harvest|short": {
+   "cut": 1921,
+   "learn_rows": 190,
+   "learn_rows_in_window": 35,
+   "scored_rows": 527,
+   "tried": true,
+   "b_places": 25,
+   "a_places": 39,
+   "bin_edges": [
+    0.25,
+    0.5
+   ]
+  },
+  "drought->harvest|long": {
+   "cut": 1921,
+   "learn_rows": 190,
+   "learn_rows_in_window": 78,
+   "scored_rows": 527,
+   "tried": true,
+   "b_places": 25,
+   "a_places": 39,
+   "bin_edges": [
+    0.25,
+    0.5
+   ]
+  },
+  "drought->price|short": {
+   "cut": 1800,
+   "learn_rows": 497,
+   "learn_rows_in_window": 219,
+   "scored_rows": 532,
+   "tried": true,
+   "b_places": 21,
+   "a_places": 39,
+   "bin_edges": [
+    0.0,
+    0.1
+   ]
+  },
+  "drought->price|long": {
+   "cut": 1800,
+   "learn_rows": 497,
+   "learn_rows_in_window": 404,
+   "scored_rows": 532,
+   "tried": true,
+   "b_places": 21,
+   "a_places": 39,
+   "bin_edges": [
+    0.0,
+    0.1
+   ]
+  },
+  "drought->death|short": {
+   "cut": 1800,
+   "learn_rows": 277,
+   "learn_rows_in_window": 96,
+   "scored_rows": 470,
+   "tried": true,
+   "b_places": 22,
+   "a_places": 39,
+   "bin_edges": [
+    0.0,
+    0.2
+   ]
+  },
+  "drought->death|long": {
+   "cut": 1800,
+   "learn_rows": 277,
+   "learn_rows_in_window": 195,
+   "scored_rows": 470,
+   "tried": true,
+   "b_places": 22,
+   "a_places": 39,
+   "bin_edges": [
+    0.0,
+    0.2
+   ]
+  },
+  "drought->disputes|short": {
+   "cut": 1953,
+   "learn_rows": 3,
+   "learn_rows_in_window": 0,
+   "scored_rows": 76,
+   "tried": false,
+   "b_places": 9,
+   "a_places": 39,
+   "why": "under 30 testable learning rows or 5 in the window"
+  },
+  "drought->disputes|long": {
+   "cut": 1953,
+   "learn_rows": 3,
+   "learn_rows_in_window": 3,
+   "scored_rows": 76,
+   "tried": false,
+   "b_places": 9,
+   "a_places": 39,
+   "why": "under 30 testable learning rows or 5 in the window"
+  },
+  "drought->trade|short": {
+   "cut": 1890,
+   "learn_rows": 100,
+   "learn_rows_in_window": 39,
+   "scored_rows": 144,
+   "tried": true,
+   "b_places": 12,
+   "a_places": 39,
+   "bin_edges": [
+    0.1111111111111111,
+    0.4444444444444444
+   ]
+  },
+  "drought->trade|long": {
+   "cut": 1890,
+   "learn_rows": 100,
+   "learn_rows_in_window": 59,
+   "scored_rows": 144,
+   "tried": true,
+   "b_places": 12,
+   "a_places": 39,
+   "bin_edges": [
+    0.1111111111111111,
+    0.4444444444444444
+   ]
+  },
+  "harvest->eruption|short": {
+   "cut": 1868,
+   "learn_rows": 87,
+   "learn_rows_in_window": 57,
+   "scored_rows": 69,
+   "tried": true,
+   "b_places": 3,
+   "a_places": 30,
+   "bin_edges": [
+    0.0,
+    0.1
+   ]
+  },
+  "harvest->eruption|long": {
+   "cut": 1868,
+   "learn_rows": 48,
+   "learn_rows_in_window": 45,
+   "scored_rows": 69,
+   "tried": true,
+   "b_places": 3,
+   "a_places": 30,
+   "bin_edges": [
+    0.1,
+    0.1
+   ]
+  },
+  "harvest->cold|short": {
+   "cut": 1921,
+   "learn_rows": 82,
+   "learn_rows_in_window": 72,
+   "scored_rows": 68,
+   "tried": true,
+   "b_places": 1,
+   "a_places": 30,
+   "bin_edges": [
+    0.0,
+    0.1
+   ]
+  },
+  "harvest->cold|long": {
+   "cut": 1921,
+   "learn_rows": 69,
+   "learn_rows_in_window": 68,
+   "scored_rows": 71,
+   "tried": true,
+   "b_places": 1,
+   "a_places": 30,
+   "bin_edges": [
+    0.0,
+    0.1
+   ]
+  },
+  "harvest->war|short": {
+   "cut": 1921,
+   "learn_rows": 82,
+   "learn_rows_in_window": 72,
+   "scored_rows": 164,
+   "tried": true,
+   "b_places": 2,
+   "a_places": 30,
+   "bin_edges": [
+    0.0,
+    0.3
+   ]
+  },
+  "harvest->war|long": {
+   "cut": 1921,
+   "learn_rows": 69,
+   "learn_rows_in_window": 68,
+   "scored_rows": 150,
+   "tried": true,
+   "b_places": 2,
+   "a_places": 30,
+   "bin_edges": [
+    0.0,
+    0.2
+   ]
+  },
+  "harvest->drought|short": {
+   "cut": 1921,
+   "learn_rows": 251,
+   "learn_rows_in_window": 169,
+   "scored_rows": 628,
+   "tried": true,
+   "b_places": 28,
+   "a_places": 30,
+   "bin_edges": [
+    0.0,
+    0.1
+   ]
+  },
+  "harvest->drought|long": {
+   "cut": 1921,
+   "learn_rows": 151,
+   "learn_rows_in_window": 138,
+   "scored_rows": 359,
+   "tried": true,
+   "b_places": 28,
+   "a_places": 30,
+   "bin_edges": [
+    0.0,
+    0.1
+   ]
+  },
+  "harvest->price|short": {
+   "cut": 1933,
+   "learn_rows": 38,
+   "learn_rows_in_window": 22,
+   "scored_rows": 107,
+   "tried": true,
+   "b_places": 18,
+   "a_places": 30,
+   "bin_edges": [
+    0.0,
+    0.0
+   ]
+  },
+  "harvest->price|long": {
+   "cut": 1933,
+   "learn_rows": 22,
+   "learn_rows_in_window": 21,
+   "scored_rows": 61,
+   "tried": false,
+   "b_places": 18,
+   "a_places": 30,
+   "why": "under 30 testable learning rows or 5 in the window"
+  },
+  "harvest->death|short": {
+   "cut": 1928,
+   "learn_rows": 35,
+   "learn_rows_in_window": 26,
+   "scored_rows": 40,
+   "tried": true,
+   "b_places": 20,
+   "a_places": 30,
+   "bin_edges": [
+    0.0,
+    0.1111111111111111
+   ]
+  },
+  "harvest->death|long": {
+   "cut": 1928,
+   "learn_rows": 21,
+   "learn_rows_in_window": 17,
+   "scored_rows": 30,
+   "tried": false,
+   "b_places": 20,
+   "a_places": 30,
+   "why": "under 30 testable learning rows or 5 in the window"
+  },
+  "harvest->disputes|short": {
+   "cut": 1955,
+   "learn_rows": 3,
+   "learn_rows_in_window": 0,
+   "scored_rows": 16,
+   "tried": false,
+   "b_places": 9,
+   "a_places": 30,
+   "why": "under 30 testable learning rows or 5 in the window"
+  },
+  "harvest->disputes|long": {
+   "cut": 1955,
+   "learn_rows": 0,
+   "learn_rows_in_window": 0,
+   "scored_rows": 1,
+   "tried": false,
+   "b_places": 9,
+   "a_places": 30,
+   "why": "under 30 testable learning rows or 5 in the window"
+  },
+  "harvest->trade|short": {
+   "cut": 1939,
+   "learn_rows": 23,
+   "learn_rows_in_window": 5,
+   "scored_rows": 19,
+   "tried": false,
+   "b_places": 10,
+   "a_places": 30,
+   "why": "under 30 testable learning rows or 5 in the window"
+  },
+  "harvest->trade|long": {
+   "cut": 1939,
+   "learn_rows": 7,
+   "learn_rows_in_window": 6,
+   "scored_rows": 13,
+   "tried": false,
+   "b_places": 10,
+   "a_places": 30,
+   "why": "under 30 testable learning rows or 5 in the window"
+  },
+  "price->eruption|short": {
+   "cut": 1800,
+   "learn_rows": 1512,
+   "learn_rows_in_window": 255,
+   "scored_rows": 129,
+   "tried": true,
+   "b_places": 3,
+   "a_places": 23,
+   "bin_edges": [
+    0.0,
+    0.0
+   ]
+  },
+  "price->eruption|long": {
+   "cut": 1800,
+   "learn_rows": 1476,
+   "learn_rows_in_window": 492,
+   "scored_rows": 75,
+   "tried": true,
+   "b_places": 3,
+   "a_places": 23,
+   "bin_edges": [
+    0.0,
+    0.0
+   ]
+  },
+  "price->cold|short": {
+   "cut": 1800,
+   "learn_rows": 504,
+   "learn_rows_in_window": 85,
+   "scored_rows": 105,
+   "tried": true,
+   "b_places": 1,
+   "a_places": 23,
+   "bin_edges": [
+    0.06666666666666572,
+    0.2
+   ]
+  },
+  "price->cold|long": {
+   "cut": 1800,
+   "learn_rows": 492,
+   "learn_rows_in_window": 164,
+   "scored_rows": 65,
+   "tried": true,
+   "b_places": 1,
+   "a_places": 23,
+   "bin_edges": [
+    0.1,
+    0.2
+   ]
+  },
+  "price->war|short": {
+   "cut": 1800,
+   "learn_rows": 504,
+   "learn_rows_in_window": 85,
+   "scored_rows": 145,
+   "tried": true,
+   "b_places": 2,
+   "a_places": 23,
+   "bin_edges": [
+    0.2,
+    0.3
+   ]
+  },
+  "price->war|long": {
+   "cut": 1800,
+   "learn_rows": 492,
+   "learn_rows_in_window": 164,
+   "scored_rows": 85,
+   "tried": true,
+   "b_places": 2,
+   "a_places": 23,
+   "bin_edges": [
+    0.2,
+    0.3
+   ]
+  },
+  "price->drought|short": {
+   "cut": 1800,
+   "learn_rows": 503,
+   "learn_rows_in_window": 85,
+   "scored_rows": 608,
+   "tried": true,
+   "b_places": 23,
+   "a_places": 23,
+   "bin_edges": [
+    0.2,
+    0.2
+   ]
+  },
+  "price->drought|long": {
+   "cut": 1800,
+   "learn_rows": 492,
+   "learn_rows_in_window": 164,
+   "scored_rows": 255,
+   "tried": true,
+   "b_places": 23,
+   "a_places": 23,
+   "bin_edges": [
+    0.2,
+    0.2
+   ]
+  },
+  "price->harvest|short": {
+   "cut": 1933,
+   "learn_rows": 33,
+   "learn_rows_in_window": 0,
+   "scored_rows": 95,
+   "tried": false,
+   "b_places": 19,
+   "a_places": 23,
+   "why": "under 30 testable learning rows or 5 in the window"
+  },
+  "price->harvest|long": {
+   "cut": 1933,
+   "learn_rows": 13,
+   "learn_rows_in_window": 0,
+   "scored_rows": 42,
+   "tried": false,
+   "b_places": 19,
+   "a_places": 23,
+   "why": "under 30 testable learning rows or 5 in the window"
+  },
+  "price->death|short": {
+   "cut": 1800,
+   "learn_rows": 234,
+   "learn_rows_in_window": 39,
+   "scored_rows": 72,
+   "tried": true,
+   "b_places": 17,
+   "a_places": 23,
+   "bin_edges": [
+    0.06666666666666572,
+    0.2
+   ]
+  },
+  "price->death|long": {
+   "cut": 1800,
+   "learn_rows": 234,
+   "learn_rows_in_window": 81,
+   "scored_rows": 14,
+   "tried": true,
+   "b_places": 17,
+   "a_places": 23,
+   "bin_edges": [
+    0.06666666666666572,
+    0.2
+   ]
+  },
+  "price->disputes|short": {
+   "cut": 1955,
+   "learn_rows": 0,
+   "learn_rows_in_window": 0,
+   "scored_rows": 28,
+   "tried": false,
+   "b_places": 9,
+   "a_places": 23,
+   "why": "under 30 testable learning rows or 5 in the window"
+  },
+  "price->disputes|long": {
+   "cut": 1955,
+   "learn_rows": 0,
+   "learn_rows_in_window": 0,
+   "scored_rows": 9,
+   "tried": false,
+   "b_places": 9,
+   "a_places": 23,
+   "why": "under 30 testable learning rows or 5 in the window"
+  },
+  "price->trade|short": {
+   "cut": 1897,
+   "learn_rows": 33,
+   "learn_rows_in_window": 0,
+   "scored_rows": 53,
+   "tried": false,
+   "b_places": 10,
+   "a_places": 23,
+   "why": "under 30 testable learning rows or 5 in the window"
+  },
+  "price->trade|long": {
+   "cut": 1897,
+   "learn_rows": 12,
+   "learn_rows_in_window": 5,
+   "scored_rows": 21,
+   "tried": false,
+   "b_places": 10,
+   "a_places": 23,
+   "why": "under 30 testable learning rows or 5 in the window"
+  },
+  "death->eruption|short": {
+   "cut": 1800,
+   "learn_rows": 813,
+   "learn_rows_in_window": 270,
+   "scored_rows": 168,
+   "tried": true,
+   "b_places": 3,
+   "a_places": 29,
+   "bin_edges": [
+    0.0,
+    0.1
+   ]
+  },
+  "death->eruption|long": {
+   "cut": 1800,
+   "learn_rows": 753,
+   "learn_rows_in_window": 474,
+   "scored_rows": 99,
+   "tried": true,
+   "b_places": 3,
+   "a_places": 29,
+   "bin_edges": [
+    0.0,
+    0.1
+   ]
+  },
+  "death->cold|short": {
+   "cut": 1800,
+   "learn_rows": 271,
+   "learn_rows_in_window": 90,
+   "scored_rows": 138,
+   "tried": true,
+   "b_places": 1,
+   "a_places": 29,
+   "bin_edges": [
+    0.0,
+    0.2
+   ]
+  },
+  "death->cold|long": {
+   "cut": 1800,
+   "learn_rows": 251,
+   "learn_rows_in_window": 158,
+   "scored_rows": 108,
+   "tried": true,
+   "b_places": 1,
+   "a_places": 29,
+   "bin_edges": [
+    0.1,
+    0.2
+   ]
+  },
+  "death->war|short": {
+   "cut": 1800,
+   "learn_rows": 265,
+   "learn_rows_in_window": 82,
+   "scored_rows": 224,
+   "tried": true,
+   "b_places": 2,
+   "a_places": 29,
+   "bin_edges": [
+    0.2,
+    0.4
+   ]
+  },
+  "death->war|long": {
+   "cut": 1800,
+   "learn_rows": 245,
+   "learn_rows_in_window": 152,
+   "scored_rows": 143,
+   "tried": true,
+   "b_places": 2,
+   "a_places": 29,
+   "bin_edges": [
+    0.2,
+    0.4
+   ]
+  },
+  "death->drought|short": {
+   "cut": 1800,
+   "learn_rows": 282,
+   "learn_rows_in_window": 86,
+   "scored_rows": 564,
+   "tried": true,
+   "b_places": 29,
+   "a_places": 29,
+   "bin_edges": [
+    0.1,
+    0.2
+   ]
+  },
+  "death->drought|long": {
+   "cut": 1800,
+   "learn_rows": 246,
+   "learn_rows_in_window": 152,
+   "scored_rows": 231,
+   "tried": true,
+   "b_places": 29,
+   "a_places": 29,
+   "bin_edges": [
+    0.1,
+    0.2
+   ]
+  },
+  "death->harvest|short": {
+   "cut": 1928,
+   "learn_rows": 40,
+   "learn_rows_in_window": 8,
+   "scored_rows": 51,
+   "tried": true,
+   "b_places": 24,
+   "a_places": 29,
+   "bin_edges": [
+    0.2,
+    0.3
+   ]
+  },
+  "death->harvest|long": {
+   "cut": 1928,
+   "learn_rows": 13,
+   "learn_rows_in_window": 9,
+   "scored_rows": 18,
+   "tried": false,
+   "b_places": 24,
+   "a_places": 29,
+   "why": "under 30 testable learning rows or 5 in the window"
+  },
+  "death->price|short": {
+   "cut": 1800,
+   "learn_rows": 238,
+   "learn_rows_in_window": 76,
+   "scored_rows": 82,
+   "tried": true,
+   "b_places": 19,
+   "a_places": 29,
+   "bin_edges": [
+    0.0,
+    0.1
+   ]
+  },
+  "death->price|long": {
+   "cut": 1800,
+   "learn_rows": 230,
+   "learn_rows_in_window": 138,
+   "scored_rows": 42,
+   "tried": true,
+   "b_places": 19,
+   "a_places": 29,
+   "bin_edges": [
+    0.0,
+    0.1
+   ]
+  },
+  "death->disputes|short": {
+   "cut": 1955,
+   "learn_rows": 2,
+   "learn_rows_in_window": 0,
+   "scored_rows": 13,
+   "tried": false,
+   "b_places": 9,
+   "a_places": 29,
+   "why": "under 30 testable learning rows or 5 in the window"
+  },
+  "death->disputes|long": {
+   "cut": 1955,
+   "learn_rows": 0,
+   "learn_rows_in_window": 0,
+   "scored_rows": 9,
+   "tried": false,
+   "b_places": 9,
+   "a_places": 29,
+   "why": "under 30 testable learning rows or 5 in the window"
+  },
+  "death->trade|short": {
+   "cut": 1883,
+   "learn_rows": 17,
+   "learn_rows_in_window": 7,
+   "scored_rows": 26,
+   "tried": false,
+   "b_places": 9,
+   "a_places": 29,
+   "why": "under 30 testable learning rows or 5 in the window"
+  },
+  "death->trade|long": {
+   "cut": 1883,
+   "learn_rows": 11,
+   "learn_rows_in_window": 10,
+   "scored_rows": 7,
+   "tried": false,
+   "b_places": 9,
+   "a_places": 29,
+   "why": "under 30 testable learning rows or 5 in the window"
+  },
+  "disputes->eruption|short": {
+   "cut": 1899,
+   "learn_rows": 0,
+   "learn_rows_in_window": 0,
+   "scored_rows": 0,
+   "tried": false,
+   "b_places": 3,
+   "a_places": 18,
+   "why": "under 30 testable learning rows or 5 in the window"
+  },
+  "disputes->eruption|long": {
+   "cut": 1899,
+   "learn_rows": 0,
+   "learn_rows_in_window": 0,
+   "scored_rows": 0,
+   "tried": false,
+   "b_places": 3,
+   "a_places": 18,
+   "why": "under 30 testable learning rows or 5 in the window"
+  },
+  "disputes->cold|short": {
+   "cut": 1953,
+   "learn_rows": 17,
+   "learn_rows_in_window": 13,
+   "scored_rows": 32,
+   "tried": false,
+   "b_places": 1,
+   "a_places": 18,
+   "why": "under 30 testable learning rows or 5 in the window"
+  },
+  "disputes->cold|long": {
+   "cut": 1953,
+   "learn_rows": 1,
+   "learn_rows_in_window": 1,
+   "scored_rows": 22,
+   "tried": false,
+   "b_places": 1,
+   "a_places": 18,
+   "why": "under 30 testable learning rows or 5 in the window"
+  },
+  "disputes->war|short": {
+   "cut": 1954,
+   "learn_rows": 13,
+   "learn_rows_in_window": 6,
+   "scored_rows": 40,
+   "tried": false,
+   "b_places": 2,
+   "a_places": 18,
+   "why": "under 30 testable learning rows or 5 in the window"
+  },
+  "disputes->war|long": {
+   "cut": 1954,
+   "learn_rows": 0,
+   "learn_rows_in_window": 0,
+   "scored_rows": 20,
+   "tried": false,
+   "b_places": 2,
+   "a_places": 18,
+   "why": "under 30 testable learning rows or 5 in the window"
+  },
+  "disputes->drought|short": {
+   "cut": 1953,
+   "learn_rows": 9,
+   "learn_rows_in_window": 4,
+   "scored_rows": 104,
+   "tried": false,
+   "b_places": 18,
+   "a_places": 18,
+   "why": "under 30 testable learning rows or 5 in the window"
+  },
+  "disputes->drought|long": {
+   "cut": 1953,
+   "learn_rows": 0,
+   "learn_rows_in_window": 0,
+   "scored_rows": 41,
+   "tried": false,
+   "b_places": 18,
+   "a_places": 18,
+   "why": "under 30 testable learning rows or 5 in the window"
+  },
+  "disputes->harvest|short": {
+   "cut": 1955,
+   "learn_rows": 1,
+   "learn_rows_in_window": 1,
+   "scored_rows": 13,
+   "tried": false,
+   "b_places": 17,
+   "a_places": 18,
+   "why": "under 30 testable learning rows or 5 in the window"
+  },
+  "disputes->harvest|long": {
+   "cut": 1955,
+   "learn_rows": 0,
+   "learn_rows_in_window": 0,
+   "scored_rows": 0,
+   "tried": false,
+   "b_places": 17,
+   "a_places": 18,
+   "why": "under 30 testable learning rows or 5 in the window"
+  },
+  "disputes->price|short": {
+   "cut": 1955,
+   "learn_rows": 1,
+   "learn_rows_in_window": 1,
+   "scored_rows": 36,
+   "tried": false,
+   "b_places": 14,
+   "a_places": 18,
+   "why": "under 30 testable learning rows or 5 in the window"
+  },
+  "disputes->price|long": {
+   "cut": 1955,
+   "learn_rows": 0,
+   "learn_rows_in_window": 0,
+   "scored_rows": 15,
+   "tried": false,
+   "b_places": 14,
+   "a_places": 18,
+   "why": "under 30 testable learning rows or 5 in the window"
+  },
+  "disputes->death|short": {
+   "cut": 1955,
+   "learn_rows": 0,
+   "learn_rows_in_window": 0,
+   "scored_rows": 17,
+   "tried": false,
+   "b_places": 14,
+   "a_places": 18,
+   "why": "under 30 testable learning rows or 5 in the window"
+  },
+  "disputes->death|long": {
+   "cut": 1955,
+   "learn_rows": 0,
+   "learn_rows_in_window": 0,
+   "scored_rows": 4,
+   "tried": false,
+   "b_places": 14,
+   "a_places": 18,
+   "why": "under 30 testable learning rows or 5 in the window"
+  },
+  "disputes->trade|short": {
+   "cut": 1970,
+   "learn_rows": 0,
+   "learn_rows_in_window": 0,
+   "scored_rows": 2,
+   "tried": false,
+   "b_places": 7,
+   "a_places": 18,
+   "why": "under 30 testable learning rows or 5 in the window"
+  },
+  "disputes->trade|long": {
+   "cut": 1970,
+   "learn_rows": 0,
+   "learn_rows_in_window": 0,
+   "scored_rows": 2,
+   "tried": false,
+   "b_places": 7,
+   "a_places": 18,
+   "why": "under 30 testable learning rows or 5 in the window"
+  },
+  "trade->eruption|short": {
+   "cut": 1846,
+   "learn_rows": 141,
+   "learn_rows_in_window": 126,
+   "scored_rows": 75,
+   "tried": true,
+   "b_places": 3,
+   "a_places": 14,
+   "bin_edges": [
+    0.0,
+    0.1
+   ]
+  },
+  "trade->eruption|long": {
+   "cut": 1846,
+   "learn_rows": 63,
+   "learn_rows_in_window": 63,
+   "scored_rows": 36,
+   "tried": true,
+   "b_places": 3,
+   "a_places": 14,
+   "bin_edges": [
+    0.1,
+    0.1
+   ]
+  },
+  "trade->cold|short": {
+   "cut": 1890,
+   "learn_rows": 71,
+   "learn_rows_in_window": 66,
+   "scored_rows": 25,
+   "tried": true,
+   "b_places": 1,
+   "a_places": 14,
+   "bin_edges": [
+    0.0,
+    0.1
+   ]
+  },
+  "trade->cold|long": {
+   "cut": 1890,
+   "learn_rows": 33,
+   "learn_rows_in_window": 33,
+   "scored_rows": 17,
+   "tried": true,
+   "b_places": 1,
+   "a_places": 14,
+   "bin_edges": [
+    0.0,
+    0.1
+   ]
+  },
+  "trade->war|short": {
+   "cut": 1885,
+   "learn_rows": 66,
+   "learn_rows_in_window": 61,
+   "scored_rows": 36,
+   "tried": true,
+   "b_places": 2,
+   "a_places": 14,
+   "bin_edges": [
+    0.2,
+    0.4
+   ]
+  },
+  "trade->war|long": {
+   "cut": 1885,
+   "learn_rows": 33,
+   "learn_rows_in_window": 33,
+   "scored_rows": 14,
+   "tried": true,
+   "b_places": 2,
+   "a_places": 14,
+   "bin_edges": [
+    0.2,
+    0.5
+   ]
+  },
+  "trade->drought|short": {
+   "cut": 1890,
+   "learn_rows": 102,
+   "learn_rows_in_window": 51,
+   "scored_rows": 148,
+   "tried": true,
+   "b_places": 14,
+   "a_places": 14,
+   "bin_edges": [
+    0.0,
+    0.2
+   ]
+  },
+  "trade->drought|long": {
+   "cut": 1890,
+   "learn_rows": 27,
+   "learn_rows_in_window": 14,
+   "scored_rows": 71,
+   "tried": false,
+   "b_places": 14,
+   "a_places": 14,
+   "why": "under 30 testable learning rows or 5 in the window"
+  },
+  "trade->harvest|short": {
+   "cut": 1939,
+   "learn_rows": 17,
+   "learn_rows_in_window": 13,
+   "scored_rows": 14,
+   "tried": false,
+   "b_places": 11,
+   "a_places": 14,
+   "why": "under 30 testable learning rows or 5 in the window"
+  },
+  "trade->harvest|long": {
+   "cut": 1939,
+   "learn_rows": 8,
+   "learn_rows_in_window": 8,
+   "scored_rows": 9,
+   "tried": false,
+   "b_places": 11,
+   "a_places": 14,
+   "why": "under 30 testable learning rows or 5 in the window"
+  },
+  "trade->price|short": {
+   "cut": 1897,
+   "learn_rows": 27,
+   "learn_rows_in_window": 8,
+   "scored_rows": 44,
+   "tried": false,
+   "b_places": 11,
+   "a_places": 14,
+   "why": "under 30 testable learning rows or 5 in the window"
+  },
+  "trade->price|long": {
+   "cut": 1897,
+   "learn_rows": 15,
+   "learn_rows_in_window": 10,
+   "scored_rows": 22,
+   "tried": false,
+   "b_places": 11,
+   "a_places": 14,
+   "why": "under 30 testable learning rows or 5 in the window"
+  },
+  "trade->death|short": {
+   "cut": 1883,
+   "learn_rows": 14,
+   "learn_rows_in_window": 7,
+   "scored_rows": 22,
+   "tried": false,
+   "b_places": 10,
+   "a_places": 14,
+   "why": "under 30 testable learning rows or 5 in the window"
+  },
+  "trade->death|long": {
+   "cut": 1883,
+   "learn_rows": 3,
+   "learn_rows_in_window": 3,
+   "scored_rows": 18,
+   "tried": false,
+   "b_places": 10,
+   "a_places": 14,
+   "why": "under 30 testable learning rows or 5 in the window"
+  },
+  "trade->disputes|short": {
+   "cut": 1970,
+   "learn_rows": 0,
+   "learn_rows_in_window": 0,
+   "scored_rows": 1,
+   "tried": false,
+   "b_places": 4,
+   "a_places": 14,
+   "why": "under 30 testable learning rows or 5 in the window"
+  },
+  "trade->disputes|long": {
+   "cut": 1970,
+   "learn_rows": 0,
+   "learn_rows_in_window": 0,
+   "scored_rows": 0,
+   "tried": false,
+   "b_places": 4,
+   "a_places": 14,
+   "why": "under 30 testable learning rows or 5 in the window"
+  }
+ },
+ "tests_tried": 94,
+ "beside_earthquakes": {
+  "eruption->earthquake|short": {
+   "cut": 1800,
+   "learn_rows": 53790,
+   "learn_rows_in_window": 5760,
+   "scored_rows": 19686,
+   "tried": true,
+   "b_places": 39,
+   "a_places": 3,
+   "bin_edges": [
+    0.0,
+    0.0
+   ]
+  },
+  "eruption->earthquake|long": {
+   "cut": 1800,
+   "learn_rows": 53790,
+   "learn_rows_in_window": 14670,
+   "scored_rows": 19803,
+   "tried": true,
+   "b_places": 39,
+   "a_places": 3,
+   "bin_edges": [
+    0.0,
+    0.0
+   ]
+  },
+  "cold->earthquake|short": {
+   "cut": 1800,
+   "learn_rows": 48249,
+   "learn_rows_in_window": 17037,
+   "scored_rows": 21436,
+   "tried": true,
+   "b_places": 39,
+   "a_places": 7,
+   "bin_edges": [
+    0.0,
+    0.0
+   ]
+  },
+  "cold->earthquake|long": {
+   "cut": 1800,
+   "learn_rows": 48033,
+   "learn_rows_in_window": 27675,
+   "scored_rows": 21477,
+   "tried": true,
+   "b_places": 39,
+   "a_places": 7,
+   "bin_edges": [
+    0.0,
+    0.0
+   ]
+  },
+  "war->earthquake|short": {
+   "cut": 1800,
+   "learn_rows": 24542,
+   "learn_rows_in_window": 9348,
+   "scored_rows": 10824,
+   "tried": true,
+   "b_places": 34,
+   "a_places": 12,
+   "bin_edges": [
+    0.0,
+    0.0
+   ]
+  },
+  "war->earthquake|long": {
+   "cut": 1800,
+   "learn_rows": 24310,
+   "learn_rows_in_window": 15048,
+   "scored_rows": 10886,
+   "tried": true,
+   "b_places": 34,
+   "a_places": 12,
+   "bin_edges": [
+    0.0,
+    0.0
+   ]
+  },
+  "drought->earthquake|short": {
+   "cut": 1800,
+   "learn_rows": 52023,
+   "learn_rows_in_window": 14794,
+   "scored_rows": 24420,
+   "tried": true,
+   "b_places": 39,
+   "a_places": 39,
+   "bin_edges": [
+    0.0,
+    0.0
+   ]
+  },
+  "drought->earthquake|long": {
+   "cut": 1800,
+   "learn_rows": 51913,
+   "learn_rows_in_window": 26817,
+   "scored_rows": 24510,
+   "tried": true,
+   "b_places": 39,
+   "a_places": 39,
+   "bin_edges": [
+    0.0,
+    0.0
+   ]
+  },
+  "harvest->earthquake|short": {
+   "cut": 1215,
+   "learn_rows": 0,
+   "learn_rows_in_window": 0,
+   "scored_rows": 879,
+   "tried": false,
+   "b_places": 28,
+   "a_places": 30,
+   "why": "under 30 testable learning rows or 5 in the window"
+  },
+  "harvest->earthquake|long": {
+   "cut": 1215,
+   "learn_rows": 0,
+   "learn_rows_in_window": 0,
+   "scored_rows": 510,
+   "tried": false,
+   "b_places": 28,
+   "a_places": 30,
+   "why": "under 30 testable learning rows or 5 in the window"
+  },
+  "price->earthquake|short": {
+   "cut": 1800,
+   "learn_rows": 503,
+   "learn_rows_in_window": 85,
+   "scored_rows": 608,
+   "tried": true,
+   "b_places": 23,
+   "a_places": 23,
+   "bin_edges": [
+    0.0,
+    0.0
+   ]
+  },
+  "price->earthquake|long": {
+   "cut": 1800,
+   "learn_rows": 492,
+   "learn_rows_in_window": 164,
+   "scored_rows": 255,
+   "tried": true,
+   "b_places": 23,
+   "a_places": 23,
+   "bin_edges": [
+    0.0,
+    0.0
+   ]
+  },
+  "death->earthquake|short": {
+   "cut": 1800,
+   "learn_rows": 282,
+   "learn_rows_in_window": 86,
+   "scored_rows": 564,
+   "tried": true,
+   "b_places": 29,
+   "a_places": 29,
+   "bin_edges": [
+    0.0,
+    0.0
+   ]
+  },
+  "death->earthquake|long": {
+   "cut": 1800,
+   "learn_rows": 246,
+   "learn_rows_in_window": 152,
+   "scored_rows": 231,
+   "tried": true,
+   "b_places": 29,
+   "a_places": 29,
+   "bin_edges": [
+    0.0,
+    0.0
+   ]
+  },
+  "trade->earthquake|short": {
+   "cut": 1215,
+   "learn_rows": 0,
+   "learn_rows_in_window": 0,
+   "scored_rows": 250,
+   "tried": false,
+   "b_places": 14,
+   "a_places": 14,
+   "why": "under 30 testable learning rows or 5 in the window"
+  },
+  "trade->earthquake|long": {
+   "cut": 1215,
+   "learn_rows": 0,
+   "learn_rows_in_window": 0,
+   "scored_rows": 98,
+   "tried": false,
+   "b_places": 14,
+   "a_places": 14,
+   "why": "under 30 testable learning rows or 5 in the window"
+  }
+ },
+ "beside_tried": 12,
+ "method": {
+  "measure": "Mantel-Haenszel rate ratio; strata: B place x era x own-past bin",
+  "p": "block permutation: one shared circular offset per draw, 1000 draws, seed 0, k from 11-999, two-sided on log RR; BH q = 0.1 over the tried tests",
+  "interval": "25-year blocks pooled over places, 1000 resamples, seed 0",
+  "beside": "earthquakes: their own BH family, the same line"
+ },
+ "line": {
+  "kept": "BH q = 0.1 on the learning part",
+  "events_in_window_scored": 20,
+  "ratio": ">= 1.25 or <= 0.8 on the learned side",
+  "interval": "95% wholly on that side of 1",
+  "beside_kinds_never_pass": true
+ },
+ "controls": {
+  "positive": "eruption->cold|short must pass, else the read is 'not powered'",
+  "negative": {
+   "into_eruption_tried": [
+    "cold->eruption|short",
+    "cold->eruption|long",
+    "war->eruption|short",
+    "war->eruption|long",
+    "drought->eruption|short",
+    "drought->eruption|long",
+    "harvest->eruption|short",
+    "harvest->eruption|long",
+    "price->eruption|short",
+    "price->eruption|long",
+    "death->eruption|short",
+    "death->eruption|long",
+    "trade->eruption|short",
+    "trade->eruption|long"
+   ],
+   "earthquakes_tried": 12,
+   "rule": "at most 1 of the negative-control tests may pass, else no lead is found"
+  }
+ },
+ "label": "leads found on data read before"
+}

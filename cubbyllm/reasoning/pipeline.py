@@ -10,7 +10,7 @@ from __future__ import annotations
 from dataclasses import dataclass, field, replace
 
 from ..core.protocols import Wiring
-from . import cover_names, end_dates, simlog
+from . import cover_names, several_values, simlog, statement_time
 from .answer_values import narrow as _narrow, said as _said, several as _several, wanted as _wanted
 from .plan_verify import answer_type_mismatch, verify_plan
 from .planner import (QuestionPlan, Triple, accepts, normalize, parse_fact,
@@ -89,11 +89,11 @@ def _exact_tail(plan: QuestionPlan, t: Triple) -> bool:
 
 class _Ambiguous(Exception):
     """The walk found several facts with different objects for one hop (see `_walk`)."""
-    def __init__(self, hop: int, objects: list[str], facts: list[str], cands=None, narrowed: bool = False) -> None:
+    def __init__(self, hop: int, objects: list[str], facts: list[str], cands=None, narrowed: bool | str = False) -> None:
         super().__init__(f"hop {hop}: {len(objects)} candidate objects")
         self.hop, self.objects, self.facts = hop, objects, facts
         self.cands = list(cands or [])             # [(fact, triple)], for the branches
-        self.narrowed = narrowed                   # narrowed to the class the question names (answer_values)
+        self.narrowed = narrowed                   # the class the question names (answer_values); "several": 0155 2d
 
 
 _AS_OF = __import__("re").compile(r"\b(?:in|as of|during|by|back in)\s+(1[0-9]{3}|2[0-9]{3})\b", __import__("re").I)
@@ -136,11 +136,11 @@ def _latest_dated(cands, times):
     end is a value still standing, and a value dated at a point is that point's value."""
     if not times:
         return None
-    stamped, ends_only = [], end_dates.on()       # 0147 (b), CB_STATEMENT_TIME=1: an end alone is an ended value
+    stamped, ends_only = [], statement_time.on()   # 0147 (b), CB_STATEMENT_TIME=1: an end alone is an ended value
     for f, t in cands:
         w = times.get(" ".join(str(f).split())) or times.get(normalize(str(f))) or {}
         when = w.get("point") or w.get("start")
-        over = end_dates.ended(w) if ends_only else bool(w.get("end"))
+        over = statement_time.ended(w) if ends_only else bool(w.get("end"))
         if not when and not (ends_only and over):
             return None                                   # one undated candidate and the set is unordered
         stamped.append((when or "", f, t, over))
@@ -232,8 +232,13 @@ def _walk(plan: QuestionPlan, retrieve, tau_ret: float, top_k: int,
                     # refusal, which names the candidates as it always did.
                     if len({normalize(t.obj) for _f, t in covering}) == 1:
                         picked = covering[0]
+                if picked is None:                   # order 0152 (CB_STATEMENT_TIME=1): asked now, the current value
+                    picked = statement_time.pick(cands, times)
                 if picked is None:
                     picked = _latest_dated(cands, times)
+                if picked is None and hop == plan.n_hop - 1 and (kept := several_values.kept(cands, times)):
+                    raise _Ambiguous(hop, sorted({normalize(t.obj) for _f, t in kept}), [f for f, _t in kept],
+                                     kept, narrowed="several")    # 0155 2d: the property holds several values
                 if picked is None and want and hop == plan.n_hop - 1:
                     # where the walk would refuse: the class the question names for its answer
                     # (answer_values, CB_ANSWER_CLASS=1) keeps that class's values; on, it never
@@ -474,6 +479,9 @@ def answer(question: str, retrieve, run_fn, tau_vm: float, tau_ret: float,
         return CoTResult(answer=None, verified=False, reason="unparseable")
     m_asof = _AS_OF.search(question or "")
     as_of = int(m_asof.group(1)) if m_asof else None     # the year the QUESTION named, if it named one
+    if statement_time.on():                              # order 0152: whether the walk's question asks about now
+        from .question_forms import tense_of
+        statement_time.ASKED_NOW.set(statement_time.asked_now(question, tense_of(question or ""), as_of))
     want = _wanted(question, plan.tail)                  # the class it names for its answer (CB_ANSWER_CLASS=1)
     if known is not None:
         # The coverage check reads the question WITHOUT its year phrase, because that is the
@@ -521,7 +529,8 @@ def answer(question: str, retrieve, run_fn, tau_vm: float, tau_ret: float,
                                               as_of, choose, chunk, branch, want=want)
                 branches = _public(explored)
                 live = _converged(explored, overflow, closed_world)
-                every = _several(explored, overflow) if live is None and amb.narrowed else None
+                every = (several_values.say(explored, overflow) if amb.narrowed == "several" else
+                         _several(explored, overflow)) if live is None and amb.narrowed else None
                 if every:                                # each value of the class asked, certified: said together
                     for b in every:
                         assert all(h.similarity is not None and h.similarity >= tau_vm for h in b["_trace"])

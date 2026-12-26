@@ -1,0 +1,762 @@
+{
+ "a_conflicts": {
+  "0150": {
+   "read": "loop_wrongs_0150_served_2026-12-23",
+   "cases": {
+    "no plan": 29,
+    "not reached (the everyday restatement)": 150,
+    "placed; today conflict; 0156 conflict": 1,
+    "placed; today no conflict; 0156 no conflict": 187,
+    "several hops": 23
+   },
+   "rows": [
+    {
+     "id": "a_short_surname_37",
+     "lang": "fr",
+     "question": "Quel était le lieu de naissance de Darvin Ham ?",
+     "seat": "nom de naissance",
+     "seat_labels": [
+      "P1477"
+     ],
+     "seat_aliases_only": [],
+     "in_question": false,
+     "placed": "P19",
+     "asked": "P19",
+     "today": true,
+     "0156": true,
+     "said_today": null,
+     "reason_today": "plan_does_not_cover_question"
+    }
+   ]
+  },
+  "0152": {
+   "read": "tier_0152_2026-12-24",
+   "cases": {
+    "placed; today no conflict; 0156 no conflict": 52,
+    "placement: form": 1,
+    "placement: no_item": 102,
+    "placement: stopped": 3,
+    "several hops": 52
+   },
+   "rows": []
+  },
+  "0153": {
+   "read": "subject_0153_2026-12-24",
+   "cases": {
+    "no plan": 30,
+    "placed; today no conflict; 0156 no conflict": 209,
+    "several hops": 1
+   },
+   "rows": []
+  },
+  "0154": {
+   "read": "acc0154_base_2026-12-24",
+   "cases": {
+    "no plan": 44,
+    "placed; today conflict; 0156 no conflict": 12,
+    "placed; today no conflict; 0156 no conflict": 241,
+    "placement: form": 1,
+    "placement: stopped": 1,
+    "several hops": 1
+   },
+   "rows": [
+    {
+     "id": "r_epithet_d01",
+     "lang": "fr",
+     "question": "Quel était le lieu de décès de Ercole Procaccini le Jeune ?",
+     "seat": "mort",
+     "seat_labels": [],
+     "seat_aliases_only": [
+      "P8032"
+     ],
+     "in_question": false,
+     "placed": "P20",
+     "asked": "P20",
+     "today": true,
+     "0156": false,
+     "said_today": null,
+     "reason_today": "plan_does_not_cover_question"
+    },
+    {
+     "id": "r_epithet_d05",
+     "lang": "fr",
+     "question": "Quel était le lieu de décès de Heinrich Vogtherr l'Ancien ?",
+     "seat": "mort",
+     "seat_labels": [],
+     "seat_aliases_only": [
+      "P8032"
+     ],
+     "in_question": false,
+     "placed": "P20",
+     "asked": "P20",
+     "today": true,
+     "0156": false,
+     "said_today": null,
+     "reason_today": "plan_does_not_cover_question"
+    },
+    {
+     "id": "r_epithet_d09",
+     "lang": "fr",
+     "question": "Quel était le lieu de décès de Lorenzo Costa le Jeune ?",
+     "seat": "mort",
+     "seat_labels": [],
+     "seat_aliases_only": [
+      "P8032"
+     ],
+     "in_question": false,
+     "placed": "P20",
+     "asked": "P20",
+     "today": true,
+     "0156": false,
+     "said_today": null,
+     "reason_today": "plan_does_not_cover_question"
+    },
+    {
+     "id": "r_ordinal_d03",
+     "lang": "fr",
+     "question": "Quel était le lieu de décès de Shah Alam II ?",
+     "seat": "mort",
+     "seat_labels": [],
+     "seat_aliases_only": [
+      "P8032"
+     ],
+     "in_question": false,
+     "placed": "P20",
+     "asked": "P20",
+     "today": true,
+     "0156": false,
+     "said_today": null,
+     "reason_today": "plan_does_not_cover_question"
+    },
+    {
+     "id": "r_ordinal_d07",
+     "lang": "fr",
+     "question": "Quel était le lieu de décès de Timothée II ?",
+     "seat": "mort",
+     "seat_labels": [],
+     "seat_aliases_only": [
+      "P8032"
+     ],
+     "in_question": false,
+     "placed": "P20",
+     "asked": "P20",
+     "today": true,
+     "0156": false,
+     "said_today": null,
+     "reason_today": "plan_does_not_cover_question"
+    },
+    {
+     "id": "r_particle_d09",
+     "lang": "fr",
+     "question": "Quel était le lieu de décès de Jacopo de Carrara ?",
+     "seat": "mort",
+     "seat_labels": [],
+     "seat_aliases_only": [
+      "P8032"
+     ],
+     "in_question": false,
+     "placed": "P20",
+     "asked": "P20",
+     "today": true,
+     "0156": false,
+     "said_today": null,
+     "reason_today": "plan_does_not_cover_question"
+    },
+    {
+     "id": "r_title_d03",
+     "lang": "fr",
+     "question": "Quel était le lieu de décès de Saint Sezny ?",
+     "seat": "mort",
+     "seat_labels": [],
+     "seat_aliases_only": [
+      "P8032"
+     ],
+     "in_question": false,
+     "placed": "P20",
+     "asked": "P20",
+     "today": true,
+     "0156": false,
+     "said_today": null,
+     "reason_today": "plan_does_not_cover_question"
+    },
+    {
+     "id": "r_title_d07",
+     "lang": "fr",
+     "question": "Quel était le lieu de décès de Saint Berthaire ?",
+     "seat": "mort",
+     "seat_labels": [],
+     "seat_aliases_only": [
+      "P8032"
+     ],
+     "in_question": false,
+     "placed": "P20",
+     "asked": "P20",
+     "today": true,
+     "0156": false,
+     "said_today": null,
+     "reason_today": "plan_does_not_cover_question"
+    },
+    {
+     "id": "r_short_surname_d01",
+     "lang": "fr",
+     "question": "Quel était le lieu de décès de Albert Ehm ?",
+     "seat": "mort",
+     "seat_labels": [],
+     "seat_aliases_only": [
+      "P8032"
+     ],
+     "in_question": false,
+     "placed": "P20",
+     "asked": "P20",
+     "today": true,
+     "0156": false,
+     "said_today": null,
+     "reason_today": "plan_does_not_cover_question"
+    },
+    {
+     "id": "r_short_surname_d05",
+     "lang": "fr",
+     "question": "Quel était le lieu de décès de Enos Hook ?",
+     "seat": "mort",
+     "seat_labels": [],
+     "seat_aliases_only": [
+      "P8032"
+     ],
+     "in_question": false,
+     "placed": "P20",
+     "asked": "P20",
+     "today": true,
+     "0156": false,
+     "said_today": null,
+     "reason_today": "plan_does_not_cover_question"
+    },
+    {
+     "id": "r_short_surname_d09",
+     "lang": "fr",
+     "question": "Quel était le lieu de décès de Veli Deva ?",
+     "seat": "mort",
+     "seat_labels": [],
+     "seat_aliases_only": [
+      "P8032"
+     ],
+     "in_question": false,
+     "placed": "P20",
+     "asked": "P20",
+     "today": true,
+     "0156": false,
+     "said_today": null,
+     "reason_today": "plan_does_not_cover_question"
+    },
+    {
+     "id": "r_control_d03",
+     "lang": "fr",
+     "question": "Quel était le lieu de décès de Émile Paganon ?",
+     "seat": "mort",
+     "seat_labels": [],
+     "seat_aliases_only": [
+      "P8032"
+     ],
+     "in_question": false,
+     "placed": "P20",
+     "asked": "P20",
+     "today": true,
+     "0156": false,
+     "said_today": null,
+     "reason_today": "plan_does_not_cover_question"
+    }
+   ]
+  }
+ },
+ "b_cuts": {
+  "Bradford How": {
+   "question": "What was the date of birth of Bradford How?",
+   "runs": [
+    "Bradford"
+   ],
+   "placed": [
+    "Bradford"
+   ],
+   "whole_is_a_label": true
+  },
+  "A. J. Cole III": {
+   "question": "Quelle était la date de naissance de A. J. Cole III ?",
+   "runs": [
+    "J",
+    "Cole III"
+   ],
+   "placed": [
+    "J. Cole",
+    "Cole III"
+   ],
+   "whole_is_a_label": true
+  },
+  "A. Lee Bentley, III": {
+   "question": "Quel était le lieu de naissance de A. Lee Bentley, III ?",
+   "runs": [
+    "Lee Bentley",
+    "III"
+   ],
+   "placed": [
+    "Lee Bentley",
+    "III"
+   ],
+   "whole_is_a_label": true
+  }
+ },
+ "c_people": {
+  "labels": {
+   "en": 1971781,
+   "fr": 1656219
+  },
+  "by_class": {
+   "en any": 108833,
+   "en frame word first": 5353,
+   "en frame word inside": 87478,
+   "en frame word last": 2073,
+   "en none": 1862948,
+   "en one-letter initial first": 18521,
+   "fr any": 82261,
+   "fr frame word first": 3891,
+   "fr frame word inside": 67889,
+   "fr frame word last": 985,
+   "fr none": 1573958,
+   "fr one-letter initial first": 12616
+  },
+  "top_words": {
+   "en frame word first": [
+    [
+     "a",
+     1754
+    ],
+    [
+     "d",
+     688
+    ],
+    [
+     "les",
+     628
+    ],
+    [
+     "l",
+     489
+    ],
+    [
+     "the",
+     231
+    ],
+    [
+     "i",
+     205
+    ],
+    [
+     "he",
+     204
+    ],
+    [
+     "des",
+     170
+    ],
+    [
+     "la",
+     163
+    ],
+    [
+     "an",
+     144
+    ],
+    [
+     "le",
+     132
+    ],
+    [
+     "du",
+     110
+    ]
+   ],
+   "en frame word inside": [
+    [
+     "de",
+     37955
+    ],
+    [
+     "of",
+     25765
+    ],
+    [
+     "a",
+     7743
+    ],
+    [
+     "l",
+     5352
+    ],
+    [
+     "d",
+     4252
+    ],
+    [
+     "i",
+     3988
+    ],
+    [
+     "la",
+     3869
+    ],
+    [
+     "le",
+     2788
+    ],
+    [
+     "the",
+     2092
+    ],
+    [
+     "du",
+     1479
+    ],
+    [
+     "and",
+     510
+    ],
+    [
+     "no",
+     449
+    ]
+   ],
+   "en frame word last": [
+    [
+     "i",
+     1146
+    ],
+    [
+     "d",
+     78
+    ],
+    [
+     "he",
+     68
+    ],
+    [
+     "an",
+     62
+    ],
+    [
+     "le",
+     52
+    ],
+    [
+     "a",
+     40
+    ],
+    [
+     "so",
+     37
+    ],
+    [
+     "list",
+     34
+    ],
+    [
+     "you",
+     34
+    ],
+    [
+     "say",
+     33
+    ],
+    [
+     "how",
+     33
+    ],
+    [
+     "de",
+     31
+    ]
+   ],
+   "en one-letter initial first": [
+    [
+     "j",
+     2577
+    ],
+    [
+     "a",
+     1561
+    ],
+    [
+     "m",
+     1249
+    ],
+    [
+     "c",
+     1205
+    ],
+    [
+     "k",
+     1138
+    ],
+    [
+     "r",
+     1117
+    ],
+    [
+     "s",
+     1061
+    ],
+    [
+     "t",
+     986
+    ],
+    [
+     "w",
+     937
+    ],
+    [
+     "p",
+     841
+    ],
+    [
+     "e",
+     838
+    ],
+    [
+     "h",
+     794
+    ]
+   ],
+   "fr frame word first": [
+    [
+     "a",
+     1235
+    ],
+    [
+     "les",
+     540
+    ],
+    [
+     "d",
+     506
+    ],
+    [
+     "l",
+     347
+    ],
+    [
+     "the",
+     169
+    ],
+    [
+     "des",
+     141
+    ],
+    [
+     "la",
+     138
+    ],
+    [
+     "i",
+     134
+    ],
+    [
+     "he",
+     120
+    ],
+    [
+     "le",
+     103
+    ],
+    [
+     "an",
+     100
+    ],
+    [
+     "du",
+     69
+    ]
+   ],
+   "fr frame word inside": [
+    [
+     "de",
+     47548
+    ],
+    [
+     "a",
+     5523
+    ],
+    [
+     "l",
+     3848
+    ],
+    [
+     "la",
+     3689
+    ],
+    [
+     "le",
+     3333
+    ],
+    [
+     "d",
+     3172
+    ],
+    [
+     "du",
+     1844
+    ],
+    [
+     "i",
+     1660
+    ],
+    [
+     "of",
+     1309
+    ],
+    [
+     "des",
+     560
+    ],
+    [
+     "no",
+     363
+    ],
+    [
+     "the",
+     356
+    ]
+   ],
+   "fr frame word last": [
+    [
+     "i",
+     335
+    ],
+    [
+     "d",
+     64
+    ],
+    [
+     "he",
+     42
+    ],
+    [
+     "le",
+     38
+    ],
+    [
+     "a",
+     34
+    ],
+    [
+     "list",
+     33
+    ],
+    [
+     "an",
+     26
+    ],
+    [
+     "de",
+     25
+    ],
+    [
+     "say",
+     24
+    ],
+    [
+     "au",
+     21
+    ],
+    [
+     "you",
+     21
+    ],
+    [
+     "how",
+     20
+    ]
+   ],
+   "fr one-letter initial first": [
+    [
+     "j",
+     1807
+    ],
+    [
+     "a",
+     1096
+    ],
+    [
+     "c",
+     835
+    ],
+    [
+     "m",
+     832
+    ],
+    [
+     "r",
+     780
+    ],
+    [
+     "k",
+     754
+    ],
+    [
+     "t",
+     680
+    ],
+    [
+     "s",
+     674
+    ],
+    [
+     "w",
+     639
+    ],
+    [
+     "p",
+     574
+    ],
+    [
+     "e",
+     561
+    ],
+    [
+     "h",
+     548
+    ]
+   ]
+  },
+  "placed_as_today_sample_200": {
+   "en frame word last": {
+    "cut or other": 167,
+    "whole": 33
+   },
+   "en one-letter initial first": {
+    "whole": 191,
+    "cut or other": 9
+   },
+   "fr one-letter initial first": {
+    "whole": 185,
+    "cut or other": 15
+   },
+   "en frame word inside": {
+    "whole": 197,
+    "cut or other": 3
+   },
+   "fr frame word inside": {
+    "whole": 198,
+    "cut or other": 2
+   },
+   "en frame word first": {
+    "whole": 134,
+    "cut or other": 66
+   },
+   "fr frame word last": {
+    "whole": 46,
+    "cut or other": 154
+   },
+   "fr frame word first": {
+    "cut or other": 52,
+    "whole": 148
+   }
+  }
+ }
+}

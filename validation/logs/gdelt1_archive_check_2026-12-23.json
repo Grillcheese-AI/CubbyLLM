@@ -1,0 +1,34 @@
+{
+ "order": "0134",
+ "step": "1m (B1 from GDELT 1.0): 1f's three-archive check",
+ "date": "2026-12-23",
+ "source": "hsilvosa/gdelt-events against data.gdeltproject.org/events (cite the GDELT Project)",
+ "fields": "GLOBALEVENTID, SQLDATE, EventRootCode, ActionGeo_CountryCode",
+ "archives": {
+  "1995.zip": {
+   "gdelt_rows": 1780524,
+   "snapshot_rows": 1780524,
+   "summary_rows": 1780524,
+   "gdelt_sha256": "1c03035fcc109b02d9e70817d4ab5b7af2dbe8a6f7c1e2b74990aae5e5a56796",
+   "snapshot_sha256": "1c03035fcc109b02d9e70817d4ab5b7af2dbe8a6f7c1e2b74990aae5e5a56796",
+   "match": true
+  },
+  "200907.zip": {
+   "gdelt_rows": 1489073,
+   "snapshot_rows": 1489073,
+   "summary_rows": 1489073,
+   "gdelt_sha256": "0b22bd1b21f2ac544e6fe8c0e9dbb25e5a2672a2fe63fa4c1f9d10a6c6f27690",
+   "snapshot_sha256": "0b22bd1b21f2ac544e6fe8c0e9dbb25e5a2672a2fe63fa4c1f9d10a6c6f27690",
+   "match": true
+  },
+  "20140115.export.CSV.zip": {
+   "gdelt_rows": 154905,
+   "snapshot_rows": 154905,
+   "summary_rows": 154905,
+   "gdelt_sha256": "c73b4647408333de67e7a734c531cf3e10274812b525a11a05f5c5ece4bbbb37",
+   "snapshot_sha256": "c73b4647408333de67e7a734c531cf3e10274812b525a11a05f5c5ece4bbbb37",
+   "match": true
+  }
+ },
+ "all_match": true
+}

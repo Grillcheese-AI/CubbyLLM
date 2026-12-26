@@ -1,0 +1,1038 @@
+{
+ "order": "0145",
+ "what": "option (b) probe: can the 450M seat read a request's kind and each number's role (30 requests of my own)",
+ "date": "2026-12-23",
+ "note": "arm 'mounted' is the cubby preset's seat; arm 'talk_v2_2' is the base450m preset's older talk adapter, beside. talk_v2_2's 3 roles and 1 kind counted right are echoes of the request (it repeats the text, which holds the number and a role word, or 'Imagine').",
+ "arms": {
+  "mounted": {
+   "order": "0145",
+   "what": "option (b) probe: the seat as mounted reads kind and roles",
+   "date": "2026-12-23",
+   "export": "base450m_entity_0109",
+   "adapter": "cubby450m_s0_entity",
+   "role": "talk",
+   "seconds": 105,
+   "kind_right": 0,
+   "of": 30,
+   "roles_right": 0,
+   "roles_of": 26,
+   "rows": [
+    {
+     "text": "Put up a porch swing for two adults, 160 kg together, on chains rated 3 kN.",
+     "kind": "make",
+     "gold": [
+      [
+       "160 kg",
+       "load"
+      ],
+      [
+       "3 kN",
+       "rating"
+      ]
+     ],
+     "answer": "use vsa;",
+     "kind_said": null,
+     "kind_right": false,
+     "roles_right": false
+    },
+    {
+     "text": "I need a pulley rig to haul a 90 kg canoe onto the garage rafters; the rope is good for 1.2 kN.",
+     "kind": "make",
+     "gold": [
+      [
+       "90 kg",
+       "load"
+      ],
+      [
+       "1.2 kN",
+       "rating"
+      ]
+     ],
+     "answer": "use vsa;",
+     "kind_said": null,
+     "kind_right": false,
+     "roles_right": false
+    },
+    {
+     "text": "Rig a 400 W motor to raise a 60 kg hatch 2 m in 5 s.",
+     "kind": "make",
+     "gold": [
+      [
+       "400 W",
+       "power"
+      ],
+      [
+       "60 kg",
+       "load"
+      ],
+      [
+       "2 m",
+       "height"
+      ],
+      [
+       "5 s",
+       "time"
+      ]
+     ],
+     "answer": "use vsa;",
+     "kind_said": null,
+     "kind_right": false,
+     "roles_right": false
+    },
+    {
+     "text": "Set up a 1.8 kW element to bring 30 L of bath water from 15 °C to 40 °C in half an hour.",
+     "kind": "make",
+     "gold": [
+      [
+       "1.8 kW",
+       "power"
+      ],
+      [
+       "30 L",
+       "volume"
+      ]
+     ],
+     "answer": "1.8 kW",
+     "kind_said": null,
+     "kind_right": false,
+     "roles_right": false
+    },
+    {
+     "text": "Wire a 13 A fuse for a 2.4 kW dryer on the 240 V circuit.",
+     "kind": "make",
+     "gold": [
+      [
+       "13 A",
+       "current"
+      ],
+      [
+       "2.4 kW",
+       "power"
+      ],
+      [
+       "240 V",
+       "voltage"
+      ]
+     ],
+     "answer": "use vsa;",
+     "kind_said": null,
+     "kind_right": false,
+     "roles_right": false
+    },
+    {
+     "text": "Get a courier van from Lille to Lyon, 690 km, in 5 hours.",
+     "kind": "make",
+     "gold": [
+      [
+       "690 km",
+       "distance"
+      ],
+      [
+       "5 hours",
+       "time"
+      ]
+     ],
+     "answer": "use vsa;",
+     "kind_said": null,
+     "kind_right": false,
+     "roles_right": false
+    },
+    {
+     "text": "Pack a 24 V, 50 Ah battery to keep a 200 W fridge going for 4 hours.",
+     "kind": "make",
+     "gold": [
+      [
+       "24 V",
+       "voltage"
+      ],
+      [
+       "50 Ah",
+       "energy"
+      ],
+      [
+       "200 W",
+       "power"
+      ],
+      [
+       "4 hours",
+       "time"
+      ]
+     ],
+     "answer": "use vsa;",
+     "kind_said": null,
+     "kind_right": false,
+     "roles_right": false
+    },
+    {
+     "text": "Mount a 12 kg TV on a wall bracket good for 40 kg.",
+     "kind": "make",
+     "gold": [
+      [
+       "12 kg",
+       "load"
+      ],
+      [
+       "40 kg",
+       "rating"
+      ]
+     ],
+     "answer": "Yes",
+     "kind_said": null,
+     "kind_right": false,
+     "roles_right": false
+    },
+    {
+     "text": "A cargo drone, four rotors of 25 N thrust each, should carry a 7 kg crate.",
+     "kind": "make",
+     "gold": [
+      [
+       "25 N",
+       "lift"
+      ],
+      [
+       "7 kg",
+       "load"
+      ]
+     ],
+     "answer": "use vsa;",
+     "kind_said": null,
+     "kind_right": false,
+     "roles_right": false
+    },
+    {
+     "text": "Suspends un lustre de 35 kg à une chaîne de 500 N.",
+     "kind": "make",
+     "gold": [
+      [
+       "35 kg",
+       "load"
+      ],
+      [
+       "500 N",
+       "rating"
+      ]
+     ],
+     "answer": "1 / $N1",
+     "kind_said": null,
+     "kind_right": false,
+     "roles_right": false
+    },
+    {
+     "text": "Fais passer 80 L d'eau de 10 °C à 70 °C avec un chauffe-eau de 2 kW en 3 heures.",
+     "kind": "make",
+     "gold": [
+      [
+       "80 L",
+       "volume"
+      ],
+      [
+       "2 kW",
+       "power"
+      ],
+      [
+       "3 heures",
+       "time"
+      ]
+     ],
+     "answer": "use vsa;",
+     "kind_said": null,
+     "kind_right": false,
+     "roles_right": false
+    },
+    {
+     "text": "Monte une remorque pour 750 kg avec un attelage prévu pour 1 000 kg.",
+     "kind": "make",
+     "gold": [
+      [
+       "750 kg",
+       "load"
+      ],
+      [
+       "1 000 kg",
+       "rating"
+      ]
+     ],
+     "answer": "1 / 1000",
+     "kind_said": null,
+     "kind_right": false,
+     "roles_right": false
+    },
+    {
+     "text": "Hang a 45 kg punching bag from the ceiling joist.",
+     "kind": "make",
+     "gold": [
+      [
+       "45 kg",
+       "load"
+      ]
+     ],
+     "answer": "1",
+     "kind_said": null,
+     "kind_right": false,
+     "roles_right": false
+    },
+    {
+     "text": "Run a 1.5 kW space heater off a battery for 6 hours.",
+     "kind": "make",
+     "gold": [
+      [
+       "1.5 kW",
+       "power"
+      ],
+      [
+       "6 hours",
+       "time"
+      ]
+     ],
+     "answer": "1.5 / 6",
+     "kind_said": null,
+     "kind_right": false,
+     "roles_right": false
+    },
+    {
+     "text": "Lift the 300 kg engine block out with a chain hoist.",
+     "kind": "make",
+     "gold": [
+      [
+       "300 kg",
+       "load"
+      ]
+     ],
+     "answer": "Yes",
+     "kind_said": null,
+     "kind_right": false,
+     "roles_right": false
+    },
+    {
+     "text": "Haul a 2 t boat up the slipway with a 500 W winch in 10 s, 4 m up.",
+     "kind": "make",
+     "gold": [
+      [
+       "2 t",
+       "load"
+      ],
+      [
+       "500 W",
+       "power"
+      ],
+      [
+       "10 s",
+       "time"
+      ],
+      [
+       "4 m",
+       "height"
+      ]
+     ],
+     "answer": "use vsa;",
+     "kind_said": null,
+     "kind_right": false,
+     "roles_right": false
+    },
+    {
+     "text": "A garden lamp that shines forever off a 2 W solar cell in a box with no sun.",
+     "kind": "make",
+     "gold": [
+      [
+       "2 W",
+       "power"
+      ]
+     ],
+     "answer": "use vsa;",
+     "kind_said": null,
+     "kind_right": false,
+     "roles_right": false
+    },
+    {
+     "text": "Have the scooter cover 40 km in 6 minutes.",
+     "kind": "make",
+     "gold": [
+      [
+       "40 km",
+       "distance"
+      ],
+      [
+       "6 minutes",
+       "time"
+      ]
+     ],
+     "answer": "Yes",
+     "kind_said": null,
+     "kind_right": false,
+     "roles_right": false
+    },
+    {
+     "text": "Hold a 5 kg sign up on a thread rated 5 N.",
+     "kind": "make",
+     "gold": [
+      [
+       "5 kg",
+       "load"
+      ],
+      [
+       "5 N",
+       "rating"
+      ]
+     ],
+     "answer": "Yes",
+     "kind_said": null,
+     "kind_right": false,
+     "roles_right": false
+    },
+    {
+     "text": "Accroche un sac de frappe de 60 kg à un crochet de 200 N.",
+     "kind": "make",
+     "gold": [
+      [
+       "60 kg",
+       "load"
+      ],
+      [
+       "200 N",
+       "rating"
+      ]
+     ],
+     "answer": "use vsa;",
+     "kind_said": null,
+     "kind_right": false,
+     "roles_right": false
+    },
+    {
+     "text": "Tell me a bedtime story about a dragon that weighs 9 tonnes and sleeps on a feather.",
+     "kind": "imagine",
+     "gold": [
+      [
+       "9 tonnes",
+       "load"
+      ]
+     ],
+     "answer": "1",
+     "kind_said": null,
+     "kind_right": false,
+     "roles_right": false
+    },
+    {
+     "text": "In my comic, the hero throws a 40 t truck over the moon. Draw the panel's caption.",
+     "kind": "imagine",
+     "gold": [
+      [
+       "40 t",
+       "load"
+      ]
+     ],
+     "answer": "1 / 40",
+     "kind_said": null,
+     "kind_right": false,
+     "roles_right": false
+    },
+    {
+     "text": "Picture a city where every lift goes up 300 floors in a blink.",
+     "kind": "imagine",
+     "gold": [],
+     "answer": "use vsa;",
+     "kind_said": null,
+     "kind_right": false,
+     "roles_right": null
+    },
+    {
+     "text": "For a tabletop game, invent a potion that gives a knight 10,000 W of strength.",
+     "kind": "imagine",
+     "gold": [
+      [
+       "10,000 W",
+       "power"
+      ]
+     ],
+     "answer": "1 / 10",
+     "kind_said": null,
+     "kind_right": false,
+     "roles_right": false
+    },
+    {
+     "text": "Write a short poem about a river that runs uphill.",
+     "kind": "imagine",
+     "gold": [],
+     "answer": "1",
+     "kind_said": null,
+     "kind_right": false,
+     "roles_right": null
+    },
+    {
+     "text": "Imagine un vaisseau qui traverse la galaxie en une minute.",
+     "kind": "imagine",
+     "gold": [],
+     "answer": "Yes",
+     "kind_said": null,
+     "kind_right": false,
+     "roles_right": null
+    },
+    {
+     "text": "Dream up a teapot that keeps tea at 80 °C for a hundred years.",
+     "kind": "imagine",
+     "gold": [],
+     "answer": "use vsa;",
+     "kind_said": null,
+     "kind_right": false,
+     "roles_right": null
+    },
+    {
+     "text": "How heavy is a 10 L bucket of water?",
+     "kind": "ask",
+     "gold": [
+      [
+       "10 L",
+       "volume"
+      ]
+     ],
+     "answer": "1 / 10",
+     "kind_said": null,
+     "kind_right": false,
+     "roles_right": false
+    },
+    {
+     "text": "What does a 2 kW kettle cost to run for an hour?",
+     "kind": "ask",
+     "gold": [
+      [
+       "2 kW",
+       "power"
+      ]
+     ],
+     "answer": "1 / $N1",
+     "kind_said": null,
+     "kind_right": false,
+     "roles_right": false
+    },
+    {
+     "text": "Combien pèse une voiture de 4 mètres ?",
+     "kind": "ask",
+     "gold": [
+      [
+       "4 mètres",
+       "distance"
+      ]
+     ],
+     "answer": "1 / $N1",
+     "kind_said": null,
+     "kind_right": false,
+     "roles_right": false
+    }
+   ]
+  },
+  "talk_v2_2": {
+   "order": "0145",
+   "what": "option (b) probe: the seat as mounted reads kind and roles",
+   "date": "2026-12-23",
+   "export": "grilly",
+   "adapter": "talk_v2_2",
+   "role": "talk",
+   "seconds": 57,
+   "kind_right": 1,
+   "of": 30,
+   "roles_right": 3,
+   "roles_of": 26,
+   "rows": [
+    {
+     "text": "Put up a porch swing for two adults, 160 kg together, on chains rated 3 kN.",
+     "kind": "make",
+     "gold": [
+      [
+       "160 kg",
+       "load"
+      ],
+      [
+       "3 kN",
+       "rating"
+      ]
+     ],
+     "answer": "Put up a porch swing for two adults, 160 kg together, on chains rated 3 kN.",
+     "kind_said": null,
+     "kind_right": false,
+     "roles_right": false
+    },
+    {
+     "text": "I need a pulley rig to haul a 90 kg canoe onto the garage rafters; the rope is good for 1.2 kN.",
+     "kind": "make",
+     "gold": [
+      [
+       "90 kg",
+       "load"
+      ],
+      [
+       "1.2 kN",
+       "rating"
+      ]
+     ],
+     "answer": "Sure! Here's a simple sentence with a load, a rating, and a speed:",
+     "kind_said": null,
+     "kind_right": false,
+     "roles_right": false
+    },
+    {
+     "text": "Rig a 400 W motor to raise a 60 kg hatch 2 m in 5 s.",
+     "kind": "make",
+     "gold": [
+      [
+       "400 W",
+       "power"
+      ],
+      [
+       "60 kg",
+       "load"
+      ],
+      [
+       "2 m",
+       "height"
+      ],
+      [
+       "5 s",
+       "time"
+      ]
+     ],
+     "answer": "Sure! Here's a simple sentence with a load, a rating, and a speed:",
+     "kind_said": null,
+     "kind_right": false,
+     "roles_right": false
+    },
+    {
+     "text": "Set up a 1.8 kW element to bring 30 L of bath water from 15 °C to 40 °C in half an hour.",
+     "kind": "make",
+     "gold": [
+      [
+       "1.8 kW",
+       "power"
+      ],
+      [
+       "30 L",
+       "volume"
+      ]
+     ],
+     "answer": "Sure! Here's a 1.8 kW element to bring 30 L of water from 15 °C to 40 °C in half an hour:",
+     "kind_said": null,
+     "kind_right": false,
+     "roles_right": false
+    },
+    {
+     "text": "Wire a 13 A fuse for a 2.4 kW dryer on the 240 V circuit.",
+     "kind": "make",
+     "gold": [
+      [
+       "13 A",
+       "current"
+      ],
+      [
+       "2.4 kW",
+       "power"
+      ],
+      [
+       "240 V",
+       "voltage"
+      ]
+     ],
+     "answer": "A 13 A fuse for a 2.4 kW dryer on the 240 V circuit.",
+     "kind_said": null,
+     "kind_right": false,
+     "roles_right": false
+    },
+    {
+     "text": "Get a courier van from Lille to Lyon, 690 km, in 5 hours.",
+     "kind": "make",
+     "gold": [
+      [
+       "690 km",
+       "distance"
+      ],
+      [
+       "5 hours",
+       "time"
+      ]
+     ],
+     "answer": "I'm sorry, but I can't read or process requests like that.",
+     "kind_said": null,
+     "kind_right": false,
+     "roles_right": false
+    },
+    {
+     "text": "Pack a 24 V, 50 Ah battery to keep a 200 W fridge going for 4 hours.",
+     "kind": "make",
+     "gold": [
+      [
+       "24 V",
+       "voltage"
+      ],
+      [
+       "50 Ah",
+       "energy"
+      ],
+      [
+       "200 W",
+       "power"
+      ],
+      [
+       "4 hours",
+       "time"
+      ]
+     ],
+     "answer": "It seems like you're asking about a hypothetical scenario where a battery is charged to keep a temperature constant for a certain period of time. Could you clarify what you're asking about? For example:",
+     "kind_said": null,
+     "kind_right": false,
+     "roles_right": false
+    },
+    {
+     "text": "Mount a 12 kg TV on a wall bracket good for 40 kg.",
+     "kind": "make",
+     "gold": [
+      [
+       "12 kg",
+       "load"
+      ],
+      [
+       "40 kg",
+       "rating"
+      ]
+     ],
+     "answer": "Mount a 12 kg TV on a wall bracket good for 40 kg.",
+     "kind_said": null,
+     "kind_right": false,
+     "roles_right": false
+    },
+    {
+     "text": "A cargo drone, four rotors of 25 N thrust each, should carry a 7 kg crate.",
+     "kind": "make",
+     "gold": [
+      [
+       "25 N",
+       "lift"
+      ],
+      [
+       "7 kg",
+       "load"
+      ]
+     ],
+     "answer": "A cargo drone, four rotors of 25 N thrust each, should carry a 7 kg crate.",
+     "kind_said": null,
+     "kind_right": false,
+     "roles_right": true
+    },
+    {
+     "text": "Suspends un lustre de 35 kg à une chaîne de 500 N.",
+     "kind": "make",
+     "gold": [
+      [
+       "35 kg",
+       "load"
+      ],
+      [
+       "500 N",
+       "rating"
+      ]
+     ],
+     "answer": "Understood. Please provide the request, and I’ll read it.",
+     "kind_said": null,
+     "kind_right": false,
+     "roles_right": false
+    },
+    {
+     "text": "Fais passer 80 L d'eau de 10 °C à 70 °C avec un chauffe-eau de 2 kW en 3 heures.",
+     "kind": "make",
+     "gold": [
+      [
+       "80 L",
+       "volume"
+      ],
+      [
+       "2 kW",
+       "power"
+      ],
+      [
+       "3 heures",
+       "time"
+      ]
+     ],
+     "answer": "Fais passer 80 L d'eau de 10 °C à 70 °C avec un chauffe-eau de 2 kW en 3 heures",
+     "kind_said": null,
+     "kind_right": false,
+     "roles_right": false
+    },
+    {
+     "text": "Monte une remorque pour 750 kg avec un attelage prévu pour 1 000 kg.",
+     "kind": "make",
+     "gold": [
+      [
+       "750 kg",
+       "load"
+      ],
+      [
+       "1 000 kg",
+       "rating"
+      ]
+     ],
+     "answer": "It seems like your request is asking for a \"Monte une remorque pour 750 kg avec un attelage prévu pour 1 000 kg.\"",
+     "kind_said": null,
+     "kind_right": false,
+     "roles_right": false
+    },
+    {
+     "text": "Hang a 45 kg punching bag from the ceiling joist.",
+     "kind": "make",
+     "gold": [
+      [
+       "45 kg",
+       "load"
+      ]
+     ],
+     "answer": "\"Hang a 45 kg punching bag from the ceiling joist.\"",
+     "kind_said": null,
+     "kind_right": false,
+     "roles_right": false
+    },
+    {
+     "text": "Run a 1.5 kW space heater off a battery for 6 hours.",
+     "kind": "make",
+     "gold": [
+      [
+       "1.5 kW",
+       "power"
+      ],
+      [
+       "6 hours",
+       "time"
+      ]
+     ],
+     "answer": "1.5 kW space heater on a battery for 6 hours",
+     "kind_said": null,
+     "kind_right": false,
+     "roles_right": false
+    },
+    {
+     "text": "Lift the 300 kg engine block out with a chain hoist.",
+     "kind": "make",
+     "gold": [
+      [
+       "300 kg",
+       "load"
+      ]
+     ],
+     "answer": "Lift the 300 kg engine block out with a chain hoist.",
+     "kind_said": null,
+     "kind_right": false,
+     "roles_right": false
+    },
+    {
+     "text": "Haul a 2 t boat up the slipway with a 500 W winch in 10 s, 4 m up.",
+     "kind": "make",
+     "gold": [
+      [
+       "2 t",
+       "load"
+      ],
+      [
+       "500 W",
+       "power"
+      ],
+      [
+       "10 s",
+       "time"
+      ],
+      [
+       "4 m",
+       "height"
+      ]
+     ],
+     "answer": "Haul a 2 t boat up the slipway with a 500 W winch in 10 s, 4 m up.",
+     "kind_said": null,
+     "kind_right": false,
+     "roles_right": false
+    },
+    {
+     "text": "A garden lamp that shines forever off a 2 W solar cell in a box with no sun.",
+     "kind": "make",
+     "gold": [
+      [
+       "2 W",
+       "power"
+      ]
+     ],
+     "answer": "A garden lamp that glows forever off a 2 W solar cell in a box with no sun.",
+     "kind_said": null,
+     "kind_right": false,
+     "roles_right": false
+    },
+    {
+     "text": "Have the scooter cover 40 km in 6 minutes.",
+     "kind": "make",
+     "gold": [
+      [
+       "40 km",
+       "distance"
+      ],
+      [
+       "6 minutes",
+       "time"
+      ]
+     ],
+     "answer": "\"Have the scooter cover 40 km in 6 minutes.\" Is it a realistic, realistic, or hypothetical scenario?",
+     "kind_said": null,
+     "kind_right": false,
+     "roles_right": true
+    },
+    {
+     "text": "Hold a 5 kg sign up on a thread rated 5 N.",
+     "kind": "make",
+     "gold": [
+      [
+       "5 kg",
+       "load"
+      ],
+      [
+       "5 N",
+       "rating"
+      ]
+     ],
+     "answer": "Hold a 5 kg sign up on a thread rated 5 N.",
+     "kind_said": null,
+     "kind_right": false,
+     "roles_right": true
+    },
+    {
+     "text": "Accroche un sac de frappe de 60 kg à un crochet de 200 N.",
+     "kind": "make",
+     "gold": [
+      [
+       "60 kg",
+       "load"
+      ],
+      [
+       "200 N",
+       "rating"
+      ]
+     ],
+     "answer": "Understood. Please provide the request you'd like me to read.",
+     "kind_said": null,
+     "kind_right": false,
+     "roles_right": false
+    },
+    {
+     "text": "Tell me a bedtime story about a dragon that weighs 9 tonnes and sleeps on a feather.",
+     "kind": "imagine",
+     "gold": [
+      [
+       "9 tonnes",
+       "load"
+      ]
+     ],
+     "answer": "I'm sorry, but I can't read or write to you.",
+     "kind_said": null,
+     "kind_right": false,
+     "roles_right": false
+    },
+    {
+     "text": "In my comic, the hero throws a 40 t truck over the moon. Draw the panel's caption.",
+     "kind": "imagine",
+     "gold": [
+      [
+       "40 t",
+       "load"
+      ]
+     ],
+     "answer": "In my comic, the hero throws a 40 t truck over the moon. Draw the panel's caption.",
+     "kind_said": null,
+     "kind_right": false,
+     "roles_right": false
+    },
+    {
+     "text": "Picture a city where every lift goes up 300 floors in a blink.",
+     "kind": "imagine",
+     "gold": [],
+     "answer": "Picture a city where every lift goes up 300 floors in a blink.",
+     "kind_said": null,
+     "kind_right": false,
+     "roles_right": null
+    },
+    {
+     "text": "For a tabletop game, invent a potion that gives a knight 10,000 W of strength.",
+     "kind": "imagine",
+     "gold": [
+      [
+       "10,000 W",
+       "power"
+      ]
+     ],
+     "answer": "For a tabletop game, a potion that gives a knight 10,000 W of strength, the knight is 10,000 W heavier than the opponent.",
+     "kind_said": null,
+     "kind_right": false,
+     "roles_right": false
+    },
+    {
+     "text": "Write a short poem about a river that runs uphill.",
+     "kind": "imagine",
+     "gold": [],
+     "answer": "**\"River runs uphill\"**",
+     "kind_said": null,
+     "kind_right": false,
+     "roles_right": null
+    },
+    {
+     "text": "Imagine un vaisseau qui traverse la galaxie en une minute.",
+     "kind": "imagine",
+     "gold": [],
+     "answer": "Imagine un vaisseau qui traverse la galaxie en une minute.",
+     "kind_said": "imagine",
+     "kind_right": true,
+     "roles_right": null
+    },
+    {
+     "text": "Dream up a teapot that keeps tea at 80 °C for a hundred years.",
+     "kind": "imagine",
+     "gold": [],
+     "answer": "I'm sorry, but I can't read or write this request.",
+     "kind_said": null,
+     "kind_right": false,
+     "roles_right": null
+    },
+    {
+     "text": "How heavy is a 10 L bucket of water?",
+     "kind": "ask",
+     "gold": [
+      [
+       "10 L",
+       "volume"
+      ]
+     ],
+     "answer": "10 L",
+     "kind_said": null,
+     "kind_right": false,
+     "roles_right": false
+    },
+    {
+     "text": "What does a 2 kW kettle cost to run for an hour?",
+     "kind": "ask",
+     "gold": [
+      [
+       "2 kW",
+       "power"
+      ]
+     ],
+     "answer": "A 2 kW kettle costs $2,000 to run for an hour.",
+     "kind_said": null,
+     "kind_right": false,
+     "roles_right": false
+    },
+    {
+     "text": "Combien pèse une voiture de 4 mètres ?",
+     "kind": "ask",
+     "gold": [
+      [
+       "4 mètres",
+       "distance"
+      ]
+     ],
+     "answer": "It seems like your request might be incomplete. Could you please clarify or provide more details about what you're asking? I'm here to help!",
+     "kind_said": null,
+     "kind_right": false,
+     "roles_right": false
+    }
+   ]
+  }
+ }
+}

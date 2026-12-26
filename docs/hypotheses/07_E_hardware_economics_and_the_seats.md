@@ -824,6 +824,12 @@ The store holds the right values (Bree and Breda; Würzburg), so the data is rig
 fact it was handed, not that the item is the one asked about: **certified is not correct.** Log:
 `validation/logs/claims_0017_store_run2_2026-12-23.jsonl` (claims c035, c041).
 
+**Measured (2026-12-23, order 0150; Code C; the status is unchanged):** on 240 people's birth questions through the
+served loop, the seed was one word of the name on 12 to 29 of 40 a class (epithet 28, title 29, ordinal 20, short shared
+surname 13, particle 12) against 4 of 40 for plain two-word names. 5 certified wrong answers, every one another item's
+value for that word ("walker" → Southgate, "alexander" → Gloversville twice), 0 in the control. Mounting the Wikidata
+store changes none of it (240 of 240 identical). Log: `validation/logs/loop_wrongs_0150_{served,store}_2026-12-23.score.json`.
+
 **H-E16 — (added 2026-09-29) The branch runner is the graph-of-thought walk generalised: every alternative — an
 ambiguous hop, a counterfactual, a timeline — is a branch run in its own VM, and the decision among branch reports is a
 certified CubeLang decision program, not a host heuristic.** Source: the owner, 2026-09-29 ("do not forget GoT and

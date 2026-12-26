@@ -1,0 +1,97 @@
+{
+ "since": "2026-12-25 00:51:57",
+ "unique questions": 5025,
+ "by path": {
+  "bench / no name": 467,
+  "bench / rest": 3778,
+  "claim / rest": 780
+ },
+ "the reader against the set's language": {
+  "bench / en / no name / right": 99,
+  "bench / en / no name / wrong": 7,
+  "bench / en / rest / right": 2166,
+  "bench / fr / no name / right": 361,
+  "bench / fr / rest / right": 1612,
+  "claim / en / rest / right": 561,
+  "claim / fr / rest / right": 219
+ },
+ "the reader wrong, listed": [
+  {
+   "from": "bench",
+   "read": "reg0162_on_r0158_2026-12-25.jsonl",
+   "id": "r_made_16",
+   "text": "What was the place of birth of E. Geneviève Massignon?",
+   "set_lang": "en",
+   "path": "no name",
+   "reader": "fr",
+   "whole": "fr",
+   "names": []
+  },
+  {
+   "from": "bench",
+   "read": "reg0162_on_r0158_2026-12-25.jsonl",
+   "id": "r_made_22",
+   "text": "What was the date of birth of Louis Prével, Jr.?",
+   "set_lang": "en",
+   "path": "no name",
+   "reader": "fr",
+   "whole": "fr",
+   "names": []
+  },
+  {
+   "from": "bench",
+   "read": "reg0164off_a0162stage_2026-12-26.jsonl",
+   "id": "kill_s_born_where_001",
+   "text": "Félix Geybels's born where?",
+   "set_lang": "en",
+   "path": "no name",
+   "reader": "fr",
+   "whole": "fr",
+   "names": []
+  },
+  {
+   "from": "bench",
+   "read": "reg0164off_a0162stage_2026-12-26.jsonl",
+   "id": "later_dod_poss_015",
+   "text": "What is Thaddée Lebel's date of death?",
+   "set_lang": "en",
+   "path": "no name",
+   "reader": "fr",
+   "whole": "fr",
+   "names": []
+  },
+  {
+   "from": "bench",
+   "read": "reg0162_on_a0159_2026-12-25.jsonl",
+   "id": "unseen_07_004",
+   "text": "Where did Nélida Bilbao pass away?",
+   "set_lang": "en",
+   "path": "no name",
+   "reader": "fr",
+   "whole": "fr",
+   "names": []
+  },
+  {
+   "from": "bench",
+   "read": "reg0164off_d0162stage_2026-12-26.jsonl",
+   "id": "first_dod_poss_008",
+   "text": "What is Désiré Dihau's date of death?",
+   "set_lang": "en",
+   "path": "no name",
+   "reader": "fr",
+   "whole": "fr",
+   "names": []
+  },
+  {
+   "from": "bench",
+   "read": "reg0164off_d0162stage_2026-12-26.jsonl",
+   "id": "later_dod_poss_011",
+   "text": "What is Eugène Anquetil's date of death?",
+   "set_lang": "en",
+   "path": "no name",
+   "reader": "fr",
+   "whole": "fr",
+   "names": []
+  }
+ ]
+}

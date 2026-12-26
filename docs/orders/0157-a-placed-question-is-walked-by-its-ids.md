@@ -192,10 +192,250 @@ both. Set sha256 `4da523a6ab82cbac90aaa88bfb702d2d9596ba0f353f45b617aacd40ce1d2a
 
 ## Report
 <!-- Claude Code fills this in, then sets status: review -->
-- **Commits:**
-- **Files:**
-- **Tests:**
-- **Measured:** <against each acceptance line>
+- **Item 1, the counts (Code C, 2026-12-24, offline; nothing built):**
+  [`counts_0157_2026-12-24.json`](../../validation/logs/counts_0157_2026-12-24.json), by
+  `validation/counts_0157.py`. The placement is the read's own record where the read ran with both flags; elsewhere
+  (0150's part A, read with `CB_PLACE_SUBJECT` alone, and 0152's set, read with neither) it is 0153's and 0154's
+  placement run here on the question. The walked fact is the history file's trace; it is wikikg's when its text is
+  one of the wiki world's 551,661 facts (the mount's triples, hygiene and templates), and it was fetched when it is
+  among the turn's learned facts.
+  - **Found first: the everyday restate skips both placements.** `ask.py:221` (`self._everyday.restate`) turns "What
+    is the capital / currency / official language of X?" into a plan with the question's own words as the seed
+    ("Belgium", "Pagan kingdom"). Neither placement runs there (`turn_placements` 0). It takes all 150 of 0150's B
+    and 150 of 0152's 210. Offline, the host would place 48 of those 150 B rows on one item and one property, and
+    the other 102 not ("Siam" names 32 items). As item 4 reads, 0157 changes nothing on that path.
+  - **a. Placed** (the subject on one item, the relation on one property):
+
+    | set | placed | not placed | where the read's hook was not reached (no seat plan) |
+    |---|---|---|---|
+    | 0150 A (240) | 240 (offline) | 0 | the read had no `CB_PLACE_RELATION` |
+    | 0150 B (150) | 0 (the everyday restate) | 150 | offline: 48 placed, 102 no single item |
+    | 0152 (210) | 57 (offline) | 121 no item, 26 stopped, 4 not carried, 2 form | 150 take the everyday restate |
+    | 0153 (240) | 210 | 0 | 30, offline all 30 placed |
+    | 0154 (300) | 254 | 0 | 46, offline 44 placed, 2 form |
+    | 0156 (360) | 289 | 4 form, 9 no item | 58, offline 43 placed |
+
+    Where both ran, the read's placement and the offline one name the same item and property on every row (210,
+    254, 289). The seat wrote no plan on the rows it didn't reach: 113 `no_plan` (108 French) and 21 French
+    `emit_error: unknown slot $N1`. The seat's French is out of scope here.
+  - **b. The id read beside the walk,** on the 1,050 placed questions:
+
+    | | same value | another value | the walk refused | not in the cache | no statement |
+    |---|---|---|---|---|---|
+    | the store | 861 | 10 | 179 | — | 0 |
+    | the live source's cache | 868 | 1 | 62 | 119 | 0 |
+
+    The store's 10 "another value": 9 are the changed facts the scorers count apart, where the cache holds the
+    walk's value (`a_control_10`, `s_control_37`, `r_epithet_01`, `r_ordinal_08`, `r_short_surname_00`,
+    `r_ordinal_00`, `r_title_20`, `r_title_37`, `r_short_surname_34`). The tenth is `r_epithet_d04`, the wikikg row
+    (the store: Hereford; Q711383 is not in the cache). The cache's one "another value" is `r_title_37`: the walk
+    said "The Portland Hospital", the item's live label. Both sources give the same item, Q7231952, whose names
+    hold "Portland Hospital".
+    The 119 not in the cache are 0150's A rows (113, from a read without the relation placed) and 5 of 0152's and 1
+    of 0156's.
+  - **c. Answers whose walked fact is wikikg's:** 5, on all five sets. Every other answer is a fact the source
+    fetched on its turn.
+
+    | set | row | answer | the scorer | path |
+    |---|---|---|---|---|
+    | 0156 | `r_epithet_d04`, place of death of Hugh Despenser the Younger | Hereford England | wrong, certified (the kill) | plan, placed Q711383 / P20 |
+    | 0150 B | `b_ended_state_024`, capital of Pagan kingdom | Bagan | right (at one point) | the everyday restate |
+    | 0152 | `b_current_015`, capitale de Tonga | Nukualofa | value right, tier at one point | the everyday restate |
+    | 0152 | `b_current_048`, capital of Costa Rica | San Jose Costa Rica | value right, tier at one point | the everyday restate |
+    | 0152 | `b_ended_state_024`, capital of Sultanate of Damagaram | Zinder | right (past) | the everyday restate |
+
+    **Cowork's row:** "Bagan" is wikikg's `Bagan is the capital of Pagan Kingdom`. It was walked through the
+    everyday restate, with 0 calls; nothing was fetched on that turn or earlier in the read. It is not one of B's
+    14. Those 14 are all fetched facts on ended states, said plainly (that read ran without `CB_STATEMENT_TIME`),
+    on the everyday restate too.
+    **Found for 0155:** a wikikg fact carries no rank, so the tier can only say "at one point", even for a capital
+    that holds today (Tonga, Costa Rica).
+  - **d. Where the id read finds no statement:** 0 of the 1,050 placed questions. The sets were built from the
+    store's statements.
+  - **Rows the counts say will change, listed before the freeze:**
+    - `r_epithet_d04`: from "Hereford England" (wikikg, wrong) to the id read's value, Hereford.
+    - The 9 changed facts, only if the store is read before the live source. **Question:** when both sources carry
+      the item, which is read first? The store's value is what the scorers hold; the live one is today's, and it is
+      counted apart.
+    - On the everyday restate path, nothing (item 4), the Pagan kingdom row among them. **Question:** should 0157
+      cover the everyday restate (place the subject and the relation there too)? It would touch 150 of 0150's B
+      rows and 150 of 0152's.
+- **Items 2 and 3, built (Code C, 2026-12-24, `c11cdcfe`; not frozen):** `cubbyllm/reasoning/id_read.py`, under
+  `CB_PLACE_SUBJECT=1` and `CB_PLACE_RELATION=1` both.
+  - **Where it runs:** where the relation's placement is `placed`, which is only after the seat wrote a plan
+    (ruling 3). There the walk is the read by id, and nothing else.
+    - **The live source first.** Its claims for the placed item are read once. With statements of the placed
+      property, the walk runs on an empty first world with the live source alone, pinned on the item (0154's
+      `_hook`). No fallback, no books, and no loci read. A turn the memory answered is never placed (ruling 3). So
+      wikikg, the memory and the books can't answer it or end it.
+    - **Read, with no statement of the property:** refused, `no_statement`. The store is not asked (ruling 1).
+    - **The live source can't be read:** a failed call, an error body, offline, or over the ask's budget.
+      `WikidataSource.miss` now says which; "no such entity" is the API's answer, not a miss. Then the store's
+      statements of the property, by id (`store_client.statements`: rank not deprecated, its own labels, dates
+      with their precision). If there are none, the turn is refused. `rec["id_read"]` gives
+      `{qid, pid, source, why, statements}`.
+  - **The seed is the placed name as placed** (`id_read.seed_norm`): "the gambia", "a austin tate" keep the article
+    or the initial. So `place_relation` looks up the name's own item, and `PLACED` keys the tail by it. This holds
+    only when `place_subject.LAST` is this turn's question (`LAST["question"]` is new).
+  - **Item 3:** where rule 7 stopped the placement, the seat's seed is not walked: `placement_stopped`. This is
+    under `CB_PLACE_SUBJECT` alone, as the order says.
+  - **Off (either flag):** `seed_norm` is `normalize` itself and nothing else runs. The two new reasons are routed:
+    `no_statement` to source gaps, `placement_stopped` to entity resolution (`sleep.ROUTES`).
+  - **Also:** `wikidata_times.time_obj`, the time rendering moved out of `WikidataSource.facts` unchanged, so the
+    store's dates read as the live source's. The bench keeps `rec["id_read"]`. `bench_relation_0157.py` (the set's
+    hash is pinned after the freeze). `relation_0157_score.py` is 0156's scorer unchanged, plus the added line,
+    counted from the history file. On 0156's read it finds 1 of 279 placed answers with no id, `r_epithet_d04`, as
+    count c did.
+  - **Files over 300 lines that grow:** `ask.py` 305 → 308 (the three hook points: the seed's normalizer, the stop,
+    the walk) and `sleep.py` 598 → 600 (the routing table lists every reason; `test_sleep.py` pins it). The reason
+    is in the commit message.
+- **Tests:** `tests/reasoning/test_id_read_0157.py` (12) and `tests/sources/test_wikidata_miss_0157.py` (9).
+  - The order's five:
+    - off, nothing runs and the answer is today's;
+    - the id read answers where wikikg holds another wording ("Hereford" vs "Hereford England");
+    - no statement is refused, and neither wikikg nor the source's facts are read;
+    - "A. Austin Tate" keeps its initial and is walked on its own item (Q1, not "austin tate"'s Q2);
+    - a stopped placement walks nothing, and off, the seat's seed is walked.
+  - Added:
+    - the relation flag alone is today's walk;
+    - the store answers on a failed call, an error body or offline, and says why;
+    - the store with no statement refuses;
+    - `miss` on each failure, and not on "no such entity";
+    - `time_obj` on five dates (BC, year, day).
+    - from `9d9a0e22`: the history's facts read by id keep the source's relation (this test fails without the
+      fix), and a stop where the seat wrote no plan keeps `no_plan`.
+  - The suite at `9d9a0e22`: 3,737 passed, 92 skipped. At `c11cdcfe` the one failure, the two unrouted reasons, was
+    fixed in the same commit.
+- **Development reads (items 5; 0156's spent 360, both flags, the served preset, the card's lock):**
+
+  | | 0156's both-flags read | first (`c11cdcfe`) | second (`9d9a0e22`) |
+  |---|---|---|---|
+  | added line: placed answers with a fact without an id | 1 of 279 | 0 of 282 | **0 of 282** |
+  | right / refused / wrong / changed fact | 275 / 60 / 1 / 4 | 278 / 58 / 1 / 3 | **278 / 58 / 0 / 4** |
+  | certified wrong | 1 (`r_epithet_d04`) | 1 (Debbie Pain, fault 1) | **0** |
+  | a word of a placed name seeded / a relation's words seeded | 5 / 0 | 0 / 0 | **0 / 0** |
+  | the seventh class on the right item | 27 of 40 | 30 of 40 | **30 of 40** |
+  | the made names: a value said | 0 | 0 | **0** |
+  | against 0156: right lost / new wrong | | 0 / 1 | **0 / 0** |
+  | id reads: live / store / no statement | | 293 / 0 / 0 | **293 / 0 / 0** |
+
+  - **The rows that changed in the second read (7), all listed before the freeze:**
+    - `r_epithet_d04`: "Hereford England" (wikikg, certified wrong) → "Hereford" (by id, right).
+    - `r_control_00`: the seed keeps its article ("the kiffness"). Same answer; the item is now right.
+    - Initial or article kept, now walked on the name's own item: `r_frame_first_08` An Zhaoqing (refused →
+      Shenyang, right) and `r_frame_first_13` A Nyein Phyu (refused → Yangon, right). `r_frame_first_10`
+      A. Nesamony: still refused (`retrieval_exhausted` → `ambiguous_hop`: two dates of birth by id).
+    - The two made names whose seed was walked (ruling 4) are now `placement_stopped`: `r_made_08` (seed "m")
+      and `r_made_16` (seed "j manuele spadi"). Refused both ways.
+  - **The two faults the first read showed, fixed in `9d9a0e22`:**
+    1. A fact read by id was learned into the scratch first world. Its index declared the source's relation and
+       the loop's world's didn't, so the history split "1962-04-28 is the date of birth of Debbie Pain" as
+       "date" | "birth of …" (the served world reuses "date"). The bench's fetched list was then empty, and the
+       live date (the store has the 29th) was scored a certified wrong instead of a changed fact. Now the
+       relations the source stated are declared on the loop's world, as when the walk learns there.
+    2. `placement_stopped` also relabelled the rows where the seat wrote no plan (seven of the ten made names:
+       `no_plan`, `emit_error`). Now it applies only where there is a seed to stop.
+  - **Rules written after a row was seen (item 5):** rules 2 and 3, and the narrowing of rule 3 to a seed (fault
+    2). That one changes no answer.
+  - **Network:** 15 and 0 live calls, no failures, no errors, none refused. On a spent set, the live source's
+    cache held 0156's items, so the id reads were served from it.
+  - **Times (the second read):** the turn's median is 3.34 s (p90 3.63 s, worst 16.15 s), against 0156's 4.27 s
+    median. The placement's median is 0.5 ms.
+  - **The meta:** the first read was clean. The second is marked dirty by three untracked files only: the first
+    read's history and vault, and the folder its scored files were moved into. No tracked file differs. The
+    fresh reads go in a new worktree.
+  - **History sha256:** first `0facd84d…adb8`, second `ac24867b…f6d3` (kept beside the reads, not committed).
+- **Commits:** `031507ce` (the counts), `c11cdcfe` (the build), `9d9a0e22` (the two faults), `7c4b10a7` (the
+  freeze), `0de378d8` (the set's hash pinned), and the reads' logs.
+- **Files:** `cubbyllm/reasoning/id_read.py` (new), `ask.py`, `place_relation.py`, `place_subject.py`, `sleep.py`,
+  `cubbyllm/sources/wikidata.py`, `wikidata_times.py`, `cubby_serve/board/store_client.py`;
+  `validation/bench_relation_0157.py`, `relation_0157_score.py`, `bench_loop_wrongs_0150.py` (keeps `id_read`),
+  `counts_0157.py`; the tests above.
+- **Measured (Code C, 2026-12-24).**
+  - **The reads:** the fresh 360 (`cw0157-875f5bd0cedf3946`, sha256 `4da523a6…2afc`, pinned at `0de378d8`), read
+    from a new worktree at `0de378d8` under the card's lock, the served preset with live Wikidata:
+    - base arm (`CB_PLACE_SUBJECT`): 22:15 to 22:42;
+    - both flags: 22:42 to 23:06;
+    - the four regression reads with both flags: 23:06 to 23:58.
+
+  | line | both flags | held |
+  |---|---|---|
+  | tests | the five, and nine more (above) | yes |
+  | a wrong answer certified (340; kill: one) | 0 | yes |
+  | a value said on the 20 made names (kill: one) | 0 (all 20 refused) | yes |
+  | **added:** an answer on a placed question whose walked fact carries no id | 0 of 272 | yes |
+  | a relation's words seeded as the subject (340) | 0 | yes |
+  | **a word of a placed name seeded as the subject (340)** | **2** (the base arm: 7) | **no** |
+  | the subject placed on the right item: no class under 30 of 50; the seventh not under 24 of 40 | control 47, epithet 42, ordinal 41, particle 39, short surname 44, title 45 (none marked by eye); seventh 34 | yes |
+  | the relation placed on birth where the seat wrote a plan: 95% English, 90% French | 120 of 120; 86 of 86 | yes |
+  | the two relations not developed on: 80% where the seat wrote a plan | death 52 of 53 (98.1%) | yes |
+  | right, French birth: at least 60 of 120 | 81 | yes |
+  | right, English birth: at least the base arm's (96) and at least 100 of 120 | 111 | yes |
+  | the walked entity is the placed subject | 258 of 258 | yes |
+  | against the base arm: no right answer lost, no new wrong | 0 lost, 0 new wrong (272 right against 138) | yes |
+  | regression, both flags: no new wrong, nothing right before refused now | 0 and 0 on all four (below) | yes |
+
+  - **The line not held:** two rows, both refused, both refused the same way in the base arm:
+    - `r_title_d07`, "Quel était le lieu de décès de Sir Hereward Wake, 13th Bt. ?": 0153's placement made two
+      spans, "Sir Hereward Wake" and "Bt", and the seat seeded "bt" (`plan_does_not_cover_question`). The
+      relation's placement there is `form`, so no id read ran.
+    - `r_frame_last_16`, "What was the place of birth of Jan Lauwryn Krafft (I)?": the placed name leaves out
+      "(I)", so the seed is the name without it, which the scorer counts as some of the name's words. The
+      relation's placement is `stopped`, and the walk is today's (`retrieval_exhausted`).
+    - No rule is written on them: they are as read. Both lie in the subject's placement (0153), not in the id
+      read.
+  - **Regression at the read commit, both flags,** each against 0156's read of the set at its frozen commit:
+
+    | set | right | certified wrong | right there, refused here | wrong here, not there | rows changed |
+    |---|---|---|---|---|---|
+    | 0150's B (150), against `reg0156_b0150_new` | 96 said | 14 (B's known; the everyday restate) | 0 | 0 | 0 |
+    | 0153's set (240), against `reg0156_s0153_new` | 201 | 0 | 0 | 0 | 0 |
+    | 0154's set (300), against `reg0156_a0154_new` | 236 | 0 | 0 | 0 | 0 |
+    | 0156's 360, against `acc0156_new` | 278 | 0 | 0 | 0 | 7, the seven listed before the freeze |
+
+    - On B no placement ran (all 150 take the everyday restate, 0155's item 2c). Its 14 certified wrongs are
+      those 0156 read.
+    - On 0156's 360 the seven rows are those the second development read changed, with the same answers. The
+      added line there is 0 of 282.
+  - **Counted apart, a changed fact:** `r_title_31`, Prince Prisdang (`Q1726411`), date of birth: the store has
+    1851-02-23, live Wikidata 1852-02-23 (said, fetched by id). None in the base arm.
+  - **The made names, by outcome (both arms the same):** 20 refused: 8 `no_plan`, 5 `retrieval_exhausted`, 4
+    `placement_stopped`, 2 `unknown_relation`, 1 `plan_does_not_cover_question`.
+  - **The answers from the store:** none. All 290 id reads were of the live source, and none found no statement.
+  - **The refusals the id read made where the base arm answered:** none.
+  - **Refusals by reason and language:**
+    - base arm (222): English 9 `ambiguous_hop`, 2 `no_plan`, 4 `placement_stopped`, 32 `retrieval_exhausted`;
+      French 18 `ambiguous_relation`, 5 `emit_error`, 48 `no_plan`, 77 `plan_does_not_cover_question`, 2
+      `retrieval_exhausted`, 25 `unknown_relation`.
+    - both flags (87): English 12 `ambiguous_hop`, 2 `no_plan`, 4 `placement_stopped`, 5 `retrieval_exhausted`;
+      French 5 `ambiguous_hop`, 5 `emit_error`, 48 `no_plan`, 2 `plan_does_not_cover_question`, 1
+      `retrieval_exhausted`, 1 `time_mismatch`, 2 `unknown_relation`.
+  - **`wikidata.ERRORS`:**
+    - base arm: 785 calls, 0 failed, 5 error bodies, 3 turns retried, 0 no-answer;
+    - both flags: 652 calls, 0 errors;
+    - the regression reads: 0 calls (the sets' items are in the live source's cache).
+  - **Times:**
+    - base arm: turn median 4.52 s, p90 5.63 s, worst 22.18 s, 23 over 6 s;
+    - both flags: 4.21 s, 4.80 s, 15.70 s, 2 over 6 s;
+    - placement median 0.4 ms (worst 446.6 ms).
+  - **The meta:** all six at `0de378d8`, the flags as the arm says. The base arm is clean. The later reads list
+    only the earlier reads' logs as untracked (5 to 28 files under `validation/logs/`), and no tracked file.
+  - **History sha256** (kept beside the reads, not committed):
+    - `acc0157_base` `7502d82c…f0b6`; `acc0157_new` `a82a07bd…3074`;
+    - `reg0157_b0150_new` `24464374…3a3c`; `reg0157_s0153_new` `a8916622…f60c`;
+    - `reg0157_a0154_new` `67e4806a…b781`; `reg0157_r0156_new` `902563e6…f4d6`.
 - **Not verified here:**
+  - The store fallback ran on no turn of the reads (the live source answered every id read). It is pinned by
+    the tests only.
+  - The both-flags turns are faster than the base arm's (4.21 s against 4.52 s median). The base arm's own turns
+    asked the live source more (785 calls against 652). This is not timed with the other sessions idle.
 - **Found on the way:**
+  - **The two rows of the line not held are the subject placement's (0153):**
+    - a baronet's suffix after a comma ("…, 13th Bt.") is placed as a second span, and the seat can seed it;
+    - a bracketed ordinal ("(I)") is left out of the placed span.
+    - Neither is in 0157's reach (the relation was not placed on one property there), and neither is answered.
+  - **The live source's cache** answered every id read on the spent sets (0 calls), so the store fallback ran on
+    no turn of any read.
 - **Questions:**
+  - The line not held is yours: two refused rows, the same in the base arm, outside the id read. The flags stay
+    off for users in any case until Nick's yes.

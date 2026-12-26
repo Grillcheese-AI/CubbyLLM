@@ -1,0 +1,13 @@
+{
+ "order": "0134",
+ "step": "1n",
+ "pair": "drought -> B2",
+ "date": "2026-12-23",
+ "count": {
+  "candidates": 57,
+  "with_effect": 15,
+  "countries": 12,
+  "powered": true
+ },
+ "looks": "1k (reversed, not powered), 1l (p 0.058), 1m learning (p 0.046); this is the fourth"
+}

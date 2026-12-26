@@ -1,0 +1,1383 @@
+{
+ "sets": {
+  "0150": {
+   "case: placed": 390
+  },
+  "0152": {
+   "case: placed": 210
+  },
+  "0153": {
+   "case: placed": 240
+  },
+  "0154": {
+   "case: placed": 300
+  },
+  "0156": {
+   "case: placed": 350,
+   "case: stopped by rule 7": 10
+  },
+  "0157": {
+   "a a token after the span": 1,
+   "a first token: a number or ordinal": 1,
+   "a holds: a number or ordinal": 1,
+   "a holds: a second placed span": 1,
+   "a the reach ends on: read as the relation (a bracketed part)": 1,
+   "a the turn: refused | plan_does_not_cover_question": 1,
+   "case: placed": 350,
+   "case: stopped by rule 7": 10
+  }
+ },
+ "a_rows": [
+  {
+   "set": "0157",
+   "id": "r_title_d07",
+   "text": "Quel était le lieu de décès de Sir Hereward Wake, 13th Bt. ?",
+   "subj": "Sir Hereward Wake, 13th Bt.",
+   "read": "acc0157_new_2026-12-24",
+   "seed": "bt",
+   "answer": null,
+   "turn": "refused | plan_does_not_cover_question",
+   "placed": [
+    "Sir Hereward Wake",
+    "Bt"
+   ],
+   "how": "runs",
+   "span": "Sir Hereward Wake",
+   "right_item": false,
+   "after": [
+    [
+     "13th",
+     "a number or ordinal"
+    ],
+    [
+     "Bt",
+     "a second placed span"
+    ]
+   ],
+   "after_text": ", 13th Bt."
+  }
+ ],
+ "a_unseen_rows": [
+  {
+   "set": "0157",
+   "id": "r_frame_last_16",
+   "text": "What was the place of birth of Jan Lauwryn Krafft (I)?",
+   "subj": "Jan Lauwryn Krafft (I)",
+   "read": "acc0157_new_2026-12-24",
+   "seed": "jan lauwryn krafft",
+   "answer": null,
+   "turn": "refused | retrieval_exhausted",
+   "placed": [
+    "Jan Lauwryn Krafft"
+   ],
+   "how": "runs",
+   "span": "Jan Lauwryn Krafft",
+   "right_item": true,
+   "after": [],
+   "past": [
+    [
+     "I",
+     "read as the relation (a bracketed part)"
+    ]
+   ]
+  }
+ ],
+ "b_rows": [],
+ "d_rows": [],
+ "offline_differs": [],
+ "c": {
+  "people_with_a_page": {
+   "en": 1971781,
+   "fr": 1656219
+  },
+  "labels": {
+   "a bracketed part | en": 791,
+   "a bracketed part | fr": 806,
+   "a number or ordinal | en": 5481,
+   "a number or ordinal | en (roman / arabic)": {
+    "roman": 5340,
+    "arabic": 141
+   },
+   "a number or ordinal | fr": 3799,
+   "a number or ordinal | fr (roman / arabic)": {
+    "roman": 3681,
+    "arabic": 118
+   },
+   "an abbreviation with a period | en": 7622,
+   "an abbreviation with a period | fr": 3415
+  },
+  "placed": {
+   "a bracketed part | en": {
+    "(the whole label, end part kept, is a store label)": 200,
+    "several spans": 109,
+    "placed, the end left": 89,
+    "stopped by rule 7": 2
+   },
+   "a bracketed part | fr": {
+    "(the whole label, end part kept, is a store label)": 200,
+    "placed, the end left": 139,
+    "several spans": 58,
+    "stopped by rule 7": 3
+   },
+   "a number or ordinal | en": {
+    "placed whole": 200,
+    "(the whole label, end part kept, is a store label)": 200
+   },
+   "a number or ordinal | fr": {
+    "placed whole": 200,
+    "(the whole label, end part kept, is a store label)": 200
+   },
+   "an abbreviation with a period | en": {
+    "(the whole label, end part kept, is a store label)": 200,
+    "placed, the end left": 97,
+    "placed but its last period": 57,
+    "stopped by rule 7": 43,
+    "several spans": 2,
+    "nothing placed": 1
+   },
+   "an abbreviation with a period | fr": {
+    "(the whole label, end part kept, is a store label)": 200,
+    "placed, the end left": 81,
+    "placed but its last period": 70,
+    "stopped by rule 7": 48,
+    "nothing placed": 1
+   }
+  },
+  "examples": {
+   "a bracketed part | en": {
+    "several spans": [
+     {
+      "qid": "Q4153999",
+      "label": "Grigol Dadiani (Kolkhideli)",
+      "left": "Grigol Dadiani | Kolkhideli",
+      "placed": [
+       "Grigol Dadiani",
+       "Kolkhideli"
+      ]
+     },
+     {
+      "qid": "Q6188375",
+      "label": "Jesús Alejandro Gómez (Bolivian footballer)",
+      "left": "Jesús Alejandro Gómez | Bolivian",
+      "placed": [
+       "Jesús Alejandro Gómez",
+       "Bolivian"
+      ]
+     },
+     {
+      "qid": "Q1636768",
+      "label": "Ummanigash (son of Urtak)",
+      "left": "Ummanigash | Urtak",
+      "placed": [
+       "Ummanigash",
+       "Urtak"
+      ]
+     },
+     {
+      "qid": "Q133816095",
+      "label": "Wiesław Lewicki (Normal Country)",
+      "left": "Wiesław Lewicki | Normal Country",
+      "placed": [
+       "Wiesław Lewicki",
+       "Normal Country"
+      ]
+     },
+     {
+      "qid": "Q8258477",
+      "label": "Empress Liang (Emperor Huizong's wife)",
+      "left": "Empress Liang | Emperor Huizong's",
+      "placed": [
+       "Empress Liang",
+       "Emperor Huizong's"
+      ]
+     },
+     {
+      "qid": "Q311928",
+      "label": "Hilarion (Alfeyev)",
+      "left": "Hilarion | Alfeyev",
+      "placed": [
+       "Hilarion",
+       "Alfeyev"
+      ]
+     },
+     {
+      "qid": "Q98380754",
+      "label": "Thomas Ellis (Tuskegee Airman)",
+      "left": "Thomas Ellis | Tuskegee Airman",
+      "placed": [
+       "Thomas Ellis",
+       "Tuskegee Airman"
+      ]
+     },
+     {
+      "qid": "Q55637701",
+      "label": "William Coulter (Lord Provost)",
+      "left": "William Coulter | Lord Provost",
+      "placed": [
+       "William Coulter",
+       "Lord Provost"
+      ]
+     },
+     {
+      "qid": "Q4463268",
+      "label": "Tryphon (Turkestanov)",
+      "left": "Tryphon | Turkestanov",
+      "placed": [
+       "Tryphon",
+       "Turkestanov"
+      ]
+     },
+     {
+      "qid": "Q106963975",
+      "label": "Nabonassar (7th century BC)",
+      "left": "Nabonassar | 7th century BC",
+      "placed": [
+       "Nabonassar",
+       "7th century BC"
+      ]
+     },
+     {
+      "qid": "Q55627975",
+      "label": "Ottaviano Preconio (bishop of Cefalù)",
+      "left": "Ottaviano Preconio | bishop of Cefalù",
+      "placed": [
+       "Ottaviano Preconio",
+       "bishop of Cefalù"
+      ]
+     },
+     {
+      "qid": "Q21995164",
+      "label": "Jaswant Singh (Khoji)",
+      "left": "Jaswant Singh | Khoji",
+      "placed": [
+       "Jaswant Singh",
+       "Khoji"
+      ]
+     }
+    ],
+    "placed, the end left": [
+     {
+      "qid": "Q21980638",
+      "label": "Tommy Sale (rugby league)",
+      "left": " (rugby league)",
+      "placed": [
+       "Tommy Sale"
+      ]
+     },
+     {
+      "qid": "Q106828295",
+      "label": "Min Thu (minister)",
+      "left": " (minister)",
+      "placed": [
+       "Min Thu"
+      ]
+     },
+     {
+      "qid": "Q8267727",
+      "label": "Wang Wenhua (host)",
+      "left": " (host)",
+      "placed": [
+       "Wang Wenhua"
+      ]
+     },
+     {
+      "qid": "Q7155495",
+      "label": "Paulus van Hillegaert (I)",
+      "left": " (I)",
+      "placed": [
+       "Paulus van Hillegaert"
+      ]
+     },
+     {
+      "qid": "Q17086753",
+      "label": "Club Estación (minas lavalleja)",
+      "left": " (minas lavalleja)",
+      "placed": [
+       "Club Estación"
+      ]
+     },
+     {
+      "qid": "Q104722760",
+      "label": "Li Gang (politician, born 1965)",
+      "left": " (politician, born 1965)",
+      "placed": [
+       "Li Gang"
+      ]
+     },
+     {
+      "qid": "Q132084701",
+      "label": "Lin Ke (politician, born 1925)",
+      "left": " (politician, born 1925)",
+      "placed": [
+       "Lin Ke"
+      ]
+     },
+     {
+      "qid": "Q12728982",
+      "label": "George Motoi (1970–1997)",
+      "left": " (1970–1997)",
+      "placed": [
+       "George Motoi"
+      ]
+     },
+     {
+      "qid": "Q753407",
+      "label": "Atanas Uzunov (major)",
+      "left": " (major)",
+      "placed": [
+       "Atanas Uzunov"
+      ]
+     },
+     {
+      "qid": "Q74315389",
+      "label": "Shahidul Islam (academic)",
+      "left": " (academic)",
+      "placed": [
+       "Shahidul Islam"
+      ]
+     },
+     {
+      "qid": "Q35500274",
+      "label": "Charles Rathier (1747-1791)",
+      "left": " (1747-1791)",
+      "placed": [
+       "Charles Rathier"
+      ]
+     },
+     {
+      "qid": "Q41277362",
+      "label": "Jacob Franckaert (I)",
+      "left": " (I)",
+      "placed": [
+       "Jacob Franckaert"
+      ]
+     }
+    ],
+    "stopped by rule 7": [
+     {
+      "qid": "Q63618849",
+      "label": "Lida B. McMurry (1853-1942)",
+      "left": "McMurry | B",
+      "placed": []
+     },
+     {
+      "qid": "Q96343411",
+      "label": "Yitsḥaḳ Ḥayut (1660-1726)",
+      "left": "Yitsḥaḳ | Ḥayut",
+      "placed": []
+     }
+    ]
+   },
+   "a bracketed part | fr": {
+    "several spans": [
+     {
+      "qid": "Q166701",
+      "label": "Louis II (grand-duc de Hesse)",
+      "left": "Louis II | grand-duc de Hesse",
+      "placed": [
+       "Louis II",
+       "grand-duc de Hesse"
+      ]
+     },
+     {
+      "qid": "Q19629394",
+      "label": "Soriyovong (Ier)",
+      "left": "Soriyovong | Ier",
+      "placed": [
+       "Soriyovong",
+       "Ier"
+      ]
+     },
+     {
+      "qid": "Q2827702",
+      "label": "Ahmôsé (amiral de Thoutmôsis II)",
+      "left": "Ahmôsé | Thoutmôsis II",
+      "placed": [
+       "Ahmôsé",
+       "Thoutmôsis II"
+      ]
+     },
+     {
+      "qid": "Q55284020",
+      "label": "Batia Grossbard (nee Freidkes)",
+      "left": "Batia Grossbard | Freidkes",
+      "placed": [
+       "Batia Grossbard",
+       "Freidkes"
+      ]
+     },
+     {
+      "qid": "Q111209613",
+      "label": "José Gregorio Monagas (Venezuela)",
+      "left": "José Gregorio Monagas | Venezuela",
+      "placed": [
+       "José Gregorio Monagas",
+       "Venezuela"
+      ]
+     },
+     {
+      "qid": "Q104632261",
+      "label": "Samuel Swann (or Swan)",
+      "left": "Samuel Swann | Swan",
+      "placed": [
+       "Samuel Swann",
+       "Swan"
+      ]
+     },
+     {
+      "qid": "Q8068141",
+      "label": "Zeev (Yaakov Farkash)",
+      "left": "Zeev | Yaakov Farkash",
+      "placed": [
+       "Zeev",
+       "Yaakov Farkash"
+      ]
+     },
+     {
+      "qid": "Q3092253",
+      "label": "Fédéric I Morel (l'Ancien)",
+      "left": "Fédéric I Morel | l'Ancien",
+      "placed": [
+       "Fédéric I Morel",
+       "l'Ancien"
+      ]
+     },
+     {
+      "qid": "Q4766775",
+      "label": "Anna (femme d'Artabasde)",
+      "left": "Anna | Artabasde",
+      "placed": [
+       "Anna",
+       "Artabasde"
+      ]
+     },
+     {
+      "qid": "Q4202715",
+      "label": "Jonas (Igrouchkine)",
+      "left": "Jonas | Igrouchkine",
+      "placed": [
+       "Jonas",
+       "Igrouchkine"
+      ]
+     },
+     {
+      "qid": "Q3411596",
+      "label": "Porphyre (Baïraktaris)",
+      "left": "Porphyre | Baïraktaris",
+      "placed": [
+       "Porphyre",
+       "Baïraktaris"
+      ]
+     },
+     {
+      "qid": "Q2963140",
+      "label": "Chey Chettha VII (ou Chey Chettha V)",
+      "left": "Chey Chettha VII | Chey Chettha V",
+      "placed": [
+       "Chey Chettha VII",
+       "Chey Chettha V"
+      ]
+     }
+    ],
+    "placed, the end left": [
+     {
+      "qid": "Q5660145",
+      "label": "Harold Bradley (guitariste)",
+      "left": " (guitariste)",
+      "placed": [
+       "Harold Bradley"
+      ]
+     },
+     {
+      "qid": "Q114350084",
+      "label": "Serginho (football, 2001)",
+      "left": " (football, 2001)",
+      "placed": [
+       "Serginho"
+      ]
+     },
+     {
+      "qid": "Q79808854",
+      "label": "Emily (mannequin)",
+      "left": " (mannequin)",
+      "placed": [
+       "Emily"
+      ]
+     },
+     {
+      "qid": "Q118220308",
+      "label": "James Cuthbert (père)",
+      "left": " (père)",
+      "placed": [
+       "James Cuthbert"
+      ]
+     },
+     {
+      "qid": "Q56160727",
+      "label": "Roger Mortimer (mort en 1328)",
+      "left": " (mort en 1328)",
+      "placed": [
+       "Roger Mortimer"
+      ]
+     },
+     {
+      "qid": "Q134879453",
+      "label": "Lewis Black (homme d'affaires)",
+      "left": " (homme d'affaires)",
+      "placed": [
+       "Lewis Black"
+      ]
+     },
+     {
+      "qid": "Q104439977",
+      "label": "Dawn Richard (actrice)",
+      "left": " (actrice)",
+      "placed": [
+       "Dawn Richard"
+      ]
+     },
+     {
+      "qid": "Q109017534",
+      "label": "Blitz (graffeur)",
+      "left": " (graffeur)",
+      "placed": [
+       "Blitz"
+      ]
+     },
+     {
+      "qid": "Q134877113",
+      "label": "Daniel Barber (cyclisme)",
+      "left": " (cyclisme)",
+      "placed": [
+       "Daniel Barber"
+      ]
+     },
+     {
+      "qid": "Q3749938",
+      "label": "Francesco Durante (chirurgien)",
+      "left": " (chirurgien)",
+      "placed": [
+       "Francesco Durante"
+      ]
+     },
+     {
+      "qid": "Q11231642",
+      "label": "Mio (chanteuse)",
+      "left": " (chanteuse)",
+      "placed": [
+       "Mio"
+      ]
+     },
+     {
+      "qid": "Q5294772",
+      "label": "Donald Mackay (commerçant)",
+      "left": " (commerçant)",
+      "placed": [
+       "Donald Mackay"
+      ]
+     }
+    ],
+    "stopped by rule 7": [
+     {
+      "qid": "Q41883782",
+      "label": "Jean d'Angleterre (fils d'Édouard Ier)",
+      "left": "Ier | d'Édouard",
+      "placed": []
+     },
+     {
+      "qid": "Q66097243",
+      "label": "Olive Beken (Beken, A C,Meek, Olive)",
+      "left": "C | A",
+      "placed": []
+     },
+     {
+      "qid": "Q65560071",
+      "label": "Rose Zeller (Zeller, R. M. )",
+      "left": "M | R",
+      "placed": []
+     }
+    ]
+   },
+   "a number or ordinal | en": {
+    "placed whole": [
+     {
+      "qid": "Q16731510",
+      "label": "Leo Linbeck III",
+      "left": "",
+      "placed": [
+       "Leo Linbeck III"
+      ]
+     },
+     {
+      "qid": "Q5205395",
+      "label": "DJ Pain 1",
+      "left": "",
+      "placed": [
+       "DJ Pain 1"
+      ]
+     },
+     {
+      "qid": "Q2363513",
+      "label": "Talorgan I",
+      "left": "",
+      "placed": [
+       "Talorgan I"
+      ]
+     },
+     {
+      "qid": "Q6240693",
+      "label": "John I",
+      "left": "",
+      "placed": [
+       "John I"
+      ]
+     },
+     {
+      "qid": "Q335558",
+      "label": "Abu al-Abbas Ahmad II",
+      "left": "",
+      "placed": [
+       "Abu al-Abbas Ahmad II"
+      ]
+     },
+     {
+      "qid": "Q15265615",
+      "label": "John J. Donohue III",
+      "left": "",
+      "placed": [
+       "John J. Donohue III"
+      ]
+     },
+     {
+      "qid": "Q3028975",
+      "label": "Nasir ud din Muhammad Shah III",
+      "left": "",
+      "placed": [
+       "Nasir ud din Muhammad Shah III"
+      ]
+     },
+     {
+      "qid": "Q8077333",
+      "label": "Ælfwold III",
+      "left": "",
+      "placed": [
+       "Ælfwold III"
+      ]
+     },
+     {
+      "qid": "Q7440852",
+      "label": "Sean C",
+      "left": "",
+      "placed": [
+       "Sean C"
+      ]
+     },
+     {
+      "qid": "Q6346900",
+      "label": "Kahekili I",
+      "left": "",
+      "placed": [
+       "Kahekili I"
+      ]
+     },
+     {
+      "qid": "Q322163",
+      "label": "Nikare II",
+      "left": "",
+      "placed": [
+       "Nikare II"
+      ]
+     },
+     {
+      "qid": "Q6273620",
+      "label": "Jonathan L",
+      "left": "",
+      "placed": [
+       "Jonathan L"
+      ]
+     }
+    ]
+   },
+   "a number or ordinal | fr": {
+    "placed whole": [
+     {
+      "qid": "Q16731510",
+      "label": "Leo Linbeck III",
+      "left": "",
+      "placed": [
+       "Leo Linbeck III"
+      ]
+     },
+     {
+      "qid": "Q5205395",
+      "label": "DJ Pain 1",
+      "left": "",
+      "placed": [
+       "DJ Pain 1"
+      ]
+     },
+     {
+      "qid": "Q6240693",
+      "label": "John I",
+      "left": "",
+      "placed": [
+       "John I"
+      ]
+     },
+     {
+      "qid": "Q879130",
+      "label": "Khéty II",
+      "left": "",
+      "placed": [
+       "Khéty II"
+      ]
+     },
+     {
+      "qid": "Q6226577",
+      "label": "John Cokeworthy I",
+      "left": "",
+      "placed": [
+       "John Cokeworthy I"
+      ]
+     },
+     {
+      "qid": "Q15265615",
+      "label": "John J. Donohue III",
+      "left": "",
+      "placed": [
+       "John J. Donohue III"
+      ]
+     },
+     {
+      "qid": "Q8077333",
+      "label": "Ælfwold III",
+      "left": "",
+      "placed": [
+       "Ælfwold III"
+      ]
+     },
+     {
+      "qid": "Q7440852",
+      "label": "Sean C",
+      "left": "",
+      "placed": [
+       "Sean C"
+      ]
+     },
+     {
+      "qid": "Q6273620",
+      "label": "Jonathan L",
+      "left": "",
+      "placed": [
+       "Jonathan L"
+      ]
+     },
+     {
+      "qid": "Q8323299",
+      "label": "Claude Audran I",
+      "left": "",
+      "placed": [
+       "Claude Audran I"
+      ]
+     },
+     {
+      "qid": "Q951995",
+      "label": "K'inich K'an Joy Chitam II",
+      "left": "",
+      "placed": [
+       "K'inich K'an Joy Chitam II"
+      ]
+     },
+     {
+      "qid": "Q4758231",
+      "label": "Andrew Pendelton III",
+      "left": "",
+      "placed": [
+       "Andrew Pendelton III"
+      ]
+     }
+    ]
+   },
+   "an abbreviation with a period | en": {
+    "placed but its last period": [
+     {
+      "qid": "Q1702210",
+      "label": "John Wolfe Jr.",
+      "left": ".",
+      "placed": [
+       "John Wolfe Jr"
+      ]
+     },
+     {
+      "qid": "Q105675323",
+      "label": "Bob Ed Culver Jr.",
+      "left": ".",
+      "placed": [
+       "Bob Ed Culver Jr"
+      ]
+     },
+     {
+      "qid": "Q16238895",
+      "label": "Bob Isbister Jr.",
+      "left": ".",
+      "placed": [
+       "Bob Isbister Jr"
+      ]
+     },
+     {
+      "qid": "Q111011061",
+      "label": "Antonio Kho Jr.",
+      "left": ".",
+      "placed": [
+       "Antonio Kho Jr"
+      ]
+     },
+     {
+      "qid": "Q113641996",
+      "label": "M.H.",
+      "left": ".",
+      "placed": [
+       "M.H"
+      ]
+     },
+     {
+      "qid": "Q96575180",
+      "label": "Kary Vincent Jr.",
+      "left": ".",
+      "placed": [
+       "Kary Vincent Jr"
+      ]
+     },
+     {
+      "qid": "Q7106248",
+      "label": "Oscar Schmidt Jr.",
+      "left": ".",
+      "placed": [
+       "Oscar Schmidt Jr"
+      ]
+     },
+     {
+      "qid": "Q131037011",
+      "label": "Harry Mitts Jr.",
+      "left": ".",
+      "placed": [
+       "Harry Mitts Jr"
+      ]
+     },
+     {
+      "qid": "Q132747353",
+      "label": "Wade Mountfortt Jr.",
+      "left": ".",
+      "placed": [
+       "Wade Mountfortt Jr"
+      ]
+     },
+     {
+      "qid": "Q3186518",
+      "label": "José Perez Pombal Jr.",
+      "left": ".",
+      "placed": [
+       "José Perez Pombal Jr"
+      ]
+     },
+     {
+      "qid": "Q1937199",
+      "label": "Robert Arthur Jr.",
+      "left": ".",
+      "placed": [
+       "Robert Arthur Jr"
+      ]
+     },
+     {
+      "qid": "Q135193214",
+      "label": "Alvin Aaron Coffey Sr.",
+      "left": ".",
+      "placed": [
+       "Alvin Aaron Coffey Sr"
+      ]
+     }
+    ],
+    "placed, the end left": [
+     {
+      "qid": "Q8016462",
+      "label": "William P. Greene, Jr.",
+      "left": ", Jr.",
+      "placed": [
+       "William P. Greene"
+      ]
+     },
+     {
+      "qid": "Q7169863",
+      "label": "Perry O. Hooper, Sr.",
+      "left": ", Sr.",
+      "placed": [
+       "Perry O. Hooper"
+      ]
+     },
+     {
+      "qid": "Q123643529",
+      "label": "Alexander D. MacKerell, Jr.",
+      "left": ", Jr.",
+      "placed": [
+       "Alexander D. MacKerell"
+      ]
+     },
+     {
+      "qid": "Q16886028",
+      "label": "George Tandy, Jr.",
+      "left": ", Jr.",
+      "placed": [
+       "George Tandy"
+      ]
+     },
+     {
+      "qid": "Q6160106",
+      "label": "Jared Thompson, Jr.",
+      "left": ", Jr.",
+      "placed": [
+       "Jared Thompson"
+      ]
+     },
+     {
+      "qid": "Q5921670",
+      "label": "Howell Appling, Jr.",
+      "left": ", Jr.",
+      "placed": [
+       "Howell Appling"
+      ]
+     },
+     {
+      "qid": "Q18811147",
+      "label": "James H. Gray, Sr.",
+      "left": ", Sr.",
+      "placed": [
+       "James H. Gray"
+      ]
+     },
+     {
+      "qid": "Q5661751",
+      "label": "Harold McQueen, Jr.",
+      "left": ", Jr.",
+      "placed": [
+       "Harold McQueen"
+      ]
+     },
+     {
+      "qid": "Q6287553",
+      "label": "Joseph V. Gartlan, Jr.",
+      "left": ", Jr.",
+      "placed": [
+       "Joseph V. Gartlan"
+      ]
+     },
+     {
+      "qid": "Q7822299",
+      "label": "Tony Eury, Jr.",
+      "left": ", Jr.",
+      "placed": [
+       "Tony Eury"
+      ]
+     },
+     {
+      "qid": "Q6142674",
+      "label": "James S. Moose, Jr.",
+      "left": ", Jr.",
+      "placed": [
+       "James S. Moose"
+      ]
+     },
+     {
+      "qid": "Q10383384",
+      "label": "Joe Kendrick, Jr.",
+      "left": ", Jr.",
+      "placed": [
+       "Joe Kendrick"
+      ]
+     }
+    ],
+    "stopped by rule 7": [
+     {
+      "qid": "Q29452293",
+      "label": "George T. French Jr.",
+      "left": "George T. French | Jr",
+      "placed": []
+     },
+     {
+      "qid": "Q5294102",
+      "label": "Donald C. Clark Sr.",
+      "left": "Clark Sr | C",
+      "placed": []
+     },
+     {
+      "qid": "Q20985532",
+      "label": "Warren F. Miller, Jr.",
+      "left": "F. Miller | Warren",
+      "placed": []
+     },
+     {
+      "qid": "Q6077265",
+      "label": "Isaac W. Carpenter, Jr.",
+      "left": "Carpenter | W",
+      "placed": []
+     },
+     {
+      "qid": "Q6106177",
+      "label": "J. James Marzilli, Jr.",
+      "left": "J. James | Marzilli",
+      "placed": []
+     },
+     {
+      "qid": "Q20880584",
+      "label": "Daniel B. Burnett Jr.",
+      "left": "Burnett Jr | B",
+      "placed": []
+     },
+     {
+      "qid": "Q6260136",
+      "label": "John T. Wolfe Jr.",
+      "left": "Wolfe Jr | T",
+      "placed": []
+     },
+     {
+      "qid": "Q111982902",
+      "label": "Jeffrey J. Mims, Jr.",
+      "left": "Mims | J",
+      "placed": []
+     },
+     {
+      "qid": "Q635447",
+      "label": "William P. Curlin, Jr.",
+      "left": "Curlin | P",
+      "placed": []
+     },
+     {
+      "qid": "Q41517807",
+      "label": "Howard C. Nielson Jr.",
+      "left": "Howard C. Nielson | Jr",
+      "placed": []
+     },
+     {
+      "qid": "Q7296402",
+      "label": "Raven I. McDavid, Jr.",
+      "left": "Raven | I",
+      "placed": []
+     },
+     {
+      "qid": "Q4895736",
+      "label": "Berton E. Spivy, Jr.",
+      "left": "Spivy | E",
+      "placed": []
+     }
+    ],
+    "several spans": [
+     {
+      "qid": "Q7327130",
+      "label": "Richard Kogan, M.D.",
+      "left": "Richard Kogan | M.D",
+      "placed": [
+       "Richard Kogan",
+       "M.D"
+      ]
+     },
+     {
+      "qid": "Q26222212",
+      "label": "Leon deValinger, Jr.",
+      "left": "Leon | Valinger",
+      "placed": [
+       "Leon",
+       "Valinger"
+      ]
+     }
+    ],
+    "nothing placed": [
+     {
+      "qid": "Q5967831",
+      "label": "I.N.F.O.",
+      "left": "",
+      "placed": []
+     }
+    ]
+   },
+   "an abbreviation with a period | fr": {
+    "placed but its last period": [
+     {
+      "qid": "Q105675323",
+      "label": "Bob Ed Culver Jr.",
+      "left": ".",
+      "placed": [
+       "Bob Ed Culver Jr"
+      ]
+     },
+     {
+      "qid": "Q16238895",
+      "label": "Bob Isbister Jr.",
+      "left": ".",
+      "placed": [
+       "Bob Isbister Jr"
+      ]
+     },
+     {
+      "qid": "Q96575180",
+      "label": "Kary Vincent Jr.",
+      "left": ".",
+      "placed": [
+       "Kary Vincent Jr"
+      ]
+     },
+     {
+      "qid": "Q131037011",
+      "label": "Harry Mitts Jr.",
+      "left": ".",
+      "placed": [
+       "Harry Mitts Jr"
+      ]
+     },
+     {
+      "qid": "Q3186518",
+      "label": "José Perez Pombal Jr.",
+      "left": ".",
+      "placed": [
+       "José Perez Pombal Jr"
+      ]
+     },
+     {
+      "qid": "Q136695886",
+      "label": "Robert Edward Deziel Jr.",
+      "left": ".",
+      "placed": [
+       "Robert Edward Deziel Jr"
+      ]
+     },
+     {
+      "qid": "Q7905951",
+      "label": "V.I.C.",
+      "left": ".",
+      "placed": [
+       "V.I.C"
+      ]
+     },
+     {
+      "qid": "Q122954884",
+      "label": "James Pearce Jr.",
+      "left": ".",
+      "placed": [
+       "James Pearce Jr"
+      ]
+     },
+     {
+      "qid": "Q118278776",
+      "label": "Jason Marshall Jr.",
+      "left": ".",
+      "placed": [
+       "Jason Marshall Jr"
+      ]
+     },
+     {
+      "qid": "Q5508444",
+      "label": "Fulton Lewis Jr.",
+      "left": ".",
+      "placed": [
+       "Fulton Lewis Jr"
+      ]
+     },
+     {
+      "qid": "Q182834",
+      "label": "Fred Niblo Jr.",
+      "left": ".",
+      "placed": [
+       "Fred Niblo Jr"
+      ]
+     },
+     {
+      "qid": "Q5772437",
+      "label": "Clemente Estable.",
+      "left": ".",
+      "placed": [
+       "Clemente Estable"
+      ]
+     }
+    ],
+    "placed, the end left": [
+     {
+      "qid": "Q16886028",
+      "label": "George Tandy, Jr.",
+      "left": ", Jr.",
+      "placed": [
+       "George Tandy"
+      ]
+     },
+     {
+      "qid": "Q5921670",
+      "label": "Howell Appling, Jr.",
+      "left": ", Jr.",
+      "placed": [
+       "Howell Appling"
+      ]
+     },
+     {
+      "qid": "Q10383384",
+      "label": "Joe Kendrick, Jr.",
+      "left": ", Jr.",
+      "placed": [
+       "Joe Kendrick"
+      ]
+     },
+     {
+      "qid": "Q7793769",
+      "label": "Thomas Sancton, Sr.",
+      "left": ", Sr.",
+      "placed": [
+       "Thomas Sancton"
+      ]
+     },
+     {
+      "qid": "Q7944136",
+      "label": "Václav Milík, Sr.",
+      "left": ", Sr.",
+      "placed": [
+       "Václav Milík"
+      ]
+     },
+     {
+      "qid": "Q949883",
+      "label": "Michael Landon, Jr.",
+      "left": ", Jr.",
+      "placed": [
+       "Michael Landon"
+      ]
+     },
+     {
+      "qid": "Q110949226",
+      "label": "John Carter, Jr.",
+      "left": ", Jr.",
+      "placed": [
+       "John Carter"
+      ]
+     },
+     {
+      "qid": "Q4909378",
+      "label": "Bill Heindl, Jr.",
+      "left": ", Jr.",
+      "placed": [
+       "Bill Heindl"
+      ]
+     },
+     {
+      "qid": "Q1701097",
+      "label": "John Middleton Murry, Jr.",
+      "left": ", Jr.",
+      "placed": [
+       "John Middleton Murry"
+      ]
+     },
+     {
+      "qid": "Q6134009",
+      "label": "James Focht McClure, Jr.",
+      "left": ", Jr.",
+      "placed": [
+       "James Focht McClure"
+      ]
+     },
+     {
+      "qid": "Q5075951",
+      "label": "Charles C. Adams, Jr.",
+      "left": ", Jr.",
+      "placed": [
+       "Charles C. Adams"
+      ]
+     },
+     {
+      "qid": "Q1903623",
+      "label": "Martin Dies, Sr.",
+      "left": ", Sr.",
+      "placed": [
+       "Martin Dies"
+      ]
+     }
+    ],
+    "stopped by rule 7": [
+     {
+      "qid": "Q5294102",
+      "label": "Donald C. Clark Sr.",
+      "left": "Clark Sr | C",
+      "placed": []
+     },
+     {
+      "qid": "Q6260136",
+      "label": "John T. Wolfe Jr.",
+      "left": "Wolfe Jr | T",
+      "placed": []
+     },
+     {
+      "qid": "Q635447",
+      "label": "William P. Curlin, Jr.",
+      "left": "Curlin | P",
+      "placed": []
+     },
+     {
+      "qid": "Q7296402",
+      "label": "Raven I. McDavid, Jr.",
+      "left": "Raven | I",
+      "placed": []
+     },
+     {
+      "qid": "Q4895736",
+      "label": "Berton E. Spivy, Jr.",
+      "left": "Spivy | E",
+      "placed": []
+     },
+     {
+      "qid": "Q131137955",
+      "label": "Lucian D. Starke Jr.",
+      "left": "Lucian D. Starke | Jr",
+      "placed": []
+     },
+     {
+      "qid": "Q5717006",
+      "label": "Henry A. Miley, Jr.",
+      "left": "Henry | A",
+      "placed": []
+     },
+     {
+      "qid": "Q4723100",
+      "label": "Alfred M. Gray, Jr.",
+      "left": "M. Gray | Alfred",
+      "placed": []
+     },
+     {
+      "qid": "Q130384710",
+      "label": "J. J. Griffin Jr.",
+      "left": "J | J",
+      "placed": []
+     },
+     {
+      "qid": "Q106903772",
+      "label": "Edward B. McClain Jr.",
+      "left": "McClain Jr | B",
+      "placed": []
+     },
+     {
+      "qid": "Q6525479",
+      "label": "Leonard L. Northrup Jr.",
+      "left": "Northrup Jr | L",
+      "placed": []
+     },
+     {
+      "qid": "Q33111514",
+      "label": "Louis E. Beckman Jr.",
+      "left": "Louis E. Beckman | Jr",
+      "placed": []
+     }
+    ],
+    "nothing placed": [
+     {
+      "qid": "Q1820973",
+      "label": "L. R. Ford, Jr.",
+      "left": "",
+      "placed": []
+     }
+    ]
+   }
+  }
+ }
+}

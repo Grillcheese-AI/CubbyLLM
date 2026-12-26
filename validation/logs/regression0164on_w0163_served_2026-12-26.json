@@ -1,0 +1,63 @@
+{
+ "rows": 142,
+ "changed": 4,
+ "right lost": [],
+ "new wrong": [],
+ "unchanged": false,
+ "held": true,
+ "moves": [
+  {
+   "before": "refused, both shown",
+   "after": "answered right",
+   "cause": "the rule",
+   "rows": 3
+  },
+  {
+   "before": "refused subject_in_doubt",
+   "after": "a value from the side in doubt shown",
+   "cause": "the rule",
+   "rows": 1
+  }
+ ],
+ "changes": [
+  {
+   "id": "disagree_P569_009",
+   "subj": "Justus Esiri",
+   "before": "refused, both shown",
+   "after": "answered right",
+   "cause": "the rule",
+   "reason_before": "worlds_disagree",
+   "reason_after": null
+  },
+  {
+   "id": "disagree_P570_004",
+   "subj": "Hidesaburo Ueno",
+   "before": "refused, both shown",
+   "after": "answered right",
+   "cause": "the rule",
+   "reason_before": "worlds_disagree",
+   "reason_after": null
+  },
+  {
+   "id": "disagree_P570_006",
+   "subj": "Gerard Van Honthorst",
+   "before": "refused, both shown",
+   "after": "answered right",
+   "cause": "the rule",
+   "reason_before": "worlds_disagree",
+   "reason_after": null
+  },
+  {
+   "id": "doubt_007",
+   "subj": "Jalal Ud Din Khalji",
+   "before": "refused subject_in_doubt",
+   "after": "a value from the side in doubt shown",
+   "cause": "the rule",
+   "reason_before": "subject_in_doubt",
+   "reason_after": "worlds_disagree"
+  }
+ ],
+ "before": "acc0163_served_2026-12-26.jsonl",
+ "after": "reg0164_on_w0163served_2026-12-26.jsonl",
+ "rejected_subjects": 125
+}

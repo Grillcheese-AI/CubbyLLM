@@ -164,8 +164,11 @@ class CubbyBrain(BrainRoute):
         cortex = route["cortex"]
         from .reasoning import math_turn                 # order 0119 (CB_MATH_HELPER=1): explicit mathematics, found by
         maths = math_turn.answer(user_text) if math_turn.on() else None    # the grammar, goes to the helper, then the VM
+        from .worlds import request_world                # order 0145 (CB_REQUEST_KIND=1): imagine, make (the reality
+        kind, made = request_world.at_turn(self, user_text, feedback, maths)    # world's laws checked) or ask
         from .reasoning import premise                   # order 0135 (CB_PREMISE_CHECK=1): a stated premise the store
-        held = premise.turn(self, user_text, route, feedback) if premise.on() and maths is None else None   # does not confirm
+        held = made or (premise.turn(self, user_text, route, feedback) if premise.on() and maths is None   # does not
+                        and kind != "imagine" else None)    # confirm; never an imagined world's premise (0145)
         from .reasoning import claim_turn                # order 0017 (CB_CLAIM_CHECK=1): a claim asked to be agreed with
         held = held or (claim_turn.turn(self, user_text, route, feedback, dont_know)
                         if claim_turn.on() and maths is None else None)   # gets the ask loop's verdict on it
@@ -223,6 +226,7 @@ class CubbyBrain(BrainRoute):
             rec.update({"kind": f"plugin:{cortex}", "plugin": res.get("meta")})
 
         rec["route"] = route
+        rec.update({"request_kind": kind} if kind else {})    # order 0145: imagine, make or ask
         if agreed is not None:
             rec["premise"] = agreed["premise"]
         from .affect import stress_axis                  # order 0130 (CB_HPA=1): a program the VM caught, or a turn out of

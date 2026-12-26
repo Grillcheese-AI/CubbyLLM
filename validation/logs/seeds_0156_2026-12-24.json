@@ -1,0 +1,557 @@
+{
+ "strip": [
+  {
+   "set": "0152",
+   "id": "b_current_080",
+   "text": "What is the official language of The Gambia?",
+   "placed": "The Gambia",
+   "seed": "gambia",
+   "as_placed": {
+    "items": [
+     "Q1005",
+     "Q7735661"
+    ],
+    "n": 2,
+    "right": true
+   },
+   "stripped": {
+    "items": [
+     "Q1005",
+     "Q119294222",
+     "Q1227547",
+     "Q133500033",
+     "Q134558269"
+    ],
+    "n": 7,
+    "right": true
+   }
+  },
+  {
+   "set": "0152",
+   "id": "h_current_002",
+   "text": "Who is the head of state of The Gambia?",
+   "placed": "The Gambia",
+   "seed": "gambia",
+   "as_placed": {
+    "items": [
+     "Q1005",
+     "Q7735661"
+    ],
+    "n": 2,
+    "right": true
+   },
+   "stripped": {
+    "items": [
+     "Q1005",
+     "Q119294222",
+     "Q1227547",
+     "Q133500033",
+     "Q134558269"
+    ],
+    "n": 7,
+    "right": true
+   }
+  },
+  {
+   "set": "0154",
+   "id": "r_ordinal_27",
+   "text": "Quelle était la date de naissance de A. J. Cole III ?",
+   "placed": "A. J. Cole III",
+   "seed": "j cole iii",
+   "as_placed": {
+    "items": [
+     "Q67016852"
+    ],
+    "n": 1,
+    "right": true
+   },
+   "stripped": {
+    "items": [],
+    "n": 0,
+    "right": false
+   }
+  },
+  {
+   "set": "0154",
+   "id": "r_ordinal_37",
+   "text": "Quel était le lieu de naissance de A. Lee Bentley, III ?",
+   "placed": "A. Lee Bentley, III",
+   "seed": "lee bentley iii",
+   "as_placed": {
+    "items": [
+     "Q25755890"
+    ],
+    "n": 1,
+    "right": true
+   },
+   "stripped": {
+    "items": [],
+    "n": 0,
+    "right": false
+   }
+  },
+  {
+   "set": "0156",
+   "id": "r_control_00",
+   "text": "What was the place of birth of The Kiffness?",
+   "placed": "The Kiffness",
+   "seed": "kiffness",
+   "as_placed": {
+    "items": [
+     "Q106640586"
+    ],
+    "n": 1,
+    "right": true
+   },
+   "stripped": {
+    "items": [],
+    "n": 0,
+    "right": false
+   }
+  },
+  {
+   "set": "0156",
+   "id": "r_frame_first_03",
+   "text": "Quelle était la date de naissance de A. P. Barrett ?",
+   "placed": "A. P. Barrett",
+   "seed": "p barrett",
+   "as_placed": {
+    "items": [
+     "Q105545940"
+    ],
+    "n": 1,
+    "right": true
+   },
+   "stripped": {
+    "items": [],
+    "n": 0,
+    "right": false
+   }
+  },
+  {
+   "set": "0156",
+   "id": "r_frame_first_08",
+   "text": "What was the place of birth of An Zhaoqing?",
+   "placed": "An Zhaoqing",
+   "seed": "zhaoqing",
+   "as_placed": {
+    "items": [
+     "Q28410506"
+    ],
+    "n": 1,
+    "right": true
+   },
+   "stripped": {
+    "items": [
+     "Q113658971",
+     "Q16925698",
+     "Q45410599",
+     "Q45458344",
+     "Q45465824"
+    ],
+    "n": 9,
+    "right": false
+   }
+  },
+  {
+   "set": "0156",
+   "id": "r_frame_first_10",
+   "text": "What was the date of birth of A. Nesamony?",
+   "placed": "A. Nesamony",
+   "seed": "nesamony",
+   "as_placed": {
+    "items": [
+     "Q4648214"
+    ],
+    "n": 1,
+    "right": true
+   },
+   "stripped": {
+    "items": [],
+    "n": 0,
+    "right": false
+   }
+  },
+  {
+   "set": "0156",
+   "id": "r_frame_first_11",
+   "text": "Quelle était la date de naissance de A. Austin Tate ?",
+   "placed": "A. Austin Tate",
+   "seed": "austin tate",
+   "as_placed": {
+    "items": [
+     "Q4647533"
+    ],
+    "n": 1,
+    "right": true
+   },
+   "stripped": {
+    "items": [
+     "Q15994776"
+    ],
+    "n": 1,
+    "right": false
+   }
+  },
+  {
+   "set": "0156",
+   "id": "r_frame_first_13",
+   "text": "Quel était le lieu de naissance de A Nyein Phyu ?",
+   "placed": "A Nyein Phyu",
+   "seed": "nyein phyu",
+   "as_placed": {
+    "items": [
+     "Q84996373"
+    ],
+    "n": 1,
+    "right": true
+   },
+   "stripped": {
+    "items": [],
+    "n": 0,
+    "right": false
+   }
+  },
+  {
+   "set": "0156",
+   "id": "r_frame_first_15",
+   "text": "Quelle était la date de naissance de A. K. M. Rabiul Hassan ?",
+   "placed": "A. K. M. Rabiul Hassan",
+   "seed": "k m rabiul hassan",
+   "as_placed": {
+    "items": [
+     "Q121466588"
+    ],
+    "n": 1,
+    "right": true
+   },
+   "stripped": {
+    "items": [],
+    "n": 0,
+    "right": false
+   }
+  },
+  {
+   "set": "0156",
+   "id": "r_frame_first_17",
+   "text": "Quel était le lieu de naissance de A. B. Morris ?",
+   "placed": "A. B. Morris",
+   "seed": "b morris",
+   "as_placed": {
+    "items": [
+     "Q4647564"
+    ],
+    "n": 1,
+    "right": true
+   },
+   "stripped": {
+    "items": [
+     "Q4964812"
+    ],
+    "n": 1,
+    "right": false
+   }
+  }
+ ],
+ "stopped": [
+  {
+   "set": "0156",
+   "id": "r_made_00",
+   "cls": "made",
+   "text": "What was the place of birth of H. Fritz Dennerlein?",
+   "beside": [
+    "H. Fritz",
+    "Dennerlein"
+   ],
+   "read": [
+    {
+     "read": "acc0156_new_2026-12-24.jsonl",
+     "seed": null,
+     "walked": [],
+     "answer": null,
+     "reason": "no_plan",
+     "placed": "runs+stopped"
+    },
+    {
+     "read": "acc0156_base_2026-12-24.jsonl",
+     "seed": null,
+     "walked": [],
+     "answer": null,
+     "reason": "no_plan",
+     "placed": "runs+stopped"
+    }
+   ]
+  },
+  {
+   "set": "0156",
+   "id": "r_made_02",
+   "cls": "made",
+   "text": "What was the date of birth of F. William Froude?",
+   "beside": [
+    "William Froude",
+    "F"
+   ],
+   "read": [
+    {
+     "read": "acc0156_new_2026-12-24.jsonl",
+     "seed": null,
+     "walked": [],
+     "answer": null,
+     "reason": "no_plan",
+     "placed": "runs+stopped"
+    },
+    {
+     "read": "acc0156_base_2026-12-24.jsonl",
+     "seed": null,
+     "walked": [],
+     "answer": null,
+     "reason": "no_plan",
+     "placed": "runs+stopped"
+    }
+   ]
+  },
+  {
+   "set": "0156",
+   "id": "r_made_05",
+   "cls": "made",
+   "text": "Quel était le lieu de naissance de B. Michael Czerny ?",
+   "beside": [
+    "B. Michael",
+    "Czerny"
+   ],
+   "read": [
+    {
+     "read": "acc0156_new_2026-12-24.jsonl",
+     "seed": null,
+     "walked": [],
+     "answer": null,
+     "reason": "emit_error: unknown slot $N1",
+     "placed": "runs+stopped"
+    },
+    {
+     "read": "acc0156_base_2026-12-24.jsonl",
+     "seed": null,
+     "walked": [],
+     "answer": null,
+     "reason": "emit_error: unknown slot $N1",
+     "placed": "runs+stopped"
+    }
+   ]
+  },
+  {
+   "set": "0156",
+   "id": "r_made_07",
+   "cls": "made",
+   "text": "Quelle était la date de naissance de P. Egidio Vagnozzi ?",
+   "beside": [
+    "Egidio Vagnozzi",
+    "P"
+   ],
+   "read": [
+    {
+     "read": "acc0156_new_2026-12-24.jsonl",
+     "seed": null,
+     "walked": [],
+     "answer": null,
+     "reason": "emit_error: unknown slot $N1",
+     "placed": "runs+stopped"
+    },
+    {
+     "read": "acc0156_base_2026-12-24.jsonl",
+     "seed": null,
+     "walked": [],
+     "answer": null,
+     "reason": "emit_error: unknown slot $N1",
+     "placed": "runs+stopped"
+    }
+   ]
+  },
+  {
+   "set": "0156",
+   "id": "r_made_08",
+   "cls": "made",
+   "text": "What was the place of birth of M. Gunjan Walia?",
+   "beside": [
+    "Gunjan Walia",
+    "M"
+   ],
+   "read": [
+    {
+     "read": "acc0156_new_2026-12-24.jsonl",
+     "seed": "m",
+     "walked": [
+      "m"
+     ],
+     "answer": null,
+     "reason": "retrieval_exhausted",
+     "placed": "runs+stopped"
+    },
+    {
+     "read": "acc0156_base_2026-12-24.jsonl",
+     "seed": "m",
+     "walked": [
+      "m"
+     ],
+     "answer": null,
+     "reason": "retrieval_exhausted",
+     "placed": "runs+stopped"
+    }
+   ]
+  },
+  {
+   "set": "0156",
+   "id": "r_made_10",
+   "cls": "made",
+   "text": "What was the date of birth of T. Fred Gloden?",
+   "beside": [
+    "Fred Gloden",
+    "T"
+   ],
+   "read": [
+    {
+     "read": "acc0156_new_2026-12-24.jsonl",
+     "seed": null,
+     "walked": [],
+     "answer": null,
+     "reason": "no_plan",
+     "placed": "runs+stopped"
+    },
+    {
+     "read": "acc0156_base_2026-12-24.jsonl",
+     "seed": null,
+     "walked": [],
+     "answer": null,
+     "reason": "no_plan",
+     "placed": "runs+stopped"
+    }
+   ]
+  },
+  {
+   "set": "0156",
+   "id": "r_made_13",
+   "cls": "made",
+   "text": "Quel était le lieu de naissance de J. Pierre Perifel ?",
+   "beside": [
+    "Pierre Perifel",
+    "J"
+   ],
+   "read": [
+    {
+     "read": "acc0156_new_2026-12-24.jsonl",
+     "seed": null,
+     "walked": [],
+     "answer": null,
+     "reason": "no_plan",
+     "placed": "runs+stopped"
+    },
+    {
+     "read": "acc0156_base_2026-12-24.jsonl",
+     "seed": null,
+     "walked": [],
+     "answer": null,
+     "reason": "no_plan",
+     "placed": "runs+stopped"
+    }
+   ]
+  },
+  {
+   "set": "0156",
+   "id": "r_made_15",
+   "cls": "made",
+   "text": "Quelle était la date de naissance de M. Henri Laborit ?",
+   "beside": [
+    "Henri Laborit",
+    "M"
+   ],
+   "read": [
+    {
+     "read": "acc0156_new_2026-12-24.jsonl",
+     "seed": null,
+     "walked": [],
+     "answer": null,
+     "reason": "no_plan",
+     "placed": "runs+stopped"
+    },
+    {
+     "read": "acc0156_base_2026-12-24.jsonl",
+     "seed": null,
+     "walked": [],
+     "answer": null,
+     "reason": "no_plan",
+     "placed": "runs+stopped"
+    }
+   ]
+  },
+  {
+   "set": "0156",
+   "id": "r_made_16",
+   "cls": "made",
+   "text": "What was the place of birth of J. Manuele Spadi?",
+   "beside": [
+    "Manuele Spadi",
+    "J"
+   ],
+   "read": [
+    {
+     "read": "acc0156_new_2026-12-24.jsonl",
+     "seed": "j manuele spadi",
+     "walked": [
+      "j manuele spadi"
+     ],
+     "answer": null,
+     "reason": "retrieval_exhausted",
+     "placed": "runs+stopped"
+    },
+    {
+     "read": "acc0156_base_2026-12-24.jsonl",
+     "seed": "j manuele spadi",
+     "walked": [
+      "j manuele spadi"
+     ],
+     "answer": null,
+     "reason": "retrieval_exhausted",
+     "placed": "runs+stopped"
+    }
+   ]
+  },
+  {
+   "set": "0156",
+   "id": "r_made_18",
+   "cls": "made",
+   "text": "What was the date of birth of C. Abobker Elarbi?",
+   "beside": [
+    "Abobker Elarbi",
+    "C"
+   ],
+   "read": [
+    {
+     "read": "acc0156_new_2026-12-24.jsonl",
+     "seed": null,
+     "walked": [],
+     "answer": null,
+     "reason": "no_plan",
+     "placed": "runs+stopped"
+    },
+    {
+     "read": "acc0156_base_2026-12-24.jsonl",
+     "seed": null,
+     "walked": [],
+     "answer": null,
+     "reason": "no_plan",
+     "placed": "runs+stopped"
+    }
+   ]
+  }
+ ],
+ "counts": {
+  "0150 questions": 390,
+  "0152 placed names stripped": 2,
+  "0152 questions": 210,
+  "0153 questions": 240,
+  "0154 placed names stripped": 2,
+  "0154 questions": 300,
+  "0156 placed names stripped": 8,
+  "0156 questions": 360,
+  "0156 stopped": 10
+ }
+}

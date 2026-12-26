@@ -1,0 +1,48 @@
+{
+ "row": "served",
+ "preset": {
+  "preset": "cubby",
+  "label": "Cubby (base450m_cont, the voice talk adapter)",
+  "args": [
+   "--cubby450m",
+   "{models}/base450m_entity_0109",
+   "--emitter-adapter",
+   "{models}/emitter/cubby450m_s0_entity",
+   "--talk-adapter",
+   "{models}/emitter/cubby450m_s0_entity",
+   "--ask"
+  ],
+  "env": {
+   "CB_OPENER_VIEW": "1",
+   "CB_TALK_LINES": "1",
+   "CB_CUBBY_RECORD": "1",
+   "CB_CHAT_NO_LOOP": "1",
+   "CB_CHAT_ABILITIES": "1",
+   "CB_TALK_CHECKED": "1",
+   "CB_TALK_CAP": "1",
+   "CB_PREMISE_CHECK": "1",
+   "CB_NAP_WARMUP": "1"
+  },
+  "sha": "26af9d60415946ab6fb6171fd528be9c53180520a7436109775bf0c594d2447c"
+ },
+ "python": "venv-brain",
+ "version": "3.12.10 (tags/v3.12.10:0cc8128, Apr  8 2025, 12:21:36) [MSC v.1943 64 bit (AMD64)]",
+ "set_sha256": "cdfb3ef03742da9962ff58b40c8d480703c7ab3f3ecd19e3141fce3b4077a30b",
+ "commit": "19da99a29162c6a9f74b25d222325f2870b30a01",
+ "dirty": true,
+ "dirty_files": [
+  "?? validation/logs/cnt0162r_served_2026-12-25.chat.vault.jsonl",
+  "?? validation/logs/cnt0162r_served_2026-12-25.history.jsonl",
+  "?? validation/logs/cnt0162r_served_2026-12-25.jsonl",
+  "?? validation/logs/cnt0162r_served_2026-12-25.jsonl.booted.jsonl",
+  "?? validation/logs/cnt0162r_served_2026-12-25.meta.json"
+ ],
+ "flags": {
+  "CB_EVENT_WORDINGS": "1",
+  "CB_FIRST_ASK": "1",
+  "CB_PLACE_RELATION": "1",
+  "CB_PLACE_SUBJECT": "1",
+  "CB_STATEMENT_TIME": "1"
+ },
+ "started": "2026-12-25 22:16:16"
+}

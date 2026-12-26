@@ -1,0 +1,89 @@
+name,seshat_region,not_after,basis
+Afghanistan,Afghanistan,,Polaris's polities with id prefix af_ are all Afghanistan
+Armenia,Anatolia-Caucasus,,Polaris's polities with id prefix am_ are all Anatolia-Caucasus
+Austria,Central Europe,,Polaris's polities with id prefix at_ are all Central Europe
+Bangladesh,Eastern South Asia,,Polaris's polities with id prefix bd_ are all Eastern South Asia
+Bulgaria,Southeastern Europe,,Polaris's polities with id prefix bg_ are all Southeastern Europe
+Bolivia,Andes,,Polaris's polities with id prefix bo_ are all Andes
+Colombia,Caribbean,,Polaris's polities with id prefix co_ are all Caribbean
+Bohemia,Central Europe,,Polaris's polities with id prefix cz_ are all Central Europe; Bohemia is its historical name
+Czech,Central Europe,,Polaris's polities with id prefix cz_ are all Central Europe; Bohemia is its historical name
+Germany,Central Europe,,Polaris's polities with id prefix de_ are all Central Europe
+Algeria,Maghreb,,Polaris's polities with id prefix dz_ are all Maghreb
+Ecuador,Amazonia,,Polaris's polities with id prefix ec_ are all Amazonia
+Egypt,Northeast Africa,,Polaris's polities with id prefix eg_ are all Northeast Africa
+Eritrea,East Africa,,Polaris's polities with id prefix er_ are all East Africa
+Spain,Southern Europe,,Polaris's polities with id prefix es_ are all Southern Europe; Castile and Aragon are its kingdoms
+Castile,Southern Europe,,Polaris's polities with id prefix es_ are all Southern Europe; Castile and Aragon are its kingdoms
+Aragon,Southern Europe,,Polaris's polities with id prefix es_ are all Southern Europe; Castile and Aragon are its kingdoms
+Ethiopia,East Africa,,Polaris's polities with id prefix et_ are all East Africa; Abyssinia is its historical name
+Abyssinia,East Africa,,Polaris's polities with id prefix et_ are all East Africa; Abyssinia is its historical name
+France,Western Europe,,Polaris's polities with id prefix fr_ are all Western Europe
+England,Western Europe,New,Polaris's polities with id prefix gb_ are all Western Europe
+Scotland,Western Europe,New,Polaris's polities with id prefix gb_ are all Western Europe
+Britain,Western Europe,New,Polaris's polities with id prefix gb_ are all Western Europe
+Wales,Western Europe,New South,Polaris's polities with id prefix gb_ are all Western Europe
+Ghana,West Africa,,Polaris's polities with id prefix gh_ are all West Africa
+Greece,Southeastern Europe,,Polaris's polities with id prefix gr_ are all Southeastern Europe
+Guatemala,Mexico,,Polaris's polities with id prefix gt_ are all Mexico
+Hungary,Central Europe,,Polaris's polities with id prefix hu_ are all Central Europe
+Indonesia,Maritime Southeast Asia,,Polaris's polities with id prefix id_ are all Maritime Southeast Asia; Java and Sumatra are its islands
+Java,Maritime Southeast Asia,,Polaris's polities with id prefix id_ are all Maritime Southeast Asia; Java and Sumatra are its islands
+Sumatra,Maritime Southeast Asia,,Polaris's polities with id prefix id_ are all Maritime Southeast Asia; Java and Sumatra are its islands
+Israel,Levant,,Polaris's polities with id prefix il_ are all Levant; Judea is its historical name
+Judea,Levant,,Polaris's polities with id prefix il_ are all Levant; Judea is its historical name
+Iran,Iran,,Polaris's polities with id prefix ir_ are all Iran; Persia is its historical name
+Persia,Iran,,Polaris's polities with id prefix ir_ are all Iran; Persia is its historical name
+Iceland,Northern Europe,,Polaris's polities with id prefix is_ are all Northern Europe
+Italy,Southern Europe,,Polaris's polities with id prefix it_ are all Southern Europe
+Japan,Northeast Asia,,Polaris's polities with id prefix jp_ are all Northeast Asia
+Kyrgyzstan,Turkestan,,"Polaris's polities with id prefixes kg_, kz_, tj_, tm_ and uz_ are all Turkestan"
+Kazakhstan,Turkestan,,"Polaris's polities with id prefixes kg_, kz_, tj_, tm_ and uz_ are all Turkestan"
+Tajikistan,Turkestan,,"Polaris's polities with id prefixes kg_, kz_, tj_, tm_ and uz_ are all Turkestan"
+Turkmenistan,Turkestan,,"Polaris's polities with id prefixes kg_, kz_, tj_, tm_ and uz_ are all Turkestan"
+Uzbekistan,Turkestan,,"Polaris's polities with id prefixes kg_, kz_, tj_, tm_ and uz_ are all Turkestan"
+Turkestan,Turkestan,,"Polaris's polities with id prefixes kg_, kz_, tj_, tm_ and uz_ are all Turkestan"
+Cambodia,Mainland Southeast Asia,,Polaris's polities with id prefix kh_ are all Mainland Southeast Asia
+Kampuchea,Mainland Southeast Asia,,Polaris's polities with id prefix kh_ are all Mainland Southeast Asia
+Lebanon,Levant,,Polaris's polities with id prefixes lb_ and sy_ are all Levant
+Syria,Levant,,Polaris's polities with id prefixes lb_ and sy_ are all Levant
+Burma,Mainland Southeast Asia,,Polaris's polities with id prefixes mm_ and th_ are all Mainland Southeast Asia; Burma and Siam are their historical names
+Myanmar,Mainland Southeast Asia,,Polaris's polities with id prefixes mm_ and th_ are all Mainland Southeast Asia; Burma and Siam are their historical names
+Thailand,Mainland Southeast Asia,,Polaris's polities with id prefixes mm_ and th_ are all Mainland Southeast Asia; Burma and Siam are their historical names
+Siam,Mainland Southeast Asia,,Polaris's polities with id prefixes mm_ and th_ are all Mainland Southeast Asia; Burma and Siam are their historical names
+Mongolia,Mongolia,,Polaris's polities with id prefix mn_ are all Mongolia
+Mexico,Mexico,New,Polaris's polities with id prefix mx_ are all Mexico
+Malaysia,Maritime Southeast Asia,,Polaris's polities with id prefix my_ are all Maritime Southeast Asia
+Malaya,Maritime Southeast Asia,,Polaris's polities with id prefix my_ are all Maritime Southeast Asia
+Netherlands,Western Europe,,Polaris's polities with id prefix nl_ are all Western Europe
+Holland,Western Europe,,Polaris's polities with id prefix nl_ are all Western Europe
+Norway,Northern Europe,,Polaris's polities with id prefix no_ are all Northern Europe
+Oman,Arabia,,Polaris's polities with id prefixes om_ and ye_ are all Arabia
+Yemen,Arabia,,Polaris's polities with id prefixes om_ and ye_ are all Arabia
+Panama,Caribbean,,Polaris's polities with id prefix pa_ are all Caribbean
+Peru,Andes,,Polaris's polities with id prefix pe_ are all Andes
+Papua,New Guinea,,Polaris's polities with id prefix pg_ are all New Guinea
+Pakistan,Pakistan,,Polaris's polities with id prefix pk_ are all Pakistan; Sind is its province
+Sind,Pakistan,,Polaris's polities with id prefix pk_ are all Pakistan; Sind is its province
+Portugal,Southern Europe,,Polaris's polities with id prefix pt_ are all Southern Europe
+Rwanda,East Africa,,Polaris's polities with id prefix rw_ are all East Africa
+Sudan,Northeast Africa,,Polaris's polities with id prefix sd_ are all Northeast Africa; Nubia is its historical name
+Nubia,Northeast Africa,,Polaris's polities with id prefix sd_ are all Northeast Africa; Nubia is its historical name
+Somalia,East Africa,,Polaris's polities with id prefix so_ are all East Africa
+Sri Lanka,Sri Lanka,,the Seshat region's own name; Ceylon is its historical name
+Ceylon,Sri Lanka,,the Seshat region's own name; Ceylon is its historical name
+Anatolia,Anatolia-Caucasus,,Polaris's polities with id prefix tr_ are all Anatolia-Caucasus
+Turkey,Anatolia-Caucasus,,Polaris's polities with id prefix tr_ are all Anatolia-Caucasus
+Tanzania,East Africa,,Polaris's polities with id prefix tz_ are all East Africa
+Zanzibar,East Africa,,Polaris's polities with id prefix tz_ are all East Africa
+Ukraine,Eastern Europe,,Polaris's polities with id prefix ua_ are all Eastern Europe
+Mesopotamia,Mesopotamia,,the Seshat region's own name
+Levant,Levant,,the Seshat region's own name
+Arabia,Arabia,,the Seshat region's own name
+Maghreb,Maghreb,,the Seshat region's own name
+Sahel,Sahel,,the Seshat region's own name
+Siberia,Siberia,,the Seshat region's own name
+Polynesia,Polynesia,,the Seshat region's own name
+Amazonia,Amazonia,,the Seshat region's own name
+Andes,Andes,,the Seshat region's own name
+Mississippi,Mississippi Basin,,the Seshat region's own name

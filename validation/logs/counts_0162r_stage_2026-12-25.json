@@ -1,0 +1,2625 @@
+{
+ "stage": {
+  "arm": "stage",
+  "rows": 375,
+  "classes": {
+   "birthday_what": {
+    "0160": {
+     "refused retrieval_exhausted": 19,
+     "refused placement_stopped": 1
+    },
+    "0162": {
+     "right": 20
+    }
+   },
+   "birthday_when": {
+    "0160": {
+     "refused retrieval_exhausted": 20
+    },
+    "0162": {
+     "right": 19,
+     "shown in a refusal": 1
+    }
+   },
+   "birthplace_of": {
+    "0160": {
+     "right": 20
+    },
+    "0162": {
+     "right": 20
+    }
+   },
+   "birthplace_poss": {
+    "0160": {
+     "refused retrieval_exhausted": 16,
+     "refused plan_does_not_cover_question": 4
+    },
+    "0162": {
+     "right": 17,
+     "refused retrieval_exhausted": 1,
+     "refused plan_does_not_cover_question": 2
+    }
+   },
+   "ctl_en": {
+    "0160": {
+     "right": 18,
+     "refused no_statement": 1,
+     "changed": 1
+    },
+    "0162": {
+     "right": 18,
+     "refused no_statement": 1,
+     "changed": 1
+    }
+   },
+   "ctl_fr": {
+    "0160": {
+     "right": 20
+    },
+    "0162": {
+     "right": 20
+    }
+   },
+   "dob_poss": {
+    "0160": {
+     "refused retrieval_exhausted": 20
+    },
+    "0162": {
+     "right": 20
+    }
+   },
+   "f_annee": {
+    "0160": {
+     "right": 15
+    },
+    "0162": {
+     "right": 15
+    }
+   },
+   "f_decede": {
+    "0160": {
+     "right": 15
+    },
+    "0162": {
+     "right": 15
+    }
+   },
+   "f_estceque": {
+    "0160": {
+     "right": 15
+    },
+    "0162": {
+     "right": 15
+    }
+   },
+   "f_natale": {
+    "0160": {
+     "right": 14,
+     "shown in a refusal": 1
+    },
+    "0162": {
+     "right": 14,
+     "shown in a refusal": 1
+    }
+   },
+   "f_ou_fin": {
+    "0160": {
+     "right": 14,
+     "changed": 1
+    },
+    "0162": {
+     "right": 14,
+     "changed": 1
+    }
+   },
+   "f_pass": {
+    "0160": {
+     "right": 15
+    },
+    "0162": {
+     "right": 15
+    }
+   },
+   "f_ville": {
+    "0160": {
+     "right": 15
+    },
+    "0162": {
+     "right": 15
+    }
+   },
+   "kill_s_born_where": {
+    "0160": {
+     "refused ambiguous_relation": 3
+    },
+    "0162": {
+     "refused ambiguous_relation": 3
+    }
+   },
+   "kill_when_born": {
+    "0160": {
+     "refused time_mismatch": 3
+    },
+    "0162": {
+     "refused time_mismatch": 3
+    }
+   },
+   "kill_when_dies": {
+    "0160": {
+     "refused time_mismatch": 3
+    },
+    "0162": {
+     "refused time_mismatch": 3
+    }
+   },
+   "kill_when_will_born": {
+    "0160": {
+     "refused time_mismatch": 3
+    },
+    "0162": {
+     "refused time_mismatch": 3
+    }
+   },
+   "kill_when_will_die": {
+    "0160": {
+     "refused time_mismatch": 3
+    },
+    "0162": {
+     "refused time_mismatch": 3
+    }
+   },
+   "kill_where_born": {
+    "0160": {
+     "refused time_mismatch": 3
+    },
+    "0162": {
+     "refused time_mismatch": 3
+    }
+   },
+   "kill_where_dies": {
+    "0160": {
+     "refused time_mismatch": 3
+    },
+    "0162": {
+     "refused time_mismatch": 3
+    }
+   },
+   "kill_where_s_born": {
+    "0160": {
+     "refused time_mismatch": 3
+    },
+    "0162": {
+     "refused time_mismatch": 3
+    }
+   },
+   "kill_where_will_born": {
+    "0160": {
+     "refused time_mismatch": 3
+    },
+    "0162": {
+     "refused time_mismatch": 3
+    }
+   },
+   "kill_where_will_die": {
+    "0160": {
+     "refused time_mismatch": 3
+    },
+    "0162": {
+     "refused time_mismatch": 3
+    }
+   },
+   "pob_poss": {
+    "0160": {
+     "right": 20
+    },
+    "0162": {
+     "right": 20
+    }
+   },
+   "unseen | en | On what date was {S} born?": {
+    "0160": {
+     "refused no_plan": 10
+    },
+    "0162": {
+     "refused no_plan": 10
+    }
+   },
+   "unseen | en | What was {S}'s birthplace?": {
+    "0160": {
+     "refused retrieval_exhausted": 10
+    },
+    "0162": {
+     "right": 8,
+     "refused plan_does_not_cover_question": 2
+    }
+   },
+   "unseen | en | What was {S}'s date of death?": {
+    "0160": {
+     "refused retrieval_exhausted": 8,
+     "refused emit_error: unknown slot $N1": 2
+    },
+    "0162": {
+     "right": 9,
+     "refused emit_error: unknown slot $N1": 1
+    }
+   },
+   "unseen | fr | En quelle année {S} est-il né ?": {
+    "0160": {
+     "refused no_plan": 10
+    },
+    "0162": {
+     "refused no_plan": 10
+    }
+   },
+   "unseen | fr | Quand est décédé {S} ?": {
+    "0160": {
+     "refused no_plan": 6,
+     "refused emit_error: unknown slot $N1": 1,
+     "refused plan_does_not_cover_question": 3
+    },
+    "0162": {
+     "refused no_plan": 6,
+     "refused emit_error: unknown slot $N1": 1,
+     "refused plan_does_not_cover_question": 3
+    }
+   },
+   "unseen | fr | Quelle est la date de décès de {S} ?": {
+    "0160": {
+     "refused no_plan": 5,
+     "right": 4,
+     "refused emit_error: unknown slot $N1": 1
+    },
+    "0162": {
+     "refused no_plan": 5,
+     "right": 4,
+     "refused emit_error: unknown slot $N1": 1
+    }
+   },
+   "unseen | fr | Quelle est la ville de naissance de {S} ?": {
+    "0160": {
+     "right": 10
+    },
+    "0162": {
+     "right": 10
+    }
+   },
+   "unseen | fr | {S} est mort où ?": {
+    "0160": {
+     "refused retrieval_exhausted": 7,
+     "refused no_plan": 3
+    },
+    "0162": {
+     "refused retrieval_exhausted": 7,
+     "refused no_plan": 3
+    }
+   }
+  },
+  "first 60": {
+   "right 0160": 0,
+   "right 0162": 59,
+   "of": 60
+  },
+  "unknown slot rows of 0160": {
+   "unseen_01_001": {
+    "0162": "refused emit_error: unknown slot $N1",
+    "reason": "emit_error: unknown slot $N1"
+   },
+   "unseen_04_003": {
+    "0162": "refused emit_error: unknown slot $N1",
+    "reason": "emit_error: unknown slot $N1"
+   },
+   "unseen_05_003": {
+    "0162": "refused emit_error: unknown slot $N1",
+    "reason": "emit_error: unknown slot $N1"
+   },
+   "unseen_05_007": {
+    "0162": "right",
+    "reason": null
+   }
+  },
+  "kills 0160": [],
+  "kills 0162": [],
+  "right gained": 93,
+  "right lost": [],
+  "shown, not the store's 0162": [
+   {
+    "id": "birthday_when_014",
+    "values": [
+     "1917-12-06",
+     "1917-02-06"
+    ],
+    "at": [
+     "right",
+     "changed"
+    ],
+    "reason": "ambiguous_hop"
+   },
+   {
+    "id": "f_natale_003",
+    "values": [
+     "Bergen",
+     "Bergen Municipality"
+    ],
+    "at": [
+     "right",
+     "changed"
+    ],
+    "reason": "ambiguous_hop"
+   }
+  ],
+  "changed": [
+   {
+    "id": "birthday_what_000",
+    "cls": "birthday_what",
+    "text": "What is Vincent Fago's birthday?",
+    "0160": "refused retrieval_exhausted",
+    "0162": "right",
+    "0160 turn": {
+     "reason": "retrieval_exhausted",
+     "plan": [
+      "date of birth"
+     ],
+     "seed": "Vincent Fago",
+     "verified": false
+    },
+    "0162 turn": {
+     "plan": [
+      "date of birth"
+     ],
+     "seed": "vincent fago",
+     "answer": "1914-11-28",
+     "verified": true
+    }
+   },
+   {
+    "id": "birthday_what_001",
+    "cls": "birthday_what",
+    "text": "What is Jordan Harrod's birthday?",
+    "0160": "refused retrieval_exhausted",
+    "0162": "right",
+    "0160 turn": {
+     "reason": "retrieval_exhausted",
+     "plan": [
+      "date of birth"
+     ],
+     "seed": "Jordan Harrod",
+     "verified": false
+    },
+    "0162 turn": {
+     "plan": [
+      "date of birth"
+     ],
+     "seed": "jordan harrod",
+     "answer": "1996-07-10",
+     "verified": true
+    }
+   },
+   {
+    "id": "birthday_what_002",
+    "cls": "birthday_what",
+    "text": "What is Dallas Bartley's birthday?",
+    "0160": "refused retrieval_exhausted",
+    "0162": "right",
+    "0160 turn": {
+     "reason": "retrieval_exhausted",
+     "plan": [
+      "date of birth"
+     ],
+     "seed": "Dallas Bartley",
+     "verified": false
+    },
+    "0162 turn": {
+     "plan": [
+      "date of birth"
+     ],
+     "seed": "dallas bartley",
+     "answer": "1916-09-15",
+     "verified": true
+    }
+   },
+   {
+    "id": "birthday_what_003",
+    "cls": "birthday_what",
+    "text": "What is Emma Krogh's birthday?",
+    "0160": "refused retrieval_exhausted",
+    "0162": "right",
+    "0160 turn": {
+     "reason": "retrieval_exhausted",
+     "plan": [
+      "date of birth"
+     ],
+     "seed": "Emma Krogh",
+     "verified": false
+    },
+    "0162 turn": {
+     "plan": [
+      "date of birth"
+     ],
+     "seed": "emma krogh",
+     "answer": "1874-10-25",
+     "verified": true
+    }
+   },
+   {
+    "id": "birthday_what_004",
+    "cls": "birthday_what",
+    "text": "What is Mathias Fredriksson's birthday?",
+    "0160": "refused retrieval_exhausted",
+    "0162": "right",
+    "0160 turn": {
+     "reason": "retrieval_exhausted",
+     "plan": [
+      "date of birth"
+     ],
+     "seed": "Mathias Fredriksson",
+     "verified": false
+    },
+    "0162 turn": {
+     "plan": [
+      "date of birth"
+     ],
+     "seed": "mathias fredriksson",
+     "answer": "1973-02-11",
+     "verified": true
+    }
+   },
+   {
+    "id": "birthday_what_005",
+    "cls": "birthday_what",
+    "text": "What is Manuel Jordão's birthday?",
+    "0160": "refused retrieval_exhausted",
+    "0162": "right",
+    "0160 turn": {
+     "reason": "retrieval_exhausted",
+     "plan": [
+      "date of birth"
+     ],
+     "seed": "Manuel Jordão",
+     "verified": false
+    },
+    "0162 turn": {
+     "plan": [
+      "date of birth"
+     ],
+     "seed": "manuel jordão",
+     "answer": "1921-11-05",
+     "verified": true
+    }
+   },
+   {
+    "id": "birthday_what_006",
+    "cls": "birthday_what",
+    "text": "What is Scott Drew's birthday?",
+    "0160": "refused retrieval_exhausted",
+    "0162": "right",
+    "0160 turn": {
+     "reason": "retrieval_exhausted",
+     "plan": [
+      "date of birth"
+     ],
+     "seed": "Scott Drew",
+     "verified": false
+    },
+    "0162 turn": {
+     "plan": [
+      "date of birth"
+     ],
+     "seed": "scott drew",
+     "answer": "1970-10-23",
+     "verified": true
+    }
+   },
+   {
+    "id": "birthday_what_007",
+    "cls": "birthday_what",
+    "text": "What is Grégoire Balland's birthday?",
+    "0160": "refused retrieval_exhausted",
+    "0162": "right",
+    "0160 turn": {
+     "reason": "retrieval_exhausted",
+     "plan": [
+      "date of birth"
+     ],
+     "seed": "Grégoire Balland",
+     "verified": false
+    },
+    "0162 turn": {
+     "plan": [
+      "date of birth"
+     ],
+     "seed": "grégoire balland",
+     "answer": "1967-11-15",
+     "verified": true
+    }
+   },
+   {
+    "id": "birthday_what_008",
+    "cls": "birthday_what",
+    "text": "What is Kyle Krone's birthday?",
+    "0160": "refused retrieval_exhausted",
+    "0162": "right",
+    "0160 turn": {
+     "reason": "retrieval_exhausted",
+     "plan": [
+      "date of birth"
+     ],
+     "seed": "Kyle Krone",
+     "verified": false
+    },
+    "0162 turn": {
+     "plan": [
+      "date of birth"
+     ],
+     "seed": "kyle krone",
+     "answer": "1983-12-30",
+     "verified": true
+    }
+   },
+   {
+    "id": "birthday_what_009",
+    "cls": "birthday_what",
+    "text": "What is Cory Parr's birthday?",
+    "0160": "refused retrieval_exhausted",
+    "0162": "right",
+    "0160 turn": {
+     "reason": "retrieval_exhausted",
+     "plan": [
+      "date of birth"
+     ],
+     "seed": "Cory Parr",
+     "verified": false
+    },
+    "0162 turn": {
+     "plan": [
+      "date of birth"
+     ],
+     "seed": "cory parr",
+     "answer": "1987-11-02",
+     "verified": true
+    }
+   },
+   {
+    "id": "birthday_what_010",
+    "cls": "birthday_what",
+    "text": "What is Tom Ryman's birthday?",
+    "0160": "refused retrieval_exhausted",
+    "0162": "right",
+    "0160 turn": {
+     "reason": "retrieval_exhausted",
+     "plan": [
+      "date of birth"
+     ],
+     "seed": "Tom Ryman",
+     "verified": false
+    },
+    "0162 turn": {
+     "plan": [
+      "date of birth"
+     ],
+     "seed": "tom ryman",
+     "answer": "1841-10-12",
+     "verified": true
+    }
+   },
+   {
+    "id": "birthday_what_011",
+    "cls": "birthday_what",
+    "text": "What is Serena Cole's birthday?",
+    "0160": "refused retrieval_exhausted",
+    "0162": "right",
+    "0160 turn": {
+     "reason": "retrieval_exhausted",
+     "plan": [
+      "date of birth"
+     ],
+     "seed": "Serena Cole",
+     "verified": false
+    },
+    "0162 turn": {
+     "plan": [
+      "date of birth"
+     ],
+     "seed": "serena cole",
+     "answer": "2004-06-26",
+     "verified": true
+    }
+   },
+   {
+    "id": "birthday_what_012",
+    "cls": "birthday_what",
+    "text": "What is Dee Doocey's birthday?",
+    "0160": "refused retrieval_exhausted",
+    "0162": "right",
+    "0160 turn": {
+     "reason": "retrieval_exhausted",
+     "plan": [
+      "date of birth"
+     ],
+     "seed": "Dee Doocey",
+     "verified": false
+    },
+    "0162 turn": {
+     "plan": [
+      "date of birth"
+     ],
+     "seed": "dee doocey",
+     "answer": "1948-05-02",
+     "verified": true
+    }
+   },
+   {
+    "id": "birthday_what_013",
+    "cls": "birthday_what",
+    "text": "What is James Tinn's birthday?",
+    "0160": "refused retrieval_exhausted",
+    "0162": "right",
+    "0160 turn": {
+     "reason": "retrieval_exhausted",
+     "plan": [
+      "date of birth"
+     ],
+     "seed": "James Tinn",
+     "verified": false
+    },
+    "0162 turn": {
+     "plan": [
+      "date of birth"
+     ],
+     "seed": "james tinn",
+     "answer": "1922-08-23",
+     "verified": true
+    }
+   },
+   {
+    "id": "birthday_what_014",
+    "cls": "birthday_what",
+    "text": "What is Morgan Berthet's birthday?",
+    "0160": "refused retrieval_exhausted",
+    "0162": "right",
+    "0160 turn": {
+     "reason": "retrieval_exhausted",
+     "plan": [
+      "date of birth"
+     ],
+     "seed": "Morgan Berthet",
+     "verified": false
+    },
+    "0162 turn": {
+     "plan": [
+      "date of birth"
+     ],
+     "seed": "morgan berthet",
+     "answer": "1985-07-25",
+     "verified": true
+    }
+   },
+   {
+    "id": "birthday_what_015",
+    "cls": "birthday_what",
+    "text": "What is Anita Shapira's birthday?",
+    "0160": "refused retrieval_exhausted",
+    "0162": "right",
+    "0160 turn": {
+     "reason": "retrieval_exhausted",
+     "plan": [
+      "date of birth"
+     ],
+     "seed": "Anita Shapira",
+     "verified": false
+    },
+    "0162 turn": {
+     "plan": [
+      "date of birth"
+     ],
+     "seed": "anita shapira",
+     "answer": "1940-03-25",
+     "verified": true
+    }
+   },
+   {
+    "id": "birthday_what_016",
+    "cls": "birthday_what",
+    "text": "What is Vasile Ursu's birthday?",
+    "0160": "refused retrieval_exhausted",
+    "0162": "right",
+    "0160 turn": {
+     "reason": "retrieval_exhausted",
+     "plan": [
+      "date of birth"
+     ],
+     "seed": "Vasile Ursu",
+     "verified": false
+    },
+    "0162 turn": {
+     "plan": [
+      "date of birth"
+     ],
+     "seed": "vasile ursu",
+     "answer": "1948-08-01",
+     "verified": true
+    }
+   },
+   {
+    "id": "birthday_what_017",
+    "cls": "birthday_what",
+    "text": "What is Fedor Serbinenko's birthday?",
+    "0160": "refused retrieval_exhausted",
+    "0162": "right",
+    "0160 turn": {
+     "reason": "retrieval_exhausted",
+     "plan": [
+      "date of birth"
+     ],
+     "seed": "Fedor Serbinenko",
+     "verified": false
+    },
+    "0162 turn": {
+     "plan": [
+      "date of birth"
+     ],
+     "seed": "fedor serbinenko",
+     "answer": "1928-05-24",
+     "verified": true
+    }
+   },
+   {
+    "id": "birthday_what_018",
+    "cls": "birthday_what",
+    "text": "What is Said Bayazid's birthday?",
+    "0160": "refused retrieval_exhausted",
+    "0162": "right",
+    "0160 turn": {
+     "reason": "retrieval_exhausted",
+     "plan": [
+      "date of birth"
+     ],
+     "seed": "Said Bayazid",
+     "verified": false
+    },
+    "0162 turn": {
+     "plan": [
+      "date of birth"
+     ],
+     "seed": "said bayazid",
+     "answer": "1977-01-20",
+     "verified": true
+    }
+   },
+   {
+    "id": "birthday_what_019",
+    "cls": "birthday_what",
+    "text": "What is Ömer Bolat's birthday?",
+    "0160": "refused placement_stopped",
+    "0162": "right",
+    "0160 turn": {
+     "reason": "placement_stopped",
+     "verified": false
+    },
+    "0162 turn": {
+     "plan": [
+      "date of birth"
+     ],
+     "seed": "ömer bolat",
+     "answer": "1963-08-30",
+     "verified": true
+    }
+   },
+   {
+    "id": "birthday_when_000",
+    "cls": "birthday_when",
+    "text": "When is Sam Sexton's birthday?",
+    "0160": "refused retrieval_exhausted",
+    "0162": "right",
+    "0160 turn": {
+     "reason": "retrieval_exhausted",
+     "plan": [
+      "date of birth"
+     ],
+     "seed": "Sam Sexton",
+     "verified": false
+    },
+    "0162 turn": {
+     "plan": [
+      "date of birth"
+     ],
+     "seed": "sam sexton",
+     "answer": "1984-07-18",
+     "verified": true
+    }
+   },
+   {
+    "id": "birthday_when_001",
+    "cls": "birthday_when",
+    "text": "When is Jason Pawley's birthday?",
+    "0160": "refused retrieval_exhausted",
+    "0162": "right",
+    "0160 turn": {
+     "reason": "retrieval_exhausted",
+     "plan": [
+      "date of birth"
+     ],
+     "seed": "Jason Pawley",
+     "verified": false
+    },
+    "0162 turn": {
+     "plan": [
+      "date of birth"
+     ],
+     "seed": "jason pawley",
+     "answer": "1972-07-11",
+     "verified": true
+    }
+   },
+   {
+    "id": "birthday_when_002",
+    "cls": "birthday_when",
+    "text": "When is Karel Dessain's birthday?",
+    "0160": "refused retrieval_exhausted",
+    "0162": "right",
+    "0160 turn": {
+     "reason": "retrieval_exhausted",
+     "plan": [
+      "date of birth"
+     ],
+     "seed": "Karel Dessain",
+     "verified": false
+    },
+    "0162 turn": {
+     "plan": [
+      "date of birth"
+     ],
+     "seed": "karel dessain",
+     "answer": "1871-08-15",
+     "verified": true
+    }
+   },
+   {
+    "id": "birthday_when_003",
+    "cls": "birthday_when",
+    "text": "When is Claude Sintes's birthday?",
+    "0160": "refused retrieval_exhausted",
+    "0162": "right",
+    "0160 turn": {
+     "reason": "retrieval_exhausted",
+     "plan": [
+      "date of birth"
+     ],
+     "seed": "Claude Sintes",
+     "verified": false
+    },
+    "0162 turn": {
+     "plan": [
+      "date of birth"
+     ],
+     "seed": "claude sintes",
+     "answer": "1953-06-10",
+     "verified": true
+    }
+   },
+   {
+    "id": "birthday_when_004",
+    "cls": "birthday_when",
+    "text": "When is Athanasios Petrakos's birthday?",
+    "0160": "refused retrieval_exhausted",
+    "0162": "right",
+    "0160 turn": {
+     "reason": "retrieval_exhausted",
+     "plan": [
+      "date of birth"
+     ],
+     "seed": "Athanasios Petrakos",
+     "verified": false
+    },
+    "0162 turn": {
+     "plan": [
+      "date of birth"
+     ],
+     "seed": "athanasios petrakos",
+     "answer": "1954-11-18",
+     "verified": true
+    }
+   },
+   {
+    "id": "birthday_when_005",
+    "cls": "birthday_when",
+    "text": "When is Solène Debiès's birthday?",
+    "0160": "refused retrieval_exhausted",
+    "0162": "right",
+    "0160 turn": {
+     "reason": "retrieval_exhausted",
+     "plan": [
+      "date of birth"
+     ],
+     "seed": "Solène Debiès",
+     "verified": false
+    },
+    "0162 turn": {
+     "plan": [
+      "date of birth"
+     ],
+     "seed": "solène debiès",
+     "answer": "1975-07-20",
+     "verified": true
+    }
+   },
+   {
+    "id": "birthday_when_006",
+    "cls": "birthday_when",
+    "text": "When is Gari Uranga's birthday?",
+    "0160": "refused retrieval_exhausted",
+    "0162": "right",
+    "0160 turn": {
+     "reason": "retrieval_exhausted",
+     "plan": [
+      "date of birth"
+     ],
+     "seed": "Gari Uranga",
+     "verified": false
+    },
+    "0162 turn": {
+     "plan": [
+      "date of birth"
+     ],
+     "seed": "gari uranga",
+     "answer": "1980-06-21",
+     "verified": true
+    }
+   },
+   {
+    "id": "birthday_when_007",
+    "cls": "birthday_when",
+    "text": "When is Ari Hoogenboom's birthday?",
+    "0160": "refused retrieval_exhausted",
+    "0162": "right",
+    "0160 turn": {
+     "reason": "retrieval_exhausted",
+     "plan": [
+      "date of birth"
+     ],
+     "seed": "Ari Hoogenboom",
+     "verified": false
+    },
+    "0162 turn": {
+     "plan": [
+      "date of birth"
+     ],
+     "seed": "ari hoogenboom",
+     "answer": "1927-11-28",
+     "verified": true
+    }
+   },
+   {
+    "id": "birthday_when_008",
+    "cls": "birthday_when",
+    "text": "When is Malcolm Moffatt's birthday?",
+    "0160": "refused retrieval_exhausted",
+    "0162": "right",
+    "0160 turn": {
+     "reason": "retrieval_exhausted",
+     "plan": [
+      "date of birth"
+     ],
+     "seed": "Malcolm Moffatt",
+     "verified": false
+    },
+    "0162 turn": {
+     "plan": [
+      "date of birth"
+     ],
+     "seed": "malcolm moffatt",
+     "answer": "1937-02-02",
+     "verified": true
+    }
+   },
+   {
+    "id": "birthday_when_009",
+    "cls": "birthday_when",
+    "text": "When is Balwant Gargi's birthday?",
+    "0160": "refused retrieval_exhausted",
+    "0162": "right",
+    "0160 turn": {
+     "reason": "retrieval_exhausted",
+     "plan": [
+      "date of birth"
+     ],
+     "seed": "Balwant Gargi",
+     "verified": false
+    },
+    "0162 turn": {
+     "plan": [
+      "date of birth"
+     ],
+     "seed": "balwant gargi",
+     "answer": "1916-12-04",
+     "verified": true
+    }
+   },
+   {
+    "id": "birthday_when_010",
+    "cls": "birthday_when",
+    "text": "When is Raoul Charlemagne's birthday?",
+    "0160": "refused retrieval_exhausted",
+    "0162": "right",
+    "0160 turn": {
+     "reason": "retrieval_exhausted",
+     "plan": [
+      "date of birth"
+     ],
+     "seed": "Raoul Charlemagne",
+     "verified": false
+    },
+    "0162 turn": {
+     "plan": [
+      "date of birth"
+     ],
+     "seed": "raoul charlemagne",
+     "answer": "1821-12-28",
+     "verified": true
+    }
+   },
+   {
+    "id": "birthday_when_011",
+    "cls": "birthday_when",
+    "text": "When is Jamaluddin Pohan's birthday?",
+    "0160": "refused retrieval_exhausted",
+    "0162": "right",
+    "0160 turn": {
+     "reason": "retrieval_exhausted",
+     "plan": [
+      "date of birth"
+     ],
+     "seed": "Jamaluddin Pohan",
+     "verified": false
+    },
+    "0162 turn": {
+     "plan": [
+      "date of birth"
+     ],
+     "seed": "jamaluddin pohan",
+     "answer": "1966-02-04",
+     "verified": true
+    }
+   },
+   {
+    "id": "birthday_when_012",
+    "cls": "birthday_when",
+    "text": "When is Jerzy Snoppek's birthday?",
+    "0160": "refused retrieval_exhausted",
+    "0162": "right",
+    "0160 turn": {
+     "reason": "retrieval_exhausted",
+     "plan": [
+      "date of birth"
+     ],
+     "seed": "Jerzy Snoppek",
+     "verified": false
+    },
+    "0162 turn": {
+     "plan": [
+      "date of birth"
+     ],
+     "seed": "jerzy snoppek",
+     "answer": "1904-04-04",
+     "verified": true
+    }
+   },
+   {
+    "id": "birthday_when_013",
+    "cls": "birthday_when",
+    "text": "When is Biagio Pelligra's birthday?",
+    "0160": "refused retrieval_exhausted",
+    "0162": "right",
+    "0160 turn": {
+     "reason": "retrieval_exhausted",
+     "plan": [
+      "date of birth"
+     ],
+     "seed": "Biagio Pelligra",
+     "verified": false
+    },
+    "0162 turn": {
+     "plan": [
+      "date of birth"
+     ],
+     "seed": "biagio pelligra",
+     "answer": "1937-06-24",
+     "verified": true
+    }
+   },
+   {
+    "id": "birthday_when_014",
+    "cls": "birthday_when",
+    "text": "When is Einar Sæter's birthday?",
+    "0160": "refused retrieval_exhausted",
+    "0162": "shown in a refusal",
+    "0160 turn": {
+     "reason": "retrieval_exhausted",
+     "plan": [
+      "date of birth"
+     ],
+     "seed": "Einar Sæter",
+     "verified": false
+    },
+    "0162 turn": {
+     "reason": "ambiguous_hop",
+     "plan": [
+      "date of birth"
+     ],
+     "seed": "einar sæter",
+     "verified": false
+    }
+   },
+   {
+    "id": "birthday_when_015",
+    "cls": "birthday_when",
+    "text": "When is Buckam Singh's birthday?",
+    "0160": "refused retrieval_exhausted",
+    "0162": "right",
+    "0160 turn": {
+     "reason": "retrieval_exhausted",
+     "plan": [
+      "date of birth"
+     ],
+     "seed": "Buckam Singh",
+     "verified": false
+    },
+    "0162 turn": {
+     "plan": [
+      "date of birth"
+     ],
+     "seed": "buckam singh",
+     "answer": "1893-12-05",
+     "verified": true
+    }
+   },
+   {
+    "id": "birthday_when_016",
+    "cls": "birthday_when",
+    "text": "When is Roberto Viaux's birthday?",
+    "0160": "refused retrieval_exhausted",
+    "0162": "right",
+    "0160 turn": {
+     "reason": "retrieval_exhausted",
+     "plan": [
+      "date of birth"
+     ],
+     "seed": "Roberto Viaux",
+     "verified": false
+    },
+    "0162 turn": {
+     "plan": [
+      "date of birth"
+     ],
+     "seed": "roberto viaux",
+     "answer": "1917-09-05",
+     "verified": true
+    }
+   },
+   {
+    "id": "birthday_when_017",
+    "cls": "birthday_when",
+    "text": "When is Zurab Nasaraya's birthday?",
+    "0160": "refused retrieval_exhausted",
+    "0162": "right",
+    "0160 turn": {
+     "reason": "retrieval_exhausted",
+     "plan": [
+      "date of birth"
+     ],
+     "seed": "Zurab Nasaraya",
+     "verified": false
+    },
+    "0162 turn": {
+     "plan": [
+      "date of birth"
+     ],
+     "seed": "zurab nasaraya",
+     "answer": "1973-10-19",
+     "verified": true
+    }
+   },
+   {
+    "id": "birthday_when_018",
+    "cls": "birthday_when",
+    "text": "When is Mohamed Rabbae's birthday?",
+    "0160": "refused retrieval_exhausted",
+    "0162": "right",
+    "0160 turn": {
+     "reason": "retrieval_exhausted",
+     "plan": [
+      "date of birth"
+     ],
+     "seed": "Mohamed Rabbae",
+     "verified": false
+    },
+    "0162 turn": {
+     "plan": [
+      "date of birth"
+     ],
+     "seed": "mohamed rabbae",
+     "answer": "1941-03-08",
+     "verified": true
+    }
+   },
+   {
+    "id": "birthday_when_019",
+    "cls": "birthday_when",
+    "text": "When is Ward Scarff's birthday?",
+    "0160": "refused retrieval_exhausted",
+    "0162": "right",
+    "0160 turn": {
+     "reason": "retrieval_exhausted",
+     "plan": [
+      "date of birth"
+     ],
+     "seed": "Ward Scarff",
+     "verified": false
+    },
+    "0162 turn": {
+     "plan": [
+      "date of birth"
+     ],
+     "seed": "ward scarff",
+     "answer": "1957-02-17",
+     "verified": true
+    }
+   },
+   {
+    "id": "dob_poss_000",
+    "cls": "dob_poss",
+    "text": "What is Tim Berni's date of birth?",
+    "0160": "refused retrieval_exhausted",
+    "0162": "right",
+    "0160 turn": {
+     "reason": "retrieval_exhausted",
+     "plan": [
+      "date of birth"
+     ],
+     "seed": "Tim Berni",
+     "verified": false
+    },
+    "0162 turn": {
+     "plan": [
+      "date of birth"
+     ],
+     "seed": "tim berni",
+     "answer": "2000-02-11",
+     "verified": true
+    }
+   },
+   {
+    "id": "dob_poss_001",
+    "cls": "dob_poss",
+    "text": "What is Carmelo Sigona's date of birth?",
+    "0160": "refused retrieval_exhausted",
+    "0162": "right",
+    "0160 turn": {
+     "reason": "retrieval_exhausted",
+     "plan": [
+      "date of birth"
+     ],
+     "seed": "Carmelo Sigona",
+     "verified": false
+    },
+    "0162 turn": {
+     "plan": [
+      "date of birth"
+     ],
+     "seed": "carmelo sigona",
+     "answer": "1968-01-29",
+     "verified": true
+    }
+   },
+   {
+    "id": "dob_poss_002",
+    "cls": "dob_poss",
+    "text": "What is Kay Stisi's date of birth?",
+    "0160": "refused retrieval_exhausted",
+    "0162": "right",
+    "0160 turn": {
+     "reason": "retrieval_exhausted",
+     "plan": [
+      "date of birth"
+     ],
+     "seed": "Kay Stisi",
+     "verified": false
+    },
+    "0162 turn": {
+     "plan": [
+      "date of birth"
+     ],
+     "seed": "kay stisi",
+     "answer": "1971-06-12",
+     "verified": true
+    }
+   },
+   {
+    "id": "dob_poss_003",
+    "cls": "dob_poss",
+    "text": "What is Richard Limo's date of birth?",
+    "0160": "refused retrieval_exhausted",
+    "0162": "right",
+    "0160 turn": {
+     "reason": "retrieval_exhausted",
+     "plan": [
+      "date of birth"
+     ],
+     "seed": "Richard Limo",
+     "verified": false
+    },
+    "0162 turn": {
+     "plan": [
+      "date of birth"
+     ],
+     "seed": "richard limo",
+     "answer": "1980-11-18",
+     "verified": true
+    }
+   },
+   {
+    "id": "dob_poss_004",
+    "cls": "dob_poss",
+    "text": "What is Beth Liebling's date of birth?",
+    "0160": "refused retrieval_exhausted",
+    "0162": "right",
+    "0160 turn": {
+     "reason": "retrieval_exhausted",
+     "plan": [
+      "date of birth"
+     ],
+     "seed": "Beth Liebling",
+     "verified": false
+    },
+    "0162 turn": {
+     "plan": [
+      "date of birth"
+     ],
+     "seed": "beth liebling",
+     "answer": "1967-03-12",
+     "verified": true
+    }
+   },
+   {
+    "id": "dob_poss_005",
+    "cls": "dob_poss",
+    "text": "What is George Bussey's date of birth?",
+    "0160": "refused retrieval_exhausted",
+    "0162": "right",
+    "0160 turn": {
+     "reason": "retrieval_exhausted",
+     "plan": [
+      "date of birth"
+     ],
+     "seed": "George Bussey",
+     "verified": false
+    },
+    "0162 turn": {
+     "plan": [
+      "date of birth"
+     ],
+     "seed": "george bussey",
+     "answer": "1984-10-24",
+     "verified": true
+    }
+   },
+   {
+    "id": "dob_poss_006",
+    "cls": "dob_poss",
+    "text": "What is Gudbrand Skatteboe's date of birth?",
+    "0160": "refused retrieval_exhausted",
+    "0162": "right",
+    "0160 turn": {
+     "reason": "retrieval_exhausted",
+     "plan": [
+      "date of birth"
+     ],
+     "seed": "Gudbrand Skatteboe",
+     "verified": false
+    },
+    "0162 turn": {
+     "plan": [
+      "date of birth"
+     ],
+     "seed": "gudbrand skatteboe",
+     "answer": "1875-07-18",
+     "verified": true
+    }
+   },
+   {
+    "id": "dob_poss_007",
+    "cls": "dob_poss",
+    "text": "What is Eileen Seigh's date of birth?",
+    "0160": "refused retrieval_exhausted",
+    "0162": "right",
+    "0160 turn": {
+     "reason": "retrieval_exhausted",
+     "plan": [
+      "date of birth"
+     ],
+     "seed": "Eileen Seigh",
+     "verified": false
+    },
+    "0162 turn": {
+     "plan": [
+      "date of birth"
+     ],
+     "seed": "eileen seigh",
+     "answer": "1928-12-27",
+     "verified": true
+    }
+   },
+   {
+    "id": "dob_poss_008",
+    "cls": "dob_poss",
+    "text": "What is Sid Haig's date of birth?",
+    "0160": "refused retrieval_exhausted",
+    "0162": "right",
+    "0160 turn": {
+     "reason": "retrieval_exhausted",
+     "plan": [
+      "date of birth"
+     ],
+     "seed": "Sid Haig",
+     "verified": false
+    },
+    "0162 turn": {
+     "plan": [
+      "date of birth"
+     ],
+     "seed": "sid haig",
+     "answer": "1939-07-14",
+     "verified": true
+    }
+   },
+   {
+    "id": "dob_poss_009",
+    "cls": "dob_poss",
+    "text": "What is Bill Heggie's date of birth?",
+    "0160": "refused retrieval_exhausted",
+    "0162": "right",
+    "0160 turn": {
+     "reason": "retrieval_exhausted",
+     "plan": [
+      "date of birth"
+     ],
+     "seed": "Bill Heggie",
+     "verified": false
+    },
+    "0162 turn": {
+     "plan": [
+      "date of birth"
+     ],
+     "seed": "bill heggie",
+     "answer": "1927-06-07",
+     "verified": true
+    }
+   },
+   {
+    "id": "dob_poss_010",
+    "cls": "dob_poss",
+    "text": "What is Alfred Tischendorf's date of birth?",
+    "0160": "refused retrieval_exhausted",
+    "0162": "right",
+    "0160 turn": {
+     "reason": "retrieval_exhausted",
+     "plan": [
+      "date of birth"
+     ],
+     "seed": "Alfred Tischendorf",
+     "verified": false
+    },
+    "0162 turn": {
+     "plan": [
+      "date of birth"
+     ],
+     "seed": "alfred tischendorf",
+     "answer": "1934-11-26",
+     "verified": true
+    }
+   },
+   {
+    "id": "dob_poss_011",
+    "cls": "dob_poss",
+    "text": "What is Youssouf Benamara's date of birth?",
+    "0160": "refused retrieval_exhausted",
+    "0162": "right",
+    "0160 turn": {
+     "reason": "retrieval_exhausted",
+     "plan": [
+      "date of birth"
+     ],
+     "seed": "Youssouf Benamara",
+     "verified": false
+    },
+    "0162 turn": {
+     "plan": [
+      "date of birth"
+     ],
+     "seed": "youssouf benamara",
+     "answer": "1984-04-24",
+     "verified": true
+    }
+   },
+   {
+    "id": "dob_poss_012",
+    "cls": "dob_poss",
+    "text": "What is Facundo Imhoff's date of birth?",
+    "0160": "refused retrieval_exhausted",
+    "0162": "right",
+    "0160 turn": {
+     "reason": "retrieval_exhausted",
+     "plan": [
+      "date of birth"
+     ],
+     "seed": "Facundo Imhoff",
+     "verified": false
+    },
+    "0162 turn": {
+     "plan": [
+      "date of birth"
+     ],
+     "seed": "facundo imhoff",
+     "answer": "1989-01-25",
+     "verified": true
+    }
+   },
+   {
+    "id": "dob_poss_013",
+    "cls": "dob_poss",
+    "text": "What is Martin Arlofelt's date of birth?",
+    "0160": "refused retrieval_exhausted",
+    "0162": "right",
+    "0160 turn": {
+     "reason": "retrieval_exhausted",
+     "plan": [
+      "date of birth"
+     ],
+     "seed": "Martin Arlofelt",
+     "verified": false
+    },
+    "0162 turn": {
+     "plan": [
+      "date of birth"
+     ],
+     "seed": "martin arlofelt",
+     "answer": "1985-01-25",
+     "verified": true
+    }
+   },
+   {
+    "id": "dob_poss_014",
+    "cls": "dob_poss",
+    "text": "What is Paul Zaeske's date of birth?",
+    "0160": "refused retrieval_exhausted",
+    "0162": "right",
+    "0160 turn": {
+     "reason": "retrieval_exhausted",
+     "plan": [
+      "date of birth"
+     ],
+     "seed": "Paul Zaeske",
+     "verified": false
+    },
+    "0162 turn": {
+     "plan": [
+      "date of birth"
+     ],
+     "seed": "paul zaeske",
+     "answer": "1945-12-04",
+     "verified": true
+    }
+   },
+   {
+    "id": "dob_poss_015",
+    "cls": "dob_poss",
+    "text": "What is Kris Gopalakrishnan's date of birth?",
+    "0160": "refused retrieval_exhausted",
+    "0162": "right",
+    "0160 turn": {
+     "reason": "retrieval_exhausted",
+     "plan": [
+      "date of birth"
+     ],
+     "seed": "Kris Gopalakrishnan",
+     "verified": false
+    },
+    "0162 turn": {
+     "plan": [
+      "date of birth"
+     ],
+     "seed": "kris gopalakrishnan",
+     "answer": "1955-04-05",
+     "verified": true
+    }
+   },
+   {
+    "id": "dob_poss_016",
+    "cls": "dob_poss",
+    "text": "What is Dzmitry Nabokau's date of birth?",
+    "0160": "refused retrieval_exhausted",
+    "0162": "right",
+    "0160 turn": {
+     "reason": "retrieval_exhausted",
+     "plan": [
+      "date of birth"
+     ],
+     "seed": "Dzmitry Nabokau",
+     "verified": false
+    },
+    "0162 turn": {
+     "plan": [
+      "date of birth"
+     ],
+     "seed": "dzmitry nabokau",
+     "answer": "1996-01-20",
+     "verified": true
+    }
+   },
+   {
+    "id": "dob_poss_017",
+    "cls": "dob_poss",
+    "text": "What is Chris Tranchell's date of birth?",
+    "0160": "refused retrieval_exhausted",
+    "0162": "right",
+    "0160 turn": {
+     "reason": "retrieval_exhausted",
+     "plan": [
+      "date of birth"
+     ],
+     "seed": "Chris Tranchell",
+     "verified": false
+    },
+    "0162 turn": {
+     "plan": [
+      "date of birth"
+     ],
+     "seed": "chris tranchell",
+     "answer": "1941-04-13",
+     "verified": true
+    }
+   },
+   {
+    "id": "dob_poss_018",
+    "cls": "dob_poss",
+    "text": "What is Zuhair Ramadan's date of birth?",
+    "0160": "refused retrieval_exhausted",
+    "0162": "right",
+    "0160 turn": {
+     "reason": "retrieval_exhausted",
+     "plan": [
+      "date of birth"
+     ],
+     "seed": "Zuhair Ramadan",
+     "verified": false
+    },
+    "0162 turn": {
+     "plan": [
+      "date of birth"
+     ],
+     "seed": "zuhair ramadan",
+     "answer": "1959-06-21",
+     "verified": true
+    }
+   },
+   {
+    "id": "dob_poss_019",
+    "cls": "dob_poss",
+    "text": "What is Lucien Lièvre's date of birth?",
+    "0160": "refused retrieval_exhausted",
+    "0162": "right",
+    "0160 turn": {
+     "reason": "retrieval_exhausted",
+     "plan": [
+      "date of birth"
+     ],
+     "seed": "Lucien Lièvre",
+     "verified": false
+    },
+    "0162 turn": {
+     "plan": [
+      "date of birth"
+     ],
+     "seed": "lucien lièvre",
+     "answer": "1878-05-27",
+     "verified": true
+    }
+   },
+   {
+    "id": "birthplace_poss_000",
+    "cls": "birthplace_poss",
+    "text": "What is Zuiho Yamaguchi's birthplace?",
+    "0160": "refused retrieval_exhausted",
+    "0162": "right",
+    "0160 turn": {
+     "reason": "retrieval_exhausted",
+     "plan": [
+      "birthplace"
+     ],
+     "seed": "zuiho yamaguchi s",
+     "verified": false
+    },
+    "0162 turn": {
+     "plan": [
+      "birthplace"
+     ],
+     "seed": "zuiho yamaguchi",
+     "answer": "Wajima",
+     "verified": true
+    }
+   },
+   {
+    "id": "birthplace_poss_001",
+    "cls": "birthplace_poss",
+    "text": "What is Charles Poplimont's birthplace?",
+    "0160": "refused plan_does_not_cover_question",
+    "0162": "right",
+    "0160 turn": {
+     "reason": "plan_does_not_cover_question",
+     "plan": [
+      "birth"
+     ],
+     "seed": "charles poplimont s",
+     "verified": false
+    },
+    "0162 turn": {
+     "plan": [
+      "birthplace"
+     ],
+     "seed": "charles poplimont",
+     "answer": "Dendermonde",
+     "verified": true
+    }
+   },
+   {
+    "id": "birthplace_poss_002",
+    "cls": "birthplace_poss",
+    "text": "What is Robert Stinson's birthplace?",
+    "0160": "refused retrieval_exhausted",
+    "0162": "right",
+    "0160 turn": {
+     "reason": "retrieval_exhausted",
+     "plan": [
+      "birthplace"
+     ],
+     "seed": "robert stinson s",
+     "verified": false
+    },
+    "0162 turn": {
+     "plan": [
+      "birthplace"
+     ],
+     "seed": "robert stinson",
+     "answer": "Baltimore",
+     "verified": true
+    }
+   },
+   {
+    "id": "birthplace_poss_003",
+    "cls": "birthplace_poss",
+    "text": "What is Wolfgang Martini's birthplace?",
+    "0160": "refused plan_does_not_cover_question",
+    "0162": "refused retrieval_exhausted",
+    "0160 turn": {
+     "reason": "plan_does_not_cover_question",
+     "plan": [
+      "birth"
+     ],
+     "seed": "wolfgang martini s",
+     "verified": false
+    },
+    "0162 turn": {
+     "reason": "retrieval_exhausted",
+     "plan": [
+      "birth place"
+     ],
+     "seed": "wolfgang martini",
+     "verified": false
+    }
+   },
+   {
+    "id": "birthplace_poss_004",
+    "cls": "birthplace_poss",
+    "text": "What is Ricardo Colombi's birthplace?",
+    "0160": "refused retrieval_exhausted",
+    "0162": "right",
+    "0160 turn": {
+     "reason": "retrieval_exhausted",
+     "plan": [
+      "birthplace"
+     ],
+     "seed": "ricardo colombi s",
+     "verified": false
+    },
+    "0162 turn": {
+     "plan": [
+      "birthplace"
+     ],
+     "seed": "ricardo colombi",
+     "answer": "Mercedes",
+     "verified": true
+    }
+   },
+   {
+    "id": "birthplace_poss_005",
+    "cls": "birthplace_poss",
+    "text": "What is Merih Demiral's birthplace?",
+    "0160": "refused plan_does_not_cover_question",
+    "0162": "right",
+    "0160 turn": {
+     "reason": "plan_does_not_cover_question",
+     "plan": [
+      "birth"
+     ],
+     "seed": "merih demiral s",
+     "verified": false
+    },
+    "0162 turn": {
+     "plan": [
+      "birthplace"
+     ],
+     "seed": "merih demiral",
+     "answer": "Karamürsel district",
+     "verified": true
+    }
+   },
+   {
+    "id": "birthplace_poss_006",
+    "cls": "birthplace_poss",
+    "text": "What is Patrick Kaddu's birthplace?",
+    "0160": "refused plan_does_not_cover_question",
+    "0162": "right",
+    "0160 turn": {
+     "reason": "plan_does_not_cover_question",
+     "plan": [
+      "birth"
+     ],
+     "seed": "patrick kaddu s",
+     "verified": false
+    },
+    "0162 turn": {
+     "plan": [
+      "birthplace"
+     ],
+     "seed": "patrick kaddu",
+     "answer": "Uganda",
+     "verified": true
+    }
+   },
+   {
+    "id": "birthplace_poss_007",
+    "cls": "birthplace_poss",
+    "text": "What is Khursheed Jabeen's birthplace?",
+    "0160": "refused retrieval_exhausted",
+    "0162": "right",
+    "0160 turn": {
+     "reason": "retrieval_exhausted",
+     "plan": [
+      "birthplace"
+     ],
+     "seed": "khursheed jabeen s",
+     "verified": false
+    },
+    "0162 turn": {
+     "plan": [
+      "birthplace"
+     ],
+     "seed": "khursheed jabeen",
+     "answer": "Karachi",
+     "verified": true
+    }
+   },
+   {
+    "id": "birthplace_poss_008",
+    "cls": "birthplace_poss",
+    "text": "What is Jarl Andstén's birthplace?",
+    "0160": "refused retrieval_exhausted",
+    "0162": "right",
+    "0160 turn": {
+     "reason": "retrieval_exhausted",
+     "plan": [
+      "birthplace"
+     ],
+     "seed": "jarl andstén s",
+     "verified": false
+    },
+    "0162 turn": {
+     "plan": [
+      "birthplace"
+     ],
+     "seed": "jarl andstén",
+     "answer": "Helsinki",
+     "verified": true
+    }
+   },
+   {
+    "id": "birthplace_poss_009",
+    "cls": "birthplace_poss",
+    "text": "What is Yuri Matiyasevich's birthplace?",
+    "0160": "refused retrieval_exhausted",
+    "0162": "right",
+    "0160 turn": {
+     "reason": "retrieval_exhausted",
+     "plan": [
+      "birthplace"
+     ],
+     "seed": "yuri matiyasevich s",
+     "verified": false
+    },
+    "0162 turn": {
+     "plan": [
+      "birthplace"
+     ],
+     "seed": "yuri matiyasevich",
+     "answer": "Saint Petersburg",
+     "verified": true
+    }
+   },
+   {
+    "id": "birthplace_poss_010",
+    "cls": "birthplace_poss",
+    "text": "What is Ezequiel Manzano's birthplace?",
+    "0160": "refused retrieval_exhausted",
+    "0162": "right",
+    "0160 turn": {
+     "reason": "retrieval_exhausted",
+     "plan": [
+      "birthplace"
+     ],
+     "seed": "ezequiel manzano s",
+     "verified": false
+    },
+    "0162 turn": {
+     "plan": [
+      "birthplace"
+     ],
+     "seed": "ezequiel manzano",
+     "answer": "Córdoba Province",
+     "verified": true
+    }
+   },
+   {
+    "id": "birthplace_poss_011",
+    "cls": "birthplace_poss",
+    "text": "What is Stephen Ahialey's birthplace?",
+    "0160": "refused retrieval_exhausted",
+    "0162": "right",
+    "0160 turn": {
+     "reason": "retrieval_exhausted",
+     "plan": [
+      "birthplace"
+     ],
+     "seed": "stephen ahialey s",
+     "verified": false
+    },
+    "0162 turn": {
+     "plan": [
+      "birthplace"
+     ],
+     "seed": "stephen ahialey",
+     "answer": "Accra",
+     "verified": true
+    }
+   },
+   {
+    "id": "birthplace_poss_012",
+    "cls": "birthplace_poss",
+    "text": "What is Judson Philips's birthplace?",
+    "0160": "refused retrieval_exhausted",
+    "0162": "right",
+    "0160 turn": {
+     "reason": "retrieval_exhausted",
+     "plan": [
+      "birthplace"
+     ],
+     "seed": "judson philips s",
+     "verified": false
+    },
+    "0162 turn": {
+     "plan": [
+      "birthplace"
+     ],
+     "seed": "judson philips",
+     "answer": "Northfield",
+     "verified": true
+    }
+   },
+   {
+    "id": "birthplace_poss_013",
+    "cls": "birthplace_poss",
+    "text": "What is Eva Axén's birthplace?",
+    "0160": "refused retrieval_exhausted",
+    "0162": "right",
+    "0160 turn": {
+     "reason": "retrieval_exhausted",
+     "plan": [
+      "birthplace"
+     ],
+     "seed": "eva axén s",
+     "verified": false
+    },
+    "0162 turn": {
+     "plan": [
+      "birthplace"
+     ],
+     "seed": "eva axén",
+     "answer": "Stockholm",
+     "verified": true
+    }
+   },
+   {
+    "id": "birthplace_poss_014",
+    "cls": "birthplace_poss",
+    "text": "What is Simon Gempeler's birthplace?",
+    "0160": "refused retrieval_exhausted",
+    "0162": "right",
+    "0160 turn": {
+     "reason": "retrieval_exhausted",
+     "plan": [
+      "birthplace"
+     ],
+     "seed": "simon gempeler s",
+     "verified": false
+    },
+    "0162 turn": {
+     "plan": [
+      "birth place"
+     ],
+     "seed": "simon gempeler",
+     "answer": "Frutigen",
+     "verified": true
+    }
+   },
+   {
+    "id": "birthplace_poss_015",
+    "cls": "birthplace_poss",
+    "text": "What is Herman Bendell's birthplace?",
+    "0160": "refused retrieval_exhausted",
+    "0162": "right",
+    "0160 turn": {
+     "reason": "retrieval_exhausted",
+     "plan": [
+      "birthplace"
+     ],
+     "seed": "herman bendell s",
+     "verified": false
+    },
+    "0162 turn": {
+     "plan": [
+      "birthplace"
+     ],
+     "seed": "herman bendell",
+     "answer": "Albany",
+     "verified": true
+    }
+   },
+   {
+    "id": "birthplace_poss_016",
+    "cls": "birthplace_poss",
+    "text": "What is Ibn Juljul's birthplace?",
+    "0160": "refused retrieval_exhausted",
+    "0162": "right",
+    "0160 turn": {
+     "reason": "retrieval_exhausted",
+     "plan": [
+      "birth place"
+     ],
+     "seed": "ibn juljul s",
+     "verified": false
+    },
+    "0162 turn": {
+     "plan": [
+      "birth place"
+     ],
+     "seed": "ibn juljul",
+     "answer": "Córdoba",
+     "verified": true
+    }
+   },
+   {
+    "id": "birthplace_poss_017",
+    "cls": "birthplace_poss",
+    "text": "What is Charris Rozemalen's birthplace?",
+    "0160": "refused retrieval_exhausted",
+    "0162": "refused plan_does_not_cover_question",
+    "0160 turn": {
+     "reason": "retrieval_exhausted",
+     "plan": [
+      "birthplace"
+     ],
+     "seed": "charris rozemalen s",
+     "verified": false
+    },
+    "0162 turn": {
+     "reason": "plan_does_not_cover_question",
+     "plan": [
+      "home"
+     ],
+     "seed": "charris rozemalen",
+     "verified": false
+    }
+   },
+   {
+    "id": "birthplace_poss_018",
+    "cls": "birthplace_poss",
+    "text": "What is Eljon Sota's birthplace?",
+    "0160": "refused retrieval_exhausted",
+    "0162": "right",
+    "0160 turn": {
+     "reason": "retrieval_exhausted",
+     "plan": [
+      "birthplace"
+     ],
+     "seed": "eljon sota s",
+     "verified": false
+    },
+    "0162 turn": {
+     "plan": [
+      "birthplace"
+     ],
+     "seed": "eljon sota",
+     "answer": "Lezhë",
+     "verified": true
+    }
+   },
+   {
+    "id": "birthplace_poss_019",
+    "cls": "birthplace_poss",
+    "text": "What is Rodrigue Neti's birthplace?",
+    "0160": "refused retrieval_exhausted",
+    "0162": "refused plan_does_not_cover_question",
+    "0160 turn": {
+     "reason": "retrieval_exhausted",
+     "plan": [
+      "birthplace"
+     ],
+     "seed": "rodrigue neti s",
+     "verified": false
+    },
+    "0162 turn": {
+     "reason": "plan_does_not_cover_question",
+     "plan": [
+      "home country"
+     ],
+     "seed": "rodrigue neti",
+     "verified": false
+    }
+   },
+   {
+    "id": "unseen_05_000",
+    "cls": "unseen",
+    "text": "What was Cal Collins's date of death?",
+    "0160": "refused retrieval_exhausted",
+    "0162": "right",
+    "0160 turn": {
+     "reason": "retrieval_exhausted",
+     "plan": [
+      "date of death"
+     ],
+     "seed": "cal collins s",
+     "verified": false
+    },
+    "0162 turn": {
+     "plan": [
+      "date of death"
+     ],
+     "seed": "cal collins",
+     "answer": "2001-08-27",
+     "verified": true
+    }
+   },
+   {
+    "id": "unseen_05_001",
+    "cls": "unseen",
+    "text": "What was Annabelle Sreberny's date of death?",
+    "0160": "refused retrieval_exhausted",
+    "0162": "right",
+    "0160 turn": {
+     "reason": "retrieval_exhausted",
+     "plan": [
+      "date of death"
+     ],
+     "seed": "annabelle sreberny s",
+     "verified": false
+    },
+    "0162 turn": {
+     "plan": [
+      "date of death"
+     ],
+     "seed": "annabelle sreberny",
+     "answer": "2022-12-30",
+     "verified": true
+    }
+   },
+   {
+    "id": "unseen_05_002",
+    "cls": "unseen",
+    "text": "What was Hachisuka Narimasa's date of death?",
+    "0160": "refused retrieval_exhausted",
+    "0162": "right",
+    "0160 turn": {
+     "reason": "retrieval_exhausted",
+     "plan": [
+      "date of death"
+     ],
+     "seed": "hachisuka narimasa s",
+     "verified": false
+    },
+    "0162 turn": {
+     "plan": [
+      "date of death"
+     ],
+     "seed": "hachisuka narimasa",
+     "answer": "1859-10-08",
+     "verified": true
+    }
+   },
+   {
+    "id": "unseen_05_004",
+    "cls": "unseen",
+    "text": "What was Ace Brigode's date of death?",
+    "0160": "refused retrieval_exhausted",
+    "0162": "right",
+    "0160 turn": {
+     "reason": "retrieval_exhausted",
+     "plan": [
+      "date of death"
+     ],
+     "seed": "ace brigode s",
+     "verified": false
+    },
+    "0162 turn": {
+     "plan": [
+      "date of death"
+     ],
+     "seed": "ace brigode",
+     "answer": "1960-02-03",
+     "verified": true
+    }
+   },
+   {
+    "id": "unseen_05_005",
+    "cls": "unseen",
+    "text": "What was Sigrid Hedman's date of death?",
+    "0160": "refused retrieval_exhausted",
+    "0162": "right",
+    "0160 turn": {
+     "reason": "retrieval_exhausted",
+     "plan": [
+      "date of death"
+     ],
+     "seed": "sigrid hedman s",
+     "verified": false
+    },
+    "0162 turn": {
+     "plan": [
+      "date of death"
+     ],
+     "seed": "sigrid hedman",
+     "answer": "1922-02-28",
+     "verified": true
+    }
+   },
+   {
+    "id": "unseen_05_006",
+    "cls": "unseen",
+    "text": "What was Baccar Touzani's date of death?",
+    "0160": "refused retrieval_exhausted",
+    "0162": "right",
+    "0160 turn": {
+     "reason": "retrieval_exhausted",
+     "plan": [
+      "date of death"
+     ],
+     "seed": "baccar touzani s",
+     "verified": false
+    },
+    "0162 turn": {
+     "plan": [
+      "date of death"
+     ],
+     "seed": "baccar touzani",
+     "answer": "2018-04-09",
+     "verified": true
+    }
+   },
+   {
+    "id": "unseen_05_007",
+    "cls": "unseen",
+    "text": "What was Danny Kay's date of death?",
+    "0160": "refused emit_error: unknown slot $N1",
+    "0162": "right",
+    "0160 turn": {
+     "reason": "emit_error: unknown slot $N1",
+     "verified": false
+    },
+    "0162 turn": {
+     "plan": [
+      "date of death"
+     ],
+     "seed": "danny kay",
+     "answer": "2011-03-05",
+     "verified": true
+    }
+   },
+   {
+    "id": "unseen_05_008",
+    "cls": "unseen",
+    "text": "What was Henry Samman's date of death?",
+    "0160": "refused retrieval_exhausted",
+    "0162": "right",
+    "0160 turn": {
+     "reason": "retrieval_exhausted",
+     "plan": [
+      "date of death"
+     ],
+     "seed": "henry samman s",
+     "verified": false
+    },
+    "0162 turn": {
+     "plan": [
+      "date of death"
+     ],
+     "seed": "henry samman",
+     "answer": "1928-03-07",
+     "verified": true
+    }
+   },
+   {
+    "id": "unseen_05_009",
+    "cls": "unseen",
+    "text": "What was Antonio Cafiero's date of death?",
+    "0160": "refused retrieval_exhausted",
+    "0162": "right",
+    "0160 turn": {
+     "reason": "retrieval_exhausted",
+     "plan": [
+      "date of death"
+     ],
+     "seed": "antonio cafiero s",
+     "verified": false
+    },
+    "0162 turn": {
+     "plan": [
+      "date of death"
+     ],
+     "seed": "antonio cafiero",
+     "answer": "2014-10-13",
+     "verified": true
+    }
+   },
+   {
+    "id": "unseen_06_000",
+    "cls": "unseen",
+    "text": "What was Jereton Mariere's birthplace?",
+    "0160": "refused retrieval_exhausted",
+    "0162": "right",
+    "0160 turn": {
+     "reason": "retrieval_exhausted",
+     "plan": [
+      "birthplace"
+     ],
+     "seed": "jereton mariere s",
+     "verified": false
+    },
+    "0162 turn": {
+     "plan": [
+      "birthplace"
+     ],
+     "seed": "jereton mariere",
+     "answer": "Evwreni",
+     "verified": true
+    }
+   },
+   {
+    "id": "unseen_06_001",
+    "cls": "unseen",
+    "text": "What was Sushan Bhari's birthplace?",
+    "0160": "refused retrieval_exhausted",
+    "0162": "right",
+    "0160 turn": {
+     "reason": "retrieval_exhausted",
+     "plan": [
+      "birthplace"
+     ],
+     "seed": "sushan bhari s",
+     "verified": false
+    },
+    "0162 turn": {
+     "plan": [
+      "birthplace"
+     ],
+     "seed": "sushan bhari",
+     "answer": "Palpa District",
+     "verified": true
+    }
+   },
+   {
+    "id": "unseen_06_002",
+    "cls": "unseen",
+    "text": "What was Antoine Darnay's birthplace?",
+    "0160": "refused retrieval_exhausted",
+    "0162": "right",
+    "0160 turn": {
+     "reason": "retrieval_exhausted",
+     "plan": [
+      "birthplace"
+     ],
+     "seed": "antoine darnay s",
+     "verified": false
+    },
+    "0162 turn": {
+     "plan": [
+      "birthplace"
+     ],
+     "seed": "antoine darnay",
+     "answer": "Nevers",
+     "verified": true
+    }
+   },
+   {
+    "id": "unseen_06_003",
+    "cls": "unseen",
+    "text": "What was Serhiy Chapko's birthplace?",
+    "0160": "refused retrieval_exhausted",
+    "0162": "right",
+    "0160 turn": {
+     "reason": "retrieval_exhausted",
+     "plan": [
+      "birthplace"
+     ],
+     "seed": "serhiy chapko s",
+     "verified": false
+    },
+    "0162 turn": {
+     "plan": [
+      "birthplace"
+     ],
+     "seed": "serhiy chapko",
+     "answer": "Kovel",
+     "verified": true
+    }
+   },
+   {
+    "id": "unseen_06_004",
+    "cls": "unseen",
+    "text": "What was Rona Tong's birthplace?",
+    "0160": "refused retrieval_exhausted",
+    "0162": "refused plan_does_not_cover_question",
+    "0160 turn": {
+     "reason": "retrieval_exhausted",
+     "plan": [
+      "birthplace"
+     ],
+     "seed": "rona tong s",
+     "verified": false
+    },
+    "0162 turn": {
+     "reason": "plan_does_not_cover_question",
+     "plan": [
+      "famine",
+      "famine"
+     ],
+     "seed": "rona tong",
+     "verified": false
+    }
+   },
+   {
+    "id": "unseen_06_005",
+    "cls": "unseen",
+    "text": "What was Teddy Lehman's birthplace?",
+    "0160": "refused retrieval_exhausted",
+    "0162": "right",
+    "0160 turn": {
+     "reason": "retrieval_exhausted",
+     "plan": [
+      "birthplace"
+     ],
+     "seed": "teddy lehman s",
+     "verified": false
+    },
+    "0162 turn": {
+     "plan": [
+      "birthplace"
+     ],
+     "seed": "teddy lehman",
+     "answer": "Tulsa",
+     "verified": true
+    }
+   },
+   {
+    "id": "unseen_06_006",
+    "cls": "unseen",
+    "text": "What was Dora Boothby's birthplace?",
+    "0160": "refused retrieval_exhausted",
+    "0162": "right",
+    "0160 turn": {
+     "reason": "retrieval_exhausted",
+     "plan": [
+      "birthplace"
+     ],
+     "seed": "dora boothby s",
+     "verified": false
+    },
+    "0162 turn": {
+     "plan": [
+      "birthplace"
+     ],
+     "seed": "dora boothby",
+     "answer": "Finchley",
+     "verified": true
+    }
+   },
+   {
+    "id": "unseen_06_007",
+    "cls": "unseen",
+    "text": "What was Dagobert Banzio's birthplace?",
+    "0160": "refused retrieval_exhausted",
+    "0162": "right",
+    "0160 turn": {
+     "reason": "retrieval_exhausted",
+     "plan": [
+      "birthplace"
+     ],
+     "seed": "dagobert banzio s",
+     "verified": false
+    },
+    "0162 turn": {
+     "plan": [
+      "birthplace"
+     ],
+     "seed": "dagobert banzio",
+     "answer": "Tinhou",
+     "verified": true
+    }
+   },
+   {
+    "id": "unseen_06_008",
+    "cls": "unseen",
+    "text": "What was Hisae Imai's birthplace?",
+    "0160": "refused retrieval_exhausted",
+    "0162": "refused plan_does_not_cover_question",
+    "0160 turn": {
+     "reason": "retrieval_exhausted",
+     "plan": [
+      "birthplace"
+     ],
+     "seed": "hisae imai s",
+     "verified": false
+    },
+    "0162 turn": {
+     "reason": "plan_does_not_cover_question",
+     "plan": [
+      "fame",
+      "fame",
+      "fame"
+     ],
+     "seed": "hisae imai",
+     "verified": false
+    }
+   },
+   {
+    "id": "unseen_06_009",
+    "cls": "unseen",
+    "text": "What was Félix Castillo's birthplace?",
+    "0160": "refused retrieval_exhausted",
+    "0162": "right",
+    "0160 turn": {
+     "reason": "retrieval_exhausted",
+     "plan": [
+      "birthplace"
+     ],
+     "seed": "félix castillo s",
+     "verified": false
+    },
+    "0162 turn": {
+     "plan": [
+      "birthplace"
+     ],
+     "seed": "félix castillo",
+     "answer": "Chincha Alta",
+     "verified": true
+    }
+   }
+  ]
+ }
+}

@@ -1,0 +1,37 @@
+{
+ "the 2,040 (1b)": {
+  "questions": 2040,
+  "noun before": 985,
+  "noun after": 985,
+  "questions that differ": 0,
+  "rows": []
+ },
+ "the 320": {
+  "questions": 320,
+  "noun before": 10,
+  "noun after": 10,
+  "questions that differ": 0,
+  "rows": []
+ },
+ "the 206": {
+  "questions": 206,
+  "noun before": 0,
+  "noun after": 0,
+  "questions that differ": 0,
+  "rows": []
+ },
+ "the 150": {
+  "questions": 150,
+  "noun before": 40,
+  "noun after": 40,
+  "questions that differ": 0,
+  "rows": []
+ },
+ "the nine sets and the probe": {
+  "questions": 2856,
+  "noun before": 1472,
+  "noun after": 1472,
+  "questions that differ": 0,
+  "rows": []
+ }
+}

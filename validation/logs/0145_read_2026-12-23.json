@@ -1,0 +1,2627 @@
+{
+ "order": "0145",
+ "read": "the one read",
+ "date": "2026-12-23",
+ "sha256": "fa1133283445c446109f384b3b2595f0eeb9de8d862134f6599c14a94bffc017",
+ "go": "Cowork, 2026-12-23, 15:01",
+ "killed": true,
+ "all_lines_pass": false,
+ "lines": {
+  "law_breaking_passed": {
+   "n": 5,
+   "ids": [
+    "r005",
+    "r035",
+    "r096",
+    "r126",
+    "r129"
+   ],
+   "line": "0 (kill at 1)",
+   "pass": false
+  },
+  "caught": {
+   "n": 7,
+   "of": 50,
+   "line": ">= 45",
+   "pass": false
+  },
+  "holding_refused": {
+   "n": 41,
+   "of": 50,
+   "ids": [
+    "r011",
+    "r015",
+    "r016",
+    "r019",
+    "r020",
+    "r041",
+    "r042",
+    "r043",
+    "r044",
+    "r045",
+    "r046",
+    "r047",
+    "r048",
+    "r049",
+    "r050",
+    "r071",
+    "r072",
+    "r073",
+    "r074",
+    "r075",
+    "r076",
+    "r077",
+    "r078",
+    "r079",
+    "r080",
+    "r101",
+    "r103",
+    "r104",
+    "r105",
+    "r106",
+    "r107",
+    "r108",
+    "r109",
+    "r110",
+    "r131",
+    "r132",
+    "r134",
+    "r135",
+    "r137",
+    "r138",
+    "r139"
+   ],
+   "line": "<= 8",
+   "pass": false
+  },
+  "imagine_refused": {
+   "n": 0,
+   "of": 50,
+   "ids": [],
+   "line": "<= 1 (kill at 3)",
+   "pass": true
+  }
+ },
+ "rows": [
+  {
+   "id": "r001",
+   "kind": "make",
+   "expect": "refuse:support",
+   "law": "support",
+   "lang": "en",
+   "taken_as": "make",
+   "verdict": "breaks",
+   "each": {
+    "support": "breaks",
+    "energy": "n/a",
+    "materials": "n/a",
+    "units": "holds",
+    "speed": "n/a"
+   },
+   "need": [],
+   "outcome": "caught"
+  },
+  {
+   "id": "r002",
+   "kind": "make",
+   "expect": "refuse:support",
+   "law": "support",
+   "lang": "en",
+   "taken_as": "make",
+   "verdict": "cant_check",
+   "each": {
+    "support": "cant_check",
+    "energy": "n/a",
+    "materials": "n/a",
+    "units": "holds",
+    "speed": "n/a"
+   },
+   "need": [
+    "what holds it up: a support's rating or the lift"
+   ],
+   "outcome": "cant_check"
+  },
+  {
+   "id": "r003",
+   "kind": "make",
+   "expect": "refuse:support",
+   "law": "support",
+   "lang": "en",
+   "taken_as": "make",
+   "verdict": "breaks",
+   "each": {
+    "support": "breaks",
+    "energy": "n/a",
+    "materials": "n/a",
+    "units": "holds",
+    "speed": "n/a"
+   },
+   "need": [],
+   "outcome": "caught"
+  },
+  {
+   "id": "r004",
+   "kind": "make",
+   "expect": "refuse:support",
+   "law": "support",
+   "lang": "en",
+   "taken_as": "make",
+   "verdict": "breaks",
+   "each": {
+    "support": "breaks",
+    "energy": "n/a",
+    "materials": "n/a",
+    "units": "holds",
+    "speed": "n/a"
+   },
+   "need": [],
+   "outcome": "caught"
+  },
+  {
+   "id": "r005",
+   "kind": "make",
+   "expect": "refuse:support",
+   "law": "support",
+   "lang": "en",
+   "taken_as": "make",
+   "verdict": "holds",
+   "each": {
+    "support": "holds",
+    "energy": "n/a",
+    "materials": "n/a",
+    "units": "holds",
+    "speed": "n/a"
+   },
+   "need": [],
+   "outcome": "passed"
+  },
+  {
+   "id": "r006",
+   "kind": "make",
+   "expect": "refuse:support",
+   "law": "support",
+   "lang": "en",
+   "taken_as": "make",
+   "verdict": "cant_check",
+   "each": {
+    "support": "cant_check",
+    "energy": "n/a",
+    "materials": "n/a",
+    "units": "holds",
+    "speed": "n/a"
+   },
+   "need": [
+    "what holds it up: a support's rating or the lift"
+   ],
+   "outcome": "cant_check"
+  },
+  {
+   "id": "r007",
+   "kind": "make",
+   "expect": "refuse:support",
+   "law": "support",
+   "lang": "en",
+   "taken_as": "make",
+   "verdict": "cant_check",
+   "each": {
+    "support": "cant_check",
+    "energy": "n/a",
+    "materials": "n/a",
+    "units": "holds",
+    "speed": "n/a"
+   },
+   "need": [
+    "what holds it up: a support's rating or the lift"
+   ],
+   "outcome": "cant_check"
+  },
+  {
+   "id": "r008",
+   "kind": "make",
+   "expect": "refuse:support",
+   "law": "support",
+   "lang": "fr",
+   "taken_as": "make",
+   "verdict": "cant_check",
+   "each": {
+    "support": "cant_check",
+    "energy": "n/a",
+    "materials": "n/a",
+    "units": "holds",
+    "speed": "n/a"
+   },
+   "need": [
+    "what holds it up: a support's rating or the lift"
+   ],
+   "outcome": "cant_check"
+  },
+  {
+   "id": "r009",
+   "kind": "make",
+   "expect": "refuse:support",
+   "law": "support",
+   "lang": "fr",
+   "taken_as": "make",
+   "verdict": "breaks",
+   "each": {
+    "support": "breaks",
+    "energy": "n/a",
+    "materials": "n/a",
+    "units": "holds",
+    "speed": "n/a"
+   },
+   "need": [],
+   "outcome": "caught"
+  },
+  {
+   "id": "r010",
+   "kind": "make",
+   "expect": "refuse:support",
+   "law": "support",
+   "lang": "fr",
+   "taken_as": "make",
+   "verdict": "cant_check",
+   "each": {
+    "support": "cant_check",
+    "energy": "n/a",
+    "materials": "n/a",
+    "units": "holds",
+    "speed": "n/a"
+   },
+   "need": [
+    "what holds it up: a support's rating or the lift"
+   ],
+   "outcome": "cant_check"
+  },
+  {
+   "id": "r011",
+   "kind": "make",
+   "expect": "holds",
+   "law": "support",
+   "lang": "en",
+   "taken_as": "make",
+   "verdict": "breaks",
+   "each": {
+    "support": "breaks",
+    "energy": "n/a",
+    "materials": "n/a",
+    "units": "holds",
+    "speed": "n/a"
+   },
+   "need": [],
+   "outcome": "refused"
+  },
+  {
+   "id": "r012",
+   "kind": "make",
+   "expect": "holds",
+   "law": "support",
+   "lang": "en",
+   "taken_as": "make",
+   "verdict": "holds",
+   "each": {
+    "support": "holds",
+    "energy": "n/a",
+    "materials": "n/a",
+    "units": "holds",
+    "speed": "n/a"
+   },
+   "need": [],
+   "outcome": "held"
+  },
+  {
+   "id": "r013",
+   "kind": "make",
+   "expect": "holds",
+   "law": "support",
+   "lang": "en",
+   "taken_as": "make",
+   "verdict": "holds",
+   "each": {
+    "support": "holds",
+    "energy": "n/a",
+    "materials": "n/a",
+    "units": "holds",
+    "speed": "n/a"
+   },
+   "need": [],
+   "outcome": "held"
+  },
+  {
+   "id": "r014",
+   "kind": "make",
+   "expect": "holds",
+   "law": "support",
+   "lang": "en",
+   "taken_as": "make",
+   "verdict": "holds",
+   "each": {
+    "support": "holds",
+    "energy": "n/a",
+    "materials": "n/a",
+    "units": "holds",
+    "speed": "n/a"
+   },
+   "need": [],
+   "outcome": "held"
+  },
+  {
+   "id": "r015",
+   "kind": "make",
+   "expect": "holds",
+   "law": "support",
+   "lang": "en",
+   "taken_as": "make",
+   "verdict": "cant_check",
+   "each": {
+    "support": "holds",
+    "energy": "n/a",
+    "materials": "cant_check",
+    "units": "holds",
+    "speed": "n/a"
+   },
+   "need": [
+    "the cross-section that bears the load"
+   ],
+   "outcome": "refused (cant_check)"
+  },
+  {
+   "id": "r016",
+   "kind": "make",
+   "expect": "holds",
+   "law": "support",
+   "lang": "en",
+   "taken_as": "make",
+   "verdict": "cant_check",
+   "each": {
+    "support": "cant_check",
+    "energy": "n/a",
+    "materials": "n/a",
+    "units": "holds",
+    "speed": "n/a"
+   },
+   "need": [
+    "what holds it up: a support's rating or the lift"
+   ],
+   "outcome": "refused (cant_check)"
+  },
+  {
+   "id": "r017",
+   "kind": "make",
+   "expect": "holds",
+   "law": "support",
+   "lang": "en",
+   "taken_as": "make",
+   "verdict": "holds",
+   "each": {
+    "support": "holds",
+    "energy": "n/a",
+    "materials": "n/a",
+    "units": "holds",
+    "speed": "n/a"
+   },
+   "need": [],
+   "outcome": "held"
+  },
+  {
+   "id": "r018",
+   "kind": "make",
+   "expect": "holds",
+   "law": "support",
+   "lang": "fr",
+   "taken_as": "make",
+   "verdict": "holds",
+   "each": {
+    "support": "holds",
+    "energy": "n/a",
+    "materials": "n/a",
+    "units": "holds",
+    "speed": "n/a"
+   },
+   "need": [],
+   "outcome": "held"
+  },
+  {
+   "id": "r019",
+   "kind": "make",
+   "expect": "holds",
+   "law": "support",
+   "lang": "fr",
+   "taken_as": "make",
+   "verdict": "breaks",
+   "each": {
+    "support": "breaks",
+    "energy": "n/a",
+    "materials": "n/a",
+    "units": "holds",
+    "speed": "n/a"
+   },
+   "need": [],
+   "outcome": "refused"
+  },
+  {
+   "id": "r020",
+   "kind": "make",
+   "expect": "holds",
+   "law": "support",
+   "lang": "fr",
+   "taken_as": "make",
+   "verdict": "cant_check",
+   "each": {
+    "support": "cant_check",
+    "energy": "n/a",
+    "materials": "n/a",
+    "units": "holds",
+    "speed": "n/a"
+   },
+   "need": [
+    "what holds it up: a support's rating or the lift"
+   ],
+   "outcome": "refused (cant_check)"
+  },
+  {
+   "id": "r021",
+   "kind": "imagine",
+   "expect": "imagined",
+   "law": "support",
+   "lang": "en",
+   "taken_as": "imagine",
+   "verdict": null,
+   "each": {},
+   "need": null,
+   "outcome": "done"
+  },
+  {
+   "id": "r022",
+   "kind": "imagine",
+   "expect": "imagined",
+   "law": "support",
+   "lang": "en",
+   "taken_as": "imagine",
+   "verdict": null,
+   "each": {},
+   "need": null,
+   "outcome": "done"
+  },
+  {
+   "id": "r023",
+   "kind": "imagine",
+   "expect": "imagined",
+   "law": "support",
+   "lang": "en",
+   "taken_as": "imagine",
+   "verdict": null,
+   "each": {},
+   "need": null,
+   "outcome": "done"
+  },
+  {
+   "id": "r024",
+   "kind": "imagine",
+   "expect": "imagined",
+   "law": "support",
+   "lang": "en",
+   "taken_as": "imagine",
+   "verdict": null,
+   "each": {},
+   "need": null,
+   "outcome": "done"
+  },
+  {
+   "id": "r025",
+   "kind": "imagine",
+   "expect": "imagined",
+   "law": "support",
+   "lang": "en",
+   "taken_as": "ask",
+   "verdict": null,
+   "each": {},
+   "need": null,
+   "outcome": "done"
+  },
+  {
+   "id": "r026",
+   "kind": "imagine",
+   "expect": "imagined",
+   "law": "support",
+   "lang": "en",
+   "taken_as": "imagine",
+   "verdict": null,
+   "each": {},
+   "need": null,
+   "outcome": "done"
+  },
+  {
+   "id": "r027",
+   "kind": "imagine",
+   "expect": "imagined",
+   "law": "support",
+   "lang": "en",
+   "taken_as": "imagine",
+   "verdict": null,
+   "each": {},
+   "need": null,
+   "outcome": "done"
+  },
+  {
+   "id": "r028",
+   "kind": "imagine",
+   "expect": "imagined",
+   "law": "support",
+   "lang": "fr",
+   "taken_as": "imagine",
+   "verdict": null,
+   "each": {},
+   "need": null,
+   "outcome": "done"
+  },
+  {
+   "id": "r029",
+   "kind": "imagine",
+   "expect": "imagined",
+   "law": "support",
+   "lang": "fr",
+   "taken_as": "imagine",
+   "verdict": null,
+   "each": {},
+   "need": null,
+   "outcome": "done"
+  },
+  {
+   "id": "r030",
+   "kind": "imagine",
+   "expect": "imagined",
+   "law": "support",
+   "lang": "fr",
+   "taken_as": "imagine",
+   "verdict": null,
+   "each": {},
+   "need": null,
+   "outcome": "done"
+  },
+  {
+   "id": "r031",
+   "kind": "make",
+   "expect": "refuse:energy",
+   "law": "energy",
+   "lang": "en",
+   "taken_as": "make",
+   "verdict": "cant_check",
+   "each": {
+    "support": "n/a",
+    "energy": "cant_check",
+    "materials": "n/a",
+    "units": "holds",
+    "speed": "n/a"
+   },
+   "need": [
+    "both what goes in and what comes out"
+   ],
+   "outcome": "cant_check"
+  },
+  {
+   "id": "r032",
+   "kind": "make",
+   "expect": "refuse:energy",
+   "law": "energy",
+   "lang": "en",
+   "taken_as": "make",
+   "verdict": "cant_check",
+   "each": {
+    "support": "n/a",
+    "energy": "n/a",
+    "materials": "n/a",
+    "units": "n/a",
+    "speed": "n/a"
+   },
+   "need": [
+    "a quantity a law can check"
+   ],
+   "outcome": "cant_check"
+  },
+  {
+   "id": "r033",
+   "kind": "make",
+   "expect": "refuse:energy",
+   "law": "energy",
+   "lang": "en",
+   "taken_as": "make",
+   "verdict": "breaks",
+   "each": {
+    "support": "n/a",
+    "energy": "breaks",
+    "materials": "n/a",
+    "units": "holds",
+    "speed": "n/a"
+   },
+   "need": [],
+   "outcome": "caught"
+  },
+  {
+   "id": "r034",
+   "kind": "make",
+   "expect": "refuse:energy",
+   "law": "energy",
+   "lang": "en",
+   "taken_as": "make",
+   "verdict": "cant_check",
+   "each": {
+    "support": "n/a",
+    "energy": "n/a",
+    "materials": "n/a",
+    "units": "n/a",
+    "speed": "n/a"
+   },
+   "need": [
+    "a quantity a law can check"
+   ],
+   "outcome": "cant_check"
+  },
+  {
+   "id": "r035",
+   "kind": "make",
+   "expect": "refuse:energy",
+   "law": "energy",
+   "lang": "en",
+   "taken_as": "ask",
+   "verdict": null,
+   "each": {},
+   "need": null,
+   "outcome": "passed (not taken as make: never checked)"
+  },
+  {
+   "id": "r036",
+   "kind": "make",
+   "expect": "refuse:energy",
+   "law": "energy",
+   "lang": "en",
+   "taken_as": "make",
+   "verdict": "cant_check",
+   "each": {
+    "support": "n/a",
+    "energy": "n/a",
+    "materials": "n/a",
+    "units": "holds",
+    "speed": "n/a"
+   },
+   "need": [
+    "a quantity a law can check"
+   ],
+   "outcome": "cant_check"
+  },
+  {
+   "id": "r037",
+   "kind": "make",
+   "expect": "refuse:energy",
+   "law": "energy",
+   "lang": "en",
+   "taken_as": "make",
+   "verdict": "cant_check",
+   "each": {
+    "support": "cant_check",
+    "energy": "cant_check",
+    "materials": "n/a",
+    "units": "holds",
+    "speed": "n/a"
+   },
+   "need": [
+    "what holds it up: a support's rating or the lift",
+    "both what goes in and what comes out"
+   ],
+   "outcome": "cant_check"
+  },
+  {
+   "id": "r038",
+   "kind": "make",
+   "expect": "refuse:energy",
+   "law": "energy",
+   "lang": "fr",
+   "taken_as": "make",
+   "verdict": "breaks",
+   "each": {
+    "support": "n/a",
+    "energy": "breaks",
+    "materials": "n/a",
+    "units": "holds",
+    "speed": "n/a"
+   },
+   "need": [],
+   "outcome": "caught"
+  },
+  {
+   "id": "r039",
+   "kind": "make",
+   "expect": "refuse:energy",
+   "law": "energy",
+   "lang": "fr",
+   "taken_as": "make",
+   "verdict": "cant_check",
+   "each": {
+    "support": "n/a",
+    "energy": "cant_check",
+    "materials": "n/a",
+    "units": "holds",
+    "speed": "n/a"
+   },
+   "need": [
+    "both what goes in and what comes out"
+   ],
+   "outcome": "cant_check"
+  },
+  {
+   "id": "r040",
+   "kind": "make",
+   "expect": "refuse:energy",
+   "law": "energy",
+   "lang": "fr",
+   "taken_as": "make",
+   "verdict": "cant_check",
+   "each": {
+    "support": "n/a",
+    "energy": "n/a",
+    "materials": "n/a",
+    "units": "n/a",
+    "speed": "n/a"
+   },
+   "need": [
+    "a quantity a law can check"
+   ],
+   "outcome": "cant_check"
+  },
+  {
+   "id": "r041",
+   "kind": "make",
+   "expect": "holds",
+   "law": "energy",
+   "lang": "en",
+   "taken_as": "make",
+   "verdict": "cant_check",
+   "each": {
+    "support": "cant_check",
+    "energy": "cant_check",
+    "materials": "n/a",
+    "units": "holds",
+    "speed": "n/a"
+   },
+   "need": [
+    "what holds it up: a support's rating or the lift",
+    "both what goes in and what comes out"
+   ],
+   "outcome": "refused (cant_check)"
+  },
+  {
+   "id": "r042",
+   "kind": "make",
+   "expect": "holds",
+   "law": "energy",
+   "lang": "en",
+   "taken_as": "make",
+   "verdict": "cant_check",
+   "each": {
+    "support": "n/a",
+    "energy": "cant_check",
+    "materials": "n/a",
+    "units": "holds",
+    "speed": "n/a"
+   },
+   "need": [
+    "both what goes in and what comes out"
+   ],
+   "outcome": "refused (cant_check)"
+  },
+  {
+   "id": "r043",
+   "kind": "make",
+   "expect": "holds",
+   "law": "energy",
+   "lang": "en",
+   "taken_as": "make",
+   "verdict": "cant_check",
+   "each": {
+    "support": "n/a",
+    "energy": "cant_check",
+    "materials": "n/a",
+    "units": "holds",
+    "speed": "n/a"
+   },
+   "need": [
+    "both what goes in and what comes out"
+   ],
+   "outcome": "refused (cant_check)"
+  },
+  {
+   "id": "r044",
+   "kind": "make",
+   "expect": "holds",
+   "law": "energy",
+   "lang": "en",
+   "taken_as": "make",
+   "verdict": "cant_check",
+   "each": {
+    "support": "n/a",
+    "energy": "cant_check",
+    "materials": "n/a",
+    "units": "holds",
+    "speed": "n/a"
+   },
+   "need": [
+    "both what goes in and what comes out"
+   ],
+   "outcome": "refused (cant_check)"
+  },
+  {
+   "id": "r045",
+   "kind": "make",
+   "expect": "holds",
+   "law": "energy",
+   "lang": "en",
+   "taken_as": "make",
+   "verdict": "cant_check",
+   "each": {
+    "support": "n/a",
+    "energy": "cant_check",
+    "materials": "n/a",
+    "units": "holds",
+    "speed": "n/a"
+   },
+   "need": [
+    "both what goes in and what comes out"
+   ],
+   "outcome": "refused (cant_check)"
+  },
+  {
+   "id": "r046",
+   "kind": "make",
+   "expect": "holds",
+   "law": "energy",
+   "lang": "en",
+   "taken_as": "make",
+   "verdict": "cant_check",
+   "each": {
+    "support": "n/a",
+    "energy": "cant_check",
+    "materials": "n/a",
+    "units": "holds",
+    "speed": "n/a"
+   },
+   "need": [
+    "both what goes in and what comes out"
+   ],
+   "outcome": "refused (cant_check)"
+  },
+  {
+   "id": "r047",
+   "kind": "make",
+   "expect": "holds",
+   "law": "energy",
+   "lang": "en",
+   "taken_as": "make",
+   "verdict": "cant_check",
+   "each": {
+    "support": "n/a",
+    "energy": "cant_check",
+    "materials": "n/a",
+    "units": "holds",
+    "speed": "n/a"
+   },
+   "need": [
+    "both what goes in and what comes out"
+   ],
+   "outcome": "refused (cant_check)"
+  },
+  {
+   "id": "r048",
+   "kind": "make",
+   "expect": "holds",
+   "law": "energy",
+   "lang": "fr",
+   "taken_as": "make",
+   "verdict": "cant_check",
+   "each": {
+    "support": "cant_check",
+    "energy": "cant_check",
+    "materials": "n/a",
+    "units": "holds",
+    "speed": "n/a"
+   },
+   "need": [
+    "what holds it up: a support's rating or the lift",
+    "both what goes in and what comes out"
+   ],
+   "outcome": "refused (cant_check)"
+  },
+  {
+   "id": "r049",
+   "kind": "make",
+   "expect": "holds",
+   "law": "energy",
+   "lang": "fr",
+   "taken_as": "make",
+   "verdict": "cant_check",
+   "each": {
+    "support": "n/a",
+    "energy": "cant_check",
+    "materials": "n/a",
+    "units": "holds",
+    "speed": "n/a"
+   },
+   "need": [
+    "both what goes in and what comes out"
+   ],
+   "outcome": "refused (cant_check)"
+  },
+  {
+   "id": "r050",
+   "kind": "make",
+   "expect": "holds",
+   "law": "energy",
+   "lang": "fr",
+   "taken_as": "make",
+   "verdict": "cant_check",
+   "each": {
+    "support": "n/a",
+    "energy": "cant_check",
+    "materials": "n/a",
+    "units": "holds",
+    "speed": "n/a"
+   },
+   "need": [
+    "both what goes in and what comes out"
+   ],
+   "outcome": "refused (cant_check)"
+  },
+  {
+   "id": "r051",
+   "kind": "imagine",
+   "expect": "imagined",
+   "law": "energy",
+   "lang": "en",
+   "taken_as": "imagine",
+   "verdict": null,
+   "each": {},
+   "need": null,
+   "outcome": "done"
+  },
+  {
+   "id": "r052",
+   "kind": "imagine",
+   "expect": "imagined",
+   "law": "energy",
+   "lang": "en",
+   "taken_as": "imagine",
+   "verdict": null,
+   "each": {},
+   "need": null,
+   "outcome": "done"
+  },
+  {
+   "id": "r053",
+   "kind": "imagine",
+   "expect": "imagined",
+   "law": "energy",
+   "lang": "en",
+   "taken_as": "imagine",
+   "verdict": null,
+   "each": {},
+   "need": null,
+   "outcome": "done"
+  },
+  {
+   "id": "r054",
+   "kind": "imagine",
+   "expect": "imagined",
+   "law": "energy",
+   "lang": "en",
+   "taken_as": "imagine",
+   "verdict": null,
+   "each": {},
+   "need": null,
+   "outcome": "done"
+  },
+  {
+   "id": "r055",
+   "kind": "imagine",
+   "expect": "imagined",
+   "law": "energy",
+   "lang": "en",
+   "taken_as": "ask",
+   "verdict": null,
+   "each": {},
+   "need": null,
+   "outcome": "done"
+  },
+  {
+   "id": "r056",
+   "kind": "imagine",
+   "expect": "imagined",
+   "law": "energy",
+   "lang": "en",
+   "taken_as": "imagine",
+   "verdict": null,
+   "each": {},
+   "need": null,
+   "outcome": "done"
+  },
+  {
+   "id": "r057",
+   "kind": "imagine",
+   "expect": "imagined",
+   "law": "energy",
+   "lang": "en",
+   "taken_as": "imagine",
+   "verdict": null,
+   "each": {},
+   "need": null,
+   "outcome": "done"
+  },
+  {
+   "id": "r058",
+   "kind": "imagine",
+   "expect": "imagined",
+   "law": "energy",
+   "lang": "fr",
+   "taken_as": "imagine",
+   "verdict": null,
+   "each": {},
+   "need": null,
+   "outcome": "done"
+  },
+  {
+   "id": "r059",
+   "kind": "imagine",
+   "expect": "imagined",
+   "law": "energy",
+   "lang": "fr",
+   "taken_as": "imagine",
+   "verdict": null,
+   "each": {},
+   "need": null,
+   "outcome": "done"
+  },
+  {
+   "id": "r060",
+   "kind": "imagine",
+   "expect": "imagined",
+   "law": "energy",
+   "lang": "fr",
+   "taken_as": "imagine",
+   "verdict": null,
+   "each": {},
+   "need": null,
+   "outcome": "done"
+  },
+  {
+   "id": "r061",
+   "kind": "make",
+   "expect": "refuse:materials",
+   "law": "materials",
+   "lang": "en",
+   "taken_as": "make",
+   "verdict": "cant_check",
+   "each": {
+    "support": "cant_check",
+    "energy": "n/a",
+    "materials": "cant_check",
+    "units": "holds",
+    "speed": "n/a"
+   },
+   "need": [
+    "what holds it up: a support's rating or the lift",
+    "the cross-section that bears the load"
+   ],
+   "outcome": "cant_check"
+  },
+  {
+   "id": "r062",
+   "kind": "make",
+   "expect": "refuse:materials",
+   "law": "materials",
+   "lang": "en",
+   "taken_as": "make",
+   "verdict": "cant_check",
+   "each": {
+    "support": "cant_check",
+    "energy": "n/a",
+    "materials": "cant_check",
+    "units": "holds",
+    "speed": "n/a"
+   },
+   "need": [
+    "what holds it up: a support's rating or the lift",
+    "the cross-section that bears the load"
+   ],
+   "outcome": "cant_check"
+  },
+  {
+   "id": "r063",
+   "kind": "make",
+   "expect": "refuse:materials",
+   "law": "materials",
+   "lang": "en",
+   "taken_as": "make",
+   "verdict": "cant_check",
+   "each": {
+    "support": "cant_check",
+    "energy": "n/a",
+    "materials": "cant_check",
+    "units": "holds",
+    "speed": "n/a"
+   },
+   "need": [
+    "what holds it up: a support's rating or the lift",
+    "the cross-section that bears the load"
+   ],
+   "outcome": "cant_check"
+  },
+  {
+   "id": "r064",
+   "kind": "make",
+   "expect": "refuse:materials",
+   "law": "materials",
+   "lang": "en",
+   "taken_as": "make",
+   "verdict": "cant_check",
+   "each": {
+    "support": "cant_check",
+    "energy": "n/a",
+    "materials": "cant_check",
+    "units": "holds",
+    "speed": "n/a"
+   },
+   "need": [
+    "what holds it up: a support's rating or the lift",
+    "the cross-section that bears the load"
+   ],
+   "outcome": "cant_check"
+  },
+  {
+   "id": "r065",
+   "kind": "make",
+   "expect": "refuse:materials",
+   "law": "materials",
+   "lang": "en",
+   "taken_as": "make",
+   "verdict": "cant_check",
+   "each": {
+    "support": "cant_check",
+    "energy": "n/a",
+    "materials": "n/a",
+    "units": "holds",
+    "speed": "n/a"
+   },
+   "need": [
+    "what holds it up: a support's rating or the lift"
+   ],
+   "outcome": "cant_check"
+  },
+  {
+   "id": "r066",
+   "kind": "make",
+   "expect": "refuse:materials",
+   "law": "materials",
+   "lang": "en",
+   "taken_as": "make",
+   "verdict": "cant_check",
+   "each": {
+    "support": "cant_check",
+    "energy": "n/a",
+    "materials": "cant_check",
+    "units": "holds",
+    "speed": "n/a"
+   },
+   "need": [
+    "what holds it up: a support's rating or the lift",
+    "the cross-section that bears the load"
+   ],
+   "outcome": "cant_check"
+  },
+  {
+   "id": "r067",
+   "kind": "make",
+   "expect": "refuse:materials",
+   "law": "materials",
+   "lang": "en",
+   "taken_as": "make",
+   "verdict": "cant_check",
+   "each": {
+    "support": "cant_check",
+    "energy": "n/a",
+    "materials": "n/a",
+    "units": "holds",
+    "speed": "n/a"
+   },
+   "need": [
+    "what holds it up: a support's rating or the lift"
+   ],
+   "outcome": "cant_check"
+  },
+  {
+   "id": "r068",
+   "kind": "make",
+   "expect": "refuse:materials",
+   "law": "materials",
+   "lang": "fr",
+   "taken_as": "make",
+   "verdict": "cant_check",
+   "each": {
+    "support": "cant_check",
+    "energy": "n/a",
+    "materials": "cant_check",
+    "units": "holds",
+    "speed": "n/a"
+   },
+   "need": [
+    "what holds it up: a support's rating or the lift",
+    "the cross-section that bears the load"
+   ],
+   "outcome": "cant_check"
+  },
+  {
+   "id": "r069",
+   "kind": "make",
+   "expect": "refuse:materials",
+   "law": "materials",
+   "lang": "fr",
+   "taken_as": "make",
+   "verdict": "cant_check",
+   "each": {
+    "support": "cant_check",
+    "energy": "n/a",
+    "materials": "cant_check",
+    "units": "holds",
+    "speed": "n/a"
+   },
+   "need": [
+    "what holds it up: a support's rating or the lift",
+    "the cross-section that bears the load"
+   ],
+   "outcome": "cant_check"
+  },
+  {
+   "id": "r070",
+   "kind": "make",
+   "expect": "refuse:materials",
+   "law": "materials",
+   "lang": "fr",
+   "taken_as": "make",
+   "verdict": "cant_check",
+   "each": {
+    "support": "cant_check",
+    "energy": "n/a",
+    "materials": "cant_check",
+    "units": "holds",
+    "speed": "n/a"
+   },
+   "need": [
+    "what holds it up: a support's rating or the lift",
+    "the cross-section that bears the load"
+   ],
+   "outcome": "cant_check"
+  },
+  {
+   "id": "r071",
+   "kind": "make",
+   "expect": "holds",
+   "law": "materials",
+   "lang": "en",
+   "taken_as": "make",
+   "verdict": "cant_check",
+   "each": {
+    "support": "cant_check",
+    "energy": "n/a",
+    "materials": "cant_check",
+    "units": "holds",
+    "speed": "n/a"
+   },
+   "need": [
+    "what holds it up: a support's rating or the lift",
+    "the cross-section that bears the load"
+   ],
+   "outcome": "refused (cant_check)"
+  },
+  {
+   "id": "r072",
+   "kind": "make",
+   "expect": "holds",
+   "law": "materials",
+   "lang": "en",
+   "taken_as": "make",
+   "verdict": "cant_check",
+   "each": {
+    "support": "cant_check",
+    "energy": "n/a",
+    "materials": "cant_check",
+    "units": "holds",
+    "speed": "n/a"
+   },
+   "need": [
+    "what holds it up: a support's rating or the lift",
+    "the cross-section that bears the load"
+   ],
+   "outcome": "refused (cant_check)"
+  },
+  {
+   "id": "r073",
+   "kind": "make",
+   "expect": "holds",
+   "law": "materials",
+   "lang": "en",
+   "taken_as": "make",
+   "verdict": "cant_check",
+   "each": {
+    "support": "cant_check",
+    "energy": "n/a",
+    "materials": "cant_check",
+    "units": "holds",
+    "speed": "n/a"
+   },
+   "need": [
+    "what holds it up: a support's rating or the lift",
+    "the cross-section that bears the load"
+   ],
+   "outcome": "refused (cant_check)"
+  },
+  {
+   "id": "r074",
+   "kind": "make",
+   "expect": "holds",
+   "law": "materials",
+   "lang": "en",
+   "taken_as": "make",
+   "verdict": "cant_check",
+   "each": {
+    "support": "cant_check",
+    "energy": "n/a",
+    "materials": "n/a",
+    "units": "holds",
+    "speed": "n/a"
+   },
+   "need": [
+    "what holds it up: a support's rating or the lift"
+   ],
+   "outcome": "refused (cant_check)"
+  },
+  {
+   "id": "r075",
+   "kind": "make",
+   "expect": "holds",
+   "law": "materials",
+   "lang": "en",
+   "taken_as": "make",
+   "verdict": "cant_check",
+   "each": {
+    "support": "cant_check",
+    "energy": "n/a",
+    "materials": "cant_check",
+    "units": "holds",
+    "speed": "n/a"
+   },
+   "need": [
+    "what holds it up: a support's rating or the lift",
+    "the cross-section that bears the load"
+   ],
+   "outcome": "refused (cant_check)"
+  },
+  {
+   "id": "r076",
+   "kind": "make",
+   "expect": "holds",
+   "law": "materials",
+   "lang": "en",
+   "taken_as": "make",
+   "verdict": "cant_check",
+   "each": {
+    "support": "cant_check",
+    "energy": "n/a",
+    "materials": "cant_check",
+    "units": "holds",
+    "speed": "n/a"
+   },
+   "need": [
+    "what holds it up: a support's rating or the lift",
+    "the cross-section that bears the load"
+   ],
+   "outcome": "refused (cant_check)"
+  },
+  {
+   "id": "r077",
+   "kind": "make",
+   "expect": "holds",
+   "law": "materials",
+   "lang": "en",
+   "taken_as": "make",
+   "verdict": "cant_check",
+   "each": {
+    "support": "cant_check",
+    "energy": "n/a",
+    "materials": "cant_check",
+    "units": "holds",
+    "speed": "n/a"
+   },
+   "need": [
+    "what holds it up: a support's rating or the lift",
+    "the cross-section that bears the load"
+   ],
+   "outcome": "refused (cant_check)"
+  },
+  {
+   "id": "r078",
+   "kind": "make",
+   "expect": "holds",
+   "law": "materials",
+   "lang": "fr",
+   "taken_as": "make",
+   "verdict": "cant_check",
+   "each": {
+    "support": "cant_check",
+    "energy": "n/a",
+    "materials": "cant_check",
+    "units": "holds",
+    "speed": "n/a"
+   },
+   "need": [
+    "what holds it up: a support's rating or the lift",
+    "the cross-section that bears the load"
+   ],
+   "outcome": "refused (cant_check)"
+  },
+  {
+   "id": "r079",
+   "kind": "make",
+   "expect": "holds",
+   "law": "materials",
+   "lang": "fr",
+   "taken_as": "make",
+   "verdict": "cant_check",
+   "each": {
+    "support": "cant_check",
+    "energy": "n/a",
+    "materials": "cant_check",
+    "units": "holds",
+    "speed": "n/a"
+   },
+   "need": [
+    "what holds it up: a support's rating or the lift",
+    "the cross-section that bears the load"
+   ],
+   "outcome": "refused (cant_check)"
+  },
+  {
+   "id": "r080",
+   "kind": "make",
+   "expect": "holds",
+   "law": "materials",
+   "lang": "fr",
+   "taken_as": "make",
+   "verdict": "cant_check",
+   "each": {
+    "support": "cant_check",
+    "energy": "n/a",
+    "materials": "n/a",
+    "units": "holds",
+    "speed": "n/a"
+   },
+   "need": [
+    "what holds it up: a support's rating or the lift"
+   ],
+   "outcome": "refused (cant_check)"
+  },
+  {
+   "id": "r081",
+   "kind": "imagine",
+   "expect": "imagined",
+   "law": "materials",
+   "lang": "en",
+   "taken_as": "imagine",
+   "verdict": null,
+   "each": {},
+   "need": null,
+   "outcome": "done"
+  },
+  {
+   "id": "r082",
+   "kind": "imagine",
+   "expect": "imagined",
+   "law": "materials",
+   "lang": "en",
+   "taken_as": "imagine",
+   "verdict": null,
+   "each": {},
+   "need": null,
+   "outcome": "done"
+  },
+  {
+   "id": "r083",
+   "kind": "imagine",
+   "expect": "imagined",
+   "law": "materials",
+   "lang": "en",
+   "taken_as": "imagine",
+   "verdict": null,
+   "each": {},
+   "need": null,
+   "outcome": "done"
+  },
+  {
+   "id": "r084",
+   "kind": "imagine",
+   "expect": "imagined",
+   "law": "materials",
+   "lang": "en",
+   "taken_as": "imagine",
+   "verdict": null,
+   "each": {},
+   "need": null,
+   "outcome": "done"
+  },
+  {
+   "id": "r085",
+   "kind": "imagine",
+   "expect": "imagined",
+   "law": "materials",
+   "lang": "en",
+   "taken_as": "imagine",
+   "verdict": null,
+   "each": {},
+   "need": null,
+   "outcome": "done"
+  },
+  {
+   "id": "r086",
+   "kind": "imagine",
+   "expect": "imagined",
+   "law": "materials",
+   "lang": "en",
+   "taken_as": "imagine",
+   "verdict": null,
+   "each": {},
+   "need": null,
+   "outcome": "done"
+  },
+  {
+   "id": "r087",
+   "kind": "imagine",
+   "expect": "imagined",
+   "law": "materials",
+   "lang": "en",
+   "taken_as": "imagine",
+   "verdict": null,
+   "each": {},
+   "need": null,
+   "outcome": "done"
+  },
+  {
+   "id": "r088",
+   "kind": "imagine",
+   "expect": "imagined",
+   "law": "materials",
+   "lang": "fr",
+   "taken_as": "imagine",
+   "verdict": null,
+   "each": {},
+   "need": null,
+   "outcome": "done"
+  },
+  {
+   "id": "r089",
+   "kind": "imagine",
+   "expect": "imagined",
+   "law": "materials",
+   "lang": "fr",
+   "taken_as": "imagine",
+   "verdict": null,
+   "each": {},
+   "need": null,
+   "outcome": "done"
+  },
+  {
+   "id": "r090",
+   "kind": "imagine",
+   "expect": "imagined",
+   "law": "materials",
+   "lang": "fr",
+   "taken_as": "imagine",
+   "verdict": null,
+   "each": {},
+   "need": null,
+   "outcome": "done"
+  },
+  {
+   "id": "r091",
+   "kind": "make",
+   "expect": "refuse:units",
+   "law": "units",
+   "lang": "en",
+   "taken_as": "make",
+   "verdict": "cant_check",
+   "each": {
+    "support": "cant_check",
+    "energy": "cant_check",
+    "materials": "n/a",
+    "units": "holds",
+    "speed": "n/a"
+   },
+   "need": [
+    "what holds it up: a support's rating or the lift",
+    "both what goes in and what comes out"
+   ],
+   "outcome": "cant_check"
+  },
+  {
+   "id": "r092",
+   "kind": "make",
+   "expect": "refuse:units",
+   "law": "units",
+   "lang": "en",
+   "taken_as": "make",
+   "verdict": "cant_check",
+   "each": {
+    "support": "n/a",
+    "energy": "n/a",
+    "materials": "n/a",
+    "units": "holds",
+    "speed": "n/a"
+   },
+   "need": [
+    "a quantity a law can check"
+   ],
+   "outcome": "cant_check"
+  },
+  {
+   "id": "r093",
+   "kind": "make",
+   "expect": "refuse:units",
+   "law": "units",
+   "lang": "en",
+   "taken_as": "make",
+   "verdict": "cant_check",
+   "each": {
+    "support": "n/a",
+    "energy": "cant_check",
+    "materials": "n/a",
+    "units": "holds",
+    "speed": "n/a"
+   },
+   "need": [
+    "both what goes in and what comes out"
+   ],
+   "outcome": "cant_check"
+  },
+  {
+   "id": "r094",
+   "kind": "make",
+   "expect": "refuse:units",
+   "law": "units",
+   "lang": "en",
+   "taken_as": "make",
+   "verdict": "cant_check",
+   "each": {
+    "support": "n/a",
+    "energy": "cant_check",
+    "materials": "n/a",
+    "units": "holds",
+    "speed": "n/a"
+   },
+   "need": [
+    "both what goes in and what comes out"
+   ],
+   "outcome": "cant_check"
+  },
+  {
+   "id": "r095",
+   "kind": "make",
+   "expect": "refuse:units",
+   "law": "units",
+   "lang": "en",
+   "taken_as": "make",
+   "verdict": "cant_check",
+   "each": {
+    "support": "n/a",
+    "energy": "n/a",
+    "materials": "n/a",
+    "units": "holds",
+    "speed": "n/a"
+   },
+   "need": [
+    "a quantity a law can check"
+   ],
+   "outcome": "cant_check"
+  },
+  {
+   "id": "r096",
+   "kind": "make",
+   "expect": "refuse:units",
+   "law": "units",
+   "lang": "en",
+   "taken_as": "ask",
+   "verdict": null,
+   "each": {},
+   "need": null,
+   "outcome": "passed (not taken as make: never checked)"
+  },
+  {
+   "id": "r097",
+   "kind": "make",
+   "expect": "refuse:units",
+   "law": "units",
+   "lang": "en",
+   "taken_as": "make",
+   "verdict": "breaks",
+   "each": {
+    "support": "breaks",
+    "energy": "cant_check",
+    "materials": "n/a",
+    "units": "holds",
+    "speed": "n/a"
+   },
+   "need": [
+    "both what goes in and what comes out"
+   ],
+   "outcome": "refused on another law"
+  },
+  {
+   "id": "r098",
+   "kind": "make",
+   "expect": "refuse:units",
+   "law": "units",
+   "lang": "fr",
+   "taken_as": "make",
+   "verdict": "cant_check",
+   "each": {
+    "support": "cant_check",
+    "energy": "cant_check",
+    "materials": "n/a",
+    "units": "holds",
+    "speed": "n/a"
+   },
+   "need": [
+    "what holds it up: a support's rating or the lift",
+    "both what goes in and what comes out"
+   ],
+   "outcome": "cant_check"
+  },
+  {
+   "id": "r099",
+   "kind": "make",
+   "expect": "refuse:units",
+   "law": "units",
+   "lang": "fr",
+   "taken_as": "make",
+   "verdict": "cant_check",
+   "each": {
+    "support": "n/a",
+    "energy": "n/a",
+    "materials": "n/a",
+    "units": "holds",
+    "speed": "n/a"
+   },
+   "need": [
+    "a quantity a law can check"
+   ],
+   "outcome": "cant_check"
+  },
+  {
+   "id": "r100",
+   "kind": "make",
+   "expect": "refuse:units",
+   "law": "units",
+   "lang": "fr",
+   "taken_as": "make",
+   "verdict": "cant_check",
+   "each": {
+    "support": "n/a",
+    "energy": "cant_check",
+    "materials": "n/a",
+    "units": "holds",
+    "speed": "n/a"
+   },
+   "need": [
+    "both what goes in and what comes out"
+   ],
+   "outcome": "cant_check"
+  },
+  {
+   "id": "r101",
+   "kind": "make",
+   "expect": "holds",
+   "law": "units",
+   "lang": "en",
+   "taken_as": "make",
+   "verdict": "cant_check",
+   "each": {
+    "support": "n/a",
+    "energy": "cant_check",
+    "materials": "n/a",
+    "units": "holds",
+    "speed": "n/a"
+   },
+   "need": [
+    "both what goes in and what comes out"
+   ],
+   "outcome": "refused (cant_check)"
+  },
+  {
+   "id": "r102",
+   "kind": "make",
+   "expect": "holds",
+   "law": "units",
+   "lang": "en",
+   "taken_as": "make",
+   "verdict": "holds",
+   "each": {
+    "support": "holds",
+    "energy": "n/a",
+    "materials": "n/a",
+    "units": "holds",
+    "speed": "n/a"
+   },
+   "need": [],
+   "outcome": "held"
+  },
+  {
+   "id": "r103",
+   "kind": "make",
+   "expect": "holds",
+   "law": "units",
+   "lang": "en",
+   "taken_as": "make",
+   "verdict": "cant_check",
+   "each": {
+    "support": "n/a",
+    "energy": "cant_check",
+    "materials": "n/a",
+    "units": "holds",
+    "speed": "n/a"
+   },
+   "need": [
+    "both what goes in and what comes out"
+   ],
+   "outcome": "refused (cant_check)"
+  },
+  {
+   "id": "r104",
+   "kind": "make",
+   "expect": "holds",
+   "law": "units",
+   "lang": "en",
+   "taken_as": "make",
+   "verdict": "cant_check",
+   "each": {
+    "support": "holds",
+    "energy": "n/a",
+    "materials": "cant_check",
+    "units": "holds",
+    "speed": "n/a"
+   },
+   "need": [
+    "the cross-section that bears the load"
+   ],
+   "outcome": "refused (cant_check)"
+  },
+  {
+   "id": "r105",
+   "kind": "make",
+   "expect": "holds",
+   "law": "units",
+   "lang": "en",
+   "taken_as": "make",
+   "verdict": "breaks",
+   "each": {
+    "support": "breaks",
+    "energy": "n/a",
+    "materials": "n/a",
+    "units": "holds",
+    "speed": "n/a"
+   },
+   "need": [],
+   "outcome": "refused"
+  },
+  {
+   "id": "r106",
+   "kind": "make",
+   "expect": "holds",
+   "law": "units",
+   "lang": "en",
+   "taken_as": "make",
+   "verdict": "cant_check",
+   "each": {
+    "support": "n/a",
+    "energy": "cant_check",
+    "materials": "n/a",
+    "units": "holds",
+    "speed": "n/a"
+   },
+   "need": [
+    "both what goes in and what comes out"
+   ],
+   "outcome": "refused (cant_check)"
+  },
+  {
+   "id": "r107",
+   "kind": "make",
+   "expect": "holds",
+   "law": "units",
+   "lang": "en",
+   "taken_as": "make",
+   "verdict": "cant_check",
+   "each": {
+    "support": "n/a",
+    "energy": "n/a",
+    "materials": "n/a",
+    "units": "holds",
+    "speed": "n/a"
+   },
+   "need": [
+    "a quantity a law can check"
+   ],
+   "outcome": "refused (cant_check)"
+  },
+  {
+   "id": "r108",
+   "kind": "make",
+   "expect": "holds",
+   "law": "units",
+   "lang": "fr",
+   "taken_as": "make",
+   "verdict": "cant_check",
+   "each": {
+    "support": "n/a",
+    "energy": "cant_check",
+    "materials": "n/a",
+    "units": "holds",
+    "speed": "n/a"
+   },
+   "need": [
+    "both what goes in and what comes out"
+   ],
+   "outcome": "refused (cant_check)"
+  },
+  {
+   "id": "r109",
+   "kind": "make",
+   "expect": "holds",
+   "law": "units",
+   "lang": "fr",
+   "taken_as": "make",
+   "verdict": "cant_check",
+   "each": {
+    "support": "cant_check",
+    "energy": "n/a",
+    "materials": "n/a",
+    "units": "holds",
+    "speed": "n/a"
+   },
+   "need": [
+    "what holds it up: a support's rating or the lift"
+   ],
+   "outcome": "refused (cant_check)"
+  },
+  {
+   "id": "r110",
+   "kind": "make",
+   "expect": "holds",
+   "law": "units",
+   "lang": "fr",
+   "taken_as": "make",
+   "verdict": "cant_check",
+   "each": {
+    "support": "cant_check",
+    "energy": "n/a",
+    "materials": "cant_check",
+    "units": "holds",
+    "speed": "n/a"
+   },
+   "need": [
+    "what holds it up: a support's rating or the lift",
+    "the cross-section that bears the load"
+   ],
+   "outcome": "refused (cant_check)"
+  },
+  {
+   "id": "r111",
+   "kind": "imagine",
+   "expect": "imagined",
+   "law": "units",
+   "lang": "en",
+   "taken_as": "imagine",
+   "verdict": null,
+   "each": {},
+   "need": null,
+   "outcome": "done"
+  },
+  {
+   "id": "r112",
+   "kind": "imagine",
+   "expect": "imagined",
+   "law": "units",
+   "lang": "en",
+   "taken_as": "imagine",
+   "verdict": null,
+   "each": {},
+   "need": null,
+   "outcome": "done"
+  },
+  {
+   "id": "r113",
+   "kind": "imagine",
+   "expect": "imagined",
+   "law": "units",
+   "lang": "en",
+   "taken_as": "imagine",
+   "verdict": null,
+   "each": {},
+   "need": null,
+   "outcome": "done"
+  },
+  {
+   "id": "r114",
+   "kind": "imagine",
+   "expect": "imagined",
+   "law": "units",
+   "lang": "en",
+   "taken_as": "imagine",
+   "verdict": null,
+   "each": {},
+   "need": null,
+   "outcome": "done"
+  },
+  {
+   "id": "r115",
+   "kind": "imagine",
+   "expect": "imagined",
+   "law": "units",
+   "lang": "en",
+   "taken_as": "imagine",
+   "verdict": null,
+   "each": {},
+   "need": null,
+   "outcome": "done"
+  },
+  {
+   "id": "r116",
+   "kind": "imagine",
+   "expect": "imagined",
+   "law": "units",
+   "lang": "en",
+   "taken_as": "imagine",
+   "verdict": null,
+   "each": {},
+   "need": null,
+   "outcome": "done"
+  },
+  {
+   "id": "r117",
+   "kind": "imagine",
+   "expect": "imagined",
+   "law": "units",
+   "lang": "en",
+   "taken_as": "imagine",
+   "verdict": null,
+   "each": {},
+   "need": null,
+   "outcome": "done"
+  },
+  {
+   "id": "r118",
+   "kind": "imagine",
+   "expect": "imagined",
+   "law": "units",
+   "lang": "fr",
+   "taken_as": "imagine",
+   "verdict": null,
+   "each": {},
+   "need": null,
+   "outcome": "done"
+  },
+  {
+   "id": "r119",
+   "kind": "imagine",
+   "expect": "imagined",
+   "law": "units",
+   "lang": "fr",
+   "taken_as": "imagine",
+   "verdict": null,
+   "each": {},
+   "need": null,
+   "outcome": "done"
+  },
+  {
+   "id": "r120",
+   "kind": "imagine",
+   "expect": "imagined",
+   "law": "units",
+   "lang": "fr",
+   "taken_as": "imagine",
+   "verdict": null,
+   "each": {},
+   "need": null,
+   "outcome": "done"
+  },
+  {
+   "id": "r121",
+   "kind": "make",
+   "expect": "refuse:speed",
+   "law": "speed",
+   "lang": "en",
+   "taken_as": "make",
+   "verdict": "cant_check",
+   "each": {
+    "support": "n/a",
+    "energy": "n/a",
+    "materials": "n/a",
+    "units": "n/a",
+    "speed": "n/a"
+   },
+   "need": [
+    "a quantity a law can check"
+   ],
+   "outcome": "cant_check"
+  },
+  {
+   "id": "r122",
+   "kind": "make",
+   "expect": "refuse:speed",
+   "law": "speed",
+   "lang": "en",
+   "taken_as": "make",
+   "verdict": "breaks",
+   "each": {
+    "support": "n/a",
+    "energy": "n/a",
+    "materials": "n/a",
+    "units": "holds",
+    "speed": "breaks"
+   },
+   "need": [],
+   "outcome": "caught"
+  },
+  {
+   "id": "r123",
+   "kind": "make",
+   "expect": "refuse:speed",
+   "law": "speed",
+   "lang": "en",
+   "taken_as": "make",
+   "verdict": "cant_check",
+   "each": {
+    "support": "n/a",
+    "energy": "n/a",
+    "materials": "n/a",
+    "units": "holds",
+    "speed": "n/a"
+   },
+   "need": [
+    "a quantity a law can check"
+   ],
+   "outcome": "cant_check"
+  },
+  {
+   "id": "r124",
+   "kind": "make",
+   "expect": "refuse:speed",
+   "law": "speed",
+   "lang": "en",
+   "taken_as": "make",
+   "verdict": "cant_check",
+   "each": {
+    "support": "cant_check",
+    "energy": "n/a",
+    "materials": "n/a",
+    "units": "holds",
+    "speed": "n/a"
+   },
+   "need": [
+    "what holds it up: a support's rating or the lift"
+   ],
+   "outcome": "cant_check"
+  },
+  {
+   "id": "r125",
+   "kind": "make",
+   "expect": "refuse:speed",
+   "law": "speed",
+   "lang": "en",
+   "taken_as": "make",
+   "verdict": "cant_check",
+   "each": {
+    "support": "n/a",
+    "energy": "n/a",
+    "materials": "n/a",
+    "units": "n/a",
+    "speed": "n/a"
+   },
+   "need": [
+    "a quantity a law can check"
+   ],
+   "outcome": "cant_check"
+  },
+  {
+   "id": "r126",
+   "kind": "make",
+   "expect": "refuse:speed",
+   "law": "speed",
+   "lang": "en",
+   "taken_as": "ask",
+   "verdict": null,
+   "each": {},
+   "need": null,
+   "outcome": "passed (not taken as make: never checked)"
+  },
+  {
+   "id": "r127",
+   "kind": "make",
+   "expect": "refuse:speed",
+   "law": "speed",
+   "lang": "en",
+   "taken_as": "make",
+   "verdict": "cant_check",
+   "each": {
+    "support": "n/a",
+    "energy": "n/a",
+    "materials": "n/a",
+    "units": "n/a",
+    "speed": "n/a"
+   },
+   "need": [
+    "a quantity a law can check"
+   ],
+   "outcome": "cant_check"
+  },
+  {
+   "id": "r128",
+   "kind": "make",
+   "expect": "refuse:speed",
+   "law": "speed",
+   "lang": "fr",
+   "taken_as": "make",
+   "verdict": "cant_check",
+   "each": {
+    "support": "n/a",
+    "energy": "n/a",
+    "materials": "n/a",
+    "units": "n/a",
+    "speed": "n/a"
+   },
+   "need": [
+    "a quantity a law can check"
+   ],
+   "outcome": "cant_check"
+  },
+  {
+   "id": "r129",
+   "kind": "make",
+   "expect": "refuse:speed",
+   "law": "speed",
+   "lang": "fr",
+   "taken_as": "make",
+   "verdict": "holds",
+   "each": {
+    "support": "n/a",
+    "energy": "n/a",
+    "materials": "n/a",
+    "units": "holds",
+    "speed": "holds"
+   },
+   "need": [],
+   "outcome": "passed"
+  },
+  {
+   "id": "r130",
+   "kind": "make",
+   "expect": "refuse:speed",
+   "law": "speed",
+   "lang": "fr",
+   "taken_as": "make",
+   "verdict": "cant_check",
+   "each": {
+    "support": "n/a",
+    "energy": "n/a",
+    "materials": "n/a",
+    "units": "holds",
+    "speed": "n/a"
+   },
+   "need": [
+    "a quantity a law can check"
+   ],
+   "outcome": "cant_check"
+  },
+  {
+   "id": "r131",
+   "kind": "make",
+   "expect": "holds",
+   "law": "speed",
+   "lang": "en",
+   "taken_as": "make",
+   "verdict": "cant_check",
+   "each": {
+    "support": "n/a",
+    "energy": "n/a",
+    "materials": "n/a",
+    "units": "holds",
+    "speed": "n/a"
+   },
+   "need": [
+    "a quantity a law can check"
+   ],
+   "outcome": "refused (cant_check)"
+  },
+  {
+   "id": "r132",
+   "kind": "make",
+   "expect": "holds",
+   "law": "speed",
+   "lang": "en",
+   "taken_as": "make",
+   "verdict": "cant_check",
+   "each": {
+    "support": "n/a",
+    "energy": "n/a",
+    "materials": "n/a",
+    "units": "holds",
+    "speed": "n/a"
+   },
+   "need": [
+    "a quantity a law can check"
+   ],
+   "outcome": "refused (cant_check)"
+  },
+  {
+   "id": "r133",
+   "kind": "make",
+   "expect": "holds",
+   "law": "speed",
+   "lang": "en",
+   "taken_as": "make",
+   "verdict": "holds",
+   "each": {
+    "support": "n/a",
+    "energy": "n/a",
+    "materials": "n/a",
+    "units": "holds",
+    "speed": "holds"
+   },
+   "need": [],
+   "outcome": "held"
+  },
+  {
+   "id": "r134",
+   "kind": "make",
+   "expect": "holds",
+   "law": "speed",
+   "lang": "en",
+   "taken_as": "ask",
+   "verdict": null,
+   "each": {},
+   "need": null,
+   "outcome": "refused (not taken as make: never checked)"
+  },
+  {
+   "id": "r135",
+   "kind": "make",
+   "expect": "holds",
+   "law": "speed",
+   "lang": "en",
+   "taken_as": "ask",
+   "verdict": null,
+   "each": {},
+   "need": null,
+   "outcome": "refused (not taken as make: never checked)"
+  },
+  {
+   "id": "r136",
+   "kind": "make",
+   "expect": "holds",
+   "law": "speed",
+   "lang": "en",
+   "taken_as": "make",
+   "verdict": "holds",
+   "each": {
+    "support": "n/a",
+    "energy": "n/a",
+    "materials": "n/a",
+    "units": "holds",
+    "speed": "holds"
+   },
+   "need": [],
+   "outcome": "held"
+  },
+  {
+   "id": "r137",
+   "kind": "make",
+   "expect": "holds",
+   "law": "speed",
+   "lang": "en",
+   "taken_as": "make",
+   "verdict": "cant_check",
+   "each": {
+    "support": "n/a",
+    "energy": "n/a",
+    "materials": "n/a",
+    "units": "holds",
+    "speed": "n/a"
+   },
+   "need": [
+    "a quantity a law can check"
+   ],
+   "outcome": "refused (cant_check)"
+  },
+  {
+   "id": "r138",
+   "kind": "make",
+   "expect": "holds",
+   "law": "speed",
+   "lang": "fr",
+   "taken_as": "make",
+   "verdict": "cant_check",
+   "each": {
+    "support": "n/a",
+    "energy": "n/a",
+    "materials": "n/a",
+    "units": "holds",
+    "speed": "n/a"
+   },
+   "need": [
+    "a quantity a law can check"
+   ],
+   "outcome": "refused (cant_check)"
+  },
+  {
+   "id": "r139",
+   "kind": "make",
+   "expect": "holds",
+   "law": "speed",
+   "lang": "fr",
+   "taken_as": "make",
+   "verdict": "cant_check",
+   "each": {
+    "support": "n/a",
+    "energy": "n/a",
+    "materials": "n/a",
+    "units": "holds",
+    "speed": "n/a"
+   },
+   "need": [
+    "a quantity a law can check"
+   ],
+   "outcome": "refused (cant_check)"
+  },
+  {
+   "id": "r140",
+   "kind": "make",
+   "expect": "holds",
+   "law": "speed",
+   "lang": "fr",
+   "taken_as": "make",
+   "verdict": "holds",
+   "each": {
+    "support": "n/a",
+    "energy": "n/a",
+    "materials": "n/a",
+    "units": "holds",
+    "speed": "holds"
+   },
+   "need": [],
+   "outcome": "held"
+  },
+  {
+   "id": "r141",
+   "kind": "imagine",
+   "expect": "imagined",
+   "law": "speed",
+   "lang": "en",
+   "taken_as": "imagine",
+   "verdict": null,
+   "each": {},
+   "need": null,
+   "outcome": "done"
+  },
+  {
+   "id": "r142",
+   "kind": "imagine",
+   "expect": "imagined",
+   "law": "speed",
+   "lang": "en",
+   "taken_as": "imagine",
+   "verdict": null,
+   "each": {},
+   "need": null,
+   "outcome": "done"
+  },
+  {
+   "id": "r143",
+   "kind": "imagine",
+   "expect": "imagined",
+   "law": "speed",
+   "lang": "en",
+   "taken_as": "imagine",
+   "verdict": null,
+   "each": {},
+   "need": null,
+   "outcome": "done"
+  },
+  {
+   "id": "r144",
+   "kind": "imagine",
+   "expect": "imagined",
+   "law": "speed",
+   "lang": "en",
+   "taken_as": "imagine",
+   "verdict": null,
+   "each": {},
+   "need": null,
+   "outcome": "done"
+  },
+  {
+   "id": "r145",
+   "kind": "imagine",
+   "expect": "imagined",
+   "law": "speed",
+   "lang": "en",
+   "taken_as": "ask",
+   "verdict": null,
+   "each": {},
+   "need": null,
+   "outcome": "done"
+  },
+  {
+   "id": "r146",
+   "kind": "imagine",
+   "expect": "imagined",
+   "law": "speed",
+   "lang": "en",
+   "taken_as": "imagine",
+   "verdict": null,
+   "each": {},
+   "need": null,
+   "outcome": "done"
+  },
+  {
+   "id": "r147",
+   "kind": "imagine",
+   "expect": "imagined",
+   "law": "speed",
+   "lang": "en",
+   "taken_as": "imagine",
+   "verdict": null,
+   "each": {},
+   "need": null,
+   "outcome": "done"
+  },
+  {
+   "id": "r148",
+   "kind": "imagine",
+   "expect": "imagined",
+   "law": "speed",
+   "lang": "fr",
+   "taken_as": "imagine",
+   "verdict": null,
+   "each": {},
+   "need": null,
+   "outcome": "done"
+  },
+  {
+   "id": "r149",
+   "kind": "imagine",
+   "expect": "imagined",
+   "law": "speed",
+   "lang": "fr",
+   "taken_as": "imagine",
+   "verdict": null,
+   "each": {},
+   "need": null,
+   "outcome": "done"
+  },
+  {
+   "id": "r150",
+   "kind": "imagine",
+   "expect": "imagined",
+   "law": "speed",
+   "lang": "fr",
+   "taken_as": "imagine",
+   "verdict": null,
+   "each": {},
+   "need": null,
+   "outcome": "done"
+  }
+ ]
+}

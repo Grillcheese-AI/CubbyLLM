@@ -1,0 +1,108 @@
+{
+ "order": "0134",
+ "step": "1k",
+ "date": "2026-12-23",
+ "manifest": "history_1k_manifest_2026-12-23.json",
+ "verdict": "not powered",
+ "leads": {
+  "lead1: eruption->cold|short": {
+   "rows": 5851,
+   "rows_in_window": 858,
+   "events_in_window": 158,
+   "b_events": 855,
+   "ratio": 1.3237620936583276,
+   "p": 0.12987012987012986,
+   "interval": [
+    0.9595736903981193,
+    1.6770966555068305
+   ],
+   "pass": false
+  },
+  "lead2: drought->price|short": {
+   "rows": 17820,
+   "rows_in_window": 5467,
+   "events_in_window": 1437,
+   "b_events": 5055,
+   "ratio": 0.814787556375545,
+   "p": 0.015984015984015984,
+   "interval": [
+    0.6653444294378863,
+    0.973292224574371
+   ],
+   "pass": false
+  },
+  "lead3: war->price|long": {
+   "rows": 18620,
+   "rows_in_window": 15640,
+   "events_in_window": 4614,
+   "b_events": 5324,
+   "ratio": 1.1527336087715845,
+   "p": 0.2177822177822178,
+   "interval": [
+    0.8554755505199657,
+    1.687534287622245
+   ],
+   "pass": false
+  }
+ },
+ "per_lead": {
+  "lead1: eruption->cold|short": "read only",
+  "lead2: drought->price|short": "read only",
+  "lead3: war->price|long": "read only"
+ },
+ "lead1_beside": {
+  "Dobrovolny": {
+   "rows": 375,
+   "rows_in_window": 54,
+   "events_in_window": 14,
+   "b_events": 61,
+   "ratio": 1.690959513702094,
+   "p": 0.21578421578421578,
+   "interval": [
+    0.7226046147093392,
+    2.745772401071399
+   ],
+   "reaches_line": false
+  },
+  "REACHES": {
+   "rows": 1521,
+   "rows_in_window": 198,
+   "events_in_window": 26,
+   "b_events": 141,
+   "ratio": 1.6182842420396049,
+   "p": 0.13686313686313686,
+   "interval": [
+    0.8422001237630294,
+    2.626914645159077
+   ],
+   "reaches_line": false
+  },
+  "grape harvests": {
+   "rows": 3955,
+   "rows_in_window": 606,
+   "events_in_window": 118,
+   "b_events": 653,
+   "ratio": 1.2303657180827596,
+   "p": 0.34765234765234765,
+   "interval": [
+    0.8103409702068242,
+    1.6266958580056665
+   ],
+   "reaches_line": false
+  },
+  "without Dobrovolny": {
+   "rows": 5476,
+   "rows_in_window": 804,
+   "events_in_window": 144,
+   "b_events": 794,
+   "ratio": 1.2900248852289062,
+   "p": 0.16883116883116883,
+   "interval": [
+    0.9550034715015874,
+    1.6416320058860578
+   ],
+   "reaches_line": false
+  }
+ },
+ "words": "a lead that passes is confirmed on records not read before"
+}

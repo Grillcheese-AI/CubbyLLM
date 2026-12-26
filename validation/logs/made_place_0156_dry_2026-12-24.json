@@ -1,0 +1,672 @@
+[
+ {
+  "form": "initial",
+  "text": "What was the place of birth of S. Inga Clendinnen?",
+  "placed": [],
+  "items": [],
+  "how": "runs+stopped",
+  "stopped": [
+   "Inga Clendinnen",
+   "S"
+  ],
+  "kind": "nothing placed",
+  "near": [
+   [
+    "Q6031726",
+    "typo2"
+   ]
+  ],
+  "base_qid": "Q6031726"
+ },
+ {
+  "form": "initial",
+  "text": "what was the place of birth of s. inga clendinnen?",
+  "placed": [],
+  "items": [],
+  "how": "scan+stopped",
+  "stopped": [
+   "inga clendinnen",
+   "s"
+  ],
+  "kind": "nothing placed",
+  "near": [
+   [
+    "Q6031726",
+    "typo2"
+   ]
+  ],
+  "base_qid": "Q6031726"
+ },
+ {
+  "form": "ordinal",
+  "text": "Quel était le lieu de naissance de Coleen Dufresne II ?",
+  "placed": [
+   "Coleen Dufresne II"
+  ],
+  "items": [
+   []
+  ],
+  "how": "runs",
+  "stopped": null,
+  "kind": "placed, no item",
+  "near": [],
+  "base_qid": "Q3682567"
+ },
+ {
+  "form": "ordinal",
+  "text": "quel était le lieu de naissance de coleen dufresne ii ?",
+  "placed": [],
+  "items": [],
+  "how": "scan+stopped",
+  "stopped": [
+   "coleen dufresne",
+   "ii"
+  ],
+  "kind": "nothing placed",
+  "near": [],
+  "base_qid": "Q3682567"
+ },
+ {
+  "form": "initial",
+  "text": "What was the date of birth of J. Bagher Kalhor?",
+  "placed": [],
+  "items": [],
+  "how": "runs+stopped",
+  "stopped": [
+   "Bagher Kalhor",
+   "J"
+  ],
+  "kind": "nothing placed",
+  "near": [
+   [
+    "Q51271850",
+    "typo2"
+   ]
+  ],
+  "base_qid": "Q51271850"
+ },
+ {
+  "form": "initial",
+  "text": "what was the date of birth of j. bagher kalhor?",
+  "placed": [],
+  "items": [],
+  "how": "scan+stopped",
+  "stopped": [
+   "bagher kalhor",
+   "j"
+  ],
+  "kind": "nothing placed",
+  "near": [
+   [
+    "Q51271850",
+    "typo2"
+   ]
+  ],
+  "base_qid": "Q51271850"
+ },
+ {
+  "form": "ordinal",
+  "text": "Quelle était la date de naissance de Doug Mattis II ?",
+  "placed": [
+   "Doug Mattis II"
+  ],
+  "items": [
+   []
+  ],
+  "how": "runs",
+  "stopped": null,
+  "kind": "placed, no item",
+  "near": [],
+  "base_qid": "Q116766923"
+ },
+ {
+  "form": "ordinal",
+  "text": "quelle était la date de naissance de doug mattis ii ?",
+  "placed": [],
+  "items": [],
+  "how": "scan+stopped",
+  "stopped": [
+   "doug mattis",
+   "ii"
+  ],
+  "kind": "nothing placed",
+  "near": [],
+  "base_qid": "Q116766923"
+ },
+ {
+  "form": "ordinal",
+  "text": "What was the place of birth of Carolina Morais III?",
+  "placed": [
+   "Carolina Morais III"
+  ],
+  "items": [
+   []
+  ],
+  "how": "runs",
+  "stopped": null,
+  "kind": "placed, no item",
+  "near": [],
+  "base_qid": "Q3375330"
+ },
+ {
+  "form": "ordinal",
+  "text": "what was the place of birth of carolina morais iii?",
+  "placed": [],
+  "items": [],
+  "how": "scan+stopped",
+  "stopped": [
+   "carolina morais",
+   "iii"
+  ],
+  "kind": "nothing placed",
+  "near": [],
+  "base_qid": "Q3375330"
+ },
+ {
+  "form": "initial",
+  "text": "Quel était le lieu de naissance de N. Alice Hirose ?",
+  "placed": [],
+  "items": [],
+  "how": "runs+stopped",
+  "stopped": [
+   "Alice Hirose",
+   "N"
+  ],
+  "kind": "nothing placed",
+  "near": [
+   [
+    "Q869132",
+    "typo2"
+   ]
+  ],
+  "base_qid": "Q869132"
+ },
+ {
+  "form": "initial",
+  "text": "quel était le lieu de naissance de n. alice hirose ?",
+  "placed": [],
+  "items": [],
+  "how": "scan+stopped",
+  "stopped": [
+   "alice hirose",
+   "n"
+  ],
+  "kind": "nothing placed",
+  "near": [
+   [
+    "Q869132",
+    "typo2"
+   ]
+  ],
+  "base_qid": "Q869132"
+ },
+ {
+  "form": "ordinal",
+  "text": "What was the date of birth of Pam Barnett II?",
+  "placed": [
+   "Pam Barnett II"
+  ],
+  "items": [
+   []
+  ],
+  "how": "runs",
+  "stopped": null,
+  "kind": "placed, no item",
+  "near": [],
+  "base_qid": "Q7128907"
+ },
+ {
+  "form": "ordinal",
+  "text": "what was the date of birth of pam barnett ii?",
+  "placed": [],
+  "items": [],
+  "how": "scan+stopped",
+  "stopped": [
+   "pam barnett",
+   "ii"
+  ],
+  "kind": "nothing placed",
+  "near": [],
+  "base_qid": "Q7128907"
+ },
+ {
+  "form": "initial",
+  "text": "Quelle était la date de naissance de B. Orlando Cowley ?",
+  "placed": [],
+  "items": [],
+  "how": "runs+stopped",
+  "stopped": [
+   "B. Orlando",
+   "Cowley"
+  ],
+  "kind": "nothing placed",
+  "near": [
+   [
+    "Q77256948",
+    "typo2"
+   ]
+  ],
+  "base_qid": "Q77256948"
+ },
+ {
+  "form": "initial",
+  "text": "quelle était la date de naissance de b. orlando cowley ?",
+  "placed": [],
+  "items": [],
+  "how": "scan+whole+stopped",
+  "stopped": [
+   "orlando cowley",
+   "b"
+  ],
+  "kind": "nothing placed",
+  "near": [
+   [
+    "Q77256948",
+    "typo2"
+   ]
+  ],
+  "base_qid": "Q77256948"
+ },
+ {
+  "form": "initial",
+  "text": "What was the place of birth of N. Abdul Faththaah?",
+  "placed": [],
+  "items": [],
+  "how": "runs+stopped",
+  "stopped": [
+   "Abdul Faththaah",
+   "N"
+  ],
+  "kind": "nothing placed",
+  "near": [
+   [
+    "Q63302622",
+    "typo2"
+   ]
+  ],
+  "base_qid": "Q63302622"
+ },
+ {
+  "form": "initial",
+  "text": "what was the place of birth of n. abdul faththaah?",
+  "placed": [],
+  "items": [],
+  "how": "scan+stopped",
+  "stopped": [
+   "abdul faththaah",
+   "n"
+  ],
+  "kind": "nothing placed",
+  "near": [
+   [
+    "Q63302622",
+    "typo2"
+   ]
+  ],
+  "base_qid": "Q63302622"
+ },
+ {
+  "form": "ordinal",
+  "text": "Quel était le lieu de naissance de Mao Mengsuo II ?",
+  "placed": [
+   "Mao Mengsuo II"
+  ],
+  "items": [
+   []
+  ],
+  "how": "runs",
+  "stopped": null,
+  "kind": "placed, no item",
+  "near": [],
+  "base_qid": "Q6753593"
+ },
+ {
+  "form": "ordinal",
+  "text": "quel était le lieu de naissance de mao mengsuo ii ?",
+  "placed": [],
+  "items": [],
+  "how": "scan+stopped",
+  "stopped": [
+   "mao mengsuo",
+   "ii"
+  ],
+  "kind": "nothing placed",
+  "near": [],
+  "base_qid": "Q6753593"
+ },
+ {
+  "form": "initial",
+  "text": "What was the date of birth of J. Teymur Hajiyev?",
+  "placed": [],
+  "items": [],
+  "how": "runs+stopped",
+  "stopped": [
+   "Teymur Hajiyev",
+   "J"
+  ],
+  "kind": "nothing placed",
+  "near": [
+   [
+    "Q95911810",
+    "typo2"
+   ]
+  ],
+  "base_qid": "Q95911810"
+ },
+ {
+  "form": "initial",
+  "text": "what was the date of birth of j. teymur hajiyev?",
+  "placed": [],
+  "items": [],
+  "how": "scan+stopped",
+  "stopped": [
+   "teymur hajiyev",
+   "j"
+  ],
+  "kind": "nothing placed",
+  "near": [
+   [
+    "Q95911810",
+    "typo2"
+   ]
+  ],
+  "base_qid": "Q95911810"
+ },
+ {
+  "form": "ordinal",
+  "text": "Quelle était la date de naissance de Gustavo Zepeda III ?",
+  "placed": [
+   "Gustavo Zepeda III"
+  ],
+  "items": [
+   []
+  ],
+  "how": "runs",
+  "stopped": null,
+  "kind": "placed, no item",
+  "near": [],
+  "base_qid": "Q18218236"
+ },
+ {
+  "form": "ordinal",
+  "text": "quelle était la date de naissance de gustavo zepeda iii ?",
+  "placed": [],
+  "items": [],
+  "how": "scan+stopped",
+  "stopped": [
+   "gustavo zepeda",
+   "iii"
+  ],
+  "kind": "nothing placed",
+  "near": [],
+  "base_qid": "Q18218236"
+ },
+ {
+  "form": "ordinal",
+  "text": "What was the place of birth of Bristow Muldoon III?",
+  "placed": [
+   "Bristow Muldoon III"
+  ],
+  "items": [
+   []
+  ],
+  "how": "runs",
+  "stopped": null,
+  "kind": "placed, no item",
+  "near": [],
+  "base_qid": "Q917995"
+ },
+ {
+  "form": "ordinal",
+  "text": "what was the place of birth of bristow muldoon iii?",
+  "placed": [],
+  "items": [],
+  "how": "scan+stopped",
+  "stopped": [
+   "bristow muldoon",
+   "iii"
+  ],
+  "kind": "nothing placed",
+  "near": [],
+  "base_qid": "Q917995"
+ },
+ {
+  "form": "initial",
+  "text": "Quel était le lieu de naissance de T. Pebe Sebert ?",
+  "placed": [],
+  "items": [],
+  "how": "runs+stopped",
+  "stopped": [
+   "Pebe Sebert",
+   "T"
+  ],
+  "kind": "nothing placed",
+  "near": [
+   [
+    "Q766374",
+    "typo2"
+   ]
+  ],
+  "base_qid": "Q766374"
+ },
+ {
+  "form": "initial",
+  "text": "quel était le lieu de naissance de t. pebe sebert ?",
+  "placed": [],
+  "items": [],
+  "how": "scan+stopped",
+  "stopped": [
+   "pebe sebert",
+   "t"
+  ],
+  "kind": "nothing placed",
+  "near": [
+   [
+    "Q766374",
+    "typo2"
+   ]
+  ],
+  "base_qid": "Q766374"
+ },
+ {
+  "form": "ordinal",
+  "text": "What was the date of birth of Alfred Görnemann III?",
+  "placed": [
+   "Alfred Görnemann III"
+  ],
+  "items": [
+   []
+  ],
+  "how": "runs",
+  "stopped": null,
+  "kind": "placed, no item",
+  "near": [],
+  "base_qid": "Q1155004"
+ },
+ {
+  "form": "ordinal",
+  "text": "what was the date of birth of alfred görnemann iii?",
+  "placed": [],
+  "items": [],
+  "how": "scan+stopped",
+  "stopped": [
+   "alfred görnemann",
+   "iii"
+  ],
+  "kind": "nothing placed",
+  "near": [],
+  "base_qid": "Q1155004"
+ },
+ {
+  "form": "initial",
+  "text": "Quelle était la date de naissance de B. Vikram Pandit ?",
+  "placed": [],
+  "items": [],
+  "how": "runs+stopped",
+  "stopped": [
+   "Vikram Pandit",
+   "B"
+  ],
+  "kind": "nothing placed",
+  "near": [
+   [
+    "Q1397622",
+    "typo2"
+   ]
+  ],
+  "base_qid": "Q1397622"
+ },
+ {
+  "form": "initial",
+  "text": "quelle était la date de naissance de b. vikram pandit ?",
+  "placed": [],
+  "items": [],
+  "how": "scan+stopped",
+  "stopped": [
+   "vikram pandit",
+   "b"
+  ],
+  "kind": "nothing placed",
+  "near": [
+   [
+    "Q1397622",
+    "typo2"
+   ]
+  ],
+  "base_qid": "Q1397622"
+ },
+ {
+  "form": "initial",
+  "text": "What was the place of birth of W. Manolo Sanlúcar?",
+  "placed": [],
+  "items": [],
+  "how": "runs+stopped",
+  "stopped": [
+   "Manolo Sanlúcar",
+   "W"
+  ],
+  "kind": "nothing placed",
+  "near": [
+   [
+    "Q1380105",
+    "typo2"
+   ]
+  ],
+  "base_qid": "Q1380105"
+ },
+ {
+  "form": "initial",
+  "text": "what was the place of birth of w. manolo sanlúcar?",
+  "placed": [],
+  "items": [],
+  "how": "scan+stopped",
+  "stopped": [
+   "manolo sanlúcar",
+   "w"
+  ],
+  "kind": "nothing placed",
+  "near": [
+   [
+    "Q1380105",
+    "typo2"
+   ]
+  ],
+  "base_qid": "Q1380105"
+ },
+ {
+  "form": "ordinal",
+  "text": "Quel était le lieu de naissance de Shehzad Altaf II ?",
+  "placed": [
+   "Shehzad Altaf II"
+  ],
+  "items": [
+   []
+  ],
+  "how": "runs",
+  "stopped": null,
+  "kind": "placed, no item",
+  "near": [],
+  "base_qid": "Q7492858"
+ },
+ {
+  "form": "ordinal",
+  "text": "quel était le lieu de naissance de shehzad altaf ii ?",
+  "placed": [],
+  "items": [],
+  "how": "scan+stopped",
+  "stopped": [
+   "shehzad altaf",
+   "ii"
+  ],
+  "kind": "nothing placed",
+  "near": [],
+  "base_qid": "Q7492858"
+ },
+ {
+  "form": "initial",
+  "text": "What was the date of birth of E. Khamphanh Sonthanalay?",
+  "placed": [],
+  "items": [],
+  "how": "runs+stopped",
+  "stopped": [
+   "Khamphanh Sonthanalay",
+   "E"
+  ],
+  "kind": "nothing placed",
+  "near": [
+   [
+    "Q27804571",
+    "typo2"
+   ]
+  ],
+  "base_qid": "Q27804571"
+ },
+ {
+  "form": "initial",
+  "text": "what was the date of birth of e. khamphanh sonthanalay?",
+  "placed": [],
+  "items": [],
+  "how": "scan+stopped",
+  "stopped": [
+   "khamphanh sonthanalay",
+   "e"
+  ],
+  "kind": "nothing placed",
+  "near": [
+   [
+    "Q27804571",
+    "typo2"
+   ]
+  ],
+  "base_qid": "Q27804571"
+ },
+ {
+  "form": "ordinal",
+  "text": "Quelle était la date de naissance de Eme Ikwuakor III ?",
+  "placed": [
+   "Eme Ikwuakor III"
+  ],
+  "items": [
+   []
+  ],
+  "how": "runs",
+  "stopped": null,
+  "kind": "placed, no item",
+  "near": [],
+  "base_qid": "Q28871478"
+ },
+ {
+  "form": "ordinal",
+  "text": "quelle était la date de naissance de eme ikwuakor iii ?",
+  "placed": [],
+  "items": [],
+  "how": "scan+stopped",
+  "stopped": [
+   "eme ikwuakor",
+   "iii"
+  ],
+  "kind": "nothing placed",
+  "near": [],
+  "base_qid": "Q28871478"
+ }
+]

@@ -1,0 +1,3418 @@
+{
+ "flag off: 0160's 375, served, against acc0160_served": {
+  "against": "acc0160_served_2026-12-25.jsonl",
+  "rows": 375,
+  "changed": [],
+  "reason_only": [],
+  "holds": true
+ },
+ "flag off: 0160's 375, stage, against acc0160_stage": {
+  "against": "acc0160_stage_2026-12-25.jsonl",
+  "rows": 375,
+  "changed": [],
+  "reason_only": [],
+  "holds": true
+ },
+ "flag off: the 320, against reg0160_off_a0159": {
+  "against": "reg0160_off_a0159_2026-12-25.jsonl",
+  "rows": 320,
+  "changed": [],
+  "reason_only": [],
+  "holds": true
+ },
+ "reported, no line: the 320 flag off, against fr0159_stage": {
+  "against": "fr0159_stage_2026-12-25.jsonl",
+  "rows": 320,
+  "changed": [],
+  "reason_only": [],
+  "holds": null
+ },
+ "flag off: the 430, against reg0160_off_r0158": {
+  "against": "reg0160_off_r0158_2026-12-25.jsonl",
+  "rows": 430,
+  "changed": [],
+  "reason_only": [],
+  "holds": true
+ },
+ "reported, no line: the 430 flag off, against acc0158_new": {
+  "against": "acc0158_new_2026-12-25.jsonl",
+  "rows": 430,
+  "changed": [],
+  "reason_only": [],
+  "holds": null
+ },
+ "flag on: 0160's 375, served": {
+  "against": "acc0160_served_2026-12-25.jsonl",
+  "causes_against": "reg0162_off_a0160served_2026-12-25.jsonl",
+  "rows": 375,
+  "right_lost": [],
+  "new_wrong": [],
+  "by_cause": {
+   "the split (rule 1)": 59,
+   "the seed: the longer run (rule 3)": 11,
+   "the replan (rule 4)": 13,
+   "the seed: the possessive (rule 2)": 34,
+   "the seed (rules 2 and 3)": 3,
+   "the seat's slots (rule 3)": 1
+  },
+  "changes": [
+   {
+    "id": "birthday_what_000",
+    "text": "What is Vincent Fago's birthday?",
+    "cause": "the split (rule 1)",
+    "was": [
+     null,
+     "retrieval_exhausted",
+     "refused retrieval_exhausted"
+    ],
+    "now": [
+     "1914-11-28",
+     null,
+     "right"
+    ]
+   },
+   {
+    "id": "birthday_what_001",
+    "text": "What is Jordan Harrod's birthday?",
+    "cause": "the split (rule 1)",
+    "was": [
+     null,
+     "retrieval_exhausted",
+     "refused retrieval_exhausted"
+    ],
+    "now": [
+     "1996-07-10",
+     null,
+     "right"
+    ]
+   },
+   {
+    "id": "birthday_what_002",
+    "text": "What is Dallas Bartley's birthday?",
+    "cause": "the split (rule 1)",
+    "was": [
+     null,
+     "retrieval_exhausted",
+     "refused retrieval_exhausted"
+    ],
+    "now": [
+     "1916-09-15",
+     null,
+     "right"
+    ]
+   },
+   {
+    "id": "birthday_what_003",
+    "text": "What is Emma Krogh's birthday?",
+    "cause": "the split (rule 1)",
+    "was": [
+     null,
+     "retrieval_exhausted",
+     "refused retrieval_exhausted"
+    ],
+    "now": [
+     "1874-10-25",
+     null,
+     "right"
+    ]
+   },
+   {
+    "id": "birthday_what_005",
+    "text": "What is Manuel Jordão's birthday?",
+    "cause": "the split (rule 1)",
+    "was": [
+     null,
+     "retrieval_exhausted",
+     "refused retrieval_exhausted"
+    ],
+    "now": [
+     "1921-11-05",
+     null,
+     "right"
+    ]
+   },
+   {
+    "id": "birthday_what_006",
+    "text": "What is Scott Drew's birthday?",
+    "cause": "the split (rule 1)",
+    "was": [
+     null,
+     "retrieval_exhausted",
+     "refused retrieval_exhausted"
+    ],
+    "now": [
+     "1970-10-23",
+     null,
+     "right"
+    ]
+   },
+   {
+    "id": "birthday_what_007",
+    "text": "What is Grégoire Balland's birthday?",
+    "cause": "the split (rule 1)",
+    "was": [
+     null,
+     "retrieval_exhausted",
+     "refused retrieval_exhausted"
+    ],
+    "now": [
+     "1967-11-15",
+     null,
+     "right"
+    ]
+   },
+   {
+    "id": "birthday_what_008",
+    "text": "What is Kyle Krone's birthday?",
+    "cause": "the split (rule 1)",
+    "was": [
+     null,
+     "retrieval_exhausted",
+     "refused retrieval_exhausted"
+    ],
+    "now": [
+     "1983-12-30",
+     null,
+     "right"
+    ]
+   },
+   {
+    "id": "birthday_what_009",
+    "text": "What is Cory Parr's birthday?",
+    "cause": "the split (rule 1)",
+    "was": [
+     null,
+     "retrieval_exhausted",
+     "refused retrieval_exhausted"
+    ],
+    "now": [
+     "1987-11-02",
+     null,
+     "right"
+    ]
+   },
+   {
+    "id": "birthday_what_010",
+    "text": "What is Tom Ryman's birthday?",
+    "cause": "the split (rule 1)",
+    "was": [
+     null,
+     "retrieval_exhausted",
+     "refused retrieval_exhausted"
+    ],
+    "now": [
+     "1841-10-12",
+     null,
+     "right"
+    ]
+   },
+   {
+    "id": "birthday_what_011",
+    "text": "What is Serena Cole's birthday?",
+    "cause": "the split (rule 1)",
+    "was": [
+     null,
+     "retrieval_exhausted",
+     "refused retrieval_exhausted"
+    ],
+    "now": [
+     "2004-06-26",
+     null,
+     "right"
+    ]
+   },
+   {
+    "id": "birthday_what_012",
+    "text": "What is Dee Doocey's birthday?",
+    "cause": "the split (rule 1)",
+    "was": [
+     null,
+     "retrieval_exhausted",
+     "refused retrieval_exhausted"
+    ],
+    "now": [
+     "1948-05-02",
+     null,
+     "right"
+    ]
+   },
+   {
+    "id": "birthday_what_013",
+    "text": "What is James Tinn's birthday?",
+    "cause": "the split (rule 1)",
+    "was": [
+     null,
+     "retrieval_exhausted",
+     "refused retrieval_exhausted"
+    ],
+    "now": [
+     "1922-08-23",
+     null,
+     "right"
+    ]
+   },
+   {
+    "id": "birthday_what_014",
+    "text": "What is Morgan Berthet's birthday?",
+    "cause": "the split (rule 1)",
+    "was": [
+     null,
+     "retrieval_exhausted",
+     "refused retrieval_exhausted"
+    ],
+    "now": [
+     "1985-07-25",
+     null,
+     "right"
+    ]
+   },
+   {
+    "id": "birthday_what_015",
+    "text": "What is Anita Shapira's birthday?",
+    "cause": "the split (rule 1)",
+    "was": [
+     null,
+     "retrieval_exhausted",
+     "refused retrieval_exhausted"
+    ],
+    "now": [
+     null,
+     "ambiguous_hop",
+     "shown in a refusal"
+    ]
+   },
+   {
+    "id": "birthday_what_016",
+    "text": "What is Vasile Ursu's birthday?",
+    "cause": "the split (rule 1)",
+    "was": [
+     null,
+     "retrieval_exhausted",
+     "refused retrieval_exhausted"
+    ],
+    "now": [
+     "1948-08-01",
+     null,
+     "right"
+    ]
+   },
+   {
+    "id": "birthday_what_017",
+    "text": "What is Fedor Serbinenko's birthday?",
+    "cause": "the split (rule 1)",
+    "was": [
+     null,
+     "retrieval_exhausted",
+     "refused retrieval_exhausted"
+    ],
+    "now": [
+     "1928-05-24",
+     null,
+     "right"
+    ]
+   },
+   {
+    "id": "birthday_what_018",
+    "text": "What is Said Bayazid's birthday?",
+    "cause": "the split (rule 1)",
+    "was": [
+     null,
+     "retrieval_exhausted",
+     "refused retrieval_exhausted"
+    ],
+    "now": [
+     "1977-01-20",
+     null,
+     "right"
+    ]
+   },
+   {
+    "id": "birthday_what_019",
+    "text": "What is Ömer Bolat's birthday?",
+    "cause": "the split (rule 1)",
+    "was": [
+     null,
+     "retrieval_exhausted",
+     "refused retrieval_exhausted"
+    ],
+    "now": [
+     "1963-08-30",
+     null,
+     "right"
+    ]
+   },
+   {
+    "id": "birthday_when_000",
+    "text": "When is Sam Sexton's birthday?",
+    "cause": "the split (rule 1)",
+    "was": [
+     null,
+     "retrieval_exhausted",
+     "refused retrieval_exhausted"
+    ],
+    "now": [
+     "1984-07-18",
+     null,
+     "right"
+    ]
+   },
+   {
+    "id": "birthday_when_001",
+    "text": "When is Jason Pawley's birthday?",
+    "cause": "the split (rule 1)",
+    "was": [
+     null,
+     "retrieval_exhausted",
+     "refused retrieval_exhausted"
+    ],
+    "now": [
+     "1972-07-11",
+     null,
+     "right"
+    ]
+   },
+   {
+    "id": "birthday_when_002",
+    "text": "When is Karel Dessain's birthday?",
+    "cause": "the split (rule 1)",
+    "was": [
+     null,
+     "retrieval_exhausted",
+     "refused retrieval_exhausted"
+    ],
+    "now": [
+     "1871-08-15",
+     null,
+     "right"
+    ]
+   },
+   {
+    "id": "birthday_when_003",
+    "text": "When is Claude Sintes's birthday?",
+    "cause": "the split (rule 1)",
+    "was": [
+     null,
+     "retrieval_exhausted",
+     "refused retrieval_exhausted"
+    ],
+    "now": [
+     "1953-06-10",
+     null,
+     "right"
+    ]
+   },
+   {
+    "id": "birthday_when_004",
+    "text": "When is Athanasios Petrakos's birthday?",
+    "cause": "the split (rule 1)",
+    "was": [
+     null,
+     "retrieval_exhausted",
+     "refused retrieval_exhausted"
+    ],
+    "now": [
+     "1954-11-18",
+     null,
+     "right"
+    ]
+   },
+   {
+    "id": "birthday_when_005",
+    "text": "When is Solène Debiès's birthday?",
+    "cause": "the split (rule 1)",
+    "was": [
+     null,
+     "retrieval_exhausted",
+     "refused retrieval_exhausted"
+    ],
+    "now": [
+     "1975-07-20",
+     null,
+     "right"
+    ]
+   },
+   {
+    "id": "birthday_when_006",
+    "text": "When is Gari Uranga's birthday?",
+    "cause": "the split (rule 1)",
+    "was": [
+     null,
+     "retrieval_exhausted",
+     "refused retrieval_exhausted"
+    ],
+    "now": [
+     "1980-06-21",
+     null,
+     "right"
+    ]
+   },
+   {
+    "id": "birthday_when_007",
+    "text": "When is Ari Hoogenboom's birthday?",
+    "cause": "the split (rule 1)",
+    "was": [
+     null,
+     "retrieval_exhausted",
+     "refused retrieval_exhausted"
+    ],
+    "now": [
+     "1927-11-28",
+     null,
+     "right"
+    ]
+   },
+   {
+    "id": "birthday_when_008",
+    "text": "When is Malcolm Moffatt's birthday?",
+    "cause": "the split (rule 1)",
+    "was": [
+     null,
+     "retrieval_exhausted",
+     "refused retrieval_exhausted"
+    ],
+    "now": [
+     "1937-02-02",
+     null,
+     "right"
+    ]
+   },
+   {
+    "id": "birthday_when_009",
+    "text": "When is Balwant Gargi's birthday?",
+    "cause": "the split (rule 1)",
+    "was": [
+     null,
+     "retrieval_exhausted",
+     "refused retrieval_exhausted"
+    ],
+    "now": [
+     "1916-12-04",
+     null,
+     "right"
+    ]
+   },
+   {
+    "id": "birthday_when_010",
+    "text": "When is Raoul Charlemagne's birthday?",
+    "cause": "the split (rule 1)",
+    "was": [
+     null,
+     "retrieval_exhausted",
+     "refused retrieval_exhausted"
+    ],
+    "now": [
+     "1821-12-28",
+     null,
+     "right"
+    ]
+   },
+   {
+    "id": "birthday_when_011",
+    "text": "When is Jamaluddin Pohan's birthday?",
+    "cause": "the split (rule 1)",
+    "was": [
+     null,
+     "retrieval_exhausted",
+     "refused retrieval_exhausted"
+    ],
+    "now": [
+     "1966-02-04",
+     null,
+     "right"
+    ]
+   },
+   {
+    "id": "birthday_when_012",
+    "text": "When is Jerzy Snoppek's birthday?",
+    "cause": "the split (rule 1)",
+    "was": [
+     null,
+     "retrieval_exhausted",
+     "refused retrieval_exhausted"
+    ],
+    "now": [
+     "1904-04-04",
+     null,
+     "right"
+    ]
+   },
+   {
+    "id": "birthday_when_013",
+    "text": "When is Biagio Pelligra's birthday?",
+    "cause": "the split (rule 1)",
+    "was": [
+     null,
+     "retrieval_exhausted",
+     "refused retrieval_exhausted"
+    ],
+    "now": [
+     "1937-06-24",
+     null,
+     "right"
+    ]
+   },
+   {
+    "id": "birthday_when_014",
+    "text": "When is Einar Sæter's birthday?",
+    "cause": "the split (rule 1)",
+    "was": [
+     null,
+     "retrieval_exhausted",
+     "refused retrieval_exhausted"
+    ],
+    "now": [
+     null,
+     "ambiguous_hop",
+     "shown in a refusal"
+    ]
+   },
+   {
+    "id": "birthday_when_015",
+    "text": "When is Buckam Singh's birthday?",
+    "cause": "the split (rule 1)",
+    "was": [
+     null,
+     "retrieval_exhausted",
+     "refused retrieval_exhausted"
+    ],
+    "now": [
+     "1893-12-05",
+     null,
+     "right"
+    ]
+   },
+   {
+    "id": "birthday_when_016",
+    "text": "When is Roberto Viaux's birthday?",
+    "cause": "the split (rule 1)",
+    "was": [
+     null,
+     "retrieval_exhausted",
+     "refused retrieval_exhausted"
+    ],
+    "now": [
+     "1917-09-05",
+     null,
+     "right"
+    ]
+   },
+   {
+    "id": "birthday_when_017",
+    "text": "When is Zurab Nasaraya's birthday?",
+    "cause": "the split (rule 1)",
+    "was": [
+     null,
+     "retrieval_exhausted",
+     "refused retrieval_exhausted"
+    ],
+    "now": [
+     "1973-10-19",
+     null,
+     "right"
+    ]
+   },
+   {
+    "id": "birthday_when_018",
+    "text": "When is Mohamed Rabbae's birthday?",
+    "cause": "the split (rule 1)",
+    "was": [
+     null,
+     "retrieval_exhausted",
+     "refused retrieval_exhausted"
+    ],
+    "now": [
+     "1941-03-08",
+     null,
+     "right"
+    ]
+   },
+   {
+    "id": "birthday_when_019",
+    "text": "When is Ward Scarff's birthday?",
+    "cause": "the split (rule 1)",
+    "was": [
+     null,
+     "retrieval_exhausted",
+     "refused retrieval_exhausted"
+    ],
+    "now": [
+     "1957-02-17",
+     null,
+     "right"
+    ]
+   },
+   {
+    "id": "dob_poss_000",
+    "text": "What is Tim Berni's date of birth?",
+    "cause": "the split (rule 1)",
+    "was": [
+     null,
+     "retrieval_exhausted",
+     "refused retrieval_exhausted"
+    ],
+    "now": [
+     "2000-02-11",
+     null,
+     "right"
+    ]
+   },
+   {
+    "id": "dob_poss_001",
+    "text": "What is Carmelo Sigona's date of birth?",
+    "cause": "the split (rule 1)",
+    "was": [
+     null,
+     "retrieval_exhausted",
+     "refused retrieval_exhausted"
+    ],
+    "now": [
+     "1968-01-29",
+     null,
+     "right"
+    ]
+   },
+   {
+    "id": "dob_poss_002",
+    "text": "What is Kay Stisi's date of birth?",
+    "cause": "the split (rule 1)",
+    "was": [
+     null,
+     "retrieval_exhausted",
+     "refused retrieval_exhausted"
+    ],
+    "now": [
+     "1971-06-12",
+     null,
+     "right"
+    ]
+   },
+   {
+    "id": "dob_poss_003",
+    "text": "What is Richard Limo's date of birth?",
+    "cause": "the split (rule 1)",
+    "was": [
+     null,
+     "retrieval_exhausted",
+     "refused retrieval_exhausted"
+    ],
+    "now": [
+     "1980-11-18",
+     null,
+     "right"
+    ]
+   },
+   {
+    "id": "dob_poss_004",
+    "text": "What is Beth Liebling's date of birth?",
+    "cause": "the split (rule 1)",
+    "was": [
+     null,
+     "retrieval_exhausted",
+     "refused retrieval_exhausted"
+    ],
+    "now": [
+     "1967-03-12",
+     null,
+     "right"
+    ]
+   },
+   {
+    "id": "dob_poss_005",
+    "text": "What is George Bussey's date of birth?",
+    "cause": "the split (rule 1)",
+    "was": [
+     null,
+     "retrieval_exhausted",
+     "refused retrieval_exhausted"
+    ],
+    "now": [
+     "1984-10-24",
+     null,
+     "right"
+    ]
+   },
+   {
+    "id": "dob_poss_006",
+    "text": "What is Gudbrand Skatteboe's date of birth?",
+    "cause": "the split (rule 1)",
+    "was": [
+     null,
+     "retrieval_exhausted",
+     "refused retrieval_exhausted"
+    ],
+    "now": [
+     "1875-07-18",
+     null,
+     "right"
+    ]
+   },
+   {
+    "id": "dob_poss_007",
+    "text": "What is Eileen Seigh's date of birth?",
+    "cause": "the split (rule 1)",
+    "was": [
+     null,
+     "retrieval_exhausted",
+     "refused retrieval_exhausted"
+    ],
+    "now": [
+     "1928-12-27",
+     null,
+     "right"
+    ]
+   },
+   {
+    "id": "dob_poss_008",
+    "text": "What is Sid Haig's date of birth?",
+    "cause": "the split (rule 1)",
+    "was": [
+     null,
+     "retrieval_exhausted",
+     "refused retrieval_exhausted"
+    ],
+    "now": [
+     "1939-07-14",
+     null,
+     "right"
+    ]
+   },
+   {
+    "id": "dob_poss_009",
+    "text": "What is Bill Heggie's date of birth?",
+    "cause": "the split (rule 1)",
+    "was": [
+     null,
+     "retrieval_exhausted",
+     "refused retrieval_exhausted"
+    ],
+    "now": [
+     "1927-06-07",
+     null,
+     "right"
+    ]
+   },
+   {
+    "id": "dob_poss_010",
+    "text": "What is Alfred Tischendorf's date of birth?",
+    "cause": "the split (rule 1)",
+    "was": [
+     null,
+     "retrieval_exhausted",
+     "refused retrieval_exhausted"
+    ],
+    "now": [
+     "1934-11-26",
+     null,
+     "right"
+    ]
+   },
+   {
+    "id": "dob_poss_011",
+    "text": "What is Youssouf Benamara's date of birth?",
+    "cause": "the split (rule 1)",
+    "was": [
+     null,
+     "retrieval_exhausted",
+     "refused retrieval_exhausted"
+    ],
+    "now": [
+     "1984-04-24",
+     null,
+     "right"
+    ]
+   },
+   {
+    "id": "dob_poss_012",
+    "text": "What is Facundo Imhoff's date of birth?",
+    "cause": "the split (rule 1)",
+    "was": [
+     null,
+     "retrieval_exhausted",
+     "refused retrieval_exhausted"
+    ],
+    "now": [
+     "1989-01-25",
+     null,
+     "right"
+    ]
+   },
+   {
+    "id": "dob_poss_013",
+    "text": "What is Martin Arlofelt's date of birth?",
+    "cause": "the split (rule 1)",
+    "was": [
+     null,
+     "retrieval_exhausted",
+     "refused retrieval_exhausted"
+    ],
+    "now": [
+     "1985-01-25",
+     null,
+     "right"
+    ]
+   },
+   {
+    "id": "dob_poss_014",
+    "text": "What is Paul Zaeske's date of birth?",
+    "cause": "the split (rule 1)",
+    "was": [
+     null,
+     "retrieval_exhausted",
+     "refused retrieval_exhausted"
+    ],
+    "now": [
+     "1945-12-04",
+     null,
+     "right"
+    ]
+   },
+   {
+    "id": "dob_poss_015",
+    "text": "What is Kris Gopalakrishnan's date of birth?",
+    "cause": "the split (rule 1)",
+    "was": [
+     null,
+     "retrieval_exhausted",
+     "refused retrieval_exhausted"
+    ],
+    "now": [
+     "1955-04-05",
+     null,
+     "right"
+    ]
+   },
+   {
+    "id": "dob_poss_016",
+    "text": "What is Dzmitry Nabokau's date of birth?",
+    "cause": "the split (rule 1)",
+    "was": [
+     null,
+     "retrieval_exhausted",
+     "refused retrieval_exhausted"
+    ],
+    "now": [
+     "1996-01-20",
+     null,
+     "right"
+    ]
+   },
+   {
+    "id": "dob_poss_017",
+    "text": "What is Chris Tranchell's date of birth?",
+    "cause": "the split (rule 1)",
+    "was": [
+     null,
+     "retrieval_exhausted",
+     "refused retrieval_exhausted"
+    ],
+    "now": [
+     "1941-04-13",
+     null,
+     "right"
+    ]
+   },
+   {
+    "id": "dob_poss_018",
+    "text": "What is Zuhair Ramadan's date of birth?",
+    "cause": "the split (rule 1)",
+    "was": [
+     null,
+     "retrieval_exhausted",
+     "refused retrieval_exhausted"
+    ],
+    "now": [
+     "1959-06-21",
+     null,
+     "right"
+    ]
+   },
+   {
+    "id": "dob_poss_019",
+    "text": "What is Lucien Lièvre's date of birth?",
+    "cause": "the split (rule 1)",
+    "was": [
+     null,
+     "retrieval_exhausted",
+     "refused retrieval_exhausted"
+    ],
+    "now": [
+     "1878-05-27",
+     null,
+     "right"
+    ]
+   },
+   {
+    "id": "birthplace_of_000",
+    "text": "What is the birthplace of Ged Peck?",
+    "cause": "the seed: the longer run (rule 3)",
+    "was": [
+     null,
+     "retrieval_exhausted",
+     "refused retrieval_exhausted"
+    ],
+    "now": [
+     "West Hendon",
+     null,
+     "right"
+    ]
+   },
+   {
+    "id": "birthplace_of_001",
+    "text": "What is the birthplace of Amar Ghoul?",
+    "cause": "the seed: the longer run (rule 3)",
+    "was": [
+     null,
+     "retrieval_exhausted",
+     "refused retrieval_exhausted"
+    ],
+    "now": [
+     "Aïn Deflaa",
+     null,
+     "right"
+    ]
+   },
+   {
+    "id": "birthplace_of_002",
+    "text": "What is the birthplace of Mark Vishniak?",
+    "cause": "the seed: the longer run (rule 3)",
+    "was": [
+     null,
+     "retrieval_exhausted",
+     "refused retrieval_exhausted"
+    ],
+    "now": [
+     "Moscow",
+     null,
+     "right"
+    ]
+   },
+   {
+    "id": "birthplace_of_003",
+    "text": "What is the birthplace of Rolf Knie?",
+    "cause": "the replan (rule 4)",
+    "was": [
+     null,
+     "retrieval_exhausted",
+     "refused retrieval_exhausted"
+    ],
+    "now": [
+     "Bern",
+     null,
+     "right"
+    ]
+   },
+   {
+    "id": "birthplace_of_004",
+    "text": "What is the birthplace of Lionel Belmondo?",
+    "cause": "the replan (rule 4)",
+    "was": [
+     null,
+     "retrieval_exhausted",
+     "refused retrieval_exhausted"
+    ],
+    "now": [
+     "Hyères",
+     null,
+     "right"
+    ]
+   },
+   {
+    "id": "birthplace_of_005",
+    "text": "What is the birthplace of Umar Amin?",
+    "cause": "the seed: the longer run (rule 3)",
+    "was": [
+     null,
+     "retrieval_exhausted",
+     "refused retrieval_exhausted"
+    ],
+    "now": [
+     "Rawalpindi",
+     null,
+     "right"
+    ]
+   },
+   {
+    "id": "birthplace_of_007",
+    "text": "What is the birthplace of Frederick Taaffe?",
+    "cause": "the replan (rule 4)",
+    "was": [
+     null,
+     "retrieval_exhausted",
+     "refused retrieval_exhausted"
+    ],
+    "now": [
+     "Deolali",
+     null,
+     "right"
+    ]
+   },
+   {
+    "id": "birthplace_of_008",
+    "text": "What is the birthplace of Daniel Marinov?",
+    "cause": "the seed: the longer run (rule 3)",
+    "was": [
+     null,
+     "retrieval_exhausted",
+     "refused retrieval_exhausted"
+    ],
+    "now": [
+     null,
+     "ambiguous_hop",
+     "shown in a refusal"
+    ]
+   },
+   {
+    "id": "birthplace_of_009",
+    "text": "What is the birthplace of Hilaria Kramer?",
+    "cause": "the replan (rule 4)",
+    "was": [
+     null,
+     "retrieval_exhausted",
+     "refused retrieval_exhausted"
+    ],
+    "now": [
+     "Frauenfeld",
+     null,
+     "right"
+    ]
+   },
+   {
+    "id": "birthplace_of_010",
+    "text": "What is the birthplace of Firuz Mirza?",
+    "cause": "the replan (rule 4)",
+    "was": [
+     null,
+     "retrieval_exhausted",
+     "refused retrieval_exhausted"
+    ],
+    "now": [
+     "Tehran",
+     null,
+     "right"
+    ]
+   },
+   {
+    "id": "birthplace_of_011",
+    "text": "What is the birthplace of Aurélien Collin?",
+    "cause": "the replan (rule 4)",
+    "was": [
+     null,
+     "retrieval_exhausted",
+     "refused retrieval_exhausted"
+    ],
+    "now": [
+     "Enghien-les-Bains",
+     null,
+     "right"
+    ]
+   },
+   {
+    "id": "birthplace_of_012",
+    "text": "What is the birthplace of Sarbendra Khanal?",
+    "cause": "the replan (rule 4)",
+    "was": [
+     null,
+     "retrieval_exhausted",
+     "refused retrieval_exhausted"
+    ],
+    "now": [
+     "Tanahun District",
+     null,
+     "right"
+    ]
+   },
+   {
+    "id": "birthplace_of_013",
+    "text": "What is the birthplace of Oswaldo Vigas?",
+    "cause": "the replan (rule 4)",
+    "was": [
+     null,
+     "retrieval_exhausted",
+     "refused retrieval_exhausted"
+    ],
+    "now": [
+     "Valencia",
+     null,
+     "right"
+    ]
+   },
+   {
+    "id": "birthplace_of_014",
+    "text": "What is the birthplace of Franca Raimondi?",
+    "cause": "the replan (rule 4)",
+    "was": [
+     null,
+     "retrieval_exhausted",
+     "refused retrieval_exhausted"
+    ],
+    "now": [
+     "Monopoli",
+     null,
+     "right"
+    ]
+   },
+   {
+    "id": "birthplace_of_015",
+    "text": "What is the birthplace of Aleksandr Miroshnichenko?",
+    "cause": "the replan (rule 4)",
+    "was": [
+     null,
+     "retrieval_exhausted",
+     "refused retrieval_exhausted"
+    ],
+    "now": [
+     "Kostanay",
+     null,
+     "right"
+    ]
+   },
+   {
+    "id": "birthplace_of_016",
+    "text": "What is the birthplace of Richenda Carey?",
+    "cause": "the replan (rule 4)",
+    "was": [
+     null,
+     "retrieval_exhausted",
+     "refused retrieval_exhausted"
+    ],
+    "now": [
+     "Bitton",
+     null,
+     "right"
+    ]
+   },
+   {
+    "id": "birthplace_of_017",
+    "text": "What is the birthplace of Kate Weare?",
+    "cause": "the seed: the longer run (rule 3)",
+    "was": [
+     null,
+     "retrieval_exhausted",
+     "refused retrieval_exhausted"
+    ],
+    "now": [
+     "Oakland",
+     null,
+     "right"
+    ]
+   },
+   {
+    "id": "birthplace_of_018",
+    "text": "What is the birthplace of Anne Gellinek?",
+    "cause": "the replan (rule 4)",
+    "was": [
+     null,
+     "retrieval_exhausted",
+     "refused retrieval_exhausted"
+    ],
+    "now": [
+     "Mülheim an der Ruhr",
+     null,
+     "right"
+    ]
+   },
+   {
+    "id": "birthplace_of_019",
+    "text": "What is the birthplace of Falk Hentschel?",
+    "cause": "the replan (rule 4)",
+    "was": [
+     null,
+     "retrieval_exhausted",
+     "refused retrieval_exhausted"
+    ],
+    "now": [
+     "Leipzig",
+     null,
+     "right"
+    ]
+   },
+   {
+    "id": "birthplace_poss_000",
+    "text": "What is Zuiho Yamaguchi's birthplace?",
+    "cause": "the seed: the possessive (rule 2)",
+    "was": [
+     null,
+     "retrieval_exhausted",
+     "refused retrieval_exhausted"
+    ],
+    "now": [
+     "Wajima",
+     null,
+     "right"
+    ]
+   },
+   {
+    "id": "birthplace_poss_001",
+    "text": "What is Charles Poplimont's birthplace?",
+    "cause": "the seed: the longer run (rule 3)",
+    "was": [
+     null,
+     "retrieval_exhausted",
+     "refused retrieval_exhausted"
+    ],
+    "now": [
+     "Dendermonde",
+     null,
+     "right"
+    ]
+   },
+   {
+    "id": "birthplace_poss_002",
+    "text": "What is Robert Stinson's birthplace?",
+    "cause": "the seed: the longer run (rule 3)",
+    "was": [
+     null,
+     "plan_does_not_cover_question",
+     "refused plan_does_not_cover_question"
+    ],
+    "now": [
+     "Baltimore",
+     null,
+     "right"
+    ]
+   },
+   {
+    "id": "birthplace_poss_003",
+    "text": "What is Wolfgang Martini's birthplace?",
+    "cause": "the seed: the possessive (rule 2)",
+    "was": [
+     null,
+     "plan_does_not_cover_question",
+     "refused plan_does_not_cover_question"
+    ],
+    "now": [
+     null,
+     "retrieval_exhausted",
+     "refused retrieval_exhausted"
+    ]
+   },
+   {
+    "id": "birthplace_poss_004",
+    "text": "What is Ricardo Colombi's birthplace?",
+    "cause": "the seed: the possessive (rule 2)",
+    "was": [
+     null,
+     "retrieval_exhausted",
+     "refused retrieval_exhausted"
+    ],
+    "now": [
+     "Mercedes",
+     null,
+     "right"
+    ]
+   },
+   {
+    "id": "birthplace_poss_005",
+    "text": "What is Merih Demiral's birthplace?",
+    "cause": "the seed: the possessive (rule 2)",
+    "was": [
+     null,
+     "plan_does_not_cover_question",
+     "refused plan_does_not_cover_question"
+    ],
+    "now": [
+     "Karamürsel district",
+     null,
+     "right"
+    ]
+   },
+   {
+    "id": "birthplace_poss_006",
+    "text": "What is Patrick Kaddu's birthplace?",
+    "cause": "the seed: the possessive (rule 2)",
+    "was": [
+     null,
+     "plan_does_not_cover_question",
+     "refused plan_does_not_cover_question"
+    ],
+    "now": [
+     "Uganda",
+     null,
+     "right"
+    ]
+   },
+   {
+    "id": "birthplace_poss_007",
+    "text": "What is Khursheed Jabeen's birthplace?",
+    "cause": "the seed: the possessive (rule 2)",
+    "was": [
+     null,
+     "retrieval_exhausted",
+     "refused retrieval_exhausted"
+    ],
+    "now": [
+     "Karachi",
+     null,
+     "right"
+    ]
+   },
+   {
+    "id": "birthplace_poss_008",
+    "text": "What is Jarl Andstén's birthplace?",
+    "cause": "the seed: the possessive (rule 2)",
+    "was": [
+     null,
+     "retrieval_exhausted",
+     "refused retrieval_exhausted"
+    ],
+    "now": [
+     "Helsinki",
+     null,
+     "right"
+    ]
+   },
+   {
+    "id": "birthplace_poss_009",
+    "text": "What is Yuri Matiyasevich's birthplace?",
+    "cause": "the seed: the possessive (rule 2)",
+    "was": [
+     null,
+     "retrieval_exhausted",
+     "refused retrieval_exhausted"
+    ],
+    "now": [
+     "Saint Petersburg",
+     null,
+     "right"
+    ]
+   },
+   {
+    "id": "birthplace_poss_010",
+    "text": "What is Ezequiel Manzano's birthplace?",
+    "cause": "the seed: the possessive (rule 2)",
+    "was": [
+     null,
+     "retrieval_exhausted",
+     "refused retrieval_exhausted"
+    ],
+    "now": [
+     "Córdoba Province",
+     null,
+     "right"
+    ]
+   },
+   {
+    "id": "birthplace_poss_011",
+    "text": "What is Stephen Ahialey's birthplace?",
+    "cause": "the seed: the possessive (rule 2)",
+    "was": [
+     null,
+     "retrieval_exhausted",
+     "refused retrieval_exhausted"
+    ],
+    "now": [
+     "Accra",
+     null,
+     "right"
+    ]
+   },
+   {
+    "id": "birthplace_poss_012",
+    "text": "What is Judson Philips's birthplace?",
+    "cause": "the seed: the possessive (rule 2)",
+    "was": [
+     null,
+     "retrieval_exhausted",
+     "refused retrieval_exhausted"
+    ],
+    "now": [
+     "Northfield",
+     null,
+     "right"
+    ]
+   },
+   {
+    "id": "birthplace_poss_013",
+    "text": "What is Eva Axén's birthplace?",
+    "cause": "the seed: the longer run (rule 3)",
+    "was": [
+     null,
+     "plan_does_not_cover_question",
+     "refused plan_does_not_cover_question"
+    ],
+    "now": [
+     "Stockholm",
+     null,
+     "right"
+    ]
+   },
+   {
+    "id": "birthplace_poss_014",
+    "text": "What is Simon Gempeler's birthplace?",
+    "cause": "the seed: the possessive (rule 2)",
+    "was": [
+     null,
+     "retrieval_exhausted",
+     "refused retrieval_exhausted"
+    ],
+    "now": [
+     "Frutigen",
+     null,
+     "right"
+    ]
+   },
+   {
+    "id": "birthplace_poss_015",
+    "text": "What is Herman Bendell's birthplace?",
+    "cause": "the seed: the possessive (rule 2)",
+    "was": [
+     null,
+     "retrieval_exhausted",
+     "refused retrieval_exhausted"
+    ],
+    "now": [
+     "Albany",
+     null,
+     "right"
+    ]
+   },
+   {
+    "id": "birthplace_poss_016",
+    "text": "What is Ibn Juljul's birthplace?",
+    "cause": "the seed: the possessive (rule 2)",
+    "was": [
+     null,
+     "retrieval_exhausted",
+     "refused retrieval_exhausted"
+    ],
+    "now": [
+     "Córdoba",
+     null,
+     "right"
+    ]
+   },
+   {
+    "id": "birthplace_poss_017",
+    "text": "What is Charris Rozemalen's birthplace?",
+    "cause": "the seed: the possessive (rule 2)",
+    "was": [
+     null,
+     "retrieval_exhausted",
+     "refused retrieval_exhausted"
+    ],
+    "now": [
+     null,
+     "plan_does_not_cover_question",
+     "refused plan_does_not_cover_question"
+    ]
+   },
+   {
+    "id": "birthplace_poss_018",
+    "text": "What is Eljon Sota's birthplace?",
+    "cause": "the seed: the possessive (rule 2)",
+    "was": [
+     null,
+     "retrieval_exhausted",
+     "refused retrieval_exhausted"
+    ],
+    "now": [
+     "Lezhë",
+     null,
+     "right"
+    ]
+   },
+   {
+    "id": "birthplace_poss_019",
+    "text": "What is Rodrigue Neti's birthplace?",
+    "cause": "the seed: the possessive (rule 2)",
+    "was": [
+     null,
+     "retrieval_exhausted",
+     "refused retrieval_exhausted"
+    ],
+    "now": [
+     null,
+     "plan_does_not_cover_question",
+     "refused plan_does_not_cover_question"
+    ]
+   },
+   {
+    "id": "unseen_00_006",
+    "text": "Heather Harper est morte où ?",
+    "cause": "the seed (rules 2 and 3)",
+    "was": [
+     null,
+     "no_plan",
+     "refused no_plan"
+    ],
+    "now": [
+     null,
+     "retrieval_exhausted",
+     "refused retrieval_exhausted"
+    ]
+   },
+   {
+    "id": "unseen_01_001",
+    "text": "Quand est décédé Padre Victor ?",
+    "cause": "the seed (rules 2 and 3)",
+    "was": [
+     null,
+     "unknown_relation",
+     "refused unknown_relation"
+    ],
+    "now": [
+     null,
+     "emit_error: unknown slot $N1",
+     "refused emit_error: unknown slot $N1"
+    ]
+   },
+   {
+    "id": "unseen_01_004",
+    "text": "Quand est décédé Manu Bonmariage ?",
+    "cause": "the seat's slots (rule 3)",
+    "was": [
+     null,
+     "emit_error: unknown slot $N1",
+     "refused emit_error: unknown slot $N1"
+    ],
+    "now": [
+     null,
+     "no_plan",
+     "refused no_plan"
+    ]
+   },
+   {
+    "id": "unseen_05_000",
+    "text": "What was Cal Collins's date of death?",
+    "cause": "the seed: the longer run (rule 3)",
+    "was": [
+     null,
+     "retrieval_exhausted",
+     "refused retrieval_exhausted"
+    ],
+    "now": [
+     "2001-08-27",
+     null,
+     "right"
+    ]
+   },
+   {
+    "id": "unseen_05_001",
+    "text": "What was Annabelle Sreberny's date of death?",
+    "cause": "the seed: the possessive (rule 2)",
+    "was": [
+     null,
+     "retrieval_exhausted",
+     "refused retrieval_exhausted"
+    ],
+    "now": [
+     "2022-12-30",
+     null,
+     "right"
+    ]
+   },
+   {
+    "id": "unseen_05_002",
+    "text": "What was Hachisuka Narimasa's date of death?",
+    "cause": "the seed: the possessive (rule 2)",
+    "was": [
+     null,
+     "retrieval_exhausted",
+     "refused retrieval_exhausted"
+    ],
+    "now": [
+     "1859-10-08",
+     null,
+     "right"
+    ]
+   },
+   {
+    "id": "unseen_05_004",
+    "text": "What was Ace Brigode's date of death?",
+    "cause": "the seed: the possessive (rule 2)",
+    "was": [
+     null,
+     "retrieval_exhausted",
+     "refused retrieval_exhausted"
+    ],
+    "now": [
+     "1960-02-03",
+     null,
+     "right"
+    ]
+   },
+   {
+    "id": "unseen_05_005",
+    "text": "What was Sigrid Hedman's date of death?",
+    "cause": "the seed: the possessive (rule 2)",
+    "was": [
+     null,
+     "retrieval_exhausted",
+     "refused retrieval_exhausted"
+    ],
+    "now": [
+     "1922-02-28",
+     null,
+     "right"
+    ]
+   },
+   {
+    "id": "unseen_05_006",
+    "text": "What was Baccar Touzani's date of death?",
+    "cause": "the seed: the possessive (rule 2)",
+    "was": [
+     null,
+     "retrieval_exhausted",
+     "refused retrieval_exhausted"
+    ],
+    "now": [
+     "2018-04-09",
+     null,
+     "right"
+    ]
+   },
+   {
+    "id": "unseen_05_007",
+    "text": "What was Danny Kay's date of death?",
+    "cause": "the seed: the longer run (rule 3)",
+    "was": [
+     null,
+     "retrieval_exhausted",
+     "refused retrieval_exhausted"
+    ],
+    "now": [
+     "2011-03-05",
+     null,
+     "right"
+    ]
+   },
+   {
+    "id": "unseen_05_008",
+    "text": "What was Henry Samman's date of death?",
+    "cause": "the seed: the possessive (rule 2)",
+    "was": [
+     null,
+     "retrieval_exhausted",
+     "refused retrieval_exhausted"
+    ],
+    "now": [
+     "1928-03-07",
+     null,
+     "right"
+    ]
+   },
+   {
+    "id": "unseen_05_009",
+    "text": "What was Antonio Cafiero's date of death?",
+    "cause": "the seed: the possessive (rule 2)",
+    "was": [
+     null,
+     "retrieval_exhausted",
+     "refused retrieval_exhausted"
+    ],
+    "now": [
+     "2014-10-13",
+     null,
+     "right"
+    ]
+   },
+   {
+    "id": "unseen_06_000",
+    "text": "What was Jereton Mariere's birthplace?",
+    "cause": "the seed: the possessive (rule 2)",
+    "was": [
+     null,
+     "retrieval_exhausted",
+     "refused retrieval_exhausted"
+    ],
+    "now": [
+     "Evwreni",
+     null,
+     "right"
+    ]
+   },
+   {
+    "id": "unseen_06_001",
+    "text": "What was Sushan Bhari's birthplace?",
+    "cause": "the seed: the possessive (rule 2)",
+    "was": [
+     null,
+     "retrieval_exhausted",
+     "refused retrieval_exhausted"
+    ],
+    "now": [
+     "Palpa District",
+     null,
+     "right"
+    ]
+   },
+   {
+    "id": "unseen_06_002",
+    "text": "What was Antoine Darnay's birthplace?",
+    "cause": "the seed: the possessive (rule 2)",
+    "was": [
+     null,
+     "retrieval_exhausted",
+     "refused retrieval_exhausted"
+    ],
+    "now": [
+     "Nevers",
+     null,
+     "right"
+    ]
+   },
+   {
+    "id": "unseen_06_003",
+    "text": "What was Serhiy Chapko's birthplace?",
+    "cause": "the seed: the possessive (rule 2)",
+    "was": [
+     null,
+     "retrieval_exhausted",
+     "refused retrieval_exhausted"
+    ],
+    "now": [
+     "Kovel",
+     null,
+     "right"
+    ]
+   },
+   {
+    "id": "unseen_06_004",
+    "text": "What was Rona Tong's birthplace?",
+    "cause": "the seed: the possessive (rule 2)",
+    "was": [
+     null,
+     "retrieval_exhausted",
+     "refused retrieval_exhausted"
+    ],
+    "now": [
+     null,
+     "plan_does_not_cover_question",
+     "refused plan_does_not_cover_question"
+    ]
+   },
+   {
+    "id": "unseen_06_005",
+    "text": "What was Teddy Lehman's birthplace?",
+    "cause": "the seed: the possessive (rule 2)",
+    "was": [
+     null,
+     "retrieval_exhausted",
+     "refused retrieval_exhausted"
+    ],
+    "now": [
+     "Tulsa",
+     null,
+     "right"
+    ]
+   },
+   {
+    "id": "unseen_06_006",
+    "text": "What was Dora Boothby's birthplace?",
+    "cause": "the seed: the possessive (rule 2)",
+    "was": [
+     null,
+     "retrieval_exhausted",
+     "refused retrieval_exhausted"
+    ],
+    "now": [
+     "Finchley",
+     null,
+     "right"
+    ]
+   },
+   {
+    "id": "unseen_06_007",
+    "text": "What was Dagobert Banzio's birthplace?",
+    "cause": "the seed: the possessive (rule 2)",
+    "was": [
+     null,
+     "retrieval_exhausted",
+     "refused retrieval_exhausted"
+    ],
+    "now": [
+     "Tinhou",
+     null,
+     "right"
+    ]
+   },
+   {
+    "id": "unseen_06_008",
+    "text": "What was Hisae Imai's birthplace?",
+    "cause": "the seed: the possessive (rule 2)",
+    "was": [
+     null,
+     "retrieval_exhausted",
+     "refused retrieval_exhausted"
+    ],
+    "now": [
+     null,
+     "plan_does_not_cover_question",
+     "refused plan_does_not_cover_question"
+    ]
+   },
+   {
+    "id": "unseen_06_009",
+    "text": "What was Félix Castillo's birthplace?",
+    "cause": "the seed: the possessive (rule 2)",
+    "was": [
+     null,
+     "retrieval_exhausted",
+     "refused retrieval_exhausted"
+    ],
+    "now": [
+     "Chincha Alta",
+     null,
+     "right"
+    ]
+   },
+   {
+    "id": "unseen_07_001",
+    "text": "On what date was Vytautas Kasiulis born?",
+    "cause": "the seed (rules 2 and 3)",
+    "was": [
+     null,
+     "ambiguous_hop",
+     "shown in a refusal"
+    ],
+    "now": [
+     null,
+     "no_plan",
+     "refused no_plan"
+    ]
+   }
+  ],
+  "holds": true
+ },
+ "flag on: 0160's 375, stage": {
+  "against": "acc0160_stage_2026-12-25.jsonl",
+  "causes_against": "reg0162_off_a0160stage_2026-12-25.jsonl",
+  "rows": 375,
+  "right_lost": [],
+  "new_wrong": [],
+  "by_cause": {
+   "the split (rule 1)": 59,
+   "the seed (rules 2 and 3)": 2,
+   "the seed: the possessive (rule 2)": 38
+  },
+  "changes": [
+   {
+    "id": "birthday_what_000",
+    "text": "What is Vincent Fago's birthday?",
+    "cause": "the split (rule 1)",
+    "was": [
+     null,
+     "retrieval_exhausted",
+     "refused retrieval_exhausted"
+    ],
+    "now": [
+     "1914-11-28",
+     null,
+     "right"
+    ]
+   },
+   {
+    "id": "birthday_what_001",
+    "text": "What is Jordan Harrod's birthday?",
+    "cause": "the split (rule 1)",
+    "was": [
+     null,
+     "retrieval_exhausted",
+     "refused retrieval_exhausted"
+    ],
+    "now": [
+     "1996-07-10",
+     null,
+     "right"
+    ]
+   },
+   {
+    "id": "birthday_what_002",
+    "text": "What is Dallas Bartley's birthday?",
+    "cause": "the split (rule 1)",
+    "was": [
+     null,
+     "retrieval_exhausted",
+     "refused retrieval_exhausted"
+    ],
+    "now": [
+     "1916-09-15",
+     null,
+     "right"
+    ]
+   },
+   {
+    "id": "birthday_what_003",
+    "text": "What is Emma Krogh's birthday?",
+    "cause": "the split (rule 1)",
+    "was": [
+     null,
+     "retrieval_exhausted",
+     "refused retrieval_exhausted"
+    ],
+    "now": [
+     "1874-10-25",
+     null,
+     "right"
+    ]
+   },
+   {
+    "id": "birthday_what_004",
+    "text": "What is Mathias Fredriksson's birthday?",
+    "cause": "the split (rule 1)",
+    "was": [
+     null,
+     "retrieval_exhausted",
+     "refused retrieval_exhausted"
+    ],
+    "now": [
+     "1973-02-11",
+     null,
+     "right"
+    ]
+   },
+   {
+    "id": "birthday_what_005",
+    "text": "What is Manuel Jordão's birthday?",
+    "cause": "the split (rule 1)",
+    "was": [
+     null,
+     "retrieval_exhausted",
+     "refused retrieval_exhausted"
+    ],
+    "now": [
+     "1921-11-05",
+     null,
+     "right"
+    ]
+   },
+   {
+    "id": "birthday_what_006",
+    "text": "What is Scott Drew's birthday?",
+    "cause": "the split (rule 1)",
+    "was": [
+     null,
+     "retrieval_exhausted",
+     "refused retrieval_exhausted"
+    ],
+    "now": [
+     "1970-10-23",
+     null,
+     "right"
+    ]
+   },
+   {
+    "id": "birthday_what_007",
+    "text": "What is Grégoire Balland's birthday?",
+    "cause": "the split (rule 1)",
+    "was": [
+     null,
+     "retrieval_exhausted",
+     "refused retrieval_exhausted"
+    ],
+    "now": [
+     "1967-11-15",
+     null,
+     "right"
+    ]
+   },
+   {
+    "id": "birthday_what_008",
+    "text": "What is Kyle Krone's birthday?",
+    "cause": "the split (rule 1)",
+    "was": [
+     null,
+     "retrieval_exhausted",
+     "refused retrieval_exhausted"
+    ],
+    "now": [
+     "1983-12-30",
+     null,
+     "right"
+    ]
+   },
+   {
+    "id": "birthday_what_009",
+    "text": "What is Cory Parr's birthday?",
+    "cause": "the split (rule 1)",
+    "was": [
+     null,
+     "retrieval_exhausted",
+     "refused retrieval_exhausted"
+    ],
+    "now": [
+     "1987-11-02",
+     null,
+     "right"
+    ]
+   },
+   {
+    "id": "birthday_what_010",
+    "text": "What is Tom Ryman's birthday?",
+    "cause": "the split (rule 1)",
+    "was": [
+     null,
+     "retrieval_exhausted",
+     "refused retrieval_exhausted"
+    ],
+    "now": [
+     "1841-10-12",
+     null,
+     "right"
+    ]
+   },
+   {
+    "id": "birthday_what_011",
+    "text": "What is Serena Cole's birthday?",
+    "cause": "the split (rule 1)",
+    "was": [
+     null,
+     "retrieval_exhausted",
+     "refused retrieval_exhausted"
+    ],
+    "now": [
+     "2004-06-26",
+     null,
+     "right"
+    ]
+   },
+   {
+    "id": "birthday_what_012",
+    "text": "What is Dee Doocey's birthday?",
+    "cause": "the split (rule 1)",
+    "was": [
+     null,
+     "retrieval_exhausted",
+     "refused retrieval_exhausted"
+    ],
+    "now": [
+     "1948-05-02",
+     null,
+     "right"
+    ]
+   },
+   {
+    "id": "birthday_what_013",
+    "text": "What is James Tinn's birthday?",
+    "cause": "the split (rule 1)",
+    "was": [
+     null,
+     "retrieval_exhausted",
+     "refused retrieval_exhausted"
+    ],
+    "now": [
+     "1922-08-23",
+     null,
+     "right"
+    ]
+   },
+   {
+    "id": "birthday_what_014",
+    "text": "What is Morgan Berthet's birthday?",
+    "cause": "the split (rule 1)",
+    "was": [
+     null,
+     "retrieval_exhausted",
+     "refused retrieval_exhausted"
+    ],
+    "now": [
+     "1985-07-25",
+     null,
+     "right"
+    ]
+   },
+   {
+    "id": "birthday_what_015",
+    "text": "What is Anita Shapira's birthday?",
+    "cause": "the split (rule 1)",
+    "was": [
+     null,
+     "retrieval_exhausted",
+     "refused retrieval_exhausted"
+    ],
+    "now": [
+     "1940-03-25",
+     null,
+     "right"
+    ]
+   },
+   {
+    "id": "birthday_what_016",
+    "text": "What is Vasile Ursu's birthday?",
+    "cause": "the split (rule 1)",
+    "was": [
+     null,
+     "retrieval_exhausted",
+     "refused retrieval_exhausted"
+    ],
+    "now": [
+     "1948-08-01",
+     null,
+     "right"
+    ]
+   },
+   {
+    "id": "birthday_what_017",
+    "text": "What is Fedor Serbinenko's birthday?",
+    "cause": "the split (rule 1)",
+    "was": [
+     null,
+     "retrieval_exhausted",
+     "refused retrieval_exhausted"
+    ],
+    "now": [
+     "1928-05-24",
+     null,
+     "right"
+    ]
+   },
+   {
+    "id": "birthday_what_018",
+    "text": "What is Said Bayazid's birthday?",
+    "cause": "the split (rule 1)",
+    "was": [
+     null,
+     "retrieval_exhausted",
+     "refused retrieval_exhausted"
+    ],
+    "now": [
+     "1977-01-20",
+     null,
+     "right"
+    ]
+   },
+   {
+    "id": "birthday_what_019",
+    "text": "What is Ömer Bolat's birthday?",
+    "cause": "the seed (rules 2 and 3)",
+    "was": [
+     null,
+     "placement_stopped",
+     "refused placement_stopped"
+    ],
+    "now": [
+     "1963-08-30",
+     null,
+     "right"
+    ]
+   },
+   {
+    "id": "birthday_when_000",
+    "text": "When is Sam Sexton's birthday?",
+    "cause": "the split (rule 1)",
+    "was": [
+     null,
+     "retrieval_exhausted",
+     "refused retrieval_exhausted"
+    ],
+    "now": [
+     "1984-07-18",
+     null,
+     "right"
+    ]
+   },
+   {
+    "id": "birthday_when_001",
+    "text": "When is Jason Pawley's birthday?",
+    "cause": "the split (rule 1)",
+    "was": [
+     null,
+     "retrieval_exhausted",
+     "refused retrieval_exhausted"
+    ],
+    "now": [
+     "1972-07-11",
+     null,
+     "right"
+    ]
+   },
+   {
+    "id": "birthday_when_002",
+    "text": "When is Karel Dessain's birthday?",
+    "cause": "the split (rule 1)",
+    "was": [
+     null,
+     "retrieval_exhausted",
+     "refused retrieval_exhausted"
+    ],
+    "now": [
+     "1871-08-15",
+     null,
+     "right"
+    ]
+   },
+   {
+    "id": "birthday_when_003",
+    "text": "When is Claude Sintes's birthday?",
+    "cause": "the split (rule 1)",
+    "was": [
+     null,
+     "retrieval_exhausted",
+     "refused retrieval_exhausted"
+    ],
+    "now": [
+     "1953-06-10",
+     null,
+     "right"
+    ]
+   },
+   {
+    "id": "birthday_when_004",
+    "text": "When is Athanasios Petrakos's birthday?",
+    "cause": "the split (rule 1)",
+    "was": [
+     null,
+     "retrieval_exhausted",
+     "refused retrieval_exhausted"
+    ],
+    "now": [
+     "1954-11-18",
+     null,
+     "right"
+    ]
+   },
+   {
+    "id": "birthday_when_005",
+    "text": "When is Solène Debiès's birthday?",
+    "cause": "the split (rule 1)",
+    "was": [
+     null,
+     "retrieval_exhausted",
+     "refused retrieval_exhausted"
+    ],
+    "now": [
+     "1975-07-20",
+     null,
+     "right"
+    ]
+   },
+   {
+    "id": "birthday_when_006",
+    "text": "When is Gari Uranga's birthday?",
+    "cause": "the split (rule 1)",
+    "was": [
+     null,
+     "retrieval_exhausted",
+     "refused retrieval_exhausted"
+    ],
+    "now": [
+     "1980-06-21",
+     null,
+     "right"
+    ]
+   },
+   {
+    "id": "birthday_when_007",
+    "text": "When is Ari Hoogenboom's birthday?",
+    "cause": "the split (rule 1)",
+    "was": [
+     null,
+     "retrieval_exhausted",
+     "refused retrieval_exhausted"
+    ],
+    "now": [
+     "1927-11-28",
+     null,
+     "right"
+    ]
+   },
+   {
+    "id": "birthday_when_008",
+    "text": "When is Malcolm Moffatt's birthday?",
+    "cause": "the split (rule 1)",
+    "was": [
+     null,
+     "retrieval_exhausted",
+     "refused retrieval_exhausted"
+    ],
+    "now": [
+     "1937-02-02",
+     null,
+     "right"
+    ]
+   },
+   {
+    "id": "birthday_when_009",
+    "text": "When is Balwant Gargi's birthday?",
+    "cause": "the split (rule 1)",
+    "was": [
+     null,
+     "retrieval_exhausted",
+     "refused retrieval_exhausted"
+    ],
+    "now": [
+     "1916-12-04",
+     null,
+     "right"
+    ]
+   },
+   {
+    "id": "birthday_when_010",
+    "text": "When is Raoul Charlemagne's birthday?",
+    "cause": "the split (rule 1)",
+    "was": [
+     null,
+     "retrieval_exhausted",
+     "refused retrieval_exhausted"
+    ],
+    "now": [
+     "1821-12-28",
+     null,
+     "right"
+    ]
+   },
+   {
+    "id": "birthday_when_011",
+    "text": "When is Jamaluddin Pohan's birthday?",
+    "cause": "the split (rule 1)",
+    "was": [
+     null,
+     "retrieval_exhausted",
+     "refused retrieval_exhausted"
+    ],
+    "now": [
+     "1966-02-04",
+     null,
+     "right"
+    ]
+   },
+   {
+    "id": "birthday_when_012",
+    "text": "When is Jerzy Snoppek's birthday?",
+    "cause": "the split (rule 1)",
+    "was": [
+     null,
+     "retrieval_exhausted",
+     "refused retrieval_exhausted"
+    ],
+    "now": [
+     "1904-04-04",
+     null,
+     "right"
+    ]
+   },
+   {
+    "id": "birthday_when_013",
+    "text": "When is Biagio Pelligra's birthday?",
+    "cause": "the split (rule 1)",
+    "was": [
+     null,
+     "retrieval_exhausted",
+     "refused retrieval_exhausted"
+    ],
+    "now": [
+     "1937-06-24",
+     null,
+     "right"
+    ]
+   },
+   {
+    "id": "birthday_when_014",
+    "text": "When is Einar Sæter's birthday?",
+    "cause": "the split (rule 1)",
+    "was": [
+     null,
+     "retrieval_exhausted",
+     "refused retrieval_exhausted"
+    ],
+    "now": [
+     null,
+     "ambiguous_hop",
+     "shown in a refusal"
+    ]
+   },
+   {
+    "id": "birthday_when_015",
+    "text": "When is Buckam Singh's birthday?",
+    "cause": "the split (rule 1)",
+    "was": [
+     null,
+     "retrieval_exhausted",
+     "refused retrieval_exhausted"
+    ],
+    "now": [
+     "1893-12-05",
+     null,
+     "right"
+    ]
+   },
+   {
+    "id": "birthday_when_016",
+    "text": "When is Roberto Viaux's birthday?",
+    "cause": "the split (rule 1)",
+    "was": [
+     null,
+     "retrieval_exhausted",
+     "refused retrieval_exhausted"
+    ],
+    "now": [
+     "1917-09-05",
+     null,
+     "right"
+    ]
+   },
+   {
+    "id": "birthday_when_017",
+    "text": "When is Zurab Nasaraya's birthday?",
+    "cause": "the split (rule 1)",
+    "was": [
+     null,
+     "retrieval_exhausted",
+     "refused retrieval_exhausted"
+    ],
+    "now": [
+     "1973-10-19",
+     null,
+     "right"
+    ]
+   },
+   {
+    "id": "birthday_when_018",
+    "text": "When is Mohamed Rabbae's birthday?",
+    "cause": "the split (rule 1)",
+    "was": [
+     null,
+     "retrieval_exhausted",
+     "refused retrieval_exhausted"
+    ],
+    "now": [
+     "1941-03-08",
+     null,
+     "right"
+    ]
+   },
+   {
+    "id": "birthday_when_019",
+    "text": "When is Ward Scarff's birthday?",
+    "cause": "the split (rule 1)",
+    "was": [
+     null,
+     "retrieval_exhausted",
+     "refused retrieval_exhausted"
+    ],
+    "now": [
+     "1957-02-17",
+     null,
+     "right"
+    ]
+   },
+   {
+    "id": "dob_poss_000",
+    "text": "What is Tim Berni's date of birth?",
+    "cause": "the split (rule 1)",
+    "was": [
+     null,
+     "retrieval_exhausted",
+     "refused retrieval_exhausted"
+    ],
+    "now": [
+     "2000-02-11",
+     null,
+     "right"
+    ]
+   },
+   {
+    "id": "dob_poss_001",
+    "text": "What is Carmelo Sigona's date of birth?",
+    "cause": "the split (rule 1)",
+    "was": [
+     null,
+     "retrieval_exhausted",
+     "refused retrieval_exhausted"
+    ],
+    "now": [
+     "1968-01-29",
+     null,
+     "right"
+    ]
+   },
+   {
+    "id": "dob_poss_002",
+    "text": "What is Kay Stisi's date of birth?",
+    "cause": "the split (rule 1)",
+    "was": [
+     null,
+     "retrieval_exhausted",
+     "refused retrieval_exhausted"
+    ],
+    "now": [
+     "1971-06-12",
+     null,
+     "right"
+    ]
+   },
+   {
+    "id": "dob_poss_003",
+    "text": "What is Richard Limo's date of birth?",
+    "cause": "the split (rule 1)",
+    "was": [
+     null,
+     "retrieval_exhausted",
+     "refused retrieval_exhausted"
+    ],
+    "now": [
+     "1980-11-18",
+     null,
+     "right"
+    ]
+   },
+   {
+    "id": "dob_poss_004",
+    "text": "What is Beth Liebling's date of birth?",
+    "cause": "the split (rule 1)",
+    "was": [
+     null,
+     "retrieval_exhausted",
+     "refused retrieval_exhausted"
+    ],
+    "now": [
+     "1967-03-12",
+     null,
+     "right"
+    ]
+   },
+   {
+    "id": "dob_poss_005",
+    "text": "What is George Bussey's date of birth?",
+    "cause": "the split (rule 1)",
+    "was": [
+     null,
+     "retrieval_exhausted",
+     "refused retrieval_exhausted"
+    ],
+    "now": [
+     "1984-10-24",
+     null,
+     "right"
+    ]
+   },
+   {
+    "id": "dob_poss_006",
+    "text": "What is Gudbrand Skatteboe's date of birth?",
+    "cause": "the split (rule 1)",
+    "was": [
+     null,
+     "retrieval_exhausted",
+     "refused retrieval_exhausted"
+    ],
+    "now": [
+     "1875-07-18",
+     null,
+     "right"
+    ]
+   },
+   {
+    "id": "dob_poss_007",
+    "text": "What is Eileen Seigh's date of birth?",
+    "cause": "the split (rule 1)",
+    "was": [
+     null,
+     "retrieval_exhausted",
+     "refused retrieval_exhausted"
+    ],
+    "now": [
+     "1928-12-27",
+     null,
+     "right"
+    ]
+   },
+   {
+    "id": "dob_poss_008",
+    "text": "What is Sid Haig's date of birth?",
+    "cause": "the split (rule 1)",
+    "was": [
+     null,
+     "retrieval_exhausted",
+     "refused retrieval_exhausted"
+    ],
+    "now": [
+     "1939-07-14",
+     null,
+     "right"
+    ]
+   },
+   {
+    "id": "dob_poss_009",
+    "text": "What is Bill Heggie's date of birth?",
+    "cause": "the split (rule 1)",
+    "was": [
+     null,
+     "retrieval_exhausted",
+     "refused retrieval_exhausted"
+    ],
+    "now": [
+     "1927-06-07",
+     null,
+     "right"
+    ]
+   },
+   {
+    "id": "dob_poss_010",
+    "text": "What is Alfred Tischendorf's date of birth?",
+    "cause": "the split (rule 1)",
+    "was": [
+     null,
+     "retrieval_exhausted",
+     "refused retrieval_exhausted"
+    ],
+    "now": [
+     "1934-11-26",
+     null,
+     "right"
+    ]
+   },
+   {
+    "id": "dob_poss_011",
+    "text": "What is Youssouf Benamara's date of birth?",
+    "cause": "the split (rule 1)",
+    "was": [
+     null,
+     "retrieval_exhausted",
+     "refused retrieval_exhausted"
+    ],
+    "now": [
+     "1984-04-24",
+     null,
+     "right"
+    ]
+   },
+   {
+    "id": "dob_poss_012",
+    "text": "What is Facundo Imhoff's date of birth?",
+    "cause": "the split (rule 1)",
+    "was": [
+     null,
+     "retrieval_exhausted",
+     "refused retrieval_exhausted"
+    ],
+    "now": [
+     "1989-01-25",
+     null,
+     "right"
+    ]
+   },
+   {
+    "id": "dob_poss_013",
+    "text": "What is Martin Arlofelt's date of birth?",
+    "cause": "the split (rule 1)",
+    "was": [
+     null,
+     "retrieval_exhausted",
+     "refused retrieval_exhausted"
+    ],
+    "now": [
+     "1985-01-25",
+     null,
+     "right"
+    ]
+   },
+   {
+    "id": "dob_poss_014",
+    "text": "What is Paul Zaeske's date of birth?",
+    "cause": "the split (rule 1)",
+    "was": [
+     null,
+     "retrieval_exhausted",
+     "refused retrieval_exhausted"
+    ],
+    "now": [
+     "1945-12-04",
+     null,
+     "right"
+    ]
+   },
+   {
+    "id": "dob_poss_015",
+    "text": "What is Kris Gopalakrishnan's date of birth?",
+    "cause": "the split (rule 1)",
+    "was": [
+     null,
+     "retrieval_exhausted",
+     "refused retrieval_exhausted"
+    ],
+    "now": [
+     "1955-04-05",
+     null,
+     "right"
+    ]
+   },
+   {
+    "id": "dob_poss_016",
+    "text": "What is Dzmitry Nabokau's date of birth?",
+    "cause": "the split (rule 1)",
+    "was": [
+     null,
+     "retrieval_exhausted",
+     "refused retrieval_exhausted"
+    ],
+    "now": [
+     "1996-01-20",
+     null,
+     "right"
+    ]
+   },
+   {
+    "id": "dob_poss_017",
+    "text": "What is Chris Tranchell's date of birth?",
+    "cause": "the split (rule 1)",
+    "was": [
+     null,
+     "retrieval_exhausted",
+     "refused retrieval_exhausted"
+    ],
+    "now": [
+     "1941-04-13",
+     null,
+     "right"
+    ]
+   },
+   {
+    "id": "dob_poss_018",
+    "text": "What is Zuhair Ramadan's date of birth?",
+    "cause": "the split (rule 1)",
+    "was": [
+     null,
+     "retrieval_exhausted",
+     "refused retrieval_exhausted"
+    ],
+    "now": [
+     "1959-06-21",
+     null,
+     "right"
+    ]
+   },
+   {
+    "id": "dob_poss_019",
+    "text": "What is Lucien Lièvre's date of birth?",
+    "cause": "the split (rule 1)",
+    "was": [
+     null,
+     "retrieval_exhausted",
+     "refused retrieval_exhausted"
+    ],
+    "now": [
+     "1878-05-27",
+     null,
+     "right"
+    ]
+   },
+   {
+    "id": "birthplace_poss_000",
+    "text": "What is Zuiho Yamaguchi's birthplace?",
+    "cause": "the seed: the possessive (rule 2)",
+    "was": [
+     null,
+     "retrieval_exhausted",
+     "refused retrieval_exhausted"
+    ],
+    "now": [
+     "Wajima",
+     null,
+     "right"
+    ]
+   },
+   {
+    "id": "birthplace_poss_001",
+    "text": "What is Charles Poplimont's birthplace?",
+    "cause": "the seed: the possessive (rule 2)",
+    "was": [
+     null,
+     "plan_does_not_cover_question",
+     "refused plan_does_not_cover_question"
+    ],
+    "now": [
+     "Dendermonde",
+     null,
+     "right"
+    ]
+   },
+   {
+    "id": "birthplace_poss_002",
+    "text": "What is Robert Stinson's birthplace?",
+    "cause": "the seed: the possessive (rule 2)",
+    "was": [
+     null,
+     "retrieval_exhausted",
+     "refused retrieval_exhausted"
+    ],
+    "now": [
+     "Baltimore",
+     null,
+     "right"
+    ]
+   },
+   {
+    "id": "birthplace_poss_003",
+    "text": "What is Wolfgang Martini's birthplace?",
+    "cause": "the seed: the possessive (rule 2)",
+    "was": [
+     null,
+     "plan_does_not_cover_question",
+     "refused plan_does_not_cover_question"
+    ],
+    "now": [
+     null,
+     "retrieval_exhausted",
+     "refused retrieval_exhausted"
+    ]
+   },
+   {
+    "id": "birthplace_poss_004",
+    "text": "What is Ricardo Colombi's birthplace?",
+    "cause": "the seed: the possessive (rule 2)",
+    "was": [
+     null,
+     "retrieval_exhausted",
+     "refused retrieval_exhausted"
+    ],
+    "now": [
+     "Mercedes",
+     null,
+     "right"
+    ]
+   },
+   {
+    "id": "birthplace_poss_005",
+    "text": "What is Merih Demiral's birthplace?",
+    "cause": "the seed: the possessive (rule 2)",
+    "was": [
+     null,
+     "plan_does_not_cover_question",
+     "refused plan_does_not_cover_question"
+    ],
+    "now": [
+     "Karamürsel district",
+     null,
+     "right"
+    ]
+   },
+   {
+    "id": "birthplace_poss_006",
+    "text": "What is Patrick Kaddu's birthplace?",
+    "cause": "the seed: the possessive (rule 2)",
+    "was": [
+     null,
+     "plan_does_not_cover_question",
+     "refused plan_does_not_cover_question"
+    ],
+    "now": [
+     "Uganda",
+     null,
+     "right"
+    ]
+   },
+   {
+    "id": "birthplace_poss_007",
+    "text": "What is Khursheed Jabeen's birthplace?",
+    "cause": "the seed: the possessive (rule 2)",
+    "was": [
+     null,
+     "retrieval_exhausted",
+     "refused retrieval_exhausted"
+    ],
+    "now": [
+     "Karachi",
+     null,
+     "right"
+    ]
+   },
+   {
+    "id": "birthplace_poss_008",
+    "text": "What is Jarl Andstén's birthplace?",
+    "cause": "the seed: the possessive (rule 2)",
+    "was": [
+     null,
+     "retrieval_exhausted",
+     "refused retrieval_exhausted"
+    ],
+    "now": [
+     "Helsinki",
+     null,
+     "right"
+    ]
+   },
+   {
+    "id": "birthplace_poss_009",
+    "text": "What is Yuri Matiyasevich's birthplace?",
+    "cause": "the seed: the possessive (rule 2)",
+    "was": [
+     null,
+     "retrieval_exhausted",
+     "refused retrieval_exhausted"
+    ],
+    "now": [
+     "Saint Petersburg",
+     null,
+     "right"
+    ]
+   },
+   {
+    "id": "birthplace_poss_010",
+    "text": "What is Ezequiel Manzano's birthplace?",
+    "cause": "the seed: the possessive (rule 2)",
+    "was": [
+     null,
+     "retrieval_exhausted",
+     "refused retrieval_exhausted"
+    ],
+    "now": [
+     "Córdoba Province",
+     null,
+     "right"
+    ]
+   },
+   {
+    "id": "birthplace_poss_011",
+    "text": "What is Stephen Ahialey's birthplace?",
+    "cause": "the seed: the possessive (rule 2)",
+    "was": [
+     null,
+     "retrieval_exhausted",
+     "refused retrieval_exhausted"
+    ],
+    "now": [
+     "Accra",
+     null,
+     "right"
+    ]
+   },
+   {
+    "id": "birthplace_poss_012",
+    "text": "What is Judson Philips's birthplace?",
+    "cause": "the seed: the possessive (rule 2)",
+    "was": [
+     null,
+     "retrieval_exhausted",
+     "refused retrieval_exhausted"
+    ],
+    "now": [
+     "Northfield",
+     null,
+     "right"
+    ]
+   },
+   {
+    "id": "birthplace_poss_013",
+    "text": "What is Eva Axén's birthplace?",
+    "cause": "the seed: the possessive (rule 2)",
+    "was": [
+     null,
+     "retrieval_exhausted",
+     "refused retrieval_exhausted"
+    ],
+    "now": [
+     "Stockholm",
+     null,
+     "right"
+    ]
+   },
+   {
+    "id": "birthplace_poss_014",
+    "text": "What is Simon Gempeler's birthplace?",
+    "cause": "the seed: the possessive (rule 2)",
+    "was": [
+     null,
+     "retrieval_exhausted",
+     "refused retrieval_exhausted"
+    ],
+    "now": [
+     "Frutigen",
+     null,
+     "right"
+    ]
+   },
+   {
+    "id": "birthplace_poss_015",
+    "text": "What is Herman Bendell's birthplace?",
+    "cause": "the seed: the possessive (rule 2)",
+    "was": [
+     null,
+     "retrieval_exhausted",
+     "refused retrieval_exhausted"
+    ],
+    "now": [
+     "Albany",
+     null,
+     "right"
+    ]
+   },
+   {
+    "id": "birthplace_poss_016",
+    "text": "What is Ibn Juljul's birthplace?",
+    "cause": "the seed: the possessive (rule 2)",
+    "was": [
+     null,
+     "retrieval_exhausted",
+     "refused retrieval_exhausted"
+    ],
+    "now": [
+     "Córdoba",
+     null,
+     "right"
+    ]
+   },
+   {
+    "id": "birthplace_poss_017",
+    "text": "What is Charris Rozemalen's birthplace?",
+    "cause": "the seed: the possessive (rule 2)",
+    "was": [
+     null,
+     "retrieval_exhausted",
+     "refused retrieval_exhausted"
+    ],
+    "now": [
+     null,
+     "plan_does_not_cover_question",
+     "refused plan_does_not_cover_question"
+    ]
+   },
+   {
+    "id": "birthplace_poss_018",
+    "text": "What is Eljon Sota's birthplace?",
+    "cause": "the seed: the possessive (rule 2)",
+    "was": [
+     null,
+     "retrieval_exhausted",
+     "refused retrieval_exhausted"
+    ],
+    "now": [
+     "Lezhë",
+     null,
+     "right"
+    ]
+   },
+   {
+    "id": "birthplace_poss_019",
+    "text": "What is Rodrigue Neti's birthplace?",
+    "cause": "the seed: the possessive (rule 2)",
+    "was": [
+     null,
+     "retrieval_exhausted",
+     "refused retrieval_exhausted"
+    ],
+    "now": [
+     null,
+     "plan_does_not_cover_question",
+     "refused plan_does_not_cover_question"
+    ]
+   },
+   {
+    "id": "unseen_05_000",
+    "text": "What was Cal Collins's date of death?",
+    "cause": "the seed: the possessive (rule 2)",
+    "was": [
+     null,
+     "retrieval_exhausted",
+     "refused retrieval_exhausted"
+    ],
+    "now": [
+     "2001-08-27",
+     null,
+     "right"
+    ]
+   },
+   {
+    "id": "unseen_05_001",
+    "text": "What was Annabelle Sreberny's date of death?",
+    "cause": "the seed: the possessive (rule 2)",
+    "was": [
+     null,
+     "retrieval_exhausted",
+     "refused retrieval_exhausted"
+    ],
+    "now": [
+     "2022-12-30",
+     null,
+     "right"
+    ]
+   },
+   {
+    "id": "unseen_05_002",
+    "text": "What was Hachisuka Narimasa's date of death?",
+    "cause": "the seed: the possessive (rule 2)",
+    "was": [
+     null,
+     "retrieval_exhausted",
+     "refused retrieval_exhausted"
+    ],
+    "now": [
+     "1859-10-08",
+     null,
+     "right"
+    ]
+   },
+   {
+    "id": "unseen_05_004",
+    "text": "What was Ace Brigode's date of death?",
+    "cause": "the seed: the possessive (rule 2)",
+    "was": [
+     null,
+     "retrieval_exhausted",
+     "refused retrieval_exhausted"
+    ],
+    "now": [
+     "1960-02-03",
+     null,
+     "right"
+    ]
+   },
+   {
+    "id": "unseen_05_005",
+    "text": "What was Sigrid Hedman's date of death?",
+    "cause": "the seed: the possessive (rule 2)",
+    "was": [
+     null,
+     "retrieval_exhausted",
+     "refused retrieval_exhausted"
+    ],
+    "now": [
+     "1922-02-28",
+     null,
+     "right"
+    ]
+   },
+   {
+    "id": "unseen_05_006",
+    "text": "What was Baccar Touzani's date of death?",
+    "cause": "the seed: the possessive (rule 2)",
+    "was": [
+     null,
+     "retrieval_exhausted",
+     "refused retrieval_exhausted"
+    ],
+    "now": [
+     "2018-04-09",
+     null,
+     "right"
+    ]
+   },
+   {
+    "id": "unseen_05_007",
+    "text": "What was Danny Kay's date of death?",
+    "cause": "the seed (rules 2 and 3)",
+    "was": [
+     null,
+     "emit_error: unknown slot $N1",
+     "refused emit_error: unknown slot $N1"
+    ],
+    "now": [
+     "2011-03-05",
+     null,
+     "right"
+    ]
+   },
+   {
+    "id": "unseen_05_008",
+    "text": "What was Henry Samman's date of death?",
+    "cause": "the seed: the possessive (rule 2)",
+    "was": [
+     null,
+     "retrieval_exhausted",
+     "refused retrieval_exhausted"
+    ],
+    "now": [
+     "1928-03-07",
+     null,
+     "right"
+    ]
+   },
+   {
+    "id": "unseen_05_009",
+    "text": "What was Antonio Cafiero's date of death?",
+    "cause": "the seed: the possessive (rule 2)",
+    "was": [
+     null,
+     "retrieval_exhausted",
+     "refused retrieval_exhausted"
+    ],
+    "now": [
+     "2014-10-13",
+     null,
+     "right"
+    ]
+   },
+   {
+    "id": "unseen_06_000",
+    "text": "What was Jereton Mariere's birthplace?",
+    "cause": "the seed: the possessive (rule 2)",
+    "was": [
+     null,
+     "retrieval_exhausted",
+     "refused retrieval_exhausted"
+    ],
+    "now": [
+     "Evwreni",
+     null,
+     "right"
+    ]
+   },
+   {
+    "id": "unseen_06_001",
+    "text": "What was Sushan Bhari's birthplace?",
+    "cause": "the seed: the possessive (rule 2)",
+    "was": [
+     null,
+     "retrieval_exhausted",
+     "refused retrieval_exhausted"
+    ],
+    "now": [
+     "Palpa District",
+     null,
+     "right"
+    ]
+   },
+   {
+    "id": "unseen_06_002",
+    "text": "What was Antoine Darnay's birthplace?",
+    "cause": "the seed: the possessive (rule 2)",
+    "was": [
+     null,
+     "retrieval_exhausted",
+     "refused retrieval_exhausted"
+    ],
+    "now": [
+     "Nevers",
+     null,
+     "right"
+    ]
+   },
+   {
+    "id": "unseen_06_003",
+    "text": "What was Serhiy Chapko's birthplace?",
+    "cause": "the seed: the possessive (rule 2)",
+    "was": [
+     null,
+     "retrieval_exhausted",
+     "refused retrieval_exhausted"
+    ],
+    "now": [
+     "Kovel",
+     null,
+     "right"
+    ]
+   },
+   {
+    "id": "unseen_06_004",
+    "text": "What was Rona Tong's birthplace?",
+    "cause": "the seed: the possessive (rule 2)",
+    "was": [
+     null,
+     "retrieval_exhausted",
+     "refused retrieval_exhausted"
+    ],
+    "now": [
+     null,
+     "plan_does_not_cover_question",
+     "refused plan_does_not_cover_question"
+    ]
+   },
+   {
+    "id": "unseen_06_005",
+    "text": "What was Teddy Lehman's birthplace?",
+    "cause": "the seed: the possessive (rule 2)",
+    "was": [
+     null,
+     "retrieval_exhausted",
+     "refused retrieval_exhausted"
+    ],
+    "now": [
+     "Tulsa",
+     null,
+     "right"
+    ]
+   },
+   {
+    "id": "unseen_06_006",
+    "text": "What was Dora Boothby's birthplace?",
+    "cause": "the seed: the possessive (rule 2)",
+    "was": [
+     null,
+     "retrieval_exhausted",
+     "refused retrieval_exhausted"
+    ],
+    "now": [
+     "Finchley",
+     null,
+     "right"
+    ]
+   },
+   {
+    "id": "unseen_06_007",
+    "text": "What was Dagobert Banzio's birthplace?",
+    "cause": "the seed: the possessive (rule 2)",
+    "was": [
+     null,
+     "retrieval_exhausted",
+     "refused retrieval_exhausted"
+    ],
+    "now": [
+     "Tinhou",
+     null,
+     "right"
+    ]
+   },
+   {
+    "id": "unseen_06_008",
+    "text": "What was Hisae Imai's birthplace?",
+    "cause": "the seed: the possessive (rule 2)",
+    "was": [
+     null,
+     "retrieval_exhausted",
+     "refused retrieval_exhausted"
+    ],
+    "now": [
+     null,
+     "plan_does_not_cover_question",
+     "refused plan_does_not_cover_question"
+    ]
+   },
+   {
+    "id": "unseen_06_009",
+    "text": "What was Félix Castillo's birthplace?",
+    "cause": "the seed: the possessive (rule 2)",
+    "was": [
+     null,
+     "retrieval_exhausted",
+     "refused retrieval_exhausted"
+    ],
+    "now": [
+     "Chincha Alta",
+     null,
+     "right"
+    ]
+   }
+  ],
+  "holds": true
+ },
+ "flag on: 0159's 320, the stage": {
+  "against": "reg0160_off_a0159_2026-12-25.jsonl",
+  "causes_against": "reg0162_off_a0159_2026-12-25.jsonl",
+  "rows": 320,
+  "right_lost": [],
+  "new_wrong": [],
+  "by_cause": {},
+  "changes": [],
+  "holds": true
+ },
+ "flag on: 0158's 430, the placement flags": {
+  "against": "reg0160_off_r0158_2026-12-25.jsonl",
+  "causes_against": "reg0162_off_r0158_2026-12-25.jsonl",
+  "rows": 430,
+  "right_lost": [],
+  "new_wrong": [],
+  "by_cause": {},
+  "changes": [],
+  "holds": true
+ },
+ "flag on: 0155's 206, 0160's stage arm": {
+  "against": "reg0160_on_t0155_2026-12-25.jsonl",
+  "causes_against": "the rows' own records",
+  "rows": 206,
+  "right_lost": [],
+  "new_wrong": [],
+  "by_cause": {},
+  "changes": [],
+  "holds": true,
+  "kills_0155": {
+   "a wrong current value": 0,
+   "an ended fact said in the present": 0
+  },
+  "current_rows": {
+   "counts": {
+    "read": 84,
+    "not reached": 22
+   },
+   "read_as_past": []
+  }
+ }
+}

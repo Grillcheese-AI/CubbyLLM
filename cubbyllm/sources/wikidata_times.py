@@ -1,11 +1,22 @@
 """cubbyllm/sources/wikidata_times.py -- a statement's time qualifiers (moved out of ``wikidata.py`` unchanged, to keep it
 under 300 lines; no behaviour change).
 
-Wired: WIRED (a base of ``wikidata.WikidataSource``; read by its ``facts``).
+Wired: WIRED (a base of ``wikidata.WikidataSource``; read by its ``facts``; ``time_obj`` also by
+``reasoning.id_read``).
 """
 from __future__ import annotations
 
 __wiring__ = "WIRED"
+
+
+def time_obj(ts: str, prec: int) -> str:
+    """A time value as a fact says it: the day ("1895-06-12"), the year at year precision or coarser, and a negative
+    year BEFORE the era -- "2560 BC", not "2560" (day precision on a BCE date is noise; the year is the claim). Moved
+    out of ``WikidataSource.facts`` unchanged, so a statement read by id from the store (order 0157) says its date
+    the way the live source does."""
+    if ts.startswith("-"):
+        return (ts[1:5].lstrip("0") or "0") + " BC"
+    return ts[1:5] if prec <= 9 else ts[1:11]
 
 
 class WikiTimes:

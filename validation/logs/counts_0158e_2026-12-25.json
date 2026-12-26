@@ -1,0 +1,150 @@
+{
+ "sets": {
+  "0150": {},
+  "0152": {
+   "a reader took a word inside the span": 1,
+   "reader: everyday restate: its seed does not hold the placed span": 1,
+   "the turn: refused | retrieval_exhausted": 1
+  },
+  "0153": {},
+  "0154": {
+   "a reader took a word inside the span": 1,
+   "reader: tense_of (CB_STATEMENT_TIME=0)": 1,
+   "reader: the time check's tense (CB_STATEMENT_TIME=0)": 1,
+   "the turn: right": 1
+  },
+  "0156": {
+   "a tense word inside the span, not deciding": 1,
+   "nothing placed (stopped or none)": 10
+  },
+  "0157": {
+   "a reader took a word inside the span": 3,
+   "nothing placed (stopped or none)": 10,
+   "reader: tense_of (CB_STATEMENT_TIME=0)": 3,
+   "reader: tense_of (CB_STATEMENT_TIME=1)": 3,
+   "reader: the time check's tense (CB_STATEMENT_TIME=0)": 2,
+   "reader: the time check's tense (CB_STATEMENT_TIME=1)": 2,
+   "the turn: refused | no_plan": 1,
+   "the turn: refused | time_mismatch": 1,
+   "the turn: right": 1
+  }
+ },
+ "rows": [
+  {
+   "set": "0152",
+   "id": "b_current_080",
+   "text": "What is the official language of The Gambia?",
+   "placed": [
+    "The Gambia"
+   ],
+   "took": {
+    "everyday restate: its seed does not hold the placed span": {
+     "with the name masked": "Zqx Vbk",
+     "as asked": "Gambia"
+    }
+   },
+   "turn": "refused | retrieval_exhausted"
+  },
+  {
+   "set": "0154",
+   "id": "r_epithet_35",
+   "text": "Quelle était la date de naissance de Robert Were Fox the Elder ?",
+   "placed": [
+    "Robert Were Fox the Elder"
+   ],
+   "took": {
+    "tense_of (CB_STATEMENT_TIME=0)": {
+     "with the name masked": null,
+     "as asked": "past"
+    },
+    "the time check's tense (CB_STATEMENT_TIME=0)": {
+     "with the name masked": null,
+     "as asked": "past"
+    }
+   },
+   "turn": "right"
+  },
+  {
+   "set": "0157",
+   "id": "r_frame_last_07",
+   "text": "Quelle était la date de naissance de Ronald Does ?",
+   "placed": [
+    "Ronald Does"
+   ],
+   "took": {
+    "tense_of (CB_STATEMENT_TIME=0)": {
+     "with the name masked": null,
+     "as asked": "present"
+    },
+    "the time check's tense (CB_STATEMENT_TIME=0)": {
+     "with the name masked": null,
+     "as asked": "present"
+    },
+    "tense_of (CB_STATEMENT_TIME=1)": {
+     "with the name masked": "past",
+     "as asked": "present"
+    },
+    "the time check's tense (CB_STATEMENT_TIME=1)": {
+     "with the name masked": "past",
+     "as asked": "present"
+    }
+   },
+   "turn": "refused | no_plan"
+  },
+  {
+   "set": "0157",
+   "id": "r_frame_last_13",
+   "text": "Quel était le lieu de naissance de Mattie Do ?",
+   "placed": [
+    "Mattie Do"
+   ],
+   "took": {
+    "tense_of (CB_STATEMENT_TIME=0)": {
+     "with the name masked": null,
+     "as asked": "present"
+    },
+    "the time check's tense (CB_STATEMENT_TIME=0)": {
+     "with the name masked": null,
+     "as asked": "present"
+    },
+    "tense_of (CB_STATEMENT_TIME=1)": {
+     "with the name masked": "past",
+     "as asked": "present"
+    },
+    "the time check's tense (CB_STATEMENT_TIME=1)": {
+     "with the name masked": "past",
+     "as asked": "present"
+    }
+   },
+   "turn": "refused | time_mismatch"
+  },
+  {
+   "set": "0157",
+   "id": "r_frame_last_14",
+   "text": "What was the date of birth of Will Or?",
+   "placed": [
+    "Will Or"
+   ],
+   "took": {
+    "tense_of (CB_STATEMENT_TIME=0)": {
+     "with the name masked": "past",
+     "as asked": "future"
+    },
+    "tense_of (CB_STATEMENT_TIME=1)": {
+     "with the name masked": "past",
+     "as asked": "future"
+    }
+   },
+   "turn": "right"
+  }
+ ],
+ "inside_not_deciding": [
+  {
+   "set": "0156",
+   "id": "r_frame_first_06",
+   "text": "What was the date of birth of Do Muoi?",
+   "word": "Do",
+   "would read": "present"
+  }
+ ]
+}

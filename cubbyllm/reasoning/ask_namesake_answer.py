@@ -65,16 +65,19 @@ def _a(word: str) -> str:
     return ("an " if word[:1].lower() in "aeiou" else "a ") + word
 
 
-def also_line(named: list[dict]) -> str:
-    """The line after a one-item answer: the other namesakes, by their kind, and an offer."""
+def also_line(named: list[dict], lang: str | None = None) -> str:
+    """The line after a one-item answer: the other namesakes, by their kind, and an offer. ``lang`` (order 0166,
+    CB_REPLY_LANG=1): the record's; None: English, as it was."""
+    from ..speech.reply_lang import line
     if not named:
         return ""
     said = {}                                            # two of one kind and name are said once ("a manga named
     for o in named:                                      #   Japan and a manga named Japan": the audit, 2026-10-24)
         said.setdefault((o["kind"], o["label"]), []).append(o)
-    parts = [f"{_a(k)} named {lab}" + (f" ({len(os_)} of them)" if len(os_) > 1 else "") for (k, lab), os_ in said.items()]
-    which = "it" if len(named) == 1 else "one of them"
-    return f"If you meant something else, there is also {' and '.join(parts)}. Want to know about {which}?"
+    parts = [line("also_one", lang).format(a=_a(k), kind=k, lab=lab, many=line("also_many", lang).format(n=len(os_))
+                                           if len(os_) > 1 else "") for (k, lab), os_ in said.items()]
+    which = line("also_which", lang)[0 if len(named) == 1 else 1]
+    return line("also", lang).format(parts=line("also_and", lang).join(parts), which=which)
 
 
 def label_for(items: list[str], by: dict, skip=()) -> dict | None:
@@ -104,7 +107,8 @@ def one_fits(loop, rec: dict, seed: str, d: dict, by: dict) -> None:
         rec.update(answer=None, verified=False, reason="not_what_was_asked",
                    refused={"answer": rec.get("answer"), "why": f"the question asks for a {' '.join(want)}"})
         return
-    line = also_line(named)
+    from ..speech.reply_lang import of                   # order 0166 (CB_REPLY_LANG=1): the record's `lang`; off: None
+    line = also_line(named, of(rec))
     if line:
         rec["namesakes"]["also"] = line                  # said once the loop's checks have shaped the reply (`also`)
 
@@ -125,13 +129,16 @@ def several_fit(loop, rec: dict, seed: str, d: dict, by: dict, learn) -> bool:
         return False
     labels = label_for(items, by, d.get("rels") or ()) or {q: by[q][0][1].subj for q in items}   # (no fact tells them
     answers = []                                     #   apart: walked all the same, for namesakes that agree)
+    from ..speech.reply_lang import line, of             # order 0166 (CB_REPLY_LANG=1): the turn's `lang`, on each
+    lang = of(rec)                                       #   item's walk too; off: None, English, as it was
     for q in items:
         def walk(q=q):                                   # this item's own walk (and once more, should the source be
             with loop._lock, loop.world.pinned(seed, by[q][0][1].subj, q):    # asked for today's value: ask_source_first)
                 return learn()
         lr = walk()
         ok = bool(lr.result.verified)
-        one = {"answer": lr.result.answer if ok else None, "verified": ok, "reason": None if ok else lr.result.reason}
+        one = {"answer": lr.result.answer if ok else None, "verified": ok, "reason": None if ok else lr.result.reason,
+               **({"lang": lang} if lang else {})}
         if hasattr(loop, "_checked"):                    # the checks any walk passes: an ended value is not said
             loop._checked(rec.get("question") or "", lr, one, again=walk)
         ok = bool(one["verified"])
@@ -148,7 +155,8 @@ def several_fit(loop, rec: dict, seed: str, d: dict, by: dict, learn) -> bool:
         return True
     if len(set(labels.values())) < len(items):
         return False                                 # they differ and nothing tells them apart: the loop asks which
-    said = "; ".join(f"{a['label']}: {a['said'] if a['verified'] else 'I do not know'}" for a in answers)
+    no = line("dont_know_item", lang)
+    said = "; ".join(f"{a['label']}: {a['said'] if a['verified'] else no}" for a in answers)
     rec.update(answer=said, reply=f"{said}.", verified=True, reason=None, answers=answers,
                trace=[f for a in answers for f in a["trace"]],
                namesakes={"rule": "several fit", "items": items, "kinds": d["kinds"], "cues": d["cues"]})

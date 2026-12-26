@@ -1,0 +1,322 @@
+{
+ "order": "0134",
+ "step": "1l",
+ "date": "2026-12-23",
+ "approved": "Cowork, 2026-12-23, 12:25 (Build 4p; leads 2-3 with 25-year-block intervals)",
+ "eruption_span": [
+  -491,
+  1890
+ ],
+ "key_years": {
+  "N": {
+   "eruptions": 91,
+   "kept": 82,
+   "skipped": 9
+  },
+  "S": {
+   "eruptions": 65,
+   "kept": 61,
+   "skipped": 4
+  }
+ },
+ "records": {
+  "PAGES 2k": {
+   "Antarctica": {
+    "hemisphere": "S",
+    "years": 1839,
+    "first": 167,
+    "last": 2005,
+    "sd": 0.36723415248044144
+   },
+   "Arctic": {
+    "hemisphere": "N",
+    "years": 2000,
+    "first": 1,
+    "last": 2000,
+    "sd": 0.49978447682588195
+   },
+   "Asia": {
+    "hemisphere": "N",
+    "years": 1190,
+    "first": 800,
+    "last": 1989,
+    "sd": 0.3259472477207477
+   },
+   "Australasia": {
+    "hemisphere": "S",
+    "years": 1001,
+    "first": 1001,
+    "last": 2001,
+    "sd": 0.17917839379093728
+   },
+   "Europe": {
+    "hemisphere": "N",
+    "years": 2003,
+    "first": 1,
+    "last": 2003,
+    "sd": 0.4515291006349941
+   },
+   "South America": {
+    "hemisphere": "S",
+    "years": 1139,
+    "first": 857,
+    "last": 1995,
+    "sd": 0.275054303153005
+   },
+   "North America": {
+    "hemisphere": "N",
+    "years": 78,
+    "first": 1204,
+    "last": 1974,
+    "sd": 0.26099798522073975
+   }
+  },
+  "Dobrovolny": {
+   "Central Europe": {
+    "hemisphere": "N",
+    "years": 508,
+    "first": 1500,
+    "last": 2007,
+    "sd": 1.075350374879557
+   }
+  },
+  "REACHES": {
+   "REACHES B": {
+    "hemisphere": "N",
+    "years": 544,
+    "first": 1368,
+    "last": 1911,
+    "sd": 27.845211734003787
+   },
+   "REACHES C": {
+    "hemisphere": "N",
+    "years": 544,
+    "first": 1368,
+    "last": 1911,
+    "sd": 28.899019502100504
+   },
+   "REACHES D": {
+    "hemisphere": "N",
+    "years": 544,
+    "first": 1368,
+    "last": 1911,
+    "sd": 37.448949488987566
+   }
+  },
+  "grape harvests": {
+   "GHD Bur": {
+    "hemisphere": "N",
+    "years": 605,
+    "first": 1354,
+    "last": 2006,
+    "sd": 9.682266605488945
+   },
+   "GHD Bor": {
+    "hemisphere": "N",
+    "years": 327,
+    "first": 1449,
+    "last": 2006,
+    "sd": 9.824313886379183
+   },
+   "GHD Gai": {
+    "hemisphere": "N",
+    "years": 73,
+    "first": 1483,
+    "last": 1789,
+    "sd": 9.410734578890104
+   },
+   "GHD Als": {
+    "hemisphere": "N",
+    "years": 262,
+    "first": 1700,
+    "last": 2005,
+    "sd": 9.536086451827899
+   },
+   "GHD Aux": {
+    "hemisphere": "N",
+    "years": 128,
+    "first": 1751,
+    "last": 1879,
+    "sd": 9.845175213046538
+   },
+   "GHD Auv": {
+    "hemisphere": "N",
+    "years": 80,
+    "first": 1799,
+    "last": 1879,
+    "sd": 9.298330159227516
+   },
+   "GHD Cha1": {
+    "hemisphere": "N",
+    "years": 81,
+    "first": 1799,
+    "last": 1879,
+    "sd": 9.543762461442498
+   },
+   "GHD Cha2": {
+    "hemisphere": "N",
+    "years": 183,
+    "first": 1806,
+    "last": 2006,
+    "sd": 8.871380338641952
+   },
+   "GHD Bea": {
+    "hemisphere": "N",
+    "years": 73,
+    "first": 1892,
+    "last": 1976,
+    "sd": 8.813171023336768
+   },
+   "GHD Jura": {
+    "hemisphere": "N",
+    "years": 443,
+    "first": 1449,
+    "last": 1977,
+    "sd": 10.607954344824797
+   },
+   "GHD Ile de France": {
+    "hemisphere": "N",
+    "years": 419,
+    "first": 1479,
+    "last": 1978,
+    "sd": 10.382157041854835
+   },
+   "GHD Maritime alps": {
+    "hemisphere": "N",
+    "years": 223,
+    "first": 1501,
+    "last": 1797,
+    "sd": 9.639392353066402
+   },
+   "GHD Languedoc": {
+    "hemisphere": "N",
+    "years": 288,
+    "first": 1525,
+    "last": 2007,
+    "sd": 8.999636668549185
+   },
+   "GHD High Loire Valley": {
+    "hemisphere": "N",
+    "years": 110,
+    "first": 1601,
+    "last": 1880,
+    "sd": 10.11808380251472
+   },
+   "GHD Germany": {
+    "hemisphere": "N",
+    "years": 198,
+    "first": 1612,
+    "last": 1831,
+    "sd": 8.205501015390848
+   },
+   "GHD Northern Italy": {
+    "hemisphere": "N",
+    "years": 163,
+    "first": 1624,
+    "last": 1885,
+    "sd": 7.2917304311764
+   },
+   "GHD Low Loire Valley": {
+    "hemisphere": "N",
+    "years": 203,
+    "first": 1802,
+    "last": 2007,
+    "sd": 9.501211398029305
+   },
+   "GHD Luxembourg": {
+    "hemisphere": "N",
+    "years": 107,
+    "first": 1841,
+    "last": 1950,
+    "sd": 12.839740637777068
+   },
+   "GHD SouthernRhoneValley": {
+    "hemisphere": "N",
+    "years": 451,
+    "first": 1434,
+    "last": 2007,
+    "sd": 9.613073322621789
+   },
+   "GHD Switzerland(Leman Lake)": {
+    "hemisphere": "N",
+    "years": 489,
+    "first": 1481,
+    "last": 2007,
+    "sd": 11.369553662022515
+   },
+   "GHD Spain": {
+    "hemisphere": "N",
+    "years": 347,
+    "first": 1500,
+    "last": 2007,
+    "sd": 7.759668488346727
+   },
+   "GHD Northern Rhone Valley": {
+    "hemisphere": "N",
+    "years": 128,
+    "first": 1538,
+    "last": 2007,
+    "sd": 9.046561280182308
+   },
+   "GHD Various South-East": {
+    "hemisphere": "N",
+    "years": 117,
+    "first": 1544,
+    "last": 1934,
+    "sd": 8.74664917107234
+   },
+   "GHD Vend\u00c3\u00a9e-Poitou Charente": {
+    "hemisphere": "N",
+    "years": 106,
+    "first": 1601,
+    "last": 1878,
+    "sd": 11.710526318842094
+   },
+   "GHD Savoie": {
+    "hemisphere": "N",
+    "years": 123,
+    "first": 1714,
+    "last": 1880,
+    "sd": 7.761006866133943
+   },
+   "GHD Northern Lorraine": {
+    "hemisphere": "N",
+    "years": 127,
+    "first": 1753,
+    "last": 1885,
+    "sd": 8.558899737088256
+   },
+   "GHD Southern Lorraine": {
+    "hemisphere": "N",
+    "years": 109,
+    "first": 1761,
+    "last": 1880,
+    "sd": 10.67768412647876
+   }
+  }
+ },
+ "leads": {
+  "lead2: drought->price change|short": {
+   "markets": 132,
+   "rows": 19077,
+   "rows_in_window": 5801,
+   "rows_outside": 13276
+  },
+  "lead3: war->price change|long": {
+   "markets": 174,
+   "rows": 20306,
+   "rows_in_window": 17083,
+   "rows_outside": 3223
+  }
+ },
+ "allen_unger_left_out": {
+  "files_with_rows_left_out": 9,
+  "rows_left_out": 3127,
+  "series": 342
+ },
+ "line": {
+  "control": "composite anomaly (years 0-2, sd units) < 0, p <= 0.05 (two-sided, 10,000 pseudo-eruption offsets), 25-year-block 95% interval wholly below 0; a fail stops the series",
+  "leads": "p <= 0.05 (two-sided, 10,000 shared offsets on A) and the interval wholly on one side of 0: a 'lead on data read before', with its side; never a finding"
+ },
+ "read_before": "every record here was read in 0/1 form in 1h-1k"
+}

@@ -37,7 +37,8 @@ TOKEN_FILE = data_dir("audit_token")
 SOURCE_NAMES = {"wikidata", "wikipedia", "dbpedia", "wikikg", "wikidata5m", "hypernet-scaling-law-data", "brave",
                 "searxng", "encyclopedia americana", "openrouter", "project gutenberg", "historical_facts"}
 PROVENANCE_FIELDS = ("learned", "evidence", "provenance", "sources", "passages", "citations", "news_changes",
-                     "web_report", "link")   # order 0093: the pages and claims read; a user's link and its page
+                     "web_report", "link",   # order 0093: the pages and claims read; a user's link and its page
+                     "worlds_agree")         # order 0163: each value shown with its world (the audit view's)
 # internal working the user's JSON never carries: the thought graph (it records each hop's provenance), the store's
 # snapshot, the reasoning task (its facts' walk sources), the drafts not spoken, the route (a world's name)
 INTERNAL_FIELDS = ("graph", "store_snapshot", "task", "rejected", "offered", "route", "web_route", "plugin", "guard",

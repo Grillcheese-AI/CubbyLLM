@@ -1,0 +1,147 @@
+{
+ "order": "0134",
+ "step": "1k",
+ "date": "2026-12-23",
+ "approved": "Cowork, 2026-12-23, 12:04 (Build 4o; Bonferroni at 0.05 over 3; REACHES' terms read first)",
+ "leads": {
+  "lead1: eruption->cold|short": {
+   "places": 31,
+   "rows": 5851,
+   "rows_in_a_window": 858,
+   "b_events": 855,
+   "first_year": 1384,
+   "bin_edges": [
+    0.0,
+    0.2
+   ]
+  },
+  "lead2: drought->price|short": {
+   "places": 131,
+   "rows": 17820,
+   "rows_in_a_window": 5467,
+   "b_events": 5055,
+   "first_year": 1272,
+   "bin_edges": [
+    0.2,
+    0.4
+   ]
+  },
+  "lead3: war->price|long": {
+   "places": 169,
+   "rows": 18620,
+   "rows_in_a_window": 15640,
+   "b_events": 5324,
+   "first_year": 1272,
+   "bin_edges": [
+    0.2,
+    0.4
+   ]
+  }
+ },
+ "lead1_variants": {
+  "Dobrovolny": {
+   "places": 1,
+   "rows": 375,
+   "rows_in_a_window": 54,
+   "b_events": 61,
+   "first_year": 1516,
+   "bin_edges": [
+    0.1,
+    0.2
+   ]
+  },
+  "REACHES": {
+   "places": 3,
+   "rows": 1521,
+   "rows_in_a_window": 198,
+   "b_events": 141,
+   "first_year": 1384,
+   "bin_edges": [
+    0.0,
+    0.0
+   ]
+  },
+  "grape harvests": {
+   "places": 27,
+   "rows": 3955,
+   "rows_in_a_window": 606,
+   "b_events": 653,
+   "first_year": 1386,
+   "bin_edges": [
+    0.1,
+    0.2
+   ]
+  },
+  "without Dobrovolny": {
+   "places": 30,
+   "rows": 5476,
+   "rows_in_a_window": 804,
+   "b_events": 794,
+   "first_year": 1384,
+   "bin_edges": [
+    0.0,
+    0.2
+   ]
+  }
+ },
+ "records": {
+  "cold_new": [
+   "Central Europe",
+   "GHD Als",
+   "GHD Auv",
+   "GHD Aux",
+   "GHD Bea",
+   "GHD Bor",
+   "GHD Bur",
+   "GHD Cha1",
+   "GHD Cha2",
+   "GHD Gai",
+   "GHD Germany",
+   "GHD High Loire Valley",
+   "GHD Ile de France",
+   "GHD Jura",
+   "GHD Languedoc",
+   "GHD Low Loire Valley",
+   "GHD Luxembourg",
+   "GHD Maritime alps",
+   "GHD Northern Italy",
+   "GHD Northern Lorraine",
+   "GHD Northern Rhone Valley",
+   "GHD Savoie",
+   "GHD Southern Lorraine",
+   "GHD SouthernRhoneValley",
+   "GHD Spain",
+   "GHD Switzerland(Leman Lake)",
+   "GHD Various South-East",
+   "GHD Vend\u00c3\u00a9e-Poitou Charente",
+   "REACHES B",
+   "REACHES C",
+   "REACHES D"
+  ],
+  "price_au_markets": 178
+ },
+ "allen_unger_left_out": {
+  "files_with_rows_left_out": 9,
+  "rows_left_out": 3127,
+  "series": 342
+ },
+ "markets_table": {
+  "markets": 183,
+  "with_drought_place": 138,
+  "with_brecke": 181,
+  "left_out": [
+   "Medina",
+   "Santiago"
+  ]
+ },
+ "reaches_terms": "study 37720's ISO record (saved beside the data): otherRestrictions = a citation (Wang, P.-K.; Lin, K.E. 2023, doi:10.25921/nqcg-7e62), 'None', and NOAA's cite-and-disclaimer text; no limit on use stated: research use, cited",
+ "method": "1j's: MH rate ratio (B place x era x own-past bin), shared-offset block permutation (1,000, seed 0, two-sided), 25-year-block interval (1,000, seed 0); no learning part",
+ "line": {
+  "p": "<= 0.0167 (0.05 / 3)",
+  "events_in_window": 20,
+  "ratio": ">= 1.25",
+  "interval": "95% wholly above 1",
+  "control": "lead 1 must pass, else 1k is 'not powered' and leads 2-3 are reported as read"
+ },
+ "seen_before_the_read": "layout notes, headers, Allen-Unger's Sources labels, 5 January values of Dobrovolny's own example lines (1500-1504)"
+}

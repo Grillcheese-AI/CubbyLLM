@@ -228,8 +228,9 @@ def branch_clarify(plan, res, prior: dict[int, str] | None = None) -> dict | Non
             detail = "the VM did not certify this path"
         choices.append({"label": obj, "detail": detail, "item": None,
                         "choose": kept + [{"hop": first, "object": obj}]})
+    from ..speech.reply_lang import on                   # order 0166 (CB_REPLY_LANG=1): the parts, for its French
     return {"question": f"{ent} has more than one {say(rel)}. Which one do you mean?",
-            "hop": first, "choices": choices}
+            "hop": first, "choices": choices, **({"parts": [ent, say(rel)]} if on() else {})}
 
 
 def _learned(p) -> dict:

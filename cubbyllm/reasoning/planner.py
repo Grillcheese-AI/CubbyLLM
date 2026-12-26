@@ -47,6 +47,7 @@ behavior; the capture groups are also bounded as defense in depth.
 """
 from __future__ import annotations
 
+import os
 import re
 from dataclasses import dataclass
 
@@ -281,8 +282,12 @@ def tail_splits(tail: str) -> list[tuple[str, str]]:
     """Every (relation, normalized entity) reading of a hop-0 tail 'R of E', cut at
     each ' of ', longest relation first ('country of citizenship' | 'X' before
     'country' | 'citizenship of X'). The exact tier needs no split; the
-    paraphrase tier tries each."""
-    return [(rel, normalize(tail[len(rel) + 4:])) for rel in of_prefixes(tail)]
+    paraphrase tier tries each. Under CB_PLACE_SUBJECT=1, no split cuts inside a name placed whole (order 0155 2e)."""
+    splits = [(rel, normalize(tail[len(rel) + 4:])) for rel in of_prefixes(tail)]
+    if os.environ.get("CB_PLACE_SUBJECT") != "1":
+        return splits
+    from .place_subject import uncut
+    return uncut(tail, splits)
 
 
 def relation_matches(expected: str, got: str) -> bool:

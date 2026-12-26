@@ -1,0 +1,2958 @@
+{
+ "constraints": {
+  "capital": {
+   "kind": "single value",
+   "exceptions": [
+    "Q142",
+    "Q172107",
+    "Q179876",
+    "Q193619",
+    "Q258",
+    "Q3462133",
+    "Q39",
+    "Q41",
+    "Q5813"
+   ],
+   "separators": [
+    "P1706",
+    "P459",
+    "P518",
+    "P580",
+    "P582",
+    "P585"
+   ]
+  },
+  "currency": null,
+  "official language": null
+ },
+ "rows": {
+  "capital": {
+   "an exception of the constraint": [
+    {
+     "item": "Q258",
+     "label": "South Africa",
+     "values": [
+      [
+       "Cape Town",
+       1,
+       {
+        "P518": "{'entity': 'Q11204'}"
+       }
+      ],
+      [
+       "Pretoria",
+       1,
+       {
+        "P518": "{'entity': 'Q35798'}"
+       }
+      ],
+      [
+       "Bloemfontein",
+       1,
+       {
+        "P518": "{'entity': 'Q105985'}"
+       }
+      ]
+     ]
+    }
+   ],
+   "a conflict": [
+    {
+     "item": "Q710",
+     "label": "Kiribati",
+     "values": [
+      [
+       "South Tarawa",
+       1,
+       {}
+      ],
+      [
+       "Tarawa",
+       1,
+       {}
+      ]
+     ]
+    },
+    {
+     "item": "Q236",
+     "label": "Montenegro",
+     "values": [
+      [
+       "Cetinje",
+       1,
+       {}
+      ],
+      [
+       "Podgorica",
+       1,
+       {}
+      ]
+     ]
+    },
+    {
+     "item": "Q962",
+     "label": "Benin",
+     "values": [
+      [
+       "Porto-Novo",
+       2,
+       {}
+      ],
+      [
+       "Cotonou",
+       1,
+       {
+        "P3831": "{'entity': 'Q1901835'}"
+       }
+      ]
+     ]
+    },
+    {
+     "item": "Q29",
+     "label": "Spain",
+     "values": [
+      [
+       "Madrid city",
+       1,
+       {
+        "P580": "{'typed': ['1606-01-01T00:00:00Z', 'xsd:dateTime']}"
+       }
+      ],
+      [
+       "Madrid",
+       2,
+       {}
+      ]
+     ]
+    },
+    {
+     "item": "Q227",
+     "label": "Azerbaijan",
+     "values": [
+      [
+       "Baku",
+       2,
+       {}
+      ],
+      [
+       "Shusha",
+       1,
+       {
+        "P459": "{'entity': 'Q918002'}"
+       }
+      ]
+     ]
+    }
+   ],
+   "separated by a qualifier": [
+    {
+     "item": "Q750",
+     "label": "Bolivia",
+     "values": [
+      [
+       "La Paz",
+       1,
+       {
+        "P580": "{'typed': ['1899-01-01T00:00:00Z', 'xsd:dateTime']}",
+        "P459": "{'entity': 'Q712144'}"
+       }
+      ],
+      [
+       "Sucre",
+       1,
+       {
+        "P459": "{'entity': 'Q132555'}"
+       }
+      ]
+     ]
+    },
+    {
+     "item": "Q805",
+     "label": "Yemen",
+     "values": [
+      [
+       "Sanaa",
+       1,
+       {
+        "P580": "{'typed': ['1990-05-22T00:00:00Z', 'xsd:dateTime']}",
+        "P459": "{'entity': 'Q132555'}"
+       }
+      ],
+      [
+       "Aden",
+       1,
+       {
+        "P459": "{'entity': 'Q712144'}"
+       }
+      ]
+     ]
+    },
+    {
+     "item": "Q854",
+     "label": "Sri Lanka",
+     "values": [
+      [
+       "Sri Jayawardenepura Kotte",
+       1,
+       {
+        "P459": "{'entity': 'Q132555'}"
+       }
+      ],
+      [
+       "Colombo",
+       1,
+       {
+        "P459": "{'entity': 'Q712144'}"
+       }
+      ]
+     ]
+    },
+    {
+     "item": "Q219060",
+     "label": "Palestine",
+     "values": [
+      [
+       "East Jerusalem",
+       2,
+       {
+        "P459": "{'entity': 'Q132555'}"
+       }
+      ],
+      [
+       "Ramallah",
+       2,
+       {
+        "P459": "{'entity': 'Q712144'}"
+       }
+      ]
+     ]
+    }
+   ]
+  },
+  "currency": {
+   "several values (no constraint)": [
+    {
+     "item": "Q298",
+     "label": "Chile",
+     "values": [
+      [
+       "Unidad de Fomento",
+       1,
+       {
+        "P580": "{'typed': ['1967-01-20T00:00:00Z', 'xsd:dateTime']}",
+        "P366": "{'entity': 'Q684740'}"
+       }
+      ],
+      [
+       "Chilean peso",
+       2,
+       {
+        "P580": "{'typed': ['1975-09-29T00:00:00Z', 'xsd:dateTime']}"
+       }
+      ]
+     ]
+    },
+    {
+     "item": "Q672",
+     "label": "Tuvalu",
+     "values": [
+      [
+       "Tuvaluan dollar",
+       1,
+       {}
+      ],
+      [
+       "Australian dollar",
+       1,
+       {}
+      ]
+     ]
+    },
+    {
+     "item": "Q710",
+     "label": "Kiribati",
+     "values": [
+      [
+       "Kiribati dollar",
+       1,
+       {
+        "P580": "{'typed': ['1979-07-12T00:00:00Z', 'xsd:dateTime']}"
+       }
+      ],
+      [
+       "Australian dollar",
+       1,
+       {
+        "P580": "{'typed': ['1966-02-14T00:00:00Z', 'xsd:dateTime']}"
+       }
+      ]
+     ]
+    },
+    {
+     "item": "Q27",
+     "label": "Ireland",
+     "values": [
+      [
+       "euro",
+       2,
+       {
+        "P580": "{'typed': ['1999-01-01T00:00:00Z', 'xsd:dateTime']}"
+       }
+      ],
+      [
+       "Irish euro coin",
+       1,
+       {}
+      ]
+     ]
+    },
+    {
+     "item": "Q229",
+     "label": "Cyprus",
+     "values": [
+      [
+       "All-Russian Classifier of Currencies",
+       1,
+       {}
+      ],
+      [
+       "euro",
+       2,
+       {
+        "P580": "{'typed': ['2008-01-01T00:00:00Z', 'xsd:dateTime']}"
+       }
+      ]
+     ]
+    },
+    {
+     "item": "Q574",
+     "label": "Timor-Leste",
+     "values": [
+      [
+       "East Timor centavo coins",
+       1,
+       {}
+      ],
+      [
+       "United States dollar",
+       1,
+       {}
+      ]
+     ]
+    },
+    {
+     "item": "Q219060",
+     "label": "Palestine",
+     "values": [
+      [
+       "Jordanian dinar",
+       1,
+       {}
+      ],
+      [
+       "Egyptian pound",
+       1,
+       {}
+      ],
+      [
+       "new shekel",
+       2,
+       {}
+      ]
+     ]
+    },
+    {
+     "item": "Q756617",
+     "label": "Kingdom of Denmark",
+     "values": [
+      [
+       "Faroese króna",
+       1,
+       {
+        "P518": "{'entity': 'Q4628'}"
+       }
+      ],
+      [
+       "Danish krone",
+       1,
+       {
+        "P518": "{'entity': 'Q35'}"
+       }
+      ]
+     ]
+    },
+    {
+     "item": "Q1014",
+     "label": "Liberia",
+     "values": [
+      [
+       "Liberian dollar",
+       2,
+       {
+        "P580": "{'typed': ['1943-01-01T00:00:00Z', 'xsd:dateTime']}"
+       }
+      ],
+      [
+       "United States dollar",
+       1,
+       {
+        "P580": "{'typed': ['1943-01-01T00:00:00Z', 'xsd:dateTime']}"
+       }
+      ]
+     ]
+    },
+    {
+     "item": "Q37",
+     "label": "Lithuania",
+     "values": [
+      [
+       "Lithuanian talonas",
+       1,
+       {}
+      ],
+      [
+       "euro",
+       2,
+       {
+        "P580": "{'typed': ['2015-01-01T00:00:00Z', 'xsd:dateTime']}"
+       }
+      ]
+     ]
+    },
+    {
+     "item": "Q792",
+     "label": "El Salvador",
+     "values": [
+      [
+       "bitcoin",
+       2,
+       {
+        "P580": "{'typed': ['2021-09-07T00:00:00Z', 'xsd:dateTime']}"
+       }
+      ],
+      [
+       "United States dollar",
+       2,
+       {
+        "P580": "{'typed': ['2001-01-01T00:00:00Z', 'xsd:dateTime']}"
+       }
+      ]
+     ]
+    },
+    {
+     "item": "Q804",
+     "label": "Panama",
+     "values": [
+      [
+       "Panamanian balboa",
+       1,
+       {}
+      ],
+      [
+       "United States dollar",
+       1,
+       {}
+      ]
+     ]
+    },
+    {
+     "item": "Q954",
+     "label": "Zimbabwe",
+     "values": [
+      [
+       "rand",
+       1,
+       {}
+      ],
+      [
+       "pound sterling",
+       1,
+       {}
+      ],
+      [
+       "Zimbabwean dollar",
+       1,
+       {}
+      ],
+      [
+       "Australian dollar",
+       1,
+       {}
+      ],
+      [
+       "United States dollar",
+       1,
+       {
+        "P580": "{'typed': ['2016-01-01T00:00:00Z', 'xsd:dateTime']}"
+       }
+      ],
+      [
+       "euro",
+       1,
+       {}
+      ],
+      [
+       "Indian rupee",
+       1,
+       {}
+      ],
+      [
+       "yen",
+       1,
+       {}
+      ],
+      [
+       "CNY",
+       1,
+       {}
+      ]
+     ]
+    },
+    {
+     "item": "Q1013",
+     "label": "Lesotho",
+     "values": [
+      [
+       "loti",
+       1,
+       {}
+      ],
+      [
+       "rand",
+       1,
+       {}
+      ]
+     ]
+    },
+    {
+     "item": "Q142",
+     "label": "France",
+     "values": [
+      [
+       "euro",
+       2,
+       {
+        "P580": "{'typed': ['1999-01-01T00:00:00Z', 'xsd:dateTime']}"
+       }
+      ],
+      [
+       "CFP Franc",
+       2,
+       {
+        "P580": "{'typed': ['1945-12-01T00:00:00Z', 'xsd:dateTime']}",
+        "P518": "{'entity': 'Q35555'}"
+       }
+      ]
+     ]
+    },
+    {
+     "item": "Q709",
+     "label": "Marshall Islands",
+     "values": [
+      [
+       "SOV",
+       1,
+       {}
+      ],
+      [
+       "United States dollar",
+       1,
+       {}
+      ]
+     ]
+    },
+    {
+     "item": "Q29999",
+     "label": "Kingdom of the Netherlands",
+     "values": [
+      [
+       "Aruban florin",
+       2,
+       {
+        "P580": "{'typed': ['1986-01-01T00:00:00Z', 'xsd:dateTime']}",
+        "P518": "{'entity': 'Q21203'}"
+       }
+      ],
+      [
+       "Caribbean guilder",
+       2,
+       {
+        "P580": "{'typed': ['2025-04-01T00:00:00Z', 'xsd:dateTime']}",
+        "P518": "{'entity': 'Q26273'}"
+       }
+      ],
+      [
+       "United States dollar",
+       2,
+       {
+        "P580": "{'typed': ['2011-01-01T00:00:00Z', 'xsd:dateTime']}",
+        "P518": "{'entity': 'Q27561'}"
+       }
+      ],
+      [
+       "euro",
+       2,
+       {
+        "P580": "{'typed': ['1999-01-01T00:00:00Z', 'xsd:dateTime']}",
+        "P518": "{'entity': 'Q2118709'}"
+       }
+      ]
+     ]
+    }
+   ]
+  },
+  "official language": {
+   "several values (no constraint)": [
+    {
+     "item": "Q31",
+     "label": "Belgium",
+     "values": [
+      [
+       "German",
+       1,
+       {
+        "P518": "{'entity': 'Q90027'}"
+       }
+      ],
+      [
+       "French",
+       1,
+       {
+        "P518": "{'entity': 'Q846212'}"
+       }
+      ],
+      [
+       "Dutch",
+       1,
+       {
+        "P518": "{'entity': 'Q710606'}"
+       }
+      ]
+     ]
+    },
+    {
+     "item": "Q45",
+     "label": "Portugal",
+     "values": [
+      [
+       "Mirandese",
+       1,
+       {
+        "P580": "{'typed': ['1999-01-29T00:00:00Z', 'xsd:dateTime']}"
+       }
+      ],
+      [
+       "Portuguese",
+       1,
+       {}
+      ]
+     ]
+    },
+    {
+     "item": "Q148",
+     "label": "People's Republic of China",
+     "values": [
+      [
+       "Putonghua",
+       2,
+       {}
+      ],
+      [
+       "Chinese",
+       1,
+       {}
+      ],
+      [
+       "Standard Chinese",
+       1,
+       {}
+      ]
+     ]
+    },
+    {
+     "item": "Q155",
+     "label": "Brazil",
+     "values": [
+      [
+       "Portuguese",
+       2,
+       {
+        "P805": "{'entity': 'Q2666455'}",
+        "P4626": "{'entity': 'Q750553'}"
+       }
+      ],
+      [
+       "Brazilian Sign Language",
+       1,
+       {
+        "P805": "{'entity': 'Q2666455'}"
+       }
+      ]
+     ]
+    },
+    {
+     "item": "Q233",
+     "label": "Malta",
+     "values": [
+      [
+       "English",
+       1,
+       {}
+      ],
+      [
+       "Maltese",
+       1,
+       {}
+      ]
+     ]
+    },
+    {
+     "item": "Q686",
+     "label": "Vanuatu",
+     "values": [
+      [
+       "English",
+       1,
+       {}
+      ],
+      [
+       "Bislama",
+       1,
+       {}
+      ],
+      [
+       "French",
+       1,
+       {}
+      ]
+     ]
+    },
+    {
+     "item": "Q863",
+     "label": "Tajikistan",
+     "values": [
+      [
+       "Tajik",
+       2,
+       {}
+      ],
+      [
+       "Russian",
+       1,
+       {
+        "P3831": "{'entity': 'Q1791017'}"
+       }
+      ]
+     ]
+    },
+    {
+     "item": "Q912",
+     "label": "Mali",
+     "values": [
+      [
+       "Maninka",
+       1,
+       {}
+      ],
+      [
+       "Dogon",
+       1,
+       {}
+      ],
+      [
+       "Senufo",
+       1,
+       {}
+      ],
+      [
+       "Kassonke",
+       1,
+       {}
+      ],
+      [
+       "Hassaniya Arabic",
+       1,
+       {}
+      ],
+      [
+       "Bambara",
+       1,
+       {}
+      ],
+      [
+       "Fula",
+       1,
+       {}
+      ],
+      [
+       "Tamasheq",
+       1,
+       {}
+      ],
+      [
+       "Bobo",
+       1,
+       {}
+      ],
+      [
+       "Soninke",
+       1,
+       {}
+      ],
+      [
+       "Minyanka",
+       1,
+       {}
+      ],
+      [
+       "Songhay",
+       1,
+       {}
+      ],
+      [
+       "Bozo",
+       1,
+       {}
+      ]
+     ]
+    },
+    {
+     "item": "Q1044",
+     "label": "Sierra Leone",
+     "values": [
+      [
+       "English",
+       1,
+       {}
+      ],
+      [
+       "Krio",
+       1,
+       {}
+      ]
+     ]
+    },
+    {
+     "item": "Q1049",
+     "label": "Sudan",
+     "values": [
+      [
+       "English",
+       1,
+       {}
+      ],
+      [
+       "Arabic",
+       1,
+       {}
+      ]
+     ]
+    },
+    {
+     "item": "Q30",
+     "label": "United States",
+     "values": [
+      [
+       "Hawaiian",
+       1,
+       {
+        "P518": "{'entity': 'Q782'}"
+       }
+      ],
+      [
+       "Spanish",
+       1,
+       {
+        "P518": "{'entity': 'Q1183'}"
+       }
+      ],
+      [
+       "English",
+       2,
+       {}
+      ]
+     ]
+    },
+    {
+     "item": "Q258",
+     "label": "South Africa",
+     "values": [
+      [
+       "Venda",
+       1,
+       {}
+      ],
+      [
+       "Xhosa",
+       1,
+       {}
+      ],
+      [
+       "Tswana",
+       1,
+       {}
+      ],
+      [
+       "Sesotho",
+       1,
+       {}
+      ],
+      [
+       "Southern Ndebele",
+       1,
+       {}
+      ],
+      [
+       "Tsonga",
+       1,
+       {}
+      ],
+      [
+       "Zulu",
+       1,
+       {}
+      ],
+      [
+       "Afrikaans",
+       1,
+       {}
+      ],
+      [
+       "Northern Sotho",
+       1,
+       {}
+      ],
+      [
+       "Swazi",
+       1,
+       {}
+      ],
+      [
+       "English",
+       1,
+       {
+        "P805": "{'entity': 'Q1454806'}"
+       }
+      ],
+      [
+       "South African Sign Language",
+       1,
+       {}
+      ]
+     ]
+    },
+    {
+     "item": "Q262",
+     "label": "Algeria",
+     "values": [
+      [
+       "Standard Algerian Berber",
+       1,
+       {
+        "P580": "{'typed': ['2002-01-01T00:00:00Z', 'xsd:dateTime']}"
+       }
+      ],
+      [
+       "Arabic",
+       1,
+       {}
+      ]
+     ]
+    },
+    {
+     "item": "Q664",
+     "label": "New Zealand",
+     "values": [
+      [
+       "English",
+       1,
+       {
+        "P1013": "{'entity': 'Q712144'}"
+       }
+      ],
+      [
+       "Māori",
+       1,
+       {
+        "P580": "{'typed': ['1987-08-01T00:00:00Z', 'xsd:dateTime']}"
+       }
+      ],
+      [
+       "New Zealand Sign Language",
+       1,
+       {
+        "P580": "{'typed': ['2006-04-11T00:00:00Z', 'xsd:dateTime']}"
+       }
+      ]
+     ]
+    },
+    {
+     "item": "Q668",
+     "label": "India",
+     "values": [
+      [
+       "Hindi",
+       1,
+       {
+        "P282": "{'entity': 'Q38592'}"
+       }
+      ],
+      [
+       "English",
+       1,
+       {}
+      ]
+     ]
+    },
+    {
+     "item": "Q672",
+     "label": "Tuvalu",
+     "values": [
+      [
+       "English",
+       1,
+       {}
+      ],
+      [
+       "Tuvaluan",
+       1,
+       {}
+      ]
+     ]
+    },
+    {
+     "item": "Q695",
+     "label": "Palau",
+     "values": [
+      [
+       "English",
+       1,
+       {}
+      ],
+      [
+       "Japanese",
+       1,
+       {
+        "P518": "{'entity': 'Q530813'}"
+       }
+      ],
+      [
+       "Palauan",
+       1,
+       {}
+      ]
+     ]
+    },
+    {
+     "item": "Q710",
+     "label": "Kiribati",
+     "values": [
+      [
+       "English",
+       1,
+       {}
+      ],
+      [
+       "Gilbertese",
+       1,
+       {}
+      ]
+     ]
+    },
+    {
+     "item": "Q717",
+     "label": "Venezuela",
+     "values": [
+      [
+       "Venezuelan Sign Language",
+       1,
+       {}
+      ],
+      [
+       "Spanish",
+       1,
+       {}
+      ]
+     ]
+    },
+    {
+     "item": "Q929",
+     "label": "Central African Republic",
+     "values": [
+      [
+       "Sango",
+       1,
+       {}
+      ],
+      [
+       "French",
+       1,
+       {}
+      ]
+     ]
+    },
+    {
+     "item": "Q1006",
+     "label": "Guinea",
+     "values": [
+      [
+       "languages of Guinea",
+       1,
+       {}
+      ],
+      [
+       "French",
+       1,
+       {}
+      ]
+     ]
+    },
+    {
+     "item": "Q1027",
+     "label": "Mauritius",
+     "values": [
+      [
+       "English",
+       1,
+       {
+        "P1013": "{'entity': 'Q712144'}"
+       }
+      ],
+      [
+       null,
+       1,
+       {
+        "P1013": "{'entity': 'Q132555'}"
+       }
+      ],
+      [
+       "French",
+       1,
+       {
+        "P1013": "{'entity': 'Q712144'}"
+       }
+      ]
+     ]
+    },
+    {
+     "item": "Q1036",
+     "label": "Uganda",
+     "values": [
+      [
+       "Swahili",
+       1,
+       {}
+      ],
+      [
+       "English",
+       1,
+       {}
+      ]
+     ]
+    },
+    {
+     "item": "Q27",
+     "label": "Ireland",
+     "values": [
+      [
+       "Irish",
+       1,
+       {}
+      ],
+      [
+       "English",
+       1,
+       {}
+      ]
+     ]
+    },
+    {
+     "item": "Q145",
+     "label": "United Kingdom",
+     "values": [
+      [
+       "Welsh",
+       1,
+       {
+        "P518": "{'entity': 'Q25'}"
+       }
+      ],
+      [
+       "Irish",
+       1,
+       {}
+      ],
+      [
+       "Ulster Scots",
+       1,
+       {}
+      ],
+      [
+       "English",
+       2,
+       {
+        "P5102": "{'entity': 'Q712144'}"
+       }
+      ],
+      [
+       "British Sign Language",
+       1,
+       {}
+      ],
+      [
+       "Cornish",
+       1,
+       {}
+      ],
+      [
+       "Scottish Gaelic",
+       1,
+       {}
+      ],
+      [
+       "Scots",
+       1,
+       {}
+      ]
+     ]
+    },
+    {
+     "item": "Q221",
+     "label": "North Macedonia",
+     "values": [
+      [
+       "Albanian",
+       1,
+       {}
+      ],
+      [
+       "Macedonian",
+       1,
+       {}
+      ]
+     ]
+    },
+    {
+     "item": "Q229",
+     "label": "Cyprus",
+     "values": [
+      [
+       "Greek",
+       1,
+       {}
+      ],
+      [
+       "Turkish",
+       1,
+       {}
+      ],
+      [
+       "Modern Greek",
+       1,
+       {}
+      ]
+     ]
+    },
+    {
+     "item": "Q574",
+     "label": "Timor-Leste",
+     "values": [
+      [
+       "Portuguese",
+       1,
+       {}
+      ],
+      [
+       "Tetum",
+       1,
+       {}
+      ]
+     ]
+    },
+    {
+     "item": "Q691",
+     "label": "Papua New Guinea",
+     "values": [
+      [
+       "Hiri Motu",
+       1,
+       {}
+      ],
+      [
+       "Papua New Guinean Sign Language",
+       1,
+       {}
+      ],
+      [
+       "Tok Pisin",
+       1,
+       {}
+      ],
+      [
+       "English",
+       1,
+       {}
+      ]
+     ]
+    },
+    {
+     "item": "Q697",
+     "label": "Nauru",
+     "values": [
+      [
+       "Nauruan",
+       1,
+       {}
+      ],
+      [
+       "English",
+       1,
+       {
+        "P5102": "{'entity': 'Q712144'}"
+       }
+      ]
+     ]
+    },
+    {
+     "item": "Q712",
+     "label": "Fiji",
+     "values": [
+      [
+       "Fijian",
+       1,
+       {}
+      ],
+      [
+       "Fiji Hindi",
+       1,
+       {}
+      ],
+      [
+       "English",
+       1,
+       {}
+      ]
+     ]
+    },
+    {
+     "item": "Q736",
+     "label": "Ecuador",
+     "values": [
+      [
+       "Spanish",
+       1,
+       {}
+      ],
+      [
+       "Northern Quichua",
+       1,
+       {}
+      ],
+      [
+       "Shuar",
+       1,
+       {}
+      ]
+     ]
+    },
+    {
+     "item": "Q750",
+     "label": "Bolivia",
+     "values": [
+      [
+       "Quechua",
+       1,
+       {}
+      ],
+      [
+       "Spanish",
+       1,
+       {}
+      ],
+      [
+       "Guarani",
+       1,
+       {}
+      ],
+      [
+       "Aymara",
+       1,
+       {}
+      ]
+     ]
+    },
+    {
+     "item": "Q843",
+     "label": "Pakistan",
+     "values": [
+      [
+       "Urdu",
+       1,
+       {
+        "P3831": "{'entity': 'Q319972'}"
+       }
+      ],
+      [
+       "English",
+       1,
+       {}
+      ]
+     ]
+    },
+    {
+     "item": "Q889",
+     "label": "Afghanistan",
+     "values": [
+      [
+       "Pashayi",
+       1,
+       {
+        "P518": "{'entity': 'Q770220'}"
+       }
+      ],
+      [
+       "Balochi",
+       1,
+       {
+        "P518": "{'entity': 'Q770220'}"
+       }
+      ],
+      [
+       "Nuristani",
+       1,
+       {
+        "P518": "{'entity': 'Q770220'}"
+       }
+      ],
+      [
+       "Pashto",
+       1,
+       {}
+      ],
+      [
+       "Turkmen",
+       1,
+       {}
+      ],
+      [
+       "Dari",
+       1,
+       {}
+      ],
+      [
+       "Arabic",
+       1,
+       {
+        "P518": "{'entity': 'Q770220'}"
+       }
+      ],
+      [
+       "Pamir",
+       1,
+       {
+        "P518": "{'entity': 'Q770220'}"
+       }
+      ],
+      [
+       "Uzbek",
+       1,
+       {
+        "P518": "{'entity': 'Q770220'}"
+       }
+      ]
+     ]
+    },
+    {
+     "item": "Q928",
+     "label": "Philippines",
+     "values": [
+      [
+       "Taglish",
+       1,
+       {
+        "P5102": "{'entity': 'Q712144'}"
+       }
+      ],
+      [
+       "English",
+       1,
+       {}
+      ],
+      [
+       "Filipino",
+       1,
+       {
+        "P5102": "{'entity': 'Q132555'}"
+       }
+      ]
+     ]
+    },
+    {
+     "item": "Q1037",
+     "label": "Rwanda",
+     "values": [
+      [
+       "French",
+       1,
+       {
+        "P1107": "{'typed': ['+0.082', 'xsd:decimal']}",
+        "P1545": "{'str': '3'}"
+       }
+      ],
+      [
+       "Swahili",
+       1,
+       {
+        "P1107": "{'typed': ['+0.040', 'xsd:decimal']}",
+        "P1545": "{'str': '4'}"
+       }
+      ],
+      [
+       "English",
+       1,
+       {
+        "P1107": "{'typed': ['+0.212', 'xsd:decimal']}",
+        "P1545": "{'str': '2'}",
+        "P5102": "{'entity': 'Q629071'}"
+       }
+      ],
+      [
+       "Kinyarwanda",
+       1,
+       {
+        "P1107": "{'typed': ['+0.783', 'xsd:decimal']}",
+        "P1545": "{'str': '1'}",
+        "P5102": "{'entity': 'Q319972'}"
+       }
+      ]
+     ]
+    },
+    {
+     "item": "Q114",
+     "label": "Kenya",
+     "values": [
+      [
+       "English",
+       1,
+       {}
+      ],
+      [
+       "Swahili",
+       1,
+       {}
+      ]
+     ]
+    },
+    {
+     "item": "Q159",
+     "label": "Russia",
+     "values": [
+      [
+       "Crimean Tatar",
+       1,
+       {
+        "P518": "{'entity': 'Q15966495'}"
+       }
+      ],
+      [
+       "Aghul",
+       1,
+       {
+        "P518": "{'entity': 'Q5118'}"
+       }
+      ],
+      [
+       "Lezgian",
+       1,
+       {
+        "P518": "{'entity': 'Q5118'}"
+       }
+      ],
+      [
+       "Southern Altai",
+       1,
+       {
+        "P518": "{'entity': 'Q5971'}"
+       }
+      ],
+      [
+       "Russian",
+       2,
+       {}
+      ],
+      [
+       "Mari",
+       1,
+       {
+        "P518": "{'entity': 'Q5446'}"
+       }
+      ],
+      [
+       "Lak",
+       1,
+       {
+        "P518": "{'entity': 'Q5118'}"
+       }
+      ],
+      [
+       "Kabardian",
+       1,
+       {
+        "P518": "{'entity': 'Q5328'}"
+       }
+      ],
+      [
+       "Nogai",
+       1,
+       {
+        "P518": "{'entity': 'Q5118'}"
+       }
+      ],
+      [
+       "Ossetian",
+       1,
+       {
+        "P518": "{'entity': 'Q5237'}"
+       }
+      ],
+      [
+       "Khakas",
+       1,
+       {
+        "P518": "{'entity': 'Q6543'}"
+       }
+      ],
+      [
+       "Avar",
+       1,
+       {
+        "P518": "{'entity': 'Q5118'}"
+       }
+      ],
+      [
+       "Yakut",
+       1,
+       {
+        "P518": "{'entity': 'Q6605'}"
+       }
+      ],
+      [
+       "Tuvan",
+       1,
+       {
+        "P518": "{'entity': 'Q960'}"
+       }
+      ],
+      [
+       "Buryat",
+       1,
+       {
+        "P518": "{'entity': 'Q6809'}"
+       }
+      ],
+      [
+       "Tatar",
+       1,
+       {
+        "P518": "{'entity': 'Q5481'}"
+       }
+      ],
+      [
+       "Tsakhur",
+       1,
+       {
+        "P518": "{'entity': 'Q5118'}"
+       }
+      ],
+      [
+       "Ingush",
+       1,
+       {
+        "P518": "{'entity': 'Q5219'}"
+       }
+      ],
+      [
+       "Chechen",
+       1,
+       {
+        "P518": "{'entity': 'Q5187'}"
+       }
+      ],
+      [
+       "Dargwa",
+       1,
+       {
+        "P518": "{'entity': 'Q5118'}"
+       }
+      ],
+      [
+       "Kalmyk",
+       1,
+       {
+        "P518": "{'entity': 'Q3953'}"
+       }
+      ],
+      [
+       "Chuvash",
+       1,
+       {
+        "P518": "{'entity': 'Q5466'}"
+       }
+      ],
+      [
+       "Nogai",
+       1,
+       {
+        "P518": "{'entity': 'Q5328'}"
+       }
+      ],
+      [
+       "Tat",
+       1,
+       {
+        "P518": "{'entity': 'Q5118'}"
+       }
+      ],
+      [
+       "Moksha",
+       1,
+       {
+        "P518": "{'entity': 'Q5340'}"
+       }
+      ],
+      [
+       "Bashkir",
+       1,
+       {
+        "P518": "{'entity': 'Q5710'}"
+       }
+      ],
+      [
+       "Adyghe",
+       1,
+       {
+        "P518": "{'entity': 'Q3734'}"
+       }
+      ],
+      [
+       "Tabasaran",
+       1,
+       {
+        "P518": "{'entity': 'Q5118'}"
+       }
+      ],
+      [
+       "Rutulian",
+       1,
+       {
+        "P518": "{'entity': 'Q5118'}"
+       }
+      ],
+      [
+       "Ukrainian",
+       1,
+       {
+        "P518": "{'entity': 'Q15966495'}"
+       }
+      ],
+      [
+       "Kumyk",
+       1,
+       {
+        "P518": "{'entity': 'Q5118'}"
+       }
+      ],
+      [
+       "Azerbaijani",
+       1,
+       {
+        "P518": "{'entity': 'Q5118'}"
+       }
+      ],
+      [
+       "Erzya",
+       1,
+       {
+        "P518": "{'entity': 'Q5340'}"
+       }
+      ],
+      [
+       "Komi",
+       1,
+       {
+        "P518": "{'entity': 'Q2073'}"
+       }
+      ],
+      [
+       "Udmurt",
+       1,
+       {
+        "P518": "{'entity': 'Q5422'}"
+       }
+      ],
+      [
+       "Abaza",
+       1,
+       {
+        "P518": "{'entity': 'Q5328'}"
+       }
+      ],
+      [
+       "Karachay-Balkar",
+       1,
+       {
+        "P518": "{'entity': 'Q5328'}"
+       }
+      ]
+     ]
+    },
+    {
+     "item": "Q236",
+     "label": "Montenegro",
+     "values": [
+      [
+       "Serbian",
+       1,
+       {}
+      ],
+      [
+       "Croatian",
+       1,
+       {}
+      ],
+      [
+       "Montenegrin",
+       2,
+       {}
+      ],
+      [
+       "Bosnian",
+       1,
+       {}
+      ],
+      [
+       "Albanian",
+       1,
+       {}
+      ]
+     ]
+    },
+    {
+     "item": "Q334",
+     "label": "Singapore",
+     "values": [
+      [
+       "Standard Chinese",
+       1,
+       {
+        "P580": "{'typed': ['1965-08-09T00:00:00Z', 'xsd:dateTime']}"
+       }
+      ],
+      [
+       "Tamil",
+       1,
+       {
+        "P580": "{'typed': ['1965-08-09T00:00:00Z', 'xsd:dateTime']}"
+       }
+      ],
+      [
+       "English",
+       1,
+       {
+        "P580": "{'typed': ['1965-08-09T00:00:00Z', 'xsd:dateTime']}"
+       }
+      ],
+      [
+       "Malay",
+       1,
+       {
+        "P580": "{'typed': ['1965-08-09T00:00:00Z', 'xsd:dateTime']}"
+       }
+      ]
+     ]
+    },
+    {
+     "item": "Q408",
+     "label": "Australia",
+     "values": [
+      [
+       "Australian English",
+       1,
+       {
+        "P1013": "{'entity': 'Q23892516'}"
+       }
+      ],
+      [
+       "Auslan",
+       1,
+       {}
+      ]
+     ]
+    },
+    {
+     "item": "Q769",
+     "label": "Grenada",
+     "values": [
+      [
+       "English",
+       1,
+       {}
+      ],
+      [
+       "Grenadian Creole English",
+       1,
+       {}
+      ]
+     ]
+    },
+    {
+     "item": "Q796",
+     "label": "Iraq",
+     "values": [
+      [
+       "Kurdish",
+       2,
+       {}
+      ],
+      [
+       "Arabic",
+       2,
+       {}
+      ]
+     ]
+    },
+    {
+     "item": "Q813",
+     "label": "Kyrgyzstan",
+     "values": [
+      [
+       "Russian",
+       1,
+       {}
+      ],
+      [
+       "Kyrgyz",
+       2,
+       {}
+      ]
+     ]
+    },
+    {
+     "item": "Q854",
+     "label": "Sri Lanka",
+     "values": [
+      [
+       "Sinhala",
+       1,
+       {}
+      ],
+      [
+       "Tamil",
+       1,
+       {}
+      ]
+     ]
+    },
+    {
+     "item": "Q921",
+     "label": "Brunei",
+     "values": [
+      [
+       "British English",
+       2,
+       {}
+      ],
+      [
+       "Malay",
+       2,
+       {}
+      ]
+     ]
+    },
+    {
+     "item": "Q1011",
+     "label": "Cape Verde",
+     "values": [
+      [
+       "Portuguese",
+       1,
+       {}
+      ],
+      [
+       "Cape Verdean Creole",
+       1,
+       {}
+      ]
+     ]
+    },
+    {
+     "item": "Q1041",
+     "label": "Senegal",
+     "values": [
+      [
+       "Badyara",
+       1,
+       {}
+      ],
+      [
+       "Balanta",
+       1,
+       {}
+      ],
+      [
+       "French",
+       1,
+       {}
+      ],
+      [
+       "Wolof",
+       1,
+       {}
+      ]
+     ]
+    },
+    {
+     "item": "Q756617",
+     "label": "Kingdom of Denmark",
+     "values": [
+      [
+       "Faroese",
+       1,
+       {
+        "P518": "{'entity': 'Q4628'}"
+       }
+      ],
+      [
+       "Danish",
+       1,
+       {
+        "P518": "{'entity': 'Q35'}"
+       }
+      ],
+      [
+       "Greenlandic",
+       1,
+       {
+        "P518": "{'entity': 'Q223'}"
+       }
+      ]
+     ]
+    },
+    {
+     "item": "Q33",
+     "label": "Finland",
+     "values": [
+      [
+       "Swedish",
+       1,
+       {}
+      ],
+      [
+       "Finnish",
+       1,
+       {}
+      ]
+     ]
+    },
+    {
+     "item": "Q244",
+     "label": "Barbados",
+     "values": [
+      [
+       "Bajan Creole",
+       1,
+       {
+        "P3831": "{'entity': 'Q29509080'}"
+       }
+      ],
+      [
+       "English",
+       1,
+       {
+        "P3831": "{'entity': 'Q23492'}"
+       }
+      ]
+     ]
+    },
+    {
+     "item": "Q419",
+     "label": "Peru",
+     "values": [
+      [
+       "Spanish",
+       1,
+       {}
+      ],
+      [
+       "Aymara",
+       1,
+       {}
+      ],
+      [
+       "Quechua",
+       1,
+       {}
+      ]
+     ]
+    },
+    {
+     "item": "Q683",
+     "label": "Samoa",
+     "values": [
+      [
+       "Samoan",
+       1,
+       {}
+      ],
+      [
+       "English",
+       1,
+       {}
+      ]
+     ]
+    },
+    {
+     "item": "Q977",
+     "label": "Djibouti",
+     "values": [
+      [
+       "French",
+       1,
+       {}
+      ],
+      [
+       "Arabic",
+       1,
+       {}
+      ]
+     ]
+    },
+    {
+     "item": "Q1009",
+     "label": "Cameroon",
+     "values": [
+      [
+       "French",
+       1,
+       {}
+      ],
+      [
+       "English",
+       1,
+       {}
+      ]
+     ]
+    },
+    {
+     "item": "Q1045",
+     "label": "Somalia",
+     "values": [
+      [
+       "Arabic",
+       1,
+       {}
+      ],
+      [
+       "Somali",
+       1,
+       {}
+      ]
+     ]
+    },
+    {
+     "item": "Q20",
+     "label": "Norway",
+     "values": [
+      [
+       "Nynorsk",
+       1,
+       {}
+      ],
+      [
+       "Sámi",
+       1,
+       {}
+      ],
+      [
+       "Norwegian",
+       1,
+       {}
+      ],
+      [
+       "Bokmål",
+       1,
+       {}
+      ]
+     ]
+    },
+    {
+     "item": "Q34",
+     "label": "Sweden",
+     "values": [
+      [
+       "Swedish",
+       2,
+       {
+        "P580": "{'typed': ['2009-01-01T00:00:00Z', 'xsd:dateTime']}"
+       }
+      ],
+      [
+       "Yiddish",
+       1,
+       {
+        "P3831": "{'entity': 'Q6869253'}"
+       }
+      ],
+      [
+       "Romani",
+       1,
+       {
+        "P3831": "{'entity': 'Q6869253'}"
+       }
+      ],
+      [
+       "Finnish",
+       1,
+       {
+        "P3831": "{'entity': 'Q6869253'}"
+       }
+      ],
+      [
+       "Sámi",
+       1,
+       {
+        "P3831": "{'entity': 'Q6869253'}"
+       }
+      ],
+      [
+       "Meänkieli",
+       1,
+       {
+        "P3831": "{'entity': 'Q6869253'}"
+       }
+      ]
+     ]
+    },
+    {
+     "item": "Q41",
+     "label": "Greece",
+     "values": [
+      [
+       "Modern Greek",
+       1,
+       {}
+      ],
+      [
+       "Greek",
+       1,
+       {}
+      ],
+      [
+       "Demotic Greek",
+       1,
+       {}
+      ]
+     ]
+    },
+    {
+     "item": "Q215",
+     "label": "Slovenia",
+     "values": [
+      [
+       "Italian",
+       1,
+       {
+        "P518": "{'entity': 'Q3962895'}"
+       }
+      ],
+      [
+       "Slovene",
+       2,
+       {}
+      ],
+      [
+       "Hungarian",
+       1,
+       {
+        "P518": "{'entity': 'Q126208659'}"
+       }
+      ]
+     ]
+    },
+    {
+     "item": "Q237",
+     "label": "Vatican City",
+     "values": [
+      [
+       "Latin",
+       1,
+       {}
+      ],
+      [
+       "Italian",
+       1,
+       {
+        "P1480": "{'entity': 'Q712144'}"
+       }
+      ]
+     ]
+    },
+    {
+     "item": "Q678",
+     "label": "Tonga",
+     "values": [
+      [
+       "Tongan",
+       1,
+       {}
+      ],
+      [
+       "English",
+       1,
+       {}
+      ]
+     ]
+    },
+    {
+     "item": "Q924",
+     "label": "Tanzania",
+     "values": [
+      [
+       "English",
+       1,
+       {
+        "P5102": "{'entity': 'Q712144'}"
+       }
+      ],
+      [
+       "Swahili",
+       1,
+       {
+        "P5102": "{'entity': 'Q712144'}"
+       }
+      ]
+     ]
+    },
+    {
+     "item": "Q954",
+     "label": "Zimbabwe",
+     "values": [
+      [
+       "Khoisan",
+       1,
+       {}
+      ],
+      [
+       "Xhosa",
+       1,
+       {}
+      ],
+      [
+       "Barwe",
+       1,
+       {}
+      ],
+      [
+       "Ndau",
+       1,
+       {}
+      ],
+      [
+       "Tonga",
+       1,
+       {}
+      ],
+      [
+       "English",
+       1,
+       {}
+      ],
+      [
+       "Shona",
+       1,
+       {}
+      ],
+      [
+       "Northern Ndebele",
+       1,
+       {}
+      ],
+      [
+       "Sesotho",
+       1,
+       {}
+      ],
+      [
+       "Chewa",
+       1,
+       {}
+      ],
+      [
+       "Tswana",
+       1,
+       {}
+      ],
+      [
+       "Kalanga",
+       1,
+       {}
+      ],
+      [
+       "Zimbabwe Sign Language",
+       1,
+       {}
+      ],
+      [
+       "Tsonga",
+       1,
+       {}
+      ],
+      [
+       "Nambya",
+       1,
+       {}
+      ],
+      [
+       "Venda",
+       1,
+       {}
+      ]
+     ]
+    },
+    {
+     "item": "Q967",
+     "label": "Burundi",
+     "values": [
+      [
+       "French",
+       1,
+       {}
+      ],
+      [
+       "Kirundi",
+       1,
+       {}
+      ],
+      [
+       "English",
+       1,
+       {}
+      ]
+     ]
+    },
+    {
+     "item": "Q970",
+     "label": "Comoros",
+     "values": [
+      [
+       "French",
+       2,
+       {}
+      ],
+      [
+       "Arabic",
+       2,
+       {}
+      ],
+      [
+       "Comorian",
+       2,
+       {}
+      ]
+     ]
+    },
+    {
+     "item": "Q983",
+     "label": "Equatorial Guinea",
+     "values": [
+      [
+       "Spanish",
+       1,
+       {}
+      ],
+      [
+       "French",
+       1,
+       {
+        "P580": "{'typed': ['1997-01-01T00:00:00Z', 'xsd:dateTime']}"
+       }
+      ],
+      [
+       "Portuguese",
+       1,
+       {}
+      ]
+     ]
+    },
+    {
+     "item": "Q1013",
+     "label": "Lesotho",
+     "values": [
+      [
+       "English",
+       1,
+       {}
+      ],
+      [
+       "Sesotho",
+       1,
+       {}
+      ]
+     ]
+    },
+    {
+     "item": "Q1016",
+     "label": "Libya",
+     "values": [
+      [
+       "Modern Standard Arabic",
+       1,
+       {
+        "P459": "{'entity': 'Q712144'}",
+        "P805": "{'entity': 'Q3918696'}"
+       }
+      ],
+      [
+       "Arabic",
+       2,
+       {}
+      ]
+     ]
+    },
+    {
+     "item": "Q16",
+     "label": "Canada",
+     "values": [
+      [
+       "English",
+       1,
+       {
+        "P580": "{'typed': ['1972-09-11T00:00:00Z', 'xsd:dateTime']}"
+       }
+      ],
+      [
+       "French",
+       1,
+       {
+        "P580": "{'typed': ['1972-09-11T00:00:00Z', 'xsd:dateTime']}"
+       }
+      ]
+     ]
+    },
+    {
+     "item": "Q29",
+     "label": "Spain",
+     "values": [
+      [
+       "Spanish",
+       2,
+       {}
+      ],
+      [
+       "Occitan",
+       1,
+       {
+        "P518": "{'entity': 'Q5705'}"
+       }
+      ],
+      [
+       "Catalan",
+       1,
+       {
+        "P518": "{'entity': 'Q5765'}"
+       }
+      ],
+      [
+       "Galician",
+       1,
+       {
+        "P518": "{'entity': 'Q3908'}"
+       }
+      ],
+      [
+       "Basque",
+       1,
+       {
+        "P518": "{'entity': 'Q3995'}"
+       }
+      ]
+     ]
+    },
+    {
+     "item": "Q36",
+     "label": "Poland",
+     "values": [
+      [
+       "Polish",
+       2,
+       {
+        "P3831": "{'entity': 'Q23492'}"
+       }
+      ],
+      [
+       "Silesian",
+       1,
+       {
+        "P3831": "{'entity': 'Q10975748'}"
+       }
+      ],
+      [
+       "Kashubian",
+       1,
+       {
+        "P3831": "{'entity': 'Q10975748'}"
+       }
+      ],
+      [
+       "Belarusian",
+       1,
+       {
+        "P3831": "{'entity': 'Q10975748'}"
+       }
+      ]
+     ]
+    },
+    {
+     "item": "Q39",
+     "label": "Switzerland",
+     "values": [
+      [
+       "French",
+       1,
+       {
+        "P1107": "{'typed': ['+0.229', 'xsd:decimal']}"
+       }
+      ],
+      [
+       "Italian",
+       1,
+       {
+        "P1107": "{'typed': ['+0.082', 'xsd:decimal']}"
+       }
+      ],
+      [
+       "German",
+       1,
+       {
+        "P1107": "{'typed': ['+0.626', 'xsd:decimal']}"
+       }
+      ],
+      [
+       "Romansh",
+       1,
+       {
+        "P1107": "{'typed': ['+0.005', 'xsd:decimal']}"
+       }
+      ]
+     ]
+    },
+    {
+     "item": "Q96",
+     "label": "Mexico",
+     "values": [
+      [
+       "Yucatec Maya",
+       1,
+       {}
+      ],
+      [
+       "Nahuatl",
+       1,
+       {}
+      ],
+      [
+       "Spanish",
+       1,
+       {}
+      ]
+     ]
+    },
+    {
+     "item": "Q184",
+     "label": "Belarus",
+     "values": [
+      [
+       "Belarusian",
+       1,
+       {}
+      ],
+      [
+       "Russian",
+       1,
+       {
+        "P580": "{'typed': ['1995-01-01T00:00:00Z', 'xsd:dateTime']}"
+       }
+      ]
+     ]
+    },
+    {
+     "item": "Q225",
+     "label": "Bosnia and Herzegovina",
+     "values": [
+      [
+       "Croatian",
+       1,
+       {
+        "P5102": "{'entity': 'Q712144'}"
+       }
+      ],
+      [
+       "Bosnian",
+       1,
+       {
+        "P5102": "{'entity': 'Q712144'}"
+       }
+      ],
+      [
+       "Serbian",
+       1,
+       {
+        "P5102": "{'entity': 'Q712144'}"
+       }
+      ]
+     ]
+    },
+    {
+     "item": "Q227",
+     "label": "Azerbaijan",
+     "values": [
+      [
+       "Azerbaijani",
+       1,
+       {
+        "P518": "{'entity': 'Q125029578'}"
+       }
+      ],
+      [
+       "Azerbaijani Sign Language",
+       1,
+       {}
+      ]
+     ]
+    },
+    {
+     "item": "Q232",
+     "label": "Kazakhstan",
+     "values": [
+      [
+       "Russian",
+       1,
+       {}
+      ],
+      [
+       "Kazakh",
+       1,
+       {}
+      ]
+     ]
+    },
+    {
+     "item": "Q657",
+     "label": "Chad",
+     "values": [
+      [
+       "French",
+       1,
+       {}
+      ],
+      [
+       "Arabic",
+       1,
+       {}
+      ]
+     ]
+    },
+    {
+     "item": "Q709",
+     "label": "Marshall Islands",
+     "values": [
+      [
+       "Marshallese",
+       1,
+       {}
+      ],
+      [
+       "English",
+       1,
+       {}
+      ]
+     ]
+    },
+    {
+     "item": "Q766",
+     "label": "Jamaica",
+     "values": [
+      [
+       "English",
+       1,
+       {}
+      ],
+      [
+       "Jamaican Patois",
+       1,
+       {}
+      ]
+     ]
+    },
+    {
+     "item": "Q865",
+     "label": "Taiwan",
+     "values": [
+      [
+       "Amis",
+       1,
+       {}
+      ],
+      [
+       "Standard Taiwanese Mandarin",
+       1,
+       {}
+      ],
+      [
+       "Kinmen dialect",
+       1,
+       {}
+      ],
+      [
+       "Taiwanese Sign Language",
+       1,
+       {}
+      ],
+      [
+       "Kavalan",
+       1,
+       {}
+      ],
+      [
+       "Truku",
+       1,
+       {}
+      ],
+      [
+       "Taiwanese Hokkien",
+       1,
+       {}
+      ],
+      [
+       "Kanakanavu",
+       1,
+       {}
+      ],
+      [
+       "Matsu dialect",
+       1,
+       {}
+      ],
+      [
+       "Sakizaya",
+       1,
+       {}
+      ],
+      [
+       "Wuqiu dialect",
+       1,
+       {}
+      ],
+      [
+       "Paiwan",
+       1,
+       {}
+      ],
+      [
+       "Saaroa",
+       1,
+       {}
+      ],
+      [
+       "Puyuma",
+       1,
+       {}
+      ],
+      [
+       "Atayal",
+       1,
+       {}
+      ],
+      [
+       "Tsou",
+       1,
+       {}
+      ],
+      [
+       "Rukai",
+       1,
+       {}
+      ],
+      [
+       "Yami",
+       1,
+       {}
+      ],
+      [
+       "Seediq",
+       1,
+       {}
+      ],
+      [
+       "Saisiyat",
+       1,
+       {}
+      ],
+      [
+       "Taiwanese Hakka",
+       1,
+       {}
+      ],
+      [
+       "Bunun",
+       1,
+       {}
+      ]
+     ]
+    },
+    {
+     "item": "Q1020",
+     "label": "Malawi",
+     "values": [
+      [
+       "Chewa",
+       1,
+       {}
+      ],
+      [
+       "Tumbuka",
+       1,
+       {}
+      ],
+      [
+       "English",
+       1,
+       {}
+      ]
+     ]
+    },
+    {
+     "item": "Q1042",
+     "label": "Seychelles",
+     "values": [
+      [
+       "French",
+       1,
+       {}
+      ],
+      [
+       "Seychellois Creole",
+       1,
+       {}
+      ],
+      [
+       "English",
+       1,
+       {}
+      ]
+     ]
+    }
+   ]
+  }
+ }
+}

@@ -1,0 +1,46 @@
+{
+ "row": "served",
+ "preset": {
+  "preset": "cubby",
+  "label": "Cubby (base450m_cont, the voice talk adapter)",
+  "args": [
+   "--cubby450m",
+   "{models}/base450m_entity_0109",
+   "--emitter-adapter",
+   "{models}/emitter/cubby450m_s0_entity",
+   "--talk-adapter",
+   "{models}/emitter/cubby450m_s0_entity",
+   "--ask"
+  ],
+  "env": {
+   "CB_OPENER_VIEW": "1",
+   "CB_TALK_LINES": "1",
+   "CB_CUBBY_RECORD": "1",
+   "CB_CHAT_NO_LOOP": "1",
+   "CB_CHAT_ABILITIES": "1",
+   "CB_TALK_CHECKED": "1",
+   "CB_TALK_CAP": "1",
+   "CB_PREMISE_CHECK": "1",
+   "CB_NAP_WARMUP": "1"
+  },
+  "sha": "26af9d60415946ab6fb6171fd528be9c53180520a7436109775bf0c594d2447c"
+ },
+ "python": "venv-brain",
+ "version": "3.12.10 (tags/v3.12.10:0cc8128, Apr  8 2025, 12:21:36) [MSC v.1943 64 bit (AMD64)]",
+ "set_sha256": "f76d839b784e279523db9dd2ed2e7fd6d1b73a7cef272c728aba9f789934796f",
+ "commit": "2f1380d6a0a73f1ca6666a9d8faca0d06638d781",
+ "dirty": false,
+ "dirty_files": [],
+ "flags": {
+  "CB_EVENT_WORDINGS": "1",
+  "CB_FIRST_ASK": "1",
+  "CB_WORLDS_AGREE": "1"
+ },
+ "started": "2026-12-26 05:49:06",
+ "first_ask": {
+  "undo": "reset_0162.Mark",
+  "kept": "Mark.undo() puts back what the brain holds in memory, to its state at the mark (after boot, before the first row); it leaves what is on disk: the source's disk response cache stays across rows, so a first ask's source answers may come from it; the history file; the source's links and choices, which a boot reads from disk again. The row order is part of the pinned set."
+ },
+ "flag": "CB_WORLDS_AGREE",
+ "flag_on": true
+}

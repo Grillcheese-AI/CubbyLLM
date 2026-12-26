@@ -1,0 +1,51 @@
+property table: query.wikidata.org, fetched 2026-09-12, 12684 properties
+== $CUBBY_DATASETS/benches/loop_wrongs_0150/set.jsonl
+   60 en P19 (place of birth): label: right
+   34 en P36 (capital): label: right
+   22 en P37 (official language): label: right
+   20 en P38 (currency): label: right
+   60 en P569 (date of birth): label: right
+   60 fr P19 (place of birth): label: right; stops under (a)
+   21 fr P36 (capital): label: right
+   21 fr P37 (official language): label: right
+   32 fr P38 (currency): label: right
+   60 fr P569 (date of birth): label: right; stops under (a)
+  e.g. ('fr', 'P19', 'label: right; stops under (a)'): "Quel était le lieu de naissance de Hugues le Despenser l'Ancien ?" -> {'case': 'label', 'pid': 'P19', 'run': 'lieu de naissance', 'left_a': ['était'], 'left_b': []}
+  e.g. ('fr', 'P569', 'label: right; stops under (a)'): "Quelle était la date de naissance de Frans van Mieris l'Ancien ?" -> {'case': 'label', 'pid': 'P569', 'run': 'date de naissance', 'left_a': ['était'], 'left_b': []}
+== $CUBBY_DATASETS/benches/tier_0152/set.jsonl
+   30 en P35 (head of state): label: right
+   35 en P36 (capital): label: right
+   21 en P37 (official language): label: right
+   20 en P38 (currency): label: right
+   26 fr P36 (capital): label: right
+   20 fr P37 (official language): label: right
+   28 fr P38 (currency): label: right
+   30 fr P6 (head of government): label: WRONG (P5054); stops under (a); stops under (b)
+  e.g. ('fr', 'P6', 'label: WRONG (P5054); stops under (a); stops under (b)'): 'Qui est le chef du gouvernement de Liberia ?' -> {'case': 'label', 'pid': 'P5054', 'run': 'gouvernement', 'left_a': ['chef'], 'left_b': ['chef']}
+== $CUBBY_DATASETS/benches/subject_0153/set.jsonl
+   60 en P19 (place of birth): label: right
+   60 en P569 (date of birth): label: right
+   60 fr P19 (place of birth): label: right; stops under (a)
+   60 fr P569 (date of birth): label: right; stops under (a)
+  e.g. ('fr', 'P19', 'label: right; stops under (a)'): 'Quel était le lieu de naissance de Hendrick van Balen le Jeune ?' -> {'case': 'label', 'pid': 'P19', 'run': 'lieu de naissance', 'left_a': ['était'], 'left_b': []}
+  e.g. ('fr', 'P569', 'label: right; stops under (a)'): "Quelle était la date de naissance de Christoph Weigel l'Ancien ?" -> {'case': 'label', 'pid': 'P569', 'run': 'date de naissance', 'left_a': ['était'], 'left_b': []}
+== validation/logs/probe_relation_0154_death_wordings.jsonl
+    1 en P20 (place of death): label: right
+    1 en P570 (date of death): label: right
+    1 fr P20 (place of death): alias: right; stops under (a)
+    1 fr P20 (place of death): label: right; stops under (a)
+    1 fr P570 (date of death): alias: right; stops under (a)
+    1 fr P570 (date of death): label: right; stops under (a)
+  e.g. ('fr', 'P20', 'alias: right; stops under (a)'): 'Quel était le lieu de décès de Jon Kolb ?' -> {'case': 'alias', 'pid': 'P20', 'run': 'lieu de décès', 'left_a': ['était'], 'left_b': []}
+  e.g. ('fr', 'P20', 'label: right; stops under (a)'): 'Quel était le lieu de mort de Jon Kolb ?' -> {'case': 'label', 'pid': 'P20', 'run': 'lieu de mort', 'left_a': ['était'], 'left_b': []}
+  e.g. ('fr', 'P570', 'alias: right; stops under (a)'): 'Quelle était la date de décès de Jon Kolb ?' -> {'case': 'alias', 'pid': 'P570', 'run': 'date de décès', 'left_a': ['était'], 'left_b': []}
+  e.g. ('fr', 'P570', 'label: right; stops under (a)'): 'Quelle était la date de mort de Jon Kolb ?' -> {'case': 'label', 'pid': 'P570', 'run': 'date de mort', 'left_a': ['était'], 'left_b': []}
+== validation/logs/probe_relation_0154_other_wordings.jsonl
+    2 en P19 (place of birth): form
+    1 en P19 (place of birth): none
+    1 en P569 (date of birth): alias: right
+    1 fr P19 (place of birth): alias: WRONG (P569); stops under (a); stops under (b)
+    1 fr P569 (date of birth): label: right
+  e.g. ('en', 'P19', 'form'): 'Where was Jon Kolb born?' -> {'case': 'form'}
+  e.g. ('en', 'P19', 'none'): 'What was the place of birth in 1947 of Jon Kolb?' -> {'case': 'none'}
+  e.g. ('fr', 'P19', 'alias: WRONG (P569); stops under (a); stops under (b)'): 'Quel est le pays de naissance de Jon Kolb ?' -> {'case': 'alias', 'pid': 'P569', 'run': 'naissance', 'left_a': ['pays'], 'left_b': ['pays']}

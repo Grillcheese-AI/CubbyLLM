@@ -1,0 +1,13 @@
+{
+ "rows": 475,
+ "changed": 0,
+ "right lost": [],
+ "new wrong": [],
+ "unchanged": true,
+ "held": true,
+ "moves": [],
+ "changes": [],
+ "before": "reg0163off_a0162stage_2026-12-26.jsonl",
+ "after": "reg0164_on_a0162stage_2026-12-26.jsonl",
+ "rejected_subjects": 125
+}
