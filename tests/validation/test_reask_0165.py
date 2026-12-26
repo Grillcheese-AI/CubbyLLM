@@ -14,7 +14,7 @@ from cubbyllm.reasoning.slots import NameIndex, SlotEmitter, SlotRefused  # noqa
 
 __wiring__ = "TEST"
 SUM = "create s0 : quantity;   # step 0: $E1 - $N1\nassign s0 = $E1;\nsub s0, $N1;\n"
-TAIL = '$E1";\n        bind frame, HOP1, "date of death";\n        return recover(frame, SEED);\n    }\n}\n'
+TAIL = ' "$E1";\n        bind frame, HOP1, "date of death";\n        return recover(frame, SEED);\n    }\n}\n'
 
 
 class Seat:
@@ -58,7 +58,16 @@ def test_a_lookup_or_a_sum_with_its_number_is_left_as_it_was(monkeypatch):
 
 def test_a_second_program_that_still_names_no_slot_it_has_is_refused(monkeypatch):
     monkeypatch.delenv("CB_FIRST_ASK", raising=False)
-    s, log = _seat(Seat(second='$E3";\n'))
+    s, log = _seat(Seat(second=' "$E3";\n'))
     with pytest.raises(SlotRefused, match=r"\$E3"):
         s.emit("What is the date of death of Danny Kay?")
     assert log[0]["second_reason"] and s.last["raw"].startswith(P.HEAD)
+
+
+def test_the_seed_is_named_by_the_slot_the_program_bound():
+    e = {"spans": [["$E1", "Danny Kay"], ["$E2", "Kay"]], "second": P.HEAD + ' "$E2";\n'}
+    assert P.seed_bound(e, {"subj": "Danny Kay"}) == "a fragment"
+    assert P.seed_bound({**e, "second": P.HEAD + ' "$E1";'}, {"subj": "Danny Kay"}) == "the whole subject"
+    assert P.seed_bound({**e, "second": P.HEAD + ' "born";'}, {"subj": "Danny Kay"}) == "a word"
+    assert P.seed_bound({**e, "second": "use vsa;"}, {"subj": "Danny Kay"}) == "nothing"
+    assert not P.HEAD.endswith('"')

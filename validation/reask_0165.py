@@ -3,7 +3,9 @@
 Probe (b) found the seat writing a sum (``create s0 : quantity; assign s0 = $E1; add|sub|mul s0, $N1;``) for a date
 or place question whose table holds no number. Way (i): when the seat's program is that family and the table holds no
 ``$N``, the host asks again with ``prefix`` = the head the seat itself writes for a lookup (``HEAD``, up to the seed's
-literal); the seat writes the seed slot and the relation. Here it is a wrapper put on the served seat after boot,
+role, before its literal: the tokenizer merges the opening quote with a slot, ``Ġ"$``, so a head ending on the
+quote makes the seat write a word, as the first read of this probe showed); the seat writes the seed slot and the
+relation. Here it is a wrapper put on the served seat after boot,
 not a flag in ``cubbyllm/`` (the order builds that after Cowork's ruling on this probe).
 
 The 69 questions that ended in the slot, each with its own bench row (the qid and the store's truth: the sets under
@@ -32,7 +34,7 @@ ROOT = pathlib.Path(__file__).resolve().parents[1]
 sys.path[:0] = [str(ROOT), str(ROOT / "validation")]
 __wiring__ = "STANDALONE"
 HEAD = ('use vsa;\n\nprogram CotPlan implements ISolve {\n    public function solve(mention: str): str {\n'
-        '        create frame: number;\n        bind frame, SEED, "')
+        '        create frame: number;\n        bind frame, SEED,')     # not the quote: bbpe writes ` "$` as one token
 FLAGS = {"off": {}, "first_ask": {"CB_FIRST_ASK": "1"}}
 
 
@@ -85,6 +87,20 @@ def install(slotted, log: list) -> None:
     slotted.emit = emit
 
 
+def seed_bound(e: dict, q: dict) -> str:
+    """What the re-asked program's seed names: ``the whole subject`` (its span is the bench row's subject),
+    ``a fragment`` (another span), ``a word`` (a literal, no slot) or ``nothing``."""
+    import re
+    from cubbyllm.reasoning.planner import normalize
+    m = re.search(r'bind frame, SEED, "([^"]*)"', e.get("second") or "")
+    if not m:
+        return "nothing"
+    span = dict((sid, text) for sid, text in e["spans"]).get(m.group(1))
+    if span is None:
+        return "a word"
+    return "the whole subject" if normalize(span) == normalize(q.get("subj") or "") else "a fragment"
+
+
 def bench_rows(texts: set) -> list:
     """Each question's first bench row (sets in name order), its id made unique and its set kept."""
     from cubbyllm.local_paths import expand
@@ -131,7 +147,7 @@ def score_rows(rows: list, reads: list) -> dict:
                 for f2 in two:
                     b[f"re-asked program:{f2}"] += 1
                 if way == "re-asked":
-                    b[f"re-asked:seed bound to {'a fragment' if es[-1]['e_spans'] > 1 else 'the one name span'}"] += 1
+                    b[f"re-asked:seed bound to {seed_bound(es[-1], q)}"] += 1
         out[flag] = {k: dict(sorted(v.items())) for k, v in c.items()}
     return out
 
