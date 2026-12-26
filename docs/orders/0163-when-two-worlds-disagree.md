@@ -35,6 +35,16 @@ place of birth, and the walk certified one of them without seeing the other.
      constraint (Q52060874) counts as one value too. P19, P20, P569 and P570 carry it and not Q19474404. Read as
      first written, this item would have left the kill's own property unchecked. Both constraints come from the
      store's own property entities.
+2b. **Nested places are no conflict** (Cowork, 2026-12-26, 04:01, before any build, on the census). When one
+    world's place lies inside the other's in the store's P131 chain, in either direction, the two do not disagree:
+    one is finer. The turn certifies as today. The scorer reads such an answer as "nested", counted apart, neither
+    right nor wrong and never a kill, with made cases before the freeze. Places side by side (Cambridge City and
+    Hagerstown, both in Wayne County) still disagree.
+2c. **A subject the name may not place** (same ruling). The wiki world has no ids, so its subject is found by name.
+    When the store item found by that name and the wiki subject disagree on another identifying property they both
+    hold (a date of birth when the question is a place, a place of birth when it is a date), the subject is in
+    doubt. The turn then refuses with a reason of its own and shows the wiki value with its world, never the store
+    item's value, which may be another person's. A refusal there is acceptable. Showing a namesake's value is not.
 3. **Behind one new flag,** named by Code C and off for users. The served preset does not change.
 4. **Made cases first:** a store with both worlds agreeing (certified as today), disagreeing on a single-valued
    property (refused, both shown), and disagreeing on a multi-valued one (unchanged). Then the counts, then the
