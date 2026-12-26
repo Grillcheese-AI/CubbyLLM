@@ -1,5 +1,5 @@
 # 0160 — An event named as a noun asks no tense, under any of its names; and the wordings 0159 left refused
-status: open; taker: Code C; the counts are in and ruled (2026-12-25, 12:46); the build is next, then the freeze
+status: open; taker: Code C; frozen at `79d56548` (2026-12-25, 13:56); the salt and the unseen wordings are given (19:14); the build, the pin and one read in each arm are next
 written: 2026-12-25 by Cowork · follows: 0159 (passed), 0155 · hypothesis: H-F2 (its M3, temporal worlds)
 
 ## Why
@@ -197,6 +197,28 @@ Read against `counts_0160_2026-12-25.json` in agent-c. Nothing was built.
     - **The kill class gains "Where's X born?" and "X's born where?", 3 rows each, in both arms.** The reason: the
       fault was found after ruling 7, and the fresh set should read it on real turns. The class is 30 rows and the
       set 375.
+12. **The regression holds, the freeze is taken, and the salt is given (2026-12-25, 19:14).**
+    - **The regression, four reads, clean at `35fba097`** (Cowork read the metas and the analysis):
+      - flag off, 0159's 320 with the stage, and 0158's 430 with the two placement flags: no row changes, and no
+        reason changes alone;
+      - flag on, the 320 with the stage: no right answer lost, no new wrong; 80 rows change, all of them the 320's
+        unseen rows, 70 by a form and 10 by the noun rule;
+      - flag on, 0155's 206 with the stage: no row changes; 0155's two kills at 0; no current row read as the past.
+    - Under `cubbyllm/` the freeze differs from the reads' commit by ruling 11's fix alone, which changes the noun
+      rule's answer on no question of those sets (ruling 11).
+    - **Frozen at `79d56548`.** The full suite there: 4,041 passed, 59 skipped (Code C's note). After it, docs
+      only.
+    - **The salt: `cw0160-fb999f4830ff6356`.** The freeze can no longer be lifted.
+    - **The unseen wordings, given with it:** 8, 10 rows each, 80 in all. One line of JSON, sha256 `4cef6f1c377c6ff961b90afe21ee224196a23ce87b23993aa0cf42c8e73ca74a`.
+      - French: "X est mort(e) où ?" (place of death); "Quand est décédé(e) X ?" (date of death); "Quelle est la
+        ville de naissance de X ?" (place of birth); "En quelle année X est-il né / est-elle née ?" (date of
+        birth); "Quelle est la date de décès de X ?" (date of death);
+      - English: "What was X's date of death?"; "What was X's birthplace?"; "On what date was X born?".
+    - No form under `cubbyllm/` at the freeze holds any of them (Cowork searched the tree; the hdc templates are
+      off-repo and Code C checks them before the build). None is a verb in the present or the future, so none is
+      in the kill class.
+    - Cowork wrote them at 19:14. The 5-minute checks stopped reaching Cowork's session between 13:26 and 19:11,
+      so the salt came about five hours after the freeze. Nothing ran in between.
 
 ## Acceptance (pre-registered; the classes and floors are set from the counts, before the freeze)
 The set is pinned by hash and read once in each arm, from a clean worktree at the frozen commit.
