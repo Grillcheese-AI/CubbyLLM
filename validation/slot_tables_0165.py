@@ -11,6 +11,10 @@ number inside a name no ``$N``). ``--questions``: the local file of ``slot_rows_
 ``by_question``); the output holds the questions, so it is a local file; ``--summary`` writes the counts alone.
 
     python validation/slot_tables_0165.py --questions <slot_rows.local.json> --out <tables.local.json> --summary <log>
+        [--code <a clean worktree>]
+
+``--code``: the checkout whose ``cubbyllm`` and ``cubby_serve`` are probed (the reads ran on agent-c's code, which
+master lacks: ``first_ask``, ``place_subject``); default, this file's own.
 """
 from __future__ import annotations
 
@@ -65,14 +69,19 @@ def main(argv=None) -> int:
     ap.add_argument("--questions", required=True)
     ap.add_argument("--out", required=True)
     ap.add_argument("--summary", required=True)
+    ap.add_argument("--code")
     a = ap.parse_args(argv)
+    if a.code:
+        sys.path.insert(0, os.path.abspath(a.code))
     qs = sorted(json.load(open(a.questions, encoding="utf-8"))["by_question"])
     index = index_as_served()
     print(f"slot index: {len(index):,} names", flush=True)
     rows = [{"question": q, "kind": kind(q), **{f: table(q, index, env) for f, env in FLAGS.items()}} for q in qs]
     pathlib.Path(a.out).write_text(json.dumps({"index_names": len(index), "rows": rows}, ensure_ascii=False, indent=1),
                                    encoding="utf-8")
+    import cubbyllm
     summ = {"what": "order 0165 probe (a): the host's slot table for the questions that ended in 'unknown slot'",
+            "code": os.path.basename(os.path.dirname(os.path.dirname(cubbyllm.__file__))),
             "index_names": len(index), "questions": len(rows)}
     for k in ("numbered", "plain"):
         rs = [r for r in rows if r["kind"] == k]
