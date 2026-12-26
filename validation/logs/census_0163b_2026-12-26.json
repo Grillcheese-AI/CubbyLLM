@@ -1,0 +1,5325 @@
+{
+ "triples": 365923,
+ "after hygiene": 361626,
+ "hygiene": {
+  "dropped_not_a_name": 315,
+  "dropped_self_reference": 3982,
+  "relations_respelled": 1,
+  "same_place": 7
+ },
+ "relations named one property": 556,
+ "properties": 372,
+ "limit": null,
+ "seed": 163,
+ "minutes": 28.1,
+ "totals": {
+  "subjects": 130485,
+  "both hold one item's value": 25971,
+  "not compared (datatype)": 28019,
+  "the store holds no value under the name": 70479,
+  "same": 15362,
+  "several wiki values": 2921,
+  "differ": 10359,
+  "shared name": 5989,
+  "more words": 235,
+  "not compared (store value)": 27,
+  "coarser": 15
+ },
+ "by property": {
+  "P1107": {
+   "label": "proportion",
+   "datatype": "quantity",
+   "constraints": null,
+   "relations": [
+    "CONTAINS",
+    "HAS_PART",
+    "PART_OF"
+   ],
+   "subjects": 19469,
+   "both hold one item's value": 0,
+   "not compared (datatype)": 19469
+  },
+  "P276": {
+   "label": "location",
+   "datatype": "wikibase-item",
+   "constraints": [],
+   "relations": [
+    "LOCATED_IN",
+    "LOCATION_OF",
+    "NEAR"
+   ],
+   "subjects": 13422,
+   "both hold one item's value": 1166,
+   "the store holds no value under the name": 11743,
+   "same": 203,
+   "several wiki values": 218,
+   "differ": 961,
+   "shared name": 513,
+   "more words": 2
+  },
+  "P170": {
+   "label": "creator",
+   "datatype": "wikibase-item",
+   "constraints": [],
+   "relations": [
+    "CREATED_BY",
+    "CREATOR_OF"
+   ],
+   "subjects": 8266,
+   "both hold one item's value": 594,
+   "the store holds no value under the name": 7389,
+   "differ": 258,
+   "several wiki values": 60,
+   "shared name": 275,
+   "same": 332,
+   "more words": 4,
+   "not compared (store value)": 8
+  },
+  "P4970": {
+   "label": "alternative name",
+   "datatype": "string",
+   "constraints": null,
+   "relations": [
+    "ALTERNATIVE_NAME",
+    "ALTERNATIVE_NAME_OF",
+    "VARIANT_OF"
+   ],
+   "subjects": 7542,
+   "both hold one item's value": 0,
+   "not compared (datatype)": 7542
+  },
+  "P828": {
+   "label": "has cause",
+   "datatype": "wikibase-item",
+   "constraints": [],
+   "relations": [
+    "CAUSED_BY",
+    "CAUSES"
+   ],
+   "subjects": 7362,
+   "both hold one item's value": 258,
+   "the store holds no value under the name": 7094,
+   "differ": 214,
+   "several wiki values": 59,
+   "shared name": 10,
+   "same": 44
+  },
+  "P175": {
+   "label": "performer",
+   "datatype": "wikibase-item",
+   "constraints": [],
+   "relations": [
+    "PERFORMED_BY"
+   ],
+   "subjects": 7194,
+   "both hold one item's value": 807,
+   "shared name": 510,
+   "the store holds no value under the name": 5877,
+   "differ": 533,
+   "several wiki values": 49,
+   "same": 269,
+   "more words": 5
+  },
+  "P50": {
+   "label": "author",
+   "datatype": "wikibase-item",
+   "constraints": [],
+   "relations": [
+    "AUTHORED_BY",
+    "AUTHOR_OF",
+    "WRITER_OF",
+    "WRITTEN_BY"
+   ],
+   "subjects": 5634,
+   "both hold one item's value": 1349,
+   "the store holds no value under the name": 3558,
+   "shared name": 719,
+   "more words": 25,
+   "several wiki values": 37,
+   "same": 1130,
+   "differ": 194,
+   "not compared (store value)": 8
+  },
+  "P26": {
+   "label": "spouse",
+   "datatype": "wikibase-item",
+   "constraints": [],
+   "relations": [
+    "MARRIED_TO",
+    "SPOUSE_OF"
+   ],
+   "subjects": 4370,
+   "both hold one item's value": 1835,
+   "same": 1545,
+   "several wiki values": 35,
+   "shared name": 241,
+   "the store holds no value under the name": 2292,
+   "differ": 264,
+   "more words": 26,
+   "not compared (store value)": 2
+  },
+  "P569": {
+   "label": "date of birth",
+   "datatype": "time",
+   "constraints": [
+    "single best value"
+   ],
+   "relations": [
+    "BORN_ON"
+   ],
+   "subjects": 4332,
+   "both hold one item's value": 3121,
+   "same": 2959,
+   "several wiki values": 7,
+   "shared name": 794,
+   "the store holds no value under the name": 413,
+   "differ": 156,
+   "coarser": 6,
+   "not compared (store value)": 4
+  },
+  "P19": {
+   "label": "place of birth",
+   "datatype": "wikibase-item",
+   "constraints": [
+    "single best value"
+   ],
+   "relations": [
+    "BORN_IN"
+   ],
+   "subjects": 3584,
+   "both hold one item's value": 2673,
+   "same": 1791,
+   "several wiki values": 203,
+   "the store holds no value under the name": 448,
+   "differ": 853,
+   "shared name": 463,
+   "more words": 29
+  },
+  "P1038": {
+   "label": "relative",
+   "datatype": "wikibase-item",
+   "constraints": [],
+   "relations": [
+    "ANCESTOR_OF",
+    "GRANDCHILD_OF",
+    "GRANDPARENT_OF",
+    "RELATIVE_OF",
+    "UNCLE_OF"
+   ],
+   "subjects": 3356,
+   "both hold one item's value": 283,
+   "same": 95,
+   "several wiki values": 3,
+   "the store holds no value under the name": 3060,
+   "differ": 185,
+   "more words": 3,
+   "shared name": 13
+  },
+  "P570": {
+   "label": "date of death",
+   "datatype": "time",
+   "constraints": [
+    "single best value"
+   ],
+   "relations": [
+    "DIED_ON"
+   ],
+   "subjects": 3050,
+   "both hold one item's value": 2304,
+   "same": 2178,
+   "several wiki values": 8,
+   "shared name": 430,
+   "differ": 119,
+   "the store holds no value under the name": 315,
+   "coarser": 7,
+   "not compared (store value)": 1
+  },
+  "P106": {
+   "label": "occupation",
+   "datatype": "wikibase-item",
+   "constraints": [],
+   "relations": [
+    "HOBBY_OF",
+    "OCCUPATION",
+    "PROFESSION_OF"
+   ],
+   "subjects": 3041,
+   "both hold one item's value": 2035,
+   "differ": 1780,
+   "several wiki values": 555,
+   "shared name": 603,
+   "same": 231,
+   "the store holds no value under the name": 403,
+   "more words": 24
+  },
+  "P8810": {
+   "label": "parent",
+   "datatype": "wikibase-item",
+   "constraints": null,
+   "relations": [
+    "PARENT_OF"
+   ],
+   "subjects": 2478,
+   "both hold one item's value": 0,
+   "the store holds no value under the name": 2478
+  },
+  "P112": {
+   "label": "founder",
+   "datatype": "wikibase-item",
+   "constraints": [],
+   "relations": [
+    "COFOUNDED_BY",
+    "COFOUNDER_OF",
+    "FOUNDED_BY",
+    "FOUNDER_OF"
+   ],
+   "subjects": 2286,
+   "both hold one item's value": 628,
+   "the store holds no value under the name": 1626,
+   "differ": 164,
+   "several wiki values": 86,
+   "same": 455,
+   "more words": 9,
+   "shared name": 32
+  },
+  "P69": {
+   "label": "educated at",
+   "datatype": "wikibase-item",
+   "constraints": [],
+   "relations": [
+    "ALMA_MATER",
+    "EDUCATED_AT",
+    "STUDIED_AT",
+    "TRAINED_AT"
+   ],
+   "subjects": 2285,
+   "both hold one item's value": 1556,
+   "differ": 884,
+   "several wiki values": 505,
+   "the store holds no value under the name": 521,
+   "shared name": 208,
+   "same": 656,
+   "more words": 16
+  },
+  "P941": {
+   "label": "inspired by",
+   "datatype": "wikibase-item",
+   "constraints": [],
+   "relations": [
+    "INSPIRED_BY"
+   ],
+   "subjects": 2202,
+   "both hold one item's value": 26,
+   "the store holds no value under the name": 2175,
+   "differ": 24,
+   "several wiki values": 7,
+   "same": 2,
+   "shared name": 1
+  },
+  "P1013": {
+   "label": "criterion used",
+   "datatype": "wikibase-item",
+   "constraints": [],
+   "relations": [
+    "BASED_ON",
+    "BASIS_OF"
+   ],
+   "subjects": 2169,
+   "both hold one item's value": 1,
+   "the store holds no value under the name": 2168,
+   "differ": 1,
+   "several wiki values": 0
+  },
+  "P40": {
+   "label": "child",
+   "datatype": "wikibase-item",
+   "constraints": [],
+   "relations": [
+    "CHILD_OF"
+   ],
+   "subjects": 2145,
+   "both hold one item's value": 757,
+   "the store holds no value under the name": 1244,
+   "same": 583,
+   "several wiki values": 39,
+   "shared name": 144,
+   "more words": 17,
+   "differ": 157
+  },
+  "P155": {
+   "label": "follows",
+   "datatype": "wikibase-item",
+   "constraints": [],
+   "relations": [
+    "BEFORE",
+    "PRECEDED_BY",
+    "PREDECESSOR_OF"
+   ],
+   "subjects": 2102,
+   "both hold one item's value": 127,
+   "the store holds no value under the name": 1923,
+   "shared name": 52,
+   "differ": 82,
+   "several wiki values": 7,
+   "same": 44,
+   "more words": 1
+  },
+  "P108": {
+   "label": "employer",
+   "datatype": "wikibase-item",
+   "constraints": [],
+   "relations": [
+    "EMPLOYED_BY",
+    "WORKED_FOR",
+    "WORKS_FOR"
+   ],
+   "subjects": 1762,
+   "both hold one item's value": 520,
+   "the store holds no value under the name": 1163,
+   "same": 116,
+   "several wiki values": 176,
+   "differ": 394,
+   "more words": 10,
+   "shared name": 79
+  },
+  "P101": {
+   "label": "field of work",
+   "datatype": "wikibase-item",
+   "constraints": [],
+   "relations": [
+    "ACTIVITY_OF",
+    "FIELD_OF_WORK"
+   ],
+   "subjects": 1748,
+   "both hold one item's value": 683,
+   "same": 33,
+   "several wiki values": 335,
+   "differ": 646,
+   "shared name": 28,
+   "the store holds no value under the name": 1037,
+   "more words": 4
+  },
+  "P20": {
+   "label": "place of death",
+   "datatype": "wikibase-item",
+   "constraints": [
+    "single best value"
+   ],
+   "relations": [
+    "DIED_IN"
+   ],
+   "subjects": 1627,
+   "both hold one item's value": 1269,
+   "differ": 426,
+   "several wiki values": 37,
+   "shared name": 152,
+   "the store holds no value under the name": 206,
+   "same": 824,
+   "more words": 19
+  },
+  "P57": {
+   "label": "director",
+   "datatype": "wikibase-item",
+   "constraints": [],
+   "relations": [
+    "DIRECTED_BY",
+    "DIRECTOR_OF"
+   ],
+   "subjects": 1080,
+   "both hold one item's value": 377,
+   "the store holds no value under the name": 602,
+   "same": 324,
+   "several wiki values": 11,
+   "shared name": 101,
+   "differ": 53
+  },
+  "P118": {
+   "label": "league or competition",
+   "datatype": "wikibase-item",
+   "constraints": [],
+   "relations": [
+    "COMPETED_IN",
+    "COMPETITION_OF"
+   ],
+   "subjects": 962,
+   "both hold one item's value": 49,
+   "the store holds no value under the name": 906,
+   "differ": 48,
+   "several wiki values": 22,
+   "shared name": 7,
+   "more words": 1
+  },
+  "P910": {
+   "label": "topic's main category",
+   "datatype": "wikibase-item",
+   "constraints": [
+    "single best value"
+   ],
+   "relations": [
+    "CATEGORY_OF"
+   ],
+   "subjects": 954,
+   "both hold one item's value": 203,
+   "the store holds no value under the name": 709,
+   "differ": 203,
+   "several wiki values": 13,
+   "shared name": 42
+  },
+  "P802": {
+   "label": "student",
+   "datatype": "wikibase-item",
+   "constraints": [],
+   "relations": [
+    "STUDENT_OF"
+   ],
+   "subjects": 821,
+   "both hold one item's value": 245,
+   "same": 120,
+   "several wiki values": 4,
+   "the store holds no value under the name": 572,
+   "differ": 125,
+   "shared name": 4
+  },
+  "P551": {
+   "label": "residence",
+   "datatype": "wikibase-item",
+   "constraints": [],
+   "relations": [
+    "RESIDED_IN"
+   ],
+   "subjects": 739,
+   "both hold one item's value": 119,
+   "same": 27,
+   "several wiki values": 23,
+   "the store holds no value under the name": 610,
+   "differ": 92,
+   "shared name": 10
+  },
+  "P61": {
+   "label": "discoverer or inventor",
+   "datatype": "wikibase-item",
+   "constraints": [],
+   "relations": [
+    "DISCOVERED_BY",
+    "INVENTED_BY",
+    "INVENTOR_OF"
+   ],
+   "subjects": 733,
+   "both hold one item's value": 101,
+   "the store holds no value under the name": 631,
+   "same": 71,
+   "several wiki values": 15,
+   "not compared (store value)": 1,
+   "differ": 30
+  },
+  "P136": {
+   "label": "genre",
+   "datatype": "wikibase-item",
+   "constraints": [],
+   "relations": [
+    "GENRE",
+    "GENRE_OF"
+   ],
+   "subjects": 708,
+   "both hold one item's value": 252,
+   "the store holds no value under the name": 306,
+   "differ": 200,
+   "several wiki values": 71,
+   "shared name": 150,
+   "same": 48,
+   "more words": 4
+  },
+  "P162": {
+   "label": "producer",
+   "datatype": "wikibase-item",
+   "constraints": [],
+   "relations": [
+    "PRODUCED_BY",
+    "PRODUCER_OF"
+   ],
+   "subjects": 706,
+   "both hold one item's value": 121,
+   "the store holds no value under the name": 524,
+   "differ": 62,
+   "several wiki values": 22,
+   "same": 59,
+   "shared name": 60,
+   "not compared (store value)": 1
+  },
+  "P1066": {
+   "label": "student of",
+   "datatype": "wikibase-item",
+   "constraints": [],
+   "relations": [
+    "MENTOR_OF",
+    "TEACHER_OF"
+   ],
+   "subjects": 706,
+   "both hold one item's value": 135,
+   "the store holds no value under the name": 570,
+   "same": 77,
+   "several wiki values": 11,
+   "differ": 57,
+   "shared name": 1,
+   "more words": 1
+  },
+  "P3373": {
+   "label": "sibling",
+   "datatype": "wikibase-item",
+   "constraints": [],
+   "relations": [
+    "SIBLING_OF"
+   ],
+   "subjects": 690,
+   "both hold one item's value": 251,
+   "the store holds no value under the name": 418,
+   "same": 221,
+   "several wiki values": 4,
+   "shared name": 21,
+   "more words": 2,
+   "differ": 28
+  },
+  "P123": {
+   "label": "publisher",
+   "datatype": "wikibase-item",
+   "constraints": [],
+   "relations": [
+    "PUBLISHED_BY",
+    "PUBLISHER_OF"
+   ],
+   "subjects": 656,
+   "both hold one item's value": 101,
+   "the store holds no value under the name": 499,
+   "same": 29,
+   "several wiki values": 18,
+   "shared name": 55,
+   "differ": 70,
+   "more words": 2,
+   "not compared (store value)": 1
+  },
+  "P1327": {
+   "label": "partner in business or sport",
+   "datatype": "wikibase-item",
+   "constraints": [],
+   "relations": [
+    "COLLEAGUE_OF"
+   ],
+   "subjects": 615,
+   "both hold one item's value": 9,
+   "same": 1,
+   "several wiki values": 0,
+   "the store holds no value under the name": 606,
+   "differ": 8
+  },
+  "P119": {
+   "label": "place of burial",
+   "datatype": "wikibase-item",
+   "constraints": [],
+   "relations": [
+    "BURIED_AT",
+    "INTERRED_AT"
+   ],
+   "subjects": 599,
+   "both hold one item's value": 411,
+   "differ": 170,
+   "several wiki values": 6,
+   "the store holds no value under the name": 158,
+   "same": 235,
+   "shared name": 30,
+   "more words": 6
+  },
+  "P1416": {
+   "label": "affiliation",
+   "datatype": "wikibase-item",
+   "constraints": [],
+   "relations": [
+    "AFFILIATED_WITH"
+   ],
+   "subjects": 576,
+   "both hold one item's value": 15,
+   "the store holds no value under the name": 561,
+   "differ": 11,
+   "several wiki values": 3,
+   "same": 4
+  },
+  "P172": {
+   "label": "ethnic group",
+   "datatype": "wikibase-item",
+   "constraints": [],
+   "relations": [
+    "ETHNICITY"
+   ],
+   "subjects": 540,
+   "both hold one item's value": 45,
+   "the store holds no value under the name": 493,
+   "same": 10,
+   "several wiki values": 2,
+   "differ": 33,
+   "more words": 2,
+   "shared name": 2
+  },
+  "P885": {
+   "label": "origin of the watercourse",
+   "datatype": "wikibase-item",
+   "constraints": [],
+   "relations": [
+    "ADAPTED_FROM",
+    "SOURCE_OF"
+   ],
+   "subjects": 482,
+   "both hold one item's value": 4,
+   "the store holds no value under the name": 478,
+   "differ": 4,
+   "several wiki values": 0
+  },
+  "P8597": {
+   "label": "axle track",
+   "datatype": "quantity",
+   "constraints": null,
+   "relations": [
+    "TRACK_OF"
+   ],
+   "subjects": 460,
+   "both hold one item's value": 0,
+   "not compared (datatype)": 460
+  },
+  "P36": {
+   "label": "capital",
+   "datatype": "wikibase-item",
+   "constraints": [
+    "single value"
+   ],
+   "relations": [
+    "CAPITAL_OF"
+   ],
+   "subjects": 425,
+   "both hold one item's value": 270,
+   "the store holds no value under the name": 136,
+   "same": 241,
+   "several wiki values": 14,
+   "differ": 28,
+   "shared name": 19,
+   "more words": 1
+  },
+  "P138": {
+   "label": "named after",
+   "datatype": "wikibase-item",
+   "constraints": [],
+   "relations": [
+    "NAMED_AFTER",
+    "NAMESAKE_OF",
+    "NAME_ORIGIN"
+   ],
+   "subjects": 365,
+   "both hold one item's value": 130,
+   "same": 91,
+   "several wiki values": 21,
+   "the store holds no value under the name": 219,
+   "differ": 34,
+   "shared name": 16,
+   "more words": 5
+  },
+  "P27": {
+   "label": "country of citizenship",
+   "datatype": "wikibase-item",
+   "constraints": [],
+   "relations": [
+    "NATIONALITY"
+   ],
+   "subjects": 344,
+   "both hold one item's value": 253,
+   "the store holds no value under the name": 44,
+   "shared name": 47,
+   "differ": 228,
+   "several wiki values": 5,
+   "same": 23,
+   "more words": 2
+  },
+  "P54": {
+   "label": "member of sports team",
+   "datatype": "wikibase-item",
+   "constraints": [],
+   "relations": [
+    "PLAYS_FOR_TEAM"
+   ],
+   "subjects": 333,
+   "both hold one item's value": 200,
+   "same": 60,
+   "several wiki values": 118,
+   "the store holds no value under the name": 94,
+   "differ": 137,
+   "shared name": 39,
+   "more words": 3
+  },
+  "P2309": {
+   "label": "relation",
+   "datatype": "wikibase-item",
+   "constraints": null,
+   "relations": [
+    "RELATION",
+    "RELATION_OF"
+   ],
+   "subjects": 268,
+   "both hold one item's value": 0,
+   "the store holds no value under the name": 268
+  },
+  "P4791": {
+   "label": "commanded by",
+   "datatype": "wikibase-item",
+   "constraints": [],
+   "relations": [
+    "COMMANDED_BY",
+    "COMMANDER_OF"
+   ],
+   "subjects": 239,
+   "both hold one item's value": 7,
+   "the store holds no value under the name": 232,
+   "same": 4,
+   "several wiki values": 0,
+   "differ": 3
+  },
+  "P1343": {
+   "label": "described by source",
+   "datatype": "wikibase-item",
+   "constraints": [],
+   "relations": [
+    "DEFINED_IN",
+    "DISCUSSED_IN",
+    "MENTIONED_IN"
+   ],
+   "subjects": 219,
+   "both hold one item's value": 66,
+   "differ": 66,
+   "several wiki values": 11,
+   "the store holds no value under the name": 125,
+   "shared name": 28
+  },
+  "P1683": {
+   "label": "quotation",
+   "datatype": "monolingualtext",
+   "constraints": null,
+   "relations": [
+    "CITES"
+   ],
+   "subjects": 215,
+   "both hold one item's value": 0,
+   "not compared (datatype)": 215
+  },
+  "P355": {
+   "label": "child organization or unit",
+   "datatype": "wikibase-item",
+   "constraints": [],
+   "relations": [
+    "SUBSIDIARY_OF"
+   ],
+   "subjects": 214,
+   "both hold one item's value": 82,
+   "the store holds no value under the name": 129,
+   "differ": 58,
+   "several wiki values": 7,
+   "same": 22,
+   "shared name": 3,
+   "more words": 2
+  },
+  "P8431": {
+   "label": "course",
+   "datatype": "wikibase-item",
+   "constraints": null,
+   "relations": [
+    "SERVED_IN"
+   ],
+   "subjects": 171,
+   "both hold one item's value": 0,
+   "the store holds no value under the name": 171
+  },
+  "P1889": {
+   "label": "different from",
+   "datatype": "wikibase-item",
+   "constraints": [],
+   "relations": [
+    "CONFUSED_WITH",
+    "DIFFERENT_FROM",
+    "DIFFERS_FROM",
+    "DISTINCT_FROM",
+    "DISTINGUISHED_FROM",
+    "NOT_EQUAL_TO",
+    "NOT_SAME_AS",
+    "NOT_TO_BE_CONFUSED_WITH",
+    "OFTEN_CONFUSED_WITH"
+   ],
+   "subjects": 143,
+   "both hold one item's value": 22,
+   "the store holds no value under the name": 115,
+   "shared name": 6,
+   "differ": 17,
+   "several wiki values": 5,
+   "same": 5
+  },
+  "P140": {
+   "label": "religion or worldview",
+   "datatype": "wikibase-item",
+   "constraints": [],
+   "relations": [
+    "RELIGION",
+    "RELIGION_OF"
+   ],
+   "subjects": 140,
+   "both hold one item's value": 51,
+   "differ": 43,
+   "several wiki values": 4,
+   "the store holds no value under the name": 86,
+   "shared name": 3,
+   "same": 7,
+   "more words": 1
+  },
+  "P127": {
+   "label": "owned by",
+   "datatype": "wikibase-item",
+   "constraints": [],
+   "relations": [
+    "OWNED_BY",
+    "OWNER_OF",
+    "SHAREHOLDER_OF"
+   ],
+   "subjects": 133,
+   "both hold one item's value": 46,
+   "the store holds no value under the name": 78,
+   "differ": 27,
+   "several wiki values": 7,
+   "same": 19,
+   "shared name": 9
+  },
+  "P921": {
+   "label": "main subject",
+   "datatype": "wikibase-item",
+   "constraints": [],
+   "relations": [
+    "DESCRIBES",
+    "FOCUSES_ON",
+    "FOCUS_OF",
+    "IS_ABOUT",
+    "PRIMARY_TOPIC_OF",
+    "TOPIC_OF"
+   ],
+   "subjects": 133,
+   "both hold one item's value": 8,
+   "the store holds no value under the name": 123,
+   "differ": 8,
+   "several wiki values": 2,
+   "shared name": 2
+  },
+  "P159": {
+   "label": "headquarters location",
+   "datatype": "wikibase-item",
+   "constraints": [],
+   "relations": [
+    "ADMIN_HQ_OF",
+    "HEADQUARTERED_IN"
+   ],
+   "subjects": 122,
+   "both hold one item's value": 63,
+   "differ": 35,
+   "several wiki values": 6,
+   "the store holds no value under the name": 41,
+   "shared name": 18,
+   "same": 28
+  },
+  "P793": {
+   "label": "significant event",
+   "datatype": "wikibase-item",
+   "constraints": [],
+   "relations": [
+    "EVENT_OF",
+    "PARTICIPATED_IN"
+   ],
+   "subjects": 118,
+   "both hold one item's value": 7,
+   "the store holds no value under the name": 110,
+   "differ": 6,
+   "several wiki values": 1,
+   "shared name": 1,
+   "more words": 1
+  },
+  "P110": {
+   "label": "illustrator",
+   "datatype": "wikibase-item",
+   "constraints": [],
+   "relations": [
+    "ILLUSTRATED_BY"
+   ],
+   "subjects": 105,
+   "both hold one item's value": 16,
+   "the store holds no value under the name": 84,
+   "differ": 7,
+   "several wiki values": 2,
+   "same": 9,
+   "shared name": 5
+  },
+  "P8546": {
+   "label": "recording location",
+   "datatype": "wikibase-item",
+   "constraints": [],
+   "relations": [
+    "RECORDED_AT"
+   ],
+   "subjects": 92,
+   "both hold one item's value": 1,
+   "the store holds no value under the name": 91,
+   "differ": 1,
+   "several wiki values": 0
+  },
+  "P655": {
+   "label": "translator",
+   "datatype": "wikibase-item",
+   "constraints": [],
+   "relations": [
+    "TRANSLATED_BY",
+    "TRANSLATOR_OF"
+   ],
+   "subjects": 88,
+   "both hold one item's value": 16,
+   "same": 6,
+   "several wiki values": 7,
+   "the store holds no value under the name": 68,
+   "differ": 10,
+   "shared name": 4
+  },
+  "P2989": {
+   "label": "has grammatical case",
+   "datatype": "wikibase-item",
+   "constraints": null,
+   "relations": [
+    "CASES"
+   ],
+   "subjects": 87,
+   "both hold one item's value": 0,
+   "the store holds no value under the name": 87
+  },
+  "P452": {
+   "label": "industry",
+   "datatype": "wikibase-item",
+   "constraints": [],
+   "relations": [
+    "INDUSTRY"
+   ],
+   "subjects": 81,
+   "both hold one item's value": 28,
+   "the store holds no value under the name": 45,
+   "differ": 23,
+   "several wiki values": 7,
+   "shared name": 8,
+   "same": 5
+  },
+  "P2534": {
+   "label": "defining formula",
+   "datatype": "math",
+   "constraints": null,
+   "relations": [
+    "DEFINED_BY",
+    "DEFINITION_OF"
+   ],
+   "subjects": 70,
+   "both hold one item's value": 0,
+   "not compared (datatype)": 70
+  },
+  "P199": {
+   "label": "organizational division",
+   "datatype": "wikibase-item",
+   "constraints": [],
+   "relations": [
+    "DIVISION_OF"
+   ],
+   "subjects": 64,
+   "both hold one item's value": 4,
+   "the store holds no value under the name": 60,
+   "differ": 4,
+   "several wiki values": 2
+  },
+  "P625": {
+   "label": "coordinate location",
+   "datatype": "globe-coordinate",
+   "constraints": null,
+   "relations": [
+    "COORDINATES"
+   ],
+   "subjects": 60,
+   "both hold one item's value": 0,
+   "not compared (datatype)": 60
+  },
+  "P451": {
+   "label": "unmarried partner",
+   "datatype": "wikibase-item",
+   "constraints": [],
+   "relations": [
+    "LOVER_OF",
+    "RELATIONSHIP",
+    "RELATIONSHIP_OF"
+   ],
+   "subjects": 59,
+   "both hold one item's value": 7,
+   "same": 6,
+   "several wiki values": 1,
+   "the store holds no value under the name": 51,
+   "shared name": 1,
+   "differ": 1
+  },
+  "P248": {
+   "label": "stated in",
+   "datatype": "wikibase-item",
+   "constraints": null,
+   "relations": [
+    "CITED_BY"
+   ],
+   "subjects": 58,
+   "both hold one item's value": 0,
+   "the store holds no value under the name": 58
+  },
+  "P86": {
+   "label": "composer",
+   "datatype": "wikibase-item",
+   "constraints": [],
+   "relations": [
+    "COMPOSED_BY",
+    "COMPOSER_OF",
+    "MUSIC_BY"
+   ],
+   "subjects": 58,
+   "both hold one item's value": 16,
+   "the store holds no value under the name": 38,
+   "differ": 4,
+   "several wiki values": 0,
+   "shared name": 4,
+   "same": 12
+  },
+  "P5004": {
+   "label": "in opposition to",
+   "datatype": "wikibase-item",
+   "constraints": [],
+   "relations": [
+    "AGAINST",
+    "OPPOSED",
+    "OPPOSITION_TO"
+   ],
+   "subjects": 58,
+   "both hold one item's value": 1,
+   "the store holds no value under the name": 57,
+   "differ": 1,
+   "several wiki values": 0
+  },
+  "P825": {
+   "label": "dedicated to",
+   "datatype": "wikibase-item",
+   "constraints": [],
+   "relations": [
+    "DEDICATED_TO",
+    "DEDICATEE_OF",
+    "DEVOTED_TO"
+   ],
+   "subjects": 55,
+   "both hold one item's value": 6,
+   "the store holds no value under the name": 49,
+   "differ": 5,
+   "several wiki values": 0,
+   "same": 1
+  },
+  "P8956": {
+   "label": "compatible with",
+   "datatype": "wikibase-item",
+   "constraints": null,
+   "relations": [
+    "COMPATIBLE_WITH",
+    "USED_WITH"
+   ],
+   "subjects": 51,
+   "both hold one item's value": 0,
+   "the store holds no value under the name": 51
+  },
+  "P1366": {
+   "label": "replaced by",
+   "datatype": "wikibase-item",
+   "constraints": [],
+   "relations": [
+    "CONTINUED_BY",
+    "REPLACED_BY"
+   ],
+   "subjects": 49,
+   "both hold one item's value": 5,
+   "same": 2,
+   "several wiki values": 0,
+   "the store holds no value under the name": 44,
+   "differ": 3
+  },
+  "P974": {
+   "label": "tributary",
+   "datatype": "wikibase-item",
+   "constraints": [],
+   "relations": [
+    "TRIBUTARY_OF"
+   ],
+   "subjects": 45,
+   "both hold one item's value": 25,
+   "the store holds no value under the name": 18,
+   "differ": 11,
+   "several wiki values": 5,
+   "same": 14,
+   "shared name": 2
+  },
+  "P6191": {
+   "label": "language style",
+   "datatype": "wikibase-item",
+   "constraints": null,
+   "relations": [
+    "CONTEXT_OF"
+   ],
+   "subjects": 44,
+   "both hold one item's value": 0,
+   "the store holds no value under the name": 44
+  },
+  "P7047": {
+   "label": "enemy",
+   "datatype": "wikibase-item",
+   "constraints": null,
+   "relations": [
+    "ENEMY_OF",
+    "RIVAL_OF"
+   ],
+   "subjects": 44,
+   "both hold one item's value": 0,
+   "the store holds no value under the name": 43,
+   "shared name": 1
+  },
+  "P2389": {
+   "label": "organization directed by the office or position",
+   "datatype": "wikibase-item",
+   "constraints": [],
+   "relations": [
+    "HEADS",
+    "LEADS"
+   ],
+   "subjects": 43,
+   "both hold one item's value": 1,
+   "the store holds no value under the name": 42,
+   "differ": 1,
+   "several wiki values": 0
+  },
+  "P749": {
+   "label": "parent organization or unit",
+   "datatype": "wikibase-item",
+   "constraints": [],
+   "relations": [
+    "PARENT_COMPANY_OF"
+   ],
+   "subjects": 42,
+   "both hold one item's value": 14,
+   "the store holds no value under the name": 26,
+   "same": 7,
+   "several wiki values": 0,
+   "differ": 7,
+   "shared name": 2
+  },
+  "P1082": {
+   "label": "population",
+   "datatype": "quantity",
+   "constraints": null,
+   "relations": [
+    "POPULATION"
+   ],
+   "subjects": 41,
+   "both hold one item's value": 0,
+   "not compared (datatype)": 41
+  },
+  "P2210": {
+   "label": "relative to",
+   "datatype": "wikibase-item",
+   "constraints": null,
+   "relations": [
+    "COMPARED_TO",
+    "COMPARED_WITH",
+    "RELATIVE_TO"
+   ],
+   "subjects": 41,
+   "both hold one item's value": 0,
+   "the store holds no value under the name": 41
+  },
+  "P2306": {
+   "label": "property",
+   "datatype": "wikibase-property",
+   "constraints": null,
+   "relations": [
+    "PROPERTY_OF"
+   ],
+   "subjects": 40,
+   "both hold one item's value": 0,
+   "not compared (datatype)": 40
+  },
+  "P137": {
+   "label": "operator",
+   "datatype": "wikibase-item",
+   "constraints": [],
+   "relations": [
+    "CONTROLLED_BY",
+    "OFFERED_BY",
+    "OPERATED_BY"
+   ],
+   "subjects": 38,
+   "both hold one item's value": 7,
+   "the store holds no value under the name": 29,
+   "shared name": 2,
+   "differ": 4,
+   "several wiki values": 1,
+   "same": 3
+  },
+  "P1268": {
+   "label": "represents",
+   "datatype": "wikibase-item",
+   "constraints": [],
+   "relations": [
+    "REPRESENTS"
+   ],
+   "subjects": 34,
+   "both hold one item's value": 2,
+   "the store holds no value under the name": 32,
+   "differ": 2,
+   "several wiki values": 1
+  },
+  "P1346": {
+   "label": "winner",
+   "datatype": "wikibase-item",
+   "constraints": [
+    "single value"
+   ],
+   "relations": [
+    "CHAMPION_OF",
+    "WINNER_OF",
+    "WON_BY"
+   ],
+   "subjects": 34,
+   "both hold one item's value": 1,
+   "the store holds no value under the name": 33,
+   "differ": 1,
+   "several wiki values": 0
+  },
+  "P3342": {
+   "label": "significant person",
+   "datatype": "wikibase-item",
+   "constraints": [],
+   "relations": [
+    "FRIEND_OF",
+    "KEY_PERSON_OF"
+   ],
+   "subjects": 33,
+   "both hold one item's value": 1,
+   "the store holds no value under the name": 32,
+   "differ": 1,
+   "several wiki values": 0
+  },
+  "P8031": {
+   "label": "perpetrator",
+   "datatype": "wikibase-item",
+   "constraints": [],
+   "relations": [
+    "LEAD_BY",
+    "PERPETRATED_BY",
+    "PERPETRATOR_OF"
+   ],
+   "subjects": 33,
+   "both hold one item's value": 3,
+   "the store holds no value under the name": 30,
+   "same": 2,
+   "several wiki values": 2,
+   "differ": 1
+  },
+  "P1056": {
+   "label": "product or material produced",
+   "datatype": "wikibase-item",
+   "constraints": [],
+   "relations": [
+    "CREATES"
+   ],
+   "subjects": 32,
+   "both hold one item's value": 2,
+   "the store holds no value under the name": 30,
+   "differ": 2,
+   "several wiki values": 2
+  },
+  "P3712": {
+   "label": "has goal",
+   "datatype": "wikibase-item",
+   "constraints": null,
+   "relations": [
+    "GOAL_OF",
+    "OBJECTIVE_OF"
+   ],
+   "subjects": 32,
+   "both hold one item's value": 0,
+   "the store holds no value under the name": 32
+  },
+  "P2789": {
+   "label": "connects with",
+   "datatype": "wikibase-item",
+   "constraints": null,
+   "relations": [
+    "ATTACHED_TO",
+    "ATTACHES_TO",
+    "BINDS_TO",
+    "CONNECTED_TO",
+    "CONNECTED_WITH",
+    "CONNECTS_TO"
+   ],
+   "subjects": 31,
+   "both hold one item's value": 0,
+   "the store holds no value under the name": 31
+  },
+  "P3938": {
+   "label": "named by",
+   "datatype": "wikibase-item",
+   "constraints": null,
+   "relations": [
+    "COINED_BY",
+    "NAMED_BY"
+   ],
+   "subjects": 30,
+   "both hold one item's value": 0,
+   "the store holds no value under the name": 30
+  },
+  "P748": {
+   "label": "appointed by",
+   "datatype": "wikibase-item",
+   "constraints": null,
+   "relations": [
+    "APPOINTED_BY"
+   ],
+   "subjects": 29,
+   "both hold one item's value": 0,
+   "the store holds no value under the name": 29
+  },
+  "P571": {
+   "label": "inception",
+   "datatype": "time",
+   "constraints": [
+    "single best value"
+   ],
+   "relations": [
+    "COMPLETED",
+    "CREATED",
+    "FOUNDATION_OF",
+    "FOUNDED_ON",
+    "INITIATED"
+   ],
+   "subjects": 29,
+   "both hold one item's value": 15,
+   "differ": 4,
+   "several wiki values": 1,
+   "same": 9,
+   "the store holds no value under the name": 11,
+   "shared name": 2,
+   "coarser": 2,
+   "not compared (store value)": 1
+  },
+  "P2176": {
+   "label": "drug or therapy used for treatment",
+   "datatype": "wikibase-item",
+   "constraints": [],
+   "relations": [
+    "TREATED_BY",
+    "USED_FOR_TREATMENT"
+   ],
+   "subjects": 29,
+   "both hold one item's value": 8,
+   "the store holds no value under the name": 20,
+   "shared name": 1,
+   "differ": 7,
+   "several wiki values": 3,
+   "same": 1
+  },
+  "P460": {
+   "label": "said to be the same as",
+   "datatype": "wikibase-item",
+   "constraints": null,
+   "relations": [
+    "EQUIVALENT_TO"
+   ],
+   "subjects": 29,
+   "both hold one item's value": 0,
+   "the store holds no value under the name": 28,
+   "shared name": 1
+  },
+  "P1399": {
+   "label": "convicted of",
+   "datatype": "wikibase-item",
+   "constraints": [],
+   "relations": [
+    "CONVICTED_OF"
+   ],
+   "subjects": 28,
+   "both hold one item's value": 20,
+   "differ": 17,
+   "several wiki values": 11,
+   "more words": 3,
+   "the store holds no value under the name": 8
+  },
+  "P11801": {
+   "label": "visited by",
+   "datatype": "wikibase-item",
+   "constraints": null,
+   "relations": [
+    "ATTRACTS",
+    "VISITED_BY"
+   ],
+   "subjects": 28,
+   "both hold one item's value": 0,
+   "the store holds no value under the name": 28
+  },
+  "P2046": {
+   "label": "area",
+   "datatype": "quantity",
+   "constraints": null,
+   "relations": [
+    "AREA"
+   ],
+   "subjects": 27,
+   "both hold one item's value": 0,
+   "not compared (datatype)": 27
+  },
+  "P98": {
+   "label": "editor",
+   "datatype": "wikibase-item",
+   "constraints": [],
+   "relations": [
+    "COMPILED_BY",
+    "EDITOR_OF"
+   ],
+   "subjects": 27,
+   "both hold one item's value": 5,
+   "the store holds no value under the name": 22,
+   "same": 3,
+   "several wiki values": 1,
+   "differ": 2
+  },
+  "P5135": {
+   "label": "greater than",
+   "datatype": "wikibase-item",
+   "constraints": null,
+   "relations": [
+    "GREATER_THAN"
+   ],
+   "subjects": 25,
+   "both hold one item's value": 0,
+   "the store holds no value under the name": 25
+  },
+  "P3680": {
+   "label": "statement supported by",
+   "datatype": "wikibase-item",
+   "constraints": null,
+   "relations": [
+    "RECOGNIZED_BY",
+    "STATED_BY"
+   ],
+   "subjects": 24,
+   "both hold one item's value": 0,
+   "the store holds no value under the name": 24
+  },
+  "P533": {
+   "label": "target",
+   "datatype": "wikibase-item",
+   "constraints": [],
+   "relations": [
+    "TARGET_OF"
+   ],
+   "subjects": 24,
+   "both hold one item's value": 3,
+   "the store holds no value under the name": 21,
+   "differ": 3,
+   "several wiki values": 1
+  },
+  "P1552": {
+   "label": "has characteristic",
+   "datatype": "wikibase-item",
+   "constraints": null,
+   "relations": [
+    "CHARACTERISTIC_OF",
+    "CHARACTERIZED_BY",
+    "FEATURE_OF",
+    "HAS_CHARACTERISTIC",
+    "HAS_QUALITY",
+    "PARAMETER_OF"
+   ],
+   "subjects": 23,
+   "both hold one item's value": 0,
+   "the store holds no value under the name": 23
+  },
+  "P3719": {
+   "label": "regulated by",
+   "datatype": "wikibase-item",
+   "constraints": null,
+   "relations": [
+    "REGULATED_BY"
+   ],
+   "subjects": 23,
+   "both hold one item's value": 0,
+   "the store holds no value under the name": 23
+  },
+  "P2044": {
+   "label": "elevation above sea level",
+   "datatype": "quantity",
+   "constraints": null,
+   "relations": [
+    "ELEVATION"
+   ],
+   "subjects": 23,
+   "both hold one item's value": 0,
+   "not compared (datatype)": 23
+  },
+  "P1855": {
+   "label": "Wikidata property example",
+   "datatype": "wikibase-item",
+   "constraints": null,
+   "relations": [
+    "EXAMPLE_OF"
+   ],
+   "subjects": 22,
+   "both hold one item's value": 0,
+   "the store holds no value under the name": 22
+  },
+  "P1840": {
+   "label": "investigated by",
+   "datatype": "wikibase-item",
+   "constraints": [],
+   "relations": [
+    "INVESTIGATED_BY"
+   ],
+   "subjects": 22,
+   "both hold one item's value": 1,
+   "the store holds no value under the name": 21,
+   "same": 1,
+   "several wiki values": 0
+  },
+  "P180": {
+   "label": "depicts",
+   "datatype": "wikibase-item",
+   "constraints": [],
+   "relations": [
+    "DEPICTS",
+    "PORTRAYS",
+    "PRESERVES",
+    "RESEMBLES"
+   ],
+   "subjects": 22,
+   "both hold one item's value": 5,
+   "the store holds no value under the name": 15,
+   "differ": 4,
+   "several wiki values": 2,
+   "shared name": 2,
+   "same": 1
+  },
+  "P1310": {
+   "label": "statement disputed by",
+   "datatype": "wikibase-item",
+   "constraints": null,
+   "relations": [
+    "DENIED_BY",
+    "REFUSED_BY",
+    "REJECTED_BY"
+   ],
+   "subjects": 22,
+   "both hold one item's value": 0,
+   "the store holds no value under the name": 22
+  },
+  "P2974": {
+   "label": "habitat",
+   "datatype": "wikibase-item",
+   "constraints": [],
+   "relations": [
+    "HABITAT_OF"
+   ],
+   "subjects": 21,
+   "both hold one item's value": 1,
+   "the store holds no value under the name": 20,
+   "differ": 1,
+   "several wiki values": 1
+  },
+  "P1027": {
+   "label": "conferred by",
+   "datatype": "wikibase-item",
+   "constraints": [],
+   "relations": [
+    "AWARDED_BY",
+    "GRANTED_BY"
+   ],
+   "subjects": 21,
+   "both hold one item's value": 2,
+   "the store holds no value under the name": 19,
+   "same": 2,
+   "several wiki values": 0
+  },
+  "P1382": {
+   "label": "partially coincident with",
+   "datatype": "wikibase-item",
+   "constraints": [],
+   "relations": [
+    "OVERLAPS_WITH"
+   ],
+   "subjects": 19,
+   "both hold one item's value": 1,
+   "the store holds no value under the name": 18,
+   "differ": 1,
+   "several wiki values": 0
+  },
+  "P664": {
+   "label": "organizer",
+   "datatype": "wikibase-item",
+   "constraints": [],
+   "relations": [
+    "ORGANIZED_BY",
+    "ORGANIZER_OF"
+   ],
+   "subjects": 19,
+   "both hold one item's value": 3,
+   "the store holds no value under the name": 16,
+   "same": 3,
+   "several wiki values": 0
+  },
+  "P12995": {
+   "label": "agent of action",
+   "datatype": "wikibase-item",
+   "constraints": null,
+   "relations": [
+    "INITIATED_BY"
+   ],
+   "subjects": 19,
+   "both hold one item's value": 0,
+   "the store holds no value under the name": 19
+  },
+  "P2650": {
+   "label": "interested in",
+   "datatype": "wikibase-item",
+   "constraints": [],
+   "relations": [
+    "INTERESTED_IN"
+   ],
+   "subjects": 18,
+   "both hold one item's value": 1,
+   "the store holds no value under the name": 17,
+   "differ": 1,
+   "several wiki values": 1
+  },
+  "P88": {
+   "label": "commissioned by",
+   "datatype": "wikibase-item",
+   "constraints": [],
+   "relations": [
+    "BUILT_FOR",
+    "COMMISSIONED_BY"
+   ],
+   "subjects": 18,
+   "both hold one item's value": 3,
+   "the store holds no value under the name": 14,
+   "more words": 1,
+   "several wiki values": 0,
+   "shared name": 1,
+   "differ": 1,
+   "same": 1
+  },
+  "P8403": {
+   "label": "theorized by",
+   "datatype": "wikibase-item",
+   "constraints": null,
+   "relations": [
+    "EXPLAINED_BY",
+    "PROPOSED_BY",
+    "THEORIZED_BY"
+   ],
+   "subjects": 18,
+   "both hold one item's value": 0,
+   "the store holds no value under the name": 18
+  },
+  "P4777": {
+   "label": "has boundary",
+   "datatype": "wikibase-item",
+   "constraints": null,
+   "relations": [
+    "BOUNDARY_OF"
+   ],
+   "subjects": 18,
+   "both hold one item's value": 0,
+   "the store holds no value under the name": 18
+  },
+  "P461": {
+   "label": "opposite of",
+   "datatype": "wikibase-item",
+   "constraints": [
+    "single value"
+   ],
+   "relations": [
+    "ADVERSARY_OF",
+    "INVERSE_OF",
+    "OPPOSITE_OF"
+   ],
+   "subjects": 18,
+   "both hold one item's value": 2,
+   "the store holds no value under the name": 16,
+   "same": 2,
+   "several wiki values": 0
+  },
+  "P397": {
+   "label": "parent astronomical body",
+   "datatype": "wikibase-item",
+   "constraints": [
+    "single best value"
+   ],
+   "relations": [
+    "ORBITS",
+    "STAR_OF"
+   ],
+   "subjects": 18,
+   "both hold one item's value": 2,
+   "the store holds no value under the name": 16,
+   "differ": 2,
+   "several wiki values": 1
+  },
+  "P178": {
+   "label": "developer",
+   "datatype": "wikibase-item",
+   "constraints": [],
+   "relations": [
+    "DEVELOPED_BY"
+   ],
+   "subjects": 18,
+   "both hold one item's value": 7,
+   "differ": 3,
+   "several wiki values": 1,
+   "the store holds no value under the name": 9,
+   "same": 4,
+   "shared name": 2
+  },
+  "P2575": {
+   "label": "measures",
+   "datatype": "wikibase-item",
+   "constraints": [],
+   "relations": [
+    "MEASURES"
+   ],
+   "subjects": 18,
+   "both hold one item's value": 1,
+   "the store holds no value under the name": 17,
+   "differ": 1,
+   "several wiki values": 0
+  },
+  "P518": {
+   "label": "applies to part",
+   "datatype": "wikibase-item",
+   "constraints": null,
+   "relations": [
+    "LIMITED_TO",
+    "RELATES_TO"
+   ],
+   "subjects": 18,
+   "both hold one item's value": 0,
+   "the store holds no value under the name": 18
+  },
+  "P1037": {
+   "label": "director / manager",
+   "datatype": "wikibase-item",
+   "constraints": null,
+   "relations": [
+    "HEAD_OF"
+   ],
+   "subjects": 17,
+   "both hold one item's value": 0,
+   "the store holds no value under the name": 17
+  },
+  "P1476": {
+   "label": "title",
+   "datatype": "monolingualtext",
+   "constraints": null,
+   "relations": [
+    "TITLE_OF"
+   ],
+   "subjects": 17,
+   "both hold one item's value": 0,
+   "not compared (datatype)": 17
+  },
+  "P5940": {
+   "label": "plot expanded in",
+   "datatype": "wikibase-item",
+   "constraints": null,
+   "relations": [
+    "SEQUEL_OF"
+   ],
+   "subjects": 17,
+   "both hold one item's value": 0,
+   "the store holds no value under the name": 17
+  },
+  "P6872": {
+   "label": "has written for",
+   "datatype": "wikibase-item",
+   "constraints": null,
+   "relations": [
+    "CONTRIBUTES_TO"
+   ],
+   "subjects": 17,
+   "both hold one item's value": 0,
+   "the store holds no value under the name": 17
+  },
+  "P805": {
+   "label": "statement is subject of",
+   "datatype": "wikibase-item",
+   "constraints": null,
+   "relations": [
+    "DECIDED_BY"
+   ],
+   "subjects": 16,
+   "both hold one item's value": 0,
+   "the store holds no value under the name": 16
+  },
+  "P800": {
+   "label": "notable work",
+   "datatype": "wikibase-item",
+   "constraints": [],
+   "relations": [
+    "NOTABLE_WORK",
+    "NOTABLE_WORK_OF"
+   ],
+   "subjects": 16,
+   "both hold one item's value": 10,
+   "differ": 3,
+   "several wiki values": 3,
+   "same": 7,
+   "the store holds no value under the name": 6
+  },
+  "P3300": {
+   "label": "musical conductor",
+   "datatype": "wikibase-item",
+   "constraints": null,
+   "relations": [
+    "CONDUCTED_BY"
+   ],
+   "subjects": 16,
+   "both hold one item's value": 0,
+   "the store holds no value under the name": 16
+  },
+  "P1441": {
+   "label": "present in work",
+   "datatype": "wikibase-item",
+   "constraints": [],
+   "relations": [
+    "APPEARED_IN",
+    "CHARACTER_IN"
+   ],
+   "subjects": 16,
+   "both hold one item's value": 1,
+   "the store holds no value under the name": 15,
+   "same": 1,
+   "several wiki values": 0
+  },
+  "P366": {
+   "label": "has use",
+   "datatype": "wikibase-item",
+   "constraints": [],
+   "relations": [
+    "USAGE_OF",
+    "USED_AS"
+   ],
+   "subjects": 16,
+   "both hold one item's value": 3,
+   "differ": 2,
+   "several wiki values": 0,
+   "the store holds no value under the name": 13,
+   "same": 1
+  },
+  "P1365": {
+   "label": "replaces",
+   "datatype": "wikibase-item",
+   "constraints": [],
+   "relations": [
+    "ABSORBS",
+    "REPLACED",
+    "REPLACES"
+   ],
+   "subjects": 16,
+   "both hold one item's value": 1,
+   "the store holds no value under the name": 15,
+   "same": 1,
+   "several wiki values": 0
+  },
+  "P277": {
+   "label": "programmed in",
+   "datatype": "wikibase-item",
+   "constraints": null,
+   "relations": [
+    "WRITTEN_IN"
+   ],
+   "subjects": 15,
+   "both hold one item's value": 0,
+   "the store holds no value under the name": 15
+  },
+  "P176": {
+   "label": "manufacturer",
+   "datatype": "wikibase-item",
+   "constraints": [],
+   "relations": [
+    "MANUFACTURED_BY",
+    "MANUFACTURER_OF"
+   ],
+   "subjects": 15,
+   "both hold one item's value": 3,
+   "differ": 1,
+   "several wiki values": 0,
+   "the store holds no value under the name": 11,
+   "same": 2,
+   "shared name": 1
+  },
+  "P516": {
+   "label": "powered by",
+   "datatype": "wikibase-item",
+   "constraints": null,
+   "relations": [
+    "POWERED_BY"
+   ],
+   "subjects": 15,
+   "both hold one item's value": 0,
+   "the store holds no value under the name": 15
+  },
+  "P2567": {
+   "label": "amended by",
+   "datatype": "wikibase-item",
+   "constraints": null,
+   "relations": [
+    "AMENDED_BY",
+    "MODIFIED_BY",
+    "REVISED_BY",
+    "UPDATED_BY"
+   ],
+   "subjects": 15,
+   "both hold one item's value": 0,
+   "the store holds no value under the name": 15
+  },
+  "P8738": {
+   "label": "permits",
+   "datatype": "wikibase-item",
+   "constraints": null,
+   "relations": [
+    "ALLOWS",
+    "ENABLES"
+   ],
+   "subjects": 15,
+   "both hold one item's value": 0,
+   "the store holds no value under the name": 15
+  },
+  "P8324": {
+   "label": "funder",
+   "datatype": "wikibase-item",
+   "constraints": null,
+   "relations": [
+    "FINANCED_BY",
+    "FUNDED_BY"
+   ],
+   "subjects": 14,
+   "both hold one item's value": 0,
+   "the store holds no value under the name": 14
+  },
+  "P2378": {
+   "label": "issued by",
+   "datatype": "wikibase-item",
+   "constraints": null,
+   "relations": [
+    "ASSIGNED_BY",
+    "DESIGNATED_BY",
+    "ISSUED_BY"
+   ],
+   "subjects": 14,
+   "both hold one item's value": 0,
+   "the store holds no value under the name": 14
+  },
+  "P1542": {
+   "label": "has effect",
+   "datatype": "wikibase-item",
+   "constraints": null,
+   "relations": [
+    "CAUSED",
+    "CONSEQUENCE_OF",
+    "EFFECT_OF",
+    "LEADS_TO",
+    "LED_TO"
+   ],
+   "subjects": 14,
+   "both hold one item's value": 0,
+   "the store holds no value under the name": 14
+  },
+  "P5136": {
+   "label": "less than",
+   "datatype": "wikibase-item",
+   "constraints": null,
+   "relations": [
+    "LESS_THAN",
+    "SMALLER_THAN"
+   ],
+   "subjects": 12,
+   "both hold one item's value": 0,
+   "the store holds no value under the name": 12
+  },
+  "P812": {
+   "label": "academic major",
+   "datatype": "wikibase-item",
+   "constraints": null,
+   "relations": [
+    "STUDIED"
+   ],
+   "subjects": 12,
+   "both hold one item's value": 0,
+   "the store holds no value under the name": 12
+  },
+  "P1779": {
+   "label": "possible creator",
+   "datatype": "wikibase-item",
+   "constraints": null,
+   "relations": [
+    "ATTRIBUTED_TO"
+   ],
+   "subjects": 11,
+   "both hold one item's value": 0,
+   "the store holds no value under the name": 11
+  },
+  "P467": {
+   "label": "legislated by",
+   "datatype": "wikibase-item",
+   "constraints": null,
+   "relations": [
+    "ADOPTED_BY"
+   ],
+   "subjects": 11,
+   "both hold one item's value": 0,
+   "the store holds no value under the name": 11
+  },
+  "P12913": {
+   "label": "class of object(s) of occurrence",
+   "datatype": "wikibase-item",
+   "constraints": null,
+   "relations": [
+    "ACTS_ON",
+    "USED_ON"
+   ],
+   "subjects": 11,
+   "both hold one item's value": 0,
+   "the store holds no value under the name": 11
+  },
+  "P2283": {
+   "label": "uses",
+   "datatype": "wikibase-item",
+   "constraints": null,
+   "relations": [
+    "USED"
+   ],
+   "subjects": 11,
+   "both hold one item's value": 0,
+   "the store holds no value under the name": 11
+  },
+  "P2561": {
+   "label": "name",
+   "datatype": "monolingualtext",
+   "constraints": null,
+   "relations": [
+    "NAME_OF"
+   ],
+   "subjects": 11,
+   "both hold one item's value": 0,
+   "not compared (datatype)": 11
+  },
+  "P7141": {
+   "label": "musical bars shown",
+   "datatype": "string",
+   "constraints": null,
+   "relations": [
+    "MEASURE_OF"
+   ],
+   "subjects": 11,
+   "both hold one item's value": 0,
+   "not compared (datatype)": 11
+  },
+  "P2632": {
+   "label": "place of detention",
+   "datatype": "wikibase-item",
+   "constraints": [],
+   "relations": [
+    "IMPRISONED_AT",
+    "IMPRISONED_IN",
+    "INCARCERATED_AT"
+   ],
+   "subjects": 10,
+   "both hold one item's value": 5,
+   "same": 4,
+   "several wiki values": 1,
+   "the store holds no value under the name": 5,
+   "differ": 1
+  },
+  "P807": {
+   "label": "separated from",
+   "datatype": "wikibase-item",
+   "constraints": [],
+   "relations": [
+    "SEPARATED_FROM"
+   ],
+   "subjects": 10,
+   "both hold one item's value": 1,
+   "the store holds no value under the name": 9,
+   "same": 1,
+   "several wiki values": 0
+  },
+  "P47": {
+   "label": "shares border with",
+   "datatype": "wikibase-item",
+   "constraints": [],
+   "relations": [
+    "ADJACENT_TO"
+   ],
+   "subjects": 10,
+   "both hold one item's value": 1,
+   "the store holds no value under the name": 9,
+   "differ": 1,
+   "several wiki values": 1
+  },
+  "P2438": {
+   "label": "narrator",
+   "datatype": "wikibase-item",
+   "constraints": [],
+   "relations": [
+    "NARRATED_BY"
+   ],
+   "subjects": 10,
+   "both hold one item's value": 2,
+   "the store holds no value under the name": 8,
+   "same": 1,
+   "several wiki values": 0,
+   "differ": 1
+  },
+  "P121": {
+   "label": "item operated",
+   "datatype": "wikibase-item",
+   "constraints": null,
+   "relations": [
+    "CONTROLS",
+    "OPERATES"
+   ],
+   "subjects": 10,
+   "both hold one item's value": 0,
+   "the store holds no value under the name": 10
+  },
+  "P193": {
+   "label": "main building contractor",
+   "datatype": "wikibase-item",
+   "constraints": [],
+   "relations": [
+    "CONSTRUCTED_BY",
+    "CONTRACTOR_OF"
+   ],
+   "subjects": 10,
+   "both hold one item's value": 1,
+   "the store holds no value under the name": 9,
+   "differ": 1,
+   "several wiki values": 0
+  },
+  "P10672": {
+   "label": "raw material processed",
+   "datatype": "wikibase-item",
+   "constraints": null,
+   "relations": [
+    "CONSUMES"
+   ],
+   "subjects": 9,
+   "both hold one item's value": 0,
+   "the store holds no value under the name": 9
+  },
+  "P1595": {
+   "label": "charge",
+   "datatype": "wikibase-item",
+   "constraints": null,
+   "relations": [
+    "ACCUSATION_OF",
+    "CHARGED_WITH"
+   ],
+   "subjects": 9,
+   "both hold one item's value": 0,
+   "the store holds no value under the name": 9
+  },
+  "P4647": {
+   "label": "location of first performance",
+   "datatype": "wikibase-item",
+   "constraints": [
+    "single best value"
+   ],
+   "relations": [
+    "PREMIERED_AT"
+   ],
+   "subjects": 9,
+   "both hold one item's value": 3,
+   "the store holds no value under the name": 5,
+   "same": 2,
+   "several wiki values": 0,
+   "differ": 1,
+   "shared name": 1
+  },
+  "P1547": {
+   "label": "depends on software",
+   "datatype": "wikibase-item",
+   "constraints": null,
+   "relations": [
+    "DEPENDS_ON",
+    "INTERFACES_WITH",
+    "RUNS_ON"
+   ],
+   "subjects": 9,
+   "both hold one item's value": 0,
+   "the store holds no value under the name": 9
+  },
+  "P8032": {
+   "label": "victim(s)",
+   "datatype": "wikibase-item",
+   "constraints": null,
+   "relations": [
+    "VICTIM_OF"
+   ],
+   "subjects": 9,
+   "both hold one item's value": 0,
+   "the store holds no value under the name": 9
+  },
+  "P466": {
+   "label": "occupant",
+   "datatype": "wikibase-item",
+   "constraints": null,
+   "relations": [
+    "OCCUPIED_BY"
+   ],
+   "subjects": 9,
+   "both hold one item's value": 0,
+   "the store holds no value under the name": 9
+  },
+  "P2634": {
+   "label": "model",
+   "datatype": "wikibase-item",
+   "constraints": null,
+   "relations": [
+    "MODEL_OF"
+   ],
+   "subjects": 9,
+   "both hold one item's value": 0,
+   "the store holds no value under the name": 9
+  },
+  "P113": {
+   "label": "airline hub",
+   "datatype": "wikibase-item",
+   "constraints": [],
+   "relations": [
+    "HUB_OF"
+   ],
+   "subjects": 9,
+   "both hold one item's value": 5,
+   "shared name": 1,
+   "same": 4,
+   "several wiki values": 0,
+   "the store holds no value under the name": 3,
+   "differ": 1
+  },
+  "P10476": {
+   "label": "identifies",
+   "datatype": "wikibase-item",
+   "constraints": null,
+   "relations": [
+    "DETERMINES",
+    "IDENTIFIES"
+   ],
+   "subjects": 9,
+   "both hold one item's value": 0,
+   "the store holds no value under the name": 9
+  },
+  "P10645": {
+   "label": "reports to",
+   "datatype": "wikibase-item",
+   "constraints": null,
+   "relations": [
+    "REPORTS_TO"
+   ],
+   "subjects": 8,
+   "both hold one item's value": 0,
+   "the store holds no value under the name": 8
+  },
+  "P608": {
+   "label": "exhibition history",
+   "datatype": "wikibase-item",
+   "constraints": [],
+   "relations": [
+    "DISPLAYED_AT",
+    "EXHIBITED_AT"
+   ],
+   "subjects": 8,
+   "both hold one item's value": 1,
+   "differ": 1,
+   "several wiki values": 0,
+   "the store holds no value under the name": 7
+  },
+  "P1534": {
+   "label": "end cause",
+   "datatype": "wikibase-item",
+   "constraints": null,
+   "relations": [
+    "ENDED_BY"
+   ],
+   "subjects": 8,
+   "both hold one item's value": 0,
+   "the store holds no value under the name": 8
+  },
+  "P5202": {
+   "label": "adapted by",
+   "datatype": "wikibase-item",
+   "constraints": null,
+   "relations": [
+    "ARRANGED_BY"
+   ],
+   "subjects": 8,
+   "both hold one item's value": 0,
+   "the store holds no value under the name": 8
+  },
+  "P3320": {
+   "label": "board member",
+   "datatype": "wikibase-item",
+   "constraints": null,
+   "relations": [
+    "BOARD_MEMBER_OF"
+   ],
+   "subjects": 8,
+   "both hold one item's value": 0,
+   "the store holds no value under the name": 8
+  },
+  "P10695": {
+   "label": "introduced in",
+   "datatype": "wikibase-item",
+   "constraints": null,
+   "relations": [
+    "FIRST_APPEARED_IN",
+    "INTRODUCED_IN"
+   ],
+   "subjects": 8,
+   "both hold one item's value": 0,
+   "the store holds no value under the name": 8
+  },
+  "P1431": {
+   "label": "executive producer",
+   "datatype": "wikibase-item",
+   "constraints": [],
+   "relations": [
+    "EXECUTIVE_PRODUCER",
+    "EXECUTIVE_PRODUCER_OF"
+   ],
+   "subjects": 8,
+   "both hold one item's value": 4,
+   "same": 4,
+   "several wiki values": 0,
+   "the store holds no value under the name": 4
+  },
+  "P636": {
+   "label": "route of administration",
+   "datatype": "wikibase-item",
+   "constraints": null,
+   "relations": [
+    "ROUTE_OF_ADMINISTRATION"
+   ],
+   "subjects": 7,
+   "both hold one item's value": 0,
+   "the store holds no value under the name": 7
+  },
+  "P177": {
+   "label": "crosses",
+   "datatype": "wikibase-item",
+   "constraints": [],
+   "relations": [
+    "CROSSES"
+   ],
+   "subjects": 7,
+   "both hold one item's value": 5,
+   "shared name": 1,
+   "same": 3,
+   "several wiki values": 0,
+   "differ": 1,
+   "more words": 1,
+   "the store holds no value under the name": 1
+  },
+  "P488": {
+   "label": "chairman",
+   "datatype": "wikibase-item",
+   "constraints": [],
+   "relations": [
+    "CHAIRMAN_OF"
+   ],
+   "subjects": 7,
+   "both hold one item's value": 1,
+   "the store holds no value under the name": 6,
+   "differ": 1,
+   "several wiki values": 0
+  },
+  "P35": {
+   "label": "head of state",
+   "datatype": "wikibase-item",
+   "constraints": [
+    "single best value"
+   ],
+   "relations": [
+    "HEAD_OF_STATE",
+    "HEAD_OF_STATE_OF",
+    "MONARCH",
+    "MONARCH_OF"
+   ],
+   "subjects": 7,
+   "both hold one item's value": 3,
+   "the store holds no value under the name": 4,
+   "same": 1,
+   "several wiki values": 0,
+   "differ": 2
+  },
+  "P459": {
+   "label": "determination method or standard",
+   "datatype": "wikibase-item",
+   "constraints": null,
+   "relations": [
+    "DETERMINED_BY"
+   ],
+   "subjects": 7,
+   "both hold one item's value": 0,
+   "the store holds no value under the name": 7
+  },
+  "P3095": {
+   "label": "practiced by",
+   "datatype": "wikibase-item",
+   "constraints": null,
+   "relations": [
+    "IMPLEMENTED_BY"
+   ],
+   "subjects": 7,
+   "both hold one item's value": 0,
+   "the store holds no value under the name": 7
+  },
+  "P1411": {
+   "label": "nominated for",
+   "datatype": "wikibase-item",
+   "constraints": [],
+   "relations": [
+    "SHORTLISTED_FOR"
+   ],
+   "subjects": 7,
+   "both hold one item's value": 2,
+   "the store holds no value under the name": 4,
+   "differ": 1,
+   "several wiki values": 0,
+   "same": 1,
+   "shared name": 1
+  },
+  "P6291": {
+   "label": "advertises",
+   "datatype": "wikibase-item",
+   "constraints": null,
+   "relations": [
+    "CAMPAIGNS_FOR",
+    "PROMOTES"
+   ],
+   "subjects": 6,
+   "both hold one item's value": 0,
+   "the store holds no value under the name": 6
+  },
+  "P1817": {
+   "label": "addressee",
+   "datatype": "wikibase-item",
+   "constraints": [],
+   "relations": [
+    "ADDRESSED_TO",
+    "SENT_TO"
+   ],
+   "subjects": 6,
+   "both hold one item's value": 1,
+   "the store holds no value under the name": 5,
+   "same": 1,
+   "several wiki values": 0
+  },
+  "P9883": {
+   "label": "created for",
+   "datatype": "wikibase-item",
+   "constraints": null,
+   "relations": [
+    "CREATED_FOR",
+    "PRODUCED_FOR"
+   ],
+   "subjects": 6,
+   "both hold one item's value": 0,
+   "the store holds no value under the name": 6
+  },
+  "P12328": {
+   "label": "simulates",
+   "datatype": "wikibase-item",
+   "constraints": [],
+   "relations": [
+    "IMITATES",
+    "MIMICS"
+   ],
+   "subjects": 6,
+   "both hold one item's value": 1,
+   "the store holds no value under the name": 5,
+   "differ": 1,
+   "several wiki values": 0
+  },
+  "P5642": {
+   "label": "risk factor",
+   "datatype": "wikibase-item",
+   "constraints": null,
+   "relations": [
+    "RISK_FACTOR",
+    "RISK_FACTOR_OF"
+   ],
+   "subjects": 6,
+   "both hold one item's value": 0,
+   "the store holds no value under the name": 6
+  },
+  "P8111": {
+   "label": "recommended unit of measurement",
+   "datatype": "wikibase-item",
+   "constraints": [],
+   "relations": [
+    "MEASURED_IN"
+   ],
+   "subjects": 6,
+   "both hold one item's value": 1,
+   "the store holds no value under the name": 5,
+   "differ": 1,
+   "several wiki values": 0
+  },
+  "P767": {
+   "label": "contributor to the creative work or subject",
+   "datatype": "wikibase-item",
+   "constraints": null,
+   "relations": [
+    "ASSISTANT_OF"
+   ],
+   "subjects": 6,
+   "both hold one item's value": 0,
+   "the store holds no value under the name": 6
+  },
+  "P669": {
+   "label": "located on street",
+   "datatype": "wikibase-item",
+   "constraints": null,
+   "relations": [
+    "ROUTE_OF"
+   ],
+   "subjects": 6,
+   "both hold one item's value": 0,
+   "the store holds no value under the name": 6
+  },
+  "P66": {
+   "label": "ancestral home",
+   "datatype": "wikibase-item",
+   "constraints": null,
+   "relations": [
+    "ANCESTRAL_HOMELAND_OF"
+   ],
+   "subjects": 6,
+   "both hold one item's value": 0,
+   "the store holds no value under the name": 6
+  },
+  "P737": {
+   "label": "influenced by",
+   "datatype": "wikibase-item",
+   "constraints": null,
+   "relations": [
+    "INFORMED_BY"
+   ],
+   "subjects": 5,
+   "both hold one item's value": 0,
+   "the store holds no value under the name": 5
+  },
+  "P1813": {
+   "label": "short name",
+   "datatype": "monolingualtext",
+   "constraints": null,
+   "relations": [
+    "ABBREVIATION_OF"
+   ],
+   "subjects": 5,
+   "both hold one item's value": 0,
+   "not compared (datatype)": 5
+  },
+  "P1449": {
+   "label": "nickname",
+   "datatype": "monolingualtext",
+   "constraints": null,
+   "relations": [
+    "NICKNAME_OF"
+   ],
+   "subjects": 5,
+   "both hold one item's value": 0,
+   "not compared (datatype)": 5
+  },
+  "P2579": {
+   "label": "studied by",
+   "datatype": "wikibase-item",
+   "constraints": null,
+   "relations": [
+    "RESEARCHED_BY"
+   ],
+   "subjects": 5,
+   "both hold one item's value": 0,
+   "the store holds no value under the name": 5
+  },
+  "P610": {
+   "label": "highest point",
+   "datatype": "wikibase-item",
+   "constraints": null,
+   "relations": [
+    "HIGHEST_POINT_OF"
+   ],
+   "subjects": 5,
+   "both hold one item's value": 0,
+   "the store holds no value under the name": 5
+  },
+  "P1875": {
+   "label": "represented by",
+   "datatype": "wikibase-item",
+   "constraints": null,
+   "relations": [
+    "REPRESENTED_BY",
+    "SIGNED_TO"
+   ],
+   "subjects": 5,
+   "both hold one item's value": 0,
+   "the store holds no value under the name": 5
+  },
+  "P10630": {
+   "label": "medically indicated in case of",
+   "datatype": "wikibase-item",
+   "constraints": null,
+   "relations": [
+    "INDICATION_OF"
+   ],
+   "subjects": 5,
+   "both hold one item's value": 0,
+   "the store holds no value under the name": 5
+  },
+  "P3189": {
+   "label": "innervated by",
+   "datatype": "wikibase-item",
+   "constraints": [],
+   "relations": [
+    "INNERVATED_BY"
+   ],
+   "subjects": 5,
+   "both hold one item's value": 2,
+   "the store holds no value under the name": 3,
+   "same": 2,
+   "several wiki values": 1
+  },
+  "P674": {
+   "label": "characters",
+   "datatype": "wikibase-item",
+   "constraints": null,
+   "relations": [
+    "MAIN_CHARACTER_OF",
+    "PROTAGONIST_OF"
+   ],
+   "subjects": 5,
+   "both hold one item's value": 0,
+   "the store holds no value under the name": 5
+  },
+  "P4101": {
+   "label": "thesis submitted to",
+   "datatype": "wikibase-item",
+   "constraints": null,
+   "relations": [
+    "SUBMITTED_TO"
+   ],
+   "subjects": 5,
+   "both hold one item's value": 0,
+   "the store holds no value under the name": 5
+  },
+  "P4428": {
+   "label": "implementation of",
+   "datatype": "wikibase-item",
+   "constraints": null,
+   "relations": [
+    "IMPLEMENTS"
+   ],
+   "subjects": 5,
+   "both hold one item's value": 0,
+   "the store holds no value under the name": 5
+  },
+  "P115": {
+   "label": "home venue",
+   "datatype": "wikibase-item",
+   "constraints": null,
+   "relations": [
+    "PERFORMED_AT"
+   ],
+   "subjects": 5,
+   "both hold one item's value": 0,
+   "the store holds no value under the name": 5
+  },
+  "P3075": {
+   "label": "official religion",
+   "datatype": "wikibase-item",
+   "constraints": [],
+   "relations": [
+    "STATE_RELIGION_OF"
+   ],
+   "subjects": 5,
+   "both hold one item's value": 3,
+   "the store holds no value under the name": 2,
+   "same": 2,
+   "several wiki values": 0,
+   "differ": 1
+  },
+  "P2522": {
+   "label": "competition won",
+   "datatype": "wikibase-item",
+   "constraints": null,
+   "relations": [
+    "WON_EVENT"
+   ],
+   "subjects": 4,
+   "both hold one item's value": 0,
+   "the store holds no value under the name": 4
+  },
+  "P585": {
+   "label": "point in time",
+   "datatype": "time",
+   "constraints": [
+    "single value"
+   ],
+   "relations": [
+    "DATE_OF",
+    "OCCURRED_ON"
+   ],
+   "subjects": 4,
+   "both hold one item's value": 4,
+   "differ": 3,
+   "several wiki values": 0,
+   "same": 1
+  },
+  "P1034": {
+   "label": "main food source",
+   "datatype": "wikibase-item",
+   "constraints": null,
+   "relations": [
+    "FOOD_SOURCE_OF"
+   ],
+   "subjects": 4,
+   "both hold one item's value": 0,
+   "the store holds no value under the name": 4
+  },
+  "P790": {
+   "label": "approved by",
+   "datatype": "wikibase-item",
+   "constraints": null,
+   "relations": [
+    "APPROVED_BY"
+   ],
+   "subjects": 4,
+   "both hold one item's value": 0,
+   "the store holds no value under the name": 4
+  },
+  "P157": {
+   "label": "killed by",
+   "datatype": "wikibase-item",
+   "constraints": null,
+   "relations": [
+    "ASSASSINATED_BY",
+    "KILLED_BY"
+   ],
+   "subjects": 4,
+   "both hold one item's value": 0,
+   "the store holds no value under the name": 4
+  },
+  "P726": {
+   "label": "candidate",
+   "datatype": "wikibase-item",
+   "constraints": null,
+   "relations": [
+    "CANDIDATE_OF"
+   ],
+   "subjects": 4,
+   "both hold one item's value": 0,
+   "the store holds no value under the name": 4
+  },
+  "P8739": {
+   "label": "prohibits",
+   "datatype": "wikibase-item",
+   "constraints": null,
+   "relations": [
+    "FORBIDS",
+    "PROHIBITS"
+   ],
+   "subjects": 4,
+   "both hold one item's value": 0,
+   "the store holds no value under the name": 4
+  },
+  "P826": {
+   "label": "tonality",
+   "datatype": "wikibase-item",
+   "constraints": null,
+   "relations": [
+    "KEY_OF"
+   ],
+   "subjects": 4,
+   "both hold one item's value": 0,
+   "the store holds no value under the name": 4
+  },
+  "P400": {
+   "label": "platform",
+   "datatype": "wikibase-item",
+   "constraints": [],
+   "relations": [
+    "PLATFORM_OF"
+   ],
+   "subjects": 4,
+   "both hold one item's value": 1,
+   "differ": 1,
+   "several wiki values": 0,
+   "the store holds no value under the name": 3
+  },
+  "P1891": {
+   "label": "signatory",
+   "datatype": "wikibase-item",
+   "constraints": [],
+   "relations": [
+    "SIGNATORY_OF"
+   ],
+   "subjects": 4,
+   "both hold one item's value": 1,
+   "same": 1,
+   "several wiki values": 0,
+   "the store holds no value under the name": 3
+  },
+  "P126": {
+   "label": "maintained by",
+   "datatype": "wikibase-item",
+   "constraints": null,
+   "relations": [
+    "ADMINISTERED_BY",
+    "MAINTAINED_BY"
+   ],
+   "subjects": 4,
+   "both hold one item's value": 0,
+   "the store holds no value under the name": 4
+  },
+  "P3602": {
+   "label": "candidacy in election",
+   "datatype": "wikibase-item",
+   "constraints": [],
+   "relations": [
+    "CANDIDATE_IN"
+   ],
+   "subjects": 4,
+   "both hold one item's value": 2,
+   "differ": 2,
+   "several wiki values": 1,
+   "the store holds no value under the name": 2
+  },
+  "P421": {
+   "label": "located in time zone",
+   "datatype": "wikibase-item",
+   "constraints": [],
+   "relations": [
+    "TIMEZONE_OF"
+   ],
+   "subjects": 4,
+   "both hold one item's value": 1,
+   "the store holds no value under the name": 3,
+   "differ": 1,
+   "several wiki values": 0
+  },
+  "P1071": {
+   "label": "location of creation",
+   "datatype": "wikibase-item",
+   "constraints": null,
+   "relations": [
+    "COMPOSED_AT",
+    "RECORDED_IN"
+   ],
+   "subjects": 4,
+   "both hold one item's value": 0,
+   "the store holds no value under the name": 4
+  },
+  "P6531": {
+   "label": "observed in",
+   "datatype": "wikibase-item",
+   "constraints": null,
+   "relations": [
+    "OBSERVED_IN"
+   ],
+   "subjects": 4,
+   "both hold one item's value": 0,
+   "the store holds no value under the name": 4
+  },
+  "P710": {
+   "label": "participant",
+   "datatype": "wikibase-item",
+   "constraints": null,
+   "relations": [
+    "EVENT_PARTICIPANT",
+    "PARTICIPANT_OF",
+    "SUSPECT_OF"
+   ],
+   "subjects": 4,
+   "both hold one item's value": 0,
+   "the store holds no value under the name": 4
+  },
+  "P1318": {
+   "label": "proved by",
+   "datatype": "wikibase-item",
+   "constraints": [],
+   "relations": [
+    "PROVED_BY"
+   ],
+   "subjects": 4,
+   "both hold one item's value": 1,
+   "same": 1,
+   "several wiki values": 0,
+   "the store holds no value under the name": 3
+  },
+  "P8004": {
+   "label": "ordered by",
+   "datatype": "wikibase-item",
+   "constraints": null,
+   "relations": [
+    "ORDERED_BY"
+   ],
+   "subjects": 4,
+   "both hold one item's value": 0,
+   "the store holds no value under the name": 4
+  },
+  "P414": {
+   "label": "stock exchange",
+   "datatype": "wikibase-item",
+   "constraints": [],
+   "relations": [
+    "LISTED_ON"
+   ],
+   "subjects": 4,
+   "both hold one item's value": 4,
+   "differ": 1,
+   "several wiki values": 1,
+   "same": 3
+  },
+  "P816": {
+   "label": "decays to",
+   "datatype": "wikibase-item",
+   "constraints": null,
+   "relations": [
+    "DECAYS_TO"
+   ],
+   "subjects": 4,
+   "both hold one item's value": 0,
+   "the store holds no value under the name": 4
+  },
+  "P3301": {
+   "label": "broadcast by",
+   "datatype": "wikibase-item",
+   "constraints": null,
+   "relations": [
+    "BROADCAST_BY"
+   ],
+   "subjects": 3,
+   "both hold one item's value": 0,
+   "the store holds no value under the name": 3
+  },
+  "P580": {
+   "label": "start time",
+   "datatype": "time",
+   "constraints": null,
+   "relations": [
+    "BEGAN",
+    "JOINED",
+    "STARTED_IN"
+   ],
+   "subjects": 3,
+   "both hold one item's value": 0,
+   "the store holds no value under the name": 3
+  },
+  "P3113": {
+   "label": "does not have part",
+   "datatype": "wikibase-item",
+   "constraints": null,
+   "relations": [
+    "DOES_NOT_HAVE_PART",
+    "LACKS"
+   ],
+   "subjects": 3,
+   "both hold one item's value": 0,
+   "the store holds no value under the name": 3
+  },
+  "P1598": {
+   "label": "consecrator",
+   "datatype": "wikibase-item",
+   "constraints": [],
+   "relations": [
+    "CONSECRATED_BY"
+   ],
+   "subjects": 3,
+   "both hold one item's value": 1,
+   "the store holds no value under the name": 2,
+   "same": 1,
+   "several wiki values": 0
+  },
+  "P6563": {
+   "label": "key performance indicator",
+   "datatype": "wikibase-item",
+   "constraints": null,
+   "relations": [
+    "INDICATOR_OF"
+   ],
+   "subjects": 3,
+   "both hold one item's value": 0,
+   "the store holds no value under the name": 3
+  },
+  "P2302": {
+   "label": "property constraint",
+   "datatype": "wikibase-item",
+   "constraints": null,
+   "relations": [
+    "CONSTRAINT_OF"
+   ],
+   "subjects": 3,
+   "both hold one item's value": 0,
+   "the store holds no value under the name": 3
+  },
+  "P37": {
+   "label": "official language",
+   "datatype": "wikibase-item",
+   "constraints": [],
+   "relations": [
+    "OFFICIAL_LANGUAGE_OF"
+   ],
+   "subjects": 3,
+   "both hold one item's value": 1,
+   "the store holds no value under the name": 2,
+   "same": 1,
+   "several wiki values": 0
+  },
+  "P3094": {
+   "label": "develops from",
+   "datatype": "wikibase-item",
+   "constraints": null,
+   "relations": [
+    "DEVELOPED_FROM",
+    "DEVELOPS_FROM"
+   ],
+   "subjects": 3,
+   "both hold one item's value": 0,
+   "the store holds no value under the name": 3
+  },
+  "P12795": {
+   "label": "showrunner",
+   "datatype": "wikibase-item",
+   "constraints": null,
+   "relations": [
+    "SHOWRUNNER_OF"
+   ],
+   "subjects": 3,
+   "both hold one item's value": 0,
+   "the store holds no value under the name": 3
+  },
+  "P4967": {
+   "label": "prerequisite",
+   "datatype": "wikibase-item",
+   "constraints": null,
+   "relations": [
+    "NEEDS"
+   ],
+   "subjects": 3,
+   "both hold one item's value": 0,
+   "the store holds no value under the name": 3
+  },
+  "P5832": {
+   "label": "political coalition",
+   "datatype": "wikibase-item",
+   "constraints": null,
+   "relations": [
+    "ALLIANCE_OF",
+    "COALITION_OF"
+   ],
+   "subjects": 3,
+   "both hold one item's value": 0,
+   "the store holds no value under the name": 3
+  },
+  "P2094": {
+   "label": "competition class",
+   "datatype": "wikibase-item",
+   "constraints": [],
+   "relations": [
+    "QUALIFIES_FOR"
+   ],
+   "subjects": 3,
+   "both hold one item's value": 1,
+   "the store holds no value under the name": 2,
+   "differ": 1,
+   "several wiki values": 1
+  },
+  "P5707": {
+   "label": "samples from work",
+   "datatype": "wikibase-item",
+   "constraints": null,
+   "relations": [
+    "SAMPLES"
+   ],
+   "subjects": 3,
+   "both hold one item's value": 0,
+   "the store holds no value under the name": 3
+  },
+  "P1716": {
+   "label": "brand",
+   "datatype": "wikibase-item",
+   "constraints": null,
+   "relations": [
+    "BRAND_OF"
+   ],
+   "subjects": 3,
+   "both hold one item's value": 0,
+   "the store holds no value under the name": 3
+  },
+  "P1171": {
+   "label": "approximation algorithm",
+   "datatype": "wikibase-item",
+   "constraints": null,
+   "relations": [
+    "APPROXIMATED_BY"
+   ],
+   "subjects": 3,
+   "both hold one item's value": 0,
+   "the store holds no value under the name": 3
+  },
+  "P1462": {
+   "label": "standards body",
+   "datatype": "wikibase-item",
+   "constraints": null,
+   "relations": [
+    "STANDARDIZED_BY"
+   ],
+   "subjects": 3,
+   "both hold one item's value": 0,
+   "the store holds no value under the name": 3
+  },
+  "P2675": {
+   "label": "reply to",
+   "datatype": "wikibase-item",
+   "constraints": null,
+   "relations": [
+    "RESPONDS_TO"
+   ],
+   "subjects": 3,
+   "both hold one item's value": 0,
+   "the store holds no value under the name": 3
+  },
+  "P282": {
+   "label": "writing system",
+   "datatype": "wikibase-item",
+   "constraints": [],
+   "relations": [
+    "WRITING_SYSTEM_OF"
+   ],
+   "subjects": 3,
+   "both hold one item's value": 3,
+   "differ": 2,
+   "several wiki values": 1,
+   "same": 1
+  },
+  "P5972": {
+   "label": "translation",
+   "datatype": "wikibase-sense",
+   "constraints": null,
+   "relations": [
+    "TRANSLATION_OF"
+   ],
+   "subjects": 3,
+   "both hold one item's value": 0,
+   "not compared (datatype)": 3
+  },
+  "P1060": {
+   "label": "disease transmission process",
+   "datatype": "wikibase-item",
+   "constraints": null,
+   "relations": [
+    "TRANSMITTED_BY"
+   ],
+   "subjects": 3,
+   "both hold one item's value": 0,
+   "the store holds no value under the name": 3
+  },
+  "P2360": {
+   "label": "intended public",
+   "datatype": "wikibase-item",
+   "constraints": null,
+   "relations": [
+    "INTENDED_AUDIENCE",
+    "INTENDED_AUDIENCE_OF"
+   ],
+   "subjects": 3,
+   "both hold one item's value": 0,
+   "the store holds no value under the name": 2,
+   "shared name": 1
+  },
+  "P2159": {
+   "label": "computes solution to",
+   "datatype": "wikibase-item",
+   "constraints": null,
+   "relations": [
+    "ALGORITHM_FOR",
+    "SOLVES"
+   ],
+   "subjects": 3,
+   "both hold one item's value": 0,
+   "the store holds no value under the name": 3
+  },
+  "P4043": {
+   "label": "emulates",
+   "datatype": "wikibase-item",
+   "constraints": null,
+   "relations": [
+    "EMULATES"
+   ],
+   "subjects": 3,
+   "both hold one item's value": 0,
+   "the store holds no value under the name": 3
+  },
+  "P399": {
+   "label": "companion of",
+   "datatype": "wikibase-item",
+   "constraints": null,
+   "relations": [
+    "COMPANION_OF"
+   ],
+   "subjects": 3,
+   "both hold one item's value": 0,
+   "the store holds no value under the name": 3
+  },
+  "P702": {
+   "label": "encoded by",
+   "datatype": "wikibase-item",
+   "constraints": [],
+   "relations": [
+    "ENCODED_BY"
+   ],
+   "subjects": 3,
+   "both hold one item's value": 1,
+   "shared name": 1,
+   "the store holds no value under the name": 1,
+   "more words": 1,
+   "several wiki values": 1
+  },
+  "P2388": {
+   "label": "position held by head of the organization",
+   "datatype": "wikibase-item",
+   "constraints": null,
+   "relations": [
+    "OVERSEEN_BY"
+   ],
+   "subjects": 3,
+   "both hold one item's value": 0,
+   "the store holds no value under the name": 3
+  },
+  "P11811": {
+   "label": "beforehand owned by",
+   "datatype": "wikibase-item",
+   "constraints": null,
+   "relations": [
+    "PREVIOUSLY_OWNED_BY",
+    "PURCHASED_FROM"
+   ],
+   "subjects": 2,
+   "both hold one item's value": 0,
+   "the store holds no value under the name": 2
+  },
+  "P2079": {
+   "label": "fabrication method",
+   "datatype": "wikibase-item",
+   "constraints": null,
+   "relations": [
+    "CONSTRUCTION_METHOD_OF",
+    "OBTAINED_BY"
+   ],
+   "subjects": 2,
+   "both hold one item's value": 0,
+   "the store holds no value under the name": 2
+  },
+  "P398": {
+   "label": "child astronomical body",
+   "datatype": "wikibase-item",
+   "constraints": null,
+   "relations": [
+    "ORBITED_BY"
+   ],
+   "subjects": 2,
+   "both hold one item's value": 0,
+   "the store holds no value under the name": 2
+  },
+  "P1344": {
+   "label": "participant in",
+   "datatype": "wikibase-item",
+   "constraints": null,
+   "relations": [
+    "PARTICIPANT_IN"
+   ],
+   "subjects": 2,
+   "both hold one item's value": 0,
+   "the store holds no value under the name": 2
+  },
+  "P12457": {
+   "label": "invariant under",
+   "datatype": "wikibase-item",
+   "constraints": null,
+   "relations": [
+    "INVARIANT_UNDER"
+   ],
+   "subjects": 2,
+   "both hold one item's value": 0,
+   "the store holds no value under the name": 2
+  },
+  "P9731": {
+   "label": "announced at",
+   "datatype": "wikibase-item",
+   "constraints": null,
+   "relations": [
+    "ANNOUNCED_AT"
+   ],
+   "subjects": 2,
+   "both hold one item's value": 0,
+   "the store holds no value under the name": 2
+  },
+  "P2048": {
+   "label": "height",
+   "datatype": "quantity",
+   "constraints": null,
+   "relations": [
+    "HEIGHT"
+   ],
+   "subjects": 2,
+   "both hold one item's value": 0,
+   "not compared (datatype)": 2
+  },
+  "P195": {
+   "label": "collection",
+   "datatype": "wikibase-item",
+   "constraints": null,
+   "relations": [
+    "COLLECTION_OF"
+   ],
+   "subjects": 2,
+   "both hold one item's value": 0,
+   "the store holds no value under the name": 2
+  },
+  "P1593": {
+   "label": "legal counsel",
+   "datatype": "wikibase-item",
+   "constraints": null,
+   "relations": [
+    "ATTORNEY_OF",
+    "DEFENDER_OF"
+   ],
+   "subjects": 2,
+   "both hold one item's value": 0,
+   "the store holds no value under the name": 2
+  },
+  "P859": {
+   "label": "sponsor",
+   "datatype": "wikibase-item",
+   "constraints": null,
+   "relations": [
+    "SPONSOR_OF"
+   ],
+   "subjects": 2,
+   "both hold one item's value": 0,
+   "the store holds no value under the name": 2
+  },
+  "P4353": {
+   "label": "nominated by",
+   "datatype": "wikibase-item",
+   "constraints": null,
+   "relations": [
+    "NOMINATED_BY"
+   ],
+   "subjects": 2,
+   "both hold one item's value": 0,
+   "the store holds no value under the name": 2
+  },
+  "P2715": {
+   "label": "elected in",
+   "datatype": "wikibase-item",
+   "constraints": null,
+   "relations": [
+    "ELECTED_IN",
+    "RE_ELECTED_IN"
+   ],
+   "subjects": 2,
+   "both hold one item's value": 0,
+   "the store holds no value under the name": 2
+  },
+  "P568": {
+   "label": "overlies",
+   "datatype": "wikibase-item",
+   "constraints": [],
+   "relations": [
+    "OVERLIES"
+   ],
+   "subjects": 2,
+   "both hold one item's value": 1,
+   "more words": 1,
+   "several wiki values": 0,
+   "the store holds no value under the name": 1
+  },
+  "P725": {
+   "label": "voice actor",
+   "datatype": "wikibase-item",
+   "constraints": null,
+   "relations": [
+    "VOICED_BY"
+   ],
+   "subjects": 2,
+   "both hold one item's value": 0,
+   "the store holds no value under the name": 2
+  },
+  "P1433": {
+   "label": "published in",
+   "datatype": "wikibase-item",
+   "constraints": [],
+   "relations": [
+    "PUBLISHED_IN"
+   ],
+   "subjects": 2,
+   "both hold one item's value": 1,
+   "the store holds no value under the name": 1,
+   "differ": 1,
+   "several wiki values": 0
+  },
+  "P547": {
+   "label": "commemorates",
+   "datatype": "wikibase-item",
+   "constraints": null,
+   "relations": [
+    "COMMEMORATES",
+    "MARKS"
+   ],
+   "subjects": 2,
+   "both hold one item's value": 0,
+   "the store holds no value under the name": 2
+  },
+  "P4661": {
+   "label": "reservoir created",
+   "datatype": "wikibase-item",
+   "constraints": null,
+   "relations": [
+    "FORMS"
+   ],
+   "subjects": 2,
+   "both hold one item's value": 0,
+   "the store holds no value under the name": 2
+  },
+  "P688": {
+   "label": "encodes",
+   "datatype": "wikibase-item",
+   "constraints": null,
+   "relations": [
+    "ENCODES"
+   ],
+   "subjects": 2,
+   "both hold one item's value": 0,
+   "the store holds no value under the name": 2
+  },
+  "P1809": {
+   "label": "choreographer",
+   "datatype": "wikibase-item",
+   "constraints": [],
+   "relations": [
+    "CHOREOGRAPHED_BY"
+   ],
+   "subjects": 2,
+   "both hold one item's value": 1,
+   "the store holds no value under the name": 1,
+   "same": 1,
+   "several wiki values": 0
+  },
+  "P2135": {
+   "label": "total exports",
+   "datatype": "quantity",
+   "constraints": null,
+   "relations": [
+    "EXPORTS"
+   ],
+   "subjects": 2,
+   "both hold one item's value": 0,
+   "not compared (datatype)": 2
+  },
+  "P3452": {
+   "label": "inferred from",
+   "datatype": "wikibase-item",
+   "constraints": null,
+   "relations": [
+    "INFERRED_FROM"
+   ],
+   "subjects": 2,
+   "both hold one item's value": 0,
+   "the store holds no value under the name": 2
+  },
+  "P4908": {
+   "label": "season",
+   "datatype": "wikibase-item",
+   "constraints": null,
+   "relations": [
+    "SEASON_OF"
+   ],
+   "subjects": 2,
+   "both hold one item's value": 0,
+   "the store holds no value under the name": 2
+  },
+  "P1620": {
+   "label": "plaintiff",
+   "datatype": "wikibase-item",
+   "constraints": null,
+   "relations": [
+    "ACCUSER_OF",
+    "CLAIMANT_OF"
+   ],
+   "subjects": 2,
+   "both hold one item's value": 0,
+   "the store holds no value under the name": 2
+  },
+  "P10449": {
+   "label": "trained by",
+   "datatype": "wikibase-item",
+   "constraints": null,
+   "relations": [
+    "TRAINED_BY"
+   ],
+   "subjects": 2,
+   "both hold one item's value": 0,
+   "the store holds no value under the name": 2
+  },
+  "P2881": {
+   "label": "promoted",
+   "datatype": "wikibase-item",
+   "constraints": null,
+   "relations": [
+    "PROMOTED"
+   ],
+   "subjects": 2,
+   "both hold one item's value": 0,
+   "the store holds no value under the name": 2
+  },
+  "P501": {
+   "label": "enclave within",
+   "datatype": "wikibase-item",
+   "constraints": null,
+   "relations": [
+    "SURROUNDED_BY"
+   ],
+   "subjects": 2,
+   "both hold one item's value": 0,
+   "the store holds no value under the name": 2
+  },
+  "P6439": {
+   "label": "has lyrics",
+   "datatype": "wikibase-item",
+   "constraints": null,
+   "relations": [
+    "TEXT_OF"
+   ],
+   "subjects": 2,
+   "both hold one item's value": 0,
+   "the store holds no value under the name": 2
+  },
+  "P10228": {
+   "label": "facilitates flow of",
+   "datatype": "wikibase-item",
+   "constraints": null,
+   "relations": [
+    "TRANSPORTS"
+   ],
+   "subjects": 2,
+   "both hold one item's value": 0,
+   "the store holds no value under the name": 2
+  },
+  "P371": {
+   "label": "presenter",
+   "datatype": "wikibase-item",
+   "constraints": [],
+   "relations": [
+    "HOSTED_BY"
+   ],
+   "subjects": 2,
+   "both hold one item's value": 1,
+   "the store holds no value under the name": 1,
+   "same": 1,
+   "several wiki values": 0
+  },
+  "P85": {
+   "label": "anthem",
+   "datatype": "wikibase-item",
+   "constraints": [
+    "single value"
+   ],
+   "relations": [
+    "ANTHEM_OF"
+   ],
+   "subjects": 2,
+   "both hold one item's value": 1,
+   "same": 1,
+   "several wiki values": 0,
+   "the store holds no value under the name": 1
+  },
+  "P10408": {
+   "label": "created during",
+   "datatype": "wikibase-item",
+   "constraints": null,
+   "relations": [
+    "CREATED_DURING"
+   ],
+   "subjects": 2,
+   "both hold one item's value": 0,
+   "the store holds no value under the name": 2
+  },
+  "P1050": {
+   "label": "medical condition",
+   "datatype": "wikibase-item",
+   "constraints": [],
+   "relations": [
+    "DISEASE_OF",
+    "ILLNESS_OF"
+   ],
+   "subjects": 2,
+   "both hold one item's value": 1,
+   "the store holds no value under the name": 1,
+   "differ": 1,
+   "several wiki values": 0
+  },
+  "P607": {
+   "label": "participated in conflict",
+   "datatype": "wikibase-item",
+   "constraints": null,
+   "relations": [
+    "CONFLICT_OF",
+    "IN_CONFLICT"
+   ],
+   "subjects": 2,
+   "both hold one item's value": 0,
+   "the store holds no value under the name": 2
+  },
+  "P750": {
+   "label": "distributed by",
+   "datatype": "wikibase-item",
+   "constraints": [],
+   "relations": [
+    "DISTRIBUTED_BY"
+   ],
+   "subjects": 2,
+   "both hold one item's value": 1,
+   "more words": 1,
+   "several wiki values": 0,
+   "the store holds no value under the name": 1
+  },
+  "P13359": {
+   "label": "items classified",
+   "datatype": "wikibase-item",
+   "constraints": null,
+   "relations": [
+    "CLASSIFIES"
+   ],
+   "subjects": 2,
+   "both hold one item's value": 0,
+   "the store holds no value under the name": 2
+  },
+  "P822": {
+   "label": "mascot",
+   "datatype": "wikibase-item",
+   "constraints": [],
+   "relations": [
+    "MASCOT_OF"
+   ],
+   "subjects": 2,
+   "both hold one item's value": 1,
+   "the store holds no value under the name": 1,
+   "same": 1,
+   "several wiki values": 0
+  },
+  "P189": {
+   "label": "location of discovery",
+   "datatype": "wikibase-item",
+   "constraints": null,
+   "relations": [
+    "DISCOVERED_AT",
+    "FOUND_AT"
+   ],
+   "subjects": 2,
+   "both hold one item's value": 0,
+   "the store holds no value under the name": 2
+  },
+  "P560": {
+   "label": "direction",
+   "datatype": "wikibase-item",
+   "constraints": null,
+   "relations": [
+    "DIRECTION_OF"
+   ],
+   "subjects": 2,
+   "both hold one item's value": 0,
+   "the store holds no value under the name": 2
+  },
+  "P8327": {
+   "label": "intended subject of deprecated statement",
+   "datatype": "wikibase-item",
+   "constraints": null,
+   "relations": [
+    "INTENDED_TARGET_OF"
+   ],
+   "subjects": 1,
+   "both hold one item's value": 0,
+   "the store holds no value under the name": 1
+  },
+  "P6902": {
+   "label": "era name",
+   "datatype": "wikibase-item",
+   "constraints": null,
+   "relations": [
+    "ERA_NAME_OF"
+   ],
+   "subjects": 1,
+   "both hold one item's value": 0,
+   "the store holds no value under the name": 1
+  },
+  "P8001": {
+   "label": "endorsed by",
+   "datatype": "wikibase-item",
+   "constraints": null,
+   "relations": [
+    "ENDORSED_BY"
+   ],
+   "subjects": 1,
+   "both hold one item's value": 0,
+   "the store holds no value under the name": 1
+  },
+  "P5514": {
+   "label": "accredited by",
+   "datatype": "wikibase-item",
+   "constraints": null,
+   "relations": [
+    "ACCREDITED_BY"
+   ],
+   "subjects": 1,
+   "both hold one item's value": 0,
+   "the store holds no value under the name": 1
+  },
+  "P5021": {
+   "label": "assessment",
+   "datatype": "wikibase-item",
+   "constraints": null,
+   "relations": [
+    "ASSESSMENT_OF"
+   ],
+   "subjects": 1,
+   "both hold one item's value": 0,
+   "the store holds no value under the name": 1
+  },
+  "P2960": {
+   "label": "archive date",
+   "datatype": "time",
+   "constraints": null,
+   "relations": [
+    "ARCHIVE_OF"
+   ],
+   "subjects": 1,
+   "both hold one item's value": 0,
+   "the store holds no value under the name": 1
+  },
+  "P5051": {
+   "label": "towards",
+   "datatype": "wikibase-item",
+   "constraints": null,
+   "relations": [
+    "DESTINATION_OF"
+   ],
+   "subjects": 1,
+   "both hold one item's value": 0,
+   "the store holds no value under the name": 1
+  },
+  "P2067": {
+   "label": "mass",
+   "datatype": "quantity",
+   "constraints": null,
+   "relations": [
+    "WEIGHT"
+   ],
+   "subjects": 1,
+   "both hold one item's value": 0,
+   "not compared (datatype)": 1
+  },
+  "P11603": {
+   "label": "transcribed by",
+   "datatype": "wikibase-item",
+   "constraints": null,
+   "relations": [
+    "TRANSCRIBED_BY"
+   ],
+   "subjects": 1,
+   "both hold one item's value": 0,
+   "the store holds no value under the name": 1
+  },
+  "P10649": {
+   "label": "number of likes",
+   "datatype": "quantity",
+   "constraints": null,
+   "relations": [
+    "LIKES"
+   ],
+   "subjects": 1,
+   "both hold one item's value": 0,
+   "not compared (datatype)": 1
+  },
+  "P6524": {
+   "label": "expression of",
+   "datatype": "wikibase-item",
+   "constraints": null,
+   "relations": [
+    "EXPRESSES"
+   ],
+   "subjects": 1,
+   "both hold one item's value": 0,
+   "the store holds no value under the name": 1
+  },
+  "P4149": {
+   "label": "conjugate base",
+   "datatype": "wikibase-item",
+   "constraints": [],
+   "relations": [
+    "CONJUGATE_BASE_OF"
+   ],
+   "subjects": 1,
+   "both hold one item's value": 1,
+   "differ": 1,
+   "several wiki values": 0
+  },
+  "P9652": {
+   "label": "personality trait of fictional character",
+   "datatype": "wikibase-item",
+   "constraints": null,
+   "relations": [
+    "HAS_TRAIT"
+   ],
+   "subjects": 1,
+   "both hold one item's value": 0,
+   "the store holds no value under the name": 1
+  },
+  "P511": {
+   "label": "honorific prefix",
+   "datatype": "wikibase-item",
+   "constraints": [],
+   "relations": [
+    "HONORIFIC_TITLE_OF"
+   ],
+   "subjects": 1,
+   "both hold one item's value": 1,
+   "differ": 1,
+   "several wiki values": 1
+  },
+  "P184": {
+   "label": "doctoral advisor",
+   "datatype": "wikibase-item",
+   "constraints": null,
+   "relations": [
+    "DOCTORAL_ADVISOR"
+   ],
+   "subjects": 1,
+   "both hold one item's value": 0,
+   "the store holds no value under the name": 1
+  },
+  "P7604": {
+   "label": "supervised by",
+   "datatype": "wikibase-item",
+   "constraints": null,
+   "relations": [
+    "SUPERVISED_BY"
+   ],
+   "subjects": 1,
+   "both hold one item's value": 0,
+   "the store holds no value under the name": 1
+  },
+  "P4185": {
+   "label": "iconographic symbol",
+   "datatype": "wikibase-item",
+   "constraints": null,
+   "relations": [
+    "HAS_ATTRIBUTE"
+   ],
+   "subjects": 1,
+   "both hold one item's value": 0,
+   "the store holds no value under the name": 1
+  },
+  "P567": {
+   "label": "underlies",
+   "datatype": "wikibase-item",
+   "constraints": null,
+   "relations": [
+    "UNDERLIES"
+   ],
+   "subjects": 1,
+   "both hold one item's value": 0,
+   "the store holds no value under the name": 1
+  },
+  "P166": {
+   "label": "award received",
+   "datatype": "wikibase-item",
+   "constraints": null,
+   "relations": [
+    "AWARDED"
+   ],
+   "subjects": 1,
+   "both hold one item's value": 0,
+   "the store holds no value under the name": 1
+  },
+  "P5973": {
+   "label": "synonym",
+   "datatype": "wikibase-sense",
+   "constraints": null,
+   "relations": [
+    "SYNONYM_OF"
+   ],
+   "subjects": 1,
+   "both hold one item's value": 0,
+   "not compared (datatype)": 1
+  },
+  "P272": {
+   "label": "production company",
+   "datatype": "wikibase-item",
+   "constraints": null,
+   "relations": [
+    "PRODUCTION_COMPANY_OF"
+   ],
+   "subjects": 1,
+   "both hold one item's value": 0,
+   "shared name": 1
+  },
+  "P2047": {
+   "label": "duration",
+   "datatype": "quantity",
+   "constraints": null,
+   "relations": [
+    "DURATION_OF"
+   ],
+   "subjects": 1,
+   "both hold one item's value": 0,
+   "not compared (datatype)": 1
+  },
+  "P194": {
+   "label": "legislative body",
+   "datatype": "wikibase-item",
+   "constraints": null,
+   "relations": [
+    "COUNCIL_OF"
+   ],
+   "subjects": 1,
+   "both hold one item's value": 0,
+   "the store holds no value under the name": 1
+  },
+  "P5852": {
+   "label": "item inherits statement from",
+   "datatype": "wikibase-item",
+   "constraints": null,
+   "relations": [
+    "INHERITED_FROM"
+   ],
+   "subjects": 1,
+   "both hold one item's value": 0,
+   "the store holds no value under the name": 1
+  },
+  "P3082": {
+   "label": "destroyed",
+   "datatype": "wikibase-item",
+   "constraints": null,
+   "relations": [
+    "DESTROYED"
+   ],
+   "subjects": 1,
+   "both hold one item's value": 0,
+   "the store holds no value under the name": 1
+  },
+  "P217": {
+   "label": "inventory number",
+   "datatype": "string",
+   "constraints": null,
+   "relations": [
+    "REFERENCE_OF"
+   ],
+   "subjects": 1,
+   "both hold one item's value": 0,
+   "not compared (datatype)": 1
+  },
+  "P4082": {
+   "label": "captured with",
+   "datatype": "wikibase-item",
+   "constraints": null,
+   "relations": [
+    "CAPTURED_WITH"
+   ],
+   "subjects": 1,
+   "both hold one item's value": 0,
+   "the store holds no value under the name": 1
+  },
+  "P4584": {
+   "label": "first appearance",
+   "datatype": "wikibase-item",
+   "constraints": null,
+   "relations": [
+    "FIRST_APPEARANCE_OF"
+   ],
+   "subjects": 1,
+   "both hold one item's value": 0,
+   "shared name": 1
+  },
+  "P1393": {
+   "label": "proxy",
+   "datatype": "wikibase-item",
+   "constraints": null,
+   "relations": [
+    "REGENT_OF"
+   ],
+   "subjects": 1,
+   "both hold one item's value": 0,
+   "the store holds no value under the name": 1
+  },
+  "P6427": {
+   "label": "trading name",
+   "datatype": "monolingualtext",
+   "constraints": null,
+   "relations": [
+    "TRADE_NAME_OF"
+   ],
+   "subjects": 1,
+   "both hold one item's value": 0,
+   "not compared (datatype)": 1
+  },
+  "P5072": {
+   "label": "presented in",
+   "datatype": "wikibase-item",
+   "constraints": null,
+   "relations": [
+    "PRESENTED_AT"
+   ],
+   "subjects": 1,
+   "both hold one item's value": 0,
+   "the store holds no value under the name": 1
+  },
+  "P7009": {
+   "label": "extracted from",
+   "datatype": "commonsMedia",
+   "constraints": null,
+   "relations": [
+    "EXTRACTED_FROM"
+   ],
+   "subjects": 1,
+   "both hold one item's value": 0,
+   "not compared (datatype)": 1
+  },
+  "P1387": {
+   "label": "political alignment",
+   "datatype": "wikibase-item",
+   "constraints": null,
+   "relations": [
+    "POLITICAL_POSITION_OF"
+   ],
+   "subjects": 1,
+   "both hold one item's value": 0,
+   "the store holds no value under the name": 1
+  },
+  "P2031": {
+   "label": "start of work period",
+   "datatype": "time",
+   "constraints": [],
+   "relations": [
+    "CAREER_START"
+   ],
+   "subjects": 1,
+   "both hold one item's value": 1,
+   "differ": 1,
+   "several wiki values": 0
+  },
+  "P618": {
+   "label": "source of energy",
+   "datatype": "wikibase-item",
+   "constraints": null,
+   "relations": [
+    "ENERGY_SOURCE"
+   ],
+   "subjects": 1,
+   "both hold one item's value": 0,
+   "the store holds no value under the name": 1
+  },
+  "P2284": {
+   "label": "price",
+   "datatype": "quantity",
+   "constraints": null,
+   "relations": [
+    "PRICE_OF"
+   ],
+   "subjects": 1,
+   "both hold one item's value": 0,
+   "not compared (datatype)": 1
+  },
+  "P4330": {
+   "label": "contains",
+   "datatype": "wikibase-item",
+   "constraints": null,
+   "relations": [
+    "STORES"
+   ],
+   "subjects": 1,
+   "both hold one item's value": 0,
+   "the store holds no value under the name": 1
+  },
+  "P87": {
+   "label": "librettist",
+   "datatype": "wikibase-item",
+   "constraints": null,
+   "relations": [
+    "LIBRETTIST_OF"
+   ],
+   "subjects": 1,
+   "both hold one item's value": 0,
+   "shared name": 1
+  },
+  "P10067": {
+   "label": "train melody",
+   "datatype": "wikibase-item",
+   "constraints": null,
+   "relations": [
+    "MELODY_OF"
+   ],
+   "subjects": 1,
+   "both hold one item's value": 0,
+   "the store holds no value under the name": 1
+  },
+  "P676": {
+   "label": "lyricist",
+   "datatype": "wikibase-item",
+   "constraints": null,
+   "relations": [
+    "TEXT_BY"
+   ],
+   "subjects": 1,
+   "both hold one item's value": 0,
+   "the store holds no value under the name": 1
+  },
+  "P5141": {
+   "label": "coastline",
+   "datatype": "quantity",
+   "constraints": null,
+   "relations": [
+    "COASTLINE"
+   ],
+   "subjects": 1,
+   "both hold one item's value": 0,
+   "not compared (datatype)": 1
+  },
+  "P2568": {
+   "label": "repealed by",
+   "datatype": "wikibase-item",
+   "constraints": null,
+   "relations": [
+    "REPEALED_BY"
+   ],
+   "subjects": 1,
+   "both hold one item's value": 0,
+   "the store holds no value under the name": 1
+  },
+  "P2408": {
+   "label": "set in period",
+   "datatype": "wikibase-item",
+   "constraints": null,
+   "relations": [
+    "SET_IN_TIME"
+   ],
+   "subjects": 1,
+   "both hold one item's value": 0,
+   "the store holds no value under the name": 1
+  },
+  "P156": {
+   "label": "followed by",
+   "datatype": "wikibase-item",
+   "constraints": null,
+   "relations": [
+    "PRECEDES"
+   ],
+   "subjects": 1,
+   "both hold one item's value": 0,
+   "the store holds no value under the name": 1
+  },
+  "P2177": {
+   "label": "solubility",
+   "datatype": "quantity",
+   "constraints": null,
+   "relations": [
+    "SOLUBILITY"
+   ],
+   "subjects": 1,
+   "both hold one item's value": 0,
+   "not compared (datatype)": 1
+  },
+  "P1640": {
+   "label": "curator",
+   "datatype": "wikibase-item",
+   "constraints": null,
+   "relations": [
+    "CURATED_BY"
+   ],
+   "subjects": 1,
+   "both hold one item's value": 0,
+   "the store holds no value under the name": 1
+  },
+  "P1843": {
+   "label": "taxon common name",
+   "datatype": "monolingualtext",
+   "constraints": null,
+   "relations": [
+    "COMMON_NAME_OF"
+   ],
+   "subjects": 1,
+   "both hold one item's value": 0,
+   "not compared (datatype)": 1
+  },
+  "P913": {
+   "label": "notation",
+   "datatype": "wikibase-item",
+   "constraints": null,
+   "relations": [
+    "NOTATION_OF"
+   ],
+   "subjects": 1,
+   "both hold one item's value": 0,
+   "the store holds no value under the name": 1
+  },
+  "P3876": {
+   "label": "category for alumni of educational institution",
+   "datatype": "wikibase-item",
+   "constraints": [
+    "single value"
+   ],
+   "relations": [
+    "ALUMNI_OF"
+   ],
+   "subjects": 1,
+   "both hold one item's value": 1,
+   "differ": 1,
+   "several wiki values": 1
+  },
+  "P109": {
+   "label": "signature",
+   "datatype": "commonsMedia",
+   "constraints": null,
+   "relations": [
+    "SIGNATURE_OF"
+   ],
+   "subjects": 1,
+   "both hold one item's value": 0,
+   "not compared (datatype)": 1
+  },
+  "P4675": {
+   "label": "appears in the form of",
+   "datatype": "wikibase-item",
+   "constraints": null,
+   "relations": [
+    "APPEARS_AS"
+   ],
+   "subjects": 1,
+   "both hold one item's value": 0,
+   "the store holds no value under the name": 1
+  },
+  "P1299": {
+   "label": "depicted by",
+   "datatype": "wikibase-item",
+   "constraints": null,
+   "relations": [
+    "DEPICTED_IN"
+   ],
+   "subjects": 1,
+   "both hold one item's value": 0,
+   "the store holds no value under the name": 1
+  },
+  "P84": {
+   "label": "architect",
+   "datatype": "wikibase-item",
+   "constraints": null,
+   "relations": [
+    "ARCHITECT_OF"
+   ],
+   "subjects": 1,
+   "both hold one item's value": 0,
+   "the store holds no value under the name": 1
+  },
+  "P3448": {
+   "label": "stepparent",
+   "datatype": "wikibase-item",
+   "constraints": null,
+   "relations": [
+    "STEP_PARENT_OF"
+   ],
+   "subjects": 1,
+   "both hold one item's value": 0,
+   "the store holds no value under the name": 1
+  },
+  "P2541": {
+   "label": "operating area",
+   "datatype": "wikibase-item",
+   "constraints": null,
+   "relations": [
+    "REGION_SERVED"
+   ],
+   "subjects": 1,
+   "both hold one item's value": 0,
+   "the store holds no value under the name": 1
+  },
+  "P200": {
+   "label": "inflows",
+   "datatype": "wikibase-item",
+   "constraints": [],
+   "relations": [
+    "INFLOW_OF"
+   ],
+   "subjects": 1,
+   "both hold one item's value": 1,
+   "differ": 1,
+   "several wiki values": 1
+  },
+  "P770": {
+   "label": "cause of destruction",
+   "datatype": "wikibase-item",
+   "constraints": null,
+   "relations": [
+    "DESTROYED_BY"
+   ],
+   "subjects": 1,
+   "both hold one item's value": 0,
+   "the store holds no value under the name": 1
+  },
+  "P1026": {
+   "label": "academic thesis",
+   "datatype": "wikibase-item",
+   "constraints": null,
+   "relations": [
+    "THESIS_OF"
+   ],
+   "subjects": 1,
+   "both hold one item's value": 0,
+   "the store holds no value under the name": 1
+  },
+  "P5588": {
+   "label": "invasive to",
+   "datatype": "wikibase-item",
+   "constraints": null,
+   "relations": [
+    "INTRODUCED_TO"
+   ],
+   "subjects": 1,
+   "both hold one item's value": 0,
+   "the store holds no value under the name": 1
+  },
+  "P5238": {
+   "label": "combines lexemes",
+   "datatype": "wikibase-lexeme",
+   "constraints": null,
+   "relations": [
+    "COMBINES"
+   ],
+   "subjects": 1,
+   "both hold one item's value": 0,
+   "not compared (datatype)": 1
+  },
+  "P1049": {
+   "label": "worshipped by",
+   "datatype": "wikibase-item",
+   "constraints": [],
+   "relations": [
+    "WORSHIPPED_BY"
+   ],
+   "subjects": 1,
+   "both hold one item's value": 1,
+   "differ": 1,
+   "several wiki values": 0
+  },
+  "P161": {
+   "label": "cast member",
+   "datatype": "wikibase-item",
+   "constraints": null,
+   "relations": [
+    "DISTRIBUTION_OF"
+   ],
+   "subjects": 1,
+   "both hold one item's value": 0,
+   "the store holds no value under the name": 1
+  },
+  "P943": {
+   "label": "programmer",
+   "datatype": "wikibase-item",
+   "constraints": null,
+   "relations": [
+    "PROGRAMMED_BY"
+   ],
+   "subjects": 1,
+   "both hold one item's value": 0,
+   "the store holds no value under the name": 1
+  },
+  "P515": {
+   "label": "phase of matter",
+   "datatype": "wikibase-item",
+   "constraints": null,
+   "relations": [
+    "STATE_OF_MATTER"
+   ],
+   "subjects": 1,
+   "both hold one item's value": 0,
+   "the store holds no value under the name": 1
+  },
+  "P3148": {
+   "label": "repeals",
+   "datatype": "wikibase-item",
+   "constraints": null,
+   "relations": [
+    "INVALIDATES"
+   ],
+   "subjects": 1,
+   "both hold one item's value": 0,
+   "the store holds no value under the name": 1
+  },
+  "P5422": {
+   "label": "has pattern",
+   "datatype": "wikibase-item",
+   "constraints": null,
+   "relations": [
+    "DECORATED_WITH"
+   ],
+   "subjects": 1,
+   "both hold one item's value": 0,
+   "the store holds no value under the name": 1
+  },
+  "P1406": {
+   "label": "script directionality",
+   "datatype": "wikibase-item",
+   "constraints": [],
+   "relations": [
+    "WRITING_DIRECTION"
+   ],
+   "subjects": 1,
+   "both hold one item's value": 1,
+   "differ": 1,
+   "several wiki values": 0
+  },
+  "P1011": {
+   "label": "excluding",
+   "datatype": "wikibase-item",
+   "constraints": null,
+   "relations": [
+    "EXCEPT_FOR"
+   ],
+   "subjects": 1,
+   "both hold one item's value": 0,
+   "the store holds no value under the name": 1
+  },
+  "P4147": {
+   "label": "conjugate acid",
+   "datatype": "wikibase-item",
+   "constraints": null,
+   "relations": [
+    "CONJUGATE_ACID_OF"
+   ],
+   "subjects": 1,
+   "both hold one item's value": 0,
+   "the store holds no value under the name": 1
+  },
+  "P2286": {
+   "label": "arterial supply",
+   "datatype": "wikibase-item",
+   "constraints": [],
+   "relations": [
+    "ARTERY_OF"
+   ],
+   "subjects": 1,
+   "both hold one item's value": 1,
+   "differ": 1,
+   "several wiki values": 1
+  },
+  "P2289": {
+   "label": "venous drainage",
+   "datatype": "wikibase-item",
+   "constraints": null,
+   "relations": [
+    "VEIN_OF"
+   ],
+   "subjects": 1,
+   "both hold one item's value": 0,
+   "the store holds no value under the name": 1
+  },
+  "P1303": {
+   "label": "instrument",
+   "datatype": "wikibase-item",
+   "constraints": [],
+   "relations": [
+    "PLAYS_INSTRUMENT"
+   ],
+   "subjects": 1,
+   "both hold one item's value": 1,
+   "differ": 1,
+   "several wiki values": 0
+  },
+  "P9899": {
+   "label": "musical work created for",
+   "datatype": "wikibase-item",
+   "constraints": null,
+   "relations": [
+    "COMPOSED_FOR"
+   ],
+   "subjects": 1,
+   "both hold one item's value": 0,
+   "the store holds no value under the name": 1
+  },
+  "P6149": {
+   "label": "running mate",
+   "datatype": "wikibase-item",
+   "constraints": null,
+   "relations": [
+    "RUNNING_MATE_OF"
+   ],
+   "subjects": 1,
+   "both hold one item's value": 0,
+   "the store holds no value under the name": 1
+  },
+  "P22": {
+   "label": "father",
+   "datatype": "wikibase-item",
+   "constraints": null,
+   "relations": [
+    "FATHER_OF"
+   ],
+   "subjects": 1,
+   "both hold one item's value": 0,
+   "the store holds no value under the name": 1
+  },
+  "P2849": {
+   "label": "produced by",
+   "datatype": "wikibase-item",
+   "constraints": null,
+   "relations": [
+    "SECRETED_BY"
+   ],
+   "subjects": 1,
+   "both hold one item's value": 0,
+   "the store holds no value under the name": 1
+  },
+  "P2152": {
+   "label": "antiparticle",
+   "datatype": "wikibase-item",
+   "constraints": [],
+   "relations": [
+    "ANTIPARTICLE_OF"
+   ],
+   "subjects": 1,
+   "both hold one item's value": 1,
+   "same": 1,
+   "several wiki values": 0
+  },
+  "P58": {
+   "label": "screenwriter",
+   "datatype": "wikibase-item",
+   "constraints": null,
+   "relations": [
+    "SCREENPLAY_BY"
+   ],
+   "subjects": 1,
+   "both hold one item's value": 0,
+   "the store holds no value under the name": 1
+  },
+  "P527": {
+   "label": "has part(s)",
+   "datatype": "wikibase-item",
+   "constraints": null,
+   "relations": [
+    "DIVIDED_BY"
+   ],
+   "subjects": 1,
+   "both hold one item's value": 0,
+   "the store holds no value under the name": 1
+  },
+  "P1596": {
+   "label": "penalty",
+   "datatype": "wikibase-item",
+   "constraints": null,
+   "relations": [
+    "PENALTY_OF"
+   ],
+   "subjects": 1,
+   "both hold one item's value": 0,
+   "the store holds no value under the name": 1
+  },
+  "P8938": {
+   "label": "artistic director",
+   "datatype": "wikibase-item",
+   "constraints": null,
+   "relations": [
+    "ARTISTIC_DIRECTOR_OF"
+   ],
+   "subjects": 1,
+   "both hold one item's value": 0,
+   "the store holds no value under the name": 1
+  },
+  "P8006": {
+   "label": "footedness",
+   "datatype": "wikibase-item",
+   "constraints": null,
+   "relations": [
+    "STANCE_OF"
+   ],
+   "subjects": 1,
+   "both hold one item's value": 0,
+   "the store holds no value under the name": 1
+  },
+  "P3030": {
+   "label": "sheet music",
+   "datatype": "commonsMedia",
+   "constraints": null,
+   "relations": [
+    "PARTITION_OF"
+   ],
+   "subjects": 1,
+   "both hold one item's value": 0,
+   "not compared (datatype)": 1
+  },
+  "P1412": {
+   "label": "languages spoken, written or signed",
+   "datatype": "wikibase-item",
+   "constraints": null,
+   "relations": [
+    "WRITES_LANGUAGE"
+   ],
+   "subjects": 1,
+   "both hold one item's value": 0,
+   "the store holds no value under the name": 1
+  },
+  "P2652": {
+   "label": "partnership with",
+   "datatype": "wikibase-item",
+   "constraints": null,
+   "relations": [
+    "WORKS_WITH"
+   ],
+   "subjects": 1,
+   "both hold one item's value": 0,
+   "the store holds no value under the name": 1
+  },
+  "P6001": {
+   "label": "applies to people",
+   "datatype": "wikibase-item",
+   "constraints": null,
+   "relations": [
+    "SUBGROUP_OF"
+   ],
+   "subjects": 1,
+   "both hold one item's value": 0,
+   "the store holds no value under the name": 1
+  },
+  "P11849": {
+   "label": "first performance by",
+   "datatype": "wikibase-item",
+   "constraints": null,
+   "relations": [
+    "PREMIERED_BY"
+   ],
+   "subjects": 1,
+   "both hold one item's value": 0,
+   "the store holds no value under the name": 1
+  },
+  "P11738": {
+   "label": "handled, mitigated, or managed by",
+   "datatype": "wikibase-item",
+   "constraints": [],
+   "relations": [
+    "MITIGATED_BY"
+   ],
+   "subjects": 1,
+   "both hold one item's value": 1,
+   "differ": 1,
+   "several wiki values": 1
+  },
+  "P1195": {
+   "label": "file extension",
+   "datatype": "string",
+   "constraints": null,
+   "relations": [
+    "EXTENSION_OF"
+   ],
+   "subjects": 1,
+   "both hold one item's value": 0,
+   "not compared (datatype)": 1
+  },
+  "P2043": {
+   "label": "length",
+   "datatype": "quantity",
+   "constraints": null,
+   "relations": [
+    "LENGTH"
+   ],
+   "subjects": 1,
+   "both hold one item's value": 0,
+   "not compared (datatype)": 1
+  },
+  "P407": {
+   "label": "language of work or name",
+   "datatype": "wikibase-item",
+   "constraints": null,
+   "relations": [
+    "LANGUAGE_OF_WORK"
+   ],
+   "subjects": 1,
+   "both hold one item's value": 0,
+   "the store holds no value under the name": 1
+  }
+ },
+ "not the same, every row": 10609,
+ "rows kept (the same too)": 25971,
+ "sampled": [
+  {
+   "pid": "P802",
+   "subject": "Robert Campin",
+   "qid": "Q80442",
+   "relations": [
+    "STUDENT_OF"
+   ],
+   "wiki": [
+    "Jacques Daret"
+   ],
+   "store": [
+    [
+     "Roger De la Pasture",
+     "Roger de Bruge",
+     "Roger de Bruges"
+    ]
+   ],
+   "outcome": "differ"
+  },
+  {
+   "pid": "P1343",
+   "subject": "Guide Dog",
+   "qid": "Q112793746",
+   "relations": [
+    "MENTIONED_IN"
+   ],
+   "wiki": [
+    "Aurora Leigh"
+   ],
+   "store": [
+    [
+     "Bildhauerei in Berlin"
+    ]
+   ],
+   "outcome": "differ"
+  },
+  {
+   "pid": "P101",
+   "subject": "Andrey Korotayev",
+   "qid": "Q189172",
+   "relations": [
+    "FIELD_OF_WORK"
+   ],
+   "wiki": [
+    "Cross Cultural Studies",
+    "Mathematical Modelling Of Social And Economic Macrodynamics",
+    "Near Eastern History"
+   ],
+   "store": [
+    [
+     "histoire",
+     "history"
+    ],
+    [
+     "Anthropologie de l'homme",
+     "Anthropologique",
+     "anthropological"
+    ],
+    [
+     "macro économie",
+     "macro-économie",
+     "macro-économique"
+    ],
+    [
+     "economie",
+     "economy",
+     "vie économique"
+    ],
+    [
+     "societology",
+     "sociologie",
+     "sociology"
+    ],
+    [
+     "poli sci",
+     "polisci",
+     "political science"
+    ]
+   ],
+   "outcome": "differ"
+  },
+  {
+   "pid": "P119",
+   "subject": "Iraj Mirza",
+   "qid": "Q983413",
+   "relations": [
+    "BURIED_AT"
+   ],
+   "wiki": [
+    "Zahiroddowleh Cemetery"
+   ],
+   "store": [
+    [
+     "Zahir o-dowleh",
+     "Zahir-od-dowleh cemetery"
+    ]
+   ],
+   "outcome": "differ"
+  },
+  {
+   "pid": "P19",
+   "subject": "Xie Lingyun",
+   "qid": "Q627442",
+   "relations": [
+    "BORN_IN"
+   ],
+   "wiki": [
+    "Yangxia County"
+   ],
+   "store": [
+    [
+     "Taikang County",
+     "xian de Taikang"
+    ]
+   ],
+   "outcome": "differ"
+  },
+  {
+   "pid": "P20",
+   "subject": "Anna Sewell",
+   "qid": "Q258741",
+   "relations": [
+    "DIED_IN"
+   ],
+   "wiki": [
+    "Old Catton"
+   ],
+   "store": [
+    [
+     "Norwich",
+     "Norwich, England",
+     "Norwich, Norfolk"
+    ]
+   ],
+   "outcome": "differ"
+  },
+  {
+   "pid": "P106",
+   "subject": "Daniel Arap Moi",
+   "qid": "Q193492",
+   "relations": [
+    "OCCUPATION"
+   ],
+   "wiki": [
+    "Kenyan Politician"
+   ],
+   "store": [
+    [
+     "femme politique",
+     "femmes politiques",
+     "homme politique"
+    ],
+    [
+     "cabinet minister",
+     "cabinet secretary",
+     "government minister"
+    ]
+   ],
+   "outcome": "differ"
+  },
+  {
+   "pid": "P1038",
+   "subject": "Pat Turner",
+   "qid": "Q56102085",
+   "relations": [
+    "RELATIVE_OF"
+   ],
+   "wiki": [
+    "Charles Perkins Aboriginal Activist"
+   ],
+   "store": [
+    [
+     "Charles Nelson Perkins",
+     "Charles Perkins"
+    ]
+   ],
+   "outcome": "more words"
+  },
+  {
+   "pid": "P112",
+   "subject": "SM Entertainment",
+   "qid": "Q483938",
+   "relations": [
+    "FOUNDED_BY",
+    "FOUNDER_OF"
+   ],
+   "wiki": [
+    "Lee Sooman"
+   ],
+   "store": [
+    [
+     "Lee Soo-man",
+     "Lee Suman"
+    ]
+   ],
+   "outcome": "differ"
+  },
+  {
+   "pid": "P19",
+   "subject": "Muhammad Ali Jinnah",
+   "qid": "Q160554",
+   "relations": [
+    "BORN_IN"
+   ],
+   "wiki": [
+    "Wazir Mansion"
+   ],
+   "store": [
+    [
+     "Crotchey",
+     "Heart of Pakistan",
+     "Karachi"
+    ]
+   ],
+   "outcome": "differ"
+  },
+  {
+   "pid": "P69",
+   "subject": "Alexander Zakharchenko",
+   "qid": "Q17488307",
+   "relations": [
+    "EDUCATED_AT"
+   ],
+   "wiki": [
+    "Law Institute Of The Interior Ministry"
+   ],
+   "store": [
+    [
+     "Escuela técnica de automatización industrial de Donetsk"
+    ]
+   ],
+   "outcome": "differ"
+  },
+  {
+   "pid": "P26",
+   "subject": "Juanita Martinez",
+   "qid": "Q5953973",
+   "relations": [
+    "SPOUSE_OF"
+   ],
+   "wiki": [
+    "Pat Garrett"
+   ],
+   "store": [
+    [
+     "Jose Marrone",
+     "José Marrone"
+    ]
+   ],
+   "outcome": "differ"
+  },
+  {
+   "pid": "P26",
+   "subject": "Carmen Maura",
+   "qid": "Q234807",
+   "relations": [
+    "MARRIED_TO"
+   ],
+   "wiki": [
+    "Francisco Forteza"
+   ],
+   "store": [
+    [
+     "Francisco Forteza Pujol"
+    ]
+   ],
+   "outcome": "differ"
+  },
+  {
+   "pid": "P19",
+   "subject": "Ma Bufang",
+   "qid": "Q649596",
+   "relations": [
+    "BORN_IN"
+   ],
+   "wiki": [
+    "Linxia County",
+    "Monigou Township"
+   ],
+   "store": [
+    [
+     "Comte de Linxia",
+     "Comté de Linxia",
+     "Linxia County"
+    ]
+   ],
+   "outcome": "differ"
+  },
+  {
+   "pid": "P27",
+   "subject": "Roque Saenz Pena",
+   "qid": "Q383015",
+   "relations": [
+    "NATIONALITY"
+   ],
+   "wiki": [
+    "Argentine Politician"
+   ],
+   "store": [
+    [
+     "AR",
+     "ARG",
+     "Arg."
+    ]
+   ],
+   "outcome": "differ"
+  },
+  {
+   "pid": "P276",
+   "subject": "Collegiate Church Of St Bartholomew",
+   "qid": "Q2089683",
+   "relations": [
+    "LOCATION_OF"
+   ],
+   "wiki": [
+    "Liege"
+   ],
+   "store": [
+    [
+     "Feronstrée et Hors-Château",
+     "Féronstrée et Hors-Château",
+     "Hors-Chateau"
+    ]
+   ],
+   "outcome": "differ"
+  },
+  {
+   "pid": "P170",
+   "subject": "O Brother Where Art Thou",
+   "qid": "Q501874",
+   "relations": [
+    "CREATED_BY"
+   ],
+   "wiki": [
+    "Coen Brothers"
+   ],
+   "store": [
+    [
+     "Joel Coen",
+     "Joel Cohen",
+     "Joel D. Coen"
+    ]
+   ],
+   "outcome": "differ"
+  },
+  {
+   "pid": "P106",
+   "subject": "Antonio De Oliveira Salazar",
+   "qid": "Q151394",
+   "relations": [
+    "OCCUPATION"
+   ],
+   "wiki": [
+    "Academic",
+    "Economist",
+    "Portuguese Statesman"
+   ],
+   "store": [
+    [
+     "college lecturer",
+     "college professor",
+     "college teacher"
+    ],
+    [
+     "femme politique",
+     "femmes politiques",
+     "homme politique"
+    ],
+    [
+     "Economiste",
+     "economist",
+     "economists"
+    ],
+    [
+     "Educator",
+     "Pedagogue",
+     "educationalist"
+    ]
+   ],
+   "outcome": "differ"
+  },
+  {
+   "pid": "P26",
+   "subject": "David Webster",
+   "qid": "Q19325408",
+   "relations": [
+    "SPOUSE_OF"
+   ],
+   "wiki": [
+    "Larry Kramer"
+   ],
+   "store": [
+    [
+     "Elizabeth Drew"
+    ]
+   ],
+   "outcome": "differ"
+  },
+  {
+   "pid": "P170",
+   "subject": "The Anatomy Lesson Of Dr Nicolaes Tulp",
+   "qid": "Q661378",
+   "relations": [
+    "CREATED_BY"
+   ],
+   "wiki": [
+    "Surgeons Guild"
+   ],
+   "store": [
+    [
+     "Arimbran",
+     "Bembrant",
+     "H. v. Rembrandt"
+    ]
+   ],
+   "outcome": "differ"
+  }
+ ],
+ "not the same, by property": {
+  "P106": 1804,
+  "P276": 963,
+  "P69": 900,
+  "P19": 882,
+  "P101": 650,
+  "P175": 538,
+  "P20": 445,
+  "P108": 404,
+  "P26": 290,
+  "P170": 262,
+  "P27": 230,
+  "P50": 219,
+  "P828": 214,
+  "P136": 204,
+  "P910": 203,
+  "P1038": 188,
+  "P119": 176,
+  "P40": 174,
+  "P112": 173,
+  "P569": 162,
+  "P54": 140,
+  "P570": 126,
+  "P802": 125,
+  "P551": 92,
+  "P155": 83,
+  "P123": 72,
+  "P1343": 66,
+  "P162": 62,
+  "P355": 60,
+  "P1066": 58,
+  "P57": 53,
+  "P118": 49,
+  "P140": 44,
+  "P138": 39,
+  "P172": 35,
+  "P159": 35,
+  "P61": 30,
+  "P3373": 30,
+  "P36": 29,
+  "P127": 27,
+  "P941": 24,
+  "P452": 23,
+  "P1399": 20,
+  "P1889": 17,
+  "P1416": 11,
+  "P974": 11,
+  "P655": 10,
+  "P1327": 8,
+  "P921": 8,
+  "P793": 7,
+  "P110": 7,
+  "P749": 7,
+  "P2176": 7,
+  "P571": 6,
+  "P825": 5,
+  "P885": 4,
+  "P199": 4,
+  "P86": 4,
+  "P137": 4,
+  "P180": 4,
+  "P4791": 3,
+  "P1366": 3,
+  "P533": 3,
+  "P178": 3,
+  "P800": 3,
+  "P585": 3,
+  "P1268": 2,
+  "P1056": 2,
+  "P98": 2,
+  "P88": 2,
+  "P397": 2,
+  "P366": 2,
+  "P177": 2,
+  "P35": 2,
+  "P3602": 2,
+  "P282": 2,
+  "P1013": 1,
+  "P8546": 1,
+  "P451": 1,
+  "P5004": 1,
+  "P2389": 1,
+  "P1346": 1,
+  "P3342": 1,
+  "P8031": 1,
+  "P2974": 1,
+  "P1382": 1,
+  "P2650": 1,
+  "P2575": 1,
+  "P176": 1,
+  "P2632": 1,
+  "P47": 1,
+  "P2438": 1,
+  "P193": 1,
+  "P4647": 1,
+  "P113": 1,
+  "P608": 1,
+  "P488": 1,
+  "P1411": 1,
+  "P12328": 1,
+  "P8111": 1,
+  "P3075": 1,
+  "P400": 1,
+  "P421": 1,
+  "P414": 1,
+  "P2094": 1,
+  "P702": 1,
+  "P568": 1,
+  "P1433": 1,
+  "P1050": 1,
+  "P750": 1,
+  "P4149": 1,
+  "P511": 1,
+  "P2031": 1,
+  "P3876": 1,
+  "P200": 1,
+  "P1049": 1,
+  "P1406": 1,
+  "P2286": 1,
+  "P1303": 1,
+  "P11738": 1
+ }
+}
