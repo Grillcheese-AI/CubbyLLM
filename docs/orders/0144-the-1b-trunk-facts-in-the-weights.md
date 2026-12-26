@@ -524,12 +524,15 @@ is written here before the port's bench gives the real figure.
 - **If int8 is the serving path,** the trained trunk's int8 output is checked against its float32 on the trunk's
   own evaluations before anything is served from it.
 - **The line's read (Cowork, 2026-12-25, 21:22, on Code A's `323d7196`): met.** At prompt 1,024 the approved 1B
-  (1,231,741,016 parameters, base-v2 in grilly2) decodes at 31.97 ms a token in float32 and 24.48 in int8. The line
+  (base-v2 in grilly2) decodes at 31.97 ms a token in float32 and 24.48 in int8. The line
   is 33.57, from the same day's control at 22.38 (0071 measured 22.35). It passes in float32, so float32 can serve.
   Cowork checked the medians in the log. The read ran on a quiet machine from a clean worktree at CubbyLLM
   `0ba9b7df` and grilly2 `c7ae6f5`. The two void reads (20:00 and 20:57) are in the log with their reasons; neither
   is judged. The size rule's decode condition is met, so the trunk trained is the approved 1B, not the ~700M
   fallback (25.09 ms float32).
+  - Corrected 21:51, same day: the line first gave 1,231,741,016 parameters. That is the count of grilly2's
+    graph, which holds the tied table twice, once as the head (128,000 x 1,536). The trained model has
+    1,035,133,016.
 
 ## Out of scope
 - The reality world's laws and the imagine-or-build split (0145).
