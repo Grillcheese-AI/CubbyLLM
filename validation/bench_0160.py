@@ -27,7 +27,7 @@ from bench_tier_0155 import FLAGS  # noqa: E402
 
 __wiring__ = "STANDALONE"
 
-SET_SHA_PINNED = ""   # pinned after the freeze, from the set built with Cowork's salt
+SET_SHA_PINNED = "cdfb3ef03742da9962ff58b40c8d480703c7ab3f3ecd19e3141fce3b4077a30b"   # the 375, built once at 79d56548 with Cowork's salt (2026-12-25, 19:16)
 FLAG = "CB_EVENT_WORDINGS"
 ARMS = {"served": {FLAG: "1"}, "stage": {**{f: "1" for f in FLAGS}, FLAG: "1"}}
 
