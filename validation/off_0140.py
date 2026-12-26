@@ -263,7 +263,8 @@ def main(argv=None) -> None:
     c.add_argument("--also", default=None, help="a second play of b's code")
     c.add_argument("--out", required=True)
     a = ap.parse_args(argv)
-    if a.cmd in ("play", "client") and (ROOT / "PAUSE-CARD").exists():
+    from cubbyllm.card_lock import pause_path            # master's PAUSE-CARD, from a worktree too
+    if a.cmd in ("play", "client") and pause_path(ROOT).exists():
         raise SystemExit("PAUSE-CARD: Nick has the card")
     if a.cmd == "play":
         play(a.out, a.dev, a.before)

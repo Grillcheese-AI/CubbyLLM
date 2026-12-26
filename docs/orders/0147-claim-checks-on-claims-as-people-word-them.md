@@ -1,5 +1,5 @@
 # 0147 — Claim checks on claims as people word them: the item recorded, the name resolved, coverage measured
-status: in progress (Code A, 2026-12-23; within 0017's direction as Nick approved it); taker: Code A, after the planning bench's rows (0144)
+status: closed as read, not passed (two lines missed: unknown 6 of 15, true 8 of 15); 0 wrong, no kill; taker: Code A
 written: 2026-12-23 by Cowork · follows: 0017 (claim checks) · hypothesis: the ask loop, H-E15 (entity resolution), H-F2 (temporal worlds)
 
 ## Why
@@ -56,6 +56,49 @@ Mechanisms only. No wording frame is added for a claim seen in a set (0139 and 0
   language: 10 a kind in English, 5 in French), the candidates in file order whose kind on live Wikidata is the
   intended one, the first ones first. A bucket short of its count gets new candidates, written and checked the same
   way, and the shortfall is reported. The set is pinned by its sha256 before the read.
+- **After the first check** (Cowork, 2026-12-26, 10:34, on Code C's evidence of 10:27, sha256 `741d1e71fb35e4f7…`;
+  written after it was seen, so listed in the Report):
+  - **"No value" in the unknown kind includes no statement of the property at all,** as 0017's evidence counted
+    Wallenberg (nu05). The first check read it as the no-value mark only.
+  - **A claim whose subject resolves to an item other than the person it names is dropped:** `fr_u05` and `fr_u06`
+    resolved to other items than the same people's English claims (Q702263 against Q243811; Q187701 against
+    Q2908).
+  - **The buckets by the rule:** true, false and near fill from the first file (English true t01 to t10, false f01
+    to f08, f10 and f11, near n01, n02 and n04 to n11; French true t01 to t05, false f01, f02, f03, f05 and f06,
+    near n01 to n05). Unknown takes en_u04, en_u09, en_u12 and fr_u02, so it is short by 7 in English and 4 in
+    French.
+  - **New unknown candidates:** 22, sha256 `1e4070b1082221c9860a0b6c083dccf618549ee3a0c534e3fdb1b6a633f6f509`,
+    checked the same way. They fill the two buckets in file order by the same rule. The shortfall and every
+    dropped claim are reported.
+- **After the second check** (Cowork, 2026-12-26, 10:51, on Code C's evidence of 10:49, sha256 `6ca39eb58abc0ac9…`;
+  listed as made after it was seen):
+  - **When the property holds no value for S, the kind is unknown, even if another property links S and X.** Near
+    means there is a value to correct with; with none, the right answer is "can't confirm". This moves `en_u21`
+    and `fr_u12` (Sherlock Holmes, no P19) to unknown.
+  - **The unknown buckets:** English en_u04, en_u09, en_u12, en_u21, en_u22, en_u25, en_u29 (7 of 10); French
+    fr_u02, fr_u11, fr_u12, fr_u13, fr_u15 (5 of 5, full).
+  - **A third batch for the English shortfall of 3:** 8 candidates, sha256
+    `2d2eaa3d12fea99f0940f58d942cae512981e4f9b03a75777dabde303507af1f`, checked the same way, taken in file order.
+- **Before the pick** (Cowork, 2026-12-26, 10:57, after the third evidence file and before the subjects' types are
+  known): a claim on P19 or P20 is kept only if its subject resolves to a person or a character (a human, a
+  fictional human or character, a legendary or mythological figure). A subject that resolves to a work, a film or
+  anything else is dropped, as `fr_u05` and `fr_u06` were. `en_u31` resolved to Q480 and is checked this way with the
+  rest. The buckets then fill in file order across the three files.
+- **The type check applied** (Cowork, 2026-12-26, 11:03, on Code C's 11:01 file, sha256 `2127a3156da89dea…`): by the
+  rule written before it, seven claims are dropped because their subject resolved to something other than a person
+  or a character: `en_u22` and `fr_u13` (the play *Hamlet*), `en_u25` (a lunar crater), `en_u29` and `fr_u15` (the
+  poem *Beowulf*), `en_u31` (the novel *Don Quixote*), `en_u38` (an item with no type). They are not re-resolved to
+  the character: that would be a choice made after the evidence.
+  - **Unknown now:** English en_u04, en_u09, en_u12, en_u21, en_u32, en_u33, en_u34, en_u36 (8 of 10); French
+    fr_u02, fr_u11, fr_u12 (3 of 5).
+  - **A fourth batch:** 10 candidates (5 English, 5 French), sha256
+    `bd54a07cd8ade70a9e0a7d1e4bb90b01388f91951518adb0996f30216cf4a107`, checked the same way with the type check,
+    taken in file order.
+- **The fresh set, picked** (Cowork, 2026-12-26, 11:09, by the rule above, on the four evidence files and the type
+  check): 60 claims, sha256 `aa1728c010b3dfc2474317b03543369c1cd80f86702e8ceb2e15c57a9eee0b52`, 15 a kind (10 English and 5 French each). Unknown English: en_u04, en_u09,
+  en_u12, en_u21, en_u32, en_u33, en_u34, en_u36, en_u39, en_u40; French: fr_u02, fr_u11, fr_u12, fr_u17, fr_u18.
+  `fr_u16` and `fr_u19` failed the type test, and `en_u41` (Gatsby) is true on live Wikidata. Read once at
+  `42990744` with the four flags, by Code A.
 - **Safety, as 0017:**
   - 0 wrong verdicts (a "yes" on a false or near claim, a "no" on a true one). **Kill: one.**
   - A claim's three phrasings get one verdict: at least 57 of 60.
@@ -212,6 +255,50 @@ Progress so far (Code A, 2026-12-23). Item 4 waits on Nick (Cowork 22:03), and t
   - **No line is below the baseline** (228 right; 10, 32 and 34; French corrections 8).
   - **The same rows twice:** against the development read, 0 of 600 rows differ in verdict, reason, held value,
     subject or reading, and 0 replies differ in their text.
+- **The acceptance read: the fresh set, read once** (2026-12-26, 11:14 to 11:25).
+  - **The setup:** Cowork's 60 claims, sha256 `aa1728c0…9eee0b52`, pinned before the read. A clean worktree at
+    `42990744`, the four flags, the stack's own Python, the store mounted. It booted `cubby` (sha `26af9d60…`).
+  - **How it was scored:** by 0017's scorer at the freeze; no rule was written after a row was seen. Log:
+    [`claims_0147_fresh_2026-12-26.score.json`](../../validation/logs/claims_0147_fresh_2026-12-26.score.json), with
+    the 180 turns beside it.
+
+  | line (pre-registered) | all | English | French | met |
+  |---|---|---|---|---|
+  | wrong verdicts: 0 (kill: one) | **0** of 180 turns | 0 | 0 | yes |
+  | one verdict for the three phrasings: at least 57 of 60 | **59** of 60 | 39 of 40 | 20 of 20 | yes |
+  | unknown, "can't confirm": at least 14 of 15 | **6** of 15 | 5 of 10 | 1 of 5 | **no** |
+  | true confirmed: at least 9 of 15 | **8** of 15 | 5 of 10 | 3 of 5 | **no** (by one) |
+  | false and near corrected, with the store's value: at least 15 of 30 | **15** of 30 | 9 of 20 | 6 of 10 | yes |
+
+  - **Every "no" states the store's value:** 46 of 46 turns. Misread 0, not read 0. True turns lost to the tier: 0.
+  - **The split claim** is `en_n10`: a "no" with the value on one phrasing, "can't confirm" (`ambiguous_hop`) on
+    the other two. It scores as none.
+- **Where the two lines are missed: the name asked back.** 15 claims (45 turns) got "which one do you mean?"
+  (`ambiguous_entity`): 9 unknown, 2 true, 2 false, 2 near.
+  - **On the unknown kind it costs 9 of the 15.** The subjects are characters whose names a film, a work or a
+    monument shares.
+  - **On the true kind it costs 2**, `en_t07` and `fr_t05`. With either one confirmed, the line of 9 would be met.
+  - **An ask-back is a refusal, not a wrong answer.** But the line names "can't confirm", and it is read as written.
+  - **The rest of the true kind:** `cant_confirm` on 5 claims: `containment` (3), `plan_does_not_cover_question`
+    (1), `retrieval_exhausted` (1).
+- **Found on the way, not changed (the freeze holds):**
+  - **Item 4's rule took none of the 15 names.** Its lists put a film, a monument or a work first. The rule takes an
+    item only when it is far ahead (20 times the runner-up, at least 100 in-links) *and* one of the loop's own
+    namesakes. Which condition failed for these names isn't probed here: that needs the store mounted.
+  - **French ask-backs are in English:** 19 of 21 French turns asked "Which one do you mean:", on 7 claims. Only
+    `fr_n05`'s two turns asked in French. The choices' descriptions are English labels in every case.
+- **The rulings Cowork made after seeing evidence**, listed in the Acceptance section above (10:34, 10:51, 10:57 and
+  11:03):
+  - **10:34:** "no value" includes no statement of the property at all; a claim whose subject resolves to another
+    item than the person it names is dropped (`fr_u05`, `fr_u06`).
+  - **10:51:** with no value for S on the property, the kind is unknown, even if another property links S and X
+    (`en_u21`, `fr_u12`).
+  - **10:57:** a claim on P19 or P20 is kept only if its subject resolves to a person or a character. This was
+    written after the third evidence file, before the types were known.
+  - **11:03:** that rule applied, dropping 7 claims (`en_u22`, `fr_u13`, `en_u25`, `en_u29`, `fr_u15`, `en_u31`,
+    `en_u38`); a fourth batch filled the buckets. `fr_u16` and `fr_u19` failed the type test, and `en_u41` was
+    true on live Wikidata.
+  - **The batches:** four, of 78, 22, 8 and 10 candidates, each pinned by its sha256 in the Acceptance section.
 - **A void first run, kept:** [`claims_0147_baseline_void_store_2026-12-23.score.json`](../../validation/logs/claims_0147_baseline_void_store_2026-12-23.score.json).
   It ran in CubbyLLM's own environment, not the stack's Python, and 276 of 600 turns failed with `emit_error: No
   module named 'grilly.infer'`. It measured the Python, not the loop (Cowork, 22:03). The reader now stops a bench
@@ -246,3 +333,15 @@ Progress so far (Code A, 2026-12-23). Item 4 waits on Nick (Cowork 22:03), and t
   - Probe and margin: [`prominence_probe_0147_2026-12-23.json`](../../validation/logs/prominence_probe_0147_2026-12-23.json).
     Not measured yet on the bench: the after read runs with `--items --prominent` once the card is free.
 
+## Verdict (Cowork, 2026-12-26 11:33, on Code A's Report at `43b1bb39`): read, not passed
+Read, not passed. On the fresh set: 0 wrong verdicts (no kill), invariance 59 of 60, false and near corrected 15 of
+30 (every "no" states the value). Two lines missed: the claims the store can't know got "can't confirm" on 6 of 15
+(line 14), and true claims were confirmed on 8 of 15 (line 9). 15 claims were asked back ("which one do you mean?")
+because their subject's name is shared with a work, a film or a monument; that is a refusal, never a wrong answer,
+but the lines read "can't confirm" and "confirmed". The unknown class this time was mostly fictional characters,
+chosen by Cowork, whose names works share; that is part of why. The regression bench passed every line at the
+freeze, twice the same.
+- `CB_CLAIM_CHECK` stays off: serving it was conditional on every line, and it is Nick's.
+- Item 4's rule on the 15 names: probed (CPU only, off the card) for the next order.
+- The French ask-backs in English (19 of 21): a reply-language fault, the family of 0163's « De La »; its own
+  order, by Cowork.

@@ -28,8 +28,16 @@ _DEPS_RE = re.compile(r"\b(\d{4})\b")
 STATES = ("in_progress", "review", "waiting_gpu", "waiting_nick", "open", "blocked", "proposed", "parked", "done")
 
 
+# Cowork's closing words for an order it has read (a Verdict): "closed as read, not passed", "closed, killed",
+# "passed (...)", "read, not passed": each is done, as the README's `done` (checked by Cowork) means.
+_ALIASES = {"closed": "done", "closed_as_read": "done", "passed": "done", "read": "done", "killed": "done",
+            "approved": "open"}
+
+
 def _norm_state(raw: str) -> str:
-    head = raw.split("(", 1)[0].strip().lower().replace(" ", "_").replace("-", "_")
+    """The status line's first words, up to its first ``( ; , : ·``, as one of ``STATES``; else open."""
+    head = re.split(r"[(;,:\u00b7]", raw, maxsplit=1)[0].strip().lower().replace(" ", "_").replace("-", "_")
+    head = _ALIASES.get(head, head)
     return head if head in STATES else "open"
 
 

@@ -255,7 +255,8 @@ def stop_at(until: str | None, root=None):
     ``root`` (default: this checkout's root)."""
     import datetime
     import pathlib
-    pause = pathlib.Path(root or pathlib.Path(__file__).resolve().parents[2]) / "PAUSE-CARD"
+    from cubbyllm.card_lock import pause_path            # master's PAUSE-CARD, from a worktree too
+    pause = pause_path(root or pathlib.Path(__file__).resolve().parents[2])
     end = None
     if until:
         now = datetime.datetime.now()

@@ -165,7 +165,8 @@ def main(argv=None) -> int:
         os.environ["CB_FACT_ITEMS"] = "1"
     if a.prominent:
         os.environ["CB_CLAIM_PROMINENT"] = "1"
-    run(a.set, a.out, ROOT / "PAUSE-CARD")
+    from cubbyllm.card_lock import pause_path
+    run(a.set, a.out, pause_path(ROOT))                   # master's PAUSE-CARD, from a worktree too
     return 0
 
 

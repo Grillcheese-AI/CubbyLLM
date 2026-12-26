@@ -66,6 +66,7 @@ The set is pinned by hash and read once in each arm, from a clean worktree at th
   - **kept P570 (20):** at least 13 answered right; every miss a refusal (the `emit_error` fault is counted apart).
   - Code C's scorer rule from the counts (a record with no answer is a refusal, whatever values it shows) is listed
     as written after rows were seen.
+- **The freeze** (Cowork, 2026-12-26, 11:21): taken at `9e0e6340` on `agent-c`. Salt `cw0164-f0024d34a7d92ecb`, given after it.
 - **Regression row by row,** against the latest read of each set before this order: with the new flag off, no row
   changes; with it on, no right answer lost and no new wrong, every change listed by cause.
 - **Reported, no line:** the count by relation; the place relations' dates; the times.
