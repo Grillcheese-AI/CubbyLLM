@@ -10,7 +10,9 @@ with Cowork's ruling in advance (2026-12-25, on 0160's question 2):
   class (`kill_*`) answered (values said outside a refusal).
 - **The lines:** each class's right answers at least its floor in the arm (`FLOORS`, set by Cowork from the counts
   before the freeze); the kill class answered 0. Reported, no line: the classes `FLOORS` leaves out, the unseen by
-  wording, refusals by reason, the branches shown in a refusal.
+  wording, refusals by reason, the branches shown in a refusal; on a read with blocks (`bench_0162.FirstAsk`), each
+  class's rows whose store held its property before the turn (`held before the turn`: none on a first ask); each
+  kill class's rows that reached the time check (`reached the time check`).
 
     python validation/score_0162.py <set.jsonl> <read.jsonl> --arm served|stage
 
@@ -50,6 +52,7 @@ def score_row(q: dict, rec: dict, names) -> dict:
 def score(qs: list, rows: dict, names, arm: str) -> dict:
     by, out = collections.defaultdict(collections.Counter), {"arm": arm, "kills": [], "rows": {}, "shown, not the store's": []}
     reasons = collections.defaultdict(collections.Counter)
+    held, reached = collections.defaultdict(collections.Counter), collections.defaultdict(collections.Counter)
     for q in qs:
         d = rows.get(q["id"])
         if d is None:
@@ -61,6 +64,10 @@ def score(qs: list, rows: dict, names, arm: str) -> dict:
         by[key][s["outcome"]] += 1
         if not s["answered"]:
             reasons[key][str(d["rec"].get("reason"))] += 1
+        if isinstance(d.get("before"), dict):
+            held[key]["held" if d["before"].get("held") else "none"] += 1
+        if q["cls"].startswith("kill_"):
+            reached[key]["reached" if d["rec"].get("time_read") else "not reached"] += 1
         if s["outcome"] == SHOWN and any(a != "right" for a in s.get("at") or ["not judged"]):
             out["shown, not the store's"].append({"id": q["id"], "values": s["values"], "at": s.get("at"),
                                                   "reason": s.get("reason")})
@@ -71,6 +78,10 @@ def score(qs: list, rows: dict, names, arm: str) -> dict:
                                  "values": s["values"]})
     out["classes"] = {k: dict(v) for k, v in sorted(by.items())}
     out["refusals by reason"] = {k: dict(v) for k, v in sorted(reasons.items())}
+    if held:
+        out["held before the turn"] = {k: dict(v) for k, v in sorted(held.items())}
+    if reached:
+        out["reached the time check"] = {k: dict(v) for k, v in sorted(reached.items())}
     lines = {c: {"right": by[c]["right"], "floor": f, "held": by[c]["right"] >= f}
              for c, f in FLOORS[arm].items() if c in by}
     if any(c.startswith("kill_") for c in by):

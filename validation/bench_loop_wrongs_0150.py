@@ -133,7 +133,9 @@ def placement_trace(place_subject, p0: dict) -> dict:
     return {**place_subject.LAST, **turn} if turn.get("turn_placements") else turn
 
 
-def run(set_path: str, out: str, row: str) -> None:
+def run(set_path: str, out: str, row: str, before=None, meta_extra: dict | None = None) -> None:
+    """`before(r, brain)`, if given, runs before each row's turn; what it returns goes on the row as `before`
+    (order 0162's first-ask undo). `meta_extra` goes into the read's meta. Neither given: the read as it was."""
     import types
     import talk_modes_0118 as T
     from off_0140 import MIN_FREE_GB, free_gb, fresh_store
@@ -153,7 +155,8 @@ def run(set_path: str, out: str, row: str) -> None:
     meta = {"row": row, "preset": __import__("served_preset").record(), "python": os.path.basename(os.path.dirname(os.path.dirname(sys.executable))), "version": sys.version, "set_sha256": SET_SHA,
             "commit": subprocess.run(["git", "rev-parse", "HEAD"], cwd=ROOT, capture_output=True, text=True).stdout.strip(),
             "dirty": bool(status), "dirty_files": status,     # Cowork 20:07: which files, an earlier read's logs or code
-            "flags": {k: v for k, v in sorted(os.environ.items()) if k.startswith("CB_")}, "started": time.strftime("%Y-%m-%d %H:%M:%S")}
+            "flags": {k: v for k, v in sorted(os.environ.items()) if k.startswith("CB_")}, "started": time.strftime("%Y-%m-%d %H:%M:%S"),
+            **(meta_extra or {})}
     pathlib.Path(out).with_suffix(".meta.json").write_text(json.dumps(meta, indent=1) + "\n", encoding="utf-8")
     done = {json.loads(x)["id"] for x in open(out, encoding="utf-8")} if os.path.exists(out) else set()
     todo = [r for r in rows if r["id"] not in done]
@@ -175,6 +178,7 @@ def run(set_path: str, out: str, row: str) -> None:
                 if free_gb() < MIN_FREE_GB:
                     print(f"free memory {free_gb():.1f} GB: stopped; rerun the same line to resume", flush=True)
                     return
+                pre = before(r, brain) if before is not None else None
                 t, net, tries = time.perf_counter(), net_now(), 0
                 while True:                              # a turn the network failed: retried once, then "no answer"
                     before = net_now()
@@ -194,7 +198,8 @@ def run(set_path: str, out: str, row: str) -> None:
                 d = {k: now[k] - net[k] for k in now}
                 f.write(json.dumps({"id": r["id"], "text": r["text"], "rec": got, "keys": sorted(rec), "net": d,
                                     "tries": tries, "network": "no_answer" if failed else None,
-                                    "t_s": round(time.perf_counter() - t, 2)}, ensure_ascii=False, default=str) + "\n")
+                                    "t_s": round(time.perf_counter() - t, 2),
+                                    **({"before": pre} if pre is not None else {})}, ensure_ascii=False, default=str) + "\n")
                 f.flush()
                 if d["refused"]:
                     print(f"the Wikidata API refused ({d['refused']}): stopped, as the order says", flush=True)

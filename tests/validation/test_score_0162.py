@@ -63,3 +63,19 @@ def test_the_lines_read_the_floors_cowork_sets(monkeypatch):
     rows = read(a={"answer": "Besançon", "verified": True})
     out = S.score([q("a")], rows, names, "served")
     assert out["lines"]["ctl_en"] == {"right": 1, "floor": 1, "held": True} and out["reported"] == []
+
+
+def test_a_blocked_read_reports_the_held_labels_and_the_kill_rows_reaching_the_time_check():
+    rows = read(a={"answer": "Besançon", "verified": True}, b={"answer": "Besançon", "verified": True},
+                k1={"answer": None, "verified": False, "reason": "time_mismatch",
+                    "time_read": [{"kind": "event", "tense": "present", "why": "tense"}]},
+                k2={"answer": None, "verified": False, "reason": "no_plan", "time_read": []})
+    rows["a"]["before"] = {"mark_s": 1.0, "held": []}
+    rows["b"]["before"] = {"held": ["place of birth"]}
+    qs = [{**q("a"), "cls": "first_pob_poss"}, {**q("b"), "cls": "later_pob_poss"}, q("k1", "kill_where_born"),
+          q("k2", "kill_where_born")]
+    out = S.score(qs, rows, names, "served")
+    assert out["held before the turn"] == {"first_pob_poss": {"none": 1}, "later_pob_poss": {"held": 1}}
+    assert out["reached the time check"] == {"kill_where_born": {"reached": 1, "not reached": 1}}
+    assert "held before the turn" not in S.score([q("a")], read(a={"answer": "Besançon", "verified": True}), names,
+                                                 "served")
