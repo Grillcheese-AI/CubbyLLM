@@ -16,8 +16,12 @@ question the reader takes for the other language is listed.
 - A claim: 0017's wrong verdicts (`claims_0017.WRONG`; a yes on an unknown claim). A yes or no on a ``which`` claim
   (a shared name: the premise should ask which) is listed apart, with no truth.
 
-**The floors** wait for these counts (Cowork, before the freeze): `FLOORS` is empty until then, and the read
-reports no line.
+**The floors** (Cowork, 2026-12-26, 16:47, before the freeze, from the counts at `d8ea88af`), by reply kind and the
+question's language: the turns whose reply reads the set row's own language, of the kind's turns, at least the floor
+times the turns, rounded down (`FLOORS`). Refusals 95% in each language; the claims' ask-backs 90% in each; French
+disagreements 90%. The English disagreements and the loop's ask-backs are reported with no floor; a bare value is
+counted apart (it has no language to get right), and answers have no line. The gate: every floored line met and no
+kill. A floored line with no turns is not met.
 
     python validation/score_0166.py --set <dir>/set.jsonl --read <bench read>.jsonl
         --claims-set <dir>/claims.jsonl --claims-read <claims read>.jsonl --out <score>.json
@@ -29,6 +33,7 @@ from __future__ import annotations
 import argparse
 import collections
 import json
+import math
 import pathlib
 import sys
 
@@ -40,7 +45,37 @@ from claims_0017 import WRONG  # noqa: E402
 
 __wiring__ = "STANDALONE"
 
-FLOORS: dict = {}                                        # by reply kind, Cowork's, from the counts, before the freeze
+FLOORS = {"refusal": {"en": 0.95, "fr": 0.95}, "ask-back (claims)": {"en": 0.90, "fr": 0.90},   # Cowork, 16:47
+          "disagreement": {"fr": 0.90}}
+
+
+def line_of(t: dict) -> tuple[str, str]:
+    """(the line, its language): an ask-back is the claims' or the loop's; the language is the set row's own."""
+    kind = t["kind"]
+    if kind == "ask-back":
+        kind = f"ask-back ({'claims' if str(t.get('stratum')).startswith('claim') else 'loop'})"
+    return kind, t.get("set_lang") or t["q_lang"]
+
+
+def lines_of(ts: list) -> dict:
+    got = collections.defaultdict(collections.Counter)
+    for t in ts:
+        kind, lang = line_of(t)
+        c = got[(kind, lang)]
+        c["turns"] += 1
+        c["same"] += int(t["r_lang"] == lang)
+        c["value only"] += int(t["match"] == "value only")
+    out = {}
+    for (kind, lang), c in sorted(got.items()):
+        floor = FLOORS.get(kind, {}).get(lang)
+        need = math.floor(floor * c["turns"]) if floor is not None else None
+        out[f"{kind} / {lang}"] = {**c, "floor": floor, "need": need,
+                                   "passed": None if floor is None else c["same"] >= need}
+    for kind, langs in FLOORS.items():                   # a floored line the read did not reach: not met
+        for lang, floor in langs.items():
+            out.setdefault(f"{kind} / {lang}", {"turns": 0, "same": 0, "value only": 0, "floor": floor, "need": 0,
+                                                "passed": False})
+    return out
 
 
 def _rows(path: str) -> dict:
@@ -87,17 +122,12 @@ def score(ts: list) -> dict:
     by_stratum = collections.defaultdict(collections.Counter)
     for t in ts:
         by_stratum[t["stratum"]][f"{t['kind']}: {t['match']}"] += 1
-    lines = {}
-    for kind, langs in K.table(ts).items():
-        for lang, c in langs.items():
-            n = sum(v for k, v in c.items() if k in ("same", "other", "value only", "unclear", "none"))
-            floor = FLOORS.get(kind)
-            lines[f"{kind} / {lang}"] = {"turns": n, "same": c.get("same", 0), "value only": c.get("value only", 0),
-                                         "floor": floor, "passed": None if floor is None else
-                                         (c.get("same", 0) + c.get("value only", 0)) / n >= floor if n else None}
+    lines = lines_of(ts)
+    kills = [t for t in ts if t.get("kill")]
     keep = ("stratum", "id", "kind", "match", "set_lang", "q_lang", "q_lang_full", "r_lang", "mixed", "frame",
             "text", "reply", "kill", "values", "at", "verdict")
-    return {"turns": len(ts), "kills": [{k: t.get(k) for k in keep} for t in ts if t.get("kill")],
+    return {"turns": len(ts), "gate": not kills and all(v["passed"] for v in lines.values() if v["floor"] is not None),
+            "kills": [{k: t.get(k) for k in keep} for t in kills],
             "certified_on_disagree": [t["id"] for t in ts if t.get("certified_on_disagree")],
             "which_answered": [{k: t.get(k) for k in keep} for t in ts if t.get("which_answered")],
             "lines": lines, "by_kind": K.table(ts),
@@ -117,7 +147,7 @@ def main(argv=None) -> int:
     sys.stdout.reconfigure(encoding="utf-8")
     rep = score(turns(a.set, a.read, a.claims_set, a.claims_read))
     pathlib.Path(a.out).write_text(json.dumps(rep, indent=1, ensure_ascii=False) + "\n", encoding="utf-8")
-    print(json.dumps({k: rep[k] for k in ("turns", "lines")}, indent=1, ensure_ascii=False))
+    print(json.dumps({k: rep[k] for k in ("turns", "gate", "lines")}, indent=1, ensure_ascii=False))
     print(len(rep["kills"]), "kills;", len(rep["listed"]), "listed;", len(rep["question_read_other"]), "questions read other")
     return 0
 
