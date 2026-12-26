@@ -38,6 +38,14 @@ layers), and ``conv`` / ``out_gate`` when set. With ``highway`` off and the conv
 the layer keeps both norms (``mixer_norm``, ``ffn_norm``) and its projection has no o rows (g, v, retention[, s]);
 ``config.json`` then says ``highway`` off with ``conv`` / ``out_gate``. grilly2 does not read these yet (its gate kernel is a later order): its loader refuses the unknown names
 rather than misreading them. Without ``highway`` the export is unchanged.
+
+base-v2 (order 0144) adds three things, each absent from the config at its default so an older export is unchanged:
+- grouped-query attention: ``mixer.qkv.weight`` keeps its name, its rows the queries then the keys and values at
+  ``num_key_value_heads`` heads;
+- the anchors: every ``anchor_every``-th attention layer attends over ``anchor_window`` tokens, the rest over
+  ``window``;
+- the tied head: ``lm_head.weight`` is the embedding's table times the head's 1/sqrt(d), the scale folded in so
+  the head stays a plain linear projection.
 """
 from __future__ import annotations
 
@@ -100,7 +108,8 @@ def named_tensors(model) -> dict:
     out[g + "mix_in.weight"], out[g + "mix_in.bias"] = gen.mix[0].weight, gen.mix[0].bias
     out[g + "mix_out.weight"], out[g + "mix_out.bias"] = gen.mix[2].weight, gen.mix[2].bias
     out[g + "A_basis"], out[g + "B_basis"] = gen.A_basis, gen.B_basis
-    out["lm_head.weight"] = model.head._codes()
+    head = model.head                                                   # tied (0144): the table, its 1/sqrt(d) folded in
+    out["lm_head.weight"] = head._codes() * head.temperature if head.tied else head._codes()
     return {k: v.detach().to(torch.float32).contiguous().cpu() for k, v in out.items()}
 
 
@@ -129,12 +138,16 @@ def grilly_config(meta: dict, model) -> dict:
     gen, router = model.memory.generator, model.context_source
     ln = gen.ctx_norm
     rms_eps = 1e-6                       # _RMSNorm's constant (backbone/mingru.py)
-    if not model.head.learnable or model.head.temperature != 1.0:
-        raise SystemExit("only the learnable, temperature-1 head is a plain linear projection")
+    if not model.head.learnable or (model.head.temperature != 1.0 and not model.head.tied):
+        raise SystemExit("only a learnable head is a plain linear projection (temperature 1, or tied and folded in)")
     bb = model.backbone
     mem = {"mem_every": int(getattr(bb, "mem_every", 0) or 0)}
     if mem["mem_every"]:
         mem.update(mem_topk=bb.mem_topk, mem_key=bb.mem_key, mem_capacity=bb.mem_capacity)
+    if getattr(bb, "kv_heads", None) is not None:                     # base-v2 (order 0144): GQA and the anchors
+        mem["num_key_value_heads"] = bb.kv_heads
+    if getattr(bb, "anchor_every", 0) > 0:
+        mem.update(anchor_every=bb.anchor_every, anchor_window=bb.anchor_window)
     i = next((j for j in range(len(bb.mix)) if not bb.is_attn[j]), None)
     if i is not None and hasattr(bb.mix[i], "proj"):                    # today's mixer: today's config unchanged
         f = bb.ffn[i].ffn if hasattr(bb.ffn[i], "gate") else bb.ffn[i]

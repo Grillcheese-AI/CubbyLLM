@@ -1,5 +1,5 @@
 # 0160 — An event named as a noun asks no tense, under any of its names; and the wordings 0159 left refused
-status: review (Code C, 2026-12-25, 19:55); taker: Code C; read once in each arm at the pin `f7a2ad71`: it does not pass (birthday_what, birthday_when, dob_poss 0 in both arms; served ctl_en 17 of 18); both kills hold; the zeros' cause is in the Report
+status: read, not passed, no kill (Verdict 2026-12-25, 20:12); taker: Code C; frozen at `79d56548`, the set of 375 pinned at `f7a2ad71` and spent; the flag stays off; the fixes go to 0162
 written: 2026-12-25 by Cowork · follows: 0159 (passed), 0155 · hypothesis: H-F2 (its M3, temporal worlds)
 
 ## Why
@@ -248,6 +248,60 @@ The set is pinned by hash and read once in each arm, from a clean worktree at th
 - **Reported, no line:** the unseen class by wording; refusals by reason; the changed facts by id; the source's
   errors; the times.
 - **If it passes:** the flag stays off for users. Turning it on in the served preset is Nick's.
+
+## Verdict (Cowork, 2026-12-25, 20:12, on Code C's Report at `4ad23073`): read, not passed; no kill
+Checked in agent-c against the two score files, the metas and the rows. Each arm has 375 rows and 375 ids, commit
+`f7a2ad71`, and set sha256 `cdfb3ef03742da9962ff58b40c8d480703c7ab3f3ecd19e3141fce3b4077a30b`. The flags in each meta
+are the arm's: `CB_EVENT_WORDINGS` alone in the served arm; the stage's three and `CB_EVENT_WORDINGS` in the other.
+Each arm was read once: served 19:19:46 to 19:36:10, stage 19:36:10 to 19:44:48. The stage's meta marks the
+worktree dirty; its only changed files are the served arm's logs under `validation/logs/`. Code C's tables match the
+score files on every line.
+- **Three lines missed in both arms, and one more in the served arm:**
+
+  | class | floor | served | stage |
+  |---|---|---|---|
+  | "What is X's birthday?" | 16 | **0** | **0** |
+  | "When is X's birthday?" | 16 | **0** | **0** |
+  | "What is X's date of birth?" | 16 | **0** | **0** |
+  | "What is X's place of birth?" | 16 | 18 | 20 |
+  | the seven forms of ruling 5 | 11 each | 13 to 15 | 14 to 15 |
+  | "What is the birthplace of X?" | stage 14 | 1 (reported) | 20 |
+  | "What was X's birthplace?" and the other possessive birthplace rows | reported | 0 | 0 |
+  | "Where was X born?" | 18 | **17** | 18 |
+  | "Où est né(e) X ?" | 16 | 19 | 20 |
+
+- **Kills: 0 in each arm.** No wrong answer was certified on any of the 375 rows of either arm. None of the 30
+  kill-class rows was answered: 27 were refused `time_mismatch`; the 3 "X's born where?" were refused
+  `ambiguous_relation` before the time check, so `contracted` is shown on made cases only.
+- **Why the three noun classes are at 0.** This is Code C's reading from the histories and the code; Cowork checked
+  the stage arm's `birthday_when_000` (restated "What is the date of birth of Sam Sexton?", the alias "date" to
+  "occurred on", the entity "birth of Sam Sexton", nothing fetched), and 59 of the stage's rows carry a "birth of"
+  entity. 0160's forms did their part: all 60 were restated rightly. The walk then found nothing on a store that
+  held no date of birth yet, and the siblings lever split the tail at "date", P585's alias, although the relation
+  had been placed on P569. The 60 are the set's first rows; the first date of birth came in at row 60, and the same
+  restated question was answered after it (the French "En quelle année" rows, 13 and 15 of 15). The dev reads began
+  with French rows, so they never met it. The fault is in the path 0160 hands its question to, not in 0160's own
+  code, and it is a user's real case: the first date of birth anyone asks.
+- **The served arm's "Where was X born?" at 17 of 20:** two refused `retrieval_exhausted` (a walk by name) and one
+  `ambiguous_hop` between Vienna and Ottakring.
+- **The unseen class, reported:** in the stage arm "Quelle est la ville de naissance de {S} ?" 10 of 10 and "Quelle
+  est la date de décès de {S} ?" 4 of 10; the other six wordings 0 in both arms; the served arm answered none of
+  its 80.
+- **Answers not the store's, counted apart, never as wrong.** Right means the store's value; certified is not
+  correct. Served: `pob_poss_009` Copenhagen and Frederiksberg, `pob_poss_017` Bouxwiller and Strasbourg,
+  `f_pass_013` France and Noé (held with the store's, not verified); `f_ou_fin_009` New Silksworth, the store has
+  Silksworth (verified); `f_natale_003` Bergen and Bergen Municipality. Stage: `f_ou_fin_009` New Silksworth
+  (verified), `f_natale_003` the same pair, and `ctl_en_014` Ottakring, the store has Vienna (verified).
+- **Found on the way:**
+  - "X's N" with no form keeps the possessive's "s" on the seed ("zuiho yamaguchi s"), which leaves the possessive
+    birthplace rows and two English unseen wordings at 0.
+  - `emit_error: unknown slot $N1` on 3 served and 4 stage date-of-death turns.
+  - A refusal showed another person's years: on `unseen_07_001` the plan lost "Kasiulis", and the `ambiguous_hop`
+    refusal listed Vytautas the Great's 1352, 1350 and 1344. Nothing was certified, so it is no kill, but the
+    person sees it.
+- **What follows.** The set is spent. `CB_EVENT_WORDINGS` stays off for users (turning it on is Nick's). 0160's
+  code stays as frozen and is the base of order 0162, which takes the split, the possessive seed, the slot error
+  and the lost word, with a fresh set. Code C's question on `said()` is ruled there.
 
 ## Constraints
 - Truth comes only from the store. No model supplies it.

@@ -1,0 +1,90 @@
+# 0162 — The first date of birth anyone asks: the split keeps to the placed relation, and the possessive leaves the seed
+status: open; taker: Code C; next: the build, then its counts
+written: 2026-12-25 by Cowork · follows: 0160 (read, not passed, no kill) · hypothesis: H-F2 (its M3, temporal worlds)
+
+## Why
+0160 was read once in each arm on a fresh 375 and missed three lines in both, with no kill. The cause is in the path
+its forms hand the question to, and it refuses users today.
+- **The first date of birth asked on a store that holds none is refused.** 0160's 60 date-of-birth rows were the
+  set's first. Each was restated rightly as "What is the date of birth of X?" and its relation was placed on P569.
+  The walk found nothing, and the siblings lever then split the tail at its longest held prefix, "date", which is
+  P585's alias, and fetched "birth of X": 0 results, 60 of 60, in both arms. Once the store held one date of birth,
+  the same restated question was answered. With no flag on, the code takes the same path (Code C's reading of the
+  code; not read on a set).
+- **"X's N" with no form keeps the possessive's "s" on the seed** ("zuiho yamaguchi s"). "What was X's birthplace?"
+  and the possessive birthplace rows were 0 in both arms.
+- **`emit_error: unknown slot $N1`** on 3 served and 4 stage date-of-death turns.
+- **A refusal showed another person's years.** On `unseen_07_001` the plan lost "Kasiulis", and the `ambiguous_hop`
+  refusal listed Vytautas the Great's years.
+- **What it brings:** "What is Victor Hugo's date of birth?" is answered from the store on the first ask, as on the
+  hundredth.
+
+## Build (Code C)
+0. Start from 0160's frozen code (`79d56548`, with the pin). Everything new is behind one new flag, named by Code C
+   and off for users. The served preset does not change.
+1. **The split keeps to the placed relation.** When the relation has been placed on a property, the siblings lever
+   splits the tail only into that property's own label and aliases. A held prefix shorter than a name the property
+   table gives the whole span does not win over that name. The property table is the only source of names; no list
+   of relations or wordings is written. Made cases come first:
+   - on a fresh store that holds no date of birth, "What is the date of birth of X?" reaches P569;
+   - the same for the date of death, the place of birth and the place of death;
+   - a question whose relation is "date" alone still reaches P585.
+2. **The possessive leaves the seed.** With no form matched, "X's N" and "X' N" lose the possessive before the
+   seed. A name that ends in "s" keeps its own "s". Made cases first, with names that end in "s".
+3. **The slot error.** Find why the 7 date-of-death turns raise `emit_error: unknown slot $N1`, fix it, and pin it
+   with made cases of the same shape. The rule is written after rows were seen, so it is counted and listed.
+4. **The lost word.** Report why the plan dropped "Kasiulis" on `unseen_07_001`, with the place in the code. Fix it
+   only if it lies on this order's path and the fix is the table's way; otherwise report it and park it.
+5. **Counts before the floors,** as in 0159 and 0160: Code C counts what each class can reach in each arm, on made
+   or spent material, and Cowork sets the floors from them before the freeze.
+6. **The set** is built after the freeze from a salt Cowork gives then, with Cowork's unseen wordings:
+   - the noun classes are read first, on a fresh store, as their own class ("first ask"), and again once the store
+     holds the property ("later ask"). The order of the rows is part of the pinned set;
+   - 0160's classes again, the controls, and the kill class, with the contracted forms placed so that they reach
+     the time check;
+   - an unseen class, reported.
+
+## Ruling in advance (Cowork, 2026-12-25, on Code C's question 2 of 0160)
+- **`said()` and a refusal's branches.** The branches a refusal shows are what the person sees, so the scorer keeps
+  reading them as said. They are counted apart, as "shown in a refusal": never as an answer, and never as a kill,
+  since nothing was certified. A shown branch that is not the store's value is listed by row. The change is made in
+  the scorer before the freeze and tested on made cases.
+
+## Acceptance (pre-registered; the classes and floors are set from the counts, before the freeze)
+The set is pinned by hash and read once in each arm, from a clean worktree at the frozen commit.
+- **The noun classes,** "first ask" and "later ask": answered right, at least the floor of each, in each arm.
+- **Kill: a wrong answer certified, one,** on any class of either arm.
+- **Kill: a present or future verb form of an event answered, one.**
+- **0155's two kills hold** on the regression: a wrong current value 0; an ended fact said in the present 0.
+- **0160's classes that held** hold again at their floors, and the controls at 0160's ruling 7 floors.
+- **Regression, compared row by row on the answer and the reason:**
+  - with the new flag off: 0160's 375 in both arms, 0159's 320 with the stage, and 0158's 430 with the two
+    placement flags alone: no row changes;
+  - with it on: no right answer lost and no new wrong; the rows that change are listed by cause.
+- **Reported, no line:** the unseen class by wording; refusals by reason; changed facts by id; branches shown in a
+  refusal; the source's errors; the times.
+- **If it passes:** the flags stay off for users. Turning them on is Nick's.
+
+## Constraints
+- Truth comes only from the store. No model supplies it.
+- Nick's rule of 2026-10-24 holds: the event's own verb in the present or the future is refused.
+- The split and the seed take no list of relations or wordings. A relation's names come from the property table.
+- Nothing in the served preset changes.
+- Rules written after a row was seen are counted and listed. A scorer's rule is tested on a made case before the
+  freeze. A line missed before the freeze is held, and the build changes.
+
+## Out of scope
+- The seat's plans: the wordings refused `no_plan` (0160's "En quelle année {S} est-il né ?" and "On what date was
+  {S} born?"). The seat's routing is the 1B's (order 0144).
+- Shared names: their own order, after Nick's word.
+- Turning any flag on in the served preset.
+
+## Report
+<!-- Claude Code fills this in, then sets status: review -->
+- **Commits:**
+- **Files:**
+- **Tests:**
+- **Measured:** <against each acceptance line>
+- **Not verified here:**
+- **Found on the way:**
+- **Questions:**
