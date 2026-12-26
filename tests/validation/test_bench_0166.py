@@ -60,6 +60,16 @@ def test_like_checks_the_set_against_that_reads_hash(earlier, tmp_path):
     other.write_text("{}\n", encoding="utf-8")
     with pytest.raises(SystemExit):
         X.pinned(str(other), True, str(read))                    # --dev does not skip it
+    read.write_text('{"id": "r1", "text": "Où est né Bill Mollison ?", "rec": {}}\n'
+                    '{"id": "r2", "text": "Où est né Désiré Dihau ?", "rec": {}}\n', encoding="utf-8")
+    some = tmp_path / "some.jsonl"
+    some.write_text('{"id": "r2", "text": "Où est né Désiré Dihau ?"}\n', encoding="utf-8")
+    assert X.pinned(str(some), True, str(read)) == hashlib.sha256(some.read_bytes()).hexdigest()   # rows it read
+    with pytest.raises(SystemExit):
+        X.pinned(str(some), False, str(read))                    # not without --dev
+    some.write_text('{"id": "r2", "text": "Où est née Désiré Dihau ?"}\n', encoding="utf-8")
+    with pytest.raises(SystemExit):
+        X.pinned(str(some), True, str(read))                     # a row it did not read (its text differs)
     with pytest.raises(SystemExit):
         X.pinned(str(s), False, None)                            # the acceptance's pin is not set yet
 

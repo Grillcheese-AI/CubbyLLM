@@ -5,7 +5,8 @@ Two ways to set a read's flags:
   the acceptance). ``stage_agree`` is the stage arm with 0163's ``CB_WORLDS_AGREE`` and 0164's ``CB_WIKI_DATES``
   (the flags of the latest stage read of 0163's set, `reg0164_on_w0163stage`): a disagreement needs the check;
 - ``--like <read.jsonl>``: an earlier read's own flags, every ``CB_`` variable its meta records and no other, then
-  this order's flag (the regression row by row against that read). Its set's hash is checked against that read's.
+  this order's flag (the regression row by row against that read). Its set's hash is checked against that read's
+  (``--dev``: a set of rows that read read, by id and text: a dev read on some of them).
   The flags that name a file (0164's ``CB_WIKI_DATES``, the rejected log) name this read's own.
 
 ``--flag-off``: the same read without ``CB_REPLY_LANG``. Each row keeps, beside the runner's fields, the record's
@@ -84,10 +85,23 @@ def arm_env(arm: str, out: str, flag_off: bool = False) -> dict:
     return env
 
 
+def read_rows(path: str) -> set:
+    """(id, text) of every row a read (or a set) holds."""
+    import json
+    return {(r.get("id"), r.get("text")) for r in map(json.loads, open(path, encoding="utf-8")) if r}
+
+
 def pinned(path: str, dev: bool, like: str | None) -> str:
+    """The set's hash, checked: against the pin, or `like`'s set. ``--dev`` with ``--like`` (a dev read on rows an
+    earlier read read, Cowork 17:24): every row of the set, by id and text, is one that read read."""
     got = hashlib.sha256(pathlib.Path(path).read_bytes()).hexdigest()
     want = meta_of(like).get("set_sha256") if like else SET_SHA_PINNED
     if dev and not like:
+        return got
+    if dev and like and got != want:
+        rows = read_rows(path)
+        if not rows or not rows <= read_rows(like):
+            raise SystemExit(f"--dev --like: the set holds rows {like} did not read")
         return got
     if not want:
         raise SystemExit("the set's hash is not pinned yet: build the set with the salt, pin it, commit, then read")
