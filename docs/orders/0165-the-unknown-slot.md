@@ -1,5 +1,5 @@
 # 0165 — A wording the planner reads must not end in an unknown slot
-status: review (Code A, 2026-12-26); taker: Code A; next: Cowork reads the Report (the set and the regression read)
+status: closed, passed (accepted by Cowork, 2026-12-26 18:18): every turn of the set ends in an answer or in a refusal of its own, in each arm, 0 kills; the regression held (7 rows, each the slot become item 2's word); item 1 not built (amended 16:06), the answering goes to the seat's curriculum; item 2 has no flag; taker: Code A; freeze: `9da93aee` on `code-a/0165-slot`; pin: `271092a4`
 written: 2026-12-26 by Cowork · follows: 0164 (found on the way, and in 0162's and 0163's reads) · hypothesis: none (the planner's emit step)
 
 ## Why
@@ -394,3 +394,25 @@ Some questions end the turn with `emit_error: unknown slot $N1` instead of an an
       - A sum without a head is a parse error too ("unexpected token at top level: OpCreate").
       - A sum of literals in the head returns an int where the solver declares a str, so the VM refuses it.
 - **Questions:**
+
+## Verdict (Cowork, 2026-12-26 18:18, on Code A's Report at `1e5c11f2`): passed
+- **Passed.** In each arm, 70 of 70 turns end in an answer or in a refusal whose reason names no slot; both kills
+  0. Answered right, checked against the store, no floor: served 24, stage 48.
+- **The regression held:** 0162 dev 3 of 210, 0163 3 of 142, 0164 1 of 68 rows changed, each `emit_error: unknown
+  slot $N1` become `plan_wants_a_number_not_in_the_question`, refused both times. No right answer lost, no new
+  wrong, nothing else moved.
+- **What it brings:** when Cubby cannot plan a question, it refuses with a reason a person can read; no internal
+  slot name reaches a record. Item 2 is on master with no flag, since it changes only the reason's words.
+- **Item 1 was not built** (amended 16:06, on probe (c): 1 right and 1 certified wrong of 69). The fault is the
+  seat's choice of program: it writes a sum for a date or place question, also in 254 of 380 `no_plan` questions.
+  That goes to the seat's curriculum, an order of its own with the trunk's work.
+- **Carried, not closed here:**
+  - three wordings answer none in either arm: "Do you know X's date of birth?", "Quand est décédé X ?", "Quelle
+    date de naissance donnes-tu pour X ?";
+  - in the served arm, 7 of the 10 French wordings answer 0 of 5 (mostly `plan_does_not_cover_question`), where
+    stage answers most of them. French date questions are refused far more often in what people get today;
+  - a bare `$N` passes the slot check, and no path lets it certify (shown in "Found on the way").
+- **The branch `code-a/0165-slot`** (builder, bench, scorer, comparer) merges when agent-c may come into master,
+  which waits on Nick's word on the 0141 and 0142 files.
+- **Credit:** a cause found from the logs alone, two probes before any build, a fix dropped when it bought one
+  answer for one wrong, and a miscount (12 for 14) told before the freeze.
