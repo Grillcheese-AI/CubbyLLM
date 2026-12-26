@@ -136,6 +136,9 @@ class AskMemory:
         from .ask_source_first import source_wins
         if not lr.result.verified or not rec.get("verified"):
             return
+        from . import worlds_agree                         # order 0163 (CB_WORLDS_AGREE=1): two worlds, one value
+        if worlds_agree.on() and worlds_agree.check(self, question, lr, rec):
+            return ran(rec, "worlds agree", False)
         from .ask_class import check as class_check       # an answer of the class asked (order 0047; CB_HELDOUT_FIXES=0 off)
         ok = class_check(self, question, lr, rec)
         ran(rec, "answer class", ok)

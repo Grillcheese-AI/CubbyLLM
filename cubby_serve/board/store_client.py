@@ -106,7 +106,7 @@ def relation_store():
     store, exe = value("CUBBY_WD_STORE"), value("CUBBY_WDSTORE_EXE")
     if not store or not exe or not os.path.isdir(store) or not os.path.isfile(exe):
         return None
-    client, held = StoreClient(exe, store), {}
+    client, held, kept = StoreClient(exe, store), {}, {}
 
     class _Store:
         def items(self, text: str) -> set:
@@ -118,6 +118,19 @@ def relation_store():
                 got = client.ask({"op": "get", "id": qid})
                 held[qid] = {int(s["pid"]) for s in got.get("statements") or [] if s.get("pid") is not None}
             return pid[1:].isdigit() and int(pid[1:]) in held[qid]
+
+        def entity(self, qid: str) -> dict:
+            """Order 0163 (CB_WORLDS_AGREE=1): the item's whole record with its value nodes, kept for the next ask (the
+            last 4,096 items asked; an error answer is not kept)."""
+            got = kept.pop(qid, None)
+            if got is None:
+                got = client.ask({"op": "get", "id": qid, "nodes": True}) or {}
+                if "error" in got:
+                    return got
+            kept[qid] = got
+            while len(kept) > 4096:
+                kept.pop(next(iter(kept)))
+            return got
 
         def statements(self, qid: str, pid: str) -> list:
             got, out = client.ask({"op": "get", "id": qid, "nodes": True}) or {}, []

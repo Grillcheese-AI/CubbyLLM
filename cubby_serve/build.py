@@ -139,6 +139,11 @@ def build_serve(gguf: str | None, table: str | None, n_store: int, exe: str | No
         n = len(place_relation.load()["label"])          # no table on disk: 0 properties, nothing placed
         print(f"  relation placement: on, {n:,} properties, "
               f"{'the store' if place_relation.STORE else 'no store on disk: places nothing'}", flush=True)
+    from cubbyllm.reasoning import worlds_agree          # order 0163 (CB_WORLDS_AGREE=1): the store the worlds are checked on
+    if worlds_agree.on():
+        from .board.store_client import relation_store
+        worlds_agree.STORE = place_relation.STORE or relation_store()
+        print(f"  worlds agree: on, {'the store' if worlds_agree.STORE else 'no store on disk: checks nothing'}", flush=True)
     return brain
 
 
