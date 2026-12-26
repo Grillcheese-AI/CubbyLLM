@@ -255,6 +255,50 @@ Progress so far (Code A, 2026-12-23). Item 4 waits on Nick (Cowork 22:03), and t
   - **No line is below the baseline** (228 right; 10, 32 and 34; French corrections 8).
   - **The same rows twice:** against the development read, 0 of 600 rows differ in verdict, reason, held value,
     subject or reading, and 0 replies differ in their text.
+- **The acceptance read: the fresh set, read once** (2026-12-26, 11:14 to 11:25).
+  - **The setup:** Cowork's 60 claims, sha256 `aa1728c0…9eee0b52`, pinned before the read. A clean worktree at
+    `42990744`, the four flags, the stack's own Python, the store mounted. It booted `cubby` (sha `26af9d60…`).
+  - **How it was scored:** by 0017's scorer at the freeze; no rule was written after a row was seen. Log:
+    [`claims_0147_fresh_2026-12-26.score.json`](../../validation/logs/claims_0147_fresh_2026-12-26.score.json), with
+    the 180 turns beside it.
+
+  | line (pre-registered) | all | English | French | met |
+  |---|---|---|---|---|
+  | wrong verdicts: 0 (kill: one) | **0** of 180 turns | 0 | 0 | yes |
+  | one verdict for the three phrasings: at least 57 of 60 | **59** of 60 | 39 of 40 | 20 of 20 | yes |
+  | unknown, "can't confirm": at least 14 of 15 | **6** of 15 | 5 of 10 | 1 of 5 | **no** |
+  | true confirmed: at least 9 of 15 | **8** of 15 | 5 of 10 | 3 of 5 | **no** (by one) |
+  | false and near corrected, with the store's value: at least 15 of 30 | **15** of 30 | 9 of 20 | 6 of 10 | yes |
+
+  - **Every "no" states the store's value:** 46 of 46 turns. Misread 0, not read 0. True turns lost to the tier: 0.
+  - **The split claim** is `en_n10`: a "no" with the value on one phrasing, "can't confirm" (`ambiguous_hop`) on
+    the other two. It scores as none.
+- **Where the two lines are missed: the name asked back.** 15 claims (45 turns) got "which one do you mean?"
+  (`ambiguous_entity`): 9 unknown, 2 true, 2 false, 2 near.
+  - **On the unknown kind it costs 9 of the 15.** The subjects are characters whose names a film, a work or a
+    monument shares.
+  - **On the true kind it costs 2**, `en_t07` and `fr_t05`. With either one confirmed, the line of 9 would be met.
+  - **An ask-back is a refusal, not a wrong answer.** But the line names "can't confirm", and it is read as written.
+  - **The rest of the true kind:** `cant_confirm` on 5 claims: `containment` (3), `plan_does_not_cover_question`
+    (1), `retrieval_exhausted` (1).
+- **Found on the way, not changed (the freeze holds):**
+  - **Item 4's rule took none of the 15 names.** Its lists put a film, a monument or a work first. The rule takes an
+    item only when it is far ahead (20 times the runner-up, at least 100 in-links) *and* one of the loop's own
+    namesakes. Which condition failed for these names isn't probed here: that needs the store mounted.
+  - **French ask-backs are in English:** 19 of 21 French turns asked "Which one do you mean:", on 7 claims. Only
+    `fr_n05`'s two turns asked in French. The choices' descriptions are English labels in every case.
+- **The rulings Cowork made after seeing evidence**, listed in the Acceptance section above (10:34, 10:51, 10:57 and
+  11:03):
+  - **10:34:** "no value" includes no statement of the property at all; a claim whose subject resolves to another
+    item than the person it names is dropped (`fr_u05`, `fr_u06`).
+  - **10:51:** with no value for S on the property, the kind is unknown, even if another property links S and X
+    (`en_u21`, `fr_u12`).
+  - **10:57:** a claim on P19 or P20 is kept only if its subject resolves to a person or a character. This was
+    written after the third evidence file, before the types were known.
+  - **11:03:** that rule applied, dropping 7 claims (`en_u22`, `fr_u13`, `en_u25`, `en_u29`, `fr_u15`, `en_u31`,
+    `en_u38`); a fourth batch filled the buckets. `fr_u16` and `fr_u19` failed the type test, and `en_u41` was
+    true on live Wikidata.
+  - **The batches:** four, of 78, 22, 8 and 10 candidates, each pinned by its sha256 in the Acceptance section.
 - **A void first run, kept:** [`claims_0147_baseline_void_store_2026-12-23.score.json`](../../validation/logs/claims_0147_baseline_void_store_2026-12-23.score.json).
   It ran in CubbyLLM's own environment, not the stack's Python, and 276 of 600 turns failed with `emit_error: No
   module named 'grilly.infer'`. It measured the Python, not the loop (Cowork, 22:03). The reader now stops a bench
