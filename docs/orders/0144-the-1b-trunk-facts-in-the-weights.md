@@ -1457,8 +1457,9 @@ is written here before the port's bench gives the real figure.
         King Duncan, Malcolm, Donalbain" names a father and a son without saying so. That goes to Cowork with the
         screen's count.
       - The sample's passages stay local; the counts are the reading's.
-    - **Next:** the screen on the 634 rows, then the count of facts kept. Under 100, it goes to Cowork before any
-      draw.
+    - **The screen on the 634 rows** (stricter names, the full shards; log
+      [`world_leak_scan_0144_w1000_2026-12-26.json`](../../validation/logs/world_leak_scan_0144_w1000_2026-12-26.json)):
+      536 rows leaked. **98 rows, 61 facts, kept**, of 367.
     - **The statement rule, written before it was applied** (Cowork, 04:13: "a candidate counts only if the work
       states the relation near its names, within the same 1,000-character window"):
       `validation/builders/world_leak_words_0144.py`.
@@ -1487,6 +1488,16 @@ is written here before the port's bench gives the real figure.
         seeded 15 after the filter counts how often that lets an unstated fact in.
       - **The facts no edition states** are kept and read apart: `unstated.jsonl` and `questions_unstated.jsonl`,
         beside the set. A row stated in any edition makes the fact the set's (`split_stated`).
+    - **The rule applied** (logs [`world_leak_stated_0144_2026-12-26.json`](../../validation/logs/world_leak_stated_0144_2026-12-26.json),
+      [`world_leak_kept_stated_0144_2026-12-26.json`](../../validation/logs/world_leak_kept_stated_0144_2026-12-26.json)):
+      - 247 of the 367 candidate facts are stated.
+      - **Of the 61 kept, 41 are stated:** 12 works, 40 English and 1 French. By property: residence 14, father 7,
+        child 7, mother 5, spouse 5, sibling 2, relative 1. The other 20 are kept apart.
+      - **A fresh seeded 15 after the rule:** 8 state the fact (was 3, 6, 3 and 3 of 15 a band). Of the other 7,
+        4 have another pair's word (one of them also a namesake: the elder of two who share a name), and 3 a word
+        without this relation ("abode", "house", "the marriage" objected to).
+    - **Under 100: no draw** (Cowork, 03:43 and 04:13). The count went to Cowork at 04:35. Neither the window nor
+      the rule changes. The shards are already the full cache, so the way to grow is more works matched.
   - **Fictional entities in the reality shards, and the dev facts redrawn** (Cowork 2026-12-26 01:37; Code A,
     01:45; `validation/builders/fiction_in_reality_0144.py`, log
     [`fiction_in_reality_0144_2026-12-26.json`](../../validation/logs/fiction_in_reality_0144_2026-12-26.json)):
