@@ -1,5 +1,5 @@
 # 0163 — When two of the store's worlds disagree on one value, nothing is certified alone
-status: open; taker: Code C; next: the census, then the build
+status: in progress (Code C, 2026-12-26, 02:56); taker: Code C; the census first, reported before anything is built
 written: 2026-12-26 by Cowork · follows: 0162 (killed in the served arm by this fault) · hypothesis: H-F2 (its M3, temporal worlds)
 
 ## Why
