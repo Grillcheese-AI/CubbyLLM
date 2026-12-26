@@ -11,7 +11,7 @@ remote, a build check first, and a stop by the clock.
 
 | | |
 |---|---|
-| **The ceiling** | `session_ceiling_usd` in the plan. While it is `null` the kit refuses to start. The session's hours are the ceiling over `usd_per_hour`. Cowork's plan needs at least 9.5 hours, about $32 at that price |
+| **The ceiling** | `session_ceiling_usd` in the plan: $40 for the first session (Nick, 2026-12-25), whose go holds once 0161's 5a and 5b pass and Cowork has read them. While it is `null` the kit refuses to start. The session's hours are the ceiling over `usd_per_hour`. Cowork's plan needs at least 9.5 hours, about $32 at that price |
 | **The price** | `usd_per_hour` is 3.3631, from two third-party trackers. Confirm it on AWS's own page for the region the quota is in |
 | **The budget** | the alarms at 50, 80 and 100% of the ceiling (below). They are an account setting, so Nick creates them |
 | **The box** | on demand only (Nick: no spot), in a region where the account has g7e quota |

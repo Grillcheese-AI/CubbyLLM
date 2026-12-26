@@ -1,7 +1,7 @@
 {
  "_about": "Order 0144's first small rented session: what kit_0144.py runs. Cowork approves the values; the ceiling and the launch are Nick's. A restarted box keeps the plan its session started with (pod_state.json).",
- "session_ceiling_usd": null,
- "_session_ceiling_usd": "Nick's: the kit refuses to start while it is null. The hard stop is scheduled at ceiling / usd_per_hour hours.",
+ "session_ceiling_usd": 40,
+ "_session_ceiling_usd": "Nick's: $40 for the first session (Nick, 2026-12-25 19:26, Cowork's note of 19:26; 0161's ruling 2). The go holds only once 0161's 5a and 5b pass and Cowork has read them; nothing is launched before. At usd_per_hour it is 11.9 h, 11.4 h of work after the reserve (the plan needs 9.5). The kit refuses to start while it is null. The hard stop is scheduled at ceiling / usd_per_hour hours.",
  "usd_per_hour": 3.3631,
  "_usd_per_hour": "g7e.2xlarge on-demand in us-east-1, us-east-2 and us-west-2, from two third-party trackers (one dated 2026-12-19); confirm on AWS's own page for the quota's region before the launch.",
  "reserve_h": 0.5,
