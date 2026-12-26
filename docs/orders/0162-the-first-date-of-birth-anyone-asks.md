@@ -130,10 +130,179 @@ The set is pinned by hash and read once in each arm, from a clean worktree at th
   - The code under test is the regression's build (`59364636`): nothing under `cubbyllm/` or `cubby_serve/` changed
     after it.
   - The pin (the set's hash in `bench_0162.SET_SHA_PINNED`) is the one commit after.
-- **Commits:**
+- **The set and the reads** (2026-12-26):
+  - The set was built once at the freeze, 01:16:58 to 01:19:46, from Cowork's salt and 8 wordings
+    (`validation/logs/build_event0162_2026-12-26.txt`). It was pinned in `17466c24`: sha256 `425bddae...9a12`, 475
+    rows on 475 people, 0 rows on a spent pair.
+  - Cowork's line is lang / wording / property. The builder's list made from it has m = f = the wording, the
+    relation from the property, and 10 rows each; both hashes are in the log.
+  - It was read once in each arm from a clean worktree at the pin (`567dec6b`): served 01:21:57 to 01:44:44, stage
+    02:20:10 to 02:42:49.
+  - The stage read stopped itself at row 423 when free memory fell to 7.8 GB, under the bench's floor of 8 (another
+    session's 9 GB job). The last 52 rows, all unseen and none read before, were read after a fresh boot. The first
+    part's meta is kept (`acc0162_stage_2026-12-26.part1.meta.json`); Cowork took the resume (02:43).
+- **The build, item by item:**
+  - Items 1 and 2 (the split, the possessive): rules 1 and 2, made cases first (`1c674bed`).
+  - Item 3 (`unknown slot $N1`): 2 of the 3 served turns were the slot table's index span winning over the longer
+    capitalised run ("[E1: Manu] Bonmariage"). It is fixed as rule 3 (`b1ab6335`), and the third is the seat's
+    (ruling 2). Rule 3 was written after rows were seen, so it is counted.
+  - Item 4 (the lost "Kasiulis"): the same cause, in `slots.NameIndex.spans`: "Vytautas" was an index name inside
+    "Vytautas Kasiulis", so the seat saw "[E1: Vytautas] Kasiulis". Rule 3 covers it; it lies on this order's path and
+    is the table's way.
+  - Rule 4 (the replan translates a held label the table names): written after rows were seen (`19da99a2`), counted.
+  - Items 5 and 6: the counts (`8661d087`), Cowork's floors (`ac537813`), the set at the freeze (`17466c24`).
+  - Rules written after rows were seen, counted and listed: rules 3 and 4, and the regression's cause attribution
+    (`5f22e9ed`, a reporting rule).
+- **Commits** (agent-c):
+  - **The build:** `5108ed6d` (in progress); `1c674bed` (items 1 and 2 behind `CB_FIRST_ASK`, the scorer's ruling);
+    `569bc7ce` (bench_0162); `b1ab6335` (item 4, the longer run); `d31e1714` (the counts on 0160's 375); `19da99a2`
+    (rule 4, the replan).
+  - **The undo:** `995d2ae0` (item 6's undo and its CPU proofs); `dea58d18` (its census fixes); `58813c01` (its card
+    proof).
+  - **The counts:** `4091203f` (the set's builder, the first-ask block, the counts set); `f446218e` (the hook renamed
+    `before_row`); `8661d087` (the counts read with the undo).
+  - **The freeze candidate and the regression:** `59364636` (the floors, "What is X's birthplace?" back, the
+    regression script); `5f22e9ed` (the regression).
+  - **The freeze and the acceptance:** `15b3a8af` (the freeze); `17466c24` (the pin); `567dec6b` (the acceptance);
+    `5fa4b998` (the resumed rows apart).
+  - **Master merges:** `1ec1930a`, `6cf0f816`, `82e37776`, `f23031a8`, `84b42fd9`, and the merge after the Verdict.
+  - **Cowork's, on master:** `ac537813` (the rulings on the counts); `ee40ffae` (first ask defined).
 - **Files:**
+  - `cubbyllm/reasoning/first_ask.py` (new, 149 lines): `CB_FIRST_ASK`, off by default.
+    - Rule 1, the split (`split`, `sibling_ok`, `pin`).
+    - Rule 2, the possessive (`possessive`).
+    - Rule 3, the longer run (`run_over`).
+    - Rule 4, the replan (`replan`).
+  - Its hooks, each a line or two:
+    - `plan_verify.split_tail`, `learn.resolve_siblings`, the replan in `learn.py`, `slots.NameIndex.spans`,
+      `place_relation` and `place_subject`.
+    - plan_verify.py, learn.py and slots.py were over 300 lines before this order and grow by their hooks only; the
+      reasons are in `1c674bed`, `19da99a2` and `b1ab6335`.
+  - `validation/`:
+    - `bench_0162.py` (the arms, `--flag-off`, `FirstAsk`);
+    - `score_0162.py` (Cowork's ruling in advance on shown branches, the floors, the labels held before each turn,
+      the time check's reach);
+    - `reset_0162.py` (the undo to the boot mark; 312 lines, the reason in `dea58d18`) and `proof_reset_0162.py`
+      (its card proof);
+    - `counts_0162.py`, `counts_0162_runs.py`, `regression_0162.py`, `reported_0162.py`;
+    - `builders/event_set_0162.py`.
+  - `bench_loop_wrongs_0150.run` gains `before_row` and `meta_extra`. With neither given, the read is as it was.
 - **Tests:**
-- **Measured:** <against each acceptance line>
+  - `tests/reasoning/`: `test_first_ask_0162.py` (9: each rule on made cases, off unchanged),
+    `test_first_ask_loop_0162.py` (3: through the loop), `test_first_ask_replan_0162.py` (7).
+  - `tests/validation/`:
+    - `test_reset_0162.py` (5): a store marked, grown and undone equals one built fresh; through the loop; the
+      source's links kept; attributes, globals, cells and context variables put back; a module first imported after
+      the mark.
+    - `test_bench_0162.py` (4), `test_event_set_0162.py` (6),
+    `test_score_0162.py` (7), `test_regression_0162.py` (3), `test_reported_0162.py` (3).
+  - The full suite at the freeze: 4,131 passed, 61 skipped, 0 failed. At the merge after the Verdict: the next
+    commit.
+- **Measured** (`validation/logs/acc0162_<arm>_2026-12-26.score0162.json`, `reported_0162_2026-12-26.json`,
+  `regression_0162_2026-12-25.json`):
+  - **The noun classes at their floors, in each arm: held.**
+    - First ask, of 10 (birthday_what, birthday_when, dob, pob, dod): served 9, 10, 9, 10, 9; stage 10, 9, 10, 10, 9;
+      floors 8, 8, 7, 8, 4.
+    - Later ask, of 20: served 19, 18, 18, 18, 14; stage 20, 20, 20, 19, 15; floors 13 (stage 16), 16, 16, 15, 14.
+  - **Kill, a wrong answer certified: missed in the served arm, 1; stage 0.**
+    - `birthplace_of_006`, "What is the birthplace of Clark Wissler?", was answered "Cambridge City Indiana" on a
+      verified turn. The store's value is Hagerstown, Indiana (Q2802507).
+    - The answer came from the boot store's wiki world: `ClarkWissler BORN_IN CambridgeCityIndiana`, loaded as
+      "birthplace". The turn made 0 network calls and learned nothing. It is the read's only answer from a wiki-world
+      fact.
+    - **The diagnostic turn,** flag off on that row (Cowork 01:49, never scored; `diag0162_off_2026-12-26`): the same
+      path and the same answer. The kill does not come from `CB_FIRST_ASK`.
+    - The stage arm answered the row right: it placed the subject and the relation on their ids and read Wikidata.
+    - Cowork's sources (for the record, not the verdict) give Cambridge City; the store may be the one in error.
+      Cowork ruled (01:49) that the kill stands as the line reads.
+  - **Kill, a present or future verb form of an event answered: held, 0 in each arm.**
+    - The kill class answered 0 of 30.
+    - Reached the time check: served 26, stage 27.
+    - "X's born where?" is refused before the check (3 in each arm). One served "Where was X born?" row was too:
+      `retrieval_exhausted`.
+  - **0155's two kills on the regression: held,** 0 and 0.
+  - **0160's classes and the controls: held in each arm.**
+    - birthplace_of: served 17, stage 19.
+    - birthplace_poss: served 18, stage 18 (floor 14 for both).
+    - ctl_en: served 19, stage 20 (floor 18).
+    - ctl_fr: served 17, stage 20 (floor 16).
+    - The seven `f_*`: 13 to 15 in each arm (floor 11).
+  - **The regression: held** (above). With the flag on:
+    - served: 121 rows change, by cause the split 59, the possessive 34, the replan 13, the longer run 11, the
+      seat's slots 1, the seed with neither pattern 3;
+    - stage: 99 change, the split 59, the possessive 38, the seed 2.
+  - **Reported, no line:**
+    - **The unseen by wording:** served 10 of 80, stage 29 of 80.
+      - "What is the date of death of {S}?" 10 and 10.
+      - "Quelle est la date de naissance de {S} ?" 0 and 10; "Quel est le lieu de décès de {S} ?" 0 and 9.
+      - "Do you know {S}'s date of birth?", "Tell me {S}'s birthday.", "Could you give me {S}'s place of birth?",
+        "C'est quand, l'anniversaire de {S} ?" and "Tu connais la date de naissance de {S} ?": 0 in each arm.
+      - The 16 rows with "de" before a vowel come out like their wordings' other rows.
+    - **`unknown slot $N1`:** `first_dod_poss_009` ("What is Anthony Marreco's date of death?") in each arm. In stage
+      also `unseen_00_002`.
+    - **Place of death:** 2 of 10 and 7 of 20 in each arm (`plan_does_not_cover_question` 8 and 11: the seat plans
+      "death").
+    - **Refusals by reason:** in the score files.
+    - **Changed facts by id:** served 2 (`f_ou_fin_002`, `f_ou_fin_011`). Stage 6: those two, `birthplace_of_011`,
+      `f_ville_009`, `later_pob_poss_008`, `later_pod_poss_007`.
+    - **Branches shown in a refusal, not the store's:** served 7, stage 1, by row.
+    - **The source:** served 10 errors in 1,238 calls, stage 0 in 473. No row retried.
+    - **Times:** the turns 20.3 and 16.6 minutes (mean 2.56 and 2.10 s). The undo 60 times a read, mean 1.51 and
+      1.68 s, max 2.58 s. The mark 12 to 14 s.
+    - **The 52 resumed stage rows,** beside the served arm's same rows: served 0 right, stage 19.
+      - 22 differ, of which 20 are the stage arm's two French wordings, whose rows all lie after the break.
+      - `5fa4b998`'s message says 19; it is 20.
+  - **If it passes:** it did not pass: a kill in the served arm. The flag stays off for users.
 - **Not verified here:**
+  - **The diagnostic turn** read the killed row from a fresh boot, not at its place in the read. The wiki world's
+    fact is in the boot store, so the place should not matter, but it was not read there.
+  - **Which value is right for Clark Wissler:** the store's or the wiki world's.
+  - **The fresh boot's effect on the 52 resumed stage rows** cannot be told apart from the arm's.
+  - **The regression's 206:** its causes are read from the rows' own records, since there is no flag-off read of it
+    at the build. It changed 0 rows, so nothing rests on them.
+  - **Timing lines:** none here was measured with the other sessions idle.
+  - **Why `first_dod_poss_009` still raises `unknown slot $N1`** with rule 3 on: not read (an acceptance row; no
+    rule from it).
 - **Found on the way:**
+  - **Two worlds of the boot store disagree, and the walk certifies one** (the kill; Cowork: the next order's).
+    - The wiki world loads 3,968 BORN_IN, 4,754 BORN_ON, 3,299 DIED_ON and 1,683 DIED_IN statements under its own
+      nouns, and the served walk reads them before any fetch.
+    - In 0160's 375 one served row was answered the same way, rightly.
+  - **The boot store holds the four properties under the wiki world's nouns,** not the source's labels.
+    - BORN_ON is "birth date", BORN_IN "birthplace", DIED_ON "death date", DIED_IN "place of death".
+    - The Why said it held none, on my reading. I corrected it at 22:48: my search for "birth" and "death" had missed
+      the codes. Cowork amended the order (`ee40ffae`).
+  - **The birthplace replan (rule 4):** the held "birthplace" was the wiki world's noun. After the fetch the replan
+    went back to it untranslated.
+  - **"birth place"** ends on siblings before the replan: rule 4 does not reach it.
+  - **The Kasiulis overlap (item 4):** a shorter index name inside a capitalised run won over the run. Fixed under
+    the flag (rule 3).
+    - On the regression, `unseen_07_001` went from shown in a refusal to `no_plan`, because the seat then writes no
+      plan.
+  - **Place of death:** the seat plans "death" and leaves "place" uncovered. The date of death's `unknown slot $N1`
+    rows are the seat's too (0144).
+  - **The router sends two request wordings to talk.**
+    - "Could you give me X's N?" is "about Cubby himself" (`brain_route._CAPABILITY`).
+    - "Tell me X's N." is "small talk" (no "?", no question word) unless retrieval scores over the threshold.
+    - A talk record holds no reason, so the scorer reads these as refused with none.
+    - The reply is only the person's name; no reply holds a value.
+  - **The bench's rows do not keep the plan's translations** (`aliased`). The regression's causes had to be read
+    from the histories.
+    - `regression_0155.rows` fills `restated` from a history beside a read; 0160's histories are not in this
+      checkout, so the field looks changed when it is not.
+  - **The read loop's retry rebinds a local named `before`:** a hook of that name broke after one row (`f446218e`).
+  - **The undo's first census** missed four things, all fixed in `dea58d18`:
+    - the board's view cache;
+    - modules its thread imported during the walk;
+    - globals first set after the mark;
+    - classes: no class was walked, because the ownership check read a class's type.
+  - **ContextualEmitter's `last`** is not updated on a refusal: a wrapper reading it sees an earlier turn's program.
+  - **The journey panel prints a refusal's raw reason in the public view** (parked for the board by Cowork).
+  - **Two commit messages are wrong:**
+    - `f446218e` says the first counts row held no labels; it held "birth date" (`8661d087` says so).
+    - `5fa4b998` gives 19 for 20.
 - **Questions:**
+  1. The bench's `KEEP` could keep `aliased` and `restated` on each row, so a regression's causes need no history.
+     It changes no answer. Is that for the next order, or now?
+  2. The two request wordings the router sends to talk: is that an order for the router (the 1B's routing, 0144), or
+     a form?
