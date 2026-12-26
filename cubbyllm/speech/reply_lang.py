@@ -11,15 +11,15 @@ and every reply kind reads that field:
 - the answer lines that had only an English wording ("as of", the hedge, an event's date, the class walk, the
   namesakes' lines). Their French twins are the table `LINES`, word for word.
 
-**When what is left is too little to read:**
-- two words or more left: `guess_lang` on them;
-- one word left that is a lone function word of one language ("Et", "Ou", "And", "Or"): that language;
-- else (nothing left, or one word of neither): the whole question, as today.
-
 **When the placement found no name** (Cowork, 2026-12-26, 15:58; written after the count's 7 rows were seen, and
-checked on the same 467 no-name questions, 467 right): the question with every capitalized word taken out. If fewer
-than two words are left (Cowork, 16:06; written after four short forms were seen, 4 of 4, still 467 of 467): the
-question's first word put back, and a lone function word of one language ("Et", "And") gives that language.
+checked on the same 467 no-name questions, 467 right): the question with every capitalized word taken out instead.
+
+**When what is left is too little to read** (one rule on both paths: Cowork, 16:06 and 16:10; written after four short
+forms were seen, 4 of 4, still 467 of 467; no spent row with a name takes it):
+- two words or more left: `guess_lang` on them;
+- else a lone function word of one language ("Et", "Ou", "And", "Or"), the one word left or the question's first:
+  that language;
+- else the question's first word put back with what is left, read by `guess_lang` ("Who Désiré Dihau?": "Who").
 
 **Off** (the default): no ``lang`` on a record, no line added, every line as it was.
 
@@ -105,27 +105,21 @@ def caps_out(text: str) -> str:
 
 
 def _short(question: str, rest: str) -> str:
-    """Under two words left, no name found: the question's first word back; a lone function word, its language."""
+    """Under two words left (both paths): a lone function word, the one left or the question's first, gives its
+    language; else the first word back with what is left."""
     from .identity import guess_lang
-    first = (_words(question) or [""])[0]
-    if first.lower() in LONE:
-        return LONE[first.lower()]
+    left, first = _words(rest), (_words(question) or [""])[0]
+    for w in left[:1] + [first]:
+        if w.lower() in LONE:
+            return LONE[w.lower()]
     return guess_lang(f"{first} {rest}") if first else guess_lang(question or "")
 
 
 def read(question: str, names) -> str:
     """The question's language, its names taken out (the module's docstring gives the fallbacks)."""
     from .identity import guess_lang
-    if not names:                                # no name found: its capitalized words out (module docstring)
-        rest = caps_out(question)
-        return guess_lang(rest) if len(_words(rest)) >= 2 else _short(question, rest)
-    rest = drop_names(question, names)
-    words = _words(rest)
-    if len(words) >= 2:
-        return guess_lang(rest)
-    if len(words) == 1 and words[0].lower() in LONE:
-        return LONE[words[0].lower()]
-    return guess_lang(question or "")
+    rest = drop_names(question, names) if names else caps_out(question)   # no name found: its capitalized words out
+    return guess_lang(rest) if len(_words(rest)) >= 2 else _short(question, rest)
 
 
 def names_of(rec: dict) -> list[str]:

@@ -9,8 +9,7 @@ keep; those rows are counted apart.
 
 The reader's path:
 - ``rest``: two words or more were left once the names were out;
-- ``lone``: one lone function word was left ("Et", "And");
-- ``whole``: nothing or one other word was left: the whole question was read, as today;
+- ``short``: under two words were left: the short-form rule (a lone function word, else the first word back);
 - ``no name``: the placement found no name. Before Cowork's rule (15:58) the whole question was read, as today
   (`count_names_0166_2026-12-26.json`); under it, the question without its capitalized words, or the whole question
   when fewer than two words are left (`count_names_0166_rule_2026-12-26.json`); with the short-form amendment (16:06),
@@ -41,10 +40,7 @@ def path_of(text: str, names: list[str]) -> str:
     """Which of the reader's rules decided (the module's docstring)."""
     if not names:
         return "no name"
-    words = RL._words(RL.drop_names(text, names))
-    if len(words) >= 2:
-        return "rest"
-    return "lone" if len(words) == 1 and words[0].lower() in RL.LONE else "whole"
+    return "rest" if len(RL._words(RL.drop_names(text, names))) >= 2 else "short"
 
 
 def rows(benches: str) -> list[dict]:

@@ -80,6 +80,13 @@ def test_no_name_and_under_two_words_left_the_first_word_back():
     assert RL.read("Châtillon ?", []) == guess_lang("Châtillon ?")          # the name first and alone: as read whole
 
 
+def test_the_same_short_form_rule_where_a_name_is_found():
+    """Cowork, 16:10: one rule on both paths (read whole before it, all three read fr)."""
+    assert RL.read("Who Désiré Dihau?", ["désiré dihau"]) == "en"
+    assert RL.read("Who La Jolla?", ["la jolla"]) == "en"
+    assert RL.read("Qui Bill Mollison ?", ["bill mollison"]) == "fr"
+
+
 def test_no_name_and_capitalized_words_that_are_no_name():
     """Cowork's second made case: a month, "King", a place, taken out with the names."""
     assert RL.read("What happened in Paris in May 1940?", []) == "en"
