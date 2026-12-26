@@ -25,15 +25,16 @@ from test_pipeline_plan_refusal import faithful_vm  # noqa: E402
 from test_search_learn import DictSource, LookupStore  # noqa: E402
 
 SUM = "create s0 : quantity;\nassign s0 = $E1;\nsub s0, $N1;\n"
-COPIED = 'use vsa;\nfunction plan(): str {\n    bind frame, SEED, "ada lovelace";\n    bind frame, HOP1, "date of death";\n}\n'
-WORDINGS = ["What is Ada Lovelace's date of death?", "What was Ada Lovelace's date of death?",       # the wordings
-            "Where did Ada Lovelace pass away?", "Do you know Ada Lovelace's date of birth?",          # that failed
-            "Quelle était la date de naissance de Ada Lovelace ?", "Quel était le lieu de décès de Ada Lovelace ?",
-            "Quand est décédé Ada Lovelace ?", "Quelle est la date de décès de Ada Lovelace ?",        # (0165's
-            "Quelle date de naissance donnes-tu pour Ada Lovelace ?", "Dans quelle ville est né Ada Lovelace ?",
-            "Où est-ce que Ada Lovelace est né ?", "Où Ada Lovelace est-il né ?"]                      # item 0)
-HELD = ["1852-11-27 is the date of death of ada lovelace", "1815-12-10 is the date of birth of ada lovelace",
-        "london is the place of birth of ada lovelace", "london is the place of death of ada lovelace"]
+COPIED = 'use vsa;\nfunction plan(): str {\n    bind frame, SEED, "alan turing";\n    bind frame, HOP1, "date of death";\n}\n'
+FAILING = ["What is {S}'s date of death?", "What was {S}'s date of death?", "Where did {S} pass away?",   # the 14
+           "Do you know {S}'s date of birth?", "Quelle était la date de naissance de {S} ?",           # wordings
+           "Quelle était la date de décès de {S} ?", "Quel était le lieu de naissance de {S} ?",       # of the 69
+           "Quel était le lieu de décès de {S} ?", "Quand est décédé {S} ?",                          # slot rows
+           "Quelle est la date de décès de {S} ?", "Quelle date de naissance donnes-tu pour {S} ?",   # (item 0,
+           "Dans quelle ville est né {S} ?", "Où est-ce que {S} est né ?", "Où {S} est-il né ?"]      # bench rows)
+WORDINGS = [w.replace("{S}", "Alan Turing") for w in FAILING]
+HELD = ["1954-06-07 is the date of death of alan turing", "1912-06-23 is the date of birth of alan turing",
+        "london is the place of birth of alan turing", "wilmslow is the place of death of alan turing"]
 
 
 class Seat:
@@ -46,7 +47,7 @@ class Seat:
 
 
 def loop(program, store):
-    return AskLoop(SlotEmitter(Seat(program), index=NameIndex(["ada lovelace"])), world=LookupStore(store),
+    return AskLoop(SlotEmitter(Seat(program), index=NameIndex(["alan turing"])), world=LookupStore(store),
                    source=DictSource({}), lexicon=False, run_fn=faithful_vm([]))
 
 
@@ -62,9 +63,9 @@ def test_the_sum_on_a_question_without_a_number_refuses_and_names_no_slot(questi
 
 
 def test_a_copied_name_refuses_as_written_out():
-    rec = loop(COPIED, HELD).ask("Quelle est la date de décès de Ada Lovelace ?")   # the span is the name alone
+    rec = loop(COPIED, HELD).ask("Quelle est la date de décès de Alan Turing ?")   # the span is the name alone
     assert rec["answer"] is None and rec["reason"] == R.COPIED
-    assert "ada lovelace" not in rec["reason"]
+    assert "alan turing" not in rec["reason"]
 
 
 def test_the_words():

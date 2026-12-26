@@ -235,10 +235,13 @@ Some questions end the turn with `emit_error: unknown slot $N1` instead of an an
   - **What changes:** only the reason's text on the turns that ended in the slot. Nothing that was answered changes,
     and no plan changes.
   - **The made cases** (item 3; `tests/reasoning/test_slot_refusal_0165.py`):
-    - the seat's sum (`assign s0 = $E1; sub s0, $N1;`) on each of the 12 failing wordings (item 0's list, both
+    - the seat's sum (`assign s0 = $E1; sub s0, $N1;`) on each of the 14 failing wordings (item 0's list, both
       languages);
     - each on a store that holds the fact, and on one that doesn't;
-    - all 24 refuse with the number's word, and no `$` appears anywhere in the record;
+    - all 28 refuse with the number's word, and no `$` appears anywhere in the record;
+    - **corrected 2026-12-26 16:35 (Code A):** the first commit (`7c45e5e7`) said 12 wordings and 24 cases. Item 0's
+      list has two "/" pairs (the date and the place, of birth and of death, in French), and the test had
+      collapsed each pair to one wording. The 14 are the templates of the 69 slot rows, read off their bench rows.
     - a written-out name refuses as written out.
   - **The regression on made worlds** (Cowork 16:18; `tests/reasoning/test_slot_regression_0165.py`). Six made
     cases are asked of a loop before item 2 (the old reason put back) and after it:
@@ -263,7 +266,7 @@ Some questions end the turn with `emit_error: unknown slot $N1` instead of an an
   seat: a refused program read off `.last`, the flags restored, master's `PAUSE-CARD`, the two kinds summed apart).
 - **Tests (probe (c)):** `test_reask_0165.py` (5, a made seat: a sum asked again under the head, a lookup or a sum
   with its number left as it was, a second program still refused, the bound seed named, a row with no truth).
-- **Tests (item 2):** `test_slot_refusal_0165.py`, 27 pass. With `tests/reasoning`, `tests/records`, system_eval,
+- **Tests (item 2):** `test_slot_refusal_0165.py`, 31 pass (27 before the correction). With `tests/reasoning`, `tests/records`, system_eval,
   the guards and 0165's probe tests: 757 passed, 6 skipped. `tests/brain/test_serve.py` and `test_talk_mode_0118.py`:
   50 passed. The full suite has not run: it is a card job.
 - **Measured:** items 0, (a), (b), the 380 and (c) above, each with its log. Item 2 has no read yet: the set is drawn
