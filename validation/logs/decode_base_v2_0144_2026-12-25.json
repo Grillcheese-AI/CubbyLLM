@@ -309,5 +309,6 @@
     }
    }
   }
- }
+ },
+ "_corrected": "2026-12-25 21:30, Code A, on Cowork's 21:22 note: this log is base-v2's port in grilly2 at c7ae6f5 (the approved shape and the fallback, kind 'base-v2 (the port)'), with the 450M's shape as the control; it holds no stand-in shape. The header's 'what' and 'stand_in' fields above were written by the bench for the first shape it ran (the control) and describe the stand-in read (decode_standin_0144_2026-12-25.json); they are wrong here and left as written. The measured fields are unchanged. The bench now writes them from the kinds the log holds."
 }
