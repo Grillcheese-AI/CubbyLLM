@@ -3,7 +3,9 @@
 
 - **served:** 0162's served arm and the flag; **stage:** 0162's stage arm and the flag (Cowork, 10:45: the arms as in
   0163; 0163's ``CB_WORLDS_AGREE`` stays off, unless ``--worlds-agree`` asks for it: a read of 0163's set, as its
-  latest read was);
+  latest read was, each row keeping the check's note, ``worlds_agree``, as `bench_0163` keeps it: 0163's scorer reads
+  it. Added after the first flag-off read of 0163's set, at 12:50, kept no note: 39 rows scored apart from the
+  same replies);
 - the flag names the read's rejected log, ``<read>.wiki_rejected.jsonl`` (the wiki world's triples it did not load);
 - ``--flag-off``: the arm without ``CB_WIKI_DATES`` (the regression's "with the new flag off").
 
@@ -71,6 +73,8 @@ def main(argv=None) -> int:
     ap.add_argument("--worlds-agree", action="store_true", help=f"with {AGREE} (0163's set, as its latest read)")
     a = ap.parse_args(argv)
     B.SET_SHA = pinned(a.set, a.dev)
+    if a.worlds_agree:                               # the check's note, as bench_0163 keeps it (0163's scorer reads it)
+        B.KEEP = tuple(dict.fromkeys((*B.KEEP, "worlds_agree")))
     arm_env(a.arm, a.out, a.flag_off, a.worlds_agree)
     R.record_time_reads()
     blocks = any(r.get("block") for r in B.check_set(a.set))
