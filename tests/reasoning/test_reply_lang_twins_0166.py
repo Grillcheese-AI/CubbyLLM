@@ -150,3 +150,48 @@ def test_a_refusal_so_lined_is_not_counted_spoken(monkeypatch):
     rec = {"question": "Où est né Bill Mollison ?", "seed": "bill mollison", "answer": None, "verified": False}
     RL.keep(rec)
     assert rec["reply"] == RL.dont_know("fr") and rec["dont_know"] is True and not Harness._spoken_rec(rec)
+
+
+WORDS_ONLY = {"reply", "clarify", "lang", "dont_know", "wall_s", "also", "said",   # the reply's words; never its outcome
+              "hash",                                    # (the audit's seal: over the whole record, its words too)
+              "id", "fetched_at"}                        # (stamps: the record's time and counter; a fetch's time)
+
+
+def _outcome(x):
+    """A record without its words: what the flag must never move (answer, verified, reason, tier, trace, ...). The
+    event graph is compared by its nodes, kind and label: its ids come from a counter of the process."""
+    if isinstance(x, dict) and "nodes" in x and "roots" in x:
+        return sorted((n.get("kind"), str(n.get("label"))) for n in x["nodes"])
+    if isinstance(x, dict):
+        return {k: _outcome(v) for k, v in x.items() if k not in WORDS_ONLY}
+    if isinstance(x, (list, tuple)):
+        return [_outcome(v) for v in x]
+    return x
+
+
+def _asks(tmp_path, made):
+    loop, _ids = made
+    yield from ((EV.loop(), q) for q in ("What is the inception of Rome?", "What is the inception of Londinium?",
+                                         "What is the inception of Atlantis?"))
+    yield from ((loop, q) for q in ("What is the capital of Fredonia?", f"What is the {NS.CIT} of Max Roe?"))
+    yield HF.loop_with(HF.jfk_source(), {}), "In which city did John F. Kennedy die?"
+    yield TR._loop(tmp_path / "k", TR.KUSH), "What is the capital of Kush?"
+    yield TR._loop(tmp_path / "e"), "Who ruled England?"
+
+
+@pytest.mark.parametrize("lang", ["fr", "en"])
+def test_the_flag_moves_the_words_never_the_outcome(made, tmp_path, monkeypatch, lang):
+    monkeypatch.setenv("CB_NAMESAKE_RELATION", "1")
+    monkeypatch.setenv("CB_HELDOUT_FIXES", "1")
+    monkeypatch.setenv("CB_CLASS_WALK", "1")
+    monkeypatch.setattr(RL, "read", lambda question, names: lang)
+    seen = 0
+    for (loop, q), (loop2, q2) in zip(_asks(tmp_path / "off", made), _asks(tmp_path / "on", made)):
+        monkeypatch.setenv("CB_REPLY_LANG", "0")
+        off = loop.ask(q)
+        monkeypatch.setenv("CB_REPLY_LANG", "1")
+        on = loop2.ask(q2)
+        assert _outcome(on) == _outcome(off), q
+        assert on["lang"] == lang and "lang" not in off
+        seen += 1
+    assert seen == 8

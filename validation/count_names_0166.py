@@ -11,7 +11,9 @@ The reader's path:
 - ``rest``: two words or more were left once the names were out;
 - ``lone``: one lone function word was left ("Et", "And");
 - ``whole``: nothing or one other word was left: the whole question was read, as today;
-- ``no name``: the placement found no name: the whole question was read, as today.
+- ``no name``: the placement found no name. Before Cowork's rule (15:58) the whole question was read, as today
+  (`count_names_0166_2026-12-26.json`); under it, the question without its capitalized words, or the whole question
+  when fewer than two words are left (`count_names_0166_rule_2026-12-26.json`).
 
     python validation/count_names_0166.py --out validation/logs/count_names_0166_<date>.json
 

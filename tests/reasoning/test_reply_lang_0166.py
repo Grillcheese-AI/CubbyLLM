@@ -54,9 +54,34 @@ def test_a_name_is_taken_out_whatever_its_case_and_separators():
     assert RL.drop_names("Quelle est la capitale de La Paz ?", ["la paz"]) == "Quelle est la capitale de ?"
 
 
-def test_no_name_found_reads_the_whole_question_as_today():
-    for q in (LA_SALLE, "Où est né Bill Mollison ?", "Who wrote Les Misérables?"):
-        assert RL.read(q, []) == guess_lang(q)
+def test_no_name_found_reads_without_its_capitalized_words():
+    """Cowork's rule (15:58), written after the count's 7 rows were seen: 467 of 467 on the same no-name questions."""
+    assert guess_lang("Where did Nélida Bilbao pass away?") == "fr"                  # read whole, as before the rule
+    assert RL.read("Where did Nélida Bilbao pass away?", []) == "en"
+    assert RL.read("What is Désiré Dihau's date of death?", []) == "en"
+    assert RL.read("Quand est mort Bill Mollison ?", []) == "fr"
+    assert RL.read("Who wrote Les Misérables, the novel?", []) == "en"
+
+
+def test_no_name_and_the_first_word_the_only_strong_cue():
+    """Cowork's first made case: the rule also takes the first word out ("Où", "Where")."""
+    assert RL.caps_out("Où est né Nélida Bilbao ?") == "est né ?" and RL.read("Où est né Nélida Bilbao ?", []) == "fr"
+    assert RL.caps_out("Where was Désiré Dihau born?") == "was born ?" and RL.read("Where was Désiré Dihau born?", []) == "en"
+    assert RL.read("When did Nélida Bilbao die?", []) == "en"
+    assert RL.read("Où Nélida Bilbao ?", []) == "fr"                                  # under two words: read whole
+    assert RL.read("Who Désiré Dihau?", []) == "fr"            # (read whole, so wrong: the rule's limit, told to Cowork)
+    assert RL.read("Who wrote Les Misérables?", []) == "fr"    # (one word left: read whole, wrong, as today)
+    assert RL.read("Et Châtillon ?", []) == "fr" and RL.read("And La Jolla?", []) == "fr"   # (no name: read whole)
+
+
+def test_no_name_and_capitalized_words_that_are_no_name():
+    """Cowork's second made case: a month, "King", a place, taken out with the names."""
+    assert RL.read("What happened in Paris in May 1940?", []) == "en"
+    assert RL.read("Que s'est-il passé à Paris en Mai 1940 ?", []) == "fr"
+    assert RL.read("Who was King of France in July 1830?", []) == "en"
+    assert RL.read("Quel roi régnait en France en Juillet 1830 ?", []) == "fr"
+    assert guess_lang("Who was the King of Le Mans?") == "fr" and RL.read("Who was the King of Le Mans?", []) == "en"
+    assert RL.read("Qui était le roi de New York ?", []) == "fr"
 
 
 def test_almost_all_name_falls_back_as_written():

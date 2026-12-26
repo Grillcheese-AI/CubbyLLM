@@ -16,7 +16,9 @@ and every reply kind reads that field:
 - one word left that is a lone function word of one language ("Et", "Ou", "And", "Or"): that language;
 - else (nothing left, or one word of neither): the whole question, as today.
 
-A question in which the placement found no name is read whole too, as today.
+**When the placement found no name** (Cowork, 2026-12-26, 15:58; written after the count's 7 rows were seen, and
+checked on the same 467 no-name questions, 467 right): the question with every capitalized word taken out; if fewer
+than two words are left, the whole question.
 
 **Off** (the default): no ``lang`` on a record, no line added, every line as it was.
 
@@ -96,10 +98,18 @@ def drop_names(text: str, names) -> str:
     return " ".join(out.split())
 
 
+def caps_out(text: str) -> str:
+    """`text` without its capitalized words (the first one too): the no-name rule's reading."""
+    return " ".join(w for w in re.findall(r"[^\W_]+|[^\w\s]+", str(text or "")) if not w[:1].isupper())
+
+
 def read(question: str, names) -> str:
     """The question's language, its names taken out (the module's docstring gives the fallbacks)."""
     from .identity import guess_lang
-    rest = drop_names(question, names) if names else str(question or "")
+    if not names:                                # no name found: its capitalized words out, else the whole question
+        rest = caps_out(question)
+        return guess_lang(rest) if len(_words(rest)) >= 2 else guess_lang(question or "")
+    rest = drop_names(question, names)
     words = _words(rest)
     if len(words) >= 2:
         return guess_lang(rest)
@@ -163,4 +173,4 @@ def keep(rec: dict, question: str | None = None) -> None:
         rec["reply"], rec["dont_know"] = dont_know(lang), True
 
 
-__all__ = ["LINES", "LONE", "dont_know", "drop_names", "keep", "line", "names_of", "of", "on", "read", "twin"]
+__all__ = ["LINES", "LONE", "caps_out", "dont_know", "drop_names", "keep", "line", "names_of", "of", "on", "read", "twin"]
