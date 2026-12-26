@@ -38,9 +38,11 @@ for _p in (VAL, os.path.dirname(VAL), os.path.join(os.path.dirname(VAL), "standi
         sys.path.insert(0, _p)
 
 from system_eval import cert_facts  # noqa: E402  (order 0076: CB_CERT_FACTS=1)
+from cubbyllm.reasoning.slot_refusal import WORDS as SLOT_WORDS  # noqa: E402  (order 0165)
 __wiring__ = "STANDALONE"
 
 KINDS = {"no_plan": "no_plan", "emit_error": "no_plan", "unparseable": "no_plan",
+         **{w: "no_plan" for w in SLOT_WORDS},                                     # order 0165: a slot refusal
          "plan_does_not_cover_question": "no_plan",
          "unknown_relation": "relation_missing", "ambiguous_relation": "relation_missing",
          "entity_unresolved": "name_unresolved", "ambiguous_entity": "name_unresolved",

@@ -43,6 +43,7 @@ from ..core.protocols import Wiring
 from .hippocampus import Hippocampus
 from .planner import normalize
 from .skills import Episode, Library, mine
+from .slot_refusal import WORDS as _SLOT_WORDS
 from .striatum import Striatum, question_shape
 
 # reason -> (queue, what has to change). A reason not listed lands in "unrouted", and the report says so:
@@ -51,6 +52,7 @@ ROUTES: dict[str, tuple[str, str]] = {
     "plan_does_not_cover_question": ("emitter_curriculum", "the emitter's plan leaves words of the question uncovered"),
     "no_plan": ("emitter_curriculum", "the emitter produced no plan for this shape"),
     "emit_error": ("emitter_curriculum", "the emitter failed outright"),
+    **{w: ("emitter_curriculum", "the emitter's program failed the slot check (order 0165)") for w in _SLOT_WORDS},
     "unparseable": ("emitter_curriculum", "the emitter's program did not parse"),
     "seed_is_relation": ("emitter_curriculum", "the plan's seed is a word of the relation it walks, not a name (order 0087)"),
     "name_left_over": ("emitter_curriculum", "a name the question holds is neither the plan's seed nor bound (order 0087)"),

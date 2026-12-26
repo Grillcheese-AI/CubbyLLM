@@ -33,6 +33,13 @@ Some questions end the turn with `emit_error: unknown slot $N1` instead of an an
   wrong; every change listed by cause (the rows that ended in the slot should now answer or refuse).
 - **If it passes:** a flag, if any, stays off for users. Turning it on is Nick's.
 
+> **Amended** (Cowork, 2026-12-26, 16:06, on probe (c), before any freeze): item 1 is not built. Way (i) answered
+> 1 of 69 and certified 1 wrong; the fault is the seat's choice of program, not the binding, and the same sum
+> appears in 254 of 380 `no_plan` questions. The answering goes to the seat's curriculum, in an order of its own.
+> This order builds item 2 alone. **The set's line becomes:** every turn on the failing wordings ends in an answer
+> or in a refusal whose reason names no internal slot, all of them; the answers are counted and checked against
+> the store, with no floor. The kills and the regression stay as written.
+
 ## Constraints
 - Truth comes only from the store. No wording list grows in this order: the fix is in the binding, not in matching
   more phrasings.
@@ -206,16 +213,56 @@ Some questions end the turn with `emit_error: unknown slot $N1` instead of an an
     - And it answers one question of 69, because the next faults are downstream: the French coverage check, and the
       time gate.
     - The order's fallback, (iii), is item 2 alone: no flag, and nothing answered changes.
+- **Item 2, built (no flag; Cowork 16:06).** A program the slot check refuses is now a refusal with a reason of its
+  own, named for what happened. No record names a slot.
+  - **The words** (`cubbyllm/reasoning/slot_refusal.py`):
+    - `plan_wants_a_number_not_in_the_question`: a `$N` the question doesn't hold. This is the 69's case.
+    - `plan_wants_a_name_not_in_the_question`: a `$E` the table doesn't hold.
+    - `plan_wants_a_value_not_in_the_question`: any other slot kind.
+    - `plan_wrote_out_words_it_had_as_slots`: a name or number written out instead of its slot.
+    - `plan_failed_the_slot_check`: anything else the check refuses.
+    - Any other error of the seat keeps `emit_error: <the error>`, as before.
+  - **Where they are used:**
+    - the ask loop (`ask.py`), the profile seat's reply (`ask_self.py`) and `brain_reasoning.task_answer`;
+    - each routes as `emit_error` did: to the emitter's curriculum (`sleep.ROUTES`), as `cubby:NoPlan`
+      (`records.refusals.CODE`), and as `no_plan` in system_eval's kinds.
+  - **What changes:** only the reason's text on the turns that ended in the slot. Nothing that was answered changes,
+    and no plan changes.
+  - **The made cases** (item 3; `tests/reasoning/test_slot_refusal_0165.py`):
+    - the seat's sum (`assign s0 = $E1; sub s0, $N1;`) on each of the 12 failing wordings (item 0's list, both
+      languages);
+    - each on a store that holds the fact, and on one that doesn't;
+    - all 24 refuse with the number's word, and no `$` appears anywhere in the record;
+    - a written-out name refuses as written out.
+  - **One test pinned the old text:** `test_slot_refusal_turn.py` (the 0120 crash case, `$E6, $E7, $E8`). It now
+    pins the name's word.
 - **Commits** (so far): `e678689e` (claimed), `4f3a75cb` (item 0), `38213691`, `bb82be00`, `f52c8c83`,
   `461b8aff` (probe (a)); `588fdeb4`, `be280576`, `cf755a56`, `ff976c0c` (probe (b)); `2ff7f0f8`, `c5e8a8d8`,
-  `1aaeafbd` and this Report's commit (probe (c), the 380).
+  `1aaeafbd`, `9cbfe263` (probe (c), the 380); item 2's commit (below the amendment).
 - **Files:** `validation/slot_rows_0165.py`, `validation/slot_tables_0165.py`, `validation/seat_programs_0165.py`,
-  `validation/reask_0165.py`, and their tests in `tests/validation/`.
+  `validation/reask_0165.py`, and their tests in `tests/validation/`. Item 2: `cubbyllm/reasoning/slot_refusal.py`
+  (new); `ask.py`, `ask_self.py`, `brain_reasoning.py`, `sleep.py`, `records/refusals.py`, `system_eval/run_c.py`
+  (the words wired in); `tests/reasoning/test_slot_refusal_0165.py` (new), `test_slot_refusal_turn.py`.
 - **Tests:** `test_slot_rows_0165.py` (1), `test_slot_tables_0165.py` (3), `test_seat_programs_0165.py` (4, a made
   seat: a refused program read off `.last`, the flags restored, master's `PAUSE-CARD`, the two kinds summed apart).
 - **Tests (probe (c)):** `test_reask_0165.py` (5, a made seat: a sum asked again under the head, a lookup or a sum
   with its number left as it was, a second program still refused, the bound seed named, a row with no truth).
-- **Measured:** items 0, (a), (b), the 380 and (c) above, each with its log.
+- **Tests (item 2):** `test_slot_refusal_0165.py`, 27 pass. With `tests/reasoning`, `tests/records`, system_eval,
+  the guards and 0165's probe tests: 757 passed, 6 skipped. `tests/brain/test_serve.py` and `test_talk_mode_0118.py`:
+  50 passed. The full suite has not run: it is a card job.
+- **Measured:** items 0, (a), (b), the 380 and (c) above, each with its log. Item 2 has no read yet: the set is drawn
+  after the freeze.
 - **Not verified here:**
 - **Found on the way:**
+  - **A bare `$N` passes the slot check.** `SlotTable.check` reads only slots with a digit (`$N1`), so a sum such as
+    `mul s0, $N;` passes it. Cowork asked (16:06) whether such a plan can reach the VM and certify. **No, on every
+    path:**
+    - **The ask loop** (the served board's facts) never runs the seat's program on the VM. It reads only the
+      program's binds (`program_world`, `profile_program`, `emitted_plan`). A sum has none, so `emitted_plan` gives
+      None and the turn ends `no_plan`. That is how the 380 end.
+    - **`brain_reasoning.task_answer`** (the turn without an ask loop) runs the program on the VM. But it forces the
+      lookup head (`PROGRAM_PREFIX`, CotChain), and the VM refuses a bare `$N` at parse time: "unexpected token in
+      expression: Dollar". Tried on the local VM, 2026-12-26.
+      - A sum without a head is a parse error too ("unexpected token at top level: OpCreate").
+      - A sum of literals in the head returns an int where the solver declares a str, so the VM refuses it.
 - **Questions:**

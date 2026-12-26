@@ -74,7 +74,8 @@ def answer(loop, question: str, t0: float) -> dict:
             ok, why = cr.chat_check(reply, question, lines) if reply else (False, "empty")
             reply = reply if ok else None
     except Exception as e:                               # noqa: BLE001 -- the seat failed: the record's own line
-        why = f"emit_error: {str(e)[:120]}"
+        from .slot_refusal import reason as slot_reason   # 0165: a slot refusal names no slot
+        why = slot_reason(e)
     spoken = reply or record_line(lang)
     return {"question": question, "answer": spoken, "reply": spoken, "verified": False, "kind": "self",
             "reason": "about Cubby: answered from its record", "world": "record", "record": lines,

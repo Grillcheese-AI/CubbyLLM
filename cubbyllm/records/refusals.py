@@ -10,6 +10,8 @@ Wiring: STANDALONE (`cheez_writer` calls it).
 """
 from __future__ import annotations
 
+from cubbyllm.reasoning.slot_refusal import WORDS as SLOT_WORDS
+
 __wiring__ = "STANDALONE"
 
 PROPOSER = {"everyday": "cubby:EverydayTable", "450m": "cubby:LMProgramEmitter", "host": "cubby:HostGrammar",
@@ -17,6 +19,7 @@ PROPOSER = {"everyday": "cubby:EverydayTable", "450m": "cubby:LMProgramEmitter",
 CHECK = {"answer class": "cubby:AnswerClassCheck", "tense": "cubby:TenseCheck", "snapshot time": "cubby:SnapshotTimeCheck",
          "time rule": "cubby:TimeRuleCheck", "conflict": "cubby:ConflictCheck"}
 CODE = {"no_plan": "cubby:NoPlan", "plan_does_not_cover_question": "cubby:NoPlan", "emit_error": "cubby:NoPlan",
+        **{w: "cubby:NoPlan" for w in SLOT_WORDS},                                         # order 0165, item 2
         "unknown_relation": "cubby:RelationMissing", "relation_missing": "cubby:RelationMissing",
         "ambiguous_relation": "cubby:Ambiguous", "ambiguous_entity": "cubby:Ambiguous", "ambiguous_hop": "cubby:Ambiguous",
         "retrieval_exhausted": "cubby:FactMissing", "walk_failed": "cubby:WalkFailed",
