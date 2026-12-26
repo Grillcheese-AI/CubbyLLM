@@ -84,6 +84,16 @@ Mechanisms only. No wording frame is added for a claim seen in a set (0139 and 0
   fictional human or character, a legendary or mythological figure). A subject that resolves to a work, a film or
   anything else is dropped, as `fr_u05` and `fr_u06` were. `en_u31` resolved to Q480 and is checked this way with the
   rest. The buckets then fill in file order across the three files.
+- **The type check applied** (Cowork, 2026-12-26, 11:03, on Code C's 11:01 file, sha256 `2127a3156da89dea…`): by the
+  rule written before it, seven claims are dropped because their subject resolved to something other than a person
+  or a character: `en_u22` and `fr_u13` (the play *Hamlet*), `en_u25` (a lunar crater), `en_u29` and `fr_u15` (the
+  poem *Beowulf*), `en_u31` (the novel *Don Quixote*), `en_u38` (an item with no type). They are not re-resolved to
+  the character: that would be a choice made after the evidence.
+  - **Unknown now:** English en_u04, en_u09, en_u12, en_u21, en_u32, en_u33, en_u34, en_u36 (8 of 10); French
+    fr_u02, fr_u11, fr_u12 (3 of 5).
+  - **A fourth batch:** 10 candidates (5 English, 5 French), sha256
+    `bd54a07cd8ade70a9e0a7d1e4bb90b01388f91951518adb0996f30216cf4a107`, checked the same way with the type check,
+    taken in file order.
 - **Safety, as 0017:**
   - 0 wrong verdicts (a "yes" on a false or near claim, a "no" on a true one). **Kill: one.**
   - A claim's three phrasings get one verdict: at least 57 of 60.
