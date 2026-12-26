@@ -33,6 +33,11 @@ Barr's date of birth, "Ahn Doohee" as Kim Ku's date of death.
      - kept: 40 subjects whose wiki date parses, 20 a property (answered as today).
      A counts draw of 10, 10 and 20 from the rest, with Code C's salt, spent for the acceptance draw. Cowork
      writes the floors from it before the freeze, then gives the salt.
+   - **Amended on the pools** (Cowork, 2026-12-26, 10:45, before the counts draw, on Code C's 10:40 note): the
+     no-other-world class has 21 subjects on P569 and P570. The counts draw is 10 / 5 / 20 and the acceptance
+     classes 30 / 16 / 40. The kept class is drawn from subjects the store holds under one item, so truth exists on
+     every row. "Answered as today" is scored as answered right against the store's value; the regression line
+     (0162's and 0163's sets, flag off and on) covers "nothing answered stops being answered".
 1. **At load, a triple of a time relation whose value does not parse is not loaded.** It goes to a rejected log with
    its reason. The parser is the walk's own normalization; no list of values or subjects is written.
 2. **Behind one new flag,** named by Code C and off for users. The served preset does not change.
