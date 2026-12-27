@@ -153,12 +153,15 @@ def main(argv=None) -> int:
     R.record_time_reads()
     keep_drops()
     path = reorder(a.set, a.order) if a.order else a.set
+    pinned_sha = B.SET_SHA
+    if a.order:                                          # the set's hash checked above; the reordered copy holds its
+        B.SET_SHA = hashlib.sha256(pathlib.Path(path).read_bytes()).hexdigest()   # lines (`reorder`): its own hash
     blocks = any(r.get("block") for r in B.check_set(path))
     first = P.FirstAsk() if blocks else None
     before = Fresh(first) if a.fresh else first
     meta = {"flags_0171": list(FLAGS), "flag_on": not a.flag_off, "like": a.like and pathlib.Path(a.like).name,
             "arm": a.arm, "env": env, "fresh": a.fresh, "order_salt": a.order,
-            "read_sha256": hashlib.sha256(pathlib.Path(path).read_bytes()).hexdigest()}
+            "set_sha256_pinned": pinned_sha, "read_sha256": hashlib.sha256(pathlib.Path(path).read_bytes()).hexdigest()}
     if blocks:
         meta["first_ask"] = {"undo": "reset_0162.Mark", "kept": KEPT}
     B.run(path, a.out, row, before_row=before, meta_extra=meta, holder=holder(a))
