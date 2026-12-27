@@ -1,5 +1,5 @@
 # 0169 — A date is said at the precision the store holds, never finer
-status: in progress (Code A, 2026-12-27); taker: Code A; next: items 1, 2 and 4 behind `CB_DATE_PRECISION` (Cowork's ruling, 07:10), made cases first
+status: review (Code A, 2026-12-27); taker: Code A; next: Cowork's review (the French year floor in stage is missed: 2 of 4, the same flag off)
 written: 2026-12-26 by Cowork · follows: 0167 (found on the way, its dev read) · hypothesis: none (the fetch path's dates)
 
 ## Why
@@ -222,10 +222,243 @@ too.
 - So the fix changes no answer in these logs. It holds for a store-path BC year to come.
 - Tool: a scratch scan over the read records' `answer`, `fetched` and `id_read`; its rows are the 5 above.
 
-- **Commits:**
+### Items 1, 2 and 4: the build, behind `CB_DATE_PRECISION` (off for users)
+**On the branch `code-a/0169-precision`** (from `origin/agent-c` `b78d8fdc`, because `id_read.py` is only there; master
+merged in; local until agent-c may come into master):
+- **The flag:** `cubbyllm/sources/date_precision.py` (new, WIRED).
+  - `said(literal, precision, rdf)` is the one rule: a day, a month, a year, a decade ("the 1950s"), a century ("the
+    12th century", Wikidata's count), a millennium. BC is written "N BC". Coarser than a millennium, or no literal:
+    None.
+  - `fr` gives the French forms: « les années 1950 », « le XIIe siècle », « le IIe millénaire », « 272 av. J.-C. ».
+    `in_french` puts them in a French record (ruling A, through 0166's `reply_lang.keep`; with the date flag alone
+    both languages get the English form).
+  - `read` parses the forms in either language. `within` meets a value with a store statement at the coarser of the
+    two precisions.
+- **The two callers:** `wikidata_times.time_obj` says `date_precision.said` under the flag; off, as before, bit for
+  bit (a test over a grid of literals and precisions). Its callers: the live facts (`wikidata.py:271`) and 0157's
+  read by id (`id_read.store_triples`, now passing `rdf=True`).
+- **B, the worlds check, under the flag only** (`worlds_agree_precision.py`, new, WIRED, and `worlds_agree_rules`):
+  - the store's date is kept at its own precision;
+  - two worlds agree when their dates agree at the coarser of the two (new kind `finer`, no conflict);
+  - never finer than the store holds (Cowork, 07:34): an answer finer than every store date it meets is said as the
+    store's, noted in `worlds_agree["said at the store's precision"]`;
+  - 0167's loose dates meet the same way (`wiki_loose_dates.kind`).
+- **C and Q2, the BC year:** at year precision or finer the store's literal is in the RDF dump's numbering (`-0271`
+  is 272 BC); coarser, its digits are the JSON's. Checked against live items: one higher in 25 of 25 at 9, 10 and
+  11; the same digits in 33 of 33 at 6, 7 and 8. Cowork, 07:52: amended so. The boot store's `say_time` reads it so
+  under the flag and never says a year "0".
+- **`parts` is read only under the flag** (Cowork's 08:40 question). Its callers in `cubbyllm/` are each behind
+  `P.on()`: `worlds_agree.py:138` and `:148`, `worlds_agree_rules.py:101` and `:113`, `wiki_loose_dates.py:171`.
+  Outside `cubbyllm/`, only `score_0169` and `regression_0169` read it. So with the flag off, replies are unchanged
+  bit for bit; only the scoring of the flag-off reads moved with the 00 fix below.
+- **Item 2, the scorer:** `validation/score_0169.py`.
+  - Each value said (0162's reader, plus a French reply that is a date of its own) is judged against the store's
+    statements as the set froze them, at the store's precision: at, coarser, finer, outside, or not a date.
+  - The kills are judged on flag-on reads only; a flag-off read is the baseline, listed by row (Cowork, 07:52, d).
+  - The floors are kept by arm, class and language (`LINES`, Cowork's, 09:17).
+  - `--off` gives the nothing-lost line (09:17).
+  - The `birthday_what` line is reported.
+- **The set:** `validation/builders/precision_set_0169.py`.
+  - `pool`: one pass over order 0109's dump of the store, humans with an EN or FR page and one truthy P569 or P570:
+    566,086 rows, the days one in fifty.
+  - Left out: several values, 35,537 subjects for P569 and 20,185 for P570 (Cowork, 07:52: a pick between values is
+    not this order's).
+  - `draw`, salted: the store's truth frozen; the name placing that one item; the live item at the store's precision
+    (Cowork 07:10, amended 08:40); a wording the item's sex lets it take; every drop counted and listed.
+- **The bench:** `validation/bench_0169.py`.
+  - `served` and `stage_agree` both carry `CB_REPLY_LANG`; `stage_agree` also carries 0163's, 0164's and 0167's
+    flags.
+  - `plain` is the served preset with this flag alone.
+  - `--like` repeats a read's flags and checks its set's hash; `--flag-off` reads without this flag.
+  - The acceptance hash is pinned.
+- **The regression tool:** `validation/regression_0169.py`. Each moved row is listed by cause: the rule, the BC year,
+  B's path, the French form, or not the rule. With `--store`, a change by the rule is judged at the store's
+  precision.
+- **Rules written after rows were seen** (each listed so, each taken by Cowork):
+  - item 0's signed-year reading ("-0645");
+  - the `parts` 00 fix (`677c65ff`): "1967-12-00" is a month, not day 0. Found on the counts' served flag-off read,
+    it moved 2 baseline rows from finer to at precision; no flag-on answer takes that form;
+  - the draw's live date at the store's precision, not finer (`674b628a`, Cowork 08:40).
+
+### The counts (2026-12-27; my salt `0169-counts-code-a`; read at the freeze `1d2dfdd4`, scored at `677c65ff`)
+- **The set:** 60 rows, 5 a class and language for six classes; hash `1dd16a28…`
+  ([`counts0169_set_2026-12-27.meta.json`](../../validation/logs/counts0169_set_2026-12-27.meta.json)).
+  - No subject in it is in any earlier set of 0160 to 0168.
+  - The draw dropped 11: 8 whose name places no single item, 2 where the live item and the store disagree, 1 whose
+    store statements were not the pool's one.
+- **The store's staleness** (Cowork 08:40: not this order's measure; to the store-hygiene order): in 6 of the 60
+  rows the live item's preferred date is finer than the dump's.
+  - `decade_fr_001`: 1991 for the 1990s; `year_en_002`: 1960-07-22 for 1960; `month_fr_000`: 1764-10-14 for
+    1764-10.
+  - In stage those 3 said the live value. `decade_fr_002`, `month_en_002` and `month_fr_003` were refused
+    (`no_plan`).
+  - All 6 are dropped from the tally below and listed here.
+- **Over the 54 rows:**
+  - With the flag on, every arm has 0 kills. Served says 34 at the store's precision and stage 39; the rest are
+    refused.
+  - With the flag off (the baseline), served says 19 finer dates and stage 22, and no wrong. These are the order's
+    problem: centuries, decades and millennia said as years, and one month (`1501-11-01`) said as a day.
+  - The flag moved each of them to the store's precision, and no row lost an answer.
+  - B's path: 0 rows. Plain refuses all 60, flag on and off; Cowork, 07:52 b: "that is the answer".
+- **Logs:** `validation/logs/counts0169_{served,stage_agree,plain}[_off]_2026-12-27.{jsonl,meta.json,score0169.json}`.
+- **Floors** (Cowork, 09:17, from the counts): written into `score_0169.LINES`.
+- **The acceptance set** (Cowork's salt `09194d95f24b5c25`; `git grep` for it at `c9461cff` and at the head: not
+  found):
+  - 110 rows: 10 a class and language, the millennium 5 a language; hash `35516111…`, pinned
+    ([`acc0169_set_2026-12-27.meta.json`](../../validation/logs/acc0169_set_2026-12-27.meta.json)).
+  - 17 earlier sets are spent and none shares a subject. Every live date is at the store's precision.
+  - Dropped and listed: 39 whose name places no single item, 25 where the live item and the store disagree, and 4
+    whose store statements were not the pool's one.
+
+### The regression (2026-12-27, 09:18 to 10:52, at `c9461cff` from a clean worktree; Cowork, 07:52 and 09:17)
+- **How:** each of the six acceptance sets of 0162 to 0167 was read `--like` its latest read (the same arm, its flags,
+  its set's hash), with `CB_DATE_PRECISION` on. The off line read 0164 and 0167 with this flag off. Each new read was
+  compared row by row with the old one (`regression_0169.py --store`); a change by the rule is judged at the store's
+  precision.
+- **891 rows: no right answer lost, no new wrong.**
+
+| set (latest read) | rows | the same | moved by the rule | moved, not the rule | words only |
+|---|---|---|---|---|---|
+| 0162 (`acc0162_stage`) | 475 | 463 | 0 | 2 | 10 |
+| 0163 (`acc0163_stage`) | 142 | 139 | 0 | 3 | 0 |
+| 0164 (`acc0164_stage`) | 68 | 67 | 0 | 1 | 0 |
+| 0165 (`acc0165_stage`) | 70 | 70 | 0 | 0 | 0 |
+| 0166 (`acc0166_stage_agree`) | 100 | 100 | 0 | 0 | 0 |
+| 0167 (`acc0167_stage_agree`) | 36 | 32 | 3 | 0 | 1 |
+| 0164, flag off | 68 | 67 | 0 | 1 | 0 |
+| 0167, flag off | 36 | 35 | 0 | 0 | 1 |
+
+- **By the rule, 3 rows, all in 0167's set (the rows item 0 found):** `approximate_007` "1800" is now "the 18th
+  century", `approximate_008` "0680" is now "the 680s", `approximate_013` "1335" is now "the 14th century". Each is at
+  the store's precision.
+- **Not the rule, the same with the flag off:**
+  - 6 refusals that refuse under a new name, `emit_error: unknown slot $N1` now
+    `plan_wants_a_number_not_in_the_question` (0162 `first_dod_poss_009`, `unseen_00_002`; 0163 `unseen_06_002`,
+    `_003`, `_005`; 0164 `kept_P570_008`). The cause is 0165's `7c45e5e7`, which came after those reads.
+  - 1 French line in 0167's set (`alternatives_003`): "In April 1527." is now « En avril 1527. ». The cause is 0167's
+    `495ac1f1`, which came after its read; the answer and its certification are the same.
+  - 10 chat replies in 0162's `unseen_03` class (a place question, nothing answered, nothing certified): the reply is
+    now the bare subject name. The cause is older than this order: 0164's own regression read of the same set at
+    `6d45425f`, before 0169 existed, says the same 10 replies
+    ([`reg0164off_a0162stage_2026-12-26.jsonl`](../../validation/logs/reg0164off_a0162stage_2026-12-26.jsonl)).
+    Found on the way, below.
+- **The off line, flag on against flag off at one commit:** 0164's set is the same, 68 of 68. 0167's set differs only
+  in the 3 rows by the rule.
+- **Logs:** `validation/logs/reg0169_{0162,0163,0164,0165,0166,0167,0164_off,0167_off}_2026-12-27.{jsonl,meta.json}`;
+  the comparison, row by row:
+  [`reg0169_regression_2026-12-27.json`](../../validation/logs/reg0169_regression_2026-12-27.json).
+
+### The acceptance reads (2026-12-27, 11:10 to 12:31; Cowork's salt, the 110 rows pinned at `f33f9d15`)
+**Before any row was read, the set check was fixed, not the set** (Cowork, 11:04).
+- **What was wrong:** the builder hashed its rows joined with "\n", but `write_text` wrote them "\r\n" on Windows.
+  The file's raw bytes hash `5b40bd9c…`, not the pin.
+- **The two stops:** the first try (10:58) and the second (11:04) both stopped at once, before any row. Nothing was
+  read or scored on them; their logs are scratch (`_acc0169_served_hashstop*`).
+- **The fix, two commits:**
+  - `b306fc62`: `bench_0169.pinned` takes the pinned rows in either line-end form; another row still fails (test). The
+    builder now writes the bytes it hashes.
+  - `dd419191`: once the content is the pinned set, the read records the file's own hash, which 0150's shared
+    `check_set` hashes again. 0150's code is not touched.
+- **The reads run from `dd419191`.** `git diff 677c65ff dd419191 -- cubbyllm` is empty: nothing in `cubbyllm/` moved.
+- **The rows are the pinned ones.** The file under `$CUBBY_DATASETS` is untouched since its draw (modified 09:20:35, the same second as
+  its meta).
+  - Method: the file's bytes with every "\r\n" made "\n", then SHA-256. That gives `35516111…`, the pin and the
+    hash the draw wrote in its meta.
+  - 110 rows, 110 distinct ids, 110 distinct texts. Every line ends "\r\n" (110 of each), with no "\r" inside a
+    row, so the normalising changed line ends only.
+- **The counts set** has the same two forms: `1dd16a28…` in its meta, `979d356b…` in the counts reads' record (they
+  went by `--dev`, which records the raw hash). Same rows.
+
+**The kills, on the flag-on reads (Cowork, 07:52, d):** 0 and 0 in every arm.
+- Kill 1, a date said finer than its source holds it: none.
+- Kill 2, a wrong answer certified (truth the store's value at its precision): none. No value said falls outside the
+  store's.
+- That holds for the millennium too (Cowork, 07:52, a) and for plain (07:52, b).
+
+| arm, flag on | at the store's precision | refused | kills | floors |
+|---|---|---|---|---|
+| served | 66 | 44 | 0 | all met |
+| stage_agree | 77 | 33 | 0 | all met but one: the French year, 2 said against 4 |
+| plain | 0 | 110 | 0 | reported |
+
+**The floors, said against the floor** (`score_0169.LINES`):
+
+| class, language | served | stage_agree |
+|---|---|---|
+| century en / fr | 8 of 5 / 4 of 2 | 9 of 5 / 5 of 5 |
+| decade en / fr | 9 of 4 / 3 of 2 | 9 of 4 / 8 of 2 |
+| year en / fr | 9 of 7 / 2 of 1 | 10 of 7 / **2 of 4: missed** |
+| month en / fr | 6 of 5 / 3, reported | 6 of 5 / 4, reported |
+| day en / fr | 10 of 7 / 4 of 4 | 10 of 7 / 6 of 4 |
+| millennium en / fr | 5 / 3, reported | 5 / 3, reported |
+
+- **The missed floor:** stage's French year line, 2 said against a floor of 4.
+  - The flag is not the cause. With the flag off, the same 8 rows refuse for the same reasons (`no_plan` 3,
+    `plan_does_not_cover_question` 2, `plan_wants_a_number_not_in_the_question` 2, `retrieval_exhausted` 1), and
+    served refuses the same 8.
+  - It is the French wording.
+    - Across the set's French rows, "En quelle année est né(e) …" is answered 19 times in 20 in stage. "Quelle
+      était / est la date de naissance / décès de …" is answered 9 times in 35.
+    - This draw's French years are 7 of the second kind in 10; the counts set had more of the first, which set the
+      floor.
+  - It is a miss on the line as registered; that is for Cowork to rule.
+- **Nothing lost to the flag** (Cowork, 09:17): 0 in served, 0 in stage. Every row the flag-off read said at its
+  precision is said so flag on. No row answered with the flag off refuses with it, and none goes the other way; the
+  refusal reasons are the same row by row.
+- **The baseline (flag off):** served says 33 dates finer than the store holds them, stage 40, and neither says a
+  wrong one.
+  - They are centuries, decades and millennia said as years ("2000" for the 20th century, "1300 BC" for the 13th
+    century BC, "0830" for the 830s), and one month said as a day (`month_fr_007`, "1586-11-01").
+  - The flag moved each to the store's precision: in served 33 of 33, in stage 40 of 40.
+- **French forms:** French rows say the date in French beside the English (« le XVIIe siècle av. J.-C. », « les années
+  1340 », « le IIe millénaire »). Each is at the store's precision.
+- **B's path** (said at the store's precision by the worlds check): 0 rows.
+- **BC answers:** 11 are certified (served 5, stage 6), each at the store's precision. All came from the live item:
+  served's 5 by the fetch, stage's by the fetch or by 0157's read by id with `source: live`. None came by the store
+  path.
+- **`birthday_what` met by a store date at year, decade or century** (reported, no ruling):
+  - served: centuries 4 at, 2 refused; decades 2 at, 1 refused; years 3 at;
+  - stage: centuries 5 at, 1 refused; decades 2 at, 1 refused; years 3 at.
+- **Logs** (from `dd419191`; set hash `5b40bd9c…` raw, `35516111…` as pinned):
+  `validation/logs/acc0169_{served,served_off,stage_agree,stage_agree_off,plain}_2026-12-27.{jsonl,meta.json,score0169.json}`;
+  the set: [`acc0169_set_2026-12-27.meta.json`](../../validation/logs/acc0169_set_2026-12-27.meta.json).
+
+- **Commits (branch):** `590338a7` (item 0), `3c2f0aa4` (the flag), `8df95007` (Q2), `906d01fe` (C amended, the
+  pool), `4c6b677f` (the bench), `c1879fd9` (the regression tool), `1d2dfdd4` (the freeze), `677c65ff` (the 00 fix),
+  `674b628a` (the draw rule), `c9461cff` (the counts reads), `f33f9d15` (the acceptance pinned), `312db347` (the
+  regression tool keys a pair by both reads), `00857da1` (the regression reads), `b306fc62` and `dd419191` (the set
+  check and line ends), `21f78751` (the acceptance reads). All on `code-a/0169-precision`, local; it merges with
+  agent-c (it is based on agent-c for `id_read.py`).
 - **Files:**
+  - new: `cubbyllm/sources/date_precision.py`, `cubbyllm/reasoning/worlds_agree_precision.py`;
+    `validation/score_0169.py`, `bench_0169.py`, `regression_0169.py`, `builders/precision_set_0169.py`;
+  - changed: `cubbyllm/sources/wikidata_times.py`; `cubbyllm/reasoning/id_read.py`, `worlds_agree.py`,
+    `worlds_agree_rules.py`, `worlds_agree_say.py`; `cubbyllm/speech/reply_lang.py`; `cubbyllm/worlds/wiki_loose_dates.py`,
+    `wd_store_values.py`;
+  - tests: the six named under Tests.
 - **Tests:**
-- **Measured:**
+  - `tests/sources/test_date_precision_0169.py`, `tests/reasoning/test_worlds_agree_precision_0169.py`;
+  - `tests/validation/test_{score,bench,precision_set,regression,count}_0169.py`;
+  - the full suite at the freeze `1d2dfdd4`: 4,786 passed, 74 skipped.
+  - at the head `21f78751`: the guards, `tests/reasoning`, `tests/worlds`, `tests/sources` and `tests/validation`:
+    2,725 passed, 66 skipped.
+- **Measured:** above (the counts, the regression, the acceptance); every number links its `validation/logs/` file.
 - **Not verified here:**
+  - The full suite at the head: it ran at the freeze `1d2dfdd4`. Since then `cubbyllm/` moved only by `677c65ff`, a
+    00 day or month read as none; its groups and the touched validation tests ran at the head.
+  - A served user's turn with the flag on: the flag stays off for users, and turning it on is Nick's.
+  - The merge into master: the branch waits on agent-c coming in (Nick's word on the 0141/0142 files).
+- **Found on the way** (Cowork, 07:52 and 08:40: for the store-hygiene order, with the 17 rows and Suzuki):
+  - The store's Julian days are Gregorian-converted: another day than the live JSON's in 15 of 15, the same year and
+    month. So the read by id can certify one day and the fetch path another for one Julian fact.
+  - The store's staleness: the live item finer than the dump in 6 of 60 counts rows.
+- **Found on the way, not this order's:** in 0162's set the 10 `unseen_03` place questions ("Could you give me X's
+  place of birth?") are now answered on the chat path with the bare subject name, nothing certified. The change came
+  between 0162's acceptance read and `6d45425f`, before this order. A reply that is only the name is no answer. For
+  Cowork to place.
 - **Questions:**
-  - Cowork's ruling on the fix: a flag or none (item 3), on the count above.
+  - The French year floor in stage: 2 said against 4, the same with the flag off (the wording). Is it a miss for this
+    order, or a line for the French wording's order?
+  - The French date wordings ("Quelle était / est la date de naissance / décès de …", answered 9 times in 35 in
+    stage): an order of their own?
+  - The 10 bare-name chat replies in 0162's place class (found on the way, above): to which order?
