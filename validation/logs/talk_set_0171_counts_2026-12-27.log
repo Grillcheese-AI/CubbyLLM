@@ -1,0 +1,6 @@
+{'en': 1367652, 'fr': 1174387} people; 4723 spent pairs
+talk_pob_en: 10 of 10
+talk_dob_en: 10 of 10
+talk_pob_fr: 10 of 10
+talk_dob_fr: 10 of 10
+60 rows {'talk_pob_en': 10, 'talk_dob_en': 10, 'talk_pob_fr': 10, 'talk_dob_fr': 10, 'talk_ctl_en': 10, 'talk_ctl_fr': 10} $CUBBY_DATASETS\benches\talk_0171\counts\set.jsonl sha256 5e987f6a1a9a7ca0ffc01ed29f54e1d1a4ae7aee9f83acc2af5b02e67280741b
