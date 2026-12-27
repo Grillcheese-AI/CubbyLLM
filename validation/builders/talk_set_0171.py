@@ -93,13 +93,14 @@ def _take(pool: dict, salt: str, per: int, spent: set, cls: str, what: str) -> l
     return rows
 
 
-def control(salt: str, per: int, spent: set) -> list:
-    """``per`` control turns a language, then ``per // 2`` greetings a language."""
+def control(salt: str, per: int, spent: set, per_hi: int | None = None) -> list:
+    """``per`` control turns a language, then ``per_hi`` greetings a language (by default ``per // 2``)."""
     return (_take(CONTROL, salt, per, spent, "talk_ctl", "control turns")
-            + _take(GREETINGS, salt, per // 2, spent, "talk_hi", "greetings"))
+            + _take(GREETINGS, salt, per // 2 if per_hi is None else per_hi, spent, "talk_hi", "greetings"))
 
 
-def build(st, people: dict, salt: str, spent: set, per: int, spent_text: set) -> list:
+def build(st, people: dict, salt: str, spent: set, per: int, spent_text: set, per_control: int | None = None,
+          per_hi: int | None = None) -> list:
     """0170's draw (`bare_set_0170.build`'s loop) under this order's classes, then the control turns."""
     rows, used = [], set()
     for cls, (relation, lang, wording) in WORDINGS.items():
@@ -108,7 +109,7 @@ def build(st, people: dict, salt: str, spent: set, per: int, spent_text: set) ->
         for r in got:
             r["text"] = Z.elide(r["text"], r["subj"], lang)
         rows += got
-    return rows + control(salt, per, spent_text)
+    return rows + control(salt, per if per_control is None else per_control, spent_text, per_hi)
 
 
 def main(argv=None) -> int:
@@ -116,7 +117,9 @@ def main(argv=None) -> int:
     ap.add_argument("src_all")
     ap.add_argument("out")
     ap.add_argument("--salt", required=True)
-    ap.add_argument("--per", type=int, required=True, help="rows a wording, and control turns a language")
+    ap.add_argument("--per", type=int, required=True, help="rows a wording (by default, control turns a language too)")
+    ap.add_argument("--per-control", type=int, help="control turns a language (default --per)")
+    ap.add_argument("--per-hi", type=int, help="greetings a language (default half the control turns)")
     ap.add_argument("--spent", nargs="+", required=True, help="every earlier set: its pairs and its texts are out")
     a = ap.parse_args(argv)
     sys.stdout.reconfigure(encoding="utf-8")               # run with -I, which ignores PYTHONIOENCODING
@@ -124,13 +127,13 @@ def main(argv=None) -> int:
     import loop_wrongs_0150 as L
     spent, people, texts = spent_pairs(a.spent), humans(a.src_all), spent_texts(a.spent)
     print({k: len(v) for k, v in people.items()}, "people;", len(spent), "spent pairs", flush=True)
-    rows = build(L.Store(), people, a.salt, spent, a.per, texts)
+    rows = build(L.Store(), people, a.salt, spent, a.per, texts, a.per_control, a.per_hi)
     os.makedirs(a.out, exist_ok=True)
     p = pathlib.Path(a.out) / "set.jsonl"
     p.write_bytes("".join(json.dumps(r, ensure_ascii=False) + "\n" for r in rows).encode("utf-8"))
     words = json.dumps({"wordings": WORDINGS, "control": CONTROL, "greetings": GREETINGS}, ensure_ascii=False,
                        sort_keys=True).encode("utf-8")
-    meta = {"order": "0171", "built": time.strftime("%Y-%m-%d %H:%M:%S"), "salt": a.salt, "per": a.per,
+    meta = {"order": "0171", "built": time.strftime("%Y-%m-%d %H:%M:%S"), "salt": a.salt, "per": a.per, "per_control": a.per_control, "per_hi": a.per_hi,
             "set_sha256": hashlib.sha256(p.read_bytes()).hexdigest(), "wordings": WORDINGS, "control": CONTROL,
             "greetings": GREETINGS,
             "wordings_sha256": hashlib.sha256(words).hexdigest(), "spent": [Z.name_of(x) for x in a.spent],

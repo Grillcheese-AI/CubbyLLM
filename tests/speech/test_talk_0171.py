@@ -140,3 +140,13 @@ def test_two_draws_in_one_turn_are_not_the_same_seed(monkeypatch):
     a = S.seed(c, "p")
     S.new_turn(c)
     assert S.seed(c, "p") == a
+
+
+def test_a_dollar_amount_or_latex_is_not_a_slot_and_the_codes_own_form_is(monkeypatch):
+    monkeypatch.setenv(W.FLAG, "1")                                  # Cowork, 18:04: "$N" is the code's form only
+    c, _ = _chat("x")
+    for reply in ("It costs $20.", "Ça coûte $4.50 chez eux.", "The function $f(x) = x^2$ is defined everywhere."):
+        assert W.slot(reply) is None, reply
+        assert c._guard(reply, "How much does the ticket cost to get in?") not in (W.SLOT, W.ECHO), reply
+    for reply in ("We know that $100 - $N1.", "Born in $E1.", "Then $S3 is the answer."):   # reasoning/slots.py's form
+        assert W.slot(reply) == "$N", reply

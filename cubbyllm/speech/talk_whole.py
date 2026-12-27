@@ -3,8 +3,11 @@ path is unchanged): a talk draft that carries a template slot, or says the quest
 (``CubbyChat._guard``) returns the reason, so the next candidate that passes is said, or the turn's "I'm not sure"
 line. Every draft dropped here is noted on the chat (``chat.talk_dropped``: the draft and the reason) for the bench.
 
-- **A slot (a):** a form in ``SLOTS``: "[word]", "{word}", "<word>", "$N" or "$name", "%s", "___". The code's own
-  templates are f-strings, so a slot in a draft is the model's text (order 0171's item 0: "[date]," 12 times).
+- **A slot (a):** a form in ``SLOTS``: "[word]", "{word}", "<word>", "$N", "%s", "___". The code's own templates
+  are f-strings, so a slot in a draft is the model's text (order 0171's item 0: "[date]," 12 times). "$N" is the
+  code's own slot form, the reasoning slot table's ``$E1``, ``$N2``, ``$R1``, ``$K1``, ``$S3`` (``reasoning/slots.py``),
+  and nothing else: a dollar amount ("It costs $20.") or LaTeX ("$f(x)$") is not a slot (Cowork, 18:04: narrowed
+  after the freeze).
 - **An echo (b):** the draft, case, punctuation and spacing set aside, is the question or holds it, when the folded
   question has at least ``ECHO_MIN_WORDS`` words (a greeting said back, "Hi!" to "Hi", is a reply).
   A draft at least ``NEAR`` alike (``difflib`` on the folded text) is one too: "Pourrait-tu …" said back to
@@ -30,7 +33,7 @@ SLOTS = {
     "[word]": re.compile(r"\[[A-Za-zÀ-ÿ_][A-Za-zÀ-ÿ_ ]{0,30}\]"),
     "{word}": re.compile(r"\{[A-Za-z_][\w ]{0,30}\}|\{\d*\}"),
     "<word>": re.compile(r"<[A-Za-z_][\w ]{0,30}>"),
-    "$N": re.compile(r"\$\d+\b|\$[A-Za-z_]\w*"),
+    "$N": re.compile(r"\$[EKNRS]\d+\b"),
     "%s": re.compile(r"%[sd]\b"),
     "___": re.compile(r"_{3,}"),
 }

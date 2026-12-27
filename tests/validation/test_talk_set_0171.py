@@ -122,3 +122,26 @@ def test_the_determinism_line():
 def test_the_scorers_echo_rule_is_the_guards():
     from cubbyllm.speech import talk_whole as W
     assert Q.ECHO_MIN_WORDS == W.ECHO_MIN_WORDS and Q.NEAR == W.NEAR
+
+
+def test_the_scorers_slot_rule_is_the_guards_and_its_floors_are_coworks(monkeypatch):
+    from cubbyllm.speech import talk_whole as W
+    monkeypatch.setattr(Q, "unsure_lines", lambda: {"I'm not sure."})
+    assert Q.W is W and Q.talk_kind({"text": "How much is it?"}, "It costs $20.", set()) == "whole"
+    assert Q.talk_kind({"text": "How much is it?"}, "That is $N1.", set()) == "slot"
+    assert {a: f["talk_pob_fr"] for a, f in Q.FLOORS.items()} == {"served": 12, "stage_agree": 12, "plain": 12}
+    assert Q.FLOORS["served"] == {"talk_pob_en": 14, "talk_pob_fr": 12, "talk_dob_en": 1, "talk_dob_fr": 14,
+                                  "talk_ctl_en": 4, "talk_ctl_fr": 5, "talk_hi_en": 4, "talk_hi_fr": 5}
+    qs = [{"id": f"c{i}", "text": "Thanks!", "cls": "talk_hi_en"} for i in range(5)]
+    rows = {"c0": {"rec": _rec("You're welcome!")}, "c1": {"rec": _rec("I'm not sure.")},
+            **{f"c{i}": {"rec": {"kind": "ask", "answer": None, "reply": "I do not have that yet."}} for i in (2, 3, 4)}}
+    out = Q.score(qs, rows, None, "served", flag_on=True)
+    assert out["whole or unsure, by class"]["talk_hi_en"] == 2         # the 3 ask rows: reported, not counted
+    assert out["lines"]["talk_hi_en"] == {"whole or unsure": 2, "floor": 4, "held": False}
+
+
+def test_the_acceptance_sizes():
+    got = T.control("s", 10, set(), per_hi=10)
+    cls = [r["cls"] for r in got]
+    assert cls.count("talk_ctl_en") == cls.count("talk_ctl_fr") == cls.count("talk_hi_en") == cls.count("talk_hi_fr") == 10
+    assert [r["cls"] for r in T.control("s", 10, set())].count("talk_hi_fr") == 5          # the counts' default

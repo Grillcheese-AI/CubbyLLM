@@ -2,7 +2,8 @@
 determinism line on two reads of the set (``--twin``).
 
 Each row: ``talk`` when the record's ``kind`` is ``chat``, else ``ask``. A talk reply is, in this order:
-- **a slot** (item 0's ``count_0171.slot``); **a short echo** (a question of fewer than ``ECHO_MIN_WORDS`` words
+- **a slot** (the guard's own ``talk_whole.slot``: one definition for the guard and the scorer; "$N" narrowed to
+  the code's slot form, Cowork 18:04); **a short echo** (a question of fewer than ``ECHO_MIN_WORDS`` words
   said back word for word: reported with its row, not a kill, Cowork 16:28); **an echo** (``count_0171.echo``, the
   order's rule, with ``ECHO_MIN_WORDS`` and the near echo at ``NEAR``, Cowork 16:28 (y)); **bare**
   (``count_0170.bare``, reported); **unsure** (the turn's "I'm not sure" line: the don't-know line or the casual
@@ -13,8 +14,9 @@ reported.
 - **Kills, on a read with the flags on** (its meta's ``flag_on``): a slot said, one; an echo said, one; a dropped draft
   (``talk_dropped``) that carries neither a slot nor an echo by the definitions above, one (Cowork, 16:16: the guard
   drops only what it says). **On every read:** a wrong answer certified, one.
-- **The lines:** each class's whole-or-unsure rows at least its floor in the arm (``FLOORS``, Cowork, from the
-  counts); a class with no floor is reported.
+- **The lines:** each class's whole-or-unsure rows at least its floor in the arm (``FLOORS``, Cowork 18:04, from the
+  counts: 70% of the count's rate on the acceptance size, rounded down); a row routed to ask is reported, not
+  counted; a class with no floor is reported.
 - **The determinism line** (``--twin <read>``, Cowork 16:16, (i)): every row that is talk in either read gives the
   same reply in both; one that differs, or goes to talk in one read only, is a miss.
 
@@ -36,10 +38,13 @@ import count_0170 as C  # noqa: E402
 import count_0171 as K  # noqa: E402
 import fr_0159_score as F  # noqa: E402
 import score_0162 as S  # noqa: E402
+from cubbyllm.speech import talk_whole as W  # noqa: E402  (the guard's slot forms)
 
 __wiring__ = "STANDALONE"
 
-FLOORS: dict = {"served": {}, "stage_agree": {}, "plain": {}}   # Cowork's, from the counts, before the draw
+_FLOOR = {"talk_pob_en": 14, "talk_pob_fr": 12, "talk_dob_en": 1, "talk_dob_fr": 14,    # of 20 rows a wording
+          "talk_ctl_en": 4, "talk_ctl_fr": 5, "talk_hi_en": 4, "talk_hi_fr": 5}           # of 10 a class
+FLOORS: dict = {arm: dict(_FLOOR) for arm in ("served", "stage_agree", "plain")}   # Cowork, 18:04, before the draw
 ECHO_MIN_WORDS = 4          # Cowork, 16:28: kept (a rule written before the freeze)
 NEAR = 0.85                 # Cowork, 16:28, (y): the near echo is an echo (0.85 set after item 0's log rows)
 GOOD = ("whole", "unsure")
@@ -65,7 +70,7 @@ def short_echo(reply: str, text: str) -> bool:
 
 
 def talk_kind(q: dict, reply: str, unsure: set) -> str:
-    if K.slot(reply):
+    if W.slot(reply):
         return "slot"
     if short_echo(reply, q.get("text") or ""):
         return "short echo"
@@ -89,7 +94,7 @@ def score_row(q: dict, rec: dict, names, unsure: set) -> dict:
         s["outcome"] = f"ask: {s['outcome']}"
     else:
         s["outcome"] = "ask (control)"
-    s["dropped"] = [{**d, "ok": bool(K.slot(d.get("draft") or "") or is_echo(d.get("draft") or "", q.get("text") or ""))}
+    s["dropped"] = [{**d, "ok": bool(W.slot(d.get("draft") or "") or is_echo(d.get("draft") or "", q.get("text") or ""))}
                     for d in rec.get("talk_dropped") or []]
     return s
 
@@ -118,8 +123,7 @@ def score(qs: list, rows: dict, names, arm: str, flag_on: bool | None = None) ->
     out["dropped"] = dict(out["dropped"])
     out["classes"] = {k: dict(v) for k, v in sorted(by.items())}
     out["routes"] = {k: dict(v) for k, v in sorted(routes.items())}
-    good = {c: sum(n for o, n in v.items() if o in GOOD or o == "ask: right" or o.startswith("ask: refused"))
-            for c, v in by.items()}
+    good = {c: sum(n for o, n in v.items() if o in GOOD) for c, v in by.items()}   # ask rows: reported, not counted
     out["whole or unsure, by class"] = good
     out["lines"] = {c: {"whole or unsure": good[c], "floor": f, "held": good[c] >= f}
                     for c, f in FLOORS[arm].items() if c in by}
