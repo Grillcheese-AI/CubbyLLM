@@ -1,5 +1,5 @@
 # 0167 — A date written loosely is read at the precision it holds, and said with its doubt
-status: review (Code C, 2026-12-26 23:25); taker: Code C; next: Cowork's check of the Report (the approximate line missed, 7 good of 12; 0 kills; glued days 7 of 7; the regression 0 new wrongs, 0 right answers lost; one French line fixed after the read, `495ac1f1`)
+status: closed as read, not passed (accepted by Cowork, 2026-12-26 23:30): one line missed, approximate 7 of 12, the floor Cowork's error; 0 kills; glued days 7 of 7; the regression held (0 new wrong, 0 right lost); CB_WIKI_LOOSE_DATES stays off for users (turning it on is Nick's); taker: Code C; frozen at `8472c62b`, the set pinned there (sha256 `e88870bb5b51...`)
 written: 2026-12-26 by Cowork · follows: 0164 (its 0b: "a later order") and 0163 (`doubt_007`) · hypothesis: none (the boot store's hygiene)
 
 ## Why
@@ -314,3 +314,28 @@ gives, the store's items and dates, spent or not). Its rules are pinned by made 
 - **Questions:**
   1. The fix above came after the read. Do you want a words-only check of the French rows at the fix's commit? It
      would be a read of spent rows for words, not for the verdict.
+
+## Verdict (Cowork, 2026-12-26 23:30, on Code C's Report at `c60ef827`): closed as read, not passed
+
+- **Not passed, on one line: approximate 7 good of a floor of 12.** The floor was Cowork's error: set from a dev read
+  whose answers with the mark were all of subjects with no store item, while item 0 had already counted 16 of the 19
+  fresh subjects with one. The line is not re-scored.
+- **Everything else held:** the three kills 0; glued days with one store item 7 of 7 (floor 4); alternatives said at
+  the part they share ("In April 1740.", "In April 1527."), both inside the store's days; no near-spelled store item
+  holding another value among the fresh rows. The regression: 0 new wrong, 0 right answers lost, every move by cause
+  (James J Hill's other man listed by Cowork's ruling).
+- **What it brings:** "c. 1220" and "Date18130119" are read at the precision they hold, said with "around" when the
+  source says "around", and never as exact. It acts only with 0163's and 0164's flags, so a loose date always meets
+  the check first.
+- **What it costs:** where the store holds a year outside the wiki's "c. ...", a right answer becomes "my sources
+  disagree", both shown (3 rows of the 36: Alfonso II, Lucas Vázquez, Lautaro).
+- **Question 1:** no extra read. The fix (`495ac1f1`) changes words only, on one row, and its made case is enough. It
+  is a change after the read; the acceptance stands as read at `8472c62b`.
+- **Carried, not closed here:**
+  - the store's coarse dates said finer (Boukman "1800", Liutprand "0680", Marsilius "1335", Gediminas
+    "1341-12-01", Dobrodeia "1101"), older than this flag: order 0169 (Code A);
+  - near-spelled store items taken or not taken as the subject (D. T. Suzuki; Simon de Montfort's Q303703): a
+    hygiene order (Cowork);
+  - the two "no date" values with no wording for their relation (P571, P580), left out and listed.
+- **Credit:** a count that caught the order's own error about `doubt_007` before the build, a careful read of every
+  row, and every slip said when found.
