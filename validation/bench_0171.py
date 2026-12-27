@@ -12,7 +12,8 @@ Every arm but ``plain`` carries 0166's ``CB_REPLY_LANG``, then this order's two 
 - ``--fresh``: each row in a fresh conversation, the history and the mood a new session starts with
   (`cubby_serve.api_sessions`): the determinism line, read by (i) (Cowork, 16:16).
 - ``--order SALT``: the same rows in another order (sorted by sha256 of the salt and the row's id), written beside
-  the set as ``set.order_<SALT>.jsonl`` and checked to hold the pinned set's lines, no more and no fewer.
+  the set as ``set.order_<SALT>.jsonl``. The checks, in order (``check_copy``): the set's hash is the pinned one; the
+  copy, read back, holds the set's lines (the same rows, only reordered); only then is the copy's hash registered.
 
 Each row keeps the loop's ``lang``, ``entities``, ``worlds_agree``, ``loose_date``, the record's ``route``, and
 ``talk_dropped``: every draft the guard dropped in the turn, with its reason, which `score_0171` reads.
@@ -81,16 +82,27 @@ def pinned(path: str, dev: bool, like: str | None) -> str:
     return got
 
 
+def _lines(path: str) -> list:
+    return [x for x in pathlib.Path(path).read_bytes().decode("utf-8").split("\n") if x.strip()]
+
+
 def reorder(path: str, salt: str) -> str:
-    """The set's lines in the salted order, beside it; the same lines, no more and no fewer."""
-    lines = [x for x in pathlib.Path(path).read_text(encoding="utf-8").split("\n") if x.strip()]
+    """The set's lines in the salted order, written beside it (``set.order_<salt>.jsonl``)."""
     key = lambda x: hashlib.sha256(f"{salt}|{json.loads(x)['id']}".encode("utf-8")).hexdigest()
     out = pathlib.Path(path).with_name(f"set.order_{salt}.jsonl")
-    got = sorted(lines, key=key)
-    if sorted(got) != sorted(lines) or len(set(got)) != len(lines):
-        raise SystemExit("the reordered set does not hold the set's lines")
-    out.write_bytes(("\n".join(got) + "\n").encode("utf-8"))
+    out.write_bytes(("\n".join(sorted(_lines(path), key=key)) + "\n").encode("utf-8"))
     return str(out)
+
+
+def check_copy(set_path: str, copy: str, pinned_sha: str | None) -> str:
+    """The order of checks (Cowork, 17:22): the set's hash is the pinned one; then the copy, read back from disk,
+    holds the set's lines, the same rows only reordered; only then is the copy's hash returned (to register)."""
+    if pinned_sha and hashlib.sha256(pathlib.Path(set_path).read_bytes()).hexdigest() != pinned_sha:
+        raise SystemExit("the set's hash is not the pinned one")
+    a, b = _lines(set_path), _lines(copy)
+    if sorted(a) != sorted(b) or len(set(a)) != len(a):
+        raise SystemExit("the reordered copy does not hold the set's lines")
+    return hashlib.sha256(pathlib.Path(copy).read_bytes()).hexdigest()
 
 
 class Fresh:
@@ -154,8 +166,8 @@ def main(argv=None) -> int:
     keep_drops()
     path = reorder(a.set, a.order) if a.order else a.set
     pinned_sha = B.SET_SHA
-    if a.order:                                          # the set's hash checked above; the reordered copy holds its
-        B.SET_SHA = hashlib.sha256(pathlib.Path(path).read_bytes()).hexdigest()   # lines (`reorder`): its own hash
+    if a.order:                                          # the set's hash, then the copy's lines, then its own hash
+        B.SET_SHA = check_copy(a.set, path, pinned_sha)
     blocks = any(r.get("block") for r in B.check_set(path))
     first = P.FirstAsk() if blocks else None
     before = Fresh(first) if a.fresh else first

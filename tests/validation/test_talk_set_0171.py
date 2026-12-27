@@ -49,6 +49,26 @@ def test_another_order_holds_the_same_lines(tmp_path):
     assert out.name == "set.order_s1.jsonl"
 
 
+def test_the_copy_is_checked_after_the_set_and_before_its_hash(tmp_path):
+    import hashlib
+    B = pytest.importorskip("bench_0171")
+    p = tmp_path / "set.jsonl"
+    p.write_text("".join(json.dumps({"id": f"r{i}", "text": f"q{i}"}) + "\n" for i in range(6)), encoding="utf-8")
+    pin = hashlib.sha256(p.read_bytes()).hexdigest()
+    copy = pathlib.Path(B.reorder(str(p), "s1"))
+    assert B.check_copy(str(p), str(copy), pin) == hashlib.sha256(copy.read_bytes()).hexdigest()
+    with pytest.raises(SystemExit, match="pinned"):                  # first: the set itself
+        B.check_copy(str(p), str(copy), "0" * 64)
+    lines = copy.read_text(encoding="utf-8").split("\n")
+    lines[2] = json.dumps({"id": json.loads(lines[2])["id"], "text": "changed"})
+    copy.write_text("\n".join(lines), encoding="utf-8")
+    with pytest.raises(SystemExit, match="does not hold"):           # then: one row changed is refused
+        B.check_copy(str(p), str(copy), pin)
+    copy.write_text("\n".join(lines[:-2]) + "\n", encoding="utf-8")
+    with pytest.raises(SystemExit, match="does not hold"):           # one row fewer, too
+        B.check_copy(str(p), str(copy), pin)
+
+
 def test_a_fresh_conversation_and_the_dropped_drafts_kept(monkeypatch):
     B = pytest.importorskip("bench_0171")
     from cubby_serve import post
