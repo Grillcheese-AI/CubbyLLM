@@ -42,7 +42,8 @@ from event_set_0162 import KEPT  # noqa: E402
 
 __wiring__ = "STANDALONE"
 
-SET_SHA_PINNED = None   # 0170's acceptance: pinned when the set is drawn with Cowork's salt (bare_set_0170)
+SET_SHA_PINNED = "e3e54de27c290e9bfc8a12bedf69e83e05812cc0de7e29637c6c85220e1a7e0c"   # 0170's acceptance: 80 rows,
+# drawn with Cowork's salt 6cdc4c0a9921b453 (13:52) by bare_set_0170 --per 20 (bare_set_0170_acceptance_2026-12-27.log)
 FLAG = "CB_FACT_ROUTE"
 LOOSE = "CB_WIKI_LOOSE_DATES"
 ARMS = ("served", "stage_agree", "plain")
