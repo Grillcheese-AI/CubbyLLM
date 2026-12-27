@@ -1,5 +1,5 @@
 # 0171 — Talk says nothing broken: no placeholder, no echo, and the same question gets the same reply
-status: in progress (Code A, 2026-12-27; Cowork, 16:04: "yours"); taker: Code A; next: the counts reads (running), then Cowork's floors and salt; the freeze `7eb4fb24`
+status: in progress (Code A, 2026-12-27; Cowork, 16:04: "yours"); taker: Code A; next: Cowork's floors and salt; the freeze `e5568404` (Cowork, 17:52)
 written: 2026-12-27 by Cowork · follows: 0170 (found on the way, its counts and acceptance reads) · hypothesis: none (the talk path's replies)
 
 ## Why
@@ -231,6 +231,105 @@ stage). No other read has one: none in English, none with `CB_FACT_ROUTE` on.**
 - **The counts reads** run from a clean worktree at `78ba6098` (its `cubbyllm/` is the freeze's). There are 8: served,
   stage and plain, the flags on and off, with `CB_FACT_ROUTE` off; then a determinism pair on served with the flags
   on (each row fresh, the second in another order).
+
+### The counts reads (set `e7961d1d`, 70 rows; reads at `78ba6098`, the pairs at `dff67620` and `e5568404`)
+Each cell gives whole replies / the "I'm not sure" line; then the turns the ask path took (`ask`); then what was said
+that should not have been (a slot, an echo, a short echo; `bare` is reported). Drops are the drafts the guard dropped,
+with their reason.
+| read | pob_en | pob_fr | dob_en | dob_fr | ctl_en | ctl_fr | hi_en | hi_fr |
+|---|---|---|---|---|---|---|---|---|
+| served | 9/1 | 9/0; 1 bare | 1/0, ask 9 | 8/2; drops 2 echo | 5/1, ask 4; drops 5 echo | 8/0, ask 2; drops 6 echo | 3/0, ask 2 | 4/0, ask 1 |
+| served_off | 10/0 | 4/0; 5 echo, 1 bare | 1/0, ask 9 | 10/0 | 3/0, ask 4; 3 echo | 6/0, ask 2; 2 echo | 3/0, ask 2 | 4/0, ask 1 |
+| stage_agree | 9/1 | 9/0; 1 bare | 1/0, ask 9 | 8/2; drops 2 echo | 5/1, ask 4; drops 5 echo | 8/0, ask 2; drops 6 echo | 3/0, ask 2 | 4/0, ask 1 |
+| stage_agree_off | 10/0 | 4/0; 5 echo, 1 bare | 1/0, ask 9 | 10/0 | 3/0, ask 4; 3 echo | 6/0, ask 2; 2 echo | 3/0, ask 2 | 4/0, ask 1 |
+| plain | 9/1 | 9/0; 1 bare | 1/0, ask 9 | 8/2; drops 2 echo | 5/1, ask 4; drops 5 echo | 8/0, ask 2; drops 6 echo | 3/0, ask 2 | 4/0, ask 1 |
+| plain_off | 10/0 | 4/0; 5 echo, 1 bare | 1/0, ask 9 | 10/0 | 3/0, ask 4; 3 echo | 6/0, ask 2; 2 echo | 3/0, ask 2 | 4/0, ask 1 |
+| served_fresh_a | 3/7 | 9/0; 1 bare; drops 3 echo | 0/1, ask 8; 1 bare | 7/3; drops 8 echo | 6/0, ask 4; drops 2 echo, 1 slot | 7/1, ask 2; drops 10 echo | 2/1, ask 2; drops 4 slot | 4/0, ask 1; drops 4 slot |
+| served_fresh_b | 4/6 | 9/0; 1 bare; drops 3 echo | 0/1, ask 8; 1 bare | 7/3; drops 8 echo | 6/0, ask 4; drops 2 echo, 1 slot | 7/1, ask 2; drops 10 echo | 2/1, ask 2; drops 4 slot | 4/0, ask 1; drops 4 slot |
+| served_fresh2_a | 4/6 | 8/0; 2 bare; drops 6 echo | 0/0, ask 10 | 6/4; drops 7 echo, 1 slot | 6/0, ask 4; drops 4 echo, 2 slot | 6/2, ask 2; drops 12 echo | 3/0, ask 2; drops 2 slot | 3/0, ask 1; 1 short echo; drops 4 slot |
+| served_fresh2_b | 4/6 | 8/0; 2 bare; drops 6 echo | 0/0, ask 10 | 6/4; drops 7 echo, 1 slot | 6/0, ask 4; drops 4 echo, 2 slot | 6/2, ask 2; drops 12 echo | 3/0, ask 2; drops 2 slot | 3/0, ask 1; 1 short echo; drops 4 slot |
+
+- **Kills:** none on any read. With the flags on, no slot and no echo was said, and every dropped draft is a slot or
+  an echo by the definitions. Reads and scores: `validation/logs/cnt0171_<read>_2026-12-27.{jsonl,meta.json,score0171.json}` on the branch
+  ([served](../../validation/logs/cnt0171_served_2026-12-27.score0171.json), [the pair at the fix](../../validation/logs/cnt0171_served_fresh2_a_2026-12-27.score0171.json)).
+- **Flags off:** 10 echoes said a read (5 in `pob_fr`, "Pourrais-tu …" said back; 5 in the control turns). No slot
+  is said on this set: the "[date]," of item 0 came from the 0170 sets' `Dis-moi` rows in a chain.
+- **Flags on:** 13 drafts dropped a read on the one-conversation reads, all echoes (11 at ratio 1.0, 2 at 0.90 and
+  0.91). On the fresh reads there are 32 and 38 drops: echoes, and 9 slots. An echo whose ratio is under 0.85 holds
+  the whole question plus more ("My bike has a flat tyre again. / Answer: …", 0.296).
+- **Stage and plain** give served's counts class by class, with the flags on and off.
+- **Short echoes said** (a question of 3 words or fewer, said back word for word; reported, not a kill): one,
+  `talk_hi_fr_004` "Salut Cubby" said back as "Salut Cubby" (the pair at the fix, both reads). None on the
+  one-conversation reads.
+- **The determinism pair:**
+  - At `dff67620`: 52 of 53 talk rows the same. The miss was `talk_pob_en_000`, the first row of read a (above).
+  - At the fix `e5568404`: **51 of 51 the same** in both orders. The routing threshold and the reply are the same
+    on every row.
+- **For Cowork's ruling, not a kill:** the `$N` slot form also catches LaTeX math (`$f(x)$`, `$n$`) and dollar
+  amounts (`$20.00`, `$4.5`). `{word}` catches `\frac{1}{3}`'s `{1}`. All 9 slot drops on the fresh reads were such
+  drafts. Each was off-topic mathematics for "Thanks!", "Salut Cubby" or "Bonne journée", so no good reply was lost
+  here. But "It costs $20." would be dropped.
+- **Found on the way (routing, out of scope):**
+  - Ordinary small talk takes the ask path and gets "my training is not finished": "See you!", "Cheers!",
+    "Ciao !", "I lost my keys this morning.", "It's raining again here." (`ask retrieval`).
+  - "On discute un peu ?" gets that line in English.
+
+### Changes after the freeze (`7eb4fb24`), each taken by Cowork
+- **The bench, `dff67620` and `5d2e9ea0` (Cowork, 17:22).**
+  - Why: the reordered copy's hash is not the pinned set's, so the determinism pair's second read refused at start.
+  - The checks now run in this order (`check_copy`):
+    1. the set's pinned hash;
+    2. the copy, read back, holds the set's lines (the same rows, only reordered);
+    3. only then is the copy's hash registered.
+  - The test: a copy with one row changed, or one row fewer, is refused; a wrong pin is refused first.
+- **The session's novelty baseline, `e5568404`, unflagged** (Cowork, 17:52: the new freeze point). The determinism
+  line found it.
+  - The miss: in the counts pair at `dff67620`, 1 of 53 talk rows differed (`talk_pob_en_000`, the first row of read a).
+  - The cause: `_novelty_seen`, order 0079's baseline under `CB_MOOD_REGULATION=1`, was not in
+    `api_sessions.CONVERSATION`.
+  - In the bench: the first row of a read was sensed against the prior 0.33, and every later fresh row against 0.5
+    (the chat's EMA of earlier rows, each 0.5 new once `_seen_vocab` is reset). The same row, sensed first and later:
+    routing threshold **0.29964** against **0.30539**, and another talk seed.
+  - How it was found: a probe of 6 rows in two orders logged the mood after the reset, at sense, at the route and at
+    the seed. A CPU probe gives the same two numbers, and resetting `_novelty_seen` makes them equal.
+  - In serving: every API session shared one baseline, so one user's turns moved how new another user's first turn
+    read.
+  - The fix: it goes in `CONVERSATION`, and `fresh()` starts it at None. Three tests, which failed before it.
+  - Nothing in `cubbyllm/` changes. The six one-conversation counts reads are unchanged: they swap nothing.
+- **Which presets set `CB_MOOD_REGULATION=1`:**
+  - `cubby_serve/cli.py` sets it at boot when `--casual-chat` is on, which is the default, unless the environment
+    already sets it.
+  - The `cubby` preset (cubby-stack's built-in, what users get today) passes no `--no-casual-chat`, so it runs with
+    the flag on, as do this order's three arms (`served_preset.boot`).
+  - The read's meta does not show it, because the flags are recorded before the boot sets it.
+  - The `cubby` preset does not set `CB_API_ROLES`, so the API sessions are off in what is served today. Every
+    caller shares the chat's one conversation and mood, by that flag's design, and the leak fixed here only arose
+    with `CB_API_ROLES=1`.
+
+### Found on the way: what the chat writes during a turn (a list, no fix)
+Static, over `cubbyllm/` and `cubby_serve/`: every write to a chat attribute outside its constructor.
+- **In `CONVERSATION`:** `history`, `_seen_vocab`, `last_choice`, `last_rejection`, `talk_mode`, `_novelty_seen` (now).
+- **In `MOOD`:** `chem` and `afferent` (changed in place by the ODE and the read), `state` (also written by
+  `affect/outcomes._settle` and `cubby_serve/watch`), `signals`.
+- **Swapped a session by `rule_api`:** `rules` (`store.stack(sid, s)`, under `CB_API_ROLES=1`).
+- **Rewritten every turn, so nothing carries:** `talk_dropped` and `_seed_draw` (0171), `last_draws`, `turn_rules`,
+  `_said_lang`, `_said_back` (from `rules`), `turn_facts` (set or cleared by `CubbyBrain` each talk turn).
+- **Shared on purpose:**
+  - set at boot (configuration): `emitter`, `facts`, `grounded`, `exe`, `max_new_tokens`, `n_candidates`,
+    `casual_fallback`, `history_turns`, `appraiser`;
+  - `_rule_vm`, a CubeLang process handle (each request runs on a fresh VM);
+  - `candidates`, `mediate`, `_guard`, `with_history` and `talk_context`, wrapped once for timing
+    (`CB_STAGE_TIMES=1`; no state).
+- **Shared, and by mistake under `CB_API_ROLES=1`** (each written on the chat, never swapped):
+  - `_turns`: the talk seed with `CB_TALK_SEED` off, so every session's draws are seeded by every caller's turns.
+    This order's item c replaces it under its flag.
+  - `_care_high` (`CB_CHAT_CARE=1`, order 0080): once one turn reads high distress, every later turn of every
+    session is read at high care, for the life of the process. It is about the person.
+  - `facts_kept` (`talk_format`, 0079): the facts earlier turns spoke, kept "for the conversation" on the chat. It
+    is never swapped or reset, so one session's facts reach another's prompt (`facts_before`), and the list only
+    grows.
+  - `watch` and `watch_lines` (`CB_EYE=1`, order 0096): the owner's video's `Watch:` lines reach every later talk
+    prompt, in every session.
 
 - **Commits:**
 - **Files:**
