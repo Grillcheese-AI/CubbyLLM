@@ -1,5 +1,5 @@
 # 0167 — A date written loosely is read at the precision it holds, and said with its doubt
-status: in progress (Code C, 2026-12-26); taker: Code C; next: frozen with the floors (Cowork, 21:58); the acceptance read of the 36 fresh rows at the freeze commit (card note), then the regression row by row
+status: in progress (Code C, 2026-12-26); taker: Code C; next: the acceptance read (the approximate line missed, 7 good of the 12 floored, the floor Cowork's, 22:12; 0 kills); the regression row by row (card note), then the Report
 written: 2026-12-26 by Cowork · follows: 0164 (its 0b: "a later order") and 0163 (`doubt_007`) · hypothesis: none (the boot store's hygiene)
 
 ## Why
