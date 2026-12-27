@@ -1,5 +1,5 @@
 # 0170 — A reply that is only a name is no answer
-status: in progress (Code A, 2026-12-27; Cowork, 12:59: "yours when you start"); taker: Code A; next: Cowork rules on the fix (a or b), on item 0's count (in the Report)
+status: in progress (Code A, 2026-12-27; Cowork, 12:59: "yours when you start"); taker: Code A; next: the counts reads (running), then Cowork's floors by wording and salt; ruling (b) with (a) as its guard, `CB_FACT_ROUTE` (13:10)
 written: 2026-12-27 by Cowork · follows: 0169 (found on the way, its regression) and 0166 (its 12 chat turns, listed out of scope) · hypothesis: none (the chat path's replies)
 
 ## Why
@@ -138,6 +138,64 @@ counts, regression and acceptance reads). A read in two checkouts is counted onc
   "tell me X's birthday" read as small talk.
 - Rule (a) alone would replace the echo with a refusal. Rule (b) would ask the store, which holds all 12.
 - The choice is Cowork's.
+
+### Items 1 and 2: the rule (Cowork's ruling b, with a as its guard, 13:10) and the made cases
+On branch `code-a/0170-bare` (local, from `agent-c`): `72ee9606` (the flag) and `4c9ad1a1` (the freeze).
+
+**`CB_FACT_ROUTE`** (off by default; off, neither hook is called, bit for bit): `cubbyllm/reasoning/fact_route.py`.
+- **The parse (`asks`):** the text is a question (a "?", or a "tell me / give me / could you tell me" opening, either
+  language). Its clause ends in "X's P" or "the P of X" (French "le / la P de / d' X"), where:
+  - P is a property the store knows: the property table's English and French labels and aliases, and the nouns of
+    the ask path's own forms ("birthday");
+  - X is a capitalised name that is not Cubby, the speaker or the listener.
+  - "Nick's birthday is tomorrow." is not asked: the property does not end the clause.
+- **The route** (`cubbyllm/brain_route.py`, `needs_facts`): under the flag, the capability reading ("could you") and
+  the small-talk label yield to such a question, which then goes to ask ("a property of a named subject"). Nothing
+  else moves.
+- **The guard** (`cubbyllm/speech/chat.py`, `_guard`): under the flag, on such a turn only, a talk draft whose words,
+  with the question's names taken out, are none is not sent. The don't-know line is said in its place, in the
+  question's language.
+  - An echo on any other chat turn ("Nick!" to "My name is Nick.") stays as it is.
+  - The guard is on talk only, so a certified answer that is a name in the question is never reached by it.
+
+**Made cases** (`tests/reasoning/test_fact_route_0170.py`):
+- **Go to ask with the flag on:** "Could you give me X's place of birth?" and "Tell me X's birthday.", their French
+  forms, and "the date of birth of X".
+- **Stay as they are:** "Could you swim?", "Could you tell me a joke?", "Tell me about your day", "My name is Nick.",
+  "Could you give me your place of birth?", "Tell me Cubby's birthday.", and the questions behind the 45 certified
+  name answers.
+- **The guard:** the bare echo is caught in English and in French; a sentence naming the subject is untouched; off,
+  the same draft passes.
+- **Tests:** reasoning, speech, brain and the guards, 1,519 passed, 8 skipped.
+
+**What the flag moves, dry, from the logs:** of the 4,751 distinct questions read since 0158, 20 change route.
+- They are the 10 `unseen_02` and 10 `unseen_03` rows of 0162's set.
+- This rule was written after those rows were seen (the order's constraint: counted and listed). These are the 20
+  rows.
+
+**The freeze (`4c9ad1a1`):**
+- **The set builder** (`validation/builders/bare_set_0170.py`):
+  - **The wordings,** stratified, in this read order:
+    - "Could you give me {S}'s place of birth?" (0162's `unseen_03`);
+    - "Tell me {S}'s birthday." (`unseen_02`);
+    - "Pourrais-tu me donner le lieu de naissance de {S} ?";
+    - "Dis-moi la date de naissance de {S}." ("d'" before a vowel).
+  - **Why the two French forms:** no French wording was read bare, but the route misreads these two the same way
+    with the flag off.
+  - **The people:** 0109's humans, with one-item names and one best value in the store. Every earlier set's pairs
+    are spent (34 sets).
+- **The bench** (`validation/bench_0170.py`): 0169's arms (served, stage_agree, plain; `--like` for the regression)
+  with this flag. Each row keeps the record's route.
+- **The scorer** (`validation/score_0170.py`):
+  - Rows are scored as 0162's are.
+  - A bare reply that is not certified is a kill.
+  - Certified names in the question are listed apart.
+  - On 0162's served read it finds item 0's 12.
+- **The floors:** empty until Cowork sets them from the counts.
+
+**The counts** (before Cowork's salt): `bare_0170/counts`, 40 rows, 10 per wording, salt `0170-counts`
+([`bare_set_0170_counts_2026-12-27.log`](../../validation/logs/bare_set_0170_counts_2026-12-27.log)). Its reads,
+5 of them (served and stage_agree with the flag on and off, plain with it on), are running.
 - **Commits:**
 - **Files:**
 - **Tests:**
