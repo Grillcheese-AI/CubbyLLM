@@ -173,7 +173,7 @@ stage). No other read has one: none in English, none with `CB_FACT_ROUTE` on.**
   - A draft with a slot ("[word]", "{word}", "<word>", "$N" or "$name", "%s", "___"), or that holds the folded
     question, is not sent. The next candidate that passes is said, or the turn's "I'm not sure" line.
   - Each dropped draft is noted on `chat.talk_dropped` with its reason. The bench keeps the note on the row.
-  - **Built pending two rulings** (asked, 16:2x):
+  - **Built pending two rulings** (asked, 16:21):
     - an echo counts only when the folded question has 4 words or more (`ECHO_MIN_WORDS`), so "Hi!" to "Hi" is a
       reply;
     - the near echo is not an echo (`NEAR = None`, (x)), unless Cowork rules (y).
