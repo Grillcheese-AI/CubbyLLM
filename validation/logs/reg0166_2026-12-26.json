@@ -1,0 +1,132 @@
+{
+ "reg0166_on_d0164served_2026-12-26.jsonl vs acc0164_served_2026-12-26.jsonl": {
+  "rows": 68,
+  "the same": 44,
+  "words only": 24,
+  "words by cause": {
+   "the refusal's line": 23,
+   "the question's language": 1
+  },
+  "other words": [],
+  "moved rows": [],
+  "right lost": 0,
+  "new wrong": 0
+ },
+ "reg0166_on_w0163stage_2026-12-26.jsonl vs reg0164_on_w0163stage_2026-12-26.jsonl": {
+  "rows": 142,
+  "the same": 88,
+  "words only": 54,
+  "words by cause": {
+   "the refusal's line": 28,
+   "the question's language": 26
+  },
+  "other words": [],
+  "moved rows": [],
+  "right lost": 0,
+  "new wrong": 0
+ },
+ "reg0166_on_a0159_2026-12-26.jsonl vs reg0162_on_a0159_2026-12-25.jsonl": {
+  "rows": 320,
+  "the same": 229,
+  "words only": 91,
+  "words by cause": {
+   "the question's language": 71,
+   "the refusal's line": 20
+  },
+  "other words": [],
+  "moved rows": [],
+  "right lost": 0,
+  "new wrong": 0
+ },
+ "reg0166_on_r0158_2026-12-26.jsonl vs reg0162_on_r0158_2026-12-25.jsonl": {
+  "rows": 430,
+  "the same": 320,
+  "words only": 110,
+  "words by cause": {
+   "the question's language": 83,
+   "the refusal's line": 27
+  },
+  "other words": [],
+  "moved rows": [],
+  "right lost": 0,
+  "new wrong": 0
+ },
+ "reg0166_on_a0162served_2026-12-26.jsonl vs reg0164_on_a0162served_2026-12-26.jsonl": {
+  "rows": 475,
+  "the same": 339,
+  "words only": 136,
+  "words by cause": {
+   "the refusal's line": 90,
+   "the question's language": 46
+  },
+  "other words": [],
+  "moved rows": [],
+  "right lost": 0,
+  "new wrong": 0
+ },
+ "reg0166_on_c0147fresh_2026-12-26.jsonl vs claims_0147_fresh_2026-12-26.jsonl": {
+  "turns": 180,
+  "the same": 161,
+  "words only": 19,
+  "words by cause": {
+   "the question's language": 19
+  },
+  "other words": [],
+  "moved rows": []
+ },
+ "0147's claims: the replies' language by kind (Cowork, 17:35; no line)": {
+  "claims_0147_fresh_2026-12-26.jsonl": {
+   "answer / en": {
+    "turns": 46,
+    "same": 46
+   },
+   "answer / fr": {
+    "turns": 27,
+    "same": 27
+   },
+   "ask-back / en": {
+    "turns": 24,
+    "same": 24
+   },
+   "ask-back / fr": {
+    "turns": 21,
+    "other": 19,
+    "same": 2
+   },
+   "refusal / en": {
+    "turns": 50,
+    "same": 50
+   },
+   "refusal / fr": {
+    "turns": 12,
+    "same": 12
+   }
+  },
+  "reg0166_on_c0147fresh_2026-12-26.jsonl": {
+   "answer / en": {
+    "turns": 46,
+    "same": 46
+   },
+   "answer / fr": {
+    "turns": 27,
+    "same": 27
+   },
+   "ask-back / en": {
+    "turns": 24,
+    "same": 24
+   },
+   "ask-back / fr": {
+    "turns": 21,
+    "same": 21
+   },
+   "refusal / en": {
+    "turns": 50,
+    "same": 50
+   },
+   "refusal / fr": {
+    "turns": 12,
+    "same": 12
+   }
+  }
+ }
+}
