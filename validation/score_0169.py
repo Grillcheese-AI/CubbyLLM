@@ -46,7 +46,8 @@ def held(t: dict) -> tuple | None:
     m = D.LITERAL.match(str(t.get("time") or ""))
     if m is None:
         return None
-    return D.signed(m, rdf=True), min(int(t["precision"]), 11), int(m[3]) or None, int(m[4]) or None
+    p = min(int(t["precision"]), 11)
+    return D.signed(m, rdf=True, prec=p), p, int(m[3]) or None, int(m[4]) or None
 
 
 def verdict(value, statements: list) -> str:

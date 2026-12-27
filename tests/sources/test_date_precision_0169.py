@@ -103,6 +103,8 @@ def test_a_said_value_is_read_back_in_either_language(value, got):
     ("271 BC", "-0271-01-01T00:00:00Z", 9, True, "outside"),
     ("the 270s BC", "-0272-01-01T00:00:00Z", 9, False, "coarser"),
     ("the 3rd century BC", "-0271-01-01T00:00:00Z", 9, True, "coarser"),
+    ("the 2nd century BC", "-0200-01-01T00:00:00Z", 7, True, "at"),      # a century's digits: the JSON's, unshifted
+    ("the 3rd century BC", "-0200-01-01T00:00:00Z", 7, True, "outside"),
     ("Paris", "+1101-01-01T00:00:00Z", 7, False, None),
 ])
 def test_a_said_value_against_the_stores_literal_at_its_precision(value, ts, prec, rdf, how):
@@ -156,6 +158,8 @@ def test_on_a_statement_coarser_than_a_millennium_is_not_read(monkeypatch):
                                           ("-0271-01-01T00:00:00Z", 7, "the 3rd century BC"),
                                           ("-0099-01-01T00:00:00Z", 7, "the 1st century BC"),
                                           ("-0271-01-01T00:00:00Z", 8, "the 270s BC"),
+                                          ("-0200-01-01T00:00:00Z", 7, "the 2nd century BC"),   # coarser than a year:
+                                          ("-0001-01-01T00:00:00Z", 6, "the 1st millennium BC"),  # the JSON's digits
                                           ("+1101-01-01T00:00:00Z", 7, "the 12th century")])
 def test_on_the_stores_literal_is_read_in_the_rdf_dumps_bc_numbering(ts, prec, said, monkeypatch):
     """Cowork's ruling C (2026-12-27 07:16): the store's literal follows the RDF dump (XSD 1.1: year 0 is 1 BC)."""
