@@ -2,8 +2,10 @@
 ``CB_API_ROLES=1``): its conversation, and the mood it shares with its company or user.
 
 - **The conversation** (`CONVERSATION`): the chat's history (the last exchange in the seat's context, the replies a
-  candidate is ranked against), the words its user has used (the appraisal's novelty), the last choice and rejection.
-  Each session has its own: no turn sees another session's words (Cowork, 2026-11-13: "a leak between people").
+  candidate is ranked against), the words its user has used (the appraisal's novelty), the last choice and rejection,
+  and the novelty this conversation has been bringing (order 0079's baseline, ``CB_MOOD_REGULATION=1``; order 0171
+  found it shared: one session's turns moved how new another's first turn read). Each session has its own: no turn
+  sees another session's words (Cowork, 2026-11-13: "a leak between people").
 - **The mood** (`MOOD`): the neurochemistry (the hormone ODE and its emotion), the user's state as read (`Afferent`),
   the hormones the turn reads, the last appraisal. Nick, 2026-11-13: "per company / user": a session of a company's
   member shares its company's mood; a signed-in caller without a company has their own; an anonymous session has
@@ -23,12 +25,14 @@ from cubbyllm.speech.rule_book import RuleBook
 
 __wiring__ = "WIRED"
 
-CONVERSATION = ("history", "_seen_vocab", "last_choice", "last_rejection", "talk_mode")   # talk_mode: order 0118
+CONVERSATION = ("history", "_seen_vocab", "last_choice", "last_rejection", "talk_mode",   # talk_mode: order 0118
+                "_novelty_seen")                                                           # order 0171
 MOOD = ("chem", "afferent", "state", "signals")
 
 
 def fresh() -> dict:
-    return {"history": [], "_seen_vocab": set(), "last_choice": {}, "last_rejection": None, "talk_mode": None}
+    return {"history": [], "_seen_vocab": set(), "last_choice": {}, "last_rejection": None, "talk_mode": None,
+            "_novelty_seen": None}
 
 
 class Session:
