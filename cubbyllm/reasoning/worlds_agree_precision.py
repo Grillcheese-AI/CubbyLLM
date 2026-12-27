@@ -60,7 +60,9 @@ def parts(value) -> tuple | None:
     got = as_date(t)
     if got:
         y, mo, d = got
-        return y, 9 if mo is None else 10 if d is None else 11, mo, d
+        mo = mo or None                                  # Wikidata's JSON writes a month "1967-12-00" and a year
+        d = d or None if mo else None                    # "1967-00-00": a 00 is no day, no month (found on 0169's
+        return y, 9 if mo is None else 10 if d is None else 11, mo, d   # counts, flag off: listed in the Report)
     r = D.read(t)
     return (r[0], r[1], None, None) if r and r[1] <= 9 else None
 

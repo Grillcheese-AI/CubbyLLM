@@ -153,3 +153,9 @@ def test_with_the_date_flag_alone_both_languages_get_the_english_form(monkeypatc
     rec = {"verified": True, "answer": "the 12th century", "seed": "Mia Made"}
     reply_lang.keep(rec, "Quand est née Mia Made ?")
     assert "reply" not in rec and rec["answer"] == "the 12th century"
+
+
+@pytest.mark.parametrize("value,want", [("1967-12-00", (1967, 10, 12, None)), ("1967-00-00", (1967, 9, None, None)),
+                                        ("1967-12-05", (1967, 11, 12, 5)), ("1967-12", (1967, 10, 12, None))])
+def test_a_00_day_or_month_is_no_day_or_month(value, want):
+    assert P.parts(value) == want
