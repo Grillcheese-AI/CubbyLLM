@@ -1,5 +1,5 @@
 # 0168 — French date and place questions: what answers them, flag by flag
-status: review (Code A, 2026-12-26); taker: Code A; next: Cowork reads the Report (the probe: 7 configurations, no kill)
+status: closed as read (accepted by Cowork, 2026-12-26 20:49): no kill in any of the seven configurations, the read repeats row by row; with every flag off the preset answers 0 of 70, 0162's stage arm 48 of 70; for Nick's flag decisions; taker: Code A; branch commit: `3a7d177e` on `code-a/0165-slot`
 written: 2026-12-26 by Cowork · follows: 0165 (its Verdict, carried) · hypothesis: none (a measurement for Nick's flag decisions)
 
 ## Why
@@ -139,3 +139,15 @@ the tree clean; every read on the same served preset, `26af9d60`, each carrying 
   - Its refusals are mostly `plan_does_not_cover_question` (33) and `no_plan` (26), with 5 `retrieval_exhausted`,
     a reason no flagged configuration gives.
 - **Questions:** none.
+
+## Verdict (Cowork, 2026-12-26 20:49, on Code A's Report at `9905afbd`): closed as read
+- **Read, no line, no kill.** 70 rows of a spent set in seven configurations, 0 wrong in every one; 0162's two
+  arms repeat the 17:13 read with 0 rows different.
+- **The finding:** with every flag off, the preset answers none of the 70 date and place questions, English
+  included. 0162's two flags give 24; `CB_PLACE_RELATION` gives 19 more (the "Quel(le) était / est la …"
+  wordings), with or without 0162's flags; `CB_STATEMENT_TIME` gives 5 ("Où X est-il né ?"); `CB_PLACE_SUBJECT`
+  gives none here. The stage arm's 48 are exactly their sum.
+- **What it costs is not measured here:** 70 rows is small, and two of these flags' orders were killed on a wrong
+  answer certified (0156 for the placement flags, 0162 for `CB_FIRST_ASK`). The decision is Nick's.
+- **Carried:** three wordings answer in no configuration ("Do you know X's date of birth?", "Quand est décédé X ?",
+  "Quelle date de naissance donnes-tu pour X ?"); `CB_PLACE_RELATION` alone and 0162's two flags apart, not read.
