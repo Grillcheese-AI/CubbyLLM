@@ -63,3 +63,20 @@ def test_the_scorer_counts_a_bare_reply_as_a_kill_and_keeps_a_certified_name(mon
     assert out["certified names in the question"] == [{"id": "c", "values": ["Gennep"]}]
     assert out["wordings"]["bare_dob_en"] == {"refused": 1}
     assert out["routes"]["bare_pob_en"]["talk | about Cubby himself"] == 1
+
+
+def test_the_floors_and_the_route_line(monkeypatch):
+    sys.path[:0] = [os.path.join(os.path.dirname(__file__), "..", "..", "validation")]
+    import score_0170 as X
+    assert X.FLOORS == {"served": {"bare_pob_en": 2, "bare_pob_fr": 1},
+                        "stage_agree": {"bare_pob_en": 2, "bare_pob_fr": 1, "bare_dob_fr": 14}, "plain": {}}
+    monkeypatch.setattr(X.S, "score_row", lambda q, rec, names: {
+        "outcome": "right", "values": ["Sofia"], "certified_wrong": False, "answered": True})
+    qs = [{"id": i, "cls": "bare_pob_en", "subj": "Stoyan Predev", "text": "Could you give me Stoyan Predev's place of birth?"}
+          for i in "ab"]
+    rows = {"a": {"rec": {"kind": "ask", "answer": "Sofia", "verified": True, "route": {"cortex": "reasoning", "why": "x"}}},
+            "b": {"rec": {"kind": "ask", "answer": "Sofia", "verified": True, "route": {"cortex": "talk", "why": "y"}}}}
+    on = X.score(qs, rows, None, "served", flag_on=True)
+    assert on["lines"]["route: every row to ask"] == {"to ask": 1, "rows": 2, "held": False}
+    assert on["lines"]["bare_pob_en"] == {"right": 2, "floor": 2, "held": True}
+    assert "route: every row to ask" not in X.score(qs, rows, None, "served", flag_on=False)["lines"]

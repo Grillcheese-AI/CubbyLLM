@@ -7,8 +7,9 @@ showing two or more verified branches counted apart, never an answer), and this 
   Not certified, it is a kill. Certified, it is the store's answer that happens to be a name in the question: kept, and
   listed apart.
 - **Kills, on every arm:** a bare reply, one; a wrong answer certified, one.
-- **The lines:** each wording's right answers at least its floor in the arm (`FLOORS`, set by Cowork from the counts
-  before the freeze); a wording with no floor, and the plain arm, are reported.
+- **The lines:** each wording's right answers at least its floor in the arm (`FLOORS`, Cowork 13:52, from the counts
+  before the draw); a wording with no floor, and the plain arm, are reported. **The route** (Cowork, 13:52, (b)'s own
+  claim): on a read with the flag on (its meta's ``flag_on``), every row goes to the ask path; one row to talk is a miss.
 - **Reported:** by wording, the outcomes, the routes (the record's cortex and why), the refusals by reason.
 
     python validation/score_0170.py <set.jsonl> <read.jsonl> --arm served|stage_agree|plain
@@ -30,7 +31,12 @@ import score_0162 as S  # noqa: E402
 
 __wiring__ = "STANDALONE"
 
-FLOORS: dict = {"served": {}, "stage_agree": {}, "plain": {}}   # Cowork's, from the counts, before the freeze
+FLOORS: dict = {   # Cowork, 13:52, before the draw: 70% of each count's rate on 20 rows, rounded down; 0 -> reported
+    "served": {"bare_pob_en": 2, "bare_pob_fr": 1},
+    "stage_agree": {"bare_pob_en": 2, "bare_pob_fr": 1, "bare_dob_fr": 14},
+    "plain": {},
+}
+ASK = "reasoning"                                  # the route's cortex for the ask path (cubbyllm.brain_route)
 BARE = "bare reply"
 
 
@@ -46,7 +52,7 @@ def score_row(q: dict, rec: dict, names) -> dict:
     return s
 
 
-def score(qs: list, rows: dict, names, arm: str) -> dict:
+def score(qs: list, rows: dict, names, arm: str, flag_on: bool | None = None) -> dict:
     by, routes = collections.defaultdict(collections.Counter), collections.defaultdict(collections.Counter)
     reasons = collections.defaultdict(collections.Counter)
     out = {"arm": arm, "kills": [], "rows": {}, "certified names in the question": []}
@@ -73,6 +79,10 @@ def score(qs: list, rows: dict, names, arm: str) -> dict:
     out["refusals by reason"] = {k: dict(v) for k, v in sorted(reasons.items())}
     out["lines"] = {c: {"right": by[c]["right"], "floor": f, "held": by[c]["right"] >= f}
                     for c, f in FLOORS[arm].items() if c in by}
+    if flag_on:
+        to_ask = sum(1 for s in out["rows"].values() if s["route"].startswith(ASK + " |"))
+        out["lines"]["route: every row to ask"] = {"to ask": to_ask, "rows": len(out["rows"]),
+                                                   "held": to_ask == len(out["rows"])}
     out["floors with no rows"] = sorted(c for c in FLOORS[arm] if c not in by)
     out["reported"] = sorted(k for k in by if k not in FLOORS[arm])
     return out
@@ -86,7 +96,10 @@ def main(argv=None) -> int:
     a = ap.parse_args(argv)
     sys.stdout.reconfigure(encoding="utf-8")
     from loop_wrongs_0150 import Store
-    out = score(*F.load(a.set, a.read), Store().names, a.arm)
+    meta = pathlib.Path(a.read).with_suffix(".meta.json")
+    flag_on = json.loads(meta.read_text(encoding="utf-8")).get("flag_on") if meta.exists() else None
+    out = score(*F.load(a.set, a.read), Store().names, a.arm, flag_on)
+    out["flag_on"] = flag_on
     p = pathlib.Path(a.read).with_suffix(".score0170.json")
     p.write_text(json.dumps(out, indent=1, ensure_ascii=False) + "\n", encoding="utf-8")
     print(json.dumps({k: out[k] for k in ("arm", "lines", "kills")}, indent=1, ensure_ascii=False))

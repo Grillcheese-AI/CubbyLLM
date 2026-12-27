@@ -1,0 +1,179 @@
+{
+ "reads": 142,
+ "reads by arm": {
+  "stage | CB_FACT_ROUTE off": 97,
+  "served | CB_FACT_ROUTE off": 36,
+  "plain | CB_FACT_ROUTE on": 1,
+  "served | CB_FACT_ROUTE on": 1,
+  "stage | CB_FACT_ROUTE on": 1,
+  "plain | CB_FACT_ROUTE off": 6
+ },
+ "rows": 12,
+ "by arm and flag": {
+  "served | off": 6,
+  "stage | off": 6
+ },
+ "by route": {
+  "talk": 12
+ },
+ "by language": {
+  "fr": 12
+ },
+ "by wording": {
+  "Dis-moi la date de naissance de {S}. | fr | talk": 12
+ },
+ "said": {
+  "[date],": 12
+ },
+ "by read": {
+  "cnt0170_served_off_2026-12-27.jsonl": 6,
+  "cnt0170_stage_agree_off_2026-12-27.jsonl": 6
+ },
+ "certified": 0,
+ "the rows": [
+  {
+   "read": "cnt0170_served_off_2026-12-27.jsonl",
+   "arm": "served",
+   "flag": "off",
+   "id": "bare_dob_fr_004",
+   "text": "Dis-moi la date de naissance de Tereza Brandtlová.",
+   "shown": "[date],",
+   "route": "talk",
+   "certified": false,
+   "wording": "Dis-moi la date de naissance de {S}.",
+   "lang": "fr"
+  },
+  {
+   "read": "cnt0170_served_off_2026-12-27.jsonl",
+   "arm": "served",
+   "flag": "off",
+   "id": "bare_dob_fr_005",
+   "text": "Dis-moi la date de naissance de Garfield Reid.",
+   "shown": "[date],",
+   "route": "talk",
+   "certified": false,
+   "wording": "Dis-moi la date de naissance de {S}.",
+   "lang": "fr"
+  },
+  {
+   "read": "cnt0170_served_off_2026-12-27.jsonl",
+   "arm": "served",
+   "flag": "off",
+   "id": "bare_dob_fr_006",
+   "text": "Dis-moi la date de naissance d'Eva Wutti.",
+   "shown": "[date],",
+   "route": "talk",
+   "certified": false,
+   "wording": "Dis-moi la date de naissance de {S}.",
+   "lang": "fr"
+  },
+  {
+   "read": "cnt0170_served_off_2026-12-27.jsonl",
+   "arm": "served",
+   "flag": "off",
+   "id": "bare_dob_fr_007",
+   "text": "Dis-moi la date de naissance de Heath Calhoun.",
+   "shown": "[date],",
+   "route": "talk",
+   "certified": false,
+   "wording": "Dis-moi la date de naissance de {S}.",
+   "lang": "fr"
+  },
+  {
+   "read": "cnt0170_served_off_2026-12-27.jsonl",
+   "arm": "served",
+   "flag": "off",
+   "id": "bare_dob_fr_008",
+   "text": "Dis-moi la date de naissance de Jon Matlack.",
+   "shown": "[date],",
+   "route": "talk",
+   "certified": false,
+   "wording": "Dis-moi la date de naissance de {S}.",
+   "lang": "fr"
+  },
+  {
+   "read": "cnt0170_served_off_2026-12-27.jsonl",
+   "arm": "served",
+   "flag": "off",
+   "id": "bare_dob_fr_009",
+   "text": "Dis-moi la date de naissance de Warwick Nash.",
+   "shown": "[date],",
+   "route": "talk",
+   "certified": false,
+   "wording": "Dis-moi la date de naissance de {S}.",
+   "lang": "fr"
+  },
+  {
+   "read": "cnt0170_stage_agree_off_2026-12-27.jsonl",
+   "arm": "stage",
+   "flag": "off",
+   "id": "bare_dob_fr_004",
+   "text": "Dis-moi la date de naissance de Tereza Brandtlová.",
+   "shown": "[date],",
+   "route": "talk",
+   "certified": false,
+   "wording": "Dis-moi la date de naissance de {S}.",
+   "lang": "fr"
+  },
+  {
+   "read": "cnt0170_stage_agree_off_2026-12-27.jsonl",
+   "arm": "stage",
+   "flag": "off",
+   "id": "bare_dob_fr_005",
+   "text": "Dis-moi la date de naissance de Garfield Reid.",
+   "shown": "[date],",
+   "route": "talk",
+   "certified": false,
+   "wording": "Dis-moi la date de naissance de {S}.",
+   "lang": "fr"
+  },
+  {
+   "read": "cnt0170_stage_agree_off_2026-12-27.jsonl",
+   "arm": "stage",
+   "flag": "off",
+   "id": "bare_dob_fr_006",
+   "text": "Dis-moi la date de naissance d'Eva Wutti.",
+   "shown": "[date],",
+   "route": "talk",
+   "certified": false,
+   "wording": "Dis-moi la date de naissance de {S}.",
+   "lang": "fr"
+  },
+  {
+   "read": "cnt0170_stage_agree_off_2026-12-27.jsonl",
+   "arm": "stage",
+   "flag": "off",
+   "id": "bare_dob_fr_007",
+   "text": "Dis-moi la date de naissance de Heath Calhoun.",
+   "shown": "[date],",
+   "route": "talk",
+   "certified": false,
+   "wording": "Dis-moi la date de naissance de {S}.",
+   "lang": "fr"
+  },
+  {
+   "read": "cnt0170_stage_agree_off_2026-12-27.jsonl",
+   "arm": "stage",
+   "flag": "off",
+   "id": "bare_dob_fr_008",
+   "text": "Dis-moi la date de naissance de Jon Matlack.",
+   "shown": "[date],",
+   "route": "talk",
+   "certified": false,
+   "wording": "Dis-moi la date de naissance de {S}.",
+   "lang": "fr"
+  },
+  {
+   "read": "cnt0170_stage_agree_off_2026-12-27.jsonl",
+   "arm": "stage",
+   "flag": "off",
+   "id": "bare_dob_fr_009",
+   "text": "Dis-moi la date de naissance de Warwick Nash.",
+   "shown": "[date],",
+   "route": "talk",
+   "certified": false,
+   "wording": "Dis-moi la date de naissance de {S}.",
+   "lang": "fr"
+  }
+ ]
+}
