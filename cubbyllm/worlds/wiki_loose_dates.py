@@ -194,15 +194,19 @@ def sentence(e: dict, lang: str | None) -> str:
     return p if p.endswith(".") else p + "."
 
 
-def say(world, h, rec: dict, lang: str | None) -> bool:
+def say(world, h, rec: dict, lang: str | None, question: str | None = None) -> bool:
     """`AskMemory._checked`: a walked answer whose last fact is a loose date carries its read on the record; a marked
-    one is said with its mark (True: the reply is set)."""
+    one is said with its mark (True: the reply is set), in the record's `lang` (0166), else the question's own, as
+    0163's lines fall back (with 0166's flag off a French question had its mark said in English)."""
     e = entry(world, h.fact) if h is not None and on() else None
     if e is None:
         return False
     rec["loose_date"] = dict(e)
     if not e.get("mark"):
         return False
+    if lang is None:
+        from ..speech.identity import guess_lang
+        lang = guess_lang(question or "")
     rec.update(tier="loose_date", reply=sentence(e, lang))
     return True
 

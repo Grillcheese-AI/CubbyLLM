@@ -8,6 +8,7 @@ from __future__ import annotations
 import importlib.util
 import pathlib
 import re
+import types
 
 import pytest
 
@@ -112,6 +113,22 @@ def test_an_uncertain_date_is_said_at_the_part_its_alternatives_share(armed, mon
     assert r["loose_date"]["mark"] == "uncertain" and r["loose_date"]["precision"] == "month"
     french(monkeypatch)
     assert loop().ask("What is the birth date of Abraham Ortelius?")["reply"] == "En avril 1527."
+
+
+def test_a_french_question_has_its_mark_said_in_french_with_0166s_flag_off(armed, monkeypatch):
+    """The acceptance's Ortelius row (alternatives_003): 0166's flag off, its French question had "In April 1527.".
+    The made planner plans English only, so: the loop hands `say` the question, and `say` reads its language."""
+    monkeypatch.delenv("CB_REPLY_LANG", raising=False)
+    real, seen = LD.say, []
+    monkeypatch.setattr(LD, "say", lambda w, h, rec, lang, question=None: seen.append(question) or real(w, h, rec, lang, question))
+    q = "What is the birth date of Abraham Ortelius?"
+    assert loop().ask(q)["reply"] == "In April 1527." and seen == [q]
+    for e, fr in (({"value": "1527-04", "precision": "month", "mark": "uncertain"}, "En avril 1527."),
+                  ({"value": "1220", "precision": "year", "mark": "approximate"}, "Vers 1220.")):
+        monkeypatch.setattr(LD, "entry", lambda world, fact, e=e: dict(e))
+        rec = {}
+        assert real(None, types.SimpleNamespace(fact="f"), rec, None, "En quelle année est né Abraham Ortelius ?")
+        assert rec["reply"] == fr and rec["tier"] == "loose_date"
 
 
 def test_an_uncertain_digit_is_said_as_its_decade(armed, monkeypatch):

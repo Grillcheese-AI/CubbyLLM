@@ -176,7 +176,7 @@ class AskMemory:
                        refused={"answer": lr.result.answer, "why": "the sources disagree on it"})
         elif why:                                           # the question's tense or year is not the fact's: not said
             rec.update(answer=None, verified=False, reason="time_mismatch", refused={"answer": lr.result.answer, "why": why})
-        elif loose_say(self.world, h, rec, lang):         # order 0167 (CB_WIKI_LOOSE_DATES=1): a loose date, its mark
+        elif loose_say(self.world, h, rec, lang, question):   # order 0167 (CB_WIKI_LOOSE_DATES=1): a loose date, its mark
             pass
         elif snap:                                        # a value that changes, from a dated snapshot: said "as of"
             rec.update(tier="as_of", reply=line("as_of", lang).format(y=snap[1], x=rec['answer']) + self._changed(h, snap[1], rec))
