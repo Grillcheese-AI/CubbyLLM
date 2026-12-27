@@ -39,9 +39,12 @@ def claims(*vals, rank="normal"):
 
 @pytest.mark.parametrize("live,held,agrees", [
     (claims(("+1101-00-00T00:00:00Z", 7)), {"time": "1101-01-01T00:00:00Z", "precision": 7}, True),
-    (claims(("+1108-00-00T00:00:00Z", 9)), {"time": "1101-01-01T00:00:00Z", "precision": 7}, True),   # finer, inside
+    (claims(("+1108-00-00T00:00:00Z", 9)), {"time": "1101-01-01T00:00:00Z", "precision": 7}, False),  # finer, inside:
+    # the store's staleness, not kept (Cowork, 08:40)
+    (claims(("+1108-00-00T00:00:00Z", 9), ("+1101-00-00T00:00:00Z", 7)), {"time": "1101-01-01T00:00:00Z",
+                                                                         "precision": 7}, True),
     (claims(("+1250-00-00T00:00:00Z", 9)), {"time": "1101-01-01T00:00:00Z", "precision": 7}, False),
-    (claims(("+1994-01-02T00:00:00Z", 11)), {"time": "1994-01-01T00:00:00Z", "precision": 9}, True),
+    (claims(("+1994-01-02T00:00:00Z", 11)), {"time": "1994-01-01T00:00:00Z", "precision": 9}, False),
     (claims(("+1994-00-00T00:00:00Z", 9)), {"time": "1994-03-05T00:00:00Z", "precision": 11}, False),  # live coarser
     (claims(("-0272-00-00T00:00:00Z", 9)), {"time": "-0271-01-01T00:00:00Z", "precision": 9}, True),   # 272 BC
     (claims(("-0271-00-00T00:00:00Z", 9)), {"time": "-0271-01-01T00:00:00Z", "precision": 9}, False),

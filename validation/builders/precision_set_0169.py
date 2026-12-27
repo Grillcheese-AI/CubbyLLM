@@ -17,7 +17,9 @@ first that fit taken:
   item alone among those holding the property (a shared name is its own order: left out, counted);
 - **Cowork's rule (07:10, before the freeze and before any draw):** the store's date and the live item's agree on the
   property at the store's precision, read from the live item alone (Wikidata's JSON, its truthy values); no reply is
-  read. Every subject this drops is counted and listed (``dropped``);
+  read. **Amended (Cowork, 08:40; a rule written after the counts' rows were seen):** the live item's best value is
+  *at* the store's precision, not finer (a live item that gained a finer date than the dump is the store's
+  staleness, Nick's to rank). Every subject this drops is counted and listed (``dropped``);
 - **a wording** of the property in the row's language that the item's sex lets it take, in the salted order;
 - an unspent subject (``--spent``: every set given, by item and property, and by name), each subject once.
 
@@ -115,8 +117,8 @@ def statements(st, qid: str, pid: str) -> list:
 
 
 def live_agrees(claims: dict, pid: str, held: dict) -> tuple:
-    """(agrees, the live item's truthy values): a live value at the store's precision or finer that meets the store's
-    value there (the live JSON's BC numbering, the store's the RDF dump's)."""
+    """(agrees, the live item's truthy values): a live value at the store's precision (not finer: Cowork, 08:40) that
+    meets the store's value there (the live JSON's BC numbering, the store's the RDF dump's)."""
     from cubbyllm.reasoning.worlds_agree_precision import meets
     from cubbyllm.sources import date_precision as D
     st = [x for x in claims.get(pid) or [] if x.get("rank") != "deprecated"]
@@ -127,7 +129,7 @@ def live_agrees(claims: dict, pid: str, held: dict) -> tuple:
     s = (D.signed(m, rdf=True, prec=held["precision"]), min(held["precision"], 11), int(m[3]) or None, int(m[4]) or None)
     for t, p in vals:
         lm = D.LITERAL.match(t)
-        if lm and p >= s[1] and meets((D.signed(lm), min(p, 11), int(lm[3]) or None, int(lm[4]) or None), s):
+        if lm and min(p, 11) == s[1] and meets((D.signed(lm), min(p, 11), int(lm[3]) or None, int(lm[4]) or None), s):
             return True, vals
     return False, vals
 
