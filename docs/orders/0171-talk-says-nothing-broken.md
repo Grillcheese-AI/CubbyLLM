@@ -1,5 +1,5 @@
 # 0171 — Talk says nothing broken: no placeholder, no echo, and the same question gets the same reply
-status: in progress (Code A, 2026-12-27; Cowork, 16:04: "yours"); taker: Code A; next: Cowork's ruling on a, b and c (flag or none) and on the determinism read; item 0 done (`66ae64f3`)
+status: in progress (Code A, 2026-12-27; Cowork, 16:04: "yours"); taker: Code A; next: the counts reads (running), then Cowork's floors and salt; the freeze `7eb4fb24`
 written: 2026-12-27 by Cowork · follows: 0170 (found on the way, its counts and acceptance reads) · hypothesis: none (the talk path's replies)
 
 ## Why
@@ -209,6 +209,28 @@ stage). No other read has one: none in English, none with `CB_FACT_ROUTE` on.**
   made cases 7, count 5, set, bench and scorer 6, regression 1.
 - **Next:** Cowork's two rulings, then the freeze and the counts reads. The counts set (salt `0171-counts`) is being
   drawn now.
+
+### The freeze (`7eb4fb24`), after Cowork's 16:28 rulings
+- **The 4-word rule is kept:** an echo counts only when the folded question has 4 words or more. A question of 3 words
+  or fewer said back word for word is a "short echo", reported with its row on the flag-on reads, not a kill.
+- **(y):** the near echo is an echo: at least 0.85 alike by `difflib` on the folded text, with 4 words or more. Both
+  kills (an echo said; a dropped draft that is neither a slot nor an echo) are read against it.
+- **Rules written before the freeze, listed:** the 4-word rule; 0.85, chosen after item 0's log rows were seen. Item
+  0 is a count from earlier reads, not this order's set, so the set stays clean.
+- **The made case added:** an answer that repeats the question's words is not dropped. "Le lieu de naissance de
+  Stoyan Predev est Sofia." is 0.698 alike; the others in the test are 0.676 to 0.754. "Pourrait-tu …" is 0.983 and
+  is caught. Each dropped draft is logged with its ratio and reason.
+- **Greetings in the control set** (Cowork, 16:28): 16 a language, of 2 words or fewer, `--per` // 2 a set, as their
+  own classes (`talk_hi_en`, `talk_hi_fr`).
+- **The counts set, redrawn:** the first draw (`19f0d62b`) had no greetings and was never read. It is moved aside
+  unread, and the set is drawn again with the same salt (`0171-counts`) and 36 spent sets: 70 rows (10 a wording, 10
+  control turns and 5 greetings a language), sha256 `e7961d1d`. Its other rows, ids and texts are the first draw's
+  ([`talk_set_0171_counts_2026-12-27.log`](../../validation/logs/talk_set_0171_counts_2026-12-27.log), `78ba6098`).
+- **Tests at the freeze:** speech, brain, reasoning, emit, validation, builders and the guards: 2,906 passed, 39
+  skipped.
+- **The counts reads** run from a clean worktree at `78ba6098` (its `cubbyllm/` is the freeze's). There are 8: served,
+  stage and plain, the flags on and off, with `CB_FACT_ROUTE` off; then a determinism pair on served with the flags
+  on (each row fresh, the second in another order).
 
 - **Commits:**
 - **Files:**
