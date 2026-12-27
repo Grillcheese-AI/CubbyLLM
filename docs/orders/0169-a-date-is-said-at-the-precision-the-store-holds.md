@@ -1,5 +1,5 @@
 # 0169 — A date is said at the precision the store holds, never finer
-status: open; taker: Code A; next: the count, from the logs only
+status: in progress (Code A, 2026-12-27); taker: Code A; next: Cowork rules on the fix (flag or not), on item 0's count
 written: 2026-12-26 by Cowork · follows: 0167 (found on the way, its dev read) · hypothesis: none (the fetch path's dates)
 
 ## Why
@@ -48,10 +48,102 @@ Wikidata store holds that date at **century** precision (`timePrecision` 7, writ
 
 ## Report
 <!-- Claude Code fills this in, then sets status: review -->
+### Item 0: the count (2026-12-27, from the logs only: no read, no card)
+**Over:** the 118 reads since 0158 (dated 2026-12-25 on) on `origin/agent-c` at `b78d8fdc`, which holds master's
+too.
+- Each read row was matched to its set row by id and text: all 7,287 matched.
+- Each certified date answer was checked against the Wikidata store's statements of the row's item and property,
+  through the store's client, read only.
+- Log: [`count_0169_2026-12-27.json`](../../validation/logs/count_0169_2026-12-27.json); tool:
+  `validation/count_0169.py`.
+
+- **7,287 certified date answers; 11 said finer than the store holds them.** All 11 are birth or death dates of 5
+  subjects, in 0164's and 0167's reads.
+- **By source** (the store's precision → the reply's):
+
+  | source | at its precision or coarser | finer than the store | the answer is no statement of the store's |
+  |---|---|---|---|
+  | live facts (the fetch's sentence) | 2,099 (day → day 2,093, year → year 6) | **5**: century → year 4, month → day 1 | 0 |
+  | id read (0157's read by id, live) | 4,606 (day → day 4,596, year → year 10) | **6**: century → year 4, decade → year 2 | 13 |
+  | wiki world (`CB_WIKI_DATES`, `CB_WIKI_LOOSE_DATES`) | 278 (day → day 269, day → year 2, month → year 1, year → year 6) | 0 | 3 |
+  | boot store | 276 (day → day 270, year → year 6) | 0 | 1 |
+
+- **The 11, by precision:** century said as a year, 8 (Dobrodeia of Kiev's "1101" 4, Dutty Boukman's "1800" 2,
+  Marsilius of Inghen's "1335" 2); decade said as a year, 2 (Liutprand's "0680"); month said as a day, 1 (Gediminas's
+  death, "1341-12-01", held as December 1341). None was at millennium precision.
+- **None was scored wrong.** Their reads' scorers had no truth for 10 ("answered from the store, no truth",
+  "answered a date, no truth"). They scored Gediminas's day right: it matches the store's literal, and the
+  precision was not compared. Item 2 is that comparison.
+- **Where the precision is read and where it is lost:**
+  - **Lost, in one place:** `cubbyllm/sources/wikidata_times.py:12`, `time_obj(ts, prec)`, returns `ts[1:5]`, the
+    year of the literal, for every precision of 9 or coarser. So a century (7), a decade (8) or a millennium (6) is
+    said as the year Wikidata writes it with ("+1101-01-01" → "1101"). At month precision (10) it returns
+    `ts[1:11]`, the literal's day digits ("1341-12-01"). A BC date drops the precision too ("272 BC").
+  - **Its two callers** are the 11 rows' two sources:
+    - `cubbyllm/sources/wikidata.py:271`, the live source's facts: the 5 "live facts" rows;
+    - `cubbyllm/reasoning/id_read.py:95`, 0157's read by id, under `CB_PLACE_SUBJECT` and `CB_PLACE_RELATION`: the
+      6 "id read" rows, all in 0167's stage arm.
+  - **The precision is lost where the fact's sentence is written** ("1101 is the date of birth of …"), before
+    anything chooses or says an answer. So every reader of the sentence sees the year: the template, the gate, the
+    walk and the VM. It is not lost only in the reply's words.
+  - **Read and kept:**
+    - The store's own path, `cubbyllm/worlds/wd_store_values.py`'s `say_time`, says nothing coarser than a year (it
+      returns None): the boot store's 276 hold no finer answer.
+    - `wd_store_names.qual_year` refuses a qualifier coarser than a year.
+    - `wd_store_statements._times` keeps the precision beside the literal.
+    - The store's client keeps it: `cubby_serve/board/store_client.py`, `relation_store().statements`.
+    - `reasoning/statement_time.at_precision` writes an end coarser than a year as "YYYY-00-00". That is the tense
+      read (ended or not), not said.
+- **20 rows** (the 11, then 9 others; the store's literal with its precision):
+
+  | read | subject | property | said | the store holds | source | verdict |
+  |---|---|---|---|---|---|---|
+  | `acc0167_stage_agree_2026-12-26` | Dutty Boukman | P569 | 1800 | +1800-01-01 (7) | id read | finer |
+  | `acc0167_stage_agree_2026-12-26` | Liutprand, King of the Lombards | P569 | 0680 | +0680-01-01 (8) | id read | finer |
+  | `acc0167_stage_agree_2026-12-26` | Marsilius of Inghen | P569 | 1335 | +1335-01-01 (7) | id read | finer |
+  | `acc0167_stage_agree_off_2026-12-26` | Dutty Boukman | P569 | 1800 | +1800-01-01 (7) | id read | finer |
+  | `acc0167_stage_agree_off_2026-12-26` | Liutprand, King of the Lombards | P569 | 0680 | +0680-01-01 (8) | id read | finer |
+  | `acc0167_stage_agree_off_2026-12-26` | Marsilius of Inghen | P569 | 1335 | +1335-01-01 (7) | id read | finer |
+  | `acc0167_stage_agree_off_2026-12-26` | Gediminas | P570 | 1341-12-01 | +1341-12-01 (10), +1341-01-01 (9) | live facts | finer |
+  | `cnt0164_served_2026-12-26` | Dobrodeia of Kiev | P569 | 1101 | +1101-01-01 (7) | live facts | finer |
+  | `cnt0164_stage_2026-12-26` | Dobrodeia of Kiev | P569 | 1101 | +1101-01-01 (7) | live facts | finer |
+  | `dev0167_spent_stage_agree_off_2026-12-26` | Dobrodeia of Kiev | P569 | 1101 | +1101-01-01 (7) | live facts | finer |
+  | `reg0167off_c0164agree_2026-12-26` | Dobrodeia of Kiev | P569 | 1101 | +1101-01-01 (7) | live facts | finer |
+  | `acc0164_stage_2026-12-26` | Juan Ramón Jiménez | P569 | 1881-12-23 | +1880-12-23 (11) | id read | not the store's |
+  | `dev0155_l0150_stage_2026-12-25` | Crisel Consunji | P569 | 1984-09-02 | +1984-08-31 (11) | id read | not the store's |
+  | `dev0158_r0157_new_2026-12-25` | Prince Prisdang | P569 | 1852-02-23 | +1851-02-23 (11) | id read | not the store's |
+  | `reg0158_r0156_new_2026-12-25` | Debbie Pain | P569 | 1962-04-28 | +1962-04-29 (11) | id read | not the store's |
+  | `dev0167_spent_stage_agree_2026-12-26` | Dobrodeia of Kiev | P569 | 1108 | +1101-01-01 (7) | wiki world | not the store's |
+  | `dev0167_spent_stage_agree_2026-12-26` | D. T. Suzuki | P570 | 1966-07-12 | +1966-06-12 (11) | wiki world | not the store's |
+  | `dev0167_spent_stage_agree_2026-12-26` | Maharishi Mahesh Yogi | P569 | 1910 | +1917-01-12 (11), +1918-01-12 (11) | boot store | not the store's |
+  | `dev0167_spent_stage_agree_2026-12-26` | Robert, 1st Earl of Gloucester | P569 | 1090 | +1090-01-01 (9) | wiki world | at its precision |
+  | `dev0167_spent_stage_agree_off_2026-12-26` | Archilochus | P569 | 272 BC | -0271-01-01 (9) | live facts | at its precision |
+
+- **Rules written after a row was seen** (counted and listed):
+  - **8 subjects placed by hand.** Their set rows have no item, and the store's name lookup does not find the
+    set's spelling. They are Dobrodeia of Kiev, D. T. Suzuki, Robert of Gloucester, Simon de Montfort, Mary McCarthy,
+    Harold Alexander, Ibrahim II of Ifriqiya and Matilda I of Boulogne (`HAND` in the tool).
+  - **One BC year.** The store is built from the RDF dump, which numbers BC years from 0, so `-0271` is 272 BC.
+    Without this rule, Archilochus's "272 BC" reads as no statement of the store's.
+- **For the ruling (item 3):** the precision is lost where the fact is written, not only in the reply's words.
+  - **Changing `time_obj`** changes the sentence of every fetched date coarser than a year, and of every month.
+    In these reads that is the 11: the 10 said as a year from a century or a decade, and the month said as a day.
+    The 16 fetched at year precision stay as they are. It would reach both callers, with or without the placement
+    flags.
+  - **The 11 would then say a century, a decade or a month.** Whether that changes which answer is chosen (a
+    question asking a year, met by a century) is not measured here.
+- **Found on the way:**
+  - **17 certified dates are no statement of the store's** (the last column of the table by source). There are 13
+    by the id read, read live, where the live item and the store disagree: a day or a year off, for example Juan
+    Ramón Jiménez's 1881 against the store's 1880, and Prince Prisdang's 1852 against 1851. There are 3 from the wiki
+    world, among them 0167's D. T. Suzuki row (out of scope here), and 1 from the boot store, Maharishi Mahesh Yogi's
+    "1910" against the store's 1917 and 1918.
+  - Their reads' scorers did not count them wrong. Which truth those scorers used is not checked here. This is
+    0163's ground, where two worlds disagree, and I leave it as found.
 - **Commits:**
 - **Files:**
 - **Tests:**
 - **Measured:**
 - **Not verified here:**
-- **Found on the way:**
 - **Questions:**
+  - Cowork's ruling on the fix: a flag or none (item 3), on the count above.
