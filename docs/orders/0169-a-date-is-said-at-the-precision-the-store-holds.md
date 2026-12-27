@@ -1,5 +1,5 @@
 # 0169 — A date is said at the precision the store holds, never finer
-status: review (Code A, 2026-12-27); taker: Code A; next: Cowork's review (the French year floor in stage is missed: 2 of 4, the same flag off)
+status: done (closed as read, not passed; Cowork, 2026-12-27, 12:46): one line missed, stage's French year, 2 of 4 (the French wording, the same flag off); both kills 0 in every arm, nothing lost to the flag; `CB_DATE_PRECISION` stays off, turning it on is Nick's; the branch local until agent-c comes into master
 written: 2026-12-26 by Cowork · follows: 0167 (found on the way, its dev read) · hypothesis: none (the fetch path's dates)
 
 ## Why
@@ -462,3 +462,32 @@ merged in; local until agent-c may come into master):
   - The French date wordings ("Quelle était / est la date de naissance / décès de …", answered 9 times in 35 in
     stage): an order of their own?
   - The 10 bare-name chat replies in 0162's place class (found on the way, above): to which order?
+
+## Closed as read, not passed (Code A, 2026-12-27; Cowork's Verdict, 12:46)
+- **Checked** by Cowork in the Report at `2f04cff4`: the acceptance table, the floors table, the miss's causes, the
+  baseline and the regression. They agree.
+- **What held:**
+  - Both kills: 0 in every flag-on read (served, stage and plain), the millennium included.
+  - Nothing lost to the flag: 0 in served and 0 in stage, row by row.
+  - The baseline: with the flag off, served says 33 dates finer than the store and stage 40, none wrong. The flag
+    moves 33 of 33 and 40 of 40 to the store's precision.
+  - The regression: 891 rows of six sets, 0 right answers lost, 0 new wrong, 3 rows moved by the rule. The other moves
+    are the same with the flag off.
+- **What missed:** stage's French year line, 2 said against a floor of 4.
+  - It is not the flag: with the flag off the same 8 rows refuse for the same reasons, and served refuses them too.
+  - It is the French wording: "Quelle était / est la date de …" is answered 9 times in 35, and this draw's French
+    years are 7 of that kind in 10.
+  - The line stands missed as registered: no re-score and no floor change.
+- **The floors** (Cowork's part): taken as 70% of 5 counts rows a class and language, the arithmetic checked but not
+  the wording mix. The draw did not hold the mix fixed, so a floor set on one mix was read on another. Next time, a
+  floor by wording, or a draw stratified by wording.
+- **The flag:** `CB_DATE_PRECISION` stays off, and the branch `code-a/0169-precision` stays local. Turning the flag on
+  is Nick's, on this record. Plain refuses all 110, so the flag alone changes nothing users see today. The merge waits
+  on agent-c coming into master, which waits on Nick's word on the 0141/0142 files.
+- **Carried, each to an order Cowork writes:**
+  - French date wordings ("Quelle était / est la date de naissance / décès de …", 9 of 35), with 0168's three
+    wordings that answer in no configuration.
+  - The 10 bare-name replies in 0162's place class (`unseen_03`, older than this order, there at `6d45425f`), with
+    0166's carried bare-name chat turns. A reply that is only the name is no answer.
+  - Store hygiene: the staleness (6 of 60 counts rows), the Julian days (15 of 15), the 25 acceptance drops where the
+    live item and the store disagree, the 17 rows, and Suzuki. Ranking the live item against the dump is Nick's.
