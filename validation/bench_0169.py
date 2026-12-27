@@ -94,7 +94,7 @@ def pinned(path: str, dev: bool, like: str | None) -> str:
     lf = hashlib.sha256(raw.replace(b"\r\n", b"\n")).hexdigest()   # the builder hashed its rows with "\n" while
     if want not in (got, lf):                                       # Windows wrote them "\r\n" (fixed since): same rows
         raise SystemExit(f"the set's hash {got} is not the one pinned ({want})")
-    return want
+    return got                                           # the file's own bytes: what 0150's check_set hashes again
 
 
 def holder(a) -> str:

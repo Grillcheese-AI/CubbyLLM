@@ -70,7 +70,9 @@ def test_a_set_written_with_windows_line_ends_is_the_set_pinned(tmp_path, monkey
     s = tmp_path / "set.jsonl"
     s.write_bytes(body.replace("\n", "\r\n").encode("utf-8"))      # what write_text wrote on Windows
     monkeypatch.setattr(X, "SET_SHA_PINNED", hashlib.sha256(body.encode("utf-8")).hexdigest())
-    assert X.pinned(str(s), False, None) == X.SET_SHA_PINNED
+    assert X.pinned(str(s), False, None) == hashlib.sha256(s.read_bytes()).hexdigest()   # what 0150 checks
+    monkeypatch.setattr(X.B, "SET_SHA", X.pinned(str(s), False, None))
+    assert [r["id"] for r in X.B.check_set(str(s))] == ["a", "b"]
     s.write_bytes(body.replace("b", "c").encode("utf-8"))
     with pytest.raises(SystemExit):
         X.pinned(str(s), False, None)                    # another row is not the set
