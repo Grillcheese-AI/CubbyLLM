@@ -98,7 +98,8 @@ def test_the_disagreement_shows_the_stores_century_in_the_question_language(on):
                                                  ("+1341-12-01T00:00:00Z", 10, "1341-12"),
                                                  ("+1895-06-12T00:00:00Z", 11, "1895-06-12"),
                                                  ("+1101-01-01T00:00:00Z", 5, None)])
-def test_the_stores_date_at_its_own_precision(literal, prec, answer):
+def test_the_stores_date_at_its_own_precision(literal, prec, answer, monkeypatch):
+    monkeypatch.setenv("CB_DATE_PRECISION", "1")         # store_value runs under the flag only
     got = P.store_value(literal, {"wikibase:timePrecision": str(prec)})
     assert (got or {}).get("answer") == answer
 

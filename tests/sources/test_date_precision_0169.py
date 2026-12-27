@@ -178,3 +178,21 @@ def test_the_stores_bc_statement_read_by_id(flag, said, monkeypatch):
         monkeypatch.delenv("CB_DATE_PRECISION", raising=False)
     monkeypatch.setattr(PR, "STORE", Statements([{"time": "-0271-01-01T00:00:00Z", "precision": 9}]))
     assert [t.obj for t in id_read.store_triples("Q900002", "P569", "date of birth", "made poet")] == [said]
+
+
+@pytest.mark.parametrize("literal,prec,on,off", [
+    ("0000-01-01T00:00:00Z", 9, "1 BC", "0"),                # year 0's literal: never a year "0" under the flag
+    ("+0000-01-01T00:00:00Z", 9, "1 BC", "0"),
+    ("-0271-01-01T00:00:00Z", 9, "272 BC", "271 BC"),        # the RDF dump's -0271 is 272 BC
+    ("-0271-05-03T00:00:00Z", 11, "3 May 272 BC", "3 May 271 BC"),
+    ("+1101-01-01T00:00:00Z", 7, None, None),                # coarser than a year: the boot store's refusal stays
+    ("+1895-06-12T00:00:00Z", 11, "12 June 1895", "12 June 1895"),
+])
+def test_the_boot_stores_say_time_reads_the_bc_year_right_under_the_flag(literal, prec, on, off, monkeypatch):
+    """Cowork, Q2 (2026-12-27 07:34): the same defect and the same rule as ruling C."""
+    from cubbyllm.worlds.wd_store_values import say_time
+    node = {"wikibase:timePrecision": str(prec)}
+    monkeypatch.setenv("CB_DATE_PRECISION", "1")
+    assert say_time(literal, node) == on
+    monkeypatch.delenv("CB_DATE_PRECISION")
+    assert say_time(literal, node) == off

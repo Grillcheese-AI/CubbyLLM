@@ -34,16 +34,6 @@ def on() -> bool:
     return D.on()
 
 
-def json_literal(literal: str) -> str:
-    """The RDF dump's literal with its BC year in the JSON's numbering, the one `say_time` reads (``-0271`` ->
-    ``-0272``, year 0 -> ``-0001``); an AD literal as it is."""
-    m = D.LITERAL.match(str(literal or ""))
-    if m is None:
-        return literal
-    y = D.signed(m, rdf=True)
-    return literal if y > 0 else f"-{-y:04d}" + literal[m.end(2):]
-
-
 def store_value(literal: str, node: dict | None) -> dict | None:
     from ..worlds.wd_store_values import say_time
     from .worlds_agree_rules import as_date
@@ -52,7 +42,7 @@ def store_value(literal: str, node: dict | None) -> dict | None:
     except ValueError:
         return None
     if p >= 9:
-        said = say_time(json_literal(literal), node)
+        said = say_time(literal, node)                   # under the flag, the BC year read right (Cowork, Q2, 07:34)
         got = as_date(said) if said else None
         if not got:
             return None
@@ -117,4 +107,4 @@ def say_at_store(rec: dict, answer, vals: list, note: dict) -> None:
         rec["answer"] = best[1]
 
 
-__all__ = ["json_literal", "meet", "meets", "on", "parts", "say_at_store", "store_value"]
+__all__ = ["meet", "meets", "on", "parts", "say_at_store", "store_value"]

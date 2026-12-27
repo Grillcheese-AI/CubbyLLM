@@ -26,8 +26,10 @@ The literal is read as `time_obj` reads it (a leading minus is BC, the year as w
 and `time_obj` is as it was.
 
 - **`in_french(rec)`**: a French record's answer in French (with 0166's ``CB_REPLY_LANG``, at its keep).
+- **`json_literal(literal)`**: the store's literal with its BC year in the JSON's numbering, as the boot store's
+  `say_time` reads it under the flag (Cowork, Q2, 07:34: ``-0271`` is 272 BC, and no year "0" is said).
 
-Wired: WIRED (``wikidata_times.time_obj`` and ``reply_lang.keep`` with the flag on; ``read`` and ``within`` by order
+Wired: WIRED (``wikidata_times.time_obj``, ``reply_lang.keep`` and ``wd_store_values.say_time`` with the flag on; ``read`` and ``within`` by order
 0169's scorer and ``worlds_agree_precision``).
 """
 from __future__ import annotations
@@ -69,6 +71,16 @@ def signed(m: re.Match, rdf: bool = False) -> int:
     ``-0271`` is 272 BC; else the JSON's, where ``-0272`` is 272 BC."""
     y = -int(m[2]) if m[1] == "-" else int(m[2])
     return y - 1 if rdf and y <= 0 else y
+
+
+def json_literal(literal: str) -> str:
+    """The RDF dump's literal with its BC year in the JSON's numbering (``-0271`` -> ``-0272``, year 0 -> ``-0001``),
+    signed as the JSON writes it; an AD literal as it is."""
+    m = LITERAL.match(str(literal or ""))
+    if m is None:
+        return literal
+    y = signed(m, rdf=True)
+    return literal if y > 0 else f"-{-y:04d}" + literal[m.end(2):]
 
 
 def said(ts: str, prec: int, rdf: bool = False) -> str | None:
