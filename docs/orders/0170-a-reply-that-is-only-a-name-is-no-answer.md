@@ -1,5 +1,5 @@
 # 0170 — A reply that is only a name is no answer
-status: in progress (Code A, 2026-12-27; Cowork, 12:59: "yours when you start"); taker: Code A; next: Cowork's floors by wording (the counts are in the Report) and salt; the regression running; ruling (b) with (a) as its guard, `CB_FACT_ROUTE` (13:10)
+status: in progress (Code A, 2026-12-27; Cowork, 12:59: "yours when you start"); taker: Code A; next: the regression (running), then the acceptance draw with Cowork's salt and its reads (queued); ruling (b) with (a) as its guard, `CB_FACT_ROUTE` (13:10)
 written: 2026-12-27 by Cowork · follows: 0169 (found on the way, its regression) and 0166 (its 12 chat turns, listed out of scope) · hypothesis: none (the chat path's replies)
 
 ## Why
@@ -226,6 +226,26 @@ On branch `code-a/0170-bare` (local, from `agent-c`): `72ee9606` (the flag) and 
 - **For the floors:** the counts above are on 10 rows a wording.
 - **The regression** (the six sets of 0162–0167, `--like` the latest read at agent-c's code, flag on; then 0162's set
   off) is running after the counts.
+
+**Cowork's floors and line (13:52), set before the draw** (`fc650cf7`, `validation/score_0170.py`):
+- **The acceptance:** 20 rows a wording, 80 rows, drawn with Cowork's salt `6cdc4c0a9921b453`. The salt was grepped
+  at `fc650cf7`: not in the repo. `cubbyllm/` is the freeze's (`git diff 4c9ad1a1 fc650cf7 -- cubbyllm` is empty).
+- **The floors:** right from the store, 70% of each count's rate on 20 rows, rounded down. A wording with 0 in the
+  counts is reported.
+  - served: pob_en 2, pob_fr 1;
+  - stage: pob_en 2, pob_fr 1, dob_fr 14;
+  - plain: reported.
+- **The route line:** on a flag-on read every row goes to ask; one row to talk is a miss.
+- **The kills, as registered:** a bare reply on any flag-on read; a wrong answer certified; a right answer lost on the
+  regression.
+
+**Found on the way: a placeholder said to the person** (Cowork, 13:52: counted here, placed in the talk order).
+[`placeholder_0170_2026-12-27.json`](../../validation/logs/placeholder_0170_2026-12-27.json),
+`validation/placeholder_0170.py`, over the 142 reads since 0158 (plain included: 7 reads):
+- 12 replies say a bracketed placeholder. All are "[date],", all talk, all French, none certified.
+- All are "Dis-moi la date de naissance de {S}." in 0170's flag-off counts reads: served 6, stage 6.
+- No earlier read asked that wording, and no other wording, arm or read has a placeholder.
+- The plain arm never read it with the flag off: its one 0170 read is flag on, where the wording goes to ask.
 - **Commits:**
 - **Files:**
 - **Tests:**
