@@ -1,5 +1,5 @@
 # 0170 — A reply that is only a name is no answer
-status: in progress (Code A, 2026-12-27; Cowork, 12:59: "yours when you start"); taker: Code A; next: the acceptance reads (running; the regression done: 0 lost, 0 new wrong); ruling (b) with (a) as its guard, `CB_FACT_ROUTE` (13:10)
+status: review (Code A, 2026-12-27, 16:00); taker: Code A; next: Cowork's check (0 kills in every arm, every floor and the route line held; the regression 0 lost, 0 new wrong); the flag stays off, turning it on is Nick's
 written: 2026-12-27 by Cowork · follows: 0169 (found on the way, its regression) and 0166 (its 12 chat turns, listed out of scope) · hypothesis: none (the chat path's replies)
 
 ## Why
@@ -282,11 +282,91 @@ On branch `code-a/0170-bare` (local, from `agent-c`): `72ee9606` (the flag) and 
   pairs.
 - 80 distinct subjects, none in the counts set ([`bare_set_0170_acceptance_2026-12-27.log`](../../validation/logs/bare_set_0170_acceptance_2026-12-27.log)).
 - The hash `e3e54de2…` is pinned in `bench_0170`.
-- Its 5 reads are running, from a clean worktree at `1ad62294`. `cubbyllm/` there is the freeze's.
-- **Commits:**
-- **Files:**
-- **Tests:**
-- **Measured:** <against each acceptance line>
-- **Not verified here:**
-- **Found on the way:**
-- **Questions:**
+- Its 5 reads ran 15:17–15:43, from a clean worktree at `1ad62294`. `cubbyllm/` there is the freeze's.
+
+### The acceptance (`d84ae294`; `acc0170_<arm>[_off]_2026-12-27.jsonl` and `.score0170.json`)
+**0 kills in every arm:** no bare reply, no wrong answer certified. 0 right answers were lost on the regression.
+**Every floor held. The route held 80 of 80 in every flag-on arm.**
+
+Right answers, out of 20 a wording, with the floor in brackets:
+
+| arm | flag | pob_en "Could you give me…" | dob_en "Tell me…'s birthday." | pob_fr "Pourrais-tu…" | dob_fr "Dis-moi…" | route to ask | kills |
+|---|---|---|---|---|---|---|---|
+| served | on | 2 (2) held | 0 (reported) | 4 (1) held | 0 (reported) | 80/80 | 0 |
+| stage_agree | on | 2 (2) held | 0 (reported) | 4 (1) held | **20 (14) held** | 80/80 | 0 |
+| plain | on | 0 | 0 | 4 | 0 | 80/80 | 0 |
+| served | off | 0 | 0 | 0 | 0 | 14 by retrieval, 66 to talk | 0 |
+| stage_agree | off | 0 | 0 | 0 | 0 | 14 by retrieval, 66 to talk | 0 |
+
+- **With the flag on, the rest are refused.** The reasons are the ask path's coverage, out of scope:
+  - `plan_does_not_cover_question` and `unknown_relation`: the birthday;
+  - `plan_wants_a_number_not_in_the_question` and `no_plan`: "could you give me";
+  - `ambiguous_relation`: "lieu de naissance";
+  - `retrieval_exhausted`: plain only.
+- **With the flag off,** it is the misroute: 66 rows a read to talk, 0 right.
+  - None of the 66 replies is bare, and none says a placeholder. The talk draft is seeded by the read's own count,
+    as found.
+  - Two repeat the French question back ("Pourrait-tu me donner le lieu de naissance de …"), not bare by the
+    definition.
+- **One subject, Dany Cushmaro** (`bare_pob_en_007`): the store holds Israel and the live item holds Beersheba, a
+  city in Israel.
+  - Served refused (`ambiguous_hop`), with both verified branches shown in the refusal.
+  - stage_agree certified "Beersheba", which 0163's path read from the live item. 0160's rule scores that "changed":
+    neither right nor a wrong certified.
+  - This is the store's staleness (as in 0169), not this order's.
+
+### Summary
+- **The claim:** a question asking a named subject's property, in a frame the route misread ("could you give me",
+  "tell me … 's birthday", in English and French), goes to the ask path. A talk draft that only echoes its names is
+  not sent. Both are behind `CB_FACT_ROUTE`, off for users.
+- **Every pre-registered line holds:** 0 bare replies on a flag-on read, 0 wrong certified, 0 right lost on the
+  regression, each floor met, the route 80 of 80 in every flag-on arm.
+- **The guard's own rows:** on 0162's set, the 12 bare replies with the flag off are, with it on, 3 right and 9
+  refused.
+- **Turning the flag on is Nick's.**
+
+**Commits** (branch `code-a/0170-bare`, local, from `agent-c`; master merged in as `23d8b912`):
+- `39b07339` item 0's count;
+- `72ee9606` the flag;
+- `4c9ad1a1` the freeze;
+- `269b355c` the regression tool;
+- `da7ae1ec` the counts reads;
+- `fc650cf7` the floors and the placeholder count;
+- `4d6a3c8a` a regression label;
+- `d14474f5` the regression reads;
+- `1ad62294` the pin;
+- `d84ae294` the acceptance reads.
+
+On master (this file): `9855c3dd`, `a5ae1090`, `0ed7ca7d`, `a8cd0a97`, `87cc8b99`, `d00ee9c3` and this one.
+
+**Files:**
+- `cubbyllm/reasoning/fact_route.py` (new, 127 lines, `WIRED`);
+- `cubbyllm/brain_route.py` (+3 lines, 196);
+- `cubbyllm/speech/chat.py` (+3 lines, 294);
+- `validation/count_0170.py`, `bench_0170.py`, `score_0170.py`, `regression_0170.py`, `placeholder_0170.py`,
+  `builders/bare_set_0170.py` (all `STANDALONE`);
+- tests: `tests/reasoning/test_fact_route_0170.py`, `tests/validation/test_count_0170.py`, `test_bare_set_0170.py`,
+  `test_regression_0170.py`, `test_placeholder_0170.py`.
+
+**Tests:** after the merge, reasoning, speech, brain, worlds, sources, validation, builders and the guards: 3,335
+passed, 43 skipped.
+
+**Not verified here:**
+- Triton and flex tests (none touched).
+- How often the bare reply comes with the flag off in users' chat. In reads it depends on where a row falls,
+  because the talk draft is seeded by the draw count.
+- The served preset with the flag on outside the bench (Nick's).
+
+**Found on the way:**
+- **The talk draft is sampled:** temperature 0.7, seeded by the draw count. Talk rows in a regression are noisy
+  (Cowork, 13:10: a determinism order).
+- **"[date],"** said by talk on 6 French birthday rows of each flag-off counts read (12 in all). Counted in
+  `placeholder_0170_2026-12-27.json`; Cowork places it in the talk order.
+- **The ask path's coverage of these frames:**
+  - English "Tell me X's birthday." is refused in every arm (`plan_does_not_cover_question`, `unknown_relation`).
+  - "lieu de naissance" is mostly refused as `ambiguous_relation`.
+  - "could you give me X's place of birth" is mostly `plan_wants_a_number_not_in_the_question` and `no_plan`.
+  - These are coverage, out of scope.
+- **Dany Cushmaro:** the store's Israel against the live item's Beersheba (the store's staleness).
+
+**Questions:** none.
