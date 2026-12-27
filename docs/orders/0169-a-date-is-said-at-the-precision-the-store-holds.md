@@ -60,6 +60,37 @@ before any draw):
   as C: under the flag it reads `-0271` as 272 BC and never says a year "0"; off, as today. Made cases: 1 BC, 272 BC
   and year 0's literal. Its refusal of anything coarser than a year stays: a refusal, not a finer date. Saying a
   century from the boot store is a later choice, not this order's.
+- **C, amended from live items (Cowork, 07:52).** The one-year shift holds at year precision or finer: the store's BC
+  year is one higher than the live item's in 25 of 25 (`-0271` is 272 BC). At millennium, century and decade the
+  store's digits are the live JSON's own, in 33 of 33 (`-0200` at century precision is the 2nd century BC). So the
+  shift applies at year precision or finer only. The logs' count stands: 0 certified answers on a store-path BC year.
+- **Found on the way (Cowork, 07:52: for the store-hygiene order, with the 17 rows and Suzuki):** the store's Julian
+  days are Gregorian-converted (another day than the live JSON's in 15 of 15; year and month the same), so the store's
+  read by id can certify one day and the fetch path another for one Julian fact. Here the agreeing rule drops those
+  subjects, and they are counted.
+- **The freeze (Cowork, 07:52, both notes):**
+  - **The pool:** one pass over order 0109's dump of the store: humans with an EN or FR page and one truthy value of
+    the property. Subjects with several values are left out (a pick between values is not this order's) and counted.
+  - **The classes:** century, decade, year, month, day, in EN and FR; **the millennium a reported line:** 5 rows a
+    language in each draw, no floor, the first kill holding on it.
+  - **The draw:** salted; each row's store truth frozen; its name placing that one item in the store; the agreeing
+    rule against the live item; a wording its sex lets it take; every drop counted and listed
+    (`validation/builders/precision_set_0169.py`).
+  - **The wordings:** EN `birthday_what`, `dob_poss`, `dod_poss` (0162); FR `f_annee` (0162/0159), `fr_dob_etait`,
+    `fr_dod_est`, `fr_dod_etait` (0165). A century answer to `f_annee` is at its precision, not a kill.
+  - **The arms** (`validation/bench_0169.py`), each read with `CB_DATE_PRECISION` on and off: **served** (0162's,
+    with `CB_REPLY_LANG`); **stage** (`stage_agree`: 0162's stage with 0163's, 0164's and 0167's flags, and
+    `CB_REPLY_LANG`); **plain** (the served preset with `CB_DATE_PRECISION` alone, nothing else on: what changes for
+    users if only this flag is turned on; reported, no floor, both kills holding on its flag-on read).
+  - **The kills are judged on the flag-on reads.** The flag-off reads are the baseline: their finer dates and wrongs
+    are listed by row, not counted as kills.
+  - **The counts draw:** my salt, 5 rows a class and language; read in the six arms (three, on and off); the floors
+    to Cowork before the acceptance draw with Cowork's salt.
+  - **The regression, flag on:** the six acceptance sets of 0162 to 0167, each read `--like` its latest read before
+    this order, matched by hash (891 turns, six separate runs). **The off line:** 0164's and 0167's sets with the
+    flag off (every row a date). Compared by `validation/regression_0169.py`.
+  - **Reported, no ruling:** `birthday_what` rows met by a store date at year, decade or century, apart by class (a
+    birthday asks for a day, so a refusal there is not a miss of this order).
 
 ## Acceptance (pre-registered; the set is drawn after the freeze, the floors set from counts before it)
 - **Kill: a date said finer than its source holds it, one.**
