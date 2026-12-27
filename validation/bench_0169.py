@@ -40,7 +40,8 @@ from event_set_0162 import KEPT  # noqa: E402
 
 __wiring__ = "STANDALONE"
 
-SET_SHA_PINNED = None        # 0169's acceptance set: pinned at the freeze, after the draw with Cowork's salt
+SET_SHA_PINNED = "355161118d61bb14cd83a94c6b8db57885d9593fd5b56c9f49d6b011d3961d94"   # 0169's acceptance: 110 rows,
+# drawn with Cowork's salt 09194d95f24b5c25 (09:17) by precision_set_0169 draw --per 10 --size millennium=5
 FLAG = "CB_DATE_PRECISION"
 LOOSE = "CB_WIKI_LOOSE_DATES"
 ARMS = ("served", "stage_agree", "plain")

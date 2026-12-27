@@ -73,3 +73,11 @@ def test_a_floor_by_arm_class_and_language_and_the_birthday_line(monkeypatch):
     assert out["lines"]["century en"] == {"floor": 2, "said": 1, "passes": False}
     assert out["birthday_what, a store date coarser than a day"]["century"]["at its precision"] == 1
     assert S.score(qs, {}, "plain")["lines"]["century en"]["floor"] == "reported"
+
+
+def test_nothing_lost_to_the_flag():
+    qs = [Q, {**Q, "id": "q2"}]
+    on = S.score(qs, {"q1": {"rec": row("the 12th century")}, "q2": {"rec": row(None)}}, "made")
+    off = S.score(qs, {"q1": {"rec": row("1101")}, "q2": {"rec": row("the 12th century")}}, "made", flag_on=False)
+    got = S.lost(on, off)
+    assert got["lost"] == 1 and got["rows"][0]["id"] == "q2" and not got["passes"]

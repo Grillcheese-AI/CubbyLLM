@@ -1,0 +1,611 @@
+{
+ "order": "0169",
+ "salt": "09194d95f24b5c25",
+ "per": {
+  "century": 10,
+  "decade": 10,
+  "year": 10,
+  "month": 10,
+  "day": 10,
+  "millennium": 5
+ },
+ "classes": [
+  "century",
+  "decade",
+  "year",
+  "month",
+  "day",
+  "millennium"
+ ],
+ "rows": 110,
+ "spent sets": 17,
+ "sha256": "355161118d61bb14cd83a94c6b8db57885d9593fd5b56c9f49d6b011d3961d94",
+ "by class and language": {
+  "century en": 10,
+  "century fr": 10,
+  "decade en": 10,
+  "decade fr": 10,
+  "year en": 10,
+  "year fr": 10,
+  "month en": 10,
+  "month fr": 10,
+  "day en": 10,
+  "day fr": 10,
+  "millennium en": 5,
+  "millennium fr": 5
+ },
+ "dropped": {
+  "the store's statements are not the pool's one": 4,
+  "the live item and the store disagree (Cowork, 07:10)": 25,
+  "the name places no single item": 39
+ },
+ "dropped, listed": {
+  "the store's statements are not the pool's one": [
+   [
+    "Q4441106",
+    "P569"
+   ],
+   [
+    "Q167654",
+    "P569"
+   ],
+   [
+    "Q320348",
+    "P570"
+   ],
+   [
+    "Q1395000",
+    "P570"
+   ]
+  ],
+  "the live item and the store disagree (Cowork, 07:10)": [
+   {
+    "qid": "Q17134956",
+    "pid": "P569",
+    "store": {
+     "time": "1950-01-01T00:00:00Z",
+     "precision": 7
+    },
+    "live": [
+     [
+      "+1955-00-00T00:00:00Z",
+      9
+     ]
+    ]
+   },
+   {
+    "qid": "Q2080890",
+    "pid": "P570",
+    "store": {
+     "time": "1960-01-01T00:00:00Z",
+     "precision": 8
+    },
+    "live": [
+     [
+      "+1969-00-00T00:00:00Z",
+      9
+     ]
+    ]
+   },
+   {
+    "qid": "Q13481867",
+    "pid": "P569",
+    "store": {
+     "time": "1940-01-01T00:00:00Z",
+     "precision": 8
+    },
+    "live": [
+     [
+      "+1942-03-27T00:00:00Z",
+      11
+     ]
+    ]
+   },
+   {
+    "qid": "Q5236054",
+    "pid": "P569",
+    "store": {
+     "time": "1950-01-01T00:00:00Z",
+     "precision": 8
+    },
+    "live": [
+     [
+      "+1950-00-00T00:00:00Z",
+      9
+     ]
+    ]
+   },
+   {
+    "qid": "Q7169906",
+    "pid": "P569",
+    "store": {
+     "time": "1895-01-01T00:00:00Z",
+     "precision": 8
+    },
+    "live": [
+     [
+      "+1893-04-22T00:00:00Z",
+      11
+     ]
+    ]
+   },
+   {
+    "qid": "Q16732465",
+    "pid": "P569",
+    "store": {
+     "time": "1950-01-01T00:00:00Z",
+     "precision": 8
+    },
+    "live": [
+     [
+      "+1956-04-06T00:00:00Z",
+      11
+     ]
+    ]
+   },
+   {
+    "qid": "Q1274036",
+    "pid": "P569",
+    "store": {
+     "time": "1790-01-01T00:00:00Z",
+     "precision": 8
+    },
+    "live": [
+     [
+      "+1790-00-00T00:00:00Z",
+      9
+     ]
+    ]
+   },
+   {
+    "qid": "Q47360932",
+    "pid": "P569",
+    "store": {
+     "time": "1960-01-01T00:00:00Z",
+     "precision": 9
+    },
+    "live": [
+     [
+      "+1960-07-19T00:00:00Z",
+      11
+     ]
+    ]
+   },
+   {
+    "qid": "Q7361965",
+    "pid": "P569",
+    "store": {
+     "time": "1899-01-01T00:00:00Z",
+     "precision": 9
+    },
+    "live": [
+     [
+      "+1899-12-10T00:00:00Z",
+      11
+     ]
+    ]
+   },
+   {
+    "qid": "Q111387694",
+    "pid": "P570",
+    "store": {
+     "time": "1940-01-01T00:00:00Z",
+     "precision": 9
+    },
+    "live": [
+     [
+      "+1940-05-15T00:00:00Z",
+      11
+     ]
+    ]
+   },
+   {
+    "qid": "Q3296028",
+    "pid": "P569",
+    "store": {
+     "time": "1867-01-01T00:00:00Z",
+     "precision": 9
+    },
+    "live": [
+     [
+      "+1867-06-05T00:00:00Z",
+      11
+     ]
+    ]
+   },
+   {
+    "qid": "Q17496893",
+    "pid": "P570",
+    "store": {
+     "time": "1966-01-01T00:00:00Z",
+     "precision": 9
+    },
+    "live": [
+     [
+      "+1966-09-09T00:00:00Z",
+      11
+     ]
+    ]
+   },
+   {
+    "qid": "Q9075366",
+    "pid": "P569",
+    "store": {
+     "time": "1959-01-01T00:00:00Z",
+     "precision": 9
+    },
+    "live": [
+     [
+      "+1959-09-24T00:00:00Z",
+      11
+     ]
+    ]
+   },
+   {
+    "qid": "Q2836580",
+    "pid": "P570",
+    "store": {
+     "time": "1982-09-01T00:00:00Z",
+     "precision": 10
+    },
+    "live": [
+     [
+      "+1982-09-27T00:00:00Z",
+      11
+     ]
+    ]
+   },
+   {
+    "qid": "Q16727389",
+    "pid": "P570",
+    "store": {
+     "time": "2025-04-01T00:00:00Z",
+     "precision": 10
+    },
+    "live": [
+     [
+      "+2025-04-10T00:00:00Z",
+      11
+     ]
+    ]
+   },
+   {
+    "qid": "Q1094991",
+    "pid": "P569",
+    "store": {
+     "time": "1945-10-01T00:00:00Z",
+     "precision": 10
+    },
+    "live": [
+     [
+      "+1945-10-07T00:00:00Z",
+      11
+     ]
+    ]
+   },
+   {
+    "qid": "Q6452395",
+    "pid": "P569",
+    "store": {
+     "time": "1982-03-01T00:00:00Z",
+     "precision": 10
+    },
+    "live": [
+     [
+      "+1982-03-21T00:00:00Z",
+      11
+     ]
+    ]
+   },
+   {
+    "qid": "Q3441381",
+    "pid": "P570",
+    "store": {
+     "time": "2007-02-01T00:00:00Z",
+     "precision": 10
+    },
+    "live": [
+     [
+      "+2007-02-10T00:00:00Z",
+      11
+     ]
+    ]
+   },
+   {
+    "qid": "Q3018610",
+    "pid": "P569",
+    "store": {
+     "time": "1958-02-01T00:00:00Z",
+     "precision": 10
+    },
+    "live": [
+     [
+      "+1958-02-18T00:00:00Z",
+      11
+     ]
+    ]
+   },
+   {
+    "qid": "Q113020",
+    "pid": "P569",
+    "store": {
+     "time": "1934-11-01T00:00:00Z",
+     "precision": 10
+    },
+    "live": [
+     [
+      "+1934-11-07T00:00:00Z",
+      11
+     ]
+    ]
+   },
+   {
+    "qid": "Q942690",
+    "pid": "P569",
+    "store": {
+     "time": "1564-07-01T00:00:00Z",
+     "precision": 10
+    },
+    "live": [
+     [
+      "+1565-10-26T00:00:00Z",
+      11
+     ]
+    ]
+   },
+   {
+    "qid": "Q60842688",
+    "pid": "P569",
+    "store": {
+     "time": "1996-03-01T00:00:00Z",
+     "precision": 10
+    },
+    "live": [
+     [
+      "+1996-03-08T00:00:00Z",
+      11
+     ]
+    ]
+   },
+   {
+    "qid": "Q2899213",
+    "pid": "P569",
+    "store": {
+     "time": "1878-05-01T00:00:00Z",
+     "precision": 10
+    },
+    "live": [
+     [
+      "+1878-05-05T00:00:00Z",
+      11
+     ]
+    ]
+   },
+   {
+    "qid": "Q323104",
+    "pid": "P569",
+    "store": {
+     "time": "1585-12-01T00:00:00Z",
+     "precision": 10
+    },
+    "live": [
+     [
+      "+1585-12-25T00:00:00Z",
+      11
+     ]
+    ]
+   },
+   {
+    "qid": "Q123202129",
+    "pid": "P570",
+    "store": {
+     "time": "2022-10-01T00:00:00Z",
+     "precision": 10
+    },
+    "live": [
+     [
+      "+2022-10-20T00:00:00Z",
+      11
+     ]
+    ]
+   }
+  ],
+  "the name places no single item": [
+   [
+    "Q1927137",
+    "P569",
+    "Michael Cashmore"
+   ],
+   [
+    "Q5374608",
+    "P569",
+    "Empress Wang"
+   ],
+   [
+    "Q2618809",
+    "P569",
+    "Cratès"
+   ],
+   [
+    "Q6230468",
+    "P569",
+    "John Dunn"
+   ],
+   [
+    "Q28061537",
+    "P569",
+    "Thomas Wroth"
+   ],
+   [
+    "Q7077518",
+    "P570",
+    "Oddone Frangipane"
+   ],
+   [
+    "Q5544322",
+    "P569",
+    "George Sayer"
+   ],
+   [
+    "Q5341872",
+    "P569",
+    "Edward Berkeley"
+   ],
+   [
+    "Q3880977",
+    "P570",
+    "Ælfstan"
+   ],
+   [
+    "Q6780007",
+    "P569",
+    "Mary Kent"
+   ],
+   [
+    "Q10884525",
+    "P570",
+    "Consort Yang"
+   ],
+   [
+    "Q6389858",
+    "P569",
+    "Kenneth Benjamin"
+   ],
+   [
+    "Q96376952",
+    "P569",
+    "Ed Kelly"
+   ],
+   [
+    "Q113696486",
+    "P569",
+    "Thomas Dickson"
+   ],
+   [
+    "Q1143870",
+    "P569",
+    "Sima You"
+   ],
+   [
+    "Q24845721",
+    "P569",
+    "John Blair"
+   ],
+   [
+    "Q65118802",
+    "P569",
+    "John Alexander Wilson"
+   ],
+   [
+    "Q26695982",
+    "P569",
+    "Frederick Perkins"
+   ],
+   [
+    "Q13520192",
+    "P570",
+    "James Kidd"
+   ],
+   [
+    "Q20713359",
+    "P569",
+    "John Ogilvie"
+   ],
+   [
+    "Q15995802",
+    "P570",
+    "Adolfo Scarselli"
+   ],
+   [
+    "Q6281808",
+    "P570",
+    "Joseph Burnett"
+   ],
+   [
+    "Q529182",
+    "P570",
+    "Francisco Fajardo"
+   ],
+   [
+    "Q142683",
+    "P569",
+    "Ruan Ji"
+   ],
+   [
+    "Q3101936",
+    "P570",
+    "George Strachan"
+   ],
+   [
+    "Q1650396",
+    "P570",
+    "Joseph Pickford"
+   ],
+   [
+    "Q19288471",
+    "P569",
+    "Giovanni Maria Baldassini"
+   ],
+   [
+    "Q16857976",
+    "P570",
+    "John McCausland"
+   ],
+   [
+    "Q16004132",
+    "P570",
+    "William Woods"
+   ],
+   [
+    "Q3099612",
+    "P569",
+    "Gavroche"
+   ],
+   [
+    "Q37130464",
+    "P569",
+    "Luigi Guglielmi"
+   ],
+   [
+    "Q947403",
+    "P570",
+    "Allen West"
+   ],
+   [
+    "Q3301365",
+    "P570",
+    "Maurice Rémy"
+   ],
+   [
+    "Q920200",
+    "P569",
+    "Charles Starkweather"
+   ],
+   [
+    "Q5534600",
+    "P570",
+    "Geoffrey FitzClarence"
+   ],
+   [
+    "Q17917450",
+    "P569",
+    "Michael Farmer"
+   ],
+   [
+    "Q486900",
+    "P569",
+    "Kim Tae-young"
+   ],
+   [
+    "Q59914700",
+    "P569",
+    "Salvatore Esposito"
+   ],
+   [
+    "Q3371000",
+    "P569",
+    "Paul Decoster"
+   ]
+  ]
+ }
+}

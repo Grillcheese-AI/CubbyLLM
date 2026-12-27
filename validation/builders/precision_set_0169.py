@@ -134,17 +134,18 @@ def live_agrees(claims: dict, pid: str, held: dict) -> tuple:
     return False, vals
 
 
-def draw(st, ex, live, rows: list, salt: str, per: int, spent: set, used: set, classes=CLASSES) -> tuple:
-    """`per` rows of each class and language; -> (rows, dropped). `live(qid)`: the live item's claims."""
+def draw(st, ex, live, rows: list, salt: str, per, spent: set, used: set, classes=CLASSES) -> tuple:
+    """`per` rows of each class and language (an int, or {class: n}); -> (rows, dropped). `live(qid)`: the live
+    item's claims."""
     import fr_birth_set_0159 as F
     from tier_set_0155 import order
     out, dropped = [], collections.defaultdict(list)
     keys = [(c, lg) for c in classes for lg in ("en", "fr")]
     for cls, lang in keys:
-        n = 0
+        n, want = 0, per.get(cls) if isinstance(per, dict) else per
         for r in sorted((r for r in rows if r["class"] == cls and r.get(lang) and lang in r["wiki"]),
                         key=lambda r: order(salt, f"{cls}:{lang}", f"{r['qid']}|{r['pid']}")):
-            if n == per:
+            if n == want:
                 break
             name = r[lang]
             if name in used or (r["qid"], r["pid"]) in spent or r["qid"] in used:
@@ -173,7 +174,7 @@ def draw(st, ex, live, rows: list, salt: str, per: int, spent: set, used: set, c
                         "subj": name, "pid": r["pid"], "calendar": r["calendar"], "wording_class": w[0],
                         "text": text.replace("{S}", name), "truth": {"statements": got}, "live": vals})
             n += 1
-        print(f"{cls} {lang}: {n} of {per}", flush=True)
+        print(f"{cls} {lang}: {n} of {want}", flush=True)
     return out, {k: v for k, v in dropped.items()}
 
 
@@ -190,6 +191,7 @@ def main(argv=None) -> int:
     d.add_argument("--per", type=int, required=True)
     d.add_argument("--spent", nargs="*", default=[])
     d.add_argument("--classes", nargs="*", default=list(CLASSES))
+    d.add_argument("--size", nargs="*", default=[], help="class=n: that class's rows a language, else --per")
     a = ap.parse_args(argv)
     sys.stdout.reconfigure(encoding="utf-8")
     if a.cmd == "pool":
@@ -210,10 +212,11 @@ def main(argv=None) -> int:
             used.add(q.get("subj"))
     rows = [json.loads(x) for x in open(pathlib.Path(a.pool) / "pool.local.jsonl", encoding="utf-8")]
     st = Store()
-    got, dropped = draw(st, Exact(st), src._claims, rows, a.salt, a.per, spent, used, a.classes)
+    per = {c: a.per for c in a.classes} | {k: int(v) for k, v in (x.split("=") for x in a.size)}
+    got, dropped = draw(st, Exact(st), src._claims, rows, a.salt, per, spent, used, a.classes)
     body = "".join(json.dumps(r, ensure_ascii=False) + "\n" for r in got)
     (out / "set.jsonl").write_text(body, encoding="utf-8")
-    meta = {"order": "0169", "salt": a.salt, "per": a.per, "classes": a.classes, "rows": len(got), "spent sets": len(a.spent),
+    meta = {"order": "0169", "salt": a.salt, "per": per, "classes": a.classes, "rows": len(got), "spent sets": len(a.spent),
             "sha256": hashlib.sha256(body.encode("utf-8")).hexdigest(),
             "by class and language": dict(collections.Counter(f"{r['class']} {r['lang']}" for r in got)),
             "dropped": {k: len(v) for k, v in dropped.items()}, "dropped, listed": dropped}

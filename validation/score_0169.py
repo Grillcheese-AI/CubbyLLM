@@ -18,6 +18,8 @@ date at the store's precision (item 2; Cowork, 07:10: for this order's reads, pa
 - **The lines** (`LINES`): set from the counts read before the freeze, by arm, class and language: at least the
   floor said at its precision or coarser, the rest refused, no kill. A class or arm with no floor is reported (the
   millennium, Cowork 07:52 a; the plain arm, b). Empty until Cowork sets them.
+- **Nothing lost to the flag** (Cowork, 09:17, lined; ``--off <the same arm's flag-off read>``): every row said at the
+  store's precision with the flag off is said at its precision with the flag on too; one lost is a miss.
 - **Reported, no ruling** (Cowork, 07:52): ``birthday_what`` rows ("What is X's birthday?" asks for a day) met by a
   store date at year, decade or century precision, their outcomes apart by class.
 
@@ -42,7 +44,14 @@ from cubbyllm.sources import date_precision as D  # noqa: E402
 __wiring__ = "STANDALONE"
 
 ORDER = ("at", "coarser", "finer", "outside", "not a date")
-LINES: dict = {}                                     # {(arm, class, lang): floor}: from the counts read, Cowork's
+LINES: dict = {                                      # {(arm, class, lang): floor}: Cowork's, 2026-12-27 09:17, from
+    (arm, cls, lang): n                              # the counts (70% of each rate on 10 rows, rounded down); the
+    for arm, floors in {                             # French month, the millennium and plain are reported
+        "served": {("century", "en"): 5, ("century", "fr"): 2, ("decade", "en"): 4, ("decade", "fr"): 2,
+                   ("year", "en"): 7, ("year", "fr"): 1, ("month", "en"): 5, ("day", "en"): 7, ("day", "fr"): 4},
+        "stage_agree": {("century", "en"): 5, ("century", "fr"): 5, ("decade", "en"): 4, ("decade", "fr"): 2,
+                        ("year", "en"): 7, ("year", "fr"): 4, ("month", "en"): 5, ("day", "en"): 7, ("day", "fr"): 4},
+    }.items() for (cls, lang), n in floors.items()}
 COARSE = ("year", "decade", "century")                 # the birthday line's classes
 
 
@@ -122,18 +131,30 @@ def score(qs: list, rows: dict, arm: str, flag_on: bool = True) -> dict:
     return out
 
 
+def lost(on: dict, off: dict) -> dict:
+    """The rows said at the store's precision (or coarser) flag off and not flag on: the flag's claim (09:17)."""
+    ok = ("at its precision", "coarser than the store")
+    rows = [{"id": i, "off": s["outcome"], "on": (on["rows"].get(i) or {}).get("outcome")}
+            for i, s in off["rows"].items() if s["outcome"] in ok and (on["rows"].get(i) or {}).get("outcome") not in ok]
+    return {"lost": len(rows), "rows": rows, "passes": not rows}
+
+
 def main(argv=None) -> int:
     ap = argparse.ArgumentParser(description=__doc__.split("\n\n")[0])
     ap.add_argument("set")
     ap.add_argument("read")
     ap.add_argument("--arm", required=True)
     ap.add_argument("--out", default=None, help="default: <read>.score0169.json")
+    ap.add_argument("--off", default=None, help="the same arm's flag-off read: the nothing-lost line")
     a = ap.parse_args(argv)
     qs = [json.loads(x) for x in open(a.set, encoding="utf-8") if x.strip()]
     rows = {d["id"]: d for d in (json.loads(x) for x in open(a.read, encoding="utf-8") if x.strip())}
     meta = pathlib.Path(a.read[:-len(".jsonl")] + ".meta.json")
     flag_on = json.loads(meta.read_text(encoding="utf-8")).get("flag_on", True) if meta.exists() else True
     out = score(qs, rows, a.arm, flag_on)
+    if a.off:
+        off = {d["id"]: d for d in (json.loads(x) for x in open(a.off, encoding="utf-8") if x.strip())}
+        out["lines"]["nothing lost to the flag"] = lost(out, score(qs, off, a.arm, False))
     path = a.out or a.read[:-len(".jsonl")] + ".score0169.json"
     pathlib.Path(path).write_text(json.dumps(out, indent=1, ensure_ascii=False), encoding="utf-8")
     print(json.dumps({k: out[k] for k in ("arm", "flag_on", "lines", "kills", "baseline rows")}, indent=1,
