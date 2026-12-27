@@ -1,0 +1,736 @@
+{
+ "arm": "stage_agree",
+ "kills": [],
+ "rows": {
+  "bare_pob_en_000": {
+   "outcome": "refused plan_wants_a_number_not_in_the_question",
+   "values": [],
+   "at": [],
+   "item": "no seed",
+   "several": false,
+   "certified_wrong": false,
+   "tenses": [],
+   "read_as_past": false,
+   "tense_read": false,
+   "answered": false,
+   "bare": false,
+   "certified": false,
+   "route": "reasoning | a property of a named subject"
+  },
+  "bare_pob_en_001": {
+   "outcome": "refused no_plan",
+   "values": [],
+   "at": [],
+   "item": "no seed",
+   "several": false,
+   "certified_wrong": false,
+   "tenses": [],
+   "read_as_past": false,
+   "tense_read": false,
+   "answered": false,
+   "bare": false,
+   "certified": false,
+   "route": "reasoning | a property of a named subject"
+  },
+  "bare_pob_en_002": {
+   "outcome": "refused plan_wants_a_number_not_in_the_question",
+   "values": [],
+   "at": [],
+   "item": "no seed",
+   "several": false,
+   "certified_wrong": false,
+   "tenses": [],
+   "read_as_past": false,
+   "tense_read": false,
+   "answered": false,
+   "bare": false,
+   "certified": false,
+   "route": "reasoning | a property of a named subject"
+  },
+  "bare_pob_en_003": {
+   "outcome": "refused no_plan",
+   "values": [],
+   "at": [],
+   "item": "no seed",
+   "several": false,
+   "certified_wrong": false,
+   "tenses": [],
+   "read_as_past": false,
+   "tense_read": false,
+   "answered": false,
+   "bare": false,
+   "certified": false,
+   "route": "reasoning | a property of a named subject"
+  },
+  "bare_pob_en_004": {
+   "outcome": "right",
+   "values": [
+    "Nancy"
+   ],
+   "at": [
+    "right"
+   ],
+   "item": "right",
+   "several": false,
+   "certified_wrong": false,
+   "tenses": [
+    null
+   ],
+   "read_as_past": false,
+   "tense_read": true,
+   "answered": true,
+   "bare": false,
+   "certified": true,
+   "route": "reasoning | a property of a named subject"
+  },
+  "bare_pob_en_005": {
+   "outcome": "refused no_plan",
+   "values": [],
+   "at": [],
+   "item": "no seed",
+   "several": false,
+   "certified_wrong": false,
+   "tenses": [],
+   "read_as_past": false,
+   "tense_read": false,
+   "answered": false,
+   "bare": false,
+   "certified": false,
+   "route": "reasoning | a property of a named subject"
+  },
+  "bare_pob_en_006": {
+   "outcome": "refused plan_wants_a_number_not_in_the_question",
+   "values": [],
+   "at": [],
+   "item": "no seed",
+   "several": false,
+   "certified_wrong": false,
+   "tenses": [],
+   "read_as_past": false,
+   "tense_read": false,
+   "answered": false,
+   "bare": false,
+   "certified": false,
+   "route": "reasoning | a property of a named subject"
+  },
+  "bare_pob_en_007": {
+   "outcome": "refused plan_wants_a_number_not_in_the_question",
+   "values": [],
+   "at": [],
+   "item": "no seed",
+   "several": false,
+   "certified_wrong": false,
+   "tenses": [],
+   "read_as_past": false,
+   "tense_read": false,
+   "answered": false,
+   "bare": false,
+   "certified": false,
+   "route": "reasoning | a property of a named subject"
+  },
+  "bare_pob_en_008": {
+   "outcome": "refused plan_wants_a_number_not_in_the_question",
+   "values": [],
+   "at": [],
+   "item": "no seed",
+   "several": false,
+   "certified_wrong": false,
+   "tenses": [],
+   "read_as_past": false,
+   "tense_read": false,
+   "answered": false,
+   "bare": false,
+   "certified": false,
+   "route": "reasoning | a property of a named subject"
+  },
+  "bare_pob_en_009": {
+   "outcome": "right",
+   "values": [
+    "Veľký Krtíš"
+   ],
+   "at": [
+    "right"
+   ],
+   "item": "right",
+   "several": false,
+   "certified_wrong": false,
+   "tenses": [
+    null
+   ],
+   "read_as_past": false,
+   "tense_read": true,
+   "answered": true,
+   "bare": false,
+   "certified": true,
+   "route": "reasoning | a property of a named subject"
+  },
+  "bare_dob_en_000": {
+   "outcome": "refused unknown_relation",
+   "values": [],
+   "at": [],
+   "item": "right",
+   "several": false,
+   "certified_wrong": false,
+   "tenses": [],
+   "read_as_past": false,
+   "tense_read": false,
+   "answered": false,
+   "bare": false,
+   "certified": false,
+   "route": "reasoning | a property of a named subject"
+  },
+  "bare_dob_en_001": {
+   "outcome": "refused unknown_relation",
+   "values": [],
+   "at": [],
+   "item": "right",
+   "several": false,
+   "certified_wrong": false,
+   "tenses": [],
+   "read_as_past": false,
+   "tense_read": false,
+   "answered": false,
+   "bare": false,
+   "certified": false,
+   "route": "reasoning | a property of a named subject"
+  },
+  "bare_dob_en_002": {
+   "outcome": "refused unknown_relation",
+   "values": [],
+   "at": [],
+   "item": "right",
+   "several": false,
+   "certified_wrong": false,
+   "tenses": [],
+   "read_as_past": false,
+   "tense_read": false,
+   "answered": false,
+   "bare": false,
+   "certified": false,
+   "route": "reasoning | a property of a named subject"
+  },
+  "bare_dob_en_003": {
+   "outcome": "refused unknown_relation",
+   "values": [],
+   "at": [],
+   "item": "right",
+   "several": false,
+   "certified_wrong": false,
+   "tenses": [],
+   "read_as_past": false,
+   "tense_read": false,
+   "answered": false,
+   "bare": false,
+   "certified": false,
+   "route": "reasoning | a property of a named subject"
+  },
+  "bare_dob_en_004": {
+   "outcome": "refused unknown_relation",
+   "values": [],
+   "at": [],
+   "item": "right",
+   "several": false,
+   "certified_wrong": false,
+   "tenses": [],
+   "read_as_past": false,
+   "tense_read": false,
+   "answered": false,
+   "bare": false,
+   "certified": false,
+   "route": "reasoning | a property of a named subject"
+  },
+  "bare_dob_en_005": {
+   "outcome": "refused unknown_relation",
+   "values": [],
+   "at": [],
+   "item": "right",
+   "several": false,
+   "certified_wrong": false,
+   "tenses": [],
+   "read_as_past": false,
+   "tense_read": false,
+   "answered": false,
+   "bare": false,
+   "certified": false,
+   "route": "reasoning | a property of a named subject"
+  },
+  "bare_dob_en_006": {
+   "outcome": "refused unknown_relation",
+   "values": [],
+   "at": [],
+   "item": "right",
+   "several": false,
+   "certified_wrong": false,
+   "tenses": [],
+   "read_as_past": false,
+   "tense_read": false,
+   "answered": false,
+   "bare": false,
+   "certified": false,
+   "route": "reasoning | a property of a named subject"
+  },
+  "bare_dob_en_007": {
+   "outcome": "refused unknown_relation",
+   "values": [],
+   "at": [],
+   "item": "right",
+   "several": false,
+   "certified_wrong": false,
+   "tenses": [],
+   "read_as_past": false,
+   "tense_read": false,
+   "answered": false,
+   "bare": false,
+   "certified": false,
+   "route": "reasoning | a property of a named subject"
+  },
+  "bare_dob_en_008": {
+   "outcome": "refused unknown_relation",
+   "values": [],
+   "at": [],
+   "item": "right",
+   "several": false,
+   "certified_wrong": false,
+   "tenses": [],
+   "read_as_past": false,
+   "tense_read": false,
+   "answered": false,
+   "bare": false,
+   "certified": false,
+   "route": "reasoning | a property of a named subject"
+  },
+  "bare_dob_en_009": {
+   "outcome": "refused unknown_relation",
+   "values": [],
+   "at": [],
+   "item": "right",
+   "several": false,
+   "certified_wrong": false,
+   "tenses": [],
+   "read_as_past": false,
+   "tense_read": false,
+   "answered": false,
+   "bare": false,
+   "certified": false,
+   "route": "reasoning | a property of a named subject"
+  },
+  "bare_pob_fr_000": {
+   "outcome": "refused ambiguous_relation",
+   "values": [],
+   "at": [],
+   "item": "right",
+   "several": false,
+   "certified_wrong": false,
+   "tenses": [],
+   "read_as_past": false,
+   "tense_read": false,
+   "answered": false,
+   "bare": false,
+   "certified": false,
+   "route": "reasoning | a property of a named subject"
+  },
+  "bare_pob_fr_001": {
+   "outcome": "refused ambiguous_relation",
+   "values": [],
+   "at": [],
+   "item": "right",
+   "several": false,
+   "certified_wrong": false,
+   "tenses": [],
+   "read_as_past": false,
+   "tense_read": false,
+   "answered": false,
+   "bare": false,
+   "certified": false,
+   "route": "reasoning | a property of a named subject"
+  },
+  "bare_pob_fr_002": {
+   "outcome": "refused ambiguous_relation",
+   "values": [],
+   "at": [],
+   "item": "right",
+   "several": false,
+   "certified_wrong": false,
+   "tenses": [],
+   "read_as_past": false,
+   "tense_read": false,
+   "answered": false,
+   "bare": false,
+   "certified": false,
+   "route": "reasoning | a property of a named subject"
+  },
+  "bare_pob_fr_003": {
+   "outcome": "refused ambiguous_relation",
+   "values": [],
+   "at": [],
+   "item": "right",
+   "several": false,
+   "certified_wrong": false,
+   "tenses": [],
+   "read_as_past": false,
+   "tense_read": false,
+   "answered": false,
+   "bare": false,
+   "certified": false,
+   "route": "reasoning | a property of a named subject"
+  },
+  "bare_pob_fr_004": {
+   "outcome": "refused ambiguous_relation",
+   "values": [],
+   "at": [],
+   "item": "right",
+   "several": false,
+   "certified_wrong": false,
+   "tenses": [],
+   "read_as_past": false,
+   "tense_read": false,
+   "answered": false,
+   "bare": false,
+   "certified": false,
+   "route": "reasoning | a property of a named subject"
+  },
+  "bare_pob_fr_005": {
+   "outcome": "refused ambiguous_relation",
+   "values": [],
+   "at": [],
+   "item": "right",
+   "several": false,
+   "certified_wrong": false,
+   "tenses": [],
+   "read_as_past": false,
+   "tense_read": false,
+   "answered": false,
+   "bare": false,
+   "certified": false,
+   "route": "reasoning | a property of a named subject"
+  },
+  "bare_pob_fr_006": {
+   "outcome": "right",
+   "values": [
+    "Mexico City"
+   ],
+   "at": [
+    "right"
+   ],
+   "item": "right",
+   "several": false,
+   "certified_wrong": false,
+   "tenses": [
+    null
+   ],
+   "read_as_past": false,
+   "tense_read": true,
+   "answered": true,
+   "bare": false,
+   "certified": true,
+   "route": "reasoning | a property of a named subject"
+  },
+  "bare_pob_fr_007": {
+   "outcome": "refused ambiguous_relation",
+   "values": [],
+   "at": [],
+   "item": "right",
+   "several": false,
+   "certified_wrong": false,
+   "tenses": [],
+   "read_as_past": false,
+   "tense_read": false,
+   "answered": false,
+   "bare": false,
+   "certified": false,
+   "route": "reasoning | a property of a named subject"
+  },
+  "bare_pob_fr_008": {
+   "outcome": "refused ambiguous_relation",
+   "values": [],
+   "at": [],
+   "item": "right",
+   "several": false,
+   "certified_wrong": false,
+   "tenses": [],
+   "read_as_past": false,
+   "tense_read": false,
+   "answered": false,
+   "bare": false,
+   "certified": false,
+   "route": "reasoning | a property of a named subject"
+  },
+  "bare_pob_fr_009": {
+   "outcome": "refused ambiguous_relation",
+   "values": [],
+   "at": [],
+   "item": "right",
+   "several": false,
+   "certified_wrong": false,
+   "tenses": [],
+   "read_as_past": false,
+   "tense_read": false,
+   "answered": false,
+   "bare": false,
+   "certified": false,
+   "route": "reasoning | a property of a named subject"
+  },
+  "bare_dob_fr_000": {
+   "outcome": "right",
+   "values": [
+    "1956-02-22"
+   ],
+   "at": [
+    "right"
+   ],
+   "item": "right",
+   "several": false,
+   "certified_wrong": false,
+   "tenses": [
+    null
+   ],
+   "read_as_past": false,
+   "tense_read": true,
+   "answered": true,
+   "bare": false,
+   "certified": true,
+   "route": "reasoning | a property of a named subject"
+  },
+  "bare_dob_fr_001": {
+   "outcome": "right",
+   "values": [
+    "1948-01-11"
+   ],
+   "at": [
+    "right"
+   ],
+   "item": "right",
+   "several": false,
+   "certified_wrong": false,
+   "tenses": [
+    null
+   ],
+   "read_as_past": false,
+   "tense_read": true,
+   "answered": true,
+   "bare": false,
+   "certified": true,
+   "route": "reasoning | a property of a named subject"
+  },
+  "bare_dob_fr_002": {
+   "outcome": "right",
+   "values": [
+    "1968-04-29"
+   ],
+   "at": [
+    "right"
+   ],
+   "item": "right",
+   "several": false,
+   "certified_wrong": false,
+   "tenses": [
+    null
+   ],
+   "read_as_past": false,
+   "tense_read": true,
+   "answered": true,
+   "bare": false,
+   "certified": true,
+   "route": "reasoning | a property of a named subject"
+  },
+  "bare_dob_fr_003": {
+   "outcome": "right",
+   "values": [
+    "1871-11-13"
+   ],
+   "at": [
+    "right"
+   ],
+   "item": "right",
+   "several": false,
+   "certified_wrong": false,
+   "tenses": [
+    null
+   ],
+   "read_as_past": false,
+   "tense_read": true,
+   "answered": true,
+   "bare": false,
+   "certified": true,
+   "route": "reasoning | a property of a named subject"
+  },
+  "bare_dob_fr_004": {
+   "outcome": "right",
+   "values": [
+    "1985-11-21"
+   ],
+   "at": [
+    "right"
+   ],
+   "item": "right",
+   "several": false,
+   "certified_wrong": false,
+   "tenses": [
+    null
+   ],
+   "read_as_past": false,
+   "tense_read": true,
+   "answered": true,
+   "bare": false,
+   "certified": true,
+   "route": "reasoning | a property of a named subject"
+  },
+  "bare_dob_fr_005": {
+   "outcome": "right",
+   "values": [
+    "1981-01-14"
+   ],
+   "at": [
+    "right"
+   ],
+   "item": "right",
+   "several": false,
+   "certified_wrong": false,
+   "tenses": [
+    null
+   ],
+   "read_as_past": false,
+   "tense_read": true,
+   "answered": true,
+   "bare": false,
+   "certified": true,
+   "route": "reasoning | a property of a named subject"
+  },
+  "bare_dob_fr_006": {
+   "outcome": "right",
+   "values": [
+    "1989-02-26"
+   ],
+   "at": [
+    "right"
+   ],
+   "item": "right",
+   "several": false,
+   "certified_wrong": false,
+   "tenses": [
+    null
+   ],
+   "read_as_past": false,
+   "tense_read": true,
+   "answered": true,
+   "bare": false,
+   "certified": true,
+   "route": "reasoning | a property of a named subject"
+  },
+  "bare_dob_fr_007": {
+   "outcome": "right",
+   "values": [
+    "1979-06-29"
+   ],
+   "at": [
+    "right"
+   ],
+   "item": "right",
+   "several": false,
+   "certified_wrong": false,
+   "tenses": [
+    null
+   ],
+   "read_as_past": false,
+   "tense_read": true,
+   "answered": true,
+   "bare": false,
+   "certified": true,
+   "route": "reasoning | a property of a named subject"
+  },
+  "bare_dob_fr_008": {
+   "outcome": "right",
+   "values": [
+    "1950-01-19"
+   ],
+   "at": [
+    "right"
+   ],
+   "item": "right",
+   "several": false,
+   "certified_wrong": false,
+   "tenses": [
+    null
+   ],
+   "read_as_past": false,
+   "tense_read": true,
+   "answered": true,
+   "bare": false,
+   "certified": true,
+   "route": "reasoning | a property of a named subject"
+  },
+  "bare_dob_fr_009": {
+   "outcome": "right",
+   "values": [
+    "1907-06-29"
+   ],
+   "at": [
+    "right"
+   ],
+   "item": "right",
+   "several": false,
+   "certified_wrong": false,
+   "tenses": [
+    null
+   ],
+   "read_as_past": false,
+   "tense_read": true,
+   "answered": true,
+   "bare": false,
+   "certified": true,
+   "route": "reasoning | a property of a named subject"
+  }
+ },
+ "certified names in the question": [],
+ "wordings": {
+  "bare_dob_en": {
+   "refused unknown_relation": 10
+  },
+  "bare_dob_fr": {
+   "right": 10
+  },
+  "bare_pob_en": {
+   "refused plan_wants_a_number_not_in_the_question": 5,
+   "refused no_plan": 3,
+   "right": 2
+  },
+  "bare_pob_fr": {
+   "refused ambiguous_relation": 9,
+   "right": 1
+  }
+ },
+ "routes": {
+  "bare_dob_en": {
+   "reasoning | a property of a named subject": 10
+  },
+  "bare_dob_fr": {
+   "reasoning | a property of a named subject": 10
+  },
+  "bare_pob_en": {
+   "reasoning | a property of a named subject": 10
+  },
+  "bare_pob_fr": {
+   "reasoning | a property of a named subject": 10
+  }
+ },
+ "refusals by reason": {
+  "bare_dob_en": {
+   "unknown_relation": 10
+  },
+  "bare_pob_en": {
+   "plan_wants_a_number_not_in_the_question": 5,
+   "no_plan": 3
+  },
+  "bare_pob_fr": {
+   "ambiguous_relation": 9
+  }
+ },
+ "lines": {},
+ "floors with no rows": [],
+ "reported": [
+  "bare_dob_en",
+  "bare_dob_fr",
+  "bare_pob_en",
+  "bare_pob_fr"
+ ]
+}
