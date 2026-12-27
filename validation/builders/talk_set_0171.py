@@ -7,6 +7,8 @@ is seen on ordinary turns too.
   off, as users have it, they reach talk.
 - **The control turns:** ``--per`` a language, in the salted order (sha256 of the salt and the turn), a turn that any
   ``--spent`` set already holds left out. So the counts set and the acceptance set share none.
+- **The greetings** (``GREETINGS``, Cowork 16:28: so the 4-word rule is seen working): short turns of 3 words or
+  fewer, ``--per`` // 2 a language, drawn the same way, as their own class (``talk_hi_en``, ``talk_hi_fr``).
 - **The rows:** each wording's rows, then the control turns (English, then French); the control rows carry no truth.
 
     python -I validation/builders/talk_set_0171.py <entities_all.jsonl> <out dir> --salt S --per N --spent <sets...>
@@ -61,6 +63,13 @@ CONTROL = {
            "Désolé, j'étais absent un moment."],
 }
 
+GREETINGS = {
+    "en": ["Hi", "Hello!", "Hey there", "Good morning!", "Thanks!", "Thank you", "Good night", "See you!", "Bye!",
+           "Hi Cubby", "Morning!", "Cheers!", "Hey!", "Good evening", "Howdy!", "Hello again"],
+    "fr": ["Salut", "Bonjour !", "Coucou !", "Bonsoir", "Merci !", "Merci beaucoup", "Bonne nuit", "À plus !",
+           "Au revoir", "Salut Cubby", "Re-bonjour", "Ciao !", "Hé !", "Bonne journée", "Bon matin", "À demain !"],
+}
+
 
 def spent_texts(sets: list) -> set:
     """Every question text the spent sets hold (a control turn already read is not read again)."""
@@ -72,16 +81,22 @@ def spent_texts(sets: list) -> set:
     return out
 
 
-def control(salt: str, per: int, spent: set) -> list:
+def _take(pool: dict, salt: str, per: int, spent: set, cls: str, what: str) -> list:
     rows = []
-    for lang, turns in CONTROL.items():
+    for lang, turns in pool.items():
         left = sorted((t for t in turns if t not in spent),
                       key=lambda t: hashlib.sha256(f"{salt}|{t}".encode("utf-8")).hexdigest())
         if len(left) < per:
-            raise SystemExit(f"{len(left)} {lang} control turns left, {per} asked")
-        rows += [{"id": f"talk_ctl_{lang}_{i:03d}", "text": t, "cls": f"talk_ctl_{lang}", "lang": lang,
-                  "wording": f"control ({lang})", "control": True} for i, t in enumerate(left[:per])]
+            raise SystemExit(f"{len(left)} {lang} {what} left, {per} asked")
+        rows += [{"id": f"{cls}_{lang}_{i:03d}", "text": t, "cls": f"{cls}_{lang}", "lang": lang,
+                  "wording": f"{what} ({lang})", "control": True} for i, t in enumerate(left[:per])]
     return rows
+
+
+def control(salt: str, per: int, spent: set) -> list:
+    """``per`` control turns a language, then ``per // 2`` greetings a language."""
+    return (_take(CONTROL, salt, per, spent, "talk_ctl", "control turns")
+            + _take(GREETINGS, salt, per // 2, spent, "talk_hi", "greetings"))
 
 
 def build(st, people: dict, salt: str, spent: set, per: int, spent_text: set) -> list:
@@ -113,9 +128,11 @@ def main(argv=None) -> int:
     os.makedirs(a.out, exist_ok=True)
     p = pathlib.Path(a.out) / "set.jsonl"
     p.write_bytes("".join(json.dumps(r, ensure_ascii=False) + "\n" for r in rows).encode("utf-8"))
-    words = json.dumps({"wordings": WORDINGS, "control": CONTROL}, ensure_ascii=False, sort_keys=True).encode("utf-8")
+    words = json.dumps({"wordings": WORDINGS, "control": CONTROL, "greetings": GREETINGS}, ensure_ascii=False,
+                       sort_keys=True).encode("utf-8")
     meta = {"order": "0171", "built": time.strftime("%Y-%m-%d %H:%M:%S"), "salt": a.salt, "per": a.per,
             "set_sha256": hashlib.sha256(p.read_bytes()).hexdigest(), "wordings": WORDINGS, "control": CONTROL,
+            "greetings": GREETINGS,
             "wordings_sha256": hashlib.sha256(words).hexdigest(), "spent": [Z.name_of(x) for x in a.spent],
             "spent_pairs": len(spent), "rows": len(rows), "by class": dict(collections.Counter(r["cls"] for r in rows))}
     (pathlib.Path(a.out) / "set.meta.json").write_bytes((json.dumps(meta, indent=1, ensure_ascii=False) + "\n").encode("utf-8"))

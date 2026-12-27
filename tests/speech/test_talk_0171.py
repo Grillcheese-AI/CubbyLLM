@@ -55,7 +55,7 @@ def test_a_slot_is_caught_in_each_language_and_noted(monkeypatch):
     offered, _ = c.candidates(DOB_FR)
     assert offered == [idn.T(c.facts, "dont_know_line", "fr")]
     assert c.last_rejection == W.SLOT
-    assert c.talk_dropped == [{"draft": "[date],", "why": W.SLOT, "slot": "[word]"}]
+    assert c.talk_dropped == [{"draft": "[date],", "why": W.SLOT, "slot": "[word]", "ratio": W.ratio("[date],", DOB_FR)}]
 
 
 def test_the_question_said_back_is_caught(monkeypatch):
@@ -80,10 +80,27 @@ def test_a_sentence_that_quotes_the_question_and_a_greeting_are_untouched(monkey
     assert not getattr(c, "talk_dropped", None)
 
 
-def test_the_near_echo_is_off_until_it_is_ruled():
-    assert W.NEAR is None
+def test_the_near_echo_is_the_question_said_back(monkeypatch):
+    monkeypatch.setenv(W.FLAG, "1")                                  # Cowork, 16:28, (y): 0.85, 4 words or more
+    c, _ = _chat("x")
     near = "Pourrait-tu me donner le lieu de naissance de Gary Tinterow ?"
-    assert not W.echo(near, POB_FR) and W.echo(near, POB_FR, near=0.85)
+    assert W.NEAR == 0.85 and W.ratio(near, POB_FR) == 0.983
+    assert c._guard(near, POB_FR) == W.ECHO
+    assert c.talk_dropped[-1]["ratio"] == 0.983
+    assert c._guard("Voici la date de naissance de Hugh Hewitt.", "Dis-moi la date de naissance de Hugh Hewitt.") == W.ECHO
+
+
+def test_an_answer_that_repeats_the_questions_words_is_not_dropped(monkeypatch):
+    monkeypatch.setenv(W.FLAG, "1")                                  # Cowork, 16:28: the made case, with its ratio
+    c, _ = _chat("x")
+    cases = [("Le lieu de naissance de Stoyan Predev est Sofia.",
+              "Pourrais-tu me donner le lieu de naissance de Stoyan Predev ?", 0.698),
+             ("La date de naissance de Glenn Redmon est le 3 mai 1950.", DOB_FR, 0.735),
+             ("Glenn Redmon's birthday is May 3, 1950.", DOB_EN, 0.676),
+             ("Je ne connais pas le lieu de naissance de Gary Tinterow.", POB_FR, 0.754)]
+    for reply, q, r in cases:
+        assert W.ratio(reply, q) == r < W.NEAR, reply
+        assert c._guard(reply, q) not in (W.SLOT, W.ECHO), reply
 
 
 def _seed_of(c, question):

@@ -7,8 +7,9 @@ line. Every draft dropped here is noted on the chat (``chat.talk_dropped``: the 
   templates are f-strings, so a slot in a draft is the model's text (order 0171's item 0: "[date]," 12 times).
 - **An echo (b):** the draft, case, punctuation and spacing set aside, is the question or holds it, when the folded
   question has at least ``ECHO_MIN_WORDS`` words (a greeting said back, "Hi!" to "Hi", is a reply).
-  With ``NEAR`` set, a draft that is not an echo but is at least ``NEAR`` alike (``difflib``) is one too; it is None
-  until Cowork rules on it (order 0171: "Pourrait-tu …" for "Pourrais-tu …").
+  A draft at least ``NEAR`` alike (``difflib`` on the folded text) is one too: "Pourrait-tu …" said back to
+  "Pourrais-tu …" (Cowork, 16:28, (y)). Both numbers were set before the freeze, 0.85 after item 0's log rows were
+  seen. An answer that repeats the question's words ("Le lieu de naissance de X est Sofia.", 0.70) is not one.
 
 Wired: WIRED (``cubbyllm/speech/chat.py`` ``_guard``; ``cubbyllm/speech/chat_draws.py`` resets the turn's notes).
 """
@@ -24,7 +25,7 @@ FLAG = "CB_TALK_WHOLE"
 SLOT = "a template slot (order 0171)"
 ECHO = "the question said back (order 0171)"
 ECHO_MIN_WORDS = 4
-NEAR: float | None = None
+NEAR: float | None = 0.85
 SLOTS = {
     "[word]": re.compile(r"\[[A-Za-zÀ-ÿ_][A-Za-zÀ-ÿ_ ]{0,30}\]"),
     "{word}": re.compile(r"\{[A-Za-z_][\w ]{0,30}\}|\{\d*\}"),
@@ -64,15 +65,20 @@ def echo(reply: str, question: str, near: float | None = None) -> bool:
     return bool(near) and difflib.SequenceMatcher(None, r, q).ratio() >= near
 
 
+def ratio(reply: str, question: str) -> float:
+    """How alike the folded draft and question are (``difflib``), as each drop is logged."""
+    return round(difflib.SequenceMatcher(None, fold(reply), fold(question)).ratio(), 3)
+
+
 def why(chat, reply: str, question: str) -> str | None:
-    """The reason the draft is not sent (noted on ``chat.talk_dropped``), or None."""
+    """The reason the draft is not sent (noted on ``chat.talk_dropped`` with its ratio), or None."""
     w = SLOT if slot(reply) else ECHO if echo(reply, question) else None
     if w is not None:
         notes = getattr(chat, "talk_dropped", None)
         if notes is None:
             notes = chat.talk_dropped = []
         if not any(n["draft"] == reply for n in notes):
-            notes.append({"draft": reply, "why": w, "slot": slot(reply)})
+            notes.append({"draft": reply, "why": w, "slot": slot(reply), "ratio": ratio(reply, question)})
     return w
 
 

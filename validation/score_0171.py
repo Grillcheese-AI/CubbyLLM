@@ -2,10 +2,11 @@
 determinism line on two reads of the set (``--twin``).
 
 Each row: ``talk`` when the record's ``kind`` is ``chat``, else ``ask``. A talk reply is, in this order:
-- **a slot** (item 0's ``count_0171.slot``), **an echo** (``count_0171.echo``, the order's rule, with the ruled
-  ``ECHO_MIN_WORDS`` and, if ruled, ``NEAR``), **a near echo** (``count_0171.echo``'s "near", reported apart unless
-  ruled an echo), **bare** (``count_0170.bare``, reported), **unsure** (the turn's "I'm not sure" line: the don't-know
-  line or the casual fallback, in either language), else **whole**.
+- **a slot** (item 0's ``count_0171.slot``); **a short echo** (a question of fewer than ``ECHO_MIN_WORDS`` words
+  said back word for word: reported with its row, not a kill, Cowork 16:28); **an echo** (``count_0171.echo``, the
+  order's rule, with ``ECHO_MIN_WORDS`` and the near echo at ``NEAR``, Cowork 16:28 (y)); **bare**
+  (``count_0170.bare``, reported); **unsure** (the turn's "I'm not sure" line: the don't-know line or the casual
+  fallback, in either language); else **whole**.
 An ask row with a truth is scored as 0162's scorer reads it (``score_0162.score_row``); a control row on ask is
 reported.
 
@@ -39,8 +40,8 @@ import score_0162 as S  # noqa: E402
 __wiring__ = "STANDALONE"
 
 FLOORS: dict = {"served": {}, "stage_agree": {}, "plain": {}}   # Cowork's, from the counts, before the draw
-ECHO_MIN_WORDS = 4          # as built (talk_whole); Cowork's ruling pending (16:16 note answered)
-NEAR = None                 # (x) as built; (y) would make the near echo an echo
+ECHO_MIN_WORDS = 4          # Cowork, 16:28: kept (a rule written before the freeze)
+NEAR = 0.85                 # Cowork, 16:28, (y): the near echo is an echo (0.85 set after item 0's log rows)
 GOOD = ("whole", "unsure")
 
 
@@ -57,9 +58,17 @@ def is_echo(reply: str, text: str) -> bool:
     return e == "echo" or (e == "near" and NEAR is not None)
 
 
+def short_echo(reply: str, text: str) -> bool:
+    """A question of fewer than ECHO_MIN_WORDS words said back word for word: reported, not a kill (16:28)."""
+    q = K.fold(text)
+    return bool(q) and len(q.split()) < ECHO_MIN_WORDS and K.fold(reply) == q
+
+
 def talk_kind(q: dict, reply: str, unsure: set) -> str:
     if K.slot(reply):
         return "slot"
+    if short_echo(reply, q.get("text") or ""):
+        return "short echo"
     if is_echo(reply, q.get("text") or ""):
         return "echo"
     if K.echo(reply, q.get("text") or "") == "near":

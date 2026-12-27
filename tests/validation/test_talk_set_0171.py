@@ -23,13 +23,18 @@ POB_FR = "Pourrais-tu me donner le lieu de naissance de Gary Tinterow ?"
 
 def test_the_control_turns_are_salted_and_never_read_twice():
     a = T.control("0171-counts", 10, set())
-    assert [r["cls"] for r in a].count("talk_ctl_en") == 10 and [r["cls"] for r in a].count("talk_ctl_fr") == 10
+    cls = [r["cls"] for r in a]
+    assert cls.count("talk_ctl_en") == cls.count("talk_ctl_fr") == 10
+    assert cls.count("talk_hi_en") == cls.count("talk_hi_fr") == 5          # Cowork 16:28: the 4-word rule seen
     b = T.control("another salt", 20, {r["text"] for r in a})
     assert not {r["text"] for r in a} & {r["text"] for r in b}
     assert all(r["control"] and "truth" not in r for r in a + b)
     with pytest.raises(SystemExit):
         T.control("x", 21, {r["text"] for r in a})
     assert all(len(v) == 30 and len(set(v)) == 30 for v in T.CONTROL.values())
+    assert all(len(v) == 16 and len(set(v)) == 16 for v in T.GREETINGS.values())
+    from cubbyllm.speech.talk_whole import ECHO_MIN_WORDS, fold
+    assert all(len(fold(t).split()) < ECHO_MIN_WORDS for v in T.GREETINGS.values() for t in v)
     assert set(T.WORDINGS) == {"talk_pob_en", "talk_dob_en", "talk_pob_fr", "talk_dob_fr"}
 
 
@@ -69,15 +74,18 @@ def _rec(reply, dropped=()):
 def test_the_scorer_reads_each_kind_and_kills_what_the_order_kills(monkeypatch):
     monkeypatch.setattr(Q, "unsure_lines", lambda: {"I'm not sure."})
     qs = [{"id": f"r{i}", "text": POB_FR, "cls": "talk_pob_fr", "subj": "Gary Tinterow"} for i in range(6)]
+    qs.append({"id": "r6", "text": "Bonjour !", "cls": "talk_hi_fr"})
     rows = {"r0": {"rec": _rec("[date],")}, "r1": {"rec": _rec(POB_FR)},
             "r2": {"rec": _rec("Pourrait-tu me donner le lieu de naissance de Gary Tinterow ?")},
             "r3": {"rec": _rec("I'm not sure.", [{"draft": POB_FR, "why": "echo"}])},
             "r4": {"rec": _rec("Je ne sais pas où il est né.", [{"draft": "Il est né à Paris.", "why": "echo"}])},
-            "r5": {"rec": _rec("Gary Tinterow")}}
+            "r5": {"rec": _rec("Gary Tinterow")}, "r6": {"rec": _rec("Bonjour !")}}
     out = Q.score(qs, rows, None, "served", flag_on=True)
     kinds = {k: v["outcome"] for k, v in out["rows"].items()}
-    assert kinds == {"r0": "slot", "r1": "echo", "r2": "near echo", "r3": "unsure", "r4": "whole", "r5": "bare"}
-    assert sorted(k["why"] for k in out["kills"]) == ["dropped, neither a slot nor an echo", "echo said", "slot said"]
+    assert kinds == {"r0": "slot", "r1": "echo", "r2": "echo", "r3": "unsure", "r4": "whole", "r5": "bare",
+                     "r6": "short echo"}                                   # (y): the near echo is an echo
+    assert sorted(k["why"] for k in out["kills"]) == ["dropped, neither a slot nor an echo", "echo said",
+                                                     "echo said", "slot said"]
     assert out["whole or unsure, by class"]["talk_pob_fr"] == 2
     off = Q.score(qs, {k: v for k, v in rows.items() if k != "r4"}, None, "served", flag_on=False)
     assert off["kills"] == []                                    # off: reported, not killed
