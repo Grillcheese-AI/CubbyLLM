@@ -141,6 +141,7 @@ class AskMemory:
         from ..speech.reply_lang import line, of, twin   # order 0166 (CB_REPLY_LANG=1): the record's one `lang`; off:
         lang = of(rec, question)                          # None, every line below as it was
         from . import worlds_agree                         # order 0163 (CB_WORLDS_AGREE=1): two worlds, one value
+        from ..worlds.wiki_loose_dates import say as loose_say
         if worlds_agree.on() and worlds_agree.check(self, question, lr, rec):
             return ran(rec, "worlds agree", False)
         from .ask_class import check as class_check       # an answer of the class asked (order 0047; CB_HELDOUT_FIXES=0 off)
@@ -175,6 +176,8 @@ class AskMemory:
                        refused={"answer": lr.result.answer, "why": "the sources disagree on it"})
         elif why:                                           # the question's tense or year is not the fact's: not said
             rec.update(answer=None, verified=False, reason="time_mismatch", refused={"answer": lr.result.answer, "why": why})
+        elif loose_say(self.world, h, rec, lang):         # order 0167 (CB_WIKI_LOOSE_DATES=1): a loose date, its mark
+            pass
         elif snap:                                        # a value that changes, from a dated snapshot: said "as of"
             rec.update(tier="as_of", reply=line("as_of", lang).format(y=snap[1], x=rec['answer']) + self._changed(h, snap[1], rec))
         elif undated and undated[0] == "refuse":          # the time rule (0012): a year asked, the books date nothing

@@ -204,8 +204,8 @@ def verdict(text: str, worlds, ask, fr_table: dict | None = None, pin=None, ids=
     out.update(loop={k: rec.get(k) for k in ("answer", "verified", "tier", "reason")}, tier=rec.get("tier"),
                as_of=_year(rec))
     changes = any(rel in getattr(w, "time_sensitive", ()) for w in worlds)
-    if got is None:
-        return {**out, "why": rec.get("reason") or "loop_refused"}
+    if got is None or (rec.get("loose_date") or {}).get("mark"):   # 0167: a loose date is never confirmed as exact
+        return {**out, "why": rec.get("reason") or "loop_refused"} if got is None else {**out, "why": "loose_date"}
     out["held_value"] = got
     by_items = CI.recorded(rec)                          # 0147: the loop's record holds its facts' items (CB_FACT_ITEMS)
     names = {res["item"]} if res.get("item") else (ids(res["subj"]) if ids else None)

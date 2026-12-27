@@ -15,7 +15,8 @@ is said (`AskMemory._checked`):
    property. The store's: the item the walk was placed on, else the items the store names by the subject's name
    exactly or with its punctuation folded, those that hold the property.
 4. **The comparison** (`worlds_agree_rules.kind`): same, a spelling split (2d), unconfirmed more words, nested places
-   (2b) and a coarser date are no conflict. Any other kind is.
+   (2b) and a coarser date are no conflict. Any other kind is. Order 0167 (``CB_WIKI_LOOSE_DATES=1``): a marked loose
+   date is met at its precision (`wiki_loose_dates.kind`), is no identity evidence, and is shown with its mark.
 5. **No conflict: the answer stands.** A conflict: the turn refuses and shows the values as `ambiguous_hop` shows its
    branches (the record's ``branches`` and ``refused["verified_answers"]``; 0162's ruling on what is shown):
    - ``worlds_disagree``: each world's value, the world's and the store's;
@@ -126,12 +127,16 @@ def check(loop, question: str, lr, rec: dict) -> bool:
     if not mine or not cands:
         return False
     what = "date" if "date" in cands[0][1][0] else "item"
-    kinds = {q: {v: R.kind(STORE, v, vals) for v, _w in mine} for q, vals in cands}
+    from ..worlds import wiki_loose_dates as LD           # order 0167: a marked loose date, met at its precision
+    lm = LD.of_subject(_worlds(loop.world), subject) if LD.on() else {}
+    kinds = {q: {v: LD.kind(lm[(pid, v)], vals) if (pid, v) in lm else R.kind(STORE, v, vals) for v, _w in mine}
+             for q, vals in cands}
     bad = {q for q, ks in kinds.items() if any(k not in R.AGREE for k in ks.values())}
     note.update(kinds={q: ks for q, ks in kinds.items()}, outcome="agree")
     if not bad:
         return False
-    facts = {p: [v for v, _w in theirs.get(p) or []] for p in R.IDENT[what]}
+    facts = {p: [v for v, _w in theirs.get(p) or [] if (p, v) not in lm] for p in R.IDENT[what]}   # 0167 Q2: no
+    # marked loose date is identity evidence
     doubts = {q: R.doubt(STORE, q, facts, what) for q, _ in cands}
     kept = [(q, vals) for q, vals in cands if doubts[q] != "in doubt"]
     note["doubt"] = doubts
@@ -156,9 +161,13 @@ def check(loop, question: str, lr, rec: dict) -> bool:
     from cubbyllm.speech.identity import guess_lang
     from cubbyllm.speech.reply_lang import of                # order 0166 (CB_REPLY_LANG=1): the record's one `lang`
     from .worlds_agree_say import line                       # item 1b: the person sees it
+    lang = of(rec, question) or guess_lang(question or "")
+    if lm:                                                   # 0167: the wiki's loose value said with its mark
+        note["loose"] = [lm[(pid, v)] for v, w, _k in shown if w != STORE_WORLD and (pid, v) in lm]
     rec.update(answer=None, verified=False, reason=reason, refused=refused,
                branches=[{"via": [{"hop": hop, "object": v}], "status": "verified", "answer": v} for v in values],
-               reply=line(reason, [(v, w) for v, w, _k in shown], other, of(rec, question) or guess_lang(question or "")))
+               reply=line(reason, [(LD.phrase(lm[(pid, v)], lang) if w != STORE_WORLD and (pid, v) in lm else v, w)
+                                   for v, w, _k in shown], other, lang))
     return True
 
 

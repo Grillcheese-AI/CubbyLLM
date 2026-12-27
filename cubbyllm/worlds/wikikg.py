@@ -85,6 +85,7 @@ def wiki_world(path: str | None = None, triples=None, inverse: bool = True, name
     are the store's `hygiene`. Order 0164 (``CB_WIKI_DATES``): a time relation's triple whose value is no date is not
     loaded (`wiki_dates`); the store keeps them in `rejected`."""
     from . import wiki_dates
+    from . import wiki_loose_dates as loose              # order 0167 (CB_WIKI_LOOSE_DATES=1, with 0164's and 0163's)
     from .base import FactStore
     if triples is None:
         if path is None:
@@ -100,6 +101,8 @@ def wiki_world(path: str | None = None, triples=None, inverse: bool = True, name
             if wiki_dates.on():                          # 0164: the date rule, its table and its flag
                 more, flag = wiki_dates.cache_parts()
                 code, sources, extra = code + [wiki_dates.__file__], sources + more, f"{extra};{flag}"
+            if loose.on():                               # 0167: the loose reader, its file and its flag
+                code, extra = code + [loose.__file__], f"{extra};loose=on"
             store = world_cache.cached(world_cache.folder(os.path.dirname(path)), name, sources, code, extra=extra,
                                        build=lambda: wiki_world(triples=load_triples(path), inverse=inverse, name=name))
             if wiki_dates.on():
@@ -107,15 +110,21 @@ def wiki_world(path: str | None = None, triples=None, inverse: bool = True, name
             return store
         triples = load_triples(path)
     triples, counts = hygiene(triples)
-    rejected = None
+    rejected = reads = None
     if wiki_dates.on():                                  # order 0164: a time relation holds a date, or is not loaded
-        triples, rejected = wiki_dates.split(triples)
+        if loose.on():                                   # order 0167: a loose date read at the precision it holds
+            triples, rejected, reads = wiki_dates.split_loose(triples)
+            counts["read_loose"] = len(reads)
+        else:
+            triples, rejected = wiki_dates.split(triples)
         counts["dropped_not_a_date"] = len(rejected)
         wiki_dates.write(rejected)
     store = FactStore(facts_from_triples(triples, inverse=inverse), name=name)
     store.hygiene = counts
     if rejected is not None:
         store.rejected = rejected
+    if reads is not None:
+        store.loose = loose.table(reads)
     return store
 
 

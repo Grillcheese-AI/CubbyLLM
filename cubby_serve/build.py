@@ -126,6 +126,9 @@ def build_serve(gguf: str | None, table: str | None, n_store: int, exe: str | No
         print(f"  wiki world: {len(ww):,} facts, {len(ww.index):,} indexed, {time.perf_counter() - t0:.0f}s", flush=True)
         if hasattr(ww, "rejected"):                      # order 0164 (CB_WIKI_DATES): a time relation holds a date
             print(f"  wiki dates: {len(ww.rejected):,} triples of a time relation not loaded (no date)", flush=True)
+        if hasattr(ww, "loose"):                         # order 0167 (CB_WIKI_LOOSE_DATES=1): read at their precision
+            print(f"  wiki loose dates: {len(ww.loose):,} read at the precision they hold, "
+                  f"{sum(1 for e in ww.loose.values() if e['mark']):,} marked", flush=True)
     if slotted is not None:
         slotted.index = slot_index(*brain.worlds.values())
         print(f"  slot index: {len(slotted.index):,} names the host knows, plus a question's own capitalised runs", flush=True)

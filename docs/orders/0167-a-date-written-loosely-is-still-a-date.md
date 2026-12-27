@@ -27,6 +27,10 @@ a later order"). This is that order.
 > 0163's scorer, listed by cause". Item 3 adds: an approximate or uncertain date is not identity evidence for the
 > doubt test. Item 4 becomes: the flag acts only where 0164's and 0163's flags are both on. The counts are a dev
 > read of the 37 spent subjects; the acceptance reads every fresh subject once.
+>
+> **Amended** (Cowork, 2026-12-26, 21:22, on Code C's check against 0164's read): the line for `doubt_007` reads
+> "`doubt_007` not in doubt: refused as `worlds_disagree`, both places shown, as in 0164's read; 0163's doubt line
+> then reads 1 of 10 by 0163's scorer, listed by cause."
 
 ## Build (Code C)
 0. **The count first, reported before anything is built.** On the 75 date-like values of 0164's count (no new read):
@@ -75,6 +79,10 @@ a later order"). This is that order.
 > 0163's scorer, listed by cause". Item 3 adds: an approximate or uncertain date is not identity evidence for the
 > doubt test. Item 4 becomes: the flag acts only where 0164's and 0163's flags are both on. The counts are a dev
 > read of the 37 spent subjects; the acceptance reads every fresh subject once.
+>
+> **Amended** (Cowork, 2026-12-26, 21:22, on Code C's check against 0164's read): the line for `doubt_007` reads
+> "`doubt_007` not in doubt: refused as `worlds_disagree`, both places shown, as in 0164's read; 0163's doubt line
+> then reads 1 of 10 by 0163's scorer, listed by cause."
 
 ## Constraints
 - Truth comes only from the store. No date is corrected, and no world is ranked (Nick's).

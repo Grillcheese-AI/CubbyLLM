@@ -14,6 +14,8 @@ date of birth); asked for that date, the walk could read out a town.
 - **What is not loaded** is kept with its reason: in the world's ``rejected``, counted in its ``hygiene``
   (``dropped_not_a_date``), and written as JSON lines to the file ``CB_WIKI_DATES`` names (any value but ``1``).
 - **Off** (unset or ``0``): nothing is read and nothing dropped; the world is as before, with no new attribute.
+- **Loose forms** (order 0167, `split_loose`, behind its own flag): a value this parser rejects is read once more by
+  `wiki_loose_dates.read` ("c. 1220", "Date18130119"); what that reads is kept, with its mark, and is not rejected.
 
 Wired: WIRED (``wikikg.wiki_world``).
 """
@@ -68,21 +70,40 @@ def time_relations(relations, p: dict | None = None) -> dict:
 
 def split(triples, p: dict | None = None) -> tuple[list, list]:
     """(the triples kept, the rejected: one dict each with the triple, the property, the value and the reason)."""
+    kept, rejected, _ = _split(triples, p, None)
+    return kept, rejected
+
+
+def split_loose(triples, p: dict | None = None) -> tuple[list, list, list]:
+    """Order 0167 (`wiki_loose_dates`): as `split`, but a value that does not parse is read once more by the loose
+    forms. A value so read is kept, with the read date as its triple's value. (kept, rejected, reads)."""
+    from .wiki_loose_dates import read
+    return _split(triples, p, read)
+
+
+def _split(triples, p, read) -> tuple[list, list, list]:
     from ..reasoning.worlds_agree_rules import as_date
     from .wikikg_relations import relation_entry
     timed = time_relations({r for _, r, _ in triples}, p)
     if not timed:
-        return list(triples), []
-    kept, rejected = [], []
+        return list(triples), [], []
+    kept, rejected, reads = [], [], []
     for s, r, o in triples:
         if r in timed:
-            value = s if relation_entry(r)[2] == "so" else o
+            so = relation_entry(r)[2] == "so"
+            value = s if so else o
             if as_date(value) is None:
+                got = read(value) if read is not None else None
+                if got:                                  # 0167: read at the precision it holds, its mark kept
+                    t = (got["value"], r, o) if so else (s, r, got["value"])
+                    kept.append(t)
+                    reads.append({"subject": s, "relation": r, "pid": timed[r], "written": value, **got, "triple": t})
+                    continue
                 rejected.append({"subject": s, "relation": r, "object": o, "pid": timed[r], "value": value,
                                  "reason": f"{r} is a time relation ({timed[r]}) and its value does not parse as a date"})
                 continue
         kept.append((s, r, o))
-    return kept, rejected
+    return kept, rejected, reads
 
 
 def write(rejected: list, path: str | None = None) -> None:
