@@ -114,6 +114,9 @@ class CubbyChat(ChatState):
             return "base-model guard leaked"
         if not voice_ok(reply, self.facts):
             return "voice rule"
+        from ..reasoning import fact_route               # order 0170 (CB_FACT_ROUTE=1): a draft that only echoes the names
+        if fact_route.on() and fact_route.echo(reply, user_text):   # of a question asking a named subject's property
+            return fact_route.ECHO
         if is_identity_reply(reply, self.facts) and not is_identity_question(user_text):
             # the identity SFT is the model's only chat training: it answers
             # who-it-is to anything. Off topic -> not offered; the don't-know

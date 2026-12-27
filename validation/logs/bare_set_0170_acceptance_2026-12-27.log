@@ -1,0 +1,6 @@
+{'en': 1367652, 'fr': 1174387} people; 4643 spent pairs
+bare_pob_en: 20 of 20
+bare_dob_en: 20 of 20
+bare_pob_fr: 20 of 20
+bare_dob_fr: 20 of 20
+80 questions {'bare_pob_en': 20, 'bare_dob_en': 20, 'bare_pob_fr': 20, 'bare_dob_fr': 20} $CUBBY_DATASETS\benches\bare_0170\acceptance\set.jsonl sha256 e3e54de27c290e9bfc8a12bedf69e83e05812cc0de7e29637c6c85220e1a7e0c

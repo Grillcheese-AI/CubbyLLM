@@ -97,8 +97,10 @@ class BrainRoute:
             return False, "a how-to, not a fact"       # before the grammar: "what is the best way to learn piano?" parses as a fact shape
         if parse_question(text) is not None:
             return True, "the fact grammar parses it"
+        from .reasoning import fact_route                # order 0170 (CB_FACT_ROUTE=1): "could you give me X's P?" and
+        names_p = fact_route.on() and fact_route.asks(text) is not None   # "tell me X's P." ask the store; off, as before
         if self._CAPABILITY.search(text):                # "do you know how to write code?" (live misroute 2026-09-03): about Cubby, not the world
-            return False, "about Cubby himself"
+            return (True, fact_route.WHY) if names_p else (False, "about Cubby himself")
         if self._CASUAL_Q.search(text):
             return False, "casual chat"
         if self._NO_FACTS.search(text) and not (self._WH_FACT.search(text) and not self._ASK_TO_PRODUCE.search(text)):
@@ -110,7 +112,7 @@ class BrainRoute:
             return True, "a question about the world"
         if self._PERSONAL_STMT.search(text):
             return False, "casual chat"
-        return False, "small talk"
+        return (True, fact_route.WHY) if names_p else (False, "small talk")
 
     def route(self, text: str) -> dict:
         """Learn-detect, commands, plugin cortices, then the thalamus:
