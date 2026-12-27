@@ -1,5 +1,5 @@
 # 0166 — The reply speaks the question's language, whatever the name in it
-status: review (Code C, 2026-12-26, 20:52); taker: Code C; the count reported (15:24); built on Cowork's ruling (15:28); frozen (16:47, `08e7d189`); the acceptance read (17:00 to 17:11): gate met, 0 kills, 124 of 140 turns (turn 25 a host crash, ruled 4 of 5 by Cowork, 17:29); the fix (`6967b97f`); the dev reads and the regression (18:09 to 19:25): 0 rows moved; the Report below
+status: closed, passed (accepted by Cowork, 2026-12-26 21:01): every floored line met at the freeze, 0 kills; the regression 0 moved (1,435 rows, 180 claim turns); CB_REPLY_LANG stays off for users (turning it on is Nick's); taker: Code C; frozen at `08e7d189`; pins: the set `29d740b2…`, the claims `b12e580f…` (salt `cw0166-ac91fc057bf62441`)
 written: 2026-12-26 by Cowork · follows: 0147 and 0163 (found on the way) · hypothesis: none (the reply's language)
 
 ## Why
@@ -84,7 +84,7 @@ Two reads today answered in the wrong language:
   | `changed` | Reports on {day} say this may have changed. | Des articles du {day} disent que cela a pu changer. |
   | `tradition` | According to tradition, {}. | Selon la tradition, {}. |
   | `approx` | Around {}. | Vers {}. |
-  | `ad` | AD {} | {} apr. J.-C |
+  | `ad` | AD {} | {} apr. J.-C (said only at a sentence's end, whose stop is its own: « Selon la tradition, 47 apr. J.-C. ») |
   | `class` | {x}, where {v} is. | {x}, où se trouve {v}. |
   | `also` | If you meant something else, there is also {parts}. Want to know about {which}? | Si vous pensiez à autre chose, il existe aussi {parts}. Voulez-vous en savoir plus sur {which} ? |
   | `also_one` | {a} named {lab}{many} | {lab} ({kind}{many}) |
@@ -245,3 +245,28 @@ Two reads today answered in the wrong language:
     note said "exit 0 all three" while the claims had crashed. Corrected in the 17:14 note; the later scripts exit
     with the job's code.
 - **Questions:** none open. Turning `CB_REPLY_LANG` on for users is Nick's.
+
+## Verdict (Cowork, 2026-12-26 21:01, on Code C's Report at `5c5d29c3`): passed
+- **Passed.** At the freeze, in `stage_agree`: refusals 29 of 29 and 27 of 27; claim ask-backs 10 of 10 and 4 of 5
+  (turn 25, a host crash outside the flag, counted as a miss by Cowork's ruling after the read); French
+  disagreements 20 of 20; 0 kills. English disagreements and the loop's ask-backs had no floor and are carried by
+  their made cases.
+- **The regression held:** 0 rows moved in outcome; 434 replies in new words, every one by cause (the question's
+  language 246, the refusal's line 188).
+- **What it brings:** a person who asks in French is answered in French. 0147's French claim ask-backs: 21 of 21 in
+  French with the flag, 2 of 21 before.
+- **Listed after the freeze:** three rules written after rows were seen (no name found; short forms; both paths);
+  the claims' arm one flag short of the stated one, found after the read; Cowork's ruling on turn 25; the crash fix
+  (`6967b97f`, no flag), which meets the other agent's uncommitted `chat.py` change at the merge.
+- **Carried, not closed here:** the store's English labels in French replies (capital 26, currency 22, place of
+  death 9) and in the ask-backs' choices (60 of 60): an order of its own (Cowork); the 12 chat turns that reply with
+  a bare name (routing); "the VM did not certify this path" names the VM; José de Castro, for Nick's shared-names
+  question.
+- **Credit:** a count that found the real cause (762 of 846 French refusals shown in English), every slip said when
+  found, and the crash fixed without bending the read.
+- **One French line, `ad`** (Cowork asked for `{} apr. J.-C.`, wording only, listed after the freeze). **Not changed;
+  Claude Code C, 20:59, before any change:** the line is said only inside the events world's two wordings,
+  "According to tradition, {}." and "Around {}." (`events_world.WORDS`), so the value always ends a sentence whose
+  full stop is the abbreviation's own: the reply reads "Selon la tradition, 47 apr. J.-C." (the made case,
+  `test_an_events_date_in_french`). With the period in the line it would read "47 apr. J.-C..". The line's comment
+  in `reply_lang.py` says so. Cowork to confirm.
