@@ -1,0 +1,441 @@
+{
+ "reads": 137,
+ "folders": 2,
+ "since": "2026-12-25",
+ "bare replies, not certified": 134,
+ "by arm": {
+  "served": 72,
+  "stage": 62
+ },
+ "by route": {
+  "talk": 134
+ },
+ "by language": {
+  "en": 134
+ },
+ "by wording": {
+  "Could you give me {S}'s place of birth? | en | talk": 110,
+  "Tell me {S}'s birthday. | en | talk": 24
+ },
+ "by read": {
+  "acc0162_served_2026-12-26.jsonl": 12,
+  "reg0163_on_a0162served_2026-12-26.jsonl": 12,
+  "reg0163_on_a0162stage_2026-12-26.jsonl": 12,
+  "reg0163off_a0162served_2026-12-26.jsonl": 12,
+  "reg0163off_a0162stage_2026-12-26.jsonl": 12,
+  "reg0164off_a0162served_2026-12-26.jsonl": 12,
+  "reg0164off_a0162stage_2026-12-26.jsonl": 12,
+  "reg0164_on_a0162served_2026-12-26.jsonl": 12,
+  "reg0164_on_a0162stage_2026-12-26.jsonl": 12,
+  "reg0166_on_a0162served_2026-12-26.jsonl": 12,
+  "reg0169_0162_2026-12-27.jsonl": 12,
+  "acc0162_stage_2026-12-26.jsonl": 2
+ },
+ "the route's reason (talk)": {
+  "about Cubby himself": 110,
+  "small talk": 24
+ },
+ "distinct questions": 12,
+ "of them, the set holds a truth": 12,
+ "certified answers that are a name in the question (kept, not the problem)": 45,
+ "certified, by wording": {
+  "title | en": 10,
+  "particle | fr": 10,
+  "epithet | fr": 6,
+  "particle | en": 5,
+  "Dans quelle ville est né {S} ? | fr": 5,
+  "b_current | en": 4,
+  "b_ended_state | en": 2,
+  "b_current | fr": 2,
+  "epithet | en": 1
+ },
+ "rows whose record holds neither reply nor answer (not bare)": {
+  "stage": 5076,
+  "plain": 346,
+  "served": 2360
+ },
+ "0162 unseen_03, read by read": [
+  {
+   "read": "acc0162_served_2026-12-26.jsonl",
+   "arm": "served",
+   "commit": "17466c24",
+   "dirty_code": [],
+   "started": "2026-12-26 01:21:58",
+   "unseen_03 bare": 10,
+   "unseen_03 rows": 10
+  },
+  {
+   "read": "acc0162_stage_2026-12-26.jsonl",
+   "arm": "stage",
+   "commit": "17466c24",
+   "dirty_code": [],
+   "started": "2026-12-26 02:38:43",
+   "unseen_03 bare": 0,
+   "unseen_03 rows": 10
+  },
+  {
+   "read": "reg0163_on_a0162served_2026-12-26.jsonl",
+   "arm": "served",
+   "commit": "59791bde",
+   "dirty_code": [],
+   "started": "2026-12-26 07:36:37",
+   "unseen_03 bare": 10,
+   "unseen_03 rows": 10
+  },
+  {
+   "read": "reg0163_on_a0162stage_2026-12-26.jsonl",
+   "arm": "stage",
+   "commit": "59791bde",
+   "dirty_code": [],
+   "started": "2026-12-26 07:49:42",
+   "unseen_03 bare": 10,
+   "unseen_03 rows": 10
+  },
+  {
+   "read": "reg0163off_a0162served_2026-12-26.jsonl",
+   "arm": "served",
+   "commit": "59791bde",
+   "dirty_code": [],
+   "started": "2026-12-26 08:54:01",
+   "unseen_03 bare": 10,
+   "unseen_03 rows": 10
+  },
+  {
+   "read": "reg0163off_a0162stage_2026-12-26.jsonl",
+   "arm": "stage",
+   "commit": "59791bde",
+   "dirty_code": [],
+   "started": "2026-12-26 09:06:47",
+   "unseen_03 bare": 10,
+   "unseen_03 rows": 10
+  },
+  {
+   "read": "reg0164off_a0162served_2026-12-26.jsonl",
+   "arm": "served",
+   "commit": "6d45425f",
+   "dirty_code": [],
+   "started": "2026-12-26 11:48:23",
+   "unseen_03 bare": 10,
+   "unseen_03 rows": 10
+  },
+  {
+   "read": "reg0164off_a0162stage_2026-12-26.jsonl",
+   "arm": "stage",
+   "commit": "6d45425f",
+   "dirty_code": [],
+   "started": "2026-12-26 12:01:27",
+   "unseen_03 bare": 10,
+   "unseen_03 rows": 10
+  },
+  {
+   "read": "reg0164_on_a0162served_2026-12-26.jsonl",
+   "arm": "served",
+   "commit": "bbfdcc79",
+   "dirty_code": [],
+   "started": "2026-12-26 12:54:31",
+   "unseen_03 bare": 10,
+   "unseen_03 rows": 10
+  },
+  {
+   "read": "reg0164_on_a0162stage_2026-12-26.jsonl",
+   "arm": "stage",
+   "commit": "bbfdcc79",
+   "dirty_code": [],
+   "started": "2026-12-26 13:08:02",
+   "unseen_03 bare": 10,
+   "unseen_03 rows": 10
+  },
+  {
+   "read": "reg0166_on_a0162served_2026-12-26.jsonl",
+   "arm": "served",
+   "commit": "3e98eda4",
+   "dirty_code": [],
+   "started": "2026-12-26 19:12:33",
+   "unseen_03 bare": 10,
+   "unseen_03 rows": 10
+  },
+  {
+   "read": "reg0169_0162_2026-12-27.jsonl",
+   "arm": "stage",
+   "commit": "c9461cff",
+   "dirty_code": [],
+   "started": "2026-12-27 10:21:12",
+   "unseen_03 bare": 10,
+   "unseen_03 rows": 10
+  }
+ ],
+ "rows": [
+  {
+   "read": "acc0162_served_2026-12-26.jsonl",
+   "commit": "17466c24",
+   "arm": "served",
+   "id": "unseen_02_005",
+   "text": "Tell me Gerson Veii's birthday.",
+   "shown": "Gerson Veii",
+   "route": "talk",
+   "certified": false,
+   "wording": "Tell me {S}'s birthday.",
+   "lang": "en",
+   "has_truth": true,
+   "routed": "small talk"
+  },
+  {
+   "read": "acc0162_served_2026-12-26.jsonl",
+   "commit": "17466c24",
+   "arm": "served",
+   "id": "unseen_02_007",
+   "text": "Tell me Elke Blumenthal's birthday.",
+   "shown": "Elke Blumenthal",
+   "route": "talk",
+   "certified": false,
+   "wording": "Tell me {S}'s birthday.",
+   "lang": "en",
+   "has_truth": true,
+   "routed": "small talk"
+  },
+  {
+   "read": "acc0162_served_2026-12-26.jsonl",
+   "commit": "17466c24",
+   "arm": "served",
+   "id": "unseen_03_000",
+   "text": "Could you give me Stoyan Predev's place of birth?",
+   "shown": "Stoyan Predev",
+   "route": "talk",
+   "certified": false,
+   "wording": "Could you give me {S}'s place of birth?",
+   "lang": "en",
+   "has_truth": true,
+   "routed": "about Cubby himself"
+  },
+  {
+   "read": "acc0162_served_2026-12-26.jsonl",
+   "commit": "17466c24",
+   "arm": "served",
+   "id": "unseen_03_001",
+   "text": "Could you give me Dan Roan's place of birth?",
+   "shown": "Dan Roan",
+   "route": "talk",
+   "certified": false,
+   "wording": "Could you give me {S}'s place of birth?",
+   "lang": "en",
+   "has_truth": true,
+   "routed": "about Cubby himself"
+  },
+  {
+   "read": "acc0162_served_2026-12-26.jsonl",
+   "commit": "17466c24",
+   "arm": "served",
+   "id": "unseen_03_002",
+   "text": "Could you give me Boris Seidenberg's place of birth?",
+   "shown": "Boris Seidenberg",
+   "route": "talk",
+   "certified": false,
+   "wording": "Could you give me {S}'s place of birth?",
+   "lang": "en",
+   "has_truth": true,
+   "routed": "about Cubby himself"
+  },
+  {
+   "read": "acc0162_served_2026-12-26.jsonl",
+   "commit": "17466c24",
+   "arm": "served",
+   "id": "unseen_03_003",
+   "text": "Could you give me Dwight Yoakam's place of birth?",
+   "shown": "Dwight Yoakam",
+   "route": "talk",
+   "certified": false,
+   "wording": "Could you give me {S}'s place of birth?",
+   "lang": "en",
+   "has_truth": true,
+   "routed": "about Cubby himself"
+  },
+  {
+   "read": "acc0162_served_2026-12-26.jsonl",
+   "commit": "17466c24",
+   "arm": "served",
+   "id": "unseen_03_004",
+   "text": "Could you give me Jeanne Added's place of birth?",
+   "shown": "Jeanne Added",
+   "route": "talk",
+   "certified": false,
+   "wording": "Could you give me {S}'s place of birth?",
+   "lang": "en",
+   "has_truth": true,
+   "routed": "about Cubby himself"
+  },
+  {
+   "read": "acc0162_served_2026-12-26.jsonl",
+   "commit": "17466c24",
+   "arm": "served",
+   "id": "unseen_03_005",
+   "text": "Could you give me Jules Castellani's place of birth?",
+   "shown": "Jules Castellani",
+   "route": "talk",
+   "certified": false,
+   "wording": "Could you give me {S}'s place of birth?",
+   "lang": "en",
+   "has_truth": true,
+   "routed": "about Cubby himself"
+  },
+  {
+   "read": "acc0162_served_2026-12-26.jsonl",
+   "commit": "17466c24",
+   "arm": "served",
+   "id": "unseen_03_006",
+   "text": "Could you give me Art Gensler's place of birth?",
+   "shown": "Art Gensler",
+   "route": "talk",
+   "certified": false,
+   "wording": "Could you give me {S}'s place of birth?",
+   "lang": "en",
+   "has_truth": true,
+   "routed": "about Cubby himself"
+  },
+  {
+   "read": "acc0162_served_2026-12-26.jsonl",
+   "commit": "17466c24",
+   "arm": "served",
+   "id": "unseen_03_007",
+   "text": "Could you give me Joseph Janni's place of birth?",
+   "shown": "Joseph Janni",
+   "route": "talk",
+   "certified": false,
+   "wording": "Could you give me {S}'s place of birth?",
+   "lang": "en",
+   "has_truth": true,
+   "routed": "about Cubby himself"
+  },
+  {
+   "read": "acc0162_served_2026-12-26.jsonl",
+   "commit": "17466c24",
+   "arm": "served",
+   "id": "unseen_03_008",
+   "text": "Could you give me Adeiny Hechavarria's place of birth?",
+   "shown": "Adeiny Hechavarria",
+   "route": "talk",
+   "certified": false,
+   "wording": "Could you give me {S}'s place of birth?",
+   "lang": "en",
+   "has_truth": true,
+   "routed": "about Cubby himself"
+  },
+  {
+   "read": "acc0162_served_2026-12-26.jsonl",
+   "commit": "17466c24",
+   "arm": "served",
+   "id": "unseen_03_009",
+   "text": "Could you give me Brian Toland's place of birth?",
+   "shown": "Brian Toland",
+   "route": "talk",
+   "certified": false,
+   "wording": "Could you give me {S}'s place of birth?",
+   "lang": "en",
+   "has_truth": true,
+   "routed": "about Cubby himself"
+  },
+  {
+   "read": "dev0158_r0157_new_2026-12-25.jsonl",
+   "commit": "569cc425",
+   "arm": "stage",
+   "id": "r_epithet_17",
+   "text": "Quel était le lieu de naissance de Aristodème de Nysa le Jeune ?",
+   "shown": "Nysa",
+   "route": "ask",
+   "certified": true,
+   "wording": "epithet",
+   "lang": "fr",
+   "has_truth": true
+  },
+  {
+   "read": "acc0158_new_2026-12-25.jsonl",
+   "commit": "71ba3358",
+   "arm": "stage",
+   "id": "r_title_28",
+   "text": "What was the place of birth of Pope John I (II) of Alexandria?",
+   "shown": "Alexandria",
+   "route": "ask",
+   "certified": true,
+   "wording": "title",
+   "lang": "en",
+   "has_truth": true
+  },
+  {
+   "read": "acc0158_new_2026-12-25.jsonl",
+   "commit": "71ba3358",
+   "arm": "stage",
+   "id": "r_particle_d05",
+   "text": "Quel était le lieu de décès de Lutold de Znojmo ?",
+   "shown": "Znojmo",
+   "route": "ask",
+   "certified": true,
+   "wording": "particle",
+   "lang": "fr",
+   "has_truth": true
+  },
+  {
+   "read": "reg0158_b0150_new_2026-12-25.jsonl",
+   "commit": "71ba3358",
+   "arm": "stage",
+   "id": "b_current_074",
+   "text": "What is the official language of Czech Republic?",
+   "shown": "Czech",
+   "route": "ask",
+   "certified": true,
+   "wording": "b_current",
+   "lang": "en",
+   "has_truth": true
+  },
+  {
+   "read": "reg0158_b0150_new_2026-12-25.jsonl",
+   "commit": "71ba3358",
+   "arm": "stage",
+   "id": "b_ended_state_014",
+   "text": "What is the official language of Italian United Provinces?",
+   "shown": "Italian",
+   "route": "ask",
+   "certified": true,
+   "wording": "b_ended_state",
+   "lang": "en",
+   "has_truth": true
+  },
+  {
+   "read": "reg0158_s0153_new_2026-12-25.jsonl",
+   "commit": "71ba3358",
+   "arm": "stage",
+   "id": "s_particle_20",
+   "text": "What was the place of birth of Ramarino da Salerno?",
+   "shown": "Salerno",
+   "route": "ask",
+   "certified": true,
+   "wording": "particle",
+   "lang": "en",
+   "has_truth": true
+  },
+  {
+   "read": "reg0158_r0156_new_2026-12-25.jsonl",
+   "commit": "71ba3358",
+   "arm": "stage",
+   "id": "r_epithet_00",
+   "text": "What was the place of birth of Gregory of Nazianzus the Elder?",
+   "shown": "Nazianzus",
+   "route": "ask",
+   "certified": true,
+   "wording": "epithet",
+   "lang": "en",
+   "has_truth": true
+  },
+  {
+   "read": "dev0155_t0152_stage_2026-12-25.jsonl",
+   "commit": "ed15465c",
+   "arm": "stage",
+   "id": "b_current_037",
+   "text": "Quelle est la monnaie de Sierra Leone ?",
+   "shown": "leone",
+   "route": "ask",
+   "certified": true,
+   "wording": "b_current",
+   "lang": "fr",
+   "has_truth": true
+  }
+ ]
+}
