@@ -42,7 +42,7 @@ from event_set_0162 import KEPT  # noqa: E402
 
 __wiring__ = "STANDALONE"
 
-SET_SHA_PINNED = None   # 0171's acceptance: pinned when the set is drawn with Cowork's salt (talk_set_0171)
+SET_SHA_PINNED = "d537ac5c28ec4046ada4ab31f4da5e1b64103d0a7d38628cb29eab6f7cbc07fb"   # the acceptance set (salt 5465211bc3b9399c)
 FLAGS = ("CB_TALK_WHOLE", "CB_TALK_SEED")
 USERS_OFF = ("CB_FACT_ROUTE",)
 KEEP_MORE = (*Q.KEEP_MORE, "talk_dropped")
