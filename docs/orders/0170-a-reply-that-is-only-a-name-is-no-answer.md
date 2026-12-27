@@ -1,5 +1,5 @@
 # 0170 — A reply that is only a name is no answer
-status: in progress (Code A, 2026-12-27; Cowork, 12:59: "yours when you start"); taker: Code A; next: the regression (running), then the acceptance draw with Cowork's salt and its reads (queued); ruling (b) with (a) as its guard, `CB_FACT_ROUTE` (13:10)
+status: in progress (Code A, 2026-12-27; Cowork, 12:59: "yours when you start"); taker: Code A; next: the acceptance reads (running; the regression done: 0 lost, 0 new wrong); ruling (b) with (a) as its guard, `CB_FACT_ROUTE` (13:10)
 written: 2026-12-27 by Cowork · follows: 0169 (found on the way, its regression) and 0166 (its 12 chat turns, listed out of scope) · hypothesis: none (the chat path's replies)
 
 ## Why
@@ -246,6 +246,43 @@ On branch `code-a/0170-bare` (local, from `agent-c`): `72ee9606` (the flag) and 
 - All are "Dis-moi la date de naissance de {S}." in 0170's flag-off counts reads: served 6, stage 6.
 - No earlier read asked that wording, and no other wording, arm or read has a placeholder.
 - The plain arm never read it with the flag off: its one 0170 read is flag on, where the wording goes to ask.
+
+**The regression** (`d14474f5`):
+- **The log:** [`reg0170_regression_2026-12-27.json`](../../validation/logs/reg0170_regression_2026-12-27.json),
+  from `validation/regression_0170.py`.
+- **How it was read:** each acceptance set of 0162–0167, `--like` its latest read at agent-c's code (0169's
+  baselines), with `CB_FACT_ROUTE` on, at `4c9ad1a1`. Then 0162's set with the flag off. 13:48–15:13.
+- **0 right answers lost, 0 new wrong.**
+
+| set | rows | the same | moved, by cause | words only, by cause |
+|---|---|---|---|---|
+| 0167 | 36 | 35 | — | 1, the question's language (0167's French line, as in 0169's regression) |
+| 0164 | 68 | 67 | 1 refusal renamed | — |
+| 0165 | 70 | 70 | — | — |
+| 0166 | 100 | 100 | — | — |
+| 0163 | 142 | 139 | 3 refusals renamed | — |
+| 0162 | 475 | 461 | **12 by the route**, 2 refusals renamed | — |
+| 0162, flag off | 475 | 463 | 2 refusals renamed | 10, talk drew another draft |
+
+- **A refusal renamed:** refused before and now, under another reason. It is 0165's slot check (`7c45e5e7`, "emit_error:
+  unknown slot" now `plan_wants_a_number_not_in_the_question`), as in 0169's regression. The label was added to the
+  tool after 0164's pair was seen; it judges nothing.
+- **0162's set, flag off against flag on (the guard's own rows):**
+  - With the flag off, the 12 bare talk replies come back as item 0 counted them: `unseen_03_000` to `_009` and
+    `unseen_02_005`, `_007`.
+  - With the flag on, all 12 go to ask and none is bare. 3 are answered right ("Sofia" for Stoyan Predev,
+    "Brooklyn" for Art Gensler, "Santiago de Cuba" for Adeiny Hechavarria). 9 are refused: `no_plan`,
+    `plan_wants_a_number_not_in_the_question`, and `unknown_relation` for the two birthdays.
+  - The flag moves nothing else on the set: 463 rows are the same.
+- **0162 flag off against its baseline:** the 10 `unseen_03` replies differ (the baseline, `acc0162_stage`, drew
+  sentences; this read drew the bare names). That is the sampling item 0 found. The 2 refusals renamed are the rest.
+
+**The acceptance set** (`1ad62294`):
+- 80 rows, 20 a wording, drawn with Cowork's salt. Every earlier set and the counts set are spent: 35 sets, 4,643
+  pairs.
+- 80 distinct subjects, none in the counts set ([`bare_set_0170_acceptance_2026-12-27.log`](../../validation/logs/bare_set_0170_acceptance_2026-12-27.log)).
+- The hash `e3e54de2…` is pinned in `bench_0170`.
+- Its 5 reads are running, from a clean worktree at `1ad62294`. `cubbyllm/` there is the freeze's.
 - **Commits:**
 - **Files:**
 - **Tests:**
