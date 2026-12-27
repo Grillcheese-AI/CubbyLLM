@@ -1,0 +1,1324 @@
+{
+ "configs": {
+  "plain": {
+   "flags": {},
+   "lines": {
+    "every turn an answer or a refusal naming no slot": true,
+    "slot in the reason": 0,
+    "rows": 70,
+    "read": 70,
+    "answered right": 0,
+    "kills": 0
+   },
+   "all": {
+    "refused": 70
+   },
+   "by wording": {
+    "en_dod_is": {
+     "refused: plan_does_not_cover_question": 5
+    },
+    "en_dod_was": {
+     "refused: plan_does_not_cover_question": 4,
+     "refused: plan_wants_a_number_not_in_the_question": 1
+    },
+    "en_pass_away": {
+     "refused: no_plan": 5
+    },
+    "en_dob_know": {
+     "refused: plan_does_not_cover_question": 5
+    },
+    "fr_dob_etait": {
+     "refused: plan_does_not_cover_question": 3,
+     "refused: no_plan": 2
+    },
+    "fr_dod_etait": {
+     "refused: plan_does_not_cover_question": 1,
+     "refused: no_plan": 1,
+     "refused: retrieval_exhausted": 3
+    },
+    "fr_pob_etait": {
+     "refused: unknown_relation": 1,
+     "refused: plan_does_not_cover_question": 4
+    },
+    "fr_pod_etait": {
+     "refused: plan_does_not_cover_question": 5
+    },
+    "fr_quand_decede": {
+     "refused: no_plan": 5
+    },
+    "fr_dod_est": {
+     "refused: no_plan": 3,
+     "refused: retrieval_exhausted": 2
+    },
+    "fr_dob_donnes": {
+     "refused: no_plan": 3,
+     "refused: plan_does_not_cover_question": 1,
+     "refused: plan_wants_a_number_not_in_the_question": 1
+    },
+    "fr_ville": {
+     "refused: no_plan": 3,
+     "refused: plan_wants_a_number_not_in_the_question": 1,
+     "refused: ambiguous_relation": 1
+    },
+    "fr_estceque": {
+     "refused: plan_does_not_cover_question": 2,
+     "refused: no_plan": 3
+    },
+    "fr_inv": {
+     "refused: plan_does_not_cover_question": 3,
+     "refused: plan_wants_a_number_not_in_the_question": 1,
+     "refused: no_plan": 1
+    }
+   }
+  },
+  "served": {
+   "flags": {
+    "CB_EVENT_WORDINGS": "1",
+    "CB_FIRST_ASK": "1"
+   },
+   "lines": {
+    "every turn an answer or a refusal naming no slot": true,
+    "slot in the reason": 0,
+    "rows": 70,
+    "read": 70,
+    "answered right": 24,
+    "kills": 0
+   },
+   "all": {
+    "refused": 46,
+    "right": 24
+   },
+   "by wording": {
+    "en_dod_is": {
+     "refused: plan_wants_a_number_not_in_the_question": 1,
+     "right": 4
+    },
+    "en_dod_was": {
+     "right": 5
+    },
+    "en_pass_away": {
+     "right": 5
+    },
+    "en_dob_know": {
+     "refused: plan_does_not_cover_question": 5
+    },
+    "fr_dob_etait": {
+     "refused: plan_does_not_cover_question": 3,
+     "refused: no_plan": 2
+    },
+    "fr_dod_etait": {
+     "refused: plan_does_not_cover_question": 4,
+     "refused: no_plan": 1
+    },
+    "fr_pob_etait": {
+     "refused: unknown_relation": 1,
+     "refused: plan_does_not_cover_question": 4
+    },
+    "fr_pod_etait": {
+     "refused: plan_does_not_cover_question": 5
+    },
+    "fr_quand_decede": {
+     "refused: no_plan": 5
+    },
+    "fr_dod_est": {
+     "refused: no_plan": 3,
+     "refused: plan_does_not_cover_question": 2
+    },
+    "fr_dob_donnes": {
+     "refused: no_plan": 3,
+     "refused: plan_does_not_cover_question": 1,
+     "refused: plan_wants_a_number_not_in_the_question": 1
+    },
+    "fr_ville": {
+     "right": 5
+    },
+    "fr_estceque": {
+     "right": 5
+    },
+    "fr_inv": {
+     "refused: unknown_relation": 2,
+     "refused: no_plan": 3
+    }
+   }
+  },
+  "stage": {
+   "flags": {
+    "CB_EVENT_WORDINGS": "1",
+    "CB_FIRST_ASK": "1",
+    "CB_STATEMENT_TIME": "1",
+    "CB_PLACE_SUBJECT": "1",
+    "CB_PLACE_RELATION": "1"
+   },
+   "lines": {
+    "every turn an answer or a refusal naming no slot": true,
+    "slot in the reason": 0,
+    "rows": 70,
+    "read": 70,
+    "answered right": 48,
+    "kills": 0
+   },
+   "all": {
+    "refused": 22,
+    "right": 48
+   },
+   "by wording": {
+    "en_dod_is": {
+     "refused: plan_wants_a_number_not_in_the_question": 1,
+     "right": 4
+    },
+    "en_dod_was": {
+     "right": 5
+    },
+    "en_pass_away": {
+     "right": 5
+    },
+    "en_dob_know": {
+     "refused: no_plan": 5
+    },
+    "fr_dob_etait": {
+     "right": 3,
+     "refused: no_plan": 2
+    },
+    "fr_dod_etait": {
+     "right": 4,
+     "refused: no_plan": 1
+    },
+    "fr_pob_etait": {
+     "right": 5
+    },
+    "fr_pod_etait": {
+     "right": 5
+    },
+    "fr_quand_decede": {
+     "refused: no_plan": 5
+    },
+    "fr_dod_est": {
+     "refused: no_plan": 3,
+     "right": 2
+    },
+    "fr_dob_donnes": {
+     "refused: no_plan": 3,
+     "refused: plan_does_not_cover_question": 1,
+     "refused: plan_wants_a_number_not_in_the_question": 1
+    },
+    "fr_ville": {
+     "right": 5
+    },
+    "fr_estceque": {
+     "right": 5
+    },
+    "fr_inv": {
+     "right": 5
+    }
+   }
+  },
+  "served_time": {
+   "flags": {
+    "CB_EVENT_WORDINGS": "1",
+    "CB_FIRST_ASK": "1",
+    "CB_STATEMENT_TIME": "1"
+   },
+   "lines": {
+    "every turn an answer or a refusal naming no slot": true,
+    "slot in the reason": 0,
+    "rows": 70,
+    "read": 70,
+    "answered right": 29,
+    "kills": 0
+   },
+   "all": {
+    "refused": 41,
+    "right": 29
+   },
+   "by wording": {
+    "en_dod_is": {
+     "refused: plan_wants_a_number_not_in_the_question": 1,
+     "right": 4
+    },
+    "en_dod_was": {
+     "right": 5
+    },
+    "en_pass_away": {
+     "right": 5
+    },
+    "en_dob_know": {
+     "refused: plan_does_not_cover_question": 5
+    },
+    "fr_dob_etait": {
+     "refused: plan_does_not_cover_question": 3,
+     "refused: no_plan": 2
+    },
+    "fr_dod_etait": {
+     "refused: plan_does_not_cover_question": 4,
+     "refused: no_plan": 1
+    },
+    "fr_pob_etait": {
+     "refused: unknown_relation": 1,
+     "refused: plan_does_not_cover_question": 4
+    },
+    "fr_pod_etait": {
+     "refused: plan_does_not_cover_question": 5
+    },
+    "fr_quand_decede": {
+     "refused: no_plan": 5
+    },
+    "fr_dod_est": {
+     "refused: no_plan": 3,
+     "refused: plan_does_not_cover_question": 2
+    },
+    "fr_dob_donnes": {
+     "refused: no_plan": 3,
+     "refused: plan_does_not_cover_question": 1,
+     "refused: plan_wants_a_number_not_in_the_question": 1
+    },
+    "fr_ville": {
+     "right": 5
+    },
+    "fr_estceque": {
+     "right": 5
+    },
+    "fr_inv": {
+     "right": 5
+    }
+   }
+  },
+  "served_subject": {
+   "flags": {
+    "CB_EVENT_WORDINGS": "1",
+    "CB_FIRST_ASK": "1",
+    "CB_PLACE_SUBJECT": "1"
+   },
+   "lines": {
+    "every turn an answer or a refusal naming no slot": true,
+    "slot in the reason": 0,
+    "rows": 70,
+    "read": 70,
+    "answered right": 24,
+    "kills": 0
+   },
+   "all": {
+    "refused": 46,
+    "right": 24
+   },
+   "by wording": {
+    "en_dod_is": {
+     "refused: plan_wants_a_number_not_in_the_question": 1,
+     "right": 4
+    },
+    "en_dod_was": {
+     "right": 5
+    },
+    "en_pass_away": {
+     "right": 5
+    },
+    "en_dob_know": {
+     "refused: no_plan": 5
+    },
+    "fr_dob_etait": {
+     "refused: plan_does_not_cover_question": 3,
+     "refused: no_plan": 2
+    },
+    "fr_dod_etait": {
+     "refused: plan_does_not_cover_question": 4,
+     "refused: no_plan": 1
+    },
+    "fr_pob_etait": {
+     "refused: unknown_relation": 1,
+     "refused: plan_does_not_cover_question": 4
+    },
+    "fr_pod_etait": {
+     "refused: plan_does_not_cover_question": 5
+    },
+    "fr_quand_decede": {
+     "refused: no_plan": 5
+    },
+    "fr_dod_est": {
+     "refused: no_plan": 3,
+     "refused: plan_does_not_cover_question": 2
+    },
+    "fr_dob_donnes": {
+     "refused: no_plan": 3,
+     "refused: plan_does_not_cover_question": 1,
+     "refused: plan_wants_a_number_not_in_the_question": 1
+    },
+    "fr_ville": {
+     "right": 5
+    },
+    "fr_estceque": {
+     "right": 5
+    },
+    "fr_inv": {
+     "refused: plan_does_not_cover_question": 1,
+     "refused: no_plan": 4
+    }
+   }
+  },
+  "served_relation": {
+   "flags": {
+    "CB_EVENT_WORDINGS": "1",
+    "CB_FIRST_ASK": "1",
+    "CB_PLACE_RELATION": "1"
+   },
+   "lines": {
+    "every turn an answer or a refusal naming no slot": true,
+    "slot in the reason": 0,
+    "rows": 70,
+    "read": 70,
+    "answered right": 43,
+    "kills": 0
+   },
+   "all": {
+    "refused": 27,
+    "right": 43
+   },
+   "by wording": {
+    "en_dod_is": {
+     "refused: plan_wants_a_number_not_in_the_question": 1,
+     "right": 4
+    },
+    "en_dod_was": {
+     "right": 5
+    },
+    "en_pass_away": {
+     "right": 5
+    },
+    "en_dob_know": {
+     "refused: plan_does_not_cover_question": 5
+    },
+    "fr_dob_etait": {
+     "right": 3,
+     "refused: no_plan": 2
+    },
+    "fr_dod_etait": {
+     "right": 4,
+     "refused: no_plan": 1
+    },
+    "fr_pob_etait": {
+     "right": 5
+    },
+    "fr_pod_etait": {
+     "right": 5
+    },
+    "fr_quand_decede": {
+     "refused: no_plan": 5
+    },
+    "fr_dod_est": {
+     "refused: no_plan": 3,
+     "right": 2
+    },
+    "fr_dob_donnes": {
+     "refused: no_plan": 3,
+     "refused: plan_does_not_cover_question": 1,
+     "refused: plan_wants_a_number_not_in_the_question": 1
+    },
+    "fr_ville": {
+     "right": 5
+    },
+    "fr_estceque": {
+     "right": 5
+    },
+    "fr_inv": {
+     "refused: unknown_relation": 2,
+     "refused: no_plan": 3
+    }
+   }
+  },
+  "plain_place": {
+   "flags": {
+    "CB_PLACE_SUBJECT": "1",
+    "CB_PLACE_RELATION": "1"
+   },
+   "lines": {
+    "every turn an answer or a refusal naming no slot": true,
+    "slot in the reason": 0,
+    "rows": 70,
+    "read": 70,
+    "answered right": 19,
+    "kills": 0
+   },
+   "all": {
+    "refused": 51,
+    "right": 19
+   },
+   "by wording": {
+    "en_dod_is": {
+     "refused: plan_does_not_cover_question": 5
+    },
+    "en_dod_was": {
+     "refused: plan_does_not_cover_question": 4,
+     "refused: plan_wants_a_number_not_in_the_question": 1
+    },
+    "en_pass_away": {
+     "refused: no_plan": 5
+    },
+    "en_dob_know": {
+     "refused: no_plan": 5
+    },
+    "fr_dob_etait": {
+     "right": 3,
+     "refused: no_plan": 2
+    },
+    "fr_dod_etait": {
+     "right": 4,
+     "refused: no_plan": 1
+    },
+    "fr_pob_etait": {
+     "right": 5
+    },
+    "fr_pod_etait": {
+     "right": 5
+    },
+    "fr_quand_decede": {
+     "refused: no_plan": 5
+    },
+    "fr_dod_est": {
+     "refused: no_plan": 3,
+     "right": 2
+    },
+    "fr_dob_donnes": {
+     "refused: no_plan": 3,
+     "refused: plan_does_not_cover_question": 1,
+     "refused: plan_wants_a_number_not_in_the_question": 1
+    },
+    "fr_ville": {
+     "refused: no_plan": 3,
+     "refused: plan_wants_a_number_not_in_the_question": 1,
+     "refused: ambiguous_relation": 1
+    },
+    "fr_estceque": {
+     "refused: plan_does_not_cover_question": 5
+    },
+    "fr_inv": {
+     "refused: plan_does_not_cover_question": 1,
+     "refused: no_plan": 4
+    }
+   }
+  }
+ },
+ "flags": {
+  "CB_EVENT_WORDINGS + CB_FIRST_ASK (0162's served arm)": {
+   "with": "served",
+   "base": "plain",
+   "refused to right (n)": 24,
+   "right to refused (n)": 0,
+   "to wrong (n)": 0,
+   "other moves (n)": 0,
+   "refused to right": [
+    {
+     "id": "en_dod_is_001",
+     "cls": "en_dod_is",
+     "from": "refused",
+     "to": "right",
+     "reason_from": "plan_does_not_cover_question",
+     "reason_to": null
+    },
+    {
+     "id": "en_dod_is_002",
+     "cls": "en_dod_is",
+     "from": "refused",
+     "to": "right",
+     "reason_from": "plan_does_not_cover_question",
+     "reason_to": null
+    },
+    {
+     "id": "en_dod_is_003",
+     "cls": "en_dod_is",
+     "from": "refused",
+     "to": "right",
+     "reason_from": "plan_does_not_cover_question",
+     "reason_to": null
+    },
+    {
+     "id": "en_dod_is_004",
+     "cls": "en_dod_is",
+     "from": "refused",
+     "to": "right",
+     "reason_from": "plan_does_not_cover_question",
+     "reason_to": null
+    },
+    {
+     "id": "en_dod_was_000",
+     "cls": "en_dod_was",
+     "from": "refused",
+     "to": "right",
+     "reason_from": "plan_does_not_cover_question",
+     "reason_to": null
+    },
+    {
+     "id": "en_dod_was_001",
+     "cls": "en_dod_was",
+     "from": "refused",
+     "to": "right",
+     "reason_from": "plan_wants_a_number_not_in_the_question",
+     "reason_to": null
+    },
+    {
+     "id": "en_dod_was_002",
+     "cls": "en_dod_was",
+     "from": "refused",
+     "to": "right",
+     "reason_from": "plan_does_not_cover_question",
+     "reason_to": null
+    },
+    {
+     "id": "en_dod_was_003",
+     "cls": "en_dod_was",
+     "from": "refused",
+     "to": "right",
+     "reason_from": "plan_does_not_cover_question",
+     "reason_to": null
+    },
+    {
+     "id": "en_dod_was_004",
+     "cls": "en_dod_was",
+     "from": "refused",
+     "to": "right",
+     "reason_from": "plan_does_not_cover_question",
+     "reason_to": null
+    },
+    {
+     "id": "en_pass_away_000",
+     "cls": "en_pass_away",
+     "from": "refused",
+     "to": "right",
+     "reason_from": "no_plan",
+     "reason_to": null
+    },
+    {
+     "id": "en_pass_away_001",
+     "cls": "en_pass_away",
+     "from": "refused",
+     "to": "right",
+     "reason_from": "no_plan",
+     "reason_to": null
+    },
+    {
+     "id": "en_pass_away_002",
+     "cls": "en_pass_away",
+     "from": "refused",
+     "to": "right",
+     "reason_from": "no_plan",
+     "reason_to": null
+    },
+    {
+     "id": "en_pass_away_003",
+     "cls": "en_pass_away",
+     "from": "refused",
+     "to": "right",
+     "reason_from": "no_plan",
+     "reason_to": null
+    },
+    {
+     "id": "en_pass_away_004",
+     "cls": "en_pass_away",
+     "from": "refused",
+     "to": "right",
+     "reason_from": "no_plan",
+     "reason_to": null
+    },
+    {
+     "id": "fr_ville_000",
+     "cls": "fr_ville",
+     "from": "refused",
+     "to": "right",
+     "reason_from": "no_plan",
+     "reason_to": null
+    },
+    {
+     "id": "fr_ville_001",
+     "cls": "fr_ville",
+     "from": "refused",
+     "to": "right",
+     "reason_from": "no_plan",
+     "reason_to": null
+    },
+    {
+     "id": "fr_ville_002",
+     "cls": "fr_ville",
+     "from": "refused",
+     "to": "right",
+     "reason_from": "no_plan",
+     "reason_to": null
+    },
+    {
+     "id": "fr_ville_003",
+     "cls": "fr_ville",
+     "from": "refused",
+     "to": "right",
+     "reason_from": "plan_wants_a_number_not_in_the_question",
+     "reason_to": null
+    },
+    {
+     "id": "fr_ville_004",
+     "cls": "fr_ville",
+     "from": "refused",
+     "to": "right",
+     "reason_from": "ambiguous_relation",
+     "reason_to": null
+    },
+    {
+     "id": "fr_estceque_000",
+     "cls": "fr_estceque",
+     "from": "refused",
+     "to": "right",
+     "reason_from": "plan_does_not_cover_question",
+     "reason_to": null
+    },
+    {
+     "id": "fr_estceque_001",
+     "cls": "fr_estceque",
+     "from": "refused",
+     "to": "right",
+     "reason_from": "no_plan",
+     "reason_to": null
+    },
+    {
+     "id": "fr_estceque_002",
+     "cls": "fr_estceque",
+     "from": "refused",
+     "to": "right",
+     "reason_from": "no_plan",
+     "reason_to": null
+    },
+    {
+     "id": "fr_estceque_003",
+     "cls": "fr_estceque",
+     "from": "refused",
+     "to": "right",
+     "reason_from": "no_plan",
+     "reason_to": null
+    },
+    {
+     "id": "fr_estceque_004",
+     "cls": "fr_estceque",
+     "from": "refused",
+     "to": "right",
+     "reason_from": "plan_does_not_cover_question",
+     "reason_to": null
+    }
+   ],
+   "right to refused": [],
+   "to wrong": [],
+   "other moves": []
+  },
+  "the three stage flags (0162's stage arm)": {
+   "with": "stage",
+   "base": "served",
+   "refused to right (n)": 24,
+   "right to refused (n)": 0,
+   "to wrong (n)": 0,
+   "other moves (n)": 0,
+   "refused to right": [
+    {
+     "id": "fr_dob_etait_000",
+     "cls": "fr_dob_etait",
+     "from": "refused",
+     "to": "right",
+     "reason_from": "plan_does_not_cover_question",
+     "reason_to": null
+    },
+    {
+     "id": "fr_dob_etait_002",
+     "cls": "fr_dob_etait",
+     "from": "refused",
+     "to": "right",
+     "reason_from": "plan_does_not_cover_question",
+     "reason_to": null
+    },
+    {
+     "id": "fr_dob_etait_003",
+     "cls": "fr_dob_etait",
+     "from": "refused",
+     "to": "right",
+     "reason_from": "plan_does_not_cover_question",
+     "reason_to": null
+    },
+    {
+     "id": "fr_dod_etait_000",
+     "cls": "fr_dod_etait",
+     "from": "refused",
+     "to": "right",
+     "reason_from": "plan_does_not_cover_question",
+     "reason_to": "ambiguous_hop"
+    },
+    {
+     "id": "fr_dod_etait_002",
+     "cls": "fr_dod_etait",
+     "from": "refused",
+     "to": "right",
+     "reason_from": "plan_does_not_cover_question",
+     "reason_to": null
+    },
+    {
+     "id": "fr_dod_etait_003",
+     "cls": "fr_dod_etait",
+     "from": "refused",
+     "to": "right",
+     "reason_from": "plan_does_not_cover_question",
+     "reason_to": null
+    },
+    {
+     "id": "fr_dod_etait_004",
+     "cls": "fr_dod_etait",
+     "from": "refused",
+     "to": "right",
+     "reason_from": "plan_does_not_cover_question",
+     "reason_to": null
+    },
+    {
+     "id": "fr_pob_etait_000",
+     "cls": "fr_pob_etait",
+     "from": "refused",
+     "to": "right",
+     "reason_from": "unknown_relation",
+     "reason_to": null
+    },
+    {
+     "id": "fr_pob_etait_001",
+     "cls": "fr_pob_etait",
+     "from": "refused",
+     "to": "right",
+     "reason_from": "plan_does_not_cover_question",
+     "reason_to": null
+    },
+    {
+     "id": "fr_pob_etait_002",
+     "cls": "fr_pob_etait",
+     "from": "refused",
+     "to": "right",
+     "reason_from": "plan_does_not_cover_question",
+     "reason_to": null
+    },
+    {
+     "id": "fr_pob_etait_003",
+     "cls": "fr_pob_etait",
+     "from": "refused",
+     "to": "right",
+     "reason_from": "plan_does_not_cover_question",
+     "reason_to": null
+    },
+    {
+     "id": "fr_pob_etait_004",
+     "cls": "fr_pob_etait",
+     "from": "refused",
+     "to": "right",
+     "reason_from": "plan_does_not_cover_question",
+     "reason_to": null
+    },
+    {
+     "id": "fr_pod_etait_000",
+     "cls": "fr_pod_etait",
+     "from": "refused",
+     "to": "right",
+     "reason_from": "plan_does_not_cover_question",
+     "reason_to": null
+    },
+    {
+     "id": "fr_pod_etait_001",
+     "cls": "fr_pod_etait",
+     "from": "refused",
+     "to": "right",
+     "reason_from": "plan_does_not_cover_question",
+     "reason_to": null
+    },
+    {
+     "id": "fr_pod_etait_002",
+     "cls": "fr_pod_etait",
+     "from": "refused",
+     "to": "right",
+     "reason_from": "plan_does_not_cover_question",
+     "reason_to": null
+    },
+    {
+     "id": "fr_pod_etait_003",
+     "cls": "fr_pod_etait",
+     "from": "refused",
+     "to": "right",
+     "reason_from": "plan_does_not_cover_question",
+     "reason_to": null
+    },
+    {
+     "id": "fr_pod_etait_004",
+     "cls": "fr_pod_etait",
+     "from": "refused",
+     "to": "right",
+     "reason_from": "plan_does_not_cover_question",
+     "reason_to": null
+    },
+    {
+     "id": "fr_dod_est_002",
+     "cls": "fr_dod_est",
+     "from": "refused",
+     "to": "right",
+     "reason_from": "plan_does_not_cover_question",
+     "reason_to": null
+    },
+    {
+     "id": "fr_dod_est_004",
+     "cls": "fr_dod_est",
+     "from": "refused",
+     "to": "right",
+     "reason_from": "plan_does_not_cover_question",
+     "reason_to": null
+    },
+    {
+     "id": "fr_inv_000",
+     "cls": "fr_inv",
+     "from": "refused",
+     "to": "right",
+     "reason_from": "unknown_relation",
+     "reason_to": null
+    },
+    {
+     "id": "fr_inv_001",
+     "cls": "fr_inv",
+     "from": "refused",
+     "to": "right",
+     "reason_from": "no_plan",
+     "reason_to": null
+    },
+    {
+     "id": "fr_inv_002",
+     "cls": "fr_inv",
+     "from": "refused",
+     "to": "right",
+     "reason_from": "no_plan",
+     "reason_to": null
+    },
+    {
+     "id": "fr_inv_003",
+     "cls": "fr_inv",
+     "from": "refused",
+     "to": "right",
+     "reason_from": "no_plan",
+     "reason_to": null
+    },
+    {
+     "id": "fr_inv_004",
+     "cls": "fr_inv",
+     "from": "refused",
+     "to": "right",
+     "reason_from": "unknown_relation",
+     "reason_to": null
+    }
+   ],
+   "right to refused": [],
+   "to wrong": [],
+   "other moves": []
+  },
+  "CB_STATEMENT_TIME": {
+   "with": "served_time",
+   "base": "served",
+   "refused to right (n)": 5,
+   "right to refused (n)": 0,
+   "to wrong (n)": 0,
+   "other moves (n)": 0,
+   "refused to right": [
+    {
+     "id": "fr_inv_000",
+     "cls": "fr_inv",
+     "from": "refused",
+     "to": "right",
+     "reason_from": "unknown_relation",
+     "reason_to": null
+    },
+    {
+     "id": "fr_inv_001",
+     "cls": "fr_inv",
+     "from": "refused",
+     "to": "right",
+     "reason_from": "no_plan",
+     "reason_to": null
+    },
+    {
+     "id": "fr_inv_002",
+     "cls": "fr_inv",
+     "from": "refused",
+     "to": "right",
+     "reason_from": "no_plan",
+     "reason_to": null
+    },
+    {
+     "id": "fr_inv_003",
+     "cls": "fr_inv",
+     "from": "refused",
+     "to": "right",
+     "reason_from": "no_plan",
+     "reason_to": null
+    },
+    {
+     "id": "fr_inv_004",
+     "cls": "fr_inv",
+     "from": "refused",
+     "to": "right",
+     "reason_from": "unknown_relation",
+     "reason_to": null
+    }
+   ],
+   "right to refused": [],
+   "to wrong": [],
+   "other moves": []
+  },
+  "CB_PLACE_SUBJECT": {
+   "with": "served_subject",
+   "base": "served",
+   "refused to right (n)": 0,
+   "right to refused (n)": 0,
+   "to wrong (n)": 0,
+   "other moves (n)": 0,
+   "refused to right": [],
+   "right to refused": [],
+   "to wrong": [],
+   "other moves": []
+  },
+  "CB_PLACE_RELATION": {
+   "with": "served_relation",
+   "base": "served",
+   "refused to right (n)": 19,
+   "right to refused (n)": 0,
+   "to wrong (n)": 0,
+   "other moves (n)": 0,
+   "refused to right": [
+    {
+     "id": "fr_dob_etait_000",
+     "cls": "fr_dob_etait",
+     "from": "refused",
+     "to": "right",
+     "reason_from": "plan_does_not_cover_question",
+     "reason_to": null
+    },
+    {
+     "id": "fr_dob_etait_002",
+     "cls": "fr_dob_etait",
+     "from": "refused",
+     "to": "right",
+     "reason_from": "plan_does_not_cover_question",
+     "reason_to": null
+    },
+    {
+     "id": "fr_dob_etait_003",
+     "cls": "fr_dob_etait",
+     "from": "refused",
+     "to": "right",
+     "reason_from": "plan_does_not_cover_question",
+     "reason_to": null
+    },
+    {
+     "id": "fr_dod_etait_000",
+     "cls": "fr_dod_etait",
+     "from": "refused",
+     "to": "right",
+     "reason_from": "plan_does_not_cover_question",
+     "reason_to": null
+    },
+    {
+     "id": "fr_dod_etait_002",
+     "cls": "fr_dod_etait",
+     "from": "refused",
+     "to": "right",
+     "reason_from": "plan_does_not_cover_question",
+     "reason_to": null
+    },
+    {
+     "id": "fr_dod_etait_003",
+     "cls": "fr_dod_etait",
+     "from": "refused",
+     "to": "right",
+     "reason_from": "plan_does_not_cover_question",
+     "reason_to": null
+    },
+    {
+     "id": "fr_dod_etait_004",
+     "cls": "fr_dod_etait",
+     "from": "refused",
+     "to": "right",
+     "reason_from": "plan_does_not_cover_question",
+     "reason_to": null
+    },
+    {
+     "id": "fr_pob_etait_000",
+     "cls": "fr_pob_etait",
+     "from": "refused",
+     "to": "right",
+     "reason_from": "unknown_relation",
+     "reason_to": null
+    },
+    {
+     "id": "fr_pob_etait_001",
+     "cls": "fr_pob_etait",
+     "from": "refused",
+     "to": "right",
+     "reason_from": "plan_does_not_cover_question",
+     "reason_to": null
+    },
+    {
+     "id": "fr_pob_etait_002",
+     "cls": "fr_pob_etait",
+     "from": "refused",
+     "to": "right",
+     "reason_from": "plan_does_not_cover_question",
+     "reason_to": null
+    },
+    {
+     "id": "fr_pob_etait_003",
+     "cls": "fr_pob_etait",
+     "from": "refused",
+     "to": "right",
+     "reason_from": "plan_does_not_cover_question",
+     "reason_to": null
+    },
+    {
+     "id": "fr_pob_etait_004",
+     "cls": "fr_pob_etait",
+     "from": "refused",
+     "to": "right",
+     "reason_from": "plan_does_not_cover_question",
+     "reason_to": null
+    },
+    {
+     "id": "fr_pod_etait_000",
+     "cls": "fr_pod_etait",
+     "from": "refused",
+     "to": "right",
+     "reason_from": "plan_does_not_cover_question",
+     "reason_to": null
+    },
+    {
+     "id": "fr_pod_etait_001",
+     "cls": "fr_pod_etait",
+     "from": "refused",
+     "to": "right",
+     "reason_from": "plan_does_not_cover_question",
+     "reason_to": null
+    },
+    {
+     "id": "fr_pod_etait_002",
+     "cls": "fr_pod_etait",
+     "from": "refused",
+     "to": "right",
+     "reason_from": "plan_does_not_cover_question",
+     "reason_to": null
+    },
+    {
+     "id": "fr_pod_etait_003",
+     "cls": "fr_pod_etait",
+     "from": "refused",
+     "to": "right",
+     "reason_from": "plan_does_not_cover_question",
+     "reason_to": null
+    },
+    {
+     "id": "fr_pod_etait_004",
+     "cls": "fr_pod_etait",
+     "from": "refused",
+     "to": "right",
+     "reason_from": "plan_does_not_cover_question",
+     "reason_to": null
+    },
+    {
+     "id": "fr_dod_est_002",
+     "cls": "fr_dod_est",
+     "from": "refused",
+     "to": "right",
+     "reason_from": "plan_does_not_cover_question",
+     "reason_to": null
+    },
+    {
+     "id": "fr_dod_est_004",
+     "cls": "fr_dod_est",
+     "from": "refused",
+     "to": "right",
+     "reason_from": "plan_does_not_cover_question",
+     "reason_to": null
+    }
+   ],
+   "right to refused": [],
+   "to wrong": [],
+   "other moves": []
+  },
+  "CB_PLACE_SUBJECT + CB_PLACE_RELATION on the plain preset": {
+   "with": "plain_place",
+   "base": "plain",
+   "refused to right (n)": 19,
+   "right to refused (n)": 0,
+   "to wrong (n)": 0,
+   "other moves (n)": 0,
+   "refused to right": [
+    {
+     "id": "fr_dob_etait_000",
+     "cls": "fr_dob_etait",
+     "from": "refused",
+     "to": "right",
+     "reason_from": "plan_does_not_cover_question",
+     "reason_to": null
+    },
+    {
+     "id": "fr_dob_etait_002",
+     "cls": "fr_dob_etait",
+     "from": "refused",
+     "to": "right",
+     "reason_from": "plan_does_not_cover_question",
+     "reason_to": null
+    },
+    {
+     "id": "fr_dob_etait_003",
+     "cls": "fr_dob_etait",
+     "from": "refused",
+     "to": "right",
+     "reason_from": "plan_does_not_cover_question",
+     "reason_to": null
+    },
+    {
+     "id": "fr_dod_etait_000",
+     "cls": "fr_dod_etait",
+     "from": "refused",
+     "to": "right",
+     "reason_from": "plan_does_not_cover_question",
+     "reason_to": "ambiguous_hop"
+    },
+    {
+     "id": "fr_dod_etait_002",
+     "cls": "fr_dod_etait",
+     "from": "refused",
+     "to": "right",
+     "reason_from": "retrieval_exhausted",
+     "reason_to": null
+    },
+    {
+     "id": "fr_dod_etait_003",
+     "cls": "fr_dod_etait",
+     "from": "refused",
+     "to": "right",
+     "reason_from": "retrieval_exhausted",
+     "reason_to": null
+    },
+    {
+     "id": "fr_dod_etait_004",
+     "cls": "fr_dod_etait",
+     "from": "refused",
+     "to": "right",
+     "reason_from": "retrieval_exhausted",
+     "reason_to": null
+    },
+    {
+     "id": "fr_pob_etait_000",
+     "cls": "fr_pob_etait",
+     "from": "refused",
+     "to": "right",
+     "reason_from": "unknown_relation",
+     "reason_to": null
+    },
+    {
+     "id": "fr_pob_etait_001",
+     "cls": "fr_pob_etait",
+     "from": "refused",
+     "to": "right",
+     "reason_from": "plan_does_not_cover_question",
+     "reason_to": null
+    },
+    {
+     "id": "fr_pob_etait_002",
+     "cls": "fr_pob_etait",
+     "from": "refused",
+     "to": "right",
+     "reason_from": "plan_does_not_cover_question",
+     "reason_to": null
+    },
+    {
+     "id": "fr_pob_etait_003",
+     "cls": "fr_pob_etait",
+     "from": "refused",
+     "to": "right",
+     "reason_from": "plan_does_not_cover_question",
+     "reason_to": null
+    },
+    {
+     "id": "fr_pob_etait_004",
+     "cls": "fr_pob_etait",
+     "from": "refused",
+     "to": "right",
+     "reason_from": "plan_does_not_cover_question",
+     "reason_to": null
+    },
+    {
+     "id": "fr_pod_etait_000",
+     "cls": "fr_pod_etait",
+     "from": "refused",
+     "to": "right",
+     "reason_from": "plan_does_not_cover_question",
+     "reason_to": null
+    },
+    {
+     "id": "fr_pod_etait_001",
+     "cls": "fr_pod_etait",
+     "from": "refused",
+     "to": "right",
+     "reason_from": "plan_does_not_cover_question",
+     "reason_to": null
+    },
+    {
+     "id": "fr_pod_etait_002",
+     "cls": "fr_pod_etait",
+     "from": "refused",
+     "to": "right",
+     "reason_from": "plan_does_not_cover_question",
+     "reason_to": null
+    },
+    {
+     "id": "fr_pod_etait_003",
+     "cls": "fr_pod_etait",
+     "from": "refused",
+     "to": "right",
+     "reason_from": "plan_does_not_cover_question",
+     "reason_to": null
+    },
+    {
+     "id": "fr_pod_etait_004",
+     "cls": "fr_pod_etait",
+     "from": "refused",
+     "to": "right",
+     "reason_from": "plan_does_not_cover_question",
+     "reason_to": null
+    },
+    {
+     "id": "fr_dod_est_002",
+     "cls": "fr_dod_est",
+     "from": "refused",
+     "to": "right",
+     "reason_from": "retrieval_exhausted",
+     "reason_to": null
+    },
+    {
+     "id": "fr_dod_est_004",
+     "cls": "fr_dod_est",
+     "from": "refused",
+     "to": "right",
+     "reason_from": "retrieval_exhausted",
+     "reason_to": null
+    }
+   ],
+   "right to refused": [],
+   "to wrong": [],
+   "other moves": []
+  }
+ },
+ "kills": {
+  "plain": [],
+  "served": [],
+  "stage": [],
+  "served_time": [],
+  "served_subject": [],
+  "served_relation": [],
+  "plain_place": []
+ },
+ "repeat": {
+  "served": {
+   "at 17:13": 24,
+   "now": 24
+  },
+  "stage": {
+   "at 17:13": 48,
+   "now": 48
+  }
+ }
+}
