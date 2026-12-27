@@ -16,3 +16,5 @@ def test_the_causes():
     assert X.cause(Q, S, {}, "Stoyan Predev", "I don't know that one.", "chat", "chat") == "the guard"
     assert X.cause("Hi!", None, {}, "Hello!", "Hey there!", "chat", "chat") == "talk drew another draft"
     assert X.cause("Where was X born?", "X", {}, None, "Paris", "ask", "ask") == "not the rule"
+    assert X.cause(Q, S, {}, "I don't know.", "I don't know.", "ask", "ask", {"answer": None, "reason": "emit_error"},
+                   {"answer": None, "reason": "no_plan"}) == "a refusal renamed"

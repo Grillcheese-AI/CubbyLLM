@@ -7,6 +7,8 @@ The rows are compared as `regression_0166.bench` compares them (the record, then
 - **the guard:** the words before were a bare reply (`count_0170.bare`) and are not now;
 - **talk drew another draft:** a talk turn before and now whose words differ, the route unmoved (the talk draft is
   sampled: temperature 0.7, seeded by the turn's draw count; found in item 0, Cowork's 13:10 note);
+- **a refusal renamed:** no answer before or now, the reason changed (a label added after the first pair's rows were
+  seen: 0165's slot check, `7c45e5e7`, as in 0169's regression; it judges nothing);
 - **not the rule:** anything else, listed whole.
 A right answer lost and a new wrong are counted whatever the cause.
 
@@ -31,13 +33,16 @@ __wiring__ = "STANDALONE"
 WHY = "a property of a named subject"          # cubbyllm.reasoning.fact_route.WHY, read from the record
 
 
-def cause(text: str, subj, rec_now: dict, said_before, said_now, kind_before, kind_now) -> str:
+def cause(text: str, subj, rec_now: dict, said_before, said_now, kind_before, kind_now, before=None, now=None) -> str:
     if (rec_now.get("route") or {}).get("why") == WHY:
         return "the route"
     if C.bare(said_before, text, subj) and not C.bare(said_now, text, subj):
         return "the guard"
     if kind_before == kind_now == "chat":
         return "talk drew another draft"
+    if before is not None and now is not None and before.get("answer") is None and now.get("answer") is None \
+            and before.get("reason") != now.get("reason"):
+        return "a refusal renamed"
     return "not the rule"
 
 
@@ -47,7 +52,7 @@ def annotate(res: dict, new: str, set_path: str | None) -> dict:
     for m in res["moved rows"]:
         q = qs.get(m["id"], {})
         m["cause"] = cause(m.get("text") or "", q.get("subj"), recs.get(m["id"], {}), m.get("said before"),
-                           m.get("said now"), m["before"].get("kind"), m["now"].get("kind"))
+                           m.get("said now"), m["before"].get("kind"), m["now"].get("kind"), m["before"], m["now"])
     for o in res.get("other words") or []:
         q, rec = qs.get(o["id"], {}), recs.get(o["id"], {})
         o["cause"] = cause(o.get("text") or "", q.get("subj"), rec, o.get("said before"), o.get("said now"),
