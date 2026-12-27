@@ -1,5 +1,5 @@
 # 0169 — A date is said at the precision the store holds, never finer
-status: in progress (Code A, 2026-12-27); taker: Code A; next: Cowork rules on the fix (flag or not), on item 0's count
+status: in progress (Code A, 2026-12-27); taker: Code A; next: items 1, 2 and 4 behind `CB_DATE_PRECISION` (Cowork's ruling, 07:10), made cases first
 written: 2026-12-26 by Cowork · follows: 0167 (found on the way, its dev read) · hypothesis: none (the fetch path's dates)
 
 ## Why
@@ -28,11 +28,39 @@ Wikidata store holds that date at **century** precision (`timePrecision` 7, writ
 4. **Made cases first:** a century, a decade, a year, a month and a day from the store, each said at its precision in
    each language; a store date at century precision never said as a year.
 
+**Cowork's rulings on item 0's count and on the design** (2026-12-27, 07:10 and 07:16; written before the freeze and
+before any draw):
+- **Item 3 (07:10): one new flag, `CB_DATE_PRECISION`, off for users.** The precision is lost where the fact's
+  sentence is written, before an answer is chosen. Off: `time_obj` and every reply as today, bit for bit, and the
+  regression with it off shows 0 changes. On: `time_obj` keeps the store's precision and the sentence says it, in both
+  languages, BC included; both callers get it. Turning it on is Nick's, after the read.
+- **Item 2 (07:10):** truth at the store's precision for this order's reads from now on; past verdicts stand, nothing
+  is re-scored.
+- **The design (07:16):** `date_precision.said` and `fr`, the flag in `time_obj`, Wikidata's century count (1101 is
+  in the 12th century, 1800 in the 18th).
+- **A. The French (07:16):** the record's language, through 0166's `reply_lang.of`. With `CB_DATE_PRECISION` alone
+  both languages get the English form; the French rows' arms carry `CB_REPLY_LANG` too. The first kill holds in every
+  arm and language.
+- **B. The worlds check (07:16), under the flag only:** `as_date` and `date_kind` read the new forms with their
+  precision. Two worlds agree when their dates agree at the coarser of the two precisions (1108 and "the 12th
+  century" agree at the century), and what is said is the coarser form. It ranks no source. Made cases first: a
+  century against a year inside it and one outside it, a decade against a day, and BC. The rows that went through
+  this path are listed apart in the Report. Off: the check as today, bit for bit.
+- **C. The BC year (07:16), under `CB_DATE_PRECISION`:** the store path's literal follows the RDF dump's numbering
+  (`-0271` is 272 BC), so today it says "271 BC". Under the flag it says the right year; off, as today. Count from
+  the logs the certified answers that carry a store-path BC year. Made cases: 1 BC, 272 BC and a BC century.
+
 ## Acceptance (pre-registered; the set is drawn after the freeze, the floors set from counts before it)
 - **Kill: a date said finer than its source holds it, one.**
 - **Kill: a wrong answer certified, one,** with truth as the store's value at the store's precision.
 - **The set:** subjects whose store date is at century, decade or year precision, and some at day precision, asked
   in 0162's wordings in both languages; each said at its precision or refused, at least the floor.
+- **The draw keeps only agreeing subjects** (Cowork's rule, 2026-12-27 07:10, written before the freeze and before
+  any draw): the set keeps only subjects whose store date and live item agree on the asked property at the store's
+  precision. It is checked at the draw from the item alone, with no reply read. The subjects this drops are counted
+  and listed. Why: where the live item and the store disagree by a day or a year (item 0's 13 id-read rows), the
+  second kill would trip for a cause that is not this order's; which of the two is right is Nick's to rank (0163's
+  ground).
 - **Regression row by row,** against the latest read of each set before this order: no right answer lost, no new
   wrong, every change listed by cause. A row that changes from a finer date to its true precision is listed as a
   change by the rule.
@@ -51,22 +79,22 @@ Wikidata store holds that date at **century** precision (`timePrecision` 7, writ
 ### Item 0: the count (2026-12-27, from the logs only: no read, no card)
 **Over:** the 118 reads since 0158 (dated 2026-12-25 on) on `origin/agent-c` at `b78d8fdc`, which holds master's
 too.
-- Each read row was matched to its set row by id and text: all 7,287 matched.
+- Each read row was matched to its set row by id and text: all 7,291 matched.
 - Each certified date answer was checked against the Wikidata store's statements of the row's item and property,
   through the store's client, read only.
 - Log: [`count_0169_2026-12-27.json`](../../validation/logs/count_0169_2026-12-27.json); tool:
   `validation/count_0169.py`.
 
-- **7,287 certified date answers; 11 said finer than the store holds them.** All 11 are birth or death dates of 5
+- **7,291 certified date answers; 11 said finer than the store holds them.** All 11 are birth or death dates of 5
   subjects, in 0164's and 0167's reads.
 - **By source** (the store's precision → the reply's):
 
-  | source | at its precision or coarser | finer than the store | the answer is no statement of the store's |
-  |---|---|---|---|
-  | live facts (the fetch's sentence) | 2,099 (day → day 2,093, year → year 6) | **5**: century → year 4, month → day 1 | 0 |
-  | id read (0157's read by id, live) | 4,606 (day → day 4,596, year → year 10) | **6**: century → year 4, decade → year 2 | 13 |
-  | wiki world (`CB_WIKI_DATES`, `CB_WIKI_LOOSE_DATES`) | 278 (day → day 269, day → year 2, month → year 1, year → year 6) | 0 | 3 |
-  | boot store | 276 (day → day 270, year → year 6) | 0 | 1 |
+  | source | at its precision or coarser | finer than the store | the answer is no statement of the store's | the store holds no date |
+  |---|---|---|---|---|
+  | live facts (the fetch's sentence) | 2,099 (day → day 2,093, year → year 6) | **5**: century → year 4, month → day 1 | 0 | 0 |
+  | id read (0157's read by id, live) | 4,606 (day → day 4,596, year → year 10) | **6**: century → year 4, decade → year 2 | 13 | 0 |
+  | wiki world (`CB_WIKI_DATES`, `CB_WIKI_LOOSE_DATES`) | 278 (day → day 269, day → year 2, month → year 1, year → year 6) | 0 | 3 | 4 |
+  | boot store | 276 (day → day 270, year → year 6) | 0 | 1 | 0 |
 
 - **The 11, by precision:** century said as a year, 8 (Dobrodeia of Kiev's "1101" 4, Dutty Boukman's "1800" 2,
   Marsilius of Inghen's "1335" 2); decade said as a year, 2 (Liutprand's "0680"); month said as a day, 1 (Gediminas's
@@ -120,6 +148,10 @@ too.
   | `dev0167_spent_stage_agree_off_2026-12-26` | Archilochus | P569 | 272 BC | -0271-01-01 (9) | live facts | at its precision |
 
 - **Rules written after a row was seen** (counted and listed):
+  - **A signed year counted as a date** (2026-12-27, after the first count, 7,287, was in the Report): the wiki
+    world writes its BC year signed, "-0645" for Archilochus's "c. 645 BC" and "-0464" for Zeuxis's "c. 464 BCE". The
+    first count did not take "-0645" for a date and left these 4 certified answers out (2 reads of 0167, 2 subjects).
+    The store holds no date for either: neither is finer. The count is 7,291 with them.
   - **8 subjects placed by hand.** Their set rows have no item, and the store's name lookup does not find the
     set's spelling. They are Dobrodeia of Kiev, D. T. Suzuki, Robert of Gloucester, Simon de Montfort, Mary McCarthy,
     Harold Alexander, Ibrahim II of Ifriqiya and Matilda I of Boulogne (`HAND` in the tool).
@@ -140,6 +172,14 @@ too.
     "1910" against the store's 1917 and 1918.
   - Their reads' scorers did not count them wrong. Which truth those scorers used is not checked here. This is
     0163's ground, where two worlds disagree, and I leave it as found.
+### Ruling C's count: certified answers that carry a store-path BC year (2026-12-27, from the logs only)
+- **None.** Over every read in the logs (146; the 118 since 0158 among them), 5 certified answers carry a BC year:
+  - 1 from the live facts, which read Wikidata's JSON (Archilochus's birth, "272 BC", the store's `-0271`: right);
+  - 4 from the wiki world, its own signed year ("-0645" twice, "-0464" twice; above).
+- None came by the store path: neither the id read's fallback to the store nor the boot store certified a BC year.
+- So the fix changes no answer in these logs. It holds for a store-path BC year to come.
+- Tool: a scratch scan over the read records' `answer`, `fetched` and `id_read`; its rows are the 5 above.
+
 - **Commits:**
 - **Files:**
 - **Tests:**

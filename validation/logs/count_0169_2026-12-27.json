@@ -1,6 +1,6 @@
 {
  "reads": 118,
- "answers": 7287,
+ "answers": 7291,
  "finer": 11,
  "by": [
   {
@@ -128,6 +128,13 @@
    "held": null,
    "reply": "year",
    "n": 2
+  },
+  {
+   "source": "wiki world",
+   "verdict": "the store holds no date",
+   "held": null,
+   "reply": "year",
+   "n": 4
   }
  ],
  "finer rows": [
@@ -475,6 +482,38 @@
   },
   {
    "read": "dev0167_spent_stage_agree_2026-12-26.jsonl",
+   "id": "approximate_001",
+   "subject": "Archilochus",
+   "qid": [
+    "Q108577191",
+    "Q123339407",
+    "Q776502"
+   ],
+   "pid": "P570",
+   "said": "-0645",
+   "reply": "year",
+   "held": null,
+   "verdict": "the store holds no date",
+   "source": "wiki world",
+   "store": [],
+   "by hand": false
+  },
+  {
+   "read": "dev0167_spent_stage_agree_2026-12-26.jsonl",
+   "id": "approximate_008",
+   "subject": "Zeuxis Painter",
+   "qid": [],
+   "pid": "P569",
+   "said": "-0464",
+   "reply": "year",
+   "held": null,
+   "verdict": "the store holds no date",
+   "source": "wiki world",
+   "store": [],
+   "by hand": false
+  },
+  {
+   "read": "dev0167_spent_stage_agree_2026-12-26.jsonl",
    "id": "glued_day_010",
    "subject": "DT Suzuki",
    "qid": [
@@ -706,6 +745,38 @@
      11
     ]
    ],
+   "by hand": false
+  },
+  {
+   "read": "reg0167_on_d0164agree_2026-12-26.jsonl",
+   "id": "rejected_alone_000",
+   "subject": "Archilochus",
+   "qid": [
+    "Q108577191",
+    "Q123339407",
+    "Q776502"
+   ],
+   "pid": "P570",
+   "said": "-0645",
+   "reply": "year",
+   "held": null,
+   "verdict": "the store holds no date",
+   "source": "wiki world",
+   "store": [],
+   "by hand": false
+  },
+  {
+   "read": "reg0167_on_d0164agree_2026-12-26.jsonl",
+   "id": "rejected_alone_015",
+   "subject": "Zeuxis Painter",
+   "qid": [],
+   "pid": "P569",
+   "said": "-0464",
+   "reply": "year",
+   "held": null,
+   "verdict": "the store holds no date",
+   "source": "wiki world",
+   "store": [],
    "by hand": false
   },
   {
@@ -1404,6 +1475,24 @@
   },
   {
    "read": "dev0167_spent_stage_agree_2026-12-26.jsonl",
+   "id": "approximate_001",
+   "subject": "Archilochus",
+   "qid": [
+    "Q108577191",
+    "Q123339407",
+    "Q776502"
+   ],
+   "pid": "P570",
+   "said": "-0645",
+   "reply": "year",
+   "held": null,
+   "verdict": "the store holds no date",
+   "source": "wiki world",
+   "store": [],
+   "by hand": false
+  },
+  {
+   "read": "dev0167_spent_stage_agree_2026-12-26.jsonl",
    "id": "approximate_002",
    "subject": "Robert1st Earl Of Gloucester",
    "qid": [
@@ -1463,6 +1552,20 @@
      9
     ]
    ],
+   "by hand": false
+  },
+  {
+   "read": "dev0167_spent_stage_agree_2026-12-26.jsonl",
+   "id": "approximate_008",
+   "subject": "Zeuxis Painter",
+   "qid": [],
+   "pid": "P569",
+   "said": "-0464",
+   "reply": "year",
+   "held": null,
+   "verdict": "the store holds no date",
+   "source": "wiki world",
+   "store": [],
    "by hand": false
   },
   {
@@ -1624,6 +1727,24 @@
   },
   {
    "read": "reg0167_on_d0164agree_2026-12-26.jsonl",
+   "id": "rejected_alone_000",
+   "subject": "Archilochus",
+   "qid": [
+    "Q108577191",
+    "Q123339407",
+    "Q776502"
+   ],
+   "pid": "P570",
+   "said": "-0645",
+   "reply": "year",
+   "held": null,
+   "verdict": "the store holds no date",
+   "source": "wiki world",
+   "store": [],
+   "by hand": false
+  },
+  {
+   "read": "reg0167_on_d0164agree_2026-12-26.jsonl",
    "id": "rejected_alone_007",
    "subject": "Simon De Montfort6th Earl Of Leicester",
    "qid": [
@@ -1663,6 +1784,20 @@
     ]
    ],
    "by hand": true
+  },
+  {
+   "read": "reg0167_on_d0164agree_2026-12-26.jsonl",
+   "id": "rejected_alone_015",
+   "subject": "Zeuxis Painter",
+   "qid": [],
+   "pid": "P569",
+   "said": "-0464",
+   "reply": "year",
+   "held": null,
+   "verdict": "the store holds no date",
+   "source": "wiki world",
+   "store": [],
+   "by hand": false
   },
   {
    "read": "reg0167off_c0164agree_2026-12-26.jsonl",

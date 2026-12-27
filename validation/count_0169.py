@@ -2,7 +2,8 @@
 every read since 0158, its source, the precision its source held, and the precision of the reply.
 
 - **The answers:** each row of a read (``<read>.jsonl`` with a ``rec``) whose record is certified (``verified``) and
-  whose answer is a date: a day ``YYYY-MM-DD``, a month ``YYYY-MM-00``, a year ``YYYY`` or ``N BC``.
+  whose answer is a date: a day ``YYYY-MM-DD``, a month ``YYYY-MM-00``, a year ``YYYY`` or ``N BC``, or a signed
+  year ``-YYYY`` (the wiki world's BC year, ``-0645`` for its "c. 645 BC"; added after 4 such rows were seen).
 - **The row's item:** the set row it was asked from (matched by id and text over every ``set.jsonl`` and
   ``claims.jsonl`` under the benches folder), its ``qid`` and ``pid``. A row with no ``qid`` is placed by the store's
   own name lookup (exact or folded), else by ``HAND`` (placed by hand after the row was seen; listed in the log).
@@ -34,7 +35,7 @@ sys.path.insert(0, str(pathlib.Path(__file__).resolve().parents[1]))
 __wiring__ = "STANDALONE"
 
 DAY = re.compile(r"^\d{4}-\d{2}-\d{2}$")
-YEAR = re.compile(r"^\d{1,4}( BC)?$")
+YEAR = re.compile(r"^(?:\d{1,4}( BC)?|-\d{4})$")
 NAME = {6: "millennium", 7: "century", 8: "decade", 9: "year", 10: "month", 11: "day"}
 SKIP = re.compile(r"(booted|vault|history|wiki_rejected|rows|claims)\.jsonl$")
 WIKI_FLAGS = ("CB_WIKI_DATES", "CB_WIKI_LOOSE_DATES")
@@ -54,7 +55,7 @@ def is_date(a: str) -> bool:
 
 
 def year_said(a: str) -> int:
-    return -int(a.split()[0]) if a.endswith("BC") else int(a[:4])
+    return -int(a.split()[0]) if a.endswith("BC") else -int(a[1:5]) if a.startswith("-") else int(a[:4])
 
 
 def year_held(t: str) -> int:
@@ -80,7 +81,8 @@ def verdict(answer: str, held: list) -> tuple:
 def source(rec: dict, answer: str, flags: list, wiki: list) -> str:
     if any(answer in t for t, _ in rec.get("fetched") or []):
         return "id read" if rec.get("id_read") else "live facts"
-    if any(f in flags for f in WIKI_FLAGS) and answer[:4] in " ".join(map(str, wiki or [])):
+    key = answer[1:5].lstrip("0") if answer.startswith("-") else answer[:4]      # a signed year: its digits, "645"
+    if any(f in flags for f in WIKI_FLAGS) and key in " ".join(map(str, wiki or [])):
         return "wiki world"
     return "boot store"
 

@@ -25,6 +25,8 @@ def s(time, p):
     ("1208", [s("+1208-05-30", 11)], ("at its precision or coarser", 11)),
     ("1912-06-21", [s("+1912-06-21", 11)], ("at its precision or coarser", 11)),
     ("272 BC", [s("-0271-01-01", 9)], ("at its precision or coarser", 9)),  # the RDF dump's BC numbering
+    ("-0645", [s("-0644-01-01", 9)], ("at its precision or coarser", 9)),  # the wiki world's signed BC year
+    ("-0645", [], ("the store holds no date", None)),
     ("1881-12-23", [s("+1880-12-23", 11)], ("not in the store", None)),
     ("1101", [], ("the store holds no date", None)),
 ])
@@ -38,6 +40,7 @@ def test_the_source_of_an_answer():
     assert C.source({**fetched, "id_read": {"qid": "Q1"}}, "1101", [], []) == "id read"
     assert C.source({}, "1108", ["CB_WIKI_LOOSE_DATES"], ["c. 1108"]) == "wiki world"
     assert C.source({}, "1108", [], ["c. 1108"]) == "boot store"
+    assert C.source({}, "-0645", ["CB_WIKI_LOOSE_DATES"], ["c. 645 BC"]) == "wiki world"
 
 
 def test_the_count_on_made_reads(tmp_path):
