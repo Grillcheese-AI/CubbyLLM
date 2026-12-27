@@ -1,5 +1,5 @@
 # 0171 — Talk says nothing broken: no placeholder, no echo, and the same question gets the same reply
-status: in progress (Code A, 2026-12-27; Cowork, 16:04: "yours"); taker: Code A; next: Cowork's floors and salt; the freeze `e5568404` (Cowork, 17:52)
+status: in progress (Code A, 2026-12-27; Cowork, 16:04: "yours"); taker: Code A; next: Cowork's salt (on `080a93a4`), then the acceptance draw; the freeze `e5568404` (Cowork, 17:52)
 written: 2026-12-27 by Cowork · follows: 0170 (found on the way, its counts and acceptance reads) · hypothesis: none (the talk path's replies)
 
 ## Why
@@ -330,6 +330,31 @@ Static, over `cubbyllm/` and `cubby_serve/`: every write to a chat attribute out
     grows.
   - `watch` and `watch_lines` (`CB_EYE=1`, order 0096): the owner's video's `Watch:` lines reach every later talk
     prompt, in every session.
+
+### Cowork's 18:04 ruling, built (`080a93a4`)
+- **A rule change after the freeze: `$N` narrowed.**
+  - It matched any `$` before a digit or a word, so it caught dollar amounts and LaTeX. It now matches only the
+    code's own slot form, the reasoning slot table's `$E1`, `$N2`, `$R1`, `$K1`, `$S3` (`cubbyllm/reasoning/slots.py`;
+    no template in the code uses another `$` form).
+  - The made case: "It costs $20." is not dropped; nor is "$4.50" or "$f(x) = x^2$". "We know that $100 - $N1." is.
+  - The counts it moves: on the pair at the fix, 6 of the 9 slot drops a read (dollar amounts and LaTeX, all
+    off-topic mathematics for greetings and thanks); on the pair at `dff67620`, 7 of 9; on the one-conversation
+    reads, none (they dropped no slot).
+  - The drops that stay: a real `$N1`, a `___` line, and a LaTeX `\frac{..}{2}`, which `{word}` still catches.
+  - No floor moves: a whole reply and the "I'm not sure" line count the same.
+- **The scorer reads the guard's slots:** `score_0171` takes `talk_whole.slot`, not item 0's `count_0171.slot`,
+  which stays as committed. One definition serves the guard and the scorer.
+- **The floors, written into `score_0171` before the draw:** on served, stage_agree and plain, the rows a class
+  gives whole or the "I'm not sure" line. A row routed to ask is reported, not counted.
+  - pob_en 14 of 20; pob_fr 12 of 20; dob_en 1 of 20; dob_fr 14 of 20;
+  - ctl_en 4 of 10; ctl_fr 5 of 10; hi_en 4 of 10; hi_fr 5 of 10.
+- **The acceptance sizes:** 20 a wording and 10 a control or greeting class (`--per 20 --per-control 10 --per-hi
+  10`). The defaults draw the counts set as before. After the counts set and every earlier set, 20 control turns
+  and 11 greetings remain in each language.
+- **Tests:** the made cases, the scorer's slots and floors, and the sizes. speech, brain, serve, validation,
+  builders and the guards: 2,130 passed, 39 skipped.
+- **The diff from the freeze:** `git diff e5568404 080a93a4 -- cubbyllm cubby_serve` is `talk_whole.py` only (the
+  `$N` form and its docstring). The acceptance reads run at `080a93a4` or later.
 
 - **Commits:**
 - **Files:**
