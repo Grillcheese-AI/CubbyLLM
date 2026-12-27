@@ -103,7 +103,7 @@ def main(argv=None) -> int:
     out = {}
     for i, (new, old) in enumerate(a.pair):
         s = a.set[i] if i < len(a.set) else None
-        out[pathlib.Path(new).name] = annotate(G.bench(new, old, s), new, s, store)
+        out[f"{pathlib.Path(new).name} vs {pathlib.Path(old).name}"] = annotate(G.bench(new, old, s), new, s, store)
     pathlib.Path(a.out).write_text(json.dumps(out, indent=1, ensure_ascii=False) + "\n", encoding="utf-8")
     for k, v in out.items():
         print(k, {x: v.get(x) for x in ("rows", "the same", "moved", "words only", "moved by cause", "right lost",
