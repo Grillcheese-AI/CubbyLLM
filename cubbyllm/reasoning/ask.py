@@ -33,7 +33,7 @@ from .ask_words import (ABSENT_REPLY, SAY, _AS_OF_PHRASE, _CATEGORY, _GROUP, _IS
 from .ask_claims import (BACKWARD_CUES, FORWARD_CUES, _BEGIN, _CAUSAL_REL, _END, _PRONOUN, _SENT,  # noqa: F401
                          _aliases, _cue, _learned, _mentions, branch_clarify, claim_check, parse_choose, talk_reply)
 from .ask_namesakes import after_walk, also, seed_for
-from . import uncertified as unc
+from . import slot_refusal, uncertified as unc   # slot_refusal: order 0165 item 2
 from . import place_relation                    # order 0154 (CB_PLACE_RELATION=1): the host places the relation
 from ..spatial.scene_ask import scene_ask
 from .ask_memory import AskMemory
@@ -246,7 +246,7 @@ class AskLoop(AskDated, AskProfile, AskRelation, AskMemory, AskRecall):
                     return rec
                 ep = emitted_plan(program, id_read.seed_norm(asked, normalize))   # 0157: a placed name as placed
             except Exception as e:                       # noqa: BLE001 -- the proposer failed; the loop has nothing to dispose
-                ep = None; rec["reason"] = f"emit_error: {str(e)[:120]}"
+                ep = None; rec["reason"] = slot_refusal.reason(e)   # 0165: a slot refusal named for what happened
             if sa:
                 ep, rec["scene_shape"] = ([sa[1]], sa[2]), sa[0]
             if ed:                                       # 0155 2c (both place flags): its name and relation placed

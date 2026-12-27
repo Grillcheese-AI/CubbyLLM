@@ -6,13 +6,13 @@ done; a claimed order whose status goes on after a comma ("in progress, step 1's
 """
 from __future__ import annotations
 
-import sys
+import importlib.util
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-sys.path.insert(0, str(ROOT / "tools"))
-
-import order_queue as q  # noqa: E402
+_SPEC = importlib.util.spec_from_file_location("order_queue_0147", ROOT / "tools" / "order_queue.py")
+q = importlib.util.module_from_spec(_SPEC)              # loaded from its file: sys.path is never touched (the suite
+_SPEC.loader.exec_module(q)                             # lock's guard, test_suite_lock_0144, forbids it)
 
 __wiring__ = "TEST"
 

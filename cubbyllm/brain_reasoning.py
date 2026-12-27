@@ -143,7 +143,8 @@ class ReasoningCortex:
             gen = self.emitter.emit(prompt, context="programs", max_new_tokens=450, system=EMITTER_SYSTEM,
                                     prefix=PROGRAM_PREFIX)
         except SlotRefused as e:                         # the slot check refused the program (an unknown slot or a copied
-            gen, refused = "", f"slot refused: {e}"      # literal): a refusal, as SlotEmitter says, never a crashed turn
+            from cubbyllm.reasoning.slot_refusal import word   # literal): a refusal, never a crashed turn; 0165: named
+            gen, refused = "", word(str(e))              # for what happened, never for a slot
         raw = gen
         cleaned = _clean(gen)
         program = shim_isolver(cleaned) if cleaned else ""

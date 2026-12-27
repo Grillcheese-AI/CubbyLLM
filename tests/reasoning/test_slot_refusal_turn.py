@@ -22,5 +22,5 @@ def test_a_refused_program_is_a_refused_task(monkeypatch):
     task = ReasoningCortex(_Refusing()).task_answer("hello there", lambda q, k: [], trace=lambda kind, **d: seen.append((kind, d)),
                                                     allow_flat=False)
     assert task["speak_ok"] is False and task["vm_answer"] is None
-    assert task["vm_error"] == "slot refused: unknown slot $E6, $E7, $E8"
-    assert ("emit", {"chars": 0, "ok": False, "refused": "slot refused: unknown slot $E6, $E7, $E8"}) in seen
+    assert task["vm_error"] == "plan_wants_a_name_not_in_the_question"   # order 0165: named for what happened, no slot
+    assert ("emit", {"chars": 0, "ok": False, "refused": "plan_wants_a_name_not_in_the_question"}) in seen

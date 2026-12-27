@@ -79,9 +79,8 @@ def e_spans(annotated: str) -> int:
     return len(re.findall(r"\[E\d+: ", annotated))
 
 
-def summary(rows: list, of: int) -> dict:
-    summ = {"what": "order 0165 probe (b): the seat's program for the questions that ended in 'unknown slot'",
-            "questions": len(rows), "of": of}
+def summary(rows: list, of: int, flags=tuple(FLAGS), what="the questions that ended in 'unknown slot'") -> dict:
+    summ = {"what": f"order 0165: the seat's program for {what}", "questions": len(rows), "of": of, "flags": list(flags)}
     for k in ("numbered", "plain"):
         rs = [r for r in rows if r["kind"] == k]
         summ[k] = {"questions": len(rs), **{f: {
@@ -94,7 +93,7 @@ def summary(rows: list, of: int) -> dict:
             "reasons": dict(collections.Counter(r[f]["reason"] or "ok" for r in rs).most_common(6)),
             "lines_naming_missing": dict(collections.Counter(re.sub(r'"[^"]*"', '"…"', ln)
                                                              for r in rs for ln in r[f]["lines_naming_missing"]).most_common(8))}
-            for f in FLAGS}}
+            for f in flags}}
     return summ
 
 
@@ -106,11 +105,16 @@ def main(argv=None) -> int:
     ap.add_argument("--code")
     ap.add_argument("--export", default="$CUBBY_MODELS/base450m_entity_0109")
     ap.add_argument("--adapter", default="$CUBBY_MODELS/emitter/cubby450m_s0_entity")
+    ap.add_argument("--flags", default=",".join(FLAGS), help="which of FLAGS to ask under (comma-separated)")
+    ap.add_argument("--what", default="the questions that ended in 'unknown slot'")
     ap.add_argument("--from", dest="from_out", action="store_true", help="rebuild --summary from --out (no card)")
     a = ap.parse_args(argv)
+    flags = [f for f in a.flags.split(",") if f]
+    if not flags or set(flags) - set(FLAGS):
+        raise SystemExit(f"--flags: some of {sorted(FLAGS)}")
     if a.from_out:
         rows = json.load(open(a.out, encoding="utf-8"))["rows"]
-        summ = summary(rows, len(rows))
+        summ = summary(rows, len(rows), flags, a.what)
         pathlib.Path(a.summary).write_text(json.dumps(summ, ensure_ascii=False, indent=1), encoding="utf-8")
         print(json.dumps(summ, ensure_ascii=False, indent=1))
         return 0
@@ -133,10 +137,10 @@ def main(argv=None) -> int:
             if pause.exists():
                 print("PAUSE-CARD: stopped", flush=True)
                 break
-            rows.append({"question": q, "kind": kind(q), **{f: one(seat, q, env) for f, env in FLAGS.items()}})
-            print(len(rows), rows[-1]["off"]["reason"][:60], flush=True)
+            rows.append({"question": q, "kind": kind(q), **{f: one(seat, q, FLAGS[f]) for f in flags}})
+            print(len(rows), str(rows[-1][flags[0]]["reason"])[:60], flush=True)
     pathlib.Path(a.out).write_text(json.dumps({"rows": rows}, ensure_ascii=False, indent=1), encoding="utf-8")
-    summ = summary(rows, len(qs))
+    summ = summary(rows, len(qs), flags, a.what)
     pathlib.Path(a.summary).write_text(json.dumps(summ, ensure_ascii=False, indent=1), encoding="utf-8")
     print(json.dumps(summ, ensure_ascii=False, indent=1))
     return 0

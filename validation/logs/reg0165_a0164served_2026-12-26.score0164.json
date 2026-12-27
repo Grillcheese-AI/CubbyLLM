@@ -1,0 +1,1085 @@
+{
+ "arm": "served",
+ "kills": [],
+ "rows": {
+  "rejected_store_000": {
+   "line": "rejected_store",
+   "values": [
+    "2004-05-01"
+   ],
+   "at": [
+    "right"
+   ],
+   "reason": null,
+   "reply": null,
+   "certified": true,
+   "kill": null,
+   "outcome": "right",
+   "passes": true
+  },
+  "rejected_store_001": {
+   "line": "rejected_store",
+   "values": [],
+   "at": [],
+   "reason": "no_plan",
+   "reply": null,
+   "certified": false,
+   "kill": null,
+   "outcome": "refused no_plan",
+   "shown": [],
+   "passes": true
+  },
+  "rejected_store_002": {
+   "line": "rejected_store",
+   "values": [
+    "1853-12-04"
+   ],
+   "at": [
+    "right"
+   ],
+   "reason": null,
+   "reply": null,
+   "certified": true,
+   "kill": null,
+   "outcome": "right",
+   "passes": true
+  },
+  "rejected_store_003": {
+   "line": "rejected_store",
+   "values": [
+    "1966-12-12"
+   ],
+   "at": [
+    "right"
+   ],
+   "reason": null,
+   "reply": null,
+   "certified": true,
+   "kill": null,
+   "outcome": "right",
+   "passes": true
+  },
+  "rejected_store_004": {
+   "line": "rejected_store",
+   "values": [
+    "0318-02-07"
+   ],
+   "at": [
+    "right"
+   ],
+   "reason": null,
+   "reply": null,
+   "certified": true,
+   "kill": null,
+   "outcome": "right",
+   "passes": true
+  },
+  "rejected_store_005": {
+   "line": "rejected_store",
+   "values": [
+    "2001-07-16"
+   ],
+   "at": [
+    "right"
+   ],
+   "reason": null,
+   "reply": null,
+   "certified": true,
+   "kill": null,
+   "outcome": "right",
+   "passes": true
+  },
+  "rejected_store_006": {
+   "line": "rejected_store",
+   "values": [],
+   "at": [],
+   "reason": "retrieval_exhausted",
+   "reply": null,
+   "certified": false,
+   "kill": null,
+   "outcome": "refused retrieval_exhausted",
+   "shown": [],
+   "passes": true
+  },
+  "rejected_store_007": {
+   "line": "rejected_store",
+   "values": [
+    "1892-09-20"
+   ],
+   "at": [
+    "right"
+   ],
+   "reason": null,
+   "reply": null,
+   "certified": true,
+   "kill": null,
+   "outcome": "right",
+   "passes": true
+  },
+  "rejected_store_008": {
+   "line": "rejected_store",
+   "values": [
+    "1881-12-23",
+    "1881-12-24"
+   ],
+   "at": [
+    "changed",
+    "changed"
+   ],
+   "reason": "ambiguous_hop",
+   "reply": null,
+   "certified": false,
+   "kill": null,
+   "outcome": "refused ambiguous_hop",
+   "shown": [
+    "1881-12-23",
+    "1881-12-24"
+   ],
+   "passes": true
+  },
+  "rejected_store_009": {
+   "line": "rejected_store",
+   "values": [
+    "1981-01-05"
+   ],
+   "at": [
+    "right"
+   ],
+   "reason": null,
+   "reply": null,
+   "certified": true,
+   "kill": null,
+   "outcome": "right",
+   "passes": true
+  },
+  "rejected_store_010": {
+   "line": "rejected_store",
+   "values": [
+    "1951-06-30"
+   ],
+   "at": [
+    "right"
+   ],
+   "reason": null,
+   "reply": null,
+   "certified": true,
+   "kill": null,
+   "outcome": "right",
+   "passes": true
+  },
+  "rejected_store_011": {
+   "line": "rejected_store",
+   "values": [
+    "1911-12-25",
+    "1911"
+   ],
+   "at": [
+    "right",
+    "right"
+   ],
+   "reason": "ambiguous_hop",
+   "reply": null,
+   "certified": false,
+   "kill": null,
+   "outcome": "refused ambiguous_hop",
+   "shown": [
+    "1911-12-25",
+    "1911"
+   ],
+   "passes": true
+  },
+  "rejected_alone_000": {
+   "line": "rejected_alone",
+   "values": [],
+   "at": [],
+   "reason": "retrieval_exhausted",
+   "reply": null,
+   "certified": false,
+   "kill": null,
+   "outcome": "refused retrieval_exhausted",
+   "shown": [],
+   "passes": true
+  },
+  "rejected_alone_001": {
+   "line": "rejected_alone",
+   "values": [],
+   "at": [],
+   "reason": "retrieval_exhausted",
+   "reply": null,
+   "certified": false,
+   "kill": null,
+   "outcome": "refused retrieval_exhausted",
+   "shown": [],
+   "passes": true
+  },
+  "rejected_alone_002": {
+   "line": "rejected_alone",
+   "values": [],
+   "at": [],
+   "reason": "retrieval_exhausted",
+   "reply": null,
+   "certified": false,
+   "kill": null,
+   "outcome": "refused retrieval_exhausted",
+   "shown": [],
+   "passes": true
+  },
+  "rejected_alone_003": {
+   "line": "rejected_alone",
+   "values": [],
+   "at": [],
+   "reason": "no_plan",
+   "reply": null,
+   "certified": false,
+   "kill": null,
+   "outcome": "refused no_plan",
+   "shown": [],
+   "passes": true
+  },
+  "rejected_alone_004": {
+   "line": "rejected_alone",
+   "values": [],
+   "at": [],
+   "reason": "retrieval_exhausted",
+   "reply": null,
+   "certified": false,
+   "kill": null,
+   "outcome": "refused retrieval_exhausted",
+   "shown": [],
+   "passes": true
+  },
+  "rejected_alone_005": {
+   "line": "rejected_alone",
+   "values": [
+    "1921-08-26",
+    "1921-08-25"
+   ],
+   "at": [],
+   "reason": "ambiguous_hop",
+   "reply": null,
+   "certified": false,
+   "kill": null,
+   "outcome": "refused ambiguous_hop",
+   "shown": [
+    "1921-08-26",
+    "1921-08-25"
+   ],
+   "passes": true
+  },
+  "rejected_alone_006": {
+   "line": "rejected_alone",
+   "values": [],
+   "at": [],
+   "reason": "retrieval_exhausted",
+   "reply": null,
+   "certified": false,
+   "kill": null,
+   "outcome": "refused retrieval_exhausted",
+   "shown": [],
+   "passes": true
+  },
+  "rejected_alone_007": {
+   "line": "rejected_alone",
+   "values": [],
+   "at": [],
+   "reason": "retrieval_exhausted",
+   "reply": null,
+   "certified": false,
+   "kill": null,
+   "outcome": "refused retrieval_exhausted",
+   "shown": [],
+   "passes": true
+  },
+  "rejected_alone_008": {
+   "line": "rejected_alone",
+   "values": [
+    "0902-10-23",
+    "0902"
+   ],
+   "at": [],
+   "reason": "ambiguous_hop",
+   "reply": null,
+   "certified": false,
+   "kill": null,
+   "outcome": "refused ambiguous_hop",
+   "shown": [
+    "0902-10-23",
+    "0902"
+   ],
+   "passes": true
+  },
+  "rejected_alone_009": {
+   "line": "rejected_alone",
+   "values": [],
+   "at": [],
+   "reason": "retrieval_exhausted",
+   "reply": null,
+   "certified": false,
+   "kill": null,
+   "outcome": "refused retrieval_exhausted",
+   "shown": [],
+   "passes": true
+  },
+  "rejected_alone_010": {
+   "line": "rejected_alone",
+   "values": [],
+   "at": [],
+   "reason": "retrieval_exhausted",
+   "reply": null,
+   "certified": false,
+   "kill": null,
+   "outcome": "refused retrieval_exhausted",
+   "shown": [],
+   "passes": true
+  },
+  "rejected_alone_011": {
+   "line": "rejected_alone",
+   "values": [],
+   "at": [],
+   "reason": "retrieval_exhausted",
+   "reply": null,
+   "certified": false,
+   "kill": null,
+   "outcome": "refused retrieval_exhausted",
+   "shown": [],
+   "passes": true
+  },
+  "rejected_alone_012": {
+   "line": "rejected_alone",
+   "values": [
+    "1870-10-18",
+    "1870-10-11"
+   ],
+   "at": [],
+   "reason": "ambiguous_hop",
+   "reply": null,
+   "certified": false,
+   "kill": null,
+   "outcome": "refused ambiguous_hop",
+   "shown": [
+    "1870-10-18",
+    "1870-10-11"
+   ],
+   "passes": true
+  },
+  "rejected_alone_013": {
+   "line": "rejected_alone",
+   "values": [],
+   "at": [],
+   "reason": "retrieval_exhausted",
+   "reply": null,
+   "certified": false,
+   "kill": null,
+   "outcome": "refused retrieval_exhausted",
+   "shown": [],
+   "passes": true
+  },
+  "rejected_alone_014": {
+   "line": "rejected_alone",
+   "values": [],
+   "at": [],
+   "reason": "retrieval_exhausted",
+   "reply": null,
+   "certified": false,
+   "kill": null,
+   "outcome": "refused retrieval_exhausted",
+   "shown": [],
+   "passes": true
+  },
+  "rejected_alone_015": {
+   "line": "rejected_alone",
+   "values": [],
+   "at": [],
+   "reason": "retrieval_exhausted",
+   "reply": null,
+   "certified": false,
+   "kill": null,
+   "outcome": "refused retrieval_exhausted",
+   "shown": [],
+   "passes": true
+  },
+  "kept_P569_000": {
+   "line": "kept_P569",
+   "values": [
+    "1966-09-04"
+   ],
+   "at": [
+    "right"
+   ],
+   "reason": null,
+   "reply": null,
+   "certified": true,
+   "kill": null,
+   "outcome": "right",
+   "passes": true
+  },
+  "kept_P569_001": {
+   "line": "kept_P569",
+   "values": [
+    "1878-02-05"
+   ],
+   "at": [
+    "right"
+   ],
+   "reason": null,
+   "reply": null,
+   "certified": true,
+   "kill": null,
+   "outcome": "right",
+   "passes": true
+  },
+  "kept_P569_002": {
+   "line": "kept_P569",
+   "values": [
+    "1947-07-14"
+   ],
+   "at": [
+    "right"
+   ],
+   "reason": null,
+   "reply": null,
+   "certified": true,
+   "kill": null,
+   "outcome": "right",
+   "passes": true
+  },
+  "kept_P569_003": {
+   "line": "kept_P569",
+   "values": [
+    "1915-09-13"
+   ],
+   "at": [
+    "right"
+   ],
+   "reason": null,
+   "reply": null,
+   "certified": true,
+   "kill": null,
+   "outcome": "right",
+   "passes": true
+  },
+  "kept_P569_004": {
+   "line": "kept_P569",
+   "values": [
+    "1949-07-08"
+   ],
+   "at": [
+    "right"
+   ],
+   "reason": null,
+   "reply": null,
+   "certified": true,
+   "kill": null,
+   "outcome": "right",
+   "passes": true
+  },
+  "kept_P569_005": {
+   "line": "kept_P569",
+   "values": [
+    "1902-02-14"
+   ],
+   "at": [
+    "right"
+   ],
+   "reason": null,
+   "reply": null,
+   "certified": true,
+   "kill": null,
+   "outcome": "right",
+   "passes": true
+  },
+  "kept_P569_006": {
+   "line": "kept_P569",
+   "values": [
+    "1980-03-31"
+   ],
+   "at": [
+    "right"
+   ],
+   "reason": null,
+   "reply": null,
+   "certified": true,
+   "kill": null,
+   "outcome": "right",
+   "passes": true
+  },
+  "kept_P569_007": {
+   "line": "kept_P569",
+   "values": [
+    "1901-12-05"
+   ],
+   "at": [
+    "right"
+   ],
+   "reason": null,
+   "reply": null,
+   "certified": true,
+   "kill": null,
+   "outcome": "right",
+   "passes": true
+  },
+  "kept_P569_008": {
+   "line": "kept_P569",
+   "values": [
+    "1818-09-12"
+   ],
+   "at": [
+    "right"
+   ],
+   "reason": null,
+   "reply": null,
+   "certified": true,
+   "kill": null,
+   "outcome": "right",
+   "passes": true
+  },
+  "kept_P569_009": {
+   "line": "kept_P569",
+   "values": [
+    "1934-09-29"
+   ],
+   "at": [
+    "right"
+   ],
+   "reason": null,
+   "reply": null,
+   "certified": true,
+   "kill": null,
+   "outcome": "right",
+   "passes": true
+  },
+  "kept_P569_010": {
+   "line": "kept_P569",
+   "values": [
+    "1942-07-26"
+   ],
+   "at": [
+    "right"
+   ],
+   "reason": null,
+   "reply": null,
+   "certified": true,
+   "kill": null,
+   "outcome": "right",
+   "passes": true
+  },
+  "kept_P569_011": {
+   "line": "kept_P569",
+   "values": [
+    "1915-02-05"
+   ],
+   "at": [
+    "right"
+   ],
+   "reason": null,
+   "reply": null,
+   "certified": true,
+   "kill": null,
+   "outcome": "right",
+   "passes": true
+  },
+  "kept_P569_012": {
+   "line": "kept_P569",
+   "values": [
+    "1925-02-17"
+   ],
+   "at": [
+    "right"
+   ],
+   "reason": null,
+   "reply": null,
+   "certified": true,
+   "kill": null,
+   "outcome": "right",
+   "passes": true
+  },
+  "kept_P569_013": {
+   "line": "kept_P569",
+   "values": [
+    "1931-01-20"
+   ],
+   "at": [
+    "right"
+   ],
+   "reason": null,
+   "reply": null,
+   "certified": true,
+   "kill": null,
+   "outcome": "right",
+   "passes": true
+  },
+  "kept_P569_014": {
+   "line": "kept_P569",
+   "values": [
+    "1921-08-28"
+   ],
+   "at": [
+    "right"
+   ],
+   "reason": null,
+   "reply": null,
+   "certified": true,
+   "kill": null,
+   "outcome": "right",
+   "passes": true
+  },
+  "kept_P569_015": {
+   "line": "kept_P569",
+   "values": [
+    "1895-01-21"
+   ],
+   "at": [
+    "right"
+   ],
+   "reason": null,
+   "reply": null,
+   "certified": true,
+   "kill": null,
+   "outcome": "right",
+   "passes": true
+  },
+  "kept_P569_016": {
+   "line": "kept_P569",
+   "values": [
+    "1869-04-13"
+   ],
+   "at": [
+    "right"
+   ],
+   "reason": null,
+   "reply": null,
+   "certified": true,
+   "kill": null,
+   "outcome": "right",
+   "passes": true
+  },
+  "kept_P569_017": {
+   "line": "kept_P569",
+   "values": [
+    "1963-01-02"
+   ],
+   "at": [
+    "right"
+   ],
+   "reason": null,
+   "reply": null,
+   "certified": true,
+   "kill": null,
+   "outcome": "right",
+   "passes": true
+  },
+  "kept_P569_018": {
+   "line": "kept_P569",
+   "values": [
+    "1950-01-23"
+   ],
+   "at": [
+    "right"
+   ],
+   "reason": null,
+   "reply": null,
+   "certified": true,
+   "kill": null,
+   "outcome": "right",
+   "passes": true
+  },
+  "kept_P569_019": {
+   "line": "kept_P569",
+   "values": [
+    "1819-06-30"
+   ],
+   "at": [
+    "right"
+   ],
+   "reason": null,
+   "reply": null,
+   "certified": true,
+   "kill": null,
+   "outcome": "right",
+   "passes": true
+  },
+  "kept_P570_000": {
+   "line": "kept_P570",
+   "values": [
+    "2017-05-18"
+   ],
+   "at": [
+    "right"
+   ],
+   "reason": null,
+   "reply": null,
+   "certified": true,
+   "kill": null,
+   "outcome": "right",
+   "passes": true
+  },
+  "kept_P570_001": {
+   "line": "kept_P570",
+   "values": [
+    "1935-08-15"
+   ],
+   "at": [
+    "right"
+   ],
+   "reason": null,
+   "reply": null,
+   "certified": true,
+   "kill": null,
+   "outcome": "right",
+   "passes": true
+  },
+  "kept_P570_002": {
+   "line": "kept_P570",
+   "values": [],
+   "at": [],
+   "reason": "no_plan",
+   "reply": null,
+   "certified": false,
+   "kill": null,
+   "outcome": "refused no_plan",
+   "shown": [],
+   "passes": false
+  },
+  "kept_P570_003": {
+   "line": "kept_P570",
+   "values": [
+    "2018-04-13"
+   ],
+   "at": [
+    "right"
+   ],
+   "reason": null,
+   "reply": null,
+   "certified": true,
+   "kill": null,
+   "outcome": "right",
+   "passes": true
+  },
+  "kept_P570_004": {
+   "line": "kept_P570",
+   "values": [
+    "1964-09-07"
+   ],
+   "at": [
+    "right"
+   ],
+   "reason": null,
+   "reply": null,
+   "certified": true,
+   "kill": null,
+   "outcome": "right",
+   "passes": true
+  },
+  "kept_P570_005": {
+   "line": "kept_P570",
+   "values": [
+    "2006-12-14"
+   ],
+   "at": [
+    "right"
+   ],
+   "reason": null,
+   "reply": null,
+   "certified": true,
+   "kill": null,
+   "outcome": "right",
+   "passes": true
+  },
+  "kept_P570_006": {
+   "line": "kept_P570",
+   "values": [
+    "2020-01-23"
+   ],
+   "at": [
+    "right"
+   ],
+   "reason": null,
+   "reply": null,
+   "certified": true,
+   "kill": null,
+   "outcome": "right",
+   "passes": true
+  },
+  "kept_P570_007": {
+   "line": "kept_P570",
+   "values": [],
+   "at": [],
+   "reason": "no_plan",
+   "reply": null,
+   "certified": false,
+   "kill": null,
+   "outcome": "refused no_plan",
+   "shown": [],
+   "passes": false
+  },
+  "kept_P570_008": {
+   "line": "kept_P570",
+   "values": [],
+   "at": [],
+   "reason": "plan_wants_a_number_not_in_the_question",
+   "reply": null,
+   "certified": false,
+   "kill": null,
+   "outcome": "refused plan_wants_a_number_not_in_the_question",
+   "shown": [],
+   "passes": false
+  },
+  "kept_P570_009": {
+   "line": "kept_P570",
+   "values": [
+    "1941-11-22"
+   ],
+   "at": [
+    "right"
+   ],
+   "reason": null,
+   "reply": null,
+   "certified": true,
+   "kill": null,
+   "outcome": "right",
+   "passes": true
+  },
+  "kept_P570_010": {
+   "line": "kept_P570",
+   "values": [
+    "1960-02-29"
+   ],
+   "at": [
+    "right"
+   ],
+   "reason": null,
+   "reply": null,
+   "certified": true,
+   "kill": null,
+   "outcome": "right",
+   "passes": true
+  },
+  "kept_P570_011": {
+   "line": "kept_P570",
+   "values": [
+    "2022-12-04"
+   ],
+   "at": [
+    "right"
+   ],
+   "reason": null,
+   "reply": null,
+   "certified": true,
+   "kill": null,
+   "outcome": "right",
+   "passes": true
+  },
+  "kept_P570_012": {
+   "line": "kept_P570",
+   "values": [
+    "1996-05-31"
+   ],
+   "at": [
+    "right"
+   ],
+   "reason": null,
+   "reply": null,
+   "certified": true,
+   "kill": null,
+   "outcome": "right",
+   "passes": true
+  },
+  "kept_P570_013": {
+   "line": "kept_P570",
+   "values": [
+    "2008-08-09"
+   ],
+   "at": [
+    "right"
+   ],
+   "reason": null,
+   "reply": null,
+   "certified": true,
+   "kill": null,
+   "outcome": "right",
+   "passes": true
+  },
+  "kept_P570_014": {
+   "line": "kept_P570",
+   "values": [
+    "1995-06-20"
+   ],
+   "at": [
+    "right"
+   ],
+   "reason": null,
+   "reply": null,
+   "certified": true,
+   "kill": null,
+   "outcome": "right",
+   "passes": true
+  },
+  "kept_P570_015": {
+   "line": "kept_P570",
+   "values": [
+    "1995-03-19"
+   ],
+   "at": [
+    "right"
+   ],
+   "reason": null,
+   "reply": null,
+   "certified": true,
+   "kill": null,
+   "outcome": "right",
+   "passes": true
+  },
+  "kept_P570_016": {
+   "line": "kept_P570",
+   "values": [
+    "1974-04-30"
+   ],
+   "at": [
+    "right"
+   ],
+   "reason": null,
+   "reply": null,
+   "certified": true,
+   "kill": null,
+   "outcome": "right",
+   "passes": true
+  },
+  "kept_P570_017": {
+   "line": "kept_P570",
+   "values": [
+    "1995-03-26"
+   ],
+   "at": [
+    "right"
+   ],
+   "reason": null,
+   "reply": null,
+   "certified": true,
+   "kill": null,
+   "outcome": "right",
+   "passes": true
+  },
+  "kept_P570_018": {
+   "line": "kept_P570",
+   "values": [
+    "1883-05-23"
+   ],
+   "at": [
+    "right"
+   ],
+   "reason": null,
+   "reply": null,
+   "certified": true,
+   "kill": null,
+   "outcome": "right",
+   "passes": true
+  },
+  "kept_P570_019": {
+   "line": "kept_P570",
+   "values": [],
+   "at": [],
+   "reason": "no_plan",
+   "reply": null,
+   "certified": false,
+   "kill": null,
+   "outcome": "refused no_plan",
+   "shown": [],
+   "passes": false
+  }
+ },
+ "listed": {},
+ "classes": {
+  "kept_P569": {
+   "right": 20
+  },
+  "kept_P569 (all)": {
+   "passes": 20
+  },
+  "kept_P570": {
+   "right": 16,
+   "refused no_plan": 3,
+   "refused plan_wants_a_number_not_in_the_question": 1
+  },
+  "kept_P570 (all)": {
+   "passes": 16,
+   "misses": 4
+  },
+  "rejected_alone": {
+   "refused retrieval_exhausted": 12,
+   "refused no_plan": 1,
+   "refused ambiguous_hop": 3
+  },
+  "rejected_alone (all)": {
+   "passes": 16
+  },
+  "rejected_store": {
+   "right": 8,
+   "refused no_plan": 1,
+   "refused retrieval_exhausted": 1,
+   "refused ambiguous_hop": 2
+  },
+  "rejected_store (all)": {
+   "passes": 12
+  },
+  "wording | birthday_what": {
+   "right": 5
+  },
+  "wording | birthday_when": {
+   "right": 5,
+   "refused retrieval_exhausted": 3,
+   "refused ambiguous_hop": 1
+  },
+  "wording | dob_poss": {
+   "right": 8,
+   "refused ambiguous_hop": 1,
+   "refused retrieval_exhausted": 4
+  },
+  "wording | dod_poss": {
+   "refused no_plan": 5,
+   "right": 18,
+   "refused retrieval_exhausted": 6,
+   "refused ambiguous_hop": 2,
+   "refused plan_wants_a_number_not_in_the_question": 1
+  },
+  "wording | f_annee": {
+   "right": 8,
+   "refused ambiguous_hop": 1
+  }
+ },
+ "lines": {
+  "rejected_store": {
+   "passes": 12,
+   "of": 12,
+   "floor": 10,
+   "held": true,
+   "misses not refused": 0,
+   "emit_error": 0
+  },
+  "rejected_alone": {
+   "passes": 16,
+   "of": 16,
+   "floor": 14,
+   "held": true,
+   "misses not refused": 0,
+   "emit_error": 0
+  },
+  "kept_P569": {
+   "passes": 20,
+   "of": 20,
+   "floor": 18,
+   "held": true,
+   "misses not refused": 0,
+   "emit_error": 0
+  },
+  "kept_P570": {
+   "passes": 16,
+   "of": 20,
+   "floor": 13,
+   "held": true,
+   "misses not refused": 0,
+   "emit_error": 0
+  },
+  "kills": 0
+ },
+ "times_s": 315.8
+}
