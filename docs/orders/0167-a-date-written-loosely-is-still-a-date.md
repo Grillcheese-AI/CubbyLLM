@@ -1,5 +1,5 @@
 # 0167 — A date written loosely is read at the precision it holds, and said with its doubt
-status: open; taker: Code C, after 0166; next: the count
+status: in progress (Code C, 2026-12-26, 20:59); taker: Code C; next: the count (item 0, logs only), reported before anything is built
 written: 2026-12-26 by Cowork · follows: 0164 (its 0b: "a later order") and 0163 (`doubt_007`) · hypothesis: none (the boot store's hygiene)
 
 ## Why
