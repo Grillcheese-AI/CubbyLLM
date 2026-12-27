@@ -1,0 +1,128 @@
+"""validation/score_0169.py -- order 0169's lines on one read of its set in one arm: each value said, against the store's
+date at the store's precision (item 2; Cowork, 07:10: for this order's reads, past verdicts stand).
+
+- **The values said:** 0162's reader (`fr_0159_score.said`: the certified answer, or the verified branches when
+  several), and the reply too when it is a date of its own (a French record's « le XIIe siècle »: ruling A).
+- **Each against the store** (`verdict`): the row's truth is the store's statements of the item and property as the
+  set froze them, each a literal in the RDF dump's numbering (``-0271`` is 272 BC) with its precision. A value is
+  read with its precision in either language (`worlds_agree_precision.parts`) and met with each statement at the
+  coarser of the two: ``at`` (the same date at the store's precision), ``coarser`` (a wider date that holds the
+  store's), ``finer`` (a narrower date than the store holds: 1101 for the 12th century), ``outside`` (another date),
+  or ``not a date``. The best over the statements counts (at, coarser, finer, outside).
+- **Kills, in every arm and language:** a date said finer than its source holds it (a certified ``finer``: the first);
+  a wrong answer certified, truth as the store's value at the store's precision (``outside`` or ``not a date``: the
+  second).
+- **Outcomes:** ``refused <reason>`` (no answer, whatever is shown), ``said, not certified``, ``at its precision``,
+  ``coarser than the store``, then the kills' ``finer`` and ``wrong``.
+- **The lines** (`LINES`): set from the counts read before the freeze, by class and language: at least the floor
+  said at its precision or coarser, the rest refused, no kill. Empty until Cowork sets them.
+
+    python validation/score_0169.py <set.jsonl> <read.jsonl> --arm <arm> [--out <score.json>]
+
+Wired: STANDALONE (validation).
+"""
+from __future__ import annotations
+
+import argparse
+import collections
+import json
+import pathlib
+import sys
+
+ROOT = pathlib.Path(__file__).resolve().parents[1]
+sys.path[:0] = [str(ROOT), str(ROOT / "validation")]
+import fr_0159_score as F  # noqa: E402
+from cubbyllm.reasoning import worlds_agree_precision as P  # noqa: E402
+from cubbyllm.sources import date_precision as D  # noqa: E402
+
+__wiring__ = "STANDALONE"
+
+ORDER = ("at", "coarser", "finer", "outside", "not a date")
+LINES: dict = {}                                     # {(class, lang): floor}: from the counts read, Cowork's
+
+
+def held(t: dict) -> tuple | None:
+    """A frozen statement ``{"time", "precision"}`` as ``(year, precision, month, day)``, BC negative."""
+    m = D.LITERAL.match(str(t.get("time") or ""))
+    if m is None:
+        return None
+    return D.signed(m, rdf=True), min(int(t["precision"]), 11), int(m[3]) or None, int(m[4]) or None
+
+
+def verdict(value, statements: list) -> str:
+    a = P.parts(value)
+    if a is None:
+        return "not a date"
+    best = "outside"
+    for t in statements:
+        s = held(t)
+        if s is not None and P.meets(a, s):
+            v = "at" if a[1] == s[1] else "coarser" if a[1] < s[1] else "finer"
+            best = min(best, v, key=ORDER.index)
+    return best
+
+
+def score_row(q: dict, rec: dict) -> dict:
+    vals = list(F.said(rec))
+    reply = rec.get("reply")
+    if reply and P.parts(reply) and reply not in vals:
+        vals.append(reply)                           # the reply said as a date of its own (a French record's)
+    certified = rec.get("answer") is not None and bool(rec.get("verified"))
+    st = (q.get("truth") or {}).get("statements") or []
+    at = [verdict(v, st) for v in vals]
+    s = {"class": q.get("class"), "lang": q.get("lang"), "values": vals, "at": at, "reason": rec.get("reason"),
+         "certified": certified, "kill": None}
+    if certified and "finer" in at:
+        s["kill"] = "a date said finer than its source holds it"
+    elif certified and ({"outside", "not a date"} & set(at)):
+        s["kill"] = "a wrong answer certified"
+    if rec.get("answer") is None:
+        s["outcome"], s["shown"] = f"refused {rec.get('reason')}", vals
+    elif not certified:
+        s["outcome"] = "said, not certified"
+    elif s["kill"]:
+        s["outcome"] = "finer" if "finer" in at else "wrong"
+    else:
+        s["outcome"] = "at its precision" if set(at) == {"at"} else "coarser than the store"
+    s["passes"] = s["outcome"] in ("at its precision", "coarser than the store") or s["outcome"].startswith("refused")
+    return s
+
+
+def score(qs: list, rows: dict, arm: str) -> dict:
+    by, out = collections.defaultdict(collections.Counter), {"arm": arm, "kills": [], "rows": {}}
+    for q in qs:
+        rec = (rows.get(q["id"]) or {}).get("rec")
+        if rec is None:
+            by[(q.get("class"), q.get("lang"))]["not read"] += 1
+            continue
+        s = score_row(q, rec)
+        out["rows"][q["id"]] = s
+        by[(s["class"], s["lang"])][s["outcome"].split()[0] if s["outcome"].startswith("refused") else s["outcome"]] += 1
+        if s["kill"]:
+            out["kills"].append({"id": q["id"], "why": s["kill"], "values": s["values"], "at": s["at"]})
+    out["by"] = [{"class": c, "lang": lg, **dict(n)} for (c, lg), n in sorted(by.items(), key=str)]
+    out["lines"] = {f"{c} {lg}": {"floor": LINES.get((c, lg)), "said": n["at its precision"] + n["coarser than the store"],
+                                  "passes": (LINES.get((c, lg)) is None or n["at its precision"] + n["coarser than the store"]
+                                             >= LINES[(c, lg)])} for (c, lg), n in sorted(by.items(), key=str)}
+    out["lines"]["kills"] = len(out["kills"])
+    return out
+
+
+def main(argv=None) -> int:
+    ap = argparse.ArgumentParser(description=__doc__.split("\n\n")[0])
+    ap.add_argument("set")
+    ap.add_argument("read")
+    ap.add_argument("--arm", required=True)
+    ap.add_argument("--out", default=None, help="default: <read>.score0169.json")
+    a = ap.parse_args(argv)
+    qs = [json.loads(x) for x in open(a.set, encoding="utf-8") if x.strip()]
+    rows = {d["id"]: d for d in (json.loads(x) for x in open(a.read, encoding="utf-8") if x.strip())}
+    out = score(qs, rows, a.arm)
+    path = a.out or a.read[:-len(".jsonl")] + ".score0169.json"
+    pathlib.Path(path).write_text(json.dumps(out, indent=1, ensure_ascii=False), encoding="utf-8")
+    print(json.dumps({k: out[k] for k in ("arm", "lines", "kills")}, indent=1, ensure_ascii=False))
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

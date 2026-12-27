@@ -133,7 +133,10 @@ def check(loop, question: str, lr, rec: dict) -> bool:
              for q, vals in cands}
     bad = {q for q, ks in kinds.items() if any(k not in R.AGREE for k in ks.values())}
     note.update(kinds={q: ks for q, ks in kinds.items()}, outcome="agree")
+    from . import worlds_agree_precision as P            # order 0169 (CB_DATE_PRECISION=1): never finer than the store
     if not bad:
+        if P.on() and what == "date":
+            P.say_at_store(rec, lr.result.answer, [s for _q, vals in cands for s in vals], note)
         return False
     facts = {p: [v for v, _w in theirs.get(p) or [] if (p, v) not in lm] for p in R.IDENT[what]}   # 0167 Q2: no
     # marked loose date is identity evidence
@@ -142,6 +145,8 @@ def check(loop, question: str, lr, rec: dict) -> bool:
     note["doubt"] = doubts
     if len(cands) > 1 and kept and not bad & {q for q, _ in kept}:
         note["outcome"] = "agree once the namesakes in doubt are set aside"
+        if P.on() and what == "date":
+            P.say_at_store(rec, lr.result.answer, [s for _q, vals in kept for s in vals], note)
         return False
     one_item = kept[0] if len(kept) == 1 else None          # one item, not in doubt, whose values conflict
     if one_item:

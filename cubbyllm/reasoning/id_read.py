@@ -92,7 +92,8 @@ def store_triples(qid: str, pid: str, rel: str, subj: str) -> list:
     got = st.statements(qid, pid) if st is not None and hasattr(st, "statements") else []
     out = []
     for v in got:
-        obj = v.get("label") if "id" in v else time_obj(v["time"], v.get("precision", 11)) if "time" in v else None
+        obj = v.get("label") if "id" in v else time_obj(v["time"], v.get("precision", 11), rdf=True) if "time" in v \
+            else None                                    # rdf: the store's BC numbering, read under order 0169's flag
         if obj and " is the " not in obj:
             out.append(Triple(obj=obj, rel=rel, subj=subj))
     return out
