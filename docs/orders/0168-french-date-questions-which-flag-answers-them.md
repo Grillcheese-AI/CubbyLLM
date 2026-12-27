@@ -1,5 +1,5 @@
 # 0168 — French date and place questions: what answers them, flag by flag
-status: in progress (Code A, 2026-12-26); taker: Code A; next: the probe, on the card after Code C (about 21:00)
+status: review (Code A, 2026-12-26); taker: Code A; next: Cowork reads the Report (the probe: 7 configurations, no kill)
 written: 2026-12-26 by Cowork · follows: 0165 (its Verdict, carried) · hypothesis: none (a measurement for Nick's flag decisions)
 
 ## Why
@@ -41,9 +41,101 @@ written: 2026-12-26 by Cowork · follows: 0165 (its Verdict, carried) · hypothe
 
 ## Report
 <!-- Claude Code fills this in, then sets status: review -->
-- **Commits:**
-- **Files:**
-- **Measured:**
+**The probe** (19:25 to 20:42 on the card, under the lock, from the worktree of `code-a/0165-slot` at `3a7d177e`,
+the tree clean; every read on the same served preset, `26af9d60`, each carrying only its configuration's flags).
+
+- **Kill: none.** No configuration certified a wrong answer: 0 wrong, 0 kills in all seven. No flag turned a row
+  from right to refused.
+- **The read repeats.** 0162's two arms gave the 17:13 counts again: served 24 right, stage 48 right. They are the
+  same row by row too: 0 of 70 rows differ from 17:13, in outcome or in reason.
+- **Answered right, of 70:**
+
+  | configuration | flags added to the preset | right | refused | wrong |
+  |---|---|---|---|---|
+  | `plain` | none | 0 | 70 | 0 |
+  | `served` (0162's) | `CB_EVENT_WORDINGS`, `CB_FIRST_ASK` | 24 | 46 | 0 |
+  | `stage` (0162's) | those two, `CB_STATEMENT_TIME`, `CB_PLACE_SUBJECT`, `CB_PLACE_RELATION` | 48 | 22 | 0 |
+  | `served_time` | served + `CB_STATEMENT_TIME` | 29 | 41 | 0 |
+  | `served_subject` | served + `CB_PLACE_SUBJECT` | 24 | 46 | 0 |
+  | `served_relation` | served + `CB_PLACE_RELATION` | 43 | 27 | 0 |
+  | `plain_place` | `CB_PLACE_SUBJECT`, `CB_PLACE_RELATION` | 19 | 51 | 0 |
+
+- **By wording** (answered right, of 5 each; no wording was answered wrong anywhere):
+
+  | wording | plain | served | stage | served_time | served_subject | served_relation | plain_place |
+  |---|---|---|---|---|---|---|---|
+  | `en_dob_know` | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+  | `en_dod_is` | 0 | 4 | 4 | 4 | 4 | 4 | 0 |
+  | `en_dod_was` | 0 | 5 | 5 | 5 | 5 | 5 | 0 |
+  | `en_pass_away` | 0 | 5 | 5 | 5 | 5 | 5 | 0 |
+  | `fr_dob_donnes` | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+  | `fr_dob_etait` | 0 | 0 | 3 | 0 | 0 | 3 | 3 |
+  | `fr_dod_est` | 0 | 0 | 2 | 0 | 0 | 2 | 2 |
+  | `fr_dod_etait` | 0 | 0 | 4 | 0 | 0 | 4 | 4 |
+  | `fr_estceque` | 0 | 5 | 5 | 5 | 5 | 5 | 0 |
+  | `fr_inv` | 0 | 0 | 5 | 5 | 0 | 0 | 0 |
+  | `fr_pob_etait` | 0 | 0 | 5 | 0 | 0 | 5 | 5 |
+  | `fr_pod_etait` | 0 | 0 | 5 | 0 | 0 | 5 | 5 |
+  | `fr_quand_decede` | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+  | `fr_ville` | 0 | 5 | 5 | 5 | 5 | 5 | 0 |
+
+- **Refused, by reason** (the whole set; each wording's reasons are in the compare log):
+
+  | configuration | `no_plan` | `plan_does_not_cover_question` | item 2's word | `unknown_relation` | other |
+  |---|---|---|---|---|---|
+  | `plain` | 26 | 33 | 4 | 1 | `retrieval_exhausted` 5, `ambiguous_relation` 1 |
+  | `served` | 17 | 24 | 2 | 3 | |
+  | `stage` | 19 | 1 | 2 | | |
+  | `served_time` | 14 | 24 | 2 | 1 | |
+  | `served_subject` | 23 | 20 | 2 | 1 | |
+  | `served_relation` | 17 | 6 | 2 | 2 | |
+  | `plain_place` | 31 | 16 | 3 | | `ambiguous_relation` 1 |
+
+  Item 2's word is `plan_wants_a_number_not_in_the_question` (order 0165).
+
+- **What each flag turns** (a configuration against the one it adds to; rows refused to right; none turned right to
+  refused or to wrong):
+  - **`CB_EVENT_WORDINGS` + `CB_FIRST_ASK`** (served over plain): 24 rows. These are the 4 English wordings that
+    answer and "Est-ce que" and "Dans quelle ville": `en_dod_is` 4, `en_dod_was` 5, `en_pass_away` 5, `fr_estceque` 5,
+    `fr_ville` 5. The probe does not split the two flags.
+  - **`CB_STATEMENT_TIME`** (over served): 5 rows, all of `fr_inv` ("Où X est-il né / est-elle née ?").
+  - **`CB_PLACE_SUBJECT`** (over served): 0 rows. It changes only the reasons of refused rows: `no_plan` 17 to 23,
+    `plan_does_not_cover_question` 24 to 20, `unknown_relation` 3 to 1.
+  - **`CB_PLACE_RELATION`** (over served): 19 rows: `fr_dob_etait` 3, `fr_dod_est` 2, `fr_dod_etait` 4,
+    `fr_pob_etait` 5, `fr_pod_etait` 5.
+  - **The two placement flags on the plain preset** (over plain): the same 19 rows, and no others. So these 19 need
+    neither of 0162's flags.
+  - **The three stage flags** (stage over served): 24 rows. They are exactly the 5 of `CB_STATEMENT_TIME` and the 19
+    of `CB_PLACE_RELATION`, with no row in both. Each flag's rows add up, with none lost.
+  - **None of the seven** answers "Do you know X's date of birth?", "Quelle date de naissance donnes-tu pour X ?" or
+    "Quand est décédé X ?".
+- **Each flag's orders** (item 2: which order measured it, whether it passed, what its Verdict carried, from the
+  orders' status lines and Verdicts on `origin/agent-c`):
+  - `CB_STATEMENT_TIME`: built in 0152 (closed as read, not passed, 2026-12-24); read again on the placed subject in
+    0155 (passed; "the flag stays off until 0159 and the shared-name order are read, and Nick's yes"); its French "est
+    né" reading in 0159 (passed, no kill; stays off until the shared-name order is read, and Nick's yes).
+  - `CB_PLACE_SUBJECT`: built in 0153 (done, accepted 2026-12-24; off for users until Nick's yes); 0156 (killed on its
+    own line: 1 wrong certified, the same row in the base arm); 0157 (not passed, one gate line, no kill); 0158
+    (passed; both placement flags stay off until Nick's yes).
+  - `CB_PLACE_RELATION`: built in 0154 (closed as read, not passed: one gate line, no kill; went to 0156); then with
+    `CB_PLACE_SUBJECT` in 0156, 0157 and 0158 (as above).
+  - `CB_EVENT_WORDINGS`: built in 0160 (read, not passed, no kill; stays off; the fixes went to 0162); read again in 0162.
+  - `CB_FIRST_ASK`: built in 0162 (killed: one wrong answer certified in the served arm, every floor held; both 0162
+    flags stay off; the fault went to 0163, whose `CB_WORLDS_AGREE` is off for users).
+  - Every one of them is off in the served preset. This probe recommends none: turning a flag on is Nick's.
+- **Commits:** `3a7d177e` on `code-a/0165-slot`: the probe's tools, `validation/probe_0168.py`, with its tests.
+  On master: the reads and the compare log; this Report.
+- **Files:** `validation/probe_0168.py` (163 lines) and `tests/validation/test_probe_0168.py` (4 tests), on the
+  branch. Logs: [`probe0168_2026-12-26.compare.json`](../../validation/logs/probe0168_2026-12-26.compare.json) and
+  the seven reads with their metas, `validation/logs/probe0168_2026-12-26_<configuration>.jsonl`.
+- **Measured:** above. 70 rows, 5 subjects in each of 14 wordings, on a spent set: a small read, not a scale one.
 - **Not verified here:**
+  - `CB_PLACE_RELATION` alone on the plain preset: `plain_place` adds both placement flags. Over served,
+    `CB_PLACE_SUBJECT` adds no answer.
+  - `CB_EVENT_WORDINGS` and `CB_FIRST_ASK` apart.
+  - Any wording or property outside 0165's 14.
 - **Found on the way:**
-- **Questions:**
+  - With every flag off, the plain preset answers none of the 70, English included.
+  - Its refusals are mostly `plan_does_not_cover_question` (33) and `no_plan` (26), with 5 `retrieval_exhausted`,
+    a reason no flagged configuration gives.
+- **Questions:** none.
