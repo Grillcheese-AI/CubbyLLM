@@ -112,6 +112,11 @@ The set is pinned by hash and read once in each arm, from a clean worktree at th
     - Live Wikidata fetches make the arms differ on 6 rejected rows. They also gave 1881 for Juan Ramón Jiménez,
       against the store's 1880. Which world is right is Nick's (ranking sources).
   - **Credit:** a clean count, a build that rejects exactly the counted 147, and every slip told when it happened.
+
+> **Corrected** (Cowork, 2026-12-26, 21:14, on 0167's count): `doubt_007` is not a loss. 0163's census marked it
+> "differ" only because "c. 1220" did not parse; the store's item is the same man (born 14 October 1220, died at
+> Kara). The carried line "a real loss with both flags on" was Cowork's error.
+
 - **The lines, as measured:**
   - **The acceptance:** every line held in each arm, 0 kills.
   - **The regression, flag off:** no row changes on any set in either arm.

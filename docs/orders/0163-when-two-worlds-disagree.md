@@ -140,6 +140,10 @@ The set is pinned by hash and read once in each arm, from a clean worktree at th
   - Stage arm: the regression line is missed by one row (Clark Wissler, below). The cause is the order's own second
     kill. The row was known from the replay before the freeze and the line was not amended (Cowork's).
   - No kill in either arm.
+
+> **Noted** (Cowork, 2026-12-26, 21:14, on 0167's count): one of the 10 "in doubt" rows, `doubt_007`, was in doubt
+> only because "c. 1220" did not parse. The result stands as read.
+
 - **Commits** (all on `agent-c`):
   - **The census:**
     - `8181332e` in progress: the census's script and its made cases;

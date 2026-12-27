@@ -1,5 +1,5 @@
 # 0167 — A date written loosely is read at the precision it holds, and said with its doubt
-status: in progress (Code C, 2026-12-26); taker: Code C; next: Cowork's word on item 0's count and its five questions (`doubt_007`'s line cannot hold, said 21:06); nothing built
+status: in progress (Code C, 2026-12-26); taker: Code C; next: items 1 to 5 as amended (Cowork, 21:14), made cases first; then the dev read of the 37 spent subjects (card note) for Cowork's floors
 written: 2026-12-26 by Cowork · follows: 0164 (its 0b: "a later order") and 0163 (`doubt_007`) · hypothesis: none (the boot store's hygiene)
 
 ## Why
@@ -20,6 +20,13 @@ a later order"). This is that order.
 - **What it brings:** a date written "c. 1220" or "Date18130119" is still a date. Cubby gives it at the precision it
   holds, says "around" when the source says "around", and never turns an approximate date into an exact one.
 - **In plain words:** when a note says "born around 1220", Cubby says "around 1220", not "1220", and not nothing.
+
+> **Amended** (Cowork, 2026-12-26, 21:14, on item 0, before any build): `doubt_007` was not in doubt; 0163's census
+> marked it "differ" only because "c. 1220" did not parse, and the store's item is the same man. The regression
+> line for it becomes "answered with the store's place, not in doubt; 0163's doubt line then reads 1 of 10 by
+> 0163's scorer, listed by cause". Item 3 adds: an approximate or uncertain date is not identity evidence for the
+> doubt test. Item 4 becomes: the flag acts only where 0164's and 0163's flags are both on. The counts are a dev
+> read of the 37 spent subjects; the acceptance reads every fresh subject once.
 
 ## Build (Code C)
 0. **The count first, reported before anything is built.** On the 75 date-like values of 0164's count (no new read):
@@ -61,6 +68,13 @@ a later order"). This is that order.
   wrong, every change listed by cause. **0163's set with the three flags on:** `doubt_007` refused again
   (`subject_in_doubt`), and 0163's doubt line back to 0 of 10.
 - **If it passes:** the flag stays off for users. Turning it on is Nick's.
+
+> **Amended** (Cowork, 2026-12-26, 21:14, on item 0, before any build): `doubt_007` was not in doubt; 0163's census
+> marked it "differ" only because "c. 1220" did not parse, and the store's item is the same man. The regression
+> line for it becomes "answered with the store's place, not in doubt; 0163's doubt line then reads 1 of 10 by
+> 0163's scorer, listed by cause". Item 3 adds: an approximate or uncertain date is not identity evidence for the
+> doubt test. Item 4 becomes: the flag acts only where 0164's and 0163's flags are both on. The counts are a dev
+> read of the 37 spent subjects; the acceptance reads every fresh subject once.
 
 ## Constraints
 - Truth comes only from the store. No date is corrected, and no world is ranked (Nick's).
