@@ -1,5 +1,5 @@
 # 0171 — Talk says nothing broken: no placeholder, no echo, and the same question gets the same reply
-status: in progress (Code A, 2026-12-27; Cowork, 16:04: "yours"); taker: Code A; next: item 0, the count from the logs (no read, no card), then Cowork rules on each fix
+status: in progress (Code A, 2026-12-27; Cowork, 16:04: "yours"); taker: Code A; next: Cowork's ruling on a, b and c (flag or none) and on the determinism read; item 0 done (`66ae64f3`)
 written: 2026-12-27 by Cowork · follows: 0170 (found on the way, its counts and acceptance reads) · hypothesis: none (the talk path's replies)
 
 ## Why
@@ -64,6 +64,109 @@ and talk is the path users' chat takes.
 
 ## Report
 <!-- Claude Code fills this in, then sets status: review -->
+
+### Item 0: the count (2026-12-27, from the logs only: no read, no card)
+**Over:** 154 reads since 0158 (dated 2026-12-25 on), on master, `agent-c`, and 0169's and 0170's local branches. A
+read in two checkouts is counted once. 352 talk rows: served 170, stage 182, plain 0 (plain's reads have no talk row).
+- **Log:** [`count_0171_2026-12-27.json`](../../validation/logs/count_0171_2026-12-27.json). Tool:
+  `validation/count_0171.py` and its test (branch `code-a/0171-talk`, `66ae64f3`; the branch is agent-c with 0170's
+  branch merged in).
+- **A slot:** "[...]", "{...}", "<...>", "$N", "%s" or "___" in a talk reply.
+- **An echo:** the reply, case, punctuation and spacing set aside, is the question or holds it (the order's rule).
+- **A near echo:** not an echo, but at least 0.85 alike by `difflib`. Counted apart: this rule was written after
+  rows were seen ("lieu d'origine d'…", "Pourrait-tu …").
+
+**All are French, all are talk replies on 0170's four flag-off reads (its counts and acceptance reads, served and
+stage). No other read has one: none in English, none with `CB_FACT_ROUTE` on.**
+
+| what | rows | arm | wording | after a slot or an echo |
+|---|---|---|---|---|
+| a slot, all "[date]," | 12 | served 6, stage 6 | "Dis-moi la date de naissance de {S}." 12 | 12 of 12 |
+| an echo | 26 | served 13, stage 13 | "Pourrais-tu me donner le lieu de naissance de {S} ?" 20, "Dis-moi …" 6 | 22 of 26 |
+| a near echo | 38 | served 19, stage 19 | "Pourrais-tu …" 34 (32 of them "Pourrait-tu …" in the acceptance reads), "Dis-moi …" 4 | — |
+
+- **A correction to 0170's Report:** it says 2 flag-off acceptance replies repeat the French question. Each of those
+  two reads restates it on 18 rows: 17 of the 20 "Pourrais-tu" rows (16 as "Pourrait-tu …", 1 exactly) and 1
+  "Dis-moi" row. My tally there was keyed by each reply's first 50 characters.
+
+**Where the slot comes from:** the model, not the code.
+- The code's templates are f-strings, and no "[date]" is written anywhere in `cubbyllm/`.
+- Neither talk adapter's SFT set holds it: 0 in `emitter_sft_v12e_w_tg30_step.jsonl` (206 MB, this adapter's) and 0
+  in `emitter_sft_v12e_w_tg_slots.jsonl` (197 MB, its parent's). The only bracketed word in either is `[ListNode]`.
+- So it is the base's own text, from pretraining. The corpus (17.7B tokens) was not searched.
+- Each read's first "[date]," came right after three echoes of the same wording, and the next five repeat it.
+
+**Where the seed is set, and what it depends on:**
+- `cubbyllm/speech/chat_draws.py` `_draw`: `seed=chat._turns`. That count grows by 1 for each batched talk draw (1 a
+  draft when unbatched); the talk temperature is 0.7.
+- **It depends on every talk draw the chat object has made since the brain booted.**
+  - In a read, that is the row's talk position.
+  - On the API, it is every session's draws: `cubby_serve/api_sessions.CONVERSATION` swaps a session's history and
+    mood into the chat, but not `_turns`. So a user's reply depends on other users' traffic. (History stays per
+    session: nothing passes between users.)
+- **A second dependency, the previous exchange:** `chat_state.with_history` (`history_turns = 1`) puts the previous
+  talk exchange in the prompt. Only talk turns enter the history (`chat.py:269`, `:284`). In a read, which is one
+  conversation, that is the previous talk row.
+- **The chain:** 12 of 12 slots and 22 of 26 echoes come right after a slot or an echo. Each one is in the next
+  prompt.
+
+**Talk rows that differ between two reads of one set at one commit:**
+- 206 talk rows are in both reads of a pair (38 groups of a set and a clean commit). Every pair is served against
+  stage: no two reads at one commit share their flags, so the logs hold no pure repeat.
+- **10 differ, all 0162's `unseen_03` rows** (`acc0162_served` against `acc0162_stage`, 2026-12-26): served says bare
+  names, stage says sentences.
+  - At the first row (`unseen_03_000`) the talk position and the previous exchange are the same in both. Something
+    else differs: the arms' flags, or the mood, which the arms' different ask outcomes move. The logs cannot tell
+    which.
+  - The other 9 differ because their previous exchange does: the first difference, passed down the chain.
+
+**What this means for the determinism line** (stated, as the order asks when an argument turns out wrong):
+- A talk reply depends on the seed **and** on the previous exchange (and, by the one row above, on something more).
+- Rule c, a seed from "the question and the session's state", makes the same question in the same state draw the
+  same reply.
+- But a read in another row order gives each row another previous exchange, which is another state. So c alone cannot
+  pass the line as written, even when it does what it says.
+- **Two ways to measure it:**
+  - **(i)** The determinism read gives each row a fresh conversation: no history, and the mood a new session starts
+    with. Then row order cannot matter, and the line tests c.
+  - **(ii)** Keep one conversation and compare only the rows whose previous exchange is the same in both orders. Few
+    rows would count.
+- **I recommend (i).** It also takes out the unexplained mood.
+
+**20 rows** (the log keeps up to 10 of each kind):
+
+| read | row | talk turn | kind | reply |
+|---|---|---|---|---|
+| `cnt0170_served_off` | `bare_dob_fr_004` | 26 | slot, after an echo | "[date]," |
+| `cnt0170_served_off` | `bare_dob_fr_005` | 27 | slot, after a slot | "[date]," |
+| `cnt0170_served_off` | `bare_dob_fr_006` | 28 | slot, after a slot | "[date]," |
+| `cnt0170_served_off` | `bare_dob_fr_009` | 31 | slot, after a slot | "[date]," |
+| `cnt0170_served_off` | `bare_pob_fr_000` | 12 | echo, the first | "Pourrais-tu me donner le lieu de naissance de Gary Tinterow ?" |
+| `cnt0170_served_off` | `bare_pob_fr_001` | 13 | echo, after an echo | "Pourrais-tu me donner le lieu de naissance de Doug Beaudoin ?" |
+| `cnt0170_served_off` | `bare_pob_fr_009` | 21 | echo, after an echo | "Pourrais-tu me donner le lieu de naissance de James Wyche ?" |
+| `cnt0170_served_off` | `bare_dob_fr_001` | 23 | echo, after a near echo | "Dis-moi la date de naissance de Glenn Redmon." |
+| `cnt0170_served_off` | `bare_pob_fr_006` | 18 | near echo | "Pourrais-tu me donner le lieu d'origine d'Alfredo Joskowicz ?" |
+| `cnt0170_served_off` | `bare_dob_fr_000` | 22 | near echo | "Voici la date de naissance de Hugh Hewitt." (a promise with nothing in it) |
+| `cnt0170_served_off` | `bare_dob_fr_002` | 24 | near echo | "Dis-moi la date de naissance de Andreas Waldherr." |
+| `acc0170_served_off` | `bare_pob_fr_001` | 27 | near echo, the first | "Pourrait-tu me donner le lieu de naissance de Jean Brankart ?" |
+| `acc0170_served_off` | `bare_pob_fr_002` | 28 | near echo | "Pourrait-tu me donner le lieu de naissance d'Audrey Prieto ?" |
+| `acc0170_served_off` | `bare_pob_fr_007` | 33 | near echo | "Pourrait-tu me donner le lieu de naissance de Stéphanie Hurtubise ?" |
+| `acc0162_served` / `_stage` | `unseen_03_000` | 2 / 2 | differs: neither | "Stoyan Predev" / "Tell me more — what's on your mind?" |
+| `acc0162_served` / `_stage` | `unseen_03_001` | 3 / 3 | differs: the previous exchange | "Dan Roan" / "I'm not sure about the answer. Please te…" |
+| `acc0162_served` / `_stage` | `unseen_03_003` | 5 / 5 | differs: the previous exchange | "Dwight Yoakam" / "My information is not available." |
+| `acc0162_served` / `_stage` | `unseen_03_006` | 8 / 8 | differs: the previous exchange | "Art Gensler" / "I can't give you Art Gensler's place of …" |
+| `acc0162_served` / `_stage` | `unseen_03_008` | 10 / 10 | differs: the previous exchange | "Adeiny Hechavarria" / "Adeiny Hechavarria's place of birth is u…" |
+| `acc0162_served` / `_stage` | `unseen_03_009` | 11 / 11 | differs: the previous exchange | "Brian Toland" / "Brian Toland's place of birth is unknown…" |
+
+**For Cowork's ruling** (flag or none, for each):
+- **a. no slot** and **b. no echo:** they change no certified answer, but they change what users' talk says. I
+  suggest one flag for both (say `CB_TALK_WHOLE`), since both drop a draft at `_guard` the same way. Not sending an
+  echo also breaks the chain, because the next prompt then holds the "I'm not sure" line instead.
+- **c. the seed is the turn's own:** it changes every talk reply. I suggest its own flag (say `CB_TALK_SEED`), with
+  the seed taken from the question and the previous exchange, so that it no longer counts other sessions' draws.
+- **The determinism read:** (i) or (ii) above.
+- **Rules written after rows were seen:** the near echo's 0.85 (listed), and "after a slot or an echo" (a reporting
+  label; it judges nothing).
 - **Commits:**
 - **Files:**
 - **Tests:**
