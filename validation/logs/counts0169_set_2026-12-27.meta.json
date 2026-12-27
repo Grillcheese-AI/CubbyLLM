@@ -1,0 +1,115 @@
+{
+ "order": "0169",
+ "salt": "0169-counts-code-a",
+ "per": 5,
+ "classes": [
+  "century",
+  "decade",
+  "year",
+  "month",
+  "day",
+  "millennium"
+ ],
+ "rows": 60,
+ "spent sets": 16,
+ "sha256": "1dd16a28d6252224835704ae109ee1bcf859f7abcc1b61ff72d1dc6be6262daa",
+ "by class and language": {
+  "century en": 5,
+  "century fr": 5,
+  "decade en": 5,
+  "decade fr": 5,
+  "year en": 5,
+  "year fr": 5,
+  "month en": 5,
+  "month fr": 5,
+  "day en": 5,
+  "day fr": 5,
+  "millennium en": 5,
+  "millennium fr": 5
+ },
+ "dropped": {
+  "the name places no single item": 8,
+  "the store's statements are not the pool's one": 1,
+  "the live item and the store disagree (Cowork, 07:10)": 2
+ },
+ "dropped, listed": {
+  "the name places no single item": [
+   [
+    "Q5344496",
+    "P569",
+    "Edward Montagu"
+   ],
+   [
+    "Q3960993",
+    "P569",
+    "Constantine"
+   ],
+   [
+    "Q50825709",
+    "P569",
+    "Nandita Mahtani"
+   ],
+   [
+    "Q3847629",
+    "P570",
+    "Maria de Médicis"
+   ],
+   [
+    "Q7426400",
+    "P569",
+    "Satoshi Hirayama"
+   ],
+   [
+    "Q6152150",
+    "P569",
+    "Jane Dormer"
+   ],
+   [
+    "Q2958800",
+    "P569",
+    "Charles Courtin"
+   ],
+   [
+    "Q17917450",
+    "P569",
+    "Michael Farmer"
+   ]
+  ],
+  "the store's statements are not the pool's one": [
+   [
+    "Q3577180",
+    "P570"
+   ]
+  ],
+  "the live item and the store disagree (Cowork, 07:10)": [
+   {
+    "qid": "Q15966955",
+    "pid": "P570",
+    "store": {
+     "time": "1511-06-01T00:00:00Z",
+     "precision": 10
+    },
+    "live": [
+     [
+      "+1520-00-00T00:00:00Z",
+      8
+     ]
+    ]
+   },
+   {
+    "qid": "Q21152400",
+    "pid": "P569",
+    "store": {
+     "time": "1885-02-23T00:00:00Z",
+     "precision": 11
+    },
+    "live": [
+     [
+      "+1885-02-11T00:00:00Z",
+      11
+     ]
+    ]
+   }
+  ]
+ }
+}
