@@ -43,7 +43,8 @@ PIDS = {569: "P569", 570: "P570"}
 CLASS = {6: "millennium", 7: "century", 8: "decade", 9: "year", 10: "month", 11: "day"}
 CALENDAR = {"wd:Q1985727": "gregorian", "wd:Q1985786": "julian"}
 HUMAN = "Q5"
-CLASSES = ("century", "decade", "year", "month", "day")      # the order's (item 1); a millennium only when asked
+CLASSES = ("century", "decade", "year", "month", "day", "millennium")   # item 1's five; the millennium a reported
+                                                                       # line (Cowork, 07:52, a)
 
 
 def label(names: list, lang: str) -> str | None:

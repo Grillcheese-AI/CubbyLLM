@@ -57,3 +57,19 @@ def test_the_lines_by_class_and_language():
     out = S.score(qs, rows, "made")
     assert out["lines"]["century en"]["said"] == 1 and out["lines"]["kills"] == 1
     assert out["kills"][0]["id"] == "q3"
+
+
+def test_a_flag_off_read_is_the_baseline_its_kills_listed_not_counted():
+    qs = [Q, {**Q, "id": "q3", "lang": "fr"}]
+    out = S.score(qs, {"q1": {"rec": row("the 12th century")}, "q3": {"rec": row("1101")}}, "made", flag_on=False)
+    assert out["kills"] == [] and out["lines"]["kills"] == "the baseline: listed by row, not counted"
+    assert [b["id"] for b in out["baseline rows"]] == ["q3"]
+
+
+def test_a_floor_by_arm_class_and_language_and_the_birthday_line(monkeypatch):
+    monkeypatch.setattr(S, "LINES", {("made", "century", "en"): 2})
+    qs = [{**Q, "wording_class": "birthday_what"}, {**Q, "id": "q2", "wording_class": "birthday_what"}]
+    out = S.score(qs, {"q1": {"rec": row("the 12th century")}, "q2": {"rec": row(None)}}, "made")
+    assert out["lines"]["century en"] == {"floor": 2, "said": 1, "passes": False}
+    assert out["birthday_what, a store date coarser than a day"]["century"]["at its precision"] == 1
+    assert S.score(qs, {}, "plain")["lines"]["century en"]["floor"] == "reported"

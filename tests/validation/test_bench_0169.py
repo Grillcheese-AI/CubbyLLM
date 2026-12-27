@@ -61,3 +61,11 @@ def test_the_acceptance_set_needs_its_pinned_hash(tmp_path, monkeypatch):
     with pytest.raises(SystemExit):
         X.pinned(str(s), False, None)
     assert len(X.pinned(str(s), True, None)) == 64
+
+
+def test_the_plain_arm_has_this_flag_alone(tmp_path):
+    os.environ.update({"CB_REPLY_LANG": "1", "CB_EVENT_WORDINGS": "1"})
+    assert X.arm_env("plain", str(tmp_path / "r.jsonl")) == {"CB_DATE_PRECISION": "1"}
+    assert sorted(k for k in os.environ if k.startswith("CB_")) == ["CB_DATE_PRECISION"]
+    assert X.arm_env("plain", str(tmp_path / "r.jsonl"), flag_off=True) == {}
+    assert not [k for k in os.environ if k.startswith("CB_")]

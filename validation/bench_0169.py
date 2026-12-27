@@ -1,9 +1,11 @@
 """validation/bench_0169.py -- order 0169's reads: a date said at the precision the store holds (``CB_DATE_PRECISION``).
 
-Every arm carries 0166's ``CB_REPLY_LANG`` (Cowork, 07:16, A: the French form comes from the record's language), then
+Every arm but ``plain`` carries 0166's ``CB_REPLY_LANG`` (Cowork, 07:16, A: the French form comes from the record's language), then
 this order's flag unless ``--flag-off``:
 
 - ``--arm served``: 0162's served arm.
+- ``--arm plain`` (Cowork, 07:52, b): the served preset with this order's flag and no other ``CB_`` flag (not
+  0166's): what changes for users if only this flag is turned on. Reported, no floor; both kills hold on it.
 - ``--arm stage_agree``: 0162's stage arm with 0163's ``CB_WORLDS_AGREE``, 0164's ``CB_WIKI_DATES`` (the read's
   rejected log) and 0167's ``CB_WIKI_LOOSE_DATES``.
 - ``--like <read>``: an earlier read's own flags (every ``CB_`` variable its meta records, and no other), and this
@@ -16,7 +18,7 @@ precision" when it acts) and 0167's ``loose_date``, which `score_0169` and the R
 The acceptance set's hash is pinned at the freeze (`SET_SHA_PINNED`). ``--dev`` reads a counts or spent set: its hash
 is recorded, not checked.
 
-    python validation/bench_0169.py (--arm served|stage_agree | --like <read.jsonl>) --set <set.jsonl>
+    python validation/bench_0169.py (--arm served|stage_agree|plain | --like <read.jsonl>) --set <set.jsonl>
         --out <read.jsonl> [--dev] [--flag-off]
 
 Wired: STANDALONE (validation).
@@ -41,7 +43,7 @@ __wiring__ = "STANDALONE"
 SET_SHA_PINNED = None        # 0169's acceptance set: pinned at the freeze, after the draw with Cowork's salt
 FLAG = "CB_DATE_PRECISION"
 LOOSE = "CB_WIKI_LOOSE_DATES"
-ARMS = ("served", "stage_agree")
+ARMS = ("served", "stage_agree", "plain")
 KEEP_MORE = ("lang", "entities", "worlds_agree", "loose_date")
 
 
@@ -50,6 +52,12 @@ def arm_env(arm: str, out: str, flag_off: bool = False) -> dict:
     order's flag unless `flag_off`."""
     for k in (FLAG, LOOSE):
         os.environ.pop(k, None)
+    if arm == "plain":
+        for k in [k for k in os.environ if k.startswith("CB_")]:
+            os.environ.pop(k)
+        env = {} if flag_off else {FLAG: "1"}
+        os.environ.update(env)
+        return env
     env = L.arm_env(arm, out, flag_off=False)
     more = {LOOSE: "1"} if arm == "stage_agree" else {}
     if not flag_off:

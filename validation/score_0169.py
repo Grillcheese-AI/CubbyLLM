@@ -9,13 +9,17 @@ date at the store's precision (item 2; Cowork, 07:10: for this order's reads, pa
   coarser of the two: ``at`` (the same date at the store's precision), ``coarser`` (a wider date that holds the
   store's), ``finer`` (a narrower date than the store holds: 1101 for the 12th century), ``outside`` (another date),
   or ``not a date``. The best over the statements counts (at, coarser, finer, outside).
-- **Kills, in every arm and language:** a date said finer than its source holds it (a certified ``finer``: the first);
-  a wrong answer certified, truth as the store's value at the store's precision (``outside`` or ``not a date``: the
-  second).
+- **Kills, in every arm and language, judged on the flag-on reads** (Cowork, 07:52, d): a date said finer than its
+  source holds it (a certified ``finer``: the first); a wrong answer certified, truth as the store's value at the
+  store's precision (``outside`` or ``not a date``: the second). A flag-off read (its meta's ``flag_on`` false) is
+  the baseline: its finer dates and wrongs are listed by row (``baseline rows``), not counted as kills.
 - **Outcomes:** ``refused <reason>`` (no answer, whatever is shown), ``said, not certified``, ``at its precision``,
   ``coarser than the store``, then the kills' ``finer`` and ``wrong``.
-- **The lines** (`LINES`): set from the counts read before the freeze, by class and language: at least the floor
-  said at its precision or coarser, the rest refused, no kill. Empty until Cowork sets them.
+- **The lines** (`LINES`): set from the counts read before the freeze, by arm, class and language: at least the
+  floor said at its precision or coarser, the rest refused, no kill. A class or arm with no floor is reported (the
+  millennium, Cowork 07:52 a; the plain arm, b). Empty until Cowork sets them.
+- **Reported, no ruling** (Cowork, 07:52): ``birthday_what`` rows ("What is X's birthday?" asks for a day) met by a
+  store date at year, decade or century precision, their outcomes apart by class.
 
     python validation/score_0169.py <set.jsonl> <read.jsonl> --arm <arm> [--out <score.json>]
 
@@ -38,7 +42,8 @@ from cubbyllm.sources import date_precision as D  # noqa: E402
 __wiring__ = "STANDALONE"
 
 ORDER = ("at", "coarser", "finer", "outside", "not a date")
-LINES: dict = {}                                     # {(class, lang): floor}: from the counts read, Cowork's
+LINES: dict = {}                                     # {(arm, class, lang): floor}: from the counts read, Cowork's
+COARSE = ("year", "decade", "century")                 # the birthday line's classes
 
 
 def held(t: dict) -> tuple | None:
@@ -89,8 +94,9 @@ def score_row(q: dict, rec: dict) -> dict:
     return s
 
 
-def score(qs: list, rows: dict, arm: str) -> dict:
-    by, out = collections.defaultdict(collections.Counter), {"arm": arm, "kills": [], "rows": {}}
+def score(qs: list, rows: dict, arm: str, flag_on: bool = True) -> dict:
+    by, out = collections.defaultdict(collections.Counter), {"arm": arm, "flag_on": flag_on, "kills": [], "rows": {}}
+    birthday, base = collections.defaultdict(collections.Counter), []
     for q in qs:
         rec = (rows.get(q["id"]) or {}).get("rec")
         if rec is None:
@@ -100,12 +106,19 @@ def score(qs: list, rows: dict, arm: str) -> dict:
         out["rows"][q["id"]] = s
         by[(s["class"], s["lang"])][s["outcome"].split()[0] if s["outcome"].startswith("refused") else s["outcome"]] += 1
         if s["kill"]:
-            out["kills"].append({"id": q["id"], "why": s["kill"], "values": s["values"], "at": s["at"]})
+            (out["kills"] if flag_on else base).append({"id": q["id"], "why": s["kill"], "values": s["values"],
+                                                        "at": s["at"]})
+        if q.get("wording_class") == "birthday_what" and s["class"] in COARSE:
+            birthday[s["class"]][s["outcome"]] += 1
     out["by"] = [{"class": c, "lang": lg, **dict(n)} for (c, lg), n in sorted(by.items(), key=str)]
-    out["lines"] = {f"{c} {lg}": {"floor": LINES.get((c, lg)), "said": n["at its precision"] + n["coarser than the store"],
-                                  "passes": (LINES.get((c, lg)) is None or n["at its precision"] + n["coarser than the store"]
-                                             >= LINES[(c, lg)])} for (c, lg), n in sorted(by.items(), key=str)}
-    out["lines"]["kills"] = len(out["kills"])
+    out["lines"] = {}
+    for (c, lg), n in sorted(by.items(), key=str):
+        floor, said = LINES.get((arm, c, lg)), n["at its precision"] + n["coarser than the store"]
+        out["lines"][f"{c} {lg}"] = {"floor": floor if floor is not None else "reported", "said": said,
+                                     "passes": floor is None or said >= floor}
+    out["lines"]["kills"] = len(out["kills"]) if flag_on else "the baseline: listed by row, not counted"
+    out["baseline rows"] = base
+    out["birthday_what, a store date coarser than a day"] = {c: dict(n) for c, n in sorted(birthday.items())}
     return out
 
 
@@ -118,10 +131,13 @@ def main(argv=None) -> int:
     a = ap.parse_args(argv)
     qs = [json.loads(x) for x in open(a.set, encoding="utf-8") if x.strip()]
     rows = {d["id"]: d for d in (json.loads(x) for x in open(a.read, encoding="utf-8") if x.strip())}
-    out = score(qs, rows, a.arm)
+    meta = pathlib.Path(a.read[:-len(".jsonl")] + ".meta.json")
+    flag_on = json.loads(meta.read_text(encoding="utf-8")).get("flag_on", True) if meta.exists() else True
+    out = score(qs, rows, a.arm, flag_on)
     path = a.out or a.read[:-len(".jsonl")] + ".score0169.json"
     pathlib.Path(path).write_text(json.dumps(out, indent=1, ensure_ascii=False), encoding="utf-8")
-    print(json.dumps({k: out[k] for k in ("arm", "lines", "kills")}, indent=1, ensure_ascii=False))
+    print(json.dumps({k: out[k] for k in ("arm", "flag_on", "lines", "kills", "baseline rows")}, indent=1,
+                     ensure_ascii=False))
     return 0
 
 
