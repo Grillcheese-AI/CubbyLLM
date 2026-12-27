@@ -1,5 +1,5 @@
 # 0167 — A date written loosely is read at the precision it holds, and said with its doubt
-status: in progress (Code C, 2026-12-26, 20:59); taker: Code C; next: the count (item 0, logs only), reported before anything is built
+status: in progress (Code C, 2026-12-26); taker: Code C; next: Cowork's word on item 0's count and its five questions (`doubt_007`'s line cannot hold, said 21:06); nothing built
 written: 2026-12-26 by Cowork · follows: 0164 (its 0b: "a later order") and 0163 (`doubt_007`) · hypothesis: none (the boot store's hygiene)
 
 ## Why
@@ -75,6 +75,84 @@ a later order"). This is that order.
 
 ## Report
 <!-- Claude Code fills this in, then sets status: review -->
+
+### Item 0: the count (Code C, 2026-12-26 21:06), before anything is built
+Logs and the store only, no card, no set read: `validation/count_0167.py` on 0164's count file
+(`validation/logs/count_0164_2026-12-26.json`, its 75 `date-like` values), the store as 0164 read it
+(`census_0163.Exact`), spent = every `.jsonl` under the benches folder and the three claim sets (51 files, 4,296
+items, 4,568 names). Out: `validation/logs/count_0167_2026-12-26.json` (every value with its class, what its form
+gives, the store's items and dates, spent or not). Its rules are pinned by made cases (`tests/validation/test_count_0167.py`).
+
+**Cowork's classes hold as read:** 29, 32, 4, 6, 1, 3. By class:
+
+| class | values | BORN_ON / DIED_ON / other | store: one / several / none | not spent | not spent, store one | store one with a date: inside / outside |
+|---|---|---|---|---|---|---|
+| approximate | 29 | 26 / 3 / 0 | 18 / 5 / 6 | 19 | 16 | 9 / 6 (3 more held only as a century or decade) |
+| glued day | 32 | 16 / 16 / 0 | 24 / 3 / 5 | 10 | 7 | 22 / 2 |
+| glued month | 4 | 3 / 1 / 0 | 1 / 3 / 0 | 3 | 0 | 1 / 0 |
+| alternatives and ranges | 6 | 5 / 1 / 0 | 2 / 2 / 2 | 4 | 2 | 2 / 0 |
+| uncertain digit | 1 | 1 / 0 / 0 | 1 / 0 / 0 | 0 | 0 | 1 / 0 |
+| no date | 3 | 0 / 1 / 2 | 2 / 0 / 1 | 2 | 1 | (not read) |
+
+- **Spent:** 37 of the 75 subjects. 29 by 0164's sets (acceptance 18, counts 11) and 8 by 0163's (acceptance 4,
+  counts 4). Not spent: 38.
+- **The fresh subjects, class by class:**
+  - **approximate**, 19. Of the 13 the store holds once with a year, 7 have the store's date inside the written year
+    (Gediminas twice, Sesshū, Damasus I, Alcuin, Lorenzetti, Balboa). **6 are outside:** "c. 1534" against the store's
+    1535 (Lautaro), "c. 1836" against 1837 (Barghash), "c. 320 BC" against 318 BC (Antigonus II), "c. 760" against
+    759 (Alfonso II), "c. July 892" against 882 (Saadia Gaon), "c. 1480" against 1478 (Lucas Vázquez de Ayllón).
+    3 are held by the store only below a year: a century (Marsilius of Inghen, Dutty Boukman) or a decade (Liutprand).
+    0163's reader does not compare those (`say_time` says nothing under a year). 3 have several items.
+  - **glued day**, 10. The 7 with one store item all match the store's day (Crisp twice, Versace twice, Wang Danfeng
+    twice, A-Mei). 3 have several items (Tamar of Georgia; Zamyatin twice).
+  - **glued month**, 3, all with several items (Al Goldstein twice, Jackie Stewart).
+  - **alternatives and ranges**, 4. Two are read and inside the store's date (Ortelius "1527-04", de Launay
+    "1740-04"). One gives "1887-05" and has several items (Jim Thorpe). "1692/93" shares no year, so it is not read
+    (Caslon).
+  - **uncertain digit**, 0 fresh. The only one (Maharishi Mahesh Yogi, "191?") is spent, so the class is made cases
+    only.
+  - **no date**, 2 fresh (Pius X's "CodeOfCanonLaw1917", Gran Turismo's "Year1997"). They stay rejected.
+- **Where each class's precision comes from:** the form itself, never the store.
+  - approximate: the year after the mark, or its month and year, with its era.
+  - glued day: the eight digits, or the three parts joined by `_`, as year, month and day.
+  - glued month: the month's name, then the one split of the digits that the calendar has.
+  - alternatives and ranges: the part every alternative shares.
+  - uncertain digit: the digits before the "?", as a decade.
+- **Classes too small to split:** glued month (3), alternatives and ranges (3 read), no date (2). Each is read whole
+  once. The uncertain digit has none fresh.
+
+**Found in the count: the order's argument about `doubt_007` is backwards (stopped here; Cowork's word first).**
+- 0163's census row reads `"wiki": ["c. 1220"], "store": ["14 October 1220"], "outcome": "differ"`
+  (`census_0163_2026-12-26.rows.jsonl`). The two were marked "differ" only because "c. 1220" did not parse.
+- The store's item Q2691885 is the same man: born 14 October 1220, died at Kara in 1296. Kara is the wiki's own place
+  of death ("Kara India").
+- So 0163's `subject_in_doubt` on `doubt_007` came from a value that could not be read, not from another person.
+- Under item 3, "c. 1220" agrees with 1220-10-14, so `doubt_007` is answered with Kara, and it is right. The
+  acceptance line "`doubt_007` refused again, 0163's doubt line back to 0 of 10" cannot be met, and it should not be.
+
+**Questions (before the build):**
+1. **`doubt_007`:** replace the line with "`doubt_007` answered with the store's place, not in doubt; 0163's doubt line
+   1 of 10, listed by cause"? Or another reading?
+2. **An approximate year 1 to 10 years from the store's** (6 of the 13 fresh). Under item 3 each is a disagreement
+   for its date question, with both shown. That is as written, and fine. But "the doubt test reads these dates as it
+   reads any other" also puts each of these people in doubt for every place question about them. None of the six
+   looks like another person. Options:
+   - (a) as written;
+   - (b) the doubt test does not take an approximate or uncertain date as identity evidence. It treats it as not
+     held, and goes on to the date of death as it does today. No window or new number is written.
+
+   I recommend (b).
+3. **The second kill line in an arm without 0163's check.** There, "around 1534" would be certified while the store
+   says 1535. At the answer's precision that is wrong, so it would be a kill. The same holds for the glued days:
+   James J Hill's two (the railroad man's, 1838 and 1916) differ from the store's one item under that name (another
+   man, 1892 and 1975). In an arm without 0163's check, 0164's set would show them as new wrongs. I recommend that the
+   flag act only where both 0164's and 0163's flags are on, so that a loose value is always met against the store
+   before it is said.
+4. **"May12004"** splits two ways, 2004-05-01 and 0004-05-12 (a year written "004"). By the order's rule ("exactly one
+   split") it is not read. I keep that, and it is the made case for an ambiguous glued month, unless you rule that a
+   year written with a leading zero is no year. The subject is spent, so this touches only a made case.
+5. **The floors are yours,** set from the counts above. Asked in 0162's wordings, the fresh rows are: approximate 19
+   subjects, glued day 10, and the small classes read whole.
 - **Commits:**
 - **Files:**
 - **Tests:**

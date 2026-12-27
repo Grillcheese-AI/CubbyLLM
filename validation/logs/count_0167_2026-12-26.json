@@ -1,0 +1,1996 @@
+{
+ "source": "count_0164_2026-12-26.json",
+ "spent sets": 51,
+ "spent items": 4296,
+ "spent labels": 4568,
+ "values": 75,
+ "by class": {
+  "approximate": {
+   "not spent": 19,
+   "not spent, the store holds one": 16,
+   "one item: the store's date inside: False": 6,
+   "one item: the store's date inside: True": 9,
+   "relation BORN_ON": 26,
+   "relation DIED_ON": 3,
+   "store: none": 6,
+   "store: one": 18,
+   "store: several": 5,
+   "values": 29,
+   "precision from": "the year after the mark (or its month and year), with its era (BC, BCE); precision year or month"
+  },
+  "glued day": {
+   "not spent": 10,
+   "not spent, the store holds one": 7,
+   "one item: the store's date inside: False": 2,
+   "one item: the store's date inside: True": 22,
+   "relation BORN_ON": 16,
+   "relation DIED_ON": 16,
+   "store: none": 5,
+   "store: one": 24,
+   "store: several": 3,
+   "values": 32,
+   "precision from": "the eight digits as year, month and day (or the three parts joined by _); precision day"
+  },
+  "glued month": {
+   "not spent": 3,
+   "not spent, the store holds one": 0,
+   "one item: the store's date inside: True": 1,
+   "relation BORN_ON": 3,
+   "relation DIED_ON": 1,
+   "store: one": 1,
+   "store: several": 3,
+   "values": 4,
+   "precision from": "the month's name, then the one split of the digits into a day and a year that the calendar has"
+  },
+  "alternatives and ranges": {
+   "not spent": 4,
+   "not spent, the store holds one": 2,
+   "one item: the store's date inside: True": 2,
+   "relation BORN_ON": 5,
+   "relation DIED_ON": 1,
+   "store: none": 2,
+   "store: one": 2,
+   "store: several": 2,
+   "values": 6,
+   "precision from": "the part every alternative shares (its month, or its year); none if no year is shared"
+  },
+  "uncertain digit": {
+   "not spent": 0,
+   "not spent, the store holds one": 0,
+   "one item: the store's date inside: True": 1,
+   "relation BORN_ON": 1,
+   "store: one": 1,
+   "values": 1,
+   "precision from": "the digits before the ?, as a decade"
+  },
+  "no date": {
+   "not spent": 2,
+   "not spent, the store holds one": 1,
+   "one item: the store's date inside: False": 1,
+   "relation DIED_ON": 1,
+   "relation INITIATED": 1,
+   "relation STARTED_IN": 1,
+   "store: none": 1,
+   "store: one": 2,
+   "values": 3,
+   "precision from": "none: four glued digits alone, or a run that is no day (item 1 leaves them rejected)"
+  }
+ },
+ "every value": [
+  {
+   "relation": "BORN_ON",
+   "pid": "P569",
+   "subject": "Robert1st Earl Of Gloucester",
+   "value": "c. 1090",
+   "kind": "date-like",
+   "store": "none",
+   "class": "approximate",
+   "gives": {
+    "year": 1090,
+    "month": null,
+    "precision": "year",
+    "mark": "approximate"
+   },
+   "store items": [],
+   "store dates": {},
+   "spent": true,
+   "store's date inside": null
+  },
+  {
+   "relation": "BORN_ON",
+   "pid": "P569",
+   "subject": "Dobrodeia Of Kiev",
+   "value": "c. 1108",
+   "kind": "date-like",
+   "store": "none",
+   "class": "approximate",
+   "gives": {
+    "year": 1108,
+    "month": null,
+    "precision": "year",
+    "mark": "approximate"
+   },
+   "store items": [],
+   "store dates": {},
+   "spent": true,
+   "store's date inside": null
+  },
+  {
+   "relation": "BORN_ON",
+   "pid": "P569",
+   "subject": "Jalal Ud Din Khalji",
+   "value": "c. 1220",
+   "kind": "date-like",
+   "store": "one",
+   "class": "approximate",
+   "gives": {
+    "year": 1220,
+    "month": null,
+    "precision": "year",
+    "mark": "approximate"
+   },
+   "store items": [
+    "Q2691885"
+   ],
+   "store dates": {
+    "Q2691885": [
+     "1220-10-14"
+    ]
+   },
+   "spent": true,
+   "store's date inside": true
+  },
+  {
+   "relation": "BORN_ON",
+   "pid": "P569",
+   "subject": "Gediminas",
+   "value": "c. 1275",
+   "kind": "date-like",
+   "store": "one",
+   "class": "approximate",
+   "gives": {
+    "year": 1275,
+    "month": null,
+    "precision": "year",
+    "mark": "approximate"
+   },
+   "store items": [
+    "Q244852"
+   ],
+   "store dates": {
+    "Q244852": [
+     "1275"
+    ]
+   },
+   "spent": false,
+   "store's date inside": true
+  },
+  {
+   "relation": "BORN_ON",
+   "pid": "P569",
+   "subject": "Simone Martini",
+   "value": "c. 1284",
+   "kind": "date-like",
+   "store": "several",
+   "class": "approximate",
+   "gives": {
+    "year": 1284,
+    "month": null,
+    "precision": "year",
+    "mark": "approximate"
+   },
+   "store items": [
+    "Q102110024",
+    "Q112495150",
+    "Q132890024",
+    "Q133686922",
+    "Q221043",
+    "Q61757144"
+   ],
+   "store dates": {
+    "Q102110024": [
+     "1959"
+    ],
+    "Q112495150": [
+     "1968"
+    ],
+    "Q132890024": [
+     "1981"
+    ],
+    "Q133686922": [
+     "1971"
+    ],
+    "Q221043": [
+     "1280",
+     "1284"
+    ],
+    "Q61757144": [
+     "1988-11-12"
+    ]
+   },
+   "spent": false,
+   "store's date inside": null
+  },
+  {
+   "relation": "BORN_ON",
+   "pid": "P569",
+   "subject": "Marsilius Of Inghen",
+   "value": "c. 1340",
+   "kind": "date-like",
+   "store": "one",
+   "class": "approximate",
+   "gives": {
+    "year": 1340,
+    "month": null,
+    "precision": "year",
+    "mark": "approximate"
+   },
+   "store items": [
+    "Q704472"
+   ],
+   "store dates": {
+    "Q704472": []
+   },
+   "spent": false,
+   "store's date inside": null
+  },
+  {
+   "relation": "DIED_ON",
+   "pid": "P570",
+   "subject": "Gediminas",
+   "value": "c. 1341",
+   "kind": "date-like",
+   "store": "one",
+   "class": "approximate",
+   "gives": {
+    "year": 1341,
+    "month": null,
+    "precision": "year",
+    "mark": "approximate"
+   },
+   "store items": [
+    "Q244852"
+   ],
+   "store dates": {
+    "Q244852": [
+     "1341-12",
+     "1341"
+    ]
+   },
+   "spent": false,
+   "store's date inside": true
+  },
+  {
+   "relation": "BORN_ON",
+   "pid": "P569",
+   "subject": "Jan Zizka",
+   "value": "c. 1360",
+   "kind": "date-like",
+   "store": "several",
+   "class": "approximate",
+   "gives": {
+    "year": 1360,
+    "month": null,
+    "precision": "year",
+    "mark": "approximate"
+   },
+   "store items": [
+    "Q12023380",
+    "Q215968",
+    "Q26971502",
+    "Q96279623"
+   ],
+   "store dates": {
+    "Q12023380": [
+     "1944-08-04"
+    ],
+    "Q215968": [
+     "1376",
+     "1360"
+    ],
+    "Q26971502": [
+     "1954-09-25"
+    ],
+    "Q96279623": [
+     "1968"
+    ]
+   },
+   "spent": false,
+   "store's date inside": null
+  },
+  {
+   "relation": "BORN_ON",
+   "pid": "P569",
+   "subject": "Sesshu Toyo",
+   "value": "c. 1420",
+   "kind": "date-like",
+   "store": "one",
+   "class": "approximate",
+   "gives": {
+    "year": 1420,
+    "month": null,
+    "precision": "year",
+    "mark": "approximate"
+   },
+   "store items": [
+    "Q48514"
+   ],
+   "store dates": {
+    "Q48514": [
+     "1420"
+    ]
+   },
+   "spent": false,
+   "store's date inside": true
+  },
+  {
+   "relation": "BORN_ON",
+   "pid": "P569",
+   "subject": "Lautaro",
+   "value": "c. 1534",
+   "kind": "date-like",
+   "store": "one",
+   "class": "approximate",
+   "gives": {
+    "year": 1534,
+    "month": null,
+    "precision": "year",
+    "mark": "approximate"
+   },
+   "store items": [
+    "Q453156"
+   ],
+   "store dates": {
+    "Q453156": [
+     "1535"
+    ]
+   },
+   "spent": false,
+   "store's date inside": false
+  },
+  {
+   "relation": "BORN_ON",
+   "pid": "P569",
+   "subject": "Dutty Boukman",
+   "value": "c. 1767",
+   "kind": "date-like",
+   "store": "one",
+   "class": "approximate",
+   "gives": {
+    "year": 1767,
+    "month": null,
+    "precision": "year",
+    "mark": "approximate"
+   },
+   "store items": [
+    "Q1268017"
+   ],
+   "store dates": {
+    "Q1268017": []
+   },
+   "spent": false,
+   "store's date inside": null
+  },
+  {
+   "relation": "BORN_ON",
+   "pid": "P569",
+   "subject": "Sequoyah",
+   "value": "c. 1770",
+   "kind": "date-like",
+   "store": "several",
+   "class": "approximate",
+   "gives": {
+    "year": 1770,
+    "month": null,
+    "precision": "year",
+    "mark": "approximate"
+   },
+   "store items": [
+    "Q313595",
+    "Q48977075"
+   ],
+   "store dates": {
+    "Q313595": [
+     "1770"
+    ],
+    "Q48977075": [
+     "1998"
+    ]
+   },
+   "spent": true,
+   "store's date inside": null
+  },
+  {
+   "relation": "BORN_ON",
+   "pid": "P569",
+   "subject": "Barghash Bin Said Of Zanzibar",
+   "value": "c. 1836",
+   "kind": "date-like",
+   "store": "one",
+   "class": "approximate",
+   "gives": {
+    "year": 1836,
+    "month": null,
+    "precision": "year",
+    "mark": "approximate"
+   },
+   "store items": [
+    "Q703018"
+   ],
+   "store dates": {
+    "Q703018": [
+     "1837"
+    ]
+   },
+   "spent": false,
+   "store's date inside": false
+  },
+  {
+   "relation": "DIED_ON",
+   "pid": "P570",
+   "subject": "Liu Hui",
+   "value": "c. 295",
+   "kind": "date-like",
+   "store": "several",
+   "class": "approximate",
+   "gives": {
+    "year": 295,
+    "month": null,
+    "precision": "year",
+    "mark": "approximate"
+   },
+   "store items": [
+    "Q10620695",
+    "Q10900306",
+    "Q10900444",
+    "Q15927967",
+    "Q28691457",
+    "Q316304",
+    "Q45472509",
+    "Q45509496",
+    "Q45510951",
+    "Q45517641",
+    "Q45630541",
+    "Q45634688",
+    "Q45635196",
+    "Q45674524",
+    "Q45680298"
+   ],
+   "store dates": {
+    "Q10620695": [
+     "0470"
+    ],
+    "Q10900306": [
+     "0479"
+    ],
+    "Q10900444": [
+     "1065"
+    ],
+    "Q15927967": [
+     "1578"
+    ],
+    "Q28691457": [
+     "0502"
+    ],
+    "Q316304": [
+     "0295"
+    ],
+    "Q45472509": [
+     "0809"
+    ],
+    "Q45509496": [
+     "0761"
+    ],
+    "Q45510951": [
+     "0735"
+    ],
+    "Q45517641": [
+     "0781"
+    ],
+    "Q45630541": [
+     "1243"
+    ],
+    "Q45634688": [
+     "0898"
+    ],
+    "Q45635196": [
+     "1352"
+    ],
+    "Q45674524": [
+     "0745"
+    ],
+    "Q45680298": [
+     "1672"
+    ]
+   },
+   "spent": false,
+   "store's date inside": null
+  },
+  {
+   "relation": "BORN_ON",
+   "pid": "P569",
+   "subject": "Pope Damasus I",
+   "value": "c. 305",
+   "kind": "date-like",
+   "store": "one",
+   "class": "approximate",
+   "gives": {
+    "year": 305,
+    "month": null,
+    "precision": "year",
+    "mark": "approximate"
+   },
+   "store items": [
+    "Q130997"
+   ],
+   "store dates": {
+    "Q130997": [
+     "0305"
+    ]
+   },
+   "spent": false,
+   "store's date inside": true
+  },
+  {
+   "relation": "BORN_ON",
+   "pid": "P569",
+   "subject": "Antigonus II Gonatas",
+   "value": "c. 320 BC",
+   "kind": "date-like",
+   "store": "one",
+   "class": "approximate",
+   "gives": {
+    "year": -320,
+    "month": null,
+    "precision": "year",
+    "mark": "approximate"
+   },
+   "store items": [
+    "Q241386"
+   ],
+   "store dates": {
+    "Q241386": [
+     "-0318"
+    ]
+   },
+   "spent": false,
+   "store's date inside": false
+  },
+  {
+   "relation": "BORN_ON",
+   "pid": "P569",
+   "subject": "Peter Chrysologus",
+   "value": "c. 380",
+   "kind": "date-like",
+   "store": "one",
+   "class": "approximate",
+   "gives": {
+    "year": 380,
+    "month": null,
+    "precision": "year",
+    "mark": "approximate"
+   },
+   "store items": [
+    "Q328742"
+   ],
+   "store dates": {
+    "Q328742": [
+     "0380"
+    ]
+   },
+   "spent": true,
+   "store's date inside": true
+  },
+  {
+   "relation": "BORN_ON",
+   "pid": "P569",
+   "subject": "Zeuxis Painter",
+   "value": "c. 464 BCE",
+   "kind": "date-like",
+   "store": "none",
+   "class": "approximate",
+   "gives": {
+    "year": -464,
+    "month": null,
+    "precision": "year",
+    "mark": "approximate"
+   },
+   "store items": [],
+   "store dates": {},
+   "spent": true,
+   "store's date inside": null
+  },
+  {
+   "relation": "DIED_ON",
+   "pid": "P570",
+   "subject": "Archilochus",
+   "value": "c. 645 BC",
+   "kind": "date-like",
+   "store": "none",
+   "class": "approximate",
+   "gives": {
+    "year": -645,
+    "month": null,
+    "precision": "year",
+    "mark": "approximate"
+   },
+   "store items": [],
+   "store dates": {},
+   "spent": true,
+   "store's date inside": null
+  },
+  {
+   "relation": "BORN_ON",
+   "pid": "P569",
+   "subject": "Liutprand King Of The Lombards",
+   "value": "c. 680",
+   "kind": "date-like",
+   "store": "one",
+   "class": "approximate",
+   "gives": {
+    "year": 680,
+    "month": null,
+    "precision": "year",
+    "mark": "approximate"
+   },
+   "store items": [
+    "Q251836"
+   ],
+   "store dates": {
+    "Q251836": []
+   },
+   "spent": false,
+   "store's date inside": null
+  },
+  {
+   "relation": "BORN_ON",
+   "pid": "P569",
+   "subject": "Archilochus",
+   "value": "c. 680 BC",
+   "kind": "date-like",
+   "store": "several",
+   "class": "approximate",
+   "gives": {
+    "year": -680,
+    "month": null,
+    "precision": "year",
+    "mark": "approximate"
+   },
+   "store items": [
+    "Q108577191",
+    "Q123339407"
+   ],
+   "store dates": {
+    "Q108577191": [
+     "-0271"
+    ],
+    "Q123339407": [
+     "1932"
+    ]
+   },
+   "spent": true,
+   "store's date inside": null
+  },
+  {
+   "relation": "BORN_ON",
+   "pid": "P569",
+   "subject": "Alcuin",
+   "value": "c. 735",
+   "kind": "date-like",
+   "store": "one",
+   "class": "approximate",
+   "gives": {
+    "year": 735,
+    "month": null,
+    "precision": "year",
+    "mark": "approximate"
+   },
+   "store items": [
+    "Q154332"
+   ],
+   "store dates": {
+    "Q154332": [
+     "0735",
+     "0724",
+     "0740"
+    ]
+   },
+   "spent": false,
+   "store's date inside": true
+  },
+  {
+   "relation": "BORN_ON",
+   "pid": "P569",
+   "subject": "Alfonso II Of Asturias",
+   "value": "c. 760",
+   "kind": "date-like",
+   "store": "one",
+   "class": "approximate",
+   "gives": {
+    "year": 760,
+    "month": null,
+    "precision": "year",
+    "mark": "approximate"
+   },
+   "store items": [
+    "Q360388"
+   ],
+   "store dates": {
+    "Q360388": [
+     "0759"
+    ]
+   },
+   "spent": false,
+   "store's date inside": false
+  },
+  {
+   "relation": "BORN_ON",
+   "pid": "P569",
+   "subject": "Saadia Gaon",
+   "value": "c. July 892",
+   "kind": "date-like",
+   "store": "one",
+   "class": "approximate",
+   "gives": {
+    "year": 892,
+    "month": 7,
+    "precision": "month",
+    "mark": "approximate"
+   },
+   "store items": [
+    "Q328748"
+   ],
+   "store dates": {
+    "Q328748": [
+     "0882"
+    ]
+   },
+   "spent": false,
+   "store's date inside": false
+  },
+  {
+   "relation": "BORN_ON",
+   "pid": "P569",
+   "subject": "Matilda I Countess Of Boulogne",
+   "value": "c.1105",
+   "kind": "date-like",
+   "store": "none",
+   "class": "approximate",
+   "gives": {
+    "year": 1105,
+    "month": null,
+    "precision": "year",
+    "mark": "approximate"
+   },
+   "store items": [],
+   "store dates": {},
+   "spent": true,
+   "store's date inside": null
+  },
+  {
+   "relation": "BORN_ON",
+   "pid": "P569",
+   "subject": "Simon De Montfort6th Earl Of Leicester",
+   "value": "c.1208",
+   "kind": "date-like",
+   "store": "none",
+   "class": "approximate",
+   "gives": {
+    "year": 1208,
+    "month": null,
+    "precision": "year",
+    "mark": "approximate"
+   },
+   "store items": [],
+   "store dates": {},
+   "spent": true,
+   "store's date inside": null
+  },
+  {
+   "relation": "BORN_ON",
+   "pid": "P569",
+   "subject": "Ambrogio Lorenzetti",
+   "value": "c.1290",
+   "kind": "date-like",
+   "store": "one",
+   "class": "approximate",
+   "gives": {
+    "year": 1290,
+    "month": null,
+    "precision": "year",
+    "mark": "approximate"
+   },
+   "store items": [
+    "Q211562"
+   ],
+   "store dates": {
+    "Q211562": [
+     "1290"
+    ]
+   },
+   "spent": false,
+   "store's date inside": true
+  },
+  {
+   "relation": "BORN_ON",
+   "pid": "P569",
+   "subject": "Vasco Nunez De Balboa",
+   "value": "c.1475",
+   "kind": "date-like",
+   "store": "one",
+   "class": "approximate",
+   "gives": {
+    "year": 1475,
+    "month": null,
+    "precision": "year",
+    "mark": "approximate"
+   },
+   "store items": [
+    "Q19080"
+   ],
+   "store dates": {
+    "Q19080": [
+     "1475"
+    ]
+   },
+   "spent": false,
+   "store's date inside": true
+  },
+  {
+   "relation": "BORN_ON",
+   "pid": "P569",
+   "subject": "Lucas Vazquez De Ayllon",
+   "value": "c.1480",
+   "kind": "date-like",
+   "store": "one",
+   "class": "approximate",
+   "gives": {
+    "year": 1480,
+    "month": null,
+    "precision": "year",
+    "mark": "approximate"
+   },
+   "store items": [
+    "Q1028779"
+   ],
+   "store dates": {
+    "Q1028779": [
+     "1478"
+    ]
+   },
+   "spent": false,
+   "store's date inside": false
+  },
+  {
+   "relation": "BORN_ON",
+   "pid": "P569",
+   "subject": "DT Suzuki",
+   "value": "BirthDate18701018",
+   "kind": "date-like",
+   "store": "none",
+   "class": "glued day",
+   "gives": {
+    "date": "1870-10-18",
+    "precision": "day"
+   },
+   "store items": [],
+   "store dates": {},
+   "spent": true,
+   "store's date inside": null
+  },
+  {
+   "relation": "BORN_ON",
+   "pid": "P569",
+   "subject": "Quentin Crisp",
+   "value": "BirthDate19081225",
+   "kind": "date-like",
+   "store": "one",
+   "class": "glued day",
+   "gives": {
+    "date": "1908-12-25",
+    "precision": "day"
+   },
+   "store items": [
+    "Q920513"
+   ],
+   "store dates": {
+    "Q920513": [
+     "1908-12-25"
+    ]
+   },
+   "spent": false,
+   "store's date inside": true
+  },
+  {
+   "relation": "BORN_ON",
+   "pid": "P569",
+   "subject": "Gianni Versace",
+   "value": "BirthDate19461202",
+   "kind": "date-like",
+   "store": "one",
+   "class": "glued day",
+   "gives": {
+    "date": "1946-12-02",
+    "precision": "day"
+   },
+   "store items": [
+    "Q264490"
+   ],
+   "store dates": {
+    "Q264490": [
+     "1946-12-02"
+    ]
+   },
+   "spent": false,
+   "store's date inside": true
+  },
+  {
+   "relation": "DIED_ON",
+   "pid": "P570",
+   "subject": "Tamar Of Georgia",
+   "value": "Date1213_1_18",
+   "kind": "date-like",
+   "store": "several",
+   "class": "glued day",
+   "gives": {
+    "date": "1213-01-18",
+    "precision": "day"
+   },
+   "store items": [
+    "Q1060286",
+    "Q244007",
+    "Q2915023"
+   ],
+   "store dates": {
+    "Q1060286": [
+     "1746-04-12"
+    ],
+    "Q244007": [
+     "1213"
+    ],
+    "Q2915023": [
+     "1286"
+    ]
+   },
+   "spent": false,
+   "store's date inside": null
+  },
+  {
+   "relation": "BORN_ON",
+   "pid": "P569",
+   "subject": "Gerard Van Honthorst",
+   "value": "Date15921104",
+   "kind": "date-like",
+   "store": "one",
+   "class": "glued day",
+   "gives": {
+    "date": "1592-11-04",
+    "precision": "day"
+   },
+   "store items": [
+    "Q314548"
+   ],
+   "store dates": {
+    "Q314548": [
+     "1592-11-04"
+    ]
+   },
+   "spent": true,
+   "store's date inside": true
+  },
+  {
+   "relation": "DIED_ON",
+   "pid": "P570",
+   "subject": "Gerard Van Honthorst",
+   "value": "Date16560427",
+   "kind": "date-like",
+   "store": "one",
+   "class": "glued day",
+   "gives": {
+    "date": "1656-04-27",
+    "precision": "day"
+   },
+   "store items": [
+    "Q314548"
+   ],
+   "store dates": {
+    "Q314548": [
+     "1656-04-27"
+    ]
+   },
+   "spent": true,
+   "store's date inside": true
+  },
+  {
+   "relation": "BORN_ON",
+   "pid": "P569",
+   "subject": "Andre Marie Ampere",
+   "value": "Date17750120",
+   "kind": "date-like",
+   "store": "one",
+   "class": "glued day",
+   "gives": {
+    "date": "1775-01-20",
+    "precision": "day"
+   },
+   "store items": [
+    "Q675"
+   ],
+   "store dates": {
+    "Q675": [
+     "1775-01-20"
+    ]
+   },
+   "spent": true,
+   "store's date inside": true
+  },
+  {
+   "relation": "BORN_ON",
+   "pid": "P569",
+   "subject": "Henry Bessemer",
+   "value": "Date18130119",
+   "kind": "date-like",
+   "store": "one",
+   "class": "glued day",
+   "gives": {
+    "date": "1813-01-19",
+    "precision": "day"
+   },
+   "store items": [
+    "Q310201"
+   ],
+   "store dates": {
+    "Q310201": [
+     "1813-01-19"
+    ]
+   },
+   "spent": true,
+   "store's date inside": true
+  },
+  {
+   "relation": "DIED_ON",
+   "pid": "P570",
+   "subject": "Andre Marie Ampere",
+   "value": "Date18360610",
+   "kind": "date-like",
+   "store": "one",
+   "class": "glued day",
+   "gives": {
+    "date": "1836-06-10",
+    "precision": "day"
+   },
+   "store items": [
+    "Q675"
+   ],
+   "store dates": {
+    "Q675": [
+     "1836-06-10"
+    ]
+   },
+   "spent": true,
+   "store's date inside": true
+  },
+  {
+   "relation": "BORN_ON",
+   "pid": "P569",
+   "subject": "James J Hill",
+   "value": "Date18380916",
+   "kind": "date-like",
+   "store": "one",
+   "class": "glued day",
+   "gives": {
+    "date": "1838-09-16",
+    "precision": "day"
+   },
+   "store items": [
+    "Q65921552"
+   ],
+   "store dates": {
+    "Q65921552": [
+     "1892-09-20"
+    ]
+   },
+   "spent": true,
+   "store's date inside": false
+  },
+  {
+   "relation": "BORN_ON",
+   "pid": "P569",
+   "subject": "William J Seymour",
+   "value": "Date18700502",
+   "kind": "date-like",
+   "store": "one",
+   "class": "glued day",
+   "gives": {
+    "date": "1870-05-02",
+    "precision": "day"
+   },
+   "store items": [
+    "Q648527"
+   ],
+   "store dates": {
+    "Q648527": [
+     "1870-05-02"
+    ]
+   },
+   "spent": true,
+   "store's date inside": true
+  },
+  {
+   "relation": "BORN_ON",
+   "pid": "P569",
+   "subject": "Yevgeny Zamyatin",
+   "value": "Date18840201",
+   "kind": "date-like",
+   "store": "several",
+   "class": "glued day",
+   "gives": {
+    "date": "1884-02-01",
+    "precision": "day"
+   },
+   "store items": [
+    "Q204868",
+    "Q4186072",
+    "Q4186073"
+   ],
+   "store dates": {
+    "Q204868": [
+     "1884",
+     "1884"
+    ],
+    "Q4186072": [
+     "1925-03-17"
+    ],
+    "Q4186073": [
+     "1947-01-22"
+    ]
+   },
+   "spent": false,
+   "store's date inside": null
+  },
+  {
+   "relation": "BORN_ON",
+   "pid": "P569",
+   "subject": "Carl Blegen",
+   "value": "Date18870127",
+   "kind": "date-like",
+   "store": "one",
+   "class": "glued day",
+   "gives": {
+    "date": "1887-01-27",
+    "precision": "day"
+   },
+   "store items": [
+    "Q552469"
+   ],
+   "store dates": {
+    "Q552469": [
+     "1887-01-27"
+    ]
+   },
+   "spent": true,
+   "store's date inside": true
+  },
+  {
+   "relation": "DIED_ON",
+   "pid": "P570",
+   "subject": "Henry Bessemer",
+   "value": "Date18980315",
+   "kind": "date-like",
+   "store": "one",
+   "class": "glued day",
+   "gives": {
+    "date": "1898-03-15",
+    "precision": "day"
+   },
+   "store items": [
+    "Q310201"
+   ],
+   "store dates": {
+    "Q310201": [
+     "1898-03-15"
+    ]
+   },
+   "spent": true,
+   "store's date inside": true
+  },
+  {
+   "relation": "BORN_ON",
+   "pid": "P569",
+   "subject": "Mary Mc Carthy Author",
+   "value": "Date19120621",
+   "kind": "date-like",
+   "store": "none",
+   "class": "glued day",
+   "gives": {
+    "date": "1912-06-21",
+    "precision": "day"
+   },
+   "store items": [],
+   "store dates": {},
+   "spent": true,
+   "store's date inside": null
+  },
+  {
+   "relation": "DIED_ON",
+   "pid": "P570",
+   "subject": "James J Hill",
+   "value": "Date19160529",
+   "kind": "date-like",
+   "store": "one",
+   "class": "glued day",
+   "gives": {
+    "date": "1916-05-29",
+    "precision": "day"
+   },
+   "store items": [
+    "Q65921552"
+   ],
+   "store dates": {
+    "Q65921552": [
+     "1975-05-05"
+    ]
+   },
+   "spent": true,
+   "store's date inside": false
+  },
+  {
+   "relation": "DIED_ON",
+   "pid": "P570",
+   "subject": "William J Seymour",
+   "value": "Date19220928",
+   "kind": "date-like",
+   "store": "one",
+   "class": "glued day",
+   "gives": {
+    "date": "1922-09-28",
+    "precision": "day"
+   },
+   "store items": [
+    "Q648527"
+   ],
+   "store dates": {
+    "Q648527": [
+     "1922-09-28"
+    ]
+   },
+   "spent": true,
+   "store's date inside": true
+  },
+  {
+   "relation": "BORN_ON",
+   "pid": "P569",
+   "subject": "Wang Danfeng",
+   "value": "Date19240823",
+   "kind": "date-like",
+   "store": "one",
+   "class": "glued day",
+   "gives": {
+    "date": "1924-08-23",
+    "precision": "day"
+   },
+   "store items": [
+    "Q9312298"
+   ],
+   "store dates": {
+    "Q9312298": [
+     "1924-08-23"
+    ]
+   },
+   "spent": false,
+   "store's date inside": true
+  },
+  {
+   "relation": "DIED_ON",
+   "pid": "P570",
+   "subject": "Yevgeny Zamyatin",
+   "value": "Date19370310",
+   "kind": "date-like",
+   "store": "several",
+   "class": "glued day",
+   "gives": {
+    "date": "1937-03-10",
+    "precision": "day"
+   },
+   "store items": [
+    "Q204868",
+    "Q4186072",
+    "Q4186073"
+   ],
+   "store dates": {
+    "Q204868": [
+     "1937-03-10",
+     "1937"
+    ],
+    "Q4186072": [
+     "2006-05-09"
+    ],
+    "Q4186073": [
+     "1993"
+    ]
+   },
+   "spent": false,
+   "store's date inside": null
+  },
+  {
+   "relation": "DIED_ON",
+   "pid": "P570",
+   "subject": "Isaac Babel",
+   "value": "Date19400127",
+   "kind": "date-like",
+   "store": "one",
+   "class": "glued day",
+   "gives": {
+    "date": "1940-01-27",
+    "precision": "day"
+   },
+   "store items": [
+    "Q49080"
+   ],
+   "store dates": {
+    "Q49080": [
+     "1940-01-27"
+    ]
+   },
+   "spent": true,
+   "store's date inside": true
+  },
+  {
+   "relation": "BORN_ON",
+   "pid": "P569",
+   "subject": "Alka Yagnik",
+   "value": "Date19660320",
+   "kind": "date-like",
+   "store": "one",
+   "class": "glued day",
+   "gives": {
+    "date": "1966-03-20",
+    "precision": "day"
+   },
+   "store items": [
+    "Q466826"
+   ],
+   "store dates": {
+    "Q466826": [
+     "1966-03-20"
+    ]
+   },
+   "spent": true,
+   "store's date inside": true
+  },
+  {
+   "relation": "DIED_ON",
+   "pid": "P570",
+   "subject": "Harold Alexander1st Earl Alexander Of Tunis",
+   "value": "Date1969_6_16",
+   "kind": "date-like",
+   "store": "none",
+   "class": "glued day",
+   "gives": {
+    "date": "1969-06-16",
+    "precision": "day"
+   },
+   "store items": [],
+   "store dates": {},
+   "spent": true,
+   "store's date inside": null
+  },
+  {
+   "relation": "DIED_ON",
+   "pid": "P570",
+   "subject": "Carl Blegen",
+   "value": "Date19710824",
+   "kind": "date-like",
+   "store": "one",
+   "class": "glued day",
+   "gives": {
+    "date": "1971-08-24",
+    "precision": "day"
+   },
+   "store items": [
+    "Q552469"
+   ],
+   "store dates": {
+    "Q552469": [
+     "1971-08-24"
+    ]
+   },
+   "spent": true,
+   "store's date inside": true
+  },
+  {
+   "relation": "BORN_ON",
+   "pid": "P569",
+   "subject": "A Mei",
+   "value": "Date19720809",
+   "kind": "date-like",
+   "store": "one",
+   "class": "glued day",
+   "gives": {
+    "date": "1972-08-09",
+    "precision": "day"
+   },
+   "store items": [
+    "Q713461"
+   ],
+   "store dates": {
+    "Q713461": [
+     "1972-08-09"
+    ]
+   },
+   "spent": false,
+   "store's date inside": true
+  },
+  {
+   "relation": "BORN_ON",
+   "pid": "P569",
+   "subject": "Fan Bingbing",
+   "value": "Date19810916",
+   "kind": "date-like",
+   "store": "one",
+   "class": "glued day",
+   "gives": {
+    "date": "1981-09-16",
+    "precision": "day"
+   },
+   "store items": [
+    "Q381074"
+   ],
+   "store dates": {
+    "Q381074": [
+     "1981-09-16"
+    ]
+   },
+   "spent": true,
+   "store's date inside": true
+  },
+  {
+   "relation": "DIED_ON",
+   "pid": "P570",
+   "subject": "Valerie Solanas",
+   "value": "Date19880425",
+   "kind": "date-like",
+   "store": "one",
+   "class": "glued day",
+   "gives": {
+    "date": "1988-04-25",
+    "precision": "day"
+   },
+   "store items": [
+    "Q11093"
+   ],
+   "store dates": {
+    "Q11093": [
+     "1988-04-25"
+    ]
+   },
+   "spent": true,
+   "store's date inside": true
+  },
+  {
+   "relation": "DIED_ON",
+   "pid": "P570",
+   "subject": "Mary Mc Carthy Author",
+   "value": "Date19891025",
+   "kind": "date-like",
+   "store": "none",
+   "class": "glued day",
+   "gives": {
+    "date": "1989-10-25",
+    "precision": "day"
+   },
+   "store items": [],
+   "store dates": {},
+   "spent": true,
+   "store's date inside": null
+  },
+  {
+   "relation": "BORN_ON",
+   "pid": "P569",
+   "subject": "Aly Raisman",
+   "value": "Date19940525",
+   "kind": "date-like",
+   "store": "one",
+   "class": "glued day",
+   "gives": {
+    "date": "1994-05-25",
+    "precision": "day"
+   },
+   "store items": [
+    "Q238663"
+   ],
+   "store dates": {
+    "Q238663": [
+     "1994-05-25"
+    ]
+   },
+   "spent": true,
+   "store's date inside": true
+  },
+  {
+   "relation": "DIED_ON",
+   "pid": "P570",
+   "subject": "Wang Danfeng",
+   "value": "Date20180502",
+   "kind": "date-like",
+   "store": "one",
+   "class": "glued day",
+   "gives": {
+    "date": "2018-05-02",
+    "precision": "day"
+   },
+   "store items": [
+    "Q9312298"
+   ],
+   "store dates": {
+    "Q9312298": [
+     "2018-05-02"
+    ]
+   },
+   "spent": false,
+   "store's date inside": true
+  },
+  {
+   "relation": "DIED_ON",
+   "pid": "P570",
+   "subject": "DT Suzuki",
+   "value": "DeathDate19660712",
+   "kind": "date-like",
+   "store": "none",
+   "class": "glued day",
+   "gives": {
+    "date": "1966-07-12",
+    "precision": "day"
+   },
+   "store items": [],
+   "store dates": {},
+   "spent": true,
+   "store's date inside": null
+  },
+  {
+   "relation": "DIED_ON",
+   "pid": "P570",
+   "subject": "Gianni Versace",
+   "value": "DeathDate19970715",
+   "kind": "date-like",
+   "store": "one",
+   "class": "glued day",
+   "gives": {
+    "date": "1997-07-15",
+    "precision": "day"
+   },
+   "store items": [
+    "Q264490"
+   ],
+   "store dates": {
+    "Q264490": [
+     "1997-07-15"
+    ]
+   },
+   "spent": false,
+   "store's date inside": true
+  },
+  {
+   "relation": "DIED_ON",
+   "pid": "P570",
+   "subject": "Quentin Crisp",
+   "value": "DeathDate19991121",
+   "kind": "date-like",
+   "store": "one",
+   "class": "glued day",
+   "gives": {
+    "date": "1999-11-21",
+    "precision": "day"
+   },
+   "store items": [
+    "Q920513"
+   ],
+   "store dates": {
+    "Q920513": [
+     "1999-11-21"
+    ]
+   },
+   "spent": false,
+   "store's date inside": true
+  },
+  {
+   "relation": "DIED_ON",
+   "pid": "P570",
+   "subject": "Al Goldstein",
+   "value": "December192013",
+   "kind": "date-like",
+   "store": "several",
+   "class": "glued month",
+   "gives": {
+    "splits": [
+     "2013-12-19"
+    ],
+    "precision": "day",
+    "splits, no year with a leading 0": [
+     "2013-12-19"
+    ]
+   },
+   "store items": [
+    "Q19282163",
+    "Q4141395"
+   ],
+   "store dates": {
+    "Q19282163": [
+     "2009-02-02"
+    ],
+    "Q4141395": [
+     "2013-12-19"
+    ]
+   },
+   "spent": false,
+   "store's date inside": null
+  },
+  {
+   "relation": "BORN_ON",
+   "pid": "P569",
+   "subject": "Al Goldstein",
+   "value": "January101936",
+   "kind": "date-like",
+   "store": "several",
+   "class": "glued month",
+   "gives": {
+    "splits": [
+     "1936-01-10"
+    ],
+    "precision": "day",
+    "splits, no year with a leading 0": [
+     "1936-01-10"
+    ]
+   },
+   "store items": [
+    "Q19282163",
+    "Q4141395"
+   ],
+   "store dates": {
+    "Q19282163": [
+     "1936-01-08"
+    ],
+    "Q4141395": [
+     "1936-01-10"
+    ]
+   },
+   "spent": false,
+   "store's date inside": null
+  },
+  {
+   "relation": "BORN_ON",
+   "pid": "P569",
+   "subject": "Jackie Stewart",
+   "value": "June111939",
+   "kind": "date-like",
+   "store": "several",
+   "class": "glued month",
+   "gives": {
+    "splits": [
+     "1939-06-11"
+    ],
+    "precision": "day",
+    "splits, no year with a leading 0": [
+     "1939-06-11"
+    ]
+   },
+   "store items": [
+    "Q3188",
+    "Q6116673",
+    "Q6116675"
+   ],
+   "store dates": {
+    "Q3188": [
+     "1939-06-11"
+    ],
+    "Q6116673": [
+     "1921-09-04"
+    ],
+    "Q6116675": [
+     "1929-01-23"
+    ]
+   },
+   "spent": false,
+   "store's date inside": null
+  },
+  {
+   "relation": "BORN_ON",
+   "pid": "P569",
+   "subject": "Charli D Amelio",
+   "value": "May12004",
+   "kind": "date-like",
+   "store": "one",
+   "class": "glued month",
+   "gives": {
+    "splits": [
+     "2004-05-01",
+     "0004-05-12"
+    ],
+    "precision": "day",
+    "splits, no year with a leading 0": [
+     "2004-05-01"
+    ]
+   },
+   "store items": [
+    "Q83648587"
+   ],
+   "store dates": {
+    "Q83648587": [
+     "2004-05-01"
+    ]
+   },
+   "spent": true,
+   "store's date inside": true
+  },
+  {
+   "relation": "BORN_ON",
+   "pid": "P569",
+   "subject": "James II Iof Scotland",
+   "value": "1451-07-10/1452-05",
+   "kind": "date-like",
+   "store": "none",
+   "class": "alternatives and ranges",
+   "gives": {
+    "alternatives": [
+     "1451-07-10",
+     "1452-05"
+    ],
+    "shared": null,
+    "mark": "uncertain",
+    "precision": null
+   },
+   "store items": [],
+   "store dates": {},
+   "spent": true,
+   "store's date inside": null
+  },
+  {
+   "relation": "BORN_ON",
+   "pid": "P569",
+   "subject": "Abraham Ortelius",
+   "value": "1527-04-04 or 1527-04-14",
+   "kind": "date-like",
+   "store": "one",
+   "class": "alternatives and ranges",
+   "gives": {
+    "alternatives": [
+     "1527-04-04",
+     "1527-04-14"
+    ],
+    "shared": "1527-04",
+    "mark": "uncertain",
+    "precision": "month"
+   },
+   "store items": [
+    "Q232916"
+   ],
+   "store dates": {
+    "Q232916": [
+     "1527-04-14",
+     "1527",
+     "1527-04-04"
+    ]
+   },
+   "spent": false,
+   "store's date inside": true
+  },
+  {
+   "relation": "BORN_ON",
+   "pid": "P569",
+   "subject": "William Caslon",
+   "value": "1692/93",
+   "kind": "date-like",
+   "store": "several",
+   "class": "alternatives and ranges",
+   "gives": {
+    "alternatives": [
+     "1692",
+     "1693"
+    ],
+    "shared": null,
+    "mark": "uncertain",
+    "precision": null
+   },
+   "store items": [
+    "Q133876890",
+    "Q1346563",
+    "Q18531085",
+    "Q87275680"
+   ],
+   "store dates": {
+    "Q133876890": [
+     "1780"
+    ],
+    "Q1346563": [
+     "1692"
+    ],
+    "Q18531085": [
+     "1720"
+    ],
+    "Q87275680": [
+     "1754"
+    ]
+   },
+   "spent": false,
+   "store's date inside": null
+  },
+  {
+   "relation": "BORN_ON",
+   "pid": "P569",
+   "subject": "Bernard Rene Jourdan De Launay",
+   "value": "1740-04-08/09",
+   "kind": "date-like",
+   "store": "one",
+   "class": "alternatives and ranges",
+   "gives": {
+    "alternatives": [
+     "1740-04-08",
+     "1740-04-09"
+    ],
+    "shared": "1740-04",
+    "mark": "uncertain",
+    "precision": "month"
+   },
+   "store items": [
+    "Q822225"
+   ],
+   "store dates": {
+    "Q822225": [
+     "1740-04-09",
+     "1740-04-08"
+    ]
+   },
+   "spent": false,
+   "store's date inside": true
+  },
+  {
+   "relation": "DIED_ON",
+   "pid": "P570",
+   "subject": "Andrew Irvine Mountaineer",
+   "value": "1924-06-08/1924-06-09",
+   "kind": "date-like",
+   "store": "none",
+   "class": "alternatives and ranges",
+   "gives": {
+    "alternatives": [
+     "1924-06-08",
+     "1924-06-09"
+    ],
+    "shared": "1924-06",
+    "mark": "uncertain",
+    "precision": "month"
+   },
+   "store items": [],
+   "store dates": {},
+   "spent": true,
+   "store's date inside": null
+  },
+  {
+   "relation": "BORN_ON",
+   "pid": "P569",
+   "subject": "Jim Thorpe",
+   "value": "May 22 or 28, 1887",
+   "kind": "date-like",
+   "store": "several",
+   "class": "alternatives and ranges",
+   "gives": {
+    "alternatives": [
+     "1887-05-22",
+     "1887-05-28"
+    ],
+    "shared": "1887-05",
+    "mark": "uncertain",
+    "precision": "month"
+   },
+   "store items": [
+    "Q112876002",
+    "Q20739100",
+    "Q221482",
+    "Q6198496",
+    "Q97656947"
+   ],
+   "store dates": {
+    "Q112876002": [
+     "1933"
+    ],
+    "Q20739100": [
+     "1884-10-21"
+    ],
+    "Q221482": [
+     "1888-05-28"
+    ],
+    "Q6198496": [
+     "1949-02-01"
+    ],
+    "Q97656947": [
+     "1944-01-10"
+    ]
+   },
+   "spent": false,
+   "store's date inside": null
+  },
+  {
+   "relation": "BORN_ON",
+   "pid": "P569",
+   "subject": "Maharishi Mahesh Yogi",
+   "value": "12 January 191?",
+   "kind": "date-like",
+   "store": "one",
+   "class": "uncertain digit",
+   "gives": {
+    "decade": "1910s",
+    "precision": "decade",
+    "mark": "uncertain"
+   },
+   "store items": [
+    "Q244968"
+   ],
+   "store dates": {
+    "Q244968": [
+     "1917-01-12",
+     "1918-01-12"
+    ]
+   },
+   "spent": true,
+   "store's date inside": true
+  },
+  {
+   "relation": "INITIATED",
+   "pid": "P571",
+   "subject": "Pope Pius X",
+   "value": "CodeOfCanonLaw1917",
+   "kind": "date-like",
+   "store": "one",
+   "class": "no date",
+   "gives": {
+    "not": "no date read"
+   },
+   "store items": [
+    "Q30076033"
+   ],
+   "store dates": {
+    "Q30076033": []
+   },
+   "spent": false,
+   "store's date inside": null
+  },
+  {
+   "relation": "DIED_ON",
+   "pid": "P570",
+   "subject": "Emperor Min Of Jin",
+   "value": "JinDynasty266420",
+   "kind": "date-like",
+   "store": "one",
+   "class": "no date",
+   "gives": {
+    "not": "no date read"
+   },
+   "store items": [
+    "Q7382"
+   ],
+   "store dates": {
+    "Q7382": [
+     "0318-02-07"
+    ]
+   },
+   "spent": true,
+   "store's date inside": false
+  },
+  {
+   "relation": "STARTED_IN",
+   "pid": "P580",
+   "subject": "Gran Turismo Series",
+   "value": "Year1997",
+   "kind": "date-like",
+   "store": "none",
+   "class": "no date",
+   "gives": {
+    "not": "no date read"
+   },
+   "store items": [],
+   "store dates": {},
+   "spent": false,
+   "store's date inside": null
+  }
+ ]
+}
