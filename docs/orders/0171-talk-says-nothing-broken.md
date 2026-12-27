@@ -1,5 +1,5 @@
 # 0171 — Talk says nothing broken: no placeholder, no echo, and the same question gets the same reply
-status: proposed (Cowork, 2026-12-27); taker: Code A; next: item 0, the count from the logs (no read, no card), then Cowork rules on each fix
+status: in progress (Code A, 2026-12-27; Cowork, 16:04: "yours"); taker: Code A; next: item 0, the count from the logs (no read, no card), then Cowork rules on each fix
 written: 2026-12-27 by Cowork · follows: 0170 (found on the way, its counts and acceptance reads) · hypothesis: none (the talk path's replies)
 
 ## Why
