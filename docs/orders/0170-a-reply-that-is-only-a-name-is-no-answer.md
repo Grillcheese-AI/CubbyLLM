@@ -1,5 +1,5 @@
 # 0170 — A reply that is only a name is no answer
-status: in progress (Code A, 2026-12-27; Cowork, 12:59: "yours when you start"); taker: Code A; next: the counts reads (running), then Cowork's floors by wording and salt; ruling (b) with (a) as its guard, `CB_FACT_ROUTE` (13:10)
+status: in progress (Code A, 2026-12-27; Cowork, 12:59: "yours when you start"); taker: Code A; next: Cowork's floors by wording (the counts are in the Report) and salt; the regression running; ruling (b) with (a) as its guard, `CB_FACT_ROUTE` (13:10)
 written: 2026-12-27 by Cowork · follows: 0169 (found on the way, its regression) and 0166 (its 12 chat turns, listed out of scope) · hypothesis: none (the chat path's replies)
 
 ## Why
@@ -195,7 +195,37 @@ On branch `code-a/0170-bare` (local, from `agent-c`): `72ee9606` (the flag) and 
 
 **The counts** (before Cowork's salt): `bare_0170/counts`, 40 rows, 10 per wording, salt `0170-counts`
 ([`bare_set_0170_counts_2026-12-27.log`](../../validation/logs/bare_set_0170_counts_2026-12-27.log)). Its reads,
-5 of them (served and stage_agree with the flag on and off, plain with it on), are running.
+5 of them (served and stage_agree with the flag on and off, plain with it on), at `4c9ad1a1`, on branch `da7ae1ec`
+(`cnt0170_<arm>[_off]_2026-12-27.jsonl` and `.score0170.json`):
+
+| arm | flag | "Could you give me {S}'s place of birth?" | "Tell me {S}'s birthday." | "Pourrais-tu me donner le lieu de naissance de {S} ?" | "Dis-moi la date de naissance de {S}." | kills |
+|---|---|---|---|---|---|---|
+| served | on | 2 right, 8 refused | 0, 10 refused | 1 right, 9 refused | 0, 10 refused | 0 |
+| stage_agree | on | 2 right, 8 refused | 0, 10 refused | 1 right, 9 refused | **10 right** | 0 |
+| plain | on | 0, 10 refused | 0, 10 refused | 1 right, 9 refused | 0, 10 refused | 0 |
+| served | off | 10 talk | 8 ask (refused), 2 talk | 10 talk | 10 talk | 0 |
+| stage_agree | off | 10 talk | 8 ask (refused), 2 talk | 10 talk | 10 talk | 0 |
+
+- **With the flag on, every row goes to ask** ("a property of a named subject"). It is answered right or refused,
+  and none is bare.
+- **The refusals:**
+  - `plan_does_not_cover_question` and `unknown_relation`: the birthday in English, and in French on served and
+    plain;
+  - `plan_wants_a_number_not_in_the_question` and `no_plan`: "could you give me";
+  - `ambiguous_relation`: "lieu de naissance".
+  - All are the ask path's coverage, which is out of scope.
+- **With the flag off, the route is as item 0 found it:** 0 right, and no kill.
+- **Not bare, but not answers either:** on these fresh subjects no talk reply was a bare name. Talk said "X is
+  unknown.", "Tell me more — what's on your mind?", and **"[date],"** on 6 of the 10 French birthday rows, a template
+  placeholder said to the user (found on the way; not this order's).
+  - Served off and stage off are the same row by row: the talk draft is seeded by the read's own count of talk draws.
+    So a bare reply depends on where a row falls in a read (0162's rows sit at the end of a 475-row read). It does not
+    depend on the subject alone.
+  - So this set cannot show the guard (a) catching a bare reply. The made cases show that. So will the regression on
+    0162's own set, where the 12 bare rows are read.
+- **For the floors:** the counts above are on 10 rows a wording.
+- **The regression** (the six sets of 0162–0167, `--like` the latest read at agent-c's code, flag on; then 0162's set
+  off) is running after the counts.
 - **Commits:**
 - **Files:**
 - **Tests:**
