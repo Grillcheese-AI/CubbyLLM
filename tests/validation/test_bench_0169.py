@@ -3,6 +3,8 @@ this order's flag only); ``stage_agree`` adds 0163's, 0164's and 0167's flags; `
 adds this one; the acceptance set's hash is checked."""
 from __future__ import annotations
 
+import hashlib
+
 import json
 import os
 import pathlib
@@ -61,6 +63,17 @@ def test_the_acceptance_set_needs_its_pinned_hash(tmp_path, monkeypatch):
     with pytest.raises(SystemExit):
         X.pinned(str(s), False, None)
     assert len(X.pinned(str(s), True, None)) == 64
+
+
+def test_a_set_written_with_windows_line_ends_is_the_set_pinned(tmp_path, monkeypatch):
+    body = '{"id": "a"}\n{"id": "b"}\n'
+    s = tmp_path / "set.jsonl"
+    s.write_bytes(body.replace("\n", "\r\n").encode("utf-8"))      # what write_text wrote on Windows
+    monkeypatch.setattr(X, "SET_SHA_PINNED", hashlib.sha256(body.encode("utf-8")).hexdigest())
+    assert X.pinned(str(s), False, None) == X.SET_SHA_PINNED
+    s.write_bytes(body.replace("b", "c").encode("utf-8"))
+    with pytest.raises(SystemExit):
+        X.pinned(str(s), False, None)                    # another row is not the set
 
 
 def test_the_plain_arm_has_this_flag_alone(tmp_path):

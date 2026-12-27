@@ -84,13 +84,15 @@ def like_env(read: str, out: str, flag_off: bool = False) -> dict:
 
 
 def pinned(path: str, dev: bool, like: str | None) -> str:
-    got = hashlib.sha256(pathlib.Path(path).read_bytes()).hexdigest()
+    raw = pathlib.Path(path).read_bytes()
+    got = hashlib.sha256(raw).hexdigest()
     want = L.meta_of(like).get("set_sha256") if like else SET_SHA_PINNED
     if dev and not like:
         return got
     if not want:
         raise SystemExit("the set's hash is not pinned yet: build the set with the salt, pin it, commit, then read")
-    if got != want:
+    lf = hashlib.sha256(raw.replace(b"\r\n", b"\n")).hexdigest()   # the builder hashed its rows with "\n" while
+    if want not in (got, lf):                                       # Windows wrote them "\r\n" (fixed since): same rows
         raise SystemExit(f"the set's hash {got} is not the one pinned ({want})")
     return want
 

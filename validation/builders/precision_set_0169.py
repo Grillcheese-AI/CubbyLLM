@@ -215,7 +215,7 @@ def main(argv=None) -> int:
     per = {c: a.per for c in a.classes} | {k: int(v) for k, v in (x.split("=") for x in a.size)}
     got, dropped = draw(st, Exact(st), src._claims, rows, a.salt, per, spent, used, a.classes)
     body = "".join(json.dumps(r, ensure_ascii=False) + "\n" for r in got)
-    (out / "set.jsonl").write_text(body, encoding="utf-8")
+    (out / "set.jsonl").write_bytes(body.encode("utf-8"))      # the bytes hashed below (no "\r\n" on Windows)
     meta = {"order": "0169", "salt": a.salt, "per": per, "classes": a.classes, "rows": len(got), "spent sets": len(a.spent),
             "sha256": hashlib.sha256(body.encode("utf-8")).hexdigest(),
             "by class and language": dict(collections.Counter(f"{r['class']} {r['lang']}" for r in got)),
