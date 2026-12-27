@@ -1,0 +1,29 @@
+{
+ "order": "0167",
+ "built": "2026-12-26 21:26:36",
+ "which": "spent",
+ "salt": "cc0167-dev-spent",
+ "set_sha256": "465564108ee17e7d6a72ceee8f534d566b882df5bdfcd90262dfc0a1a3c7e718",
+ "count_sha256": "203f5026b8d5b55b9ab1ed9ef26e8c5220d2bd13e7fbcb3853c2698aac6ac4df",
+ "classes": {
+  "approximate": 10,
+  "glued_day": 22,
+  "glued_month": 1,
+  "alternatives": 2,
+  "uncertain_digit": 1,
+  "no_date": 1
+ },
+ "store": {
+  "none": 13,
+  "several": 2,
+  "one": 22
+ },
+ "wordings": {
+  "birthday_when": 6,
+  "dod_poss": 14,
+  "dob_poss": 6,
+  "birthday_what": 8,
+  "f_annee": 3
+ },
+ "row_order": "approximate, glued_day, glued_month, alternatives, uncertain_digit, no_date; each a first ask"
+}
