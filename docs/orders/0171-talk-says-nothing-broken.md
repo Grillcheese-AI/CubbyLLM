@@ -167,6 +167,49 @@ stage). No other read has one: none in English, none with `CB_FACT_ROUTE` on.**
 - **The determinism read:** (i) or (ii) above.
 - **Rules written after rows were seen:** the near echo's 0.85 (listed), and "after a slot or an echo" (a reporting
   label; it judges nothing).
+### Items 1 and 2: the rules (Cowork's ruling, 16:16) and the made cases
+- **`CB_TALK_WHOLE` (a and b), off for users:** `cubbyllm/speech/talk_whole.py` (81 lines, `WIRED`), called at the
+  start of `CubbyChat._guard` (`chat.py`: +3 lines, 297).
+  - A draft with a slot ("[word]", "{word}", "<word>", "$N" or "$name", "%s", "___"), or that holds the folded
+    question, is not sent. The next candidate that passes is said, or the turn's "I'm not sure" line.
+  - Each dropped draft is noted on `chat.talk_dropped` with its reason. The bench keeps the note on the row.
+  - **Built pending two rulings** (asked, 16:2x):
+    - an echo counts only when the folded question has 4 words or more (`ECHO_MIN_WORDS`), so "Hi!" to "Hi" is a
+      reply;
+    - the near echo is not an echo (`NEAR = None`, (x)), unless Cowork rules (y).
+    - Both rules were written before any row of this order's sets was read, and are listed.
+- **`CB_TALK_SEED` (c), off for users:** `cubbyllm/speech/talk_seed.py` (48 lines, `WIRED`), read in
+  `chat_draws._draw` (+9 lines, 75).
+  - The seed comes from the prompt as the seat sees it (the question and the previous exchange), the mood (the
+    hormones, to 3 places) and the draw's index in the turn. It is 31 bits, because the seat calls
+    `g.manual_seed(int(seed))`.
+  - Off, the seed is `chat._turns`, as before.
+- **The made cases** (`tests/speech/test_talk_0171.py`, 7):
+  - a slot caught in French and English ("[date],", "[date]", "{date}"): the "I'm not sure" line is said and the drop
+    is noted;
+  - the question said back caught, exact and folded;
+  - a sentence that quotes words of the question untouched, and a greeting said back untouched;
+  - the same question in the same state has the same seed after 57 other draws on the brain, and another question,
+    another previous exchange or another mood has another seed;
+  - off, the seed is the draw count;
+  - two draws in one turn get two seeds.
+- **The tools** (branch `code-a/0171-talk`, `f17d9bbf`, `f81dd1b4`):
+  - `validation/builders/talk_set_0171.py`: 0170's four wordings drawn fresh under `talk_*` classes, then `--per`
+    control turns a language. The control turns are 60 written for this order (30 English, 30 French, none from
+    anyone's chat), salted, and a turn any spent set holds is left out.
+  - `validation/bench_0171.py`: 0170's arms with `CB_FACT_ROUTE` off and this order's two flags on, unless
+    `--flag-off`. It adds `--fresh` (each row gets a new session's conversation and mood, for (i)) and
+    `--order SALT` (the same lines in another order). Each turn keeps its `talk_dropped`.
+  - `validation/score_0171.py`: the kills, the floors, and `--twin` (the determinism line). Its slot and echo
+    reference is item 0's own code (`count_0171`), not the guard's, so the precision kill checks the guard against
+    an independent definition. A test pins its echo constants to the guard's.
+  - `validation/regression_0171.py`: 0170's comparison, with a talk change named "the guard" (a draft dropped) or
+    "the seed".
+- **Tests:** speech, brain, reasoning, emit and the guards: 1,554 passed, 8 skipped (after the flags). The 0171 tests:
+  made cases 7, count 5, set, bench and scorer 6, regression 1.
+- **Next:** Cowork's two rulings, then the freeze and the counts reads. The counts set (salt `0171-counts`) is being
+  drawn now.
+
 - **Commits:**
 - **Files:**
 - **Tests:**
