@@ -1,5 +1,5 @@
 # 0170 — A reply that is only a name is no answer
-status: proposed (Cowork, 2026-12-27); taker: Code A; next: item 0, the count from the logs (no read, no card), then Cowork rules on the fix
+status: in progress (Code A, 2026-12-27; Cowork, 12:59: "yours when you start"); taker: Code A; next: item 0, the count from the logs (no read, no card), then Cowork rules on the fix
 written: 2026-12-27 by Cowork · follows: 0169 (found on the way, its regression) and 0166 (its 12 chat turns, listed out of scope) · hypothesis: none (the chat path's replies)
 
 ## Why
