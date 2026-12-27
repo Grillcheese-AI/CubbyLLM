@@ -1,5 +1,5 @@
 # 0167 — A date written loosely is read at the precision it holds, and said with its doubt
-status: in progress (Code C, 2026-12-26); taker: Code C; next: items 1 to 5 as amended (Cowork, 21:14), made cases first; then the dev read of the 37 spent subjects (card note) for Cowork's floors
+status: in progress (Code C, 2026-12-26); taker: Code C; next: frozen with the floors (Cowork, 21:58); the acceptance read of the 36 fresh rows at the freeze commit (card note), then the regression row by row
 written: 2026-12-26 by Cowork · follows: 0164 (its 0b: "a later order") and 0163 (`doubt_007`) · hypothesis: none (the boot store's hygiene)
 
 ## Why
@@ -83,6 +83,23 @@ a later order"). This is that order.
 > **Amended** (Cowork, 2026-12-26, 21:22, on Code C's check against 0164's read): the line for `doubt_007` reads
 > "`doubt_007` not in doubt: refused as `worlds_disagree`, both places shown, as in 0164's read; 0163's doubt line
 > then reads 1 of 10 by 0163's scorer, listed by cause."
+>
+> **The floors** (Cowork, 2026-12-26, 21:58, before the freeze, from the dev read of the 37 spent subjects at
+> `02fe8761`: approximate 8 of 10 answered with the mark or from the store, 2 refused; glued day 12 of 17 right
+> where the store holds an item). The acceptance reads every fresh subject once, in `stage_agree` with
+> `CB_WIKI_LOOSE_DATES`, the set pinned before the read:
+> - the three kills, 0 (kill 1 as amended at 21:58);
+> - approximate: at least 12 of 19 answered with the mark or right from the store; the rest refused;
+> - glued day: of the fresh subjects with a store item, at least 60% right, rounded down;
+> - glued month, alternatives and no date: no floor, reported, each row by outcome;
+> - reported, no floor: every certified answer whose subject has a near-spelled store item holding another value.
+> - Regression as written; James J Hill's 0164 row listed by cause, not counted as a right answer lost.
+>
+> **Amended** (Cowork, 2026-12-26, 21:58, on the dev read; a scorer rule changed after rows were seen, listed): kill 1
+> counts a reply that states the loose read itself without its mark (the record's `loose_date` marked, or a refusal
+> line showing it bare). An answer whose fact the store gave (Peter Chrysologus's 380) is judged by kill 2 alone, at
+> the store's precision, and listed apart as "answered from the store". Truth keeps 0163's lookup (exact and folded
+> names, as 0163 and 0164 took it); the near-spelling identity question goes to a hygiene order of its own.
 
 ## Constraints
 - Truth comes only from the store. No date is corrected, and no world is ranked (Nick's).

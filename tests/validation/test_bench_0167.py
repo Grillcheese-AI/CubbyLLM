@@ -61,3 +61,26 @@ def test_the_builder_takes_the_values_asked_one_row_each():
         ("Gediminas", "P569", "Q1", "one", ["1275"]), ("Gediminas", "P570", "Q1", "one", ["1341-12"]),
         ("Jan Zizka", "P569", None, "several", [])]
     assert [(r["subject"], r["outcome"]) for r in LS.pool(count, "spent")] == [("Henry Bessemer", "glued_day")]
+
+
+class _Store:
+    """A made store: Dobrodeia under a near spelling (her birth held as the 12th century), a namesake exact hit."""
+    def ask(self, q):
+        return {"hits": [{"id": "Q9", "how": "exact"}, {"id": "Q1", "how": "typo2"}, {"id": "Q1", "how": "typo2"},
+                         {"id": "Q2", "how": "typo1"}]}
+
+    def truthy(self, qid, pid):
+        vals = {("Q1", 569): "+1101-01-01T00:00:00Z", ("Q9", 569): "+1950-03-02T00:00:00Z"}
+        v = vals.get((qid, pid))
+        return [{"value": {"typed": [v, "xsd:dateTime"]}, "value_node": f"n{qid}"}] if v else []
+
+    def entity(self, qid):
+        prec = {"Q1": "7", "Q9": "11"}.get(qid, "9")
+        return {"nodes": {f"n{qid}": {"wikibase:timePrecision": prec}}}
+
+
+def test_near_lists_the_store_items_found_only_by_a_near_spelling_with_their_precision():
+    st = _Store()
+    assert LS.dates_of(st, "Q1", 569) == [{"value": "1101", "precision": "century"}]
+    assert LS.dates_of(st, "Q9", 569) == [{"value": "1950-03-02", "precision": "day"}]
+    assert LS.near(st, "Dobrodeia Of Kiev", 569) == {"Q1": {"how": "typo2", "dates": [{"value": "1101", "precision": "century"}]}}

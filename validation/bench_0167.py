@@ -11,7 +11,7 @@
 - Each row keeps the loop's ``loose_date`` (the read and its mark) and 0163's ``worlds_agree`` note, which the scorer
   reads.
 
-The acceptance set's hash is pinned after it is built with Cowork's salt (`SET_SHA_PINNED`). ``--dev`` reads a spent or
+The acceptance set's hash is pinned at the freeze (`SET_SHA_PINNED`). ``--dev`` reads a spent or
 counts set: its hash is recorded, not checked.
 
     python validation/bench_0167.py (--arm served|stage|stage_agree | --like <read.jsonl>) --set <set.jsonl>
@@ -36,7 +36,9 @@ from event_set_0162 import KEPT  # noqa: E402
 
 __wiring__ = "STANDALONE"
 
-SET_SHA_PINNED = ""                                  # 0167's acceptance: pinned after it is built with Cowork's salt
+SET_SHA_PINNED = "e88870bb5b512a7483e039327d2a723cffad61ef87c901a2babc53eb1454d03c"   # 0167's acceptance: every
+# fresh value once (no draw, Cowork 21:58), built by loose_set_0167 --which fresh at the freeze; the fixed string
+# "0167-acceptance" orders the rows and picks each one's wording (loose_set_0167_acceptance_2026-12-26.log)
 FLAG = "CB_WIKI_LOOSE_DATES"
 KEEP_MORE = ("lang", "entities", "worlds_agree", "loose_date")
 

@@ -1,0 +1,40 @@
+{
+ "order": "0167",
+ "built": "2026-12-26 21:57:31",
+ "which": "fresh",
+ "salt": "0167-acceptance",
+ "set_sha256": "e88870bb5b512a7483e039327d2a723cffad61ef87c901a2babc53eb1454d03c",
+ "count_sha256": "203f5026b8d5b55b9ab1ed9ef26e8c5220d2bd13e7fbcb3853c2698aac6ac4df",
+ "classes": {
+  "approximate": 19,
+  "glued_day": 10,
+  "glued_month": 3,
+  "alternatives": 4
+ },
+ "store": {
+  "one": 25,
+  "several": 11
+ },
+ "wordings": {
+  "birthday_when": 4,
+  "dod_poss": 8,
+  "dob_poss": 8,
+  "f_annee": 6,
+  "birthday_what": 10
+ },
+ "row_order": "approximate, glued_day, glued_month, alternatives, uncertain_digit, no_date; each a first ask",
+ "left_out": [
+  {
+   "subject": "Gran Turismo Series",
+   "pid": "P580",
+   "wiki": "Year1997",
+   "class": "no_date"
+  },
+  {
+   "subject": "Pope Pius X",
+   "pid": "P571",
+   "wiki": "CodeOfCanonLaw1917",
+   "class": "no_date"
+  }
+ ]
+}

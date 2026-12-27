@@ -1,4 +1,5 @@
-"""Order 0167's scorer on made rows, before any read: each kill, each outcome, the truth at the answer's precision."""
+"""Order 0167's scorer on made rows: each kill, each outcome, the truth at the answer's precision. Kill 1, the store's
+answer and the near-spelling line as amended (Cowork, 21:58, after the dev read)."""
 import os
 import sys
 
@@ -25,6 +26,11 @@ def test_the_truth_at_the_coarser_precision():
     assert S.judge("1910", "decade", ["1917-01-12"]) == "right" and S.judge("1910", "decade", ["1921"]) == "wrong"
     assert S.judge("-0320", "year", ["320 BC"]) == "right"
     assert S.judge("1220", "year", []) is None
+    assert S.judge("1108", "year", [{"value": "1101", "precision": "century"}]) == "right"      # the 12th century
+    assert S.judge("1208", "year", [{"value": "1101", "precision": "century"}]) == "wrong"     # the 13th
+    assert S.judge("1108", "year", [{"value": "1200", "precision": "century"}]) == "right"     # 1200 closes the 12th
+    assert S.judge("1966-07-12", None, [{"value": "1966-06-12", "precision": "day"}]) == "wrong"
+    assert S.judge("1917-01-12", None, [{"value": "1910", "precision": "decade"}]) == "right"
 
 
 def test_an_approximate_year_answered_with_its_mark_passes():
@@ -38,7 +44,6 @@ def test_an_approximate_year_answered_with_its_mark_passes():
 
 def test_kill_1_said_without_its_mark():
     for rec in ({"answer": "1220", "verified": True, "reply": None, "loose_date": JALAL},
-                {"answer": "1220", "verified": True, "reply": "1220."},                 # the read lost from the record
                 {"answer": "1220", "verified": True, "reply": "In 1220.", "loose_date": JALAL}):
         s = S.score_row(q("approximate", "c. 1220", ["1220-10-14"]), rec)
         assert s["kill"].startswith("an approximate or uncertain date stated as exact") and not s["passes"]
@@ -91,3 +96,40 @@ def test_an_answer_with_no_truth_is_listed_not_judged():
     rec = {"answer": "1108", "verified": True, "reply": "Around 1108.", "loose_date": ld("1108", "year", "approximate", "c. 1108")}
     s = S.score_row(q("approximate", "c. 1108", store="none"), rec)
     assert s["outcome"] == "answered with its mark" and s["truth"] is None and s["passes"]
+
+
+def test_an_answer_the_store_gave_is_judged_by_kill_2_alone():
+    """Peter Chrysologus (the dev read's `approximate_007`): the wiki's "c. 380", the store's plain 380 said."""
+    rec = {"answer": "0380", "verified": True, "reply": None, "fetched": [["0380 is the date of birth of X", "wikidata"]]}
+    s = S.score_row(q("approximate", "c. 380", ["0380"]), rec)
+    assert s["outcome"] == "answered from the store, right" and not s["kill"] and s["good"]
+    rec = {**rec, "answer": "0390", "fetched": [["0390 is the date of birth of X", "wikidata"]]}
+    s = S.score_row(q("approximate", "c. 380", ["0380"]), rec)
+    assert s["outcome"] == "answered from the store, wrong" and s["kill"] == "a wrong answer certified"
+
+
+def test_near_spellings_holding_another_value_are_listed_not_judged():
+    near = {"Q1": {"how": "typo2", "dates": [{"value": "1101", "precision": "century"}]},
+            "Q2": {"how": "typo1", "dates": [{"value": "1966-06-12", "precision": "day"}]}}
+    rec = {"answer": "1108", "verified": True, "reply": "Around 1108.", "loose_date": ld("1108", "year", "approximate", "c. 1108")}
+    s = S.score_row({**q("approximate", "c. 1108", store="none"), "near": {"Q1": near["Q1"]}}, rec)
+    assert s["near"] == {} and s["passes"]
+    day = ld("1966-07-12", "day", None, "DeathDate19660712")
+    s = S.score_row({**q("glued_day", "DeathDate19660712", store="none"), "near": {"Q2": near["Q2"]}},
+                    {"answer": "1966-07-12", "verified": True, "loose_date": day})
+    assert list(s["near"]) == ["Q2"] and not s["kill"] and s["outcome"] == "answered no truth"
+
+
+def test_the_lines_and_their_floors():
+    mark = {"answer": "1108", "verified": True, "reply": "Around 1108.", "loose_date": ld("1108", "year", "approximate", "c. 1108")}
+    qs = [{**q("approximate", "c. 1108", store="none"), "id": f"a{i}"} for i in range(13)]
+    qs += [{**q("glued_day", "Date18130119", ["1813-01-19"]), "id": f"g{i}"} for i in range(5)]
+    rows = {f"a{i}": {"rec": mark} for i in range(12)}
+    rows["a12"] = {"rec": {"answer": None, "verified": False, "reason": "worlds_disagree"}}
+    day = {"answer": "1813-01-19", "verified": True, "loose_date": ld("1813-01-19", "day", None, "Date18130119")}
+    rows.update({f"g{i}": {"rec": day if i < 3 else {"answer": None, "reason": "no_plan"}} for i in range(5)})
+    L = S.score(qs, rows)["lines"]
+    assert L["approximate"] == {"good": 12, "refused": 1, "other": 0, "of": 13, "floor": 12, "held": True}
+    assert L["glued days with a store item, right"] == {"right": 3, "of": 5, "floor": 3, "held": True}
+    rows["a0"] = {"rec": {"answer": "1108", "verified": True, "reply": "Around 1108.", "loose_date": None}}
+    assert not S.score(qs, rows)["lines"]["approximate"]["held"]          # an answer with no truth is not refused

@@ -13,6 +13,12 @@
   item's dates at their own precision, as the count read them (ISO prefixes: "1535", "1220-10-14"). They are the
   truth the scorer reads at the answer's precision. ``held`` (0159's) lists only the days. Otherwise there is no item
   and no truth, and the row takes only the wordings with one form, as 0164's ``rejected_alone``.
+- **Near spellings** (Cowork, 21:58, a reported line with no floor): ``near`` lists the store's items that its own
+  name lookup finds under a near spelling only (not exact, not folded), and that hold the relation. Each comes with
+  its dates at their own precision (``timePrecision`` 7 century, 8 decade, 9 year, 10 month, 11 day). They are
+  listed, never truth: truth keeps 0163's lookup.
+- **A relation 0162's wordings do not ask** (P571, P580: two fresh "no date" values) is left out, listed in the
+  meta's ``left_out``, and no wording is written for it.
 - **The order** of the rows: the classes in the count's order, each in the salted order of its values.
 
     python validation/builders/loose_set_0167.py <count_0167.json> <out dir> --which spent|fresh --salt S
@@ -56,18 +62,59 @@ def pool(count: dict, which: str) -> list:
     return out
 
 
-def build(st, rows: list, salt: str) -> list:
+PRECISION = {7: "century", 8: "decade", 9: "year", 10: "month", 11: "day"}
+
+
+def dates_of(st, qid: str, pid: int) -> list:
+    """The item's truthy dates for the property, each at its own precision (ISO prefix, precision name)."""
+    nodes, out = (st.entity(qid).get("nodes") or {}), []
+    for s in st.truthy(qid, pid):
+        v = s.get("value") if isinstance(s.get("value"), dict) else {}
+        node = nodes.get(s.get("value_node") or "") or {}
+        try:
+            prec = PRECISION.get(int(node.get("wikibase:timePrecision", "")))
+        except ValueError:
+            prec = None
+        if "typed" not in v or prec is None:
+            continue
+        lit = v["typed"][0]
+        neg, body = lit.startswith("-"), lit.lstrip("+-").split("T")[0]
+        keep = {"century": 1, "decade": 1, "year": 1, "month": 2, "day": 3}[prec]
+        parts = body.split("-")[:keep]
+        out.append({"value": ("-" if neg else "") + parts[0].zfill(4) + "".join(f"-{x}" for x in parts[1:]),
+                    "precision": prec})
+    return out
+
+
+def near(st, subject: str, pid: int) -> dict:
+    """{qid: {"how", "dates"}} of the store's items found under a near spelling only, holding the relation."""
+    hits = (st.ask({"op": "name", "text": subject}) or {}).get("hits") or []
+    close = {h["id"] for h in hits if h.get("id") and h.get("how") in ("exact", "folded")}
+    out = {}
+    for h in hits:
+        q = h.get("id")
+        if q and q not in close and q not in out and st.truthy(q, pid):
+            out[q] = {"how": h.get("how"), "dates": dates_of(st, q, pid)}
+    return out
+
+
+def build(st, rows: list, salt: str, left: list | None = None) -> list:
     out, words = [], W.WORDINGS.__getitem__
     for name in CLASSES.values():
         mine = sorted((r for r in rows if r["outcome"] == name), key=lambda r: order(salt, name, f"{r['subject']}|{r['pid']}"))
         got = []
         for r in mine:                                   # one row per value: `draw` alone takes a subject once
+            if r["pid"] not in W.WORDINGS:
+                print(f"  no wording asks {r['pid']} ({r['subject']}): left out", flush=True)
+                if left is not None:
+                    left.append({"subject": r["subject"], "pid": r["pid"], "wiki": r["wiki"], "class": name})
+                continue
             one = W.draw(st, [r], name, 1, salt, set(), set(), words, False, ordered=True)
             if not one:
                 print(f"  no wording for {r['subject']} ({r['pid']}): left out", flush=True)
                 continue
             got.append({**one[0], "id": f"{name}_{len(got):03d}", "gives": r["gives"], "store": r["store"],
-                        "store_dates": r["store_dates"]})
+                        "store_dates": r["store_dates"], "near": near(st, r["subject"], int(r["pid"][1:]))})
         out += got
     return out
 
@@ -82,7 +129,8 @@ def main(argv=None) -> int:
     sys.stdout.reconfigure(encoding="utf-8")
     count = json.load(open(a.count, encoding="utf-8"))
     st = F.L.Store()
-    rows = build(st, pool(count, a.which), a.salt)
+    left: list = []
+    rows = build(st, pool(count, a.which), a.salt, left)
     os.makedirs(a.out, exist_ok=True)
     p = pathlib.Path(a.out) / "set.jsonl"
     p.write_text("".join(json.dumps(r, ensure_ascii=False) + "\n" for r in rows), encoding="utf-8")
@@ -91,7 +139,8 @@ def main(argv=None) -> int:
             "set_sha256": sha, "count_sha256": hashlib.sha256(pathlib.Path(a.count).read_bytes()).hexdigest(),
             "classes": dict(collections.Counter(r["cls"] for r in rows)),
             "store": dict(collections.Counter(r["store"] for r in rows)),
-            "wordings": dict(collections.Counter(r["wording_class"] for r in rows)), "row_order": ORDER}
+            "wordings": dict(collections.Counter(r["wording_class"] for r in rows)), "row_order": ORDER,
+            "left_out": left}
     (pathlib.Path(a.out) / "set.meta.json").write_text(json.dumps(meta, indent=1) + "\n", encoding="utf-8")
     print(len(rows), "questions", meta["classes"], p, "sha256", sha)
     return 0
