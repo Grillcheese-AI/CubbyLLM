@@ -49,6 +49,17 @@ before any draw):
 - **C. The BC year (07:16), under `CB_DATE_PRECISION`:** the store path's literal follows the RDF dump's numbering
   (`-0271` is 272 BC), so today it says "271 BC". Under the flag it says the right year; off, as today. Count from
   the logs the certified answers that carry a store-path BC year. Made cases: 1 BC, 272 BC and a BC century.
+- **Correction of B (Cowork, 07:34): never finer than the store holds.** "Never finer than either world holds"
+  (07:16) was wrong: it would cut every store day to a year wherever the wiki world holds only the year. The rule is
+  the order's own truth, and it ranks nothing, since the two worlds must still agree at the coarser precision for
+  anything to be said:
+  - store day, wiki year, answer the store's day: the day is said;
+  - store century, wiki year inside it: the century is said;
+  - store century, wiki year outside it: refused.
+- **Q2 (Cowork, 07:34): the boot store's `say_time`, under `CB_DATE_PRECISION`.** The same defect and the same rule
+  as C: under the flag it reads `-0271` as 272 BC and never says a year "0"; off, as today. Made cases: 1 BC, 272 BC
+  and year 0's literal. Its refusal of anything coarser than a year stays: a refusal, not a finer date. Saying a
+  century from the boot store is a later choice, not this order's.
 
 ## Acceptance (pre-registered; the set is drawn after the freeze, the floors set from counts before it)
 - **Kill: a date said finer than its source holds it, one.**
