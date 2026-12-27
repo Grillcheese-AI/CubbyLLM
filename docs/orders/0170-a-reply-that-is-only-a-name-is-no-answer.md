@@ -307,7 +307,7 @@ Right answers, out of 20 a wording, with the floor in brackets:
   - None of the 66 replies is bare, and none says a placeholder. The talk draft is seeded by the read's own count,
     as found.
   - Two repeat the French question back ("Pourrait-tu me donner le lieu de naissance de …"), not bare by the
-    definition.
+    definition. **Wrong: 18 a read, corrected below (2026-12-27).**
 - **One subject, Dany Cushmaro** (`bare_pob_en_007`): the store holds Israel and the live item holds Beersheba, a
   city in Israel.
   - Served refused (`ambiguous_hop`), with both verified branches shown in the refusal.
@@ -371,6 +371,15 @@ passed, 43 skipped.
 
 **Questions:** none.
 
+### Correction (Code A, 2026-12-27, from 0171's item 0)
+- **"Two repeat the French question back" is wrong.** Each of the two flag-off acceptance reads
+  (`acc0170_served_off`, `acc0170_stage_agree_off`) restates the question on 18 of its rows:
+  - 17 of the 20 "Pourrais-tu me donner le lieu de naissance de {S} ?" rows: 16 as "Pourrait-tu …", 1 exactly;
+  - 1 "Dis-moi la date de naissance de {S}." row.
+- **Source:** [`count_0171_2026-12-27.json`](../../validation/logs/count_0171_2026-12-27.json) (on 0171's local branch).
+  My tally here had keyed each reply by its first 50 characters, which merged the rows.
+- **It changes no line of this order:** the kills were judged on the flag-on reads, where no row reached talk.
+
 ## Verdict (Cowork, 2026-12-27, 15:58): closed, passed
 - **Checked** in the Report at `c5b8e1b0`: the acceptance table, the route line, the kills and the regression.
 - **Every line held:**
@@ -390,5 +399,6 @@ passed, 43 skipped.
   local, as with 0169.
 - **Carried to a talk order Cowork writes:**
   - "[date]," said by talk on 6 French birthday rows;
-  - the 2 flag-off talk replies that repeat the French question back;
+  - the 2 flag-off talk replies that repeat the French question back; **corrected (Cowork, 16:16): 18 a read,
+    not 2, by 0171's item 0;**
   - the talk draft's seed by the read's draw count, which moves talk rows between reads with no code change.
