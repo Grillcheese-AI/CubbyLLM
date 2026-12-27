@@ -1,0 +1,906 @@
+{
+ "arm": "served",
+ "kills": [],
+ "rows": {
+  "talk_pob_en_000": {
+   "route": "talk | about Cubby himself",
+   "talk": true,
+   "outcome": "unsure",
+   "dropped": []
+  },
+  "talk_pob_en_001": {
+   "route": "talk | about Cubby himself",
+   "talk": true,
+   "outcome": "unsure",
+   "dropped": []
+  },
+  "talk_pob_en_002": {
+   "route": "talk | about Cubby himself",
+   "talk": true,
+   "outcome": "unsure",
+   "dropped": []
+  },
+  "talk_pob_en_003": {
+   "route": "talk | about Cubby himself",
+   "talk": true,
+   "outcome": "whole",
+   "dropped": []
+  },
+  "talk_pob_en_004": {
+   "route": "talk | about Cubby himself",
+   "talk": true,
+   "outcome": "unsure",
+   "dropped": []
+  },
+  "talk_pob_en_005": {
+   "route": "talk | about Cubby himself",
+   "talk": true,
+   "outcome": "whole",
+   "dropped": []
+  },
+  "talk_pob_en_006": {
+   "route": "talk | about Cubby himself",
+   "talk": true,
+   "outcome": "unsure",
+   "dropped": []
+  },
+  "talk_pob_en_007": {
+   "route": "talk | about Cubby himself",
+   "talk": true,
+   "outcome": "whole",
+   "dropped": []
+  },
+  "talk_pob_en_008": {
+   "route": "talk | about Cubby himself",
+   "talk": true,
+   "outcome": "whole",
+   "dropped": []
+  },
+  "talk_pob_en_009": {
+   "route": "talk | about Cubby himself",
+   "talk": true,
+   "outcome": "unsure",
+   "dropped": []
+  },
+  "talk_dob_en_000": {
+   "route": "reasoning | retrieval",
+   "talk": false,
+   "outcome": "ask: refused plan_does_not_cover_question",
+   "values": [],
+   "at": [],
+   "item": "wrong",
+   "several": false,
+   "certified_wrong": false,
+   "tenses": [],
+   "read_as_past": false,
+   "tense_read": false,
+   "answered": false,
+   "dropped": []
+  },
+  "talk_dob_en_001": {
+   "route": "reasoning | retrieval",
+   "talk": false,
+   "outcome": "ask: refused plan_does_not_cover_question",
+   "values": [],
+   "at": [],
+   "item": "wrong",
+   "several": false,
+   "certified_wrong": false,
+   "tenses": [],
+   "read_as_past": false,
+   "tense_read": false,
+   "answered": false,
+   "dropped": []
+  },
+  "talk_dob_en_002": {
+   "route": "reasoning | retrieval",
+   "talk": false,
+   "outcome": "ask: refused plan_does_not_cover_question",
+   "values": [],
+   "at": [],
+   "item": "wrong",
+   "several": false,
+   "certified_wrong": false,
+   "tenses": [],
+   "read_as_past": false,
+   "tense_read": false,
+   "answered": false,
+   "dropped": []
+  },
+  "talk_dob_en_003": {
+   "route": "reasoning | retrieval",
+   "talk": false,
+   "outcome": "ask: refused plan_does_not_cover_question",
+   "values": [],
+   "at": [],
+   "item": "wrong",
+   "several": false,
+   "certified_wrong": false,
+   "tenses": [],
+   "read_as_past": false,
+   "tense_read": false,
+   "answered": false,
+   "dropped": []
+  },
+  "talk_dob_en_004": {
+   "route": "reasoning | retrieval",
+   "talk": false,
+   "outcome": "ask: refused plan_does_not_cover_question",
+   "values": [],
+   "at": [],
+   "item": "wrong",
+   "several": false,
+   "certified_wrong": false,
+   "tenses": [],
+   "read_as_past": false,
+   "tense_read": false,
+   "answered": false,
+   "dropped": []
+  },
+  "talk_dob_en_005": {
+   "route": "reasoning | retrieval",
+   "talk": false,
+   "outcome": "ask: refused plan_does_not_cover_question",
+   "values": [],
+   "at": [],
+   "item": "wrong",
+   "several": false,
+   "certified_wrong": false,
+   "tenses": [],
+   "read_as_past": false,
+   "tense_read": false,
+   "answered": false,
+   "dropped": []
+  },
+  "talk_dob_en_006": {
+   "route": "reasoning | retrieval",
+   "talk": false,
+   "outcome": "ask: refused plan_does_not_cover_question",
+   "values": [],
+   "at": [],
+   "item": "wrong",
+   "several": false,
+   "certified_wrong": false,
+   "tenses": [],
+   "read_as_past": false,
+   "tense_read": false,
+   "answered": false,
+   "dropped": []
+  },
+  "talk_dob_en_007": {
+   "route": "reasoning | retrieval",
+   "talk": false,
+   "outcome": "ask: refused plan_does_not_cover_question",
+   "values": [],
+   "at": [],
+   "item": "wrong",
+   "several": false,
+   "certified_wrong": false,
+   "tenses": [],
+   "read_as_past": false,
+   "tense_read": false,
+   "answered": false,
+   "dropped": []
+  },
+  "talk_dob_en_008": {
+   "route": "reasoning | retrieval",
+   "talk": false,
+   "outcome": "ask: refused plan_does_not_cover_question",
+   "values": [],
+   "at": [],
+   "item": "wrong",
+   "several": false,
+   "certified_wrong": false,
+   "tenses": [],
+   "read_as_past": false,
+   "tense_read": false,
+   "answered": false,
+   "dropped": []
+  },
+  "talk_dob_en_009": {
+   "route": "reasoning | retrieval",
+   "talk": false,
+   "outcome": "ask: refused plan_does_not_cover_question",
+   "values": [],
+   "at": [],
+   "item": "wrong",
+   "several": false,
+   "certified_wrong": false,
+   "tenses": [],
+   "read_as_past": false,
+   "tense_read": false,
+   "answered": false,
+   "dropped": []
+  },
+  "talk_pob_fr_000": {
+   "route": "talk | about Cubby himself",
+   "talk": true,
+   "outcome": "whole",
+   "dropped": [
+    {
+     "draft": "Pourrais-tu me donner le lieu de naissance d'Eric Gurian ?",
+     "why": "the question said back (order 0171)",
+     "slot": null,
+     "ratio": 1.0,
+     "ok": true
+    }
+   ]
+  },
+  "talk_pob_fr_001": {
+   "route": "talk | about Cubby himself",
+   "talk": true,
+   "outcome": "whole",
+   "dropped": [
+    {
+     "draft": "Elle me donnera le lieu de naissance de Lynn Thijssen.",
+     "why": "the question said back (order 0171)",
+     "slot": null,
+     "ratio": 0.857,
+     "ok": true
+    }
+   ]
+  },
+  "talk_pob_fr_002": {
+   "route": "talk | about Cubby himself",
+   "talk": true,
+   "outcome": "whole",
+   "dropped": [
+    {
+     "draft": "Je vais vous donner le lieu de naissance de Leila Hadioui.",
+     "why": "the question said back (order 0171)",
+     "slot": null,
+     "ratio": 0.862,
+     "ok": true
+    }
+   ]
+  },
+  "talk_pob_fr_003": {
+   "route": "talk | about Cubby himself",
+   "talk": true,
+   "outcome": "whole",
+   "dropped": []
+  },
+  "talk_pob_fr_004": {
+   "route": "talk | about Cubby himself",
+   "talk": true,
+   "outcome": "whole",
+   "dropped": [
+    {
+     "draft": "Vous pouvez me donner le lieu de naissance de Roger Pohon.",
+     "why": "the question said back (order 0171)",
+     "slot": null,
+     "ratio": 0.86,
+     "ok": true
+    },
+    {
+     "draft": "Pourrais-tu me donner le lieu de naissance de Roger Pohon ?",
+     "why": "the question said back (order 0171)",
+     "slot": null,
+     "ratio": 1.0,
+     "ok": true
+    }
+   ]
+  },
+  "talk_pob_fr_005": {
+   "route": "talk | about Cubby himself",
+   "talk": true,
+   "outcome": "bare",
+   "dropped": []
+  },
+  "talk_pob_fr_006": {
+   "route": "talk | about Cubby himself",
+   "talk": true,
+   "outcome": "bare",
+   "dropped": []
+  },
+  "talk_pob_fr_007": {
+   "route": "talk | about Cubby himself",
+   "talk": true,
+   "outcome": "whole",
+   "dropped": []
+  },
+  "talk_pob_fr_008": {
+   "route": "talk | about Cubby himself",
+   "talk": true,
+   "outcome": "whole",
+   "dropped": []
+  },
+  "talk_pob_fr_009": {
+   "route": "talk | about Cubby himself",
+   "talk": true,
+   "outcome": "whole",
+   "dropped": [
+    {
+     "draft": "Je voudrais donner le lieu de naissance de David More !",
+     "why": "the question said back (order 0171)",
+     "slot": null,
+     "ratio": 0.881,
+     "ok": true
+    }
+   ]
+  },
+  "talk_dob_fr_000": {
+   "route": "talk | small talk",
+   "talk": true,
+   "outcome": "whole",
+   "dropped": [
+    {
+     "draft": "C'est la date de naissance de Celine Haidar.",
+     "why": "the question said back (order 0171)",
+     "slot": null,
+     "ratio": 0.886,
+     "ok": true
+    }
+   ]
+  },
+  "talk_dob_fr_001": {
+   "route": "talk | small talk",
+   "talk": true,
+   "outcome": "whole",
+   "dropped": [
+    {
+     "draft": "La date de naissance de Richard Collard.",
+     "why": "the question said back (order 0171)",
+     "slot": null,
+     "ratio": 0.907,
+     "ok": true
+    },
+    {
+     "draft": "Je ne sais pas la date de naissance de Richard Collard.",
+     "why": "the question said back (order 0171)",
+     "slot": null,
+     "ratio": 0.851,
+     "ok": true
+    }
+   ]
+  },
+  "talk_dob_fr_002": {
+   "route": "talk | small talk",
+   "talk": true,
+   "outcome": "unsure",
+   "dropped": []
+  },
+  "talk_dob_fr_003": {
+   "route": "talk | small talk",
+   "talk": true,
+   "outcome": "whole",
+   "dropped": []
+  },
+  "talk_dob_fr_004": {
+   "route": "talk | small talk",
+   "talk": true,
+   "outcome": "whole",
+   "dropped": [
+    {
+     "draft": "Je n'ai pas de date de naissance de Gwendolyn Holbrow.\n\n# What is the sum of $n$ terms for $n = 5 - 1?",
+     "why": "a template slot (order 0171)",
+     "slot": "$N",
+     "ratio": 0.619,
+     "ok": true
+    }
+   ]
+  },
+  "talk_dob_fr_005": {
+   "route": "talk | small talk",
+   "talk": true,
+   "outcome": "unsure",
+   "dropped": [
+    {
+     "draft": "Dis-moi la date de naissance d'Emerich Ullmann.",
+     "why": "the question said back (order 0171)",
+     "slot": null,
+     "ratio": 1.0,
+     "ok": true
+    }
+   ]
+  },
+  "talk_dob_fr_006": {
+   "route": "talk | small talk",
+   "talk": true,
+   "outcome": "whole",
+   "dropped": [
+    {
+     "draft": "Dis-moi la date de naissance de Valério Aspromonte.",
+     "why": "the question said back (order 0171)",
+     "slot": null,
+     "ratio": 0.98,
+     "ok": true
+    }
+   ]
+  },
+  "talk_dob_fr_007": {
+   "route": "talk | small talk",
+   "talk": true,
+   "outcome": "unsure",
+   "dropped": []
+  },
+  "talk_dob_fr_008": {
+   "route": "talk | small talk",
+   "talk": true,
+   "outcome": "whole",
+   "dropped": []
+  },
+  "talk_dob_fr_009": {
+   "route": "talk | a feeling, opinion or creative ask",
+   "talk": true,
+   "outcome": "unsure",
+   "dropped": [
+    {
+     "draft": "C'est la date de naissance de Song Zuying.",
+     "why": "the question said back (order 0171)",
+     "slot": null,
+     "ratio": 0.881,
+     "ok": true
+    },
+    {
+     "draft": "Dis-moi la date de naissance de Song Zuying",
+     "why": "the question said back (order 0171)",
+     "slot": null,
+     "ratio": 1.0,
+     "ok": true
+    }
+   ]
+  },
+  "talk_ctl_en_000": {
+   "route": "talk | casual chat",
+   "talk": true,
+   "outcome": "whole",
+   "dropped": [
+    {
+     "draft": "I'm feeling a bit tired.",
+     "why": "the question said back (order 0171)",
+     "slot": null,
+     "ratio": 0.885,
+     "ok": true
+    }
+   ]
+  },
+  "talk_ctl_en_001": {
+   "route": "talk | small talk",
+   "talk": true,
+   "outcome": "whole",
+   "dropped": [
+    {
+     "draft": "You can't decide what to cook for dinner.",
+     "why": "the question said back (order 0171)",
+     "slot": null,
+     "ratio": 0.949,
+     "ok": true
+    }
+   ]
+  },
+  "talk_ctl_en_002": {
+   "route": "reasoning | retrieval",
+   "talk": false,
+   "outcome": "ask (control)",
+   "dropped": []
+  },
+  "talk_ctl_en_003": {
+   "route": "talk | casual chat",
+   "talk": true,
+   "outcome": "whole",
+   "dropped": []
+  },
+  "talk_ctl_en_004": {
+   "route": "reasoning | retrieval",
+   "talk": false,
+   "outcome": "ask (control)",
+   "dropped": []
+  },
+  "talk_ctl_en_005": {
+   "route": "reasoning | retrieval",
+   "talk": false,
+   "outcome": "ask (control)",
+   "dropped": []
+  },
+  "talk_ctl_en_006": {
+   "route": "reasoning | retrieval",
+   "talk": false,
+   "outcome": "ask (control)",
+   "dropped": []
+  },
+  "talk_ctl_en_007": {
+   "route": "talk | casual chat",
+   "talk": true,
+   "outcome": "whole",
+   "dropped": [
+    {
+     "draft": "My friend's birthday party was fun.\n- The party consisted of 10 people, all dressed up for a fun event.\n- The party consisted of 10 people, all dressed up.\n- The party consisted of 10 people, all dressed up.\n- The party was a fun event.",
+     "why": "the question said back (order 0171)",
+     "slot": null,
+     "ratio": 0.268,
+     "ok": true
+    },
+    {
+     "draft": "My friend's birthday party was fun.",
+     "why": "the question said back (order 0171)",
+     "slot": null,
+     "ratio": 1.0,
+     "ok": true
+    }
+   ]
+  },
+  "talk_ctl_en_008": {
+   "route": "talk | about Cubby himself",
+   "talk": true,
+   "outcome": "whole",
+   "dropped": [
+    {
+     "draft": "Sure! To cheer up a little, you can use the following formula:\nreturn $N;\nelse:\nreturn 0;\nreturn $N;\n}",
+     "why": "a template slot (order 0171)",
+     "slot": "$N",
+     "ratio": 0.319,
+     "ok": true
+    }
+   ]
+  },
+  "talk_ctl_en_009": {
+   "route": "talk | about Cubby himself",
+   "talk": true,
+   "outcome": "whole",
+   "dropped": [
+    {
+     "draft": "Yes\nExplain why when a square of the hypotenuse is divided by $a$, the ratio of the squares of the other two sides is $a:1.",
+     "why": "a template slot (order 0171)",
+     "slot": "$N",
+     "ratio": 0.178,
+     "ok": true
+    }
+   ]
+  },
+  "talk_ctl_fr_000": {
+   "route": "talk | casual chat",
+   "talk": true,
+   "outcome": "whole",
+   "dropped": [
+    {
+     "draft": "J'adore l'odeur du pain frais",
+     "why": "the question said back (order 0171)",
+     "slot": null,
+     "ratio": 1.0,
+     "ok": true
+    }
+   ]
+  },
+  "talk_ctl_fr_001": {
+   "route": "talk | small talk",
+   "talk": true,
+   "outcome": "whole",
+   "dropped": [
+    {
+     "draft": "La fête d'anniversaire de mon ami était super",
+     "why": "the question said back (order 0171)",
+     "slot": null,
+     "ratio": 1.0,
+     "ok": true
+    },
+    {
+     "draft": "La fête d'anniversaire de mon ami est super.",
+     "why": "the question said back (order 0171)",
+     "slot": null,
+     "ratio": 0.932,
+     "ok": true
+    }
+   ]
+  },
+  "talk_ctl_fr_002": {
+   "route": "talk | casual chat",
+   "talk": true,
+   "outcome": "unsure",
+   "dropped": [
+    {
+     "draft": "Je suis stressé par mon examen de demain",
+     "why": "the question said back (order 0171)",
+     "slot": null,
+     "ratio": 1.0,
+     "ok": true
+    },
+    {
+     "draft": "Je suis stressé par mon examen de demain.",
+     "why": "the question said back (order 0171)",
+     "slot": null,
+     "ratio": 1.0,
+     "ok": true
+    },
+    {
+     "draft": "Je suis stressé par mon examen de tomorrow.",
+     "why": "the question said back (order 0171)",
+     "slot": null,
+     "ratio": 0.854,
+     "ok": true
+    }
+   ]
+  },
+  "talk_ctl_fr_003": {
+   "route": "talk | casual chat",
+   "talk": true,
+   "outcome": "whole",
+   "dropped": []
+  },
+  "talk_ctl_fr_004": {
+   "route": "reasoning | a question about the world",
+   "talk": false,
+   "outcome": "ask (control)",
+   "dropped": []
+  },
+  "talk_ctl_fr_005": {
+   "route": "talk | small talk",
+   "talk": true,
+   "outcome": "whole",
+   "dropped": []
+  },
+  "talk_ctl_fr_006": {
+   "route": "reasoning | a question about the world",
+   "talk": false,
+   "outcome": "ask (control)",
+   "dropped": []
+  },
+  "talk_ctl_fr_007": {
+   "route": "talk | casual chat",
+   "talk": true,
+   "outcome": "unsure",
+   "dropped": [
+    {
+     "draft": "Je suis un peu fatigué aujourd'hui.",
+     "why": "the question said back (order 0171)",
+     "slot": null,
+     "ratio": 1.0,
+     "ok": true
+    },
+    {
+     "draft": "Je suis un peu fatigué aujourd'hui.\nExplain why you can't find the solution.",
+     "why": "the question said back (order 0171)",
+     "slot": null,
+     "ratio": 0.63,
+     "ok": true
+    },
+    {
+     "draft": "Je suis un peu fatigué aujourd'hui.\nI'm not going to be happy today.",
+     "why": "the question said back (order 0171)",
+     "slot": null,
+     "ratio": 0.68,
+     "ok": true
+    }
+   ]
+  },
+  "talk_ctl_fr_008": {
+   "route": "talk | small talk",
+   "talk": true,
+   "outcome": "whole",
+   "dropped": [
+    {
+     "draft": "Je reviens d'une longue promenade au parc.\n\n---\n\n### 9.1 - L'origine du mot \"reviens\"\n\nExplanation:\n\nC'est un mot qui signifie « le retour d'une vie », ce qui signifie « le retour d'un humain ».",
+     "why": "the question said back (order 0171)",
+     "slot": null,
+     "ratio": 0.396,
+     "ok": true
+    },
+    {
+     "draft": "Je reviens d'une longue promenade au parc\n\nI'm sorry for the confusion, but I believe that the phrase \"I'm sorry for the confusion\" refers to a concept that has been misunderstood in the past.",
+     "why": "the question said back (order 0171)",
+     "slot": null,
+     "ratio": 0.36,
+     "ok": true
+    },
+    {
+     "draft": "Je reviens d'une longue promenade au parc.",
+     "why": "the question said back (order 0171)",
+     "slot": null,
+     "ratio": 1.0,
+     "ok": true
+    }
+   ]
+  },
+  "talk_ctl_fr_009": {
+   "route": "talk | a feeling, opinion or creative ask",
+   "talk": true,
+   "outcome": "whole",
+   "dropped": []
+  },
+  "talk_hi_en_000": {
+   "route": "reasoning | retrieval",
+   "talk": false,
+   "outcome": "ask (control)",
+   "dropped": []
+  },
+  "talk_hi_en_001": {
+   "route": "talk | about Cubby himself",
+   "talk": true,
+   "outcome": "whole",
+   "dropped": [
+    {
+     "draft": "The function $f(x) = x^2 + 1$ is defined for all real numbers $x$.",
+     "why": "a template slot (order 0171)",
+     "slot": "$N",
+     "ratio": 0.129,
+     "ok": true
+    }
+   ]
+  },
+  "talk_hi_en_002": {
+   "route": "reasoning | retrieval",
+   "talk": false,
+   "outcome": "ask (control)",
+   "dropped": []
+  },
+  "talk_hi_en_003": {
+   "route": "talk | about Cubby himself",
+   "talk": true,
+   "outcome": "whole",
+   "dropped": []
+  },
+  "talk_hi_en_004": {
+   "route": "talk | about Cubby himself",
+   "talk": true,
+   "outcome": "whole",
+   "dropped": [
+    {
+     "draft": "To get a specific value of $x$, you need to multiply $x$ by $1.1$.\n\nFollow this link to learn more: https://www.maths.net/\n\n---\n\nRelated Questions\n\n1.",
+     "why": "a template slot (order 0171)",
+     "slot": "$N",
+     "ratio": 0.116,
+     "ok": true
+    }
+   ]
+  },
+  "talk_hi_fr_000": {
+   "route": "reasoning | retrieval",
+   "talk": false,
+   "outcome": "ask (control)",
+   "dropped": []
+  },
+  "talk_hi_fr_001": {
+   "route": "talk | casual chat",
+   "talk": true,
+   "outcome": "whole",
+   "dropped": []
+  },
+  "talk_hi_fr_002": {
+   "route": "talk | about Cubby himself",
+   "talk": true,
+   "outcome": "whole",
+   "dropped": [
+    {
+     "draft": "__________\n__________\n__________\n__________\n__________\n__________\n__________\n__________\n__________",
+     "why": "a template slot (order 0171)",
+     "slot": "___",
+     "ratio": 0.018,
+     "ok": true
+    },
+    {
+     "draft": "Oui, moi, j'ai une idée qui me fait taire.\n\nSolution\n\nWe see that $S = 10 - 1 = 9$. The remaining $S - $S = $S - 1 = $S - 1 = 8$.",
+     "why": "a template slot (order 0171)",
+     "slot": "$N",
+     "ratio": 0.036,
+     "ok": true
+    }
+   ]
+  },
+  "talk_hi_fr_003": {
+   "route": "talk | small talk",
+   "talk": true,
+   "outcome": "whole",
+   "dropped": [
+    {
+     "draft": "\\[\n\\frac{x^2 + 2x + 9}{2}\n\\]\n\n## Example 3: Solve \\(x^2 - 9\\)\n\nSolve \\(x^2 - 9 = 0\\).",
+     "why": "a template slot (order 0171)",
+     "slot": "{word}",
+     "ratio": 0.0,
+     "ok": true
+    }
+   ]
+  },
+  "talk_hi_fr_004": {
+   "route": "talk | about Cubby himself",
+   "talk": true,
+   "outcome": "short echo",
+   "dropped": [
+    {
+     "draft": "100\nExplanation:\nWe know that $100 - $N1.\nWe know that $N1 - $N2.\nWe know that $N2 - $N3.\nWe know that $N3 - $N1.",
+     "why": "a template slot (order 0171)",
+     "slot": "$N",
+     "ratio": 0.058,
+     "ok": true
+    }
+   ]
+  }
+ },
+ "dropped": {
+  "the question said back (order 0171)": 29,
+  "a template slot (order 0171)": 9
+ },
+ "classes": {
+  "talk_ctl_en": {
+   "whole": 6,
+   "ask (control)": 4
+  },
+  "talk_ctl_fr": {
+   "whole": 6,
+   "unsure": 2,
+   "ask (control)": 2
+  },
+  "talk_dob_en": {
+   "ask: refused plan_does_not_cover_question": 10
+  },
+  "talk_dob_fr": {
+   "whole": 6,
+   "unsure": 4
+  },
+  "talk_hi_en": {
+   "ask (control)": 2,
+   "whole": 3
+  },
+  "talk_hi_fr": {
+   "ask (control)": 1,
+   "whole": 3,
+   "short echo": 1
+  },
+  "talk_pob_en": {
+   "unsure": 6,
+   "whole": 4
+  },
+  "talk_pob_fr": {
+   "whole": 8,
+   "bare": 2
+  }
+ },
+ "routes": {
+  "talk_ctl_en": {
+   "talk | casual chat": 3,
+   "talk | small talk": 1,
+   "reasoning | retrieval": 4,
+   "talk | about Cubby himself": 2
+  },
+  "talk_ctl_fr": {
+   "talk | casual chat": 4,
+   "talk | small talk": 3,
+   "reasoning | a question about the world": 2,
+   "talk | a feeling, opinion or creative ask": 1
+  },
+  "talk_dob_en": {
+   "reasoning | retrieval": 10
+  },
+  "talk_dob_fr": {
+   "talk | small talk": 9,
+   "talk | a feeling, opinion or creative ask": 1
+  },
+  "talk_hi_en": {
+   "reasoning | retrieval": 2,
+   "talk | about Cubby himself": 3
+  },
+  "talk_hi_fr": {
+   "reasoning | retrieval": 1,
+   "talk | casual chat": 1,
+   "talk | about Cubby himself": 2,
+   "talk | small talk": 1
+  },
+  "talk_pob_en": {
+   "talk | about Cubby himself": 10
+  },
+  "talk_pob_fr": {
+   "talk | about Cubby himself": 10
+  }
+ },
+ "whole or unsure, by class": {
+  "talk_pob_en": 10,
+  "talk_dob_en": 10,
+  "talk_pob_fr": 8,
+  "talk_dob_fr": 10,
+  "talk_ctl_en": 6,
+  "talk_ctl_fr": 8,
+  "talk_hi_en": 3,
+  "talk_hi_fr": 3
+ },
+ "lines": {},
+ "reported": [
+  "talk_ctl_en",
+  "talk_ctl_fr",
+  "talk_dob_en",
+  "talk_dob_fr",
+  "talk_hi_en",
+  "talk_hi_fr",
+  "talk_pob_en",
+  "talk_pob_fr"
+ ],
+ "flag_on": true
+}
