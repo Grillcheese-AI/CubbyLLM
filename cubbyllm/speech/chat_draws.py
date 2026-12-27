@@ -7,11 +7,14 @@ reached it is cut back to its last full sentence, or dropped; with none left, on
 ``CB_TALK_EARLY=1`` too: ``passes`` goes to the seat, which ends the batch once two drafts that ended pass it.
 In order 0118's direct mode (``talk_mode``): every draft at most 32 tokens, cut to its first sentence.
 
+With ``CB_TALK_SEED=1`` (order 0171, ``talk_seed``) a draft is seeded by the turn's own state, not by
+``chat._turns``.
+
 Wired: WIRED (``cubbyllm/speech/chat.py``).
 """
 from __future__ import annotations
 
-from . import talk_cap
+from . import talk_cap, talk_seed, talk_whole
 
 __wiring__ = "WIRED"
 
@@ -19,16 +22,18 @@ __wiring__ = "WIRED"
 def _draw(chat, prompt: str, draws: int, system, ctx: dict, temp: float, steered: bool, cap: int, until: dict) -> list:
     if draws > 1 and hasattr(chat.emitter, "emit_samples") and not steered:
         chat._turns = getattr(chat, "_turns", 0) + 1
+        seed = talk_seed.seed(chat, prompt) if talk_seed.on() else chat._turns   # 0171 (CB_TALK_SEED): the turn's own
         raws = chat.emitter.emit_samples(prompt, draws, max_new_tokens=cap,
-                                         system=system, temperature=temp, seed=chat._turns, context=ctx, **until)
+                                         system=system, temperature=temp, seed=seed, context=ctx, **until)
         last = getattr(chat.emitter, "last", None) or {}
         hits = list(last.get("hits") or [bool(last.get("hit_limit"))] * len(raws))
         return list(zip(raws, hits))
     pairs = []
     for _ in range(draws):
         chat._turns = getattr(chat, "_turns", 0) + 1
+        seed = talk_seed.seed(chat, prompt) if talk_seed.on() else chat._turns
         raw = chat.emitter.emit(prompt, context=ctx, max_new_tokens=cap,
-                                system=system, temperature=temp, seed=chat._turns)
+                                system=system, temperature=temp, seed=seed)
         last = getattr(chat.emitter, "last", None) or {}
         pairs.append((raw, bool(last.get("hit_limit"))))
     return pairs
@@ -49,6 +54,10 @@ def cut(pairs: list) -> list:
 def draw(chat, prompt: str, draws: int, system, ctx: dict, temp: float, steered: bool, user_text: str,
          passes=None) -> list:
     """[(draft, reached its cap)]; ``chat.last_draws`` notes the cap and whether the larger one was drawn."""
+    if talk_seed.on():                                   # order 0171: a talk turn begins (its draws, its drops)
+        talk_seed.new_turn(chat)
+    if talk_whole.on():
+        talk_whole.new_turn(chat)
     from . import talk_mode                              # order 0118, direct: one sentence, at most 32 tokens decoded
     if talk_mode.now() == talk_mode.DIRECT:
         chat.last_draws = {"cap": talk_mode.CAP, "larger": None, "mode": talk_mode.DIRECT}
