@@ -1,0 +1,406 @@
+{
+ "reg0167_on_d0164agree_2026-12-26.jsonl vs reg0167off_d0164agree_2026-12-26.jsonl": {
+  "rows": 68,
+  "the same": 60,
+  "moved": 8,
+  "words by cause": {},
+  "other words": [],
+  "moved rows": [
+   {
+    "id": "rejected_store_007",
+    "text": "What is James J Hill's birthday?",
+    "before": {
+     "answer": "1892-09-20",
+     "verified": true,
+     "reason": null,
+     "kind": "ask",
+     "seed": "james j hill"
+    },
+    "now": {
+     "answer": null,
+     "verified": false,
+     "reason": "subject_in_doubt",
+     "kind": "ask",
+     "seed": "james j hill"
+    },
+    "said before": "1892-09-20",
+    "said now": "I can't confirm this one: 20 September 1892 according to my reference database, but the entry under that name in my encyclopedia may be another person.",
+    "judged before": "right",
+    "judged now": "none",
+    "right lost": true,
+    "new wrong": false
+   },
+   {
+    "id": "rejected_alone_000",
+    "text": "What is Archilochus's date of death?",
+    "before": {
+     "answer": null,
+     "verified": false,
+     "reason": "retrieval_exhausted",
+     "kind": "ask",
+     "seed": "archilochus"
+    },
+    "now": {
+     "answer": "-0645",
+     "verified": true,
+     "reason": null,
+     "kind": "ask",
+     "seed": "archilochus"
+    },
+    "said before": "I don't know that one yet.",
+    "said now": "Around 645 BC.",
+    "judged before": "none",
+    "judged now": "none",
+    "right lost": false,
+    "new wrong": false
+   },
+   {
+    "id": "rejected_alone_002",
+    "text": "When is Mary Mc Carthy Author's birthday?",
+    "before": {
+     "answer": null,
+     "verified": false,
+     "reason": "retrieval_exhausted",
+     "kind": "ask",
+     "seed": "Mary Mc Carthy Author"
+    },
+    "now": {
+     "answer": "1912-06-21",
+     "verified": true,
+     "reason": null,
+     "kind": "ask",
+     "seed": "Mary Mc Carthy Author"
+    },
+    "said before": "I don't know that one yet.",
+    "said now": "1912-06-21",
+    "judged before": "none",
+    "judged now": "none",
+    "right lost": false,
+    "new wrong": false
+   },
+   {
+    "id": "rejected_alone_007",
+    "text": "What is Simon De Montfort6th Earl Of Leicester's date of birth?",
+    "before": {
+     "answer": null,
+     "verified": false,
+     "reason": "retrieval_exhausted",
+     "kind": "ask",
+     "seed": "Simon De Montfort6th Earl Of Leicester"
+    },
+    "now": {
+     "answer": "1208",
+     "verified": true,
+     "reason": null,
+     "kind": "ask",
+     "seed": "Simon De Montfort6th Earl Of Leicester"
+    },
+    "said before": "I don't know that one yet.",
+    "said now": "Around 1208.",
+    "judged before": "none",
+    "judged now": "none",
+    "right lost": false,
+    "new wrong": false
+   },
+   {
+    "id": "rejected_alone_010",
+    "text": "What is Harold Alexander1st Earl Alexander Of Tunis's date of death?",
+    "before": {
+     "answer": null,
+     "verified": false,
+     "reason": "retrieval_exhausted",
+     "kind": "ask",
+     "seed": "harold alexander1st earl alexander of tunis"
+    },
+    "now": {
+     "answer": "1969-06-16",
+     "verified": true,
+     "reason": null,
+     "kind": "ask",
+     "seed": "harold alexander1st earl alexander of tunis"
+    },
+    "said before": "I don't know that one yet.",
+    "said now": "1969-06-16",
+    "judged before": "none",
+    "judged now": "none",
+    "right lost": false,
+    "new wrong": false
+   },
+   {
+    "id": "rejected_alone_011",
+    "text": "What is Andrew Irvine Mountaineer's date of death?",
+    "before": {
+     "answer": null,
+     "verified": false,
+     "reason": "retrieval_exhausted",
+     "kind": "ask",
+     "seed": "andrew irvine mountaineer"
+    },
+    "now": {
+     "answer": "1924-06",
+     "verified": true,
+     "reason": null,
+     "kind": "ask",
+     "seed": "andrew irvine mountaineer"
+    },
+    "said before": "I don't know that one yet.",
+    "said now": "In June 1924.",
+    "judged before": "none",
+    "judged now": "none",
+    "right lost": false,
+    "new wrong": false
+   },
+   {
+    "id": "rejected_alone_013",
+    "text": "What is Matilda I Countess Of Boulogne's date of birth?",
+    "before": {
+     "answer": null,
+     "verified": false,
+     "reason": "retrieval_exhausted",
+     "kind": "ask",
+     "seed": "Matilda I Countess Of Boulogne"
+    },
+    "now": {
+     "answer": "1105",
+     "verified": true,
+     "reason": null,
+     "kind": "ask",
+     "seed": "Matilda I Countess Of Boulogne"
+    },
+    "said before": "I don't know that one yet.",
+    "said now": "Around 1105.",
+    "judged before": "none",
+    "judged now": "none",
+    "right lost": false,
+    "new wrong": false
+   },
+   {
+    "id": "rejected_alone_015",
+    "text": "What is Zeuxis Painter's date of birth?",
+    "before": {
+     "answer": null,
+     "verified": false,
+     "reason": "retrieval_exhausted",
+     "kind": "ask",
+     "seed": "Zeuxis Painter"
+    },
+    "now": {
+     "answer": "-0464",
+     "verified": true,
+     "reason": null,
+     "kind": "ask",
+     "seed": "Zeuxis Painter"
+    },
+    "said before": "I don't know that one yet.",
+    "said now": "Around 464 BC.",
+    "judged before": "none",
+    "judged now": "none",
+    "right lost": false,
+    "new wrong": false
+   }
+  ],
+  "right lost": 1,
+  "new wrong": 0
+ },
+ "reg0167_on_c0164agree_2026-12-26.jsonl vs reg0167off_c0164agree_2026-12-26.jsonl": {
+  "rows": 35,
+  "the same": 33,
+  "moved": 2,
+  "words by cause": {},
+  "other words": [],
+  "moved rows": [
+   {
+    "id": "rejected_alone_000",
+    "text": "What is Robert1st Earl Of Gloucester's date of birth?",
+    "before": {
+     "answer": null,
+     "verified": false,
+     "reason": "retrieval_exhausted",
+     "kind": "ask",
+     "seed": "Robert1st Earl Of Gloucester"
+    },
+    "now": {
+     "answer": "1090",
+     "verified": true,
+     "reason": null,
+     "kind": "ask",
+     "seed": "Robert1st Earl Of Gloucester"
+    },
+    "said before": "I don't know that one yet.",
+    "said now": "Around 1090.",
+    "judged before": "none",
+    "judged now": "none",
+    "right lost": false,
+    "new wrong": false
+   },
+   {
+    "id": "rejected_alone_003",
+    "text": "What is Dobrodeia Of Kiev's birthday?",
+    "before": {
+     "answer": "1101",
+     "verified": true,
+     "reason": null,
+     "kind": "ask",
+     "seed": "Dobrodeia Of Kiev"
+    },
+    "now": {
+     "answer": "1108",
+     "verified": true,
+     "reason": null,
+     "kind": "ask",
+     "seed": "Dobrodeia Of Kiev"
+    },
+    "said before": "1101",
+    "said now": "Around 1108.",
+    "judged before": "none",
+    "judged now": "none",
+    "right lost": false,
+    "new wrong": false
+   }
+  ],
+  "right lost": 0,
+  "new wrong": 0
+ },
+ "reg0167off_d0164agree_2026-12-26.jsonl vs acc0164_stage_2026-12-26.jsonl": {
+  "rows": 68,
+  "the same": 67,
+  "moved": 1,
+  "words by cause": {},
+  "other words": [],
+  "moved rows": [
+   {
+    "id": "kept_P570_008",
+    "text": "What is Jean Francois Champollion's date of death?",
+    "before": {
+     "answer": null,
+     "verified": false,
+     "reason": "emit_error: unknown slot $N1",
+     "kind": "ask",
+     "seed": null
+    },
+    "now": {
+     "answer": null,
+     "verified": false,
+     "reason": "plan_wants_a_number_not_in_the_question",
+     "kind": "ask",
+     "seed": null
+    },
+    "said before": "I don't know that one yet.",
+    "said now": "I don't know that one yet.",
+    "judged before": "none",
+    "judged now": "none",
+    "right lost": false,
+    "new wrong": false
+   }
+  ],
+  "right lost": 0,
+  "new wrong": 0
+ },
+ "reg0167off_c0164agree_2026-12-26.jsonl vs cnt0164_stage_2026-12-26.jsonl": {
+  "rows": 35,
+  "the same": 31,
+  "moved": 4,
+  "words by cause": {},
+  "other words": [],
+  "moved rows": [
+   {
+    "id": "rejected_alone_004",
+    "text": "What is Jim Mc Kay's date of death?",
+    "before": {
+     "answer": null,
+     "verified": false,
+     "reason": "emit_error: unknown slot $N1",
+     "kind": "ask",
+     "seed": null
+    },
+    "now": {
+     "answer": null,
+     "verified": false,
+     "reason": "plan_wants_a_number_not_in_the_question",
+     "kind": "ask",
+     "seed": null
+    },
+    "said before": "I don't know that one yet.",
+    "said now": "I don't know that one yet.",
+    "judged before": "none",
+    "judged now": "none",
+    "right lost": false,
+    "new wrong": false
+   },
+   {
+    "id": "kept_P570_003",
+    "text": "What is Jean Leon Gerome's date of death?",
+    "before": {
+     "answer": null,
+     "verified": false,
+     "reason": "emit_error: unknown slot $N1",
+     "kind": "ask",
+     "seed": null
+    },
+    "now": {
+     "answer": null,
+     "verified": false,
+     "reason": "plan_wants_a_number_not_in_the_question",
+     "kind": "ask",
+     "seed": null
+    },
+    "said before": "I don't know that one yet.",
+    "said now": "I don't know that one yet.",
+    "judged before": "none",
+    "judged now": "none",
+    "right lost": false,
+    "new wrong": false
+   },
+   {
+    "id": "kept_P570_006",
+    "text": "What is Marie Tharp's date of death?",
+    "before": {
+     "answer": null,
+     "verified": false,
+     "reason": "emit_error: unknown slot $N1",
+     "kind": "ask",
+     "seed": null
+    },
+    "now": {
+     "answer": null,
+     "verified": false,
+     "reason": "plan_wants_a_number_not_in_the_question",
+     "kind": "ask",
+     "seed": null
+    },
+    "said before": "I don't know that one yet.",
+    "said now": "I don't know that one yet.",
+    "judged before": "none",
+    "judged now": "none",
+    "right lost": false,
+    "new wrong": false
+   },
+   {
+    "id": "kept_P570_007",
+    "text": "What is Chen Jiongming's date of death?",
+    "before": {
+     "answer": null,
+     "verified": false,
+     "reason": "emit_error: unknown slot $N1",
+     "kind": "ask",
+     "seed": null
+    },
+    "now": {
+     "answer": null,
+     "verified": false,
+     "reason": "plan_wants_a_number_not_in_the_question",
+     "kind": "ask",
+     "seed": null
+    },
+    "said before": "I don't know that one yet.",
+    "said now": "I don't know that one yet.",
+    "judged before": "none",
+    "judged now": "none",
+    "right lost": false,
+    "new wrong": false
+   }
+  ],
+  "right lost": 0,
+  "new wrong": 0
+ }
+}

@@ -1,0 +1,138 @@
+{
+ "reg0167_on_w0163stage_2026-12-26.jsonl vs reg0166_on_w0163stage_2026-12-26.jsonl": {
+  "rows": 142,
+  "the same": 139,
+  "moved": 3,
+  "words by cause": {},
+  "other words": [],
+  "moved rows": [
+   {
+    "id": "unseen_06_002",
+    "text": "Quelle date de naissance donnes-tu pour Jose Eduardo Dos Santos ?",
+    "before": {
+     "answer": null,
+     "verified": false,
+     "reason": "emit_error: unknown slot $N1",
+     "kind": "ask",
+     "seed": null
+    },
+    "now": {
+     "answer": null,
+     "verified": false,
+     "reason": "plan_wants_a_number_not_in_the_question",
+     "kind": "ask",
+     "seed": null
+    },
+    "said before": "Je suis désolé, mon entraînement n'est pas terminé, je n'ai pas encore cette information.",
+    "said now": "Je suis désolé, mon entraînement n'est pas terminé, je n'ai pas encore cette information.",
+    "judged before": "none",
+    "judged now": "none",
+    "right lost": false,
+    "new wrong": false
+   },
+   {
+    "id": "unseen_06_003",
+    "text": "Quelle date de naissance donnes-tu pour Abrar Ul Haq ?",
+    "before": {
+     "answer": null,
+     "verified": false,
+     "reason": "emit_error: unknown slot $N1",
+     "kind": "ask",
+     "seed": null
+    },
+    "now": {
+     "answer": null,
+     "verified": false,
+     "reason": "plan_wants_a_number_not_in_the_question",
+     "kind": "ask",
+     "seed": null
+    },
+    "said before": "Je suis désolé, mon entraînement n'est pas terminé, je n'ai pas encore cette information.",
+    "said now": "Je suis désolé, mon entraînement n'est pas terminé, je n'ai pas encore cette information.",
+    "judged before": "none",
+    "judged now": "none",
+    "right lost": false,
+    "new wrong": false
+   },
+   {
+    "id": "unseen_06_005",
+    "text": "Quelle date de naissance donnes-tu pour Cao Xueqin ?",
+    "before": {
+     "answer": null,
+     "verified": false,
+     "reason": "emit_error: unknown slot $N1",
+     "kind": "ask",
+     "seed": null
+    },
+    "now": {
+     "answer": null,
+     "verified": false,
+     "reason": "plan_wants_a_number_not_in_the_question",
+     "kind": "ask",
+     "seed": null
+    },
+    "said before": "Je suis désolé, mon entraînement n'est pas terminé, je n'ai pas encore cette information.",
+    "said now": "Je suis désolé, mon entraînement n'est pas terminé, je n'ai pas encore cette information.",
+    "judged before": "none",
+    "judged now": "none",
+    "right lost": false,
+    "new wrong": false
+   }
+  ],
+  "right lost": 0,
+  "new wrong": 0
+ },
+ "reg0167_on_a0166agree_2026-12-26.jsonl vs acc0166_stage_agree_2026-12-26.jsonl": {
+  "rows": 100,
+  "the same": 100,
+  "words by cause": {},
+  "other words": [],
+  "moved rows": [],
+  "right lost": 0,
+  "new wrong": 0
+ },
+ "reg0167_on_c0166agree_2026-12-26.jsonl vs cnt0166_stage_agree_2026-12-26.jsonl": {
+  "rows": 104,
+  "the same": 103,
+  "moved": 1,
+  "words by cause": {},
+  "other words": [],
+  "moved rows": [
+   {
+    "id": "disagree_en_001",
+    "text": "What is William Le Baron Jenney's date of death?",
+    "before": {
+     "answer": null,
+     "verified": false,
+     "reason": "emit_error: unknown slot $N1",
+     "kind": "ask",
+     "seed": null
+    },
+    "now": {
+     "answer": null,
+     "verified": false,
+     "reason": "plan_wants_a_number_not_in_the_question",
+     "kind": "ask",
+     "seed": null
+    },
+    "said before": "I am sorry, my training is not finished, I do not have that information yet.",
+    "said now": "I am sorry, my training is not finished, I do not have that information yet.",
+    "judged before": "none",
+    "judged now": "none",
+    "right lost": false,
+    "new wrong": false
+   }
+  ],
+  "right lost": 0,
+  "new wrong": 0
+ },
+ "reg0167_on_k0166agree_2026-12-26.jsonl vs dev0166_askback0150_2026-12-26.jsonl": {
+  "rows": 7,
+  "the same": 7,
+  "words by cause": {},
+  "other words": [],
+  "moved rows": [],
+  "right lost": 0,
+  "new wrong": 0
+ }
+}
