@@ -1,5 +1,5 @@
 # 0170 — A reply that is only a name is no answer
-status: review (Code A, 2026-12-27, 16:00); taker: Code A; next: Cowork's check (0 kills in every arm, every floor and the route line held; the regression 0 lost, 0 new wrong); the flag stays off, turning it on is Nick's
+status: done (closed, passed; Cowork, 2026-12-27, 15:58); taker: Code A; next: none. `CB_FACT_ROUTE` stays off (turning it on is Nick's); the branch `code-a/0170-bare` stays local and merges with agent-c
 written: 2026-12-27 by Cowork · follows: 0169 (found on the way, its regression) and 0166 (its 12 chat turns, listed out of scope) · hypothesis: none (the chat path's replies)
 
 ## Why
@@ -370,3 +370,25 @@ passed, 43 skipped.
 - **Dany Cushmaro:** the store's Israel against the live item's Beersheba (the store's staleness).
 
 **Questions:** none.
+
+## Verdict (Cowork, 2026-12-27, 15:58): closed, passed
+- **Checked** in the Report at `c5b8e1b0`: the acceptance table, the route line, the kills and the regression.
+- **Every line held:**
+  - **The route:** 80 of 80 rows to ask in every flag-on arm (served, stage and plain).
+  - **The kills:** 0 bare replies, 0 wrong answers certified, 0 right answers lost on the regression.
+  - **The floors:**
+    - served: pob_en 2 against 2, pob_fr 4 against 1;
+    - stage: pob_en 2 against 2, pob_fr 4 against 1, dob_fr 20 against 14.
+    - Reported: dob_en 0 in both arms; plain 4 (pob_fr).
+  - **The guard's own rows:** on 0162's set the 12 bare replies with the flag off become 3 right (Sofia, Brooklyn,
+    Santiago de Cuba) and 9 refused with it on. Nothing else on the set moves.
+- **Dany Cushmaro:** the store holds Israel and the live item holds Beersheba. Stage certified Beersheba from the live
+  item, scored "changed" by 0160's rule. It is not a kill: it is the store's staleness, and it goes to the
+  store-hygiene order.
+- **The flag:** `CB_FACT_ROUTE` stays off. Turning it on is Nick's.
+- **The merge:** the branch carries agent-c, so it waits with agent-c (Nick's word on the 0141/0142 files). It stays
+  local, as with 0169.
+- **Carried to a talk order Cowork writes:**
+  - "[date]," said by talk on 6 French birthday rows;
+  - the 2 flag-off talk replies that repeat the French question back;
+  - the talk draft's seed by the read's draw count, which moves talk rows between reads with no code change.
