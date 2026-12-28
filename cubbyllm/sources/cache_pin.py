@@ -4,10 +4,12 @@ runs. It works under ``CB_CACHE_KEYED=1`` (``cache_keyed.Keyed`` is where every 
 
 - **The manifest** (``write_manifest``, written by ``validation/cache_manifest_0175.py``) lists every file of the cache
   folders, ``<folder>/<name>`` -> its SHA-256, and the keyed folders' keys. Its own hash goes in the read's meta.
-- **A read sees the caches through it** (``CB_CACHE_PIN=<manifest>``): a cache file counts only when the manifest lists
+- **A read sees the caches through it** (``CB_CACHE_PIN=<manifest>``, a path under the data root, ``data_dir()``,
+  unless absolute, so a read's meta names no local path): a cache file counts only when the manifest lists
   it with the hash it has now. One it doesn't list, or lists otherwise, is logged (``<scratch>/_pin_log.jsonl``) and
   not used: a miss.
-- **Its fetches go to its own scratch** (``CB_CACHE_SCRATCH=<folder>``, required): what the read writes (bodies, the
+- **Its fetches go to its own scratch** (``CB_CACHE_SCRATCH=<folder>``, required; relative to where the read runs):
+  what the read writes (bodies, the
   name table, the ledger, the tally, the search archive) goes there, one subfolder per cache, and the read reads it
   back first. The shared folders are never written.
 - **A snapshot by construction** (Cowork 05:44: close the limit): the files a run rewrites in place while they stay
@@ -79,6 +81,9 @@ def current() -> "Pin | None":
     path = os.environ.get(FLAG)
     if not path:
         return None
+    if not pathlib.Path(path).is_absolute():
+        from ..local_paths import data_dir
+        path = str(data_dir(path))
     if _PIN is None or _PIN.path != pathlib.Path(path) or str(_PIN.scratch) != os.environ.get(SCRATCH):
         _PIN = Pin(pathlib.Path(path), os.environ.get(SCRATCH))
     return _PIN

@@ -7,7 +7,8 @@ flags, or an arm), with this order's three on top: ``CB_CACHE_KEYED=1`` (item 1)
 them. The scratch folder is the read's own and is not committed (it holds what the read fetched); the manifest's hash
 and what the read opened off it go in the read's meta (``cache_pin``, ``cache_pin_end``).
 
-    <brain python> validation/bench_0175.py --pin <manifest> --like <read.jsonl> [--flag-off] --set <set> --out <jsonl>
+    <brain python> validation/bench_0175.py --pin cache_pins/<manifest> --like <read.jsonl> [--flag-off] --set <set> \
+        --out <jsonl>          (the manifest under the data root; the read's meta then names no local path)
 
 Wired: STANDALONE (validation).
 """
@@ -33,8 +34,7 @@ def with_cache(env_of, pin: str | None, scratch: str):
         for k in FLAGS:
             os.environ.pop(k, None)
             got.pop(k, None)
-        more = {} if pin is None else {"CB_CACHE_KEYED": "1", "CB_CACHE_PIN": str(pathlib.Path(pin).resolve()),
-                                       "CB_CACHE_SCRATCH": str(pathlib.Path(scratch).resolve())}
+        more = {} if pin is None else {"CB_CACHE_KEYED": "1", "CB_CACHE_PIN": pin, "CB_CACHE_SCRATCH": scratch}
         os.environ.update(more)
         return {**got, **more}
     return env
@@ -47,8 +47,10 @@ def main(argv=None) -> int:
     pin.add_argument("--cache-off", action="store_true", help="the read without this order's three flags")
     ap.add_argument("--out", required=True)
     a, rest = ap.parse_known_args(argv)
-    if a.pin and not pathlib.Path(a.pin).is_file():
-        raise SystemExit(f"{a.pin}: no manifest")
+    if a.pin:                                            # under the data root unless absolute (cache_pin.current)
+        from cubbyllm.local_paths import data_dir
+        if not (pathlib.Path(a.pin) if pathlib.Path(a.pin).is_absolute() else data_dir(a.pin)).is_file():
+            raise SystemExit(f"{a.pin}: no manifest")
     scratch = str(pathlib.Path(a.out).with_name("_" + pathlib.Path(a.out).stem + ".scratch"))   # untracked (_)
     fresh = not os.path.exists(a.out)                    # a resumed read keeps its scratch; a new one starts empty
     if a.pin and fresh and pathlib.Path(scratch).is_dir() and any(pathlib.Path(scratch).iterdir()):

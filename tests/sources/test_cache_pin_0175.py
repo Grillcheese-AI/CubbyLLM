@@ -134,3 +134,15 @@ def test_a_file_rewritten_in_place_after_the_manifest_does_not_change_a_pinned_r
     w = WebSource(Backend(), cache_dir=data / "web_cache", ttl_s=0)
     assert [h.url for h in w._search("a public query")] == ["https://example.org/1"] and Backend.calls == calls
     assert (cache_pin.current().summary()["changed"], cache_pin.current().summary()["unlisted"]) == (0, 0)
+
+
+def test_a_relative_pin_is_under_the_data_root(tmp_path, keyed, monkeypatch):
+    data = tmp_path / "data"
+    _seed(data, "brindlemoor")
+    (data / "cache_pins").mkdir()
+    cache_pin.write_manifest(data, data / "cache_pins" / "m.json")
+    monkeypatch.setenv("CUBBY_DATA", str(data))
+    monkeypatch.setenv(cache_pin.FLAG, "cache_pins/m.json")
+    monkeypatch.setenv(cache_pin.SCRATCH, str(tmp_path / "s"))
+    cache_pin.reset()
+    assert cache_pin.current().path == data / "cache_pins" / "m.json"
