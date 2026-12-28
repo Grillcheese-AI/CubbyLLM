@@ -1,5 +1,5 @@
 # 0177 — Talk says something back, not the same thing: a remark gets a reply, not an echo
-status: proposed (Cowork, 2026-12-28); taker: Code A, after 0173; next: item 0, the count from the logs (no read, no card), then Cowork rules on the build and the flag
+status: in progress (Code A, 2026-12-28: item 0, the count from the logs, no read and no card; branch `code-a/0177-echo` from `81927738`, local); taker: Code A
 written: 2026-12-28 by Cowork · follows: 0173 (its one missed line: talk_ctl_fr) and 0171 (greetings said back) · hypothesis: none yet (the count first)
 
 ## Why
