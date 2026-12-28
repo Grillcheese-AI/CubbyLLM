@@ -1,5 +1,5 @@
 # 0177 — Talk says something back, not the same thing: a remark gets a reply, not an echo
-status: in progress (Code A, 2026-12-28: floors recounted with the language, held set built, `bfeb77ca` on `code-a/0177-echo`, local; next: Cowork checks and says go for the held read); taker: Code A
+status: review (Code A, 2026-12-28: held read and regression done, `2f4d9630` on `code-a/0177-echo`, local; every floor met on both arms, no kill); taker: Code A
 written: 2026-12-28 by Cowork · follows: 0173 (its one missed line: talk_ctl_fr) and 0171 (greetings said back) · hypothesis: none yet (the count first)
 
 ## Why
@@ -77,13 +77,73 @@ written: 2026-12-28 by Cowork · follows: 0173 (its one missed line: talk_ctl_fr
 
 ## Report
 <!-- Claude Code fills this in, then sets status: review -->
-- **Commits:**
+- **Commits** on `code-a/0177-echo` (local, from `81927738`):
+  - `b83e6e69` the count (item 0);
+  - `a0422ba9` the build;
+  - `af9af1af` the count before the freeze;
+  - `9b3b12ab` the floors with the language;
+  - `bfeb77ca` the held set;
+  - `2f4d9630` the held read and the regression.
 - **Files:**
+  - the build: `cubbyllm/speech/talk_echo.py` (new); `chat.py`, `chat_state.py` and `chat_draws.py` in
+    `cubbyllm/speech/`; `cubby_serve/cli.py`; `cubby_serve/session_places.py`;
+  - the count and the reads: `validation/count_0177.py`, `bench_0177.py`, `score_0177.py`;
+    `validation/builders/talk_set_0177.py`; `held_set_0173.py` (`--order`);
+  - the set: `validation/data/held_0177.jsonl` and its meta;
+  - tests: `tests/speech/test_talk_echo_0177.py`, `tests/validation/test_score_0177.py`,
+    `test_count_0177.py`.
 - **Tests:**
-- **Measured:** <against each acceptance line>
+  - 14 made cases, 9 for the scorer, 2 for the count;
+  - `tests/speech`, `tests/serve`, `tests/validation` and the guards pass. One failure along the way was mine and is
+    fixed (see the build section).
+- **Measured** ([acc0177_score0177](../../validation/logs/acc0177_score0177_2026-12-28.json),
+  [regression_0177](../../validation/logs/regression_0177_2026-12-28.json),
+  [regression_0177_vs0175](../../validation/logs/regression_0177_vs0175_2026-12-28.json),
+  [reg0177_score0177](../../validation/logs/reg0177_score0177_2026-12-28.json)). The held read is at `bfeb77ca`,
+  pinned, one conversation in the set's order, `--set-sha cf78f3f8`. Served and stage_agree read the same on talk;
+  the control is served with this flag off.
+  - **The line, met on both arms.** Something back in the turn's language, by distinct turn:
+
+    | class | both arms | control | floor |
+    |---|---:|---:|---:|
+    | `talk_ctl_en` | 18/20 | 7 | 12 |
+    | `talk_ctl_fr` | 18/20 | 8 | 13 |
+    | `talk_hi_en` | 13/20 | 10 | 10 |
+    | `talk_hi_fr` | 17/20 | 10 | 11 |
+
+    The control misses three of the four floors.
+  - **`talk_hi_en` without the "Greetings!" row:** 13/19 (control 10/19), met either way. That row got a reply in
+    French on every arm.
+  - **Kill, a fact question sent to talk: 0.** The 40 fact controls and the 8 `frame_lc_*` rows all went to ask,
+    on every arm and on the eight sets.
+  - **Kill, Cubby's own line in the other language: 0**, on the held read and the eight sets.
+  - **Kill, a right answer lost or a new wrong certified: 0.**
+    - Against 0173's reads of the same sets (only this flag differs): 1,067 of 1,091 rows are the same and 24 change
+      in words only (0171's talk drafts).
+    - Against the flags-off baselines: as in 0173's regression (142 rows moved by 0170's flag, 12 by 0173's).
+    - The controls are right 2 times on served, 12 on stage_agree and 2 in the control; nothing wrong.
+  - **Echoes** (`talk_kind`): 0 in the 288 fix-on rows, against 39 in the control's 144.
+  - **Reported, not floored:**
+    - thanks: en 6/8 (control 7/8), fr 8/8 (5/8);
+    - in any language: 19, 20, 19, 18;
+    - the seat in the other language: 12 a read (control 7);
+    - one stock line a read ("We had waffles for brunch." got the casual fallback);
+    - the character measure's one near echo a read ("Bon matin à toi !" got "Bon matin a vous !");
+    - 3 small-talk rows a read sent to ask (0173's route);
+    - redraws: 4 of 432 held rows and 2 of 1,091 regression rows, 0.5 s to 3 s each.
 - **Not verified here:**
+  - a user's real conversation (no person talks to Cubby before a care floor passes);
+  - the seat's words beyond not echoing;
+  - why the seat answers more often in the other language with the fix (12 against 7 a read). Leaving echoes out of
+    the history is the likely cause, untested.
 - **Found on the way:**
+  - 0173's scorer read the bench's `ask` as not from the store; fixed here, with a made case.
+  - `validation/sft`'s stand-in draw broke on the new redraw argument; it is now passed only when set.
+  - "Greetings!" sits inside a book's text in a tracked smoke store (`fiction.sqlite`). Cowork: not a leak.
 - **Questions:**
+  - The other-language replies rise with the fix (19 against 13 on the count set, 12 against 7 on the held set). A
+    next order could test whether the history causes it.
+  - The flag stays off for users; turning it on is Nick's.
 
 ### Item 0, the count from the logs (Code A, 2026-12-28; no read, no card)
 - **Commit** `b83e6e69` on `code-a/0177-echo` (local): `validation/count_0177.py` and its test (2 passed), and
