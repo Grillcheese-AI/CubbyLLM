@@ -45,8 +45,8 @@ written: 2026-12-28 by Cowork · follows: 0173 (found in its held read) and 0010
 - **If it passes:** the flag stays off for users. Turning it on is Nick's.
 
 ## Constraints
-- Rules in `CLAUDE.md` hold. The branch is local, from 0177's branch when 0177 closes (else from
-  `code-a/0173-smalltalk` at `81927738`), and every read is pinned. Nothing in master's working tree is touched.
+- Rules in `CLAUDE.md` hold. The branch is local, from `code-a/0177-echo` at `2f4d9630` (0177 closed passed), and
+  every read is pinned. Nothing in master's working tree is touched.
 - **The record is Nick's.** No field is added to `cubby_record.json` or `identity_facts.json` in this order. A field
   the count shows missing (an age, say) is listed for Nick, and its answer until then is the don't-know line.
 - No chat logs of real people are read for the set. Nick's own chat sessions stay out.
