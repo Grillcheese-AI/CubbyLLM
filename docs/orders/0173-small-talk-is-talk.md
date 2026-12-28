@@ -6,6 +6,9 @@ written: 2026-12-27 by Cowork · follows: 0171 (its one missed line: hi_fr) and 
 0171 missed one line: French greetings. 5 of 10 went to ask and got "my training is not finished" ("À plus !",
 "À demain !", "Bon matin", "Re-bonjour", "Bonne nuit"). Its counts showed the same in English: "See you!",
 "Cheers!" and "I lost my keys this morning." go to ask. "On discute un peu ?" was answered in English.
+- **Added 2026-12-27 from 0172's read:** "What is my name?" shows a bare value from the world store ("my name:
+  instance: musical group; genre: K-pop…"). The ask path reads "my name" as an entity. A question about the person
+  or about Cubby ("my name", "my age", "your name") is not a question about the world.
 - **Why it matters:** "my training is not finished" said to "Bonne nuit" tells a person that Cubby can't even say
   goodnight. It is the first thing a new user tries.
 - **What it brings:** a greeting, a farewell or a remark gets a reply in talk, in the language it was said in. Fact
@@ -31,6 +34,8 @@ written: 2026-12-27 by Cowork · follows: 0171 (its one missed line: hi_fr) and 
 ## Acceptance (pre-registered; the set is drawn after the freeze, the floors set from counts before it)
 - **Kill: a fact question sent to talk, one,** on any read with the fix on (a turn naming a subject other than
   Cubby and a property the store knows).
+- **Kill: a question about the person or about Cubby answered from the world store, one,** on any read with the
+  fix on. It goes to the conversation's own facts, or is refused.
 - **Kill: a right answer lost or a new wrong certified, one,** on the regression.
 - **The set:** small talk written for this order (greetings, farewells, time-of-day greetings, thanks, remarks), in
   both languages, plus 0170's four fact wordings as a control. It is drawn fresh and stratified by class.
