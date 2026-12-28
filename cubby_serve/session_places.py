@@ -106,6 +106,7 @@ HELD = {
     **{f"{c}.world": ("learned", _OVERLAY) for c in ("AskDated", "AskRelation", "AskLoop")},
     "OverlayIndex._reused": ("learned", _OVERLAY),
     "OverlayFacts.own": ("learned", _OVERLAY),
+    "_Union.own": ("learned", _OVERLAY),
     "AskMemory._forms": ("shared", "a cache of word forms"),
     **{f"AskMemory.{a}": ("boot", "loaded at boot (load_held, load_learned)") for a in ("contested", "known", "world")},
     "AskMemory.history": ("shared", "every record (the sleep cycle's input); one kept in an API session's turn "
@@ -141,6 +142,10 @@ HELD = {
     **{f"Napper.{a}": ("shared", "the server's idle clock and nap log") for a in (
         "_night_since", "_stop", "_thread", "last", "log", "napping", "nights", "turns")},
     **{f"RuleStore.{a}": ("shared", "the store of sessions and rule books") for a in ("books", "sessions")},
+    "RuleBook.rules": ("shared", "one book a holder, never one for all: the store keys them by level and place "
+                       "(RuleStore.books; a user's by its session), and a session's conversation book is its own "
+                       "(Session.conversation). A company's and the operator's rules hold for their sessions by design "
+                       "(the levels, Nick 2026-11-12)"),
     "ToolRegistry._n_proposals": ("shared", _CNT),
     "ToolRegistry.quarantine": ("shared", "a tool that failed is held for every session (the harness's safety)"),
     **{f"ToolRegistry.{a}": ("boot", "declared at boot") for a in ("tools", "vm_modules")},

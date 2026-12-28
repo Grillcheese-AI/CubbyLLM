@@ -29,7 +29,7 @@ BRAIN_CLASSES = {"CubbyBrain", "BrainRoute", "ReasoningCortex", "MemoryCortex"}
 CHAT_NAMES = {"chat", "self.chat", "brain.chat", "self.brain.chat", "h.brain.chat"}
 BRAIN_NAMES = {"brain", "self.brain", "h.brain"}
 LOOP_NAMES = {"loop", "brain.ask_loop", "self.ask_loop", "h.brain.ask_loop"}   # the ask loop, written from outside it
-GRAPHS = sorted((ROOT / "validation" / "logs").glob("graph0172_*.json"))
+GRAPHS = sorted((ROOT / "validation" / "logs").glob("graph0172*_*.json"))
 SOURCE_DIRS = ("cubbyllm/sources/", "cubby_serve/sources/")
 MUT = {"append", "extend", "update", "add", "setdefault", "pop", "popitem", "clear", "insert", "remove", "discard",
        "sort", "reverse", "appendleft", "move_to_end"}
