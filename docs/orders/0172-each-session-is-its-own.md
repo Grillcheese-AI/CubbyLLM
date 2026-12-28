@@ -1,5 +1,5 @@
 # 0172 — Each session is its own: nothing one user says or does reaches another user's turn
-status: reopened (Cowork, 2026-12-27 23:16; the Verdict amended to NOT passed: 11 source classes write on themselves unplaced, `WikiResolve.choices` among them); taker: Code A, after 0174 and before 0175; the branch `code-a/0172-sessions` stays local at `d8838555`
+status: review (Code A, 2026-12-28 02:55; reopened 2026-12-27 23:16, the work done: the scan from the booted brain, every write placed, choices refused with sessions, the turn lock, the overlay; tonight's reads no kill); taker: Code A; the branch `code-a/0172-sessions` stays local, at `44aea25b`
 written: 2026-12-27 by Cowork · follows: 0171 (its determinism line found the first; its inventory found four more) · hypothesis: none (serving)
 
 ## Why
@@ -236,3 +236,72 @@ the rule did not hold:
   - `_choices.json` holds 18 ambiguities, 18 votes and 2 askers, so none binds today.
   - The cache holds 156,877 files.
   - Nothing is moved.
+
+### Report, reopened (Code A, 2026-12-28)
+- **Commits** (branch `code-a/0172-sessions`, local):
+  - `e5180965`: item 1, the walk (`validation/graph_0172.py`);
+  - `890733aa`: items 1-5;
+  - `fff6ebb8`: the nap under the turn lock, and StoreRelations checked;
+  - `99d0db1a`: the overlay (Cowork's A, 00:37);
+  - `f713e00e`: the walk after the session turns;
+  - `6d2b46ed`: the overlay's surface test (the code the card read);
+  - `7f32a95c`: tonight's walks, and two more writes placed;
+  - `44aea25b`: tonight's reads.
+- **Files** (`git diff 890733aa^ 6d2b46ed -- cubbyllm cubby_serve`, 8 files, +324 -19):
+  - `cubby_serve/owner_world.py` (new, 198 lines);
+  - `learned_scope.py` (`refuse_choices`; the overlay in `scoped`);
+  - `post.py` (every POST under the turn lock with sessions; `touch` before the lock), `rule_api.py` (the `RLock`);
+  - `naps_mount.py` and `cubbyllm/reasoning/naps.py` (the nap's `guard`);
+  - `cli.py` (`refuse_choices` at boot, 312 to 313 lines);
+  - `session_places.py` (every write placed).
+  - Tests: `tests/serve/test_owner_world_0172.py` (6); `tests/serve/test_turn_lock_0172.py` (7: the concurrent
+    POSTs, the re-entrant lock, the choice ledger with and without sessions, the nap's race and its mount);
+    `tests/serve/test_store_text_0172.py` (StoreRelations); `tests/serve/test_session_places_0172.py`, which now
+    reads the walks; `tests/serve/test_doors_0140.py` (`_handle`).
+- **Tests:** tests/serve and the guards, 280 passed at `7f32a95c`.
+- **Measured**, against the reopened work:
+  1. **The scan reads the booted brain** (`validation/logs/graph0172_{roles,also}_2026-12-28.json` after boot;
+     `graph0172o_{roles,also}_2026-12-28.json` at `6d2b46ed`, after boot and after the twelve session turns):
+     - The walk after the turns met 39 classes, 13 of them only after the turns. Among those 13, two writes were
+       unplaced: `_Union.own` (the overlay's own set, now learned) and `RuleBook.rules` (shared, one book a holder).
+       Neither reaches another session.
+     - Both are placed at `7f32a95c`.
+  2. **Every write placed:** 17 source classes, 14 more classes from the graph, and the two above.
+  3. **`WikiResolve.choices`:** refused with sessions (`refuse_choices`). `_choices.json` is not read, written or
+     moved.
+  4. **`WebSource.tally`, `.held` and `.provenance`:** placed shared, as ruled.
+  5. **The per-call records:** with sessions, every POST runs under the one turn lock, and the nap holds it around
+     each step. The concurrent test failed before the fix ("alpha 0" carried "charlie 0") and passes 5 runs of 5.
+     The nap's race test failed 3 runs of 3 before, and passes 5 of 5.
+  - **The overlay** (Cowork's A): two sessions through a real AskLoop, "barak obama" and "Barack Obama". Both are
+    answered "washington", verified, and B holds no "barak". With the overlay swapped out, the test fails. All 21
+    reads the loop makes off its world come through it with the same data.
+  - **The two-session read** ran again, since the lock and the overlay touch its path
+    (`validation/logs/read0172o_{served,also}_2026-12-28.jsonl`): **no kill** on either arm.
+    - Nothing of A's is in B's 7 replies, nor in B's prompts (7 on served, 6 on also).
+    - A's fact asked back in B is not said.
+    - All 12 rows are the same, words and kind, as the reads of 2026-12-27.
+  - **The regression** on 0162-0167, row by row (`validation/logs/reg0172o_2026-12-28.json`, the reads
+    `reg0172o_<set>_2026-12-28.jsonl`, each `--like` its 0169 baseline with 0171's flags off): **no kill.**
+    - 891 rows: no right answer lost, no new wrong.
+    - Against the baselines: 6 refusals renamed (`emit_error` to `plan_wants_a_number_not_in_the_question`) and 11
+      rows with other words (10 the seed, 1 the question's language). They are the same rows as the read of
+      2026-12-27.
+    - Against that read (`validation/logs/reg0172o_vs0172_2026-12-28.json`): 891 of 891 rows the same.
+  - **The size at the cap:** an owner's overlay is 2.7 KB empty, plus about 1.4 KB a fetched fact. The loop's world
+    is the wiki world, built with no encoder ("no cosine rows", `cubby_serve/build.py`), so there are no rows; the
+    walks record none. At `MAX_OWNERS` = 10,000, that is 26 MB empty and about 1.35 GB at 100 facts each. A cap by
+    bytes goes on the list for when sessions are turned on (Cowork, 01:32).
+- **Not verified here:**
+  - Every read's result can depend on what earlier reads fetched into the shared Wikidata cache (until 0175).
+    Tonight's reads, all at `6d2b46ed` with only untracked logs dirty: the walks 01:33-01:37, the two-session
+    reads 01:38-01:42, the regression 0167 01:43, 0164 01:48, 0165 01:57, 0166 02:09, 0163 02:15, 0162 02:35-02:48.
+  - The overlay's cost is measured on made facts, not on a session's real fetches.
+- **Found on the way:**
+  - `RuleBook.rules` and `_Union.own` were written before tonight. The walks before tonight booted without a turn,
+    so they never met these classes. That is why Cowork's second walk was needed.
+  - Under the preset, the loop's world has no encoder. If it ever gets one, each fact in an overlay adds a row of
+    `k*l` floats; the walk records the width when there is one.
+- **Questions:**
+  - `RuleBook.rules` is placed shared: one book a holder, keyed by level and place. A company's and the operator's
+    rules hold for their sessions by design. Is that placing yours?
