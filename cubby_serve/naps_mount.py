@@ -89,7 +89,9 @@ def mount(brain, args, log=print):
         w = nap_warmup.run(loop.emitter)
         log(f"naps: warm-up at boot, {w['rows']} rows x {w['tokens']} tokens in {w['s']:.2f}s" if w
             else "naps: CB_NAP_WARMUP=1 but the programs seat does not sample: no warm-up")
-    brain.napper = naps.Napper(work=work, night=night).start()
+    from cubby_serve import rule_api
+    guard = (lambda: rule_api.store_of(brain).turn_lock) if rule_api.on() else None   # order 0172: one at a time
+    brain.napper = naps.Napper(work=work, night=night, guard=guard).start()
     brain.practice = pr
     at = naps.night_at()
     log(f"naps ON (CB_NAPS=1): practice after {naps.idle_s() / 60:g} idle minutes when the card is free; the night "

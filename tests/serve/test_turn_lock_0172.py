@@ -127,3 +127,58 @@ def test_without_sessions_the_choice_ledger_is_as_before(tmp_path, monkeypatch):
     src = _source(tmp_path)
     refuse_choices(SimpleNamespace(source=src))
     assert src.use_choices is True and src.choices == {"k": {"a": {"item": "Q1", "t": 1}}}
+
+
+def _napping(brain, lock_file, guard):
+    """A nap on the shared source, as practice's steps run: each step fetches and reads `last` back after."""
+    from cubbyllm.reasoning import naps
+    read, started = [], threading.Event()
+
+    def step(i):
+        started.set()                      # a step is in flight
+        read.append((f"nap {i}", _fetch(brain.src, f"nap {i}")))
+    steps = [lambda i=i: step(i) for i in range(6)]
+    brain.napper = naps.Napper(work=lambda: iter(steps), idle=0.0, lock=lock_file, guard=guard)
+    return brain.napper, read, started
+
+
+def test_a_nap_step_in_flight_never_reaches_a_sessions_record(monkeypatch, tmp_path):
+    """Order 0172 (reopened, Cowork 00:22): the nap takes the turn lock with sessions, around each step."""
+    monkeypatch.setenv("CB_API_ROLES", "1")
+    brain = Brain()
+    nap, read, started = _napping(brain, tmp_path / "card.lock", lambda: rule_api.store_of(brain).turn_lock)
+    t_nap = threading.Thread(target=nap.nap)
+    t_nap.start()
+    assert started.wait(10)                # a step is in flight when the turns come
+    reqs = [("/turn", {"messages": [{"role": "user", "content": f"alpha {i}"}]}) for i in range(3)] + \
+           [("/ask", {"text": f"charlie {i}"}) for i in range(2)]
+    hs = [Handler(p, b) for p, b in reqs]
+    ts = [threading.Thread(target=post.handle_post, args=(h, brain)) for h in hs]
+    for t in ts:
+        t.start()
+    for t in ts + [t_nap]:
+        t.join(10)
+    got = [((b.get("text") or b["messages"][0]["content"]), h.sent[-1][1].get("how")) for (_p, b), h in zip(reqs, hs)]
+    assert read and [a for a, how in read if how != a] == [], read
+    assert [a for a, how in got if how != a] == [], got
+    assert nap.log[-1]["ended"] == "stopped by a turn" and nap.log[-1]["steps"] < 6
+
+
+def test_the_mount_hands_the_nap_the_turn_lock_only_with_sessions(monkeypatch, tmp_path):
+    import contextlib
+    from types import SimpleNamespace
+    from cubby_serve import naps_mount
+    from cubbyllm.reasoning import naps, practice
+    monkeypatch.setenv("CB_NAPS", "1")
+    monkeypatch.setattr(naps.Napper, "start", lambda self: self)
+    monkeypatch.setattr(practice, "Practice", lambda *a, **k: SimpleNamespace(done=set(), work=lambda r: iter(())))
+    args = SimpleNamespace(history=str(tmp_path / "h.jsonl"), learned=None)
+    for roles, want in (("1", "turn"), ("0", "none")):
+        monkeypatch.setenv("CB_API_ROLES", roles)
+        brain = Brain()
+        brain.emitter = brain.ask_loop.emitter = None
+        n = naps_mount.mount(brain, args, log=lambda *_: None)
+        held = n.guard()
+        got = "turn" if held is rule_api.store_of(brain).turn_lock else "none" if isinstance(
+            held, contextlib.nullcontext) else repr(held)
+        assert got == want

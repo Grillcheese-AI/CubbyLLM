@@ -19,6 +19,8 @@ def handle_post(h, brain) -> None:
     object's per-call record (a source's ``last``, a seat's) is written and read inside one request, and never reaches
     another session's record, whatever the door. Without sessions, as before: nothing is locked."""
     from cubby_serve import rule_api
+    from cubby_serve.naps_mount import touch      # order 0132: a request stops a nap (none: nothing); before the lock,
+    touch(brain)                                  # so a nap step in flight ends at its next token while this one waits
     if not rule_api.on():
         return _handle(h, brain)
     with rule_api.store_of(brain).turn_lock:
@@ -26,8 +28,6 @@ def handle_post(h, brain) -> None:
 
 
 def _handle(h, brain) -> None:
-    from cubby_serve.naps_mount import touch                          # order 0132: a request stops a nap (none: nothing)
-    touch(brain)
     if h.path.startswith("/lab") and _lab(h, brain):                  # order 0133 (CB_LAB=1): the Lab, owner only
         return
     if h.path.split("?", 1)[0] == "/board/chat/clear" and getattr(brain, "board", False):
