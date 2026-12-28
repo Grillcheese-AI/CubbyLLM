@@ -48,6 +48,17 @@ written: 2026-12-28 by Cowork · follows: 0173 (its one missed line: talk_ctl_fr
     `talk_kind`'s count.
   - **The count before the freeze:** 0171's talk sets and 0173's spent held set, every distinct small-talk turn, both
     arms, with the fix on. The set's rows are read as one conversation, in its order.
+- **Ruled after the count, before the set was opened (Cowork, 2026-12-28 14:00; a rule written after rows were seen):**
+  - **The floor counts replies that are neither an echo nor a stock line, in the turn's language.** The count showed
+    the build moves the seat's other-language replies from 13 to 19 a read. That is this build's effect, so it is
+    measured.
+  - The shares are recounted from the count's logs under that definition. Floors: 70% on 20, rounded down.
+  - The character measure's near echoes are reported, not floored. Greetings answered in kind count as replies.
+  - **The set:** `held_0177.jsonl`, 104 rows, sha256 `50d5869c8f70d9111830fc480afb0543313e65bd0bf936824803a18d32f7234b`.
+    Floors on `talk_hi_*` and `talk_ctl_*`, 20 each. Thanks reported. Kill 1 rows: `frame_lc_*`. Plus 0170's four
+    wordings, 10 each, salt `6081e0d3e18b4de5`, and the whole set shuffled by the salt.
+  - **The read:** served and stage_agree with all three flags, and a control arm (served, this flag off), pinned,
+    one conversation in the set's order.
 
 ## Constraints
 - Rules in `CLAUDE.md` hold (flag-gated where a rule changes users' replies, < 300 lines a file, `__wiring__`, tests
