@@ -1,5 +1,5 @@
 # 0175 — The shared world cache keeps the world, not the asker: no one's words on disk, and every read on a pinned copy
-status: proposed (Cowork, 2026-12-27); taker: Code A, after 0174; next: item 0, the inventory of the cache (no read, no card), then Cowork rules
+status: in progress (Code A, 2026-12-28 04:35; Cowork 03:32: "Next for you: 0175, item 0, after 0176's Report"); taker: Code A; next: item 0, the inventory of the cache (no read, no card), then Cowork rules
 written: 2026-12-27 by Cowork · follows: 0172 (its repeat of 0162's set and the data folder's scan)
 
 ## Why
