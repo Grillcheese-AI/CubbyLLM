@@ -98,10 +98,16 @@ class RuleStore:
         return RuleStack(books, s.conversation if s is not None else RuleBook(prefix="conversation-rule"), self.clock)
 
 
+_MADE = threading.Lock()
+
+
 def store_of(brain) -> RuleStore:
     st = getattr(brain, "_rule_store", None)
     if st is None:
-        st = brain._rule_store = RuleStore()
+        with _MADE:                                # one store a brain, even when a watch's thread asks first (0172)
+            st = getattr(brain, "_rule_store", None)
+            if st is None:
+                st = brain._rule_store = RuleStore()
     return st
 
 

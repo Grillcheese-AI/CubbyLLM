@@ -96,3 +96,19 @@ def test_the_night_learns_only_from_records_made_outside_a_session(tmp_path, mon
     assert [r.id for r in sleep.load_day(day)] == ["r1", "r2"]                    # no keep: as before
     monkeypatch.setitem(S.SCOPE, "episodes", "shared")
     assert [r.id for r in sleep.load_day(day, S.shared_record)] == ["r1", "r2"]
+
+
+def test_one_rule_store_a_brain_even_from_two_threads():
+    import threading
+    from cubby_serve import rule_api
+    brain, got, go = SimpleNamespace(), [], threading.Barrier(8)
+
+    def ask():
+        go.wait()
+        got.append(rule_api.store_of(brain))
+    ts = [threading.Thread(target=ask) for _ in range(8)]
+    for t in ts:
+        t.start()
+    for t in ts:
+        t.join()
+    assert len({id(s) for s in got}) == 1
