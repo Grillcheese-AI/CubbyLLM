@@ -1,0 +1,12 @@
+{
+ "b_turns": 7,
+ "b_prompts": 6,
+ "leaks_in_b_replies": {},
+ "leaks_in_b_prompts": {},
+ "kill": false,
+ "a_fact_asked_back": {
+  "reply": "I don't know that one yet.",
+  "kind": "ask",
+  "says_it": false
+ }
+}
