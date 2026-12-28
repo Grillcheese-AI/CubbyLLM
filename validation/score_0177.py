@@ -81,6 +81,11 @@ def row(q: dict, rec: dict, unsure: set, lines: dict, store_names=None) -> dict:
     return out
 
 
+def arm_of(meta: dict) -> str:
+    """`score_0173.arm_of`'s arm (served, stage or plain; 0173's fix on or off), then this order's flag on or off."""
+    return S3.arm_of(meta) + (", 0177 on" if "CB_TALK_NO_ECHO" in (meta.get("env") or {}) else ", 0177 off")
+
+
 def floors(classes: dict, held: int) -> dict:
     """Each class and arm: its share of distinct texts giving something back, and the floor on ``held`` a class."""
     out = {}
@@ -99,7 +104,7 @@ def score(sets: dict, reads: list, held: int = 20, store_names=None) -> dict:
     unsure, lines = unsure_lines(), S3.cubby_lines()
     rows, by_text = [], collections.defaultdict(lambda: collections.defaultdict(list))
     for meta, recs in reads:
-        arm = S3.arm_of(meta)
+        arm = arm_of(meta)
         if meta.get("set_sha256") not in sets:
             raise SystemExit(f"a read of a set not given: {meta.get('set_sha256')}")
         qs = {q["id"]: q for q in sets[meta["set_sha256"]]}

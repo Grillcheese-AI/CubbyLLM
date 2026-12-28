@@ -108,6 +108,8 @@ def test_a_distinct_text_counts_only_when_every_row_of_it_gives_something_back()
     recs = [{"id": "a", "rec": {"kind": "chat", "reply": "Salut ! Comment vas-tu ?"}},
             {"id": "b", "rec": {"kind": "chat", "reply": "Salut"}}]
     out = S.score(sets, [(meta, recs)])
-    c = out["classes"]["talk_hi_fr"]["served fix on"]
+    c = out["classes"]["talk_hi_fr"]["served fix on, 0177 off"]
     assert c["distinct"] == 1 and c["something back"] == 0 and c["rows | short echo"] == 1
     assert len(out["echoes"]) == 1 and out["redraws"]["rows redrawn"] == 0
+    on = S.score(sets, [({**meta, "env": {"CB_TALK_ROUTE": "1", "CB_TALK_NO_ECHO": "1"}}, recs)])
+    assert list(on["classes"]["talk_hi_fr"]) == ["served fix on, 0177 on"]
