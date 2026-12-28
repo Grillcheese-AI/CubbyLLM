@@ -1,5 +1,5 @@
 # 0173 — Small talk is talk: a greeting or a farewell gets a reply, in the person's language
-status: in progress (Code A, 2026-12-28: item 0, the count, done, `11179f6a` on `code-a/0173-smalltalk`, local; next: Cowork rules on the rule and the flag); taker: Code A
+status: in progress (Code A, 2026-12-28: items 1 to 3 built and the count before the freeze read, frozen at `69cfd44d` on `code-a/0173-smalltalk`, local; next: Cowork sets the floors and writes the set; the regression reads meanwhile); taker: Code A
 written: 2026-12-27 by Cowork · follows: 0171 (its one missed line: hi_fr) and 0170 (the route) · hypothesis: none (the route)
 
 ## Why
@@ -165,3 +165,126 @@ written: 2026-12-27 by Cowork · follows: 0171 (its one missed line: hi_fr) and 
        demain, plus, ciao …);
      - the board's English line is the product layer's (`dashboard/`, BSL): the record should carry the line in the
        turn's language, so the board never falls back. Is that in this order's scope?
+
+### Items 1 to 3, and the count before the freeze (Code A, 2026-12-28)
+- **Commits** (branch `code-a/0173-smalltalk`, local, not merged): `9688f3bf` items 1 to 3; `69cfd44d` the two
+  defects the count found, fixed; `df188944` the count read again at `69cfd44d`. **The freeze: `69cfd44d`** (the
+  code every read below and the acceptance read run at).
+- **The flag:** `CB_TALK_ROUTE=1`, read in `cubbyllm/reasoning/talk_route.py` (the route) and
+  `cubbyllm/speech/turn_lang.py` (the line). The boot refuses it without `CB_FACT_ROUTE=1`, by name
+  (`talk_route.refuse_alone`, called in `cubby_serve/cli.py` beside the cache refusal). Three states, each pinned by a
+  test: off (no new reader is called, replies as before); 0170 alone (its framed questions route as 0170 sent them,
+  byte-identical); both.
+- **The route** (`brain_route.needs_facts` and `_route`):
+  - 0170's frames stay 0170's (`fact_route.asks` first). This order adds the frame test in any case ("sais-tu qui
+    a écrit les misérables ?").
+  - **Retrieval needs a name:** residual small talk goes to ask on its world score only when it names something
+    (framed, or a capitalised word not at its start), or when its ask is a wh-clause about the world ("do you know
+    when victor hugo was born", no "?").
+  - **The "?" rule, narrowed:** a "?" turn that names nothing goes to talk only when it speaks to Cubby or of the
+    conversation (second person, we, let's, French "on"). A third-person yes/no or a wh-question that names nothing
+    stays in ask.
+  - **About the person** ("What is my name?"): a new cortex, `own`, never the world store. The turn is refused in
+    its language (`brain.turn`, kind `own`); under the harness it is framed as chat, with no store, fetch or history
+    (`cubby_serve/harness_think.py`). **About Cubby** ("quel âge as-tu ?"): talk, Cubby's identity, as before.
+  - A possessive before a common noun is a determiner ("my birthday"). A capitalised title beginning My or Ma is a
+    subject ("Who founded My Chemical Romance?", "« Ma vie en rose »").
+  - The casual and creative tests read the turn with its names taken out: "Song Zuying" is not a song.
+- **The line's reading:** a character 1-4-gram reader (`turn_lang.json`, built by
+  `validation/builders/turn_lang_0173.py`) from text the repo holds in both languages: the explainer (en, fr), 0148's
+  firm documents (en, fr), the Ear's seed lines, and the identity and record values. There is no list of greeting
+  words, and the table names its sources with their sha256.
+  - On 0171's 92 talk turns (none in its text): 92 of 92; built without the seed lines, 90 of 92 ("Ciao !" and "Bon
+    matin" missed). Eight of the 92 appear inside a seed line.
+  - On the 704 distinct turns of committed reads with a language in their id: 704 of 704 (`guess_lang`: 600).
+  - Under the flag, every place that picks a line's language reads it this way: `brain.turn`, `chat.turn`, the history
+    prompt, `claim_say`, 0166's `reply_lang.read`, `ask_self`, `web_report_answer`, `worlds_agree`, `monologue`,
+    `request_world`, `wiki_loose_dates`, `year_worlds_say`, `brain_memory.learn` and `cubby_serve/link_turn`. Off,
+    each is `guess_lang` itself.
+  - A refused record with no line gets the line in the turn's language (`reply_lang.keep`), so the board never falls
+    back to its English line (item 2). `dashboard/` is not touched.
+- **Files:** new `cubbyllm/reasoning/talk_route.py` (226 lines), `cubbyllm/speech/turn_lang.py` (92) and
+  `turn_lang.json`, `validation/builders/turn_lang_0173.py`, `validation/bench_0173.py` (bench_0175's pinned read
+  with both flags, or `--fix-off`), `validation/score_0173.py`; changed `brain_route.py`, `brain.py` (303 to 307: the
+  `own` branch sits where every cortex is dispatched), `cubby_serve/cli.py` (314 to 316: the refusal sits beside the
+  other boot refusals), `speech/chat.py`, `chat_state.py`, `reply_lang.py`, `reasoning/claim_say.py`,
+  `cubby_serve/harness_think.py`, and the line sites above.
+- **Tests:** `tests/reasoning/test_talk_route_0173.py`, `tests/speech/test_turn_lang_0173.py` and
+  `tests/validation/test_bench_0173.py`: the ruling's made cases, the three states, the boot refusal, the harness
+  frame, the reader on 0171's turns, every line site, and the scorer's placings. At `69cfd44d`: speech, reasoning,
+  brain, worlds, serve, validation, package rules, guards and local paths, 3,248 passed, 38 skipped (CPU torch).
+- **The dry run** (the route only, no model; every row of every committed read since 0158, ask or talk, both
+  flags): 35,115 rows. All 24,110 fact questions that went to ask stay there, and 1,404 that went to talk (0170's
+  wordings read with its flag off) go to ask. **Fact questions not sent to ask: 0.** The person or Cubby: 56 move
+  from ask to talk, 8 to `own`. Other small talk: 157 move from ask to talk. 9 hard-name rows ("I think I'll go to bed
+  early tonight.", the count's own "I'll" read as a name) go to talk.
+- **The count before the freeze:** four pinned reads of 0171's two talk sets at `69cfd44d`, served and
+  stage_agree, like 0171's flags-off reads (its two flags off) with both of this order's flags
+  ([pre0173b_count_2026-12-28.json](../../validation/logs/pre0173b_count_2026-12-28.json)). Fix off is 0171's own
+  flags-off reads, unpinned, scored the same way
+  ([pre0173_fixoff_0171reads_2026-12-28.json](../../validation/logs/pre0173_fixoff_0171reads_2026-12-28.json)).
+  Both arms give the same small talk, reply for reply. By distinct text:
+
+  | class | distinct | whole, in its language, fix on | fix off | not whole, fix on |
+  |---|---|---|---|---|
+  | greetings and farewells, en (`hi_en`) | 15 | 13 | 4 | 1 said back, 1 in French |
+  | greetings and farewells, fr (`hi_fr`) | 15 | 11 | 4 | 2 said back, 2 in English |
+  | remarks, en (`ctl_en`) | 20 | 13 | 5 | 6 echoes, 1 in French |
+  | remarks, fr (`ctl_fr`) | 20 | 16 | 8 | 4 echoes |
+
+  - Every one of the 70 went to talk; fix off, 21 went to ask. Every reply not whole is the seat's own ("Hello again"
+    gets "Bonjour, j'espère que tu as bien dormi.").
+  - **Kill 1: none.** On 0170's four wordings (80 rows in each acceptance read, 40 in each counts read), none went
+    to talk and no wrong was certified.
+  - **The language line:** no line or refusal comes in the other language. The 4 talk replies in the table are the
+    misses.
+- **What the first count found** (the same four reads at `9688f3bf`,
+  [pre0173_count_2026-12-28.json](../../validation/logs/pre0173_count_2026-12-28.json)), both fixed in `69cfd44d`:
+  1. **Kill 1, one text, both arms:** "Dis-moi la date de naissance de Song Zuying." went to talk as "a feeling,
+     opinion or creative ask": the creative test read "song" in the name. My first dry run had missed it, because it
+     checked only the rows that had gone to ask. Run again over every row, it finds 10 such rows without the fix (all
+     this text) and 0 with it.
+  2. **The line:** "Tell me Aimé Lievens's birthday." got the French refusal line. 0166's reader reads the accent in
+     "Aimé", and 0171's flags-off read did the same.
+- **One reading the two counts show:** every route is the same in both, and so are the acceptance set's 40 talk
+  replies. On the counts set the misrouted row comes first, and only 2 of the 30 talk replies after it match. A fact
+  question sent to talk enters the conversation's history and reseeds every later talk reply.
+- **Rules written after a row was seen** (5):
+  1. the frame test in any case: item 0's row "sais-tu qui a écrit les misérables ?" (ruled at 09:39);
+  2. a frame's subject holds no person word: the dry run's remark "La fête d'anniversaire de mon ami était super.";
+  3. a wh-clause about the world keeps retrieval: from a made case, not a row;
+  4. **3 narrowed** to a wh-clause that is the turn's ask: the full dry run's remark "I can't decide what to cook for
+     dinner.";
+  5. names out of the casual and creative tests: the count's row "Song Zuying".
+- **The floors, proposed** (0171's rule: the count's share by distinct text, at the size of the held class):
+
+  | class | share | at 10 | at 15 | at 20 |
+  |---|---|---|---|---|
+  | greetings and farewells, en | 13/15 | 8 | 13 | 17 |
+  | greetings and farewells, fr | 11/15 | 7 | 11 | 14 |
+  | remarks, en | 13/20 | 6 | 9 | 13 |
+  | remarks, fr | 16/20 | 8 | 12 | 16 |
+
+  0171's greetings set mixes greetings, farewells and time-of-day greetings, and holds no thanks. Split into those
+  classes, each would have fewer than 10 distinct turns, so the count carries one floor for the three together. Thanks
+  has no count: reported, no floor.
+- **Not verified here:** the regression (eight sets, both flags, like the flags-off baselines) has not been read
+  yet. The fact controls' refusals ("Tell me X's birthday." is refused on all 30 rows) are 0170's route, and the
+  regression places them against 0170's own reads.
+- **Found on the way:**
+  - 0170 alone also sends "Dis-moi la date de naissance de Song Zuying." to talk. Left as it is: 0170 alone stays
+    byte-identical.
+  - 0166's reader gives the French line to "Tell me Aimé Lievens's birthday." with the flag off.
+  - "Comment je m'appelle ?" goes to talk by the how-to rule (`_HOWTO`), not to `own`. That is never the store, but
+    it is not refused either.
+  - "Thanks, Marie!" goes to talk as "about Cubby himself" (`is_identity_question`): a reported class.
+  - Under 0172 the conversation's own facts are not kept apart from the world's (the "facts" world is the boot
+    retriever plus taught facts), so a question about the person is refused, not answered from what they said.
+  - "I wonder who wrote les misérables" (a made case: a fact question inside a statement, lower case, no "?") goes
+    to talk. The reads hold no such turn.
+  - `route.score`'s sum order (0175's note): not touched.
+- **Questions:**
+  1. **The language line:** I read "a reply in the other language is a miss, one" as one miss against its class's
+     floor, scored as not whole, not as a kill. With the fix on, the count has 4 such replies, all the seat's own. If
+     it is a kill, no read can pass on this seat.
+  2. The set's sizes, its classes and the floors are yours.
