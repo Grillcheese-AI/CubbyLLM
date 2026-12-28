@@ -3,6 +3,12 @@ status: review (item 0, the inventory, Code A 2026-12-28: the cache did not move
 written: 2026-12-27 by Cowork · follows: 0172 (its repeat of 0162's set and the data folder's scan)
 
 ## Why
+- **Corrected 2026-12-28 04:52 (Cowork):** the first paragraph below is wrong about the cause. Code A's item 0 found
+  that 0171's read of 0162's set ran with `CB_TALK_SEED=1 CB_TALK_WHOLE=1` and 0172's reads with both off, and 12
+  flag-off reads made before the 21:01 write already give the newer replies. The talk flags moved the two rows, not
+  the cache. I accepted a confirming read that wasn't like for like. The order stands on the other grounds below
+  (the asker's words on disk, name links made by one person's turns, reads on a shared folder), not on those two
+  rows.
 0172 found that two talk replies on 0162's set moved between 0171's read (19:57) and 0172's (21:56) with no code on
 their path changed. The only change in the shared data folder between the two was the shared Wikidata cache: 12 new
 entries and the name table `_links.json`, written at 21:01 by 0172's own two-session reads, which fetched for their
