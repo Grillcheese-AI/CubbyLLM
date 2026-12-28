@@ -1,0 +1,174 @@
+"""cubby_serve/session_places.py -- order 0172, item 0: where everything a turn writes lives, so that each API session
+(``CB_API_ROLES=1``, `api_sessions`) is its own. Nothing here acts: it is the inventory, and
+`tests/serve/test_session_places_0172.py` fails on any write the code makes that it does not place, or on a place
+that no longer matches the code.
+
+The places:
+- ``conversation``: each session's own (`api_sessions.CONVERSATION`, swapped in for its turn).
+- ``mood``: its company's or user's (`api_sessions.MOOD`, Nick, 2026-11-13).
+- ``turn``: written fresh in every turn before anything reads it; nothing carries to the next turn.
+- ``boot``: set at boot, by a mount, or by the owner's own tools; an API turn never writes it.
+- ``shared``: one for every session, on purpose (the reason says why).
+- ``mistaken``: shared by mistake. Order 0172 moves it into the conversation once Cowork rules on each.
+- ``learned``: what Cubby learns from people (a taught fact, an episode, the striatum's values). Shared today; it is
+  to be the owner's own (the user signed in, else the session), one setting per store, until Nick rules on sharing it
+  (Cowork, 2026-12-27 20:28).
+
+Wired: STANDALONE (the inventory; its test reads it).
+"""
+from __future__ import annotations
+
+__wiring__ = "STANDALONE"
+
+PLACES = ("conversation", "mood", "turn", "boot", "shared", "mistaken", "learned")
+_STAGES = "CB_STAGE_TIMES wraps the method once (stage_times.mount_chat)"
+_BOOT = "set when the chat is built or the server boots"
+
+# what is written on the chat (`CubbyChat`, `ChatState`), by any module
+CHAT = {
+    "history": ("conversation", "the exchange the seat sees and the replies are ranked against"),
+    "_seen_vocab": ("conversation", "the words this user has used (the appraisal's novelty)"),
+    "last_choice": ("conversation", "how the last reply was chosen"),
+    "last_rejection": ("conversation", "what the last turn's filter refused"),
+    "talk_mode": ("conversation", "the mode this user set (order 0118)"),
+    "_novelty_seen": ("conversation", "the novelty this conversation brings (0079; order 0171 found it shared)"),
+    "chem": ("mood", "the hormone ODE"),
+    "afferent": ("mood", "the user's state as read"),
+    "state": ("mood", "the hormones the turn reads"),
+    "signals": ("mood", "the last appraisal"),
+    "rules": ("turn", "rule_api sets the session's rule stack for its turn and restores the old one after"),
+    "turn_rules": ("turn", "built by every candidates call, read in the same chat turn"),
+    "_said_back": ("turn", "set with turn_rules and read only beside it"),
+    "_said_lang": ("turn", "set by every candidates call"),
+    "_seed_draw": ("turn", "talk_seed.new_turn starts it at every turn (CB_TALK_SEED)"),
+    "talk_dropped": ("turn", "talk_whole.new_turn starts it at every turn (CB_TALK_WHOLE)"),
+    "last_draws": ("turn", "rewritten by every draw; the record reads it after the turn"),
+    "turn_facts": ("turn", "the brain sets it before a talk turn and clears it after"),
+    "_rule_vm": ("shared", "the VM session that checks rules, opened once; it keeps no turn's words"),
+    "_turns": ("mistaken", "the talk seed counts every draw since boot, so one user's traffic moves another's "
+                           "reply (CB_TALK_SEED replaces it, but only under its flag)"),
+    "_care_high": ("mistaken", "CB_CHAT_CARE: one turn's high distress stays for every session"),
+    "facts_kept": ("mistaken", "CB_TALK_FORMAT=2: one session's spoken facts reach another's prompt; it only grows"),
+    "watch": ("mistaken", "CB_EYE: the owner's video record, on the one chat"),
+    "watch_lines": ("mistaken", "CB_EYE: the owner's video lines reach every session's talk prompt"),
+    **{k: ("boot", _BOOT) for k in ("emitter", "facts", "grounded", "exe", "appraiser", "max_new_tokens",
+                                    "n_candidates", "casual_fallback", "history_turns")},
+    **{k: ("boot", _STAGES) for k in ("candidates", "mediate", "_guard", "with_history", "talk_context")},
+}
+
+# what is written on the brain (`CubbyBrain`, `BrainRoute`, its cortices), by any module
+BRAIN = {
+    "events": ("shared", "the event feed; GET /events is audit-only (audience.AUDIT_PATHS)"),
+    "_event_i": ("shared", "the event feed's counter"),
+    "_rule_store": ("shared", "the store of sessions and rule books; each session's own is inside it"),
+    "lookup_offer": ("mistaken", "CB_ASK_COMMANDS: one session's offer to look something up is taken by "
+                                 "another session's 'yes', which asks the first one's question"),
+    "worlds": ("learned", "mounted at boot; a fact one user teaches (the memory cortex) joins them for everyone"),
+    "outcome_striatum": ("learned", "CB_MOOD_OUTCOMES: learns from every session's outcomes"),
+    "_snn_inlet": ("learned", "CB_SNN_INPUT: its neurons; CB_UNIT_SURVIVAL feeds them from every session's turns"),
+    "watches": ("boot", "the owner's watch jobs (CB_EYE)"),
+    **{k: ("boot", _BOOT) for k in (
+        "emitter", "facts", "exe", "route_tau", "oracle", "store_texts", "chat", "mediate_chat",
+        "reason", "memory", "cortices", "_observers", "k_facts", "tau_vm", "tau_ret", "ask_loop", "board", "auth",
+        "news_archive", "board_chat", "pac_live", "warm", "boot_steps", "harness", "_harness_wired", "laws",
+        "ledger", "plugins", "napper", "practice", "route_seat")},
+    **{k: ("boot", _STAGES) for k in ("_stage_times_chat", "sense", "route")},
+}
+
+# what the objects a served brain holds write on themselves outside __init__ (the ask loop, the harness, the seats,
+# the stores, the learners), as "Class.attr"; `HELD_CLASSES` are the classes the test scans
+_CNT = "a counter"
+_STORE = "the store: what the sources gave, and what a user teaches (learned, under the brain's worlds)"
+_FETCHED = "facts fetched from the sources join the loop's world: the same knowledge for every asker"
+_LEARNS = "the ask loop's (0083) and the outcomes' (0127) learning, from every session's turns"
+HELD = {
+    "AskLoop._graph": ("turn", "set and cleared within one ask"),
+    "AskLoop.calls": ("shared", _CNT),
+    **{f"{c}.{a}": ("shared", _FETCHED) for c in ("AskDated", "AskRelation") for a in ("known", "world")},
+    "AskMemory._forms": ("shared", "a cache of word forms"),
+    **{f"AskMemory.{a}": ("boot", "loaded at boot (load_held, load_learned)") for a in ("contested", "known", "world")},
+    "AskMemory.history": ("mistaken", "every record (the sleep cycle's input); feedback takes a record by its id "
+                                      "from any session (Cowork 20:28: found only from the session that made it)"),
+    **{f"FactStore.{a}": ("shared", _STORE) for a in ("_M", "_post", "_rows", "_seen", "index", "texts")},
+    **{f"CapsuleStore.{a}": ("shared", _STORE) for a in ("_book", "_codes", "_gbook", "last_refusal", "ledger", "meta",
+                                                         "provenance")},
+    **{f"ContextualEmitter.{a}": ("boot", "the owner's adapter tools (register, promote, reject)")
+       for a in ("adapters", "candidates", "history")},
+    "ContextualEmitter.calls": ("shared", _CNT),
+    "ContextualEmitter.fallbacks": ("shared", _CNT),
+    "ContextualEmitter.last": ("turn", "rewritten by every emit"),
+    **{f"Cubby450mTrunk.{a}": ("boot", "loaded on first use, or an adapter mounted") for a in (
+        "_eos", "_grilly", "_model", "_tk", "_weights", "_wrapped", "route", "adapter_dirs")},
+    "Cubby450mTrunk._role": ("turn", "the adapter in use for this emit"),
+    "Cubby450mTrunk.swaps": ("shared", _CNT),
+    "Cubby450mTrunk.steps": ("shared", _CNT),
+    "FastAppraiser.last": ("turn", "rewritten by every read"),
+    "BoardChatStore._turns": ("boot", "the board's (the owner's) chat log"),
+    "Harness._n": ("shared", _CNT),
+    "Harness.turns": ("shared", "each turn's row, read by its own turn id"),
+    "Harness._spoken": ("shared", "the turn ids spoken, each once"),
+    **{f"Harness.{a}": ("boot", "the harness's boot and recovery") for a in ("generation", "stores", "serving",
+                                                                             "interrupted")},
+    **{f"HarnessNight.{a}": ("boot", "the night's") for a in ("generation", "stores")},
+    **{f"Ledger.{a}": ("shared", "the record") for a in ("entries", "seen")},
+    **{f"Napper.{a}": ("shared", "the server's idle clock and nap log") for a in (
+        "_night_since", "_stop", "_thread", "last", "log", "napping", "nights", "turns")},
+    **{f"RuleStore.{a}": ("shared", "the store of sessions and rule books") for a in ("books", "sessions")},
+    "ToolRegistry._n_proposals": ("shared", _CNT),
+    "ToolRegistry.quarantine": ("shared", "a tool that failed is held for every session (the harness's safety)"),
+    **{f"ToolRegistry.{a}": ("boot", "declared at boot") for a in ("tools", "vm_modules")},
+    "Hippocampus.episodes": ("learned", "CB_ASK_MEMORY_WRITE: a chain certified for one asker is recalled for others"),
+    "Striatum._rng": ("boot", "seeded once"),
+    **{f"Striatum.{a}": ("learned", _LEARNS) for a in ("expected", "n", "recent", "trace")},
+    "Inlet.fired": ("turn", "the neurons that fired on this turn"),
+}
+HELD_CLASSES = sorted({k.split(".")[0] for k in HELD} | {"AskProfile", "AskRecall", "ReasoningCortex", "MemoryCortex",
+                                                         "Cubby450mEmitter", "Proposer"})
+
+# module-level state a function writes (a `global` rebound, or a module-level container changed), as "path:name"
+_TABLE = "a table loaded once"
+_CACHE = "a cache: the same input gives the same output"
+MODULE = {
+    **{f"cubby_serve/board/api.py:{n}": ("shared", "the board's caches") for n in ("_cache", "_rx", "_refreshing")},
+    "cubby_serve/board/store_client.py:_client": ("boot", "the board's store client"),
+    "cubby_serve/client_mode.py:STATE": ("boot", "the brain, kept at boot"),
+    "cubby_serve/egress.py:S": ("shared", "the egress guard's counts and its ledger"),
+    "cubby_serve/egress.py:_orig": ("boot", "the guard's install"),
+    "cubby_serve/events.py:_LOOP_RING": ("shared", "the loop's event ring; /loop/stream is audit-only"),
+    "cubby_serve/events.py:_LOOP_WIRED": ("boot", "wired once"),
+    "cubby_serve/lab.py:_BODY": ("boot", "the lab page's series (the owner's)"),
+    "cubbyllm/affect/stress_budget.py:_chem": ("mistaken", "points at the last turn's chemistry between turns "
+                                                           "(Cowork 20:28: set from the turn's own mood, cleared after)"),
+    "cubbyllm/local_paths.py:_cache": ("boot", "the local paths, read once"),
+    "cubbyllm/model/vocab/fused_ce.py:_FN": ("boot", "training only"),
+    "cubbyllm/ops/grilly_gif.py:_WARNED": ("shared", "a warning said once"),
+    "cubbyllm/reasoning/events.py:_sinks": ("boot", "the event sinks, added at boot"),
+    "cubbyllm/reasoning/math_render.py:_AT": ("turn", "cleared at each use"),
+    "cubbyllm/reasoning/math_turn.py:_LOCAL": ("shared", "the maths helper's VM session, opened once"),
+    "cubbyllm/sources/wikidata_parallel.py:_pool": ("boot", "the fetch workers"),
+    "cubbyllm/speech/vault.py:KEY_FILE": ("boot", "the vault's key file"),
+    **{f"cubbyllm/reasoning/{f}:{n}": ("shared", _CNT) for f, n in (("place_relation.py", "TOTAL"),
+                                                                     ("place_subject.py", "TOTAL"))},
+    **{f"cubbyllm/reasoning/{f}:LAST": ("turn", "cleared at each call") for f in ("place_relation.py",
+                                                                                   "place_subject.py")},
+    **{k: ("shared", _TABLE) for k in (
+        "cubbyllm/affect/choosing.py:_NEUTRAL", "cubbyllm/affect/feeling.py:_PLUTCHIK",
+        "cubbyllm/reasoning/event_wordings.py:_VOCAB", "cubbyllm/reasoning/fact_route.py:_PROPS",
+        "cubbyllm/reasoning/place_relation.py:_TABLE", "cubbyllm/reasoning/place_subject.py:_REL",
+        "cubbyllm/reasoning/statement_time.py:_FR_WORDS", "cubbyllm/speech/reply_lang.py:_facts",
+        "cubbyllm/worlds/firm/words.py:_OFFICE", "cubbyllm/worlds/wiki_dates.py:_PROPS",
+        "cubbyllm/worlds/book_source.py:_FORMS_ONE")},
+    **{k: ("shared", _CACHE) for k in (
+        "cubbyllm/cascades/hooks.py:_gaz", "cubbyllm/emit/plan_trie.py:_CACHE",
+        "cubbyllm/reasoning/learn.py:_TAKES_RELATIONS", "cubbyllm/reasoning/plan_verify.py:_WORD_CACHE",
+        "cubbyllm/reasoning/worlds_agree.py:_SINGLE", "cubbyllm/speech/view_grammar.py:_RX")},
+}
+
+
+def place(table: dict, key: str) -> str | None:
+    """The place of `key` in `table` (one of `PLACES`), or None when it is not placed."""
+    got = table.get(key)
+    return got[0] if got else None
+
+
+__all__ = ["BRAIN", "CHAT", "HELD", "HELD_CLASSES", "MODULE", "PLACES", "place"]
