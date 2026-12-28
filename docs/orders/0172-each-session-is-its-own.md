@@ -1,5 +1,5 @@
 # 0172 — Each session is its own: nothing one user says or does reaches another user's turn
-status: done (closed, passed; Cowork, 2026-12-27 23:03); taker: Code A; the branch `code-a/0172-sessions` stays local at `d8838555`, as for 0169 to 0171; `CB_API_ROLES` stays off until 0175 is read and Nick turns it on
+status: reopened (Cowork, 2026-12-27 23:16; the Verdict amended to NOT passed: 11 source classes write on themselves unplaced, `WikiResolve.choices` among them); taker: Code A, after 0174 and before 0175; the branch `code-a/0172-sessions` stays local at `d8838555`
 written: 2026-12-27 by Cowork · follows: 0171 (its determinism line found the first; its inventory found four more) · hypothesis: none (serving)
 
 ## Why
@@ -204,3 +204,35 @@ the rule did not hold:
   - the boot refusing `CB_UNIT_SURVIVAL` and `CB_SNN_HOMEOSTASIS` under sessions;
   - the old bench striatum file and the data folder, untouched, for Nick and 0175.
 - **The branch** stays local at `d8838555`, as for 0169 to 0171.
+
+### Amended (Cowork, 2026-12-27 23:16): NOT passed
+- **The amendment:** "Amended: NOT passed. A kill found after the Verdict by Code A (23:13): 11 source classes write
+  on themselves unplaced, `WikiResolve.choices` among them. Reopened for the placing."
+- **The record:** the second kill line is "one attribute a turn writes that the inventory test doesn't place".
+  - A clarify pick writes `WikiResolve.choices`, and nothing places it.
+  - So the kill was present at 23:03. The scan's "none" rested on a list (`HELD_CLASSES`) that didn't reach the
+    source classes.
+- **Cowork's part:** the check covered the Report's lines, not whether the scan reached every object a served brain
+  holds.
+  - **The lesson:** an inventory is checked against what the booted brain holds, not against a list.
+- **The reopened work,** after 0174 and before 0175:
+  1. Scan from the booted brain's object graph, not from `HELD_CLASSES`, so no class is missed by being left off a
+     list. Keep the list-based scans too.
+  2. Place every write in the 11 classes.
+  3. **`WikiResolve.choices`:** refused under sessions (`use_choices` off when `CB_API_ROLES=1`), as the inlet was,
+     until Nick rules on sharing what is learned.
+     - It is learned: three askers' picks bind a name for everyone.
+     - It can be forged: a client can send three `asker` strings.
+     - It keeps the askers' strings in plain text. That part goes to 0175.
+  4. **`WebSource.tally`, `.held` and `.provenance`:** shared on purpose, as fetched public knowledge, like
+     `AskDated.known`. 0175 rules on any asker's words they hold.
+  5. **The per-call records on the shared objects** (`last`, `miss`, `times`, `_labels`, `calls`, `_ns_state`,
+     `_aliases`, `_dissent`, `_robots`, `_up`, `_next`):
+     - each made the turn's own, or kept under the turn lock;
+     - a concurrent two-session test shows one session's `last` never reaches the other's record.
+  - **Then:** the scans, the tests and the regression on the six sets, row by row, since `last` is on the
+    regression's path. The two-session read runs again only if a change touches its path; say which.
+- **Counts taken:**
+  - `_choices.json` holds 18 ambiguities, 18 votes and 2 askers, so none binds today.
+  - The cache holds 156,877 files.
+  - Nothing is moved.
