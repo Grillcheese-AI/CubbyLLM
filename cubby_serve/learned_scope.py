@@ -16,6 +16,9 @@ The stores:
   Their own is a fork of the one mounted at boot, made at their first turn.
 - ``ask_striatum``: the ask loop's striatum, forked the same way.
 - ``outcomes``: the mood's striatum (``CB_MOOD_OUTCOMES=1``). Their own starts empty.
+- what the ask loop **fetches** (under ``facts``' scope, 0172 reopened): their own is an overlay of the loop's world
+  (`cubby_serve/owner_world.py`), empty at their first turn. Their turns read both and write to theirs, so a fact
+  whose subject is how they spelled a name never reaches the shared world.
 
 What an owner's stores learn stays in this server's memory, for the last `MAX_OWNERS` owners. While ``episodes`` is
 not shared, the night (`sleep.py`) and the naps' practice learn only from records made outside an API session
@@ -138,6 +141,14 @@ def scoped(brain, sid: str | None, s, held: OrderedDict):
                 _put(held, "facts", fk, own)
             return brain.worlds[name]
         brain._own_world = own_world
+    if fk is not None and getattr(loop, "world", None) is not None:   # 0172: what the turn fetches, the owner's own
+        from cubby_serve.owner_world import overlay
+        got = _get(held, "fetched", fk)
+        if got is None or got.base is not loop.world:
+            got = overlay(loop.world)
+            _put(held, "fetched", fk, got)
+        saved["world"] = loop.world
+        loop.world = got
     for store, attr in _LOOP:
         k = key(store, sid, s)
         if k is not None and getattr(loop, attr, None) is not None:
@@ -162,6 +173,8 @@ def scoped(brain, sid: str | None, s, held: OrderedDict):
         if "worlds" in saved:
             brain.worlds = saved["worlds"]
             del brain._own_world
+        if "world" in saved:
+            loop.world = saved["world"]
         for _store, attr in _LOOP:
             if attr in saved:
                 setattr(loop, attr, saved[attr])

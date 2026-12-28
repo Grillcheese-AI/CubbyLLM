@@ -89,8 +89,11 @@ _INLET = ("the inlet's balance, moved by every turn: refused at boot with sessio
           "until Nick rules on sharing what is learned")
 # the stores, the learners), as "Class.attr"; `HELD_CLASSES` are the classes the test scans
 _CNT = "a counter"
-_STORE = "the store: what the sources gave, and what a user teaches (learned, under the brain's worlds)"
-_FETCHED = "facts fetched from the sources join the loop's world: the same knowledge for every asker"
+_STORE = ("the shared world: what the sources gave outside sessions; with sessions a turn writes its owner's overlay "
+          "(owner_world) and its owner's fork of the worlds they teach into (learned_scope 'facts')")
+_FETCHED = "relations the sources name (never the asker's words: tests/serve/test_store_text_0172.py), for every asker"
+_OVERLAY = ("with sessions, the owner's overlay of the loop's world (owner_world): what their turns fetch, a fact's "
+            "subject spelled as they spelled it, is theirs; the shared world behind changes only outside sessions")
 _LEARNS = "the ask loop's (0083) and the outcomes' (0127) learning: under sessions, the owner's own (learned_scope)"
 _CALL = "a per-call record, rewritten by every call and read after it in the same request (the turn lock, 0172)"
 _CACHE_OF = "a cache of what a public service said (a label, robots.txt, a claim's dissent): the same for every asker"
@@ -99,7 +102,10 @@ _MOOD_OWN = "the mood's own object: api_sessions.new_mood builds one for each co
 HELD = {
     "AskLoop._graph": ("turn", "set and cleared within one ask"),
     "AskLoop.calls": ("shared", _CNT),
-    **{f"{c}.{a}": ("shared", _FETCHED) for c in ("AskDated", "AskRelation") for a in ("known", "world")},
+    **{f"{c}.known": ("shared", _FETCHED) for c in ("AskDated", "AskRelation")},
+    **{f"{c}.world": ("learned", _OVERLAY) for c in ("AskDated", "AskRelation", "AskLoop")},
+    "OverlayIndex._reused": ("learned", _OVERLAY),
+    "OverlayFacts.own": ("learned", _OVERLAY),
     "AskMemory._forms": ("shared", "a cache of word forms"),
     **{f"AskMemory.{a}": ("boot", "loaded at boot (load_held, load_learned)") for a in ("contested", "known", "world")},
     "AskMemory.history": ("shared", "every record (the sleep cycle's input); one kept in an API session's turn "
