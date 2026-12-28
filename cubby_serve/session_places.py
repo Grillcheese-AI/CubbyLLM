@@ -186,6 +186,8 @@ HELD = {
     **{f"Pin.{a}": ("shared", "a pinned read's verdicts on the cache files it opened, and their counts (0175 "
                              "item 3): file names and hashes, no asker's words; bench reads only")
        for a in ("verdicts", "counts")},
+    "Pin.row": ("shared", "a pinned read's live fetches for the row being read, as a request's keyed id and a body's "
+                          "hash (0175, Cowork's rule on live misses): no asker's words; bench reads only"),
     "Keyed.memory": ("learned", "with sessions, the owner's own searches, in memory (learned_scope.scoped, 0175)"),
     **{f"{c}.{a}": ("learned", "with sessions, the owner's own name links, web tally, provenance and held set, in "
                                "memory over the shared ones (learned_scope.scoped, 0175)")
