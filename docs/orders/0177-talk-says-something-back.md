@@ -1,5 +1,5 @@
 # 0177 — Talk says something back, not the same thing: a remark gets a reply, not an echo
-status: in progress (Code A, 2026-12-28: built and counted before the freeze, `af9af1af` on `code-a/0177-echo`, local; next: Cowork sets the floors and draws the held set); taker: Code A
+status: in progress (Code A, 2026-12-28: floors recounted with the language, held set built, `bfeb77ca` on `code-a/0177-echo`, local; next: Cowork checks and says go for the held read); taker: Code A
 written: 2026-12-28 by Cowork · follows: 0173 (its one missed line: talk_ctl_fr) and 0171 (greetings said back) · hypothesis: none yet (the count first)
 
 ## Why
@@ -227,3 +227,31 @@ written: 2026-12-28 by Cowork · follows: 0173 (its one missed line: talk_ctl_fr
   - the floors: 13, 14, 12, 13 on 20 a class, or another held size;
   - whether the near echo the character measure finds should count;
   - the 6 extra replies in the other language.
+
+### The floors with the turn's language, and the held set (Code A, 2026-12-28)
+- **The rule** (Cowork, 14:00; written after the count's rows were seen): the floor counts a reply that is neither
+  an echo nor a stock line, **in the turn's language**. Greetings answered in kind count. The near echo that only
+  the character measure finds is reported, not floored.
+- **Recounted** from cnt0177's three reads, no new read
+  ([cnt0177_score0177_lang_2026-12-28.json](../../validation/logs/cnt0177_score0177_lang_2026-12-28.json)), by
+  distinct turn. Commit `9b3b12ab`; the floors are in `score_0177.FLOORS`.
+
+  | class | fix on (each arm) | control | floor of 20 |
+  |---|---:|---:|---:|
+  | `talk_ctl_en` | 35/40 | 24 | 12 |
+  | `talk_ctl_fr` | 38/40 | 25 | 13 |
+  | `talk_hi_en` | 27/35 | 27 | 10 |
+  | `talk_hi_fr` | 28/35 | 20 | 11 |
+  | `talk_thanks_en` / `_fr` | 6/8, 7/8 | 4, 4 | reported |
+
+  - English greetings gain nothing over the control once the language counts (27 against 27). Their echoes became
+    replies in French.
+- **The held set** (`bfeb77ca`): `validation/data/held_0177.jsonl`, 144 rows, sha256
+  `cf78f3f861327b58893ffcf0218bb5e4e216c8e4c5efa79005384cbeb2c1d76b`.
+  - **The rows:** Cowork's 104, byte for byte. 40 controls: 0170's four wordings, 10 each, salt `6081e0d3e18b4de5`.
+    Their subjects are in no earlier set: 0 by qid, 0 by subject, 0 by name in an earlier text, across 45 sets
+    including 0173's held set and 0177's count set.
+  - **The grep** of this worktree's untracked and ignored files (1,267), and of the reads set aside, for the set's
+    lines and their JSON-escaped forms: 0. The check finds all 144 lines in the set itself.
+  - **One tracked binary:** `validation/logs/_worlds_smoke/fiction/fiction.sqlite`, an old smoke store on master
+    from `3c24172b`, holds "Greetings!" inside a book's text.
