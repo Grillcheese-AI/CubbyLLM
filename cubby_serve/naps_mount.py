@@ -23,6 +23,8 @@ import os
 import pathlib
 import time
 
+from cubby_serve.learned_scope import shared_record
+
 __wiring__ = "WIRED"
 
 
@@ -69,7 +71,7 @@ def mount(brain, args, log=print):
         if state["day"] != time.strftime("%Y-%m-%d"):         # a new day: yesterday's practised set is closed
             state["day"] = time.strftime("%Y-%m-%d")
             pr.done.clear()
-        return pr.work(today(history))
+        return pr.work([r for r in today(history) if shared_record(r)])   # order 0172: no session's question
 
     def night():
         h = getattr(brain, "harness", None)
@@ -80,7 +82,7 @@ def mount(brain, args, log=print):
         if not day:
             return {"skipped": "no records"}
         out = pathlib.Path(args.learned).parent if getattr(args, "learned", None) else history.with_name("sleep")
-        return sleep.sleep(day, out)
+        return sleep.sleep(day, out, keep=shared_record)
 
     from cubbyllm.reasoning import nap_warmup
     if nap_warmup.on():                                 # step 1b (CB_NAP_WARMUP=1): the first nap stops like the others

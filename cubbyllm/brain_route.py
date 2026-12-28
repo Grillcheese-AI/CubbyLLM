@@ -29,6 +29,13 @@ class BrainRoute:
     def lookup_offer(self, value) -> None:
         self.chat.lookup_offer = value
 
+    def learn_world(self, name: str):
+        """The world a taught fact goes into: the routed one. Under an API session whose taught facts are its owner's
+        own, the owner's own fork of it, which the session layer hands in for the turn (``_own_world``, order 0172,
+        `cubby_serve.learned_scope`)."""
+        own = getattr(self, "_own_world", None)
+        return own(name) if own is not None else self.worlds[name]
+
     # ── the thalamus: what needs FACTS, and what does not ───────────────────
     # Owner's shape (2026-09-02): input neurons (sense) -> THALAMUS (this) ->
     # the routed cortex -> CubbyTalk (the LLM speaks) -> routed again -> the

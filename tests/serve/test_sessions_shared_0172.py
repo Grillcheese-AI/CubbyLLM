@@ -7,10 +7,13 @@ from __future__ import annotations
 import json
 import pathlib
 import sys
+from collections import OrderedDict
+from contextlib import contextmanager
 
 import pytest
 
 from cubby_serve import api_sessions as A
+from cubby_serve import learned_scope as S
 
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
 from test_session_places_live_0172 import Seat, build  # noqa: E402  (the live check's fake seat and brain)
@@ -34,13 +37,16 @@ class Recorder(Seat):
         return super().emit_samples(prompt, n, max_new_tokens, system, **kw)
 
 
-def _two(monkeypatch):
+def _two(monkeypatch, tenant=None):
     brain = build(monkeypatch)
     brain.chat.emitter = brain.emitter = Recorder()
-    moods, sessions = {}, {"a": A.Session("ana", None), "b": A.Session("bo", None)}
+    moods, held = {}, OrderedDict()
+    sessions = {"a": A.Session("ana", tenant), "b": A.Session("bo", tenant)}
 
-    def within(sid):
-        return A.swapped(brain.chat, sid, sessions[sid], moods)
+    @contextmanager
+    def within(sid):                                                     # what rule_api's turn swaps in
+        with A.swapped(brain.chat, sid, sessions[sid], moods), S.scoped(brain, sid, sessions[sid], held):
+            yield
 
     def say(sid, text):
         with within(sid):
@@ -205,14 +211,33 @@ def test_the_stress_budget_does_not_point_at_the_last_turns_chemistry(two):
     assert stress_budget.current() is None
 
 
-@pytest.mark.xfail(strict=True, reason=TODAY)
+FACT = "Quuxville is the capital of Fnordovia"
+
+
 def test_a_fact_one_person_teaches_is_not_anothers(two):
-    _, say, _ = two
-    assert say("a", "Quuxville is the capital of Fnordovia")["learn"]["accepted"]
-    assert say("b", "Quuxville is the capital of Fnordovia")["learn"]["reason"] != "duplicate"
+    brain, say, _ = two
+    base = brain.worlds["facts"]
+    assert say("a", FACT)["learn"]["accepted"]
+    assert FACT not in base                                              # the world everyone reads is untouched
+    assert say("b", FACT)["learn"]["accepted"]                           # B teaches it afresh, into B's own
+    assert say("a", FACT)["learn"]["reason"] == "duplicate"              # A's own still holds it
+    assert FACT not in base and brain.worlds["facts"] is base            # and the brain has its own world back
 
 
-@pytest.mark.xfail(strict=True, reason=TODAY)
+def test_a_company_scope_shares_within_the_company(monkeypatch):
+    monkeypatch.setitem(S.SCOPE, "facts", "company")
+    _, say, _ = _two(monkeypatch, tenant="acme")
+    assert say("a", FACT)["learn"]["accepted"]
+    assert say("b", FACT)["learn"]["reason"] == "duplicate"              # a colleague's teaching, on that setting
+
+
+def test_the_shared_scope_is_as_before(monkeypatch):
+    monkeypatch.setitem(S.SCOPE, "facts", "shared")
+    brain, say, _ = _two(monkeypatch)
+    assert say("a", FACT)["learn"]["accepted"] and FACT in brain.worlds["facts"]
+    assert say("b", FACT)["learn"]["reason"] == "duplicate"
+
+
 def test_one_persons_outcomes_do_not_move_anothers_striatum(two):
     from cubbyllm.affect import outcomes
     brain, say, within = two
@@ -220,6 +245,9 @@ def test_one_persons_outcomes_do_not_move_anothers_striatum(two):
         say("a", "what is the capital of germany?")
     with within("b"):
         assert not outcomes.striatum_of(brain).n
+    with within("a"):                                                    # A's own moved
+        assert sum(outcomes.striatum_of(brain).n.values()) == 2
+    assert "outcome_striatum" not in vars(brain)                         # the brain's own: none made
 
 
 def test_the_striatum_stores_no_text():

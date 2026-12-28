@@ -198,7 +198,7 @@ class CubbyBrain(BrainRoute):
                                     rejected=[], feedback=feedback)
             rec["kind"] = "help"
         elif cortex == "memory":
-            world = self.worlds[route.get("world", "facts")]
+            world = self.learn_world(route.get("world", "facts"))
             learn = self.memory.learn(user_text, route["fact"], world)
             self.trace("learn", fact=learn["fact"], accepted=learn["accepted"],
                        reason=learn["reason"], vm_written=learn["vm_written"])

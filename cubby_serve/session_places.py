@@ -11,9 +11,9 @@ The places:
 - ``shared``: one for every session, on purpose (the reason says why).
 - ``mistaken``: shared by mistake. Order 0172 moved each one it found to its place; a write placed here fails
   the inventory's test until it is fixed.
-- ``learned``: what Cubby learns from people (a taught fact, an episode, the striatum's values). Shared today; it is
-  to be the owner's own (the user signed in, else the session), one setting per store, until Nick rules on sharing it
-  (Cowork, 2026-12-27 20:28).
+- ``learned``: what Cubby learns from people (a taught fact, an episode, the striatum's values). Each store is in the
+  scope its setting names (`learned_scope.SCOPE`): by default the owner's own, the user signed in, else the session
+  (Cowork, 2026-12-27 20:28), swapped in for the owner's turns.
 
 Wired: STANDALONE (the inventory; its test reads it).
 """
@@ -66,8 +66,11 @@ BRAIN = {
     "_rule_store": ("shared", "the store of sessions and rule books; each session's own is inside it"),
     "lookup_offer": ("conversation", "a property since order 0172, kept on the chat in its conversation (one "
                                      "session's offer was taken by another's 'yes')"),
-    "worlds": ("learned", "mounted at boot; a fact one user teaches (the memory cortex) joins them for everyone"),
-    "outcome_striatum": ("learned", "CB_MOOD_OUTCOMES: learns from every session's outcomes"),
+    "worlds": ("learned", "mounted at boot; a session's turn reads its owner's, with their own fork of the world "
+                          "they teach into (learned_scope 'facts')"),
+    "outcome_striatum": ("learned", "CB_MOOD_OUTCOMES: a session's turn moves its owner's own (learned_scope "
+                                    "'outcomes')"),
+    "_own_world": ("turn", "learned_scope hands it in for a session's turn and takes it off after (order 0172)"),
     "_snn_inlet": ("learned", "CB_SNN_INPUT: its neurons; CB_UNIT_SURVIVAL feeds them from every session's turns"),
     "watches": ("boot", "the owner's watch jobs (CB_EYE)"),
     **{k: ("boot", _BOOT) for k in (
@@ -83,7 +86,7 @@ BRAIN = {
 _CNT = "a counter"
 _STORE = "the store: what the sources gave, and what a user teaches (learned, under the brain's worlds)"
 _FETCHED = "facts fetched from the sources join the loop's world: the same knowledge for every asker"
-_LEARNS = "the ask loop's (0083) and the outcomes' (0127) learning, from every session's turns"
+_LEARNS = "the ask loop's (0083) and the outcomes' (0127) learning: under sessions, the owner's own (learned_scope)"
 HELD = {
     "AskLoop._graph": ("turn", "set and cleared within one ask"),
     "AskLoop.calls": ("shared", _CNT),
@@ -94,8 +97,10 @@ HELD = {
                                     "carries it, and feedback finds it only from that session (order 0172)"),
     "AskLoop.turn_session": ("turn", "rule_api sets the session for its turn and clears it after (order 0172)"),
     "AskLoop.fallbacks": ("turn", "set aside for an opinion's ask and put back (CubbyBrain._opinion_facts)"),
-    **{f"AskLoop.{a}": ("boot", "mounted at boot (ask_recall.mount, stage_times.mount)") for a in (
-        "hippocampus", "striatum", "_stage_times", "profile", "paraphrase", "_run_fn", "_checked", "_walk_setup")},
+    **{f"AskLoop.{a}": ("learned", "mounted at boot (ask_recall.mount); a session's turn gets its owner's own fork "
+                                   "(learned_scope 'episodes', 'ask_striatum')") for a in ("hippocampus", "striatum")},
+    **{f"AskLoop.{a}": ("boot", "mounted at boot (stage_times.mount)") for a in (
+        "_stage_times", "profile", "paraphrase", "_run_fn", "_checked", "_walk_setup")},
     **{f"FactStore.{a}": ("shared", _STORE) for a in ("_M", "_post", "_rows", "_seen", "index", "texts")},
     **{f"CapsuleStore.{a}": ("shared", _STORE) for a in ("_book", "_codes", "_gbook", "last_refusal", "ledger", "meta",
                                                          "provenance")},
@@ -124,7 +129,8 @@ HELD = {
     "ToolRegistry._n_proposals": ("shared", _CNT),
     "ToolRegistry.quarantine": ("shared", "a tool that failed is held for every session (the harness's safety)"),
     **{f"ToolRegistry.{a}": ("boot", "declared at boot") for a in ("tools", "vm_modules")},
-    "Hippocampus.episodes": ("learned", "CB_ASK_MEMORY_WRITE: a chain certified for one asker is recalled for others"),
+    "Hippocampus.episodes": ("learned", "CB_ASK_MEMORY_WRITE: a chain certified for an asker; under sessions, in "
+                                        "their owner's own fork (learned_scope)"),
     "Striatum._rng": ("boot", "seeded once"),
     **{f"Striatum.{a}": ("learned", _LEARNS) for a in ("expected", "n", "recent", "trace")},
     "Inlet.fired": ("turn", "the neurons that fired on this turn"),

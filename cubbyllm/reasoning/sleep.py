@@ -139,9 +139,10 @@ class DayRecord:
     class_walk: str | None = None               # a class_mismatch: would the walk up "located in" have reached it (0047)
 
 
-def load_day(path: str | pathlib.Path) -> list[DayRecord]:
+def load_day(path: str | pathlib.Path, keep=None) -> list[DayRecord]:
     """The ask loop's history (``.jsonl``, one record a line) or a search-and-learn bench's rows
-    (``.json`` with ``rows`` and ``verified``, exp_r11's format)."""
+    (``.json`` with ``rows`` and ``verified``, exp_r11's format). `keep(record)`, given, says which history
+    records the night may learn from (order 0172: the server's `learned_scope.shared_record`)."""
     p = pathlib.Path(path)
     run = p.stem
     out: list[DayRecord] = []
@@ -150,7 +151,7 @@ def load_day(path: str | pathlib.Path) -> list[DayRecord]:
         # an asker's feedback is its own line (AskLoop.feedback), folded into the record it names; the last word wins
         said = {r["feedback_for"]: r for r in rows if "feedback_for" in r}
         for r in rows:
-            if "feedback_for" in r or r.get("user_link") or r.get("kind") == "web_report":
+            if "feedback_for" in r or r.get("user_link") or r.get("kind") == "web_report" or (keep and not keep(r)):
                 continue                                  # order 0093: the web's reports and a user's link teach nothing
             fb = said.get(r.get("id"))
             if fb:
@@ -467,13 +468,13 @@ def skills_night(records: list[DayRecord], out: pathlib.Path, night: str, ledger
 # ── the night ───────────────────────────────────────────────────────────────────────────────────────────
 def sleep(day: list[str | pathlib.Path], out: str | pathlib.Path, night: str | None = None,
           trusted: set[str] | None = None, keep_episodes: int | None = None, contains=None,
-          repo: str | pathlib.Path | None = None) -> dict:
+          repo: str | pathlib.Path | None = None, keep=None) -> dict:
     out = pathlib.Path(out)
     out.mkdir(parents=True, exist_ok=True)
     records: list[DayRecord] = []
     digests = []
     for p in day:
-        records += load_day(p)
+        records += load_day(p, keep)
         digests.append(hashlib.sha256(pathlib.Path(p).read_bytes()).hexdigest()[:16])
     night = night or _dt.date.today().isoformat()
     ledger = Ledger(out / "ledger.jsonl")

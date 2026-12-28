@@ -1,0 +1,142 @@
+"""cubby_serve/learned_scope.py -- what Cubby learns from a person, each store in its own scope (order 0172, under
+``CB_API_ROLES=1``). Cowork, 2026-12-27 20:28: "each gets the narrowest scope: the owner's own. That is the user when
+signed in, and the session when anonymous, never across people, a company included."
+
+`SCOPE` holds one setting per store, so a change of mind is a change of value, not a rebuild:
+
+- ``"owner"`` (each store's default): the person's own: the user signed in, else the session.
+- ``"company"``: a company's members share it; anyone outside a company keeps their own.
+- ``"shared"``: one store for everyone, as before order 0172.
+
+The stores:
+
+- ``facts``: the facts a person teaches (the memory cortex). Their own is a fork of the world they teach into, made at
+  their first teaching: what the world held then, and what they teach. Their later turns read it.
+- ``episodes``: the ask loop's hippocampus (``CB_ASK_MEMORY=1``; a turn writes it under ``CB_ASK_MEMORY_WRITE=1``).
+  Their own is a fork of the one mounted at boot, made at their first turn.
+- ``ask_striatum``: the ask loop's striatum, forked the same way.
+- ``outcomes``: the mood's striatum (``CB_MOOD_OUTCOMES=1``). Their own starts empty.
+
+What an owner's stores learn stays in this server's memory, for the last `MAX_OWNERS` owners. While ``episodes`` is
+not shared, the night (`sleep.py`) and the naps' practice learn only from records made outside an API session
+(`shared_record`), so no person's question is consolidated into the memory everyone reads.
+
+`scoped(brain, sid, session, held)` puts the owner's stores on the brain for the session's turn and takes them off
+after; the caller holds the turn lock. With no session, nothing changes.
+
+Wired: WIRED (`cubby_serve/rule_api.py`'s turns; `cubby_serve/naps_mount.py`'s night and practice).
+"""
+from __future__ import annotations
+
+import copy
+from collections import OrderedDict
+from contextlib import contextmanager
+
+__wiring__ = "WIRED"
+
+SCOPE = {"facts": "owner", "episodes": "owner", "ask_striatum": "owner", "outcomes": "owner"}
+SCOPES = ("owner", "company", "shared")
+MAX_OWNERS = 10_000                                     # owners whose stores are kept, as many as the sessions kept
+_LOOP = (("episodes", "hippocampus"), ("ask_striatum", "striatum"))
+_MISSING = object()
+
+
+def key(store: str, sid: str | None, s) -> tuple | None:
+    """Whose `store` a session's turn reads and writes, or None when the store is shared."""
+    scope = SCOPE[store]
+    if scope not in SCOPES:
+        raise ValueError(f"learned_scope.SCOPE[{store!r}] = {scope!r}: one of {SCOPES}")
+    if scope == "shared":
+        return None
+    if scope == "company" and s.tenant:
+        return ("company", s.tenant)
+    return ("user", s.owner) if s.owner else ("session", sid)
+
+
+def shared_record(rec: dict) -> bool:
+    """Whether the night and the naps may learn from an ask record: one made outside an API session, or any while
+    the episodes are shared."""
+    return not rec.get("session") or SCOPE["episodes"] == "shared"
+
+
+def fork(obj, *keep):
+    """A deep copy of `obj` that shares the read-only parts in `keep` (an encoder, its row vectors)."""
+    return copy.deepcopy(obj, {id(x): x for x in keep if x is not None})
+
+
+def fork_world(world):
+    """A world of the owner's own, holding every fact `world` holds; the encoder and the rows stay shared."""
+    return fork(world, getattr(world, "enc", None), getattr(world, "_M", None), getattr(world, "oracle", None),
+                *getattr(world, "_rows", ()))
+
+
+def _get(held: OrderedDict, store: str, k: tuple):
+    """`held`: owner -> {store: what that owner's turns learned}, the most recent owner last."""
+    got = held.get(k)
+    if got is None:
+        return None
+    held.move_to_end(k)
+    return got.get(store)
+
+
+def _put(held: OrderedDict, store: str, k: tuple, v) -> None:
+    held.setdefault(k, {})[store] = v
+    held.move_to_end(k)
+    while len(held) > MAX_OWNERS:
+        held.popitem(last=False)
+
+
+@contextmanager
+def scoped(brain, sid: str | None, s, held: OrderedDict):
+    if brain is None or s is None:
+        yield
+        return
+    saved, loop = {}, getattr(brain, "ask_loop", None)
+    fk = key("facts", sid, s)
+    if fk is not None and isinstance(getattr(brain, "worlds", None), dict):
+        base, own = brain.worlds, _get(held, "facts", fk) or {}
+        saved["worlds"] = base
+        brain.worlds = {**base, **own}
+
+        def own_world(name: str):
+            """The world this owner teaches `name` into: their fork of it, made now if it is the first time."""
+            if name not in own and hasattr(base.get(name), "add"):
+                own[name] = brain.worlds[name] = fork_world(base[name])
+                _put(held, "facts", fk, own)
+            return brain.worlds[name]
+        brain._own_world = own_world
+    for store, attr in _LOOP:
+        k = key(store, sid, s)
+        if k is not None and getattr(loop, attr, None) is not None:
+            got = _get(held, store, k)
+            if got is None:
+                got = fork(getattr(loop, attr), getattr(getattr(loop, attr), "word_bits", None))
+                _put(held, store, k, got)
+            saved[attr] = getattr(loop, attr)
+            setattr(loop, attr, got)
+    k = key("outcomes", sid, s)
+    if k is not None:
+        from cubbyllm.reasoning.striatum import Striatum
+        saved["outcome_striatum"] = brain.__dict__.get("outcome_striatum", _MISSING)
+        got = _get(held, "outcomes", k)
+        if got is None:
+            got = Striatum()
+            _put(held, "outcomes", k, got)
+        brain.__dict__["outcome_striatum"] = got
+    try:
+        yield
+    finally:
+        if "worlds" in saved:
+            brain.worlds = saved["worlds"]
+            del brain._own_world
+        for _store, attr in _LOOP:
+            if attr in saved:
+                setattr(loop, attr, saved[attr])
+        if "outcome_striatum" in saved:
+            if saved["outcome_striatum"] is _MISSING:
+                del brain.__dict__["outcome_striatum"]
+            else:
+                brain.__dict__["outcome_striatum"] = saved["outcome_striatum"]
+
+
+__all__ = ["MAX_OWNERS", "SCOPE", "SCOPES", "fork", "fork_world", "key", "scoped", "shared_record"]

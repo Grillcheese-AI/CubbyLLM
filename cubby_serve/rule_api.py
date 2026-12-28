@@ -40,6 +40,7 @@ import threading
 from collections import OrderedDict
 
 from cubby_serve.api_sessions import Session, swapped
+from cubby_serve.learned_scope import scoped
 from cubbyllm.speech.rule_book import RuleBook
 from cubbyllm.speech.rule_stack import RuleStack, compile_prompt
 
@@ -68,6 +69,7 @@ class RuleStore:
         self.sessions: OrderedDict = OrderedDict()
         self.clock = 0                             # the server's turns under the flag: every book's turn
         self.moods: dict = {}                      # ("company", tenant) | ("user", sub) | ("session", id) -> a mood
+        self.learned: OrderedDict = OrderedDict()  # (store, owner) -> what that owner taught (learned_scope)
 
     def book(self, key: tuple) -> RuleBook:
         if key not in self.books:
@@ -210,7 +212,7 @@ def _run(brain, store: RuleStore, session, text: str, run, audience: str) -> dic
         if loop is not None:
             loop.turn_session = sid                    # order 0172: the records this turn keeps are this session's
         try:
-            with swapped(chat, sid, s, store.moods):
+            with swapped(chat, sid, s, store.moods), scoped(brain, sid, s, store.learned):
                 rec = run(text)
         finally:
             if chat is not None:
