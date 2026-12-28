@@ -7,12 +7,16 @@ same read without them, the like-for-like control at the same commit on the same
 its ``--pin`` / ``--cache-off``. The read's meta lists every flag set (``env``) and the snapshot (``cache_pin``).
 
     <brain python> validation/bench_0173.py [--fix-off] --pin cache_pins/<manifest> --like <read.jsonl> --set <set> \
-        --out <jsonl> [--dev]
+        --out <jsonl> [--dev] [--set-sha <sha256>]
+
+``--set-sha``: the held set's hash, as pinned before the read (Cowork's go). The set is read only when its file has
+that hash; `bench_0171` would otherwise check it against the ``--like`` read's own set.
 
 Wired: STANDALONE (validation).
 """
 from __future__ import annotations
 
+import hashlib
 import os
 import pathlib
 import sys
@@ -39,14 +43,28 @@ def with_fix(env_of, on: bool):
     return env
 
 
+def held(sha: str):
+    """`bench_0171.pinned` for a held set: its file's hash must be `sha`."""
+    def pinned(path: str, dev: bool, like) -> str:
+        got = hashlib.sha256(pathlib.Path(path).read_bytes()).hexdigest()
+        if got != sha:
+            raise SystemExit(f"the set's hash {got} is not the one pinned ({sha})")
+        return got
+    return pinned
+
+
 def main(argv=None) -> int:
     argv = list(sys.argv[1:] if argv is None else argv)
     on = "--fix-off" not in argv
     argv = [x for x in argv if x != "--fix-off"]
+    if "--set-sha" in argv:
+        i = argv.index("--set-sha")
+        S.pinned = held(argv[i + 1])
+        argv = argv[:i] + argv[i + 2:]
     S.like_env = with_fix(S.like_env, on)
     S.arm_env = with_fix(S.arm_env, on)
-    held = S.holder
-    S.holder = lambda a: held(a).replace("0171 (", f"0173 (fix {'on' if on else 'off'}, ", 1)
+    named = S.holder
+    S.holder = lambda a: named(a).replace("0171 (", f"0173 (fix {'on' if on else 'off'}, ", 1)
     return C.main(argv)
 
 
