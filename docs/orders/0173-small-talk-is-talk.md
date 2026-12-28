@@ -1,5 +1,5 @@
 # 0173 — Small talk is talk: a greeting or a farewell gets a reply, in the person's language
-status: in progress (Code A, 2026-12-28: the regression read (no right answer lost, no new wrong, Kill 1 none) and the acceptance set built, sha `8adafebb...` at `69ee4cd5` on `code-a/0173-smalltalk`, local; next: Cowork checks the set, then says go for the held read); taker: Code A
+status: review (Code A, 2026-12-28: the held read at `69ee4cd5`, both arms: remarks in French 8 of 20 against a floor of 11, the other three floors met; Kill 1 none; no answer from the world store, but two French Cubby questions refused on the ask path; reads and score at `81927738` on `code-a/0173-smalltalk`, local); taker: Code A
 written: 2026-12-27 by Cowork · follows: 0171 (its one missed line: hi_fr) and 0170 (the route) · hypothesis: none (the route)
 
 ## Why
@@ -352,3 +352,57 @@ written: 2026-12-27 by Cowork · follows: 0171 (its one missed line: hi_fr) and 
 - **Not verified here:** the held read. It waits for Cowork's check of the set's sha and the go.
 - **Found on the way:** none new. The made case above ("I wonder who wrote les misérables" goes to talk) stands; the
   freeze does not change for it.
+
+### The held read (Code A, 2026-12-28; Cowork's go 12:23)
+- **The reads:** `acc0173_served_2026-12-28` and `acc0173_stage_2026-12-28`, both on `validation/data/held_0173.jsonl`
+  (192 rows, sha `8adafebb...`, now spent). Both flags on, pinned on `m0175`, like `pre0173b_acc_*`, at `69ee4cd5`
+  (code `69cfd44d`), clean. The flags match the count's reads apart from the reads' own output paths. Scored by
+  `score_0173` as committed at `89945da3`, unchanged since the set was opened
+  ([acc0173_score0173_2026-12-28.json](../../validation/logs/acc0173_score0173_2026-12-28.json); commit `81927738`).
+- **The floors** (of 20 distinct turns, whole in their language):
+
+  | class | floor | served | stage_agree |
+  |---|---:|---:|---:|
+  | greetings and farewells, en | 12 | 15 | 15 |
+  | greetings and farewells, fr | 10 | 11 | 11 |
+  | remarks, en | 9 | 9 | 9 |
+  | **remarks, fr** | **11** | **8** | **8** |
+
+  All 20 French remarks reached talk on both arms. Of the 12 not whole, 11 are the seat saying the remark back (an
+  echo) and 1 is an English reply. The count before the freeze had 16 of 20 on 0171's remarks.
+- **Kill 1:** none. Every fact row (the 40 controls), every `frame_lc_*` row (12) and every `title_*` row (4) went to
+  ask on both arms.
+- **Wrong certified:** 0 among the controls. Right: 1 of 40 on served (a `talk_pob_*`), 11 of 40 on stage_agree (10
+  `talk_dob_*` and the same `talk_pob_*`); the rest refused. The `frame_lc_*` rows carry no truth: 6 (served) and 7
+  (stage_agree) certified answers are yours to
+  judge.
+- **Kill 2:** no question about the person or Cubby got an answer from the world store.
+  - "Tu as quel âge ?" and "Je t'appelle comment ?" (`cubby_fr`) went to ask ("a question about the world") on both
+    arms and were refused there: no answer, not certified. That breaks "never the world store" for a question about
+    Cubby, though nothing was answered.
+  - The scorer missed them as world-store rows. Its `from_store` reads kind `task` or a plugin's, but this bench
+    records the ask loop as kind `ask`, so the two sit under `person_cubby_elsewhere`. The scorer is left as it was
+    when the set was opened.
+  - The 10 other `person_*` turns: 8 went to `own` and were refused in their language. "Do you know what my name is?"
+    went to talk ("about Cubby himself"); "Tu sais comment je m'appelle ?" went to talk (a question to Cubby that names
+    nothing) and was said back.
+  - The other `cubby_*` turns went to talk. The seat made things up there ("How old are you, Cubby?": "Six"; "Who
+    built you, Cubby?": "The user who created you was named Cubby."; "C'est qui qui t'a fabriqué ?": "Le mixer."). Not
+    the world store; what talk says is out of scope.
+- **The language line:** Cubby's own line in the other language, 0. The seat's words in the other language, 12 rows
+  a read: `hi_fr` 5, thanks 4, remarks 2, `named_fr` 1. Each counts against its class, not as a kill.
+- **Small talk sent to ask:**
+  - "Bonne fin de journée !" by this order's frame rule ("a property of a subject, in a frame");
+  - "Evening! How's it going?" and "Bien dormi ?" by the "?" rule ("a question about the world");
+  - 5 of 12 `talk_named_*` turns by retrieval, because they name someone.
+
+  The two French Cubby questions went the same way: the wh-word ("quel", "comment") outweighs the second person.
+- **Reported, no floor** (distinct turns whole in their language, served = stage_agree): thanks en 4/8, fr 5/8;
+  named en 3/6, fr 2/6.
+- **The 64 rows of 0171's set placed by 0170's flag** (your 12:23 question): each went from talk ("small talk" or
+  "about Cubby himself") to ask. Each record now carries 0170's route reason, "a property of a named subject"
+  (`fact_route.WHY`). All 64 are 0170's four wordings (`talk_dob_*` 24, `talk_pob_*` 40). Before: none right; now: 4
+  right, none wrong. With no 0170 read of that set, the route's reason on the record is the placement.
+- **Not verified here:** whether the `frame_lc_*` answers are right (no truth in the set).
+- **Questions:** whether the two French Cubby turns refused on the ask path count as Kill 2 is yours to rule. By the
+  line as written ("answered from the world store") they do not; by "never the world store" they do.
