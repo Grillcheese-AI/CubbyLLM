@@ -15,3 +15,4 @@ validation/firm_0139/** -text
 
 # order 0173's held set, frozen by its SHA-256 before the read: no end-of-line conversion
 validation/data/held_0173.jsonl -text
+validation/data/held_0177.jsonl -text

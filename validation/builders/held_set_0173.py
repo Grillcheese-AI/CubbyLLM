@@ -10,7 +10,9 @@ added as the control (Cowork, 2026-12-28 11:15).
 - **The order:** the combined lines shuffled with ``random.Random(salt)``.
 
     python -I validation/builders/held_set_0173.py <held_0173.jsonl> <held sha256> <entities_all.jsonl> <out dir> \\
-        --salt S --per 10 --spent <sets...>
+        --salt S --per 10 --spent <sets...> [--order 0177]
+
+``--order``: the order the set is for, in its meta (0173 by default; order 0177 builds its set the same way).
 
 Beside the set, ``set.meta.json``: the salt, Cowork's file's hash, the spent sets by name, the rows by class and the
 set's own hash (from the file's bytes, written with "\\n" line ends).
@@ -68,6 +70,7 @@ def main(argv=None) -> int:
     ap.add_argument("--salt", required=True)
     ap.add_argument("--per", type=int, required=True, help="rows a wording")
     ap.add_argument("--spent", nargs="+", required=True, help="every earlier set, Cowork's file among them")
+    ap.add_argument("--order", default="0173", help="the order the set is for (its meta)")
     a = ap.parse_args(argv)
     sys.stdout.reconfigure(encoding="utf-8")               # run with -I, which ignores PYTHONIOENCODING
     held = held_lines(a.held, a.held_sha)
@@ -83,7 +86,7 @@ def main(argv=None) -> int:
     p = pathlib.Path(a.out) / "set.jsonl"
     p.write_bytes(("\n".join(lines) + "\n").encode("utf-8"))
     rows = [json.loads(x) for x in lines]
-    meta = {"order": "0173", "built": time.strftime("%Y-%m-%d %H:%M:%S"), "salt": a.salt, "per": a.per,
+    meta = {"order": a.order, "built": time.strftime("%Y-%m-%d %H:%M:%S"), "salt": a.salt, "per": a.per,
             "held": pathlib.Path(a.held).name, "held_sha256": a.held_sha, "held_rows": len(held),
             "controls": len(controls), "wordings": T.WORDINGS, "spent": [T.Z.name_of(x) for x in a.spent],
             "spent_pairs": len(spent), "rows": len(rows), "by class": dict(collections.Counter(r["cls"] for r in rows)),
