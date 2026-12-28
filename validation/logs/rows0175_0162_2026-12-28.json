@@ -422,6 +422,28 @@
      "t_s": 0.38
     }
    }
+  },
+  {
+   "read": "lfl0175_0162_2026-12-28.jsonl",
+   "started": "2026-12-28 04:51:08",
+   "commit": "c438f4bc",
+   "talk_flags": {
+    "CB_TALK_SEED": "1",
+    "CB_TALK_WHOLE": "1"
+   },
+   "after_write": true,
+   "rows": {
+    "unseen_02_005": {
+     "reply": "The year you wrote your first article will mean your birthday.",
+     "route": "talk",
+     "t_s": 3.14
+    },
+    "unseen_03_002": {
+     "reply": "Sure!",
+     "route": "talk",
+     "t_s": 2.98
+    }
+   }
   }
  ],
  "replies_by_condition": {
@@ -439,6 +461,12 @@
    [
     "Gerson Veii",
     "He’s not sure about the answer. Please tell me more."
+   ]
+  ],
+  "flags on, after the write": [
+   [
+    "The year you wrote your first article will mean your birthday.",
+    "Sure!"
    ]
   ],
   "flags on, before the write": [
