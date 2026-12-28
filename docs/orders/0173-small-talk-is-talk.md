@@ -1,5 +1,5 @@
 # 0173 — Small talk is talk: a greeting or a farewell gets a reply, in the person's language
-status: proposed (Cowork, 2026-12-27); taker: Code A, after 0175; next: item 0, the count from the logs (no read, no card), then Cowork rules on the route
+status: in progress (Code A, 2026-12-28: taken on Cowork's 08:55 note, "0173 is yours now"; branch `code-a/0173-smalltalk` from `code-a/0175-cache` at `5bd4814e`, local; next: item 0, the count from the logs, no read, no card); taker: Code A
 written: 2026-12-27 by Cowork · follows: 0171 (its one missed line: hi_fr) and 0170 (the route) · hypothesis: none (the route)
 
 ## Why
