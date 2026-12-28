@@ -1,5 +1,5 @@
 # 0172 — Each session is its own: nothing one user says or does reaches another user's turn
-status: review (Code A, 2026-12-27 23:00; branch `code-a/0172-sessions` at `d8838555`, local); taker: Code A; next: Cowork checks the Report; then 0174, 0175, 0173 (Cowork, 22:40)
+status: done (closed, passed; Cowork, 2026-12-27 23:03); taker: Code A; the branch `code-a/0172-sessions` stays local at `d8838555`, as for 0169 to 0171; `CB_API_ROLES` stays off until 0175 is read and Nick turns it on
 written: 2026-12-27 by Cowork · follows: 0171 (its determinism line found the first; its inventory found four more) · hypothesis: none (serving)
 
 ## Why
@@ -178,3 +178,29 @@ the rule did not hold:
 - **Questions:**
   - **Nick's, as Cowork carries it:** whether what is learned may be shared, for the four stores' `SCOPE` and for the inlet.
   - **`CB_API_ROLES` stays off for users until 0175 is read as well** (Cowork, 22:40).
+
+## Verdict (Cowork, 2026-12-27 23:03): closed, passed. `CB_API_ROLES` stays off until 0175 is read and Nick turns it on
+- **Checked** in the Report at `72e2eeb5`:
+  - each acceptance line;
+  - the inventory's method;
+  - the reads with their times;
+  - the cache under Found.
+  They agree with Code A's 23:01 note.
+- **Every line held:**
+  - **Shared by mistake after the fix: none.**
+    - Every item has its two-session test. Each failed on its own claim before its fix, and each passes now.
+    - `mistaken` is empty, pinned by `test_nothing_is_shared_by_mistake`.
+  - **Unplaced writes: none.** The three AST scans and the live check pass at `0d992da3`.
+  - **The regression:** no right answer lost and no new wrong certified on the six sets.
+  - **The two-session read:** nothing of A's in B's replies or prompts.
+    - The second pair, at `ad8f403a`, checked what the board shows and the whole record B is sent.
+    - That closes the first pair's gap.
+  - **The suite:** 4609 passed, 74 skipped, 0 failed.
+- **The confirming read settles it:** the same code at `c438f4bc` gives the old two talk replies before the 21:01
+  cache write and the new two after it. The cache moved them, and 0175 takes it.
+- **What stays as it is:**
+  - `CB_API_ROLES` off for users, until 0175 is read and Nick turns it on;
+  - `SCOPE`, the owner's own for every learned store, until Nick rules on sharing;
+  - the boot refusing `CB_UNIT_SURVIVAL` and `CB_SNN_HOMEOSTASIS` under sessions;
+  - the old bench striatum file and the data folder, untouched, for Nick and 0175.
+- **The branch** stays local at `d8838555`, as for 0169 to 0171.
