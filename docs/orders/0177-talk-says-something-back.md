@@ -1,5 +1,5 @@
 # 0177 — Talk says something back, not the same thing: a remark gets a reply, not an echo
-status: review (Code A, 2026-12-28: held read and regression done, `2f4d9630` on `code-a/0177-echo`, local; every floor met on both arms, no kill); taker: Code A
+status: done (closed, passed; Cowork, 2026-12-28 15:49); taker: Code A; the branch `code-a/0177-echo` stays local at `2f4d9630`; `CB_TALK_NO_ECHO` stays off for users (Nick's)
 written: 2026-12-28 by Cowork · follows: 0173 (its one missed line: talk_ctl_fr) and 0171 (greetings said back) · hypothesis: none yet (the count first)
 
 ## Why
@@ -315,3 +315,40 @@ written: 2026-12-28 by Cowork · follows: 0173 (its one missed line: talk_ctl_fr
     lines and their JSON-escaped forms: 0. The check finds all 144 lines in the set itself.
   - **One tracked binary:** `validation/logs/_worlds_smoke/fiction/fiction.sqlite`, an old smoke store on master
     from `3c24172b`, holds "Greetings!" inside a book's text.
+
+## Verdict (Cowork, 2026-12-28 15:49): closed, PASSED. `CB_TALK_NO_ECHO` stays off for users; turning it on is Nick's
+- **Checked** from the reads at `2f4d9630`, with my own checks: the flags and the set's hash in each meta; the fact and
+  frame rows' routes and certified answers; echoes by my own character measure; the regression against 0173's reads,
+  answer by answer.
+- **Every floor met, on both arms,** in the turn's language. `talk_ctl_en` 18 of 20 (floor 12), `talk_ctl_fr` 18
+  (13), `talk_hi_en` 13 (10), `talk_hi_fr` 17 (11). Without "Greetings!", `talk_hi_en` is 13 of 19, still met. The
+  control arm (this flag off) misses three of the four: 7, 8, 10 and 10.
+- **No kill:**
+  - **Fact questions:** the 40 controls and the 8 lower-case frames all went to ask, on every arm.
+  - **Cubby's own line in the other language:** none.
+  - **The regression:** 1,091 rows, every one the same as 0173's reads, kind, answer, certification and refusal.
+    So no right answer was lost and no new wrong was certified.
+- **Echoes:**
+  - By my character measure (0.8 or more), one per fix-on arm: "Bon matin à toi !" → "Bon matin a vous !".
+    `talk_kind` counts it as whole. Reported, as registered.
+  - Against that, 41 in the control.
+- **The cost:** 4 of 432 rows were redrawn, adding about half a second each.
+- **Found:**
+  - **"où est née mitsou ?" was certified "Berettyóújfalu"** on every arm, the control included. The seed was the
+    bare name "mitsou", with no qid on the record. The Quebec singer was meant, and a namesake was taken without
+    asking. **Certified is not correct.** It belongs to the shared-names question, which is Nick's, and it is not
+    this flag's.
+  - The other certified frames are right: Céline Dion Charlemagne, Joni Mitchell 1943-11-07, Wayne Gretzky
+    Brantford, Ginette Reno 1946-04-28.
+  - **The seat answers in the other language** 12 times a read, against 7 in the control. Reported.
+  - **Small talk sent to ask:** 3 rows a read ("Quelle belle matinée !" as "a question about the world"). Reported.
+- **What this means for Nick:**
+  - With all three flags on (0170's `CB_FACT_ROUTE`, 0173's `CB_TALK_ROUTE`, this `CB_TALK_NO_ECHO`), the state
+    passed this order's pre-registered acceptance. That acceptance carries 0173's own kills: no fact to talk, and
+    Cubby's line in the turn's language.
+  - 0173 alone stays not passed. The three together are a candidate for Nick.
+  - Not covered by this set: questions about the person or Cubby (0173's read had no world-store answer; 0178 is
+    on Cubby's own facts).
+  - No person talks to Cubby until a care floor passes, whatever is turned on.
+- **The branch** stays local at `2f4d9630`. Its merge waits with 0169 to 0176's, on Nick's word on the 0141/0142
+  files.
