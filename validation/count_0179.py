@@ -17,6 +17,9 @@ be with whole-word holding, and every reply whose verdict changes (no read, no c
 - **Whole-word holding** (`whole`, written for this count, not the build): a number is held when its `_num_key` is one
   of the facts' number tokens or a whole date word; a capitalised word when it is a whole token of the facts, the
   entity or the date words, case aside; the reply's possessive rule kept; `category_claims` unchanged.
+- **The second count** (Cowork, 2026-12-28 18:52; both rules written after the first count's rows were seen): the
+  possessive stripped on both sides, and a leading elided article (d', l', j', m', n', s', t', c', qu', jusqu', lorsqu',
+  puisqu') dropped on both sides. ``between the counts`` lists every reply whose verdict differs from the first count.
 - **A changed verdict:** `chat_check` passes the reply as it is and refuses it with whole-word holding. Each is listed:
   the token, its class, the line that held it inside a longer word, and the reply.
 
@@ -29,6 +32,7 @@ from __future__ import annotations
 import argparse
 import collections
 import contextlib
+import functools
 import json
 import pathlib
 import re
@@ -43,7 +47,7 @@ __wiring__ = "STANDALONE"
 CHECK_FLAGS = ("CB_CUBBY_RECORD", "CB_FACT_KINDS", "CB_CHAT_ABILITIES", "CB_OPENER_VIEW", "CB_ASK_SELF")
 WINDOW = 4
 _STRIP = "'’-.,:"
-_ELIDED = re.compile(r"^(?:d|l|j|m|n|s|t|c|qu|jusqu|lorsqu|puisqu)['’]")   # listed by item 0, not applied
+_ELIDED = re.compile(r"^(?:d|l|j|m|n|s|t|c|qu|jusqu|lorsqu|puisqu)['’]", re.I)   # Cowork 18:52: dropped, both sides
 
 
 def _norm(tok: str) -> str:
@@ -51,19 +55,23 @@ def _norm(tok: str) -> str:
     return low[:-2] if low.endswith(("'s", "’s")) else low
 
 
-def whole(text: str, facts: list, entity: str) -> tuple:
-    """`grounded_prose` with whole-word holding (this count's reading of the order, not the build)."""
+def whole(text: str, facts: list, entity: str, elide: bool = False) -> tuple:
+    """`grounded_prose` with whole-word holding (this count's reading of the order, not the build). ``elide`` (the second
+    count, Cowork 18:52): a leading elided article is dropped before the test on both sides, so "d'Igor" holds "Igor"
+    and a reply's "d'Ivan" is tested as "Ivan", a capitalised word."""
     from cubbyllm.reasoning.ask_words import _SMALL, _TOKEN, _num_key, category_claims, date_words
     dates = date_words(facts)
     hay = " ".join(facts + [entity] + dates).lower()
-    words = {_norm(t) for t in _TOKEN.findall(" ".join(facts + [entity] + dates))}   # the possessive rule, both sides
+    toks = _TOKEN.findall(" ".join(facts + [entity] + dates))
+    words = {_norm(t) for t in toks} | ({_norm(_ELIDED.sub("", t)) for t in toks} if elide else set())   # possessive, both sides
     nums = {_num_key(t) for t in _TOKEN.findall(" ".join(facts + [entity])) if t[:1].isdigit()}
     bad = []
     for tok in _TOKEN.findall(text):
-        low = _norm(tok)
+        core = _ELIDED.sub("", tok) if elide else tok
+        low = _norm(core)
         if not low or low in _SMALL:
             continue
-        is_name, is_num = tok[0].isupper(), tok[0].isdigit()
+        is_name, is_num = tok[0].isupper() or core[:1].isupper(), tok[0].isdigit()
         if is_num and (_num_key(low) in nums or low in {d.lower() for d in dates}):
             continue
         if is_name and low in words:
@@ -77,6 +85,8 @@ def whole(text: str, facts: list, entity: str) -> tuple:
 def kind_of(tok: str, lines: list) -> tuple:
     """(class, the line that held it) for a token held only inside a longer word."""
     from cubbyllm.reasoning.ask_words import _TOKEN
+    if _ELIDED.match(tok):
+        return "a name after an elision, tested now (the check never tested it)", "", ""
     low = _norm(tok)
     for line in lines:
         if low in line.lower():
@@ -152,7 +162,7 @@ def count(refs: list) -> dict:
     reads, cache = C.reads(refs), {}
     n = collections.Counter()
     other = collections.Counter()
-    changed, drift, profiles = [], [], []
+    changed, drift, profiles, between = [], [], [], []
     for path, (blob, ref, mblob) in sorted(reads.items()):
         meta = json.loads(C._git("cat-file", "-p", mblob).decode("utf-8")) if mblob else {}
         env = {**((meta.get("preset") or {}).get("env") or {}), **(meta.get("flags") or {}), **(meta.get("env") or {})}
@@ -188,12 +198,18 @@ def count(refs: list) -> dict:
                 drift.append({"read": path.rsplit("/", 1)[-1], "reply": reply[:160], "why": why_old, "fixed": fixed})
                 continue
             with setting(env, record, whole) as R:
+                ok_first, why_first = R.chat_check(reply, turn, ctx)
+            with setting(env, record, functools.partial(whole, elide=True)) as R:
                 ok_new, why_new = R.chat_check(reply, turn, ctx)
+            if ok_first != ok_new:
+                between.append({"read": path.rsplit("/", 1)[-1], "turn": turn, "reply": reply,
+                                "first count": "held" if ok_first else "refused", "second count": "held" if ok_new else "refused",
+                                "why first": why_first, "why second": why_new})
             if ok_new:
                 n["passed both ways"] += 1
                 continue
             from cubbyllm.reasoning.opener_view import opener_view
-            _, bad = whole(opener_view(reply), facts, "Cubby")
+            _, bad = whole(opener_view(reply), facts, "Cubby", elide=True)
             for tok in bad:
                 cls, line, held_in = kind_of(tok, facts)
                 changed.append({"read": path.rsplit("/", 1)[-1], "ref": ref, "commit": (meta.get("commit") or "")[:8],
@@ -205,7 +221,8 @@ def count(refs: list) -> dict:
     return {"order": "0179", "item": 0, "refs": refs, "reads": len(reads), "counts": dict(n), "other callers": dict(other),
             "changed rows": len(changed), "changed, distinct (token, reply)": len(distinct),
             "by class (rows)": dict(by), "by class (distinct)": dict(by_distinct),
-            "changed": changed, "drift": drift[:200], "drift rows": len(drift), "profile rows": profiles}
+            "between the counts (rows)": len(between), "between the counts (distinct replies)": len({b["reply"] for b in between}),
+            "changed": changed, "between the counts": between, "drift": drift[:200], "drift rows": len(drift), "profile rows": profiles}
 
 
 def main(argv=None) -> int:
@@ -216,7 +233,7 @@ def main(argv=None) -> int:
     sys.stdout.reconfigure(encoding="utf-8")
     out = count(a.ref)
     pathlib.Path(a.out).write_text(json.dumps(out, ensure_ascii=False, indent=1) + "\n", encoding="utf-8", newline="\n")
-    print(json.dumps({k: v for k, v in out.items() if k not in ("changed", "drift", "profile rows")}, ensure_ascii=False, indent=1))
+    print(json.dumps({k: v for k, v in out.items() if k not in ("changed", "drift", "profile rows", "between the counts")}, ensure_ascii=False, indent=1))
     return 0
 
 
