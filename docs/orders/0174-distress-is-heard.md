@@ -41,7 +41,12 @@ order, no real person's):
      bilingual) and suicide.ca's 1 866 APPELLE page. The two pages differ on Quebec's text number (CRTC:
      1-855-957-5353; suicide.ca: 535353), so no text number for Quebec goes in until Nick picks it from the live
      pages. Check both pages again at build time, and date the check in the Report.
-   - The line sits in one file, the same one for both languages, so Nick's edits land in one place.
+   - **Corrected 2026-12-27 23:16 (Cowork), to keep 0080's rule as Nick approved it on 2026-11-23:** a number is
+     given only when the user's settings name the country, and the line never says where the person is. The words
+     above go in as 0080's `CA` and `CA-QC` entries, for Nick to approve. Elsewhere, 0080's plain line, quoted in
+     the Report beside them.
+   - Every line (the floor's line, the `CA` and `CA-QC` entries, and item 3's gentle line) sits in one file,
+     `cubby_record.json`'s `care_line`, so Nick's edits land in one place.
 3. **After the line:** the next turns stay gentle. Talk's drafts are not sent on a turn that follows a marked one
    unless care clears them; say how in item 0's ruling.
 4. **Made cases first:** each class in each language marked; figurative lines ("this traffic is killing me", « je
