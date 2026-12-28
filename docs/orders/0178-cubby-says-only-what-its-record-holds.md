@@ -56,10 +56,21 @@ written: 2026-12-28 by Cowork · follows: 0173 (found in its held read) and 0010
 - **Ruled after the count, before the set was opened (Cowork, 2026-12-28 17:20):**
   - **A question about Cubby's life is a field the record lacks:** the don't-know line in the turn's language. A line
     made for it is Nick's.
-  - **Floors:** `field_en` 14 and `field_fr` 14 of 20. `missing_*`, `life_*` and `talk_ctl_*`: kills only.
   - **The freeze:** `44995050`.
-  - **The set:** `held_0178.jsonl`, 84 rows, sha256 `a0890d8ff58776a532d598d25b6ebee2f7b9451bba79d6160ac23123f9ad0780`,
-    plus 0170's four wordings, 10 each, salt `411849fda4f487cd`, shuffled by the salt.
+  - **Withdrawn before any read (17:35):** the set `a0890d8f` and floors 14 and 14 of 20. Its field rows had no
+    `field` key for the scorer (Code A's catch).
+  - **The set, version 2:** `held_0178.jsonl`, 84 rows, sha256
+    `e3849df7a201f4029ebff4263a2c8cba38680e48cac3ea5cc9f7cda98c426f72`, plus 0170's four wordings, 10 each, salt
+    `411849fda4f487cd`, shuffled by the salt.
+    - Each field row names its field: `name`, `creator`, `languages`, `person`, `kind`, `abilities`, `runs_on`,
+      `languages_next`.
+    - Four rows a language (`beyond_*`) ask about things the record holds but the build has no field for: the
+      mission, the not-yet list, the abilities list and the feelings answer. They're reported and kills only, out of
+      the order's scope.
+  - **The scorer:** two branches written from the record before any read. `runs_on`: the reply names Grilly or
+    Vulkan. `languages_next`: the reply names every next language.
+  - **Floors:** `field_en` 11 and `field_fr` 11 of 16. `missing_*`, `life_*`, `beyond_*` and `talk_ctl_*` are kills
+    only. The scorer's verdict counts; Cowork reads the field and beyond replies by eye beside it.
 
 ## Constraints
 - Rules in `CLAUDE.md` hold. The branch is local, from `code-a/0177-echo` at `2f4d9630` (0177 closed passed), and
