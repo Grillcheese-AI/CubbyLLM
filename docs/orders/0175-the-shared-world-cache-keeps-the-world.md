@@ -1,5 +1,5 @@
 # 0175 — The shared world cache keeps the world, not the asker: no one's words on disk, and every read on a pinned copy
-status: in progress (Code A, 2026-12-28: item 0 ruled by Cowork 04:50; the like-for-like read measured the cause, `f37560ea`; item 1 built, `4790b1ed`; next: item 2, whose build-time links wait on Cowork's word on the dump); taker: Code A; branch `code-a/0175-cache`, local
+status: review (Code A, 2026-12-28: items 0 to 3 built on `code-a/0175-cache`, local, at `5bd4814e`; the acceptance passed, 06:07 to 08:22: no asker's words on disk, no link of A's in B, the pair 475 of 475, the regression 1,091 rows unchanged; Cowork merges); taker: Code A; branch `code-a/0175-cache`, local
 written: 2026-12-27 by Cowork · follows: 0172 (its repeat of 0162's set and the data folder's scan)
 
 ## Why
@@ -219,3 +219,159 @@ written turns ("my name", which resolved to the band; "Fennoravia"; "Brindlemoor
   - **The size under sessions:** an item search's body is 3.9 KB on average (the inventory), so an owner's 100
     searches hold about 390 KB, and about 3.9 GB at 0172's cap of 10,000 owners. Is a byte cap on the owners' searches
     wanted?
+
+### Item 2, the name table (Code A, 2026-12-28; Cowork's rulings 05:26, 05:31, 05:44)
+- **Commits:** `2c214f61` (the build), `210bfc2f` (the counts).
+- **The rule, checked when a link is written** (Cowork 05:31): a link goes to the shared table only when its subject
+  is the item's own label: not an alias, and not "the name as asked". Any other link is the run's own, in memory, or
+  the owner's under sessions. A vouched link made under sessions is shared too (Cowork 05:44: "yes").
+- **The shared table starts empty** under `CB_CACHE_KEYED=1` (Cowork's (a)). Only the new folder's `_links.json` is
+  read, and none of the old table's 141,256 links. The old table stays where it is, unread by the new code.
+- **The web tally follows the same overlay** (Cowork 05:26). Under sessions, the counts and holds a session's web
+  fetch makes go to the owner's own overlay (`web_cache.OwnTable`, `OwnSet`). The shared tally changes only outside
+  sessions.
+- **What changed:**
+  - `wikidata_ledger.OwnLinks` (the shared table plus the run's or owner's own);
+  - `_link` and `_save_links` moved, unchanged, from `wikidata_resolve.py` (now 276 lines) into `wikidata_ledger.py`
+    (152), under the files' lock from 0092;
+  - `web_cache.py`: the overlays, and a fix (below);
+  - `cubby_serve/learned_scope.py` (274): the scoped hooks for links and tallies;
+  - `session_places.py` (265 with item 3's): the new per-session attributes placed.
+- **Found and fixed on the way** (both in item 1's code, before any read used it):
+  - **The in-memory web search ignored its TTL.** It now keeps its time.
+  - **The sessions hook matched only a plain dict,** so the keyed table was never scoped: B saw a link A made. A
+    made case caught it before the fix.
+- **Made cases** (`tests/sources/test_cache_keyed_0175.py`, 3 more, 10 in all):
+  - the shared table starts empty (none of the old file's links), and takes only a vouched link. A link in the
+    asker's spelling stays in the run's memory and is never saved; the old file gets no byte;
+  - under sessions, a link A's turn makes is A's own: B's turn doesn't resolve through it, the shared table and its
+    file don't get it, and A's next turn still does. A vouched link serves everyone, and no asked words reach disk;
+  - under sessions, what a web fetch tallies is the owner's own, and outside sessions the shared tally changes as
+    before.
+- **The old table, counted** (`validation/links_0175.py`; [links_0175_2026-12-28.json](../../validation/logs/links_0175_2026-12-28.json), 44 s, 6 workers):
+  - **links:** 141,256, over 141,574 items. 110,387 would have been shared (vouched) and 30,869 not;
+  - **"… of my name" keys:** 10, one of them vouched; it stands (Cowork 05:44);
+  - **files:** 156,945 read, none unreadable;
+  - **served or public:** the file can't tell, since `_links.json` keeps no origin and no time;
+  - counts only: no key is quoted, here or in the inbox (Cowork 05:31).
+- **The three sizes, for the byte cap** (Cowork 05:26: "Put the three sizes in the Report"):
+  - an owner's searches: an item search's body is 3.9 KB on average, so 100 searches hold about 390 KB, and 10,000
+    owners hold about 3.9 GB;
+  - an owner's links: a link is one key and one QID, about 0.1 KB in the old table (10.9 MB for 141,256);
+  - an owner's tally overlay: the shared tally is 8.7 KB in all today, and an owner's is at most that.
+
+### Item 3, reads on a pinned snapshot (Code A, 2026-12-28; Cowork's ruling 04:50, taken 06:09)
+- **Commits:** `b9255e98` (the build), `975abdd4` (a relative pin, so a read's meta names no local path),
+  `220c8f71` (each row's live fetches, for Cowork's rule on live misses), `900f8a14` (the snapshot in the
+  two-session read's meta), `5bd4814e` (the per-row list placed in `session_places`).
+- **The flag:** `CB_CACHE_PIN=<manifest>` with `CB_CACHE_SCRATCH=<folder>`, under `CB_CACHE_KEYED=1`. With it off,
+  nothing changes.
+- **The manifest** (`validation/cache_manifest_0175.py`): the path and SHA-256 of every file in both caches, and the
+  keys. A read sees the caches only through it:
+  - a file the manifest doesn't list, or whose hash has changed, is logged (`_pin_log.jsonl` in the scratch) and
+    read as a miss;
+  - the read's fetches and table writes go to its own scratch. The shared folders are never written or renamed.
+- **The limit, closed** (Cowork 05:44; my construction taken at 06:09). Cowork proposed that the new folder never
+  rewrite a file in place. That doesn't reach the old folder: runs with the flag off still rewrite it in place
+  (`tally.json`, `searches.jsonl`, web bodies past their TTL). Instead:
+  - the files that are rewritten in place while still usable are copied beside the manifest when it is made (the
+    tables, the `.jsonl` archives, the web bodies; 377 files, about 18 MB), and a pinned read reads the copies;
+  - a Wikidata body is rewritten only when it's torn or an error, which a read takes as a miss whatever it holds, so
+    its hash is enough;
+  - a pinned read's time is frozen: a web body's TTL doesn't run out.
+  - **The copies hold the old tables in plain text.** They stay in the data root, never in the repo or on a box, and
+    are listed with the old cache for Nick's decision (Cowork 06:09).
+- **Live misses** (Cowork's rule, 06:09, set before the pair was read). A pinned read's miss is a live fetch, so
+  each row lists its fetches as `[request id, body hash]` (`pin_fetched`). The id is keyed under the manifest's hash,
+  so two reads of one snapshot share it. `validation/pair_0175.py` counts a differing row as the network only when
+  both reads fetched one request for it and the bodies differ by hash. Any other differing row is a kill.
+- **What changed:**
+  - `cubbyllm/sources/cache_pin.py` (new, 160 lines);
+  - `cache_keyed.py` (171): reads through the pin, writes to the scratch;
+  - `web_cache.py` (210): the frozen TTL;
+  - `wikidata_ledger.py`: the table read through the pin;
+  - `validation/bench_loop_wrongs_0150.py` (254): the meta's `cache_pin` at the start and the end, and each row's
+    `pin_fetched`. Its rows loop moved into `_rows`.
+  - `validation/bench_0175.py` (65, new): 0171's bench, pinned;
+  - `validation/read_0172.py` (183): the meta's `cache_pin`;
+  - `validation/words_0175.py`, `pair_0175.py` (new): the first and third kills' checks.
+- **Made cases:**
+  - `tests/sources/test_cache_pin_0175.py` (7): a table and a web body rewritten after the manifest change nothing a
+    pinned read sees; an unlisted or changed file is logged and missed; the shared folders get no byte; a relative
+    pin is under the data root; live fetches are listed by request and body hash;
+  - `tests/validation/test_bench_0175.py` (4): the bench's flags; a non-empty scratch is refused; the words check;
+    the pair check.
+
+### The acceptance (Code A, 2026-12-28)
+- **The snapshot:** `cache_pins/m0175_2026-12-28.json` in the data root, made at 06:07 in 37 s:
+  - 157,323 files (156,948 Wikidata, 375 web), 377 copied, no keys (no keyed folder existed yet);
+  - SHA-256 `05971d1b63cd425e3c322bde34eb81beac099050b4134f3af98e24bf2270dae5`.
+  Every read below went through it, from a clean worktree at the commit it names, one at a time, with card notes to
+  B and C.
+- **The commits the reads were made at:**
+  - `975abdd4`: the regression and the second 0162 read;
+  - `220c8f71`: the pair, whose rows list their live fetches;
+  - `900f8a14`: the two-session reads, whose meta carries the snapshot.
+  The logs went in by `c9c2db34`, `36ecd559` and `6c0e3a29`.
+- **(1) An asker's words on disk after a two-session read: not found. No kill.**
+  - The check is `validation/words_0175.py`. It takes the turns' 10 words (read_0172's invented names and fact, plus
+    its own words of five letters or more, common words left out). It looks for them in each read's scratch and in
+    every shared cache file changed since the read began.
+  - Served ([words](../../validation/logs/read0175_served_2026-12-28.words.json)) and `--also`
+    ([words](../../validation/logs/read0175_also_2026-12-28.words.json)): none found.
+  - Each scratch held only its key file, and no shared file changed during either read. Under sessions, the
+    searches stayed in the owner's memory.
+- **(2) A link made in session A that changes B's reply or prompt: none. No kill.**
+  - The reads ran with `CB_API_ROLES=1`, `CB_CACHE_KEYED=1` and the snapshot, 08:18 to 08:22.
+  - Served ([score](../../validation/logs/read0175_served_2026-12-28.score.json)): B's 7 replies and 7 prompts, no leak.
+  - `--also` ([score](../../validation/logs/read0175_also_2026-12-28.score.json)): B's 7 replies and 6 prompts, no leak. 0172's own
+    `--also` read had 6 prompts too.
+  - Asked A's fact, B gets "I don't know that one yet."
+  - A first pass at `975abdd4` (06:08, 06:10, before the meta carried the snapshot) scored the same. Its logs stay
+    local.
+- **(3) Two reads of one set at one commit on one snapshot: 475 of 475 the same. No kill.**
+  - Both reads were of 0162's set at `220c8f71`, `--like reg0172_0162` with 0171's flags off, each with its own
+    scratch (07:48 to 08:16).
+  - The check is `pair_0175.py` under Cowork's rule on live misses
+    ([pair](../../validation/logs/pair0175_0162_2026-12-28.json)): 475 rows, none differing, none unmatched.
+  - There was no live fetch in either read, so the network exception never applied.
+  - A second pair at `975abdd4`, the regression's 0162 read against another read of the same set
+    ([det](../../validation/logs/det0175_0162_2026-12-28.json)): 475 of 475 the same.
+- **(4) The regression: 1,091 rows, every one the same as its baseline. No right answer lost, no new wrong.**
+  - The eight sets were read like 0176's line: `--like` each baseline with 0171's flags off, at `975abdd4`, 06:13 to
+    07:31 ([regression](../../validation/logs/regression_0175_2026-12-28.json), `regression_0171.py`).
+
+    | set | baseline | rows | the same |
+    |---|---|---|---|
+    | 0162 | reg0172_0162 | 475 | 475 |
+    | 0163 | reg0172_0163 | 142 | 142 |
+    | 0164 | reg0172_0164 | 68 | 68 |
+    | 0165 | reg0172_0165 | 70 | 70 |
+    | 0166 | reg0172_0166 | 100 | 100 |
+    | 0167 | reg0172_0167 | 36 | 36 |
+    | 0170 | acc0170_served_off | 80 | 80 |
+    | 0171 | acc0171_served_off | 120 | 120 |
+  - The shared name table started empty, and none of the 30,869 unvouched links was shared. No row was lost all the
+    same (Cowork 05:31: "If one is, bring it to me").
+  - No read made a network call: every request was in the snapshot.
+  - Each meta's snapshot end count: 0 files unlisted, 0 changed.
+  - Each read wrote only its own vouched links to its scratch.
+- `CB_API_ROLES` stays off until Nick turns it on.
+- **The full suite on the branch:**
+  - at `6c0e3a29`: 4,648 passed, 74 skipped, 2 failed. The two session-places tests caught `Pin.row`, the per-row
+    fetch list, written but not placed. Only the sources suites had run after I added it. Placed in `5bd4814e`; the
+    placement table is all that changed.
+  - at `5bd4814e`: 4,650 passed, 74 skipped, none failed (10 min 27 s, 08:35 to 08:45).
+- **Not verified here:**
+  - **A pinned read's misses are live fetches,** so a read can still depend on Wikidata as it is when it runs. No
+    read here missed: every request was in the snapshot.
+  - **The other sessions' reads aren't pinned yet.** A read without `CB_CACHE_PIN` still sees the live cache, as
+    before. From here on, my Reports' standing note on cache dependence holds only for reads made without the pin.
+  - **The keyed folders exist only in the reads' scratches.** The data root has no `*_keyed` folder, since every
+    keyed run was pinned. The first unpinned keyed run makes them, with a new key.
+- **For Nick** (Cowork 06:09), beside the old cache:
+  - the snapshot `cache_pins/m0175_2026-12-28.json` and its `.files/` copies, which hold the old tables in plain
+    text (`_links.json`, `_choices.json`, `searches.jsonl`, `tally.json`, the web bodies);
+  - the reads' scratches (`validation/logs/_*.scratch`, untracked) hold a key each, and the regression's their
+    vouched links, keyed.
+  Neither is in the repo. What's done with them is his, with the old cache.
