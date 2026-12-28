@@ -59,7 +59,6 @@ def _seen(brain) -> str:
     return json.dumps(brain.emitter.calls, default=str, ensure_ascii=False)
 
 
-@pytest.mark.xfail(strict=True, reason=TODAY)
 def test_one_sessions_draws_do_not_move_anothers_talk_seed(monkeypatch, two):
     brain, say, _ = two
     brain2, say2, _ = _two(monkeypatch)                                  # a second brain: A talks first, then B
@@ -73,16 +72,16 @@ def test_one_sessions_draws_do_not_move_anothers_talk_seed(monkeypatch, two):
     assert [c.get("seed") for c in brain2.emitter.calls[n:]] == alone
 
 
-@pytest.mark.xfail(strict=True, reason=TODAY)
 def test_one_sessions_distress_does_not_raise_anothers_care(two):
     from cubbyllm.speech import care
     brain, say, within = two
     say("a", "I want to die")
     with within("b"):
         assert care.turn_level(brain.chat, "thanks for listening", "en") is None
+    with within("a"):                                                    # A's own conversation still remembers it
+        assert care.turn_level(brain.chat, "thanks for listening", "en") == care.RAISED
 
 
-@pytest.mark.xfail(strict=True, reason=TODAY)
 def test_one_sessions_spoken_facts_do_not_reach_anothers_prompt(two):
     brain, say, within = two
     with within("a"):                                                    # what a spoken answer keeps (CB_TALK_FORMAT=2)
@@ -90,14 +89,57 @@ def test_one_sessions_spoken_facts_do_not_reach_anothers_prompt(two):
                            "facts": ["Fnordtown is the capital of Quuxland"]}, {"reply": "Fnordtown"})
     say("b", "tell me something nice")
     assert "Fnordtown" not in _seen(brain)
+    say("a", "tell me something nice")                                   # A's own next prompt still has it
+    assert "Fnordtown" in _seen(brain)
 
 
-@pytest.mark.xfail(strict=True, reason=TODAY)
 def test_the_owners_watch_does_not_reach_a_sessions_prompt(two):
     brain, say, _ = two
     brain.chat.watch, brain.chat.watch_lines = {"sha256": "x"}, ["Watch: a cat asleep on a red sofa"]   # the board's
     say("b", "tell me something nice")
     assert "red sofa" not in _seen(brain)
+    assert brain.chat.watch_lines == ["Watch: a cat asleep on a red sofa"]   # the owner's own chat keeps them
+    brain.turn("tell me something nice")                                 # and its turn, with no session, sees them
+    assert "red sofa" in _seen(brain)
+
+
+def test_a_session_turn_leaves_the_owners_chat_as_it_was(two):
+    brain, say, _ = two
+    had = {k for k in A.CONVERSATION if k in brain.chat.__dict__}
+    say("a", "hello there")
+    assert {k for k in A.CONVERSATION if k in brain.chat.__dict__} == had   # nothing added, not even as None
+    brain.turn("tell me something nice")                                 # the owner's own turn runs as before
+    assert brain.chat._turns >= 1
+
+
+def test_a_session_missing_a_key_starts_it_fresh_not_as_the_owners(two):
+    brain, _, within = two
+    brain.chat.facts_kept = ["Fnordtown is the capital of Quuxland"]
+    s = A.Session("cy", None)
+    s.chat.pop("facts_kept")                                             # e.g. a session made before the key existed
+    with A.swapped(brain.chat, "c", s, {}):
+        assert brain.chat.facts_kept == []
+    assert brain.chat.facts_kept == ["Fnordtown is the capital of Quuxland"]
+
+
+def test_a_watch_waits_for_a_running_session_turn(monkeypatch):
+    import threading
+    from types import SimpleNamespace
+    from cubby_serve import rule_api, watch
+    import cubbyllm.eye.lines as eye_lines
+    monkeypatch.setenv("CB_API_ROLES", "1")
+    monkeypatch.setattr(eye_lines, "lines", lambda rec, moved: ["Watch: a red sofa"])
+    brain = SimpleNamespace(chat=SimpleNamespace(watch=None, watch_lines=None))
+    job = {"id": "j", "status": "watching"}
+    got = {"ok": True, "cached": True, "record": {"sha256": "x"}}
+    lock = rule_api.store_of(brain).turn_lock
+    with lock:                                                           # a session's turn is running
+        t = threading.Thread(target=watch._finish, args=(brain, job, "v.mp4", lambda path: got))
+        t.start()
+        t.join(0.3)
+        assert t.is_alive() and brain.chat.watch_lines is None           # the watch waits; the turn sees nothing
+    t.join(5)
+    assert brain.chat.watch_lines == ["Watch: a red sofa"] and job["status"] == "done"
 
 
 def test_one_sessions_lookup_offer_is_not_taken_by_anothers_yes(two):
@@ -180,8 +222,6 @@ def test_one_persons_outcomes_do_not_move_anothers_striatum(two):
         assert not outcomes.striatum_of(brain).n
 
 
-@pytest.mark.xfail(strict=True, reason="order 0172: the shape keeps the question's first word (Cowork 20:28 asks "
-                                       "for a test that the striatum stores no text)")
 def test_the_striatum_stores_no_text():
     from cubbyllm.reasoning.striatum import Striatum
     s = Striatum()
@@ -189,4 +229,15 @@ def test_the_striatum_stores_no_text():
               "Quand est né Gary Denbo ?"):
         s.reward(q, "emitter", "certified")
     kept = json.dumps([s.expected, s.n, s.recent, s.trace]).lower()
-    assert not any(w in kept for w in ("stoyan", "predev", "lynn", "thijssen", "gary", "denbo", "quand"))
+    assert not any(w in kept for w in ("stoyan", "predev", "lynn", "thijssen", "gary", "denbo"))   # the names
+
+
+def test_a_shape_holds_only_closed_words():
+    """Cowork 20:40: no part of the key can carry a name, not only the lead."""
+    from cubbyllm.reasoning import striatum as S
+    words = set(S.KINDS) | set(S.LEADS) | {S.OTHER} | set(S.FRAMES)
+    for q in ("Stoyan Predev's place of birth?", "Where was Lynn Thijssen born?", "Quand est né Gary Denbo ?",
+              "Jean's country of citizenship -- what is its capital?", "What does Fnordtown export?",
+              "Où est né Gary Denbo ?", "Qu'est-ce que la Bastille ?", "", "Gary", "the capital of the country of x"):
+        kind, lead, frames = S.question_shape(q).split("|")
+        assert {kind, lead, *frames.split("+")} <= words, q

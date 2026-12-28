@@ -7,7 +7,8 @@ from the owner (the audit audience), inside the folders the local config allows 
 
 The chat keeps answering while a watch runs (a thread). When it ends, the record reaches the chat
 (`chat.watch`, `chat.watch_lines`: the talk seat's `Watch:` lines and the eye's guard) and the mood
-(`cubbyllm.eye.react`, capped as a turn is).
+(`cubbyllm.eye.react`, capped as a turn is). Under ``CB_API_ROLES=1`` it waits for the turn lock first, so the
+record reaches the owner's own chat and mood, never a session's turn that is running (order 0172).
 
 Wired: WIRED (`cubby_serve.post`, `cubby_serve.get`).
 """
@@ -51,7 +52,9 @@ def _finish(brain, job: dict, path: str, watch_fn) -> None:
         return
     rec, chat = got["record"], getattr(brain, "chat", None)
     moved = {}
-    with _LOCK:
+    from contextlib import nullcontext
+    from cubby_serve import rule_api
+    with (rule_api.store_of(brain).turn_lock if rule_api.on() else nullcontext()), _LOCK:
         if chat is not None and getattr(chat, "chem", None) is not None and not got.get("cached"):
             moved = react(chat.chem, rec)["moved"]
             chat.state = chat._hormones() if hasattr(chat, "_hormones") else getattr(chat, "state", None)

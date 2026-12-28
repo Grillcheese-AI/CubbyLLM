@@ -157,6 +157,12 @@ def test_every_module_state_a_function_writes_is_placed():
     _check(scan_module(), P.MODULE, "module state")
 
 
+def test_nothing_is_shared_by_mistake():
+    """The order's kill: an attribute still shared by mistake after the fix."""
+    for table in (P.CHAT, P.BRAIN, P.HELD, P.MODULE):
+        assert not [k for k, (where, _) in table.items() if where == "mistaken"]
+
+
 def test_the_conversation_and_the_mood_are_the_sessions_own():
     assert {k for k, v in P.CHAT.items() if v[0] == "conversation"} == set(A.CONVERSATION)
     assert {k for k, v in P.CHAT.items() if v[0] == "mood"} == set(A.MOOD)

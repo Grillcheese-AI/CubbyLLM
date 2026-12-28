@@ -74,18 +74,22 @@ def build(monkeypatch):
 def test_session_turns_change_only_placed_attributes(monkeypatch):
     brain = build(monkeypatch)
     moods, sessions = {}, {"a": A.Session("ana", None), "b": A.Session("bo", None)}
-    changed, kinds = {"chat": set(), "brain": set()}, set()
+    changed, kinds, leaked = {"chat": set(), "brain": set()}, set(), set()
     for i, text in enumerate(TURNS * 2):
         sid = "a" if i % 2 == 0 else "b"
-        chat0, brain0 = _picture(brain.chat, P.CHAT), _picture(brain, P.BRAIN)
+        owner0 = _picture(brain.chat, P.CHAT)                                     # the owner's own chat, outside
         with A.swapped(brain.chat, sid, sessions[sid], moods):
-            kinds.add(brain.turn(text).get("kind"))
-        changed["chat"] |= _changed(chat0, _picture(brain.chat, P.CHAT))
-        changed["brain"] |= _changed(brain0, _picture(brain, P.BRAIN))
+            chat0, brain0 = _picture(brain.chat, P.CHAT), _picture(brain, P.BRAIN)   # inside: every write the turn
+            kinds.add(brain.turn(text).get("kind"))                                  # makes
+            changed["chat"] |= _changed(chat0, _picture(brain.chat, P.CHAT))
+            changed["brain"] |= _changed(brain0, _picture(brain, P.BRAIN))
+        leaked |= _changed(owner0, _picture(brain.chat, P.CHAT))
+    own = sorted(k for k in leaked if P.place(P.CHAT, k) in ("conversation", "mood"))
+    assert not own, f"a session's turn left its {own} on the owner's chat"
     for what, table in (("chat", P.CHAT), ("brain", P.BRAIN)):
         unplaced = sorted(k for k in changed[what] if k not in table)
         boot = sorted(k for k in changed[what] if P.place(table, k) == "boot")
         assert not unplaced, f"a turn changed the {what}'s {unplaced}, which session_places does not place"
         assert not boot, f"a turn changed the {what}'s {boot}, which session_places places as boot"
     assert {"chat", "learn", "task"} <= kinds                                    # talk, a taught fact, a question
-    assert {"_novelty_seen", "talk_dropped"} <= changed["chat"] and "worlds" in changed["brain"]
+    assert {"_novelty_seen", "_turns", "talk_dropped", "signals"} <= changed["chat"] and "worlds" in changed["brain"]

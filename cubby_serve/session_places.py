@@ -9,7 +9,8 @@ The places:
 - ``turn``: written fresh in every turn before anything reads it; nothing carries to the next turn.
 - ``boot``: set at boot, by a mount, or by the owner's own tools; an API turn never writes it.
 - ``shared``: one for every session, on purpose (the reason says why).
-- ``mistaken``: shared by mistake. Order 0172 moves it into the conversation once Cowork rules on each.
+- ``mistaken``: shared by mistake. Order 0172 moved each one it found to its place; a write placed here fails
+  the inventory's test until it is fixed.
 - ``learned``: what Cubby learns from people (a taught fact, an episode, the striatum's values). Shared today; it is
   to be the owner's own (the user signed in, else the session), one setting per store, until Nick rules on sharing it
   (Cowork, 2026-12-27 20:28).
@@ -46,12 +47,13 @@ CHAT = {
     "last_draws": ("turn", "rewritten by every draw; the record reads it after the turn"),
     "turn_facts": ("turn", "the brain sets it before a talk turn and clears it after"),
     "_rule_vm": ("shared", "the VM session that checks rules, opened once; it keeps no turn's words"),
-    "_turns": ("mistaken", "the talk seed counts every draw since boot, so one user's traffic moves another's "
-                           "reply (CB_TALK_SEED replaces it, but only under its flag)"),
-    "_care_high": ("mistaken", "CB_CHAT_CARE: one turn's high distress stays for every session"),
-    "facts_kept": ("mistaken", "CB_TALK_FORMAT=2: one session's spoken facts reach another's prompt; it only grows"),
-    "watch": ("mistaken", "CB_EYE: the owner's video record, on the one chat"),
-    "watch_lines": ("mistaken", "CB_EYE: the owner's video lines reach every session's talk prompt"),
+    "_turns": ("conversation", "the talk draws that seed the next with CB_TALK_SEED off (order 0172: one user's "
+                               "traffic moved another's reply)"),
+    "_care_high": ("conversation", "CB_CHAT_CARE: a high-distress turn earlier in it; not in the mood, so it never "
+                                   "reaches a colleague through the company's mood (order 0172)"),
+    "facts_kept": ("conversation", "CB_TALK_FORMAT=2: the facts its spoken answers stood on (order 0172)"),
+    "watch": ("conversation", "CB_EYE: the video watched, the owner's own chat's; a session has none (order 0172)"),
+    "watch_lines": ("conversation", "CB_EYE: the video's lines, the owner's own chat's; a session has none (0172)"),
     **{k: ("boot", _BOOT) for k in ("emitter", "facts", "grounded", "exe", "appraiser", "max_new_tokens",
                                     "n_candidates", "casual_fallback", "history_turns")},
     **{k: ("boot", _STAGES) for k in ("candidates", "mediate", "_guard", "with_history", "talk_context")},
