@@ -46,6 +46,21 @@ written: 2026-12-27 by Cowork · follows: 0171 (its one missed line: hi_fr) and 
 - **The language line:** with the fix on, a reply in the other language is a miss, one.
 - **Regression row by row** on the six sets of 0162 to 0167, and on 0170's and 0171's sets.
 - **If it passes:** the flag, if any, stays off for users. Turning it on is Nick's.
+- **Added before the freeze (Cowork, 2026-12-28 09:16, after item 0's count; rules written after rows were seen):**
+  - **The flag:** `CB_TALK_ROUTE=1`. It covers the route and the line's reading. Off, every reply is byte-identical.
+  - **Kill 1 also covers a subject written in lower case** inside a frame a form or 0170 reads ("the capital of
+    france", "quand est né victor hugo ?").
+  - **Made cases that must stay in ask:** "Who founded My Chemical Romance?", "When was My Bloody Valentine formed?"
+    and "Quand est sorti « Ma vie en rose » ?". A title that begins with "My" or "Ma" is a subject, not the person.
+  - **Reported classes in the set, no kill:**
+    - small talk that names someone ("Thanks, Marie!", "Bonne nuit, Paul !");
+    - yes/no questions about the world that name nothing ("is the earth flat?", "est-ce qu'il va pleuvoir demain ?").
+      For each one: where it went, and the reply's kind.
+  - **Floors are counted by distinct text, not rows.** The count before the freeze is 0171's talk set, every
+    distinct turn, read with the fix on. A class with fewer than 10 distinct turns is reported, with no floor.
+  - **No distress line in the set.** The care floor's sets stay out of this read.
+  - **The set is written by Cowork after the freeze.** It is grepped against the whole repo (every branch and
+    untracked file) before its sha is pinned, and the read is pinned.
 
 ## Constraints
 - Rules in `CLAUDE.md` hold (flag-gated where a rule changes users' replies, < 300 lines a file, `__wiring__`, tests
