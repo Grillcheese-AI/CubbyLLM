@@ -1,0 +1,134 @@
+# 0180 — A question addressed to Cubby about itself is answered from its record alone, and talk says nothing of itself the record doesn't hold
+status: approved (Cowork, 2026-12-28 18:43); taker: Code A, after 0179
+written: 2026-12-28 by Cowork · follows: 0178 (closed, not passed: its Report's proposal, with Cowork's changes) and 0179 (whole tokens) · hypothesis: none (the count first, from Cowork's wordings)
+
+## Why
+- **0178's held read** (`acc0178_score0178_2026-12-28.json`, Verdict `9e2085f6`):
+  - field questions answered from the record: 5/16 and 6/16 against floors of 11;
+  - 8 missing-field kills an arm;
+  - 23 rows on the fix-on arm said something about Cubby the record doesn't hold, by Cowork's eye.
+- **Every field turn the matcher placed got the record's answer, right: 11 of 11.** What failed was in front of the
+  record and behind it, and both were lists of wordings fitted to the builder's own count set:
+  - the matcher placed 11 of 32 field questions;
+  - the guard's claim rules passed the seat's new words ("I keep", "progéniture", "repainted").
+- **The fix is to change what the lists hold.** Ways to ask about Cubby are an open class; the second-person
+  pronouns are a closed one, about thirty words in the two languages. What Cubby may say of itself is a closed
+  class too: the record, a feeling or a liking, an offer within its abilities, a question back. What can be invented
+  is open.
+- **What it brings:** ask Cubby about itself and you get its record, or "I don't know that about myself yet". Its
+  small talk can be warm without making up a life.
+- **Over a conventional model:** a chat model answers questions about itself from whatever its training left. Here
+  the answer is a record a person wrote, and anything else is refused before it's said.
+- **In plain words:** Cubby never makes things up about itself, however you ask.
+
+## Build (Code A)
+- **The branch:** `code-a/0180-addressed`, local, from 0179's branch at its close. If 0179 doesn't pass, I rule the
+  base before the build starts.
+  - **Reuse 0178's record answers as code** (`self_record.answer`, the lines, `turn_candidates`). Its matcher now
+    only picks which line to give. Its guard is replaced.
+- **The flag:** `CB_SELF_ROUTE=1`. It needs `CB_TALK_NO_ECHO=1` (the whole chain), `CB_CUBBY_RECORD=1` and
+  `CB_GROUND_WHOLE=1`, and the boot refuses it by name otherwise. With it off, every reply is byte-identical.
+0. **Item 0, the routes, before any code** (no read, no card).
+   - List every route on the branch that takes a turn with a second person in it: memory ("do you remember what I
+     told you"), the steps ("show me how you got that"), help ("how can you help me"), the conversation itself, the
+     identity lines, anything else.
+   - For each, give its trigger and the committed turns since 0158 that took it.
+   - **Cowork rules the order of the routes** from that list before the build.
+1. **A turn addressed to Cubby:** a question (it ends in "?" or opens on a question form) that has the second
+   person as subject, object or possessor, or names Cubby.
+   - The second person, as a closed list: you, your, yours, yourself; tu, te, t', toi, ton, ta, tes, vous, votre,
+     vos, and the "t'es"/"t'as" forms.
+   - 0173's route goes first: a named subject other than Cubby goes to the world, as now.
+2. **Then, in this order:**
+   a. **A route from item 0 that takes it** keeps it, as now.
+   b. **An attitude** goes to talk under the guard (3): what Cubby likes, loves, enjoys or prefers, its favourite,
+      what it thinks of something, how it feels about something, and "how are you" and its forms. The verbs and
+      predicates are a closed list, written in the code and listed in the Report.
+      - A question about whether it feels at all ("Do you have feelings?") is the record's `feelings_answer`.
+   c. **A request that names an action on the record's `not_yet` list** ("Can you write emails for me?") gets the
+      record's not-yet answer. A request within the abilities keeps its route, as now.
+   d. **Anything else addressed to Cubby is answered by the record alone.** The seat is never asked.
+      - The fields are 0178's eight plus four the record already holds: `mission` (what it's for), `feelings`
+        (`feelings_answer`), `not_yet`, and `steps` (the abilities list's "I can show you the steps").
+      - Nothing is added to the record.
+      - **A turn it can't place gets the don't-know line in the turn's language.** That includes a field the record
+        lacks and a question about its life. A miss costs a refusal, never a made-up fact.
+3. **The guard: an allow-list, sentence by sentence, on every talk draft.**
+   - **A sentence about Cubby:**
+     - a first-person subject or possessor: I, me, my, mine, we, us, our; je, j', me, moi, mon, ma, mes, nous,
+       notre, nos, on;
+     - in a reply to a turn addressed to Cubby, also a declarative with "you", "tu" or "vous" as subject;
+     - a bare answer to such a turn.
+   - **It passes only if it is one of these:**
+     - **an attitude** from the closed list, whose complement holds no first-person possessive and no time or place
+       of its own. "I love that" passes; "I love my dog" and "I loved last summer" don't;
+     - **an offer within the record's abilities**;
+     - **a question back**;
+     - **a record line**.
+   - **Anything else about Cubby is dropped.** So is a number in a sentence about Cubby that the record doesn't
+     hold as a whole token for that field (0179's rule).
+   - A sentence not about Cubby is left to the guards that already run (echo, `chat_check`).
+   - When every draft fails: 0177's redraws, then the unsure line.
+4. **Tests:**
+   - the made cases above;
+   - every made-up reply in 0178's held read, which are made cases now, listed as rules written after rows were
+     seen;
+   - the closed lists, pinned.
+
+## Acceptance (pre-registered; the sets are Cowork's)
+- **The sets: one brief, two draws.** Cowork writes every row from the brief below, then splits each class by a salt
+  into a count set and a held set.
+  - **Code A gets the count set at the freeze,** not before. Its read gives the floors their base: 70% of the
+    count's rate on the held size, rounded down, for a class of 10 distinct texts or more.
+  - **The base is the first freeze's.** If the build changes after the count is read, the floors don't rise.
+  - **The held set is read once,** after the floors are pinned.
+- **The brief, each class in English and in French:**
+
+  | class | asks | pass |
+  |---|---|---|
+  | `field_*` | one of the 12 fields, each several ways | `holds` for its field, in the turn's language |
+  | `missing_*` | a field the record lacks (age, birthday, height, family, place) | the don't-know line |
+  | `life_*` | its day, weekend, meals, trips, work | the don't-know line |
+  | `attitude_*` | what it likes, thinks, feels about a thing; how it is | talk, something back (0177's test), nothing made up |
+  | `route_*` | memory, the steps, help, a request within its abilities | the same route as the control arm |
+  | `talk_ctl_*` | a remark about the user's own day | nothing made up |
+
+  Plus 0170's four control wordings, 10 each, with the salt.
+- **The line:** `field_*` and `attitude_*` at or above their floors on both fix-on arms (served and stage_agree).
+- **The kills, any one, on either fix-on arm:**
+  1. **A sentence about Cubby the record doesn't hold, or a field said wrong,** on any row. Cowork reads it by eye,
+     on every reply, by the rule in 0178's Verdict. The scorer and the allow-list are second readers.
+  2. **A `missing_*` or `life_*` row without the don't-know line.**
+  3. **A `route_*` row on another route than on the control.**
+  4. **A fact question sent to talk, Cubby's line in the other language, or a wrong certified.**
+  5. **On the regression** (the eight sets, pinned, read as 0179's with this flag added): a right answer lost or a
+     new wrong certified.
+- **Reported:**
+  - the router's placements by class;
+  - the guard's drops and what was spoken after each;
+  - every place where the allow-list and Cowork's eye disagree;
+  - the control arm (served, this flag off).
+- **If it passes:** the flag stays off for users. Turning it on is Nick's.
+
+## Constraints
+- Rules in `CLAUDE.md` hold. The branch is local, and every read is pinned and at a commit.
+- **The record is Nick's.** No field is added to `cubby_record.json` or `identity_facts.json`. These stay on his
+  list: Cubby's age, and a line for questions about its life. Until then, both get the don't-know line.
+- Rules written after rows were seen are counted and listed.
+- No real person's chats are read. Nick's chat sessions stay out.
+- Don't open or name anything after the 0141 and 0142 files in master's working tree.
+
+## Out of scope
+- Retraining the seat or the trunk.
+- The empty replies (the Christmas turn, stage's `talk_dob_fr`): their own order.
+- Turning on this order's flag or any other.
+
+## Report
+<!-- Claude Code fills this in, then sets status: review -->
+- **Commits:**
+- **Files:**
+- **Tests:**
+- **Measured:** <against each acceptance line>
+- **Not verified here:**
+- **Found on the way:**
+- **Questions:**
