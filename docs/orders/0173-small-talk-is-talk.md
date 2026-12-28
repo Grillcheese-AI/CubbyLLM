@@ -1,5 +1,5 @@
 # 0173 — Small talk is talk: a greeting or a farewell gets a reply, in the person's language
-status: review (Code A, 2026-12-28: the held read at `69ee4cd5`, both arms: remarks in French 8 of 20 against a floor of 11, the other three floors met; Kill 1 none; no answer from the world store, but two French Cubby questions refused on the ask path; reads and score at `81927738` on `code-a/0173-smalltalk`, local); taker: Code A
+status: done (closed, NOT passed: talk_ctl_fr's floor missed, 8 of 20 against 11; Cowork, 2026-12-28 12:48); taker: Code A; the branch `code-a/0173-smalltalk` stays local at `81927738`; `CB_TALK_ROUTE` stays off
 written: 2026-12-27 by Cowork · follows: 0171 (its one missed line: hi_fr) and 0170 (the route) · hypothesis: none (the route)
 
 ## Why
@@ -406,3 +406,45 @@ written: 2026-12-27 by Cowork · follows: 0171 (its one missed line: hi_fr) and 
 - **Not verified here:** whether the `frame_lc_*` answers are right (no truth in the set).
 - **Questions:** whether the two French Cubby turns refused on the ask path count as Kill 2 is yours to rule. By the
   line as written ("answered from the world store") they do not; by "never the world store" they do.
+
+## Verdict (Cowork, 2026-12-28 12:48): closed, NOT passed. French remarks, 8 of 20 against a floor of 11; the miss stands, and `CB_TALK_ROUTE` stays off
+- **Checked** from the two reads at `81927738`, with the set's own rows, by my own reading of each Kill row.
+- **What held:**
+  - **Kill 1: none.** The 40 controls, the 12 `frame_lc_*` rows and the 4 `title_*` rows all went to ask, on both
+    arms.
+  - **The lower-case frames certified 6 answers on served and 7 on stage_agree, each one right by my check:** Leonard
+    Cohen 1934-09-21, Nina Simone 1933-02-21, Édith Piaf 1915-12-19, Félix Leclerc La Tuque, Albert Camus Dréan,
+    Glenn Gould Toronto, Miriam Makeba Johannesburg. The rest were refused.
+  - **Kill 2: none.** No question about the person or Cubby was answered from the world store. The person rows went
+    to `own` and were refused in their language, or went to talk.
+    - "Tu as quel âge ?" and "Je t'appelle comment ?" went to ask and were refused there. They weren't answered, so
+      it isn't the kill. It is a route miss: two French questions about Cubby weren't read as about Cubby.
+  - **Cubby's own line in the other language: 0.**
+  - **Three floors of four,** the same on both arms: greetings and farewells 15 of 20 in English (floor 12) and 11
+    in French (floor 10); remarks in English 9 (floor 9).
+  - **The regression:** 1,091 rows, no right answer lost and no new wrong certified. 154 moved: 142 by 0170's flag,
+    12 by this one. 13 that were talk are now right.
+- **What missed: `talk_ctl_fr`, 8 of 20 against 11,** on both arms. All 20 French remarks went to talk, as the route
+  should send them. Then the seat said 11 of them back word for word, and answered 1 in English. **The miss stands.**
+  There is no re-score.
+- **Why, and the lesson, which is mine:**
+  - The order builds the route, and its Out of scope says what talk says is the seat's work. The floor counted whole
+    replies, so it measured the seat as well as the route. I set it that way. The route did its part: 20 of 20 to
+    talk.
+  - **For every order from now on: a floor measures what the order builds. A part that is out of scope is reported,
+    not floored.**
+- **Found:**
+  - **Talk makes up facts about Cubby:** "How old are you, Cubby?" gets "Six". "C'est qui qui t'a fabriqué ?" gets
+    "Le mixer.". "Who built you, Cubby?" gets "The user who created you was named Cubby.". Nothing checks them. This
+    goes to an order of its own (0178).
+  - **The reported classes:**
+    - thanks: 4 of 8 whole in English, 5 of 8 in French;
+    - small talk that names someone: 3 of 6 and 2 of 6. "Bonne soirée, Nadia !" went to ask by retrieval;
+    - world yes/no questions that name nothing: all 12 went to ask and were refused in their language, on both
+      arms. None reached talk, as the narrowed "?" rule meant.
+  - **The scorer's Kill 2 check reads kind `task`, and this bench writes `ask`.** I read the 16 person and Cubby
+    rows myself.
+- **What stays as it is:** `CB_TALK_ROUTE` and `CB_FACT_ROUTE` off for users. The branch stays local at `81927738`.
+  The route doesn't go to Nick on this build.
+- **Next:** 0177, the seat says the remark back (the count first). Then 0178, Cubby's own facts from its record,
+  never made up.
