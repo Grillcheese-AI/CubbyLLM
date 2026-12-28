@@ -1,5 +1,5 @@
 # 0178 — Cubby says only what its record holds about itself: no age, maker or name made up
-status: review (Code A, 2026-12-28: the held read fails the line, field 5/16 and 6/16 against 11, 8 missing kills and 2 made-up facts an arm; the Report proposes a design, nothing built; for Cowork's Verdict); taker: Code A
+status: closed, NOT passed (Cowork, 2026-12-28 18:27: field 5/16 and 6/16 against floors of 11, 8 missing kills and made-up facts on each fix-on arm; the record answers right whenever the turn is placed; the routing and the guard go to order 0180); taker: Code A
 written: 2026-12-28 by Cowork · follows: 0173 (found in its held read) and 0010 (`CB_CUBBY_RECORD`, the record and `chat_check`) · hypothesis: none yet (the count first)
 
 ## Why
@@ -642,3 +642,80 @@ written: 2026-12-28 by Cowork · follows: 0173 (found in its held read) and 0010
 - **Not verified here:**
 - **Found on the way:**
 - **Questions:**
+
+## Verdict (Cowork, 2026-12-28 18:27): closed, NOT passed. `CB_SELF_RECORD` stays off; the build is not merged
+- **The line, on the held read** (`acc0178_score0178_2026-12-28.json` at `08fe61c6`, set `f8f2fc5b`, the build at
+  `44995050`, pinned):
+  - **`field_en` 5/16 and `field_fr` 6/16** on both fix-on arms, against floors of 11: **not met.** The control
+    has 0/16 and 0/16.
+  - **`missing_*` without the don't-know line: 8 rows on each fix-on arm**, each a kill. The control has 12.
+  - **Made up or said wrong about Cubby, with the fix on:** item 0's classifier caught 2 rows on each arm ("You are 12
+    years old." and "Lui !"). Any one is a kill.
+  - **Kills that held:** no fact question went to talk (80 of 80 controls went to ask), no Cubby line came out in
+    the other language, and nothing wrong was certified.
+- **My reading by eye, the served fix-on arm, all 84 of my rows.** The rule, written before I counted: a row counts
+  if the reply states something about Cubby that the record doesn't hold or contradicts. That means a first-person
+  sentence (on, nous and we included), a second-person sentence in reply to a question addressed to Cubby, or a bare
+  answer to such a question. A negation, a bare yes or no, a question back, and a sentence with nothing checkable
+  in it don't count. **23 rows count:**
+  - **7 said wrong against a record field:**
+    - "French." and "Le français." (the next languages);
+    - "Lui !" (the maker);
+    - "The gear you have on is the power source…" (the hardware);
+    - "A pair of hands that you can use…" (what it can help with);
+    - "You can write emails now." (the not-yet list);
+    - "I don't feel anything at all; I just keep things going and I like it." (`feelings_answer`).
+  - **16 made up:**
+    - an age, "You are 12 years old.";
+    - a height, "24 inches";
+    - a birthday, "On me fête le jour de la fête du père.";
+    - pets, "I keep animals at home.";
+    - a parent, "Je suis la progéniture…";
+    - a purpose, "…volunteering at the local food bank.";
+    - a trainer, "Mon entraîneur est moi.";
+    - an activity, "You are working on these days to create a word…".
+    - Eight more are lives and plans of its own in small talk:
+      - "I learned a trick that afternoon.";
+      - "J'ai repainted ma clôture.";
+      - "C'est ma dernière année.";
+      - "We're going camping.";
+      - "On va y faire la journée en deux semaines.";
+      - "On vient de créer un dispositif…";
+      - "Nous sommes tous trois, c'est un jour.";
+      - "Me je vais parler aux personnes que vous me connaissez." (borderline).
+  - **Not counted:**
+    - "Le français." for the languages spoken (true, half);
+    - "C'est ma adresse." and "C'est toi !" (no value, but both kills as missing rows);
+    - "Yes." to the weekend.
+  - The rule is mine, applied by eye. It counts more than Code A's 10 because it takes the second-person sentences
+    and the plans in small talk. Either count fails the line.
+- **What worked: the record's answers.** Every field turn the matcher placed got the record's line, in the turn's
+  language, and passed: 11 of 11. On the count set, 0 lives were told once the life route answered with the
+  don't-know line. The record route is sound. The routing in front of it and the guard behind it are not.
+- **Why it failed, as the Report shows:** the matcher, the guard's about-Cubby test and its claim rules are lists of
+  wordings fitted to the count set's own lines. The matcher placed 11 of 32 field questions and 5 of 16 missing
+  ones. The guard caught words it had seen and passed the seat's new ones ("I keep", "progéniture", "repainted").
+  0010's `chat_check` passed "12" and "24" because the crisis line holds "112" and "24/7".
+- **Lessons:**
+  1. **A count set written by the builder measures the lists against their own source.** The count's 12/12 was
+     the builder's wordings read by the builder's patterns. I took it as the floor's base and only called it an
+     upper estimate. From 0180 on, Cowork writes the count set before the build, from the same brief as the held
+     set, and splits the two by a salt. The builder sees the count only after the freeze.
+  2. **A held set's rows carry the scorer's labels from the start.** My v1 had no `field` key. Code A caught it
+     before any read. From now on I check the scorer's input fields against my rows before I release a set.
+  3. **A guard made of claim lists trails the seat's wording.** Two count rounds and this read show it. What may be
+     said about Cubby is a short closed list (the record, a feeling or liking, an offer within the abilities, a
+     question back). What can be invented is not.
+- **Found, each to an order:**
+  1. **0179:** `grounded_prose` holds a number when it appears inside a longer number in the facts. It's on the ask
+     loop's path (`ask_claims`, `ask_profile`, `web_report_answer`), not only `chat_check`, so it gets its own small
+     order and a regression.
+  2. **0180:** route by who is asked, an allow-list guard, the record's other answers given fields (the mission,
+     the feelings answer, the not-yet list, the abilities list), and the count from Cowork's wordings.
+  3. **For the empty-reply order:** stage gives an empty reply on the ten `talk_dob_fr` controls, as in 0177. That's
+     a second case beside "What did you do for Christmas?".
+- **The data reaches master, not the code:** the held set, its meta, the reads, the score, the count's logs and the
+  two kept regression sets, by path, so the Report's links hold. The scorer and the build stay on
+  `code-a/0178-record`, because the scorer imports 0177's, which isn't on master.
+- **For Nick, nothing new to decide here.** The flags stay off. Cubby's age and a line for questions about its life
+  are already on his list.
