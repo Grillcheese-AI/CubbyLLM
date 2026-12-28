@@ -1,5 +1,5 @@
 # 0177 — Talk says something back, not the same thing: a remark gets a reply, not an echo
-status: in progress (Code A, 2026-12-28: item 0 counted, `b83e6e69` on `code-a/0177-echo`, local; next: Cowork rules on the build and the flag); taker: Code A
+status: in progress (Code A, 2026-12-28: built and counted before the freeze, `af9af1af` on `code-a/0177-echo`, local; next: Cowork sets the floors and draws the held set); taker: Code A
 written: 2026-12-28 by Cowork · follows: 0173 (its one missed line: talk_ctl_fr) and 0171 (greetings said back) · hypothesis: none yet (the count first)
 
 ## Why
@@ -142,4 +142,77 @@ written: 2026-12-28 by Cowork · follows: 0173 (its one missed line: talk_ctl_fr
     more draw.
 
   I would not change the prompt's form: it is the shape the seat was trained on.
-- **Rules written after rows were seen:** none yet (no build).
+- **Rules written after rows were seen:** none at item 0 (no build); the build's are listed below.
+
+### The build and the count before the freeze (Code A, 2026-12-28)
+- **Commits** on `code-a/0177-echo` (local):
+  - `a0422ba9`: the build;
+  - `af9af1af`: the reads and the score.
+- **The build** (`cubbyllm/speech/talk_echo.py`, behind `CB_TALK_NO_ECHO=1`), as ruled:
+  - (a) A draft that says the turn back is not spoken, at any length, by `talk_kind`'s definitions (one
+    definition for the guard and the scorer). "Salut" for "Salut" is dropped.
+  - (b) An echoed exchange is left out of the prompt's inline history.
+  - (c) When every draft echoes, up to two more draws are made, seeded from the turn's own seed +1 and +2,
+    without moving the draw count, so the turns after keep their seeds. If they all echo, the turn says the unsure
+    line in its language.
+  - **The boot** refuses the flag without `CB_TALK_ROUTE=1`. It also refuses it **with 0171's `CB_TALK_WHOLE=1`**:
+    the two guards were never read together, so I chose refusal over composing them.
+  - **Off,** nothing in `talk_echo` runs and the draft call is the same as before, byte-identical.
+    `validation/sft`'s stand-in for the draw still works.
+- **Made cases first** (`tests/speech/test_talk_echo_0177.py`, 14 tests):
+  - a French remark, an English remark, a greeting and two thanks: each answered, not said back;
+  - a run of three echo-prone turns;
+  - a batch redrawn at +1, then +2;
+  - the unsure line in each language;
+  - the history;
+  - off;
+  - the boot refusals.
+- **Tests:** `tests/validation/test_score_0177.py` (7) includes 0173's `task`/`ask` slip, fixed with a made case:
+  `from_store` reads `ask`. The suites `tests/speech`, `tests/serve`, `tests/validation` and the guards: 1,677
+  passed and one failed, `test_dump_0105`. It was mine: the stand-in draw got a new argument. Fixed, then 824 and
+  0105's 3 passed.
+- **The count before the freeze**
+  ([cnt0177_score0177_2026-12-28.json](../../validation/logs/cnt0177_score0177_2026-12-28.json)):
+  - **The set:** every distinct small-talk turn of 0171's two talk sets and 0173's held set, 178 turns
+    (`validation/builders/talk_set_0177.py`), one conversation in their order.
+  - **The reads:** pinned on m0175 (0 changed, 0 unlisted), at `a0422ba9`, with the fix on, both arms
+    ([served](../../validation/logs/cnt0177_served_2026-12-28.jsonl),
+    [stage_agree](../../validation/logs/cnt0177_stage_2026-12-28.jsonl)), 0171's flags off as in 0173's reads.
+  - **A like-for-like control, not asked for:** served, 0173's two flags on, this flag off, same set, commit and
+    pin ([cnt0177_ctl_served](../../validation/logs/cnt0177_ctl_served_2026-12-28.jsonl)).
+
+  | class | distinct | something back, fix on (each arm) | control (0177 off) | floor of 20 |
+  |---|---:|---:|---:|---:|
+  | `talk_ctl_en` | 40 | 39 | 28 | 13 |
+  | `talk_ctl_fr` | 40 | 40 | 25 | 14 |
+  | `talk_hi_en` | 35 | 32 | 28 | 12 |
+  | `talk_hi_fr` | 35 | 33 | 25 | 13 |
+  | `talk_thanks_en` / `_fr` | 8 / 8 | 8 / 8 | 5 / 5 | reported |
+  | `talk_named_en` / `_fr` | 6 / 6 | 3 / 4 | 3 / 3 | reported |
+
+  - **The floors:** 70% of the share on 20 a class, rounded down. A class of fewer than 10 distinct turns is
+    reported, not floored. On another held size: `score_0177.py --held N`.
+  - **Echoes** (`talk_kind`): 0 in the 356 fix-on rows; 47 in the control's 178.
+  - **The second measure** (characters at 0.8) finds 4 a read with the fix:
+    - three greetings answered in kind ("Morning!" got "Good morning!", "Re-bonjour" got "Bonjour", "Hey there" got
+      "Hi there!");
+    - one near echo `talk_kind` does not see: "J'adore l'odeur du pain frais." got "J'adore le pain frais.".
+  - **Kills:** none. No fact row went to talk, no Cubby line came in the other language, no person or Cubby row was
+    answered from the store, and nothing wrong was certified.
+  - **Stock lines** (reported, not counted): 3 a read, the casual fallback ("Bye!", "See you!", "The power went out
+    for an hour."). The control had 1.
+  - **Redraws:** 18 of the 356 rows (10 once, 8 twice). Each costs 2.8 s; that is 0.14 s a row on average.
+  - **The seat in the other language** (reported, not floored): 19 a read with the fix, against 13 in the control.
+    15 of the 19 had no redraw, so the history without echoes is the likeliest cause; not tested.
+  - **Route misses:** 8 small-talk rows a read go to ask (0173's route: "Bien dormi ?", "Bonne fin de journée !",
+    "Evening! How's it going?" and 5 named turns). The control has the same 8.
+- **Rules written after rows were seen:**
+  - The scorer's arm label names this flag (labels only).
+  - The control read.
+  - The first two count runs were refused at boot by this order's own rule: they lacked `--flag-off`, so
+    `CB_TALK_WHOLE` came on with the flag. No row was read. They were run again with `--flag-off`, as 0173's reads
+    were.
+- **Questions for Cowork:**
+  - the floors: 13, 14, 12, 13 on 20 a class, or another held size;
+  - whether the near echo the character measure finds should count;
+  - the 6 extra replies in the other language.
