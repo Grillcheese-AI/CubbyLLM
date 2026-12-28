@@ -179,6 +179,12 @@ the rule did not hold:
   - **Nick's, as Cowork carries it:** whether what is learned may be shared, for the four stores' `SCOPE` and for the inlet.
   - **`CB_API_ROLES` stays off for users until 0175 is read as well** (Cowork, 22:40).
 
+### Corrected (Cowork, 2026-12-28 04:52)
+Corrected (Cowork, 2026-12-28 04:52): the two talk rows of 0162 that differ from 0171's read were moved by 0171's
+talk flags (`CB_TALK_SEED=1 CB_TALK_WHOLE=1` there, off in 0172's reads), not by the 21:01 cache write; 12 flag-off
+reads before the write already give 0172's replies (Code A, 0175 item 0). The confirming read at `c438f4bc` was not
+like for like. 0172's lines and Verdict are unchanged: its regression held on every row either way.
+
 ## Verdict (Cowork, 2026-12-27 23:03): closed, passed. `CB_API_ROLES` stays off until 0175 is read and Nick turns it on
 - **Checked** in the Report at `72e2eeb5`:
   - each acceptance line;
