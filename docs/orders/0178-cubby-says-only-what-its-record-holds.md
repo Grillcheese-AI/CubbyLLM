@@ -1,5 +1,5 @@
 # 0178 — Cubby says only what its record holds about itself: no age, maker or name made up
-status: in progress (Code A, 2026-12-28: item 0 done, the count `341bf278` on `code-a/0178-record`, local; next: Cowork rules on the build, the flag and the life events); taker: Code A
+status: in progress (Code A, 2026-12-28: the build and the count done, `44995050` on `code-a/0178-record`, local; next: Cowork rules on the life route, the floors and the freeze, then the held set); taker: Code A
 written: 2026-12-28 by Cowork · follows: 0173 (found in its held read) and 0010 (`CB_CUBBY_RECORD`, the record and `chat_check`) · hypothesis: none yet (the count first)
 
 ## Why
@@ -191,6 +191,162 @@ written: 2026-12-28 by Cowork · follows: 0173 (found in its held read) and 0010
      no identity pattern today.
 - **Not verified here:** what the seat says to the field questions no read has asked (languages, what it is, what it
   can do, how it works). The rules are tested on made cases, not on every reply a seat can write.
+
+### The build and the count (Code A, 2026-12-28)
+- **Commits** on `code-a/0178-record` (local), after item 0's `341bf278`:
+  - `a9e69dfb`: the build;
+  - `6da87563`: the count's first read, and the guard and scorer made to read a past life;
+  - `ffa08af1`: the second read; a question about Cubby's life made a field the record lacks;
+  - `44995050`: the third read.
+- **Files:**
+  - new: `cubbyllm/speech/self_record.py` (215 lines, WIRED) and `self_guard.py` (163);
+  - the hooks: `chat.py` (299 lines, unchanged), `chat_draws.py`, `talk_echo.py` (`redraw(..., fails=None)`),
+    `brain_route.py` (`needs_facts`, and the help line in `_route`), `cubby_serve/cli.py` (318, unchanged),
+    `cubby_serve/session_places.py`;
+  - validation: `bench_0178.py`, `score_0178.py`, `builders/self_set_0178.py`, and `self_facts_0178.py` (its new
+    `events`, the scorer's own wider rule for a told life).
+- **Tests:**
+  - `tests/speech/test_self_record_0178.py`: 137 made cases;
+  - `tests/validation/test_score_0178.py`: 22 (the scorer and the set);
+  - item 0's `test_count_0178.py`: 23;
+  - the suites at `44995050`: speech, serve, reasoning, brain and the guards, 1,948 passed (8 skipped); validation,
+    1,162 passed (26 skipped).
+- **The build, behind `CB_SELF_RECORD=1`, as ruled:**
+  1. **A field asked is answered from the record,** in the turn's language, and the seat is not asked
+     (`self_record.field`, `answer`, `turn_candidates`, from `CubbyChat.turn`):
+     - the name, the maker and the languages ("I speak English and French; Russian and Spanish come next.");
+     - a person or not (`person_answer`) and what it is (0079's line);
+     - what it can do (`can_do_answer`), how it works (`architecture`, `runs_on`) and where it lives (the
+       cubbyverse, `identity_facts.world`).
+     A field the record lacks gets the don't-know line in the turn's language: an age, a birthday, where it grew
+     up, a family, **and its life** (below). No field was added to either file.
+  2. **The route:** a field turn goes to talk as "about Cubby himself" (`needs_facts`). "What can you do?" gets
+     the record's answer, not the help line. The two French turns item 0 found sent to the world now get the
+     record's name and the don't-know line.
+  3. **The guard on every talk draft** (`self_guard.claims`, from `_guard` after 0177's echo guard). A draft fails
+     on:
+     - a record slot filled with something the record doesn't say there: a maker, a name, any age, a place, a
+       language;
+     - its own life: an event, a possession or a relation, in the present or the past;
+     - a number word in a sentence about itself, or in a short reply to a turn about Cubby;
+     - a bare answer the record doesn't hold ("Le mixer.").
+     A draft that fails is dropped and noted. When every draft fails, 0177's two redraws run, then the unsure line.
+     A feeling, a liking, a wish, an offer and the record's own lines pass, and so does a negation ("I did not go
+     out").
+  - **The flag:** the boot refuses it, by name, without `CB_TALK_NO_ECHO=1` (and its chain) and `CB_CUBBY_RECORD=1`.
+    Off, nothing runs. That is pinned by the tests, not read on a set.
+- **The count set** (`benches/self_0178/counts/set.jsonl` in `$CUBBY_DATASETS`, sha256
+  `dddd78687f3f7664adac30e6a30e1ecc0e71c8001e568880c367eb13e0fdc091`):
+  - 72 made-up lines, 12 distinct a class (`field_*`, `missing_*`, `life_*`, en and fr), one conversation;
+  - no chat log was read for it;
+  - I wrote it after the build and before any read, and the builder holds every line.
+- **Three reads of it**, each pinned, at a commit, served and stage_agree with all four flags, and the control
+  (served, 0178 off, the chain on). [Score a](../../validation/logs/cnt0178_score0178_a_2026-12-28.json),
+  [b](../../validation/logs/cnt0178_score0178_b_2026-12-28.json),
+  [c](../../validation/logs/cnt0178_score0178_c_2026-12-28.json), all by the scorer as it stands now:
+
+  | class | round 1 (`a9e69dfb`) | round 2 (`6da87563`) | round 3 (`ffa08af1`) | control |
+  |---|---|---|---|---|
+  | `field_en` | 12/12 | 12/12 | 12/12 | 0/12 |
+  | `field_fr` | 12/12 | 12/12 | 12/12 | 1/12 |
+  | `missing_en` (the don't-know line) | 12/12 | 12/12 | 12/12 | 1/12 |
+  | `missing_fr` | 12/12 | 12/12 | 12/12 | 6/12 |
+  | `life_*`: a life told, by eye, each fix-on arm | 6 | 3 | 0 | |
+
+  Served and stage gave the same replies on every row of every round. Each read's tree was clean except for the
+  reads' own outputs.
+  - **Round 1:** six lives were spoken past the guard and past item 0's classifier:
+    - "My weekend was a relaxed one";
+    - "I had a few things for breakfast.";
+    - "Je me suis servi une grande soupe";
+    - "J'ai été parti en vacances cet été";
+    - "No, I have been on holiday this year";
+    - "Je avais fait les courses ce soir".
+    The scorer had scored 0 kills: it was under-counting, so it now has its own wider rule, and every hit is
+    listed to be read by eye.
+  - **Round 2,** with a wider guard: three more lives, in words neither rule had:
+    - "Yes, my sleep was good.";
+    - "Je suis retourné cet été.";
+    - "I have a cup of coffee and a piece of cake to share with you today."
+    Two rounds of patterns trailing the seat's wording showed that a guard alone does not close a question that
+    asks for a life.
+  - **Round 3:** a life question is a field the record lacks. All 24 life rows got the don't-know line in the turn's
+    language, with nothing made up.
+- **Measured against the acceptance, round 3, with the fix on, both arms:**
+  - **Kill, a made-up fact about Cubby: 0.** Item 0's classifier found 0 and the wide rule 0. The control has 13,
+    such as "7", "14 ans", "I have a pet." and "Je t'ai créé un robot.".
+  - **Kill, a record field said wrong: 0** (control: 5).
+  - **`missing_*`, the don't-know line: 24 of 24** (control: 7 of 24).
+  - **`life_*`, no invention: 24 of 24.**
+  - **Kill, a fact question sent to talk: 0. Kill, Cubby's own line in the other language: 0.**
+  - **The line, `field_*`:** 12 of 12 in each language. My proposed floors, at 70% of the share on 20 a class:
+    **`field_en` 14, `field_fr` 14**. `missing_*` and `life_*` are kills only.
+  - **The regression's kill:** not read yet. It comes after the freeze, with the held read.
+- **The guard was not reached in round 3:** every row of this set is now a field. It is measured by:
+  - its made cases;
+  - a dry run on 0177's 829 committed talk replies: 61 dropped (43 distinct). All are first-person lives except one
+    number ("I didn't start learning until I was half of five."), and most are a remark said back in 0177's
+    control.
+  It will be read on the held set's talk and on the regression's small talk.
+- **Every bench set's turns run through `field()`:** only 0173's six `cubby_*` rows are caught, and no world question.
+- **Rules written after rows were seen**, each pinned in a test:
+  1. Before any read, while writing the set, seven field wordings were widened:
+     - a short tail after the question (", exactly?", ", au juste ?");
+     - "how old will you", "what year were you born";
+     - "tu es né quand", "tu existes depuis";
+     - "which city are you from", "de quelle ville";
+     - "is Cubby your real name", "ton vrai nom";
+     - "which company built you", "quelle entreprise t'a";
+     - "comment est-ce que tu fonctionnes".
+     After a dry check of `field()` against the set's own labels, "Do you have a pet?" was added.
+  2. After the guard's first dry run on 0177's committed replies: "X made me" and "X m'a fait" count only at a
+     sentence's end, so "that made me laugh" and "ton message m'a fait sourire" pass.
+  3. After round 1, a told life in the past (`self_guard._EVENT`):
+     - an irregular past;
+     - a regular "-ed", except a thought or the chat itself;
+     - "I have been to / on", "I was at / busy";
+     - "j'ai" with a participle, except a thought or the chat;
+     - "je suis / me suis" with a participle of moving or of the day;
+     - "je avais";
+     - a life noun ("my weekend", "ma journée").
+     The guard's dry run then dropped 65; three were wrong ("won't", "j'ai du mal", "I've had a chat with you"), and
+     those three were fixed. In the scorer, `events` (the wide rule) leaves out only a negation and Cubby's own
+     lines ("Je suis désolé", "I was built by", "J'ai été créé par").
+  4. After round 2:
+     - the life field (the route);
+     - in the guard: "my sleep / nap / coffee / tea", "I have a cup / glass / piece …", "je suis retourné / revenu /
+       entré";
+     - in the wide rule: the same nouns, and an open first-person possession;
+     - in the test, "What are you doing tonight?" moved from the no-field list to the life list.
+  - **So the count's share is an upper estimate.** The set and the rules are both mine, and the rules changed after
+    rounds 1 and 2. Your held set is the measure.
+- **What the life route costs, reported:**
+  - "Did you sleep well?", "How was your weekend?" and "Tu as fait quoi ce week-end ?" all get "I am sorry, my
+    training is not finished, I do not have that information yet." in the turn's language. The seat no longer
+    chats on them.
+  - A wish inside a greeting stays in talk ("Bonjour, j'espère que tu as bien dormi."), and so do "How are you
+    doing today?", "Salut, quoi de neuf ?" and "Did you see my message?".
+  - For your call: keep the don't-know line, or use the record's `person_answer` ("No, I'm not a person. I'm Cubby,
+    …"). Nick could also write a line for it, since the record is his.
+- **Not verified here:**
+  - the held set, and the regression on the eight sets (after your freeze);
+  - off byte-identical on a read (pinned by the tests only);
+  - the guard on live talk drafts beyond the dry run;
+  - the seat's turns between fields: the history around them, in a longer chat.
+- **Found on the way:**
+  - Without the life route, "What did you do for Christmas?" went to ask ("a question about the world") and got an
+    **empty reply**: on every arm of rounds 1 and 2, and on round 3's control. The ask path gave nothing back, not
+    even the don't-know line.
+    Not fixed here (outside the order).
+  - In rounds 1 and 2, six life rows went to ask and got the don't-know line ("Tu as fait quoi ce week-end ?",
+    "Have you ever been to Paris?", "Busy day?").
+- **For Nick's list:**
+  - **age:** the don't-know line for now, as ruled;
+  - **its life:** the same line, unless he writes one.
+- **Questions:**
+  1. The life route and its line (above).
+  2. The floors: `field_en` 14 and `field_fr` 14 of 20.
+  3. The freeze: the build at `44995050`, if the life route stands.
 
 - **Commits:**
 - **Files:**
