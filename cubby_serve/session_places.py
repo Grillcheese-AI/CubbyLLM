@@ -92,6 +92,10 @@ _CNT = "a counter"
 _STORE = "the store: what the sources gave, and what a user teaches (learned, under the brain's worlds)"
 _FETCHED = "facts fetched from the sources join the loop's world: the same knowledge for every asker"
 _LEARNS = "the ask loop's (0083) and the outcomes' (0127) learning: under sessions, the owner's own (learned_scope)"
+_CALL = "a per-call record, rewritten by every call and read after it in the same request (the turn lock, 0172)"
+_CACHE_OF = "a cache of what a public service said (a label, robots.txt, a claim's dissent): the same for every asker"
+_WEB = "facts fetched from sites, kept across days: public knowledge, like AskDated.known; 0175 rules on any asker's words"
+_MOOD_OWN = "the mood's own object: api_sessions.new_mood builds one for each company or user"
 HELD = {
     "AskLoop._graph": ("turn", "set and cleared within one ask"),
     "AskLoop.calls": ("shared", _CNT),
@@ -143,6 +147,45 @@ HELD = {
     "TextT.W": ("boot", "a seeded projection, made at the first input: the same whoever's it is"),
     **{f"{c}.{a}": ("learned", _INLET) for c, a in (("Neurons", "homeo"), ("Homeostasis", "brakes"), ("Brake", "a"),
                                                     ("Brake", "b"), *(("Survival", x) for x in _SURVIVAL))},
+    # order 0172, reopened: the classes the booted brain's object graph holds (validation/graph_0172.py) and every
+    # source class; the per-call records are written and read inside one request, under the turn lock with sessions
+    **{f"{c}.{a}": ("turn", _CALL) for c, a in (
+        ("WikidataSource", "last"), ("WikidataSource", "miss"), ("WikidataSource", "times"), ("WikiResolve", "last"),
+        ("WebSource", "last"), ("WebSource", "times"), ("NewsSource", "last"), ("NewsSource", "times"),
+        ("NewsSource", "provenance"), ("NewsSource", "licence"), ("Cubby450mTalk", "last"), ("SlotEmitter", "last"))},
+    **{f"{c}.{a}": ("turn", "an object made for one page, link or connection") for c, attrs in (
+        ("_Page", ("_buf", "_ld", "_skip", "jsonld", "lang", "text")), ("_Visible", ("_hidden", "_open")),
+        ("_PinnedHTTP", ("sock",)), ("_PinnedHTTPS", ("sock",)),
+        ("_Story", ("credits", "in_label", "in_source", "in_user", "label", "out", "skip", "source", "user")))
+       for a in attrs},
+    **{f"{c}.{a}": ("shared", _CNT) for c, a in (
+        ("WikidataSource", "calls"), ("WebSource", "calls"), ("WebCache", "calls"), ("WebWikidata", "calls"),
+        ("NewsSource", "calls"), ("NewsSource", "errors"), ("CubelangSession", "n_requests"))},
+    **{f"{c}.{a}": ("shared", _CACHE_OF) for c, a in (
+        ("WikidataSource", "_labels"), ("WebCache", "_robots"), ("NewsPolicy", "_robots"), ("WebWikidata", "_up"),
+        ("WebWikidata", "_dissent"), ("FastWordEncoder", "_sig_cache"), ("Lexicon", "_memo"))},
+    **{f"WebSource.{a}": ("shared", _WEB) for a in ("tally", "held", "provenance")},
+    **{f"WikiResolve.{a}": ("shared", "a label's items in the claims the source served (_links.json); 0175 rules on a "
+                                      "taught fact's text in it") for a in ("links", "_links_dirty")},
+    "WikiResolve.choices": ("learned", "the askers' clarify picks, which bind a name for everyone: refused at boot "
+                                       "with sessions (learned_scope.refuse_choices) until Nick rules on sharing"),
+    "BraveBackend._next": ("shared", "the search API's rate clock, one for the server on purpose"),
+    **{f"Archive.{a}": ("shared", "the news archive's poller (the owner's): its crawl clock, robots, keys and file "
+                                  "lock; no asker's words") for a in ("_last", "_robots", "keys", "fd", "p")},
+    "Gdelt.ids": ("shared", "the events the archive holds, by id (the poller's)"),
+    **{f"{c}.{a}": ("boot", "made on first use: the same whoever asks") for c, a in (
+        ("WikiNamesakes", "_ns_state"), ("WebSource", "_aliases"), ("Cubby450mTalk", "_vocab"))},
+    **{f"Library.{a}": ("boot", "the skills library: the night practice and the host's discount change it (the "
+                                "owner's), never a turn") for a in (
+        "discounted", "helpers", "inverses", "retired", "retired_helpers", "retired_inverses", "rules")},
+    **{f"StoreRelations.{a}": ("shared", _FETCHED) for a in ("_declared", "_n", "_rels")},
+    **{f"TripleIndex.{a}": ("shared", _STORE) for a in ("_rel_n", "_reused", "_seen", "n_facts", "n_parsed")},
+    **{f"Afferent.{a}": ("mood", _MOOD_OWN) for a in ("arousal", "source", "timing_consent", "turns", "valence",
+                                                      "warmth")},
+    **{f"NeuroUpdate.{a}": ("mood", _MOOD_OWN) for a in (
+        "_da_sensitivity", "_da_tolerance", "_ne_sensitivity", "_since_reward", "affect_arousal", "cortisol",
+        "curiosity", "dominant_emotion", "dopamine", "noradrenaline", "oxytocin", "pain", "rewards_taken", "serotonin",
+        "stress", "valence")},
 }
 HELD_CLASSES = sorted({k.split(".")[0] for k in HELD} | {"Brake", "Survival", "TextW", "AskProfile", "AskRecall", "ReasoningCortex", "MemoryCortex",
                                                          "Cubby450mEmitter", "Proposer"})

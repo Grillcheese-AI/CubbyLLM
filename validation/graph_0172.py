@@ -7,7 +7,9 @@ object graph, not read off a list. `tests/serve/test_session_places_0172.py` sca
   never walks into a module, a class, or numpy and torch values. Each class of ``cubbyllm`` or ``cubby_serve`` met is
   kept, with its bases of those packages (`mro`).
 - ``main``: boots the served brain (the `cubby` preset, `served_preset.boot`), with ``CB_API_ROLES=1`` and ``--also``'s
-  flags as order 0172's read sets them, walks it, and writes the classes (``--out``), under the card lock.
+  flags as order 0172's read sets them, walks it, then runs 0172's two-session turns (`read_0172.TURNS`, through
+  `rule_api.turn` as that read does) and walks it again, for what a turn mounts lazily (the rule store, its
+  sessions); it writes the classes of both walks (``--out``; each class says when it was met), under the card lock.
 
     python validation/graph_0172.py --out validation/logs/graph_0172_<date>.json [--also]
 
@@ -114,14 +116,25 @@ def main(argv=None) -> int:
     if a.also:
         os.environ.update(ALSO)
     out = pathlib.Path(a.out)
+    from read_0172 import TURNS, Handler
+    from cubby_serve import post, rule_api
     with hold("code-a: 0172 the booted brain's classes"):
         t0 = time.perf_counter()
         brain = B.boot_served(fresh_store(str(out)) + ("--history", str(out.with_suffix(".history.jsonl"))), log=str(out))
         boot_s = time.perf_counter() - t0
-        found = classes(brain)
+        found = {k: dict(v, when="boot") for k, v in classes(brain).items()}
+        h, sids = Handler(), {}
+        for who, text in TURNS:
+            req = {"messages": [{"role": "user", "content": text}], "use_ask": True}
+            if who in sids:
+                req["session"] = sids[who]
+            _code, rec = rule_api.turn(h, brain, req, lambda u, req=req: post._board_turn(h, brain, u, req))
+            sids.setdefault(who, rec.get("session"))
+        for k, v in classes(brain).items():
+            found.setdefault(k, dict(v, when="after the turns"))
     meta = {"order": "0172", "started": time.strftime("%Y-%m-%d %H:%M:%S"), "boot_s": round(boot_s),
             "flags": {k: v for k, v in sorted(os.environ.items()) if k.startswith("CB_")},
-            "preset": __import__("served_preset").record(), "n_classes": len(found)}
+            "preset": __import__("served_preset").record(), "n_classes": len(found), "turns": len(TURNS)}
     out.write_text(json.dumps({"meta": meta, "classes": found}, indent=1, sort_keys=True) + "\n", encoding="utf-8")
     print(json.dumps({"n_classes": len(found)}), flush=True)
     return 0

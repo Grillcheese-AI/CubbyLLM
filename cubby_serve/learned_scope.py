@@ -71,6 +71,21 @@ def refuse_unscoped() -> None:
                          "(order 0172; sharing what is learned is Nick's question)")
 
 
+def refuse_choices(loop) -> None:
+    """At boot, after the ask loop is built: under ``CB_API_ROLES=1``, the Wikidata source's choice ledger
+    (`WikiResolve.choices`, ``_choices.json`` beside the cache) neither learns nor binds. It is learned with no scope:
+    three askers' clarify picks bind a name for every asker, a client can send three ``asker`` strings, and the
+    ledger keeps them in plain text (Cowork, 2026-12-27 23:16, as the inlet: until Nick rules on sharing what is
+    learned). Its file is not read, written or moved; without sessions, serving keeps it as before."""
+    from cubby_serve import rule_api
+    if not rule_api.on() or loop is None:
+        return
+    src = getattr(loop, "source", None)
+    for s in (src, *(getattr(src, "sources", None) or ())):
+        if getattr(s, "use_choices", False):
+            s.use_choices, s.choices = False, {}
+
+
 def shared_record(rec: dict) -> bool:
     """Whether the night and the naps may learn from an ask record: one made outside an API session, or any while
     the episodes are shared."""
@@ -157,5 +172,5 @@ def scoped(brain, sid: str | None, s, held: OrderedDict):
                 brain.__dict__["outcome_striatum"] = saved["outcome_striatum"]
 
 
-__all__ = ["MAX_OWNERS", "SCOPE", "SCOPES", "UNSCOPED", "fork", "fork_world", "key", "refuse_unscoped", "scoped",
+__all__ = ["MAX_OWNERS", "SCOPE", "SCOPES", "UNSCOPED", "fork", "fork_world", "key", "refuse_choices", "refuse_unscoped", "scoped",
            "shared_record"]

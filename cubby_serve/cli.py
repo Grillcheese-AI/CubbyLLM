@@ -165,7 +165,7 @@ def boot(args, ap: argparse.ArgumentParser):
     use_host_key()                                       # the vault's key: the server names its place (0031)
     from cubby_serve import client_mode                  # order 0140 (CB_CLIENT_MODE=1): lookups off, harness, guard
     client_mode.before(args)
-    from cubby_serve.learned_scope import refuse_unscoped
+    from cubby_serve.learned_scope import refuse_choices, refuse_unscoped
     refuse_unscoped()                                    # order 0172: no learned store without its scope, with sessions
     from cubby_serve.build import build_serve
     from cubby_serve.api import serve_http  # noqa: F401 -- the shell serves it
@@ -217,6 +217,7 @@ def boot(args, ap: argparse.ArgumentParser):
                                  max_new=args.ask_max_new, news=news_source(args),
                                  history_path=args.history or None, web=web, skills=args.skills or None,
                                  books=args.books, tense=False if args.no_tense else None, loci=args.loci)
+        refuse_choices(brain.ask_loop)                   # order 0172: the choice ledger neither learns nor binds, with sessions
         print("  web: " + (f"{web.backend.name} behind {args.ask}, reader {'the local model' if web.reader else 'off'}; "
                            "a web fact is held until two independent sites state it" if web else
                            "off (set BRAVE_SEARCH_API_KEY or --searxng to turn it on)"), flush=True)

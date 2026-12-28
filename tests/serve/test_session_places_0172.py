@@ -2,7 +2,10 @@
 fail on a write that is not placed, and on a place that the code no longer writes:
 - what is written on the chat or the brain (as ``self`` in their classes, or as ``chat``, ``brain``, ``self.chat``,
   ``brain.chat``, ``self.brain``, ``h.brain``), by any module in ``cubbyllm/`` and ``cubby_serve/``;
-- what the objects a served brain holds (`HELD_CLASSES`) write on themselves outside ``__init__``;
+- what the objects a served brain holds write on themselves outside ``__init__``: the classes on `HELD_CLASSES`,
+  every class the booted brain's object graph holds (`validation/graph_0172.py`'s walks of the served brain, committed
+  as ``validation/logs/graph0172_*.json``, with their bases; and the brain built here), and every class defined under
+  ``cubbyllm/sources/`` and ``cubby_serve/sources/`` (order 0172 reopened: a list alone missed the sources);
 - module-level state a function writes (a ``global`` rebound, or a module-level container changed).
 The live check: turns on a brain built on the CPU, with the session flags on, change only placed attributes, and
 none placed ``boot``. A write the scans cannot see (an alias of the chat under another name) is what the live check
@@ -11,7 +14,9 @@ from __future__ import annotations
 
 import ast
 import collections
+import json
 import pathlib
+import sys
 
 import pytest
 
@@ -24,6 +29,8 @@ BRAIN_CLASSES = {"CubbyBrain", "BrainRoute", "ReasoningCortex", "MemoryCortex"}
 CHAT_NAMES = {"chat", "self.chat", "brain.chat", "self.brain.chat", "h.brain.chat"}
 BRAIN_NAMES = {"brain", "self.brain", "h.brain"}
 LOOP_NAMES = {"loop", "brain.ask_loop", "self.ask_loop", "h.brain.ask_loop"}   # the ask loop, written from outside it
+GRAPHS = sorted((ROOT / "validation" / "logs").glob("graph0172_*.json"))
+SOURCE_DIRS = ("cubbyllm/sources/", "cubby_serve/sources/")
 MUT = {"append", "extend", "update", "add", "setdefault", "pop", "popitem", "clear", "insert", "remove", "discard",
        "sort", "reverse", "appendleft", "move_to_end"}
 
@@ -97,13 +104,22 @@ def scan_chat_brain() -> dict:
     return found
 
 
-def scan_held() -> dict:
+def graph_classes() -> set:
+    """The classes the booted brain held, by the committed walks of its object graph, with their bases."""
+    names = set()
+    for g in GRAPHS:
+        for v in json.loads(g.read_text(encoding="utf-8"))["classes"].values():
+            names |= {x.rsplit(".", 1)[-1] for x in (v["name"], *v["mro"])}
+    return names
+
+
+def scan_held(extra=()) -> dict:
     found = collections.defaultdict(set)
-    want = set(P.HELD_CLASSES)
+    want = set(P.HELD_CLASSES) | ((graph_classes() | set(extra)) - CHAT_CLASSES - BRAIN_CLASSES)
     for p in _files():
         rel = p.relative_to(ROOT).as_posix()
         for cls, fn in _functions(ast.parse(p.read_text(encoding="utf-8"))):
-            if cls in want and fn.name != "__init__":
+            if cls and (cls in want or rel.startswith(SOURCE_DIRS)) and fn.name != "__init__":
                 for recv, attr in _writes(fn):
                     if recv == "self":
                         found[f"{cls}.{attr}"].add(f"{rel}:{fn.lineno}")
@@ -151,6 +167,28 @@ def test_every_write_the_brains_objects_make_on_themselves_is_placed():
         if k == "loop":
             found[f"AskLoop.{a}"] |= w
     _check(found, P.HELD, "the objects a served brain holds")
+
+
+def test_the_booted_brains_walks_are_committed_and_name_classes_the_code_has():
+    """Order 0172 reopened: the scan reads what the served brain held when it booted, not a list."""
+    assert GRAPHS, "walk the served brain: python validation/graph_0172.py --out validation/logs/graph0172_<arm>_<date>.json"
+    defined = {n.name for p in _files() for n in ast.walk(ast.parse(p.read_text(encoding="utf-8")))
+               if isinstance(n, ast.ClassDef)}
+    for g in GRAPHS:
+        d = json.loads(g.read_text(encoding="utf-8"))
+        assert d["meta"]["preset"] and d["meta"]["flags"].get("CB_API_ROLES") == "1" and len(d["classes"]) >= 20
+        gone = sorted(v["name"] for v in d["classes"].values() if v["name"].rsplit(".", 1)[-1] not in defined)
+        assert not gone, f"{g.name} names classes the code no longer has: walk the served brain again ({gone})"
+
+
+def test_the_brain_built_here_holds_no_class_whose_writes_are_unplaced(monkeypatch):
+    sys.path[:0] = [str(ROOT / "validation"), str(ROOT / "tests" / "serve")]
+    from graph_0172 import classes
+    from test_session_places_live_0172 import build
+    here = {v["name"].rsplit(".", 1)[-1] for v in classes(build(monkeypatch)).values()}
+    found = scan_held(here)
+    missing = {k: sorted(v)[:3] for k, v in found.items() if k not in P.HELD}
+    assert not missing, f"written, not placed in session_places: {missing}"
 
 
 def test_every_module_state_a_function_writes_is_placed():

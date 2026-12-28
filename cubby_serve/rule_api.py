@@ -63,7 +63,9 @@ class Refused(Exception):
 
 class RuleStore:
     def __init__(self) -> None:
-        self.lock, self.turn_lock = threading.Lock(), threading.Lock()
+        # turn_lock: every POST with sessions runs under it (post.handle_post, order 0172 reopened), the API's turn
+        # takes it again inside (rule_api._run), so it is re-entrant
+        self.lock, self.turn_lock = threading.Lock(), threading.RLock()
         self.books: dict = {}                      # (level, place) -> RuleBook, kept across prompts (rules never deleted)
         self.prompts: dict = {}                    # (level, place) -> the last compile {"text", "set_by", "result"}
         self.sessions: OrderedDict = OrderedDict()

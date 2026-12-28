@@ -15,6 +15,17 @@ __wiring__ = "WIRED"
 
 
 def handle_post(h, brain) -> None:
+    """With sessions (``CB_API_ROLES=1``), every POST runs under the one turn lock (order 0172, reopened): a shared
+    object's per-call record (a source's ``last``, a seat's) is written and read inside one request, and never reaches
+    another session's record, whatever the door. Without sessions, as before: nothing is locked."""
+    from cubby_serve import rule_api
+    if not rule_api.on():
+        return _handle(h, brain)
+    with rule_api.store_of(brain).turn_lock:
+        return _handle(h, brain)
+
+
+def _handle(h, brain) -> None:
     from cubby_serve.naps_mount import touch                          # order 0132: a request stops a nap (none: nothing)
     touch(brain)
     if h.path.startswith("/lab") and _lab(h, brain):                  # order 0133 (CB_LAB=1): the Lab, owner only
