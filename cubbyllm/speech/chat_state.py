@@ -10,6 +10,7 @@ import re
 from .identity import (T, affect_block, derived, identity_system, load_facts,  # noqa: E402
                       guess_lang, is_identity_question, is_identity_reply, is_model_guard, voice_ok)
 from ..affect.neurochem import Neurochemistry, appraise  # noqa: E402
+from . import talk_echo  # noqa: E402  (order 0177, CB_TALK_NO_ECHO=1: an echoed exchange is left out of the history)
 
 __wiring__ = "WIRED"
 
@@ -172,7 +173,7 @@ class ChatState:
             return {"facts": facts, "question": user_text}
         turns = []
         if self.history_turns and self.history:
-            for prev in self.history[-self.history_turns:]:
+            for prev in (talk_echo.kept(self.history) if talk_echo.on() else self.history)[-self.history_turns:]:
                 u1, a1 = str(prev.get("user") or "").strip(), str(prev.get("reply") or "").strip()
                 if u1 and a1:
                     turns += [("user", u1), ("assistant", a1)]
@@ -209,7 +210,7 @@ class ChatState:
         if not self.history_turns or not self.history or asks_about_cubby(user_text):
             return user_text
         pairs = []
-        for prev in self.history[-self.history_turns:]:
+        for prev in (talk_echo.kept(self.history) if talk_echo.on() else self.history)[-self.history_turns:]:
             u1, a1 = str(prev.get("user") or "").strip(), str(prev.get("reply") or "").strip()
             if u1 and a1:
                 pairs.append((u1, a1))

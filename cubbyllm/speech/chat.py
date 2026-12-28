@@ -109,8 +109,9 @@ class CubbyChat(ChatState):
         from .identity import has_non_latin
         if has_non_latin(reply):                         # EN/FR only: a base that drifts into another script is not spoken
             return "non-latin script"
-        from . import talk_whole                         # order 0171 (CB_TALK_WHOLE=1): no slot, no question said back
-        if talk_whole.on() and (w := talk_whole.why(self, reply, user_text)):
+        from . import talk_echo, talk_whole              # 0171 (CB_TALK_WHOLE=1): no slot, no question said back; 0177
+        if (talk_whole.on() and (w := talk_whole.why(self, reply, user_text))) or \
+                (talk_echo.on() and (w := talk_echo.why(self, reply, user_text))):   # (CB_TALK_NO_ECHO=1): no echo
             return w
         if is_model_guard(reply):
             # the base model's own guard (refusal / "as an AI" / its maker):

@@ -45,6 +45,8 @@ CHAT = {
     "_said_lang": ("turn", "set by every candidates call"),
     "_seed_draw": ("turn", "talk_seed.new_turn starts it at every turn (CB_TALK_SEED)"),
     "talk_dropped": ("turn", "talk_whole.new_turn starts it at every turn (CB_TALK_WHOLE)"),
+    "talk_echo": ("turn", "talk_echo.new_turn starts it at every turn (CB_TALK_NO_ECHO)"),
+    "_echo_seed": ("turn", "chat_draws.draw clears it at every turn and its first draw sets it (CB_TALK_NO_ECHO)"),
     "last_draws": ("turn", "rewritten by every draw; the record reads it after the turn"),
     "turn_facts": ("turn", "the brain sets it before a talk turn and clears it after"),
     "_rule_vm": ("shared", "the VM session that checks rules, opened once; it keeps no turn's words"),

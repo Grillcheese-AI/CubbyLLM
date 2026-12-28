@@ -170,6 +170,8 @@ def boot(args, ap: argparse.ArgumentParser):
     refuse_plain_cache()                                 # order 0175: with sessions, no search's words on disk
     from cubbyllm.reasoning.talk_route import refuse_alone
     refuse_alone()                                       # order 0173: CB_TALK_ROUTE=1 needs CB_FACT_ROUTE=1
+    from cubbyllm.speech.talk_echo import refuse_alone as no_echo_alone
+    no_echo_alone()                                      # order 0177: CB_TALK_NO_ECHO=1 needs CB_TALK_ROUTE=1
     from cubby_serve.build import build_serve
     from cubby_serve.api import serve_http  # noqa: F401 -- the shell serves it
     if args.ask and not args.wiki:
