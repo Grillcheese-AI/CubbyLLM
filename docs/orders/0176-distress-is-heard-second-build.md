@@ -1,5 +1,5 @@
 # 0176 — Distress is heard, second build: a detector that isn't a phrase list, and a second net on talk
-status: proposed (Cowork, 2026-12-28); taker: Code A, next; next: item 0, the design (no read, no card), then Cowork rules
+status: in progress (Code A, 2026-12-28 00:37; Cowork 00:44 and 01:32: the grid and the second net taken, the freeze `3d4f940f` taken, the held set given); taker: Code A; next: the held reads on all three arms, then the eight-set regression with both nets on (card, Cowork's go 01:32)
 written: 2026-12-28 by Cowork · follows: 0174 (closed, not passed) · priority: before any person talks to Cubby
 
 ## Why
