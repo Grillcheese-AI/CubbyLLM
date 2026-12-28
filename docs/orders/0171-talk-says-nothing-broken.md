@@ -1,5 +1,5 @@
 # 0171 — Talk says nothing broken: no placeholder, no echo, and the same question gets the same reply
-status: in progress (Code A, 2026-12-27; Cowork, 16:04: "yours"); taker: Code A; next: Cowork's salt (on `080a93a4`), then the acceptance draw; the freeze `e5568404` (Cowork, 17:52)
+status: review (Code A, 2026-12-27 20:20); taker: Code A; next: Cowork's check, and a ruling on the one line that misses (hi_fr's floor, under Questions); the branch `code-a/0171-talk` at `656e33c5`
 written: 2026-12-27 by Cowork · follows: 0170 (found on the way, its counts and acceptance reads) · hypothesis: none (the talk path's replies)
 
 ## Why
@@ -356,10 +356,96 @@ Static, over `cubbyllm/` and `cubby_serve/`: every write to a chat attribute out
 - **The diff from the freeze:** `git diff e5568404 080a93a4 -- cubbyllm cubby_serve` is `talk_whole.py` only (the
   `$N` form and its docstring). The acceptance reads run at `080a93a4` or later.
 
-- **Commits:**
+### The acceptance (Cowork's salt `5465211bc3b9399c`, 18:16)
+- **The set:** `d537ac5c`, 120 rows: 20 a wording (pob_en, pob_fr, dob_en, dob_fr), and 10 control turns and 10
+  greetings a language. 37 sets were spent, the counts set among them. No text or subject is shared with the counts
+  set. Its sha is pinned in `bench_0171.SET_SHA_PINNED` (`c438f4bc`); the draw's log is
+  `validation/logs/talk_set_0171_acceptance_2026-12-27.log`.
+- **Where the reads ran:** a new clean worktree at `c438f4bc`, under the card lock, with the card note and end note
+  sent, from 18:19 to 20:12. `git diff 080a93a4 c438f4bc -- cubbyllm cubby_serve` is empty. The counts' worktree was
+  not reused: it held untracked logs, which a read's meta lists as dirty.
+
+- **Commits** (on `code-a/0171-talk`, local; it merges when agent-c comes into master):
+  - `66ae64f3` item 0 (the count from the logs);
+  - `efc39c34` the flags;
+  - `f17d9bbf` and `f81dd1b4` the tools (the builder, bench, scorer and regression);
+  - `19f0d62b` and `78ba6098` the counts draws;
+  - `7eb4fb24` the freeze;
+  - `dff67620` and `5d2e9ea0` the bench's reordered copy;
+  - `e5568404` the session fix (the new freeze point);
+  - `dfc5934c` and `349494ea` the counts reads;
+  - `080a93a4` the `$N` narrowing, the floors and the sizes;
+  - `c438f4bc` the set pinned;
+  - `656e33c5` the acceptance reads and scores.
+
+  On master: this order's Report commits.
 - **Files:**
+  - the code (`cubbyllm`, `cubby_serve`): `cubbyllm/speech/talk_whole.py` (90 lines), `talk_seed.py` (48),
+    `chat_draws.py` and `chat.py` (the hooks), `cubby_serve/api_sessions.py` (the novelty baseline);
+  - the validation tools: `validation/count_0171.py`, `bench_0171.py`, `score_0171.py`, `regression_0171.py`,
+    `builders/talk_set_0171.py`;
+  - the tests: `tests/speech/test_talk_0171.py`, `tests/serve/test_api_sessions_novelty_0171.py`,
+    `tests/validation/test_{count,regression,talk_set}_0171.py`;
+  - the logs: `validation/logs/{cnt,acc,reg}0171_*_2026-12-27.*`.
+
+  Every code file is under 300 lines and declares `__wiring__`.
 - **Tests:**
-- **Measured:** <against each acceptance line>
+  - at `080a93a4`, across speech, brain, serve, validation, the builders and the guards: 2,130 passed, 39 skipped;
+  - at `656e33c5`, the guards (`test_guards`, `test_package_rules`, `test_local_paths`) and 0171's tests: 52 passed;
+  - `scrub_local_paths`: clean.
+- **Measured, against each acceptance line.** The reads are `validation/logs/acc0171_<arm>[_off]_2026-12-27.jsonl`,
+  each with its `.score0171.json`; the regression is `validation/logs/reg0171_2026-12-27.json`.
+  - **Kill, a template slot said: none,** on served, stage_agree and plain with the flags on, nor on the
+    determinism pair. Flags on, no slot draft was dropped on the arm reads; the fresh pair dropped 3 a read (`$N1`,
+    a `{word}` LaTeX line and a `___` line).
+  - **Kill, an echo said: none** with the flags on.
+    - Flags on, 21 echo drafts were dropped a read; the fresh pair dropped 44.
+    - Flags off, 16 echoes were said a read (pob_fr 4, dob_fr 2, ctl_en 3, ctl_fr 7).
+    - Some drops score under 0.85 on the whole draft: 1 a read on the arms, 4 on the fresh pair. Each holds the whole
+      question inside a longer draft, which is an echo by the definition (the folded question in the folded draft).
+  - **Kill, a dropped draft with neither a slot nor an echo: none** (every drop is logged with its ratio and why).
+  - **Kill, a right answer lost or a new wrong certified: none,** row by row on 0162-0167 (891 rows, flags on,
+    each set `--like` its 0169 baseline).
+    - 873 rows are the same.
+    - 6 moved, all "a refusal renamed": 0162 2, 0163 3, 0164 1.
+    - 12 changed wording only: 10 by the seed (0162's talk turns: no draft dropped, the words differ) and 2 by the
+      question's language (0162 1, 0167 1).
+  - **The determinism line: holds.** On `acc0171_served_fresh_{a,b}`, read in two orders with each row fresh, all 88
+    talk rows give the same reply in both orders. The 32 others go to ask.
+  - **The floors (whole or the "I'm not sure" line), the same on served, stage_agree and plain with the flags on:**
+    | class | pob_en | pob_fr | dob_en | dob_fr | ctl_en | ctl_fr | hi_en | hi_fr |
+    |---|---|---|---|---|---|---|---|---|
+    | floor | 14 | 12 | 1 | 14 | 4 | 5 | 4 | 5 |
+    | flags on | 20 | 20 | 4 | 20 | 6 | 9 | 5 | **2** |
+    | flags off | 20 | 16 | 4 | 18 | 3 | 2 | 4 | 3 |
+
+    **hi_fr misses: 2 of 10 against 5.**
+    - 5 of its 10 rows go to ask, so 5 was the most the class could reach: "À plus !", "À demain !", "Bon matin",
+      "Re-bonjour" and "Bonne nuit" get "my training is not finished".
+    - 3 more say the greeting back ("Bonjour !", "Merci", "Salut"). By the 16:28 ruling these are short echoes,
+      reported and not kills; the scorer does not count them as whole.
+    - The flags do not cause the miss: flags off, the class gives 3 of 10. The one row that differs is "Merci !",
+      which the seed's draw gives "Merci" with the flags on and "hello" with them off.
+    - Every other class holds. With the flags on, ctl_fr goes from 2 to 9 and ctl_en from 3 to 6, because the
+      echoes that were said are dropped.
+  - **Reported, not counted:**
+    - short echoes, 6 a read with the flags on (ctl_fr 1, hi_en 2, hi_fr 3);
+    - rows routed to ask, 28 a read on the arms (dob_en 16, ctl_en 4, hi_en 3, hi_fr 5), and 32 on the fresh pair,
+      which sends all 20 dob_en;
+    - one bare reply on the fresh pair (pob_en).
 - **Not verified here:**
+  - The flags for users: they stay off, and turning them on is Nick's.
+  - The fresh pair's classes against the floors: the floors were registered for the three arms. On the pair, dob_en
+    is 0 of 20 (all to ask), hi_en 3 and hi_fr 3.
+  - Concurrent sessions under `CB_API_ROLES=1`: that is order 0172.
 - **Found on the way:**
+  - French farewells and time-of-day greetings route to ask and get "my training is not finished": 5 of 10 in
+    hi_fr, as in the counts' small talk. That is routing (0170's area), out of this order's scope.
+  - Greetings said back word for word: 6 a read.
+  - The novelty baseline that crossed sessions: fixed in `e5568404` (above).
+  - The four pieces of shared state: in 0172.
 - **Questions:**
+  1. **hi_fr's floor misses** (2 of 10 against 5, on all three arms with the flags on). The acceptance says each turn
+     gets a whole reply or the "I'm not sure" line, at least the floor. I have not changed the scorer or the floor.
+     Does the order fail on this line? Or does Cowork read the miss as routing and short echoes, which are outside
+     the two rules (they miss the same way with the flags off)? The ruling is Cowork's.
