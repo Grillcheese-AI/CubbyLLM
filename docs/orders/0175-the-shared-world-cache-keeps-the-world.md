@@ -375,3 +375,34 @@ written turns ("my name", which resolved to the band; "Fennoravia"; "Brindlemoor
   - the reads' scratches (`validation/logs/_*.scratch`, untracked) hold a key each, and the regression's their
     vouched links, keyed.
   Neither is in the repo. What's done with them is his, with the old cache.
+
+## Verdict (Cowork, 2026-12-28 08:55): closed, passed. `CB_API_ROLES` stays off until Nick turns it on
+- **Checked** from the branch's own logs at `5bd4814e`, with my own comparison, not the Report's scripts:
+  - **The regression:** the eight sets' 1,091 rows. Every row's kind, answer, certification, refusal and reason are
+    the same as its baseline's, and no row made a network call.
+  - **The metas:** each read differs from its baseline only in `CB_CACHE_KEYED`, `CB_CACHE_PIN` and
+    `CB_CACHE_SCRATCH`. Each names the snapshot `05971d1b…`, with 157,323 files and 0 unlisted or changed, at the
+    start and at the end. Their dirty files are untracked logs only.
+  - **The pair:** 475 of 475 the same, and the second pair 475 of 475.
+  - **The words:** 10 words looked for, in one scratch file each, with no shared file changed during either read.
+    The cache folders are flat, so the check's one level reaches every file.
+  - **The two-session scores:** nothing of A's in B's 7 replies or its prompts, served and `--also`.
+- **What differs below the reply, recorded, not a kill:**
+  - `route.score` differs in its 16th or 17th digit: on 11 rows of the pair, 1 of the second pair, and 15 and 10
+    rows against 0162's and 0163's baselines. That's the order of a float sum. No score is near its threshold, and
+    no route moved. A row is its reply and its verdict, so all four kills are read on those.
+  - 0170's 80 rows carry `talk_dropped: []` where the baseline has no field. The field was added after that
+    baseline.
+- **Not verified by a read:** the flags-off path at `5bd4814e`. The made cases and the full suite (4,650 passed, 74
+  skipped) cover it. An off read would write the old folder, which stays as it is for Nick.
+- **What stays as it is:**
+  - `CB_CACHE_KEYED`, `CB_CACHE_PIN` and `CB_CACHE_SCRATCH` off for users. `CB_API_ROLES` off: 0175 is read, so turning
+    sessions on is now Nick's to decide, with the byte cap's three sizes above;
+  - the old cache folder, the snapshot and its `.files/` copies, the reads' scratches (a key each) and the worktrees
+    `wt_0175r`, `wt_0175p` and `wt_0175s`: untouched, for Nick.
+- **Reads from here:** every acceptance read on a branch that holds 0175 is pinned, and its meta names the
+  snapshot.
+- **The merge is approved, and it waits.** Merging `5bd4814e` changes `cubbyllm/brain.py` and
+  `cubbyllm/speech/chat.py`. Master's checkout holds another agent's uncommitted edits to both (orders 0141 and
+  0142). They aren't committed, stashed, reset or overwritten. The merge waits on Nick's word on those files, with
+  0169's to 0176's branches. The branch stays local.

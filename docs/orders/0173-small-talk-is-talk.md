@@ -1,5 +1,5 @@
 # 0173 — Small talk is talk: a greeting or a farewell gets a reply, in the person's language
-status: proposed (Cowork, 2026-12-27); taker: Code A, after 0172; next: item 0, the count from the logs (no read, no card), then Cowork rules on the route
+status: proposed (Cowork, 2026-12-27); taker: Code A, after 0175; next: item 0, the count from the logs (no read, no card), then Cowork rules on the route
 written: 2026-12-27 by Cowork · follows: 0171 (its one missed line: hi_fr) and 0170 (the route) · hypothesis: none (the route)
 
 ## Why
@@ -52,7 +52,8 @@ written: 2026-12-27 by Cowork · follows: 0171 (its one missed line: hi_fr) and 
   pin the claim).
 - No chat logs of real people are read for the set. Nick's own chat sessions stay out.
 - Rules written after a row was seen are counted and listed.
-- The branch is local, from agent-c, as for 0169 to 0172. Nothing in master's working tree is touched.
+- The branch is local, from `code-a/0175-cache` (agent-c with 0172 and 0175), so its reads are pinned (Cowork,
+  2026-12-28). Nothing in master's working tree is touched.
 
 ## Out of scope
 - What talk says once it is reached: its quality is the trunk's and the seat's work.
