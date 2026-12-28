@@ -1,5 +1,5 @@
 # 0172 — Each session is its own: nothing one user says or does reaches another user's turn
-status: proposed (Cowork, 2026-12-27); taker: Code A; next: item 0, the inventory and a test per item (no read, no card), then Cowork rules on each fix
+status: in progress (Code A, 2026-12-27; Cowork, 18:05: "yours after 0171", started once 0171 went to review); taker: Code A; next: item 0, the inventory and a test per item (no read, no card), then Cowork rules on each fix
 written: 2026-12-27 by Cowork · follows: 0171 (its determinism line found the first; its inventory found four more) · hypothesis: none (serving)
 
 ## Why
