@@ -1,5 +1,5 @@
 # 0179 — A number or a name is held only as a whole word of the facts, not inside a longer one
-status: approved (Cowork, 2026-12-28 18:28); taker: Code A
+status: in progress (Code A, 2026-12-28: item 0, the count from the logs, on `code-a/0179-whole`, local); taker: Code A
 written: 2026-12-28 by Cowork · follows: 0178 (found in its held read) · hypothesis: none (a guard's rule, read on the logs first)
 
 ## Why
