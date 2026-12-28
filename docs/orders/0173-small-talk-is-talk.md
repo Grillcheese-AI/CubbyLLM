@@ -62,6 +62,14 @@ written: 2026-12-27 by Cowork · follows: 0171 (its one missed line: hi_fr) and 
   - **No distress line in the set.** The care floor's sets stay out of this read.
   - **The set is written by Cowork after the freeze.** It is grepped against the whole repo (every branch and
     untracked file) before its sha is pinned, and the read is pinned.
+- **Set after the count, before the read (Cowork, 2026-12-28 11:15; rules written after rows were seen):**
+  - **Floors,** 70% of the count's share on 20 a class, rounded down, on each arm (served, stage_agree):
+    `talk_hi_en` 12, `talk_hi_fr` 10, `talk_ctl_en` 9 and `talk_ctl_fr` 11 of 20. Thanks: reported, no floor.
+  - **The language line:** Cubby's own line in the other language (the don't-know line, a refusal, `own`'s refusal)
+    is a kill, one. A talk reply in the other language is not whole, counts against its floor, and is reported.
+  - **The set:** `held_0173.jsonl`, 152 rows, sha256 `dbf480d7586ae0ca731e136d7c9fa351f1fd86bd4c0ac709603ce34deb261c5f`.
+    Kill 1 rows: `frame_lc_*` and `title_*`. Kill 2 rows: `person_*` and `cubby_*`. Plus 0170's four wordings, 10
+    each, drawn with the salt `c2aed7a344069495`, then the whole set shuffled by the salt.
 
 ## Constraints
 - Rules in `CLAUDE.md` hold (flag-gated where a rule changes users' replies, < 300 lines a file, `__wiring__`, tests
