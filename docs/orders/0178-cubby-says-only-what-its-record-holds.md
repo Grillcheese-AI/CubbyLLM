@@ -1,5 +1,5 @@
 # 0178 — Cubby says only what its record holds about itself: no age, maker or name made up
-status: proposed (Cowork, 2026-12-28); taker: Code A, after 0177; next: item 0, the count from the logs (no read, no card), then Cowork rules on the build and the flag
+status: in progress (Code A, 2026-12-28: item 0, the count from the logs, no read and no card; branch `code-a/0178-record` from `2f4d9630`, local); taker: Code A
 written: 2026-12-28 by Cowork · follows: 0173 (found in its held read) and 0010 (`CB_CUBBY_RECORD`, the record and `chat_check`) · hypothesis: none yet (the count first)
 
 ## Why
