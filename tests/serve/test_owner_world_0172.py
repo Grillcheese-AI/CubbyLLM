@@ -150,3 +150,30 @@ def test_two_sessions_one_spelling_never_reaches_the_other():
                      ("B's prompts", prompts["b"])):
         assert not any(spelled in x for x in xs), (what, [x for x in xs if spelled in x])
     assert any(spelled in x for x in held[("session", "a")]["fetched"].own.texts)      # A's own overlay holds it
+
+
+SURFACE = ("_aside", "_key", "_snap", "add", "clear_withheld", "cued", "decision", "held_by", "lookup", "loose", "name",
+           "namesakes", "others", "pick_by", "pinned", "primary", "withheld", "texts", "times", "provenance", "index")
+
+
+def test_every_read_the_loop_makes_off_its_world_reads_through_the_overlay_and_writes_nothing_shared():
+    """The surface recorded over the 40 AskLoop test files (every attribute the loop reads off its world): each is
+    there on the overlay exactly when it is on the world, the data the same; the hash learn keeps (`_snap`) and the
+    index's own sets are read through and written to the owner's."""
+    from cubbyllm.reasoning import learn
+    from cubbyllm.worlds.hdc_store import Stores
+    for shared in (_world(), Stores(_world())):
+        ov = overlay(shared)
+        for name in SURFACE:
+            assert hasattr(ov, name) == hasattr(shared, name), name
+        assert list(ov.texts) == list(shared.texts) and dict(ov.provenance) == dict(shared.provenance)
+        assert dict(ov.times) == dict(shared.times) and getattr(ov, "name", None) == getattr(shared, "name", None)
+        before = learn.snapshot(shared)
+        assert learn.snapshot(ov) == before                 # the same facts, the same fingerprint
+        ov.add("Michelle Obama is the spouse of obama")
+        one = FactStore(SHARED + ["Michelle Obama is the spouse of obama"], name="wiki")
+        assert learn.snapshot(ov) == learn.snapshot(one) and learn.snapshot(shared) == before
+        idx = ov.index if not isinstance(ov, Stores) else ov.primary.index
+        sidx = shared.index if not isinstance(shared, Stores) else shared.primary.index
+        assert "michelle obama is the spouse of obama" in {k.lower() for k in idx._seen} and len(sidx._seen) == len(SHARED)
+        assert set(idx._by_subj.get("obama", [])) and "obama" not in sidx._by_subj
