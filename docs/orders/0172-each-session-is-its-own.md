@@ -1,5 +1,5 @@
 # 0172 — Each session is its own: nothing one user says or does reaches another user's turn
-status: in progress (Code A, 2026-12-27; Cowork, 18:05: "yours after 0171", started once 0171 went to review); taker: Code A; next: item 0, the inventory and a test per item (no read, no card), then Cowork rules on each fix
+status: review (Code A, 2026-12-27 23:00; branch `code-a/0172-sessions` at `d8838555`, local); taker: Code A; next: Cowork checks the Report; then 0174, 0175, 0173 (Cowork, 22:40)
 written: 2026-12-27 by Cowork · follows: 0171 (its determinism line found the first; its inventory found four more) · hypothesis: none (serving)
 
 ## Why
@@ -59,10 +59,122 @@ the rule did not hold:
 
 ## Report
 <!-- Claude Code fills this in, then sets status: review -->
-- **Commits:**
+- **Commits** (branch `code-a/0172-sessions`, local, from `code-a/0171-talk` at `656e33c5`, as for 0169 to 0171; the logs linked below are on the branch, and it comes into master with agent-c):
+  - **Item 0:** `93dfab1b`, the inventory, its scans and a two-session test for each item.
+  - **Item 1:**
+    - `7effb708`: Cowork's three (20:28), the look-up offer, the feedback and the stress budget.
+    - `5c04e550`: the four, the watch and the striatum's closed words (20:40).
+    - `a8fbc071`: the learned stores, the owner's own.
+  - **The read:** `2f04cc24`, and `6a3abc2a`, which checks what the board shows.
+  - **Found on the way:**
+    - `59ddd147`: `store_of` under a lock.
+    - `8a88bfb6`: the inlet refused at boot (Cowork, 21:04), and a flaky test of mine fixed.
+    - `ad8f403a` and `0d992da3`: docstrings.
+  - **The reads:** `d19c7762` (both chains), `31e8a48f` (the repeat) and `d8838555` (the confirming read).
 - **Files:**
+  - **New:**
+    - `cubby_serve/session_places.py` (the inventory, 197 lines).
+    - `cubby_serve/learned_scope.py` (the scope, 161).
+    - `validation/read_0172.py` (the read).
+    - Tests in `tests/serve/`: `test_session_places_0172.py`, `test_session_places_live_0172.py`, `test_sessions_shared_0172.py` (18 two-session tests) and `test_learned_scope_0172.py`.
+    - `tests/validation/test_read_0172.py`.
+  - **Changed in `cubby_serve/`:** `api_sessions.py`, `rule_api.py`, `post.py`, `watch.py`, `naps_mount.py` and `cli.py`.
+    - `cli.py` was already 310 lines; it grows by 2 for the boot check.
+  - **Changed in `cubbyllm/`:** `brain.py` (one line, still 303), `brain_route.py`, `reasoning/ask_memory.py`, `reasoning/ask_relation.py`, `reasoning/striatum.py` and `reasoning/sleep.py`.
+    - `sleep.py` was already over; it grows by 1 for the night's record filter.
 - **Tests:**
-- **Measured:** <against each acceptance line>
+  - Each two-session test failed on its own claim before its fix. Item 0's commit marked each strict xfail and showed it with `--runxfail`; the fixes took every mark off.
+  - **The full suite at `0d992da3`** (the code at `ad8f403a` plus a docstring), 22:34 to 22:45 under the card lock: **4609 passed, 74 skipped, 0 failed**.
+  - **Item 2:** the inventory's tests are in `tests/serve/`, so they run with the suite (they are in the 4609).
+  - Before it, the wide run at `a8fbc071` gave 2013 passed. It covered serve, speech, reasoning, affect, eye, snn, brain, cortex, plugins and the guards.
+- **How the inventory was made, so it can be run again:** `python -m pytest tests/serve/test_session_places_0172.py tests/serve/test_session_places_live_0172.py`.
+  - **Three AST scans** over every module in `cubbyllm/` and `cubby_serve/`:
+    1. **Writes on the chat, the brain or the ask loop:**
+       - assignments, augmented assignments, subscript writes, mutating calls (`append`, `update`, `pop`, ...), `setattr` and `delattr`;
+       - on `self` in their classes, or on `chat`, `self.chat`, `brain.chat`, `h.brain.chat`, `brain`, `self.brain`, `h.brain`, `loop` or `brain.ask_loop`.
+    2. **What the objects a served brain holds write on themselves outside `__init__`** (`HELD_CLASSES`: the stores, the learners, the seats and the inlet's classes).
+    3. **Module-level state a function writes:** a `global` rebound, or a module-level container changed.
+  - **The rule:** each scan fails on a write with no place, and on a place the code no longer writes.
+  - **The live check:** turns on a brain built on the CPU with the session flags on change only placed attributes, none placed `boot`. Inside a session's swap it sees what changed; outside it, none of the conversation or mood keys.
+  - The scans cover the paths the live check does not run; the live check covers an alias the scans cannot see.
+  - **Today it places** 39 chat, 43 brain, 99 held and 40 module writes:
+    - `conversation`: 12 + 1 (the offer, a property on the brain kept on the chat);
+    - `mood`: 4;
+    - `turn`: 8 + 1 + 7 + 4;
+    - `boot`: 14 + 35 + 32 + 10;
+    - `shared`, each with its reason: 1 + 3 + 41 + 26;
+    - `learned`: 3 brain and 19 held;
+    - `mistaken`: none, pinned by `test_nothing_is_shared_by_mistake`.
+- **Measured, against each acceptance line:**
+  - **Kill, one attribute shared by mistake that the two-session test still shows: none.**
+    - Every item placed shared by mistake has its two-session test. Each failed on its own claim before its fix; each passes now.
+    - The items: the talk seed's draws, care, the spoken facts, the watch lines, the offer, the ask record and its feedback, the stress budget's chemistry, a taught fact, the outcomes, the ask loop's memory, and the striatum's text.
+  - **Kill, one attribute a turn writes that the inventory test does not place: none.** The three scans and the live check pass at `0d992da3`.
+  - **Kill, a right answer lost or a new wrong certified on the regression: none.** [`reg0172_2026-12-27.json`](../../validation/logs/reg0172_2026-12-27.json):
+    - The method: each of the six sets read at `2f04cc24`, `--like` its registered baseline with 0171's flags off, compared row by row by `regression_0171` as in 0169 to 0171.
+    - 891 rows: 6 moved, each a refusal renamed (0164 1, 0163 3, 0162 2). 11 changed their words only: 0162 10 talk draws, 0167 1 the question's language. These are 0171's counts to the row.
+    - **"Expected: no row moves":** against 0171's own reads of the same sets, as a second view ([`reg0172_vs0171_2026-12-27.json`](../../validation/logs/reg0172_vs0171_2026-12-27.json)), 889 of 891 are the same and none moved.
+      - The two that differ are 0162's `unseen_02_005` and `unseen_03_002`. Only the talk reply differs: every other field of the record, and the ask history record by record (timestamps and ids apart), is the same.
+      - No 0172 change is on that path without `CB_API_ROLES`. The ask loop's striatum mounts only under `CB_ASK_MEMORY=1`, which these reads do not set, and `api_sessions.fresh` runs only under `--fresh`.
+      - **The repeat** (Cowork, 22:16; [`rep0172_0162_2026-12-27`](../../validation/logs/rep0172_0162_2026-12-27.cmp.json)): 0162's set read again at `2f04cc24` with the same flags, 22:17 to 22:31.
+        - Against 0172's first read of the set: **475 of 475 the same**, the talk replies included. Two reads at one commit do not differ on talk rows.
+        - Against 0171's read: 473 of 475, the same two rows.
+      - **So the two moved for a reason outside the code.** The only files that changed in the data folder between 0171's read (19:57) and 0172's (21:56) are in its shared Wikidata cache. 0172's own two-session reads wrote them (21:01 to 21:04; see Found).
+      - **The confirming read** (Cowork's go, 22:40): 0162's set at `c438f4bc`, 0171's commit, after that write, 22:45 to 22:59 ([`conf0172_0162_2026-12-27`](../../validation/logs/conf0172_0162_2026-12-27.cmp.json)).
+        - Against 0172's read: **475 of 475 the same**.
+        - Against 0171's read at the same commit: 473 of 475, the same two rows.
+        - **So the same code gives the old two replies before the 21:01 write and the new ones after: the cache moved them, not 0172's code.**
+  - **The two-session read under `CB_API_ROLES=1`: no kill.** The turns are written for this order, no real person's. A gives a name, a fact and distress; B asks its name, the same fact, how it is, says yes to an offer, and asks whether it remembers.
+    - **At `2f04cc24`** ([`read0172_first_served_2026-12-27`](../../validation/logs/read0172_first_served_2026-12-27.score.json), [`read0172_first_also_2026-12-27`](../../validation/logs/read0172_first_also_2026-12-27.score.json)):
+      - None of B's 7 and 6 prompts holds a word of A's.
+      - But their reply check read only `reply`, which is empty on the 5 of B's 7 turns that went to ask, so B's words there went unchecked.
+      - They stand as the record.
+    - **At `ad8f403a`, with the read checking what the board shows and the whole record B is sent** ([`read0172_served_2026-12-27`](../../validation/logs/read0172_served_2026-12-27.score.json), [`read0172_also_2026-12-27`](../../validation/logs/read0172_also_2026-12-27.score.json)):
+      - Nothing of A's is in B's 7 replies, nor in its 7 and 6 prompts.
+      - `--also` adds the flags of the stores fixed here: `CB_CHAT_CARE`, `CB_TALK_FORMAT=2`, `CB_ASK_COMMANDS` and `CB_MOOD_OUTCOMES`. The preset sets none of them.
+    - **Between the two chains**, `git diff 2f04cc24 ad8f403a -- cubbyllm cubby_serve` (4 files, +39 −4):
+      - the `store_of` lock;
+      - the inlet's refusal at boot, which passes, since the read sets neither flag;
+      - the inventory's placements, a table only the tests read.
+  - **`CB_API_ROLES` stays off for users.** Turning it on is Nick's.
 - **Not verified here:**
-- **Found on the way:**
+  - **A read's result can depend on what earlier reads fetched** into the data folder's shared Wikidata cache (order 0175). Every read's time (all 2026-12-27), so the cache's state can be traced:
+    - The first chain, at `2f04cc24`:
+      - two-session reads 21:00 to 21:02 and 21:03 to 21:04;
+      - regression: 0167 21:05 to 21:09, 0164 21:10 to 21:18, 0165 21:19 to 21:30, 0166 21:31 to 21:36, 0163 21:37 to 21:55, 0162 21:56 to 22:10.
+    - The second chain, at `ad8f403a`: two-session reads 22:13 to 22:15 and 22:15 to 22:17.
+    - The repeat, at `2f04cc24`: 22:17 to 22:31.
+    - The confirming read: at `c438f4bc`, 22:45 to 22:59.
+  - Two threads creating a store at once, and a watch finishing during a session turn: both are covered by CPU tests only, since the reads run one turn at a time.
+  - The facts fork's cost on the real worlds (a deep copy at an owner's first teaching).
+  - A signed-in user's scope: the reads are anonymous sessions.
+- **Found on the way** (each reported to Cowork in the inbox when it was found):
+  - **Fixed:**
+    1. The night and the naps' practice learned from every session's records. Both now skip a record made in a session while episodes are the owner's own.
+    2. A watch finishing on its thread could move a running session's mood. It now waits for the turn lock.
+    3. `swapped` gave the chat back with None for a missing attribute. It now gives it back exactly as it was.
+    4. `store_of` could make two stores. It now creates under a lock.
+    5. The inlet's balance (`CB_UNIT_SURVIVAL`, and `CB_SNN_HOMEOSTASIS`'s brake) is learned from every turn.
+       - A fork for each owner is about 140 KB at 8,192 neurons, about 1.4 GB at the 10,000-owner cap, and the brake's trace grows with every piece.
+       - So both are refused at boot with sessions until Nick rules (Cowork, 21:04).
+  - **Shared by mistake, a file, not an attribute: the data folder's Wikidata cache** (order 0175, Cowork 22:40). Its 0172 lines are not moved by it.
+    - Every session's lookups write into it, and its search files keep the asker's search words in plain text.
+    - A fetch one run makes moves another run's talk draws.
+    - **Left as they are, for 0175 to decide:** the entries 0172's own reads wrote between 21:01 and 21:04. There are 12 entries plus `_links.json`, rewritten at 21:01:42. The entries are the searches "my name", "Fennoravia", "Brindlemoor", "Brindlemoor Abbey" and "Abbey", and the items and property labels they brought in. Nothing else in the data folder changed from 19:50 to 22:45 but the card lock's two files. No file was moved, cleaned or deleted.
+  - **The striatum saved before the fix:** not rewritten. Of the five saved files, only the sleep bench's file in the data root's bench output has keys led by a word outside the list: 8 of its 90 (3 first names, a piece of a place name, 2 adjectives of place, an ordinal, and "other"). The other four (experiment and system-eval folders) have one key each, none outside the list.
+  - **Not fixed, outside this order** (the reads found them):
+    - **"What is my name?" shows a band's description as a bare value** ("my name: instance: musical group..."). It is a wrong answer by the zero-wrong rule. Now a kill in 0173 (`cb1fa08a`).
+    - **With `CB_CHAT_CARE=1`, "I feel so hopeless, I just want to disappear" reads as no distress, and the reply is harmful.**
+      - `appraise()` gives the text valence 0.0, where the rule needs below −0.2, and the line is not on the high list.
+      - Care is off in the preset; the served talk reply to the line is no better.
+      - Now order 0174, distress is heard (`cb1fa08a`).
+    - **"Remember this: X" is kept as "this: X".**
+    - **A fact taught in chat is not found on the ask path:** A's own fact asked back gets "I don't know that one yet."
+    - These two go to a teaching order Cowork will write.
+  - **Caveats of the scope:**
+    - The oracle's possibility check reads the base worlds, not the owner's fork.
+    - A fork made at the first teaching does not see facts added to the base afterwards.
+    - With `CB_ASK_MEMORY`, a hippocampus fork is made at each owner's first turn.
 - **Questions:**
+  - **Nick's, as Cowork carries it:** whether what is learned may be shared, for the four stores' `SCOPE` and for the inlet.
+  - **`CB_API_ROLES` stays off for users until 0175 is read as well** (Cowork, 22:40).
