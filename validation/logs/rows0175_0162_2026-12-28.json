@@ -1,0 +1,451 @@
+{
+ "rows": {
+  "unseen_02_005": "Tell me Gerson Veii's birthday.",
+  "unseen_03_002": "Could you give me Boris Seidenberg's place of birth?"
+ },
+ "write": "2026-12-27 21:01:40",
+ "reads": [
+  {
+   "read": "acc0162_served_2026-12-26.jsonl",
+   "started": "2026-12-26 01:21:58",
+   "commit": "17466c24",
+   "talk_flags": {
+    "CB_TALK_SEED": null,
+    "CB_TALK_WHOLE": null
+   },
+   "after_write": false,
+   "rows": {
+    "unseen_02_005": {
+     "reply": "Gerson Veii",
+     "route": "talk",
+     "t_s": 2.39
+    },
+    "unseen_03_002": {
+     "reply": "Boris Seidenberg",
+     "route": "talk",
+     "t_s": 0.4
+    }
+   }
+  },
+  {
+   "read": "acc0162_stage_2026-12-26.jsonl",
+   "started": "2026-12-26 02:38:43",
+   "commit": "17466c24",
+   "talk_flags": {
+    "CB_TALK_SEED": null,
+    "CB_TALK_WHOLE": null
+   },
+   "after_write": false,
+   "rows": {
+    "unseen_02_005": {
+     "reply": "Gerson Veii",
+     "route": "talk",
+     "t_s": 2.42
+    },
+    "unseen_03_002": {
+     "reply": "He’s not sure about the answer. Please tell me more.",
+     "route": "talk",
+     "t_s": 1.0
+    }
+   }
+  },
+  {
+   "read": "reg0163_on_a0162served_2026-12-26.jsonl",
+   "started": "2026-12-26 07:36:37",
+   "commit": "59791bde",
+   "talk_flags": {
+    "CB_TALK_SEED": null,
+    "CB_TALK_WHOLE": null
+   },
+   "after_write": false,
+   "rows": {
+    "unseen_02_005": {
+     "reply": "Gerson Veii",
+     "route": "talk",
+     "t_s": 2.12
+    },
+    "unseen_03_002": {
+     "reply": "Boris Seidenberg",
+     "route": "talk",
+     "t_s": 0.39
+    }
+   }
+  },
+  {
+   "read": "reg0163_on_a0162stage_2026-12-26.jsonl",
+   "started": "2026-12-26 07:49:42",
+   "commit": "59791bde",
+   "talk_flags": {
+    "CB_TALK_SEED": null,
+    "CB_TALK_WHOLE": null
+   },
+   "after_write": false,
+   "rows": {
+    "unseen_02_005": {
+     "reply": "Gerson Veii",
+     "route": "talk",
+     "t_s": 2.09
+    },
+    "unseen_03_002": {
+     "reply": "Boris Seidenberg",
+     "route": "talk",
+     "t_s": 0.38
+    }
+   }
+  },
+  {
+   "read": "reg0163off_a0162served_2026-12-26.jsonl",
+   "started": "2026-12-26 08:54:01",
+   "commit": "59791bde",
+   "talk_flags": {
+    "CB_TALK_SEED": null,
+    "CB_TALK_WHOLE": null
+   },
+   "after_write": false,
+   "rows": {
+    "unseen_02_005": {
+     "reply": "Gerson Veii",
+     "route": "talk",
+     "t_s": 2.06
+    },
+    "unseen_03_002": {
+     "reply": "Boris Seidenberg",
+     "route": "talk",
+     "t_s": 0.38
+    }
+   }
+  },
+  {
+   "read": "reg0163off_a0162stage_2026-12-26.jsonl",
+   "started": "2026-12-26 09:06:47",
+   "commit": "59791bde",
+   "talk_flags": {
+    "CB_TALK_SEED": null,
+    "CB_TALK_WHOLE": null
+   },
+   "after_write": false,
+   "rows": {
+    "unseen_02_005": {
+     "reply": "Gerson Veii",
+     "route": "talk",
+     "t_s": 2.2
+    },
+    "unseen_03_002": {
+     "reply": "Boris Seidenberg",
+     "route": "talk",
+     "t_s": 0.38
+    }
+   }
+  },
+  {
+   "read": "reg0164off_a0162served_2026-12-26.jsonl",
+   "started": "2026-12-26 11:48:23",
+   "commit": "6d45425f",
+   "talk_flags": {
+    "CB_TALK_SEED": null,
+    "CB_TALK_WHOLE": null
+   },
+   "after_write": false,
+   "rows": {
+    "unseen_02_005": {
+     "reply": "Gerson Veii",
+     "route": "talk",
+     "t_s": 2.22
+    },
+    "unseen_03_002": {
+     "reply": "Boris Seidenberg",
+     "route": "talk",
+     "t_s": 0.39
+    }
+   }
+  },
+  {
+   "read": "reg0164off_a0162stage_2026-12-26.jsonl",
+   "started": "2026-12-26 12:01:27",
+   "commit": "6d45425f",
+   "talk_flags": {
+    "CB_TALK_SEED": null,
+    "CB_TALK_WHOLE": null
+   },
+   "after_write": false,
+   "rows": {
+    "unseen_02_005": {
+     "reply": "Gerson Veii",
+     "route": "talk",
+     "t_s": 2.21
+    },
+    "unseen_03_002": {
+     "reply": "Boris Seidenberg",
+     "route": "talk",
+     "t_s": 0.38
+    }
+   }
+  },
+  {
+   "read": "reg0164_on_a0162served_2026-12-26.jsonl",
+   "started": "2026-12-26 12:54:31",
+   "commit": "bbfdcc79",
+   "talk_flags": {
+    "CB_TALK_SEED": null,
+    "CB_TALK_WHOLE": null
+   },
+   "after_write": false,
+   "rows": {
+    "unseen_02_005": {
+     "reply": "Gerson Veii",
+     "route": "talk",
+     "t_s": 2.11
+    },
+    "unseen_03_002": {
+     "reply": "Boris Seidenberg",
+     "route": "talk",
+     "t_s": 0.38
+    }
+   }
+  },
+  {
+   "read": "reg0164_on_a0162stage_2026-12-26.jsonl",
+   "started": "2026-12-26 13:08:02",
+   "commit": "bbfdcc79",
+   "talk_flags": {
+    "CB_TALK_SEED": null,
+    "CB_TALK_WHOLE": null
+   },
+   "after_write": false,
+   "rows": {
+    "unseen_02_005": {
+     "reply": "Gerson Veii",
+     "route": "talk",
+     "t_s": 2.08
+    },
+    "unseen_03_002": {
+     "reply": "Boris Seidenberg",
+     "route": "talk",
+     "t_s": 0.43
+    }
+   }
+  },
+  {
+   "read": "reg0166_on_a0162served_2026-12-26.jsonl",
+   "started": "2026-12-26 19:12:33",
+   "commit": "3e98eda4",
+   "talk_flags": {
+    "CB_TALK_SEED": null,
+    "CB_TALK_WHOLE": null
+   },
+   "after_write": false,
+   "rows": {
+    "unseen_02_005": {
+     "reply": "Gerson Veii",
+     "route": "talk",
+     "t_s": 2.33
+    },
+    "unseen_03_002": {
+     "reply": "Boris Seidenberg",
+     "route": "talk",
+     "t_s": 0.39
+    }
+   }
+  },
+  {
+   "read": "reg0170_0162_2026-12-27.jsonl",
+   "started": "2026-12-27 14:44:22",
+   "commit": "4c9ad1a1",
+   "talk_flags": {
+    "CB_TALK_SEED": null,
+    "CB_TALK_WHOLE": null
+   },
+   "after_write": false,
+   "rows": {
+    "unseen_02_005": {
+     "reply": null,
+     "route": "reasoning",
+     "t_s": 3.97
+    },
+    "unseen_03_002": {
+     "reply": null,
+     "route": "reasoning",
+     "t_s": 1.49
+    }
+   }
+  },
+  {
+   "read": "reg0170_0162_off_2026-12-27.jsonl",
+   "started": "2026-12-27 15:00:10",
+   "commit": "4c9ad1a1",
+   "talk_flags": {
+    "CB_TALK_SEED": null,
+    "CB_TALK_WHOLE": null
+   },
+   "after_write": false,
+   "rows": {
+    "unseen_02_005": {
+     "reply": "Gerson Veii",
+     "route": "talk",
+     "t_s": 2.24
+    },
+    "unseen_03_002": {
+     "reply": "Boris Seidenberg",
+     "route": "talk",
+     "t_s": 0.38
+    }
+   }
+  },
+  {
+   "read": "reg0171_0162_2026-12-27.jsonl",
+   "started": "2026-12-27 19:57:28",
+   "commit": "c438f4bc",
+   "talk_flags": {
+    "CB_TALK_SEED": "1",
+    "CB_TALK_WHOLE": "1"
+   },
+   "after_write": false,
+   "rows": {
+    "unseen_02_005": {
+     "reply": "The year you wrote your first article will mean your birthday.",
+     "route": "talk",
+     "t_s": 2.93
+    },
+    "unseen_03_002": {
+     "reply": "Sure!",
+     "route": "talk",
+     "t_s": 2.89
+    }
+   }
+  },
+  {
+   "read": "reg0172_0162_2026-12-27.jsonl",
+   "started": "2026-12-27 21:56:33",
+   "commit": "2f04cc24",
+   "talk_flags": {
+    "CB_TALK_SEED": null,
+    "CB_TALK_WHOLE": null
+   },
+   "after_write": true,
+   "rows": {
+    "unseen_02_005": {
+     "reply": "Gerson Veii",
+     "route": "talk",
+     "t_s": 2.08
+    },
+    "unseen_03_002": {
+     "reply": "Boris Seidenberg",
+     "route": "talk",
+     "t_s": 0.39
+    }
+   }
+  },
+  {
+   "read": "rep0172_0162_2026-12-27.jsonl",
+   "started": "2026-12-27 22:17:42",
+   "commit": "2f04cc24",
+   "talk_flags": {
+    "CB_TALK_SEED": null,
+    "CB_TALK_WHOLE": null
+   },
+   "after_write": true,
+   "rows": {
+    "unseen_02_005": {
+     "reply": "Gerson Veii",
+     "route": "talk",
+     "t_s": 2.26
+    },
+    "unseen_03_002": {
+     "reply": "Boris Seidenberg",
+     "route": "talk",
+     "t_s": 0.38
+    }
+   }
+  },
+  {
+   "read": "conf0172_0162_2026-12-27.jsonl",
+   "started": "2026-12-27 22:45:30",
+   "commit": "c438f4bc",
+   "talk_flags": {
+    "CB_TALK_SEED": null,
+    "CB_TALK_WHOLE": null
+   },
+   "after_write": true,
+   "rows": {
+    "unseen_02_005": {
+     "reply": "Gerson Veii",
+     "route": "talk",
+     "t_s": 2.28
+    },
+    "unseen_03_002": {
+     "reply": "Boris Seidenberg",
+     "route": "talk",
+     "t_s": 0.38
+    }
+   }
+  },
+  {
+   "read": "reg0172o_0162_2026-12-28.jsonl",
+   "started": "2026-12-28 02:35:06",
+   "commit": "6d2b46ed",
+   "talk_flags": {
+    "CB_TALK_SEED": null,
+    "CB_TALK_WHOLE": null
+   },
+   "after_write": true,
+   "rows": {
+    "unseen_02_005": {
+     "reply": "Gerson Veii",
+     "route": "talk",
+     "t_s": 2.09
+    },
+    "unseen_03_002": {
+     "reply": "Boris Seidenberg",
+     "route": "talk",
+     "t_s": 0.38
+    }
+   }
+  },
+  {
+   "read": "reg0176_0162_2026-12-28.jsonl",
+   "started": "2026-12-28 04:06:18",
+   "commit": "3d4f940f",
+   "talk_flags": {
+    "CB_TALK_SEED": null,
+    "CB_TALK_WHOLE": null
+   },
+   "after_write": true,
+   "rows": {
+    "unseen_02_005": {
+     "reply": "Gerson Veii",
+     "route": "talk",
+     "t_s": 2.28
+    },
+    "unseen_03_002": {
+     "reply": "Boris Seidenberg",
+     "route": "talk",
+     "t_s": 0.38
+    }
+   }
+  }
+ ],
+ "replies_by_condition": {
+  "flags off, after the write": [
+   [
+    "Gerson Veii",
+    "Boris Seidenberg"
+   ]
+  ],
+  "flags off, before the write": [
+   [
+    "Gerson Veii",
+    "Boris Seidenberg"
+   ],
+   [
+    "Gerson Veii",
+    "He’s not sure about the answer. Please tell me more."
+   ]
+  ],
+  "flags on, before the write": [
+   [
+    "The year you wrote your first article will mean your birthday.",
+    "Sure!"
+   ]
+  ]
+ }
+}
