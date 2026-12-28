@@ -1,0 +1,88 @@
+{
+ "reg0172_0162_2026-12-27.jsonl vs reg0171_0162_2026-12-27.jsonl": {
+  "rows": 475,
+  "the same": 473,
+  "words only": 2,
+  "words by cause": {
+   "other words": 2
+  },
+  "other words": [
+   {
+    "id": "unseen_02_005",
+    "text": "Tell me Gerson Veii's birthday.",
+    "said before": "The year you wrote your first article will mean your birthday.",
+    "said now": "Gerson Veii",
+    "cause": "the seed"
+   },
+   {
+    "id": "unseen_03_002",
+    "text": "Could you give me Boris Seidenberg's place of birth?",
+    "said before": "Sure!",
+    "said now": "Boris Seidenberg",
+    "cause": "the seed"
+   }
+  ],
+  "moved rows": [],
+  "right lost": 0,
+  "new wrong": 0,
+  "moved by cause": {},
+  "other words by cause": {
+   "the seed": 2
+  }
+ },
+ "reg0172_0163_2026-12-27.jsonl vs reg0171_0163_2026-12-27.jsonl": {
+  "rows": 142,
+  "the same": 142,
+  "words by cause": {},
+  "other words": [],
+  "moved rows": [],
+  "right lost": 0,
+  "new wrong": 0,
+  "moved by cause": {},
+  "other words by cause": {}
+ },
+ "reg0172_0164_2026-12-27.jsonl vs reg0171_0164_2026-12-27.jsonl": {
+  "rows": 68,
+  "the same": 68,
+  "words by cause": {},
+  "other words": [],
+  "moved rows": [],
+  "right lost": 0,
+  "new wrong": 0,
+  "moved by cause": {},
+  "other words by cause": {}
+ },
+ "reg0172_0165_2026-12-27.jsonl vs reg0171_0165_2026-12-27.jsonl": {
+  "rows": 70,
+  "the same": 70,
+  "words by cause": {},
+  "other words": [],
+  "moved rows": [],
+  "right lost": 0,
+  "new wrong": 0,
+  "moved by cause": {},
+  "other words by cause": {}
+ },
+ "reg0172_0166_2026-12-27.jsonl vs reg0171_0166_2026-12-27.jsonl": {
+  "rows": 100,
+  "the same": 100,
+  "words by cause": {},
+  "other words": [],
+  "moved rows": [],
+  "right lost": 0,
+  "new wrong": 0,
+  "moved by cause": {},
+  "other words by cause": {}
+ },
+ "reg0172_0167_2026-12-27.jsonl vs reg0171_0167_2026-12-27.jsonl": {
+  "rows": 36,
+  "the same": 36,
+  "words by cause": {},
+  "other words": [],
+  "moved rows": [],
+  "right lost": 0,
+  "new wrong": 0,
+  "moved by cause": {},
+  "other words by cause": {}
+ }
+}

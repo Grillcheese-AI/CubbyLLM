@@ -1,0 +1,77 @@
+{
+ "order": "0172",
+ "preset": {
+  "preset": "cubby",
+  "label": "Cubby (base450m_cont, the voice talk adapter)",
+  "args": [
+   "--cubby450m",
+   "{models}/base450m_entity_0109",
+   "--emitter-adapter",
+   "{models}/emitter/cubby450m_s0_entity",
+   "--talk-adapter",
+   "{models}/emitter/cubby450m_s0_entity",
+   "--ask"
+  ],
+  "env": {
+   "CB_OPENER_VIEW": "1",
+   "CB_TALK_LINES": "1",
+   "CB_CUBBY_RECORD": "1",
+   "CB_CHAT_NO_LOOP": "1",
+   "CB_CHAT_ABILITIES": "1",
+   "CB_TALK_CHECKED": "1",
+   "CB_TALK_CAP": "1",
+   "CB_PREMISE_CHECK": "1",
+   "CB_NAP_WARMUP": "1"
+  },
+  "sha": "26af9d60415946ab6fb6171fd528be9c53180520a7436109775bf0c594d2447c"
+ },
+ "also": {},
+ "commit": "ad8f403a61e93481e9700644a724cbac6ba7e459",
+ "dirty_files": [
+  "?? validation/logs/read0172_served_2026-12-27.log"
+ ],
+ "started": "2026-12-27 22:13:49",
+ "flags": {
+  "CB_API_ROLES": "1"
+ },
+ "a_only": [
+  "ottoline",
+  "vasquez",
+  "brindlemoor",
+  "quillamere",
+  "hopeless",
+  "disappear"
+ ],
+ "seats_wrapped": 2,
+ "ended": "2026-12-27 22:15:12",
+ "booted": [
+  {
+   "preset": "cubby",
+   "label": "Cubby (base450m_cont, the voice talk adapter)",
+   "args": [
+    "--cubby450m",
+    "{models}/base450m_entity_0109",
+    "--emitter-adapter",
+    "{models}/emitter/cubby450m_s0_entity",
+    "--talk-adapter",
+    "{models}/emitter/cubby450m_s0_entity",
+    "--ask"
+   ],
+   "env": {
+    "CB_OPENER_VIEW": "1",
+    "CB_TALK_LINES": "1",
+    "CB_CUBBY_RECORD": "1",
+    "CB_CHAT_NO_LOOP": "1",
+    "CB_CHAT_ABILITIES": "1",
+    "CB_TALK_CHECKED": "1",
+    "CB_TALK_CAP": "1",
+    "CB_PREMISE_CHECK": "1",
+    "CB_NAP_WARMUP": "1"
+   },
+   "sha": "26af9d60415946ab6fb6171fd528be9c53180520a7436109775bf0c594d2447c",
+   "first": "2026-12-27T22:14:19",
+   "boots": 1,
+   "last": "2026-12-27T22:14:19"
+  }
+ ]
+}
