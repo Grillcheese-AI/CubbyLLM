@@ -9,6 +9,7 @@ Wired: WIRED (WebSource).
 from __future__ import annotations
 
 import hashlib
+import copy
 import json
 import pathlib
 import time
@@ -55,8 +56,9 @@ class WebCache:
         search under sessions is written to the owner's memory; anything else to the new folder, without its key."""
         mem = keyed.memory if kind.startswith("search") else None
         name = f"{kind}_{keyed.h(key, 24)}.json"
-        if mem is not None and name in mem:
-            return mem[name]
+        rec = mem.get(name) if mem is not None else None
+        if rec is not None and (self.offline or time.time() - rec["t"] < self.ttl_s):   # the same TTL as on disk
+            return rec["v"]
         for p in (keyed.new / name, self.cache / f"{kind}_{hashlib.sha256(key.encode('utf-8')).hexdigest()[:24]}.json"):
             if p.is_file():
                 try:
@@ -69,7 +71,7 @@ class WebCache:
             return None
         v = make()
         if v is not None and mem is not None:
-            mem[name] = v
+            mem[name] = {"t": time.time(), "v": v}
         elif v is not None:
             (keyed.new / name).write_text(json.dumps({"t": time.time(), "v": v}, ensure_ascii=False), encoding="utf-8")
         return v
@@ -91,6 +93,8 @@ class WebCache:
         return {}
 
     def _save_tally(self) -> None:
+        if isinstance(self.tally, OwnTable):                      # 0175 (sessions): an owner's tally is never saved
+            return
         if self.cache:
             self._tally_path().write_text(json.dumps(self.tally, ensure_ascii=False), encoding="utf-8")
 
@@ -142,3 +146,62 @@ class WebCache:
                 return None
             return parse_page(got[1], got[0])
         return self._cached("page", url, make)
+
+
+class OwnTable:
+    """Order 0175 (sessions, Cowork 05:26: the overlay rule): a web source's tally or provenance as one owner's turn
+    sees it: their own entries over the shared ones. A write goes to their own; an entry the turn changes is copied
+    into it first, so the shared table changes only outside sessions. ``learned_scope.scoped`` puts it on for the turn."""
+
+    def __init__(self, shared: dict, own: dict) -> None:
+        self.shared, self.own = shared, own
+
+    def __contains__(self, k) -> bool:
+        return k in self.own or k in self.shared
+
+    def get(self, k, default=None):
+        return self.own[k] if k in self.own else self.shared.get(k, default)
+
+    def __getitem__(self, k):
+        return self.own[k] if k in self.own else self.shared[k]
+
+    def __setitem__(self, k, v) -> None:
+        self.own[k] = v
+
+    def setdefault(self, k, default=None):
+        if k not in self.own:
+            self.own[k] = copy.deepcopy(self.shared[k]) if k in self.shared else default
+        return self.own[k]
+
+    def items(self):
+        yield from self.own.items()
+        yield from ((k, v) for k, v in self.shared.items() if k not in self.own)
+
+    def __iter__(self):
+        return (k for k, _v in self.items())
+
+    def __len__(self) -> int:
+        return len(self.own) + sum(1 for k in self.shared if k not in self.own)
+
+
+class OwnSet:
+    """The held set as one owner's turn sees it (0175, sessions): the shared set, with what their turns added and
+    released (``mine = (added, released)``); the shared set changes only outside sessions."""
+
+    def __init__(self, shared: set, mine: tuple) -> None:
+        self.shared, (self.added, self.released) = shared, mine
+
+    def __contains__(self, k) -> bool:
+        return k in self.added or (k in self.shared and k not in self.released)
+
+    def add(self, k) -> None:
+        self.added.add(k)
+        self.released.discard(k)
+
+    def discard(self, k) -> None:
+        self.added.discard(k)
+        self.released.add(k)
+
+    def __iter__(self):
+        yield from self.added
+        yield from (k for k in self.shared if k not in self.added and k not in self.released)

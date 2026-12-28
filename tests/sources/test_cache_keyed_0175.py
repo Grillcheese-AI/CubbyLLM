@@ -111,14 +111,38 @@ def test_the_name_table_and_the_ledger_keep_no_asked_words(tmp_path, keyed):
     from cubbyllm.reasoning.planner import normalize
     (old / "_links.json").write_text(json.dumps({normalize("Ska is the genre of Lumen"): ["Q5"]}), encoding="utf-8")
     src = WikidataSource(cache_dir=old, fetch=Fake(), sleep_s=0, use_choices=True)
-    src._link("Pop is the genre of my name", "Q2")
+    src._link("Pop is the genre of Lumen", "Q2", vouched=True)
     src._save_links()
     src.choose("my name", "Q2", among=["Q2", "Q3"], asker="someone")
-    assert _words_on_disk(tmp_path / "wikidata_cache_keyed", ["my name", "genre of"]) == []
+    assert _words_on_disk(tmp_path / "wikidata_cache_keyed", ["my name", "genre of", "lumen"]) == []
     boot = WikidataSource(cache_dir=old, fetch=Fake(), sleep_s=0, use_choices=True)
-    assert boot.resolve("Pop", via="Pop is the genre of my name")[0] == "Q2"
-    assert boot.resolve("Ska", via="Ska is the genre of Lumen")[0] == "Q5"    # the old table, read
+    assert boot.resolve("Pop", via="Pop is the genre of Lumen")[0] == "Q2"
     assert boot.choices.get(boot._choice_key("my name", ["Q2", "Q3"]))
+
+
+def test_the_shared_name_table_keeps_only_links_the_items_own_label_vouches_for(tmp_path, keyed):
+    """Item 2 (Cowork 05:31): the shared table starts empty -- the old file's links are not read -- and takes a link
+    only when the fact's subject is the subject item's own label. A link spelled the asker's way stays in this run's
+    memory, never saved."""
+    from cubbyllm.reasoning.planner import normalize
+
+    old = tmp_path / "wikidata_cache"
+    old.mkdir()
+    (old / "_links.json").write_text(json.dumps({normalize("Ska is the genre of Lumen"): ["Q5"]}), encoding="utf-8")
+    src = WikidataSource(cache_dir=old, fetch=Fake(), sleep_s=0)
+    assert src.resolve("Ska", via="Ska is the genre of Lumen") is None or \
+        src.resolve("Ska", via="Ska is the genre of Lumen")[0] != "Q5"        # (a): none of the old links
+    src._link("Pop is the genre of Lumen", "Q2", vouched=True)
+    src._link("Rock is the genre of my name", "Q3")                          # the asker's spelling
+    src._save_links()
+    assert src.resolve("Rock", via="Rock is the genre of my name")[0] == "Q3"   # this run: in memory
+    saved = json.loads((tmp_path / "wikidata_cache_keyed" / "_links.json").read_text(encoding="utf-8"))
+    assert len(saved) == 1 and list(saved.values()) == [["Q2"]]
+    boot = WikidataSource(cache_dir=old, fetch=Fake(), sleep_s=0)
+    assert boot.resolve("Pop", via="Pop is the genre of Lumen")[0] == "Q2"
+    got = boot.resolve("Rock", via="Rock is the genre of my name")
+    assert got is None or got[0] != "Q3"
+    assert json.loads((old / "_links.json").read_text(encoding="utf-8")) == {normalize("Ska is the genre of Lumen"): ["Q5"]}
 
 
 def test_off_the_cache_is_written_as_before(tmp_path, monkeypatch):
@@ -191,3 +215,95 @@ def test_sessions_refuse_the_old_layout(monkeypatch):
     monkeypatch.delenv("CB_API_ROLES")
     monkeypatch.delenv("CB_CACHE_KEYED")
     S.refuse_plain_cache()                                               # without sessions, as before
+
+
+def test_with_sessions_a_name_link_is_the_owners_own(tmp_path, keyed):
+    """Item 2 (sessions): a link A's turn makes is A's, in memory: B's turn does not resolve through it, the shared
+    table and its file do not get it, and A's next turn still does. The shared table's links serve everyone."""
+    from collections import OrderedDict
+    from types import SimpleNamespace
+
+    from cubby_serve import learned_scope as S
+    from cubby_serve.api_sessions import Session
+    from cubbyllm.reasoning.planner import normalize
+
+    src = WikidataSource(cache_dir=tmp_path / "wikidata_cache", fetch=Fake(), sleep_s=0)
+    src._link("Ska is the genre of Lumen", "Q5", vouched=True)                # the shared table's
+    loop = SimpleNamespace(source=SimpleNamespace(sources=[src]))
+    brain, held = SimpleNamespace(ask_loop=loop), OrderedDict()
+    a, b = Session("ana", None), Session("bo", None)
+    fact = "Pop is the genre of my name"
+
+    def turn(sid, s, make=False):
+        with S.scoped(brain, sid, s, held):
+            if make:
+                src._link(fact, "Q2")
+                src._link("Jazz is the genre of Nova", "Q7", vouched=True)  # the item's own label: shared
+                src._save_links()
+            got = src.resolve("Pop", via=fact)
+            return got[0] if got else None, src.resolve("Ska", via="Ska is the genre of Lumen")[0]
+
+    assert turn("a", a, make=True) == ("Q2", "Q5")
+    assert turn("b", b) == (None, "Q5")                                   # B: not A's link; the shared one, yes
+    assert turn("a", a) == ("Q2", "Q5")                                   # A's own kept it
+    assert src.resolve("Pop", via=fact) is None                           # outside a session: not in the shared table
+    assert src.resolve("Jazz", via="Jazz is the genre of Nova")[0] == "Q7"   # a vouched link: everyone's
+    saved = json.loads((tmp_path / "wikidata_cache_keyed" / "_links.json").read_text(encoding="utf-8"))
+    assert sorted(v for vs in saved.values() for v in vs) == ["Q5", "Q7"]
+    assert _words_on_disk(tmp_path, ["my name"]) == []
+
+
+def test_with_sessions_a_web_fetch_lands_in_the_owners_own_tally(tmp_path, keyed):
+    """Cowork 05:26 (the overlay rule): under sessions, what a web fetch tallies is the owner's own: A's first site
+    carries to A's second turn, B's turn does not see it, and the shared tally (in memory and on disk) changes only
+    outside sessions."""
+    from collections import OrderedDict
+    from types import SimpleNamespace
+
+    from cubby_serve import learned_scope as S
+    from cubby_serve.api_sessions import Session
+    from cubbyllm.reasoning.planner import normalize
+    from cubbyllm.sources.wikidata_aliases import PROPERTY_TABLE
+    from cubbyllm.sources.web import WebSource
+    from cubbyllm.sources.web_search import Hit
+
+    if not PROPERTY_TABLE.exists():
+        pytest.skip("needs the built Wikidata property table")
+
+    def page(name):
+        ld = {"@context": "https://schema.org", "@type": "Person", "name": name, "nationality": "Canada"}
+        return f'<html lang="en"><head><script type="application/ld+json">{json.dumps(ld)}</script></head><body><p>{name}.</p></body></html>'
+
+    a, b = "https://a.one.com/m", "https://b.two.com/m"
+    by = {a: page("Marie"), b: page("Marie")}
+
+    class Backend:
+        name, license, hits = "fake", "test: storage permitted", []
+
+        def search(self, q, n=8):
+            return list(Backend.hits)[:n]
+
+    def http(url, headers=None, timeout_s=15, limit=0):
+        return ("text/html; charset=utf-8", by[url].encode("utf-8")) if url in by else None
+
+    w = WebSource(Backend(), cache_dir=tmp_path / "web_cache", http=http, ttl_s=0)
+    loop = SimpleNamespace(source=SimpleNamespace(sources=[w]))
+    brain, held = SimpleNamespace(ask_loop=loop), OrderedDict()
+    ana, bo = Session("ana", None), Session("bo", None)
+    k = normalize("Canada is the country of citizenship of Marie")
+    tally_file = tmp_path / "web_cache_keyed" / "tally.json"
+
+    def turn(sid, s, site):
+        Backend.hits = [Hit(site, "Marie", "")]
+        with S.scoped(brain, sid, s, held):
+            w.facts("Marie")
+            return k in w.held, w.provenance.get(k)
+
+    assert turn("a", ana, a) == (True, "web:one.com")                    # A: one site, held
+    assert k not in w.tally and k not in w.held and w.provenance.get(k) is None and not tally_file.exists()
+    assert turn("b", bo, b) == (True, "web:two.com")                     # B: A's first site is not B's
+    assert turn("a", ana, b) == (False, "web:one.com+web:two.com")       # A: the first site carried, two attest
+    assert k not in w.tally and not tally_file.exists()                  # the shared tally: unchanged
+    Backend.hits = [Hit(a, "Marie", "")]
+    w.facts("Marie")                                                      # outside a session: the shared tally
+    assert k in w.tally and k in w.held and tally_file.exists()

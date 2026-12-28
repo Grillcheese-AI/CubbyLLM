@@ -22,6 +22,12 @@ The stores:
 - what the sources **search** (under ``facts``' scope, order 0175, ``CB_CACHE_KEYED=1``): a search's answer is kept in
   the owner's own memory (``cache_keyed.Keyed.memory``), never on disk; the world's records stay in the shared cache.
   Sessions refuse to boot on the old cache, whose files keep every search's text (`refuse_plain_cache`).
+- what a **web fetch** tallies (under ``facts``' scope, 0175, Cowork 05:26): the tally, provenance and held set as
+  the owner's own over the shared ones (``web_cache.OwnTable``, ``OwnSet``); the shared tally changes only outside
+  sessions, and an owner's is never saved.
+- the **name links** a turn makes (under ``facts``' scope, 0175 item 2): one spelled the asker's way is their own, in
+  memory, over the shared table (``wikidata_ledger.OwnLinks``), never saved or seen by another owner; one whose
+  subject is the item's own label goes to the shared table.
 
 What an owner's stores learn stays in this server's memory, for the last `MAX_OWNERS` owners. While ``episodes`` is
 not shared, the night (`sleep.py`) and the naps' practice learn only from records made outside an API session
@@ -114,6 +120,23 @@ def keyed_sources(loop) -> list:
     return out
 
 
+def link_sources(loop) -> list:
+    """The ask loop's sources that hold a name table (0175 item 2): its source, the sources it holds, their Wikidata."""
+    src = getattr(loop, "source", None)
+    out = []
+    for s in (src, *(getattr(src, "sources", None) or ())):
+        for x in (s, getattr(s, "wikidata", None)):
+            if hasattr(x, "_save_links") and all(x is not y for y in out):
+                out.append(x)
+    return out
+
+
+def web_sources(loop) -> list:
+    """The ask loop's sources that keep a web tally (0175): its source and the sources it holds."""
+    src = getattr(loop, "source", None)
+    return [s for s in (src, *(getattr(src, "sources", None) or ())) if isinstance(getattr(s, "tally", None), dict)]
+
+
 def shared_record(rec: dict) -> bool:
     """Whether the night and the naps may learn from an ask record: one made outside an API session, or any while
     the episodes are shared."""
@@ -183,6 +206,28 @@ def scoped(brain, sid: str | None, s, held: OrderedDict):
         saved["searched"] = [(kd, kd.memory) for kd in kds]
         for kd in kds:
             kd.memory = mine.setdefault(str(kd.new), {})
+    srcs = link_sources(loop) if fk is not None else []
+    if srcs:                                             # 0175 item 2: the links the turn makes, the owner's own
+        from cubbyllm.sources.wikidata_ledger import OwnLinks
+        mine = _get(held, "linked", fk)
+        if mine is None:
+            mine = {}
+            _put(held, "linked", fk, mine)
+        saved["linked"] = [(x, x.links) for x in srcs]
+        for x in srcs:                                   # over the shared table, not the run's own (0175 item 2)
+            x.links = OwnLinks(x.links.shared if isinstance(x.links, OwnLinks) else x.links, mine.setdefault(id(x), {}))
+    webs = web_sources(loop) if fk is not None else []
+    if webs:                                             # 0175: what a web fetch tallies, the owner's own
+        from cubbyllm.sources.web_cache import OwnSet, OwnTable
+        mine = _get(held, "tallied", fk)
+        if mine is None:
+            mine = {}
+            _put(held, "tallied", fk, mine)
+        saved["tallied"] = [(w, w.tally, w.provenance, w.held) for w in webs]
+        for w in webs:
+            m = mine.setdefault(id(w), {"tally": {}, "provenance": {}, "held": (set(), set())})
+            w.tally, w.provenance = OwnTable(w.tally, m["tally"]), OwnTable(w.provenance, m["provenance"])
+            w.held = OwnSet(w.held, m["held"])
     for store, attr in _LOOP:
         k = key(store, sid, s)
         if k is not None and getattr(loop, attr, None) is not None:
@@ -211,6 +256,10 @@ def scoped(brain, sid: str | None, s, held: OrderedDict):
             loop.world = saved["world"]
         for kd, was in saved.get("searched", ()):
             kd.memory = was
+        for x, links in saved.get("linked", ()):
+            x.links = links
+        for w, tally, prov, hold in saved.get("tallied", ()):
+            w.tally, w.provenance, w.held = tally, prov, hold
         for _store, attr in _LOOP:
             if attr in saved:
                 setattr(loop, attr, saved[attr])
@@ -221,6 +270,5 @@ def scoped(brain, sid: str | None, s, held: OrderedDict):
                 brain.__dict__["outcome_striatum"] = saved["outcome_striatum"]
 
 
-__all__ = ["MAX_OWNERS", "SCOPE", "SCOPES", "UNSCOPED", "fork", "fork_world", "key", "keyed_sources", "refuse_choices", "refuse_plain_cache",
-           "refuse_unscoped", "scoped",
-           "shared_record"]
+__all__ = ["MAX_OWNERS", "SCOPE", "SCOPES", "UNSCOPED", "fork", "fork_world", "key", "keyed_sources", "link_sources", "refuse_choices", "refuse_plain_cache",
+           "refuse_unscoped", "scoped", "shared_record", "web_sources"]

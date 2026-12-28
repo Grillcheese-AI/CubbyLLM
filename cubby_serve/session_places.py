@@ -97,7 +97,8 @@ _OVERLAY = ("with sessions, the owner's overlay of the loop's world (owner_world
 _LEARNS = "the ask loop's (0083) and the outcomes' (0127) learning: under sessions, the owner's own (learned_scope)"
 _CALL = "a per-call record, rewritten by every call and read after it in the same request (the turn lock, 0172)"
 _CACHE_OF = "a cache of what a public service said (a label, robots.txt, a claim's dissent): the same for every asker"
-_WEB = "facts fetched from sites, kept across days: public knowledge, like AskDated.known; 0175 rules on any asker's words"
+_WEB = ("facts fetched from sites, kept across days: public knowledge, like AskDated.known; with sessions each owner's "
+        "own over these (0175, the overlay rule), so these change only outside sessions")
 _MOOD_OWN = "the mood's own object: api_sessions.new_mood builds one for each company or user"
 HELD = {
     "AskLoop._graph": ("turn", "set and cleared within one ask"),
@@ -178,11 +179,14 @@ HELD = {
     **{f"WebSource.{a}": ("shared", _WEB) for a in ("tally", "held", "provenance")},
     **{f"{c}.{a}": ("shared", "a label's items in the claims the source served (_links.json); 0175 rules on a "
                               "taught fact's text in it; read at boot by WikiLedger._load_tables, its keys hashed under "
-                              "CB_CACHE_KEYED") for c in ("WikiResolve", "WikiLedger") for a in ("links", "_links_dirty")},
+                              "CB_CACHE_KEYED") for c in ("WikiLedger",) for a in ("links", "_links_dirty")},
     **{f"{c}.choices": ("learned", "the askers' clarify picks, which bind a name for everyone: refused at boot "
                                    "with sessions (learned_scope.refuse_choices) until Nick rules on sharing")
        for c in ("WikiResolve", "WikiLedger")},
     "Keyed.memory": ("learned", "with sessions, the owner's own searches, in memory (learned_scope.scoped, 0175)"),
+    **{f"{c}.{a}": ("learned", "with sessions, the owner's own name links, web tally, provenance and held set, in "
+                               "memory over the shared ones (learned_scope.scoped, 0175)")
+       for c, a in (("OwnTable", "own"), ("OwnSet", "added"), ("OwnSet", "released"))},
     "BraveBackend._next": ("shared", "the search API's rate clock, one for the server on purpose"),
     **{f"Archive.{a}": ("shared", "the news archive's poller (the owner's): its crawl clock, robots, keys and file "
                                   "lock; no asker's words") for a in ("_last", "_robots", "keys", "fd", "p")},

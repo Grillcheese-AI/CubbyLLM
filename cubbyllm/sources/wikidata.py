@@ -220,7 +220,8 @@ class WikidataSource(WikiResolve, WikiNamesakes, WikiLedger, WikiTimes):
         qid, label = r
         alias = _normalize(label) != _normalize(entity)
         self.last.update(qid=qid, label=label, alias=alias)
-        subj = entity if alias or self.last.get("how") == "the name as asked" else label    # the user's words (0047: the walk's seed)
+        vouched = not (alias or self.last.get("how") == "the name as asked")       # 0175: the item's own label
+        subj = label if vouched else entity                  # else the user's words (0047: the walk's seed)
         claims = self._claims(qid)
         self.last["n_claims"] = sum(len(v) for v in claims.values())
         # collect item targets and property ids, one label round-trip for all of them
@@ -261,7 +262,7 @@ class WikidataSource(WikiResolve, WikiNamesakes, WikiLedger, WikiTimes):
                 if t == "wikibase-entityid":
                     obj = labels.get(v["id"])
                     if obj:                          # the claim points at an ITEM: a walk through this fact asks about it, not about its name
-                        self._link(f"{obj} is the {rel} of {subj}", v["id"])
+                        self._link(f"{obj} is the {rel} of {subj}", v["id"], vouched)
                 elif t == "time":                    # the day, the year, or "2560 BC" (self.times keeps the signed ISO)
                     obj = time_obj(v.get("time", ""), v.get("precision", 11))
                 elif t == "quantity":                # with its unit, or not served (order 0047; CB_HELDOUT_FIXES=0 off)
