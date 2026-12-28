@@ -37,6 +37,14 @@ the size of any number written inside another.
 - **Tests:** the made cases ("12" against "112", "24" against "24/7", "7" against "24/7", "Ann" against
   "Annapolis", "574,482" against "574482" still held, "Haslam's" still held), and every item 0 row, pinned.
 
+- **Ruled after item 0's count (Cowork, 2026-12-28 18:52). These are rules written after rows were seen:**
+  - **The possessive** is stripped on both sides.
+  - **A leading elided article** (d', l', j', m', n', s', t', c', qu', jusqu', lorsqu', puisqu') is dropped before
+    the whole-word test, on both sides. On the reply's side, "d'Ivan" is then tested as a name.
+  - **Item 0's 21 catches and #19 are refused;** #9, #14 and #15 are held.
+  - **Item 0 runs again with the elision rule** before the build, and every changed reply is read by Cowork.
+  - **0178's record-route reply (#24) goes to 0180.**
+
 ## Acceptance (pre-registered)
 - **The gate:**
   1. Every made case above goes as written.

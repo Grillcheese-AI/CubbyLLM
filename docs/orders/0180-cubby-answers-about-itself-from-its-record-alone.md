@@ -69,6 +69,8 @@ written: 2026-12-28 by Cowork · follows: 0178 (closed, not passed: its Report's
      hold as a whole token for that field (0179's rule).
    - A sentence not about Cubby is left to the guards that already run (echo, `chat_check`).
    - When every draft fails: 0177's redraws, then the unsure line.
+   - **Where the record route speaks,** the name-and-number check reads the identity facts' world lines too, so
+     the record's own "a 3D maze game" isn't refused (0179's item 0, #24; Cowork, 18:52).
 4. **Tests:**
    - the made cases above;
    - every made-up reply in 0178's held read, which are made cases now, listed as rules written after rows were
