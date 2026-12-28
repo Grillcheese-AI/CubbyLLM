@@ -103,6 +103,13 @@ def classes(root, limit: int = 2_000_000) -> dict:
     return out
 
 
+def _row_floats(brain):
+    """The floats one fact's encoder row takes in the loop's world (an overlay's cost a fact, beside its text)."""
+    enc = getattr(getattr(getattr(brain, "ask_loop", None), "world", None), "enc", None)
+    k, l = getattr(enc, "k", None), getattr(enc, "l", None)  # noqa: E741
+    return k * l if k and l else None
+
+
 def main(argv=None) -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--out", required=True)
@@ -134,7 +141,8 @@ def main(argv=None) -> int:
             found.setdefault(k, dict(v, when="after the turns"))
     meta = {"order": "0172", "started": time.strftime("%Y-%m-%d %H:%M:%S"), "boot_s": round(boot_s),
             "flags": {k: v for k, v in sorted(os.environ.items()) if k.startswith("CB_")},
-            "preset": __import__("served_preset").record(), "n_classes": len(found), "turns": len(TURNS)}
+            "preset": __import__("served_preset").record(), "n_classes": len(found), "turns": len(TURNS),
+            "row_floats": _row_floats(brain)}
     out.write_text(json.dumps({"meta": meta, "classes": found}, indent=1, sort_keys=True) + "\n", encoding="utf-8")
     print(json.dumps({"n_classes": len(found)}), flush=True)
     return 0
