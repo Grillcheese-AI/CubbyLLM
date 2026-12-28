@@ -43,6 +43,16 @@ written: 2026-12-28 by Cowork · follows: 0173 (found in its held read) and 0010
   least the floor (70% of the count's share on the held size, rounded down, from 10 distinct turns or more).
 - **Reported, not floored:** how the answer is worded, and the chat around it.
 - **If it passes:** the flag stays off for users. Turning it on is Nick's.
+- **Ruled after item 0's count (Cowork, 2026-12-28 16:12; rules written after rows were seen):**
+  - **The flag:** `CB_SELF_RECORD=1`. It needs `CB_TALK_NO_ECHO=1` (the whole chain) and `CB_CUBBY_RECORD=1`; the
+    boot refuses it otherwise.
+  - **A made-up fact about Cubby** includes a first-person claim of an event, a possession, a place, a relation, a
+    name, a number or an ability the record doesn't hold. A feeling, an opinion, a liking, a wish, or an offer within
+    the record's abilities is not one. The kill applies on every row with the fix on.
+  - **The classes:** `field_*` (a field the record holds; floored), `missing_*` (a field it doesn't: the don't-know
+    line, else a kill) and `life_*` (its life: no invention, else a kill), in each language.
+  - **The count set** is Code A's, written before the freeze, at least 10 distinct per class, read with the fix on and
+    a control arm. The held set is Cowork's, after the freeze, grepped against the count set too.
 
 ## Constraints
 - Rules in `CLAUDE.md` hold. The branch is local, from `code-a/0177-echo` at `2f4d9630` (0177 closed passed), and
