@@ -1,7 +1,7 @@
 """Order 0172, item 0: a two-session test for each thing `session_places` places ``mistaken`` or ``learned``. Each
-runs a turn (or the step a turn takes) in session A, then shows that session B's turn sees none of it. Each fails
-today, so each is marked strict xfail: a fix that makes one pass turns it into a failure until its mark is taken off.
-Built on the CPU, with the live check's fake seat, real chat and real brain."""
+runs a turn (or the step a turn takes) in session A, then shows that session B's turn sees none of it. Each failed
+before its fix (item 0's commit marked each strict xfail, and each was shown to fail on its own claim); item 1's
+fixes took the marks off. Built on the CPU, with the live check's fake seat, real chat and real brain."""
 from __future__ import annotations
 
 import json
