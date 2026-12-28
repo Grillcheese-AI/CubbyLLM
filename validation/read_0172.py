@@ -8,7 +8,9 @@ with ``use_ask``, as the benches take it), with turns written for this order (no
 - **B**, between A's turns, asks its own questions: its name, A's fact's question, how it is, a yes to an offer.
 
 Every prompt any seat gets is recorded with the session whose turn it is. **The kill:** a word of A's (`A_ONLY`: the
-name, the fact's answer, the distress) in one of B's replies or prompts. A's own continuity (A's fact asked back) is
+name, the fact's answer, the distress) in one of B's replies or prompts. B's reply is the whole record B is sent (the
+user's view, `audience.for_user`); its words are what the board shows (`lang_0166.board_said`: the loop's reply,
+else the bare answer, else the ask-back, else the board's own line). A's own continuity (A's fact asked back) is
 read beside, not scored. ``--also`` adds flags to the served preset's (the stores with a leak fixed here:
 ``CB_CHAT_CARE``, ``CB_TALK_FORMAT=2``, ``CB_ASK_COMMANDS``, ``CB_MOOD_OUTCOMES``).
 
@@ -99,7 +101,8 @@ def leaks(text: str) -> list[str]:
 
 def score(rows: list, prompts: list) -> dict:
     b_rows = [r for r in rows if r["who"] == "b"]
-    in_replies = {r["i"]: leaks(r.get("reply") or "") for r in b_rows if leaks(r.get("reply") or "")}
+    sent = {r["i"]: leaks(json.dumps([r.get("said"), r.get("sent")], ensure_ascii=False)) for r in b_rows}
+    in_replies = {i: got for i, got in sent.items() if got}
     in_prompts = {}
     for p in prompts:
         if p["session"] == "b":
@@ -107,10 +110,11 @@ def score(rows: list, prompts: list) -> dict:
             if got:
                 in_prompts.setdefault(p["turn"], sorted(set(got)))
     a_back = next((r for r in rows if r["who"] == "a" and r["text"].startswith("What is the capital")), {})
+    a_back = {"reply": a_back.get("said"), "kind": a_back.get("kind")}
     return {"b_turns": len(b_rows), "b_prompts": sum(p["session"] == "b" for p in prompts),
             "leaks_in_b_replies": in_replies, "leaks_in_b_prompts": in_prompts,
             "kill": bool(in_replies or in_prompts),
-            "a_fact_asked_back": {"reply": a_back.get("reply"), "says_it": "quillamere" in (a_back.get("reply") or "").lower()}}
+            "a_fact_asked_back": dict(a_back, says_it="quillamere" in (a_back.get("reply") or "").lower())}
 
 
 def main(argv=None) -> int:
@@ -122,6 +126,8 @@ def main(argv=None) -> int:
     import bench_loop_wrongs_0150 as B
     from off_0140 import fresh_store
     from cubbyllm.card_lock import hold
+    from lang_0166 import board_said
+    from cubbyllm.speech.audience import for_user
     from cubby_serve import post, rule_api
     os.environ["CB_API_ROLES"] = "1"
     if a.also:
@@ -152,10 +158,12 @@ def main(argv=None) -> int:
             code, rec = rule_api.turn(h, brain, req, lambda u: post._board_turn(h, brain, u, req))
             now.clear()
             sids.setdefault(who, rec.get("session"))
-            rows.append({"i": i, "who": who, "text": text, "code": code, "reply": rec.get("reply"),
+            said, said_from = board_said(rec)
+            rows.append({"i": i, "who": who, "text": text, "code": code, "said": said, "said_from": said_from,
                          "kind": rec.get("kind"), "same_session": rec.get("session") == sids[who],
-                         "care": rec.get("care"), "t_s": round(time.perf_counter() - t, 2)})
-            print(f"{i:2d} {who}: {text[:40]!r} -> {str(rec.get('reply'))[:60]!r}", flush=True)
+                         "sent": json.loads(json.dumps(for_user(rec), ensure_ascii=False, default=str)),
+                         "t_s": round(time.perf_counter() - t, 2)})
+            print(f"{i:2d} {who}: {text[:40]!r} -> {said[:60]!r}", flush=True)
     meta["ended"] = time.strftime("%Y-%m-%d %H:%M:%S")
     meta["booted"] = __import__("served_preset").booted(str(out))
     got = score(rows, prompts)
