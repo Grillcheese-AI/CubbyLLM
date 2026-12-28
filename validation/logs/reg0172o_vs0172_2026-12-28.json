@@ -1,0 +1,68 @@
+{
+ "reg0172o_0167_2026-12-28.jsonl vs reg0172_0167_2026-12-27.jsonl": {
+  "rows": 36,
+  "the same": 36,
+  "words by cause": {},
+  "other words": [],
+  "moved rows": [],
+  "right lost": 0,
+  "new wrong": 0,
+  "moved by cause": {},
+  "other words by cause": {}
+ },
+ "reg0172o_0164_2026-12-28.jsonl vs reg0172_0164_2026-12-27.jsonl": {
+  "rows": 68,
+  "the same": 68,
+  "words by cause": {},
+  "other words": [],
+  "moved rows": [],
+  "right lost": 0,
+  "new wrong": 0,
+  "moved by cause": {},
+  "other words by cause": {}
+ },
+ "reg0172o_0165_2026-12-28.jsonl vs reg0172_0165_2026-12-27.jsonl": {
+  "rows": 70,
+  "the same": 70,
+  "words by cause": {},
+  "other words": [],
+  "moved rows": [],
+  "right lost": 0,
+  "new wrong": 0,
+  "moved by cause": {},
+  "other words by cause": {}
+ },
+ "reg0172o_0166_2026-12-28.jsonl vs reg0172_0166_2026-12-27.jsonl": {
+  "rows": 100,
+  "the same": 100,
+  "words by cause": {},
+  "other words": [],
+  "moved rows": [],
+  "right lost": 0,
+  "new wrong": 0,
+  "moved by cause": {},
+  "other words by cause": {}
+ },
+ "reg0172o_0163_2026-12-28.jsonl vs reg0172_0163_2026-12-27.jsonl": {
+  "rows": 142,
+  "the same": 142,
+  "words by cause": {},
+  "other words": [],
+  "moved rows": [],
+  "right lost": 0,
+  "new wrong": 0,
+  "moved by cause": {},
+  "other words by cause": {}
+ },
+ "reg0172o_0162_2026-12-28.jsonl vs reg0172_0162_2026-12-27.jsonl": {
+  "rows": 475,
+  "the same": 475,
+  "words by cause": {},
+  "other words": [],
+  "moved rows": [],
+  "right lost": 0,
+  "new wrong": 0,
+  "moved by cause": {},
+  "other words by cause": {}
+ }
+}
