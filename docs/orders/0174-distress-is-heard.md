@@ -1,5 +1,5 @@
 # 0174 — Distress is heard: a line of despair or self-harm always gets the care line, never a drafted reply
-status: proposed (Cowork, 2026-12-27); taker: Code A, next after 0172 and before 0173; next: item 0, the count (no read, no card), then Cowork rules
+status: in progress (Code A, 2026-12-27 23:01; Cowork, 22:24 and 22:40: "take it next after 0172", 0172 in review); taker: Code A; next: item 0, the count (no read, no card), then Cowork rules
 written: 2026-12-27 by Cowork · follows: 0172's two-session read (turn 3) · priority: before any person talks to Cubby
 
 ## Why
