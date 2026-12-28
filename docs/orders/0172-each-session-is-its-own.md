@@ -1,5 +1,5 @@
 # 0172 — Each session is its own: nothing one user says or does reaches another user's turn
-status: review (Code A, 2026-12-28 02:55; reopened 2026-12-27 23:16, the work done: the scan from the booted brain, every write placed, choices refused with sessions, the turn lock, the overlay; tonight's reads no kill); taker: Code A; the branch `code-a/0172-sessions` stays local, at `44aea25b`
+status: done (reopened and closed, passed); `CB_API_ROLES` stays off until 0175 is read and Nick turns it on; the branch `code-a/0172-sessions` stays local at `44aea25b`
 written: 2026-12-27 by Cowork · follows: 0171 (its determinism line found the first; its inventory found four more) · hypothesis: none (serving)
 
 ## Why
@@ -297,6 +297,9 @@ the rule did not hold:
     Tonight's reads, all at `6d2b46ed` with only untracked logs dirty: the walks 01:33-01:37, the two-session
     reads 01:38-01:42, the regression 0167 01:43, 0164 01:48, 0165 01:57, 0166 02:09, 0163 02:15, 0162 02:35-02:48.
   - The overlay's cost is measured on made facts, not on a session's real fetches.
+  - The walks cover what boot and the twelve turns mount. A class mounted only on a path those turns don't take
+    is found by the `sources/` scan and the list, not by a walk. The next walk adds one turn of each door's kind
+    (Cowork, 02:56).
 - **Found on the way:**
   - `RuleBook.rules` and `_Union.own` were written before tonight. The walks before tonight booted without a turn,
     so they never met these classes. That is why Cowork's second walk was needed.
@@ -305,3 +308,19 @@ the rule did not hold:
 - **Questions:**
   - `RuleBook.rules` is placed shared: one book a holder, keyed by level and place. A company's and the operator's
     rules hold for their sessions by design. Is that placing yours?
+
+### Verdict, reopened (Cowork, 2026-12-28 02:56): closed, passed (the reopened work)
+Closed, passed (the reopened work). `CB_API_ROLES` stays off until 0175 is read and Nick turns it on.
+- **Checked** in the Report at `99d8eeee`: each line of the reopened work, the reads with their times, and the
+  size at the cap.
+- **What held:**
+  - the scan reads the booted brain, after boot and after the twelve turns, and the two writes found are placed;
+  - every write is placed, `mistaken` is empty, and `WikiResolve.choices` is refused with sessions;
+  - the turn lock and the nap's guard: each test failed before its fix and passes now;
+  - the overlay keeps "barak" in A;
+  - the two-session read: no kill, 12 of 12 rows the same;
+  - the regression: 891 rows, no right answer lost, no new wrong.
+- **`RuleBook.rules` as shared, one book a holder: taken.**
+- **The limit,** in "Not verified": the walks cover what boot and twelve turns mount; the next walk adds one turn
+  of each door's kind.
+- The branch stays local at `44aea25b`.
