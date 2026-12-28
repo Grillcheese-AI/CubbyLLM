@@ -244,8 +244,8 @@ written: 2026-12-28 by Cowork · follows: 0173 (its one missed line: talk_ctl_fr
   | `talk_hi_fr` | 28/35 | 20 | 11 |
   | `talk_thanks_en` / `_fr` | 6/8, 7/8 | 4, 4 | reported |
 
-  - English greetings gain nothing over the control once the language counts (27 against 27). Their echoes became
-    replies in French.
+  - English greetings gain nothing over the control once the language counts (27 against 27). With the fix, 5 got a
+    reply in French; only 1 of those 5 was an echo in the control, which has 1 French reply of its own.
 - **The held set** (`bfeb77ca`): `validation/data/held_0177.jsonl`, 144 rows, sha256
   `cf78f3f861327b58893ffcf0218bb5e4e216c8e4c5efa79005384cbeb2c1d76b`.
   - **The rows:** Cowork's 104, byte for byte. 40 controls: 0170's four wordings, 10 each, salt `6081e0d3e18b4de5`.
