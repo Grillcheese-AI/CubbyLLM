@@ -47,3 +47,20 @@ def test_the_manifest_lists_every_cache_file_copies_the_rewritten_ones_and_is_ma
     assert {p: p.read_bytes() for p in data.rglob("*") if p.is_file()} == before       # the caches: only read
     with pytest.raises(SystemExit, match="made once"):
         M.main(["--data", str(data), "--out", str(out)])
+
+
+def test_an_invented_name_anywhere_is_a_kill_and_a_real_word_only_where_an_asker_would_sit(tmp_path):
+    import words_0175 as W
+
+    scratch, data = tmp_path / "scratch", tmp_path / "data"
+    (scratch / "wikidata_cache_keyed").mkdir(parents=True)
+    (data / "wikidata_cache").mkdir(parents=True)
+    f = scratch / "wikidata_cache_keyed" / "a.json"
+    f.write_text(json.dumps({"search": [{"id": "Q9", "label": "Hopeless (song)"}]}), encoding="utf-8")
+    out = tmp_path / "w.json"
+    W.main(["--scratch", str(scratch), "--data", str(data), "--since", "2020-01-01 00:00:00", "--out", str(out)])
+    got = json.loads(out.read_text(encoding="utf-8"))
+    assert got["words_found"]["hopeless"]["fields"] == ["label"] and not got["kill"]      # the world's own label
+    f.write_text(json.dumps({"q": "about Brindlemoor"}), encoding="utf-8")
+    W.main(["--scratch", str(scratch), "--data", str(data), "--since", "2020-01-01 00:00:00", "--out", str(out)])
+    assert json.loads(out.read_text(encoding="utf-8"))["kill_words"] == ["brindlemoor"]
