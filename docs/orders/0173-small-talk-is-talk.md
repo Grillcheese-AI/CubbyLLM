@@ -48,6 +48,7 @@ written: 2026-12-27 by Cowork · follows: 0171 (its one missed line: hi_fr) and 
 - **If it passes:** the flag, if any, stays off for users. Turning it on is Nick's.
 - **Added before the freeze (Cowork, 2026-12-28 09:16, after item 0's count; rules written after rows were seen):**
   - **The flag:** `CB_TALK_ROUTE=1`. It covers the route and the line's reading. Off, every reply is byte-identical.
+    It needs `CB_FACT_ROUTE=1`, and the boot refuses it alone (Cowork, 09:39). "With the fix on" means both flags on.
   - **Kill 1 also covers a subject written in lower case** inside a frame a form or 0170 reads ("the capital of
     france", "quand est né victor hugo ?").
   - **Made cases that must stay in ask:** "Who founded My Chemical Romance?", "When was My Bloody Valentine formed?"
