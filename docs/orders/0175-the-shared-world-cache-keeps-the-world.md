@@ -1,5 +1,5 @@
 # 0175 — The shared world cache keeps the world, not the asker: no one's words on disk, and every read on a pinned copy
-status: review (item 0, the inventory, Code A 2026-12-28: the cache did not move 0162's two rows, 0171's talk flags did; Cowork rules before item 1); taker: Code A; branch `code-a/0175-cache` at `3e26b249`, local
+status: in progress (Code A, 2026-12-28: item 0 ruled by Cowork 04:50; the like-for-like read measured the cause, `f37560ea`; item 1 built, `4790b1ed`; next: item 2, whose build-time links wait on Cowork's word on the dump); taker: Code A; branch `code-a/0175-cache`, local
 written: 2026-12-27 by Cowork · follows: 0172 (its repeat of 0162's set and the data folder's scan)
 
 ## Why
@@ -147,3 +147,75 @@ written turns ("my name", which resolved to the band; "Fennoravia"; "Brindlemoor
      hash, in the meta), with the read's fetches going to its own scratch folder, gives the same pin. Which?
   3. **The 21:01 entries:** leave them, move them aside, or leave the folder untouched until item 1 rewrites the
      search keys?
+
+### The like-for-like read (Code A, 2026-12-28; Cowork's go, 04:50)
+- **0162's set at `c438f4bc` with 0171's flags on** (`CB_TALK_SEED=1 CB_TALK_WHOLE=1`), after the 21:01 write, from
+  0171's own worktree. On the card 04:51 to 05:06, with a card note before and an end note after.
+- **It gives 0171's replies:**
+  - `unseen_02_005`: "The year you wrote your first article will mean your birthday.";
+  - `unseen_03_002`: "Sure!".
+- **475 of 475 rows are the same as 0171's read** ([`lfl0175_vs0171_0162_2026-12-28`](../../validation/logs/lfl0175_vs0171_0162_2026-12-28.json)).
+- **The rows table now has all four groups** ([`rows0175_0162_2026-12-28`](../../validation/logs/rows0175_0162_2026-12-28.json),
+  20 reads):
+  - flags on, before or after the write: 0171's replies;
+  - flags off, before or after the write: 0172's replies.
+- **The cause is measured:** the flags, not the cache. Commit `f37560ea`.
+
+### Item 1, no asker's words on disk (Code A, 2026-12-28)
+- **Commits** (branch `code-a/0175-cache`): `4790b1ed`.
+- **The flag:** `CB_CACHE_KEYED=1`. Off, every cache is written as before: the same paths, bodies, archive line and
+  tables, and no new folder.
+- **On:**
+  - **A new folder beside each cache** (`wikidata_cache_keyed`, `web_cache_keyed`). The old folder is only read, as
+    Cowork ruled.
+    - File names are a keyed hash: HMAC-SHA256, with a secret made once in `<folder>.key` beside it, so a name
+      can't be found by hashing a guessed phrase.
+    - A search's body is written without `searchinfo`, the API's echo of the searched text. The hits stay: they are
+      the world's labels.
+    - A request the new folder lacks is read from the old one, by its old name.
+    - A torn or error file in the old folder is a miss and stays where it is.
+  - **The name table and the clarify ledger:**
+    - their keys are hashed;
+    - their old files are read once and their keys hashed in memory;
+    - only the new folder's files are written.
+  - **The web cache** (Cowork's answer 1):
+    - files keyed the same way;
+    - bodies keep neither the query nor the URL;
+    - the search archive keeps the query's keyed hash, not its text.
+  - **With sessions** (`CB_API_ROLES=1`, under the facts scope of 0172's `SCOPE`):
+    - `learned_scope.scoped` puts the owner's own dict on each keyed source for the turn;
+    - a search is written there and never to disk;
+    - it still reads what is on disk, since reading writes nothing.
+    - The world's records still go to the shared new folder.
+  - **The boot** refuses sessions without `CB_CACHE_KEYED=1` (`refuse_plain_cache`, beside 0172's refusals).
+- **Files:**
+  - `cubbyllm/sources/cache_keyed.py` (new, 144 lines);
+  - `wikidata.py`, now 287 lines: the two tables' loading moved, unchanged, into `wikidata_ledger._load_tables`;
+  - `wikidata_ledger.py`, `wikidata_resolve.py` (299), `wikidata_parallel.py`, `web.py`, `web_cache.py`;
+  - `cubby_serve/learned_scope.py`, `session_places.py` (the ledger's three attributes placed as the resolver's);
+  - `cubby_serve/cli.py`: one line added. It was already over 300 lines; the reason is in the commit message.
+- **Tests, made cases first** (`tests/sources/test_cache_keyed_0175.py`, 7). Four failed before the build, and the
+  sessions cases were written before their hook. They pin:
+  - a search keeps no asked words, and is read back with no fetch;
+  - the old folder: not one byte or rename;
+  - the tables keep no asked words, and a reboot finds the old links and the new ones;
+  - off, the cache is written as before;
+  - the web cache keeps no query text;
+  - with sessions, A's search is not B's, nothing reaches disk, and a record still goes to the shared folder;
+  - sessions refuse the old layout.
+  - Runs: sources, serve and reasoning with the guards, 1,355 passed; the full suite 4,635 passed, 74 skipped, none failed (10 min 42 s, 05:13 to 05:24).
+- **For Nick, what the old folder holds in plain text** (Cowork's answer 3). The old folder is left as it is, and
+  what's done with it is his:
+  - 47,533 searches with their text (45,637 item searches, 1,896 property searches);
+  - the name table, with 10 keys ending "… of my name" and any key whose subject was an alias as asked;
+  - the clarify ledger: 18 names asked, 2 askers;
+  - the web cache: 375 files keyed by a query or URL, and `searches.jsonl` with 57 queries.
+- **Not verified here:**
+  - No read ran with the flag on. Its two-session read and the regression are the acceptance, after items 2 to 4.
+  - A first boot with the flag hashes the old name table's 141,256 keys: an estimated 0.3 seconds, not timed.
+- **Found on the way:**
+  - **The web source's tally keeps each fact's subject** as the reading named it, which can be the asked name. Item 1
+    leaves it as it is, in the new folder. Is that the asker's words, for the kill?
+  - **The size under sessions:** an item search's body is 3.9 KB on average (the inventory), so an owner's 100
+    searches hold about 390 KB, and about 3.9 GB at 0172's cap of 10,000 owners. Is a byte cap on the owners' searches
+    wanted?
