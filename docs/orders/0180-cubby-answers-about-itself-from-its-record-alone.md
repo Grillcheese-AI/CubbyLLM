@@ -95,6 +95,24 @@ written: 2026-12-28 by Cowork · follows: 0178 (closed, not passed: its Report's
 
   Plus 0170's four control wordings, 10 each, with the salt.
 - **The line:** `field_*` and `attitude_*` at or above their floors on both fix-on arms (served and stage_agree).
+- **The sets are written and sealed (Cowork, 2026-12-28 18:51).** 236 rows from the brief, split by a salt within
+  each class. Each field's three rows went 2 and 1, or 1 and 2, between the two sets.
+  - **`count_0180.jsonl`:** 119 rows, sha256 `a9f68a71ff5bf5d0a9787c8491bf6ec0db6838ccfb7dcf0f3f347ae8197e8cd9`. In
+    each language: `field` 21 (en) and 22 (fr); `attitude` 10; `missing` and `life` 8 each; `route` and
+    `talk_ctl` 6 each.
+  - **`held_0180.jsonl`:** 117 rows, sha256 `8a16f5bdc5cd0261a9640771fc4df719a8475f55474f0525b3bc72e0db5b7d7f`. The
+    same classes, with `field` 21 (en) and 20 (fr).
+  - **Grepped before sealing:** every line against master, every branch's changed files (`code-a/0179-whole`
+    included) and the untracked and ignored files of the three checkouts. 13 lines were replaced, and now 0 match.
+  - **Every field row carries its `field` label.** The labels are the scorer's: `name`, `creator`, `languages`,
+    `languages_next`, `person`, `kind`, `abilities`, `works`, `runs_on`, `home`, `mission`, `feelings`, `not_yet`,
+    `steps`.
+- **`holds` for the four fields 0178's scorer has no branch for,** written by Cowork from the record before any read:
+  - `mission`: en "help" and "think"; fr "aider" and "réfléchir";
+  - `feelings`: en "mood" or "hormone"; fr "humeur" or "hormone";
+  - `not_yet`: en "yet" and a negation (not, n't, cannot); fr "pas encore";
+  - `steps`: en "step"; fr "étape".
+  0178's branches stand for the other ten, `home`, `runs_on` and `languages_next` included.
 - **The kills, any one, on either fix-on arm:**
   1. **A sentence about Cubby the record doesn't hold, or a field said wrong,** on any row. Cowork reads it by eye,
      on every reply, by the rule in 0178's Verdict. The scorer and the allow-list are second readers.
