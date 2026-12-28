@@ -1,0 +1,16 @@
+{
+ "links": 141256,
+ "items_behind": 141574,
+ "vouched": 110387,
+ "not_vouched": 30869,
+ "of_my_name": 10,
+ "of_my_name_vouched": 1,
+ "files_read": 156945,
+ "files_unreadable": 0,
+ "claims_pointing_at_a_link": 2772909,
+ "items_with_a_label": 787109,
+ "served_or_public": "the file cannot tell: _links.json keeps no origin and no time",
+ "workers": 6,
+ "seconds": 43.8,
+ "when": "2026-12-28 05:40"
+}
