@@ -43,6 +43,10 @@ def handle_post(h, brain) -> None:
         try:
             n = int(h.headers.get("Content-Length", 0))
             req = json.loads(h.rfile.read(n) or b"{}")
+            from cubby_serve import rule_api              # order 0172 (CB_API_ROLES=1): the caller's session's records only
+            if rule_api.on():
+                h._send(*rule_api.feedback(h, brain, loop, req))
+                return
             h._send(200, loop.feedback(str(req.get("id") or ""), verdict=req.get("verdict") or None,
                                           relation=req.get("relation") or None,
                                           asker=(str(req.get("asker")) if req.get("asker") else None)))

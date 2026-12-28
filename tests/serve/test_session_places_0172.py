@@ -23,6 +23,7 @@ CHAT_CLASSES = {"ChatState", "CubbyChat"}
 BRAIN_CLASSES = {"CubbyBrain", "BrainRoute", "ReasoningCortex", "MemoryCortex"}
 CHAT_NAMES = {"chat", "self.chat", "brain.chat", "self.brain.chat", "h.brain.chat"}
 BRAIN_NAMES = {"brain", "self.brain", "h.brain"}
+LOOP_NAMES = {"loop", "brain.ask_loop", "self.ask_loop", "h.brain.ask_loop"}   # the ask loop, written from outside it
 MUT = {"append", "extend", "update", "add", "setdefault", "pop", "popitem", "clear", "insert", "remove", "discard",
        "sort", "reverse", "appendleft", "move_to_end"}
 
@@ -89,7 +90,8 @@ def scan_chat_brain() -> dict:
         for cls, fn in _functions(ast.parse(p.read_text(encoding="utf-8"))):
             for recv, attr in _writes(fn):
                 kind = ("chat" if recv in CHAT_NAMES or (recv == "self" and cls in CHAT_CLASSES) else
-                        "brain" if recv in BRAIN_NAMES or (recv == "self" and cls in BRAIN_CLASSES) else None)
+                        "brain" if recv in BRAIN_NAMES or (recv == "self" and cls in BRAIN_CLASSES) else
+                        "loop" if recv in LOOP_NAMES and cls not in set(P.HELD_CLASSES) else None)
                 if kind and isinstance(attr, str):
                     found[(kind, attr)].add(f"{rel}:{fn.lineno}")
     return found
@@ -144,7 +146,11 @@ def test_every_write_on_the_chat_and_the_brain_is_placed():
 
 
 def test_every_write_the_brains_objects_make_on_themselves_is_placed():
-    _check(scan_held(), P.HELD, "the objects a served brain holds")
+    found = scan_held()
+    for (k, a), w in scan_chat_brain().items():                          # and the ask loop, written from outside
+        if k == "loop":
+            found[f"AskLoop.{a}"] |= w
+    _check(found, P.HELD, "the objects a served brain holds")
 
 
 def test_every_module_state_a_function_writes_is_placed():

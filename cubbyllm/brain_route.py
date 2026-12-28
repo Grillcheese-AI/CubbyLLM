@@ -18,6 +18,17 @@ __wiring__ = "WIRED"
 class BrainRoute:
     """CubbyBrain's thalamus and routing (a mixin; order 0031)."""
 
+    @property
+    def lookup_offer(self):
+        """Order 0079's kept offer to look something up (``CB_ASK_COMMANDS=1``), or None. It is the conversation's, so
+        it is kept on the chat, in `api_sessions.CONVERSATION` (order 0172: one session's offer was taken by another
+        session's yes). With no sessions, the one chat's, as before."""
+        return getattr(getattr(self, "chat", None), "lookup_offer", None)
+
+    @lookup_offer.setter
+    def lookup_offer(self, value) -> None:
+        self.chat.lookup_offer = value
+
     # ── the thalamus: what needs FACTS, and what does not ───────────────────
     # Owner's shape (2026-09-02): input neurons (sense) -> THALAMUS (this) ->
     # the routed cortex -> CubbyTalk (the LLM speaks) -> routed again -> the

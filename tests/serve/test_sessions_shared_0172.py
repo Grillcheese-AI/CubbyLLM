@@ -100,7 +100,6 @@ def test_the_owners_watch_does_not_reach_a_sessions_prompt(two):
     assert "red sofa" not in _seen(brain)
 
 
-@pytest.mark.xfail(strict=True, reason=TODAY)
 def test_one_sessions_lookup_offer_is_not_taken_by_anothers_yes(two):
     from cubbyllm.reasoning import ask_commands
     brain, say, within = two
@@ -109,21 +108,58 @@ def test_one_sessions_lookup_offer_is_not_taken_by_anothers_yes(two):
                                                   "tell me about Quuxville Abbey")
     with within("b"):
         assert "ask" not in brain.route("yes please")
+    with within("a"):                                                    # A's own yes still asks A's question
+        assert brain.route("yes please")["ask"] == "What is Quuxville Abbey?"
+    assert brain.lookup_offer is None                                    # and the chat's own conversation has none
 
 
-@pytest.mark.xfail(strict=True, reason=TODAY)
-def test_a_record_is_found_only_from_the_session_that_made_it():
+def _loop(records=()):
     from cubbyllm.reasoning.ask import AskLoop
     loop = object.__new__(AskLoop)
-    loop.history, loop.history_path = [{"id": "r1", "question": "q", "answer": "x", "session": "a"}], None
-    assert loop.feedback("r1", verdict="right", session="b")["known"] is False
+    loop.history, loop.history_path, loop.guard, loop._graph = list(records), None, None, None
+    return loop
 
 
-@pytest.mark.xfail(strict=True, reason=TODAY)
+def test_a_record_is_found_only_from_the_session_that_made_it():
+    loop = _loop([{"id": "r1", "question": "q", "answer": "x", "session": "a"}])
+    assert loop.feedback("r1", verdict="right", session="b") == {"ok": False, "record": "r1", "known": False}
+    assert "feedback" not in loop.history[0]                             # nothing written on it
+    assert loop.feedback("r1", verdict="right", session="a")["known"] is True
+    assert loop.feedback("r1", verdict="wrong")["known"] is True         # no session (the flag off): as before
+
+
+def test_a_record_kept_in_a_sessions_turn_carries_the_session():
+    loop = _loop()
+    loop.turn_session = "a"
+    loop._keep({"question": "who founded Quuxville?", "answer": None})
+    loop.turn_session = None
+    loop._keep({"question": "who founded Fnordtown?", "answer": None})
+    assert [r.get("session") for r in loop.history] == ["a", None]
+
+
+def test_the_feedback_endpoint_takes_the_callers_session(monkeypatch):
+    from types import SimpleNamespace
+    from cubby_serve import rule_api
+    brain = SimpleNamespace(auth=None)
+    store = rule_api.store_of(brain)
+    sa, _ = store.session(None, None)
+    sb, _ = store.session(None, None)
+    loop = _loop([{"id": "r1", "question": "q", "answer": "x", "session": sa}])
+    h = SimpleNamespace(cubby=None)
+    post = lambda **req: rule_api.feedback(h, brain, loop, dict(id="r1", verdict="right", **req))   # noqa: E731
+    assert post(session=sb) == (404, {"error": "no such record"})
+    assert post() == (404, {"error": "no such record"})
+    assert post(session="nobodys")[0] == 404
+    assert post(session=sa)[0] == 200 and loop.history[0]["feedback"] == "right"
+
+
 def test_the_stress_budget_does_not_point_at_the_last_turns_chemistry(two):
     from cubbyllm.affect import stress_budget
-    _, say, _ = two
+    brain, say, within = two
     say("a", "I am so scared, I can't stop shaking")
+    assert stress_budget.current() is None                               # none between turns
+    with within("b"):
+        assert stress_budget.current() is brain.chat.chem                # B's own from its turn's start
     assert stress_budget.current() is None
 
 

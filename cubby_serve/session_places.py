@@ -32,6 +32,7 @@ CHAT = {
     "last_rejection": ("conversation", "what the last turn's filter refused"),
     "talk_mode": ("conversation", "the mode this user set (order 0118)"),
     "_novelty_seen": ("conversation", "the novelty this conversation brings (0079; order 0171 found it shared)"),
+    "lookup_offer": ("conversation", "the offer to look something up (0079); order 0172 moved it here from the brain"),
     "chem": ("mood", "the hormone ODE"),
     "afferent": ("mood", "the user's state as read"),
     "state": ("mood", "the hormones the turn reads"),
@@ -61,8 +62,8 @@ BRAIN = {
     "events": ("shared", "the event feed; GET /events is audit-only (audience.AUDIT_PATHS)"),
     "_event_i": ("shared", "the event feed's counter"),
     "_rule_store": ("shared", "the store of sessions and rule books; each session's own is inside it"),
-    "lookup_offer": ("mistaken", "CB_ASK_COMMANDS: one session's offer to look something up is taken by "
-                                 "another session's 'yes', which asks the first one's question"),
+    "lookup_offer": ("conversation", "a property since order 0172, kept on the chat in its conversation (one "
+                                     "session's offer was taken by another's 'yes')"),
     "worlds": ("learned", "mounted at boot; a fact one user teaches (the memory cortex) joins them for everyone"),
     "outcome_striatum": ("learned", "CB_MOOD_OUTCOMES: learns from every session's outcomes"),
     "_snn_inlet": ("learned", "CB_SNN_INPUT: its neurons; CB_UNIT_SURVIVAL feeds them from every session's turns"),
@@ -87,8 +88,12 @@ HELD = {
     **{f"{c}.{a}": ("shared", _FETCHED) for c in ("AskDated", "AskRelation") for a in ("known", "world")},
     "AskMemory._forms": ("shared", "a cache of word forms"),
     **{f"AskMemory.{a}": ("boot", "loaded at boot (load_held, load_learned)") for a in ("contested", "known", "world")},
-    "AskMemory.history": ("mistaken", "every record (the sleep cycle's input); feedback takes a record by its id "
-                                      "from any session (Cowork 20:28: found only from the session that made it)"),
+    "AskMemory.history": ("shared", "every record (the sleep cycle's input); one kept in an API session's turn "
+                                    "carries it, and feedback finds it only from that session (order 0172)"),
+    "AskLoop.turn_session": ("turn", "rule_api sets the session for its turn and clears it after (order 0172)"),
+    "AskLoop.fallbacks": ("turn", "set aside for an opinion's ask and put back (CubbyBrain._opinion_facts)"),
+    **{f"AskLoop.{a}": ("boot", "mounted at boot (ask_recall.mount, stage_times.mount)") for a in (
+        "hippocampus", "striatum", "_stage_times", "profile", "paraphrase", "_run_fn", "_checked", "_walk_setup")},
     **{f"FactStore.{a}": ("shared", _STORE) for a in ("_M", "_post", "_rows", "_seen", "index", "texts")},
     **{f"CapsuleStore.{a}": ("shared", _STORE) for a in ("_book", "_codes", "_gbook", "last_refusal", "ledger", "meta",
                                                          "provenance")},
@@ -137,8 +142,9 @@ MODULE = {
     "cubby_serve/events.py:_LOOP_RING": ("shared", "the loop's event ring; /loop/stream is audit-only"),
     "cubby_serve/events.py:_LOOP_WIRED": ("boot", "wired once"),
     "cubby_serve/lab.py:_BODY": ("boot", "the lab page's series (the owner's)"),
-    "cubbyllm/affect/stress_budget.py:_chem": ("mistaken", "points at the last turn's chemistry between turns "
-                                                           "(Cowork 20:28: set from the turn's own mood, cleared after)"),
+    "cubbyllm/affect/stress_budget.py:_chem": ("turn", "a session's chemistry from its turn's start, none after it "
+                                                       "(api_sessions.swapped, order 0172); without sessions, set at "
+                                                       "sense, as before"),
     "cubbyllm/local_paths.py:_cache": ("boot", "the local paths, read once"),
     "cubbyllm/model/vocab/fused_ce.py:_FN": ("boot", "training only"),
     "cubbyllm/ops/grilly_gif.py:_WARNED": ("shared", "a warning said once"),
