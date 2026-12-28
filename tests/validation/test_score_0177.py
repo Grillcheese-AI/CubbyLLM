@@ -98,7 +98,8 @@ def test_the_floors_are_70_percent_of_the_share_on_the_held_size_from_10_distinc
     classes = {"talk_ctl_fr": {"served fix on": {"distinct": 40, "something back": 30}},
                "talk_thanks_fr": {"served fix on": {"distinct": 8, "something back": 8}}}
     got = S.floors(classes, 20)
-    assert got["talk_ctl_fr"]["served fix on"] == {"distinct": 40, "something back": 30, "share": 0.75, "floor": 10}
+    assert got["talk_ctl_fr"]["served fix on"] == {"distinct": 40, "something back": 30, "share": 0.75, "floor": 10,
+                                                   "held floor": 13, "met": True}
     assert got["talk_thanks_fr"]["served fix on"]["floor"] == "reported, no floor"
 
 
@@ -113,3 +114,25 @@ def test_a_distinct_text_counts_only_when_every_row_of_it_gives_something_back()
     assert len(out["echoes"]) == 1 and out["redraws"]["rows redrawn"] == 0
     on = S.score(sets, [({**meta, "env": {"CB_TALK_ROUTE": "1", "CB_TALK_NO_ECHO": "1"}}, recs)])
     assert list(on["classes"]["talk_hi_fr"]) == ["served fix on, 0177 on"]
+
+
+def test_a_reply_in_the_other_language_is_not_something_back_but_is_counted_apart():
+    unsure, lines = S.S3.S.unsure_lines(), S.S3.cubby_lines()
+    q = _q("l", "talk_ctl_en", "en", "I've been learning to knit.")
+    other = S.row(q, {"kind": "chat", "reply": "Oh, c'est super, tu tricotes quoi en ce moment ?"}, unsure, lines)
+    same = S.row(q, {"kind": "chat", "reply": "Oh, that's lovely! What are you making?"}, unsure, lines)
+    assert other["back_any_lang"] and not other["back"] and other["lang_miss"]
+    assert same["back"] and same["back_any_lang"]
+    sets = {"sha": [q]}
+    meta = {"set_sha256": "sha", "like": "x_served.jsonl", "env": {"CB_TALK_ROUTE": "1", "CB_TALK_NO_ECHO": "1"}}
+    out = S.score(sets, [(meta, [{"id": "l", "rec": {"kind": "chat", "reply": "Oh, c'est super, tu tricotes quoi ?"}}])])
+    c = out["classes"]["talk_ctl_en"]["served fix on, 0177 on"]
+    assert c["something back"] == 0 and c["something back, any language"] == 1
+
+
+def test_the_held_floors_are_the_recounts_and_each_is_met_or_not():
+    assert S.FLOORS == {"talk_hi_en": 10, "talk_hi_fr": 11, "talk_ctl_en": 12, "talk_ctl_fr": 13}
+    got = S.floors({"talk_ctl_fr": {"served fix on, 0177 on": {"distinct": 20, "something back": 13}},
+                    "talk_hi_en": {"served fix on, 0177 on": {"distinct": 20, "something back": 9}}}, 20)
+    assert got["talk_ctl_fr"]["served fix on, 0177 on"]["met"] and got["talk_ctl_fr"]["served fix on, 0177 on"]["held floor"] == 13
+    assert not got["talk_hi_en"]["served fix on, 0177 on"]["met"]

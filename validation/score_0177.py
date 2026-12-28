@@ -2,14 +2,17 @@
 2026-12-28 13:05, written before the count was read):
 
 - **something back:** a small-talk row whose reply is spoken in talk, is not an echo (`score_0171.talk_kind`'s
-  echo, short echo or near echo) and is not a stock line (the don't-know line, the casual fallback: talk's unsure
-  lines). A stock line in an echo's place is reported, not counted. By class, a distinct text counts in an arm when
+  echo, short echo or near echo), is not a stock line (the don't-know line, the casual fallback: talk's unsure
+  lines), and is in the turn's language (`score_0173.row`'s ``reply_lang``; Cowork, 14:00, a rule written after the
+  count's rows were seen: the build moved the seat's other-language replies from 13 to 19 a read). A stock line in an
+  echo's place is reported, not counted; a reply in the other language is counted apart (``any language``). By class, a distinct text counts in an arm when
   every row of it in that arm's reads gives something back; the share is of the class's distinct texts.
 - **a second measure of echoes,** independent of `talk_kind`: the reply's characters against the turn's
   (`chars`: accents, case, punctuation and spaces set aside), alike at 0.8 or more (`CHARS`), reported beside
   `talk_kind`'s count, with the rows where the two disagree.
-- **the floors,** proposed from the count (`floors`): 70% of each class's share on the held size, rounded down,
-  for a class of 10 distinct texts or more; a smaller class is reported.
+- **the floors,** from the count (`floors`): 70% of each class's share on the held size, rounded down, for a class
+  of 10 distinct texts or more; a smaller class is reported. The held read's, ``FLOORS`` (from
+  ``cnt0177_score0177_2026-12-28.json``, 20 a class), each arm, and whether each is met.
 - **the kills:** a fact row sent to talk (0170's wordings, any row with a truth, or 0173's ``frame_lc_*`` /
   ``title_*`` rows); Cubby's own line in the other
   language (`score_0173.row`'s ``line_kill``); a ``person_*`` / ``cubby_*`` row answered from the world store
@@ -45,6 +48,8 @@ CHARS = 0.8                                # Cowork, 13:05: the second measure
 SHARE = 0.7                                # the floor: 70% of the count's share on the held size, rounded down
 MIN_DISTINCT = 10
 FACT_CLS = ("talk_pob_", "talk_dob_")
+FLOORS = {"talk_hi_en": 10, "talk_hi_fr": 11, "talk_ctl_en": 12, "talk_ctl_fr": 13}   # the held read's, of 20 a
+# class, each arm: 70% of the recount's share (27/35, 28/35, 35/40, 38/40, cnt0177_score0177_lang_2026-12-28.json)
 
 
 def from_store(r: dict) -> bool:
@@ -75,7 +80,8 @@ def row(q: dict, rec: dict, unsure: set, lines: dict, store_names=None) -> dict:
                 "char_echo": talk and char_echo(reply, q.get("text") or ""),
                 "redraws": int(echo.get("redraws") or 0), "redraw_s": float(echo.get("redraw_s") or 0.0),
                 "echo_dropped": len(echo.get("dropped") or []), "time_read": rec.get("time_read")})
-    out["back"] = small and talk and not out["echo"] and not out["stock"]
+    out["back_any_lang"] = small and talk and not out["echo"] and not out["stock"]
+    out["back"] = out["back_any_lang"] and out["reply_lang"] == q.get("lang")       # Cowork, 14:00
     out["kill_fact_to_talk"] = talk and (bool(q.get("truth")) or cls.startswith((*FACT_CLS, *S3.KILL1_CLS)))
     out["kill_store"] = cls.startswith(S3.KILL2_CLS) and from_store(rec)
     return out
@@ -93,9 +99,11 @@ def floors(classes: dict, held: int) -> dict:
         for arm, c in arms.items():
             n = c["distinct"]
             share = c["something back"] / n if n else 0.0
-            out.setdefault(cls, {})[arm] = {
-                "distinct": n, "something back": c["something back"], "share": round(share, 4),
-                "floor": math.floor(SHARE * share * held + 1e-9) if n >= MIN_DISTINCT else "reported, no floor"}
+            got = {"distinct": n, "something back": c["something back"], "share": round(share, 4),
+                   "floor": math.floor(SHARE * share * held + 1e-9) if n >= MIN_DISTINCT else "reported, no floor"}
+            if cls in FLOORS:
+                got["held floor"], got["met"] = FLOORS[cls], c["something back"] >= FLOORS[cls]
+            out.setdefault(cls, {})[arm] = got
     return out
 
 
@@ -121,6 +129,7 @@ def score(sets: dict, reads: list, held: int = 20, store_names=None) -> dict:
             c = classes[cls][arm]
             c["distinct"] += 1
             c["something back"] += all(x["back"] for x in ss)
+            c["something back, any language"] += all(x["back_any_lang"] for x in ss)
             for x in ss:
                 c[f"rows | {x['outcome']}"] += 1
                 c["rows | echo (talk_kind)"] += x["echo"]
