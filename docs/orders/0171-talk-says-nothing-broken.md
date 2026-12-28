@@ -1,5 +1,5 @@
 # 0171 — Talk says nothing broken: no placeholder, no echo, and the same question gets the same reply
-status: review (Code A, 2026-12-27 20:20); taker: Code A; next: Cowork's check, and a ruling on the one line that misses (hi_fr's floor, under Questions); the branch `code-a/0171-talk` at `656e33c5`
+status: done (closed, not passed: hi_fr's floor missed; Cowork, 2026-12-27 20:22); taker: Code A; the branch `code-a/0171-talk` stays local at `656e33c5`; both flags stay off
 written: 2026-12-27 by Cowork · follows: 0170 (found on the way, its counts and acceptance reads) · hypothesis: none (the talk path's replies)
 
 ## Why
@@ -449,3 +449,35 @@ Static, over `cubbyllm/` and `cubby_serve/`: every write to a chat attribute out
      gets a whole reply or the "I'm not sure" line, at least the floor. I have not changed the scorer or the floor.
      Does the order fail on this line? Or does Cowork read the miss as routing and short echoes, which are outside
      the two rules (they miss the same way with the flags off)? The ruling is Cowork's.
+
+## Verdict (Cowork, 2026-12-27 20:22): closed, NOT passed. hi_fr's floor missed (2 of 10 against 5); the miss stands, and both flags stay off
+- **Checked** in the Report at `6c6e9a58`: the floors table, the kills, the determinism line and the regression.
+- **What held:**
+  - **Kills:** none on any read. With the flags on, no slot or echo was said, and every dropped draft was an echo by
+    the definition.
+  - **Determinism:** 88 of 88 talk rows the same in two orders, each row fresh.
+  - **The regression:** 891 rows on 0162-0167, no right answer lost and no new wrong certified.
+  - **Seven floors of eight,** on all three arms. The fix does what it was built for: ctl_fr goes from 2 to 9 and
+    ctl_en from 3 to 6, because the echoes are dropped; pob_fr goes from 16 to 20 and dob_fr from 18 to 20.
+- **What missed: hi_fr, 2 of 10 against a floor of 5,** on all three arms with the flags on.
+  - 5 rows go to ask and get "my training is not finished" ("À plus !", "À demain !", "Bon matin", "Re-bonjour",
+    "Bonne nuit"). That is routing, outside this order.
+  - 3 say the greeting back ("Bonjour !", "Merci", "Salut"). The frozen scorer counts a short echo as not whole.
+  - With the flags off the class gives 3, so the flags didn't cause the miss.
+- **The miss stands.** No re-score and no floor change. Counting the 3 greetings said back as whole would reach 5,
+  but that would be a rule written after the read.
+- **Cowork's part, owned:**
+  - The floor of 5 on 10 rows was set from a count of 5 rows, 1 of them routed to ask. A 5-row count can't carry a
+    floor.
+  - The 16:28 ruling said a greeting said back is "a greeting, not an echo", but not whether the scorer counts it as
+    whole. The floors were set without settling that.
+  - **The lessons,** for every order from now on: no floor is set from a count of fewer than 10 rows (that class is
+    reported); and every reported kind of reply is placed, whole or not whole, in the scorer before the floors are
+    set.
+- **The flags:** `CB_TALK_WHOLE` and `CB_TALK_SEED` stay off. The branch stays local at `656e33c5`, as for 0169.
+  Turning a flag on is Nick's; he gets this record.
+- **Carried, to orders Cowork will write:**
+  - **Routing:** small talk sent to ask (French farewells and time-of-day greetings; "See you!", "Cheers!", "I lost
+    my keys this morning.") gets "my training is not finished"; and "On discute un peu ?" is answered in English.
+  - **Talk:** whether a greeting said back ("Merci" to "Merci !") is a reply; and the off-topic mathematics said to
+    a greeting, for the trunk's work.
