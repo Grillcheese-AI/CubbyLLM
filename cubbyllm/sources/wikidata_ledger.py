@@ -5,6 +5,8 @@ Wired: WIRED (a base of ``wikidata.WikidataSource``; read by ``wikidata_resolve.
 """
 from __future__ import annotations
 
+import json
+
 from cubbyllm.reasoning.planner import normalize as _normalize
 
 __wiring__ = "WIRED"
@@ -12,7 +14,47 @@ __wiring__ = "WIRED"
 
 class WikiLedger:
     def _links_path(self):
+        keyed = getattr(self, "keyed", None)
+        if keyed is not None:                            # 0175: the new folder's table (the old one is only read)
+            return keyed.file("_links.json")
         return self.cache / "_links.json" if self.cache else None
+
+    def _load_tables(self) -> None:
+        """The choice ledger (serving only) and the name table, read from beside the cache (moved from
+        ``WikidataSource.__init__`` unchanged). Under 0175's keyed layout: the old and new files, keys hashed."""
+        keyed = getattr(self, "keyed", None)
+        self.choices: dict[str, dict[str, int]] = {}
+        cp = self._choices_path()
+        if self.use_choices and keyed is not None:
+            self.choices = keyed.table("_choices.json", keyed.h)
+        elif self.use_choices and cp is not None and cp.exists():
+            try:
+                self.choices = json.loads(cp.read_text(encoding="utf-8"))
+            except (OSError, ValueError):
+                self.choices = {}
+        # label -> the item(s) it named in claims this source served; persisted beside the cache
+        self.links: dict[str, list[str]] = {}
+        self._links_dirty = False
+        p = self._links_path()
+        if keyed is not None:
+            self.links = {k: list(v) for k, v in keyed.table("_links.json", keyed.h).items()}
+        elif p is not None and p.exists():
+            try:
+                self.links = {k: list(v) for k, v in json.loads(p.read_text(encoding="utf-8")).items()}
+            except (OSError, ValueError):
+                self.links = {}
+
+    def _link_key(self, text: str) -> str:
+        """The name table's key for a fact text: the text normalized, or (0175) its keyed hash."""
+        k = _normalize(text)
+        keyed = getattr(self, "keyed", None)
+        return keyed.h(k) if keyed is not None and k else k
+
+    def _choice_key(self, entity: str, among: list[str]) -> str:
+        """The ledger's key for an ambiguity (``_key``), or (0175) its keyed hash."""
+        k = self._key(entity, among)
+        keyed = getattr(self, "keyed", None)
+        return keyed.h(k) if keyed is not None else k
 
     # -- the choice ledger: what ASKERS meant by a name, and the VM none the wiser ------------
     # Nick, 2026-09-14: "an algorithm that allows the vm to still be neutral while scoring most
@@ -24,6 +66,9 @@ class WikiLedger:
     # alias), and it is on the record (`how`) whenever it decided. Off by default: the benches must stay
     # a function of the code and the data, so only serving (`use_choices=True`) consults or writes it.
     def _choices_path(self):
+        keyed = getattr(self, "keyed", None)
+        if keyed is not None:
+            return keyed.file("_choices.json")
         return self.cache / "_choices.json" if self.cache else None
 
     @staticmethod

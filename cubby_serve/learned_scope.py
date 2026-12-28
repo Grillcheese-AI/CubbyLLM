@@ -19,6 +19,9 @@ The stores:
 - what the ask loop **fetches** (under ``facts``' scope, 0172 reopened): their own is an overlay of the loop's world
   (`cubby_serve/owner_world.py`), empty at their first turn. Their turns read both and write to theirs, so a fact
   whose subject is how they spelled a name never reaches the shared world.
+- what the sources **search** (under ``facts``' scope, order 0175, ``CB_CACHE_KEYED=1``): a search's answer is kept in
+  the owner's own memory (``cache_keyed.Keyed.memory``), never on disk; the world's records stay in the shared cache.
+  Sessions refuse to boot on the old cache, whose files keep every search's text (`refuse_plain_cache`).
 
 What an owner's stores learn stays in this server's memory, for the last `MAX_OWNERS` owners. While ``episodes`` is
 not shared, the night (`sleep.py`) and the naps' practice learn only from records made outside an API session
@@ -89,6 +92,28 @@ def refuse_choices(loop) -> None:
             s.use_choices, s.choices = False, {}
 
 
+def refuse_plain_cache() -> None:
+    """At boot: under ``CB_API_ROLES=1``, refuse the old cache layout, which files every search under its text's plain
+    hash and keeps the text in the body (order 0175, item 1: no asker's words on disk); ``CB_CACHE_KEYED=1`` serves."""
+    from cubby_serve import rule_api
+    from cubbyllm.sources import cache_keyed
+    if rule_api.on() and not cache_keyed.on():
+        raise SystemExit("CB_API_ROLES=1 without CB_CACHE_KEYED=1 is refused: the sources' caches would keep every "
+                         "session's search words on disk (order 0175)")
+
+
+def keyed_sources(loop) -> list:
+    """The ask loop's sources that keep a keyed cache (0175): its source, the sources it holds, their Wikidata."""
+    src = getattr(loop, "source", None)
+    out, seen = [], set()
+    for s in (src, *(getattr(src, "sources", None) or ())):
+        for x in (s, getattr(s, "wikidata", None)):
+            if getattr(x, "keyed", None) is not None and id(x.keyed) not in seen:
+                seen.add(id(x.keyed))
+                out.append(x.keyed)
+    return out
+
+
 def shared_record(rec: dict) -> bool:
     """Whether the night and the naps may learn from an ask record: one made outside an API session, or any while
     the episodes are shared."""
@@ -149,6 +174,15 @@ def scoped(brain, sid: str | None, s, held: OrderedDict):
             _put(held, "fetched", fk, got)
         saved["world"] = loop.world
         loop.world = got
+    kds = keyed_sources(loop) if fk is not None else []
+    if kds:                                              # 0175: what the turn searches, the owner's own, in memory
+        mine = _get(held, "searched", fk)
+        if mine is None:
+            mine = {}
+            _put(held, "searched", fk, mine)
+        saved["searched"] = [(kd, kd.memory) for kd in kds]
+        for kd in kds:
+            kd.memory = mine.setdefault(str(kd.new), {})
     for store, attr in _LOOP:
         k = key(store, sid, s)
         if k is not None and getattr(loop, attr, None) is not None:
@@ -175,6 +209,8 @@ def scoped(brain, sid: str | None, s, held: OrderedDict):
             del brain._own_world
         if "world" in saved:
             loop.world = saved["world"]
+        for kd, was in saved.get("searched", ()):
+            kd.memory = was
         for _store, attr in _LOOP:
             if attr in saved:
                 setattr(loop, attr, saved[attr])
@@ -185,5 +221,6 @@ def scoped(brain, sid: str | None, s, held: OrderedDict):
                 brain.__dict__["outcome_striatum"] = saved["outcome_striatum"]
 
 
-__all__ = ["MAX_OWNERS", "SCOPE", "SCOPES", "UNSCOPED", "fork", "fork_world", "key", "refuse_choices", "refuse_unscoped", "scoped",
+__all__ = ["MAX_OWNERS", "SCOPE", "SCOPES", "UNSCOPED", "fork", "fork_world", "key", "keyed_sources", "refuse_choices", "refuse_plain_cache",
+           "refuse_unscoped", "scoped",
            "shared_record"]

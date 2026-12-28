@@ -88,6 +88,8 @@ class WebSource(WebWitness, WebWikidata, WebCache):
         self.cache = pathlib.Path(cache_dir) if cache_dir else None
         if self.cache:
             self.cache.mkdir(parents=True, exist_ok=True)
+        from . import cache_keyed                    # order 0175 (CB_CACHE_KEYED=1): no query's text on disk; off, None
+        self.keyed = cache_keyed.Keyed(self.cache) if self.cache and cache_keyed.on() else None
         self.ttl_s, self.offline = int(ttl_s), bool(offline)
         self.results, self.pages, self.reads = int(results), int(pages), int(reads)
         self.min_sites, self.max_facts = int(min_sites), int(max_facts)

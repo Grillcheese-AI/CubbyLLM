@@ -176,10 +176,13 @@ HELD = {
         ("WikidataSource", "_labels"), ("WebCache", "_robots"), ("NewsPolicy", "_robots"), ("WebWikidata", "_up"),
         ("WebWikidata", "_dissent"), ("FastWordEncoder", "_sig_cache"), ("Lexicon", "_memo"))},
     **{f"WebSource.{a}": ("shared", _WEB) for a in ("tally", "held", "provenance")},
-    **{f"WikiResolve.{a}": ("shared", "a label's items in the claims the source served (_links.json); 0175 rules on a "
-                                      "taught fact's text in it") for a in ("links", "_links_dirty")},
-    "WikiResolve.choices": ("learned", "the askers' clarify picks, which bind a name for everyone: refused at boot "
-                                       "with sessions (learned_scope.refuse_choices) until Nick rules on sharing"),
+    **{f"{c}.{a}": ("shared", "a label's items in the claims the source served (_links.json); 0175 rules on a "
+                              "taught fact's text in it; read at boot by WikiLedger._load_tables, its keys hashed under "
+                              "CB_CACHE_KEYED") for c in ("WikiResolve", "WikiLedger") for a in ("links", "_links_dirty")},
+    **{f"{c}.choices": ("learned", "the askers' clarify picks, which bind a name for everyone: refused at boot "
+                                   "with sessions (learned_scope.refuse_choices) until Nick rules on sharing")
+       for c in ("WikiResolve", "WikiLedger")},
+    "Keyed.memory": ("learned", "with sessions, the owner's own searches, in memory (learned_scope.scoped, 0175)"),
     "BraveBackend._next": ("shared", "the search API's rate clock, one for the server on purpose"),
     **{f"Archive.{a}": ("shared", "the news archive's poller (the owner's): its crawl clock, robots, keys and file "
                                   "lock; no asker's words") for a in ("_last", "_robots", "keys", "fd", "p")},

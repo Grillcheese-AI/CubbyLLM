@@ -32,6 +32,7 @@ from .wikidata_units import quantity_text  # noqa: E402 -- order 0047: a quantit
 from .wikidata_ledger import WikiLedger  # noqa: E402 -- the files beside the cache, the choice ledger's key
 from .wikidata_times import WikiTimes, time_obj  # noqa: E402 -- a statement's time qualifiers; a time as said
 from . import wikidata_parallel as par  # noqa: E402 -- order 0092 (CB_WD_PARALLEL): no pause, calls in flight together
+from . import cache_keyed  # noqa: E402 -- order 0175 (CB_CACHE_KEYED): no asker's words on disk
 from ..reasoning.ask_budget import over as _over_budget  # noqa: E402 -- order 0092 (CB_ASK_BUDGET): past it, a miss
 from ..reasoning.heldout import on as heldout_on  # noqa: E402
 
@@ -79,30 +80,22 @@ class WikidataSource(WikiResolve, WikiNamesakes, WikiLedger, WikiTimes):
         self.aliases = aliases if aliases is not None else property_aliases()
         self.online_relations = online_relations
         self.use_choices = bool(use_choices)             # serving learns what askers mean; the benches do not
-        self.choices: dict[str, dict[str, int]] = {}
-        cp = self._choices_path()
-        if self.use_choices and cp is not None and cp.exists():
-            try:
-                self.choices = json.loads(cp.read_text(encoding="utf-8"))
-            except (OSError, ValueError):
-                self.choices = {}
-        # label -> the item(s) it named in claims this source served; persisted beside the cache
-        self.links: dict[str, list[str]] = {}
-        self._links_dirty = False
-        p = self._links_path()
-        if p is not None and p.exists():
-            try:
-                self.links = {k: list(v) for k, v in json.loads(p.read_text(encoding="utf-8")).items()}
-            except (OSError, ValueError):
-                self.links = {}
+        # order 0175 (CB_CACHE_KEYED=1): a new folder beside the cache, keyed names, no asker's words; the old folder
+        # only read. Off: None, and the cache is written as before
+        self.keyed = cache_keyed.Keyed(self.cache) if self.cache and cache_keyed.on() else None
+        self._load_tables()                              # the choice ledger, and the name table (label -> items)
 
     # -- transport, cached ---------------------------------------------------------------
     def _get(self, params: dict) -> dict | None:
         self.miss = None                                   # order 0157: why a call came back empty (None: it was read)
         params = dict(params, format="json")
         key = hashlib.sha256(urllib.parse.urlencode(sorted(params.items())).encode()).hexdigest()[:24]
-        path = self.cache / f"{key}.json" if self.cache else None
-        if path and path.exists():
+        path = self.cache / f"{key}.json" if self.cache and self.keyed is None else None
+        if self.keyed is not None:                         # 0175: the new folder, then the old one, read-only
+            got = self.keyed.read(params, _api_error)
+            if got is not None:
+                return got
+        elif path and path.exists():
             try:
                 got = json.loads(path.read_text(encoding="utf-8"))
             except ValueError:                             # a write a stopped process left torn (2026-11-05): moved
@@ -140,7 +133,9 @@ class WikidataSource(WikiResolve, WikiNamesakes, WikiLedger, WikiTimes):
         if data is None:
             self.miss = why                                # a failed call or an error body; None: the API's answer
             return None
-        if path:                                           # whole or not at all: a temp file renamed into place
+        if self.keyed is not None:
+            self.keyed.write(params, data)
+        elif path:                                         # whole or not at all: a temp file renamed into place
             tmp = path.with_suffix(".part")
             tmp.write_text(json.dumps(data), encoding="utf-8")
             tmp.replace(path)
