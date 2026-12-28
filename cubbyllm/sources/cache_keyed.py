@@ -13,6 +13,8 @@ A source's cache gets a new folder beside the old one (``<cache>_keyed``), and t
 - **in memory, by owner** (``memory``): under sessions (0172's SCOPE, ``cubby_serve.learned_scope``) a search's body
   goes to the dict the server puts here for the turn's owner, and never to disk. A search still reads what is on
   disk already: reading writes nothing, so it carries nothing from one owner to another.
+- **a pinned read** (item 3, ``CB_CACHE_PIN``, `cache_pin`): the new and old folders count only as the read's
+  manifest lists them, and every write goes to the read's scratch (``out``), which it reads first.
 
 Wired: WIRED (``wikidata.WikidataSource``, ``wikidata_parallel``, ``wikidata_ledger``, ``web_cache.WebCache``).
 """
@@ -25,6 +27,8 @@ import os
 import pathlib
 import time
 import urllib.parse
+
+from . import cache_pin
 
 __wiring__ = "WIRED"
 
@@ -71,18 +75,40 @@ class Keyed:
     def __init__(self, old: pathlib.Path) -> None:
         self.old = pathlib.Path(old)
         self.new = self.old.with_name(self.old.name + SUFFIX)
-        self.new.mkdir(parents=True, exist_ok=True)
-        self.key = secret(self.new)
+        self.pin = cache_pin.current()                   # item 3: a pinned read writes only to its scratch (`out`)
+        if self.pin is None:
+            self.new.mkdir(parents=True, exist_ok=True)
+            self.out, self.key = self.new, secret(self.new)
+        else:
+            self.out = self.pin.scratch_for(self.new.name)
+            k = self.new.with_name(self.new.name + ".key")
+            self.key = secret(self.new) if k.is_file() and self.pin.key_ok(k) else secret(self.out)
         self.memory: dict | None = None                  # sessions: the turn's owner's own searches (0172's SCOPE)
 
     def h(self, text: str, n: int = 32) -> str:
         return hmac.new(self.key, text.encode("utf-8"), hashlib.sha256).hexdigest()[:n]
 
     def path(self, params: dict) -> pathlib.Path:
-        return self.new / f"{self.h(urllib.parse.urlencode(sorted(params.items())))}.json"
+        """Where the request's body is written (the new folder; a pinned read's scratch)."""
+        return self.out / f"{self.h(urllib.parse.urlencode(sorted(params.items())))}.json"
 
     def file(self, name: str) -> pathlib.Path:
-        return self.new / name
+        """Where a table or archive is written (the new folder; a pinned read's scratch)."""
+        return self.out / name
+
+    def reads(self, name: str, old: str | None = None) -> list[pathlib.Path]:
+        """Where `name` may be read, in order: the read's scratch (pinned), the new folder, the old one (by its old
+        name `old`). Pinned, a cache file counts only as the manifest lists it (`cache_pin.Pin.seen`)."""
+        out = [self.out / name] if self.pin is not None else []
+        for p in (self.new / name, self.old / old if old else None):
+            if p is not None and self.pin is None:
+                out.append(p)
+            elif p is not None and self.pin.source(p) is not None:
+                out.append(self.pin.source(p))           # the copy beside the manifest, or the listed file
+        return out
+
+    def read_file(self, name: str, old: str | None = None) -> pathlib.Path | None:
+        return next((p for p in self.reads(name, old) if p.is_file()), None)
 
     def _in_memory(self, params: dict) -> bool:
         return self.memory is not None and params.get("action") in SEARCHES
@@ -90,14 +116,11 @@ class Keyed:
     def has(self, params: dict) -> bool:
         if self._in_memory(params) and self.path(params).name in self.memory:
             return True
-        return self.path(params).exists() or (self.old / old_name(params)).exists()
+        return self.read_file(self.path(params).name, old_name(params)) is not None
 
     def where(self, params: dict) -> pathlib.Path | None:
         """The file that holds the request now, new folder first; None if neither does."""
-        for p in (self.path(params), self.old / old_name(params)):
-            if p.exists():
-                return p
-        return None
+        return self.read_file(self.path(params).name, old_name(params))
 
     def read(self, params: dict, bad) -> dict | None:
         """The cached body, or None (a miss). ``bad(body)``: an error body an older run cached, a miss here too.
@@ -105,7 +128,7 @@ class Keyed:
         if self._in_memory(params) and self.path(params).name in self.memory:
             return self.memory[self.path(params).name]
         new = self.path(params)
-        for p in (new, self.old / old_name(params)):
+        for p in self.reads(new.name, old_name(params)):
             if not p.exists():
                 continue
             try:
@@ -133,8 +156,10 @@ class Keyed:
         """A text-keyed table: the new folder's file (keys hashed already), over the old file's (keys hashed here).
         ``key(text)``: the hashed key of an old entry's text."""
         out: dict = {}
-        for p, hashed in ((self.old / name, False), (self.new / name, True)):
-            if p.exists():
+        old = self.old / name
+        old = (old if old.exists() else None) if self.pin is None else self.pin.source(old)
+        for p, hashed in ((old, False), (self.read_file(name), True)):
+            if p is not None:
                 try:
                     got = json.loads(p.read_text(encoding="utf-8"))
                 except (OSError, ValueError):

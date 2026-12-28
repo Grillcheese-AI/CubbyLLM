@@ -69,8 +69,9 @@ class WikiLedger:
         self._links_dirty = False
         p = self._links_path()
         if keyed is not None:                            # 0175 (a): the new folder's vouched links only, the old not read
+            r = keyed.read_file("_links.json")           # (a pinned read: its scratch's, else the snapshot's)
             try:
-                shared = {k: list(v) for k, v in json.loads(p.read_text(encoding="utf-8")).items()} if p.is_file() else {}
+                shared = {k: list(v) for k, v in json.loads(r.read_text(encoding="utf-8")).items()} if r else {}
             except (OSError, ValueError):
                 shared = {}
             self.links = OwnLinks(shared, {})

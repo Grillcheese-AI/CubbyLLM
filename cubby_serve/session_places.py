@@ -178,11 +178,14 @@ HELD = {
         ("WebWikidata", "_dissent"), ("FastWordEncoder", "_sig_cache"), ("Lexicon", "_memo"))},
     **{f"WebSource.{a}": ("shared", _WEB) for a in ("tally", "held", "provenance")},
     **{f"{c}.{a}": ("shared", "a label's items in the claims the source served (_links.json); 0175 rules on a "
-                              "taught fact's text in it; read at boot by WikiLedger._load_tables, its keys hashed under "
-                              "CB_CACHE_KEYED") for c in ("WikiLedger",) for a in ("links", "_links_dirty")},
+                              "taught fact's text in it; read at boot by WikiLedger._load_tables, its keys "
+                              "hashed under CB_CACHE_KEYED") for c in ("WikiLedger",) for a in ("links", "_links_dirty")},
     **{f"{c}.choices": ("learned", "the askers' clarify picks, which bind a name for everyone: refused at boot "
                                    "with sessions (learned_scope.refuse_choices) until Nick rules on sharing")
        for c in ("WikiResolve", "WikiLedger")},
+    **{f"Pin.{a}": ("shared", "a pinned read's verdicts on the cache files it opened, and their counts (0175 "
+                             "item 3): file names and hashes, no asker's words; bench reads only")
+       for a in ("verdicts", "counts")},
     "Keyed.memory": ("learned", "with sessions, the owner's own searches, in memory (learned_scope.scoped, 0175)"),
     **{f"{c}.{a}": ("learned", "with sessions, the owner's own name links, web tally, provenance and held set, in "
                                "memory over the shared ones (learned_scope.scoped, 0175)")
@@ -224,6 +227,8 @@ MODULE = {
                                                        "(api_sessions.swapped, order 0172); without sessions, set at "
                                                        "sense, as before"),
     "cubbyllm/local_paths.py:_cache": ("boot", "the local paths, read once"),
+    "cubbyllm/sources/cache_pin.py:_PIN": ("boot", "a pinned read's manifest (0175 item 3), from the environment; "
+                                                   "bench reads only"),
     "cubbyllm/model/vocab/fused_ce.py:_FN": ("boot", "training only"),
     "cubbyllm/ops/grilly_gif.py:_WARNED": ("shared", "a warning said once"),
     "cubbyllm/reasoning/events.py:_sinks": ("boot", "the event sinks, added at boot"),

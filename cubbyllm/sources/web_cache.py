@@ -29,7 +29,7 @@ class WebCache:
             return None
         keyed = getattr(self, "keyed", None)
         if keyed is not None:                                     # 0175: the new folder, the name a keyed hash
-            return keyed.new / f"{kind}_{keyed.h(key, 24)}.json"
+            return keyed.file(f"{kind}_{keyed.h(key, 24)}.json")
         return self.cache / f"{kind}_{hashlib.sha256(key.encode('utf-8')).hexdigest()[:24]}.json"
 
     def _cached(self, kind: str, key: str, make):
@@ -56,14 +56,15 @@ class WebCache:
         search under sessions is written to the owner's memory; anything else to the new folder, without its key."""
         mem = keyed.memory if kind.startswith("search") else None
         name = f"{kind}_{keyed.h(key, 24)}.json"
+        frozen = self.offline or keyed.pin is not None            # 0175 item 3: a pinned read's time is frozen
         rec = mem.get(name) if mem is not None else None
-        if rec is not None and (self.offline or time.time() - rec["t"] < self.ttl_s):   # the same TTL as on disk
+        if rec is not None and (frozen or time.time() - rec["t"] < self.ttl_s):   # the same TTL as on disk
             return rec["v"]
-        for p in (keyed.new / name, self.cache / f"{kind}_{hashlib.sha256(key.encode('utf-8')).hexdigest()[:24]}.json"):
+        for p in keyed.reads(name, f"{kind}_{hashlib.sha256(key.encode('utf-8')).hexdigest()[:24]}.json"):
             if p.is_file():
                 try:
                     rec = json.loads(p.read_text(encoding="utf-8"))
-                    if self.offline or time.time() - rec.get("t", 0) < self.ttl_s:
+                    if frozen or time.time() - rec.get("t", 0) < self.ttl_s:
                         return rec["v"]
                 except (OSError, ValueError, KeyError):
                     pass
@@ -73,7 +74,7 @@ class WebCache:
         if v is not None and mem is not None:
             mem[name] = {"t": time.time(), "v": v}
         elif v is not None:
-            (keyed.new / name).write_text(json.dumps({"t": time.time(), "v": v}, ensure_ascii=False), encoding="utf-8")
+            keyed.file(name).write_text(json.dumps({"t": time.time(), "v": v}, ensure_ascii=False), encoding="utf-8")
         return v
 
     def _tally_path(self):
@@ -83,8 +84,8 @@ class WebCache:
     def _load_tally(self) -> dict:
         keyed = getattr(self, "keyed", None)
         p = self._tally_path()
-        if keyed is not None and not p.is_file():
-            p = self.cache / "tally.json"                         # 0175: the old tally, read once
+        if keyed is not None:                                     # 0175: the new tally, else the old one, read once
+            p = keyed.read_file("tally.json", "tally.json")
         if p and p.is_file():
             try:
                 return json.loads(p.read_text(encoding="utf-8"))

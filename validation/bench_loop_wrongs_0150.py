@@ -159,6 +159,10 @@ def run(set_path: str, out: str, row: str, before_row=None, meta_extra: dict | N
             "dirty": bool(status), "dirty_files": status,     # Cowork 20:07: which files, an earlier read's logs or code
             "flags": {k: v for k, v in sorted(os.environ.items()) if k.startswith("CB_")}, "started": time.strftime("%Y-%m-%d %H:%M:%S"),
             **(meta_extra or {})}
+    from cubbyllm.sources import cache_pin               # order 0175 item 3: the snapshot's manifest, by its hash
+    pin = cache_pin.current()
+    if pin is not None:
+        meta["cache_pin"] = pin.summary()
     pathlib.Path(out).with_suffix(".meta.json").write_text(json.dumps(meta, indent=1) + "\n", encoding="utf-8")
     done = {json.loads(x)["id"] for x in open(out, encoding="utf-8")} if os.path.exists(out) else set()
     todo = [r for r in rows if r["id"] not in done]
@@ -172,40 +176,55 @@ def run(set_path: str, out: str, row: str, before_row=None, meta_extra: dict | N
         T.instrument(brain)
         count_network()
         print(f"booted in {time.perf_counter() - t0:.0f}s", flush=True)
-        with open(out, "a", encoding="utf-8") as f:
-            for r in todo:
-                if any(p.exists() for p in pause_files()):
-                    print("PAUSE-CARD: stopped; rerun the same line to resume", flush=True)
-                    return
-                if free_gb() < MIN_FREE_GB:
-                    print(f"free memory {free_gb():.1f} GB: stopped; rerun the same line to resume", flush=True)
-                    return
-                pre = before_row(r, brain) if before_row is not None else None
-                t, net, tries = time.perf_counter(), net_now(), 0
-                while True:                              # a turn the network failed: retried once, then "no answer"
-                    before = net_now()
-                    p0 = dict(place_subject.TOTAL)
-                    rec = post._board_turn(types.SimpleNamespace(), brain, r["text"], {"use_ask": True})
-                    tries += 1
-                    now = net_now()                      # an API error counts as a failed call (retried once)
-                    failed = (now["failed"] > before["failed"] or now["errors"] > before["errors"]) and rec.get("answer") is None
-                    if NET["refused"] > before["refused"] or not failed or tries == 2:
-                        break
-                    time.sleep(10)
-                got = {k: rec.get(k) for k in KEEP if k in rec}
-                got["fetched"] = fetched(rec)
-                if place_subject.on():                   # order 0153: what the host placed, and what it cost
-                    got["placed"] = placement_trace(place_subject, p0)
-                now = net_now()
-                d = {k: now[k] - net[k] for k in now}
-                f.write(json.dumps({"id": r["id"], "text": r["text"], "rec": got, "keys": sorted(rec), "net": d,
-                                    "tries": tries, "network": "no_answer" if failed else None,
-                                    "t_s": round(time.perf_counter() - t, 2),
-                                    **({"before": pre} if pre is not None else {})}, ensure_ascii=False, default=str) + "\n")
-                f.flush()
-                if d["refused"]:
-                    print(f"the Wikidata API refused ({d['refused']}): stopped, as the order says", flush=True)
-                    return
+        try:
+            _rows(out, todo, brain, before_row)
+        finally:                                         # 0175 item 3: what the read opened off its manifest
+            if pin is not None:
+                meta["cache_pin_end"] = pin.summary()
+                pathlib.Path(out).with_suffix(".meta.json").write_text(json.dumps(meta, indent=1) + "\n", encoding="utf-8")
+
+
+def _rows(out, todo, brain, before_row) -> None:
+    """The read's rows, one turn each, appended to `out` (split out of `run`, order 0175)."""
+    import types
+
+    from off_0140 import MIN_FREE_GB, free_gb
+    from cubby_serve import post
+    from cubbyllm.reasoning import place_subject
+    with open(out, "a", encoding="utf-8") as f:
+        for r in todo:
+            if any(p.exists() for p in pause_files()):
+                print("PAUSE-CARD: stopped; rerun the same line to resume", flush=True)
+                return
+            if free_gb() < MIN_FREE_GB:
+                print(f"free memory {free_gb():.1f} GB: stopped; rerun the same line to resume", flush=True)
+                return
+            pre = before_row(r, brain) if before_row is not None else None
+            t, net, tries = time.perf_counter(), net_now(), 0
+            while True:                              # a turn the network failed: retried once, then "no answer"
+                before = net_now()
+                p0 = dict(place_subject.TOTAL)
+                rec = post._board_turn(types.SimpleNamespace(), brain, r["text"], {"use_ask": True})
+                tries += 1
+                now = net_now()                      # an API error counts as a failed call (retried once)
+                failed = (now["failed"] > before["failed"] or now["errors"] > before["errors"]) and rec.get("answer") is None
+                if NET["refused"] > before["refused"] or not failed or tries == 2:
+                    break
+                time.sleep(10)
+            got = {k: rec.get(k) for k in KEEP if k in rec}
+            got["fetched"] = fetched(rec)
+            if place_subject.on():                   # order 0153: what the host placed, and what it cost
+                got["placed"] = placement_trace(place_subject, p0)
+            now = net_now()
+            d = {k: now[k] - net[k] for k in now}
+            f.write(json.dumps({"id": r["id"], "text": r["text"], "rec": got, "keys": sorted(rec), "net": d,
+                                "tries": tries, "network": "no_answer" if failed else None,
+                                "t_s": round(time.perf_counter() - t, 2),
+                                **({"before": pre} if pre is not None else {})}, ensure_ascii=False, default=str) + "\n")
+            f.flush()
+            if d["refused"]:
+                print(f"the Wikidata API refused ({d['refused']}): stopped, as the order says", flush=True)
+                return
 
 
 def main(argv=None) -> int:
