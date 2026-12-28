@@ -144,6 +144,8 @@ class Keyed:
 
     def write(self, params: dict, data) -> None:
         data = scrub(params, data)
+        if self.pin is not None:                         # item 3: a pinned read's live fetch, listed for its row
+            self.pin.fetched(urllib.parse.urlencode(sorted(params.items())), data)
         if self._in_memory(params):
             self.memory[self.path(params).name] = data
             return

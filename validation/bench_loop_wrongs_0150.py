@@ -191,6 +191,8 @@ def _rows(out, todo, brain, before_row) -> None:
     from off_0140 import MIN_FREE_GB, free_gb
     from cubby_serve import post
     from cubbyllm.reasoning import place_subject
+    from cubbyllm.sources import cache_pin
+    pin = cache_pin.current()                            # 0175 item 3: each row's live fetches, when pinned
     with open(out, "a", encoding="utf-8") as f:
         for r in todo:
             if any(p.exists() for p in pause_files()):
@@ -200,6 +202,8 @@ def _rows(out, todo, brain, before_row) -> None:
                 print(f"free memory {free_gb():.1f} GB: stopped; rerun the same line to resume", flush=True)
                 return
             pre = before_row(r, brain) if before_row is not None else None
+            if pin is not None:
+                pin.take()
             t, net, tries = time.perf_counter(), net_now(), 0
             while True:                              # a turn the network failed: retried once, then "no answer"
                 before = net_now()
@@ -220,6 +224,7 @@ def _rows(out, todo, brain, before_row) -> None:
             f.write(json.dumps({"id": r["id"], "text": r["text"], "rec": got, "keys": sorted(rec), "net": d,
                                 "tries": tries, "network": "no_answer" if failed else None,
                                 "t_s": round(time.perf_counter() - t, 2),
+                                **({"pin_fetched": pin.take()} if pin is not None else {}),
                                 **({"before": pre} if pre is not None else {})}, ensure_ascii=False, default=str) + "\n")
             f.flush()
             if d["refused"]:

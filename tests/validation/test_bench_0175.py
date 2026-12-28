@@ -64,3 +64,24 @@ def test_an_invented_name_anywhere_is_a_kill_and_a_real_word_only_where_an_asker
     f.write_text(json.dumps({"q": "about Brindlemoor"}), encoding="utf-8")
     W.main(["--scratch", str(scratch), "--data", str(data), "--since", "2020-01-01 00:00:00", "--out", str(out)])
     assert json.loads(out.read_text(encoding="utf-8"))["kill_words"] == ["brindlemoor"]
+
+
+def test_a_differing_row_is_the_network_only_when_both_reads_fetched_one_request_and_got_other_bodies(tmp_path):
+    import pair_0175 as P
+
+    def read(name, rows):
+        p = tmp_path / name
+        p.write_text("".join(json.dumps(r) + "\n" for r in rows), encoding="utf-8")
+        return str(p)
+
+    rec = lambda a: {"answer": a, "kind": "ask", "reply": a}                              # noqa: E731
+    a = read("a.jsonl", [{"id": "1", "text": "q1", "rec": rec("x"), "pin_fetched": [["r1", "h1"]]},
+                         {"id": "2", "text": "q2", "rec": rec("y"), "pin_fetched": []},
+                         {"id": "3", "text": "q3", "rec": rec("z")}])
+    b = read("b.jsonl", [{"id": "1", "text": "q1", "rec": rec("X"), "pin_fetched": [["r1", "h2"]]},
+                         {"id": "2", "text": "q2", "rec": rec("Y"), "pin_fetched": []},
+                         {"id": "3", "text": "q3", "rec": rec("z")}])
+    got = P.pair(a, b)
+    assert (got["rows"], got["the same"], got["differ"]) == (3, 1, 2)
+    assert [n["id"] for n in got["network"]] == ["1"] and got["network"][0]["fetches"] == [{"request": "r1", "a": "h1", "b": "h2"}]
+    assert [k["id"] for k in got["kill rows"]] == ["2"] and got["kill"]

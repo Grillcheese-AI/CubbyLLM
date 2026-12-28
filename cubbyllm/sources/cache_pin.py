@@ -18,12 +18,16 @@ runs. It works under ``CB_CACHE_KEYED=1`` (``cache_keyed.Keyed`` is where every 
   it is made, and a pinned read reads the copies. A Wikidata body is rewritten only when it is torn or an error body,
   which a read takes as a miss whether or not it changed, so its hash is enough. A pinned read's time is frozen: a
   web body's TTL does not run out (``web_cache``).
+- **Its live fetches, listed** (Cowork 06:09, the rule on live misses): each body the read fetched live (a miss) is
+  listed as ``[request id, body hash]``, the id a keyed hash of the request under the manifest's own hash, so two reads
+  of one snapshot share it (``fetched``, ``take``); the bench puts each row's list on the row (``pin_fetched``).
 
 Wired: WIRED (``cache_keyed.Keyed``; the bench reads' meta, ``validation/bench_loop_wrongs_0150.py``).
 """
 from __future__ import annotations
 
 import hashlib
+import hmac
 import json
 import os
 import pathlib
@@ -107,6 +111,7 @@ class Pin:
         self.scratch.mkdir(parents=True, exist_ok=True)
         self.verdicts: dict[pathlib.Path, bool] = {}
         self.counts = {"unlisted": 0, "changed": 0}
+        self.row: list[list[str]] = []                   # this row's live fetches: [request id, body hash]
 
     def scratch_for(self, folder: str) -> pathlib.Path:
         out = self.scratch / folder
@@ -135,6 +140,16 @@ class Pin:
         if not ok:
             self._log("unlisted" if p.name not in self.keys else "changed", p.name)
         return ok
+
+    def fetched(self, request: str, body) -> None:
+        """A live fetch: the request (its text, keyed under the manifest's hash) and the body's hash."""
+        rid = hmac.new(self.sha.encode(), request.encode("utf-8"), hashlib.sha256).hexdigest()[:16]
+        self.row.append([rid, sha256(json.dumps(body, sort_keys=True, ensure_ascii=False).encode("utf-8"))[:16]])
+
+    def take(self) -> list[list[str]]:
+        """The live fetches since the last take (a row's), and a fresh list."""
+        out, self.row = self.row, []
+        return out
 
     def _log(self, what: str, name: str) -> None:
         self.counts[what] += 1

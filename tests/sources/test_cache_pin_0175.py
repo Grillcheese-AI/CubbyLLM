@@ -146,3 +146,21 @@ def test_a_relative_pin_is_under_the_data_root(tmp_path, keyed, monkeypatch):
     monkeypatch.setenv(cache_pin.SCRATCH, str(tmp_path / "s"))
     cache_pin.reset()
     assert cache_pin.current().path == data / "cache_pins" / "m.json"
+
+
+def test_a_pinned_reads_live_fetches_are_listed_by_request_and_body_hash(tmp_path, keyed, monkeypatch):
+    """Cowork 06:09 (live misses): each live fetch of a pinned read is listed for its row, as a request id the two
+    reads of one snapshot share and its body's hash; a body served from the snapshot is not a fetch."""
+    data = tmp_path / "data"
+    _seed(data, "brindlemoor")
+    ids = []
+    for scratch in ("s1", "s2"):
+        _pin(monkeypatch, data, tmp_path / scratch)
+        src = WikidataSource(cache_dir=data / "wikidata_cache", fetch=Fake(), sleep_s=0)
+        cache_pin.current().take()
+        src._get(_search("brindlemoor"))                                              # from the snapshot
+        src._get(_search("fennoravia"))                                               # live
+        got = cache_pin.current().take()
+        assert len(got) == 1 and len(got[0]) == 2
+        ids.append(got[0])
+    assert ids[0] == ids[1]                                                           # one request, one body

@@ -71,6 +71,8 @@ class WebCache:
         if self.offline:
             return None
         v = make()
+        if v is not None and keyed.pin is not None:               # item 3: a pinned read's live fetch, listed
+            keyed.pin.fetched(f"{kind}|{key}", v)
         if v is not None and mem is not None:
             mem[name] = {"t": time.time(), "v": v}
         elif v is not None:
