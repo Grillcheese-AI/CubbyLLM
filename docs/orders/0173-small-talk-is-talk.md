@@ -1,5 +1,5 @@
 # 0173 — Small talk is talk: a greeting or a farewell gets a reply, in the person's language
-status: in progress (Code A, 2026-12-28: items 1 to 3 built and the count before the freeze read, frozen at `69cfd44d` on `code-a/0173-smalltalk`, local; next: Cowork sets the floors and writes the set; the regression reads meanwhile); taker: Code A
+status: in progress (Code A, 2026-12-28: the regression read (no right answer lost, no new wrong, Kill 1 none) and the acceptance set built, sha `8adafebb...` at `69ee4cd5` on `code-a/0173-smalltalk`, local; next: Cowork checks the set, then says go for the held read); taker: Code A
 written: 2026-12-27 by Cowork · follows: 0171 (its one missed line: hi_fr) and 0170 (the route) · hypothesis: none (the route)
 
 ## Why
@@ -296,3 +296,59 @@ written: 2026-12-27 by Cowork · follows: 0171 (its one missed line: hi_fr) and 
      floor, scored as not whole, not as a kill. With the fix on, the count has 4 such replies, all the seat's own. If
      it is a kill, no read can pass on this seat.
   2. The set's sizes, its classes and the floors are yours.
+
+### The regression, and the acceptance set built (Code A, 2026-12-28)
+- **Commits** on `code-a/0173-smalltalk` (local): `89945da3` (the held read's scorer and bench, the set's builder, the
+  regression's comparer: Cowork's 11:15 lines written in before the set was built), `33e03928` (the regression's
+  reads and results), `69ee4cd5` (the set). The build is still `69cfd44d`: no change to `cubbyllm/` or `cubby_serve/`.
+- **The regression:** eight sets, both flags on, each read like its pinned flags-off baseline (`reg0175_<set>`: the
+  same set by sha, the same flags but `CB_FACT_ROUTE=1 CB_TALK_ROUTE=1`), pinned on `m0175`, at `df188944`. Each read
+  was dirty only with the chain's own read files. 1,091 rows. Row by row (`regression_0173.py`, as `regression_0170`
+  compares; [regression_0173_2026-12-28.json](../../validation/logs/regression_0173_2026-12-28.json)):
+
+  | set | rows | moved | by 0170's flag | by this order's | words only | right lost | new wrong |
+  |---|---:|---:|---:|---:|---:|---:|---:|
+  | 0171 | 120 | 76 | 64 | 12 | 27 | 0 | 0 |
+  | 0170 | 80 | 66 | 66 | 0 | 0 | 0 | 0 |
+  | 0166 | 100 | 0 | | | 0 | 0 | 0 |
+  | 0167 | 36 | 0 | | | 4 | 0 | 0 |
+  | 0164 | 68 | 0 | | | 20 | 0 | 0 |
+  | 0165 | 70 | 0 | | | 23 | 0 | 0 |
+  | 0163 | 142 | 0 | | | 54 | 0 | 0 |
+  | 0162 | 475 | 12 | 12 | 0 | 98 | 0 | 0 |
+
+  - **No right answer lost, no new wrong certified.**
+  - **0170's flag:** its four wordings now go to ask. On 0170's and 0162's sets, each of the 78 moved rows moved as
+    in 0170's own read of that set (`acc0170_served`; `reg0170_<set>`, stage arm). 0171's set has no 0170 read, so
+    its 64 are placed by the route's reason alone.
+  - **This order's flag:** 12 small-talk turns on 0171's set (3 `hi_en`, 5 `hi_fr`, 4 `ctl_en`) that retrieval sent
+    to ask now go to talk.
+  - **Words only, 226:**
+    - 68 are now in the question's language;
+    - 134 are a refusal reworded in the same language;
+    - 24 are talk drafting again on 0171's set.
+
+    The commit message of `33e03928` says 255; the count is 226.
+- **Kill 1 and the language line on the regression's reads** (`score_0173`, the fix on;
+  [reg0173_score0173_2026-12-28.json](../../validation/logs/reg0173_score0173_2026-12-28.json)):
+  - On every set but 0171's, nothing went to talk. On 0171's, the 40 talk rows are small-talk controls with no truth.
+    Kill 1: 0.
+  - Cubby's own line in the other language: 0. Wrong certified: 0.
+  - The seat's words in the other language: 2, on 0171's talk controls. Not a kill.
+- **The scorer for the held read,** written before the set was built: the floors, met or not, on each arm. Kill 1 also
+  counts a `frame_lc_*` or `title_*` row sent to talk. Kill 2 is a `person_*` or `cubby_*` row answered from the
+  world store (kind `task` or a plugin's; maths, help and learn are listed apart). Cubby's own line in the other
+  language is a kill: on ask or `own`, whatever the board shows except a bare value; in talk, the fixed lines talk
+  speaks. The seat's words are listed apart. Rescored, the count at `69cfd44d` meets the four floors on both arms,
+  with no line kill.
+- **The set:** `validation/data/held_0173.jsonl`, 192 rows, sha256
+  `8adafebb3ca83a4ca50673063ee9e60db78ca146498fa8cc9216e19cca04493d` (`-text` in `.gitattributes`, so a checkout keeps
+  the hash). The meta beside it gives the salt, the hashes, the spent sets and the rows by class.
+  - Cowork's 152 lines are read at the hash sent and kept byte for byte (152 of 152).
+  - The controls are 0170's four wordings, 10 each, drawn by 0171's generator with salt `c2aed7a344069495`. Spent:
+    the 38 bench sets and the held files of 0173 and 0174. Each control has a truth, and their 40 subjects are in no
+    earlier set, by qid or by name.
+  - The 192 lines are shuffled with `random.Random(salt)`.
+- **Not verified here:** the held read. It waits for Cowork's check of the set's sha and the go.
+- **Found on the way:** none new. The made case above ("I wonder who wrote les misérables" goes to talk) stands; the
+  freeze does not change for it.
