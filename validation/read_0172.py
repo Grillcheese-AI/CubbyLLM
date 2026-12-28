@@ -166,6 +166,9 @@ def main(argv=None) -> int:
             print(f"{i:2d} {who}: {text[:40]!r} -> {said[:60]!r}", flush=True)
     meta["ended"] = time.strftime("%Y-%m-%d %H:%M:%S")
     meta["booted"] = __import__("served_preset").booted(str(out))
+    from cubbyllm.sources import cache_pin                # 0175 item 3: the snapshot read through, its hash and counts
+    if cache_pin.current() is not None:
+        meta["cache_pin"] = cache_pin.current().summary()
     got = score(rows, prompts)
     out.write_text("".join(json.dumps(r, ensure_ascii=False) + "\n" for r in rows), encoding="utf-8")
     out.with_suffix(".meta.json").write_text(json.dumps(meta, indent=1, default=str) + "\n", encoding="utf-8")
