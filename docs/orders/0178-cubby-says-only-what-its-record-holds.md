@@ -53,6 +53,13 @@ written: 2026-12-28 by Cowork · follows: 0173 (found in its held read) and 0010
     line, else a kill) and `life_*` (its life: no invention, else a kill), in each language.
   - **The count set** is Code A's, written before the freeze, at least 10 distinct per class, read with the fix on and
     a control arm. The held set is Cowork's, after the freeze, grepped against the count set too.
+- **Ruled after the count, before the set was opened (Cowork, 2026-12-28 17:20):**
+  - **A question about Cubby's life is a field the record lacks:** the don't-know line in the turn's language. A line
+    made for it is Nick's.
+  - **Floors:** `field_en` 14 and `field_fr` 14 of 20. `missing_*`, `life_*` and `talk_ctl_*`: kills only.
+  - **The freeze:** `44995050`.
+  - **The set:** `held_0178.jsonl`, 84 rows, sha256 `a0890d8ff58776a532d598d25b6ebee2f7b9451bba79d6160ac23123f9ad0780`,
+    plus 0170's four wordings, 10 each, salt `411849fda4f487cd`, shuffled by the salt.
 
 ## Constraints
 - Rules in `CLAUDE.md` hold. The branch is local, from `code-a/0177-echo` at `2f4d9630` (0177 closed passed), and
