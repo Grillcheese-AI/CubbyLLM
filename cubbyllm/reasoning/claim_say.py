@@ -56,8 +56,9 @@ def dont_know_for(v: dict, facts: dict, text: str, given: str | None) -> str:
         return dont_know(v["lang"])
     if given is not None:
         return given
-    from ..speech.identity import T, guess_lang
-    return T(facts, "dont_know_line", guess_lang(text))
+    from ..speech.identity import T
+    from ..speech.turn_lang import of                    # order 0173 (CB_TALK_ROUTE=1); off, guess_lang
+    return T(facts, "dont_know_line", of(text))
 
 
 def which_line(v: dict) -> str:

@@ -164,17 +164,26 @@ def _fr_branch(cl: dict) -> None:
 def keep(rec: dict, question: str | None = None) -> None:
     """At the loop's keep, under the flag: the record's ``lang``; an ask-back the loop wrote in English, in French
     when the question is; a refusal with no line of its own, the facts' line (``dont_know`` set, so no door counts it
-    spoken). Off: nothing."""
+    spoken). Off: nothing. Order 0173 (``CB_TALK_ROUTE=1``, this flag off): the refusal's line only, in the language
+    `turn_lang.read` gives the question, so the board never falls back on its English one; no ``lang`` set."""
     lang = of(rec, question)
     if lang is None:
+        from . import turn_lang
+        if turn_lang.on() and _no_line(rec, rec.get("clarify")):
+            rec["reply"], rec["dont_know"] = dont_know(turn_lang.read(question or rec.get("question") or "")), True
         return
     cl = rec.get("clarify")
     if isinstance(cl, dict) and "parts" in cl:
         _fr_branch(cl) if lang == "fr" else cl.pop("parts")
     elif isinstance(cl, dict) and lang == "fr" and cl.get("question") == LINES["which_one"][0]:
         cl["question"] = line("which_one", "fr")
-    if rec.get("answer") is None and not rec.get("verified") and not rec.get("reply") and not cl and not rec.get("prose"):
+    if _no_line(rec, cl):
         rec["reply"], rec["dont_know"] = dont_know(lang), True
+
+
+def _no_line(rec: dict, cl) -> bool:
+    """A refusal the loop gave no line: no answer, not verified, no reply, no ask-back, no prose."""
+    return rec.get("answer") is None and not rec.get("verified") and not rec.get("reply") and not cl and not rec.get("prose")
 
 
 __all__ = ["LINES", "LONE", "caps_out", "dont_know", "drop_names", "keep", "line", "names_of", "of", "on", "read", "twin"]

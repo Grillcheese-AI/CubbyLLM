@@ -215,7 +215,8 @@ class ChatState:
                 pairs.append((u1, a1))
         if not pairs:
             return user_text
-        lang = "fr" if guess_lang(user_text) == "fr" else "en"
+        from .turn_lang import of as turn_lang           # order 0173 (CB_TALK_ROUTE=1); off, guess_lang
+        lang = "fr" if turn_lang(user_text) == "fr" else "en"
         if len(pairs) == 1:
             return self.MULTI_PROMPT[lang].format(u1=pairs[0][0], a1=pairs[0][1], u2=user_text)
         head = "Conversation jusqu'ici :" if lang == "fr" else "Conversation so far:"

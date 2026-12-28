@@ -168,6 +168,8 @@ def boot(args, ap: argparse.ArgumentParser):
     from cubby_serve.learned_scope import refuse_choices, refuse_plain_cache, refuse_unscoped
     refuse_unscoped()                                    # order 0172: no learned store without its scope, with sessions
     refuse_plain_cache()                                 # order 0175: with sessions, no search's words on disk
+    from cubbyllm.reasoning.talk_route import refuse_alone
+    refuse_alone()                                       # order 0173: CB_TALK_ROUTE=1 needs CB_FACT_ROUTE=1
     from cubby_serve.build import build_serve
     from cubby_serve.api import serve_http  # noqa: F401 -- the shell serves it
     if args.ask and not args.wiki:

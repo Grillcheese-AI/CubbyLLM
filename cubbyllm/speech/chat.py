@@ -32,6 +32,7 @@ import time
 # split out in order 0031 (tools/split_module.py); re-exported so importers do not change
 from .chat_talk import RESTING, _NOT_GROUND, _THINK_RE, _escape, _self_grounding, render_talk_program  # noqa: F401
 from .chat_state import ChatState
+from . import turn_lang  # noqa: E402  (order 0173: the turn's language under CB_TALK_ROUTE)
 
 ROOT = os.path.normpath(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", ".."))
 
@@ -167,7 +168,7 @@ class CubbyChat(ChatState):
         specific counts, which is the correct reading of an unverified turn.
         """
         system = identity_system(self.facts, self.state)
-        lang = guess_lang(user_text)
+        lang = turn_lang.of(user_text)                   # order 0173 (CB_TALK_ROUTE=1): by its characters; off, guess_lang
         dont_know = T(self.facts, "dont_know_line", lang)
         prompt = self.with_history(user_text)
         mod = self._modulation()
@@ -289,7 +290,7 @@ class CubbyChat(ChatState):
         # body is only worth having if you can see it move — `spoke_safe` is
         # the one bit that matters and the gains say why.
         rec["choice"] = dict(self.last_choice)
-        rec["spoke_safe"] = bool(rec["reply"] == T(self.facts, "dont_know_line", guess_lang(user_text)))
+        rec["spoke_safe"] = bool(rec["reply"] == T(self.facts, "dont_know_line", turn_lang.of(user_text)))
         if getattr(self, "turn_rules", None) is not None:   # order 0067: how each rule acted, and its outcome
             rec["rules"] = self.turn_rules.record(rec["reply"])
             rec["said_back"] = getattr(self, "_said_back", None)   # the rules set this turn, said back once
