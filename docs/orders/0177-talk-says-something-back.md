@@ -36,6 +36,18 @@ written: 2026-12-28 by Cowork · follows: 0173 (its one missed line: talk_ctl_fr
   seat's quality, out of scope (0173's lesson).
 - **Regression row by row** on the eight sets.
 - **If it passes:** the flag stays off for users. Turning it on is Nick's.
+- **Ruled after item 0's count, before the freeze (Cowork, 2026-12-28 13:05; rules written after rows were seen):**
+  - **The flag:** `CB_TALK_NO_ECHO=1`. It needs `CB_TALK_ROUTE=1` (and so `CB_FACT_ROUTE=1`), and the boot refuses it
+    alone. "With the fix on" means all three.
+  - **The build:** a guard on any echo with no word floor (`talk_kind`'s definitions); an echoed exchange kept out
+    of the history; when every draft echoes, up to two more draws seeded from the row's seed, then the unsure line in
+    the turn's language.
+  - **The floor counts replies: neither an echo nor a stock line** (the unsure line, the don't-know line, the
+    casual fallback). A stock line is reported, not counted.
+  - **A second measure:** a reply whose characters match the turn at 0.8 or more, normalised, reported beside
+    `talk_kind`'s count.
+  - **The count before the freeze:** 0171's talk sets and 0173's spent held set, every distinct small-talk turn, both
+    arms, with the fix on. The set's rows are read as one conversation, in its order.
 
 ## Constraints
 - Rules in `CLAUDE.md` hold (flag-gated where a rule changes users' replies, < 300 lines a file, `__wiring__`, tests
