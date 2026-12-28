@@ -29,6 +29,7 @@ Wired: WIRED (`cubby_serve/rule_api.py`'s turns; `cubby_serve/naps_mount.py`'s n
 from __future__ import annotations
 
 import copy
+import os
 from collections import OrderedDict
 from contextlib import contextmanager
 
@@ -51,6 +52,23 @@ def key(store: str, sid: str | None, s) -> tuple | None:
     if scope == "company" and s.tenant:
         return ("company", s.tenant)
     return ("user", s.owner) if s.owner else ("session", sid)
+
+
+UNSCOPED = ("CB_UNIT_SURVIVAL", "CB_SNN_HOMEOSTASIS")
+
+
+def refuse_unscoped() -> None:
+    """At boot: under ``CB_API_ROLES=1``, refuse a learned store that has no scope yet. The inlet's balance (the unit
+    survival and the brake, `cubbyllm.snn.homeostasis`) holds no words, but every session's inputs and certified
+    turns move it, and it moves the next person's routing (Cowork, 2026-12-27 21:04: learned, the owner's own). A fork
+    for each owner is about 140 KB at the inlet's 8,192 neurons, about 1.4 GB at `MAX_OWNERS`, and the brake's trace
+    grows with every piece. So until Nick rules on sharing what is learned, the two flags do not serve with sessions."""
+    from cubby_serve import rule_api
+    on = [f for f in UNSCOPED if os.environ.get(f, "0") == "1"]
+    if rule_api.on() and on:
+        raise SystemExit(f"{' and '.join(on)} with CB_API_ROLES=1 is refused: the inlet's balance would be shaped by "
+                         "every session's turns and move the next person's replies, and it has no owner's scope yet "
+                         "(order 0172; sharing what is learned is Nick's question)")
 
 
 def shared_record(rec: dict) -> bool:
@@ -139,4 +157,5 @@ def scoped(brain, sid: str | None, s, held: OrderedDict):
                 brain.__dict__["outcome_striatum"] = saved["outcome_striatum"]
 
 
-__all__ = ["MAX_OWNERS", "SCOPE", "SCOPES", "fork", "fork_world", "key", "scoped", "shared_record"]
+__all__ = ["MAX_OWNERS", "SCOPE", "SCOPES", "UNSCOPED", "fork", "fork_world", "key", "refuse_unscoped", "scoped",
+           "shared_record"]

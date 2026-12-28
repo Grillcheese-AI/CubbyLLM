@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import json
+import zlib
 from collections import OrderedDict
 from types import SimpleNamespace
 
@@ -17,10 +18,11 @@ from cubbyllm.worlds.base import FactStore
 
 
 class Enc:
+    """A bag of words on a fixed hash (`hash()` is seeded each process, so a test on it would flake)."""
     def encode(self, text):
-        v = np.zeros(8, dtype=np.float32)
+        v = np.zeros(64, dtype=np.float32)
         for w in text.split():
-            v[hash(w) % 8] += 1.0
+            v[zlib.crc32(w.encode()) % 64] += 1.0
         return v
 
 
@@ -112,3 +114,17 @@ def test_one_rule_store_a_brain_even_from_two_threads():
     for t in ts:
         t.join()
     assert len({id(s) for s in got}) == 1
+
+
+@pytest.mark.parametrize("flag", ["CB_UNIT_SURVIVAL", "CB_SNN_HOMEOSTASIS"])
+def test_the_inlets_balance_is_refused_at_boot_with_sessions(monkeypatch, flag):
+    for f in S.UNSCOPED:
+        monkeypatch.setenv(f, "0")
+    monkeypatch.setenv(flag, "1")
+    monkeypatch.setenv("CB_API_ROLES", "0")
+    S.refuse_unscoped()                                  # without sessions it serves as before
+    monkeypatch.setenv("CB_API_ROLES", "1")
+    with pytest.raises(SystemExit, match=flag):
+        S.refuse_unscoped()
+    monkeypatch.setenv(flag, "0")
+    S.refuse_unscoped()                                  # sessions with the balance off serve

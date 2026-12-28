@@ -71,7 +71,8 @@ BRAIN = {
     "outcome_striatum": ("learned", "CB_MOOD_OUTCOMES: a session's turn moves its owner's own (learned_scope "
                                     "'outcomes')"),
     "_own_world": ("turn", "learned_scope hands it in for a session's turn and takes it off after (order 0172)"),
-    "_snn_inlet": ("learned", "CB_SNN_INPUT: its neurons; CB_UNIT_SURVIVAL feeds them from every session's turns"),
+    "_snn_inlet": ("learned", "CB_SNN_INPUT: its neurons. Their balance (CB_UNIT_SURVIVAL, CB_SNN_HOMEOSTASIS) "
+                              "moves with every turn, so it is refused at boot with sessions (learned_scope)"),
     "watches": ("boot", "the owner's watch jobs (CB_EYE)"),
     **{k: ("boot", _BOOT) for k in (
         "emitter", "facts", "exe", "route_tau", "oracle", "store_texts", "chat", "mediate_chat",
@@ -82,6 +83,9 @@ BRAIN = {
 }
 
 # what the objects a served brain holds write on themselves outside __init__ (the ask loop, the harness, the seats,
+_SURVIVAL = ("balance", "events", "good_run", "latent", "sat_run", "seen", "silent_run", "state")
+_INLET = ("the inlet's balance, moved by every turn: refused at boot with sessions (learned_scope.refuse_unscoped) "
+          "until Nick rules on sharing what is learned")
 # the stores, the learners), as "Class.attr"; `HELD_CLASSES` are the classes the test scans
 _CNT = "a counter"
 _STORE = "the store: what the sources gave, and what a user teaches (learned, under the brain's worlds)"
@@ -134,8 +138,12 @@ HELD = {
     "Striatum._rng": ("boot", "seeded once"),
     **{f"Striatum.{a}": ("learned", _LEARNS) for a in ("expected", "n", "recent", "trace")},
     "Inlet.fired": ("turn", "the neurons that fired on this turn"),
+    "Neurons.offset": ("boot", "calibrated offline (snn.timeline); the served inlet loads it from its readout"),
+    "TextT.W": ("boot", "a seeded projection, made at the first input: the same whoever's it is"),
+    **{f"{c}.{a}": ("learned", _INLET) for c, a in (("Neurons", "homeo"), ("Homeostasis", "brakes"), ("Brake", "a"),
+                                                    ("Brake", "b"), *(("Survival", x) for x in _SURVIVAL))},
 }
-HELD_CLASSES = sorted({k.split(".")[0] for k in HELD} | {"AskProfile", "AskRecall", "ReasoningCortex", "MemoryCortex",
+HELD_CLASSES = sorted({k.split(".")[0] for k in HELD} | {"Brake", "Survival", "TextW", "AskProfile", "AskRecall", "ReasoningCortex", "MemoryCortex",
                                                          "Cubby450mEmitter", "Proposer"})
 
 # module-level state a function writes (a `global` rebound, or a module-level container changed), as "path:name"
