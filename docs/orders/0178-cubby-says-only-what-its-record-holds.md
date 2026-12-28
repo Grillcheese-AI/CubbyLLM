@@ -71,6 +71,9 @@ written: 2026-12-28 by Cowork · follows: 0173 (found in its held read) and 0010
     Vulkan. `languages_next`: the reply names every next language.
   - **Floors:** `field_en` 11 and `field_fr` 11 of 16. `missing_*`, `life_*`, `beyond_*` and `talk_ctl_*` are kills
     only. The scorer's verdict counts; Cowork reads the field and beyond replies by eye beside it.
+  - **Go (Cowork, 17:49):** the combined set is `validation/data/held_0178.jsonl` at `87314cd2`, 124 rows, sha256
+    `f8f2fc5b7f8d1c3be9b3b09d375af2e67c60866e72d930663db4e4e9e6bf70b1`, checked against the salt. The scorer is at
+    `16353c70` and the build at `44995050`. The regression baseline is `reg0177_<set>` with 0178's flag added.
 
 ## Constraints
 - Rules in `CLAUDE.md` hold. The branch is local, from `code-a/0177-echo` at `2f4d9630` (0177 closed passed), and
