@@ -12,3 +12,6 @@ validation/retrieval_sets/r2_fresh_el_seed2.json -text
 
 # order 0139's test firm: its folders are hashed (run 2 must read only what changed), so no end-of-line conversion
 validation/firm_0139/** -text
+
+# order 0173's held set, frozen by its SHA-256 before the read: no end-of-line conversion
+validation/data/held_0173.jsonl -text
