@@ -13,7 +13,8 @@ The places:
   the inventory's test until it is fixed.
 - ``learned``: what Cubby learns from people (a taught fact, an episode, the striatum's values). Each store is in the
   scope its setting names (`learned_scope.SCOPE`): by default the owner's own, the user signed in, else the session
-  (Cowork, 2026-12-27 20:28), swapped in for the owner's turns.
+  (Cowork, 2026-12-27 20:28), swapped in for the owner's turns. One with no scope yet (the inlet's balance) is
+  refused at boot with sessions (`learned_scope.refuse_unscoped`, Cowork, 21:04).
 
 Wired: STANDALONE (the inventory; its test reads it).
 """
