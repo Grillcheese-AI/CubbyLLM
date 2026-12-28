@@ -104,7 +104,7 @@ def ask(text: str) -> tuple[int | None, str | None]:
 def answer(worlds: YearWorlds, text: str, audit: bool = False, lang: str | None = None,
            dont_know: dict | None = None) -> Reply:
     if lang is None:
-        from ..speech.identity import guess_lang
+        from ..speech.turn_lang import of as guess_lang  # order 0173 (CB_TALK_ROUTE=1): the turn's characters; off, guess_lang
         lang = guess_lang(text)
     lang = "fr" if lang == "fr" else "en"
     no = (dont_know or DONT_KNOW)[lang]
@@ -137,7 +137,7 @@ def routed(worlds: YearWorlds, text: str, route, audit: bool = False, lang: str 
     or a margin under ``MARGIN`` asks which place and year rather than answer. MoWM's own ``tau_answer`` is not
     used: a similarity is not evidence of a fact, and the world's facts are exact records."""
     if lang is None:
-        from ..speech.identity import guess_lang
+        from ..speech.turn_lang import of as guess_lang  # order 0173 (CB_TALK_ROUTE=1): the turn's characters; off, guess_lang
         lang = guess_lang(text)
     lang = "fr" if lang == "fr" else "en"
     year, _season = ask(text)

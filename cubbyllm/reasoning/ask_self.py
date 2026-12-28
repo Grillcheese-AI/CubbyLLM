@@ -59,7 +59,7 @@ def answer(loop, question: str, t0: float) -> dict:
     """The loop's record for a question about Cubby: the talk seat's reply from the record, or the record's line."""
     from ..emit.base import clean_reply
     from ..speech import cubby_record as cr
-    from ..speech.identity import guess_lang
+    from ..speech.turn_lang import of as guess_lang  # order 0173 (CB_TALK_ROUTE=1): the turn's characters; off, guess_lang
     lang = "fr" if guess_lang(question) == "fr" else "en"
     facts = cr.block(lang)
     lines = [f"{e} — {r}: {v}" for e, r, v in facts]

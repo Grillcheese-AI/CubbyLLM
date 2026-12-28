@@ -81,3 +81,25 @@ def test_the_talk_reply_and_its_refusal_follow_the_reading(monkeypatch):
     assert claim_say.dont_know_for({}, f, "Bonne nuit", None) == T(f, "dont_know_line", "fr")
     monkeypatch.delenv("CB_TALK_ROUTE", raising=False)
     assert claim_say.dont_know_for({}, f, "Bonne nuit", None) == T(f, "dont_know_line", "en")
+
+
+SITES = ("cubbyllm.reasoning.ask_self", "cubbyllm.reasoning.web_report_answer", "cubbyllm.reasoning.worlds_agree",
+         "cubbyllm.speech.monologue", "cubbyllm.worlds.request_world", "cubbyllm.worlds.wiki_loose_dates",
+         "cubbyllm.worlds.year_worlds_say", "cubby_serve.link_turn")
+
+
+def test_under_the_flag_every_line_reads_the_turn_by_its_characters(monkeypatch):
+    """0166's reader read an accented name as French: "Tell me Aimé Lievens's birthday." got the French line (the
+    count before the freeze, and 0171's flags-off read). Under the flag it reads what is left by characters; off, as
+    before. Every other place that picks a line's language goes through `turn_lang.of` (off: `guess_lang` itself)."""
+    import importlib
+    import inspect
+    from cubbyllm.speech import reply_lang as R
+    t = "Tell me Aimé Lievens's birthday."
+    monkeypatch.delenv("CB_TALK_ROUTE", raising=False)
+    assert R.read(t, ["Lievens"]) == "fr"                # off: as before (the defect)
+    monkeypatch.setenv("CB_TALK_ROUTE", "1")
+    assert R.read(t, ["Lievens"]) == "en" and R.read("Quel est le lieu de naissance de Désiré Dihau ?", []) == "fr"
+    for m in SITES:
+        assert "turn_lang import of as guess_lang" in inspect.getsource(importlib.import_module(m)), m
+    assert "turn_lang.of(user_text)" in inspect.getsource(importlib.import_module("cubbyllm.brain_memory"))

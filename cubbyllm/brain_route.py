@@ -122,9 +122,10 @@ class BrainRoute:
         names_p = names_p or (talk_route.on() and talk_route.framed(text))
         if self._CAPABILITY.search(text):                # "do you know how to write code?" (live misroute 2026-09-03): about Cubby, not the world
             return (True, why_p) if names_p else (False, "about Cubby himself")
-        if self._CASUAL_Q.search(text):
+        plain = talk_route.unnamed(text) if talk_route.on() else text    # order 0173: a name is not a song
+        if self._CASUAL_Q.search(plain):
             return False, "casual chat"
-        if self._NO_FACTS.search(text) and not (self._WH_FACT.search(text) and not self._ASK_TO_PRODUCE.search(text)):
+        if self._NO_FACTS.search(plain) and not (self._WH_FACT.search(text) and not self._ASK_TO_PRODUCE.search(text)):
             return False, "a feeling, opinion or creative ask"
         if self._QUESTION.search(text):            # order 0173 (CB_TALK_ROUTE=1): a question that names nothing,
             got = talk_route.question(text) if talk_route.on() else None   # to Cubby or of the person, is not the

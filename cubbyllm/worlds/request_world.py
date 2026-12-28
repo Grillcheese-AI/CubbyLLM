@@ -179,7 +179,8 @@ def turn(brain, text: str, feedback=None) -> tuple[str, dict | None]:
     k = request_kind.kind_of(text)
     if k.kind != "make":
         return k.kind, None
-    from ..speech.identity import T, guess_lang
+    from ..speech.identity import T
+    from ..speech.turn_lang import of as guess_lang  # order 0173 (CB_TALK_ROUTE=1): the turn's characters; off, guess_lang
     lang = guess_lang(text)
     res = check(brain, text, k.body or "Earth")
     said = line(res, lang)

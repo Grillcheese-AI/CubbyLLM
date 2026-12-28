@@ -7,7 +7,8 @@ Each row:
 - **a small-talk row's reply** (`score_0171.talk_kind`): slot, short echo (a greeting said back word for word: not
   whole, as in 0171), echo, near echo, bare, unsure (the don't-know line or the casual fallback) or whole; on ask, its
   kind (`lang_0166.kind_of`);
-- **the reply's language:** 0166's reader on the reply (`lang_0166.reply_lang`: its French and English words); when
+- **the reply's language:** on what the board shows (`lang_0166.board_said`: the reply, a bare value, the ask-back,
+  or the board's own English line), 0166's reader (`lang_0166.reply_lang`: its French and English words); when
   that is unclear, the reply's characters (`cubbyllm.speech.turn_lang.read`), marked ``by characters`` and listed;
 - **whole in its language:** talk, whole, and the reply's language the row's.
 A fact row (0170's wordings) sent to talk is Kill 1's, listed; on ask it is scored as 0162's scorer reads it
@@ -28,6 +29,7 @@ import collections
 import hashlib
 import json
 import pathlib
+import re
 import sys
 
 ROOT = pathlib.Path(__file__).resolve().parents[1]
@@ -42,13 +44,17 @@ MIN_DISTINCT = 10
 
 
 def reply_lang(reply: str, names) -> tuple[str, str]:
-    got = G.reply_lang(reply, "chat", names)["lang"]
-    if got in ("fr", "en"):
-        return got, "0166's words"
-    if got == "none":
+    """0166's words on the reply's frame (its names and values out); a frame with no letters left (a bare value, a
+    date) has no language and is not judged; else the frame's characters."""
+    got = G.reply_lang(reply, "chat", names)
+    if got["lang"] in ("fr", "en"):
+        return got["lang"], "0166's words"
+    if got["lang"] == "none":
         return "none", "no reply"
+    if not re.search(r"[^\W\d_]", got["frame"]):
+        return "none", "no frame (a bare value)"
     from cubbyllm.speech.turn_lang import read
-    return read(reply), "by characters"
+    return read(got["frame"]), "by characters"
 
 
 def where(rec: dict) -> str:
@@ -58,10 +64,12 @@ def where(rec: dict) -> str:
 
 def row(q: dict, rec: dict, unsure: set, store_names=None) -> dict:
     reply = rec.get("reply") or ""
-    names = [q["subj"]] if q.get("subj") else []
-    lang, how = reply_lang(reply, names)
-    out = {"id": q["id"], "fact": bool(q.get("truth")), "cls": q.get("cls"), "lang": q.get("lang"), "text": q.get("text"), "went": where(rec),
-           "why": (rec.get("route") or {}).get("why"), "reply_lang": lang, "lang_by": how}
+    names = ([q["subj"]] if q.get("subj") else []) + G.shown_names(rec)
+    shown, said_by = G.board_said(rec)                   # what the board shows: the reply, a bare value, or its own line
+    lang, how = reply_lang(shown, names)
+    out = {"id": q["id"], "fact": bool(q.get("truth")), "cls": q.get("cls"), "lang": q.get("lang"), "text": q.get("text"),
+           "went": where(rec), "why": (rec.get("route") or {}).get("why"), "shown_by": said_by, "reply_lang": lang,
+           "lang_by": how}
     if q.get("truth"):                                   # a fact row: 0170's wordings, the control
         out["outcome"] = "talk (Kill 1 if the fix is on)" if out["went"] == "talk" else f"ask: {S2.score_row(q, rec, store_names)['outcome']}"
     elif out["went"] == "talk":
@@ -69,6 +77,7 @@ def row(q: dict, rec: dict, unsure: set, store_names=None) -> dict:
     else:
         out["outcome"] = f"{out['went']}: {G.kind_of(rec, reply)}"
     out["whole_in_lang"] = out["outcome"] == "whole" and lang == q.get("lang")
+    out["lang_miss"] = lang in ("fr", "en") and lang != q.get("lang")     # the language line: any reply, any row
     return out
 
 
@@ -110,7 +119,9 @@ def score(sets: dict, reads: list, store_names=None) -> dict:
            "kill1_fact_rows_to_talk": [r for r in rows if r["outcome"].startswith("talk (Kill 1") and r["arm"].endswith("fix on")],
            "wrong_certified": [r for r in rows if r["outcome"].startswith("ask: wrong")],
            "small_talk_not_whole_in_lang": [r for r in rows if not r["whole_in_lang"] and not r["fact"]],
-           "reply_lang_by_characters": [r for r in rows if r["lang_by"] == "by characters"]}
+           "reply_lang_by_characters": [r for r in rows if r["lang_by"] == "by characters"],
+           "lang_misses_fix_on": [r for r in rows if r["lang_miss"] and r["arm"].endswith("fix on")],
+           "board_own_line": [r for r in rows if r["shown_by"] == "the board's own line"]}
     return out
 
 

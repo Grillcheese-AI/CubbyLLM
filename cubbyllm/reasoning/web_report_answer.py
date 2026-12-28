@@ -134,7 +134,7 @@ def say(loop, question: str, read: dict, today: datetime.date, lang: str) -> tup
 def record(loop, question: str, how: dict, t0: float, today: datetime.date | None = None) -> dict:
     """The report's record: one search, at most five pages, the reply, everything read kept for the audit."""
     from cubbyllm.sources import web_report as W
-    from ..speech.identity import guess_lang
+    from ..speech.turn_lang import of as guess_lang  # order 0173 (CB_TALK_ROUTE=1): the turn's characters; off, guess_lang
     ws, today = loop.web, today or datetime.date.today()
     calls0 = dict(ws.calls)
     got = W.read(question, _search(ws), ws._page, recent=bool(how.get("recent")))

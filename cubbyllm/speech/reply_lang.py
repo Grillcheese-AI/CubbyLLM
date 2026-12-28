@@ -119,6 +119,9 @@ def read(question: str, names) -> str:
     """The question's language, its names taken out (the module's docstring gives the fallbacks)."""
     from .identity import guess_lang
     rest = drop_names(question, names) if names else caps_out(question)   # no name found: its capitalized words out
+    from . import turn_lang                              # order 0173 (CB_TALK_ROUTE=1): what is left, by its characters
+    if turn_lang.on():                                   # (short turns too); off, as before
+        return turn_lang.read(rest if _words(rest) else question or "")
     return guess_lang(rest) if len(_words(rest)) >= 2 else _short(question, rest)
 
 

@@ -55,3 +55,12 @@ def test_each_read_is_scored_against_its_own_set_by_distinct_text():
     out = S.score({"A": a, "B": b}, [(meta("A"), [rec]), (meta("B"), [rec])])
     c = out["classes"]["talk_hi_en"]["served fix on"]
     assert c["distinct"] == 2 and c["floor"] == "reported, no floor"                     # fewer than 10 distinct
+
+
+def test_a_bare_value_has_no_language_to_judge():
+    unsure = S.S.unsure_lines()
+    q = {**_q("f", "talk_dob_fr", "fr", "Quelle est la date de naissance de X ?", truth={"x": 1}), "subj": "X"}
+    r = S.row(q, {"kind": "ask", "answer": "1962-05-13"}, unsure)
+    assert r["reply_lang"] == "none" and r["lang_by"] == "no frame (a bare value)" and not r["lang_miss"]
+    r = S.row(q, {"kind": "ask", "answer": "Turin"}, unsure)
+    assert r["reply_lang"] == "none" and not r["lang_miss"]

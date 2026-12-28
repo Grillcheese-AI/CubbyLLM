@@ -182,6 +182,14 @@ def whose(text: str) -> str | None:
     return "talk" if second or we else "person" if first else None
 
 
+def unnamed(text: str) -> str:
+    """The turn with its names taken out (`turn_lang.names_out`: a capitalised word that does not begin it), for the
+    casual and creative tests, which read the turn's own words: "Song Zuying" is not a song (rule 4, written after
+    the count before the freeze sent "Dis-moi la date de naissance de Song Zuying." to talk)."""
+    from ..speech.turn_lang import names_out
+    return names_out(text)
+
+
 def refuse_alone() -> None:
     """At boot: ``CB_TALK_ROUTE=1`` without ``CB_FACT_ROUTE=1`` is refused, by name. Alone, 0170's frames go to talk
     through the "can you" rule and the last line, and a fact question sent to talk is this order's first kill."""
@@ -191,9 +199,19 @@ def refuse_alone() -> None:
                          "route, and alone it sends 0170's framed questions to talk (order 0173)")
 
 
+def _asks_wh(text: str) -> bool:
+    """The turn's ask is a wh-clause about the world, with or without its "?": it opens with the wh-word, or with "do
+    you know", "tell me"... before it ("do you know when victor hugo was born"). A wh-clause inside a statement is not
+    one ("I can't decide what to cook for dinner."; narrowed after the dry run, listed)."""
+    t = text or ""
+    m = _OPENING.match(t)
+    rest = t[m.end():] if m else t
+    return bool(_OPENS_WH.match(rest)) and _world_wh(rest)
+
+
 def retrieves(text: str) -> bool:
     """Rule 1: residual small talk may go to ask on its world score (as before the flag) only when this holds."""
-    return names(text) or _world_wh(text or "")
+    return names(text) or _asks_wh(text)
 
 
 def question(text: str) -> tuple[bool, str] | None:

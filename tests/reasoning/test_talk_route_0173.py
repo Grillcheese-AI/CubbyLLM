@@ -36,7 +36,7 @@ ALL = [t for v in TO_TALK.values() for t in v] + STAY_IN_ASK + PERSON + CUBBY + 
 def _props(monkeypatch):
     """The property table is data, not code: the labels the made cases ask, and the words a remark holds that the real
     table also lists (item 0: "i", "on", "me", "lost", "name", "nuit")."""
-    monkeypatch.setattr(fact_route, "_PROPS", {"place of birth", "date of birth", "lieu de naissance", "capital",
+    monkeypatch.setattr(fact_route, "_PROPS", {"place of birth", "date of birth", "lieu de naissance", "date de naissance", "capital",
                                                "author", "i", "on", "me", "lost", "name", "nuit", "day"})
     monkeypatch.delenv("CB_FACT_ROUTE", raising=False)
     monkeypatch.delenv("CB_SNN_INPUT", raising=False)
@@ -186,3 +186,20 @@ def test_under_the_harness_a_question_about_the_person_is_framed_as_chat_with_no
     from cubby_serve.harness_rules import GRANTS
     from cubby_serve.harness_think import KINDS
     assert KINDS["own"] == "chat" and not GRANTS["chat"] & {"read_store", "read_wiki", "fetch", "read_history"}
+
+
+def test_a_name_is_not_a_song_and_a_wh_clause_inside_a_remark_is_not_an_ask(monkeypatch):
+    """Two rules written after rows were seen (listed in the Report): a name is not a creative ask (the count before
+    the freeze sent this fact question to talk), and a wh-clause keeps retrieval only as the turn's ask (the dry run
+    sent the remark to ask)."""
+    t = "Dis-moi la date de naissance de Song Zuying."
+    monkeypatch.setenv("CB_FACT_ROUTE", "1")
+    monkeypatch.delenv("CB_TALK_ROUTE", raising=False)
+    assert _brain().route(t)["why"] == "a feeling, opinion or creative ask"    # 0170 alone: as before
+    _on(monkeypatch)
+    assert _cortex(t) == "reasoning"
+    for c in ("Write me a song about Paris.", "Écris-moi une chanson.", "Tell me a joke.", "Sing me a song!"):
+        assert _brain().route(c)["why"] == "a feeling, opinion or creative ask", c
+    r = "I can't decide what to cook for dinner."
+    assert not R.retrieves(r) and _cortex(r) == "talk"
+    assert R.retrieves("do you know when victor hugo was born") and R.retrieves("So what time is it")
