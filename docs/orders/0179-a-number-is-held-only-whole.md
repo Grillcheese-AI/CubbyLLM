@@ -52,7 +52,8 @@ the size of any number written inside another.
   2. Every item 0 row I read as a catch is refused with the flag on.
   3. Every row I read as a false refusal is held with the flag on.
 - **The kill, on the regression** (the eight sets, pinned `m0175_2026-12-28`, read as `reg0177_<set>` with the
-  flag added, served and stage_agree):
+  flag added, served only, like `reg0177`; corrected by Cowork, 2026-12-28 19:16: "stage_agree" was the held reads'
+  wording):
   - a right certified answer lost;
   - a new certified wrong;
   - a spoken reply that changes when its old wording held only whole tokens.
