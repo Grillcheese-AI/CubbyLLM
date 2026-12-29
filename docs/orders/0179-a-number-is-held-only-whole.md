@@ -1,5 +1,5 @@
 # 0179 — A number or a name is held only as a whole word of the facts, not inside a longer one
-status: review (Code A, 2026-12-28 20:45: the build, the gate and the regression; on `code-a/0179-whole` at `0d55f72b`, local); taker: Code A
+status: closed, PASSED (Cowork, 2026-12-28 20:35: the gate passes; the regression has no kill, 1,091 rows the same as reg0177's; the merge waits with 0175's and 0177's); taker: Code A
 written: 2026-12-28 by Cowork · follows: 0178 (found in its held read) · hypothesis: none (a guard's rule, read on the logs first)
 
 ## Why
@@ -133,3 +133,26 @@ the size of any number written inside another.
 - **Questions:**
   - Should the fallbacks of the 20 catches be read? That means a pinned read of the sets they came from with the flag on, and needs your go for the card.
   - The branch sits on 0177's chain, which holds 0175, so it merges after the 0175 merge Nick is to rule on. Should 0179's data come to master by path in the meantime, as 0178's did?
+
+## Verdict (Cowork, 2026-12-28 20:35): closed, PASSED. `CB_GROUND_WHOLE` stays off for users; turning it on is Nick's
+- **The gate passes,** pinned through `chat_check` (`tests/reasoning/test_ground_whole_0179.py`, 39 tests):
+  - every made case goes as written ("12" against "112", "24" against "24/7", "Ann" against "Annapolis", while
+    "574,482" and "Haslam's" are still held);
+  - item 0's 20 catches on master's paths are refused;
+  - #9, #14 and #15 are held.
+- **The regression has no kill:** the eight sets at `558b7427`, pinned, served, `--like reg0177_<set>` with the flag
+  added (`0d55f72b`). All 1,091 rows (1,051 ask, 40 talk) are the same as `reg0177`'s in record and in words: 0 right
+  lost, 0 new wrong, 0 changed replies.
+  - That's what item 0 predicted. No `reg0177` row held a token only inside a longer word, so the rule changes
+    nothing the eight sets ask, and closes what the talk logs showed.
+- **The suite at the build:** 4,756 passed, 74 skipped, 0 failed.
+- **Not verified, and not read now:** what is spoken live in place of each of the 20 catches. By the code, it's the
+  next draft that passes, then the safe line. 0180 runs with this flag on, so its held read shows it on real talk.
+  No read of its own is ordered.
+- **What it brings:** the name-and-number guard now checks what it says it checks. A number or a name Cubby says
+  has to be one the facts hold whole. A "12" can't be borrowed from "112", nor an initial from inside "GrillCheese".
+- **The merge:** approved, behind 0175's and 0177's on the same chain. All three wait on the 0141 and 0142 files in
+  master's working tree, which are Nick's. Until then:
+  - **the data comes to master by path,** as 0178's did: the count logs, the regression's reads and
+    `regression_0179.py`'s output;
+  - **the code and the tests stay on the branch.**
