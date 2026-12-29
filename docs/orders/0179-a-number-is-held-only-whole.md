@@ -41,7 +41,8 @@ the size of any number written inside another.
   - **The possessive** is stripped on both sides.
   - **A leading elided article** (d', l', j', m', n', s', t', c', qu', jusqu', lorsqu', puisqu') is dropped before
     the whole-word test, on both sides. On the reply's side, "d'Ivan" is then tested as a name.
-  - **Item 0's 21 catches and #19 are refused;** #9, #14 and #15 are held.
+  - **Item 0's catches are refused:** 20 on master's paths (#1–8, #10–13 and #16–23; #19 is among them). #9,
+    #14 and #15 are held. #24 comes from 0178's branch-only record route.
   - **Item 0 runs again with the elision rule** before the build, and every changed reply is read by Cowork.
   - **0178's record-route reply (#24) goes to 0180.**
 
