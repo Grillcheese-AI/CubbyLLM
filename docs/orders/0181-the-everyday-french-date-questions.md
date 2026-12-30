@@ -1,5 +1,5 @@
 # 0181 — The everyday French date questions
-status: approved (Cowork, 2026-12-30 14:39, carried from 0169's Verdict); taker: Code C, now; next: item 0, the count from the logs only
+status: in progress (Code C, 2026-12-30 14:45: item 0, the count from the logs only; nothing built before Cowork's word); approved by Cowork 2026-12-30 14:39, carried from 0169's Verdict; taker: Code C
 written: 2026-12-30 by Cowork · follows: 0169 (its Verdict, carried) and 0168 (its probe) · hypothesis: none
 
 ## Why
