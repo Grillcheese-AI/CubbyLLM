@@ -66,6 +66,9 @@ def say_time(literal: str, node: dict | None) -> str | None:
         return None
     if p < 9:
         return None
+    from ..sources import date_precision                # order 0169 (CB_DATE_PRECISION=1): the RDF dump's BC
+    if date_precision.on():                              # numbering read right (-0271 is 272 BC, year 0 is 1 BC);
+        literal = date_precision.json_literal(literal)   # off, as it was
     neg = literal.startswith("-")
     body = literal.lstrip("+-")
     try:

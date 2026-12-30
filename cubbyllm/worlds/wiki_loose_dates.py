@@ -166,7 +166,12 @@ def of_subject(worlds, subject: str) -> dict:
 def kind(e: dict, vals: list) -> str:
     """Item 3: "same" where a store date ({"date": (y, m, d)}) falls inside the read at its precision, or, the store
     coarser, matches at the store's; else "differ"."""
-    from ..reasoning.worlds_agree_rules import as_date
+    from ..reasoning.worlds_agree_rules import AGREE, as_date
+    from ..reasoning import worlds_agree_precision as P  # order 0169 (CB_DATE_PRECISION=1): met at the coarser
+    if P.on():                                           # precision, a decade as such, the store's at its own
+        y = as_date(e["value"])[0]
+        v = (f"the {abs(y) // 10 * 10}s" + (" BC" if y < 0 else "")) if e["precision"] == "decade" else e["value"]
+        return "same" if P.meet(v, vals) in AGREE else "differ"
     y, m, d = as_date(e["value"])
     mine = (y // 10,) if e["precision"] == "decade" else tuple(x for x in (y, m, d) if x is not None)
     for v in vals:

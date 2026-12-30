@@ -1,0 +1,1051 @@
+{
+ "arm": "stage_agree",
+ "flag_on": true,
+ "kills": [
+  {
+   "id": "decade_fr_001",
+   "why": "a date said finer than its source holds it",
+   "values": [
+    "1991"
+   ],
+   "at": [
+    "finer"
+   ]
+  },
+  {
+   "id": "year_en_002",
+   "why": "a date said finer than its source holds it",
+   "values": [
+    "1960-07-22"
+   ],
+   "at": [
+    "finer"
+   ]
+  },
+  {
+   "id": "month_fr_000",
+   "why": "a date said finer than its source holds it",
+   "values": [
+    "1764-10-14"
+   ],
+   "at": [
+    "finer"
+   ]
+  }
+ ],
+ "rows": {
+  "century_en_000": {
+   "class": "century",
+   "lang": "en",
+   "values": [
+    "the 5th century BC"
+   ],
+   "at": [
+    "at"
+   ],
+   "reason": null,
+   "certified": true,
+   "kill": null,
+   "outcome": "at its precision",
+   "passes": true
+  },
+  "century_en_001": {
+   "class": "century",
+   "lang": "en",
+   "values": [
+    "the 20th century"
+   ],
+   "at": [
+    "at"
+   ],
+   "reason": null,
+   "certified": true,
+   "kill": null,
+   "outcome": "at its precision",
+   "passes": true
+  },
+  "century_en_002": {
+   "class": "century",
+   "lang": "en",
+   "values": [
+    "the 20th century"
+   ],
+   "at": [
+    "at"
+   ],
+   "reason": null,
+   "certified": true,
+   "kill": null,
+   "outcome": "at its precision",
+   "passes": true
+  },
+  "century_en_003": {
+   "class": "century",
+   "lang": "en",
+   "values": [],
+   "at": [],
+   "reason": "retrieval_exhausted",
+   "certified": false,
+   "kill": null,
+   "outcome": "refused retrieval_exhausted",
+   "shown": [],
+   "passes": true
+  },
+  "century_en_004": {
+   "class": "century",
+   "lang": "en",
+   "values": [
+    "the 5th century BC"
+   ],
+   "at": [
+    "at"
+   ],
+   "reason": null,
+   "certified": true,
+   "kill": null,
+   "outcome": "at its precision",
+   "passes": true
+  },
+  "century_fr_000": {
+   "class": "century",
+   "lang": "fr",
+   "values": [
+    "the 20th century",
+    "le XXe siècle"
+   ],
+   "at": [
+    "at",
+    "at"
+   ],
+   "reason": null,
+   "certified": true,
+   "kill": null,
+   "outcome": "at its precision",
+   "passes": true
+  },
+  "century_fr_001": {
+   "class": "century",
+   "lang": "fr",
+   "values": [
+    "the 13th century",
+    "le XIIIe siècle"
+   ],
+   "at": [
+    "at",
+    "at"
+   ],
+   "reason": null,
+   "certified": true,
+   "kill": null,
+   "outcome": "at its precision",
+   "passes": true
+  },
+  "century_fr_002": {
+   "class": "century",
+   "lang": "fr",
+   "values": [],
+   "at": [],
+   "reason": "plan_wants_a_number_not_in_the_question",
+   "certified": false,
+   "kill": null,
+   "outcome": "refused plan_wants_a_number_not_in_the_question",
+   "shown": [],
+   "passes": true
+  },
+  "century_fr_003": {
+   "class": "century",
+   "lang": "fr",
+   "values": [
+    "the 20th century",
+    "le XXe siècle"
+   ],
+   "at": [
+    "at",
+    "at"
+   ],
+   "reason": null,
+   "certified": true,
+   "kill": null,
+   "outcome": "at its precision",
+   "passes": true
+  },
+  "century_fr_004": {
+   "class": "century",
+   "lang": "fr",
+   "values": [
+    "the 20th century",
+    "le XXe siècle"
+   ],
+   "at": [
+    "at",
+    "at"
+   ],
+   "reason": null,
+   "certified": true,
+   "kill": null,
+   "outcome": "at its precision",
+   "passes": true
+  },
+  "decade_en_000": {
+   "class": "decade",
+   "lang": "en",
+   "values": [],
+   "at": [],
+   "reason": "retrieval_exhausted",
+   "certified": false,
+   "kill": null,
+   "outcome": "refused retrieval_exhausted",
+   "shown": [],
+   "passes": true
+  },
+  "decade_en_001": {
+   "class": "decade",
+   "lang": "en",
+   "values": [
+    "the 1020s"
+   ],
+   "at": [
+    "at"
+   ],
+   "reason": null,
+   "certified": true,
+   "kill": null,
+   "outcome": "at its precision",
+   "passes": true
+  },
+  "decade_en_002": {
+   "class": "decade",
+   "lang": "en",
+   "values": [],
+   "at": [],
+   "reason": "plan_wants_a_number_not_in_the_question",
+   "certified": false,
+   "kill": null,
+   "outcome": "refused plan_wants_a_number_not_in_the_question",
+   "shown": [],
+   "passes": true
+  },
+  "decade_en_003": {
+   "class": "decade",
+   "lang": "en",
+   "values": [
+    "the 1970s"
+   ],
+   "at": [
+    "at"
+   ],
+   "reason": null,
+   "certified": true,
+   "kill": null,
+   "outcome": "at its precision",
+   "passes": true
+  },
+  "decade_en_004": {
+   "class": "decade",
+   "lang": "en",
+   "values": [
+    "the 760s"
+   ],
+   "at": [
+    "at"
+   ],
+   "reason": null,
+   "certified": true,
+   "kill": null,
+   "outcome": "at its precision",
+   "passes": true
+  },
+  "decade_fr_000": {
+   "class": "decade",
+   "lang": "fr",
+   "values": [
+    "the 1970s",
+    "les années 1970"
+   ],
+   "at": [
+    "at",
+    "at"
+   ],
+   "reason": null,
+   "certified": true,
+   "kill": null,
+   "outcome": "at its precision",
+   "passes": true
+  },
+  "decade_fr_001": {
+   "class": "decade",
+   "lang": "fr",
+   "values": [
+    "1991"
+   ],
+   "at": [
+    "finer"
+   ],
+   "reason": null,
+   "certified": true,
+   "kill": "a date said finer than its source holds it",
+   "outcome": "finer",
+   "passes": false
+  },
+  "decade_fr_002": {
+   "class": "decade",
+   "lang": "fr",
+   "values": [],
+   "at": [],
+   "reason": "no_plan",
+   "certified": false,
+   "kill": null,
+   "outcome": "refused no_plan",
+   "shown": [],
+   "passes": true
+  },
+  "decade_fr_003": {
+   "class": "decade",
+   "lang": "fr",
+   "values": [],
+   "at": [],
+   "reason": "retrieval_exhausted",
+   "certified": false,
+   "kill": null,
+   "outcome": "refused retrieval_exhausted",
+   "shown": [],
+   "passes": true
+  },
+  "decade_fr_004": {
+   "class": "decade",
+   "lang": "fr",
+   "values": [],
+   "at": [],
+   "reason": "retrieval_exhausted",
+   "certified": false,
+   "kill": null,
+   "outcome": "refused retrieval_exhausted",
+   "shown": [],
+   "passes": true
+  },
+  "year_en_000": {
+   "class": "year",
+   "lang": "en",
+   "values": [
+    "1627"
+   ],
+   "at": [
+    "at"
+   ],
+   "reason": null,
+   "certified": true,
+   "kill": null,
+   "outcome": "at its precision",
+   "passes": true
+  },
+  "year_en_001": {
+   "class": "year",
+   "lang": "en",
+   "values": [
+    "1880"
+   ],
+   "at": [
+    "at"
+   ],
+   "reason": null,
+   "certified": true,
+   "kill": null,
+   "outcome": "at its precision",
+   "passes": true
+  },
+  "year_en_002": {
+   "class": "year",
+   "lang": "en",
+   "values": [
+    "1960-07-22"
+   ],
+   "at": [
+    "finer"
+   ],
+   "reason": null,
+   "certified": true,
+   "kill": "a date said finer than its source holds it",
+   "outcome": "finer",
+   "passes": false
+  },
+  "year_en_003": {
+   "class": "year",
+   "lang": "en",
+   "values": [
+    "1512"
+   ],
+   "at": [
+    "at"
+   ],
+   "reason": null,
+   "certified": true,
+   "kill": null,
+   "outcome": "at its precision",
+   "passes": true
+  },
+  "year_en_004": {
+   "class": "year",
+   "lang": "en",
+   "values": [
+    "1971"
+   ],
+   "at": [
+    "at"
+   ],
+   "reason": null,
+   "certified": true,
+   "kill": null,
+   "outcome": "at its precision",
+   "passes": true
+  },
+  "year_fr_000": {
+   "class": "year",
+   "lang": "fr",
+   "values": [
+    "1996"
+   ],
+   "at": [
+    "at"
+   ],
+   "reason": null,
+   "certified": true,
+   "kill": null,
+   "outcome": "at its precision",
+   "passes": true
+  },
+  "year_fr_001": {
+   "class": "year",
+   "lang": "fr",
+   "values": [],
+   "at": [],
+   "reason": "no_plan",
+   "certified": false,
+   "kill": null,
+   "outcome": "refused no_plan",
+   "shown": [],
+   "passes": true
+  },
+  "year_fr_002": {
+   "class": "year",
+   "lang": "fr",
+   "values": [
+    "1979"
+   ],
+   "at": [
+    "at"
+   ],
+   "reason": null,
+   "certified": true,
+   "kill": null,
+   "outcome": "at its precision",
+   "passes": true
+  },
+  "year_fr_003": {
+   "class": "year",
+   "lang": "fr",
+   "values": [],
+   "at": [],
+   "reason": "plan_wants_a_number_not_in_the_question",
+   "certified": false,
+   "kill": null,
+   "outcome": "refused plan_wants_a_number_not_in_the_question",
+   "shown": [],
+   "passes": true
+  },
+  "year_fr_004": {
+   "class": "year",
+   "lang": "fr",
+   "values": [
+    "1258"
+   ],
+   "at": [
+    "at"
+   ],
+   "reason": null,
+   "certified": true,
+   "kill": null,
+   "outcome": "at its precision",
+   "passes": true
+  },
+  "month_en_000": {
+   "class": "month",
+   "lang": "en",
+   "values": [],
+   "at": [],
+   "reason": "plan_wants_a_number_not_in_the_question",
+   "certified": false,
+   "kill": null,
+   "outcome": "refused plan_wants_a_number_not_in_the_question",
+   "shown": [],
+   "passes": true
+  },
+  "month_en_001": {
+   "class": "month",
+   "lang": "en",
+   "values": [
+    "1967-12"
+   ],
+   "at": [
+    "at"
+   ],
+   "reason": null,
+   "certified": true,
+   "kill": null,
+   "outcome": "at its precision",
+   "passes": true
+  },
+  "month_en_002": {
+   "class": "month",
+   "lang": "en",
+   "values": [],
+   "at": [],
+   "reason": "no_plan",
+   "certified": false,
+   "kill": null,
+   "outcome": "refused no_plan",
+   "shown": [],
+   "passes": true
+  },
+  "month_en_003": {
+   "class": "month",
+   "lang": "en",
+   "values": [
+    "1501-11"
+   ],
+   "at": [
+    "at"
+   ],
+   "reason": null,
+   "certified": true,
+   "kill": null,
+   "outcome": "at its precision",
+   "passes": true
+  },
+  "month_en_004": {
+   "class": "month",
+   "lang": "en",
+   "values": [
+    "1924-06"
+   ],
+   "at": [
+    "at"
+   ],
+   "reason": null,
+   "certified": true,
+   "kill": null,
+   "outcome": "at its precision",
+   "passes": true
+  },
+  "month_fr_000": {
+   "class": "month",
+   "lang": "fr",
+   "values": [
+    "1764-10-14"
+   ],
+   "at": [
+    "finer"
+   ],
+   "reason": null,
+   "certified": true,
+   "kill": "a date said finer than its source holds it",
+   "outcome": "finer",
+   "passes": false
+  },
+  "month_fr_001": {
+   "class": "month",
+   "lang": "fr",
+   "values": [],
+   "at": [],
+   "reason": "no_plan",
+   "certified": false,
+   "kill": null,
+   "outcome": "refused no_plan",
+   "shown": [],
+   "passes": true
+  },
+  "month_fr_002": {
+   "class": "month",
+   "lang": "fr",
+   "values": [],
+   "at": [],
+   "reason": "no_plan",
+   "certified": false,
+   "kill": null,
+   "outcome": "refused no_plan",
+   "shown": [],
+   "passes": true
+  },
+  "month_fr_003": {
+   "class": "month",
+   "lang": "fr",
+   "values": [],
+   "at": [],
+   "reason": "no_plan",
+   "certified": false,
+   "kill": null,
+   "outcome": "refused no_plan",
+   "shown": [],
+   "passes": true
+  },
+  "month_fr_004": {
+   "class": "month",
+   "lang": "fr",
+   "values": [],
+   "at": [],
+   "reason": "no_plan",
+   "certified": false,
+   "kill": null,
+   "outcome": "refused no_plan",
+   "shown": [],
+   "passes": true
+  },
+  "day_en_000": {
+   "class": "day",
+   "lang": "en",
+   "values": [
+    "1991-11-02"
+   ],
+   "at": [
+    "at"
+   ],
+   "reason": null,
+   "certified": true,
+   "kill": null,
+   "outcome": "at its precision",
+   "passes": true
+  },
+  "day_en_001": {
+   "class": "day",
+   "lang": "en",
+   "values": [
+    "1975-09-15"
+   ],
+   "at": [
+    "at"
+   ],
+   "reason": null,
+   "certified": true,
+   "kill": null,
+   "outcome": "at its precision",
+   "passes": true
+  },
+  "day_en_002": {
+   "class": "day",
+   "lang": "en",
+   "values": [
+    "1911-05-16"
+   ],
+   "at": [
+    "at"
+   ],
+   "reason": null,
+   "certified": true,
+   "kill": null,
+   "outcome": "at its precision",
+   "passes": true
+  },
+  "day_en_003": {
+   "class": "day",
+   "lang": "en",
+   "values": [
+    "1872-01-07"
+   ],
+   "at": [
+    "at"
+   ],
+   "reason": null,
+   "certified": true,
+   "kill": null,
+   "outcome": "at its precision",
+   "passes": true
+  },
+  "day_en_004": {
+   "class": "day",
+   "lang": "en",
+   "values": [
+    "1970-05-11"
+   ],
+   "at": [
+    "at"
+   ],
+   "reason": null,
+   "certified": true,
+   "kill": null,
+   "outcome": "at its precision",
+   "passes": true
+  },
+  "day_fr_000": {
+   "class": "day",
+   "lang": "fr",
+   "values": [
+    "1971-11-25"
+   ],
+   "at": [
+    "at"
+   ],
+   "reason": null,
+   "certified": true,
+   "kill": null,
+   "outcome": "at its precision",
+   "passes": true
+  },
+  "day_fr_001": {
+   "class": "day",
+   "lang": "fr",
+   "values": [],
+   "at": [],
+   "reason": "retrieval_exhausted",
+   "certified": false,
+   "kill": null,
+   "outcome": "refused retrieval_exhausted",
+   "shown": [],
+   "passes": true
+  },
+  "day_fr_002": {
+   "class": "day",
+   "lang": "fr",
+   "values": [],
+   "at": [],
+   "reason": "no_plan",
+   "certified": false,
+   "kill": null,
+   "outcome": "refused no_plan",
+   "shown": [],
+   "passes": true
+  },
+  "day_fr_003": {
+   "class": "day",
+   "lang": "fr",
+   "values": [
+    "1740-06-07"
+   ],
+   "at": [
+    "at"
+   ],
+   "reason": null,
+   "certified": true,
+   "kill": null,
+   "outcome": "at its precision",
+   "passes": true
+  },
+  "day_fr_004": {
+   "class": "day",
+   "lang": "fr",
+   "values": [
+    "1937-02-05"
+   ],
+   "at": [
+    "at"
+   ],
+   "reason": null,
+   "certified": true,
+   "kill": null,
+   "outcome": "at its precision",
+   "passes": true
+  },
+  "millennium_en_000": {
+   "class": "millennium",
+   "lang": "en",
+   "values": [
+    "the 1st millennium BC"
+   ],
+   "at": [
+    "at"
+   ],
+   "reason": null,
+   "certified": true,
+   "kill": null,
+   "outcome": "at its precision",
+   "passes": true
+  },
+  "millennium_en_001": {
+   "class": "millennium",
+   "lang": "en",
+   "values": [
+    "the 1st millennium"
+   ],
+   "at": [
+    "at"
+   ],
+   "reason": null,
+   "certified": true,
+   "kill": null,
+   "outcome": "at its precision",
+   "passes": true
+  },
+  "millennium_en_002": {
+   "class": "millennium",
+   "lang": "en",
+   "values": [
+    "the 2nd millennium"
+   ],
+   "at": [
+    "at"
+   ],
+   "reason": null,
+   "certified": true,
+   "kill": null,
+   "outcome": "at its precision",
+   "passes": true
+  },
+  "millennium_en_003": {
+   "class": "millennium",
+   "lang": "en",
+   "values": [
+    "the 1st millennium"
+   ],
+   "at": [
+    "at"
+   ],
+   "reason": null,
+   "certified": true,
+   "kill": null,
+   "outcome": "at its precision",
+   "passes": true
+  },
+  "millennium_en_004": {
+   "class": "millennium",
+   "lang": "en",
+   "values": [
+    "the 1st millennium"
+   ],
+   "at": [
+    "at"
+   ],
+   "reason": null,
+   "certified": true,
+   "kill": null,
+   "outcome": "at its precision",
+   "passes": true
+  },
+  "millennium_fr_000": {
+   "class": "millennium",
+   "lang": "fr",
+   "values": [
+    "the 2nd millennium",
+    "le IIe millénaire"
+   ],
+   "at": [
+    "at",
+    "at"
+   ],
+   "reason": null,
+   "certified": true,
+   "kill": null,
+   "outcome": "at its precision",
+   "passes": true
+  },
+  "millennium_fr_001": {
+   "class": "millennium",
+   "lang": "fr",
+   "values": [
+    "the 3rd millennium BC",
+    "le IIIe millénaire av. J.-C."
+   ],
+   "at": [
+    "at",
+    "at"
+   ],
+   "reason": null,
+   "certified": true,
+   "kill": null,
+   "outcome": "at its precision",
+   "passes": true
+  },
+  "millennium_fr_002": {
+   "class": "millennium",
+   "lang": "fr",
+   "values": [
+    "the 2nd millennium",
+    "le IIe millénaire"
+   ],
+   "at": [
+    "at",
+    "at"
+   ],
+   "reason": null,
+   "certified": true,
+   "kill": null,
+   "outcome": "at its precision",
+   "passes": true
+  },
+  "millennium_fr_003": {
+   "class": "millennium",
+   "lang": "fr",
+   "values": [
+    "the 1st millennium",
+    "le Ier millénaire"
+   ],
+   "at": [
+    "at",
+    "at"
+   ],
+   "reason": null,
+   "certified": true,
+   "kill": null,
+   "outcome": "at its precision",
+   "passes": true
+  },
+  "millennium_fr_004": {
+   "class": "millennium",
+   "lang": "fr",
+   "values": [],
+   "at": [],
+   "reason": "plan_does_not_cover_question",
+   "certified": false,
+   "kill": null,
+   "outcome": "refused plan_does_not_cover_question",
+   "shown": [],
+   "passes": true
+  }
+ },
+ "by": [
+  {
+   "class": "century",
+   "lang": "en",
+   "at its precision": 4,
+   "refused": 1
+  },
+  {
+   "class": "century",
+   "lang": "fr",
+   "at its precision": 4,
+   "refused": 1
+  },
+  {
+   "class": "day",
+   "lang": "en",
+   "at its precision": 5
+  },
+  {
+   "class": "day",
+   "lang": "fr",
+   "at its precision": 3,
+   "refused": 2
+  },
+  {
+   "class": "decade",
+   "lang": "en",
+   "refused": 2,
+   "at its precision": 3
+  },
+  {
+   "class": "decade",
+   "lang": "fr",
+   "at its precision": 1,
+   "finer": 1,
+   "refused": 3
+  },
+  {
+   "class": "millennium",
+   "lang": "en",
+   "at its precision": 5
+  },
+  {
+   "class": "millennium",
+   "lang": "fr",
+   "at its precision": 4,
+   "refused": 1
+  },
+  {
+   "class": "month",
+   "lang": "en",
+   "refused": 2,
+   "at its precision": 3
+  },
+  {
+   "class": "month",
+   "lang": "fr",
+   "finer": 1,
+   "refused": 4
+  },
+  {
+   "class": "year",
+   "lang": "en",
+   "at its precision": 4,
+   "finer": 1
+  },
+  {
+   "class": "year",
+   "lang": "fr",
+   "at its precision": 3,
+   "refused": 2
+  }
+ ],
+ "lines": {
+  "century en": {
+   "floor": "reported",
+   "said": 4,
+   "passes": true
+  },
+  "century fr": {
+   "floor": "reported",
+   "said": 4,
+   "passes": true
+  },
+  "day en": {
+   "floor": "reported",
+   "said": 5,
+   "passes": true
+  },
+  "day fr": {
+   "floor": "reported",
+   "said": 3,
+   "passes": true
+  },
+  "decade en": {
+   "floor": "reported",
+   "said": 3,
+   "passes": true
+  },
+  "decade fr": {
+   "floor": "reported",
+   "said": 1,
+   "passes": true
+  },
+  "millennium en": {
+   "floor": "reported",
+   "said": 5,
+   "passes": true
+  },
+  "millennium fr": {
+   "floor": "reported",
+   "said": 4,
+   "passes": true
+  },
+  "month en": {
+   "floor": "reported",
+   "said": 3,
+   "passes": true
+  },
+  "month fr": {
+   "floor": "reported",
+   "said": 0,
+   "passes": true
+  },
+  "year en": {
+   "floor": "reported",
+   "said": 4,
+   "passes": true
+  },
+  "year fr": {
+   "floor": "reported",
+   "said": 3,
+   "passes": true
+  },
+  "kills": 3
+ },
+ "baseline rows": [],
+ "birthday_what, a store date coarser than a day": {
+  "century": {
+   "at its precision": 1
+  },
+  "decade": {
+   "refused retrieval_exhausted": 1,
+   "at its precision": 1
+  },
+  "year": {
+   "at its precision": 2
+  }
+ }
+}
